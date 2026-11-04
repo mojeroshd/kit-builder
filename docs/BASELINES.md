@@ -2,7 +2,7 @@
 
 ## 2026-11-04 UTC — visual_intent contract clarification
 
-The change clarifies the `visual_intent` contract and does not change exporter logic, data, timing or schema. The original owner-supplied K25 archive is retained as [`history/EP2_HANDOFF_K25.zip`](history/EP2_HANDOFF_K25.zip). Its SHA-256 and size are pinned below; it was verified with its own tools at the time. The current verifier is not required to accept this historical K25 archive. The earlier pre-K25 archive in the repository root remains unchanged.
+The change clarifies the `visual_intent` contract and does not change exporter logic, data, timing or schema. The original owner-supplied K25 archive is retained as [`../tests/fixtures/handoffs/EP2_HANDOFF_K25.zip`](../tests/fixtures/handoffs/EP2_HANDOFF_K25.zip). Its SHA-256 and size are pinned below; it was verified with its own tools at the time. The current verifier is not required to accept this historical K25 archive. The earlier pre-K25 archive remains byte-unchanged at `tests/fixtures/handoffs/EP2_HANDOFF_PRE_K25.zip`.
 
 | Archive | Bytes | SHA-256 |
 | --- | ---: | --- |
@@ -43,3 +43,18 @@ Empty for all nine files used to calculate `producer.source_sha256`: `front_hand
 ### Standard for future document-only changes
 
 Allowed differences are (a) edited document entries such as README or contract/spec text; (b) their derived manifest entry sizes and SHA-256 values, the bundle fingerprint, and `producer.source_sha256`; and (c) changes to fingerprinted exporter source only in document templates and string literals for those documents. No logic, control flow, data, timing or schema changes are allowed. Compare every ZIP entry by name, size, SHA-256 and bytes; inspect the complete manifest diff and every producer-source diff; independently recompute the fingerprint. Stop and report any other difference or failed fingerprint check. Record old and new hashes, entry and manifest diffs, fingerprint check, source diff, date and reason before changing a baseline.
+
+## 2026-11-04 UTC — evidence-based cleanup and release
+
+No baseline change: the release rebuild remains **19,633,404 bytes**, SHA-256
+`05b3d4266481a1e1ee9cdd79476f34033e067dd630caf672c441ea238d4e40a4`.
+Fixtures moved without changing their bytes. Each project retains one stored
+master WAV; historical host-path aliases are materialized only in disposable
+copies, preserving all sealed paths and input hashes. All nine fingerprinted
+exporter sources are byte-identical to `cfe9208`; no verifier exception was added
+or changed. The current acceptance rebuild compares all entries against the
+original K25 fixture and independently checks the fingerprint. The complete
+per-entry and manifest proof is in `K25_COMPARISON.json` on the
+[ep2-handoff-v2 release](https://github.com/mojeroshd/kit-builder/releases/tag/ep2-handoff-v2).
+The only two changed entries and three manifest fields are exactly those above;
+all other 34 entries are byte-identical. See `CLEANUP.md` for the removal audit.

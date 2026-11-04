@@ -32,11 +32,9 @@ TOOLCHAIN/QUALITY/
 *.zip
 # Gitignore cannot match by size: run the README size check before staging.
 
-# Saved Phase 1 research inputs (not the sample release ZIP)
-!EPISODE_2/FRONT/research-19d96499b6da7a33ab21/EpisodePack.zip
-!EPISODE_2/FRONT/research-e8e38ced661516b58c79/EpisodePack.zip
-!EPISODE_2/research/Episode_Pack_standard-oil-ig-farben_E2.zip
-!EPISODE_2/research/Episode_Pack_standard-oil-ig-farben_E2_v2.zip
+# Acceptance fixture archives (immutable historical bytes)
+!tests/fixtures/ep2/FRONT/research-e8e38ced661516b58c79/EpisodePack.zip
+!tests/fixtures/handoffs/*.zip
 # Local Python environments and generated build/cache state
 .venv/
 venv/
@@ -48,9 +46,6 @@ virtualenv/
 .hypothesis/
 .coverage
 htmlcov/
-
-# Historical, sub-20-MB handoff regression fixture
-!HANDOFF_RUN-20261102-standard-oil-ig-farben-e2_3abfc04f14a0902a.zip
 
 # Isolated, reproducible Phase 1 build output
 .front-work/

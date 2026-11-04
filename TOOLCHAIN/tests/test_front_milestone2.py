@@ -5,6 +5,7 @@ from pathlib import Path
 import copy,json,os,sys,tempfile,unittest,zipfile,sqlite3,subprocess,contextlib
 from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1];sys.path[:0]=[str(ROOT),str(ROOT/'tests'),str(ROOT/'SYSTEM/scripts/python')]
+from fixture_support import project_fixture
 from SYSTEM.tests.regression_fixtures import test_state
 test_state()
 import front_common as C,front_cli as CLI,front_quantities as Q,front_text as T,front_safety as S,front_research as R
@@ -68,7 +69,7 @@ class FrontM2(unittest.TestCase):
   c=claim();c['text']='It reached 50%.';c['quantities'][0].update(type='percentage',source_literal='50%',unit='dollars')
   with self.assertRaises(ValueError):self.ledger(c)
  def test_legacy_review_deterministic_and_no_writes(self):
-  path=ROOT.parent/'kreuger_checkpoint/PROJECT/Episode_Claim_Ledger_KREUGER_R3.csv';before=C.sha(path.read_bytes());r=Q.review_legacy(path,self.base/'review');r2=Q.review_legacy(path,self.base/'review');d=C.load(self.base/'review/QUANTITIES_REVIEW.json');self.assertEqual(r2['action'],'NOOP');self.assertGreater(r['candidate_count'],0);self.assertEqual(before,C.sha(path.read_bytes()));self.assertEqual(d['status'],'UNAPPROVED_REVIEW_ONLY');self.assertTrue(all(q['owner_approval'] is None for q in d['candidates']))
+  path=project_fixture('kreuger')/'Episode_Claim_Ledger_KREUGER_R3.csv';before=C.sha(path.read_bytes());r=Q.review_legacy(path,self.base/'review');r2=Q.review_legacy(path,self.base/'review');d=C.load(self.base/'review/QUANTITIES_REVIEW.json');self.assertEqual(r2['action'],'NOOP');self.assertGreater(r['candidate_count'],0);self.assertEqual(before,C.sha(path.read_bytes()));self.assertEqual(d['status'],'UNAPPROVED_REVIEW_ONLY');self.assertTrue(all(q['owner_approval'] is None for q in d['candidates']))
  def test_year_and_ordinal_review_only(self):
   a=Q.candidates('nineteen eighty-two, twenty-sixth',True);self.assertEqual([q['value'] for q in a],['1982','26'])
  def test_draft_report_packet_and_checkpoint(self):
@@ -262,7 +263,7 @@ class FrontM2(unittest.TestCase):
  def test_moved_ep2_doctor_detects_changed_text_and_audio(self):
   # This moves historical immutable evidence as data; the only new grant is a synthetic test fixture.
   import shutil
-  original=ROOT.parent/'EPISODE_2';self.assertTrue(original.is_dir(),'EP2 fixture required')
+  original=project_fixture('ep2');self.assertTrue(original.is_dir(),'EP2 fixture required')
   moved=self.base/'different-location'/'EPISODE_2';shutil.copytree(original,moved)
   S.new_epoch(moved);S.restore_check_consent(moved,'SYNTHETIC TEST ONLY','TEST-ONLY:restore')
   self.assertEqual(S.doctor(moved)['status'],'RESTORE_CHECK_PASS')

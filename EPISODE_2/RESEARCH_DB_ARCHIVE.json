@@ -1,8 +1,0 @@
-{
-  "filename": "RESEARCH_DB_af662636d9beedafb8db.zip",
-  "files": {
-    "research/quota/youtube_outliers.db": "ec9a8f3b05b56c698582180fb9636b8ab36696dc2759d9654aa1f7bf62a4ccca"
-  },
-  "restore": "front restore --research-db ARCHIVE; never delete originals as part of archive",
-  "sha256": "76d22f4b81a0e7e30a09c012fb5fbb8789a4a9ca900fd1c63ac59a705e1a3a5d"
-}

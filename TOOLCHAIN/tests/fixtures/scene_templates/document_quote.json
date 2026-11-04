@@ -1,9 +1,0 @@
-{
-  "template": "document_quote",
-  "params": {
-    "quote": "The losses were temporary",
-    "citation": "company statement"
-  },
-  "narration": "The losses were temporary",
-  "cue_word": "The"
-}

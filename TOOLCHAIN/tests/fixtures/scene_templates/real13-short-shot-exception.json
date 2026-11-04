@@ -1,9 +1,0 @@
-{
-  "shot_id": "shot_10",
-  "duration_frames": 40,
-  "reason": "Real immutable 1.32s shot cannot contain template minimum 45-frame settled hold plus entry. Do not stretch/shift or lower tokens. Explicit bespoke stationary beat, native scans/review remain.",
-  "template_status": "BLOCKED_WINDOW",
-  "scope": "13-shot fixture, 12 compiled shots across 5 recipes; one explicit short-shot exception, no render",
-  "source_tsx": "import {Reveal} from \"./Visual\"; export const Shot_10=()=> <svg width={1920} height={1080} viewBox=\"0 0 1920 1080\"><Reveal at={0} frames={12} easing=\"doc_opacity_fade\"><text x={960} y={540} fontFamily=\"Inter\" fontSize={44} fill=\"#F2EEE6\" textAnchor=\"middle\">They were not.</text></Reveal></svg>;",
-  "hold_policy": "Explicit bespoke exception: 12-frame finite entry plus 28-frame stationary beat, not a template hold. Existing native minimum15 is unchanged; actual media review remains required."
-}

@@ -1,9 +1,0 @@
-{
-  "template": "amount_reveal",
-  "params": {
-    "amount": "10 million",
-    "unit": "revenue"
-  },
-  "narration": "Revenue reached 10 million",
-  "cue_word": "Revenue"
-}

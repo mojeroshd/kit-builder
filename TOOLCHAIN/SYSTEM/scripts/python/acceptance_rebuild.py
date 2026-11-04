@@ -1,5 +1,5 @@
 """Rebuild the saved EP2 handoff offline in a disposable directory and compare its pinned sample hash."""
-import hashlib, json, shutil, socket, sys, tempfile
+import argparse, hashlib, json, shutil, socket, sys, tempfile
 from pathlib import Path
 from front_common import ROOT
 import front_safety as safety
@@ -16,6 +16,9 @@ def no_network(*args, **kwargs):
     raise RuntimeError('Acceptance rebuild is offline; network access prohibited')
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, help="Write a verified release ZIP and comparison evidence to a new directory")
+    args = parser.parse_args()
     socket.socket.connect = no_network
     socket.socket.connect_ex = no_network
     socket.create_connection = no_network
@@ -24,8 +27,9 @@ def main():
         base = Path(td)
         project = base/'EP2'
         # The only writes and dry-run grant are in this disposable saved-input copy.
-        shutil.copytree(ROOT.parent/'EPISODE_2', project, symlinks=True,
-                        ignore=shutil.ignore_patterns('.front-runtime', '__pycache__', '.pytest_cache'))
+        sys.path.insert(0, str(ROOT/'tests'))
+        from fixture_support import FIXTURES, copy_project
+        copy_project('ep2', project)
         safety.new_epoch(project)
         safety.dry_run_check_consent(project, OWNER_MESSAGE, OWNER_INTENT)
         doctor = safety.doctor(project)
@@ -41,9 +45,18 @@ def main():
         actual = digest.hexdigest()
         if archive.stat().st_size != EXPECTED_SIZE or actual != EXPECTED_SHA256 or result['zip_sha256'] != actual:
             raise ValueError('Offline EP2 handoff differs from the pinned document-only baseline SHA-256/size')
+        from handoff_history import compare
+        history = compare(FIXTURES/'handoffs/EP2_HANDOFF_K25.zip', archive,
+                          current['front_handoff_ledger']['file'])
+        if args.out:
+            args.out.mkdir(parents=True, exist_ok=False)
+            shutil.copyfile(archive, args.out/'EP2_HANDOFF_v2.zip')
+            (args.out/'CHECKSUMS.sha256').write_text(actual + '  EP2_HANDOFF_v2.zip\n')
+            (args.out/'K25_COMPARISON.json').write_text(json.dumps(history, indent=2) + '\n')
         print(json.dumps({'status':'PASS', 'comparison':'SHA-256 and size match the pinned document-only baseline',
                           'sha256':actual, 'bytes':EXPECTED_SIZE, 'export_status':result['status'],
-                          'gap_count':result['gap_count']}))
+                          'gap_count':result['gap_count'], 'historical_comparison':history['status'],
+                          'historical_identical_entries':sum(row['byte_identical'] for row in history['entries'])}))
     return 0
 
 if __name__ == '__main__':

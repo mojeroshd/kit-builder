@@ -28,3 +28,6 @@ Index only. The canonical journal is `TOOLCHAIN/RULES/experience-journal.jsonl`;
 - K25: catalog availability is not artwork clearance; retain pending status and MISSING needs. EP2 B1_C5's three labels are an explicit task-only exception, not a new default.
 
 - A bundled contract README is hash-bound: clarifying it changes the pinned handoff rebuild and needs an explicitly reviewed acceptance baseline.
+
+- Trace actual reads separately from copy-tree opens; keep sealed timing/listening JSON even under retired host directories.
+- Store one canonical WAV per fixture and materialize historical path aliases only in disposable test copies; publish verified handoffs as Release assets.

@@ -1,7 +1,0 @@
-{
-  "source": "SYSTEM/scripts/python/visual_direction.py",
-  "parent_archive_sha256": "6aa645fe625dced1fdd958da19692d6c29b84fbbad2ccb7660711ce9d9b4c74c",
-  "parent_source_sha256": "073f85bc8bc84c16e6531f8ed48ed59b4b65d424762a2c5e850c210fd6d896a6",
-  "old": "REFERENCE_SHA256='f16594add9d89eac92b440d2fbe298508a905b079b6e2c70cbf6f1287fc937c8'",
-  "new": "# Active reference for this kit, including story-motion-only opening checks.\n# Historical receipts stay unchanged; use their original pinned kit, never restamp them.\nfrom commercial_motion import REFERENCE_SHA256"
-}

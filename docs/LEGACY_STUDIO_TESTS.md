@@ -22,3 +22,5 @@ The owner-approved acceptance command excludes these suites; no tests were delet
 - `test_research_stop.py` — Phase 1 blocked by legacy inspection — both-role export checks call the full manager render, which requires `check.cjs`.
 - `test_restore_runlog_v30_2_2.py` — Phase 1 blocked by legacy inspection — setup verification exits 2 because the production recipe is missing.
 - `test_restore_script_v30_2_3.py` — Phase 1 blocked by legacy inspection — setup verification exits 2 because the production recipe is missing.
+
+Cleanup note (2026-11-04 UTC): unconsumed legacy fixture data and Studio visual binaries were removed from main after tracing the unchanged active acceptance selection. They remain at `cfe9208` in Git history; see `CLEANUP.md`. This does not certify or repair the 20 quarantined suites.

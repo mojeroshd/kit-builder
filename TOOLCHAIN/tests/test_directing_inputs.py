@@ -5,6 +5,7 @@ from pathlib import Path
 import copy,hashlib,json,os,shutil,sys,tempfile,unittest,zipfile
 ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT/'SYSTEM/scripts/python'),str(ROOT)]
+from fixture_support import FIXTURES, project_fixture
 import directing_inputs as D
 import front_handoff_v2 as H
 
@@ -178,7 +179,7 @@ class DirectingInputs(unittest.TestCase):
 class EP2Directing(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.ep=ROOT.parent/'EPISODE_2';pj=json.loads((cls.ep/'PROJECT.json').read_text());cls.ledger=pj['front_handoff_ledger']['file']
+        cls.ep=project_fixture('ep2');pj=json.loads((cls.ep/'PROJECT.json').read_text());cls.ledger=pj['front_handoff_ledger']['file']
         cls.rs,cls.payload,cls.manifest=H.assemble(cls.ep,cls.ledger)
     def test_all_81_shots_23_boards_163_labels(self):
         r=D.validate_payload(self.payload);self.assertEqual((r['shots'],r['boards'],r['labels'],r['missing_plates']),(81,23,163,2));self.assertEqual(len(r['warnings']),1)
@@ -195,7 +196,7 @@ class EP2Directing(unittest.TestCase):
     def test_shot_schema_and_locked_assets_unchanged(self):
         # Fixed historical digests; no dependency on a previous workspace path.
         self.assertEqual(H.sha((H.CONTRACT/'shots.schema.json').read_bytes()),'2c97f6412027ecd9df89a7985221d88374a83b4509d19ae17221b48321079344')
-        old=next(ROOT.parent.glob('HANDOFF_RUN-20261102*zip'))
+        old=FIXTURES/'handoffs/EP2_HANDOFF_PRE_K25.zip'
         with zipfile.ZipFile(old) as z:
             for name in ['script/locked-script.md','script/text-lock.json','audio/narration.wav','timing/words.json','timing/timing.json']:
                 self.assertEqual(self.payload[name],z.read(name))
@@ -226,4 +227,4 @@ class EP2Directing(unittest.TestCase):
             archive=Path(td)/'bad.zip';H.write_zip(archive,p)
             with self.assertRaisesRegex(ValueError,'Missing directing_inputs'):H.verify_bundle(archive)
     def test_historical_pre_k25_bundle_remains_verifiable(self):
-        old=next(ROOT.parent.glob('HANDOFF_RUN-20261102*zip'));r=H.verify_bundle(old);self.assertEqual(r['shots'],81);self.assertEqual(r['directing_inputs'],'HISTORICAL_PRE_K25_NOT_INCLUDED')
+        old=FIXTURES/'handoffs/EP2_HANDOFF_PRE_K25.zip';r=H.verify_bundle(old);self.assertEqual(r['shots'],81);self.assertEqual(r['directing_inputs'],'HISTORICAL_PRE_K25_NOT_INCLUDED')

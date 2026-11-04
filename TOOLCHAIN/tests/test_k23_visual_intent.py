@@ -3,6 +3,7 @@ from pathlib import Path
 import json,sys,tempfile,unittest
 ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT/'SYSTEM/scripts/python'),str(ROOT)]
+from fixture_support import project_fixture
 import front_handoff_v2 as H
 import front_safety as S
 from handoff_contract import validate
@@ -33,7 +34,7 @@ class VisualIntent(unittest.TestCase):
   with self.assertRaises(ValueError):validate(shot,schema)
  def test_ep2_exact_match_uses_real_recipe_labels(self):
   import front_text
-  ep=ROOT.parent/'EPISODE_2';project=json.loads((ep/'PROJECT.json').read_text());spec=json.loads((ep/project['front_draft']['directory']/'spec.json').read_text());raw,rows,_=front_text.render(spec,project['run_key']);self.assertEqual(raw,(ep/project['authoritative']['script']['file']).read_bytes())
+  ep=project_fixture('ep2');project=json.loads((ep/'PROJECT.json').read_text());spec=json.loads((ep/project['front_draft']['directory']/'spec.json').read_text());raw,rows,_=front_text.render(spec,project['run_key']);self.assertEqual(raw,(ep/project['authoritative']['script']['file']).read_bytes())
   result=H.visual_intents(rows,(ep/'DRAFT_SCRIPT_v2.md').read_bytes());self.assertEqual(len(result),81);self.assertEqual(result[0],'amount_reveal');self.assertTrue(all(r!='none' for r in result))
  def test_dry_run_grant_does_not_authorize_operations(self):
   with tempfile.TemporaryDirectory() as td:

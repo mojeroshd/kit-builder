@@ -1,9 +1,0 @@
-{
-  "state": "COMPLETED",
-  "conservative_units": 302,
-  "api_requests": 5,
-  "cache_hits": 0,
-  "verdict": "THIN",
-  "quota_date": "2026-11-02",
-  "cap": 500
-}

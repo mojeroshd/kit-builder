@@ -16,7 +16,7 @@
 8. Every handoff includes a validated directing_inputs.json.
 ## D. Checks
 - `python -B TOOLCHAIN/run.py test --out /tmp/front-tests.json` passes.
-- `python -B TOOLCHAIN/run.py front handoff --out OUT EPISODE_2` builds the handoff bundle and verifies it before publishing; `python -B TOOLCHAIN/run.py front doctor EPISODE_2` reports project state and blocks without current consent.
+- `python -B TOOLCHAIN/run.py front handoff --out OUT PROJECT` builds the handoff bundle and verifies it before publishing; `python -B TOOLCHAIN/run.py front doctor PROJECT` reports project state and blocks without current consent.
 ## E. Deliver
 - Deliver the project checkpoint and its SHA-256 as produced by `front checkpoint`; the Git repository is the toolchain source.
 - If effort runs low: stop at a step edge and deliver *_IN_PROGRESS.

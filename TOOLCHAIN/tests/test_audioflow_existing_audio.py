@@ -228,7 +228,7 @@ class ReviewAxes(unittest.TestCase):
     def setUp(self):
         from audioflow import ctc_review_axes
         self.a=ctc_review_axes
-        self.fixture=ROOT/'tests/fixtures/ctc_review_axes'
+        self.fixture=ROOT.parent/'tests/fixtures/ctc_review_axes'
         self.report=c.read_json(self.fixture/'saved_report.json')
         self.annotations,_=self.a.load_annotations(self.fixture/'annotations.json',c.file_sha(self.fixture/'saved_report.json'))
         self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.root=Path(self.tmp.name)

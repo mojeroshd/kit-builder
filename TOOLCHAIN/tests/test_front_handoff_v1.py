@@ -8,7 +8,8 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT/'SYSTEM/scripts/python'),str(ROOT)]
 import front_handoff as H
 from handoff_contract import validate
-GOLDEN=Path(os.environ.get('TIMELEDGER_GOLDEN_PROJECT',ROOT.parent/'kreuger_checkpoint/PROJECT'))
+from fixture_support import project_fixture
+GOLDEN=Path(os.environ['TIMELEDGER_GOLDEN_PROJECT']) if 'TIMELEDGER_GOLDEN_PROJECT' in os.environ else project_fixture('kreuger')
 LEDGER='Episode_Claim_Ledger_KREUGER_R3.csv'
 
 class HandoffV1(unittest.TestCase):

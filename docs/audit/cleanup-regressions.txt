@@ -1,0 +1,11 @@
+test_aliases_only_in_disposable_copy (__main__.CleanupFixtures.test_aliases_only_in_disposable_copy) ... ok
+test_current_baseline_and_all_entries (__main__.CleanupFixtures.test_current_baseline_and_all_entries) ... ok
+test_non_document_change_is_rejected (__main__.CleanupFixtures.test_non_document_change_is_rejected) ... ok
+test_one_stored_copy_per_master (__main__.CleanupFixtures.test_one_stored_copy_per_master) ... ok
+test_other_manifest_field_is_rejected (__main__.CleanupFixtures.test_other_manifest_field_is_rejected) ... ok
+test_wrong_fingerprint_is_rejected (__main__.CleanupFixtures.test_wrong_fingerprint_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.231s
+
+OK

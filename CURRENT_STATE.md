@@ -10,7 +10,7 @@
 - B1_C5 uses the owner's three explicitly named labels and produces the sole directing warning. Pending catalog plates remain not owner-cleared.
 - New exports require project-root DIRECTING_INPUTS.json and PLATE_CATALOG.txt; the bundled README documents the independent sidecar version. The v2 shot schema, locked script, Text Lock, accepted word/timing files, audio, ledger and legacy data are unchanged.
 - One pre-existing unverified-claim source gap remains visible in the bundle; no new factual, artwork, render or publication acceptance is asserted.
-- Current task authority is recorded in EPISODE_2/K25_OWNER_REQUEST.txt; runtime consent is not transferable in a checkpoint. Historical state below is retained verbatim.
+- Current task authority is recorded in tests/fixtures/ep2/K25_OWNER_REQUEST.txt; runtime consent is not transferable in a checkpoint. Historical state below is retained verbatim.
 
 ---
 

@@ -35,10 +35,37 @@ python3 -m pip install --target test-deps -r TOOLCHAIN/SYSTEM/config/shared/fron
 Acceptance runs 13 suites and an offline EP2 rebuild in a temporary copy. It
 verifies the new handoff and compares its SHA-256 and size to the pinned
 document-only baseline in `docs/BASELINES.md`. The original owner-supplied K25
-sample is retained in `docs/history/EP2_HANDOFF_K25.zip`; the tracked root
-`HANDOFF_RUN-20261102...zip` is the earlier pre-K25 sample. No paid API is called
+sample is retained in `tests/fixtures/handoffs/EP2_HANDOFF_K25.zip`;
+`tests/fixtures/handoffs/EP2_HANDOFF_PRE_K25.zip` is the earlier pre-K25 sample.
+Acceptance also compares all 36 entries to historical K25, independently checks
+the fingerprint, and allows only the README/manifest differences documented in
+`docs/BASELINES.md`. See `tests/fixtures/README.md` and `docs/CLEANUP.md`. No paid API is called
 by the check. For the historical full selection, `python3 -B TOOLCHAIN/run.py test
 --legacy`; 20 suites remain pending, see `docs/LEGACY_STUDIO_TESTS.md`.
+
+## Handoff releases
+
+Studio downloads the package from [EP2 handoff v2](https://github.com/mojeroshd/kit-builder/releases/tag/ep2-handoff-v2)
+(requires access to this private repository). Under **Assets**, download
+`EP2_HANDOFF_v2.zip` and `CHECKSUMS.sha256`, then run `sha256sum -c CHECKSUMS.sha256`
+in that download directory before extracting. Use release assets, **not** GitHub's
+automatic “Source code” ZIP. Read the package README, `GAPS.json` and
+`HANDOFF_SPEC.md`; `EXPORTED_WITH_GAPS` is not artwork, factual, render or
+publication approval. `K25_COMPARISON.json` contains the complete 36-entry proof;
+`CLEANUP_AUDIT.tar.gz` contains acceptance trace ledgers and raw traces.
+
+Maintainers rebuild offline from saved inputs, without provider calls:
+
+```sh
+# OUT must not already exist; setup dependencies as above first.
+python3 -B TOOLCHAIN/SYSTEM/scripts/python/acceptance_rebuild.py --out OUT
+```
+
+This verifies the current ZIP, its unchanged pinned size/hash, every entry
+against historical K25, and the independently recomputed fingerprint before
+writing the release asset, checksum and comparison. Fixtures retain one
+canonical WAV per project; duplicate historical paths exist only in temporary
+copies. Old packages remain historical references, not live projects.
 
 ## New topic: Phase 1, start to handoff
 
@@ -96,15 +123,17 @@ python3 -B TOOLCHAIN/run.py project record "$PROJECT" --file "$EDITORIAL_DECISIO
 
    Use the returned record path/hash in the decision log. Build actual native
    topic-check and transcript-gate evidence and an EpisodePack input directory;
-   `EPISODE_2/research/pack_inputs_v2/` illustrates the required files, not
-   reusable evidence or approval. **Known gap:** the checked-in EP2 native
-   transcript-gate and pack-authoring examples are episode-specific scripts, not
-   a verified reusable new-topic command. Obtain a valid native gate and
+   the required pack files are defined in `research_bridge.py` and
+   `evidence_tools.py`; the saved EpisodePack in `tests/fixtures/ep2/FRONT/`
+   is test evidence, not reusable evidence or approval. **Known gap:** the historical
+   EP2 native transcript-gate and pack-authoring scripts (Git history at `cfe9208`)
+   are episode-specific, not a verified reusable new-topic command. Obtain a valid native gate and
    provenance for the new inputs before packing; if unavailable, stop here.
    Do not fabricate the gate or run the EP2 scripts unchanged. The decision log must use the project-specific
    UNKNOWN accounting reference printed above, not invented zero history.
    Prepare topic-specific claims and draft JSON using the shapes illustrated by
-   `EPISODE_2/research/CLAIMS_SPEC_V2.json` and `DRAFT_SPEC_V2.json`; source
+   `tests/fixtures/ep2/FRONT/ledger-9d3e695a9c41a4f5/claims.json` and
+   `tests/fixtures/ep2/FRONT/draft-EP2_R2a/spec.json`; source
    wording/status/limitations must match the pack ledger. Pack destination must
    be new and outside the input directory.
 
