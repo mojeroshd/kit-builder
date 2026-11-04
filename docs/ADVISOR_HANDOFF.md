@@ -28,7 +28,7 @@ Behaviour rules (owner's standing preferences):
 ## 3. Environment and access
 - Agents run in Notion's Linux sandbox: 2 CPU, ~4 GB RAM, ~23 GB disk; internet, git, npm and GitHub all work.
 - EVERY NEW CHAT STARTS ON AN EMPTY MACHINE. The project lives on GitHub; a new agent clones it. Use the canonical path /vercel/sandbox/data (/data is a symlink; using /data broke a restore once).
-- Repos (private): github.com/mojeroshd/kit-builder and github.com/mojeroshd/studio. The default branch is main. A stale branch, wip-isolation, still exists in kit-builder: ignore it, and delete it when convenient.
+- Repos (private): github.com/mojeroshd/kit-builder and github.com/mojeroshd/studio.
 - Tokens: the owner creates fine-grained tokens (github.com/settings/personal-access-tokens/new): 7-day expiry, only the needed repos, Contents read/write (read-only for review agents). The token goes ONLY to the agent, inside the prompt, never to you. Standard prompt line:
   "Token: PASTE_TOKEN_HERE (environment variable + credential helper only; never in a file, the remote URL or output; remove it after the push)."
   Remind the owner to revoke the token after each task. Agents correctly refuse device authorization: it grants broader access.
