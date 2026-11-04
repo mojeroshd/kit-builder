@@ -1,0 +1,28 @@
+{
+  "schema_version": "audioflow.ctc-review-annotations.v1",
+  "source_report_sha256": "7dbee1c435282aa4d90fd803202e1b769290bc749d3a61d58dd831c55393b615",
+  "annotations": [
+    {
+      "axis": "lexical_comparison",
+      "word_index": 10,
+      "word": "PAYER",
+      "evidence_file": "retained_notes.json",
+      "evidence_sha256": "4914ec4e6ad582123aaf686377ded6359c95375a3a1926fe911a3390d588de79",
+      "evidence_path": [
+        "additional_diagnostic_anomalies",
+        0
+      ]
+    },
+    {
+      "axis": "acoustic_alignment_quality",
+      "word_index": 13,
+      "word": "PAYING",
+      "evidence_file": "retained_notes.json",
+      "evidence_sha256": "4914ec4e6ad582123aaf686377ded6359c95375a3a1926fe911a3390d588de79",
+      "evidence_path": [
+        "additional_diagnostic_anomalies",
+        1
+      ]
+    }
+  ]
+}

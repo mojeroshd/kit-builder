@@ -1,0 +1,24 @@
+{
+  "schema": "ledger.client-profile.v1",
+  "id": "time-and-ledger",
+  "display_name": "Time And Ledger",
+  "audience": {
+    "primary": "US",
+    "language": "en",
+    "require_us_connection": true
+  },
+  "publication": {
+    "title_count": 3,
+    "thumbnail_count": 3,
+    "thumbnail_width": 1920,
+    "thumbnail_height": 1080,
+    "thumbnail_format": "JPEG",
+    "thumbnail_extension": ".jpg",
+    "financial_disclaimer_required": true
+  },
+  "limits": "Configuration only; no consent, budget, accepted episode or review authority is carried by this profile.",
+  "narration": {
+    "voice": "Charon",
+    "style": "Investigative, conversational"
+  }
+}

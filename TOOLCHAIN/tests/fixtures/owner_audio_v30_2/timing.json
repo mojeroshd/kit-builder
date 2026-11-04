@@ -1,0 +1,123 @@
+{
+  "fps": 30,
+  "duration_seconds": 85.16,
+  "total_frames": 2555,
+  "audio_sha256": "7dcba9efb8b03f54966b9eac255582a484f73fb3950dcb10ac66cf25c73ee2c5",
+  "timing_source": "groq_whisper_word_timestamps",
+  "asr_model": "whisper-large-v3",
+  "listening_review_required": true,
+  "rounding_rule": "round(seconds * fps)",
+  "generated_at": "2026-10-31T16:04:03.692Z",
+  "shots": [
+    {
+      "shot_id": "shot_1",
+      "start_seconds": 0,
+      "end_seconds": 6.5,
+      "start_frame": 0,
+      "end_frame": 195,
+      "narration": "In the winter of 1873, a small bank in the city of Varnholt closed its doors."
+    },
+    {
+      "shot_id": "shot_2",
+      "start_seconds": 6.5,
+      "end_seconds": 9.28,
+      "start_frame": 195,
+      "end_frame": 278,
+      "narration": "Nobody noticed. At first."
+    },
+    {
+      "shot_id": "shot_3",
+      "start_seconds": 9.28,
+      "end_seconds": 15.44,
+      "start_frame": 278,
+      "end_frame": 463,
+      "narration": "Within 3 weeks, panic had spread across the continent, and more than 100 banks were in trouble."
+    },
+    {
+      "shot_id": "shot_4",
+      "start_seconds": 15.44,
+      "end_seconds": 26.52,
+      "start_frame": 463,
+      "end_frame": 796,
+      "narration": "This is the story of the Harrow & Vale Trading Company, a fictional firm we will use to follow one simple question: who paid, who profited, and who bore the cost?"
+    },
+    {
+      "shot_id": "shot_5",
+      "start_seconds": 26.52,
+      "end_seconds": 33.38,
+      "start_frame": 796,
+      "end_frame": 1001,
+      "narration": "By 1919, Harrow & Vale controlled 37% of the grain shipped through St. Petersburg and Leicester."
+    },
+    {
+      "shot_id": "shot_6",
+      "start_seconds": 33.38,
+      "end_seconds": 40.84,
+      "start_frame": 1001,
+      "end_frame": 1225,
+      "narration": "Its founder, Edmund Thistlewaite, borrowed $4.2M at an interest rate of 6.5% per year."
+    },
+    {
+      "shot_id": "shot_7",
+      "start_seconds": 40.84,
+      "end_seconds": 47.24,
+      "start_frame": 1225,
+      "end_frame": 1417,
+      "narration": "On March 3rd, at 9:30 a.m., the board approved a dividend of £1,250,000."
+    },
+    {
+      "shot_id": "shot_8",
+      "start_seconds": 47.24,
+      "end_seconds": 54.94,
+      "start_frame": 1417,
+      "end_frame": 1648,
+      "narration": "That decision cost the company's workers almost half of their wages during 1914–1918, the years of WWI."
+    },
+    {
+      "shot_id": "shot_9",
+      "start_seconds": 54.94,
+      "end_seconds": 60.2,
+      "start_frame": 1648,
+      "end_frame": 1806,
+      "narration": "Mr. Thistlewaite later told a reporter from Worcester that the losses were \"temporary.\""
+    },
+    {
+      "shot_id": "shot_10",
+      "start_seconds": 60.2,
+      "end_seconds": 61.52,
+      "start_frame": 1806,
+      "end_frame": 1846,
+      "narration": "They were not."
+    },
+    {
+      "shot_id": "shot_11",
+      "start_seconds": 61.52,
+      "end_seconds": 68.7,
+      "start_frame": 1846,
+      "end_frame": 2061,
+      "narration": "By the end of the decade, the firm's shares had fallen from $48.75 to just $0.75."
+    },
+    {
+      "shot_id": "shot_12",
+      "start_seconds": 68.7,
+      "end_seconds": 76.14,
+      "start_frame": 2061,
+      "end_frame": 2284,
+      "narration": "Louis XIV is said to have claimed that he was the state. For Harrow & Vale, the company was everyone else's problem."
+    },
+    {
+      "shot_id": "shot_13",
+      "start_seconds": 76.14,
+      "end_seconds": 85.16,
+      "start_frame": 2284,
+      "end_frame": 2555,
+      "narration": "So who paid? The workers. Who profited? A handful of shareholders. And who bore the cost? Everyone who trusted the ledger."
+    }
+  ],
+  "audio": {
+    "mode": "master",
+    "file": "audio/narration_master.wav",
+    "duration_seconds": 85.16
+  },
+  "notes": "Word-level timestamps from Groq Whisper; listening review required"
+}

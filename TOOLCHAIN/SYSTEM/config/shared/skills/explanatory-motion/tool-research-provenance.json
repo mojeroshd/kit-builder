@@ -1,0 +1,205 @@
+{
+  "scope": "official readmes/licenses + selected API docs; NOT complete source audit/integration",
+  "sources": [
+    {
+      "url": "https://github.com/FortAwesome/Font-Awesome",
+      "default_branch_at_fetch": "7.x",
+      "local_excerpt_source_file": "FortAwesome__Font-Awesome.md",
+      "fetched_text_sha256": "31e332029a0ee8b2628ef18d4c3c0ea5e41703a726af998d6e82eaef9f724171",
+      "immutable_commit": "NOT_RECORDED"
+    },
+    {
+      "url": "https://github.com/ryanoasis/nerd-fonts",
+      "default_branch_at_fetch": "master",
+      "local_excerpt_source_file": "ryanoasis__nerd-fonts.md",
+      "fetched_text_sha256": "490ae11d4e146c8570180fa9f3af4db616739a1012a7b8626325ecc16405318d",
+      "immutable_commit": "NOT_RECORDED"
+    },
+    {
+      "url": "https://github.com/google/material-design-icons",
+      "default_branch_at_fetch": "master",
+      "local_excerpt_source_file": "google__material-design-icons.md",
+      "fetched_text_sha256": "e1ab9d093fa612bd83a1043717ac150d636354c444792893dba2119f22a212c3",
+      "immutable_commit": "NOT_RECORDED"
+    },
+    {
+      "url": "https://github.com/tabler/tabler",
+      "default_branch_at_fetch": "dev",
+      "local_excerpt_source_file": "tabler__tabler.md",
+      "fetched_text_sha256": "7e478b65e290cf39ce9379adc82fc204cbe4e26e753d0bde3ddd1e913aaf99bb",
+      "immutable_commit": "NOT_RECORDED"
+    },
+    {
+      "url": "https://github.com/subframe7536/maple-font",
+      "default_branch_at_fetch": "v7",
+      "local_excerpt_source_file": "subframe7536__maple-font.md",
+      "fetched_text_sha256": "091b9ad143c157d12b71f83eb5c73601405a9da948fe7f993a54037e67995b48",
+      "immutable_commit": "NOT_RECORDED"
+    },
+    {
+      "url": "https://github.com/mrdoob/three.js",
+      "default_branch_at_fetch": "dev",
+      "local_excerpt_source_file": "mrdoob__three.js.md",
+      "fetched_text_sha256": "d553d824625a07d7690de93af6f8daf13d6aaed42700929d7ce4e725fa5ef10d",
+      "immutable_commit": "NOT_RECORDED"
+    },
+    {
+      "url": "https://github.com/d3/d3",
+      "default_branch_at_fetch": "main",
+      "local_excerpt_source_file": "d3__d3.md",
+      "fetched_text_sha256": "1a0ae703426b282df2102bb5944ed3dd56940759dadc416cf45dad83b1cd6f40",
+      "immutable_commit": "NOT_RECORDED"
+    },
+    {
+      "url": "https://github.com/juliangarnier/anime",
+      "default_branch_at_fetch": "master",
+      "local_excerpt_source_file": "juliangarnier__anime.md",
+      "fetched_text_sha256": "254b88321537a666b4d37aeb77dba01f630b0da0dc642fb3fec9bbb7bf9ab7fa",
+      "immutable_commit": "NOT_RECORDED"
+    },
+    {
+      "url": "https://github.com/apache/echarts",
+      "default_branch_at_fetch": "master",
+      "local_excerpt_source_file": "apache__echarts.md",
+      "fetched_text_sha256": "8cc8864325843d975f082cba0fd4cf208093feffb03568f48f164725dab8ebf9",
+      "immutable_commit": "NOT_RECORDED"
+    },
+    {
+      "url": "https://github.com/cathrynlavery/diagram-design",
+      "default_branch_at_fetch": "main",
+      "local_excerpt_source_file": "cathrynlavery__diagram-design.md",
+      "fetched_text_sha256": "7012736561a70881caa781043e8a5261b4d2fb4f386e99d1c6a91f800b11542f",
+      "immutable_commit": "NOT_RECORDED"
+    },
+    {
+      "url": "https://github.com/lovell/sharp",
+      "default_branch_at_fetch": "main",
+      "local_excerpt_source_file": "lovell__sharp.md",
+      "fetched_text_sha256": "89772961fcf195b976573874555f2902bfe04a3e57be61af261ac65ce9348735",
+      "immutable_commit": "NOT_RECORDED"
+    },
+    {
+      "url": "https://github.com/fabricjs/fabric.js",
+      "default_branch_at_fetch": "master",
+      "local_excerpt_source_file": "fabricjs__fabric.js.md",
+      "fetched_text_sha256": "8e1d2b833f4ec30e00361b712308e3576bccd32198c279ca2e16c0fa2c23e504",
+      "immutable_commit": "NOT_RECORDED"
+    },
+    {
+      "url": "https://github.com/IanLunn/Hover",
+      "default_branch_at_fetch": "master",
+      "local_excerpt_source_file": "IanLunn__Hover.md",
+      "fetched_text_sha256": "abb6bebf5a334550ed04f05eb4dae71d49a50fafdf6df3fd5452479a6daeeb80",
+      "immutable_commit": "NOT_RECORDED"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/cathrynlavery/diagram-design/main/skills/diagram-design/SKILL.md",
+      "fetched_text_sha256": "1b30bb3c0da29a05e5b05c0a4510ce6f286a0d0f1da97b9aa6aaf03c92e98618",
+      "immutable_commit": "NOT_RECORDED"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/d3/d3-shape/main/README.md",
+      "fetched_text_sha256": "00db0191d99ec1314fa7f18619afb7f51af33fd3564f1ea93dee54d0d33a2732",
+      "immutable_commit": "NOT_RECORDED"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/d3/d3-scale/main/README.md",
+      "fetched_text_sha256": "85f069e579a483a0aa79571cd4224dc4e21d7594b3fa61dbd2cc8a5c2e178554",
+      "immutable_commit": "NOT_RECORDED"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/d3/d3-transition/main/README.md",
+      "fetched_text_sha256": "1f99b6a7b1ccd0589acfd6d2e809360768a7d7eb282a8796c395f512aee9a7b0",
+      "immutable_commit": "NOT_RECORDED"
+    },
+    {
+      "url": "https://animejs.com/documentation/timeline/timeline-methods/seek/",
+      "fetched_text_sha256": "bb7722d708e1fc4e4a4f94192c430875e3ef4394d2c69d63ebb35a7fc2024520",
+      "immutable_commit": "NOT_RECORDED"
+    },
+    {
+      "url": "https://animejs.com/documentation/timeline/timeline-playback-settings/autoplay/",
+      "fetched_text_sha256": "b00ea03ac2109fcc46a7e865e1aa690d81febed1f2368833aab3ce7455c98c75",
+      "immutable_commit": "NOT_RECORDED"
+    },
+    {
+      "url": "https://echarts.apache.org/handbook/en/how-to/cross-platform/server/",
+      "fetched_text_sha256": "d6906f908251a77dae003f232eb92c20cea7f2c91f3f567601146a0e56f94f61",
+      "immutable_commit": "NOT_RECORDED"
+    },
+    {
+      "url": "https://sharp.pixelplumbing.com/api-output/",
+      "fetched_text_sha256": "071e29e708e3bdf20e63d083be4016ebeb600120fe5c0d6e620578e9f435bfd1",
+      "immutable_commit": "NOT_RECORDED"
+    },
+    {
+      "url": "https://sharp.pixelplumbing.com/api-colour/",
+      "fetched_text_sha256": "52b1bcbb5bc0ca095595cc83793ef5207f70eb0c247eafa88318d3c4c5b5424e",
+      "immutable_commit": "NOT_RECORDED"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/IanLunn/Hover/master/license.txt",
+      "fetched_text_sha256": "d9d56a70c5143630cff9675e54170dd5467b8a79b0c74086d4013895dbeba920",
+      "immutable_commit": "NOT_RECORDED"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/FortAwesome/Font-Awesome/7.x/LICENSE.txt",
+      "fetched_text_sha256": "20c6f40715a567c97b80f6944beb8bb325835cab47ea7dcab89ee3b8e077eced",
+      "immutable_commit": "NOT_RECORDED"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ryanoasis/nerd-fonts/master/LICENSE",
+      "fetched_text_sha256": "1f6ad4edae6479aaace3112ede5279a23284ae54b2a34db66357aef5f64df160",
+      "immutable_commit": "NOT_RECORDED"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/google/material-design-icons/master/LICENSE",
+      "fetched_text_sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+      "immutable_commit": "NOT_RECORDED"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tabler/tabler-icons/main/README.md",
+      "fetched_text_sha256": "339fcf8acf5739d3769feee8bb16789ad5b1987ad69dab851d302b2c77f3e776",
+      "immutable_commit": "NOT_RECORDED"
+    },
+    {
+      "url": "https://github.com/cathrynlavery/diagram-design/blob/main/skills/diagram-design/references/animation.md",
+      "fetched_text_sha256": "1f202bb8d6335c0f42340de39fed3078d198b454155a4d37d23d8cdbbba8b47a",
+      "immutable_commit": "NOT_RECORDED"
+    },
+    {
+      "url": "https://github.com/cathrynlavery/diagram-design/blob/main/skills/diagram-design/references/export-registry.md",
+      "fetched_text_sha256": "a6a5eeccf3e8983268352a061bd8cde5bfc50367328f5f99ff5c10ffda167884",
+      "immutable_commit": "NOT_RECORDED"
+    },
+    {
+      "url": "https://github.com/cathrynlavery/diagram-design/blob/main/skills/diagram-design/references/output-spec.md",
+      "fetched_text_sha256": "12dc0eed3514e387328651652604ef4fba1a76bce1823a79f4da2993336d1e69",
+      "immutable_commit": "NOT_RECORDED"
+    },
+    {
+      "url": "https://d3js.org/d3-scale/linear",
+      "fetched_text_sha256": "3bf076e38b8328c88c0827b806c94e8be7c45b50525149c5621f065368908016",
+      "immutable_commit": "NOT_RECORDED"
+    },
+    {
+      "url": "https://d3js.org/d3-shape/line",
+      "fetched_text_sha256": "00d78533afc3e2f9f62aaeab391a155838f7c04a455335441de878fe15361ff0",
+      "immutable_commit": "NOT_RECORDED"
+    },
+    {
+      "url": "https://d3js.org/d3-force/simulation",
+      "fetched_text_sha256": "1648e1f9175bf536756ec46d1ed3208eec194aa56848e5821aff4aa715ce389b",
+      "immutable_commit": "NOT_RECORDED"
+    },
+    {
+      "url": "https://sharp.pixelplumbing.com/install/",
+      "fetched_text_sha256": "bab1899329caf1cde7b17a6d29e9499e30688c0cf3245d4f8690315bcd1e353b",
+      "immutable_commit": "NOT_RECORDED"
+    }
+  ],
+  "claims": "guidance rationale only; no performance/render acceptance",
+  "publish_ready": false,
+  "review_time": "UNRECORDED_NO_INFERRED_TIMESTAMP",
+  "source_texts_in_release": "NOT_EMBEDDED; hashes identify consulted text; live URL may differ and is not reproducible immutable-commit evidence"
+}

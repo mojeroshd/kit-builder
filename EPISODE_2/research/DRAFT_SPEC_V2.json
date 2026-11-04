@@ -1,0 +1,1243 @@
+{
+  "revision": "EP2_R2a",
+  "title": "Standard Oil and IG Farben: patents, cartel agreements and wartime scrutiny",
+  "producer_id": "kitbuilder_ai",
+  "beats": [
+    {
+      "title": "Opening",
+      "chunks": [
+        [
+          {
+            "sentence_id": "S001",
+            "text": "In 1929, Standard Oil's Jersey group paid IG Farben more than US$35 million for patent rights.",
+            "kind": "factual",
+            "claim_ids": [
+              "C01",
+              "C03"
+            ],
+            "logic": "hook",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S002",
+            "text": "The deal linked an American oil group and a German chemical company through patent rights.",
+            "kind": "factual",
+            "claim_ids": [
+              "C03",
+              "C04"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S003",
+            "text": "A decade later, synthetic rubber patents entered the picture; wartime tire rationing followed.",
+            "kind": "factual",
+            "claim_ids": [
+              "C12",
+              "C13"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S004",
+            "text": "Who controlled those rights when war changed the rules?",
+            "kind": "question",
+            "claim_ids": [
+              "C03",
+              "C04",
+              "C09"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S005",
+            "text": "We will follow the money, the decisions, and the cost the public was asked to bear.",
+            "kind": "factual",
+            "claim_ids": [
+              "C03",
+              "C04",
+              "C09",
+              "C10"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S006",
+            "text": "The court record follows the rights; the wartime home front reveals the stakes.",
+            "kind": "factual",
+            "claim_ids": [
+              "C03",
+              "C12",
+              "C13"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          }
+        ]
+      ]
+    },
+    {
+      "title": "The deal",
+      "chunks": [
+        [
+          {
+            "sentence_id": "S007",
+            "text": "The agreement reached in 1929 was a business deal built around inventions.",
+            "kind": "factual",
+            "claim_ids": [
+              "C01",
+              "C03"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S008",
+            "text": "The federal court describes a price exceeding US$35 million for the IG inventions involved.",
+            "kind": "factual",
+            "claim_ids": [
+              "C03"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S009",
+            "text": "Its record combines stock and cash, rather than giving us a cash payment alone.",
+            "kind": "factual",
+            "claim_ids": [
+              "C03"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S010",
+            "text": "The parties created a company called SIG to handle patents and licensing.",
+            "kind": "factual",
+            "claim_ids": [
+              "C02"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S011",
+            "text": "It issued 800 shares to the Jersey group and 200 shares to IG Farben.",
+            "kind": "factual",
+            "claim_ids": [
+              "C02"
+            ],
+            "logic": "but",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S012",
+            "text": "SIG was to issue licenses, not manufacture the inventions itself.",
+            "kind": "factual",
+            "claim_ids": [
+              "C04"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S013",
+            "text": "The court described patent rights arising from IG inventions as central to the transaction.",
+            "kind": "factual",
+            "claim_ids": [
+              "C03",
+              "C04"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S014",
+            "text": "A license turns permission to use an invention into a potential stream of revenue.",
+            "kind": "factual",
+            "claim_ids": [
+              "C04"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S015",
+            "text": "That made SIG a licensing company, rather than a factory producing the inventions.",
+            "kind": "factual",
+            "claim_ids": [
+              "C04"
+            ],
+            "logic": "rehook",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S016",
+            "text": "The agreement allocated roughly 80% of SIG revenue to Jersey or its assignees and 20% to IG.",
+            "kind": "factual",
+            "claim_ids": [
+              "C04"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S017",
+            "text": "That was the planned split; the available record does not establish actual profit totals.",
+            "kind": "factual",
+            "claim_ids": [
+              "C04"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S018",
+            "text": "The purchase price tells us who paid for rights, while the split shows who could receive licensing revenue.",
+            "kind": "factual",
+            "claim_ids": [
+              "C03",
+              "C04"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S019",
+            "text": "For the Jersey group, the arrangement offered a route into patent rights held by IG.",
+            "kind": "factual",
+            "claim_ids": [
+              "C03",
+              "C04"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S020",
+            "text": "For IG, it meant consideration from Jersey and a share in the planned licensing revenue.",
+            "kind": "factual",
+            "claim_ids": [
+              "C03",
+              "C04"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S021",
+            "text": "The business was not just about what the companies made, but who could license inventions.",
+            "kind": "factual",
+            "claim_ids": [
+              "C03",
+              "C04"
+            ],
+            "logic": "therefore",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S022",
+            "text": "In 1930, the parties signed an agreement creating another company, Jasco.",
+            "kind": "factual",
+            "claim_ids": [
+              "C05"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S023",
+            "text": "Its shares were divided evenly between the parties named in the court record.",
+            "kind": "factual",
+            "claim_ids": [
+              "C05"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S024",
+            "text": "Jasco would later appear in the paper trail for synthetic rubber patents.",
+            "kind": "factual",
+            "claim_ids": [
+              "C05",
+              "C12"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S025",
+            "text": "Its separate structure matters when the later patent assignments enter the record.",
+            "kind": "factual",
+            "claim_ids": [
+              "C05",
+              "C12"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S026",
+            "text": "IG delivered assignments to Jasco for patents in the Buna synthetic rubber field in 1939.",
+            "kind": "factual",
+            "claim_ids": [
+              "C12"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S027",
+            "text": "The patent trail now reached a material that would become critical during the war.",
+            "kind": "factual",
+            "claim_ids": [
+              "C05",
+              "C12"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S028",
+            "text": "How would those rights look once the relationship itself came under wartime scrutiny?",
+            "kind": "question",
+            "claim_ids": [
+              "C05",
+              "C12"
+            ],
+            "logic": "rehook",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S029",
+            "text": "The agreements placed valuable rights inside a corporate structure designed around licensing.",
+            "kind": "factual",
+            "claim_ids": [
+              "C01",
+              "C04"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S030",
+            "text": "SIG and Jasco were distinct companies, each with its own shares and role.",
+            "kind": "factual",
+            "claim_ids": [
+              "C02",
+              "C05"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S031",
+            "text": "Together, their records bring licensing income and synthetic rubber rights into the same investigation.",
+            "kind": "factual",
+            "claim_ids": [
+              "C04",
+              "C12"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          }
+        ]
+      ]
+    },
+    {
+      "title": "The turning point",
+      "chunks": [
+        [
+          {
+            "sentence_id": "S032",
+            "text": "In 1939, Mr. Howard of the Jersey group met Dr. Ringer of IG at The Hague.",
+            "kind": "factual",
+            "claim_ids": [
+              "C11"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S033",
+            "text": "Their meeting belonged to the period later examined in the ownership dispute.",
+            "kind": "factual",
+            "claim_ids": [
+              "C11",
+              "C06"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S034",
+            "text": "An appeals court upheld a finding that certain transfers were shams.",
+            "kind": "factual",
+            "claim_ids": [
+              "C06"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S035",
+            "text": "They appeared to give Jersey ownership, while the parties still regarded the interests as IG owned.",
+            "kind": "factual",
+            "claim_ids": [
+              "C06"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S036",
+            "text": "The finding concerned specific property interests, not every asset the companies held.",
+            "kind": "factual",
+            "claim_ids": [
+              "C06"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S037",
+            "text": "That gap between appearance and underlying ownership became central to the case.",
+            "kind": "factual",
+            "claim_ids": [
+              "C06"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S038",
+            "text": "The appeals decision retained the lower court finding about those disputed transactions.",
+            "kind": "factual",
+            "claim_ids": [
+              "C06"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S039",
+            "text": "Their negotiations later formed part of the evidence in the ownership dispute.",
+            "kind": "factual",
+            "claim_ids": [
+              "C11",
+              "C06"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S040",
+            "text": "The court had to distinguish the apparent holder from the underlying owner.",
+            "kind": "factual",
+            "claim_ids": [
+              "C06"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S041",
+            "text": "The court looked beyond the appearance created by the transfers.",
+            "kind": "factual",
+            "claim_ids": [
+              "C06"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S042",
+            "text": "That same year, IG delivered Jasco assignments for the Buna synthetic rubber patents.",
+            "kind": "factual",
+            "claim_ids": [
+              "C12"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S043",
+            "text": "The patent assignments involved Buna, the synthetic rubber part of the Jasco field.",
+            "kind": "factual",
+            "claim_ids": [
+              "C12"
+            ],
+            "logic": "rehook",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S044",
+            "text": "Ownership and patent assignments are related parts of this story, but they are not interchangeable.",
+            "kind": "factual",
+            "claim_ids": [
+              "C06",
+              "C12"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S045",
+            "text": "During the war, the US Alien Property Custodian served a vesting order on disputed interests.",
+            "kind": "factual",
+            "claim_ids": [
+              "C07"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S046",
+            "text": "As later amended, that order covered the property interests in the litigation.",
+            "kind": "factual",
+            "claim_ids": [
+              "C07"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S047",
+            "text": "The interests in dispute became the focus of a legal fight over their control.",
+            "kind": "factual",
+            "claim_ids": [
+              "C07"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S048",
+            "text": "Later the same day, a federal court entered a consent decree in the government's antitrust case.",
+            "kind": "factual",
+            "claim_ids": [
+              "C07",
+              "C08"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S049",
+            "text": "The order reached the companies through which the parties had handled these rights.",
+            "kind": "factual",
+            "claim_ids": [
+              "C08",
+              "C09"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S050",
+            "text": "What would the government require the companies to change?",
+            "kind": "question",
+            "claim_ids": [
+              "C08"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S051",
+            "text": "The decree required SIG and Jasco to license relevant patents to applicants.",
+            "kind": "factual",
+            "claim_ids": [
+              "C09"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S052",
+            "text": "Those specified licenses had to be royalty-free during the war emergency.",
+            "kind": "factual",
+            "claim_ids": [
+              "C09"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S053",
+            "text": "The royalty-free period was temporary, not a permanent release of every patent.",
+            "kind": "factual",
+            "claim_ids": [
+              "C09"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S054",
+            "text": "The earlier arrangement had set a route for licensing revenue; the decree changed terms for covered rights.",
+            "kind": "factual",
+            "claim_ids": [
+              "C04",
+              "C09"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S055",
+            "text": "The question was no longer just how the parties planned to divide licensing income.",
+            "kind": "factual",
+            "claim_ids": [
+              "C04",
+              "C09"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S056",
+            "text": "It was also what access the court order required during the emergency.",
+            "kind": "factual",
+            "claim_ids": [
+              "C09"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          }
+        ]
+      ]
+    },
+    {
+      "title": "The home front",
+      "chunks": [
+        [
+          {
+            "sentence_id": "S057",
+            "text": "The patent dispute unfolded against a much larger crisis on the American home front.",
+            "kind": "factual",
+            "claim_ids": [
+              "C13",
+              "C14"
+            ],
+            "logic": "rehook",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S058",
+            "text": "Tires were rationed, and replacement tires required an application to a local rationing board.",
+            "kind": "factual",
+            "claim_ids": [
+              "C13"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S059",
+            "text": "Civilians had to surrender tires above the government's allowed allotment.",
+            "kind": "factual",
+            "claim_ids": [
+              "C13"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S060",
+            "text": "Keeping extra tires was no longer simply a private decision for a civilian driver.",
+            "kind": "factual",
+            "claim_ids": [
+              "C13"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S061",
+            "text": "Nationwide gasoline rationing began in 1942, limiting civilian use and helping save tire wear.",
+            "kind": "factual",
+            "claim_ids": [
+              "C14"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S062",
+            "text": "For drivers, keeping a car on the road meant living with restrictions on tires and fuel.",
+            "kind": "factual",
+            "claim_ids": [
+              "C13",
+              "C14"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S063",
+            "text": "The question of rubber was not confined to a company's patent files.",
+            "kind": "factual",
+            "claim_ids": [
+              "C13",
+              "C14"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S064",
+            "text": "The Rubber Survey Committee said the public was being asked to make sacrifices over the wartime problem.",
+            "kind": "factual",
+            "claim_ids": [
+              "C10"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S065",
+            "text": "The committee said those people were not to blame for the mistakes behind the sacrifices.",
+            "kind": "factual",
+            "claim_ids": [
+              "C10"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S066",
+            "text": "The record does not establish how much of that wider burden this specific deal caused.",
+            "kind": "factual",
+            "claim_ids": [
+              "C10",
+              "C13",
+              "C14"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S067",
+            "text": "The restrictions show what a shortage could mean in daily life: less unrestricted access to tires and gasoline.",
+            "kind": "factual",
+            "claim_ids": [
+              "C13",
+              "C14"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S068",
+            "text": "A replacement tire was no longer simply another purchase at the shop.",
+            "kind": "factual",
+            "claim_ids": [
+              "C13"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S069",
+            "text": "For those seeking replacements, access went through the rationing board.",
+            "kind": "factual",
+            "claim_ids": [
+              "C13"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S070",
+            "text": "Fuel restrictions, too, shaped what civilian drivers could use.",
+            "kind": "factual",
+            "claim_ids": [
+              "C14"
+            ],
+            "logic": "rehook",
+            "visual_words": [
+              0
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S071",
+            "text": "Both restrictions put everyday driving inside a system of wartime conservation.",
+            "kind": "factual",
+            "claim_ids": [
+              "C13",
+              "C14"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S072",
+            "text": "Meanwhile, the decree addressed licensing terms for specified patents, not the entire rubber crisis.",
+            "kind": "factual",
+            "claim_ids": [
+              "C09",
+              "C13"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S073",
+            "text": "A legal remedy and a public sacrifice can appear in the same wartime story without being identical causes.",
+            "kind": "factual",
+            "claim_ids": [
+              "C09",
+              "C10"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S074",
+            "text": "The original payment had moved from the Jersey group to IG for patent rights.",
+            "kind": "factual",
+            "claim_ids": [
+              "C03",
+              "C04"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S075",
+            "text": "The later ownership dispute brought the federal government into the fight over particular interests.",
+            "kind": "factual",
+            "claim_ids": [
+              "C06",
+              "C07"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S076",
+            "text": "Then came the consent decree and a new rule for the covered licenses during the emergency.",
+            "kind": "factual",
+            "claim_ids": [
+              "C08",
+              "C09"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S077",
+            "text": "Outside the courtroom, the public faced the sacrifices described by the committee and the tire restrictions.",
+            "kind": "factual",
+            "claim_ids": [
+              "C10",
+              "C13"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S078",
+            "text": "The money, the rights, and the restrictions belonged to different parts of the same wartime landscape.",
+            "kind": "factual",
+            "claim_ids": [
+              "C03",
+              "C09",
+              "C13"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S079",
+            "text": "A court could change licensing terms, while drivers still had to live with rationing.",
+            "kind": "factual",
+            "claim_ids": [
+              "C09",
+              "C13"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S080",
+            "text": "The decree made relevant licenses royalty-free for the war emergency; the public still bore a broader burden.",
+            "kind": "factual",
+            "claim_ids": [
+              "C09",
+              "C10"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S081",
+            "text": "The record leaves us with a harder question than any headline: who carries the cost when private rights meet public crisis?",
+            "kind": "question",
+            "claim_ids": [
+              "C03",
+              "C04",
+              "C10"
+            ],
+            "logic": "payoff",
+            "visual_words": [
+              0,
+              10,
+              20
+            ],
+            "attribution": false
+          }
+        ]
+      ]
+    }
+  ],
+  "editorial": {
+    "strongest_hook_claim_id": "C03",
+    "promise_sentence": "S005",
+    "promise": "Follow the money, decisions and the public burden while distinguishing documented evidence from unproved causal attribution.",
+    "causal_answer": "A patent deal established licensing rights and a revenue allocation; wartime legal action changed terms for specified rights, while the public faced a broader rubber crisis.",
+    "loops": [
+      {
+        "open": "S004",
+        "close": "S080"
+      }
+    ],
+    "spine": {
+      "who_paid": {
+        "sentence_id": "S001",
+        "limitation": "Price includes stock and cash."
+      },
+      "who_profited": {
+        "sentence_id": "S016",
+        "limitation": "Contract allocation, actual profit not established."
+      },
+      "who_bore_cost": {
+        "sentence_id": "S064",
+        "limitation": "Public sacrifices; no proof the deal caused all shortages."
+      }
+    }
+  },
+  "speech_metadata": {
+    "voice": "Charon",
+    "style": "Investigative, conversational",
+    "delivery_notes": "Conversational, clear, brisk; naturally voice numerical amounts."
+  }
+}

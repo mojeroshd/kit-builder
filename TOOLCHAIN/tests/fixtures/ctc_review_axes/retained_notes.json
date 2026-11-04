@@ -1,0 +1,109 @@
+{
+  "words": [
+    {
+      "word_index": 0,
+      "word": "A",
+      "issues": [
+        "INCOMPLETE_OR_UNKNOWN_START_BOUNDARY"
+      ],
+      "candidate_interval": null,
+      "raw_forced_interval": {
+        "acoustic_end_frame_exclusive": 30,
+        "acoustic_start_frame": 29,
+        "local_end_s": 0.6,
+        "local_start_s": 0.58,
+        "master_end_s": 937.9,
+        "master_start_s": 937.88
+      }
+    },
+    {
+      "word_index": 10,
+      "word": "PAYER",
+      "issues": [
+        "NOT_SUPPORTED_BY_SAME_EMISSION_GREEDY_SEQUENCE"
+      ],
+      "candidate_interval": null,
+      "raw_forced_interval": {
+        "acoustic_end_frame_exclusive": 198,
+        "acoustic_start_frame": 185,
+        "local_end_s": 3.96,
+        "local_start_s": 3.7,
+        "master_end_s": 941.26,
+        "master_start_s": 941.0
+      }
+    },
+    {
+      "word_index": 13,
+      "word": "PAYING",
+      "issues": [
+        "INCOMPLETE_OR_UNKNOWN_END_BOUNDARY"
+      ],
+      "candidate_interval": null,
+      "raw_forced_interval": {
+        "acoustic_end_frame_exclusive": 251,
+        "acoustic_start_frame": 231,
+        "local_end_s": 5.02,
+        "local_start_s": 4.62,
+        "master_end_s": 942.3199999999999,
+        "master_start_s": 941.92
+      }
+    }
+  ],
+  "phrases": [
+    {
+      "alignment_status": "UNVERIFIED",
+      "assessment": "UNRESOLVED",
+      "candidate_interval": null,
+      "id": "selected_complete_source_sentence",
+      "quote": "A borrowing plan could fill an account before the final payer had finished paying.",
+      "raw_forced_envelope": {
+        "acoustic_end_frame_exclusive": 251,
+        "acoustic_start_frame": 29,
+        "local_end_s": 5.02,
+        "local_start_s": 0.58,
+        "master_end_s": 942.3199999999999,
+        "master_start_s": 937.88
+      }
+    },
+    {
+      "alignment_status": "UNVERIFIED",
+      "assessment": "UNRESOLVED",
+      "candidate_interval": null,
+      "id": "user_presence_confirmed_only",
+      "quote": "fill an account before the final payer had finished paying",
+      "raw_forced_envelope": {
+        "acoustic_end_frame_exclusive": 251,
+        "acoustic_start_frame": 85,
+        "local_end_s": 5.02,
+        "local_start_s": 1.7,
+        "master_end_s": 942.3199999999999,
+        "master_start_s": 939.0
+      }
+    }
+  ],
+  "additional_diagnostic_anomalies": [
+    {
+      "word": "PAYER",
+      "source_text": "PAYER",
+      "same_emission_greedy_text": "PAIR",
+      "interpretation": "Lexical/spelling model disagreement. Not proof of different spoken audio; no alias introduced.",
+      "minimum_forced_nonblank_probability": 0.011077121534542187,
+      "lowest_character_mean_probability": 0.011077121534542187
+    },
+    {
+      "word": "PAYING",
+      "forced_final_G_frames_half_open": [
+        247,
+        251
+      ],
+      "forced_final_G_mean_probability": 0.4965996419421653,
+      "minimum_forced_nonblank_probability": 2.4829302220955793e-05,
+      "interpretation": "Descriptive low-probability raw forced tail, not a new confidence threshold or proof of clipping; no repair."
+    }
+  ],
+  "prior_weak_terminal_BORROWING": "Old separate excerpt/occurrence remains rejected/unresolved and byte-preserved. New interior BORROWING is not its repair.",
+  "user_confirmation_scope": "Only presence of the previously confirmed phrase, not full transcript or word/phrase boundaries.",
+  "alignment_status": "UNVERIFIED",
+  "production_ready": false,
+  "publish_ready": false
+}

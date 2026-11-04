@@ -1,0 +1,31 @@
+{
+  "extension_version": "0.1.0",
+  "status": "DRAFT",
+  "publish_ready": false,
+  "feature_id": "REPLACE_CANDIDATE",
+  "upstream_commit": "7ba4dcf8ebe1626b00baa41e1f2478113719b60b",
+  "source_refs": [],
+  "target_environment": {},
+  "approved_dependency_changes": [],
+  "existing_window_entity_refs": [],
+  "protected_scope": [
+    "narration",
+    "claims",
+    "span_ids",
+    "values_units_scales",
+    "sync",
+    "locks",
+    "dependency_pins"
+  ],
+  "api_probe": "NOT_PERFORMED",
+  "studio_edit_test": "NOT_PERFORMED",
+  "standalone_render_test": "NOT_PERFORMED",
+  "parent_render_test": "NOT_PERFORMED",
+  "fractional_seek_test": "NOT_PERFORMED",
+  "source_decoded_holds": "NOT_PERFORMED",
+  "media_hashes": {},
+  "cost_measurement": "NOT_PERFORMED",
+  "rollback": null,
+  "independent_AI1_review": "NOT_PERFORMED",
+  "user_style_approval": "NOT_PERFORMED"
+}

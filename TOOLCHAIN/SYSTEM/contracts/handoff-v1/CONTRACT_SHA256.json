@@ -1,0 +1,15 @@
+{
+  "files": {
+    "README.md": "3885195c9a064f870db7359426416efcec3955028c5a0dd5846735c94120150b",
+    "accepted-timing.schema.json": "5de643deeab5ce45a1c6042b550431160cd36e3f1ed8ee350bb64e7d2f429f9f",
+    "episode.schema.json": "9da3548208c9dc37c599d1bc94a45205c4b59bb35bc87a5734b45762094adb5d",
+    "ledger.schema.json": "ec20e5e5d8771dfe578f186cdda62e99059a6707757d0a9e7c4fb7b53804869f",
+    "manifest.schema.json": "c29aee8c439db4afc2bc62044577b1964deea7c8fec27464671a6eb0c315bacc",
+    "owner-timing.schema.json": "68143122e27287fc3ae879e7517584013b11d3e895600e3f35142b2ba8c7ca9f",
+    "shots.schema.json": "c5c45b664287210a7da6a2bbf5634468e5e72a03c4de4bb52336836acd0ee806",
+    "spans.schema.json": "7d1f2b9dad89a5d47ee2e9e8b8ccc0f71f230e1215123f075c1f1fd9381a3571",
+    "words.schema.json": "eb9d35116591c90eb6171e501bcfc5a8bba2d2fe07a72e30855a6cd5b1002655"
+  },
+  "frozen_milestone": "V31-M1",
+  "schema": "timeledger.studio-handoff.v1"
+}

@@ -1,0 +1,110 @@
+"""Active TimeLedger front-half commands. Render remains legacy, not deleted."""
+from front_common import *
+import argparse,datetime,sys,uuid,traceback
+
+def init(root,slug,episode):
+ require(re.fullmatch('[a-z0-9]+(?:-[a-z0-9]+)*',slug) and episode>0,'Lowercase slug and positive episode number required')
+ p=Path(root).absolute();require(not p.exists() or not any(p.iterdir()),'front init requires a new empty project; never relabel an existing episode')
+ run='RUN-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%d')+'-'+slug+'-e'+str(episode)
+ from project_workflow import fresh_identity
+ c={**fresh_identity(),'schema':'ledger.project-workflow.v1','front_policy':POLICY,'run_key':run,'language':'en','host':'04_REMOTION_EPISODE','storyboard':'AUDIO_HANDOFF/spans.json','inputs':[],'authoritative':{},'policy':{'automatic_paid_calls':False,'automatic_model_retry':False,'render_path':'RETIRED; use separate studio after verified handoff'}}
+ publish_dir(p,{'PROJECT.json':encode(c)})
+ from front_safety import finish_stage,new_epoch
+ new_epoch(p);return finish_stage(p,'init',{'status':'CREATED','run_key':run,'project_id':c['authorization_origin']['project_id']})
+
+def parser():
+ p=argparse.ArgumentParser(description='Active front only: research, draft, ledger, Text Lock, owner audio/timing, studio handoff. No render.')
+ s=p.add_subparsers(dest='cmd',required=True)
+ q=s.add_parser('init');q.add_argument('project');q.add_argument('--slug',required=True);q.add_argument('--episode',type=int,required=True)
+ q=s.add_parser('setup');q.add_argument('--fetch',action='store_true');q.add_argument('--verify',action='store_true')
+ q=s.add_parser('ledger');q.add_argument('action',choices=['create']);q.add_argument('project');q.add_argument('--spec',required=True)
+ q=s.add_parser('quantities-review');q.add_argument('--ledger',required=True);q.add_argument('--out',required=True)
+ for name,arg in [('draft','spec'),('review','answer'),('carry-review','old-review')]:
+  q=s.add_parser(name);q.add_argument('project');q.add_argument('--'+arg,required=True)
+ q=s.add_parser('prepare-review');q.add_argument('project');q.add_argument('--message-file',required=True);q.add_argument('--reviewer-id',required=True);q.add_argument('--intent-ref',required=True);q.add_argument('--out',required=True)
+ for name in ('text-lock','doctor'):q=s.add_parser(name);q.add_argument('project')
+ q=s.add_parser('consent');q.add_argument('project');q.add_argument('--message',required=True);q.add_argument('--intent-ref',required=True);q.add_argument('--quota-units',type=int,required=True)
+ q=s.add_parser('checkpoint');q.add_argument('project');q.add_argument('--stage',default='manual')
+ q=s.add_parser('handoff');q.add_argument('project');q.add_argument('--out',required=True)
+ q=s.add_parser('restore');q.add_argument('archive');q.add_argument('--into',required=True);q.add_argument('--overwrite',action='store_true');q.add_argument('--research-db')
+ q=s.add_parser('research');q.add_argument('action',choices=['plan','run','bind','status','reference']);q.add_argument('project');q.add_argument('--config');q.add_argument('--pack')
+ q=s.add_parser('audio');q.add_argument('project');q.add_argument('action',choices=['export','intake','align','confirm']);q.add_argument('--package',default='OWNER_AUDIO');q.add_argument('--message');q.add_argument('--results');q.add_argument('--all-pass',action='store_true');q.add_argument('--timing-report')
+ return p
+
+def dispatch(a):
+ import front_safety as S,front_text as T,front_quantities as Q,front_research as R
+ if a.cmd=='init':return init(a.project,a.slug,a.episode)
+ if a.cmd=='setup':return R.setup(a.fetch)
+ if a.cmd=='quantities-review':return Q.review_legacy(a.ledger,a.out)
+ if a.cmd=='restore':return S.restore(a.archive,a.into,a.overwrite,a.research_db)
+ root=Path(a.project).absolute()
+ if a.cmd=='doctor':return S.doctor(root)
+ if a.cmd=='checkpoint':return S.create(root,a.stage)
+ if a.cmd=='consent':return S.consent(root,a.message,a.intent_ref,a.quota_units)
+ project(root)
+ if a.cmd=='handoff':
+  d=S.doctor(root);require(d['status']=='READY_FOR_HANDOFF','Front doctor blocked: '+json.dumps(d['missing']))
+  from front_handoff_v2 import export
+  c=project(root);result=export(root,a.out,c['front_handoff_ledger']['file']);return S.finish_stage(root,'handoff',result)
+ if a.cmd=='ledger':return Q.create_ledger(root,a.spec)
+ if a.cmd=='draft':return T.draft(root,a.spec)
+ if a.cmd=='prepare-review':return T.prepare_review_answer(root,a.message_file,a.reviewer_id,a.intent_ref,a.out)
+ if a.cmd=='review':return T.record_review(root,a.answer)
+ if a.cmd=='carry-review':return T.mechanical_carry(root,a.old_review)
+ if a.cmd=='text-lock':return T.lock(root)
+ if a.cmd=='research':
+  if a.action=='reference':
+   from current_consent import accounting_reference
+   return accounting_reference(root)
+  if a.action=='plan':require(a.config,'--config required');return R.plan(root,a.config)
+  if a.action=='run':return R.run(root)
+  if a.action=='bind':require(a.pack,'--pack required');return R.bind(root,a.pack)
+  return R.round_state(root)
+ if a.cmd=='audio':
+  from audioflow import owner_audio as O
+  if a.action=='export':result=O.export(root)
+  else:
+   S.require_consent(root)
+   if a.action=='intake':
+    from front_audio import intake
+    result=intake(root,a.package)
+   elif a.action=='align':result=O.align(root)
+   else:
+    from front_audio import confirm
+    result=confirm(root,message=a.message,results=a.results,all_pass=a.all_pass,timing_report=a.timing_report)
+  return S.finish_stage(root,'timing' if a.action=='confirm' else 'audio',result)
+ raise ValueError('Unsupported front command')
+
+def failure(a,error,code):
+ """No credentials/CLI values. Restore rejection must not mutate the target."""
+ import runlog
+ message=str(error)
+ for key,value in os.environ.items():
+  if value and len(value)>=6 and any(t in key.upper() for t in ('KEY','TOKEN','PASSWORD','SECRET')):message=message.replace(value,'[REDACTED]')
+ message=re.sub(r'AIza[0-9A-Za-z_-]{20,}','[REDACTED]',message)
+ detail={'exit_code':code,'error_type':type(error).__name__,'error_text':message,'command':'front '+getattr(a,'cmd','parse')}
+ root=Path(getattr(a,'project',''))
+ if getattr(a,'cmd',None)!='restore' and getattr(a,'project',None) and (root/'PROJECT.json').is_file():
+  try:
+   runlog.append_step(root,detail['command'],'rejected',detail=detail)
+   from front_safety import create
+   detail['failure_checkpoint']=create(root,'manual');return detail
+  except (ValueError,OSError) as secondary:detail['logging_error']=type(secondary).__name__
+ dest=Path(os.environ.get('LEDGER_FRONT_FAILURE_LOG',str(ROOT.parent/'FRONT_FAILURES.jsonl')));dest.parent.mkdir(parents=True,exist_ok=True)
+ with dest.open('a') as f:f.write(json.dumps(detail,ensure_ascii=False)+'\n');f.flush();os.fsync(f.fileno())
+ return detail
+
+def main(argv=None):
+ # Argparse rejects invalid commands before any project write; keep error/exit code
+ # in the external log without storing raw argument values (which may be private).
+ a=argparse.Namespace(cmd='parse')
+ try:
+  a=parser().parse_args(argv);d=dispatch(a)
+  blocked=d.get('owner_review_ready') is False or d.get('status') in ('BLOCKED','FAIL','MISSING','SHOTS_BLOCKED') or d.get('result')=='FAIL'
+  if blocked:failure(a,ValueError('Command did not pass; see returned complete report'),2)
+  print(encode(d).decode(),end='');return 2 if blocked else 0
+ except SystemExit as e:
+  if e.code:failure(a,ValueError('Invalid command arguments; see argparse error'),int(e.code))
+  return e.code
+ except Exception as e:
+  d=failure(a,e,2);print(encode({'status':'FAIL',**d}).decode(),end='',file=sys.stderr);return 2

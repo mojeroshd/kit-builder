@@ -1,0 +1,22 @@
+{
+  "status": "DRAFT",
+  "contract_version": "0.1.0",
+  "run_key": "REPLACE",
+  "window_refs": [],
+  "existing_selected_module_refs": [],
+  "capability_id": "REPLACE_FROM_SUPPLEMENTAL_CATALOG",
+  "gap_and_existing_alternative_rationale": "REPLACE",
+  "authoritative_plan_ref": "src/data/motion-plan.json",
+  "asset_catalog_refs": [],
+  "data_scale_refs": [],
+  "source_claim_span_refs": [],
+  "artifact_version_commit_license_notice_hash_refs": [],
+  "compatibility_and_install_authorization_ref": null,
+  "actual_render_evidence_refs": [],
+  "source_decoded_hold_refs": [],
+  "AI2_self_QA": "NOT_RUN",
+  "AI1_actual_media_review": "NOT_PERFORMED",
+  "user_scope_approval": "NOT_RECORDED",
+  "publish_ready": false,
+  "purpose": "POINTERS_ONLY_NOT_ENTITY_CLAIM_ASSET_REGISTRY_OR_EXECUTABLE_GATE"
+}

@@ -1,0 +1,22 @@
+{
+  "status": "DRAFT",
+  "baseline_source_sha256": null,
+  "baseline_media_sha256": null,
+  "issue": "REPLACE_OBSERVATION",
+  "evidence_tier": "REPLACE_technical_reviewer_returning-viewer_blind-viewer",
+  "hypothesis": "REPLACE_ONE_FACTOR",
+  "allowed_changes": [],
+  "protected_scope": [
+    "narration",
+    "span_ids",
+    "claims",
+    "values_units_scales",
+    "locks",
+    "dependency_pins"
+  ],
+  "actual_changes": [],
+  "single_factor_AB": false,
+  "retest_evidence": [],
+  "independent_AI1_review": "NOT_PERFORMED",
+  "publish_ready": false
+}

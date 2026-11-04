@@ -1,0 +1,12 @@
+{
+  "result": "PASS",
+  "exactHeldFrames": 100,
+  "frames": 300,
+  "orderIndependentState": true,
+  "identities": [
+    "square",
+    "circle",
+    "triangle"
+  ],
+  "scope": "Pure state checks, not viewer comprehension"
+}

@@ -1,0 +1,160 @@
+// Supported finite SVG surface only; structural evidence, never acoustic/visual approval.
+const fs=require('fs'),path=require('path'),ts=require('./vendor/typescript/typescript.js');
+const root=path.resolve(process.argv[2]),input=JSON.parse(fs.readFileSync(0,'utf8')),out={errors:[],files:{}};
+function scalar(n,env){
+ if(!n)return null;if(ts.isStringLiteralLike(n))return n.text;if(ts.isNumericLiteral(n))return Number(n.text);
+ if(ts.isJsxExpression(n)||ts.isParenthesizedExpression(n))return scalar(n.expression,env);
+ if(ts.isPrefixUnaryExpression(n)){const v=scalar(n.operand,env);return typeof v==='number'?(n.operator===ts.SyntaxKind.MinusToken?-v:n.operator===ts.SyntaxKind.PlusToken?v:null):null;}
+ if(ts.isPropertyAccessExpression(n)){const obj=scalar(n.expression,env);return obj&&typeof obj==='object'?obj[n.name.text]??null:null;}
+ if(ts.isIdentifier(n))return env[n.text]??null;
+ if(ts.isBinaryExpression(n)){
+  const a=scalar(n.left,env),b=scalar(n.right,env);if(typeof a!=='number'||typeof b!=='number')return null;
+  switch(n.operatorToken.kind){case ts.SyntaxKind.PlusToken:return a+b;case ts.SyntaxKind.MinusToken:return a-b;case ts.SyntaxKind.AsteriskToken:return a*b;case ts.SyntaxKind.SlashToken:return a/b;}
+ }return null;
+}
+const queue=[...input.files],seen=new Set(),scenes=new Set(input.scene_files||[]);
+for(let qi=0;qi<queue.length;qi++){
+ const file=queue[qi];if(seen.has(file))continue;seen.add(file);
+ if(seen.size>256){out.errors.push('finite SVG import graph exceeds 256 modules');break;}
+ if(!input.covered.includes(file)){out.errors.push('uncaptured SVG module '+file);continue;}
+
+ const isScene=scenes.has(file);
+ const text=fs.readFileSync(path.join(root,file),'utf8'),sf=ts.createSourceFile(file,text,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
+ const result={motions:[],motionAdapter:false,errors:sf.parseDiagnostics.map(x=>ts.flattenDiagnosticMessageText(x.messageText,' ')),rects:[],reveals:[],tags:[],imports:[],revealAdapter:false},env={};
+ let revealImported=false,motionImported=false;
+ for(const statement of sf.statements)if(ts.isImportDeclaration(statement)&&statement.importClause?.namedBindings&&ts.isNamedImports(statement.importClause.namedBindings)){
+  for(const spec of statement.importClause.namedBindings.elements){if(!spec.isTypeOnly&&!statement.importClause.isTypeOnly&&statement.moduleSpecifier.text==='./Visual'){if(spec.name.text==='Reveal'&&(spec.propertyName||spec.name).text==='Reveal')revealImported=true;if(spec.name.text==='Motion'&&!spec.propertyName)motionImported=true;}}
+ }
+ const revealLocals=[];function localBindings(n){if(ts.isVariableDeclaration(n)&&ts.isIdentifier(n.name)&&n.name.text==='Reveal')revealLocals.push(n);if((ts.isParameter(n)||ts.isBindingElement(n)||ts.isFunctionDeclaration(n)||ts.isClassDeclaration(n))&&n.name&&ts.isIdentifier(n.name)&&n.name.text==='Reveal')revealLocals.push(n);ts.forEachChild(n,localBindings);}localBindings(sf);
+ if(file!=='src/scenes/Visual.tsx'&&revealLocals.length)result.errors.push('shadowed/rebound Reveal adapter');
+ const compact=n=>n.getText(sf).replace(/\s+/g,'');
+ const template=fs.readFileSync(path.join(__dirname,'../profiles/authored-svg/Visual.motion.tsx'),'utf8');
+ const templateSf=ts.createSourceFile('canonical.tsx',template,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
+ let canonicalReveal='',canonicalMotion='';function findMotion(n){if(ts.isVariableDeclaration(n)&&ts.isIdentifier(n.name)&&n.name.text==='Reveal')canonicalReveal=n.initializer.getText(templateSf).replace(/\s+/g,'');if(ts.isVariableDeclaration(n)&&ts.isIdentifier(n.name)&&n.name.text==='Motion')canonicalMotion=n.initializer.getText(templateSf).replace(/\s+/g,'');ts.forEachChild(n,findMotion);}findMotion(templateSf);
+ function withinFiniteMotion(n){if(file!=='src/scenes/Visual.tsx')return false;for(let a=n.parent;a;a=a.parent)if(ts.isVariableDeclaration(a)&&ts.isIdentifier(a.name)&&a.name.text==='Motion')return !!a.initializer&&compact(a.initializer)===canonicalMotion;return false;}
+ function motionParents(n){const list=[];for(let a=n.parent;a;a=a.parent)if(ts.isJsxElement(a)&&a.openingElement.tagName.getText(sf)==='Motion')list.push(a);return list;}
+ const motionLocals=[];function motionBindings(n){if((ts.isVariableDeclaration(n)||ts.isFunctionDeclaration(n)||ts.isClassDeclaration(n)||ts.isParameter(n)||ts.isBindingElement(n))&&n.name&&ts.isIdentifier(n.name)&&n.name.text==='Motion')motionLocals.push(n);ts.forEachChild(n,motionBindings);}motionBindings(sf);
+ if(file!=='src/scenes/Visual.tsx'&&motionLocals.length)result.errors.push('shadowed/rebound Motion adapter');
+
+ function withinFiniteReveal(n){
+  if(file!=='src/scenes/Visual.tsx')return false;
+  for(let a=n.parent;a;a=a.parent)if(ts.isVariableDeclaration(a)&&ts.isIdentifier(a.name)&&a.name.text==='Reveal')return a.initializer&&[canonicalReveal,'({at,children})=>{constf=useCurrentFrame();return<gopacity={progress(f,at)}>{children}</g>}'].includes(compact(a.initializer));
+  return false;
+ }
+ function withinFiniteProgress(n){
+  if(file!=='src/scenes/Visual.tsx')return false;
+  for(let a=n.parent;a;a=a.parent)if(ts.isVariableDeclaration(a)&&ts.isIdentifier(a.name)&&a.name.text==='progress')return a.initializer&&compact(a.initializer)==='(f:number,a:number,n=15)=>Math.max(0,Math.min(1,(f-a)/n))';
+  return false;
+ }
+ // Only this exact pass-through subtree is exempt from unresolved children checks.
+ // No filename, export name or initial-queue membership exempts other implementations.
+ function withinPlainWrapper(n){
+  for(let a=n.parent;a;a=a.parent)if(ts.isVariableDeclaration(a)&&ts.isIdentifier(a.name)&&['Frame','Canvas'].includes(a.name.text))return !!a.initializer&&compact(a.initializer)==='({children})=><g>{children}</g>';
+  return false;
+ }
+ function walk(n){
+  if(ts.isExportDeclaration(n)&&n.moduleSpecifier)result.errors.push('SVG helper re-export indirection unsupported; import the finite implementation directly');
+  if(ts.isImportEqualsDeclaration(n))result.errors.push('import-equals outside supported finite SVG surface');
+  if(ts.isNewExpression(n))result.errors.push('constructor outside supported finite SVG surface');
+  if(ts.isIdentifier(n)&&n.text==='useCurrentFrame'&&!ts.isImportSpecifier(n.parent)&&!withinFiniteReveal(n)&&!withinFiniteMotion(n))result.errors.push('frame dependency outside exact finite Reveal subtree');
+  if(ts.isImportDeclaration(n)&&ts.isStringLiteralLike(n.moduleSpecifier)){
+   result.imports.push({from:n.moduleSpecifier.text,clause:n.importClause?.getText(sf)||''});
+   const spec=n.moduleSpecifier.text;
+   if(!n.importClause?.isTypeOnly && spec.startsWith('.') && !spec.endsWith('.json')){
+    const base=path.resolve(root,path.dirname(file),spec),target=[base,...['.tsx','.ts','.jsx','.js'].map(e=>base+e),path.join(base,'index.tsx'),path.join(base,'index.ts')].find(p=>fs.existsSync(p)&&fs.statSync(p).isFile());
+    if(!target||!target.startsWith(root+path.sep)||fs.realpathSync(target)!==target)result.errors.push('unresolved/unsafe SVG helper '+spec);
+    else {
+     const rel=path.relative(root,target).split(path.sep).join('/');
+     if(rel!=='src/ProductionCue.tsx')queue.push(rel);
+    }
+   }else if(!n.importClause?.isTypeOnly && !spec.startsWith('.') && !['react','remotion'].includes(spec))result.errors.push('unsupported external SVG helper '+spec);
+
+   if(n.moduleSpecifier.text==='remotion'){
+    const b=n.importClause?.namedBindings;
+    if(!b||!ts.isNamedImports(b)||n.importClause?.name||b.elements.some(x=>x.propertyName||!['useCurrentFrame','getInputProps'].includes(x.name.text)))result.errors.push('unsupported/aliased Remotion hook import in finite SVG surface');
+   }
+   if(n.importClause?.name&&n.moduleSpecifier.text.endsWith('.json')){
+    const p=path.resolve(root,path.dirname(file),n.moduleSpecifier.text);
+    if(!p.startsWith(root+path.sep)||!input.covered.includes(path.relative(root,p).split(path.sep).join('/')))result.errors.push('uncaptured JSON input');else env[n.importClause.name.text]=JSON.parse(fs.readFileSync(p,'utf8'));
+   }
+  }
+  if(ts.isCallExpression(n)){
+   const s=n.expression.getText(sf);if(!withinFiniteReveal(n)&&!withinFiniteMotion(n)&&!withinFiniteProgress(n)&&!(s==='getInputProps'&&n.arguments.length===0&&file==='src/scenes/Visual.tsx'))result.errors.push('call outside supported finite SVG adapters: '+s);if(s==='require'||n.expression.kind===ts.SyntaxKind.ImportKeyword)result.errors.push('dynamic module access outside supported finite SVG surface');if(s==='useCurrentFrame'&&!withinFiniteReveal(n)&&!withinFiniteMotion(n))result.errors.push('frame-dependent scene expression outside supported finite adapters');if(/(?:^|\.)(?:random|now|requestAnimationFrame|setTimeout|setInterval)$/.test(s))result.errors.push('wall-clock/random/async motion forbidden: '+s);
+  }
+  if(ts.isPropertyAssignment(n)&&['animation','animationName','transition','transform'].includes(n.name.getText(sf).replace(/["']/g,'')))result.errors.push('CSS motion/transform outside fixed reading contract');
+  if(ts.isVariableDeclaration(n)&&ts.isIdentifier(n.name)&&n.name.text==='progress'){
+   result.progress=compact(n.initializer)==='(f:number,a:number,n=15)=>Math.max(0,Math.min(1,(f-a)/n))';
+  }
+  if(ts.isVariableDeclaration(n)&&ts.isIdentifier(n.name)&&n.name.text==='Reveal'){
+   result.reveal=[canonicalReveal,'({at,children})=>{constf=useCurrentFrame();return<gopacity={progress(f,at)}>{children}</g>}'].includes(compact(n.initializer));
+  }
+  if(ts.isVariableDeclaration(n)&&ts.isIdentifier(n.name)&&n.name.text==='Motion')result.motionAdapter=!!n.initializer&&!!(n.parent.flags&ts.NodeFlags.Const)&&compact(n.initializer)===canonicalMotion;
+  const opening=ts.isJsxElement(n)?n.openingElement:ts.isJsxSelfClosingElement(n)?n:null;
+  if(opening){
+   const tag=opening.tagName.getText(sf);result.tags.push(tag);const attrs={};
+   const underMotion=motionParents(n).length>0;
+   if(!new Set(['Motion','Arrow','Bike','Bond','Canvas','Car','Envelope','Factory','Frame','Gear','House','Label','Mailbox','PreviewNotice','ProductionCue','Pump','Receipt','Reveal','Road','Tire','Toll','Treasury','circle','defs','g','marker','path','rect','svg','text','line','polyline','polygon','ellipse','tspan']).has(tag))result.errors.push('unsupported component in fixed SVG plane: '+tag);
+   for(const a of opening.attributes.properties){if(ts.isJsxSpreadAttribute(a)){result.errors.push('spread JSX outside supported finite surface');continue;}const k=a.name.getText(sf);if(k in attrs)result.errors.push('duplicate JSX attribute');attrs[k]=scalar(a.initializer,env);}
+   if(['animate','animateTransform','animateMotion','foreignObject'].includes(tag))result.errors.push('unsupported SVG motion/foreignObject');
+   if(['Label','text'].includes(tag)&&('transform' in attrs))result.errors.push('transformed reading label unsupported');
+   if(underMotion&&!new Set(['g','path','rect','circle','line','polyline','polygon','ellipse']).has(tag))result.errors.push('Motion children must be scene-owned literal SVG art, never reading labels, nested motion or opaque components');
+   if(tag==='Motion'){
+    if(file==='src/scenes/Visual.tsx'||!isScene||!motionImported)result.errors.push('Motion must be directly owned by a scene and bind canonical ./Visual import');
+    const allowed=new Set(['start','frames','kind','from','to','crossFrom','crossTo','pivotX','pivotY','entity','action']);
+    if(Object.keys(attrs).some(k=>!allowed.has(k)))result.errors.push('Unknown Motion prop');
+    const nums=['start','frames','from','to','crossFrom','crossTo','pivotX','pivotY'];
+    if(nums.some(k=>k in attrs&&(typeof attrs[k]!=='number'||!Number.isFinite(attrs[k]))))result.errors.push('Literal finite Motion values required');
+    if(!Number.isInteger(attrs.start)||attrs.start<0||!Number.isInteger(attrs.frames)||attrs.frames<1||typeof attrs.from!=='number'||typeof attrs.to!=='number')result.errors.push('Finite integer Motion timing and explicit from/to required');
+    if(!['translate','rotate','scale','draw'].includes(attrs.kind))result.errors.push('Unsupported Motion kind');
+    if(attrs.from===attrs.to&&(attrs.kind!=='translate'||(attrs.crossFrom||0)===(attrs.crossTo||0)))result.errors.push('No-op Motion is not narrative action');
+    if(attrs.kind==='scale'&&(attrs.from<=0||attrs.to<=0))result.errors.push('Positive finite scale required');
+    if(attrs.kind==='draw'&&(attrs.from!==0||attrs.to!==1))result.errors.push('Draw must reveal normalized path 0 to1');
+    if(ts.isJsxSelfClosingElement(n)||!n.children.some(c=>ts.isJsxElement(c)||ts.isJsxSelfClosingElement(c)))result.errors.push('Motion requires actual scene-owned SVG art');
+    let artwork=false;
+    function actualArt(c,hidden=false){
+     const op=ts.isJsxElement(c)?c.openingElement:ts.isJsxSelfClosingElement(c)?c:null;
+     if(op){const tag=op.tagName.getText(sf),a=Object.fromEntries(op.attributes.properties.filter(ts.isJsxAttribute).map(x=>[x.name.getText(sf),scalar(x.initializer,env)]));
+      hidden=hidden||a.opacity===0||a.opacity==='0'||a.visibility==='hidden'||a.display==='none';
+      if(!hidden&&((tag==='circle'&&Number(a.r)>0)||(tag==='rect'&&Number(a.width)>0&&Number(a.height)>0)||(tag==='ellipse'&&Number(a.rx)>0&&Number(a.ry)>0)||(tag==='path'&&typeof a.d==='string'&&/[LlHhVvCcSsQqTtAa]/.test(a.d))||(['polygon','polyline'].includes(tag)&&typeof a.points==='string'&&a.points.trim().split(/[ ,]+/).length>=4)||(tag==='line'&&(a.x1!==a.x2||a.y1!==a.y2))))artwork=true;
+     }
+     ts.forEachChild(c,x=>actualArt(x,hidden));
+    }
+    if(ts.isJsxElement(n))for(const child of n.children)actualArt(child);
+    if(!artwork)result.errors.push('Motion needs nonempty nonhidden SVG artwork, not an empty group or zero-size token');
+    if(typeof attrs.entity!=='string'||!attrs.entity||typeof attrs.action!=='string'||!attrs.action)result.errors.push('Motion requires literal entity and narrative action bindings');
+    result.motions.push({start:attrs.start,end:attrs.start+attrs.frames,kind:attrs.kind,entity:attrs.entity,action:attrs.action});
+   }
+   if(underMotion){
+    for(const parent of motionParents(n)){
+     const a=Object.fromEntries(parent.openingElement.attributes.properties.filter(ts.isJsxAttribute).map(a=>[a.name.getText(sf),scalar(a.initializer,env)]));
+     if(a.kind==='draw'&&tag!=='g'&&(tag!=='path'||attrs.pathLength!==1||attrs.fill!=='none'||typeof attrs.stroke!=='string'))result.errors.push('Draw owns only unfilled stroked paths with pathLength1');
+    }
+   }
+   if(tag==='Reveal'){if(file!=='src/scenes/Visual.tsx'&&!revealImported)result.errors.push('Reveal must bind to canonical ./Visual import');if(!Number.isInteger(attrs.at)||attrs.at<0)result.errors.push('literal finite Reveal.at required');else result.reveals.push([attrs.at,attrs.at+15]);}
+   if(!withinFiniteReveal(n)&&!withinFiniteMotion(n)){
+    const sensitive=new Set(['transform','opacity','visibility','display','clipPath','mask','filter','x','y','width','height','d','points','r','cx','cy','style']);
+    for(const a of opening.attributes.properties){if(!ts.isJsxAttribute(a))continue;const k=a.name.getText(sf);if(!sensitive.has(k))continue;
+     if(k==='transform')result.errors.push('scene transform outside fixed quantitative reading plane');
+     else if(k==='style')result.errors.push('scene style outside supported fixed reading adapters');
+     else if(a.initializer&&scalar(a.initializer,env)===null)result.errors.push('unresolved geometry/visibility attribute '+k);
+    }
+   }
+   if(tag==='rect')result.rects.push({...Object.fromEntries(['x','y','width','height'].map(k=>[k,typeof attrs[k]==='string'?Number(attrs[k]):attrs[k]])),motionOwned:underMotion});
+   if(tag==='svg'&&(attrs.viewBox!=='0 0 1920 1080'||Number(attrs.width)!==1920||Number(attrs.height)!==1080))result.errors.push('fixed SVG layout plane required');
+  }
+  ts.forEachChild(n,walk);
+ }walk(sf);
+ if(!isScene){
+  if(result.rects.length||result.reveals.length||result.motions.length)result.errors.push('unsupported helper geometry/reveal ownership; keep quantitative rects and timed reveals in the owning scene');
+  function readable(n){
+   if(withinFiniteReveal(n)||withinFiniteMotion(n)||withinPlainWrapper(n))return;
+   if(ts.isJsxExpression(n)&&(ts.isJsxElement(n.parent)||ts.isJsxFragment(n.parent))){const v=scalar(n,env);if(v===null||typeof v==='number'||typeof v==='string'&&/\d/.test(v))result.errors.push('dynamic/numeric helper child requires explicit scene ownership');}
+   if(ts.isJsxText(n)&&/\d/.test(n.text))result.errors.push('numeric JSX in helper requires scene-owned ProductionCue');
+   if(ts.isJsxAttribute(n)&&['text','label','value','children'].includes(n.name.getText(sf))){const v=scalar(n.initializer,env);if(v===null||typeof v==='number'||typeof v==='string'&&/\d/.test(v))result.errors.push('numeric label in helper requires scene-owned ProductionCue');}
+   ts.forEachChild(n,readable);
+  }readable(sf);
+ }
+ result.revealAdapter=!!result.progress&&!!result.reveal;out.files[file]=result;
+ out.errors.push(...result.errors.map(x=>file+': '+x));
+}
+console.log(JSON.stringify(out));process.exit(out.errors.length?1:0);

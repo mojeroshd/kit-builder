@@ -1,0 +1,192 @@
+{
+  "$id": "urn:timeledger:studio-handoff:v2:ledger",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "claims": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "claim_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "contradictions": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidence_status": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "limitations": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "original_fields": {
+            "additionalProperties": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "type": "object"
+          },
+          "quantities": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "amount",
+                        "date",
+                        "year",
+                        "count",
+                        "percentage",
+                        "other"
+                      ]
+                    },
+                    "literal": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "unit": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "value": {
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "value",
+                    "unit",
+                    "literal"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scope_basis": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sentence_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sentence_text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "shot_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "source": {
+            "additionalProperties": false,
+            "properties": {
+              "capture_files": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "capture_sha256": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "locator": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "refs": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "urls": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "refs",
+              "urls",
+              "capture_files",
+              "capture_sha256",
+              "locator"
+            ],
+            "type": "object"
+          },
+          "source_row": {
+            "minimum": 2,
+            "type": "integer"
+          },
+          "text": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "claim_id",
+          "text",
+          "source",
+          "limitations",
+          "quantities",
+          "evidence_status",
+          "scope_basis",
+          "contradictions",
+          "sentence_id",
+          "sentence_text",
+          "source_row",
+          "original_fields",
+          "shot_ids"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "schema": {
+      "const": "timeledger.studio-handoff.v2.ledger"
+    }
+  },
+  "required": [
+    "schema",
+    "claims"
+  ],
+  "type": "object"
+}

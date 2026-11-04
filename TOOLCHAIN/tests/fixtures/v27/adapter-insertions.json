@@ -1,0 +1,66 @@
+{
+  "SYSTEM/assets/production/profiles/authored-svg/Visual.motion.tsx": {
+    "original_sha256": "f94b39af40df0e6928c4ddb7f9a580c51748f76caff7585f9a87d1da40c1a28c",
+    "parent_file": "Visual.motion.tsx.parent.txt",
+    "edits": [
+      {
+        "before": "",
+        "after": "\n// Short nonquantitative editorial headline; exact scanner-owned finite exception.\nexport const TitleReveal=({id,text,start,frames,x,y,width,height,fontSize,fill,fontWeight=700}:{id:string;text:string;start:number;frames:number;x:number;y:number;width:number;height:number;fontSize:number;fill:string;fontWeight?:number})=>{\n const f=useCurrentFrame();const p=Math.max(0,Math.min(1,(f-start)/frames));const q=p*p*(3-2*p);\n return <g><defs><clipPath id={id}><rect x={x} y={y-height} width={width} height={height+8}/></clipPath></defs><g clipPath={`url(#${id})`}><text x={x} y={y} fill={fill} fontSize={fontSize} fontWeight={fontWeight} opacity={p} transform={`translate(0 ${(1-q)*height})`}>{text}</text></g></g>;\n};\n// Head and shaft share one tip, with no disconnected early arrowhead.\nexport const FlowArrow=({start,frames,x1,y1,x2,y2,stroke,entity,action}:{start:number;frames:number;x1:number;y1:number;x2:number;y2:number;stroke:string;entity:string;action:string})=>{\n const f=useCurrentFrame();const p=Math.max(0,Math.min(1,(f-start)/frames));const q=p*p*(3-2*p);\n const dx=x2-x1,dy=y2-y1;const length=Math.sqrt(dx*dx+dy*dy);const ux=dx/length,uy=dy/length;\n const tx=x1+dx*q,ty=y1+dy*q;const size=Math.min(16,length*q);\n return <g opacity={p>0?1:0} fill=\"none\" stroke={stroke} strokeWidth={4} strokeLinecap=\"round\" strokeLinejoin=\"round\"><line x1={x1} y1={y1} x2={tx} y2={ty}/><path d={`M ${tx-ux*size-uy*size*.6} ${ty-uy*size+ux*size*.6} L ${tx} ${ty} L ${tx-ux*size+uy*size*.6} ${ty-uy*size-ux*size*.6}`}/></g>;\n};\n"
+      }
+    ]
+  },
+  "SYSTEM/runtime/production/tools/svg-structure-scan.cjs": {
+    "original_sha256": "2e94da7fa1258e632387630cba6f3a3f32d541b17ce0dff82fd11a58bb4452ba",
+    "parent_file": "svg-structure-scan.cjs.parent.txt",
+    "edits": [
+      {
+        "before": "",
+        "after": " const extraNames=['TitleReveal','FlowArrow'];const canonicalExtras={};\n function findExtras(n){if(ts.isVariableDeclaration(n)&&ts.isIdentifier(n.name)&&extraNames.includes(n.name.text))canonicalExtras[n.name.text]=n.initializer.getText(templateSf).replace(/\\s+/g,'');ts.forEachChild(n,findExtras);}findExtras(templateSf);\n function withinCommercialPrimitive(n){if(file!=='src/scenes/Visual.tsx')return false;for(let a=n.parent;a;a=a.parent)if(ts.isVariableDeclaration(a)&&ts.isIdentifier(a.name)&&extraNames.includes(a.name.text))return !!a.initializer&&!!(a.parent.flags&ts.NodeFlags.Const)&&compact(a.initializer)===canonicalExtras[a.name.text];return false;}\n const extraImported=new Set();\n for(const st of sf.statements)if(ts.isImportDeclaration(st)&&st.moduleSpecifier.text==='./Visual'&&!st.importClause?.isTypeOnly&&st.importClause?.namedBindings&&ts.isNamedImports(st.importClause.namedBindings))for(const e of st.importClause.namedBindings.elements)if(!e.isTypeOnly&&!e.propertyName&&extraNames.includes(e.name.text))extraImported.add(e.name.text);\n const extraIds=new Set();result.commercialImports=[...extraImported];result.commercialAdapters=[];\n function checkExtraBinding(n){if((ts.isVariableDeclaration(n)||ts.isFunctionDeclaration(n)||ts.isClassDeclaration(n)||ts.isParameter(n)||ts.isBindingElement(n))&&n.name&&ts.isIdentifier(n.name)&&extraNames.includes(n.name.text)){if(file!=='src/scenes/Visual.tsx'||!ts.isVariableDeclaration(n)||!n.initializer||!(n.parent.flags&ts.NodeFlags.Const)||compact(n.initializer)!==canonicalExtras[n.name.text])result.errors.push('noncanonical/shadowed commercial primitive '+n.name.text);}if(ts.isVariableDeclaration(n)&&ts.isIdentifier(n.name)&&extraNames.includes(n.name.text)&&n.initializer&&(n.parent.flags&ts.NodeFlags.Const)&&compact(n.initializer)===canonicalExtras[n.name.text])result.commercialAdapters.push(n.name.text);ts.forEachChild(n,checkExtraBinding);}checkExtraBinding(sf);\n"
+      },
+      {
+        "before": "  if(ts.isIdentifier(n)&&n.text==='useCurrentFrame'&&!ts.isImportSpecifier(n.parent)&&!withinFiniteReveal(n)&&!withinFiniteMotion(n))result.errors.push('frame dependency outside exact finite Reveal subtree');\n",
+        "after": "  if(ts.isIdentifier(n)&&n.text==='useCurrentFrame'&&!ts.isImportSpecifier(n.parent)&&!withinFiniteReveal(n)&&!withinFiniteMotion(n)&&!withinCommercialPrimitive(n))result.errors.push('frame dependency outside exact finite Reveal subtree');\n"
+      },
+      {
+        "before": "   const s=n.expression.getText(sf);if(!withinFiniteReveal(n)&&!withinFiniteMotion(n)&&!withinFiniteProgress(n)&&!(s==='getInputProps'&&n.arguments.length===0&&file==='src/scenes/Visual.tsx'))result.errors.push('call outside supported finite SVG adapters: '+s);if(s==='require'||n.expression.kind===ts.SyntaxKind.ImportKeyword)result.errors.push('dynamic module access outside supported finite SVG surface');if(s==='useCurrentFrame'&&!withinFiniteReveal(n)&&!withinFiniteMotion(n))result.errors.push('frame-dependent scene expression outside supported finite adapters');if(/(?:^|\\.)(?:random|now|requestAnimationFrame|setTimeout|setInterval)$/.test(s))result.errors.push('wall-clock/random/async motion forbidden: '+s);\n",
+        "after": "   const s=n.expression.getText(sf);if(!withinFiniteReveal(n)&&!withinFiniteMotion(n)&&!withinCommercialPrimitive(n)&&!withinFiniteProgress(n)&&!(s==='getInputProps'&&n.arguments.length===0&&file==='src/scenes/Visual.tsx'))result.errors.push('call outside supported finite SVG adapters: '+s);if(s==='require'||n.expression.kind===ts.SyntaxKind.ImportKeyword)result.errors.push('dynamic module access outside supported finite SVG surface');if(s==='useCurrentFrame'&&!withinFiniteReveal(n)&&!withinFiniteMotion(n)&&!withinCommercialPrimitive(n))result.errors.push('frame-dependent scene expression outside supported finite adapters');if(/(?:^|\\.)(?:random|now|requestAnimationFrame|setTimeout|setInterval)$/.test(s))result.errors.push('wall-clock/random/async motion forbidden: '+s);\n"
+      },
+      {
+        "before": "   if(!new Set(['Motion','Arrow','Bike','Bond','Canvas','Car','Envelope','Factory','Frame','Gear','House','Label','Mailbox','PreviewNotice','ProductionCue','Pump','Receipt','Reveal','Road','Tire','Toll','Treasury','circle','defs','g','marker','path','rect','svg','text','line','polyline','polygon','ellipse','tspan']).has(tag))result.errors.push('unsupported component in fixed SVG plane: '+tag);\n",
+        "after": "   if(!new Set(['TitleReveal','FlowArrow','linearGradient','radialGradient','stop','filter','feDropShadow','clipPath','Motion','Arrow','Bike','Bond','Canvas','Car','Envelope','Factory','Frame','Gear','House','Label','Mailbox','PreviewNotice','ProductionCue','Pump','Receipt','Reveal','Road','Tire','Toll','Treasury','circle','defs','g','marker','path','rect','svg','text','line','polyline','polygon','ellipse','tspan']).has(tag))result.errors.push('unsupported component in fixed SVG plane: '+tag);\n"
+      },
+      {
+        "before": "   if(['Label','text'].includes(tag)&&('transform' in attrs))result.errors.push('transformed reading label unsupported');\n",
+        "after": "   if(['Label','text'].includes(tag)&&('transform' in attrs)&&!withinCommercialPrimitive(n))result.errors.push('transformed reading label unsupported');\n"
+      },
+      {
+        "before": "",
+        "after": "   if(extraNames.includes(tag)){\n    if(file==='src/scenes/Visual.tsx'||!isScene||!extraImported.has(tag)||!ts.isJsxSelfClosingElement(n))result.errors.push('Commercial primitives must be exact self-closing scene-owned ./Visual imports');\n    const keys=tag==='TitleReveal'?['id','text','start','frames','x','y','width','height','fontSize','fill','fontWeight']:['start','frames','x1','y1','x2','y2','stroke','entity','action'];\n    if(Object.keys(attrs).some(k=>!keys.includes(k)))result.errors.push('Unknown commercial primitive prop');\n    const numbers=tag==='TitleReveal'?['x','y','width','height','fontSize']:['x1','y1','x2','y2'];\n    if(numbers.some(k=>typeof attrs[k]!=='number'||!Number.isFinite(attrs[k])))result.errors.push('Literal commercial primitive geometry required');\n    if(!Number.isInteger(attrs.start)||attrs.start<0||!Number.isInteger(attrs.frames)||attrs.frames<1)result.errors.push('Finite commercial primitive timing required');\n    if(tag==='TitleReveal'){\n     if(typeof attrs.text!=='string'||!attrs.text.trim()||attrs.text.length>72||/\\d/.test(attrs.text)||typeof attrs.id!=='string'||!/^headline-[A-Za-z0-9_-]+$/.test(attrs.id)||extraIds.has(attrs.id))result.errors.push('Unique headline ID and short literal nonquantitative headline required');\n     extraIds.add(attrs.id);\n     if(attrs.frames<6||attrs.frames>24||attrs.width<=0||attrs.width>1800||attrs.height<=0||attrs.height>220||attrs.fontSize<24||attrs.fontSize>180||attrs.x<0||attrs.x+attrs.width>1920||attrs.y-attrs.height<0||attrs.y+8>1080||typeof attrs.fill!=='string'||('fontWeight' in attrs&&(typeof attrs.fontWeight!=='number'||attrs.fontWeight<300||attrs.fontWeight>900)))result.errors.push('Headline needs bounded layout, settle time, fill and font weight');\n     result.reveals.push([attrs.start,attrs.start+attrs.frames]);\n    }else{\n     if(attrs.x1===attrs.x2&&attrs.y1===attrs.y2||typeof attrs.stroke!=='string'||typeof attrs.entity!=='string'||!attrs.entity||typeof attrs.action!=='string'||!attrs.action)result.errors.push('Arrow needs nonzero geometry, literal color and narrative binding');\n     result.motions.push({start:attrs.start,end:attrs.start+attrs.frames,kind:'draw',entity:attrs.entity,action:attrs.action});\n    }\n   }\n   if(tag==='clipPath'&&!withinCommercialPrimitive(n))result.errors.push('Clipping is only supported inside the exact headline primitive');\n   if(tag==='feDropShadow'&&(typeof attrs.stdDeviation!=='number'||!Number.isFinite(attrs.stdDeviation)||attrs.stdDeviation<0||attrs.stdDeviation>8||!['dx','dy'].every(k=>typeof attrs[k]==='number'&&Number.isFinite(attrs[k])&&Math.abs(attrs[k])<=16)||typeof attrs.floodOpacity!=='number'||attrs.floodOpacity<0||attrs.floodOpacity>.45))result.errors.push('Material shadow must have bounded literal blur/offset/opacity');\n   const materialProps={linearGradient:['id','x1','y1','x2','y2','gradientUnits','spreadMethod'],radialGradient:['id','cx','cy','r','fx','fy','fr','gradientUnits','spreadMethod'],stop:['offset','stopColor','stopOpacity'],filter:['id','x','y','width','height','filterUnits','colorInterpolationFilters'],feDropShadow:['dx','dy','stdDeviation','floodColor','floodOpacity']};\n   if(materialProps[tag]&&Object.keys(attrs).some(k=>!materialProps[tag].includes(k)))result.errors.push('Unknown material attribute or external inheritance is forbidden');\n   if(['linearGradient','radialGradient','stop','filter','feDropShadow'].includes(tag))for(const a of opening.attributes.properties)if(ts.isJsxAttribute(a)&&a.initializer&&scalar(a.initializer,env)===null)result.errors.push('Material attributes must be static literals');\n"
+      },
+      {
+        "before": "",
+        "after": "    if(attrs.kind==='draw'){\n     let paths=0;function countPaths(c){const op=ts.isJsxElement(c)?c.openingElement:ts.isJsxSelfClosingElement(c)?c:null;if(op&&op.tagName.getText(sf)==='path')paths++;ts.forEachChild(c,countPaths);}if(ts.isJsxElement(n))for(const c of n.children)countPaths(c);\n     if(paths!==1)result.errors.push('Draw must own one connected path; separate simultaneous shaft/head paths are forbidden, use FlowArrow');\n    }\n"
+      },
+      {
+        "before": "",
+        "after": "     if(a.kind==='draw'&&['markerStart','markerMid','markerEnd'].some(k=>k in attrs))result.errors.push('Draw cannot attach static marker heads; use FlowArrow');\n     if(a.kind==='draw'&&tag==='path'&&typeof attrs.d==='string'&&(attrs.d.match(/[Mm]/g)||[]).length!==1)result.errors.push('Compound draw path exposes disconnected parts; use FlowArrow for shaft/head');\n"
+      },
+      {
+        "before": "   if(!withinFiniteReveal(n)&&!withinFiniteMotion(n)){\n",
+        "after": "   if(!withinFiniteReveal(n)&&!withinFiniteMotion(n)&&!withinCommercialPrimitive(n)){\n"
+      },
+      {
+        "before": "   if(tag==='rect')result.rects.push({...Object.fromEntries(['x','y','width','height'].map(k=>[k,typeof attrs[k]==='string'?Number(attrs[k]):attrs[k]])),motionOwned:underMotion});\n",
+        "after": "   if(tag==='rect'&&!withinCommercialPrimitive(n))result.rects.push({...Object.fromEntries(['x','y','width','height'].map(k=>[k,typeof attrs[k]==='string'?Number(attrs[k]):attrs[k]])),motionOwned:underMotion});\n"
+      },
+      {
+        "before": "   if(withinFiniteReveal(n)||withinFiniteMotion(n)||withinPlainWrapper(n))return;\n",
+        "after": "   if(withinFiniteReveal(n)||withinFiniteMotion(n)||withinCommercialPrimitive(n)||withinPlainWrapper(n))return;\n"
+      },
+      {
+        "before": "",
+        "after": "for(const [file,r] of Object.entries(out.files))for(const name of r.commercialImports||[])if(!(out.files['src/scenes/Visual.tsx']?.commercialAdapters||[]).includes(name))out.errors.push(file+': missing exact commercial primitive '+name);\n"
+      }
+    ]
+  }
+}

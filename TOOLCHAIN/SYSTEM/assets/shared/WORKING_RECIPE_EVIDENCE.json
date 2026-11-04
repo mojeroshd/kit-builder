@@ -1,0 +1,68 @@
+{
+  "scope": "Historical observed clean maintenance installation; NOT active runtime/account/project/permission",
+  "receipt": {
+    "status": "EXACT_RUNTIME_SMOKE_PASSED",
+    "contract_sha256": "5b732c98917577a8ffe46927104531e9b8644956ff90061ce476b9bdc4bbac1d",
+    "dependency_inventory_sha256": "91e1894c1212e36971363ee1252ba9ff03649aae33755e9ff918b516128f38e2",
+    "smoke_result_sha256": "e92f8af540b1148855aa403093b8575136a6e8810f4a3f38f493127b33a620db",
+    "versions": {
+      "node": "24.22.1",
+      "pnpm": "10.34.7",
+      "browser": "153.0.8010.12",
+      "remotion": "4.0.534",
+      "react": "18.3.1",
+      "typescript": "5.6.3"
+    },
+    "workload": {
+      "status": "PASS",
+      "versions": {
+        "remotion": "4.0.534",
+        "react": "18.3.1",
+        "react-dom": "18.3.1",
+        "typescript": "5.6.3",
+        "@remotion/cli": "4.0.534"
+      },
+      "node": "v24.22.1",
+      "browserVersion": "Google Chrome for Testing 153.0.8010.12",
+      "typescript": "Version 5.6.3",
+      "frames": 30,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "seconds": 1,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "synthetic_audio": "One-second generated tone; not narration/provider",
+      "full_decode_exit": 0,
+      "node_localhost_fetch": "PASS",
+      "external_fetch": "BLOCKED",
+      "isolation": "Private PID/proc/mount/net; zero capabilities, no_new_privs, readonly inputs, writable output only + private tmp",
+      "provider_calls": 0,
+      "episode_acceptance": false
+    },
+    "acceptance": "SETUP_OBSERVATION_ONLY_NOT_EPISODE_OR_INDEPENDENT_ACCEPTANCE",
+    "provider_calls": 0
+  },
+  "smoke_artifacts": {
+    "still.png": {
+      "bytes": 38858,
+      "sha256": "ef2a21faae26c8ea2956ed2ffac4bd9bcde7a3504787de1cbe353865a9542e04"
+    },
+    "smoke.mp4": {
+      "bytes": 55625,
+      "sha256": "10b80dba5d775a2482f4a08f84b8e645660a8243dbbe36b4b63c2d647f86d89e"
+    },
+    "result.json": {
+      "bytes": 768,
+      "sha256": "e92f8af540b1148855aa403093b8575136a6e8810f4a3f38f493127b33a620db"
+    }
+  },
+  "real_negative_test": {
+    "real_installed_same_version_byte_tamper": "BLOCKED_BEFORE_EXECUTION_EXIT2",
+    "tamper_restored_exactly": true,
+    "repeat_setup": "VERIFY_ONLY_NO_DOWNLOAD_INSTALL_OR_RENDER",
+    "existing_install_and_smoke_artifacts_unchanged": true,
+    "provider_calls": 0
+  },
+  "binaries_and_workspace_not_bundled": true
+}

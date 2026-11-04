@@ -1,0 +1,12 @@
+{
+  "schema": "ledger.execution-context.v1",
+  "declared_platform": "Notion AI computer workspace",
+  "basis": "User says all future episodes/chats use Notion; declaration, not a filesystem/security attestation",
+  "workspace_anchor": "/data",
+  "workflow_default": "DISCOVER_VERIFY_REUSE_BEFORE_INSTALL",
+  "hardware": "OBSERVE_LOCALLY_DO_NOT_REPEATEDLY_ASK_USER",
+  "software_contract": "exact-environment.json",
+  "persistent_storage_or_other_chat_access": "MUST_CHECK_NOT_ASSUMED",
+  "install_permission": "CURRENT_CONVERSATION_REQUIRED_IF_FILES_ABSENT",
+  "provider_permissions_quota_account_state": "NEVER_INHERITED"
+}

@@ -1,0 +1,600 @@
+{
+  "schema": "ledger.tolerant-alignment.v1",
+  "policy": "tolerant-anchor@1",
+  "converter": "spoken-en@1",
+  "thresholds": {
+    "coverage_min_percent": 95.0,
+    "max_missing_run_words": 5,
+    "frame_tolerance": 1,
+    "max_correction_rounds": 1,
+    "checkpoints_min": 10,
+    "checkpoints_max": 15,
+    "gap_checkpoint_seconds": 2.0
+  },
+  "status": "PASS_WITH_WARNINGS",
+  "coverage_percent": 98.94,
+  "script_tokens": 1130,
+  "matched_tokens": 1118,
+  "total_script_words": 1106,
+  "matched_script_words": 1094,
+  "extra_heard_words": [
+    {
+      "word": "party",
+      "start": 173.814,
+      "end": 174.074,
+      "nearest_shot_id": "B3_C1"
+    },
+    {
+      "word": "and",
+      "start": 257.748,
+      "end": 257.768,
+      "nearest_shot_id": "B3_C1"
+    },
+    {
+      "word": "the",
+      "start": 261.968,
+      "end": 261.988,
+      "nearest_shot_id": "B3_C1"
+    },
+    {
+      "word": "United",
+      "start": 261.988,
+      "end": 262.148,
+      "nearest_shot_id": "B3_C1"
+    },
+    {
+      "word": "States",
+      "start": 262.148,
+      "end": 267.328,
+      "nearest_shot_id": "B3_C1"
+    }
+  ],
+  "errors": [],
+  "warnings": [
+    {
+      "code": "MISSING_WORDS",
+      "words": 1,
+      "script": "us",
+      "heard": "",
+      "approx_time_seconds": 5.64,
+      "shot_id": "B1_C1",
+      "text": "…s Jersey group paid IG Farben more than US$35 million for patent rights. The deal…"
+    },
+    {
+      "code": "MISHEARD",
+      "words": 1,
+      "script": "cost",
+      "heard": "costs",
+      "approx_time_seconds": 25.18,
+      "shot_id": "B1_C1",
+      "text": "…ollow the money, the decisions, and the cost the public was asked to bear. The court…"
+    },
+    {
+      "code": "MISSING_WORDS",
+      "words": 1,
+      "script": "us",
+      "heard": "",
+      "approx_time_seconds": 39.7,
+      "shot_id": "B2_C1",
+      "text": "…deral court describes a price exceeding US$35 million for the IG inventions involv…"
+    },
+    {
+      "code": "MISHEARD",
+      "words": 2,
+      "script": "its assignees",
+      "heard": "sassanese",
+      "approx_time_seconds": 78.8,
+      "shot_id": "B2_C1",
+      "text": "…roughly 80% of SIG revenue to Jersey or its assignees and 20% to IG. That was the p…"
+    },
+    {
+      "code": "MISHEARD",
+      "words": 1,
+      "script": "parties",
+      "heard": "party",
+      "approx_time_seconds": 108.41,
+      "shot_id": "B2_C1",
+      "text": "…could license inventions. In 1930, the parties signed an agreement creating another co…"
+    },
+    {
+      "code": "MISHEARD",
+      "words": 2,
+      "script": "us alien",
+      "heard": "u s aalien",
+      "approx_time_seconds": 220.51,
+      "shot_id": "B3_C1",
+      "text": "…ot interchangeable. During the war, the US Alien Property Custodian served a vesti…"
+    },
+    {
+      "code": "MISHEARD",
+      "words": 3,
+      "script": "earlier arrangement had",
+      "heard": "rest of",
+      "approx_time_seconds": 258.65,
+      "shot_id": "B3_C1",
+      "text": "…permanent release of every patent. The earlier arrangement had set a route for licensi…"
+    },
+    {
+      "code": "MISHEARD",
+      "words": 1,
+      "script": "shop",
+      "heard": "shock",
+      "approx_time_seconds": 327.51,
+      "shot_id": "B4_C1",
+      "text": "…o longer simply another purchase at the shop. For those seeking replacements, access…"
+    },
+    {
+      "code": "EXTRA_HEARD_WORD",
+      "heard": "party",
+      "shot_id": "B3_C1",
+      "text": "…ive Jersey ownership, while the parties still regarded the interests as IG owned. The…"
+    },
+    {
+      "code": "EXTRA_HEARD_WORD",
+      "heard": "and",
+      "shot_id": "B3_C1",
+      "text": "…ot a permanent release of every patent. The earlier arrangement had set a route for…"
+    },
+    {
+      "code": "EXTRA_HEARD_WORD",
+      "heard": "the united states",
+      "shot_id": "B3_C1",
+      "text": "…route for licensing revenue; the decree changed terms for covered rights. The question…"
+    }
+  ],
+  "anchor_warnings": [],
+  "notes": [],
+  "decisions": [
+    {
+      "type": "comparison_normalization",
+      "version": "spoken-comparison@2",
+      "rules": [
+        "case/punctuation/apostrophes/hyphens/tags",
+        "configured channel/project aliases",
+        "deterministic numeric spoken forms",
+        "WWI = World War I",
+        "a/one hundred = 100",
+        "H:MM = H.MM only with AM/PM",
+        "decimal dollars below one = cents"
+      ],
+      "aliases": {
+        "401(k)": "four oh one k",
+        "S&P 500": "S and P five hundred",
+        "Dr.": "Doctor",
+        "Mr.": "Mister",
+        "Mrs.": "Missus",
+        "vs.": "versus",
+        "etc.": "et cetera",
+        "e.g.": "for example",
+        "i.e.": "that is",
+        "approx.": "approximately"
+      },
+      "reason": "Lexical equivalences only; source spans preserved, no times filled or shifted; narration export retains stop-on-unknown"
+    },
+    {
+      "type": "overlap",
+      "index": 74,
+      "reason": "word overlaps previous by 0.480s; accepted (ASR boundary jitter)"
+    },
+    {
+      "type": "overlap",
+      "index": 233,
+      "reason": "word overlaps previous by 0.006s; accepted (ASR boundary jitter)"
+    },
+    {
+      "type": "overlap",
+      "index": 380,
+      "reason": "word overlaps previous by 0.440s; accepted (ASR boundary jitter)"
+    },
+    {
+      "type": "overlap",
+      "index": 464,
+      "reason": "word overlaps previous by 0.006s; accepted (ASR boundary jitter)"
+    },
+    {
+      "type": "overlap",
+      "index": 467,
+      "reason": "word overlaps previous by 0.294s; accepted (ASR boundary jitter)"
+    },
+    {
+      "type": "overlap",
+      "index": 470,
+      "reason": "word overlaps previous by 0.006s; accepted (ASR boundary jitter)"
+    },
+    {
+      "type": "overlap",
+      "index": 471,
+      "reason": "word overlaps previous by 0.014s; accepted (ASR boundary jitter)"
+    },
+    {
+      "type": "overlap",
+      "index": 472,
+      "reason": "word overlaps previous by 0.066s; accepted (ASR boundary jitter)"
+    },
+    {
+      "type": "overlap",
+      "index": 473,
+      "reason": "word overlaps previous by 0.014s; accepted (ASR boundary jitter)"
+    },
+    {
+      "type": "overlap",
+      "index": 699,
+      "reason": "word overlaps previous by 0.480s; accepted (ASR boundary jitter)"
+    },
+    {
+      "type": "overlap",
+      "index": 703,
+      "reason": "word overlaps previous by 2.097s; accepted (ASR boundary jitter)"
+    },
+    {
+      "type": "overlap",
+      "index": 711,
+      "reason": "word overlaps previous by 0.183s; accepted (ASR boundary jitter)"
+    },
+    {
+      "type": "overlap",
+      "index": 714,
+      "reason": "word overlaps previous by 5.177s; accepted (ASR boundary jitter)"
+    },
+    {
+      "type": "overlap",
+      "index": 984,
+      "reason": "word overlaps previous by 0.004s; accepted (ASR boundary jitter)"
+    },
+    {
+      "type": "overlap",
+      "index": 985,
+      "reason": "word overlaps previous by 0.017s; accepted (ASR boundary jitter)"
+    },
+    {
+      "type": "overlap",
+      "index": 986,
+      "reason": "word overlaps previous by 0.004s; accepted (ASR boundary jitter)"
+    },
+    {
+      "type": "overlap",
+      "index": 989,
+      "reason": "word overlaps previous by 0.017s; accepted (ASR boundary jitter)"
+    },
+    {
+      "type": "tolerated_difference",
+      "script_tokens": 1,
+      "heard_tokens": 0,
+      "shot_id": "B1_C1",
+      "text": "…s Jersey group paid IG Farben more than US$35 million for patent rights. The deal…",
+      "reason": "below missing-run limit 5; coverage rule applies"
+    },
+    {
+      "type": "tolerated_difference",
+      "script_tokens": 1,
+      "heard_tokens": 1,
+      "shot_id": "B1_C1",
+      "text": "…ollow the money, the decisions, and the cost the public was asked to bear. The court…",
+      "reason": "below missing-run limit 5; coverage rule applies"
+    },
+    {
+      "type": "tolerated_difference",
+      "script_tokens": 1,
+      "heard_tokens": 0,
+      "shot_id": "B2_C1",
+      "text": "…deral court describes a price exceeding US$35 million for the IG inventions involv…",
+      "reason": "below missing-run limit 5; coverage rule applies"
+    },
+    {
+      "type": "tolerated_difference",
+      "script_tokens": 2,
+      "heard_tokens": 1,
+      "shot_id": "B2_C1",
+      "text": "…roughly 80% of SIG revenue to Jersey or its assignees and 20% to IG. That was the p…",
+      "reason": "below missing-run limit 5; coverage rule applies"
+    },
+    {
+      "type": "tolerated_difference",
+      "script_tokens": 1,
+      "heard_tokens": 1,
+      "shot_id": "B2_C1",
+      "text": "…could license inventions. In 1930, the parties signed an agreement creating another co…",
+      "reason": "below missing-run limit 5; coverage rule applies"
+    },
+    {
+      "type": "tolerated_difference",
+      "script_tokens": 2,
+      "heard_tokens": 3,
+      "shot_id": "B3_C1",
+      "text": "…ot interchangeable. During the war, the US Alien Property Custodian served a vesti…",
+      "reason": "below missing-run limit 5; coverage rule applies"
+    },
+    {
+      "type": "tolerated_difference",
+      "script_tokens": 3,
+      "heard_tokens": 2,
+      "shot_id": "B3_C1",
+      "text": "…permanent release of every patent. The earlier arrangement had set a route for licensi…",
+      "reason": "below missing-run limit 5; coverage rule applies"
+    },
+    {
+      "type": "tolerated_difference",
+      "script_tokens": 1,
+      "heard_tokens": 1,
+      "shot_id": "B4_C1",
+      "text": "…o longer simply another purchase at the shop. For those seeking replacements, access…",
+      "reason": "below missing-run limit 5; coverage rule applies"
+    },
+    {
+      "type": "web_checkpoint_mapping",
+      "reason": "Preserved actual web-app checkpoints; coverage/matched flags independently recomputed"
+    }
+  ],
+  "gaps_over_threshold": [],
+  "timing_basis": "owner_timing_json",
+  "shots": [
+    {
+      "shot_id": "B1_C1",
+      "narration": "In 1929, Standard Oil's Jersey group paid IG Farben more than US$35 million for patent rights. The deal linked an American oil group and a German chemical company through patent rights. A decade later, synthetic rubber patents entered the picture; wartime tire rationing followed. Who controlled those rights when war changed the rules? We will follow the money, the decisions, and the cost the public was asked to bear. The court record follows the rights; the wartime home front reveals the stakes.",
+      "start_seconds": 0,
+      "end_seconds": 32.82,
+      "start_frame": 0,
+      "end_frame": 985
+    },
+    {
+      "shot_id": "B2_C1",
+      "narration": "The agreement reached in 1929 was a business deal built around inventions. The federal court describes a price exceeding US$35 million for the IG inventions involved. Its record combines stock and cash, rather than giving us a cash payment alone. The parties created a company called SIG to handle patents and licensing. It issued 800 shares to the Jersey group and 200 shares to IG Farben. SIG was to issue licenses, not manufacture the inventions itself. The court described patent rights arising from IG inventions as central to the transaction. A license turns permission to use an invention into a potential stream of revenue. That made SIG a licensing company, rather than a factory producing the inventions. The agreement allocated roughly 80% of SIG revenue to Jersey or its assignees and 20% to IG. That was the planned split; the available record does not establish actual profit totals. The purchase price tells us who paid for rights, while the split shows who could receive licensing revenue. For the Jersey group, the arrangement offered a route into patent rights held by IG. For IG, it meant consideration from Jersey and a share in the planned licensing revenue. The business was not just about what the companies made, but who could license inventions. In 1930, the parties signed an agreement creating another company, Jasco. Its shares were divided evenly between the parties named in the court record. Jasco would later appear in the paper trail for synthetic rubber patents. Its separate structure matters when the later patent assignments enter the record. IG delivered assignments to Jasco for patents in the Buna synthetic rubber field in 1939. The patent trail now reached a material that would become critical during the war. How would those rights look once the relationship itself came under wartime scrutiny? The agreements placed valuable rights inside a corporate structure designed around licensing. SIG and Jasco were distinct companies, each with its own shares and role. Together, their records bring licensing income and synthetic rubber rights into the same investigation.",
+      "start_seconds": 32.82,
+      "end_seconds": 156.954,
+      "start_frame": 985,
+      "end_frame": 4709
+    },
+    {
+      "shot_id": "B3_C1",
+      "narration": "In 1939, Mr. Howard of the Jersey group met Dr. Ringer of IG at The Hague. Their meeting belonged to the period later examined in the ownership dispute. An appeals court upheld a finding that certain transfers were shams. They appeared to give Jersey ownership, while the parties still regarded the interests as IG owned. The finding concerned specific property interests, not every asset the companies held. That gap between appearance and underlying ownership became central to the case. The appeals decision retained the lower court finding about those disputed transactions. Their negotiations later formed part of the evidence in the ownership dispute. The court had to distinguish the apparent holder from the underlying owner. The court looked beyond the appearance created by the transfers. That same year, IG delivered Jasco assignments for the Buna synthetic rubber patents. The patent assignments involved Buna, the synthetic rubber part of the Jasco field. Ownership and patent assignments are related parts of this story, but they are not interchangeable. During the war, the US Alien Property Custodian served a vesting order on disputed interests. As later amended, that order covered the property interests in the litigation. The interests in dispute became the focus of a legal fight over their control. Later the same day, a federal court entered a consent decree in the government's antitrust case. The order reached the companies through which the parties had handled these rights. What would the government require the companies to change? The decree required SIG and Jasco to license relevant patents to applicants. Those specified licenses had to be royalty-free during the war emergency. The royalty-free period was temporary, not a permanent release of every patent. The earlier arrangement had set a route for licensing revenue; the decree changed terms for covered rights. The question was no longer just how the parties planned to divide licensing income. It was also what access the court order required during the emergency.",
+      "start_seconds": 156.954,
+      "end_seconds": 272.952,
+      "start_frame": 4709,
+      "end_frame": 8189
+    },
+    {
+      "shot_id": "B4_C1",
+      "narration": "The patent dispute unfolded against a much larger crisis on the American home front. Tires were rationed, and replacement tires required an application to a local rationing board. Civilians had to surrender tires above the government's allowed allotment. Keeping extra tires was no longer simply a private decision for a civilian driver. Nationwide gasoline rationing began in 1942, limiting civilian use and helping save tire wear. For drivers, keeping a car on the road meant living with restrictions on tires and fuel. The question of rubber was not confined to a company's patent files. The Rubber Survey Committee said the public was being asked to make sacrifices over the wartime problem. The committee said those people were not to blame for the mistakes behind the sacrifices. The record does not establish how much of that wider burden this specific deal caused. The restrictions show what a shortage could mean in daily life: less unrestricted access to tires and gasoline. A replacement tire was no longer simply another purchase at the shop. For those seeking replacements, access went through the rationing board. Fuel restrictions, too, shaped what civilian drivers could use. Both restrictions put everyday driving inside a system of wartime conservation. Meanwhile, the decree addressed licensing terms for specified patents, not the entire rubber crisis. A legal remedy and a public sacrifice can appear in the same wartime story without being identical causes. The original payment had moved from the Jersey group to IG for patent rights. The later ownership dispute brought the federal government into the fight over particular interests. Then came the consent decree and a new rule for the covered licenses during the emergency. Outside the courtroom, the public faced the sacrifices described by the committee and the tire restrictions. The money, the rights, and the restrictions belonged to different parts of the same wartime landscape. A court could change licensing terms, while drivers still had to live with rationing. The decree made relevant licenses royalty-free for the war emergency; the public still bore a broader burden. The record leaves us with a harder question than any headline: who carries the cost when private rights meet public crisis?",
+      "start_seconds": 272.952,
+      "end_seconds": 395.96,
+      "start_frame": 8189,
+      "end_frame": 11879
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "cp-extra-2.10",
+      "type": "extra_word",
+      "shot_id": "B1_C1",
+      "target_time": 2.1,
+      "play_start_time": 1.1,
+      "text": "Extra audio word: \"Oils\" (not in script)",
+      "highlight_word": "Oils",
+      "review_status": "ok",
+      "notes": "TTS spoke \"Oils\" at 2.1s which was not in the script",
+      "offset_seconds": 0,
+      "time": 1.1,
+      "owner_result": "PASS",
+      "original_owner_result": "ok"
+    },
+    {
+      "id": "cp-extra-25.18",
+      "type": "extra_word",
+      "shot_id": "B1_C1",
+      "target_time": 25.18,
+      "play_start_time": 24.18,
+      "text": "Extra audio word: \"costs\" (not in script)",
+      "highlight_word": "costs",
+      "review_status": "ok",
+      "notes": "TTS spoke \"costs\" at 25.18s which was not in the script",
+      "offset_seconds": 0,
+      "time": 24.18,
+      "owner_result": "PASS",
+      "original_owner_result": "ok"
+    },
+    {
+      "id": "cp-extra-78.80",
+      "type": "extra_word",
+      "shot_id": "B2_C1",
+      "target_time": 78.8,
+      "play_start_time": 77.8,
+      "text": "Extra audio word: \"Sassanese\" (not in script)",
+      "highlight_word": "Sassanese",
+      "review_status": "ok",
+      "notes": "TTS spoke \"Sassanese\" at 78.8s which was not in the script",
+      "offset_seconds": 0,
+      "time": 77.8,
+      "owner_result": "PASS",
+      "original_owner_result": "ok"
+    },
+    {
+      "id": "cp-extra-108.41",
+      "type": "extra_word",
+      "shot_id": "B2_C1",
+      "target_time": 108.414,
+      "play_start_time": 107.414,
+      "text": "Extra audio word: \"party\" (not in script)",
+      "highlight_word": "party",
+      "review_status": "ok",
+      "notes": "TTS spoke \"party\" at 108.414s which was not in the script",
+      "offset_seconds": 0,
+      "time": 107.414,
+      "owner_result": "PASS",
+      "original_owner_result": "ok"
+    },
+    {
+      "id": "cp-extra-173.81",
+      "type": "extra_word",
+      "shot_id": "B3_C1",
+      "target_time": 173.814,
+      "play_start_time": 172.814,
+      "text": "Extra audio word: \"party\" (not in script)",
+      "highlight_word": "party",
+      "review_status": "ok",
+      "notes": "TTS spoke \"party\" at 173.814s which was not in the script",
+      "offset_seconds": 0,
+      "time": 172.814,
+      "owner_result": "PASS",
+      "original_owner_result": "ok"
+    },
+    {
+      "id": "cp-extra-257.75",
+      "type": "extra_word",
+      "shot_id": "B3_C1",
+      "target_time": 257.748,
+      "play_start_time": 256.748,
+      "text": "Extra audio word: \"and\" (not in script)",
+      "highlight_word": "and",
+      "review_status": "ok",
+      "notes": "TTS spoke \"and\" at 257.748s which was not in the script",
+      "offset_seconds": 0,
+      "time": 256.748,
+      "owner_result": "PASS",
+      "original_owner_result": "ok"
+    },
+    {
+      "id": "cp-extra-258.65",
+      "type": "extra_word",
+      "shot_id": "B3_C1",
+      "target_time": 258.648,
+      "play_start_time": 257.648,
+      "text": "Extra audio word: \"rest\" (not in script)",
+      "highlight_word": "rest",
+      "review_status": "ok",
+      "notes": "TTS spoke \"rest\" at 258.648s which was not in the script",
+      "offset_seconds": 0,
+      "time": 257.648,
+      "owner_result": "PASS",
+      "original_owner_result": "ok"
+    },
+    {
+      "id": "cp-extra-259.49",
+      "type": "extra_word",
+      "shot_id": "B3_C1",
+      "target_time": 259.488,
+      "play_start_time": 258.488,
+      "text": "Extra audio word: \"of\" (not in script)",
+      "highlight_word": "of",
+      "review_status": "ok",
+      "notes": "TTS spoke \"of\" at 259.488s which was not in the script",
+      "offset_seconds": 0,
+      "time": 258.488,
+      "owner_result": "PASS",
+      "original_owner_result": "ok"
+    },
+    {
+      "id": "cp-extra-261.97",
+      "type": "extra_word",
+      "shot_id": "B3_C1",
+      "target_time": 261.968,
+      "play_start_time": 260.968,
+      "text": "Extra audio word: \"the\" (not in script)",
+      "highlight_word": "the",
+      "review_status": "ok",
+      "notes": "TTS spoke \"the\" at 261.968s which was not in the script",
+      "offset_seconds": 0,
+      "time": 260.968,
+      "owner_result": "PASS",
+      "original_owner_result": "ok"
+    },
+    {
+      "id": "cp-extra-261.99",
+      "type": "extra_word",
+      "shot_id": "B3_C1",
+      "target_time": 261.988,
+      "play_start_time": 260.988,
+      "text": "Extra audio word: \"United\" (not in script)",
+      "highlight_word": "United",
+      "review_status": "ok",
+      "notes": "TTS spoke \"United\" at 261.988s which was not in the script",
+      "offset_seconds": 0,
+      "time": 260.988,
+      "owner_result": "PASS",
+      "original_owner_result": "ok"
+    },
+    {
+      "id": "cp-extra-262.15",
+      "type": "extra_word",
+      "shot_id": "B3_C1",
+      "target_time": 262.148,
+      "play_start_time": 261.148,
+      "text": "Extra audio word: \"States\" (not in script)",
+      "highlight_word": "States",
+      "review_status": "ok",
+      "notes": "TTS spoke \"States\" at 262.148s which was not in the script",
+      "offset_seconds": 0,
+      "time": 261.148,
+      "owner_result": "PASS",
+      "original_owner_result": "ok"
+    },
+    {
+      "id": "cp-extra-327.51",
+      "type": "extra_word",
+      "shot_id": "B4_C1",
+      "target_time": 327.511,
+      "play_start_time": 326.511,
+      "text": "Extra audio word: \"shock\" (not in script)",
+      "highlight_word": "shock",
+      "review_status": "ok",
+      "notes": "TTS spoke \"shock\" at 327.511s which was not in the script",
+      "offset_seconds": 0,
+      "time": 326.511,
+      "owner_result": "PASS",
+      "original_owner_result": "ok"
+    },
+    {
+      "id": "cp-mm-B1_C1",
+      "type": "mismatch",
+      "shot_id": "B1_C1",
+      "target_time": 2.1,
+      "play_start_time": 1.1,
+      "text": "In 1929, Standard Oil's Jersey group paid IG Farben more than US$35 million for patent rights. The deal linked an American oil group and a German chemical company through patent rights. A decade later, synthetic rubber patents entered the picture; wartime tire rationing followed. Who controlled those rights when war changed the rules? We will follow the money, the decisions, and the cost the public was asked to bear. The court record follows the rights; the wartime home front reveals the stakes.",
+      "highlight_word": "Oil's",
+      "review_status": "ok",
+      "notes": "Mismatch detected: script \"Oil's\" vs heard \"undefined\"",
+      "offset_seconds": 0,
+      "time": 1.1,
+      "owner_result": "PASS",
+      "original_owner_result": "ok"
+    },
+    {
+      "id": "cp-mm-B2_C1",
+      "type": "mismatch",
+      "shot_id": "B2_C1",
+      "target_time": 45.62,
+      "play_start_time": 44.62,
+      "text": "The agreement reached in 1929 was a business deal built around inventions. The federal court describes a price exceeding US$35 million for the IG inventions involved. Its record combines stock and cash, rather than giving us a cash payment alone. The parties created a company called SIG to handle patents and licensing. It issued 800 shares to the Jersey group and 200 shares to IG Farben. SIG was to issue licenses, not manufacture the inventions itself. The court described patent rights arising from IG inventions as central to the transaction. A license turns permission to use an invention into a potential stream of revenue. That made SIG a licensing company, rather than a factory producing the inventions. The agreement allocated roughly 80% of SIG revenue to Jersey or its assignees and 20% to IG. That was the planned split; the available record does not establish actual profit totals. The purchase price tells us who paid for rights, while the split shows who could receive licensing revenue. For the Jersey group, the arrangement offered a route into patent rights held by IG. For IG, it meant consideration from Jersey and a share in the planned licensing revenue. The business was not just about what the companies made, but who could license inventions. In 1930, the parties signed an agreement creating another company, Jasco. Its shares were divided evenly between the parties named in the court record. Jasco would later appear in the paper trail for synthetic rubber patents. Its separate structure matters when the later patent assignments enter the record. IG delivered assignments to Jasco for patents in the Buna synthetic rubber field in 1939. The patent trail now reached a material that would become critical during the war. How would those rights look once the relationship itself came under wartime scrutiny? The agreements placed valuable rights inside a corporate structure designed around licensing. SIG and Jasco were distinct companies, each with its own shares and role. Together, their records bring licensing income and synthetic rubber rights into the same investigation.",
+      "highlight_word": "US$35",
+      "review_status": "ok",
+      "notes": "Mismatch detected: script \"US$35\" vs heard \"undefined\"",
+      "offset_seconds": 0,
+      "time": 44.62,
+      "owner_result": "PASS",
+      "original_owner_result": "ok"
+    },
+    {
+      "id": "cp-mm-B3_C1",
+      "type": "mismatch",
+      "shot_id": "B3_C1",
+      "target_time": 156.954,
+      "play_start_time": 155.954,
+      "text": "In 1939, Mr. Howard of the Jersey group met Dr. Ringer of IG at The Hague. Their meeting belonged to the period later examined in the ownership dispute. An appeals court upheld a finding that certain transfers were shams. They appeared to give Jersey ownership, while the parties still regarded the interests as IG owned. The finding concerned specific property interests, not every asset the companies held. That gap between appearance and underlying ownership became central to the case. The appeals decision retained the lower court finding about those disputed transactions. Their negotiations later formed part of the evidence in the ownership dispute. The court had to distinguish the apparent holder from the underlying owner. The court looked beyond the appearance created by the transfers. That same year, IG delivered Jasco assignments for the Buna synthetic rubber patents. The patent assignments involved Buna, the synthetic rubber part of the Jasco field. Ownership and patent assignments are related parts of this story, but they are not interchangeable. During the war, the US Alien Property Custodian served a vesting order on disputed interests. As later amended, that order covered the property interests in the litigation. The interests in dispute became the focus of a legal fight over their control. Later the same day, a federal court entered a consent decree in the government's antitrust case. The order reached the companies through which the parties had handled these rights. What would the government require the companies to change? The decree required SIG and Jasco to license relevant patents to applicants. Those specified licenses had to be royalty-free during the war emergency. The royalty-free period was temporary, not a permanent release of every patent. The earlier arrangement had set a route for licensing revenue; the decree changed terms for covered rights. The question was no longer just how the parties planned to divide licensing income. It was also what access the court order required during the emergency.",
+      "highlight_word": "earlier",
+      "review_status": "ok",
+      "notes": "Mismatch detected: script \"earlier\" vs heard \"undefined\"",
+      "offset_seconds": 0,
+      "time": 155.954,
+      "owner_result": "PASS",
+      "original_owner_result": "ok"
+    }
+  ],
+  "shots_with_items_not_checkpointed": 0,
+  "precision_unit": "frame",
+  "frame_tolerance": 1,
+  "measured_exact_boundaries": false,
+  "web_report_status": "CONFIRMED",
+  "run": 1,
+  "run_limit": 2,
+  "override_reason": null,
+  "master_sha256": "f082dc734c22652f0281efa22b2d43212c224c9a27148b7be6044c1962d90f6a"
+}

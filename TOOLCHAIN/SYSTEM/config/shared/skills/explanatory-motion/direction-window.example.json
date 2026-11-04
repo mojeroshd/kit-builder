@@ -1,0 +1,79 @@
+{
+  "scope": "ILLUSTRATIVE DESIGN, NOT EPISODE ACCEPTANCE",
+  "window_extension": {
+    "direction_version": "0.2.0",
+    "entities": [
+      {
+        "id": "receipt",
+        "role": "source document"
+      },
+      {
+        "id": "treasury",
+        "role": "destination institution"
+      }
+    ],
+    "local_duration_frames": 180,
+    "verb": {
+      "id": "transfer",
+      "meaning": "A supported receipt reaches the Treasury.",
+      "before": "Receipt is outside the destination.",
+      "action": "Receipt crosses the supported boundary.",
+      "after": "Destination receives the receipt.",
+      "identity_tracks": [
+        {
+          "entity_id": "receipt",
+          "cues": [
+            "same document contour and category marker"
+          ]
+        }
+      ],
+      "invariants": [
+        "Locked category, scope, value, unit, source and span ids remain unchanged."
+      ],
+      "supported_by": [
+        "CLM-12"
+      ],
+      "unsupported_inferences": [
+        "Not a quantity animation, proof of earmarking or proof that only gasoline is taxed."
+      ]
+    },
+    "attention": [
+      {
+        "start": 0,
+        "end": 30,
+        "phase": "recognize",
+        "focus": "receipt",
+        "primary_cue": "object",
+        "supporting_cues": []
+      },
+      {
+        "start": 30,
+        "end": 90,
+        "phase": "change",
+        "focus": "receipt",
+        "primary_cue": "object",
+        "supporting_cues": [
+          {
+            "channel": "camera",
+            "reason": "Track the same receipt, keeping its boundary crossing legible."
+          }
+        ]
+      },
+      {
+        "start": 90,
+        "end": 180,
+        "phase": "read",
+        "focus": "treasury",
+        "primary_cue": "none",
+        "supporting_cues": []
+      }
+    ],
+    "misreading_test": {
+      "status": "NOT_RUN",
+      "expected_takeaway": "Receipt reaches general Treasury.",
+      "wrong_inference": "Receipt is automatically reserved for highways.",
+      "not_proven": "Amounts, appropriation mechanics and legal approval are not established by movement alone.",
+      "human_evidence_refs": []
+    }
+  }
+}

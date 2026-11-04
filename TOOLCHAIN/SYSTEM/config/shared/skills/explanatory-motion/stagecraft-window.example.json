@@ -1,0 +1,214 @@
+{
+  "scope": "FICTIONAL ILLUSTRATIVE WINDOW, NOT APPROVAL OR EPISODE DATA",
+  "window_extension": {
+    "direction_version": "0.2.0",
+    "entities": [
+      {
+        "id": "receipt",
+        "role": "source document"
+      },
+      {
+        "id": "treasury",
+        "role": "destination institution"
+      }
+    ],
+    "local_duration_frames": 180,
+    "verb": {
+      "id": "transfer",
+      "meaning": "Fictional receipt transfer, not an episode claim.",
+      "before": "Receipt is outside the destination.",
+      "action": "Receipt crosses the supported boundary.",
+      "after": "Destination receives the receipt.",
+      "identity_tracks": [
+        {
+          "entity_id": "receipt",
+          "cues": [
+            "same document contour and category marker"
+          ]
+        }
+      ],
+      "invariants": [
+        "Locked category, scope, value, unit, source and span ids remain unchanged."
+      ],
+      "supported_by": [
+        "FIC-TRANSFER-1"
+      ],
+      "unsupported_inferences": [
+        "Not a quantity animation, proof of earmarking or proof that only gasoline is taxed."
+      ]
+    },
+    "attention": [
+      {
+        "start": 0,
+        "end": 50,
+        "phase": "recognize",
+        "focus": "pair",
+        "primary_cue": "object",
+        "supporting_cues": []
+      },
+      {
+        "start": 50,
+        "end": 100,
+        "phase": "change",
+        "focus": "receipt",
+        "primary_cue": "object",
+        "supporting_cues": []
+      },
+      {
+        "start": 100,
+        "end": 180,
+        "phase": "read",
+        "focus": "treasury",
+        "primary_cue": "none",
+        "supporting_cues": []
+      }
+    ],
+    "misreading_test": {
+      "status": "NOT_RUN",
+      "expected_takeaway": "Receipt reaches general Treasury.",
+      "wrong_inference": "Receipt is automatically reserved for highways.",
+      "not_proven": "Amounts, appropriation mechanics and legal approval are not established by movement alone.",
+      "human_evidence_refs": []
+    },
+    "span_ids": [
+      "STUDY.1"
+    ],
+    "claim_refs": [
+      "FIC-TRANSFER-1"
+    ],
+    "source_refs": [
+      "FICTIONAL_SPEC.md"
+    ],
+    "relation": "transfer",
+    "expected_inference": "The same receipt reaches its stated destination.",
+    "encoding_risk": "A travel cue must not invent ownership or a quantitative flow.",
+    "necessary_text": [
+      "Destination"
+    ],
+    "focus_groups": {
+      "pair": [
+        "receipt",
+        "treasury"
+      ]
+    },
+    "motion_intervals": [
+      {
+        "start": 0,
+        "end": 100
+      }
+    ],
+    "holds": [
+      {
+        "start": 100,
+        "end": 180,
+        "space": "whole-frame"
+      }
+    ],
+    "scene_grammar": {
+      "id": "tracked-transfer",
+      "layout": "Origin and destination on one track.",
+      "why_this_layout": "Maintain receipt identity across the stated boundary.",
+      "answer_scope": "outcome",
+      "chooser": {
+        "status": "not_applicable"
+      },
+      "stable_anchor": "Same document contour and marker.",
+      "before_state": "Receipt at source.",
+      "after_state": "Same receipt at destination.",
+      "provenance_map": []
+    },
+    "reveal_plan": [
+      {
+        "entity_id": "receipt",
+        "role": "source document",
+        "first_visible_frame": 0,
+        "fully_visible_frame": 8,
+        "visibility_semantics": "expose",
+        "reason_now": "Establish the source identity.",
+        "span_ids": [
+          "STUDY.1"
+        ],
+        "claim_refs": [
+          "FIC-TRANSFER-1"
+        ],
+        "source_refs": [
+          "FICTIONAL_SPEC.md"
+        ],
+        "must_not_imply": [
+          "Not real creation or an unsupported institutional claim."
+        ],
+        "protected_entities": [
+          "treasury"
+        ]
+      },
+      {
+        "entity_id": "treasury",
+        "role": "destination",
+        "first_visible_frame": 30,
+        "fully_visible_frame": 50,
+        "visibility_semantics": "expose",
+        "reason_now": "Establish the destination before travel.",
+        "span_ids": [
+          "STUDY.1"
+        ],
+        "claim_refs": [
+          "FIC-TRANSFER-1"
+        ],
+        "source_refs": [
+          "FICTIONAL_SPEC.md"
+        ],
+        "must_not_imply": [
+          "Not real creation or an unsupported institutional claim."
+        ],
+        "protected_entities": []
+      }
+    ],
+    "presentation_events": [
+      {
+        "start": 0,
+        "end": 8,
+        "target_id": "receipt",
+        "origin_id": "receipt",
+        "operation": "reveal",
+        "meaning": "Expose an existing receipt.",
+        "why_now": "Recognize source before transfer.",
+        "claim_refs": [
+          "FIC-TRANSFER-1"
+        ],
+        "must_not_imply": [
+          "No invented chooser, quantity or legal act."
+        ]
+      },
+      {
+        "start": 30,
+        "end": 50,
+        "target_id": "treasury",
+        "origin_id": "treasury",
+        "operation": "reveal",
+        "meaning": "Expose the destination.",
+        "why_now": "Destination must be legible before arrival.",
+        "claim_refs": [
+          "FIC-TRANSFER-1"
+        ],
+        "must_not_imply": [
+          "No invented chooser, quantity or legal act."
+        ]
+      },
+      {
+        "start": 50,
+        "end": 100,
+        "target_id": "receipt",
+        "origin_id": "receipt",
+        "operation": "move",
+        "meaning": "Same receipt follows the supported route.",
+        "why_now": "Show transfer after both endpoints are understood.",
+        "claim_refs": [
+          "FIC-TRANSFER-1"
+        ],
+        "must_not_imply": [
+          "No invented chooser, quantity or legal act."
+        ]
+      }
+    ]
+  }
+}

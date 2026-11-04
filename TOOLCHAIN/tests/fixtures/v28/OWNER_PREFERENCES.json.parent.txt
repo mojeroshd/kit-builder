@@ -1,0 +1,110 @@
+{
+  "schema": "time-and-ledger.owner-preferences.v1",
+  "display_name": "Time And Ledger",
+  "google_processing": {
+    "state": "PROJECT_LOCAL_REQUIRED",
+    "recorded_at": null,
+    "execution_authorized": false,
+    "publication_authorized": false,
+    "record_file": "PROJECT_CONSENT.json",
+    "scope": "No reusable episode grant; resolve current project-local record before asking."
+  },
+  "production_defaults": {
+    "authority": "Explicit owner instruction in current conversation",
+    "narration_style": "Investigative, conversational",
+    "excluded_narration_style_terms": [
+      "understated"
+    ],
+    "video_title_alternatives_required": 3,
+    "motion_design_brief": "Make the dynamic motion graphics that shows what an incredible motion designer you are. Go all out.",
+    "scope": "Future planning/configuration and publication handoffs; accepted current media unchanged",
+    "preserve_existing_accuracy_readability_review_and_permission_boundaries": true,
+    "visual_direction": {
+      "policy": "ledger.story-motion.v1",
+      "required_read": "VISUAL_DIRECTION.md",
+      "benchmark_sha256": "f16594add9d89eac92b440d2fbe298508a905b079b6e2c70cbf6f1287fc937c8",
+      "whole_episode_treatment_before_audio": true,
+      "fade_only_is_scene": false,
+      "automatic_legacy_restamp": false
+    },
+    "silent_comprehension": {
+      "policy": "ledger.silent-comprehension.v1",
+      "required_read": "SILENT_COMPREHENSION.md",
+      "core_meaning_without_narrator": true,
+      "full_narration_on_screen_is_substitute": false,
+      "extra_routine_renders": 0,
+      "extra_owner_approval_rounds": 0
+    }
+  },
+  "single_chat_operator": {
+    "directive_id": "SINGLE_CHAT_2026_10",
+    "protocol": "SINGLE_CHAT_OPERATOR.md",
+    "manual_start": true,
+    "automatic_unattended_scheduler": false,
+    "money_budget": {
+      "currency": "USD",
+      "max_cost_minor": 0
+    },
+    "external_services": [
+      "Gemini",
+      "YouTube Data API v3"
+    ],
+    "free_only": true,
+    "unknown_billing": "STOP_BEFORE_REQUEST",
+    "numeric_total_call_cap": "PROJECT_SPECIFIC_INITIAL_CONSENT_REQUIRED",
+    "transcripts": {
+      "default_route": "owner_supplied",
+      "recover_supplied_first": true,
+      "missing_action": "BATCH_VIDEO_URLS_AND_WAIT_FOR_FILES",
+      "automated_acquisition_fallback": false,
+      "silent_waiver": false
+    },
+    "tts": {
+      "normal_synthesis_requests_up_to": 2,
+      "same_initial_plan_covers_second_chunk": true,
+      "retry_is_second_chunk": false,
+      "third_call_requires_new_decision": true,
+      "voice": "Charon",
+      "style": "Investigative, conversational"
+    },
+    "renders": {
+      "routine_sample_count_max": 1,
+      "sample_start_seconds": 0,
+      "sample_duration_seconds_max": 60,
+      "after_sample_approval": "ONE_GATED_NATIVE1080_CANDIDATE_THEN_ACCEPT_SAME_BYTES",
+      "complete_preview_540_default": false,
+      "complete_diagnostic_1080": "EXPLICIT_EXCEPTION_ONLY",
+      "upscale_540_to_final": false,
+      "automatic_retry": false,
+      "full_render_route": "--candidate-full",
+      "post_render_acceptance": "project delivery after actual whole-file independent and owner receipts; no encoding"
+    },
+    "checkpoint": {
+      "latest_ledger_and_head_required": true,
+      "carry_external_session": true,
+      "secrets_in_package": false,
+      "new_chat_restarts_full_audit": false
+    },
+    "enforcement_scope": "Agent policy plus static export invariants; two-call runtime cap and explicit single-candidate project gates. No universal external spend/network/raw-CLI interceptor. Historical diagnostic media never promoted.",
+    "editorial_scope": {
+      "primary_audience": "US",
+      "language": "en",
+      "required_topic_scope": "US_CONNECTED_HISTORY",
+      "non_us_setting": "CENTRAL_EXPLICIT_SOURCE_SUPPORTED_US_CONNECTION",
+      "apply_before": "FIRST_TOPIC_SUGGESTION",
+      "invalid_list_selection_waives_scope": false
+    },
+    "decision_economy": {
+      "protocol": "BOUNDED_EXECUTION.md",
+      "one_operator": true,
+      "owner_is_routine_message_relay": false,
+      "approval_unit": "COHERENT_BOUNDED_PHASE_NOT_EACH_DOCUMENT",
+      "explicit_cap_can_be_silently_expanded": false,
+      "blocked_branch_blocks_unrelated_authorized_work": false,
+      "resume_restarts_research": false,
+      "new_chat_requires_audit": false,
+      "secure_input_must_match_actual_execution": true,
+      "verification_scope": "BUILD_TIME_POLICY_AND_EXPORT_CONSISTENCY_NOT_LLM_BEHAVIOR_OR_NETWORK_ENFORCEMENT"
+    }
+  }
+}

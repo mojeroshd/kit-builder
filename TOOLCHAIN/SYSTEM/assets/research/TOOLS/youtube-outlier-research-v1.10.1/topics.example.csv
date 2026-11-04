@@ -1,0 +1,2 @@
+topic,query,match,exclude
+<short topic name>,<the search query a viewer would type>,<term|alternative; second required term|alternative>,<off-topic term|another>

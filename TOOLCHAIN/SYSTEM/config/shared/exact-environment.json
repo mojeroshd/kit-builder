@@ -1,0 +1,68 @@
+{
+  "schema": "ledger.exact-setup.v1",
+  "profile": "proven-svg-4.0.534",
+  "platform": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "os_id": "amzn",
+    "os_version": "2023",
+    "python": "3.13.15",
+    "unshare_version": "2.37.4",
+    "uid": 1000,
+    "required_setup_capability_bits": [
+      8,
+      12,
+      18,
+      21
+    ]
+  },
+  "versions": {
+    "node": "24.22.1",
+    "pnpm": "10.34.7",
+    "browser": "153.0.8010.12",
+    "remotion": "4.0.534",
+    "react": "18.3.1",
+    "typescript": "5.6.3"
+  },
+  "downloads": {
+    "node": {
+      "url": "https://nodejs.org/dist/v24.22.1/node-v24.22.1-linux-x64.tar.xz",
+      "algorithm": "sha256",
+      "digest": "6c172a9ab6718f7b801fb5a7bd486af2ee5e32758086a04b84fcce2aa77095e6",
+      "bytes": 32026916,
+      "identity_basis": "Existing pinned upstream integrity"
+    },
+    "pnpm": {
+      "url": "https://registry.npmjs.org/pnpm/-/pnpm-10.34.7.tgz",
+      "algorithm": "sha512",
+      "digest": "ba98abc585539933375b5971f4bc6d6c73a1b4b7edc4a879e7d102fe5423d1e02309d67c60a11f04955093a96e521ad9c3b138cdd654ca5be563f378b3ae48bd",
+      "bytes": 4894868,
+      "identity_basis": "Existing pinned upstream integrity"
+    },
+    "browser": {
+      "url": "https://storage.googleapis.com/chrome-for-testing-public/153.0.8010.12/linux64/chrome-linux64.zip",
+      "algorithm": "sha256",
+      "digest": "8aac35011c18f6e2d10696154af89a5728ac2ddd6dc6fad24ffdf243c3fcfd5a",
+      "bytes": 195836009,
+      "identity_basis": "Build-time hash of exact official CfT artifact; no upstream signature claimed"
+    }
+  },
+  "system_tools": {
+    "ffmpeg": {
+      "path": "/usr/local/bin/ffmpeg",
+      "sha256": "e7e7fb30477f717e6f55f9180a70386c62677ef8a4d4d1a5d948f4098aa3eb99",
+      "version": "7.0.2-static"
+    },
+    "ffprobe": {
+      "path": "/usr/local/bin/ffprobe",
+      "sha256": "4f231a1960d83e403d08f7971e271707bec278a9ae18e21b8b5b03186668450d",
+      "version": "7.0.2-static"
+    }
+  },
+  "scope": "Exact default SVG render runtime only. Python stdlib core. Optional ASR/model/provider branches are NOT installed or certified. No provider/episode render/publication authority.",
+  "fallback": false,
+  "automatic_retries": 0,
+  "download_retries": 0,
+  "network": "Explicit --fetch setup only; pinned URLs and frozen npm lock integrity; no lifecycle scripts; isolated workload has private loopback only",
+  "base_prerequisites": "Amazon Linux 2023 x86_64 + exact Python3.13.15 and ffmpeg/ffprobe7.0.2 binaries + util-linux2.37.4 + required namespace capabilities; mismatch stops, never auto-installs OS or privileges"
+}

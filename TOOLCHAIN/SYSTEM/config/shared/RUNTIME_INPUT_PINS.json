@@ -1,0 +1,2515 @@
+{
+  "schema": "ledger.runtime-input-pins.v1",
+  "profile": "canonical",
+  "scope": "All bundled runtime members except self/cyclic package registry metadata; native manifests cover excluded metadata. No installed dependencies, model, credentials, service access or production acceptance implied.",
+  "domains": {
+    "research": {
+      "TOOLCHAIN/RULES/reference/research/AI1_VISUAL_REVIEW.template.md": {
+        "sha256": "9b46995def6946617d2860883c45e0cccaed92df3c7d0099a645dc057b87eb3e",
+        "bytes": 1889
+      },
+      "TOOLCHAIN/RULES/reference/research/AUTOMATIC_SPOKEN_QA.md": {
+        "sha256": "147d09ca42ae63b8e3095b3342e7c0d52ab58c32a602a10359712b5dd47afb59",
+        "bytes": 8682
+      },
+      "TOOLCHAIN/RULES/reference/research/CHANNEL_PROFILE.md": {
+        "sha256": "499a888bd572e958085daad8e55b5c452e77e3d5bd67cd451b49c4f83492125c",
+        "bytes": 3180
+      },
+      "TOOLCHAIN/RULES/reference/research/Deep_Research.md": {
+        "sha256": "452d0abb1d4cd474b2726d5eeb7c1c9ff4c86e7018bdd3979881cad1ba5bd244",
+        "bytes": 29280
+      },
+      "TOOLCHAIN/RULES/reference/research/EPISODE_PACK_CONTRACT.md": {
+        "sha256": "d15ac3fc7a803ff4102433f5fb7de138b067db7897406cb1291fde0d36c842f8",
+        "bytes": 16447
+      },
+      "TOOLCHAIN/RULES/reference/research/PROJECT_MEMORY/ARTIFACT_INDEX.md": {
+        "sha256": "cfe4f7844318dd5d5027c7606868e0f05e79ec83c35d768d4edc208e60fd5e1a",
+        "bytes": 781
+      },
+      "TOOLCHAIN/RULES/reference/research/PROJECT_MEMORY/UPDATE_PROTOCOL.md": {
+        "sha256": "3ffe51eb7f10fbd7bb6bde0998d23f5a326eb3bef20eeee833335337383b0586",
+        "bytes": 653
+      },
+      "TOOLCHAIN/RULES/reference/research/QUERY_ARCHITECT_PROMPT.md": {
+        "sha256": "f0bfd59061d0057b8fa1635837ae73b0b68d5d04c1e76f27b977c8cb6599a0ca",
+        "bytes": 2751
+      },
+      "TOOLCHAIN/RULES/reference/research/START_PROMPT.md": {
+        "sha256": "b2b9882b8637193f89ca9a2b92eb0a4d595ec29691a1bf2dd1e6c26bb50ecfd2",
+        "bytes": 4938
+      },
+      "TOOLCHAIN/RULES/reference/research/TOOLS/Universal_System-v1.3.2/Outlier-to-Audit-Handoff-v1.1.2.md": {
+        "sha256": "797a65eef2b1b4ab6f6b8dc968cd9b7e83112e0987d95d2f9f4f6275708d954c",
+        "bytes": 4994
+      },
+      "TOOLCHAIN/RULES/reference/research/TOOLS/Universal_System-v1.3.2/README_WORKFLOW.md": {
+        "sha256": "0055cc46c810b5225d2dec482afd8c32c9e2fed3e7d7c228e8406c000a713b6c",
+        "bytes": 8932
+      },
+      "TOOLCHAIN/RULES/reference/research/TOOLS/Universal_System-v1.3.2/YouTube-Claim-Library-Controller-v1.1.md": {
+        "sha256": "c63016b905e2b32260f7c45617d1d44817a60b2e3a5fa642a40f3c558f8231ca",
+        "bytes": 2027
+      },
+      "TOOLCHAIN/RULES/reference/research/TOOLS/Universal_System-v1.3.2/YouTube-Delta-Episode-Research-Runner-v1.2.2.md": {
+        "sha256": "cf2ecbe45940034e66008fcd2b10579b6499bff0944ee963c74b09bd90418aad",
+        "bytes": 12082
+      },
+      "TOOLCHAIN/RULES/reference/research/TOOLS/Universal_System-v1.3.2/YouTube-Gap-Deep-Research-v1.1.3.md": {
+        "sha256": "467720f41a98c192dd6892a1cae872510a09222d9b97f95cb3aae37a9cc53cca",
+        "bytes": 32231
+      },
+      "TOOLCHAIN/RULES/reference/research/TOOLS/Universal_System-v1.3.2/YouTube-Pilot-Fast-Track-v1.0.2.md": {
+        "sha256": "fc72eafc44d5b519bc4de4746d5e3bc97fbc39e175ae1b1a3bda0a6f697a7419",
+        "bytes": 10801
+      },
+      "TOOLCHAIN/RULES/reference/research/TOOLS/Universal_System-v1.3.2/YouTube-Post-Publish-Evaluator-v1.0.md": {
+        "sha256": "f8bf57d7e38b3fbea72a6acfbae985f9f27da311a192cc7041f15dbbcbc7b023",
+        "bytes": 7091
+      },
+      "TOOLCHAIN/RULES/reference/research/TOOLS/Universal_System-v1.3.2/YouTube-Research-to-Series-Architect-v1.2.2.md": {
+        "sha256": "a47b2998f59fc122e3fbd48c90ae00c238b40ccc61e572d7095859bef06ea8d5",
+        "bytes": 19124
+      },
+      "TOOLCHAIN/RULES/reference/research/TOOLS/youtube-content-audit-collector-v1.3.1/CAPABILITY_MATRIX.md": {
+        "sha256": "72c9f1a766477c8622e06e6fe73e0a1cb0e5856ad85bcada3bda6757677fd5bc",
+        "bytes": 8559
+      },
+      "TOOLCHAIN/RULES/reference/research/TOOLS/youtube-content-audit-collector-v1.3.1/README.md": {
+        "sha256": "20a85fe75f7e5943e45dc24062124e7fd5a35365016d8018aaaebe13d2fd3628",
+        "bytes": 15379
+      },
+      "TOOLCHAIN/RULES/reference/research/TOOLS/youtube-content-audit-collector-v1.3.1/THIRD_PARTY_NOTICES.md": {
+        "sha256": "e2d742d659272256c8d90318a91674e07ca3df36d5f2023f87fd8bb5989c7566",
+        "bytes": 937
+      },
+      "TOOLCHAIN/RULES/reference/research/TOOLS/youtube-outlier-research-v1.10.1/MIGRATIONS.md": {
+        "sha256": "0dc8f36df22226bc8e9f330e1ac54affcf278702002cff7a8460fdef3781f959",
+        "bytes": 4034
+      },
+      "TOOLCHAIN/RULES/reference/research/TOOLS/youtube-outlier-research-v1.10.1/README.md": {
+        "sha256": "fe2f8edbf5aad490c2e33ac7b875e5088260358f789a5911b6daede53fae2bdd",
+        "bytes": 32131
+      },
+      "TOOLCHAIN/RULES/reference/research/VISUAL_SIGNATURE.md": {
+        "sha256": "1d21fd0f739390214a586437197539ee0fdab9a0a55074dd4c65674fb8aab2f9",
+        "bytes": 8450
+      },
+      "TOOLCHAIN/RULES/reference/research/skills/premium-dark-3d/SKILL.md": {
+        "sha256": "785f09350e086601a22cb7e2612169c42d004886b4b180a474373af111bcca32",
+        "bytes": 4498
+      },
+      "TOOLCHAIN/SYSTEM/assets/research/PROJECT_MEMORY/RESEARCH_REGISTRY.csv": {
+        "sha256": "3c6bc252cd1755abaa038521a6afec4d0e6127041f6e96b876a3deddfc5cb8a0",
+        "bytes": 88
+      },
+      "TOOLCHAIN/SYSTEM/assets/research/TOOLS/Universal_System-v1.3.2/YouTube-Analytics-Snapshot-Template.csv": {
+        "sha256": "e551bb50258d3ebcbe934b442d66939cb714fa8e09102aeb2712a18fbe6e478d",
+        "bytes": 680
+      },
+      "TOOLCHAIN/SYSTEM/assets/research/TOOLS/Universal_System-v1.3.2/YouTube-Audit-Saturation-Template.csv": {
+        "sha256": "71e1b6b4bf377425951312a936bbe8fec077897990fd88e1a9246dd1da6b9afd",
+        "bytes": 299
+      },
+      "TOOLCHAIN/SYSTEM/assets/research/TOOLS/Universal_System-v1.3.2/YouTube-Claim-Library-Template.csv": {
+        "sha256": "98b6a807a270401e0d03a38e22e0e644806d8995d02d54b7aa585c0796623d5f",
+        "bytes": 369
+      },
+      "TOOLCHAIN/SYSTEM/assets/research/TOOLS/Universal_System-v1.3.2/YouTube-Experiment-Registry-Template.csv": {
+        "sha256": "1b00dd4a5a022f194a3046d630bd5e64eb2fefe2c59a3d88628ac82dd9439fbb",
+        "bytes": 838
+      },
+      "TOOLCHAIN/SYSTEM/assets/research/TOOLS/Universal_System-v1.3.2/YouTube-Publish-Change-Log-Template.csv": {
+        "sha256": "e27ca77b794e6e96874a8ae390f01ead58f3453ff629760ddb781d5880455015",
+        "bytes": 254
+      },
+      "TOOLCHAIN/SYSTEM/assets/research/TOOLS/youtube-content-audit-collector-v1.3.1/.env.example": {
+        "sha256": "86144d701921c6c005c25302757f9884c664ab0b0832880da19cf998691e9d20",
+        "bytes": 260
+      },
+      "TOOLCHAIN/SYSTEM/assets/research/TOOLS/youtube-content-audit-collector-v1.3.1/.gitignore": {
+        "sha256": "431656a1f4d3feb386620ef2db7e8acd30c173a8a80e3c138b0874235620bc16",
+        "bytes": 84
+      },
+      "TOOLCHAIN/SYSTEM/assets/research/TOOLS/youtube-content-audit-collector-v1.3.1/LICENSE": {
+        "sha256": "6214c233d80862adb0a7f62dc13946c0db5e02ee39217277a5bab5ae3b1c0ade",
+        "bytes": 1100
+      },
+      "TOOLCHAIN/SYSTEM/assets/research/TOOLS/youtube-outlier-research-v1.10.1/.env.example": {
+        "sha256": "71b5b36527cfc9bbd7884eb61d62824c1538b8512efb6d56592e434d32aca62d",
+        "bytes": 506
+      },
+      "TOOLCHAIN/SYSTEM/assets/research/TOOLS/youtube-outlier-research-v1.10.1/.gitignore": {
+        "sha256": "68ee653874735ddf9e61be0f7f48da5d08329a36c0704286eba45e180c84fa34",
+        "bytes": 101
+      },
+      "TOOLCHAIN/SYSTEM/assets/research/TOOLS/youtube-outlier-research-v1.10.1/requirements.txt": {
+        "sha256": "0a544db8e8e98c1810c0f229d8a0c90e5cbd4b196a3017af511fa6cadfd8ded9",
+        "bytes": 164
+      },
+      "TOOLCHAIN/SYSTEM/assets/research/TOOLS/youtube-outlier-research-v1.10.1/schema.sql": {
+        "sha256": "109ef8c606010128902a6f0dcadec54cd6b61b5d027772d43ec79c8e1be1692f",
+        "bytes": 8233
+      },
+      "TOOLCHAIN/SYSTEM/assets/research/TOOLS/youtube-outlier-research-v1.10.1/src/yt_outlier/schema.sql": {
+        "sha256": "109ef8c606010128902a6f0dcadec54cd6b61b5d027772d43ec79c8e1be1692f",
+        "bytes": 8233
+      },
+      "TOOLCHAIN/SYSTEM/assets/research/TOOLS/youtube-outlier-research-v1.10.1/topics.example.csv": {
+        "sha256": "e661bd807f09a80fe39ee3e5e1e988891007cc9d354b0acd09d1682ddf479b2f",
+        "bytes": 162
+      },
+      "TOOLCHAIN/SYSTEM/config/research/TOOLS/youtube-content-audit-collector-v1.3.1/package-lock.json": {
+        "sha256": "8a23a11d27a4b100ff298017726be72d01cc25f36c0e43e7bd4137e54b7c6f49",
+        "bytes": 85519
+      },
+      "TOOLCHAIN/SYSTEM/config/research/TOOLS/youtube-content-audit-collector-v1.3.1/package.json": {
+        "sha256": "f9345f5c9f96251b2d7c98c2358c9f4fa6ddfbb00e3f3db864dba8259e5ed93d",
+        "bytes": 1169
+      },
+      "TOOLCHAIN/SYSTEM/config/research/TOOLS/youtube-content-audit-collector-v1.3.1/tsconfig.json": {
+        "sha256": "80dde7648d001067c91ba0b57e69fed342e43ce0b16a75c52f80cdc0aaa386bb",
+        "bytes": 478
+      },
+      "TOOLCHAIN/SYSTEM/config/research/TOOLS/youtube-outlier-research-v1.10.1/config.example.yaml": {
+        "sha256": "d315d79abb7b3819a9bb1130f53925d20d1e732b7c9b090cf803d8e261500644",
+        "bytes": 4467
+      },
+      "TOOLCHAIN/SYSTEM/config/research/TOOLS/youtube-outlier-research-v1.10.1/config.ledger.example.yaml": {
+        "sha256": "5eff4872776a334a95a0a9e9776249b9336b6fde4be2b65775dde42c1b07ead4",
+        "bytes": 3898
+      },
+      "TOOLCHAIN/SYSTEM/config/research/TOOLS/youtube-outlier-research-v1.10.1/pyproject.toml": {
+        "sha256": "e38c408d6c8eef498a9c43b9f51e4bf4d554fce110120b1a23783fa61d8c1a58",
+        "bytes": 794
+      },
+      "TOOLCHAIN/SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/analysis.js": {
+        "sha256": "2d56102f6f33125319d94baa1843841144fc1c6f30d7f794f92dbbe846663fb1",
+        "bytes": 12174
+      },
+      "TOOLCHAIN/SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/cli.js": {
+        "sha256": "f72e7ad14cbac0a4a688ccfa4f01e81d18376fdc0b992c79306c51836885c060",
+        "bytes": 15463
+      },
+      "TOOLCHAIN/SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/collector.js": {
+        "sha256": "3d6ce2da8ff962d9f35556550d2e62179f8d8f0b9a30cf1ae8ae9b6f0964f41a",
+        "bytes": 51660
+      },
+      "TOOLCHAIN/SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/comments.js": {
+        "sha256": "5b0955b9d9f9ff3221bb57fdcaa54811bb4b6d5500cc5e6a643096e97b07cc7c",
+        "bytes": 8735
+      },
+      "TOOLCHAIN/SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/constants.js": {
+        "sha256": "79f5b3fc0e973f2715e80e2afb369eb300fae52d95883bda372535e5185cca79",
+        "bytes": 426
+      },
+      "TOOLCHAIN/SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/data-api.js": {
+        "sha256": "3dc7e93906646f5a7f657db637dd4bd31f8b29f04f2d9f77e61fc2609f65c7b2",
+        "bytes": 7703
+      },
+      "TOOLCHAIN/SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/doctor.js": {
+        "sha256": "31b946685340006de3abab67067a208f6d18dd8c5418592a6ffbe9c30924987f",
+        "bytes": 3794
+      },
+      "TOOLCHAIN/SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/importer.js": {
+        "sha256": "7b7b77477f54b49a4b81900bcec280ed66d64a859cea093fbef60deee0a839fb",
+        "bytes": 10894
+      },
+      "TOOLCHAIN/SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/input.js": {
+        "sha256": "f6c18b9b187f32f00e620b653b25b39bace3a28e30c01f81f67714770aa92bcf",
+        "bytes": 2558
+      },
+      "TOOLCHAIN/SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/report.js": {
+        "sha256": "8390be2279656f66484bba35d7f9ed5f591a859502c518f223fc49db1d566bb2",
+        "bytes": 2941
+      },
+      "TOOLCHAIN/SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/schemas.js": {
+        "sha256": "fb6b691eafd9679e463c65d32600461a9a2ed67478523af32bc0963c8f9818be",
+        "bytes": 10737
+      },
+      "TOOLCHAIN/SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/transcript-gate.js": {
+        "sha256": "df4aad8da5492c733c8139fe22153e64ac74015882fe07a457db4ddcb480f37f",
+        "bytes": 17215
+      },
+      "TOOLCHAIN/SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/transcript-sources.js": {
+        "sha256": "d1f7f3e8b863e5416aa595d7c35576c413916b6f9db96343b59eb880a26dafb0",
+        "bytes": 20041
+      },
+      "TOOLCHAIN/SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/transcript.js": {
+        "sha256": "6cee7e00d3b3e98c08cd03390402a0012520631aebafa2d8d16f381383c1c0ff",
+        "bytes": 6731
+      },
+      "TOOLCHAIN/SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/util.js": {
+        "sha256": "7e73dc103fb0086d2ae58e01582745826c7255d169686302ffb9bd47596c8ef2",
+        "bytes": 11957
+      },
+      "TOOLCHAIN/SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/validate.js": {
+        "sha256": "dd320b69a166c89a7c1f8b12824afdf853d7cac576d7c723eb0c60b910c94476",
+        "bytes": 18063
+      },
+      "TOOLCHAIN/SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/youtube.js": {
+        "sha256": "e32c2ea374d55fc06df87bf92b1d044ba080818b46d5c8203c80387260c9961f",
+        "bytes": 1512
+      },
+      "TOOLCHAIN/SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/src/analysis.ts": {
+        "sha256": "812766fc4cdd4a161a703a89271a8c8fbe34ca632fadbfa03708166692083f49",
+        "bytes": 12757
+      },
+      "TOOLCHAIN/SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/src/cli.ts": {
+        "sha256": "ea0c55a27572ee9acc03a1012e53a8e58c2b5912c3e7ec5930d96f45a4412974",
+        "bytes": 15985
+      },
+      "TOOLCHAIN/SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/src/collector.ts": {
+        "sha256": "8dcd9b07b96aa526b05e3f75cec42f032b94d39c721f06d71140db9344abe325",
+        "bytes": 51342
+      },
+      "TOOLCHAIN/SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/src/comments.ts": {
+        "sha256": "6d208ea1d75ac6f625abde2527bc776a34f81f816df8784c643a773c4e40d74e",
+        "bytes": 9537
+      },
+      "TOOLCHAIN/SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/src/constants.ts": {
+        "sha256": "4be923a160e0f9f5e11b8ce5e096a44f2a705909c54b55ed84da374386248c05",
+        "bytes": 400
+      },
+      "TOOLCHAIN/SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/src/data-api.ts": {
+        "sha256": "48d588af3fe4debe9837721bb9c2a65b4b092c3c0685bc9408154c4936739bc6",
+        "bytes": 7582
+      },
+      "TOOLCHAIN/SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/src/doctor.ts": {
+        "sha256": "1df8b98aaaeba9effb6d96b2936beb421ddb158d55c242a8c7152d70459665a1",
+        "bytes": 4214
+      },
+      "TOOLCHAIN/SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/src/importer.ts": {
+        "sha256": "07bce53ca33d31dc6170602761972781a5241c281b4eedec737aa639ad813f4c",
+        "bytes": 10884
+      },
+      "TOOLCHAIN/SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/src/input.ts": {
+        "sha256": "6f9c66bbcedaa5bbdeaeb334aeefb3bd2eb978562954a5a5ab1812c52f13eabf",
+        "bytes": 2502
+      },
+      "TOOLCHAIN/SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/src/report.ts": {
+        "sha256": "741e1aeacb5b3f94fadaae95dea0c0fc83cda76b7979b4cfc03b10a6c7d462ea",
+        "bytes": 3053
+      },
+      "TOOLCHAIN/SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/src/schemas.ts": {
+        "sha256": "510820cd6d9ef4a6bad67d824b2410b065f1a8ff5d54b1f7728a34c81cafd2fe",
+        "bytes": 11129
+      },
+      "TOOLCHAIN/SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/src/transcript-gate.ts": {
+        "sha256": "d6eeb960579c45f4e625b14adfc59b0f8ca260a38e4c76b2e1d6e9b1f96f50c6",
+        "bytes": 19674
+      },
+      "TOOLCHAIN/SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/src/transcript-sources.ts": {
+        "sha256": "28e6ea4aaf8aff9965b2c3fe475e3a6ba9b7a2ab4f794161f3904ed284f622c8",
+        "bytes": 20952
+      },
+      "TOOLCHAIN/SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/src/transcript.ts": {
+        "sha256": "4f7cd23fe1c6dfe2675a357c5727178830c0b270f98e38468b96b7cb3069ca69",
+        "bytes": 7810
+      },
+      "TOOLCHAIN/SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/src/util.ts": {
+        "sha256": "e0f7d2e8b54d6ef24c920e7122ce929c06f6c7b3fa5bbcea580c0ed61235042a",
+        "bytes": 12149
+      },
+      "TOOLCHAIN/SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/src/validate.ts": {
+        "sha256": "79f0450fb13e88c001b324dc3bc11ae6b19fd4967f2695edecb63a9b623207e4",
+        "bytes": 19023
+      },
+      "TOOLCHAIN/SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/src/youtube.ts": {
+        "sha256": "6bcb49e413d1881e20221e8416b57d1d39811f35183c77785e220bf4f1a196cb",
+        "bytes": 1653
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/research/TOOLS/Universal_System-v1.3.2/make_audit_input.py": {
+        "sha256": "c7f9f046d0f95c68e7a877e2ae959ccf50219e58215e7e445cd62ee3ec337e61",
+        "bytes": 8753
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/src/yt_outlier/__init__.py": {
+        "sha256": "5c9c518def2e324a68cd329e233d47f688d4d036caa18a7c9701cbefba70e782",
+        "bytes": 23
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/src/yt_outlier/__main__.py": {
+        "sha256": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279",
+        "bytes": 30
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/src/yt_outlier/api.py": {
+        "sha256": "9cb0d2822b8b1d3fbaf00af7ac0bc05eee083eff1d2dda038c7a80cd5a6da341",
+        "bytes": 20860
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/src/yt_outlier/cli.py": {
+        "sha256": "a42f7d9243030b38ef0307c1ef5a9826930ed85f0e21d416f2ac7e4c6d40811e",
+        "bytes": 28751
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/src/yt_outlier/config.py": {
+        "sha256": "d22dbb152e0988cf8b2bf53114a93d8e49daed7a882d4a0e8e6fb6ab017d89ed",
+        "bytes": 11594
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/src/yt_outlier/csvsafe.py": {
+        "sha256": "d0f2f15385db1f98a5b5b553b14670c1bdac2a7c46dc9fc652b3c3731625cb0e",
+        "bytes": 775
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/src/yt_outlier/db.py": {
+        "sha256": "29ae6d93d0f55990744cc7d72fd29eac0eb082394940544d744d4daf4cdba9c6",
+        "bytes": 29292
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/src/yt_outlier/exporter.py": {
+        "sha256": "f949569ecc5fce4ec093c42e81dae04da2559e38dc94207ab55e675f0826380f",
+        "bytes": 11584
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/src/yt_outlier/insights.py": {
+        "sha256": "b52f10ef4449c21781f8c11d0bdd5fd719c00d826420fc051d8126daf83615aa",
+        "bytes": 20739
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/src/yt_outlier/language.py": {
+        "sha256": "c3d4608b9c193cee8b255251c40874da7f5487bafda423fe69545718187c55a3",
+        "bytes": 1326
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/src/yt_outlier/market.py": {
+        "sha256": "02b0c951e91f73ff2ad1c7a998a5017b935b7e8a514e00a156c52f9a50c48b0a",
+        "bytes": 18728
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/src/yt_outlier/pipeline.py": {
+        "sha256": "952c21fbfffb8232b333dd16c5532e51c822957f6678cae00b4f6ae15954298b",
+        "bytes": 38585
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/src/yt_outlier/quota.py": {
+        "sha256": "748f899aa2884a35ca25960d7771349d79031d9e01870a51f277386103df86df",
+        "bytes": 10580
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/src/yt_outlier/relevance.py": {
+        "sha256": "f82c0bbae0a87b0b6de8d9994b3b3b8d8d6a606ae2fa06f86534a2b3ef4b6e2e",
+        "bytes": 6796
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/src/yt_outlier/retention.py": {
+        "sha256": "575d9ec4f4ca2db7c2658e1310169931b34debf60343090b041f966e8477a151",
+        "bytes": 5585
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/src/yt_outlier/scoring.py": {
+        "sha256": "372cc9bf6be353241e5fc475fd005473eead00fe2e0886c3003079f8a3ba7c0e",
+        "bytes": 5424
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/src/yt_outlier/topic_check.py": {
+        "sha256": "2dc7c7b84065ec3b57cda6543090b9415ea23b04e2fb0233593b5b3c8b656b67",
+        "bytes": 14306
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/src/yt_outlier/tracking.py": {
+        "sha256": "a97a86d9041d363e264ef4f6eeff3ce3951d46fc72e76ebf50c8636b5e63d67a",
+        "bytes": 3999
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/src/yt_outlier/workflow.py": {
+        "sha256": "06add68ea01cf542581c2817187e6362e76c85b793736007f5bf5ab57d37d7ef",
+        "bytes": 16717
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/research_bridge.py": {
+        "sha256": "781d2d769d4c51355b5cf26aea62dbf97817d7b6199c130681e1896bd1cb1e7f",
+        "bytes": 43156
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/research_stage.py": {
+        "sha256": "c3b761c316eba5f2428352945ee90e2442ed98aeb770ea5cdbabd735ed816b70",
+        "bytes": 18250
+      }
+    },
+    "audio": {
+      "TOOLCHAIN/RULES/audio-workflow.md": {
+        "sha256": "fb672efbab6ed7944fdebaf3e9405058bf994e89dcf5b98bcee77a8efad49ad1",
+        "bytes": 51994
+      },
+      "TOOLCHAIN/RULES/owner-audio.md": {
+        "sha256": "778f14bff0522c5aaa2aa2baecad4a4054111fbdd311e6f662b486d04a35cbc3",
+        "bytes": 9832
+      },
+      "TOOLCHAIN/SYSTEM/assets/production/tools/requirements-align.txt": {
+        "sha256": "d72dfa3b67f743ea5a1e808096c0bcc036ffe00c84c6bee5f7dac664f9f1f472",
+        "bytes": 22
+      },
+      "TOOLCHAIN/SYSTEM/runtime/audioflow/DiagnosticNarration.tsx": {
+        "sha256": "df830adaf2473f2e04263632930d749c89560a4d2db10b8b3940753ed0e720fb",
+        "bytes": 1033
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/audioflow/__init__.py": {
+        "sha256": "9a3a4377dc2c34252d2805c2467d18112f0bb7582fd9eb2863615bc975cf1e81",
+        "bytes": 116
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/audioflow/__main__.py": {
+        "sha256": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4",
+        "bytes": 47
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/audioflow/cli.py": {
+        "sha256": "ceb80d0c1ebb5eb8dc7a9bc6fb90c473fcd48d8fe2fd791c562e4be3872147bf",
+        "bytes": 8604
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/audioflow/comparison.py": {
+        "sha256": "3b82c12b8faa349e5cdbed65cd03ba244379858dca9a972d23c70e6affca3b60",
+        "bytes": 5376
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/audioflow/core.py": {
+        "sha256": "2dcbf5811a7f2c0b1af5b03dbaae8eed604f428f6b25027dab9719c4e93ee95e",
+        "bytes": 20314
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/audioflow/ctc_audio.py": {
+        "sha256": "4c3f082415016e20b61493b9986dc4ba7c49548215b30b35550459e009e779b0",
+        "bytes": 22601
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/audioflow/ctc_review.py": {
+        "sha256": "c1fe0f22101c28b3d74ad9480f5709afeccb76f23723a45d5958bc0f5c1f0d50",
+        "bytes": 15557
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/audioflow/ctc_review_axes.py": {
+        "sha256": "1bd4a6446d8a67e967c0c124304971a65313ecf8be5704a07f05193e6144a4e7",
+        "bytes": 14057
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/audioflow/ctc_worker.py": {
+        "sha256": "2f6498d9f431ecbd2c8d60894263c8dc443a0f9a41691b65a2c6bd44232633fd",
+        "bytes": 5743
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/audioflow/owner_audio.py": {
+        "sha256": "4e2332fccd76617cb3218d21f42ffb084f1243775d32adc65703605766c7ff8f",
+        "bytes": 28748
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/audioflow/providers.py": {
+        "sha256": "7b6ad998be192335a862e60857f99d2eaba73ed74e597775559a10dd86aec7a8",
+        "bytes": 7247
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/audioflow/remotion.py": {
+        "sha256": "f3fd774d425087a019c319f5b6a756a572c8aaf567eefa59d8bb424abd1942d4",
+        "bytes": 17580
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/audioflow/spoken.py": {
+        "sha256": "905e533c77db13193a9a6e7f4b51e99c28b1499062c5fe3625465beaf40b2740",
+        "bytes": 11467
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/audioflow/technical.py": {
+        "sha256": "70402d2c238f2ae5f41a2d351620d7194e004e0fb3966358df647506f671249a",
+        "bytes": 15212
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/audioflow/tolerant.py": {
+        "sha256": "d09c4223d1c3c4bb7631f48c12dcc4135c2f9af494edfc4a6b8829e23d6530b6",
+        "bytes": 20122
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/audioflow/web_package.py": {
+        "sha256": "761dd14ad237624fb56c51571a0e5eae1edeaa91ceb9f450b4f9f2d8f76120c3",
+        "bytes": 4321
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/audioflow/workflow.py": {
+        "sha256": "093eb2fa23dd48db171e469fca30ce1c27a1023a6c8dc6996f648ce0a49a8c59",
+        "bytes": 38642
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/production/owner_timing.py": {
+        "sha256": "da0733ea2dbf0b8aaf5858335ac8e5d2d747c5a132d3b8a3b614f03ebfa895a3",
+        "bytes": 2122
+      }
+    },
+    "render": {
+      "TOOLCHAIN/RULES/reference/production/AI2_VISUAL_EVIDENCE.template.md": {
+        "sha256": "c525caa86cf31d631758e3bfe5887321c9b154a707b0d6234218ab94015a354a",
+        "bytes": 954
+      },
+      "TOOLCHAIN/RULES/reference/production/CHANNEL_PROFILE.md": {
+        "sha256": "54491a0b2f9e38a9fb7d36a1a2615b70e47e71565d0f49956ac6b1b357cd9a7e",
+        "bytes": 3200
+      },
+      "TOOLCHAIN/RULES/reference/production/EPISODE_SKELETON/README.md": {
+        "sha256": "630c32d0b99c216862818f0339d6c56aa9fb06cd2332cbe940800449e130d907",
+        "bytes": 7502
+      },
+      "TOOLCHAIN/RULES/reference/production/EPISODE_SKELETON/STYLE_KIT.md": {
+        "sha256": "de5c8ea8cbb77dd81c7f790366742d31d8bb03bb648f0b24f47d845e0fd48aba",
+        "bytes": 6595
+      },
+      "TOOLCHAIN/RULES/reference/production/EPISODE_SKELETON/public/fonts/README.md": {
+        "sha256": "1a9e61197af69c7ba62d5613b5d6c33b73aa60c5411a111cd0a2d8d67b938049",
+        "bytes": 211
+      },
+      "TOOLCHAIN/RULES/reference/production/EPISODE_SKELETON/public/sfx/README.md": {
+        "sha256": "2f721133b65b566838fb5a104285d98f73cc96c036e2108ae6debbc25f513695",
+        "bytes": 562
+      },
+      "TOOLCHAIN/RULES/reference/production/EPISODE_SKELETON/src/data/timing.json.README.md": {
+        "sha256": "7fa1b4341ca82738110782f733f773e56326aa30c2e4763364c922997dd882f9",
+        "bytes": 769
+      },
+      "TOOLCHAIN/RULES/reference/production/GITHUB_ACTIONS_PERSIAN.md": {
+        "sha256": "69a69160a15a3f364d082063ea184d3c8101d9c76e6cb79bf975a32913cc44d7",
+        "bytes": 8286
+      },
+      "TOOLCHAIN/RULES/reference/production/START_PROMPT.md": {
+        "sha256": "b2b9882b8637193f89ca9a2b92eb0a4d595ec29691a1bf2dd1e6c26bb50ecfd2",
+        "bytes": 4938
+      },
+      "TOOLCHAIN/RULES/reference/production/VISUAL_SIGNATURE.md": {
+        "sha256": "f85927f547f500bd614c764f9f90f4735ff85e5380ce5e06f8edffbdb5aefddb",
+        "bytes": 7755
+      },
+      "TOOLCHAIN/RULES/reference/production/semantic/README.md": {
+        "sha256": "095fe7dbb5a279ce688d8091d0cbbc6f924efee688855af42b92f9385a5e2948",
+        "bytes": 2515
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/SKILL.md": {
+        "sha256": "b3c46df72cd237be90dce384ca665d12a914422d901da5c497fb601e932ab8e7",
+        "bytes": 955
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/emil-motion/animate.SKILL.md": {
+        "sha256": "9924b001e3cb44750a79f779b26c85a97adeebd374a48ccdbad592a9c4914779",
+        "bytes": 11677
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/emil-motion/animation-vocabulary.SKILL.md": {
+        "sha256": "40d2b27adfdfeb0570a9f20e7d0255109d9233c50603878bcd0dcd04c923fd94",
+        "bytes": 13425
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/emil-motion/emil-design-eng.SKILL.md": {
+        "sha256": "697429da750edfe32720901eb510898ba0852f455fe8ab6304d580c92eb7bcad",
+        "bytes": 27495
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/emil-motion/review-animations.SKILL.md": {
+        "sha256": "6b03bfebdf8d62c50f67454fa5bd1630e2aa68766248acdb17ac7dc4ea16edf0",
+        "bytes": 8368
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/premium-dark-3d/SKILL.md": {
+        "sha256": "40e45a7192e0ae924a09bc2326e1553d89aa6133b138e20ece0b816684d14b6d",
+        "bytes": 4464
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/SKILL.md": {
+        "sha256": "0c1be1858d074ef7ecac593866a9ba9d89189c43fab6983b5d9b2affe83fb9ba",
+        "bytes": 4850
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-captions/REFERENCE.md": {
+        "sha256": "bab3f7b4e7db4a1ed47ab6c6915fc7b891bf165ea2196a8b87a7f9c1a7f578dc",
+        "bytes": 1152
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-captions/display-captions.md": {
+        "sha256": "1a5a509c3e1464d86b8af69ddb554e0a4462c81cc34b4e41e5f706827a79e58a",
+        "bytes": 5886
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-captions/import-srt-captions.md": {
+        "sha256": "e328b6845babd08ed2a747f82c59796fd1d7b85140c8eb4d36e41639779473ad",
+        "bytes": 2231
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-captions/transcribe-captions.md": {
+        "sha256": "0830184ed1f634a6912536768a3aabc0092313db22796c4455e8b46dad874803",
+        "bytes": 5533
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-create/REFERENCE.md": {
+        "sha256": "7f8b0977dab93d48f69a465d98933a5377afa82d87ad202a237a04f948ed7d2a",
+        "bytes": 3286
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-create/tailwind.md": {
+        "sha256": "3ef07d3225d212af6a5076e62797a04d22d394434dcdbe2c050dab0d92806f36",
+        "bytes": 386
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-create/video-layout.md": {
+        "sha256": "7ad94c22e3ad87671292ebb9b22f234c544d6c7fed13f8cb112b84b0f7077d4c",
+        "bytes": 498
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-docs/REFERENCE.md": {
+        "sha256": "d6486bb2351eaf22231e8d2e46a1b767e4f3b71facee67245dc673771c6415ac",
+        "bytes": 1355
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-interactivity/REFERENCE.md": {
+        "sha256": "1004c803cc3971c24186689c1338aa580e6a8177608499895686512023bead03",
+        "bytes": 18774
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-interactivity/inline-effects.md": {
+        "sha256": "e2204691164855f195ffefc88706785089153a1e97dae06781841575892a30a6",
+        "bytes": 993
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/REFERENCE.md": {
+        "sha256": "5aadab58d20a3b27731e6c45bb9d8a0004a4a8607f7f051ec12c082de9f08402",
+        "bytes": 1030
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/cesium/TECHNIQUE.md": {
+        "sha256": "09057e77b67dcda23eed8ddbf1b5bd44541a952f380913a00b3bfddaa39ab675",
+        "bytes": 3909
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/cesium/references/3d-data-sources.md": {
+        "sha256": "23ac1acc576d49d599b33c812dc697b264ebe28849088c04e9827cb47b95275f",
+        "bytes": 1451
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/cesium/references/3d-flyover-architecture.md": {
+        "sha256": "09e1891cec991a246eec60dbcf76c4ea84c52e0bee14321471197703395d0a91",
+        "bytes": 7887
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/cesium/references/3d-troubleshooting.md": {
+        "sha256": "7c69d1ae54aae1e957e7b0024e0fac41e268e3cc80de5c480c512567bff49409",
+        "bytes": 6739
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/mapbox/TECHNIQUE.md": {
+        "sha256": "8c434f680988a7212a9443ef9be0f62ef734f3d92af4dc47c11dad184677eec9",
+        "bytes": 13128
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/mapbox/references/render-stability.md": {
+        "sha256": "96650329df3a870743b6255123e93dba866a37eb1ab1d07c8275efff0d4dead9",
+        "bytes": 3639
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/maplibre/TECHNIQUE.md": {
+        "sha256": "8a13debcd2abfce415b5c8b7f323420ec77092d81ceb935853171ca9697b902c",
+        "bytes": 13843
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/maplibre/references/render-stability.md": {
+        "sha256": "96650329df3a870743b6255123e93dba866a37eb1ab1d07c8275efff0d4dead9",
+        "bytes": 3639
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/maptiler/TECHNIQUE.md": {
+        "sha256": "72896873e63d675caaab765941dbb8d668f2790090a63b94e165f254b77ef887",
+        "bytes": 4518
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/maptiler/references/map-data-sources.md": {
+        "sha256": "b99680cbda8e7d70dc2cb1a8823f66247a21fc59d10c6dae0dd9ba24d2f15b80",
+        "bytes": 4798
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/maptiler/references/map-explainer-architecture.md": {
+        "sha256": "b1b95ac29f9c11b950f96c197717923b80e625e32c03a5331471a2223edf54b9",
+        "bytes": 6879
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/maptiler/references/map-geo-prep.md": {
+        "sha256": "a97b1913f06195601889d4e090ad056db2fffb7b83918924c8cd92847b3829ef",
+        "bytes": 4098
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/maptiler/references/render-stability.md": {
+        "sha256": "96650329df3a870743b6255123e93dba866a37eb1ab1d07c8275efff0d4dead9",
+        "bytes": 3639
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/static-map/TECHNIQUE.md": {
+        "sha256": "1d2b15f2e09cbb2b2ba0d5a6ec54ecf619b6696acced0b7bec7e010fbe1f1f03",
+        "bytes": 1151
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/3d.md": {
+        "sha256": "42cef6d68fb4a266ab495d35df0c60e03672b0d85c043f9b567f6aa7ff00dd0d",
+        "bytes": 2292
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/REFERENCE.md": {
+        "sha256": "96be1e230a33c5cda3a997e567c55bbd17d0319893324c883b23414b24c2366b",
+        "bytes": 18066
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/audio-visualization.md": {
+        "sha256": "0f4043de86639b6390e5ab888eaa66a24a10a8bd540f1443327cb88107eae1e9",
+        "bytes": 4892
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/audio.md": {
+        "sha256": "69deae0bc3d3a6c178ad48f7e4f4c0c9480c1c48c1996e09b82fadb61d437544",
+        "bytes": 4410
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/calculate-metadata.md": {
+        "sha256": "711743642a475970dcadddb71805939dd6ee8f348825818cc8897b6a01e1eef0",
+        "bytes": 3498
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/compositions.md": {
+        "sha256": "06f6b4972a99b593fdc4315f253e6a1253b740c8d38feb7fbaa23b1619177c36",
+        "bytes": 4968
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/connected-compositions.md": {
+        "sha256": "408215aa0ca54a636cd26f003001bd53611d2eebfd2b3ce867423b4ee1e168c0",
+        "bytes": 5076
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/cropping.md": {
+        "sha256": "5069d6d047df5838f8d0b285a7faa33373bc08c1b26cdd0acd755e0bcea8d334",
+        "bytes": 1312
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/effects.md": {
+        "sha256": "9745f709501a3fb4593266aa4a8d98a8b0b5479cbca804fdcb51e7b9f0fe38bb",
+        "bytes": 10701
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/embedding-videos.md": {
+        "sha256": "3b0484bc92cd1d54fd6c9a54bc75c4f837054c90bb35e5e8959701d320c6a551",
+        "bytes": 3725
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/ffmpeg.md": {
+        "sha256": "1d83085dfb63724f374acc5f01967f6c18f3aa7df62146438262a4061a839770",
+        "bytes": 1112
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/gifs.md": {
+        "sha256": "91e17126f7f0d57efdbdbaf34e0c234f874bd6aa66ec7854b80f17b0e32c3b22",
+        "bytes": 3783
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/google-fonts.md": {
+        "sha256": "fff29cf692ccab0cda263cd85255cf634dbb4d1d2d99e8372b01d9fedbd6cbfd",
+        "bytes": 1714
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/html-in-canvas.md": {
+        "sha256": "9b896dab368f8d9aec41114f8d0b96c1fbee981419b7077d6fd61621a0a54be4",
+        "bytes": 2976
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/images.md": {
+        "sha256": "0e6c2af8ad73483ebbc761237f230c8c0db1bd9db6b60d01d48a24b8a4059284",
+        "bytes": 1568
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/light-leaks.md": {
+        "sha256": "531514d4740c5a1a3798782300db69ebfe8f61191fc7852960bc5bdf5b82200b",
+        "bytes": 3148
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/local-fonts.md": {
+        "sha256": "fcad2a2e3a05419d4555c59a75454c4891455dbea91ad596c1095e2887d26a11",
+        "bytes": 1533
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/lottie.md": {
+        "sha256": "666268c8151d91042162f9efe3f02fe8c62b4c45053614eb1a9325c169428826",
+        "bytes": 1806
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/measuring-dom-nodes.md": {
+        "sha256": "a677b976eaf1cbc3cdd29cf29a3fd546c557b9a31e6b1fd70e473fde7e828733",
+        "bytes": 995
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/measuring-text.md": {
+        "sha256": "4bed81d1ea818db3975f878152dc24ecbc17e163117dcab10761dc8690c33f0c",
+        "bytes": 2801
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/motion-blur.md": {
+        "sha256": "bc7559c9d0e56dffef72dcc4fb2d89d42c587ec2204ac21d33ae0c583d59632d",
+        "bytes": 2039
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/multi-scene-video.md": {
+        "sha256": "041490b6a10f3d46c07f8880cdc5ee22939904f54c78ff1b8764a447f3c82d15",
+        "bytes": 3213
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/parameters.md": {
+        "sha256": "b002ac9959105b2b91da5786bcb20aa6ff4c6632ed37074b32711f248867dff0",
+        "bytes": 2403
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/sequencing.md": {
+        "sha256": "e885255245892884bce5ae5679e6d5f482de8d656a1581eda91a5b7bdd4c23cd",
+        "bytes": 2808
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/sfx.md": {
+        "sha256": "1f72e2d8858505ae2d31fa89231432714f8bc34c36164d3c0cc43a290b3f826a",
+        "bytes": 1823
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/silence-detection.md": {
+        "sha256": "7e777b141e339ade03bbdc1d002390e849781ebd3059183f60e1b24a91210f14",
+        "bytes": 2593
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/text-highlights.md": {
+        "sha256": "70773952286e1aec2ba02f2f54d2d776dad7799d87744df03b0c75637ebfb21f",
+        "bytes": 1851
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/timing-props.md": {
+        "sha256": "2046b3c50c022317046f6f796783ee025004a6e6258f06fbf51d3e81c6291146",
+        "bytes": 3632
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/timing.md": {
+        "sha256": "48047e758b96aea519916479ede62b832bf51f982924978e091c37f569ab4bac",
+        "bytes": 3315
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/transitions.md": {
+        "sha256": "198534edd0f7744a9e6fd37a149f1b2b294c770880e383af5d81a69f9939a2cb",
+        "bytes": 7600
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/video-editing.md": {
+        "sha256": "29f8dc3395e1239cbc43d5d2584b1db102acdcc6976922c5e7bc49e8f794be7c",
+        "bytes": 6692
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/voiceover.md": {
+        "sha256": "c310b9425559fac09c4ac660ae18243621565a00fb2aa052fd6e73ef34c57c7f",
+        "bytes": 3642
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-multimedia/REFERENCE.md": {
+        "sha256": "f5a77c481d388343a085286df6f2770661a98b3ddaf8c4efc9004ef3bb13ffbb",
+        "bytes": 705
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-multimedia/get-audio-duration.md": {
+        "sha256": "53b2e2ff232cae14ff9c0f7bb3ddf95c6137f7f1804cdaf50f7fe742befe0fd0",
+        "bytes": 1507
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-multimedia/get-video-dimensions.md": {
+        "sha256": "9d4cd07f11ce8fabda258b4d826e7c9b3d6827e87ee036a2c4c8a7a5aca7db76",
+        "bytes": 1797
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-multimedia/get-video-duration.md": {
+        "sha256": "6df955602cf7fb591ecb3f529fa9740d26ec1a4893a816aa08ea9b780379a8a0",
+        "bytes": 1469
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-render/REFERENCE.md": {
+        "sha256": "311a257f351e4e57b42777749827f770fdf2d0b606d29c6cfb75b74a163aa5c8",
+        "bytes": 711
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-render/transparent-videos.md": {
+        "sha256": "394ccda476e084522d544471fee92d7c65672e2cbaf2201a785c3dd5c74f31a4",
+        "bytes": 2267
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-saas/REFERENCE.md": {
+        "sha256": "7c512120ae087f0d93d00b28e63d609ca8f7f3dbea45d2d7ee419aeb52a056fe",
+        "bytes": 1053
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-saas/framework.md": {
+        "sha256": "5e35ca3306ac15ad1df189789642cefbc62c59f4929372ffc10a67165d7b04b5",
+        "bytes": 908
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-saas/player.md": {
+        "sha256": "cc2f2944f1158d6ff1ddfc421a6a790f99ae86f54bbe0f0b18ef8bc7485e1b05",
+        "bytes": 942
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-saas/rendering.md": {
+        "sha256": "b2f30b53e0191ef9e7f2da7360b36c0c5448ab5bdcf55575e1f7e55c5bbd257f",
+        "bytes": 3343
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-studio/REFERENCE.md": {
+        "sha256": "aa9eafd4152dce927807e0d3c5258ad35e3384d29c568e1540ba6a48270d3e74",
+        "bytes": 1924
+      },
+      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-upgrade/REFERENCE.md": {
+        "sha256": "38d1f70943414656a09be1f994a26380e9b12e3d42b2132ff50c1278087b1a93",
+        "bytes": 1930
+      },
+      "TOOLCHAIN/RULES/reference/production/tools/vendor/typescript/README.md": {
+        "sha256": "34fde423f07d1aeb5e13f7a60e379676ea3cc0249475a1697ad7836be99964ed",
+        "bytes": 315
+      },
+      "TOOLCHAIN/SYSTEM/assets/production/.gitignore": {
+        "sha256": "5f93451257f0c779c18eac106eb59778e087740511b4b273f5f09a652580d08c",
+        "bytes": 186
+      },
+      "TOOLCHAIN/SYSTEM/assets/production/EPISODE_SKELETON/public/audio/.gitkeep": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "TOOLCHAIN/SYSTEM/assets/production/EPISODE_SKELETON/public/fonts/InterVariable.woff2": {
+        "sha256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3",
+        "bytes": 352240
+      },
+      "TOOLCHAIN/SYSTEM/assets/production/EPISODE_SKELETON/public/fonts/OFL.txt": {
+        "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+        "bytes": 4380
+      },
+      "TOOLCHAIN/SYSTEM/assets/production/EPISODE_SKELETON/public/sfx/glitch.wav": {
+        "sha256": "65ef9e6a9e67384a1a630a9694142bb936dd4a4a7f4317c024de4332e38818c4",
+        "bytes": 80684
+      },
+      "TOOLCHAIN/SYSTEM/assets/production/EPISODE_SKELETON/public/sfx/hit.wav": {
+        "sha256": "42c753d60b89c665c30a74d094fee883920634c2ab0a67f84aab2fe5bd66ca30",
+        "bytes": 230444
+      },
+      "TOOLCHAIN/SYSTEM/assets/production/EPISODE_SKELETON/public/sfx/riser.wav": {
+        "sha256": "4f7085476de97f0326e706d56c20c7b15a8ca809953dfba94d104f2f478dee26",
+        "bytes": 307244
+      },
+      "TOOLCHAIN/SYSTEM/assets/production/EPISODE_SKELETON/public/sfx/tick.wav": {
+        "sha256": "e490eb5e0a33e9f64ea777506ab3ce3faded68f828cca33517cf2db22d4a77c9",
+        "bytes": 23084
+      },
+      "TOOLCHAIN/SYSTEM/assets/production/EPISODE_SKELETON/public/sfx/whoosh.wav": {
+        "sha256": "f3b012ad15900bb2e9e20cf7abb5e61f193e0b2be8ba8f64ca3655937313575d",
+        "bytes": 105644
+      },
+      "TOOLCHAIN/SYSTEM/assets/production/runtime-profiles/modern-2026-10/package.json": {
+        "sha256": "94b57456573cfb53d5bd02ef10481100d4e8dd06e4091ccce82969f6057e1e03",
+        "bytes": 1430
+      },
+      "TOOLCHAIN/SYSTEM/assets/production/runtime-profiles/modern-2026-10/pnpm-lock.yaml": {
+        "sha256": "cccccd9d99d1c22893d305829733d2459907bb9ad78ca345e3cbe287f79c10d7",
+        "bytes": 103223
+      },
+      "TOOLCHAIN/SYSTEM/assets/production/runtime-profiles/proven-svg-4.0.534/package.json": {
+        "sha256": "bccdd52ed1cf74a6411f04c503b26f69705f9c4a42a03a89c79f11c2a5c3b37f",
+        "bytes": 1195
+      },
+      "TOOLCHAIN/SYSTEM/assets/production/runtime-profiles/proven-svg-4.0.534/pnpm-lock.yaml": {
+        "sha256": "d187b031a6d77fe4e5109147a4432067b4488e81b1fadfd45698fb53efd0af2f",
+        "bytes": 104994
+      },
+      "TOOLCHAIN/SYSTEM/assets/production/semantic/cases_seed.jsonl": {
+        "sha256": "40fff4a3cd53ee2a9021668225203feecfc1bb461c054737c5383775e97c70e5",
+        "bytes": 2521
+      },
+      "TOOLCHAIN/SYSTEM/assets/production/semantic/requirements.txt": {
+        "sha256": "f164f69739618b4db7365dac0c0b08480e75ec1a99c88c9463d6f9bb4df9e243",
+        "bytes": 19
+      },
+      "TOOLCHAIN/SYSTEM/assets/production/skills/remotion-best-practices/remotion-maps/techniques/cesium/assets/sample-river.geojson": {
+        "sha256": "2c9f6dd35ac4aed56580078046941235ed7e1a5d432a6549dbf7fea4e8d1e9be",
+        "bytes": 6409
+      },
+      "TOOLCHAIN/SYSTEM/assets/production/tools/vendor/typescript/LICENSE.txt": {
+        "sha256": "a7d00bfd54525bc694b6e32f64c7ebcf5e6b7ae3657be5cc12767bce74654a47",
+        "bytes": 9197
+      },
+      "TOOLCHAIN/SYSTEM/assets/production/tools/vendor/typescript/ThirdPartyNoticeText.txt": {
+        "sha256": "01de8bc3c687a3df5a83e8b80db5006270f9f3361dbb437faf3dcc033dcd6bb1",
+        "bytes": 37631
+      },
+      "TOOLCHAIN/SYSTEM/assets/shared/WORKING_RECIPE_EVIDENCE.json": {
+        "sha256": "12d486a7e4347a1d069914607825f1f759ca3def92b3a6b10c19dde2344e1c77",
+        "bytes": 2419
+      },
+      "TOOLCHAIN/SYSTEM/config/production/.github/workflows/render-final.yml": {
+        "sha256": "19371d0c57b7abe74730af180e82b387b04333500c02fb13d2c4f5feab0c2619",
+        "bytes": 1906
+      },
+      "TOOLCHAIN/SYSTEM/config/production/EPISODE_SKELETON/package.json": {
+        "sha256": "dcc02f0377253b93df34abe45fa5f7563c709fad1ce23b91f66d6009f4b9eddb",
+        "bytes": 1329
+      },
+      "TOOLCHAIN/SYSTEM/config/production/EPISODE_SKELETON/pnpm-lock.yaml": {
+        "sha256": "d187b031a6d77fe4e5109147a4432067b4488e81b1fadfd45698fb53efd0af2f",
+        "bytes": 104994
+      },
+      "TOOLCHAIN/SYSTEM/config/production/EPISODE_SKELETON/props.draft.json": {
+        "sha256": "3f542e6407e9c21c0fcd8919d652e181a74d2cfcb79972df5cb23188ce48d211",
+        "bytes": 46
+      },
+      "TOOLCHAIN/SYSTEM/config/production/EPISODE_SKELETON/props.final.json": {
+        "sha256": "cee015532cff281f5db8d8d1fa79d9b318dc89117bc3c396a84e78b71c8df2f7",
+        "bytes": 41
+      },
+      "TOOLCHAIN/SYSTEM/config/production/EPISODE_SKELETON/src/data/brand.json": {
+        "sha256": "8f804f18b4d84fe5e7e76efbef4b6bd67b6dd67e9820e5db12a0450547982176",
+        "bytes": 253
+      },
+      "TOOLCHAIN/SYSTEM/config/production/EPISODE_SKELETON/src/data/cinema.json": {
+        "sha256": "051a9701395e2100ea5117ca1a034d694f2e9253344452f568c2c8e55f05f9bc",
+        "bytes": 367
+      },
+      "TOOLCHAIN/SYSTEM/config/production/EPISODE_SKELETON/src/data/meta.json": {
+        "sha256": "856eae2df17e1e72b5211430f49011849cab2d8864bdae6f1a468921c34e8ccc",
+        "bytes": 366
+      },
+      "TOOLCHAIN/SYSTEM/config/production/EPISODE_SKELETON/src/data/spans.json": {
+        "sha256": "309ab5f87ea697b19a73b77729ef4140e823991edaf50b0069a33ac384e03054",
+        "bytes": 311
+      },
+      "TOOLCHAIN/SYSTEM/config/production/EPISODE_SKELETON/src/data/thumbnails.json": {
+        "sha256": "c13617100ebb2435b5ea4f3c46ad5d84fa1742cf031348f5ba7c57f3bbaea1d0",
+        "bytes": 166
+      },
+      "TOOLCHAIN/SYSTEM/config/production/EPISODE_SKELETON/src/data/timing.estimated.json": {
+        "sha256": "cbbd911e0c261becd336087a046baede3035516bfaea138e4307521b48e71c7e",
+        "bytes": 515
+      },
+      "TOOLCHAIN/SYSTEM/config/production/EPISODE_SKELETON/src/data/timing.json": {
+        "sha256": "8ef47f4b98dd65f883ef4ef56a42045733bbbc4ce8daffef38f2a0fa98b861b8",
+        "bytes": 625
+      },
+      "TOOLCHAIN/SYSTEM/config/production/EPISODE_SKELETON/src/dev/gibraltar-map.json": {
+        "sha256": "6294aeaa7b1d80691d2fcb8754b6bd02fa44ae0b68fdc35336e72d9927c851b0",
+        "bytes": 11480
+      },
+      "TOOLCHAIN/SYSTEM/config/production/EPISODE_SKELETON/tsconfig.json": {
+        "sha256": "c2fc145e24eb38d15516b59c47aac2e555831c125840e17f683e32cd49502a4c",
+        "bytes": 454
+      },
+      "TOOLCHAIN/SYSTEM/config/production/PRELISTEN_REVIEW.template.json": {
+        "sha256": "691a7b0fd9fcc847783c401e9c975ca8e27dd7bb66e9a00de2f677b7c633c055",
+        "bytes": 733
+      },
+      "TOOLCHAIN/SYSTEM/config/production/PUBLICATION.template.json": {
+        "sha256": "e9b77d4a5337e0db0923c42e5d7d24a7ddcb15b33f88464b29d43fb8d590434e",
+        "bytes": 390
+      },
+      "TOOLCHAIN/SYSTEM/config/production/THUMBNAIL_REVIEW.template.json": {
+        "sha256": "9322520a3f0c0a78adfb4cb4b7be8e7e81d3b23ccfcc85d4db461dcce6e03440",
+        "bytes": 1403
+      },
+      "TOOLCHAIN/SYSTEM/config/production/render-output.json": {
+        "sha256": "2b447a8f255aa3b345bc984ceef7b807c24a0ecf0c79009f721edc251d2098bd",
+        "bytes": 253
+      },
+      "TOOLCHAIN/SYSTEM/config/production/semantic_model_support.json": {
+        "sha256": "0c1a2141db97271677a812e3e8e1c1d3533b6e88061dd61f9a926c9a1a9b0437",
+        "bytes": 655
+      },
+      "TOOLCHAIN/SYSTEM/config/production/skills/remotion-best-practices/remotion-maps/techniques/cesium/assets/cesium-path.json": {
+        "sha256": "329621928df19d115f93c472a0b7ddbd2463cad502a10722d3c23579a7441d44",
+        "bytes": 12329
+      },
+      "TOOLCHAIN/SYSTEM/config/production/skills/remotion-best-practices/remotion-maps/techniques/cesium/assets/city-path.json": {
+        "sha256": "3bb420736d196f726b856420b319e21a8d7fc24bca7e626d67e8b00b0544e630",
+        "bytes": 223
+      },
+      "TOOLCHAIN/SYSTEM/config/production/skills/remotion-best-practices/remotion-maps/techniques/maptiler/assets/sample-data/country-meta.json": {
+        "sha256": "470a76cc5a45e58e7e1702cd80f74fcacf9d6e8b1ef7b05011f69853a999ba7b",
+        "bytes": 333134
+      },
+      "TOOLCHAIN/SYSTEM/config/production/skills/remotion-best-practices/remotion-maps/techniques/maptiler/assets/sample-data/yarlung-flow.json": {
+        "sha256": "73a99e77a2ce31cb3ac39be8fe4775d53ecf127a56137b587fca090067dfbb96",
+        "bytes": 13082
+      },
+      "TOOLCHAIN/SYSTEM/config/production/tools/vendor/typescript/package.json": {
+        "sha256": "16af7ea27880259b39ff8f123566aaec815cdca1c3ab8d28330c8b652055ccf0",
+        "bytes": 3638
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/exact-environment.json": {
+        "sha256": "5b732c98917577a8ffe46927104531e9b8644956ff90061ce476b9bdc4bbac1d",
+        "bytes": 2591
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/remotion.config.ts": {
+        "sha256": "b0e9a88563ff4f038ee51abd0f61cebbf88d45a5caed01c6c6abad8b01a3bfad",
+        "bytes": 815
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/render-policy.json": {
+        "sha256": "fc20518b665ebe711c0d59ae3f83bc3a54b69775d3fc48b8bfc409369cee94ea",
+        "bytes": 27
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/Episode.tsx": {
+        "sha256": "54350b9c5d1179f15b869dea104c0aa44157f53770f3f9abdb755ce71a8838d2",
+        "bytes": 4346
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/Root.tsx": {
+        "sha256": "b8c353f352884114d5e2e151d0a4734ca73519936abe27589dc80a74c043fa32",
+        "bytes": 2738
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/CinemaCanvas.tsx": {
+        "sha256": "ed4ab87b04bf158ca38dd4653c8442e3b68e69bb3ac5285adbb5fd19515ec4d2",
+        "bytes": 3891
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/CinemaShot.tsx": {
+        "sha256": "c5c47aaf6848d7c523dc94c1933adb74c1651cfb19a538cc886abf8e1c2a7c49",
+        "bytes": 2364
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/MotionStage.tsx": {
+        "sha256": "ba2804c0c70e8d51bcb4c39793cdcf6d12d11bf3f55315883f4694c8dea41cce",
+        "bytes": 2941
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/atmos.tsx": {
+        "sha256": "2245089ceadc843da0d121cac6e943b71785e31633b10654b2a9d61534b0af42",
+        "bytes": 2963
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/camera.ts": {
+        "sha256": "e7fdb42a2f4a5637e16519718e2a5d23ddc82e80561b241228b51a94709b633d",
+        "bytes": 9900
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/direction.ts": {
+        "sha256": "c6b5268fedec490a8948ba1319ab8e72596b1b68d48d04f3cc9a07b3dd0b70b2",
+        "bytes": 3625
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/floor.tsx": {
+        "sha256": "0a8155b0c7fbfd7a4816c347e34267ba4c5ef5b94bea674d923c62acc335d1c6",
+        "bytes": 1549
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/fx.tsx": {
+        "sha256": "99c5d395a769dd0eb0ae15a16704e2c1d09685f2856e7570f9d2d93a7d2c233f",
+        "bytes": 1992
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/geometry.ts": {
+        "sha256": "5d9988fdfcbc2d0bcaa71651d0665b1164189c4b8763be3d364e0930b9f52e96",
+        "bytes": 1819
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/grain.tsx": {
+        "sha256": "14bd1188177e29340cab5bb3ceaa2008303401076bd5fbec89dc957cfbd4a7ca",
+        "bytes": 726
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/index.ts": {
+        "sha256": "735b695982bca08105081b84b348918ae9c1f57b305ccfc12162c47942bbf628",
+        "bytes": 1430
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/materials.ts": {
+        "sha256": "41f145df116dfc6918995fcbcd064f152e92a96ca0be7969cb76c8347de96d55",
+        "bytes": 4316
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/math.ts": {
+        "sha256": "713b5f4e857e2c71130a4a74cf260a019785ab6918e40c09c986a902aaae62fa",
+        "bytes": 1869
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/overlays/HighlightSweep.tsx": {
+        "sha256": "f8650fa9bde735d2251019227b595d1fe21691119539604cc9acb0cc2f98f781",
+        "bytes": 3093
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/overlays/LedgerCard.tsx": {
+        "sha256": "4cc21d49b3187f8ec0025c5959a52b81abcc7e83baf2d6c4c3236eca938a74d1",
+        "bytes": 2424
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/overlays/TerminalBlock.tsx": {
+        "sha256": "d07b3c8d0dc9871da232444bfb5277ff33d725f4ce1ef926b03e9fea7614a6d0",
+        "bytes": 2688
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/own.ts": {
+        "sha256": "4ddf84515870b94668588788396ede371478495c09b09d103e2ac251e36540bc",
+        "bytes": 1858
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/props/Banknote.tsx": {
+        "sha256": "cb4eb94899f93c10a7cbe2865514681f20e6f0ae5d42fc6e94024c2893c844b9",
+        "bytes": 3699
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/props/Building.tsx": {
+        "sha256": "7307af790653acf05ddb4e466dfa009e8e6badad73e00fd75ae93b78d8708f54",
+        "bytes": 1606
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/props/Chip.tsx": {
+        "sha256": "e1cff22e01d82e05c1c22786059e1ad97752258fec6f4a46b50823dc18d3b0d5",
+        "bytes": 1280
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/props/Coin.tsx": {
+        "sha256": "67f6e72e692f43db47aa91936d1f5a81ccb12b8e06483bc952840ae8b0a74889",
+        "bytes": 5811
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/props/Container.tsx": {
+        "sha256": "b0c1eb9bf1c28b0ddf79146c6fec69536dcc0e79dd14e123c7712e9f39a6fd8f",
+        "bytes": 3810
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/props/Crane.tsx": {
+        "sha256": "133ba9fb523c7fff4c4746137b429ea8b2308aeade94dd110be9dd59d72e35bc",
+        "bytes": 1746
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/props/Data.tsx": {
+        "sha256": "d01cae9d66a90124aea97ee4a4bf00e7d673cd87f85bcdfd76fe03e4c3e39adb",
+        "bytes": 6079
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/props/Factory.tsx": {
+        "sha256": "e034d72a662382f3bafd904d8f6dd2a130cb03c5d4f54b8ad10b709d595982b5",
+        "bytes": 2081
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/props/GeoMap.tsx": {
+        "sha256": "316c456427751464153f4bcd153b2f05f8b649bd9bff3bb764dce417ae698f59",
+        "bytes": 2803
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/props/Ledger.tsx": {
+        "sha256": "8df39597a189e32a0aa2f632aee2a9bbbf6587be40521e09025a149d2d643a63",
+        "bytes": 6022
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/props/Pipe.tsx": {
+        "sha256": "9ed2486f0878814b205d000c0c4d37c31d1635639e1da7d7ac2c8b2ee52e3de0",
+        "bytes": 3430
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/props/Road.tsx": {
+        "sha256": "7e2b96814a60145df99aac85ccfe36f763be20d62bd49875aa607fac0fcce754",
+        "bytes": 3618
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/props/Scale.tsx": {
+        "sha256": "25fdb5a5dc8cb8488954b6226dcf24a5a234d546875cafe593962599effe98e7",
+        "bytes": 2486
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/props/ServerRack.tsx": {
+        "sha256": "c8e80fc7eda9e8997944d4db97d8eca3f0d0a0f008c156479fcca830664fe48d",
+        "bytes": 1925
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/props/Shatter.tsx": {
+        "sha256": "2404ec3cab72ba67c292608154be047c5cf2ca6c0a1fe4371d80158064e06003",
+        "bytes": 3161
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/props/Ship.tsx": {
+        "sha256": "9a9c24a694ba34cea519bcaaa1d5b2f1d95be23f8e55cb59b6f37f75e681f420",
+        "bytes": 2558
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/props/Tank.tsx": {
+        "sha256": "10b1a00b8af7f58f283e5bc6c94c8bd51bbc3494be4781e84803866b996d5253",
+        "bytes": 2589
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/props/Timeline.tsx": {
+        "sha256": "4a8fcb3b477f56bf0810afb7482131ea30d761e715d3d1095df3b10b8a2c5cbc",
+        "bytes": 2134
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/props/Valve.tsx": {
+        "sha256": "c369f7984517714b0735a795958d3826396948ba7cdf62bfc91143579f430eca",
+        "bytes": 1133
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/props/Vault.tsx": {
+        "sha256": "027a88db974cdd6d32d760ac8bf6272a25c720143ee2ad1b1d8a24d3ae00be4e",
+        "bytes": 2958
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/props/Wafer.tsx": {
+        "sha256": "485fe67a548a1f8335db46d99f9cf3064eb55e09c96c510787703c7aca737d7a",
+        "bytes": 2482
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/props/index.ts": {
+        "sha256": "524dfbc96c952e010e1cb3f344705a68b08ff5c4ede236c3191209ab855ebe87",
+        "bytes": 1264
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/rig.tsx": {
+        "sha256": "5bc26a788e33b253e760b7f3251e00446b9922d54cdb39c6c2390a4f8b325a35",
+        "bytes": 3345
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/settledMotion.ts": {
+        "sha256": "e8ed70915214c7aa1d9ebde749a5f608e112f9d3a331632e9a99526f493cf4ff",
+        "bytes": 772
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/transitions.tsx": {
+        "sha256": "45fa4ee02948e93b41be0e55aa309378d19a062595dabacbc015079e770043a9",
+        "bytes": 5758
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/type.tsx": {
+        "sha256": "e4299db5020cd022db182d860f3f00acb7e2b0a5adabf019aeb563ccd07076c1",
+        "bytes": 11444
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/data/storyboard.ts": {
+        "sha256": "2113eb7ce416f32291817af2d1fee386b25c165309d83812a830736ac9ecb71a",
+        "bytes": 708
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/dev/CinemaReel.tsx": {
+        "sha256": "92d07b146e2e4950a94a1d6585d682898c0e158e109ee03b81464d185cfc65ff",
+        "bytes": 8544
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/dev/DevRoot.tsx": {
+        "sha256": "2764fed33cead6d79ef3a14018a4f16bf63a8976f16e79fa90e117f8e717a5d3",
+        "bytes": 654
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/dev/index.ts": {
+        "sha256": "bab187bc13524d52ae7e8fcb53b869f106307019d358b9d759d7251a4322ad07",
+        "bytes": 102
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/fonts.ts": {
+        "sha256": "0cf86aac330f0b64c1277d01aff31a8149e3a8ba84f82646aff50beb19cd1b6f",
+        "bytes": 420
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/index.ts": {
+        "sha256": "8ad7cfb50e32546485a1a2ef5e468e5b6bdee2bc5c9b92d08882f96e3750b4a3",
+        "bytes": 109
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/lib/formatMetric.ts": {
+        "sha256": "33d17c2a6ad4552901ec43eb9c5fb795329568752dc46f26e9c03dd5ecb70bdb",
+        "bytes": 2479
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/lib/physicalData.ts": {
+        "sha256": "8bd2ebd788bcd4787071f1d8debe5da2242ecf7e6a6072afedaca23c4ae05032",
+        "bytes": 1678
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/lib/sync.ts": {
+        "sha256": "14c1967b0a291b436be50adb37e19925d74b917ae7e329ee1dc0b6e08147124c",
+        "bytes": 2142
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/lib/timing.ts": {
+        "sha256": "a71e226a808ac7d818440f714d792c8929cc2509239a93655ca1860d506de47f",
+        "bytes": 3881
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/lib/windows.ts": {
+        "sha256": "d9c69b4ffbe824a2fd57792e7450272efb85c7dc9efef7925ec17be79daa52ae",
+        "bytes": 4551
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/theme.ts": {
+        "sha256": "2514173be7c8acbcb79a37b31dcc156ec8b924b2e23782eb608010ebf13d77c7",
+        "bytes": 1100
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/ProductionCue.tsx": {
+        "sha256": "0d19d3f7727bbec4a4a8583eb17488e82253093a7933498961113118bdadaa78",
+        "bytes": 2911
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/skills/remotion-best-practices/remotion-maps/techniques/cesium/assets/CesiumFlythrough.tsx": {
+        "sha256": "4d4a90e373176e840ae76ae91533fcd9dc445407693b17091c376bb597dbcb10",
+        "bytes": 8912
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/skills/remotion-best-practices/remotion-maps/techniques/cesium/assets/example-Root.tsx": {
+        "sha256": "51c2df109015adc992b66b62f1ffc9801ad13f3dc47e4290de40cbe1b8e7809e",
+        "bytes": 923
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/skills/remotion-best-practices/remotion-maps/techniques/cesium/assets/flight-path.ts": {
+        "sha256": "fab65d2d9cc0c4ca56f8a1422494d178c0e57f92a048a4720358d236ced980f0",
+        "bytes": 1240
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/skills/remotion-best-practices/remotion-maps/techniques/cesium/scripts/prep-cesium-path.mjs": {
+        "sha256": "6dbb4d1ae3f5fef9f3f6eb23e2a6d58622750714bb847b088ff58a3533839463",
+        "bytes": 5561
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/skills/remotion-best-practices/remotion-maps/techniques/maptiler/assets/CountryLabel.tsx": {
+        "sha256": "6be8c7d5b3435c8d933f05394ce5e807da5fc9fe0565db94ccaee6ac049df137",
+        "bytes": 1849
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/skills/remotion-best-practices/remotion-maps/techniques/maptiler/assets/MapTilerVectorElement.ts": {
+        "sha256": "c8137792824323b9db997a88c3b923e8072cf2886cd90c38d84fdbbaad8258ed",
+        "bytes": 2183
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/skills/remotion-best-practices/remotion-maps/techniques/maptiler/assets/RiverReveal.tsx": {
+        "sha256": "c3091e23dfd80178788d05c0bc43b17aee12aa4236d658f1a97c5acfb29a0f92",
+        "bytes": 10830
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/skills/remotion-best-practices/remotion-maps/techniques/maptiler/assets/example-Root.tsx": {
+        "sha256": "e53677a7a207e37cbc04693eca8ccbab5f5f040efdc67a8b5c030c3913895e83",
+        "bytes": 1039
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/skills/remotion-best-practices/remotion-maps/techniques/maptiler/assets/tokens.ts": {
+        "sha256": "29ae05eedb4988b5b8f2eb44d241b9c472533fb6ed05d4b33df3e71e0eabc71c",
+        "bytes": 1256
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/skills/remotion-best-practices/remotion-maps/techniques/maptiler/scripts/prep-geo.mjs": {
+        "sha256": "8265f56bd7c27a7d1a5fa528a77bbe1b29c6acc0e6730233583ca53e2632d490",
+        "bytes": 7553
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/tools/check_presentation_imports.cjs": {
+        "sha256": "699222660ff26f029f982198e9dd6356fcd5c083a84b837aa6ec8ce599c4f0e6",
+        "bytes": 17260
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/tools/imported-master-scan.cjs": {
+        "sha256": "54cee4786d6311572d2271c856882974fced9ec2eb3a26f5f26a51127699b6dc",
+        "bytes": 7126
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/tools/jsx-sync-scan.cjs": {
+        "sha256": "79b6194350cfab251baafa72e02b73596639178fcc97e66e84dc0d6533e39fbf",
+        "bytes": 2740
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/tools/literal_package_inputs.cjs": {
+        "sha256": "f37a211c22d2706fb5d2c9d746bbd4ed48a02850ada82ff0134d413713176acc",
+        "bytes": 1054
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/tools/production-scan.cjs": {
+        "sha256": "57990de672f702c6a18d3abf352303ea9f64813bcdaab39749693d31a0fd415d",
+        "bytes": 3567
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/tools/quantity-identity-fixtures.json": {
+        "sha256": "adc60a65bc36dec316d7843ab11e18dfa78a9cac6184df7e6ab7de8d82d30ad0",
+        "bytes": 2675
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/tools/quantity-identity-spec.json": {
+        "sha256": "aad3b203108e9550266ffbcfc068ff3263dee6000a25bd0883ad92d15ce1a863",
+        "bytes": 749
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/tools/shot-identity.json": {
+        "sha256": "242caa2b5c3ea5d93f06ef87ee1c37b0bc1fae0c7c77143ca7b34ee087f31bd9",
+        "bytes": 192
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/tools/storyboard-scan.cjs": {
+        "sha256": "fd2614856af44c9b6700b165c4f5069531a49f8384f8ce9b5e0153b88f32d042",
+        "bytes": 2435
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/tools/svg-structure-scan.cjs": {
+        "sha256": "d1ad3c003f290510d61dbcf57751cb71439978e84261f77002e0486bb7975223",
+        "bytes": 26254
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/tools/vendor/typescript/typescript.js": {
+        "sha256": "f316520790d4db220a10d890c5f85310e26a1bd3c104b8d3b5eb62ba0491651b",
+        "bytes": 8927529
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/isolated_launcher.py": {
+        "sha256": "abdf8c77a96ef97d0d7d39396434d453a8700b531903b44cf0aee2fb1233079f",
+        "bytes": 4607
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/isolated_worker.py": {
+        "sha256": "7f27ea0c7cea450b1bd9c14fe7112049e1336055d0fb73c01006848966a01e3f",
+        "bytes": 1635
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/locked_setup.py": {
+        "sha256": "7b636b22d095f32f4563c8f122c360308e6a345a873b7f3ea0927d1fb7edb229",
+        "bytes": 13738
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/production/authored_svg_board.py": {
+        "sha256": "3bf0ce3f4d1b17e33ccc5e9c3fd125da5d1c75173c23da4839cabc523b44605f",
+        "bytes": 10072
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/production/check.py": {
+        "sha256": "4a6f2baa18f03a75c9dd81d13308895ab58ecf61519be1ed8381885f64ecf3cf",
+        "bytes": 178479
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/production/check_brand.py": {
+        "sha256": "4b4638a2cd6e8248be8753085d4214efec164119dace355020afcff7af4dfff8",
+        "bytes": 1818
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/production/check_direction_contract.py": {
+        "sha256": "bf8cb2a11baace94798961a0a62972a01afad7e3d46556fbb07f39a371828623",
+        "bytes": 9038
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/production/check_motion_approval.py": {
+        "sha256": "b6617b392ada9c4c3c22c7a6e14469ff7bf671ecd4adc0a2adfc56a435a49b60",
+        "bytes": 6509
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/production/check_motion_profile.py": {
+        "sha256": "2d8a446780e33750b461aaf0872e5f874e4df78c12f76f6231b2e46dba6d99b4",
+        "bytes": 6863
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/production/check_motion_timeline.py": {
+        "sha256": "7138f9a48d2c525dca627a8a51f10469b378e50d7d15f4cf09b721937c2489d2",
+        "bytes": 7523
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/production/check_stagecraft.py": {
+        "sha256": "8023cfc517fdb1040ed104313a8afe3c5e715e330e255a43e5a34571b0106603",
+        "bytes": 8110
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/production/hygiene_source_transition.py": {
+        "sha256": "a5114e79df31df2954984d87856dc3f6ca45327599b3e421a280ba2275d99858",
+        "bytes": 16019
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/production/parse.py": {
+        "sha256": "07c56abf5b6c8e1a7b9392d333164a61b0b8f5dca5e050e1dd9e64556d1c3687",
+        "bytes": 29712
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/production/production_guard.py": {
+        "sha256": "e611f879733360724eb62060078296633e01925aa1a77327fbaa963c8fa7f5f5",
+        "bytes": 70552
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/production/production_profiles.py": {
+        "sha256": "b8cea1e7647e5d5033165054d1e445eb039d4d88756463eb86a1c355842a6011",
+        "bytes": 20237
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/production/publishing.py": {
+        "sha256": "1406ffdbdf09cecd089dad3bfe67e46c5c299bb8e1d2d39e02be404e66fcd0d4",
+        "bytes": 14672
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/production/reviewed_estimate.py": {
+        "sha256": "5c41d85a1dc975700409bd82679a3e7ba2635d5bc71ebd936cd017ddfb75fa65",
+        "bytes": 16798
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/production/semantic/semantic_eval.py": {
+        "sha256": "4fa283b8ce183d96d3b9177b642b1595af0db0713c897fced1f439d418774424",
+        "bytes": 6641
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/production/semantic/semantic_review.py": {
+        "sha256": "952843f2006d12c6b9256c6b87d3d32681df0977dc54dd87be11e9ab7b543b7d",
+        "bytes": 23597
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/production/thumbnail_contract.py": {
+        "sha256": "5d82215f5f91677230b9b2df0ace22ecd3d48448bd64a5a9f6c0d9846ec7e57d",
+        "bytes": 3892
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/production/timing_source_transition.py": {
+        "sha256": "18f43d886d46a0570393f8e8cff678e2fd37b8a03d29bc3d24757a644fa3cf73",
+        "bytes": 17957
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/production/tools/align_timing.py": {
+        "sha256": "2d1201e44aa900775aee47c174f07e8ceb1b0be6ff6e8f9dfb34e4d1989a088f",
+        "bytes": 12640
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/production/tools/check_motion_hold.py": {
+        "sha256": "0d256c7af6d0467c84f7c11502c2c023afb0e143476f225d72a31d4fc4ca349d",
+        "bytes": 6318
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/production/tools/image_evidence_workbench.py": {
+        "sha256": "c43448558fa5b00ecc6e15c3412b48e65614e9ad73cfdacb8d46216aed1b5972",
+        "bytes": 7700
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/production/tools/motion_diagnostics.py": {
+        "sha256": "08d707eb7f1eb7a112d31685e2facd43725c96100d58ffb6d2cb17a21ddde178",
+        "bytes": 9863
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/production/tools/prepare_comprehension_test.py": {
+        "sha256": "5e9398617b5309dec6c3d69b681d0a6c5d2d5dec5560746606a18a3ea8daae85",
+        "bytes": 6283
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/production/tools/timing_triage.py": {
+        "sha256": "e38d5bacf382271a04b03534776372e8705a27843378bfc18234aa901add42bd",
+        "bytes": 2672
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/production/tts.py": {
+        "sha256": "d8cd2f85a3f150ea0258d9eab81d6145af567f873a6705974a5cfc8bd816120f",
+        "bytes": 15230
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/runtime_env.py": {
+        "sha256": "5f6f3f1f21b0466d73d0571d9582b62782734ac99e89248a41c5738ca8f1ddd8",
+        "bytes": 10999
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/runtime_reuse.py": {
+        "sha256": "e959528422573f8f3c3dcf91ec683175a8ff80eba6c4efe6c7476b0f71c24175",
+        "bytes": 11308
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/smoke.cjs": {
+        "sha256": "8edf7ba009b82c90abd898a6aefb60495fa8fe9f472a5e45d2afb123426ea588",
+        "bytes": 5456
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/working_recipe.py": {
+        "sha256": "749821d893ff3614c64a50aef4e0056201e3b74c56d5056a98280e10b88f63c5",
+        "bytes": 6821
+      }
+    },
+    "scenes": {
+      "TOOLCHAIN/RULES/scene-templates.md": {
+        "sha256": "5b3f8c5e5ca55bb90606a8d0bdca854a9d372e3f9363bb0a56f1b8fc41dcf0ef",
+        "bytes": 6377
+      },
+      "TOOLCHAIN/SYSTEM/assets/production/profiles/authored-svg/AudioFlowDiagnosticNarration.tsx": {
+        "sha256": "a8ad92a3aa7d1b1ddb237817d6e4760a1e6fb2f0938f658ddbeaff95e85c1233",
+        "bytes": 824
+      },
+      "TOOLCHAIN/SYSTEM/assets/production/profiles/authored-svg/FinalMasterNarration.tsx": {
+        "sha256": "7f7c002cb9a5fe5e802ed7bb92ce7082016903b9c08408bdec5b1685ca84e31e",
+        "bytes": 520
+      },
+      "TOOLCHAIN/SYSTEM/assets/production/profiles/authored-svg/Visual.legacy.tsx": {
+        "sha256": "957cd66edba7a1bb7754ec876d7881bcd7395359e99b4cec7fd6ad98e5a8bf09",
+        "bytes": 2689
+      },
+      "TOOLCHAIN/SYSTEM/assets/production/profiles/authored-svg/Visual.motion.tsx": {
+        "sha256": "af707cfe4e200a0ffca4dde229e6c7035ce2a7e57057d0a5c93a2d5e7163e960",
+        "bytes": 5037
+      },
+      "TOOLCHAIN/SYSTEM/assets/production/profiles/authored-svg/episode-body.txt": {
+        "sha256": "1d5f4653629ebc643d2d18cdba1fd102c51c97ef21b2b9a319c41a8a58ac7355",
+        "bytes": 605
+      },
+      "TOOLCHAIN/SYSTEM/assets/production/profiles/authored-svg/finalMaster.ts": {
+        "sha256": "57fd46a00422b1480848bee17a816b28e8848b393cc7ed113d90b0e852f71422",
+        "bytes": 1605
+      },
+      "TOOLCHAIN/SYSTEM/assets/production/profiles/authored-svg/render-preview.py": {
+        "sha256": "e32d7e4ec92c5c0af0aa7b69293ad3e7f4124fda60b365969403d10a74b01238",
+        "bytes": 1686
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/motion_tokens.json": {
+        "sha256": "1b30631b85c0a8132400ba0b973015cf087d4c6e0e605c8deddea1dc84ca8556",
+        "bytes": 4770
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/scenes/Shot_1_1.tsx": {
+        "sha256": "f0210d91d1f628156c74e003b4adc53bdfaa043fe025384472c08242d9cc8c90",
+        "bytes": 3210
+      },
+      "TOOLCHAIN/SYSTEM/runtime/production/EPISODE_SKELETON/src/scenes/ThumbnailStill.tsx": {
+        "sha256": "5fb9d8684925df3046f471a71e6959f794861f2afee4faee545301a4d224c5b2",
+        "bytes": 2494
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/scene_compiler.py": {
+        "sha256": "e45e2c9619537ca161033b84d0ee3de3e31f9badfdde5b66b507bd587c3ec975",
+        "bytes": 63866
+      }
+    },
+    "common": {
+      "CHANNEL_CONCEPT_EN.txt": {
+        "sha256": "b4c23cd7e44a672787ca8231b9804c9ab25342846e6014757f33ce24fb3dcb7c",
+        "bytes": 2761
+      },
+      "START.md": {
+        "sha256": "a79d0ecb3567ea17f651278553fa2c3e793c34dc5c83788eb9d27843236fb1ce",
+        "bytes": 2130
+      },
+      "START_HERE_FA.md": {
+        "sha256": "0de619b2d3f037a4818310ab8a0cdf0c8b73ca23f8eb14d838488fa1738b055e",
+        "bytes": 433
+      },
+      "TOOLCHAIN/PROJECT_MEMORY/CURRENT_STATE.md": {
+        "sha256": "3a77da9d45b3b38f939acdafcac8d0d0b71afcc6237da19762ad02fa30bd8596",
+        "bytes": 3041
+      },
+      "TOOLCHAIN/README.md": {
+        "sha256": "2784e00250917e1f19f40c0573e87f8d4032742b21587b8ceb65078c525088dd",
+        "bytes": 615
+      },
+      "TOOLCHAIN/RELEASE.json": {
+        "sha256": "a4d30c72816937431d909dfd409d2fdc86fd2db0b6cec2a8bbf5a8387f830c58",
+        "bytes": 13588
+      },
+      "TOOLCHAIN/RULES/README.md": {
+        "sha256": "7cc7aad3b8fcf4054163f54c36744f292ff5d3ad6ebfe88456f2efdb335e15fc",
+        "bytes": 912
+      },
+      "TOOLCHAIN/RULES/adaptive-duration.md": {
+        "sha256": "a74e8ff7b73a9019b0875bd4dc264549d74e3402c276e42e6594a170d0acd0b1",
+        "bytes": 8107
+      },
+      "TOOLCHAIN/RULES/agent-practice-license.txt": {
+        "sha256": "98385b8fd983673292c6cd8c8505295c9bfb2bb53a8cb906dfb8cf973a62aaf1",
+        "bytes": 2050
+      },
+      "TOOLCHAIN/RULES/ai1-autonomy.md": {
+        "sha256": "433ce6aa4657c997dfef204fa40f82eed9e37e7e1dc2815591d15dbc611fd6a4",
+        "bytes": 18206
+      },
+      "TOOLCHAIN/RULES/alignment-pilot.md": {
+        "sha256": "9ddf0684263742dbad73aa9c4cec7417b01de6f967c02f15f00d1ee5385e93a6",
+        "bytes": 15856
+      },
+      "TOOLCHAIN/RULES/animation.md": {
+        "sha256": "698d86b75b3c81c10edb8be4e98559882e150e0f736c444d4ba3bf9462af1ab2",
+        "bytes": 10370
+      },
+      "TOOLCHAIN/RULES/audience-selection.md": {
+        "sha256": "6f500a450541d3451a296b3ebd5d6492eb3d5edde58e0629f8275bef9baac461",
+        "bytes": 17933
+      },
+      "TOOLCHAIN/RULES/audio-sync.md": {
+        "sha256": "6e23a04b1f8a43bfeec8aad304f7d10f165b34545b6a064b15f1ceb15f1b9e30",
+        "bytes": 6101
+      },
+      "TOOLCHAIN/RULES/bounded-execution.md": {
+        "sha256": "c2b137b9b24ba3a8fdde7352dbdec9bd64bb8f0bb52d77fcf964b783adc219db",
+        "bytes": 597
+      },
+      "TOOLCHAIN/RULES/brand.md": {
+        "sha256": "fd3e08eac2e114aeab19050fc32700f7194db8ce235f8cf22b07a4f7d1426c14",
+        "bytes": 10357
+      },
+      "TOOLCHAIN/RULES/channel-concept-en.txt": {
+        "sha256": "b4c23cd7e44a672787ca8231b9804c9ab25342846e6014757f33ce24fb3dcb7c",
+        "bytes": 2761
+      },
+      "TOOLCHAIN/RULES/channel-execution.md": {
+        "sha256": "c22e14f80bb480daf383dfceca7b40c160974a1a056720b285cbb267ad6d9884",
+        "bytes": 32277
+      },
+      "TOOLCHAIN/RULES/client-profiles.md": {
+        "sha256": "26c74face611633f037a0ad2b144eecdb1678189938a838d2a14e6db6134fe53",
+        "bytes": 9316
+      },
+      "TOOLCHAIN/RULES/commercial-motion.md": {
+        "sha256": "1c1289084905b7218b92107cb9090ac8e4b793eaef81a08976c417d8fbb4003c",
+        "bytes": 6534
+      },
+      "TOOLCHAIN/RULES/current-consent.md": {
+        "sha256": "b56914f30b30d843b3fd758f4a1b83fd17c812f80c778b433c27a066496d7cfd",
+        "bytes": 5852
+      },
+      "TOOLCHAIN/RULES/delivery.md": {
+        "sha256": "161a08b6356e17828387df9d47314c25ab37b9dd7bc8e678ce589b42c9e647ed",
+        "bytes": 25431
+      },
+      "TOOLCHAIN/RULES/execution-hygiene.md": {
+        "sha256": "abe495a4f600f3952d1ab264e4110d278f430ab17044f21cab889a0028667d5c",
+        "bytes": 5493
+      },
+      "TOOLCHAIN/RULES/execution-readiness.md": {
+        "sha256": "cde30b5b8f43c63626180d01f137aed2a25f43c388691f7f6f4dbc54a6b527e7",
+        "bytes": 2156
+      },
+      "TOOLCHAIN/RULES/experience-journal.jsonl": {
+        "sha256": "371c4a1c1c12e18927ffd48df85018036ff9adf99edda23570546e8cc6fb7f65",
+        "bytes": 58351
+      },
+      "TOOLCHAIN/RULES/identity.md": {
+        "sha256": "e5bb86712fe1c85c35e4ed393fac918ea27cc21ae010ba700b07fd2027c5e794",
+        "bytes": 14722
+      },
+      "TOOLCHAIN/RULES/limited-timing-source-transition.md": {
+        "sha256": "5b9daf76282a4e8d067074ce4ad6124fe67cd6a94822e533c821077d6b553f21",
+        "bytes": 2545
+      },
+      "TOOLCHAIN/RULES/maintenance-memory.md": {
+        "sha256": "aa990fda8b13f810fa5f94d6cdacc3fe22f5e6cf02c2dce36763ddc79ab31641",
+        "bytes": 5039
+      },
+      "TOOLCHAIN/RULES/maintenance-release.md": {
+        "sha256": "b7f117feb33e73fa9329e46aeb1b05755d169cff04dc27e3dab78131408c8dee",
+        "bytes": 6417
+      },
+      "TOOLCHAIN/RULES/manual-chat.md": {
+        "sha256": "aa300486e2c44320209f9c084a6a300a87504859228c68d936064b2ab1faface",
+        "bytes": 11291
+      },
+      "TOOLCHAIN/RULES/motion-routing.md": {
+        "sha256": "1f35ff8ab06987c51b3edcd96989027c5aa3909d7a09225f27b7b102b45c60fd",
+        "bytes": 10007
+      },
+      "TOOLCHAIN/RULES/offline-authoring.md": {
+        "sha256": "3d802f23698dc27ab3a761f4d90ed438d528423aea4c0c7dc26e5a98279012ae",
+        "bytes": 10495
+      },
+      "TOOLCHAIN/RULES/owner-operation/START_FA.md": {
+        "sha256": "85d72e83131a6aadcc7b01b3ee8992beaef8d088745daa02b3167053d56c43ed",
+        "bytes": 366
+      },
+      "TOOLCHAIN/RULES/owner-operation/TECHNICAL_CONTRACT.md": {
+        "sha256": "85d72e83131a6aadcc7b01b3ee8992beaef8d088745daa02b3167053d56c43ed",
+        "bytes": 366
+      },
+      "TOOLCHAIN/RULES/policies.md": {
+        "sha256": "e0c9757b88bec0b03b7643bb38320fe2d7ac43d03c64ce2860a72196192e87e8",
+        "bytes": 32807
+      },
+      "TOOLCHAIN/RULES/production-profiles.md": {
+        "sha256": "8017034e6574635a65fbd2e23b698e3b4e164437d1baff6c67478ee2788963b3",
+        "bytes": 9562
+      },
+      "TOOLCHAIN/RULES/production-readiness.md": {
+        "sha256": "1f438ac285f9658b80e0cb34acf8e2f82134ab0008639390d09395a18b238a56",
+        "bytes": 24337
+      },
+      "TOOLCHAIN/RULES/production.md": {
+        "sha256": "10a6a324c5f866b900ffea0426e6e519c426557d7c50b7631ef2529af66ca4db",
+        "bytes": 18639
+      },
+      "TOOLCHAIN/RULES/reference/shared/BRAND/README.md": {
+        "sha256": "6dde7a41732231841257e19179d38ded0429244bc985e1578c569378af9a4995",
+        "bytes": 1047
+      },
+      "TOOLCHAIN/RULES/reference/shared/CHANNEL_VOICE_POLICY.json": {
+        "sha256": "901a79b9904fa9e8549b01b9019823e64b887b7019d5db8e073380e87522af4b",
+        "bytes": 1185
+      },
+      "TOOLCHAIN/RULES/reference/shared/CONTINUE_HERE.template.md": {
+        "sha256": "85d72e83131a6aadcc7b01b3ee8992beaef8d088745daa02b3167053d56c43ed",
+        "bytes": 366
+      },
+      "TOOLCHAIN/RULES/reference/shared/EVIDENCE_TOOLS.md": {
+        "sha256": "6cc47ca4c284fa0e3df24f56310b0bdbfb07a5ce4e679f7163f9e5dac606e10b",
+        "bytes": 9584
+      },
+      "TOOLCHAIN/RULES/reference/shared/OWNER_ASSIST.template.md": {
+        "sha256": "85d72e83131a6aadcc7b01b3ee8992beaef8d088745daa02b3167053d56c43ed",
+        "bytes": 366
+      },
+      "TOOLCHAIN/RULES/reference/shared/PIPELINE_GRAPHICS_RULES.md": {
+        "sha256": "52463ac713bf9b1225caef151f86e78d9915af9e69843d3bb8c9fe5a0350df70",
+        "bytes": 5338
+      },
+      "TOOLCHAIN/RULES/reference/shared/RED_LINES_CHECKLIST.md": {
+        "sha256": "363feac0f3834f2cf5f59885bcd87f479ac0927875bc94d02e643c4815c46fef",
+        "bytes": 6900
+      },
+      "TOOLCHAIN/RULES/reference/shared/YOUTUBE_ACCESS_POLICY.md": {
+        "sha256": "bbf5ca4f585818aa423b3948ec8547cfce2fe91bf837a8a634c97f89fd310cdc",
+        "bytes": 3248
+      },
+      "TOOLCHAIN/RULES/reference/shared/evidence_templates.json": {
+        "sha256": "ad741b5d90de276aaecf789187f15975b3ce2c12f1574f79f364b42d17617823",
+        "bytes": 8329
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/CHANNEL_CONSTRAINTS.md": {
+        "sha256": "bcef6ca48d4aabe795d6bbd5e56878e06057abeb7fad6cc99c27e6eaf1987a3c",
+        "bytes": 2485
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/cinematic-motion/SKILL.md": {
+        "sha256": "b0e33f702671655f1c5928289682980416953cf54896b50634b16ab2621c7b71",
+        "bytes": 11270
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion-examples/filetype-sort/README.md": {
+        "sha256": "c2c83e749a0a3cde74d7957e0f5847646963f0c13d7d6d602a7c5fb1edc39857",
+        "bytes": 2167
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion-examples/shape-sort/README.md": {
+        "sha256": "7373e315de92e17de6f6879a64f3a4db4bebb96a4993d7d7da56adb32d106d23",
+        "bytes": 2083
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion-examples/svg-reflow/README.md": {
+        "sha256": "6784e8487fcff58956897e5f7b9b345dec042413f53ef060260ddea070639651",
+        "bytes": 1867
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion-kit/README.md": {
+        "sha256": "deeb77072524be3ffb20e80efce966418b3574f69448b44dc371ce006c9ba22c",
+        "bytes": 3425
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/SKILL.md": {
+        "sha256": "16166b9e4cf8406b0438c0fe5620fc2c7b4c0a4451481279685c75f749a33512",
+        "bytes": 7208
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/audit-binding-contract.md": {
+        "sha256": "6588438babc6b47dd75014c34d7612d51243d34b982c1fc0b5664874d14c4559",
+        "bytes": 4884
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/camera-purpose.md": {
+        "sha256": "b82944a41e1ae2f6953a53e16713d7e872cb983dec48e66104142318379b05b4",
+        "bytes": 1610
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/capture-path-provenance.md": {
+        "sha256": "ecc731ed2d2717c779556351ade3efb95ee98e18a06c736f69d0753f547952cf",
+        "bytes": 4006
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/connected-scenes.md": {
+        "sha256": "48c90c48e7b1bd5a885c48a911f34e8df6c77b0402a224ec5ecd5ad3c6e35f13",
+        "bytes": 1488
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/constrained-revisions.md": {
+        "sha256": "dbb17700a63d005765478e1a7b743db60c27db8c9819784721e871e02ccfab6f",
+        "bytes": 1424
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/data-geometry-contract.md": {
+        "sha256": "16b7343da9570131f96a16e247f06d5c3da151042876f29d7cbf3030afc5b432",
+        "bytes": 2510
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/decision-log.md": {
+        "sha256": "a9e30268f10238e2a993754aeaf3f03f5b8ac77c00c3058f8341b38aa9d4a669",
+        "bytes": 5589
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/diagnostics.md": {
+        "sha256": "b58112b3e6cc7246733236b16562173dc6fd8e3bc3c1b5bcef8e317dcdf12d90",
+        "bytes": 3587
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/diagram-pattern-adoption.md": {
+        "sha256": "0c27b192fd421710366ceaf2821e3ebeed36ad40774a63014bce8079b4921e4f",
+        "bytes": 2260
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/editable-presentation.md": {
+        "sha256": "fdc9185622256402e119954ad916c99f8e2bc54d4533cdf04e2d17407df7fda4",
+        "bytes": 1408
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/entry-connection-readable-tail.md": {
+        "sha256": "48dfbaf7b3b308ce9f3b159c15b0a8581600890c7706ff7caa6428cc459c34c2",
+        "bytes": 5622
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/examples.md": {
+        "sha256": "d0495589fa1f610acc1cef9014899ed182f49dee4d5de5462b5207ba74ee329b",
+        "bytes": 1316
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/icon-roles.md": {
+        "sha256": "ea02dedb52d6871e8a9f807f15006a641861102763bf45a12be98dbe232cda96",
+        "bytes": 2066
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/image-evidence-workbench.md": {
+        "sha256": "01f6ef3a3fb931cb53ad425b3b07f29d27da129b8384bd5442b301daf9434e51",
+        "bytes": 2466
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/map-integrity.md": {
+        "sha256": "6892f98249eec801e9bfb51203c64b4b1e181aac528eed5b32f0d1e7bf02cdd1",
+        "bytes": 2115
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/misreading-tests.md": {
+        "sha256": "13a8eb37107fa01c8226ccffafbec5316fdafab992a62af4febb376c24cfffee",
+        "bytes": 4425
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/module-routing.md": {
+        "sha256": "8281bd0efe580cfe42c4365db96931ce6681cf3ed8f2f3eb281f3096c2e185ec",
+        "bytes": 5009
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/native-api-adoption-v1318.md": {
+        "sha256": "4e600350ba44d6594e229b2f45fbf5ed293770cfbff05a747054f89cddd09f8c",
+        "bytes": 4466
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/native-compatibility.md": {
+        "sha256": "f8749f24d3a51ebb42f0489bf22f556f5686bcc47be16cebbcf56409e9aa2731",
+        "bytes": 1989
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/native-remotion-craft.md": {
+        "sha256": "258f66bde417ecc1b2704ff1884f60581f5e1126883b8b27ed0cfbc6841734fd",
+        "bytes": 1701
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/native-svg-effects.md": {
+        "sha256": "bfa86cf81040f14a57b3119c56ec20a4deff8989391cb11fe21c646d5a5baa66",
+        "bytes": 2879
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/patterns.md": {
+        "sha256": "61484389cbf785dac32e414e564347c3fa4989601da96265fbcdb370e7c089ab",
+        "bytes": 5362
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/pre-render-review.prompt.md": {
+        "sha256": "b84d2c4c629eb73546f2ddec032dac3b97a887784930aa63497398b560f58c2a",
+        "bytes": 2844
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/qa.md": {
+        "sha256": "290c32918fe1456478e927ea40ad528cdba19c09754072f6498593f59f02b801",
+        "bytes": 8521
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/readiness-and-zoom.md": {
+        "sha256": "daca26520d7aab85ee78ef6fe7fa1c75a7f2e6a01a4b48c2739ac2fd62eee8cf",
+        "bytes": 2010
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/renderer-fixture-spec.md": {
+        "sha256": "e39d3740102dc629fc88f7f4e7d0f6e761c4642bc6a31fbcdbf9ebccf2082d79",
+        "bytes": 4247
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/research-adoption-v1310.md": {
+        "sha256": "9d9db90545b164412157335a987517e3a6c151a9254be646990df0b502d1d656",
+        "bytes": 1809
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/research-adoption-v1316.md": {
+        "sha256": "2b1e46a462ce8325cdf9ba2c13937eed4ef881eedd86a5f5efb07f3712a1ae9a",
+        "bytes": 4469
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/research-adoption-v1319.md": {
+        "sha256": "31957a6c9df8e7bc9f42b1a178e4285e8a06bf32f78409e7372634192b134050",
+        "bytes": 6528
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/research-adoption-v139.md": {
+        "sha256": "138ea83a16aadbc846a2834987c1d09a713edca75fea3a15f4eddd4b76df19ed",
+        "bytes": 1669
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/research-adoption.md": {
+        "sha256": "591b8223ad8a8382254ac9aab0f585647a0a2646077722b0f1b8e2a94a874258",
+        "bytes": 1802
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/reusable-explanation-workflow.md": {
+        "sha256": "29d2bf635e7db1cc10e31d207c9825c737c5d1d37086218ff8236655a8197401",
+        "bytes": 7646
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/runtime-resolution-contract.md": {
+        "sha256": "18910fbd4491e6afb0aa3b46e8a361e14f34058824aa0265de25d5116b6bb356",
+        "bytes": 3118
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/runtime.md": {
+        "sha256": "84d20740a80dac0334064576f482c7167d972fe52df5ed0bde38f268ba9cfb05",
+        "bytes": 3453
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/scene-contract.template.md": {
+        "sha256": "9d1a8b7a758f4d281c55c02e5cd67f232c6b0f61872924bad090ad3e4c72c1b9",
+        "bytes": 983
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/scene-grammar.md": {
+        "sha256": "42b6a367c28a450678827e911589969c61e933432a86694523adf418d91c965a",
+        "bytes": 1664
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/semantic-asset-provider.md": {
+        "sha256": "3eb29896f69a98d62f4a35b612b4eefa498cb6fbe7a58f1490977bb78cb36c89",
+        "bytes": 2343
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/semantic-pattern-contract.md": {
+        "sha256": "798d26fe8e217d79911051457b98988a8099aba3e63ff04a09eae2665c562d9f",
+        "bytes": 8189
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/source-input-boundary.md": {
+        "sha256": "10c70553892bf9d8433748cb498e2e6f75ac50fef61341b36d42f0aaa19fc382",
+        "bytes": 3606
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/svg-assets.md": {
+        "sha256": "1554916bc6a4983167eb4b0b2583a6e35e10620dcf431dd06f03e88115b785d5",
+        "bytes": 2450
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/tool-adoption-contract.md": {
+        "sha256": "cdb6d5fef6d7ef579798fb1041e20ab227b6406ccb68cbd3fa0f33c2bff48723",
+        "bytes": 3560
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/visual-verbs.md": {
+        "sha256": "04c303b9102dfafbc556651bc1352a155876c0f53f40e5eb7842ccefa95d2f56",
+        "bytes": 1395
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/svg-flow-kit/README.md": {
+        "sha256": "1bf4d0d04a273652454c86dffa235b605c9ca65b260d5ec2b0686d815976192b",
+        "bytes": 2785
+      },
+      "TOOLCHAIN/RULES/reference/shared/skills/typography-kit/README.md": {
+        "sha256": "3b6f8ea09189a4a74df3eca8fd70eea648dea3afc5b5507c7c96782e9b312b26",
+        "bytes": 1557
+      },
+      "TOOLCHAIN/RULES/render-output.md": {
+        "sha256": "176405a8a0991ba49ab8435a6b0769a7bc78ab184b36410a6ef9ad47f9757329",
+        "bytes": 2954
+      },
+      "TOOLCHAIN/RULES/research-story.md": {
+        "sha256": "0145b93e5c6ef794072d6a97d1ff19090f74b95248b8740c28bd2823d7e4cbe4",
+        "bytes": 27083
+      },
+      "TOOLCHAIN/RULES/review/final-qa.md": {
+        "sha256": "2e511157158d849c7120b0f6c893a754a23e794e768fc29c7b9bfc0cf10f2ee6",
+        "bytes": 15121
+      },
+      "TOOLCHAIN/RULES/review/visual-review.md": {
+        "sha256": "f86a4e6ffe3a429cf69b9b842c9a414b9f2904c778a2bdfd3bdd5fa8520351bf",
+        "bytes": 11691
+      },
+      "TOOLCHAIN/RULES/routine-consent.md": {
+        "sha256": "3a6876d52aa51761a7e584daf0a183fd8823f5f47d2cad24e9e95c0117b5ddea",
+        "bytes": 2780
+      },
+      "TOOLCHAIN/RULES/scoped-review.md": {
+        "sha256": "38bc964e2032f482d4d925d6e16d37162017ea515bc4cebc3af185e47aaeba63",
+        "bytes": 10765
+      },
+      "TOOLCHAIN/RULES/shared-routing.md": {
+        "sha256": "7b184f90adc9f6613ef9879863f99e568851a48cd55e31d568fbb4975eed535c",
+        "bytes": 3007
+      },
+      "TOOLCHAIN/RULES/short-runtime-compatibility.md": {
+        "sha256": "da3184ee6ae079af842e58a6e236121a4c006659ad411bd10ff94f13ae70b830",
+        "bytes": 4671
+      },
+      "TOOLCHAIN/RULES/shots.md": {
+        "sha256": "3fcffad4de60e7144bc4c34c5d48e7056e6002c176be66842d0fdf7792d82fde",
+        "bytes": 3578
+      },
+      "TOOLCHAIN/RULES/silent-comprehension.md": {
+        "sha256": "74e89f4fd36a7b257a0fe466265113ea6dfa30b6f5cafbf75b18e1286eea4f97",
+        "bytes": 9316
+      },
+      "TOOLCHAIN/RULES/single-chat-operator.md": {
+        "sha256": "a941225a634df49a568fc62e3a1bbb2d7baad7c25ed3bfbd0eb0e2f5094ee308",
+        "bytes": 590
+      },
+      "TOOLCHAIN/RULES/story_craft.md": {
+        "sha256": "032f2d48812c5acb4a565402a9fc281649febc109935f81b3b45da6747817579",
+        "bytes": 5346
+      },
+      "TOOLCHAIN/RULES/style-brief.md": {
+        "sha256": "62126182fc5387c5b28ed1de1ea334daaba5e1aa2739a722f461998a14746c32",
+        "bytes": 5074
+      },
+      "TOOLCHAIN/RULES/svg-layout.md": {
+        "sha256": "9328cbf8d5bea9b35c41f3abb7a13ee0f7fed2bcc905bfb7c2425936c4710f65",
+        "bytes": 10544
+      },
+      "TOOLCHAIN/RULES/synthetic-local-test.md": {
+        "sha256": "b740cd7bab05506839d6b376d1fcdbcea3bc47ffa1c0008fd66ecdb15eef8faf",
+        "bytes": 3185
+      },
+      "TOOLCHAIN/RULES/task-briefs.json": {
+        "sha256": "45fb231e3e9fc83dd7ef4b28cdcd0217d78642c8b2d019f0ea0b15e855e0a803",
+        "bytes": 8535
+      },
+      "TOOLCHAIN/RULES/thumbnail-policy.md": {
+        "sha256": "835434b6bbdda33e8ba61c4be9b0da5759ae43456707b53a1da1958c637a0ec2",
+        "bytes": 5387
+      },
+      "TOOLCHAIN/RULES/typography.md": {
+        "sha256": "f9f9bc21a7094da637975c7fde406c7f3d285e785442ae56b99dd61ecdc1c019",
+        "bytes": 4923
+      },
+      "TOOLCHAIN/RULES/visual-direction.md": {
+        "sha256": "a1e148b5bfe927aed450079688a68d6b22660dbc803ed479a3e79ea391dd2786",
+        "bytes": 10844
+      },
+      "TOOLCHAIN/RULES/workflow.md": {
+        "sha256": "033c3ef867149912375d71c45615931aad83983913bd17cc54461bf6abac732f",
+        "bytes": 4063
+      },
+      "TOOLCHAIN/RULES/working-recipe.md": {
+        "sha256": "e5561363b8d40cc74624a5d1f1a041b403cbe990bcc9cac3546cc8def4ade769",
+        "bytes": 4960
+      },
+      "TOOLCHAIN/START.md": {
+        "sha256": "7fe470ef4a9c111525db2a74be0b275bbfbfaba125278edf50af6d03a1e24bdd",
+        "bytes": 128
+      },
+      "TOOLCHAIN/SYSTEM/assets/shared/BRAND/Banner.jpg": {
+        "sha256": "02c6c5280c754b8779ccbb6a5767ba71851d4b6c16d8cd145c18aba5e6d80279",
+        "bytes": 294519
+      },
+      "TOOLCHAIN/SYSTEM/assets/shared/BRAND/Logo.jpg": {
+        "sha256": "8bc8b640be2e588fe85bd198ae2bbe8aacbc7cd5e7802a8ec5485390911f567c",
+        "bytes": 772521
+      },
+      "TOOLCHAIN/SYSTEM/assets/shared/BRAND/STYLEBOARD.png": {
+        "sha256": "1622eaa34b874934d77afdd21316b23dc2bb754331f050fa73de3d2571bbf22f",
+        "bytes": 357452
+      },
+      "TOOLCHAIN/SYSTEM/assets/shared/STYLE_REFERENCE/CRAFT_GUIDE.md": {
+        "sha256": "b13925fbb715049a4845ba155e2242ea69119e28fe10e702be0888fbfe9ff87c",
+        "bytes": 164
+      },
+      "TOOLCHAIN/SYSTEM/assets/shared/STYLE_REFERENCE/README.md": {
+        "sha256": "b13925fbb715049a4845ba155e2242ea69119e28fe10e702be0888fbfe9ff87c",
+        "bytes": 164
+      },
+      "TOOLCHAIN/SYSTEM/assets/shared/STYLE_REFERENCE/REFERENCE.json": {
+        "sha256": "3c45331f13003d5258ce5bca5f4e9fd90fcabb984eb30cb013d53bcb74b347a7",
+        "bytes": 1663
+      },
+      "TOOLCHAIN/SYSTEM/assets/shared/owner-console/owner-console.html": {
+        "sha256": "7e228be66da100e7ba1deb569418eb609ff97fcb3653a38e5e62cb7e5d3776d2",
+        "bytes": 17512
+      },
+      "TOOLCHAIN/SYSTEM/assets/shared/skills/explanatory-motion-examples/filetype-sort/LICENSE-LUCIDE.txt": {
+        "sha256": "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc",
+        "bytes": 880
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/AUDIO_ALIASES.json": {
+        "sha256": "8f2357e508255eb7f91ab96edb41912813781975f438f8d35a6a4a8330c23f21",
+        "bytes": 576
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/AUDIO_POLICY.json": {
+        "sha256": "614af12c21dcad750889edf4aa699348732d2e5b5488ae5bb59ca1aa963d573a",
+        "bytes": 780
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/BACKLOG_STATUS.json": {
+        "sha256": "cded4581878a2ec9550862401a2316af7efa4141b425018434e9d511e0e5320f",
+        "bytes": 14852
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/BRAND_DIRECTION.json": {
+        "sha256": "2dcad53ca05026f12078acd98c5f3bebef2f188d316945396b8b5ff990e538cc",
+        "bytes": 2184
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/CHANNEL_PROFILE.json": {
+        "sha256": "6ee000783ac374e043fb15f238992f98a21bb7522824a159a112e0ee72dfbc6c",
+        "bytes": 616
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/CLEAN_START.json": {
+        "sha256": "c0651ccfae58d67c0be0a721bc4f8607536a4d08643b44289fc7fab828b80f78",
+        "bytes": 588
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/CLIENT_PROFILE.example.json": {
+        "sha256": "e58f982f5d9a8140f2d29535dbf94b96874263026e01506e0587097a3707df17",
+        "bytes": 733
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/LIMITS.json": {
+        "sha256": "bba29b0c81bb54629466c7e08c9ec9c330579170e63226eb52549a187dce03b7",
+        "bytes": 2203
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/OWNER_PREFERENCES.json": {
+        "sha256": "0dfeb913cc9b2028569e1c82e9d2c25259e9e0d5ac76d0071747cb093f16290e",
+        "bytes": 4541
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/WORKING_RECIPE.json": {
+        "sha256": "195b1beff4fa990afe29ef634770f19343e59021ab1e99436ebd5f8149328522",
+        "bytes": 5842
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/commercial-motion.json": {
+        "sha256": "d8a46621abdc4199767401f65641645a282c3567c893498363ae0f295bcf735a",
+        "bytes": 1563
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/execution-context.json": {
+        "sha256": "673d2b6fe82a7495334b5b2b6fe8b7d724d314b67c5547f311c8d0bf6fdb77df",
+        "bytes": 625
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/skills/explanatory-motion-examples/filetype-sort/package.json": {
+        "sha256": "cb258ac84f3f30775a2337baf269aaef345e88faeb730ad4c5be0022d29081bc",
+        "bytes": 365
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/skills/explanatory-motion-examples/filetype-sort/qa/state-check.json": {
+        "sha256": "09c04715f7c5c776e270f1545ab809c7e9f5d057ce058a05f90d230add7b94cb",
+        "bytes": 179
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/skills/explanatory-motion-examples/filetype-sort/qa/video-check.json": {
+        "sha256": "39b2bde347de34f93dd0a01ccc75044a77d92d00fb31c8c6f93c8a722bff8463",
+        "bytes": 509
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/skills/explanatory-motion-examples/filetype-sort/tsconfig.json": {
+        "sha256": "c2fc145e24eb38d15516b59c47aac2e555831c125840e17f683e32cd49502a4c",
+        "bytes": 454
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/skills/explanatory-motion-examples/shape-sort/package.json": {
+        "sha256": "3c046be0e6e20b5e16f3dfa31a662253bc104c0501f4bc9ef5fbe9128e3a7b2e",
+        "bytes": 262
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/skills/explanatory-motion-examples/shape-sort/qa/state-check.json": {
+        "sha256": "09c04715f7c5c776e270f1545ab809c7e9f5d057ce058a05f90d230add7b94cb",
+        "bytes": 179
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/skills/explanatory-motion-examples/shape-sort/qa/video-check.json": {
+        "sha256": "39b2bde347de34f93dd0a01ccc75044a77d92d00fb31c8c6f93c8a722bff8463",
+        "bytes": 509
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/skills/explanatory-motion-examples/shape-sort/tsconfig.json": {
+        "sha256": "c2fc145e24eb38d15516b59c47aac2e555831c125840e17f683e32cd49502a4c",
+        "bytes": 454
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/skills/explanatory-motion-examples/svg-reflow/package.json": {
+        "sha256": "3c046be0e6e20b5e16f3dfa31a662253bc104c0501f4bc9ef5fbe9128e3a7b2e",
+        "bytes": 262
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/skills/explanatory-motion-examples/svg-reflow/qa/state-check.json": {
+        "sha256": "2032fc65da21914e59b25b02e9a4b56f061a27f1da9700e59573ee69d48d87e4",
+        "bytes": 222
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/skills/explanatory-motion-examples/svg-reflow/qa/video-check.json": {
+        "sha256": "6db280b2cdad8f5f01f13c792c9ceced15f0b870900663e33c5ba30fe2282596",
+        "bytes": 488
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/skills/explanatory-motion-examples/svg-reflow/tsconfig.json": {
+        "sha256": "c2fc145e24eb38d15516b59c47aac2e555831c125840e17f683e32cd49502a4c",
+        "bytes": 454
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/skills/explanatory-motion/asset-catalog.template.json": {
+        "sha256": "98e97ab983baff90793e61f560cfc7f91e72366f157a3227868ccf8d4d9a1e17",
+        "bytes": 845
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/skills/explanatory-motion/capture-path-record.template.json": {
+        "sha256": "3a107dafdbf85550660b1f814ffa832c636bf4c2357a8d4997908e218fc96069",
+        "bytes": 3152
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/skills/explanatory-motion/change-plan.template.json": {
+        "sha256": "02786c898d4b41489ac5329c57e9249a93412c57e980954669655141264725c1",
+        "bytes": 553
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/skills/explanatory-motion/comprehension-pair.template.json": {
+        "sha256": "4636d463f50b901a70302cd0fd6f0e5c0e337673b41e60b859b26e50a836e287",
+        "bytes": 531
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/skills/explanatory-motion/direction-window.example.json": {
+        "sha256": "c1b770782562ee1e82eaf57953d9d5ba85bf5821478e7a1550e4edd3af81dadb",
+        "bytes": 2143
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/skills/explanatory-motion/event-cues.template.json": {
+        "sha256": "112db8d778c12f8e343f5dda8dc976fc84a48b6df3aa4c848bc2540344828d3c",
+        "bytes": 770
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/skills/explanatory-motion/examples-index.json": {
+        "sha256": "252db58c3bd0983a943d0b4b18d76d67306d5d830c7decd6c568275733c36b3b",
+        "bytes": 1501
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/skills/explanatory-motion/modules.json": {
+        "sha256": "4da045a58542414d2a3b4cd3fd3f0f9994ab34ebf22260f537def060cff0fbb6",
+        "bytes": 2970
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/skills/explanatory-motion/motion-module-selection.template.json": {
+        "sha256": "1c782269a3daf3e691bd18b4df754475672e44b883447038c75af91f270c01cb",
+        "bytes": 301
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/skills/explanatory-motion/motion-plan.template.json": {
+        "sha256": "e1eac609122cb896d51a7b9e92738a1d95c937b63f718df3f6fe942cfec0065e",
+        "bytes": 6976
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/skills/explanatory-motion/native-feature-evaluation.template.json": {
+        "sha256": "4cd8fe1c6aabf42e93d8472cd69d8280fe37c361f7ae7163f710c4269adeeacd",
+        "bytes": 867
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/skills/explanatory-motion/preset.json": {
+        "sha256": "400ae48cc212c356dd7b40819c557e42a81e4cb65f6da11289b100954a97f769",
+        "bytes": 869
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/skills/explanatory-motion/renderer-fixture-spec.json": {
+        "sha256": "47b40cf69bb47560e3afaf9f3c1b365b97bce326c83c87ddb9b86b0a4a2fb737",
+        "bytes": 3967
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/skills/explanatory-motion/scene-grammars.json": {
+        "sha256": "212acbed97efdf3ebc80b3479b5f64c750742cd2fc3e8916631e5e28aeb5aec7",
+        "bytes": 2196
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/skills/explanatory-motion/semantic-pattern-catalog.json": {
+        "sha256": "3d1e0d19d291b4ef3539b9d16d22a48eb0a1dab4b7ce3b273fceee2dd04d8eef",
+        "bytes": 2366
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/skills/explanatory-motion/semantic-pattern-choice.template.json": {
+        "sha256": "59a60b25328477783af5a9fd2fa5d21046e8543e22b87c3eab60db09d2b1d109",
+        "bytes": 1173
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/skills/explanatory-motion/semantic-study-index.json": {
+        "sha256": "869d0c21b4bbfd48939041591e927f774a54c6125982d428cab8897fa2df5ea7",
+        "bytes": 516
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/skills/explanatory-motion/stagecraft-window.example.json": {
+        "sha256": "64e5155bf0428f9325f5472c583627d8c7379d98d43b7919af4bfc62b544383e",
+        "bytes": 5703
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/skills/explanatory-motion/tool-adoption-catalog.json": {
+        "sha256": "0538246c9edeb3466afbf83bcb930dcde3514c802f7449272e80c8c266b307d8",
+        "bytes": 3817
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/skills/explanatory-motion/tool-adoption-record.template.json": {
+        "sha256": "8a127149202825832fc5c7bff554731061ae5d634f74f55fa20789a09bdcc87a",
+        "bytes": 798
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/skills/explanatory-motion/tool-research-provenance.json": {
+        "sha256": "15d85baadd4114b95d3937b38197a1aacb7b118afdf587d6508c9e92d8b7ecb4",
+        "bytes": 9333
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/skills/explanatory-motion/typography-preset.json": {
+        "sha256": "f3d630b12bf19c6a8eebb9bdec7a44c60be073190f6a5b128567f78d3a65ab8b",
+        "bytes": 594
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/skills/explanatory-motion/verb-contracts.json": {
+        "sha256": "acab0c10f6e65a3eed4d58d112bf0756a7264f554631f209567977fce9dfaf10",
+        "bytes": 4936
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/skills/typography-kit/FONT_PROVENANCE.json": {
+        "sha256": "91e61bcb304acfef70fb15127e7e3973eec6fff033b837da73fc5974df4bbb78",
+        "bytes": 534
+      },
+      "TOOLCHAIN/SYSTEM/config/shared/workflow.json": {
+        "sha256": "3ec585e2a1da873c3c91e4134a207b7e727fb0503994457a2406afe017693976",
+        "bytes": 50645
+      },
+      "TOOLCHAIN/SYSTEM/distribution.py": {
+        "sha256": "45b128da7d541ec86fcf86299042859b552ac6566e801a09e9203320ff89c051",
+        "bytes": 8313
+      },
+      "TOOLCHAIN/SYSTEM/manager.py": {
+        "sha256": "18de3dadad97a53cc7d2433dab796cda2129359e4bb7cb9454260799777879d9",
+        "bytes": 42474
+      },
+      "TOOLCHAIN/SYSTEM/profiles.py": {
+        "sha256": "71c52f08b9c494a0a8d86c13d20b8eeeda5a4e2962f80b0213ffa04203b12b09",
+        "bytes": 12152
+      },
+      "TOOLCHAIN/SYSTEM/reference-nonkit.json": {
+        "sha256": "2dbe2924c1c861d0753a6ca911147c9cbb86a48928a9e03520c5506cb0ad3225",
+        "bytes": 110121
+      },
+      "TOOLCHAIN/SYSTEM/reference_closure.py": {
+        "sha256": "4ee1eb07e95fc3dfd98a3c2cdd4cbf47676d46892b62968734e89a14dd0ccc9c",
+        "bytes": 8355
+      },
+      "TOOLCHAIN/SYSTEM/runtime/shared/skills/explanatory-motion-examples/filetype-sort/qa/check.cjs": {
+        "sha256": "03a962b930a449f625d4975fbf9b8222ad238bd438f8f67b7493fc5ff81d809e",
+        "bytes": 1362
+      },
+      "TOOLCHAIN/SYSTEM/runtime/shared/skills/explanatory-motion-examples/filetype-sort/src/index.tsx": {
+        "sha256": "6b038c1b6162ff67ad21e6f9c25b8c508d2be7794c1a42dd831b11417992e503",
+        "bytes": 3167
+      },
+      "TOOLCHAIN/SYSTEM/runtime/shared/skills/explanatory-motion-examples/shape-sort/qa/check.cjs": {
+        "sha256": "ee5bf982ab7ff3bbeaf657c826bb2c401d623c310831cc5f802fed58dcbd397c",
+        "bytes": 1362
+      },
+      "TOOLCHAIN/SYSTEM/runtime/shared/skills/explanatory-motion-examples/shape-sort/src/index.tsx": {
+        "sha256": "35d5e877de354cf431118e7417f8fb9e1257780f78e0801eaf4c9767b0901b06",
+        "bytes": 3014
+      },
+      "TOOLCHAIN/SYSTEM/runtime/shared/skills/explanatory-motion-examples/svg-reflow/qa/check-state.cjs": {
+        "sha256": "c263ee46b7e4e94eea5e0be2857f1b2ab0fa5206e59d0563b0d136ed4e724897",
+        "bytes": 1150
+      },
+      "TOOLCHAIN/SYSTEM/runtime/shared/skills/explanatory-motion-examples/svg-reflow/src/index.tsx": {
+        "sha256": "73f01ed8c0a5a7d125bd660093f663cd31e95c77b62f0aff0611fcb946c9e351",
+        "bytes": 3216
+      },
+      "TOOLCHAIN/SYSTEM/runtime/shared/skills/explanatory-motion-kit/src/explanation/ExplanationParts.tsx": {
+        "sha256": "296eaaca1b40281b25fe1c070603140e9d80e04f2cf01de8f86d019ad0fe5a87",
+        "bytes": 1874
+      },
+      "TOOLCHAIN/SYSTEM/runtime/shared/skills/explanatory-motion-kit/src/explanation/cueMath.ts": {
+        "sha256": "3ab1288b9b4d51ee9a57cabadaa516116f061bbad6aeeb530d3ad73ae6bdb1a5",
+        "bytes": 3604
+      },
+      "TOOLCHAIN/SYSTEM/runtime/shared/skills/svg-flow-kit/src/DrawnPath.tsx": {
+        "sha256": "ed61d15e9c1a96f617b7b1fb334cdb12b314ef7394a9e6eb633a59f8d3055d79",
+        "bytes": 793
+      },
+      "TOOLCHAIN/SYSTEM/runtime/shared/skills/svg-flow-kit/src/StableText.tsx": {
+        "sha256": "92bcd1b8f002e84d612804b44164538de50e87514eae82de2824e2740538265c",
+        "bytes": 724
+      },
+      "TOOLCHAIN/SYSTEM/runtime/shared/skills/svg-flow-kit/src/focusSchedule.ts": {
+        "sha256": "0a9bff2853660fc8e5fb6a6a56aa1aba397b30eac1ef0f777fe83433daf104f9",
+        "bytes": 1416
+      },
+      "TOOLCHAIN/SYSTEM/runtime/shared/skills/svg-flow-kit/src/math.ts": {
+        "sha256": "51c1d0146e914d4fbc7fbc8dbb813a7cf41f03080f424d3e76783228f196a53e",
+        "bytes": 2764
+      },
+      "TOOLCHAIN/SYSTEM/runtime/shared/skills/svg-flow-kit/src/pathAdapter.ts": {
+        "sha256": "7cdc229ac73764a943bfaa35c8e05d4e3ecf724ffecf1b2787ea7becfc389b49",
+        "bytes": 2079
+      },
+      "TOOLCHAIN/SYSTEM/runtime/shared/skills/typography-kit/src/fonts.ts": {
+        "sha256": "2ad29b4f73c611937be65ac73a5ca4ab8ffd7910f1d4ec743d335aec2a16e572",
+        "bytes": 611
+      },
+      "TOOLCHAIN/SYSTEM/runtime/shared/skills/typography-kit/src/typographyRoles.ts": {
+        "sha256": "6283e48477edacca3c433f2bb554a52813c35a00d50bf0e3427d1ab6b479662b",
+        "bytes": 426
+      },
+      "TOOLCHAIN/SYSTEM/runtime_pins.py": {
+        "sha256": "69a104a9964dd6ff5c348bd1daaf17c200fea6b525eccd111b59ab046a7d03dc",
+        "bytes": 5261
+      },
+      "TOOLCHAIN/SYSTEM/runtime_selfcheck.py": {
+        "sha256": "04c39d22dcb75d54e72671f92c482a68bdd925617fd8f49824ec69e5cf8fd746",
+        "bytes": 3987
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/adaptive_duration.py": {
+        "sha256": "2da8570aec127f8eb979efc4ee49c9c10a7d7045bb882d5fa00fd04508c2cc73",
+        "bytes": 13000
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/artifact_security.py": {
+        "sha256": "56309e2112d5994464d8a1ffb3dcf6a62fed9690b71d4bca7b6aabc48c92c8ab",
+        "bytes": 4581
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/build_identity.py": {
+        "sha256": "8e0d6d049b3d2f1b345d5d182f78957c1e26f70f009d07d5ea6e7e3762788590",
+        "bytes": 2589
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/channel_contract.py": {
+        "sha256": "07b26c5b38376c28c598b8b0a57f1381afdc8b138af9e4e197c3b7e0e05453bc",
+        "bytes": 25038
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/checkpoint.py": {
+        "sha256": "8a88f000fb2b049f860e92efd8cb86a4b9eecac298773df0b6316194f46699fc",
+        "bytes": 18824
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/checkpoint_safety.py": {
+        "sha256": "f0068fbe90d6c0fb4d00d2f6ca420eabb5ca25262f86a100b99a6496b9835a8b",
+        "bytes": 1173
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/client_profile.py": {
+        "sha256": "ec8f7cb0bb533c00adf485ee2205f4d9fa25aad569b827c765b9ea5179d8bca0",
+        "bytes": 5405
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/commercial_motion.py": {
+        "sha256": "0bb3cfdb90e9029a6bd34dcea8585e398beb2e16fdf72d6bf40d45109cf60091",
+        "bytes": 6941
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/continuation_state.py": {
+        "sha256": "6ce6082100e36bc10c273cf43e841eade8be2aa9b8134dd70df149f058bef66b",
+        "bytes": 9937
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/current_consent.py": {
+        "sha256": "0ef029d8077963d829e7e809573ed3a11e498791aef784486af37c820cf2bcce",
+        "bytes": 8120
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/evidence_tools.py": {
+        "sha256": "a43a16251af5141d3c365f8e8e8d5d77fdb1d4e10b67e5dc61d1287a47b63d2d",
+        "bytes": 21604
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/execution_readiness.py": {
+        "sha256": "898c454b09c8fe5ce9e91c8a01d9cadc5a25657dfe1b466515a68901b7c628f3",
+        "bytes": 9606
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/kit.py": {
+        "sha256": "9161b8face9c52a37ef5e00f5dea8b59162d8d187b3d7316b450977dca9f63c2",
+        "bytes": 21653
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/ledger_quantity_cues.py": {
+        "sha256": "1a4a6b0e38996d9ddb8f28631bde704184ea88e60235aa535cc295058683d6bf",
+        "bytes": 5799
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/manual_chat.py": {
+        "sha256": "f1737f9454f5aceb3fa75e6ea072788eafb44f4f4831033d1744c423ab64f29a",
+        "bytes": 19483
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/module_acceptance.py": {
+        "sha256": "924c6faf6f29e289753ab71350dcedde3d53b208dd2f9bc14bdb604405c14ff7",
+        "bytes": 4407
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/offline_authoring.py": {
+        "sha256": "6ce33cc0ec1650c7bcaeec0e65c5a7ed5da1a9ec7ac3c1c99b4762cf970b378e",
+        "bytes": 12348
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/owner_master_binding.py": {
+        "sha256": "462c46be801bbd0de4ebfd09e80ebd205c94f7aa44fea803c6d1549cc926ccc2",
+        "bytes": 5259
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/owner_setup.py": {
+        "sha256": "f2279ba7e082d2e519baeed024c0e2fd1fc0dc98c90b28860767d4edaee3d306",
+        "bytes": 8105
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/owner_state.py": {
+        "sha256": "13eff7067cf9acc3ca3763a68749e91dad2a1e8782bd59fec880a8a770fe6d7a",
+        "bytes": 6491
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/presentation_identity.py": {
+        "sha256": "69a3dc815d3847f702eded2573790757364f8a2d8e902c9700e88d7fc6aa98b5",
+        "bytes": 2028
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/project_transaction.py": {
+        "sha256": "70602c309248a35f472784745d27b1a6ab6ad90b582764154d4d059691f1eee6",
+        "bytes": 2468
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/project_workflow.py": {
+        "sha256": "c8bba65fa9a5d95b94a1f4a18da65d1d62e4bd4b2254ea09cf895fc05441f58b",
+        "bytes": 72126
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/quantity_identity.py": {
+        "sha256": "4f17abcfe7ffe92e1aac5ac50dad8c5753f596e65312890c4780cad5146a06ce",
+        "bytes": 5158
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/quiet_runner.py": {
+        "sha256": "a320045d2d4e28181ae96abcfed843e9e7c5fc87fa14503c31511ceaa452cd14",
+        "bytes": 5328
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/render_host.py": {
+        "sha256": "42c23f1168b75bd2cd0a4de98294c1df9e0d62f460645f3dfd7d63cfb22fcfa3",
+        "bytes": 10253
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/resume_doctor.py": {
+        "sha256": "4681ab7ef25b3ed1a21bf9f49beba7b4b97b301275b97925046ae48f0e5f4d5e",
+        "bytes": 3200
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/review_domain.py": {
+        "sha256": "2f81797375dd6cea2f4324556e5ef1ccbc34aeeab59c0dabe3973b83f9593e71",
+        "bytes": 847
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/review_evidence.py": {
+        "sha256": "8ebd0868f04f7339608add6e8342cbc5dc05cdf9d395458a664bd74f18151237",
+        "bytes": 15248
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/review_workflow.py": {
+        "sha256": "183c1caee6ca20d5d10f0e1553c9da7318979eadcb83fdd15f3569924c317a29",
+        "bytes": 10185
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/routine_consent.py": {
+        "sha256": "ad5d5ca6611238d62b3f293628b318f80bf61ee78d643e398b4248dbb7596d0e",
+        "bytes": 12716
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/runlog.py": {
+        "sha256": "632c7d8e14e054c6cc70f12c4e8592fd046c9eea29264e1b74ce0214b434ffd4",
+        "bytes": 9357
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/scoped_requests.py": {
+        "sha256": "6542bead87d29541298b4763b1191db86d0c51a3b5be7c31b866aa8d507ff04d",
+        "bytes": 16704
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/script_locks.py": {
+        "sha256": "8d07c639108258e9d471a60dfcf4e939604c39177f5c6f4e4315063ef496124f",
+        "bytes": 7300
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/shot_identity.py": {
+        "sha256": "6ca6fa19c2def8c9619a5b5d72d6077dd8c25bc70d8658f1c13ca8f4979f1fee",
+        "bytes": 699
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/silent_comprehension.py": {
+        "sha256": "af140e6a698c880896d88ff685d79fd5209c609e407fe73e6d9304b6ae138d29",
+        "bytes": 6520
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/stage_registry.py": {
+        "sha256": "3cee001824d7a89f3b6f35695c43d81e5522a6d1e29f83e406cfa134d49e3930",
+        "bytes": 2787
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/synthetic_test.py": {
+        "sha256": "0c8fb4edfc4fe9aa62bd6cb4d1783aa5c4e384da4116722898eb955b02ab95c7",
+        "bytes": 11969
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/visual_direction.py": {
+        "sha256": "7ee1bcd2379dbaaa4a375589887640d5b30f99ad646cda19c8634da1ee9a22e0",
+        "bytes": 3622
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/workflow_checks.py": {
+        "sha256": "8c351e09591f82c33302bb662b5564d3f9d28728880d485efe77dd4ea85b78e6",
+        "bytes": 12030
+      },
+      "TOOLCHAIN/SYSTEM/scripts/python/workflow_state.py": {
+        "sha256": "9783c79dd81f4e92156ffd55d3822d1bc612d3077f77428036b19fb4679cb80d",
+        "bytes": 12614
+      },
+      "TOOLCHAIN/SYSTEM/unified_workflow.py": {
+        "sha256": "e794013bdd94e43d63616549cc59bc00ac9025d7d7f41a2ea89756a5ea06905e",
+        "bytes": 4946
+      },
+      "TOOLCHAIN/requirements-publication.txt": {
+        "sha256": "41b54a6fb2918667ca47a61d73b522629d84490f3d78f0f20b21135faba10d35",
+        "bytes": 15
+      },
+      "TOOLCHAIN/run.py": {
+        "sha256": "9fdefa3ab122deafe2741fbd26c3e22bb633d3afab1f2522c343eac20c8e4eb3",
+        "bytes": 915
+      },
+      "VERIFY_PACKAGE.py": {
+        "sha256": "0832cd8e736f8c760aba12e8e0138691aab16367787adfa185b183a9fa377bdb",
+        "bytes": 1057
+      }
+    }
+  },
+  "native_working_recipe_bindings": 10,
+  "external_runtime": "NOT_CHECKED_NOT_BUNDLED: actual installed node_modules, browser, model/cache and live credentials keep their existing consumption-time pins."
+}

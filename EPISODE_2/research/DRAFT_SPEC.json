@@ -1,0 +1,1112 @@
+{
+  "revision": "EP2_R1",
+  "title": "Standard Oil and IG Farben: patents, cartel agreements and wartime scrutiny",
+  "producer_id": "kitbuilder_ai",
+  "beats": [
+    {
+      "title": "A price for rights",
+      "chunks": [
+        [
+          {
+            "sentence_id": "S001",
+            "text": "Standard Oil of New Jersey's group paid IG Farben more than US$35 million in stock and cash for patent rights.",
+            "kind": "factual",
+            "claim_ids": [
+              "C03"
+            ],
+            "logic": "hook",
+            "visual_words": [
+              0,
+              10,
+              20
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S002",
+            "text": "That figure comes from a federal court account of the transaction, and its wording matters.",
+            "kind": "factual",
+            "claim_ids": [
+              "C03"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S003",
+            "text": "It combines stock with cash, so it cannot tell us how much cash changed hands.",
+            "kind": "factual",
+            "claim_ids": [
+              "C03"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S004",
+            "text": "Follow the record from the price of rights, to the proposed division of licensing revenue, to a public asked to sacrifice.",
+            "kind": "factual",
+            "claim_ids": [
+              "C03",
+              "C04",
+              "C10"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10,
+              20
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S005",
+            "text": "It was consideration for rights, not a calculation of anyone's profit.",
+            "kind": "factual",
+            "claim_ids": [
+              "C03"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S006",
+            "text": "So what can this money actually tell us about the relationship between the companies?",
+            "kind": "question",
+            "claim_ids": [
+              "C03"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S007",
+            "text": "A purchase price, a promised share of revenue, and a proven profit are different claims.",
+            "kind": "factual",
+            "claim_ids": [
+              "C03"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          }
+        ]
+      ]
+    },
+    {
+      "title": "The agreement and the vehicle",
+      "chunks": [
+        [
+          {
+            "sentence_id": "S008",
+            "text": "An agreement between IG and the Jersey group was reached in 1929.",
+            "kind": "factual",
+            "claim_ids": [
+              "C01"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S009",
+            "text": "That date describes this agreement; it does not prove the relationship began on that date.",
+            "kind": "factual",
+            "claim_ids": [
+              "C01"
+            ],
+            "logic": "but",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S010",
+            "text": "The arrangement also involved a corporation called SIG, created by IG and the Jersey group.",
+            "kind": "factual",
+            "claim_ids": [
+              "C02"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S011",
+            "text": "SIG issued 800 shares to the Jersey group and 200 shares to IG Farben.",
+            "kind": "factual",
+            "claim_ids": [
+              "C02"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S012",
+            "text": "Those figures describe the shares issued, not the cash each party took home.",
+            "kind": "factual",
+            "claim_ids": [
+              "C02"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S013",
+            "text": "The court also described what SIG was supposed to do with the patents and their licensing revenue.",
+            "kind": "factual",
+            "claim_ids": [
+              "C02",
+              "C04"
+            ],
+            "logic": "rehook",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S014",
+            "text": "The intended business was to issue licenses for inventions, not to manufacture the inventions itself.",
+            "kind": "factual",
+            "claim_ids": [
+              "C04"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S015",
+            "text": "That difference matters because permission to use an invention is not the same thing as making a product.",
+            "kind": "factual",
+            "claim_ids": [
+              "C04"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S016",
+            "text": "Who was supposed to receive the licensing revenue under those licenses?",
+            "kind": "question",
+            "claim_ids": [
+              "C04"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S017",
+            "text": "The court described an allocation, but an allocation is a contractual plan rather than a bank statement.",
+            "kind": "factual",
+            "claim_ids": [
+              "C04"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          }
+        ]
+      ]
+    },
+    {
+      "title": "The split on paper",
+      "chunks": [
+        [
+          {
+            "sentence_id": "S018",
+            "text": "The arrangement allocated roughly 80% of SIG revenue to the Jersey group or its assignees, and roughly 20% to IG Farben.",
+            "kind": "factual",
+            "claim_ids": [
+              "C04"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10,
+              20
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S019",
+            "text": "They do not establish the total paid under licenses, or the amount anybody retained after costs.",
+            "kind": "factual",
+            "claim_ids": [
+              "C04"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S020",
+            "text": "The distinction is especially important when the question is who profited from the arrangement.",
+            "kind": "factual",
+            "claim_ids": [
+              "C04"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S021",
+            "text": "We can identify the parties positioned to receive a share, without claiming a measured profit for either side.",
+            "kind": "factual",
+            "claim_ids": [
+              "C04"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S022",
+            "text": "The price paid for patent rights and the proposed allocation of later revenue belong in different columns.",
+            "kind": "factual",
+            "claim_ids": [
+              "C03",
+              "C04"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S023",
+            "text": "Putting them together as though they were a single earnings figure would change the meaning of both.",
+            "kind": "factual",
+            "claim_ids": [
+              "C03",
+              "C04"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S024",
+            "text": "But what happened when the parties created another company, and ownership itself became contested?",
+            "kind": "question",
+            "claim_ids": [
+              "C03",
+              "C04"
+            ],
+            "logic": "rehook",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S025",
+            "text": "In 1930, the parties signed an agreement that created Jasco, whose shares were divided evenly.",
+            "kind": "factual",
+            "claim_ids": [
+              "C05"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S026",
+            "text": "The corporate structure matters again when a court examines how certain interests appeared to change hands.",
+            "kind": "factual",
+            "claim_ids": [
+              "C05",
+              "C06"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          }
+        ]
+      ]
+    },
+    {
+      "title": "Ownership under scrutiny",
+      "chunks": [
+        [
+          {
+            "sentence_id": "S027",
+            "text": "The disputed Hague-era transfers took place in 1939, according to the appeals court's account.",
+            "kind": "factual",
+            "claim_ids": [
+              "C06"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S028",
+            "text": "The appeals court upheld a finding that the transactions were shams.",
+            "kind": "factual",
+            "claim_ids": [
+              "C06"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S029",
+            "text": "The finding was that they created an appearance of Jersey ownership while the parties continued to regard the interests as IG owned.",
+            "kind": "factual",
+            "claim_ids": [
+              "C06"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10,
+              20
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S030",
+            "text": "That is a judicial finding about particular property interests, not proof of a treason conviction.",
+            "kind": "factual",
+            "claim_ids": [
+              "C06"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S031",
+            "text": "Why does that distinction matter when the government comes for disputed property?",
+            "kind": "question",
+            "claim_ids": [
+              "C06"
+            ],
+            "logic": "therefore",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S032",
+            "text": "The case did not treat the label on a transaction as the end of the ownership question.",
+            "kind": "factual",
+            "claim_ids": [
+              "C06",
+              "C07"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S033",
+            "text": "During the war, the Alien Property Custodian served a vesting order covering property interests in the dispute, as later amended.",
+            "kind": "factual",
+            "claim_ids": [
+              "C07"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S034",
+            "text": "The order concerned the assets at issue in that case, not every asset connected to the companies.",
+            "kind": "factual",
+            "claim_ids": [
+              "C07"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S035",
+            "text": "Later that day, a federal district court entered a consent decree in the government's antitrust case.",
+            "kind": "factual",
+            "claim_ids": [
+              "C07",
+              "C08"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S036",
+            "text": "A consent decree is a court order in a case; it is not itself a criminal treason conviction.",
+            "kind": "factual",
+            "claim_ids": [
+              "C08"
+            ],
+            "logic": "rehook",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          }
+        ]
+      ]
+    },
+    {
+      "title": "A wartime order",
+      "chunks": [
+        [
+          {
+            "sentence_id": "S037",
+            "text": "What changed for the rights covered by that wartime decree?",
+            "kind": "question",
+            "claim_ids": [
+              "C08",
+              "C09"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S038",
+            "text": "The court's later account says SIG and Jasco were required to issue licenses for relevant patents to applicants.",
+            "kind": "factual",
+            "claim_ids": [
+              "C09"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S039",
+            "text": "For the duration of the war emergency, those specified licenses had to be royalty-free.",
+            "kind": "factual",
+            "claim_ids": [
+              "C09"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S040",
+            "text": "This record does not establish that all patents became permanently free.",
+            "kind": "factual",
+            "claim_ids": [
+              "C09"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S041",
+            "text": "It does not by itself tell us the total value of licensing fees that were never charged.",
+            "kind": "factual",
+            "claim_ids": [
+              "C09"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S042",
+            "text": "The earlier revenue allocation and the later emergency licensing requirement describe different moments and different terms.",
+            "kind": "factual",
+            "claim_ids": [
+              "C04",
+              "C09"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S043",
+            "text": "Reading them together helps explain why the route from patent rights to payment cannot be reduced to a single number.",
+            "kind": "factual",
+            "claim_ids": [
+              "C04",
+              "C09"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S044",
+            "text": "And a decree about licensing is not the same evidence as a complete account of wartime losses.",
+            "kind": "factual",
+            "claim_ids": [
+              "C09"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S045",
+            "text": "It does not supply every business result that might be suggested by a dramatic headline.",
+            "kind": "factual",
+            "claim_ids": [
+              "C08",
+              "C09"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          }
+        ]
+      ]
+    },
+    {
+      "title": "The public cost",
+      "chunks": [
+        [
+          {
+            "sentence_id": "S046",
+            "text": "So where does the public enter a story that has mostly followed companies and legal documents?",
+            "kind": "question",
+            "claim_ids": [
+              "C10"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S047",
+            "text": "The Rubber Survey Committee said the public was being asked to make sacrifices because of mistakes that had been made.",
+            "kind": "factual",
+            "claim_ids": [
+              "C10"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S048",
+            "text": "That is evidence of a public burden in the wartime rubber problem, not a precise bill for this agreement.",
+            "kind": "factual",
+            "claim_ids": [
+              "C10"
+            ],
+            "logic": "rehook",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S049",
+            "text": "It would go beyond this record to say the agreement alone caused the entire shortage.",
+            "kind": "factual",
+            "claim_ids": [
+              "C10"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S050",
+            "text": "The available claims also do not identify an amount that particular families lost because of this arrangement.",
+            "kind": "factual",
+            "claim_ids": [
+              "C10"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S051",
+            "text": "But proximity in the narrative is not proof that every sacrifice came from the patent deal.",
+            "kind": "factual",
+            "claim_ids": [
+              "C10"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S052",
+            "text": "The buyer, the intended recipients of licensing revenue, and the public asked to sacrifice appear in different parts of the record.",
+            "kind": "factual",
+            "claim_ids": [
+              "C03",
+              "C04",
+              "C10"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10,
+              20
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S053",
+            "text": "Following the money means keeping those roles distinct when the evidence does not connect every cost to every transaction.",
+            "kind": "factual",
+            "claim_ids": [
+              "C03",
+              "C04",
+              "C10"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          }
+        ]
+      ]
+    },
+    {
+      "title": "The questions the numbers cannot answer",
+      "chunks": [
+        [
+          {
+            "sentence_id": "S054",
+            "text": "Can we turn the documented purchase price and the planned revenue split into a verified profit figure?",
+            "kind": "question",
+            "claim_ids": [
+              "C03",
+              "C04"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S055",
+            "text": "Not from these claims: the purchase price combines stock and cash, and the revenue split describes an allocation.",
+            "kind": "factual",
+            "claim_ids": [
+              "C03",
+              "C04"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S056",
+            "text": "The available ledger does not establish total royalties received or net profit from those rights.",
+            "kind": "factual",
+            "claim_ids": [
+              "C03",
+              "C04"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S057",
+            "text": "Treating the agreed proportions as proof of actual receipts would make a different unsupported leap.",
+            "kind": "factual",
+            "claim_ids": [
+              "C04"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S058",
+            "text": "And the finding about sham transfers addresses disputed ownership interests rather than every question about corporate conduct.",
+            "kind": "factual",
+            "claim_ids": [
+              "C06"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S059",
+            "text": "The committee describes public sacrifice, but does not quantify how much this particular agreement caused.",
+            "kind": "factual",
+            "claim_ids": [
+              "C10"
+            ],
+            "logic": "rehook",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S060",
+            "text": "Those are not small technicalities: each marks the edge of a claim the evidence can support.",
+            "kind": "factual",
+            "claim_ids": [
+              "C03",
+              "C04",
+              "C10"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S061",
+            "text": "The documented money trail is meaningful precisely because we can say what it shows and what it does not.",
+            "kind": "factual",
+            "claim_ids": [
+              "C03",
+              "C04",
+              "C10"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          }
+        ]
+      ]
+    },
+    {
+      "title": "What the record leaves us with",
+      "chunks": [
+        [
+          {
+            "sentence_id": "S062",
+            "text": "The licensing arrangement directed revenue shares to IG and to the Jersey group or its assignees.",
+            "kind": "factual",
+            "claim_ids": [
+              "C04"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S063",
+            "text": "A court upheld the finding that certain transfers masked continuing IG ownership interests.",
+            "kind": "factual",
+            "claim_ids": [
+              "C06"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S064",
+            "text": "The government moved against disputed assets, and a court entered an antitrust consent decree later that day.",
+            "kind": "factual",
+            "claim_ids": [
+              "C07",
+              "C08"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S065",
+            "text": "The decree required royalty-free licensing of relevant rights during the war emergency, within its stated scope.",
+            "kind": "factual",
+            "claim_ids": [
+              "C09"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S066",
+            "text": "Meanwhile, a public committee acknowledged sacrifices in the rubber crisis without assigning the whole problem to this deal.",
+            "kind": "factual",
+            "claim_ids": [
+              "C10"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S067",
+            "text": "Who paid is supported; who was meant to receive licensing revenue is supported; a precise profit and deal-specific public cost are not.",
+            "kind": "factual",
+            "claim_ids": [
+              "C03",
+              "C04",
+              "C10"
+            ],
+            "logic": "rehook",
+            "visual_words": [
+              0,
+              10,
+              20
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S068",
+            "text": "Those limits leave an answer that is less sensational and more useful than a number stripped of its meaning.",
+            "kind": "factual",
+            "claim_ids": [
+              "C03",
+              "C04",
+              "C10"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S069",
+            "text": "It ends with wartime government action and an acknowledged public burden, without pretending the record proves more than it does.",
+            "kind": "factual",
+            "claim_ids": [
+              "C08",
+              "C09",
+              "C10"
+            ],
+            "logic": "context",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          },
+          {
+            "sentence_id": "S070",
+            "text": "The money is real, the divisions on paper are real, and the unanswered questions are part of the story.",
+            "kind": "factual",
+            "claim_ids": [
+              "C03",
+              "C04",
+              "C10"
+            ],
+            "logic": "payoff",
+            "visual_words": [
+              0,
+              10
+            ],
+            "attribution": false
+          }
+        ]
+      ]
+    }
+  ],
+  "editorial": {
+    "strongest_hook_claim_id": "C03",
+    "promise_sentence": "S004",
+    "promise": "Follow the evidence for who paid, who could receive revenue, and what the public bore, within source limits.",
+    "causal_answer": "A patent-rights arrangement, a contested property transfer, and wartime government action: evidence does not establish all downstream costs.",
+    "loops": [
+      {
+        "open": "S006",
+        "close": "S070"
+      }
+    ],
+    "spine": {
+      "who_paid": {
+        "sentence_id": "S001",
+        "limitation": "Stock and cash together; not net profit."
+      },
+      "who_profited": {
+        "sentence_id": "S018",
+        "limitation": "Contract allocation; actual revenue and profit unknown."
+      },
+      "who_bore_cost": {
+        "sentence_id": "S047",
+        "limitation": "Committee noted sacrifice; this deal’s causal share is unknown."
+      }
+    }
+  },
+  "speech_metadata": {
+    "voice": "Charon",
+    "style": "Investigative, conversational",
+    "delivery_notes": "Natural investigative narration; emphasize evidentiary limits."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "index_version": "0.1.0",
+  "central_evidence_ref": "STYLE_BRIEF.md",
+  "study_ids": [
+    "digital-file-classification",
+    "workshop-classification",
+    "padlock-state-change",
+    "identity-vs-replacement-contrast"
+  ],
+  "context": "one returning informed user, four diagnostic artifacts; not general or independent media acceptance",
+  "production_examples": false,
+  "identical_looking_replacement": "NOT_RUN",
+  "publish_ready": false,
+  "historical_media_scope": "MAINTENANCE_ONLY_NOT_RUNTIME_INPUT"
+}

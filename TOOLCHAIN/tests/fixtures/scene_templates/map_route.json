@@ -1,0 +1,20 @@
+{
+  "template": "map_route",
+  "params": {
+    "map_kind": "schematic",
+    "land_path": "M 300 300 L 1500 300 L 1500 800 L 300 800 Z",
+    "route_path": "M 600 540 Q 960 320 1320 540",
+    "origin": {
+      "x": 600,
+      "y": 540
+    },
+    "destination": {
+      "x": 1320,
+      "y": 540
+    },
+    "origin_label": "origin",
+    "destination_label": "destination"
+  },
+  "narration": "Goods travelled from origin to destination",
+  "cue_word": "Goods"
+}

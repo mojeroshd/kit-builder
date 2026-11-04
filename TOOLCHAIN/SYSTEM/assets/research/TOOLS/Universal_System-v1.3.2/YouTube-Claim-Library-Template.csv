@@ -1,0 +1,2 @@
+claim_id,run_key,claim_version,canonical_proposition,safe_wording,status,domain,risk_class,risk_tier,risk_rationale,scope,jurisdiction,population,unit_denominator,valid_from,valid_through,recheck_trigger,last_verified_at,source_ids,source_urls,source_locators,calculation_file,origin_project,supersedes_claim_id,conflict_ids,notes
+CLM-EXAMPLE,,1,,,,,,,,,,,,,,,,,,,,,,,

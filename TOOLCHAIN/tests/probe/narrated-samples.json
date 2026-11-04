@@ -1,0 +1,335 @@
+{
+  "version": "13.24",
+  "status": "CANDIDATE_WITH_USER_REVIEWED_SAMPLES",
+  "archive": "tests/probe/narrated-samples.zip",
+  "archive_sha256": "8af56431b6f6345d002a6d3eee863b3aae69dcdd913afed74b991ccf2301fee2",
+  "files": {
+    "matching/package.json": {
+      "bytes": 1256,
+      "sha256": "6540a245842502edc10dfb56b4c3121b35ba2f879fd6924ffc48c526415f8132"
+    },
+    "matching/tsconfig.json": {
+      "bytes": 219,
+      "sha256": "52910597deecb7db4c9f50e6b808222de5f38b5468eedfb62a200cf41b3e6fe9"
+    },
+    "matching/remotion.config.ts": {
+      "bytes": 213,
+      "sha256": "fef9c262d9496417310f23586c69b5301c8b33ceb1e904386fe8751ca3e2c079"
+    },
+    "matching/props.draft.json": {
+      "bytes": 2,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "matching/REVIEW_SCOPE.json": {
+      "bytes": 685,
+      "sha256": "79918772969d2ad981e8246e3273c30da378c5acc6b2ab1c3793b636d7119584"
+    },
+    "matching/src/ProductionCue.tsx": {
+      "bytes": 2911,
+      "sha256": "0d19d3f7727bbec4a4a8583eb17488e82253093a7933498961113118bdadaa78"
+    },
+    "matching/src/index.tsx": {
+      "bytes": 622,
+      "sha256": "662c3e22f35962fb88c9db248e840b7d5b5e4fd9e7be1710e281bce1a97e41b9"
+    },
+    "matching/src/scenes/Shot_4_3.tsx": {
+      "bytes": 2744,
+      "sha256": "0762e104b6cc24947609407e0a73dafb08a89d134148b171af4d4be436f5068b"
+    },
+    "matching/src/data/meta.json": {
+      "bytes": 100,
+      "sha256": "022fb4e1d610050040d5e69ef9601de38ce7e75b686405eeb44124c12c0ada65"
+    },
+    "matching/src/data/spans.json": {
+      "bytes": 678,
+      "sha256": "672702674f6e0f075ebfd48a21c891542264a416e3b60e26a1e6283d20eadc64"
+    },
+    "matching/src/data/cinema.json": {
+      "bytes": 105,
+      "sha256": "02f725630d42ebe616ec0cdc4133684268196a3b67127085f626ddf0db2e9520"
+    },
+    "matching/src/data/timing.json": {
+      "bytes": 456,
+      "sha256": "259393a14b7f59b52690432f335e062b0144ca322c54a445bb2d0afc7c355abb"
+    },
+    "matching/src/data/timing.estimated.json": {
+      "bytes": 456,
+      "sha256": "259393a14b7f59b52690432f335e062b0144ca322c54a445bb2d0afc7c355abb"
+    },
+    "matching/src/data/motion-plan.json": {
+      "bytes": 1539,
+      "sha256": "855d746f09412c29996f712bc3040b0aaf72c88439907627c51252b5702e0ddf"
+    },
+    "matching/public/audio/review.wav": {
+      "bytes": 780558,
+      "sha256": "ef664e3491691022fa0e45004bdf9a4e3f7af1ce71b4f7e42a8e61db56d697b5"
+    },
+    "matching/out/LedgerAndTime_Matching_Funds_TEST.mp4": {
+      "bytes": 701515,
+      "sha256": "61a4aade068a7104db40558fec9a2f3936a451bee91a78aee387d0f0e14c7420"
+    },
+    "matching/out/REVIEW_RESULT.json": {
+      "bytes": 1681,
+      "sha256": "7beb477f4ea637d40ee5026bd9c9b89c6b99669edebdd490e484ddfbd9f1d383"
+    },
+    "matching/out/media-info.json": {
+      "bytes": 598,
+      "sha256": "6b4f65d248582edbedf864d907b08c3bf32f06fd84d2e497f5562676b75f1638"
+    },
+    "matching/out/GATE_PRODUCTION_READINESS.json": {
+      "bytes": 1530,
+      "sha256": "6e6c16eb23f4d0838474021966ee8438fc1a32b08adfc0d427bfff90762c0bf8"
+    },
+    "matching/out/diagnostic-check.json": {
+      "bytes": 1531,
+      "sha256": "aeaac4d6929d91dd1e762c9f68a71cc3da33394bbae1150b0bd4e2ece6ff9683"
+    },
+    "matching/out/render.log": {
+      "bytes": 21012,
+      "sha256": "64f6abf9fd02894992f899438c3fea8692e60d7ff2054a881f760ee1aca1cf15"
+    },
+    "numbers/package.json": {
+      "bytes": 1256,
+      "sha256": "6540a245842502edc10dfb56b4c3121b35ba2f879fd6924ffc48c526415f8132"
+    },
+    "numbers/tsconfig.json": {
+      "bytes": 219,
+      "sha256": "52910597deecb7db4c9f50e6b808222de5f38b5468eedfb62a200cf41b3e6fe9"
+    },
+    "numbers/remotion.config.ts": {
+      "bytes": 213,
+      "sha256": "fef9c262d9496417310f23586c69b5301c8b33ceb1e904386fe8751ca3e2c079"
+    },
+    "numbers/props.draft.json": {
+      "bytes": 2,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "numbers/REVIEW_SCOPE.json": {
+      "bytes": 666,
+      "sha256": "2d62585a0f615c9449d4240f22d7b95c11da88714db257d9f48c25f50d8f4e04"
+    },
+    "numbers/src/index.tsx": {
+      "bytes": 625,
+      "sha256": "1f08682b15ded3f12f203993797c30a8e2a64474d1bc94584a65678a6ab77ed7"
+    },
+    "numbers/src/ProductionCue.tsx": {
+      "bytes": 2911,
+      "sha256": "0d19d3f7727bbec4a4a8583eb17488e82253093a7933498961113118bdadaa78"
+    },
+    "numbers/src/data/meta.json": {
+      "bytes": 99,
+      "sha256": "a3c87c5cd56baec9c38ee51672e2a79d085ff9b0faa06de7844b62591f86c3f6"
+    },
+    "numbers/src/data/spans.json": {
+      "bytes": 515,
+      "sha256": "6c989fb2631dc47981a3e0eefe98e664d35a20aafff8f9b148ac6e87dcf0cdc8"
+    },
+    "numbers/src/data/timing.json": {
+      "bytes": 365,
+      "sha256": "d04b728d90ea7679c50e025eeffc7f986920c327eabd51840f79bbaf988360bb"
+    },
+    "numbers/src/data/timing.estimated.json": {
+      "bytes": 365,
+      "sha256": "d04b728d90ea7679c50e025eeffc7f986920c327eabd51840f79bbaf988360bb"
+    },
+    "numbers/src/data/cinema.json": {
+      "bytes": 106,
+      "sha256": "f544b77d5196eabb2769faafe13268eec36d05599e9901cdc5da0f6c9ac7638e"
+    },
+    "numbers/src/data/motion-plan.json": {
+      "bytes": 1366,
+      "sha256": "9815c303e1d9ecc14ad0438f9825d180655c572a54b89d02a3aaed12ec87a755"
+    },
+    "numbers/src/scenes/Shot_2_13.tsx": {
+      "bytes": 2305,
+      "sha256": "97702f98d5333bb1170a6b24a661b451479c77e324041122ccf278b0c001eb52"
+    },
+    "numbers/public/audio/review.wav": {
+      "bytes": 698478,
+      "sha256": "a4463450f5a2d0745dc0980f3e3ca01c86f35b265b10cce7d3f27ab8f6e69858"
+    },
+    "numbers/out/LedgerAndTime_Number_Cues_TEST.mp4": {
+      "bytes": 605667,
+      "sha256": "ee594cd58a6bbfd6c291fcb03a87c70115d1ac447202280ad9ff40ad4633bbfc"
+    },
+    "numbers/out/REVIEW_RESULT.json": {
+      "bytes": 992,
+      "sha256": "68293444541b2fc196bb706ac7b3253aa9d3e5d01f7f710aca95aa12a03fd29b"
+    },
+    "numbers/out/media-info.json": {
+      "bytes": 353,
+      "sha256": "f3712126028319d358476ed41815b6590be726e3101418d7664d9b35d04a1904"
+    },
+    "numbers/out/GATE_PRODUCTION_READINESS.json": {
+      "bytes": 1629,
+      "sha256": "b501e477acb30a3170d5fa67f1aaca3f607f874fb786d768ba383eea279f4dfd"
+    },
+    "numbers/out/diagnostic-check.json": {
+      "bytes": 1630,
+      "sha256": "9fec3cf73e2cb3a6fe5dec8e1a75357b7093ad8bbfb51dec7df696e67660a353"
+    },
+    "numbers/out/render.log": {
+      "bytes": 20979,
+      "sha256": "64e3f35a7f67db5d3f0cad3aaa09a60110a8cf03983705584e332b55da652d6a"
+    },
+    "destination/package.json": {
+      "bytes": 1256,
+      "sha256": "6540a245842502edc10dfb56b4c3121b35ba2f879fd6924ffc48c526415f8132"
+    },
+    "destination/tsconfig.json": {
+      "bytes": 219,
+      "sha256": "52910597deecb7db4c9f50e6b808222de5f38b5468eedfb62a200cf41b3e6fe9"
+    },
+    "destination/remotion.config.ts": {
+      "bytes": 213,
+      "sha256": "fef9c262d9496417310f23586c69b5301c8b33ceb1e904386fe8751ca3e2c079"
+    },
+    "destination/props.draft.json": {
+      "bytes": 2,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "destination/REVIEW_SCOPE.json": {
+      "bytes": 669,
+      "sha256": "2b60caf39cbe824ed6ce3b96f3a4b6444dd68d341e894b2f3ffec2bb173e556a"
+    },
+    "destination/src/index.tsx": {
+      "bytes": 625,
+      "sha256": "1fdd65a91a3ae1f7ddca6e340a878236b1a0a8fe8eb5aa056de2c73432941df1"
+    },
+    "destination/src/ProductionCue.tsx": {
+      "bytes": 2911,
+      "sha256": "0d19d3f7727bbec4a4a8583eb17488e82253093a7933498961113118bdadaa78"
+    },
+    "destination/src/data/meta.json": {
+      "bytes": 103,
+      "sha256": "b7c684f0f03e00ac47b97c0c7ea026f4023f7dc93e9e56ec8c5426e5d1b0f660"
+    },
+    "destination/src/data/spans.json": {
+      "bytes": 497,
+      "sha256": "a9010ab06bcb7331c061fb596d58431f7fa73f69856887aebd0c57983725bb4f"
+    },
+    "destination/src/data/timing.json": {
+      "bytes": 369,
+      "sha256": "bd09f952f60b6a69df98545d596121d01b25dcb6b5f61abee64d00014bd0f4a5"
+    },
+    "destination/src/data/timing.estimated.json": {
+      "bytes": 369,
+      "sha256": "bd09f952f60b6a69df98545d596121d01b25dcb6b5f61abee64d00014bd0f4a5"
+    },
+    "destination/src/data/cinema.json": {
+      "bytes": 106,
+      "sha256": "cceb1be9d0c19c03649b639827262ef9c7c72f48ab4ed797f54a8ef0d5ea6da4"
+    },
+    "destination/src/data/motion-plan.json": {
+      "bytes": 401,
+      "sha256": "1b485ff3c5d55b048b79ef28c909ee6c49ad43c20c2187b0e3c660913ba17a50"
+    },
+    "destination/src/scenes/Shot_8_19.tsx": {
+      "bytes": 3097,
+      "sha256": "0c48ac0b0485983e716328619c1d818a1b31fdfd09ffb5a33ecdff2e5a0a36bc"
+    },
+    "destination/public/audio/review.wav": {
+      "bytes": 657198,
+      "sha256": "e5ec2eaeca2520df466b7dd0f384bee9e9e66e20c7cf7c8ba860726d42c56de4"
+    },
+    "destination/out/LedgerAndTime_Receipt_Destination_TEST.mp4": {
+      "bytes": 596241,
+      "sha256": "8ce20fa2c781e17bd3c41543a16a629e10eacaa7c90dc856adfe27bbaa01db7e"
+    },
+    "destination/out/REVIEW_RESULT.json": {
+      "bytes": 995,
+      "sha256": "517170bef941010884b36031d771ce784de92b34892e421e68e40896c952b1d2"
+    },
+    "destination/out/media-info.json": {
+      "bytes": 353,
+      "sha256": "1088a4466224a5bb8613216f1aff50dff6249b20a3dff9549f4ba520653ac86b"
+    },
+    "destination/out/GATE_PRODUCTION_READINESS.json": {
+      "bytes": 1474,
+      "sha256": "456f7ba59bfacb819e34e5e96d56aaf14b713498a51d32c9587a52a3797f7d8f"
+    },
+    "destination/out/diagnostic-check.json": {
+      "bytes": 1475,
+      "sha256": "5c7fd824ea5844d3fa3756e5c4cb2a25316bcc8fc95d5249238234a0c5965b47"
+    },
+    "destination/out/render.log": {
+      "bytes": 20055,
+      "sha256": "3f000bb325a7f6b85b8af0096a831939ce7e98cf08d8b27d741ee151841a849d"
+    }
+  },
+  "samples": [
+    {
+      "id": "matching",
+      "source_range_seconds": [
+        409.51,
+        422.77
+      ],
+      "render_host_frames": [
+        90,
+        487
+      ],
+      "editor_preroll_seconds": 3,
+      "video": "matching/out/LedgerAndTime_Matching_Funds_TEST.mp4",
+      "video_sha256": "61a4aade068a7104db40558fec9a2f3936a451bee91a78aee387d0f0e14c7420",
+      "source_master_audio_sha256": "d508f9d3dcfe3b8f905e0bfd84b52f37a81b0715d4478212edfa67153dc29f6f",
+      "quantity_cue_count": 1,
+      "user_feedback_exact": "به نظر میاد درست شده.",
+      "review_scope": "User reports perceived correctness of this clip only. Not precision listening/alignment evidence, independent AI1 review or rollout consent.",
+      "alignment_status": "UNVERIFIED",
+      "independent_AI1_review": "NOT_PERFORMED",
+      "publish_ready": false
+    },
+    {
+      "id": "numbers",
+      "source_range_seconds": [
+        179.31,
+        190.86
+      ],
+      "render_host_frames": [
+        90,
+        436
+      ],
+      "editor_preroll_seconds": 3,
+      "video": "numbers/out/LedgerAndTime_Number_Cues_TEST.mp4",
+      "video_sha256": "ee594cd58a6bbfd6c291fcb03a87c70115d1ac447202280ad9ff40ad4633bbfc",
+      "source_master_audio_sha256": "d508f9d3dcfe3b8f905e0bfd84b52f37a81b0715d4478212edfa67153dc29f6f",
+      "quantity_cue_count": 3,
+      "user_feedback_exact": "به نظرم درست هستند.",
+      "review_scope": "User reports perceived correctness of this clip only. Not precision listening/alignment evidence, independent AI1 review or rollout consent.",
+      "alignment_status": "UNVERIFIED",
+      "independent_AI1_review": "NOT_PERFORMED",
+      "publish_ready": false
+    },
+    {
+      "id": "destination",
+      "source_range_seconds": [
+        1046.64,
+        1057.33
+      ],
+      "render_host_frames": [
+        90,
+        410
+      ],
+      "editor_preroll_seconds": 3,
+      "video": "destination/out/LedgerAndTime_Receipt_Destination_TEST.mp4",
+      "video_sha256": "8ce20fa2c781e17bd3c41543a16a629e10eacaa7c90dc856adfe27bbaa01db7e",
+      "source_master_audio_sha256": "d508f9d3dcfe3b8f905e0bfd84b52f37a81b0715d4478212edfa67153dc29f6f",
+      "quantity_cue_count": 0,
+      "user_feedback_exact": "به نظرم درست هستند.",
+      "review_scope": "User reports perceived correctness of this clip only. Not precision listening/alignment evidence, independent AI1 review or rollout consent.",
+      "alignment_status": "UNVERIFIED",
+      "independent_AI1_review": "NOT_PERFORMED",
+      "publish_ready": false
+    }
+  ],
+  "exclusions": [
+    "Master narration is not duplicated; its hash is retained.",
+    "node_modules and local font duplicates are excluded. Copy the two existing licensed typography-kit fonts into public/fonts to reproduce.",
+    "Host-specific Chromium path in the archived as-rendered config may require explicit adaptation; changed targets need fresh evidence."
+  ],
+  "not_claimed": [
+    "Frame-accurate speech alignment",
+    "Independent AI1 media acceptance",
+    "Full episode rebuild or publication approval"
+  ]
+}

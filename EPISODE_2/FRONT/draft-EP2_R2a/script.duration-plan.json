@@ -1,0 +1,65 @@
+{
+  "audience_promise": "Follow the money, decisions and the public burden while distinguishing documented evidence from unproved causal attribution.",
+  "causal_answer": "A patent deal established licensing rights and a revenue allocation; wartime legal action changed terms for specified rights, while the public faced a broader rubber crisis.",
+  "editorial_checks": {
+    "compression_loss": "Requires real owner review",
+    "redundancy_removed": "See retention report and owner rubric",
+    "visual_vs_spoken": "Word-anchored intent only; studio owns rendering"
+  },
+  "ending_purpose": "",
+  "ending_seconds": 0,
+  "evidence_boundary": "Exactly the bound ledger and declared source limitations",
+  "limitations": "Estimated text budget; no actual listening, facts or audience retention measured",
+  "pacing": {
+    "basis": "Planning assumption only",
+    "padding": false,
+    "time_stretch": false,
+    "wpm_max": 138,
+    "wpm_min": 138
+  },
+  "policy": "adaptive-understanding.v1",
+  "position": "shorter",
+  "runtime_reason": "Story-driven runtime; no padding or forced clock",
+  "schema": "ledger.adaptive-duration.v1",
+  "scope_split_decision": "One owner-reviewed causal spine",
+  "script_content_sha256": "32def8f2821c904d9d110892bc358aea25e458123ca6b63407de9de1cd49f72e",
+  "sections": [
+    {
+      "beat_id": 1,
+      "hold_purpose": "",
+      "loss_if_removed": "Owner must review necessity in the stage packet",
+      "new_understanding": "See mapped claims and causal roles in spec.json",
+      "nonoverlap_hold_seconds": 0,
+      "question": "Opening",
+      "spoken_words": 83
+    },
+    {
+      "beat_id": 2,
+      "hold_purpose": "",
+      "loss_if_removed": "Owner must review necessity in the stage packet",
+      "new_understanding": "See mapped claims and causal roles in spec.json",
+      "nonoverlap_hold_seconds": 0,
+      "question": "The deal",
+      "spoken_words": 341
+    },
+    {
+      "beat_id": 3,
+      "hold_purpose": "",
+      "loss_if_removed": "Owner must review necessity in the stage packet",
+      "new_understanding": "See mapped claims and causal roles in spec.json",
+      "nonoverlap_hold_seconds": 0,
+      "question": "The turning point",
+      "spoken_words": 323
+    },
+    {
+      "beat_id": 4,
+      "hold_purpose": "",
+      "loss_if_removed": "Owner must review necessity in the stage packet",
+      "new_understanding": "See mapped claims and causal roles in spec.json",
+      "nonoverlap_hold_seconds": 0,
+      "question": "The home front",
+      "spoken_words": 361
+    }
+  ],
+  "spoken_sha256": "1217fce33089e0cc123b5820ff4610475f7efc68c66e7f8e68a81962169f2675"
+}

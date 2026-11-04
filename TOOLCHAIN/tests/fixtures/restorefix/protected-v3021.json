@@ -1,0 +1,16 @@
+{
+  "SYSTEM/scripts/python/scene_compiler.py": "643116b572f1e8ea978d07acba41626d842b8ecbd5db4f8bc97a701fc05f706e",
+  "SYSTEM/runtime/production/tools/check_presentation_imports.cjs": "699222660ff26f029f982198e9dd6356fcd5c083a84b837aa6ec8ce599c4f0e6",
+  "SYSTEM/runtime/production/tools/literal_package_inputs.cjs": "f37a211c22d2706fb5d2c9d746bbd4ed48a02850ada82ff0134d413713176acc",
+  "SYSTEM/runtime/production/tools/svg-structure-scan.cjs": "d1ad3c003f290510d61dbcf57751cb71439978e84261f77002e0486bb7975223",
+  "SYSTEM/scripts/python/production/production_guard.py": "e299d721a36733d895e848f23488d9088378a09798e95a7f867dd3d8e91a1665",
+  "SYSTEM/scripts/python/production/owner_timing.py": "0956406c48ae7544707b05b5cca41d9bb11f5c2050fef05d8546eb1878fd2c31",
+  "SYSTEM/scripts/python/locked_setup.py": "7b636b22d095f32f4563c8f122c360308e6a345a873b7f3ea0927d1fb7edb229",
+  "SYSTEM/scripts/python/runtime_env.py": "5f6f3f1f21b0466d73d0571d9582b62782734ac99e89248a41c5738ca8f1ddd8",
+  "SYSTEM/scripts/python/runtime_reuse.py": "e959528422573f8f3c3dcf91ec683175a8ff80eba6c4efe6c7476b0f71c24175",
+  "SYSTEM/scripts/python/working_recipe.py": "749821d893ff3614c64a50aef4e0056201e3b74c56d5056a98280e10b88f63c5",
+  "SYSTEM/config/shared/WORKING_RECIPE.json": "195b1beff4fa990afe29ef634770f19343e59021ab1e99436ebd5f8149328522",
+  "SYSTEM/config/shared/exact-environment.json": "5b732c98917577a8ffe46927104531e9b8644956ff90061ce476b9bdc4bbac1d",
+  "SYSTEM/assets/production/runtime-profiles/proven-svg-4.0.534/package.json": "bccdd52ed1cf74a6411f04c503b26f69705f9c4a42a03a89c79f11c2a5c3b37f",
+  "SYSTEM/assets/production/runtime-profiles/proven-svg-4.0.534/pnpm-lock.yaml": "d187b031a6d77fe4e5109147a4432067b4488e81b1fadfd45698fb53efd0af2f"
+}

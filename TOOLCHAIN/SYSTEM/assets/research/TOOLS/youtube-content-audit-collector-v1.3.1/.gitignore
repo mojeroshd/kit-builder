@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env
+*.log
+youtube_audit_source_pack/
+.yt-audit-cache/
+coverage/

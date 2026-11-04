@@ -1,0 +1,64 @@
+{
+  "SYSTEM/scripts/python/project_workflow.py": [
+    {
+      "old": "c[\"visual_direction_policy\"]=\"ledger.story-motion.v1\"",
+      "new": "c[\"visual_direction_policy\"]=\"ledger.story-motion.v1\"\n        import commercial_motion as CM\n        c[\"commercial_motion_policy\"]=CM.POLICY\n        c[\"visual_quality_contract\"]=CM.POLICY"
+    },
+    {
+      "old": "channel_module().template(run_key, profile)",
+      "new": "channel_module().template(run_key, profile, commercial_motion=True)"
+    }
+  ],
+  "SYSTEM/scripts/python/channel_contract.py": [
+    {
+      "old": "def template(run_key, profile=None):",
+      "new": "def template(run_key, profile=None, commercial_motion=False):"
+    },
+    {
+      "old": " result['audience'].update",
+      "new": " if commercial_motion:\n  import commercial_motion as CM\n  result['visuals']['commercial_motion_policy']=CM.POLICY\n  result['visuals']['commercial_treatment']=CM.blank()\n result['audience'].update"
+    },
+    {
+      "old": "  VD.treatment(c,b)",
+      "new": "  VD.treatment(c,b)\n  import commercial_motion as CM"
+    },
+    {
+      "old": "    plan=load(safe(root,c['host']+'/src/data/motion-plan.json'));VD.review(d,list(plan.get('windows',{})))",
+      "new": "    plan=load(safe(root,c['host']+'/src/data/motion-plan.json'));VD.review(d,list(plan.get('windows',{})))\n    if CM.adopted(c,b):CM.review(d,list(plan.get('windows',{})),'source-prediction')"
+    },
+    {
+      "old": "   need(meta.get('production_profile')==v.get('profile')",
+      "new": "   if CM.adopted(c,b):\n    plan=load(safe(root,c['host']+'/src/data/motion-plan.json'));CM.host(c,b,meta,plan)\n   need(meta.get('production_profile')==v.get('profile')"
+    },
+    {
+      "old": "if VD.adopted(c,b):VD.opening(load(safe(root,evidence['opening_sample_acceptance']['file'])))",
+      "new": "if VD.adopted(c,b):VD.opening(load(safe(root,evidence['opening_sample_acceptance']['file'])),reference=CM.REFERENCE_SHA256 if CM.adopted(c,b) else VD.REFERENCE_SHA256)"
+    },
+    {
+      "old": "    SC.media_review(load(safe(root,evidence['opening_sample_acceptance']['file'])),covered,'opening-sample')",
+      "new": "    SC.media_review(load(safe(root,evidence['opening_sample_acceptance']['file'])),covered,'opening-sample')\n   if CM.adopted(c,b):\n    actual=opening_gate.get('production_profile',{}).get('coverage',{}).get('checked_windows')\n    if not isinstance(actual,list) or not actual or actual!=list(plan['windows'])[:len(actual)]:raise ValueError('Commercial opening requires actual checked window coverage')\n    CM.review(load(safe(root,evidence['opening_sample_acceptance']['file'])),actual,'opening-sample')"
+    },
+    {
+      "old": "    if SC.adopted(c,b):SC.media_review(av,list(plan['windows']),'whole-candidate')",
+      "new": "    if SC.adopted(c,b):SC.media_review(av,list(plan['windows']),'whole-candidate')\n    if CM.adopted(c,b):CM.review(av,list(plan['windows']),'whole-candidate')"
+    }
+  ],
+  "SYSTEM/scripts/python/visual_direction.py": [
+    {
+      "old": " if not adopted(c,b):return\n v=",
+      "new": " import commercial_motion as CM\n CM.treatment(c,b)\n if not adopted(c,b):return\n v="
+    },
+    {
+      "old": " d=row.get('story_motion');verb=row.get('verb',{})",
+      "new": " import commercial_motion as CM\n CM.window(key,row,motions,previous)\n d=row.get('story_motion');verb=row.get('verb',{})"
+    },
+    {
+      "old": "def opening(receipt):",
+      "new": "def opening(receipt,reference=REFERENCE_SHA256):"
+    },
+    {
+      "old": "d.get('reference_sha256')!=REFERENCE_SHA256",
+      "new": "d.get('reference_sha256')!=reference"
+    }
+  ]
+}

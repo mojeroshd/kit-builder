@@ -1,0 +1,19 @@
+{
+  "schema": "time-and-ledger.owner-voice-policy.v1",
+  "channel": "Time And Ledger",
+  "authority": "Explicit owner instruction in current session",
+  "voice_provider": "Google Gemini TTS",
+  "voice": "Charon",
+  "style": "Investigative, conversational",
+  "style_location": "Separate speech_metadata.style; not prepended to verbatim narration",
+  "model_selection": "Keep provider model selection explicit per authorized project; this voice policy does not authorize a model change or paid call",
+  "execution_constraints": [
+    "No silent fallback voice",
+    "No additional API/cost/render/publication authorization inferred",
+    "Do not replace existing accepted audio automatically",
+    "Keep future voice and style exact unless owner explicitly changes them"
+  ],
+  "effective_scope": "All new commissioned projects of this channel; no retroactive regeneration",
+  "audio_source": "owner_manual",
+  "audio_source_note": "Owner generates narration manually (Google AI Studio, this voice and style) and supplies narration_master.wav; kit Gemini synthesis is disabled by default (SYSTEM/config/shared/AUDIO_POLICY.json synthesis_enabled=false), never an automatic fallback."
+}

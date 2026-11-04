@@ -1,0 +1,34 @@
+{
+  "status": "DRAFT",
+  "assets": [
+    {
+      "asset_id": "REPLACE_ASSET_ID",
+      "version": "0.1.0",
+      "entity_refs": [
+        "REPLACE_EXISTING_ENTITY_ID"
+      ],
+      "role": "REPLACE_content-type_storage-destination_operation_status",
+      "referent": "REPLACE_SUPPORTED_REFERENT",
+      "provenance": {
+        "source_refs": [],
+        "license": "REPLACE_LICENSE_OR_ORIGINAL_AUTHORSHIP",
+        "editable_source": "REPLACE_LOCAL_SOURCE"
+      },
+      "viewBox": null,
+      "parts": [
+        {
+          "id": "REPLACE_PART_ID",
+          "role": "REPLACE_ROLE",
+          "invariant": "REPLACE_WHAT_STAYS",
+          "allowed_changes": []
+        }
+      ],
+      "anchors": {},
+      "safe_bounds": null,
+      "must_not_imply": [
+        "REPLACE_PLAUSIBLE_WRONG_READING"
+      ]
+    }
+  ],
+  "publish_ready": false
+}

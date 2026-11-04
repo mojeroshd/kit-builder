@@ -1,0 +1,73 @@
+{
+  "contract_version": "0.1.0",
+  "status": "MANUAL_DESIGN_AND_REVIEW_CONTRACT_NOT_EXECUTABLE_GATE",
+  "formal_direction_version": "0.2.0",
+  "formal_stagecraft_version": "0.1.0",
+  "patterns": [
+    {
+      "id": "classification-visible-feature",
+      "same_entity_through_motion": true,
+      "criterion_required": true,
+      "hidden_criterion_requires_supported_explanation": true,
+      "formal_options": {
+        "verbs": [
+          "choose",
+          "transfer"
+        ],
+        "grammars": [
+          "one-of-many",
+          "tracked-transfer",
+          "nested-ownership"
+        ]
+      },
+      "binding_note": "Choose actual supported events per window; not an automatic valid plan",
+      "evidence_ids": [
+        "digital-file-classification",
+        "workshop-classification"
+      ],
+      "generalization": "TWO_TOPICS_SINGLE_RETURNING_VIEWER_ONLY"
+    },
+    {
+      "id": "same-entity-state-change",
+      "same_entity_through_motion": true,
+      "invariants_required": true,
+      "formal_options": {
+        "verbs": [
+          "mark-state"
+        ],
+        "grammars": [
+          "state-change"
+        ]
+      },
+      "binding_note": "Same authoritative referent, supported state property, explicit provenance",
+      "evidence_ids": [
+        "padlock-state-change",
+        "identity-vs-replacement-contrast"
+      ],
+      "generalization": "PADLOCK_EXAMPLE_SINGLE_RETURNING_VIEWER_ONLY"
+    },
+    {
+      "id": "distinct-entity-replacement",
+      "same_entity_through_motion": false,
+      "distinct_authoritative_entity_refs_required": true,
+      "coexistence_must_be_source_supported_or_explicitly_schematic": true,
+      "identical_appearance_test": "NOT_RUN",
+      "formal_options": {
+        "verbs": [
+          "transfer"
+        ],
+        "grammars": [
+          "tracked-transfer"
+        ]
+      },
+      "binding_note": "Compose departure/arrival/provenance or split windows; selector is not a formal verb enum",
+      "evidence_ids": [
+        "identity-vs-replacement-contrast"
+      ],
+      "generalization": "VISIBLY_DIFFERENT_REPLACEMENT_SINGLE_RETURNING_VIEWER_ONLY"
+    }
+  ],
+  "other_relations": "outside-three-patterns: use actual existing supported grammar; no forced mapping",
+  "acceptance_owner": "AI1 independent actual-media review; user style scope separate",
+  "publish_ready": false
+}

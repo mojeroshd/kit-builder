@@ -1,0 +1,2 @@
+series_id,episode_id,video_id,event_at_iso,video_age_hours,event_type,old_value,new_value,reason,expected_effect,exclude_after_event_from_primary_comparison,external_event_or_confound,notes
+SERIES_SLUG,E1,VIDEO_ID,,,publish,,,initial publication,,false,,

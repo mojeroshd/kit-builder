@@ -1,0 +1,14 @@
+{
+  "files": {
+    "README.md": "933ecfb1d5d501fa1e2db8f301b82af5cab1153717ec8028da7968cea0fcce1e",
+    "accepted-timing.schema.json": "7ec4cebccc4601c745ae670701e13b6b63cef2f7d2de95d6a7d4ad8ce8b88596",
+    "episode.schema.json": "cd1e792fd7a7c389e9b6f365c79f4a8bdd67d09dee4425ad18f6014d8a8da5bb",
+    "ledger.schema.json": "07dbcb09925e5cf93728914a6ef97a817384b32afdac423b926eaa395a3dc5f7",
+    "manifest.schema.json": "0b955b0563fb94caecfb96d5303d87a04013404c3ddde4e325f2d3c7b7e74cdf",
+    "owner-timing.schema.json": "dcfd5fcbb16ad1634091470318b9807e57e0bc277d675b088daa2123be1a58d8",
+    "shots.schema.json": "2c97f6412027ecd9df89a7985221d88374a83b4509d19ae17221b48321079344",
+    "spans.schema.json": "b0bb40b1b2ccfdce439c21d2eeaa4f2c39b3092a208491770e5b4fa82aeae7bb",
+    "words.schema.json": "42f7a7ee76be8793df4b082875bf55c6a34bdca0cc7c36ed7a608d6a265f3424"
+  },
+  "schema": "timeledger.studio-handoff.v2"
+}

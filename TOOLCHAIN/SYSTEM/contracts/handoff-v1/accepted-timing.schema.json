@@ -1,0 +1,97 @@
+{
+  "$id": "urn:timeledger:studio-handoff:v1:accepted-timing",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "properties": {
+    "alignment_status": {
+      "type": "string"
+    },
+    "audio": {
+      "type": "object"
+    },
+    "estimated": {
+      "type": "boolean"
+    },
+    "fps": {
+      "exclusiveMinimum": 0,
+      "type": "number"
+    },
+    "owner_package_timing_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "type": "string"
+    },
+    "run_key": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "spans": {
+      "items": {
+        "additionalProperties": true,
+        "properties": {
+          "end_frame": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "end_seconds": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "narration": {
+            "type": "string"
+          },
+          "shot_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "start_frame": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "start_seconds": {
+            "minimum": 0,
+            "type": "number"
+          }
+        },
+        "required": [
+          "shot_id",
+          "start_frame",
+          "end_frame",
+          "start_seconds",
+          "end_seconds",
+          "narration"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "stitch_gap_ms": {
+      "type": "number"
+    },
+    "timing_basis": {
+      "type": "string"
+    },
+    "timing_policy": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "run_key",
+    "fps",
+    "estimated",
+    "alignment_status",
+    "timing_basis",
+    "timing_policy",
+    "stitch_gap_ms",
+    "audio",
+    "spans",
+    "owner_package_timing_sha256"
+  ],
+  "type": "object"
+}

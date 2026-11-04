@@ -1,0 +1,14 @@
+{
+  "status": "DRAFT",
+  "module_catalog_version": "0.2.0",
+  "run_key": "REPLACE_RUN_KEY",
+  "windows": {
+    "REPLACE_EXISTING_WINDOW_KEY": {
+      "selected_modules": [],
+      "why": {},
+      "examples_consulted": []
+    }
+  },
+  "independent_review": "NOT_PERFORMED",
+  "publish_ready": false
+}

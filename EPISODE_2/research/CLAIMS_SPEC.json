@@ -1,0 +1,287 @@
+{
+  "schema": "timeledger.claim-ledger.v2",
+  "claims": [
+    {
+      "claim_id": "C01",
+      "text": "The Four-Party Agreement was made in 1929.",
+      "source": {
+        "refs": [
+          "CLARK_1947"
+        ],
+        "urls": [
+          "https://law.justia.com/cases/federal/appellate-courts/F2/163/917/1498383"
+        ],
+        "locator": "I.G. and Jersey Interrelations — exact quote: The earliest transaction between I.G. and the Jersey group important in this case was the Four-Party Agreement, reached in 1929."
+      },
+      "limitations": "Agreement date, not the beginning of their dealings.",
+      "evidence_status": "SUPPORTED",
+      "quantities": [
+        {
+          "type": "year",
+          "value": "1929",
+          "unit": null,
+          "currency": null,
+          "date": "1929",
+          "source_literal": "1929",
+          "semantic_limitation": "Agreement date"
+        }
+      ]
+    },
+    {
+      "claim_id": "C02",
+      "text": "S.I.G. issued 800 shares to the Jersey group and 200 to IG Farben.",
+      "source": {
+        "refs": [
+          "MARKHAM_1945"
+        ],
+        "urls": [
+          "https://law.justia.com/cases/federal/district-courts/FSupp/64/656/1952891"
+        ],
+        "locator": "1929 transactions — exact quote: I.G. and the Jersey group created a new corporation, S.I. G., which issued, at $100 a share, 200 shares of its stock to I.G. and 800 shares to the Jersey group."
+      },
+      "limitations": "Issued shares, not cash proceeds or profits.",
+      "evidence_status": "SUPPORTED",
+      "quantities": [
+        {
+          "type": "count",
+          "value": "800",
+          "unit": "shares",
+          "currency": null,
+          "date": null,
+          "source_literal": "800",
+          "semantic_limitation": "Jersey stock allocation"
+        },
+        {
+          "type": "count",
+          "value": "200",
+          "unit": "shares",
+          "currency": null,
+          "date": null,
+          "source_literal": "200",
+          "semantic_limitation": "I.G. stock allocation"
+        }
+      ]
+    },
+    {
+      "claim_id": "C03",
+      "text": "The Jersey group paid IG Farben more than US$35 million in stock and cash for patent rights.",
+      "source": {
+        "refs": [
+          "MARKHAM_1945"
+        ],
+        "urls": [
+          "https://law.justia.com/cases/federal/district-courts/FSupp/64/656/1952891"
+        ],
+        "locator": "1929 transactions — exact quote: For this transaction involving I.G. inventions the Jersey group gave I.G. as consideration over 35 million dollars in stock and cash."
+      },
+      "limitations": "Lower bound; stock and cash combined, not cash alone, not profit, not a payment to Hitler.",
+      "evidence_status": "SUPPORTED",
+      "quantities": [
+        {
+          "type": "amount",
+          "value": "35000000",
+          "unit": null,
+          "currency": "USD",
+          "date": null,
+          "source_literal": "US$35 million",
+          "semantic_limitation": "More than this amount; stock and cash combined"
+        }
+      ]
+    },
+    {
+      "claim_id": "C04",
+      "text": "The licensing arrangement allocated roughly 20% of S.I.G. revenue to IG Farben and 80% to the Jersey group or its assignees.",
+      "source": {
+        "refs": [
+          "MARKHAM_1945"
+        ],
+        "urls": [
+          "https://law.justia.com/cases/federal/district-courts/FSupp/64/656/1952891"
+        ],
+        "locator": "1929 transactions — exact quote: S.I.G. was to exploit both groups of patents by issuing licenses, but not by making the inventions, and S.I.G. was to divide the revenue so that roughly 1/5 went to I.G. and 4/5 to the Jersey group or its assignees."
+      },
+      "limitations": "Fractions converted to percentages; contractual allocation, not measured royalties actually paid.",
+      "evidence_status": "SUPPORTED",
+      "quantities": [
+        {
+          "type": "percentage",
+          "value": "20",
+          "unit": "percent",
+          "currency": null,
+          "date": null,
+          "source_literal": "20%",
+          "semantic_limitation": "Approximate conversion from one-fifth"
+        },
+        {
+          "type": "percentage",
+          "value": "80",
+          "unit": "percent",
+          "currency": null,
+          "date": null,
+          "source_literal": "80%",
+          "semantic_limitation": "Approximate conversion from four-fifths"
+        }
+      ]
+    },
+    {
+      "claim_id": "C05",
+      "text": "The parties signed an agreement in 1930 creating Jasco; its shares were divided evenly.",
+      "source": {
+        "refs": [
+          "CLARK_1947"
+        ],
+        "urls": [
+          "https://law.justia.com/cases/federal/appellate-courts/F2/163/917/1498383"
+        ],
+        "locator": "I.G. and Jersey Interrelations — exact quote: In 1930, the parties signed an agreement pursuant to which Jasco was created. [...] Jasco issued 10 shares of stock, which were divided evenly between I.G. and Development."
+      },
+      "limitations": "The same paragraph states its 10 shares were divided evenly between I.G. and Development.",
+      "evidence_status": "SUPPORTED",
+      "quantities": [
+        {
+          "type": "year",
+          "value": "1930",
+          "unit": null,
+          "currency": null,
+          "date": "1930",
+          "source_literal": "1930",
+          "semantic_limitation": "Agreement year"
+        }
+      ]
+    },
+    {
+      "claim_id": "C06",
+      "text": "The appeals court upheld the finding that Hague-era transfers in 1939 were sham transactions masking continuing IG ownership interests.",
+      "source": {
+        "refs": [
+          "CLARK_1947"
+        ],
+        "urls": [
+          "https://law.justia.com/cases/federal/appellate-courts/F2/163/917/1498383"
+        ],
+        "locator": "District Court findings — exact quote: The court found that these were sham transactions designed to create an appearance of Jersey ownership of property interests which nevertheless continued to be regarded by the parties as I.G. owned."
+      },
+      "limitations": "A judicial finding in the property litigation, not a finding of treason.",
+      "evidence_status": "SUPPORTED",
+      "quantities": [
+        {
+          "type": "year",
+          "value": "1939",
+          "unit": null,
+          "currency": null,
+          "date": "1939",
+          "source_literal": "1939",
+          "semantic_limitation": "Hague-era year"
+        }
+      ]
+    },
+    {
+      "claim_id": "C07",
+      "text": "On 1942-03-25 the US Alien Property Custodian served a vesting order covering disputed assets.",
+      "source": {
+        "refs": [
+          "CLARK_1947"
+        ],
+        "urls": [
+          "https://law.justia.com/cases/federal/appellate-courts/F2/163/917/1498383"
+        ],
+        "locator": "Steps by the United States — exact quote: On March 25, 1942, at 2:15 P.M., the Alien Property Custodian served upon plaintiffs a vesting order which, as later amended, covered all the property interests now in suit."
+      },
+      "limitations": "Order as later amended; this case concerns specific assets.",
+      "evidence_status": "SUPPORTED",
+      "quantities": [
+        {
+          "type": "date",
+          "value": "1942-03-25",
+          "unit": null,
+          "currency": null,
+          "date": "1942-03-25",
+          "source_literal": "1942-03-25",
+          "semantic_limitation": "Vesting-order date"
+        }
+      ]
+    },
+    {
+      "claim_id": "C08",
+      "text": "A federal court entered a consent decree on 1942-03-25 in the government antitrust case.",
+      "source": {
+        "refs": [
+          "CLARK_1947"
+        ],
+        "urls": [
+          "https://law.justia.com/cases/federal/appellate-courts/F2/163/917/1498383"
+        ],
+        "locator": "Steps by the United States — exact quote: On March 25, 1942, at 2:15 P.M., the Alien Property Custodian served upon plaintiffs a vesting order which, as later amended, covered all the property interests now in suit. Later that day the United States District Court for the District of New Jersey entered a consent decree in an action brought that day by the United States against the present plaintiffs and others for violation of the antitrust laws."
+      },
+      "limitations": "Consent decree, not proof of a criminal treason conviction.",
+      "evidence_status": "SUPPORTED",
+      "quantities": [
+        {
+          "type": "date",
+          "value": "1942-03-25",
+          "unit": null,
+          "currency": null,
+          "date": "1942-03-25",
+          "source_literal": "1942-03-25",
+          "semantic_limitation": "Consent-decree date"
+        }
+      ]
+    },
+    {
+      "claim_id": "C09",
+      "text": "The decree required S.I.G. and Jasco to license relevant patents to applicants royalty-free for the war emergency.",
+      "source": {
+        "refs": [
+          "MARKHAM_1945"
+        ],
+        "urls": [
+          "https://law.justia.com/cases/federal/district-courts/FSupp/64/656/1952891"
+        ],
+        "locator": "Consent decree summary — exact quote: Subsequent paragraphs of the same Article IV require S.I.G. and Jasco to issue licenses, unrestricted as to use or field, to all applicants, royalty-free for the duration of the war emergency and subject thereafter to royalty terms supervised by the Attorney General and controlled by the New Jersey District Court."
+      },
+      "limitations": "Applies to specified rights and emergency period; do not claim all patents permanently became free.",
+      "evidence_status": "SUPPORTED",
+      "quantities": []
+    },
+    {
+      "claim_id": "C10",
+      "text": "The Rubber Survey Committee said the public was being asked to make sacrifices over the wartime rubber problem.",
+      "source": {
+        "refs": [
+          "RUBBER_SURVEY"
+        ],
+        "urls": [
+          "https://www.govinfo.gov/content/pkg/GOVPUB-PR32_400-5ba5c11666f8237a0d7818f949cd87a7/html/GOVPUB-PR32_400-5ba5c11666f8237a0d7818f949cd87a7.htm"
+        ],
+        "locator": "Findings, p. 21 — exact quote: It appreciates that it is asking the public to make sacrifices because of mistakes that have been made and for which the people are not to blame."
+      },
+      "limitations": "A contemporaneous committee assessment; does not attribute all shortages or costs to this agreement.",
+      "evidence_status": "SUPPORTED",
+      "quantities": []
+    },
+    {
+      "claim_id": "U01",
+      "text": "Rockefeller paid US$650 million to Hitler.",
+      "source": {
+        "refs": [
+          "NO_VERIFIED_SOURCE"
+        ],
+        "urls": [],
+        "locator": "No independent supporting source located"
+      },
+      "limitations": "UNVERIFIED: no primary or reliable independent source found supporting this allegation; do not use in the script.",
+      "evidence_status": "UNVERIFIED",
+      "quantities": [
+        {
+          "type": "amount",
+          "value": "650000000",
+          "unit": null,
+          "currency": "USD",
+          "date": null,
+          "source_literal": "US$650 million",
+          "semantic_limitation": "UNVERIFIED alleged figure; no factual use"
+        }
+      ]
+    }
+  ]
+}

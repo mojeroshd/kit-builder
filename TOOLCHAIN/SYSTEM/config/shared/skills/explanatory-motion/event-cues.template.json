@@ -1,0 +1,27 @@
+{
+  "kind": "OPTIONAL_DERIVED_PRESENTATION_CUES_NOT_PRODUCTION_SCHEMA",
+  "status": "DRAFT_NOT_RUN",
+  "publish_ready": false,
+  "clock": {
+    "basis": "composition-local frames",
+    "fps": null,
+    "runtime_timing_ref": null,
+    "conversion_ref": null
+  },
+  "authoritative_motion_plan_ref": null,
+  "anchors": {
+    "explanation.completed": {
+      "frame": null,
+      "evidenceStatus": "estimated",
+      "evidenceRef": null,
+      "spanRef": null
+    }
+  },
+  "handoff": {
+    "after_anchor": "explanation.completed",
+    "exit_frames": null,
+    "gap_frames": null,
+    "enter_frames": null
+  },
+  "rule": "Populate actual derived frames from existing runtime; unknown values must not execute. Do not replace locked timing, entity facts or automatic gates."
+}

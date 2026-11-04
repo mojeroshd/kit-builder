@@ -1,0 +1,9 @@
+{
+  "result": "PASS",
+  "frames": 300,
+  "exactHoldStates": 84,
+  "constantTokenCount": 6,
+  "persistentKind": true,
+  "noTokenCollisions": true,
+  "orderIndependentState": true
+}

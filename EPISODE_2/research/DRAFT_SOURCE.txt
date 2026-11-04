@@ -1,0 +1,78 @@
+## A price for rights
+C03|amount_reveal|Standard Oil of New Jersey's group paid IG Farben more than US$35 million in stock and cash for patent rights.
+C03|split_compare|That figure comes from a federal court account of the transaction, and its wording matters.
+C03|claim_stack|It combines stock with cash, so it cannot tell us how much cash changed hands.
+C03,C04,C10|cause_chain|Follow the record from the price of rights, to the proposed division of licensing revenue, to a public asked to sacrifice.
+C03|money_flow|It was consideration for rights, not a calculation of anyone's profit.
+C03|chapter_title|So what can this money actually tell us about the relationship between the companies?
+C03|document_quote|A purchase price, a promised share of revenue, and a proven profit are different claims.
+## The agreement and the vehicle
+C01|timeline_date|An agreement between IG and the Jersey group was reached in 1929.
+C01|claim_stack|That date describes this agreement; it does not prove the relationship began on that date.
+C02|chapter_title|The arrangement also involved a corporation called SIG, created by IG and the Jersey group.
+C02|split_compare|SIG issued 800 shares to the Jersey group and 200 shares to IG Farben.
+C02|claim_stack|Those figures describe the shares issued, not the cash each party took home.
+C02,C04|document_quote|The court also described what SIG was supposed to do with the patents and their licensing revenue.
+C04|cause_chain|The intended business was to issue licenses for inventions, not to manufacture the inventions itself.
+C04|split_compare|That difference matters because permission to use an invention is not the same thing as making a product.
+C04|chapter_title|Who was supposed to receive the licensing revenue under those licenses?
+C04|document_quote|The court described an allocation, but an allocation is a contractual plan rather than a bank statement.
+## The split on paper
+C04|amount_reveal|The arrangement allocated roughly 80% of SIG revenue to the Jersey group or its assignees, and roughly 20% to IG Farben.
+C04|split_compare|They do not establish the total paid under licenses, or the amount anybody retained after costs.
+C04|document_quote|The distinction is especially important when the question is who profited from the arrangement.
+C04|cause_chain|We can identify the parties positioned to receive a share, without claiming a measured profit for either side.
+C03,C04|money_flow|The price paid for patent rights and the proposed allocation of later revenue belong in different columns.
+C03,C04|split_compare|Putting them together as though they were a single earnings figure would change the meaning of both.
+C03,C04|chapter_title|But what happened when the parties created another company, and ownership itself became contested?
+C05|timeline_date|In 1930, the parties signed an agreement that created Jasco, whose shares were divided evenly.
+C05,C06|cause_chain|The corporate structure matters again when a court examines how certain interests appeared to change hands.
+## Ownership under scrutiny
+C06|timeline_date|The disputed Hague-era transfers took place in 1939, according to the appeals court's account.
+C06|document_quote|The appeals court upheld a finding that the transactions were shams.
+C06|split_compare|The finding was that they created an appearance of Jersey ownership while the parties continued to regard the interests as IG owned.
+C06|claim_stack|That is a judicial finding about particular property interests, not proof of a treason conviction.
+C06|chapter_title|Why does that distinction matter when the government comes for disputed property?
+C06,C07|split_compare|The case did not treat the label on a transaction as the end of the ownership question.
+C07|claim_stack|During the war, the Alien Property Custodian served a vesting order covering property interests in the dispute, as later amended.
+C07|document_quote|The order concerned the assets at issue in that case, not every asset connected to the companies.
+C07,C08|timeline_date|Later that day, a federal district court entered a consent decree in the government's antitrust case.
+C08|split_compare|A consent decree is a court order in a case; it is not itself a criminal treason conviction.
+## A wartime order
+C08,C09|chapter_title|What changed for the rights covered by that wartime decree?
+C09|document_quote|The court's later account says SIG and Jasco were required to issue licenses for relevant patents to applicants.
+C09|money_flow|For the duration of the war emergency, those specified licenses had to be royalty-free.
+C09|claim_stack|This record does not establish that all patents became permanently free.
+C09|document_quote|It does not by itself tell us the total value of licensing fees that were never charged.
+C04,C09|split_compare|The earlier revenue allocation and the later emergency licensing requirement describe different moments and different terms.
+C04,C09|money_flow|Reading them together helps explain why the route from patent rights to payment cannot be reduced to a single number.
+C09|chapter_title|And a decree about licensing is not the same evidence as a complete account of wartime losses.
+C08,C09|document_quote|It does not supply every business result that might be suggested by a dramatic headline.
+## The public cost
+C10|chapter_title|So where does the public enter a story that has mostly followed companies and legal documents?
+C10|document_quote|The Rubber Survey Committee said the public was being asked to make sacrifices because of mistakes that had been made.
+C10|split_compare|That is evidence of a public burden in the wartime rubber problem, not a precise bill for this agreement.
+C10|cause_chain|It would go beyond this record to say the agreement alone caused the entire shortage.
+C10|claim_stack|The available claims also do not identify an amount that particular families lost because of this arrangement.
+C10|split_compare|But proximity in the narrative is not proof that every sacrifice came from the patent deal.
+C03,C04,C10|money_flow|The buyer, the intended recipients of licensing revenue, and the public asked to sacrifice appear in different parts of the record.
+C03,C04,C10|claim_stack|Following the money means keeping those roles distinct when the evidence does not connect every cost to every transaction.
+## The questions the numbers cannot answer
+C03,C04|chapter_title|Can we turn the documented purchase price and the planned revenue split into a verified profit figure?
+C03,C04|split_compare|Not from these claims: the purchase price combines stock and cash, and the revenue split describes an allocation.
+C03,C04|money_flow|The available ledger does not establish total royalties received or net profit from those rights.
+C04|document_quote|Treating the agreed proportions as proof of actual receipts would make a different unsupported leap.
+C06|cause_chain|And the finding about sham transfers addresses disputed ownership interests rather than every question about corporate conduct.
+C10|claim_stack|The committee describes public sacrifice, but does not quantify how much this particular agreement caused.
+C03,C04,C10|chapter_title|Those are not small technicalities: each marks the edge of a claim the evidence can support.
+C03,C04,C10|cause_chain|The documented money trail is meaningful precisely because we can say what it shows and what it does not.
+## What the record leaves us with
+C04|split_compare|The licensing arrangement directed revenue shares to IG and to the Jersey group or its assignees.
+C06|document_quote|A court upheld the finding that certain transfers masked continuing IG ownership interests.
+C07,C08|timeline_date|The government moved against disputed assets, and a court entered an antitrust consent decree later that day.
+C09|cause_chain|The decree required royalty-free licensing of relevant rights during the war emergency, within its stated scope.
+C10|chapter_title|Meanwhile, a public committee acknowledged sacrifices in the rubber crisis without assigning the whole problem to this deal.
+C03,C04,C10|split_compare|Who paid is supported; who was meant to receive licensing revenue is supported; a precise profit and deal-specific public cost are not.
+C03,C04,C10|claim_stack|Those limits leave an answer that is less sensational and more useful than a number stripped of its meaning.
+C08,C09,C10|cause_chain|It ends with wartime government action and an acknowledged public burden, without pretending the record proves more than it does.
+C03,C04,C10|chapter_title|The money is real, the divisions on paper are real, and the unanswered questions are part of the story.

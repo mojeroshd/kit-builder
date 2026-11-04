@@ -1,0 +1,50 @@
+# Dependencies, credentials, browsers, and generated state
+node_modules/
+test-deps/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.front-runtime/
+.front-tool-cache/
+.work/
+.build/
+browsers/
+.browser-cache/
+# Renders and diagnostics
+renders/
+rendered/
+*.mp4
+*.webm
+*.mov
+*.mkv
+TOOLCHAIN/QUALITY/
+*.log
+# Data/output archives, including the only observed file >50,000,000 bytes
+*.db
+*.db-wal
+*.db-shm
+*.zip
+# Gitignore cannot match by size: run the README size check before staging.
+
+# Saved Phase 1 research inputs (not the sample release ZIP)
+!EPISODE_2/FRONT/research-19d96499b6da7a33ab21/EpisodePack.zip
+!EPISODE_2/FRONT/research-e8e38ced661516b58c79/EpisodePack.zip
+!EPISODE_2/research/Episode_Pack_standard-oil-ig-farben_E2.zip
+!EPISODE_2/research/Episode_Pack_standard-oil-ig-farben_E2_v2.zip
+# Local Python environments and generated build/cache state
+.venv/
+venv/
+env/
+ENV/
+virtualenv/
+.tox/
+.nox/
+.hypothesis/
+.coverage
+htmlcov/

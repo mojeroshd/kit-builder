@@ -1,0 +1,17 @@
+{
+  "schema": "ledger.clean-base.v1",
+  "mode": "CLEAN_BASE_NO_ACTIVE_PROJECT",
+  "active_project": null,
+  "selected_topic": null,
+  "episode_identifier": null,
+  "execution_authorized": false,
+  "publication_authorized": false,
+  "historical_consent_inherited": false,
+  "accounting_reset": false,
+  "operational_state": "EXTERNAL_CONTINUITY_REQUIRED_BEFORE_GOVERNED_SPEND",
+  "api_calls_remaining": null,
+  "new_project_call_cap": null,
+  "runtime_ready": "NOT_CHECKED",
+  "independent_acceptance": "NOT_RUN",
+  "reference_media_scope": "DESIGN_REFERENCE_ONLY_NOT_PROJECT_AUTHORITY"
+}

@@ -1,0 +1,14 @@
+{
+  "native_story_check": "Claim evidence status required",
+  "actual_claim": "U01",
+  "front_status": "UNVERIFIED",
+  "bridge_allowed": [
+    "SUPPORTED",
+    "UNRESOLVED",
+    "CONTRADICTED"
+  ],
+  "front_bind_rule": "front_research.bind requires exact equality of evidence_status with the pack ledger",
+  "risk": "Do not change UNVERIFIED to SUPPORTED, drop the claim, or bypass matching; align the status contract while preserving its meaning.",
+  "topic_check": "THIN; owner approved EDITORIAL_TEST",
+  "native_transcript_gate": "COMPLETE 2/2; semantic ending still uncertain"
+}

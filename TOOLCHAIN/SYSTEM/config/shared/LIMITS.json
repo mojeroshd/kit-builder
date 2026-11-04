@@ -1,0 +1,77 @@
+{
+  "_comment": "The only source of operational limits. Every value here is used by check.py: a limit it enforces or a measurement constant it needs. If a value stops being used, delete it from this file.",
+  "script": {
+    "beats_min": 5,
+    "beats_max": 9,
+    "beat_words_max": 450,
+    "total_words_min": 2070,
+    "total_words_max": 2760,
+    "chunk_words_max": 100,
+    "chunk_words_min_advisory": 30,
+    "sentence_words_max": 18,
+    "tags_per_chunk_max": 8,
+    "hook_words": 40
+  },
+  "storyboard": {
+    "span_words_max": 18,
+    "prompt_body_words_max": 180,
+    "spans_per_composition_max": 3,
+    "composition_words_max": 28,
+    "composition_words_advisory": 18,
+    "speech_words_per_minute": 138,
+    "vocal_burst_word_equivalent": 1,
+    "pause_word_equivalents": {
+      "short pause": 1,
+      "medium pause": 2,
+      "long pause": 4
+    }
+  },
+  "publishing": {
+    "thumbnail_visible_words_max": 3,
+    "tags_max": 15,
+    "thumbnail_prompts_required": 3,
+    "prompt_body_words_max": 150,
+    "title_chars_max": 100,
+    "title_chars_advisory": 70,
+    "titles_required": 3
+  },
+  "cinema": {
+    "variety_min_windows": 8,
+    "layout_share_max_pct": 30,
+    "same_layout_run_max": 2,
+    "same_camera_run_max": 2,
+    "distinct_layouts_min": 5,
+    "distinct_shots_min": 6,
+    "distinct_cameras_min": 6,
+    "distinct_transitions_min": 4,
+    "cut_share_max_pct": 50,
+    "engine_share_min_pct": 80,
+    "scene_module_share_max_pct": 25,
+    "shot_file_lines_min": 25
+  },
+  "qa": {
+    "alignment_min_coverage": 0.6,
+    "probe_fps": 4,
+    "probe_width": 48,
+    "static_delta_x100": 50,
+    "static_seconds_warn": 4,
+    "stills_per_window": 2,
+    "sheet_columns": 4,
+    "sheet_rows": 3,
+    "runtime_seconds_min": 900,
+    "runtime_seconds_max": 1200,
+    "runtime_test_seconds_max": 1500
+  },
+  "adaptive_duration": {
+    "policy": "adaptive-understanding.v1",
+    "reference_seconds": [
+      540,
+      600
+    ],
+    "speaking_rate_advisory_wpm": [
+      110,
+      170
+    ],
+    "legacy_runtime_fields": "qa.runtime_* and script total/beat floors remain read-only compatibility for old hosts without adaptive plans; never choose them for a new v17 episode"
+  }
+}

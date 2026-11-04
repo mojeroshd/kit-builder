@@ -1,0 +1,12 @@
+# Data geometry without a second clock
+Optional pure-geometry approach; modular D3 is a CANDIDATE, not installed. Read patterns.md, actual locked data/claims/units and existing quantitative gates. D3 calculates scales/layout/paths; React/SVG owns representation; Remotion owns frame time. Do not duplicate DOM ownership through d3-selection in React-owned nodes or use d3-transition timers.
+
+## Quantitative truth
+Record existing source/claim/span refs, actual numeric data, missing/unknown vs zero, units, order/category identity, scale type/domain/baseline/ticks, clipping and interpolation rationale in the authoritative plan. Sidecars only point there. Changing domain must not manufacture growth; bars share a justified zero baseline, lines may use a disclosed nonzero range. Shape area vs radius must match the claimed magnitude; decorative perspective cannot distort ratios. Interpolation/curve smoothing must not invent extrema or observed intermediate facts. Counter animations are presentation of a sourced final value, not measurements at every frame. No invented route/map coordinates from a diagram library.
+
+## Lifecycle
+For simple marks prefer current helpers. Candidate d3-scale/d3-shape/d3-hierarchy or specialized layout added only for a demonstrated gap, versions pinned and verified with native-compatibility.md. Treat returned geometry as immutable frame inputs. Endpoint exact finite motion; hold scales/paths/camera/text/labels unchanged.
+Force layouts: no running simulation inside render. If needed, deterministic offline initialized simulation, stopped timer, recorded seed/order/tick budget/inputs; save final geometry as captured local input, then test repeat output and explain topology. Precomputation not equivalent to semantic correctness or permission for arbitrary imports.
+
+## Conditional alternatives
+ECharts can produce server SVG but may embed CSS animation. For candidate exports set animation:false, fixed dimensions/data/fonts, inspect generated SVG for external references/scripts/CSS animations and record hash. Use as static local asset or deliberately adapted finite frame geometry only; responsive browser layout/tooltips not renderer state. Anime seek/autoplay:false is possible, not deterministic proof: adapter needs explicit frame-to-time, muted callbacks where safe, order/repeat/end tests and no engine clock. Neither adapter implemented in this release. Existing Three@0.170.0 stays optional when real depth explains meaning; no 3D-first policy or upgrade.

@@ -1,0 +1,15 @@
+{
+  "duration_plan_sha256": "edc99ad6be425ed938d2648f5f014af836b1fa778337cc09954c7bb578765d08",
+  "limitations": "Owner-attested bundled text review; actual evidence limitations in claims.json; not authenticated identity",
+  "owner_stage_review": {
+    "file": "FRONT/reviews/7f83183b92488e9d3e1d709bb7f5c40fb031ec455220662dcba230002aa6f493/review.json",
+    "sha256": "7f83183b92488e9d3e1d709bb7f5c40fb031ec455220662dcba230002aa6f493"
+  },
+  "producer_id": "kitbuilder_ai",
+  "publication_authorized": false,
+  "result": "PASS",
+  "reviewer_id": "owner",
+  "scope": "checkpoint-B-text-audit",
+  "script_content_sha256": "32def8f2821c904d9d110892bc358aea25e458123ca6b63407de9de1cd49f72e",
+  "spoken_sha256": "1217fce33089e0cc123b5820ff4610475f7efc68c66e7f8e68a81962169f2675"
+}

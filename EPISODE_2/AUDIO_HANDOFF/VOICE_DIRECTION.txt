@@ -1,0 +1,2 @@
+Voice: Charon
+Style: Investigative, conversational

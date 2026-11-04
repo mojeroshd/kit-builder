@@ -1,0 +1,113 @@
+{
+  "version": "0.1.0",
+  "kind": "SUPPLEMENTAL_MANUAL_CAPABILITY_DECISIONS_NOT_MODULE_IDS_OR_EXECUTABLE_GATE",
+  "parent_module_catalog_version": "0.2.0",
+  "production_installs": [],
+  "candidates": [
+    {
+      "id": "sharp",
+      "status": "CANDIDATE_NOT_INSTALLED",
+      "reference": "image-evidence-workbench.md",
+      "upstream": "https://github.com/lovell/sharp",
+      "runtime_integration_verified": false
+    },
+    {
+      "id": "d3-modular-geometry",
+      "status": "CANDIDATE_NOT_INSTALLED",
+      "reference": "data-geometry-contract.md",
+      "upstream": "https://github.com/d3/d3",
+      "runtime_integration_verified": false
+    },
+    {
+      "id": "tabler-icons",
+      "status": "CANDIDATE_ASSET_FALLBACK_NOT_IMPORTED",
+      "reference": "semantic-asset-provider.md",
+      "upstream": "https://github.com/tabler/tabler-icons",
+      "runtime_integration_verified": false
+    },
+    {
+      "id": "diagram-principles",
+      "status": "GUIDANCE_ADAPTED_NOT_SKILL_INSTALLED",
+      "reference": "diagram-pattern-adoption.md",
+      "upstream": "https://github.com/cathrynlavery/diagram-design",
+      "runtime_integration_verified": false
+    },
+    {
+      "id": "material-symbols",
+      "status": "SELECTIVE_FALLBACK_NOT_IMPORTED",
+      "reference": "semantic-asset-provider.md",
+      "upstream": "https://github.com/google/material-design-icons",
+      "runtime_integration_verified": false
+    },
+    {
+      "id": "font-awesome-free",
+      "status": "SELECTIVE_FALLBACK_NOT_IMPORTED",
+      "reference": "semantic-asset-provider.md",
+      "upstream": "https://github.com/FortAwesome/Font-Awesome",
+      "runtime_integration_verified": false
+    },
+    {
+      "id": "echarts",
+      "status": "CONDITIONAL_NOT_INSTALLED",
+      "reference": "data-geometry-contract.md",
+      "upstream": "https://github.com/apache/echarts",
+      "runtime_integration_verified": false
+    },
+    {
+      "id": "anime",
+      "status": "CONDITIONAL_NOT_INSTALLED",
+      "reference": "data-geometry-contract.md",
+      "upstream": "https://github.com/juliangarnier/anime",
+      "runtime_integration_verified": false
+    },
+    {
+      "id": "three",
+      "status": "EXISTING_PINNED_OPTION_NOT_UPGRADED",
+      "reference": "data-geometry-contract.md",
+      "upstream": "https://github.com/mrdoob/three.js",
+      "runtime_integration_verified": false
+    },
+    {
+      "id": "maple-mono",
+      "status": "OPTIONAL_TECHNICAL_FONT_NOT_IMPORTED",
+      "reference": "semantic-asset-provider.md",
+      "upstream": "https://github.com/subframe7536/maple-font",
+      "runtime_integration_verified": false
+    },
+    {
+      "id": "nerd-fonts",
+      "status": "EXCLUDED_CURRENT_SCOPE",
+      "reference": "semantic-asset-provider.md",
+      "upstream": "https://github.com/ryanoasis/nerd-fonts",
+      "runtime_integration_verified": false
+    },
+    {
+      "id": "fabric",
+      "status": "EXCLUDED_CURRENT_SCOPE",
+      "reference": "tool-adoption-contract.md",
+      "upstream": "https://github.com/fabricjs/fabric.js",
+      "runtime_integration_verified": false
+    },
+    {
+      "id": "hover",
+      "status": "EXCLUDED_CURRENT_SCOPE",
+      "reference": "tool-adoption-contract.md",
+      "upstream": "https://github.com/IanLunn/Hover",
+      "runtime_integration_verified": false
+    },
+    {
+      "id": "tabler-ui",
+      "status": "EXCLUDED_CURRENT_SCOPE",
+      "reference": "tool-adoption-contract.md",
+      "upstream": "https://github.com/tabler/tabler",
+      "runtime_integration_verified": false
+    }
+  ],
+  "active_auxiliary_tool": {
+    "path": "../../tools/image_evidence_workbench.py",
+    "backend": "existing FFmpeg/ffprobe + Python stdlib",
+    "scope": "DERIVATIVE_ONLY_NEVER_HOLD_GATE",
+    "target_pinned_environment": "UNVERIFIED"
+  },
+  "publish_ready": false
+}

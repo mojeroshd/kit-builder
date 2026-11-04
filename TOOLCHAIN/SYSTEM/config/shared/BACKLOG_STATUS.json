@@ -1,0 +1,304 @@
+{
+  "status": "CURRENT_RESEARCH_BRIDGE_CANDIDATE",
+  "items": [
+    {
+      "item": "LT-01",
+      "status": "IMPLEMENTED_PREVIOUSLY_RETAINED",
+      "scope": "Approval-before-caps LT-01 unchanged; retained regression suite."
+    },
+    {
+      "item": "LT-02",
+      "status": "PARTIAL_OPTIONAL_TOOL",
+      "scope": "Named approved-query summary filters before grouping; not full approved opportunity-score/insights recalibration or independent-origin recurrence."
+    },
+    {
+      "item": "LT-03",
+      "status": "TEMPLATE_ONLY",
+      "scope": "Demand card template added; no automatic evidence collection or substantive rule judgment."
+    },
+    {
+      "item": "LT-04",
+      "status": "PARTIAL_REPORTING",
+      "scope": "Explicit-state templates and optional diagnostics; no tool-wide schema migration."
+    },
+    {
+      "item": "LT-05",
+      "status": "TEMPLATE_ONLY",
+      "scope": "Pattern/counterexample template; no causal forecast or collection."
+    },
+    {
+      "item": "LT-06",
+      "status": "PARTIAL_OPTIONAL_TOOL",
+      "scope": "Origin field and unknown/conflict reporting in optional summary; no classifier/authentication."
+    },
+    {
+      "item": "LT-07",
+      "status": "PARTIAL_OPTIONAL_TOOL",
+      "scope": "Sequential ID/reason accounting for supplied observations; not instrumentation of every collector stage."
+    },
+    {
+      "item": "LT-08",
+      "status": "IMPLEMENTED_OPT_IN_OFFLINE_QA",
+      "scope": "Stratified 40/30/30 heuristic, dedup/fill, owner-root exclusion and at most one already-collected owner reply; likes remains default. No live audience-quality benchmark."
+    },
+    {
+      "item": "LT-09",
+      "status": "IMPLEMENTED_STRUCTURAL_HANDOFF_CHECKS_NOT_SEMANTIC_AUTOMATION",
+      "scope": "Reviewable comment annotations with IDs/excerpts; no clustering/model service or prevalence claim. RESEARCH_BRIDGE_1 adds checked in-brief annotations/source references and actual EpisodePack/PROJECT binding; no source truth, model classifier or authenticated review claim."
+    },
+    {
+      "item": "LT-10",
+      "status": "IMPLEMENTED_OFFLINE_QA",
+      "scope": "Replay HH:MM:SS, clamped \u00b110s segment window, cue intersection, indices, explicit missing context; 50 cues/2000-char cap with truncation flag. Raw inputs retained; not retention/causality."
+    },
+    {
+      "item": "LT-11",
+      "status": "TEMPLATE_ONLY",
+      "scope": "Source-cue and reviewer-decision template; semantic boundaries not inferred from fixed seconds."
+    },
+    {
+      "item": "LT-12",
+      "status": "EXPERIMENT_DEFERRED",
+      "scope": "Opening replay peaks not discarded or thresholds changed; requires measured calibration."
+    },
+    {
+      "item": "LT-13",
+      "status": "PARTIAL_OPTIONAL_TOOL",
+      "scope": "Supplied-track byte/timing/mapping receipt, duplicate-payload flags and focused missing list. No independent parser parity, native resume automation or AV completeness certification."
+    },
+    {
+      "item": "LT-14",
+      "status": "IMPLEMENTED_STRUCTURAL_HANDOFF_CHECKS_NOT_SEMANTIC_AUTOMATION",
+      "scope": "Claim/source read-scope/units/version/causal-support template; no old episode reopened. RESEARCH_BRIDGE_1 adds checked in-brief annotations/source references and actual EpisodePack/PROJECT binding; no source truth, model classifier or authenticated review claim."
+    },
+    {
+      "item": "LT-15",
+      "status": "TEMPLATE_ONLY",
+      "scope": "Coverage/truncation/observed-bound fields; no full-pipeline instrumentation or new market verdict."
+    },
+    {
+      "item": "LT-16",
+      "status": "EXPERIMENT_DEFERRED",
+      "scope": "Title-only default retained; no description recall experiment or automated relevance approval."
+    },
+    {
+      "item": "LT-17",
+      "status": "PARTIAL_OPTIONAL_TOOL",
+      "scope": "Supplied target/baseline ages yield bracketing, range and distance. No native scoring integration, slope changes or reliability rescue."
+    },
+    {
+      "item": "LT-18",
+      "status": "PARTIAL_OPTIONAL_TOOL",
+      "scope": "Age diagnostic manual_review flag; not a full unreliable scoring-row export queue or growth classifier."
+    },
+    {
+      "item": "LT-19",
+      "status": "EXPERIMENT_DEFERRED",
+      "scope": "No arbitrary quality penalty, younger-sample allocation, score threshold or reliability relaxation."
+    },
+    {
+      "item": "LT-20",
+      "status": "EXPERIMENT_DEFERRED",
+      "scope": "Existing seed support retained; no scan, new seed list or measured yield."
+    },
+    {
+      "item": "LT-21",
+      "status": "EXPERIMENT_DEFERRED",
+      "scope": "No competitor-duration changes; own runtime contract unchanged."
+    },
+    {
+      "item": "LT-22",
+      "status": "EXPERIMENT_DEFERRED",
+      "scope": "No evergreen discovery-window or eligibility change."
+    },
+    {
+      "item": "LT-23",
+      "status": "EXPERIMENT_DEFERRED",
+      "scope": "No recent viewCount pass; demand/supply estimands unchanged."
+    },
+    {
+      "item": "LT-24",
+      "status": "PARTIAL_OPTIONAL_TOOL",
+      "scope": "Pure caller-supplied endpoint/max_calls/unit-cost arithmetic with zero requests and quota UNKNOWN; not live quota verification, scheduler or complete cache predictor."
+    },
+    {
+      "item": "LT-25",
+      "status": "PERMISSION_SCOPED_DEFERRED",
+      "scope": "No relevance model calls, automatic approval or new paid dependency."
+    },
+    {
+      "item": "LT-26",
+      "status": "DEFERRED",
+      "scope": "No autocomplete/Trends machinery; suggestions not demand volume."
+    },
+    {
+      "item": "LT-27",
+      "status": "PARTIAL_OPTIONAL_TOOL",
+      "scope": "Matched-provider dated counter-pair delta diagnostics only; no monitoring job/watchlist collection or durable momentum claim."
+    },
+    {
+      "item": "LT-28",
+      "status": "PARTIAL_OPTIONAL_TOOL",
+      "scope": "Exact root-contract digest preflight and explicit-file portable pack, path/symlink/common-secret rejection. No native gate/waiver authentication; retention/manual secret review remain operator responsibilities."
+    },
+    {
+      "item": "LT-29",
+      "status": "IMPLEMENTED_STRUCTURAL_HANDOFF_CHECKS_NOT_SEMANTIC_AUTOMATION",
+      "scope": "Traceable collected-ID/question/source template; novelty/origin/gap conclusions left unfilled. RESEARCH_BRIDGE_1 adds checked in-brief annotations/source references and actual EpisodePack/PROJECT binding; no source truth, model classifier or authenticated review claim."
+    },
+    {
+      "item": "LT-30",
+      "status": "DEFERRED",
+      "scope": "No second UI/database/tracker; optional readable JSON files use existing workflow."
+    },
+    {
+      "item": "LT-31",
+      "status": "PERMISSION_SCOPED_DEFERRED",
+      "scope": "No ASR/model/media processing; owner-supplied tracks remain supported."
+    },
+    {
+      "item": "LT-32",
+      "status": "DEFERRED_UNTIL_CONFIRMED_PUBLICATION",
+      "scope": "No public URL/private analytics confirmed; no new pilot count or CTR/retention claims."
+    }
+  ],
+  "note": "Original 32 items retained with scoped updates; one prioritized deferred list. No new service, classifier, scheduler, scores, research run, production or publication.",
+  "prioritized_deferred": [
+    {
+      "item": "RB-D01",
+      "priority": 1,
+      "title": "Collector reproducibility",
+      "status": "DEFERRED_NOT_IMPLEMENTED",
+      "expected_benefit": "Broader native acceptance",
+      "required_evidence": "Exact matching dependencies and explicit live scope if relevant",
+      "dependencies_permissions": "Pinned authorized environment; never substitute producer logs",
+      "smallest_experiment": "Reproduce build/Vitest/native gate checks on unchanged collector",
+      "success_failure_criteria": "Real assertion execution with exact versions; missing dependencies remain BLOCKED/NOT_RUN",
+      "implementation_trigger": "Reproducibility established before proposing any collector defect patch"
+    },
+    {
+      "item": "RB-D02",
+      "priority": 2,
+      "title": "Post-publication feedback",
+      "status": "DEFERRED_NOT_IMPLEMENTED",
+      "expected_benefit": "Compare packaging observations",
+      "required_evidence": "Real published URL, versions/change times, impressions, source, CTR, retention/windows",
+      "dependencies_permissions": "Authorized readable manual analytics; no account integration",
+      "smallest_experiment": "Import one real observation window",
+      "success_failure_criteria": "Definitions and versions complete; no causal claim from sparse data",
+      "implementation_trigger": "Enough real observations to justify a separate scoped analytics change"
+    },
+    {
+      "item": "RB-D03",
+      "priority": 3,
+      "title": "Longitudinal growth",
+      "status": "DEFERRED_NOT_IMPLEMENTED",
+      "expected_benefit": "Observe genuine changes over time",
+      "required_evidence": "Timestamped matched-provider metric snapshots",
+      "dependencies_permissions": "Consistent definitions and authorized observations; no scheduler",
+      "smallest_experiment": "Compare two actual intervals",
+      "success_failure_criteria": "No reconstruction of first 48h or fake-view/clickbait verdict",
+      "implementation_trigger": "Repeatable informative comparisons"
+    },
+    {
+      "item": "RB-D04",
+      "priority": 4,
+      "title": "Repeatability/editorial origins",
+      "status": "DEFERRED_NOT_IMPLEMENTED",
+      "expected_benefit": "Distinguish demand from common execution/origins",
+      "required_evidence": "Comparable baselines, age, source origins, counterexamples",
+      "dependencies_permissions": "Existing budgets and manual origin evidence",
+      "smallest_experiment": "Small comparable-case audit",
+      "success_failure_criteria": "Unknown origins remain unknown; no arbitrary three-channel threshold",
+      "implementation_trigger": "A demonstrated analytical defect or useful bounded pattern"
+    },
+    {
+      "item": "RB-D05",
+      "priority": 5,
+      "title": "Cross-niche discovery",
+      "status": "DEFERRED_NOT_IMPLEMENTED",
+      "expected_benefit": "Find relevant adjacent ideas",
+      "required_evidence": "Explicit audience/channel relevance and candidate observations",
+      "dependencies_permissions": "Existing cumulative budget, no unrestricted expansion",
+      "smallest_experiment": "One small adjacent-niche sample",
+      "success_failure_criteria": "Useful fit-supported candidate vs no decision value",
+      "implementation_trigger": "Evidence of benefit without expanding architecture"
+    },
+    {
+      "item": "RB-D06",
+      "priority": 6,
+      "title": "Replay/comment timestamp calibration",
+      "status": "DEFERRED_NOT_IMPLEMENTED",
+      "expected_benefit": "Interpret context more carefully",
+      "required_evidence": "Real replay/context observations and hypotheses",
+      "dependencies_permissions": "Public replay is not private retention; existing context extraction",
+      "smallest_experiment": "Review a bounded existing sample",
+      "success_failure_criteria": "Interest/confusion/navigation alternatives retained; missing is not boredom",
+      "implementation_trigger": "Evidence justifying a calibrated bounded refinement"
+    },
+    {
+      "item": "RB-D07",
+      "priority": 7,
+      "title": "LLM comment clustering/fact-check assistance",
+      "status": "DEFERRED_NOT_IMPLEMENTED",
+      "expected_benefit": "Reduce manual triage effort",
+      "required_evidence": "Labeled evaluation set and source traceability",
+      "dependencies_permissions": "Explicit privacy/cost/provider/evaluation/review authority",
+      "smallest_experiment": "Offline baseline versus bounded separately authorized model experiment",
+      "success_failure_criteria": "Measured utility with uncertainty; no automatic verified truth",
+      "implementation_trigger": "Demonstrated gain over current annotations"
+    },
+    {
+      "item": "RB-D08",
+      "priority": 8,
+      "title": "Alternative rendering/design tools",
+      "status": "DEFERRED_NOT_IMPLEMENTED",
+      "expected_benefit": "Assess an actual rendering bottleneck",
+      "required_evidence": "GSAP/HyperFrames/OpenDesign bounded comparison",
+      "dependencies_permissions": "Separate authorization and comparison; no migration here",
+      "smallest_experiment": "One representative test after scope approval",
+      "success_failure_criteria": "Observable benefit vs integration cost without gate loss",
+      "implementation_trigger": "Clear evidence warrants a separate project"
+    },
+    {
+      "item": "F04",
+      "priority": 9,
+      "title": "Legacy interval-union",
+      "status": "DEFERRED_NOT_IMPLEMENTED",
+      "expected_benefit": "Resolve historical coverage qualification",
+      "required_evidence": "Original relevant interval data",
+      "dependencies_permissions": "Explicit bounded defect scope; do not reopen frozen media",
+      "smallest_experiment": "Reproduce a minimal actual example",
+      "success_failure_criteria": "Correct interval union demonstrated, not invented retrospective proof",
+      "implementation_trigger": "Accessible evidence and demonstrated need"
+    },
+    {
+      "item": "F06",
+      "priority": 10,
+      "title": "Unavailable historical raw evidence",
+      "status": "DEFERRED_NOT_IMPLEMENTED",
+      "expected_benefit": "Improve provenance if originals recover",
+      "required_evidence": "Actual historical logs, not reconstructions",
+      "dependencies_permissions": "Source-owner recovery and retention permission",
+      "smallest_experiment": "Inventory recovered originals only",
+      "success_failure_criteria": "Unavailable remains unavailable; never fabricate logs",
+      "implementation_trigger": "Authentic original evidence becomes available"
+    }
+  ],
+  "audience_selection": {
+    "item": "AS1",
+    "status": "IMPLEMENTED_AUDIT_REQUIRED",
+    "scope": "Shared selection precedence + existing Decision Log fields + current handoff support/payoff checks; no scoring change or service",
+    "limits": "Structural declarations only, not semantic quality or audience success"
+  },
+  "audience_test_followup": {
+    "item": "AS-D1",
+    "status": "DEFERRED_NOT_IMPLEMENTED",
+    "expected_benefit": "Evaluate actual audience/packaging/payoff fit",
+    "required_evidence": "Actual authorized publication, versioned packaging and time-windowed analytics",
+    "dependencies_permissions": "Owner publication permission and authorized analytics; no account integration now",
+    "smallest_experiment": "Manual readable review of one actually published episode, context and sample limits explicit",
+    "success_failure_criteria": "Document observed selection/retention/satisfaction limits against stated hypothesis; no causal or universal CTR inference",
+    "implementation_trigger": "A real publication plus authorized usable observations"
+  }
+}

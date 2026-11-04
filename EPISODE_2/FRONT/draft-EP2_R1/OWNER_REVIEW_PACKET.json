@@ -1,0 +1,55 @@
+{
+  "bindings": {
+    "duration_plan_sha256": "4f09d009e96bfa74d4cbaa62207d3c5a5583b490801991e7d61d76f3a619cd89",
+    "ledger_sha256": "1745d04c6edf54894900324e21c884ddad222e27fd6c35919a8832c3a84ab506",
+    "report_sha256": "54255c7d99c773c230a37d074e76cb9fafe7c1392b0c9d4c82196d07d423fa6f",
+    "script_sha256": "5b20c644007d207ab6c6113e477b015b53d18ee535085f90c0425ec3fdd432bd",
+    "spec_sha256": "5b49b0447a2b678606a04214403b9232a17b8b1cedece6b10e5863e2794c3144"
+  },
+  "notes": "Judge real source/ledger/script content. No automatic PASS. Warnings require explicit review. Owner is independent of producer agent.",
+  "producer_id": "kitbuilder_ai",
+  "questions": {
+    "causal_logic": {
+      "reason": null,
+      "result": null
+    },
+    "claim_wording_limits": {
+      "reason": null,
+      "result": null
+    },
+    "factual_mapping": {
+      "reason": null,
+      "result": null
+    },
+    "loop_payoffs": {
+      "reason": null,
+      "result": null
+    },
+    "no_false_certainty": {
+      "reason": null,
+      "result": null
+    },
+    "payoff_promise": {
+      "reason": null,
+      "result": null
+    },
+    "retention_and_ending": {
+      "reason": null,
+      "result": null
+    },
+    "strongest_supported_hook": {
+      "reason": null,
+      "result": null
+    },
+    "style_and_visual_intent": {
+      "reason": null,
+      "result": null
+    },
+    "who_paid_profited_cost": {
+      "reason": null,
+      "result": null
+    }
+  },
+  "schema": "timeledger.owner-stage-packet.v1",
+  "stage": "text"
+}

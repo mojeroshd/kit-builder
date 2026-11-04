@@ -1,0 +1,24 @@
+{
+  "schema": "ledger.client-profile.v1",
+  "id": "replace-with-real-client",
+  "display_name": "SCHEMA EXAMPLE ONLY \u2014 not an approved channel",
+  "audience": {
+    "primary": "IR",
+    "language": "fa",
+    "require_us_connection": false
+  },
+  "narration": {
+    "voice": "REPLACE_WITH_AUTHORIZED_SUPPORTED_VOICE",
+    "style": "REPLACE_WITH_APPROVED_STYLE"
+  },
+  "publication": {
+    "title_count": 2,
+    "thumbnail_count": 2,
+    "thumbnail_width": 1280,
+    "thumbnail_height": 720,
+    "thumbnail_format": "PNG",
+    "thumbnail_extension": ".png",
+    "financial_disclaimer_required": false
+  },
+  "limits": "Illustrative configuration, not permission, capability verification, episode memory or production approval."
+}

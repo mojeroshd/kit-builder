@@ -1,0 +1,62 @@
+{
+  "version": "0.1.0",
+  "schema": "scene-grammars-0.1",
+  "status": "design_contracts_not_audience_validated",
+  "patterns": {
+    "tracked-transfer": {
+      "relation": "transfer",
+      "requires_provenance": false,
+      "layout_intent": "Persistent source identity crosses a supported boundary."
+    },
+    "one-of-many": {
+      "relation": "selection",
+      "requires_provenance": false,
+      "layout_intent": "Comparable options persist; distinguish selected outcome from chooser/mechanism."
+    },
+    "identity-transform": {
+      "relation": "transformation",
+      "requires_provenance": true,
+      "layout_intent": "Track correspondence and a stable identifier through supported change."
+    },
+    "state-change": {
+      "relation": "transformation",
+      "requires_provenance": true,
+      "layout_intent": "Same referent gains a stated property; do not replace it without correspondence."
+    },
+    "separation": {
+      "relation": "transformation",
+      "requires_provenance": true,
+      "layout_intent": "Supported parts separate while ownership and identity stay traceable."
+    },
+    "gated-passage": {
+      "relation": "constraint",
+      "requires_provenance": false,
+      "layout_intent": "Supported condition precedes permitted passage."
+    },
+    "aligned-comparison": {
+      "relation": "comparison",
+      "requires_provenance": false,
+      "layout_intent": "Same scale/units/scope; no perspective tricks."
+    },
+    "growing-collection": {
+      "relation": "accumulation",
+      "requires_provenance": false,
+      "layout_intent": "Supported additions/order; schematic tokens are not counts without evidence."
+    },
+    "nested-ownership": {
+      "relation": "hierarchy",
+      "requires_provenance": false,
+      "layout_intent": "Containment is not time order or a transfer."
+    },
+    "return-loop": {
+      "relation": "feedback",
+      "requires_provenance": false,
+      "layout_intent": "Explicitly supported return influence, not a decorative cycle."
+    },
+    "state-rail": {
+      "relation": "time-change",
+      "requires_provenance": false,
+      "layout_intent": "Same subject over time; succession is not causation."
+    }
+  }
+}

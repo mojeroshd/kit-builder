@@ -1,0 +1,156 @@
+{
+  "SYSTEM/scripts/python/production/check.py": {
+    "parent_sha256": "b525b2df05ad40af65a69076811f93a46e3652cdf3917bf1fbe7227196b285e3",
+    "after_sha256": "5a2b22a18c554a8a240c516b3e175414d4c1da8e53fb69de17667b9d47668304",
+    "edits": [
+      {
+        "old": "            consumed_sha = hashlib.sha256(safe_audio(host, 'public/'+audio_file).read_bytes()).hexdigest()\n            listen_lock(script, P.spoken_fingerprint(P.read_script(script)), audio_sha256=consumed_sha)\n        except (OSError, ValueError, TypeError, KeyError) as exc:\n",
+        "new": "            consumed_sha = hashlib.sha256(safe_audio(host, 'public/'+audio_file).read_bytes()).hexdigest()\n            from reviewed_estimate import owner_listening_lock\n            spoken=P.spoken_fingerprint(P.read_script(script))\n            owner=owner_listening_lock(host,script,spoken,consumed_sha)\n            if owner is None:listen_lock(script,spoken,audio_sha256=consumed_sha)\n            else:report.checks['listen_lock']=owner\n        except (OSError, ValueError, TypeError, KeyError) as exc:\n"
+      }
+    ]
+  },
+  "SYSTEM/scripts/python/production/check_motion_timeline.py": {
+    "parent_sha256": "aaf15652322be688b2cc0e81e2077903f8db87f02e73336750349bf6a07c3762",
+    "after_sha256": "5395f71ea280b7075ad18c3e45a6195c6cb8d16629466660e876dd38aeb7edf8",
+    "edits": [
+      {
+        "old": "        except (OSError,ValueError):candidate=None\n        if valid_timing(candidate,True):timing=candidate;source='timing.json'\n        else:\n",
+        "new": "        except (OSError,ValueError):candidate=None\n        from owner_timing import is_owner\n        owner=is_owner(candidate)\n        if owner:\n            if not valid_timing(candidate) or candidate.get('estimated') is not True or candidate.get('alignment_status')!='UNVERIFIED':raise ValueError('invalid owner timing source; no fallback')\n            timing=candidate;source='timing.json'\n        elif valid_timing(candidate,True):timing=candidate;source='timing.json'\n        else:\n"
+      },
+      {
+        "old": "            result[w['key']]={'from':start,'duration':duration,'lead':lead,'tail':tail,'sequence_duration':seq_duration,'hold_safe_interval':[safe_start,safe_end]}\n        return {'result':'OK' if not errors else 'BLOCKING ERRORS','errors':errors,'timing_source':source,'estimated':source!='timing.json','fps':fps,'clock':'narration-window-local','windows':result,'file_sha256':hashes,'runtime_execution':'UNVERIFIED','publish_ready':False}\n    except (OSError,ValueError,TypeError,KeyError,AttributeError) as exc:\n",
+        "new": "            result[w['key']]={'from':start,'duration':duration,'lead':lead,'tail':tail,'sequence_duration':seq_duration,'hold_safe_interval':[safe_start,safe_end]}\n        return {'result':'OK' if not errors else 'BLOCKING ERRORS','errors':errors,'timing_source':source,'estimated':timing.get('estimated') is True,'fps':fps,'clock':'narration-window-local','windows':result,'file_sha256':hashes,'runtime_execution':'UNVERIFIED','publish_ready':False}\n    except (OSError,ValueError,TypeError,KeyError,AttributeError) as exc:\n"
+      }
+    ]
+  },
+  "SYSTEM/scripts/python/kit.py": {
+    "parent_sha256": "ee08707be1ccb33ceba9b3f63e14ad88bd9fafc5280432039c768ab0d30a6f78",
+    "after_sha256": "315dfe75a7243ca187824eeae47573793dab50703488e7b707a8c13c2b4fa9a9",
+    "edits": [
+      {
+        "old": " next_action=remedy['action'] if remedy else normal\n return {'status':info['status'],'project':info['project'],'stage':stage,\n",
+        "new": " next_action=remedy['action'] if remedy else normal\n import workflow_state\n production_state=workflow_state.summary(info['project'])\n from quiet_runner import EXCLUDED_READING\n task_packet=production_state.get('task_packet') or {'goal':selected['objective'],'required_inputs':selected.get('inputs',[]),'relevant_rules':['workflow.json stage '+stage],'allowed_edit_scope':selected.get('allowed_edit_scope',[]),'expected_output':selected.get('completion',[])}\n if production_state.get('consistent') is False or (not remedy and production_state.get('consistent') is True):\n  next_action=production_state['next_safe_action']\n return {'status':info['status'],'project':info['project'],'stage':stage,\n"
+      },
+      {
+        "old": "         'next_safe_action':next_action,\n         'unrelated_local_work':{'possible':independent,'scope':'Independent read-only source research and explicitly provisional/offline notes only; not dependent text locks, providers, narration, rendering or acceptance.','authority_created':False},\n",
+        "new": "         'next_safe_action':next_action,\n         'production_state':production_state,\n         'mode':'production','task_packet':task_packet,'default_read_exclusions':EXCLUDED_READING,\n         'unrelated_local_work':{'possible':independent,'scope':'Independent read-only source research and explicitly provisional/offline notes only; not dependent text locks, providers, narration, rendering or acceptance.','authority_created':False},\n"
+      },
+      {
+        "old": " q.add_argument('--compact',action='store_true',help='Compact projection of the SAME complete preflight; no gate bypass')\n q=sub.add_parser('history');q.add_argument('project');q.add_argument('--events',required=True);q.add_argument('--head',required=True)\n",
+        "new": " q.add_argument('--compact',action='store_true',help='Compact projection of the SAME complete preflight; no gate bypass')\n q.add_argument('--mode',choices=['production','repair'],help='production implies compact; repair opens only explicit related-file scope')\n q.add_argument('--error');q.add_argument('--related-file',action='append',default=[])\n q=sub.add_parser('history');q.add_argument('project');q.add_argument('--events',required=True);q.add_argument('--head',required=True)\n"
+      },
+      {
+        "old": " try:\n  if a.cmd=='start':r=inspect_project(a.project,a.stage,a.host,a.audio_config,a.require_execution_context);emit(compact_report(r) if a.compact else r);return 2 if r['status'].startswith('BLOCKED') else 0\n  if a.cmd=='history':\n",
+        "new": " try:\n  if a.cmd=='start':\n   r=inspect_project(a.project,a.stage,a.host,a.audio_config,a.require_execution_context)\n   view=compact_report(r) if a.compact or a.mode else r\n   if a.mode=='repair':\n    if not a.error or not a.related_file:raise ValueError('Repair mode requires --error and explicit --related-file scope; no broad kit discovery')\n    view.update(mode='repair',repair_scope={'error':a.error,'related_files':a.related_file,'instruction':'Open only these files for this error; preserve original invalid records. No kit maintenance during an episode.'})\n   emit(view);return 2 if r['status'].startswith('BLOCKED') else 0\n  if a.cmd=='history':\n"
+      }
+    ]
+  },
+  "SYSTEM/manager.py": {
+    "parent_sha256": "4d745bd29f23304344521c3de14571c50f28fcbf67b67b53934d0c8590c91e3d",
+    "after_sha256": "d072d2177d0d9d5233174dfa0eef3ba78f4d9afe3d6f95c148e8f57f9457fc1d",
+    "edits": [
+      {
+        "old": "\nCANONICAL_TEST_SUITES = ('test_demand_first.py', 'test_limited_timing_transition_lt01.py', 'test_source_distribution.py', 'test_offline_authoring.py', 'test_rc10_audio_replay.py', 'test_clean_base.py', 'test_bounded_execution.py', 'test_rc9_reaudit_repairs.py', 'test_discovery_remediation.py', 'test_brand_direction.py', 'test_silent_comprehension.py', 'test_story_motion.py', 'test_single_chat_operator.py', 'test_operator_two_chunk_consent.py', 'test_single_candidate.py', 'test_owner_transcripts.py', 'test_manual_chat.py', 'test_owner_runtime_setup.py', 'test_structural3_entry.py', 'test_structural2_reaudit.py', 'test_structural_repairs.py', 'test_research_reuse.py', 'test_rc2_reaudit_repairs.py', 'test_independent_audit_repairs.py', 'test_production_lessons.py', 'test_manager.py', 'test_production_readiness.py', 'test_real_samples.py', 'test_audioflow.py', 'test_audioflow_candidate.py', 'test_audioflow_existing_audio.py', 'test_project_workflow.py', 'test_channel_contract.py', 'test_production_profiles.py', 'test_reviewed_estimate.py', 'test_research_stop.py', 'test_research_autonomy.py', 'test_research_bridge.py', 'test_evidence_tools.py', 'test_release_routing.py', 'test_operational_boundaries.py', 'test_publishing.py', 'test_maintenance_v4.py', 'test_audit_repairs.py', 'test_regression_repair.py')\n\n",
+        "new": "\nCANONICAL_TEST_SUITES = ('test_owner_wiring_v30_2.py', 'test_runlog_v30_2.py', 'test_hygiene_v30_2.py', 'test_owner_audio_v30_2.py', 'test_demand_first.py', 'test_limited_timing_transition_lt01.py', 'test_source_distribution.py', 'test_offline_authoring.py', 'test_rc10_audio_replay.py', 'test_clean_base.py', 'test_bounded_execution.py', 'test_rc9_reaudit_repairs.py', 'test_discovery_remediation.py', 'test_brand_direction.py', 'test_silent_comprehension.py', 'test_story_motion.py', 'test_single_chat_operator.py', 'test_operator_two_chunk_consent.py', 'test_single_candidate.py', 'test_owner_transcripts.py', 'test_manual_chat.py', 'test_owner_runtime_setup.py', 'test_structural3_entry.py', 'test_structural2_reaudit.py', 'test_structural_repairs.py', 'test_research_reuse.py', 'test_rc2_reaudit_repairs.py', 'test_independent_audit_repairs.py', 'test_production_lessons.py', 'test_manager.py', 'test_production_readiness.py', 'test_real_samples.py', 'test_audioflow.py', 'test_audioflow_candidate.py', 'test_audioflow_existing_audio.py', 'test_project_workflow.py', 'test_channel_contract.py', 'test_production_profiles.py', 'test_reviewed_estimate.py', 'test_research_stop.py', 'test_research_autonomy.py', 'test_research_bridge.py', 'test_evidence_tools.py', 'test_release_routing.py', 'test_operational_boundaries.py', 'test_publishing.py', 'test_maintenance_v4.py', 'test_audit_repairs.py', 'test_regression_repair.py')\n\n"
+      },
+      {
+        "old": " if load(root).get('unified_workflow'):\n  # Keep historical reports immutable; the current release selects its own\n  # report path. The fallback preserves compatibility with older source kits.\n  release=json.loads((root/'RELEASE.json').read_text()) if (root/'RELEASE.json').is_file() else {}\n  report=release.get('verification',{}).get('report','QUALITY/FULL_WORKFLOW_V25/TEST_RESULTS.json')\n  return subprocess.call([sys.executable,'-B',str(root/'tests/test_unified_workflow.py'),'--out',str(safe(root,report))],cwd=root)\n",
+        "new": " if load(root).get('unified_workflow'):\n  # Runtime test reports never overwrite historical QUALITY evidence. .work is managed.\n  import datetime\n  report='.build/test-results/'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')+'.json'\n  return subprocess.call([sys.executable,'-B',str(root/'tests/test_unified_workflow.py'),'--out',str(safe(root,report))],cwd=root)\n"
+      },
+      {
+        "old": "\ndef main():\n",
+        "new": "\ndef log_dir():\n d=Path(os.environ.get('LEDGER_LOG_DIR','/data/TimeLedger_LOGS'));d.mkdir(parents=True,exist_ok=True);return d\ndef quiet_setup(args):\n # Idempotent wrapper around the unchanged exact setup: all output to a log file, one line to chat.\n import datetime\n log=log_dir()/('setup-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'.log')\n with open(log,'wb') as f:\n  code=subprocess.call([sys.executable,'-B',str(ROOT/'run.py'),'setup',*args],cwd=ROOT,stdout=f,stderr=subprocess.STDOUT)\n text=log.read_text(errors='replace');status=None;reason=None\n for chunk in reversed(re.findall(r'\\{[^{}]*\"status\"[^{}]*\\}',text)):\n  try:d=json.loads(chunk);status=d.get('status');reason=d.get('reason') or d.get('step');break\n  except ValueError:continue\n if code==0 and not str(status or '').startswith(('BLOCKED','INSTALL_PERMISSION_REQUIRED','FAIL')):print('READY');return 0\n print('SETUP FAILED: '+str(status or 'exit %d'%code)+(' - '+str(reason)[:200] if reason else '')+' (log: '+str(log)+')');return 2\ndef main():\n"
+      },
+      {
+        "old": "def main():\n if len(sys.argv)>1 and sys.argv[1]=='consent':\n",
+        "new": "def main():\n if len(sys.argv)>1 and sys.argv[1]=='quiet':\n  sys.path.insert(0,str(ROOT/'SYSTEM/scripts/python'))\n  import quiet_runner\n  return quiet_runner.main(sys.argv[2:],ROOT,ROOT/'run.py')\n if len(sys.argv)>1 and sys.argv[1]=='consent':\n"
+      },
+      {
+        "old": "  return research_main(sys.argv[2:])\n if len(sys.argv)>1 and sys.argv[1]=='setup':\n",
+        "new": "  return research_main(sys.argv[2:])\n if len(sys.argv)>1 and sys.argv[1] in ('checkpoint','resume','state'):\n  sys.path.insert(0,str(ROOT/'SYSTEM/scripts/python'))\n  if sys.argv[1]=='state':\n   from workflow_state import main as state_main\n   return state_main(sys.argv[2:])\n  import checkpoint\n  return checkpoint.resume_main(sys.argv[2:]) if sys.argv[1]=='resume' else checkpoint.main(sys.argv[2:])\n if len(sys.argv)>1 and sys.argv[1]=='setup' and '--quiet' in sys.argv[2:]:\n  return quiet_setup([a for a in sys.argv[2:] if a!='--quiet'])\n if len(sys.argv)>1 and sys.argv[1]=='setup':\n"
+      }
+    ]
+  },
+  "SYSTEM/scripts/python/project_workflow.py": {
+    "parent_sha256": "d76ef4950c63320b35677428092fa72ec3511a9e39d74660dc200a69eeb7af29",
+    "after_sha256": "ccfd5f387707eb15aa5ecb0e331e4356387c0d7a3443b29ed01f1f771743340d",
+    "edits": [
+      {
+        "old": "    if not dest.exists(): atomic(dest,js(d))\n    return d\n",
+        "new": "    if not dest.exists(): atomic(dest,js(d))\n    if role=='user' and scope=='preview-acceptance':production_state_acceptance(root,'OPENING_SAMPLE_ACCEPTED',[dest.relative_to(root).as_posix()])\n    return d\n"
+      },
+      {
+        "old": "    return d\n\n",
+        "new": "    return d\n\ndef production_state_acceptance(root,state,evidence):\n    import workflow_state as W\n    if W.read(root) is None:return  # Legacy project: no automatic migration.\n    v=W.verify(root)\n    if not v['consistent']:raise ValueError('Acceptance record retained, but STATE.json mismatch; repair before checkpoint')\n    prior=list((W.read(root).get('evidence') or {}).keys())\n    ev=list(dict.fromkeys(prior+list(evidence)))\n    W.transition(root,state,'project acceptance checkpoint',ev)\n\n"
+      },
+      {
+        "old": "    else: atomic(dest,js(receipt))\n    return receipt\n",
+        "new": "    else: atomic(dest,js(receipt))\n    if candidate:production_state_acceptance(root,'CANDIDATE_COMMITTED',['.ledger/DELIVERY.json'])\n    return receipt\n"
+      }
+    ]
+  },
+  "SYSTEM/scripts/python/audioflow/cli.py": {
+    "parent_sha256": "a97783b4acbbec89a7036bd931e69fa8e4220001d47810515bec7cdd3a25608a",
+    "after_sha256": "ceb80d0c1ebb5eb8dc7a9bc6fb90c473fcd48d8fe2fd791c562e4be3872147bf",
+    "edits": [
+      {
+        "old": "    x.add_argument('--annotations');x.add_argument('--listening-audio');x.add_argument('--listening-sha256')\n    args=p.parse_args(argv)\n",
+        "new": "    x.add_argument('--annotations');x.add_argument('--listening-audio');x.add_argument('--listening-sha256')\n    x=sub.add_parser('owner-export',help='After Text Lock: NARRATION_SCRIPT.txt + VOICE_DIRECTION.txt for manual narration');x.add_argument('project');x.add_argument('--host',default='04_REMOTION_EPISODE');x.add_argument('--script')\n    x=sub.add_parser('owner-intake',help='Validate and accept the owner audio package (OWNER_AUDIO/)');x.add_argument('project');x.add_argument('--host',default='04_REMOTION_EPISODE');x.add_argument('--package',default='OWNER_AUDIO');x.add_argument('--allow-estimated-timing',action='store_true')\n    x=sub.add_parser('owner-align',help='Tolerant anchor alignment (stop rule enforced)');x.add_argument('project');x.add_argument('--override-reason')\n    x=sub.add_parser('owner-confirm',help='Record the owner listening-checkpoint answer');x.add_argument('project');x.add_argument('--message');x.add_argument('--results');x.add_argument('--all-pass',action='store_true');x.add_argument('--timing-report')\n    args=p.parse_args(argv)\n"
+      },
+      {
+        "old": "    args=p.parse_args(argv)\n    try:\n",
+        "new": "    args=p.parse_args(argv)\n    if args.command.startswith('owner-'):\n        from . import owner_audio as O\n        try:\n            if args.command=='owner-export':r=O.export(args.project,args.host,args.script)\n            elif args.command=='owner-intake':r=O.intake(args.project,args.host,args.package,args.allow_estimated_timing)\n            elif args.command=='owner-align':r=O.align(args.project,None,args.override_reason)\n            else:r=O.confirm(args.project,args.message,args.results,args.all_pass,args.timing_report)\n        except (Blocked,ValueError,OSError,KeyError) as e:print('BLOCKED: '+str(e));return 1\n        print(r['line']);return 0 if r['status'] in ('PASS','PASS_WITH_WARNINGS','FAIL_ESCALATED_TO_LISTENING','CONFIRMED') else 1\n    try:\n"
+      }
+    ]
+  },
+  "SYSTEM/scripts/python/audioflow/workflow.py": {
+    "parent_sha256": "f2d59520508faacd7d9e11eb4e87c9156feff327205cc5b13845299914ac6296",
+    "after_sha256": "093eb2fa23dd48db171e469fca30ce1c27a1023a6c8dc6996f648ce0a49a8c59",
+    "edits": [
+      {
+        "old": "        raise Blocked('Unbounded new TTS cannot preflight the 25 MB cloud ASR limit; select prepared local ASR, or explicitly acquire a master separately and inspect its exact size before choosing cloud ASR. No synthesis request sent.')\n    if not audio_path:\n",
+        "new": "        raise Blocked('Unbounded new TTS cannot preflight the 25 MB cloud ASR limit; select prepared local ASR, or explicitly acquire a master separately and inspect its exact size before choosing cloud ASR. No synthesis request sent.')\n    if not audio_path and adopted is not None and not tts.get('synthesis_enabled'):\n        # Channel default is owner-supplied audio. Synthesis code is kept but disabled; no automatic fallback.\n        try:\n            import workflow_state\n            enabled=bool(workflow_state.policy().get('synthesis_enabled'))\n        except (ImportError,ValueError,OSError):enabled=False\n        if not enabled:raise Blocked('Gemini synthesis is disabled for this channel (owner-supplied audio is the default). Use python run.py audio owner-export / owner-intake, or set tts.synthesis_enabled=true explicitly. No request sent.')\n    if not audio_path:\n"
+      }
+    ]
+  },
+  "SYSTEM/scripts/python/production/reviewed_estimate.py": {
+    "parent_sha256": "0e020d733b33ea48c7e1d3fc0bd94accf559c51e8bf5469df61d2d3b4f426a06",
+    "after_sha256": "5051f218590464b6461b3b47babfd1222cb3e2ac1cc43ec5d3fccc0e32458633",
+    "edits": [
+      {
+        "old": "\ndef validate(root):\n",
+        "new": "\nOWNER_BASIS='owner-listening-checkpoints@1'\n\ndef owner_timing_guard(root):\n    # Owner-audio (ASR-derived) timing can never be rendered \"directly from timing.json\".\n    p=root/'src/data/timing.json'\n    if p.is_file() and not p.is_symlink():\n        try:t=load(p)\n        except (ValueError,OSError):return\n        if isinstance(t,dict) and str(t.get('timing_basis','')).startswith('owner-audio/'):\n            raise ValueError('owner-audio timing requires render-policy.json mode reviewed-estimate@1 with an owner listening receipt')\n\ndef owner_binding(root,e):\n    rel=e.get('project_relative_host')\n    if not isinstance(rel,str) or not rel or Path(rel).is_absolute() or '..' in Path(rel).parts or '\\\\' in rel:raise ValueError('invalid owner project binding')\n    project=root\n    for _ in Path(rel).parts:project=project.parent\n    if (project/rel).resolve()!=root:raise ValueError('owner project/host binding changed')\n    bindings=e.get('bindings')\n    if not isinstance(bindings,dict) or set(bindings)!={'script','narration_script','text_lock','narration_export'}:raise ValueError('exact script/narration/Text Lock bindings required; renew old owner receipt')\n    paths={}\n    for name,ref in bindings.items():\n        p=file(project,ref['file']);paths[name]=p\n        if sha(p)!=ref['sha256']:raise ValueError('owner receipt invalid: '+name+' changed')\n    master=file(project,e['master_binding']['file'])\n    if sha(master)!=e['audio_sha256'] or e['master_binding']['sha256']!=e['audio_sha256']:raise ValueError('owner receipt invalid: narration_master.wav changed')\n    if e.get('narration_script_sha256')!=sha(paths['narration_script']):raise ValueError('NARRATION_SCRIPT.txt hash binding mismatch')\n    import importlib.util\n    parser=Path(__file__).parent/'parse.py'\n    spec=importlib.util.spec_from_file_location('owner_listen_parser',parser);P=importlib.util.module_from_spec(spec);spec.loader.exec_module(P)\n    spoken=P.spoken_fingerprint(P.read_script(paths['script']))\n    from script_locks import text_lock\n    text_lock(paths['script'],spoken)\n    if spoken!=e.get('spoken_sha256'):raise ValueError('owner receipt invalid: locked spoken script changed')\n    return paths,spoken\n\ndef owner_listening_lock(root,script,spoken,audio_sha256):\n    root=Path(root).resolve()\n    if not selected(root):return None\n    config=load(file(root,'render-policy.json'));e=load(file(root,config['record_file']))\n    if e.get('evidence_basis')!=OWNER_BASIS:return None  # Full HUMAN / AI-mediated path remains.\n    checked=validate(root);paths,bound_spoken=owner_binding(root,e)\n    if paths['script'].resolve()!=Path(script).resolve() or bound_spoken!=spoken or e['audio_sha256']!=audio_sha256:raise ValueError('final Listen Lock owner receipt does not cover consumed script/audio')\n    return {**checked,'method':'OWNER_CHECKPOINTS','full_script_human_review_claimed':False,'text_lock_validated':True}\n\ndef validate_owner(root,e):\n    \"\"\"Owner listening route: receipt bound to master audio SHA-256 AND timing SHA-256.\n    No model reviewer, reviewed video or authored-SVG profile is required: the owner listens to the\n    unchanged master against the exact timing file; visual source changes do not alter that evidence.\"\"\"\n    if e.get('status')!='CONFIRMED':raise ValueError('owner listening blocked shots: '+', '.join(e.get('blocked_shots',[])))\n    t=load(file(root,'src/data/timing.json'))\n    if t.get('estimated') is not True or t.get('alignment_status')!='UNVERIFIED':raise ValueError('reviewed-estimate must retain honest timing flags')\n    meta=load(file(root,'src/data/meta.json'))\n    if e.get('run_key')!=meta.get('run_key') or t.get('run_key')!=meta.get('run_key'):raise ValueError('policy Run Key mismatch')\n    from check_motion_timeline import valid_timing\n    if not valid_timing(t):raise ValueError('invalid candidate intervals')\n    if e.get('timing_sha256')!=sha(file(root,'src/data/timing.json')):raise ValueError('owner receipt invalid: timing file changed since owner confirmation')\n    if e.get('audio_sha256')!=sha(file(root,'public/'+t['audio']['file'])):raise ValueError('owner receipt invalid: master audio changed since owner confirmation')\n    ref=e.get('checkpoints')\n    if not isinstance(ref,dict) or set(ref)!={'file','sha256'} or not str(ref['file']).startswith('out/'):raise ValueError('hash-bound checkpoint list required under out/')\n    cp=file(root,ref['file'])\n    if sha(cp)!=ref['sha256']:raise ValueError('owner receipt invalid: checkpoint list changed')\n    ids=[c['id'] for c in load(cp).get('checkpoints',[])]\n    res=e.get('results')\n    if not ids or not isinstance(res,dict) or set(res)!=set(ids) or any(not isinstance(r,dict) or r.get('result')!='PASS' for r in res.values()):raise ValueError('every listening checkpoint must be confirmed PASS by the owner')\n    from audioflow.core import fingerprint\n    if e.get('results_sha256')!=fingerprint(res):raise ValueError('owner checkpoint results binding changed')\n    owner_binding(root,e)\n    if e.get('owner_confirmation_source')=='web-timing-report@1':\n        from audioflow.web_package import validate_report\n        ref=e.get('source_report') or {};source=file(root,ref.get('file'))\n        if sha(source)!=ref.get('sha256'):raise ValueError('owner source timing_report.json changed')\n        if t.get('owner_package_timing_sha256')!=ref.get('owner_timing_json_sha256'):raise ValueError('owner input timing hash binding differs')\n        imported=validate_report(load(source),ref['owner_timing_json_sha256'],e['audio_sha256'],[s['shot_id'] for s in t['spans']])\n        if imported['status']!='CONFIRMED' or imported['results']!=res:raise ValueError('all web checkpoints must be marked OK; affected shots remain blocked')\n    else:\n        msg=e.get('verbatim_user_message')\n        if not isinstance(msg,str) or not msg.strip():raise ValueError('verbatim owner message required')\n    limits=e.get('accepted_precision_limits')\n    if not isinstance(limits,list) or not limits or any(not isinstance(x,str) or not x.strip() for x in limits):raise ValueError('precision limits must be disclosed')\n    return {'mode':MODE,'status':'OWNER_LISTENING_CONFIRMED_NOT_MEASURED','evidence_basis':OWNER_BASIS,'estimated':True,'exact_word_boundaries_verified':False,\n            'timing_sha256':e['timing_sha256'],'audio_sha256':e['audio_sha256'],'checkpoint_count':len(ids),'publish_ready':False,\n            'evidence_authenticity':'OWNER_MESSAGE_RECORDED_NOT_CRYPTOGRAPHICALLY_AUTHENTICATED'}\n\ndef validate(root):\n"
+      },
+      {
+        "old": "    root=Path(root).resolve()\n    if not selected(root):return None\n    config=load(file(root,'render-policy.json'))\n",
+        "new": "    root=Path(root).resolve()\n    if not selected(root):\n        owner_timing_guard(root)\n        return None\n    config=load(file(root,'render-policy.json'))\n"
+      },
+      {
+        "old": "    if e.get('current_source_produced_reviewed_video') is not False:raise ValueError('historical review cannot claim current render provenance')\n    t=load(file(root,'src/data/timing.json'));meta=load(file(root,'src/data/meta.json'));plan=load(file(root,'src/data/motion-plan.json'))\n",
+        "new": "    if e.get('current_source_produced_reviewed_video') is not False:raise ValueError('historical review cannot claim current render provenance')\n    if e.get('evidence_basis')==OWNER_BASIS:return validate_owner(root,e)\n    t=load(file(root,'src/data/timing.json'));meta=load(file(root,'src/data/meta.json'));plan=load(file(root,'src/data/motion-plan.json'))\n"
+      }
+    ]
+  },
+  "SYSTEM/scripts/python/production/production_guard.py": {
+    "parent_sha256": "98dadc757fa823c3972c6e385aec25891cf3edbb12a40b43a25b793507fc4a7d",
+    "after_sha256": "a4f67346924354ac57d962b505f73281b16f21263ff29f958407a41340fa3fe5",
+    "edits": [
+      {
+        "old": "    root=Path(root).resolve()\n    if sum(map(bool,(frames,full,preview_full)))!=1:\n",
+        "new": "    root=Path(root).resolve()\n    from owner_timing import materialize\n    if (root/'src/data/timing.json').is_file():materialize(root)\n    if sum(map(bool,(frames,full,preview_full)))!=1:\n"
+      },
+      {
+        "old": "            check_installed_dependencies(root)\n            proc=subprocess.run([sys.executable,str(HERE/'check.py'),'remotion',str(root),str(root.parent/'02_STORYBOARD.md'),'--final','--report-dir',str(out)],cwd=root)\n            if proc.returncode:return blocked('Existing final gate failed',proc.returncode)\n",
+        "new": "            check_installed_dependencies(root)\n            proc=subprocess.run([sys.executable,str(HERE/'check.py'),'remotion',str(root),str(root.parent/'02_STORYBOARD.md'),'--final','--report-dir',str(out)],cwd=root,stdout=sys.stdout,stderr=sys.stderr)\n            if proc.returncode:return blocked('Existing final gate failed',proc.returncode)\n"
+      },
+      {
+        "old": "\ndef main():\n",
+        "new": "\ndef quiet_render(a):\n    import contextlib\n    root=Path(a.root).resolve()\n    if not root.is_dir():raise ValueError('Existing host required')\n    folder=root/'out/render-logs'\n    if any(p.is_symlink() for p in (folder,*folder.parents)):raise ValueError('Unsafe render log directory')\n    folder.mkdir(parents=True,exist_ok=True)\n    log=folder/(datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')+'.log')\n    with log.open('w') as stream,contextlib.redirect_stdout(stream),contextlib.redirect_stderr(stream):\n        try:report,code=render(a.root,a.frames,a.full or a.candidate_full,a.preview_full,a.review_1080,a.candidate_full)\n        except (OSError,ValueError) as exc:report={'result':'BLOCKED','errors':[str(exc)],'publish_ready':False};code=1\n        stream.write(json.dumps(report,indent=2)+'\\n')\n    if a.out:Path(a.out).write_text(json.dumps(report,indent=2)+'\\n')\n    execution=report.get('execution',{});duration=report.get('render_output',{}).get('encoded_duration_seconds','unknown')\n    output=execution.get('output_file','none');receipt=('out/render-receipts/'+execution['execution_id']+'.json') if execution.get('execution_id') else 'none'\n    error=(' | '+str(report.get('errors',['blocked'])[0]).replace('\\n',' ')[:220]) if code and report.get('errors') else ''\n    print(str(report.get('result','FAIL'))+' | duration='+str(duration)+'s | output='+str(output)+' | receipt='+receipt+' | log='+str(log)+error)\n    return code\n\ndef main():\n"
+      },
+      {
+        "old": "    try:\n        if a.review_1080 and a.command != \"render\":raise ValueError(\"--review-1080 is a render-only explicit selection\")\n",
+        "new": "    try:\n        if a.command == \"render\":return quiet_render(a)\n        if a.review_1080 and a.command != \"render\":raise ValueError(\"--review-1080 is a render-only explicit selection\")\n"
+      }
+    ]
+  }
+}

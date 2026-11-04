@@ -1,0 +1,40 @@
+{
+  "SYSTEM/distribution.py": [
+    {
+      "old": "'TOOLCHAIN/RELEASE.json','TOOLCHAIN/SYSTEM/assets/shared/STYLE_REFERENCE/Motion_Study_30s_1080.mp4'",
+      "new": "'TOOLCHAIN/RELEASE.json','TOOLCHAIN/SYSTEM/assets/shared/STYLE_REFERENCE/REFERENCE.json'"
+    },
+    {
+      "old": "    if digest(result['TOOLCHAIN/SYSTEM/assets/shared/STYLE_REFERENCE/Motion_Study_30s_1080.mp4'])!=reference['video_sha256']:raise ValueError('Actual motion reference changed/missing')",
+      "new": "    local=reference.get('video_path_in_portable_kit')\n    if not isinstance(local,str) or '\\\\' in local:raise ValueError('Unsafe motion reference path')\n    rp=PurePosixPath(local)\n    if rp.is_absolute() or len(rp.parts)!=2 or rp.parts[0]!='STYLE_REFERENCE' or rp.suffix.lower()!='.mp4' or rp.as_posix()!=local:raise ValueError('Unsafe motion reference path')\n    member='TOOLCHAIN/SYSTEM/assets/shared/'+local\n    videos=[n for n in result if n.startswith('TOOLCHAIN/SYSTEM/assets/shared/STYLE_REFERENCE/') and n.lower().endswith('.mp4')]\n    if videos!=[member] or not result.get(member) or digest(result[member])!=reference.get('video_sha256'):raise ValueError('Actual single motion reference changed/missing')"
+    }
+  ],
+  "SYSTEM/unified_workflow.py": [
+    {
+      "old": "get('STYLE_REFERENCE/Motion_Study_30s_1080.mp4')",
+      "new": "get(ref.get('video_path_in_portable_kit',''))"
+    }
+  ],
+  "SYSTEM/manager.py": [
+    {
+      "old": "'benchmark_sha256':'f16594add9d89eac92b440d2fbe298508a905b079b6e2c70cbf6f1287fc937c8'",
+      "new": "'benchmark_sha256':json.loads(out.get(role+'/STYLE_REFERENCE/REFERENCE.json',b'{}')).get('video_sha256')"
+    }
+  ],
+  "SYSTEM/config/shared/OWNER_PREFERENCES.json": [
+    {
+      "old": "f16594add9d89eac92b440d2fbe298508a905b079b6e2c70cbf6f1287fc937c8",
+      "new": "1315e1af52bb116e28db18b5412c7ce30a78eb43e7d8c1d70a224eb4afa1f747"
+    }
+  ],
+  "SYSTEM/scripts/python/commercial_motion.py": [
+    {
+      "old": "de01450ecf5bd251c2042a0569feddb20001112b34d38a51fdaf219012533f02",
+      "new": "1315e1af52bb116e28db18b5412c7ce30a78eb43e7d8c1d70a224eb4afa1f747"
+    },
+    {
+      "old": "COMMERCIAL_MOTION_REFERENCE/Commercial_Motion_30s_540.mp4",
+      "new": "STYLE_REFERENCE/Twilio-CEP.mp4"
+    }
+  ]
+}

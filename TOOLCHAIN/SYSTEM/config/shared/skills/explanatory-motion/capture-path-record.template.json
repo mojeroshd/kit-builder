@@ -1,0 +1,95 @@
+{
+  "record_version": "0.1.0",
+  "status": "DRAFT_NOT_RUN",
+  "purpose": "EVIDENCE_POINTERS_ONLY_NOT_GATE_OR_SOURCE_OF_CLAIMS",
+  "run_key_ref": null,
+  "authoritative_motion_plan_ref": "src/data/motion-plan.json",
+  "artifacts": [
+    {
+      "role": "source_or_diagnostic_frames",
+      "artifact_ref": null,
+      "artifact_or_sequence_manifest_sha256": null,
+      "status": "NOT_RUN",
+      "source_bundle_lock_props_hash_refs": [],
+      "render_command_or_api_ref": null,
+      "runner_code_hash_ref": null,
+      "clock_fps_frame_origin_refs": [],
+      "capture": {
+        "remotion_version_observed": null,
+        "node_os_refs": [],
+        "browser_mode_observed": null,
+        "browser_build_observed": null,
+        "viewport_dpr_scale_ref": null,
+        "gl_backend_observed": null,
+        "concurrency_observed": null,
+        "parallel_encoding_active": null,
+        "shared_memory_capture_active": null,
+        "effective_capture_path": null,
+        "requested_image_format_quality_ref": null,
+        "confirming_log_refs": []
+      },
+      "color": {
+        "pix_fmt": null,
+        "bit_depth": null,
+        "color_range": null,
+        "color_space": null,
+        "color_primaries": null,
+        "color_transfer": null,
+        "alpha_premultiplication_background_ref": null,
+        "conversion_command_ref": null,
+        "decode_command_version_ref": null,
+        "decoded_comparison_domain": null
+      },
+      "same_render_input_relationship": {
+        "status": "UNVERIFIED",
+        "related_artifact_ref": null,
+        "actual_consumed_source_frames_proof_refs": []
+      }
+    },
+    {
+      "role": "delivered_video",
+      "artifact_ref": null,
+      "artifact_or_sequence_manifest_sha256": null,
+      "status": "NOT_RUN",
+      "source_bundle_lock_props_hash_refs": [],
+      "render_command_or_api_ref": null,
+      "runner_code_hash_ref": null,
+      "clock_fps_frame_origin_refs": [],
+      "capture": {
+        "remotion_version_observed": null,
+        "node_os_refs": [],
+        "browser_mode_observed": null,
+        "browser_build_observed": null,
+        "viewport_dpr_scale_ref": null,
+        "gl_backend_observed": null,
+        "concurrency_observed": null,
+        "parallel_encoding_active": null,
+        "shared_memory_capture_active": null,
+        "effective_capture_path": null,
+        "requested_image_format_quality_ref": null,
+        "confirming_log_refs": []
+      },
+      "color": {
+        "pix_fmt": null,
+        "bit_depth": null,
+        "color_range": null,
+        "color_space": null,
+        "color_primaries": null,
+        "color_transfer": null,
+        "alpha_premultiplication_background_ref": null,
+        "conversion_command_ref": null,
+        "decode_command_version_ref": null,
+        "decoded_comparison_domain": null
+      },
+      "same_render_input_relationship": {
+        "status": "UNVERIFIED",
+        "related_artifact_ref": null,
+        "actual_consumed_source_frames_proof_refs": []
+      }
+    }
+  ],
+  "AI2_self_QA": "NOT_RUN",
+  "AI1_actual_media_review": "NOT_PERFORMED",
+  "user_scope_approval_ref": null,
+  "publish_ready": false
+}

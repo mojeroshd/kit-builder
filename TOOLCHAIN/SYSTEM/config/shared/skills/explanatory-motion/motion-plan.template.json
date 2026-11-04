@@ -1,0 +1,214 @@
+{
+  "schema_version": "motion-plan-0.1",
+  "profile": "explanatory-dark-gold@0.1.0",
+  "status": "DRAFT",
+  "run_key": "RUN-PLACEHOLDER",
+  "windows": {
+    "REPLACE_WITH_COMPOSITION_KEY": {
+      "span_ids": [],
+      "claim_refs": [],
+      "source_refs": [],
+      "relation": "transfer",
+      "expected_inference": "REPLACE_WITH_SUPPORTED_INFERENCE",
+      "encoding_risk": "REPLACE_WITH_MISREADING_RISK",
+      "necessary_text": [],
+      "motion_intervals": [],
+      "holds": [],
+      "direction_version": "0.2.0",
+      "entities": [
+        {
+          "id": "receipt",
+          "role": "source document"
+        },
+        {
+          "id": "treasury",
+          "role": "destination institution"
+        }
+      ],
+      "local_duration_frames": null,
+      "verb": {
+        "id": "transfer",
+        "meaning": "REPLACE_WITH_SUPPORTED_RELATION",
+        "before": "Receipt is outside the destination.",
+        "action": "Receipt crosses the supported boundary.",
+        "after": "Destination receives the receipt.",
+        "identity_tracks": [
+          {
+            "entity_id": "receipt",
+            "cues": [
+              "same document contour and category marker"
+            ]
+          }
+        ],
+        "invariants": [
+          "Locked category, scope, value, unit, source and span ids remain unchanged."
+        ],
+        "supported_by": [],
+        "unsupported_inferences": [
+          "Not a quantity animation, proof of earmarking or proof that only gasoline is taxed."
+        ]
+      },
+      "attention": [],
+      "misreading_test": {
+        "status": "NOT_RUN",
+        "expected_takeaway": "Receipt reaches general Treasury.",
+        "wrong_inference": "Receipt is automatically reserved for highways.",
+        "not_proven": "Amounts, appropriation mechanics and legal approval are not established by movement alone.",
+        "human_evidence_refs": []
+      },
+      "scene_grammar": {
+        "id": "tracked-transfer",
+        "layout": "Origin and destination on one track.",
+        "why_this_layout": "REPLACE_WITH_SUPPORTED_LAYOUT_REASON",
+        "answer_scope": "outcome",
+        "chooser": {
+          "status": "not_applicable"
+        },
+        "stable_anchor": "Same document contour and marker.",
+        "before_state": "Receipt at source.",
+        "after_state": "Same receipt at destination.",
+        "provenance_map": []
+      },
+      "reveal_plan": [
+        {
+          "entity_id": "receipt",
+          "role": "source document",
+          "first_visible_frame": null,
+          "fully_visible_frame": null,
+          "visibility_semantics": "expose",
+          "reason_now": "REPLACE_WITH_NARRATIVE_REASON",
+          "span_ids": [],
+          "claim_refs": [],
+          "source_refs": [],
+          "must_not_imply": [
+            "Not real creation or an unsupported institutional claim."
+          ],
+          "protected_entities": [
+            "treasury"
+          ]
+        },
+        {
+          "entity_id": "treasury",
+          "role": "destination",
+          "first_visible_frame": null,
+          "fully_visible_frame": null,
+          "visibility_semantics": "expose",
+          "reason_now": "REPLACE_WITH_NARRATIVE_REASON",
+          "span_ids": [],
+          "claim_refs": [],
+          "source_refs": [],
+          "must_not_imply": [
+            "Not real creation or an unsupported institutional claim."
+          ],
+          "protected_entities": []
+        }
+      ],
+      "presentation_events": [
+        {
+          "start": null,
+          "end": null,
+          "target_id": "receipt",
+          "origin_id": "receipt",
+          "operation": "reveal",
+          "meaning": "REPLACE_WITH_SUPPORTED_EVENT_MEANING",
+          "why_now": "Recognize source before transfer.",
+          "claim_refs": [],
+          "must_not_imply": [
+            "No invented chooser, quantity or legal act."
+          ]
+        },
+        {
+          "start": null,
+          "end": null,
+          "target_id": "treasury",
+          "origin_id": "treasury",
+          "operation": "reveal",
+          "meaning": "REPLACE_WITH_SUPPORTED_EVENT_MEANING",
+          "why_now": "Destination must be legible before arrival.",
+          "claim_refs": [],
+          "must_not_imply": [
+            "No invented chooser, quantity or legal act."
+          ]
+        },
+        {
+          "start": null,
+          "end": null,
+          "target_id": "receipt",
+          "origin_id": "receipt",
+          "operation": "move",
+          "meaning": "REPLACE_WITH_SUPPORTED_EVENT_MEANING",
+          "why_now": "Show transfer after both endpoints are understood.",
+          "claim_refs": [],
+          "must_not_imply": [
+            "No invented chooser, quantity or legal act."
+          ]
+        }
+      ],
+      "clock": "narration-window-local",
+      "story_motion": {
+        "focal_entity": "receipt",
+        "visible_action": "Receipt crosses the supported boundary.",
+        "why_motion_explains": "REPLACE_WITH_WHY_ACTION_EXPLAINS_CLAIM",
+        "text_role": "REPLACE_WITH_SUPPORTING_LABELS_ONLY",
+        "continuity": "REPLACE_WITH_IDENTITY_AND_PAYOFF_CONTINUITY",
+        "silent_story": {
+          "claim": "REPLACE_WITH_SUPPORTED_INFERENCE",
+          "concepts": [],
+          "visible_evidence": [
+            {
+              "entity": "receipt",
+              "change": "REPLACE_WITH_VISIBLE_EXPLANATORY_STATE_CHANGE"
+            }
+          ],
+          "likely_misreading": "REPLACE_WITH_PLAUSIBLE_WRONG_INFERENCE",
+          "disambiguation": "REPLACE_WITH_VISIBLE_CORRECTION",
+          "necessary_labels": [],
+          "narration_only_details": []
+        },
+        "craft": {
+          "policy": "ledger.commercial-motion.v1",
+          "beat_id": "REPLACE_WITH_PLANNED_BEAT_ID",
+          "before": "",
+          "after": "",
+          "illustration": "",
+          "label_safe_zone": "",
+          "depth_decision": "",
+          "transition_causality": "",
+          "attention_progression": "",
+          "fps": null,
+          "local_frame_range": [
+            0,
+            null
+          ],
+          "primary_action": {
+            "start": null,
+            "end": null,
+            "kind": null,
+            "entity": null,
+            "action": null,
+            "what_changes": "",
+            "why_not_decorative": ""
+          },
+          "earned_hold_reason": ""
+        }
+      }
+    }
+  },
+  "sample_approval": {
+    "status": "PENDING",
+    "binding_version": "0.2.0",
+    "profile": "explanatory-dark-gold@0.1.0",
+    "run_key": null,
+    "sample_file": null,
+    "sample_sha256": null,
+    "source_baseline_sha256": null,
+    "scope": null,
+    "approved_by": null
+  },
+  "direction_version": "0.2.0",
+  "stagecraft_version": "0.1.0",
+  "visual_direction_policy": "ledger.story-motion.v1",
+  "silent_comprehension_policy": "ledger.silent-comprehension.v1",
+  "concept_vocabulary": [],
+  "commercial_motion_policy": "ledger.commercial-motion.v1"
+}

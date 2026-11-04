@@ -1,0 +1,72 @@
+{
+  "schema": "ledger.production-state.v1",
+  "state": "TIMING_ACCEPTED",
+  "updated_at": "2026-11-03T00:47:55Z",
+  "writer": "audio owner-confirm",
+  "evidence": {
+    "04_REMOTION_EPISODE/out/owner-listening/RECORD.json": "8f21016711a765dc26e5dfda5b8a71f4c0e4bf6f27312ab433da46e9400a352d",
+    "04_REMOTION_EPISODE/src/data/timing.json": "ed1a54367e7f47e2a47f3af536ab1b1a6170c245e8037e35ba4297f24131c974",
+    "04_REMOTION_EPISODE/public/audio/narration.wav": "f082dc734c22652f0281efa22b2d43212c224c9a27148b7be6044c1962d90f6a",
+    "04_REMOTION_EPISODE/out/owner-listening/LISTENING_CHECKPOINTS.json": "71978d00c1fe77e429faf69027f8b8f81287ef4aa9de36a643b27808f870bf9a",
+    "FRONT/draft-EP2_R2a/script.md": "32def8f2821c904d9d110892bc358aea25e458123ca6b63407de9de1cd49f72e",
+    "AUDIO_HANDOFF/NARRATION_SCRIPT.txt": "ce74dce177e2baa4f50a7d0f72f977631a601a4ec3cae9162e98c7bcfed709cf",
+    "FRONT/draft-EP2_R2a/script.text-lock.json": "83ec7adb83d68f5f7e3fcd615be477c76c4661f6fb9046f84a82e64a2e2337cc",
+    "AUDIO_HANDOFF/NARRATION_EXPORT.json": "78b2178b454d58caa976078ae8259b195f6021d1e0e5d05b64a71fdaea342911",
+    "audio/owner/narration_master.wav": "f082dc734c22652f0281efa22b2d43212c224c9a27148b7be6044c1962d90f6a",
+    "04_REMOTION_EPISODE/out/owner-listening/timing_report.imported.json": "59cacc5305127c9500b697ac41cf46e7ff28a67d6bb83ce4c8cc5d1ca15fb944"
+  },
+  "counters": {
+    "alignment_runs": 1
+  },
+  "extra": {
+    "master_sha256": "f082dc734c22652f0281efa22b2d43212c224c9a27148b7be6044c1962d90f6a",
+    "master_duration_seconds": 395.96,
+    "host": "04_REMOTION_EPISODE",
+    "fps": 30,
+    "shot_segmentation": "sentence spans; old four-shot run archived",
+    "blocked_shots": []
+  },
+  "history": [
+    {
+      "at": "2026-11-03T00:01:06Z",
+      "state": "WAITING_OWNER_AUDIO",
+      "command": "audio owner-export"
+    },
+    {
+      "at": "2026-11-03T00:30:45Z",
+      "state": "AUDIO_ACCEPTED",
+      "command": "audio owner-intake"
+    },
+    {
+      "at": "2026-11-03T00:31:02Z",
+      "state": "LISTENING_REVIEW_PENDING",
+      "command": "audio owner-align"
+    },
+    {
+      "at": "2026-11-03T00:47:04Z",
+      "state": "WAITING_OWNER_AUDIO",
+      "command": "audio owner-export"
+    },
+    {
+      "at": "2026-11-03T00:47:24Z",
+      "state": "WAITING_OWNER_AUDIO",
+      "command": "owner-directed sentence-shot segmentation"
+    },
+    {
+      "at": "2026-11-03T00:47:25Z",
+      "state": "AUDIO_ACCEPTED",
+      "command": "audio owner-intake"
+    },
+    {
+      "at": "2026-11-03T00:47:35Z",
+      "state": "LISTENING_REVIEW_PENDING",
+      "command": "audio owner-align"
+    },
+    {
+      "at": "2026-11-03T00:47:55Z",
+      "state": "TIMING_ACCEPTED",
+      "command": "audio owner-confirm"
+    }
+  ],
+  "seal": "9bbd2662780d3fc4f581c618965b0baecdf0ff361234903e57c5684eb16f852f"
+}

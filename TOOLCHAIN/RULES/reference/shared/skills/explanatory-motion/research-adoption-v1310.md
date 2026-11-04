@@ -1,0 +1,9 @@
+# Selective upstream adoption — v13.10
+
+Reviewed remotion-dev/skills at commit 7ba4dcf8ebe1626b00baa41e1f2478113719b60b. Complete tree/inventory downloaded: 279 files, zero fetch failures; 169 Markdown paths / 85 byte-distinct documents. All inventory headings screened; relevant guides read in detail. Not every implementation or asset was read line-by-line, executed or rendered. Release evidence includes the original download hash ledger. This is documentation/source inspection, not universal API compatibility or upstream quality certification.
+
+Adopt guidance: same-component connected scenes; bounded Studio presentation controls; semantic SVG continuity; local deterministic effects with lifecycle/cache contract; asset readiness and preview-scale measurement; perceptual zoom candidate; transition clock accounting; stable/source-bound map routes and attribution.
+
+Do not adopt wholesale: upstream version bump; inline-style rewrite of protected runtime/data; external runtime installation; wall-clock animation; canvas nesting on Chrome 153; blanket attribution removal; largest-route-segment truncation; provider modern map as historical evidence; ElevenLabs/TTS workflow changes; silence trimming of locked spans; preview-only replacing explicit requested output/AI1 review. Existing core contracts take precedence.
+
+Other skills (SaaS, multimedia, voiceover, transcription, 3D, upgrade, transparent export) are optional future references, not activated features here. Load only when requested and separately scoped. Use official version-specific docs for exact implementation; do not copy the entire upstream prompt into every run. Recheck commit/version before an upgrade. API/math observations are in the evidence file; real Studio/effect/scene/map render integrations remain NOT_PERFORMED.

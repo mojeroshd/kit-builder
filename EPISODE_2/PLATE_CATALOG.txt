@@ -1,0 +1,37 @@
+PLATE CATALOG — choose by what the plate actually depicts.
+Owner-cleared plates (restrictions and artwork review still apply):
+bg_desk_dark_full | dark desk surface | best use: shared neutral background
+bg_map_europe_full | Europe map | best use: Europe geography; no unsupported routes
+bg_map_table_full | map table background | best use: geography; review embedded labels
+bld_bank_default_34 | classical bank building | best use: banks and banking
+bld_government_default_34 | government building | best use: government and regulation; flags masked
+bld_match_factory_34 | match factory | best use: match manufacturing
+doc_certificate_blank_front | blank certificate | best use: authored certificate text
+doc_contract_blank_front | blank contract | best use: authored agreement or court quotation
+doc_ledger_open_34 | open blank ledger | best use: authored accounting and licensing
+inst_balance_default_34 | brass balance scales | best use: legal balance or comparison
+inst_gauge_empty_front | empty gauge | best use: sourced quantitative comparison
+inst_timeline_blank_front | blank timeline rail | best use: sourced date timeline
+inst_vault_closed_34 | closed vault | best use: secured assets, not evidence of an actual vault
+inst_vault_open_34 | open vault | best use: secured assets, not evidence of an actual vault
+money_banknotes_blank_34 | stack of banknotes | best use: schematic money where supported, not a cash-only claim
+money_coins_stack_34 | stack of coins | best use: schematic money where supported
+obj_column_broken_front | broken column | best use: explicit break or damage metaphor
+obj_column_intact_front | intact column | best use: intact structure metaphor
+
+Registered but NOT owner-cleared: pending key inspection / artwork review. Included for availability, not as approval.
+bg_map_atlantic_full | Atlantic map | best use: transatlantic context; inspect labels | pending key inspection
+bld_chemical_works_34 | chemical works | best use: chemical industry | pending key inspection
+bld_company_office_34 | company office | best use: corporate offices and control | pending key inspection
+bld_refinery_oil_34 | oil refinery | best use: oil industry | pending key inspection
+doc_patent_drawing_front | blank patent document | best use: authored patents and patent rights | pending key inspection
+doc_ration_book_blank_front | blank ration book | best use: authored rationing fields | pending key inspection
+fig_person_banker_34 | period banker figure | best use: schematic banking | owner supplied replacement; review artwork before use
+fig_person_investor_34 | period investor figure | best use: schematic investor | owner supplied replacement; review artwork before use
+fig_person_worker_34 | period worker figure | best use: schematic workers | owner supplied replacement; review artwork before use
+obj_civilian_car_unmarked_34 | civilian car | best use: civilian motoring or tire rationing | pending key inspection
+obj_file_folder_blank_34 | blank file folder | best use: authored case files | pending key inspection
+obj_gas_can_unmarked_34 | fuel can | best use: gasoline and rationing | pending key inspection
+obj_judge_gavel_unmarked_34 | judge’s gavel | best use: court, legal authority, legal rights | pending key inspection
+obj_rubber_bale_unmarked_34 | unmarked bale of rubber | best use: rubber supply or synthetic rubber context | pending key inspection
+obj_tire_unmarked_34 | unmarked tire | best use: tires, tire rationing and rubber | pending key inspection

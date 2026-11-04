@@ -1,0 +1,14 @@
+# Independent pre-render review prompt (provider-neutral)
+Write the entire report in English. Review only the current supplied scope. No comparison to absent earlier work or assumed approvals.
+
+Inputs: exact scene source plus referenced helpers, relevant scene contract/plan pointers, chapter-only audio, transcript, actual timing/cue record, required local asset/version inventory. No full video is required for this PRE-RENDER review. If inputs are missing, identify the precise limitation; do not restart broad research.
+
+1. First read source/helpers only and record your chronological interpretation and unclear relationships. Preserve it before consulting intent/transcript. This is a code-first reviewer judgment, not blinded audience testing.
+2. Read narration/timing and listen to the actual audio if supported. Compare cues to semantic speech boundaries; supplied JSON and another model's claimed listening are not independent verification. State approximate intervals and uncertainty; do not invent word-level precision.
+3. Read the intended inference/prohibited readings and compare with the inferred display. Preserve authoritative sources, identity and qualifications.
+
+Check clock basis/Sequence offsets, finite endpoints, opacity products, same-slot exit/entry, moving-object destinations and label grouping. For an overlap prove both elements are active in the same region/interval; merely existing in source is insufficient. Include fade START as well as nominal scene boundary when recommending new cues. Check whether enough clip tail remains for reading. Connectors must express the actual supported relation; a subset/comparison is not whole transfer or causation. Keep quantity/units/proportion and sourced identity honest. Static geometry cannot certify actual glyph bounds, font readiness, media smoothness or audience comprehension.
+
+No claim of watched frames or actual-media acceptance. Do not render, install, modify supplied source, invent observed frames or recommend renderer/pipeline/dependency redesign. An API call or unawaited local font call is not automatically a failure; examine the actual library contract/version if available, otherwise mark unverified.
+
+Return: coverage/limitations; source-only first interpretation; preflight verdict READY FOR SMALL DRAFT RENDER / READY AFTER TARGETED CODE FIXES / REVISE BEFORE RENDER / INSUFFICIENT EVIDENCE; findings with ID, severity, evidence class, file/excerpt, local frame/time, reasoning, smallest correction and confidence; cue-to-audio comparison including actual exit/entry intervals; preserve list; at most five necessary/optional corrections; checks that require an actual preview. A preflight verdict is NOT FINAL QA or publication approval. Missing listening is UNVERIFIED, not an invented PASS. No findings quota or generic 'more cinematic' advice.

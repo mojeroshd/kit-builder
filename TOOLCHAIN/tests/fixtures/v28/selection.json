@@ -1,0 +1,34 @@
+{
+  "sha256": "1315e1af52bb116e28db18b5412c7ce30a78eb43e7d8c1d70a224eb4afa1f747",
+  "bytes": 5626339,
+  "reference": "STYLE_REFERENCE/Twilio-CEP.mp4",
+  "removed_sources": [
+    "SYSTEM/assets/shared/COMMERCIAL_MOTION_REFERENCE/CONTACT_SHEET.jpg",
+    "SYSTEM/assets/shared/COMMERCIAL_MOTION_REFERENCE/Commercial_Motion_30s_540.mp4",
+    "SYSTEM/assets/shared/COMMERCIAL_MOTION_REFERENCE/HISTORICAL_ART_DIRECTION.md",
+    "SYSTEM/assets/shared/COMMERCIAL_MOTION_REFERENCE/HISTORICAL_PROVENANCE.json",
+    "SYSTEM/assets/shared/COMMERCIAL_MOTION_REFERENCE/HISTORICAL_TEST_RESULTS.json",
+    "SYSTEM/assets/shared/COMMERCIAL_MOTION_REFERENCE/README.md",
+    "SYSTEM/assets/shared/COMMERCIAL_MOTION_REFERENCE/TRANSITION_CONTACT.jpg",
+    "SYSTEM/assets/shared/COMMERCIAL_MOTION_REFERENCE/study-source.html.txt",
+    "SYSTEM/assets/shared/STYLE_REFERENCE/Motion_Study_30s_1080.mp4",
+    "SYSTEM/assets/shared/STYLE_REFERENCE/study-source.tsx"
+  ],
+  "owner_preferences_old_hash": "f16594add9d89eac92b440d2fbe298508a905b079b6e2c70cbf6f1287fc937c8",
+  "owner_preferences_new_hash": "1315e1af52bb116e28db18b5412c7ce30a78eb43e7d8c1d70a224eb4afa1f747",
+  "retired_or_replaced_original_sources": [
+    "SYSTEM/assets/shared/COMMERCIAL_MOTION_REFERENCE/CONTACT_SHEET.jpg",
+    "SYSTEM/assets/shared/COMMERCIAL_MOTION_REFERENCE/Commercial_Motion_30s_540.mp4",
+    "SYSTEM/assets/shared/COMMERCIAL_MOTION_REFERENCE/HISTORICAL_ART_DIRECTION.md",
+    "SYSTEM/assets/shared/COMMERCIAL_MOTION_REFERENCE/HISTORICAL_PROVENANCE.json",
+    "SYSTEM/assets/shared/COMMERCIAL_MOTION_REFERENCE/HISTORICAL_TEST_RESULTS.json",
+    "SYSTEM/assets/shared/COMMERCIAL_MOTION_REFERENCE/README.md",
+    "SYSTEM/assets/shared/COMMERCIAL_MOTION_REFERENCE/TRANSITION_CONTACT.jpg",
+    "SYSTEM/assets/shared/COMMERCIAL_MOTION_REFERENCE/study-source.html.txt",
+    "SYSTEM/assets/shared/STYLE_REFERENCE/Motion_Study_30s_1080.mp4",
+    "SYSTEM/assets/shared/STYLE_REFERENCE/README.md",
+    "SYSTEM/assets/shared/STYLE_REFERENCE/REFERENCE.json",
+    "SYSTEM/assets/shared/STYLE_REFERENCE/actual-video-contact.png",
+    "SYSTEM/assets/shared/STYLE_REFERENCE/study-source.tsx"
+  ]
+}

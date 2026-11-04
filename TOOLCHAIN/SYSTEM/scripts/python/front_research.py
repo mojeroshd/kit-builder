@@ -1,0 +1,121 @@
+"""Front research orchestration; native collector/scoring and all source gates retained.
+No thresholds changed. Planning is offline; execution is explicitly consented.
+"""
+from front_common import *
+import csv,io,sys,subprocess,sqlite3,zipfile,importlib,contextlib,importlib.metadata as metadata
+TOOL='TOOLS/youtube-outlier-research-v1.10.1/'
+DEPS={'typer':'typer','langdetect':'langdetect','requests':'requests','PyYAML':'yaml','python-dotenv':'dotenv'}
+def dependencies():
+ bundled=ROOT.parent/'test-deps'
+ if bundled.is_dir() and str(bundled) not in sys.path:sys.path.insert(0,str(bundled))
+ rows=[]
+ for name,module in DEPS.items():
+  try:importlib.import_module(module);rows.append({'package':name,'version':metadata.version(name),'status':'PASS'})
+  except (ImportError,metadata.PackageNotFoundError) as e:rows.append({'package':name,'status':'MISSING','error':str(e)})
+ return {'status':'PASS' if all(r['status']=='PASS' for r in rows) else 'MISSING','packages':rows,'skipped':0}
+def setup(fetch=False):
+ d=dependencies()
+ if d['status']=='PASS':return d
+ require(fetch,'Missing Python dependencies; front setup --fetch explicitly authorizes pip download (size depends on platform/wheel cache; no model/browser downloads).')
+ req=ROOT/'SYSTEM/config/shared/front-requirements.lock'
+ subprocess.run([sys.executable,'-m','pip','install','--target',str(ROOT.parent/'test-deps'),'-r',str(req),'--disable-pip-version-check'],check=True)
+ importlib.invalidate_caches();d=dependencies();require(d['status']=='PASS','Dependency self-check failed after install');return d
+
+def tool():
+ require(dependencies()['status']=='PASS','Run front setup --verify / --fetch first')
+ sys.path.insert(0,str(ROOT))
+ from SYSTEM.front_build import research_files
+ files=research_files(ROOT)
+ require(files,'Pinned research tool assets missing');digest=sha(encode({n:sha(b) for n,b in files.items()}));dest=ROOT.parent/'.front-tool-cache'/digest
+ publish_dir(dest,files);src=str(dest/'src')
+ if src not in sys.path:sys.path.insert(0,src)
+ return dest,digest
+
+def bind(root,pack):
+ from front_text import ledger
+ import research_bridge as B
+ c=project(root);result=B.inspect_pack(pack,expected_run_key=c['run_key'],require_native=True,project_root=root)
+ raw=Path(pack).read_bytes()
+ with zipfile.ZipFile(pack) as z:
+  names=[n for n in z.namelist() if n.startswith('Episode_Claim_Ledger_') and n.endswith('.csv')];require(len(names)==1,'One original ledger required');old={r['claim_id']:r for r in csv.DictReader(io.StringIO(z.read(names[0]).decode('utf-8-sig')))}
+ for q in ledger(root,c)['claims']:
+  require(q['claim_id'] in old,'New claim absent from verified research pack: '+q['claim_id']);a=old[q['claim_id']]
+  require(q['text']==a['claim'] and B.evidence_status(q['evidence_status'])==B.evidence_status(a['evidence_status']) and q['limitations']==a.get('limitations',''),'Research claim wording/status/limitation mismatch: '+q['claim_id'])
+  require(';'.join(q['source']['refs'])==a.get('source_refs','') and q['source']['urls']==[x.strip() for x in a.get('source_urls','').split(';') if x.strip()] and q['source']['locator']==a.get('source_locator',''),'Research source mismatch: '+q['claim_id'])
+ name='FRONT/research-'+sha(raw)[:20];publish_dir(Path(root)/name,{'EpisodePack.zip':raw,'INSPECTION.json':encode(result)})
+ c['front_research']={'file':name+'/EpisodePack.zip','sha256':sha(raw),'ledger_sha256':c['front_ledger']['sha256']};atomic(Path(root)/'PROJECT.json',encode(c))
+ from front_safety import finish_stage
+ return finish_stage(root,'research',{'status':'VERIFIED_NATIVE_RESEARCH','binding':c['front_research']})
+def require_research(root):
+ import research_bridge as B
+ c=project(root);ref=c.get('front_research',{});p=safe(root,ref.get('file'));require(sha(p.read_bytes())==ref.get('sha256') and ref.get('ledger_sha256')==c['front_ledger']['sha256'],'Original research changed; bind current native EpisodePack')
+ return B.inspect_pack(p,expected_run_key=c['run_key'],require_native=True,project_root=root)
+
+def reservation(cfg):
+ # All conversions/caps come from the native shared quota module, never a second
+ # guessed endpoint-cost table. Combined owner budget does not transfer buckets.
+ from yt_outlier.quota import quota_model,pool_budget,bucket_budget,search_in_pool
+ caps={'general_pool_units':pool_budget(cfg),'search_bucket_units':bucket_budget(cfg,'search')}
+ return {'model':quota_model(cfg),'caps':caps,'units':caps['general_pool_units']+(0 if search_in_pool(cfg) else caps['search_bucket_units'])}
+
+def plan(root,config):
+ project(root);dest,digest=tool()
+ from yt_outlier.config import load_config
+ from yt_outlier.db import Database
+ from yt_outlier.workflow import quota_estimate_with_usage
+ config=Path(config).absolute();require(config.is_relative_to(Path(root).absolute()),'Keep config inside project for reset recovery');safe(root,config.relative_to(Path(root).absolute()).as_posix())
+ cfg=load_config(config)
+ base=Path(root).absolute()
+ for field in ('database_path','export'):
+  name=cfg[field] if field=='database_path' else cfg['export']['directory']
+  target=Path(name);target=target if target.is_absolute() else base/target
+  target=target.absolute();require(target.is_relative_to(base),'Research DB/export paths must be inside the project');safe(root,target.relative_to(base).as_posix(),False)
+  if field=='database_path':cfg[field]=str(target)
+  else:cfg['export']['directory']=str(target)
+ db=Database(cfg['database_path']);db.init();estimate=quota_estimate_with_usage(db,cfg)
+ budget=reservation(cfg)
+ doc={'schema':'timeledger.research-plan.v1','config':config.relative_to(Path(root).absolute()).as_posix(),'config_sha256':sha(config.read_bytes()),'tool_sha256':digest,'estimate':estimate,'reservation_units':budget['units'],'quota_reservation':budget,'key_env':cfg['api_key_env'],'env_location':(config.parent.relative_to(Path(root).absolute())/'.env').as_posix(),'network_calls':0,'thresholds':cfg['filters'],'api':'YouTube Data API v3; no key needed for this plan/offline DB analysis','scope':'One native run, no auto-resume/retry; full configured pool reserved against one fresh owner grant, not per-request prices.'}
+ atomic(Path(root)/'FRONT/RESEARCH_PLAN.json',encode(doc))
+ from front_safety import finish_stage
+ return finish_stage(root,'research',doc)
+
+def round_state(root):
+ p=Path(root)/'FRONT/RESEARCH_ROUNDS.json';d=load(p) if p.exists() else {'schema':'timeledger.research-rounds.v1','rounds':[]};empty=0
+ for row in reversed(d['rounds']):
+  if not row.get('completed'):continue
+  if row.get('qualified')==0:empty+=1
+  else:break
+ if empty>=2:d['warning']='No qualifying outlier in two completed rounds: demand is NOT ESTABLISHED. Offer EDITORIAL_TEST; only the owner may explicitly select it. Another research run still requires a fresh scoped consent and quota.'
+ else:d.pop('warning',None)
+ require(not any(r.get('status')=='IN_PROGRESS' for r in d['rounds']),'Unfinished round: inspect native DB/doctor first; do not retry automatically')
+ return d
+
+def run(root):
+ from front_safety import require_consent,finish_stage
+ c=project(root);history=round_state(root);grant=require_consent(root);p=safe(root,'FRONT/RESEARCH_PLAN.json');doc=load(p);config=safe(root,doc['config']);require(sha(config.read_bytes())==doc['config_sha256'],'Config changed after estimate; plan again')
+ dest,digest=tool();require(digest==doc['tool_sha256'],'Pinned tool changed after estimate; plan again')
+ require(grant['quota_units']>=doc['reservation_units']>0,'Fresh owner quota-unit grant must cover the configured native pool; no automatic overspend or multiday work')
+ gh=sha(encode(grant));require(not any(r.get('grant_sha256')==gh for r in history['rounds']),'Grant already reserved; no automatic retry')
+ from dotenv import load_dotenv
+ load_dotenv(config.parent/'.env',override=False);require(bool(os.getenv(doc['key_env'])),'Missing '+doc['key_env']+'; configure environment or .env beside research config; never put key in YAML/checkpoint')
+ from yt_outlier.config import load_config
+ cfg=load_config(config);dbpath=Path(cfg['database_path']);dbpath=dbpath if dbpath.is_absolute() else Path(root).absolute()/dbpath
+ with contextlib.closing(sqlite3.connect(dbpath)) as con:before={r[0] for r in con.execute('SELECT id FROM runs')}
+ row={'grant_sha256':gh,'plan_sha256':sha(p.read_bytes()),'reserved_units':doc['reservation_units'],'status':'IN_PROGRESS','completed':False}
+ import runlog
+ with runlog.project_lock(root):
+  history=round_state(root);require(not any(r.get('grant_sha256')==gh for r in history['rounds']),'Grant already reserved; no concurrent use');history['rounds'].append(row);atomic(Path(root)/'FRONT/RESEARCH_ROUNDS.json',encode(history))
+ require(reservation(cfg)==doc['quota_reservation'],'Native pool changed; plan again')
+ env={**os.environ,'PYTHONPATH':os.pathsep.join([str(dest/'src'),str(ROOT.parent/'test-deps')]),'PYTHONDONTWRITEBYTECODE':'1'}
+ result=subprocess.run([sys.executable,'-B','-m','yt_outlier','research','--config',str(config),'--yes'],env=env,capture_output=True,text=True,cwd=str(Path(root).absolute()))
+ # Never persist provider output/credentials in a public checkpoint. Native DB is authority.
+ with contextlib.closing(sqlite3.connect(dbpath)) as con:
+  ids=[r[0] for r in con.execute('SELECT id FROM runs') if r[0] not in before];require(len(ids)<=1,'Unexpected concurrent research runs; inspect native DB')
+  if ids:
+   rid=ids[0];status=con.execute('SELECT status FROM runs WHERE id=?',(rid,)).fetchone()[0];qualified=con.execute("SELECT COUNT(*) FROM run_videos WHERE run_id=? AND state='qualified'",(rid,)).fetchone()[0]
+  else:rid=None;status='NO_NATIVE_RUN';qualified=None
+ row.update({'status':status,'run_id':rid,'completed':status=='completed','qualified':qualified,'exit_code':result.returncode});atomic(Path(root)/'FRONT/RESEARCH_ROUNDS.json',encode(history))
+ if result.returncode:
+  from yt_outlier.api import redact_secrets
+  raise ValueError('Native research failed, exit '+str(result.returncode)+': '+redact_secrets(result.stderr[-5000:]))
+ return finish_stage(root,'research',{'status':status,'run_id':rid,'qualified':qualified,'next':'If two completed rounds are empty, warn demand NOT ESTABLISHED and offer owner EDITORIAL_TEST; no threshold changes or automatic retry'})

@@ -1,0 +1,22 @@
+{
+  "template": "ledger_compare",
+  "params": {
+    "left_label": "before",
+    "right_label": "after",
+    "left_rows": [
+      {
+        "label": "shares",
+        "value": "48.75"
+      }
+    ],
+    "right_rows": [
+      {
+        "label": "shares",
+        "value": "0.75"
+      }
+    ],
+    "unit": "USD"
+  },
+  "narration": "Shares fell from 48.75 to 0.75 USD",
+  "cue_word": "Shares"
+}

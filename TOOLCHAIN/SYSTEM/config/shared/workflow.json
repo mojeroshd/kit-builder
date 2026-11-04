@@ -1,0 +1,1069 @@
+{
+  "schema": "ledger.export-workflow.v1",
+  "status": "CONSOLIDATED_V25_FULL_WORKFLOW_SOURCE_ONLY_NOT_EXECUTION_APPROVAL",
+  "source_architecture": "Existing canonical production/research/audio routes; fresh projects use explicitly unauthenticated current scoped intent instead of mandatory signatures; legacy records preserved",
+  "stages": [
+    {
+      "id": "inputs",
+      "objective": "Complete source-grounded YouTube episode research, with an enforced owner-transcript stop, before dependent production.",
+      "inputs": [
+        "Current brief/research pack and source evidence",
+        "Existing project or provisional outline; current account continuity only before external work",
+        "Actual bounded YouTube selection, owner-supplied full transcripts, byte-bound comparison and original native gate for formal handoff"
+      ],
+      "preflight": [
+        "Mandatory commercial motion: read STYLE_BRIEF.md before authoring. Bind full-episode action treatment and actual per-window craft; source/opening/full-candidate reviews must evaluate craft, not just SVG presence. Read RULES/commercial-motion.md. No inherited media acceptance.",
+        "Adaptive duration: 9–10 minutes is a reference only. Before B/audio require exact script.duration-plan.json + B plan hash; before candidate assess actual master and encoded final clock, including ending. Do not pad/rush/re-synthesize to hit a target.",
+        "Run python run.py research status PROJECT. Missing video selection/search evidence or owner transcripts is a research dependency, never 0/0 completion. Request missing selected titles/URLs/IDs/languages in one batch and STOP dependent work.",
+        "Resolve host/profile/dependency and selected ASR/model location early; source metadata, runtime import, isolated browser health and Node localhost audio fetch are different evidence levels",
+        "Reuse valid unchanged evidence; batch genuinely missing content/scope/provider decisions. No credential file is read by startup",
+        "Exact default setup must be established early on supported base before dependent production; no version roulette"
+      ],
+      "autonomous": [
+        "Read supplied material; recover prior inputs; draft locally and check offline",
+        "Create project journal; keep one operator context; prepare role packets automatically, not through owner relay"
+      ],
+      "human": [
+        "Provide full SRT/VTT/TXT for selected videos when the batched owner request appears; no manual technical JSON editing or routine repeated key request",
+        "Choose or approve story/content when required by current research contract",
+        "One combined unresolved provider/processing/budget/input decision; independent Checkpoint A where required"
+      ],
+      "route": [
+        "python run.py research status PROJECT; then research select/import-transcript/bind-comparison under RULES/research-story.md; these commands never call an API or fetch captions",
+        "python run.py project init-local PROJECT --brief FILE --outline FILE --script OFFLINE_DRAFTS/script-v2.md --visual-treatment OFFLINE_DRAFTS/treatment-v1.md; no official PROJECT/Run Key created",
+        "python run.py project resume-local PROJECT; read-only restart from the exact local research/script/treatment identities",
+        "python run.py workflow do prepare-offline PROJECT --brief FILE --outline FILE",
+        "python run.py workflow do check-offline PROJECT",
+        "Required for new YouTube episode research: existing Outlier Research -> Content Audit Collector -> Universal System, using actual supplied data and current scope. AI1_AUTONOMY.md / RESEARCH_STORY.md remain stage-specific algorithms, not owner relay.",
+        "Existing project_workflow init/attach-research with actual identities and accepted inputs; no fabricated receipts"
+      ],
+      "fallback": "No transcript/zero-video waiver for new YouTube episode completion. Provisional historical work can continue, but text lock/narration/render remain blocked until actual files, comparison and required later reviews.",
+      "completion": [
+        "Local draft/index integrity is NOT stage completion. Subtitle/comparison readiness requires actual selected owner files and comparison, then unchanged independent research/text reviews and formal binding.",
+        "If transcripts are missing, send exact batched video links to the owner and preserve WAITING_OWNER_TRANSCRIPTS; continue only independent historical research/provisional notes.",
+        "Known future blockers recorded before audio; never bypass research with EDITORIAL_TEST, 0/0 or local-ready.",
+        "Duration is justified by necessary understanding, not word/minute count; applicable adaptive plan and real-clock checks current."
+      ],
+      "resume": "Project-local EXPERIENCE_JOURNAL.jsonl plus unchanged actual inputs; run.py workflow start PROJECT",
+      "allowed_edit_scope": [
+        "research/",
+        "claim ledger",
+        "brief",
+        "plan/script/storyboard (before Text Lock)"
+      ]
+    },
+    {
+      "id": "audio",
+      "objective": "Lock narration, whole-episode treatment and bounded execution scope, then prepare audio and one opening sample.",
+      "inputs": [
+        "Checkpoint A evidence and actual research/story binding",
+        "Content-locked script and independent Checkpoint B",
+        "Whole-episode visual treatment and current scope-bound execution plan"
+      ],
+      "preflight": [
+        "Mandatory commercial motion: read STYLE_BRIEF.md before authoring. Bind full-episode action treatment and actual per-window craft; source/opening/full-candidate reviews must evaluate craft, not just SVG presence. Read RULES/commercial-motion.md. No inherited media acceptance.",
+        "Adaptive duration: 9–10 minutes is a reference only. Before B/audio require exact script.duration-plan.json + B plan hash; before candidate assess actual master and encoded final clock, including ending. Do not pad/rush/re-synthesize to hit a target.",
+        "research_stage.py must report SUBTITLES_AND_COMPARISON_READY from current actual Brief/pack before dependent work; readiness never substitutes for independent reviews or authority",
+        "Reuse still-valid content/hash-bound reviews; do not demand new review for representation-only export",
+        "Distinguish account, model, pricing and quota evidence with observation validity; inspect existing attempts/cache and ambiguous requests",
+        "Check actual runtime/download/browser readiness and selected precision need before a request",
+        "No fresh synth for ASR-only disagreements; approximate sync is default where adequate",
+        "Raw ASR punctuation failures remain diagnostic; preserve evidence and original master. The comparator is not relaxed for date guesses."
+      ],
+      "autonomous": [
+        "Perform authorized reversible local checks and draft repairs; inspect affected regions only",
+        "Reuse cached accepted audio; plan at most two normal synth chunks only within actual approved plan",
+        "Author all visible primitives under canonical reveal ownership and check early/settled states; muted meaning is required"
+      ],
+      "human": [
+        "Approve changed narration, processing, spending or scope only if not covered",
+        "Actual Checkpoint B independent content review; one opening sample approval of at most 60 seconds",
+        "Resolve ambiguous provider attempt before any retry, not automatically treat it as chunk two"
+      ],
+      "route": [
+        "After existing Text Lock: python run.py audio owner-export PROJECT --host HOST --script HOST/01_SCRIPT.md; WAIT for owner audio, then owner-intake, owner-align, owner-confirm. OWNER_AUDIO.md governs; legacy synthesis below requires explicit opt-in.",
+        "python run.py build (explicit one-time checked production-tool assembly; no install, provider request or render)",
+        "python run.py setup --project PROJECT (discover/verify/reuse first, no --fetch; add --fetch only when no accessible owned environment exists and actual installation permission is present)",
+        "Existing audioflow plan/run --confirm-plan (not executed by maintenance front door)",
+        "Existing production_guard opening route; one <=60s opening sample, no default full 540p preview"
+      ],
+      "fallback": "Reuse valid cached master for local work; optional alignment failure does not invalidate accepted audio. Missing selected capability stops that branch, not random version changes.",
+      "completion": [
+        "Actual bound audio artifacts, journal and applicable review records",
+        "Approved opening and native full-candidate prerequisites ready",
+        "After real master clock, read-only all-window audit before diagnostic installation; unresolved motion replanning stays explicit",
+        "Duration is justified by necessary understanding, not word/minute count; applicable adaptive plan and real-clock checks current."
+      ],
+      "resume": "Preserve request attempts, unknown usage and existing receipts; never reset for new chat",
+      "allowed_edit_scope": [
+        "AUDIO_HANDOFF/",
+        "audio/ (command-written only)"
+      ]
+    },
+    {
+      "id": "candidate",
+      "objective": "Produce one gated native full candidate after source feasibility and opening review.",
+      "inputs": [
+        "Actual approved audio/opening",
+        "Complete host/source/timing and current bound gate inputs"
+      ],
+      "preflight": [
+        "Mandatory commercial motion: read STYLE_BRIEF.md before authoring. Bind full-episode action treatment and actual per-window craft; source/opening/full-candidate reviews must evaluate craft, not just SVG presence. Read RULES/commercial-motion.md. No inherited media acceptance.",
+        "Adaptive duration: 9–10 minutes is a reference only. Before B/audio require exact script.duration-plan.json + B plan hash; before candidate assess actual master and encoded final clock, including ending. Do not pad/rush/re-synthesize to hit a target.",
+        "research_stage.py must report SUBTITLES_AND_COMPARISON_READY from current actual Brief/pack before dependent work; readiness never substitutes for independent reviews or authority",
+        "Check selected candidate route and exact current guards before long execution",
+        "Intent/static checks are not rendered pixels, heard speech or independent acceptance",
+        "run.py workflow start checks packaged canonical source/manifests; new host uses run.py env new-host with proven pinned manifests, never migrates existing host",
+        "New host requires exact setup READY plus current byte revalidation; missing OS capability or optional model profile stops, never fallback",
+        "CC01: candidate dispatch accepts only source-bound candidate-render-consent. final-render-consent is distinct; no fallback or scope upgrade."
+      ],
+      "autonomous": [
+        "Run already-authorized source checks; make bounded local source repairs",
+        "Only under actual separate production scope: production_guard.py render HOST --candidate-full",
+        "On failure stop at first diagnostic; no automatic render/version retry"
+      ],
+      "human": [
+        "Only genuine changed scope/content or failure recovery decision not already covered"
+      ],
+      "route": [
+        "python run.py audio audit-clock --host HOST --timing TIMING (read-only metadata audit; NOT media execution or approval)",
+        "python run.py render HOST --candidate-full (delegates unchanged native guard)",
+        "Single native candidate, then actual whole-file reviews; no pre-candidate whole-file receipt circularity"
+      ],
+      "fallback": "Existing explicitly authorized diagnostic exception only; never upscale a preview into final.",
+      "completion": [
+        "One actual full candidate with execution evidence and exact media hash",
+        "No claim of independent AV acceptance from source tests",
+        "Duration is justified by necessary understanding, not word/minute count; applicable adaptive plan and real-clock checks current."
+      ],
+      "resume": "Keep candidate bytes, exact hashes and terminal result; resume acceptance without re-encoding",
+      "allowed_edit_scope": [
+        "HOST/src/ (against accepted timing)"
+      ]
+    },
+    {
+      "id": "delivery",
+      "objective": "Accept the same candidate bytes and package real publishing assets without redundant content review.",
+      "inputs": [
+        "Actual candidate",
+        "Independent whole-file AV review and owner approval bound to exact candidate/scope",
+        "Three title alternatives and three real 1920x1080 JPEGs; copy, captions and sources"
+      ],
+      "preflight": [
+        "research_stage.py must report SUBTITLES_AND_COMPARISON_READY from current actual Brief/pack before dependent work; readiness never substitutes for independent reviews or authority",
+        "Inspect actual deliverable contract, caption line/coverage/timing checks, file hashes and media durations",
+        "Retain producer/reviewer identities and input hashes; packaging-only changes do not invalidate unchanged content review",
+        "No publish permission implied by package or local gate"
+      ],
+      "autonomous": [
+        "Prepare captions at warranted precision; measure alignment only if selected need requires it",
+        "Use existing publishing.py pack and verify custom asset constraints separately",
+        "Existing publishing.py check/pack automatically checks listed SRT/VTT syntax, clocks and optional caption_policy constraints before pack; actual listening, semantic image review and extracted-byte verification remain separate"
+      ],
+      "human": [
+        "Actual independent whole-candidate AV review and owner decision when required",
+        "Publication approval is separate and never inferred"
+      ],
+      "route": [
+        "Existing project_workflow.py delivery ROOT --media FILE --gate FILE (valid actual reviews required)",
+        "Existing publishing.py pack ROOT --out ZIP --report JSON; custom caption QA remains additional asset validation, not another content audit"
+      ],
+      "fallback": "Deliver clearly labeled blocked/partial handoff if actual acceptance prerequisites missing; do not manufacture PASS.",
+      "completion": [
+        "Same accepted candidate identity and verified real asset package",
+        "No upload/account change"
+      ],
+      "resume": "Use exact accepted file hash and existing scoped reviews; no encode simply for packaging",
+      "allowed_edit_scope": [
+        "publication package (commands only)"
+      ]
+    },
+    {
+      "id": "close",
+      "objective": "Archive real records and feed tested reusable lessons back into this kit.",
+      "inputs": [
+        "Actual final artifacts, hashes, usage/attempt records and project journal"
+      ],
+      "preflight": [
+        "Separate frozen episode facts/approvals from reusable lessons",
+        "Preserve UNKNOWN usage and unresolved requests; continuity snapshot is not current account state",
+        "Check portable inventory/secret exclusion and missing evidence"
+      ],
+      "autonomous": [
+        "Append meaningful journal outcomes; merge duplicate root causes and mark superseded lessons",
+        "Closeout by itself updates journal/note only. Build/export/package revisions only under explicit CONSOLIDATE_TOOLCHAIN authority; preserve original and keep operational history separate."
+      ],
+      "human": [
+        "Explicit toolchain-maintenance scope only when executable instructions/code are to change; no routine approval for authorized internal steps"
+      ],
+      "route": [
+        "Read RULES/maintenance-memory.md; append project observations and propose evidence-backed reusable lessons; promote only in authorized source consolidation, then build/check/test/package extracted bytes.",
+        "python run.py build / check / export ai1|ai2 --out FILE (existing manager)",
+        "python run.py package --out OUTSIDE.zip (existing source distribution); extract and verify exact delivered bytes"
+      ],
+      "fallback": "Missing current project evidence stops only its dependent branch; preserve original evidence, report exact gap and resume. No guessed approval.",
+      "completion": [
+        "One clean starter and separate retention record if needed",
+        "Measured local test results with limitations, no time guarantee or independent acceptance claim"
+      ],
+      "resume": "Clean starter has no selected topic, episode approvals, usage reset or current account session",
+      "allowed_edit_scope": [
+        "EXPERIENCE_JOURNAL.jsonl"
+      ]
+    }
+  ],
+  "environment": {
+    "schema": "ledger.compatibility.v1",
+    "default": "proven-svg-4.0.534",
+    "runtime": {
+      "node": "24.22.1",
+      "pnpm": "10.34.7",
+      "remotion": "4.0.534",
+      "react": "18.3.1",
+      "react-dom": "18.3.1",
+      "typescript": "5.6.3",
+      "browser": "Chrome for Testing153.0.8010.12",
+      "python": "3.13.15",
+      "ffmpeg": "7.0.2-static",
+      "ffprobe": "7.0.2-static",
+      "platform": "Amazon Linux2023/x86_64; strict capabilities/uid prerequisites"
+    },
+    "historical_os": "Linux x86_64; exact distro not established by retained render result",
+    "historical_resources": "2logicalCPU/4GiBcgroup, journal observation not future guarantee",
+    "verification_levels": {
+      "installation": "historical successful exact frozen install",
+      "import": "historical exact module resolution used",
+      "model_loaded": "only optional Torch/Torchaudio2.6.0CPU acoustic branch, not runtime prerequisite unless selected",
+      "real_workload": "HISTORICAL_ONLY: one21953frame native1920x1080H264/AAC render; retained continuity observation, not this release or host validation",
+      "output_file_checks": "count/dimensions/full decode/packet identity passed",
+      "quality_acceptance": "owner conversational acceptance retained with prior episode, not independent hearing or future approval"
+    },
+    "successful_commands": [
+      "pnpm install --frozen-lockfile --ignore-scripts (only when separately authorized)",
+      "pinned TypeScript5.6.3 --noEmit",
+      "nested createRequire(realpath(@remotion/cli/package.json)) for renderer/bundler",
+      "renderMedia:existing Chromium,multiprocess,concurrency2,CRF20,H264/AAC,scale1",
+      "copy video packets when remuxing AAC padding; verify real ffprobe durations",
+      "Private Node localhost audio fetch requires loopback UP plus hosts127.0.0.1/::1 localhost and nsswitch hosts: files; no external route",
+      "Actual observed renderer concurrency2; nested package resolution via createRequire(realpath(@remotion/cli/package.json)); no random upgrades"
+    ],
+    "default_health_check": "workflow start discovers owned-runtime locations read-only; setup --project verifies/reuses without install; --fetch only if truly absent and consented",
+    "modern_profile": "Retained alternative4.0.538/React19.3.1 was not executed in this episode; no universal incompatibility claim",
+    "live_environment_bundled": false,
+    "new_workload_executed_in_this_maintenance": false,
+    "recent_evidenced_workload": {
+      "platform": "Historical Amazon Linux 2023 / Linux x86_64 observation; not current workspace validation",
+      "python": "3.13 (stdlib launcher/core); selected ASR environment separate",
+      "javascript": "Retained pinned Node24 / Remotion4.0.534 / React18.3.1 / TypeScript5.6.3; exact profile locks unchanged",
+      "render": "Actual experimental1920x1080/30fps/23029frames/H264+AAC; full decode0. Original audio reused, no new maintenance render",
+      "security_recipe": "Private mount+PID+net namespaces and private proc, readonly inputs/deps/runtime, no external routes, private loopback+hosts+nsswitch, setup caps dropped before third-party code; historical evidence, not current/future OS readiness",
+      "limitations": "Independent security/AV acceptance not established; approximate cue/caption timing; no generic static-frame optimizer or high-level scope composition certification",
+      "evidence_scope": "HISTORICAL_ONLY_NOT_CURRENT_RELEASE_OR_HOST"
+    },
+    "exact_setup": {
+      "route": "python run.py setup --project PROJECT",
+      "install_only_if_absent_and_authorized": "Same command with --fetch",
+      "reverify": "python run.py setup --project PROJECT --verify",
+      "discovery_only": "python run.py setup",
+      "context": "SYSTEM/config/shared/execution-context.json",
+      "new_host": "PROJECT/04_REMOTION_EPISODE",
+      "registry": "/data/TimeLedgerRuntime/index.json",
+      "default_install_slot": "/data/TimeLedgerRuntime/<exact-contract-sha256>",
+      "cross_chat_filesystem": "MUST_CHECK_NOT_ASSUMED",
+      "fallback": false,
+      "automatic_retries": 0,
+      "optional_ASR": "NOT_INSTALLED_BLOCK_UNTIL_EXACT_PROFILE"
+    },
+    "fresh_setup_evidence": {
+      "report": "QUALITY/EXACT_SETUP/REPORT.json",
+      "scope": "Real new workspace/fresh own dependency store and downloaded pinned runtimes; synthetic 1second H264/AAC; no new full episode",
+      "reverification": "Actual byte tamper blocked; ready repeat did not download/install/render",
+      "not_covered": "Optional ASR/model/provider profiles, unsupported OS, independent AV/security acceptance"
+    },
+    "historical_observations": [
+      {
+        "event_id": "retained-native-render-21953-frames",
+        "observed_at": null,
+        "date_status": "UNKNOWN_NOT_INVENTED",
+        "frame_count": 21953,
+        "source": "verification_levels.real_workload (retained V30 field); PROJECT_MEMORY/CURRENT_STATE.md",
+        "scope": "Inherited statement only; independent original episode/terminal evidence not bundled in this source kit."
+      },
+      {
+        "event_id": "retained-experimental-render-23029-frames",
+        "observed_at": null,
+        "date_status": "UNKNOWN_NOT_INVENTED",
+        "frame_count": 23029,
+        "source": "recent_evidenced_workload (retained V30 field); QUALITY/EPISODE_LESSONS_V26/REPORT.md",
+        "scope": "Separate retained historical observation, not an assertion that both frame counts refer to one render or that current maintenance executed it."
+      }
+    ]
+  },
+  "invariants": {
+    "schema": "ledger.workflow-invariants.v1",
+    "unchanged_approved_config_sha256": {
+      "SYSTEM/config/shared/OWNER_PREFERENCES.json": "0dfeb913cc9b2028569e1c82e9d2c25259e9e0d5ac76d0071747cb093f16290e",
+      "SYSTEM/config/shared/CLEAN_START.json": "c0651ccfae58d67c0be0a721bc4f8607536a4d08643b44289fc7fab828b80f78",
+      "SYSTEM/config/shared/CHANNEL_PROFILE.json": "6ee000783ac374e043fb15f238992f98a21bb7522824a159a112e0ee72dfbc6c",
+      "RULES/reference/shared/CHANNEL_VOICE_POLICY.json": "901a79b9904fa9e8549b01b9019823e64b887b7019d5db8e073380e87522af4b",
+      "SYSTEM/config/shared/BRAND_DIRECTION.json": "2dcad53ca05026f12078acd98c5f3bebef2f188d316945396b8b5ff990e538cc"
+    },
+    "scope": "Preserve exact supplied channel/security/zero-dollar/clean-state configuration; no operational authority"
+  },
+  "lesson_applications": [
+    {
+      "lessons": [
+        "L01",
+        "L17",
+        "L18"
+      ],
+      "stages": [
+        "inputs",
+        "close"
+      ],
+      "action": "Canonical source/build/export remains the only path; integrity and extracted-source checks replace detached adapters.",
+      "components": [
+        "SYSTEM/manager.py",
+        "SYSTEM/distribution.py",
+        "SYSTEM/scripts/python/kit.py"
+      ],
+      "maintenance_verification": []
+    },
+    {
+      "lessons": [
+        "L02",
+        "L19",
+        "L20"
+      ],
+      "stages": [
+        "inputs"
+      ],
+      "action": "One operator continues reversible authorized work to real completion; collect related genuinely missing human decisions together. Use bounded fast-then-comprehensive extraction only after actual fast failure; never retry policy denial.",
+      "components": [
+        "RULES/policies.md",
+        "RULES/ai1-autonomy.md"
+      ],
+      "maintenance_verification": []
+    },
+    {
+      "lessons": [
+        "L03",
+        "L21",
+        "L24"
+      ],
+      "stages": [
+        "inputs",
+        "audio"
+      ],
+      "action": "Research-only registration, bounded new dispatch and historical continuity are distinct; local UNKNOWN observations never prove provider balance or authorize retry.",
+      "components": [
+        "SYSTEM/scripts/python/scoped_requests.py",
+        "SYSTEM/scripts/python/audioflow/workflow.py"
+      ],
+      "maintenance_verification": []
+    },
+    {
+      "lessons": [
+        "L04",
+        "L05",
+        "L06"
+      ],
+      "stages": [
+        "audio"
+      ],
+      "action": "Retain frozen audio and exact source. ASR punctuation/mismatch triggers diagnosis, not resynthesis. Label approximate timing and use existing short-runtime route, not padding.",
+      "components": [
+        "RULES/audio-sync.md",
+        "RULES/audio-workflow.md",
+        "SYSTEM/scripts/python/audioflow/comparison.py"
+      ],
+      "maintenance_verification": []
+    },
+    {
+      "lessons": [
+        "L09",
+        "L10",
+        "L22"
+      ],
+      "stages": [
+        "inputs",
+        "audio",
+        "candidate"
+      ],
+      "action": "Expose missing pinned host/dependency/local-model and execution-boundary evidence now, before acquisition; localhost fetch is distinct from browser smoke.",
+      "components": [
+        "SYSTEM/scripts/python/workflow_checks.py",
+        "SYSTEM/scripts/python/runtime_env.py",
+        "SYSTEM/scripts/python/locked_setup.py",
+        "SYSTEM/scripts/python/isolated_launcher.py",
+        "SYSTEM/scripts/python/isolated_worker.py",
+        "SYSTEM/scripts/python/smoke.cjs",
+        "SYSTEM/config/shared/exact-environment.json",
+        "SYSTEM/scripts/python/runtime_reuse.py",
+        "SYSTEM/config/shared/execution-context.json"
+      ],
+      "maintenance_verification": []
+    },
+    {
+      "lessons": [
+        "L23"
+      ],
+      "stages": [
+        "audio",
+        "candidate"
+      ],
+      "action": "Run read-only all-window audit on actual proposed master clock before installer; replan changed focus/reveal/hold intervals, no blanket scaling.",
+      "components": [
+        "SYSTEM/scripts/python/audioflow/remotion.py",
+        "SYSTEM/scripts/python/audioflow/cli.py"
+      ],
+      "maintenance_verification": []
+    },
+    {
+      "lessons": [
+        "L07",
+        "L16"
+      ],
+      "stages": [
+        "candidate",
+        "delivery"
+      ],
+      "action": "Candidate first, then actual same-byte reviews; experimental scope never becomes formal PASS.",
+      "components": [
+        "RULES/policies.md",
+        "RULES/render-output.md"
+      ],
+      "maintenance_verification": []
+    },
+    {
+      "lessons": [
+        "L08",
+        "L12"
+      ],
+      "stages": [
+        "candidate",
+        "delivery"
+      ],
+      "action": "Inspect actual early/settled and encoded states; check date-to-label association, wrapping and muted meaning. Structural checks are not visual quality.",
+      "components": [
+        "RULES/svg-layout.md",
+        "RULES/review/visual-review.md"
+      ],
+      "maintenance_verification": []
+    },
+    {
+      "lessons": [
+        "L11",
+        "L12"
+      ],
+      "stages": [
+        "delivery"
+      ],
+      "action": "Run actual whole-file decode/probe under production scope; check caption structure and selected display policy before pack, then verify extracted bytes.",
+      "components": [
+        "SYSTEM/scripts/python/production/publishing.py",
+        "RULES/delivery.md"
+      ],
+      "maintenance_verification": []
+    },
+    {
+      "lessons": [
+        "L13",
+        "L14",
+        "L15",
+        "L25"
+      ],
+      "stages": [
+        "candidate",
+        "close"
+      ],
+      "action": "Use inspected offline suite only in maintenance. Ship one actual design reference, no caches/role-ZIP duplication; static hold optimization remains conditional and off.",
+      "components": [
+        "SYSTEM/distribution.py"
+      ],
+      "maintenance_verification": [
+        "tests/test_unified_workflow.py"
+      ]
+    },
+    {
+      "lessons": [
+        "L26"
+      ],
+      "stages": [
+        "inputs",
+        "audio",
+        "candidate",
+        "delivery"
+      ],
+      "action": "Stop at missing owner subtitles; batch exact selected links, import supplied bytes, bind actual comparison, and prevent local/0-video readiness from becoming completed research or production.",
+      "components": [
+        "SYSTEM/scripts/python/research_stage.py",
+        "SYSTEM/scripts/python/research_bridge.py",
+        "SYSTEM/scripts/python/script_locks.py",
+        "SYSTEM/scripts/python/audioflow/workflow.py"
+      ],
+      "maintenance_verification": [
+        "tests/test_owner_subtitle_stop_v16.py"
+      ]
+    },
+    {
+      "lessons": [
+        "L27"
+      ],
+      "stages": [
+        "inputs",
+        "audio",
+        "candidate",
+        "delivery"
+      ],
+      "action": "Choose shortest complete causal story; justify adaptive duration before audio and bind B audit to plan. Assess actual clock without automatic regeneration. No new-episode legacy word/runtime floor.",
+      "components": [
+        "SYSTEM/scripts/python/adaptive_duration.py",
+        "SYSTEM/scripts/python/script_locks.py",
+        "SYSTEM/scripts/python/production/check.py",
+        "SYSTEM/scripts/python/production/production_guard.py"
+      ],
+      "maintenance_verification": [
+        "tests/test_adaptive_duration_v17.py"
+      ]
+    },
+    {
+      "lessons": [
+        "L28"
+      ],
+      "stages": [
+        "inputs",
+        "audio",
+        "candidate",
+        "delivery",
+        "close"
+      ],
+      "action": "Separate read-only history integrity, execution-prerequisite metadata and content/media readiness. Require early context check before dependent work, never select an old narration session or relabel a rejected mode; no render-unblocking claim.",
+      "components": [
+        "SYSTEM/scripts/python/execution_readiness.py",
+        "SYSTEM/scripts/python/kit.py",
+        "RULES/execution-readiness.md"
+      ],
+      "maintenance_verification": [
+        "tests/test_execution_readiness_v18.py"
+      ]
+    },
+    {
+      "lessons": [
+        "L29"
+      ],
+      "stages": [
+        "inputs",
+        "audio",
+        "candidate",
+        "close"
+      ],
+      "action": "Known-working version choices and full lock/evidence bindings are consumed by setup/new-host and startup, not merely logged. Drift stops before writes/fetch. Reinstallation is allowed with actual permission; version rediscovery is not default.",
+      "components": [
+        "SYSTEM/scripts/python/working_recipe.py",
+        "SYSTEM/config/shared/WORKING_RECIPE.json",
+        "SYSTEM/scripts/python/locked_setup.py",
+        "SYSTEM/scripts/python/runtime_env.py"
+      ],
+      "maintenance_verification": [
+        "tests/test_working_recipe_v19.py"
+      ]
+    },
+    {
+      "action": "Preflight before optional setup in canonical and role startup; depth-safe canonical detection in both affected modules. Production authority remains unresolved, reviewed separately.",
+      "components": [
+        "SYSTEM/scripts/python/kit.py",
+        "SYSTEM/scripts/python/working_recipe.py",
+        "SYSTEM/config/shared/workflow.json",
+        "RULES/reference/research/START_PROMPT.md",
+        "RULES/reference/production/START_PROMPT.md"
+      ],
+      "lessons": [
+        "L30"
+      ],
+      "stages": [
+        "inputs"
+      ],
+      "maintenance_verification": [
+        "tests/test_audit_repairs_v20.py"
+      ]
+    },
+    {
+      "lessons": [
+        "L31"
+      ],
+      "stages": [
+        "inputs"
+      ],
+      "action": "Explicit separate fixed-fixture test, not automatic fallback from blocked episode; no old history/session/signing dependency for the narrow unauthenticated test. Production path unchanged.",
+      "components": [
+        "SYSTEM/scripts/python/synthetic_test.py",
+        "SYSTEM/manager.py",
+        "RULES/synthetic-local-test.md"
+      ],
+      "maintenance_verification": [
+        "tests/test_synthetic_local_v21.py"
+      ]
+    },
+    {
+      "lessons": [
+        "L32"
+      ],
+      "stages": [
+        "inputs",
+        "audio",
+        "candidate",
+        "delivery",
+        "close"
+      ],
+      "action": "Fresh channel projects use current scoped intent without digital signature; native review/dispatch/module/research/recovery consumers project-aware. Old signed verifier/history not changed or adopted.",
+      "components": [
+        "SYSTEM/scripts/python/current_consent.py",
+        "SYSTEM/scripts/python/artifact_security.py",
+        "SYSTEM/scripts/python/module_acceptance.py",
+        "SYSTEM/scripts/python/project_workflow.py",
+        "SYSTEM/scripts/python/research_bridge.py",
+        "SYSTEM/scripts/python/owner_state.py",
+        "SYSTEM/scripts/python/execution_readiness.py",
+        "RULES/current-consent.md"
+      ],
+      "maintenance_verification": [
+        "tests/test_current_consent_v22.py"
+      ]
+    },
+    {
+      "lessons": [
+        "L33"
+      ],
+      "stages": [
+        "audio",
+        "candidate"
+      ],
+      "action": "Read the observed pinned CTC execution and saved-output-only triage in RULES/alignment-pilot.md before reinstalling or asking for a full-master review. Use retained emissions to separate spelling, repeated occurrence and crop declarations; prepare only unresolved contexts. This documentation route changes no acceptance or execution requirement.",
+      "components": [
+        "RULES/alignment-pilot.md",
+        "SYSTEM/scripts/python/audioflow/ctc_audio.py",
+        "SYSTEM/scripts/python/audioflow/ctc_review_axes.py"
+      ],
+      "maintenance_verification": [
+        "QUALITY/LOCAL_CTC_RUNBOOK_1/REPORT.json"
+      ]
+    },
+    {
+      "lessons": [
+        "L34"
+      ],
+      "stages": [
+        "audio"
+      ],
+      "action": "For genuinely marker-absent immutable scripts, explicitly bind complete script-contained review evidence via native explicit-receipt@1; no metadata insertion or weakening B/plan/audio/owner checks. Every read revalidates; no new request/render authority.",
+      "components": [
+        "SYSTEM/scripts/python/script_locks.py",
+        "RULES/scoped-review.md"
+      ],
+      "maintenance_verification": [
+        "tests/test_listen_headerless_lr01.py"
+      ]
+    },
+    {
+      "lessons": [
+        "L35"
+      ],
+      "stages": [
+        "audio",
+        "candidate"
+      ],
+      "action": "Use the explicit limited timing source transition only with validated original and target identities, type-preserving protected diffs, original launch and captured input hashes, and independent source review. Preserve original sample-only scope; this evidence grants no new execution, AV, muted, rollout or publication authority.",
+      "components": [
+        "SYSTEM/scripts/python/production/timing_source_transition.py",
+        "SYSTEM/scripts/python/production/check_motion_approval.py",
+        "RULES/limited-timing-source-transition.md"
+      ],
+      "maintenance_verification": [
+        "tests/test_limited_timing_transition_lt01.py"
+      ]
+    },
+    {
+      "lessons": [
+        "L36"
+      ],
+      "stages": [
+        "inputs",
+        "candidate"
+      ],
+      "action": "Use the accepted ASB01 shared adapter: exact lexical partition, parent clock and authored windows stay distinct; no proportional VERIFIED sentence timing. Preserve legacy constraints on legacy schema.",
+      "components": [
+        "SYSTEM/scripts/python/production/authored_svg_board.py",
+        "SYSTEM/scripts/python/production/check.py",
+        "RULES/maintenance-memory.md"
+      ],
+      "maintenance_verification": []
+    },
+    {
+      "lessons": [
+        "L37"
+      ],
+      "stages": [
+        "candidate"
+      ],
+      "action": "Use DH01 versioned exact quarantine with original snapshot and rooted proof; require.resolve and require aliases/properties must be tracked or rejected, never silently ignored.",
+      "components": [
+        "SYSTEM/scripts/python/production/hygiene_source_transition.py",
+        "SYSTEM/scripts/python/production/check_motion_approval.py",
+        "SYSTEM/runtime/production/tools/check_presentation_imports.cjs",
+        "RULES/maintenance-memory.md"
+      ],
+      "maintenance_verification": []
+    },
+    {
+      "lessons": [
+        "L38"
+      ],
+      "stages": [
+        "candidate",
+        "delivery"
+      ],
+      "action": "CC01 keeps candidate-render-consent and final-render-consent distinct in record, readback and dispatch; wrong scope stops before dependency/child execution. No fallback or promotion.",
+      "components": [
+        "SYSTEM/scripts/python/current_consent.py",
+        "SYSTEM/scripts/python/project_workflow.py",
+        "SYSTEM/scripts/python/production/production_guard.py",
+        "RULES/maintenance-memory.md"
+      ],
+      "maintenance_verification": []
+    },
+    {
+      "lessons": [
+        "L39"
+      ],
+      "stages": [
+        "inputs",
+        "candidate",
+        "close"
+      ],
+      "action": "Verify a portable starter manifest and actual code hashes first; preserve old state, recover exact archived bytes if available, and label any reconstructed metadata as new. Use exact recipe/reuse before permissioned fetch; no version exploration.",
+      "components": [
+        "SYSTEM/distribution.py",
+        "SYSTEM/scripts/python/working_recipe.py",
+        "SYSTEM/scripts/python/runtime_reuse.py",
+        "RULES/maintenance-memory.md"
+      ],
+      "maintenance_verification": []
+    },
+    {
+      "lessons": [
+        "L40"
+      ],
+      "stages": [
+        "inputs",
+        "audio",
+        "candidate",
+        "delivery",
+        "close"
+      ],
+      "action": "At episode close append actual local observations and propose reusable lessons; during authorized consolidation deduplicate, bind evidence, update canonical journal and lesson_applications, build/check/package and test the extracted starter. Read project plus canonical journal on continuation; do not claim implicit self-modification.",
+      "components": [
+        "SYSTEM/scripts/python/kit.py",
+        "SYSTEM/scripts/python/workflow_checks.py",
+        "RULES/maintenance-memory.md"
+      ],
+      "maintenance_verification": []
+    },
+    {
+      "lessons": [
+        "L41"
+      ],
+      "stages": [
+        "inputs",
+        "candidate",
+        "delivery",
+        "close"
+      ],
+      "action": "Before every meaningful step, consult applicable reusable and project-journal lessons; apply tested remedies only under matching conditions. Check valid existing data before statistical/outlier conclusions, disclose insufficiency, and request an export or secure local key rather than silently downgrading. Never automate access to Google AI Studio or Cloud Console. Keep the workflow free-tier/USD0, use the standing Yes only for Google’s specific model-improvement data-use question within an already-authorized action, and keep journal observations, proposals, test evidence, and permissions distinct. Continue unblocked authorized work; batch only indispensable owner questions.",
+      "components": [
+        "RULES/policies.md",
+        "RULES/research-story.md",
+        "RULES/ai1-autonomy.md",
+        "RULES/current-consent.md",
+        "RULES/experience-journal.jsonl",
+        "RULES/maintenance-memory.md"
+      ],
+      "maintenance_verification": []
+    },
+    {
+      "lessons": [
+        "L42"
+      ],
+      "stages": [
+        "inputs",
+        "candidate",
+        "close"
+      ],
+      "action": "Expose read-only findings and scoped references in the same compact report; in auto/resume mode request the journal continuation rather than infer a stage or restart research.",
+      "components": [
+        "SYSTEM/scripts/python/kit.py",
+        "RULES/maintenance-memory.md"
+      ],
+      "maintenance_verification": [
+        "tests/test_episode_lessons_v26.py"
+      ]
+    },
+    {
+      "lessons": [
+        "L43"
+      ],
+      "stages": [
+        "inputs",
+        "candidate"
+      ],
+      "action": "Detect a relocated binding during discovery, preserve originals, and point to the existing exact recovery/setup contract. Exact pinned environment recovery succeeded under separate installation scope; no new attach or gate receipt is inferred.",
+      "components": [
+        "SYSTEM/scripts/python/workflow_checks.py",
+        "RULES/working-recipe.md"
+      ],
+      "maintenance_verification": [
+        "tests/test_episode_lessons_v26.py"
+      ]
+    },
+    {
+      "lessons": [
+        "L44"
+      ],
+      "stages": [
+        "inputs",
+        "candidate"
+      ],
+      "action": "Surface all required host-local duration dependencies early. Recover exact existing copies and bindings, without issuing new locks or repeating unchanged reviews.",
+      "components": [
+        "SYSTEM/scripts/python/workflow_checks.py",
+        "RULES/working-recipe.md"
+      ],
+      "maintenance_verification": [
+        "tests/test_episode_lessons_v26.py"
+      ]
+    },
+    {
+      "lessons": [
+        "L45"
+      ],
+      "stages": [
+        "audio",
+        "candidate"
+      ],
+      "action": "Check actual route once; retain non-retryable failures. An audio-only MP4 proxy was reported to resolve one ingestion failure, but remains a lossy diagnostic derivative with scoped attribution, not a full video or independent hearing receipt.",
+      "components": [
+        "RULES/alignment-pilot.md"
+      ],
+      "maintenance_verification": []
+    },
+    {
+      "lessons": [
+        "L46"
+      ],
+      "stages": [
+        "audio",
+        "candidate",
+        "delivery"
+      ],
+      "action": "Preserve raw results, label absent annotations unavailable, and keep locked-text comparisons separate. API/model routes discussed but not actually executed remain unverified proposals, not a tested integration.",
+      "components": [
+        "RULES/alignment-pilot.md"
+      ],
+      "maintenance_verification": []
+    },
+    {
+      "lessons": [
+        "L47"
+      ],
+      "stages": [
+        "candidate"
+      ],
+      "action": "Preserve original reports, bind exact reviewed snapshots, recover defining native implementation, and review only consequential deltas. No format companion restamps changed content.",
+      "components": [
+        "RULES/scoped-review.md"
+      ],
+      "maintenance_verification": []
+    },
+    {
+      "lessons": [
+        "L48"
+      ],
+      "stages": [
+        "delivery",
+        "close"
+      ],
+      "action": "Deliver the actual requested artifact when the supported route permits. Preserve accepted encoded bytes in publication packing and report technical output properties accurately. A one-off nonfinal render and owner acceptance do not create a native PASS or reusable bypass.",
+      "components": [
+        "RULES/delivery.md"
+      ],
+      "maintenance_verification": []
+    },
+    {
+      "lessons": [
+        "L49"
+      ],
+      "stages": [
+        "inputs",
+        "audio",
+        "candidate",
+        "delivery"
+      ],
+      "action": "Batch genuine missing inputs, continue unrelated work, reuse accepted unchanged findings, and request only material unresolved contexts through a supported route. Do not treat owner impatience as a fabricated approval.",
+      "components": [
+        "RULES/alignment-pilot.md",
+        "RULES/scoped-review.md",
+        "RULES/delivery.md"
+      ],
+      "maintenance_verification": []
+    },
+    {
+      "lessons": [
+        "L50"
+      ],
+      "stages": [
+        "close"
+      ],
+      "action": "Use authorized closeout maintenance to correct canonical consumers, regenerate exports and test packaged extraction. Current test reports are version-selected rather than overwriting historical report paths.",
+      "components": [
+        "SYSTEM/manager.py",
+        "SYSTEM/distribution.py",
+        "RULES/maintenance-memory.md"
+      ],
+      "maintenance_verification": [
+        "tests/test_episode_lessons_v26.py"
+      ]
+    },
+    {
+      "lessons": [
+        "L51",
+        "L52",
+        "L53",
+        "L54"
+      ],
+      "stages": [
+        "inputs",
+        "audio",
+        "candidate",
+        "close"
+      ],
+      "action": "Use the mandatory current V3 visual reference and whole-episode commercial treatment before audio. Bind actual source object action, intermediate-frame collision/order findings and full-candidate craft in existing reviews. Never downgrade to text rectangles plus fades. Historical style approval grants no new execution.",
+      "components": [
+        "RULES/commercial-motion.md",
+        "SYSTEM/scripts/python/commercial_motion.py",
+        "SYSTEM/assets/production/profiles/authored-svg/Visual.motion.tsx",
+        "SYSTEM/runtime/production/tools/svg-structure-scan.cjs"
+      ],
+      "maintenance_verification": []
+    },
+    {
+      "lessons": [
+        "L55"
+      ],
+      "stages": [
+        "inputs",
+        "audio",
+        "candidate",
+        "close"
+      ],
+      "action": "Use only the selected Twilio reference, not obsolete example films. Reference presence/hash does not prove visual adoption. Adapt observed craft through current supported primitives; no asset/palette/voice/permission inheritance.",
+      "components": [
+        "RULES/commercial-motion.md",
+        "SYSTEM/assets/shared/STYLE_REFERENCE/CRAFT_GUIDE.md",
+        "SYSTEM/distribution.py",
+        "SYSTEM/config/shared/commercial-motion.json"
+      ],
+      "maintenance_verification": []
+    }
+  ],
+  "duration_policy": {
+    "mode": "adaptive-understanding.v1",
+    "reference_seconds": [
+      540,
+      600
+    ],
+    "fixed_runtime_quota": false,
+    "pre_audio": "actual-script-bound plan, then independent B audit binds plan SHA",
+    "post_audio": "actual decoded clock; independent audio-bound reassessment on deviation; no automatic resynthesis",
+    "final": "actual encoded total includes ending; no truncation or filler",
+    "legacy": "frozen old contracts only, never select old floors for a new v17 episode"
+  },
+  "execution_readiness_policy": {
+    "mode": "project-aware-current-consent.v2",
+    "entry": "python run.py workflow start PROJECT --require-execution-context",
+    "history": "python run.py workflow history PROJECT --events RELATIVE_EVENTS.jsonl --head RELATIVE_HEAD.json",
+    "execution_grant_created": false,
+    "render_unblocked": false,
+    "native_authorization_consumers": "Fresh-project current intent; legacy signed/manual unchanged",
+    "independent_local_authoring": "May continue explicitly outside dependent production; not permission for API or media",
+    "unsupported_context": "Stop invalid or legacy mismatches; fresh projects do not require signing infrastructure. No automatic mode switch or permission created."
+  },
+  "working_software_recipe": {
+    "entry": "python run.py recipe check --project PROJECT",
+    "config": "SYSTEM/config/shared/WORKING_RECIPE.json",
+    "policy": "RULES/working-recipe.md",
+    "runtime_selection": "Recorded proven combination; reinstall if needed, never rediscover versions",
+    "entry_purpose": "OPTIONAL_DIAGNOSTIC_NOT_A_ROUTINE_STARTUP_STEP",
+    "not_authority": true
+  },
+  "startup_sequence": {
+    "scope": "Production-dependent startup; not an authorization grant or interception of arbitrary commands",
+    "steps": [
+      "execution_context_preflight",
+      "recipe_source_check",
+      "runtime_discovery_reuse",
+      "optional_consented_pinned_install",
+      "native_action_and_quality_validation"
+    ],
+    "execution_context_preflight": "python run.py workflow start PROJECT --require-execution-context [--host PROJECT_RELATIVE_HOST] [--audio-config PROJECT_RELATIVE_JSON]",
+    "blocked": "Stop before optional installation/download/providers. Independent read-only and explicitly offline work may continue without claiming production readiness.",
+    "metadata_pass": "Prerequisites only; original action authorization still required.",
+    "local_inspection": "python run.py workflow start PROJECT --compact; use --require-execution-context when the next action depends on execution prerequisites"
+  },
+  "synthetic_test_lane": {
+    "entry": "python run.py synthetic-test prepare|run",
+    "scope": "Opt-in fresh fixed fixture only, canonical-only, not episode production or automatic fallback",
+    "label": "COOPERATIVE_CURRENT_CHAT_INTENT_NOT_AUTHENTICATED",
+    "installation_download_provider_publication": false,
+    "production_gates": "UNCHANGED"
+  },
+  "current_consent": {
+    "policy": "RULES/current-consent.md",
+    "fresh_project_default": true,
+    "authentication": "CURRENT_CHAT_RECORDED_UNAUTHENTICATED",
+    "mandatory_digital_signature": false,
+    "platform_approval_token": false,
+    "history_zeroed": false,
+    "source_integrity": "Still required; not owner authentication",
+    "scope": "Actual current user intent; not grant by kit release"
+  },
+  "portable_memory_contract": {
+    "policy": "RULES/maintenance-memory.md",
+    "canonical": "RULES/experience-journal.jsonl",
+    "project": "PROJECT/EXPERIENCE_JOURNAL.jsonl",
+    "consumer": "SYSTEM/scripts/python/workflow_checks.py:lesson_context",
+    "automatic_kit_self_modification": false,
+    "runtime_archive_required_for_normal_start": false
+  },
+  "revision": "V30_2_TEMPLATE_PROFILES",
+  "mandatory_visual_baseline": {
+    "policy": "ledger.commercial-motion.v1",
+    "guide": "RULES/commercial-motion.md",
+    "profile": "SYSTEM/config/shared/commercial-motion.json",
+    "reference": "RULES/style-brief.md",
+    "whole_episode": true,
+    "acceptance_inherited": false
+  },
+  "authorized_visual_refinement_hash_change": {
+    "file": "SYSTEM/config/shared/BRAND_DIRECTION.json",
+    "before_sha256": "7ca628a5ec80d54a5c1c71d7d23ac915e1927a06a058b3aff6b86df8925b9110",
+    "after_sha256": "c67a9840c6a2cbbaf6581d43d9268c5b0de9e0db94330b438cce26aaf6905c23",
+    "scope": "Owner-authorized V27 visual-only refinement metadata; base palette, audience, voice, safety, cost and execution allowances unchanged"
+  },
+  "reference_selection_change": {
+    "before_kit": "V27",
+    "current": "Twilio: CEP",
+    "clip_sha256": "1315e1af52bb116e28db18b5412c7ce30a78eb43e7d8c1d70a224eb4afa1f747",
+    "scope": "Reference selection, current visual-preference hash only; all other owner policy fields and runtime/provider/consent controls unchanged. No old receipt rebind."
+  },
+  "owner_audio_policy": "OWNER_AUDIO.md"
+}

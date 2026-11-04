@@ -1,0 +1,14 @@
+{
+  "boards": 23,
+  "entities": 22,
+  "labels": 163,
+  "limits": "Board topics and literal-to-artwork semantics are agent-authored; source checks do not prove artistic or factual approval.",
+  "missing_plates": 2,
+  "schema": "timeledger.directing-inputs.v1",
+  "shots": 81,
+  "status": "PASS",
+  "unmatched_word_entries": 12,
+  "warnings": [
+    "B1_C5: three labels explicitly requested by owner; sole label-count exception"
+  ]
+}

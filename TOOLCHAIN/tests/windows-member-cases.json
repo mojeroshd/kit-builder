@@ -1,0 +1,44 @@
+{
+  "original_six": [
+    "CON .txt",
+    "AUX .json",
+    "CONIN$",
+    "CONOUT$",
+    "CONIN$.txt",
+    "CONOUT$.txt"
+  ],
+  "reserved": [
+    "metadata/CON .txt",
+    "metadata/AUX .json",
+    "metadata/CONIN$",
+    "metadata/CONOUT$",
+    "metadata/CONIN$.txt",
+    "metadata/CONOUT$.txt",
+    "metadata/nested/CoN  .tXt",
+    "metadata/nested/AuX   .JsOn",
+    "metadata/nested/cOnIn$",
+    "metadata/nested/CoNoUt$",
+    "metadata/nested/conin$.TxT",
+    "metadata/nested/conout$.TxT",
+    "metadata/component/CON .txt/ordinary.txt",
+    "metadata/component/AUX .json/ordinary.txt",
+    "metadata/component/CONIN$/ordinary.txt",
+    "metadata/component/CONOUT$/ordinary.txt",
+    "metadata/component/CONIN$.txt/ordinary.txt",
+    "metadata/component/CONOUT$.txt/ordinary.txt",
+    "metadata/extended/CoN  .tXt.more",
+    "metadata/extended/AuX   .JsOn.more",
+    "metadata/extended/cOnIn$.more",
+    "metadata/extended/CoNoUt$.more",
+    "metadata/extended/conin$.TxT.more",
+    "metadata/extended/conout$.TxT.more"
+  ],
+  "ordinary": [
+    "metadata/CONSOLE.txt",
+    "metadata/CONIN.txt",
+    "metadata/CONOUT.txt",
+    "metadata/AUXILIARY.json",
+    "metadata/café.txt",
+    "metadata/یادداشت.txt"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "name": "episode-remotion",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "remotion studio",
+    "studio": "remotion studio",
+    "studio:audio": "remotion studio --props=props.final.json",
+    "render": "remotion render Main out/episode.mp4 --props=props.final.json",
+    "render:preview": "remotion render Main out/preview.mp4 --props=props.draft.json --scale=0.5",
+    "render:linux": "remotion render Main out/episode.mp4 --props=props.final.json --gl=swangle",
+    "still": "remotion still Main out/still.png --frame=0",
+    "build": "remotion bundle",
+    "upgrade": "remotion upgrade"
+  },
+  "dependencies": {
+    "@react-three/fiber": "8.17.14",
+    "@react-three/postprocessing": "2.16.6",
+    "@remotion/cli": "4.0.534",
+    "@remotion/fonts": "4.0.534",
+    "@remotion/google-fonts": "4.0.534",
+    "@remotion/three": "4.0.534",
+    "lucide-react": "0.468.0",
+    "postprocessing": "6.36.4",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.534",
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "@types/three": "0.170.0",
+    "typescript": "5.6.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}

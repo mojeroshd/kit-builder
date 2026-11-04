@@ -1,0 +1,178 @@
+{
+  "schema_version": "verb-catalog-0.2",
+  "version": "0.2.0",
+  "status": "design_contracts_not_validated_viewer_results",
+  "verbs": {
+    "transfer": {
+      "relation": "transfer",
+      "minimum_entities": 2,
+      "meaning": "Entity crosses a supported boundary; origin/destination state changes.",
+      "required_fields": [
+        "before",
+        "action",
+        "after",
+        "identity_tracks",
+        "invariants",
+        "supported_by",
+        "unsupported_inferences"
+      ],
+      "misuse_checks": [
+        "Directional movement is not proof of causality or equal amounts.",
+        "Do not substitute a coin for authority, information or goods."
+      ]
+    },
+    "mark-state": {
+      "relation": "transformation",
+      "minimum_entities": 1,
+      "meaning": "The same entity receives a supported status change.",
+      "required_fields": [
+        "before",
+        "action",
+        "after",
+        "identity_tracks",
+        "invariants",
+        "supported_by",
+        "unsupported_inferences"
+      ],
+      "misuse_checks": [
+        "A stamp/check cannot imply legal approval absent evidence."
+      ]
+    },
+    "separate": {
+      "relation": "transformation",
+      "minimum_entities": 2,
+      "meaning": "An existing supported structure becomes distinct parts or categories.",
+      "required_fields": [
+        "before",
+        "action",
+        "after",
+        "identity_tracks",
+        "invariants",
+        "supported_by",
+        "unsupported_inferences"
+      ],
+      "misuse_checks": [
+        "Separation is not proof that the parts were a single additive total."
+      ]
+    },
+    "gate": {
+      "relation": "constraint",
+      "minimum_entities": 2,
+      "meaning": "A specified condition permits or prevents a specified action.",
+      "required_fields": [
+        "before",
+        "action",
+        "after",
+        "identity_tracks",
+        "invariants",
+        "supported_by",
+        "unsupported_inferences"
+      ],
+      "misuse_checks": [
+        "A lock does not automatically mean illegality, censorship or security."
+      ]
+    },
+    "choose": {
+      "relation": "selection",
+      "minimum_entities": 2,
+      "meaning": "Alternatives are visible; a supported condition activates one.",
+      "required_fields": [
+        "before",
+        "action",
+        "after",
+        "identity_tracks",
+        "invariants",
+        "supported_by",
+        "unsupported_inferences"
+      ],
+      "misuse_checks": [
+        "Dimming a route is not a probability estimate."
+      ]
+    },
+    "accumulate": {
+      "relation": "accumulation",
+      "minimum_entities": 1,
+      "meaning": "Supported units add to a consistent baseline.",
+      "required_fields": [
+        "before",
+        "action",
+        "after",
+        "identity_tracks",
+        "invariants",
+        "supported_by",
+        "unsupported_inferences"
+      ],
+      "misuse_checks": [
+        "Decorative fill is not data; amount/scale/denominator require sources."
+      ]
+    },
+    "compare": {
+      "relation": "comparison",
+      "minimum_entities": 2,
+      "meaning": "Compatible values/states are readable together with necessary labels.",
+      "required_fields": [
+        "before",
+        "action",
+        "after",
+        "identity_tracks",
+        "invariants",
+        "supported_by",
+        "unsupported_inferences"
+      ],
+      "misuse_checks": [
+        "Adjacency is not a partition, subtraction, ownership or shared denominator."
+      ]
+    },
+    "contain": {
+      "relation": "hierarchy",
+      "minimum_entities": 2,
+      "meaning": "A supported membership or ownership boundary encloses entities.",
+      "required_fields": [
+        "before",
+        "action",
+        "after",
+        "identity_tracks",
+        "invariants",
+        "supported_by",
+        "unsupported_inferences"
+      ],
+      "misuse_checks": [
+        "Containment is not causation or a legal ownership claim without evidence."
+      ]
+    },
+    "feedback": {
+      "relation": "feedback",
+      "minimum_entities": 2,
+      "meaning": "A return path visibly affects a subsequent supported state.",
+      "required_fields": [
+        "before",
+        "action",
+        "after",
+        "identity_tracks",
+        "invariants",
+        "supported_by",
+        "unsupported_inferences"
+      ],
+      "misuse_checks": [
+        "Circular movement alone does not establish a feedback mechanism."
+      ]
+    },
+    "time-change": {
+      "relation": "time-change",
+      "minimum_entities": 1,
+      "meaning": "Stable identity/anchors reveal supported states across explicit dates.",
+      "required_fields": [
+        "before",
+        "action",
+        "after",
+        "identity_tracks",
+        "invariants",
+        "supported_by",
+        "unsupported_inferences"
+      ],
+      "misuse_checks": [
+        "Temporal succession does not establish causality."
+      ]
+    }
+  }
+}

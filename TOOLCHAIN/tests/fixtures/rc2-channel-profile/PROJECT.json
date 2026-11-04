@@ -1,0 +1,35 @@
+{
+  "schema": "ledger.project-workflow.v1",
+  "run_key": "SYNTHETIC-RC2-CONTINUATION",
+  "host": "host",
+  "storyboard": "board.md",
+  "inputs": [
+    "CHANNEL_BRIEF.json",
+    "CHANNEL_PROFILE.json"
+  ],
+  "output": {
+    "layout": [
+      1920,
+      1080
+    ],
+    "preview": [
+      960,
+      540
+    ],
+    "final": [
+      1920,
+      1080
+    ]
+  },
+  "policy": {
+    "automatic_paid_calls": false,
+    "automatic_model_retry": false,
+    "per_chapter_user_approval": false,
+    "publication_requires_separate_consent": true
+  },
+  "client_profile": {
+    "file": "CHANNEL_PROFILE.json",
+    "sha256": "c562b33e89f8d43bee8a1508bb9ad190d7723bc2815d0c5d72c183be98c2c099"
+  },
+  "channel_contract": "ledger.channel-brief.v1"
+}

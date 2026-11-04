@@ -1,0 +1,46 @@
+{
+  "$id": "urn:timeledger:studio-handoff:v2:words",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "properties": {
+    "words": {
+      "items": {
+        "additionalProperties": true,
+        "properties": {
+          "end": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "matched": {
+            "type": "boolean"
+          },
+          "shot_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "start": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "word": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "word",
+          "start",
+          "end"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    }
+  },
+  "required": [
+    "words"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,17 @@
+{
+  "source": "Owner supplied actual Groq web-app JSON package, synthetic test content, 13 shots, 85.16 seconds; no WAV supplied. Bytes preserved verbatim.",
+  "expected": {
+    "shots": 13,
+    "total_frames": 2555,
+    "total_script_words": 203,
+    "matched_script_words": 203,
+    "extra_heard_word": "quote",
+    "extra_shot": "shot_9"
+  },
+  "files": {
+    "timing.json": "5554b5c90ed19de170f1f7fc9aad66071287cb8cbf67d9725240c0a612e1707e",
+    "words.json": "d329b27d41288cb915c62ae3a2416df518c3f1105f81f57150f3e80125bab8cc",
+    "timing_report.json": "4678c55a09b0138b8a70797488376ed5b16cdced286322b9f323d66cc3712a20",
+    "groq_raw.json": "9f91208bc0a23012c0434af12de060ef69d74903a46e64719bcd51b8892abbd7"
+  }
+}

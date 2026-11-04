@@ -1,0 +1,302 @@
+{
+  "animation": {
+    "edit": [
+      "RULES/animation.md"
+    ],
+    "read": [
+      "RULES/motion-routing.md",
+      "RULES/shots.md",
+      "RULES/audio-sync.md"
+    ],
+    "scope": "Finite semantic focus, attention coverage, reveal contract. Helpers are separate implementation, not semantic enforcement.",
+    "verify": [
+      "python run.py build",
+      "python run.py check",
+      "python run.py test",
+      "python run.py regression"
+    ],
+    "caution": "Inspect affected implementation and dependent summaries via modules.json/where. Byte parity and structural tests do not certify comprehension or publication."
+  },
+  "shots": {
+    "edit": [
+      "RULES/shots.md"
+    ],
+    "read": [
+      "RULES/animation.md",
+      "RULES/motion-routing.md"
+    ],
+    "scope": "One explanatory job per shot; supported relationships can earn joint framing.",
+    "verify": [
+      "python run.py build",
+      "python run.py check",
+      "python run.py test",
+      "python run.py regression"
+    ],
+    "caution": "Inspect affected implementation and dependent summaries via modules.json/where. Byte parity and structural tests do not certify comprehension or publication."
+  },
+  "fonts": {
+    "edit": [
+      "RULES/typography.md"
+    ],
+    "find_implementation": "typography-kit",
+    "read": [
+      "RULES/shared-routing.md",
+      "RULES/svg-layout.md"
+    ],
+    "scope": "Separate policy, executable typography-preset, loader, role wiring, font binary/license/provenance; no silent legacy migration.",
+    "verify": [
+      "python run.py build",
+      "python run.py check",
+      "python run.py test",
+      "python run.py regression"
+    ],
+    "caution": "Inspect affected implementation and dependent summaries via modules.json/where. Byte parity and structural tests do not certify comprehension or publication."
+  },
+  "svg": {
+    "edit": [
+      "RULES/svg-layout.md"
+    ],
+    "find_implementation": "svg-flow-kit",
+    "read": [
+      "RULES/animation.md",
+      "RULES/typography.md"
+    ],
+    "scope": "Native stable text and painted/swept clearance; new visuals still need actual-media review.",
+    "verify": [
+      "python run.py build",
+      "python run.py check",
+      "python run.py test",
+      "python run.py regression"
+    ],
+    "caution": "Inspect affected implementation and dependent summaries via modules.json/where. Byte parity and structural tests do not certify comprehension or publication."
+  },
+  "audio": {
+    "edit": [
+      "RULES/audio-sync.md"
+    ],
+    "find_implementation": "align_timing.py",
+    "read": [
+      "RULES/animation.md"
+    ],
+    "scope": "Approved audio and source anchors stay authoritative; no second clock.",
+    "verify": [
+      "python run.py build",
+      "python run.py check",
+      "python run.py test",
+      "python run.py regression"
+    ],
+    "caution": "Inspect affected implementation and dependent summaries via modules.json/where. Byte parity and structural tests do not certify comprehension or publication."
+  },
+  "python": {
+    "edit": [
+      "SYSTEM/scripts/python/",
+      "tests/role_tests/scripts/python/"
+    ],
+    "read": [],
+    "scope": "Production/package Python sources live under SYSTEM/scripts/python; retained test sources live under tests/tests/legacy. Generated paths preserve relative imports and __file__.",
+    "verify": [
+      "python run.py build",
+      "python run.py check",
+      "python run.py test",
+      "python run.py regression"
+    ],
+    "caution": "Inspect affected implementation and dependent summaries via modules.json/where. Byte parity and structural tests do not certify comprehension or publication."
+  },
+  "review": {
+    "edit": [
+      "RULES/review/"
+    ],
+    "read": [
+      "RULES/delivery.md"
+    ],
+    "scope": "Independent review and technical/publishing gates remain separate.",
+    "verify": [
+      "python run.py build",
+      "python run.py check",
+      "python run.py test",
+      "python run.py regression"
+    ],
+    "caution": "Inspect affected implementation and dependent summaries via modules.json/where. Byte parity and structural tests do not certify comprehension or publication."
+  },
+  "routing": {
+    "edit": [
+      "RULES/shared-routing.md"
+    ],
+    "read": [
+      "RULES/motion-routing.md"
+    ],
+    "scope": "Exact shared typography/shot declaration is expanded in 18 canonical documents. Different historical summaries are not automatically semantically rewritten.",
+    "verify": [
+      "python run.py build",
+      "python run.py check",
+      "python run.py test",
+      "python run.py regression"
+    ],
+    "caution": "Inspect affected implementation and dependent summaries via modules.json/where. Byte parity and structural tests do not certify comprehension or publication."
+  },
+  "brand": {
+    "edit": [
+      "RULES/brand.md"
+    ],
+    "read": [
+      "RULES/identity.md",
+      "RULES/typography.md"
+    ],
+    "scope": "Brand edits are behavioral changes requiring scoped authorization, not part of this refactor.",
+    "verify": [
+      "python run.py build",
+      "python run.py check",
+      "python run.py test",
+      "python run.py regression"
+    ],
+    "caution": "Inspect affected implementation and dependent summaries via modules.json/where. Byte parity and structural tests do not certify comprehension or publication."
+  },
+  "readiness": {
+    "edit": [
+      "RULES/production-readiness.md",
+      "SYSTEM/scripts/python/production/production_guard.py",
+      "SYSTEM/runtime/production/ProductionCue.tsx",
+      "SYSTEM/runtime/production/tools/production-scan.cjs"
+    ],
+    "read": [
+      "RULES/production.md",
+      "RULES/audio-sync.md",
+      "RULES/review/visual-review.md"
+    ],
+    "test": [
+      "python run.py test",
+      "python run.py regression"
+    ]
+  },
+  "audioflow": {
+    "edit": [
+      "RULES/audio-workflow.md"
+    ],
+    "read": [
+      "RULES/production-readiness.md",
+      "RULES/audio-sync.md"
+    ],
+    "find_implementation": "SYSTEM/scripts/python/audioflow",
+    "scope": "Reusable opt-in project-configured acquisition/ASR; one bounded live Gemini/local-ASR/native-host reference is recorded in the canonical policy. No global preset, automatic promotion, full rollout or publication approval.",
+    "verify": [
+      "python run.py build",
+      "python run.py check",
+      "python run.py test",
+      "python run.py regression"
+    ],
+    "caution": "Never put private env in toolchain or exports. Actual audio, native host and independent review remain required."
+  },
+  "channel-execution": {
+    "edit": [
+      "RULES/channel-execution.md",
+      "SYSTEM/scripts/python/channel_contract.py",
+      "SYSTEM/scripts/python/project_workflow.py"
+    ],
+    "read": [
+      "RULES/identity.md",
+      "RULES/workflow.md",
+      "RULES/production-profiles.md",
+      "RULES/short-runtime-compatibility.md"
+    ],
+    "scope": "New-project US-first accessible YouTube brief, ordered review receipts and scoped disclosures; legacy hosts and hard final gates not migrated.",
+    "verify": [
+      "python run.py build",
+      "python run.py check",
+      "python run.py test"
+    ],
+    "caution": "Declaration/receipt consistency is not reviewer authentication, actual AV review, retention proof or a render/publication authorization."
+  },
+  "agent-practice": {
+    "edit": [
+      "RULES/policies.md",
+      "RULES/shared-routing.md"
+    ],
+    "read": [
+      "RULES/channel-execution.md",
+      "RULES/workflow.md",
+      "tests/test_manager.py"
+    ],
+    "scope": "Conditional craft and narrative concept progression; shared canonical pointers, no new brief/timing schema or authorization.",
+    "verify": [
+      "python run.py build",
+      "python run.py check",
+      "python run.py test",
+      "python run.py regression"
+    ],
+    "caution": "Routing/wording tests are not proof of agent behavior, comprehension, actual listening or reviewer identity. Preserve hard gates and negative tests."
+  },
+  "publication": {
+    "edit": [
+      "SYSTEM/scripts/python/production/publishing.py",
+      "SYSTEM/scripts/python/production/thumbnail_contract.py",
+      "RULES/thumbnail-policy.md"
+    ],
+    "read": [
+      "RULES/channel-execution.md"
+    ],
+    "verify": [
+      "python run.py test",
+      "python run.py regression"
+    ],
+    "caution": "Mechanical checks do not authenticate editorial review or authorize public upload."
+  },
+  "research-story": {
+    "edit": [
+      "RULES/research-story.md",
+      "SYSTEM/scripts/python/research_bridge.py",
+      "SYSTEM/scripts/python/evidence_tools.py",
+      "SYSTEM/scripts/python/project_workflow.py",
+      "SYSTEM/scripts/python/channel_contract.py"
+    ],
+    "read": [
+      "RULES/reference/research/EPISODE_PACK_CONTRACT.md",
+      "RULES/ai1-autonomy.md",
+      "SYSTEM/config/shared/BACKLOG_STATUS.json"
+    ],
+    "scope": "Reusable in-packet structured records and actual project input binding, not semantic authentication or another tracker",
+    "verify": [
+      "python run.py build",
+      "python run.py check",
+      "python run.py test",
+      "python run.py regression"
+    ],
+    "caution": "No frozen-project migration, owner micro-approval, fabricated support, live call or production authority."
+  },
+  "audience-selection": {
+    "edit": [
+      "RULES/audience-selection.md",
+      "SYSTEM/scripts/python/research_bridge.py",
+      "RULES/reference/shared/evidence_templates.json"
+    ],
+    "read": [
+      "RULES/research-story.md",
+      "RULES/ai1-autonomy.md",
+      "RULES/reference/research/Deep_Research.md"
+    ],
+    "verify": [
+      "python -B run.py build",
+      "python -B run.py check",
+      "python -B run.py test",
+      "python -B run.py regression"
+    ],
+    "caution": "Current new handoff requirement; no prediction, semantic proof, retrospective acceptance or AI2 authorization"
+  },
+  "client-profiles": {
+    "edit": [
+      "RULES/client-profiles.md",
+      "SYSTEM/scripts/python/client_profile.py",
+      "SYSTEM/config/shared/CHANNEL_PROFILE.json"
+    ],
+    "read": [
+      "RULES/reference/shared/CHANNEL_VOICE_POLICY.json",
+      "RULES/alignment-pilot.md"
+    ],
+    "verify": [
+      "python -B run.py build",
+      "python -B run.py check",
+      "python -B run.py test",
+      "python -B run.py regression"
+    ],
+    "caution": "Profile configuration never carries consent, budget, project memory or AV approval. Inspect real consumers, not just config."
+  }
+}

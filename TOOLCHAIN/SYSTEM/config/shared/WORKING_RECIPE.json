@@ -1,0 +1,119 @@
+{
+  "schema": "ledger.working-software-recipe.v1",
+  "scope": "Known-working SVG installation and guarded runtime, NOT complete research/voice/alignment/episode or current authorization",
+  "default_profile": "proven-svg-4.0.534",
+  "versions": {
+    "node": "24.22.1",
+    "pnpm": "10.34.7",
+    "browser": "153.0.8010.12",
+    "remotion": "4.0.534",
+    "react": "18.3.1",
+    "typescript": "5.6.3"
+  },
+  "automatic_fallback": false,
+  "automatic_retries": 0,
+  "bindings": [
+    {
+      "id": "exact-environment",
+      "canonical": "SYSTEM/config/shared/exact-environment.json",
+      "export": "exact-environment.json",
+      "sha256": "5b732c98917577a8ffe46927104531e9b8644956ff90061ce476b9bdc4bbac1d"
+    },
+    {
+      "id": "package",
+      "canonical": "SYSTEM/assets/production/runtime-profiles/proven-svg-4.0.534/package.json",
+      "export": "runtime-assets/runtime-profiles/proven-svg-4.0.534/package.json",
+      "sha256": "bccdd52ed1cf74a6411f04c503b26f69705f9c4a42a03a89c79f11c2a5c3b37f"
+    },
+    {
+      "id": "lock",
+      "canonical": "SYSTEM/assets/production/runtime-profiles/proven-svg-4.0.534/pnpm-lock.yaml",
+      "export": "runtime-assets/runtime-profiles/proven-svg-4.0.534/pnpm-lock.yaml",
+      "sha256": "d187b031a6d77fe4e5109147a4432067b4488e81b1fadfd45698fb53efd0af2f"
+    },
+    {
+      "id": "runtime-env",
+      "canonical": "SYSTEM/scripts/python/runtime_env.py",
+      "export": "runtime_env.py",
+      "sha256": "5f6f3f1f21b0466d73d0571d9582b62782734ac99e89248a41c5738ca8f1ddd8"
+    },
+    {
+      "id": "locked-setup",
+      "canonical": "SYSTEM/scripts/python/locked_setup.py",
+      "export": "locked_setup.py",
+      "sha256": "7b636b22d095f32f4563c8f122c360308e6a345a873b7f3ea0927d1fb7edb229"
+    },
+    {
+      "id": "runtime-reuse",
+      "canonical": "SYSTEM/scripts/python/runtime_reuse.py",
+      "export": "runtime_reuse.py",
+      "sha256": "e959528422573f8f3c3dcf91ec683175a8ff80eba6c4efe6c7476b0f71c24175"
+    },
+    {
+      "id": "smoke",
+      "canonical": "SYSTEM/scripts/python/smoke.cjs",
+      "export": "smoke.cjs",
+      "sha256": "8edf7ba009b82c90abd898a6aefb60495fa8fe9f472a5e45d2afb123426ea588"
+    },
+    {
+      "id": "launcher",
+      "canonical": "SYSTEM/scripts/python/isolated_launcher.py",
+      "export": "isolated_launcher.py",
+      "sha256": "abdf8c77a96ef97d0d7d39396434d453a8700b531903b44cf0aee2fb1233079f"
+    },
+    {
+      "id": "worker",
+      "canonical": "SYSTEM/scripts/python/isolated_worker.py",
+      "export": "isolated_worker.py",
+      "sha256": "7f27ea0c7cea450b1bd9c14fe7112049e1336055d0fb73c01006848966a01e3f"
+    },
+    {
+      "id": "historical-install-evidence",
+      "canonical": "SYSTEM/assets/shared/WORKING_RECIPE_EVIDENCE.json",
+      "export": "WORKING_RECIPE_EVIDENCE.json",
+      "sha256": "12d486a7e4347a1d069914607825f1f759ca3def92b3a6b10c19dde2344e1c77"
+    }
+  ],
+  "installation_sequence": [
+    {
+      "command": "python run.py setup --project PROJECT",
+      "meaning": "Use existing canonical discovery/verify/reuse route, not version exploration; the setup command revalidates the exact recipe before writes"
+    },
+    {
+      "command": "python run.py setup --project PROJECT --fetch",
+      "meaning": "ONLY if exact runtime is absent and actual current install/download permission exists; pinned official URLs, frozen lock, ignore lifecycle scripts, zero retries; real 30-frame AV smoke included"
+    },
+    {
+      "command": "python run.py setup --project PROJECT --verify",
+      "meaning": "Revalidate actual installed byte inventory and setup receipt; no new render or reinstall"
+    }
+  ],
+  "optional_diagnostic": {
+    "command": "python run.py recipe check --project PROJECT",
+    "meaning": "Read-only diagnosis only when startup or setup reports a recipe mismatch; not a routine step."
+  },
+  "render_route": {
+    "command": "Existing production_guard.py render HOST under applicable current project authority/reviews",
+    "dispatch": "Existing locked_setup.dispatch; pinned node/browser, concurrency=2, guarded output and requested scale",
+    "default_host": "04_REMOTION_EPISODE",
+    "full_scale": 1,
+    "new_install_health_test": "Actual 30-frame 1920x1080 H264/AAC, local fetch, typecheck and complete decode; not episode review",
+    "authority": "UNCHANGED; do not run renderer directly to evade gates"
+  },
+  "lessons": [
+    "Resolve the platform /data alias with existing plain() before path-sensitive checks; never hide unsafe child links.",
+    "Use real owned HOST/node_modules, not an external root symlink; package-manager internal links stay integrity checked.",
+    "Resolve transitive renderer APIs via actual pinned pnpm CLI package (createRequire); no guessed global imports.",
+    "Pinned CDP screenshot response uses response.value.data; this is version-specific, not universal.",
+    "Keep Node localhost/loopback audio fetch distinct from external network; dependencies never receive provider keys.",
+    "Keep declared 1920x1080 full render distinct from scaled preview; concurrency two is the observed configured choice, not universal capacity."
+  ],
+  "not_default_or_not_proven": [
+    "modern-2026-10 retained only for explicit legacy validation, never automatic fallback/new-host selection",
+    "Global Remotion/React/TypeScript and arbitrary Chromium are not selected substitutes",
+    "Optional ASR/model extras are not installed/certified by this recipe; no random model/version testing",
+    "No alternative --no-sandbox/isolation route is introduced; current pinned launcher remains unchanged",
+    "Historical full episode success does not authenticate current grants, prove alignment, or close content/AV reviews",
+    "Google TTS and provider settings remain under their existing project/voice policy; no new provider permission or claim of end-to-end proof"
+  ]
+}

@@ -1,0 +1,44 @@
+"""Structural anti-slide contract. NOT an aesthetic classifier or an approval issuer."""
+POLICY='ledger.story-motion.v1'
+REFERENCE_SHA256='f16594add9d89eac92b440d2fbe298508a905b079b6e2c70cbf6f1287fc937c8'
+def text(v):return isinstance(v,str) and len(v.strip())>=12 and not any(x in v.upper() for x in ('REPLACE_','PLACEHOLDER','TODO'))
+def adopted(c,b):
+ flags=[c.get('visual_direction_policy'),b.get('visuals',{}).get('direction_policy')]
+ if not any(x is not None for x in flags):return False
+ if flags!=[POLICY,POLICY]:raise ValueError('Visual direction adoption missing/mismatched; never remove a marker to bypass it')
+ return True
+
+def treatment(c,b):
+ if not adopted(c,b):return
+ v=b.get('visuals',{}).get('treatment',{})
+ if not isinstance(v,dict) or any(not text(v.get(k)) for k in ('opening_visual_question','visual_thesis','progression','text_role','anti_slide_test')):
+  raise ValueError('Image-first episode treatment required before audio: hook, visual thesis, progression, supporting text role and anti-slide test')
+
+def window(key,row,motions,previous=None):
+ d=row.get('story_motion');verb=row.get('verb',{})
+ if not isinstance(d,dict) or any(not text(d.get(k)) for k in ('visible_action','why_motion_explains','text_role','continuity')):
+  raise ValueError(key+': authored story_motion direction required; SVG plus fade is not a treatment')
+ entities={x.get('id') for x in row.get('entities',[]) if isinstance(x,dict)}
+ if not d.get('focal_entity') or d['focal_entity'] not in entities:raise ValueError(key+': focal entity must reference existing entity registry')
+ if d['visible_action']!=verb.get('action'):raise ValueError(key+': visual action must match the existing narrative verb action')
+ if not motions:
+  if previous is None or d.get('hold_from')!=previous:raise ValueError(key+': fade-only/text-box scene rejected; needs actual finite SVG action or a directly linked prior action payoff hold')
+  if not text(d.get('why_hold')):raise ValueError(key+': explicit payoff reading reason required')
+  return 'DECLARED_PAYOFF_HOLD_NOT_ARTISTIC_APPROVAL'
+ if d.get('hold_from') is not None:raise ValueError(key+': moving window cannot claim a hold-only exception')
+ for event in motions:
+  if event.get('entity') not in entities or event.get('entity')!=d['focal_entity'] or event.get('action')!=verb.get('id'):
+   raise ValueError(key+': actual SVG Motion must bind the declared focal entity and narrative verb')
+ return 'FINITE_SOURCE_ACTION_DECLARED_NOT_ARTISTIC_APPROVAL'
+
+def review(receipt,keys):
+ d=receipt.get('visual_direction_review',{})
+ if (not isinstance(d,dict) or d.get('policy')!=POLICY or d.get('scope')!='all-scene-source-and-treatment'
+     or d.get('not_slide_deck') is not True or not text(d.get('notes')) or d.get('window_ids')!=keys):
+  raise ValueError('Independent risky-visual review must explicitly cover image-first story motion for every actual scene; PASS alone is not visual evidence')
+
+def opening(receipt):
+ d=receipt.get('visual_direction_review',{})
+ if (not isinstance(d,dict) or d.get('reference_sha256')!=REFERENCE_SHA256 or d.get('verdict')!='ACCEPT'
+     or d.get('sample_scope_only') is not True or not text(d.get('notes'))):
+  raise ValueError('Opening owner review must record actual visual-direction acceptance against the benchmark; historical style approval is not this project approval')

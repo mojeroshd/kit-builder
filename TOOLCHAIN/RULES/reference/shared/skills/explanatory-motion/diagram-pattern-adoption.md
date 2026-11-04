@@ -1,0 +1,11 @@
+# Bounded diagram pattern expansion
+Design guidance only. Existing semantic-pattern-contract.md and formal verb/grammar/entity/claim registries remain authoritative. These triggers are NOT new design-selector or formal enums and do not expand the three tested patterns' human evidence.
+
+- Queue/bottleneck: represent arrivals, ordering, service capacity and backlog only if sourced; animation speed/count must not imply a measured rate without data. Fixed illustrative tokens are explicitly schematic. A queue is not automatically an approval gate.
+- Lifecycle: distinguish supported states, transitions, guards, terminal state and retry/cancellation. Same subject retains identity; an edge describes possible/actual transition as source dictates. Use existing mark-state/state-change only when valid; otherwise split windows or seek a separate declared contract extension.
+- Trust boundary: enclosure expresses scope, not proof of security. Allowed/forbidden paths and enforcement points need sources; a line crossing a boundary must not imply automatic authorization. Existing constrain/gate vocabulary only where it actually exists/is applicable; never invent a schema enum.
+- Topology change: before/after correspondence of existing nodes/relationships; additions/removals have distinct provenance. Stable position is not identity; changed positions do not imply a new entity. Actual plan records support each relationship; diagram layout does not generate facts.
+
+## Useful editorial checks
+Prefer meaning before type. Check viewBox overflow/clipping, contrast, named SVG parts, unsupported future-state reveals and meaningful relation direction. A final static summary can aid review; it is not a replacement for temporal narrative frames. Derived exports project authored refs only, not competing truth/registry or generated timestamps masquerading as evidence.
+Do NOT import upstream fixed node/step budgets as audience thresholds, mandatory orthogonal paths/no-depth/no-shadow style rules, static-web CSS clocks, universal static-first narrative or auto-update/installer commands. House camera/depth/finite endpoints and actual narrative reveal remain active. No third-party skill copied wholesale; source references in tool-research-provenance.json.

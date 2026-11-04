@@ -1,0 +1,36 @@
+{
+  "id": "explanatory-dark-gold",
+  "version": "0.1.0",
+  "status": "DRAFT_UNTIL_PROJECT_APPROVAL",
+  "base_brand_profile": "ledger-time-minimal-dark-gold-v1",
+  "palette": {
+    "background": "#080A0C",
+    "surface": "#171A1D",
+    "raised": "#24282C",
+    "text": "#F2EEE6",
+    "muted": "#B7B3AA",
+    "focus": "#D6B56C"
+  },
+  "typography": {
+    "family": "Inter",
+    "source": "local"
+  },
+  "icons": {
+    "package": "lucide-react",
+    "version": "0.468.0"
+  },
+  "direction": {
+    "default": "image-first-2d-with-restrained-2.5d",
+    "camera": "finite-purposeful-move-then-exact-hold",
+    "gold_role": "attention-not-value",
+    "idle_motion": false,
+    "default_particles": false,
+    "default_motion_trails": false
+  },
+  "compatibility": {
+    "remotion": "4.0.534",
+    "react": "18.3.1",
+    "typescript": "5.6.3",
+    "new_dependencies": []
+  }
+}

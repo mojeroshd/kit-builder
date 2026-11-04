@@ -1,0 +1,139 @@
+# One api_profile per Google Cloud project. API keys remain in .env.
+api_profile: personal-youtube-project
+api_key_env: YOUTUBE_API_KEY
+database_path: ./youtube_outliers.db
+queries:
+  - financial history explained
+  - how empires made money
+  - the history of money
+  - why the economy collapsed
+  - how a country went bankrupt
+discovery:
+  # Optional: one UC... channel ID (or /channel/UC... URL) per line.
+  # Playlist scans use general quota instead of scarce search quota.
+  seed_channels_file: null
+  max_seed_channels: 100
+  max_uploads_per_channel: 100
+search:
+  region_code: US
+  relevance_language: en
+  published_within_days: 365
+  orders: [relevance, viewCount]
+  duration_passes: [medium, long]
+  pages_per_query: 2
+  results_per_page: 50
+filters:
+  min_duration_minutes: 8
+  max_duration_minutes: 30
+  min_age_days: 7
+  max_age_days: 365
+  min_views: 1000
+  min_subscribers: 1000
+  max_subscribers: 300000
+  require_english: true
+  unknown_language: exclude   # include | exclude | warn
+  min_outlier_score: 3.0
+  reliable_only: true
+  min_reliable_baseline: 6
+  include_fallback_scores: false
+baseline:
+  # A low cap saves general quota but can truncate older uploads; affected scores are warned.
+  max_uploads_to_scan: 100
+  max_comparable_videos: 30
+  initial_duration_ratio_min: 0.67
+  initial_duration_ratio_max: 1.5
+  expanded_duration_ratio_min: 0.5
+  expanded_duration_ratio_max: 2.0
+  min_age_span_ratio: 2.0
+  min_model_slope: 0.0
+  max_model_slope: 1.5
+  prefer_before_target: true
+language:
+  enable_caption_language: false
+  title_description_min_chars: 30
+  confidence_threshold: 0.80
+cache:
+  search_ttl_hours: 24
+  metadata_ttl_hours: 24
+  channel_ttl_hours: 72
+  playlist_ttl_hours: 12
+  captions_ttl_hours: 168
+quota:
+  # quota-model-v2: "bucketed" = current Google docs (search.list has its own bucket, default
+  # 100 calls/day, cost 1 per call; other endpoints share 10,000 units). "shared_pool" = legacy
+  # conservative model (search.list = 100 units from the shared pool).
+  model: bucketed
+  search_daily_limit: 100
+  search_safety_reserve: 5
+  general_daily_limit: 10000
+  general_daily_budget: 9000
+  general_safety_reserve: 1000
+  costs:
+    search.list: 1
+    videos.list: 1
+    channels.list: 1
+    playlistItems.list: 1
+    captions.list: 50
+runtime:
+  request_timeout_seconds: 30
+  max_retries: 5
+  backoff_base_seconds: 1.0
+  log_level: INFO
+export:
+  directory: ./exports
+tracking:
+  # Needs three snapshots before a velocity spike can be detected.
+  spike_ratio: 2.0
+  min_interval_hours: 6   # snapshots closer than this are not independent velocity points
+
+storage:
+  max_cache_mb: 500
+  delete_expired_cache: true
+  auto_vacuum: true
+  stale_lock_minutes: 120
+research:
+  expected_videos_for_estimate: 250
+  baseline_candidates_for_estimate: 100
+  recommendation_limit: 20
+  max_recommendations_per_channel: 2
+opportunity:
+  version: "1.0"
+  high_opportunity_threshold: 60
+  demand_vpd_cap: 10000
+  outlier_score_cap: 10
+  quality_sample_target: 12
+  uncertainty_log_mad_cap: 1.0
+  recurrence_channel_cap: 4
+  age_full_credit_min_days: 14
+  age_full_credit_max_days: 180
+  age_outer_max_days: 365
+  weights:
+    relative: 0.25
+    demand: 0.30
+    quality: 0.20
+    cross_channel: 0.15
+    age: 0.10
+# v1.10.0 additive market signals. Descriptive only: they never change
+# outlier_score, Opportunity Score 1.0, baselines, filters, or the shared
+# diversified recommendation list, and they spend zero extra API quota.
+market:
+  version: "1.0"
+  # auto = approved_only only when every row in a population has a final human
+  # review (approved/rejected); otherwise all_enriched flagged
+  # "topic_contamination_possible". Review market candidates with:
+  #   relevance-template RUN_ID --market-candidates
+  relevance_scope: auto   # auto | approved_only | all_enriched
+  concentration:
+    min_independent_channels: 10   # below this, shares are reported as not meaningful
+    top_n: [1, 3, 5]
+  newcomer:
+    min_views_per_day: 500         # demand floor for the denominator
+    max_channel_age_months: 18     # channel age at video publish (30.4375 days/month)
+    min_sample: 20                 # below this, rate is labelled insufficient sample
+  per_query_recommendations:
+    enabled: true
+    limit: 5
+    max_per_channel: 1
+  # Optional operator-supplied CSV: query,estimated_rpm_range,audience_country,
+  # affiliate_or_product_fit,notes. Never fetched or inferred by the tool.
+  monetization_input_csv: null

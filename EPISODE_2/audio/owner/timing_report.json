@@ -1,0 +1,438 @@
+{
+  "status": "PASS",
+  "generated_at": "2026-11-03T00:35:42.143Z",
+  "asr_model": "whisper-large-v3",
+  "timing_source": "groq_whisper_word_timestamps",
+  "master_audio_sha256": "f082dc734c22652f0281efa22b2d43212c224c9a27148b7be6044c1962d90f6a",
+  "timing_json_sha256": "d529c91e4bc5619eae06962fcc6ae687438e371eb9ccf4daf2aa487dd7c91c76",
+  "coverage_percent": 99.01,
+  "total_script_words": 1106,
+  "matched_script_words": 1095,
+  "consecutive_unmatched_max": 3,
+  "duration_seconds": 395.96,
+  "total_shots": 81,
+  "total_frames": 11879,
+  "fps": 30,
+  "asr_gaps": [],
+  "retranscribed_seconds": 0,
+  "retranscribed_ranges": [],
+  "full_listen_attestation": {
+    "confirmed_at": "2026-11-03T00:36:48.383Z",
+    "audio_sha256": "f082dc734c22652f0281efa22b2d43212c224c9a27148b7be6044c1962d90f6a",
+    "timing_json_sha256": "d529c91e4bc5619eae06962fcc6ae687438e371eb9ccf4daf2aa487dd7c91c76",
+    "status": "confirmed"
+  },
+  "extra_heard_words": [
+    {
+      "word": "Oils",
+      "start": 2.1,
+      "end": 2.44,
+      "nearest_shot_id": "B1_C1"
+    },
+    {
+      "word": "costs",
+      "start": 25.18,
+      "end": 25.46,
+      "nearest_shot_id": "B1_C5"
+    },
+    {
+      "word": "Sassanese",
+      "start": 78.8,
+      "end": 79.36,
+      "nearest_shot_id": "B2_C10"
+    },
+    {
+      "word": "party",
+      "start": 108.414,
+      "end": 108.634,
+      "nearest_shot_id": "B2_C16"
+    },
+    {
+      "word": "party",
+      "start": 173.814,
+      "end": 174.074,
+      "nearest_shot_id": "B3_C4"
+    },
+    {
+      "word": "and",
+      "start": 257.748,
+      "end": 257.768,
+      "nearest_shot_id": "B3_C22"
+    },
+    {
+      "word": "rest",
+      "start": 258.648,
+      "end": 259.488,
+      "nearest_shot_id": "B3_C23"
+    },
+    {
+      "word": "of",
+      "start": 259.488,
+      "end": 261.968,
+      "nearest_shot_id": "B3_C23"
+    },
+    {
+      "word": "the",
+      "start": 261.968,
+      "end": 261.988,
+      "nearest_shot_id": "B3_C23"
+    },
+    {
+      "word": "United",
+      "start": 261.988,
+      "end": 262.148,
+      "nearest_shot_id": "B3_C23"
+    },
+    {
+      "word": "States",
+      "start": 262.148,
+      "end": 267.328,
+      "nearest_shot_id": "B3_C23"
+    },
+    {
+      "word": "shock",
+      "start": 327.511,
+      "end": 328.231,
+      "nearest_shot_id": "B4_C12"
+    }
+  ],
+  "tolerance_decisions": [
+    {
+      "shot_id": "B1_C1",
+      "script_word": "than",
+      "heard_word": "than $35",
+      "reason": "Tolerated format difference: script \"than\" matched heard \"than $35\"",
+      "time": 4.84
+    },
+    {
+      "shot_id": "B1_C3",
+      "script_word": "picture;",
+      "heard_word": "picture.",
+      "reason": "Tolerated format difference: script \"picture;\" matched heard \"picture.\"",
+      "time": 15.56
+    },
+    {
+      "shot_id": "B1_C6",
+      "script_word": "rights;",
+      "heard_word": "rights.",
+      "reason": "Tolerated format difference: script \"rights;\" matched heard \"rights.\"",
+      "time": 28.74
+    },
+    {
+      "shot_id": "B2_C2",
+      "script_word": "exceeding",
+      "heard_word": "exceeding $35",
+      "reason": "Tolerated format difference: script \"exceeding\" matched heard \"exceeding $35\"",
+      "time": 38.72
+    },
+    {
+      "shot_id": "B2_C9",
+      "script_word": "company,",
+      "heard_word": "company",
+      "reason": "Tolerated format difference: script \"company,\" matched heard \"company\"",
+      "time": 72.04
+    },
+    {
+      "shot_id": "B2_C11",
+      "script_word": "split;",
+      "heard_word": "split.",
+      "reason": "Tolerated format difference: script \"split;\" matched heard \"split.\"",
+      "time": 82.52
+    },
+    {
+      "shot_id": "B3_C4",
+      "script_word": "ownership,",
+      "heard_word": "ownership",
+      "reason": "Tolerated format difference: script \"ownership,\" matched heard \"ownership\"",
+      "time": 172.614
+    },
+    {
+      "shot_id": "B3_C4",
+      "script_word": "IG",
+      "heard_word": "IG-owned.",
+      "reason": "Tolerated format difference: script \"IG\" matched heard \"IG-owned.\"",
+      "time": 175.874
+    },
+    {
+      "shot_id": "B3_C4",
+      "script_word": "owned.",
+      "heard_word": "IG-owned.",
+      "reason": "Tolerated format difference: script \"owned.\" matched heard \"IG-owned.\"",
+      "time": 175.874
+    },
+    {
+      "shot_id": "B3_C14",
+      "script_word": "US",
+      "heard_word": "U.S.",
+      "reason": "Tolerated format difference: script \"US\" matched heard \"U.S.\"",
+      "time": 220.508
+    },
+    {
+      "shot_id": "B3_C14",
+      "script_word": "Alien",
+      "heard_word": "Aalien",
+      "reason": "Tolerated format difference: script \"Alien\" matched heard \"Aalien\"",
+      "time": 220.808
+    },
+    {
+      "shot_id": "B3_C23",
+      "script_word": "revenue;",
+      "heard_word": "revenue.",
+      "reason": "Tolerated format difference: script \"revenue;\" matched heard \"revenue.\"",
+      "time": 260.931
+    },
+    {
+      "shot_id": "B4_C11",
+      "script_word": "life:",
+      "heard_word": "life.",
+      "reason": "Tolerated format difference: script \"life:\" matched heard \"life.\"",
+      "time": 320.991
+    },
+    {
+      "shot_id": "B4_C23",
+      "script_word": "terms,",
+      "heard_word": "terms",
+      "reason": "Tolerated format difference: script \"terms,\" matched heard \"terms\"",
+      "time": 378.975
+    },
+    {
+      "shot_id": "B4_C24",
+      "script_word": "emergency;",
+      "heard_word": "emergency.",
+      "reason": "Tolerated format difference: script \"emergency;\" matched heard \"emergency.\"",
+      "time": 385.195
+    },
+    {
+      "shot_id": "B4_C25",
+      "script_word": "headline:",
+      "heard_word": "headline.",
+      "reason": "Tolerated format difference: script \"headline:\" matched heard \"headline.\"",
+      "time": 391.175
+    }
+  ],
+  "anchor_warnings": [],
+  "mismatches": [
+    {
+      "shot_id": "B1_C1",
+      "type": "unmatched_script_word",
+      "script_word": "Oil's"
+    },
+    {
+      "shot_id": "B1_C1",
+      "type": "unmatched_script_word",
+      "script_word": "US$35"
+    },
+    {
+      "shot_id": "B1_C5",
+      "type": "unmatched_script_word",
+      "script_word": "cost"
+    },
+    {
+      "shot_id": "B2_C2",
+      "type": "unmatched_script_word",
+      "script_word": "US$35"
+    },
+    {
+      "shot_id": "B2_C10",
+      "type": "unmatched_script_word",
+      "script_word": "its"
+    },
+    {
+      "shot_id": "B2_C10",
+      "type": "unmatched_script_word",
+      "script_word": "assignees"
+    },
+    {
+      "shot_id": "B2_C16",
+      "type": "unmatched_script_word",
+      "script_word": "parties"
+    },
+    {
+      "shot_id": "B3_C23",
+      "type": "unmatched_script_word",
+      "script_word": "earlier"
+    },
+    {
+      "shot_id": "B3_C23",
+      "type": "unmatched_script_word",
+      "script_word": "arrangement"
+    },
+    {
+      "shot_id": "B3_C23",
+      "type": "unmatched_script_word",
+      "script_word": "had"
+    },
+    {
+      "shot_id": "B4_C12",
+      "type": "unmatched_script_word",
+      "script_word": "shop."
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "cp-extra-2.10",
+      "type": "extra_word",
+      "shot_id": "B1_C1",
+      "target_time": 2.1,
+      "play_start_time": 1.1,
+      "text": "Extra audio word: \"Oils\" (not in script)",
+      "highlight_word": "Oils",
+      "review_status": "ok",
+      "notes": "TTS spoke \"Oils\" at 2.1s which was not in the script"
+    },
+    {
+      "id": "cp-extra-25.18",
+      "type": "extra_word",
+      "shot_id": "B1_C5",
+      "target_time": 25.18,
+      "play_start_time": 24.18,
+      "text": "Extra audio word: \"costs\" (not in script)",
+      "highlight_word": "costs",
+      "review_status": "ok",
+      "notes": "TTS spoke \"costs\" at 25.18s which was not in the script"
+    },
+    {
+      "id": "cp-extra-78.80",
+      "type": "extra_word",
+      "shot_id": "B2_C10",
+      "target_time": 78.8,
+      "play_start_time": 77.8,
+      "text": "Extra audio word: \"Sassanese\" (not in script)",
+      "highlight_word": "Sassanese",
+      "review_status": "ok",
+      "notes": "TTS spoke \"Sassanese\" at 78.8s which was not in the script"
+    },
+    {
+      "id": "cp-extra-108.41",
+      "type": "extra_word",
+      "shot_id": "B2_C16",
+      "target_time": 108.414,
+      "play_start_time": 107.414,
+      "text": "Extra audio word: \"party\" (not in script)",
+      "highlight_word": "party",
+      "review_status": "ok",
+      "notes": "TTS spoke \"party\" at 108.414s which was not in the script"
+    },
+    {
+      "id": "cp-extra-173.81",
+      "type": "extra_word",
+      "shot_id": "B3_C4",
+      "target_time": 173.814,
+      "play_start_time": 172.814,
+      "text": "Extra audio word: \"party\" (not in script)",
+      "highlight_word": "party",
+      "review_status": "ok",
+      "notes": "TTS spoke \"party\" at 173.814s which was not in the script"
+    },
+    {
+      "id": "cp-extra-257.75",
+      "type": "extra_word",
+      "shot_id": "B3_C22",
+      "target_time": 257.748,
+      "play_start_time": 256.748,
+      "text": "Extra audio word: \"and\" (not in script)",
+      "highlight_word": "and",
+      "review_status": "ok",
+      "notes": "TTS spoke \"and\" at 257.748s which was not in the script"
+    },
+    {
+      "id": "cp-extra-258.65",
+      "type": "extra_word",
+      "shot_id": "B3_C23",
+      "target_time": 258.648,
+      "play_start_time": 257.648,
+      "text": "Extra audio word: \"rest\" (not in script)",
+      "highlight_word": "rest",
+      "review_status": "ok",
+      "notes": "TTS spoke \"rest\" at 258.648s which was not in the script"
+    },
+    {
+      "id": "cp-extra-259.49",
+      "type": "extra_word",
+      "shot_id": "B3_C23",
+      "target_time": 259.488,
+      "play_start_time": 258.488,
+      "text": "Extra audio word: \"of\" (not in script)",
+      "highlight_word": "of",
+      "review_status": "ok",
+      "notes": "TTS spoke \"of\" at 259.488s which was not in the script"
+    },
+    {
+      "id": "cp-extra-261.97",
+      "type": "extra_word",
+      "shot_id": "B3_C23",
+      "target_time": 261.968,
+      "play_start_time": 260.968,
+      "text": "Extra audio word: \"the\" (not in script)",
+      "highlight_word": "the",
+      "review_status": "ok",
+      "notes": "TTS spoke \"the\" at 261.968s which was not in the script"
+    },
+    {
+      "id": "cp-extra-261.99",
+      "type": "extra_word",
+      "shot_id": "B3_C23",
+      "target_time": 261.988,
+      "play_start_time": 260.988,
+      "text": "Extra audio word: \"United\" (not in script)",
+      "highlight_word": "United",
+      "review_status": "ok",
+      "notes": "TTS spoke \"United\" at 261.988s which was not in the script"
+    },
+    {
+      "id": "cp-extra-262.15",
+      "type": "extra_word",
+      "shot_id": "B3_C23",
+      "target_time": 262.148,
+      "play_start_time": 261.148,
+      "text": "Extra audio word: \"States\" (not in script)",
+      "highlight_word": "States",
+      "review_status": "ok",
+      "notes": "TTS spoke \"States\" at 262.148s which was not in the script"
+    },
+    {
+      "id": "cp-extra-327.51",
+      "type": "extra_word",
+      "shot_id": "B4_C12",
+      "target_time": 327.511,
+      "play_start_time": 326.511,
+      "text": "Extra audio word: \"shock\" (not in script)",
+      "highlight_word": "shock",
+      "review_status": "ok",
+      "notes": "TTS spoke \"shock\" at 327.511s which was not in the script"
+    },
+    {
+      "id": "cp-mm-B1_C1",
+      "type": "mismatch",
+      "shot_id": "B1_C1",
+      "target_time": 2.1,
+      "play_start_time": 1.1,
+      "text": "In 1929, Standard Oil's Jersey group paid IG Farben more than US$35 million for patent rights.",
+      "highlight_word": "Oil's",
+      "review_status": "ok",
+      "notes": "Mismatch detected: script \"Oil's\" vs heard \"undefined\""
+    },
+    {
+      "id": "cp-mm-B1_C5",
+      "type": "mismatch",
+      "shot_id": "B1_C5",
+      "target_time": 25.18,
+      "play_start_time": 24.18,
+      "text": "We will follow the money, the decisions, and the cost the public was asked to bear.",
+      "highlight_word": "cost",
+      "review_status": "ok",
+      "notes": "Mismatch detected: script \"cost\" vs heard \"undefined\""
+    },
+    {
+      "id": "cp-mm-B2_C2",
+      "type": "mismatch",
+      "shot_id": "B2_C2",
+      "target_time": 45.62,
+      "play_start_time": 44.62,
+      "text": "The federal court describes a price exceeding US$35 million for the IG inventions involved.",
+      "highlight_word": "US$35",
+      "review_status": "ok",
+      "notes": "Mismatch detected: script \"US$35\" vs heard \"undefined\""
+    }
+  ]
+}

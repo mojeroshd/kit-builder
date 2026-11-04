@@ -1,0 +1,180 @@
+{
+  "fps": 30,
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "durations_frames": {
+    "reveal_opacity": 12,
+    "element_entrance": 14,
+    "card_reframe_shift": 18,
+    "flow_arrow_draw": 18,
+    "map_arc_draw": 24,
+    "polygon_enclosure_draw": 22,
+    "title_reveal": 15,
+    "row_stagger": 4,
+    "card_stagger": 6,
+    "element_exit": 12,
+    "scene_transition": 18,
+    "min_settled_hold": 45,
+    "typical_idea_hold": 90,
+    "timeline_axis": 20,
+    "row_figure": 10,
+    "secondary_entrance": 16,
+    "document_text": 18,
+    "highlight": 15,
+    "date_hold": 75,
+    "amount_hold": 60,
+    "hard_cut": 1
+  },
+  "easing_presets": {
+    "doc_calm_entrance": "cubic-bezier(0.25, 1.0, 0.5, 1.0)",
+    "doc_reframe_move": "cubic-bezier(0.65, 0.0, 0.35, 1.0)",
+    "doc_path_draw": "cubic-bezier(0.45, 0.0, 0.55, 1.0)",
+    "doc_opacity_fade": "cubic-bezier(0.5, 1.0, 0.89, 1.0)"
+  },
+  "overshoot_limits": {
+    "reference_scale_max_ratio": 1.12,
+    "reference_translate_max_ratio": 1.05,
+    "target_channel_scale_max_ratio": 1.0,
+    "target_channel_translate_max_ratio": 1.0,
+    "post_settle_drift_px": 0
+  },
+  "stroke_widths_px": {
+    "flow_arrow_connector": 3,
+    "enclosure_polygon": 3,
+    "card_border": 2,
+    "timeline_axis": 3,
+    "max_allowed": 4
+  },
+  "corner_radii_px": {
+    "pill_badge": 999,
+    "entity_card": 20,
+    "document_frame": 16,
+    "sharp_portrait_box": 0
+  },
+  "shadow_presets": {
+    "card_2_5d_drop": {
+      "dx": -12,
+      "dy": 16,
+      "stdDeviation": 8,
+      "opacity": 0.14,
+      "basis": "ENGINE_SAFE_ESTIMATED_ADAPTATION"
+    },
+    "extrusion_offset_px": {
+      "x": -8,
+      "y": 10
+    }
+  },
+  "layout_margins_px": {
+    "horizontal_safe": 160,
+    "vertical_safe": 120,
+    "left_column_anchor_x": 600,
+    "center_anchor_x": 960,
+    "right_column_anchor_x": 1320,
+    "center_anchor_y": 540,
+    "min_negative_space_ratio": 0.6
+  },
+  "max_words_per_label": 4,
+  "max_words_document_quote": 12,
+  "max_focal_elements": 4,
+  "cue_offset_frames": {
+    "min": 0,
+    "typical": 3,
+    "max": 6
+  },
+  "max_words_document_citation": 3,
+  "reference_only": {
+    "easing_presets": {
+      "reference_playful_pop": {
+        "type": "spring",
+        "stiffness": 180,
+        "damping": 14,
+        "mass": 1.0
+      },
+      "reference_translate_back": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+      "doc_critically_damped_spring": {
+        "type": "spring",
+        "stiffness": 140,
+        "damping": 24,
+        "mass": 1.0
+      }
+    },
+    "shadow": {
+      "dx": -12,
+      "dy": 20,
+      "stdDeviation": 18,
+      "opacity": 0.14
+    },
+    "not_supported_for_production": true
+  },
+  "geometry_px": {
+    "amount_enter_y": 24,
+    "row_enter_y": 30,
+    "pin_enter_y": -40,
+    "destination_enter_x": 60,
+    "card_width": 500,
+    "card_height": 260,
+    "amount_card_width": 680,
+    "amount_card_height": 300,
+    "flow_y": 540,
+    "row_gap": 70,
+    "timeline_y": 650,
+    "timeline_left": 300,
+    "timeline_right": 1620,
+    "label_font": 40,
+    "number_font": 80,
+    "quote_font": 44,
+    "citation_font": 30,
+    "quote_line_height": 60,
+    "max_quote_line_chars": 36,
+    "highlight_y": 635,
+    "highlight_height": 6,
+    "node_radius": 12,
+    "max_label_chars": 36,
+    "money_token_radius": 40,
+    "ledger_card_height": 420,
+    "ledger_font": 32,
+    "document_width": 1320,
+    "document_height": 480,
+    "document_padding": 80,
+    "max_quote_lines": 3
+  },
+  "scale": {
+    "entrance_from": 0.9,
+    "document_from": 0.94,
+    "settled": 1
+  },
+  "template_limits": {
+    "entity_words": 3,
+    "amount_label_words": 3,
+    "event_words": 4,
+    "ledger_rows_per_card": 3,
+    "ledger_words_per_row": 4,
+    "ledger_total_words": 24,
+    "map_total_words": 5
+  },
+  "schema": "ledger.motion-tokens.v1",
+  "evidence_label": "ESTIMATED",
+  "reference_sha256": "1315e1af52bb116e28db18b5412c7ce30a78eb43e7d8c1d70a224eb4afa1f747",
+  "corrections": [
+    "quote15→12; citation3 separate",
+    "anchors600/1320 (not560/640/1280)",
+    "target0overshoot; springs reference-only",
+    "cue typical3 (recipe0 not implicit)",
+    "engine-safe shadow−12/16/8/.14; original reference-only",
+    "recipe tokens completed from supplied A; no exact subsecond measurement claim",
+    "Template geometry and text-fit caps are ESTIMATED channel constraints; underline uses enclosure stroke 3, not a 6 px stroke."
+  ],
+  "template_validation": {
+    "max_path_points": 2048
+  },
+  "short_windows": {
+    "entrance_frames": 12,
+    "min_hold_frames": 15,
+    "min_shot_frames": 30,
+    "normal_threshold_frames": 60,
+    "transition_lead_max_frames": 9,
+    "policy": "Explicit short mode only; normal 45-frame recipe minimum and native 15-frame scanner floor unchanged."
+  }
+}

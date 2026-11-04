@@ -1,0 +1,76 @@
+{
+  "$id": "urn:timeledger:studio-handoff:v2:owner-timing",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "properties": {
+    "audio_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "type": "string"
+    },
+    "duration_seconds": {
+      "exclusiveMinimum": 0,
+      "type": "number"
+    },
+    "fps": {
+      "exclusiveMinimum": 0,
+      "type": "number"
+    },
+    "shots": {
+      "items": {
+        "additionalProperties": true,
+        "properties": {
+          "end_frame": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "end_seconds": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "narration": {
+            "type": "string"
+          },
+          "shot_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "start_frame": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "start_seconds": {
+            "minimum": 0,
+            "type": "number"
+          }
+        },
+        "required": [
+          "shot_id",
+          "start_frame",
+          "end_frame",
+          "start_seconds",
+          "end_seconds",
+          "narration"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "timing_source": {
+      "type": "string"
+    },
+    "total_frames": {
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "fps",
+    "duration_seconds",
+    "total_frames",
+    "audio_sha256",
+    "timing_source",
+    "shots"
+  ],
+  "type": "object"
+}

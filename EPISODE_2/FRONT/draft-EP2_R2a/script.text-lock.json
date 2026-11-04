@@ -1,0 +1,10 @@
+{
+  "duration_plan_sha256": "edc99ad6be425ed938d2648f5f014af836b1fa778337cc09954c7bb578765d08",
+  "state": "TEXT_LOCKED",
+  "spoken_sha256": "1217fce33089e0cc123b5820ff4610475f7efc68c66e7f8e68a81962169f2675",
+  "script_content_sha256": "32def8f2821c904d9d110892bc358aea25e458123ca6b63407de9de1cd49f72e",
+  "audit": {
+    "file": "script.audit.json",
+    "sha256": "f7d8e9c180d995c2dab865b6f69d48e0691ef51db7ef2904631275b7ade8c27f"
+  }
+}

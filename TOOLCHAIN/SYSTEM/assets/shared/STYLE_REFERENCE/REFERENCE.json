@@ -1,0 +1,27 @@
+{
+  "policy": "ledger.story-motion.v1",
+  "commercial_policy": "ledger.commercial-motion.v1",
+  "video_sha256": "1315e1af52bb116e28db18b5412c7ce30a78eb43e7d8c1d70a224eb4afa1f747",
+  "video_bytes": 5626339,
+  "owner_feedback_verbatim": "Twilio رو پسندیدم",
+  "scope": "Owner-selected visual-craft reference only; not episode/runtime/provider/publication approval",
+  "official_project": "https://www.ordinaryfolk.co/project/twilio-cep",
+  "attribution": "Twilio: CEP — Ordinary Folk (2022)",
+  "media_review": "Attributed supplied Gemini report; video omitted, no session playback or frame inspection required",
+  "brand_authority": "BRAND_STYLE.md",
+  "benchmark_scope": "motion-craft-only-not-palette-or-permission",
+  "palette_is_authoritative": false,
+  "rights": "Original video remains outside the kit with the owner; no clip or derived reference frames are bundled. Attribution is provenance, not redistribution permission. No license ownership or public redistribution rights are asserted.",
+  "known_brand_mismatches": [
+    "Twilio red/blue/white palette is not a change to channel colors",
+    "Characters/portraits do not override existing faceless/sensitive-history policy",
+    "Full 3D rigs/materials and arbitrary morph/camera motion are not made native-supported by selecting this reference"
+  ],
+  "required_read": "STYLE_BRIEF.md",
+  "video_bundled": false,
+  "brief_sha256": "62126182fc5387c5b28ed1de1ea334daaba5e1aa2739a722f461998a14746c32",
+  "source_analysis": {
+    "A.md": "2b73192be1276a972661a5e609bc557a6247a58ea0ee728dcfa84b7526ca733a",
+    "B.json": "17a31f9ff599d93cd4d5ee4c3eed8490748ddaf16589ddace0ae5e2c4c9d005a"
+  }
+}

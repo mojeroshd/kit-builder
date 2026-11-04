@@ -1,0 +1,153 @@
+"""Front-stage checkpoints and reset consent. No render/runtime installation."""
+from pathlib import Path
+import argparse,datetime,json,os,uuid,zipfile
+from front_common import *
+STAGES={'init','research','draft','review','text-lock','audio','timing','handoff','manual'}
+REBUILD={'.work','.build','node_modules','__pycache__','.pytest_cache','.git','runtime','.runtime','dist','cache','.front-runtime'}
+def store(root):return Path(os.environ.get('LEDGER_FRONT_CHECKPOINT_DIR',str(Path(root).parent/'FRONT_CHECKPOINTS')))
+def cap():
+ from workflow_state import policy
+ v=policy()['checkpoint']['attach_cap_mb'];require(type(v)in(int,float) and 0<v<=10000,'attach_cap_mb must be positive <=10000');return v*1_000_000
+
+def create(root,stage):
+ from checkpoint_safety import private,screen_bytes
+ import checkpoint as K
+ root=Path(root).resolve();require(stage in STAGES,'Unknown front stage');files={};dbs={};observed={};skipped=[]
+ for p in sorted(root.rglob('*')):
+  rel=p.relative_to(root).as_posix()
+  if any(t in REBUILD for t in Path(rel).parts):continue
+  require(not p.is_symlink(),'Symlink refused in checkpoint: '+rel)
+  if not p.is_file():continue
+  if private(rel):skipped.append(rel);continue
+  # Retired host implementation is not needed for the front-half data contract.
+  if p.suffix.lower() in ('.tsx','.ts','.js','.cjs','.map','.mp4') or p.name in ('package.json','package-lock.json'):continue
+  if p.name.endswith(('.db-wal','.db-shm')):
+   require(p.stat().st_size==0 or p.name.endswith('.db-shm'),'Active SQLite WAL: close research processes to checkpoint SQLite safely, then retry; never delete WAL by hand');continue
+  raw=p.read_bytes();observed[rel]=sha(raw)
+  if p.suffix=='.db':dbs[rel]=raw;continue
+  screen_bytes(rel,raw);files['PROJECT/'+rel]=raw
+ rootsha=sha(encode(observed));dest=store(root);require(not dest.resolve().is_relative_to(root),'Checkpoint store must be outside project');dest.mkdir(parents=True,exist_ok=True)
+ external=None
+ if dbs:
+  name='RESEARCH_DB_'+sha(encode({n:sha(b) for n,b in dbs.items()}))[:20]+'.zip';target=dest/name
+  if not target.exists():
+   import tempfile
+   fd,temp=tempfile.mkstemp(dir=dest,prefix='.research-');os.close(fd)
+   try:
+    with zipfile.ZipFile(temp,'w',zipfile.ZIP_DEFLATED) as z:
+     for n,b in sorted(dbs.items()):z.writestr(zipfile.ZipInfo(n,(1980,1,1,0,0,0)),b,compress_type=zipfile.ZIP_DEFLATED)
+    os.replace(temp,target)
+   finally:
+    if os.path.exists(temp):os.unlink(temp)
+  with zipfile.ZipFile(target) as z:require(set(z.namelist())==set(dbs) and all(z.read(n)==b for n,b in dbs.items()),'Research archive mismatch')
+  external={'filename':name,'sha256':sha(target.read_bytes()),'files':{n:sha(b) for n,b in sorted(dbs.items())},'restore':'front restore --research-db ARCHIVE; never delete originals as part of archive'}
+  files['PROJECT/RESEARCH_DB_ARCHIVE.json']=encode(external)
+ c=load(root/'PROJECT.json') if (root/'PROJECT.json').is_file() else {};master=None
+ for rel in ('audio/owner/narration_master.wav','OWNER_AUDIO/narration_master.wav'):
+  if (root/rel).is_file():master={'sha256':sha((root/rel).read_bytes()),'restore_to':[rel]};break
+ # WAV is INCLUDED in this front checkpoint; no phantom external audio dependency.
+ readme=f'''# Front-half stage handoff: {stage}\n\nRestore to a new directory with front restore. No renderer/runtime is required.\nVerify SHA-256 first; run front doctor; then record ONE fresh bounded consent.\nDo not repeat intake, synthesis, ASR or research on resume unless the doctor finds\na missing artifact and the owner explicitly authorizes that action.\nNo render, G021-G026 or publication gate is part of this path.\nCheckpoint attachment: one attempt only. If it fails, give the owner the direct\ndownload and ask for manual upload. NEVER retry attachment automatically.\n'''
+ files['PROJECT/FRONT_STAGE_HANDOFF.md']=readme.encode()
+ manifest={'schema':K.SCHEMA,'project_dir_name':root.name,'episode':c.get('run_key',root.name),'stage':stage,'front_policy':POLICY,'files':{n:sha(b) for n,b in sorted(files.items())},'master_audio':None,'embedded_master':master,'research_archive':external,'skipped_private_paths':skipped,'consent_transfer':False,'source_inventory_sha256':rootsha}
+ files['CHECKPOINT_MANIFEST.json']=encode(manifest);name='CHECKPOINT_FRONT_'+re.sub(r'[^A-Za-z0-9_-]','-',c.get('run_key',root.name))+'_'+stage+'_'+sha(encode(manifest))[:16]+'.zip';out=dest/name
+ if not out.exists():
+  import tempfile
+  fd,temp=tempfile.mkstemp(dir=dest,prefix='.checkpoint-');os.close(fd)
+  try:
+   with zipfile.ZipFile(temp,'w',zipfile.ZIP_DEFLATED) as z:
+    for n,b in sorted(files.items()):z.writestr(zipfile.ZipInfo(n,(1980,1,1,0,0,0)),b,compress_type=zipfile.ZIP_DEFLATED)
+   # Input consistency immediately before commit, including all separated DBs.
+   require(all(sha(safe(root,n).read_bytes())==digest for n,digest in observed.items()),'Project changed during checkpoint; no commit')
+   os.replace(temp,out)
+  finally:
+   if os.path.exists(temp):os.unlink(temp)
+ with zipfile.ZipFile(out) as z:require(z.testzip() is None and all(z.read(n)==b for n,b in files.items()),'Checkpoint integrity mismatch')
+ size=out.stat().st_size;return {'status':'CREATED_OVERSIZE' if size>cap() else 'CREATED','zip':str(out),'sha256':sha(out.read_bytes()),'bytes':size,'attach_cap_bytes':cap(),'attachable':size<=cap(),'research_archive':external,'attachment_policy':'one attempt; on failure direct download + owner manual upload; no local auto-deletion','stage':stage}
+
+def finish_stage(root,stage,result):
+ # Audit the action before capture; checkpoint delivery is never claimed automatic.
+ import runlog
+ runlog.append_step(root,'front '+stage,'accepted',detail={'exit_code':0,'result_scope':'stage output, not owner/claim/media approval'})
+ result={**result,'checkpoint':create(root,stage)}
+ atomic(Path(root)/'FRONT_LATEST_CHECKPOINT.json',encode(result['checkpoint']))
+ return result
+
+def new_epoch(root):
+ atomic(Path(root)/'.front-runtime/EPOCH.json',encode({'nonce':uuid.uuid4().hex,'scope':'fresh owner consent required after restore/rebuild'}))
+def consent(root,message,intent_ref,quota_units):
+ c=project(root);require(message.strip() and intent_ref.strip() and type(quota_units)is int and quota_units>=0,'Actual bounded owner message/reference and nonnegative quota units required')
+ if not (Path(root)/'.front-runtime/EPOCH.json').exists():new_epoch(root)
+ doc={'grant_nonce':uuid.uuid4().hex,'schema':'timeledger.front-consent.v1','project_id':c['authorization_origin']['project_id'],'epoch_sha256':sha(safe(root,'.front-runtime/EPOCH.json').read_bytes()),'owner_message':message,'intent_ref':intent_ref,'quota_units':quota_units,'paid_services':False,'automatic_retries':False}
+ atomic(Path(root)/'.front-runtime/CONSENT.json',encode(doc));return {'status':'RECORDED','scope':doc}
+def restore_check_consent(root,message,intent_ref):
+ # This is not permission to rebind, lock, hand off, or call any provider.
+ c=project(root);require(message.strip() and intent_ref.strip(),'Actual restore-check owner message and reference required')
+ if not (Path(root)/'.front-runtime/EPOCH.json').exists():new_epoch(root)
+ doc={'grant_nonce':uuid.uuid4().hex,'schema':'timeledger.front-consent.v1','project_id':c['authorization_origin']['project_id'],'epoch_sha256':sha(safe(root,'.front-runtime/EPOCH.json').read_bytes()),'owner_message':message,'intent_ref':intent_ref,'quota_units':0,'paid_services':False,'automatic_retries':False,'scope':'restore-check-only'}
+ atomic(Path(root)/'.front-runtime/CONSENT.json',encode(doc));return doc
+
+def dry_run_check_consent(root,message,intent_ref):
+ # A fresh, one-use dry-run grant never permits production or provider operations.
+ c=project(root);require(message.strip() and intent_ref.strip(),'Actual dry-run owner message and reference required')
+ require(not safe(root,'.front-runtime/CONSENT.json',False).exists(),'Existing consent must not be replaced')
+ if not (Path(root)/'.front-runtime/EPOCH.json').exists():new_epoch(root)
+ doc={'grant_nonce':uuid.uuid4().hex,'schema':'timeledger.front-consent.v1','project_id':c['authorization_origin']['project_id'],'epoch_sha256':sha(safe(root,'.front-runtime/EPOCH.json').read_bytes()),'owner_message':message,'intent_ref':intent_ref,'quota_units':0,'paid_services':False,'automatic_retries':False,'scope':'dry-run-only'}
+ atomic(Path(root)/'.front-runtime/CONSENT.json',encode(doc));return doc
+
+def require_consent(root,purpose='operation'):
+ c=project(root);d=load(safe(root,'.front-runtime/CONSENT.json'));require(d['epoch_sha256']==sha(safe(root,'.front-runtime/EPOCH.json').read_bytes()) and d['project_id']==c['authorization_origin']['project_id'],'Fresh bounded owner consent required after restore/rebuild')
+ require(d.get('scope')!='restore-check-only' or purpose=='doctor','Restore-check-only consent does not authorize operations')
+ require(d.get('scope')!='dry-run-only' or purpose=='doctor','Dry-run-only consent does not authorize operations')
+ return d
+
+def restore(archive,into,overwrite=False,research_db=None):
+ import checkpoint as K,runlog
+ target=Path(into).absolute();require(not any(p.is_symlink() for p in (target,*target.parents)),'Linked restore target')
+ epoch=safe(target,'.front-runtime/EPOCH.json',False)
+ require(not epoch.exists() or epoch.is_file(),'Unsafe epoch output type')
+ require(all(not p.exists() or p.is_dir() for p in epoch.parents),'Unsafe epoch output parent type')
+ raw=Path(archive).read_bytes();extras={}
+ with zipfile.ZipFile(archive) as z:m=decode(z.read('CHECKPOINT_MANIFEST.json'));main_members=set(z.namelist())
+ ref=m.get('research_archive')
+ if ref:
+  require(research_db is not None,'Reattach hash-bound research DB archive: '+ref['filename'])
+  require(sha(Path(research_db).read_bytes())==ref['sha256'],'Research DB archive SHA mismatch')
+  with zipfile.ZipFile(research_db) as z:
+   require(len(z.namelist())==len(set(z.namelist())) and set(z.namelist())==set(ref['files']),'Research archive membership mismatch')
+   for n,h in ref['files'].items():
+    require('PROJECT/'+n not in main_members,'Duplicate DB/main checkpoint path');p=safe(target,n,False);b=z.read(n);require(sha(b)==h,'Research DB member mismatch');require(not p.exists() or p.is_file() and (overwrite or p.read_bytes()==b),'Existing research DB conflict; explicit --overwrite required');extras[n]=b
+ # Native restore retains all original runlog conflict/no-write preflight semantics.
+ result=K.restore(archive,into=target,overwrite=overwrite)
+ for n,b in extras.items():atomic(safe(target,n,False),b)
+ new_epoch(target);return {**result,'fresh_consent':'REQUIRED; checkpoint contains no reusable grant','research_db_files':len(extras),'checkpoint_sha256':sha(raw)}
+
+def doctor(root):
+ root=Path(root);issues=[];checks=[]
+ def check(name,fn,command):
+  try:value=fn();checks.append({'check':name,'status':'PASS','detail':value})
+  except (ValueError,OSError,KeyError,TypeError) as e:issues.append({'check':name,'error':str(e),'command':command})
+ check('project',lambda:project(root).get('run_key'),'front init NEW_PROJECT --slug SLUG --episode N')
+ if issues:return {'status':'BLOCKED','checks':checks,'missing':issues}
+ c=project(root)
+ from front_text import ledger,current,verify_review
+ check('structured_claims',lambda:len(ledger(root,c)['claims']),'front ledger create PROJECT --spec claims.json')
+ from front_research import require_research
+ check('original_research',lambda:require_research(root),'front research bind PROJECT --pack ORIGINAL_EPISODE_PACK.zip')
+ check('draft_mechanical',lambda:current(root)[1],'front draft PROJECT --spec draft.json')
+ check('owner_text_review',lambda:verify_review(root,c)['result'],'front review PROJECT --answer actual_owner_answer.json')
+ def locked():
+  from audioflow.owner_audio import _verify_text_lock
+  return _verify_text_lock(safe(root,c['authoritative']['script']['file']))
+ check('Text_Lock',locked,'front text-lock PROJECT')
+ from front_text import verify_projection
+ check('handoff_claim_mapping',lambda:verify_projection(root),'front text-lock PROJECT')
+ grant={}
+ def grant_check():
+  grant.update(require_consent(root,'doctor'));return grant['intent_ref']
+ check('fresh_consent',grant_check,'front consent PROJECT --message OWNER_MESSAGE --intent-ref CHAT_REFERENCE --quota-units N')
+ import workflow_state as W
+ state=W.verify(root)
+ if state.get('state')=='TIMING_ACCEPTED':check('accepted_timing',lambda:require(state['consistent'],'Timing evidence mismatch') or 'TIMING_ACCEPTED','audio owner-confirm PROJECT (only after actual owner listening)')
+ else:issues.append({'check':'accepted_timing','error':'Owner audio intake/timing not yet accepted','command':'front audio PROJECT export; reattach OWNER_AUDIO; front audio PROJECT intake; front audio PROJECT align; front audio PROJECT confirm --message REAL_LISTENING_RESULT --all-pass'})
+ scope=grant.get('scope') if not issues else None
+ return {'status':('RESTORE_CHECK_PASS' if scope=='restore-check-only' else 'DRY_RUN_CHECK_PASS' if scope=='dry-run-only' else 'READY_FOR_HANDOFF') if not issues else 'BLOCKED','checks':checks,'missing':issues,'scope':'Front only; render and publication are retired. No approval inferred.'}

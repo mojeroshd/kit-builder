@@ -1,0 +1,19 @@
+{
+  "TEST_SUPPORT/reference-research/research-inputs/ChatGPT.md": "f482586ae92a3c81fbe0877f0930e2c128a5d7f8f688764dbfc4713b2b96f6d0",
+  "TEST_SUPPORT/reference-research/research-inputs/Claude.md": "305757661f8b0ec996a669beb86baf94ca45493cb9cd5ea641a818962be61bd5",
+  "TEST_SUPPORT/reference-research/research-inputs/Deepseek.md": "ad26cf83ec74e1b601f450bdc457fdb68efac265eb6727ae8fc9b94acb51e909",
+  "TEST_SUPPORT/reference-research/research-inputs/Grok.md": "ea69f0524c4405b2be345826c212e3b6cd8d65323877f5917e0f0c60ba646ab6",
+  "TEST_SUPPORT/reference-research/research-inputs/Perplexity.md": "71d8bba57efdd7727e50e2829973972778bd68e22bf7fb7fbbe108475d8a551f",
+  "TEST_SUPPORT/reference-research/research-inputs/Reusable Artifact Proposals.md": "362a26d7bac1430330b6cd98c6efe121bf0e362b21c3a61e3cf46696cb4feb62",
+  "TEST_SUPPORT/reference-research/research-inputs/Sandbox probe scripts and results.zip": "370a83231e4e23faf1adbf6c51325a8c122db6b5b214632d79663c6b899f060e",
+  "TEST_SUPPORT/reference-research/research-inputs/inventory.json": "be3d726ee75f29690d6173f8f7b1bd16de1aea527617c9ef5eeac75145e9723c",
+  "TEST_SUPPORT/semantic-studies/digital-file-classification/Pipeline_Classification_DRAFT_10s.mp4": "81bd4c8df20b032b30ba6ef51e86d9cbdd0a165a09cc1e20cf1d1c034ed4e088",
+  "TEST_SUPPORT/semantic-studies/digital-file-classification/viewer-response.json": "89105b0af028169481a1f3316b920ea092db6fa67756c881aa1585af44a1c93c",
+  "TEST_SUPPORT/semantic-studies/identity-vs-replacement-contrast/Pipeline_Identity_Contrast_DRAFT_10s.webm": "258db197375646ad1740095bf3c0379a52980771d4fe7580b5ab67dd12e04605",
+  "TEST_SUPPORT/semantic-studies/identity-vs-replacement-contrast/viewer-response.json": "3c690c44dbd5334aeb95bd653b24c4fc4d40234b74e0cc27c065c1d687d43401",
+  "TEST_SUPPORT/semantic-studies/padlock-state-change/Pipeline_StateChange_DRAFT_10s.webm": "418079c581c4576a12ba79fffddef1af229210d8908555fb4515bd51650c9e2b",
+  "TEST_SUPPORT/semantic-studies/padlock-state-change/viewer-response.json": "fe40685846ec2c2fdbad07fb11fd49d1e04e065f90c4cf36f53c873d379c5d4d",
+  "TEST_SUPPORT/semantic-studies/study-records.json": "8d0f883431fa317cf58fa8394ea81f2bc7e9cf7cb230e03697498be7721af629",
+  "TEST_SUPPORT/semantic-studies/workshop-classification/Pipeline_Workshop_DRAFT_10s.mp4": "31df04c4e7c276d268ed25fdbc4c74b1f3b55527d13cdd03aaa153749cc54d8b",
+  "TEST_SUPPORT/semantic-studies/workshop-classification/viewer-response.json": "45ff97ba5ec99813b39b1843f8074ea4fb702a7e5bc8d9fbe5733cd1281f21d6"
+}

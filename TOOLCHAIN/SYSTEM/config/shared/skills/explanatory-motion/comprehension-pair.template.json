@@ -1,0 +1,21 @@
+{
+  "scope": "DRAFT TEMPLATE: use real clip files and actual canonical payload hash; never send placeholders as evidence",
+  "comprehension_pairs": [
+    {
+      "window": "REPLACE_WITH_WINDOW_KEY",
+      "changed_decisions": [
+        "REPLACE_WITH_ONE_VISUAL_DECISION"
+      ],
+      "variants": [
+        {
+          "media_file": "out/variant-a.mp4",
+          "locked_payload_sha256": null
+        },
+        {
+          "media_file": "out/variant-b.mp4",
+          "locked_payload_sha256": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "$id": "urn:timeledger:studio-handoff:v2:shots",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "clock": {
+      "additionalProperties": false,
+      "properties": {
+        "channels": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "duration_seconds": {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        "fps": {
+          "exclusiveMinimum": 0,
+          "maximum": 120,
+          "type": "number"
+        },
+        "sample_rate": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "sample_width_bytes": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "total_frames": {
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "fps",
+        "total_frames",
+        "duration_seconds",
+        "sample_rate",
+        "channels",
+        "sample_width_bytes"
+      ],
+      "type": "object"
+    },
+    "frame_interval": {
+      "const": "[start_frame,end_frame)"
+    },
+    "schema": {
+      "const": "timeledger.studio-handoff.v2.shots"
+    },
+    "shots": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "claim_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "end_frame": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "end_seconds": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "narration": {
+            "type": "string"
+          },
+          "shot_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "start_frame": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "start_seconds": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "visual_intent": {
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "shot_id",
+          "start_frame",
+          "end_frame",
+          "start_seconds",
+          "end_seconds",
+          "narration",
+          "claim_ids",
+          "visual_intent"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema",
+    "frame_interval",
+    "clock",
+    "shots"
+  ],
+  "type": "object"
+}

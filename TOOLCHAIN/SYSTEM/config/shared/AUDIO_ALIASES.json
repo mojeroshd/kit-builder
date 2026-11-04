@@ -1,0 +1,16 @@
+{
+  "schema": "ledger.audio-aliases.v1",
+  "_usage": "Channel-level spoken readings reused across episodes. Key = text as written in the locked script (matched case-insensitively as a whole phrase); value = exactly how the narrator says it. Project AUDIO_ALIASES.json entries override these.",
+  "aliases": {
+    "401(k)": "four oh one k",
+    "S&P 500": "S and P five hundred",
+    "Dr.": "Doctor",
+    "Mr.": "Mister",
+    "Mrs.": "Missus",
+    "vs.": "versus",
+    "etc.": "et cetera",
+    "e.g.": "for example",
+    "i.e.": "that is",
+    "approx.": "approximately"
+  }
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "family": "Inter",
+    "file": "public/fonts/InterVariable.woff2",
+    "sha256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3",
+    "bytes": 352240,
+    "license": "SIL Open Font License1.1",
+    "license_file": "public/fonts/OFL.txt",
+    "license_sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+    "status": "Existing bundled channel asset; no new download; latest owner Inter-only decision. Old dual-family provenance retained in exact parent fixture and old QA."
+  }
+]

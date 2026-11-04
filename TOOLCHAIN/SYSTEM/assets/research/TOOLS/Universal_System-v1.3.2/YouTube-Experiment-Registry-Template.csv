@@ -1,0 +1,4 @@
+series_id,episode_id,planned_order,entry_point,audience_segment,decision_moment,neutral_research_question,episode_risk_tier,risk_rationale,primary_learning_question,audience_promise,proof_object,thumbnail_concept,title_territories,packaging_gate_status,primary_claim_ids,support_claim_ids,shared_foundation_claim_ids,reuse_item_ids,refresh_item_ids,new_item_ids,exclude_item_ids,research_path,owned_scenario_or_mechanism,competitor_omission,success_pattern,failure_pattern,research_status,production_status,planned_publish_slot,planned_snapshot_ages,comparable_set_rule,known_confounds,notes
+SERIES_SLUG,E1,1,,,,,,,,,,,,,pending,,,,,,,,undecided,,,,planned,not_started,,,,,
+SERIES_SLUG,E2,2,,,,,,,,,,,,,pending,,,,,,,,undecided,,,,planned,not_started,,,,,
+SERIES_SLUG,E3,3,,,,,,,,,,,,,pending,,,,,,,,undecided,,,,planned,not_started,,,,,

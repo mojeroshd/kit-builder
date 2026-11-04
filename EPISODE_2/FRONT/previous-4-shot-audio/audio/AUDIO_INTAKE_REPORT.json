@@ -1,0 +1,64 @@
+{
+  "schema": "ledger.owner-audio-intake.v1",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "wav",
+      "ok": true,
+      "detail": "PCM 24000 Hz 1 ch 395.960s"
+    },
+    {
+      "check": "timing.source",
+      "ok": true,
+      "detail": "groq_whisper_word_timestamps"
+    },
+    {
+      "check": "timing.audio_sha256",
+      "ok": true,
+      "detail": "matches master"
+    },
+    {
+      "check": "timing.fps",
+      "ok": true,
+      "detail": "fps 30 vs project 30"
+    },
+    {
+      "check": "timing.duration",
+      "ok": true,
+      "detail": "timing 395.960s vs WAV 395.960s"
+    },
+    {
+      "check": "timing.total_frames",
+      "ok": true,
+      "detail": "total_frames 11879 vs 11878.80"
+    },
+    {
+      "check": "timing.canonical_shot_ids",
+      "ok": true,
+      "detail": "One canonical B<n>_C<n> grammar"
+    },
+    {
+      "check": "timing.shot_ids",
+      "ok": true,
+      "detail": "shot ids match locked shots"
+    },
+    {
+      "check": "timing.tiling",
+      "ok": true,
+      "detail": "shots tile 0..duration"
+    },
+    {
+      "check": "words.json",
+      "ok": true,
+      "detail": "1106 words"
+    }
+  ],
+  "master_sha256": "f082dc734c22652f0281efa22b2d43212c224c9a27148b7be6044c1962d90f6a",
+  "duration_seconds": 395.96,
+  "package_files": {
+    "words.json": true,
+    "timing.json": true,
+    "timing_report.json": true,
+    "groq_raw.json": true
+  }
+}

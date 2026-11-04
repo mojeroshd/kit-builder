@@ -1,0 +1,33 @@
+MIT License
+
+Copyright (c) 2026 Matt Pocock
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+C11.3 additional reference attribution (original local policy; no full upstream skill copied):
+Repository: sickn33/agentic-awesome-skills
+Revision: c564f9f4aee8a143c48218805b65f0f6956c6264
+Entries: skills/fact-check-x-complete/SKILL.md and skills/audit-agent-run-evidence/SKILL.md
+Source: https://github.com/sickn33/agentic-awesome-skills/tree/c564f9f4aee8a143c48218805b65f0f6956c6264
+Original written-content notice: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+https://github.com/sickn33/agentic-awesome-skills/blob/c564f9f4aee8a143c48218805b65f0f6956c6264/LICENSE-CONTENT
+Fact-check upstream attribution: ASI2030/Fact-Check-X revision 4dd7eef0452a4c31e4b3b3b0d643c9daeea7fdbe, Apache-2.0.
+https://github.com/ASI2030/Fact-Check-X/blob/4dd7eef0452a4c31e4b3b3b0d643c9daeea7fdbe/LICENSE
+Local changes: two bounded review branches, existing notes/receipts only; no imported runtime, external service or upstream auto-update. Original authors do not endorse this project.

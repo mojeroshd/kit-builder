@@ -1,0 +1,1 @@
+{"status":"DRAFT_CREATED_CHECKPOINT_FAILED","reason":"A redirected empty JSON file in the project was scanned before command output was written; the draft and owner packet were created. A separate checkpoint was requested after replacing this file with valid JSON."}
