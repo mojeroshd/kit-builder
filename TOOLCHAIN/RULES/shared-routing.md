@@ -1,3 +1,5 @@
+> **LEGACY — historical Studio/production workflow.** Do not use its old commands as the active Phase 1 path; see the repository README.md. Preserved for reference.
+
 # Shared routing fragments
 
 Edit repeated routing declarations once here. Canonical templates include them by ID; build restores exact exported paragraphs. Existing precedence remains unchanged.

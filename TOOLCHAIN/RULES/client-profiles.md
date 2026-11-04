@@ -1,3 +1,5 @@
+> **LEGACY — historical Studio/production workflow.** Do not use its old commands as the active Phase 1 path; see the repository README.md. Preserved for reference.
+
 # Explicit client profiles — reusable mechanics, isolated authority
 
 Read before starting a different client, changing a delivery contract, preparing narration or importing timing. The default remains Time And Ledger. This amendment scopes client-specific settings; it does NOT waive safety, truthful evidence, source review, consent, budgets, model permissions or audiovisual acceptance.

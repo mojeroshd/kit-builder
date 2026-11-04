@@ -1,6 +1,6 @@
 # K25 addendum — 2026-11-04
 
-- Future restores on this machine: use the canonical destination under `/vercel/sandbox/data` rather than `/data`, because `/data` is a symlink and the restorer refuses symlinked destination ancestors. Keep the safety check enabled.
+- The current toolchain comes from the GitHub clone route in README.md. For a project checkpoint use `front restore --help`; it refuses symlinked destination ancestors and requires fresh consent afterward.
 
 - Pre-package active suite: 1,225 tests, 0 failures/errors/skips (62 new tests). Full result: K25_ACTIVE_TESTS.json. Clean-restore results are reported separately at delivery.
 
@@ -20,8 +20,8 @@
 - The included v2 HANDOFF ZIP has 81 sentence-level shots and one documented source gap for an unverified claim, which remains out of narration. Handoff SHA-256: `ed7931991cc5d1f13c5e6e41bcde43946daa8f6a6b47daac8aa9f0586c9a151c`. Studio v1-only compatibility is not established.
 - Alignment independently calculated 98.94% word coverage with warnings; timing is owner-reviewed, not a guarantee of exact word alignment. The locked text and narration master remain unchanged. No video render or publication is approved.
 - Active front toolchain includes K-U1 gate changes, status alias, sentence spans matching shots, 30-second timed span maximum, and v2 handoff. Fresh consent is required after restore; past review evidence is historical and does not authorize new API calls.
-- Dependencies are included for the tested Linux/Python environment; other systems may need to install from the lock file. No credential is included; example files contain placeholders.
-- Restore using `unzip -p KB_GOLDEN_V3_part1.zip RESTORE.py > RESTORE.py`, then `python RESTORE.py --parts-dir . --dest ./KB_RESTORED --restore-check-message "<actual owner consent>" --intent-ref "<actual message reference>"`. SHA-256 checks corruption, not authenticity.
+- Install dependencies with the README.md setup and acceptance command. No credential is included; example files contain placeholders.
+- Obtain the current toolchain by GitHub clone as described in README.md. Verify project checkpoint hashes; SHA-256 checks corruption, not authenticity.
 
 ## Historical K-U3 limitations (still relevant)
 

@@ -1,3 +1,5 @@
+> **LEGACY — historical investigation, not current acceptance status.** See STATUS.md and README.md.
+
 > Historical investigation: the owner later accepted Phase 1 using 13 suites and the offline handoff comparison. See `STATUS.md` and `README.md` for the current acceptance policy.
 
 # Current isolation attempt — not accepted

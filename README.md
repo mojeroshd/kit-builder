@@ -1,32 +1,168 @@
 # Kit Builder — Phase 1
 
-See `STATUS.md`, `HANDOFF_SPEC.md`, and `KB_PLAYBOOK.md` for the handoff and workflow.
-The sample handoff exports with gaps; a matching rebuild is not factual approval.
+Phase 1 ends at a checked Studio handoff; it does not render or publish video.
+See `STATUS.md`, `HANDOFF_SPEC.md`, and `KB_PLAYBOOK.md`. A matching sample
+rebuild is not factual approval.
 
-## Clone
-Authenticate to the private GitHub repository when prompted, then:
+## Clone and acceptance
+
+Authenticate to the private repository when prompted:
+
 ```sh
-cd /vercel/sandbox/data
 git clone --branch main https://github.com/mojeroshd/kit-builder.git KB_CLEAN
 cd KB_CLEAN
 ```
-On the original restore machine use `/vercel/sandbox/data`: `/data` was a
-symlink, and the safety-checked restorer rejects symlinked ancestors.
 
-## Setup
-Requires Linux x86_64, Python 3.13 with pip, Node, ffmpeg/ffprobe and OpenSSL.
+Prerequisites: Linux x86_64, Python 3.13 with pip, Node, ffmpeg/ffprobe and
+OpenSSL; installing Python packages needs network access. From the fresh clone,
+this **single command** installs the pinned Phase 1 and test dependencies and
+runs acceptance:
+
 ```sh
-python3 -m pip install --target test-deps --upgrade requests==2.34.2 typer==0.27.3 langdetect==1.0.9 python-dotenv==1.2.4 PyYAML==6.0.3 click==8.5.0 rich==15.0.0 shellingham==1.5.4 annotated-doc==0.0.5 markdown-it-py==4.2.0 mdurl==0.1.2 Pygments==2.21.0 charset-normalizer==3.5.2 idna==3.20 urllib3==2.8.0 certifi==2026.10.23 six==1.17.0 pytest==8.4.2 responses==0.26.3
+python3 -m pip install --target test-deps -r TOOLCHAIN/SYSTEM/config/shared/front-requirements.lock 'pytest==8.4.2' 'responses==0.26.3' && python3 -B TOOLCHAIN/run.py test
+```
+
+Acceptance runs 13 suites and an offline EP2 rebuild in a temporary copy. It
+compares the rebuild to the pinned SHA-256 and size of the owner-supplied K25
+sample, which is not in git. The tracked `HANDOFF_RUN-20261102...zip` is the
+earlier pre-K25 EP2 sample, not that K25 archive. No paid API is called by the
+check. For the historical full selection, `python3 -B TOOLCHAIN/run.py test
+--legacy`; 20 suites remain pending, see `docs/LEGACY_STUDIO_TESTS.md`.
+
+## New topic: Phase 1, start to handoff
+
+Run from the repository root. Replace every example variable and prepare the
+actual input files; these are not commands that invent research, reviews, or
+consent. Inspect `python3 -B TOOLCHAIN/run.py --help`, `python3 -B
+TOOLCHAIN/run.py front --help`, and `python3 -B TOOLCHAIN/run.py front
+SUBCOMMAND --help`. `front init` needs a new empty directory; never reuse or
+relabel EP2. Each owner decision below must be an actual current message, not an
+assumed approval. Stop on a failed check or denial.
+
+```sh
+PROJECT="$PWD/NEW_EPISODE"             # new, empty or nonexistent directory
+SLUG="new-topic"                        # lowercase letters/digits and hyphens
+EPISODE=3                              # positive episode number
+python3 -B TOOLCHAIN/run.py front init "$PROJECT" --slug "$SLUG" --episode "$EPISODE"
 python3 -B TOOLCHAIN/run.py front setup --verify
 ```
 
-## Run and test
+1. **Research scope and quota — OWNER INPUT; external API, potentially paid.**
+   Prepare a topic-specific YouTube metadata-only config inside the project,
+   including its database and export paths inside the project; store the API
+   key in the environment or a private `.env` beside that config, never in a
+   checkpoint. Planning is offline. Show the plan, reservation and possible
+   costs to the owner; get an explicit current approval and quota at least the
+   displayed reservation. Provider cost/billing authority is separate from
+   the front record (`paid_services` is false); do not use a paid service on
+   that record alone. Do not retry or expand the quota without new approval.
+
 ```sh
-python3 -B TOOLCHAIN/run.py front --help
-python3 -B TOOLCHAIN/run.py test
+CONFIG="$PROJECT/research/config.yaml" # author this before planning
+python3 -B TOOLCHAIN/run.py front research plan "$PROJECT" --config "$CONFIG"
+# After the actual owner approval; set QUOTA_UNITS, OWNER_MESSAGE, INTENT_REF.
+python3 -B TOOLCHAIN/run.py front consent "$PROJECT" --message "$OWNER_MESSAGE" --intent-ref "$INTENT_REF" --quota-units "$QUOTA_UNITS"
+python3 -B TOOLCHAIN/run.py front research run "$PROJECT"
+python3 -B TOOLCHAIN/run.py front research status "$PROJECT"
+python3 -B TOOLCHAIN/run.py front research reference "$PROJECT"
 ```
-The test command runs 13 suites and an offline EP2 rebuild in a temporary copy.
-It compares the archive's SHA-256 and size with the owner-supplied sample; the
-sample archive itself is not stored in git. No paid API is called.
-For the full 33-suite historical run: `python3 -B TOOLCHAIN/run.py test --legacy`.
-The 20 pending suites and their blockers are in `docs/LEGACY_STUDIO_TESTS.md`.
+
+2. **Topic and sources — OWNER INPUT.** Show candidates and have the owner
+   select the topic, approve the research brief and limitations, and supply the
+   requested full English competitor transcripts. Do not use watch pages as a
+   transcript source. Compare the supplied files and collect source evidence;
+   do not treat video titles as proof. If demand is not established, an
+   `EDITORIAL_TEST` needs its own explicit owner permission. For that route,
+   prepare a project-relative episode-specific JSON decision file (`EDITORIAL_DECISION`) with `run_key`, `scope` =
+   `editorial-test-route`, `decision` = `ALLOW_EDITORIAL_TEST`,
+   `topic_check_topic`, `exception`, and the real `owner_message_reference`
+   beginning `current-chat:`; after the owner approves that exact document:
+
+```sh
+# Only for an owner-approved EDITORIAL_TEST; use the actual document and reference.
+python3 -B TOOLCHAIN/run.py project record "$PROJECT" --file "$EDITORIAL_DECISION" --role user --scope editorial-test-route --intent-ref "$EDITORIAL_INTENT_REF"
+```
+
+   Use the returned record path/hash in the decision log. Build actual native
+   topic-check and transcript-gate evidence and an EpisodePack input directory;
+   `EPISODE_2/research/pack_inputs_v2/` illustrates the required files, not
+   reusable evidence or approval. **Known gap:** the checked-in EP2 native
+   transcript-gate and pack-authoring examples are episode-specific scripts, not
+   a verified reusable new-topic command. Obtain a valid native gate and
+   provenance for the new inputs before packing; if unavailable, stop here.
+   Do not fabricate the gate or run the EP2 scripts unchanged. The decision log must use the project-specific
+   UNKNOWN accounting reference printed above, not invented zero history.
+   Prepare topic-specific claims and draft JSON using the shapes illustrated by
+   `EPISODE_2/research/CLAIMS_SPEC_V2.json` and `DRAFT_SPEC_V2.json`; source
+   wording/status/limitations must match the pack ledger. Pack destination must
+   be new and outside the input directory.
+
+```sh
+CLAIMS="$PROJECT/research/claims.json"; DRAFT="$PROJECT/research/draft.json"
+PACK_INPUTS="$PROJECT/research/pack_inputs"; PACK="$PROJECT/research/EpisodePack.zip"
+python3 -B TOOLCHAIN/run.py front ledger create "$PROJECT" --spec "$CLAIMS"
+python3 -B TOOLCHAIN/SYSTEM/scripts/python/research_bridge.py pack "$PACK_INPUTS" "$PACK" --project "$PROJECT"
+python3 -B TOOLCHAIN/SYSTEM/scripts/python/evidence_tools.py episode-check "$PACK" --project "$PROJECT"
+python3 -B TOOLCHAIN/run.py front research bind "$PROJECT" --pack "$PACK"
+python3 -B TOOLCHAIN/run.py front draft "$PROJECT" --spec "$DRAFT"
+```
+
+3. **Script review — OWNER INPUT.** Send the generated `OWNER_REVIEW_PACKET.json`,
+   script, sources and retention report to the owner. Save their actual verbatim
+   reply in a project-relative UTF-8 file; use the real reviewer identity (not
+   the producer) and current message reference. A requested change is not an
+   approval: revise and request review again. Only a genuine approval permits
+   Text Lock.
+
+```sh
+python3 -B TOOLCHAIN/run.py front prepare-review "$PROJECT" --message-file owner-reply.txt --reviewer-id "$OWNER_ID" --intent-ref "$REVIEW_INTENT_REF" --out owner-answer.json
+python3 -B TOOLCHAIN/run.py front review "$PROJECT" --answer "$PROJECT/owner-answer.json"
+python3 -B TOOLCHAIN/run.py front text-lock "$PROJECT"
+python3 -B TOOLCHAIN/run.py front audio "$PROJECT" export
+```
+
+4. **Narration and listening — OWNER INPUT; optional external APIs may be paid.**
+   Give the owner `AUDIO_HANDOFF/` and ask for the unchanged narration master,
+   `timing.json`, and `words.json` in `$PROJECT/OWNER_AUDIO/`. The owner chooses
+   the tool and checks its billing/data terms; no TTS or ASR is automatically
+   authorized. Obtain and record a fresh bounded owner consent for intake and
+   alignment (quota 0, no paid services), then run:
+
+```sh
+python3 -B TOOLCHAIN/run.py front consent "$PROJECT" --message "$AUDIO_CONSENT_MESSAGE" --intent-ref "$AUDIO_INTENT_REF" --quota-units 0
+python3 -B TOOLCHAIN/run.py front audio "$PROJECT" intake --package OWNER_AUDIO
+python3 -B TOOLCHAIN/run.py front audio "$PROJECT" align
+```
+
+   Send the generated listening checkpoints to the owner. Only if they actually
+   confirm every checkpoint passed, use `--all-pass` with their verbatim message;
+   otherwise use `--results` with actual per-checkpoint results and resolve
+   failures before proceeding. Never fabricate a listening pass.
+
+```sh
+python3 -B TOOLCHAIN/run.py front audio "$PROJECT" confirm --message "$ACTUAL_LISTENING_MESSAGE" --all-pass
+```
+
+5. **Directing and export — OWNER INPUT for supplied catalog/clearances and
+   any new action consent.** Create `$PROJECT/DRAFT_SCRIPT_v2.md` with exact
+   sentence-matched visual intents and supply `$PROJECT/PLATE_CATALOG.txt`.
+   Create the read-only context in a new directory outside the project; author
+   `$PROJECT/DIRECTING_INPUTS.json` from it according to
+   `TOOLCHAIN/SYSTEM/contracts/handoff-v2/README.md`. Copy the project-relative
+   `front_handoff_ledger.file` from `PROJECT.json` into `LEDGER_REL`.
+   No pending plate is owner-cleared merely by export. Confirm the current owner
+   consent covers export; if not, record a new actual bounded message first.
+
+```sh
+python3 -B TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v2.py context --project "$PROJECT" --ledger "$LEDGER_REL" --out "$PWD/directing-context"
+python3 -B TOOLCHAIN/run.py front consent "$PROJECT" --message "$EXPORT_CONSENT_MESSAGE" --intent-ref "$EXPORT_INTENT_REF" --quota-units 0
+python3 -B TOOLCHAIN/run.py front doctor "$PROJECT"
+python3 -B TOOLCHAIN/run.py front handoff "$PROJECT" --out "$PWD/handoffs"
+# Use the actual ZIP path printed by the handoff command.
+python3 -B TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v2.py verify "$HANDOFF_ZIP"
+```
+
+Send the ZIP and its checksum to Studio. Gaps, owner-reviewed timing and missing
+plates remain explicit; export does not approve factual claims, artwork, render
+or publication. After restoration/rebuild, obtain fresh consent; never carry a
+grant forward.

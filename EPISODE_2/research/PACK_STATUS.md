@@ -6,4 +6,4 @@ The advisor-authorized status mapping treats UNVERIFIED and UNRESOLVED as the sa
 
 Episode_Pack_standard-oil-ig-farben_E2.zip was built by the native packer, passed episode-check for structural and evidence-byte consistency, and was bound by front research bind to the existing v2 ledger. This is author-scoped, not independent factual verification, text lock, production or publication approval. SHA-256 of pack: 19d96499b6da7a33ab211ddb5324062cdbcb90b3a7de8dbf7c37b6dfc196d326. No new YouTube requests.
 
-Restore needs the K-U3 kit, the status-mapping overlay, the project checkpoint and the separate research DB archive. The existing native editorial permission is path-bound and time-bound; after restore it must be handled under current-consent rules, never forged. Restore of this new bundle has not been tested.
+For the current toolchain use the GitHub clone route in README.md; restore an episode checkpoint with the separate research DB archive if its manifest requires it. The existing native editorial permission is path-bound and time-bound; after restore it must be handled under current-consent rules, never forged. Restore of this new bundle has not been tested.

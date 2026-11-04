@@ -1,3 +1,5 @@
+> **LEGACY — historical Studio/production workflow.** Do not use its old commands as the active Phase 1 path; see the repository README.md. Preserved for reference.
+
 # Owner audio — channel default (V30.2)
 
 For this channel, this route supersedes conflicting routine synthesis / exact-ASR instructions in AUDIO_WORKFLOW.md and AUDIO_SYNC.md. Legacy and model-review paths remain available; no accepted episode, lock, runtime or receipt is migrated. All production, rendering and storage stay inside the current Notion environment. Do not use GitHub Actions or external compute/storage.

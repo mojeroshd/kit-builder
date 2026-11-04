@@ -1,3 +1,5 @@
+> **LEGACY — historical Studio/production workflow.** Do not use its old commands as the active Phase 1 path; see the repository README.md. Preserved for reference.
+
 # Active policy map
 Start at TOOLCHAIN/START.md and run.py workflow start PROJECT. Canonical policies: RULES/policies.md. One stage/environment/lesson-application source: SYSTEM/config/shared/workflow.json; generated role adapters consume it.
 The startup reads the authoritative RULES/experience-journal.jsonl and project-local journal and reports applicable implementation actions. Missing historical evidence is labelled unavailable, never a new approval.

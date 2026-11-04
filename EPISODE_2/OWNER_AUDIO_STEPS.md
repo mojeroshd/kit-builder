@@ -1,3 +1,5 @@
+> **LEGACY — historical Episode 2 audio instructions.** The old four-shot count below does not describe the final sentence-shot handoff. For active Phase 1 use the repository README.md and the current narration export.
+
 # Episode 2 — make the owner audio package
 
 ## 1. Generate the narration

@@ -1,3 +1,5 @@
+> **LEGACY — historical Studio/production workflow.** Do not use its old commands as the active Phase 1 path; see the repository README.md. Preserved for reference.
+
 # Execution readiness — v18 preflight-only candidate
 
 Run `python run.py workflow start PROJECT --require-execution-context` before production-dependent research, installation, narration or visuals. Standalone: `python kit.py start PROJECT --require-execution-context`. A blocked branch stops early; do not ask the owner to act as a root administrator or repeatedly send keys. Independent local analysis may use `start PROJECT --stage inputs` but is NOT an executable end-to-end project or an escape from production gates.

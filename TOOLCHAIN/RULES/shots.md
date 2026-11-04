@@ -1,3 +1,5 @@
+> **LEGACY — historical Studio/production workflow.** Do not use its old commands as the active Phase 1 path; see the repository README.md. Preserved for reference.
+
 # Canonical shots policy sources
 
 Edit these retained contracts here, then run `python run.py build`.

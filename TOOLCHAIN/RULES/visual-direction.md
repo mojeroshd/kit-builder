@@ -1,3 +1,5 @@
+> **LEGACY — historical Studio/production workflow.** Do not use its old commands as the active Phase 1 path; see the repository README.md. Preserved for reference.
+
 > Current new-project refinement: read `COMMERCIAL_MOTION.md` and STYLE_BRIEF.md first. `ledger.commercial-motion.v1` additionally enforces whole-episode craft. The reference is selected in STYLE_REFERENCE/REFERENCE.json; basic finite SVG compliance alone is not commercial visual acceptance. Exact TitleReveal/FlowArrow exceptions and bounded static material effects are supported; all other fixed-plane safeguards remain.
 
 ## Brand and reference authority

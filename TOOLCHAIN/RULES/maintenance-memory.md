@@ -1,3 +1,5 @@
+> **LEGACY — historical Studio/production workflow.** Do not use its old commands as the active Phase 1 path; see the repository README.md. Preserved for reference.
+
 # Reusable maintenance and memory contract
 
 The canonical source is SYSTEM/modules.json. RULES/experience-journal.jsonl is reusable evidence, not episode state. workflow.json lesson_applications connects each lesson to real policy/code; `run.py workflow start PROJECT` actually reads both journals. WORKFLOW.md is generated. Do not create a second parallel checklist. Never store credentials, tokens, signing keys, private account/session files or unredacted private user material in reusable lessons. Keep bounded redacted evidence references, not secret values.

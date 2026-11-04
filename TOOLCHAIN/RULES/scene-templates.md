@@ -1,3 +1,5 @@
+> **LEGACY — historical Studio/production workflow.** Do not use its old commands as the active Phase 1 path; see the repository README.md. Preserved for reference.
+
 # Source-bound scene recipes
 
 Read STYLE_BRIEF.md. Motion comes from motion_tokens.json; identity comes only from current BRAND_DIRECTION.json and local Inter. Springs remain reference-only. Generation is code authoring, NOT Text Lock, audio verification, listening approval, independent AV findings, sample approval or render consent.

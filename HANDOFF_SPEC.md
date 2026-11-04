@@ -1,6 +1,6 @@
 # Phase 1 → video builder handoff: v2 + directing-inputs v1
 
-This describes the existing K25 exporter, not a new format. The authoritative executable checks are `front_handoff_v2.py`, `handoff_contract.py`, `directing_inputs.py` and the JSON Schemas included in each bundle. Examples below are fragments, not complete valid payloads. Paths are relative to the ZIP root. Every listed file is required for a new K25 export unless marked conditional; no other ZIP entries are expected. A pinned historical pre-K25 v2 bundle may omit the directing sidecar and has a different pinned README. V1-only compatibility is unverified.
+This describes the current K25 exporter, not a new format. The tracked EP2 sample `HANDOFF_RUN-20261102-standard-oil-ig-farben-e2_3abfc04f14a0902a.zip` (SHA-256 `ed7931991cc5d1f13c5e6e41bcde43946daa8f6a6b47daac8aa9f0586c9a151c`) is an earlier pre-K25 v2 handoff: it has no directing sidecar or visual-intent draft. The separate K25 acceptance sample is not in git. Observed keys below were checked by parsing every JSON member of the tracked ZIP; current-only sidecar fields are not observations from that sample. The authoritative executable checks are `front_handoff_v2.py`, `handoff_contract.py`, `directing_inputs.py` and the JSON Schemas included in each bundle. Examples below are fragments, not complete valid payloads. Paths are relative to the ZIP root. Every listed file is required for a new K25 export unless marked conditional; no other ZIP entries are expected. The tracked pre-K25 sample omits the directing sidecar and visual-intent draft and has a different pinned README and shots schema. V1-only compatibility is unverified.
 
 The output directory is `HANDOFF_<run_key>_<fingerprint-prefix>/`, containing a deterministic, uncompressed ZIP named after that directory, `CHECKSUMS.sha256` (ZIP hash and manifest hash), copies of `manifest.json`, `README.md`, `GAPS.md`, and a `schema/` copy. The manifest hashes every ZIP member except itself and lists exact byte lengths; the external checksum covers the manifest and ZIP. Verify all hashes and membership, reject duplicate/unsafe paths and encrypted or symlink entries. Do not infer missing source data.
 
@@ -14,19 +14,19 @@ Example: `{"schema": "timeledger.studio-handoff.v2.gaps"}`
 
 ### `GAPS.md` — UTF-8 Markdown
 
-Human-readable listing of the same gaps; no structured fields. Observed top-level keys: `gaps`, `schema`.
+Human-readable listing of the same gaps; no structured fields.
 
 Example: `# Explicit handoff gaps`
 
 ### `README.md` — UTF-8 Markdown
 
-Versioned contract guidance followed by the package-specific GAPS.md appendix; no structured fields. Observed top-level keys: `gaps`, `schema`.
+Versioned contract guidance followed by the package-specific GAPS.md appendix; no structured fields.
 
 Example: `# TimeLedger Studio handoff v2: sentence shots`
 
 ### `audio/narration.wav` — WAV, uncompressed PCM
 
-The accepted narration master; duration and audio properties agree with episode/clock and accepted timing. No structured text fields. Observed top-level keys: `gaps`, `schema`.
+The accepted narration master; duration and audio properties agree with episode/clock and accepted timing. No structured text fields.
 
 Example: `PCM WAV; EP2: 24,000 Hz, mono, 16-bit, 395.96 seconds`
 
@@ -38,31 +38,31 @@ Example: `{"schema": "timeledger.studio-handoff.v2.ledger"}`
 
 ### `claims/source-ledger.csv` — UTF-8 CSV
 
-Mandatory unique header columns `claim_id`, `claim`; nonempty unique IDs and claims. `narration_mappings_json` is required by v2 export and must match sentence-to-claim mappings; `quantities_json`, when present and nonempty, is an array of `{kind,value,unit,literal}`. Other original columns are preserved, with gaps reported. Observed top-level keys: `claims`, `schema`.
+Mandatory unique header columns `claim_id`, `claim`; nonempty unique IDs and claims. `narration_mappings_json` is required by v2 export and must match sentence-to-claim mappings; `quantities_json`, when present and nonempty, is an array of `{kind,value,unit,literal}`. Other original columns are preserved, with gaps reported.
 
 Example: `claim_id,claim\nC01,The Four-Party Agreement was made in 1929.`
 
 ### `directing/PLATE_CATALOG.txt` — UTF-8 text
 
-Required source plate catalogue, exactly hash-bound in sidecar and manifest. No general row schema; preserve literal bytes and clearance restrictions. Observed top-level keys: `claims`, `schema`.
+Required source plate catalogue, exactly hash-bound in sidecar and manifest. No general row schema; preserve literal bytes and clearance restrictions.
 
 Example: `PLATE CATALOG — choose by what the plate actually depicts.`
 
 ### `directing/owner-request.txt` — UTF-8 text; CONDITIONAL
 
-Included only when project-root `K25_OWNER_REQUEST.txt` exists. Records the owner instruction; not authenticated consent or approval. Observed top-level keys: `claims`, `schema`.
+Included only when project-root `K25_OWNER_REQUEST.txt` exists. Records the owner instruction; not authenticated consent or approval.
 
 Example: `Owner request recorded from current Notion chat on 2026-11-04.`
 
 ### `directing/validation.json` — JSON
 
-Computed validation report, must equal verifier recomputation. Observed keys: `schema`, `status`, `shots`, `boards`, `labels`, `entities`, `missing_plates`, `unmatched_word_entries`, `warnings`, `limits`. Observed top-level keys: `boards`, `entities`, `labels`, `limits`, `missing_plates`, `schema`, `shots`, `status`, `unmatched_word_entries`, `warnings`.
+Computed validation report, must equal verifier recomputation. Current K25 fields (not present in the tracked sample): `boards`, `entities`, `labels`, `limits`, `missing_plates`, `schema`, `shots`, `status`, `unmatched_word_entries`, `warnings`.
 
 Example: `{"boards": 23}`
 
 ### `directing_inputs.json` — JSON
 
-Required in every new K25 export. `schema`, `run_key`, `bindings`, episode `entities`, `plate_needs`, and one `shots` row per shot. Each row has `shot_id`, `board_id`, `labels`, `entities`, `numbers`, `visual_intent`. Each label has `label_id`, `text`, `source`, `anchor`, `word_index_range`; entity links have `label_id`, `entity_id`, `literal`, `plate`; numeric links identify label, shot-mapped claim and ledger quantity. See constraints below and validator for full details. Observed top-level keys: `schema`, `run_key`, `word_indexing`, `bindings`, `authority`, `provenance`, `entities`, `plate_needs`, `shots`.
+Required in every new K25 export. `schema`, `run_key`, `bindings`, episode `entities`, `plate_needs`, and one `shots` row per shot. Each row has `shot_id`, `board_id`, `labels`, `entities`, `numbers`, `visual_intent`. Each label has `label_id`, `text`, `source`, `anchor`, `word_index_range`; entity links have `label_id`, `entity_id`, `literal`, `plate`; numeric links identify label, shot-mapped claim and ledger quantity. See constraints below and validator for full details. Current K25 fields (not present in the tracked sample): `schema`, `run_key`, `word_indexing`, `bindings`, `authority`, `provenance`, `entities`, `plate_needs`, `shots`.
 
 Example: `{"schema": "timeledger.directing-inputs.v1"}`
 
@@ -116,13 +116,13 @@ Example: `{"authority": "No render, review, factual-truth or publication approva
 
 ### `script/locked-script.md` — UTF-8 Markdown
 
-The exact Text Locked script. No machine field list; bytes must match `episode.script_sha256`, sentence-spec rendering, narration/export and lock. Observed top-level keys: `authority`, `episode`, `files`, `gap_count`, `gaps`, `input_fingerprint`, `inputs`, `producer`, `schema`, `schema_version`, `self_hash_policy`, `source_captures`, `status`.
+The exact Text Locked script. No machine field list; bytes must match `episode.script_sha256`, sentence-spec rendering, narration/export and lock.
 
 Example: `# 01_SCRIPT`
 
 ### `script/narration-script.txt` — UTF-8 text
 
-Locked narration export; preserve wording. No structured fields; hash-bound through narration-export and timing-confirmation. Observed top-level keys: `authority`, `episode`, `files`, `gap_count`, `gaps`, `input_fingerprint`, `inputs`, `producer`, `schema`, `schema_version`, `self_hash_policy`, `source_captures`, `status`.
+Locked narration export; preserve wording. No structured fields; hash-bound through narration-export and timing-confirmation.
 
 Example: `In 1929, Standard Oil's Jersey group paid IG Farben more than US$35 million for patent rights. The deal linked an American oil group and a German chemical compa`
 
@@ -140,7 +140,7 @@ Example: `{"duration_plan_sha256": "edc99ad6be425ed938d2648f5f014af836b1fa778337
 
 ### `script/visual-intent-draft.md` — UTF-8 Markdown; CONDITIONAL
 
-Included if `DRAFT_SCRIPT_v2.md` exists. Exact sentence matches supply shot `visual_intent`; sidecar requires non-`none` intent for new exports. No fixed machine fields. Observed top-level keys: `duration_plan_sha256`, `state`, `spoken_sha256`, `script_content_sha256`, `audit`.
+Included if `DRAFT_SCRIPT_v2.md` exists. Exact sentence matches supply shot `visual_intent`; sidecar requires non-`none` intent for new exports. No fixed machine fields.
 
 Example: `# Episode 2 — Draft script v2`
 
@@ -176,14 +176,14 @@ Example: `{"...": "..."}`
 
 ## Embedded JSON schemas
 
-Each of the following JSON files is required. Its example gives the actual K25 `$id`; `required` paths are complete for each embedded schema, including nested object/array requirements; additional type, enum, nullability and constraints are in the embedded schema itself. `[]` denotes an array item. These files describe the corresponding payload, not extra sample data.
+Each of the following JSON files is required and present in the tracked sample. Each has these observed top-level keys: `$id`, `$schema`, `additionalProperties`, `properties`, `required`, `type`. Its example gives the `$id`; `required` paths below are from the tracked sample, including nested object/array requirements; additional type, enum, nullability and constraints are in the embedded schema itself. `[]` denotes an array item. These files describe the corresponding payload, not extra sample data.
 
 - `schema/accepted-timing.schema.json` — JSON Schema; required fields: root: schema_version, run_key, fps, estimated, alignment_status, timing_basis, timing_policy, stitch_gap_ms, audio, spans, owner_package_timing_sha256; root.spans[]: shot_id, start_frame, end_frame, start_seconds, end_seconds, narration. Example `$id`: `urn:timeledger:studio-handoff:v2:accepted-timing`.
 - `schema/episode.schema.json` — JSON Schema; required fields: root: schema, run_key, project_id, title, language, clock, script_sha256, text_lock_sha256, master_sha256, timing_sha256, words_sha256, kreuger_legacy_exception, timing_precision, timing_acceptance, render_approval, publication_approval; root.clock: fps, total_frames, duration_seconds, sample_rate, channels, sample_width_bytes; root.timing_precision: estimated, alignment_status, timing_basis, timing_policy. Example `$id`: `urn:timeledger:studio-handoff:v2:episode`.
 - `schema/ledger.schema.json` — JSON Schema; required fields: root: schema, claims; root.claims[]: claim_id, text, source, limitations, quantities, evidence_status, scope_basis, contradictions, sentence_id, sentence_text, source_row, original_fields, shot_ids; root.claims[].source: refs, urls, capture_files, capture_sha256, locator. Example `$id`: `urn:timeledger:studio-handoff:v2:ledger`.
 - `schema/manifest.schema.json` — JSON Schema; required fields: root: schema, schema_version, status, input_fingerprint, producer, episode, inputs, files, gaps, gap_count, source_captures, authority, self_hash_policy; root.episode: run_key, project_id, title, language, clock, script_sha256, text_lock_sha256, master_sha256, timing_sha256, words_sha256, kreuger_legacy_exception, timing_precision, timing_acceptance, render_approval, publication_approval; root.episode.clock: fps, total_frames, duration_seconds, sample_rate, channels, sample_width_bytes; root.episode.timing_precision: estimated, alignment_status, timing_basis, timing_policy; root.gaps[]: claim_id, field, reason; root.producer: name, version, source_sha256, base_checkpoint_sha256. Example `$id`: `urn:timeledger:studio-handoff:v2:manifest`.
 - `schema/owner-timing.schema.json` — JSON Schema; required fields: root: fps, duration_seconds, total_frames, audio_sha256, timing_source, shots; root.shots[]: shot_id, start_frame, end_frame, start_seconds, end_seconds, narration. Example `$id`: `urn:timeledger:studio-handoff:v2:owner-timing`.
-- `schema/shots.schema.json` — JSON Schema; required fields: root: schema, frame_interval, clock, shots; root.clock: fps, total_frames, duration_seconds, sample_rate, channels, sample_width_bytes; root.shots[]: shot_id, start_frame, end_frame, start_seconds, end_seconds, narration, claim_ids, visual_intent. Example `$id`: `urn:timeledger:studio-handoff:v2:shots`.
+- `schema/shots.schema.json` — JSON Schema; required fields: root: schema, frame_interval, clock, shots; root.clock: fps, total_frames, duration_seconds, sample_rate, channels, sample_width_bytes; root.shots[]: shot_id, start_frame, end_frame, start_seconds, end_seconds, narration, claim_ids. Example `$id`: `urn:timeledger:studio-handoff:v2:shots`. The current K25 schema additionally requires `visual_intent`; the tracked pre-K25 sample schema does not.
 - `schema/spans.schema.json` — JSON Schema; required fields: root: spans; root.spans[]: shot_id, narration. Example `$id`: `urn:timeledger:studio-handoff:v2:spans`.
 - `schema/words.schema.json` — JSON Schema; required fields: root: words; root.words[]: word, start, end. Example `$id`: `urn:timeledger:studio-handoff:v2:words`.
 

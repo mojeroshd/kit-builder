@@ -1,3 +1,5 @@
+> **LEGACY — historical Studio/production workflow.** Do not use its old commands as the active Phase 1 path; see the repository README.md. Preserved for reference.
+
 # Production focus and quiet execution (V30.2)
 
 No new execution engine, external storage/compute, dependency upgrades or episode maintenance. This layer wraps existing commands; it grants no approval and cannot sandbox arbitrary model tool use.

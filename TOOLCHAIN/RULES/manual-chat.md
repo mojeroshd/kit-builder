@@ -1,3 +1,5 @@
+> **LEGACY — historical Studio/production workflow.** Do not use its old commands as the active Phase 1 path; see the repository README.md. Preserved for reference.
+
 ## Current standing owner workflow
 Read `SINGLE_CHAT_OPERATOR.md` first. Owner-supplied missing transcripts, Google free-only/USD0, one initial narration plan covering up to two normal synthesis calls (not retries), and at most one opening sample <=60s followed by a gated complete native1080 render supersede conflicting routine steps below. No final, independent-review, source, state or process gate is waived.
 

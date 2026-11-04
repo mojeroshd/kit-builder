@@ -1,3 +1,5 @@
+> **LEGACY — historical Studio/production workflow.** Do not use its old commands as the active Phase 1 path; see the repository README.md. Preserved for reference.
+
 ## V30.2 owner-audio precedence
 For new channel work, use OWNER_AUDIO.md (canonical RULES/owner-audio.md): owner-manual default, tolerant-anchor@1, hash-bound owner listening reviewed-estimate@1. Legacy paths below remain compatibility only. No external compute/storage; renders stay inside the current Notion environment.
 

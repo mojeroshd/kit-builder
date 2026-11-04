@@ -1,7 +1,7 @@
 # Kit Builder Playbook (read before every task)
 ## A. Start
-- Read this file, LESSONS.md, APPROVALS.md, CURRENT_STATE.md. State the checkpoint and the SHA-256 of each part.
-- Restore: take `RESTORE.py` out of part 1 (`unzip -p KB_K25_part1.zip RESTORE.py > RESTORE.py`), then run it with `--parts-dir` pointing at the part ZIPs and `--dest` at a location that does not exist yet. Do not unpack the parts by hand: the restorer reads the chunks out of them, verifies every file, runs setup and the active suite, then the doctor, which needs its own one-use restore-check consent.
+- Read this file, LESSONS.md, APPROVALS.md, CURRENT_STATE.md. Identify the current Git revision and project checkpoint.
+- Obtain the toolchain with `git clone --branch main https://github.com/mojeroshd/kit-builder.git KB_CLEAN`; follow README.md for setup and acceptance. Resume a project only from its own verified checkpoint using `front restore --help`; a restored project requires fresh consent.
 ## B. Goal
 - A Studio-ready handoff that needs zero manual repair.
 ## C. Rules
@@ -17,6 +17,6 @@
 - `python -B TOOLCHAIN/run.py test --out /tmp/front-tests.json` passes.
 - `python -B TOOLCHAIN/run.py front handoff --out OUT EPISODE_2` builds the handoff bundle and verifies it before publishing; `python -B TOOLCHAIN/run.py front doctor EPISODE_2` reports project state and blocks without current consent.
 ## E. Deliver
-- Checkpoint: parts < 95 MiB, FILES.sha256, RESTORE.py, no file in two parts, SHA-256 of each part in chat.
+- Deliver the project checkpoint and its SHA-256 as produced by `front checkpoint`; the Git repository is the toolchain source.
 - If effort runs low: stop at a step edge and deliver *_IN_PROGRESS.
-- Report in English, max 12 lines. Never write guides.
+- Report the checks and any remaining gaps in the format requested by the owner.

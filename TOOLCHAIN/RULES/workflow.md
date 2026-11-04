@@ -1,3 +1,5 @@
+> **LEGACY — historical Studio/production workflow.** Do not use its old commands as the active Phase 1 path; see the repository README.md. Preserved for reference.
+
 Before the FIRST topic suggestion, read `BOUNDED_EXECUTION.md` and the existing approved caps; do not silently expand the bounded research decision.
 
 Use `EVIDENCE_TOOLS.md` for research reuse and `POLICIES.md` → Decision economy and research stop.

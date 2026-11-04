@@ -1,3 +1,5 @@
+> **LEGACY — historical production state.** See the repository README.md for active Phase 1.
+
 # Clean next-episode state — V30_2_TEMPLATE_PROFILES
 Historical environment/render observations are reference-only, not current host validation or episode facts. The workflow schema remains v1; its revision is not the same thing as the kit release. See QUALITY/TEMPLATE_PROFILES_V30_2/REPORT.md for this maintenance.
 

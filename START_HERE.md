@@ -15,6 +15,6 @@ Every episode uses one sentence per span; shots match spans exactly, and no time
 5. **Provide narration.** After Text Lock, record the final approved words. Supply `narration_master.wav`, `timing.json`, and `words.json` together in the owner audio package. The agent can explain the timing format and ask for the listening checks; do not rename or alter the locked script silently.
 6. **Send to Studio.** After audio/timing and handoff checks pass, the agent creates `HANDOFF_<run-key>_<fingerprint>.zip` in the agreed output folder and gives you a download link and checksum. Give that ZIP to the separate Studio agent; do not upload the private key.
 
-**Important:** K-U3 research floor and five new search queries are configured but not connected to the K-U2 scorer. Do not rely on them until the agent fixes and tests the integration. See `CURRENT_STATE.md` and `K_U3_REPORT.md`.
+**Important:** K-U3 research floor and five new search queries are configured but not connected to the K-U2 scorer. Do not rely on them until the agent fixes and tests the integration. See `CURRENT_STATE.md`.
 
-To restore: `unzip -p KB_K25_part1.zip RESTORE.py > RESTORE.py`, then `python RESTORE.py --parts-dir . --dest ./KB_RESTORED --restore-check-message "<actual owner consent>" --intent-ref "<actual message reference>"`. For future research put your own `.env` beside its research config; the included `.env.example` has placeholders only.
+Get the toolchain from GitHub using the clone and acceptance commands in `README.md`. For project checkpoints use `front restore --help` and obtain fresh consent after restore. For research put your own `.env` beside its config; never include credentials in a checkpoint.

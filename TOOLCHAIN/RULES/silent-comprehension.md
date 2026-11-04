@@ -1,3 +1,5 @@
+> **LEGACY — historical Studio/production workflow.** Do not use its old commands as the active Phase 1 path; see the repository README.md. Preserved for reference.
+
 ## Brand and reference authority
 Read `BRAND_STYLE.md`, `BRAND_DIRECTION.json` and `CHANNEL_CONCEPT_EN.txt` together with VISUAL_DIRECTION.md and SILENT_COMPREHENSION.md. BRAND_STYLE.md defines the modern, premium, minimalist dark-and-gold look; BRAND/STYLEBOARD.png illustrates still direction, not motion or factual proof. STYLE_REFERENCE remains **motion-craft-only-not-palette-or-permission**. Apply the brand to its craft, never inherit its colors, people or episode consent. Existing evidence, safety, timing and authorization gates retain priority; no extra render or approval is added.
 

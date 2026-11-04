@@ -1,3 +1,5 @@
+> **LEGACY — historical Studio/production workflow.** Do not use its old commands as the active Phase 1 path; see the repository README.md. Preserved for reference.
+
 ## v16 — Mandatory owner-supplied YouTube transcript stop
 For a new Time And Ledger YouTube episode, actual bounded YouTube research is required. Historical source research or EDITORIAL_TEST is NOT a waiver of video/content evaluation. Never mark missing research as completed, 0/0 COMPLETE, or local file readiness as research/production readiness. No new fixed channel/video quota or forced outlier/omission requirement is introduced.
 Run `python run.py research status PROJECT` at start/resume and before dependent stages. The authoritative state is `youtube_audit` in the EXISTING Brief's `## RESEARCH TO STORY` JSON, not another tracker. Assistant prepares records, not the owner. Research metadata must come from an actually permitted current source or valid supplied export. Reuse it first; only request private API access when new authorized metadata is genuinely needed. Startup does not read keys or call YouTube. An API key does not download competitors' captions.

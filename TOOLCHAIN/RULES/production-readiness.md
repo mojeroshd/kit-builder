@@ -1,3 +1,5 @@
+> **LEGACY — historical Studio/production workflow.** Do not use its old commands as the active Phase 1 path; see the repository README.md. Preserved for reference.
+
 # Production readiness — v13.26 AudioFlow integration candidate
 
 This is a targeted integration repair, not a new visual style or proof of episode quality.

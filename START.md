@@ -1,8 +1,10 @@
 # V31 ACTIVE FRONT HALF — milestone 2
 
-Use TOOLCHAIN/FRONT_HALF.md and `python -B run.py front --help` from TOOLCHAIN. The old scene/render/publishing instructions below are LEGACY, UNMAINTAINED, retained only for history. Do not use them as the active path. The frozen milestone-1 studio handoff is unchanged.
+Use README.md and `python -B TOOLCHAIN/run.py front --help` from the repository root. The old scene/render/publishing instructions below are LEGACY, UNMAINTAINED, retained only for history. Do not use them as the active path. The frozen milestone-1 studio handoff is unchanged.
 
 ---
+
+# LEGACY — historical instructions below; do not use for Phase 1
 
 # TimeLedger — start or resume
 

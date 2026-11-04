@@ -1,3 +1,5 @@
+> **LEGACY — historical Studio/production workflow.** Do not use its old commands as the active Phase 1 path; see the repository README.md. Preserved for reference.
+
 # Working software recipe — use the proven choices, do not rediscover them
 
 Fixed user context: Notion AI. Reinstallation is acceptable when files are absent; version exploration is NOT the normal workflow. Do not ask the user again for already-recorded tool/version facts.
