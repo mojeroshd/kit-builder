@@ -1,8 +1,18 @@
 # Kit Builder — Phase 1
 
 Phase 1 ends at a checked Studio handoff; it does not render or publish video.
-See `STATUS.md`, `HANDOFF_SPEC.md`, and `KB_PLAYBOOK.md`. A matching sample
-rebuild is not factual approval.
+See `STATUS.md`, `HANDOFF_SPEC.md`, and `KB_PLAYBOOK.md`. Before each task, also read
+`LESSONS.md` and `APPROVALS.md`; afterward append at most three future-useful
+lines to `LESSONS.md`. A matching sample rebuild is not factual approval.
+
+For an existing episode, retain its identity, history, accounting and failed
+attempts; resume from its own verified checkpoint rather than resetting it.
+Checkpoints can be created or restored independently of routine consent or
+acceptance; restored projects require fresh consent. Optional Gemini and other
+provider routes remain subject to their own paid-service and data-processing
+gates. No stored instruction grants execution, rendering or publication consent.
+The K-U3 research floor and five new queries are not connected to the K-U2
+scorer; neither the target nor median floor is an active gate. See `CURRENT_STATE.md`.
 
 ## Clone and acceptance
 
@@ -23,17 +33,18 @@ python3 -m pip install --target test-deps -r TOOLCHAIN/SYSTEM/config/shared/fron
 ```
 
 Acceptance runs 13 suites and an offline EP2 rebuild in a temporary copy. It
-compares the rebuild to the pinned SHA-256 and size of the owner-supplied K25
-sample, which is not in git. The tracked `HANDOFF_RUN-20261102...zip` is the
-earlier pre-K25 EP2 sample, not that K25 archive. No paid API is called by the
-check. For the historical full selection, `python3 -B TOOLCHAIN/run.py test
+verifies the new handoff and compares its SHA-256 and size to the pinned
+document-only baseline in `docs/BASELINES.md`. The original owner-supplied K25
+sample is retained in `docs/history/EP2_HANDOFF_K25.zip`; the tracked root
+`HANDOFF_RUN-20261102...zip` is the earlier pre-K25 sample. No paid API is called
+by the check. For the historical full selection, `python3 -B TOOLCHAIN/run.py test
 --legacy`; 20 suites remain pending, see `docs/LEGACY_STUDIO_TESTS.md`.
 
 ## New topic: Phase 1, start to handoff
 
 Run from the repository root. Replace every example variable and prepare the
 actual input files; these are not commands that invent research, reviews, or
-consent. Inspect `python3 -B TOOLCHAIN/run.py --help`, `python3 -B
+consent. Each shot matches one sentence and each timed span is at most 30 seconds. Inspect `python3 -B TOOLCHAIN/run.py --help`, `python3 -B
 TOOLCHAIN/run.py front --help`, and `python3 -B TOOLCHAIN/run.py front
 SUBCOMMAND --help`. `front init` needs a new empty directory; never reuse or
 relabel EP2. Each owner decision below must be an actual current message, not an
@@ -162,7 +173,7 @@ python3 -B TOOLCHAIN/run.py front handoff "$PROJECT" --out "$PWD/handoffs"
 python3 -B TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v2.py verify "$HANDOFF_ZIP"
 ```
 
-Send the ZIP and its checksum to Studio. Gaps, owner-reviewed timing and missing
+Send the ZIP and its checksum to Studio, never a private key. Gaps, owner-reviewed timing and missing
 plates remain explicit; export does not approve factual claims, artwork, render
 or publication. After restoration/rebuild, obtain fresh consent; never carry a
 grant forward.

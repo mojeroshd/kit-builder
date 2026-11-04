@@ -1,0 +1,45 @@
+# Handoff acceptance baselines
+
+## 2026-11-04 UTC — visual_intent contract clarification
+
+The change clarifies the `visual_intent` contract and does not change exporter logic, data, timing or schema. The original owner-supplied K25 archive is retained as [`history/EP2_HANDOFF_K25.zip`](history/EP2_HANDOFF_K25.zip). Its SHA-256 and size are pinned below; it was verified with its own tools at the time. The current verifier is not required to accept this historical K25 archive. The earlier pre-K25 archive in the repository root remains unchanged.
+
+| Archive | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Old owner-supplied K25 | 19632930 | `6d5eaecc9a5d4065d222d8ad2f6347e45f8da66e48a583b8c242620db22bf2f2` |
+| New document-only acceptance baseline | 19633404 | `05b3d4266481a1e1ee9cdd79476f34033e067dd630caf672c441ea238d4e40a4` |
+
+The new baseline is an offline rebuild, not the original owner-supplied attachment. Acceptance exports it in a disposable copy, verifies it with the current verifier, and checks its exact SHA-256 and size.
+
+### Entry-level diff
+
+All 36 entry names were compared, together with uncompressed size, SHA-256 and actual bytes. The other 34 entries are byte-identical, including script, WAV, timing, words, ledger, directing inputs, evidence and schemas. The only differences are:
+
+| Entry | Old bytes | New bytes | Old SHA-256 | New SHA-256 |
+| --- | ---: | ---: | --- | --- |
+| `README.md` | 6269 | 6743 | `14976eb22e193a92bec45bc35605176668394ed64393ca88aaa1b7f243df938d` | `4f098c623fa7f158239f96247972e1588d11d7ba0c3387f984cd898bcb95b804` |
+| `manifest.json` | 11303 | 11303 | `6004ab41dcb05e4049dbb8321741f4262437b7f982d1887449e208018ccae7ce` | `530bf5e81562dbab324b1f3d345840d34bce3d4ae1950f2b51d3b3004144451a` |
+
+### Complete JSON-level manifest diff
+
+- `/files/README.md/bytes`: `6269` → `6743`
+- `/files/README.md/sha256`: `14976eb22e193a92bec45bc35605176668394ed64393ca88aaa1b7f243df938d` → `4f098c623fa7f158239f96247972e1588d11d7ba0c3387f984cd898bcb95b804`
+- `/input_fingerprint`: `2660c76c3e71e48f56116e8d8f0c5c1a8378f66ee6c9ae86dfd57cc4e11ecc86` → `ff0545fa4be9d99b489d573793f495a58f2bdc200123af7e69e14c4affd0f40c`
+
+No other manifest field changed; in particular `producer.source_sha256` remained `3e7d1ddd923659d87430a390113891b3bf8fd9553cce4a963a86e08eb9758e72`.
+
+### Independent fingerprint check
+
+Independently hash the actual new ZIP `README.md` and each `schema/` entry. Construct a JSON object with `schema`, `inputs`, `schemas` (member-to-hash map), `readme` (README SHA-256), `producer`, and the project-relative `ledger_path` (`FRONT/handoff-ledger-72fcb523e38fd62a78c0e6a8fd29326a6ac1f75a580b4898b26743f1d65d1bb0/claims.csv`). `schema`, `inputs` and `producer` come from the manifest. Encode with Python JSON `ensure_ascii=False, sort_keys=True, indent=2, allow_nan=False`, append a newline, and SHA-256 the UTF-8 bytes. Result: `ff0545fa4be9d99b489d573793f495a58f2bdc200123af7e69e14c4affd0f40c`, exactly the new manifest fingerprint. This fingerprint also binds inputs, producer and ledger path; it is not solely a hash of ZIP entries.
+
+### Producer source diff
+
+Empty for all nine files used to calculate `producer.source_sha256`: `front_handoff_v2.py`, `directing_inputs.py`, `audioflow/spoken.py`, `audioflow/tolerant.py`, `front_text.py`, `handoff_contract.py`, `script_locks.py`, `adaptive_duration.py`, and `production/parse.py` under `TOOLCHAIN/SYSTEM/scripts/python/`. The proposed `historical_k25_readme` special case was reverted. No new hard-coded historical hash exception was added.
+
+### Pre-existing exceptions to review
+
+`front_handoff_v2.py` already has a `historical_readme` exception for the pinned pre-K25 README (SHA-256 `2638243246bc0445ec40ffc2be9470ae1cb178cabd158aec008ca08afda8acb9`). It was not altered by this change; review it separately before any future modification.
+
+### Standard for future document-only changes
+
+Allowed differences are (a) edited document entries such as README or contract/spec text; (b) their derived manifest entry sizes and SHA-256 values, the bundle fingerprint, and `producer.source_sha256`; and (c) changes to fingerprinted exporter source only in document templates and string literals for those documents. No logic, control flow, data, timing or schema changes are allowed. Compare every ZIP entry by name, size, SHA-256 and bytes; inspect the complete manifest diff and every producer-source diff; independently recompute the fingerprint. Stop and report any other difference or failed fingerprint check. Record old and new hashes, entry and manifest diffs, fingerprint check, source diff, date and reason before changing a baseline.

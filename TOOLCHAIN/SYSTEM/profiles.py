@@ -82,8 +82,8 @@ def project(files,profile):
     text=b.decode('utf8')
     text=re.sub(r'(?:TOOLCHAIN/)?QUALITY/[A-Za-z0-9_./-]+','maintenance evidence (not a runtime file)',text)
     text=re.sub(r'(?:TOOLCHAIN/)?tests/[A-Za-z0-9_./-]+','maintenance test evidence (not a runtime file)',text)
-    text=text.replace('maintenance-closeout.md','START.md').replace('tools/test-style.cjs','python run.py self-check')
-    text=text.replace('Banner.previous.jpg','historical banner (maintenance only)').replace('NEXT_CHAT_PROMPT_FA.txt','START.md').replace('END.md','START.md').replace('CHANGE_REPORT_FA.md','START.md')
+    text=text.replace('maintenance-closeout.md','README.md').replace('tools/test-style.cjs','python run.py self-check')
+    text=text.replace('Banner.previous.jpg','historical banner (maintenance only)').replace('NEXT_CHAT_PROMPT_FA.txt','README.md').replace('END.md','README.md').replace('CHANGE_REPORT_FA.md','README.md')
     out[n]=text.encode()
    if n.endswith('.js'):out[n]=re.sub(rb'(?m)^//# sourceMappingURL=.*(?:\n|$)',b'',out[n])
    if n.endswith('/package.json'):

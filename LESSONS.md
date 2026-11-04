@@ -26,3 +26,5 @@ Index only. The canonical journal is `TOOLCHAIN/RULES/experience-journal.jsonl`;
 - K25: word_index_range addresses global words.json array entries, not whitespace tokens; one entry can contain several words.
 - K25: matched:true alone can hide spellings such as "Aalien"; independently verify locked-text anchors and exclude false entries without rewriting accepted words, audio or narration.
 - K25: catalog availability is not artwork clearance; retain pending status and MISSING needs. EP2 B1_C5's three labels are an explicit task-only exception, not a new default.
+
+- A bundled contract README is hash-bound: clarifying it changes the pinned handoff rebuild and needs an explicitly reviewed acceptance baseline.

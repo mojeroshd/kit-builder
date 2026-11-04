@@ -138,9 +138,9 @@ Example: `{"producer_id": "kitbuilder_ai"}`
 
 Example: `{"duration_plan_sha256": "edc99ad6be425ed938d2648f5f014af836b1fa778337cc09954c7bb578765d08"}`
 
-### `script/visual-intent-draft.md` — UTF-8 Markdown; CONDITIONAL
+### `script/visual-intent-draft.md` — UTF-8 Markdown
 
-Included if `DRAFT_SCRIPT_v2.md` exists. Exact sentence matches supply shot `visual_intent`; sidecar requires non-`none` intent for new exports. No fixed machine fields.
+For a successful new export, `DRAFT_SCRIPT_v2.md` must supply a unique, ordered exact-sentence match and non-`none` intent for every shot; each sidecar row must match its shot. The intermediate mapping defaults to `none` if the draft is absent, but the required sidecar rejects it. The tracked pre-K25 EP2 ZIP has neither the draft, shot intents, nor the sidecar; the current EP2 project has 81 non-`none` intents. No fixed machine fields.
 
 Example: `# Episode 2 — Draft script v2`
 

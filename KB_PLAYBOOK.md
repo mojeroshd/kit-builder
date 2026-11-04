@@ -2,6 +2,7 @@
 ## A. Start
 - Read this file, LESSONS.md, APPROVALS.md, CURRENT_STATE.md. Identify the current Git revision and project checkpoint.
 - Obtain the toolchain with `git clone --branch main https://github.com/mojeroshd/kit-builder.git KB_CLEAN`; follow README.md for setup and acceptance. Resume a project only from its own verified checkpoint using `front restore --help`; a restored project requires fresh consent.
+- For a separately authorized legacy Studio workflow only: verify the package, inspect `workflow start PROJECT --compact` and its execution context, and follow the relevant stage rules. For motion craft read `STYLE_BRIEF.md`; brand/theme/Inter own identity. Use `SCENE_TEMPLATES.md` and `scene compile` for new scenes; bespoke TSX is a logged exception, never a scan bypass. Local self-check, scoped opening/full candidate reviews and separately authorized publishing remain legacy; none is part of Phase 1 acceptance. Preserve existing project identity, unknown accounting and failed attempts.
 ## B. Goal
 - A Studio-ready handoff that needs zero manual repair.
 ## C. Rules

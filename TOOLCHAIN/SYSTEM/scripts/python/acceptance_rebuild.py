@@ -5,10 +5,10 @@ from front_common import ROOT
 import front_safety as safety
 import front_handoff_v2 as handoff
 
-# Hash and size of the owner-supplied EP2_HANDOFF_K25.zip, verified against the
-# actual attachment. The example archive itself is intentionally not in git.
-EXPECTED_SHA256 = '6d5eaecc9a5d4065d222d8ad2f6347e45f8da66e48a583b8c242620db22bf2f2'
-EXPECTED_SIZE = 19632930
+# Document-only baseline; entry-by-entry comparison with the original
+# owner-supplied K25 archive is recorded in docs/BASELINES.md.
+EXPECTED_SHA256 = '05b3d4266481a1e1ee9cdd79476f34033e067dd630caf672c441ea238d4e40a4'
+EXPECTED_SIZE = 19633404
 OWNER_MESSAGE = 'Accept Phase 1 on evidence: the byte-identical offline handoff rebuild plus the 13 passing suites.'
 OWNER_INTENT = 'https://app.notion.com/chat?t=40e1da1f5d7b80d9966200a9a9766fef'
 
@@ -40,8 +40,8 @@ def main():
                 digest.update(chunk)
         actual = digest.hexdigest()
         if archive.stat().st_size != EXPECTED_SIZE or actual != EXPECTED_SHA256 or result['zip_sha256'] != actual:
-            raise ValueError('Offline EP2 handoff differs from pinned attachment SHA-256/size')
-        print(json.dumps({'status':'PASS', 'comparison':'SHA-256 and size match owner-supplied sample',
+            raise ValueError('Offline EP2 handoff differs from the pinned document-only baseline SHA-256/size')
+        print(json.dumps({'status':'PASS', 'comparison':'SHA-256 and size match the pinned document-only baseline',
                           'sha256':actual, 'bytes':EXPECTED_SIZE, 'export_status':result['status'],
                           'gap_count':result['gap_count']}))
     return 0

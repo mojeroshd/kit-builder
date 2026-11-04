@@ -8,4 +8,4 @@ Use ../README.md and `python -B run.py front --help` from TOOLCHAIN. The old sce
 
 # Internal entry
 
-Use ../START.md, then the existing compact workflow command. This is a pointer, not another operating prompt.
+Use ../README.md, then the existing compact workflow command. This is a pointer, not another operating prompt.

@@ -538,6 +538,7 @@ def main():
   return audio_main(sys.argv[2:])
  p=argparse.ArgumentParser(description=__doc__+' Guarded render: python run.py render HOST --candidate-full; compact startup: python run.py workflow start PROJECT --compact; Exact setup: python run.py setup --help; Audio: python run.py audio --help; portable project workflow: python run.py project --help; channel contract: python run.py channel --help; publication assets: python run.py publish --help');s=p.add_subparsers(dest='cmd',required=True)
  for n in ['build','check','test','legacy-test','regression']:s.add_parser(n)
+ s.add_parser('front',help='Phase 1 research, script, audio and handoff commands')
  for n in ['where','find','impact']:
   q=s.add_parser(n);q.add_argument('query')
  q=s.add_parser('run');q.add_argument('target');q.add_argument('args',nargs=argparse.REMAINDER)

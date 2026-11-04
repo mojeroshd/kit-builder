@@ -21,7 +21,7 @@ ASB01 uses lexical units separately from parent clock and authored windows; epis
 
 ## Lifecycle prompts and versioned maintenance outputs
 
-Root START.md is reusable for a new episode or resumption; it reads current kit/project/profile settings rather than freezing a kit version, temporary provider suspension, or episode allowance. Existing project presence must not become a fresh research command or reset. Root maintenance-closeout.md supports closeout plus bounded maintenance only when actually issued with its stated authority; storing the prompt is not an unattended maintenance grant.
+Root README.md is reusable for a new episode or resumption; it reads current kit/project/profile settings rather than freezing a kit version, temporary provider suspension, or episode allowance. Existing project presence must not become a fresh research command or reset. Root maintenance-closeout.md supports closeout plus bounded maintenance only when actually issued with its stated authority; storing the prompt is not an unattended maintenance grant.
 
 Current-release tests and preservation checks use the current release descriptor. Never overwrite a historical test report with the next release's results. Apply lessons to canonical consumers, regenerate both role exports, and test the separately extracted delivered starter. Record failed fixes and NOT_RUN checks honestly. One validated next-episode kit is delivered; episode media/state and prior kit rollback remain separate.
 

@@ -6,7 +6,9 @@ The ZIP manifest lists hashes, source identities, explicit gaps and schemas. Rev
 
 ## Additive directing inputs (K25; independent sidecar version 1)
 
-The v2 shot schema is unchanged. New exports additionally require `directing_inputs.json`,
+The current v2 shot schema requires a `visual_intent` string on each shot; the
+tracked pre-K25 EP2 archive uses the earlier schema without that field. New
+exports additionally require `directing_inputs.json`,
 `directing/PLATE_CATALOG.txt` and `directing/validation.json`, all hashed in the manifest.
 Historical pre-K25 archives retain their original bytes and may have no sidecar; the verifier
 recognizes their pinned old README. A new export cannot opt out of directing validation.
@@ -54,7 +56,12 @@ exact copied ledger `quantity` (`kind`, `value`, `unit`, `literal`). All digit/s
 numeric mentions need compatible quantity-literal backing; unrelated quantities do not pass.
 No quantity, claim, script or timing is inferred or repaired by this validator. A missing
 quantity requires a different nonnumeric exact label or a separately authorized ledger review.
-`visual_intent` is copied from the current exact-sentence draft mapping and cannot be `none`.
+For a new export, each shot and its sidecar row must carry the same nonempty,
+non-`none` `visual_intent` from a unique, ordered exact-sentence match in
+`DRAFT_SCRIPT_v2.md`. Without a draft, the intermediate mapping defaults to
+`none`, which the required sidecar rejects; the draft is therefore required
+for a successful new export. The EP2 project has 81 non-`none` intents; the
+tracked pre-K25 ZIP has neither shot intents nor a directing sidecar.
 
 The normal limit is 1-2 labels per sentence. The owner's explicit EP2 B1_C5 instruction
 is the sole exception: `the money`, `the decisions`, `the public` (three labels, reported

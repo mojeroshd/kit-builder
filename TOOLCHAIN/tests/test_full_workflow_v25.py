@@ -95,9 +95,9 @@ class FullWorkflow(unittest.TestCase):
   import client_profile
   self.assertEqual(client_profile.default()['narration']['voice'],'Charon')
  def test_start_preserves_full_workflow(self):
-  text=(ROOT.parent/'START.md').read_text();self.assertIn('Gemini',text);self.assertIn('candidate',text);self.assertIn('publish',text.lower());self.assertIn('--compact',text)
+  text=(ROOT.parent/'README.md').read_text()+(ROOT.parent/'KB_PLAYBOOK.md').read_text();self.assertIn('Gemini',text);self.assertIn('candidate',text);self.assertIn('publish',text.lower());self.assertIn('--compact',text)
  def test_no_provider_quarantine_instructions(self):
-  text=(ROOT.parent/'START.md').read_text().lower();self.assertNotIn('force an offline-only workflow.',text.replace('do not force an offline-only workflow.',''));self.assertNotIn('disable gemini',text)
+  text=(ROOT.parent/'README.md').read_text().lower();self.assertNotIn('force an offline-only workflow.',text.replace('do not force an offline-only workflow.',''));self.assertNotIn('disable gemini',text)
  def test_current_preservation_manifest(self):
   release=json.loads((ROOT/'RELEASE.json').read_text());name=release.get('verification',{}).get('preservation','QUALITY/FULL_WORKFLOW_V25/PRESERVATION.json')
   d=json.loads((ROOT/name).read_text())

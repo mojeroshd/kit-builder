@@ -4,7 +4,7 @@
 Historical environment/render observations are reference-only, not current host validation or episode facts. The workflow schema remains v1; its revision is not the same thing as the kit release. See QUALITY/TEMPLATE_PROFILES_V30_2/REPORT.md for this maintenance.
 
 Mode: CLEAN_BASE_NO_ACTIVE_PROJECT. Use CLEAN_START.json. No topic, script, project identity, research commission, owner session, provider balance or execution/publication grant is active.
-Start with the delivery-root START.md and actual run.py workflow start PROJECT --compact. Gemini TTS and supported live acquisition are retained; no V24 quarantine applies. Reusable lessons are read by the front door and mapped to canonical implementations, not restored as episode instructions.
+Start with the delivery-root README.md and actual run.py workflow start PROJECT --compact. Gemini TTS and supported live acquisition are retained; no V24 quarantine applies. Reusable lessons are read by the front door and mapped to canonical implementations, not restored as episode instructions.
 Research-registration-only supports UNKNOWN history with exactly zero external requests. It is not new TTS authority; actual new dispatch needs separately bound current scope. Never reset history or activate a retained snapshot. Existing replay/cache/ambiguity boundaries are unchanged.
 Known future host/audio dependencies appear early in startup metadata. Third-party import, isolation, browser health, local audio fetch, real workload and quality acceptance remain different checks and require applicable authority/evidence. Scope composition and generic static-hold optimization are expressly not certified by this maintenance.
 
