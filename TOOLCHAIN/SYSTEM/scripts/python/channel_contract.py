@@ -166,7 +166,7 @@ def template(run_key, profile=None, commercial_motion=False):
  profile=CP.validate(profile) if profile is not None else CP.default()
  result = {'schema':SCHEMA,'run_key':run_key,'audience':{'primary':'US','language':'en','accessibility':'general audience ages 15-90; no finance prerequisites'},'topic':{'title':'','us_connection':'','viewer_stakes':''},'story':{'opening_hook':'','central_promise':'','ending_payoff':'','question_payoff_chain':[]},'terminology':[],'visuals':{'profile':SVG,'direction_policy':'ledger.story-motion.v1','silent_comprehension_policy':'ledger.silent-comprehension.v1','silent_story':{'silent_thesis':'','vocabulary':[]},'treatment':{k:'' for k in ('opening_visual_question','visual_thesis','progression','text_role','anti_slide_test')},'disclosures':[]},'evidence':{}}
  if commercial_motion:
-  import commercial_motion as CM
+  import commercial_motion_contract as CM
   result['visuals']['commercial_motion_policy']=CM.POLICY
   result['visuals']['commercial_treatment']=CM.blank()
  result['audience'].update({k:profile['audience'][k] for k in ['primary','language']})

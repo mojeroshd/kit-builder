@@ -1,5 +1,6 @@
-# WIP — not verified
+# WIP — not accepted
 
-The offline EP2 handoff rebuild is byte-identical to the sample.
-Seven of 33 diagnostic suites pass; the official runner stops at the shared build step.
-Studio isolation is incomplete. Do not use this candidate as a verified release.
+13 of 33 suites pass; 20 are blocked or failing.
+The offline EP2 handoff rebuild is byte-identical (EXPORTED_WITH_GAPS).
+The Phase 1 research build is separate; legacy Studio coupling remains.
+No tests were deleted or skipped; do not merge to main.

@@ -15,11 +15,17 @@ def dependencies():
  return {'status':'PASS' if all(r['status']=='PASS' for r in rows) else 'MISSING','packages':rows,'skipped':0}
 def setup(fetch=False):
  d=dependencies()
- if d['status']=='PASS':return d
+ if d['status']=='PASS':
+  from front_recipe import verify
+  d['recipe']=verify()
+  return d
  require(fetch,'Missing Python dependencies; front setup --fetch explicitly authorizes pip download (size depends on platform/wheel cache; no model/browser downloads).')
  req=ROOT/'SYSTEM/config/shared/front-requirements.lock'
  subprocess.run([sys.executable,'-m','pip','install','--target',str(ROOT.parent/'test-deps'),'-r',str(req),'--disable-pip-version-check'],check=True)
- importlib.invalidate_caches();d=dependencies();require(d['status']=='PASS','Dependency self-check failed after install');return d
+ importlib.invalidate_caches();d=dependencies();require(d['status']=='PASS','Dependency self-check failed after install')
+ from front_recipe import verify
+ d['recipe']=verify()
+ return d
 
 def tool():
  require(dependencies()['status']=='PASS','Run front setup --verify / --fetch first')

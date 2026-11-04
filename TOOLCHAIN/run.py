@@ -11,6 +11,11 @@ def dispatch():
     if len(sys.argv)>1 and sys.argv[1]=='handoff':
         from front_handoff import main
         return main(sys.argv[2:])
+    if len(sys.argv)>1 and sys.argv[1]=='studio-build':
+        from SYSTEM.manager import build
+        import json
+        print(json.dumps(build(Path(__file__).resolve().parent)))
+        return 0
     if len(sys.argv)>1 and sys.argv[1]=='test':
         from front_test_runner import main
         return main(sys.argv[2:])

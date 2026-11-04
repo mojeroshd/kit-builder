@@ -3,7 +3,7 @@ import importlib.util, json, os, shutil, sys, unittest
 from pathlib import Path
 from unittest.mock import patch
 R=Path(os.environ.get('REPAIR_TARGET_ROOT',Path(__file__).resolve().parents[1]))
-spec=importlib.util.spec_from_file_location('stage3_audio_fixture',R/'tests/test_audioflow.py')
+spec=importlib.util.spec_from_file_location('stage3_audio_fixture',R/'tests/phase1_audio_helpers.py')
 B=importlib.util.module_from_spec(spec);spec.loader.exec_module(B)
 C,W=B.c,B.w
 class ASRRepair(unittest.TestCase):

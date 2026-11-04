@@ -204,7 +204,7 @@ class FrontM2(unittest.TestCase):
 
  def research_config(self):
   _,_=R.tool();import yaml
-  cfg=yaml.safe_load((ROOT/'.work/AI1_Research_Agent/TOOLS/youtube-outlier-research-v1.10.1/config.ledger.example.yaml').read_text());cfg['database_path']=str(self.root/'research.db');cfg['export']['directory']=str(self.root/'exports');cfg['api_key_env']='TEST_ONLY_YOUTUBE_KEY';p=self.root/'research.yaml';p.write_text(yaml.safe_dump(cfg));return p
+  cfg=yaml.safe_load((ROOT/'.front-work/AI1_Research_Agent/TOOLS/youtube-outlier-research-v1.10.1/config.ledger.example.yaml').read_text());cfg['database_path']=str(self.root/'research.db');cfg['export']['directory']=str(self.root/'exports');cfg['api_key_env']='TEST_ONLY_YOUTUBE_KEY';p=self.root/'research.yaml';p.write_text(yaml.safe_dump(cfg));return p
  def test_native_research_plan_offline_real_unit_estimator(self):
   p=self.research_config()
   with patch.object(R.subprocess,'run',side_effect=AssertionError('No research execution')):d=R.plan(self.root,p)

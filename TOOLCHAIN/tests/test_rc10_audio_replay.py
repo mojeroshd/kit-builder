@@ -4,7 +4,7 @@ Synthetic PCM/transport only; no live API, acoustic completeness or adopted B ap
 import importlib.util,json,os,shutil,sys,tempfile,unittest,base64
 from pathlib import Path
 R=Path(__file__).resolve().parents[1]
-spec=importlib.util.spec_from_file_location('rc10_audio_base',R/'tests/test_audioflow.py');B=importlib.util.module_from_spec(spec);spec.loader.exec_module(B)
+spec=importlib.util.spec_from_file_location('rc10_audio_base',R/'tests/phase1_audio_helpers.py');B=importlib.util.module_from_spec(spec);spec.loader.exec_module(B)
 C,W,P=B.c,B.w,B.p
 
 def response(*parts):return C.canonical({'steps':[{'type':'model_output','content':[{'type':'audio','data':base64.b64encode(b).decode()} for b in parts]}]})

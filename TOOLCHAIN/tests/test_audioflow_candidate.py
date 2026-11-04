@@ -5,7 +5,7 @@ from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1]
 sys.dont_write_bytecode=True
 sys.path.insert(0,str(ROOT/'SYSTEM/scripts/python'))
-from audioflow import core as c, comparison as n, ctc_review as t, workflow as w, remotion as rem, cli
+from audioflow import core as c, comparison as n, ctc_review as t, workflow as w, cli
 
 
 def wav(frames=8000,rate=8000):
@@ -252,6 +252,7 @@ class Plans(Offline):
 
 class NumericWorkflow(Offline):
     def test_opt_in_workflow_provenance_and_default(self):
+        from audioflow import remotion as rem
         with tempfile.TemporaryDirectory() as td:
             root=Path(td);cli.initialize(root);(root/'input.wav').write_bytes(wav(80000))
             cfg=c.read_json(root/'audio.project.json');cfg['comparison_mode']=n.MODE

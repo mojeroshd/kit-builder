@@ -1,3 +1,9 @@
+# Current result — WIP
+
+The official runner now builds the pinned AI1 research tool without the global AI2 build. Of 33 suites, 13 pass; 20 remain blocked or fail. See `LEGACY_STUDIO_TESTS.md` and `TEST_RUN.txt` for the current per-suite evidence. The previous investigation follows for provenance and contains historical statements about the old runner.
+
+---
+
 # Studio-related clean-build blockers
 
 The official clean runner fails before executing tests. The candidate now contains partial, unaccepted isolation changes, but its runner still uses the shared build. `front_test_runner.main` calls `SYSTEM.manager.build`, which calls `render` and reads every source in `SYSTEM/modules.json`. The first absent source in the final run is `SYSTEM/runtime/shared/skills/explanatory-motion-examples/filetype-sort/qa/check.cjs`. No individual clean test has executed, so the full suite—not each test independently—is proven blocked. No missing Studio file was copied in to bypass this.

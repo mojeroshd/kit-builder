@@ -119,7 +119,7 @@ def init(root, host, storyboard, run_key, inputs, channel_contract=True, researc
         c["render_policy"]="ledger.single-candidate.v1"
         c["routine_consent_policy"]="ledger.routine-consent.v1"
         c["visual_direction_policy"]="ledger.story-motion.v1"
-        import commercial_motion as CM
+        import commercial_motion_contract as CM
         c["commercial_motion_policy"]=CM.POLICY
         c["visual_quality_contract"]=CM.POLICY
         c["silent_comprehension_policy"]="ledger.silent-comprehension.v1"

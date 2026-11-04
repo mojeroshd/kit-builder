@@ -1,0 +1,18 @@
+# Front-only Python dependency versions; no models or render runtime.
+requests==2.34.2
+typer==0.27.3
+langdetect==1.0.9
+python-dotenv==1.2.4
+PyYAML==6.0.3
+click==8.5.0
+rich==15.0.0
+shellingham==1.5.4
+annotated-doc==0.0.5
+markdown-it-py==4.2.0
+mdurl==0.1.2
+Pygments==2.21.0
+charset-normalizer==3.5.2
+idna==3.20
+urllib3==2.8.0
+certifi==2026.10.23
+six==1.17.0

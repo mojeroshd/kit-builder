@@ -38,7 +38,11 @@ def inspect_project(root,stage='auto',host=None,audio_config=None,require_execut
   except (ValueError,AttributeError):front=False
   if front:
    from front_safety import doctor
-   return doctor(root)
+   from front_research import setup as verify_phase1_recipe
+   recipe=verify_phase1_recipe()
+   report=doctor(root)
+   report['phase1_recipe']=recipe['recipe']
+   return report
  markers={n:(root/n).is_file() for n in ['PROJECT.json','OFFLINE_AUTHORING.json',JOURNAL,'PROJECT_CONSENT.json']}
  errors=[];mode='FRESH_LOCAL';local_project=None
  if markers['PROJECT.json']:

@@ -2,10 +2,10 @@
 import importlib.util,sys,unittest
 from pathlib import Path
 R=Path(__file__).resolve().parents[1]
-spec=importlib.util.spec_from_file_location('af_base',R/'tests/test_audioflow.py');base=importlib.util.module_from_spec(spec);spec.loader.exec_module(base)
+spec=importlib.util.spec_from_file_location('af_base',R/'tests/phase1_audio_helpers.py');base=importlib.util.module_from_spec(spec);spec.loader.exec_module(base)
 class TwoChunkPlan(unittest.TestCase):
  def setUp(self):
-  self.fixture=base.AudioFlow('test_generic_nonfinance');self.fixture.setUp();self.addCleanup(self.fixture.doCleanups)
+  self.fixture=base.AudioFlow();self.fixture.setUp();self.addCleanup(self.fixture.doCleanups)
   a=self.fixture;a.rows.append({'shot_id':'second','narration':'Water.'});a.words.append({'word':'Water.','start':4,'end':4.5});a.cfg['tts']['turn_groups']=[['seed'],['second']]
  def test_one_plan_confirm_executes_two_normal_turns_and_reuses_cache(self):
   a=self.fixture;pr,env,calls,send,plan,_=a.cloud(True)

@@ -37,3 +37,15 @@ def research_files(root):
     if not result:
         raise ValueError('Pinned research tool assets missing')
     return result
+
+
+def build_research(root):
+    """Materialize only the hash-pinned AI1 research tool; no AI2 build."""
+    import sys
+    root = Path(root).resolve()
+    sys.path.insert(0, str(root / 'SYSTEM/scripts/python'))
+    from front_common import publish_dir
+    files = research_files(root)
+    destination = safe(root, '.front-work/' + RESEARCH_TARGET.rstrip('/'))
+    publish_dir(destination, files)
+    return destination

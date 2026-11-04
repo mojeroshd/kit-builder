@@ -48,3 +48,9 @@ virtualenv/
 .hypothesis/
 .coverage
 htmlcov/
+
+# Historical, sub-20-MB handoff regression fixture
+!HANDOFF_RUN-20261102-standard-oil-ig-farben-e2_3abfc04f14a0902a.zip
+
+# Isolated, reproducible Phase 1 build output
+.front-work/

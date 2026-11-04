@@ -5,66 +5,10 @@ from unittest.mock import patch, Mock
 ROOT=Path(__file__).resolve().parents[1]
 sys.dont_write_bytecode=True
 sys.path.insert(0,str(ROOT/'SYSTEM/scripts/python'));sys.path.insert(0,str(ROOT))
-from audioflow import core as c, providers as p, workflow as w, remotion as r, cli
+from audioflow import core as c, providers as p, workflow as w, cli
+from phase1_audio_helpers import AudioFlow as AudioFlowFixture, wav, fixture_tts_audio
 
-def wav(seconds=10,rate=8000,channels=1):
- b=io.BytesIO()
- with wave.open(b,'wb') as a:a.setnchannels(channels);a.setsampwidth(2);a.setframerate(rate);a.writeframes(b'\x00\x00'*(int(seconds*rate)*channels))
- return b.getvalue()
-
-def fixture_tts_audio(blobs):
- # Keep PCM/stitch tests offline while exercising the real attempt/transport boundary.
- items=iter(blobs) if isinstance(blobs,list) else None
- def adapter(text,cfg,key,send):
-  send('https://synthetic.invalid',{},b'SYNTHETIC NO NETWORK')
-  return next(items) if items is not None else blobs
- return adapter
-
-class AudioFlow(unittest.TestCase):
- def setUp(self):
-  self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.root=Path(self.tmp.name)
-  self.env=patch.dict(os.environ,{},clear=True);self.env.start();self.addCleanup(self.env.stop)
-  for target in ['socket.socket.connect','socket.socket.connect_ex','socket.create_connection']:
-   guard=patch(target,side_effect=AssertionError('Offline AudioFlow tests must not contact providers'));guard.start();self.addCleanup(guard.stop)
-  self.cfg={'schema_version':'audioflow.project.v1','project_id':'botany-demo','run_key':'demo-1','language':'en','fps':30,'spans_file':'spans.json','workspace':'.audioflow',
-   'alignment':{'provider':'words_import','words_file':'words.bound.json'},'comparison_aliases':{},'cues':[],'stitch':{'gap_ms':0},'motion':{'entry_frames':6,'min_read_frames':15},
-   'tts':{'provider':'gemini_interactions_tts','model':'explicit-test-model','voice':'explicit-test-voice','api_key_env':'GEMINI_API_KEY','style':'Calm','max_characters_per_request':1000}}
-  self.rows=[{'shot_id':'seed','narration':'Plants need 1.5 liters.'}]
-  self.words=[{'word':a,'start':b,'end':e} for a,b,e in [('Plants',.8,1.1),('need',1.2,1.6),('1.5',2,2.6),('liters.',2.8,3.1)]]
-  self.audio=self.root/'input.wav';self.audio.write_bytes(wav())
-  self.write();self.bind()
- def write(self):
-  c.atomic_json(self.root/'audio.project.json',self.cfg);c.atomic_json(self.root/'spans.json',{'spans':self.rows})
- def project(self):self.write();return c.load_project(self.root/'audio.project.json')
- def bind(self):c.atomic_json(self.root/'words.bound.json',{'audio_sha256':c.file_sha(self.audio),'words':self.words})
- def run_import(self):
-  pr=self.project();plan=w.make_plan(pr,self.audio);return w.run(pr,self.audio,confirm=plan['consent_sha256'])
- def proposal(self):
-  return self.root/self.run_import()['proposal']
- def cloud(self,tts=False):
-  self.cfg['alignment']={'provider':'openai_whisper','model':'whisper-1','api_key_env':'OPENAI_API_KEY'};pr=self.project()
-  env=self.root/'PRIVATE.env';env.write_text('OPENAI_API_KEY=FAKE_TEST_ONLY\nGEMINI_API_KEY=FAKE_TTS_ONLY\n')
-  calls=[]
-  def send(url,headers,body):
-   calls.append((url,headers,body))
-   if 'generativelanguage' in url:return c.canonical({'steps':[{'type':'model_output','content':[{'type':'audio','data':base64.b64encode(wav()).decode()}]}]})
-   return c.canonical({'words':self.words})
-  if tts:
-   self.cfg['alignment']={'provider':'faster_whisper_local','model_path':'models/synthetic'}
-   model=self.root/'models/synthetic';model.mkdir(parents=True,exist_ok=True);(model/'fixture.bin').write_bytes(b'SYNTHETIC NOT REAL MODEL')
-   pr=self.project()
-   adapter=patch.object(p,'local_words',return_value=self.words);adapter.start();self.addCleanup(adapter.stop)
-   # This PCM/consent fixture has no real model. Dedicated rc9 tests exercise actual readiness failures.
-   ready=patch.object(p,'local_readiness',return_value={'status':'SYNTHETIC_READY_NO_MODEL'});ready.start();self.addCleanup(ready.stop)
-  audio=None if tts else self.audio;plan=w.make_plan(pr,audio)
-  return pr,env,calls,send,plan,audio
- def host(self):
-  host=self.root/'host';base=host/'src/data';base.mkdir(parents=True)
-  c.atomic_json(base/'meta.json',{'production_guard_version':'1.0','fps':30,'run_key':'demo-1'})
-  c.atomic_json(base/'spans.json',{'spans':[s|{'composition_key':'Plants'} for s in self.rows]})
-  c.atomic_json(base/'motion-plan.json',{'run_key':'demo-1','sample_approval':None,'windows':{'Plants':{'local_duration_frames':300,'attention':[{'unchanged':True}]}}})
-  c.atomic_json(base/'cinema.json',{'windows':{'Plants':{'transition_in':'cut','transition_frames':0}}})
-  return host
+class AudioFlow(AudioFlowFixture):
  def test_generic_nonfinance(self):self.assertEqual(self.run_import()['status'],'REVIEW_PROPOSAL_ONLY')
  def test_pause_preserved(self):
   t=c.read_json(self.proposal()/'timing.proposed.json');self.assertEqual(t['spans'][0]['start_seconds'],.8);self.assertEqual(t['spans'][0]['end_seconds'],3.1);self.assertEqual(t['audio']['duration_seconds'],10)
@@ -228,33 +172,42 @@ class AudioFlow(unittest.TestCase):
  def test_redirect_prohibited(self):
   with self.assertRaises(c.Blocked):p.NoRedirect().redirect_request(None,None,None,None,None,None)
  def test_install_diagnostic(self):
+  from audioflow import remotion as r
   self.run_import();host=self.host();result=r.install_diagnostic(self.project(),host);self.assertFalse(result['publish_ready']);self.assertEqual(result['status'],'DIAGNOSTIC_DATA_INSTALLED_NOT_RENDERED')
   data=c.read_json(host/'src/data/timing.json');self.assertTrue(data['estimated']);self.assertEqual(data,c.read_json(host/'src/data/timing.estimated.json'));self.assertEqual(c.file_sha(host/'public'/data['audio']['file']),c.file_sha(self.audio))
   plan=c.read_json(host/'src/data/motion-plan.json');self.assertEqual(plan['windows']['Plants']['quantity_cues'][0]['first_frame'],60);self.assertEqual(plan['windows']['Plants']['attention'],[{'unchanged':True}])
  def test_install_protects_final_timing(self):
+  from audioflow import remotion as r
   self.run_import();host=self.host();c.atomic_json(host/'src/data/timing.json',{'estimated':False})
   with self.assertRaisesRegex(c.Blocked,'overwrite timing'):r.install_diagnostic(self.project(),host,True)
  def test_install_needs_explicit_replace(self):
+  from audioflow import remotion as r
   self.run_import();host=self.host();c.atomic_json(host/'src/data/timing.json',{'estimated':True})
   with self.assertRaises(c.Blocked):r.install_diagnostic(self.project(),host)
   self.assertEqual(r.install_diagnostic(self.project(),host,True)['alignment_status'],'UNVERIFIED')
  def test_install_does_not_silently_scale(self):
+  from audioflow import remotion as r
   self.run_import();host=self.host();path=host/'src/data/motion-plan.json';plan=c.read_json(path);plan['windows']['Plants']['local_duration_frames']=500;c.atomic_json(path,plan)
   with self.assertRaisesRegex(c.Blocked,'replan'):r.install_diagnostic(self.project(),host)
   self.assertEqual(c.read_json(path),plan);self.assertFalse((host/'src/data/timing.json').exists())
  def test_install_preserves_review_owner(self):
+  from audioflow import remotion as r
   self.run_import();host=self.host();path=host/'src/data/motion-plan.json';plan=c.read_json(path);plan['sample_approval']={'status':'APPROVED'};c.atomic_json(path,plan)
   with self.assertRaisesRegex(c.Blocked,'approval'):r.install_diagnostic(self.project(),host)
  def test_install_stale_proposal(self):
+  from audioflow import remotion as r
   self.run_import();host=self.host();self.cfg['language']='fa'
   with self.assertRaisesRegex(c.Blocked,'stale'):r.install_diagnostic(self.project(),host)
  def test_install_rejects_edited_timings(self):
+  from audioflow import remotion as r
   folder=self.proposal();path=folder/'timing.proposed.json';t=c.read_json(path);t['spans'][0]['start_seconds']=0;c.atomic_json(path,t)
   with self.assertRaisesRegex(c.Blocked,'identity'):r.install_diagnostic(self.project(),self.host())
  def test_install_fps_mismatch(self):
+  from audioflow import remotion as r
   self.run_import();host=self.host();path=host/'src/data/meta.json';m=c.read_json(path);m['fps']=25;c.atomic_json(path,m)
   with self.assertRaisesRegex(c.Blocked,'FPS'):r.install_diagnostic(self.project(),host)
  def test_install_other_transitions_block(self):
+  from audioflow import remotion as r
   self.run_import();host=self.host();c.atomic_json(host/'src/data/cinema.json',{'windows':{'Plants':{'transition_in':'dissolve','transition_frames':6}}})
   with self.assertRaisesRegex(c.Blocked,'cut/match-cut'):r.install_diagnostic(self.project(),host)
  def test_initialize_templates_not_secrets(self):
@@ -297,6 +250,7 @@ class AudioFlow(unittest.TestCase):
   self.cfg['cues']=[{'id':'bad','shot_id':'seed','quote':'invented','display':'99'}]
   with self.assertRaisesRegex(c.Blocked,'literal'):self.project()
  def test_install_rolls_back_failed_write(self):
+  from audioflow import remotion as r
   self.run_import();host=self.host();planpath=host/'src/data/motion-plan.json';original=planpath.read_bytes();write=r.atomic_json
   def fail(path,value,*args,**kwargs):
    if Path(path)==planpath:raise OSError('Synthetic write failure')
@@ -304,6 +258,7 @@ class AudioFlow(unittest.TestCase):
   with patch.object(r,'atomic_json',side_effect=fail),self.assertRaises(OSError):r.install_diagnostic(self.project(),host)
   self.assertEqual(planpath.read_bytes(),original);self.assertFalse((host/'src/data/timing.json').exists());self.assertFalse(list((host/'public/audio').glob('*')))
  def test_install_diagnostic_audio_not_silently_wired(self):
+  from audioflow import remotion as r
   self.run_import();host=self.host();result=r.install_diagnostic(self.project(),host)
   self.assertIn('No automatic host source rewrite',result['draft_audio']);self.assertFalse((host/'src/Episode.tsx').exists())
   text=(host/'src/AudioFlowDiagnosticNarration.tsx').read_text();self.assertIn("if (final) throw",text);self.assertIn("t.estimated !== true",text);self.assertNotIn('playbackRate',text)
@@ -367,15 +322,18 @@ class AudioFlow(unittest.TestCase):
  def test_import_file_identity_explicit_in_result(self):
   folder=self.proposal();record=c.read_json(folder/'result.json');self.assertEqual(record['alignment_inputs']['imported_words_sha256'],c.file_sha(self.root/'words.bound.json'));self.assertIsNone(record['alignment_inputs']['local_model_sha256'])
  def test_failed_new_import_cannot_install_old_latest(self):
+  from audioflow import remotion as r
   self.run_import();self.words[2].update(word='15',start=2.2);self.bind();pr=self.project();plan=w.make_plan(pr,self.audio)
   with self.assertRaisesRegex(c.Blocked,'differ'):w.run(pr,self.audio,confirm=plan['consent_sha256'])
   host=self.host();before={p.relative_to(host):p.read_bytes() for p in host.rglob('*') if p.is_file()}
   with self.assertRaisesRegex(c.Blocked,'provenance is stale'):r.install_diagnostic(pr,host)
   self.assertEqual(before,{p.relative_to(host):p.read_bytes() for p in host.rglob('*') if p.is_file()});self.assertFalse((host/'.audioflow-backups').exists())
  def test_changed_import_without_rerun_blocks_install(self):
+  from audioflow import remotion as r
   self.run_import();self.words[2]['start']=2.2;self.bind()
   with self.assertRaisesRegex(c.Blocked,'provenance is stale'):r.install_diagnostic(self.project(),self.host())
  def test_missing_current_import_blocks_install(self):
+  from audioflow import remotion as r
   self.run_import();(self.root/'words.bound.json').unlink()
   with self.assertRaisesRegex(c.Blocked,'Cannot verify'):r.install_diagnostic(self.project(),self.host())
  def test_local_model_change_invalidates_consent_before_adapter(self):
@@ -388,6 +346,7 @@ class AudioFlow(unittest.TestCase):
    first=w.run(pr,self.audio,confirm=plan['consent_sha256']);(folder/'model.bin').write_bytes(b'Synthetic B');plan2=w.make_plan(pr,self.audio);second=w.run(pr,self.audio,confirm=plan2['consent_sha256'])
   self.assertNotEqual(plan['consent_sha256'],plan2['consent_sha256']);self.assertEqual(adapter.call_count,2);self.assertNotEqual(first['proposal'],second['proposal']);self.assertNotEqual(first['alignment_inputs']['local_model_sha256'],second['alignment_inputs']['local_model_sha256'])
  def test_current_model_content_rechecked_at_install(self):
+  from audioflow import remotion as r
   folder=self.local_model_fixture();pr=self.project();plan=w.make_plan(pr,self.audio)
   with patch.object(p,'local_words',return_value=self.words):w.run(pr,self.audio,confirm=plan['consent_sha256'])
   (folder/'model.bin').write_bytes(b'Synthetic B')
@@ -412,6 +371,7 @@ class AudioFlow(unittest.TestCase):
   (self.root/'model').mkdir();self.cfg['alignment']={'provider':'faster_whisper_local','model_path':'model'}
   with self.assertRaisesRegex(c.Blocked,'actual local files'):w.make_plan(self.project(),self.audio)
  def test_old_proposal_without_current_input_provenance_rejected(self):
+  from audioflow import remotion as r
   folder=self.proposal();record=c.read_json(folder/'result.json');record.pop('alignment_inputs');c.atomic_json(folder/'result.json',record)
   latest=c.read_json(self.root/'.audioflow/latest.json');latest['result_sha256']=c.file_sha(folder/'result.json');c.atomic_json(self.root/'.audioflow/latest.json',latest)
   with self.assertRaisesRegex(c.Blocked,'provenance is stale'):r.install_diagnostic(self.project(),self.host())

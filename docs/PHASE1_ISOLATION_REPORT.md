@@ -1,3 +1,17 @@
+# Current isolation attempt — not accepted
+
+- All 33 active suites were attempted: 13 passed (540 tests); 20 were blocked or failed. Aggregate: 1,170 tests ran, 2 failures, 87 errors, no skips. Four additional isolation tests passed.
+- `commercial_motion_contract.py` carries only the existing shared policy/template data; the channel template and project initializer no longer import the Studio implementation. Legacy production inspection still needs Studio visual-contract implementation.
+- `phase1_audio_helpers.py` owns the shared offline audio test fixtures; Studio-only Remotion imports are method-local. All original test methods are retained.
+- The shared `shot-identity.json` contract is 192 bytes and now lives under `SYSTEM/scripts/python/tools/`; Phase 1 callers use its existing lookup path.
+- The front runner verifies the pinned Phase 1 recipe and builds only the 49-file AI1 research tool under `.front-work`; `studio-build` is a separate target. Legacy tests still directly invoke the full two-role manager and production recipe, and were not weakened.
+- The historical `HANDOFF_RUN-20261102...zip` fixture is 19,477,088 bytes and was restored unchanged from K25.
+- The offline EP2 handoff rebuild matches the sample byte for byte, with status `EXPORTED_WITH_GAPS`. No main merge or fresh-clone acceptance test was performed.
+
+The earlier diagnostic is preserved below; its 7-suite count reflects the prior revision.
+
+---
+
 # Phase 1 isolation: incomplete
 
 ## Shared build in three lines

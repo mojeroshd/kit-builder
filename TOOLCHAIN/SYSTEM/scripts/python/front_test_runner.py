@@ -11,8 +11,10 @@ def main(argv=None):
   if row['status']=='active':groups.setdefault(row['path'],[]).append(row['id'].split('.',1)[1])
  # Assemble SQL/config assets exactly as shipped, not ad-hoc copies into sources.
  sys.path.insert(0,str(ROOT))
- from SYSTEM.manager import build
- build(ROOT)
+ from front_research import setup as verify_phase1_setup
+ verify_phase1_setup()
+ from SYSTEM.front_build import build_research
+ build_research(ROOT)
  reports=[]
  with tempfile.TemporaryDirectory() as td:
   guard=Path(td)
@@ -21,9 +23,9 @@ def main(argv=None):
   (guard/'sitecustomize.py').write_text("import socket\ndef denied(*a,**k): raise RuntimeError('Active front-half tests forbid network')\nsocket.socket.connect=denied\nsocket.socket.connect_ex=denied\nsocket.create_connection=denied\nsocket.getaddrinfo=denied\n")
   deps=ROOT.parent/'test-deps'
   env={k:v for k,v in os.environ.items() if not any(s in k.upper() for s in ('API_KEY','ACCESS_TOKEN','YOUTUBE_COOKIE','YOUTUBE_PO_TOKEN','YOUTUBE_VISITOR_DATA'))}
-  paths=[str(guard),str(deps),str(ROOT),str(ROOT/'tests'),str(ROOT/'SYSTEM/scripts/python'),str(ROOT/'SYSTEM/scripts/python/production'),str(ROOT/'.work/AI1_Research_Agent/TOOLS/youtube-outlier-research-v1.10.1/src')]
+  paths=[str(guard),str(deps),str(ROOT),str(ROOT/'tests'),str(ROOT/'SYSTEM/scripts/python'),str(ROOT/'SYSTEM/scripts/python/production'),str(ROOT/'.front-work/AI1_Research_Agent/TOOLS/youtube-outlier-research-v1.10.1/src')]
   env['PYTHONPATH']=os.pathsep.join(paths);env['PYTHONDONTWRITEBYTECODE']='1'
-  launcher="import sys,unittest;from pathlib import Path;import importlib;sys.path.insert(0,str(Path(sys.argv[1]).parents[1]/'.work/AI2_Pipeline_Agent'));import check;sys.path.pop(0);sys.path.insert(0,str(Path(sys.argv[1]).parent));m=importlib.import_module(Path(sys.argv[1]).stem);s=unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromName(n,m) for n in sys.argv[2:]);r=unittest.TextTestRunner(verbosity=2).run(s);sys.exit(not r.wasSuccessful())"
+  launcher="import sys,unittest;from pathlib import Path;import importlib;sys.path.insert(0,str(Path(sys.argv[1]).parent));m=importlib.import_module(Path(sys.argv[1]).stem);s=unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromName(n,m) for n in sys.argv[2:]);r=unittest.TextTestRunner(verbosity=2).run(s);sys.exit(not r.wasSuccessful())"
   for path,names in groups.items():
    r=subprocess.run([sys.executable,'-B','-c',launcher,str(ROOT/path),*names],cwd=ROOT,env=env,capture_output=True,text=True)
    text=r.stdout+'\n'+r.stderr
@@ -33,7 +35,7 @@ def main(argv=None):
   # Research tests require the real tool layout: schemas/config/pyproject beside
   # src and tests. Never patch asset lookup in the actual research runtime.
   research=guard/'research-tool'
-  shutil.copytree(ROOT/'.work/AI1_Research_Agent/TOOLS/youtube-outlier-research-v1.10.1',research)
+  shutil.copytree(ROOT/'.front-work/AI1_Research_Agent/TOOLS/youtube-outlier-research-v1.10.1',research)
   shutil.copytree(ROOT/registry['research_pytest_root'],research/'tests',dirs_exist_ok=True)
   research_env={**env,'PYTHONPATH':os.pathsep.join([str(research/'src'),env['PYTHONPATH']])}
   r=subprocess.run([sys.executable,'-B','-m','pytest','-q',str(research/'tests'),'--junitxml='+str(xml)],cwd=research,env=research_env,capture_output=True,text=True)

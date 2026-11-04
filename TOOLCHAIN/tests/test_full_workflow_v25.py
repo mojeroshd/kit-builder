@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.dont_write_bytecode=True
 sys.path[:0]=[str(ROOT),str(ROOT/'tests'),str(ROOT/'SYSTEM/scripts/python')]
 from audioflow import providers as p, workflow as w, core as c, cli
-from test_audioflow import wav
+from phase1_audio_helpers import wav
 import kit
 from SYSTEM import manager as M
 

@@ -1,0 +1,5 @@
+{
+  "schema": "ledger.shot-identity.v1",
+  "pattern": "^B[1-9][0-9]*_C[1-9][0-9]*$",
+  "description": "Owner-pipeline shot identity. No aliases, mapping, zero, leading zero or dotted form."
+}
