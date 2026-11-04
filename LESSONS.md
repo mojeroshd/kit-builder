@@ -31,3 +31,5 @@ Index only. The canonical journal is `TOOLCHAIN/RULES/experience-journal.jsonl`;
 
 - Trace actual reads separately from copy-tree opens; keep sealed timing/listening JSON even under retired host directories.
 - Store one canonical WAV per fixture and materialize historical path aliases only in disposable test copies; publish verified handoffs as Release assets.
+
+- Consumer verification needs the full pinned producer clone and its canonical baseline; test the documented Release-download route in an empty directory.
