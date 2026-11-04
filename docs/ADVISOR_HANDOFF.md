@@ -63,10 +63,12 @@ Behaviour rules (owner's standing preferences):
 - Key insight: U.S. federal documents are public domain: Buna patents (Google Patents), the 1942 Truman Committee hearings, and the 1942 DOJ antitrust case against Standard Oil. These fill the missing document layer.
 
 ## 6. RIGHT NOW
-Two chats are running:
-- Studio (new chat): setup fixed (full kit-builder clone pinned at d6570611a4dcd20854c5870eaaa8a8e896c16a4e; handoff rebuilt and matched docs/BASELINES.md). It is now building v4: replace shots 1, 6, 7, 8 with real public-domain documents shown as 2.5D documents with phrase highlights, numbers placed on documents; render; commit; README pointer to PROJECT.md plus the handoff method. Expected delivery: TEST_60S_v4.mp4, a contact sheet, ASSETS.json.
-- Kit Builder (new chat): audit, cleanup and Release (section 4).
-Your first jobs: review both results. Ask the owner to WATCH the v4 video (contact sheets cannot show motion) and give one sentence on the best and worst parts. After the Kit Builder release exists, update studio to use it and add consumer verification to HANDOFF_SPEC.md.
+- Kit Builder: DONE. Evidence-based cleanup (commit 3e70d5c; repo 209 -> 93.5 MB; log in docs/CLEANUP.md), Release "ep2-handoff-v2" published, and a tested "Consumer verification" section added to HANDOFF_SPEC.md (commit f2d13c9). The "in progress" and "still to add" notes in section 4 are now complete.
+- Studio: v4 of the 60 s test has been delivered (real public-domain documents replacing the 4 text-only slides). The owner will attach TEST_60S_v4.mp4, its contact sheet, ASSETS.json and the Studio report.
+Your first jobs:
+1. Review v4 (asset licenses and relevance, period accuracy, repetition, document layer, pacing). Ask the owner to WATCH it and give one sentence on the best and worst parts.
+2. Tell Studio to obtain the handoff from Release ep2-handoff-v2, following HANDOFF_SPEC.md "Consumer verification", and to record that in the studio README.md.
+3. Then continue with section 7.
 
 ## 7. Next steps after v4
 1. If ~7/10: freeze the visual rules and make "asset sourcing + shot plan" a standard Studio step (a documented command that reads the handoff package). Research ready-made tools for each remaining gap (word-level captions: @remotion/captions; transitions; map styling) before writing code.
