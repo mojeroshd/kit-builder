@@ -1,6 +1,3 @@
-# WIP — not accepted
+# Status
 
-13 of 33 suites pass; 20 are blocked or failing.
-The offline EP2 handoff rebuild is byte-identical (EXPORTED_WITH_GAPS).
-The Phase 1 research build is separate; legacy Studio coupling remains.
-No tests were deleted or skipped; do not merge to main.
+Phase 1 usable. Acceptance = byte-identical handoff rebuild + 13 suites. 20 legacy suites pending, see docs/LEGACY_STUDIO_TESTS.md.

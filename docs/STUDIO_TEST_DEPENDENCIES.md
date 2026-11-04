@@ -1,3 +1,5 @@
+> Historical investigation: see `STATUS.md` and `docs/LEGACY_STUDIO_TESTS.md` for the current acceptance decision.
+
 # Current result — WIP
 
 The official runner now builds the pinned AI1 research tool without the global AI2 build. Of 33 suites, 13 pass; 20 remain blocked or fail. See `LEGACY_STUDIO_TESTS.md` and `TEST_RUN.txt` for the current per-suite evidence. The previous investigation follows for provenance and contains historical statements about the old runner.

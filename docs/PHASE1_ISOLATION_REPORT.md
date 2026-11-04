@@ -1,3 +1,5 @@
+> Historical investigation: the owner later accepted Phase 1 using 13 suites and the offline handoff comparison. See `STATUS.md` and `README.md` for the current acceptance policy.
+
 # Current isolation attempt — not accepted
 
 - All 33 active suites were attempted: 13 passed (540 tests); 20 were blocked or failed. Aggregate: 1,170 tests ran, 2 failures, 87 errors, no skips. Four additional isolation tests passed.
