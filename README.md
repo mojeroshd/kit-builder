@@ -7,7 +7,7 @@ The sample handoff exports with gaps; a matching rebuild is not factual approval
 Authenticate to the private GitHub repository when prompted, then:
 ```sh
 cd /vercel/sandbox/data
-git clone https://github.com/mojeroshd/kit-builder.git KB_CLEAN
+git clone --branch main https://github.com/mojeroshd/kit-builder.git KB_CLEAN
 cd KB_CLEAN
 ```
 On the original restore machine use `/vercel/sandbox/data`: `/data` was a
