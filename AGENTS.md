@@ -4,7 +4,7 @@ Read this file first in every new Kit Builder session. Follow the linked documen
 
 ## Role
 
-Phase 1: research, locked narration, audio and timing, and a verified handoff to Studio. A technical advisor writes tasks; the owner relays them.
+Phase 1: research, locked narration, audio and timing, and a verified handoff to Studio. The immediate goal is a simple, frictionless, repeatable end-to-end kit, not completing any particular episode. A technical advisor writes tasks; the owner relays them.
 
 ## Work rules
 
@@ -12,7 +12,7 @@ Fix root causes only: no loosened checks, hard-coded exceptions, or blind deleti
 
 ## Secrets
 
-An owner-supplied secret is valid for the whole chat until the owner says "revoke" or the chat ends. Store it once in a mode 0600 file outside the repo and read it into each command's environment. Never echo it or put it in the repo, a commit, a remote URL, output, or logs. Delete the file on revocation and when finishing the last task in the chat. Never take secrets from earlier transcripts or tool output; use only the owner's message or the protected file. This rule supersedes older conflicting secrets instructions elsewhere in the repository.
+During setup the owner uses the same tokens and keys and expires them at the end. A secret pasted by the owner is valid for every task in this chat until the owner says "revoke" or the chat ends. Store each secret once in a mode 0600 file outside the repo and read it into each command's environment. Never echo it or put it in the repo, a commit, a remote URL, output, or logs. Delete the file on revocation and when finishing the last task in the chat. Never ask the owner to rotate a secret. Never take secrets from earlier transcripts or tool output; use only the owner's message or the protected file. This rule supersedes older conflicting secrets instructions elsewhere in the repository.
 
 ## Working style
 
@@ -31,6 +31,10 @@ python3 -B TOOLCHAIN/run.py test
 ```
 
 See [README.md](README.md) for prerequisites and the current acceptance procedure. Read the protected token into a per-command environment only when needed for an authorized push.
+
+## Durable project state
+
+Active project state must never depend on the owner's disk. Store project checkpoint ZIPs and any research archives as assets of a private GitHub pre-release on kit-builder tagged `project-<run_key>`; verify their hashes and never commit these archives to the repository. The original EP2 working project is lost: EP2 remains a frozen test bed in Release `ep2-handoff-v2`, and ND-01 remains a documented known defect. Keep branch `ep2-nd01-fix` without merging it.
 
 ## Start an episode
 
