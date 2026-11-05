@@ -30,9 +30,7 @@ Behaviour rules (owner's standing preferences):
 - Agents run in Notion's Linux sandbox: 2 CPU, ~4 GB RAM, ~23 GB disk; internet, git, npm and GitHub all work.
 - EVERY NEW CHAT STARTS ON AN EMPTY MACHINE. The project lives on GitHub; a new agent clones it. Use the canonical path /vercel/sandbox/data (/data is a symlink; using /data broke a restore once).
 - Repos (private): github.com/mojeroshd/kit-builder and github.com/mojeroshd/studio. Only branch: main (default).
-- Tokens: the owner creates fine-grained tokens (github.com/settings/personal-access-tokens/new): 7-day expiry, only the needed repos, Contents read/write (read-only for review agents). The token goes ONLY to the agent, inside the prompt, never to you. Standard prompt line:
-  "Token: PASTE_TOKEN_HERE (environment variable + credential helper only; never in a file, the remote URL or output; remove it after the push)."
-  Remind the owner to revoke each token after its task. Agents correctly refuse device authorization: it grants broader access.
+- Tokens: the owner creates fine-grained tokens (github.com/settings/personal-access-tokens/new): 7-day expiry, only the needed repos, Contents read/write (read-only for review agents). The token goes ONLY to the agent, inside the prompt, never to you. Follow the chat-scoped secrets rule in AGENTS.md. Agents correctly refuse device authorization: it grants broader access.
 - Advisor GitHub access, tested 2026-11-05: file lists, branches, commit diffs and code-search snippets only. Full file text cannot be read and writing (branch or file) fails. For full reports the owner attaches files. Edits to this file go through a documentation-only Kit Builder prompt with exact text.
 
 ## 4. Phase 1: Kit Builder (repo kit-builder) — usable
@@ -65,15 +63,15 @@ Behaviour rules (owner's standing preferences):
 - Key insight: U.S. federal documents are public domain: Buna patents (Google Patents), the 1942 Truman Committee hearings, and the 1942 DOJ antitrust case against Standard Oil. These fill the missing document layer.
 
 ## 6. RIGHT NOW
-- Kit Builder: Release "ep2-handoff-v2" verified by Studio (Consumer verification at f2d13c9, pin 3e70d5c, route 2A, PASS). Audio route proven on 2026-11-05: Gemini API TTS (gemini-3.8-flash-tts, Charon, "Investigative, conversational") works on the free tier and the owner confirmed the voice matches AI Studio; provider groq_whisper merged (fdea51d): known-good EP2 excerpt, 100% coverage, median start difference 0.000 s, max 0.560 s. Channel synthesis is still disabled (owner-manual) until the automatic route task.
-- Studio: v7 document-shot template (1080p, zoom and highlight on one key fact); fresh-clone setup from README proven (8334690); v8 text system on branch v8-text-system: Part 1 holding-institution metadata and S04 replaced by Senate hearing p. 4375; Part 2 display formatters, Bodoni Moda + EB Garamond (OFL), channel palette, CREDITS.md; Part 3 (rendered-frame checks, render, merge) in progress.
-- Advisor quality estimate: about 7.5/10. The owner defers quality judgment to the advisor and wants world top-tier, commercial quality.
+- Kit Builder: automatic audio route is the channel default (ece088e): Gemini TTS (gemini-3.8-flash-tts, Charon, "Investigative, conversational") plus groq_whisper, both free tier. Owner gates: Text Lock before synthesis, per-plan consent (max 2 synthesis requests, no retries), listening checkpoints after alignment. Live proof: 15.12 s, 31 words, 100% coverage, 3 checkpoints confirmed by the owner. The owner-manual route (AI Studio tool) stays an explicit alternative. AGENTS.md and docs/CHANNEL.md exist; 27 conflicting legacy rule files are marked LEGACY.
+- Studio: v8 merged (1b3ff02): one text system (max 3 text groups, fixed label zone, scrims, formatters, Bodoni Moda + EB Garamond, channel palette), holding-institution metadata, S04 replaced by Senate hearing p. 4375, rendered-frame gate on all 1,708 frames (min contrast 5.32:1). AGENTS.md merged (28ae8c9). Motion stage Part 1 (document recipes chosen from visual_intent, no empty establish frames) in progress on branch motion-part1-documents.
+- Advisor quality estimate: about 8/10 on stills; motion not yet reviewed by watching. The owner defers quality judgment to the advisor and wants world top-tier, commercial quality.
 - Open, in order:
-  1. Studio: finish v8 Part 3 and merge.
-  2. Kit Builder: automatic audio route (synthesis + groq_whisper) with owner gates: script approval before synthesis, short listening review after it.
-  3. Studio motion stage per docs/CHANNEL.md: map routes, animated numbers and splits, timelines, kinetic captions, atmosphere plates; S03 map is under-designed.
-  4. Kit Builder: fix narration defect ND-01 (B2_C11, "the available record does not establish actual profit totals"); run the listening review so EP2 timing can be marked reviewed (EP2 timing is Groq whisper-large-v3, 98.94% coverage; "estimated/UNVERIFIED" means not yet listened, not guessed).
-  5. Studio: pick visuals from the handoff's per-shot visual_intent; ASSETS.json cleanup; exact author check instead of the person-name heuristic; review the 12 npm advisories (Zod) without blind upgrades; Studio AGENTS.md.
+  1. Studio motion stage, in parts: document recipes (Part 1), map route for S03, animated numbers and splits, continuity transitions, atmosphere plates (owner-approved, text-free).
+  2. Kit Builder: fix narration defect ND-01 (B2_C11) and run the EP2 listening review.
+  3. First end-to-end run of a real new topic through both phases: the actual goal is a repeatable pipeline.
+  4. Studio: ASSETS.json cleanup, exact author check instead of the person-name heuristic, review the 12 npm advisories (Zod) without blind upgrades.
+  5. Kit Builder: retire the legacy in-kit renderer with evidence (archive it under a git tag first), and add a guard so no checkpoint ZIP can be committed.
   6. Kit Builder: word-safe chunk cuts (only needed above about 13 min of 16 kHz audio).
   7. Before publishing: Gemini TTS commercial-use terms, YouTube AI disclosure and mass-produced content policy.
 
@@ -107,7 +105,7 @@ Still unanswered by the owner: monthly budget and video language. Ask when they 
 - Separate facts from display: facts come verbatim from the source record; display only goes through fixed, testable formatters.
 - One verified input: an old owner-attached ZIP silently fed renders; every entry point must accept only the verified Release package.
 - Agent chats can come back on an old checkout or a different path: every prompt starts by fast-forwarding to origin/main, confirming the expected commit and reporting realpath.
-- Owners can paste a prompt with the token placeholder still in it: say plainly "replace PASTE_TOKEN_HERE"; revoke any token that shows up in chat history.
+- Owners can paste a prompt with the token placeholder still in it: say plainly "replace PASTE_TOKEN_HERE"; follow the chat-scoped secrets rule in AGENTS.md.
 - Copy brand strings exactly in prompts; agents apply them literally.
 - Doc updates to this file go through a documentation-only Kit Builder prompt with the exact text, so the owner does not edit by hand.
 - Evidence quote and display excerpt differ: the full quote proves the claim; a short exact excerpt with one key fact (value plus subject) is what the viewer reads. Never shorten readability holds to fit.
@@ -128,6 +126,14 @@ Still unanswered by the owner: monthly budget and video language. Ask when they 
 - Cloudflare 1010 means a blocked client signature: every provider request sends an explicit, honest User-Agent; Python's default is banned at Groq's edge.
 - Test excerpts are cut at sentence boundaries in silence, never at a fixed second.
 - Owner standing rules: free tiers only (Gemini, Groq); build tools and skills of any license; published content must be licensed.
+- Precedence: docs/CHANNEL.md governs creative and editorial direction; HANDOFF_SPEC.md and toolchain contracts govern data and interfaces. Every rules document states its scope.
+- Secrets: follow the chat-scoped rule in AGENTS.md; the owner cannot run commands.
+- Push first: create or check out the task branch and push before any work; check the remote before declaring work lost.
+- Size every prompt so one session can finish it: split implementation, offline tests and live proof into parts, each ending with a push.
+- Never weaken an approval gate for tests; for scratch projects the owner gives a real, project-scoped approval in the exact form the gate expects.
+- Merge gate: acceptance passes and no new legacy failures versus main; existing legacy failures are known debt.
+- Provider journals record the exact HTTP status code of every request.
+- Advisor prompts put every secret placeholder on its own line at the very top.
 
 ## 9. Archives (owner's disk; keep until a full episode exists)
 KB_K25_part1.zip + KB_K25_part2.zip + SHA256.txt (full old Kit Builder), KB_K23 parts, EP2_HANDOFF_K25.zip (historical sample only; not used by Studio), and the old Studio EP2_KIT_C3 (pinned Shell 152 environment, legacy goldens, probe work) plus SHELL152. The old Studio is retired; do not resume it.
