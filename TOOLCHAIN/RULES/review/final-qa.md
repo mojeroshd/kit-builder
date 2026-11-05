@@ -1,3 +1,5 @@
+> **LEGACY — retained in-kit role guidance, not the active Phase 1 front path.** Current creative and editorial direction: `docs/CHANNEL.md`.
+
 ## Joint brand / motion / silent QA — rc8
 Read BRAND_STYLE.md and BRAND_DIRECTION.json with CHANNEL_CONCEPT_EN.txt, VISUAL_DIRECTION.md and SILENT_COMPREHENSION.md. Dark graphite, muted gold and warm-white neutrals remain mandatory; motion craft does not authorize the study's teal/coral palette. Use the original BRAND assets for identity/material direction, not as episode backgrounds or historical evidence. On the existing source and actual-media reviews assess all three together: minimalist brand, meaningful scene action, and core inference without narrator audio. Do not claim artistic or comprehension PASS from configuration tests. Preserve actual owner/independent scope; no extra sample or render.
 
