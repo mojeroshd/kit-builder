@@ -1,3 +1,5 @@
+> **LEGACY — retained in-kit role guidance, not the active Phase 1 front path.** Current creative and editorial direction: `docs/CHANNEL.md`.
+
 ## C11 profile scope
 Read CHANNEL_EXECUTION.md and PRODUCTION_PROFILES.md. New authored-SVG hosts prioritize meaningful diagrams, finite reveals and settled holds; no mandatory camera/lens/light/3D kit, minimum layers, drift, atmosphere or persistent schematic footer. Existing profile-specific numerical, source, sync and structural gates remain. Cinema vocabulary and examples below are a legacy/capability reference, not permission to select a legacy host by accident.
 
