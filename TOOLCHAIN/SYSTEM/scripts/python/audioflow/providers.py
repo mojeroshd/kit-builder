@@ -35,13 +35,14 @@ def request(url,headers,body,timeout=240,max_bytes=128*1024*1024):
             if len(raw)>max_bytes:raise Blocked('Provider response exceeded configured safety limit')
             return raw
     except urllib.error.HTTPError as e:
-        if url=='https://api.groq.com/openai/v1/audio/transcriptions':
+        if url in ('https://api.groq.com/openai/v1/audio/transcriptions',
+                   'https://generativelanguage.googleapis.com/v1beta/interactions'):
             raw=e.read(65537)
             if len(raw)>65536:raise Blocked('Provider HTTP failure '+str(e.code)+'; error body exceeds safety limit; no retry') from None
             try:message=raw.decode('utf-8')
             except UnicodeDecodeError:raise Blocked('Provider HTTP failure '+str(e.code)+'; non-UTF-8 provider error; no retry') from None
-            token=headers.get('Authorization','').removeprefix('Bearer ')
-            if token and token in message:raise Blocked('Provider HTTP failure '+str(e.code)+'; sensitive error withheld; no retry') from None
+            tokens=[headers.get('Authorization','').removeprefix('Bearer '), headers.get('x-goog-api-key','')]
+            if any(token and token in message for token in tokens):raise Blocked('Provider HTTP failure '+str(e.code)+'; sensitive error withheld; no retry') from None
             raise ProviderHTTPFailure(e.code,message) from None
         raise Blocked('Provider HTTP failure '+str(e.code)+'; no retry or estimated fallback') from None
     except (urllib.error.URLError,TimeoutError,OSError):raise Blocked('Provider connection failed; no retry or estimated fallback') from None

@@ -42,6 +42,20 @@ class Provider(unittest.TestCase):
     with self.assertRaises(P.ProviderHTTPFailure) as failure:P.request(error.url,{'Authorization':'Bearer FAKE'},b'body')
     self.assertEqual(failure.exception.code,code);self.assertEqual(failure.exception.provider_message,message)
     op.return_value.open.assert_called_once()
+ def test_gemini_verbatim_quota_and_no_secret_leak(self):
+  url='https://generativelanguage.googleapis.com/v1beta/interactions'
+  for code in (429,402,403):
+   message='{"error":{"message":"exact quota, billing or rate limit"}}'
+   error=urllib.error.HTTPError(url,code,'error',{},io.BytesIO(message.encode()))
+   with patch.object(P.urllib.request,'build_opener') as op:
+    op.return_value.open.side_effect=error
+    with self.assertRaises(P.ProviderHTTPFailure) as failure:P.request(url,{'x-goog-api-key':'FAKE_SECRET'},b'body')
+    self.assertEqual(failure.exception.provider_message,message);op.return_value.open.assert_called_once()
+  error=urllib.error.HTTPError(url,429,'error',{},io.BytesIO(b'error FAKE_SECRET'))
+  with patch.object(P.urllib.request,'build_opener') as op:
+   op.return_value.open.side_effect=error
+   with self.assertRaises(Blocked) as failure:P.request(url,{'x-goog-api-key':'FAKE_SECRET'},b'body')
+   self.assertNotIn('FAKE_SECRET',str(failure.exception))
  def test_openai_sends_derivative_not_master(self):
   master=self.audio.with_suffix('.wav')
   with wave.open(str(master),'wb') as w:
