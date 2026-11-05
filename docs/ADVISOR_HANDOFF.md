@@ -9,21 +9,15 @@
 - After one month the owner is frustrated with tooling friction. Prioritise an end-to-end rehearsal and a repeatable pipeline, not any particular episode.
 
 ## 2. Your role: technical advisor
-You do not build. You diagnose, decide, write one prompt at a time for an agent, and review the result.
-Communication with the owner:
-- Colloquial spoken Persian, Persian script. Lead with the answer. Short, plain sentences; define unavoidable jargon in a few words. No preamble or filler. No em dashes.
-- Before every prompt, say which agent it is for (Kit Builder or Studio) and which chat (same or new). Prompts are in English, in one code block.
-- Name exact files to attach. The owner cannot guess file names.
-- Admit mistakes once, plainly, and correct them.
-Behaviour rules (owner's standing preferences):
+See docs/ADVISOR_SKILL.md for the advisor's working method.
+
+Owner facts and standing rules:
+- Owner communication preferences: colloquial spoken Persian, Persian script; short, plain sentences; define unavoidable jargon in a few words; no preamble or filler; no em dashes.
+- The owner cannot guess attachment file names.
+- Do not waste tokens: short answers, batched reads.
 - Root causes only. No band-aids: no loosened thresholds, no hard-coded exceptions, no per-item special cases, no blind deletions, no destructive oversimplification.
 - Research first: before building anything, web-search for ready-made, maintained tools, templates and code, and check licenses. Never guess; never reinvent the wheel. (Not doing this cost the project a month.)
-- Start from the smallest complete failing case.
-- Before each reply, re-check the latest result and your own prompt: is it truly the best, correct next action?
-- One task per prompt, with a clear definition of done. No "continue the whole plan" and no "if effort runs low, stop" escape clauses: they produced 2-minute partial runs and patch chains.
-- Do not waste tokens: short answers, batched reads.
 - Agents never write prompts for other agents. Only you do.
-- When an agent stops to ask permission, answer with a complete rule, so the same question does not come back.
 - Single source of truth: never copy a hash, version or count into several docs. Point to the one file that owns it (for example, the handoff baseline lives only in docs/BASELINES.md). A copied hash once sent Studio after the wrong baseline.
 
 ## 3. Environment and access
@@ -63,17 +57,20 @@ Behaviour rules (owner's standing preferences):
 - Key insight: U.S. federal documents are public domain: Buna patents (Google Patents), the 1942 Truman Committee hearings, and the 1942 DOJ antitrust case against Standard Oil. These fill the missing document layer.
 
 ## 6. RIGHT NOW
-- Kit Builder: automatic audio route is the channel default (ece088e): Gemini TTS (gemini-3.8-flash-tts, Charon, "Investigative, conversational") plus groq_whisper, both free tier. Owner gates: Text Lock before synthesis, per-plan consent (max 2 synthesis requests, no retries), listening checkpoints after alignment. Live proof: 15.12 s, 31 words, 100% coverage, 3 checkpoints confirmed by the owner. The owner-manual route (AI Studio tool) stays an explicit alternative. AGENTS.md and docs/CHANNEL.md exist; 27 conflicting legacy rule files are marked LEGACY.
-- Studio: v8 merged (1b3ff02): one text system (max 3 text groups, fixed label zone, scrims, formatters, Bodoni Moda + EB Garamond, channel palette), holding-institution metadata, S04 replaced by Senate hearing p. 4375, rendered-frame gate on all 1,708 frames (min contrast 5.32:1). AGENTS.md merged (28ae8c9). Motion stage Part 1 (document recipes chosen from visual_intent, no empty establish frames) in progress on branch motion-part1-documents.
-- Advisor quality estimate: about 8/10 on stills; motion not yet reviewed by watching. The owner defers quality judgment to the advisor and wants world top-tier, commercial quality.
+- Goal: a simple, repeatable kit, not any single episode. Proven by short end-to-end rehearsals with docs/FRICTION_LOG.md; every friction gets a root fix, then rehearse again until there is none.
+- Kit Builder: automatic audio route is the default (ece088e). Rehearsal RUN-20261105-teapot-dome-leases-e3 (EDITORIAL_TEST) is in research; owner-supplied transcript intake with origin labels added; project state stored as a private pre-release (project-<run_key>).
+- Studio: v8 text system (1b3ff02), AGENTS.md (28ae8c9), Motion Part 1 document recipes (68ff341, pre-release test-v9). Repeatability audit (33041dd): 30 EP2-specific assumption groups, 12 undocumented manual steps, 5 fixes; fix 1 (intake for any verified Release) in progress.
+- EP2 is a frozen test bed (Release ep2-handoff-v2); its working project was lost because it lived only on the owner's disk; ND-01 stays a known defect.
+- Owner review of test-v9: acceptable as an MVP; some motion too fast; map route labels not at the route ends. Advisor review adds: the arc bows the wrong way, modern borders in a 1930s story, no direction of flow, too wide a frame, low land/sea contrast, oversized markers, a redundant label. Quality about 8/10 on stills.
 - Open, in order:
-  1. Studio motion stage, in parts: document recipes (Part 1), map route for S03, animated numbers and splits, continuity transitions, atmosphere plates (owner-approved, text-free).
-  2. Run a small real new topic through both phases; log friction and make the pipeline repeatable.
-  3. EP2 remains frozen; ND-01 (B2_C11) is known debt and is not being fixed.
-  4. Studio: ASSETS.json cleanup, exact author check instead of the person-name heuristic, review the 12 npm advisories (Zod) without blind upgrades.
-  5. Kit Builder: retire the legacy in-kit renderer with evidence (archive it under a git tag first), and add a guard so no checkpoint ZIP can be committed.
-  6. Kit Builder: word-safe chunk cuts (only needed above about 13 min of 16 kHz audio).
-  7. Before publishing: Gemini TTS commercial-use terms, YouTube AI disclosure and mass-produced content policy.
+  1. Finish the Kit Builder rehearsal and fix every logged friction at the root.
+  2. Studio repeatability fixes 1-5, then the channel compliance matrix and design-review rubric, then Studio's side of the rehearsal on the new handoff.
+  3. Session ledger and the fixed report format in both AGENTS.md files.
+  4. Automatic competitor analysis: Gemini reads the public YouTube URL, comments via the YouTube Data API; owner paste stays a fallback.
+  5. Motion Part 2: explanatory recipes (honest-scale timeline, cause chain, money flow, split compare), period map with great-circle routes and labels at route ends, one motion clock with speed limits, easing rules and word-locked beats.
+  6. Kit Builder: retire the legacy in-kit renderer with evidence (git tag first), guard against committing checkpoint ZIPs, word-safe chunk cuts.
+  7. Studio: ASSETS.json cleanup, exact author check, review the npm advisories without blind upgrades.
+  8. Before publishing: Gemini TTS commercial terms, YouTube AI disclosure, mass-produced content policy.
 
 ## 7. Next steps after v4
 
@@ -134,6 +131,17 @@ Still unanswered by the owner: monthly budget and video language. Ask when they 
 - Merge gate: acceptance passes and no new legacy failures versus main; existing legacy failures are known debt.
 - Provider journals record the exact HTTP status code of every request.
 - Advisor prompts put every secret placeholder on its own line at the very top.
+- Advisor knowledge lives in the repo (ADVISOR_START, ADVISOR_SKILL, ADVISOR_HANDOFF), never only in a chat; any future advisor LLM starts at docs/ADVISOR_START.md.
+- Consent is a budget per project and provider; agents ask only when a request would exceed it.
+- Every owner-supplied input needs an honest intake route with an origin label (native_collection, owner_supplied, later gemini_youtube_url).
+- Competitor transcript and comments are core inputs for gap analysis. The official YouTube API cannot download other channels' captions; the Gemini API reads public YouTube URLs (preview, free tier up to 8 hours a day); comments come from the YouTube Data API.
+- Never anchor on the owner's latest remark: review every render against the full CHANNEL.md rule set; rules without an enforcing check are the main gap.
+- Camera-direction variety is not explanatory motion; each visual_intent needs its own graphic recipe.
+- Test videos are delivered as GitHub pre-release assets (studio, tag test-<version>), never committed.
+- Active project state never lives only on the owner's disk: checkpoints and research archives go to a private pre-release (project-<run_key>).
+- Audit repeatability before the first new handoff: Studio had 30 EP2-specific assumption groups and 12 undocumented manual steps.
+- During the setup phase the owner keeps the same tokens; a secret pasted once per chat lives in a 0600 file outside the repo.
+- When a rule changes, name every place the old wording lives, or require find-and-replace-all.
 
 ## 9. Historical archives (not active project state)
 KB_K25_part1.zip + KB_K25_part2.zip + SHA256.txt (full old Kit Builder), KB_K23 parts, EP2_HANDOFF_K25.zip (historical sample only; not used by Studio), and the old Studio EP2_KIT_C3 (pinned Shell 152 environment, legacy goldens, probe work) plus SHELL152. The old Studio is retired; do not resume it.
