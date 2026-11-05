@@ -13,3 +13,5 @@ If you cannot read GitHub, ask the owner to attach these four files.
 At the end of every stage, give the owner a documentation-only Kit Builder prompt that updates section 6 and appends new lessons to section 8, so the next advisor never redoes work.
 
 Agent skills: docs/agent-skills/.
+
+Pending prompts: docs/ADVISOR_QUEUE.md (read after section 6).
