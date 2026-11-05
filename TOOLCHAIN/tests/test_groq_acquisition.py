@@ -62,6 +62,12 @@ class Acquisition(unittest.TestCase):
   out=self.run_asr(p,interrupted)
   self.assertEqual(len(out['words']),len(p['derivative']['chunks']))
   self.assertEqual(len(attempts),len(out['words'])+1)
+ def test_uses_selected_frame_tolerance_without_changing_raw_words(self):
+  p=G.plan(self.master,self.cfg,'en',fps=24)
+  def send(*args):return json.dumps({'words':[{'word':'end','start':7.9,'end':8.035}]}).encode()
+  out=G.acquire(self.master,self.cfg,'en',self.work,p['consent_sha256'],fps=24,send=send)
+  self.assertEqual(out['words'][0]['end'],8.035)
+  self.assertEqual(p['fps'],24);self.assertEqual(p['frame_tolerance'],1)
  def test_free_only_must_be_selected(self):
   with self.assertRaisesRegex(Blocked,'free-only'):G.plan(self.master,{**self.cfg,'free_only':False},'en',prepare=self.prepare)
 if __name__=='__main__':unittest.main()

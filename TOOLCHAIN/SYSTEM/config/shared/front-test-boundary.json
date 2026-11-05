@@ -17403,6 +17403,36 @@
       "reason": "Groq Whisper provider and audio privacy regression"
     },
     {
+      "id": "test_groq_integration.Integration.test_existing_master_uses_groq_and_cache",
+      "path": "tests/test_groq_integration.py",
+      "status": "active",
+      "reason": "Groq Whisper provider and audio privacy regression"
+    },
+    {
+      "id": "test_groq_integration.Integration.test_front_plan_and_run_produces_words_without_overwrite",
+      "path": "tests/test_groq_integration.py",
+      "status": "active",
+      "reason": "Groq Whisper provider and audio privacy regression"
+    },
+    {
+      "id": "test_groq_integration.Integration.test_new_synthesis_without_cap_stops",
+      "path": "tests/test_groq_integration.py",
+      "status": "active",
+      "reason": "Groq Whisper provider and audio privacy regression"
+    },
+    {
+      "id": "test_groq_integration.Integration.test_selected_before_synthesis_plan_has_explicit_cap",
+      "path": "tests/test_groq_integration.py",
+      "status": "active",
+      "reason": "Groq Whisper provider and audio privacy regression"
+    },
+    {
+      "id": "test_groq_integration.Integration.test_synthesis_then_bounded_groq_alignment",
+      "path": "tests/test_groq_integration.py",
+      "status": "active",
+      "reason": "Groq Whisper provider and audio privacy regression"
+    },
+    {
       "id": "test_groq_acquisition.Acquisition.test_401_is_recorded_not_processed_without_retry",
       "path": "tests/test_groq_acquisition.py",
       "status": "active",
@@ -17433,38 +17463,14 @@
       "reason": "Groq Whisper provider and audio privacy regression"
     },
     {
-      "id": "test_groq_acquisition.Acquisition.test_wrong_plan_fails_without_request",
+      "id": "test_groq_acquisition.Acquisition.test_uses_selected_frame_tolerance_without_changing_raw_words",
       "path": "tests/test_groq_acquisition.py",
       "status": "active",
       "reason": "Groq Whisper provider and audio privacy regression"
     },
     {
-      "id": "test_groq_integration.Integration.test_existing_master_uses_groq_and_cache",
-      "path": "tests/test_groq_integration.py",
-      "status": "active",
-      "reason": "Groq Whisper provider and audio privacy regression"
-    },
-    {
-      "id": "test_groq_integration.Integration.test_front_plan_and_run_produces_words_without_overwrite",
-      "path": "tests/test_groq_integration.py",
-      "status": "active",
-      "reason": "Groq Whisper provider and audio privacy regression"
-    },
-    {
-      "id": "test_groq_integration.Integration.test_new_synthesis_without_cap_stops",
-      "path": "tests/test_groq_integration.py",
-      "status": "active",
-      "reason": "Groq Whisper provider and audio privacy regression"
-    },
-    {
-      "id": "test_groq_integration.Integration.test_selected_before_synthesis_plan_has_explicit_cap",
-      "path": "tests/test_groq_integration.py",
-      "status": "active",
-      "reason": "Groq Whisper provider and audio privacy regression"
-    },
-    {
-      "id": "test_groq_integration.Integration.test_synthesis_then_bounded_groq_alignment",
-      "path": "tests/test_groq_integration.py",
+      "id": "test_groq_acquisition.Acquisition.test_wrong_plan_fails_without_request",
+      "path": "tests/test_groq_acquisition.py",
       "status": "active",
       "reason": "Groq Whisper provider and audio privacy regression"
     }

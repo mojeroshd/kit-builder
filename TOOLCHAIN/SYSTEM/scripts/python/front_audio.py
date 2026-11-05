@@ -71,7 +71,9 @@ def asr_plan(root, package, config):
  O._state_ok(root,{'WAITING_OWNER_AUDIO'})
  cfg=load(safe(root,config));master=safe(root,package+'/narration_master.wav')
  safe(root,'AUDIO_HANDOFF/NARRATION_EXPORT.json')
- return GA.plan(master,cfg,c.get('language','en'))
+ import workflow_state as W
+ fps=O._fps(root,c.get('host','04_REMOTION_EPISODE')); tolerance=W.policy()['alignment'].get('frame_tolerance',1)
+ return GA.plan(master,cfg,c.get('language','en'),fps=fps,frame_tolerance=tolerance)
 
 def asr_run(root,package,config,confirm):
  from audioflow import groq_acquisition as GA
@@ -82,7 +84,7 @@ def asr_run(root,package,config,confirm):
  require(not target.exists(),'Existing owner words must not be overwritten')
  master=safe(root,package+'/narration_master.wav');cfg=load(safe(root,config))
  work=safe(root,'FRONT/asr-work',False)
- result=GA.acquire(master,cfg,c.get('language','en'),work,confirm)
+ result=GA.acquire(master,cfg,c.get('language','en'),work,confirm,fps=expected['fps'],frame_tolerance=expected['frame_tolerance'])
  require(result['audio_sha256']==sha(master.read_bytes()),'Master changed during acquisition')
  atomic_bytes(target,encode(result),replace=False)
  return {'status':'WORDS_ACQUIRED_UNVERIFIED','words_file':str(target.relative_to(root)),

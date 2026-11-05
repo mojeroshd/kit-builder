@@ -111,7 +111,7 @@ def make_plan(project,audio=None):
         gcfg={k:v for k,v in align.items() if k!='max_requests'}
         candidate=audio_path or (local(project['workspace'],frozen['file']) if frozen else None)
         if candidate:
-            groq_plan=GA.plan(candidate,gcfg,cfg['language'])
+            groq_plan=GA.plan(candidate,gcfg,cfg['language'],fps=cfg['fps'])
             requests.extend(groq_plan['external_requests'])
             if align.get('max_requests') is not None and len(groq_plan['derivative']['chunks'])>align['max_requests']:
                 raise Blocked('ASR chunks exceed the explicit request cap; no request sent')
@@ -484,11 +484,11 @@ def process_master(project,plan,lock,master,private,send=None):
         elif adapter['provider']=='groq_whisper':
             from . import groq_acquisition as GA
             gcfg={k:v for k,v in adapter.items() if k!='max_requests'}
-            gplan=GA.plan(master,gcfg,cfg['language'])
+            gplan=GA.plan(master,gcfg,cfg['language'],fps=cfg['fps'])
             if plan.get('groq_asr_plan') is not None and plan['groq_asr_plan']!=gplan:raise Blocked('ASR derivative changed after plan consent')
             cap=next(r['maximum_requests'] for r in plan['external_requests'] if r['operation']=='word_ASR' and r['provider']=='groq_whisper')
             if len(gplan['derivative']['chunks'])>cap:raise Blocked('ASR chunks exceed the consented request cap; no request sent')
-            acquired=GA._acquire_locked(master,gcfg,cfg['language'],work,gplan['consent_sha256'],private[adapter['api_key_env']],send=send)
+            acquired=GA._acquire_locked(master,gcfg,cfg['language'],work,gplan['consent_sha256'],private[adapter['api_key_env']],fps=cfg['fps'],send=send)
             words=acquired['words']
         else:words=providers.local_words(master,adapter,project['root'],cfg['language'])
         if alignment_inputs(project)!=inputs:raise Blocked('Alignment input identity changed during acquisition; no proposal or reusable cache accepted')

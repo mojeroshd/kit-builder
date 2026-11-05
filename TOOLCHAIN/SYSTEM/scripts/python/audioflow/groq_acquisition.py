@@ -17,42 +17,48 @@ def _config(cfg, language):
     if not isinstance(language,str) or not re.fullmatch(r'auto|[a-z]{2,3}',language):raise Blocked('Explicit language or auto is required')
 
 
+def _clock(fps,frame_tolerance):
+    import math
+    if type(fps) not in (int,float) or not math.isfinite(fps) or not 0<fps<=120 or type(frame_tolerance) is not int or frame_tolerance<0:
+        raise Blocked('Valid existing alignment frame policy is required')
+
+
 def _description(rec):
     return {k:v for k,v in rec.items() if k!='chunks'} | {'chunks':[{k:v for k,v in c.items() if k!='path'} for c in rec['chunks']]}
 
 
-def _plan(rec,cfg,language):
+def _plan(rec,cfg,language,fps,frame_tolerance):
     desc=_description(rec)
     plan={'schema':'audioflow.groq-asr-plan.v1','alignment':cfg,'language':language,'derivative':desc,
           'external_requests':[{'operation':'word_ASR','provider':'groq_whisper','destination':'api.groq.com',
                                 'model':'whisper-large-v3','maximum_requests':len(rec['chunks']),
                                 'secret_env_name':cfg['api_key_env'],'data':'lossless 16 kHz mono ASR derivative only'}],
-          'free_only':True,'automatic_retry':False,'production_ready':False}
+          'free_only':True,'fps':fps,'frame_tolerance':frame_tolerance,'automatic_retry':False,'production_ready':False}
     plan['consent_sha256']=fingerprint(plan)
     return plan
 
 
-def plan(master,cfg,language,*,prepare=asr_audio.prepare):
-    _config(cfg,language)
+def plan(master,cfg,language,*,fps=30,frame_tolerance=1,prepare=asr_audio.prepare):
+    _config(cfg,language); _clock(fps,frame_tolerance)
     with tempfile.TemporaryDirectory(prefix='asr-plan-') as temp:
-        return _plan(prepare(master,Path(temp)/'audio'),cfg,language)
+        return _plan(prepare(master,Path(temp)/'audio'),cfg,language,fps,frame_tolerance)
 
 
-def acquire(master,cfg,language,work,confirm,*,send=None,prepare=asr_audio.prepare):
+def acquire(master,cfg,language,work,confirm,*,fps=30,frame_tolerance=1,send=None,prepare=asr_audio.prepare):
     """Confirm exact plan and journal each chunk before sending; no hidden retries."""
     _config(cfg,language); work=Path(work).resolve()
     secret=read_private_env(None,{cfg['api_key_env']})[cfg['api_key_env']]
     lock=assert_unlocked({'workspace':work})
     try:
-        return _acquire_locked(master,cfg,language,work,confirm,secret,send=send,prepare=prepare)
+        return _acquire_locked(master,cfg,language,work,confirm,secret,fps=fps,frame_tolerance=frame_tolerance,send=send,prepare=prepare)
     finally:
         lock.unlink(missing_ok=True)
 
 
-def _acquire_locked(master,cfg,language,work,confirm,secret,*,send=None,prepare=asr_audio.prepare):
-    _config(cfg,language); master=Path(master); work=Path(work).resolve()
+def _acquire_locked(master,cfg,language,work,confirm,secret,*,fps=30,frame_tolerance=1,send=None,prepare=asr_audio.prepare):
+    _config(cfg,language); _clock(fps,frame_tolerance); master=Path(master); work=Path(work).resolve()
     with tempfile.TemporaryDirectory(prefix='asr-run-') as temp:
-        rec=prepare(master,Path(temp)/'audio'); approved=_plan(rec,cfg,language)
+        rec=prepare(master,Path(temp)/'audio'); approved=_plan(rec,cfg,language,fps,frame_tolerance)
         if confirm!=approved['consent_sha256']:raise Blocked('Explicit current ASR plan consent hash required; no request sent')
         acquired=fingerprint({'operation':'word_ASR','audio_sha256':rec['master_sha256']})
         semantics=[]
@@ -88,7 +94,7 @@ def _acquire_locked(master,cfg,language,work,confirm,secret,*,send=None,prepare=
                 transport,commit=guarded_transport(work,binding,'word_ASR',send or providers.request,logical_identity=identity)
                 words=providers.groq_words(c['path'],cfg,language,secret,transport,master_sha256=rec['master_sha256'],derivative_sha256=c['sha256'])
                 decisions=[];errors=[]
-                tolerant.validate_words(words,(c['end_sample']-c['start_sample'])/rec['sample_rate'],30,1,decisions,errors)
+                tolerant.validate_words(words,(c['end_sample']-c['start_sample'])/rec['sample_rate'],fps,frame_tolerance,decisions,errors)
                 if errors:raise Blocked('Invalid ASR word timestamps; no retry or estimated fallback')
                 atomic_json(cache,{'identity':identity,'words':words,'words_sha256':fingerprint(words)},replace=False)
                 commit()
@@ -97,7 +103,7 @@ def _acquire_locked(master,cfg,language,work,confirm,secret,*,send=None,prepare=
         for i,c in enumerate(rec['chunks']):
             for w in results[i]:merged.append({'word':w['word'],'start':w['start']+c['offset_seconds'],'end':w['end']+c['offset_seconds']})
         decisions=[];errors=[]
-        tolerant.validate_words(merged,rec['samples']/rec['sample_rate'],30,1,decisions,errors)
+        tolerant.validate_words(merged,rec['samples']/rec['sample_rate'],fps,frame_tolerance,decisions,errors)
         if errors:raise Blocked('Merged ASR words fail tolerant clock validation')
         if file_sha(master)!=rec['master_sha256']:raise Blocked('Master changed during ASR acquisition')
         return {'schema':'audioflow.groq-words.v1','audio_sha256':rec['master_sha256'],
