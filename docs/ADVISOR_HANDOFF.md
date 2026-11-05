@@ -33,8 +33,7 @@ Behaviour rules (owner's standing preferences):
 - Tokens: the owner creates fine-grained tokens (github.com/settings/personal-access-tokens/new): 7-day expiry, only the needed repos, Contents read/write (read-only for review agents). The token goes ONLY to the agent, inside the prompt, never to you. Standard prompt line:
   "Token: PASTE_TOKEN_HERE (environment variable + credential helper only; never in a file, the remote URL or output; remove it after the push)."
   Remind the owner to revoke each token after its task. Agents correctly refuse device authorization: it grants broader access.
-- Your own GitHub access (via monday.com + GitHub app): you can list files and folders, list branches and commits, and search code (snippets). You CANNOT read full files or write. For full reports, ask the owner to attach the files. For small docs, the owner edits them in the GitHub web UI (Add file > Create new file, or the pencil icon to edit).
-- Advisor GitHub access, tested 2026-11-05: file lists, commit diffs and code-search snippets only. Full file text cannot be read and writing (branch or file) fails. The owner attaches full files when needed.
+- Advisor GitHub access, tested 2026-11-05: file lists, branches, commit diffs and code-search snippets only. Full file text cannot be read and writing (branch or file) fails. For full reports the owner attaches files. Edits to this file go through a documentation-only Kit Builder prompt with exact text.
 
 ## 4. Phase 1: Kit Builder (repo kit-builder) — usable
 - Does: outlier research (YouTube metadata only, with owner consent), sourced claim ledger, script with owner approval and text lock, narration WAV with owner-reviewed word timing, directing inputs, and a checksummed handoff ZIP. It does not render or publish.
@@ -60,7 +59,9 @@ Behaviour rules (owner's standing preferences):
   v1: 3 static cards, no images: 2.5/10.
   v2: 12 shots, 10 licensed archival images, map, highlighted document: 5.5/10.
   v3 (commit fb09bfa): period-accurate, no repeats, 4 rembg cut-outs (2.5D), grain, animated 80/20: 6.3/10. Problem: 4 text-only slides (shots 1, 6, 7, 8) because suitable images ran out.
-- Asset rules: real, licensed (public domain / CC0 / CC BY / BY-SA), credited, within ~10 years of the event, no repeats, documents only when directly relevant, never AI images of real people or documents, no on-screen meta disclaimers. Unlicensed repos are not reused (swatimitra88/remotion-usage-in-claude had no license; OpenMontage's license could not be confirmed).
+- Asset rules: real, licensed (public domain / CC0 / CC BY / BY-SA), credited, within ~10 years of the event, no repeats, documents only when directly relevant, never AI images of real people or documents, no on-screen meta disclaimers.
+- Build tools and agent skills: pick the best available regardless of license (owner decision, 2026-11-05). Pin each to an exact commit and record source, commit and license (or "none") in studio docs/LICENSES.md. Published content (images, documents, music, voice, fonts, footage) must still be licensed: PD, CC0, CC BY, CC BY-SA.
+- Remotion: the owner works alone, so the free license covers commercial use, including @remotion/transitions and @remotion/effects. Recheck if the team reaches 4 people.
 - Key insight: U.S. federal documents are public domain: Buna patents (Google Patents), the 1942 Truman Committee hearings, and the 1942 DOJ antitrust case against Standard Oil. These fill the missing document layer.
 
 ## 6. RIGHT NOW
@@ -68,7 +69,7 @@ Behaviour rules (owner's standing preferences):
 - Studio, done since v4: v5 evidence alignment; v6 one clock (shots and captions follow handoff sentence windows, test ends on a full sentence, 56.9 s); v6b automatic evidence gate (render blocked unless every on-screen claim has an exact page quote, credits match ASSETS.json and stored source metadata, photo labels are exact source-caption phrases, captions match handoff narration word for word); v6c renders only from the verified Release package (size and SHA-256 checked against the pinned baseline at every entry point). Latest state: see studio main.
 - Advisor quality estimate: about 7/10. The owner defers quality judgment to the advisor and wants world top-tier, commercial quality.
 - Open, in order:
-  1. Design and motion stage (owner wants dynamic motion graphics only where they explain the narration): research ready, licensed tools first; display only through fixed formatters (English field of the same record, one date style, no repeated header and label, series title "THE JERSEY–I.G. RECORD" with an en dash, readable documents through zoom and highlight).
+  1. Design and motion stage (owner wants dynamic motion graphics only where they explain the narration): research ready-made tools and skills first (any license for build tools; published content must be licensed); display only through fixed formatters (English field of the same record, one date style, no repeated header and label, series title "THE JERSEY–I.G. RECORD" with an en dash, readable documents through zoom and highlight).
   2. Kit Builder: fix narration defect ND-01 (B2_C11, "the available record does not establish actual profit totals") and deliver measured, not estimated, narration timing.
   3. Studio: pick visuals from the handoff's per-shot visual intent (S04, S09, S10, S12 are weak matches); clean ASSETS.json metadata (empty or wrong license_url, truncated descriptions); replace the heuristic person-name check with an exact comparison against the author field.
 
