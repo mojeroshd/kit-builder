@@ -1,3 +1,5 @@
+> **LEGACY — retained in-kit role guidance, not the active Phase 1 front path.** Current creative and editorial direction: `docs/CHANNEL.md`.
+
 > Visual refinement authorized by the owner in V27: `COMMERCIAL_MOTION.md` and `commercial-motion.json` add warm-ivory explanatory chapters, functional teal/amber and selective 2.5D. This supersedes older visual-only restrictions that would forbid this selected reference; audience, voice, evidence and cost settings are unchanged.
 
 ## Binding brand and reference precedence
