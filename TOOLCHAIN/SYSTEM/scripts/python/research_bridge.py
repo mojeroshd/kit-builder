@@ -347,6 +347,8 @@ def validate_native_transfer(files, run_key, coverage, gate, required=True):
     need(all(present),'Incomplete native transcript evidence pair')
     doc=strict_json(files[names[0]].decode('utf-8'));p=strict_json(files[names[1]].decode('utf-8'))
     need(isinstance(doc,dict) and isinstance(p,dict),'Native evidence must be objects')
+    need(p.get('origin', 'native_collection') == 'native_collection',
+         'Owner-supplied transcript cannot be labelled native collection')
     need(p.get('schema')=='ledger.native-transcript-transfer.v1' and p.get('run_key')==run_key,'Native transfer/project identity mismatch')
     need(p.get('gate_sha256')==digest(files[names[0]]) and p.get('native_run_id')==doc.get('run_id') and text(doc.get('run_id')),'Native gate bytes/run identity mismatch')
     for k in ('source_reference','observed_at','privacy_review','limitations'):
@@ -377,6 +379,57 @@ def validate_native_transfer(files, run_key, coverage, gate, required=True):
         need(w.get('waiver_id')==wid and w.get('run_id')==doc['run_id'] and isinstance(w.get('timestamp'),str) and w['timestamp'][:10]==date,'Native waiver identity/date mismatch')
         vids=w.get('videos');need(isinstance(vids,list) and set(vids)==set(waived_ids.split(',')) and set(missing)<=set(vids),'Native waiver/video scope mismatch')
     return {'status':'NATIVE_BYTES_AND_HANDOFF_CONSISTENT','native_run_id':doc['run_id'],'video_ids':ids,'needs_review':needs_review,'authenticity':'NOT_AUTHENTICATED','limits':'Original supplied bytes and linkage only; no fresh collector run, human consent authentication or semantic omission verification.'}
+
+
+OWNER_TRANSCRIPT_PROVENANCE = 'evidence/transcripts/OWNER_TRANSCRIPT_PROVENANCE.json'
+
+
+def validate_owner_transcript_transfer(files, run_key, coverage, gate, audit):
+    """Validate declared owner origin against the selected, hash-bound transcript bytes."""
+    need(not any(n in files for n in ('native/transcript_gate.json', 'native/TRANSCRIPT_PROVENANCE.json')),
+         'Owner-supplied transcript evidence cannot also be claimed as native')
+    p = strict_json(files[OWNER_TRANSCRIPT_PROVENANCE].decode('utf-8'))
+    need(isinstance(p, dict) and set(p) == {'schema', 'run_key', 'origin', 'transcripts'}
+         and p['schema'] == 'ledger.owner-transcript-provenance.v1'
+         and p['run_key'] == run_key and p['origin'] == 'owner_supplied',
+         'Owner transcript provenance identity/origin invalid')
+    rows = p['transcripts']
+    videos = audit['videos']
+    need(isinstance(rows, list) and len(rows) == len(videos) > 0
+         and coverage == f'{len(videos)}/{len(videos)}' and gate == 'COMPLETE',
+         'Owner transcript coverage does not match selected videos')
+    by_id = {v['video_id']: v for v in videos}
+    need(all(isinstance(row, dict) for row in rows), 'Owner transcript records must be objects')
+    ids = [row.get('video_id') for row in rows]
+    need(all(isinstance(i, str) for i in ids), 'Owner transcript video identity required')
+    need(len(set(ids)) == len(ids) and set(ids) == set(by_id), 'Owner transcript video inventory mismatch')
+    fields = {'video_id', 'video_url', 'title', 'retrieval_method', 'date', 'transcript_file', 'sha256'}
+    for row in rows:
+        need(set(row) == fields, 'Owner transcript provenance fields missing or unexpected')
+        video = by_id[row['video_id']]
+        transcript = video['transcript']
+        need(row['video_url'] == video['url'] and row['title'] == video['title'],
+             'Owner transcript video metadata mismatch')
+        need(text(row['retrieval_method']) and len(row['retrieval_method']) <= 300,
+             'Owner transcript retrieval method required')
+        need(isinstance(row['date'], str) and re.fullmatch(r'\d{4}-\d{2}-\d{2}', row['date']),
+             'Owner transcript date must be an ISO calendar date')
+        try:
+            observed = date.fromisoformat(row['date'])
+        except (TypeError, ValueError):
+            raise ValueError('Owner transcript date must be an ISO calendar date')
+        need(observed <= (datetime.now(timezone.utc) + timedelta(days=1)).date(),
+             'Owner transcript date cannot be in the future')
+        need(transcript['supplied_by'] == 'owner'
+             and row['transcript_file'] == transcript['evidence']['file']
+             and row['sha256'] == transcript['evidence']['sha256']
+             and row['transcript_file'] in files
+             and digest(files[row['transcript_file']]) == row['sha256'],
+             'Owner transcript bytes/provenance mismatch')
+    return {'status':'OWNER_TRANSCRIPT_BYTES_AND_HANDOFF_CONSISTENT',
+            'origin':'owner_supplied', 'video_ids':ids, 'transcripts':rows,
+            'authenticity':'NOT_AUTHENTICATED',
+            'limits':'Owner declaration and byte linkage only; not transcript completeness, source truth, independent review, or production approval.'}
 
 
 def validation_header(validation):
@@ -426,7 +479,7 @@ def inspect_payload(files, expected_run_key=None, require_native=True,project_ro
     match = re.fullmatch(patterns['validation'], selected['validation']); slug, ep = match.groups()
     for key, prefix, ext in [('brief', 'Episode_Research_Brief', 'md'), ('ledger', 'Episode_Claim_Ledger', 'csv'), ('decision', 'Episode_Decision_Log', 'md')]:
         need(selected[key] == f'{prefix}_{slug}_{ep}.{ext}', 'Mixed episode filenames')
-    allowed = {'REGISTRY_ROW.json','evidence/topic_check/topic_check.csv','evidence/topic_check/manifest.json','native/transcript_gate.json','native/TRANSCRIPT_PROVENANCE.json'} | set(selected.values()) | {'HANDOFF_README.md', f'Episode_Research_{slug}_{ep}.md', f'Episode_Calculations_{slug}_{ep}.csv', f'Episode_Calculations_{slug}_{ep}.json', f'Delta_Manifest_{slug}_{ep}.csv'}
+    allowed = {'REGISTRY_ROW.json','evidence/topic_check/topic_check.csv','evidence/topic_check/manifest.json','native/transcript_gate.json','native/TRANSCRIPT_PROVENANCE.json',OWNER_TRANSCRIPT_PROVENANCE} | set(selected.values()) | {'HANDOFF_README.md', f'Episode_Research_{slug}_{ep}.md', f'Episode_Calculations_{slug}_{ep}.csv', f'Episode_Calculations_{slug}_{ep}.json', f'Delta_Manifest_{slug}_{ep}.csv'}
     from research_stage import refs as youtube_refs,evaluate as youtube_evaluate
     current_story=section(files[selected['brief']],'RESEARCH TO STORY')
     extra=youtube_refs(current_story.get('youtube_audit'))
@@ -466,8 +519,20 @@ def inspect_payload(files, expected_run_key=None, require_native=True,project_ro
         story=section(brief_text,'RESEARCH TO STORY')
         need(audited==0 and not any(x.get('kind')=='competitor' for x in story.get('sources',[])) and not re.search(r'\bcompetitor(?:s)?\b[^\n]*(?:claim|gap|miss|omit|video|audit)',brief_text,re.I), 'Competitor claims cannot pass with 0/0 transcript coverage')
     need(total>0 and gate=='COMPLETE','Zero-video/waived transcript handoff is not supported for new YouTube episodes')
-    native = validate_native_transfer(files, run_key, coverage, gate, required=True)
-    need(set(native.get('video_ids',[]))==set(youtube['video_ids']) and total==len(youtube['video_ids']),'Native gate and selected owner-transcript video sets differ')
+    if OWNER_TRANSCRIPT_PROVENANCE in files:
+        transfer = validate_owner_transcript_transfer(files, run_key, coverage, gate, current_story['youtube_audit'])
+        native = None
+        for name in [selected['validation'], 'HANDOFF_README.md']:
+            footer(files[name].decode('utf-8'), 'Transcript origin', 'owner_supplied')
+    else:
+        native = validate_native_transfer(files, run_key, coverage, gate, required=True)
+        transfer = {**native, 'origin':'legacy_native_transfer_origin_unspecified'}
+        provenance = strict_json(files['native/TRANSCRIPT_PROVENANCE.json'].decode('utf-8'))
+        if provenance.get('origin') == 'native_collection':
+            need(not any(v['transcript']['supplied_by'] == 'owner' for v in current_story['youtube_audit']['videos']),
+                 'Owner-supplied transcript cannot be labelled native collection')
+            transfer['origin'] = 'native_collection'
+    need(set(transfer.get('video_ids',[]))==set(youtube['video_ids']) and total==len(youtube['video_ids']),'Transcript evidence and selected video sets differ')
     for name in [selected['brief'], selected['decision'], 'HANDOFF_README.md']:
         need(footer(files[name].decode('utf-8'), 'Run Key', re.escape(run_key)) == run_key, 'Run Key drift')
     for name in [selected['brief'], 'HANDOFF_README.md', *([f'Episode_Research_{slug}_{ep}.md'] if f'Episode_Research_{slug}_{ep}.md' in files else [])]:
@@ -522,7 +587,9 @@ def inspect_payload(files, expected_run_key=None, require_native=True,project_ro
     payoff_claims = {c for question in record['questions'] for c in question['claim_refs']}
     need(set(proof) <= payoff_claims, 'Selection proof must reach an existing question/payoff chain')
     result.update({'selection_policy': SELECTION_POLICY, 'selection_route': selection['route'], 'market_demand_verdict': matched_topic_row['verdict'], 'outcome_guarantee': 'NOT_PROVEN', 'learning_plan': 'DECLARED_NOT_EXECUTED', 'editorial_exception_permission': permission_label})
-    result.update({'youtube_research':youtube,'run_key': run_key, 'native_transfer': native, 'transcript_gate': gate, 'transcript_authenticity': 'NOT_AUTHENTICATED_BY_THIS_CHECK', 'members': len(files)})
+    result.update({'youtube_research':youtube,'run_key': run_key, 'native_transfer': native,
+                   'transcript_evidence':transfer, 'transcript_origin':transfer['origin'],
+                   'transcript_gate': gate, 'transcript_authenticity': 'NOT_AUTHENTICATED_BY_THIS_CHECK', 'members': len(files)})
     return result
 
 

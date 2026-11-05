@@ -1262,6 +1262,7 @@
   "ARCHIVE/K_U3_LEGACY_TESTS_FROM_V31/TOOLCHAIN/tests/test_regression_repair.py",
   "ARCHIVE/K_U3_LEGACY_TESTS_FROM_V31/TOOLCHAIN/tests/test_release_routing.py",
   "TOOLCHAIN/tests/test_research_autonomy.py",
+  "TOOLCHAIN/tests/test_owner_transcript_intake.py",
   "TOOLCHAIN/tests/test_research_bridge.py",
   "TOOLCHAIN/tests/test_research_pack_status_v22_3.py",
   "TOOLCHAIN/tests/test_research_reuse.py",

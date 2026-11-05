@@ -1203,6 +1203,7 @@
   "TOOLCHAIN/tests/test_regression_repair.py": "maintenance",
   "TOOLCHAIN/tests/test_release_routing.py": "maintenance",
   "TOOLCHAIN/tests/test_research_autonomy.py": "maintenance",
+  "TOOLCHAIN/tests/test_owner_transcript_intake.py": "maintenance",
   "TOOLCHAIN/tests/test_research_bridge.py": "maintenance",
   "TOOLCHAIN/tests/test_research_pack_status_v22_3.py": "maintenance",
   "TOOLCHAIN/tests/test_research_reuse.py": "maintenance",
