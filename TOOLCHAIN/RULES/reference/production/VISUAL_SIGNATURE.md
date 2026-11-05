@@ -1,3 +1,5 @@
+> **LEGACY — retained in-kit role guidance, not the active Phase 1 front path.** Current creative and editorial direction: `docs/CHANNEL.md`.
+
 # VISUAL_SIGNATURE — Minimalist Premium Dark & Gold (Pipeline v4.2 compatible)
 
 **v13.6 visual routing:** `MOTION_SYSTEM.md` and explanatory-motion supersede conflicting legacy 3D-first/drift guidance. Hard data, safety, sync and executable gates remain.
