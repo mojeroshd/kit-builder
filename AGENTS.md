@@ -12,7 +12,7 @@ Fix root causes only: no loosened checks, hard-coded exceptions, or blind deleti
 
 ## Secrets
 
-An owner-supplied secret is valid for the whole chat until the owner says "revoke" or the chat ends. Store it once in a mode 0600 file outside the repo and read it into each command's environment. Never echo it or put it in the repo, a commit, a remote URL, output, or logs. Delete the file on revocation and when finishing the last task in the chat. Never take secrets from earlier transcripts or tool output; use only the owner's message or the protected file.
+An owner-supplied secret is valid for the whole chat until the owner says "revoke" or the chat ends. Store it once in a mode 0600 file outside the repo and read it into each command's environment. Never echo it or put it in the repo, a commit, a remote URL, output, or logs. Delete the file on revocation and when finishing the last task in the chat. Never take secrets from earlier transcripts or tool output; use only the owner's message or the protected file. This rule supersedes older conflicting secrets instructions elsewhere in the repository.
 
 ## Working style
 
