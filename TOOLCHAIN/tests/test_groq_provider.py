@@ -1,5 +1,5 @@
 """Offline Groq Whisper protocol tests; no provider calls."""
-import io, json, sys, tempfile, unittest, urllib.error, wave
+import base64, io, json, sys, tempfile, unittest, urllib.error, wave
 from pathlib import Path
 from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'SYSTEM/scripts/python'))
@@ -48,6 +48,27 @@ class Provider(unittest.TestCase):
    w.setnchannels(1);w.setsampwidth(2);w.setframerate(16000);w.writeframes(b'\x00\x00'*16000)
   P.openai_words(master,{'model':'whisper-1'},'en','FAKE',self.send)
   self.assertEqual(len(self.calls),1);self.assertIn(b'fLaC',self.calls[0][2]);self.assertNotIn(master.read_bytes(),self.calls[0][2])
+ def test_all_provider_requests_send_honest_product_user_agent(self):
+  master=self.audio.with_suffix('.wav')
+  with wave.open(str(master),'wb') as w:
+   w.setnchannels(1);w.setsampwidth(2);w.setframerate(16000);w.writeframes(b'\x00\x00'*16000)
+  words=b'{"words":[{"word":"hello","start":0.1,"end":0.4}]}'
+  gemini=json.dumps({'steps':[{'type':'model_output','content':[{'type':'audio','data':base64.b64encode(master.read_bytes()).decode()}]}]}).encode()
+  sent=[]
+  def open_request(req,timeout):
+   sent.append(req)
+   response=io.BytesIO(gemini if 'googleapis' in req.full_url else words)
+   return response
+  with patch.object(P.urllib.request,'build_opener') as opener:
+   opener.return_value.open.side_effect=open_request
+   P.groq_words(self.audio,self.cfg,'en','FAKE',P.request,**self.bind)
+   P.openai_words(master,{'model':'whisper-1'},'en','FAKE',P.request)
+   P.gemini_tts('hello',{'provider':'gemini_interactions_tts','model':'test','voice':'test','api_key_env':'FAKE','max_characters_per_request':100},'FAKE',P.request)
+  self.assertEqual(len(sent),3)
+  release=json.loads((Path(__file__).resolve().parents[1]/'RELEASE.json').read_text())['release']
+  for req in sent:
+   self.assertEqual(req.get_header('User-agent'),'kit-builder/'+release)
+   self.assertNotIn('Python-urllib',req.get_header('User-agent'))
  def test_http_error_never_leaks_key(self):
   error=urllib.error.HTTPError('https://api.groq.com/openai/v1/audio/transcriptions',429,'error',{},io.BytesIO(b'FAKE'))
   with patch.object(P.urllib.request,'build_opener') as op:

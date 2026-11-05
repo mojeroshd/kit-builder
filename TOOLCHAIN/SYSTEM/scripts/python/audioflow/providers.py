@@ -12,7 +12,21 @@ class ProviderHTTPFailure(Blocked):
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs):raise Blocked('Credentialed requests must not redirect')
 
+def product_user_agent():
+    # Use the shipped release identifier rather than impersonating a browser or
+    # relying on git, which is not present in exported kit installations.
+    for parent in Path(__file__).resolve().parents:
+        release=parent/'RELEASE.json'
+        if release.is_file():
+            try: version=json.loads(release.read_text())['release']
+            except (OSError,ValueError,KeyError,TypeError):raise Blocked('Invalid kit release identity; no provider request sent') from None
+            if not isinstance(version,str) or not re.fullmatch(r'[A-Za-z0-9._~-]+',version):raise Blocked('Invalid kit release identity; no provider request sent')
+            return 'kit-builder/'+version
+    raise Blocked('Kit release identity missing; no provider request sent')
+
 def request(url,headers,body,timeout=240,max_bytes=128*1024*1024):
+    headers={k:v for k,v in headers.items() if k.lower()!='user-agent'}
+    headers['User-Agent']=product_user_agent()
     req=urllib.request.Request(url,data=body,headers=headers,method='POST')
     opener=urllib.request.build_opener(NoRedirect())
     try:
