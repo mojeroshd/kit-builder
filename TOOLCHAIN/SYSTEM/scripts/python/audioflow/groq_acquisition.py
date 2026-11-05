@@ -40,62 +40,67 @@ def plan(master,cfg,language,*,prepare=asr_audio.prepare):
 
 def acquire(master,cfg,language,work,confirm,*,send=None,prepare=asr_audio.prepare):
     """Confirm exact plan and journal each chunk before sending; no hidden retries."""
-    _config(cfg,language); master=Path(master); work=Path(work).resolve()
+    _config(cfg,language); work=Path(work).resolve()
     secret=read_private_env(None,{cfg['api_key_env']})[cfg['api_key_env']]
     lock=assert_unlocked({'workspace':work})
     try:
-        with tempfile.TemporaryDirectory(prefix='asr-run-') as temp:
-            rec=prepare(master,Path(temp)/'audio'); approved=_plan(rec,cfg,language)
-            if confirm!=approved['consent_sha256']:raise Blocked('Explicit current ASR plan consent hash required; no request sent')
-            acquired=fingerprint({'operation':'word_ASR','audio_sha256':rec['master_sha256']})
-            semantics=[]
-            for chunk in rec['chunks']:
-                semantics.append(fingerprint({'provider':'groq_whisper','model':cfg['model'],'language':language,
-                   'master_sha256':rec['master_sha256'],'derivative_sha256':rec['derivative_sha256'],
-                   'chunk':{k:v for k,v in chunk.items() if k!='path'}}))
-            order=list(range(len(semantics)))
-            retry=[]
-            for _,row in asr_journals(work):
-                ident=row.get('logical_identity')
-                if ident is None:
-                    if row['status']!='CACHED':raise Blocked('RECONCILIATION_REQUIRED: legacy ASR attempt has no logical identity')
-                elif ident['acquisition']==acquired:
-                    if row['status']=='RECONCILIATION_REQUIRED':raise Blocked('RECONCILIATION_REQUIRED: unresolved ASR acquisition for this frozen master')
-                    if row['status']=='RETRY_AUTHORIZED':
-                        if ident['semantics'] not in semantics:raise Blocked('RECONCILIATION_REQUIRED: restore original ASR semantics to consume authorized retry')
-                        retry.append(semantics.index(ident['semantics']))
-            if len(retry)>1:raise Blocked('Multiple authorized ASR retries require explicit reconciliation')
-            if retry:order.remove(retry[0]);order.insert(0,retry[0])
-            results={}
-            for i in order:
-                if file_sha(master)!=rec['master_sha256']:raise Blocked('Master changed before ASR dispatch')
-                c=rec['chunks'][i]; identity={'acquisition':acquired,'semantics':semantics[i]}
-                binding=fingerprint({'identity':identity,'api_key_env':cfg['api_key_env']})
-                check_asr_replay(work,identity,binding)
-                cache=local(work,'asr-chunks/'+semantics[i]+'.json')
-                if cache.exists():
-                    saved=read_json(cache)
-                    if saved.get('identity')!=identity or saved.get('words_sha256')!=fingerprint(saved.get('words')):raise Blocked('ASR chunk cache binding mismatch')
-                    words=saved['words']
-                else:
-                    transport,commit=guarded_transport(work,binding,'word_ASR',send or providers.request,logical_identity=identity)
-                    words=providers.groq_words(c['path'],cfg,language,secret,transport,master_sha256=rec['master_sha256'],derivative_sha256=c['sha256'])
-                    decisions=[];errors=[]
-                    tolerant.validate_words(words,(c['end_sample']-c['start_sample'])/rec['sample_rate'],30,1,decisions,errors)
-                    if errors:raise Blocked('Invalid ASR word timestamps; no retry or estimated fallback')
-                    atomic_json(cache,{'identity':identity,'words':words,'words_sha256':fingerprint(words)},replace=False)
-                    commit()
-                results[i]=words
-            merged=[]
-            for i,c in enumerate(rec['chunks']):
-                for w in results[i]:merged.append({'word':w['word'],'start':w['start']+c['offset_seconds'],'end':w['end']+c['offset_seconds']})
-            decisions=[];errors=[]
-            tolerant.validate_words(merged,rec['samples']/rec['sample_rate'],30,1,decisions,errors)
-            if errors:raise Blocked('Merged ASR words fail tolerant clock validation')
-            if file_sha(master)!=rec['master_sha256']:raise Blocked('Master changed during ASR acquisition')
-            return {'schema':'audioflow.groq-words.v1','audio_sha256':rec['master_sha256'],
-                    'asr_derivative':_description(rec),'plan_sha256':approved['consent_sha256'],
-                    'provider':'groq_whisper','model':'whisper-large-v3','words':merged,
-                    'alignment_status':'UNVERIFIED','production_ready':False}
+        return _acquire_locked(master,cfg,language,work,confirm,secret,send=send,prepare=prepare)
     finally:
         lock.unlink(missing_ok=True)
+
+
+def _acquire_locked(master,cfg,language,work,confirm,secret,*,send=None,prepare=asr_audio.prepare):
+    _config(cfg,language); master=Path(master); work=Path(work).resolve()
+    with tempfile.TemporaryDirectory(prefix='asr-run-') as temp:
+        rec=prepare(master,Path(temp)/'audio'); approved=_plan(rec,cfg,language)
+        if confirm!=approved['consent_sha256']:raise Blocked('Explicit current ASR plan consent hash required; no request sent')
+        acquired=fingerprint({'operation':'word_ASR','audio_sha256':rec['master_sha256']})
+        semantics=[]
+        for chunk in rec['chunks']:
+            semantics.append(fingerprint({'provider':'groq_whisper','model':cfg['model'],'language':language,
+               'master_sha256':rec['master_sha256'],'derivative_sha256':rec['derivative_sha256'],
+               'chunk':{k:v for k,v in chunk.items() if k!='path'}}))
+        order=list(range(len(semantics)))
+        retry=[]
+        for _,row in asr_journals(work):
+            ident=row.get('logical_identity')
+            if ident is None:
+                if row['status']!='CACHED':raise Blocked('RECONCILIATION_REQUIRED: legacy ASR attempt has no logical identity')
+            elif ident['acquisition']==acquired:
+                if row['status']=='RECONCILIATION_REQUIRED':raise Blocked('RECONCILIATION_REQUIRED: unresolved ASR acquisition for this frozen master')
+                if row['status']=='RETRY_AUTHORIZED':
+                    if ident['semantics'] not in semantics:raise Blocked('RECONCILIATION_REQUIRED: restore original ASR semantics to consume authorized retry')
+                    retry.append(semantics.index(ident['semantics']))
+        if len(retry)>1:raise Blocked('Multiple authorized ASR retries require explicit reconciliation')
+        if retry:order.remove(retry[0]);order.insert(0,retry[0])
+        results={}
+        for i in order:
+            if file_sha(master)!=rec['master_sha256']:raise Blocked('Master changed before ASR dispatch')
+            c=rec['chunks'][i]; identity={'acquisition':acquired,'semantics':semantics[i]}
+            binding=fingerprint({'identity':identity,'api_key_env':cfg['api_key_env']})
+            check_asr_replay(work,identity,binding)
+            cache=local(work,'asr-chunks/'+semantics[i]+'.json')
+            if cache.exists():
+                saved=read_json(cache)
+                if saved.get('identity')!=identity or saved.get('words_sha256')!=fingerprint(saved.get('words')):raise Blocked('ASR chunk cache binding mismatch')
+                words=saved['words']
+            else:
+                transport,commit=guarded_transport(work,binding,'word_ASR',send or providers.request,logical_identity=identity)
+                words=providers.groq_words(c['path'],cfg,language,secret,transport,master_sha256=rec['master_sha256'],derivative_sha256=c['sha256'])
+                decisions=[];errors=[]
+                tolerant.validate_words(words,(c['end_sample']-c['start_sample'])/rec['sample_rate'],30,1,decisions,errors)
+                if errors:raise Blocked('Invalid ASR word timestamps; no retry or estimated fallback')
+                atomic_json(cache,{'identity':identity,'words':words,'words_sha256':fingerprint(words)},replace=False)
+                commit()
+            results[i]=words
+        merged=[]
+        for i,c in enumerate(rec['chunks']):
+            for w in results[i]:merged.append({'word':w['word'],'start':w['start']+c['offset_seconds'],'end':w['end']+c['offset_seconds']})
+        decisions=[];errors=[]
+        tolerant.validate_words(merged,rec['samples']/rec['sample_rate'],30,1,decisions,errors)
+        if errors:raise Blocked('Merged ASR words fail tolerant clock validation')
+        if file_sha(master)!=rec['master_sha256']:raise Blocked('Master changed during ASR acquisition')
+        return {'schema':'audioflow.groq-words.v1','audio_sha256':rec['master_sha256'],
+                'asr_derivative':_description(rec),'plan_sha256':approved['consent_sha256'],
+                'provider':'groq_whisper','model':'whisper-large-v3','words':merged,
+                'alignment_status':'UNVERIFIED','production_ready':False}

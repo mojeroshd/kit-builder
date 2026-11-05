@@ -1,5 +1,5 @@
 """Offline Groq Whisper protocol tests; no provider calls."""
-import io, json, sys, tempfile, unittest, urllib.error
+import io, json, sys, tempfile, unittest, urllib.error, wave
 from pathlib import Path
 from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'SYSTEM/scripts/python'))
@@ -42,6 +42,12 @@ class Provider(unittest.TestCase):
     with self.assertRaises(P.ProviderHTTPFailure) as failure:P.request(error.url,{'Authorization':'Bearer FAKE'},b'body')
     self.assertEqual(failure.exception.code,code);self.assertEqual(failure.exception.provider_message,message)
     op.return_value.open.assert_called_once()
+ def test_openai_sends_derivative_not_master(self):
+  master=self.audio.with_suffix('.wav')
+  with wave.open(str(master),'wb') as w:
+   w.setnchannels(1);w.setsampwidth(2);w.setframerate(16000);w.writeframes(b'\x00\x00'*16000)
+  P.openai_words(master,{'model':'whisper-1'},'en','FAKE',self.send)
+  self.assertEqual(len(self.calls),1);self.assertIn(b'fLaC',self.calls[0][2]);self.assertNotIn(master.read_bytes(),self.calls[0][2])
  def test_http_error_never_leaks_key(self):
   error=urllib.error.HTTPError('https://api.groq.com/openai/v1/audio/transcriptions',429,'error',{},io.BytesIO(b'FAKE'))
   with patch.object(P.urllib.request,'build_opener') as op:

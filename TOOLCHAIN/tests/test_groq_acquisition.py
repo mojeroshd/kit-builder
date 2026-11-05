@@ -4,7 +4,7 @@ from functools import partial
 from pathlib import Path
 from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'SYSTEM/scripts/python'))
-from audioflow import asr_audio as A, groq_acquisition as G, providers as P
+from audioflow import asr_audio as A, groq_acquisition as G, providers as P, workflow as W
 from audioflow.core import Blocked, file_sha
 
 class Acquisition(unittest.TestCase):
@@ -50,6 +50,18 @@ class Acquisition(unittest.TestCase):
   self.assertEqual(doc['attempts'][-1]['provider_error_verbatim'],message)
   with self.assertRaisesRegex(Blocked,'RECONCILIATION_REQUIRED'):self.run_asr(p,fail)
   self.assertEqual(len(attempts),1)
+ def test_authorized_second_chunk_retry_preserves_first_cache(self):
+  p=self.make();attempts=[]
+  def interrupted(url,headers,body):
+   attempts.append(1)
+   if len(attempts)==2:raise P.ProviderHTTPFailure(429,'temporary quota')
+   return json.dumps({'words':[{'word':'hello','start':.1,'end':.3}]}).encode()
+  with self.assertRaises(P.ProviderHTTPFailure):self.run_asr(p,interrupted)
+  journal=next(j for j in (self.work/'request-attempts').glob('*.json') if json.loads(j.read_text())['status']=='RECONCILIATION_REQUIRED')
+  W.reconcile_request({'workspace':self.work},journal.relative_to(self.work).as_posix(),file_sha(journal),'NOT_CHARGED_RETRY','synthetic explicit decision')
+  out=self.run_asr(p,interrupted)
+  self.assertEqual(len(out['words']),len(p['derivative']['chunks']))
+  self.assertEqual(len(attempts),len(out['words'])+1)
  def test_free_only_must_be_selected(self):
   with self.assertRaisesRegex(Blocked,'free-only'):G.plan(self.master,{**self.cfg,'free_only':False},'en',prepare=self.prepare)
 if __name__=='__main__':unittest.main()

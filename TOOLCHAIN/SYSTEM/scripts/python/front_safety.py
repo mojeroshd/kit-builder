@@ -46,7 +46,7 @@ def create(root,stage):
  for rel in ('audio/owner/narration_master.wav','OWNER_AUDIO/narration_master.wav'):
   if (root/rel).is_file():master={'sha256':sha((root/rel).read_bytes()),'restore_to':[rel]};break
  # WAV is INCLUDED in this front checkpoint; no phantom external audio dependency.
- readme=f'''# Front-half stage handoff: {stage}\n\nRestore to a new directory with front restore. No renderer/runtime is required.\nVerify SHA-256 first; run front doctor; then record ONE fresh bounded consent.\nDo not repeat intake, synthesis, ASR or research on resume unless the doctor finds\na missing artifact and the owner explicitly authorizes that action.\nNo render, G021-G026 or publication gate is part of this path.\nCheckpoint attachment: one attempt only. If it fails, give the owner the direct\ndownload and ask for manual upload. NEVER retry attachment automatically.\n'''
+ readme=f'''# Front-half stage handoff: {stage}\n\nRestore to a new directory with front restore. No renderer/runtime is required.\nVerify SHA-256 first; run front doctor; then record ONE fresh bounded consent.\nDo not repeat intake, synthesis, ASR or research on resume unless the doctor finds\na missing artifact and the owner explicitly authorizes that action.\nNo render, G021-G026 or publication gate is part of this path.\nPersist finished work in GitHub in accordance with the current storage rule.\nOne transfer attempt only; never retry automatically or delete local evidence.\n'''
  files['PROJECT/FRONT_STAGE_HANDOFF.md']=readme.encode()
  manifest={'schema':K.SCHEMA,'project_dir_name':root.name,'episode':c.get('run_key',root.name),'stage':stage,'front_policy':POLICY,'files':{n:sha(b) for n,b in sorted(files.items())},'master_audio':None,'embedded_master':master,'research_archive':external,'skipped_private_paths':skipped,'consent_transfer':False,'source_inventory_sha256':rootsha}
  files['CHECKPOINT_MANIFEST.json']=encode(manifest);name='CHECKPOINT_FRONT_'+re.sub(r'[^A-Za-z0-9_-]','-',c.get('run_key',root.name))+'_'+stage+'_'+sha(encode(manifest))[:16]+'.zip';out=dest/name
@@ -62,7 +62,7 @@ def create(root,stage):
   finally:
    if os.path.exists(temp):os.unlink(temp)
  with zipfile.ZipFile(out) as z:require(z.testzip() is None and all(z.read(n)==b for n,b in files.items()),'Checkpoint integrity mismatch')
- size=out.stat().st_size;return {'status':'CREATED_OVERSIZE' if size>cap() else 'CREATED','zip':str(out),'sha256':sha(out.read_bytes()),'bytes':size,'attach_cap_bytes':cap(),'attachable':size<=cap(),'research_archive':external,'attachment_policy':'one attempt; on failure direct download + owner manual upload; no local auto-deletion','stage':stage}
+ size=out.stat().st_size;return {'status':'CREATED_OVERSIZE' if size>cap() else 'CREATED','zip':str(out),'sha256':sha(out.read_bytes()),'bytes':size,'attach_cap_bytes':cap(),'attachable':size<=cap(),'research_archive':external,'attachment_policy':'one attempt; GitHub only; no automatic retry or local auto-deletion','stage':stage}
 
 def finish_stage(root,stage,result):
  # Audit the action before capture; checkpoint delivery is never claimed automatic.

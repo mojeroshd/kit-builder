@@ -101,7 +101,7 @@ priming and audible anchors still need current-target review, not just a hash ma
 Configure `tts.provider=gemini_interactions_tts`, explicit current `model`, `voice`,
 `api_key_env=GEMINI_API_KEY`, request text limit and optional separate `style` metadata.
 Use the official provider's current model/voice documentation; no model fallback.
-Select local/cloud acoustic alignment BEFORE synthesis (not words_import).
+Select local/cloud acoustic alignment BEFORE synthesis (not words_import); `groq_whisper` is an acoustic alignment selection. For Groq with a new unbounded TTS master, set an explicit `alignment.max_requests` cap before synthesis; dispatch stops if the resulting derivative needs more chunks.
 ```sh
 python run.py audio plan --project ../my-project/audio.project.json
 python run.py audio run --project ../my-project/audio.project.json --env-file ../my-project/PRIVATE.env --confirm-plan HASH_FROM_PLAN
@@ -140,7 +140,7 @@ Only PCM WAV responses with identical format can be joined. `stitch.gap_ms` is e
 (default 0), recorded at sample offsets; no resampling, crossfade or speed change.
 Generated audio is then frozen and alignment runs on THAT actual complete master.
 
-## Three alignment adapters — not a Gemini-only forced-alignment claim
+## Four alignment adapters — not a Gemini-only forced-alignment claim
 Configure exactly one `alignment` object:
 1. **Local**: `{ "provider":"faster_whisper_local", "model_path":"models/whisper", "device":"cpu", "compute_type":"int8" }`.
    Prepare/install faster-whisper and its model weights deliberately in the execution
@@ -150,11 +150,12 @@ Configure exactly one `alignment` object:
    run successfully; see the v13.27 section below. This is not universal backend validation.
 2. **Cloud**: `{ "provider":"openai_whisper", "model":"whisper-1", "api_key_env":"OPENAI_API_KEY" }`.
    Separate OpenAI key/account is required; a Gemini key does not supply this service.
-   The adapter requests verbose word timestamps, never a text-only substitute. Maximum
-   input 25,000,000 bytes; oversized synthesized WAV blocks ASR after generation (no
+   The adapter requests verbose word timestamps, never a text-only substitute. It sends a 16 kHz mono lossless FLAC derivative, never the master. Maximum
+   original input 25,000,000 bytes; oversized synthesized WAV blocks ASR after generation (no
    silent lossy proxy/chunking). Prefer prepared local ASR for long masters. Supported
    formats here: mp3/mp4/mpeg/mpga/m4a/wav/webm. Account/provider limits may be stricter.
-3. **Import**, existing audio only: `{ "provider":"words_import", "words_file":"words.bound.json" }`.
+3. **Groq free tier**: `{ "provider":"groq_whisper", "model":"whisper-large-v3", "api_key_env":"GROQ_API_KEY", "free_only":true }`. The operator must select an actual Free-tier account; the flag is a declaration, not independent tier verification. The consent-bound plan includes the exact maximum requests. Only 16 kHz mono lossless FLAC derivatives are uploaded, bound by SHA-256 to the immutable master. Files at or over 25,000,000 bytes are split at detected silences, with recorded sample offsets; no valid split means stop. Chunks are journaled and cached individually, then word times are merged onto the master clock. No automatic retry, paid fallback, or provider switching. A 401/403 pre-processing rejection is recorded as not processed/no cost with the verbatim error; it does not authorize a retry. For active owner-audio commands, see RULES/owner-audio.md; tolerant-anchor@1 and listening remain unchanged.
+4. **Import**, existing audio only: `{ "provider":"words_import", "words_file":"words.bound.json" }`.
    File must exist before planning and contain:
    `{ "audio_sha256":"EXACT_MASTER_FILE_SHA256", "words":[{"word":"Your","start":0.8,"end":1.1}] }`.
    Bind against the supplied original master bytes, not a different recording or excerpt.
@@ -541,7 +542,7 @@ All new outputs are UNVERIFIED, production_ready=false, publish_ready=false.
 
 
 ## Early cloud-size feasibility correction
-New unbounded TTS followed immediately by the 25 MB cloud ASR adapter is refused at plan time, before keys or synthesis requests. The TTS adapter cannot guarantee an advance output-byte ceiling; a duration estimate is not such a guarantee. Select a genuinely prepared local adapter for the commissioned end-to-end generation, or deliberately acquire a master under its own consent first and inspect its exact size before choosing cloud ASR. Already frozen TTS masters within the limit remain reusable; oversized ones block before any new external request. Existing-audio cloud ASR, local ASR and hash-bound word import remain available under their real prerequisites. No implicit compression, splitting, resynthesis, provider fallback or owner consent waiver is added.
+New unbounded TTS followed immediately by the OpenAI Whisper adapter is refused at plan time, before keys or synthesis requests. The TTS adapter cannot guarantee an advance output-byte ceiling; a duration estimate is not such a guarantee. Select a genuinely prepared local adapter for the commissioned end-to-end generation, or deliberately acquire a master under its own consent first and inspect its exact size before choosing cloud ASR. Already frozen TTS masters within the limit remain reusable; oversized ones block before any new external request. Existing-audio OpenAI ASR, local ASR and hash-bound word import remain available under their real prerequisites. The OpenAI adapter has no chunking or lossy compression; no resynthesis, provider fallback or owner consent waiver is added. Groq uses the separately consented derivative and silence-splitting route described above.
 
 ## Scoped maintenance qualification — no AudioFlow runtime change
 Resolve current project-local PROJECT_CONSENT.json under WORKFLOW.md before asking the same Google

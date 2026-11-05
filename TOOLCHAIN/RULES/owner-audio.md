@@ -10,6 +10,17 @@ After the existing research and Text Lock gates, run `python run.py audio owner-
 
 WAITING_OWNER_AUDIO means wait: no polling, synthesis, or repeated project discovery. Owner supplies OWNER_AUDIO/narration_master.wav and optional words.json, timing.json, timing_report.json, groq_raw.json. Content verification currently requires words.json; intake alone is not timing acceptance. No provider API receipt is fabricated. Gemini synthesis is retained but disabled by default; explicit tts.synthesis_enabled=true or channel policy is needed, plus every existing plan/cost/consent gate. No fallback. faster_whisper_local remains optional.
 
+## Optional Groq word acquisition
+
+The default remains owner-supplied audio; synthesis_enabled is unchanged. For an existing owner master and independently supplied timing.json, create a project-relative JSON config, for example `{"provider":"groq_whisper","model":"whisper-large-v3","api_key_env":"GROQ_API_KEY","free_only":true}`. `free_only` records the operator's free-tier selection; it does not independently verify the provider account tier. Never use a paid account. Set the key in the environment, not a project file. After Text Lock and current scoped consent, run:
+
+```sh
+python3 -B TOOLCHAIN/run.py front audio PROJECT asr-plan --package OWNER_AUDIO --asr-config groq.json
+python3 -B TOOLCHAIN/run.py front audio PROJECT asr-run --package OWNER_AUDIO --asr-config groq.json --confirm-plan PLAN_HASH
+```
+
+The exact plan binds the master SHA-256, 16 kHz mono FLAC derivative SHA-256, every silence-split chunk, offsets, provider, and maximum request count. Only derivatives are uploaded; a chunk must be under 25,000,000 bytes. No suitable silence means stop before dispatch. Each request is journaled before transport; no automatic retry or provider fallback. 401/403 pre-processing rejection records the verbatim error as not processed/no cost, without authorizing a retry. The output `OWNER_AUDIO/words.json` is unverified and cannot overwrite an existing file. Complete the existing intake with owner timing.json, then use the unchanged tolerant-anchor@1 and listening-review gates. No claim of verified timing or owner listening follows from ASR.
+
 ## Intake and tolerant alignment
 
 `python run.py audio owner-intake PROJECT --host HOST` verifies PCM WAV, SHA-256, duration, shot order/tiling and project frame rounding. `estimated_word_ratio` requires `--allow-estimated-timing`. Original files remain preserved; the public narration copy is byte-identical. The adapter does not silently fill or shift owner timing. Imported word shot_id/matched are recomputed, not trusted.

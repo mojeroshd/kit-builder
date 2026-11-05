@@ -83,7 +83,16 @@ def _whisper_words(audio, model, endpoint, language, key, send, allowed, expecte
 
 def openai_words(audio,cfg,language,key,send=request):
     if cfg.get('model')!='whisper-1':raise Blocked('This adapter requires whisper-1 word timestamps')
-    return _whisper_words(audio,'whisper-1','https://api.openai.com/v1/audio/transcriptions',language,key,send,{'.mp3','.mp4','.mpeg','.mpga','.m4a','.wav','.webm'})
+    source=Path(audio)
+    if source.stat().st_size>=25_000_000:raise Blocked('Cloud ASR upload exceeds 25 MB; use local ASR or an explicit reviewed partitioning adapter')
+    if source.suffix.lower() not in {'.mp3','.mp4','.mpeg','.mpga','.m4a','.wav','.webm'}:raise Blocked('Audio format is unsupported by this ASR adapter')
+    import tempfile
+    from .asr_audio import prepare
+    with tempfile.TemporaryDirectory(prefix='openai-asr-') as temp:
+        rec=prepare(source,Path(temp)/'audio')
+        if len(rec['chunks'])!=1:raise Blocked('Cloud ASR exceeds the existing one-request cap; no request sent')
+        c=rec['chunks'][0]
+        return _whisper_words(c['path'],'whisper-1','https://api.openai.com/v1/audio/transcriptions',language,key,send,{'.flac'},c['sha256'],rec['master_sha256'])
 
 def groq_words(derivative,cfg,language,key,send=request,*,master_sha256,derivative_sha256):
     if cfg.get('model')!='whisper-large-v3':raise Blocked('Groq adapter requires whisper-large-v3 word timestamps')
