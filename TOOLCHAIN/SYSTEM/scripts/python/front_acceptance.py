@@ -1,5 +1,6 @@
 """Owner-approved Phase 1 acceptance suite identities, captured before selection."""
 ACCEPTED = {
+    'tests/test_owner_transcript_intake.py': (15, 'b1fd0e709ab551be37fc657023281ed4eaefc3c43d8bfdeaf50fc8bf25183d17'),
     'tests/test_auto_audio_route.py': (8, 'a31bf580e70c7b12d3c57596628929acecfdd8a9436d4835d7cc029e1c801927'),
     'tests/test_audioflow_existing_audio.py': (92, '146b40a3640bbb78d64fecb2eea76244e55b1922c5da777bda3d6d6a936d40a3'),
     'tests/test_demand_first.py': (50, '42b27a8f32193a7dc05ba1eaa6dd422edcad652382010817b5703b70f4783994'),

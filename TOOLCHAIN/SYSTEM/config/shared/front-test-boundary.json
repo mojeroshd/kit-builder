@@ -17575,6 +17575,96 @@
       "path": "tests/test_groq_provider.py",
       "status": "active",
       "reason": "Request journal distinguishes missing response and redirect status"
+    },
+    {
+      "id": "test_owner_transcript_intake.OwnerTranscriptIntake.test_owner_provenance_accepted_in_complete_pack_and_reported",
+      "path": "tests/test_owner_transcript_intake.py",
+      "status": "active",
+      "reason": "Active research package provenance and transcript intake responsibility"
+    },
+    {
+      "id": "test_owner_transcript_intake.OwnerTranscriptIntake.test_each_required_field_missing_is_rejected",
+      "path": "tests/test_owner_transcript_intake.py",
+      "status": "active",
+      "reason": "Active research package provenance and transcript intake responsibility"
+    },
+    {
+      "id": "test_owner_transcript_intake.OwnerTranscriptIntake.test_missing_top_level_provenance_rejected",
+      "path": "tests/test_owner_transcript_intake.py",
+      "status": "active",
+      "reason": "Active research package provenance and transcript intake responsibility"
+    },
+    {
+      "id": "test_owner_transcript_intake.OwnerTranscriptIntake.test_wrong_or_missing_transcript_hash_rejected",
+      "path": "tests/test_owner_transcript_intake.py",
+      "status": "active",
+      "reason": "Active research package provenance and transcript intake responsibility"
+    },
+    {
+      "id": "test_owner_transcript_intake.OwnerTranscriptIntake.test_wrong_video_metadata_or_date_rejected",
+      "path": "tests/test_owner_transcript_intake.py",
+      "status": "active",
+      "reason": "Active research package provenance and transcript intake responsibility"
+    },
+    {
+      "id": "test_owner_transcript_intake.OwnerTranscriptIntake.test_changed_transcript_bytes_fail_original_youtube_gate",
+      "path": "tests/test_owner_transcript_intake.py",
+      "status": "active",
+      "reason": "Active research package provenance and transcript intake responsibility"
+    },
+    {
+      "id": "test_owner_transcript_intake.OwnerTranscriptIntake.test_owner_route_cannot_include_native_evidence",
+      "path": "tests/test_owner_transcript_intake.py",
+      "status": "active",
+      "reason": "Active research package provenance and transcript intake responsibility"
+    },
+    {
+      "id": "test_owner_transcript_intake.OwnerTranscriptIntake.test_owner_source_explicitly_claimed_as_native_fails",
+      "path": "tests/test_owner_transcript_intake.py",
+      "status": "active",
+      "reason": "Active research package provenance and transcript intake responsibility"
+    },
+    {
+      "id": "test_owner_transcript_intake.OwnerTranscriptIntake.test_native_collection_explicit_owner_origin_fails",
+      "path": "tests/test_owner_transcript_intake.py",
+      "status": "active",
+      "reason": "Active research package provenance and transcript intake responsibility"
+    },
+    {
+      "id": "test_owner_transcript_intake.OwnerTranscriptIntake.test_legacy_native_path_unchanged_without_new_declaration",
+      "path": "tests/test_owner_transcript_intake.py",
+      "status": "active",
+      "reason": "Active research package provenance and transcript intake responsibility"
+    },
+    {
+      "id": "test_owner_transcript_intake.OwnerTranscriptIntake.test_no_provenance_does_not_open_gate",
+      "path": "tests/test_owner_transcript_intake.py",
+      "status": "active",
+      "reason": "Active research package provenance and transcript intake responsibility"
+    },
+    {
+      "id": "test_owner_transcript_intake.OwnerTranscriptIntake.test_downstream_report_must_show_owner_origin",
+      "path": "tests/test_owner_transcript_intake.py",
+      "status": "active",
+      "reason": "Active research package provenance and transcript intake responsibility"
+    },
+    {
+      "id": "test_owner_transcript_intake.OwnerTranscriptIntake.test_real_intake_command_binds_selected_owner_bytes",
+      "path": "tests/test_owner_transcript_intake.py",
+      "status": "active",
+      "reason": "Active research package provenance and transcript intake responsibility"
+    },
+    {
+      "id": "test_owner_transcript_intake.OwnerTranscriptIntake.test_other_research_gate_still_blocks_missing_topic_check",
+      "path": "tests/test_owner_transcript_intake.py",
+      "status": "active",
+      "reason": "Active research package provenance and transcript intake responsibility"
+    },
+    {
+      "id": "test_owner_transcript_intake.OwnerTranscriptIntake.test_bound_owner_pack_is_not_reported_as_native",
+      "path": "tests/test_owner_transcript_intake.py",
+      "status": "active",
+      "reason": "Active research package provenance and transcript intake responsibility"
     }
   ],
   "research_pytest_root": "tests/role_tests/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/tests",

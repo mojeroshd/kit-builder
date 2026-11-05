@@ -122,14 +122,25 @@ python3 -B TOOLCHAIN/run.py project record "$PROJECT" --file "$EDITORIAL_DECISIO
 ```
 
    Use the returned record path/hash in the decision log. Build actual native
-   topic-check and transcript-gate evidence and an EpisodePack input directory;
+   topic-check evidence, transcript evidence, and an EpisodePack input directory;
    the required pack files are defined in `research_bridge.py` and
    `evidence_tools.py`; the saved EpisodePack in `tests/fixtures/ep2/FRONT/`
-   is test evidence, not reusable evidence or approval. **Known gap:** the historical
-   EP2 native transcript-gate and pack-authoring scripts (Git history at `cfe9208`)
-   are episode-specific, not a verified reusable new-topic command. Obtain a valid native gate and
-   provenance for the new inputs before packing; if unavailable, stop here.
-   Do not fabricate the gate or run the EP2 scripts unchanged. The decision log must use the project-specific
+   is test evidence, not reusable evidence or approval. Use the original native
+   gate and provenance when actually available, or the explicit owner-supplied
+   transcript provenance route below. Never fabricate or relabel a native gate.
+   After the owner-supplied transcript comparison is bound, record the actual
+   owner-declared retrieval method and date (not an inferred source):
+
+```sh
+python3 -B TOOLCHAIN/run.py research owner-provenance "$PROJECT" --brief "$BRIEF" --date YYYY-MM-DD --retrieval-method 'owner copied from YouTube Show transcript'
+```
+
+   Carry `evidence/transcripts/OWNER_TRANSCRIPT_PROVENANCE.json` and the referenced
+   exact transcript files into the pack. Put `Transcript origin: owner_supplied`
+   in Validation and HANDOFF_README. The manifest binds the declared origin,
+   selected video identities, dates and exact file SHA-256; it authenticates neither
+   the owner nor transcript completeness. Other evidence and approval gates remain.
+   The decision log must use the project-specific
    UNKNOWN accounting reference printed above, not invented zero history.
    Prepare topic-specific claims and draft JSON using the shapes illustrated by
    `tests/fixtures/ep2/FRONT/ledger-9d3e695a9c41a4f5/claims.json` and
