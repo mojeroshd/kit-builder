@@ -11,7 +11,7 @@ import front_audio as F
 class Integration(Fixture):
  def setup_groq(self):
   self.cfg['alignment']={'provider':'groq_whisper','model':'whisper-large-v3','api_key_env':'GROQ_API_KEY','free_only':True}
-  os.environ['GROQ_API_KEY']='FAKE_ONLY'
+  os.environ['GROQ_API_KEY']='FAKE_ONLY';os.environ['LEDGER_CHANNEL_DIR']=str(self.root/'channel')
  def test_selected_before_synthesis_plan_has_explicit_cap(self):
   self.setup_groq();self.cfg['alignment']['max_requests']=2
   plan=W.make_plan(self.project())

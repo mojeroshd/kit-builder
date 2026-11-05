@@ -157,6 +157,8 @@ class FrontM2(unittest.TestCase):
   self.assertEqual(r['status'],'CREATED_OVERSIZE');self.assertTrue(Path(r['zip']).exists());self.assertIn('one attempt',r['attachment_policy'])
  def test_checkpoint_same_state_deterministic(self):
   a=S.create(self.root,'manual');b=S.create(self.root,'manual');self.assertEqual(a['sha256'],b['sha256'])
+  import checkpoint as K
+  legacy=K.create(self.root,'manual');self.assertIn('GitHub',legacy['line']);self.assertNotIn('Notion',legacy['line']);self.assertNotIn('Notion',K.RESUME)
  def test_db_archive_hash_bound_restore(self):
   db=self.root/'research.db'
   with contextlib.closing(sqlite3.connect(db)) as c:c.execute('CREATE TABLE example(x)')
