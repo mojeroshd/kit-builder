@@ -1,0 +1,55 @@
+"""Offline Groq acquisition, consent, chunking, and journal tests."""
+import json, os, random, sys, tempfile, unittest, wave
+from functools import partial
+from pathlib import Path
+from unittest.mock import patch
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'SYSTEM/scripts/python'))
+from audioflow import asr_audio as A, groq_acquisition as G, providers as P
+from audioflow.core import Blocked, file_sha
+
+class Acquisition(unittest.TestCase):
+ def setUp(self):
+  self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.root=Path(self.tmp.name)
+  self.master=self.root/'master.wav';rng=random.Random(7)
+  with wave.open(str(self.master),'wb') as w:
+   w.setnchannels(1);w.setsampwidth(2);w.setframerate(16000)
+   w.writeframes(b''.join((0 if i%16000<6000 else rng.randint(-20000,20000)).to_bytes(2,'little',signed=True) for i in range(8*16000)))
+  self.cfg={'provider':'groq_whisper','model':'whisper-large-v3','api_key_env':'GROQ_API_KEY','free_only':True}
+  self.env=patch.dict(os.environ,{'GROQ_API_KEY':'FAKE_ONLY','PATH':os.environ['PATH']},clear=True);self.env.start();self.addCleanup(self.env.stop)
+  self.work=self.root/'work';self.prepare=partial(A.prepare,limit=37000);self.calls=[]
+ def send(self,url,headers,body):
+  self.calls.append((url,headers,body));return json.dumps({'words':[{'word':'hello','start':.1,'end':.3}]}).encode()
+ def make(self):return G.plan(self.master,self.cfg,'en',prepare=self.prepare)
+ def run_asr(self,plan,send=None):return G.acquire(self.master,self.cfg,'en',self.work,plan['consent_sha256'],send=send or self.send,prepare=self.prepare)
+ def test_chunked_requests_offsets_master_and_cache(self):
+  before=file_sha(self.master);plan=self.make();self.assertGreater(len(plan['derivative']['chunks']),1)
+  out=self.run_asr(plan);self.assertEqual(len(self.calls),plan['external_requests'][0]['maximum_requests'])
+  for i,c in enumerate(plan['derivative']['chunks']):
+   self.assertAlmostEqual(out['words'][i]['start'],.1+c['offset_seconds']);self.assertLess(c['bytes'],37000)
+  self.assertEqual(file_sha(self.master),before);self.assertEqual(out['audio_sha256'],before)
+  self.assertNotIn(self.master.read_bytes(),b''.join(c[2] for c in self.calls))
+  again=self.run_asr(plan);self.assertEqual(out,again);self.assertEqual(len(self.calls),len(plan['derivative']['chunks']))
+  for f in self.work.rglob('*'):
+   if f.is_file():self.assertNotIn(b'FAKE_ONLY',f.read_bytes())
+ def test_wrong_plan_fails_without_request(self):
+  with self.assertRaisesRegex(Blocked,'consent hash'):G.acquire(self.master,self.cfg,'en',self.work,'bad',send=self.send,prepare=self.prepare)
+  self.assertEqual(self.calls,[])
+ def test_quota_failure_is_verbatim_no_retry(self):
+  p=self.make();attempts=[]
+  def fail(*args):attempts.append(1);raise P.ProviderHTTPFailure(429,'rate quota exact message')
+  with self.assertRaisesRegex(Blocked,'rate quota exact message'):self.run_asr(p,fail)
+  with self.assertRaisesRegex(Blocked,'RECONCILIATION_REQUIRED'):self.run_asr(p,fail)
+  self.assertEqual(len(attempts),1)
+ def test_401_is_recorded_not_processed_without_retry(self):
+  p=self.make();attempts=[];message='{"error":"bad key"}'
+  def fail(*args):attempts.append(1);raise P.ProviderHTTPFailure(401,message)
+  with self.assertRaises(P.ProviderHTTPFailure):self.run_asr(p,fail)
+  journal=next((self.work/'request-attempts').glob('*.json'));doc=json.loads(journal.read_text())
+  self.assertEqual(doc['status'],'RECONCILIATION_REQUIRED')
+  self.assertEqual(doc['attempts'][-1]['reconciliation'],'NOT_PROCESSED_NO_COST')
+  self.assertEqual(doc['attempts'][-1]['provider_error_verbatim'],message)
+  with self.assertRaisesRegex(Blocked,'RECONCILIATION_REQUIRED'):self.run_asr(p,fail)
+  self.assertEqual(len(attempts),1)
+ def test_free_only_must_be_selected(self):
+  with self.assertRaisesRegex(Blocked,'free-only'):G.plan(self.master,{**self.cfg,'free_only':False},'en',prepare=self.prepare)
+if __name__=='__main__':unittest.main()

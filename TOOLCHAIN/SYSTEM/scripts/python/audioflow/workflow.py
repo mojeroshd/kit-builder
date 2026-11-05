@@ -253,7 +253,17 @@ def guarded_transport(work, binding, operation, send, logical_identity=None, sco
             try:os.fsync(directory)
             finally:os.close(directory)
         request_id=fingerprint(logical_identity if logical_identity is not None else {'binding':original_binding,'operation':operation})
-        return accounting.dispatch(scope_context,request_id,path,prepare,lambda:send(url,headers,body))
+        try:
+            return accounting.dispatch(scope_context,request_id,path,prepare,lambda:send(url,headers,body))
+        except providers.ProviderHTTPFailure as exc:
+            # Authentication/authorization rejection before processing is recorded
+            # as no cost, but does not authorize a retry or release this attempt.
+            token=headers.get('Authorization','').removeprefix('Bearer ')
+            if exc.code in (401,403) and not (token and token in exc.provider_message):
+                state['attempts'][-1]['provider_error_verbatim']=exc.provider_message
+                state['attempts'][-1]['reconciliation']='NOT_PROCESSED_NO_COST'
+                atomic_json(path,state)
+            raise
     def commit():
         if state['status']!='RECONCILIATION_REQUIRED':raise Blocked('External request was not journaled')
         state['status']='CACHED';state['attempts'][-1]['status']='CACHED';atomic_json(path,state)
