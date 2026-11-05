@@ -3,10 +3,10 @@
 
 ## 1. Who and what
 - Owner: non-technical ("less than amateur"); relays files and prompts between AI agents that run in separate Notion chats. GitHub user: mojeroshd.
-- Goal: find "outlier" YouTube topics and produce long-form narrated documentary videos (history / business / money) with AI, as automatically as possible, at commercial quality. Manual steps are acceptable if the chain works end to end:
+- Immediate goal: a simple, frictionless, repeatable kit that runs end to end. No particular episode matters right now. The eventual channel makes sourced history / business / money documentaries at commercial quality:
   topic -> Phase 1 Kit Builder -> handoff package -> Phase 2 Studio -> finished video.
-- EP2 (Standard Oil & IG Farben, 1929-1945) is only a test bed. The product is the repeatable route.
-- After one month the owner is frustrated with time lost to tooling. Prioritise visible progress toward a publishable video.
+- EP2 (Standard Oil & IG Farben, 1929-1945) is a frozen test bed: its original working project is lost, Release `ep2-handoff-v2` is retained, and ND-01 remains a documented known defect. Keep `ep2-nd01-fix` without merging it.
+- After one month the owner is frustrated with tooling friction. Prioritise an end-to-end rehearsal and a repeatable pipeline, not any particular episode.
 
 ## 2. Your role: technical advisor
 You do not build. You diagnose, decide, write one prompt at a time for an agent, and review the result.
@@ -29,8 +29,8 @@ Behaviour rules (owner's standing preferences):
 ## 3. Environment and access
 - Agents run in Notion's Linux sandbox: 2 CPU, ~4 GB RAM, ~23 GB disk; internet, git, npm and GitHub all work.
 - EVERY NEW CHAT STARTS ON AN EMPTY MACHINE. The project lives on GitHub; a new agent clones it. Use the canonical path /vercel/sandbox/data (/data is a symlink; using /data broke a restore once).
-- Repos (private): github.com/mojeroshd/kit-builder and github.com/mojeroshd/studio. Only branch: main (default).
-- Tokens: the owner creates fine-grained tokens (github.com/settings/personal-access-tokens/new): 7-day expiry, only the needed repos, Contents read/write (read-only for review agents). The token goes ONLY to the agent, inside the prompt, never to you. Follow the chat-scoped secrets rule in AGENTS.md. Agents correctly refuse device authorization: it grants broader access.
+- Repos (private): github.com/mojeroshd/kit-builder and github.com/mojeroshd/studio. Main is the default; task branches are pushed before work.
+- During setup the owner uses the same tokens and keys and expires them himself at the end. A secret pasted once is valid for every task in that chat; keep each in a mode 0600 file outside the repo, follow the full chat-scoped rule in AGENTS.md, and never ask the owner to rotate it. Agents correctly refuse broader device authorization.
 - Advisor GitHub access, tested 2026-11-05: file lists, branches, commit diffs and code-search snippets only. Full file text cannot be read and writing (branch or file) fails. For full reports the owner attaches files. Edits to this file go through a documentation-only Kit Builder prompt with exact text.
 
 ## 4. Phase 1: Kit Builder (repo kit-builder) — usable
@@ -40,7 +40,7 @@ Behaviour rules (owner's standing preferences):
 - Baseline rule: a document-only change may alter only the edited documents, their manifest entry sizes/hashes, the bundle fingerprint and producer.source_sha256, with an empty logic diff. The verifier must never gain hard-coded hash exceptions. A pre-existing historical_readme exception is listed in docs/BASELINES.md for review.
 - The historical EP2_HANDOFF_K25.zip is history only: the current verifier rejects it by design.
 - Pending: 20 legacy suites coupled to the old Studio (docs/LEGACY_STUDIO_TESTS.md). Not urgent.
-- GAP (blocks new episodes): the new-topic native topic/transcript gate has only EP2 examples. Fix it by running one real NEW topic end to end (needs a topic and approvals from the owner).
+- GAP (blocks new episodes): the new-topic native topic/transcript gate has only EP2 examples. Exercise the normal route with one real NEW topic, chosen by the owner or by the agent when delegated, with the necessary owner approvals.
 - In progress (separate Kit Builder chat): an evidence-based audit and cleanup (trace acceptance file access; move fixtures to tests/fixtures/; remove old-Studio leftovers such as EPISODE_2/04_REMOTION_EPISODE, kreuger_checkpoint Remotion files, duplicate WAVs and the root HANDOFF_RUN zip; log them in docs/CLEANUP.md), then publish the EP2 handoff as GitHub Release "ep2-handoff-v2". Check its result first.
 - Still to add to HANDOFF_SPEC.md: a "consumer verification" section (the exact command Studio runs, and that it uses a full clone at a pinned commit).
 
@@ -68,8 +68,8 @@ Behaviour rules (owner's standing preferences):
 - Advisor quality estimate: about 8/10 on stills; motion not yet reviewed by watching. The owner defers quality judgment to the advisor and wants world top-tier, commercial quality.
 - Open, in order:
   1. Studio motion stage, in parts: document recipes (Part 1), map route for S03, animated numbers and splits, continuity transitions, atmosphere plates (owner-approved, text-free).
-  2. Kit Builder: fix narration defect ND-01 (B2_C11) and run the EP2 listening review.
-  3. First end-to-end run of a real new topic through both phases: the actual goal is a repeatable pipeline.
+  2. Run a small real new topic through both phases; log friction and make the pipeline repeatable.
+  3. EP2 remains frozen; ND-01 (B2_C11) is known debt and is not being fixed.
   4. Studio: ASSETS.json cleanup, exact author check instead of the person-name heuristic, review the 12 npm advisories (Zod) without blind upgrades.
   5. Kit Builder: retire the legacy in-kit renderer with evidence (archive it under a git tag first), and add a guard so no checkpoint ZIP can be committed.
   6. Kit Builder: word-safe chunk cuts (only needed above about 13 min of 16 kHz audio).
@@ -79,7 +79,7 @@ Behaviour rules (owner's standing preferences):
 
 External AI provider APIs are allowed for audio only: Gemini TTS and Groq or OpenAI Whisper ASR, on the free tier only, with each run subject to the existing consent, request-cap and journal gates. Send only the minimum needed data: narration text for TTS and ASR derivative audio for ASR. All other external compute or storage is forbidden: no cloud rendering, no external hosting, and no storing project files or handoffs outside the sandbox and GitHub.
 1. If ~7/10: freeze the visual rules and make "asset sourcing + shot plan" a standard Studio step (a documented command that reads the handoff package). Research ready-made tools for each remaining gap (word-level captions: @remotion/captions; transitions; map styling) before writing code.
-2. Phase 1: one real NEW topic end to end (fixes the transcript-gate gap). Ask the owner for the topic.
+2. Phase 1: one real NEW topic end to end (exposes the transcript-gate gap). Select a topic only when the owner delegates that choice.
 3. A full-episode render (watch RAM: 4 GB; use concurrency 1 or 2, and --disallow-parallel-encoding if needed).
 4. Publishing checklist: YouTube "inauthentic/mass-produced content" policy (each video needs real narrative value), AI disclosure for realistic synthetic media, music licensing (YouTube Audio Library), asset credits in the description, ElevenLabs paid plan for commercial voice use, Remotion license (free for teams of 3 or fewer; otherwise about $100/month, Automators plan).
 Still unanswered by the owner: monthly budget and video language. Ask when they matter.
@@ -89,7 +89,7 @@ Still unanswered by the owner: monthly budget and video language. Ask when they 
 - Search for existing solutions first. The tools existed all along.
 - An unpinned system browser (Chrome 153) silently changed pixels. Own the environment; record it. Likewise, pin the producer commit Studio verifies against.
 - A gate that inspects nothing must fail. Validate every gate on known-good work first.
-- Zip checkpoints and 7-patch chains were fragile. Git/GitHub replaced them. Checkpoint (saved state) is not certification (gates pass).
+- Checkpoints and 7-patch chains were fragile. Store active project checkpoint ZIPs and research archives as assets of a private kit-builder pre-release tagged `project-<run_key>`, never in the repository; active state must not depend on the owner's disk. A checkpoint is saved state, not certification that gates passed.
 - Separate by evidence (file-access tracing), not by guessing. Never copy individual files from another repo: clone it whole.
 - Multi-goal prompts stall agents. Each prompt: one task, one deliverable.
 - Agents stop correctly on surprises. Reply with a complete rule, not another narrow exception.
@@ -135,5 +135,7 @@ Still unanswered by the owner: monthly budget and video language. Ask when they 
 - Provider journals record the exact HTTP status code of every request.
 - Advisor prompts put every secret placeholder on its own line at the very top.
 
-## 9. Archives (owner's disk; keep until a full episode exists)
+## 9. Historical archives (not active project state)
 KB_K25_part1.zip + KB_K25_part2.zip + SHA256.txt (full old Kit Builder), KB_K23 parts, EP2_HANDOFF_K25.zip (historical sample only; not used by Studio), and the old Studio EP2_KIT_C3 (pinned Shell 152 environment, legacy goldens, probe work) plus SHELL152. The old Studio is retired; do not resume it.
+
+Active project state never depends on these historical owner-disk archives. Use the private project pre-release assets and verify their hashes.
