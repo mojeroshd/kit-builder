@@ -65,13 +65,17 @@ Behaviour rules (owner's standing preferences):
 - Key insight: U.S. federal documents are public domain: Buna patents (Google Patents), the 1942 Truman Committee hearings, and the 1942 DOJ antitrust case against Standard Oil. These fill the missing document layer.
 
 ## 6. RIGHT NOW
-- Kit Builder: DONE. Release "ep2-handoff-v2" verified by Studio via HANDOFF_SPEC.md "Consumer verification" (read at f2d13c9, producer pin 3e70d5c), route 2A, PASS.
-- Studio, done since v4: v5 evidence alignment; v6 one clock (shots and captions follow handoff sentence windows, test ends on a full sentence, 56.9 s); v6b automatic evidence gate (render blocked unless every on-screen claim has an exact page quote, credits match ASSETS.json and stored source metadata, photo labels are exact source-caption phrases, captions match handoff narration word for word); v6c renders only from the verified Release package (size and SHA-256 checked against the pinned baseline at every entry point). Latest state: see studio main.
-- Advisor quality estimate: about 7/10. The owner defers quality judgment to the advisor and wants world top-tier, commercial quality.
+- Kit Builder: Release "ep2-handoff-v2" verified by Studio (Consumer verification at f2d13c9, pin 3e70d5c, route 2A, PASS). Audio route proven on 2026-11-05: Gemini API TTS (gemini-3.8-flash-tts, Charon, "Investigative, conversational") works on the free tier and the owner confirmed the voice matches AI Studio; provider groq_whisper merged (fdea51d): known-good EP2 excerpt, 100% coverage, median start difference 0.000 s, max 0.560 s. Channel synthesis is still disabled (owner-manual) until the automatic route task.
+- Studio: v7 document-shot template (1080p, zoom and highlight on one key fact); fresh-clone setup from README proven (8334690); v8 text system on branch v8-text-system: Part 1 holding-institution metadata and S04 replaced by Senate hearing p. 4375; Part 2 display formatters, Bodoni Moda + EB Garamond (OFL), channel palette, CREDITS.md; Part 3 (rendered-frame checks, render, merge) in progress.
+- Advisor quality estimate: about 7.5/10. The owner defers quality judgment to the advisor and wants world top-tier, commercial quality.
 - Open, in order:
-  1. Design and motion stage (owner wants dynamic motion graphics only where they explain the narration): research ready-made tools and skills first (any license for build tools; published content must be licensed); display only through fixed formatters (English field of the same record, one date style, no repeated header and label, series title "THE JERSEY–I.G. RECORD" with an en dash, readable documents through zoom and highlight).
-  2. Kit Builder: fix narration defect ND-01 (B2_C11, "the available record does not establish actual profit totals") and deliver measured, not estimated, narration timing.
-  3. Studio: pick visuals from the handoff's per-shot visual intent (S04, S09, S10, S12 are weak matches); clean ASSETS.json metadata (empty or wrong license_url, truncated descriptions); replace the heuristic person-name check with an exact comparison against the author field.
+  1. Studio: finish v8 Part 3 and merge.
+  2. Kit Builder: automatic audio route (synthesis + groq_whisper) with owner gates: script approval before synthesis, short listening review after it.
+  3. Studio motion stage per docs/CHANNEL.md: map routes, animated numbers and splits, timelines, kinetic captions, atmosphere plates; S03 map is under-designed.
+  4. Kit Builder: fix narration defect ND-01 (B2_C11, "the available record does not establish actual profit totals"); run the listening review so EP2 timing can be marked reviewed (EP2 timing is Groq whisper-large-v3, 98.94% coverage; "estimated/UNVERIFIED" means not yet listened, not guessed).
+  5. Studio: pick visuals from the handoff's per-shot visual_intent; ASSETS.json cleanup; exact author check instead of the person-name heuristic; review the 12 npm advisories (Zod) without blind upgrades; Studio AGENTS.md.
+  6. Kit Builder: word-safe chunk cuts (only needed above about 13 min of 16 kHz audio).
+  7. Before publishing: Gemini TTS commercial-use terms, YouTube AI disclosure and mass-produced content policy.
 
 ## 7. Next steps after v4
 
@@ -106,6 +110,24 @@ Still unanswered by the owner: monthly budget and video language. Ask when they 
 - Owners can paste a prompt with the token placeholder still in it: say plainly "replace PASTE_TOKEN_HERE"; revoke any token that shows up in chat history.
 - Copy brand strings exactly in prompts; agents apply them literally.
 - Doc updates to this file go through a documentation-only Kit Builder prompt with the exact text, so the owner does not edit by hand.
+- Evidence quote and display excerpt differ: the full quote proves the claim; a short exact excerpt with one key fact (value plus subject) is what the viewer reads. Never shorten readability holds to fit.
+- Matching rules must state case, number and symbol handling up front; agents correctly stop on every unstated case.
+- Review real rendered frames (contact sheets) every stage and turn each visible defect into an automatic rendered-frame check.
+- Metadata comes from the holding institution's record, never an aggregator copy; no self-made translations in labels, replace the asset instead.
+- Display formatters normalize catalog formats (LOC "Ohio--Akron", inverted places, abbreviated dates) without changing stored source values.
+- Duplicate checks compare normalized facts, not raw strings. Narration repeated by evidence is proof, not duplication; fact checks cover only agent-authored text.
+- Follow the channel profile: titles only at chapter starts; one fixed label zone; every label at least 2 s.
+- Agents never ask the owner for sources or billing records. One blocked shot never stops the whole task.
+- "Stop and report" means external blockers only; agents fix failures caused by their own in-progress changes.
+- Setup must work from a fresh clone by following README alone; gates guard render commands only, not setup commands.
+- Split large tasks into parts; agents push every finished step to a work branch so a lost session loses nothing.
+- Agent sessions get lost: each repo has AGENTS.md so a new agent starts from one sentence.
+- "No external compute" means rendering, hosting and storage; free-tier AI audio APIs (Gemini TTS, Groq ASR) are allowed within consent and request caps.
+- The old "free tier stopped working" was an invalid key (401 ACCESS_TOKEN_TYPE_UNSUPPORTED): check keys with a no-cost models-list call before blaming the tier.
+- A request rejected with 401/403 before processing is reconciled as "not processed, no cost" from the verbatim provider error.
+- Cloudflare 1010 means a blocked client signature: every provider request sends an explicit, honest User-Agent; Python's default is banned at Groq's edge.
+- Test excerpts are cut at sentence boundaries in silence, never at a fixed second.
+- Owner standing rules: free tiers only (Gemini, Groq); build tools and skills of any license; published content must be licensed.
 
 ## 9. Archives (owner's disk; keep until a full episode exists)
 KB_K25_part1.zip + KB_K25_part2.zip + SHA256.txt (full old Kit Builder), KB_K23 parts, EP2_HANDOFF_K25.zip (historical sample only; not used by Studio), and the old Studio EP2_KIT_C3 (pinned Shell 152 environment, legacy goldens, probe work) plus SHELL152. The old Studio is retired; do not resume it.
