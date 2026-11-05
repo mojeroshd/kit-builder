@@ -1,0 +1,40 @@
+"""Offline synthetic tests for master-bound ASR derivatives."""
+import random, sys, tempfile, unittest, wave
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'SYSTEM/scripts/python'))
+from audioflow.asr_audio import prepare
+from audioflow.core import Blocked, file_sha
+
+class Derivative(unittest.TestCase):
+ def setUp(self):
+  self.tmp=tempfile.TemporaryDirectory(); self.addCleanup(self.tmp.cleanup); self.root=Path(self.tmp.name)
+ def audio(self, seconds=4, silence=True):
+  p=self.root/'master.wav'; rng=random.Random(2)
+  with wave.open(str(p),'wb') as w:
+   w.setnchannels(1); w.setsampwidth(2); w.setframerate(16000)
+   samples=[]
+   for i in range(seconds*16000):
+    val=0 if silence and i%16000<6000 else rng.randint(-20000,20000)
+    samples.append(val.to_bytes(2,'little',signed=True))
+   w.writeframes(b''.join(samples))
+  return p
+ def test_derivative_is_lossless_encoded_and_master_unchanged(self):
+  p=self.audio(); before=file_sha(p); rec=prepare(p,self.root/'work')
+  self.assertEqual(file_sha(p),before); self.assertEqual(rec['master_sha256'],before)
+  self.assertEqual((rec['sample_rate'],rec['channels'],rec['codec']),(16000,1,'flac'))
+  self.assertNotEqual(rec['derivative_sha256'],before)
+  self.assertEqual(len(rec['chunks']),1); self.assertEqual(rec['chunks'][0]['offset_seconds'],0)
+  self.assertEqual(file_sha(rec['chunks'][0]['path']),rec['derivative_sha256'])
+ def test_splits_oversized_at_silence_and_records_offsets(self):
+  p=self.audio(seconds=8); before=file_sha(p); rec=prepare(p,self.root/'work',limit=37000)
+  self.assertGreater(len(rec['chunks']),1); self.assertEqual(file_sha(p),before)
+  self.assertEqual(rec['chunks'][0]['start_sample'],0)
+  for i,c in enumerate(rec['chunks']):
+   self.assertLess(c['bytes'],37000); self.assertEqual(c['offset_seconds'],c['start_sample']/16000)
+   if i:self.assertEqual(c['start_sample'],rec['chunks'][i-1]['end_sample'])
+  self.assertEqual(rec['chunks'][-1]['end_sample'],rec['samples'])
+ def test_no_silence_fails_without_sending(self):
+  p=self.audio(seconds=4,silence=False)
+  with self.assertRaisesRegex(Blocked,'No silence'):prepare(p,self.root/'work',limit=12000)
+
+if __name__=='__main__':unittest.main()
