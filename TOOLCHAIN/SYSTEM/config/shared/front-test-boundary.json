@@ -17367,6 +17367,12 @@
       "reason": "ASR chunk boundary and timestamp validation regression"
     },
     {
+      "id": "test_groq_derivative.Derivative.test_acoustic_silence_does_not_prove_semantic_word_boundary",
+      "path": "tests/test_groq_derivative.py",
+      "status": "active",
+      "reason": "Silence-only chunking limitation regression"
+    },
+    {
       "id": "test_groq_provider.Provider.test_http_error_never_leaks_key",
       "path": "tests/test_groq_provider.py",
       "status": "active",

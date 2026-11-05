@@ -42,6 +42,15 @@ class Derivative(unittest.TestCase):
   for cut in cuts:
    self.assertTrue(all(not start<cut<end for start,end in word_spans))
    self.assertLess(cut%16000,6000)  # each cut is in the annotated silent gap
+ def test_acoustic_silence_does_not_prove_semantic_word_boundary(self):
+  p=self.root/'master.wav';rng=random.Random(4)
+  with wave.open(str(p),'wb') as w:
+   w.setnchannels(1);w.setsampwidth(2);w.setframerate(16000)
+   w.writeframes(b''.join((0 if 19200<=i<28800 or 35200<=i<44800 else rng.randint(-20000,20000)).to_bytes(2,'little',signed=True) for i in range(64000)))
+  rec=prepare(p,self.root/'work',limit=50000)
+  # A linguistic annotation can span a genuine low-level pause inside a word.
+  # The silence-only splitter has no such annotation and cannot guarantee safety.
+  self.assertTrue(any(16000<c['end_sample']<32000 for c in rec['chunks'][:-1]))
  def test_no_silence_fails_without_sending(self):
   p=self.audio(seconds=4,silence=False)
   with self.assertRaisesRegex(Blocked,'No silence'):prepare(p,self.root/'work',limit=12000)
