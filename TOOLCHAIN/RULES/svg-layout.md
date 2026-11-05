@@ -1,3 +1,5 @@
+> **LEGACY — retained in-kit role guidance, not the active Phase 1 front path.** Current creative and editorial direction: `docs/CHANNEL.md`.
+
 # Canonical svg-layout policy sources
 
 Edit these retained contracts here, then run `python run.py build`.
