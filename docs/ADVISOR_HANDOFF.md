@@ -34,6 +34,7 @@ Behaviour rules (owner's standing preferences):
   "Token: PASTE_TOKEN_HERE (environment variable + credential helper only; never in a file, the remote URL or output; remove it after the push)."
   Remind the owner to revoke each token after its task. Agents correctly refuse device authorization: it grants broader access.
 - Your own GitHub access (via monday.com + GitHub app): you can list files and folders, list branches and commits, and search code (snippets). You CANNOT read full files or write. For full reports, ask the owner to attach the files. For small docs, the owner edits them in the GitHub web UI (Add file > Create new file, or the pencil icon to edit).
+- Advisor GitHub access, tested 2026-11-05: file lists, commit diffs and code-search snippets only. Full file text cannot be read and writing (branch or file) fails. The owner attaches full files when needed.
 
 ## 4. Phase 1: Kit Builder (repo kit-builder) — usable
 - Does: outlier research (YouTube metadata only, with owner consent), sourced claim ledger, script with owner approval and text lock, narration WAV with owner-reviewed word timing, directing inputs, and a checksummed handoff ZIP. It does not render or publish.
@@ -63,12 +64,13 @@ Behaviour rules (owner's standing preferences):
 - Key insight: U.S. federal documents are public domain: Buna patents (Google Patents), the 1942 Truman Committee hearings, and the 1942 DOJ antitrust case against Standard Oil. These fill the missing document layer.
 
 ## 6. RIGHT NOW
-- Kit Builder: DONE. Evidence-based cleanup (commit 3e70d5c; repo 209 -> 93.5 MB; log in docs/CLEANUP.md), Release "ep2-handoff-v2" published, and a tested "Consumer verification" section added to HANDOFF_SPEC.md (commit f2d13c9). The "in progress" and "still to add" notes in section 4 are now complete.
-- Studio: v4 of the 60 s test has been delivered (real public-domain documents replacing the 4 text-only slides). The owner will attach TEST_60S_v4.mp4, its contact sheet, ASSETS.json and the Studio report.
-Your first jobs:
-1. Review v4 (asset licenses and relevance, period accuracy, repetition, document layer, pacing). Ask the owner to WATCH it and give one sentence on the best and worst parts.
-2. Tell Studio to obtain the handoff from Release ep2-handoff-v2, following HANDOFF_SPEC.md "Consumer verification", and to record that in the studio README.md.
-3. Then continue with section 7.
+- Kit Builder: DONE. Release "ep2-handoff-v2" verified by Studio via HANDOFF_SPEC.md "Consumer verification" (read at f2d13c9, producer pin 3e70d5c), route 2A, PASS.
+- Studio, done since v4: v5 evidence alignment; v6 one clock (shots and captions follow handoff sentence windows, test ends on a full sentence, 56.9 s); v6b automatic evidence gate (render blocked unless every on-screen claim has an exact page quote, credits match ASSETS.json and stored source metadata, photo labels are exact source-caption phrases, captions match handoff narration word for word); v6c renders only from the verified Release package (size and SHA-256 checked against the pinned baseline at every entry point). Latest state: see studio main.
+- Advisor quality estimate: about 7/10. The owner defers quality judgment to the advisor and wants world top-tier, commercial quality.
+- Open, in order:
+  1. Design and motion stage (owner wants dynamic motion graphics only where they explain the narration): research ready, licensed tools first; display only through fixed formatters (English field of the same record, one date style, no repeated header and label, series title "THE JERSEY–I.G. RECORD" with an en dash, readable documents through zoom and highlight).
+  2. Kit Builder: fix narration defect ND-01 (B2_C11, "the available record does not establish actual profit totals") and deliver measured, not estimated, narration timing.
+  3. Studio: pick visuals from the handoff's per-shot visual intent (S04, S09, S10, S12 are weak matches); clean ASSETS.json metadata (empty or wrong license_url, truncated descriptions); replace the heuristic person-name check with an exact comparison against the author field.
 
 ## 7. Next steps after v4
 1. If ~7/10: freeze the visual rules and make "asset sourcing + shot plan" a standard Studio step (a documented command that reads the handoff package). Research ready-made tools for each remaining gap (word-level captions: @remotion/captions; transitions; map styling) before writing code.
@@ -89,6 +91,18 @@ Still unanswered by the owner: monthly budget and video language. Ask when they 
 - Do not over-invest in legacy tests or polish before the main bottleneck (video quality) is solved.
 - Never claim an ability you have not tested (the advisor once claimed GitHub write access it did not have).
 - Never copy hashes into several docs (see section 2).
+- Fix the machine, not the episode: a manual per-episode fix only counts once it becomes a Studio rule or an automatic gate.
+- A release tag can predate its documentation: read a procedure at the commit that contains it, and run it against the pin that procedure names.
+- One clock: visuals and captions take their timing from the same handoff segment ids. No fixed grids, no hard-coded durations.
+- Gates check only what the agent owns: Studio proves its own labels and checks captions match the handoff word for word; narration facts belong to Kit Builder and are recorded as narration defects, never fixed or hidden in Studio.
+- Separate claims from citations: content labels are proven by page quotes; credit and citation lines are checked against ASSETS.json and stored source metadata.
+- Never verify free text by word overlap: build labels only from exact source phrases.
+- Separate facts from display: facts come verbatim from the source record; display only goes through fixed, testable formatters.
+- One verified input: an old owner-attached ZIP silently fed renders; every entry point must accept only the verified Release package.
+- Agent chats can come back on an old checkout or a different path: every prompt starts by fast-forwarding to origin/main, confirming the expected commit and reporting realpath.
+- Owners can paste a prompt with the token placeholder still in it: say plainly "replace PASTE_TOKEN_HERE"; revoke any token that shows up in chat history.
+- Copy brand strings exactly in prompts; agents apply them literally.
+- Doc updates to this file go through a documentation-only Kit Builder prompt with the exact text, so the owner does not edit by hand.
 
 ## 9. Archives (owner's disk; keep until a full episode exists)
 KB_K25_part1.zip + KB_K25_part2.zip + SHA256.txt (full old Kit Builder), KB_K23 parts, EP2_HANDOFF_K25.zip (historical sample only; not used by Studio), and the old Studio EP2_KIT_C3 (pinned Shell 152 environment, legacy goldens, probe work) plus SHELL152. The old Studio is retired; do not resume it.
