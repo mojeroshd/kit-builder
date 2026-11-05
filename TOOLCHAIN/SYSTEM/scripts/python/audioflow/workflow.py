@@ -94,12 +94,12 @@ def make_plan(project,audio=None):
     if not audio_path and not frozen and align['provider']=='openai_whisper':
         raise Blocked('Unbounded new TTS cannot preflight the 25 MB cloud ASR limit; select prepared local ASR, or explicitly acquire a master separately and inspect its exact size before choosing cloud ASR. No synthesis request sent.')
     if not audio_path and adopted is not None and not tts.get('synthesis_enabled'):
-        # Channel default is owner-supplied audio. Synthesis code is kept but disabled; no automatic fallback.
+        # Channel policy can explicitly disable synthesis; never fall back automatically.
         try:
             import workflow_state
             enabled=bool(workflow_state.policy().get('synthesis_enabled'))
         except (ImportError,ValueError,OSError):enabled=False
-        if not enabled:raise Blocked('Gemini synthesis is disabled for this channel (owner-supplied audio is the default). Use python run.py audio owner-export / owner-intake, or set tts.synthesis_enabled=true explicitly. No request sent.')
+        if not enabled:raise Blocked('Gemini synthesis is disabled for this channel. Use python run.py audio owner-export / owner-intake, or set tts.synthesis_enabled=true explicitly. No request sent.')
     if not audio_path:
         if len(tts_turns(project)) > 2:raise Blocked('At most two normal synthesis requests per approved plan; a third requires a separately scoped decision, not this route')
         providers.validate_tts_config(tts)
@@ -259,18 +259,29 @@ def guarded_transport(work, binding, operation, send, logical_identity=None, sco
     def transport(url,headers,body):
         if scope_context is not None and url!='https://generativelanguage.googleapis.com/v1beta/interactions':raise Blocked('Observation destination differs from exact approved TTS route')
         if state['status'] not in ('NOT_SENT','RETRY_AUTHORIZED'):raise Blocked('One external request per attempt; no automatic retry')
-        def prepare():
-            state['attempts'].append({'number':len(state['attempts'])+1,'status':'RECONCILIATION_REQUIRED','dispatch_binding':binding})
-            state['status']='RECONCILIATION_REQUIRED'
+        def persist():
             atomic_json(path,state)
             with path.open('rb') as journal:os.fsync(journal.fileno())
             directory=os.open(path.parent,os.O_RDONLY)
             try:os.fsync(directory)
             finally:os.close(directory)
+        def prepare():
+            state['attempts'].append({'number':len(state['attempts'])+1,'status':'RECONCILIATION_REQUIRED','dispatch_binding':binding,'http_status':None})
+            state['status']='RECONCILIATION_REQUIRED'
+            persist()
+        def record_status(code):
+            attempt=state['attempts'][-1]
+            if attempt['http_status'] is not None and attempt['http_status']!=code:
+                raise Blocked('Conflicting HTTP statuses for one request; reconcile explicitly')
+            if attempt['http_status'] is None:
+                attempt['http_status']=code
+                persist()
         request_id=fingerprint(logical_identity if logical_identity is not None else {'binding':original_binding,'operation':operation})
         try:
-            return accounting.dispatch(scope_context,request_id,path,prepare,lambda:send(url,headers,body))
+            with providers.capture_http_status(record_status):
+                return accounting.dispatch(scope_context,request_id,path,prepare,lambda:send(url,headers,body))
         except providers.ProviderHTTPFailure as exc:
+            if state['attempts'][-1]['http_status'] is None:record_status(exc.code)
             # Authentication/authorization rejection before processing is recorded
             # as no cost, but does not authorize a retry or release this attempt.
             token=headers.get('Authorization','').removeprefix('Bearer ')

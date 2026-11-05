@@ -1,18 +1,18 @@
 > **LEGACY — historical Studio/production workflow.** Do not use its old commands as the active Phase 1 path; see the repository README.md. Preserved for reference.
 
-# Owner audio — channel default (V30.2)
+# Channel audio — automatic default and owner-supplied alternative
 
 For this channel, this route supersedes conflicting routine synthesis / exact-ASR instructions in AUDIO_WORKFLOW.md and AUDIO_SYNC.md. Legacy and model-review paths remain available; no accepted episode, lock, runtime or receipt is migrated. External AI provider APIs are allowed for audio only: Gemini TTS and Groq or OpenAI Whisper ASR, on the free tier only, with each run subject to the existing consent, request-cap and journal gates. Send only the minimum needed data: narration text for TTS and ASR derivative audio for ASR. All other external compute or storage is forbidden: no cloud rendering, no external hosting, and no storing project files or handoffs outside the sandbox and GitHub.
 
-## Text Lock → export → wait
+## Text Lock → export → selected audio route
 
 After the existing research and Text Lock gates, run `python run.py audio owner-export PROJECT --host HOST [--script SCRIPT]`. The kit parser and deterministic spoken-en@1 converter produce AUDIO_HANDOFF/NARRATION_SCRIPT.txt, NARRATION_SHOTS.json and VOICE_DIRECTION.txt (Charon; exactly “Investigative, conversational”). Gemini tags are preserved. NARRATION_EXPORT.json binds converter version and narration SHA-256 alongside the existing Text Lock, without renewing it. Unknown numeric forms are ALL listed in NUMBER_READINGS_REPORT.json with line, original and suggested reading. Owner resolves them in one channel AUDIO_ALIASES.json edit (project aliases can override), then rerun export once. No model rewriting.
 
-WAITING_OWNER_AUDIO means wait: no polling, synthesis, or repeated project discovery. Owner supplies OWNER_AUDIO/narration_master.wav and optional words.json, timing.json, timing_report.json, groq_raw.json. Content verification currently requires words.json; intake alone is not timing acceptance. No provider API receipt is fabricated. Gemini synthesis is retained but disabled by default; explicit tts.synthesis_enabled=true or channel policy is needed, plus every existing plan/cost/consent gate. No fallback. faster_whisper_local remains optional.
+Default: Gemini TTS (gemini-3.8-flash-tts, Charon, Investigative, conversational) plus groq_whisper selected before synthesis. Owner-supplied WAV and words are an explicit alternative, never an automatic fallback. Text Lock and per-plan consent remain mandatory, with at most two synthesis requests and no automatic retries. Intake must record the true audio origin; listening checkpoints remain required after alignment. Quota, rate-limit, or billing errors stop with the verbatim provider message. The existing WAITING_OWNER_AUDIO state is also used by the explicit owner-supplied route; no polling or fabricated provider receipt.
 
 ## Optional Groq word acquisition
 
-The default remains owner-supplied audio; synthesis_enabled is unchanged. For an existing owner master and independently supplied timing.json, create a project-relative JSON config, for example `{"provider":"groq_whisper","model":"whisper-large-v3","api_key_env":"GROQ_API_KEY","free_only":true}`. `free_only` records the operator's free-tier selection; it does not independently verify the provider account tier. Never use a paid account. Set the key in the environment, not a project file. After Text Lock and current scoped consent, run:
+For an explicitly selected owner-supplied master and independently supplied timing.json, create a project-relative JSON config, for example `{"provider":"groq_whisper","model":"whisper-large-v3","api_key_env":"GROQ_API_KEY","free_only":true}`. `free_only` records the operator's free-tier selection; it does not independently verify the provider account tier. Never use a paid account. Set the key in the environment, not a project file. After Text Lock and current scoped consent, run:
 
 ```sh
 python3 -B TOOLCHAIN/run.py front audio PROJECT asr-plan --package OWNER_AUDIO --asr-config groq.json

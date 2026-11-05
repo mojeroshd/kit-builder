@@ -17497,6 +17497,84 @@
       "path": "tests/test_groq_acquisition.py",
       "status": "active",
       "reason": "ASR chunk boundary and timestamp validation regression"
+    },
+    {
+      "id": "test_auto_audio_route.AutomaticRoute.test_actual_cli_auto_run_with_mock_transport",
+      "path": "tests/test_auto_audio_route.py",
+      "status": "active",
+      "reason": "Automatic and owner-supplied audio route offline regression"
+    },
+    {
+      "id": "test_auto_audio_route.AutomaticRoute.test_changed_export_is_rejected",
+      "path": "tests/test_auto_audio_route.py",
+      "status": "active",
+      "reason": "Automatic and owner-supplied audio route offline regression"
+    },
+    {
+      "id": "test_auto_audio_route.AutomaticRoute.test_full_automatic_path_and_origin",
+      "path": "tests/test_auto_audio_route.py",
+      "status": "active",
+      "reason": "Automatic and owner-supplied audio route offline regression"
+    },
+    {
+      "id": "test_auto_audio_route.AutomaticRoute.test_groq_quota_stops_without_resynthesis_or_fallback",
+      "path": "tests/test_auto_audio_route.py",
+      "status": "active",
+      "reason": "Automatic and owner-supplied audio route offline regression"
+    },
+    {
+      "id": "test_auto_audio_route.AutomaticRoute.test_invalid_consent_sends_nothing",
+      "path": "tests/test_auto_audio_route.py",
+      "status": "active",
+      "reason": "Automatic and owner-supplied audio route offline regression"
+    },
+    {
+      "id": "test_auto_audio_route.AutomaticRoute.test_manual_explicit_route_and_origin",
+      "path": "tests/test_auto_audio_route.py",
+      "status": "active",
+      "reason": "Automatic and owner-supplied audio route offline regression"
+    },
+    {
+      "id": "test_auto_audio_route.AutomaticRoute.test_quota_failure_verbatim_and_no_retry",
+      "path": "tests/test_auto_audio_route.py",
+      "status": "active",
+      "reason": "Automatic and owner-supplied audio route offline regression"
+    },
+    {
+      "id": "test_auto_audio_route.AutomaticRoute.test_quote_cleaning_keeps_actual_locked_export",
+      "path": "tests/test_auto_audio_route.py",
+      "status": "active",
+      "reason": "Automatic and owner-supplied audio route offline regression"
+    },
+    {
+      "id": "test_groq_provider.Provider.test_gemini_verbatim_quota_and_no_secret_leak",
+      "path": "tests/test_groq_provider.py",
+      "status": "active",
+      "reason": "Gemini provider errors and credential redaction regression"
+    },
+    {
+      "id": "test_groq_provider.Provider.test_journal_records_exact_success_for_both_providers",
+      "path": "tests/test_groq_provider.py",
+      "status": "active",
+      "reason": "Request journal preserves actual successful provider HTTP status"
+    },
+    {
+      "id": "test_groq_provider.Provider.test_journal_records_http_errors_without_retry_or_secrets",
+      "path": "tests/test_groq_provider.py",
+      "status": "active",
+      "reason": "Request journal preserves error status without retry or secret leakage"
+    },
+    {
+      "id": "test_groq_provider.Provider.test_journal_keeps_received_status_if_response_body_fails",
+      "path": "tests/test_groq_provider.py",
+      "status": "active",
+      "reason": "Request journal retains HTTP status when response body fails"
+    },
+    {
+      "id": "test_groq_provider.Provider.test_journal_unknown_without_http_response_and_records_redirect",
+      "path": "tests/test_groq_provider.py",
+      "status": "active",
+      "reason": "Request journal distinguishes missing response and redirect status"
     }
   ],
   "research_pytest_root": "tests/role_tests/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/tests",

@@ -20,6 +20,7 @@ STATES = {
         {'goal': 'NARRATION_SCRIPT.txt + VOICE_DIRECTION.txt', 'inputs': ['locked script'], 'edit_scope': [], 'output': 'AUDIO_HANDOFF/'}),
     'NARRATION_EXPORT_BLOCKED': ('Owner resolves ALL listed numbers in one edit of AUDIO_ALIASES.json (see AUDIO_HANDOFF/NUMBER_READINGS_REPORT.json); then rerun owner-export once.',
         {'goal': 'resolve unknown number readings', 'inputs': ['NUMBER_READINGS_REPORT.json'], 'edit_scope': ['AUDIO_ALIASES.json'], 'output': 'export rerun'}),
+    'AUDIO_PLAN_PENDING': ('Review the automatic audio plan, then run it with its exact consent hash.', {'goal':'automatic audio plan', 'inputs':['AUDIO_HANDOFF/'], 'edit_scope':[], 'output':'listening checkpoints'}),
     'WAITING_OWNER_AUDIO': ('WAIT. Do nothing until the owner supplies OWNER_AUDIO/narration_master.wav (+ optional words.json, timing.json). No polling, no synthesis, no re-reading.',
         {'goal': 'none (waiting)', 'inputs': [], 'edit_scope': [], 'output': 'none'}),
     'AUDIO_ACCEPTED': ('Run alignment once: python run.py audio owner-align PROJECT',

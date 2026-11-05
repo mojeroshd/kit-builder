@@ -79,7 +79,7 @@ def _state_ok(project, allowed):
 
 
 # ---------------- export ----------------
-def export(project, host='04_REMOTION_EPISODE', script=None):
+def export(project, host='04_REMOTION_EPISODE', script=None, route=None):
     project = Path(project).resolve(); W = _ws()
     _state_ok(project, None)
     script = _script_path(project, script)
@@ -87,7 +87,22 @@ def export(project, host='04_REMOTION_EPISODE', script=None):
     config = json.loads((project/'PROJECT.json').read_text()) if (project/'PROJECT.json').is_file() else {}
     if config.get('front_policy')=='timeledger.front.v31':
         from front_text import owner_export
-        return owner_export(project,host,script,lock)
+        selected = route or W.policy().get('audio_source')
+        if selected not in ('gemini_tts_groq_whisper', 'owner_manual'):
+            raise Blocked('Unsupported audio route; no fallback')
+        result = owner_export(project,host,script,lock)
+        route_path = project / HANDOFF / 'AUDIO_ROUTE.json'
+        _write(route_path, {'schema':'timeledger.audio-route.v1', 'route':selected,
+                            'narration_export_sha256':file_sha(project / HANDOFF / 'NARRATION_EXPORT.json')})
+        if selected == 'gemini_tts_groq_whisper':
+            W.transition(project,'AUDIO_PLAN_PENDING','audio export',
+                         [HANDOFF+'/NARRATION_EXPORT.json',HANDOFF+'/NARRATION_SCRIPT.txt',
+                          HANDOFF+'/VOICE_DIRECTION.txt',HANDOFF+'/AUDIO_ROUTE.json'])
+            result['line']='EXPORT PASS: automatic audio plan is ready for consent.'
+        else:
+            result['line']='EXPORT PASS: explicitly selected owner-supplied audio.'
+        result['route']=selected
+        return result
     P, chunks = _chunks(script)
     spans_file = project / host / 'src/data/spans.json'
     if spans_file.is_file():
@@ -180,9 +195,22 @@ def validate_timing(t, wav_sha, wav_duration, fps, shot_ids, allow_estimated, ch
     if last.get('end_frame') != tf: problems.append('last end_frame must equal total_frames')
     checks.append(('timing.tiling', not problems, 'shots tile 0..duration' if not problems else '; '.join(problems[:4])))
 
+def audio_origin(project, master):
+    """Classify a master by the actual, immutable kit synthesis lock, not the package name."""
+    project = Path(project).resolve(); master = Path(master)
+    lock_path = project / 'FRONT/auto-work/audio-lock.json'
+    if not lock_path.is_file() or not master.is_file(): return 'owner_supplied'
+    lock = json.loads(lock_path.read_text())
+    if lock.get('origin') != 'tts': raise Blocked('Invalid automatic synthesis lock')
+    from .core import local
+    frozen = local(lock_path.parent, lock.get('file'))
+    if not frozen.is_file() or file_sha(frozen) != lock.get('audio_sha256'):
+        raise Blocked('Automatic synthesis master changed; no intake')
+    return 'kit_synthesis' if file_sha(master) == lock['audio_sha256'] else 'owner_supplied'
+
 def intake(project, host='04_REMOTION_EPISODE', package=PACKAGE, allow_estimated=False):
     project = Path(project).resolve(); W = _ws()
-    _state_ok(project, {'WAITING_OWNER_AUDIO', 'AUDIO_ACCEPTED', 'ALIGNMENT_CORRECTION_ROUND'})
+    _state_ok(project, {'WAITING_OWNER_AUDIO', 'AUDIO_PLAN_PENDING', 'AUDIO_ACCEPTED', 'ALIGNMENT_CORRECTION_ROUND'})
     import routine_consent as RC
     RC.optional(project,'audio-intake')
     pkg = (project / package).resolve(); checks = []
@@ -223,8 +251,9 @@ def intake(project, host='04_REMOTION_EPISODE', package=PACKAGE, allow_estimated
     shutil.copyfile(master, public)
     if file_sha(public) != wav_sha: raise Blocked('Master copy to public/ changed bytes')
     prev = W.read(project) or {}
-    receipt = {'schema': 'ledger.owner-audio-receipt.v1', 'origin': 'owner_supplied',
-               'provenance': 'Narration generated and supplied by the channel owner outside the kit; no provider API receipt exists or is claimed.',
+    origin = audio_origin(project, master)
+    receipt = {'schema': 'ledger.owner-audio-receipt.v1', 'origin': origin,
+               'provenance': ('Kit synthesis; bound to the immutable audioflow TTS master and request journal.' if origin == 'kit_synthesis' else 'Narration supplied by the channel owner; no kit synthesis receipt is claimed.'),
                'voice_direction_requested': (project / HANDOFF / 'VOICE_DIRECTION.txt').read_text(),
                'master': {'file': ACCEPTED + '/owner/narration_master.wav', 'public_copy': host + '/public/audio/narration.wav', 'sha256': wav_sha,
                           'duration_seconds': info['duration_seconds'], 'sample_rate': info['sample_rate'], 'channels': info['channels']},
@@ -269,7 +298,7 @@ def align(project, host=None, override_reason=None):
         rep['checkpoints']=imported['checkpoints'];rep['web_report_status']=imported['status']
         rep['decisions'].append({'type':'web_checkpoint_mapping','reason':'Preserved actual web-app checkpoints; coverage/matched flags independently recomputed'})
     runs += 1
-    rep.update({'run': runs, 'run_limit': limit, 'override_reason': override_reason, 'master_sha256': receipt['master']['sha256']})
+    rep.update({'run': runs, 'run_limit': limit, 'override_reason': override_reason, 'master_sha256': receipt['master']['sha256'], 'audio_origin': receipt.get('origin', 'owner_supplied')})
     final = runs >= limit or rep['status'] != 'FAIL'
     if rep['status'] == 'FAIL' and final:
         rep['status'] = 'FAIL_ESCALATED_TO_LISTENING'
@@ -285,13 +314,34 @@ def align(project, host=None, override_reason=None):
     if not rep['shots']:
         W.transition(project, 'ALIGNMENT_CORRECTION_ROUND', 'audio owner-align', [ACCEPTED + '/ALIGNMENT_REPORT.json'], counters={'alignment_runs': runs})
         return {'status': 'BLOCKED', 'line': 'ALIGN STOP: no shot timing can be derived (%s). Owner decision required; see audio/ALIGNMENT_REPORT.json' % head}
+    # The active front's frozen handoff needs a source timing file. For kit audio
+    # materialize the already-gated alignment result, not a second alignment.
+    if receipt.get('origin') == 'kit_synthesis' and not (acc / 'timing.json').exists():
+        pj = json.loads((project / 'PROJECT.json').read_text())
+        if pj.get('front_policy') == 'timeledger.front.v31':
+            source = {'fps': fps, 'duration_seconds': duration, 'total_frames': jsround(duration * fps),
+                      'audio_sha256': receipt['master']['sha256'], 'timing_source': 'groq_whisper_word_timestamps',
+                      'asr_model': 'whisper-large-v3', 'listening_review_required': True,
+                      'rounding_rule': 'nearest', 'generated_at': W.now(), 'origin': 'kit_synthesis',
+                      'shots': [{k: row[k] for k in ('shot_id','narration','start_seconds','end_seconds','start_frame','end_frame')} for row in rep['shots']]}
+            checks = []
+            validate_timing(source, receipt['master']['sha256'], duration, fps, [s['shot_id'] for s in shots], False, checks)
+            if any(not ok for _, ok, _ in checks): raise Blocked('Derived timing failed existing intake validation: ' + '; '.join(detail for _, ok, detail in checks if not ok))
+            from front_audio import validate_span_shots
+            spans = json.loads((project / HANDOFF / 'spans.json').read_text())['spans']
+            exported = json.loads((project / HANDOFF / 'NARRATION_SHOTS.json').read_text())['shots']
+            validate_span_shots(spans, exported, source['shots'])
+            _write(acc / 'timing.json', source)
+            receipt['files_sha256']['timing.json'] = file_sha(acc / 'timing.json')
+            _write(project / ACCEPTED / 'AUDIO_INTAKE_RECEIPT.json', receipt)
     host_root = project / host
     meta = json.loads((host_root / 'src/data/meta.json').read_text()) if (host_root / 'src/data/meta.json').is_file() else {}
     timing = {'schema_version': '1.0', 'run_key': meta.get('run_key'), 'fps': fps, 'estimated': True, 'alignment_status': 'UNVERIFIED',
-              'timing_basis': 'owner-audio/' + rep['timing_basis'], 'timing_policy': rep['policy'], 'stitch_gap_ms': 0,
+              'timing_basis': ('kit-synthesis/' if receipt.get('origin') == 'kit_synthesis' else 'owner-audio/') + rep['timing_basis'], 'timing_policy': rep['policy'], 'stitch_gap_ms': 0,
               'audio': {'mode': 'master', 'file': 'audio/narration.wav', 'duration_seconds': duration},
               'spans': [{k: s[k] for k in ('shot_id', 'narration', 'start_seconds', 'end_seconds', 'start_frame', 'end_frame')} for s in rep['shots']],
-              'notes': 'Owner-supplied master; ASR word timestamps checked by %s (coverage %.2f%%). Estimated / perceptually reviewed, not measured.' % (rep['policy'], rep['coverage_percent'])}
+              'audio_origin': receipt.get('origin', 'owner_supplied'),
+              'notes': ('Kit-synthesized master' if receipt.get('origin') == 'kit_synthesis' else 'Owner-supplied master') + '; ASR word timestamps checked by %s (coverage %.2f%%). Estimated; listening review required, not measured.' % (rep['policy'], rep['coverage_percent'])}
     source_timing=acc/'timing.json'
     timing['owner_package_timing_sha256']=file_sha(source_timing) if source_timing.is_file() else None
     _write(host_root / 'src/data/timing.json', timing)

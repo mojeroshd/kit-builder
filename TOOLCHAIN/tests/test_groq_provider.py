@@ -4,6 +4,7 @@ from pathlib import Path
 from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'SYSTEM/scripts/python'))
 from audioflow import providers as P
+from audioflow import workflow as W
 from audioflow.core import Blocked, file_sha
 
 class Provider(unittest.TestCase):
@@ -42,6 +43,20 @@ class Provider(unittest.TestCase):
     with self.assertRaises(P.ProviderHTTPFailure) as failure:P.request(error.url,{'Authorization':'Bearer FAKE'},b'body')
     self.assertEqual(failure.exception.code,code);self.assertEqual(failure.exception.provider_message,message)
     op.return_value.open.assert_called_once()
+ def test_gemini_verbatim_quota_and_no_secret_leak(self):
+  url='https://generativelanguage.googleapis.com/v1beta/interactions'
+  for code in (429,402,403):
+   message='{"error":{"message":"exact quota, billing or rate limit"}}'
+   error=urllib.error.HTTPError(url,code,'error',{},io.BytesIO(message.encode()))
+   with patch.object(P.urllib.request,'build_opener') as op:
+    op.return_value.open.side_effect=error
+    with self.assertRaises(P.ProviderHTTPFailure) as failure:P.request(url,{'x-goog-api-key':'FAKE_SECRET'},b'body')
+    self.assertEqual(failure.exception.provider_message,message);op.return_value.open.assert_called_once()
+  error=urllib.error.HTTPError(url,429,'error',{},io.BytesIO(b'error FAKE_SECRET'))
+  with patch.object(P.urllib.request,'build_opener') as op:
+   op.return_value.open.side_effect=error
+   with self.assertRaises(Blocked) as failure:P.request(url,{'x-goog-api-key':'FAKE_SECRET'},b'body')
+   self.assertNotIn('FAKE_SECRET',str(failure.exception))
  def test_openai_sends_derivative_not_master(self):
   master=self.audio.with_suffix('.wav')
   with wave.open(str(master),'wb') as w:
@@ -75,4 +90,58 @@ class Provider(unittest.TestCase):
    op.return_value.open.side_effect=error
    with self.assertRaises(Blocked) as failure:P.request(error.url,{'Authorization':'Bearer FAKE'},b'body')
    self.assertNotIn('FAKE',str(failure.exception))
+ def test_journal_records_exact_success_for_both_providers(self):
+  cases=[('synthesis','https://generativelanguage.googleapis.com/v1beta/interactions',201),
+         ('word_ASR','https://api.groq.com/openai/v1/audio/transcriptions',206)]
+  for operation,url,status in cases:
+   with self.subTest(operation=operation):
+    work=Path(self.tmp.name)/operation
+    transport,commit=W.guarded_transport(work,'binding',operation,P.request)
+    response=io.BytesIO(b'body');response.status=status
+    with patch.object(P.urllib.request,'build_opener') as op:
+     op.return_value.open.return_value=response
+     self.assertEqual(transport(url,{'Authorization':'Bearer FAKE'},b'payload'),b'body')
+    journal=next((work/'request-attempts').glob('*.json'))
+    self.assertEqual(json.loads(journal.read_text())['attempts'][-1]['http_status'],status)
+    commit();row=json.loads(journal.read_text())
+    self.assertEqual(row['status'],'CACHED');self.assertEqual(row['attempts'][-1]['http_status'],status)
+    self.assertNotIn('FAKE',journal.read_text())
+ def test_journal_records_http_errors_without_retry_or_secrets(self):
+  url='https://api.groq.com/openai/v1/audio/transcriptions'
+  for status,body in [(429,b'exact quota error'),(403,b'FAKE_SECRET')]:
+   with self.subTest(status=status):
+    work=Path(self.tmp.name)/str(status)
+    transport,_=W.guarded_transport(work,'binding','word_ASR',P.request)
+    error=urllib.error.HTTPError(url,status,'error',{},io.BytesIO(body))
+    with patch.object(P.urllib.request,'build_opener') as op:
+     op.return_value.open.side_effect=error
+     with self.assertRaises(Blocked) as caught:transport(url,{'Authorization':'Bearer FAKE_SECRET'},b'payload')
+     if status==429:self.assertEqual(caught.exception.provider_message,'exact quota error')
+     op.return_value.open.assert_called_once()
+    journal=next((work/'request-attempts').glob('*.json'));row=json.loads(journal.read_text())
+    self.assertEqual(row['attempts'][-1]['http_status'],status)
+    self.assertEqual(row['status'],'RECONCILIATION_REQUIRED');self.assertNotIn('FAKE_SECRET',journal.read_text())
+    with self.assertRaisesRegex(Blocked,'RECONCILIATION_REQUIRED'):W.guarded_transport(work,'binding','word_ASR',P.request)
+ def test_journal_keeps_received_status_if_response_body_fails(self):
+  class BrokenBody(io.BytesIO):
+   status=202
+   def read(self,*args):raise OSError('synthetic body failure')
+  work=Path(self.tmp.name)/'body-failure';url='https://api.groq.com/openai/v1/audio/transcriptions'
+  transport,_=W.guarded_transport(work,'binding','word_ASR',P.request)
+  with patch.object(P.urllib.request,'build_opener') as op:
+   op.return_value.open.return_value=BrokenBody()
+   with self.assertRaises(Blocked):transport(url,{},b'payload')
+  row=json.loads(next((work/'request-attempts').glob('*.json')).read_text())
+  self.assertEqual(row['attempts'][-1]['http_status'],202);self.assertEqual(row['status'],'RECONCILIATION_REQUIRED')
+ def test_journal_unknown_without_http_response_and_records_redirect(self):
+  url='https://api.groq.com/openai/v1/audio/transcriptions'
+  for case,status in [('connection',None),('redirect',307)]:
+   with self.subTest(case=case):
+    work=Path(self.tmp.name)/case;transport,_=W.guarded_transport(work,'binding','word_ASR',P.request)
+    with patch.object(P.urllib.request,'build_opener') as op:
+     if case=='connection':op.return_value.open.side_effect=urllib.error.URLError('offline')
+     else:op.return_value.open.side_effect=lambda *a,**k:P.NoRedirect().redirect_request(None,None,307,'',{},'https://elsewhere.invalid')
+     with self.assertRaises(Blocked):transport(url,{},b'payload')
+    row=json.loads(next((work/'request-attempts').glob('*.json')).read_text())
+    self.assertEqual(row['attempts'][-1]['http_status'],status);self.assertEqual(row['status'],'RECONCILIATION_REQUIRED')
 if __name__=='__main__':unittest.main()

@@ -16,7 +16,7 @@ Keep tokens and API keys only in environment variables; pass Git credentials thr
 
 ## Working style
 
-Work on a task branch. Commit and push after every completed step that passes the tests. Merge into main only when the definition of done is met.
+Work on a task branch. Commit and push after every completed step that passes the tests. Merge into main only when Phase 1 acceptance passes and the legacy suite has no new failures or errors compared with main, using the same command and comparing test IDs. Existing legacy failures on main are known debt and do not block the merge.
 
 ## Setup
 
