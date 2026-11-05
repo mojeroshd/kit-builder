@@ -33,3 +33,6 @@ Index only. The canonical journal is `TOOLCHAIN/RULES/experience-journal.jsonl`;
 - Store one canonical WAV per fixture and materialize historical path aliases only in disposable test copies; publish verified handoffs as Release assets.
 
 - Consumer verification needs the full pinned producer clone and its canonical baseline; test the documented Release-download route in an empty directory.
+
+- ASR excerpt checks should end after a complete sentence and before the next word; a hard cut can cause an out-of-bounds final timestamp.
+- Acoustic silence is not proof of a linguistic word boundary; retain the timestamp gate and inspect split evidence rather than assuming it.

@@ -19,3 +19,15 @@ The Groq response contains 156 word entries, but `groq_acquisition.acquire` fail
 - The 60-second scratch WAV was verified against the first 60 seconds of decoded master frames; SHA-256 `aedd4c3baaf39675ffb0f23d57014e215c64d88e1e4e75a8faa362e55c140126`.
 - ASR derivative: 16 kHz mono FLAC, 1,006,545 bytes, SHA-256 `b1be5a99b59e061c5e697073a086d8d0a9f8173e6f96debba073b5ce621f0962`.
 - Stored reference words SHA-256 `ec4f0b8d40227506c0dc4df6746d4369b6e4bbbb0371e23860e71ddac1c1feea`.
+
+## Corrected complete-sentence check
+
+The owner authorized one further request. The corrected excerpt is 0–61.06 s: the stored sentence-ending word `itself.` ends at 60.60 s and the next stored word begins at 61.06 s. No stored word interval straddles the cut. The excerpt journal `audit/groq-whisper-corrected-excerpt-journal.json` records the exact boundaries, source and hashes, plan, result, and request-journal binding; the pre-dispatch version was committed before the request. The original master stayed byte-identical.
+
+One additional request returned a successful response and the unchanged acquisition validator passed. The transport did not record the HTTP status code. Exact provider response: `audit/groq-whisper-corrected-response.json`; request journal: `audit/groq-whisper-corrected-request-journal.json`. Total requests for both excerpts: three. The result is still `UNVERIFIED`, not owner-listening or production approval.
+
+The corrected response has 156 word entries versus 156 reference entries. Normalize with `audioflow.tolerant.heard_tokens`, empty aliases; align with `difflib.SequenceMatcher(..., autojunk=False)`: 168/168 reference tokens matched (100.00% coverage). Matched-token start times use their original word's start; median absolute difference 0.000 s, maximum 0.560 s.
+
+### Full-length boundary check
+
+The splitter picks the midpoint of detected low-level silences for interior cuts; the physical audio cannot have an actual word after its end, although an ASR estimate can overrun it. The unchanged validator accepts only its configured frame tolerance and rejects larger overruns. Silence-only detection has no linguistic word-boundary knowledge. In an offline forced-split of the full EP2 master with a 1,500,000-byte test limit, four detected-silence cuts were at 86.413375, 166.644125, 245.326375 and 328.211375 s; three fall inside stored reference word-time intervals. Those timestamps are estimates and do not prove actual audible word cuts, but they demonstrate that the existing method cannot guarantee no overlap with stored word intervals. The synthetic positive test checks cuts against known annotated words; a separate counterexample test demonstrates the inference limitation. No full-length provider request was made.

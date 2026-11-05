@@ -1,6 +1,6 @@
 {
   "schema": "kit-builder.live-check-excerpt-journal.v1",
-  "status": "PREPARED",
+  "status": "ACQUIRED_UNVERIFIED",
   "owner_authorization": "one further Groq request, three total; current chat",
   "original_master_sha256": "f082dc734c22652f0281efa22b2d43212c224c9a27148b7be6044c1962d90f6a",
   "excerpt_source": "tests/fixtures/ep2/audio/owner/narration_master.wav",
@@ -38,5 +38,26 @@
     ]
   },
   "maximum_new_requests": 1,
-  "previous_requests": 2
+  "previous_requests": 2,
+  "pre_dispatch_journal_sha256": "a201bdf34d83e2addb9c084881b69fb9a7e8428e251a2a9a0f86cfc1101548ec",
+  "request_journal": "docs/audit/groq-whisper-corrected-request-journal.json",
+  "request_journal_sha256": "995ddd9d1792b65d3df2846d4bcdaf8c2dc9da6fdae0703282c890c468fc0a46",
+  "provider_response": "docs/audit/groq-whisper-corrected-response.json",
+  "provider_response_sha256": "facd25b41a310bb271862ad2aa777d0e49e703601372d5286683214a8166d67c",
+  "words_result": "docs/audit/groq-whisper-corrected-words.json",
+  "words_result_sha256": "8a3a86591684641698868f7f2d99b3a8806d132820ed11878e6691cdebbce5d7",
+  "request_attempts_this_excerpt": 1,
+  "all_live_check_requests": 3,
+  "timestamp_validation": "PASS",
+  "production_ready": false,
+  "comparison": {
+    "reference_word_entries": 156,
+    "returned_word_entries": 156,
+    "reference_tokens": 168,
+    "returned_tokens": 168,
+    "matched_tokens": 168,
+    "coverage_percent": 100.0,
+    "median_absolute_start_difference_seconds": 0.0,
+    "maximum_absolute_start_difference_seconds": 0.5599999999999987
+  }
 }
