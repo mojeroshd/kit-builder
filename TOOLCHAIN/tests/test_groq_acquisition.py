@@ -68,6 +68,13 @@ class Acquisition(unittest.TestCase):
   out=G.acquire(self.master,self.cfg,'en',self.work,p['consent_sha256'],fps=24,send=send)
   self.assertEqual(out['words'][0]['end'],8.035)
   self.assertEqual(p['fps'],24);self.assertEqual(p['frame_tolerance'],1)
+ def test_end_beyond_frame_tolerance_stops_without_retry(self):
+  p=G.plan(self.master,self.cfg,'en',fps=30);calls=[]
+  def send(*args):
+   calls.append(1);return json.dumps({'words':[{'word':'end','start':7.9,'end':8.04}]}).encode()
+  with self.assertRaisesRegex(Blocked,'Invalid ASR word timestamps'):G.acquire(self.master,self.cfg,'en',self.work,p['consent_sha256'],fps=30,send=send)
+  with self.assertRaisesRegex(Blocked,'RECONCILIATION_REQUIRED'):G.acquire(self.master,self.cfg,'en',self.work,p['consent_sha256'],fps=30,send=send)
+  self.assertEqual(len(calls),1)
  def test_free_only_must_be_selected(self):
   with self.assertRaisesRegex(Blocked,'free-only'):G.plan(self.master,{**self.cfg,'free_only':False},'en',prepare=self.prepare)
 if __name__=='__main__':unittest.main()

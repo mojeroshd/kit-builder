@@ -33,6 +33,15 @@ class Derivative(unittest.TestCase):
    self.assertLess(c['bytes'],37000); self.assertEqual(c['offset_seconds'],c['start_sample']/16000)
    if i:self.assertEqual(c['start_sample'],rec['chunks'][i-1]['end_sample'])
   self.assertEqual(rec['chunks'][-1]['end_sample'],rec['samples'])
+ def test_split_boundaries_do_not_cut_annotated_synthetic_words(self):
+  # Synthetic words occupy each noisy interval; zero-valued gaps are silence.
+  p=self.audio(seconds=8);rec=prepare(p,self.root/'work',limit=37000)
+  word_spans=[(second*16000+6000,(second+1)*16000) for second in range(8)]
+  cuts=[c['end_sample'] for c in rec['chunks'][:-1]]
+  self.assertTrue(cuts)
+  for cut in cuts:
+   self.assertTrue(all(not start<cut<end for start,end in word_spans))
+   self.assertLess(cut%16000,6000)  # each cut is in the annotated silent gap
  def test_no_silence_fails_without_sending(self):
   p=self.audio(seconds=4,silence=False)
   with self.assertRaisesRegex(Blocked,'No silence'):prepare(p,self.root/'work',limit=12000)
