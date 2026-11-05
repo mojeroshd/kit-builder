@@ -1,3 +1,5 @@
+> **LEGACY — retained in-kit role guidance, not the active Phase 1 front path.** Current creative and editorial direction: `docs/CHANNEL.md`.
+
 
 **rc6 required:** Read `VISUAL_DIRECTION.md` and `STYLE_REFERENCE` before new visual work. Single focus means purposeful staged motion with settled reads, NOT a fade-only slide deck. The finite Motion adapter now supports actual geometry action.
 # MOTION SYSTEM — version 0.4.0 / toolchain v13.14
