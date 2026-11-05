@@ -1,3 +1,5 @@
+> **LEGACY — retained in-kit role guidance, not the active Phase 1 front path.** Current creative and editorial direction: `docs/CHANNEL.md`.
+
 # Current local typography activation — Inter only
 
 The latest V30.2 owner decision supersedes the old two-family static direction for new work. No locked episode is migrated automatically. No font listing grants render or publication acceptance.
