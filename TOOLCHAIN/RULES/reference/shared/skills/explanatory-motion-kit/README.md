@@ -1,3 +1,5 @@
+> **LEGACY — retained in-kit role guidance, not the active Phase 1 front path.** Current creative and editorial direction: `docs/CHANNEL.md`.
+
 # Optional explanatory motion parts — 0.1.0
 
 Thin reusable SVG wrappers + presentation cue arithmetic. NOT a scene generator, renderer, release gate or automatically active production import. No new dependency, clock, font loader, preset, formal motion-plan relation enum or consent authority.
