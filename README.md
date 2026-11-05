@@ -161,18 +161,26 @@ python3 -B TOOLCHAIN/run.py front text-lock "$PROJECT"
 python3 -B TOOLCHAIN/run.py front audio "$PROJECT" export
 ```
 
-4. **Narration and listening — OWNER INPUT; optional external APIs may be paid.**
-   Give the owner `AUDIO_HANDOFF/` and ask for the unchanged narration master,
-   `timing.json`, and `words.json` in `$PROJECT/OWNER_AUDIO/`. The owner chooses
-   the tool and checks its billing/data terms; no TTS or ASR is automatically
-   authorized. Obtain and record a fresh bounded owner consent for intake and
-   alignment (quota 0, no paid services), then run:
+4. **Narration and listening — OWNER INPUT; free tiers only.** The default
+   route is Gemini TTS (`gemini-3.8-flash-tts`, Charon, `Investigative,
+   conversational`) followed by Groq Whisper, selected before synthesis. After
+   Text Lock/export, record the actual bounded owner consent, inspect the plan,
+   and use its exact `consent_sha256`. The ASR ceiling is an upper bound; choose
+   an appropriate value before approval. At most two TTS requests are permitted;
+   no automatic retry, paid call, or provider/manual fallback is authorized.
+   Put the API keys in the environment only for the authorized command.
 
 ```sh
 python3 -B TOOLCHAIN/run.py front consent "$PROJECT" --message "$AUDIO_CONSENT_MESSAGE" --intent-ref "$AUDIO_INTENT_REF" --quota-units 0
-python3 -B TOOLCHAIN/run.py front audio "$PROJECT" intake --package OWNER_AUDIO
-python3 -B TOOLCHAIN/run.py front audio "$PROJECT" align
+python3 -B TOOLCHAIN/run.py front audio "$PROJECT" auto-plan --asr-max-requests 10
+# After approval of that exact plan, set PLAN_HASH to its consent_sha256.
+python3 -B TOOLCHAIN/run.py front audio "$PROJECT" auto-run --asr-max-requests 10 --confirm-plan "$PLAN_HASH"
 ```
+
+   The explicit alternative is `front audio "$PROJECT" export --route owner_manual`;
+   supply `OWNER_AUDIO/narration_master.wav`, `timing.json`, and `words.json`,
+   then run `front audio "$PROJECT" intake --package OWNER_AUDIO` and
+   `front audio "$PROJECT" align`. It is never a fallback after an API failure.
 
    Send the generated listening checkpoints to the owner. Only if they actually
    confirm every checkpoint passed, use `--all-pass` with their verbatim message;

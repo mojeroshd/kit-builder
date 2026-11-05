@@ -27,17 +27,23 @@ def validate_span_shots(spans, shots, timing_shots):
 def intake(root,package):
  from audioflow import owner_audio as O
  # Frozen handoff v1 preserves the original owner timing, never reconstructs it.
- for n in ('narration_master.wav','timing.json','words.json'):
+ for n in ('narration_master.wav','words.json'):
   safe(root,package+'/'+n)
+ origin=O.audio_origin(root,safe(root,package+'/narration_master.wav'))
+ if origin != 'kit_synthesis': safe(root,package+'/timing.json')
  c=project(root)
  from front_text import short_spans
  script=safe(root,c['front_draft']['directory']+'/script.md')
  spans=load(safe(root,'AUDIO_HANDOFF/spans.json')).get('spans')
  require(spans==short_spans(root,script)['spans'],'Spans differ from reviewed sentence-level script')
  shots=load(safe(root,'AUDIO_HANDOFF/NARRATION_SHOTS.json')).get('shots')
- timing=load(safe(root,package+'/timing.json'))
- validate_span_shots(spans,shots,timing.get('shots'))
- source=safe(root,package+'/words.json');raw=source.read_bytes();dest=safe(root,c['host']+'/src/data/words.json',False)
+ timing_path=safe(root,package+'/timing.json',False)
+ if timing_path.is_file():
+  timing=load(timing_path);validate_span_shots(spans,shots,timing.get('shots'))
+ else: require(origin=='kit_synthesis','Owner-supplied timing is required')
+ source=safe(root,package+'/words.json');raw=source.read_bytes()
+ if origin=='kit_synthesis': require(load(source).get('audio_sha256')==sha(safe(root,package+'/narration_master.wav').read_bytes()),'ASR words not bound to synthesized master')
+ dest=safe(root,c['host']+'/src/data/words.json',False)
  if dest.exists():require(dest.read_bytes()==raw,'Existing host words conflict; do not replace accepted timing evidence')
  result=O.intake(root,package=package)
  if result['status']=='PASS':
@@ -90,3 +96,102 @@ def asr_run(root,package,config,confirm):
  return {'status':'WORDS_ACQUIRED_UNVERIFIED','words_file':str(target.relative_to(root)),
          'master_sha256':result['audio_sha256'],'word_count':len(result['words']),
          'requests_maximum':expected['external_requests'][0]['maximum_requests'],'alignment_status':'UNVERIFIED'}
+
+
+def _locked_tts_parts(root, script):
+ from audioflow import owner_audio as O
+ from front_text import tts_parts, clean
+ _, rows=O._chunks(script)
+ original=tts_parts(rows)
+ require(load(safe(root,'AUDIO_HANDOFF/TTS_REQUEST_PLAN.json'))==original,'TTS plan differs from locked narration')
+ clean_rows=[(sid,clean(text)) for sid,text in rows]
+ texts=[text for _,text in clean_rows]
+ if original['requests']==1:
+  parts=['\n\n'.join(texts)+'\n']
+ else:
+  index=next(i for i,(sid,_) in enumerate(clean_rows) if sid==original['boundary_before'])
+  parts=['\n\n'.join(texts[:index])+'\n\n','\n\n'.join(texts[index:])+'\n']
+ return original,parts
+
+
+def auto_plan(root, max_asr_requests=10):
+ """Bind the locked export, both providers and request ceilings before synthesis."""
+ from audioflow import owner_audio as O, providers as P
+ from audioflow.core import fingerprint
+ import workflow_state as W
+ root=Path(root).resolve();c=project(root)
+ O._state_ok(root,{'AUDIO_PLAN_PENDING'})
+ script=safe(root,c['authoritative']['script']['file'])
+ lock=O._verify_text_lock(script)
+ export=load(safe(root,'AUDIO_HANDOFF/NARRATION_EXPORT.json'))
+ route=load(safe(root,'AUDIO_HANDOFF/AUDIO_ROUTE.json'))
+ require(route.get('route')=='gemini_tts_groq_whisper' and route.get('narration_export_sha256')==sha(safe(root,'AUDIO_HANDOFF/NARRATION_EXPORT.json').read_bytes()),'Automatic route must be selected and bound at export; no fallback')
+ require(export['script_sha256']==sha(script.read_bytes()) and export['text_lock']==lock,'Narration export or Text Lock changed')
+ narration=safe(root,'AUDIO_HANDOFF/NARRATION_SCRIPT.txt').read_bytes()
+ require(export['narration_sha256']==sha(narration),'Narration export changed')
+ expected,parts=_locked_tts_parts(root,script)
+ require(''.join(parts).encode()==narration,'TTS plan differs from narration export')
+ require(type(max_asr_requests) is int and max_asr_requests>0,'Explicit positive ASR request ceiling required')
+ policy=W.policy();tts=policy.get('synthesis',{});align=policy.get('alignment',{})
+ require(policy.get('synthesis_enabled') is True,'Automatic synthesis disabled in channel policy')
+ P.validate_tts_config(tts)
+ require(tts['model']=='gemini-3.8-flash-tts' and tts['voice']=='Charon' and tts.get('style')=='Investigative, conversational','Channel voice/model/style mismatch')
+ from audioflow.groq_acquisition import _config
+ asr={k:align.get(k) for k in ('provider','model','api_key_env','free_only')};_config(asr,c.get('language','en'))
+ require(0<len(parts)<=2 and all(len(x)<=tts['max_characters_per_request'] for x in parts),'TTS plan exceeds the two-request limit')
+ md=load(safe(root,'AUDIO_HANDOFF/speech_metadata.json'))
+ require(md.get('voice')==tts['voice'] and md.get('style')==tts['style'],'Locked voice metadata differs from policy')
+ plan={'schema':'timeledger.auto-audio-plan.v1','project_id':c['authorization_origin']['project_id'],
+       'export_sha256':sha(safe(root,'AUDIO_HANDOFF/NARRATION_EXPORT.json').read_bytes()),
+       'narration_sha256':sha(narration),'route_sha256':sha(safe(root,'AUDIO_HANDOFF/AUDIO_ROUTE.json').read_bytes()),'parts_sha256':sha(encode(expected)),'synthesis_text_sha256':sha(encode(parts)),
+       'alignment_policy':align,'aliases_sha256':sha(encode(W.aliases(root))),
+       'tts':tts,'alignment':asr,'language':c.get('language','en'),
+       'fps':O._fps(root,c.get('host','04_REMOTION_EPISODE')),
+       'frame_tolerance':align.get('frame_tolerance',1),
+       'external_requests':[{'provider':'gemini_interactions_tts','maximum_requests':len(parts)},
+                            {'provider':'groq_whisper','maximum_requests':max_asr_requests}],
+       'automatic_retry':False,'free_only':True}
+ plan['consent_sha256']=fingerprint(plan)
+ return plan
+
+
+def auto_run(root, confirm, max_asr_requests=10, send=None):
+ """Execute one approved automatic plan through the existing intake/alignment gates."""
+ from audioflow import core as C, workflow as W, providers as P, groq_acquisition as G, owner_audio as O
+ root=Path(root).resolve();plan=auto_plan(root,max_asr_requests)
+ require(confirm==plan['consent_sha256'],'Exact current automatic audio plan consent required')
+ script=safe(root,project(root)['authoritative']['script']['file'])
+ _,parts=_locked_tts_parts(root,script)
+ rows=[{'shot_id':'part-'+str(i+1),'narration':text} for i,text in enumerate(parts)]
+ tts={**plan['tts'],'turn_groups':[[r['shot_id']] for r in rows]}
+ cfg={'tts':tts,'alignment':plan['alignment'],'stitch':{'gap_ms':0}}
+ work=safe(root,'FRONT/auto-work',False)
+ audio_project={'root':root,'workspace':work,'config':cfg,'spans':rows,'source_sha256':C.fingerprint(rows)}
+ secrets=C.read_private_env(None,{tts['api_key_env'],plan['alignment']['api_key_env']})
+ lock=W.assert_unlocked(audio_project)
+ try:
+  raw,stitch=W.synthesize(audio_project,secrets,send or P.request)
+  master_lock,master=W.lock_master(audio_project,raw,'.wav','tts')
+  stitch_path=work/'stitch-record.json'
+  if stitch_path.exists(): require(load(stitch_path)==stitch,'Synthesis stitch record changed')
+  else: C.atomic_json(stitch_path,stitch,replace=False)
+ finally:
+  lock.unlink(missing_ok=True)
+ package=safe(root,'FRONT/AUTO_AUDIO/narration_master.wav',False)
+ if package.exists(): require(package.read_bytes()==raw,'Existing automatic master conflicts; no replacement')
+ else: C.atomic_bytes(package,raw,replace=False)
+ require(auto_plan(root,max_asr_requests)==plan,'Audio policy or locked inputs changed during synthesis; no ASR request sent')
+ asr_plan=G.plan(package,plan['alignment'],plan['language'],fps=plan['fps'],frame_tolerance=plan['frame_tolerance'])
+ require(asr_plan['external_requests'][0]['maximum_requests']<=max_asr_requests,'ASR chunks exceed approved request ceiling; no ASR request sent')
+ words=G.acquire(package,plan['alignment'],plan['language'],work,asr_plan['consent_sha256'],fps=plan['fps'],frame_tolerance=plan['frame_tolerance'],send=send)
+ target=package.parent/'words.json';encoded=encode(words)
+ if target.exists(): require(target.read_bytes()==encoded,'Existing automatic words conflict; no overwrite')
+ else: C.atomic_bytes(target,encoded,replace=False)
+ result=intake(root,'FRONT/AUTO_AUDIO')
+ require(result['status']=='PASS','Automatic audio failed existing intake')
+ aligned=O.align(root)
+ if aligned['status'] in ('FAIL','BLOCKED'): return aligned
+ report=load(safe(root,'audio/ALIGNMENT_REPORT.json'));checkpoints=load(safe(root,'audio/LISTENING_CHECKPOINTS.json'))
+ return {'status':'LISTENING_REVIEW_PENDING','origin':'kit_synthesis','alignment':report['policy'],
+         'coverage_percent':report['coverage_percent'],'word_count':len(words['words']),
+         'listening_checkpoints':len(checkpoints['checkpoints']),'automatic_retry':False}

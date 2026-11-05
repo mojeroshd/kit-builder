@@ -28,7 +28,7 @@ def parser():
  q=s.add_parser('handoff');q.add_argument('project');q.add_argument('--out',required=True)
  q=s.add_parser('restore');q.add_argument('archive');q.add_argument('--into',required=True);q.add_argument('--overwrite',action='store_true');q.add_argument('--research-db')
  q=s.add_parser('research');q.add_argument('action',choices=['plan','run','bind','status','reference']);q.add_argument('project');q.add_argument('--config');q.add_argument('--pack')
- q=s.add_parser('audio');q.add_argument('project');q.add_argument('action',choices=['export','intake','align','confirm','asr-plan','asr-run']);q.add_argument('--package',default='OWNER_AUDIO');q.add_argument('--message');q.add_argument('--results');q.add_argument('--all-pass',action='store_true');q.add_argument('--timing-report');q.add_argument('--asr-config');q.add_argument('--confirm-plan')
+ q=s.add_parser('audio');q.add_argument('project');q.add_argument('action',choices=['export','auto-plan','auto-run','intake','align','confirm','asr-plan','asr-run']);q.add_argument('--package',default='OWNER_AUDIO');q.add_argument('--message');q.add_argument('--results');q.add_argument('--all-pass',action='store_true');q.add_argument('--timing-report');q.add_argument('--asr-config');q.add_argument('--confirm-plan');q.add_argument('--route',choices=['gemini_tts_groq_whisper','owner_manual']);q.add_argument('--asr-max-requests',type=int,default=10)
  return p
 
 def dispatch(a):
@@ -62,10 +62,17 @@ def dispatch(a):
   return R.round_state(root)
  if a.cmd=='audio':
   from audioflow import owner_audio as O
-  if a.action=='export':result=O.export(root)
+  if a.action=='export':result=O.export(root,route=a.route)
   else:
    S.require_consent(root)
-   if a.action=='intake':
+   if a.action=='auto-plan':
+    from front_audio import auto_plan
+    return auto_plan(root,a.asr_max_requests)
+   elif a.action=='auto-run':
+    from front_audio import auto_run
+    require(a.confirm_plan,'--confirm-plan required')
+    result=auto_run(root,a.confirm_plan,a.asr_max_requests)
+   elif a.action=='intake':
     from front_audio import intake
     result=intake(root,a.package)
    elif a.action=='asr-plan':
