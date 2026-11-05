@@ -2,7 +2,9 @@
 
 # Production focus and quiet execution (V30.2)
 
-No new execution engine, external storage/compute, dependency upgrades or episode maintenance. This layer wraps existing commands; it grants no approval and cannot sandbox arbitrary model tool use.
+No new execution engine, dependency upgrades or episode maintenance. This layer wraps existing commands; it grants no approval and cannot sandbox arbitrary model tool use.
+
+External AI provider APIs are allowed for audio only: Gemini TTS and Groq or OpenAI Whisper ASR, on the free tier only, with each run subject to the existing consent, request-cap and journal gates. Send only the minimum needed data: narration text for TTS and ASR derivative audio for ASR. All other external compute or storage is forbidden: no cloud rendering, no external hosting, and no storing project files or handoffs outside the sandbox and GitHub.
 
 ## Production versus repair
 
@@ -24,7 +26,7 @@ A failed/unknown command with identical command/project/input/toolkit fingerprin
 
 Opening sample <=60s and full candidate both render in the current Notion environment. Existing same-environment, consent, single-sample/single-candidate and duration checks stay mandatory. This maintenance did not render an episode.
 
-For state-workflow projects, the existing successful owner preview-acceptance consumer immediately writes OPENING_SAMPLE_ACCEPTED and a checkpoint; the existing committed delivery consumer writes CANDIDATE_COMMITTED and a checkpoint AFTER all original whole-candidate and duration checks. Explicit state mark of acceptance also requires owner message and actual --evidence, but the state itself is never media approval. Old projects without STATE.json are not migrated. Failures after an acceptance receipt preserve it; repair checkpoint storage, do not re-render/re-accept to erase it. CHECKPOINT_STATUS.json gives the local zip; the agent still attaches the zip to Notion, subject to the >20MB report and latest-two policy.
+For state-workflow projects, the existing successful owner preview-acceptance consumer immediately writes OPENING_SAMPLE_ACCEPTED and a checkpoint; the existing committed delivery consumer writes CANDIDATE_COMMITTED and a checkpoint AFTER all original whole-candidate and duration checks. Explicit state mark of acceptance also requires owner message and actual --evidence, but the state itself is never media approval. Old projects without STATE.json are not migrated. Failures after an acceptance receipt preserve it; repair checkpoint storage, do not re-render/re-accept to erase it. CHECKPOINT_STATUS.json gives the local zip; persist finished work in GitHub in accordance with the current storage rule. Preserve historical evidence.
 
 ## Lightweight code-owned telemetry (P3)
 

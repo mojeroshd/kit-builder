@@ -1,5 +1,5 @@
 ## V30.2 owner-audio precedence
-For new channel work, use OWNER_AUDIO.md (canonical RULES/owner-audio.md): owner-manual default, tolerant-anchor@1, hash-bound owner listening reviewed-estimate@1. Legacy paths below remain compatibility only. No external compute/storage; renders stay inside the current Notion environment.
+For new channel work, use OWNER_AUDIO.md (canonical RULES/owner-audio.md): owner-manual default, tolerant-anchor@1, hash-bound owner listening reviewed-estimate@1. Legacy paths below remain compatibility only. External AI provider APIs are allowed for audio only: Gemini TTS and Groq or OpenAI Whisper ASR, on the free tier only, with each run subject to the existing consent, request-cap and journal gates. Send only the minimum needed data: narration text for TTS and ASR derivative audio for ASR. All other external compute or storage is forbidden: no cloud rendering, no external hosting, and no storing project files or handoffs outside the sandbox and GitHub.
 
 # AUDIO_SYNC — narrator ↔ Remotion timing contract
 
