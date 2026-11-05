@@ -57,20 +57,29 @@ Owner facts and standing rules:
 - Key insight: U.S. federal documents are public domain: Buna patents (Google Patents), the 1942 Truman Committee hearings, and the 1942 DOJ antitrust case against Standard Oil. These fill the missing document layer.
 
 ## 6. RIGHT NOW
-- Goal: a simple, repeatable kit, not any single episode. Proven by short end-to-end rehearsals with docs/FRICTION_LOG.md; every friction gets a root fix, then rehearse again until there is none.
-- Kit Builder: automatic audio route is the default (ece088e). Rehearsal RUN-20261105-teapot-dome-leases-e3 (EDITORIAL_TEST) is in research; owner-supplied transcript intake with origin labels added; project state stored as a private pre-release (project-<run_key>).
-- Studio: v8 text system (1b3ff02), AGENTS.md (28ae8c9), Motion Part 1 document recipes (68ff341, pre-release test-v9). Repeatability audit (33041dd): 30 EP2-specific assumption groups, 12 undocumented manual steps, 5 fixes; fix 1 (intake for any verified Release) in progress.
-- EP2 is a frozen test bed (Release ep2-handoff-v2); its working project was lost because it lived only on the owner's disk; ND-01 stays a known defect.
-- Owner review of test-v9: acceptable as an MVP; some motion too fast; map route labels not at the route ends. Advisor review adds: the arc bows the wrong way, modern borders in a 1930s story, no direction of flow, too wide a frame, low land/sea contrast, oversized markers, a redundant label. Quality about 8/10 on stills.
-- Open, in order:
-  1. Finish the Kit Builder rehearsal and fix every logged friction at the root.
-  2. Studio repeatability fixes 1-5, then the channel compliance matrix and design-review rubric, then Studio's side of the rehearsal on the new handoff.
-  3. Session ledger and the fixed report format in both AGENTS.md files.
-  4. Automatic competitor analysis: Gemini reads the public YouTube URL, comments via the YouTube Data API; owner paste stays a fallback.
-  5. Motion Part 2: explanatory recipes (honest-scale timeline, cause chain, money flow, split compare), period map with great-circle routes and labels at route ends, one motion clock with speed limits, easing rules and word-locked beats.
-  6. Kit Builder: retire the legacy in-kit renderer with evidence (git tag first), guard against committing checkpoint ZIPs, word-safe chunk cuts.
-  7. Studio: ASSETS.json cleanup, exact author check, review the npm advisories without blind upgrades.
-  8. Before publishing: Gemini TTS commercial terms, YouTube AI disclosure, mass-produced content policy.
+
+### 5. Exact current state (verified unless marked)
+Kit Builder main:
+- ece088e automatic audio route default (live proof: 15.12 s, 31 words, 100% coverage, 3 checkpoints confirmed by owner). fdea51d groq_whisper (known-good EP2 excerpt: 100% coverage, median start diff 0.000 s, max 0.560 s). Shared honest User-Agent (Cloudflare 1010 fix). Journal records exact HTTP status.
+- 623bdb3 docs/CHANNEL.md + AGENTS.md + 27 legacy files marked; c1ead75 docs-handoff-2; cec89da owner decisions (goal, secrets per chat, durable project state, EP2 frozen); ec76e7f owner-supplied transcript intake with origin labels (acceptance 594 passed; legacy unchanged).
+- Rehearsal RUN-20261105-teapot-dome-leases-e3 (EDITORIAL_TEST approved; demand unproven). Project state in a private pre-release (project-<run_key>). YouTube quota used 406/1000 (consent budget 1,000 units). Audio consent for the rehearsal: up to 2 Gemini TTS + 2 Groq requests. Transcript of competitor video https://www.youtube.com/watch?v=UR-W98i0NVo ingested as owner_supplied. Research package passed its structural check. NOW WAITING for owner approval of the research brief (Appendix A, not yet sent).
+- FRICTION_LOG so far: demand gate, transcript gate (owner paste; root fix proposed: Gemini reads public YouTube URL + comments via YouTube API), consent re-asked within budget (rule now: consent is a budget), native-evidence gate contradiction (fixed by ec76e7f).
+Studio main:
+- 8334690 fresh-clone setup from README; 1b3ff02 v8 text system; 28ae8c9 AGENTS.md (secrets, push-first); 68ff341 Motion Part 1 (document recipes by visual_intent: push-in / scan directions; empty-frame check); pre-release https://github.com/mojeroshd/studio/releases/tag/test-v9; 33041dd repeatability audit (30 EP2-specific assumption groups, 12 undocumented manual steps, top 5 fixes); 26c5ff0 fix 1: intake for any verified Release (config: handoff -> source_repo, release_tag, asset_name; all else derived). Gates: 119 tests OK; evidence gate 37 entries (delta 71->37 explained: 19 headers removed, 15 deduplicated facts); frame gate 1,708 frames, min contrast 5.32.
+- Known gap A06: the gate does not yet compare the producer verifier output (files, shots, gaps) with the selected release's own expected values; EP2's "36 files, 81 shots, 1 gap" is still the only expectation.
+EP2: frozen test bed. Release ep2-handoff-v2, spec procedure at f2d13c9, producer pin 3e70d5c. Its working project is LOST (lived only on owner disk). ND-01 (B2_C11 unbounded claim) stays a documented known defect; branch ep2-nd01-fix closed unmerged.
+Owner review of test-v9: acceptable as MVP; some motion too fast; map route labels not at route ends. Advisor adds for S03 map: arc bows south (should follow great-circle direction), modern borders in a 1930s story, no flow direction, frame too wide, low land/sea contrast, oversized markers, redundant label; check whether the film-strip sprocket border is in the video. Advisor quality estimate ~8/10 on stills; motion still shallow (camera-direction variety only).
+
+### 6. Do this now, in order
+1. Owner sends Appendix A to Kit Builder (brief approval + Continental check). Then follow the rehearsal: review the script before the owner approves the Text Lock (check every claim against the ledger, period facts, length about 60 s); then listening checkpoints; then handoff Release.
+2. Owner sends Appendix B (session ledger + report format) to Studio now; later the same prompt to Kit Builder when its current task ends.
+3. When Kit Builder is between tasks: Appendix C (advisor-durable; owner attaches the three skill files).
+4. Studio repeatability fixes 2-5 (write each as one prompt): fix 2 shot plan and test-stretch selection generated per handoff, plus A06 (expected verifier values derived from the selected release); fix 3 documented asset/evidence/scan registration procedure (an agent procedure or skill); fix 4 remove EP2 texts, map and facts from the renderer (all data-driven); fix 5 blocked-shot handling and release publishing docs, version/resolution/sheet limits.
+5. Then Appendix D (channel compliance matrix + design-review rubric skill) for Studio.
+6. Then Studio's side of the rehearsal on the new handoff Release; log friction; fix at root; rehearse again.
+7. Later, in order: automatic competitor analysis (Gemini YouTube URL + comments); Motion Part 2 (explanatory recipes: honest-scale timeline, cause chain, money flow, split compare; period map with great-circle route and labels at route ends; one motion clock with speed caps, easing rules, word-locked beats 0.4-1.2 s); Kit Builder: retire the legacy in-kit renderer with evidence (git tag first), guard against committing ZIPs, word-safe chunk cuts; Studio: ASSETS.json cleanup, exact author check, npm advisories (12 high, Zod chain) without blind upgrades; before publishing: Gemini TTS commercial terms, YouTube AI disclosure and mass-produced content policy.
+
+Appendix C (advisor-durable) is DONE at 476c0c9. The item above is retained from the attached handoff; it is no longer pending.
 
 ## 7. Next steps after v4
 
@@ -142,6 +151,10 @@ Still unanswered by the owner: monthly budget and video language. Ask when they 
 - Audit repeatability before the first new handoff: Studio had 30 EP2-specific assumption groups and 12 undocumented manual steps.
 - During the setup phase the owner keeps the same tokens; a secret pasted once per chat lives in a 0600 file outside the repo.
 - When a rule changes, name every place the old wording lives, or require find-and-replace-all.
+- Keep a session ledger per branch.
+- For owner-supplied secret placeholders, say what a valid value looks like.
+- Use at most 3 text groups; fades <= 0.5 s; check contrast on settled frames.
+- EP2 timing was real Groq Whisper (98.94% coverage); "estimated/UNVERIFIED" means not yet listened, not guessed.
 
 ## 9. Historical archives (not active project state)
 KB_K25_part1.zip + KB_K25_part2.zip + SHA256.txt (full old Kit Builder), KB_K23 parts, EP2_HANDOFF_K25.zip (historical sample only; not used by Studio), and the old Studio EP2_KIT_C3 (pinned Shell 152 environment, legacy goldens, probe work) plus SHELL152. The old Studio is retired; do not resume it.
