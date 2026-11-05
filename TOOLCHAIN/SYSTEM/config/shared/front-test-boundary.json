@@ -17551,6 +17551,30 @@
       "path": "tests/test_groq_provider.py",
       "status": "active",
       "reason": "Gemini provider errors and credential redaction regression"
+    },
+    {
+      "id": "test_groq_provider.Provider.test_journal_records_exact_success_for_both_providers",
+      "path": "tests/test_groq_provider.py",
+      "status": "active",
+      "reason": "Request journal preserves actual successful provider HTTP status"
+    },
+    {
+      "id": "test_groq_provider.Provider.test_journal_records_http_errors_without_retry_or_secrets",
+      "path": "tests/test_groq_provider.py",
+      "status": "active",
+      "reason": "Request journal preserves error status without retry or secret leakage"
+    },
+    {
+      "id": "test_groq_provider.Provider.test_journal_keeps_received_status_if_response_body_fails",
+      "path": "tests/test_groq_provider.py",
+      "status": "active",
+      "reason": "Request journal retains HTTP status when response body fails"
+    },
+    {
+      "id": "test_groq_provider.Provider.test_journal_unknown_without_http_response_and_records_redirect",
+      "path": "tests/test_groq_provider.py",
+      "status": "active",
+      "reason": "Request journal distinguishes missing response and redirect status"
     }
   ],
   "research_pytest_root": "tests/role_tests/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/tests",

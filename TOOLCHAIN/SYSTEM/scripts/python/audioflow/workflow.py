@@ -259,18 +259,29 @@ def guarded_transport(work, binding, operation, send, logical_identity=None, sco
     def transport(url,headers,body):
         if scope_context is not None and url!='https://generativelanguage.googleapis.com/v1beta/interactions':raise Blocked('Observation destination differs from exact approved TTS route')
         if state['status'] not in ('NOT_SENT','RETRY_AUTHORIZED'):raise Blocked('One external request per attempt; no automatic retry')
-        def prepare():
-            state['attempts'].append({'number':len(state['attempts'])+1,'status':'RECONCILIATION_REQUIRED','dispatch_binding':binding})
-            state['status']='RECONCILIATION_REQUIRED'
+        def persist():
             atomic_json(path,state)
             with path.open('rb') as journal:os.fsync(journal.fileno())
             directory=os.open(path.parent,os.O_RDONLY)
             try:os.fsync(directory)
             finally:os.close(directory)
+        def prepare():
+            state['attempts'].append({'number':len(state['attempts'])+1,'status':'RECONCILIATION_REQUIRED','dispatch_binding':binding,'http_status':None})
+            state['status']='RECONCILIATION_REQUIRED'
+            persist()
+        def record_status(code):
+            attempt=state['attempts'][-1]
+            if attempt['http_status'] is not None and attempt['http_status']!=code:
+                raise Blocked('Conflicting HTTP statuses for one request; reconcile explicitly')
+            if attempt['http_status'] is None:
+                attempt['http_status']=code
+                persist()
         request_id=fingerprint(logical_identity if logical_identity is not None else {'binding':original_binding,'operation':operation})
         try:
-            return accounting.dispatch(scope_context,request_id,path,prepare,lambda:send(url,headers,body))
+            with providers.capture_http_status(record_status):
+                return accounting.dispatch(scope_context,request_id,path,prepare,lambda:send(url,headers,body))
         except providers.ProviderHTTPFailure as exc:
+            if state['attempts'][-1]['http_status'] is None:record_status(exc.code)
             # Authentication/authorization rejection before processing is recorded
             # as no cost, but does not authorize a retry or release this attempt.
             token=headers.get('Authorization','').removeprefix('Bearer ')

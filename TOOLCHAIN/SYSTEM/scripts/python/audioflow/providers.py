@@ -1,8 +1,26 @@
 """Explicit provider adapters. Stdlib cloud transport; optional local ASR, no auto-install."""
 from __future__ import annotations
 import base64, io, json, re, secrets, urllib.error, urllib.request, wave
+from contextlib import contextmanager
+from contextvars import ContextVar
 from pathlib import Path
 from .core import Blocked, canonical, local, sha, validate_words, pcm_wav_info
+
+_http_status_sink = ContextVar('audioflow_http_status_sink', default=None)
+
+@contextmanager
+def capture_http_status(sink):
+    """Bind response status reporting to this request, without changing adapters."""
+    token = _http_status_sink.set(sink)
+    try:
+        yield
+    finally:
+        _http_status_sink.reset(token)
+
+def _record_http_status(code):
+    sink = _http_status_sink.get()
+    if sink is not None and type(code) is int and 100 <= code <= 599:
+        sink(code)
 
 class ProviderHTTPFailure(Blocked):
     def __init__(self, code, message):
@@ -10,7 +28,9 @@ class ProviderHTTPFailure(Blocked):
         super().__init__('Provider HTTP failure '+str(code)+': '+message+'; no retry or estimated fallback')
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self,*args,**kwargs):raise Blocked('Credentialed requests must not redirect')
+    def redirect_request(self,req,fp,code,msg,headers,newurl):
+        _record_http_status(code)
+        raise Blocked('Credentialed requests must not redirect')
 
 def product_user_agent():
     # Use the shipped release identifier rather than impersonating a browser or
@@ -31,10 +51,15 @@ def request(url,headers,body,timeout=240,max_bytes=128*1024*1024):
     opener=urllib.request.build_opener(NoRedirect())
     try:
         with opener.open(req,timeout=timeout) as response:
+            status = getattr(response,'status',None)
+            if status is None and callable(getattr(response,'getcode',None)):
+                status = response.getcode()
+            _record_http_status(status)
             raw=response.read(max_bytes+1)
             if len(raw)>max_bytes:raise Blocked('Provider response exceeded configured safety limit')
             return raw
     except urllib.error.HTTPError as e:
+        _record_http_status(e.code)
         if url in ('https://api.groq.com/openai/v1/audio/transcriptions',
                    'https://generativelanguage.googleapis.com/v1beta/interactions'):
             raw=e.read(65537)
