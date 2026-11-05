@@ -51,3 +51,7 @@ Record lessons with symptom, root cause, remedy, evidence, and limits. Turn them
 - [Handoff specification](HANDOFF_SPEC.md)
 - [Toolchain rules](TOOLCHAIN/RULES/)
 - [Advisor handoff](docs/ADVISOR_HANDOFF.md)
+
+New advisor? Start at docs/ADVISOR_START.md.
+
+Agent skills: docs/agent-skills/.
