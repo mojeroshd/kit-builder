@@ -23,7 +23,7 @@ def fixture_tts_audio(blobs):
 class AudioFlow(unittest.TestCase):
  def setUp(self):
   self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.root=Path(self.tmp.name)
-  self.env=patch.dict(os.environ,{},clear=True);self.env.start();self.addCleanup(self.env.stop)
+  self.env=patch.dict(os.environ,{'PATH':os.environ.get('PATH','')},clear=True);self.env.start();self.addCleanup(self.env.stop)
   for target in ['socket.socket.connect','socket.socket.connect_ex','socket.create_connection']:
    guard=patch(target,side_effect=AssertionError('Offline AudioFlow tests must not contact providers'));guard.start();self.addCleanup(guard.stop)
   self.cfg={'schema_version':'audioflow.project.v1','project_id':'botany-demo','run_key':'demo-1','language':'en','fps':30,'spans_file':'spans.json','workspace':'.audioflow',

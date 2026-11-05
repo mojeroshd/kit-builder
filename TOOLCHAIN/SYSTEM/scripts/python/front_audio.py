@@ -63,3 +63,30 @@ def confirm(root,message=None,results=None,all_pass=False,timing_report=None):
  report={'schema':'timeledger.owner-listening-source.v1','timing_json_sha256':sha(raw_timing.read_bytes()),'master_audio_sha256':sha(master.read_bytes()),'verbatim_owner_message':message,'origin':'actual manual checkpoint answer, converted to existing timing report contract; not automatic or authenticated review','checkpoints':[{**q,'owner_result':normalized[q['id']]['result'],'review_status':'ok' if normalized[q['id']]['result']=='PASS' else 'off','offset_seconds':normalized[q['id']].get('offset_seconds',0)} for q in cps]}
  raw=encode(report);folder='FRONT/listening-'+sha(raw);publish_dir(root/folder,{'timing_report.json':raw})
  return O.confirm(root,message=message,timing_report=root/folder/'timing_report.json')
+
+
+def asr_plan(root, package, config):
+ from audioflow import groq_acquisition as GA, owner_audio as O
+ root=Path(root);c=project(root)
+ O._state_ok(root,{'WAITING_OWNER_AUDIO'})
+ cfg=load(safe(root,config));master=safe(root,package+'/narration_master.wav')
+ safe(root,'AUDIO_HANDOFF/NARRATION_EXPORT.json')
+ import workflow_state as W
+ fps=O._fps(root,c.get('host','04_REMOTION_EPISODE')); tolerance=W.policy()['alignment'].get('frame_tolerance',1)
+ return GA.plan(master,cfg,c.get('language','en'),fps=fps,frame_tolerance=tolerance)
+
+def asr_run(root,package,config,confirm):
+ from audioflow import groq_acquisition as GA
+ from audioflow.core import atomic_bytes
+ root=Path(root);c=project(root);expected=asr_plan(root,package,config)
+ require(confirm==expected['consent_sha256'],'Exact current ASR plan consent hash required')
+ target=safe(root,package+'/words.json',False)
+ require(not target.exists(),'Existing owner words must not be overwritten')
+ master=safe(root,package+'/narration_master.wav');cfg=load(safe(root,config))
+ work=safe(root,'FRONT/asr-work',False)
+ result=GA.acquire(master,cfg,c.get('language','en'),work,confirm,fps=expected['fps'],frame_tolerance=expected['frame_tolerance'])
+ require(result['audio_sha256']==sha(master.read_bytes()),'Master changed during acquisition')
+ atomic_bytes(target,encode(result),replace=False)
+ return {'status':'WORDS_ACQUIRED_UNVERIFIED','words_file':str(target.relative_to(root)),
+         'master_sha256':result['audio_sha256'],'word_count':len(result['words']),
+         'requests_maximum':expected['external_requests'][0]['maximum_requests'],'alignment_status':'UNVERIFIED'}

@@ -63,7 +63,7 @@ def main(argv=None):
    if h.returncode:handoff_result['status']='FAIL'
  report={'scope':'Full legacy suite' if a.legacy else 'Owner-approved Phase 1 acceptance','suite_boundary':'SYSTEM/config/shared/front-test-boundary.json','selection_changes_after_failures':False,'reports':reports,'legacy_quarantined':sum(x['status']!='active' for x in registry['tests']),'handoff':handoff_result}
  for k in ('ran','failures','errors','skipped'):report[k]=sum(x[k] for x in reports)
- report['successful']=all(x['successful'] for x in reports) and (a.legacy or (len(reports)==13 and handoff_result.get('status')=='PASS'))
+ report['successful']=all(x['successful'] for x in reports) and (a.legacy or (len(reports)==len(ACCEPTED)+1 and handoff_result.get('status')=='PASS'))
  target=Path(a.out) if a.out else ROOT/'.build/front-test-results'/ (datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')+'.json')
  target.parent.mkdir(parents=True,exist_ok=True);target.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
  print(json.dumps({**{k:report[k] for k in ('scope','ran','failures','errors','skipped','successful')},'suites':len(reports),'suites_passed':sum(x['successful'] for x in reports),'handoff':handoff_result,'report':str(target)}))

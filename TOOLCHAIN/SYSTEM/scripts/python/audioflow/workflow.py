@@ -105,7 +105,21 @@ def make_plan(project,audio=None):
         providers.validate_tts_config(tts)
         if any(len(s['text'])>tts['max_characters_per_request'] for s in tts_turns(project)):raise Blocked('A source turn exceeds the explicitly configured TTS limit')
         requests.append({'operation':'synthesis','provider':'gemini_interactions_tts','destination':'generativelanguage.googleapis.com','maximum_requests':len(tts_turns(project)),'text_characters':sum(len(s['text']) for s in tts_turns(project)),'model':tts['model'],'voice':tts['voice'],'secret_env_name':tts['api_key_env']})
-    if align['provider']=='openai_whisper':
+    groq_plan=None
+    if align['provider']=='groq_whisper':
+        from . import groq_acquisition as GA
+        gcfg={k:v for k,v in align.items() if k!='max_requests'}
+        candidate=audio_path or (local(project['workspace'],frozen['file']) if frozen else None)
+        if candidate:
+            groq_plan=GA.plan(candidate,gcfg,cfg['language'],fps=cfg['fps'])
+            requests.extend(groq_plan['external_requests'])
+            if align.get('max_requests') is not None and len(groq_plan['derivative']['chunks'])>align['max_requests']:
+                raise Blocked('ASR chunks exceed the explicit request cap; no request sent')
+        else:
+            cap=align.get('max_requests')
+            if type(cap) is not int or cap<1:raise Blocked('Select an explicit ASR request cap before new synthesis; no request sent')
+            requests.append({'operation':'word_ASR','provider':'groq_whisper','destination':'api.groq.com','maximum_requests':cap,'model':'whisper-large-v3','secret_env_name':align['api_key_env'],'data':'lossless 16 kHz mono ASR derivative only'})
+    elif align['provider']=='openai_whisper':
         if not align.get('api_key_env'):raise Blocked('ASR secret env name required')
         if audio_path and audio_path.stat().st_size>25_000_000:raise Blocked('Cloud ASR has a 25 MB input limit')
         requests.append({'operation':'word_ASR','provider':'openai_whisper','destination':'api.openai.com','maximum_requests':1,'model':'whisper-1','secret_env_name':align['api_key_env']})
@@ -125,6 +139,7 @@ def make_plan(project,audio=None):
           'external_requests':requests,'alignment_provider':align['provider'],'cost':'Provider billing applies; no price is guessed. Explicit command authorizes up to the listed requests. Cache reuse may lower actual requests.',
           'local_optional_dependencies':'ffprobe for non-WAV; installed faster-whisper + local model only when selected',
           'automatic_retry':False,'automatic_audio_retiming':False,'automatic_production_approval':False,'publish_ready':False}
+    if groq_plan is not None:plan['groq_asr_plan']=groq_plan
     if duration_sha is not None:plan['duration_plan_sha256']=duration_sha
     plan['consent_sha256']=fingerprint(plan);return plan
 
@@ -253,7 +268,17 @@ def guarded_transport(work, binding, operation, send, logical_identity=None, sco
             try:os.fsync(directory)
             finally:os.close(directory)
         request_id=fingerprint(logical_identity if logical_identity is not None else {'binding':original_binding,'operation':operation})
-        return accounting.dispatch(scope_context,request_id,path,prepare,lambda:send(url,headers,body))
+        try:
+            return accounting.dispatch(scope_context,request_id,path,prepare,lambda:send(url,headers,body))
+        except providers.ProviderHTTPFailure as exc:
+            # Authentication/authorization rejection before processing is recorded
+            # as no cost, but does not authorize a retry or release this attempt.
+            token=headers.get('Authorization','').removeprefix('Bearer ')
+            if exc.code in (401,403) and not (token and token in exc.provider_message):
+                state['attempts'][-1]['provider_error_verbatim']=exc.provider_message
+                state['attempts'][-1]['reconciliation']='NOT_PROCESSED_NO_COST'
+                atomic_json(path,state)
+            raise
     def commit():
         if state['status']!='RECONCILIATION_REQUIRED':raise Blocked('External request was not journaled')
         state['status']='CACHED';state['attempts'][-1]['status']='CACHED';atomic_json(path,state)
@@ -426,12 +451,17 @@ def process_master(project,plan,lock,master,private,send=None):
     # Preserve unaffected cloud/import cache keys: fixing local provenance must not force paid retranscription.
     if inputs['local_model_sha256'] is not None:cache_key['local_model_sha256']=inputs['local_model_sha256']
     dispatch_binding=fingerprint(cache_key)
-    if adapter['provider']=='openai_whisper':
+    if adapter['provider'] in {'openai_whisper','groq_whisper'}:
         cache_key['alignment']={k:v for k,v in adapter.items() if k!='api_key_env'}
     binding=fingerprint(cache_key)
     identity={'acquisition':fingerprint({'operation':'word_ASR','audio_sha256':lock['audio_sha256']}),'semantics':binding}
     if adapter['provider']=='openai_whisper':check_asr_replay(work,identity,dispatch_binding)
     cache=local(work,'asr-cache/'+binding+'.json')
+    if adapter['provider']=='groq_whisper' and cache.exists():
+        for _,row in asr_journals(work):
+            prior=row.get('logical_identity')
+            if row['status']!='CACHED' and (prior is None or prior['acquisition']==identity['acquisition']):
+                raise Blocked('RECONCILIATION_REQUIRED before reusing a completed ASR cache')
     # Pre-repair caches are safe only at their original exact dispatch key.
     if adapter['provider']=='openai_whisper' and not cache.exists():
         legacy=local(work,'asr-cache/'+dispatch_binding+'.json')
@@ -451,10 +481,19 @@ def process_master(project,plan,lock,master,private,send=None):
         elif adapter['provider']=='openai_whisper':
             transport,commit=guarded_transport(work,dispatch_binding,'word_ASR',send or providers.request,logical_identity=identity)
             words=providers.openai_words(master,adapter,cfg['language'],private[adapter['api_key_env']],transport)
+        elif adapter['provider']=='groq_whisper':
+            from . import groq_acquisition as GA
+            gcfg={k:v for k,v in adapter.items() if k!='max_requests'}
+            gplan=GA.plan(master,gcfg,cfg['language'],fps=cfg['fps'])
+            if plan.get('groq_asr_plan') is not None and plan['groq_asr_plan']!=gplan:raise Blocked('ASR derivative changed after plan consent')
+            cap=next(r['maximum_requests'] for r in plan['external_requests'] if r['operation']=='word_ASR' and r['provider']=='groq_whisper')
+            if len(gplan['derivative']['chunks'])>cap:raise Blocked('ASR chunks exceed the consented request cap; no request sent')
+            acquired=GA._acquire_locked(master,gcfg,cfg['language'],work,gplan['consent_sha256'],private[adapter['api_key_env']],fps=cfg['fps'],send=send)
+            words=acquired['words']
         else:words=providers.local_words(master,adapter,project['root'],cfg['language'])
         if alignment_inputs(project)!=inputs:raise Blocked('Alignment input identity changed during acquisition; no proposal or reusable cache accepted')
         validate_words(words,lock['duration_seconds'],allow_numeric_fragments=cfg.get('comparison_mode')=='token_decimal_v1')
-        observed={'alignment_inputs':inputs,'binding':binding,'audio_sha256':lock['audio_sha256'],'words_sha256':fingerprint(words),'words':words,'provider':adapter['provider'],'alignment_status':'UNVERIFIED','provider_origin_authenticity':'Code records the selected acquisition path, not independent speech review'}
+        observed={'alignment_inputs':inputs,**({'asr_derivative':acquired['asr_derivative']} if adapter['provider']=='groq_whisper' else {}),'binding':binding,'audio_sha256':lock['audio_sha256'],'words_sha256':fingerprint(words),'words':words,'provider':adapter['provider'],'alignment_status':'UNVERIFIED','provider_origin_authenticity':'Code records the selected acquisition path, not independent speech review'}
         atomic_json(cache,observed,replace=False)
         if adapter['provider']=='openai_whisper':commit()
     if alignment_inputs(project)!=inputs:raise Blocked('Alignment inputs changed; cached proposal cannot be reused')

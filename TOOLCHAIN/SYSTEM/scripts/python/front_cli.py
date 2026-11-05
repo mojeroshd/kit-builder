@@ -28,7 +28,7 @@ def parser():
  q=s.add_parser('handoff');q.add_argument('project');q.add_argument('--out',required=True)
  q=s.add_parser('restore');q.add_argument('archive');q.add_argument('--into',required=True);q.add_argument('--overwrite',action='store_true');q.add_argument('--research-db')
  q=s.add_parser('research');q.add_argument('action',choices=['plan','run','bind','status','reference']);q.add_argument('project');q.add_argument('--config');q.add_argument('--pack')
- q=s.add_parser('audio');q.add_argument('project');q.add_argument('action',choices=['export','intake','align','confirm']);q.add_argument('--package',default='OWNER_AUDIO');q.add_argument('--message');q.add_argument('--results');q.add_argument('--all-pass',action='store_true');q.add_argument('--timing-report')
+ q=s.add_parser('audio');q.add_argument('project');q.add_argument('action',choices=['export','intake','align','confirm','asr-plan','asr-run']);q.add_argument('--package',default='OWNER_AUDIO');q.add_argument('--message');q.add_argument('--results');q.add_argument('--all-pass',action='store_true');q.add_argument('--timing-report');q.add_argument('--asr-config');q.add_argument('--confirm-plan')
  return p
 
 def dispatch(a):
@@ -68,6 +68,14 @@ def dispatch(a):
    if a.action=='intake':
     from front_audio import intake
     result=intake(root,a.package)
+   elif a.action=='asr-plan':
+    from front_audio import asr_plan
+    require(a.asr_config,'--asr-config required')
+    return asr_plan(root,a.package,a.asr_config)
+   elif a.action=='asr-run':
+    from front_audio import asr_run
+    require(a.asr_config and a.confirm_plan,'--asr-config and --confirm-plan required')
+    result=asr_run(root,a.package,a.asr_config,a.confirm_plan)
    elif a.action=='align':result=O.align(root)
    else:
     from front_audio import confirm

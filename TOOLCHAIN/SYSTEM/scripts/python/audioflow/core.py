@@ -104,8 +104,12 @@ def load_project(path):
     if not isinstance(aliases,dict) or any(not isinstance(k,str) or not k or not isinstance(v,str) or not v for k,v in aliases.items()):raise Blocked('Comparison aliases must explicitly map nonempty source phrases to spoken text')
     if cfg.get('comparison_mode','legacy') not in {'legacy','token_decimal_v1'}:raise Blocked('Unknown comparison mode')
     align=cfg.get('alignment',{})
-    if not isinstance(align,dict) or align.get('provider') not in {'words_import','faster_whisper_local','openai_whisper'}:raise Blocked('Explicit supported alignment adapter required')
+    if not isinstance(align,dict) or align.get('provider') not in {'words_import','faster_whisper_local','openai_whisper','groq_whisper'}:raise Blocked('Explicit supported alignment adapter required')
     if align['provider']=='openai_whisper' and align.get('model')!='whisper-1':raise Blocked('This adapter only supports whisper-1 word timestamps; use another tested adapter for another model')
+    if align['provider']=='groq_whisper':
+        from .groq_acquisition import _config
+        _config({k:v for k,v in align.items() if k!='max_requests'},cfg['language'])
+        if 'max_requests' in align and (type(align['max_requests']) is not int or align['max_requests']<1):raise Blocked('Explicit positive ASR request cap required')
     cues=cfg.get('cues',[])
     if not isinstance(cues,list):raise Blocked('Project cues must be an explicit list')
     cueids=set()

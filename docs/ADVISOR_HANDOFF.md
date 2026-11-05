@@ -74,9 +74,11 @@ Behaviour rules (owner's standing preferences):
   3. Studio: pick visuals from the handoff's per-shot visual intent (S04, S09, S10, S12 are weak matches); clean ASSETS.json metadata (empty or wrong license_url, truncated descriptions); replace the heuristic person-name check with an exact comparison against the author field.
 
 ## 7. Next steps after v4
+
+External AI provider APIs are allowed for audio only: Gemini TTS and Groq or OpenAI Whisper ASR, on the free tier only, with each run subject to the existing consent, request-cap and journal gates. Send only the minimum needed data: narration text for TTS and ASR derivative audio for ASR. All other external compute or storage is forbidden: no cloud rendering, no external hosting, and no storing project files or handoffs outside the sandbox and GitHub.
 1. If ~7/10: freeze the visual rules and make "asset sourcing + shot plan" a standard Studio step (a documented command that reads the handoff package). Research ready-made tools for each remaining gap (word-level captions: @remotion/captions; transitions; map styling) before writing code.
 2. Phase 1: one real NEW topic end to end (fixes the transcript-gate gap). Ask the owner for the topic.
-3. A full-episode render (watch RAM: 4 GB; use concurrency 1 or 2, and --disallow-parallel-encoding if needed; consider cloud rendering only if local fails).
+3. A full-episode render (watch RAM: 4 GB; use concurrency 1 or 2, and --disallow-parallel-encoding if needed).
 4. Publishing checklist: YouTube "inauthentic/mass-produced content" policy (each video needs real narrative value), AI disclosure for realistic synthetic media, music licensing (YouTube Audio Library), asset credits in the description, ElevenLabs paid plan for commercial voice use, Remotion license (free for teams of 3 or fewer; otherwise about $100/month, Automators plan).
 Still unanswered by the owner: monthly budget and video language. Ask when they matter.
 

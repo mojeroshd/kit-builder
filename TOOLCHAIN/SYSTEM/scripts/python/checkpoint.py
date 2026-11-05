@@ -5,8 +5,7 @@ create  : zip + CHECKPOINT_MANIFEST.json (SHA-256 of every file). Excludes rebui
           master WAV (only its SHA-256/duration are recorded). Keeps the latest N per episode.
 restore : verifies every hash (and the master WAV if supplied), refuses on any mismatch,
           restores files and prints the compact status line.
-Storage : the zip is attached by the agent to the Notion page "TimeLedger checkpoints"
-          (only location proven to survive a fresh chat); local store LEDGER_CHECKPOINT_DIR.
+Storage : keep the zip in the sandbox or GitHub only; local store LEDGER_CHECKPOINT_DIR.
 """
 from __future__ import annotations
 import argparse, contextlib, datetime, hashlib, io, json, os, re, shutil, sys, tempfile, zipfile
@@ -101,7 +100,7 @@ def create(project, stage, store=None):
         res.update({'status': 'CREATED_OVERSIZE', 'attachable': False, 'sha256': hashlib.sha256(out.read_bytes()).hexdigest(), 'largest_files': [{'file': n, 'mb': round(s / 1e6, 2)} for s, n in big]})
         res['line'] = 'CHECKPOINT CREATED_OVERSIZE (%.1f MB > %.0f MB): saved and hashed; use separate handoff; largest: %s' % (size_mb, limit, ', '.join('%s %.1fMB' % (n, s / 1e6) for s, n in big[:3]))
     else:
-        res['line'] = 'Checkpoint saved: %s (%.2f MB). Attach it to the Notion page "TimeLedger checkpoints" and remove older ones there (keep latest %d).' % (name, size_mb, keep)
+        res['line'] = 'Checkpoint saved: %s (%.2f MB). Persist finished work in GitHub; do not store project files or handoffs elsewhere (keep latest %d locally).' % (name, size_mb, keep)
     return res
 
 def restore_script_binding(data):
@@ -238,7 +237,7 @@ def latest(store=None):
 
 RESUME = """RESUME PROCEDURE (fixed; do not re-read kit docs or rediscover the repository)
 1. Restore latest checkpoint: python run.py checkpoint restore {zip} [--audio narration_master.wav]
-   (after a fresh chat: fetch the newest zip from the Notion page "TimeLedger checkpoints" first)
+   (after a fresh chat: locate the newest checkpoint in the sandbox or GitHub)
 2. Quiet setup:              python run.py setup --quiet
 3. Compact status:           python run.py workflow start PROJECT --compact
 4. Continue from next_safe_action only."""

@@ -114,7 +114,7 @@ class AudioFlow(AudioFlowFixture):
   pr,env,calls,send,plan,a=self.cloud();self.assertNotIn('FAKE_TEST_ONLY',json.dumps(plan))
  def test_asr_transport_request(self):
   pr,env,calls,send,plan,a=self.cloud();w.run(pr,a,env,plan['consent_sha256'],send)
-  self.assertEqual(len(calls),1);self.assertIn(b'verbose_json',calls[0][2]);self.assertIn(b'timestamp_granularities[]',calls[0][2]);self.assertIn(b'whisper-1',calls[0][2]);self.assertIn(self.audio.read_bytes(),calls[0][2])
+  self.assertEqual(len(calls),1);self.assertIn(b'verbose_json',calls[0][2]);self.assertIn(b'timestamp_granularities[]',calls[0][2]);self.assertIn(b'whisper-1',calls[0][2]);self.assertNotIn(self.audio.read_bytes(),calls[0][2]);self.assertIn(b'fLaC',calls[0][2])
  def test_artifacts_never_contain_fake_key(self):
   pr,env,calls,send,plan,a=self.cloud();w.run(pr,a,env,plan['consent_sha256'],send)
   for f in pr['workspace'].rglob('*'):

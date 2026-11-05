@@ -1,0 +1,63 @@
+{
+  "schema": "kit-builder.live-check-excerpt-journal.v1",
+  "status": "ACQUIRED_UNVERIFIED",
+  "owner_authorization": "one further Groq request, three total; current chat",
+  "original_master_sha256": "f082dc734c22652f0281efa22b2d43212c224c9a27148b7be6044c1962d90f6a",
+  "excerpt_source": "tests/fixtures/ep2/audio/owner/narration_master.wav",
+  "timing_source": "tests/fixtures/ep2/04_REMOTION_EPISODE/src/data/words.json",
+  "timing_source_sha256": "ec4f0b8d40227506c0dc4df6746d4369b6e4bbbb0371e23860e71ddac1c1feea",
+  "start_seconds": 0,
+  "end_seconds": 61.06,
+  "start_sample": 0,
+  "end_sample": 1465440,
+  "master_sample_rate": 24000,
+  "sentence_final_word": "itself.",
+  "sentence_final_word_start_seconds": 59.64,
+  "sentence_final_word_end_seconds": 60.6,
+  "next_word": "The",
+  "next_word_start_seconds": 61.06,
+  "boundary_rule": "take through the silence after the sentence, ending at the stored next-word start; no stored word interval straddles the boundary",
+  "acoustic_check": "ffmpeg silencedetect noise=-40dB:d=0.10 on 59\u201362s: silence 60.1955\u201361.066667s",
+  "excerpt_sha256": "a29cf7d6205316bfe459f10dadf06c3b1e5f585dc21d5b8b858c1a4b20f4a14b",
+  "consent_plan_sha256": "0309c320657aded581b01bee1cdbb47a182759732157f370eddc43468000a292",
+  "derivative": {
+    "master_sha256": "a29cf7d6205316bfe459f10dadf06c3b1e5f585dc21d5b8b858c1a4b20f4a14b",
+    "derivative_sha256": "fbcef0da259c47084960c04051e13c933dc40d853fd46b01e1137b1266dec760",
+    "sample_rate": 16000,
+    "channels": 1,
+    "codec": "flac",
+    "samples": 976960,
+    "chunks": [
+      {
+        "sha256": "fbcef0da259c47084960c04051e13c933dc40d853fd46b01e1137b1266dec760",
+        "start_sample": 0,
+        "end_sample": 976960,
+        "offset_seconds": 0.0,
+        "bytes": 1016755
+      }
+    ]
+  },
+  "maximum_new_requests": 1,
+  "previous_requests": 2,
+  "pre_dispatch_journal_sha256": "a201bdf34d83e2addb9c084881b69fb9a7e8428e251a2a9a0f86cfc1101548ec",
+  "request_journal": "docs/audit/groq-whisper-corrected-request-journal.json",
+  "request_journal_sha256": "995ddd9d1792b65d3df2846d4bcdaf8c2dc9da6fdae0703282c890c468fc0a46",
+  "provider_response": "docs/audit/groq-whisper-corrected-response.json",
+  "provider_response_sha256": "facd25b41a310bb271862ad2aa777d0e49e703601372d5286683214a8166d67c",
+  "words_result": "docs/audit/groq-whisper-corrected-words.json",
+  "words_result_sha256": "8a3a86591684641698868f7f2d99b3a8806d132820ed11878e6691cdebbce5d7",
+  "request_attempts_this_excerpt": 1,
+  "all_live_check_requests": 3,
+  "timestamp_validation": "PASS",
+  "production_ready": false,
+  "comparison": {
+    "reference_word_entries": 156,
+    "returned_word_entries": 156,
+    "reference_tokens": 168,
+    "returned_tokens": 168,
+    "matched_tokens": 168,
+    "coverage_percent": 100.0,
+    "median_absolute_start_difference_seconds": 0.0,
+    "maximum_absolute_start_difference_seconds": 0.5599999999999987
+  }
+}
