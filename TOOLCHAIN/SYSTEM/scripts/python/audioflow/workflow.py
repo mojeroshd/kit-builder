@@ -94,12 +94,12 @@ def make_plan(project,audio=None):
     if not audio_path and not frozen and align['provider']=='openai_whisper':
         raise Blocked('Unbounded new TTS cannot preflight the 25 MB cloud ASR limit; select prepared local ASR, or explicitly acquire a master separately and inspect its exact size before choosing cloud ASR. No synthesis request sent.')
     if not audio_path and adopted is not None and not tts.get('synthesis_enabled'):
-        # Channel default is owner-supplied audio. Synthesis code is kept but disabled; no automatic fallback.
+        # Channel policy can explicitly disable synthesis; never fall back automatically.
         try:
             import workflow_state
             enabled=bool(workflow_state.policy().get('synthesis_enabled'))
         except (ImportError,ValueError,OSError):enabled=False
-        if not enabled:raise Blocked('Gemini synthesis is disabled for this channel (owner-supplied audio is the default). Use python run.py audio owner-export / owner-intake, or set tts.synthesis_enabled=true explicitly. No request sent.')
+        if not enabled:raise Blocked('Gemini synthesis is disabled for this channel. Use python run.py audio owner-export / owner-intake, or set tts.synthesis_enabled=true explicitly. No request sent.')
     if not audio_path:
         if len(tts_turns(project)) > 2:raise Blocked('At most two normal synthesis requests per approved plan; a third requires a separately scoped decision, not this route')
         providers.validate_tts_config(tts)
