@@ -1,8 +1,13 @@
 """Explicit provider adapters. Stdlib cloud transport; optional local ASR, no auto-install."""
 from __future__ import annotations
-import base64, io, json, secrets, urllib.error, urllib.request, wave
+import base64, io, json, re, secrets, urllib.error, urllib.request, wave
 from pathlib import Path
-from .core import Blocked, canonical, local, validate_words, pcm_wav_info
+from .core import Blocked, canonical, local, sha, validate_words, pcm_wav_info
+
+class ProviderHTTPFailure(Blocked):
+    def __init__(self, code, message):
+        self.code=code; self.provider_message=message
+        super().__init__('Provider HTTP failure '+str(code)+': '+message+'; no retry or estimated fallback')
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs):raise Blocked('Credentialed requests must not redirect')
@@ -15,7 +20,16 @@ def request(url,headers,body,timeout=240,max_bytes=128*1024*1024):
             raw=response.read(max_bytes+1)
             if len(raw)>max_bytes:raise Blocked('Provider response exceeded configured safety limit')
             return raw
-    except urllib.error.HTTPError as e:raise Blocked('Provider HTTP failure '+str(e.code)+'; no retry or estimated fallback') from None
+    except urllib.error.HTTPError as e:
+        if url=='https://api.groq.com/openai/v1/audio/transcriptions':
+            raw=e.read(65537)
+            if len(raw)>65536:raise Blocked('Provider HTTP failure '+str(e.code)+'; error body exceeds safety limit; no retry') from None
+            try:message=raw.decode('utf-8')
+            except UnicodeDecodeError:raise Blocked('Provider HTTP failure '+str(e.code)+'; non-UTF-8 provider error; no retry') from None
+            token=headers.get('Authorization','').removeprefix('Bearer ')
+            if token and token in message:raise Blocked('Provider HTTP failure '+str(e.code)+'; sensitive error withheld; no retry') from None
+            raise ProviderHTTPFailure(e.code,message) from None
+        raise Blocked('Provider HTTP failure '+str(e.code)+'; no retry or estimated fallback') from None
     except (urllib.error.URLError,TimeoutError,OSError):raise Blocked('Provider connection failed; no retry or estimated fallback') from None
 
 def validate_tts_config(cfg):
@@ -43,25 +57,39 @@ def gemini_tts(text,cfg,key,send=request):
     except Blocked as e:raise Blocked('TTS response was not a complete valid PCM WAV; '+str(e)) from None
     except (KeyError,TypeError,ValueError,AttributeError,wave.Error,EOFError):raise Blocked('TTS response was not a complete valid PCM WAV; no guessed header or resampling') from None
 
-def openai_words(audio,cfg,language,key,send=request):
-    if cfg.get('model')!='whisper-1':raise Blocked('This adapter requires whisper-1 word timestamps')
+def _whisper_words(audio, model, endpoint, language, key, send, allowed, expected_sha=None, master_sha=None):
+    """Shared OpenAI-compatible multipart transport and word-response parser."""
     p=Path(audio)
-    if p.stat().st_size>25_000_000:raise Blocked('Cloud ASR upload exceeds 25 MB; use local ASR or an explicit reviewed partitioning adapter')
-    if p.suffix.lower() not in {'.mp3','.mp4','.mpeg','.mpga','.m4a','.wav','.webm'}:raise Blocked('Audio format is unsupported by this ASR adapter')
+    if p.stat().st_size>=25_000_000:raise Blocked('Cloud ASR upload exceeds 25 MB; use local ASR or an explicit reviewed partitioning adapter')
+    if p.suffix.lower() not in allowed:raise Blocked('Audio format is unsupported by this ASR adapter')
+    audio_bytes=p.read_bytes()
+    if len(audio_bytes)>=25_000_000:raise Blocked('Cloud ASR upload exceeds 25 MB; no request sent')
+    if expected_sha is not None and (sha(audio_bytes)!=expected_sha or expected_sha==master_sha):
+        raise Blocked('ASR derivative identity mismatch or master upload refused')
     boundary='audioflow-'+secrets.token_hex(20);parts=[]
-    fields={'model':'whisper-1','response_format':'verbose_json','timestamp_granularities[]':'word'}
+    fields={'model':model,'response_format':'verbose_json','timestamp_granularities[]':'word'}
     if language!='auto':fields['language']=language
     for name,value in fields.items():
         parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{name}"\r\n\r\n{value}\r\n'.encode())
-    mime={'.wav':'audio/wav','.mp3':'audio/mpeg','.m4a':'audio/mp4','.mp4':'audio/mp4','.webm':'audio/webm'}.get(p.suffix.lower(),'audio/mpeg')
-    parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="file"; filename="narration{p.suffix.lower()}"\r\nContent-Type: {mime}\r\n\r\n'.encode()+p.read_bytes()+b'\r\n')
+    mime={'.wav':'audio/wav','.flac':'audio/flac','.mp3':'audio/mpeg','.m4a':'audio/mp4','.mp4':'audio/mp4','.webm':'audio/webm'}.get(p.suffix.lower(),'audio/mpeg')
+    parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="file"; filename="narration{p.suffix.lower()}"\r\nContent-Type: {mime}\r\n\r\n'.encode()+audio_bytes+b'\r\n')
     parts.append(f'--{boundary}--\r\n'.encode())
-    raw=send('https://api.openai.com/v1/audio/transcriptions',{'Authorization':'Bearer '+key,'Content-Type':'multipart/form-data; boundary='+boundary},b''.join(parts))
+    raw=send(endpoint,{'Authorization':'Bearer '+key,'Content-Type':'multipart/form-data; boundary='+boundary},b''.join(parts))
     try:
         doc=json.loads(raw);words=doc['words']
         if not isinstance(words,list) or not words:raise ValueError()
         return [{'word':w['word'],'start':w['start'],'end':w['end']} for w in words]
     except (KeyError,TypeError,ValueError):raise Blocked('ASR response has no valid word timestamps; no text-only or segment interpolation fallback') from None
+
+def openai_words(audio,cfg,language,key,send=request):
+    if cfg.get('model')!='whisper-1':raise Blocked('This adapter requires whisper-1 word timestamps')
+    return _whisper_words(audio,'whisper-1','https://api.openai.com/v1/audio/transcriptions',language,key,send,{'.mp3','.mp4','.mpeg','.mpga','.m4a','.wav','.webm'})
+
+def groq_words(derivative,cfg,language,key,send=request,*,master_sha256,derivative_sha256):
+    if cfg.get('model')!='whisper-large-v3':raise Blocked('Groq adapter requires whisper-large-v3 word timestamps')
+    if not all(isinstance(h,str) and re.fullmatch(r'[0-9a-f]{64}',h) for h in (master_sha256,derivative_sha256)):
+        raise Blocked('ASR master and derivative SHA-256 bindings are required')
+    return _whisper_words(derivative,'whisper-large-v3','https://api.groq.com/openai/v1/audio/transcriptions',language,key,send,{'.flac'},derivative_sha256,master_sha256)
 
 def local_readiness(cfg,root):
     """Explicit offline capability check; no install, download, audio or provider use."""
