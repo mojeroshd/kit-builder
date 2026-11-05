@@ -38,6 +38,7 @@ Baseline changes are recorded in kit-builder/docs/BASELINES.md.
 - Changes to a pinned baseline must prove that only the intended entries changed.
 - Visual assets: real, licensed, credited (ASSETS.json); period-accurate; never AI-generated images of real people or documents.
 - Agents do not write prompts for other agents; the technical advisor does.
+- Motion graphics and visual effects are wanted, but every motion must explain a narrated concept (numbers, splits, maps, timelines, document quotes). Purely decorative motion is removed.
 
 ## Lessons learned (one month)
 - Generating every scene from scratch in code produced fragile, low-quality video. Use ready templates filled with data, plus real assets.
