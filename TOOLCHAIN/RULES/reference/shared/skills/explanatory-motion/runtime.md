@@ -1,3 +1,5 @@
+> **LEGACY — retained in-kit role guidance, not the active Phase 1 front path.** Current creative and editorial direction: `docs/CHANNEL.md`.
+
 # Runtime integration
 
 Use `MotionStage`, `DepthSurface` and `MotionConnector` exported from `src/cinema`. They are native React/SVG components using existing Remotion and local Inter. Import `finiteProgress`/`settledTween` for exact endpoint animation. No new dependency or lockfile update is needed. Do not run npm install or remotion upgrade.
