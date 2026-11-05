@@ -1,3 +1,5 @@
+> **LEGACY — in-kit renderer/role workflow.** Current creative and editorial direction: `docs/CHANNEL.md`.
+
 # Canonical typography policy sources
 
 Edit these retained contracts here, then run `python run.py build`.

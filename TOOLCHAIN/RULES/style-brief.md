@@ -1,3 +1,5 @@
+> **LEGACY — retained in-kit role guidance, not the active Phase 1 front path.** Current creative and editorial direction: `docs/CHANNEL.md`.
+
 # TimeLedger style brief — motion craft only
 
 Original Twilio: CEP video SHA-256: `1315e1af52bb116e28db18b5412c7ce30a78eb43e7d8c1d70a224eb4afa1f747`.

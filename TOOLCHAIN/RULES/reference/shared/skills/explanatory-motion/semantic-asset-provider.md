@@ -1,3 +1,5 @@
+> **LEGACY — retained in-kit role guidance, not the active Phase 1 front path.** Current creative and editorial direction: `docs/CHANNEL.md`.
+
 # Semantic asset/provider selection
 Load icon-roles.md + svg-assets.md + semantic-pattern-contract.md first. Custom named-part local SVG is primary under v13.18; Lucide is the only current ready-made package fallback. Tabler Icons (NOT Tabler dashboard) remains an unactivated candidate, not an approved alternative. Local SVG preferred for editable parts, bounds and explicit identity. Material Symbols or Font Awesome only for a real uncovered referent; no broad multi-library install. SVG source presence is NOT permission to animate as a morph between unrelated objects.
 

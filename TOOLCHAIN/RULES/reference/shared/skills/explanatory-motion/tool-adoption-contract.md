@@ -1,3 +1,5 @@
+> **LEGACY — retained in-kit role guidance, not the active Phase 1 front path.** Current creative and editorial direction: `docs/CHANNEL.md`.
+
 # Selective tool adoption — 0.1.0 / v13.15
 Required manual guidance before adding/changing an asset provider, geometry library or diagnostic helper. Not an executable gate or install authorization. Read tool-adoption-catalog.json metadata; choose only an actual capability gap, not popularity. Existing modules.json remains 0.2.0; this supplemental adoption catalog is not a replacement catalog or new selected_modules namespace.
 

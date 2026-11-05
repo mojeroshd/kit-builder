@@ -1,3 +1,5 @@
+> **LEGACY — retained in-kit role guidance, not the active Phase 1 front path.** Current creative and editorial direction: `docs/CHANNEL.md`.
+
 # CHANNEL_PROFILE
 
 Read with `CHANNEL_IDENTITY.md`. Identity wins on every conflict, including its visual hard bans; this file only details visual production rules within them.
