@@ -225,3 +225,5 @@ Send the ZIP and its checksum to Studio, never a private key. Gaps, owner-review
 plates remain explicit; export does not approve factual claims, artwork, render
 or publication. After restoration/rebuild, obtain fresh consent; never carry a
 grant forward.
+
+New advisor? Start at docs/ADVISOR_START.md.
