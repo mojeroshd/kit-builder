@@ -1,3 +1,5 @@
+> **LEGACY — retained in-kit role guidance, not the active Phase 1 front path.** Current creative and editorial direction: `docs/CHANNEL.md`.
+
 # Channel constraints over bundled skills
 
 `CHANNEL_IDENTITY.md` overrides this document, including every visual constraint. No operator exception may
