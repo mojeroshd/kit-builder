@@ -1,0 +1,50 @@
+# Kit Builder agent entry point
+
+Read this file first in every new Kit Builder session. Follow the linked documents for detailed rules and contracts.
+
+## Role
+
+Phase 1: research, locked narration, audio and timing, and a verified handoff to Studio. A technical advisor writes tasks; the owner relays them.
+
+## Work rules
+
+Fix root causes only: no loosened checks, hard-coded exceptions, or blind deletions. Do one task per prompt. Stop and report only for external blockers or conflicting rules; fix failures caused by your own in-progress changes and continue. Never claim untested things or ask the owner for sources or billing records. Use free tiers only for Gemini, Groq, and YouTube Data API v3.
+
+## Secrets
+
+Keep tokens and API keys only in environment variables; pass Git credentials through a credential helper that reads the environment. Never put secrets in files, commits, URLs, or output. Unset them after use.
+
+## Working style
+
+Work on a task branch. Commit and push after every completed step that passes the tests. Merge into main only when the definition of done is met.
+
+## Setup
+
+From `/vercel/sandbox/data`, with `GITHUB_TOKEN` already set in the environment, make a full clone and follow the pinned dependency and acceptance commands in [README.md](README.md):
+
+```sh
+cd /vercel/sandbox/data
+GIT_TERMINAL_PROMPT=0 git -c credential.helper='!f() { echo username=x-access-token; echo "password=$GITHUB_TOKEN"; }; f' clone --branch main https://github.com/mojeroshd/kit-builder.git KB_CLEAN
+unset GITHUB_TOKEN
+cd KB_CLEAN
+python3 -m pip install --target test-deps -r TOOLCHAIN/SYSTEM/config/shared/front-requirements.lock 'pytest==8.4.2' 'responses==0.26.3'
+python3 -B TOOLCHAIN/run.py test
+```
+
+See [README.md](README.md) for prerequisites and the current acceptance procedure. Set the token again in the environment only when needed for an authorized push, then unset it.
+
+## Start an episode
+
+Decide NEW versus RESUME. Never reset project identity, attempts, or approvals. Read current state once; retain the full configured workflow. Batch missing inputs into one request, check dependencies before expensive steps, and continue unrelated work when one step is blocked. Follow [KB_PLAYBOOK.md](KB_PLAYBOOK.md).
+
+## End an episode
+
+Record lessons with symptom, root cause, remedy, evidence, and limits. Turn them into the smallest general fix in rules or code, replacing obsolete rules, and add regression tests. Write `CLOSEOUT.md` with status, hashes, open obligations, lessons integrated versus proposed, and tests run or `NOT_RUN`. Do not create zip kits: main is the next-episode kit.
+
+## Pointers
+
+- [Channel profile](docs/CHANNEL.md)
+- [Kit Builder playbook](KB_PLAYBOOK.md)
+- [Handoff specification](HANDOFF_SPEC.md)
+- [Toolchain rules](TOOLCHAIN/RULES/)
+- [Advisor handoff](docs/ADVISOR_HANDOFF.md)
