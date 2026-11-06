@@ -16,3 +16,8 @@
 
 - After general consent and the successful doctor, `front_handoff_v3_export.py inspect --project /vercel/sandbox/data/kit-v3-work/project` returned `{"status": "FAIL", "error": "Specify --ledger explicitly; no latest-ledger guessing"}`. The agent omitted the required `--ledger`; this is an assembler refusal after the authorised consent prerequisite, so the task stopped as instructed. No retry, scoped consent, v3 export, tag, release, or merge was attempted.
 - Read-only follow-up verified the path recorded by `PROJECT.json` is `FRONT/handoff-ledger-87686747ec21b3b5450246df9a2fa246ea001c613b1e55929b35e8eebe901837/claims.csv`, with SHA-256 `87686747ec21b3b5450246df9a2fa246ea001c613b1e55929b35e8eebe901837` matching the project binding. This is identification, not an inspect or gate pass.
+
+## Continued with explicit ledger
+
+- The owner clarified that a missing CLI argument is an invocation error, not refusal of project state. The new permanent rule distinguishes self-caused invocation errors from project, consent and contract refusals. Exporter `--ledger` is shown as optional even though this real project needs it; see FRICTION_LOG #47.
+- On continuation the sandbox remounted the same persisted workspace under canonical `/data` rather than `/vercel/sandbox/data`. The original project and checkout persist there; no project reset or restore was performed. See FRICTION_LOG #48.

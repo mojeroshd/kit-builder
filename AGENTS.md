@@ -36,6 +36,8 @@ See [README.md](README.md) for prerequisites and the current acceptance procedur
 
 Work only in canonical paths. Resolve working, restore and output directories with realpath before use, and choose paths with no symbolic-link components. If a refusal is caused only by the sandbox path layout, choose a canonical directory without asking; never weaken or bypass the link check. Stop with BLOCKED when a project, consent or contract gate still refuses after the prerequisites this task explicitly authorises are done. If a gate refuses only because an authorised prerequisite has not been run yet (for example recording the consent whose owner message is in the prompt), run that prerequisite, then retry once. Never weaken, bypass or pre-fill a gate.
 
+Two kinds of failure: (1) Fix and rerun your own invocation errors (wrong path, missing or wrong flag, wrong working directory, missing dependency) without asking, and log them in FRICTION_LOG. (2) Stop with BLOCKED when a gate refuses actual project, consent or contract state after the authorised prerequisites are done. Never satisfy a gate by guessing a value; use only values recorded in the project or given in the prompt.
+
 ## Living handoff specification (permanent)
 
 HANDOFF_SPEC.md is a living document. Its single `## Consumer verification` section always describes the latest release. An earlier release's section remains valid in git history at the commit that declared it, where Studio reads it. The frozen v2 contract is `TOOLCHAIN/SYSTEM/contracts/handoff-v2/` plus the v2 code, not HANDOFF_SPEC.md.
