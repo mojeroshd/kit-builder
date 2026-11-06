@@ -1,7 +1,3 @@
-> **LEGACY — historical Studio/production workflow.** Do not use its old commands as the active Phase 1 path; see the repository README.md. Preserved for reference.
+> **LEGACY — historical Studio/production commands and workflows only.** Do not use old commands as the active Phase 1 path; see the repository README.md.
 
-# Active policy map
-Start at the repository README.md and run.py workflow start PROJECT. Canonical policies: RULES/policies.md. One stage/environment/lesson-application source: SYSTEM/config/shared/workflow.json; generated role adapters consume it.
-The startup reads the authoritative RULES/experience-journal.jsonl and project-local journal and reports applicable implementation actions. Missing historical evidence is labelled unavailable, never a new approval.
-Edit canonical subject sources, never .work mirrors: audio-workflow.md/audio-sync.md; shots.md/animation.md/svg-layout.md/typography.md; production.md/delivery.md/review/. Exact exporter targets are resolved by run.py where NAME.
-No external episode audit/status file is a startup dependency. Technical reference schemas stay active only for their relevant selected branch. Use run.py test; legacy-test can create media and is not the maintenance route.
+The experience journal `TOOLCHAIN/RULES/experience-journal.jsonl` is ACTIVE and is startup reading. Active rules are in `docs/RULES.md`; current status is in `docs/ADVISOR_HANDOFF.md`. Historical toolchain policy and workflow files remain available for their documented old workflow and interface context; their historical commands are not the active Phase 1 path.

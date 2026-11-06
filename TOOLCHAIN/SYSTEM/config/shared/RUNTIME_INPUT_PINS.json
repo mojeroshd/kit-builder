@@ -1557,8 +1557,8 @@
         "bytes": 13588
       },
       "TOOLCHAIN/RULES/README.md": {
-        "sha256": "7cc7aad3b8fcf4054163f54c36744f292ff5d3ad6ebfe88456f2efdb335e15fc",
-        "bytes": 912
+        "sha256": "607281ab7621737b04bc1b4d3a87d1c7b2e90be765a0dd34de99789b3c21a286",
+        "bytes": 523
       },
       "TOOLCHAIN/RULES/adaptive-duration.md": {
         "sha256": "a74e8ff7b73a9019b0875bd4dc264549d74e3402c276e42e6594a170d0acd0b1",
@@ -1629,8 +1629,8 @@
         "bytes": 2156
       },
       "TOOLCHAIN/RULES/experience-journal.jsonl": {
-        "sha256": "371c4a1c1c12e18927ffd48df85018036ff9adf99edda23570546e8cc6fb7f65",
-        "bytes": 58351
+        "sha256": "4f1c87ade305d7fc3cc318498b7e7ca38476e702863f07eb242df923e9e31a42",
+        "bytes": 141331
       },
       "TOOLCHAIN/RULES/identity.md": {
         "sha256": "e5bb86712fe1c85c35e4ed393fac918ea27cc21ae010ba700b07fd2027c5e794",

@@ -1,40 +1,157 @@
-# Lessons (append only; max 3 lines per task; future-useful only)
+# Lessons index
 
-Index only. The canonical journal is `TOOLCHAIN/RULES/experience-journal.jsonl`; this file points at it and never replaces it. Promotion into the journal happens only in an authorized consolidation (`TOOLCHAIN/RULES/maintenance-memory.md`). One line per lesson, newest task at the bottom.
+Generated, not a source. Rules: `docs/RULES.md`; lessons: `TOOLCHAIN/RULES/experience-journal.jsonl`.
 
-## EP2 / K23
-- EP2: "its assignees" appears as "Sassanese" in words.json (matched: false). Cause unproven (TTS or ASR). Unmatched words must be flagged for Studio.
-- K23 added visual_intent to the v2 schema without a version bump. The delivered EP2 bundle lacks visual_intent.
-- Ledger scanning detects digits but not spelled-out numbers.
-- Studio shows on-screen text only as exact substrings of narration or ledger; give clean phrases.
+Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 
-## Top journal lessons (id = experience-journal.jsonl)
-- L05 (audio): ASR disagreements could trigger narration edits or fresh synthesis; ASR noise is not a reason to touch accepted audio.
-- L12 (delivery): a failed caption QA did not stop packing; stop at the failed check.
-- L16 (close): assistant claims, local PASS and accepted bytes were at risk of merging into one acceptance claim; keep them separate.
-- L21 (inputs): mocked paths passed while real research stayed blocked and the owner became a technical relay.
-- L26 (inputs): owner transcript requests were skipped whenever the flow bypassed video selection.
-- L34 (audio): inserting a Listen-pass marker to bind a receipt changed the content hash of a plan-bound script.
-- L36 (inputs,candidate): lexical text partitions were mistaken for independently timed cuts.
-- L40 (all stages): project journals and later summaries did not become startup memory on their own.
-- L46 (audio,candidate,delivery): transcription UI settings and fluent time labels were mistaken for word-level evidence.
-- L49 (inputs,audio,candidate,delivery): repeated unchanged reviews and manual owner transfers did not resolve the missing evidence.
-- L50 (close): lessons recorded outside canonical consumers did not stop the next assistant repeating the same search.
-- L54 (close): future assistants reverted after a successful demo; keep the accepted route.
-
-## K25
-- K25: word_index_range addresses global words.json array entries, not whitespace tokens; one entry can contain several words.
-- K25: matched:true alone can hide spellings such as "Aalien"; independently verify locked-text anchors and exclude false entries without rewriting accepted words, audio or narration.
-- K25: catalog availability is not artwork clearance; retain pending status and MISSING needs. EP2 B1_C5's three labels are an explicit task-only exception, not a new default.
-
-- A bundled contract README is hash-bound: clarifying it changes the pinned handoff rebuild and needs an explicitly reviewed acceptance baseline.
-
-- Trace actual reads separately from copy-tree opens; keep sealed timing/listening JSON even under retired host directories.
-- Store one canonical WAV per fixture and materialize historical path aliases only in disposable test copies; publish verified handoffs as Release assets.
-
-- Consumer verification needs the full pinned producer clone and its canonical baseline; test the documented Release-download route in an empty directory.
-
-- ASR excerpt checks should end after a complete sentence and before the next word; a hard cut can cause an out-of-bounds final timestamp.
-- Acoustic silence is not proof of a linguistic word boundary; retain the timestamp gate and inspect split evidence rather than assuming it.
-
-- After restore, record the owner’s actual fresh scoped approval before any consent-gated doctor or export inspection; never reuse checkpoint consent.
+- L01 (inputs): Canonical source was unavailable in earlier supplied export; original source ZIP has now been supplied.
+- L02 (inputs): Questions and packet transfers repeated across operator/role instructions.
+- L03 (audio): Retries/chunk count/account quota could be confused; unknown history creates stop/resume friction.
+- L04 (audio): Optional alignment experiments threatened to become a universal production requirement.
+- L05 (audio): ASR disagreements could trigger narration edits or unnecessary synthesis.
+- L06 (inputs): Word floors and short-sentence metrics risk padding or choppy narrative.
+- L07 (candidate): Full-render gate depended on whole-file review before candidate existed.
+- L08 (candidate): Declared reveal checks passed while early frames could show future/unexplained body shapes.
+- L09 (candidate): Random profile/version alternatives added uncertainty despite a successful pinned workload.
+- L10 (candidate): Browser audio transfer failed under unconditional onDownload rejection.
+- L11 (delivery): AAC padding/duration mismatch caused ambiguity around final output.
+- L12 (delivery): Initial caption QA failed yet packing continued; stale cue count and thumbnail overlap also needed repair.
+- L13 (maintenance): Whole legacy tests encoded tiny synthetic media during a no-render task.
+- L14 (close): Portable kit included byte-identical tool/vendor copies and overlapping operational docs.
+- L15 (inputs): Earlier separated export omitted actual motion reference and two study clips; supplied original ZIP contains them.
+- L16 (close): Assistant claims, local PASS and accepted bytes were at risk of being merged into one acceptance claim.
+- L17 (maintenance): Canonical integration initially used an assumed shared config location, and the test tripwire rejected Python posix_spawn as though it were an unrelated command; a package-state check also misclassified preserved PROJECT.json software fixtures as live state.
+- L18 (maintenance): Canonical integration retained empty redirect files and separate metadata/renderer/report wrappers.
+- L19 (inputs): Routine topic acceptance can be mistaken for the end of an active task
+- L20 (inputs): Fast public-page extraction can return SSL or timeout errors for otherwise retrievable sources
+- L21 (inputs): Real research registration was repeatedly blocked while isolated mocked paths passed; the owner became a technical relay.
+- L22 (inputs): Runtime/model import was mistaken for inability to obtain a restricted browser; repeated setup diagnosis occurred late.
+- L23 (candidate): Actual narration clock changed every authored window and most old schedules exceeded new cuts.
+- L24 (audio): Separate research-only and new synthesis authority required scoped orchestration instead of a single high-level run.
+- L25 (candidate): Rendering every identical static frame was wasteful for finite SVG reveal scenes.
+- L26 (inputs): Owner-supplied transcript requests never happened when the flow skipped video selection and used 0/0 or local-ready.
+- L27 (inputs): Legacy 15–20min identity, minimum words and 10min short floor could force padding or reject a complete 9min story.
+- L28 (inputs): Panama work reached authored scenes before a required execution-context mismatch was explained; missing binding was confused with absent history.
+- L29 (inputs): Known-working versions existed, but a new assistant could treat prose evidence or other profiles/global tools as permission to rediscover choices.
+- L30 (inputs): Independent v19 audit found optional setup documented ahead of strict context check and shallow role import IndexError.
+- L31 (inputs): A fresh no-provider synthetic local test was blocked by a universal authenticated-owner/old numeric-history dependency.
+- L32 (inputs): Mandatory digital signatures and external lifetime checkpoints blocked fresh production although user wanted current-chat operation.
+- L33 (audio): Repeated-word and crop-edge flags were treated as if every whole chunk required a new full-master listening review. Successful exact local installation and saved-output resume commands were not recorded at the active entry.
+- L34 (audio): An immutable B/plan-bound script without Listen-pass marker could not bind an otherwise complete receipt; inserting the marker changed content hash.
+- L35 (timing-source-evidence): A source clock fit-for-use review changed presentation identity and invalidated direct sample-baseline equality although numeric clock/geometry/media were unchanged. Python JSON equality also silently equated protected0withfalse.
+- L36 (inputs,candidate): Lexical text partitions were mistaken for independently timed cuts.
+- L37 (candidate): Fixture cleanup could leave a reachable dev dependency while source identity changed.
+- L38 (candidate,delivery): Candidate execution was coupled to final-render consent terminology.
+- L39 (inputs,candidate,close): New chats may expose older files even though newer work was completed.
+- L40 (inputs,audio,candidate,delivery,close): Project journals and later summaries did not automatically become startup memory.
+- L41 (maintenance): Owner requested explicit statistical-sufficiency checks, no automated AI Studio/Cloud Console access, stable free-tier preference, a non-reprompt Google model-improvement answer, journal-first operation, and autonomy within current authorization.
+- L42 (inputs,candidate,close): Compact startup hid future blockers and lesson references, and auto mode printed the first research command for an existing project.
+- L43 (inputs,candidate): A recovered host retained a binding to another absolute host path; repeated setup stopped with an invalid reuse binding.
+- L44 (inputs,candidate): Opening preflight stopped before dispatch because required adaptive-duration evidence was absent at host-local paths.
+- L45 (audio,candidate): Repeated review handoffs did not establish that the receiving session had acoustic access.
+- L46 (audio,candidate,delivery): Transcription UI settings and fluent time labels were mistaken for the needed word-level evidence.
+- L47 (candidate): Source-review transport, native coverage implementation and moved input pointers created repeated review friction.
+- L48 (delivery,close): A continuation ZIP was repeatedly delivered when the requested outcome was the complete video.
+- L49 (inputs,audio,candidate,delivery): Repeated unchanged reviews and manual owner transfers increased effort without resolving the missing evidence.
+- L50 (close): Lessons recorded outside canonical consumers did not prevent the next assistant from repeating the same search.
+- L51 (inputs): Wireframe text cards passed despite repeated image-first instructions.
+- L52 (candidate): PAID overlapped crane; arrowhead appeared detached before shaft arrived.
+- L53 (candidate): Technically correct flat SVG still looked like slides.
+- L54 (close): Future assistants reverted after a successful demo.
+- L55 (close): Multiple historical videos remained mandatory while their presence never proved artistic adoption.
+- L56 (advisor): The old Studio generated every scene from scratch in code: fragile, 3-4/10, endless gates. Ready templates plus real assets are what moved quality (2.5 -> 6.3 in three short rounds).
+- L57 (advisor): Search for existing solutions first. The tools existed all along.
+- L58 (advisor): An unpinned system browser (Chrome 153) silently changed pixels. Own the environment; record it. Likewise, pin the producer commit Studio verifies against.
+- L59 (advisor): A gate that inspects nothing must fail. Validate every gate on known-good work first.
+- L60 (advisor): Checkpoints and 7-patch chains were fragile. Store active project checkpoint ZIPs and research archives as assets of a private kit-builder pre-release tagged `project-<run_key>`, never in the repository; active state must not depend on the owner's disk. A checkpoint is saved state, not certification that gates passed.
+- L61 (advisor): Separate by evidence (file-access tracing), not by guessing. Never copy individual files from another repo: clone it whole.
+- L62 (advisor): Multi-goal prompts stall agents. Each prompt: one task, one deliverable.
+- L63 (advisor): Agents stop correctly on surprises. Reply with a complete rule, not another narrow exception.
+- L64 (advisor): Do not over-invest in legacy tests or polish before the main bottleneck (video quality) is solved.
+- L65 (advisor): Never claim an ability you have not tested (the advisor once claimed GitHub write access it did not have).
+- L66 (advisor): Never copy hashes into several docs (see section 2).
+- L67 (advisor): Fix the machine, not the episode: a manual per-episode fix only counts once it becomes a Studio rule or an automatic gate.
+- L68 (advisor): A release tag can predate its documentation: read a procedure at the commit that contains it, and run it against the pin that procedure names.
+- L69 (advisor): One clock: visuals and captions take their timing from the same handoff segment ids. No fixed grids, no hard-coded durations.
+- L70 (advisor): Gates check only what the agent owns: Studio proves its own labels and checks captions match the handoff word for word; narration facts belong to Kit Builder and are recorded as narration defects, never fixed or hidden in Studio.
+- L71 (advisor): Separate claims from citations: content labels are proven by page quotes; credit and citation lines are checked against ASSETS.json and stored source metadata.
+- L72 (advisor): Never verify free text by word overlap: build labels only from exact source phrases.
+- L73 (advisor): Separate facts from display: facts come verbatim from the source record; display only goes through fixed, testable formatters.
+- L74 (advisor): One verified input: an old owner-attached ZIP silently fed renders; every entry point must accept only the verified Release package.
+- L75 (advisor): Agent chats can come back on an old checkout or a different path: every prompt starts by fast-forwarding to origin/main, confirming the expected commit and reporting realpath.
+- L76 (advisor): Owners can paste a prompt with the token placeholder still in it: say plainly "replace PASTE_TOKEN_HERE"; follow the setup-phase secrets rule in AGENTS.md.
+- L77 (advisor): Copy brand strings exactly in prompts; agents apply them literally.
+- L78 (advisor): Doc updates to this file go through a documentation-only Kit Builder prompt with the exact text, so the owner does not edit by hand.
+- L79 (advisor): Evidence quote and display excerpt differ: the full quote proves the claim; a short exact excerpt with one key fact (value plus subject) is what the viewer reads. Never shorten readability holds to fit.
+- L80 (advisor): Matching rules must state case, number and symbol handling up front; agents correctly stop on every unstated case.
+- L81 (advisor): Review real rendered frames (contact sheets) every stage and turn each visible defect into an automatic rendered-frame check.
+- L82 (advisor): Metadata comes from the holding institution's record, never an aggregator copy; no self-made translations in labels, replace the asset instead.
+- L83 (advisor): Display formatters normalize catalog formats (LOC "Ohio--Akron", inverted places, abbreviated dates) without changing stored source values.
+- L84 (advisor): Duplicate checks compare normalized facts, not raw strings. Narration repeated by evidence is proof, not duplication; fact checks cover only agent-authored text.
+- L85 (advisor): Follow the channel profile: titles only at chapter starts; one fixed label zone; every label at least 2 s.
+- L86 (advisor): Agents never ask the owner for sources or billing records. One blocked shot never stops the whole task.
+- L87 (advisor): "Stop and report" means external blockers only; agents fix failures caused by their own in-progress changes.
+- L88 (advisor): Setup must work from a fresh clone by following README alone; gates guard render commands only, not setup commands.
+- L89 (advisor): Split large tasks into parts; agents push every finished step to a work branch so a lost session loses nothing.
+- L90 (advisor): Agent sessions get lost: each repo has AGENTS.md so a new agent starts from one sentence.
+- L91 (advisor): "No external compute" means rendering, hosting and storage; free-tier AI audio APIs (Gemini TTS, Groq ASR) are allowed within consent and request caps.
+- L92 (advisor): The old "free tier stopped working" was an invalid key (401 ACCESS_TOKEN_TYPE_UNSUPPORTED): check keys with a no-cost models-list call before blaming the tier.
+- L93 (advisor): A request rejected with 401/403 before processing is reconciled as "not processed, no cost" from the verbatim provider error.
+- L94 (advisor): Cloudflare 1010 means a blocked client signature: every provider request sends an explicit, honest User-Agent; Python's default is banned at Groq's edge.
+- L95 (advisor): Test excerpts are cut at sentence boundaries in silence, never at a fixed second.
+- L96 (advisor): Owner standing rules: free tiers only (Gemini, Groq); build tools and skills of any license; published content must be licensed.
+- L97 (advisor): Precedence: docs/CHANNEL.md governs creative and editorial direction; HANDOFF_SPEC.md and toolchain contracts govern data and interfaces. Every rules document states its scope.
+- L98 (advisor): Secrets: follow the setup-phase rule in AGENTS.md; the owner cannot run commands.
+- L99 (advisor): Push first: create or check out the task branch and push before any work; check the remote before declaring work lost.
+- L100 (advisor): Size every prompt so one session can finish it: split implementation, offline tests and live proof into parts, each ending with a push.
+- L101 (advisor): Never weaken an approval gate for tests; for scratch projects the owner gives a real, project-scoped approval in the exact form the gate expects.
+- L102 (advisor): Merge gate: acceptance passes and no new legacy failures versus main; existing legacy failures are known debt.
+- L103 (advisor): Provider journals record the exact HTTP status code of every request.
+- L104 (advisor): Advisor prompts put every secret placeholder on its own line at the very top.
+- L105 (advisor): Advisor knowledge lives in the repo (ADVISOR_START, ADVISOR_SKILL, ADVISOR_HANDOFF), never only in a chat; any future advisor LLM starts at docs/ADVISOR_START.md.
+- L106 (advisor): Consent is a budget per project and provider; agents ask only when a request would exceed it.
+- L107 (advisor): Every owner-supplied input needs an honest intake route with an origin label (native_collection, owner_supplied, later gemini_youtube_url).
+- L108 (advisor): Competitor transcript and comments are core inputs for gap analysis. The official YouTube API cannot download other channels' captions; the Gemini API reads public YouTube URLs (preview, free tier up to 8 hours a day); comments come from the YouTube Data API.
+- L109 (advisor): Never anchor on the owner's latest remark: review every render against the full CHANNEL.md rule set; rules without an enforcing check are the main gap.
+- L110 (advisor): Camera-direction variety is not explanatory motion; each visual_intent needs its own graphic recipe.
+- L111 (advisor): Test videos are delivered as GitHub pre-release assets (studio, tag test-<version>), never committed.
+- L112 (advisor): Audit repeatability before the first new handoff: Studio had 30 EP2-specific assumption groups and 12 undocumented manual steps.
+- L113 (advisor): One setup-phase token covers both repos and stays in a persistent, git-ignored 0600 file outside the repo. Deleting it after each task forced the owner to resend it; ask again only if a new sandbox lacks the file.
+- L114 (advisor): When a rule changes, name every place the old wording lives, or require find-and-replace-all.
+- L115 (advisor): Keep a session ledger per branch.
+- L116 (advisor): For owner-supplied secret placeholders, say what a valid value looks like.
+- L117 (advisor): Use at most 3 text groups; fades <= 0.5 s; check contrast on settled frames.
+- L118 (advisor): EP2 timing was real Groq Whisper (98.94% coverage); "estimated/UNVERIFIED" means not yet listened, not guessed.
+- L119 (advisor): Preserve exact legal entity names and roles from the source quote; a possessive shortcut must not conflate a trading company with its bank agency. If sources conflict, record a gap instead of silently choosing.
+- L120 (advisor): Walking skeleton first: get one thin end-to-end rehearsal working before hardening contracts. Add a file, field or check only after a real rehearsal failure (lean contract).
+- L121 (advisor): Goal-based prompts work better than rigid step-by-step prompts with long do-not-touch lists, which caused one stop per turn. Give the goal, authority and short stop reasons: a rule or threshold refuses correct inputs, EP2 output changes, new owner approval is needed, or an action is irreversible or public. The render task succeeded in one turn this way.
+- L122 (advisor): Run a discovery pass through every safe pipeline stage in record-and-continue mode, list all blockers and fix them together without bypassing gates.
+- L123 (advisor): Separate failure kinds: fix and rerun own invocation errors, sandbox-layout issues and authorised prerequisites; only rules or thresholds refusing correct inputs stop the task. The broad instruction "stop if any gate refuses" caused needless stops.
+- L124 (advisor): "Do not touch X" protects X's thresholds and rules, not its inputs, unless the prompt explicitly also protects those inputs.
+- L125 (advisor): "Copy the template and change only these values" can leave false instructions. Preserve the parsed structure and make every other line true for the current release.
+- L126 (advisor): A file embedded and byte-compared in packages cannot carry changing labels or status; status lives outside versioned contract directories in `VERSIONS.md`.
+- L127 (advisor): Consumers trust independent expectations: the spec asserts at the declaring commit plus the pinned baseline, never the package's own manifest.
+- L128 (advisor): Consent is scope-explicit and input-bound. Restore starts a new epoch and drops consent, so the prompt must carry the owner's actual message and the step to record fresh consent.
+- L129 (advisor): Agents and chats change often. Make every prompt self-contained: orientation, expected head commit and repository as source of truth.
+- L130 (advisor): Use canonical paths (realpath, no symbolic links); tags and branches never share a name. Use `task/<name>` and delete the task branch after merge.
+- L131 (advisor): Code built around one episode hides assumptions (Studio `REPEATABILITY_AUDIT` A01-A30). A shot plan belongs to one handoff and all readers use one resolver; add a new shot type to every visual-type switch in the same task. Inventory all readers or switches before fixing one.
+- L132 (advisor): When removing release-specific values, preserve dated, labelled historical observations; confirm it is the same fact, not merely the same number.
+- L133 (advisor): Never fill a missing required value with an empty or guessed one; use an already verified identity such as handoff ID plus package SHA-256.
+- L134 (advisor): The advisor verifies agent claims using GitHub commits, diffs and releases before the next prompt. A kit-builder-only token could not read Studio (403).
+- L135 (advisor): The owner is non-technical: one prompt per turn, short Persian explanation and an exact report list. The advisor admits its own prompt mistakes and fixes the rule, never the gate.
+- L136 (historical-index): EP2: "its assignees" appears as "Sassanese" in words.json (matched: false). Cause unproven (TTS or ASR). Unmatched words must be flagged for Studio.
+- L137 (historical-index): K23 added visual_intent to the v2 schema without a version bump. The delivered EP2 bundle lacks visual_intent.
+- L138 (historical-index): Ledger scanning detects digits but not spelled-out numbers.
+- L139 (historical-index): Studio shows on-screen text only as exact substrings of narration or ledger; give clean phrases.
+- L140 (historical-index): K25: word_index_range addresses global words.json array entries, not whitespace tokens; one entry can contain several words.
+- L141 (historical-index): K25: matched:true alone can hide spellings such as "Aalien"; independently verify locked-text anchors and exclude false entries without rewriting accepted words, audio or narration.
+- L142 (historical-index): K25: catalog availability is not artwork clearance; retain pending status and MISSING needs. EP2 B1_C5's three labels are an explicit task-only exception, not a new default.
+- L143 (historical-index): A bundled contract README is hash-bound: clarifying it changes the pinned handoff rebuild and needs an explicitly reviewed acceptance baseline.
+- L144 (historical-index): Trace actual reads separately from copy-tree opens; keep sealed timing/listening JSON even under retired host directories.
+- L145 (historical-index): Store one canonical WAV per fixture and materialize historical path aliases only in disposable test copies; publish verified handoffs as Release assets.
+- L146 (historical-index): Consumer verification needs the full pinned producer clone and its canonical baseline; test the documented Release-download route in an empty directory.
+- L147 (historical-index): ASR excerpt checks should end after a complete sentence and before the next word; a hard cut can cause an out-of-bounds final timestamp.
+- L148 (historical-index): Acoustic silence is not proof of a linguistic word boundary; retain the timestamp gate and inspect split evidence rather than assuming it.
+- L149 (historical-index): After restore, record the owner’s actual fresh scoped approval before any consent-gated doctor or export inspection; never reuse checkpoint consent.
+- L150 (maintenance): Recorded lessons were labelled LEGACY and off the startup path, so they were not read.
+- L151 (render): Before any render, tell the owner exactly what the output will look like.

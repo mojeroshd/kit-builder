@@ -10,8 +10,8 @@ Follow AGENTS.md. Same tokens stay valid.
 
 Task (one task only, documentation and one small check): Session ledger and a fixed report format. Branch "session-ledger"; push first, then after each step; merge into main when done (all existing checks pass, no new failures).
 
-1. Permanent rule, add it to AGENTS.md: every task keeps docs/ledger/<branch>.md on its branch: the task goal, the planned steps, and after each completed step one line with step, result and commit hash. A new session first reads the ledger and `git log` of the task branch and never redoes a step already recorded with a pushed commit. When the task is merged, the ledger stays as history.
-2. Permanent rule, add it to AGENTS.md: every final report starts with one status, DONE / DONE_WITH_CONCERNS / NEEDS_CONTEXT / BLOCKED, then the commit or merge hash, the exact summary line of each test suite and gate, and ends with one line "Not checked / risks:". Never claim a result without its command output.
+1. Historical standing decision: every task keeps docs/ledger/<branch>.md on its branch: the task goal, the planned steps, and after each completed step one line with step, result and commit hash. A new session first reads the ledger and `git log` of the task branch and never redoes a step already recorded with a pushed commit. When the task is merged, the ledger stays as history.
+2. Historical standing decision: every final report starts with one status, DONE / DONE_WITH_CONCERNS / NEEDS_CONTEXT / BLOCKED, then the commit or merge hash, the exact summary line of each test suite and gate, and ends with one line "Not checked / risks:". Never claim a result without its command output.
 3. Add a small automatic check (a test) that fails if a non-main task branch with commits has no ledger file.
 4. Use this task itself as the first ledger.
 
