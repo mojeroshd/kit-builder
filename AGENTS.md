@@ -34,7 +34,7 @@ See [README.md](README.md) for prerequisites and the current acceptance procedur
 
 ## Canonical paths (permanent)
 
-Work only in canonical paths. Resolve working, restore and output directories with realpath before use, and choose paths with no symbolic-link components. If a refusal is caused only by the sandbox path layout, choose a canonical directory without asking; never weaken or bypass the link check. Stop with BLOCKED only when a project, consent or contract gate refuses.
+Work only in canonical paths. Resolve working, restore and output directories with realpath before use, and choose paths with no symbolic-link components. If a refusal is caused only by the sandbox path layout, choose a canonical directory without asking; never weaken or bypass the link check. Stop with BLOCKED when a project, consent or contract gate still refuses after the prerequisites this task explicitly authorises are done. If a gate refuses only because an authorised prerequisite has not been run yet (for example recording the consent whose owner message is in the prompt), run that prerequisite, then retry once. Never weaken, bypass or pre-fill a gate.
 
 ## Living handoff specification (permanent)
 

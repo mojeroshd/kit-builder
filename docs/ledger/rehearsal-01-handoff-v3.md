@@ -5,3 +5,9 @@
 - Latest project checkpoint `CHECKPOINT_FRONT_RUN-20261105-teapot-dome-leases-e3_manual_cf753cd3a8fcf7b6.zip` verified against the GitHub release SHA-256 `c9555ae215f4b21b54375494686b488bdcfa8cd493e79fcfc4e63fbcfb4b4275`; its linked research archive also verified. Native restore returned PASS, 148 files, all hashes verified, state TIMING_ACCEPTED.
 - Stop: an early doctor invocation, before recording the owner's fresh post-restore consent, returned `BLOCKED` with `Missing file: .front-runtime/CONSENT.json`. This was an agent sequencing mistake. Per the requested stop-on-gate-refusal rule, no inspect, consent, export, tag, release or merge was attempted. The prior checkpoint remains unchanged.
 - Added the requested canonical-path and living-spec rules; see FRICTION_LOG entries 41–44.
+
+## Resumed with clarified prerequisite rule
+
+- The owner supplied the same actual Part 2b export approval again by reference; fresh general front consent was recorded with that verbatim message, intent reference `owner Part 2b prompt, 2026-11-06`, and zero provider quota. `front doctor` returned `READY_FOR_HANDOFF`; `fresh_consent` PASS.
+- The earlier blocked doctor created `TimeLedger_CHANNEL/AUDIO_POLICY.json`: its CLI failure handler writes a runlog and manual failure checkpoint; `front_safety.create -> cap -> workflow_state.policy -> channel_file -> atomic_write` seeds the default policy. A separate failure probe reproduced this; a successful doctor probe did not create it. The original untracked file is not deleted, committed or packaged. See FRICTION_LOG #45.
+- Updated the canonical-path stopping rule to permit the explicitly authorised prerequisite, then one retry, without weakening or pre-filling a gate.
