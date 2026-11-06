@@ -48,3 +48,10 @@
 - Inspection found that the append guard ignored unrelated untracked files because it used `git status --untracked-files=no`. A new isolated assertion reproduced the missing protection: `AssertionError: 0 == 0 : Unrelated untracked file was accepted` / `Ran 1 test in 1.243s` / `FAILED (failures=1)`.
 - Guard fix and test committed as `c2db32b`: enumerate non-ignored untracked files, reject any unrelated dirty state, and preserve the existing tracked-file and previous-byte tests. Green: `Ran 5 tests in 1.444s` / `OK`.
 - This task's newly observed reusable lesson is L174, appended by the same script in commit `65ef0e99b9d46d69c38b9a8273ad24f52085489a`. Script output: `append-only proof: PASS; previous_entries=173 added=1; all derived outputs staged together`; committed proof: `append-only proof: PASS; commit=65ef0e99b9d46d69c38b9a8273ad24f52085489a previous_entries=173 added=1`.
+
+## Final verification
+
+- Tested source head `aa6d8c1fa5de0dc5bd0bfaaf95556719e863f4a3`. Documentation: `Ran 5 tests in 1.836s` / `OK`; `append-only history: PASS; append_commits=2`. Both append commits verified individually against their parents.
+- Acceptance: `{"scope":"Owner-approved Phase 1 acceptance","ran":628,"failures":0,"errors":0,"skipped":0,"successful":true,"suites":22,"suites_passed":22,"handoff":"PASS"}`. Pinned handoff SHA-256 `05b3d4266481a1e1ee9cdd79476f34033e067dd630caf672c441ea238d4e40a4`, 19633404 bytes, historical comparison PASS.
+- Legacy main at `8c9329a`: 1256 tests, 2 failures, 89 errors, 0 skipped, 22/42 suites passed. Branch: 1258 tests, 2 failures, 89 errors, 0 skipped, 22/42 suites passed. `Legacy ID comparison: baseline=91, branch=91, new=0, removed=0`; import failures count as suite IDs. Two extra documentation tests explain the increase; legacy is not a passing suite.
+- Verification invocation correction: one local proof call contained a mistyped commit hash and suppressed its diagnostic. Repeated with the exact commit hashes and verified both successfully; future checks must not suppress failures. L165 already captures fail-fast handling.
