@@ -1,8 +1,8 @@
 ---
 name: advisor-orchestration
-description: Follow the single active rule source for documentary pipeline advising.
+description: Follow the advisor entry point.
 ---
 
 # Advisor orchestration
 
-Active rules: `docs/RULES.md`. Lessons: `TOOLCHAIN/RULES/experience-journal.jsonl`. Status: `docs/ADVISOR_HANDOFF.md`.
+See `docs/ADVISOR_START.md` ([advisor entry](ADVISOR_START.md)).

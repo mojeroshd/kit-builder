@@ -187,3 +187,5 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L181 (documentation): A protected consumer verification section prohibited the setup-token file required by a newer active rule, but the task forbade altering the section.
 - L182 (documentation): The first Markdown inventory marked the channel profile clean, but a full read later found an instruction to ask the owner for transcript sources, contrary to C15.
 - L183 (testing): A legacy comparison reported only 82 failure IDs despite 91 reported failures and errors.
+- L184 (testing): An explicit Markdown inventory still allowed multiple entry paths and history files without notices.
+- L185 (testing): Runtime pins for two START pointers were already stale when their documentation was updated.

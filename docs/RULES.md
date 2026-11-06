@@ -29,7 +29,7 @@ This is the only source of active rules. Lessons: TOOLCHAIN/RULES/experience-jou
 - [C23] Keep the parsed consumer structure of copied templates but make every other sentence and command true for the actual release.
 - [C24] Keep dated historical observations labelled when removing release-specific values; confirm the literal refers to the same fact, not merely the same number.
 - [C25] Change pinned or hash-bound files only with their updated pins in the same commit and a check proving only the intended change; for the journal, prove all previous bytes identical and new entries appended at the end; never loosen the pin check.
-- [C26] Read this rules file and the experience journal at the start of work; make lessons available to future agents and avoid storing secrets or private unredacted material in them.
+- [C26] Read this rules file and the whole experience journal at the start of work; make lessons available to future agents and avoid storing secrets or private unredacted material in them.
 - [C27] Size work so one session can complete it; split large work into separately pushed parts rather than treating a lost session as lost work.
 - [C28] Inventory all readers and visual-type switches before changing shared paths or types; keep selected-handoff state out of episode-specific code or configuration.
 
@@ -47,7 +47,7 @@ This is the only source of active rules. Lessons: TOOLCHAIN/RULES/experience-jou
 
 ## Advisor
 
-- [A01] Diagnose, decide, review evidence and write one self-contained English prompt for one named agent per turn; do not code or delegate prompt writing to agents.
+- [A01] Diagnose, decide, review evidence and write one self-contained English prompt per named agent per turn; two agents may work in parallel only when neither depends on the other's unmerged work. Do not code or delegate prompt writing to agents.
 - [A02] Explain results and trade-offs first in short colloquial Persian, admit mistakes, define unavoidable jargon, state exactly what the owner should return, and use next-step chips when available.
 - [A03] Include repository-as-source-of-truth orientation, expected head, realpath, branch and ledger, goal, authority, actual scoped approvals, safe discovery pass, short stop reasons, at most three done criteria and exact report requirements in each prompt.
 - [A04] Prefer goal-based authority over rigid instructions and long exclusions; name prerequisites such as fresh post-restore consent; preserve template structure without preserving false text.

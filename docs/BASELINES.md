@@ -1,3 +1,5 @@
+> Scope: pins. Active rules: docs/RULES.md.
+
 > Superseded by docs/RULES.md for active rules and TOOLCHAIN/SYSTEM/contracts/VERSIONS.md for contract status; earlier baseline change standards and transition observations below are historical.
 
 # Handoff acceptance baselines

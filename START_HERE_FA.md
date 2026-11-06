@@ -1,1 +1,1 @@
-راهنمای اصلی: [README.md](README.md).
+راهنمای شروع عامل: [AGENTS.md](AGENTS.md).

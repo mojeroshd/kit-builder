@@ -1,3 +1,5 @@
+> Historical record: entries are task-scoped observations; active rules are in docs/RULES.md.
+
 # Friction log
 
 Record each stop, owner question, error, or workaround during the rehearsal. A checkpoint is not proof that a gate passed.

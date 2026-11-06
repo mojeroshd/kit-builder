@@ -14,23 +14,23 @@ INDEX = ROOT / 'LESSONS.md'
 
 # Exact paths are deliberate: every newly introduced Markdown file requires review.
 CLASSIFICATION = {
-    'AGENTS.md': ('active', 'entry point'),
+    'AGENTS.md': ('entry', 'agent entry'),
     'APPROVALS.md': ('history', 'decision history'),
     'CURRENT_STATE.md': ('history', 'dated project state'),
-    'HANDOFF_SPEC.md': ('contract', 'consumer contract'),
+    'HANDOFF_SPEC.md': ('active', 'contract'),
     'KB_PLAYBOOK.md': ('pointer', 'old operating rules'),
     'LESSONS.md': ('generated', 'generated journal index'),
     'PROJECT.md': ('pointer', 'old project overview'),
-    'README.md': ('active', 'setup and operations'),
-    'START.md': ('active', 'entry pointer'),
-    'START_HERE.md': ('active', 'entry pointer'),
-    'START_HERE_FA.md': ('active', 'Persian entry pointer'),
+    'README.md': ('active', 'setup and commands'),
+    'START.md': ('pointer', 'agent entry pointer'),
+    'START_HERE.md': ('pointer', 'agent entry pointer'),
+    'START_HERE_FA.md': ('pointer', 'agent entry pointer'),
     'STATUS.md': ('pointer', 'old status'),
-    'docs/ADVISOR_HANDOFF.md': ('active', 'advisor status'),
-    'docs/ADVISOR_QUEUE.md': ('active', 'historical prompt queue'),
-    'docs/ADVISOR_SKILL.md': ('active', 'advisor pointer'),
-    'docs/ADVISOR_START.md': ('active', 'advisor entry point'),
-    'docs/BASELINES.md': ('active', 'baseline history and current pins'),
+    'docs/ADVISOR_HANDOFF.md': ('active', 'status'),
+    'docs/ADVISOR_QUEUE.md': ('history', 'historical prompt queue'),
+    'docs/ADVISOR_SKILL.md': ('pointer', 'advisor entry pointer'),
+    'docs/ADVISOR_START.md': ('entry', 'advisor entry'),
+    'docs/BASELINES.md': ('active', 'pins'),
     'docs/CHANNEL.md': ('active', 'creative direction'),
     'docs/CLEANUP.md': ('history', 'historical cleanup evidence'),
     'docs/FRICTION_LOG.md': ('history', 'historical friction log'),
@@ -46,6 +46,7 @@ CLASSIFICATION = {
     'docs/ledger/rehearsal-teapot-dome-resume.md': ('history', 'task ledger, historical evidence'),
     'docs/ledger/task/advisor-lessons-1.md': ('history', 'task ledger, historical evidence'),
     'docs/ledger/task/agent-lesson-capture.md': ('history', 'task ledger, historical evidence'),
+    'docs/ledger/task/docs-entry-path.md': ('history', 'task ledger, historical evidence'),
     'docs/ledger/task/docs-single-source.md': ('history', 'task ledger, historical evidence'),
     'docs/ledger/task/rules-doc-legibility.md': ('history', 'task ledger, historical evidence'),
     'docs/ledger/task/rules-doc-shot-bounds.md': ('history', 'task ledger, historical evidence'),
@@ -54,46 +55,86 @@ CLASSIFICATION = {
 }
 
 
+ENTRY_PATHS = {'AGENTS.md', 'docs/ADVISOR_START.md'}
+SOURCES = ('docs/RULES.md', 'TOOLCHAIN/RULES/experience-journal.jsonl', 'docs/ADVISOR_HANDOFF.md')
+ACTIVE_ROLE_PATHS = {'setup and commands': 'README.md', 'creative direction': 'docs/CHANNEL.md',
+                     'contract': 'HANDOFF_SPEC.md', 'status': 'docs/ADVISOR_HANDOFF.md',
+                     'pins': 'docs/BASELINES.md'}
+ACTIVE_ROLES = set(ACTIVE_ROLE_PATHS)
+CATEGORIES = {'entry', 'active', 'pointer', 'history', 'generated', 'rules'}
+
+
+def document_errors(name, category, role, text):
+    """Apply the same structural rules to every document in a category."""
+    errors = []
+    if not text.strip():
+        return ['Empty Markdown: ' + name]
+    if name.startswith('docs/ledger/') and category != 'history':
+        errors.append('Ledger files must be history: ' + name)
+    if category == 'entry':
+        positions = [text.find(source) for source in SOURCES]
+        if any(pos < 0 for pos in positions) or positions != sorted(positions):
+            errors.append('Entry must list all sources in order: ' + name)
+        if not re.search(r'whole[^\n]*TOOLCHAIN/RULES/experience-journal\.jsonl', text, re.I):
+            errors.append('Entry must request the whole journal: ' + name)
+        if 'LESSONS.md' not in text or not re.search(r'\bindex\b', text, re.I):
+            errors.append('Entry must identify the journal index: ' + name)
+    elif category == 'pointer':
+        if len(text) > 1000 or not any(target in text for target in (*ENTRY_PATHS, SOURCES[0])):
+            errors.append('Pointer must be short and target an entry or rules: ' + name)
+    elif category == 'history':
+        if not name.startswith('docs/ledger/') and not re.match(r'^(?:>\s*)?(?:historical\b|superseded\b)', text, re.I):
+            errors.append('History requires an opening notice: ' + name)
+    elif category == 'active':
+        if role not in ACTIVE_ROLES or not text.startswith(f'> Scope: {role}. Active rules: docs/RULES.md.\n'):
+            errors.append('Active document requires a scope line: ' + name)
+    return errors
+
+
+def obsolete_guidance_regressions(name, category, role, text):
+    """Regression checks for previously observed conflicts, not a semantic proof."""
+    if category in {'history', 'rules', 'generated'}:
+        return []
+    if category == 'active' and role == 'contract':
+        # The protected Consumer verification section is preserved as-is; its
+        # token-storage instruction is superseded by C13 in a preceding notice.
+        before, found, rest = text.partition('## Consumer verification')
+        _, found_end, after = rest.partition('## Core interchange and evidence')
+        if not found or not found_end:
+            return ['Protected contract sections missing: ' + name]
+        text = before + after
+    patterns = [r'never write it to a file', r'do not put the token in a file',
+                r'short-lived[^\n]*token', r'/vercel/sandbox/data',
+                r'^#{1,6}\s+(?:Working rules|C\. Rules)\s*$',
+                r'supply the\s+requested full English competitor transcripts',
+                r'when transcripts are missing,[^\n]*ask the owner']
+    return ['Obsolete active guidance: ' + name] if any(
+        re.search(pattern, text, re.I | re.M) for pattern in patterns) else []
+
+
 def review_markdown(root, classification):
-    """Review the complete requested scope; historical text is not active guidance."""
     files = sorted({p.relative_to(root).as_posix() for p in root.glob('*.md') if p.is_file()}
                    | {p.relative_to(root).as_posix() for p in (root / 'docs').rglob('*.md') if p.is_file()})
-    errors = []
     if not files:
         return ['No Markdown files inspected']
-    errors.extend('Unclassified: ' + name for name in sorted(set(files) - set(classification)))
-    errors.extend('Missing classified file: ' + name for name in sorted(set(classification) - set(files)))
+    errors = ['Unclassified: ' + name for name in sorted(set(files) - set(classification))]
+    errors += ['Missing classified file: ' + name for name in sorted(set(classification) - set(files))]
+    entries = {name for name, (category, _) in classification.items() if category == 'entry'}
+    if entries != ENTRY_PATHS:
+        errors.append('Exactly the two designated entry files are required')
+    roles = [(role, name) for name, (category, role) in classification.items() if category == 'active']
+    if set(roles) != set(ACTIVE_ROLE_PATHS.items()) or len(roles) != len(ACTIVE_ROLE_PATHS):
+        errors.append('Exactly one designated active document per named role is required')
     for name in files:
         if name not in classification:
             continue
-        category, reason = classification[name]
-        if not reason.strip() or category not in {'rules', 'generated', 'history', 'pointer', 'contract', 'active'}:
+        category, role = classification[name]
+        if not role.strip() or category not in CATEGORIES:
             errors.append('Invalid classification: ' + name)
             continue
         text = (root / name).read_text(encoding='utf-8')
-        if not text.strip():
-            errors.append('Empty Markdown: ' + name)
-        if category == 'history':
-            if name in {'CURRENT_STATE.md', 'docs/LEGACY_STUDIO_TESTS.md',
-                        'docs/PHASE1_ISOLATION_REPORT.md', 'docs/STUDIO_TEST_DEPENDENCIES.md'} and not text.startswith('> Superseded by '):
-                errors.append('Historical status requires supersession notice: ' + name)
-            continue
-        if category == 'contract':
-            if not text.startswith('> Superseded by docs/RULES.md for the token-file prohibition'):
-                errors.append('Protected contract requires scoped C13 supersession notice: ' + name)
-            # The protected Consumer verification section stays byte-identical in this task.
-            text = text.split('## Consumer verification', 1)[0] + text.split('## Core interchange and evidence', 1)[-1]
-        if category == 'pointer' and ('docs/RULES.md' not in text or len(text) > 1000):
-            errors.append('Pointer must be short and point to the rules: ' + name)
-        if category in {'rules', 'generated'}:
-            continue
-        patterns = [r'never write it to a file', r'do not put the token in a file',
-                    r'short-lived[^\n]*token', r'/vercel/sandbox/data',
-                    r'^#{1,6}\s+(?:Working rules|C\. Rules)\s*$',
-                    r'supply the\s+requested full English competitor transcripts',
-                    r'when transcripts are missing,[^\n]*ask the owner']
-        if any(re.search(pattern, text, re.I | re.M) for pattern in patterns):
-            errors.append('Obsolete active guidance: ' + name)
+        errors.extend(document_errors(name, category, role, text))
+        errors.extend(obsolete_guidance_regressions(name, category, role, text))
     return errors
 
 
@@ -119,14 +160,29 @@ class RulesDocumentation(unittest.TestCase):
             if 'Permanent rule' in text or re.search(r'^\s*#{1,6}\s+.*\(permanent\)\s*#*\s*$', text, re.M | re.I):
                 bad.append(name)
         self.assertEqual([], bad, 'Obsolete labels in tracked Markdown')
-        # Negative fixtures prove empty and newly added scopes cannot silently pass.
+        # Structural negative fixtures exercise categories, not file-specific exemptions.
         with tempfile.TemporaryDirectory(prefix='docs-coverage-') as td:
             root = Path(td); (root / 'docs').mkdir()
             self.assertIn('No Markdown files inspected', review_markdown(root, {}))
-            (root / 'PROJECT.md').write_text('Never write it to a file', encoding='utf-8')
-            self.assertIn('Unclassified: PROJECT.md', review_markdown(root, {}))
-            self.assertIn('Obsolete active guidance: PROJECT.md',
-                          review_markdown(root, {'PROJECT.md': ('active', 'fixture')}))
+            (root / 'unclassified.md').write_text('new', encoding='utf-8')
+            self.assertIn('Unclassified: unclassified.md', review_markdown(root, {}))
+            (root / 'docs/new.md').write_text('new', encoding='utf-8')
+            self.assertIn('Unclassified: docs/new.md', review_markdown(root, {}))
+        self.assertTrue(document_errors('example.md', 'entry', 'entry',
+                                       'docs/ADVISOR_HANDOFF.md docs/RULES.md'))
+        self.assertEqual([], document_errors('example.md', 'entry', 'entry',
+            'docs/RULES.md\nwhole TOOLCHAIN/RULES/experience-journal.jsonl (LESSONS.md index)\ndocs/ADVISOR_HANDOFF.md'))
+        self.assertTrue(document_errors('example.md', 'pointer', 'pointer', 'No target'))
+        self.assertTrue(document_errors('example.md', 'pointer', 'pointer', 'AGENTS.md' + 'x' * 1000))
+        self.assertTrue(document_errors('example.md', 'history', 'history', 'Undated prose'))
+        self.assertTrue(document_errors('docs/ledger/any.md', 'pointer', 'pointer', 'AGENTS.md'))
+        self.assertEqual([], document_errors('example.md', 'active', 'status',
+                                            '> Scope: status. Active rules: docs/RULES.md.\n'))
+        self.assertEqual([], document_errors('docs/ledger/any.md', 'history', 'history', 'Historical body'))
+        self.assertTrue(document_errors('example.md', 'active', 'status', '# No scope'))
+        self.assertIn('Obsolete active guidance: example.md',
+                      obsolete_guidance_regressions('example.md', 'active', 'status', 'Never write it to a file'))
+        self.maxDiff = None
         self.assertEqual([], review_markdown(ROOT, CLASSIFICATION), 'Markdown review failed')
 
     def test_agent_entry_points_to_both_sources(self):

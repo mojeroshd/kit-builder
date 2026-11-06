@@ -1,3 +1,5 @@
+> Historical record: this cleanup report preserves past observations and evidence.
+
 # Evidence-based Phase 1 repository cleanup
 
 Date: 2026-11-04 UTC. Starting main: `7857068ec7d08edec7947d5bec14df45e82e5750` (the accepted baseline code is from `cfe9208`).

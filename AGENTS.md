@@ -1,3 +1,9 @@
-# Kit Builder agent entry point
+# Agent entry point
 
-Read [`docs/RULES.md`](docs/RULES.md) and `TOOLCHAIN/RULES/experience-journal.jsonl` before work. Current status: `docs/ADVISOR_HANDOFF.md`. Setup and commands: [README.md](README.md).
+Read these sources in order before work:
+
+1. `docs/RULES.md`.
+2. The whole `TOOLCHAIN/RULES/experience-journal.jsonl` (`LESSONS.md` is its index).
+3. `docs/ADVISOR_HANDOFF.md`.
+
+For repository-specific setup and commands, use its README.

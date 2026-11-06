@@ -1,4 +1,4 @@
-> Superseded by docs/RULES.md for active rules and HANDOFF_SPEC.md for current consumer verification; historical v2 and owner-transcript instructions were out of date.
+> Scope: setup and commands. Active rules: docs/RULES.md.
 
 # Kit Builder — Phase 1
 

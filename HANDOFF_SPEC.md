@@ -1,3 +1,5 @@
+> Scope: contract. Active rules: docs/RULES.md.
+
 > Superseded by docs/RULES.md for the token-file prohibition in Consumer verification: C13 requires the persistent owner-only file outside the repository. The Consumer verification procedure and its protected section otherwise remain unchanged.
 
 > **Latest release: rehearsal-01-handoff-v3 (v3)**. Consumer verification below describes this release. The remaining v2 material is historical.
