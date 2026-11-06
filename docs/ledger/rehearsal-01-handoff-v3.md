@@ -21,3 +21,9 @@
 
 - The owner clarified that a missing CLI argument is an invocation error, not refusal of project state. The new permanent rule distinguishes self-caused invocation errors from project, consent and contract refusals. Exporter `--ledger` is shown as optional even though this real project needs it; see FRICTION_LOG #47.
 - On continuation the sandbox remounted the same persisted workspace under canonical `/data` rather than `/vercel/sandbox/data`. The original project and checkout persist there; no project reset or restore was performed. See FRICTION_LOG #48.
+
+## Real v3 export
+
+- Explicit ledger: `FRONT/handoff-ledger-87686747ec21b3b5450246df9a2fa246ea001c613b1e55929b35e8eebe901837/claims.csv`; project binding and bytes match SHA-256 `87686747ec21b3b5450246df9a2fa246ea001c613b1e55929b35e8eebe901837`.
+- Inspect returned four input hashes. Scoped `handoff-export-v3` consent recorded the owner's exact Part 2b message, intent reference `owner Part 2b prompt, 2026-11-06` and those unchanged bindings.
+- First canonical export verified with `front_handoff_verify.py`: `{"directing_inputs": {"status": "PASS"}, "files": 7, "gap_count": 0, "schema": "timeledger.studio-handoff.v3", "shots": 9, "status": "EXPORTED", "zip_sha256": "897f50fe08899d09753f5e000871f6f42c89b9c1f7398938a4f6e4668ac74c43"}`. ZIP is 2508874 bytes; `CHECKSUMS.sha256` PASS. `GAPS.json` has `gaps: []`. These mechanical outputs do not establish independent factual accuracy, artwork clearance, render or public publication approval.
