@@ -88,7 +88,7 @@ This is the only source of active rules. Lessons: TOOLCHAIN/RULES/experience-jou
 
 ## Studio
 
-- [S01] Follow the README setup procedure; accept input only through its own pinned `HANDOFF_SPEC.md` Consumer verification and render only the verified release package.
+- [S01] Follow the README setup procedure where consistent with C13; accept input only through its own pinned `HANDOFF_SPEC.md` Consumer verification and render only the verified release package.
 - [S02] Derive plan, fps and frame count from the selected handoff through one resolver for every reader, staging step, gate, diagnostic and render; give each handoff its own plan and preserve the EP2 plan.
 - [S03] Put each new shot type in every visual-type switch in the same task; never use episode-specific values in code or configuration.
 - [S04] Never edit narration captions; record narration-fact errors as Kit Builder defects, and verify captions match the handoff word for word.
@@ -118,3 +118,16 @@ This is the only source of active rules. Lessons: TOOLCHAIN/RULES/experience-jou
 - [S28] Represent quantities, scales, uncertainty, historical maps and borders honestly; identify schematic graphics, maintain object continuity, sync to final audio and never present estimated timing as measured.
 - [S29] Review moving video as well as stills; keep renders deterministic and deliver accepted bytes without re-encoding; obtain separate approval for a full native-resolution render.
 - [S30] Before building any new scene, visual or tool, search existing solutions first: the scene templates already in Studio (ep2 shot types), then established external libraries and templates. Prefer ready templates plus real assets over scenes generated from scratch (journal L56, L57).
+- [S31] For every new handoff's document shots, show what the document is, including the court or agency, case or report title, and year, for at least 1.5 seconds before any push-in.
+- [S32] Use one gentle ease-in-out push on a document shot; limit total scale to at most 2.0 times the establishing view and scale speed to at most 0.25 times per second.
+- [S33] In the final document-shot framing, show the complete highlighted sentence and at least one full line above and below; never crop mid-word; highlight in place on the page, never in a floating cut-out box.
+- [S34] Show at most two text groups on a document shot: a bottom narration caption at a readable size and one small corner source label with court or agency, title, year, page and licence.
+- [S35] Enforce document-shot rules S31–S34 with automatic checks for every new handoff; do not rely on prose alone.
+- [S36] When one shot is blocked, continue with the remaining shots and report the blocked shot; preserve applicable gates and approvals.
+- [S37] Keep vendored skills byte-identical to their pinned sources.
+- [S38] Route every render through the guarded render entry point, which runs the gates first.
+- [S39] Keep subjects and text inside the safe frame.
+- [S40] Do not install software or fetch from the network during a render.
+- [S41] Keep the full licence text for every asset and tool.
+- [S42] After every render, inspect named frames and probe and decode the output file.
+- [S43] Keep Studio's README credential instructions consistent with C13; C13 takes precedence whenever the README disagrees.
