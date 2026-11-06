@@ -1,0 +1,22 @@
+# Sandbox bootstrap
+
+## Goal and discovery
+
+Provide one idempotent, fail-fast setup command for a fresh canonical sandbox, both full repositories, safe reusable setup token, honest local Git identity, externally installed dependencies and per-command authenticated Git. Do not change EP2 or infer render/publication approval. Started from main `84a734962805e257fa9a23c8fcbbd38b0831e282` in `/data/kit-bootstrap`; created and pushed `task/sandbox-bootstrap` only after the EP2 offline rebuild `PASS`, SHA-256 `05b3d4266481a1e1ee9cdd79476f34033e067dd630caf672c441ea238d4e40a4`. Studio main inspected read-only at `748917590f57977a356424f4ef6d47d006257169`, `/data/studio-bootstrap-read`.
+
+Read Kit Builder `AGENTS.md`, all active rules and all 199 journal entries, both READMEs, the complete `docs/FRICTION_LOG.md` and `docs/ledger/task/rehearsal-02.md`, plus Studio `docs/ledger/task/rehearsal-02-render.md`. Discovery before implementation:
+
+| Setup item | Evidence / lesson | Planned response |
+| --- | --- | --- |
+| Persistent one-token private location, correct mode, missing-token error | C13–C14, L113; Studio render ledger | Reuse verified existing 0600 outside-repo file or safely import the owner-supplied attachment; never log or delete it. |
+| Missing local Git identity | L153, Rehearsal 02 friction 4/80; Studio render ledger | Set the existing observed `Notion AI` agent identity locally in each new clone, not globally. The prompt's L199 identity reference is inaccurate: L199 is compositor evidence; the identity problem is L153 and the Studio ledger. |
+| Full clones and all remote branches, real Git metadata | L61, L160; friction 42/96 | Full clones with wildcard remote fetch refspec; verify non-shallow state and actual origins. |
+| Canonical working paths and remounted workspace, masked failed command | C09, L130, L159; friction 41/48/87/96; Studio ledger | Resolve the current sandbox's workspace, explicitly select checkout working directories and fail on errors; never assume the previous mount. |
+| Command-scoped Git credentials, secret-safe handling | L193, C13–C14; friction 3/51 | Provide a command-scoped authenticated Git route, with no token in Git config or URLs; fail clearly on access failure. |
+| Pinned Python dependencies outside checkout, test worktree resolution | L155/L187, friction 21/57/58 | Install externally and expose the pinned recipe to each clone/worktree without copying installed Markdown into the checkout; retain dependency and documentation checks. |
+| Studio Node, locked npm graph, Python/Pillow/OpenCV/NumPy, ffmpeg and pinned browser | L09/L22/L29/L58, Studio README/render ledger | Prepare the actual locked graph outside checkout, expose it to existing Studio paths and verify prerequisites without rendering. Preserve npm vulnerability warnings; do not silently upgrade. |
+| Guessed paths/working directory and relative research DB | L152/L197; friction 2/18/61/72/77/87 | Report exact checkout paths and provide explicit repository-scoped commands; research database choice and quota history remain project-specific and cannot be decided by bootstrap. |
+| Missing configured release inputs in Studio full tests | L192; Studio render ledger | Bootstrap is environment setup, not handoff intake: report that each configured release must be separately verified/staged before full Studio tests; do not fabricate releases or skip gates. |
+| Provider keys, fresh consent and compositor evidence | friction 59/99 and Studio render ledger L199 | These are project/approval prerequisites, not sandbox dependencies; do not fetch provider keys, reuse restored consent, or manufacture evidence in bootstrap. |
+
+Next: red tests, minimal implementation, green fresh/rerun/missing-token tests, docs and active acceptance, legacy comparison, append-only lesson and merge.
