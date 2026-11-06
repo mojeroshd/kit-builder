@@ -40,3 +40,10 @@
 - Spec commit `e32969874d897fb87a24a9116a5e63fda84c9d3d` updates the Consumer verification section and the two requested permanent rules. The v2-only offline rebuild was removed; the section names all seven actual v3 members, uses the dispatcher and asserts the observed 7/9/0 EXPORTED and directing PASS.
 - Executed the section's shell blocks in a fresh canonical directory: full producer clone at the pin, private release download, dispatcher and pinned BASELINES comparison all passed; output `PASS: baseline matches docs/BASELINES.md; 7 files, 9 shots, 0 gaps; EXPORTED`.
 - Studio parser check skipped: read-only clone of Studio main failed with HTTP 403, `remote: Write access to repository not granted.` No Studio repository was changed. The independently passed Kit Builder consumer route does not demonstrate Studio parser compatibility. See FRICTION_LOG #51.
+
+## Verification before merge
+
+- Acceptance against base `27d82df` and the branch: each **623 tests, 0 failures, 0 errors, 0 skipped; 21/21 suites PASS**. Acceptance ID comparison: `baseline=0, branch=0, new=0, removed=0`.
+- Legacy against the same base and branch: each **1253 tests, 2 failures, 89 errors, 0 skipped; 21/41 suites PASS**. Legacy ID comparison: `baseline=91, branch=91, new=0, removed=0`; one import failure is counted by suite ID. These are existing failures, not a passing legacy suite.
+- Independent v2 baseline rebuild: `V2 baseline: PASS; SHA-256 05b3d4266481a1e1ee9cdd79476f34033e067dd630caf672c441ea238d4e40a4; size 19633404 bytes; historical comparison PASS`; the output checksum also passed.
+- The first acceptance-report comparison incorrectly looked for the summary field `suites` in the full report and raised `KeyError: 'suites'`; after using the actual `reports` array the same comparison passed. See FRICTION_LOG #52.
