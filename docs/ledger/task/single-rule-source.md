@@ -245,3 +245,7 @@ Read the sole active rules at `https://github.com/mojeroshd/kit-builder/blob/mai
 - Independent v2 baseline: `{"status": "PASS", "comparison": "SHA-256 and size match the pinned document-only baseline", "sha256": "05b3d4266481a1e1ee9cdd79476f34033e067dd630caf672c441ea238d4e40a4", "bytes": 19633404, "export_status": "EXPORTED_WITH_GAPS", "gap_count": 1, "historical_comparison": "PASS", "historical_identical_entries": 34}`
 - Legacy ID comparison: baseline=91 branch=91 new=0 removed=0. Acceptance gained exactly the three new documentation tests; no test-count decrease.
 - The new application-coverage refusal remains unresolved under the current no-behavior-change authority; no merge or branch deletion was attempted.
+
+## Owner resolution and merge continuation
+- The owner explicitly decided the journal-application check is a legacy-workflow gate outside the current merge gate; no workflow configuration, application mappings or gate changes are authorized. The pre-existing configuration refusal and the additional lesson coverage issue remain documented in FRICTION_LOG #56, to revisit only if that workflow is revived.
+- I177 | owner continuation: search Studio's existing scene templates first, then external solutions, before new scene, visual or tool work; prefer templates plus real assets | mapped: S30. Inventory after this addition: 177 mapped or superseded; 0 unmapped.

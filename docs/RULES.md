@@ -117,3 +117,4 @@ This is the only source of active rules. Lessons: TOOLCHAIN/RULES/experience-jou
 - [S27] Use intentional parallax and focus with continuity transitions rather than plain swapped-text fades; tie sparse varied sound effects to visible actions and keep narration audible above them.
 - [S28] Represent quantities, scales, uncertainty, historical maps and borders honestly; identify schematic graphics, maintain object continuity, sync to final audio and never present estimated timing as measured.
 - [S29] Review moving video as well as stills; keep renders deterministic and deliver accepted bytes without re-encoding; obtain separate approval for a full native-resolution render.
+- [S30] Before building any new scene, visual or tool, search existing solutions first: the scene templates already in Studio (ep2 shot types), then established external libraries and templates. Prefer ready templates plus real assets over scenes generated from scratch (journal L56, L57).
