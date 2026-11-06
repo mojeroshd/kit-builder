@@ -60,6 +60,18 @@ class HandoffV3(unittest.TestCase):
     def test_mismatched_sidecar_intent_rejected(self):
         f=candidate();s=json.loads(f['directing_inputs.json']);s['shots'][0]['visual_intent']='other';f['directing_inputs.json']=encode(s);rebinding(f)
         with self.assertRaises(ValueError):self.verify(f)
+    def test_missing_manifest_gap_entry_rejected(self):
+        f=candidate();m=json.loads(f['manifest.json']);del m['files']['GAPS.json'];f['manifest.json']=encode(m)
+        with self.assertRaises(ValueError):self.verify(f)
+    def test_manifest_coverage_is_independent_of_schema(self):
+        import front_handoff_v3
+        f=candidate();m=json.loads(f['manifest.json']);del m['files']['GAPS.json'];f['manifest.json']=encode(m)
+        validate=front_handoff_v3.validate
+        def isolate_manifest(value,schema,*args):
+            if schema.get('$id','').endswith(':manifest'): return True
+            return validate(value,schema,*args)
+        with patch('front_handoff_v3.validate',side_effect=isolate_manifest):
+            with self.assertRaises(ValueError):self.verify(f)
     def test_wrong_expected_count_rejected(self):
         f=candidate();m=json.loads(f['manifest.json']);m['expected']['shots']=2;f['manifest.json']=encode(m)
         with self.assertRaises(ValueError):self.verify(f)

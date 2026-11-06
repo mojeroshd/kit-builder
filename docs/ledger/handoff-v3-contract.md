@@ -154,3 +154,7 @@ The dispatcher selects only the exact schema/version pair and delegates v2 to th
 - Formal v3 green summary: `Ran 12 tests in 0.057s` / `OK`; the tests also ran as part of acceptance. The pre-wiring red evidence is retained in `docs/evidence/handoff-v3-minimal-red/output.txt`.
 - The frozen v2 directory and three v2 rule sources match `606c148` byte-for-byte. The existing historical pre-K25 fixture also verified through the dispatcher using the unchanged v2 verifier.
 - No project handoff was exported; no release, tag, main, frozen contract or fixture was changed. No v3 exporter exists.
+
+## Part 2a — manifest-coverage red
+
+A real omitted `GAPS.json` manifest entry is already rejected by the required-properties schema. The independent verifier coverage test isolates that protection by substituting a no-op for manifest schema validation only; before the new check it is red: `AssertionError: ValueError not raised`. The ordinary negative test passed both before and after; this is defense in depth, not evidence that the unmodified verifier accepted the malformed archive.

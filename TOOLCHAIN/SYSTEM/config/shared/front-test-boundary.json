@@ -17691,7 +17691,19 @@
       "reason": "Versioned handoff verifier and consumer contract"
     },
     {
+      "id": "test_handoff_v3.HandoffV3.test_manifest_coverage_is_independent_of_schema",
+      "path": "tests/test_handoff_v3.py",
+      "status": "active",
+      "reason": "Versioned handoff verifier and consumer contract"
+    },
+    {
       "id": "test_handoff_v3.HandoffV3.test_mismatched_sidecar_intent_rejected",
+      "path": "tests/test_handoff_v3.py",
+      "status": "active",
+      "reason": "Versioned handoff verifier and consumer contract"
+    },
+    {
+      "id": "test_handoff_v3.HandoffV3.test_missing_manifest_gap_entry_rejected",
       "path": "tests/test_handoff_v3.py",
       "status": "active",
       "reason": "Versioned handoff verifier and consumer contract"
