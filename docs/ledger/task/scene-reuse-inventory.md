@@ -1,0 +1,6 @@
+# Scene reuse inventory — task ledger
+
+- Goal: inventory existing directing, cinematography, motion, scene-template and catalog material across both repositories and their available history, classify it against current rules, and map useful material to the six planned templates. No implementation, rendering, changes to Studio, or new documents beyond this ledger.
+- Base Kit Builder `0c9f79c650c5c6365797acf76d9db50b3026dee1`, checkout `/data/kit-builder`; task branch `task/scene-reuse-inventory` was created and pushed before this ledger. Read `docs/RULES.md`, the entire journal and `docs/ADVISOR_HANDOFF.md` first.
+- Studio main at clone: `3ddec88a0129211736c9db1f73cf3e8fb1708589`, checkout `/data/scene-inventory-studio`. Both clones report non-shallow history; branch and history discovery, content classification, licence review and six-template mapping follow.
+- Plan: discover before selecting; enumerate all remote refs and historical path changes, inspect surviving and historical candidates and their licence evidence; identify cinema directories and record coverage limits; classify each relevant item, produce the mapping and report, verify documentation, push passing steps, merge and delete the branch.
