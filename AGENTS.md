@@ -48,6 +48,10 @@ A contract README embedded in packages contains no status or draft wording; stat
 
 Every release's `HANDOFF_SPEC.md` Consumer verification section contains exactly one line `assert (result['status'], result['files'], result['shots'], result['gap_count']) == ('<STATUS>', <int>, <int>, <int>)`, exactly one line `assert result['directing_inputs']['status'] == '<STATUS>'`, and exactly one `python3 -B <clone>/<path>.py verify <package>` command, with placeholders replaced by that release's expected values and paths. The verifier prints one JSON object with at least status, files, shots, gap_count, directing_inputs.status and zip_sha256. Manifest counts are an internal check, never the consumer's source of trust.
 
+## Scope-explicit consent
+
+Consent is scope-explicit and input-bound. Every action that needs owner approval checks a structured scope field naming exactly that action (for example, `handoff-export-v3`, `render` or `publish`) and the exact input hashes it covers. Scope is never inferred from message text; the owner's actual message is stored only as evidence. Consent for one scope or input set never authorizes another. Add new scope checks alongside existing gates; never change or loosen existing gates.
+
 ## Durable project state
 
 Active project state must never depend on the owner's disk. Store project checkpoint ZIPs and any research archives as assets of a private GitHub pre-release on kit-builder tagged `project-<run_key>`; verify their hashes and never commit these archives to the repository. The original EP2 working project is lost: EP2 remains a frozen test bed in Release `ep2-handoff-v2`, and ND-01 remains a documented known defect. Keep branch `ep2-nd01-fix` without merging it.

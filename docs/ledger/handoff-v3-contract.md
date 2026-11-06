@@ -172,3 +172,7 @@ The existing `front_handoff_v2._assemble(..., include_directing=False)` checks t
 - V2 baseline: PASS; SHA-256 and size match the pinned document-only baseline.
 - Legacy ID comparison: baseline=91, branch=91, new=0, removed=0
 - Formal v3 coverage suite: `Ran 14 tests in 0.076s` / `OK`. Existing v2 directory and protected rule sources remain byte-identical to `606c148`. No exporter or merge was performed.
+
+## Part 2a resumed — scoped consent red
+
+Before a scope-specific check existed, the synthetic audio-only record passed the existing general gate, and the new required-rejection test failed: `AssertionError: ValueError not raised` (`FAILED (failures=1)`). This red test used the existing general gate as the pre-implementation fallback; no real owner approval was created.
