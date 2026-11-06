@@ -1,4 +1,4 @@
-> **v2, frozen: ep2-handoff-v2.** The v2 text below is retained unchanged. New handoffs are intended to use v3.
+> **Latest release: rehearsal-01-handoff-v3 (v3)**. Consumer verification below describes this release. The remaining v2 material is historical.
 
 # Phase 1 → video builder handoff: v2 + directing-inputs v1
 
@@ -8,10 +8,9 @@ The output directory is `HANDOFF_<run_key>_<fingerprint-prefix>/`, containing a 
 
 ## Consumer verification
 
-For the video builder, the current package is the **`EP2_HANDOFF_v2.zip` asset**
-on [Release `ep2-handoff-v2`](https://github.com/mojeroshd/kit-builder/releases/tag/ep2-handoff-v2),
-not GitHub's automatic “Source code” ZIP. Alternatively, rebuild it offline from
-that release's pinned producer commit. **Always use a FULL Git clone of
+For the video builder, the current package is the **`HANDOFF_V3.zip` asset**
+on [Release `rehearsal-01-handoff-v3`](https://github.com/mojeroshd/kit-builder/releases/tag/rehearsal-01-handoff-v3),
+not GitHub's automatic “Source code” ZIP. **Always use a FULL Git clone of
 kit-builder at the pinned commit**, including schemas, contracts and supporting
 modules. Never copy individual verifier files: a partial copy failed because a
 schema was missing. Do not use a shallow, sparse or partial clone.
@@ -25,17 +24,17 @@ requires no pip installation. All paths below are relative to this empty directo
 
 ### 1. Obtain the full, pinned producer
 
-This pin is the producer commit for `ep2-handoff-v2`, not a floating `main`.
+This pin is the producer commit for `rehearsal-01-handoff-v3`, not a floating `main`.
 For another release, use its producer commit and the baseline at that commit.
 
 ```sh
 set -eu
 : "${KIT_GITHUB_TOKEN:?Supply a repository-scoped token in the environment}"
-PIN=3e70d5c241b213a6dc3325ebc50e54af03fb62d0
+PIN=904c31d3386a9183c8b1afeede16ca2cada89a1a
 export PIN
 git -c credential.helper= -c 'credential.helper=!f() { printf "username=x-access-token\npassword=%s\n" "$KIT_GITHUB_TOKEN"; }; f' clone https://github.com/mojeroshd/kit-builder.git kit-builder
 git -C kit-builder checkout --detach "$PIN"
-test "$(git -C kit-builder rev-parse 'ep2-handoff-v2^{commit}')" = "$PIN"
+test "$(git -C kit-builder rev-parse 'rehearsal-01-handoff-v3^{commit}')" = "$PIN"
 ```
 
 ### 2A. Download the Release asset (normal route)
@@ -60,50 +59,36 @@ opener = request.build_opener(AssetRedirect())
 headers = {'Authorization': 'Bearer ' + os.environ['KIT_GITHUB_TOKEN'],
            'Accept': 'application/vnd.github+json',
            'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'kit-builder-consumer'}
-url = 'https://api.github.com/repos/mojeroshd/kit-builder/releases/tags/ep2-handoff-v2'
+url = 'https://api.github.com/repos/mojeroshd/kit-builder/releases/tags/rehearsal-01-handoff-v3'
 with opener.open(request.Request(url, headers=headers), timeout=120) as response:
     release = json.load(response)
-assert release['tag_name'] == 'ep2-handoff-v2' and not release['draft']
-asset = next(a for a in release['assets'] if a['name'] == 'EP2_HANDOFF_v2.zip')
+assert release['tag_name'] == 'rehearsal-01-handoff-v3' and not release['draft']
+asset = next(a for a in release['assets'] if a['name'] == 'HANDOFF_V3.zip')
 headers['Accept'] = 'application/octet-stream'
 with opener.open(request.Request(asset['url'], headers=headers), timeout=120) as response:
     assert response.headers.get_content_type() != 'application/json', 'Expected ZIP asset, not API metadata'
-    with Path('EP2_HANDOFF_v2.zip').open('xb') as output:
+    with Path('HANDOFF_V3.zip').open('xb') as output:
         shutil.copyfileobj(response, output)
-assert Path('EP2_HANDOFF_v2.zip').stat().st_size == asset['size']
+assert Path('HANDOFF_V3.zip').stat().st_size == asset['size']
 PY
-PACKAGE="$PWD/EP2_HANDOFF_v2.zip"
+PACKAGE="$PWD/HANDOFF_V3.zip"
 export PACKAGE
 ```
 
-### 2B. Offline rebuild instead (alternative to 2A)
-
-Use the same full pinned clone. Install the pinned dependencies first (this setup
-needs network access); the rebuild then runs with networking prohibited and
-uses only saved fixture inputs. `rebuilt/` must not already exist. This is a
-regression rebuild, not renewed owner consent or new narration/research.
-
-```sh
-(cd kit-builder && python3 -m pip install --target test-deps -r TOOLCHAIN/SYSTEM/config/shared/front-requirements.lock 'pytest==8.4.2' 'responses==0.26.3')
-PYTHONPATH="$PWD/kit-builder/test-deps" python3 -B kit-builder/TOOLCHAIN/SYSTEM/scripts/python/acceptance_rebuild.py --out "$PWD/rebuilt"
-PACKAGE="$PWD/rebuilt/EP2_HANDOFF_v2.zip"
-export PACKAGE
-```
-
-### 3. Verify the package and the baseline (both routes)
+### 3. Verify the package and the baseline
 
 Run this exact producer verification command, followed by the independent
 baseline comparison. Do not substitute a verifier copied into Studio.
 
 ```sh
-python3 -B kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v2.py verify "$PACKAGE" > verification.json
+python3 -B kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff_verify.py verify "$PACKAGE" > verification.json
 python3 - <<'PY'
 import hashlib, json, os, re
 from pathlib import Path
 
 # Read the canonical baseline from the SAME pinned clone, never floating main.
 baselines = Path('kit-builder/docs/BASELINES.md').read_text()
-rows = re.findall(r'^\| New document-only acceptance baseline \| (\d+) \| `([0-9a-f]{64})` \|$', baselines, re.M)
+rows = re.findall(r'^\| Rehearsal 01 v3 handoff \| (\d+) \| `([0-9a-f]{64})` \|$', baselines, re.M)
 assert len(rows) == 1, 'Expected exactly one current baseline row; stop if its format changed'
 expected_bytes, expected_sha256 = rows[0]
 package = Path(os.environ['PACKAGE'])
@@ -112,9 +97,9 @@ assert package.stat().st_size == int(expected_bytes), 'Baseline size mismatch'
 assert actual_sha256 == expected_sha256, 'Baseline SHA-256 mismatch'
 result = json.loads(Path('verification.json').read_text())
 assert result['zip_sha256'] == actual_sha256
-assert (result['status'], result['files'], result['shots'], result['gap_count']) == ('EXPORTED_WITH_GAPS', 36, 81, 1)
+assert (result['status'], result['files'], result['shots'], result['gap_count']) == ('EXPORTED', 7, 9, 0)
 assert result['directing_inputs']['status'] == 'PASS'
-print('PASS: baseline matches docs/BASELINES.md; 36 files, 81 shots, 1 gap; EXPORTED_WITH_GAPS')
+print('PASS: baseline matches docs/BASELINES.md; 7 files, 9 shots, 0 gaps; EXPORTED')
 PY
 unset KIT_GITHUB_TOKEN
 ```
@@ -122,22 +107,22 @@ unset KIT_GITHUB_TOKEN
 **Expected success:** both commands exit `0`; the second prints exactly:
 
 ```text
-PASS: baseline matches docs/BASELINES.md; 36 files, 81 shots, 1 gap; EXPORTED_WITH_GAPS
+PASS: baseline matches docs/BASELINES.md; 7 files, 9 shots, 0 gaps; EXPORTED
 ```
 
 `verification.json` contains the producer's complete JSON result, including the
-computed hashes, clock and directing checks. A verifier exit `2`, a `FAIL` JSON
+ZIP SHA-256 and directing status. A verifier exit `2`, a `FAIL` JSON
 error, any assertion failure or a baseline mismatch means **STOP**. A valid
 bundle alone is insufficient: its size and SHA-256 must match the current
 baseline in `docs/BASELINES.md` **at the pinned commit**. Hash values are owned by
 that file and are deliberately not copied into this specification.
 
-**Do not use `EP2_HANDOFF_K25.zip`.** It is a historical archive rejected by the
-current verifier by design, not the current Release package. Do not add an
-exception, edit its manifest, or substitute the older pre-K25 sample. A successful
-current verification still reports explicit gaps; it does not approve factual
-claims, artwork, rendering or publication. Read the package README and gaps
-before using it in Studio. Remove the token from the environment after use.
+The ZIP contains exactly `manifest.json`, `script/locked-script.md`,
+`audio/narration.wav`, `timing/timing.json`, `timing/shots.json`,
+`directing_inputs.json` and `GAPS.json`. Read `GAPS.json` before using the
+package in Studio. The package contains no README. Verification is not factual
+approval, artwork clearance, render approval or public publication approval.
+Remove the token from the environment after use.
 
 ## Core interchange and evidence
 
