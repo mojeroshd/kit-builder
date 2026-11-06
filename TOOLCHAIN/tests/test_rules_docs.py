@@ -90,7 +90,8 @@ def review_markdown(root, classification):
         patterns = [r'never write it to a file', r'do not put the token in a file',
                     r'short-lived[^\n]*token', r'/vercel/sandbox/data',
                     r'^#{1,6}\s+(?:Working rules|C\. Rules)\s*$',
-                    r'supply the\s+requested full English competitor transcripts']
+                    r'supply the\s+requested full English competitor transcripts',
+                    r'when transcripts are missing,[^\n]*ask the owner']
         if any(re.search(pattern, text, re.I | re.M) for pattern in patterns):
             errors.append('Obsolete active guidance: ' + name)
     return errors

@@ -66,7 +66,7 @@ consent. Each shot matches one sentence and each timed span is at most 30 second
 TOOLCHAIN/run.py front --help`, and `python3 -B TOOLCHAIN/run.py front
 SUBCOMMAND --help`. `front init` needs a new empty directory; never reuse or
 relabel EP2. Each owner decision below must be an actual current message, not an
-assumed approval. Stop on a failed check or denial.
+assumed approval. On a failed check, follow C04–C06: continue safe discovery without bypassing any gate, and stop at a real refusal or denial.
 
 ```sh
 PROJECT="$PWD/NEW_EPISODE"             # new, empty or nonexistent directory

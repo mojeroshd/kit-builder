@@ -27,7 +27,7 @@
 | `docs/ADVISOR_SKILL.md` | advisor pointer | none | keep |
 | `docs/ADVISOR_START.md` | advisor entry point | none | keep |
 | `docs/BASELINES.md` | baseline history and current pins | v3 transition wrongly current; C24/K11 | historical label |
-| `docs/CHANNEL.md` | creative direction | none | keep |
+| `docs/CHANNEL.md` | creative direction | asked owner to find transcripts, C15 | scoped supersession and correction |
 | `docs/CLEANUP.md` | historical cleanup evidence | none | keep |
 | `docs/FRICTION_LOG.md` | historical friction log | none | keep |
 | `docs/GROQ_WHISPER_LIVE_CHECK.md` | historical live-check evidence | none | keep |
@@ -60,3 +60,9 @@
 - First discovery commit failed because the fresh clone had no Git author identity (`Author identity unknown`); set repository-local agent identity matching prior commits and retried successfully, without changing global configuration.
 - C38 is about correcting documentation contradictions; it does not waive the separate scope-explicit provider, production, render or other action consent required by C16–C17, C29 and K06.
 - Baseline legacy command on `881ab5b`: `{"scope": "Full legacy suite", "ran": 1258, "failures": 2, "errors": 89, "skipped": 0, "successful": false, "suites": 42, "suites_passed": 22, "handoff": null, "report": "/data/kb-docs-legacy-base"}`.
+
+
+## Additional full-content discovery
+
+- The initial inventory incorrectly marked `docs/CHANNEL.md` as clean. A full read exposed its instruction to ask the owner for transcript sources, contrary to C15. Preserved creative direction, corrected that operational sentence and added a scoped notice. `docs/BASELINES.md` also labels its historical baseline-change standard as superseded by the active rules. README no longer tells agents to stop safe discovery at every failed check.
+- Added the observed CHANNEL wording to the test. Red on unchanged source: `FAIL: test_tracked_markdown_has_no_obsolete_labels (__main__.RulesDocumentation.test_tracked_markdown_has_no_obsolete_labels)` / `Obsolete active guidance: docs/CHANNEL.md` / `Ran 5 tests in 1.310s` / `FAILED (failures=1)`.
