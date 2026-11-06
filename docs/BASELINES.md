@@ -1,7 +1,5 @@
 > Scope: pins. Active rules: docs/RULES.md.
 
-> Superseded by docs/RULES.md for active rules and TOOLCHAIN/SYSTEM/contracts/VERSIONS.md for contract status; earlier baseline change standards and transition observations below are historical.
-
 # Handoff acceptance baselines
 
 ## 2026-11-04 UTC — visual_intent contract clarification
@@ -44,6 +42,8 @@ Empty for all nine files used to calculate `producer.source_sha256`: `front_hand
 
 `front_handoff_v2.py` already has a `historical_readme` exception for the pinned pre-K25 README (SHA-256 `2638243246bc0445ec40ffc2be9470ae1cb178cabd158aec008ca08afda8acb9`). It was not altered by this change; review it separately before any future modification.
 
+> Historical standard; active change rules are in docs/RULES.md.
+
 ### Standard for future document-only changes
 
 Allowed differences are (a) edited document entries such as README or contract/spec text; (b) their derived manifest entry sizes and SHA-256 values, the bundle fingerprint, and `producer.source_sha256`; and (c) changes to fingerprinted exporter source only in document templates and string literals for those documents. No logic, control flow, data, timing or schema changes are allowed. Compare every ZIP entry by name, size, SHA-256 and bytes; inspect the complete manifest diff and every producer-source diff; independently recompute the fingerprint. Stop and report any other difference or failed fingerprint check. Record old and new hashes, entry and manifest diffs, fingerprint check, source diff, date and reason before changing a baseline.
@@ -62,6 +62,8 @@ per-entry and manifest proof is in `K25_COMPARISON.json` on the
 [ep2-handoff-v2 release](https://github.com/mojeroshd/kit-builder/releases/tag/ep2-handoff-v2).
 The only two changed entries and three manifest fields are exactly those above;
 all other 34 entries are byte-identical. See `CLEANUP.md` for the removal audit.
+
+> Historical status snapshot; current contract status is in TOOLCHAIN/SYSTEM/contracts/VERSIONS.md.
 
 ## Historical v3 contract transition (snapshot before rehearsal 01)
 

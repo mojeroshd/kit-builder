@@ -1,7 +1,5 @@
 > Scope: contract. Active rules: docs/RULES.md.
 
-> Superseded by docs/RULES.md for the token-file prohibition in Consumer verification: C13 requires the persistent owner-only file outside the repository. The Consumer verification procedure and its protected section otherwise remain unchanged.
-
 > **Latest release: rehearsal-01-handoff-v3 (v3)**. Consumer verification below describes this release. The remaining v2 material is historical.
 
 # Phase 1 → video builder handoff: v2 + directing-inputs v1
@@ -9,6 +7,8 @@
 This describes the current K25 exporter, not a new format. The tracked EP2 sample `tests/fixtures/handoffs/EP2_HANDOFF_PRE_K25.zip` is an earlier pre-K25 v2 handoff: it has no directing sidecar or visual-intent draft. The original K25 archive is retained at `tests/fixtures/handoffs/EP2_HANDOFF_K25.zip`; the current rebuild is pinned in `docs/BASELINES.md` and distributed through the `ep2-handoff-v2` GitHub Release. Observed keys below were checked by parsing every JSON member of the tracked ZIP; current-only sidecar fields are not observations from that sample. The authoritative executable checks are `front_handoff_v2.py`, `handoff_contract.py`, `directing_inputs.py` and the JSON Schemas included in each bundle. Examples below are fragments, not complete valid payloads. Paths are relative to the ZIP root. Every listed file is required for a new K25 export unless marked conditional; no other ZIP entries are expected. The tracked pre-K25 sample omits the directing sidecar and visual-intent draft and has a different pinned README and shots schema. V1-only compatibility is unverified.
 
 The output directory is `HANDOFF_<run_key>_<fingerprint-prefix>/`, containing a deterministic, uncompressed ZIP named after that directory, `CHECKSUMS.sha256` (ZIP hash and manifest hash), copies of `manifest.json`, `README.md`, `GAPS.md`, and a `schema/` copy. The manifest hashes every ZIP member except itself and lists exact byte lengths; the external checksum covers the manifest and ZIP. Verify all hashes and membership, reject duplicate/unsafe paths and encrypted or symlink entries. Do not infer missing source data.
+
+> Superseded by docs/RULES.md for the token-file prohibition in Consumer verification: C13 requires the persistent owner-only file outside the repository. The Consumer verification procedure and its protected section otherwise remain unchanged.
 
 ## Consumer verification
 
