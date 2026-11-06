@@ -17,7 +17,7 @@ cd KB_CLEAN
 ```
 
 Prerequisites: Linux x86_64, Python 3.13 with pip, Node 22+, npm and
-ffmpeg/ffprobe; installation and cloning require network access. Run the
+ffmpeg/ffprobe and OpenSSL; installation and cloning require network access. Run the
 bootstrap from the initial kit-builder clone:
 
 ```sh

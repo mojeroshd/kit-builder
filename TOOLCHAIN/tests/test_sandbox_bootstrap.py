@@ -99,6 +99,16 @@ class SandboxBootstrap(unittest.TestCase):
         self.run_boot(None)
         self.assertEqual(before, snapshot())
 
+    def test_missing_openssl_is_reported_before_cloning(self):
+        m = module()
+        original_which = m.shutil.which
+        def which(name):
+            return None if name == 'openssl' else original_which(name)
+        with patch.object(m.shutil, 'which', side_effect=which), contextlib.redirect_stdout(io.StringIO()):
+            with self.assertRaisesRegex(ValueError, 'Missing prerequisite: openssl'):
+                m.bootstrap(self.workspace, self.token, self.origins)
+        self.assertFalse((self.workspace / 'kit-sandbox/kit-builder').exists())
+
     def test_printed_git_command_uses_selected_workspace(self):
         m = module()
         output = io.StringIO()

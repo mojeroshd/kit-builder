@@ -17901,6 +17901,12 @@
       "reason": "Sandbox bootstrap isolation, idempotence, scoped credentials and full clones"
     },
     {
+      "id": "test_sandbox_bootstrap.SandboxBootstrap.test_missing_openssl_is_reported_before_cloning",
+      "path": "tests/test_sandbox_bootstrap.py",
+      "status": "active",
+      "reason": "Sandbox bootstrap isolation, idempotence, scoped credentials and full clones"
+    },
+    {
       "id": "test_sandbox_bootstrap.SandboxBootstrap.test_missing_token_fails_early_and_clearly",
       "path": "tests/test_sandbox_bootstrap.py",
       "status": "active",

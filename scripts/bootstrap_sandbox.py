@@ -234,12 +234,12 @@ def bootstrap(workspace, token_file=None, repositories=None, author_name=NAME, a
     no_link(root)
     root.mkdir(exist_ok=True)
     print('workspace: '+str(root))
-    for binary in ('git', 'python3', 'node', 'npm', 'ffmpeg', 'ffprobe'):
+    for binary in ('git', 'python3', 'node', 'npm', 'ffmpeg', 'ffprobe', 'openssl'):
         require(shutil.which(binary) is not None, 'Missing prerequisite: '+binary)
     require(sys.version_info[:2] == (3, 13), 'Python 3.13 is required')
     node = command(['node', '--version'])
     require(re.match(r'^v(\d+)', node) and int(node[1:].split('.')[0]) >= 22, 'Node 22+ is required')
-    print('prerequisites: Python 3.13, Node 22+, git, npm, ffmpeg and ffprobe available')
+    print('prerequisites: Python 3.13, Node 22+, git, npm, ffmpeg, ffprobe and OpenSSL available')
     repos = repositories or REPOS
     require(set(repos) == set(REPOS), 'Both repository origins required')
     kit = prepare_repo(root, 'kit-builder', repos['kit-builder'], secret, author_name, author_email)
