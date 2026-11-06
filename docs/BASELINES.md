@@ -62,3 +62,11 @@ all other 34 entries are byte-identical. See `CLEANUP.md` for the removal audit.
 ## v3 contract transition (in progress)
 
 Contract status is maintained in `TOOLCHAIN/SYSTEM/contracts/VERSIONS.md`; the v3 draft is specified in `TOOLCHAIN/SYSTEM/contracts/handoff-v3/README.md` and its schemas. The v3 verifier and exporter are implemented; no production v3 baseline exists yet. The pinned v2 baseline above is unchanged. See `docs/ledger/handoff-v3-contract.md` for the red check and its schema mismatches.
+
+## Rehearsal 01 v3 handoff
+
+| Archive | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Rehearsal 01 v3 handoff | 2508874 | `897f50fe08899d09753f5e000871f6f42c89b9c1f7398938a4f6e4668ac74c43` |
+
+This is a private, minimal Studio testing handoff; it is not artwork, render or public-publication approval. The v2 baseline above remains unchanged.

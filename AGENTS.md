@@ -16,7 +16,7 @@ During setup the owner uses the same tokens and keys and expires them at the end
 
 ## Working style
 
-Work on a task branch. Commit and push after every completed step that passes the tests. Merge into main only when Phase 1 acceptance passes and the legacy suite has no new failures or errors compared with main, using the same command and comparing test IDs. Existing legacy failures on main are known debt and do not block the merge.
+Work on a task branch. A tag and a branch never share a name: name task branches `task/<name>` and delete the task branch after merging. Commit and push after every completed step that passes the tests. Merge into main only when Phase 1 acceptance passes and the legacy suite has no new failures or errors compared with main, using the same command and comparing test IDs. Existing legacy failures on main are known debt and do not block the merge.
 
 ## Setup
 
@@ -31,6 +31,18 @@ python3 -B TOOLCHAIN/run.py test
 ```
 
 See [README.md](README.md) for prerequisites and the current acceptance procedure. Read the protected token into a per-command environment only when needed for an authorized push.
+
+## Canonical paths (permanent)
+
+Work only in canonical paths. Resolve working, restore and output directories with realpath before use, and choose paths with no symbolic-link components. If a refusal is caused only by the sandbox path layout, choose a canonical directory without asking; never weaken or bypass the link check. Stop with BLOCKED when a project, consent or contract gate still refuses after the prerequisites this task explicitly authorises are done. If a gate refuses only because an authorised prerequisite has not been run yet (for example recording the consent whose owner message is in the prompt), run that prerequisite, then retry once. Never weaken, bypass or pre-fill a gate.
+
+Two kinds of failure: (1) Fix and rerun your own invocation errors (wrong path, missing or wrong flag, wrong working directory, missing dependency) without asking, and log them in FRICTION_LOG. (2) Stop with BLOCKED when a gate refuses actual project, consent or contract state after the authorised prerequisites are done. Never satisfy a gate by guessing a value; use only values recorded in the project or given in the prompt.
+
+## Living handoff specification (permanent)
+
+HANDOFF_SPEC.md is a living document. Its single `## Consumer verification` section always describes the latest release. An earlier release's section remains valid in git history at the commit that declared it, where Studio reads it. The frozen v2 contract is `TOOLCHAIN/SYSTEM/contracts/handoff-v2/` plus the v2 code, not HANDOFF_SPEC.md.
+
+When writing a Consumer verification section, keep the structure the consumer parses: headings, step order, tag, asset name, pin declaration, baseline row format, exactly one `python3 -B <clone>/<path>.py verify <package>` command, and the two assert lines. Every other sentence and command must be true for that release; remove a step that does not apply or replace it with the real command for that version. Never keep text that is false for the release.
 
 ## Asset responsibility (permanent)
 
