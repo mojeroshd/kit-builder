@@ -197,3 +197,8 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L191 (studio,render,frame-gate): Two translucent document highlight bands appeared as a darker stripe where adjacent lines overlapped, despite the intended uniform highlight.
 - L192 (studio,setup,tests): A fresh Studio checkout passed EP2 intake and evidence but the full test suite reported seven errors because the other configured handoff package was missing.
 - L193 (setup,git): A fresh clone succeeded but the following Git pull failed with terminal prompts disabled, even though the authorized token was present in the environment.
+- L194 (audio,diagnostics): A successful Groq ASR response failed timestamp validation but the raw provider body was lost, so the invalid word could not be diagnosed.
+- L195 (audio,handoff): Alignment excluded an impossible post-audio ASR hallucination but the downstream v3 export clock still rejected the raw word.
+- L196 (audio,compatibility): A K26 change in a shared alignment helper changed the frozen EP2 ZIP even though the old data and contract were untouched.
+- L197 (research,accounting): A relative YouTube research database path split quota accounting across two databases when invoked from a different working directory.
+- L198 (checkpoint,invocation): A front ledger stage completed but its checkpoint failed while parsing a newly created empty JSON output file.
