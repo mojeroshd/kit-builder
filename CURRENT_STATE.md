@@ -8,7 +8,7 @@
 - Additive directing-inputs@1: 81 shots, 23 topic boards (all 3-5 sentences), 163 exact labels, 22 canonical entities and 2 MISSING needs (civilian public, decision junction).
 - All shots carry the existing non-none visual_intent. Every label has a validated global word-entry range; all 12 matched:false entries are excluded.
 - B1_C5 uses the owner's three explicitly named labels and produces the sole directing warning. Pending catalog plates remain not owner-cleared.
-- New exports require project-root DIRECTING_INPUTS.json and PLATE_CATALOG.txt; the bundled README documents the independent sidecar version. The v2 shot schema, locked script, Text Lock, accepted word/timing files, audio, ledger and legacy data are unchanged.
+- Historical K25 exports used a catalog-bound sidecar. That implementation conflicts with the later visual-intent-only rule in AGENTS.md; it is not an instruction to prepare or reuse an asset list. The contract question is recorded in docs/FRICTION_LOG.md.
 - One pre-existing unverified-claim source gap remains visible in the bundle; no new factual, artwork, render or publication acceptance is asserted.
 - Current task authority is recorded in tests/fixtures/ep2/K25_OWNER_REQUEST.txt; runtime consent is not transferable in a checkpoint. Historical state below is retained verbatim.
 
