@@ -32,7 +32,7 @@ A thin rehearsal proceeded through the frozen v2, minimal v3 contract, scoped ex
 
 Reported historical friction, not independently retested in this documentation task: the exporter displays `--ledger` as optional when the rehearsal needs it; a failed front doctor can write `TimeLedger_CHANNEL/AUDIO_POLICY.json`; Studio `npm ci` reported 12 high vulnerabilities; the handoff title still mentions v2; caption continuous reading time is not covered by the label gate; source inventory previously reported 678 missing files; a legacy journal-application gate rejects migrated lessons; some LOC photos failed the location-label rule; money-flow is not yet supported. Do not interpret these observations as permission to alter gates or run an audit fix.
 
-**GitHub/test snapshot as of 2026-11-06 13:09 UTC:** the Kit Builder baseline legacy run on `881ab5b` reported 1,258 tests, 2 failures and 89 errors; acceptance plus no new legacy failure IDs remains the merge criterion.
+**Local baseline test as of 2026-11-06 13:14 UTC:** the Kit Builder baseline legacy run on `881ab5b` reported 1,258 tests, 2 failures and 89 errors; acceptance plus no new legacy failure IDs remains the merge criterion.
 
 ## Research references for later evaluation
 

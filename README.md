@@ -76,15 +76,14 @@ python3 -B TOOLCHAIN/run.py front init "$PROJECT" --slug "$SLUG" --episode "$EPI
 python3 -B TOOLCHAIN/run.py front setup --verify
 ```
 
-1. **Research scope and quota — OWNER INPUT; external API, potentially paid.**
+1. **Research scope and quota — OWNER INPUT; free-tier external API only.**
    Prepare a topic-specific YouTube metadata-only config inside the project,
    including its database and export paths inside the project; store the API
    key in the environment or a private `.env` beside that config, never in a
-   checkpoint. Planning is offline. Show the plan, reservation and possible
-   costs to the owner; get an explicit current approval and quota at least the
-   displayed reservation. Provider cost/billing authority is separate from
-   the front record (`paid_services` is false); do not use a paid service on
-   that record alone. Do not retry or expand the quota without new approval.
+   checkpoint. Planning is offline. Show the plan and reservation to the owner;
+   get an explicit current approval and quota at least the displayed reservation.
+   Use only the free tier under C18. Do not retry or expand the quota without
+   new approval.
 
 ```sh
 CONFIG="$PROJECT/research/config.yaml" # author this before planning
