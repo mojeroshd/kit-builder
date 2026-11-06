@@ -180,3 +180,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L174 (maintenance): The lesson append guard accepted an unrelated untracked file even though the transaction was restricted to generated outputs.
 - L175 (advisor): Three successive Studio stops on one document shot: full sentence vs reading time, full-width context vs sharpness.
 - L176 (render): A 40 px document sharpness gate blocked a complete clause in the safe frame after a fragment-only zoom was rejected.
+- L177 (advisor): The 40 px sharpness gate only passed a crop onto part of one line, which recreated the 2-3 word fragment the owner rejected.
