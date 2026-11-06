@@ -13,3 +13,11 @@ The owner simultaneously requested an explicit marker in `TOOLCHAIN/SYSTEM/contr
 ## State
 
 The owner-corrected asset rule is recorded in AGENTS.md, the withdrawn fallback is removed from active instructions and the friction history, and the existing v2 specification is explicitly labelled frozen without changing its text. `docs/BASELINES.md` identifies the v3 transition as in progress. No v3 validator, successful sidecar, Teapot Dome export, release, tag, or merge is claimed. Waiting for resolution of the README conflict before editing the frozen file or its verifier.
+
+## Verification at stop
+
+- Acceptance: 594 tests, 0 failures, 0 errors, 0 skipped; 19/19 suites PASS.
+- Legacy: 1224 tests, 2 failures, 89 errors, 0 skipped; 0 new failure/error IDs versus main.
+- V2 baseline: PASS; SHA-256 and size match the pinned document-only baseline.
+- Withdrawn fallback phrase search across tracked repository: 0 matches. V2 specification body, v2 README and the two v2 rule files are byte-identical to `606c148`.
+- Main was not merged. The v3 implementation, production-valid fixture, green regression and v3 contract README remain unfinished.
