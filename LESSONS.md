@@ -181,3 +181,5 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L175 (advisor): Three successive Studio stops on one document shot: full sentence vs reading time, full-width context vs sharpness.
 - L176 (render): A 40 px document sharpness gate blocked a complete clause in the safe frame after a fragment-only zoom was rejected.
 - L177 (advisor): The 40 px sharpness gate only passed a crop onto part of one line, which recreated the 2-3 word fragment the owner rejected.
+- L178 (render): An apparently passing document-shot sample still hid the continuation of the claim sentence and gave a source plate too much of the frame.
+- L179 (testing): A legacy handoff-scoping fixture failed after the v3 frame gate began requiring protected-region and overlay metadata.
