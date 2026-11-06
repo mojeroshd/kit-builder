@@ -186,3 +186,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L180 (advisor): Start-type files such as PROJECT.md contradicted RULES.md (token storage and a separate rules section), and the documentation test missed the contradictions.
 - L181 (documentation): A protected consumer verification section prohibited the setup-token file required by a newer active rule, but the task forbade altering the section.
 - L182 (documentation): The first Markdown inventory marked the channel profile clean, but a full read later found an instruction to ask the owner for transcript sources, contrary to C15.
+- L183 (testing): A legacy comparison reported only 82 failure IDs despite 91 reported failures and errors.
