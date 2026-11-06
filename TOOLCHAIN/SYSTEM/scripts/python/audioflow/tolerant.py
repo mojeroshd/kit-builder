@@ -22,6 +22,21 @@ def jsround(x):
 def finite(x): return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
 
 
+def exclude_after_end(words, duration, offset=0):
+    """K26: retain raw input, excluding only well-formed words starting after the master."""
+    if not isinstance(words, list): return words, []
+    kept, excluded = [], []
+    for i, w in enumerate(words):
+        if (isinstance(w, dict) and isinstance(w.get('word'), str)
+                and finite(w.get('start')) and finite(w.get('end'))
+                and w['end'] >= w['start'] and w['start'] + offset > duration):
+            excluded.append({'index': i, 'word': w['word'], 'start': w['start'] + offset,
+                             'end': w['end'] + offset, 'audio_duration_seconds': duration})
+        else:
+            kept.append(w)
+    return kept, excluded
+
+
 def validate_words(words, duration, fps, frame_tolerance, decisions, errors):
     """Return sanitized copies. Clamp only within the configured frame tolerance."""
     tol = frame_tolerance / fps
@@ -89,7 +104,8 @@ def align(shots, words, duration, fps, aliases=None, policy=None, cues=None, own
     decisions.append({'type':'comparison_normalization','version':'spoken-comparison@2',
                       'rules':['case/punctuation/apostrophes/hyphens/tags','configured channel/project aliases','deterministic numeric spoken forms','WWI = World War I','a/one hundred = 100','H:MM = H.MM only with AM/PM','decimal dollars below one = cents'],
                       'aliases':dict(aliases or {}),'reason':'Lexical equivalences only; source spans preserved, no times filled or shifted; narration export retains stop-on-unknown'})
-    clean = validate_words(words, duration, fps, tol_frames, decisions, errors)
+    eligible, excluded = exclude_after_end(words, duration)
+    clean = validate_words(eligible, duration, fps, tol_frames, decisions, errors)
     warnings.extend(d for d in decisions if d.get('severity') == 'warning')
     st = script_tokens(shots, aliases)
     ht = heard_tokens(clean, aliases) if clean else []
@@ -240,6 +256,7 @@ def align(shots, words, duration, fps, aliases=None, policy=None, cues=None, own
     return {'schema': 'ledger.tolerant-alignment.v1', 'policy': POLICY_VERSION, 'converter': SPOKEN_VERSION, 'thresholds': p,
             'status': status, 'coverage_percent': round(coverage, 2), 'script_tokens': total, 'matched_tokens': hit,
             'total_script_words':original_total,'matched_script_words':original_hit,'extra_heard_words':extras,
+            'excluded_after_audio': excluded,
             'errors': errors, 'warnings': warnings, 'anchor_warnings': anchor_warnings, 'notes': notes, 'decisions': decisions,
             'gaps_over_threshold': gaps, 'timing_basis': basis, 'shots': timed, 'checkpoints': checkpoints,
             'shots_with_items_not_checkpointed': dropped,

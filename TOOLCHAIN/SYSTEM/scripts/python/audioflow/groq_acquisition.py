@@ -103,7 +103,8 @@ def _acquire_locked(master,cfg,language,work,confirm,secret,*,fps=30,frame_toler
                 transport,commit=guarded_transport(work,binding,'word_ASR',send or providers.request,logical_identity=identity,capture_response=capture_response)
                 words=providers.groq_words(c['path'],cfg,language,secret,transport,master_sha256=rec['master_sha256'],derivative_sha256=c['sha256'])
                 decisions=[];errors=[]
-                tolerant.validate_words(words,(c['end_sample']-c['start_sample'])/rec['sample_rate'],fps,frame_tolerance,decisions,errors)
+                eligible,_=tolerant.exclude_after_end(words,rec['samples']/rec['sample_rate'],c['offset_seconds'])
+                tolerant.validate_words(eligible,(c['end_sample']-c['start_sample'])/rec['sample_rate'],fps,frame_tolerance,decisions,errors)
                 if errors:raise Blocked('Invalid ASR word timestamps; no retry or estimated fallback')
                 atomic_json(cache,{'identity':identity,'words':words,'words_sha256':fingerprint(words)},replace=False)
                 commit()
@@ -112,7 +113,8 @@ def _acquire_locked(master,cfg,language,work,confirm,secret,*,fps=30,frame_toler
         for i,c in enumerate(rec['chunks']):
             for w in results[i]:merged.append({'word':w['word'],'start':w['start']+c['offset_seconds'],'end':w['end']+c['offset_seconds']})
         decisions=[];errors=[]
-        tolerant.validate_words(merged,rec['samples']/rec['sample_rate'],fps,frame_tolerance,decisions,errors)
+        eligible,_=tolerant.exclude_after_end(merged,rec['samples']/rec['sample_rate'])
+        tolerant.validate_words(eligible,rec['samples']/rec['sample_rate'],fps,frame_tolerance,decisions,errors)
         if errors:raise Blocked('Merged ASR words fail tolerant clock validation')
         if file_sha(master)!=rec['master_sha256']:raise Blocked('Master changed during ASR acquisition')
         return {'schema':'audioflow.groq-words.v1','audio_sha256':rec['master_sha256'],

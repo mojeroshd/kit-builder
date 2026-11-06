@@ -104,6 +104,11 @@ class Acquisition(unittest.TestCase):
    G.acquire(self.master,self.cfg,'en',self.work,p['consent_sha256'],send=send)
   for f in self.work.rglob('*'):
    if f.is_file():self.assertNotIn(b'FAKE_ONLY',f.read_bytes())
+ def test_k26_acquisition_preserves_late_word_for_alignment_evidence(self):
+  p=G.plan(self.master,self.cfg,'en',fps=30)
+  def send(*args):return json.dumps({'words':[{'word':'hello','start':.1,'end':.3},{'word':'phantom','start':8.1,'end':8.2}]}).encode()
+  out=G.acquire(self.master,self.cfg,'en',self.work,p['consent_sha256'],fps=30,send=send)
+  self.assertEqual(out['words'][-1],{'word':'phantom','start':8.1,'end':8.2})
  def test_free_only_must_be_selected(self):
   with self.assertRaisesRegex(Blocked,'free-only'):G.plan(self.master,{**self.cfg,'free_only':False},'en',prepare=self.prepare)
 if __name__=='__main__':unittest.main()
