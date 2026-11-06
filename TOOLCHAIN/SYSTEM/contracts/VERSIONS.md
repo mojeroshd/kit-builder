@@ -1,3 +1,5 @@
+> Scope: contract version status. Active rules: docs/RULES.md.
+
 # Handoff contract versions
 
 | Version | Status | Scope |

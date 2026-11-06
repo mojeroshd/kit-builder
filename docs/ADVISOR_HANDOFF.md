@@ -31,6 +31,40 @@ A thin rehearsal proceeded through the frozen v2, minimal v3 contract, scoped ex
 4. The outgoing handoff proposed improving journal indexing, periodic retrospectives and agent skills. Those ideas are not implemented or new active rules.
 5. Before public video publication, review the [Remotion licence](https://www.remotion.dev/docs/license/pricing); free-tier eligibility is unverified.
 
+## Remote branch inventory
+
+GitHub snapshot as of 2026-11-06T14:01:43+00:00. Dates are last-commit committer dates, not review or approval dates. Branches are historical unless an open item names them. At this snapshot, the open Kit Builder item is to finish and merge `task/docs-whole-repo`, then delete that task branch.
+
+| Repository | Branch | Head | Last commit (UTC) | Classification |
+| --- | --- | --- | --- | --- |
+| kit-builder | `advisor-durable` | `67a7ac3d1d957cd64a8d5e86b59eaffdaaa75476` | 2026-11-05T20:25:13Z | historical snapshot |
+| kit-builder | `advisor-state-sync` | `b19291f86124ec843d53b29e625faf6e14636be6` | 2026-11-05T20:39:02Z | historical snapshot |
+| kit-builder | `auto-audio-route` | `5e41d8908930ccae97643c8f5e47e598fa8eaafc` | 2026-11-05T18:11:15Z | historical snapshot |
+| kit-builder | `docs-handoff-2` | `78d52d4ffa5f4ec01e0b497735af711a66570186` | 2026-11-05T18:33:44Z | historical snapshot |
+| kit-builder | `docs-handoff-2026-11-05` | `2d75a7ae1f911f75226e43815b53cf8c09c03acd` | 2026-11-05T15:36:51Z | historical snapshot |
+| kit-builder | `ep2-nd01-fix` | `c1ead7524965b2d47ec7d717313e5e962ba2052b` | 2026-11-05T18:39:06Z | historical; retain unmerged (K10) |
+| kit-builder | `groq-whisper-provider` | `70eec5e44bd9222b7e8b84139f7e937385fea53a` | 2026-11-05T14:16:27Z | historical snapshot |
+| kit-builder | `handoff-v3-contract` | `976e76fba1d094102aa962d2950f73e57545d8cb` | 2026-11-06T02:20:51Z | historical snapshot |
+| kit-builder | `kit-rehearsal-setup` | `617c30ebe4a86c8b9f83c2768294eca30a7d9554` | 2026-11-05T19:12:09Z | historical snapshot |
+| kit-builder | `rehearsal-teapot-dome` | `2da6d36ff1faecbc7002c8c0ef40dfe3cfbb2799` | 2026-11-05T19:42:10Z | historical snapshot |
+| kit-builder | `rehearsal-teapot-dome-resume` | `606c1486cdd3c1a43dd880470a3170debc74f3b3` | 2026-11-06T00:44:55Z | historical snapshot |
+| kit-builder | `task/docs-whole-repo` | `c82d97c60e08cdcaf151aa78102c166ae5a9aa5a` | 2026-11-06T13:59:38Z | open item |
+| kit-builder | `transcript-intake` | `97a7475a321e34ef3ff1c8e03f9b79a992c74a23` | 2026-11-05T20:10:50Z | historical snapshot |
+| studio | `motion-part1-documents` | `8b3ebd2adbde64d6098cb9fd5d3fe826b6b32a1b` | 2026-11-05T19:08:04Z | historical snapshot |
+| studio | `repeat-fix1-intake` | `d20c9baacd133aac129f6f8f75319ed4d4d6b48b` | 2026-11-05T20:09:07Z | historical snapshot |
+| studio | `repeat-fix2a-expectations` | `bba2ede7cf1ec53793fbbae410dc78441b5f21ae` | 2026-11-06T00:59:06Z | historical snapshot |
+| studio | `repeat-fix2a-history` | `60a7cbac5c74ced0c205c7c251ebc62c5af38750` | 2026-11-06T01:17:33Z | historical snapshot |
+| studio | `repeatability-audit` | `d5a3c5f5d31e1c971b6025569be04aca7eb5ac90` | 2026-11-05T19:24:57Z | historical snapshot |
+| studio | `session-ledger` | `0c7db29fb68b107c980301954f00ba4747cf16f2` | 2026-11-05T21:25:11Z | historical snapshot |
+| studio | `studio-agents-md` | `c0b55510062761673044b19a78007d86ca7e64bc` | 2026-11-05T17:10:04Z | historical snapshot |
+| studio | `task/highlight-strength` | `f2042477a952b495400ceeb987530d67c95193ce` | 2026-11-06T13:55:58Z | open item |
+| studio | `task/rules-pointer` | `50a4135d844d6ed25c69fe90311677a8abc6b4c1` | 2026-11-06T09:22:33Z | open item |
+| studio | `v8-text-system` | `d55cfbdac119d6c82567557fa2be4e5f72783bb6` | 2026-11-05T15:14:10Z | historical snapshot |
+
+At this snapshot Studio `task/highlight-strength` exists, and `task/rules-pointer` remains at `50a4135d844d6ed25c69fe90311677a8abc6b4c1`. Branch existence or a commit subject does not prove task completion.
+
+Toolchain historical Markdown is classified by location under the external notice `docs/TOOLCHAIN_HISTORY.md`; fixture and versioned-contract material keep their own classifications. Active rules remain in `docs/RULES.md`.
+
 ## Known friction backlog
 
 Reported historical friction, not independently retested in this documentation task: the exporter displays `--ledger` as optional when the rehearsal needs it; a failed front doctor can write `TimeLedger_CHANNEL/AUDIO_POLICY.json`; Studio `npm ci` reported 12 high vulnerabilities; the handoff title still mentions v2; caption continuous reading time is not covered by the label gate; source inventory previously reported 678 missing files; a legacy journal-application gate rejects migrated lessons; some LOC photos failed the location-label rule; money-flow is not yet supported. Do not interpret these observations as permission to alter gates or run an audit fix.

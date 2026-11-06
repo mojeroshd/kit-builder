@@ -1,6 +1,7 @@
 """Documentation invariants and the generated journal index."""
 from pathlib import Path
 import json
+import os
 import re
 import subprocess
 import sys
@@ -26,6 +27,8 @@ CLASSIFICATION = {
     'START_HERE.md': ('pointer', 'agent entry pointer'),
     'START_HERE_FA.md': ('pointer', 'agent entry pointer'),
     'STATUS.md': ('pointer', 'old status'),
+    'TOOLCHAIN/SYSTEM/contracts/VERSIONS.md': ('active', 'contract version status'),
+    'docs/TOOLCHAIN_HISTORY.md': ('history', 'Toolchain historical-location notice'),
     'docs/ADVISOR_HANDOFF.md': ('active', 'status'),
     'docs/ADVISOR_QUEUE.md': ('history', 'historical prompt queue'),
     'docs/ADVISOR_SKILL.md': ('pointer', 'advisor entry pointer'),
@@ -59,9 +62,44 @@ ENTRY_PATHS = {'AGENTS.md', 'docs/ADVISOR_START.md'}
 SOURCES = ('docs/RULES.md', 'TOOLCHAIN/RULES/experience-journal.jsonl', 'docs/ADVISOR_HANDOFF.md')
 ACTIVE_ROLE_PATHS = {'setup and commands': 'README.md', 'creative direction': 'docs/CHANNEL.md',
                      'contract': 'HANDOFF_SPEC.md', 'status': 'docs/ADVISOR_HANDOFF.md',
-                     'pins': 'docs/BASELINES.md'}
+                     'pins': 'docs/BASELINES.md',
+                     'contract version status': 'TOOLCHAIN/SYSTEM/contracts/VERSIONS.md'}
 ACTIVE_ROLES = set(ACTIVE_ROLE_PATHS)
-CATEGORIES = {'entry', 'active', 'pointer', 'history', 'generated', 'rules'}
+CATEGORIES = {'entry', 'active', 'pointer', 'history', 'generated', 'rules', 'fixture', 'contract'}
+
+# Location-wide policies apply to all descendants. The notice is outside the
+# packaged Toolchain tree so it cannot become a package member or alter it.
+LOCATION_RULES = (
+    ('.front-tool-cache/', 'generated', 'local tool cache'),
+    ('TOOLCHAIN/.front-work/', 'generated', 'local generated worktree'),
+    ('TOOLCHAIN/SYSTEM/contracts/', 'contract', 'versioned contract material'),
+    ('TOOLCHAIN/', 'history', 'historical implementation material'),
+    ('docs/ledger/', 'history', 'historical task ledger'),
+)
+HISTORY_NOTICES = {'TOOLCHAIN/': 'docs/TOOLCHAIN_HISTORY.md'}
+
+
+def classify(name, classification):
+    # Fixtures are data, not instructions, wherever their test tree is located.
+    if re.search(r'(?:^|/)tests/fixtures/', name):
+        return ('fixture', 'test fixture data')
+    if name in classification:
+        return classification[name]
+    return next(((category, role) for prefix, category, role in LOCATION_RULES
+                 if name.startswith(prefix)), None)
+
+
+def inspect_markdown(root):
+    # Walk the entire checkout, including ignored/generated material. Git's own
+    # metadata and symlinked external directories are not repository contents.
+    found = []
+    for directory, subdirs, files in os.walk(root, followlinks=False):
+        subdirs[:] = [d for d in subdirs if d != '.git' and not (Path(directory) / d).is_symlink()]
+        for name in files:
+            if name.lower().endswith('.md'):
+                found.append((Path(directory) / name).relative_to(root).as_posix())
+    return sorted(found)
+
 
 
 def document_errors(name, category, role, text):
@@ -83,17 +121,21 @@ def document_errors(name, category, role, text):
         if len(text) > 1000 or not any(target in text for target in (*ENTRY_PATHS, SOURCES[0])):
             errors.append('Pointer must be short and target an entry or rules: ' + name)
     elif category == 'history':
-        if not name.startswith('docs/ledger/') and not re.match(r'^(?:>\s*)?(?:historical\b|superseded\b)', text, re.I):
+        if not any(name.startswith(prefix) and cat == 'history' for prefix, cat, _ in LOCATION_RULES) and not re.match(r'^(?:>\s*)?(?:historical\b|superseded\b)', text, re.I):
             errors.append('History requires an opening notice: ' + name)
     elif category == 'active':
         if role not in ACTIVE_ROLES or not text.startswith(f'> Scope: {role}. Active rules: docs/RULES.md.\n'):
             errors.append('Active document requires a scope line: ' + name)
+        opening = text.splitlines()[1:]
+        opening = next((line for line in opening if line.strip()), '')
+        if re.match(r'^(?:>\s*)?(?:Superseded\b|Scope:)', opening, re.I):
+            errors.append('Active document has an extra opening notice: ' + name)
     return errors
 
 
 def obsolete_guidance_regressions(name, category, role, text):
     """Regression checks for previously observed conflicts, not a semantic proof."""
-    if category in {'history', 'rules', 'generated'}:
+    if category in {'history', 'rules', 'generated', 'fixture', 'contract'}:
         return []
     if category == 'active' and role == 'contract':
         # The protected Consumer verification section is preserved as-is; its
@@ -113,11 +155,10 @@ def obsolete_guidance_regressions(name, category, role, text):
 
 
 def review_markdown(root, classification):
-    files = sorted({p.relative_to(root).as_posix() for p in root.glob('*.md') if p.is_file()}
-                   | {p.relative_to(root).as_posix() for p in (root / 'docs').rglob('*.md') if p.is_file()})
+    files = inspect_markdown(root)
     if not files:
         return ['No Markdown files inspected']
-    errors = ['Unclassified: ' + name for name in sorted(set(files) - set(classification))]
+    errors = ['Unclassified: ' + name for name in files if classify(name, classification) is None]
     errors += ['Missing classified file: ' + name for name in sorted(set(classification) - set(files))]
     entries = {name for name, (category, _) in classification.items() if category == 'entry'}
     if entries != ENTRY_PATHS:
@@ -125,13 +166,22 @@ def review_markdown(root, classification):
     roles = [(role, name) for name, (category, role) in classification.items() if category == 'active']
     if set(roles) != set(ACTIVE_ROLE_PATHS.items()) or len(roles) != len(ACTIVE_ROLE_PATHS):
         errors.append('Exactly one designated active document per named role is required')
+    for prefix, notice in HISTORY_NOTICES.items():
+        if any(name.startswith(prefix) and classify(name, classification)[0] == 'history' for name in files):
+            source = root / notice
+            if not source.is_file() or not all(word in source.read_text(encoding='utf-8')
+                                               for word in ('Historical', prefix, 'docs/RULES.md', 'AGENTS.md')):
+                errors.append('Missing location history notice: ' + prefix)
     for name in files:
-        if name not in classification:
+        item = classify(name, classification)
+        if item is None:
             continue
-        category, role = classification[name]
+        category, role = item
         if not role.strip() or category not in CATEGORIES:
             errors.append('Invalid classification: ' + name)
             continue
+        if category == 'fixture':
+            continue  # Fixture contents are data and excluded from guidance checks.
         text = (root / name).read_text(encoding='utf-8')
         errors.extend(document_errors(name, category, role, text))
         errors.extend(obsolete_guidance_regressions(name, category, role, text))
@@ -154,7 +204,7 @@ class RulesDocumentation(unittest.TestCase):
         names = subprocess.check_output(['git', 'ls-files', '-z', '--', '*.md'], cwd=ROOT).decode().split('\0')
         bad = []
         for name in filter(None, names):
-            if name == 'docs/RULES.md':
+            if name == 'docs/RULES.md' or (classify(name, CLASSIFICATION) or (None,))[0] == 'fixture':
                 continue
             text = (ROOT / name).read_text(encoding='utf-8')
             if 'Permanent rule' in text or re.search(r'^\s*#{1,6}\s+.*\(permanent\)\s*#*\s*$', text, re.M | re.I):
@@ -168,6 +218,18 @@ class RulesDocumentation(unittest.TestCase):
             self.assertIn('Unclassified: unclassified.md', review_markdown(root, {}))
             (root / 'docs/new.md').write_text('new', encoding='utf-8')
             self.assertIn('Unclassified: docs/new.md', review_markdown(root, {}))
+            (root / 'newfolder').mkdir()
+            (root / 'newfolder/new.md').write_text('new', encoding='utf-8')
+            self.assertIn('Unclassified: newfolder/new.md', review_markdown(root, {}))
+        self.assertEqual('history', classify('TOOLCHAIN/arbitrary/new.md', {})[0])
+        self.assertEqual('contract', classify('TOOLCHAIN/SYSTEM/contracts/handoff-v2/README.md', {})[0])
+        self.assertEqual('fixture', classify('tests/fixtures/any.md', {})[0])
+        self.assertEqual('fixture', classify('TOOLCHAIN/tests/fixtures/any.md', {})[0])
+        self.assertEqual('generated', classify('TOOLCHAIN/.front-work/new.md', {})[0])
+        self.assertIsNone(classify('unexpected/new.md', {}))
+        self.assertEqual([], obsolete_guidance_regressions('tests/fixtures/any.md', 'fixture', 'fixture', 'Never write it to a file'))
+        self.assertTrue(document_errors('example.md', 'active', 'status',
+            '> Scope: status. Active rules: docs/RULES.md.\n\n> Superseded by other.\n'))
         self.assertTrue(document_errors('example.md', 'entry', 'entry',
                                        'docs/ADVISOR_HANDOFF.md docs/RULES.md'))
         self.assertEqual([], document_errors('example.md', 'entry', 'entry',

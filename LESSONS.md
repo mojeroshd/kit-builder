@@ -189,3 +189,5 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L183 (testing): A legacy comparison reported only 82 failure IDs despite 91 reported failures and errors.
 - L184 (testing): An explicit Markdown inventory still allowed multiple entry paths and history files without notices.
 - L185 (testing): Runtime pins for two START pointers were already stale when their documentation was updated.
+- L186 (maintenance): A history notice placed inside the Toolchain would become an unregistered source input for the distribution inventory.
+- L187 (testing): A whole-repository Markdown scan encounters ignored generated Toolchain worktrees and caches as well as tracked documentation.
