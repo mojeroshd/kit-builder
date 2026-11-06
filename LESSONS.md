@@ -196,3 +196,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L190 (advisor): A task omitted its required ledger because a narrowly worded prompt authority list was read as exhaustive.
 - L191 (studio,render,frame-gate): Two translucent document highlight bands appeared as a darker stripe where adjacent lines overlapped, despite the intended uniform highlight.
 - L192 (studio,setup,tests): A fresh Studio checkout passed EP2 intake and evidence but the full test suite reported seven errors because the other configured handoff package was missing.
+- L193 (setup,git): A fresh clone succeeded but the following Git pull failed with terminal prompts disabled, even though the authorized token was present in the environment.
