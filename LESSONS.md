@@ -191,3 +191,5 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L185 (testing): Runtime pins for two START pointers were already stale when their documentation was updated.
 - L186 (maintenance): A history notice placed inside the Toolchain would become an unregistered source input for the distribution inventory.
 - L187 (testing): A whole-repository Markdown scan encounters ignored generated Toolchain worktrees and caches as well as tracked documentation.
+- L188 (testing): A legible document highlight was rejected as low-contrast when two translucent bands overlapped.
+- L189 (testing): A rendered-frame validation gate returned PASS for metadata containing zero frames, despite a helper rejecting an empty highlight sample.
