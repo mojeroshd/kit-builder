@@ -2,8 +2,8 @@
 from __future__ import annotations
 import tempfile
 from pathlib import Path
-from . import asr_audio, providers, tolerant
-from .core import Blocked, atomic_json, file_sha, fingerprint, local, read_json, read_private_env
+from . import asr_audio, providers, tolerant, v3_words
+from .core import Blocked, atomic_bytes, atomic_json, file_sha, fingerprint, local, read_json, read_private_env, sha
 from .workflow import assert_unlocked, asr_journals, check_asr_replay, guarded_transport
 
 
@@ -91,10 +91,20 @@ def _acquire_locked(master,cfg,language,work,confirm,secret,*,fps=30,frame_toler
                 if saved.get('identity')!=identity or saved.get('words_sha256')!=fingerprint(saved.get('words')):raise Blocked('ASR chunk cache binding mismatch')
                 words=saved['words']
             else:
-                transport,commit=guarded_transport(work,binding,'word_ASR',send or providers.request,logical_identity=identity)
+                def capture_response(raw,attempt):
+                    if not isinstance(raw,bytes):raise Blocked('ASR raw response must be bytes')
+                    if secret.encode() in raw:raise Blocked('Sensitive ASR response withheld; no retry')
+                    stem='asr-responses/'+semantics[i]+'/attempt-%06d'%attempt['number']
+                    body=local(work,stem+'.body');meta=local(work,stem+'.json')
+                    atomic_bytes(body,raw,replace=False)
+                    atomic_json(meta,{'schema':'audioflow.asr-response.v1','identity':identity,
+                        'attempt_number':attempt['number'],'http_status':attempt['http_status'],
+                        'response_sha256':sha(raw),'response_bytes':len(raw)},replace=False)
+                transport,commit=guarded_transport(work,binding,'word_ASR',send or providers.request,logical_identity=identity,capture_response=capture_response)
                 words=providers.groq_words(c['path'],cfg,language,secret,transport,master_sha256=rec['master_sha256'],derivative_sha256=c['sha256'])
                 decisions=[];errors=[]
-                tolerant.validate_words(words,(c['end_sample']-c['start_sample'])/rec['sample_rate'],fps,frame_tolerance,decisions,errors)
+                eligible,_=v3_words.exclude_after_end(words,rec['samples']/rec['sample_rate'],c['offset_seconds'])
+                tolerant.validate_words(eligible,(c['end_sample']-c['start_sample'])/rec['sample_rate'],fps,frame_tolerance,decisions,errors)
                 if errors:raise Blocked('Invalid ASR word timestamps; no retry or estimated fallback')
                 atomic_json(cache,{'identity':identity,'words':words,'words_sha256':fingerprint(words)},replace=False)
                 commit()
@@ -103,7 +113,8 @@ def _acquire_locked(master,cfg,language,work,confirm,secret,*,fps=30,frame_toler
         for i,c in enumerate(rec['chunks']):
             for w in results[i]:merged.append({'word':w['word'],'start':w['start']+c['offset_seconds'],'end':w['end']+c['offset_seconds']})
         decisions=[];errors=[]
-        tolerant.validate_words(merged,rec['samples']/rec['sample_rate'],fps,frame_tolerance,decisions,errors)
+        eligible,_=v3_words.exclude_after_end(merged,rec['samples']/rec['sample_rate'])
+        tolerant.validate_words(eligible,rec['samples']/rec['sample_rate'],fps,frame_tolerance,decisions,errors)
         if errors:raise Blocked('Merged ASR words fail tolerant clock validation')
         if file_sha(master)!=rec['master_sha256']:raise Blocked('Master changed during ASR acquisition')
         return {'schema':'audioflow.groq-words.v1','audio_sha256':rec['master_sha256'],

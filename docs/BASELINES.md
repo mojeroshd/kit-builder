@@ -76,3 +76,11 @@ Contract status is maintained in `TOOLCHAIN/SYSTEM/contracts/VERSIONS.md`; the v
 | Rehearsal 01 v3 handoff | 2508874 | `897f50fe08899d09753f5e000871f6f42c89b9c1f7398938a4f6e4668ac74c43` |
 
 This is a private, minimal Studio testing handoff; it is not artwork, render or public-publication approval. The v2 baseline above remains unchanged.
+
+## Rehearsal 02 v3 handoff
+
+| Archive | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Rehearsal 02 v3 handoff | 1450276 | `3c9d4eae1af71b3fc5da97e88a5d518051a436fb1cc6fdbca835c929c4b30498` |
+
+This is a private, minimal Studio testing handoff; it is not artwork, render or public-publication approval. The v2 baseline above remains unchanged.

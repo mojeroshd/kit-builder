@@ -92,6 +92,8 @@ This is the only source of active rules. Lessons: TOOLCHAIN/RULES/experience-jou
 
 - [K23] Write source-backed investigative history about money and a central documented US connection for the channel's English-speaking primarily American audience.
 - [K24] Provide three distinct truthful title and thumbnail pairings with one recommendation when preparing publication material.
+- [K25] Competitor transcripts come from the owner. Kit Builder selects at most three competitor videos and sends the owner one message with their URLs, titles and durations, then waits; the owner returns the transcript files, which are labelled owner_supplied (K04). Do not try to download YouTube captions or transcripts. Giving the owner exact links is not asking the owner to find sources (C15).
+- [K26] An ASR word whose start time is after the end of the audio cannot be in the audio. Exclude such words before alignment, record each excluded word with its timestamps and the audio duration in the alignment evidence, and keep every other timestamp and coverage check unchanged. Never exclude a word that starts inside the audio. Never use this to change locked text or accepted audio (K22), and never bias the ASR request with the expected text.
 
 ## Studio
 

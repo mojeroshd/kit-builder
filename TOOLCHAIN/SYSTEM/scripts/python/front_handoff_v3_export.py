@@ -41,8 +41,9 @@ def _record_scope(root,bindings,message,intent_ref):
 
 def prepare(root, ledger=None):
     """Read accepted producer inputs and derive the exact v3 package inputs."""
-    from front_handoff_v2 import _assemble, decode
-    rs, source, manifest = _assemble(root, ledger, include_directing=False)
+    from front_handoff_v2 import decode
+    from v3_word_assembly import assemble
+    rs, source, manifest = assemble(root, ledger)
     original_timing = source['timing/timing.json']
     timing = decode(original_timing)
     rows = decode(source['timing/shots.json'])['shots']

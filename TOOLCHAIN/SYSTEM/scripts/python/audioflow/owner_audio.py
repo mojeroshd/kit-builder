@@ -290,7 +290,13 @@ def align(project, host=None, override_reason=None):
     cues = []
     cfg = project / host / 'audio.project.json'
     if cfg.is_file(): cues = json.loads(cfg.read_text()).get('cues', [])
-    rep = TOL.align(shots, words, duration, fps, W.aliases(project), ap, cues, owner_shots)
+    # Active front projects produce v3 handoffs; the legacy tolerant module stays byte-frozen.
+    pj = json.loads((project / 'PROJECT.json').read_text()) if (project / 'PROJECT.json').is_file() else {}
+    if pj.get('front_policy') == 'timeledger.front.v31':
+        from . import v3_words
+        rep = v3_words.align(shots, words, duration, fps, W.aliases(project), ap, cues, owner_shots)
+    else:
+        rep = TOL.align(shots, words, duration, fps, W.aliases(project), ap, cues, owner_shots)
     report_path=acc/'timing_report.json'
     if report_path.is_file() and (acc/'timing.json').is_file():
         from .web_package import validate_report
@@ -420,6 +426,10 @@ def confirm(project, message=None, results=None, all_pass=False, timing_report=N
          'authentication':'Owner selections/message declared and hash-bound, not cryptographically authenticated'}
     _write(out/'RECORD.json',rec)
     evidence=[host+'/'+RECORD,host+'/src/data/timing.json',host+'/public/audio/narration.wav',host+'/out/owner-listening/LISTENING_CHECKPOINTS.json']
+    # Bind the v3 alignment output to the actual checkpoint confirmation.
+    align_report=project/ACCEPTED/'ALIGNMENT_REPORT.json'
+    if align_report.is_file() and 'in_audio_words' in json.loads(align_report.read_text()):
+        evidence.append(ACCEPTED+'/ALIGNMENT_REPORT.json')
     evidence += [b['file'] for b in bindings.values()]+[_rel(project,master)]
     if source_report:evidence.append(host+'/'+source_report['file'])
     W.transition(project,'LISTENING_SHOTS_BLOCKED' if blocked else 'TIMING_ACCEPTED','audio owner-confirm',evidence,extra={'blocked_shots':blocked})

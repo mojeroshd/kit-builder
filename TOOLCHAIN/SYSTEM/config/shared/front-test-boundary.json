@@ -17869,6 +17869,24 @@
       "path": "tests/test_handoff_v3_export.py",
       "status": "active",
       "reason": "Scoped v3 export and consent"
+    },
+    {
+      "id": "test_v3_k26_word_pipeline.V3Words.test_inside_word_with_bad_end_never_excluded",
+      "path": "tests/test_v3_k26_word_pipeline.py",
+      "status": "active",
+      "reason": "V3 K26 accepted word source and frozen EP2 isolation"
+    },
+    {
+      "id": "test_v3_k26_word_pipeline.V3Words.test_late_word_end_to_end_v3",
+      "path": "tests/test_v3_k26_word_pipeline.py",
+      "status": "active",
+      "reason": "V3 K26 accepted word source and frozen EP2 isolation"
+    },
+    {
+      "id": "test_v3_k26_word_pipeline.V3Words.test_offline_recovery_preserves_real_confirmation",
+      "path": "tests/test_v3_k26_word_pipeline.py",
+      "status": "active",
+      "reason": "V3 K26 accepted word source and frozen EP2 isolation"
     }
   ],
   "research_pytest_root": "tests/role_tests/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/tests",
