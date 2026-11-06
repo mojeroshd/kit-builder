@@ -144,3 +144,13 @@ The aligned synthetic acceptance test ran against the frozen v2 reader before th
 ## Minimal v3 verifier
 
 The dispatcher selects only the exact schema/version pair and delegates v2 to the unchanged verifier. The v3 path validates installed schemas, exact membership, hashes, bindings, sidecar intent, counts and timing; no exporter was added. The 12-test formal v3 suite passed (`Ran 12 tests ... OK`), including the previously red positive and the requested negative cases.
+
+## Minimal v3 final checks
+
+- Acceptance: 606 tests, 0 failures, 0 errors, 0 skipped; 20/20 suites PASS.
+- Legacy: 1236 tests, 2 failures, 89 errors, 0 skipped; 0 new failure/error IDs versus b12854a.
+- V2 baseline: PASS; SHA-256 and size match the pinned document-only baseline.
+- Legacy ID comparison: baseline=91, branch=91, new=0, removed=0
+- Formal v3 green summary: `Ran 12 tests in 0.057s` / `OK`; the tests also ran as part of acceptance. The pre-wiring red evidence is retained in `docs/evidence/handoff-v3-minimal-red/output.txt`.
+- The frozen v2 directory and three v2 rule sources match `606c148` byte-for-byte. The existing historical pre-K25 fixture also verified through the dispatcher using the unchanged v2 verifier.
+- No project handoff was exported; no release, tag, main, frozen contract or fixture was changed. No v3 exporter exists.
