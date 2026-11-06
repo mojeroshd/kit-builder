@@ -1,0 +1,52 @@
+{
+  "$id": "urn:timeledger:studio-handoff:v3:shots",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "timeledger.studio-handoff.v3.shots"
+    },
+    "shots": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "end_frame": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "narration": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "shot_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "start_frame": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "visual_intent": {
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "shot_id",
+          "narration",
+          "visual_intent",
+          "start_frame",
+          "end_frame"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema",
+    "shots"
+  ],
+  "type": "object"
+}

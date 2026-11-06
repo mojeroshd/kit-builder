@@ -1,14 +1,5 @@
 # Prompts written by the advisor but not yet sent. Remove an entry when the owner sends it.
 
-## Appendix A — to Kit Builder (unsent)
-```text
-Approved: the research brief and its stated limits, for this rehearsal project only. This does not replace the Text Lock, listening or publishing approvals.
-
-One check before the script: your summary names "a Continental bank branch". Verify against the ledger sources whether the entity is the Continental Trading Company (Canadian) or a bank, and use the exact entity name and role as the primary source states it. If the sources disagree, record a gap instead of choosing.
-
-Continue the rehearsal and keep logging in docs/FRICTION_LOG.md.
-```
-
 ## Appendix B — to Studio now, later to Kit Builder (unsent)
 ```text
 Follow AGENTS.md. Same tokens stay valid.

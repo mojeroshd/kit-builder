@@ -17665,6 +17665,180 @@
       "path": "tests/test_owner_transcript_intake.py",
       "status": "active",
       "reason": "Active research package provenance and transcript intake responsibility"
+    },
+    {
+      "id": "test_handoff_v3.HandoffV3.test_consumer_cli_prints_json",
+      "path": "tests/test_handoff_v3.py",
+      "status": "active",
+      "reason": "Versioned handoff verifier and consumer contract"
+    },
+    {
+      "id": "test_handoff_v3.HandoffV3.test_duplicate_json_key_rejected",
+      "path": "tests/test_handoff_v3.py",
+      "status": "active",
+      "reason": "Versioned handoff verifier and consumer contract"
+    },
+    {
+      "id": "test_handoff_v3.HandoffV3.test_extra_member_rejected",
+      "path": "tests/test_handoff_v3.py",
+      "status": "active",
+      "reason": "Versioned handoff verifier and consumer contract"
+    },
+    {
+      "id": "test_handoff_v3.HandoffV3.test_hash_mismatch_rejected",
+      "path": "tests/test_handoff_v3.py",
+      "status": "active",
+      "reason": "Versioned handoff verifier and consumer contract"
+    },
+    {
+      "id": "test_handoff_v3.HandoffV3.test_manifest_coverage_is_independent_of_schema",
+      "path": "tests/test_handoff_v3.py",
+      "status": "active",
+      "reason": "Versioned handoff verifier and consumer contract"
+    },
+    {
+      "id": "test_handoff_v3.HandoffV3.test_mismatched_sidecar_intent_rejected",
+      "path": "tests/test_handoff_v3.py",
+      "status": "active",
+      "reason": "Versioned handoff verifier and consumer contract"
+    },
+    {
+      "id": "test_handoff_v3.HandoffV3.test_missing_manifest_gap_entry_rejected",
+      "path": "tests/test_handoff_v3.py",
+      "status": "active",
+      "reason": "Versioned handoff verifier and consumer contract"
+    },
+    {
+      "id": "test_handoff_v3.HandoffV3.test_missing_visual_intent_rejected",
+      "path": "tests/test_handoff_v3.py",
+      "status": "active",
+      "reason": "Versioned handoff verifier and consumer contract"
+    },
+    {
+      "id": "test_handoff_v3.HandoffV3.test_none_intent_rejected",
+      "path": "tests/test_handoff_v3.py",
+      "status": "active",
+      "reason": "Versioned handoff verifier and consumer contract"
+    },
+    {
+      "id": "test_handoff_v3.HandoffV3.test_plate_catalogue_rejected",
+      "path": "tests/test_handoff_v3.py",
+      "status": "active",
+      "reason": "Versioned handoff verifier and consumer contract"
+    },
+    {
+      "id": "test_handoff_v3.HandoffV3.test_unknown_version_rejected",
+      "path": "tests/test_handoff_v3.py",
+      "status": "active",
+      "reason": "Versioned handoff verifier and consumer contract"
+    },
+    {
+      "id": "test_handoff_v3.HandoffV3.test_v2_dispatch_delegates_without_changing_verifier",
+      "path": "tests/test_handoff_v3.py",
+      "status": "active",
+      "reason": "Versioned handoff verifier and consumer contract"
+    },
+    {
+      "id": "test_handoff_v3.HandoffV3.test_v3_without_catalog_is_accepted",
+      "path": "tests/test_handoff_v3.py",
+      "status": "active",
+      "reason": "Versioned handoff verifier and consumer contract"
+    },
+    {
+      "id": "test_handoff_v3.HandoffV3.test_wrong_expected_count_rejected",
+      "path": "tests/test_handoff_v3.py",
+      "status": "active",
+      "reason": "Versioned handoff verifier and consumer contract"
+    },
+    {
+      "id": "test_handoff_v3_export.V3Consent.test_audio_only_consent_rejected_for_export",
+      "path": "tests/test_handoff_v3_export.py",
+      "status": "active",
+      "reason": "Scoped v3 export and consent"
+    },
+    {
+      "id": "test_handoff_v3_export.V3Consent.test_correct_scope_and_input_accepted",
+      "path": "tests/test_handoff_v3_export.py",
+      "status": "active",
+      "reason": "Scoped v3 export and consent"
+    },
+    {
+      "id": "test_handoff_v3_export.V3Consent.test_generic_grant_change_invalidates_scoped_record",
+      "path": "tests/test_handoff_v3_export.py",
+      "status": "active",
+      "reason": "Scoped v3 export and consent"
+    },
+    {
+      "id": "test_handoff_v3_export.V3Consent.test_wrong_hash_rejected",
+      "path": "tests/test_handoff_v3_export.py",
+      "status": "active",
+      "reason": "Scoped v3 export and consent"
+    },
+    {
+      "id": "test_handoff_v3_export.V3Consent.test_wrong_scope_rejected",
+      "path": "tests/test_handoff_v3_export.py",
+      "status": "active",
+      "reason": "Scoped v3 export and consent"
+    },
+    {
+      "id": "test_handoff_v3_export.V3SyntheticExport.test_bad_timing_seal_fails_before_write",
+      "path": "tests/test_handoff_v3_export.py",
+      "status": "active",
+      "reason": "Scoped v3 export and consent"
+    },
+    {
+      "id": "test_handoff_v3_export.V3SyntheticExport.test_every_wrong_input_hash_fails_before_write",
+      "path": "tests/test_handoff_v3_export.py",
+      "status": "active",
+      "reason": "Scoped v3 export and consent"
+    },
+    {
+      "id": "test_handoff_v3_export.V3SyntheticExport.test_export_verify_determinism_and_catalogue_excluded",
+      "path": "tests/test_handoff_v3_export.py",
+      "status": "active",
+      "reason": "Scoped v3 export and consent"
+    },
+    {
+      "id": "test_handoff_v3_export.V3SyntheticExport.test_listening_not_confirmed_fails_before_write",
+      "path": "tests/test_handoff_v3_export.py",
+      "status": "active",
+      "reason": "Scoped v3 export and consent"
+    },
+    {
+      "id": "test_handoff_v3_export.V3SyntheticExport.test_no_general_consent_fails_before_write",
+      "path": "tests/test_handoff_v3_export.py",
+      "status": "active",
+      "reason": "Scoped v3 export and consent"
+    },
+    {
+      "id": "test_handoff_v3_export.V3SyntheticExport.test_no_scoped_consent_fails_before_write",
+      "path": "tests/test_handoff_v3_export.py",
+      "status": "active",
+      "reason": "Scoped v3 export and consent"
+    },
+    {
+      "id": "test_handoff_v3_export.V3SyntheticExport.test_no_text_lock_fails_before_write",
+      "path": "tests/test_handoff_v3_export.py",
+      "status": "active",
+      "reason": "Scoped v3 export and consent"
+    },
+    {
+      "id": "test_handoff_v3_export.V3SyntheticExport.test_record_rejects_unapproved_hashes",
+      "path": "tests/test_handoff_v3_export.py",
+      "status": "active",
+      "reason": "Scoped v3 export and consent"
+    },
+    {
+      "id": "test_handoff_v3_export.V3SyntheticExport.test_timing_not_accepted_fails_before_write",
+      "path": "tests/test_handoff_v3_export.py",
+      "status": "active",
+      "reason": "Scoped v3 export and consent"
+    },
+    {
+      "id": "test_handoff_v3_export.V3SyntheticExport.test_wrong_scope_fails_before_write",
+      "path": "tests/test_handoff_v3_export.py",
+      "status": "active",
+      "reason": "Scoped v3 export and consent"
     }
   ],
   "research_pytest_root": "tests/role_tests/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/tests",

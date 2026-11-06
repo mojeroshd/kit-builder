@@ -32,6 +32,26 @@ python3 -B TOOLCHAIN/run.py test
 
 See [README.md](README.md) for prerequisites and the current acceptance procedure. Read the protected token into a per-command environment only when needed for an authorized push.
 
+## Asset responsibility (permanent)
+
+Phase 1 delivers `visual_intent` per shot, never an asset or image list. Never ask the owner for a catalog, and do not build or reuse one. Handoff v2 is frozen and valid only for releases already published under it; new handoffs use v3, without a plate catalogue. Studio sources, clears and verifies assets, including owner-approved atmosphere plates; `ASSETS.json` belongs to Studio. Artwork, rendering and media publication require separate approval.
+
+## Frozen contracts
+
+Never edit a frozen contract directory, including labels or typos. Contract status (`frozen`, `active`, or `superseded`) lives only in `TOOLCHAIN/SYSTEM/contracts/VERSIONS.md`, outside every versioned contract directory.
+
+## Lean contracts and consumer interface
+
+A handoff member, field or check is added only when a real rehearsal failure requires it, recorded in `docs/FRICTION_LOG.md`. Producer-side gates stay in the producer and are not duplicated into the package.
+
+A contract README embedded in packages contains no status or draft wording; status lives only in `TOOLCHAIN/SYSTEM/contracts/VERSIONS.md`.
+
+Every release's `HANDOFF_SPEC.md` Consumer verification section contains exactly one line `assert (result['status'], result['files'], result['shots'], result['gap_count']) == ('<STATUS>', <int>, <int>, <int>)`, exactly one line `assert result['directing_inputs']['status'] == '<STATUS>'`, and exactly one `python3 -B <clone>/<path>.py verify <package>` command, with placeholders replaced by that release's expected values and paths. The verifier prints one JSON object with at least status, files, shots, gap_count, directing_inputs.status and zip_sha256. Manifest counts are an internal check, never the consumer's source of trust.
+
+## Scope-explicit consent
+
+Consent is scope-explicit and input-bound. Every action that needs owner approval checks a structured scope field naming exactly that action (for example, `handoff-export-v3`, `render` or `publish`) and the exact input hashes it covers. Scope is never inferred from message text; the owner's actual message is stored only as evidence. Consent for one scope or input set never authorizes another. Add new scope checks alongside existing gates; never change or loosen existing gates.
+
 ## Durable project state
 
 Active project state must never depend on the owner's disk. Store project checkpoint ZIPs and any research archives as assets of a private GitHub pre-release on kit-builder tagged `project-<run_key>`; verify their hashes and never commit these archives to the repository. The original EP2 working project is lost: EP2 remains a frozen test bed in Release `ep2-handoff-v2`, and ND-01 remains a documented known defect. Keep branch `ep2-nd01-fix` without merging it.

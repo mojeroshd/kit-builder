@@ -202,16 +202,14 @@ python3 -B TOOLCHAIN/run.py front audio "$PROJECT" auto-run --asr-max-requests 1
 python3 -B TOOLCHAIN/run.py front audio "$PROJECT" confirm --message "$ACTUAL_LISTENING_MESSAGE" --all-pass
 ```
 
-5. **Directing and export — OWNER INPUT for supplied catalog/clearances and
-   any new action consent.** Create `$PROJECT/DRAFT_SCRIPT_v2.md` with exact
-   sentence-matched visual intents and supply `$PROJECT/PLATE_CATALOG.txt`.
-   Create the read-only context in a new directory outside the project; author
-   `$PROJECT/DIRECTING_INPUTS.json` from it according to
-   `TOOLCHAIN/SYSTEM/contracts/handoff-v2/README.md`. Copy the project-relative
-   `front_handoff_ledger.file` from `PROJECT.json` into `LEDGER_REL`.
-   No pending plate is owner-cleared merely by export. Confirm the current owner
-   consent covers export; if not, record a new actual bounded message first.
-
+5. **Directing and export.** Phase 1 supplies an exact sentence-matched
+   `visual_intent` for each shot; Studio alone sources, clears and verifies
+   assets. Never ask for or prepare an image or asset list. The current
+   directing-sidecar/export implementation still requires a catalog and is
+   incompatible with this rule; do not export until the versioned v3 contract and
+   validator are implemented without weakening checks. Existing v2 releases are
+   frozen. Export needs its own actual scoped consent and does not approve
+   artwork, render or media publication.
 ```sh
 python3 -B TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v2.py context --project "$PROJECT" --ledger "$LEDGER_REL" --out "$PWD/directing-context"
 python3 -B TOOLCHAIN/run.py front consent "$PROJECT" --message "$EXPORT_CONSENT_MESSAGE" --intent-ref "$EXPORT_INTENT_REF" --quota-units 0
@@ -221,9 +219,7 @@ python3 -B TOOLCHAIN/run.py front handoff "$PROJECT" --out "$PWD/handoffs"
 python3 -B TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v2.py verify "$HANDOFF_ZIP"
 ```
 
-Send the ZIP and its checksum to Studio, never a private key. Gaps, owner-reviewed timing and missing
-plates remain explicit; export does not approve factual claims, artwork, render
-or publication. After restoration/rebuild, obtain fresh consent; never carry a
+Send a verified ZIP and its checksum to Studio, never a private key. Gaps and owner-reviewed timing remain explicit; export does not approve factual claims, artwork, render or publication. After restoration/rebuild, obtain fresh consent; never carry a
 grant forward.
 
 New advisor? Start at docs/ADVISOR_START.md.

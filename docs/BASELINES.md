@@ -58,3 +58,7 @@ per-entry and manifest proof is in `K25_COMPARISON.json` on the
 [ep2-handoff-v2 release](https://github.com/mojeroshd/kit-builder/releases/tag/ep2-handoff-v2).
 The only two changed entries and three manifest fields are exactly those above;
 all other 34 entries are byte-identical. See `CLEANUP.md` for the removal audit.
+
+## v3 contract transition (in progress)
+
+Contract status is maintained in `TOOLCHAIN/SYSTEM/contracts/VERSIONS.md`; the v3 draft is specified in `TOOLCHAIN/SYSTEM/contracts/handoff-v3/README.md` and its schemas. The v3 verifier and exporter are implemented; no production v3 baseline exists yet. The pinned v2 baseline above is unchanged. See `docs/ledger/handoff-v3-contract.md` for the red check and its schema mismatches.
