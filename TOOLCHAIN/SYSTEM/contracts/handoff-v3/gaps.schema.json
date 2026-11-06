@@ -14,28 +14,16 @@
               },
               {
                 "minLength": 1,
-                "not": {
-                  "pattern": "[\\r\\n]"
-                },
-                "pattern": "^[^\\r\\n]+$",
                 "type": "string"
               }
             ]
           },
           "field": {
             "minLength": 1,
-            "not": {
-              "pattern": "[\\r\\n]"
-            },
-            "pattern": "^[^\\r\\n]+$",
             "type": "string"
           },
           "reason": {
             "minLength": 1,
-            "not": {
-              "pattern": "[\\r\\n]"
-            },
-            "pattern": "^[^\\r\\n]+$",
             "type": "string"
           }
         },

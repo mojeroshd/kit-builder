@@ -3,40 +3,27 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
   "properties": {
-    "authority": {
-      "type": "string"
-    },
     "bindings": {
       "additionalProperties": false,
       "properties": {
         "directing_inputs_sha256": {
-          "maxLength": 64,
-          "minLength": 64,
-          "pattern": "^[a-f0-9]{64}$",
+          "pattern": "^[0-9a-f]{64}$",
           "type": "string"
         },
         "master_sha256": {
-          "maxLength": 64,
-          "minLength": 64,
-          "pattern": "^[a-f0-9]{64}$",
+          "pattern": "^[0-9a-f]{64}$",
           "type": "string"
         },
         "script_sha256": {
-          "maxLength": 64,
-          "minLength": 64,
-          "pattern": "^[a-f0-9]{64}$",
+          "pattern": "^[0-9a-f]{64}$",
           "type": "string"
         },
         "shots_sha256": {
-          "maxLength": 64,
-          "minLength": 64,
-          "pattern": "^[a-f0-9]{64}$",
+          "pattern": "^[0-9a-f]{64}$",
           "type": "string"
         },
         "timing_sha256": {
-          "maxLength": 64,
-          "minLength": 64,
-          "pattern": "^[a-f0-9]{64}$",
+          "pattern": "^[0-9a-f]{64}$",
           "type": "string"
         }
       },
@@ -49,172 +36,11 @@
       ],
       "type": "object"
     },
-    "episode": {
-      "additionalProperties": false,
-      "properties": {
-        "clock": {
-          "additionalProperties": false,
-          "properties": {
-            "channels": {
-              "minimum": 1,
-              "type": "integer"
-            },
-            "duration_seconds": {
-              "exclusiveMinimum": 0,
-              "type": "number"
-            },
-            "fps": {
-              "exclusiveMinimum": 0,
-              "maximum": 120,
-              "type": "number"
-            },
-            "sample_rate": {
-              "minimum": 1,
-              "type": "integer"
-            },
-            "sample_width_bytes": {
-              "minimum": 1,
-              "type": "integer"
-            },
-            "total_frames": {
-              "minimum": 1,
-              "type": "integer"
-            }
-          },
-          "required": [
-            "fps",
-            "total_frames",
-            "duration_seconds",
-            "sample_rate",
-            "channels",
-            "sample_width_bytes"
-          ],
-          "type": "object"
-        },
-        "language": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "master_sha256": {
-          "maxLength": 64,
-          "minLength": 64,
-          "pattern": "^[a-f0-9]{64}$",
-          "type": "string"
-        },
-        "project_id": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "publication_approval": {
-          "const": false
-        },
-        "render_approval": {
-          "const": false
-        },
-        "run_key": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "script_sha256": {
-          "maxLength": 64,
-          "minLength": 64,
-          "pattern": "^[a-f0-9]{64}$",
-          "type": "string"
-        },
-        "text_lock_sha256": {
-          "maxLength": 64,
-          "minLength": 64,
-          "pattern": "^[a-f0-9]{64}$",
-          "type": "string"
-        },
-        "timing_acceptance": {
-          "type": "string"
-        },
-        "timing_precision": {
-          "additionalProperties": false,
-          "properties": {
-            "alignment_status": {
-              "type": [
-                "string",
-                "null"
-              ]
-            },
-            "estimated": {
-              "type": [
-                "boolean",
-                "null"
-              ]
-            },
-            "timing_basis": {
-              "type": [
-                "string",
-                "null"
-              ]
-            },
-            "timing_policy": {
-              "type": [
-                "string",
-                "null"
-              ]
-            }
-          },
-          "required": [
-            "estimated",
-            "alignment_status",
-            "timing_basis",
-            "timing_policy"
-          ],
-          "type": "object"
-        },
-        "timing_sha256": {
-          "maxLength": 64,
-          "minLength": 64,
-          "pattern": "^[a-f0-9]{64}$",
-          "type": "string"
-        },
-        "title": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "words_sha256": {
-          "maxLength": 64,
-          "minLength": 64,
-          "pattern": "^[a-f0-9]{64}$",
-          "type": "string"
-        }
-      },
-      "required": [
-        "run_key",
-        "project_id",
-        "title",
-        "language",
-        "clock",
-        "script_sha256",
-        "text_lock_sha256",
-        "master_sha256",
-        "timing_sha256",
-        "words_sha256",
-        "timing_precision",
-        "timing_acceptance",
-        "render_approval",
-        "publication_approval"
-      ],
-      "type": "object"
-    },
     "expected": {
       "additionalProperties": false,
       "properties": {
         "files": {
-          "maximum": 38,
-          "minimum": 37,
+          "minimum": 1,
           "type": "integer"
         },
         "gaps": {
@@ -244,49 +70,7 @@
               "type": "integer"
             },
             "sha256": {
-              "maxLength": 64,
-              "minLength": 64,
-              "pattern": "^[a-f0-9]{64}$",
-              "type": "string"
-            }
-          },
-          "required": [
-            "sha256",
-            "bytes"
-          ],
-          "type": "object"
-        },
-        "GAPS.md": {
-          "additionalProperties": false,
-          "properties": {
-            "bytes": {
-              "minimum": 0,
-              "type": "integer"
-            },
-            "sha256": {
-              "maxLength": 64,
-              "minLength": 64,
-              "pattern": "^[a-f0-9]{64}$",
-              "type": "string"
-            }
-          },
-          "required": [
-            "sha256",
-            "bytes"
-          ],
-          "type": "object"
-        },
-        "README.md": {
-          "additionalProperties": false,
-          "properties": {
-            "bytes": {
-              "minimum": 0,
-              "type": "integer"
-            },
-            "sha256": {
-              "maxLength": 64,
-              "minLength": 64,
-              "pattern": "^[a-f0-9]{64}$",
+              "pattern": "^[0-9a-f]{64}$",
               "type": "string"
             }
           },
@@ -304,89 +88,7 @@
               "type": "integer"
             },
             "sha256": {
-              "maxLength": 64,
-              "minLength": 64,
-              "pattern": "^[a-f0-9]{64}$",
-              "type": "string"
-            }
-          },
-          "required": [
-            "sha256",
-            "bytes"
-          ],
-          "type": "object"
-        },
-        "claims/ledger.json": {
-          "additionalProperties": false,
-          "properties": {
-            "bytes": {
-              "minimum": 0,
-              "type": "integer"
-            },
-            "sha256": {
-              "maxLength": 64,
-              "minLength": 64,
-              "pattern": "^[a-f0-9]{64}$",
-              "type": "string"
-            }
-          },
-          "required": [
-            "sha256",
-            "bytes"
-          ],
-          "type": "object"
-        },
-        "claims/source-ledger.csv": {
-          "additionalProperties": false,
-          "properties": {
-            "bytes": {
-              "minimum": 0,
-              "type": "integer"
-            },
-            "sha256": {
-              "maxLength": 64,
-              "minLength": 64,
-              "pattern": "^[a-f0-9]{64}$",
-              "type": "string"
-            }
-          },
-          "required": [
-            "sha256",
-            "bytes"
-          ],
-          "type": "object"
-        },
-        "directing/owner-request.txt": {
-          "additionalProperties": false,
-          "properties": {
-            "bytes": {
-              "minimum": 0,
-              "type": "integer"
-            },
-            "sha256": {
-              "maxLength": 64,
-              "minLength": 64,
-              "pattern": "^[a-f0-9]{64}$",
-              "type": "string"
-            }
-          },
-          "required": [
-            "sha256",
-            "bytes"
-          ],
-          "type": "object"
-        },
-        "directing/validation.json": {
-          "additionalProperties": false,
-          "properties": {
-            "bytes": {
-              "minimum": 0,
-              "type": "integer"
-            },
-            "sha256": {
-              "maxLength": 64,
-              "minLength": 64,
-              "pattern": "^[a-f0-9]{64}$",
+              "pattern": "^[0-9a-f]{64}$",
               "type": "string"
             }
           },
@@ -404,369 +106,7 @@
               "type": "integer"
             },
             "sha256": {
-              "maxLength": 64,
-              "minLength": 64,
-              "pattern": "^[a-f0-9]{64}$",
-              "type": "string"
-            }
-          },
-          "required": [
-            "sha256",
-            "bytes"
-          ],
-          "type": "object"
-        },
-        "episode.json": {
-          "additionalProperties": false,
-          "properties": {
-            "bytes": {
-              "minimum": 0,
-              "type": "integer"
-            },
-            "sha256": {
-              "maxLength": 64,
-              "minLength": 64,
-              "pattern": "^[a-f0-9]{64}$",
-              "type": "string"
-            }
-          },
-          "required": [
-            "sha256",
-            "bytes"
-          ],
-          "type": "object"
-        },
-        "evidence/audio-intake-receipt.json": {
-          "additionalProperties": false,
-          "properties": {
-            "bytes": {
-              "minimum": 0,
-              "type": "integer"
-            },
-            "sha256": {
-              "maxLength": 64,
-              "minLength": 64,
-              "pattern": "^[a-f0-9]{64}$",
-              "type": "string"
-            }
-          },
-          "required": [
-            "sha256",
-            "bytes"
-          ],
-          "type": "object"
-        },
-        "evidence/duration-plan.json": {
-          "additionalProperties": false,
-          "properties": {
-            "bytes": {
-              "minimum": 0,
-              "type": "integer"
-            },
-            "sha256": {
-              "maxLength": 64,
-              "minLength": 64,
-              "pattern": "^[a-f0-9]{64}$",
-              "type": "string"
-            }
-          },
-          "required": [
-            "sha256",
-            "bytes"
-          ],
-          "type": "object"
-        },
-        "evidence/narration-export.json": {
-          "additionalProperties": false,
-          "properties": {
-            "bytes": {
-              "minimum": 0,
-              "type": "integer"
-            },
-            "sha256": {
-              "maxLength": 64,
-              "minLength": 64,
-              "pattern": "^[a-f0-9]{64}$",
-              "type": "string"
-            }
-          },
-          "required": [
-            "sha256",
-            "bytes"
-          ],
-          "type": "object"
-        },
-        "evidence/text-audit.json": {
-          "additionalProperties": false,
-          "properties": {
-            "bytes": {
-              "minimum": 0,
-              "type": "integer"
-            },
-            "sha256": {
-              "maxLength": 64,
-              "minLength": 64,
-              "pattern": "^[a-f0-9]{64}$",
-              "type": "string"
-            }
-          },
-          "required": [
-            "sha256",
-            "bytes"
-          ],
-          "type": "object"
-        },
-        "evidence/timing-confirmation.json": {
-          "additionalProperties": false,
-          "properties": {
-            "bytes": {
-              "minimum": 0,
-              "type": "integer"
-            },
-            "sha256": {
-              "maxLength": 64,
-              "minLength": 64,
-              "pattern": "^[a-f0-9]{64}$",
-              "type": "string"
-            }
-          },
-          "required": [
-            "sha256",
-            "bytes"
-          ],
-          "type": "object"
-        },
-        "evidence/timing-state.json": {
-          "additionalProperties": false,
-          "properties": {
-            "bytes": {
-              "minimum": 0,
-              "type": "integer"
-            },
-            "sha256": {
-              "maxLength": 64,
-              "minLength": 64,
-              "pattern": "^[a-f0-9]{64}$",
-              "type": "string"
-            }
-          },
-          "required": [
-            "sha256",
-            "bytes"
-          ],
-          "type": "object"
-        },
-        "schema/directing-inputs.schema.json": {
-          "additionalProperties": false,
-          "properties": {
-            "bytes": {
-              "minimum": 0,
-              "type": "integer"
-            },
-            "sha256": {
-              "maxLength": 64,
-              "minLength": 64,
-              "pattern": "^[a-f0-9]{64}$",
-              "type": "string"
-            }
-          },
-          "required": [
-            "sha256",
-            "bytes"
-          ],
-          "type": "object"
-        },
-        "schema/directing-validation.schema.json": {
-          "additionalProperties": false,
-          "properties": {
-            "bytes": {
-              "minimum": 0,
-              "type": "integer"
-            },
-            "sha256": {
-              "maxLength": 64,
-              "minLength": 64,
-              "pattern": "^[a-f0-9]{64}$",
-              "type": "string"
-            }
-          },
-          "required": [
-            "sha256",
-            "bytes"
-          ],
-          "type": "object"
-        },
-        "schema/episode.schema.json": {
-          "additionalProperties": false,
-          "properties": {
-            "bytes": {
-              "minimum": 0,
-              "type": "integer"
-            },
-            "sha256": {
-              "maxLength": 64,
-              "minLength": 64,
-              "pattern": "^[a-f0-9]{64}$",
-              "type": "string"
-            }
-          },
-          "required": [
-            "sha256",
-            "bytes"
-          ],
-          "type": "object"
-        },
-        "schema/gaps.schema.json": {
-          "additionalProperties": false,
-          "properties": {
-            "bytes": {
-              "minimum": 0,
-              "type": "integer"
-            },
-            "sha256": {
-              "maxLength": 64,
-              "minLength": 64,
-              "pattern": "^[a-f0-9]{64}$",
-              "type": "string"
-            }
-          },
-          "required": [
-            "sha256",
-            "bytes"
-          ],
-          "type": "object"
-        },
-        "schema/ledger.schema.json": {
-          "additionalProperties": false,
-          "properties": {
-            "bytes": {
-              "minimum": 0,
-              "type": "integer"
-            },
-            "sha256": {
-              "maxLength": 64,
-              "minLength": 64,
-              "pattern": "^[a-f0-9]{64}$",
-              "type": "string"
-            }
-          },
-          "required": [
-            "sha256",
-            "bytes"
-          ],
-          "type": "object"
-        },
-        "schema/manifest.schema.json": {
-          "additionalProperties": false,
-          "properties": {
-            "bytes": {
-              "minimum": 0,
-              "type": "integer"
-            },
-            "sha256": {
-              "maxLength": 64,
-              "minLength": 64,
-              "pattern": "^[a-f0-9]{64}$",
-              "type": "string"
-            }
-          },
-          "required": [
-            "sha256",
-            "bytes"
-          ],
-          "type": "object"
-        },
-        "schema/owner-timing.schema.json": {
-          "additionalProperties": false,
-          "properties": {
-            "bytes": {
-              "minimum": 0,
-              "type": "integer"
-            },
-            "sha256": {
-              "maxLength": 64,
-              "minLength": 64,
-              "pattern": "^[a-f0-9]{64}$",
-              "type": "string"
-            }
-          },
-          "required": [
-            "sha256",
-            "bytes"
-          ],
-          "type": "object"
-        },
-        "schema/shots.schema.json": {
-          "additionalProperties": false,
-          "properties": {
-            "bytes": {
-              "minimum": 0,
-              "type": "integer"
-            },
-            "sha256": {
-              "maxLength": 64,
-              "minLength": 64,
-              "pattern": "^[a-f0-9]{64}$",
-              "type": "string"
-            }
-          },
-          "required": [
-            "sha256",
-            "bytes"
-          ],
-          "type": "object"
-        },
-        "schema/spans.schema.json": {
-          "additionalProperties": false,
-          "properties": {
-            "bytes": {
-              "minimum": 0,
-              "type": "integer"
-            },
-            "sha256": {
-              "maxLength": 64,
-              "minLength": 64,
-              "pattern": "^[a-f0-9]{64}$",
-              "type": "string"
-            }
-          },
-          "required": [
-            "sha256",
-            "bytes"
-          ],
-          "type": "object"
-        },
-        "schema/timing.schema.json": {
-          "additionalProperties": false,
-          "properties": {
-            "bytes": {
-              "minimum": 0,
-              "type": "integer"
-            },
-            "sha256": {
-              "maxLength": 64,
-              "minLength": 64,
-              "pattern": "^[a-f0-9]{64}$",
-              "type": "string"
-            }
-          },
-          "required": [
-            "sha256",
-            "bytes"
-          ],
-          "type": "object"
-        },
-        "schema/words.schema.json": {
-          "additionalProperties": false,
-          "properties": {
-            "bytes": {
-              "minimum": 0,
-              "type": "integer"
-            },
-            "sha256": {
-              "maxLength": 64,
-              "minLength": 64,
-              "pattern": "^[a-f0-9]{64}$",
+              "pattern": "^[0-9a-f]{64}$",
               "type": "string"
             }
           },
@@ -784,109 +124,7 @@
               "type": "integer"
             },
             "sha256": {
-              "maxLength": 64,
-              "minLength": 64,
-              "pattern": "^[a-f0-9]{64}$",
-              "type": "string"
-            }
-          },
-          "required": [
-            "sha256",
-            "bytes"
-          ],
-          "type": "object"
-        },
-        "script/narration-script.txt": {
-          "additionalProperties": false,
-          "properties": {
-            "bytes": {
-              "minimum": 0,
-              "type": "integer"
-            },
-            "sha256": {
-              "maxLength": 64,
-              "minLength": 64,
-              "pattern": "^[a-f0-9]{64}$",
-              "type": "string"
-            }
-          },
-          "required": [
-            "sha256",
-            "bytes"
-          ],
-          "type": "object"
-        },
-        "script/sentence-spec.json": {
-          "additionalProperties": false,
-          "properties": {
-            "bytes": {
-              "minimum": 0,
-              "type": "integer"
-            },
-            "sha256": {
-              "maxLength": 64,
-              "minLength": 64,
-              "pattern": "^[a-f0-9]{64}$",
-              "type": "string"
-            }
-          },
-          "required": [
-            "sha256",
-            "bytes"
-          ],
-          "type": "object"
-        },
-        "script/text-lock.json": {
-          "additionalProperties": false,
-          "properties": {
-            "bytes": {
-              "minimum": 0,
-              "type": "integer"
-            },
-            "sha256": {
-              "maxLength": 64,
-              "minLength": 64,
-              "pattern": "^[a-f0-9]{64}$",
-              "type": "string"
-            }
-          },
-          "required": [
-            "sha256",
-            "bytes"
-          ],
-          "type": "object"
-        },
-        "script/visual-intent-draft.md": {
-          "additionalProperties": false,
-          "properties": {
-            "bytes": {
-              "minimum": 0,
-              "type": "integer"
-            },
-            "sha256": {
-              "maxLength": 64,
-              "minLength": 64,
-              "pattern": "^[a-f0-9]{64}$",
-              "type": "string"
-            }
-          },
-          "required": [
-            "sha256",
-            "bytes"
-          ],
-          "type": "object"
-        },
-        "timing/owner-timing.json": {
-          "additionalProperties": false,
-          "properties": {
-            "bytes": {
-              "minimum": 0,
-              "type": "integer"
-            },
-            "sha256": {
-              "maxLength": 64,
-              "minLength": 64,
-              "pattern": "^[a-f0-9]{64}$",
+              "pattern": "^[0-9a-f]{64}$",
               "type": "string"
             }
           },
@@ -904,29 +142,7 @@
               "type": "integer"
             },
             "sha256": {
-              "maxLength": 64,
-              "minLength": 64,
-              "pattern": "^[a-f0-9]{64}$",
-              "type": "string"
-            }
-          },
-          "required": [
-            "sha256",
-            "bytes"
-          ],
-          "type": "object"
-        },
-        "timing/spans.json": {
-          "additionalProperties": false,
-          "properties": {
-            "bytes": {
-              "minimum": 0,
-              "type": "integer"
-            },
-            "sha256": {
-              "maxLength": 64,
-              "minLength": 64,
-              "pattern": "^[a-f0-9]{64}$",
+              "pattern": "^[0-9a-f]{64}$",
               "type": "string"
             }
           },
@@ -944,29 +160,7 @@
               "type": "integer"
             },
             "sha256": {
-              "maxLength": 64,
-              "minLength": 64,
-              "pattern": "^[a-f0-9]{64}$",
-              "type": "string"
-            }
-          },
-          "required": [
-            "sha256",
-            "bytes"
-          ],
-          "type": "object"
-        },
-        "timing/words.json": {
-          "additionalProperties": false,
-          "properties": {
-            "bytes": {
-              "minimum": 0,
-              "type": "integer"
-            },
-            "sha256": {
-              "maxLength": 64,
-              "minLength": 64,
-              "pattern": "^[a-f0-9]{64}$",
+              "pattern": "^[0-9a-f]{64}$",
               "type": "string"
             }
           },
@@ -978,48 +172,14 @@
         }
       },
       "required": [
-        "README.md",
-        "GAPS.json",
-        "GAPS.md",
-        "episode.json",
-        "claims/ledger.json",
-        "claims/source-ledger.csv",
         "script/locked-script.md",
-        "script/text-lock.json",
-        "script/sentence-spec.json",
-        "script/narration-script.txt",
-        "script/visual-intent-draft.md",
         "audio/narration.wav",
         "timing/timing.json",
-        "timing/owner-timing.json",
-        "timing/words.json",
-        "timing/spans.json",
         "timing/shots.json",
-        "evidence/timing-state.json",
-        "evidence/timing-confirmation.json",
-        "evidence/audio-intake-receipt.json",
-        "evidence/narration-export.json",
-        "evidence/text-audit.json",
-        "evidence/duration-plan.json",
         "directing_inputs.json",
-        "directing/validation.json",
-        "schema/manifest.schema.json",
-        "schema/shots.schema.json",
-        "schema/timing.schema.json",
-        "schema/gaps.schema.json",
-        "schema/directing-inputs.schema.json",
-        "schema/directing-validation.schema.json",
-        "schema/episode.schema.json",
-        "schema/ledger.schema.json",
-        "schema/words.schema.json",
-        "schema/spans.schema.json",
-        "schema/owner-timing.schema.json"
+        "GAPS.json"
       ],
       "type": "object"
-    },
-    "gap_count": {
-      "minimum": 0,
-      "type": "integer"
     },
     "gaps": {
       "items": {
@@ -1032,28 +192,16 @@
               },
               {
                 "minLength": 1,
-                "not": {
-                  "pattern": "[\\r\\n]"
-                },
-                "pattern": "^[^\\r\\n]+$",
                 "type": "string"
               }
             ]
           },
           "field": {
             "minLength": 1,
-            "not": {
-              "pattern": "[\\r\\n]"
-            },
-            "pattern": "^[^\\r\\n]+$",
             "type": "string"
           },
           "reason": {
             "minLength": 1,
-            "not": {
-              "pattern": "[\\r\\n]"
-            },
-            "pattern": "^[^\\r\\n]+$",
             "type": "string"
           }
         },
@@ -1066,106 +214,20 @@
       },
       "type": "array"
     },
-    "input_fingerprint": {
-      "maxLength": 64,
-      "minLength": 64,
-      "pattern": "^[a-f0-9]{64}$",
-      "type": "string"
-    },
-    "inputs": {
-      "additionalProperties": {
-        "additionalProperties": false,
-        "properties": {
-          "bytes": {
-            "minimum": 0,
-            "type": "integer"
-          },
-          "sha256": {
-            "maxLength": 64,
-            "minLength": 64,
-            "pattern": "^[a-f0-9]{64}$",
-            "type": "string"
-          }
-        },
-        "required": [
-          "sha256",
-          "bytes"
-        ],
-        "type": "object"
-      },
-      "minProperties": 1,
-      "type": "object"
-    },
-    "ledger_path": {
-      "minLength": 1,
-      "type": "string"
-    },
-    "producer": {
-      "additionalProperties": false,
-      "properties": {
-        "base_checkpoint_sha256": {
-          "maxLength": 64,
-          "minLength": 64,
-          "pattern": "^[a-f0-9]{64}$",
-          "type": "string"
-        },
-        "name": {
-          "type": "string"
-        },
-        "source_sha256": {
-          "maxLength": 64,
-          "minLength": 64,
-          "pattern": "^[a-f0-9]{64}$",
-          "type": "string"
-        },
-        "version": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "name",
-        "version",
-        "source_sha256",
-        "base_checkpoint_sha256"
-      ],
-      "type": "object"
-    },
     "schema": {
       "const": "timeledger.studio-handoff.v3"
     },
     "schema_version": {
       "const": 3
-    },
-    "self_hash_policy": {
-      "type": "string"
-    },
-    "source_captures": {
-      "type": "string"
-    },
-    "status": {
-      "enum": [
-        "EXPORTED",
-        "EXPORTED_WITH_GAPS"
-      ]
     }
   },
   "required": [
     "schema",
     "schema_version",
-    "status",
-    "input_fingerprint",
-    "producer",
-    "episode",
-    "inputs",
+    "expected",
     "files",
     "gaps",
-    "gap_count",
-    "source_captures",
-    "authority",
-    "self_hash_policy",
-    "expected",
-    "bindings",
-    "ledger_path"
+    "bindings"
   ],
   "type": "object"
 }

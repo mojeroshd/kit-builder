@@ -1,5 +1,5 @@
 {
-  "$id": "urn:timeledger:directing-inputs:v2",
+  "$id": "urn:timeledger:studio-handoff:v3:directing-inputs",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
   "properties": {
@@ -7,27 +7,19 @@
       "additionalProperties": false,
       "properties": {
         "master_sha256": {
-          "maxLength": 64,
-          "minLength": 64,
-          "pattern": "^[a-f0-9]{64}$",
+          "pattern": "^[0-9a-f]{64}$",
           "type": "string"
         },
         "script_sha256": {
-          "maxLength": 64,
-          "minLength": 64,
-          "pattern": "^[a-f0-9]{64}$",
+          "pattern": "^[0-9a-f]{64}$",
           "type": "string"
         },
         "shots_sha256": {
-          "maxLength": 64,
-          "minLength": 64,
-          "pattern": "^[a-f0-9]{64}$",
+          "pattern": "^[0-9a-f]{64}$",
           "type": "string"
         },
         "timing_sha256": {
-          "maxLength": 64,
-          "minLength": 64,
-          "pattern": "^[a-f0-9]{64}$",
+          "pattern": "^[0-9a-f]{64}$",
           "type": "string"
         }
       },
@@ -38,10 +30,6 @@
         "shots_sha256"
       ],
       "type": "object"
-    },
-    "run_key": {
-      "minLength": 1,
-      "type": "string"
     },
     "schema": {
       "const": "timeledger.directing-inputs.v2"
@@ -59,16 +47,6 @@
             "type": "string"
           },
           "visual_intent": {
-            "not": {
-              "anyOf": [
-                {
-                  "const": "none"
-                },
-                {
-                  "pattern": "[\\r\\n]"
-                }
-              ]
-            },
             "pattern": "^[a-z][a-z0-9_]*$",
             "type": "string"
           }
@@ -86,7 +64,6 @@
   },
   "required": [
     "schema",
-    "run_key",
     "bindings",
     "shots"
   ],

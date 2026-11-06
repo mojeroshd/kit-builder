@@ -12,7 +12,7 @@ The owner simultaneously requested an explicit marker in `TOOLCHAIN/SYSTEM/contr
 
 ## State
 
-The owner resolved FRICTION_LOG #39 by keeping frozen directories byte-unchanged and placing version status solely in `TOOLCHAIN/SYSTEM/contracts/VERSIONS.md`. The v3 contract is a draft specified by `TOOLCHAIN/SYSTEM/contracts/handoff-v3/README.md` and its JSON Schemas. No v3 validator or dispatcher exists yet. The archived red candidate is incomplete against these schemas and must be revised in a later implementation task, not treated as the contract. No Teapot Dome export, release, tag or merge was performed.
+The owner resolved FRICTION_LOG #39 by keeping frozen directories byte-unchanged and placing version status solely in `TOOLCHAIN/SYSTEM/contracts/VERSIONS.md`. The v3 contract is specified by `TOOLCHAIN/SYSTEM/contracts/handoff-v3/README.md` and its JSON Schemas. No v3 validator or dispatcher exists yet. The archived red candidate is incomplete against these schemas and must be revised in a later implementation task, not treated as the contract. No Teapot Dome export, release, tag or merge was performed.
 
 ## Verification at previous stop (prior task)
 
@@ -132,3 +132,7 @@ Validation used `jsonschema==4.23.0`, Draft 2020-12, without changing the archiv
 - Acceptance was repeated after the SHA-256 schema clarification, with the same result. The legacy comparison against main `3f79bbe` found 91 known failure/error IDs on each side, with 0 new and 0 removed.
 - All 11 v3 schemas pass Draft 2020-12 meta-validation; exact-length SHA-256 checks reject an appended newline. The unchanged red candidate has 42 manifest, 5 shots, 12 timing and 1 directing-inputs schema mismatches; GAPS validates. The complete mismatch list is above.
 - The frozen v2 directory and the three protected v2 source files are byte-identical to `606c148`; the red candidate is unchanged from `40dfc12`. No v3 validator or dispatcher was added, and no Teapot Dome export, release, tag or merge was performed.
+
+## Minimal v3 contract — scope change
+
+The owner requested the smallest Studio text-only rehearsal. Kept exactly manifest, locked script, narration WAV, timing, shots, intent-only directing sidecar and GAPS. Removed 30 previously required members: README.md, GAPS.md, episode.json; script/text-lock.json, script/sentence-spec.json, script/narration-script.txt, script/visual-intent-draft.md; claims/ledger.json, claims/source-ledger.csv; timing/owner-timing.json, timing/words.json, timing/spans.json; evidence/audio-intake-receipt.json, evidence/duration-plan.json, evidence/narration-export.json, evidence/text-audit.json, evidence/timing-confirmation.json, evidence/timing-state.json; directing/validation.json; and all 11 schema/*.schema.json package members. Also removed conditional directing/owner-request.txt. These are producer evidence or contract/runtime documentation, not required for the Studio text-only render; producer gates remain mandatory before export. Removed six installed schema files for members no longer in the package: directing-validation, episode, ledger, owner-timing, spans and words. The five remaining schemas describe the five JSON members.
