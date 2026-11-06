@@ -1,3 +1,5 @@
+> Scope: status. Active rules: docs/RULES.md.
+
 # Advisor status
 
 Status and ordered open items only. Active rules: `docs/RULES.md`. Lessons: `TOOLCHAIN/RULES/experience-journal.jsonl`. GitHub observations are snapshots, not approvals.
@@ -16,15 +18,16 @@ Status and ordered open items only. Active rules: `docs/RULES.md`. Lessons: `TOO
 - **GitHub release as of 2026-11-06 13:09 UTC:** The private project checkpoint pre-release `project-RUN-20261105-teapot-dome-leases-e3` contains the reported checkpoint SHA-256 `c9555ae215f4b21b54375494686b488bdcfa8cd493e79fcfc4e63fbcfb4b4275`.
 - **GitHub releases as of 2026-11-06 13:09 UTC:** Studio private-repository pre-releases `test-rehearsal-01`, `test-rehearsal-01-doc1`, `diag-rehearsal-01-doc-sharpness`, and [`test-rehearsal-01-doc2`](https://github.com/mojeroshd/studio/releases/tag/test-rehearsal-01-doc2) exist. The diagnostic release contains three labelled still assets; the owner previously selected the full clause at approximately 34.6 px, according to the supplied handoff. Diagnostic images are not acceptance evidence.
 - **GitHub release as of 2026-11-06 13:09 UTC:** `doc2` contains a 960×540, 1,562-frame video rendered at Studio commit `d21e3accbb6bb27c029897319b355f39506e6dcb`, SHA-256 `27ec74d93f73ca14bac8e326cc5fa090fe089cf2269846840648282731d0b86a`, plus contact sheet and notes. Its release notes report evidence and full-frame PASS, 165 tests OK, 1.5 s establish, 1.2× end scale, peak speed 0.2298126722×/s, 32.05 px highlight, 4.5 s hold and two authored text groups. These are release-reported measurements, not a new independent rendering or human approval.
+- **Owner review, 2026-11-06 (reported in this task):** the page 49 label is correct, the highlighted clause is readable on a phone, and the instant highlight reveal is acceptable; the highlight is too faint and should be stronger. The owner describes a Studio task `task/highlight-strength` delivering three diagnostic strength levels for their choice. **GitHub as of 2026-11-06 13:38 UTC:** the branch endpoint returned 404; the task was reported by the owner, not verified as a remote branch at that time.
 - Doc2 still has eight text-only shots. Its notes do not claim human listening or target-device readability approval; the measured highlight clears the minimum by only 0.05 px. The handoff reports the owner's prior rejection of doc1's zoom. A full EP2 encoded-video byte comparison was not performed; 48 sampled frames were reported byte-identical.
 
 ## Timeline and next work
 
 A thin rehearsal proceeded through the frozen v2, minimal v3 contract, scoped export, version-aware Studio intake, text-only test, first archival document and doc2 after the owner's diagnostic decisions. The journal currently includes Studio's doc2 lessons L178–L179.
 
-1. The owner has not yet been recorded as reviewing doc2. Review B1_C1 against the release's second-by-second description and listen to the actual video; this is distinct from the automatic gates.
-2. Complete Studio `task/rules-pointer` only after reconciling its inventory with current rules and its README with C13, then run its requested checks.
-3. The outgoing handoff proposed one scene-catalog improvement per round, then real assets for the other eight shots. This is future work, not completed or approved visual design.
+1. Await the three diagnostic highlight-strength levels from the reported Studio task and the owner's choice; diagnostic stills are not render acceptance evidence.
+2. Scene catalog v1, proposed as the next quality improvement, one goal per prompt and with the look described to the owner first: document (doc2 exists), photo (gentle push), static map (Remotion static-map technique), date/timeline, comparison (two columns, one accent), and money flow. For the proposed Sankey: at most 3 columns and 8 nodes, column sums equal the source total, one constant scale, ribbons at least 4 px, and one accent. Each template is planned to use typed parameters with hard clamps matching gates; a motion budget of at most two entering elements and state changes on spoken words 0.4–1.2 s apart; a plan table of shot, words, movement and purpose before code; contact-sheet stills at settled moments; and fix order delete, reduce, easing. Then plan real assets for the other eight rehearsal-01 shots. The outgoing advisor reported six court/Senate candidates; LOC photos require holding-institution records and the handoff identified US federal works as public domain. Candidate availability and each asset’s clearance were not independently reverified here. These are proposed future work, not implemented or approved design.
+3. Complete Studio `task/rules-pointer` only after reconciling its inventory with current rules and its README with C13, then run its requested checks.
 4. The outgoing handoff proposed improving journal indexing, periodic retrospectives and agent skills. Those ideas are not implemented or new active rules.
 5. Before public video publication, review the [Remotion licence](https://www.remotion.dev/docs/license/pricing); free-tier eligibility is unverified.
 

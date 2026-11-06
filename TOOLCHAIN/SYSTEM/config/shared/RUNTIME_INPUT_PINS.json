@@ -1537,12 +1537,12 @@
         "bytes": 2761
       },
       "START.md": {
-        "sha256": "a79d0ecb3567ea17f651278553fa2c3e793c34dc5c83788eb9d27843236fb1ce",
-        "bytes": 2130
+        "sha256": "19a6a6e065728eb4d26a06c8a842cfc4009e7f50c780f7fc57091af60f01d852",
+        "bytes": 28
       },
       "START_HERE_FA.md": {
-        "sha256": "0de619b2d3f037a4818310ab8a0cdf0c8b73ca23f8eb14d838488fa1738b055e",
-        "bytes": 433
+        "sha256": "f418895e8711621ff0bed6f24f027526b567ce1f2703806443fffd75ebbb7e0f",
+        "bytes": 58
       },
       "TOOLCHAIN/PROJECT_MEMORY/CURRENT_STATE.md": {
         "sha256": "3a77da9d45b3b38f939acdafcac8d0d0b71afcc6237da19762ad02fa30bd8596",

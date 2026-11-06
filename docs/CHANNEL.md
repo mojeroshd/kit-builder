@@ -1,3 +1,5 @@
+> Scope: creative direction. Active rules: docs/RULES.md.
+
 > Superseded by docs/RULES.md for operational guidance: the previous transcript-source instruction conflicted with C15. Creative direction remains in this profile.
 
 # Channel profile: Time & Ledger

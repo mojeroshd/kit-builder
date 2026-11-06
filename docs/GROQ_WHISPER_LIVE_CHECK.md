@@ -1,3 +1,5 @@
+> Historical record: this report describes a past EP2 live check.
+
 # EP2 Groq Whisper live check
 
 Status: the corrected complete-sentence live check passed the unchanged timestamp validator. The original 60-second hard-cut attempt remained blocked; see both records below. Results remain unverified for production or owner listening.

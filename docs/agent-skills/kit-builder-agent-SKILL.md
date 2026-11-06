@@ -7,4 +7,4 @@ metadata:
 
 # Kit Builder agent
 
-Read `docs/RULES.md` and the full `TOOLCHAIN/RULES/experience-journal.jsonl` at task start. For current status use `docs/ADVISOR_HANDOFF.md`; follow the relevant repository README for setup. At task end record reusable lessons using `scripts/append_lesson.py` as specified in C34–C37.
+Follow `AGENTS.md` ([agent entry](../../AGENTS.md)) for the shared reading order and `docs/RULES.md` for the role-specific rules.

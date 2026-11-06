@@ -1,1 +1,1 @@
-See [README.md](README.md).
+See [AGENTS.md](AGENTS.md).

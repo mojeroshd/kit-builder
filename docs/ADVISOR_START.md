@@ -1,3 +1,7 @@
-# Start here: new technical advisor
+# Advisor entry point
 
-Read `docs/ADVISOR_HANDOFF.md` first for current status and the ordered open list; then read `docs/RULES.md` and `TOOLCHAIN/RULES/experience-journal.jsonl`. Setup and commands are in `README.md`.
+Read these sources in order before work:
+
+1. `docs/RULES.md`.
+2. The whole `TOOLCHAIN/RULES/experience-journal.jsonl` (`LESSONS.md` is its index).
+3. `docs/ADVISOR_HANDOFF.md`.

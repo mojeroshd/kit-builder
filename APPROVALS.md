@@ -1,3 +1,5 @@
+> Historical record: these decisions are evidence, not current or reusable consent.
+
 # Owner decisions on record
 
 Index only, one line per decision that exists in a file. A line here is not a reusable grant: consent is per action, needs a current message, and expires (`TOOLCHAIN/RULES/current-consent.md`). "Undated in record" means the source file carries no date; none was invented.
