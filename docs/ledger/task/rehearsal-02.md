@@ -1,0 +1,7 @@
+# Rehearsal 02 — task ledger
+
+- Goal: use the existing Phase 1 kit for a new, approximately 30-second US-connected investigative history rehearsal, ending in a verified v3 private pre-release `rehearsal-02-handoff-v3`; ask the owner for Text Lock and listening only as required, and log all stops and workarounds.
+- Started from main `0ee85f96e9c3908c4915baea3c5e982961515764` at realpath `/data/kit-builder`; `task/rehearsal-02` was created and pushed before task work. Prior partial inventory was merged and its branch deleted at owner priority.
+- Plan: initialize a fresh isolated project; collect and verify topic, research and claim evidence within the owner's actual grant; obtain actual Text Lock; synthesize and align under bounded free-tier consent; obtain actual listening approval; direct, export, verify, privately publish, test and merge only if all checks pass.
+- Prior-branch closeout: candidate `0c8a765`; documentation `Ran 5 tests in 2.766s`, `OK`; acceptance `ran=628 failures=0 errors=0 skipped=0 successful=true suites=22 suites_passed=22`; same-main legacy comparison `base_ids=91 branch_ids=91 new=0 removed=0 base_tests=1258 branch_tests=1258`. This establishes the previous branch closeout only, not rehearsal verification.
+- Rehearsal-specific stops and workarounds are in `docs/FRICTION_LOG.md`. API keys supplied as three private attachments; stored outside the repository with mode 0600, never printed or committed.
