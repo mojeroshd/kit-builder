@@ -194,3 +194,13 @@ A general front grant must already exist. This records only export consent; it d
 ## Additional consent red evidence
 
 Against the preexisting general gate alone, synthetic wrong-scope and wrong-input records both failed the rejection tests: `AssertionError: ValueError not raised`; summary `FAILED (failures=2)`. The reproducible scaffold and output are in `docs/evidence/handoff-v3-consent-scope-red/`. This illustrates the old gate only; the scoped gate is exercised by the green formal suite.
+
+## Part 2a resumed — branch checks
+
+- Scoped consent and synthetic exporter: `Ran 15 tests in 6.152s` / `OK`.
+- Acceptance: 623 tests, 0 failures, 0 errors, 0 skipped; 21/21 suites PASS.
+- Legacy: 1253 tests, 2 failures, 89 errors, 0 skipped; 0 new failure/error IDs versus 048748f.
+- Legacy ID comparison: baseline=91, branch=91, new=0, removed=0. One suite import failure is counted by suite ID.
+- V2 baseline: PASS; SHA-256 `05b3d4266481a1e1ee9cdd79476f34033e067dd630caf672c441ea238d4e40a4`, size 19633404 bytes; historical comparison PASS.
+- The v2 contract directory, `front_handoff_v2.py`, `handoff_contract.py`, `directing_inputs.py`, and frozen `HANDOFF_SPEC.md` body are byte-identical to `606c148`.
+- Only a synthetic v3 project was exported. No Studio files, release, tag or real project was changed.
