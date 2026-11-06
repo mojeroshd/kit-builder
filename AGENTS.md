@@ -1,3 +1,5 @@
+Step 0: run `python3 -B scripts/bootstrap_sandbox.py` (add `--token-file PATH` if the setup token is absent).
+
 # Agent entry point
 
 Read these sources in order before work:

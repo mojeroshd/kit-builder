@@ -20,3 +20,13 @@ Read Kit Builder `AGENTS.md`, all active rules and all 199 journal entries, both
 | Provider keys, fresh consent and compositor evidence | friction 59/99 and Studio render ledger L199 | These are project/approval prerequisites, not sandbox dependencies; do not fetch provider keys, reuse restored consent, or manufacture evidence in bootstrap. |
 
 Next: red tests, minimal implementation, green fresh/rerun/missing-token tests, docs and active acceptance, legacy comparison, append-only lesson and merge.
+
+## Implementation and verified setup
+
+- Initial unit red: `Ran 3 tests ... FAILED (errors=3)` before `scripts/bootstrap_sandbox.py` existed. Green after implementation: `Ran 3 tests ... OK`. Added tests for scoped host/protocol credentials and repair of a single-branch fetch configuration.
+- Real install exposed npm `double-loading config "/dev/null" as "global", previously loaded as "user"`; separate empty configuration paths fix it. A real checkout also showed `?? test-deps` and `?? node_modules`: trailing-slash ignore patterns do not ignore symlinks. Red: `Ran 5 tests ... FAILED (failures=1)`; local `.git/info/exclude` entries preserve repository content and correct this. Green: `Ran 5 tests ... OK`.
+- Final real fresh run: `python3 -B scripts/bootstrap_sandbox.py --workspace /data/bootstrap-live-3 --token-file <owner token path>`: `fresh: PASS (real Git clones, Python install, npm ci, Remotion browser)`; both checkout statuses clean. npm reported audit warnings; dependency versions were not silently changed.
+- Actual second run, omitting `--token-file`: `rerun: PASS (30498 entries, 0 changes)` comparing path, mode, size, mtime and link target. No remote changes occurred between runs. Missing-token test in `/data/bootstrap-missing`: `FAIL: Setup token missing; provide --token-file with the owner-supplied file`; no workspace was created there. Secret content is deliberately omitted.
+- Unmodified default paths: `python3 -B scripts/bootstrap_sandbox.py` (add `--token-file PATH` if missing). The command prints the `activate.sh` to source in each shell and scoped Git helper. Non-default paths use `--workspace`. The helper only supplies credentials for HTTPS github.com, never persists them in Git config, and only accepts fetch/pull/push/ls-remote.
+- Project-specific quota DB selection, provider credentials, release-input staging, and compositor evidence remain independent prerequisites; bootstrap does not claim to satisfy them. Prompt cited L199 for Git identity; L199 actually concerns Studio evidence, while L153 and the Studio ledger establish the identity issue.
+- Offline EP2 check before this step's push: `PASS sha256=05b3d4266481a1e1ee9cdd79476f34033e067dd630caf672c441ea238d4e40a4`.

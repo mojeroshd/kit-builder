@@ -1,0 +1,133 @@
+"""Offline sandbox bootstrap behavior with real disposable Git repositories."""
+from pathlib import Path
+import contextlib
+import importlib.util
+import io
+import os
+import stat
+import subprocess
+import tempfile
+import unittest
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[2]
+SCRIPT = ROOT / 'scripts/bootstrap_sandbox.py'
+
+
+def git(cwd, *args):
+    return subprocess.run(['git', '-C', str(cwd), *args], check=True,
+                          stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True).stdout.strip()
+
+
+def module():
+    spec = importlib.util.spec_from_file_location('sandbox_bootstrap_test', SCRIPT)
+    result = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(result)
+    return result
+
+
+class SandboxBootstrap(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.base = Path(self.tmp.name).resolve()
+        self.origins = {}
+        for name in ('kit-builder', 'studio'):
+            source = self.base / ('src-' + name)
+            source.mkdir()
+            subprocess.run(['git', 'init', '-q', '-b', 'main', str(source)], check=True)
+            git(source, 'config', 'user.name', 'Fixture Agent')
+            git(source, 'config', 'user.email', 'fixture@example.invalid')
+            (source / 'README.md').write_text('fixture\n')
+            (source / '.gitignore').write_text('test-deps/\nnode_modules/\n')
+            if name == 'kit-builder':
+                p = source / 'TOOLCHAIN/SYSTEM/config/shared'
+                p.mkdir(parents=True)
+                (p / 'front-requirements.lock').write_text('# fixture\n')
+            else:
+                (source / 'package.json').write_text('{"name":"fixture","version":"1.0.0"}\n')
+                (source / 'package-lock.json').write_text('{"name":"fixture","version":"1.0.0","lockfileVersion":3,"packages":{"":{"name":"fixture","version":"1.0.0"}}}\n')
+            git(source, 'add', '.')
+            git(source, 'commit', '-qm', 'fixture')
+            git(source, 'branch', 'task/already-existing')
+            bare = self.base / (name + '.git')
+            subprocess.run(['git', 'clone', '-q', '--bare', str(source), str(bare)], check=True)
+            self.origins[name] = str(bare)
+        self.token = self.base / 'owner-token'
+        self.token.write_text('github_pat_TEST_ONLY_FIXTURE\n')
+        os.chmod(self.token, 0o600)
+        self.workspace = self.base / 'workspace'
+        self.workspace.mkdir()
+
+    def fake_install(self, *args, **kwargs):
+        # Isolation only: the separate live integration exercises actual installers.
+        boot = args[0]
+        py = boot / 'dependencies/python'
+        node = boot / 'dependencies/studio-node/node_modules'
+        py.mkdir(parents=True, exist_ok=True)
+        node.mkdir(parents=True, exist_ok=True)
+        return py, node
+
+    def run_boot(self, token):
+        m = module()
+        with patch.object(m, 'install_dependencies', side_effect=self.fake_install), contextlib.redirect_stdout(io.StringIO()):
+            return m.bootstrap(self.workspace, token, self.origins)
+
+    def test_fresh_full_clones_token_permissions_identity_and_paths(self):
+        result = self.run_boot(self.token)
+        root = Path(result['root'])
+        self.assertEqual(root, (self.workspace / 'kit-sandbox').resolve())
+        secret = self.workspace / '.kit-builder-secrets/setup-token'
+        self.assertEqual(stat.S_IMODE(secret.stat().st_mode), 0o600)
+        self.assertEqual(secret.read_text(), self.token.read_text())
+        for name in self.origins:
+            checkout = root / name
+            self.assertEqual(git(checkout, 'rev-parse', '--is-shallow-repository'), 'false')
+            self.assertEqual(git(checkout, 'config', '--get', 'remote.origin.fetch'), '+refs/heads/*:refs/remotes/origin/*')
+            self.assertTrue(git(checkout, 'rev-parse', '--verify', 'refs/remotes/origin/task/already-existing'))
+            self.assertEqual(git(checkout, 'config', '--local', '--get', 'user.name'), 'Notion AI')
+            self.assertEqual(git(checkout, 'config', '--local', '--get', 'user.email'), 'notion-ai@users.noreply.github.com')
+            self.assertTrue((checkout / ('test-deps' if name == 'kit-builder' else 'node_modules')).is_symlink())
+            self.assertEqual(git(checkout, 'status', '--porcelain'), '')
+
+    def test_second_run_is_byte_and_mtime_idempotent(self):
+        self.run_boot(self.token)
+        def snapshot():
+            return {str(p.relative_to(self.workspace)): (p.lstat().st_mode, p.lstat().st_size, p.lstat().st_mtime_ns, os.readlink(p) if p.is_symlink() else None)
+                    for p in self.workspace.rglob('*')}
+        before = snapshot()
+        self.run_boot(None)
+        self.assertEqual(before, snapshot())
+
+    def test_single_branch_clone_is_repaired(self):
+        root = self.workspace / 'kit-sandbox'
+        root.mkdir()
+        for name, origin in self.origins.items():
+            subprocess.run(['git', 'clone', '-q', '--single-branch', '--branch', 'main', origin, str(root / name)], check=True)
+        self.run_boot(self.token)
+        for name in self.origins:
+            self.assertIn('+refs/heads/*:refs/remotes/origin/*', git(root / name, 'config', '--get-all', 'remote.origin.fetch').splitlines())
+            self.assertTrue(git(root / name, 'rev-parse', '--verify', 'refs/remotes/origin/task/already-existing'))
+
+    def test_credential_helper_only_serves_github_https(self):
+        m = module()
+        env = dict(os.environ, KIT_GITHUB_TOKEN='fixture-only-secret', GIT_TERMINAL_PROMPT='0')
+        def fill(host, protocol):
+            return subprocess.run(['git', '-c', 'credential.helper=', '-c', 'credential.helper='+m.HELPER,
+                                   'credential', 'fill'], input=f'protocol={protocol}\nhost={host}\n\n',
+                                  env=env, capture_output=True, text=True)
+        self.assertIn('password=fixture-only-secret', fill('github.com', 'https').stdout)
+        self.assertNotIn('fixture-only-secret', fill('example.invalid', 'https').stdout)
+        self.assertNotIn('fixture-only-secret', fill('github.com', 'http').stdout)
+
+    def test_missing_token_fails_early_and_clearly(self):
+        m = module()
+        with self.assertRaisesRegex(ValueError, 'token.*missing|missing.*token'):
+            with contextlib.redirect_stdout(io.StringIO()):
+                m.bootstrap(self.workspace, None, self.origins)
+        self.assertFalse((self.workspace / 'kit-sandbox').exists())
+        self.assertFalse((self.workspace / '.kit-builder-secrets').exists())
+
+
+if __name__ == '__main__':
+    unittest.main()

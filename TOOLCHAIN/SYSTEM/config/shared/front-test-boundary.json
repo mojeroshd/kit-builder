@@ -17887,6 +17887,36 @@
       "path": "tests/test_v3_k26_word_pipeline.py",
       "status": "active",
       "reason": "V3 K26 accepted word source and frozen EP2 isolation"
+    },
+    {
+      "id": "test_sandbox_bootstrap.SandboxBootstrap.test_credential_helper_only_serves_github_https",
+      "path": "tests/test_sandbox_bootstrap.py",
+      "status": "active",
+      "reason": "Sandbox bootstrap isolation, idempotence, scoped credentials and full clones"
+    },
+    {
+      "id": "test_sandbox_bootstrap.SandboxBootstrap.test_fresh_full_clones_token_permissions_identity_and_paths",
+      "path": "tests/test_sandbox_bootstrap.py",
+      "status": "active",
+      "reason": "Sandbox bootstrap isolation, idempotence, scoped credentials and full clones"
+    },
+    {
+      "id": "test_sandbox_bootstrap.SandboxBootstrap.test_missing_token_fails_early_and_clearly",
+      "path": "tests/test_sandbox_bootstrap.py",
+      "status": "active",
+      "reason": "Sandbox bootstrap isolation, idempotence, scoped credentials and full clones"
+    },
+    {
+      "id": "test_sandbox_bootstrap.SandboxBootstrap.test_second_run_is_byte_and_mtime_idempotent",
+      "path": "tests/test_sandbox_bootstrap.py",
+      "status": "active",
+      "reason": "Sandbox bootstrap isolation, idempotence, scoped credentials and full clones"
+    },
+    {
+      "id": "test_sandbox_bootstrap.SandboxBootstrap.test_single_branch_clone_is_repaired",
+      "path": "tests/test_sandbox_bootstrap.py",
+      "status": "active",
+      "reason": "Sandbox bootstrap isolation, idempotence, scoped credentials and full clones"
     }
   ],
   "research_pytest_root": "tests/role_tests/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/tests",
