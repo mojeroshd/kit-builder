@@ -186,7 +186,7 @@ def atomic_write(path, raw):
 
 
 def append(input_path):
-    require(not git('status', '--porcelain', '--untracked-files=no').strip(), 'Refusing unrelated tracked or staged changes')
+    require(not git('status', '--porcelain', '--untracked-files=all').strip(), 'Refusing unrelated tracked, staged or untracked changes')
     source = Path(input_path).resolve(strict=True)
     require(not source.is_relative_to(ROOT), 'Input JSON must be outside the repository')
     incoming = load_json(source.read_bytes())

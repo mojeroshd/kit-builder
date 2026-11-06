@@ -114,6 +114,12 @@ class RulesDocumentation(unittest.TestCase):
             self.assertNotEqual(0, bad.returncode)
             self.assertIn('all and only', bad.stderr)
             git('reset', '--hard', '-q', 'HEAD^')
+            # An unrelated untracked file must also prevent the append transaction.
+            untracked = repo / 'untracked.txt'; untracked.write_text('unrelated', encoding='utf-8')
+            before = journal.read_bytes(); blocked = call('append', '--input', str(source))
+            self.assertNotEqual(0, blocked.returncode, 'Unrelated untracked file was accepted')
+            self.assertEqual(before, journal.read_bytes())
+            untracked.unlink()
             # An unrelated tracked edit must prevent a fresh append without modifying the journal.
             (repo / 'unrelated.txt').write_text('baseline', encoding='utf-8')
             git('add', 'unrelated.txt'); git('commit', '-qm', 'tracked fixture')
