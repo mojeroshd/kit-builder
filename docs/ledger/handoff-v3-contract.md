@@ -12,7 +12,7 @@ The owner simultaneously requested an explicit marker in `TOOLCHAIN/SYSTEM/contr
 
 ## State
 
-The owner resolved FRICTION_LOG #39 by keeping frozen directories byte-unchanged and placing version status solely in `TOOLCHAIN/SYSTEM/contracts/VERSIONS.md`. The v3 contract is specified by `TOOLCHAIN/SYSTEM/contracts/handoff-v3/README.md` and its JSON Schemas. No v3 validator or dispatcher exists yet. The archived red candidate is incomplete against these schemas and must be revised in a later implementation task, not treated as the contract. No Teapot Dome export, release, tag or merge was performed.
+The owner resolved FRICTION_LOG #39 by keeping frozen directories byte-unchanged and placing version status solely in `TOOLCHAIN/SYSTEM/contracts/VERSIONS.md`. The v3 contract is specified by `TOOLCHAIN/SYSTEM/contracts/handoff-v3/README.md` and its JSON Schemas. The minimal v3 contract has a read-only verifier and dispatcher; there is no v3 exporter. The aligned formal synthetic test is green, and the older red evidence remains historical. No Teapot Dome export, release, tag or merge was performed.
 
 ## Verification at previous stop (prior task)
 
@@ -140,3 +140,7 @@ The owner requested the smallest Studio text-only rehearsal. Kept exactly manife
 ## Minimal v3 red before implementation
 
 The aligned synthetic acceptance test ran against the frozen v2 reader before the dispatcher existed and failed as expected: `ValueError: Unsupported handoff schema` (`FAILED (errors=1)`). This is the red check, not a successful v3 verification. The formal suite includes the positive case and negative cases before implementation.
+
+## Minimal v3 verifier
+
+The dispatcher selects only the exact schema/version pair and delegates v2 to the unchanged verifier. The v3 path validates installed schemas, exact membership, hashes, bindings, sidecar intent, counts and timing; no exporter was added. The 12-test formal v3 suite passed (`Ran 12 tests ... OK`), including the previously red positive and the requested negative cases.
