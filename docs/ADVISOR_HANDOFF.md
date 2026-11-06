@@ -22,12 +22,14 @@ Owner facts and standing rules:
 
 ## 3. Environment and access
 - Agents run in Notion's Linux sandbox: 2 CPU, ~4 GB RAM, ~23 GB disk; internet, git, npm and GitHub all work.
-- EVERY NEW CHAT STARTS ON AN EMPTY MACHINE. The project lives on GitHub; a new agent clones it. Use the canonical path /vercel/sandbox/data (/data is a symlink; using /data broke a restore once).
+- A new sandbox may start empty. The project lives on GitHub; a new agent clones it. Resolve the current workspace with realpath and use paths without symlink components; `/data` was a symlink in one earlier sandbox, but layouts can change.
 - Repos (private): github.com/mojeroshd/kit-builder and github.com/mojeroshd/studio. Main is the default; task branches are pushed before work.
-- During setup the owner uses the same tokens and keys and expires them himself at the end. A secret pasted once is valid for every task in that chat; keep each in a mode 0600 file outside the repo, follow the full chat-scoped rule in AGENTS.md, and never ask the owner to rotate it. Agents correctly refuse broader device authorization.
+- During setup the owner supplies one token covering both repositories; keep it persistently in a git-ignored, owner-only 0600 file outside the repo and use the full setup-phase rule in AGENTS.md. Ask again only if a new sandbox lacks the file; the owner removes it at setup end. Never request rotation.
 - Advisor GitHub access, tested 2026-11-05: file lists, branches, commit diffs and code-search snippets only. Full file text cannot be read and writing (branch or file) fails. For full reports the owner attaches files. Edits to this file go through a documentation-only Kit Builder prompt with exact text.
 
 ## 4. Phase 1: Kit Builder (repo kit-builder) — usable
+
+Historical background as of 2026-11-05; the current state and priorities are in section 6.
 - Does: outlier research (YouTube metadata only, with owner consent), sourced claim ledger, script with owner approval and text lock, narration WAV with owner-reviewed word timing, directing inputs, and a checksummed handoff ZIP. It does not render or publish.
 - Entry point: README.md (START.md and START_HERE.md are pointers). Interface: HANDOFF_SPEC.md (the only contract Studio relies on). Overview: PROJECT.md.
 - Acceptance: one documented command on a fresh clone: 13 suites / 540 tests plus a byte-identical offline rebuild of the EP2 handoff against the current baseline in docs/BASELINES.md.
@@ -39,6 +41,8 @@ Owner facts and standing rules:
 - Still to add to HANDOFF_SPEC.md: a "consumer verification" section (the exact command Studio runs, and that it uses a full clone at a pinned commit).
 
 ## 5. Phase 2: Studio (repo studio) — working, quality not yet enough
+
+Historical background as of 2026-11-05; the current state and priorities are in section 6.
 - New Studio built on the ViraLaunch video library (MIT, github.com/Miken2001/viralaunch-video-library) with Remotion. Files: SHOTS.json (shot plan), assets/ + ASSETS.json (source URL, author, license, credit, date), licenses/.
 - How Studio gets the handoff package (no attachment needed):
   1) clone the FULL kit-builder read-only at a pinned commit into /tmp/studio-producer (a partial copy once failed on a missing schema);
@@ -58,30 +62,22 @@ Owner facts and standing rules:
 
 ## 6. RIGHT NOW
 
-### 5. Exact current state (verified unless marked)
-Kit Builder main:
-- ece088e automatic audio route default (live proof: 15.12 s, 31 words, 100% coverage, 3 checkpoints confirmed by owner). fdea51d groq_whisper (known-good EP2 excerpt: 100% coverage, median start diff 0.000 s, max 0.560 s). Shared honest User-Agent (Cloudflare 1010 fix). Journal records exact HTTP status.
-- 623bdb3 docs/CHANNEL.md + AGENTS.md + 27 legacy files marked; c1ead75 docs-handoff-2; cec89da owner decisions (goal, secrets per chat, durable project state, EP2 frozen); ec76e7f owner-supplied transcript intake with origin labels (acceptance 594 passed; legacy unchanged).
-- Rehearsal RUN-20261105-teapot-dome-leases-e3 (EDITORIAL_TEST approved; demand unproven). Project state in a private pre-release (project-<run_key>). YouTube quota used 406/1000 (consent budget 1,000 units). Audio consent for the rehearsal: up to 2 Gemini TTS + 2 Groq requests. Transcript of competitor video https://www.youtube.com/watch?v=UR-W98i0NVo ingested as owner_supplied. Research package passed its structural check. Owner sent Appendix A and approved the brief and limits for this project only. The Continental entity check is complete: Continental Trading Company, Limited is distinct from the New York agency of the Dominion Bank of Canada. The corrected research pack is bound with owner_supplied origin. Owner approved teapot_r2 and its limits for this project Text Lock; the script is TEXT_LOCKED unchanged. The owner also recorded weak storytelling as deferred debt (docs/FRICTION_LOG.md, finding 31), not a request to revise this run. Automatic audio is complete: 52.08 s measured master, 1 Gemini and 1 Groq request used out of the existing 2-per-provider budgets, both HTTP 200, no retries. Alignment PASS_WITH_WARNINGS at 99.29% with transferor recognized as transfer around 45.76 s. Owner confirmed CP01-CP09 including audible transferor; native listening confirmation and timing acceptance are recorded. Alignment ASR warning remains visible. Read-only directing context and a nine-sentence visual-intent draft are prepared. Owner declined both EP2 image-list reuse and a new project-specific image list. The owner approved a verified handoff and one new versioned Release for this project in the next part only; no export or release is allowed in Part 1. The permanent rule assigns all asset sourcing, clearance and verification to Studio. The existing sidecar validator and HANDOFF_SPEC remain incompatible with that rule. No render or media publication approval is recorded.
-- FRICTION_LOG so far: demand gate, transcript gate (owner paste; root fix proposed: Gemini reads public YouTube URL + comments via YouTube API), consent re-asked within budget (rule now: consent is a budget), native-evidence gate contradiction (fixed by ec76e7f).
-Studio main:
-- 8334690 fresh-clone setup from README; 1b3ff02 v8 text system; 28ae8c9 AGENTS.md (secrets, push-first); 68ff341 Motion Part 1 (document recipes by visual_intent: push-in / scan directions; empty-frame check); pre-release https://github.com/mojeroshd/studio/releases/tag/test-v9; 33041dd repeatability audit (30 EP2-specific assumption groups, 12 undocumented manual steps, top 5 fixes); 26c5ff0 fix 1: intake for any verified Release (config: handoff -> source_repo, release_tag, asset_name; all else derived). Gates: 119 tests OK; evidence gate 37 entries (delta 71->37 explained: 19 headers removed, 15 deduplicated facts); frame gate 1,708 frames, min contrast 5.32.
-- Known gap A06: the gate does not yet compare the producer verifier output (files, shots, gaps) with the selected release's own expected values; EP2's "36 files, 81 shots, 1 gap" is still the only expectation.
-EP2: frozen test bed. Release ep2-handoff-v2, spec procedure at f2d13c9, producer pin 3e70d5c. Its working project is LOST (lived only on owner disk). ND-01 (B2_C11 unbounded claim) stays a documented known defect; branch ep2-nd01-fix closed unmerged.
-Owner review of test-v9: acceptable as MVP; some motion too fast; map route labels not at route ends. Advisor adds for S03 map: arc bows south (should follow great-circle direction), modern borders in a 1930s story, no flow direction, frame too wide, low land/sea contrast, oversized markers, redundant label; check whether the film-strip sprocket border is in the video. Advisor quality estimate ~8/10 on stills; motion still shallow (camera-direction variety only).
+### 5. Exact current state (2026-11-06)
+
+- Goal: a simple, repeatable kit. Complete one thin end-to-end rehearsal first, then improve one thing per round. Individual episodes are not the priority.
+- Rehearsal 01: **COMPLETE end to end** on 2026-11-06. The owner still needs to watch and listen to the test release; completion is not public-publication approval.
+- Kit Builder main at the 2026-11-06 snapshot, before this documentation update, `b60f4d2`: minimal seven-member v3 handoff contract, verifier and dispatcher `front_handoff_verify.py`, and exporter with scope-explicit `handoff-export-v3` consent. Private pre-release `rehearsal-01-handoff-v3` uses pin `904c31d`, `HANDOFF_V3.zip` (2,508,874 bytes), 9 shots, 0 gaps, `EXPORTED`; v2 is frozen. The authoritative size and SHA-256 are in `docs/BASELINES.md` at the pin.
+- Studio main `027adc2` (status supplied by the owner; not independently rechecked in this documentation-only task): v3 intake, version-aware staging, per-handoff plan `plans/rehearsal-01/SHOTS.json` through one resolver, text-only shots in every visual-type switch, and a strict v3 evidence rule. Private pre-release `test-rehearsal-01`: 52.07 s, 1,562 frames, 2,256,913 bytes, SHA-256 `c0e77427...0e07` (abbreviated); full frame gate PASS at unchanged thresholds; 143 tests OK. Consult the release for the complete hash.
 
 ### 6. Do this now, in order
-1. Appendix A was sent; brief and r2 Text Lock approvals are recorded, and automatic audio is complete within budget. Owner confirmed the nine listening checkpoints and audible transferor; the native confirmation and timing are accepted without changing the ASR warning. Directing context and exact-sentence visual intentions are prepared. The owner declined both reuse of the EP2 image list and preparation of a new list. Phase 1 supplies visual intent only; Studio sources and clears assets. The owner approved one project-scoped verified handoff and Release for the next part, not Part 1; no artwork, render or media-publication approval. Resolve the current contract/validator conflict without weakening checks before export. Appendix A is removed from docs/ADVISOR_QUEUE.md; B and D remain unsent.
-2. Owner sends Appendix B (session ledger + report format) to Studio now; later the same prompt to Kit Builder when its current task ends.
-3. When Kit Builder is between tasks: Appendix C (advisor-durable; owner attaches the three skill files).
-4. Studio repeatability fixes 2-5 (write each as one prompt): fix 2 shot plan and test-stretch selection generated per handoff, plus A06 (expected verifier values derived from the selected release); fix 3 documented asset/evidence/scan registration procedure (an agent procedure or skill); fix 4 remove EP2 texts, map and facts from the renderer (all data-driven); fix 5 blocked-shot handling and release publishing docs, version/resolution/sheet limits.
-5. Then Appendix D (channel compliance matrix + design-review rubric skill) for Studio.
-6. Then Studio's side of the rehearsal on the new handoff Release; log friction; fix at root; rehearse again.
-7. Later, in order: automatic competitor analysis (Gemini YouTube URL + comments); Motion Part 2 (explanatory recipes: honest-scale timeline, cause chain, money flow, split compare; period map with great-circle route and labels at route ends; one motion clock with speed caps, easing rules, word-locked beats 0.4-1.2 s); Kit Builder: retire the legacy in-kit renderer with evidence (git tag first), guard against committing ZIPs, word-safe chunk cuts; Studio: ASSETS.json cleanup, exact author check, npm advisories (12 high, Zod chain) without blind upgrades; before publishing: Gemini TTS commercial terms, YouTube AI disclosure and mass-produced content policy.
 
-Appendix C (advisor-durable) is DONE at 476c0c9. The item above is retained from the attached handoff; it is no longer pending.
+1. The owner watches and listens to `test-rehearsal-01` and lists what bothers them.
+2. Friction round, one item per task: exporter CLI shows `--ledger` as optional although it is required for the rehearsal project; failed front doctor writes `TimeLedger_CHANNEL/AUDIO_POLICY.json`; Studio `npm ci` reports 12 high vulnerabilities; `HANDOFF_SPEC.md` title still says v2; narration-caption reading time is not gated (B2_C2 is 3 frames under the formula).
+3. Rehearsal 02: take a new short topic through the same path.
 
 ## 7. Next steps after v4
+
+Historical planning from 2026-11-05; section 6 is the current priority order.
 
 External AI provider APIs are allowed for audio only: Gemini TTS and Groq or OpenAI Whisper ASR, on the free tier only, with each run subject to the existing consent, request-cap and journal gates. Send only the minimum needed data: narration text for TTS and ASR derivative audio for ASR. All other external compute or storage is forbidden: no cloud rendering, no external hosting, and no storing project files or handoffs outside the sandbox and GitHub.
 1. If ~7/10: freeze the visual rules and make "asset sourcing + shot plan" a standard Studio step (a documented command that reads the handoff package). Research ready-made tools for each remaining gap (word-level captions: @remotion/captions; transitions; map styling) before writing code.
@@ -111,7 +107,7 @@ Still unanswered by the owner: monthly budget and video language. Ask when they 
 - Separate facts from display: facts come verbatim from the source record; display only goes through fixed, testable formatters.
 - One verified input: an old owner-attached ZIP silently fed renders; every entry point must accept only the verified Release package.
 - Agent chats can come back on an old checkout or a different path: every prompt starts by fast-forwarding to origin/main, confirming the expected commit and reporting realpath.
-- Owners can paste a prompt with the token placeholder still in it: say plainly "replace PASTE_TOKEN_HERE"; follow the chat-scoped secrets rule in AGENTS.md.
+- Owners can paste a prompt with the token placeholder still in it: say plainly "replace PASTE_TOKEN_HERE"; follow the setup-phase secrets rule in AGENTS.md.
 - Copy brand strings exactly in prompts; agents apply them literally.
 - Doc updates to this file go through a documentation-only Kit Builder prompt with the exact text, so the owner does not edit by hand.
 - Evidence quote and display excerpt differ: the full quote proves the claim; a short exact excerpt with one key fact (value plus subject) is what the viewer reads. Never shorten readability holds to fit.
@@ -133,7 +129,7 @@ Still unanswered by the owner: monthly budget and video language. Ask when they 
 - Test excerpts are cut at sentence boundaries in silence, never at a fixed second.
 - Owner standing rules: free tiers only (Gemini, Groq); build tools and skills of any license; published content must be licensed.
 - Precedence: docs/CHANNEL.md governs creative and editorial direction; HANDOFF_SPEC.md and toolchain contracts govern data and interfaces. Every rules document states its scope.
-- Secrets: follow the chat-scoped rule in AGENTS.md; the owner cannot run commands.
+- Secrets: follow the setup-phase rule in AGENTS.md; the owner cannot run commands.
 - Push first: create or check out the task branch and push before any work; check the remote before declaring work lost.
 - Size every prompt so one session can finish it: split implementation, offline tests and live proof into parts, each ending with a push.
 - Never weaken an approval gate for tests; for scratch projects the owner gives a real, project-scoped approval in the exact form the gate expects.
@@ -149,13 +145,30 @@ Still unanswered by the owner: monthly budget and video language. Ask when they 
 - Test videos are delivered as GitHub pre-release assets (studio, tag test-<version>), never committed.
 - Active project state never lives only on the owner's disk: checkpoints and research archives go to a private pre-release (project-<run_key>).
 - Audit repeatability before the first new handoff: Studio had 30 EP2-specific assumption groups and 12 undocumented manual steps.
-- During the setup phase the owner keeps the same tokens; a secret pasted once per chat lives in a 0600 file outside the repo.
+- One setup-phase token covers both repos and stays in a persistent, git-ignored 0600 file outside the repo. Deleting it after each task forced the owner to resend it; ask again only if a new sandbox lacks the file.
 - When a rule changes, name every place the old wording lives, or require find-and-replace-all.
 - Keep a session ledger per branch.
 - For owner-supplied secret placeholders, say what a valid value looks like.
 - Use at most 3 text groups; fades <= 0.5 s; check contrast on settled frames.
 - EP2 timing was real Groq Whisper (98.94% coverage); "estimated/UNVERIFIED" means not yet listened, not guessed.
 - Preserve exact legal entity names and roles from the source quote; a possessive shortcut must not conflate a trading company with its bank agency. If sources conflict, record a gap instead of silently choosing.
+
+- Walking skeleton first: get one thin end-to-end rehearsal working before hardening contracts. Add a file, field or check only after a real rehearsal failure (lean contract).
+- Goal-based prompts work better than rigid step-by-step prompts with long do-not-touch lists, which caused one stop per turn. Give the goal, authority and short stop reasons: a rule or threshold refuses correct inputs, EP2 output changes, new owner approval is needed, or an action is irreversible or public. The render task succeeded in one turn this way.
+- Run a discovery pass through every safe pipeline stage in record-and-continue mode, list all blockers and fix them together without bypassing gates.
+- Separate failure kinds: fix and rerun own invocation errors, sandbox-layout issues and authorised prerequisites; only rules or thresholds refusing correct inputs stop the task. The broad instruction "stop if any gate refuses" caused needless stops.
+- "Do not touch X" protects X's thresholds and rules, not its inputs, unless the prompt explicitly also protects those inputs.
+- "Copy the template and change only these values" can leave false instructions. Preserve the parsed structure and make every other line true for the current release.
+- A file embedded and byte-compared in packages cannot carry changing labels or status; status lives outside versioned contract directories in `VERSIONS.md`.
+- Consumers trust independent expectations: the spec asserts at the declaring commit plus the pinned baseline, never the package's own manifest.
+- Consent is scope-explicit and input-bound. Restore starts a new epoch and drops consent, so the prompt must carry the owner's actual message and the step to record fresh consent.
+- Agents and chats change often. Make every prompt self-contained: orientation, expected head commit and repository as source of truth.
+- Use canonical paths (realpath, no symbolic links); tags and branches never share a name. Use `task/<name>` and delete the task branch after merge.
+- Code built around one episode hides assumptions (Studio `REPEATABILITY_AUDIT` A01-A30). A shot plan belongs to one handoff and all readers use one resolver; add a new shot type to every visual-type switch in the same task. Inventory all readers or switches before fixing one.
+- When removing release-specific values, preserve dated, labelled historical observations; confirm it is the same fact, not merely the same number.
+- Never fill a missing required value with an empty or guessed one; use an already verified identity such as handoff ID plus package SHA-256.
+- The advisor verifies agent claims using GitHub commits, diffs and releases before the next prompt. A kit-builder-only token could not read Studio (403).
+- The owner is non-technical: one prompt per turn, short Persian explanation and an exact report list. The advisor admits its own prompt mistakes and fixes the rule, never the gate.
 
 ## 9. Historical archives (not active project state)
 KB_K25_part1.zip + KB_K25_part2.zip + SHA256.txt (full old Kit Builder), KB_K23 parts, EP2_HANDOFF_K25.zip (historical sample only; not used by Studio), and the old Studio EP2_KIT_C3 (pinned Shell 152 environment, legacy goldens, probe work) plus SHELL152. The old Studio is retired; do not resume it.
