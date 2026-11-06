@@ -78,3 +78,11 @@
 ## Legacy comparison instrumentation
 
 - An initial comparison stripped the class from each unittest ID and collapsed 91 reported failure/error records to 82 unique keys; it falsely looked complete despite omitted distinctions. Recompute with each full `FAIL:`/`ERROR:` line and a suite-level fallback for import failures, checking the result against the reported failure/error total. On the then-current branch: `LEGACY_COMPARISON base_ids=91 branch_ids=91 new=0 removed=0 base_tests=1258 branch_tests=1258`. Final checks must rerun on the completed tree.
+
+## Final verification before merge
+
+- Final implementation and lesson tree tested at `197855844d8c98b148fd67e75011d839965187a3`; added lessons L180–L183 with the guarded script. L153 already covers the Git author identity failure and was not duplicated.
+- Documentation: `Ran 5 tests in 1.329s` / `OK`. Consumer verification remained byte-identical (SHA-256 `b4ca378210a586906acf8cd382dcd4a98c3c6e7dca2ce9cb2c41809bb7fba07d`); no frozen v2 contract files changed.
+- Acceptance: `{"scope": "Owner-approved Phase 1 acceptance", "ran": 628, "failures": 0, "errors": 0, "skipped": 0, "successful": true, "suites": 22, "suites_passed": 22, "handoff": {"status": "PASS", "comparison": "SHA-256 and size match the pinned document-only baseline", "sha256": "05b3d4266481a1e1ee9cdd79476f34033e067dd630caf672c441ea238d4e40a4", "bytes": 19633404, "export_status": "EXPORTED_WITH_GAPS", "gap_count": 1, "historical_comparison": "PASS", "historical_identical_entries": 34}, "report": "/data/kb-docs-release-acceptance"}`.
+- Legacy baseline `881ab5b` and tested branch both ran 1,258 tests, with 2 failures and 89 errors each. Full-ID comparison: `LEGACY_COMPARISON base_ids=91 branch_ids=91 new=0 removed=0 base_tests=1258 branch_tests=1258`. Legacy remains known debt, not a passing suite.
+- Limitation: the file classifier covers every in-scope Markdown file, but its contradiction checks detect the reviewed patterns rather than proving arbitrary prose semantically consistent.
