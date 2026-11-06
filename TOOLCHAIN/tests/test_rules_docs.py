@@ -147,9 +147,7 @@ def obsolete_guidance_regressions(name, category, role, text):
         text = before + after
     patterns = [r'never write it to a file', r'do not put the token in a file',
                 r'short-lived[^\n]*token', r'/vercel/sandbox/data',
-                r'^#{1,6}\s+(?:Working rules|C\. Rules)\s*$',
-                r'supply the\s+requested full English competitor transcripts',
-                r'when transcripts are missing,[^\n]*ask the owner']
+                r'^#{1,6}\s+(?:Working rules|C\. Rules)\s*$']
     return ['Obsolete active guidance: ' + name] if any(
         re.search(pattern, text, re.I | re.M) for pattern in patterns) else []
 
@@ -246,6 +244,20 @@ class RulesDocumentation(unittest.TestCase):
                       obsolete_guidance_regressions('example.md', 'active', 'status', 'Never write it to a file'))
         self.maxDiff = None
         self.assertEqual([], review_markdown(ROOT, CLASSIFICATION), 'Markdown review failed')
+
+    def test_owner_supplied_competitor_transcript_workflow(self):
+        rules = (ROOT / 'docs/RULES.md').read_text(encoding='utf-8')
+        readme = (ROOT / 'README.md').read_text(encoding='utf-8')
+        self.assertIn('[K25] Competitor transcripts come from the owner.', rules)
+        self.assertIn('at most three competitor videos', ' '.join(readme.split()))
+        self.assertIn('owner_supplied', readme)
+        self.assertIn('do not download', readme.lower())
+        self.assertNotIn('if the owner voluntarily supplies transcripts', ' '.join(readme.split()))
+        channel = (ROOT / 'docs/CHANNEL.md').read_text(encoding='utf-8')
+        self.assertNotIn('label any voluntarily owner-supplied transcripts', channel)
+        for guidance in ('supply the requested full English competitor transcripts',
+                         'when transcripts are missing, ask the owner'):
+            self.assertEqual([], obsolete_guidance_regressions('example.md', 'active', 'status', guidance))
 
     def test_agent_entry_points_to_both_sources(self):
         text = (ROOT / 'AGENTS.md').read_text(encoding='utf-8')

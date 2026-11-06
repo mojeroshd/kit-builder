@@ -96,10 +96,12 @@ python3 -B TOOLCHAIN/run.py front research reference "$PROJECT"
 ```
 
 2. **Topic and sources — OWNER INPUT.** Show candidates and have the owner
-   select the topic and approve the research brief and limitations. Collect
-   competitor transcripts and comments without asking the owner to find sources;
-   if the owner voluntarily supplies transcripts, label their origin honestly.
-   Do not use watch pages as a transcript source. Compare available evidence;
+   select the topic and approve the research brief and limitations. Select at
+   most three competitor videos and send the owner one message with their URLs,
+   titles, channels and durations; wait for their full transcript files. Label
+   them `owner_supplied`. Do not download YouTube captions or transcripts or use
+   watch pages as a transcript source yourself. Collect comments and compare the
+   supplied transcripts and other available evidence;
    do not treat video titles as proof. If demand is not established, an
    `EDITORIAL_TEST` needs its own explicit owner permission. For that route,
    prepare a project-relative episode-specific JSON decision file (`EDITORIAL_DECISION`) with `run_key`, `scope` =
