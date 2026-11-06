@@ -21,6 +21,18 @@
       "reason": "Documentation single-source and generated-index invariants"
     },
     {
+      "id": "test_rules_docs.RulesDocumentation.test_recorded_lesson_commits",
+      "path": "tests/test_rules_docs.py",
+      "status": "active",
+      "reason": "Documentation single-source and append-only journal transaction invariants"
+    },
+    {
+      "id": "test_rules_docs.RulesDocumentation.test_lesson_append_transaction_and_proof",
+      "path": "tests/test_rules_docs.py",
+      "status": "active",
+      "reason": "Documentation single-source and append-only journal transaction invariants"
+    },
+    {
       "id": "test_adaptive_duration_v17.AdaptiveDuration.test_reference_is_not_hard_floor_or_ceiling",
       "path": "tests/test_adaptive_duration_v17.py",
       "status": "active",
