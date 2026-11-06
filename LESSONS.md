@@ -155,3 +155,26 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L149 (historical-index): After restore, record the owner’s actual fresh scoped approval before any consent-gated doctor or export inspection; never reuse checkpoint consent.
 - L150 (maintenance): Recorded lessons were labelled LEGACY and off the startup path, so they were not read.
 - L151 (render): Before any render, tell the owner exactly what the output will look like.
+- L152 (maintenance): Guessed paths, glob patterns, database columns, or a missing working directory repeatedly made repository inspection fail.
+- L153 (maintenance): A documentation commit failed because the fresh sandbox had no Git author identity.
+- L154 (tests): A targeted unittest invocation accidentally discovered an imported legacy TestCase class and surfaced four unrelated missing-asset errors.
+- L155 (tests): A main-baseline test stopped before execution because dependencies were linked in the wrong directory.
+- L156 (research): Research-pack validation rejected a draft lacking its mandatory Risk tier footer.
+- L157 (research): Direct source access returned HTTP 403 while a separate web extraction had succeeded; document loading also timed out.
+- L158 (approval): A convenience review helper could not retain an expanded explicit approval together with a no-change quality finding.
+- L159 (maintenance): A linked sandbox path caused a restore to be refused, and a later sandbox remount changed the canonical workspace location.
+- L160 (maintenance): Checking out an existing task branch failed after a single-branch clone because the remote-tracking branch was missing.
+- L161 (delivery): A blocked front doctor invocation created AUDIO_POLICY.json despite being treated as a read-only diagnostic.
+- L162 (delivery): The v3 exporter presents --ledger as optional but inspect failed on a real project without it.
+- L163 (maintenance): Pushing a branch failed after a tag with the same name was created.
+- L164 (tests): A report comparison raised KeyError for suites after printing the legacy comparison.
+- L165 (maintenance): Updating role-output journal pins failed with KeyError, and the shell continued to amend.
+- L166 (maintenance): A journal-only append with refreshed journal pins still failed the documentation test.
+- L167 (maintenance): Appending journal lessons exposes a legacy workflow application-coverage mismatch if the validator reaches that check.
+- L168 (tests): A historical inventory listed hundreds of paths missing on both main and the task branch.
+- L169 (research): Quota records aggregated by endpoint and day could not reconstruct every earlier HTTP outcome.
+- L170 (research): Documented EP2 ledger and draft example paths were absent in the checkout.
+- L171 (approval): The project CLI lacked a dedicated owner research-brief approval scope even though the README required actual approval.
+- L172 (research): A source-backed narration could blur separate transactions and imply an unsupported relationship.
+- L173 (tests): An independent verifier defense-in-depth test could be mistaken for proof that the unmodified verifier accepted a malformed manifest.
+- L174 (maintenance): The lesson append guard accepted an unrelated untracked file even though the transaction was restricted to generated outputs.

@@ -38,6 +38,11 @@ This is the only source of active rules. Lessons: TOOLCHAIN/RULES/experience-jou
 - [C31] Validate a gate on known-good work and make a gate that inspects nothing fail; keep mechanical evidence, listening approval and factual approval distinct.
 - [C32] Verify owner-supplied inputs, existing identities and file hashes rather than inventing missing values; use a full clone rather than copying individual files from another repository.
 - [C33] When a standing decision changes, find and replace obsolete active wording rather than adding an exception alongside it; preserve historical records.
+- [C34] At the end of every task, append each reusable lesson: a problem needing more than one attempt or a working fix likely needed again. Use the existing journal fields, cite the evidence commit or ledger line, skip duplicate lessons, and list new IDs in the report.
+- [C35] Agents propose new permanent rules in their reports; only the advisor adds rules to `docs/RULES.md`.
+- [C36] In kit-builder, a Studio task may only run the lesson-append script and commit its outputs on a `task/lessons-<name>` branch, merged by itself after the doc test passes. Hand edits to the journal, `LESSONS.md` or pins are not allowed for any agent. Kit Builder uses the same `scripts/append_lesson.py` script for its own lessons.
+- [C37] Assign journal IDs as the next free numbers at merge time; on conflict, rebase and rerun the append script to renumber only the new entries.
+
 
 ## Advisor
 
@@ -49,7 +54,7 @@ This is the only source of active rules. Lessons: TOOLCHAIN/RULES/experience-jou
 - [A06] Verify claims against GitHub commits, diffs and releases before the next prompt; check remote branches before calling work lost and require exact gate output and explanations for count drops.
 - [A07] Divide oversized work into numbered separately pushed parts, especially more than three completion criteria, roughly five files, or implementation plus offline tests plus live proof.
 - [A08] Review every render against the full channel rubric, not only the owner's latest complaint; report measurements, unenforced rules and fixes.
-- [A09] Keep status and ordered open items in `docs/ADVISOR_HANDOFF.md`; append new nonduplicate lessons to the journal and propose automatic checks where possible.
+- [A09] Keep status and ordered open items in `docs/ADVISOR_HANDOFF.md` and propose automatic checks where possible.
 - [A10] If a new sandbox lacks the setup token, request one valid token covering both repos; put any secret placeholder on its own line and describe the expected format.
 
 - [A11] Copy brand strings exactly, specify matching treatment of case, numbers and symbols, and use real exact output expectations in prompts.
@@ -120,7 +125,7 @@ This is the only source of active rules. Lessons: TOOLCHAIN/RULES/experience-jou
 - [S30] Before building any new scene, visual or tool, search existing solutions first: the scene templates already in Studio (ep2 shot types), then established external libraries and templates. Prefer ready templates plus real assets over scenes generated from scratch (journal L56, L57).
 - [S31] For every new handoff's document shots, show what the document is, including the court or agency, case or report title, and year, for at least 1.5 seconds before any push-in.
 - [S32] Use one gentle ease-in-out push on a document shot; limit total scale to at most 2.0 times the establishing view and scale speed to at most 0.25 times per second.
-- [S33] In the final document-shot framing, show the complete highlighted sentence and at least one full line above and below; never crop mid-word; highlight in place on the page, never in a floating cut-out box.
+- [S33] The highlight is one complete grammatical clause that carries the narrated claim, never cut mid-word or mid-phrase and never a 2-3 word fragment, sized so the reading-time gate passes within the shot. The rest of that sentence and at least one full line above and below stay visible, unhighlighted, as page context, classified as document background; the reading-time rule applies to the highlighted clause only. Highlight in place on the page, never in a floating cut-out box.
 - [S34] Show at most two text groups on a document shot: a bottom narration caption at a readable size and one small corner source label with court or agency, title, year, page and licence.
 - [S35] Enforce document-shot rules S31–S34 with automatic checks for every new handoff; do not rely on prose alone.
 - [S36] When one shot is blocked, continue with the remaining shots and report the blocked shot; preserve applicable gates and approvals.
