@@ -32,6 +32,14 @@ python3 -B TOOLCHAIN/run.py test
 
 See [README.md](README.md) for prerequisites and the current acceptance procedure. Read the protected token into a per-command environment only when needed for an authorized push.
 
+## Canonical paths (permanent)
+
+Work only in canonical paths. Resolve working, restore and output directories with realpath before use, and choose paths with no symbolic-link components. If a refusal is caused only by the sandbox path layout, choose a canonical directory without asking; never weaken or bypass the link check. Stop with BLOCKED only when a project, consent or contract gate refuses.
+
+## Living handoff specification (permanent)
+
+HANDOFF_SPEC.md is a living document. Its single `## Consumer verification` section always describes the latest release. An earlier release's section remains valid in git history at the commit that declared it, where Studio reads it. The frozen v2 contract is `TOOLCHAIN/SYSTEM/contracts/handoff-v2/` plus the v2 code, not HANDOFF_SPEC.md.
+
 ## Asset responsibility (permanent)
 
 Phase 1 delivers `visual_intent` per shot, never an asset or image list. Never ask the owner for a catalog, and do not build or reuse one. Handoff v2 is frozen and valid only for releases already published under it; new handoffs use v3, without a plate catalogue. Studio sources, clears and verifies assets, including owner-approved atmosphere plates; `ASSETS.json` belongs to Studio. Artwork, rendering and media publication require separate approval.

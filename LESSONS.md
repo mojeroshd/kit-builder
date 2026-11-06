@@ -36,3 +36,5 @@ Index only. The canonical journal is `TOOLCHAIN/RULES/experience-journal.jsonl`;
 
 - ASR excerpt checks should end after a complete sentence and before the next word; a hard cut can cause an out-of-bounds final timestamp.
 - Acoustic silence is not proof of a linguistic word boundary; retain the timestamp gate and inspect split evidence rather than assuming it.
+
+- After restore, record the owner’s actual fresh scoped approval before any consent-gated doctor or export inspection; never reuse checkpoint consent.
