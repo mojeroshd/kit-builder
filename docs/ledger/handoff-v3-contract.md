@@ -12,7 +12,7 @@ The owner simultaneously requested an explicit marker in `TOOLCHAIN/SYSTEM/contr
 
 ## State
 
-The owner-corrected asset rule is recorded in AGENTS.md, the withdrawn fallback is removed from active instructions and the friction history, and the existing v2 specification is explicitly labelled frozen without changing its text. `docs/BASELINES.md` identifies the v3 transition as in progress. No v3 validator, successful sidecar, Teapot Dome export, release, tag, or merge is claimed. Waiting for resolution of the README conflict before editing the frozen file or its verifier.
+The owner resolved FRICTION_LOG #39 by keeping frozen directories byte-unchanged and placing version status solely in `TOOLCHAIN/SYSTEM/contracts/VERSIONS.md`. The v3 contract is a draft specified by `TOOLCHAIN/SYSTEM/contracts/handoff-v3/README.md` and its JSON Schemas. No v3 validator or dispatcher exists yet. The archived red candidate is incomplete against these schemas and must be revised in a later implementation task, not treated as the contract. No Teapot Dome export, release, tag or merge was performed.
 
 ## Verification at stop
 
@@ -44,3 +44,82 @@ CONTRACT = Path(__file__).resolve().parents[2] / 'contracts' / 'handoff-v2'
 ```
 
 No contracts-directory glob occurs in `_assemble`. The only glob in that function is `rs.root.glob('Episode_Claim_Ledger*.csv')`, which enumerates the project root, not contracts. The separate output-directory export uses `shutil.copytree(CONTRACT, staging/'schema')`, copying only the v2 directory, not its parent; a sibling VERSIONS.md is not embedded. Inspection confirms the requested scope, not a claim that no other glob exists anywhere in the module.
+
+## Part 2 — red candidate against draft schemas
+
+Validation used `jsonschema==4.23.0`, Draft 2020-12, without changing the archived candidate. All 11 schemas passed meta-validation. The following are **all** schema-reported mismatches; cross-file checks and missing-member evidence are not certified by schema validation.
+
+### `manifest.json` — 42 mismatches
+
+- `$` (required): 'authority' is a required property
+- `$` (required): 'bindings' is a required property
+- `$` (required): 'episode' is a required property
+- `$` (required): 'gap_count' is a required property
+- `$` (required): 'input_fingerprint' is a required property
+- `$` (required): 'inputs' is a required property
+- `$` (required): 'ledger_path' is a required property
+- `$` (required): 'producer' is a required property
+- `$` (required): 'self_hash_policy' is a required property
+- `$` (required): 'source_captures' is a required property
+- `$` (required): 'status' is a required property
+- `$.expected.files` (minimum): 7 is less than the minimum of 37
+- `$.files` (required): 'GAPS.md' is a required property
+- `$.files` (required): 'README.md' is a required property
+- `$.files` (required): 'claims/ledger.json' is a required property
+- `$.files` (required): 'claims/source-ledger.csv' is a required property
+- `$.files` (required): 'directing/validation.json' is a required property
+- `$.files` (required): 'episode.json' is a required property
+- `$.files` (required): 'evidence/audio-intake-receipt.json' is a required property
+- `$.files` (required): 'evidence/duration-plan.json' is a required property
+- `$.files` (required): 'evidence/narration-export.json' is a required property
+- `$.files` (required): 'evidence/text-audit.json' is a required property
+- `$.files` (required): 'evidence/timing-confirmation.json' is a required property
+- `$.files` (required): 'evidence/timing-state.json' is a required property
+- `$.files` (required): 'schema/directing-inputs.schema.json' is a required property
+- `$.files` (required): 'schema/directing-validation.schema.json' is a required property
+- `$.files` (required): 'schema/episode.schema.json' is a required property
+- `$.files` (required): 'schema/gaps.schema.json' is a required property
+- `$.files` (required): 'schema/ledger.schema.json' is a required property
+- `$.files` (required): 'schema/manifest.schema.json' is a required property
+- `$.files` (required): 'schema/owner-timing.schema.json' is a required property
+- `$.files` (required): 'schema/shots.schema.json' is a required property
+- `$.files` (required): 'schema/spans.schema.json' is a required property
+- `$.files` (required): 'schema/timing.schema.json' is a required property
+- `$.files` (required): 'schema/words.schema.json' is a required property
+- `$.files` (required): 'script/narration-script.txt' is a required property
+- `$.files` (required): 'script/sentence-spec.json' is a required property
+- `$.files` (required): 'script/text-lock.json' is a required property
+- `$.files` (required): 'script/visual-intent-draft.md' is a required property
+- `$.files` (required): 'timing/owner-timing.json' is a required property
+- `$.files` (required): 'timing/spans.json' is a required property
+- `$.files` (required): 'timing/words.json' is a required property
+
+### `timing/shots.json` — 5 mismatches
+
+- `$` (required): 'clock' is a required property
+- `$` (required): 'frame_interval' is a required property
+- `$.shots[0]` (required): 'claim_ids' is a required property
+- `$.shots[0]` (required): 'end_seconds' is a required property
+- `$.shots[0]` (required): 'start_seconds' is a required property
+
+### `timing/timing.json` — 12 mismatches
+
+- `$` (required): 'alignment_status' is a required property
+- `$` (required): 'audio' is a required property
+- `$` (required): 'estimated' is a required property
+- `$` (required): 'owner_package_timing_sha256' is a required property
+- `$` (required): 'run_key' is a required property
+- `$` (required): 'schema_version' is a required property
+- `$` (required): 'stitch_gap_ms' is a required property
+- `$` (required): 'timing_basis' is a required property
+- `$` (required): 'timing_policy' is a required property
+- `$.spans[0]` (required): 'end_seconds' is a required property
+- `$.spans[0]` (required): 'narration' is a required property
+- `$.spans[0]` (required): 'start_seconds' is a required property
+
+### `GAPS.json` — PASS
+
+
+### `directing_inputs.json` — 1 mismatches
+
+- `$` (required): 'run_key' is a required property

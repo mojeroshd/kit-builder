@@ -61,4 +61,4 @@ all other 34 entries are byte-identical. See `CLEANUP.md` for the removal audit.
 
 ## v3 contract transition (in progress)
 
-The owner froze v2 for existing published releases. New handoffs are to use v3 without a plate catalogue; Studio is responsible for asset sourcing, clearance and verification. No v3 baseline or successful v3 verification exists yet. The frozen v2 baseline above is unchanged. See `docs/ledger/handoff-v3-contract.md` for the red check and the unresolved README conflict.
+Contract status is maintained in `TOOLCHAIN/SYSTEM/contracts/VERSIONS.md`; the v3 draft is specified in `TOOLCHAIN/SYSTEM/contracts/handoff-v3/README.md` and its schemas. No v3 implementation, baseline or successful v3 verification exists yet. The pinned v2 baseline above is unchanged. See `docs/ledger/handoff-v3-contract.md` for the red check and its schema mismatches.

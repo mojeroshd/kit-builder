@@ -1,0 +1,31 @@
+{
+  "$id": "urn:timeledger:studio-handoff:v3:spans",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "properties": {
+    "spans": {
+      "items": {
+        "additionalProperties": true,
+        "properties": {
+          "narration": {
+            "type": "string"
+          },
+          "shot_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "shot_id",
+          "narration"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    }
+  },
+  "required": [
+    "spans"
+  ],
+  "type": "object"
+}

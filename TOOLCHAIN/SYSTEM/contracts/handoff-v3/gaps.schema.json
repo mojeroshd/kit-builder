@@ -1,0 +1,60 @@
+{
+  "$id": "urn:timeledger:studio-handoff:v3:gaps",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "gaps": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "claim_id": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "minLength": 1,
+                "not": {
+                  "pattern": "[\\r\\n]"
+                },
+                "pattern": "^[^\\r\\n]+$",
+                "type": "string"
+              }
+            ]
+          },
+          "field": {
+            "minLength": 1,
+            "not": {
+              "pattern": "[\\r\\n]"
+            },
+            "pattern": "^[^\\r\\n]+$",
+            "type": "string"
+          },
+          "reason": {
+            "minLength": 1,
+            "not": {
+              "pattern": "[\\r\\n]"
+            },
+            "pattern": "^[^\\r\\n]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "claim_id",
+          "field",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "schema": {
+      "const": "timeledger.studio-handoff.v3.gaps"
+    }
+  },
+  "required": [
+    "schema",
+    "gaps"
+  ],
+  "type": "object"
+}

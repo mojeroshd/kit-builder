@@ -1,0 +1,86 @@
+{
+  "$id": "urn:timeledger:directing-inputs:v2",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "bindings": {
+      "additionalProperties": false,
+      "properties": {
+        "master_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "script_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "shots_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "timing_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "script_sha256",
+        "master_sha256",
+        "timing_sha256",
+        "shots_sha256"
+      ],
+      "type": "object"
+    },
+    "run_key": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "schema": {
+      "const": "timeledger.directing-inputs.v2"
+    },
+    "shots": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "narration": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "shot_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "visual_intent": {
+            "not": {
+              "anyOf": [
+                {
+                  "const": "none"
+                },
+                {
+                  "pattern": "[\\r\\n]"
+                }
+              ]
+            },
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "shot_id",
+          "narration",
+          "visual_intent"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema",
+    "run_key",
+    "bindings",
+    "shots"
+  ],
+  "type": "object"
+}
