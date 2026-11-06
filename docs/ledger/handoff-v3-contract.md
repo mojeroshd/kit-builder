@@ -190,3 +190,7 @@ python3 -B TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v3_export.py consent --
 ```
 
 A general front grant must already exist. This records only export consent; it does not authorize render or publication. The scope record is local and is not cryptographic authentication. An existing scoped record is never silently overwritten.
+
+## Additional consent red evidence
+
+Against the preexisting general gate alone, synthetic wrong-scope and wrong-input records both failed the rejection tests: `AssertionError: ValueError not raised`; summary `FAILED (failures=2)`. The reproducible scaffold and output are in `docs/evidence/handoff-v3-consent-scope-red/`. This illustrates the old gate only; the scoped gate is exercised by the green formal suite.
