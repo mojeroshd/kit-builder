@@ -178,3 +178,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L172 (research): A source-backed narration could blur separate transactions and imply an unsupported relationship.
 - L173 (tests): An independent verifier defense-in-depth test could be mistaken for proof that the unmodified verifier accepted a malformed manifest.
 - L174 (maintenance): The lesson append guard accepted an unrelated untracked file even though the transaction was restricted to generated outputs.
+- L175 (advisor): Three successive Studio stops on one document shot: full sentence vs reading time, full-width context vs sharpness.
