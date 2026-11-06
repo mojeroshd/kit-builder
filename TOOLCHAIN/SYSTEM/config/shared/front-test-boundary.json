@@ -17755,6 +17755,30 @@
       "path": "tests/test_handoff_v3_export.py",
       "status": "active",
       "reason": "Scoped v3 export and consent"
+    },
+    {
+      "id": "test_handoff_v3_export.V3Consent.test_correct_scope_and_input_accepted",
+      "path": "tests/test_handoff_v3_export.py",
+      "status": "active",
+      "reason": "Scoped v3 export and consent"
+    },
+    {
+      "id": "test_handoff_v3_export.V3Consent.test_generic_grant_change_invalidates_scoped_record",
+      "path": "tests/test_handoff_v3_export.py",
+      "status": "active",
+      "reason": "Scoped v3 export and consent"
+    },
+    {
+      "id": "test_handoff_v3_export.V3Consent.test_wrong_hash_rejected",
+      "path": "tests/test_handoff_v3_export.py",
+      "status": "active",
+      "reason": "Scoped v3 export and consent"
+    },
+    {
+      "id": "test_handoff_v3_export.V3Consent.test_wrong_scope_rejected",
+      "path": "tests/test_handoff_v3_export.py",
+      "status": "active",
+      "reason": "Scoped v3 export and consent"
     }
   ],
   "research_pytest_root": "tests/role_tests/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/tests",

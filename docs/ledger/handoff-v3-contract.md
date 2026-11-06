@@ -176,3 +176,5 @@ The existing `front_handoff_v2._assemble(..., include_directing=False)` checks t
 ## Part 2a resumed — scoped consent red
 
 Before a scope-specific check existed, the synthetic audio-only record passed the existing general gate, and the new required-rejection test failed: `AssertionError: ValueError not raised` (`FAILED (failures=1)`). This red test used the existing general gate as the pre-implementation fallback; no real owner approval was created.
+
+The new v3-specific consent check requires the unchanged general consent gate, a structured `handoff-export-v3` scope, project/run identity, four exact input hashes, actual message and reference, and the hash of the current general grant. Scope is not inferred from the message. Five unit tests pass, including audio-only, wrong scope and wrong input; this is a cooperative local record, not cryptographic authentication. The owner expressly authorized this additional scope check.
