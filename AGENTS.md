@@ -36,6 +36,10 @@ See [README.md](README.md) for prerequisites and the current acceptance procedur
 
 Phase 1 delivers `visual_intent` per shot, never an asset or image list. Never ask the owner for a catalog, and do not build or reuse one. Handoff v2 is frozen and valid only for releases already published under it; new handoffs use v3, without a plate catalogue. Studio sources, clears and verifies assets, including owner-approved atmosphere plates; `ASSETS.json` belongs to Studio. Artwork, rendering and media publication require separate approval.
 
+## Frozen contracts
+
+Never edit a frozen contract directory, including labels or typos. Contract status (`frozen`, `active`, or `superseded`) lives only in `TOOLCHAIN/SYSTEM/contracts/VERSIONS.md`, outside every versioned contract directory.
+
 ## Durable project state
 
 Active project state must never depend on the owner's disk. Store project checkpoint ZIPs and any research archives as assets of a private GitHub pre-release on kit-builder tagged `project-<run_key>`; verify their hashes and never commit these archives to the repository. The original EP2 working project is lost: EP2 remains a frozen test bed in Release `ep2-handoff-v2`, and ND-01 remains a documented known defect. Keep branch `ep2-nd01-fix` without merging it.
