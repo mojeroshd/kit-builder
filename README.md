@@ -16,14 +16,44 @@ git clone --branch main https://github.com/mojeroshd/kit-builder.git KB_CLEAN
 cd KB_CLEAN
 ```
 
-Prerequisites: Linux x86_64, Python 3.13 with pip, Node, ffmpeg/ffprobe and
-OpenSSL; installing Python packages needs network access. From the fresh clone,
-this **single command** installs the pinned Phase 1 and test dependencies and
-runs acceptance:
+Prerequisites: Linux x86_64, Python 3.13 with pip, Node 22+, npm and
+ffmpeg/ffprobe and OpenSSL; installation and cloning require network access. Run the
+bootstrap from the initial kit-builder clone:
 
 ```sh
-python3 -m pip install --target test-deps -r TOOLCHAIN/SYSTEM/config/shared/front-requirements.lock 'pytest==8.4.2' 'responses==0.26.3' && python3 -B TOOLCHAIN/run.py test
+python3 -B scripts/bootstrap_sandbox.py --token-file /path/to/owner-supplied-token-file
 ```
+
+Omit `--token-file` when `/data/.kit-builder-secrets/setup-token` already
+exists. `--workspace /absolute/existing/path` selects another sandbox root;
+the command prints its resolved canonical paths. Both complete clones and the
+external locked dependencies are under `kit-sandbox` there. It safely reuses an
+existing owner-only token, never stores credentials in Git configuration, and
+uses the local `Notion AI` identity by default (`--git-name` and `--git-email`
+identify a different agent). When remote branch heads change, a rerun fetches the new tracking refs; with
+unchanged inputs it leaves the workspace unchanged. Existing mismatched or partial
+installations stop without deletion. The token belongs to the owner and is never deleted here.
+
+The bootstrap cannot modify its parent shell: source the printed `activate.sh`
+in each shell that uses the external Python and Node packages. To run Git with
+command-scoped credentials, use the printed helper, for example:
+
+```sh
+python3 -B /data/kit-sandbox/kit-builder/scripts/bootstrap_sandbox.py git --repo kit-builder -- fetch origin
+```
+
+Use `--workspace` for a nondefault sandbox, and `--repo studio` for Studio.
+The helper accepts only fetch, pull, push and ls-remote and only supplies the
+credential to HTTPS github.com. Run acceptance from the prepared kit checkout:
+
+```sh
+source /data/kit-sandbox/activate.sh
+cd /data/kit-sandbox/kit-builder
+python3 -B TOOLCHAIN/run.py test
+```
+
+Studio inputs and provider credentials still require their own documented
+verification and approvals; bootstrap does not authorize rendering or release.
 
 Acceptance runs the currently registered suites and an offline EP2 rebuild in a temporary copy. It
 verifies the new handoff and compares its SHA-256 and size to the pinned
