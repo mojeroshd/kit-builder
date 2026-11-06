@@ -11,3 +11,8 @@
 - The owner supplied the same actual Part 2b export approval again by reference; fresh general front consent was recorded with that verbatim message, intent reference `owner Part 2b prompt, 2026-11-06`, and zero provider quota. `front doctor` returned `READY_FOR_HANDOFF`; `fresh_consent` PASS.
 - The earlier blocked doctor created `TimeLedger_CHANNEL/AUDIO_POLICY.json`: its CLI failure handler writes a runlog and manual failure checkpoint; `front_safety.create -> cap -> workflow_state.policy -> channel_file -> atomic_write` seeds the default policy. A separate failure probe reproduced this; a successful doctor probe did not create it. The original untracked file is not deleted, committed or packaged. See FRICTION_LOG #45.
 - Updated the canonical-path stopping rule to permit the explicitly authorised prerequisite, then one retry, without weakening or pre-filling a gate.
+
+## Part 2b inspect stop
+
+- After general consent and the successful doctor, `front_handoff_v3_export.py inspect --project /vercel/sandbox/data/kit-v3-work/project` returned `{"status": "FAIL", "error": "Specify --ledger explicitly; no latest-ledger guessing"}`. The agent omitted the required `--ledger`; this is an assembler refusal after the authorised consent prerequisite, so the task stopped as instructed. No retry, scoped consent, v3 export, tag, release, or merge was attempted.
+- Read-only follow-up verified the path recorded by `PROJECT.json` is `FRONT/handoff-ledger-87686747ec21b3b5450246df9a2fa246ea001c613b1e55929b35e8eebe901837/claims.csv`, with SHA-256 `87686747ec21b3b5450246df9a2fa246ea001c613b1e55929b35e8eebe901837` matching the project binding. This is identification, not an inspect or gate pass.
