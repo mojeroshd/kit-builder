@@ -37,3 +37,102 @@ def _record_scope(root,bindings,message,intent_ref):
     require(not target.exists(), 'Export consent already exists; never overwrite')
     with target.open('xb') as f:f.write(encode(doc))
     return doc
+
+
+def prepare(root, ledger=None):
+    """Read accepted producer inputs and derive the exact v3 package inputs."""
+    from front_handoff_v2 import _assemble, decode
+    rs, source, manifest = _assemble(root, ledger, include_directing=False)
+    original_timing = source['timing/timing.json']
+    timing = decode(original_timing)
+    rows = decode(source['timing/shots.json'])['shots']
+    shots = [{k: row[k] for k in ('shot_id', 'narration', 'visual_intent', 'start_frame', 'end_frame')} for row in rows]
+    files = {
+        'script/locked-script.md': source['script/locked-script.md'],
+        'audio/narration.wav': source['audio/narration.wav'],
+        'timing/timing.json': encode({'schema': 'timeledger.studio-handoff.v3.timing', 'fps': timing['fps'], 'spans': [{k: row[k] for k in ('shot_id', 'start_frame', 'end_frame')} for row in shots]}),
+        'timing/shots.json': encode({'schema': 'timeledger.studio-handoff.v3.shots', 'shots': shots}),
+        'GAPS.json': encode({'schema': 'timeledger.studio-handoff.v3.gaps', 'gaps': manifest['gaps']}),
+    }
+    consent_bindings = {'script_sha256': sha(files['script/locked-script.md']), 'master_sha256': sha(files['audio/narration.wav']), 'timing_sha256': sha(original_timing), 'shots_sha256': sha(files['timing/shots.json'])}
+    package_bindings = {**consent_bindings, 'timing_sha256': sha(files['timing/timing.json'])}
+    files['directing_inputs.json'] = encode({'schema': 'timeledger.directing-inputs.v2', 'bindings': package_bindings, 'shots': [{k: row[k] for k in ('shot_id', 'narration', 'visual_intent')} for row in shots]})
+    files['manifest.json'] = encode({'schema': 'timeledger.studio-handoff.v3', 'schema_version': 3, 'expected': {'files': 7, 'shots': len(shots), 'gaps': len(manifest['gaps'])}, 'gaps': manifest['gaps'], 'files': {name: {'sha256': sha(raw), 'bytes': len(raw)} for name, raw in sorted(files.items())}, 'bindings': {**package_bindings, 'directing_inputs_sha256': sha(files['directing_inputs.json'])}})
+    rs.recheck()
+    return rs, files, consent_bindings
+
+
+def inspect_bindings(root, ledger=None):
+    """Preview exact accepted inputs; does not grant consent or write files."""
+    front_safety.require_consent(root)
+    _, _, bindings = prepare(root, ledger)
+    return bindings
+
+
+def record_consent(root, bindings, message, intent_ref, ledger=None):
+    """Record an actual owner grant only for the previously displayed hashes."""
+    expected = inspect_bindings(root, ledger)
+    require(_bindings(bindings) == expected, 'Approved hashes differ from current inputs')
+    return _record_scope(root, expected, message, intent_ref)
+
+
+def export(root, out, ledger=None):
+    import io, tempfile, zipfile
+    from front_common import publish_dir
+    from front_handoff_v2 import FIXED_ZIP_DATE
+    from front_handoff_v3 import verify_bundle
+    front_safety.require_consent(root)
+    rs, files, bindings = prepare(root, ledger)
+    require_export_consent(root, bindings)
+    target = Path(out).absolute()
+    require(not target.resolve().is_relative_to(rs.root), 'Output must be outside project')
+    require(not any(p.is_symlink() for p in (target, *target.parents)), 'Linked output path')
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, 'w', compression=zipfile.ZIP_STORED, allowZip64=True) as z:
+        for name, raw in sorted(files.items()):
+            info = zipfile.ZipInfo(name, FIXED_ZIP_DATE)
+            info.create_system = 3
+            info.external_attr = 0o100644 << 16
+            info.compress_type = zipfile.ZIP_STORED
+            z.writestr(info, raw)
+    data = buf.getvalue()
+    with tempfile.TemporaryDirectory(prefix='v3-verify-') as tmp:
+        archive = Path(tmp) / 'HANDOFF_V3.zip'
+        archive.write_bytes(data)
+        result = verify_bundle(archive)
+    checksums = (sha(data) + '  HANDOFF_V3.zip\n').encode('ascii')
+    rs.recheck()
+    require_export_consent(root, bindings)
+    action = publish_dir(target, {'HANDOFF_V3.zip': data, 'CHECKSUMS.sha256': checksums})
+    return {**result, 'action': action, 'directory': str(target), 'archive': str(target / 'HANDOFF_V3.zip')}
+
+
+def main(argv=None):
+    import argparse, json, sys
+    from front_common import decode
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest='action', required=True)
+    for name in ('inspect', 'consent', 'export'):
+        cmd = sub.add_parser(name)
+        cmd.add_argument('--project', required=True)
+        cmd.add_argument('--ledger')
+        if name == 'consent':
+            cmd.add_argument('--bindings', required=True, help='Exact JSON object returned by inspect')
+            cmd.add_argument('--message', required=True, help='Actual owner approval message')
+            cmd.add_argument('--intent-ref', required=True, help='Reference to actual owner approval')
+        if name == 'export':
+            cmd.add_argument('--out', required=True)
+    args = parser.parse_args(argv)
+    try:
+        if args.action == 'inspect': result = inspect_bindings(args.project, args.ledger)
+        elif args.action == 'consent': result = record_consent(args.project, decode(args.bindings.encode()), args.message, args.intent_ref, args.ledger)
+        else: result = export(args.project, args.out, args.ledger)
+        print(json.dumps(result, ensure_ascii=False, sort_keys=True))
+        return 0
+    except (ValueError, OSError, KeyError, TypeError) as exc:
+        print(json.dumps({'status': 'FAIL', 'error': str(exc)}, ensure_ascii=False), file=sys.stderr)
+        return 2
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

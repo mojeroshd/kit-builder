@@ -1,6 +1,6 @@
 """Owner-approved Phase 1 acceptance suite identities, captured before selection."""
 ACCEPTED = {
-    'tests/test_handoff_v3_export.py': (5, 'a3e058f4b8a9b0e17ef480a95f96f1c9ea19819fbfba1798a546c41d673054b8'),
+    'tests/test_handoff_v3_export.py': (15, 'd2e4620d58aa47079874f81ee5ae1304504801b879782fee9ffbc271932ce1c3'),
     'tests/test_handoff_v3.py': (14, '886c411e9091c5f82dce3afdc825981db403b0ac69c42f016b8ef7b590775672'),
     'tests/test_owner_transcript_intake.py': (15, 'b1fd0e709ab551be37fc657023281ed4eaefc3c43d8bfdeaf50fc8bf25183d17'),
     'tests/test_auto_audio_route.py': (8, 'a31bf580e70c7b12d3c57596628929acecfdd8a9436d4835d7cc029e1c801927'),

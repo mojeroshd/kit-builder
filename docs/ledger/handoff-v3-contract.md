@@ -178,3 +178,15 @@ The existing `front_handoff_v2._assemble(..., include_directing=False)` checks t
 Before a scope-specific check existed, the synthetic audio-only record passed the existing general gate, and the new required-rejection test failed: `AssertionError: ValueError not raised` (`FAILED (failures=1)`). This red test used the existing general gate as the pre-implementation fallback; no real owner approval was created.
 
 The new v3-specific consent check requires the unchanged general consent gate, a structured `handoff-export-v3` scope, project/run identity, four exact input hashes, actual message and reference, and the hash of the current general grant. Scope is not inferred from the message. Five unit tests pass, including audio-only, wrong scope and wrong input; this is a cooperative local record, not cryptographic authentication. The owner expressly authorized this additional scope check.
+
+## Part 2a resumed — synthetic exporter
+
+The v3 producer reuses `_assemble(..., include_directing=False)` (including the sealed accepted timing, native `script_locks.text_lock`, and confirmed listening checks), `front_safety.require_consent`, and the additional `require_export_consent`. It creates no catalogue input and produces exactly the seven v3 members. Consent binds the source accepted timing bytes and the normalized v3 shots bytes; the package's timing binding instead names its reduced v3 timing bytes. The two hashes intentionally cover different representations.
+
+To request export approval, first show the owner the result of `python3 -B TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v3_export.py inspect --project PROJECT --ledger LEDGER`. Record the owner's actual approval and reference, and supply the exact displayed JSON without editing it:
+
+```sh
+python3 -B TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v3_export.py consent --project PROJECT --ledger LEDGER --bindings 'DISPLAYED_BINDINGS_JSON' --message 'ACTUAL_OWNER_APPROVAL' --intent-ref 'ACTUAL_APPROVAL_REFERENCE'
+```
+
+A general front grant must already exist. This records only export consent; it does not authorize render or publication. The scope record is local and is not cryptographic authentication. An existing scoped record is never silently overwritten.

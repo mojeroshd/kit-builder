@@ -61,4 +61,4 @@ all other 34 entries are byte-identical. See `CLEANUP.md` for the removal audit.
 
 ## v3 contract transition (in progress)
 
-Contract status is maintained in `TOOLCHAIN/SYSTEM/contracts/VERSIONS.md`; the v3 draft is specified in `TOOLCHAIN/SYSTEM/contracts/handoff-v3/README.md` and its schemas. The read-only v3 verifier is implemented; no v3 exporter or production baseline exists yet. The pinned v2 baseline above is unchanged. See `docs/ledger/handoff-v3-contract.md` for the red check and its schema mismatches.
+Contract status is maintained in `TOOLCHAIN/SYSTEM/contracts/VERSIONS.md`; the v3 draft is specified in `TOOLCHAIN/SYSTEM/contracts/handoff-v3/README.md` and its schemas. The v3 verifier and exporter are implemented; no production v3 baseline exists yet. The pinned v2 baseline above is unchanged. See `docs/ledger/handoff-v3-contract.md` for the red check and its schema mismatches.
