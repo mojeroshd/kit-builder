@@ -33,7 +33,7 @@ A thin rehearsal proceeded through the frozen v2, minimal v3 contract, scoped ex
 
 ## Remote branch inventory
 
-GitHub snapshot as of 2026-11-06T13:54:53+00:00. Dates are the last commit committer dates, not review or approval dates. Branches are historical unless an open item names them. The Kit Builder task branch shown was the in-progress branch at this snapshot and is to be deleted after this task merges.
+GitHub snapshot as of 2026-11-06T14:01:43+00:00. Dates are last-commit committer dates, not review or approval dates. Branches are historical unless an open item names them. At this snapshot, the open Kit Builder item is to finish and merge `task/docs-whole-repo`, then delete that task branch.
 
 | Repository | Branch | Head | Last commit (UTC) | Classification |
 | --- | --- | --- | --- | --- |
@@ -48,7 +48,7 @@ GitHub snapshot as of 2026-11-06T13:54:53+00:00. Dates are the last commit commi
 | kit-builder | `kit-rehearsal-setup` | `617c30ebe4a86c8b9f83c2768294eca30a7d9554` | 2026-11-05T19:12:09Z | historical snapshot |
 | kit-builder | `rehearsal-teapot-dome` | `2da6d36ff1faecbc7002c8c0ef40dfe3cfbb2799` | 2026-11-05T19:42:10Z | historical snapshot |
 | kit-builder | `rehearsal-teapot-dome-resume` | `606c1486cdd3c1a43dd880470a3170debc74f3b3` | 2026-11-06T00:44:55Z | historical snapshot |
-| kit-builder | `task/docs-whole-repo` | `927dd83344afb54c5dba2d65db3b0de5ceefbd2d` | 2026-11-06T13:48:22Z | task snapshot; delete after merge |
+| kit-builder | `task/docs-whole-repo` | `c82d97c60e08cdcaf151aa78102c166ae5a9aa5a` | 2026-11-06T13:59:38Z | open item |
 | kit-builder | `transcript-intake` | `97a7475a321e34ef3ff1c8e03f9b79a992c74a23` | 2026-11-05T20:10:50Z | historical snapshot |
 | studio | `motion-part1-documents` | `8b3ebd2adbde64d6098cb9fd5d3fe826b6b32a1b` | 2026-11-05T19:08:04Z | historical snapshot |
 | studio | `repeat-fix1-intake` | `d20c9baacd133aac129f6f8f75319ed4d4d6b48b` | 2026-11-05T20:09:07Z | historical snapshot |
@@ -57,7 +57,7 @@ GitHub snapshot as of 2026-11-06T13:54:53+00:00. Dates are the last commit commi
 | studio | `repeatability-audit` | `d5a3c5f5d31e1c971b6025569be04aca7eb5ac90` | 2026-11-05T19:24:57Z | historical snapshot |
 | studio | `session-ledger` | `0c7db29fb68b107c980301954f00ba4747cf16f2` | 2026-11-05T21:25:11Z | historical snapshot |
 | studio | `studio-agents-md` | `c0b55510062761673044b19a78007d86ca7e64bc` | 2026-11-05T17:10:04Z | historical snapshot |
-| studio | `task/highlight-strength` | `7faaa81966523f1f2d0f05b6f16e83b1977c37c5` | 2026-11-06T13:53:09Z | open item |
+| studio | `task/highlight-strength` | `f2042477a952b495400ceeb987530d67c95193ce` | 2026-11-06T13:55:58Z | open item |
 | studio | `task/rules-pointer` | `50a4135d844d6ed25c69fe90311677a8abc6b4c1` | 2026-11-06T09:22:33Z | open item |
 | studio | `v8-text-system` | `d55cfbdac119d6c82567557fa2be4e5f72783bb6` | 2026-11-05T15:14:10Z | historical snapshot |
 

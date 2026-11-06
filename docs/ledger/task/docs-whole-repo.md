@@ -12,3 +12,13 @@
 - Green after reconciliation: `Ran 5 tests in 1.362s` / `OK`. Fixtures cover unknown folders, empty scans, location history, contract and fixture classes, generated worktree, and active opening notices.
 - `PROTECTED_DIFF_PROOF: PASS; 317 files unchanged; Consumer verification unchanged; no pin file changed`. Consumer protected body SHA-256 `b4ca378210a586906acf8cd382dcd4a98c3c6e7dca2ce9cb2c41809bb7fba07d`. All prior pin JSON files were byte-identical; the old hashes of the four modified existing documents had no tracked references.
 - GitHub branch snapshot as of 2026-11-06T13:54:53+00:00: Kit Builder 13 non-main branches (including this task's then-current branch), Studio 10; full branch heads and last-commit timestamps are recorded in `docs/ADVISOR_HANDOFF.md`. Studio `task/highlight-strength` exists and `task/rules-pointer` was at `50a4135d844d6ed25c69fe90311677a8abc6b4c1`.
+
+## Final verification
+
+- Fresh remote-branch inventory as of 2026-11-06T14:01:43+00:00: Kit Builder 13 non-main branches (including this task at that time), Studio 10. Full names, heads and last commit dates are in `docs/ADVISOR_HANDOFF.md`. Studio highlight-strength head was `f2042477a952b495400ceeb987530d67c95193ce`; rules-pointer was `50a4135d844d6ed25c69fe90311677a8abc6b4c1`.
+- Appended L186 and L187 with the required script: `append-only proof: PASS; previous_entries=185 added=2; all derived outputs staged together`; verification `append-only proof: PASS; commit=c82d97c60e08cdcaf151aa78102c166ae5a9aa5a previous_entries=185 added=2`.
+- Pin diff: runtime journal SHA-256 and byte count, one journal module SHA-256, and the two role-journal SHA-256 values only. The append script independently recomputes all five derived outputs; no other pin entries changed.
+- `PACKAGE_DIFF_PROOF: PASS; only four authorized append-script journal/metadata inputs changed; 317 protected files and Consumer verification unchanged`. Non-journal documentation changes are not listed in the reviewed package source inventory.
+- Acceptance on `c82d97c60e08cdcaf151aa78102c166ae5a9aa5a`: `Owner-approved Phase 1 acceptance: ran=628 failures=0 errors=0 skipped=0 successful=true suites=22 suites_passed=22`; protected handoff baseline `PASS`, SHA-256 `05b3d4266481a1e1ee9cdd79476f34033e067dd630caf672c441ea238d4e40a4`; export reports one gap.
+- `LEGACY_COMPARISON base_ids=91 branch_ids=91 new=0 removed=0 base_tests=1258 branch_tests=1258`. Both legacy runs report 2 failures and 89 errors; these remain known debt.
+- After those tests only this ledger and the as-of branch snapshot in the advisor handoff were changed. Rerun the documentation test on the final tree before merging.
