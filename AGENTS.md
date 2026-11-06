@@ -12,7 +12,7 @@ Fix root causes only: no loosened checks, hard-coded exceptions, or blind deleti
 
 ## Secrets
 
-During setup the owner uses the same tokens and keys and expires them at the end. A secret pasted by the owner is valid for every task in this chat until the owner says "revoke" or the chat ends. Store each secret once in a mode 0600 file outside the repo and read it into each command's environment. Never echo it or put it in the repo, a commit, a remote URL, output, or logs. Delete the file on revocation and when finishing the last task in the chat. Never ask the owner to rotate a secret. Never take secrets from earlier transcripts or tool output; use only the owner's message or the protected file. This rule supersedes older conflicting secrets instructions elsewhere in the repository.
+Setup-phase credential: the owner supplies one GitHub token covering kit-builder and studio. Store it once in a persistent, git-ignored, owner-only (chmod 600) file outside the repository and read it into a per-command environment. Never delete, print, commit or rotate it; the owner deletes it at the end of setup. Ask again only if a new sandbox no longer has the file. Never put it in a remote URL, output or logs; use only the owner's message in this chat or the protected file. This rule supersedes older conflicting secrets instructions elsewhere in the repository.
 
 ## Working style
 
@@ -20,17 +20,17 @@ Work on a task branch. A tag and a branch never share a name: name task branches
 
 ## Setup
 
-From `/vercel/sandbox/data`, with `CHAT_SECRET_FILE` pointing to the protected token file above, make a full clone and follow the pinned dependency and acceptance commands in [README.md](README.md):
+From `/vercel/sandbox/data`, with `SETUP_GITHUB_TOKEN_FILE` pointing to the protected token file above, make a full clone and follow the pinned dependency and acceptance commands in [README.md](README.md):
 
 ```sh
 cd /vercel/sandbox/data
-GITHUB_TOKEN="$(cat "$CHAT_SECRET_FILE")" GIT_TERMINAL_PROMPT=0 git -c credential.helper='!f() { printf "username=x-access-token\npassword=%s\n" "$GITHUB_TOKEN"; }; f' clone --branch main https://github.com/mojeroshd/kit-builder.git KB_CLEAN
+GITHUB_TOKEN="$(cat "$SETUP_GITHUB_TOKEN_FILE")" GIT_TERMINAL_PROMPT=0 git -c credential.helper='!f() { printf "username=x-access-token\npassword=%s\n" "$GITHUB_TOKEN"; }; f' clone --branch main https://github.com/mojeroshd/kit-builder.git KB_CLEAN
 cd KB_CLEAN
 python3 -m pip install --target test-deps -r TOOLCHAIN/SYSTEM/config/shared/front-requirements.lock 'pytest==8.4.2' 'responses==0.26.3'
 python3 -B TOOLCHAIN/run.py test
 ```
 
-See [README.md](README.md) for prerequisites and the current acceptance procedure. Read the protected token into a per-command environment only when needed for an authorized push.
+See [README.md](README.md) for prerequisites and the current acceptance procedure. Read the protected token into a per-command environment only when needed for an authorized GitHub operation.
 
 ## Canonical paths (permanent)
 

@@ -1,6 +1,10 @@
-# Prompts written by the advisor but not yet sent. Remove an entry when the owner sends it.
+# Advisor prompt queue
+
+Historical entries are retained. Check status and the current ordered list in ADVISOR_HANDOFF.md section 6 before sending anything.
 
 ## Appendix B — to Studio now, later to Kit Builder (unsent)
+
+**SUPERSEDED by the rehearsal path.** Historical prompt; do not send it as written.
 ```text
 Follow AGENTS.md. Same tokens stay valid.
 
@@ -17,6 +21,8 @@ Report: in the new format.
 ```
 
 ## Appendix D — to Studio after fixes 2-4 (unsent)
+
+**SUPERSEDED by the rehearsal path.** Historical prompt; do not send it as written.
 ```text
 Follow AGENTS.md. Same tokens stay valid.
 

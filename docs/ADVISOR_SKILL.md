@@ -17,15 +17,21 @@ The advisor never codes. It diagnoses, decides, writes ONE prompt per step for o
 
 ## Prompt template (fill every part, no placeholders like TBD)
 ```
-PASTE_..._HERE   <- what it is (starts with ...)      (only if a secret is needed, each on its own line, at the very top)
-Follow AGENTS.md. Same tokens stay valid.
-Task (one task only): <one verifiable outcome>. Branch "<name>"; push first, then after each completed step that passes the checks; merge into main when done (or: do not merge).
-<Context: the evidence or root cause in 1-3 lines>
-1..5 steps, each ending in a checkable result.
-Do not touch: <files, data, behaviour that must not change>.
+<One setup-phase token only if the protected file is absent in a new sandbox; state what a valid value looks like.>
+Follow AGENTS.md. The setup-phase token stays valid.
+Repository and orientation: <repo>; repository is the source of truth; confirm expected main/head <commit>, realpath, existing task branch and ledger before work.
+Task (one task only): <goal and verifiable outcome>. Branch "task/<name>"; push first and after each passing step; merge when done and delete the task branch (or explicitly do not merge).
+Authority: <actions and actual owner approvals granted, with exact scope and input bindings>.
+Discovery: run all safe stages in record-and-continue mode, list blockers and fix them together without bypassing gates.
+Stop only for: a rule/threshold refusing correct inputs after authorised prerequisites; EP2 output changes; new owner approval needed; an irreversible or public action.
 Definition of done: <= 3 bullets.
-Report: status (DONE / DONE_WITH_CONCERNS / NEEDS_CONTEXT / BLOCKED), commit or merge hash, the exact gate/test summary lines, and one line "not checked / risks".
+Report: status (DONE / DONE_WITH_CONCERNS / NEEDS_CONTEXT / BLOCKED), commit or merge hash, exact gate/test summary lines, and one line "not checked / risks".
 ```
+- Prefer goal, authority and concise stop reasons over rigid step-by-step prompts and long do-not-touch lists. Include any steps that are necessary prerequisites, particularly fresh consent after restore.
+- Own invocation mistakes, missing dependencies and sandbox path layout are fixed and rerun without asking; a gate rejecting actual correct inputs after authorised prerequisites stops. Never guess values or weaken a gate.
+- "Do not touch X" protects X's rules and thresholds, not its inputs, unless the prompt explicitly excludes those inputs too.
+- For a copied template, preserve the consumer-parsed structure but make all other text and commands true for the current release.
+- Each prompt is self-contained, including orientation, expected head and the repository as source of truth. One setup-phase token covers both repos and persists in the protected file; ask again only if a new sandbox lacks it.
 - Permanent decisions go in as "Permanent rule:" so the agent records them (AGENTS.md or rules doc), and the prompt names every place an old wording lives, or says "find and replace all".
 - Answer an agent's permission question with a complete general rule, never a one-off yes.
 
