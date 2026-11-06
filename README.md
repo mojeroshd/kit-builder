@@ -206,11 +206,10 @@ python3 -B TOOLCHAIN/run.py front audio "$PROJECT" confirm --message "$ACTUAL_LI
    `visual_intent` for each shot; Studio alone sources, clears and verifies
    assets. Never ask for or prepare an image or asset list. The current
    directing-sidecar/export implementation still requires a catalog and is
-   incompatible with this rule; do not export until the contract and validator
-   are revised without weakening checks. If a compatible contract still requires
-   an asset-list field, it must be empty and disclose the gap "assets sourced
-   and verified by Studio". Export needs its own actual scoped consent and does
-   not approve artwork, render or media publication.
+   incompatible with this rule; do not export until the versioned v3 contract and
+   validator are implemented without weakening checks. Existing v2 releases are
+   frozen. Export needs its own actual scoped consent and does not approve
+   artwork, render or media publication.
 ```sh
 python3 -B TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v2.py context --project "$PROJECT" --ledger "$LEDGER_REL" --out "$PWD/directing-context"
 python3 -B TOOLCHAIN/run.py front consent "$PROJECT" --message "$EXPORT_CONSENT_MESSAGE" --intent-ref "$EXPORT_INTENT_REF" --quota-units 0

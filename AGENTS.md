@@ -34,7 +34,7 @@ See [README.md](README.md) for prerequisites and the current acceptance procedur
 
 ## Asset responsibility (permanent)
 
-Phase 1 delivers `visual_intent` per shot, never an asset or image list. Never ask the owner for a catalog, and do not build or reuse one. Studio sources, clears and verifies assets; `ASSETS.json` belongs to Studio. If `HANDOFF_SPEC.md` requires an asset list, export it empty with the honest gap "assets sourced and verified by Studio" and log the contract question in `docs/FRICTION_LOG.md`. Artwork, rendering and media publication require separate approval.
+Phase 1 delivers `visual_intent` per shot, never an asset or image list. Never ask the owner for a catalog, and do not build or reuse one. Handoff v2 is frozen and valid only for releases already published under it; new handoffs use v3, without a plate catalogue. Studio sources, clears and verifies assets, including owner-approved atmosphere plates; `ASSETS.json` belongs to Studio. Artwork, rendering and media publication require separate approval.
 
 ## Durable project state
 
