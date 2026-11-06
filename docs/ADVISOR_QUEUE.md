@@ -1,6 +1,8 @@
+> Superseded by docs/ADVISOR_HANDOFF.md for current status and docs/RULES.md for active rules; the prompts below are historical.
+
 # Advisor prompt queue
 
-Historical entries are retained. Check status and the current ordered list in ADVISOR_HANDOFF.md section 6 before sending anything.
+Historical entries are retained. Check status and the current ordered list in ADVISOR_HANDOFF.md before sending anything.
 
 ## Appendix B — to Studio now, later to Kit Builder (unsent)
 

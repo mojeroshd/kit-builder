@@ -1,3 +1,5 @@
+> Superseded by docs/ADVISOR_HANDOFF.md for current status and docs/RULES.md for active rules; the observations below are historical.
+
 > **LEGACY — historical investigation, not current acceptance status.** See STATUS.md and README.md.
 
 > Historical investigation: the owner later accepted Phase 1 using 13 suites and the offline handoff comparison. See `STATUS.md` and `README.md` for the current acceptance policy.
