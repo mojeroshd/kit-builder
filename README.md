@@ -1,3 +1,5 @@
+> Superseded by docs/RULES.md for active rules and HANDOFF_SPEC.md for current consumer verification; historical v2 and owner-transcript instructions were out of date.
+
 # Kit Builder — Phase 1
 
 Phase 1 ends at a checked Studio handoff; it does not render or publish video.
@@ -23,7 +25,7 @@ runs acceptance:
 python3 -m pip install --target test-deps -r TOOLCHAIN/SYSTEM/config/shared/front-requirements.lock 'pytest==8.4.2' 'responses==0.26.3' && python3 -B TOOLCHAIN/run.py test
 ```
 
-Acceptance runs 13 suites and an offline EP2 rebuild in a temporary copy. It
+Acceptance runs the currently registered suites and an offline EP2 rebuild in a temporary copy. It
 verifies the new handoff and compares its SHA-256 and size to the pinned
 document-only baseline in `docs/BASELINES.md`. The original owner-supplied K25
 sample is retained in `tests/fixtures/handoffs/EP2_HANDOFF_K25.zip`;
@@ -32,18 +34,16 @@ Acceptance also compares all 36 entries to historical K25, independently checks
 the fingerprint, and allows only the README/manifest differences documented in
 `docs/BASELINES.md`. See `tests/fixtures/README.md` and `docs/CLEANUP.md`. No paid API is called
 by the check. For the historical full selection, `python3 -B TOOLCHAIN/run.py test
---legacy`; 20 suites remain pending, see `docs/LEGACY_STUDIO_TESTS.md`.
+--legacy`; see `docs/ADVISOR_HANDOFF.md` for the current status.
 
 ## Handoff releases
 
-Studio downloads the package from [EP2 handoff v2](https://github.com/mojeroshd/kit-builder/releases/tag/ep2-handoff-v2)
-(requires access to this private repository). Under **Assets**, download
-`EP2_HANDOFF_v2.zip` and `CHECKSUMS.sha256`, then run `sha256sum -c CHECKSUMS.sha256`
-in that download directory before extracting. Use release assets, **not** GitHub's
-automatic “Source code” ZIP. Read the package README, `GAPS.json` and
-`HANDOFF_SPEC.md`; `EXPORTED_WITH_GAPS` is not artwork, factual, render or
-publication approval. `K25_COMPARISON.json` contains the complete 36-entry proof;
-`CLEANUP_AUDIT.tar.gz` contains acceptance trace ledgers and raw traces.
+Studio accepts handoffs through the current pinned Consumer verification in
+[`HANDOFF_SPEC.md`](HANDOFF_SPEC.md). The frozen
+[EP2 handoff v2](https://github.com/mojeroshd/kit-builder/releases/tag/ep2-handoff-v2)
+is a historical release; do not replace it. Release assets, not automatic source
+ZIPs, carry the verified packages. Export is not factual, artwork, render or
+publication approval.
 
 Maintainers rebuild offline from saved inputs, without provider calls:
 
@@ -97,9 +97,10 @@ python3 -B TOOLCHAIN/run.py front research reference "$PROJECT"
 ```
 
 2. **Topic and sources — OWNER INPUT.** Show candidates and have the owner
-   select the topic, approve the research brief and limitations, and supply the
-   requested full English competitor transcripts. Do not use watch pages as a
-   transcript source. Compare the supplied files and collect source evidence;
+   select the topic and approve the research brief and limitations. Collect
+   competitor transcripts and comments without asking the owner to find sources;
+   if the owner voluntarily supplies transcripts, label their origin honestly.
+   Do not use watch pages as a transcript source. Compare available evidence;
    do not treat video titles as proof. If demand is not established, an
    `EDITORIAL_TEST` needs its own explicit owner permission. For that route,
    prepare a project-relative episode-specific JSON decision file (`EDITORIAL_DECISION`) with `run_key`, `scope` =
@@ -195,18 +196,9 @@ python3 -B TOOLCHAIN/run.py front audio "$PROJECT" confirm --message "$ACTUAL_LI
 
 5. **Directing and export.** Phase 1 supplies an exact sentence-matched
    `visual_intent` for each shot; Studio alone sources, clears and verifies
-   assets. Never ask for or prepare an image or asset list. The current
-   commands below describe the historical v2 route, not the current v3 route.
-   Use the v3 exporter and verifier documented by the current handoff specification.
-   Follow `docs/RULES.md` for consent and asset responsibilities.
-```sh
-python3 -B TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v2.py context --project "$PROJECT" --ledger "$LEDGER_REL" --out "$PWD/directing-context"
-python3 -B TOOLCHAIN/run.py front consent "$PROJECT" --message "$EXPORT_CONSENT_MESSAGE" --intent-ref "$EXPORT_INTENT_REF" --quota-units 0
-python3 -B TOOLCHAIN/run.py front doctor "$PROJECT"
-python3 -B TOOLCHAIN/run.py front handoff "$PROJECT" --out "$PWD/handoffs"
-# Use the actual ZIP path printed by the handoff command.
-python3 -B TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v2.py verify "$HANDOFF_ZIP"
-```
+   assets. Never ask for or prepare an image or asset list. Use the current v3
+   exporter and verifier described by the handoff specification and follow
+   `docs/RULES.md` for consent and asset responsibilities.
 
 Send a verified ZIP and its checksum to Studio, never a private key. Gaps and owner-reviewed timing remain explicit; export does not approve factual claims, artwork, render or publication. After restoration/rebuild, obtain fresh consent; never carry a
 grant forward.

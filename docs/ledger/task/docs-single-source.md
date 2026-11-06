@@ -47,3 +47,9 @@
 | `docs/ledger/task/rules-doc-shot-bounds.md` | task ledger, historical evidence | none; historical observations preserved | keep |
 | `docs/ledger/task/rules-studio-doc.md` | task ledger, historical evidence | none; historical observations preserved | keep |
 | `docs/ledger/task/single-rule-source.md` | task ledger, historical evidence | none; historical observations preserved | keep |
+
+## Documentation test and reconciliation
+
+- Red before documentation repair: `FAIL: test_tracked_markdown_has_no_obsolete_labels (__main__.RulesDocumentation.test_tracked_markdown_has_no_obsolete_labels)`; `Ran 5 tests in 1.351s`; `FAILED (failures=1)`. Diagnostic output included `Obsolete active guidance: PROJECT.md` and the missing classified/pointer notices. Fixture checks also reject zero inspected files and a new unclassified file.
+- Green after repair: `Ran 5 tests in 1.486s` / `OK`. The test classifies every exact root/docs Markdown path with a reason, inspects the filesystem rather than only tracked paths and scans active guidance for observed obsolete patterns. Historical records, generated index and protected contract have distinct checks.
+- The Consumer verification body is byte-identical: 5,864 bytes; SHA-256 `b4ca378210a586906acf8cd382dcd4a98c3c6e7dca2ce9cb2c41809bb7fba07d` before and after. Only an external scoped supersession notice was added. No frozen EP2 contract/release was changed.

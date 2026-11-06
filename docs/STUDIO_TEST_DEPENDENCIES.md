@@ -1,3 +1,5 @@
+> Superseded by docs/ADVISOR_HANDOFF.md for current status and docs/RULES.md for active rules; the observations below are historical.
+
 > Historical investigation: see `STATUS.md` and `docs/LEGACY_STUDIO_TESTS.md` for the current acceptance decision.
 
 # Current result — WIP

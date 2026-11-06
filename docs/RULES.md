@@ -42,6 +42,7 @@ This is the only source of active rules. Lessons: TOOLCHAIN/RULES/experience-jou
 - [C35] Agents propose new permanent rules in their reports; only the advisor adds rules to `docs/RULES.md`.
 - [C36] In kit-builder, a Studio task may only run the lesson-append script and commit its outputs on a `task/lessons-<name>` branch, merged by itself after the doc test passes. Hand edits to the journal, `LESSONS.md` or pins are not allowed for any agent. Kit Builder uses the same `scripts/append_lesson.py` script for its own lessons.
 - [C37] Assign journal IDs as the next free numbers at merge time; on conflict, rebase and rerun the append script to renumber only the new entries.
+- [C38] A file that contradicts docs/RULES.md is a defect: the advisor or the agent working in that repository corrects it without asking, by turning it into a pointer to the right source or marking it at the top "Superseded by <file>" with the reason; never delete silently. List every such change in the report. Owner approval is needed only for content and taste decisions (visual style, render acceptance), public publication and irreversible actions.
 
 
 ## Advisor

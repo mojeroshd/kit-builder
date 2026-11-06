@@ -1,3 +1,5 @@
+> Superseded by docs/ADVISOR_HANDOFF.md for current status and docs/RULES.md for active rules; the observations below are historical.
+
 # K25 addendum — 2026-11-04
 
 - The current toolchain comes from the GitHub clone route in README.md. For a project checkpoint use `front restore --help`; it refuses symlinked destination ancestors and requires fresh consent afterward.

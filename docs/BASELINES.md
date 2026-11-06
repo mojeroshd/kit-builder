@@ -1,3 +1,5 @@
+> Superseded by TOOLCHAIN/SYSTEM/contracts/VERSIONS.md for contract status; earlier transition observations below are historical.
+
 # Handoff acceptance baselines
 
 ## 2026-11-04 UTC — visual_intent contract clarification
@@ -59,9 +61,9 @@ per-entry and manifest proof is in `K25_COMPARISON.json` on the
 The only two changed entries and three manifest fields are exactly those above;
 all other 34 entries are byte-identical. See `CLEANUP.md` for the removal audit.
 
-## v3 contract transition (in progress)
+## Historical v3 contract transition (snapshot before rehearsal 01)
 
-Contract status is maintained in `TOOLCHAIN/SYSTEM/contracts/VERSIONS.md`; the v3 draft is specified in `TOOLCHAIN/SYSTEM/contracts/handoff-v3/README.md` and its schemas. The v3 verifier and exporter are implemented; no production v3 baseline exists yet. The pinned v2 baseline above is unchanged. See `docs/ledger/handoff-v3-contract.md` for the red check and its schema mismatches.
+Contract status is maintained in `TOOLCHAIN/SYSTEM/contracts/VERSIONS.md`; the v3 draft is specified in `TOOLCHAIN/SYSTEM/contracts/handoff-v3/README.md` and its schemas. At that snapshot the v3 verifier and exporter were implemented and no production v3 baseline existed yet; the rehearsal baseline below supersedes that status. The pinned v2 baseline above is unchanged. See `docs/ledger/handoff-v3-contract.md` for the red check and its schema mismatches.
 
 ## Rehearsal 01 v3 handoff
 
