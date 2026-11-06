@@ -164,3 +164,11 @@ The verifier now explicitly requires `set(manifest.files) == MEMBERS - {manifest
 ## Part 2a — blocked scoped export consent
 
 The existing `front_handoff_v2._assemble(..., include_directing=False)` checks the sealed `TIMING_ACCEPTED` state, native `script_locks.text_lock`, confirmed owner listening and exact visual-intent mapping without reading a catalogue. The existing `front_safety.require_consent` checks the project/epoch and excludes doctor-only grants, but does not check whether the actual recorded owner message authorizes handoff export. A synthetic, mocked-project test with a real temporary consent record whose message was `Approve audio only. Do not export a handoff.` returned successfully from `require_consent(..., "operation")`; no export was invoked. `current_consent.allowed` has no handoff-export scope. Treating either as the requested export-specific gate would broaden the grant. The requested reuse-only gate therefore cannot be satisfied as specified; see FRICTION_LOG #40. No exporter, project export or merge was performed.
+
+## Part 2a — verification at blocked stop
+
+- Acceptance: 608 tests, 0 failures, 0 errors, 0 skipped; 20/20 suites PASS.
+- Legacy: 1238 tests, 2 failures, 89 errors, 0 skipped; 0 new failure/error IDs versus 3c0d092.
+- V2 baseline: PASS; SHA-256 and size match the pinned document-only baseline.
+- Legacy ID comparison: baseline=91, branch=91, new=0, removed=0
+- Formal v3 coverage suite: `Ran 14 tests in 0.076s` / `OK`. Existing v2 directory and protected rule sources remain byte-identical to `606c148`. No exporter or merge was performed.
