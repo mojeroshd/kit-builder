@@ -177,3 +177,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L171 (approval): The project CLI lacked a dedicated owner research-brief approval scope even though the README required actual approval.
 - L172 (research): A source-backed narration could blur separate transactions and imply an unsupported relationship.
 - L173 (tests): An independent verifier defense-in-depth test could be mistaken for proof that the unmodified verifier accepted a malformed manifest.
+- L174 (maintenance): The lesson append guard accepted an unrelated untracked file even though the transaction was restricted to generated outputs.
