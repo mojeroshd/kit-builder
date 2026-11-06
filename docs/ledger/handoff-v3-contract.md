@@ -14,7 +14,7 @@ The owner simultaneously requested an explicit marker in `TOOLCHAIN/SYSTEM/contr
 
 The owner resolved FRICTION_LOG #39 by keeping frozen directories byte-unchanged and placing version status solely in `TOOLCHAIN/SYSTEM/contracts/VERSIONS.md`. The v3 contract is a draft specified by `TOOLCHAIN/SYSTEM/contracts/handoff-v3/README.md` and its JSON Schemas. No v3 validator or dispatcher exists yet. The archived red candidate is incomplete against these schemas and must be revised in a later implementation task, not treated as the contract. No Teapot Dome export, release, tag or merge was performed.
 
-## Verification at stop
+## Verification at previous stop (prior task)
 
 - Acceptance: 594 tests, 0 failures, 0 errors, 0 skipped; 19/19 suites PASS.
 - Legacy: 1224 tests, 2 failures, 89 errors, 0 skipped; 0 new failure/error IDs versus main.
@@ -123,3 +123,12 @@ Validation used `jsonschema==4.23.0`, Draft 2020-12, without changing the archiv
 ### `directing_inputs.json` — 1 mismatches
 
 - `$` (required): 'run_key' is a required property
+
+## Part 2 — final checks
+
+- Acceptance: 594 tests, 0 failures, 0 errors, 0 skipped; 19/19 suites PASS.
+- Legacy: 1224 tests, 2 failures, 89 errors, 0 skipped; 0 new failure/error IDs versus main.
+- V2 baseline: PASS; SHA-256 and size match the pinned document-only baseline.
+- Acceptance was repeated after the SHA-256 schema clarification, with the same result. The legacy comparison against main `3f79bbe` found 91 known failure/error IDs on each side, with 0 new and 0 removed.
+- All 11 v3 schemas pass Draft 2020-12 meta-validation; exact-length SHA-256 checks reject an appended newline. The unchanged red candidate has 42 manifest, 5 shots, 12 timing and 1 directing-inputs schema mismatches; GAPS validates. The complete mismatch list is above.
+- The frozen v2 directory and the three protected v2 source files are byte-identical to `606c148`; the red candidate is unchanged from `40dfc12`. No v3 validator or dispatcher was added, and no Teapot Dome export, release, tag or merge was performed.
