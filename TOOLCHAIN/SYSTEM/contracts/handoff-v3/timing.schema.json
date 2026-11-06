@@ -17,6 +17,8 @@
       "type": "number"
     },
     "owner_package_timing_sha256": {
+      "maxLength": 64,
+      "minLength": 64,
       "pattern": "^[a-f0-9]{64}$",
       "type": "string"
     },

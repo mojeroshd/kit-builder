@@ -49,6 +49,8 @@
       ]
     },
     "master_sha256": {
+      "maxLength": 64,
+      "minLength": 64,
       "pattern": "^[a-f0-9]{64}$",
       "type": "string"
     },
@@ -74,10 +76,14 @@
       "const": "timeledger.studio-handoff.v3.episode"
     },
     "script_sha256": {
+      "maxLength": 64,
+      "minLength": 64,
       "pattern": "^[a-f0-9]{64}$",
       "type": "string"
     },
     "text_lock_sha256": {
+      "maxLength": 64,
+      "minLength": 64,
       "pattern": "^[a-f0-9]{64}$",
       "type": "string"
     },
@@ -121,6 +127,8 @@
       "type": "object"
     },
     "timing_sha256": {
+      "maxLength": 64,
+      "minLength": 64,
       "pattern": "^[a-f0-9]{64}$",
       "type": "string"
     },
@@ -131,6 +139,8 @@
       ]
     },
     "words_sha256": {
+      "maxLength": 64,
+      "minLength": 64,
       "pattern": "^[a-f0-9]{64}$",
       "type": "string"
     }
