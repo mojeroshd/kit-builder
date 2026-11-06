@@ -1,19 +1,17 @@
 > Scope: contract. Active rules: docs/RULES.md.
 
-> **Latest release: rehearsal-01-handoff-v3 (v3)**. Consumer verification below describes this release. The remaining v2 material is historical.
+> **Latest release: rehearsal-02-handoff-v3 (v3)**. Consumer verification below describes this release. The remaining v2 material is historical.
 
-# Phase 1 → video builder handoff: v2 + directing-inputs v1
+# Phase 1 → video builder handoff: v3, with historical v2 reference
 
-This describes the current K25 exporter, not a new format. The tracked EP2 sample `tests/fixtures/handoffs/EP2_HANDOFF_PRE_K25.zip` is an earlier pre-K25 v2 handoff: it has no directing sidecar or visual-intent draft. The original K25 archive is retained at `tests/fixtures/handoffs/EP2_HANDOFF_K25.zip`; the current rebuild is pinned in `docs/BASELINES.md` and distributed through the `ep2-handoff-v2` GitHub Release. Observed keys below were checked by parsing every JSON member of the tracked ZIP; current-only sidecar fields are not observations from that sample. The authoritative executable checks are `front_handoff_v2.py`, `handoff_contract.py`, `directing_inputs.py` and the JSON Schemas included in each bundle. Examples below are fragments, not complete valid payloads. Paths are relative to the ZIP root. Every listed file is required for a new K25 export unless marked conditional; no other ZIP entries are expected. The tracked pre-K25 sample omits the directing sidecar and visual-intent draft and has a different pinned README and shots schema. V1-only compatibility is unverified.
+The historical v2 material below describes the K25 exporter, not the v3 format. The tracked EP2 sample `tests/fixtures/handoffs/EP2_HANDOFF_PRE_K25.zip` is an earlier pre-K25 v2 handoff: it has no directing sidecar or visual-intent draft. The original K25 archive is retained at `tests/fixtures/handoffs/EP2_HANDOFF_K25.zip`; the current rebuild is pinned in `docs/BASELINES.md` and distributed through the `ep2-handoff-v2` GitHub Release. Observed keys below were checked by parsing every JSON member of the tracked ZIP; current-only sidecar fields are not observations from that sample. The authoritative executable checks are `front_handoff_v2.py`, `handoff_contract.py`, `directing_inputs.py` and the JSON Schemas included in each bundle. Examples below are fragments, not complete valid payloads. Paths are relative to the ZIP root. Every listed file is required for a new K25 export unless marked conditional; no other ZIP entries are expected. The tracked pre-K25 sample omits the directing sidecar and visual-intent draft and has a different pinned README and shots schema. V1-only compatibility is unverified.
 
-The output directory is `HANDOFF_<run_key>_<fingerprint-prefix>/`, containing a deterministic, uncompressed ZIP named after that directory, `CHECKSUMS.sha256` (ZIP hash and manifest hash), copies of `manifest.json`, `README.md`, `GAPS.md`, and a `schema/` copy. The manifest hashes every ZIP member except itself and lists exact byte lengths; the external checksum covers the manifest and ZIP. Verify all hashes and membership, reject duplicate/unsafe paths and encrypted or symlink entries. Do not infer missing source data.
-
-> Superseded by docs/RULES.md for the token-file prohibition in Consumer verification: C13 requires the persistent owner-only file outside the repository. The Consumer verification procedure and its protected section otherwise remain unchanged.
+The historical v2 output directory is `HANDOFF_<run_key>_<fingerprint-prefix>/`, containing a deterministic, uncompressed ZIP named after that directory, `CHECKSUMS.sha256` (ZIP hash and manifest hash), copies of `manifest.json`, `README.md`, `GAPS.md`, and a `schema/` copy. The manifest hashes every ZIP member except itself and lists exact byte lengths; the external checksum covers the manifest and ZIP. Verify all hashes and membership, reject duplicate/unsafe paths and encrypted or symlink entries. Do not infer missing source data.
 
 ## Consumer verification
 
 For the video builder, the current package is the **`HANDOFF_V3.zip` asset**
-on [Release `rehearsal-01-handoff-v3`](https://github.com/mojeroshd/kit-builder/releases/tag/rehearsal-01-handoff-v3),
+on [Release `rehearsal-02-handoff-v3`](https://github.com/mojeroshd/kit-builder/releases/tag/rehearsal-02-handoff-v3),
 not GitHub's automatic “Source code” ZIP. **Always use a FULL Git clone of
 kit-builder at the pinned commit**, including schemas, contracts and supporting
 modules. Never copy individual verifier files: a partial copy failed because a
@@ -22,23 +20,24 @@ schema was missing. Do not use a shallow, sparse or partial clone.
 The commands below are self-contained. Start in a new empty directory on Linux
 with Git and Python 3.13, network access to this private repository, and a
 repository-scoped token already supplied in the `KIT_GITHUB_TOKEN` environment
-variable. Do not put the token in a file, remote URL, command output or this
+variable, read from the owner-only 0600 setup-token file outside the repository
+as required by C13. Do not put the token in a remote URL, command output or this
 specification. The verifier itself uses the standard library; the download route
 requires no pip installation. All paths below are relative to this empty directory.
 
 ### 1. Obtain the full, pinned producer
 
-This pin is the producer commit for `rehearsal-01-handoff-v3`, not a floating `main`.
+This pin is the producer commit for `rehearsal-02-handoff-v3`, not a floating `main`.
 For another release, use its producer commit and the baseline at that commit.
 
 ```sh
 set -eu
 : "${KIT_GITHUB_TOKEN:?Supply a repository-scoped token in the environment}"
-PIN=904c31d3386a9183c8b1afeede16ca2cada89a1a
+PIN=3bc2f2726dfab6ad8b28abcd12dd2bc4214d6e92
 export PIN
 git -c credential.helper= -c 'credential.helper=!f() { printf "username=x-access-token\npassword=%s\n" "$KIT_GITHUB_TOKEN"; }; f' clone https://github.com/mojeroshd/kit-builder.git kit-builder
 git -C kit-builder checkout --detach "$PIN"
-test "$(git -C kit-builder rev-parse 'rehearsal-01-handoff-v3^{commit}')" = "$PIN"
+test "$(git -C kit-builder rev-parse 'rehearsal-02-handoff-v3^{commit}')" = "$PIN"
 ```
 
 ### 2A. Download the Release asset (normal route)
@@ -63,10 +62,10 @@ opener = request.build_opener(AssetRedirect())
 headers = {'Authorization': 'Bearer ' + os.environ['KIT_GITHUB_TOKEN'],
            'Accept': 'application/vnd.github+json',
            'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'kit-builder-consumer'}
-url = 'https://api.github.com/repos/mojeroshd/kit-builder/releases/tags/rehearsal-01-handoff-v3'
+url = 'https://api.github.com/repos/mojeroshd/kit-builder/releases/tags/rehearsal-02-handoff-v3'
 with opener.open(request.Request(url, headers=headers), timeout=120) as response:
     release = json.load(response)
-assert release['tag_name'] == 'rehearsal-01-handoff-v3' and not release['draft']
+assert release['tag_name'] == 'rehearsal-02-handoff-v3' and not release['draft']
 asset = next(a for a in release['assets'] if a['name'] == 'HANDOFF_V3.zip')
 headers['Accept'] = 'application/octet-stream'
 with opener.open(request.Request(asset['url'], headers=headers), timeout=120) as response:
@@ -92,7 +91,7 @@ from pathlib import Path
 
 # Read the canonical baseline from the SAME pinned clone, never floating main.
 baselines = Path('kit-builder/docs/BASELINES.md').read_text()
-rows = re.findall(r'^\| Rehearsal 01 v3 handoff \| (\d+) \| `([0-9a-f]{64})` \|$', baselines, re.M)
+rows = re.findall(r'^\| Rehearsal 02 v3 handoff \| (\d+) \| `([0-9a-f]{64})` \|$', baselines, re.M)
 assert len(rows) == 1, 'Expected exactly one current baseline row; stop if its format changed'
 expected_bytes, expected_sha256 = rows[0]
 package = Path(os.environ['PACKAGE'])
@@ -101,9 +100,9 @@ assert package.stat().st_size == int(expected_bytes), 'Baseline size mismatch'
 assert actual_sha256 == expected_sha256, 'Baseline SHA-256 mismatch'
 result = json.loads(Path('verification.json').read_text())
 assert result['zip_sha256'] == actual_sha256
-assert (result['status'], result['files'], result['shots'], result['gap_count']) == ('EXPORTED', 7, 9, 0)
+assert (result['status'], result['files'], result['shots'], result['gap_count']) == ('EXPORTED', 7, 5, 0)
 assert result['directing_inputs']['status'] == 'PASS'
-print('PASS: baseline matches docs/BASELINES.md; 7 files, 9 shots, 0 gaps; EXPORTED')
+print('PASS: baseline matches docs/BASELINES.md; 7 files, 5 shots, 0 gaps; EXPORTED')
 PY
 unset KIT_GITHUB_TOKEN
 ```
@@ -111,7 +110,7 @@ unset KIT_GITHUB_TOKEN
 **Expected success:** both commands exit `0`; the second prints exactly:
 
 ```text
-PASS: baseline matches docs/BASELINES.md; 7 files, 9 shots, 0 gaps; EXPORTED
+PASS: baseline matches docs/BASELINES.md; 7 files, 5 shots, 0 gaps; EXPORTED
 ```
 
 `verification.json` contains the producer's complete JSON result, including the
