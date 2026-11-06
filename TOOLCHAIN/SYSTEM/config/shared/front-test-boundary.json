@@ -3,6 +3,24 @@
   "selection": "Responsibility-based selection before each newly added suite is run; coverage audit expanded selection, no failed active tests dropped",
   "tests": [
     {
+      "id": "test_rules_docs.RulesDocumentation.test_tracked_markdown_has_no_obsolete_labels",
+      "path": "tests/test_rules_docs.py",
+      "status": "active",
+      "reason": "Documentation single-source and generated-index invariants"
+    },
+    {
+      "id": "test_rules_docs.RulesDocumentation.test_agent_entry_points_to_both_sources",
+      "path": "tests/test_rules_docs.py",
+      "status": "active",
+      "reason": "Documentation single-source and generated-index invariants"
+    },
+    {
+      "id": "test_rules_docs.RulesDocumentation.test_lessons_index_matches_journal",
+      "path": "tests/test_rules_docs.py",
+      "status": "active",
+      "reason": "Documentation single-source and generated-index invariants"
+    },
+    {
       "id": "test_adaptive_duration_v17.AdaptiveDuration.test_reference_is_not_hard_floor_or_ceiling",
       "path": "tests/test_adaptive_duration_v17.py",
       "status": "active",

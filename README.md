@@ -1,18 +1,9 @@
 # Kit Builder — Phase 1
 
 Phase 1 ends at a checked Studio handoff; it does not render or publish video.
-See `STATUS.md`, `HANDOFF_SPEC.md`, and `KB_PLAYBOOK.md`. Before each task, also read
-`LESSONS.md` and `APPROVALS.md`; afterward append at most three future-useful
-lines to `LESSONS.md`. A matching sample rebuild is not factual approval.
-
-For an existing episode, retain its identity, history, accounting and failed
-attempts; resume from its own verified checkpoint rather than resetting it.
-Checkpoints can be created or restored independently of routine consent or
-acceptance; restored projects require fresh consent. Optional Gemini and other
-provider routes remain subject to their own paid-service and data-processing
-gates. No stored instruction grants execution, rendering or publication consent.
-The K-U3 research floor and five new queries are not connected to the K-U2
-scorer; neither the target nor median floor is an active gate. See `CURRENT_STATE.md`.
+Active rules: `docs/RULES.md`; lessons: `TOOLCHAIN/RULES/experience-journal.jsonl`.
+Current status: `docs/ADVISOR_HANDOFF.md`. See `STATUS.md`, `HANDOFF_SPEC.md`,
+`KB_PLAYBOOK.md`, and `APPROVALS.md` for setup, interfaces and project context.
 
 ## Clone and acceptance
 
@@ -205,11 +196,9 @@ python3 -B TOOLCHAIN/run.py front audio "$PROJECT" confirm --message "$ACTUAL_LI
 5. **Directing and export.** Phase 1 supplies an exact sentence-matched
    `visual_intent` for each shot; Studio alone sources, clears and verifies
    assets. Never ask for or prepare an image or asset list. The current
-   directing-sidecar/export implementation still requires a catalog and is
-   incompatible with this rule; do not export until the versioned v3 contract and
-   validator are implemented without weakening checks. Existing v2 releases are
-   frozen. Export needs its own actual scoped consent and does not approve
-   artwork, render or media publication.
+   commands below describe the historical v2 route, not the current v3 route.
+   Use the v3 exporter and verifier documented by the current handoff specification.
+   Follow `docs/RULES.md` for consent and asset responsibilities.
 ```sh
 python3 -B TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v2.py context --project "$PROJECT" --ledger "$LEDGER_REL" --out "$PWD/directing-context"
 python3 -B TOOLCHAIN/run.py front consent "$PROJECT" --message "$EXPORT_CONSENT_MESSAGE" --intent-ref "$EXPORT_INTENT_REF" --quota-units 0
