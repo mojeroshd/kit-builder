@@ -193,3 +193,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L187 (testing): A whole-repository Markdown scan encounters ignored generated Toolchain worktrees and caches as well as tracked documentation.
 - L188 (testing): A legible document highlight was rejected as low-contrast when two translucent bands overlapped.
 - L189 (testing): A rendered-frame validation gate returned PASS for metadata containing zero frames, despite a helper rejecting an empty highlight sample.
+- L190 (advisor): A task omitted its required ledger because a narrowly worded prompt authority list was read as exhaustive.

@@ -43,6 +43,7 @@ This is the only source of active rules. Lessons: TOOLCHAIN/RULES/experience-jou
 - [C36] In kit-builder, a Studio task may only run the lesson-append script and commit its outputs on a `task/lessons-<name>` branch, merged by itself after the doc test passes. Hand edits to the journal, `LESSONS.md` or pins are not allowed for any agent. Kit Builder uses the same `scripts/append_lesson.py` script for its own lessons.
 - [C37] Assign journal IDs as the next free numbers at merge time. If main has moved, create a new task/lessons-<name>-<n> branch from the latest main and rerun the append script; never rebase, amend or force-push a pushed branch. Delete a superseded lessons branch only after proving that each of its entries exists on main.
 - [C38] A file that contradicts docs/RULES.md is a defect: the advisor or the agent working in that repository corrects it without asking, by turning it into a pointer to the right source or marking it at the top "Superseded by <file>" with the reason; never delete silently. List every such change in the report. Owner approval is needed only for content and taste decisions (visual style, render acceptance), public publication and irreversible actions.
+- [C39] A prompt's authority list adds to the standing duties in this file and never removes them: the task ledger (C12), lesson capture (C34-C37), pin updates for changed files (C25) and the documentation test always remain in scope, whatever files the prompt names.
 
 
 ## Advisor
