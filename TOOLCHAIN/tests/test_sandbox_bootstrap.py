@@ -1,6 +1,7 @@
 """Offline sandbox bootstrap behavior with real disposable Git repositories."""
 from pathlib import Path
 import contextlib
+import hashlib
 import importlib.util
 import io
 import os
@@ -93,7 +94,7 @@ class SandboxBootstrap(unittest.TestCase):
     def test_second_run_is_byte_and_mtime_idempotent(self):
         self.run_boot(self.token)
         def snapshot():
-            return {str(p.relative_to(self.workspace)): (p.lstat().st_mode, p.lstat().st_size, p.lstat().st_mtime_ns, os.readlink(p) if p.is_symlink() else None)
+            return {str(p.relative_to(self.workspace)): (p.lstat().st_mode, p.lstat().st_size, p.lstat().st_mtime_ns, os.readlink(p) if p.is_symlink() else None, hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() and not p.is_symlink() else None)
                     for p in self.workspace.rglob('*')}
         before = snapshot()
         self.run_boot(None)

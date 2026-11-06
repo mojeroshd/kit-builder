@@ -30,8 +30,9 @@ the command prints its resolved canonical paths. Both complete clones and the
 external locked dependencies are under `kit-sandbox` there. It safely reuses an
 existing owner-only token, never stores credentials in Git configuration, and
 uses the local `Notion AI` identity by default (`--git-name` and `--git-email`
-identify a different agent). Existing mismatched or partial installations stop
-without deletion. The token belongs to the owner and is never deleted here.
+identify a different agent). When remote branch heads change, a rerun fetches the new tracking refs; with
+unchanged inputs it leaves the workspace unchanged. Existing mismatched or partial
+installations stop without deletion. The token belongs to the owner and is never deleted here.
 
 The bootstrap cannot modify its parent shell: source the printed `activate.sh`
 in each shell that uses the external Python and Node packages. To run Git with
