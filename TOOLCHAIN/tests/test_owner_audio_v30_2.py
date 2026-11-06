@@ -79,19 +79,22 @@ class OwnerAudio(unittest.TestCase):
    d=[];e=[];T.validate_words([{'word':'outside','start':a,'end':b}],1,30,1,d,e);self.assertTrue(e)
  def test_k26_excludes_only_words_starting_after_audio_and_records_them(self):
   words=[{'word':'hello','start':.1,'end':.5},{'word':'phantom','start':1.01,'end':1.2}]
-  r=T.align([{'shot_id':'A','narration':'hello'}],words,1,30)
+  from audioflow import v3_words as V3
+  r=V3.align([{'shot_id':'A','narration':'hello'}],words,1,30)
   self.assertNotEqual(r['status'],'FAIL',r)
   self.assertEqual(r['excluded_after_audio'],[{'index':1,'word':'phantom','start':1.01,'end':1.2,'audio_duration_seconds':1}])
   self.assertEqual(words[-1]['word'],'phantom')
  def test_k26_never_excludes_inside_or_at_end(self):
   for start in (.99,1.0):
    words=[{'word':'hello','start':.1,'end':.5},{'word':'bad','start':start,'end':1.2}]
-   r=T.align([{'shot_id':'A','narration':'hello'}],words,1,30)
+   from audioflow import v3_words as V3
+   r=V3.align([{'shot_id':'A','narration':'hello'}],words,1,30)
    self.assertEqual(r['status'],'FAIL');self.assertEqual(r['excluded_after_audio'],[])
    self.assertTrue(any(e['code']=='WORD_OUTSIDE_AUDIO' for e in r['errors']))
  def test_k26_chunk_boundary_is_not_master_end(self):
   words=[{'word':'inside','start':5.1,'end':5.2},{'word':'after','start':8.1,'end':8.2}]
-  eligible,excluded=T.exclude_after_end(words,8)
+  from audioflow import v3_words as V3
+  eligible,excluded=V3.exclude_after_end(words,8)
   self.assertEqual(eligible,words[:1]);self.assertEqual(excluded[0]['word'],'after')
   decisions=[];errors=[];T.validate_words(eligible,5,30,1,decisions,errors)
   self.assertTrue(any(e['code']=='WORD_OUTSIDE_AUDIO' for e in errors))
