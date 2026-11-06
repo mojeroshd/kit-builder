@@ -25,3 +25,11 @@ Goal: continue the real EDITORIAL_TEST to the next genuine owner gate, preservin
 - Owner actually confirmed CP01-CP09 and audible transferor; native confirm returned CONFIRMED, 9 checkpoints, exact script/narration/master/timing/results bindings. Doctor READY_FOR_HANDOFF with accepted timing PASS, which is not an export or publication approval. ASR warning remains recorded.
 - Read-only directing context generated; 9 visual intents drafted against exact locked sentences. No project catalog has been supplied. Existing EP2 fixture catalog has prior owner-clearance and pending statuses; ask before reuse for this project. Ask separate scope for verified private handoff export/release, not render or publication.
 - Owner explicitly declined reuse of the EP2 image list (verbatim in project research/owner/CATALOG_DECISION.txt). Do not copy or reuse it. No project catalog was found; an unrelated EP2 catalog is the only plate catalog in the repository. No handoff-release approval was obtained. Ask whether to prepare a new project-specific list for review; do not assume artwork clearance.
+
+## Part 1: owner decision and contract conflict
+
+Owner message, verbatim:
+
+> Context: owner declined the EP2 image list (1ff08c9, FRICTION_LOG 37). Owner answer to your open question: NO, do not prepare a project-specific image list either. Owner approval, scoped, recorded now for the next part: verified handoff export and one new versioned handoff Release for this project only. This is NOT approval to render, publish media, or clear any artwork.
+
+The permanent visual-intent-only rule is recorded in AGENTS.md. Existing v1 sidecar validation requires a nonempty plate catalog and asset-linked entities; HANDOFF_SPEC.md § `directing/PLATE_CATALOG.txt` requires the source catalog. This conflicts with the owner rule and with the pinned document-only acceptance baseline's ban on logic/schema changes. No catalog, sidecar validation pass, handoff export, Release, artwork, render or media publication was created. See FRICTION_LOG entry 38. The project-local owner-message file cannot be uploaded to the project pre-release during Part 1 because the owner explicitly prohibited touching any Release; this ledger retains the approval verbatim in the pushed branch.

@@ -32,6 +32,10 @@ python3 -B TOOLCHAIN/run.py test
 
 See [README.md](README.md) for prerequisites and the current acceptance procedure. Read the protected token into a per-command environment only when needed for an authorized push.
 
+## Asset responsibility (permanent)
+
+Phase 1 delivers `visual_intent` per shot, never an asset or image list. Never ask the owner for a catalog, and do not build or reuse one. Studio sources, clears and verifies assets; `ASSETS.json` belongs to Studio. If `HANDOFF_SPEC.md` requires an asset list, export it empty with the honest gap "assets sourced and verified by Studio" and log the contract question in `docs/FRICTION_LOG.md`. Artwork, rendering and media publication require separate approval.
+
 ## Durable project state
 
 Active project state must never depend on the owner's disk. Store project checkpoint ZIPs and any research archives as assets of a private GitHub pre-release on kit-builder tagged `project-<run_key>`; verify their hashes and never commit these archives to the repository. The original EP2 working project is lost: EP2 remains a frozen test bed in Release `ep2-handoff-v2`, and ND-01 remains a documented known defect. Keep branch `ep2-nd01-fix` without merging it.
