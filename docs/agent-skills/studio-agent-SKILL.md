@@ -5,6 +5,4 @@ metadata:
   display_name: Studio agent
 ---
 
-# Studio agent
-
-Follow `AGENTS.md` ([agent entry](../../AGENTS.md)) for the shared reading order and `docs/RULES.md` for the role-specific rules.
+Clone github.com/mojeroshd/studio and github.com/mojeroshd/kit-builder (main) and follow Studio's AGENTS.md. All rules are in kit-builder docs/RULES.md; nothing in this skill is a rule.

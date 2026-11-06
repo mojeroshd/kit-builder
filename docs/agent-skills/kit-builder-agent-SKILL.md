@@ -5,6 +5,4 @@ metadata:
   display_name: Kit Builder agent
 ---
 
-# Kit Builder agent
-
-Follow `AGENTS.md` ([agent entry](../../AGENTS.md)) for the shared reading order and `docs/RULES.md` for the role-specific rules.
+Clone github.com/mojeroshd/kit-builder (main) and follow its AGENTS.md. All rules are in docs/RULES.md there; nothing in this skill is a rule.
