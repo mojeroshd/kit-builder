@@ -42,3 +42,9 @@
 - Fresh proof of immutable prior bytes: intentional in-memory corruption returned `append-only proof: FAIL; Prior journal bytes changed or nothing was appended`; the unmodified committed transaction returned `append-only proof: PASS; previous_entries=151 added=22`. Commit proof: `append-only proof: PASS; commit=5b83c5a1d08f2e521225959d02082588b24ed688 previous_entries=151 added=22`.
 - Sandbox setup: `/data` was a symlink, so used canonical `/vercel/sandbox/data`; full clone preserved the existing remote task ref. Installed pinned dependencies outside the repository and linked them separately in both worktrees. Fresh `test-deps` was not ignored by default; a local Git exclude fixed the initial `git check-ignore` exit 1 without changing tracked files. Relevant general lessons: L155 and L159.
 - Documentation test after harvest: `Ran 5 tests in 1.266s` / `OK`.
+
+## Untracked-file guard
+
+- Inspection found that the append guard ignored unrelated untracked files because it used `git status --untracked-files=no`. A new isolated assertion reproduced the missing protection: `AssertionError: 0 == 0 : Unrelated untracked file was accepted` / `Ran 1 test in 1.243s` / `FAILED (failures=1)`.
+- Guard fix and test committed as `c2db32b`: enumerate non-ignored untracked files, reject any unrelated dirty state, and preserve the existing tracked-file and previous-byte tests. Green: `Ran 5 tests in 1.444s` / `OK`.
+- This task's newly observed reusable lesson is L174, appended by the same script in commit `65ef0e99b9d46d69c38b9a8273ad24f52085489a`. Script output: `append-only proof: PASS; previous_entries=173 added=1; all derived outputs staged together`; committed proof: `append-only proof: PASS; commit=65ef0e99b9d46d69c38b9a8273ad24f52085489a previous_entries=173 added=1`.
