@@ -202,3 +202,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L196 (audio,compatibility): A K26 change in a shared alignment helper changed the frozen EP2 ZIP even though the old data and contract were untouched.
 - L197 (research,accounting): A relative YouTube research database path split quota accounting across two databases when invoked from a different working directory.
 - L198 (checkpoint,invocation): A front ledger stage completed but its checkpoint failed while parsing a newly created empty JSON output file.
+- L199 (studio,handoff,evidence): A verified v3 text-only handoff stages successfully but its first evidence gate fails because the new handoff-specific evidence file is absent.
