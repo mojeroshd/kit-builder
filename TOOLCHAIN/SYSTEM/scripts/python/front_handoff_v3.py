@@ -38,6 +38,8 @@ def verify_bundle(archive):
             require(info.file_size <= 600_000_000, 'Oversized ZIP member')
         raw={name:z.read(name) for name in names}
     docs={name:decode(raw[name]) for name in ('manifest.json','timing/shots.json','timing/timing.json','GAPS.json','directing_inputs.json')}
+    manifest=docs['manifest.json']
+    require(isinstance(manifest,dict) and isinstance(manifest.get('files'),dict) and set(manifest['files'])==MEMBERS-{'manifest.json'}, 'Manifest member coverage mismatch')
     for member,schema in [('manifest.json','manifest'),('timing/shots.json','shots'),('timing/timing.json','timing'),('GAPS.json','gaps'),('directing_inputs.json','directing-inputs')]:
         validate(docs[member], decode((CONTRACT/(schema+'.schema.json')).read_bytes()))
     m=docs['manifest.json']; shots=docs['timing/shots.json']['shots']; timing=docs['timing/timing.json']; side=docs['directing_inputs.json']; gaps=docs['GAPS.json']['gaps']

@@ -158,3 +158,5 @@ The dispatcher selects only the exact schema/version pair and delegates v2 to th
 ## Part 2a — manifest-coverage red
 
 A real omitted `GAPS.json` manifest entry is already rejected by the required-properties schema. The independent verifier coverage test isolates that protection by substituting a no-op for manifest schema validation only; before the new check it is red: `AssertionError: ValueError not raised`. The ordinary negative test passed both before and after; this is defense in depth, not evidence that the unmodified verifier accepted the malformed archive.
+
+The verifier now explicitly requires `set(manifest.files) == MEMBERS - {manifest.json}` independently of schema validation. The full v3 suite passes (`14 tests`, `OK`).
