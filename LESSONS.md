@@ -183,3 +183,5 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L177 (advisor): The 40 px sharpness gate only passed a crop onto part of one line, which recreated the 2-3 word fragment the owner rejected.
 - L178 (render): An apparently passing document-shot sample still hid the continuation of the claim sentence and gave a source plate too much of the frame.
 - L179 (testing): A legacy handoff-scoping fixture failed after the v3 frame gate began requiring protected-region and overlay metadata.
+- L180 (advisor): Start-type files such as PROJECT.md contradicted RULES.md (token storage and a separate rules section), and the documentation test missed the contradictions.
+- L181 (documentation): A protected consumer verification section prohibited the setup-token file required by a newer active rule, but the task forbade altering the section.
