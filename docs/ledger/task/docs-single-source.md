@@ -1,0 +1,49 @@
+# Documentation single source — task ledger
+
+- Goal: classify and reconcile root and docs Markdown with the single rules source; refresh advisor status and enforce coverage.
+- Plan: discovery; red checks; reconcile docs and C38; green checks; append lessons; acceptance and same-main legacy comparison; merge.
+- Initial main `881ab5baa24d67d099ef507244de6ffce29fbc14` differs from requested `3ae677c`; the additional merge records L178–L179. Branch pushed before edits. Canonical checkout `/data/kit-docs-single-source`.
+- Existing doc test uses `git ls-files -- *.md` across tracked Markdown but only checks two obsolete labels; it has no content contradiction check or classification. It did inspect PROJECT.md for those labels, contrary to the proposed fixed-file-list diagnosis.
+- Consumer verification says not to put the GitHub token in a file (C13 conflict); K13/K14 and this task protect that section. Plan: mark only that instruction superseded above the section; do not change its bytes.
+
+## Discovery inventory
+
+| File | Role | Contradiction (rule) | Planned action |
+| --- | --- | --- | --- |
+| `AGENTS.md` | entry point | none | keep |
+| `APPROVALS.md` | decision history | none | keep |
+| `CURRENT_STATE.md` | dated project state | stale active status and AGENTS rule; C24/C33 | superseded |
+| `HANDOFF_SPEC.md` | consumer contract | token-file prohibition conflicts C13; consumer section protected K13/K14 | superseded (token-storage wording only; section unchanged) |
+| `KB_PLAYBOOK.md` | old operating rules | competing rules and outdated start order; C26/C33 | pointer |
+| `LESSONS.md` | generated journal index | none | keep |
+| `PROJECT.md` | old project overview | token file, fixed path, obsolete rules/status; C09/C13/C33 | pointer |
+| `README.md` | setup and operations | v2 presented as current, asks owner for transcripts; K13/C15 | targeted correction |
+| `START.md` | entry pointer | none | keep |
+| `START_HERE.md` | entry pointer | none | keep |
+| `START_HERE_FA.md` | Persian entry pointer | none | keep |
+| `STATUS.md` | old status | stale counts and no dated snapshot; C24/A09 | pointer |
+| `docs/ADVISOR_HANDOFF.md` | advisor status | stale status; A09/C24 | update |
+| `docs/ADVISOR_QUEUE.md` | historical prompt queue | stale section reference; A09/C33 | targeted correction |
+| `docs/ADVISOR_SKILL.md` | advisor pointer | none | keep |
+| `docs/ADVISOR_START.md` | advisor entry point | none | keep |
+| `docs/BASELINES.md` | baseline history and current pins | v3 transition wrongly current; C24/K11 | historical label |
+| `docs/CHANNEL.md` | creative direction | none | keep |
+| `docs/CLEANUP.md` | historical cleanup evidence | none | keep |
+| `docs/FRICTION_LOG.md` | historical friction log | none | keep |
+| `docs/GROQ_WHISPER_LIVE_CHECK.md` | historical live-check evidence | none | keep |
+| `docs/LEGACY_STUDIO_TESTS.md` | historical legacy inventory | old count as current; C24/K15 | superseded |
+| `docs/PHASE1_ISOLATION_REPORT.md` | historical investigation | old acceptance policy as current; C24/K15 | superseded |
+| `docs/RULES.md` | canonical active rules | C38 owner decision missing | add C38 |
+| `docs/STUDIO_TEST_DEPENDENCIES.md` | historical investigation | old acceptance policy as current; C24/K15 | superseded |
+| `docs/agent-skills/kit-builder-agent-SKILL.md` | Kit Builder skill | duplicated outdated working rules and lesson destination; C33/C34 | pointer |
+| `docs/agent-skills/studio-agent-SKILL.md` | Studio skill | duplicated outdated working rules and lesson destination; C33/C34/C36 | pointer |
+| `docs/ledger/handoff-v3-contract.md` | task ledger, historical evidence | none; historical observations preserved | keep |
+| `docs/ledger/rehearsal-01-handoff-v3.md` | task ledger, historical evidence | none; historical observations preserved | keep |
+| `docs/ledger/rehearsal-teapot-dome-resume.md` | task ledger, historical evidence | none; historical observations preserved | keep |
+| `docs/ledger/task/advisor-lessons-1.md` | task ledger, historical evidence | none; historical observations preserved | keep |
+| `docs/ledger/task/agent-lesson-capture.md` | task ledger, historical evidence | none; historical observations preserved | keep |
+| `docs/ledger/task/docs-single-source.md` | task ledger, historical evidence | none; historical observations preserved | keep |
+| `docs/ledger/task/rules-doc-legibility.md` | task ledger, historical evidence | none; historical observations preserved | keep |
+| `docs/ledger/task/rules-doc-shot-bounds.md` | task ledger, historical evidence | none; historical observations preserved | keep |
+| `docs/ledger/task/rules-studio-doc.md` | task ledger, historical evidence | none; historical observations preserved | keep |
+| `docs/ledger/task/single-rule-source.md` | task ledger, historical evidence | none; historical observations preserved | keep |
