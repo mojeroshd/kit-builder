@@ -1,6 +1,6 @@
 """Owner-approved Phase 1 acceptance suite identities, captured before selection."""
 ACCEPTED = {
-    'tests/test_sandbox_bootstrap.py': (5, '10f2ea443e38969cf43b388e988722501053394abd9f0c5a6d740e31b7e24ad7'),
+    'tests/test_sandbox_bootstrap.py': (6, '9e5fed6c67add0f6f815a56dbe2b72969a7da7c1a42aaf38eca186504d97cafc'),
     'tests/test_v3_k26_word_pipeline.py': (3, '5bea6894ba8f744a19eda084198022b947921007d299e23c5fbf610d464524d8'),
     'tests/test_rules_docs.py': (5, 'c3be8fc786d50cd6b7329bac3fe60627fca544979bdb9fc3bbb2621aa85236cb'),
     'tests/test_handoff_v3_export.py': (15, 'd2e4620d58aa47079874f81ee5ae1304504801b879782fee9ffbc271932ce1c3'),

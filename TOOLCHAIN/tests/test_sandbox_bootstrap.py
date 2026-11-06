@@ -99,6 +99,13 @@ class SandboxBootstrap(unittest.TestCase):
         self.run_boot(None)
         self.assertEqual(before, snapshot())
 
+    def test_printed_git_command_uses_selected_workspace(self):
+        m = module()
+        output = io.StringIO()
+        with patch.object(m, 'install_dependencies', side_effect=self.fake_install), contextlib.redirect_stdout(output):
+            m.bootstrap(self.workspace, self.token, self.origins)
+        self.assertIn(' git --workspace ' + str(self.workspace) + ' --repo kit-builder -- fetch origin', output.getvalue())
+
     def test_single_branch_clone_is_repaired(self):
         root = self.workspace / 'kit-sandbox'
         root.mkdir()

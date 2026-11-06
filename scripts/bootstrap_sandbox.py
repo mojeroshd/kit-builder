@@ -258,8 +258,8 @@ def bootstrap(workspace, token_file=None, repositories=None, author_name=NAME, a
                + 'export PYTHONPATH='+shlex.quote(str(python))+'${PYTHONPATH:+:$PYTHONPATH}\n'
                + 'export PATH='+shlex.quote(str(node_modules / '.bin'))+':$PATH\n')
     write_once(activate, content)
-    print('shell: source '+str(activate))
-    print('git credentials: python3 -B '+str(kit / 'scripts/bootstrap_sandbox.py')+' git --repo kit-builder -- fetch origin')
+    print('shell: source '+shlex.quote(str(activate)))
+    print('git credentials: python3 -B '+shlex.quote(str(kit / 'scripts/bootstrap_sandbox.py'))+' git --workspace '+shlex.quote(str(workspace))+' --repo kit-builder -- fetch origin')
     print('studio inputs: verify and stage each required handoff separately; no render approval inferred')
     return {'root': str(root), 'token_file': str(secret)}
 
