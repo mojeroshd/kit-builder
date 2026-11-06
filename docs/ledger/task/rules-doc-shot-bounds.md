@@ -1,0 +1,8 @@
+# Document-shot bounds — task ledger
+
+- Goal: record the owner’s 2026-11-06 document-shot decisions and advisor lesson without changing code, Studio, or gate thresholds.
+- Plan: push the task branch first; append the advisor lesson with the guarded script; update and reconcile active rules; run documentation, acceptance and same-main legacy comparison; merge and delete the branch.
+- Started from main `dbc95c8c5bf1a40027247ae6ba6b5c0f17d23ce4`; created and pushed `task/rules-doc-shot-bounds` before changes.
+- The cited Studio branch ledger at `7335c35b6a7b307982f8fd4e44e6dbfbaee474fc` independently records the full-sentence/reading-time conflict and measured page width. The owner reports three stops, including full-width context versus sharpness; that count, the sharpness conflict, and the attributed root cause are not independently established in the cited ledger. The lesson records this limit without treating the proposed remedy as already tested.
+- Advisor lesson L175 appended using `scripts/append_lesson.py` in commit `b7b8b1f20214621735897eb8e4e25e2a41f01860`; `append-only proof: PASS; previous_entries=174 added=1`. All journal/index/pin outputs were committed together.
+- Updated S31–S35 to reference new S44, including fixed 1.5-second establish, bounded composition targets and the exact owner S33 text. S39 was reconciled with the specific owner-authorized edge-crop for document-background context, while retaining the safe-frame requirement for subjects and other text. S44 leaves gate thresholds unchanged and requires measured adjustments in the ledger and release notes.
