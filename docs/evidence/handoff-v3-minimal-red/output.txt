@@ -1,0 +1,21 @@
+E
+======================================================================
+ERROR: test_v3_without_catalog_is_accepted (TOOLCHAIN.tests.test_handoff_v3.HandoffV3.test_v3_without_catalog_is_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/kit-builder/TOOLCHAIN/tests/test_handoff_v3.py", line 44, in test_v3_without_catalog_is_accepted
+    r=self.verify(candidate());self.assertEqual((r['status'],r['files'],r['shots'],r['gap_count']),('EXPORTED',7,1,0));self.assertEqual(r['directing_inputs']['status'],'PASS');self.assertEqual(len(r['zip_sha256']),64)
+  File "/data/kit-builder/TOOLCHAIN/tests/test_handoff_v3.py", line 42, in verify
+    p=Path(d)/'v3.zip'; archive(files,p); return verify_bundle(p)
+                                                 ~~~~~~~~~~~~~^^^
+  File "/data/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v2.py", line 506, in verify_bundle
+    require(m.get('schema') == SCHEMA and m.get('schema_version') == 2, 'Unsupported handoff schema')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v2.py", line 37, in require
+    raise ValueError(message)
+ValueError: Unsupported handoff schema
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+FAILED (errors=1)
