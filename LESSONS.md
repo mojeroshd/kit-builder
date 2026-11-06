@@ -195,3 +195,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L189 (testing): A rendered-frame validation gate returned PASS for metadata containing zero frames, despite a helper rejecting an empty highlight sample.
 - L190 (advisor): A task omitted its required ledger because a narrowly worded prompt authority list was read as exhaustive.
 - L191 (studio,render,frame-gate): Two translucent document highlight bands appeared as a darker stripe where adjacent lines overlapped, despite the intended uniform highlight.
+- L192 (studio,setup,tests): A fresh Studio checkout passed EP2 intake and evidence but the full test suite reported seven errors because the other configured handoff package was missing.
