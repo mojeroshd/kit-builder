@@ -45,6 +45,7 @@ This is the only source of active rules. Lessons: TOOLCHAIN/RULES/experience-jou
 - [C38] A file that contradicts docs/RULES.md is a defect: the advisor or the agent working in that repository corrects it without asking, by turning it into a pointer to the right source or marking it at the top "Superseded by <file>" with the reason; never delete silently. List every such change in the report. Owner approval is needed only for content and taste decisions (visual style, render acceptance), public publication and irreversible actions.
 - [C39] A prompt's authority list adds to the standing duties in this file and never removes them: the task ledger (C12), lesson capture (C34-C37), pin updates for changed files (C25) and the documentation test always remain in scope, whatever files the prompt names.
 
+- [C40] The owner has approved in advance, for every task: after its tests and gates pass, merge the task branch into main and delete that branch. This does not cover public publication or any other irreversible action. Prompts restate it at the top so the platform review can see it.
 
 ## Advisor
 
