@@ -75,6 +75,35 @@ class Acquisition(unittest.TestCase):
   with self.assertRaisesRegex(Blocked,'Invalid ASR word timestamps'):G.acquire(self.master,self.cfg,'en',self.work,p['consent_sha256'],fps=30,send=send)
   with self.assertRaisesRegex(Blocked,'RECONCILIATION_REQUIRED'):G.acquire(self.master,self.cfg,'en',self.work,p['consent_sha256'],fps=30,send=send)
   self.assertEqual(len(calls),1)
+ def test_rejected_response_and_http_status_are_saved_before_validation(self):
+  p=G.plan(self.master,self.cfg,'en',fps=30); raw=b'{"words":[{"word":"end","start":7.9,"end":8.04}]}'
+  def send(*args):
+   P._record_http_status(200)
+   return raw
+  with self.assertRaisesRegex(Blocked,'Invalid ASR word timestamps'):
+   G.acquire(self.master,self.cfg,'en',self.work,p['consent_sha256'],fps=30,send=send)
+  bodies=list((self.work/'asr-responses').rglob('*.body')); self.assertEqual(len(bodies),1)
+  self.assertEqual(bodies[0].read_bytes(),raw)
+  meta=json.loads(bodies[0].with_suffix('.json').read_text())
+  self.assertEqual(meta['http_status'],200); self.assertEqual(meta['response_sha256'],file_sha(bodies[0]))
+  self.assertEqual(meta['attempt_number'],1)
+  journal=next((self.work/'request-attempts').glob('*.json'))
+  self.assertEqual(json.loads(journal.read_text())['status'],'RECONCILIATION_REQUIRED')
+ def test_http_error_body_is_preserved_with_exact_status(self):
+  p=G.plan(self.master,self.cfg,'en'); raw='{"error":"quota exact message"}'
+  def send(*args):raise P.ProviderHTTPFailure(429,raw)
+  with self.assertRaises(P.ProviderHTTPFailure):G.acquire(self.master,self.cfg,'en',self.work,p['consent_sha256'],send=send)
+  body=next((self.work/'asr-responses').rglob('*.body'))
+  self.assertEqual(body.read_bytes(),raw.encode());self.assertEqual(json.loads(body.with_suffix('.json').read_text())['http_status'],429)
+ def test_secret_echo_is_never_persisted(self):
+  p=G.plan(self.master,self.cfg,'en')
+  def send(*args):
+   P._record_http_status(200)
+   return b'{"words":[],"echo":"FAKE_ONLY"}'
+  with self.assertRaisesRegex(Blocked,'Sensitive ASR response withheld'):
+   G.acquire(self.master,self.cfg,'en',self.work,p['consent_sha256'],send=send)
+  for f in self.work.rglob('*'):
+   if f.is_file():self.assertNotIn(b'FAKE_ONLY',f.read_bytes())
  def test_free_only_must_be_selected(self):
   with self.assertRaisesRegex(Blocked,'free-only'):G.plan(self.master,{**self.cfg,'free_only':False},'en',prepare=self.prepare)
 if __name__=='__main__':unittest.main()

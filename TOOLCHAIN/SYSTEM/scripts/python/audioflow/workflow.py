@@ -232,7 +232,7 @@ def check_asr_replay(work, identity, dispatch_binding):
             if row['status']=='RECONCILIATION_REQUIRED':raise Blocked('RECONCILIATION_REQUIRED: unresolved ASR acquisition for this frozen master; configuration changes are not retry consent')
             if row['status']=='RETRY_AUTHORIZED' and previous!=identity:raise Blocked('RECONCILIATION_REQUIRED: restore original ASR semantics to consume the authorized retry')
 
-def guarded_transport(work, binding, operation, send, logical_identity=None, scope_context=None):
+def guarded_transport(work, binding, operation, send, logical_identity=None, scope_context=None, capture_response=None):
     """Journal/fsync before transport. Logical identity survives dispatch-only edits.
     An explicit hash-bound reconciliation can reuse its ORIGINAL journal exactly
     once; current dispatch binding is also recorded, never substituted for consent.
@@ -279,7 +279,9 @@ def guarded_transport(work, binding, operation, send, logical_identity=None, sco
         request_id=fingerprint(logical_identity if logical_identity is not None else {'binding':original_binding,'operation':operation})
         try:
             with providers.capture_http_status(record_status):
-                return accounting.dispatch(scope_context,request_id,path,prepare,lambda:send(url,headers,body))
+                raw=accounting.dispatch(scope_context,request_id,path,prepare,lambda:send(url,headers,body))
+            if capture_response is not None:capture_response(raw,dict(state['attempts'][-1]))
+            return raw
         except providers.ProviderHTTPFailure as exc:
             if state['attempts'][-1]['http_status'] is None:record_status(exc.code)
             # Authentication/authorization rejection before processing is recorded
@@ -289,6 +291,7 @@ def guarded_transport(work, binding, operation, send, logical_identity=None, sco
                 state['attempts'][-1]['provider_error_verbatim']=exc.provider_message
                 state['attempts'][-1]['reconciliation']='NOT_PROCESSED_NO_COST'
                 atomic_json(path,state)
+            if capture_response is not None:capture_response(exc.provider_message.encode('utf-8'),dict(state['attempts'][-1]))
             raise
     def commit():
         if state['status']!='RECONCILIATION_REQUIRED':raise Blocked('External request was not journaled')

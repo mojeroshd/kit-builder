@@ -3,7 +3,7 @@ from __future__ import annotations
 import tempfile
 from pathlib import Path
 from . import asr_audio, providers, tolerant
-from .core import Blocked, atomic_json, file_sha, fingerprint, local, read_json, read_private_env
+from .core import Blocked, atomic_bytes, atomic_json, file_sha, fingerprint, local, read_json, read_private_env, sha
 from .workflow import assert_unlocked, asr_journals, check_asr_replay, guarded_transport
 
 
@@ -91,7 +91,16 @@ def _acquire_locked(master,cfg,language,work,confirm,secret,*,fps=30,frame_toler
                 if saved.get('identity')!=identity or saved.get('words_sha256')!=fingerprint(saved.get('words')):raise Blocked('ASR chunk cache binding mismatch')
                 words=saved['words']
             else:
-                transport,commit=guarded_transport(work,binding,'word_ASR',send or providers.request,logical_identity=identity)
+                def capture_response(raw,attempt):
+                    if not isinstance(raw,bytes):raise Blocked('ASR raw response must be bytes')
+                    if secret.encode() in raw:raise Blocked('Sensitive ASR response withheld; no retry')
+                    stem='asr-responses/'+semantics[i]+'/attempt-%06d'%attempt['number']
+                    body=local(work,stem+'.body');meta=local(work,stem+'.json')
+                    atomic_bytes(body,raw,replace=False)
+                    atomic_json(meta,{'schema':'audioflow.asr-response.v1','identity':identity,
+                        'attempt_number':attempt['number'],'http_status':attempt['http_status'],
+                        'response_sha256':sha(raw),'response_bytes':len(raw)},replace=False)
+                transport,commit=guarded_transport(work,binding,'word_ASR',send or providers.request,logical_identity=identity,capture_response=capture_response)
                 words=providers.groq_words(c['path'],cfg,language,secret,transport,master_sha256=rec['master_sha256'],derivative_sha256=c['sha256'])
                 decisions=[];errors=[]
                 tolerant.validate_words(words,(c['end_sample']-c['start_sample'])/rec['sample_rate'],fps,frame_tolerance,decisions,errors)
