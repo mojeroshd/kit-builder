@@ -26,7 +26,7 @@ A repeatable kit: the owner gives a topic and the four Phase 1 approvals; the ki
 
 ## Current step
 
-3 — Rehearsal 03: the owner approved the exact six-sentence script and episode-specific EDITORIAL_TEST decision. Owner-supplied transcript provenance is recorded with the supply date and unknown original download date. Owner review of the research brief and limitations and the research/EpisodePack gates remain before Text Lock; the later owner stop is the exact audio plan. Neither Text Lock nor the audio plan is complete. See [Decisions](docs/ADVISOR_HANDOFF.md).
+3 — Rehearsal 03: the owner approved the exact six-sentence script and episode-specific EDITORIAL_TEST decision. Owner-supplied transcript provenance is recorded with the supply date and unknown original download date. The Persian research-brief and limitations review packet is prepared; waiting for the owner’s actual response before the research/EpisodePack gates and Text Lock packet. The later owner stop is the exact audio plan. Neither Text Lock nor the audio plan is complete. See [Decisions](docs/ADVISOR_HANDOFF.md).
 
 ## Backlog
 
