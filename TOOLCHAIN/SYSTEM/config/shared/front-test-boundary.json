@@ -16593,6 +16593,36 @@
       "reason": "Fixture-only source-reference and eligible research fail-fast regression"
     },
     {
+      "id": "test_front_milestone2.FrontM2.test_source_rebind_preserves_script_and_old_review_without_carry",
+      "path": "tests/test_front_milestone2.py",
+      "status": "active",
+      "reason": "Source-only ledger correction preserves draft and requires fresh full owner review"
+    },
+    {
+      "id": "test_front_milestone2.FrontM2.test_source_rebind_requires_bound_research",
+      "path": "tests/test_front_milestone2.py",
+      "status": "active",
+      "reason": "Source-only ledger correction preserves draft and requires fresh full owner review"
+    },
+    {
+      "id": "test_front_milestone2.FrontM2.test_source_rebind_rejects_tampered_original_script",
+      "path": "tests/test_front_milestone2.py",
+      "status": "active",
+      "reason": "Source-only ledger correction preserves draft and requires fresh full owner review"
+    },
+    {
+      "id": "test_front_milestone2.FrontM2.test_source_rebind_requires_new_full_review",
+      "path": "tests/test_front_milestone2.py",
+      "status": "active",
+      "reason": "Source-only ledger correction preserves draft and requires fresh full owner review"
+    },
+    {
+      "id": "test_front_milestone2.FrontM2.test_source_rebind_rejects_non_source_claim_changes",
+      "path": "tests/test_front_milestone2.py",
+      "status": "active",
+      "reason": "Source-only ledger correction preserves draft and requires fresh full owner review"
+    },
+    {
       "id": "test_front_milestone2.FrontM2.test_cli_draft_cannot_reach_review_without_eligible_bound_research",
       "path": "tests/test_front_milestone2.py",
       "status": "active",

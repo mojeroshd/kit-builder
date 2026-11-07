@@ -190,6 +190,8 @@ python3 -B TOOLCHAIN/run.py front research bind "$PROJECT" --pack "$PACK"
 python3 -B TOOLCHAIN/run.py front draft "$PROJECT" --spec "$DRAFT"
 ```
 
+If only a previously reviewed claim ledger’s source fields were corrected, keep the old ledger and approvals unchanged, bind the corrected pack, then run `front draft "$PROJECT" --spec "$DRAFT" --source-rebind-from FRONT/ledger-OLD/claims.json` with the actual project-relative old ledger path. This creates a fresh full owner-review packet while preserving the exact script; no prior review is carried.
+
 3. **Script review — OWNER INPUT.** Send the generated `OWNER_REVIEW_PACKET.json`,
    script, sources and retention report to the owner. Save their actual verbatim
    reply in a project-relative UTF-8 file; use the real reviewer identity (not

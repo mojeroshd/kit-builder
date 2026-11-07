@@ -21,6 +21,7 @@ def parser():
  q=s.add_parser('quantities-review');q.add_argument('--ledger',required=True);q.add_argument('--out',required=True)
  for name,arg in [('draft','spec'),('review','answer'),('carry-review','old-review')]:
   q=s.add_parser(name);q.add_argument('project');q.add_argument('--'+arg,required=True)
+  if name=='draft':q.add_argument('--source-rebind-from',help='Project-relative original ledger for a source-only correction; creates a new full review packet with identical draft bytes')
  q=s.add_parser('prepare-review');q.add_argument('project');q.add_argument('--message-file',required=True);q.add_argument('--reviewer-id',required=True);q.add_argument('--intent-ref',required=True);q.add_argument('--out',required=True)
  for name in ('text-lock','doctor'):q=s.add_parser(name);q.add_argument('project')
  q=s.add_parser('consent');q.add_argument('project');q.add_argument('--message',required=True);q.add_argument('--intent-ref',required=True);q.add_argument('--quota-units',type=int,required=True)
@@ -55,7 +56,11 @@ def dispatch(a):
  if a.cmd in ('draft','prepare-review','review','carry-review'):
   require(bool(project(root).get('front_research')),'Bind a verified EpisodePack with eligible claim sources before draft/review')
   R.require_research(root)
- if a.cmd=='draft':return T.draft(root,a.spec)
+ if a.cmd=='draft':
+  if a.source_rebind_from:
+   from front_source_rebind import draft as source_rebind_draft
+   return source_rebind_draft(root,a.spec,a.source_rebind_from)
+  return T.draft(root,a.spec)
  if a.cmd=='prepare-review':return T.prepare_review_answer(root,a.message_file,a.reviewer_id,a.intent_ref,a.out)
  if a.cmd=='review':return T.record_review(root,a.answer)
  if a.cmd=='carry-review':return T.mechanical_carry(root,a.old_review)
