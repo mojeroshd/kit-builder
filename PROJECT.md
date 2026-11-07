@@ -26,7 +26,7 @@ A repeatable kit: the owner gives a topic and the four Phase 1 approvals; the ki
 
 ## Current step
 
-3 — Rehearsal 03: Text Lock was issued and the locked narration exported; stage checkpoints were uploaded and hash-verified privately. Both provider models-list checks returned HTTP 200 through the shared transport. The owner stated both associated provider accounts are free with no payment method. The restored checkpoint started a new consent epoch; the former 2,000-request audio plan and its approval are superseded. Offline planning was blocked by the runtime-consent gate and platform review (friction 139). A new exact-plan approval is required before synthesis or ASR; listening remains the later owner stop. See the [audio task ledger](docs/ledger/task/rehearsal-03-audio-plan.md) and [Decisions](docs/ADVISOR_HANDOFF.md).
+3 — Rehearsal 03: Text Lock was issued and the locked narration exported; stage checkpoints were uploaded and hash-verified privately. Both provider models-list checks returned HTTP 200 through the shared transport. The owner stated both associated provider accounts are free with no payment method. The restored checkpoint started a new consent epoch; the former 2,000-request audio plan and its approval are superseded. With the owner’s actual planning-only message recorded, the documented offline plan now caps Groq at 10 and has been privately checkpointed and verified. A separate owner approval of its exact fingerprint is required before synthesis or ASR; listening remains the later owner stop. A matching fingerprint alone does not authenticate the owner’s approval. See the [audio task ledger](docs/ledger/task/rehearsal-03-audio-plan.md) and [Decisions](docs/ADVISOR_HANDOFF.md).
 
 ## Backlog
 
