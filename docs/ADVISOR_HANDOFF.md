@@ -6,6 +6,7 @@ Decisions and ordered open work. For live heads, branches and releases, check Gi
 
 ## Decisions
 
+- The lean document scene is locked at Studio main 2eac77551e7a22880c265b8fd449f4252b2a8be7 (private test-rehearsal-01-lean-doc3): full-width cover, vertical tilt, scanner edges cropped, 0.88 caption box on documents, gold C highlight 0.65 over the complete clause, abutting bands, soft bottom fade. Accepted by the owner on 2026-11-07.
 - The lean photo template is locked at Studio main 62a01ff1ba0d50487e623fee5dde39c2aaa70f4a (private test-rehearsal-02-lean4): full-frame cover; text-heavy posters at cover scale with vertical tilt only; photos keep their round 3 moves; one fixed lower-third caption; 0.5 s dissolves; static 3 s institution end card; source URLs in release notes. Owner and Gemini accepted it on 2026-11-07. Change it only for a new owner complaint.
 - Ready sources to search first before designing any scene (A16, S30): calesthio/OpenMontage (AGPL-3.0; documentary-montage pipeline, adopted for the photo template); Vincentwei1021/video-talkcraft (licence unclear, ideas only); Remocn/remocn (MIT; transitions, backgrounds, scenes); iart-ai/motion-skills (MIT; data-viz and explainer skills); zhuyansen/awesome-claude-video-skills (curated list); JuneYaooo/rea-video (reverse-engineers a reference video; paid-provider need unverified). Read at most three per round and render within the round.
 - Owner-supplied Gemini review of lean4: "This now looks and feels like a professional historical documentary"; remaining items are "minor polish only". Owner decision, verbatim in translation: "In my view it is good. I trust you and Gemini; I agree with whatever you decide. Always tell Gemini to deliver its analysis inside a simple plain code block."
@@ -25,6 +26,7 @@ Decisions and ordered open work. For live heads, branches and releases, check Gi
 4. Before any public video, confirm the Remotion licence for a single person. No public publication is authorized by this handoff.
 5. If Kit Builder must change code shared with the frozen EP2 producer, first isolate that producer (L194–L198, L204).
 6. Reconcile the existing per-run consent interface without bypassing platform controls: `front consent` requires a numeric quota grant and research requires it to cover its reservation; the exact audio plan presented for approval also contains an ASR request maximum. The code is unchanged. Verify provider/account free-tier limits before setting caps; never assume the current defaults equal the daily limits.
+7. Part 2: publish a v3.1 handoff for rehearsal-02 and have Studio pin and consume it.
 
 ## Backlog
 
