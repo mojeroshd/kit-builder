@@ -22,6 +22,7 @@ Live state (heads, branches, releases): read GitHub directly.
 
 ## Historical branch names
 
+- Kit Builder: `task/content-approvals` — stopped, not merged; retained as history. Four separate hash-chained Phase 1 approvals remain on main.
 - Kit Builder: `advisor-durable`, `advisor-state-sync`, `auto-audio-route`, `docs-handoff-2`, `docs-handoff-2026-11-05`, `ep2-nd01-fix`, `groq-whisper-provider`, `handoff-v3-contract`, `kit-rehearsal-setup`, `rehearsal-teapot-dome`, `rehearsal-teapot-dome-resume`, `transcript-intake`.
 - Studio: `motion-part1-documents`, `repeat-fix1-intake`, `repeat-fix2a-expectations`, `repeat-fix2a-history`, `repeatability-audit`, `session-ledger`, `studio-agents-md`, `v8-text-system`.
 
