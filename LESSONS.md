@@ -222,3 +222,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L216 (studio,document,visual-review): The first lean document review missed dark scanner edges that were clearly visible in the owner's stills, although the four delivery checks passed.
 - L217 (studio,audio,alignment): A word-timing file was described as accepted, but the desired number shared one ASR token with the preceding word and its own metadata said UNVERIFIED and production_ready false.
 - L218 (test,consent,sandbox): A broad no-consent instruction stopped the standing acceptance tests and left a temporary guard directory when the legacy runner was interrupted.
+- L219 (research): A generic YouTube page extraction intended to verify video metadata unexpectedly returned transcript-like text, despite the owner-supplied transcript workflow.
