@@ -225,3 +225,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L219 (research): A generic YouTube page extraction intended to verify video metadata unexpectedly returned transcript-like text, despite the owner-supplied transcript workflow.
 - L220 (research,transcript): An accurate quote reconstructed from repeated rolling VTT captions was rejected as absent by the transcript comparison gate.
 - L221 (research,transcript): An owner-provenance date was misread as a download date even though the original download date was unknown.
+- L222 (research,review): A supported claim with source URLs but no source IDs reached owner review and later could not bind to an otherwise structurally consistent EpisodePack.
