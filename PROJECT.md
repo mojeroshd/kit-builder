@@ -26,7 +26,7 @@ A repeatable kit: the owner gives a topic and the four Phase 1 approvals; the ki
 
 ## Current step
 
-3 — Rehearsal 03: the owner approved the exact six-sentence script and episode-specific EDITORIAL_TEST decision. Owner-supplied transcript provenance is recorded with the supply date and unknown original download date. The Persian research-brief and limitations review packet is prepared; waiting for the owner’s actual response before the research/EpisodePack gates and Text Lock packet. The later owner stop is the exact audio plan. Neither Text Lock nor the audio plan is complete. See [Decisions](docs/ADVISOR_HANDOFF.md).
+3 — Rehearsal 03: the owner approved the six-sentence script, episode-specific EDITORIAL_TEST decision, and the separately presented Persian research brief and limitations. The EpisodePack is structurally consistent, but research binding stopped on `Research source mismatch: C01`; the conflicting source-reference requirements need resolution without weakening gates or changing approved bytes silently. Text Lock has not been presented or issued; the later owner stop is the exact audio plan. See the task ledger and [Decisions](docs/ADVISOR_HANDOFF.md).
 
 ## Backlog
 
@@ -38,5 +38,6 @@ Nothing here starts without the owner's yes.
 - The 25-cent thrift-stamp claim remains unverified; do not treat it as established.
 - If Kit Builder must change code shared with the frozen EP2 producer, first isolate that producer (L194–L198, L204).
 - Reconcile the existing per-run consent interface without bypassing platform controls: `front consent` requires a numeric quota grant and research requires it to cover its full configured reservation even when a smaller bounded run is estimated; the exact audio plan presented for approval also contains an ASR request maximum. Proposed root fix, not implemented: derive a run-bound grant from the actual recorded standing approval and verified provider/account limits, with request accounting and unchanged safety and platform gates. Verify provider/account free-tier limits before setting caps; never assume defaults equal remaining account quota.
+- Resolve the research binding source-reference conflict (friction 119): a supported EpisodePack claim needs an eligible source ID, while binding requires equality with the already approved ledger’s empty source refs. Preserve evidence, approval bindings and all gates; do not silently alter approved bytes.
 - After Rehearsal 03, fix the duplicated editorial decision: the topic-choice step should show each candidate’s demand-test result, and the owner’s informed topic choice should be recorded as the editorial decision, so it is not asked twice. This is a proposed future change, not an implemented bypass of current approval gates.
 - Prevent loss of local rehearsal artifacts after sandbox rollback: propose stage-bound private checkpoints, including the research database, verified after upload and before restore, with secrets excluded and consent re-established where required (K02, K09). This is a proposed future improvement, not a code change or permission to bypass gates.
