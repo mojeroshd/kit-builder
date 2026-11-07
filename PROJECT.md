@@ -26,7 +26,7 @@ A repeatable kit: the owner gives a topic and the four Phase 1 approvals; the ki
 
 ## Current step
 
-3 — Rehearsal 03: the owner approved the six-sentence script, episode-specific EDITORIAL_TEST decision, and the separately presented Persian research brief and limitations. The EpisodePack is structurally consistent, but research binding stopped on `Research source mismatch: C01`; the conflicting source-reference requirements need resolution without weakening gates or changing approved bytes silently. Text Lock has not been presented or issued; the later owner stop is the exact audio plan. See the task ledger and [Decisions](docs/ADVISOR_HANDOFF.md).
+3 — Rehearsal 03: the owner approved the six-sentence script, episode-specific EDITORIAL_TEST decision, and the separately presented Persian research brief and limitations. Source-reference fail-fast is tested and pushed, but the corrected ledger is stopped: C01 asserts actual receipt, while the approved brief explicitly cites the 1862 statute for statutory support, not a source confirming actual receipt. A receipt source is in the older hash-bound ledger but is not explicitly listed in the approved brief; see friction 122. No new ledger approval or Text Lock has been requested. The later owner stop is the exact audio plan. See the task ledger and [Decisions](docs/ADVISOR_HANDOFF.md).
 
 ## Backlog
 
