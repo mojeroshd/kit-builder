@@ -213,3 +213,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L207 (studio,render,frame-inspection): A Remotion frame-zero caption measurement reported a false unsafe position even though later frames had stable geometry.
 - L208 (studio,delivery,provenance): The lean source-URL gate verified URLs in video credits while the newly approved delivery rule required those URLs in release notes.
 - L209 (studio,render,caption-contrast): A 65% translucent caption plate with the previous ivory foreground failed the existing contrast gate against a white background before video rendering.
+- L210 (studio,assets,resolution): A tighter crop to remove archival scanner edges from a downsampled poster failed the unchanged maximum-zoom image resolution gate.
