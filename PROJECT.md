@@ -26,7 +26,7 @@ A repeatable kit: the owner gives a topic and the four Phase 1 approvals; the ki
 
 ## Current step
 
-3 — Rehearsal 03: research and source-backed draft up to the owner Text Lock packet.
+3 — Rehearsal 03: the owner approved the exact six-sentence script and episode-specific EDITORIAL_TEST decision. Resolve the blocked owner-supplied transcript provenance and finish the research/EpisodePack gates before Text Lock; the next owner stop after Text Lock is the exact audio plan. Neither Text Lock nor the audio plan is complete. See [Decisions](docs/ADVISOR_HANDOFF.md).
 
 ## Backlog
 
@@ -39,3 +39,4 @@ Nothing here starts without the owner's yes.
 - If Kit Builder must change code shared with the frozen EP2 producer, first isolate that producer (L194–L198, L204).
 - Reconcile the existing per-run consent interface without bypassing platform controls: `front consent` requires a numeric quota grant and research requires it to cover its full configured reservation even when a smaller bounded run is estimated; the exact audio plan presented for approval also contains an ASR request maximum. Proposed root fix, not implemented: derive a run-bound grant from the actual recorded standing approval and verified provider/account limits, with request accounting and unchanged safety and platform gates. Verify provider/account free-tier limits before setting caps; never assume defaults equal remaining account quota.
 - After Rehearsal 03, fix the duplicated editorial decision: the topic-choice step should show each candidate’s demand-test result, and the owner’s informed topic choice should be recorded as the editorial decision, so it is not asked twice. This is a proposed future change, not an implemented bypass of current approval gates.
+- Prevent loss of local rehearsal artifacts after sandbox rollback: propose stage-bound private checkpoints, including the research database, verified after upload and before restore, with secrets excluded and consent re-established where required (K02, K09). This is a proposed future improvement, not a code change or permission to bypass gates.
