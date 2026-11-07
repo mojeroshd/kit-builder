@@ -26,7 +26,7 @@ A repeatable kit: the owner gives a topic and the four Phase 1 approvals; the ki
 
 ## Current step
 
-3 — Rehearsal 03: Text Lock was issued and the locked narration exported; stage checkpoints were uploaded and hash-verified privately. Both provider models-list checks now return HTTP 200 through the shared transport (friction 126). The exact audio plan and proposed number readings are prepared; the next owner decision is the plan. No synthesis or ASR request has been made. See the [audio task ledger](docs/ledger/task/rehearsal-03-audio-plan.md) and [Decisions](docs/ADVISOR_HANDOFF.md).
+3 — Rehearsal 03: Text Lock was issued and the locked narration exported; stage checkpoints were uploaded and hash-verified privately. Both provider models-list checks now return HTTP 200 through the shared transport (friction 126). The owner approved the exact audio plan and proposed number readings. Actual account tier and remaining provider quota are not independently verified, so stop before synthesis or ASR; the next owner decision after a permitted run is listening. See the [audio task ledger](docs/ledger/task/rehearsal-03-audio-plan.md) and [Decisions](docs/ADVISOR_HANDOFF.md).
 
 ## Backlog
 
