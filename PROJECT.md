@@ -16,8 +16,9 @@ A repeatable kit: the owner gives a topic and the four Phase 1 approvals; the ki
    - **2b DONE — LOCKED: document highlight.** Done criterion: owner accepts the test video. Evidence: private [test-rehearsal-01-lean-doc3](https://github.com/mojeroshd/studio/releases/tag/test-rehearsal-01-lean-doc3) and [Decisions](docs/ADVISOR_HANDOFF.md).
    - **2c DONE — v3.1 handoff tools.** Done criterion: accepted word timing and evidence quotations are implemented and the verifier passes fixture tests. Evidence: [v3.1 implementation](https://github.com/mojeroshd/kit-builder/commit/cd46057c000ed149472ea6f7ec2ba74ac1f3fe13) and [task ledger](docs/ledger/task/handoff-words-evidence.md). The first real v3.1 handoff is Rehearsal 03 (stage 3); Studio pins and consumes it then, and updates its catalog when it first consumes it.
    Map, timeline/date and comparison scenes are built inside Rehearsal 03, one at a time, each on a real sentence of its handoff, each from docs/CATALOG.md rows first (owner chose the test-v9 route-map look), each done when owner plus Gemini accept its test video. Evidence: [Studio map discovery](https://github.com/mojeroshd/studio/blob/b8a6f3d054871fb9163e105c9ec2539d4eb7b4e9/docs/ledger/task/lean-map.md) and [Studio catalog](https://github.com/mojeroshd/studio/blob/b8a6f3d054871fb9163e105c9ec2539d4eb7b4e9/docs/CATALOG.md).
-3. **IN PROGRESS — Rehearsal 03.** A new 60–90 s topic end to end using locked templates, the remaining scene types developed one at a time as described in stage 2, and the first real v3.1 handoff. Done criterion: the owner accepts the full video. Evidence: [v3.1 status](TOOLCHAIN/SYSTEM/contracts/VERSIONS.md) and [Decisions](docs/ADVISOR_HANDOFF.md).
-   - Topic choice: the owner picks a topic; prefer topics whose sources naturally contain one movement between two named places, one dated sequence and one two-quantity comparison; never add such sentences without source support (K03).
+3. **IN PROGRESS — Rehearsal 03.** A short 30–45 s test using locked templates, the remaining scene types developed one at a time as described in stage 2, and the first real v3.1 handoff. Test only, never published; goal: find and fix pipeline bugs for a stable, repeatable path. Done criterion: the owner accepts the full test video. Evidence: [v3.1 status](TOOLCHAIN/SYSTEM/contracts/VERSIONS.md) and [Decisions](docs/ADVISOR_HANDOFF.md).
+   - Owner decision (translated verbatim): "The test video must be a short MVP so the process is checked. This video will never be published. Our goal is to find possible bugs and fix them, to build a stable, repeatable path for the main videos in future."
+   - Topic chosen by the owner: the money behind the Transcontinental Railroad. Source-backed material must naturally support movement between two named places, a dated sequence and a two-quantity comparison; never add sentences without source support (K03).
 4. **LATER — First public episode.** Confirm the Remotion licence for a single person and obtain owner publication approval. Done criterion: the owner has a publish-ready file plus three title/thumbnail pairings. Evidence: [K24 and approval rules](docs/RULES.md) and [Decisions](docs/ADVISOR_HANDOFF.md). No public publication is authorized here.
 5. **LATER — Routine production.** Follow the same path for each episode; fewer owner stops only with a safe design (L202). Done criterion: the same path is repeatable per episode without bypassing approvals. Evidence: [experience journal, L202](TOOLCHAIN/RULES/experience-journal.jsonl) and [Decisions](docs/ADVISOR_HANDOFF.md).
 
@@ -25,7 +26,7 @@ A repeatable kit: the owner gives a topic and the four Phase 1 approvals; the ki
 
 ## Current step
 
-3 — Rehearsal 03: topic choice by the owner.
+3 — Rehearsal 03: research and source-backed draft up to the owner Text Lock packet.
 
 ## Backlog
 

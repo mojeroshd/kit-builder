@@ -1,0 +1,7 @@
+# Rehearsal 03 — test-only scope
+
+- Goal: record the owner's selected topic and actual test-only purpose separately before the Phase 1 research task. Do not infer permission to publish or waive any gate.
+- Step: roadmap stage 3, Rehearsal 03. Reuse: `PROJECT.md`, `docs/ADVISOR_HANDOFF.md`, the merged topic-choice ledger and Studio catalog's locked photo/document, route-map, timeline and comparison rows.
+- Start: main `8f18278a450250ea76ba2a3db95aced128b2b038`; branch `task/rehearsal-03-test-scope` was pushed before edits. The previous topic-choice branch passed acceptance `ran=646 failures=0 errors=0 skipped=0 suites=25 suites_passed=25`, same-main legacy `ran=1276 failures=2 errors=89 skipped=0` on each side, failure IDs `91/91 new=0 removed=0`, and was merged as `8f18278a450250ea76ba2a3db95aced128b2b038`.
+- Owner's exact translated decision and requested shorter 30–45 s scope are recorded in the roadmap and Decisions. Work is test-only, never for publication; all existing approvals and gates remain. Update the current step from topic choice to research and draft; no finished stage is claimed.
+- Verification on this branch: documentation checks `ran=6 failures=0 errors=0`; acceptance `ran=646 failures=0 errors=0 skipped=0 suites=25 suites_passed=25`, pinned handoff baseline `PASS`. Full legacy and the identical-tree main baseline both `ran=1276 failures=2 errors=89 skipped=0`; failure IDs `91/91 new=0 removed=0`. Journal append-only history `PASS append_commits=34`. The legacy suite is not green; no new failure was introduced by this change.
