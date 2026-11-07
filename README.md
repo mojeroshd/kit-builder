@@ -208,7 +208,7 @@ python3 -B TOOLCHAIN/run.py front audio "$PROJECT" export
    and use its exact `consent_sha256`. The agent sets the ASR ceiling at the
    verified provider free-tier daily limit without asking the owner for an amount.
    The existing exact-plan approval includes that ceiling; its interaction with
-   the standing decision is in the `PROJECT.md` Backlog. Do not bypass
+   the standing decision is tracked in the `PROJECT.md` Backlog. Do not bypass
    the existing gate. At most two TTS requests are permitted;
    no automatic retry, paid call, or provider/manual fallback is authorized.
    Put the API keys in the environment only for the authorized command.
