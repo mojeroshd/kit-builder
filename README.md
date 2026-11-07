@@ -90,6 +90,10 @@ copies. Old packages remain historical references, not live projects.
 
 ## New topic: Phase 1, start to handoff
 
+Current implementation note: numeric quota grants and the audio plan request ceiling
+are still required by code. Their interaction with the standing provider decision is
+open work in `docs/ADVISOR_HANDOFF.md`; do not bypass the existing controls.
+
 Run from the repository root. Replace every example variable and prepare the
 actual input files; these are not commands that invent research, reviews, or
 consent. Each shot matches one sentence and each timed span is at most 30 seconds. Inspect `python3 -B TOOLCHAIN/run.py --help`, `python3 -B
@@ -110,10 +114,12 @@ python3 -B TOOLCHAIN/run.py front setup --verify
    Prepare a topic-specific YouTube metadata-only config inside the project,
    including its database and export paths inside the project; store the API
    key in the environment or a private `.env` beside that config, never in a
-   checkpoint. Planning is offline. Show the plan and reservation to the owner;
-   get an explicit current approval and quota at least the displayed reservation.
-   Use only the free tier under C18. Do not retry or expand the quota without
-   new approval.
+   checkpoint. Planning is offline. Obtain the required current approval of the
+   research scope. The agent sets the quota at the provider's verified free-tier
+   daily limit, without asking the owner for an amount. The current code still
+   requires a numeric grant covering the reservation; if its approval gate cannot
+   be satisfied without asking the owner to approve that amount, stop and record
+   the gap in `docs/ADVISOR_HANDOFF.md`. Do not bypass the gate or retry automatically.
 
 ```sh
 CONFIG="$PROJECT/research/config.yaml" # author this before planning
@@ -198,9 +204,12 @@ python3 -B TOOLCHAIN/run.py front audio "$PROJECT" export
 4. **Narration and listening — OWNER INPUT; free tiers only.** The default
    route is Gemini TTS (`gemini-3.8-flash-tts`, Charon, `Investigative,
    conversational`) followed by Groq Whisper, selected before synthesis. After
-   Text Lock/export, record the actual bounded owner consent, inspect the plan,
-   and use its exact `consent_sha256`. The ASR ceiling is an upper bound; choose
-   an appropriate value before approval. At most two TTS requests are permitted;
+   Text Lock/export, record the actual current owner consent, inspect the plan,
+   and use its exact `consent_sha256`. The agent sets the ASR ceiling at the
+   verified provider free-tier daily limit without asking the owner for an amount.
+   The existing exact-plan approval includes that ceiling; its interaction with
+   the standing decision is open work in `docs/ADVISOR_HANDOFF.md`. Do not bypass
+   the existing gate. At most two TTS requests are permitted;
    no automatic retry, paid call, or provider/manual fallback is authorized.
    Put the API keys in the environment only for the authorized command.
 
