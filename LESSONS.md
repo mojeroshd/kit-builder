@@ -221,3 +221,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L215 (studio,credits,delivery): A hard-coded photo institution end card would have misattributed a new document video sourced from a different institution.
 - L216 (studio,document,visual-review): The first lean document review missed dark scanner edges that were clearly visible in the owner's stills, although the four delivery checks passed.
 - L217 (studio,audio,alignment): A word-timing file was described as accepted, but the desired number shared one ASR token with the preceding word and its own metadata said UNVERIFIED and production_ready false.
+- L218 (test,consent,sandbox): A broad no-consent instruction stopped the standing acceptance tests and left a temporary guard directory when the legacy runner was interrupted.
