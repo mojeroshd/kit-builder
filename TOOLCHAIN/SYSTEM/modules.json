@@ -5600,7 +5600,7 @@
         "AI1_Research_Agent/front_quantities.py",
         "AI2_Pipeline_Agent/front_quantities.py"
       ],
-      "release_sha256": "e0ded0dc3e5f45a9c3cafd39adc257ee96b4cdb24568ed2cf1d38cef0ab1deba"
+      "release_sha256": "627a2d1b4e812dd452c0acdbd90e2c0146c452ba34537d37328884a756417210"
     },
     {
       "source": "SYSTEM/scripts/python/front_text.py",

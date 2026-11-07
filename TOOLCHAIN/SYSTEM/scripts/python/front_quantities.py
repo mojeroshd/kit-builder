@@ -80,7 +80,10 @@ def validate_claims(d):
 
 def create_ledger(root,spec):
  from front_safety import finish_stage
- c=project(root);d=validate_claims(load(spec));buf=io.StringIO();fields=['claim_id','run_key','claim','source_refs','source_urls','source_locator','evidence_status','limitations','quantities_json','quantities_v2_json'];writer=csv.DictWriter(buf,fields);writer.writeheader()
+ c=project(root);d=validate_claims(load(spec))
+ for claim in d['claims']:
+  if claim['evidence_status']=='SUPPORTED':require(bool(claim['source']['refs']),'SUPPORTED claim requires source refs: '+claim['claim_id'])
+ buf=io.StringIO();fields=['claim_id','run_key','claim','source_refs','source_urls','source_locator','evidence_status','limitations','quantities_json','quantities_v2_json'];writer=csv.DictWriter(buf,fields);writer.writeheader()
  for row in d['claims']:
   qs=[{'kind':'percentage' if q['type']=='percentage' else q['type'] if q['type'] in ('amount','date','year','count') else 'other','value':q['value'],'unit':q['currency'] or q['unit'],'literal':q['source_literal']} for q in row['quantities']]
   writer.writerow({'claim_id':row['claim_id'],'run_key':c['run_key'],'claim':row['text'],'source_refs':';'.join(row['source']['refs']),'source_urls':';'.join(row['source']['urls']),'source_locator':row['source']['locator'],'evidence_status':row['evidence_status'],'limitations':row['limitations'],'quantities_json':json.dumps(qs),'quantities_v2_json':json.dumps(row['quantities'])})

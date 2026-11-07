@@ -175,7 +175,9 @@ python3 -B TOOLCHAIN/run.py research owner-provenance "$PROJECT" --brief "$BRIEF
    Prepare topic-specific claims and draft JSON using the shapes illustrated by
    `tests/fixtures/ep2/FRONT/ledger-9d3e695a9c41a4f5/claims.json` and
    `tests/fixtures/ep2/FRONT/draft-EP2_R2a/spec.json`; source
-   wording/status/limitations must match the pack ledger. Pack destination must
+   wording/status/limitations must match the pack ledger. Every SUPPORTED claim
+   needs a source ID; bind a valid EpisodePack with eligible captured sources
+   before creating a draft or recording its review. Pack destination must
    be new and outside the input directory.
 
 ```sh

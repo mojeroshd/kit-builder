@@ -52,6 +52,9 @@ def dispatch(a):
   from front_handoff_v31_export import export
   c=project(root);result=export(root,a.out,c['front_handoff_ledger']['file']);return S.finish_stage(root,'handoff',result)
  if a.cmd=='ledger':return Q.create_ledger(root,a.spec)
+ if a.cmd in ('draft','prepare-review','review','carry-review'):
+  require(bool(project(root).get('front_research')),'Bind a verified EpisodePack with eligible claim sources before draft/review')
+  R.require_research(root)
  if a.cmd=='draft':return T.draft(root,a.spec)
  if a.cmd=='prepare-review':return T.prepare_review_answer(root,a.message_file,a.reviewer_id,a.intent_ref,a.out)
  if a.cmd=='review':return T.record_review(root,a.answer)
