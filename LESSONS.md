@@ -219,3 +219,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L213 (documentation): Agents rebuilt existing visual work because the journal recorded mistakes but no maintained catalog indexed reusable templates and skills.
 - L214 (studio,document,composition): A lean document attempt stopped at the resolution check after treating a previous document's 1.2× push as a locked owner decision.
 - L215 (studio,credits,delivery): A hard-coded photo institution end card would have misattributed a new document video sourced from a different institution.
+- L216 (studio,document,visual-review): The first lean document review missed dark scanner edges that were clearly visible in the owner's stills, although the four delivery checks passed.
