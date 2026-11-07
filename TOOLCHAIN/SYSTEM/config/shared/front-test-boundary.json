@@ -16587,6 +16587,54 @@
       "reason": "M2 approved front text/quantities/research/checkpoint responsibility; no real review, render or API"
     },
     {
+      "id": "test_front_milestone2.FrontM2.test_supported_claim_without_source_refs_rejected_at_ledger_creation",
+      "path": "tests/test_front_milestone2.py",
+      "status": "active",
+      "reason": "Fixture-only source-reference and eligible research fail-fast regression"
+    },
+    {
+      "id": "test_front_milestone2.FrontM2.test_source_rebind_preserves_script_and_old_review_without_carry",
+      "path": "tests/test_front_milestone2.py",
+      "status": "active",
+      "reason": "Source-only ledger correction preserves draft and requires fresh full owner review"
+    },
+    {
+      "id": "test_front_milestone2.FrontM2.test_source_rebind_requires_bound_research",
+      "path": "tests/test_front_milestone2.py",
+      "status": "active",
+      "reason": "Source-only ledger correction preserves draft and requires fresh full owner review"
+    },
+    {
+      "id": "test_front_milestone2.FrontM2.test_source_rebind_rejects_tampered_original_script",
+      "path": "tests/test_front_milestone2.py",
+      "status": "active",
+      "reason": "Source-only ledger correction preserves draft and requires fresh full owner review"
+    },
+    {
+      "id": "test_front_milestone2.FrontM2.test_source_rebind_requires_new_full_review",
+      "path": "tests/test_front_milestone2.py",
+      "status": "active",
+      "reason": "Source-only ledger correction preserves draft and requires fresh full owner review"
+    },
+    {
+      "id": "test_front_milestone2.FrontM2.test_source_rebind_rejects_non_source_claim_changes",
+      "path": "tests/test_front_milestone2.py",
+      "status": "active",
+      "reason": "Source-only ledger correction preserves draft and requires fresh full owner review"
+    },
+    {
+      "id": "test_front_milestone2.FrontM2.test_cli_draft_cannot_reach_review_without_eligible_bound_research",
+      "path": "tests/test_front_milestone2.py",
+      "status": "active",
+      "reason": "Fixture-only source-reference and eligible research fail-fast regression"
+    },
+    {
+      "id": "test_front_milestone2.FrontM2.test_ineligible_fixture_pack_cannot_open_cli_review",
+      "path": "tests/test_front_milestone2.py",
+      "status": "active",
+      "reason": "Fixture-only source-reference and eligible research fail-fast regression"
+    },
+    {
       "id": "test_front_milestone2.FrontM2.test_unmapped_numeric_claim_rejected",
       "path": "tests/test_front_milestone2.py",
       "status": "active",
@@ -17743,6 +17791,24 @@
       "path": "tests/test_owner_transcript_intake.py",
       "status": "active",
       "reason": "Active research package provenance and transcript intake responsibility"
+    },
+    {
+      "id": "test_owner_transcript_intake.OwnerTranscriptIntake.test_known_supply_date_and_owner_stated_unknown_download",
+      "path": "tests/test_owner_transcript_intake.py",
+      "status": "active",
+      "reason": "Owner supply date and declared download-date provenance clarity"
+    },
+    {
+      "id": "test_owner_transcript_intake.OwnerTranscriptIntake.test_explicit_dates_validate_without_weakening_other_gates",
+      "path": "tests/test_owner_transcript_intake.py",
+      "status": "active",
+      "reason": "Owner supply date and declared download-date provenance clarity"
+    },
+    {
+      "id": "test_owner_transcript_intake.OwnerTranscriptIntake.test_provenance_help_distinguishes_supply_and_download_dates",
+      "path": "tests/test_owner_transcript_intake.py",
+      "status": "active",
+      "reason": "Owner supply date and declared download-date provenance clarity"
     },
     {
       "id": "test_handoff_v3.HandoffV3.test_consumer_cli_prints_json",

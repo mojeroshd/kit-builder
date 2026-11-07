@@ -40,6 +40,54 @@ class FrontM2(unittest.TestCase):
   c=claim();del c['quantities'];before=self.inventory()
   with self.assertRaises(ValueError):self.ledger(c)
   self.assertEqual(before,self.inventory())
+ def test_supported_claim_without_source_refs_rejected_at_ledger_creation(self):
+  c=claim();c['source']['refs']=[];before=self.inventory()
+  with self.assertRaisesRegex(ValueError,'SUPPORTED claim requires source refs: C1'):self.ledger(c)
+  self.assertEqual(before,self.inventory())
+ def test_cli_draft_cannot_reach_review_without_eligible_bound_research(self):
+  self.ledger();spec=self.file('draft.json',draft_spec());args=CLI.parser().parse_args(['draft',str(self.root),'--spec',str(spec)])
+  with self.assertRaisesRegex(ValueError,'Bind a verified EpisodePack with eligible claim sources before draft/review'):CLI.dispatch(args)
+  self.assertFalse((self.root/'FRONT/draft-r1/OWNER_REVIEW_PACKET.json').exists())
+ def test_ineligible_fixture_pack_cannot_open_cli_review(self):
+  from test_research_bridge import fixture
+  f=fixture();f['record']['sources'][0]['kind']='viewer';f['claims'][0].update(source_urls='https://example.org/synthetic',source_locator='Synthetic page 1')
+  pack=self.base/'ineligible.zip';self.current_pack(f,pack);old=f['claims'][0]
+  c={'claim_id':'C1','text':old['claim'],'source':{'refs':['S1'],'urls':['https://example.org/synthetic'],'locator':'Synthetic page 1'},'limitations':old['limitations'],'evidence_status':'SUPPORTED','quantities':[]};self.ledger(c)
+  with self.assertRaisesRegex(ValueError,'Supported claim requires accessed non-competitor/non-viewer evidence'):R.bind(self.root,pack)
+  spec=self.file('draft.json',draft_spec());args=CLI.parser().parse_args(['draft',str(self.root),'--spec',str(spec)])
+  with self.assertRaisesRegex(ValueError,'Bind a verified EpisodePack with eligible claim sources before draft/review'):CLI.dispatch(args)
+  self.assertFalse((self.root/'FRONT/draft-r1/OWNER_REVIEW_PACKET.json').exists())
+ def source_rebind_fixture(self,change_text=False):
+  from test_research_bridge import fixture
+  f=fixture();f['claims'][0].update(source_urls='https://example.org/synthetic',source_locator='Synthetic page 1');old=f['claims'][0]
+  c={'claim_id':'C1','text':old['claim'],'source':{'refs':['S1'],'urls':['https://example.org/synthetic'],'locator':'Synthetic page 1'},'limitations':old['limitations'],'evidence_status':'SUPPORTED','quantities':[]}
+  f2=copy.deepcopy(f);self.ledger(c);pack=self.base/'old.zip';self.current_pack(f,pack);R.bind(self.root,pack);spec=self.file('draft.json',draft_spec());T.draft(self.root,spec);T.record_review(self.root,self.answer());f=f2
+  oldstate=C.project(self.root);oldledger=oldstate['front_ledger']['file'];oldfolder=oldstate['front_draft']['directory'];oldfiles={str(p.relative_to(self.root)):p.read_bytes() for p in (self.root/oldfolder).rglob('*') if p.is_file()};oldreview=(self.root/oldstate['front_review']['file']).read_bytes()
+  c['source']['refs']=['S2'];f['record']['sources'][0]['id']='S2';f['claims'][0]['source_refs']='S2'
+  if change_text:c['text']+=' changed';f['claims'][0]['claim']=c['text']
+  self.ledger(c);pack=self.base/'new.zip';self.current_pack(f,pack);R.bind(self.root,pack)
+  args=CLI.parser().parse_args(['draft',str(self.root),'--spec',str(spec),'--source-rebind-from',oldledger]);return args,oldstate,oldfiles,oldreview
+ def test_source_rebind_preserves_script_and_old_review_without_carry(self):
+  args,oldstate,oldfiles,oldreview=self.source_rebind_fixture();r=CLI.dispatch(args);self.assertTrue(r['owner_review_ready']);now=C.project(self.root);self.assertNotEqual(now['front_draft']['directory'],oldstate['front_draft']['directory']);self.assertEqual(now['front_draft']['script_sha256'],oldstate['front_draft']['script_sha256']);self.assertEqual(now['front_draft']['spec_sha256'],oldstate['front_draft']['spec_sha256']);self.assertEqual(now['front_draft']['ledger_sha256'],now['front_ledger']['sha256'])
+  for name,raw in oldfiles.items():self.assertEqual((self.root/name).read_bytes(),raw)
+  self.assertEqual((self.root/oldstate['front_review']['file']).read_bytes(),oldreview);packet=C.load(self.root/now['front_draft']['directory']/'OWNER_REVIEW_PACKET.json');self.assertNotIn('delta',packet);self.assertTrue(all(q['result'] is None for q in packet['questions'].values()))
+  with self.assertRaises(ValueError):T.verify_review(self.root,now)
+  T.current(self.root)
+ def test_source_rebind_requires_bound_research(self):
+  args,oldstate,oldfiles,oldreview=self.source_rebind_fixture();c=C.project(self.root);c.pop('front_research');C.atomic(self.root/'PROJECT.json',C.encode(c))
+  with self.assertRaisesRegex(ValueError,'Bind a verified EpisodePack'):CLI.dispatch(args)
+  self.assertEqual(C.project(self.root)['front_draft'],oldstate['front_draft'])
+ def test_source_rebind_rejects_tampered_original_script(self):
+  args,oldstate,oldfiles,oldreview=self.source_rebind_fixture();p=self.root/oldstate['front_draft']['directory']/'script.md';p.write_bytes(p.read_bytes()+b' ')
+  with self.assertRaisesRegex(ValueError,'Draft script changed'):CLI.dispatch(args)
+  self.assertEqual(C.project(self.root)['front_draft'],oldstate['front_draft'])
+ def test_source_rebind_requires_new_full_review(self):
+  args,oldstate,oldfiles,oldreview=self.source_rebind_fixture();CLI.dispatch(args);answer=self.answer();reviewargs=CLI.parser().parse_args(['review',str(self.root),'--answer',str(answer)]);result=CLI.dispatch(reviewargs)
+  self.assertEqual(result['result'],'PASS');new=C.project(self.root);self.assertNotEqual(new['front_review']['sha256'],oldstate['front_review']['sha256']);self.assertEqual(T.verify_review(self.root,new)['bindings']['ledger_sha256'],new['front_ledger']['sha256'])
+ def test_source_rebind_rejects_non_source_claim_changes(self):
+  args,oldstate,oldfiles,oldreview=self.source_rebind_fixture(change_text=True)
+  with self.assertRaisesRegex(ValueError,'Only claim source fields may change'):CLI.dispatch(args)
+  self.assertEqual(C.project(self.root)['front_draft'],oldstate['front_draft'])
  def test_unmapped_numeric_claim_rejected(self):
   c=claim();c['quantities']=[]
   with self.assertRaisesRegex(ValueError,'Unmapped'):self.ledger(c)
@@ -201,7 +249,7 @@ class FrontM2(unittest.TestCase):
  def test_full_native_research_binding_then_text_lock(self):
   from test_research_bridge import fixture,payload,archive
   f=fixture();f['claims'][0].update(source_urls='https://example.org/synthetic',source_locator='Synthetic page 1');pack=self.base/'EpisodePack.zip';self.current_pack(f,pack);old=f['claims'][0]
-  c={'claim_id':'C1','text':old['claim'],'source':{'refs':['S1'],'urls':['https://example.org/synthetic'],'locator':'Synthetic page 1'},'limitations':old['limitations'],'evidence_status':'SUPPORTED','quantities':[]};self.ledger(c);result=R.bind(self.root,pack);self.assertEqual(result['status'],'VERIFIED_NATIVE_RESEARCH');self.assertEqual(R.require_research(self.root)['run_key'],C.project(self.root)['run_key']);T.draft(self.root,self.file('draft.json',draft_spec()));T.record_review(self.root,self.answer());T.lock(self.root)
+  c={'claim_id':'C1','text':old['claim'],'source':{'refs':['S1'],'urls':['https://example.org/synthetic'],'locator':'Synthetic page 1'},'limitations':old['limitations'],'evidence_status':'SUPPORTED','quantities':[]};self.ledger(c);result=R.bind(self.root,pack);self.assertEqual(result['status'],'VERIFIED_NATIVE_RESEARCH');self.assertEqual(R.require_research(self.root)['run_key'],C.project(self.root)['run_key']);args=CLI.parser().parse_args(['draft',str(self.root),'--spec',str(self.file('draft.json',draft_spec()))]);CLI.dispatch(args);T.record_review(self.root,self.answer());T.lock(self.root)
  def test_cli_failure_nonzero_and_logged(self):
   r=subprocess.run([sys.executable,'-B',str(ROOT/'run.py'),'front','text-lock',str(self.root)],capture_output=True,text=True);self.assertEqual(r.returncode,2);self.assertIn('error_text',r.stderr);self.assertIn('exit_code',(self.root/'runlog.jsonl').read_text())
 

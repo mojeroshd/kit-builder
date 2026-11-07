@@ -158,12 +158,13 @@ python3 -B TOOLCHAIN/run.py project record "$PROJECT" --file "$EDITORIAL_DECISIO
    gate and provenance when actually available, or the explicit owner-supplied
    transcript provenance route below. Never fabricate or relabel a native gate.
    After the owner-supplied transcript comparison is bound, record the actual
-   owner-declared retrieval method and date (not an inferred source):
+   owner-declared retrieval method and supply date (when the owner gave the file to the kit, not the original download date):
 
 ```sh
-python3 -B TOOLCHAIN/run.py research owner-provenance "$PROJECT" --brief "$BRIEF" --date YYYY-MM-DD --retrieval-method 'owner copied from YouTube Show transcript'
+python3 -B TOOLCHAIN/run.py research owner-provenance "$PROJECT" --brief "$BRIEF" --supply-date YYYY-MM-DD --retrieval-method 'owner copied from YouTube Show transcript'
 ```
 
+   Use the exact value `unknown (owner-stated)` for `--original-download-date` only if the owner says it is unknown; quote it in the shell. Omit that option if not stated. The legacy `--date` option is an alias for the supply date.
    Carry `evidence/transcripts/OWNER_TRANSCRIPT_PROVENANCE.json` and the referenced
    exact transcript files into the pack. Put `Transcript origin: owner_supplied`
    in Validation and HANDOFF_README. The manifest binds the declared origin,
@@ -174,7 +175,9 @@ python3 -B TOOLCHAIN/run.py research owner-provenance "$PROJECT" --brief "$BRIEF
    Prepare topic-specific claims and draft JSON using the shapes illustrated by
    `tests/fixtures/ep2/FRONT/ledger-9d3e695a9c41a4f5/claims.json` and
    `tests/fixtures/ep2/FRONT/draft-EP2_R2a/spec.json`; source
-   wording/status/limitations must match the pack ledger. Pack destination must
+   wording/status/limitations must match the pack ledger. Every SUPPORTED claim
+   needs a source ID; bind a valid EpisodePack with eligible captured sources
+   before creating a draft or recording its review. Pack destination must
    be new and outside the input directory.
 
 ```sh
@@ -186,6 +189,8 @@ python3 -B TOOLCHAIN/SYSTEM/scripts/python/evidence_tools.py episode-check "$PAC
 python3 -B TOOLCHAIN/run.py front research bind "$PROJECT" --pack "$PACK"
 python3 -B TOOLCHAIN/run.py front draft "$PROJECT" --spec "$DRAFT"
 ```
+
+If only a previously reviewed claim ledger’s source fields were corrected, keep the old ledger and approvals unchanged, bind the corrected pack, then run `front draft "$PROJECT" --spec "$DRAFT" --source-rebind-from FRONT/ledger-OLD/claims.json` with the actual project-relative old ledger path. This creates a fresh full owner-review packet while preserving the exact script; no prior review is carried.
 
 3. **Script review — OWNER INPUT.** Send the generated `OWNER_REVIEW_PACKET.json`,
    script, sources and retention report to the owner. Save their actual verbatim

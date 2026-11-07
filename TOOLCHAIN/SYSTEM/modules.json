@@ -89,7 +89,7 @@
         "AI1_Research_Agent/EPISODE_PACK_CONTRACT.md",
         "AI2_Pipeline_Agent/EPISODE_PACK_CONTRACT.md"
       ],
-      "release_sha256": "8fd63026a65045d50dcf8cbb148b9b344164bbba0a047b8f1a9a163ffdf34e9d"
+      "release_sha256": "950d3a38b89ab0e721ed375d8dd211fd93df46e7b37603b4078604136ff653f0"
     },
     {
       "source": "RULES/review/final-qa.md",
@@ -4545,7 +4545,7 @@
         "AI1_Research_Agent/RESEARCH_STORY.md",
         "AI2_Pipeline_Agent/RESEARCH_STORY.md"
       ],
-      "release_sha256": "bae87e43140dd1efe78c149ada1ae2769fc6a34a594d5bc45c8085da47d4d617"
+      "release_sha256": "187cf0c0f4e0aeaa67217385d69fe67e9056afc102215c4cb25246fd94f46009"
     },
     {
       "source": "SYSTEM/scripts/python/research_bridge.py",
@@ -4553,7 +4553,7 @@
         "AI1_Research_Agent/TOOLS/research_bridge.py",
         "AI2_Pipeline_Agent/TOOLS/research_bridge.py"
       ],
-      "release_sha256": "3bcddb6297608b5f5e0cfe0edbab1ca78d2a3509e2072905033aabdce75fb109"
+      "release_sha256": "61407aad52b19c91b2c4865ffb03c727d4b40ca0135cd06f52d48d6b5e56936e"
     },
     {
       "source": "RULES/audience-selection.md",
@@ -5017,7 +5017,7 @@
         "AI1_Research_Agent/EXPERIENCE_JOURNAL.jsonl",
         "AI2_Pipeline_Agent/EXPERIENCE_JOURNAL.jsonl"
       ],
-      "release_sha256": "df99e6fc8e9c0641336df00a9a2342ef06fd9dc7a53851761484289129400b44"
+      "release_sha256": "eb8ba2ae90328a48b2508c5aba76958da26eb8eed1eab3304c37b1a0929e30b8"
     },
     {
       "source": "RULES/policies.md",
@@ -5129,7 +5129,7 @@
         "AI1_Research_Agent/research_stage.py",
         "AI2_Pipeline_Agent/research_stage.py"
       ],
-      "release_sha256": "351bf55eb084d2b39dc49ccd0d4217a1fb618ce9c2e733f4b422298411358e68"
+      "release_sha256": "bc3cd3b51ff85b99d3dffa28de87650f7535c859e61c702930c03425548a1abf"
     },
     {
       "source": "SYSTEM/scripts/python/adaptive_duration.py",
@@ -5600,7 +5600,7 @@
         "AI1_Research_Agent/front_quantities.py",
         "AI2_Pipeline_Agent/front_quantities.py"
       ],
-      "release_sha256": "e0ded0dc3e5f45a9c3cafd39adc257ee96b4cdb24568ed2cf1d38cef0ab1deba"
+      "release_sha256": "627a2d1b4e812dd452c0acdbd90e2c0146c452ba34537d37328884a756417210"
     },
     {
       "source": "SYSTEM/scripts/python/front_text.py",

@@ -206,7 +206,7 @@ def bind_comparison(root,brief,file):
  raw=raw_file(root,file);ref={'file':file,'sha256':H(raw)}
  if record['youtube_audit']['comparison'] is not None:need(record['youtube_audit']['comparison']==ref,'Comparison already bound; no silent replacement')
  record['youtube_audit']['comparison']=ref;ready=evaluate(record,Path(root));need(ready['ready_for_research_review'],'Comparison incomplete');commit(root,brief,before,record);return ready
-def owner_provenance(root,brief,received_date,retrieval_method):
+def owner_provenance(root,brief,supply_date,retrieval_method,original_download_date=None):
  from research_bridge import OWNER_TRANSCRIPT_PROVENANCE,validate_owner_transcript_transfer
  _,record=read_brief(root,brief);ready=evaluate(record,Path(root))
  need(ready['ready_for_research_review'],'Complete the selected owner transcript comparison first')
@@ -215,7 +215,8 @@ def owner_provenance(root,brief,received_date,retrieval_method):
  for v in record['youtube_audit']['videos']:
   t=v['transcript']
   rows.append({'video_id':v['video_id'],'video_url':v['url'],'title':v['title'],
-               'retrieval_method':retrieval_method,'date':received_date,
+               'retrieval_method':retrieval_method,'supply_date':supply_date,
+               'original_download_date':original_download_date,
                'transcript_file':t['evidence']['file'],'sha256':t['evidence']['sha256']})
  doc={'schema':'ledger.owner-transcript-provenance.v1','run_key':run_key,'origin':'owner_supplied','transcripts':rows}
  raw=(json.dumps(doc,ensure_ascii=False,indent=2)+'\n').encode()
@@ -236,7 +237,10 @@ def main(argv=None):
   if cmd=='select':x.add_argument('--selection',required=True)
   if cmd in {'import-transcript','bind-comparison'}:x.add_argument('--file',required=True)
   if cmd=='import-transcript':x.add_argument('--video-id',required=True);x.add_argument('--language',required=True);x.add_argument('--owner-supplied',action='store_true',help='Declare actual user-provided full file; never generated/downloaded captions')
-  if cmd=='owner-provenance':x.add_argument('--date',required=True,help='Actual owner-supply date (YYYY-MM-DD)');x.add_argument('--retrieval-method',required=True,help='Actual owner-declared retrieval method')
+  if cmd=='owner-provenance':
+   x.add_argument('--supply-date','--date',dest='supply_date',required=True,help='Date the owner supplied the transcript to the kit (YYYY-MM-DD), NOT the original download date')
+   x.add_argument('--original-download-date',default=None,help='Owner-stated original download date (YYYY-MM-DD), or exactly unknown (owner-stated); omit if not stated')
+   x.add_argument('--retrieval-method',required=True,help='Actual owner-declared retrieval method')
  a=p.parse_args(argv)
  try:
   root=Path(a.project).resolve()
@@ -244,7 +248,7 @@ def main(argv=None):
   elif a.command=='select':d=select(root,a.brief,a.selection)
   elif a.command=='import-transcript':d=import_transcript(root,a.brief,a.video_id,a.file,a.language,a.owner_supplied)
   elif a.command=='bind-comparison':d=bind_comparison(root,a.brief,a.file)
-  else:d=owner_provenance(root,a.brief,a.date,a.retrieval_method)
+  else:d=owner_provenance(root,a.brief,a.supply_date,a.retrieval_method,a.original_download_date)
  except (OSError,ValueError,KeyError,TypeError,UnicodeError)as e:d=result('BLOCKED_INVALID_RESEARCH_EVIDENCE',reason=str(e))
  print(json.dumps(d,ensure_ascii=False,indent=2));return 0 if d['ready_for_research_review'] else 2
 if __name__=='__main__':sys.exit(main())

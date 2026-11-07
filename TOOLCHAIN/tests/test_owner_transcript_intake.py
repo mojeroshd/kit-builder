@@ -1,5 +1,7 @@
 """Offline owner-provenance intake and full research-package gate regression tests."""
 import copy
+import contextlib
+import io
 import json
 import os
 import sys
@@ -100,6 +102,39 @@ class OwnerTranscriptIntake(unittest.TestCase):
         S.owner_provenance(helper.root,'brief.md','2026-01-01','owner copied from YouTube Show transcript')
         self.assertEqual(first,(helper.root/B.OWNER_TRANSCRIPT_PROVENANCE).read_bytes())
         with self.assertRaisesRegex(ValueError,'differs'):S.owner_provenance(helper.root,'brief.md','2026-01-02','owner copied from YouTube Show transcript')
+    def test_known_supply_date_and_owner_stated_unknown_download(self):
+        helper=subtitle_fixture.OwnerSubtitleStop('runTest');helper.setUp();self.addCleanup(helper.doCleanups);helper.ready()
+        (helper.root/'PROJECT.json').write_text(json.dumps({'run_key':self.f['key']}))
+        d=S.owner_provenance(helper.root,'brief.md','2026-01-01','owner used a personal script',original_download_date='unknown (owner-stated)')
+        row=json.loads((helper.root/B.OWNER_TRANSCRIPT_PROVENANCE).read_text())['transcripts'][0]
+        self.assertEqual(row['supply_date'],'2026-01-01')
+        self.assertEqual(row['original_download_date'],'unknown (owner-stated)')
+        self.assertNotIn('date',row)
+        self.assertEqual(d['transcript_evidence']['transcripts'][0],row)
+    def test_explicit_dates_validate_without_weakening_other_gates(self):
+        p=copy.deepcopy(self.provenance);row=p['transcripts'][0]
+        row['supply_date']=row.pop('date');row['original_download_date']='unknown (owner-stated)'
+        def inspect(document):
+            fs=self.owner_files();fs[B.OWNER_TRANSCRIPT_PROVENANCE]=json.dumps(document).encode();self.manifest(fs)
+            return B.inspect_payload(fs)
+        self.assertEqual(inspect(p)['transcript_evidence']['transcripts'][0]['original_download_date'],'unknown (owner-stated)')
+        for value in (None,'2025-12-31'):
+            row['original_download_date']=value;inspect(p)
+        for value in ('unknown','2025-02-30',42):
+            row['original_download_date']=value
+            with self.subTest(download=value), self.assertRaises(ValueError):inspect(p)
+        row['original_download_date']='unknown (owner-stated)';row['supply_date']='not a date'
+        with self.assertRaises(ValueError):inspect(p)
+        del row['original_download_date']
+        with self.assertRaises(ValueError):inspect(p)
+    def test_provenance_help_distinguishes_supply_and_download_dates(self):
+        output=io.StringIO()
+        with contextlib.redirect_stdout(output), self.assertRaises(SystemExit) as stopped:
+            S.main(['owner-provenance','--help'])
+        self.assertEqual(stopped.exception.code,0)
+        help_text=' '.join(output.getvalue().split())
+        for value in ('--supply-date','--date','--original-download-date','NOT the original download date','unknown (owner-stated)'):
+            self.assertIn(value,help_text)
     def test_bound_owner_pack_is_not_reported_as_native(self):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td); pack=root/'pack.zip'
