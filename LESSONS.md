@@ -217,3 +217,5 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L211 (studio,caption,timing): A proposed joint fade extending the last caption after its cue was refused by the existing every-frame caption gate, while a previous empty-plate fade had left text and background disappearing at different times.
 - L212 (studio,composition,poster): Removing poster side clipping with exact fit-width cover and vertical tilt still left a bottom-edge repayment line below a fixed lower caption and cut some heads at the top near the end.
 - L213 (documentation): Agents rebuilt existing visual work because the journal recorded mistakes but no maintained catalog indexed reusable templates and skills.
+- L214 (studio,document,composition): A lean document attempt stopped at the resolution check after treating a previous document's 1.2× push as a locked owner decision.
+- L215 (studio,credits,delivery): A hard-coded photo institution end card would have misattributed a new document video sourced from a different institution.
