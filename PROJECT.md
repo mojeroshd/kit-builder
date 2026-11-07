@@ -26,7 +26,7 @@ A repeatable kit: the owner gives a topic and the four Phase 1 approvals; the ki
 
 ## Current step
 
-3 — Rehearsal 03: the owner approved the original six-sentence script, EDITORIAL_TEST, research brief, and the corrected ledger plus unchanged text for Text Lock. The real EpisodePack bound to the corrected ledger, the generated owner packet matched the displayed preview byte for byte, and the fresh full owner review passed. The audio-plan task stopped at preflight because the Gemini and Groq credentials are absent (friction 125); Text Lock has not been issued, and no export, audio plan, synthesis or ASR was started. The next owner stop after the missing credentials and authorized preparation is the exact audio plan. See the task ledger and [Decisions](docs/ADVISOR_HANDOFF.md).
+3 — Rehearsal 03: the owner approved the six-sentence script, EDITORIAL_TEST, research brief, corrected ledger and Text Lock. The real EpisodePack was bound and the Text Lock issued; the locked narration was exported and both stage checkpoints were uploaded and hash-verified privately. The owner supplied the missing credentials (friction 125), but Groq models-list returned HTTP 403 (`error code: 1010`); the task stopped as requested (friction 126). No exact audio plan, synthesis or ASR was made. Resume only after resolving the provider access issue; the next owner decision remains the exact audio plan. See the task ledger and [Decisions](docs/ADVISOR_HANDOFF.md).
 
 ## Backlog
 
