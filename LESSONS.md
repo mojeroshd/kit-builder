@@ -212,3 +212,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L206 (studio,photo,evidence): Actual Library of Congress place and date fields for period Liberty Loan records were rejected by the existing photo evidence predicate or display formatter despite matching the holding institution's JSON.
 - L207 (studio,render,frame-inspection): A Remotion frame-zero caption measurement reported a false unsafe position even though later frames had stable geometry.
 - L208 (studio,delivery,provenance): The lean source-URL gate verified URLs in video credits while the newly approved delivery rule required those URLs in release notes.
+- L209 (studio,render,caption-contrast): A 65% translucent caption plate with the previous ivory foreground failed the existing contrast gate against a white background before video rendering.
