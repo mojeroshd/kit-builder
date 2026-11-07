@@ -206,3 +206,6 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L200 (sandbox,setup): Fresh sandboxes repeatedly lost time on token handling, Git identity, missing branches, paths, credentials and dependency placement.
 - L201 (sandbox,invocation): A bootstrap for a nondefault workspace printed a scoped Git command that silently selected the default workspace.
 - L202 (phase1,consent): Combining four Phase 1 owner approvals into two messages encounters circular or unavailable exact hashes.
+- L203 (phase1,consent,handoff): An automatic v3 export approval accepted a changed visual-intent draft after listening but before its first shots-hash snapshot.
+- L204 (phase1,consent,audio): A v3 automatic audio-plan approval accepted a visual-intent change made after the shot-bound Text Lock and before listening.
+- L205 (phase1,consent,restore,sandbox): Deriving export and audio-plan approvals from Text Lock and listening was attempted and stopped: the shots hash included timing that does not exist at Text Lock; a visual_intent change after Text Lock still passed the audio-plan helper; removing the post-restore consent gate and per-run request caps was blocked by the platform review; sandbox snapshot rollbacks lost local commits. The four hash-chained approvals stay until a design closes all of these.
