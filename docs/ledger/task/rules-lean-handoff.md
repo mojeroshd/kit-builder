@@ -26,3 +26,12 @@ Research and verification: Kit Builder's private `rehearsal-02-handoff-v3` and S
 Documentation step: the exact advisor and S50 text was added, the conflicting old-path clauses were marked, C15 and C30 were replaced with the exact standing-provider wording, and K06 remains unchanged. Documentation test: 6 tests, OK. Marker/text check: PASS. EP2 offline rebuild: PASS, SHA-256 `05b3d4266481a1e1ee9cdd79476f34033e067dd630caf672c441ea238d4e40a4`. Acceptance and legacy comparison still required before merge.
 
 The README's older instruction to request a quota approval was reconciled with the standing provider decision without changing the executable gate: the agent chooses the numeric value, and the README explicitly says to stop rather than bypass an incompatible existing approval requirement. The handoff names the four approvals and labels the translated owner preferences as owner-reported. Initial full checks at `9782d64`: acceptance 638 tests, 0 failures, 0 errors, 0 skipped; main and branch legacy each 1268 tests, 2 failures, 89 errors, 0 skipped, 91 failure IDs, 0 new IDs. Final checks follow these documentation-only edits.
+
+## Final verification
+
+- Documentation/rules handoff changes: `6918f41`; append-only lesson L208: `9782d64`; README and handoff clarification: `30b24c9`.
+- Exact A14, A15, A16 and S50 text, exact provider wording in C15/C30, unchanged K06 synthesis limit and old-path markers: PASS. No provider or consent code changed.
+- Documentation test: 6 tests OK. EP2 offline rebuild: PASS; SHA-256 `05b3d4266481a1e1ee9cdd79476f34033e067dd630caf672c441ea238d4e40a4`.
+- Final acceptance on `30b24c9`: 638 tests, 0 failures, 0 errors, 0 skipped; 24/24 suites; pinned EP2 rebuild PASS.
+- Full legacy comparison with unchanged main `6386860`: 1268 tests, 2 failures, 89 errors, 0 skipped on both; 91 failure IDs on each; 0 new or resolved IDs. One suite-level import error is compared as a suite-level failure ID.
+- Release notes source-URL gate mismatch, actual account free-tier limits, numeric grant interface and second lean video remain open as stated in the handoff. No live provider call, render, publication or licence determination was performed.
