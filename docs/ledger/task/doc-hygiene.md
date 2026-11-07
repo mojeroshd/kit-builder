@@ -610,3 +610,10 @@ The following files are conservatively protected by the reason shown. Package/so
 | `tests/fixtures/ep2/PLATE_CATALOG.txt` | test fixture |
 | `tests/fixtures/kreuger/01_SCRIPT.md` | test fixture |
 | `tests/fixtures/kreuger/AUDIO_HANDOFF/NARRATION_SCRIPT.txt` | test fixture |
+
+## Final checks on implementation commit
+
+- Implementation commit `adc6d8069761a6e446fd57943d62b4afd5307602` was pushed. Extended documentation test: 6 PASS. `PROTECTED_DIFF_PROOF: 258 protected guidance/data files checked, 0 changed`; the only source changes are `AGENTS.md`, `PROJECT.md`, `TOOLCHAIN/tests/test_rules_docs.py`, `docs/TOOLCHAIN_HISTORY.md` and this ledger. No frozen producer source, contract, fixture, package member or pin was changed.
+- EP2 offline rebuild: PASS, 19,633,404 bytes, SHA-256 `05b3d4266481a1e1ee9cdd79476f34033e067dd630caf672c441ea238d4e40a4`; historical comparison PASS (34 identical entries); exported with one existing gap.
+- Acceptance: 646 tests, 0 failures/errors/skips, 25 suites passed; same-main legacy comparison: 1276 tests and 91 failure IDs on each side, 0 new, 0 removed; both have 2 failures and 89 errors. Existing legacy debt remains visible.
+- Only this results ledger changes after the full tests; repeat documentation and EP2 checks before merging. No protected-file modification, deletion, archive move, real project export or publication.
