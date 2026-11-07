@@ -1,0 +1,18 @@
+# Rules and advisor handoff: blocked discovery
+
+## Goal and plan
+
+Apply the owner-approved lean-render and advisor rule changes, reconcile provider budget wording and update the advisor handoff. Branch from `main`, push first, run the documentation test and EP2 rebuild before every commit and push, then run acceptance and compare legacy failure IDs to main before any merge.
+
+## Discovery and blocker
+
+- Fresh bootstrap passed. Kit Builder `main` was fast-forwarded to `638686000d41b70bff3a82905481356a313848b9`; checkout realpath `/data/kit-sandbox/kit-builder`.
+- Branch `task/rules-lean-handoff` was created from that main and pushed first. EP2 offline rebuild matched `05b3d4266481a1e1ee9cdd79476f34033e067dd630caf672c441ea238d4e40a4`.
+- The current owner explicitly approved the S50 rule, advisor rules and removing per-run provider caps. The existing Phase 1 code requires bounded consent and request ceilings: `front_audio.py` requires a positive ASR maximum and refuses a plan exceeding it; `front_research.py` requires a fresh quota-unit grant covering its configured reservation. README directs the operator to obtain bounded consent.
+- Previously, platform review declined changing a provider request maximum to `None`; that change was not executed. The prior task ledger on the retained `task/content-approvals` branch records the decision: `docs/ledger/task/content-approvals.md`, section containing “Platform review declined”. Journal L205 also records the block. Do not bypass the declined boundary through a different implementation or silently document unbounded operation as working.
+- The new request and prior platform decision require a compatible, platform-permitted design before unbounded provider behavior can be implemented. No provider requests were made. No rule, handoff, runtime or consent-control changes were made, and this branch is not ready to merge.
+- Main legacy baseline: 1268 tests, 2 failures, 89 errors, 0 skipped; no branch comparison has yet been made.
+
+## Next step
+
+Resolve the platform boundary without bypassing it; then perform the requested rule and handoff work, preserve the four separate Phase 1 approvals and K06 synthesis limit, run all requested tests and merge only after the full definition of done passes.
