@@ -224,3 +224,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L218 (test,consent,sandbox): A broad no-consent instruction stopped the standing acceptance tests and left a temporary guard directory when the legacy runner was interrupted.
 - L219 (research): A generic YouTube page extraction intended to verify video metadata unexpectedly returned transcript-like text, despite the owner-supplied transcript workflow.
 - L220 (research,transcript): An accurate quote reconstructed from repeated rolling VTT captions was rejected as absent by the transcript comparison gate.
+- L221 (research,transcript): An owner-provenance date was misread as a download date even though the original download date was unknown.
