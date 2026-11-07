@@ -16,3 +16,11 @@ Apply the owner-approved lean-render and advisor rule changes, reconcile provide
 ## Next step
 
 Resolve the platform boundary without bypassing it; then perform the requested rule and handoff work, preserve the four separate Phase 1 approvals and K06 synthesis limit, run all requested tests and merge only after the full definition of done passes.
+
+## Continuation after owner decision
+
+The owner kept provider caps in code and supplied exact new provider, S50 and advisor rule wording. No provider or consent code was changed. `front consent --quota-units` and `front_research.run` still require a numeric quota grant covering the run reservation; `front_audio.auto_plan` still includes a positive ASR ceiling in the exact owner-approved plan. These paths are recorded as open work in the handoff rather than changed in this task. Default caps and account-specific provider free-tier daily limits were not independently verified as equal.
+
+Research and verification: Kit Builder's private `rehearsal-02-handoff-v3` and Studio's private `test-rehearsal-02-lean` releases exist. No `test-rehearsal-02-lean2` release or remote `task/lean-render-2` branch was found; the round-2 prompt and owner feedback are owner-reported. Studio `task/photo-template` is at `630ed3f`, not an ancestor of main, and records a source-label blocker without a video release. Kit Builder `task/content-approvals` is not an ancestor of main. The current lean URL check verifies video credits; the first release notes do list sources, but checking the notes remains an S50 delivery gap. The handoff records this without changing Studio code.
+
+Documentation step: the exact advisor and S50 text was added, the conflicting old-path clauses were marked, C15 and C30 were replaced with the exact standing-provider wording, and K06 remains unchanged. Documentation test: 6 tests, OK. Marker/text check: PASS. EP2 offline rebuild: PASS, SHA-256 `05b3d4266481a1e1ee9cdd79476f34033e067dd630caf672c441ea238d4e40a4`. Acceptance and legacy comparison still required before merge.

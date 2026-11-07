@@ -90,6 +90,10 @@ copies. Old packages remain historical references, not live projects.
 
 ## New topic: Phase 1, start to handoff
 
+Current implementation note: numeric quota grants and the audio plan request ceiling
+are still required by code. Their interaction with the standing provider decision is
+open work in `docs/ADVISOR_HANDOFF.md`; do not bypass the existing controls.
+
 Run from the repository root. Replace every example variable and prepare the
 actual input files; these are not commands that invent research, reviews, or
 consent. Each shot matches one sentence and each timed span is at most 30 seconds. Inspect `python3 -B TOOLCHAIN/run.py --help`, `python3 -B
