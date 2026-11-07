@@ -12,7 +12,7 @@ Red reproduction without modifying the checkout: the current `inspect_markdown` 
 
 A path, basename and SHA-256 search across tracked files found no literal reference to `docs/audit/cleanup-regressions.txt` (736 bytes; last commit `3e70d5c241b213a6dc3325ebc50e54af03fb62d0`); however it is evidence for the six cleanup regressions reported in `docs/CLEANUP.md`. No removal or test without it has established that it is unreferenced in use, so it is not presented as a proven deletion candidate. No deletion candidates are proven; no files were deleted or archived.
 
-Same-main legacy baseline: 1276 tests, 2 failures, 89 errors, no skips, 45 suites, 25 passed. The documentation/EP2/acceptance and same-main comparison for the requested changes are not run because those changes are blocked. Existing L184/L187 already cover structural classification and full checkout discovery; no duplicate lesson.
+Same-main legacy baseline: 1276 tests, 2 failures, 89 errors, no skips, 45 suites, 25 passed. On partial inventory-only commit `38c1a9644b5b12911c46e2dda29b85d3fa6683fc`, documentation: 6 PASS; EP2 rebuild PASS, SHA-256 `05b3d4266481a1e1ee9cdd79476f34033e067dd630caf672c441ea238d4e40a4`, 19,633,404 bytes, historical comparison PASS (34 identical entries), with one existing gap; acceptance 646 tests, 0 failures/errors/skips, 25 suites passed. Same-main legacy comparison: 1276 tests and 91 failure IDs on both sides, zero new or removed (2 failures, 89 errors on each). These results are only for the partial inventory, not the requested classifier/roadmap changes. Existing L184/L187 already cover structural classification and full checkout discovery; no duplicate lesson.
 
 ## Starting tracked inventory
 
