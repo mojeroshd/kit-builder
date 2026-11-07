@@ -6,7 +6,7 @@ ACCEPTED = {
     'tests/test_rules_docs.py': (5, 'c3be8fc786d50cd6b7329bac3fe60627fca544979bdb9fc3bbb2621aa85236cb'),
     'tests/test_handoff_v3_export.py': (15, 'd2e4620d58aa47079874f81ee5ae1304504801b879782fee9ffbc271932ce1c3'),
     'tests/test_handoff_v3.py': (14, '886c411e9091c5f82dce3afdc825981db403b0ac69c42f016b8ef7b590775672'),
-    'tests/test_owner_transcript_intake.py': (15, 'b1fd0e709ab551be37fc657023281ed4eaefc3c43d8bfdeaf50fc8bf25183d17'),
+    'tests/test_owner_transcript_intake.py': (18, '11bf7573a4551bac34814ac5e44bfabb909424e6170049d369f163d817cbfbaf'),
     'tests/test_auto_audio_route.py': (8, 'a31bf580e70c7b12d3c57596628929acecfdd8a9436d4835d7cc029e1c801927'),
     'tests/test_audioflow_existing_audio.py': (92, '146b40a3640bbb78d64fecb2eea76244e55b1922c5da777bda3d6d6a936d40a3'),
     'tests/test_demand_first.py': (50, '42b27a8f32193a7dc05ba1eaa6dd422edcad652382010817b5703b70f4783994'),

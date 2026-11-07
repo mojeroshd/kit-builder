@@ -403,23 +403,35 @@ def validate_owner_transcript_transfer(files, run_key, coverage, gate, audit):
     ids = [row.get('video_id') for row in rows]
     need(all(isinstance(i, str) for i in ids), 'Owner transcript video identity required')
     need(len(set(ids)) == len(ids) and set(ids) == set(by_id), 'Owner transcript video inventory mismatch')
-    fields = {'video_id', 'video_url', 'title', 'retrieval_method', 'date', 'transcript_file', 'sha256'}
+    common = {'video_id', 'video_url', 'title', 'retrieval_method', 'transcript_file', 'sha256'}
+    legacy_fields = common | {'date'}  # Existing v1 records: date means owner supply date.
+    explicit_fields = common | {'supply_date', 'original_download_date'}
     for row in rows:
-        need(set(row) == fields, 'Owner transcript provenance fields missing or unexpected')
+        need(set(row) in (legacy_fields, explicit_fields), 'Owner transcript provenance fields missing or unexpected')
         video = by_id[row['video_id']]
         transcript = video['transcript']
         need(row['video_url'] == video['url'] and row['title'] == video['title'],
              'Owner transcript video metadata mismatch')
         need(text(row['retrieval_method']) and len(row['retrieval_method']) <= 300,
              'Owner transcript retrieval method required')
-        need(isinstance(row['date'], str) and re.fullmatch(r'\d{4}-\d{2}-\d{2}', row['date']),
-             'Owner transcript date must be an ISO calendar date')
+        supply_date = row['date'] if set(row) == legacy_fields else row['supply_date']
+        need(isinstance(supply_date, str) and re.fullmatch(r'\d{4}-\d{2}-\d{2}', supply_date),
+             'Owner transcript supply date must be an ISO calendar date')
         try:
-            observed = date.fromisoformat(row['date'])
+            observed = date.fromisoformat(supply_date)
         except (TypeError, ValueError):
-            raise ValueError('Owner transcript date must be an ISO calendar date')
+            raise ValueError('Owner transcript supply date must be an ISO calendar date')
         need(observed <= (datetime.now(timezone.utc) + timedelta(days=1)).date(),
-             'Owner transcript date cannot be in the future')
+             'Owner transcript supply date cannot be in the future')
+        if set(row) == explicit_fields:
+            downloaded = row['original_download_date']
+            if downloaded is not None and downloaded != 'unknown (owner-stated)':
+                need(isinstance(downloaded, str) and re.fullmatch(r'\d{4}-\d{2}-\d{2}', downloaded),
+                     'Original download date must be ISO, unknown (owner-stated), or null')
+                try:
+                    date.fromisoformat(downloaded)
+                except (TypeError, ValueError):
+                    raise ValueError('Original download date must be ISO, unknown (owner-stated), or null')
         need(transcript['supplied_by'] == 'owner'
              and row['transcript_file'] == transcript['evidence']['file']
              and row['sha256'] == transcript['evidence']['sha256']

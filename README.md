@@ -158,12 +158,13 @@ python3 -B TOOLCHAIN/run.py project record "$PROJECT" --file "$EDITORIAL_DECISIO
    gate and provenance when actually available, or the explicit owner-supplied
    transcript provenance route below. Never fabricate or relabel a native gate.
    After the owner-supplied transcript comparison is bound, record the actual
-   owner-declared retrieval method and date (not an inferred source):
+   owner-declared retrieval method and supply date (when the owner gave the file to the kit, not the original download date):
 
 ```sh
-python3 -B TOOLCHAIN/run.py research owner-provenance "$PROJECT" --brief "$BRIEF" --date YYYY-MM-DD --retrieval-method 'owner copied from YouTube Show transcript'
+python3 -B TOOLCHAIN/run.py research owner-provenance "$PROJECT" --brief "$BRIEF" --supply-date YYYY-MM-DD --retrieval-method 'owner copied from YouTube Show transcript'
 ```
 
+   Use the exact value `unknown (owner-stated)` for `--original-download-date` only if the owner says it is unknown; quote it in the shell. Omit that option if not stated. The legacy `--date` option is an alias for the supply date.
    Carry `evidence/transcripts/OWNER_TRANSCRIPT_PROVENANCE.json` and the referenced
    exact transcript files into the pack. Put `Transcript origin: owner_supplied`
    in Validation and HANDOFF_README. The manifest binds the declared origin,

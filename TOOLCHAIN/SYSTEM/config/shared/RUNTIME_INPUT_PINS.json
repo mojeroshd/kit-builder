@@ -21,8 +21,8 @@
         "bytes": 29280
       },
       "TOOLCHAIN/RULES/reference/research/EPISODE_PACK_CONTRACT.md": {
-        "sha256": "d15ac3fc7a803ff4102433f5fb7de138b067db7897406cb1291fde0d36c842f8",
-        "bytes": 16447
+        "sha256": "950d3a38b89ab0e721ed375d8dd211fd93df46e7b37603b4078604136ff653f0",
+        "bytes": 17713
       },
       "TOOLCHAIN/RULES/reference/research/PROJECT_MEMORY/ARTIFACT_INDEX.md": {
         "sha256": "cfe4f7844318dd5d5027c7606868e0f05e79ec83c35d768d4edc208e60fd5e1a",
@@ -401,12 +401,12 @@
         "bytes": 16717
       },
       "TOOLCHAIN/SYSTEM/scripts/python/research_bridge.py": {
-        "sha256": "781d2d769d4c51355b5cf26aea62dbf97817d7b6199c130681e1896bd1cb1e7f",
-        "bytes": 43156
+        "sha256": "61407aad52b19c91b2c4865ffb03c727d4b40ca0135cd06f52d48d6b5e56936e",
+        "bytes": 48626
       },
       "TOOLCHAIN/SYSTEM/scripts/python/research_stage.py": {
-        "sha256": "c3b761c316eba5f2428352945ee90e2442ed98aeb770ea5cdbabd735ed816b70",
-        "bytes": 18250
+        "sha256": "bc3cd3b51ff85b99d3dffa28de87650f7535c859e61c702930c03425548a1abf",
+        "bytes": 20937
       }
     },
     "audio": {
@@ -1929,8 +1929,8 @@
         "bytes": 2954
       },
       "TOOLCHAIN/RULES/research-story.md": {
-        "sha256": "0145b93e5c6ef794072d6a97d1ff19090f74b95248b8740c28bd2823d7e4cbe4",
-        "bytes": 27083
+        "sha256": "187cf0c0f4e0aeaa67217385d69fe67e9056afc102215c4cb25246fd94f46009",
+        "bytes": 28104
       },
       "TOOLCHAIN/RULES/review/final-qa.md": {
         "sha256": "2e511157158d849c7120b0f6c893a754a23e794e768fc29c7b9bfc0cf10f2ee6",
