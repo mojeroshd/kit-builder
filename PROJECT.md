@@ -22,6 +22,8 @@ A repeatable kit: the owner gives a topic and the four Phase 1 approvals; the ki
 4. **LATER — First public episode.** Confirm the Remotion licence for a single person and obtain owner publication approval. Done criterion: the owner has a publish-ready file plus three title/thumbnail pairings. Evidence: [K24 and approval rules](docs/RULES.md) and [Decisions](docs/ADVISOR_HANDOFF.md). No public publication is authorized here.
 5. **LATER — Routine production.** Follow the same path for each episode; fewer owner stops only with a safe design (L202). Done criterion: the same path is repeatable per episode without bypassing approvals. Evidence: [experience journal, L202](TOOLCHAIN/RULES/experience-journal.jsonl) and [Decisions](docs/ADVISOR_HANDOFF.md).
 
+6. **DONE — Repository hygiene (meta).** Done criterion: inventory Markdown and text guidance, classify it with checks, and preserve protected files without deletion. Evidence: [hygiene task ledger](docs/ledger/task/doc-hygiene.md) and [historical guidance notice](docs/TOOLCHAIN_HISTORY.md).
+
 ## Current step
 
 2d — Map: search the Studio catalog first, then pursue one owner- and Gemini-reviewed test video.

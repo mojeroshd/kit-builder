@@ -13,10 +13,11 @@ ROOT = Path(__file__).resolve().parents[2]
 JOURNAL = ROOT / 'TOOLCHAIN/RULES/experience-journal.jsonl'
 INDEX = ROOT / 'LESSONS.md'
 
-# Exact paths are deliberate: every newly introduced Markdown file requires review.
+# Exact paths are deliberate: every newly introduced guidance file requires review.
 CLASSIFICATION = {
     'AGENTS.md': ('entry', 'agent entry'),
     'APPROVALS.md': ('history', 'decision history'),
+    'CHANNEL_CONCEPT_EN.txt': ('history', 'protected historical channel concept'),
     'CURRENT_STATE.md': ('history', 'dated project state'),
     'HANDOFF_SPEC.md': ('active', 'contract'),
     'KB_PLAYBOOK.md': ('pointer', 'old operating rules'),
@@ -28,6 +29,20 @@ CLASSIFICATION = {
     'START_HERE_FA.md': ('pointer', 'agent entry pointer'),
     'STATUS.md': ('pointer', 'old status'),
     'TOOLCHAIN/SYSTEM/contracts/VERSIONS.md': ('active', 'contract version status'),
+    'TOOLCHAIN/RULES/experience-journal.jsonl': ('journal', 'active lesson journal'),
+    'TOOLCHAIN/RULES/agent-practice-license.txt': ('data', 'license text'),
+    'TOOLCHAIN/SYSTEM/assets/research/TOOLS/youtube-outlier-research-v1.10.1/requirements.txt': ('data', 'dependency list'),
+    'TOOLCHAIN/SYSTEM/assets/shared/skills/explanatory-motion-examples/filetype-sort/LICENSE-LUCIDE.txt': ('data', 'license text'),
+    'TOOLCHAIN/SYSTEM/assets/shared/skills/typography-kit/public/fonts/manrope-OFL.txt': ('data', 'license text'),
+    'TOOLCHAIN/SYSTEM/assets/shared/skills/typography-kit/public/fonts/spacegrotesk-OFL.txt': ('data', 'license text'),
+    'TOOLCHAIN/requirements-publication.txt': ('data', 'dependency list'),
+    'docs/TEST_RUN.txt': ('data', 'historical test output'),
+    'docs/audit/cleanup-regressions.txt': ('data', 'historical test output'),
+    'docs/evidence/handoff-v3-consent-red/output.txt': ('data', 'historical test output'),
+    'docs/evidence/handoff-v3-consent-scope-red/output.txt': ('data', 'historical test output'),
+    'docs/evidence/handoff-v3-coverage-red/output.txt': ('data', 'historical test output'),
+    'docs/evidence/handoff-v3-minimal-red/output.txt': ('data', 'historical test output'),
+    'docs/evidence/handoff-v3-red/output.txt': ('data', 'historical test output'),
     'docs/TOOLCHAIN_HISTORY.md': ('history', 'Toolchain historical-location notice'),
     'docs/ADVISOR_HANDOFF.md': ('active', 'status'),
     'docs/ADVISOR_QUEUE.md': ('history', 'historical prompt queue'),
@@ -65,7 +80,7 @@ ACTIVE_ROLE_PATHS = {'setup and commands': 'README.md', 'creative direction': 'd
                      'pins': 'docs/BASELINES.md', 'roadmap': 'PROJECT.md',
                      'contract version status': 'TOOLCHAIN/SYSTEM/contracts/VERSIONS.md'}
 ACTIVE_ROLES = set(ACTIVE_ROLE_PATHS)
-CATEGORIES = {'entry', 'active', 'pointer', 'history', 'generated', 'rules', 'fixture', 'contract'}
+CATEGORIES = {'entry', 'active', 'pointer', 'history', 'generated', 'rules', 'fixture', 'contract', 'data', 'journal'}
 
 # Location-wide policies apply to all descendants. The notice is outside the
 # packaged Toolchain tree so it cannot become a package member or alter it.
@@ -76,7 +91,12 @@ LOCATION_RULES = (
     ('TOOLCHAIN/', 'history', 'historical implementation material'),
     ('docs/ledger/', 'history', 'historical task ledger'),
 )
-HISTORY_NOTICES = {'TOOLCHAIN/': 'docs/TOOLCHAIN_HISTORY.md'}
+HISTORY_NOTICES = {'TOOLCHAIN/': 'docs/TOOLCHAIN_HISTORY.md',
+                   'CHANNEL_CONCEPT_EN.txt': 'docs/TOOLCHAIN_HISTORY.md'}
+
+
+def location_covers(name, location):
+    return name.startswith(location) if location.endswith('/') else name == location
 
 
 def classify(name, classification):
@@ -96,7 +116,7 @@ def inspect_markdown(root):
     for directory, subdirs, files in os.walk(root, followlinks=False):
         subdirs[:] = [d for d in subdirs if d != '.git' and not (Path(directory) / d).is_symlink()]
         for name in files:
-            if name.lower().endswith('.md'):
+            if name.lower().endswith(('.md', '.markdown', '.txt', '.text', '.rst', '.adoc', '.asciidoc', '.org', '.jsonl')):
                 found.append((Path(directory) / name).relative_to(root).as_posix())
     return sorted(found)
 
@@ -121,7 +141,7 @@ def document_errors(name, category, role, text):
         if len(text) > 1000 or not any(target in text for target in (*ENTRY_PATHS, SOURCES[0])):
             errors.append('Pointer must be short and target an entry or rules: ' + name)
     elif category == 'history':
-        if not any(name.startswith(prefix) and cat == 'history' for prefix, cat, _ in LOCATION_RULES) and not re.match(r'^(?:>\s*)?(?:historical\b|superseded\b)', text, re.I):
+        if not any(location_covers(name, prefix) for prefix in HISTORY_NOTICES) and not name.startswith('docs/ledger/') and not re.match(r'^(?:>\s*)?(?:historical\b|superseded\b)', text, re.I):
             errors.append('History requires an opening notice: ' + name)
     elif category == 'active':
         if role not in ACTIVE_ROLES or not text.startswith(f'> Scope: {role}. Active rules: docs/RULES.md.\n'):
@@ -165,10 +185,12 @@ def review_markdown(root, classification):
     if set(roles) != set(ACTIVE_ROLE_PATHS.items()) or len(roles) != len(ACTIVE_ROLE_PATHS):
         errors.append('Exactly one designated active document per named role is required')
     for prefix, notice in HISTORY_NOTICES.items():
-        if any(name.startswith(prefix) and classify(name, classification)[0] == 'history' for name in files):
+        if any(location_covers(name, prefix) and classify(name, classification) is not None
+               and classify(name, classification)[0] == 'history' for name in files):
             source = root / notice
             if not source.is_file() or not all(word in source.read_text(encoding='utf-8')
-                                               for word in ('Historical', prefix, 'docs/RULES.md', 'AGENTS.md')):
+                                               for word in ('Historical', prefix, 'docs/RULES.md', 'AGENTS.md',
+                                                            'not the active rules')):
                 errors.append('Missing location history notice: ' + prefix)
     for name in files:
         item = classify(name, classification)
@@ -178,8 +200,8 @@ def review_markdown(root, classification):
         if not role.strip() or category not in CATEGORIES:
             errors.append('Invalid classification: ' + name)
             continue
-        if category == 'fixture':
-            continue  # Fixture contents are data and excluded from guidance checks.
+        if category in {'fixture', 'data', 'journal'}:
+            continue  # Data and the independently checked journal are not rule documents.
         text = (root / name).read_text(encoding='utf-8')
         errors.extend(document_errors(name, category, role, text))
         errors.extend(obsolete_guidance_regressions(name, category, role, text))
@@ -219,11 +241,35 @@ class RulesDocumentation(unittest.TestCase):
             (root / 'newfolder').mkdir()
             (root / 'newfolder/new.md').write_text('new', encoding='utf-8')
             self.assertIn('Unclassified: newfolder/new.md', review_markdown(root, {}))
+            for name in ('unclassified.txt', 'unclassified.TXT', 'unclassified.markdown', 'unclassified.text',
+                         'unclassified.rst', 'unclassified.adoc', 'unclassified.asciidoc', 'unclassified.org',
+                         'unclassified.jsonl'):
+                (root / name).write_text('Follow these instructions.', encoding='utf-8')
+                self.assertIn('Unclassified: ' + name, review_markdown(root, {}))
+            protected = root / 'CHANNEL_CONCEPT_EN.txt'
+            protected.write_text('Historical content without an editable header.', encoding='utf-8')
+            labels = {'CHANNEL_CONCEPT_EN.txt': ('history', 'protected historical channel concept')}
+            self.assertIn('Missing location history notice: CHANNEL_CONCEPT_EN.txt', review_markdown(root, labels))
+            notice = root / 'docs/TOOLCHAIN_HISTORY.md'
+            notice.write_text('Historical CHANNEL_CONCEPT_EN.txt docs/RULES.md AGENTS.md', encoding='utf-8')
+            self.assertIn('Missing location history notice: CHANNEL_CONCEPT_EN.txt', review_markdown(root, labels))
+            notice.write_text('Historical CHANNEL_CONCEPT_EN.txt docs/RULES.md AGENTS.md not the active rules', encoding='utf-8')
+            self.assertNotIn('Missing location history notice: CHANNEL_CONCEPT_EN.txt', review_markdown(root, labels))
+            (root / 'history.txt').write_text('Old guidance without a notice', encoding='utf-8')
+            self.assertIn('History requires an opening notice: history.txt',
+                          review_markdown(root, {**labels, 'history.txt': ('history', 'old guidance')}))
+            (root / 'history.txt').write_text('Historical record: old guidance', encoding='utf-8')
+            self.assertNotIn('History requires an opening notice: history.txt',
+                             review_markdown(root, {**labels, 'history.txt': ('history', 'old guidance')}))
         self.assertEqual('history', classify('TOOLCHAIN/arbitrary/new.md', {})[0])
         self.assertEqual('contract', classify('TOOLCHAIN/SYSTEM/contracts/handoff-v2/README.md', {})[0])
         self.assertEqual('fixture', classify('tests/fixtures/any.md', {})[0])
         self.assertEqual('fixture', classify('TOOLCHAIN/tests/fixtures/any.md', {})[0])
         self.assertEqual('generated', classify('TOOLCHAIN/.front-work/new.md', {})[0])
+        self.assertEqual('history', classify('TOOLCHAIN/RULES/unknown.txt', {})[0])
+        self.assertEqual('fixture', classify('tests/fixtures/new.txt', {})[0])
+        self.assertEqual('journal', classify('TOOLCHAIN/RULES/experience-journal.jsonl', CLASSIFICATION)[0])
+        self.assertFalse(location_covers('CHANNEL_CONCEPT_EN.txt.backup', 'CHANNEL_CONCEPT_EN.txt'))
         self.assertIsNone(classify('unexpected/new.md', {}))
         self.assertEqual([], obsolete_guidance_regressions('tests/fixtures/any.md', 'fixture', 'fixture', 'Never write it to a file'))
         self.assertTrue(document_errors('example.md', 'active', 'status',

@@ -8,4 +8,4 @@ Read these sources in order before work:
 2. The whole `TOOLCHAIN/RULES/experience-journal.jsonl` (`LESSONS.md` is its index).
 3. `docs/ADVISOR_HANDOFF.md`.
 
-For repository-specific setup and commands, use its README.
+For repository-specific setup and commands, use its README. Historical guidance, including protected `CHANNEL_CONCEPT_EN.txt`, is scoped in `docs/TOOLCHAIN_HISTORY.md` and is not active rules.

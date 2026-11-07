@@ -335,3 +335,278 @@ Counts: active=7, contract=3, entry=2, fixture=4, generated=1, historical test o
 | `tests/fixtures/ep2/PLATE_CATALOG.txt` | non-guidance data | 3498 | fixture |
 | `tests/fixtures/kreuger/01_SCRIPT.md` | fixture | 11592 | fixture |
 | `tests/fixtures/kreuger/AUDIO_HANDOFF/NARRATION_SCRIPT.txt` | non-guidance data | 8915 | fixture |
+
+## Continuation: owner clarification and final classification
+
+The owner clarified that test protection means fixtures, test data, pins, hash lists, package membership and EP2 fingerprint inputs, not ordinary documents inspected by the documentation test. `PROJECT.md` and the classifier code/test may be edited. Every protected file remains byte-identical. The previous inventory's broad `documentation test reads this file` label is historical and is not by itself a protection under this clarification.
+
+RED: the existing classifier ignored `unclassified.txt` (`Ran 6 tests`, `FAILED (failures=1)`). GREEN: the extended documentation suite `Ran 6 tests`, `OK`, including `.txt`, case variants, `.markdown`, `.text`, `.rst`, `.adoc`, `.asciidoc`, `.org`, `.jsonl`, text-history opening notices, exact-path protected history notices and missing/invalid-notice rejection. The scanner uses explicit data classes for existing licenses, dependency lists and historical test output; fixtures and the independently checked journal are not rule documents. Unknown eligible paths fail classification. The existing location notice for old Toolchain material is reused and extended to cover the pinned root concept file, while `AGENTS.md` points readers to it. Protected files have not been relabelled in place; a reader who bypasses entry instructions and opens one directly may still miss the external notice.
+
+`PROJECT.md` records the meta step as DONE; stage 2d remains the single next active step. `AGENTS.md`, `PROJECT.md`, `TOOLCHAIN/tests/test_rules_docs.py`, the external notice and this ledger are outside the source/package/byte pin lists; `front_acceptance.py` hashes test identities, not test file bytes, and those identities are unchanged. No deletion or archive move; no proven deletion candidate. `docs/audit/cleanup-regressions.txt` has no literal path/basename/hash match but is historical evidence, so not claimed as safely removable. The reusable .txt scanner blind spot and protected-file external notice are recorded here; the journal is protected and cannot be appended under this task's byte-identical instruction (L184/L186/L187 cover the broader test and notice patterns).
+
+Final tracked categories: active=7, contract=3, data=13, entry=2, fixture=8, generated=1, history=270, journal=1, pointer=8, rules=1; total=314; kept protected=258 (overlaps categories). Six additional local generated/cache text documents are classified as generated; these are not tracked source. No unclassified eligible files.
+
+### Kept, protected: final starting-source list
+
+The following files are conservatively protected by the reason shown. Package/source lists are historical profiles; inclusion is not a claim of use by every current profile.
+
+| Path | Reason |
+| --- | --- |
+| `CHANNEL_CONCEPT_EN.txt` | source inventory, package member: runtime, runtime pin, role-byte lock, module hash list |
+| `CURRENT_STATE.md` | runtime pin, role-byte lock, module hash list |
+| `LESSONS.md` | module hash list |
+| `README.md` | runtime pin, role-byte lock, module hash list |
+| `START.md` | source inventory, package member: runtime, runtime pin |
+| `START_HERE_FA.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/PROJECT_MEMORY/CURRENT_STATE.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/README.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/README.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/adaptive-duration.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/agent-practice-license.txt` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/ai1-autonomy.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/alignment-pilot.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/animation.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/audience-selection.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/audio-sync.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/audio-workflow.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/bounded-execution.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/brand.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/channel-concept-en.txt` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/channel-execution.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/client-profiles.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/commercial-motion.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/current-consent.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/delivery.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/execution-hygiene.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/execution-readiness.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/experience-journal.jsonl` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/identity.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/limited-timing-source-transition.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/maintenance-closeout.md` | source inventory, package member: maintenance |
+| `TOOLCHAIN/RULES/maintenance-memory.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/maintenance-release.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/manual-chat.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/motion-routing.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/offline-authoring.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/owner-audio.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/owner-operation/START_FA.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/owner-operation/TECHNICAL_CONTRACT.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/policies.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/production-profiles.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/production-readiness.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/production.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/AI2_VISUAL_EVIDENCE.template.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/CHANNEL_PROFILE.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/EPISODE_SKELETON/README.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/EPISODE_SKELETON/STYLE_KIT.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/EPISODE_SKELETON/public/fonts/README.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/EPISODE_SKELETON/public/sfx/README.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/EPISODE_SKELETON/src/data/timing.json.README.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/GITHUB_ACTIONS_PERSIAN.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/START_PROMPT.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/VISUAL_SIGNATURE.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/semantic/README.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/SKILL.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/emil-motion/animate.SKILL.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/emil-motion/animation-vocabulary.SKILL.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/emil-motion/emil-design-eng.SKILL.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/emil-motion/review-animations.SKILL.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/premium-dark-3d/SKILL.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/SKILL.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-captions/REFERENCE.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-captions/display-captions.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-captions/import-srt-captions.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-captions/transcribe-captions.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-create/REFERENCE.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-create/tailwind.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-create/video-layout.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-docs/REFERENCE.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-interactivity/REFERENCE.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-interactivity/inline-effects.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/REFERENCE.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/cesium/TECHNIQUE.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/cesium/references/3d-data-sources.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/cesium/references/3d-flyover-architecture.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/cesium/references/3d-troubleshooting.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/mapbox/TECHNIQUE.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/mapbox/references/render-stability.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/maplibre/TECHNIQUE.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/maplibre/references/render-stability.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/maptiler/TECHNIQUE.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/maptiler/references/map-data-sources.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/maptiler/references/map-explainer-architecture.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/maptiler/references/map-geo-prep.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/maptiler/references/render-stability.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/static-map/TECHNIQUE.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/3d.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/REFERENCE.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/audio-visualization.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/audio.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/calculate-metadata.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/compositions.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/connected-compositions.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/cropping.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/effects.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/embedding-videos.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/ffmpeg.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/gifs.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/google-fonts.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/html-in-canvas.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/images.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/light-leaks.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/local-fonts.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/lottie.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/measuring-dom-nodes.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/measuring-text.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/motion-blur.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/multi-scene-video.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/parameters.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/sequencing.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/sfx.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/silence-detection.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/text-highlights.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/timing-props.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/timing.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/transitions.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/video-editing.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/voiceover.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-multimedia/REFERENCE.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-multimedia/get-audio-duration.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-multimedia/get-video-dimensions.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-multimedia/get-video-duration.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-render/REFERENCE.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-render/transparent-videos.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-saas/REFERENCE.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-saas/framework.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-saas/player.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-saas/rendering.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-studio/REFERENCE.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-upgrade/REFERENCE.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/production/tools/vendor/typescript/README.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/research/AI1_VISUAL_REVIEW.template.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/research/AUTOMATIC_SPOKEN_QA.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/research/CHANNEL_PROFILE.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/research/Deep_Research.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/research/EPISODE_PACK_CONTRACT.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/research/PROJECT_MEMORY/ARTIFACT_INDEX.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/research/PROJECT_MEMORY/UPDATE_PROTOCOL.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/research/QUERY_ARCHITECT_PROMPT.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/research/START_PROMPT.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/research/TOOLS/Universal_System-v1.3.2/Outlier-to-Audit-Handoff-v1.1.2.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/research/TOOLS/Universal_System-v1.3.2/README_WORKFLOW.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/research/TOOLS/Universal_System-v1.3.2/YouTube-Claim-Library-Controller-v1.1.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/research/TOOLS/Universal_System-v1.3.2/YouTube-Delta-Episode-Research-Runner-v1.2.2.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/research/TOOLS/Universal_System-v1.3.2/YouTube-Gap-Deep-Research-v1.1.3.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/research/TOOLS/Universal_System-v1.3.2/YouTube-Pilot-Fast-Track-v1.0.2.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/research/TOOLS/Universal_System-v1.3.2/YouTube-Post-Publish-Evaluator-v1.0.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/research/TOOLS/Universal_System-v1.3.2/YouTube-Research-to-Series-Architect-v1.2.2.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/research/TOOLS/youtube-content-audit-collector-v1.3.1/CAPABILITY_MATRIX.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/research/TOOLS/youtube-content-audit-collector-v1.3.1/README.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/research/TOOLS/youtube-content-audit-collector-v1.3.1/THIRD_PARTY_NOTICES.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/research/TOOLS/youtube-outlier-research-v1.10.1/MIGRATIONS.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/research/TOOLS/youtube-outlier-research-v1.10.1/README.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/research/VISUAL_SIGNATURE.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/research/skills/premium-dark-3d/SKILL.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/BRAND/README.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/CONTINUE_HERE.template.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/EVIDENCE_TOOLS.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/OWNER_ASSIST.template.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/PIPELINE_GRAPHICS_RULES.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/RED_LINES_CHECKLIST.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/YOUTUBE_ACCESS_POLICY.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/evidence/semantic-studies/README.md` | source inventory, package member: history |
+| `TOOLCHAIN/RULES/reference/shared/skills/CHANNEL_CONSTRAINTS.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/cinematic-motion/SKILL.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion-examples/filetype-sort/README.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion-examples/shape-sort/README.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion-examples/svg-reflow/README.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion-kit/README.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/SKILL.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/audit-binding-contract.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/camera-purpose.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/capture-path-provenance.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/connected-scenes.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/constrained-revisions.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/data-geometry-contract.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/decision-log.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/diagnostics.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/diagram-pattern-adoption.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/editable-presentation.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/entry-connection-readable-tail.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/examples.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/icon-roles.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/image-evidence-workbench.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/map-integrity.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/misreading-tests.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/module-routing.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/native-api-adoption-v1318.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/native-compatibility.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/native-remotion-craft.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/native-svg-effects.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/patterns.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/pre-render-review.prompt.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/qa.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/readiness-and-zoom.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/renderer-fixture-spec.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/research-adoption-v1310.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/research-adoption-v1316.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/research-adoption-v1319.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/research-adoption-v139.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/research-adoption.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/reusable-explanation-workflow.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/runtime-resolution-contract.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/runtime.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/scene-contract.template.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/scene-grammar.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/semantic-asset-provider.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/semantic-pattern-contract.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/source-input-boundary.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/svg-assets.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/tool-adoption-contract.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/visual-verbs.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/svg-flow-kit/README.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/reference/shared/skills/typography-kit/README.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/render-output.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/research-story.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/review/final-qa.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/review/visual-review.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/routine-consent.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/scene-templates.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/scoped-review.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/shared-routing.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/short-runtime-compatibility.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/shots.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/silent-comprehension.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/single-chat-operator.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/story_craft.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/style-brief.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/svg-layout.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/synthetic-local-test.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/thumbnail-policy.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/typography.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/visual-direction.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/workflow.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/RULES/working-recipe.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/START.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/SYSTEM/assets/research/TOOLS/youtube-outlier-research-v1.10.1/requirements.txt` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/SYSTEM/assets/shared/STYLE_REFERENCE/CRAFT_GUIDE.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/SYSTEM/assets/shared/STYLE_REFERENCE/README.md` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/SYSTEM/assets/shared/skills/explanatory-motion-examples/filetype-sort/LICENSE-LUCIDE.txt` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/SYSTEM/assets/shared/skills/typography-kit/public/fonts/manrope-OFL.txt` | source inventory, package member: maintenance |
+| `TOOLCHAIN/SYSTEM/assets/shared/skills/typography-kit/public/fonts/spacegrotesk-OFL.txt` | source inventory, package member: maintenance |
+| `TOOLCHAIN/SYSTEM/contracts/handoff-v1/README.md` | versioned contract |
+| `TOOLCHAIN/SYSTEM/contracts/handoff-v2/README.md` | versioned contract |
+| `TOOLCHAIN/SYSTEM/contracts/handoff-v3/README.md` | versioned contract |
+| `TOOLCHAIN/requirements-publication.txt` | source inventory, package member: runtime, runtime pin |
+| `TOOLCHAIN/tests/GUIDE.md` | source inventory, package member: maintenance |
+| `TOOLCHAIN/tests/SUITE_OWNERSHIP.md` | source inventory, package member: maintenance |
+| `TOOLCHAIN/tests/probe/README.md` | source inventory, package member: maintenance |
+| `TOOLCHAIN/tests/probe/READ_ME_FA.md` | source inventory, package member: maintenance |
+| `tests/fixtures/README.md` | test fixture |
+| `tests/fixtures/ep2/AUDIO_HANDOFF/NARRATION_SCRIPT.txt` | test fixture |
+| `tests/fixtures/ep2/DRAFT_SCRIPT_v2.md` | test fixture |
+| `tests/fixtures/ep2/FRONT/draft-EP2_R2a/script.md` | test fixture |
+| `tests/fixtures/ep2/K25_OWNER_REQUEST.txt` | test fixture |
+| `tests/fixtures/ep2/PLATE_CATALOG.txt` | test fixture |
+| `tests/fixtures/kreuger/01_SCRIPT.md` | test fixture |
+| `tests/fixtures/kreuger/AUDIO_HANDOFF/NARRATION_SCRIPT.txt` | test fixture |
