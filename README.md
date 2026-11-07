@@ -55,6 +55,17 @@ python3 -B TOOLCHAIN/run.py test
 Studio inputs and provider credentials still require their own documented
 verification and approvals; bootstrap does not authorize rendering or release.
 
+The optional no-cost credential check uses the same honest provider transport and
+sends one models-list request, with no retries or audio. Supply the respective key
+in the process environment, never as a command argument:
+
+```sh
+python3 -B scripts/provider_models_check.py gemini --model gemini-3.8-flash-tts
+python3 -B scripts/provider_models_check.py groq --model whisper-large-v3
+```
+
+A models-list success does not establish the account tier or remaining quota.
+
 Acceptance runs the currently registered suites and an offline EP2 rebuild in a temporary copy. It
 verifies the new handoff and compares its SHA-256 and size to the pinned
 document-only baseline in `docs/BASELINES.md`. The original owner-supplied K25

@@ -23,8 +23,8 @@ def _record_http_status(code):
         sink(code)
 
 class ProviderHTTPFailure(Blocked):
-    def __init__(self, code, message):
-        self.code=code; self.provider_message=message
+    def __init__(self, code, message, response_headers=None):
+        self.code=code; self.provider_message=message; self.response_headers=response_headers or {}
         super().__init__('Provider HTTP failure '+str(code)+': '+message+'; no retry or estimated fallback')
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -44,10 +44,11 @@ def product_user_agent():
             return 'kit-builder/'+version
     raise Blocked('Kit release identity missing; no provider request sent')
 
-def request(url,headers,body,timeout=240,max_bytes=128*1024*1024):
+def request(url,headers,body,timeout=240,max_bytes=128*1024*1024,*,method='POST'):
+    if method not in ('POST','GET'):raise Blocked('Unsupported provider method')
     headers={k:v for k,v in headers.items() if k.lower()!='user-agent'}
     headers['User-Agent']=product_user_agent()
-    req=urllib.request.Request(url,data=body,headers=headers,method='POST')
+    req=urllib.request.Request(url,data=body,headers=headers,method=method)
     opener=urllib.request.build_opener(NoRedirect())
     try:
         with opener.open(req,timeout=timeout) as response:
@@ -61,16 +62,31 @@ def request(url,headers,body,timeout=240,max_bytes=128*1024*1024):
     except urllib.error.HTTPError as e:
         _record_http_status(e.code)
         if url in ('https://api.groq.com/openai/v1/audio/transcriptions',
-                   'https://generativelanguage.googleapis.com/v1beta/interactions'):
+                   'https://generativelanguage.googleapis.com/v1beta/interactions',
+                   'https://api.groq.com/openai/v1/models',
+                   'https://generativelanguage.googleapis.com/v1beta/models'):
             raw=e.read(65537)
             if len(raw)>65536:raise Blocked('Provider HTTP failure '+str(e.code)+'; error body exceeds safety limit; no retry') from None
             try:message=raw.decode('utf-8')
             except UnicodeDecodeError:raise Blocked('Provider HTTP failure '+str(e.code)+'; non-UTF-8 provider error; no retry') from None
             tokens=[headers.get('Authorization','').removeprefix('Bearer '), headers.get('x-goog-api-key','')]
             if any(token and token in message for token in tokens):raise Blocked('Provider HTTP failure '+str(e.code)+'; sensitive error withheld; no retry') from None
-            raise ProviderHTTPFailure(e.code,message) from None
+            allowed=('Server','CF-Ray','CF-Mitigated','Content-Type')
+            safe_headers={name:e.headers.get(name) for name in allowed if e.headers and e.headers.get(name) and not any(token and token in e.headers.get(name) for token in tokens)}
+            raise ProviderHTTPFailure(e.code,message,safe_headers) from None
         raise Blocked('Provider HTTP failure '+str(e.code)+'; no retry or estimated fallback') from None
     except (urllib.error.URLError,TimeoutError,OSError):raise Blocked('Provider connection failed; no retry or estimated fallback') from None
+
+def models_list(provider,key):
+    """One authenticated metadata GET; no synthesis, automatic retry or redirect."""
+    if not isinstance(key,str) or not key.strip():raise Blocked('Provider key missing; no request sent')
+    endpoints={
+        'groq':('https://api.groq.com/openai/v1/models',{'Authorization':'Bearer '+key}),
+        'gemini':('https://generativelanguage.googleapis.com/v1beta/models',{'x-goog-api-key':key}),
+    }
+    if provider not in endpoints:raise Blocked('Unsupported models-list provider; no request sent')
+    url,headers=endpoints[provider]
+    return request(url,headers,None,timeout=30,max_bytes=4*1024*1024,method='GET')
 
 def validate_tts_config(cfg):
     if not isinstance(cfg,dict) or cfg.get('provider')!='gemini_interactions_tts':raise Blocked('Select the explicit tested-shape TTS adapter')

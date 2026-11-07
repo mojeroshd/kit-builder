@@ -21,7 +21,7 @@ ACCEPTED = {
     'tests/test_k23_visual_intent.py': (7, '7efd2b90808f0e7b031118ae21994e80356782a0945d5b3c99f7050fb7da24a5'),
     'tests/test_directing_inputs.py': (62, 'fb46d8680bc07776e9b3338ee73f6c3b71f0cc2f837c5f0cb94cbff305ba81ba'),
     'tests/test_groq_derivative.py': (5, '35996ed6b10be3ef44f583c6d8b8c6de2b7718b8d5c8273f61a2cbaf8d0a6022'),
-    'tests/test_groq_provider.py': (13, '4860528e025b31b9b659fa615217055dc2d77582db0aa9800cd2b6fb0a5d38a5'),
+    'tests/test_groq_provider.py': (15, '85be875a113f2302243d7a95c3ea6a133526179e7ceda19baad4f3f41c47a243'),
     'tests/test_groq_acquisition.py': (8, '3c9b62bd607a642f2ec35350ed5ed5c9ea27ba8fcc1360761834ec030b29e4dd'),
     'tests/test_groq_integration.py': (5, '833fab3d2024fa50332375d63c8f04e112753322808d103e7813c1e06de3945b'),
 }

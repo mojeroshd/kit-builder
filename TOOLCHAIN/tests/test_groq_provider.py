@@ -15,6 +15,36 @@ class Provider(unittest.TestCase):
   self.bind={'master_sha256':'0'*64,'derivative_sha256':file_sha(self.audio)}
  def send(self,url,headers,body):
   self.calls.append((url,headers,body));return b'{"words":[{"word":"hello","start":0.1,"end":0.4}]}'
+ def test_models_list_uses_shared_get_transport_and_honest_agent(self):
+  class Response:
+   status=200
+   def __enter__(self):return self
+   def __exit__(self,*args):pass
+   def read(self,n):return b'{"data":[]}'
+  for provider,endpoint,header in (
+   ('groq','https://api.groq.com/openai/v1/models','Authorization'),
+   ('gemini','https://generativelanguage.googleapis.com/v1beta/models','X-goog-api-key')):
+   with self.subTest(provider=provider), patch.object(P.urllib.request,'build_opener') as op:
+    op.return_value.open.return_value=Response()
+    status=[]
+    with P.capture_http_status(status.append):
+     self.assertEqual(P.models_list(provider,'FAKE'),b'{"data":[]}')
+    req=op.return_value.open.call_args.args[0]
+    self.assertEqual(req.full_url,endpoint);self.assertEqual(req.get_method(),'GET')
+    self.assertEqual(req.get_header('User-agent'),P.product_user_agent())
+    self.assertIsNotNone(req.get_header(header));self.assertEqual(status,[200])
+    op.return_value.open.assert_called_once()
+ def test_models_list_preserves_http_error_and_safe_identifying_headers_without_retry(self):
+  url='https://api.groq.com/openai/v1/models'
+  error=urllib.error.HTTPError(url,403,'Forbidden',{'Server':'cloudflare','CF-Ray':'fixture-ray','Set-Cookie':'private'},io.BytesIO(b'error code: 1010\n'))
+  with patch.object(P.urllib.request,'build_opener') as op:
+   op.return_value.open.side_effect=error
+   status=[]
+   with P.capture_http_status(status.append), self.assertRaises(P.ProviderHTTPFailure) as failure:
+    P.models_list('groq','FAKE')
+   self.assertEqual(failure.exception.provider_message,'error code: 1010\n')
+   self.assertEqual(failure.exception.response_headers,{'Server':'cloudflare','CF-Ray':'fixture-ray'})
+   self.assertEqual(status,[403]);op.return_value.open.assert_called_once()
  def test_request_and_parse(self):
   words=P.groq_words(self.audio,self.cfg,'en','FAKE',self.send,**self.bind)
   self.assertEqual(words,[{'word':'hello','start':0.1,'end':0.4}]);self.assertEqual(len(self.calls),1)
