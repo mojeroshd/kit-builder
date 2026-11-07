@@ -19,6 +19,9 @@ def verify_bundle(archive):
         result=verify_v2(archive)
         if isinstance(result.get('directing_inputs'),str):result={**result,'directing_inputs':{'status':result['directing_inputs']}}
         return result
+    if version==('timeledger.studio-handoff.v3.1',3):
+        from front_handoff_v31 import verify_bundle as verify_v31
+        return verify_v31(archive)
     if version==('timeledger.studio-handoff.v3',3):
         from front_handoff_v3 import verify_bundle as verify_v3
         return verify_v3(archive)

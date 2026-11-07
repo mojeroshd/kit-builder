@@ -127,6 +127,16 @@ package in Studio. The package contains no README. Verification is not factual
 approval, artwork clearance, render approval or public publication approval.
 Remove the token from the environment after use.
 
+### Next contract: v3.1 (not yet published)
+
+The current release and the Consumer verification procedure above remain v3. The version-dispatching verifier also recognizes the v3.1 manifest tuple `("timeledger.studio-handoff.v3.1", 3)`; no v3.1 release or consumer pin is declared yet. A v3.1 handoff has the seven v3 members plus `timing/words.json` and `evidence/quotes.json` (nine total), each included in the closed manifest and its hash bindings. Unknown members are rejected. Historical v3 packages retain their original verification rules.
+
+`timing/words.json` uses the frozen v2 words schema: `words[]` retains the alignment's accepted `word`, `start`, `end` and any recorded optional fields unchanged; it is the state-bound `in_audio_words` list, not the raw ASR file. Its additional fields are `alignment_status`, `estimated`, `measured_exact_boundaries`, `exact_word_boundaries_verified`, `timing_acceptance` and `accepted_precision_limits`, copied from the accepted timing and review evidence. A confirmed review is not proof of measured word boundaries. Words starting after the WAV duration are rejected.
+
+`evidence/quotes.json` contains `schema`, the existing v2-shaped `ledger`, and `shots[]` with `shot_id`, `claim_id`, `quote`, `source_title`, `page` and `source` (the ledger's `refs`, `urls`, `capture_files`, `capture_sha256`, `locator`). Only text recorded after the ledger's explicit `exact quote: ` marker is projected as a quotation; no other text is inferred. A missing quote is `null` with a corresponding `GAPS.json` entry. Source titles and pages are `null` unless separately recorded. The verifier checks the projection against the included ledger; authenticity still depends on the producer's pinned archive and source records.
+
+The draft isolated `front_handoff_v31_export.py` has not passed a gated fixture export and is not the default handoff route. It requires general consent and a new v3.1-specific exact-input grant including word and quote hashes. A restored checkpoint does not carry consent. No media render or release is authorized by handoff verification.
+
 ## Core interchange and evidence
 
 ### `GAPS.json` — JSON
