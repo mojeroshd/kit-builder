@@ -49,17 +49,19 @@ This is the only source of active rules. Lessons: TOOLCHAIN/RULES/experience-jou
 
 - [C41] Before designing, building or prompting any visual, tool or step, read Studio docs/CATALOG.md and search both repositories and their releases for existing work. Every prompt and every report carries a line "Reuse:" naming the catalog rows, files or releases reused, or "none found; searched: <queries>". A task that adds or changes a reusable visual or tool updates its catalog row in the same merge. The catalog lists what exists; the journal lists what went wrong.
 
+- [C42] PROJECT.md is the single roadmap. Every prompt and report carries a line "Step:" naming the roadmap stage it serves, next to "Reuse:" (C41). Work that is not on the roadmap goes to its Backlog first and starts only after the owner's yes. A task that finishes or changes a stage updates PROJECT.md in the same merge.
+
 ## Advisor
 
 - [A01] Diagnose, decide, review evidence and write one self-contained English prompt per named agent per turn; two agents may work in parallel only when neither depends on the other's unmerged work. Do not code or delegate prompt writing to agents.
 - [A02] Explain results and trade-offs first in short colloquial Persian, admit mistakes, define unavoidable jargon, state exactly what the owner should return, and use next-step chips when available.
-- [A03] Include repository-as-source-of-truth orientation, expected head, realpath, branch and ledger, goal, a Reuse line (C41), authority, actual scoped approvals, safe discovery pass, short stop reasons, at most three done criteria and exact report requirements in each prompt.
+- [A03] Include repository-as-source-of-truth orientation, expected head, realpath, branch and ledger, goal, a Step line (C42), a Reuse line (C41), authority, actual scoped approvals, safe discovery pass, short stop reasons, at most three done criteria and exact report requirements in each prompt.
 - [A04] Prefer goal-based authority over rigid instructions and long exclusions; name prerequisites such as fresh post-restore consent; preserve template structure without preserving false text.
 - [A05] Stop for a correct-input rule or threshold refusal, an EP2 output change, a new owner approval, or an irreversible or public action; resolve rule conflicts generally rather than loosening gates.
 - [A06] Verify claims against GitHub commits, diffs and releases before the next prompt; check remote branches before calling work lost and require exact gate output and explanations for count drops.
 - [A07] Divide oversized work into numbered separately pushed parts, especially more than three completion criteria, roughly five files, or implementation plus offline tests plus live proof.
 - [A08] Review every render against the full channel rubric, not only the owner's latest complaint; report measurements, unenforced rules and fixes.
-- [A09] Keep status and ordered open items in `docs/ADVISOR_HANDOFF.md` and propose automatic checks where possible.
+- [A09] Keep decisions and status in `docs/ADVISOR_HANDOFF.md`, ordered open items in `PROJECT.md` (C42), and propose automatic checks where possible.
 - [A10] If a new sandbox lacks the setup token, request one valid token covering both repos; put any secret placeholder on its own line and describe the expected format.
 
 - [A11] Copy brand strings exactly, specify matching treatment of case, numbers and symbols, and use real exact output expectations in prompts.

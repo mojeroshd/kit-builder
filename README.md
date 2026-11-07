@@ -92,7 +92,7 @@ copies. Old packages remain historical references, not live projects.
 
 Current implementation note: numeric quota grants and the audio plan request ceiling
 are still required by code. Their interaction with the standing provider decision is
-open work in `docs/ADVISOR_HANDOFF.md`; do not bypass the existing controls.
+backlog in `PROJECT.md`; do not bypass the existing controls.
 
 Run from the repository root. Replace every example variable and prepare the
 actual input files; these are not commands that invent research, reviews, or
@@ -119,7 +119,7 @@ python3 -B TOOLCHAIN/run.py front setup --verify
    daily limit, without asking the owner for an amount. The current code still
    requires a numeric grant covering the reservation; if its approval gate cannot
    be satisfied without asking the owner to approve that amount, stop and record
-   the gap in `docs/ADVISOR_HANDOFF.md`. Do not bypass the gate or retry automatically.
+   the gap in the `PROJECT.md` Backlog. Do not bypass the gate or retry automatically.
 
 ```sh
 CONFIG="$PROJECT/research/config.yaml" # author this before planning
@@ -208,7 +208,7 @@ python3 -B TOOLCHAIN/run.py front audio "$PROJECT" export
    and use its exact `consent_sha256`. The agent sets the ASR ceiling at the
    verified provider free-tier daily limit without asking the owner for an amount.
    The existing exact-plan approval includes that ceiling; its interaction with
-   the standing decision is open work in `docs/ADVISOR_HANDOFF.md`. Do not bypass
+   the standing decision is in the `PROJECT.md` Backlog. Do not bypass
    the existing gate. At most two TTS requests are permitted;
    no automatic retry, paid call, or provider/manual fallback is authorized.
    Put the API keys in the environment only for the authorized command.

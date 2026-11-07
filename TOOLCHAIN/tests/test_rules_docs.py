@@ -21,7 +21,7 @@ CLASSIFICATION = {
     'HANDOFF_SPEC.md': ('active', 'contract'),
     'KB_PLAYBOOK.md': ('pointer', 'old operating rules'),
     'LESSONS.md': ('generated', 'generated journal index'),
-    'PROJECT.md': ('pointer', 'old project overview'),
+    'PROJECT.md': ('active', 'roadmap'),
     'README.md': ('active', 'setup and commands'),
     'START.md': ('pointer', 'agent entry pointer'),
     'START_HERE.md': ('pointer', 'agent entry pointer'),
@@ -62,7 +62,7 @@ ENTRY_PATHS = {'AGENTS.md', 'docs/ADVISOR_START.md'}
 SOURCES = ('docs/RULES.md', 'TOOLCHAIN/RULES/experience-journal.jsonl', 'docs/ADVISOR_HANDOFF.md')
 ACTIVE_ROLE_PATHS = {'setup and commands': 'README.md', 'creative direction': 'docs/CHANNEL.md',
                      'contract': 'HANDOFF_SPEC.md', 'status': 'docs/ADVISOR_HANDOFF.md',
-                     'pins': 'docs/BASELINES.md',
+                     'pins': 'docs/BASELINES.md', 'roadmap': 'PROJECT.md',
                      'contract version status': 'TOOLCHAIN/SYSTEM/contracts/VERSIONS.md'}
 ACTIVE_ROLES = set(ACTIVE_ROLE_PATHS)
 CATEGORIES = {'entry', 'active', 'pointer', 'history', 'generated', 'rules', 'fixture', 'contract'}
@@ -242,6 +242,25 @@ class RulesDocumentation(unittest.TestCase):
         self.assertTrue(document_errors('example.md', 'active', 'status', '# No scope'))
         self.assertIn('Obsolete active guidance: example.md',
                       obsolete_guidance_regressions('example.md', 'active', 'status', 'Never write it to a file'))
+        roadmap = (ROOT / 'PROJECT.md').read_text(encoding='utf-8')
+        self.assertEqual(['Destination', 'Stages', 'Current step', 'Backlog'],
+                         re.findall(r'^## (.+)$', roadmap, re.M))
+        stages = roadmap.split('## Stages\n', 1)[1].split('\n## Current step', 1)[0]
+        stage_lines = re.findall(r'^(?:\d+\. |   - \*\*2[a-z] ).*$', stages, re.M)
+        self.assertTrue(stage_lines)
+        for line in stage_lines:
+            self.assertRegex(line, r'\b(?:DONE|IN PROGRESS|NEXT|LATER)\b')
+            self.assertIn('Done criterion:', line)
+            self.assertIn('Evidence', line)
+        handoff = (ROOT / 'docs/ADVISOR_HANDOFF.md').read_text(encoding='utf-8')
+        self.assertIn('[PROJECT.md](../PROJECT.md)', handoff)
+        self.assertNotRegex(handoff, r'(?m)^## (?:Ordered open work|Backlog)$')
+        advisor = (ROOT / 'docs/ADVISOR_START.md').read_text(encoding='utf-8')
+        self.assertLess(advisor.index('Studio docs/CATALOG.md'), advisor.index('PROJECT.md'))
+        self.assertLess(advisor.index('PROJECT.md'), advisor.index('TOOLCHAIN/RULES/experience-journal.jsonl'))
+        rules = (ROOT / 'docs/RULES.md').read_text(encoding='utf-8')
+        self.assertIn('a Step line (C42), a Reuse line (C41)', rules)
+        self.assertIn('[C42] PROJECT.md is the single roadmap.', rules)
         self.maxDiff = None
         self.assertEqual([], review_markdown(ROOT, CLASSIFICATION), 'Markdown review failed')
 

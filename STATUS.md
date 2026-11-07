@@ -1,3 +1,3 @@
 # Status
 
-Current status and ordered work: [`docs/ADVISOR_HANDOFF.md`](docs/ADVISOR_HANDOFF.md). Active rules: [`docs/RULES.md`](docs/RULES.md).
+Current status and decisions: [`docs/ADVISOR_HANDOFF.md`](docs/ADVISOR_HANDOFF.md). Roadmap and ordered work: [`PROJECT.md`](PROJECT.md). Active rules: [`docs/RULES.md`](docs/RULES.md).
