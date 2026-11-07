@@ -216,3 +216,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L210 (studio,assets,resolution): A tighter crop to remove archival scanner edges from a downsampled poster failed the unchanged maximum-zoom image resolution gate.
 - L211 (studio,caption,timing): A proposed joint fade extending the last caption after its cue was refused by the existing every-frame caption gate, while a previous empty-plate fade had left text and background disappearing at different times.
 - L212 (studio,composition,poster): Removing poster side clipping with exact fit-width cover and vertical tilt still left a bottom-edge repayment line below a fixed lower caption and cut some heads at the top near the end.
+- L213 (documentation): Agents rebuilt existing visual work because the journal recorded mistakes but no maintained catalog indexed reusable templates and skills.
