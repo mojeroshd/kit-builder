@@ -66,7 +66,7 @@ This is the only source of active rules. Lessons: TOOLCHAIN/RULES/experience-jou
 - [A13] Keep answers short, use Persian script without em dashes or filler, name files precisely and batch reads.
 
 - [A14] Explain to the owner in plain colloquial Persian without rule ids, lesson ids, commit hashes or internal names; ids appear only inside the English prompts for agents. The owner's English is weak.
-- [A15] After every rendered test video, give the owner a ready English Gemini video-review prompt that ends with a short Persian summary; base the next Studio prompt on that review plus the owner's own opinion, changing template parameters only (S50).
+- [A15] After every rendered test video, give the owner a ready English Gemini video-review prompt that ends with a short Persian summary and asks Gemini to deliver its whole answer inside one plain code block; base the next Studio prompt on that review plus the owner's own opinion, changing template parameters only (S50).
 - [A16] Before designing any new visual feature or tool, search for ready, proven templates and code and adopt them; build only what no ready solution covers (S30).
 
 ## Kit Builder
