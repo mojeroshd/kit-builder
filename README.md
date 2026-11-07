@@ -126,8 +126,8 @@ python3 -B TOOLCHAIN/run.py front setup --verify
    including its database and export paths inside the project; store the API
    key in the environment or a private `.env` beside that config, never in a
    checkpoint. Planning is offline. Obtain the required current approval of the
-   research scope. The agent sets the quota at the provider's verified free-tier
-   daily limit, without asking the owner for an amount. The current code still
+   research scope. The agent uses the kit's documented per-run caps without
+   asking the owner, never above the provider's free-tier daily limit. The current code still
    requires a numeric grant covering the reservation; if its approval gate cannot
    be satisfied without asking the owner to approve that amount, stop and record
    the gap in the `PROJECT.md` Backlog. Do not bypass the gate or retry automatically.
@@ -221,8 +221,8 @@ python3 -B TOOLCHAIN/run.py front audio "$PROJECT" export
    route is Gemini TTS (`gemini-3.8-flash-tts`, Charon, `Investigative,
    conversational`) followed by Groq Whisper, selected before synthesis. After
    Text Lock/export, record the actual current owner consent, inspect the plan,
-   and use its exact `consent_sha256`. The agent sets the ASR ceiling at the
-   verified provider free-tier daily limit without asking the owner for an amount.
+   and use its exact `consent_sha256`. The agent uses the documented per-run ASR
+   cap without asking the owner, never above the provider's free-tier daily limit.
    The existing exact-plan approval includes that ceiling; its interaction with
    the standing decision is tracked in the `PROJECT.md` Backlog. Do not bypass
    the existing gate. At most two TTS requests are permitted;

@@ -26,7 +26,7 @@ A repeatable kit: the owner gives a topic and the four Phase 1 approvals; the ki
 
 ## Current step
 
-3 — Rehearsal 03: Text Lock was issued and the locked narration exported; stage checkpoints were uploaded and hash-verified privately. Both provider models-list checks now return HTTP 200 through the shared transport (friction 126). The owner approved the exact audio plan and stated both associated provider accounts are free with no payment method. The sandbox rolled back; the verified private checkpoint was restored to a new epoch, where fresh scoped consent is required before synthesis or ASR. After a permitted run, listening is the next owner stop. See the [audio task ledger](docs/ledger/task/rehearsal-03-audio-plan.md) and [Decisions](docs/ADVISOR_HANDOFF.md).
+3 — Rehearsal 03: Text Lock was issued and the locked narration exported; stage checkpoints were uploaded and hash-verified privately. Both provider models-list checks returned HTTP 200 through the shared transport. The owner stated both associated provider accounts are free with no payment method. The restored checkpoint started a new consent epoch; the former 2,000-request audio plan and its approval are superseded. Offline planning was blocked by the runtime-consent gate and platform review (friction 139). A new exact-plan approval is required before synthesis or ASR; listening remains the later owner stop. See the [audio task ledger](docs/ledger/task/rehearsal-03-audio-plan.md) and [Decisions](docs/ADVISOR_HANDOFF.md).
 
 ## Backlog
 
