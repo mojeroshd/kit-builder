@@ -26,6 +26,7 @@ def parser():
  q=s.add_parser('consent');q.add_argument('project');q.add_argument('--message',required=True);q.add_argument('--intent-ref',required=True);q.add_argument('--quota-units',type=int,required=True)
  q=s.add_parser('checkpoint');q.add_argument('project');q.add_argument('--stage',default='manual')
  q=s.add_parser('handoff');q.add_argument('project');q.add_argument('--out',required=True)
+ q=s.add_parser('handoff-v31');q.add_argument('project');q.add_argument('--out',required=True)
  q=s.add_parser('restore');q.add_argument('archive');q.add_argument('--into',required=True);q.add_argument('--overwrite',action='store_true');q.add_argument('--research-db')
  q=s.add_parser('research');q.add_argument('action',choices=['plan','run','bind','status','reference']);q.add_argument('project');q.add_argument('--config');q.add_argument('--pack')
  q=s.add_parser('audio');q.add_argument('project');q.add_argument('action',choices=['export','auto-plan','auto-run','intake','align','confirm','asr-plan','asr-run']);q.add_argument('--package',default='OWNER_AUDIO');q.add_argument('--message');q.add_argument('--results');q.add_argument('--all-pass',action='store_true');q.add_argument('--timing-report');q.add_argument('--asr-config');q.add_argument('--confirm-plan');q.add_argument('--route',choices=['gemini_tts_groq_whisper','owner_manual']);q.add_argument('--asr-max-requests',type=int,default=10)
@@ -45,6 +46,10 @@ def dispatch(a):
  if a.cmd=='handoff':
   d=S.doctor(root);require(d['status']=='READY_FOR_HANDOFF','Front doctor blocked: '+json.dumps(d['missing']))
   from front_handoff_v2 import export
+  c=project(root);result=export(root,a.out,c['front_handoff_ledger']['file']);return S.finish_stage(root,'handoff',result)
+ if a.cmd=='handoff-v31':
+  d=S.doctor(root);require(d['status']=='READY_FOR_HANDOFF','Front doctor blocked: '+json.dumps(d['missing']))
+  from front_handoff_v31_export import export
   c=project(root);result=export(root,a.out,c['front_handoff_ledger']['file']);return S.finish_stage(root,'handoff',result)
  if a.cmd=='ledger':return Q.create_ledger(root,a.spec)
  if a.cmd=='draft':return T.draft(root,a.spec)

@@ -27,6 +27,16 @@ class HandoffV31(unittest.TestCase):
     def verify(self, files):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/'fixture.zip';archive(files,p);return verify_bundle(p)
+    def test_versioned_cli_routes_to_gated_v31(self):
+        # Inspect source only: do not create a project, simulate consent or export.
+        import ast, inspect, front_cli, front_handoff_v31_export
+        tree=ast.parse(inspect.getsource(front_cli.dispatch))
+        handoff=next(n for n in ast.walk(tree) if isinstance(n,ast.If) and isinstance(n.test,ast.Compare) and ast.unparse(n.test)=="a.cmd == 'handoff-v31'")
+        imports=[n.module for n in ast.walk(handoff) if isinstance(n,ast.ImportFrom)]
+        self.assertIn('front_handoff_v31_export',imports)
+        code=inspect.getsource(front_handoff_v31_export.export)
+        self.assertIn('front_safety.require_consent(root)',code)
+        self.assertIn('require_export_consent(root, bindings)',code)
     def test_fixture_passes(self):
         r=self.verify(candidate());self.assertEqual((r['status'],r['files'],r['shots']),('EXPORTED',9,1))
     def test_missing_words_rejected(self):

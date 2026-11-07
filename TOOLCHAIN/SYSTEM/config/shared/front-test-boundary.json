@@ -3,6 +3,54 @@
   "selection": "Responsibility-based selection before each newly added suite is run; coverage audit expanded selection, no failed active tests dropped",
   "tests": [
     {
+      "id": "test_handoff_v31.HandoffV31.test_excluded_post_audio_word_rejected",
+      "path": "tests/test_handoff_v31.py",
+      "status": "active",
+      "reason": "Fixture-only v3.1 handoff verification and versioned route"
+    },
+    {
+      "id": "test_handoff_v31.HandoffV31.test_fixture_passes",
+      "path": "tests/test_handoff_v31.py",
+      "status": "active",
+      "reason": "Fixture-only v3.1 handoff verification and versioned route"
+    },
+    {
+      "id": "test_handoff_v31.HandoffV31.test_missing_quote_requires_gap",
+      "path": "tests/test_handoff_v31.py",
+      "status": "active",
+      "reason": "Fixture-only v3.1 handoff verification and versioned route"
+    },
+    {
+      "id": "test_handoff_v31.HandoffV31.test_missing_words_rejected",
+      "path": "tests/test_handoff_v31.py",
+      "status": "active",
+      "reason": "Fixture-only v3.1 handoff verification and versioned route"
+    },
+    {
+      "id": "test_handoff_v31.HandoffV31.test_prepare_projects_accepted_words_and_ledger",
+      "path": "tests/test_handoff_v31.py",
+      "status": "active",
+      "reason": "Fixture-only v3.1 handoff verification and versioned route"
+    },
+    {
+      "id": "test_handoff_v31.HandoffV31.test_quote_not_matching_ledger_rejected",
+      "path": "tests/test_handoff_v31.py",
+      "status": "active",
+      "reason": "Fixture-only v3.1 handoff verification and versioned route"
+    },
+    {
+      "id": "test_handoff_v31.HandoffV31.test_unknown_file_rejected",
+      "path": "tests/test_handoff_v31.py",
+      "status": "active",
+      "reason": "Fixture-only v3.1 handoff verification and versioned route"
+    },
+    {
+      "id": "test_handoff_v31.HandoffV31.test_versioned_cli_routes_to_gated_v31",
+      "path": "tests/test_handoff_v31.py",
+      "status": "active",
+      "reason": "Fixture-only v3.1 handoff verification and versioned route"
+    },
+    {
       "id": "test_rules_docs.RulesDocumentation.test_tracked_markdown_has_no_obsolete_labels",
       "path": "tests/test_rules_docs.py",
       "status": "active",

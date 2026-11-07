@@ -26,7 +26,7 @@ Decisions and ordered open work. For live heads, branches and releases, check Gi
 4. Before any public video, confirm the Remotion licence for a single person. No public publication is authorized by this handoff.
 5. If Kit Builder must change code shared with the frozen EP2 producer, first isolate that producer (L194–L198, L204).
 6. Reconcile the existing per-run consent interface without bypassing platform controls: `front consent` requires a numeric quota grant and research requires it to cover its reservation; the exact audio plan presented for approval also contains an ASR request maximum. The code is unchanged. Verify provider/account free-tier limits before setting caps; never assume the current defaults equal the daily limits.
-7. Part 2: publish a v3.1 handoff for rehearsal-02 and have Studio pin and consume it.
+7. First real v3.1 handoff: Rehearsal 03; Studio pins and consumes it then.
 
 ## Backlog
 
