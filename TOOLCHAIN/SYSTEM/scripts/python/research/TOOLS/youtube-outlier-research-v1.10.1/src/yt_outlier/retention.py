@@ -4,7 +4,7 @@ One plan is computed and shown; the same plan is executed. Deletes ONLY:
 - runs whose newest observation is older than the cutoff (not 'running'), with their run-scoped rows;
 - videos/snapshots/channels last refreshed before the cutoff and no longer used by a kept run;
 - API cache entries fetched before the cutoff;
-- topic-check output folders whose manifest `expires_at` has passed, and export folders of purged runs,
+- topic-check and comment-check output folders whose manifest `expires_at` has passed, and export folders of purged runs,
   only when they resolve INSIDE the configured export directory (no symlinks followed).
 Database backups (`*.backup-*`) and run archives are never deleted here; they are listed as warnings.
 Quota history is kept (it holds no YouTube content).
@@ -49,7 +49,8 @@ def plan(db, cfg: dict, days: int = 30, now: datetime | None = None) -> dict:
     export_root = Path(cfg["export"]["directory"])
     folders, warnings = [], []
     if export_root.is_dir():
-        for manifest in sorted(export_root.glob("topic_check*/**/manifest.json")):
+        manifests = list(export_root.glob("topic_check*/**/manifest.json")) + list(export_root.glob("comment_check*/**/manifest.json"))
+        for manifest in sorted(manifests):
             try:
                 expires = json.loads(manifest.read_text(encoding="utf-8")).get("expires_at") or ""
             except (OSError, ValueError):

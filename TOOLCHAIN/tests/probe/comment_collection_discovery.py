@@ -1,7 +1,7 @@
 """Offline comment-route fixture. No network or real consent/provider data.
 Run: python3 -B TOOLCHAIN/tests/probe/comment_collection_discovery.py
 """
-import os, shutil, socket, sys, tempfile, unittest
+import atexit, os, shutil, socket, sys, tempfile, unittest
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 def deny(*args, **kwargs): raise RuntimeError('Fixture forbids networking')
@@ -24,14 +24,14 @@ class Session:
 class CommentsFixture(unittest.TestCase):
  @classmethod
  def setUpClass(cls):
-  cls.temp=tempfile.TemporaryDirectory(prefix='comments-fixture-');cls.scratch=Path(cls.temp.name)/'tool';shutil.copytree(source,cls.scratch)
+  cls.temp=tempfile.TemporaryDirectory(prefix='comments-fixture-');atexit.register(cls.temp.cleanup);cls.scratch=Path(cls.temp.name)/'tool';shutil.copytree(source,cls.scratch)
   sys.path.insert(0,str(cls.scratch/'src'))
   from yt_outlier.api import YouTubeAPI, YouTubeAPIError, QuotaBudgetExceeded
   from yt_outlier.db import Database
   from yt_outlier.quota import SAFE_QUOTA_COSTS
   cls.API=YouTubeAPI;cls.Error=YouTubeAPIError;cls.Quota=QuotaBudgetExceeded;cls.Database=Database;cls.costs=SAFE_QUOTA_COSTS
  @classmethod
- def tearDownClass(cls): cls.temp.cleanup()
+ def tearDownClass(cls): pass
  def setUp(self):
   self.tmp=tempfile.TemporaryDirectory(prefix='comment-db-');self.addCleanup(self.tmp.cleanup)
   self.db=self.Database(self.tmp.name+'/q.db');self.db.init()
@@ -52,8 +52,114 @@ class CommentsFixture(unittest.TestCase):
   with self.assertRaisesRegex(self.Quota,msg):api.request('commentThreads',{'part':'snippet','videoId':'fixture0001'},use_cache=False)
   with self.assertRaises(self.Quota):api.request('commentThreads',{'part':'snippet','videoId':'fixture0001'},use_cache=False)
   self.assertEqual(len(sess.calls),1);self.assertEqual(self.statuses(),[('commentThreads.list',403)])
+ def test_rate_limit_and_redirect_stop_with_exact_status(self):
+  for i,status in enumerate((429,302)):
+   db=self.Database(self.tmp.name+'/other'+str(i)+'.db');db.init()
+   sess=Session([Response(status,{'error':{'message':'fixture stopped'}})]);api=self.API(db,self.cfg,sess)
+   with self.assertRaises(self.Error):api.request('commentThreads',{'part':'snippet','videoId':'fixture0001'},use_cache=False)
+   self.assertEqual(len(sess.calls),1)
+   with db.connect() as con:self.assertEqual(con.execute('SELECT http_status FROM provider_http_status').fetchone()[0],status)
  def test_other_endpoint_failure_status_is_also_recorded(self):
-  sess=Session([Response(400,{'error':{'message':'fixture bad request'}})]);api=self.API(self.db,self.cfg,sess)
-  with self.assertRaises(self.Error):api.request('videos',{'part':'snippet','id':'fixture0001'},use_cache=False)
+  sess=Session([Response(400,{'error':{'message':'fixture bad request fixture-only'}})]);api=self.API(self.db,self.cfg,sess)
+  with self.assertRaises(self.Error) as error:api.request('videos',{'part':'snippet','id':'fixture0001'},use_cache=False)
+  self.assertNotIn('fixture-only',str(error.exception));self.assertIn('[REDACTED]',str(error.exception))
   self.assertEqual(self.statuses(),[('videos.list',400)])
+class RouteFixture(unittest.TestCase):
+ def setUp(self):
+  import json, yaml
+  import front_common as C, front_safety as S, front_comments as CC
+  self.C,self.S,self.CC=C,S,CC
+  self.tmp=tempfile.TemporaryDirectory(prefix='comment-project-');self.addCleanup(self.tmp.cleanup)
+  self.root=Path(self.tmp.name)/'project';self.root.mkdir()
+  C.atomic(self.root/'PROJECT.json',C.encode({'front_policy':C.POLICY,'run_key':'RUN-SYNTHETIC','authorization_origin':{'project_id':'SYNTHETIC-ONLY'}}))
+  self.old_checkpoint=os.environ.get('LEDGER_FRONT_CHECKPOINT_DIR');os.environ['LEDGER_FRONT_CHECKPOINT_DIR']=self.tmp.name+'/checkpoints'
+  self.addCleanup(self.restore_env)
+  S.new_epoch(self.root)
+  cfg=yaml.safe_load((ROOT/'SYSTEM/config/research/TOOLS/youtube-outlier-research-v1.10.1/config.example.yaml').read_text())
+  cfg['api_profile']='fixture';cfg['database_path']='research/quota.db';cfg['export']['directory']='research/exports'
+  cfg['runtime']['max_retries']=0;cfg['language']['enable_caption_language']=False;cfg['quota']['general_daily_budget']=1
+  self.config=self.root/'research/config.yaml';self.config.parent.mkdir();self.config.write_text(yaml.safe_dump(cfg))
+  import front_research as R
+  R.plan(self.root,self.config)
+  import front_cli as CLI
+  args=CLI.parser().parse_args(['comments','plan',str(self.root),'--config',str(self.config),'--video-id','fixture0001'])
+  self.plan=CLI.dispatch(args);self.hash=self.plan['consent_sha256']
+ def restore_env(self):
+  if self.old_checkpoint is None:os.environ.pop('LEDGER_FRONT_CHECKPOINT_DIR',None)
+  else:os.environ['LEDGER_FRONT_CHECKPOINT_DIR']=self.old_checkpoint
+ def consent(self,message=None):
+  self.S.consent(self.root,message or ('TEST ONLY تأیید ۱ درخواست طرح '+self.hash),'TEST-ONLY-NOT-REAL-CONSENT',1)
+ def test_plan_and_one_request_evidence_and_retention(self):
+  from datetime import datetime,timedelta
+  self.assertEqual(self.plan['request_count'],1);self.assertEqual(self.plan['quota_units'],1)
+  self.consent();session=Session([Response(200,{'items':[{'id':'synthetic-comment'}],'nextPageToken':'fixture-token'})])
+  import front_cli as CLI
+  from unittest.mock import patch
+  args=CLI.parser().parse_args(['comments','run',str(self.root),'--confirm-plan',self.hash])
+  with patch('requests.Session',return_value=session): result=CLI.dispatch(args)
+  self.assertEqual(len(session.calls),1);self.assertTrue(Path(result['checkpoint']['zip']).is_file())
+  kw=session.calls[0][1];self.assertEqual({k:v for k,v in kw['params'].items() if k!='key'},self.plan['params'])
+  m=result['manifest'];self.assertEqual(m['origin'],'native_collection');self.assertEqual(m['http_status'],200)
+  self.assertTrue(m['next_page_available']);self.assertFalse(m['replies_collected']);self.assertEqual(m['retention_days'],30)
+  folder=self.root/result['output'];self.assertEqual(self.C.sha((folder/'comments.json').read_bytes()),m['response_sha256'])
+  from yt_outlier.db import Database
+  from yt_outlier.retention import plan
+  db=Database(str(self.root/self.plan['database']));cutoff=datetime.fromisoformat(m['observed_at'])+timedelta(days=31)
+  retention=plan(db,{'export':{'directory':str(self.root/self.plan['export_directory'])}},now=cutoff)
+  self.assertIn(str(folder),retention['folders'])
+  from yt_outlier.retention import execute
+  execute(db,retention);self.assertFalse(folder.exists())
+  with self.assertRaisesRegex(ValueError,'already used|Output exists'):self.CC.run(self.root,self.hash,session=Session([]))
+ def test_documented_cli_commands_with_socket_blocked(self):
+  import json, subprocess
+  guard=Path(self.tmp.name)/'guard';guard.mkdir();calls=Path(self.tmp.name)/'fixture-calls.jsonl'
+  guard.joinpath('sitecustomize.py').write_text("""import json, os, socket
+socket.socket.connect=socket.socket.connect_ex=socket.create_connection=socket.getaddrinfo=lambda *a,**k: (_ for _ in ()).throw(RuntimeError('network forbidden'))
+import requests
+class Response:
+ status_code=200; content=b'{}'; text=''; headers={}
+ def json(self): return {'items':[{'id':'fixture-only'}]}
+class Session:
+ def get(self,url,**kwargs):
+  assert url=='https://www.googleapis.com/youtube/v3/commentThreads'
+  assert kwargs['allow_redirects'] is False
+  with open(os.environ['FIXTURE_CALLS'],'a') as f:f.write(json.dumps({'endpoint':'commentThreads.list'})+'\\n')
+  return Response()
+requests.Session=Session
+""")
+  env={**os.environ,'PYTHONPATH':os.pathsep.join([str(guard),str(ROOT.parent/'test-deps')]),'FIXTURE_CALLS':str(calls),'YOUTUBE_API_KEY':'fixture-only','PYTHONDONTWRITEBYTECODE':'1'}
+  def command(*args):return subprocess.run([sys.executable,'-B',str(ROOT/'run.py'),'front',*map(str,args)],cwd=ROOT.parent,env=env,capture_output=True,text=True)
+  research=command('research','plan',self.root,'--config',self.config);self.assertEqual(research.returncode,0,research.stderr)
+  planned=command('comments','plan',self.root,'--config',self.config,'--video-id','fixture0001');self.assertEqual(planned.returncode,0,planned.stderr)
+  plan=json.loads(planned.stdout);h=plan['consent_sha256']
+  consent=command('consent',self.root,'--message','TEST ONLY تأیید ۱ درخواست طرح '+h,'--intent-ref','TEST-ONLY-NOT-REAL-CONSENT','--quota-units','1');self.assertEqual(consent.returncode,0,consent.stderr)
+  done=command('comments','run',self.root,'--confirm-plan',h);self.assertEqual(done.returncode,0,done.stderr)
+  self.assertEqual(json.loads(done.stdout)['manifest']['http_status'],200);self.assertEqual(len(calls.read_text().splitlines()),1)
+  repeated=command('comments','run',self.root,'--confirm-plan',h);self.assertNotEqual(repeated.returncode,0)
+  self.assertEqual(len(calls.read_text().splitlines()),1)
+ def test_wrong_scope_or_count_never_reaches_transport(self):
+  s=Session([])
+  self.consent('TEST ONLY تأیید ۱ درخواست طرح '+'0'*64)
+  with self.assertRaisesRegex(ValueError,'approval'):self.CC.run(self.root,self.hash,session=s)
+  self.consent('TEST ONLY تأیید طرح '+self.hash)
+  with self.assertRaisesRegex(ValueError,'approval'):self.CC.run(self.root,self.hash,session=s)
+  self.consent('TEST ONLY تأیید نمی‌کنم ۱ درخواست طرح '+self.hash)
+  with self.assertRaisesRegex(ValueError,'approval'):self.CC.run(self.root,self.hash,session=s)
+  self.consent()
+  with self.assertRaisesRegex(ValueError,'plan hash'):self.CC.run(self.root,'0'*64,session=s)
+  self.config.write_text(self.config.read_text()+'\n# changed\n')
+  with self.assertRaisesRegex(ValueError,'configuration changed'):self.CC.run(self.root,self.hash,session=s)
+  self.assertEqual(s.calls,[])
+  with self.assertRaisesRegex(ValueError,'currently planned native research config'):self.CC.plan(self.root,self.config,'fixture0001')
+ def test_quota_failure_is_recorded_and_plan_cannot_retry(self):
+  self.consent();msg='Fixture quota exhausted';s=Session([Response(403,{'error':{'message':msg,'errors':[{'reason':'quotaExceeded'}]}})])
+  from yt_outlier.api import QuotaBudgetExceeded
+  with self.assertRaisesRegex(QuotaBudgetExceeded,msg):self.CC.run(self.root,self.hash,session=s)
+  with self.assertRaisesRegex(ValueError,'already used'):self.CC.run(self.root,self.hash,session=s)
+  self.assertEqual(len(s.calls),1)
+  from yt_outlier.db import Database
+  db=Database(str(self.root/self.plan['database']))
+  with db.connect() as con:
+   self.assertEqual(tuple(con.execute('SELECT endpoint,http_status FROM provider_http_status').fetchone()),('commentThreads.list',403))
+   self.assertEqual(con.execute('SELECT message FROM server_quota_exhaustions').fetchone()[0],msg)
 if __name__=='__main__':unittest.main(verbosity=2)

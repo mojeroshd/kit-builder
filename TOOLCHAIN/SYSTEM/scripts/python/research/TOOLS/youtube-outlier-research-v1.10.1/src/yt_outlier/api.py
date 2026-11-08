@@ -349,6 +349,9 @@ class YouTubeAPI:
                     if isinstance(e, dict) and e.get("reason")
                 ]
                 message = redact_secrets(err.get("message") or r.text[:300])
+                for secret in (self.key, self.oauth):
+                    if secret:
+                        message = message.replace(secret, "[REDACTED]")
                 safe_params = {
                     k: v
                     for k, v in params.items()
