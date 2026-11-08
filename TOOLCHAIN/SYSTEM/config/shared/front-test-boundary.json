@@ -17703,6 +17703,18 @@
       "reason": "Request journal distinguishes missing response and redirect status"
     },
     {
+      "id": "test_groq_provider.Provider.test_models_list_uses_shared_get_transport_and_honest_agent",
+      "path": "tests/test_groq_provider.py",
+      "status": "active",
+      "reason": "Offline provider models-list transport and privacy regression"
+    },
+    {
+      "id": "test_groq_provider.Provider.test_models_list_preserves_http_error_and_safe_identifying_headers_without_retry",
+      "path": "tests/test_groq_provider.py",
+      "status": "active",
+      "reason": "Offline provider models-list transport and privacy regression"
+    },
+    {
       "id": "test_owner_transcript_intake.OwnerTranscriptIntake.test_owner_provenance_accepted_in_complete_pack_and_reported",
       "path": "tests/test_owner_transcript_intake.py",
       "status": "active",
