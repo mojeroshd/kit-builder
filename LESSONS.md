@@ -244,3 +244,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L238 (studio,captions,review): A review's stated multi-tenth-second caption delays conflicted with arithmetic using its supplied rounded onset estimates and the actual revealed frames.
 - L239 (studio,graphics,timing): The owner reported that labels, numbers or other graphic text appeared before their spoken words across review rounds.
 - L240 (studio,graphics,typography): The owner reported unintended jitter, shimmer or drift in graphic text and numbers across review rounds.
+- L241 (studio,render,frame-audit): A full-resolution glyph audit could not open existing frames once frame numbers crossed a digit boundary.
