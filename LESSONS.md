@@ -229,3 +229,5 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L223 (research,review): A source-only correction to a bound claim ledger prevented an unchanged approved draft from obtaining a new owner packet without an output conflict.
 - L224 (audio,export): The active audio export had no number-readings report even though its locked narration contained numbers.
 - L225 (audio,consent,planning): After checkpoint restore, offline front audio auto-plan cannot create the new fingerprint needed for owner approval when the runtime consent file is absent.
+- L226 (handoff,evidence): A real v3.1 handoff projected six null quotations although the existing source locators contained quoted excerpts.
+- L227 (restore,audio): A successful restored timing checkpoint printed master audio NOT supplied even though its accepted master was present.
