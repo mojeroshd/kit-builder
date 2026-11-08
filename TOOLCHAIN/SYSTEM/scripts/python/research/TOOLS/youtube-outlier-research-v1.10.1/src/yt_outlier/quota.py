@@ -19,6 +19,7 @@ SAFE_QUOTA_COSTS: dict[str, int] = {
     "channels.list": 1,
     "playlistItems.list": 1,
     "commentThreads.list": 1,
+    "comments.list": 1,
     "captions.list": 50,
 }
 SAFE_QUOTA_COSTS_BUCKETED: dict[str, int] = {**SAFE_QUOTA_COSTS, "search.list": 1}
@@ -46,7 +47,8 @@ def validate_quota_config(cfg: dict) -> dict[str, int]:
     minimums = SAFE_QUOTA_COSTS_BUCKETED if model == "bucketed" else SAFE_QUOTA_COSTS
     configured = quota.get("costs") or {}
     # New endpoint uses the official default; older configurations remain valid.
-    configured = {"commentThreads.list": SAFE_QUOTA_COSTS["commentThreads.list"], **configured}
+    configured = {"commentThreads.list": SAFE_QUOTA_COSTS["commentThreads.list"],
+                  "comments.list": SAFE_QUOTA_COSTS["comments.list"], **configured}
     missing = sorted(set(SAFE_QUOTA_COSTS) - set(configured))
     if missing:
         raise QuotaConfigError(f"Missing required quota cost(s): {', '.join(missing)}")

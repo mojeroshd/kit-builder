@@ -105,6 +105,7 @@ class YouTubeAPI:
             "playlistItems": c["playlist_ttl_hours"],
             "captions": c["captions_ttl_hours"],
             "commentThreads": c["metadata_ttl_hours"],
+            "comments": c["metadata_ttl_hours"],
         }[endpoint]
 
     def _spent(self, bucket: str) -> int:

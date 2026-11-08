@@ -181,6 +181,93 @@ requests.Session=Session
   with self.assertRaisesRegex(ValueError,'configuration changed'):self.CC.run(self.root,self.hash,session=s)
   self.assertEqual(s.calls,[])
   with self.assertRaisesRegex(ValueError,'currently planned native research config'):self.CC.plan(self.root,self.config,'fixture0001')
+ def paged_plan(self):
+  import yaml, front_research as R
+  cfg=yaml.safe_load(self.config.read_text())
+  cfg['quota']['general_daily_budget']=1000
+  self.config.write_text(yaml.safe_dump(cfg))
+  R.plan(self.root,self.config)
+  plan=self.CC.plan(self.root,self.config,'fixture0001',max_requests=50)
+  self.S.consent(self.root,'TEST ONLY تأیید ۵۰ درخواست طرح '+plan['consent_sha256'],'TEST-ONLY-NOT-REAL-CONSENT',50)
+  return plan
+ def test_paging_stops_at_request_cap(self):
+  plan=self.paged_plan()
+  responses=[Response(200,{'items':[{'id':f'thread-{i}','snippet':{'totalReplyCount':0,'topLevelComment':{'id':f'comment-{i}'}}}],'nextPageToken':f'page-{i+1}'}) for i in range(50)]
+  sess=Session(responses)
+  result=self.CC.run(self.root,plan['consent_sha256'],session=sess)
+  self.assertEqual(len(sess.calls),50)
+  self.assertEqual(result['manifest']['stop_reason'],'request_cap')
+  self.assertEqual(result['manifest']['request_count'],50)
+  from yt_outlier.db import Database
+  with Database(str(self.root/plan['database'])).connect() as con:
+   self.assertEqual(tuple(con.execute("SELECT actual_units,request_count FROM quota_usage WHERE endpoint='commentThreads.list'").fetchone()),(50,50))
+ def test_paging_stops_on_last_page(self):
+  plan=self.paged_plan()
+  item={'id':'thread-a','snippet':{'totalReplyCount':0,'topLevelComment':{'id':'comment-a'}}}
+  sess=Session([Response(200,{'items':[item],'nextPageToken':'next'}),Response(200,{'items':[item]})])
+  result=self.CC.run(self.root,plan['consent_sha256'],session=sess)
+  self.assertEqual(len(sess.calls),2)
+  self.assertEqual(sess.calls[1][1]['params']['pageToken'],'next')
+  self.assertEqual(result['manifest']['stop_reason'],'last_page')
+ def test_paging_stops_on_first_error_and_preserves_partial(self):
+  plan=self.paged_plan()
+  item={'id':'thread-a','snippet':{'totalReplyCount':0,'topLevelComment':{'id':'comment-a'}}}
+  sess=Session([Response(200,{'items':[item],'nextPageToken':'next'}),Response(403,{'error':{'message':'fixture forbidden','errors':[{'reason':'forbidden'}]}}),Response()])
+  from yt_outlier.api import YouTubeAPIError
+  with self.assertRaises(YouTubeAPIError): self.CC.run(self.root,plan['consent_sha256'],session=sess)
+  self.assertEqual(len(sess.calls),2)
+  result=self.C.load(self.root/plan['output']/'manifest.json')
+  self.assertEqual(result['stop_reason'],'error')
+  self.assertEqual(result['http_statuses'],[200,403])
+  self.assertEqual(len(self.C.load(self.root/plan['output']/'comments.json')['pages']),1)
+ def test_reply_pages_are_counted_in_same_cap(self):
+  plan=self.paged_plan()
+  item={'id':'thread-a','snippet':{'totalReplyCount':2,'topLevelComment':{'id':'parent-a'}}}
+  sess=Session([Response(200,{'items':[item]}),Response(200,{'items':[{'id':'reply-a'}],'nextPageToken':'reply-next'}),Response(200,{'items':[{'id':'reply-b'}]})])
+  result=self.CC.run(self.root,plan['consent_sha256'],session=sess)
+  self.assertEqual(len(sess.calls),3)
+  self.assertTrue(sess.calls[1][0][0].endswith('/comments'))
+  self.assertEqual(sess.calls[1][1]['params']['parentId'],'parent-a')
+  self.assertEqual(sess.calls[2][1]['params']['pageToken'],'reply-next')
+  self.assertEqual(result['manifest']['request_count'],3)
+  from yt_outlier.db import Database
+  with Database(str(self.root/plan['database'])).connect() as con:
+   self.assertEqual([tuple(r) for r in con.execute("SELECT endpoint,actual_units,request_count FROM quota_usage ORDER BY endpoint")],[('commentThreads.list',1,1),('comments.list',2,2)])
+ def test_reply_page_consumes_last_slot_of_shared_cap(self):
+  plan=self.paged_plan()
+  responses=[Response(200,{'items':[{'id':f'thread-{i}','snippet':{'totalReplyCount':0,'topLevelComment':{'id':f'comment-{i}'}}}],'nextPageToken':f'page-{i+1}'}) for i in range(48)]
+  responses.append(Response(200,{'items':[{'id':'thread-replies','snippet':{'totalReplyCount':5,'topLevelComment':{'id':'parent'}}}],'nextPageToken':'more-threads'}))
+  responses.append(Response(200,{'items':[{'id':'reply'}],'nextPageToken':'more-replies'}))
+  sess=Session(responses)
+  result=self.CC.run(self.root,plan['consent_sha256'],session=sess)
+  self.assertEqual(len(sess.calls),50)
+  self.assertTrue(sess.calls[-1][0][0].endswith('/comments'))
+  self.assertEqual(result['manifest']['stop_reason'],'request_cap')
+  from yt_outlier.db import Database
+  with Database(str(self.root/plan['database'])).connect() as con:
+   self.assertEqual([tuple(r) for r in con.execute("SELECT endpoint,actual_units,request_count FROM quota_usage ORDER BY endpoint")],[('commentThreads.list',49,49),('comments.list',1,1)])
+ def test_reply_403_stops_before_next_thread(self):
+  plan=self.paged_plan()
+  item={'id':'thread-a','snippet':{'totalReplyCount':1,'topLevelComment':{'id':'parent-a'}}}
+  sess=Session([Response(200,{'items':[item],'nextPageToken':'more-threads'}),Response(403,{'error':{'message':'fixture forbidden','errors':[{'reason':'forbidden'}]}}),Response()])
+  from yt_outlier.api import YouTubeAPIError
+  with self.assertRaises(YouTubeAPIError):self.CC.run(self.root,plan['consent_sha256'],session=sess)
+  self.assertEqual(len(sess.calls),2)
+  self.assertTrue(sess.calls[1][0][0].endswith('/comments'))
+  manifest=self.C.load(self.root/plan['output']/'manifest.json')
+  self.assertEqual(manifest['http_statuses'],[200,403])
+  self.assertEqual(manifest['stop_reason'],'error')
+ def test_paged_scope_requires_explicit_cap_and_unchanged_plan(self):
+  plan=self.paged_plan()
+  self.S.consent(self.root,'TEST ONLY تأیید ۱ درخواست طرح '+plan['consent_sha256'],'TEST-ONLY-NOT-REAL-CONSENT',50)
+  sess=Session([])
+  with self.assertRaisesRegex(ValueError,'request cap'):self.CC.run(self.root,plan['consent_sha256'],session=sess)
+  self.assertEqual(len(sess.calls),0)
+  self.S.consent(self.root,'TEST ONLY تأیید ۵۰ درخواست طرح '+plan['consent_sha256'],'TEST-ONLY-NOT-REAL-CONSENT',50)
+  doc=self.C.load(self.root/'FRONT/COMMENTS_PLAN.json');doc['request_cap']=51
+  self.C.atomic(self.root/'FRONT/COMMENTS_PLAN.json',self.C.encode(doc))
+  with self.assertRaisesRegex(ValueError,'plan hash'):self.CC.run(self.root,plan['consent_sha256'],session=sess)
+  self.assertEqual(len(sess.calls),0)
  def test_quota_failure_is_recorded_and_plan_cannot_retry(self):
   self.consent();msg='Fixture quota exhausted';s=Session([Response(403,{'error':{'message':msg,'errors':[{'reason':'quotaExceeded'}]}})])
   from yt_outlier.api import QuotaBudgetExceeded
