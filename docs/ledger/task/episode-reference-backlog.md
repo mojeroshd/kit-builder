@@ -13,4 +13,4 @@ Fresh main `a331435`: legacy ran 1303, failures 2, errors 89, skipped 0, 26/46 s
 
 ## Resume here
 
-Two roadmap lines, the dissolve-item extension and this required ledger are the current step. Exact-content comparison confirms no other roadmap changes. Documentation: `Ran 7 tests` / `OK`; `git diff --check` PASS. After pushing, run acceptance and compare suite-qualified legacy failure IDs with main before merging. No new reusable lesson identified.
+Implementation commit `f91d35ffebe914988d8cf43fe3c380789830837c` is pushed. Exact-content comparison confirms no other roadmap changes. Documentation: `Ran 7 tests` / `OK`; `git diff --check` PASS. Acceptance: ran 673, failures 0, errors 0, skipped 0, 26/26 suites; pinned EP2 rebuild and historical comparison PASS. Legacy on main and branch: ran 1303, failures 2, errors 89, skipped 0, 26/46 suites; 91 vs 91 suite-qualified failure IDs, 0 new, 0 removed. Legacy remains failing. After this ledger update rerun documentation, push, confirm main remains unchanged and merge under C40. No new reusable lesson identified.
