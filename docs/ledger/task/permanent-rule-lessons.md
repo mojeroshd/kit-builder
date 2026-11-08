@@ -5,14 +5,11 @@ Reuse: C35 route for permanent rules; `scripts/append_lesson.py`.
 
 ## Resume here
 
-BLOCKED: C35 reserves additions to `docs/RULES.md` to the advisor; the named Kit Builder role cannot add the rules. S50 also says visual feedback changes template parameters only and never adds gates, while the requested exact rules add release-blocking checks; S50 requires reconciliation by the advisor and this task prohibits changing any other rule or gate. Owner approval is already stated; do not write approval on the owner's behalf. The two owner-reported lessons L239 and L240 were appended at `6e9885eb110ce2b4e13f88cba0dee054d829b991`; proposed checks were not tested or implemented. No merge until the task definition is met; the branch is pushed.
+The advisor supplied the exact S50 closed-list text and resolved C35: Kit Builder commits the advisor-authored text. The owner explicitly approved both checks; the advisor clarified that they enter under S50(1), not feedback under S50(2). Frictions 152 and 153 were recorded first in commit `42fa9d1936d4d521a5bccb124af60a83f63ffcc4`; they link respectively to unchanged lessons L239 and L240. The exact supplied insertion was added to S50 with the rest byte-identical. Run documentation, acceptance and same-main legacy comparison, then merge under C40. The renderer checks are not implemented or tested in this documentation task; do not claim enforcement.
 
-## Requested exact rules (proposals only, not active)
+## Resolution and limitations
 
-1. "No number, year, name or label in any graphic, map, chart, timeline or caption may become visible before its word is spoken, using the same word timings as captions (one-frame lead allowed). Each renderer must enforce this with an automatic pre-render check; a failure blocks the release."
-2. "Text and numbers in any graphic must not jitter, shimmer or drift unless the motion is intended: text sits on its own layer outside scaling/drifting camera layers, on whole-pixel positions, with tabular digits for changing numbers. Each renderer must enforce this with an automatic frame check; a failure blocks the release."
-
-The owner attributes repeated defects across rounds to scene-local fixes with no rule or check. Both lessons explicitly mark recurrence and root cause as owner-reported and not independently verified; the Studio caption fixture passed for its sampled bounds and is not evidence of every graphic. Studio's accepted word times may be estimates, not measured onsets. The requested one-frame lead is an explicit exception to a literal never-before-spoken interpretation; do not silently remove it.
+Earlier this branch stopped because C35 reserves additions to the advisor and S50(2) forbids new gates from visual feedback. The advisor's continuation explicitly authored the text and clarified the owner's separate approval under S50(1). The prior separate proposed rules are not retained: S50 is the sole active wording. Friction 152 records the owner-reported early `$48,000` bar; friction 153 records owner-reported graphic text jitter. Neither observation nor the attributed repeated scene-local root cause was independently verified here. Captions' word times may be estimates, not measured onsets. A one-frame lead is explicitly allowed. No accepted render, renderer code, other rule or gate was changed.
 
 ## Setup and evidence
 
