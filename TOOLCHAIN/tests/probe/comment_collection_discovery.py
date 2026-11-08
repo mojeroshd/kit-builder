@@ -268,6 +268,83 @@ requests.Session=Session
   self.C.atomic(self.root/'FRONT/COMMENTS_PLAN.json',self.C.encode(doc))
   with self.assertRaisesRegex(ValueError,'plan hash'):self.CC.run(self.root,plan['consent_sha256'],session=sess)
   self.assertEqual(len(sess.calls),0)
+ def manifest_fixture(self,total=150):
+  import front_research as R, yaml
+  cfg=yaml.safe_load(self.config.read_text());cfg['quota']['general_daily_budget']=1000
+  self.config.write_text(yaml.safe_dump(cfg));R.plan(self.root,self.config)
+  entries=[];plans=[]
+  for video in ('fixture0001','fixture0002','fixture0003'):
+   plan=self.CC.plan(self.root,self.config,video,max_requests=50)
+   raw=(self.root/'FRONT/COMMENTS_PLAN.json').read_bytes();rel='research/manifest-fixture/'+video+'.json'
+   self.C.atomic(self.root/rel,raw);entries.append({'path':rel,'plan_file_sha256':self.C.sha(raw),'video_id':video,'plan_hash':plan['consent_sha256']});plans.append(plan)
+  index=self.root/'research/manifest-fixture/index.json';self.C.atomic(index,self.C.encode(entries))
+  manifest=self.CC.manifest(self.root,index,total)
+  h=manifest['manifest_sha256'];self.S.consent(self.root,'TEST ONLY تأیید فهرست '+h,'TEST-ONLY-NOT-REAL-CONSENT',total)
+  return plans,entries,manifest
+ def activate_manifest_plan(self,entry):
+  self.C.atomic(self.root/'FRONT/COMMENTS_PLAN.json',(self.root/entry['path']).read_bytes())
+ def test_manifest_only_listed_plans_and_one_approval(self):
+  plans,entries,manifest=self.manifest_fixture();h=manifest['manifest_sha256']
+  for entry,plan in zip(entries[:2],plans[:2]):
+   self.activate_manifest_plan(entry);s=Session([Response()]);result=self.CC.run(self.root,plan['consent_sha256'],session=s,manifest_hash=h)
+   self.assertEqual(len(s.calls),1);self.assertEqual(result['manifest']['request_count'],1)
+  outsider=self.CC.plan(self.root,self.config,'fixture0004',max_requests=50);s=Session([])
+  with self.assertRaisesRegex(ValueError,'manifest.*plan|listed'):self.CC.run(self.root,outsider['consent_sha256'],session=s,manifest_hash=h)
+  self.assertEqual(len(s.calls),0)
+ def test_manifest_modified_entry_and_plan_snapshot_refused(self):
+  plans,entries,manifest=self.manifest_fixture();h=manifest['manifest_sha256'];self.activate_manifest_plan(entries[0]);s=Session([])
+  path=self.root/'FRONT/COMMENTS_MANIFEST.json';original=path.read_bytes();doc=self.C.load(path);doc['plans'][0]['request_cap']=49;self.C.atomic(path,self.C.encode(doc))
+  with self.assertRaisesRegex(ValueError,'manifest hash'):self.CC.run(self.root,plans[0]['consent_sha256'],session=s,manifest_hash=h)
+  self.C.atomic(path,original);snapshot=self.root/entries[1]['path'];snapshot.write_bytes(snapshot.read_bytes()+b' ')
+  with self.assertRaisesRegex(ValueError,'manifest.*snapshot|snapshot.*changed'):self.CC.run(self.root,plans[0]['consent_sha256'],session=s,manifest_hash=h)
+  self.assertEqual(len(s.calls),0)
+ def test_manifest_per_video_and_total_caps(self):
+  plans,entries,manifest=self.manifest_fixture(total=51);h=manifest['manifest_sha256']
+  response=lambda i:Response(200,{'items':[{'id':f'thread-{i}','snippet':{'totalReplyCount':0,'topLevelComment':{'id':f'comment-{i}'}}}],'nextPageToken':f'next-{i}'})
+  self.activate_manifest_plan(entries[0]);first=Session([response(i) for i in range(50)])
+  result=self.CC.run(self.root,plans[0]['consent_sha256'],session=first,manifest_hash=h)
+  self.assertEqual(len(first.calls),50);self.assertEqual(result['manifest']['stop_reason'],'request_cap')
+  self.activate_manifest_plan(entries[1]);second=Session([response(51),response(52)])
+  result=self.CC.run(self.root,plans[1]['consent_sha256'],session=second,manifest_hash=h)
+  self.assertEqual(len(second.calls),1);self.assertEqual(result['manifest']['stop_reason'],'manifest_cap')
+  self.activate_manifest_plan(entries[2]);third=Session([])
+  with self.assertRaisesRegex(ValueError,'(?i)manifest.*cap'):self.CC.run(self.root,plans[2]['consent_sha256'],session=third,manifest_hash=h)
+  self.assertEqual(len(third.calls),0)
+  from yt_outlier.db import Database
+  with Database(str(self.root/plans[0]['database'])).connect() as con:
+   self.assertEqual(tuple(con.execute("SELECT actual_units,request_count FROM quota_usage WHERE endpoint='commentThreads.list'").fetchone()),(51,51))
+ def test_manifest_first_error_blocks_next_plan(self):
+  plans,entries,manifest=self.manifest_fixture();h=manifest['manifest_sha256'];self.activate_manifest_plan(entries[0])
+  s=Session([Response(403,{'error':{'message':'fixture forbidden','errors':[{'reason':'forbidden'}]}})])
+  from yt_outlier.api import YouTubeAPIError
+  with self.assertRaises(YouTubeAPIError):self.CC.run(self.root,plans[0]['consent_sha256'],session=s,manifest_hash=h)
+  self.activate_manifest_plan(entries[1]);next_session=Session([])
+  with self.assertRaisesRegex(ValueError,'(?i)manifest.*failed|manifest.*incomplete'):self.CC.run(self.root,plans[1]['consent_sha256'],session=next_session,manifest_hash=h)
+  self.assertEqual(len(next_session.calls),0)
+ def test_manifest_rejects_route_drift(self):
+  plans,entries,manifest=self.manifest_fixture();self.activate_manifest_plan(entries[0]);path=self.root/'FRONT/COMMENTS_MANIFEST.json'
+  doc=self.C.load(path);doc['route_sha256']='0'*64;raw=self.C.encode(doc);self.C.atomic(path,raw);h=self.C.sha(raw)
+  self.S.consent(self.root,'TEST ONLY تأیید فهرست '+h,'TEST-ONLY-NOT-REAL-CONSENT',150);s=Session([])
+  with self.assertRaisesRegex(ValueError,'(?i)manifest.*route'):self.CC.run(self.root,plans[0]['consent_sha256'],session=s,manifest_hash=h)
+  self.assertEqual(len(s.calls),0)
+ def test_manifest_documented_cli_with_socket_blocked(self):
+  import front_cli as CLI
+  from unittest.mock import patch
+  plans,entries,manifest=self.manifest_fixture();h=manifest['manifest_sha256']
+  args=CLI.parser().parse_args(['comments','manifest',str(self.root),'--plans-index',str(self.root/'research/manifest-fixture/index.json'),'--total-requests','150'])
+  created=CLI.dispatch(args);self.assertEqual(created['manifest_sha256'],h)
+  self.activate_manifest_plan(entries[0]);session=Session([Response()])
+  args=CLI.parser().parse_args(['comments','run',str(self.root),'--confirm-plan',plans[0]['consent_sha256'],'--manifest-hash',h])
+  with patch('requests.Session',return_value=session):result=CLI.dispatch(args)
+  self.assertEqual(len(session.calls),1);self.assertEqual(result['manifest']['consent_manifest_sha256'],h)
+  self.assertTrue(Path(result['checkpoint']['zip']).is_file())
+ def test_manifest_stale_epoch_and_wrong_approval_refused(self):
+  plans,entries,manifest=self.manifest_fixture();h=manifest['manifest_sha256'];self.activate_manifest_plan(entries[0]);s=Session([])
+  self.S.consent(self.root,'TEST ONLY تأیید فهرست '+'0'*64,'TEST-ONLY-NOT-REAL-CONSENT',150)
+  with self.assertRaisesRegex(ValueError,'manifest.*approval'):self.CC.run(self.root,plans[0]['consent_sha256'],session=s,manifest_hash=h)
+  self.S.new_epoch(self.root);self.S.consent(self.root,'TEST ONLY تأیید فهرست '+h,'TEST-ONLY-NOT-REAL-CONSENT',150)
+  with self.assertRaisesRegex(ValueError,'(?i)manifest.*epoch'):self.CC.run(self.root,plans[0]['consent_sha256'],session=s,manifest_hash=h)
+  self.assertEqual(len(s.calls),0)
  def test_quota_failure_is_recorded_and_plan_cannot_retry(self):
   self.consent();msg='Fixture quota exhausted';s=Session([Response(403,{'error':{'message':msg,'errors':[{'reason':'quotaExceeded'}]}})])
   from yt_outlier.api import QuotaBudgetExceeded

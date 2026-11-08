@@ -327,7 +327,7 @@ class RulesDocumentation(unittest.TestCase):
             for line in commands:
                 with self.subTest(command=line):
                     args = shlex.split(line)[4:]
-                    for flag in ('--episode', '--quota-units', '--asr-max-requests'):
+                    for flag in ('--episode', '--quota-units', '--asr-max-requests', '--max-requests', '--total-requests'):
                         if flag in args and args[args.index(flag) + 1].startswith('$'):
                             args[args.index(flag) + 1] = '1'
                     with contextlib.redirect_stderr(io.StringIO()):
