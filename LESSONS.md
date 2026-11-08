@@ -231,3 +231,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L225 (audio,consent,planning): After checkpoint restore, offline front audio auto-plan cannot create the new fingerprint needed for owner approval when the runtime consent file is absent.
 - L226 (handoff,evidence): A real v3.1 handoff projected six null quotations although the existing source locators contained quoted excerpts.
 - L227 (restore,audio): A successful restored timing checkpoint printed master audio NOT supplied even though its accepted master was present.
+- L228 (research,handoff,evidence): A supported claim could enter a new ledger without the literal quotation marker required for its v3.1 handoff quote.
