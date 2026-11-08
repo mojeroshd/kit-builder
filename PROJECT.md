@@ -46,6 +46,14 @@ Nothing here starts without the owner's yes.
   - Address shot 4’s context risk in future: the Chinese-worker photo is from California while the narration names Utah.
   - Revisit map geographic precision if required: present-day water geometry, raster approximation and widened display waterways do not verify the 1869 shoreline, docks or exact historic navigation.
 
+- Studio review items deferred from captions round 2; reported observations, not independently verified. Review only when separately authorized; this does not reopen the accepted video or authorize changes to it. [Studio ledger at c5d6495](https://github.com/mojeroshd/studio/blob/c5d6495804a47833cfe08fa8c08f92fd66ea8603/docs/ledger/task/rehearsal-03-captions2.md):
+  - Dissolve duration and ghosting.
+  - Caption box on dark graphics.
+  - Bar-chart value reveal timing.
+  - Shot 4 framing.
+  - End silence.
+  - Missing room tone.
+
 - Photo template polish, only if the owner asks: shot 5 interest line sits behind the caption until its fade; shot 4 tilts past the stamp grids; shot 2 bottom words behind the caption; caption text hard-swaps mid-dissolve. Shot 3 band photo only partly matches its sentence; a better 1917-1918 Liberty Loan advertising or sales image would fit.
 - Owner-reported historical Studio `npm ci` finding: 12 high npm vulnerabilities; do not run `npm audit fix`. Not independently re-audited here.
 - **DONE (inventory only) — Repository cleanup:** Keep the [inventory](docs/ledger/task/cleanup-inventory.md) as final for now; delete nothing. Revisit after the first real episode, when actual usage is known.
