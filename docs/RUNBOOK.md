@@ -276,6 +276,7 @@ python3 -B TOOLCHAIN/run.py front audio "$PROJECT" confirm --message "$ACTUAL_LI
 Once `front doctor` reports `READY_FOR_HANDOFF`, make the sentence-matched directing inputs and inspect the six actual bindings. If restoring first, get and record fresh bounded consent for inspection; the subsequent exact export approval is still separate. `LEDGER_CSV` must be the project's currently bound actual handoff ledger, not a guessed path (friction 100). `OUT` must be new.
 
 ```sh
+LEDGER_CSV="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["front_handoff_ledger"]["file"])' "$PROJECT/PROJECT.json")"
 BINDINGS=$(python3 -B TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v31_export.py inspect --project "$PROJECT" --ledger "$LEDGER_CSV")
 printf '%s\n' "$BINDINGS"
 ```
