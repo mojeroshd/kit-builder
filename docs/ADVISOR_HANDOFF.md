@@ -32,6 +32,7 @@ The authoritative details and status are in [PROJECT.md Backlog](../PROJECT.md#b
 ## Decisions
 
 - Owner decision, verbatim, 2026-11-08: «برای من مصرف کامل سهمیهٔ رایگان روزانه اشکالی ندارد؛ کیفیت پژوهش از صرفه‌جویی در سهمیه مهم‌تر است. این را در تصمیم‌ها ثبت کنید. هنوز موضوعی انتخاب نمی‌کنم.» Source: current owner chat. Free-tier limits and the existing scoped-consent, quota, no-retry and other gates remain in force; this preference is not approval of a particular research or comment plan.
+- Owner decision, verbatim, 2026-11-08: «تأییدهای جداگانه برای نظرهای هر ویدئو را می‌پذیرم.» This accepts the procedure, not any individual video request. Advisor direction: complete expanded metadata research first; then show each actual single-video, one-request plan separately for individual owner approvals.
 
 - Owner decision, verbatim, 2026-11-08: «معیار بسته شدن مرحلهٔ ۲ پذیرش من است، نه پذیرش Gemini؛ نظر Gemini فقط شاهد بررسی است. با پذیرشی که برای test-rehearsal-03-map3 دادم، مرحلهٔ ۲ بسته است.» Acceptance evidence: [Studio timeline ledger at 63d70e3](https://github.com/mojeroshd/studio/blob/63d70e3bc113d48c9d4dee1b9433b5345d2b76db/docs/ledger/task/rehearsal-03-timeline.md). No Gemini acceptance is asserted.
 
