@@ -101,7 +101,7 @@ python3 -B TOOLCHAIN/run.py front setup --verify
 
 ### 1. **Research scope and quota — OWNER INPUT; free-tier external API only.**
    Prepare a topic-specific YouTube metadata-only config inside the project,
-   including its database and export paths inside the project; store the API
+   including its database and export paths inside the project; set `runtime.max_retries: 0` before planning (the example defaults to 5), disable caption acquisition, and store the API
    key in the environment or a private `.env` beside that config, never in a
    checkpoint. Planning is offline. Obtain the required current approval of the
    research scope. The agent uses the kit's documented per-run caps without
