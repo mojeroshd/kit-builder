@@ -17,3 +17,7 @@ The owner attributes repeated defects across rounds to scene-local fixes with no
 ## Setup and evidence
 
 Main after rollback and fetch: `c44292019b3c1bfbeb3065f91d386e0ebaa4d6f8`. Preserved the stale ignored dependency links and activation outside the checkout and reran bootstrap successfully. Created and pushed `task/permanent-rule-lessons` before edits. Appended two records with the mandated script; append-only and derived-pins proof passed, prior 238 journal entries preserved. Documentation: 7/7 PASS after the append. Source evidence: [Studio caption-timeline ledger](https://github.com/mojeroshd/studio/blob/45d5ebf/docs/ledger/task/rehearsal-03-captions-timeline.md), [Studio captions2 ledger](https://github.com/mojeroshd/studio/blob/2599136/docs/ledger/task/rehearsal-03-captions2.md), and the owner's current chat. No provider requests.
+
+## Verification of the partial branch
+
+After the lesson and proposed-backlog commits, documentation passed 7/7; acceptance ran 673 with 0 failures, 0 errors, 0 skips and 26/26 suites; pinned offline EP2 rebuild PASS with SHA-256 `05b3d4266481a1e1ee9cdd79476f34033e067dd630caf672c441ea238d4e40a4`. Same-main full legacy comparison against `c44292019b3c1bfbeb3065f91d386e0ebaa4d6f8`: each ran 1,303 with 2 failures and 89 errors; L183 suite-qualified IDs 91 versus 91, 0 new and 0 removed. Legacy remains non-passing known debt. These tests do not implement or validate the proposed renderer checks, and they do not resolve the C35/S50 blockers.
