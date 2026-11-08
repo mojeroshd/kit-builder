@@ -84,3 +84,11 @@ This is a private, minimal Studio testing handoff; it is not artwork, render or 
 | Rehearsal 02 v3 handoff | 1450276 | `3c9d4eae1af71b3fc5da97e88a5d518051a436fb1cc6fdbca835c929c4b30498` |
 
 This is a private, minimal Studio testing handoff; it is not artwork, render or public-publication approval. The v2 baseline above remains unchanged.
+
+## Rehearsal 03 v3.1 handoff
+
+| Archive | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Rehearsal 03 v3.1 handoff | 1907676 | `7a2e48ab264834a5f1d4e17b73bfbed72f992bc612a5ffb3c33698d23b841833` |
+
+This is a private Studio testing handoff, independently verified as `EXPORTED_WITH_GAPS` with six shots and six explicit missing-quotation gaps. The owner authorized those gaps; source locators remain in the bundle but the six quote fields are null. It is not factual, artwork, render or public-publication approval. The earlier baselines above remain unchanged.
