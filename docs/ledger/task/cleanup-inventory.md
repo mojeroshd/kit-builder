@@ -2,14 +2,14 @@
 
 ## Resume here
 
-Inventory only. No deletion is authorized outside an isolated scratch copy. Inventory and scratch proof are complete against main `5a4e9377baedc60c9814dfa2a033088aaec0e3f0`: four SAFE under the stated checked-route definition, 25 NEEDED-BY-EP2, and 82 UNSURE. The four are unregistered regression-test files and their removal would still discard 45 manually discoverable test methods. Resolve the PROJECT.md versus ledger-only scope question before merging; after merge, obtain a separate owner decision before any real deletion. Stop for owner approval before any real deletion.
+The owner accepted this inventory as final for now and directed that nothing be deleted. Revisit after the first real episode, when actual usage is known; any real deletion needs a separate owner decision. Stage 6 remains closed. The inventory and scratch proof against main `5a4e9377baedc60c9814dfa2a033088aaec0e3f0` found four SAFE under the stated checked-route definition, 25 NEEDED-BY-EP2 and 82 UNSURE. The four are unregistered regression-test files and deleting them would discard 45 manually discoverable test methods. The separate backlog item records 27 historical guide hash mismatches without changing locks. Complete post-roadmap verification and merge under C40.
 
 ## Setup
 
 - Sandbox restored an older checkout at `2778f94`; fetched and fast-forwarded clean main to `5a4e937`. Previous comment-collection merge is present. Bootstrap initially failed because restored ignored dependency symlinks and activation referred to the former sandbox mount. Preserved those three old items outside the checkout, restored the bootstrap-managed links and activation for the current canonical workspace, and bootstrap passed. No token contents were displayed.
 
 
-## Discovery in progress
+## Discovery (historical observations)
 
 - Stage 6 did not establish any deletion candidates. Its `docs/audit/cleanup-regressions.txt` example is now explicitly required by `TOOLCHAIN/tests/test_rules_docs.py` (classification and missing-file check), as well as historical evidence; absence of an old literal reference is stale. `docs/TEST_RUN.txt` is also classified and is referenced by historical test documentation.
 - `docs/CLEANUP.md` lists 222 previously removed paths; at main `5a4e937` none of those exact paths is tracked. It separately documents 56 retained relocations, all still tracked, including 33 under the EP2 fixture. A `copytree` open alone does not prove semantic use. Do not classify earlier already-removed paths as removable today or equate a history label with disuse.
@@ -156,3 +156,8 @@ Two independent local clones were checked out at exactly `5a4e9377baedc60c9814df
 - These four files total 16,921 bytes and contain 45 statically counted `test_` methods: `test_front_ku1.py` 19; `test_front_ku2.py` 16; `test_front_ku2_simple.py` 5; `test_ku3_research_policy.py` 5. They can still be invoked directly or found by a general test-discovery command. Their absence from the checked suites does not prove they have no value to a human, external tool or unrecorded workflow.
 - SHA-256 of the four current files, in the same order: `3a26494c25ef76d355ac1c3937cf6905a95bce45f81cb4f2229cf17f3b0804e7`, `f2daed7c4b0e4cd26f13c25e6712c00794676f8ffaf6371216c692460067be95`, `c011f1fb7c5cae10d1948cfe9cfa5854955970687d8683419bcfa0f2b10f66a0`, `92b7daa5c51c1bb33d2a633d105306cea7579a00d75f00b6851aa7c148974f94`. Deletion was tested together, not one by one; unchanged result is joint evidence, not proof of every individual path's usefulness or absence of unobserved consumers.
 - A future deletion needs a separate owner decision explicitly considering the lost regression coverage; this task authorizes no deletion on main or shared branches. No provider requests, transcript downloads or real project changes. Existing L155, L182, L183, L185 and L200 cover the reused sandbox, evidence, comparison and stale-pin patterns; no duplicate lesson appended.
+
+
+## Owner decision — inventory final for now
+
+The owner directed: “Add one new PROJECT.md Backlog line for this cleanup (Stage 6 is closed; do not reopen it). Record the inventory as final for now: delete nothing. Note in the line: revisit after the first real episode, when actual usage is known. Also add one Backlog line for the 27 historical guide hash mismatches (record only, no lock changes). Then merge under C40 and report.” The roadmap now records both follow-ups and keeps Stage 6 DONE. This resolves the earlier scope question. No real deletion or lock changes are authorized. After the sandbox rolled back to `2778f94`, fetched the pushed branch and unchanged main `5a4e937`; restored broken ignored dependency links and activation while preserving their prior values outside the checkout, and bootstrap passed.
