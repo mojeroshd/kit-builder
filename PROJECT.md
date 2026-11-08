@@ -48,6 +48,8 @@ Nothing here starts without the owner's yes.
 
 - Photo template polish, only if the owner asks: shot 5 interest line sits behind the caption until its fade; shot 4 tilts past the stamp grids; shot 2 bottom words behind the caption; caption text hard-swaps mid-dissolve. Shot 3 band photo only partly matches its sentence; a better 1917-1918 Liberty Loan advertising or sales image would fit.
 - Owner-reported historical Studio `npm ci` finding: 12 high npm vulnerabilities; do not run `npm audit fix`. Not independently re-audited here.
+- **DONE (inventory only) — Repository cleanup:** Keep the [inventory](docs/ledger/task/cleanup-inventory.md) as final for now; delete nothing. Revisit after the first real episode, when actual usage is known.
+- **Historical guide hash mismatches:** Investigate the 27 recorded mismatches between current historical guidance and its listed hashes; no lock changes were made. See the [inventory ledger](docs/ledger/task/cleanup-inventory.md#pin-discrepancy-discovered-not-changed).
 - 91 known legacy test failures/errors in the Kit Builder main baseline.
 - The 25-cent thrift-stamp claim remains unverified; do not treat it as established.
 - If Kit Builder must change code shared with the frozen EP2 producer, first isolate that producer (L194–L198, L204).
