@@ -1,0 +1,7 @@
+# Rehearsal 03 quotation fail-fast
+
+- Goal: for future ledgers, reject a SUPPORTED claim whose source locator does not contain `exact quote: ` followed by non-whitespace text. Preserve the approved Rehearsal 03 ledger, handoff bytes and private release unchanged.
+- Step: PROJECT.md stage 3, Rehearsal 03; future-episode producer evidence follow-up.
+- Reuse: existing SUPPORTED source-ref guard in `front_quantities.create_ledger` and `front_cli`, v3.1 `handoff_v31_evidence.MARKER`, `HANDOFF_SPEC.md`, fixture-only front tests, Studio catalog Lean document and source-driven credits rows, private Rehearsal 03 v3.1 release. Searched both repositories for `exact quote`, `source_locator`, `create_ledger`, `source_refs` and prior handoff evidence; no alternate producer fail-fast found.
+- Baseline: new task branch from `2dcff7edecc6bd0e63904703259fd054b814acb6`; no existing remote task branch. Record a red fixture failure, implement the smallest producer-side guard, update impacted synthetic fixtures and test registrations/pins, then run docs, acceptance, historical rebuild and same-main legacy comparison; log friction and append a reusable lesson. Do not touch frozen contracts or approved project inputs.
+- The already-published package's `GAPS.json` was read from ZIP SHA-256 `7a2e48ab264834a5f1d4e17b73bfbed72f992bc612a5ffb3c33698d23b841833`: six null quote fields and six explicit `evidence.quote.B1_C1`–`B1_C6` gaps. This is known debt in the unchanged release, not a corrected or gap-free handoff.
