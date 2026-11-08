@@ -242,3 +242,5 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L236 (research,fixture): An offline front-command fixture created a default channel policy file in the checkout instead of confining its effects to scratch.
 - L237 (studio,captions,timing): Assigning handoff word entries to shots by whether their estimated onset falls inside the shot interval dropped the first word at a real cue boundary.
 - L238 (studio,captions,review): A review's stated multi-tenth-second caption delays conflicted with arithmetic using its supplied rounded onset estimates and the actual revealed frames.
+- L239 (studio,graphics,timing): The owner reported that labels, numbers or other graphic text appeared before their spoken words across review rounds.
+- L240 (studio,graphics,typography): The owner reported unintended jitter, shimmer or drift in graphic text and numbers across review rounds.
