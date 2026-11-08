@@ -133,6 +133,10 @@ open TimeLedger_CHANNEL/.state-fcru1qfu
 open TimeLedger_CHANNEL/AUDIO_POLICY.json
 ```
 
+## Partial verification
+
+At pushed evidence commit `b65364e`: documentation `Ran 7 tests` / `OK`; acceptance `ran=673 failures=0 errors=0 skipped=0 suites=26 suites_passed=26`, pinned EP2 rebuild and historical comparison PASS. Fresh same-main `ddcfc86` legacy and branch legacy: each ran 1303, failures 2, errors 89, skipped 0, 26/46 suites; suite-qualified failure IDs 91 versus 91, 0 new, 0 removed. Legacy remains failing. These are repository tests on a partial branch, not proof of a complete scratch handoff. No provider calls; no new reusable lesson.
+
 ## Resume here
 
 Branch `task/stage4-readiness` contains the pushed initial status update. Preserve the local init checkpoint; it is not remotely stored. Documentation after recording these findings: 7/7 PASS; `git diff --check` PASS. After this ledger is pushed, obtain explicit owner permission for the private scratch checkpoint and resolve the fixture-reply versus real-consent conflict without weakening gates. Do not repeat a blocked platform call. Continue safe offline work only, using the runbook in order and exact actual stage inputs; all fixture outputs remain labelled. The scratch project has not reached research, review, audio, or handoff, and the end-to-end goal remains unmet. Run full final documentation, acceptance and same-main legacy comparison before any merge. No new lesson has yet been established beyond L60, L190 and L200.
