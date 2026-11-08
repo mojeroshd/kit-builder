@@ -9,13 +9,19 @@ Propose up to five research-supported US financial-history topics and stop for t
 
 ## Initial state
 
-Kit main `d0c0b8d0faa45cdef15237b226dc8c3eeff760f1`; branch `task/first-episode-topic-research` was created and pushed before project work. Studio main `cb3e1de786b8509c3d7b3d404da3f0bf65c572e6`. New canonical project `/vercel/sandbox/data/first-real-episode-project`, initialized using runbook `front init` with slug `first-real-episode` and episode number `1`, an operational assumption because this is the first real episode, not a chosen topic or publication claim. Run key `RUN-20261108-first-real-episode-e1`; `front setup --verify` PASS and `front doctor` exit 2 for expected missing new-project prerequisites. No project consent, provider call, transcript download or release has been performed.
+Kit main `d0c0b8d0faa45cdef15237b226dc8c3eeff760f1`; branch `task/first-episode-topic-research` was created and pushed before project work. Studio main `cb3e1de786b8509c3d7b3d404da3f0bf65c572e6`. New canonical project `/vercel/sandbox/data/first-real-episode-project`, initialized using runbook `front init` with slug `first-real-episode` and episode number `1`, an operational assumption because this is the first real episode, not a chosen topic or publication claim. Run key `RUN-20261108-first-real-episode-e1`; `front setup --verify` PASS and `front doctor` exit 2 for expected missing new-project prerequisites. No project consent, YouTube provider call, transcript download or public release has been performed.
 
-Init returned checkpoint `/vercel/sandbox/data/FRONT_CHECKPOINTS/CHECKPOINT_FRONT_RUN-20261108-first-real-episode-e1_init_70c0b1775b876a62.zip`, SHA-256 `1175b436b72f8eead1436102dd37162e94e6957b107980e6f22dbd3b1f0bfb92`. Remote storage and hash verification pending under K09; never claim the checkpoint is remote before verification. Init generated `TimeLedger_CHANNEL/AUDIO_POLICY.json` in the checkout; the directory was preserved at `/vercel/sandbox/data/first-episode-file-audit/preserved-TimeLedger_CHANNEL`, not deleted. The API key was not detected in the environment or the checked private key path; this is not an exhaustive search for credentials. Do not print or commit a key.
+Init returned checkpoint `/vercel/sandbox/data/FRONT_CHECKPOINTS/CHECKPOINT_FRONT_RUN-20261108-first-real-episode-e1_init_70c0b1775b876a62.zip`, SHA-256 `1175b436b72f8eead1436102dd37162e94e6957b107980e6f22dbd3b1f0bfb92`. Private project prerelease `project-RUN-20261108-first-real-episode-e1` was created only after repo privacy=true, release lookup HTTP 404 and remote tag absence; the init ZIP was screened, uploaded once, downloaded and SHA-256 matched. Release/create, upload and download CLI succeeded; their individual HTTP status codes were not exposed and are not invented. Init generated `TimeLedger_CHANNEL/AUDIO_POLICY.json` in the checkout; the directory was preserved at `/vercel/sandbox/data/first-episode-file-audit/preserved-TimeLedger_CHANNEL`, not deleted. The API key was not detected in the environment or the checked private key path; this is not an exhaustive search for credentials. Do not print or commit a key.
+
+## Offline planning and private recovery
+
+The documented offline research plan ran with network disabled. The first plan used the five unmodified example queries and returned 40 estimated search calls and 10,080 estimated general units, `can_safely_complete=false` under the unchanged 9,000-unit general budget; it was not run against YouTube. Its local config and verified private checkpoint preserve the finding. To address this input-plan issue without changing a gate or cap, the second offline plan uses three query strings from the documented example (`financial history explained`, `the history of money`, `why the economy collapsed`), the same count as the prior rehearsal, with US/English configuration, `max_retries: 0`, captions disabled and project-local DB/export. These are initial demand-discovery queries, not chosen episodes; the prior rehearsal's exact query strings were not recorded here and are not claimed reused. The second plan reports `network_calls=0`, 24 estimated search calls and 6,048 estimated general units, `can_safely_complete=true`. These are estimates for the native collector, not exact eventual counts, account availability or a bound for subsequent topic-check and comments. Its configured reservation remains 95 search units plus 9,000 general units (9,095 combined), not a promise of 9,095 actual requests. The `api_profile` is a pending-project-identity placeholder; confirm the real account/profile and refresh the plan if it changes before any actual authorization or provider run.
+
+Research checkpoint for the five-query plan SHA-256 `58c4de1d53f23ebc1a8cea5d677ffaaab92c85849f76bb047b797493a2a15e33`, database archive SHA-256 `688029030d5c3cf604a7b61967d927a9cc88da290d3fffd22a888581fb0c4aaf`; three-query plan checkpoint SHA-256 `143850ef0fb52b2cabeee9754e4a7c1536418cbb41cb073dde9423089233e9bc`, DB archive SHA-256 `1d47987d1fff20e01e1e928859f14534f7c738b62a8bbcff431cc50ad4b57119`. Each ZIP passed integrity and exact-token screening, was uploaded once to the private project prerelease, downloaded to a new directory and hash-matched. Their per-operation HTTP statuses were not surfaced by `gh` CLI. Research-plan checkpoints are local planning data, not research results or an owner grant. Plans regenerated the default untracked channel directory, preserved separately outside the checkout under `first-episode-file-audit`; no generated directory was deleted.
 
 ## Consent and count constraints
 
-The last successful rehearsal observed 57 calls: 9 search, 20 videos, 13 channels, 14 playlistItems and 1 comment, all HTTP 200. These are historical observations, not enforceable limits or predictions for this episode. The runbook's native config reserved 95 search and 9,000 general quota units; account-wide remaining quota was unknown. Topic-check requests depend on the actual candidate inputs. The comment route is fixture-tested only, for exactly one first page on one actual video; its runbook requires a separate actual approval of the exact video, plan hash and one request after the plan exists. A blanket early approval cannot replace it. A numeric grant covering the full native reservation is required by code; the existing backlog records the mismatch with a smaller requested count. No consent may be guessed, prefilled or carried from rehearsal. No current account balance is known.
+The last successful rehearsal observed 57 calls: 9 search, 20 videos, 13 channels, 14 playlistItems and 1 comment, all HTTP 200. These are historical observations, not enforceable limits or predictions for this episode. The runbook's native config reserved 95 search and 9,000 general quota units; account-wide remaining quota was unknown. Topic-check requests depend on the actual candidate inputs and have not been bounded separately. The historical 57-call endpoint breakdown cannot honestly be represented as an exact limit for a new run; no current exact endpoint-specific bound for topic-check is established. The comment route is fixture-tested only, for exactly one first page on one actual video; its runbook requires a separate actual approval of the exact video, plan hash and one request after the plan exists. A blanket early approval cannot replace it. A numeric grant covering the full native reservation is required by code; the existing backlog records the mismatch with a smaller requested count. No consent may be guessed, prefilled or carried from rehearsal. No current account balance is known.
 
 ## File-access evidence
 
@@ -125,6 +131,77 @@ open TimeLedger_CHANNEL/.state-bj9bhpgo
 open TimeLedger_CHANNEL/AUDIO_POLICY.json
 ```
 
+### Additional offline-planning observations
+
+After the initial 99 paths, the same partial Python hook observed 64 additional paths while preparing and running the two offline plans. Many are generated tool-cache copies or attempted `.pyc` reads, not additional tracked source files; the same limitations apply.
+
+```text
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/.env.example
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/.gitignore
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/MIGRATIONS.md
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/README.md
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/config.example.yaml
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/config.ledger.example.yaml
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/pyproject.toml
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/requirements.txt
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/schema.sql
+exec,open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/src/yt_outlier/__init__.py
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/src/yt_outlier/__main__.py
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/src/yt_outlier/__pycache__/__init__.cpython-313.pyc
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/src/yt_outlier/__pycache__/api.cpython-313.pyc
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/src/yt_outlier/__pycache__/config.cpython-313.pyc
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/src/yt_outlier/__pycache__/csvsafe.cpython-313.pyc
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/src/yt_outlier/__pycache__/db.cpython-313.pyc
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/src/yt_outlier/__pycache__/exporter.cpython-313.pyc
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/src/yt_outlier/__pycache__/insights.cpython-313.pyc
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/src/yt_outlier/__pycache__/language.cpython-313.pyc
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/src/yt_outlier/__pycache__/pipeline.cpython-313.pyc
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/src/yt_outlier/__pycache__/quota.cpython-313.pyc
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/src/yt_outlier/__pycache__/relevance.cpython-313.pyc
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/src/yt_outlier/__pycache__/scoring.cpython-313.pyc
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/src/yt_outlier/__pycache__/workflow.cpython-313.pyc
+exec,open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/src/yt_outlier/api.py
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/src/yt_outlier/cli.py
+exec,open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/src/yt_outlier/config.py
+exec,open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/src/yt_outlier/csvsafe.py
+exec,open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/src/yt_outlier/db.py
+exec,open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/src/yt_outlier/exporter.py
+exec,open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/src/yt_outlier/insights.py
+exec,open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/src/yt_outlier/language.py
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/src/yt_outlier/market.py
+exec,open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/src/yt_outlier/pipeline.py
+exec,open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/src/yt_outlier/quota.py
+exec,open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/src/yt_outlier/relevance.py
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/src/yt_outlier/retention.py
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/src/yt_outlier/schema.sql
+exec,open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/src/yt_outlier/scoring.py
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/src/yt_outlier/topic_check.py
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/src/yt_outlier/tracking.py
+exec,open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/src/yt_outlier/workflow.py
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/tests/test_api.py
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/tests/test_e2e.py
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/tests/test_hardening_v1101.py
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/tests/test_insights.py
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/tests/test_market.py
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/tests/test_migration.py
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/tests/test_production_hardening.py
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/tests/test_profile_directions.py
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/tests/test_profiles.py
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/tests/test_quota.py
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/tests/test_quota_model_v2.py
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/tests/test_relevance.py
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/tests/test_resume.py
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/tests/test_scoring.py
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/tests/test_scoring_resume.py
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/tests/test_search_attribution.py
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/tests/test_topic_check.py
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/tests/test_windows_timezone.py
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/tests/test_workflows.py
+open .front-tool-cache/4bd08b129b9f6fdc466e191a8a2d2a5d7823374640fe2309b8935b271f28fdf9/topics.example.csv
+open TimeLedger_CHANNEL/.state-0xv193i8
+open TimeLedger_CHANNEL/.state-zwxs2vnt
+```
+
 ## Resume here
 
-Project initialized, no research consent or provider call. Privately verify the init checkpoint under K09, prepare an honest offline discovery plan without inventing a topic or claiming the historic 57 actual calls are a new cap, and stop for the owner's actual research-scope decision. The separate comment approval cannot be obtained before an actual video and plan hash exist. Keep checkpoint and file-access evidence current; no release or publication has been approved.
+Project initialized and two offline research plans plus all three stage checkpoints and two DB archives privately verified. No actual research consent or YouTube call. Stop for the owner’s actual research-scope decision and private API-key attachment. Before any live research, verify actual account/profile and remaining free-tier quota; changing the pending profile or config requires a new offline plan and new binding. The original request for exact future endpoint counts cannot be fulfilled from historical observations or estimates: use the configured bounds honestly, and never exceed an actual approved count. Topic-check bounds remain unresolved. Obtain a separate fresh exact-video, exact-plan-hash and one-request comment approval only once the actual video and plan exist. If account limits, numeric consent or the requested exact counts cannot be satisfied, stop without bypassing any gate. Keep checkpoint and file-access evidence current; no public publication is approved.
