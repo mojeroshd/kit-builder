@@ -14,7 +14,7 @@ Choose one reproducible, quota-accounted, HTTP-status-recording and stop-complia
 
 ## Resume here
 
-Fixture implementation is complete on this branch; no live request has been made. Do not redo pushed passing steps. Append the reusable tested lessons, then run final acceptance with eight additive comment fixtures and same-main legacy comparison against `61e04632fd3c0cd5e428302cb8a46fd19ab1d16a`; verify 0 new legacy IDs and the frozen EP2 rebuild, record results and merge per C40 if all checks pass. Do not make a live request: a future live proof requires the owner's separate approval of the exact free-tier request count and current plan. The Innertube route remains excluded.
+The fixture-only route, documentation and all required checks pass at `14c8fe4`; no live request has been made. Do not redo pushed passing steps. If the remote main still equals `61e04632fd3c0cd5e428302cb8a46fd19ab1d16a`, merge this task per C40 and delete its remote task branch; if it moved, follow the rules and compare against the new main. After merge, a future live proof requires the owner's separate approval of the exact free-tier request count and current plan. The Innertube route remains excluded.
 
 ## Route comparison and fixture discovery
 
@@ -54,3 +54,10 @@ Fixture implementation is complete on this branch; no live request has been made
 - The comment command prevents reuse within itself and rejects a grant already used by native research; it does not claim other commands mechanically enforce the grant's prose scope. The runbook explicitly forbids using its grant for another operation.
 - The first route fixture used the default channel path and created a synthetic `TimeLedger_CHANNEL/AUDIO_POLICY.json` in the checkout. Preserved that generated directory outside the checkout, isolated channel, failure-log and checkpoint paths under each fixture temporary directory, and reran all eight fixtures with no recreated channel directory. This was a test-harness side effect, not a real channel change. Docs 7/7, fixture 8/8 and `front setup --verify` PASS.
 - Intermediate full acceptance at `35db5a0`: 673/0/0/0, 26/26 suites, EP2 handoff and historical comparison PASS. In a parallel same-main legacy run, branch had 91 failure IDs and main had 92, with 0 new; main's extra synthetic `search` retry accounting failure occurred during the Pacific quota-day boundary. The cause is not established; repeat both comparisons after the refinements rather than count this as the required 91/91 proof.
+
+
+## Final verification and handoff
+
+- At `14c8fe4`: offline comment fixture 8/8 PASS; documentation 7/7 PASS; `front setup --verify` PASS. The full unchanged acceptance selection plus eight added fixture cases ran 673, failures 0, errors 0, skipped 0; 26/26 suites passed. Pinned EP2 handoff rebuild and historical comparison PASS; the pre-existing export gap remains.
+- Fresh same-main legacy comparison against `61e04632fd3c0cd5e428302cb8a46fd19ab1d16a`: main ran 1,295, branch ran 1,303; both had 2 failures, 89 errors, 0 skipped. Full suite-qualified failure/error identifiers: 91 versus 91, 0 new and 0 removed. Legacy remains failing; the eight extra cases explain the count increase. The earlier baseline's additional intermittent retry-accounting failure did not recur; its cause remains unconfirmed.
+- Appended L235 and L236 using the append-only journal script; commit `14c8fe4` verifies and append-only history verifies (49 append commits). No real provider requests, transcript downloads, frozen EP2 or accepted Rehearsal 03 output changes. Manual owner-reply review and actual live quota/provider behavior remain unverified.
