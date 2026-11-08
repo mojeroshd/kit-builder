@@ -47,7 +47,7 @@ Nothing here starts without the owner's yes.
   - Revisit map geographic precision if required: present-day water geometry, raster approximation and widened display waterways do not verify the 1869 shoreline, docks or exact historic navigation.
 
 - Studio review items deferred from captions round 2; reported observations, not independently verified. Review only when separately authorized; this does not reopen the accepted video or authorize changes to it. [Studio ledger at c5d6495](https://github.com/mojeroshd/studio/blob/c5d6495804a47833cfe08fa8c08f92fd66ea8603/docs/ledger/task/rehearsal-03-captions2.md):
-  - Dissolve duration and ghosting.
+  - Dissolve duration and ghosting. Future reference ideas, to revisit after the first real episode only against a recorded failure (K12): cut directly within a topic, use a brief dissolve when the topic changes, and fade through black for about 1 s at major section breaks.
   - Caption box on dark graphics.
   - Bar-chart value reveal timing.
   - Shot 4 framing.
@@ -55,6 +55,9 @@ Nothing here starts without the owner's yes.
   - Missing room tone.
 
 - Background music for episodes: use the YouTube Audio Library and save licence proof (RED_LINES_CHECKLIST item 23). Owner approved recording this item; implementation is not authorized here.
+
+- Future reference ideas, to revisit after the first real episode only against a recorded failure (K12): transcribe the final rendered audio and compare it with locked narration; for scene variety, consider at most three successive scenes of one type and splitting shots longer than about 10 s; connect script sections through cause or contrast (such as “therefore” or “but”) rather than mere sequence.
+- Future reference ideas, to revisit after the first real episode only against a recorded failure (K12): hold a completed chart for 3–5 s; aim for captions of at most two lines and roughly 42 characters per line; consider 1–3 s pauses after key reveals in scripts.
 
 - **DONE — Graphic timing and stability rules:** The advisor’s owner-approved additions are in S50’s closed list; see the [task ledger](docs/ledger/task/permanent-rule-lessons.md) and friction 152–153. Automatic renderer checks remain unimplemented and need separate Studio work.
 - Photo template polish, only if the owner asks: shot 5 interest line sits behind the caption until its fade; shot 4 tilts past the stamp grids; shot 2 bottom words behind the caption; caption text hard-swaps mid-dissolve. Shot 3 band photo only partly matches its sentence; a better 1917-1918 Liberty Loan advertising or sales image would fit.
