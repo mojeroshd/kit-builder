@@ -9,4 +9,7 @@
 
 ## Resume here
 
-- Verify the README command is verbatim and the pre-lock workflow retains owner review and source support. Run doc tests, acceptance and same-main legacy comparison, record outcomes and push; merge per C40 only after acceptance PASS and no new failure IDs.
+- `df0743f` records the pre-lock step and advisor transition, closes the availability item, and preserves follow-ups. The command matches the Studio README verbatim; the runbook keeps source support and fresh review, and distinguishes preliminary availability from clearance.
+- Fresh verification at `df0743f`: documentation `Ran 7 tests ... OK`; acceptance `ran=665 failures=0 errors=0 skipped=0 suites=25 suites_passed=25 successful=true`; pinned EP2 rebuild `PASS`, SHA-256 `05b3d4266481a1e1ee9cdd79476f34033e067dd630caf672c441ea238d4e40a4`, 19,633,404 bytes, historical comparison `PASS` (34 identical entries and one existing export gap).
+- Same-main legacy against `3f7e99fa879d524ed74d793c097786788e79ef1d`: both `ran=1295 failures=2 errors=89 skipped=0 suites=45 suites_passed=25`; full suite-qualified identifiers including import-only fallback `91 vs 91; 0 new; 0 removed`. Legacy is not passing. Append-only history `PASS; append_commits=47`. Existing L183 and L233 cover the relevant test comparison and geographic parsing; no new lesson added.
+- If this ledger is on main, the task has been merged; inspect Git history for the merge commit. If still on the task branch, push this ledger-only update after the doc check, verify unchanged main, and merge/delete per C40. No asset-availability provider call, render or publication was performed in this task.
