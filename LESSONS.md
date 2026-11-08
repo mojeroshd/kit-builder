@@ -233,3 +233,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L227 (restore,audio): A successful restored timing checkpoint printed master audio NOT supplied even though its accepted master was present.
 - L228 (research,handoff,evidence): A supported claim could enter a new ledger without the literal quotation marker required for its v3.1 handoff quote.
 - L229 (studio,document,assets,resolution): A statute PDF page's native text-mask pixels were split into multiple image strips rather than one page-sized image, and a lower-resolution rendered page was inadequate for the unchanged source-resolution check.
+- L230 (studio,map,assets,geometry): A coastal route map showed land and ocean in nearly indistinguishable colors even after color parameters were changed.
