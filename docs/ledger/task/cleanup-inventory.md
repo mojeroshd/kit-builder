@@ -2,7 +2,7 @@
 
 ## Resume here
 
-The owner accepted this inventory as final for now and directed that nothing be deleted. Revisit after the first real episode, when actual usage is known; any real deletion needs a separate owner decision. Stage 6 remains closed. The inventory and scratch proof against main `5a4e9377baedc60c9814dfa2a033088aaec0e3f0` found four SAFE under the stated checked-route definition, 25 NEEDED-BY-EP2 and 82 UNSURE. The four are unregistered regression-test files and deleting them would discard 45 manually discoverable test methods. The separate backlog item records 27 historical guide hash mismatches without changing locks. Complete post-roadmap verification and merge under C40.
+The owner accepted this inventory as final for now and directed that nothing be deleted. Revisit after the first real episode, when actual usage is known; any real deletion needs a separate owner decision. Stage 6 remains closed. The inventory and scratch proof against main `5a4e9377baedc60c9814dfa2a033088aaec0e3f0` found four SAFE under the stated checked-route definition, 25 NEEDED-BY-EP2 and 82 UNSURE. The four are unregistered regression-test files and deleting them would discard 45 manually discoverable test methods. The separate backlog item records 27 historical guide hash mismatches without changing locks. Post-roadmap verification passed; merge under C40. After merge, revisit only after the first real episode; real deletion still requires a separate owner decision.
 
 ## Setup
 
@@ -161,3 +161,8 @@ Two independent local clones were checked out at exactly `5a4e9377baedc60c9814df
 ## Owner decision — inventory final for now
 
 The owner directed: “Add one new PROJECT.md Backlog line for this cleanup (Stage 6 is closed; do not reopen it). Record the inventory as final for now: delete nothing. Note in the line: revisit after the first real episode, when actual usage is known. Also add one Backlog line for the 27 historical guide hash mismatches (record only, no lock changes). Then merge under C40 and report.” The roadmap now records both follow-ups and keeps Stage 6 DONE. This resolves the earlier scope question. No real deletion or lock changes are authorized. After the sandbox rolled back to `2778f94`, fetched the pushed branch and unchanged main `5a4e937`; restored broken ignored dependency links and activation while preserving their prior values outside the checkout, and bootstrap passed.
+
+
+## Post-roadmap verification
+
+After the owner decision and the two `PROJECT.md` lines, documentation passed 7/7, acceptance passed 673 tests with 0 failures, errors or skips (26/26 suites), and the pinned offline EP2 rebuild in acceptance passed with the same SHA-256 `05b3d4266481a1e1ee9cdd79476f34033e067dd630caf672c441ea238d4e40a4` and 34 historical entries identical. The same-main full legacy baseline and branch each ran 1,303 tests with 2 failures and 89 errors; L183 comparison found 91 vs 91 full suite-qualified failure IDs, 0 new and 0 removed. Legacy remains non-passing. No provider requests, real deletions or lock changes were made.
