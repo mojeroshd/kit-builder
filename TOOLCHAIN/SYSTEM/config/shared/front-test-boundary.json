@@ -18091,6 +18091,54 @@
       "path": "tests/test_sandbox_bootstrap.py",
       "status": "active",
       "reason": "Sandbox bootstrap isolation, idempotence, scoped credentials and full clones"
+    },
+    {
+      "id": "test_comment_route.CommentsFixture.test_comment_server_quota_status_and_message",
+      "path": "tests/test_comment_route.py",
+      "status": "active",
+      "reason": "Fixture-only scoped comment route and shared status accounting; network blocked"
+    },
+    {
+      "id": "test_comment_route.CommentsFixture.test_comment_success_accounted_status_and_budget_stop",
+      "path": "tests/test_comment_route.py",
+      "status": "active",
+      "reason": "Fixture-only scoped comment route and shared status accounting; network blocked"
+    },
+    {
+      "id": "test_comment_route.CommentsFixture.test_rate_limit_and_redirect_stop_with_exact_status",
+      "path": "tests/test_comment_route.py",
+      "status": "active",
+      "reason": "Fixture-only scoped comment route and shared status accounting; network blocked"
+    },
+    {
+      "id": "test_comment_route.CommentsFixture.test_other_endpoint_failure_status_is_also_recorded",
+      "path": "tests/test_comment_route.py",
+      "status": "active",
+      "reason": "Fixture-only scoped comment route and shared status accounting; network blocked"
+    },
+    {
+      "id": "test_comment_route.RouteFixture.test_documented_cli_commands_with_socket_blocked",
+      "path": "tests/test_comment_route.py",
+      "status": "active",
+      "reason": "Fixture-only scoped comment route and shared status accounting; network blocked"
+    },
+    {
+      "id": "test_comment_route.RouteFixture.test_plan_and_one_request_evidence_and_retention",
+      "path": "tests/test_comment_route.py",
+      "status": "active",
+      "reason": "Fixture-only scoped comment route and shared status accounting; network blocked"
+    },
+    {
+      "id": "test_comment_route.RouteFixture.test_quota_failure_is_recorded_and_plan_cannot_retry",
+      "path": "tests/test_comment_route.py",
+      "status": "active",
+      "reason": "Fixture-only scoped comment route and shared status accounting; network blocked"
+    },
+    {
+      "id": "test_comment_route.RouteFixture.test_wrong_scope_or_count_never_reaches_transport",
+      "path": "tests/test_comment_route.py",
+      "status": "active",
+      "reason": "Fixture-only scoped comment route and shared status accounting; network blocked"
     }
   ],
   "research_pytest_root": "tests/role_tests/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/tests",

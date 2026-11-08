@@ -105,6 +105,7 @@ class YouTubeAPI:
             "channels": c["channel_ttl_hours"],
             "playlistItems": c["playlist_ttl_hours"],
             "captions": c["captions_ttl_hours"],
+            "commentThreads": c["metadata_ttl_hours"],
         }[endpoint]
 
     def _spent(self, bucket: str) -> int:
@@ -261,7 +262,7 @@ class YouTubeAPI:
                     with self.db.tx() as con:
                         con.execute("DELETE FROM api_cache WHERE cache_key=?", (key,))
         request_params = dict(params)
-        headers = {}
+        headers = {"User-Agent": "kit-builder-youtube-outlier-research/1.10.1"}
         if authorized:
             if not self.oauth:
                 raise YouTubeAPIError(
@@ -297,14 +298,22 @@ class YouTubeAPI:
                     params=request_params,
                     headers=headers,
                     timeout=self.cfg["runtime"]["request_timeout_seconds"],
+                    allow_redirects=False,
                 )
+                # Persist the actual response status before interpreting any body.
+                with self.db.tx() as con:
+                    con.execute(
+                        "INSERT INTO provider_http_status(api_profile,endpoint,http_status,observed_at) VALUES(?,?,?,?)",
+                        (self.api_profile, method, r.status_code, now_iso()),
+                    )
+                log.info("api_response endpoint=%s profile=%s status=%s", method, self.api_profile, r.status_code)
                 malformed_json = False
                 try:
                     data = r.json() if r.content else {}
                 except (ValueError, json.JSONDecodeError):
                     data = {}
                     malformed_json = True
-                if r.ok:
+                if 200 <= r.status_code < 300:
                     if malformed_json or not isinstance(data, dict):
                         if attempt == retries:
                             raise YouTubeAPIError(
@@ -340,6 +349,9 @@ class YouTubeAPI:
                     if isinstance(e, dict) and e.get("reason")
                 ]
                 message = redact_secrets(err.get("message") or r.text[:300])
+                for secret in (self.key, self.oauth):
+                    if secret:
+                        message = message.replace(secret, "[REDACTED]")
                 safe_params = {
                     k: v
                     for k, v in params.items()
@@ -366,7 +378,7 @@ class YouTubeAPI:
                         reset,
                     )
                     raise QuotaBudgetExceeded(
-                        f"YouTube server reported quota exhausted for profile {self.api_profile}",
+                        f"YouTube server reported quota exhausted for profile {self.api_profile}: {message}",
                         reported_bucket,
                         reset,
                         True,

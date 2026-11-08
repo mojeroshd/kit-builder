@@ -237,3 +237,6 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L231 (studio,map,cartography,geometry): A route generated inside a water mask visibly touched or crossed the displayed bank in a narrow strait on the actual rendered frame.
 - L232 (documentation,testing): An executable episode runbook can silently drift from the front CLI as commands and flags change.
 - L233 (studio,assets,search): A state-name search misidentified geographic feature names as states in an asset availability report.
+- L234 (research,fixture): A scratch copy of the native research Python source could not initialize its quota database because schema.sql was missing.
+- L235 (research,transport): A successful native API response could not be audited by its actual HTTP status in the shared quota records.
+- L236 (research,fixture): An offline front-command fixture created a default channel policy file in the checkout instead of confining its effects to scratch.

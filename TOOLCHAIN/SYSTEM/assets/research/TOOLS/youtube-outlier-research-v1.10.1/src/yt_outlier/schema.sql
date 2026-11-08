@@ -24,6 +24,11 @@ CREATE TABLE IF NOT EXISTS quota_usage (
   request_count INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY(api_profile, usage_date, bucket, endpoint)
 );
+-- A response receipt is inserted for every HTTP response, including errors. No API data or secrets.
+CREATE TABLE IF NOT EXISTS provider_http_status (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, api_profile TEXT NOT NULL,
+  endpoint TEXT NOT NULL, http_status INTEGER NOT NULL, observed_at TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS server_quota_exhaustions (
   api_profile TEXT NOT NULL,quota_date TEXT NOT NULL,bucket TEXT NOT NULL CHECK(bucket IN ('search','general')),
   endpoint TEXT NOT NULL,http_status INTEGER NOT NULL,reasons_json TEXT NOT NULL,message TEXT NOT NULL,

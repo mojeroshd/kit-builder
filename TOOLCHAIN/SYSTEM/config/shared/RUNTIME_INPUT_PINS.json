@@ -149,12 +149,12 @@
         "bytes": 164
       },
       "TOOLCHAIN/SYSTEM/assets/research/TOOLS/youtube-outlier-research-v1.10.1/schema.sql": {
-        "sha256": "109ef8c606010128902a6f0dcadec54cd6b61b5d027772d43ec79c8e1be1692f",
-        "bytes": 8233
+        "sha256": "3732c53cbf6d75ac7c03da022e7545208afce5c2a2b5305ccab28aaea50d9af0",
+        "bytes": 8536
       },
       "TOOLCHAIN/SYSTEM/assets/research/TOOLS/youtube-outlier-research-v1.10.1/src/yt_outlier/schema.sql": {
-        "sha256": "109ef8c606010128902a6f0dcadec54cd6b61b5d027772d43ec79c8e1be1692f",
-        "bytes": 8233
+        "sha256": "3732c53cbf6d75ac7c03da022e7545208afce5c2a2b5305ccab28aaea50d9af0",
+        "bytes": 8536
       },
       "TOOLCHAIN/SYSTEM/assets/research/TOOLS/youtube-outlier-research-v1.10.1/topics.example.csv": {
         "sha256": "e661bd807f09a80fe39ee3e5e1e988891007cc9d354b0acd09d1682ddf479b2f",
@@ -333,8 +333,8 @@
         "bytes": 30
       },
       "TOOLCHAIN/SYSTEM/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/src/yt_outlier/api.py": {
-        "sha256": "9cb0d2822b8b1d3fbaf00af7ac0bc05eee083eff1d2dda038c7a80cd5a6da341",
-        "bytes": 20860
+        "sha256": "97948ba92816efcd6d850f5f5aab44b96ffacd51832b2bb86df7a1e2e4cab0d6",
+        "bytes": 21702
       },
       "TOOLCHAIN/SYSTEM/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/src/yt_outlier/cli.py": {
         "sha256": "a42f7d9243030b38ef0307c1ef5a9826930ed85f0e21d416f2ac7e4c6d40811e",
@@ -373,16 +373,16 @@
         "bytes": 38585
       },
       "TOOLCHAIN/SYSTEM/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/src/yt_outlier/quota.py": {
-        "sha256": "748f899aa2884a35ca25960d7771349d79031d9e01870a51f277386103df86df",
-        "bytes": 10580
+        "sha256": "f3685099ccb55f6cd819abe2f6ffc0c7534d2470dcc6df9baf5d34c02990cf3a",
+        "bytes": 10787
       },
       "TOOLCHAIN/SYSTEM/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/src/yt_outlier/relevance.py": {
         "sha256": "f82c0bbae0a87b0b6de8d9994b3b3b8d8d6a606ae2fa06f86534a2b3ef4b6e2e",
         "bytes": 6796
       },
       "TOOLCHAIN/SYSTEM/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/src/yt_outlier/retention.py": {
-        "sha256": "575d9ec4f4ca2db7c2658e1310169931b34debf60343090b041f966e8477a151",
-        "bytes": 5585
+        "sha256": "ab41ba2d2547aa381348c8ee98bdc8f5115da0c80a17a1dd0c28c1d5ef91e41f",
+        "bytes": 5699
       },
       "TOOLCHAIN/SYSTEM/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/src/yt_outlier/scoring.py": {
         "sha256": "372cc9bf6be353241e5fc475fd005473eead00fe2e0886c3003079f8a3ba7c0e",
@@ -1629,8 +1629,8 @@
         "bytes": 2156
       },
       "TOOLCHAIN/RULES/experience-journal.jsonl": {
-        "sha256": "7ed3a70e799a4052a292f57fe39ac35ec6ea4daba21aa16b6affc3f8b98284fb",
-        "bytes": 235878
+        "sha256": "e32d970b2690496dd8ab1497b5e2ead1d51c73c5c1b45f62c7c72921cecc6ef3",
+        "bytes": 239064
       },
       "TOOLCHAIN/RULES/identity.md": {
         "sha256": "e5bb86712fe1c85c35e4ed393fac918ea27cc21ae010ba700b07fd2027c5e794",
