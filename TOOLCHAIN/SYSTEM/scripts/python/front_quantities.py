@@ -82,7 +82,10 @@ def create_ledger(root,spec):
  from front_safety import finish_stage
  c=project(root);d=validate_claims(load(spec))
  for claim in d['claims']:
-  if claim['evidence_status']=='SUPPORTED':require(bool(claim['source']['refs']),'SUPPORTED claim requires source refs: '+claim['claim_id'])
+  if claim['evidence_status']=='SUPPORTED':
+   require(bool(claim['source']['refs']),'SUPPORTED claim requires source refs: '+claim['claim_id'])
+   locator=claim['source']['locator'];marker='exact quote: '
+   require(marker in locator and bool(locator.split(marker,1)[1].strip()),'SUPPORTED claim requires nonempty exact quote: '+claim['claim_id'])
  buf=io.StringIO();fields=['claim_id','run_key','claim','source_refs','source_urls','source_locator','evidence_status','limitations','quantities_json','quantities_v2_json'];writer=csv.DictWriter(buf,fields);writer.writeheader()
  for row in d['claims']:
   qs=[{'kind':'percentage' if q['type']=='percentage' else q['type'] if q['type'] in ('amount','date','year','count') else 'other','value':q['value'],'unit':q['currency'] or q['unit'],'literal':q['source_literal']} for q in row['quantities']]

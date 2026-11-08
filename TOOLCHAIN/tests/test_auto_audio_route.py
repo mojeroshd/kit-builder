@@ -18,9 +18,9 @@ class AutomaticRoute(unittest.TestCase):
    guard=patch(target,side_effect=AssertionError('Live provider calls forbidden'));guard.start();self.addCleanup(guard.stop)
  def ready(self,route=None,quoted=False):
   from test_research_bridge import fixture
-  f=fixture();f['claims'][0].update(source_urls='https://example.org/synthetic',source_locator='Synthetic page 1')
+  f=fixture();f['claims'][0].update(source_urls='https://example.org/synthetic',source_locator='Synthetic page 1; exact quote: Synthetic source excerpt.')
   pack=self.base/'EpisodePack.zip';self.fixture.current_pack(f,pack);old=f['claims'][0]
-  claim={'claim_id':'C1','text':old['claim'],'source':{'refs':['S1'],'urls':['https://example.org/synthetic'],'locator':'Synthetic page 1'},'limitations':old['limitations'],'evidence_status':'SUPPORTED','quantities':[]}
+  claim={'claim_id':'C1','text':old['claim'],'source':{'refs':['S1'],'urls':['https://example.org/synthetic'],'locator':'Synthetic page 1; exact quote: Synthetic source excerpt.'},'limitations':old['limitations'],'evidence_status':'SUPPORTED','quantities':[]}
   self.fixture.ledger(claim);R.bind(self.root,pack);spec=FM.draft_spec()
   sentences=[q for b in spec['beats'] for chunk in b['chunks'] for q in chunk]
   nouns=['authority','agency','council','office','assembly','department','commission','administration','bureau','board','ministry','treasury','municipality','government']

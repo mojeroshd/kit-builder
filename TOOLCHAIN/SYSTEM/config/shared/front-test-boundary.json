@@ -16593,6 +16593,36 @@
       "reason": "Fixture-only source-reference and eligible research fail-fast regression"
     },
     {
+      "id": "test_front_milestone2.FrontM2.test_supported_claim_requires_nonempty_exact_quote_before_write",
+      "path": "tests/test_front_milestone2.py",
+      "status": "active",
+      "reason": "Fixture-only exact-quotation ledger fail-fast and projection regression"
+    },
+    {
+      "id": "test_front_milestone2.FrontM2.test_cli_ledger_refuses_missing_exact_quote_before_write",
+      "path": "tests/test_front_milestone2.py",
+      "status": "active",
+      "reason": "Fixture-only exact-quotation ledger fail-fast and projection regression"
+    },
+    {
+      "id": "test_front_milestone2.FrontM2.test_supported_batch_quote_rejection_is_atomic",
+      "path": "tests/test_front_milestone2.py",
+      "status": "active",
+      "reason": "Fixture-only exact-quotation ledger fail-fast and projection regression"
+    },
+    {
+      "id": "test_front_milestone2.FrontM2.test_supported_quote_marker_projects_verbatim",
+      "path": "tests/test_front_milestone2.py",
+      "status": "active",
+      "reason": "Fixture-only exact-quotation ledger fail-fast and projection regression"
+    },
+    {
+      "id": "test_front_milestone2.FrontM2.test_other_evidence_statuses_do_not_require_quote",
+      "path": "tests/test_front_milestone2.py",
+      "status": "active",
+      "reason": "Fixture-only exact-quotation ledger fail-fast and projection regression"
+    },
+    {
       "id": "test_front_milestone2.FrontM2.test_source_rebind_preserves_script_and_old_review_without_carry",
       "path": "tests/test_front_milestone2.py",
       "status": "active",

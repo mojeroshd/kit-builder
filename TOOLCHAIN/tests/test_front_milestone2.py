@@ -11,7 +11,7 @@ test_state()
 import front_common as C,front_cli as CLI,front_quantities as Q,front_text as T,front_safety as S,front_research as R
 
 def claim():
- return {'claim_id':'C1','text':'The authority collected 50 payments.','source':{'refs':['S1'],'urls':['https://example.org/source'],'locator':'page 1'},'limitations':'Synthetic only, not evidence of a real payment.','evidence_status':'SUPPORTED','quantities':[{'type':'count','value':'50','unit':'payments','currency':None,'date':None,'semantic_limitation':'Only the explicitly recorded sample; no population inference.','source_literal':'50'}]}
+ return {'claim_id':'C1','text':'The authority collected 50 payments.','source':{'refs':['S1'],'urls':['https://example.org/source'],'locator':'page 1; exact quote: The authority collected 50 payments.'},'limitations':'Synthetic only, not evidence of a real payment.','evidence_status':'SUPPORTED','quantities':[{'type':'count','value':'50','unit':'payments','currency':None,'date':None,'semantic_limitation':'Only the explicitly recorded sample; no population inference.','source_literal':'50'}]}
 def draft_spec():
  text='The authority collected public payments through its documented office while local households bore costs.'
  rows=[{'sentence_id':'S'+str(i+1),'text':text,'kind':'factual','claim_ids':['C1'],'logic':{0:'hook',1:'but',2:'therefore',11:'rehook',13:'payoff'}.get(i,'context'),'visual_words':[0,7],'attribution':False} for i in range(14)]
@@ -44,23 +44,49 @@ class FrontM2(unittest.TestCase):
   c=claim();c['source']['refs']=[];before=self.inventory()
   with self.assertRaisesRegex(ValueError,'SUPPORTED claim requires source refs: C1'):self.ledger(c)
   self.assertEqual(before,self.inventory())
+ def test_supported_claim_requires_nonempty_exact_quote_before_write(self):
+  for locator in ('page 1','page 1 “quoted”','page 1 exact quote:','page 1 exact quote:   ','page 1 Exact quote: synthetic'):
+   with self.subTest(locator=locator):
+    c=claim();c['source']['locator']=locator;before=self.inventory()
+    with self.assertRaisesRegex(ValueError,'SUPPORTED claim requires nonempty exact quote: C1'):self.ledger(c)
+    self.assertEqual(before,self.inventory())
+ def test_cli_ledger_refuses_missing_exact_quote_before_write(self):
+  c=claim();c['source']['locator']='page 1';spec=self.file('claims.json',{'schema':'timeledger.claim-ledger.v2','claims':[c]});before=self.inventory()
+  args=CLI.parser().parse_args(['ledger','create',str(self.root),'--spec',str(spec)])
+  with self.assertRaisesRegex(ValueError,'SUPPORTED claim requires nonempty exact quote: C1'):CLI.dispatch(args)
+  self.assertEqual(before,self.inventory())
+ def test_supported_batch_quote_rejection_is_atomic(self):
+  a=claim();a['source']['locator']='page 1; exact quote: Synthetic quote.';b=copy.deepcopy(a);b['claim_id']='C2';b['source']['locator']='page 2';spec=self.file('claims.json',{'schema':'timeledger.claim-ledger.v2','claims':[a,b]});before=self.inventory()
+  with self.assertRaisesRegex(ValueError,'SUPPORTED claim requires nonempty exact quote: C2'):Q.create_ledger(self.root,spec)
+  self.assertEqual(before,self.inventory())
+ def test_supported_quote_marker_projects_verbatim(self):
+  from handoff_v31_evidence import MARKER,project
+  locator='page 1; exact quote: A synthetic quote.';c=claim();c['source']['locator']=locator;self.ledger(c)
+  saved=T.ledger(self.root,C.project(self.root))['claims'][0];self.assertEqual(saved['source']['locator'],locator);self.assertEqual(MARKER,'exact quote: ')
+  saved['original_fields']={'source_locator':locator};saved['shot_ids']=['S1'];rows,gaps=project({'claims':[saved]},['S1'])
+  self.assertEqual(rows[0]['quote'],'A synthetic quote.');self.assertEqual(gaps,[])
+ def test_other_evidence_statuses_do_not_require_quote(self):
+  for status in ('UNVERIFIED','CONTRADICTED'):
+   with self.subTest(status=status):
+    c=claim();c['evidence_status']=status;c['source']['locator']='page 1';self.ledger(c)
+    self.assertEqual(T.ledger(self.root,C.project(self.root))['claims'][0]['evidence_status'],status)
  def test_cli_draft_cannot_reach_review_without_eligible_bound_research(self):
   self.ledger();spec=self.file('draft.json',draft_spec());args=CLI.parser().parse_args(['draft',str(self.root),'--spec',str(spec)])
   with self.assertRaisesRegex(ValueError,'Bind a verified EpisodePack with eligible claim sources before draft/review'):CLI.dispatch(args)
   self.assertFalse((self.root/'FRONT/draft-r1/OWNER_REVIEW_PACKET.json').exists())
  def test_ineligible_fixture_pack_cannot_open_cli_review(self):
   from test_research_bridge import fixture
-  f=fixture();f['record']['sources'][0]['kind']='viewer';f['claims'][0].update(source_urls='https://example.org/synthetic',source_locator='Synthetic page 1')
+  f=fixture();f['record']['sources'][0]['kind']='viewer';f['claims'][0].update(source_urls='https://example.org/synthetic',source_locator='Synthetic page 1; exact quote: Synthetic source excerpt.')
   pack=self.base/'ineligible.zip';self.current_pack(f,pack);old=f['claims'][0]
-  c={'claim_id':'C1','text':old['claim'],'source':{'refs':['S1'],'urls':['https://example.org/synthetic'],'locator':'Synthetic page 1'},'limitations':old['limitations'],'evidence_status':'SUPPORTED','quantities':[]};self.ledger(c)
+  c={'claim_id':'C1','text':old['claim'],'source':{'refs':['S1'],'urls':['https://example.org/synthetic'],'locator':'Synthetic page 1; exact quote: Synthetic source excerpt.'},'limitations':old['limitations'],'evidence_status':'SUPPORTED','quantities':[]};self.ledger(c)
   with self.assertRaisesRegex(ValueError,'Supported claim requires accessed non-competitor/non-viewer evidence'):R.bind(self.root,pack)
   spec=self.file('draft.json',draft_spec());args=CLI.parser().parse_args(['draft',str(self.root),'--spec',str(spec)])
   with self.assertRaisesRegex(ValueError,'Bind a verified EpisodePack with eligible claim sources before draft/review'):CLI.dispatch(args)
   self.assertFalse((self.root/'FRONT/draft-r1/OWNER_REVIEW_PACKET.json').exists())
  def source_rebind_fixture(self,change_text=False):
   from test_research_bridge import fixture
-  f=fixture();f['claims'][0].update(source_urls='https://example.org/synthetic',source_locator='Synthetic page 1');old=f['claims'][0]
-  c={'claim_id':'C1','text':old['claim'],'source':{'refs':['S1'],'urls':['https://example.org/synthetic'],'locator':'Synthetic page 1'},'limitations':old['limitations'],'evidence_status':'SUPPORTED','quantities':[]}
+  f=fixture();f['claims'][0].update(source_urls='https://example.org/synthetic',source_locator='Synthetic page 1; exact quote: Synthetic source excerpt.');old=f['claims'][0]
+  c={'claim_id':'C1','text':old['claim'],'source':{'refs':['S1'],'urls':['https://example.org/synthetic'],'locator':'Synthetic page 1; exact quote: Synthetic source excerpt.'},'limitations':old['limitations'],'evidence_status':'SUPPORTED','quantities':[]}
   f2=copy.deepcopy(f);self.ledger(c);pack=self.base/'old.zip';self.current_pack(f,pack);R.bind(self.root,pack);spec=self.file('draft.json',draft_spec());T.draft(self.root,spec);T.record_review(self.root,self.answer());f=f2
   oldstate=C.project(self.root);oldledger=oldstate['front_ledger']['file'];oldfolder=oldstate['front_draft']['directory'];oldfiles={str(p.relative_to(self.root)):p.read_bytes() for p in (self.root/oldfolder).rglob('*') if p.is_file()};oldreview=(self.root/oldstate['front_review']['file']).read_bytes()
   c['source']['refs']=['S2'];f['record']['sources'][0]['id']='S2';f['claims'][0]['source_refs']='S2'
@@ -248,8 +274,8 @@ class FrontM2(unittest.TestCase):
    with self.assertRaises(ValueError):R.run(self.root)
  def test_full_native_research_binding_then_text_lock(self):
   from test_research_bridge import fixture,payload,archive
-  f=fixture();f['claims'][0].update(source_urls='https://example.org/synthetic',source_locator='Synthetic page 1');pack=self.base/'EpisodePack.zip';self.current_pack(f,pack);old=f['claims'][0]
-  c={'claim_id':'C1','text':old['claim'],'source':{'refs':['S1'],'urls':['https://example.org/synthetic'],'locator':'Synthetic page 1'},'limitations':old['limitations'],'evidence_status':'SUPPORTED','quantities':[]};self.ledger(c);result=R.bind(self.root,pack);self.assertEqual(result['status'],'VERIFIED_NATIVE_RESEARCH');self.assertEqual(R.require_research(self.root)['run_key'],C.project(self.root)['run_key']);args=CLI.parser().parse_args(['draft',str(self.root),'--spec',str(self.file('draft.json',draft_spec()))]);CLI.dispatch(args);T.record_review(self.root,self.answer());T.lock(self.root)
+  f=fixture();f['claims'][0].update(source_urls='https://example.org/synthetic',source_locator='Synthetic page 1; exact quote: Synthetic source excerpt.');pack=self.base/'EpisodePack.zip';self.current_pack(f,pack);old=f['claims'][0]
+  c={'claim_id':'C1','text':old['claim'],'source':{'refs':['S1'],'urls':['https://example.org/synthetic'],'locator':'Synthetic page 1; exact quote: Synthetic source excerpt.'},'limitations':old['limitations'],'evidence_status':'SUPPORTED','quantities':[]};self.ledger(c);result=R.bind(self.root,pack);self.assertEqual(result['status'],'VERIFIED_NATIVE_RESEARCH');self.assertEqual(R.require_research(self.root)['run_key'],C.project(self.root)['run_key']);args=CLI.parser().parse_args(['draft',str(self.root),'--spec',str(self.file('draft.json',draft_spec()))]);CLI.dispatch(args);T.record_review(self.root,self.answer());T.lock(self.root)
  def test_cli_failure_nonzero_and_logged(self):
   r=subprocess.run([sys.executable,'-B',str(ROOT/'run.py'),'front','text-lock',str(self.root)],capture_output=True,text=True);self.assertEqual(r.returncode,2);self.assertIn('error_text',r.stderr);self.assertIn('exit_code',(self.root/'runlog.jsonl').read_text())
 
@@ -294,7 +320,7 @@ class FrontM2(unittest.TestCase):
   from test_research_bridge import fixture,payload,archive
   from audioflow import owner_audio as O
   import front_audio as A,wave
-  f=fixture();f['claims'][0].update(source_urls='https://example.org/synthetic',source_locator='Synthetic page 1');pack=self.base/'EpisodePack.zip';self.current_pack(f,pack);old=f['claims'][0];c={'claim_id':'C1','text':old['claim'],'source':{'refs':['S1'],'urls':['https://example.org/synthetic'],'locator':'Synthetic page 1'},'limitations':old['limitations'],'evidence_status':'SUPPORTED','quantities':[]};self.ledger(c);R.bind(self.root,pack);spec=draft_spec();sentences=[q for b in spec['beats'] for chunk in b['chunks'] for q in chunk];nouns=['authority','agency','council','office','assembly','department','commission','administration','bureau','board','ministry','treasury','municipality','government']
+  f=fixture();f['claims'][0].update(source_urls='https://example.org/synthetic',source_locator='Synthetic page 1; exact quote: Synthetic source excerpt.');pack=self.base/'EpisodePack.zip';self.current_pack(f,pack);old=f['claims'][0];c={'claim_id':'C1','text':old['claim'],'source':{'refs':['S1'],'urls':['https://example.org/synthetic'],'locator':'Synthetic page 1; exact quote: Synthetic source excerpt.'},'limitations':old['limitations'],'evidence_status':'SUPPORTED','quantities':[]};self.ledger(c);R.bind(self.root,pack);spec=draft_spec();sentences=[q for b in spec['beats'] for chunk in b['chunks'] for q in chunk];nouns=['authority','agency','council','office','assembly','department','commission','administration','bureau','board','ministry','treasury','municipality','government']
   for sentence,noun in zip(sentences,nouns):sentence['text']=sentence['text'].replace('authority',noun)
   T.draft(self.root,self.file('draft.json',spec));T.record_review(self.root,self.answer());T.lock(self.root);O.export(self.root)
   (self.root/'DRAFT_SCRIPT_v2.md').write_text('# SYNTHETIC TEST ONLY\n\n'+'\n\n'.join(q['text']+' [cause_chain]' for q in sentences)+'\n')

@@ -5017,7 +5017,7 @@
         "AI1_Research_Agent/EXPERIENCE_JOURNAL.jsonl",
         "AI2_Pipeline_Agent/EXPERIENCE_JOURNAL.jsonl"
       ],
-      "release_sha256": "0cdc18f14f8d670111130f108fe1c6e6a7c9ae2bab9871457f49a4044699b425"
+      "release_sha256": "f7a490a247e1dcee230201f485514c8d65bc6b32fdfbae6b6fe8038336cdd4ca"
     },
     {
       "source": "RULES/policies.md",
@@ -5600,7 +5600,7 @@
         "AI1_Research_Agent/front_quantities.py",
         "AI2_Pipeline_Agent/front_quantities.py"
       ],
-      "release_sha256": "627a2d1b4e812dd452c0acdbd90e2c0146c452ba34537d37328884a756417210"
+      "release_sha256": "d7906c7c89d91dc61f7b19f562dd2898c0cd01f1b36b1b8711119477bd934dc9"
     },
     {
       "source": "SYSTEM/scripts/python/front_text.py",
