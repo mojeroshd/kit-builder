@@ -235,3 +235,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L229 (studio,document,assets,resolution): A statute PDF page's native text-mask pixels were split into multiple image strips rather than one page-sized image, and a lower-resolution rendered page was inadequate for the unchanged source-resolution check.
 - L230 (studio,map,assets,geometry): A coastal route map showed land and ocean in nearly indistinguishable colors even after color parameters were changed.
 - L231 (studio,map,cartography,geometry): A route generated inside a water mask visibly touched or crossed the displayed bank in a narrow strait on the actual rendered frame.
+- L232 (documentation,testing): An executable episode runbook can silently drift from the front CLI as commands and flags change.

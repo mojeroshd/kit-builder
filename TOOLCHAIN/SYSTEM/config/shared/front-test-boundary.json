@@ -69,6 +69,12 @@
       "reason": "Documentation single-source and generated-index invariants"
     },
     {
+      "id": "test_rules_docs.RulesDocumentation.test_runbook_front_commands_match_cli_parser",
+      "path": "tests/test_rules_docs.py",
+      "status": "active",
+      "reason": "Runbook front command and flag syntax stays aligned with the current parser"
+    },
+    {
       "id": "test_rules_docs.RulesDocumentation.test_recorded_lesson_commits",
       "path": "tests/test_rules_docs.py",
       "status": "active",
