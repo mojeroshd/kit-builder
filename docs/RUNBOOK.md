@@ -330,8 +330,10 @@ Pass the verified private release and explicit gaps to Studio; read Studio `AGEN
 ## Video review (every render)
 The advisor gives the owner this fixed prompt; only the Context line changes per round. The owner returns Gemini's answer, one still per shot from the release (shot-1 ... shot-N) and his own opinion. Acceptance is the owner's decision; Gemini is evidence only. Verify every claim against the stills, word timings and decoded audio before acting; Gemini has reported present features as absent (document highlight) and mis-measured dissolves (1.0 s vs measured 0.5 s). For features verified present, add "verify before reporting otherwise" to Context. When only polish, flip-flops or test artifacts remain, lock (S50).
 
+````
 You are a senior documentary film editor and motion designer. Watch the attached video completely, frame by frame where needed, including the audio.
 Context: <one line: ...>
+Answer in English, precisely and only from what you actually see and hear. If something is not visible or audible, say so; do not guess. Give exact timestamps only for what you can verify.
 1. Shot list with timestamps (mm:ss.s): content, camera motion (push in, pull out, pan, tilt, static), start/end framing, speed, hold before moving.
 2. Transitions at every cut: timestamp, type, duration; would a viewer notice them?
 3. Repetition: is the same motion repeated? How does it feel?
@@ -343,7 +345,8 @@ Context: <one line: ...>
 9. For each, one concrete fix as a parameter of the existing motion, transition, grain, vignette, framing, highlight or caption settings. No new tools, AI images or new scene types.
 10. Compared with the previous round (if described in the context): what improved, what got worse.
 Finally, add a short summary of points 7 and 8 in simple Persian.
-Deliver your entire answer, including the Persian summary, inside one single plain text code block (``` markdown format with no language tag), so it can be copied in one piece.
+Deliver your entire answer, including the Persian summary, inside one single plain code block (``` with no language tag), so it can be copied in one piece.
+````
 
 ## Friction quick reference
 
