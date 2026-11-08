@@ -8,7 +8,26 @@ Roadmap and ordered work: [PROJECT.md](../PROJECT.md).
 
 ## Current step
 
-Rehearsal 03 is complete. Further work, including the deferred Studio follow-ups, starts only after the owner’s yes; see [PROJECT.md](../PROJECT.md#backlog). Stages 2 and 3 are DONE by the owner’s acceptance of the final Rehearsal 03 test; Gemini review is supporting evidence, not the acceptance criterion.
+Rehearsal 03 is closed; stages 2 and 3 are DONE by the owner’s acceptance of the final test. Gemini review is supporting evidence, not the acceptance criterion. The [runbook](RUNBOOK.md) now includes the fixed video-review prompt and the pre-Text Lock asset-availability step. The Studio search is preliminary availability evidence, not clearance; the place-detection correction has only recorded-data tests and the National Archives holding record and repayment page remain independently unverified. Further work starts only after the owner’s yes; public publication is not approved.
+
+Advisor transition 2026-11-08: the next advisor starts at docs/ADVISOR_START.md, then docs/RUNBOOK.md. Follow the ordered required readings in the entry point before the runbook.
+
+### Remaining Backlog in order
+
+The authoritative details and status are in [PROJECT.md Backlog](../PROJECT.md#backlog); completed items are omitted below.
+
+1. Verify a compliant, reproducible comment-collection route.
+2. Validate the corrected place detector live when authorized; independently check the National Archives record and repayment page.
+3. Review the Phase 1 approval chain without weakening the four separate approvals.
+4. Develop archival video scenes with licensing and source clearance.
+5. Studio closeout follow-ups: speech alignment, six quotation gaps and claims, the California/Utah photo context, then map precision.
+6. Photo-template polish only if the owner asks.
+7. Review the historical npm vulnerability report; retain known legacy-test debt and the unverified thrift-stamp claim.
+8. Isolate the frozen EP2 producer before shared-code changes, if needed.
+9. Reconcile the quota-consent interface without bypassing controls.
+10. Fix the duplicated editorial decision with an informed topic choice.
+11. Improve auditable number-reading and pronunciation handling.
+12. Address sandbox artifact loss with verified stage-bound private checkpoints.
 
 ## Decisions
 

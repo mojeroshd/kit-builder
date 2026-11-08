@@ -219,6 +219,12 @@ python3 -B TOOLCHAIN/run.py front draft "$PROJECT" --spec "$DRAFT" --source-rebi
 
 This creates a fresh full owner-review packet while preserving the exact script; no prior review is carried.
 
+### Pre-Text Lock: asset availability
+
+Before script review and Text Lock, prepare the current draft sentences, visual intents and scene types as the Studio input, then run the command from the Studio checkout as written in the [Studio README](https://github.com/mojeroshd/studio/blob/d26ac08968d84b9a88bd3f4252c4028014095d8d/README.md#pre-text-lock-asset-availability-research): `python3 -B scripts/asset_availability.py draft.json [--rights-evidence existing-assets.json]`. The square brackets denote an optional argument, not literal shell characters; use the current draft and, if applicable, the actual rights-evidence file. Do not put secrets in search terms.
+
+For `NOT_FOUND` or a place/year warning, change that shot's scene type or sentence before Text Lock, then reassess the revised shot. Preserve source support and obtain the required fresh review for changes. `NOT_FOUND` is bounded-search evidence, not proof of absence; a candidate is not clearance, and Studio retains asset sourcing and clearance. The corrected place detector has only recorded-data tests, not a new live verification; see the [Studio task ledger](https://github.com/mojeroshd/studio/blob/d26ac08968d84b9a88bd3f4252c4028014095d8d/docs/ledger/task/asset-availability-check.md).
+
 ### 3. **Script review — OWNER INPUT.** Send the generated `OWNER_REVIEW_PACKET.json`,
    script, sources and retention report to the owner. Save their actual verbatim
    reply in a project-relative UTF-8 file; use the real reviewer identity (not
