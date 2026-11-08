@@ -78,16 +78,17 @@ def run(root, confirm, session=None):
   with db.connect() as con:
    receipt=con.execute('SELECT http_status,observed_at FROM provider_http_status WHERE id>? AND api_profile=? AND endpoint=? ORDER BY id', (before,cfg['api_profile'],'commentThreads.list')).fetchall()
   require(len(receipt)==1 and api.stats['api_requests']==1,'Expected exactly one recorded response')
+  require(isinstance(data,dict) and isinstance(data.get('items'),list),'Comment response lacks an items list; not evidence')
   observed=datetime.fromisoformat(receipt[0]['observed_at']);raw=encode(data)
   manifest={'schema':'timeledger.comments-evidence.v1','origin':'native_collection','source_method':'YouTube Data API v3 commentThreads.list',
     'video_id':doc['video_id'],'request_count':1,'quota_units':doc['quota_units'],'http_status':receipt[0]['http_status'],
     'observed_at':observed.isoformat(),'expires_at':(observed+timedelta(days=30)).isoformat(),
     'retention_days':30,'response_sha256':sha(raw),'plan_sha256':confirm,'grant_sha256':gh,
     'sample':'first relevance-ordered page, top-level comments only; not a complete census',
-    'next_page_available':bool(data.get('nextPageToken')),'replies_collected':False}
+    'next_page_available':bool(data.get('nextPageToken')),'replies_collected':False,'comment_count':len(data['items'])}
   publish_dir(output,{'comments.json':raw,'manifest.json':encode(manifest)})
  finally:db.release_lock()
  with runlog.project_lock(root):
   history=load(safe(root,ATTEMPTS));entry=next(x for x in history['attempts'] if x['plan_sha256']==confirm)
   entry.update(status='COMPLETE',output=doc['output'],response_sha256=manifest['response_sha256']);atomic(safe(root,ATTEMPTS),encode(history))
- return {'status':'COLLECTED','output':doc['output'],'manifest':manifest}
+ return {'status':'COLLECTED' if manifest['comment_count'] else 'NO_COMMENT_EVIDENCE','output':doc['output'],'manifest':manifest}

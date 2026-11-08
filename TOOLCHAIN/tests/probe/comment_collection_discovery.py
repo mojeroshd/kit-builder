@@ -72,8 +72,9 @@ class RouteFixture(unittest.TestCase):
   self.tmp=tempfile.TemporaryDirectory(prefix='comment-project-');self.addCleanup(self.tmp.cleanup)
   self.root=Path(self.tmp.name)/'project';self.root.mkdir()
   C.atomic(self.root/'PROJECT.json',C.encode({'front_policy':C.POLICY,'run_key':'RUN-SYNTHETIC','authorization_origin':{'project_id':'SYNTHETIC-ONLY'}}))
-  self.old_checkpoint=os.environ.get('LEDGER_FRONT_CHECKPOINT_DIR');os.environ['LEDGER_FRONT_CHECKPOINT_DIR']=self.tmp.name+'/checkpoints'
-  self.addCleanup(self.restore_env)
+  from unittest.mock import patch
+  env=patch.dict(os.environ,{'LEDGER_FRONT_CHECKPOINT_DIR':self.tmp.name+'/checkpoints','LEDGER_CHANNEL_DIR':self.tmp.name+'/channel','LEDGER_FRONT_FAILURE_LOG':self.tmp.name+'/failures.jsonl'})
+  env.start();self.addCleanup(env.stop)
   S.new_epoch(self.root)
   cfg=yaml.safe_load((ROOT/'SYSTEM/config/research/TOOLS/youtube-outlier-research-v1.10.1/config.example.yaml').read_text())
   cfg['api_profile']='fixture';cfg['database_path']='research/quota.db';cfg['export']['directory']='research/exports'
@@ -84,9 +85,6 @@ class RouteFixture(unittest.TestCase):
   import front_cli as CLI
   args=CLI.parser().parse_args(['comments','plan',str(self.root),'--config',str(self.config),'--video-id','fixture0001'])
   self.plan=CLI.dispatch(args);self.hash=self.plan['consent_sha256']
- def restore_env(self):
-  if self.old_checkpoint is None:os.environ.pop('LEDGER_FRONT_CHECKPOINT_DIR',None)
-  else:os.environ['LEDGER_FRONT_CHECKPOINT_DIR']=self.old_checkpoint
  def consent(self,message=None):
   self.S.consent(self.root,message or ('TEST ONLY تأیید ۱ درخواست طرح '+self.hash),'TEST-ONLY-NOT-REAL-CONSENT',1)
  def test_plan_and_one_request_evidence_and_retention(self):
@@ -100,6 +98,7 @@ class RouteFixture(unittest.TestCase):
   self.assertEqual(len(session.calls),1);self.assertTrue(Path(result['checkpoint']['zip']).is_file())
   kw=session.calls[0][1];self.assertEqual({k:v for k,v in kw['params'].items() if k!='key'},self.plan['params'])
   m=result['manifest'];self.assertEqual(m['origin'],'native_collection');self.assertEqual(m['http_status'],200)
+  self.assertEqual(result['status'],'COLLECTED');self.assertEqual(m['comment_count'],1)
   self.assertTrue(m['next_page_available']);self.assertFalse(m['replies_collected']);self.assertEqual(m['retention_days'],30)
   folder=self.root/result['output'];self.assertEqual(self.C.sha((folder/'comments.json').read_bytes()),m['response_sha256'])
   from yt_outlier.db import Database
@@ -118,7 +117,7 @@ socket.socket.connect=socket.socket.connect_ex=socket.create_connection=socket.g
 import requests
 class Response:
  status_code=200; content=b'{}'; text=''; headers={}
- def json(self): return {'items':[{'id':'fixture-only'}]}
+ def json(self): return {'items':[]}
 class Session:
  def get(self,url,**kwargs):
   assert url=='https://www.googleapis.com/youtube/v3/commentThreads'
@@ -134,7 +133,7 @@ requests.Session=Session
   plan=json.loads(planned.stdout);h=plan['consent_sha256']
   consent=command('consent',self.root,'--message','TEST ONLY تأیید ۱ درخواست طرح '+h,'--intent-ref','TEST-ONLY-NOT-REAL-CONSENT','--quota-units','1');self.assertEqual(consent.returncode,0,consent.stderr)
   done=command('comments','run',self.root,'--confirm-plan',h);self.assertEqual(done.returncode,0,done.stderr)
-  self.assertEqual(json.loads(done.stdout)['manifest']['http_status'],200);self.assertEqual(len(calls.read_text().splitlines()),1)
+  output=json.loads(done.stdout);self.assertEqual(output['manifest']['http_status'],200);self.assertEqual(output['status'],'NO_COMMENT_EVIDENCE');self.assertEqual(output['manifest']['comment_count'],0);self.assertEqual(len(calls.read_text().splitlines()),1)
   repeated=command('comments','run',self.root,'--confirm-plan',h);self.assertNotEqual(repeated.returncode,0)
   self.assertEqual(len(calls.read_text().splitlines()),1)
  def test_wrong_scope_or_count_never_reaches_transport(self):
