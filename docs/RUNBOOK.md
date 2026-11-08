@@ -120,6 +120,24 @@ python3 -B TOOLCHAIN/run.py front research status "$PROJECT"
 python3 -B TOOLCHAIN/run.py front research reference "$PROJECT"
 ```
 
+### Topic-check and comment evidence
+
+Create `TOPICS` from `TOOLCHAIN/SYSTEM/assets/research/TOOLS/youtube-outlier-research-v1.10.1/topics.example.csv` using the actual topic, query, match and exclusions. `front research plan` has already prepared the pinned native tool. Preserve the activated dependency `PYTHONPATH`; run from the project directory so the configured project database and quota ledger are not split (friction 61–62):
+
+```sh
+KIT="$(pwd -P)"
+TOOL="$(python3 -B -c 'import sys; sys.path.insert(0,"TOOLCHAIN/SYSTEM/scripts/python"); from front_research import tool; print(tool()[0])')"
+(cd "$PROJECT" && PYTHONPATH="$TOOL/src:$PYTHONPATH" python3 -B -m yt_outlier topic-check "$TOPICS" --config "$CONFIG" --plan)
+```
+
+The estimate is not an account balance and does not authorize execution. Check that the actual current consent, configured project database, free-tier cap and remaining conservative accounting cover the topic-check and separately budgeted comment calls. Only then execute once (the documented 180-day window):
+
+```sh
+(cd "$PROJECT" && PYTHONPATH="$TOOL/src:$PYTHONPATH" python3 -B -m yt_outlier topic-check "$TOPICS" --config "$CONFIG" --days 180 --out "$TOPIC_OUT" --yes)
+```
+
+Keep `topic_check.csv`, its video detail and manifest as bounded evidence; an `INSUFFICIENT` result is not proof of demand. The successful rehearsals report `commentThreads.list` responses but do not record a reproducible comment-acquisition command. A separate collector exists, but this runbook does not establish that its live route meets K25 and quota constraints. Use already verified current-episode comment evidence if available; otherwise stop and report the missing tested collection route rather than inventing a request, downloading transcripts, or treating titles as comments. This limitation is not permission to weaken K05.
+
 ### 2. **Topic and sources — OWNER INPUT.** Show candidates and have the owner
    select the topic and approve the research brief and limitations. Select at
    most three competitor videos and send the owner one message with their URLs,
