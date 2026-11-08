@@ -54,6 +54,8 @@ Nothing here starts without the owner's yes.
   - End silence.
   - Missing room tone.
 
+- Background music for episodes: use the YouTube Audio Library and save licence proof (RED_LINES_CHECKLIST item 23). Owner approved recording this item; implementation is not authorized here.
+
 - **DONE — Graphic timing and stability rules:** The advisor’s owner-approved additions are in S50’s closed list; see the [task ledger](docs/ledger/task/permanent-rule-lessons.md) and friction 152–153. Automatic renderer checks remain unimplemented and need separate Studio work.
 - Photo template polish, only if the owner asks: shot 5 interest line sits behind the caption until its fade; shot 4 tilts past the stamp grids; shot 2 bottom words behind the caption; caption text hard-swaps mid-dissolve. Shot 3 band photo only partly matches its sentence; a better 1917-1918 Liberty Loan advertising or sales image would fit.
 - Owner-reported historical Studio `npm ci` finding: 12 high npm vulnerabilities; do not run `npm audit fix`. Not independently re-audited here.
