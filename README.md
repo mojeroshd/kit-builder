@@ -252,7 +252,7 @@ python3 -B TOOLCHAIN/run.py front audio "$PROJECT" confirm --message "$ACTUAL_LI
 
 5. **Directing and export.** Phase 1 supplies an exact sentence-matched
    `visual_intent` for each shot; Studio alone sources, clears and verifies
-   assets. Never ask for or prepare an image or asset list. Use the current v3
+   assets. Never ask for or prepare an image or asset list. Use the current v3.1
    exporter and verifier described by the handoff specification and follow
    `docs/RULES.md` for consent and asset responsibilities.
 
