@@ -232,3 +232,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L226 (handoff,evidence): A real v3.1 handoff projected six null quotations although the existing source locators contained quoted excerpts.
 - L227 (restore,audio): A successful restored timing checkpoint printed master audio NOT supplied even though its accepted master was present.
 - L228 (research,handoff,evidence): A supported claim could enter a new ledger without the literal quotation marker required for its v3.1 handoff quote.
+- L229 (studio,document,assets,resolution): A statute PDF page's native text-mask pixels were split into multiple image strips rather than one page-sized image, and a lower-resolution rendered page was inadequate for the unchanged source-resolution check.
