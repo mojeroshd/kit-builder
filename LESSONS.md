@@ -245,3 +245,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L239 (studio,graphics,timing): The owner reported that labels, numbers or other graphic text appeared before their spoken words across review rounds.
 - L240 (studio,graphics,typography): The owner reported unintended jitter, shimmer or drift in graphic text and numbers across review rounds.
 - L241 (studio,render,frame-audit): A full-resolution glyph audit could not open existing frames once frame numbers crossed a digit boundary.
+- L242 (studio,graphics,typography): Replacing zero padding with empty digit slots caused the existing fixed-box render check to fail even though horizontal slot widths stayed fixed.
