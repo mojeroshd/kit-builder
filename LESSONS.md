@@ -236,3 +236,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L230 (studio,map,assets,geometry): A coastal route map showed land and ocean in nearly indistinguishable colors even after color parameters were changed.
 - L231 (studio,map,cartography,geometry): A route generated inside a water mask visibly touched or crossed the displayed bank in a narrow strait on the actual rendered frame.
 - L232 (documentation,testing): An executable episode runbook can silently drift from the front CLI as commands and flags change.
+- L233 (studio,assets,search): A state-name search misidentified geographic feature names as states in an asset availability report.
