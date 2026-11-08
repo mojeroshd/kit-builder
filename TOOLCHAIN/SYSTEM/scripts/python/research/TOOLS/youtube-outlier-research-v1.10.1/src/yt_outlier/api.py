@@ -28,7 +28,6 @@ from .quota import (
 
 log = logging.getLogger(__name__)
 _SECRET_RE = re.compile(r"(?i)\b(key|access_token|api_key|token)=[^&\s'\"<>)]+")
-RETRYABLE_403_REASONS = {"ratelimitexceeded", "userratelimitexceeded"}
 VIDEOS_CHUNK = 50
 
 
@@ -383,10 +382,7 @@ class YouTubeAPI:
                         reset,
                         True,
                     )
-                transient = r.status_code in {429, 500, 502, 503, 504} or (
-                    r.status_code == 403
-                    and {str(x).lower() for x in reasons} & RETRYABLE_403_REASONS
-                )
+                transient = r.status_code in {429, 500, 502, 503, 504}
                 if not transient or attempt == retries:
                     raise YouTubeAPIError(
                         f"{method} failed ({r.status_code}): {message}",
@@ -420,36 +416,8 @@ class YouTubeAPI:
     def search(self, **params):
         return self.request("search", params)
 
-    @staticmethod
-    def _isolatable_video_403(exc: YouTubeAPIError) -> bool:
-        """Return true only for item-level/public-metadata 403s worth bisecting.
-
-        Project-wide credential, API-enable, and access errors affect every ID and
-        must be surfaced immediately instead of spending quota recursively.
-        """
-        reasons = {str(reason).lower() for reason in exc.reasons}
-        message = str(exc).lower()
-        globally_permanent = {
-            "accessnotconfigured",
-            "apikeyinvalid",
-            "forbiddenfornonlinkowner",
-            "iprefererblocked",
-            "keyexpired",
-            "keyinvalid",
-        }
-        if reasons & globally_permanent:
-            return False
-        return bool(
-            reasons & {"forbidden", "videonotfound"}
-            or "user rating" in message
-            or "myrating" in message
-            or "deleted" in message
-            or "private" in message
-            or "unavailable" in message
-        )
-
     def videos(self, ids: list[str], use_cache: bool = True):
-        """Fetch public scoring metadata, isolating permanent 403s to one video ID."""
+        """Fetch public scoring metadata; any 403 stops without batch splitting."""
         ids = list(dict.fromkeys(x for x in ids if x))
         if not ids:
             return {"items": [], "_skipped": []}
@@ -462,38 +430,7 @@ class YouTubeAPI:
                 skipped += part.get("_skipped", [])
             return {"items": items, "_skipped": skipped}
         params = {"part": "snippet,contentDetails,statistics", "id": ",".join(ids)}
-        try:
-            data = self.request("videos", params, use_cache=use_cache)
-        except YouTubeAPIError as exc:
-            if exc.status_code != 403 or not self._isolatable_video_403(exc):
-                raise
-            log.error(
-                "videos_batch_isolation endpoint=videos.list status=403 reasons=%s batch_size=%d video_ids=%s params=%s myRating_present=false",
-                exc.reasons,
-                len(ids),
-                ids,
-                params,
-            )
-            if len(ids) > 1:
-                middle = len(ids) // 2
-                left = self.videos(ids[:middle], use_cache=use_cache)
-                right = self.videos(ids[middle:], use_cache=use_cache)
-                return {
-                    "items": left.get("items", []) + right.get("items", []),
-                    "_skipped": left.get("_skipped", []) + right.get("_skipped", []),
-                }
-            return {
-                "items": [],
-                "_skipped": [
-                    {
-                        "video_id": ids[0],
-                        "endpoint": "videos.list",
-                        "status_code": 403,
-                        "reason": ",".join(exc.reasons) or "forbidden",
-                        "message": str(exc),
-                    }
-                ],
-            }
+        data = self.request("videos", params, use_cache=use_cache)
         returned = {item.get("id") for item in data.get("items", [])}
         missing = [
             {

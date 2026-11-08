@@ -64,6 +64,37 @@ class CommentsFixture(unittest.TestCase):
   with self.assertRaises(self.Error) as error:api.request('videos',{'part':'snippet','id':'fixture0001'},use_cache=False)
   self.assertNotIn('fixture-only',str(error.exception));self.assertIn('[REDACTED]',str(error.exception))
   self.assertEqual(self.statuses(),[('videos.list',400)])
+ def test_item_level_video_403_stops_without_batch_split(self):
+  error={'error':{'message':'fixture forbidden','errors':[{'reason':'forbidden'}]}}
+  self.cfg['quota']['general_daily_budget']=100
+  sess=Session([Response(403,error),Response(),Response()]);api=self.API(self.db,self.cfg,sess)
+  with self.assertRaises(self.Error) as caught:api.videos(['fixture-a','fixture-b'])
+  self.assertEqual(caught.exception.status_code,403);self.assertEqual(len(sess.calls),1)
+  self.assertEqual(self.statuses(),[('videos.list',403)])
+  with self.db.connect() as con:self.assertEqual(tuple(con.execute("SELECT actual_units,request_count FROM quota_usage WHERE endpoint='videos.list'").fetchone()),(1,1))
+ def test_rate_limit_403_stops_even_when_retry_configured(self):
+  from unittest.mock import patch
+  error={'error':{'message':'fixture limited','errors':[{'reason':'rateLimitExceeded'}]}}
+  self.cfg['quota']['general_daily_budget']=100;self.cfg['runtime']['max_retries']=2
+  sess=Session([Response(403,error),Response()]);api=self.API(self.db,self.cfg,sess)
+  with patch('yt_outlier.api.time.sleep') as sleep:
+   with self.assertRaises(self.Error) as caught:api.channels(['fixture-channel'])
+  self.assertEqual(caught.exception.status_code,403);self.assertEqual(len(sess.calls),1);sleep.assert_not_called()
+  self.assertEqual(self.statuses(),[('channels.list',403)])
+  with self.db.connect() as con:self.assertEqual(tuple(con.execute("SELECT actual_units,request_count FROM quota_usage WHERE endpoint='channels.list'").fetchone()),(1,1))
+ def test_caption_403_propagates_without_next_caption_call(self):
+  from unittest.mock import patch
+  from yt_outlier.pipeline import Pipeline
+  error={'error':{'message':'fixture forbidden','errors':[{'reason':'forbidden'}]}}
+  self.cfg['quota']['general_daily_budget']=200;self.cfg['language']={'enable_caption_language':True,'title_description_min_chars':30}
+  sess=Session([Response(403,error),Response()])
+  with patch.dict(os.environ,{'YOUTUBE_OAUTH_TOKEN':'fixture-oauth'}):api=self.API(self.db,self.cfg,sess)
+  run=self.db.create_run(self.cfg);p=Pipeline(self.db,api,self.cfg,run)
+  items=[{'id':'fixture-a','snippet':{'title':'a'}},{'id':'fixture-b','snippet':{'title':'b'}}]
+  with self.assertRaises(self.Error) as caught:p._upsert_videos(items)
+  self.assertEqual(caught.exception.status_code,403);self.assertEqual(len(sess.calls),1)
+  self.assertEqual(self.statuses(),[('captions.list',403)])
+
 class RouteFixture(unittest.TestCase):
  def setUp(self):
   import json, yaml
