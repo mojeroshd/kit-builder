@@ -19,9 +19,35 @@ The documented offline research plan ran with network disabled. The first plan u
 
 Research checkpoint for the five-query plan SHA-256 `58c4de1d53f23ebc1a8cea5d677ffaaab92c85849f76bb047b797493a2a15e33`, database archive SHA-256 `688029030d5c3cf604a7b61967d927a9cc88da290d3fffd22a888581fb0c4aaf`; three-query plan checkpoint SHA-256 `143850ef0fb52b2cabeee9754e4a7c1536418cbb41cb073dde9423089233e9bc`, DB archive SHA-256 `1d47987d1fff20e01e1e928859f14534f7c738b62a8bbcff431cc50ad4b57119`. Each ZIP passed integrity and exact-token screening, was uploaded once to the private project prerelease, downloaded to a new directory and hash-matched. Their per-operation HTTP statuses were not surfaced by `gh` CLI. Research-plan checkpoints are local planning data, not research results or an owner grant. Plans regenerated the default untracked channel directory, preserved separately outside the checkout under `first-episode-file-audit`; no generated directory was deleted.
 
+## Corrected quota proposal — not approved
+
+On 2026-11-08 the owner withdrew the earlier proposed message and requested a single bounded total, endpoint breakdown and a bounded topic-check. No YouTube Data API request or owner approval has occurred. The current official [YouTube quota cost calculator](https://developers.google.com/youtube/data/determine_quota_cost) and [API overview](https://developers.google.com/youtube/data/getting-started) both say `search.list` costs **1** per call in its own default 100-call daily bucket; the other relevant list endpoints each cost **1** in the separate default 10,000-unit daily pool. The 100-unit search cost is the repository's conservative legacy `shared_pool` model, not the current `bucketed` documentation. Default quotas are not proof of this account's remaining balance; reset is at Pacific midnight. The earlier request's separate 95 and 9,000 caps reflected the bucketed model, but was too broad and left topic-check unbounded, and must not be treated as consent.
+
+The 6,048 estimate **excludes** the 24 search calls. Including those calls at the current bucketed cost, native research estimates 6,072 total units. Proposed bounded scope is one native run, up to five actual candidate topic checks (no more than three search calls per topic), and one separate first-page `commentThreads.list` request on one actual video, with no caption requests, transcript downloads, paid calls or automatic retries:
+
+| Endpoint/stage | Estimated calls | Unit cost | Estimated units |
+| --- | ---: | ---: | ---: |
+| `search.list`, native research | 24 | 1 (search bucket) | 24 |
+| `videos.list`, native research | 2,424 | 1 (general) | 2,424 |
+| `channels.list`, native research | 1,224 | 1 (general) | 1,224 |
+| `playlistItems.list`, native research | 2,400 | 1 (general) | 2,400 |
+| Topic-check, at most 5 topics: `search.list` | 15 | 1 (search bucket) | 15 |
+| Topic-check: `videos.list` | 15 | 1 (general) | 15 |
+| Topic-check: `channels.list` | 15 | 1 (general) | 15 |
+| One separately approved `commentThreads.list` | 1 | 1 (general) | 1 |
+| **Estimated total** | **6,118** |  | **6,118** |
+| Shared contingency | 382 | 1 | 382 |
+| **Proposed conservative sum** |  |  | **6,500** |
+
+The 382-unit shared contingency is about 6.2% of the 6,118 estimate. Topic-check's 15 searches and nominal 30 general calls use `topic_check.estimate` for five topics; it is not an actual candidate-specific plan. The metadata estimate may be exceeded: `api.videos()` can split certain item-level 403 batches into further calls even with `max_retries: 0`. Endpoint rows above are estimates, not separately enforced ceilings. The ordinary client enforces shared per-profile, per-Pacific-day bucket budgets, not endpoint-by-endpoint or per-topic subcaps. The actual proposal therefore limits topic-check to at most five topics and 15 searches; all its metadata shares the strictly limited 6,461-unit general bucket with research and comments. The total of the two configured bucket ceilings is at most 6,500 per Pacific day, not a native cross-day/run counter. Do not start if cumulative task usage, actual available account quota, same-day execution or compliance with the no-automatic-retry instruction cannot be established. In particular, investigate the item-level 403 splitting before any live execution; do not imply `max_retries: 0` disables it. Do not change a gate or make an unapproved call to solve this.
+
+The updated offline plan sets the search cap to 39 (`search_daily_limit: 44`, `search_safety_reserve: 5`) and general budget and general pool to 6,461 (`general_daily_limit: 10000`, `general_safety_reserve: 3539`, `general_daily_budget: 6461`). The existing reservation is 6,500, `network_calls=0`, native `can_safely_complete=true`. This is a more restrictive input configuration, not an altered gate or a claim that Google's buckets are one pool. The prior 9,095 reservation and message are superseded. The provisional account/profile placeholder and the future actual topic CSV still require verification and fresh plan binding; exact topic-check metadata and remaining quota are not proven. Comment approval remains separately bound to the actual video, one request and plan hash.
+
+Updated research checkpoint SHA-256 `18605b835c9578728b2cfbaa2a6e39bbfd281fa6ac3ba43c5940e6077e529df7`; separate research DB archive SHA-256 `929d11dd61433be2cfd15a0b2d92aeb40d6d7ed5271eadea0678adf23cc61668`. Both were integrity- and exact-token-screened, uploaded once to the private project prerelease and independently downloaded with matching hashes. `gh` did not expose individual upload/download HTTP statuses. No YouTube API calls were made.
+
 ## Consent and count constraints
 
-The last successful rehearsal observed 57 calls: 9 search, 20 videos, 13 channels, 14 playlistItems and 1 comment, all HTTP 200. These are historical observations, not enforceable limits or predictions for this episode. The runbook's native config reserved 95 search and 9,000 general quota units; account-wide remaining quota was unknown. Topic-check requests depend on the actual candidate inputs and have not been bounded separately. The historical 57-call endpoint breakdown cannot honestly be represented as an exact limit for a new run; no current exact endpoint-specific bound for topic-check is established. The comment route is fixture-tested only, for exactly one first page on one actual video; its runbook requires a separate actual approval of the exact video, plan hash and one request after the plan exists. A blanket early approval cannot replace it. A numeric grant covering the full native reservation is required by code; the existing backlog records the mismatch with a smaller requested count. No consent may be guessed, prefilled or carried from rehearsal. No current account balance is known.
+The last successful rehearsal observed 57 calls: 9 search, 20 videos, 13 channels, 14 playlistItems and 1 comment, all HTTP 200. These are historical observations, not enforceable limits or predictions for this episode. The runbook's native config reserved 95 search and 9,000 general quota units; account-wide remaining quota was unknown. At the previous planning step, topic-check requests depended on actual candidate inputs and had not yet been bounded separately; the corrected proposal above limits their topic count and shares the enforced general bucket. The historical 57-call endpoint breakdown cannot honestly be represented as an exact limit for a new run; the client does not enforce independent endpoint-specific general subcaps, as recorded above. The comment route is fixture-tested only, for exactly one first page on one actual video; its runbook requires a separate actual approval of the exact video, plan hash and one request after the plan exists. A blanket early approval cannot replace it. A numeric grant covering the full native reservation is required by code; the existing backlog records the mismatch with a smaller requested count. No consent may be guessed, prefilled or carried from rehearsal. No current account balance is known.
 
 ## File-access evidence
 
@@ -202,6 +228,23 @@ open TimeLedger_CHANNEL/.state-0xv193i8
 open TimeLedger_CHANNEL/.state-zwxs2vnt
 ```
 
+### Additional quota-correction observations
+
+The Python hook observed 10 further paths during the offline capped plan. The same attempted-open and missing-native/child limitations apply. Additional manual code reads: `quota.py`, `topic_check.py`, `pipeline.py`, `api.py`, `cli.py` and `topics.example.csv` under the pinned research tool. No inference about unused files is justified.
+
+```text
+open TOOLCHAIN/SYSTEM/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/src/yt_outlier/__pycache__/__init__.cpython-313.pyc
+open TOOLCHAIN/SYSTEM/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/src/yt_outlier/__pycache__/api.cpython-313.pyc
+open TOOLCHAIN/SYSTEM/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/src/yt_outlier/__pycache__/csvsafe.cpython-313.pyc
+open TOOLCHAIN/SYSTEM/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/src/yt_outlier/__pycache__/db.cpython-313.pyc
+open TOOLCHAIN/SYSTEM/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/src/yt_outlier/__pycache__/language.cpython-313.pyc
+open TOOLCHAIN/SYSTEM/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/src/yt_outlier/__pycache__/pipeline.cpython-313.pyc
+open TOOLCHAIN/SYSTEM/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/src/yt_outlier/__pycache__/quota.cpython-313.pyc
+open TOOLCHAIN/SYSTEM/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/src/yt_outlier/__pycache__/scoring.cpython-313.pyc
+open TOOLCHAIN/SYSTEM/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/src/yt_outlier/__pycache__/topic_check.cpython-313.pyc
+open TimeLedger_CHANNEL/.state-vc8ko48w
+```
+
 ## Resume here
 
-Project initialized and two offline research plans plus all three stage checkpoints and two DB archives privately verified. No actual research consent or YouTube call. Stop for the owner’s actual research-scope decision and private API-key attachment. Before any live research, verify actual account/profile and remaining free-tier quota; changing the pending profile or config requires a new offline plan and new binding. The original request for exact future endpoint counts cannot be fulfilled from historical observations or estimates: use the configured bounds honestly, and never exceed an actual approved count. Topic-check bounds remain unresolved. Obtain a separate fresh exact-video, exact-plan-hash and one-request comment approval only once the actual video and plan exist. If account limits, numeric consent or the requested exact counts cannot be satisfied, stop without bypassing any gate. Keep checkpoint and file-access evidence current; no public publication is approved.
+The earlier proposed owner message was withdrawn; no consent or YouTube request exists. The corrected, offline-only 6,500-unit proposal and private verified checkpoint are recorded above. Wait for an actual approval and private key attachment. Before any live call, confirm real profile, available free quota, topic input, one-Pacific-day cumulative accounting and compatibility of the no-retry instruction with `videos()` 403 splitting; stop if these cannot be satisfied. Replan and privately checkpoint if config or profile changes; never reuse an old approval for a changed scope. Obtain a separate fresh approval of the exact video, comment plan hash and one request after the actual plan exists. Endpoint counts are estimates under shared budgets, not individual hard caps. Preserve all access evidence; no public publication is approved.
