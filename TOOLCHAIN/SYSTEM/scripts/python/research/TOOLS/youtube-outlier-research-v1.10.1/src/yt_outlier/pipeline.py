@@ -8,7 +8,7 @@ import time
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-from .api import QuotaBudgetExceeded, YouTubeAPI
+from .api import QuotaBudgetExceeded, YouTubeAPI, YouTubeAPIError
 from .db import Database, now_iso
 from .language import detect_language
 from .scoring import score_target
@@ -413,6 +413,10 @@ class Pipeline:
                             (lang, source, conf, self.run_id, vid),
                         )
                 except Exception as exc:
+                    if isinstance(exc, QuotaBudgetExceeded) or (
+                        isinstance(exc, YouTubeAPIError) and exc.status_code == 403
+                    ):
+                        raise
                     log.warning("Caption metadata unavailable for %s: %s", vid, exc)
 
     def _fetch_video_items(

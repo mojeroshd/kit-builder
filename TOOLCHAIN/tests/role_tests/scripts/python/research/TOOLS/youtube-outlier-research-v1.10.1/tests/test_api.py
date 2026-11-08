@@ -126,60 +126,18 @@ def test_search_retries_consume_another_call(tmp_path, monkeypatch):
     assert tuple(row) == (200, 2)
 
 
-def test_videos_403_batch_is_split_bad_id_recorded_and_params_are_public(
-    tmp_path, monkeypatch, caplog
-):
-    error = {
-        "error": {
-            "message": "The request cannot access user rating information. This error may occur because the request is not properly authorized to use the myRating parameter.",
-            "errors": [{"reason": "forbidden"}],
-        }
-    }
-    db, sess, api = make(
-        tmp_path,
-        monkeypatch,
-        responses=[
-            Response(403, error),
-            Response(200, {"items": [{"id": "good"}]}),
-            Response(403, error),
-        ],
-    )
-    captured = []
-    original = sess.get
+def test_videos_item_403_stops_without_splitting(tmp_path, monkeypatch):
+    from yt_outlier.api import YouTubeAPIError
 
-    def recording_get(*args, **kwargs):
-        captured.append(dict(kwargs.get("params", {})))
-        return original(*args, **kwargs)
-
-    sess.get = recording_get
-    from yt_outlier.pipeline import Pipeline
-
-    rid = db.create_run(api.cfg)
-    pipeline = Pipeline(db, api, api.cfg, rid)
-    with caplog.at_level("ERROR"):
-        items = pipeline._fetch_video_items(
-            ["good", "bad"], "baseline", "channel", "target"
-        )
-    assert [x["id"] for x in items] == ["good"]
-    assert sess.calls == 3
-    assert all("myRating" not in params for params in captured)
-    assert all(
-        params["part"] == "snippet,contentDetails,statistics" for params in captured
-    )
-    assert "myRating_present=false" in caplog.text
-    assert (
-        "batch_size=2" in caplog.text and "good" in caplog.text and "bad" in caplog.text
-    )
-    assert "secret" not in caplog.text
+    error = {"error": {"message": "fixture forbidden", "errors": [{"reason": "forbidden"}]}}
+    db, sess, api = make(tmp_path, monkeypatch, responses=[Response(403, error), Response()])
+    with pytest.raises(YouTubeAPIError, match="fixture forbidden") as caught:
+        api.videos(["good", "bad"])
+    assert caught.value.status_code == 403
+    assert sess.calls == 1
     with db.connect() as con:
-        failure = con.execute(
-            "SELECT * FROM video_failures WHERE run_id=? AND video_id='bad'", (rid,)
-        ).fetchone()
-    assert (
-        failure["status_code"] == 403
-        and failure["reason"] == "forbidden"
-        and failure["stage"] == "baseline"
-    )
+        assert tuple(con.execute("SELECT endpoint,http_status FROM provider_http_status").fetchone()) == ("videos.list", 403)
+        assert tuple(con.execute("SELECT actual_units,request_count FROM quota_usage WHERE endpoint='videos.list'").fetchone()) == (1, 1)
 
 
 def test_myrating_parameter_is_rejected_before_network(tmp_path, monkeypatch):
@@ -289,16 +247,18 @@ def test_secret_redaction():
     assert "AIzaSy" not in out and "key=REDACTED" in out
 
 
-def test_403_rate_limit_is_retried(tmp_path, monkeypatch):
-    monkeypatch.setattr("yt_outlier.api.time.sleep", lambda *_: None)
-    limited = Response(
-        403, {"error": {"message": "slow down", "errors": [{"reason": "rateLimitExceeded"}]}}
-    )
-    db, sess, api = make(
-        tmp_path, monkeypatch, responses=[limited, Response()], retries=1
-    )
-    api.videos(["a"])
-    assert sess.calls == 2
+def test_403_rate_limit_stops_even_with_retry_configured(tmp_path, monkeypatch):
+    from yt_outlier.api import YouTubeAPIError
+
+    monkeypatch.setattr("yt_outlier.api.time.sleep", lambda *_: pytest.fail("403 must not sleep or retry"))
+    limited = Response(403, {"error": {"message": "slow down", "errors": [{"reason": "rateLimitExceeded"}]}})
+    db, sess, api = make(tmp_path, monkeypatch, responses=[limited, Response()], retries=1)
+    with pytest.raises(YouTubeAPIError, match="slow down") as caught:
+        api.videos(["a"])
+    assert caught.value.status_code == 403
+    assert sess.calls == 1
+    with db.connect() as con:
+        assert tuple(con.execute("SELECT endpoint,http_status FROM provider_http_status").fetchone()) == ("videos.list", 403)
 
 
 def test_videos_are_chunked_by_50(tmp_path, monkeypatch):
