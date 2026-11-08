@@ -38,7 +38,7 @@ Nothing here starts without the owner's yes.
 - Phase 1 approval-chain review: identify steps that could be safely merged, subject to L202; retain the four existing separate hash-bound approvals and gates unless a safe design and its evidence are established.
 - Archival video scene type: develop for periods with suitable footage, with licensing and source clearance.
 - Studio closeout follow-ups from the [timeline ledger](https://github.com/mojeroshd/studio/blob/63d70e3bc113d48c9d4dee1b9433b5345d2b76db/docs/ledger/task/rehearsal-03-timeline.md); deferred, not permission to change the accepted video or add gates:
-  - Locate the advisor’s fixed Gemini review prompt; no substitute or Gemini acceptance is recorded.
+  - **DONE — Fixed video-review procedure:** the owner supplied the exact prompt, now in the [runbook](docs/RUNBOOK.md#video-review-every-render). The prior advisor prompt was not found; no Gemini acceptance is recorded.
   - Review exact speech alignment if needed: owner-accepted word times are estimates, not measured boundaries; audio was not listened to in the Studio render review.
   - Separately review the six disclosed quotation gaps and underlying claims; Studio did not independently reverify them.
   - Address shot 4’s context risk in future: the Chinese-worker photo is from California while the narration names Utah.
