@@ -241,3 +241,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L235 (research,transport): A successful native API response could not be audited by its actual HTTP status in the shared quota records.
 - L236 (research,fixture): An offline front-command fixture created a default channel policy file in the checkout instead of confining its effects to scratch.
 - L237 (studio,captions,timing): Assigning handoff word entries to shots by whether their estimated onset falls inside the shot interval dropped the first word at a real cue boundary.
+- L238 (studio,captions,review): A review's stated multi-tenth-second caption delays conflicted with arithmetic using its supplied rounded onset estimates and the actual revealed frames.
