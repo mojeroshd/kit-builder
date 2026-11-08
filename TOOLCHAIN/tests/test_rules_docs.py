@@ -1,6 +1,9 @@
 """Documentation invariants and the generated journal index."""
 from pathlib import Path
 import json
+import contextlib
+import io
+import shlex
 import os
 import re
 import subprocess
@@ -56,6 +59,7 @@ CLASSIFICATION = {
     'docs/LEGACY_STUDIO_TESTS.md': ('history', 'historical legacy inventory'),
     'docs/PHASE1_ISOLATION_REPORT.md': ('history', 'historical investigation'),
     'docs/RULES.md': ('rules', 'canonical active rules'),
+    'docs/RUNBOOK.md': ('active', 'episode operations'),
     'docs/STUDIO_TEST_DEPENDENCIES.md': ('history', 'historical investigation'),
     'docs/agent-skills/kit-builder-agent-SKILL.md': ('pointer', 'Kit Builder skill'),
     'docs/agent-skills/studio-agent-SKILL.md': ('pointer', 'Studio skill'),
@@ -78,7 +82,8 @@ SOURCES = ('docs/RULES.md', 'TOOLCHAIN/RULES/experience-journal.jsonl', 'docs/AD
 ACTIVE_ROLE_PATHS = {'setup and commands': 'README.md', 'creative direction': 'docs/CHANNEL.md',
                      'contract': 'HANDOFF_SPEC.md', 'status': 'docs/ADVISOR_HANDOFF.md',
                      'pins': 'docs/BASELINES.md', 'roadmap': 'PROJECT.md',
-                     'contract version status': 'TOOLCHAIN/SYSTEM/contracts/VERSIONS.md'}
+                     'contract version status': 'TOOLCHAIN/SYSTEM/contracts/VERSIONS.md',
+                     'episode operations': 'docs/RUNBOOK.md'}
 ACTIVE_ROLES = set(ACTIVE_ROLE_PATHS)
 CATEGORIES = {'entry', 'active', 'pointer', 'history', 'generated', 'rules', 'fixture', 'contract', 'data', 'journal'}
 
@@ -309,6 +314,29 @@ class RulesDocumentation(unittest.TestCase):
         self.assertIn('[C42] PROJECT.md is the single roadmap.', rules)
         self.maxDiff = None
         self.assertEqual([], review_markdown(ROOT, CLASSIFICATION), 'Markdown review failed')
+
+    def test_runbook_front_commands_match_cli_parser(self):
+        sys.path.insert(0, str(ROOT / 'TOOLCHAIN/SYSTEM/scripts/python'))
+        try:
+            import front_cli
+            lines = (ROOT / 'docs/RUNBOOK.md').read_text(encoding='utf-8').splitlines()
+            commands = [line.strip() for line in lines
+                        if line.strip().startswith('python3 -B TOOLCHAIN/run.py front ')]
+            self.assertGreaterEqual(len(commands), 15, 'Expected the operational front commands')
+            parser = front_cli.parser()
+            for line in commands:
+                with self.subTest(command=line):
+                    args = shlex.split(line)[4:]
+                    for flag in ('--episode', '--quota-units', '--asr-max-requests'):
+                        if flag in args and args[args.index(flag) + 1].startswith('$'):
+                            args[args.index(flag) + 1] = '1'
+                    with contextlib.redirect_stderr(io.StringIO()):
+                        try:
+                            parser.parse_args(args)
+                        except SystemExit as exc:
+                            self.fail(f'Runbook command rejected by front_cli: {line} (exit {exc.code})')
+        finally:
+            sys.path.pop(0)
 
     def test_owner_supplied_competitor_transcript_workflow(self):
         rules = (ROOT / 'docs/RULES.md').read_text(encoding='utf-8')

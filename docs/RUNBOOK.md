@@ -1,0 +1,306 @@
+> Scope: episode operations. Active rules: docs/RULES.md.
+
+# Episode runbook
+
+Use this after the ordered readings in [Advisor entry](ADVISOR_START.md); this is the first operational read. It is Phase 1 only. Set every capitalized shell variable to the real, current episode value; never use example hashes, fixtures, past replies or guessed IDs as current evidence. Use canonical absolute paths (C09). Keep a task ledger with the state, commands, exact HTTP statuses, checkpoint hashes, actual owner-message references and evidence. No automatic retry; free tiers only. On quota, rate-limit, billing or auth error stop and report its verbatim message (C18). Stop on review/platform blocks or failed gates; preserve raw responses and failure checkpoints. An owner reply never implies approval outside the scope shown to them.
+
+## Doctor state map
+
+Run `front setup --verify` and `front doctor` in the steps below. Doctor's missing checks are independent and may appear together, not a single linear state. Resolve each in dependency order; checkpoint and privately verify after each accepted stage and after any failure. A diagnostic status is not owner consent.
+
+| Doctor result/check | Next operation and owner stop |
+| --- | --- |
+| `project` | Initialize a new project (§1); no owner-message template needed. |
+| `structured_claims` | Create the sourced claim ledger (§2); SUPPORTED means an exact-quote locator. |
+| `original_research` | Plan, approve and run research; select and import owner transcripts, build/check/bind EpisodePack (§1–2). |
+| `draft_mechanical` | Draft from the approved pack (§2); fix the real reported defect, not the gate. |
+| `owner_text_review` | Show the actual packet and get the actual owner review (§3). |
+| `Text_Lock` | Only after genuine script approval and bound research, issue Text Lock and export narration (§3–4). |
+| `handoff_claim_mapping` | Resolve the actual claim-to-source mapping in the EpisodePack (§2); if a reviewed ledger changes, re-review using the source-rebind route; never transfer approval. |
+| `fresh_consent` | In a new/restored epoch obtain and record a new scope-specific owner message (§Restore); old records do not transfer. |
+| `accepted_timing` | Approved exact audio plan, one run, alignment and actual owner listening results (§4); failures stop. |
+| `BLOCKED` | Read the missing list and resolve the actual blockers above; not permission to act. |
+| `RESTORE_CHECK_PASS` / `DRY_RUN_CHECK_PASS` | Narrow diagnostic-only permission; neither allows production or provider calls. Obtain the actual appropriate fresh permission. |
+| `READY_FOR_HANDOFF` | Independently inspect exact v3.1 bindings, get the separate export grant, then export/verify privately (§5). |
+
+`RESEARCH_IN_PROGRESS` uses §1–2. Audio workflow state may additionally read `TEXT_LOCKED`, `NARRATION_EXPORT_BLOCKED`, `AUDIO_PLAN_PENDING`, `WAITING_OWNER_AUDIO`, `AUDIO_ACCEPTED`, `ALIGNMENT_CORRECTION_ROUND`, `LISTENING_REVIEW_PENDING`, `LISTENING_SHOTS_BLOCKED`, or `TIMING_ACCEPTED`: use §3–5 and the actual gate output, not the status name as evidence of acceptance. Later Studio scene/render states belong to Studio's own docs (§Studio).
+
+## Checkpoint and private upload (every completed or failed stage)
+
+Most native stage commands return an automatic checkpoint; use that returned exact path and SHA-256, including an automatic failure checkpoint. If no checkpoint exists, create one explicitly using the correct stage (`init`, `research`, `draft`, `review`, `text-lock`, `audio`, `timing`, `handoff`, or `manual`):
+
+```sh
+python3 -B TOOLCHAIN/run.py front checkpoint "$PROJECT" --stage "$STAGE"
+```
+
+Close research processes before capture so SQLite has no active WAL; never delete WAL or local evidence. Check the ZIP integrity and secret screening, record `sha256sum`, and upload the separate `research_archive` too when reported. Follow K09: repository must be private; check release/tag absence before first creation, distinguish 404 from authentication errors, and never overwrite an existing asset. Use the owner-only bootstrap token without printing it; for each asset, set its exact local path and basename, use a new empty verification directory, and run:
+
+```sh
+read -r GH_TOKEN < "$WORKSPACE/.kit-builder-secrets/setup-token"; export GH_TOKEN
+gh api repos/mojeroshd/kit-builder --jq .private
+# Only after confirming private=true and an absent tag/release:
+gh release create "$TAG" --repo mojeroshd/kit-builder --target "$PIN" --prerelease --title "$TAG" --notes 'Private project recovery checkpoint.'
+gh release upload "$TAG" "$ASSET" --repo mojeroshd/kit-builder
+gh release download "$TAG" --repo mojeroshd/kit-builder --pattern "$ASSET_NAME" --dir "$VERIFY_DIR"
+test "$(sha256sum "$ASSET" | cut -d' ' -f1)" = "$(sha256sum "$VERIFY_DIR/$ASSET_NAME" | cut -d' ' -f1)"
+```
+
+`TAG` is `project-<run_key>`; `PIN` is the recorded producer commit. Existing project release: inspect it first and skip creation; if an asset name exists, do not overwrite, compare its bytes and stop on mismatch. Upload each asset once, re-download and verify SHA-256; document outcomes, exact HTTP statuses when available, local paths and hashes. Do not claim a checkpoint uploaded until verified (L60/L200, friction 113/145). An upload failure is not a reason to discard or regenerate local evidence.
+
+## Restore and fresh consent
+
+Download the exact checkpoint and, if its manifest binds one, the separate database archive. Verify both against recorded hashes before restoring to a new destination. Omit `--research-db` only if the checkpoint has no research archive.
+
+```sh
+python3 -B TOOLCHAIN/run.py front restore "$CHECKPOINT" --into "$PROJECT" --research-db "$RESEARCH_ARCHIVE"
+python3 -B TOOLCHAIN/run.py front doctor "$PROJECT"
+```
+
+Restore starts a new epoch. The actual fresh owner reply must name the action it authorizes; record it using `front consent` in the relevant section. The following historical planning-only message was genuinely given for Rehearsal 03; substitute the actual episode and verified cap in the request, and wait for the owner's own response. It does not permit synthesis or any provider request:
+
+> اجازه می‌دهم پس از این بازیابی، برای تمرین سوم برنامهٔ صدا با همان متن قفل‌شده، صدا و لحن، و حداکثر ۱۰ درخواست Groq ساخته شود. در این مرحله هیچ درخواست سرویسی مجاز نیست؛ ساخت صدا فقط بعد از تأیید جداگانهٔ هش برنامه.
+
+The generic consent file does not mechanically enforce the planning-only scope. An advisor clarified this exact route for Rehearsal 03; that did not change the code or grant a general exemption from platform review. Respect the actual message and do not run audio without the separate exact-plan approval. If review blocks the consent call, stop and quote it verbatim; never rephrase or bypass it (L225; friction 139–142). An embedded master can exist even if the generic restore summary says it was not supplied; check the manifest and hash, not the summary alone (friction 148).
+
+## Phase 1 commands
+
+
+
+Current implementation note: numeric quota grants and the audio plan request ceiling
+are still required by code. Their interaction with the standing provider decision is
+backlog in `PROJECT.md`; do not bypass the existing controls.
+
+Run from the repository root. Replace every example variable and prepare the
+actual input files; these are not commands that invent research, reviews, or
+consent. Each shot matches one sentence and each timed span is at most 30 seconds. Inspect `python3 -B TOOLCHAIN/run.py --help`, `python3 -B
+TOOLCHAIN/run.py front --help`, and `python3 -B TOOLCHAIN/run.py front
+SUBCOMMAND --help`. `front init` needs a new empty directory; never reuse or
+relabel EP2. Each owner decision below must be an actual current message, not an
+assumed approval. On a failed check, follow C04–C06: continue safe discovery without bypassing any gate, and stop at a real refusal or denial.
+
+```sh
+WORKSPACE="$(realpath /data)"            # use the canonical actual workspace
+PROJECT="$WORKSPACE/NEW_EPISODE"       # new, empty or nonexistent canonical directory
+SLUG="new-topic"                        # lowercase letters/digits and hyphens
+EPISODE=3                              # positive episode number
+python3 -B TOOLCHAIN/run.py front init "$PROJECT" --slug "$SLUG" --episode "$EPISODE"
+python3 -B TOOLCHAIN/run.py front setup --verify
+```
+
+### 1. **Research scope and quota — OWNER INPUT; free-tier external API only.**
+   Prepare a topic-specific YouTube metadata-only config inside the project,
+   including its database and export paths inside the project; store the API
+   key in the environment or a private `.env` beside that config, never in a
+   checkpoint. Planning is offline. Obtain the required current approval of the
+   research scope. The agent uses the kit's documented per-run caps without
+   asking the owner, never above the provider's free-tier daily limit. The current code still
+   requires a numeric grant covering the reservation; if its approval gate cannot
+   be satisfied without asking the owner to approve that amount, stop and record
+   the gap in the `PROJECT.md` Backlog. Do not bypass the gate or retry automatically.
+
+```sh
+CONFIG="$PROJECT/research/config.yaml" # author from TOOLCHAIN/SYSTEM/config/research/TOOLS/youtube-outlier-research-v1.10.1/config.example.yaml
+python3 -B TOOLCHAIN/run.py front research plan "$PROJECT" --config "$CONFIG"
+# After the actual owner approval; set QUOTA_UNITS, OWNER_MESSAGE, INTENT_REF.
+python3 -B TOOLCHAIN/run.py front consent "$PROJECT" --message "$OWNER_MESSAGE" --intent-ref "$INTENT_REF" --quota-units "$QUOTA_UNITS"
+python3 -B TOOLCHAIN/run.py front research run "$PROJECT"
+python3 -B TOOLCHAIN/run.py front research status "$PROJECT"
+python3 -B TOOLCHAIN/run.py front research reference "$PROJECT"
+```
+
+### 2. **Topic and sources — OWNER INPUT.** Show candidates and have the owner
+   select the topic and approve the research brief and limitations. Select at
+   most three competitor videos and send the owner one message with their URLs,
+   titles, channels and durations; wait for their full transcript files. Label
+   them `owner_supplied`. Do not download YouTube captions or transcripts or use
+   watch pages as a transcript source yourself. Collect comments and compare the
+   supplied transcripts and other available evidence;
+   do not treat video titles as proof. If demand is not established, an
+   `EDITORIAL_TEST` needs its own explicit owner permission. For that route,
+   prepare a project-relative episode-specific JSON decision file (`EDITORIAL_DECISION`) with `run_key`, `scope` =
+   `editorial-test-route`, `decision` = `ALLOW_EDITORIAL_TEST`,
+   `topic_check_topic`, `exception`, and the real `owner_message_reference`
+   beginning `current-chat:`; after the owner approves that exact document:
+
+```sh
+# Only for an owner-approved EDITORIAL_TEST; use the actual document and reference.
+python3 -B TOOLCHAIN/run.py project record "$PROJECT" --file "$EDITORIAL_DECISION" --role user --scope editorial-test-route --intent-ref "$EDITORIAL_INTENT_REF"
+```
+
+   After research, use the real brief and selections with the native stage; all paths and selection JSON must come from the current project. Never download transcripts yourself:
+
+```sh
+python3 -B TOOLCHAIN/run.py research status "$PROJECT" --brief "$BRIEF"
+python3 -B TOOLCHAIN/run.py research select "$PROJECT" --brief "$BRIEF" --selection "$SELECTION_JSON"
+python3 -B TOOLCHAIN/run.py research import-transcript "$PROJECT" --brief "$BRIEF" --video-id "$VIDEO_ID" --file "$TRANSCRIPT" --language en --owner-supplied
+python3 -B TOOLCHAIN/run.py research bind-comparison "$PROJECT" --brief "$BRIEF" --file "$COMPARISON"
+```
+
+   Show the actual research brief and limitations and bind its SHA-256. The accepted Rehearsal 03 wording, with only the hash substituted, was: `تأیید می‌کنم. این تأیید فقط برای همین بستهٔ خلاصهٔ پژوهش و محدودیت‌ها با هش <BRIEF_HASH> است؛ قفل متن، صدا و انتشار را شامل نمی‌شود.` Wait for the real reply and store its current-chat reference; never treat this template itself as consent (rehearsal-03-research ledger). Checkpoint `research` and privately verify it.
+
+   Use the returned record path/hash in the decision log. Build actual native
+   topic-check evidence, transcript evidence, and an EpisodePack input directory;
+   the required pack files are defined in `research_bridge.py` and
+   `evidence_tools.py`; the saved EpisodePack in `tests/fixtures/ep2/FRONT/`
+   is test evidence, not reusable evidence or approval. Use the original native
+   gate and provenance when actually available, or the explicit owner-supplied
+   transcript provenance route below. Never fabricate or relabel a native gate.
+   After the owner-supplied transcript comparison is bound, record the actual
+   owner-declared retrieval method and supply date (when the owner gave the file to the kit, not the original download date):
+
+```sh
+python3 -B TOOLCHAIN/run.py research owner-provenance "$PROJECT" --brief "$BRIEF" --supply-date "$SUPPLY_DATE" --retrieval-method "$ACTUAL_RETRIEVAL_METHOD"
+```
+
+   Use the exact value `unknown (owner-stated)` for `--original-download-date` only if the owner says it is unknown; quote it in the shell. Omit that option if not stated. The legacy `--date` option is an alias for the supply date.
+   Carry `evidence/transcripts/OWNER_TRANSCRIPT_PROVENANCE.json` and the referenced
+   exact transcript files into the pack. Put `Transcript origin: owner_supplied`
+   in Validation and HANDOFF_README. The manifest binds the declared origin,
+   selected video identities, dates and exact file SHA-256; it authenticates neither
+   the owner nor transcript completeness. Other evidence and approval gates remain.
+   The decision log must use the project-specific
+   UNKNOWN accounting reference printed above, not invented zero history.
+   Prepare topic-specific claims and draft JSON using the shapes illustrated by
+   `tests/fixtures/ep2/FRONT/ledger-9d3e695a9c41a4f5/claims.json` and
+   `tests/fixtures/ep2/FRONT/draft-EP2_R2a/spec.json`; source
+   wording/status/limitations must match the pack ledger. Every SUPPORTED claim
+   needs a source ID and a source locator containing `exact quote: ` followed by
+   non-whitespace quotation text; bind a valid EpisodePack with eligible captured sources
+   before creating a draft or recording its review. Pack destination must
+   be new and outside the input directory.
+
+```sh
+CLAIMS="$PROJECT/research/claims.json"; DRAFT="$PROJECT/research/draft.json"
+PACK_INPUTS="$PROJECT/research/pack_inputs"; PACK="$PROJECT/research/EpisodePack.zip"
+python3 -B TOOLCHAIN/run.py front ledger create "$PROJECT" --spec "$CLAIMS"
+python3 -B TOOLCHAIN/SYSTEM/scripts/python/research_bridge.py pack "$PACK_INPUTS" "$PACK" --project "$PROJECT"
+python3 -B TOOLCHAIN/SYSTEM/scripts/python/evidence_tools.py episode-check "$PACK" --project "$PROJECT"
+python3 -B TOOLCHAIN/run.py front research bind "$PROJECT" --pack "$PACK"
+python3 -B TOOLCHAIN/run.py front draft "$PROJECT" --spec "$DRAFT"
+```
+
+If only a previously reviewed claim ledger’s source fields were corrected, keep the old ledger and approvals unchanged, bind the corrected pack, and use the actual project-relative `OLD_LEDGER`:
+
+```sh
+python3 -B TOOLCHAIN/run.py front draft "$PROJECT" --spec "$DRAFT" --source-rebind-from "$OLD_LEDGER"
+```
+
+This creates a fresh full owner-review packet while preserving the exact script; no prior review is carried.
+
+### 3. **Script review — OWNER INPUT.** Send the generated `OWNER_REVIEW_PACKET.json`,
+   script, sources and retention report to the owner. Save their actual verbatim
+   reply in a project-relative UTF-8 file; use the real reviewer identity (not
+   the producer) and current message reference. A requested change is not an
+   approval: revise and request review again. Only a genuine approval permits
+   Text Lock. Successful rehearsals used the owner's actual `تأیید` after showing the exact packet, script and scope; send those first and wait for the real reply (rehearsal-02 ledger). Privately verify the returned draft, review, text-lock and audio-export checkpoints.
+
+```sh
+python3 -B TOOLCHAIN/run.py front prepare-review "$PROJECT" --message-file owner-reply.txt --reviewer-id "$OWNER_ID" --intent-ref "$REVIEW_INTENT_REF" --out owner-answer.json
+python3 -B TOOLCHAIN/run.py front review "$PROJECT" --answer "$PROJECT/owner-answer.json"
+python3 -B TOOLCHAIN/run.py front text-lock "$PROJECT"
+python3 -B TOOLCHAIN/run.py front audio "$PROJECT" export
+```
+
+### 4. **Narration and listening — OWNER INPUT; free tiers only.** The default
+   route is Gemini TTS (`gemini-3.8-flash-tts`, Charon, `Investigative,
+   conversational`) followed by Groq Whisper, selected before synthesis. After
+   Text Lock/export, record the actual current owner consent, inspect the plan,
+   and use its exact `consent_sha256`. The agent uses the documented per-run ASR
+   cap without asking the owner, never above the provider's free-tier daily limit.
+   The existing exact-plan approval includes that ceiling; its interaction with
+   the standing decision is tracked in the `PROJECT.md` Backlog. Do not bypass
+   the existing gate. At most two TTS requests are permitted;
+   no automatic retry, paid call, or provider/manual fallback is authorized.
+   Put the API keys in the environment only for the authorized command.
+
+```sh
+python3 -B TOOLCHAIN/run.py front consent "$PROJECT" --message "$AUDIO_CONSENT_MESSAGE" --intent-ref "$AUDIO_INTENT_REF" --quota-units 0
+python3 -B TOOLCHAIN/run.py front audio "$PROJECT" auto-plan --asr-max-requests 10
+# After the actual exact-plan reply, record it, set PLAN_HASH to its consent_sha256, then run once.
+python3 -B TOOLCHAIN/run.py front consent "$PROJECT" --message "$PLAN_REPLY" --intent-ref "$PLAN_INTENT_REF" --quota-units 0
+python3 -B TOOLCHAIN/run.py front audio "$PROJECT" auto-run --asr-max-requests 10 --confirm-plan "$PLAN_HASH"
+```
+
+   The two separate owner messages are mandatory: first the planning-only message in Restore (or an actual fresh equivalent); after the new plan is shown, ask for the historically accepted exact response `تأیید طرح <PLAN_HASH>`. Wait for the actual reply, check the exact current `consent_sha256`, record that reply again through `front consent --quota-units 0` with the current-chat intent, then run once. Preserve the exact plan and checkpoint privately before the stop. `auto-run` includes synthesis and alignment; upload its actual success or automatic failure checkpoint immediately, not a fabricated intermediate stop. Log each provider request and exact HTTP status; on ASR/alignment rejection retain raw response, stop, and do not edit timestamps, weaken thresholds, or retry (L225; friction 145). The run cap is 10 Groq requests only if within the current free daily limit; at most two TTS chunks, and the exact plan may specify fewer.
+
+   The explicit owner-selected alternative is the following; supply the real `OWNER_AUDIO/narration_master.wav`, `timing.json`, and `words.json`. It is never a fallback after an API failure:
+
+```sh
+python3 -B TOOLCHAIN/run.py front audio "$PROJECT" export --route owner_manual
+python3 -B TOOLCHAIN/run.py front audio "$PROJECT" intake --package "$OWNER_AUDIO"
+python3 -B TOOLCHAIN/run.py front audio "$PROJECT" align
+```
+
+   Send the master audio and the generated listening checkpoints to the owner. The Rehearsal 03 owner actually replied `هر شش بخش صدا را شنیدم و تأیید می‌کنم`; use only a count matching the current checkpoints, and do not infer an all-pass reply from general listening (friction 92). Wait for the real reply. Privately verify the timing checkpoint.
+
+   Send the generated listening checkpoints to the owner. Only if they actually
+   confirm every checkpoint passed, use `--all-pass` with their verbatim message;
+   otherwise use `--results` with actual per-checkpoint results and resolve
+   failures before proceeding. Never fabricate a listening pass.
+
+```sh
+python3 -B TOOLCHAIN/run.py front audio "$PROJECT" confirm --message "$ACTUAL_LISTENING_MESSAGE" --all-pass
+```
+
+### 5. **Directing and export.** Phase 1 supplies an exact sentence-matched
+   `visual_intent` for each shot; Studio alone sources, clears and verifies
+   assets. Never ask for or prepare an image or asset list. Use the current v3.1
+   exporter and verifier described by the handoff specification and follow
+   `docs/RULES.md` for consent and asset responsibilities.
+
+Send a verified ZIP and its checksum to Studio, never a private key. Gaps and owner-reviewed timing remain explicit; export does not approve factual claims, artwork, render or publication. After restoration/rebuild, obtain fresh consent; never carry a
+grant forward.
+
+
+
+Use `--results "$RESULTS"` instead of `--all-pass` only for the actual per-checkpoint outcomes; do not fabricate passing results:
+
+```sh
+python3 -B TOOLCHAIN/run.py front audio "$PROJECT" confirm --message "$ACTUAL_LISTENING_MESSAGE" --results "$RESULTS"
+```
+
+### Exact v3.1 export and release
+
+Once `front doctor` reports `READY_FOR_HANDOFF`, make the sentence-matched directing inputs and inspect the six actual bindings. If restoring first, get and record fresh bounded consent for inspection; the subsequent exact export approval is still separate. `LEDGER_CSV` must be the project's currently bound actual handoff ledger, not a guessed path (friction 100). `OUT` must be new.
+
+```sh
+BINDINGS=$(python3 -B TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v31_export.py inspect --project "$PROJECT" --ledger "$LEDGER_CSV")
+printf '%s\n' "$BINDINGS"
+```
+
+Retain the exact returned bindings JSON as `BINDINGS`; independently examine projected gaps with the read-only source projection (no export or grant):
+
+```sh
+python3 -B -c 'import sys,json; sys.path.insert(0,"TOOLCHAIN/SYSTEM/scripts/python"); from front_handoff_v31_export import prepare; from front_common import decode; _,files,_=prepare(sys.argv[1],sys.argv[2]); print(json.dumps(decode(files["GAPS.json"]),ensure_ascii=False,indent=2))' "$PROJECT" "$LEDGER_CSV"
+```
+
+ Show script, master, source timing, shots, words and quotes hashes and any gaps. The actual Rehearsal 03 accepted message below explicitly disclosed six empty quotes. Adapt only the actual six input hashes and actual gap count/description; if that wording does not accurately describe the current gaps, do not claim it does or invent approval. Export is private Studio handoff only, not render/publication:
+
+> اجازه می‌دهم تحویل خصوصی به استودیو با شش نقل‌قول خالی و این ورودی‌ها انجام شود، بدون ساخت ویدیو یا انتشار: متن <SCRIPT_HASH>، صدا <MASTER_HASH>، زمان‌بندی <TIMING_HASH>، صحنه‌ها <SHOTS_HASH>، کلمات <WORDS_HASH> و نقل‌قول‌ها <QUOTES_HASH>.
+
+Wait for the owner's actual message. Record that exact message and current-chat reference using both native routes, then export once and independently verify:
+
+```sh
+python3 -B TOOLCHAIN/run.py front consent "$PROJECT" --message "$EXPORT_REPLY" --intent-ref "$EXPORT_INTENT_REF" --quota-units 0
+python3 -B TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v31_export.py consent --project "$PROJECT" --ledger "$LEDGER_CSV" --bindings "$BINDINGS" --message "$EXPORT_REPLY" --intent-ref "$EXPORT_INTENT_REF"
+python3 -B TOOLCHAIN/run.py front handoff-v31 "$PROJECT" --out "$OUT"
+python3 -B TOOLCHAIN/SYSTEM/scripts/python/front_handoff_verify.py verify "$OUT/HANDOFF_V31.zip"
+(cd "$OUT" && sha256sum -c CHECKSUMS.sha256)
+```
+
+Follow `HANDOFF_SPEC.md` Consumer verification and producer baseline procedure. Verify a new private prerelease's repository privacy and absent tag first; upload `HANDOFF_V31.zip` and `CHECKSUMS.sha256` once, re-download both, compare their SHA-256 values, and verify the downloaded bundle. Record producer baseline and privately verify the returned handoff checkpoint and any research archive as above. Quote projection only recognizes a nonempty `exact quote: ` marker; never silently repair an owner-approved ledger or claim null quotes are present (L226/L228; friction 147).
+
+## Studio
+
+Pass the verified private release and explicit gaps to Studio; read Studio `AGENTS.md`, `README.md`, and `docs/CATALOG.md` on its current main. Studio owns asset sourcing, clearance and rendering; no copied Studio commands or implied render/publication approval here. The Rehearsal 03 accepted closeout is Studio `docs/ledger/task/rehearsal-03-timeline.md` at main commit `63d70e3bc113d48c9d4dee1b9433b5345d2b76db`.
+
+## Friction quick reference
+
+- Missing research inputs or packet after sandbox rollback: restore a hash-verified private checkpoint; never reconstruct owner evidence (L60/L200; friction 113).
+- Owner transcript date is not original download date: use actual supply date and declared method (L221; friction 112).
+- Source mismatch after review: bind corrected source and use the supported rebind/review flow, not transferred approval (L222; friction 119).
+- Planning scope versus generic consent: honor the actual scope and wait for exact-plan hash approval (L225; friction 139–142).
+- ASR rejection: retain raw response and checkpoint, stop without retries or edited timestamps (L147–L148; friction 84–87).
+- Checkpoint capture is not delivery: privately upload and verify download; preserve local copy (L60; friction 145).
+- Six absent v3.1 quote projections: disclose actual gaps; future SUPPORTED claims require the explicit marker (L226/L228; friction 147).
+- A restored master may be embedded even when generic summary says absent: verify manifest and hash (L227; friction 148).

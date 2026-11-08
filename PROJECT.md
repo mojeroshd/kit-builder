@@ -32,7 +32,7 @@ A repeatable kit: the owner gives a topic and the four Phase 1 approvals; the ki
 
 Nothing here starts without the owner's yes.
 
-- Episode runbook: build from the successful Rehearsal 02 and 03 ledgers, mapping each project state to the exact command, caps and owner-message format.
+- **DONE — Episode runbook:** [Operational guide](docs/RUNBOOK.md), based on the Rehearsal 02 and 03 ledgers; project states, commands, caps, owner-message formats and private checkpoints.
 - Research-stage licensed-asset availability: check every photo shot for an available, licensed asset before Text Lock.
 - Phase 1 approval-chain review: identify steps that could be safely merged, subject to L202; retain the four existing separate hash-bound approvals and gates unless a safe design and its evidence are established.
 - Archival video scene type: develop for periods with suitable footage, with licensing and source clearance.
