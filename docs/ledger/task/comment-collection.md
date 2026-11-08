@@ -14,7 +14,7 @@ Choose one reproducible, quota-accounted, HTTP-status-recording and stop-complia
 
 ## Resume here
 
-The fixture-only route, documentation and all required checks pass at `14c8fe4`; no live request has been made. Do not redo pushed passing steps. If the remote main still equals `61e04632fd3c0cd5e428302cb8a46fd19ab1d16a`, merge this task per C40 and delete its remote task branch; if it moved, follow the rules and compare against the new main. After merge, a future live proof requires the owner's separate approval of the exact free-tier request count and current plan. The Innertube route remains excluded.
+The fixture-only route, documentation and all required checks pass at `14c8fe4`; no live request has been made. Do not redo pushed passing steps. For a future live proof, stop until the owner separately approves the exact free-tier request count and current plan; verify the actual reply's scope. The Innertube route remains excluded.
 
 ## Route comparison and fixture discovery
 
