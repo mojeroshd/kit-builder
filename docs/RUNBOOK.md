@@ -2,7 +2,7 @@
 
 # Episode runbook
 
-Use this after the ordered readings in [Advisor entry](ADVISOR_START.md); this is the first operational read. It is Phase 1 only. Set every capitalized shell variable to the real, current episode value; never use example hashes, fixtures, past replies or guessed IDs as current evidence. Use canonical absolute paths (C09). Keep a task ledger with the state, commands, exact HTTP statuses, checkpoint hashes, actual owner-message references and evidence. No automatic retry; free tiers only. On quota, rate-limit, billing or auth error stop and report its verbatim message (C18). Stop on review/platform blocks or failed gates; preserve raw responses and failure checkpoints. An owner reply never implies approval outside the scope shown to them.
+Use this after the ordered readings in [Advisor entry](ADVISOR_START.md); this is the first operational read. The command route is Phase 1; video review is an advisor procedure. Set every capitalized shell variable to the real, current episode value; never use example hashes, fixtures, past replies or guessed IDs as current evidence. Use canonical absolute paths (C09). Keep a task ledger with the state, commands, exact HTTP statuses, checkpoint hashes, actual owner-message references and evidence. No automatic retry; free tiers only. On quota, rate-limit, billing or auth error stop and report its verbatim message (C18). Stop on review/platform blocks or failed gates; preserve raw responses and failure checkpoints. An owner reply never implies approval outside the scope shown to them.
 
 ## Doctor state map
 
@@ -326,6 +326,24 @@ Follow `HANDOFF_SPEC.md` Consumer verification and producer baseline procedure. 
 ## Studio
 
 Pass the verified private release and explicit gaps to Studio; read Studio `AGENTS.md`, `README.md`, and `docs/CATALOG.md` on its current main. Studio owns asset sourcing, clearance and rendering; no copied Studio commands or implied render/publication approval here. The Rehearsal 03 accepted closeout is Studio `docs/ledger/task/rehearsal-03-timeline.md` at main commit `63d70e3bc113d48c9d4dee1b9433b5345d2b76db`.
+
+## Video review (every render)
+The advisor gives the owner this fixed prompt; only the Context line changes per round. The owner returns Gemini's answer, one still per shot from the release (shot-1 ... shot-N) and his own opinion. Acceptance is the owner's decision; Gemini is evidence only. Verify every claim against the stills, word timings and decoded audio before acting; Gemini has reported present features as absent (document highlight) and mis-measured dissolves (1.0 s vs measured 0.5 s). For features verified present, add "verify before reporting otherwise" to Context. When only polish, flip-flops or test artifacts remain, lock (S50).
+
+You are a senior documentary film editor and motion designer. Watch the attached video completely, frame by frame where needed, including the audio.
+Context: <one line: ...>
+1. Shot list with timestamps (mm:ss.s): content, camera motion (push in, pull out, pan, tilt, static), start/end framing, speed, hold before moving.
+2. Transitions at every cut: timestamp, type, duration; would a viewer notice them?
+3. Repetition: is the same motion repeated? How does it feel?
+4. Fit: does each image match the narration at that moment? Mismatches with timestamps.
+5. Pacing against the narration: rushed, late or dead moments; any audio artifact.
+6. Captions and credits: phone legibility, size, position, contrast, line breaks, what they cover. For highlights or labels: readable on a phone, exactly on the words, when they appear relative to the spoken words.
+7. Overall: professional documentary or slideshow? What exactly causes that feeling?
+8. Top 5 problems ranked by viewer impact, with timestamps.
+9. For each, one concrete fix as a parameter of the existing motion, transition, grain, vignette, framing, highlight or caption settings. No new tools, AI images or new scene types.
+10. Compared with the previous round (if described in the context): what improved, what got worse.
+Finally, add a short summary of points 7 and 8 in simple Persian.
+Deliver your entire answer, including the Persian summary, inside one single plain text code block (``` markdown format with no language tag), so it can be copied in one piece.
 
 ## Friction quick reference
 
