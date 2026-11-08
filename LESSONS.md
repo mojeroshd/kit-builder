@@ -240,3 +240,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L234 (research,fixture): A scratch copy of the native research Python source could not initialize its quota database because schema.sql was missing.
 - L235 (research,transport): A successful native API response could not be audited by its actual HTTP status in the shared quota records.
 - L236 (research,fixture): An offline front-command fixture created a default channel policy file in the checkout instead of confining its effects to scratch.
+- L237 (studio,captions,timing): Assigning handoff word entries to shots by whether their estimated onset falls inside the shot interval dropped the first word at a real cue boundary.
