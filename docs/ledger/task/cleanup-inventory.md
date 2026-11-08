@@ -2,7 +2,7 @@
 
 ## Resume here
 
-Inventory only. No deletion is authorized outside an isolated scratch copy. Discovery found four historically untraced test files with no in-scope named references; they are provisional candidates, not SAFE until the isolated removal and unchanged-count proof pass. Other legacy guidance is pinned; registered tests and historical evidence cannot be presumed unused. Complete per-file inventory and scratch proof, compare against main `5a4e9377baedc60c9814dfa2a033088aaec0e3f0`, and resolve the PROJECT.md versus ledger-only scope question before merge. Stop for owner approval before any real deletion.
+Inventory only. No deletion is authorized outside an isolated scratch copy. Inventory and scratch proof are complete against main `5a4e9377baedc60c9814dfa2a033088aaec0e3f0`: four SAFE under the stated checked-route definition, 25 NEEDED-BY-EP2, and 82 UNSURE. The four are unregistered regression-test files and their removal would still discard 45 manually discoverable test methods. Resolve the PROJECT.md versus ledger-only scope question before merging; after merge, obtain a separate owner decision before any real deletion. Stop for owner approval before any real deletion.
 
 ## Setup
 
@@ -18,9 +18,9 @@ Inventory only. No deletion is authorized outside an isolated scratch copy. Disc
 - Scope conflict raised to the owner: C42 requires a new backlog item in `PROJECT.md`, while the request says to merge a ledger-only change. Continue safe, non-destructive discovery while awaiting the choice; do not silently change the roadmap or merge.
 
 
-## Per-file inventory (provisional until scratch proof)
+## Per-file inventory (fixture-only proof)
 
-Scope is the current tracked checkout at main `5a4e937`, not every historical object or ignored cache. `NEEDED-BY-EP2` below means the current offline rebuild itself binds the input or compares the archive, not merely that a `copytree` opened it. `UNSURE` means not established removable; pinned, selected-test, retained fixture and historical evidence are deliberately not equated with EP2 dependence. Four unselected regression-test candidates remain UNSURE pending the combined scratch proof. The table is not authority to delete.
+Scope is the current tracked checkout at main `5a4e937`, not every historical object or ignored cache. `NEEDED-BY-EP2` below means the current offline rebuild itself binds the input or compares the archive, not merely that a `copytree` opened it. `UNSURE` means not established removable; pinned, selected-test, retained fixture and historical evidence are deliberately not equated with EP2 dependence. The four SAFE regression-test files are safe only relative to the stated, verified routes and tests, not guaranteed unused by external/manual test discovery; their lost coverage is disclosed below. The table is not authority to delete.
 
 | Path | Classification | Current evidence and reason |
 | --- | --- | --- |
@@ -57,12 +57,12 @@ Scope is the current tracked checkout at main `5a4e937`, not every historical ob
 | `TOOLCHAIN/tests/test_bounded_execution.py` | UNSURE | Historical legacy/mixed suite, but current full legacy registry selects 13 active cases. |
 | `TOOLCHAIN/tests/test_current_consent_v22.py` | UNSURE | Historical legacy/mixed suite, but current full legacy registry selects 26 active cases. |
 | `TOOLCHAIN/tests/test_discovery_remediation.py` | UNSURE | Historical legacy/mixed suite, but current full legacy registry selects 35 active cases. |
-| `TOOLCHAIN/tests/test_front_ku1.py` | UNSURE | Historically untraced and not in current acceptance/legacy selections; no other named reference found. Scratch proof pending. |
-| `TOOLCHAIN/tests/test_front_ku2.py` | UNSURE | Historically untraced and not in current acceptance/legacy selections; no other named reference found. Scratch proof pending. |
-| `TOOLCHAIN/tests/test_front_ku2_simple.py` | UNSURE | Historically untraced and not in current acceptance/legacy selections; no other named reference found. Scratch proof pending. |
+| `TOOLCHAIN/tests/test_front_ku1.py` | SAFE | Historically untraced and absent from current acceptance/legacy selections; no in-scope named reference found; combined scratch proof below passed. Manual test coverage would be lost. |
+| `TOOLCHAIN/tests/test_front_ku2.py` | SAFE | Historically untraced and absent from current acceptance/legacy selections; no in-scope named reference found; combined scratch proof below passed. Manual test coverage would be lost. |
+| `TOOLCHAIN/tests/test_front_ku2_simple.py` | SAFE | Historically untraced and absent from current acceptance/legacy selections; no in-scope named reference found; combined scratch proof below passed. Manual test coverage would be lost. |
 | `TOOLCHAIN/tests/test_hygiene_v30_2.py` | UNSURE | Historical legacy/mixed suite, but current full legacy registry selects 8 active cases. |
 | `TOOLCHAIN/tests/test_importer_safety_local3.py` | UNSURE | Historical legacy/mixed suite, but current full legacy registry selects 7 active cases. |
-| `TOOLCHAIN/tests/test_ku3_research_policy.py` | UNSURE | Historically untraced and not in current acceptance/legacy selections; no other named reference found. Scratch proof pending. |
+| `TOOLCHAIN/tests/test_ku3_research_policy.py` | SAFE | Historically untraced and absent from current acceptance/legacy selections; no in-scope named reference found; combined scratch proof below passed. Manual test coverage would be lost. |
 | `TOOLCHAIN/tests/test_listen_headerless_lr01.py` | UNSURE | Historical legacy/mixed suite, but current full legacy registry selects 23 active cases. |
 | `TOOLCHAIN/tests/test_offline_authoring.py` | UNSURE | Historical legacy/mixed suite, but current full legacy registry selects 80 active cases. |
 | `TOOLCHAIN/tests/test_owner_audio_v30_2.py` | UNSURE | Historical legacy/mixed suite, but current full legacy registry selects 23 active cases. |
@@ -144,3 +144,15 @@ The rebuilt EP2 manifest directly lists 25 input paths; one is the disposable na
 ## Pin discrepancy discovered, not changed
 
 All 27 guidance files in the legacy-marking commits have current SHA-256/size different from the corresponding `RUNTIME_INPUT_PINS.json` entry. For each, the stored `modules.json` release hash agrees with that stored runtime hash, not with current bytes. For 22, the stored hash equals the exact bytes immediately before its legacy-marking commit; for the other five this immediate-preimage comparison does not explain the mismatch. This does not establish that the mismatch caused a particular legacy failure, nor that these files are safe to remove. The current acceptance uses the separately verified Phase 1 research recipe, not a blanket validation of these historical inputs. No file, pin or gate was altered to address the discrepancy; it needs a separately scoped investigation preserving EP2.
+
+
+## Scratch proof and owner decision boundary
+
+Two independent local clones were checked out at exactly `5a4e9377baedc60c9814dfa2a033088aaec0e3f0`. In the scratch clone only, removed exactly the four SAFE test files together; the baseline clone remained unchanged. Both used the same locked external dependencies, isolated channel/checkpoint paths and the existing network-blocking test runner. No code, test registry, gate, pin, contract or EP2 source/output on a shared branch was changed.
+
+- Documentation: 7 tests / OK in both. Acceptance: 673 tests, 0 failures, 0 errors, 0 skipped, 26/26 suites in each; suite-by-suite counts and outcome summaries are identical.
+- Pinned offline EP2 rebuild: PASS in both, SHA-256 `05b3d4266481a1e1ee9cdd79476f34033e067dd630caf672c441ea238d4e40a4`, 19,633,404 bytes; historical comparison PASS, 34 identical entries, one pre-existing export gap. A separate baseline rebuild produced the same result and was inspected for actual manifest inputs.
+- Legacy: 1,303 tests, 2 failures, 89 errors, 0 skips, 26/46 suites pass in each. L183 full suite-qualified identifiers: 91 vs 91, 0 new and 0 removed; per-suite counts and outcomes identical. Legacy is not passing.
+- These four files total 16,921 bytes and contain 45 statically counted `test_` methods: `test_front_ku1.py` 19; `test_front_ku2.py` 16; `test_front_ku2_simple.py` 5; `test_ku3_research_policy.py` 5. They can still be invoked directly or found by a general test-discovery command. Their absence from the checked suites does not prove they have no value to a human, external tool or unrecorded workflow.
+- SHA-256 of the four current files, in the same order: `3a26494c25ef76d355ac1c3937cf6905a95bce45f81cb4f2229cf17f3b0804e7`, `f2daed7c4b0e4cd26f13c25e6712c00794676f8ffaf6371216c692460067be95`, `c011f1fb7c5cae10d1948cfe9cfa5854955970687d8683419bcfa0f2b10f66a0`, `92b7daa5c51c1bb33d2a633d105306cea7579a00d75f00b6851aa7c148974f94`. Deletion was tested together, not one by one; unchanged result is joint evidence, not proof of every individual path's usefulness or absence of unobserved consumers.
+- A future deletion needs a separate owner decision explicitly considering the lost regression coverage; this task authorizes no deletion on main or shared branches. No provider requests, transcript downloads or real project changes. Existing L155, L182, L183, L185 and L200 cover the reused sandbox, evidence, comparison and stale-pin patterns; no duplicate lesson appended.
