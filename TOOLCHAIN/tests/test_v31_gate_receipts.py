@@ -238,5 +238,60 @@ class ContentAudio(unittest.TestCase):
   with self.assertRaises((ValueError,OSError)):A.plan(self.root,2)
   self.assertEqual(self.f.calls,[])
 
+class TopicPlanning(unittest.TestCase):
+ def setUp(self):
+  import test_front_milestone2 as F
+  self.f=F.FrontM2('test_init_only_identity_empty_project');self.f.setUp();self.addCleanup(self.f.doCleanups);self.root=self.f.root
+  for name,value in [('topic.txt','Synthetic topic'),('brief.txt','Synthetic research brief'),('limits.txt','Synthetic limits')]: (self.root/name).write_text(value)
+ def accepted(self):
+  import v31_topic as V,front_safety as S
+  p=V.prepare(self.root,'topic.txt','brief.txt','limits.txt')
+  r=V.accept(self.root,p['packet_sha256'],'approve','TEST-ONLY:topic')
+  S.consent(self.root,'approve','TEST-ONLY:topic',0)
+  return r
+ def test_topic_receipt_refuses_each_mutated_input(self):
+  import v31_topic as V
+  r=self.accepted()
+  for name in ('topic.txt','brief.txt','limits.txt'):
+   p=self.root/name;raw=p.read_bytes()
+   try:
+    p.write_bytes(raw+b' ')
+    with self.subTest(name=name),self.assertRaises(ValueError):V.require_topic(self.root,r['receipt_sha256'])
+   finally:p.write_bytes(raw)
+ def test_topic_receipt_refuses_negative_message(self):
+  import v31_topic as V
+  p=V.prepare(self.root,'topic.txt','brief.txt','limits.txt')
+  with self.assertRaises(ValueError):V.accept(self.root,p['packet_sha256'],'no','TEST-ONLY:topic')
+ def test_topic_requires_new_epoch_consent(self):
+  import v31_topic as V,front_safety as S
+  r=self.accepted();S.new_epoch(self.root);S.consent(self.root,'approve','TEST-ONLY:topic',0)
+  with self.assertRaises(ValueError):V.require_topic(self.root,r['receipt_sha256'])
+  S.consent(self.root,V.fresh_consent_sentence(r['receipt_sha256']),'TEST-ONLY:fresh',0)
+  self.assertEqual(V.require_topic(self.root,r['receipt_sha256'])['receipt_sha256'],r['receipt_sha256'])
+ def test_cli_topic_receipt_and_plans(self):
+  import front_cli as CLI,front_safety as S
+  from unittest.mock import patch
+  parse=CLI.parser().parse_args
+  p=CLI.dispatch(parse(['v31-topic','prepare',str(self.root),'--topic','topic.txt','--brief','brief.txt','--limitations','limits.txt']))
+  msg=self.f.base/'owner-message.txt';msg.write_text('approve')
+  r=CLI.dispatch(parse(['v31-topic','accept',str(self.root),'--packet-sha256',p['packet_sha256'],'--message-file',str(msg),'--intent-ref','TEST-ONLY:topic']))
+  S.consent(self.root,'approve','TEST-ONLY:topic',0);cfg=self.f.research_config()
+  with patch('front_research.subprocess.run',side_effect=AssertionError('No research execution')):
+   a=CLI.dispatch(parse(['research','v31-plan',str(self.root),'--config',str(cfg),'--topic-receipt',r['receipt_sha256']]))
+   b=CLI.dispatch(parse(['comments','v31-plan',str(self.root),'--config',str(cfg),'--video-id','abcdefghijk','--topic-receipt',r['receipt_sha256']]))
+  self.assertEqual(a['topic_receipt_sha256'],r['receipt_sha256']);self.assertEqual(b['topic_receipt_sha256'],r['receipt_sha256'])
+  for kind,flags in [('research',['--config',str(cfg)]),('comments',['--config',str(cfg),'--video-id','abcdefghijk'])]:
+   with self.subTest(kind=kind),self.assertRaisesRegex(ValueError,'v31-plan'):CLI.dispatch(parse([kind,'plan',str(self.root)]+flags))
+ def test_topic_plans_bind_receipt_and_do_not_run_network(self):
+  import v31_topic as V,front_research as R,front_comments as CC
+  from unittest.mock import patch
+  r=self.accepted();cfg=self.f.research_config()
+  with patch.object(R.subprocess,'run',side_effect=AssertionError('No research execution')):
+   research=V.research_plan(self.root,r['receipt_sha256'],cfg)
+   comments=V.comments_plan(self.root,r['receipt_sha256'],cfg,'abcdefghijk',1)
+  self.assertEqual(research['topic_receipt_sha256'],r['receipt_sha256'])
+  self.assertEqual(comments['topic_receipt_sha256'],r['receipt_sha256'])
+  self.assertEqual(research['plan']['network_calls'],0)
+
 
 if __name__ == '__main__': unittest.main()

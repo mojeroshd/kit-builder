@@ -3,6 +3,46 @@
   "selection": "Every active test declares default_acceptance or extended_active with its reason; legacy_quarantined records remain excluded. Extended includes both active profiles.",
   "tests": [
     {
+      "id": "test_v31_gate_receipts.TopicPlanning.test_topic_receipt_refuses_each_mutated_input",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic topic-choice receipt and offline planning coverage",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TopicPlanning.test_topic_receipt_refuses_negative_message",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic topic-choice receipt and offline planning coverage",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TopicPlanning.test_topic_requires_new_epoch_consent",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic topic-choice receipt and offline planning coverage",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TopicPlanning.test_cli_topic_receipt_and_plans",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic topic-choice receipt and offline planning coverage",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TopicPlanning.test_topic_plans_bind_receipt_and_do_not_run_network",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic topic-choice receipt and offline planning coverage",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
       "id": "test_v31_gate_receipts.ContentAudio.test_legacy_provider_routes_cannot_bypass_v31_witness",
       "path": "tests/test_v31_gate_receipts.py",
       "status": "active",

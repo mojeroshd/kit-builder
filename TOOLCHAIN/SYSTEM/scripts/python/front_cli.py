@@ -23,6 +23,7 @@ def parser():
   q=s.add_parser(name);q.add_argument('project');q.add_argument('--'+arg,required=True)
   if name=='draft':q.add_argument('--source-rebind-from',help='Project-relative original ledger for a source-only correction; creates a new full review packet with identical draft bytes')
  q=s.add_parser('prepare-review');q.add_argument('project');q.add_argument('--message-file',required=True);q.add_argument('--reviewer-id',required=True);q.add_argument('--intent-ref',required=True);q.add_argument('--out',required=True)
+ q=s.add_parser('v31-topic');q.add_argument('action',choices=['prepare','accept']);q.add_argument('project');q.add_argument('--topic');q.add_argument('--brief');q.add_argument('--limitations');q.add_argument('--packet-sha256');q.add_argument('--message-file');q.add_argument('--intent-ref')
  q=s.add_parser('v31-shots');q.add_argument('project')
  q=s.add_parser('text-lock');q.add_argument('project')
  q=s.add_parser('doctor');q.add_argument('project');q.add_argument('--route',action='store_true',help='Read-only episode route diagnostics')
@@ -31,8 +32,8 @@ def parser():
  q=s.add_parser('handoff');q.add_argument('project');q.add_argument('--out',required=True)
  q=s.add_parser('handoff-v31');q.add_argument('project');q.add_argument('--out',required=True)
  q=s.add_parser('restore');q.add_argument('archive');q.add_argument('--into',required=True);q.add_argument('--overwrite',action='store_true');q.add_argument('--research-db')
- q=s.add_parser('research');q.add_argument('action',choices=['plan','run','bind','status','reference']);q.add_argument('project');q.add_argument('--config');q.add_argument('--pack')
- q=s.add_parser('comments');q.add_argument('action',choices=['plan','manifest','run']);q.add_argument('project');q.add_argument('--config');q.add_argument('--video-id');q.add_argument('--confirm-plan');q.add_argument('--max-requests',type=int,default=1);q.add_argument('--plans-index');q.add_argument('--total-requests',type=int);q.add_argument('--manifest-hash')
+ q=s.add_parser('research');q.add_argument('action',choices=['plan','v31-plan','run','bind','status','reference']);q.add_argument('project');q.add_argument('--config');q.add_argument('--pack');q.add_argument('--topic-receipt')
+ q=s.add_parser('comments');q.add_argument('action',choices=['plan','v31-plan','manifest','run']);q.add_argument('project');q.add_argument('--topic-receipt');q.add_argument('--config');q.add_argument('--video-id');q.add_argument('--confirm-plan');q.add_argument('--max-requests',type=int,default=1);q.add_argument('--plans-index');q.add_argument('--total-requests',type=int);q.add_argument('--manifest-hash')
  q=s.add_parser('audio');q.add_argument('project');q.add_argument('action',choices=['export','auto-plan','auto-run','v31-plan','v31-run','intake','align','confirm','asr-plan','asr-run']);q.add_argument('--package',default='OWNER_AUDIO');q.add_argument('--message');q.add_argument('--results');q.add_argument('--all-pass',action='store_true');q.add_argument('--timing-report');q.add_argument('--asr-config');q.add_argument('--confirm-plan');q.add_argument('--route',choices=['gemini_tts_groq_whisper','owner_manual']);q.add_argument('--asr-max-requests',type=int,default=10)
  return p
 
@@ -77,6 +78,14 @@ def dispatch(a):
  if a.cmd=='prepare-review':return T.prepare_review_answer(root,a.message_file,a.reviewer_id,a.intent_ref,a.out)
  if a.cmd=='review':return T.record_review(root,a.answer)
  if a.cmd=='carry-review':return T.mechanical_carry(root,a.old_review)
+ if a.cmd=='v31-topic':
+  import v31_topic as V
+  if a.action=='prepare':
+   require(a.topic and a.brief and a.limitations,'--topic, --brief and --limitations required')
+   return V.prepare(root,a.topic,a.brief,a.limitations)
+  require(a.packet_sha256 and a.message_file and a.intent_ref,'--packet-sha256, --message-file and --intent-ref required')
+  message=Path(a.message_file).read_text(encoding='utf-8')
+  return S.finish_stage(root,'research',V.accept(root,a.packet_sha256,message,a.intent_ref))
  if a.cmd=='v31-shots':
   from v31_gate_receipts import prepare_shot_review
   return prepare_shot_review(root)
@@ -88,8 +97,14 @@ def dispatch(a):
   result['checkpoint']=S.create(root,'text-lock')
   atomic(root/'FRONT_LATEST_CHECKPOINT.json',encode(result['checkpoint']))
   return result
+ if a.cmd in ('research','comments') and a.action=='plan':
+  require(not (root/'FRONT/v31-topic-reviews').exists() and not (root/'FRONT/v31-topic-receipts').exists(),'V3.1 topic review requires v31-plan')
  if a.cmd=='comments':
   import front_comments as CC
+  if a.action=='v31-plan':
+   require(a.config and a.video_id and a.topic_receipt,'--config, --video-id and --topic-receipt required')
+   from v31_topic import comments_plan
+   return S.finish_stage(root,'research',comments_plan(root,a.topic_receipt,a.config,a.video_id,a.max_requests))
   if a.action=='plan':
    require(a.config and a.video_id,'--config and --video-id required');return CC.plan(root,a.config,a.video_id,max_requests=a.max_requests)
   if a.action=='manifest':
@@ -99,6 +114,10 @@ def dispatch(a):
   if a.action=='reference':
    from current_consent import accounting_reference
    return accounting_reference(root)
+  if a.action=='v31-plan':
+   require(a.config and a.topic_receipt,'--config and --topic-receipt required')
+   from v31_topic import research_plan
+   return S.finish_stage(root,'research',research_plan(root,a.topic_receipt,a.config))
   if a.action=='plan':require(a.config,'--config required');return R.plan(root,a.config)
   if a.action=='run':return R.run(root)
   if a.action=='bind':require(a.pack,'--pack required');return R.bind(root,a.pack)
