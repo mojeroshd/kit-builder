@@ -253,3 +253,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L247 (advisor,handoff,roadmap): An in-stage duty stored only under a DONE Backlog item was omitted from advisor prompts across a handoff.
 - L248 (advisor,stops,recovery): An advisor prohibition blocked a documented recovery for a previously solved stop.
 - L249 (cli,compatibility,stops): A universal stop hint appended to stderr broke JSON error consumers; moving it to stdout broke JSON blocked reports.
+- L250 (cleanup,testing): A deletion proposal treated unregistered test files as safe after selected suites passed, but direct execution found live current-code regression coverage.

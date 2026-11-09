@@ -18235,6 +18235,120 @@
       "path": "tests/test_handoff_word_projection.py",
       "status": "active",
       "reason": "Owner-directed silver timing regression coverage"
+    },
+    {
+      "id": "test_front_ku1.KU1.test_approval_only_from_explicit_message",
+      "path": "tests/test_front_ku1.py",
+      "status": "active",
+      "reason": "Owner-directed current-code K-U1 regression coverage"
+    },
+    {
+      "id": "test_front_ku1.KU1.test_changed_owner_cannot_carry_review",
+      "path": "tests/test_front_ku1.py",
+      "status": "active",
+      "reason": "Owner-directed current-code K-U1 regression coverage"
+    },
+    {
+      "id": "test_front_ku1.KU1.test_changes_and_ambiguous_not_approved",
+      "path": "tests/test_front_ku1.py",
+      "status": "active",
+      "reason": "Owner-directed current-code K-U1 regression coverage"
+    },
+    {
+      "id": "test_front_ku1.KU1.test_delta_review_binds_prior_receipt_and_diff",
+      "path": "tests/test_front_ku1.py",
+      "status": "active",
+      "reason": "Owner-directed current-code K-U1 regression coverage"
+    },
+    {
+      "id": "test_front_ku1.KU1.test_forged_delta_is_rejected",
+      "path": "tests/test_front_ku1.py",
+      "status": "active",
+      "reason": "Owner-directed current-code K-U1 regression coverage"
+    },
+    {
+      "id": "test_front_ku1.KU1.test_four_changes_require_full_review",
+      "path": "tests/test_front_ku1.py",
+      "status": "active",
+      "reason": "Owner-directed current-code K-U1 regression coverage"
+    },
+    {
+      "id": "test_front_ku1.KU1.test_missing_claim_still_blocks",
+      "path": "tests/test_front_ku1.py",
+      "status": "active",
+      "reason": "Owner-directed current-code K-U1 regression coverage"
+    },
+    {
+      "id": "test_front_ku1.KU1.test_missing_visual_intent_warns_but_invalid_index_blocks",
+      "path": "tests/test_front_ku1.py",
+      "status": "active",
+      "reason": "Owner-directed current-code K-U1 regression coverage"
+    },
+    {
+      "id": "test_front_ku1.KU1.test_packet_binding_tamper_rejected",
+      "path": "tests/test_front_ku1.py",
+      "status": "active",
+      "reason": "Owner-directed current-code K-U1 regression coverage"
+    },
+    {
+      "id": "test_front_ku1.KU1.test_producer_as_reviewer_rejected",
+      "path": "tests/test_front_ku1.py",
+      "status": "active",
+      "reason": "Owner-directed current-code K-U1 regression coverage"
+    },
+    {
+      "id": "test_front_ku1.KU1.test_stale_packet_rejected",
+      "path": "tests/test_front_ku1.py",
+      "status": "active",
+      "reason": "Owner-directed current-code K-U1 regression coverage"
+    },
+    {
+      "id": "test_front_ku1.KU1.test_structural_edit_falls_back_to_full",
+      "path": "tests/test_front_ku1.py",
+      "status": "active",
+      "reason": "Owner-directed current-code K-U1 regression coverage"
+    },
+    {
+      "id": "test_front_ku1.KU1.test_style_warnings_and_numeric_word_backed",
+      "path": "tests/test_front_ku1.py",
+      "status": "active",
+      "reason": "Owner-directed current-code K-U1 regression coverage"
+    },
+    {
+      "id": "test_front_ku1.KU1.test_tampered_previous_review_blocks",
+      "path": "tests/test_front_ku1.py",
+      "status": "active",
+      "reason": "Owner-directed current-code K-U1 regression coverage"
+    },
+    {
+      "id": "test_front_ku1.KU1.test_two_empty_rounds_warn_no_retry",
+      "path": "tests/test_front_ku1.py",
+      "status": "active",
+      "reason": "Owner-directed current-code K-U1 regression coverage"
+    },
+    {
+      "id": "test_front_ku1.KU1.test_unbacked_number_word_blocks",
+      "path": "tests/test_front_ku1.py",
+      "status": "active",
+      "reason": "Owner-directed current-code K-U1 regression coverage"
+    },
+    {
+      "id": "test_front_ku1.KU1.test_unfinished_round_still_blocks",
+      "path": "tests/test_front_ku1.py",
+      "status": "active",
+      "reason": "Owner-directed current-code K-U1 regression coverage"
+    },
+    {
+      "id": "test_front_ku1.KU1.test_unsafe_output_rejected",
+      "path": "tests/test_front_ku1.py",
+      "status": "active",
+      "reason": "Owner-directed current-code K-U1 regression coverage"
+    },
+    {
+      "id": "test_front_ku1.KU1.test_word_narration_preserved_through_lock_and_export",
+      "path": "tests/test_front_ku1.py",
+      "status": "active",
+      "reason": "Owner-directed current-code K-U1 regression coverage"
     }
   ],
   "research_pytest_root": "tests/role_tests/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/tests",
