@@ -20,7 +20,7 @@ Advisor transition: the next advisor starts at [ADVISOR_START.md](ADVISOR_START.
 
 Standing duties for this stage: record which repository files are read or executed without changing behavior or adding a gate; explicitly review number-reading proposals and listen to the generated audio until the improvement in [Backlog](../PROJECT.md#backlog) is implemented.
 
-Next: await the owner decision on the four-file [repository cleanup proposal](ledger/task/cleanup-deletion-proposal.md); no deletion is approved. Fixture evidence reclassified the 82 UNSURE files and retains the tracing gaps. The two owner-approved isolated timing fixes and their tests are complete; the rest of the episode branch remains unmerged. The silver publication work is closed as a text-only draft; the legacy pack route is superseded/missing. See the [publication task ledger](ledger/task/silver-publication-package.md).
+Next: await the owner decision on the updated three-file [repository cleanup proposal](ledger/task/cleanup-deletion-proposal.md); the passing K-U1 tests are retained and registered, and no deletion is approved. Fixture evidence reclassified the 82 UNSURE files and retains the tracing gaps. The two owner-approved isolated timing fixes and their tests are complete; the rest of the episode branch remains unmerged. The silver publication work is closed as a text-only draft; the legacy pack route is superseded/missing. See the [publication task ledger](ledger/task/silver-publication-package.md).
 
 ## Decisions
 

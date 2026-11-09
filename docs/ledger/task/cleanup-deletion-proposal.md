@@ -1,6 +1,20 @@
 # Repository cleanup — classification and deletion proposal
 
-**Status: proposal only. No shared-repository deletion is approved or performed.**
+**Status: superseding three-file proposal only. No shared-repository deletion is approved or performed.**
+
+## Current decision — tested against main `2b20c67`
+
+The owner directed testing all four files before deletion. Offline, `test_front_ku1.py` passed 19/19 and exercises current `front_text`, `front_research` and `owner_audio`; its 19 tests were registered in Phase 1 acceptance and the file is retained. The following three files fail at import and target modules absent from the current tracked tree, not current implementations:
+
+| Proposed file | Failure and code targeted | Static test methods |
+| --- | --- | ---: |
+| `TOOLCHAIN/tests/test_front_ku2.py` | `ModuleNotFoundError: No module named 'front_ku2'`; targets K-U2 quota, seed and outlier primitives. | 16 |
+| `TOOLCHAIN/tests/test_front_ku2_simple.py` | Same missing `front_ku2`; also imports absent `front_ku2_simple` client. | 5 |
+| `TOOLCHAIN/tests/test_ku3_research_policy.py` | Same missing `front_ku2`; targets its `median_comparison` and `QUERIES`, plus absent `SYSTEM/config/research/ku3_discovery.yaml`. | 5 |
+
+These files are obsolete as runnable tests in this checkout; this does **not** establish that the research-policy concepts themselves are obsolete or that current research code has equivalent coverage. No tracked file with either missing module or the K-U3 config was found in current main; the searched reachable history did not establish when or whether the modules had been removed. Import errors prevent the 26 methods from running, so no individual assertion result is claimed. Historical and external consumers remain uncertain. See [current task ledger](cleanup-test-registration.md).
+
+If the owner agrees, the exact proposed reply is: «حذف سه فایل آزمون قدیمیِ وابسته به کد ناموجود در گزارش پاک‌سازی را تأیید می‌کنم و از دست رفتن ۲۶ آزمون غیرفعال را می‌پذیرم.» This is a proposed sentence, not approval. Recheck current file hashes and scope before any separately approved deletion.
 
 ## Basis and limits
 
@@ -106,7 +120,7 @@
 | `CHANNEL_CONCEPT_EN.txt` | USED | Selected documentation test explicitly classifies and requires this file; also runtime-pinned. Non-ledger text reference: `AGENTS.md`. |
 | `TOOLCHAIN/RULES/channel-concept-en.txt` | NEEDED | Runtime pin group common and package/source inventory retain this path; not proof that the silver route consumed it. |
 
-## Proposed deletion — four earlier SAFE files, not part of the 82
+## Historical four-file proposal — superseded by the current decision above
 
 These four were already classified SAFE relative to checked routes, and the new combined scratch proof passed. They are not selected by the current acceptance or full legacy test registry, runtime pins or source inventory. Historical `docs/STUDIO_TEST_DEPENDENCIES.md` names them as restored untraced tests; this reference is historical, not a direct Markdown link. Deletion would remove **45 manually discoverable test methods**, and unknown external callers or future manual test discovery could still depend on them. Preserve them unless the owner accepts that trade-off.
 
@@ -117,4 +131,4 @@ These four were already classified SAFE relative to checked routes, and the new 
 | `TOOLCHAIN/tests/test_front_ku2_simple.py` | 5 | `c011f1fb7c5cae10d1948cfe9cfa5854955970687d8683419bcfa0f2b10f66a0` |
 | `TOOLCHAIN/tests/test_ku3_research_policy.py` | 5 | `92b7daa5c51c1bb33d2a633d105306cea7579a00d75f00b6851aa7c148974f94` |
 
-If the owner agrees, the proposed exact response is: «حذف چهار فایل آزمون قدیمیِ فهرست‌شده در گزارش پاک‌سازی را تأیید می‌کنم و از دست رفتن ۴۵ آزمون را می‌پذیرم.» This is a proposed sentence, not an approval. Recheck current bytes and scope, then separately carry out any approved deletion.
+The prior four-file approval sentence is superseded. The passing K-U1 suite is retained; only the three files identified in the current decision above remain proposed.

@@ -24,4 +24,4 @@ Plan: register all 32 focused timing test cases while retaining prior selections
 
 ## Resume here
 
-Review the [deletion proposal](cleanup-deletion-proposal.md) and await the owner's decision on the four earlier SAFE test files and loss of 45 manually discoverable tests. This proposal is not authorization to delete. If the owner approves, recheck exact file hashes and the current branch/main before the separately scoped deletion; rerun the required gates. Keep the 82 reclassified files. No silver-project replay or owner messages for such a replay. Public publication remains unauthorized.
+Superseded by [cleanup test registration](cleanup-test-registration.md): the passing K-U1 file is retained; see that ledger and the updated [deletion proposal](cleanup-deletion-proposal.md) for the three-file decision. No deletion without actual approval; no silver-project replay or public action.
