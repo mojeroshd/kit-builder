@@ -23,7 +23,7 @@ The silver pipeline test is complete; its render was rejected and its publicatio
 
 ## Backlog
 
-- **IN PROGRESS — Route visibility:** read-only doctor route and diagnostics; see the [task ledger](docs/ledger/task/route-visibility.md).
+- **DONE — Route visibility:** read-only doctor route and diagnostics; see the [task ledger](docs/ledger/task/route-visibility.md).
 
 - **DONE — Docs single-source:** owner-approved consolidation of active docs and regression checks; see the [task ledger](docs/ledger/task/docs-owner-single-source.md).
 

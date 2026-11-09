@@ -118,6 +118,13 @@ class RouteView(unittest.TestCase):
   with patch.object(R,'project',return_value={'host':'../../outside'}):
    signals,observed,_=R.evidence(self.project,{'checks':[]})
   self.assertFalse(signals['listening']);self.assertFalse(observed['listening'])
+ def test_legacy_packaging_state_does_not_prove_a_package(self):
+  import workflow_state as W
+  file=self.project/'unrelated.txt';file.write_text('synthetic evidence')
+  state={'schema':W.SCHEMA,'state':'DELIVERY_PACKAGED','evidence':{'unrelated.txt':W.sha_file(file)}}
+  state['seal']=W._seal(state);(self.project/'STATE.json').write_text(json.dumps(state))
+  with patch.object(R,'project',return_value={}):signals,observed,_=R.evidence(self.project,{'checks':[]})
+  self.assertFalse(signals['publication']);self.assertTrue(observed['publication'])
  def test_unverifiable_manual_steps_do_not_infer_approval(self):
   s,o,d=R.evidence(self.project,{'checks':[]})
   for key in ('visual_coverage','storyboard','render','video_review','publication'):self.assertFalse(s[key])

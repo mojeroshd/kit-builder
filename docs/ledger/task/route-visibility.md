@@ -24,6 +24,13 @@
 
 - Runbook command checks now use the real front argument parser (L232), resolve embedded Python script references and surface newly unmapped runbook sections instead of silently omitting them. Project-relative evidence rejects linked/escaping paths. Focused 19/19, documentation 12/12, acceptance 732/732 across 29/29 suites; EP2 PASS, 34 identical entries.
 
+- L252 and L253 added in isolated commit `c703a574c4ea1d873be7d4308bb9fed1ab488fa4`; append-only proof PASS (251 prior entries unchanged, two added), history proof PASS.
+
+- Final restored post-handoff sample: existing doctor BLOCKED only on fresh consent (restore deliberately invalidates it), exit 2; before/after project content fingerprints match and no failure log was created. Research, comments, sources, review, Text Lock, narration, listening, directing and recorded handoff show DONE; coverage is NEXT/unverified, Studio storyboard, render and video review BLOCKED/unverified, publication MISSING-TOOL. OUT-OF-ORDER warns that owner review is present while visual coverage is not verified; this is a verification warning, not proof the historic action was skipped. Studio results and external archive verification cannot be inferred from the Kit checkpoint.
+- Post-lesson checks before the final package-evidence regression: focused 19/19, docs 12/12, acceptance 732/732, 29/29 suites; standalone EP2 SHA-256 `05b3d4266481a1e1ee9cdd79476f34033e067dd630caf672c441ea238d4e40a4`, 19,633,404 bytes, 34 historical entries identical, one pre-existing gap. No provider calls, replay, changes to the episode branch or public action.
+
+- A legacy `DELIVERY_PACKAGED` state with unrelated evidence does not prove a package. The final regression keeps that state observational only until a current package receipt contract exists; focused tests 20/20, documentation 12/12, acceptance 733/733 across 29/29 suites; standalone pinned EP2 and all 34 historical entries PASS.
+
 ## Resume here
 
-The implementation and exception fix are tested. Recheck command coverage, read-only behavior and sample limitations; do not change existing gates, approvals or default doctor exits. Identify steps from the current runbook, check documented command implementations and use only verifiable current project evidence. Run documentation, acceptance and the pinned EP2 rebuild, record sample output with its provenance, then merge under C40 and delete only this task branch. Never modify the episode branch.
+All final checks passed. After committing the closeout, repeat EP2 before each push, merge under C40, verify remote main and delete only this task branch. Never modify the episode branch.

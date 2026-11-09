@@ -130,7 +130,7 @@ def evidence(root, doctor):
   'listening':timing,
   'directing':handed_off, # both supported front handoffs include directing inputs
   'handoff':handed_off, # recorded export, not independent release verification
-  'storyboard':False, 'render':candidate_done, 'video_review':False, 'publication':packaged,
+  'storyboard':False, 'render':candidate_done, 'video_review':False, 'publication':False, # no active package receipt contract
  }
  observations={
   'research_scope':present('FRONT/RESEARCH_PLAN.json'),
@@ -155,7 +155,7 @@ def evidence(root, doctor):
   'storyboard':'Studio owner-review evidence is not recorded by this kit.',
   'render':'Only hash-checked legacy candidate state is visible here; Studio may hold separate render evidence.',
   'video_review':'Owner video-review evidence is not recorded by this kit.',
-  'publication':'Legacy packaging state is not a publication authorization; current pack route is superseded/missing.',
+  'publication':'Legacy packaging state is only an observation; the current pack route is superseded/missing.',
  }
  return signals,observations,details
 
