@@ -1601,12 +1601,12 @@
         "bytes": 2761
       },
       "TOOLCHAIN/RULES/channel-execution.md": {
-        "sha256": "c22e14f80bb480daf383dfceca7b40c160974a1a056720b285cbb267ad6d9884",
-        "bytes": 32277
+        "sha256": "8dd49e8f27078bb4d498c78ad04c8dcc6648b3f98bc923c4ea818952e681ec08",
+        "bytes": 32903
       },
       "TOOLCHAIN/RULES/client-profiles.md": {
-        "sha256": "26c74face611633f037a0ad2b144eecdb1678189938a838d2a14e6db6134fe53",
-        "bytes": 9316
+        "sha256": "56b5c0d08f41bc1c3827d26848b43ac969dd6216f7e7ac5ddd108cb95709b8b3",
+        "bytes": 9942
       },
       "TOOLCHAIN/RULES/commercial-motion.md": {
         "sha256": "1c1289084905b7218b92107cb9090ac8e4b793eaef81a08976c417d8fbb4003c",
@@ -1989,8 +1989,8 @@
         "bytes": 8535
       },
       "TOOLCHAIN/RULES/thumbnail-policy.md": {
-        "sha256": "835434b6bbdda33e8ba61c4be9b0da5759ae43456707b53a1da1958c637a0ec2",
-        "bytes": 5387
+        "sha256": "22f0d4e37bd264027d3cc3e0aa31ab378f0d1f7a6969b4e0573bd339864bb834",
+        "bytes": 5845
       },
       "TOOLCHAIN/RULES/typography.md": {
         "sha256": "f9f9bc21a7094da637975c7fde406c7f3d285e785442ae56b99dd61ecdc1c019",

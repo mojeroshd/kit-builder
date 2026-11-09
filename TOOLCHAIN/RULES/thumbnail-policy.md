@@ -1,3 +1,5 @@
+> **Superseded/missing — publication commands only.** The documented `publishing.py`, `thumbnail_contract.py` and EP2 publication example are absent from the current checkout and private release catalog; the old pack/check commands cannot be treated as available. See [publication draft and next-step backlog](../../docs/ledger/task/silver-publication-package.md). Image and editorial requirements below remain requirements, not a working implementation.
+
 # Mandatory thumbnail contract — THUMBNAILS-3-JPG-1920-v1.0
 
 ## Authority and scope
