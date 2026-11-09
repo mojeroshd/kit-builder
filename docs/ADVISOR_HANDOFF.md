@@ -8,28 +8,27 @@ Roadmap and ordered work: [PROJECT.md](../PROJECT.md).
 
 ## Current step
 
-Rehearsal 03 is closed; stages 2 and 3 are DONE by the owner’s acceptance of the final test. The current owner-locked render baseline is Studio [test-rehearsal-03-audio2](https://github.com/mojeroshd/studio/releases/tag/test-rehearsal-03-audio2), including accepted captions, motion and music with final measured loudness −14.12 LUFS; its motion and audio templates are owner-accepted. See [Studio’s audio2 lock](https://github.com/mojeroshd/studio/blob/7b3ffbe/docs/ledger/task/rehearsal-03-audio2-lock.md) and [measurements](https://github.com/mojeroshd/studio/blob/f8a0448/docs/ledger/task/rehearsal-03-audio2.md). The owner-requested Stage 4 fixture readiness dry run reached its designed limit at the first real owner gate; see the [readiness ledger](ledger/task/stage4-readiness.md) for verified segments and future public-episode decisions. It is not a public release. Gemini review is supporting evidence, not the acceptance criterion. The [runbook](RUNBOOK.md) now includes the fixed video-review prompt and the pre-Text Lock asset-availability step. The Studio search is preliminary availability evidence, not clearance; the place-detection correction has only recorded-data tests and the National Archives holding record and repayment page remain independently unverified. Further work starts only after the owner’s yes; public publication is not approved.
+Advisor transition: the next advisor starts at [ADVISOR_START.md](ADVISOR_START.md), follows its ordered readings, then the [RUNBOOK](RUNBOOK.md). The owner explicitly approved this transition. The repository is the source of status; check actual Git heads before acting.
 
-Advisor transition 2026-11-08: the next advisor starts at docs/ADVISOR_START.md, then docs/RUNBOOK.md. Follow the ordered required readings in the entry point before the runbook.
+- **Rehearsal 03:** locked final Studio `test-rehearsal-03-audio2`, with word-timed captions, motion graphics and YouTube Audio Library music, at approximately −14 LUFS. The motion/audio templates are owner-accepted. Stages 2 and 3 are closed; no public release is approved.
+- **Stage 4:** the owner chose the Hunt brothers silver story, with no 1929 fallback, mainly documents and graphics (Studio `d3059c1`). The owner approved the research brief and limitations only, SHA-256 `3607c2c12e9d0d7f2e0e4d14d391afb40680927987fddf48c24f041185371de1`; this is not Text Lock, audio, or publication approval. The unchanged approved bytes, source files and derived EpisodePack are in the verified private project checkpoint. Draft E1_R2 is approximately 5.4 minutes, has claim IDs per sentence, and remains unreviewed; `task/first-episode-silver-research` contains `docs/ledger/task/silver-E1/`, including the source/claim and pack mapping. Do not merge that episode branch as part of the advisor transition.
+- **Studio asset report:** owner reports Studio main `5f5190b` mapped 17 distinct document pages to sentences and found no cleared photos. This transition did not access Studio to independently verify the report; availability is not rights clearance. Review the actual Studio report before aligning the draft. The earlier episode ledger's statement that the check had not run is historical and predates this owner-reported result.
+- **Built today:** the official paged comment route with replies and its 403 stop fix, hash-bound consent manifest for one-sentence approval of multiple exact plans, and new S50 early-reveal and text-stability checks. Studio-related details here are owner-reported and not independently checked in this transition; no rule or gate changes follow.
+- **Restore:** the private release `project-RUN-20261108-first-real-episode-e1` contains `CHECKPOINT_FRONT_RUN-20261108-first-real-episode-e1_draft_451e5d1a30af775c.zip` (SHA-256 `eeb3e1c5ac79a9b9b5c362a51342d7359c2cf6edacd0977bbbb7193e7af1c570`); the separate research database archive SHA-256 is `daa29b0d024de29a6019f8514ea69301a90608f85b6b246137b12c838a37832a`. Restore and verify the appropriate checkpoint, obey retention and new consent-epoch rules, and consult the episode branch ledger for details. Never infer provider consent from a restored checkpoint.
 
-### Remaining Backlog in order
+### Next action
 
-The authoritative details and status are in [PROJECT.md Backlog](../PROJECT.md#backlog); completed items are omitted below.
-
-1. Verify a compliant, reproducible comment-collection route.
-2. Validate the corrected place detector live when authorized; independently check the National Archives record and repayment page.
-3. Review the Phase 1 approval chain without weakening the four separate approvals.
-4. Develop archival video scenes with licensing and source clearance.
-5. Studio closeout follow-ups: speech alignment, six quotation gaps and claims, the California/Utah photo context, then map precision.
-6. Photo-template polish only if the owner asks.
-7. Review the historical npm vulnerability report; retain known legacy-test debt and the unverified thrift-stamp claim.
-8. Isolate the frozen EP2 producer before shared-code changes, if needed.
-9. Reconcile the quota-consent interface without bypassing controls.
-10. Fix the duplicated editorial decision with an informed topic choice.
-11. Improve auditable number-reading and pronunciation handling.
-12. Address sandbox artifact loss with verified stage-bound private checkpoints.
+Role: Kit Builder. Continue on task/first-episode-silver-research to the RUNBOOK step 3 owner gate:
+1. Reconcile the Volcker vs Corrigan timing tension on the bank credit from the primary texts; if unresolved, narrate only what both support and record the gap.
+2. Align the draft with Studio's asset report (Studio main 5f5190b: 17 distinct document pages mapped to sentences); keep claim IDs per sentence; adjust wording only where a sentence needs a matching visual.
+3. Run the documented checks and build the owner review packet exactly per RUNBOOK step 3 template: full script (English), plain Persian summary per section, sources per claim, known gaps, and the exact Text Lock approval sentence with its hash.
+Stop at that gate with ONE Persian message.
 
 ## Decisions
+
+- Owner standing decision, verbatim, 2026-11-08: «تصمیم ثابت: همهٔ رونوشت‌هایی که من می‌فرستم را با اسکریپت شخصی خودم از زیرنویس عمومی همان ویدئوی یوتیوب گرفته‌ام و بدون تغییر می‌فرستم.» For K04, record these as `owner_supplied`, obtained with the owner's personal script from the same video's public YouTube captions, and supplied unmodified. Cite this standing owner decision rather than asking again about transcript provenance. It does not establish original download dates, completeness, authenticity, or waive any other gate. Source: current owner chat.
+- Owner decision for topic research: weight evidence of an audience gap equally with demand in final ranking; neither criterion replaces the other. See [topic research ledger](ledger/task/first-episode-topic-research.md).
+- Owner decision on comment approvals: the owner-reported chat relay blocks bursts of messages, so use the implemented hash-bound consent manifest to approve multiple exact per-video plans in one sentence. This supersedes the older separate-message procedure below for that manifest route, not individual plan scope, request caps, 403 stops, or any other gate. See [friction log](FRICTION_LOG.md) and the topic research ledger.
 
 - Owner decision, verbatim, 2026-11-08: «برای من مصرف کامل سهمیهٔ رایگان روزانه اشکالی ندارد؛ کیفیت پژوهش از صرفه‌جویی در سهمیه مهم‌تر است. این را در تصمیم‌ها ثبت کنید. هنوز موضوعی انتخاب نمی‌کنم.» Source: current owner chat. Free-tier limits and the existing scoped-consent, quota, no-retry and other gates remain in force; this preference is not approval of a particular research or comment plan.
 - Owner decision, verbatim, 2026-11-08: «تأییدهای جداگانه برای نظرهای هر ویدئو را می‌پذیرم.» This accepts the procedure, not any individual video request. Advisor direction: complete expanded metadata research first; then show each actual single-video, one-request plan separately for individual owner approvals.
