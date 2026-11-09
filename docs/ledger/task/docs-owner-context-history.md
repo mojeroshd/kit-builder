@@ -142,3 +142,27 @@ python3 -B TOOLCHAIN/run.py front audio "$PROJECT" auto-run --asr-max-requests 1
 
    The two separate owner messages are mandatory: first the planning-only message in Restore (or an actual fresh equivalent); after the new plan is shown, ask for the historically accepted exact response `تأیید طرح <PLAN_HASH>`. Wait for the actual reply, check the exact current `consent_sha256`, record that reply again through `front consent --quota-units 0` with the current-chat intent, then run once. Preserve the exact plan and checkpoint privately before the stop. `auto-run` includes synthesis and alignment; upload its actual success or automatic failure checkpoint immediately, not a fabricated intermediate stop. Log each provider request and exact HTTP status; on ASR/alignment rejection retain raw response and stop (L225; friction 145). Do not edit raw timestamps, weaken checks, or automatically retry. Any subsequent recovery must comply with active rules and its actual scoped owner approval. The run cap is 10 Groq requests only if within the current free daily limit; at most two TTS chunks, and the exact plan may specify fewer.
 `````
+
+## RUNBOOK listening example
+
+`````markdown
+   Send the master audio and the generated listening checkpoints to the owner. The Rehearsal 03 owner actually replied `هر شش بخش صدا را شنیدم و تأیید می‌کنم`; use only a count matching the current checkpoints, and do not infer an all-pass reply from general listening (friction 92). Wait for the real reply. Privately verify the timing checkpoint.
+`````
+
+## RUNBOOK Studio closeout
+
+`````markdown
+The Rehearsal 03 accepted closeout is Studio `docs/ledger/task/rehearsal-03-timeline.md` at main commit `63d70e3bc113d48c9d4dee1b9433b5345d2b76db`.
+`````
+
+## HANDOFF previous current-context summary
+
+`````markdown
+- The silver pipeline test and private render are complete; the owner rejected the visuals, and publication stopped at a private text-only draft. The real first episode is pending a demand-proven topic. See the [silver ledger](ledger/task/silver-publication-package.md).
+`````
+
+## PROJECT research binding closeout
+
+`````markdown
+- Research binding source-reference conflict (friction 119): resolved for Rehearsal 03 with tested fail-fast and source-only rebind, real verified binding, identical preview/real packet and fresh owner review. The prior ledger and review remain preserved; no approval was carried.
+`````

@@ -299,7 +299,7 @@ python3 -B TOOLCHAIN/run.py front audio "$PROJECT" intake --package "$OWNER_AUDI
 python3 -B TOOLCHAIN/run.py front audio "$PROJECT" align
 ```
 
-   Send the master audio and the generated listening checkpoints to the owner. The Rehearsal 03 owner actually replied `هر شش بخش صدا را شنیدم و تأیید می‌کنم`; use only a count matching the current checkpoints, and do not infer an all-pass reply from general listening (friction 92). Wait for the real reply. Privately verify the timing checkpoint.
+   Send the master audio to the owner and privately verify the timing checkpoint. The historical listening reply is preserved in the [audio ledger](ledger/task/rehearsal-03-audio-plan.md); never infer an all-pass reply from general listening (friction 92).
 
    Send the generated listening checkpoints to the owner. Only if they actually
    confirm every checkpoint passed, use `--all-pass` with their verbatim message;
@@ -361,7 +361,7 @@ Follow `HANDOFF_SPEC.md` Consumer verification and producer baseline procedure. 
 
 ## Studio
 
-Pass the verified private release and explicit gaps to Studio; read Studio `AGENTS.md`, `README.md`, and `docs/CATALOG.md` on its current main. Studio owns asset sourcing, clearance and rendering; no copied Studio commands or implied render/publication approval here. The Rehearsal 03 accepted closeout is Studio `docs/ledger/task/rehearsal-03-timeline.md` at main commit `63d70e3bc113d48c9d4dee1b9433b5345d2b76db`.
+Pass the verified private release and explicit gaps to Studio; read Studio `AGENTS.md`, `README.md`, and `docs/CATALOG.md` on its current main. Studio owns asset sourcing, clearance and rendering; no copied Studio commands or implied render/publication approval here. The historical closeout is linked from the [rehearsal ledger](ledger/task/rehearsal-03-handoff.md).
 
 ## Video review (every render)
 The advisor gives the owner this fixed prompt; only the Context line changes per round. The owner returns Gemini's answer, one still per shot and their opinion. Acceptance is the owner's decision; Gemini is evidence only. Verify claims against stills, word timings and decoded audio before acting; for features verified present, add 'verify before reporting otherwise' to Context. When only polish, flip-flops or test artifacts remain, lock (S50). Historical review examples: [preserved context](ledger/task/docs-owner-context-history.md).

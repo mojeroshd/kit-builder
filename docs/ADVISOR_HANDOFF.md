@@ -6,7 +6,7 @@ Current stage and ordered work: [PROJECT.md](../PROJECT.md). Check live Git head
 
 ## Current context
 
-- The silver pipeline test and private render are complete; the owner rejected the visuals, and publication stopped at a private text-only draft. The real first episode is pending a demand-proven topic. See the [silver ledger](ledger/task/silver-publication-package.md).
+- Current Stage 4 status and next work are in [PROJECT.md](../PROJECT.md#current-step); episode evidence is in the [silver ledger](ledger/task/silver-publication-package.md).
 - The approved obsolete-test deletion and retained K-U1 tests are recorded in the [cleanup ledger](ledger/task/approved-obsolete-test-deletion.md). The rest of the silver episode branch remains unmerged.
 - Until the number-reading improvement is implemented, review pronunciation proposals and listen to generated audio. Record file access without changing behavior or adding a gate. See [Backlog](../PROJECT.md#backlog).
 
