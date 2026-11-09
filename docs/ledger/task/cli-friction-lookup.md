@@ -28,6 +28,9 @@
 - Search-only verification: focused `Ran 5 tests ... OK`; documentation `Ran 7 tests ... OK`; acceptance `ran=673 failures=0 errors=0 skipped=0 suites=26 suites_passed=26`, identical to same-main baseline. Pinned EP2 rebuild `PASS`, SHA-256 `05b3d4266481a1e1ee9cdd79476f34033e067dd630caf672c441ea238d4e40a4`, historical comparison `PASS`, 34 identical entries.
 - Runtime `run.py` pin is updated; other prior command dispatch and exit handling are byte-identical to main. Packaged distributions that omit `docs/FRICTION_LOG.md` cannot use the new search without that file; no claim of packaged search support. No provider call, episode-branch change, render or publication.
 
+- Search-only code commit `88fa5502d3f42edb4e6d856b469b0bf2bd9185fc`; L249 appended via the required script in `9c624b9aafa30ed3f1e02d41342588d6636c4f99`. Append proof PASS: 248 previous entries unchanged, 1 added; history PASS, 60 append commits. Post-lesson focused `Ran 5 tests ... OK`, docs `Ran 7 tests ... OK`, acceptance 673/673 and 26/26 suites PASS; EP2 and 34-entry historical comparison PASS. No acceptance tests or gates changed.
+- Continuation access: read the task ledger, `AGENTS.md`, `docs/RULES.md`, whole experience journal, advisor handoff, README, roadmap, Studio catalog, friction log, CLI dispatch and producer paths, existing and focused tests, runtime pin and lesson-append tooling. Shell/native and test subprocess file accesses were not comprehensively traced; this list does not prove non-use.
+
 ## Resume here
 
-The search-only checks passed; commit and push this passing step. After the code commit, use the lesson-append script for the reusable JSON-stream finding if not already recorded, preserving journal and pin proofs. Push passing steps; once all checks pass and main is unchanged, merge only this task under C40 and remove its branch.
+The search-only changes and required checks pass. Confirm main is still `3d4c8bcdc762641026f5416f1050b1547d0b3b4b`, merge this task under C40, verify the remote merge and delete only its task branch. Do not change the episode branch. The automatic hint was intentionally dropped under the owner's scope brake.
