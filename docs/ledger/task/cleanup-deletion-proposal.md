@@ -1,6 +1,6 @@
 # Repository cleanup — classification and deletion proposal
 
-**Status: superseding three-file proposal only. No shared-repository deletion is approved or performed.**
+**Status: the owner approved the three-file deletion; see [deletion execution](approved-obsolete-test-deletion.md). The K-U1 file is retained.**
 
 ## Current decision — tested against main `2b20c67`
 
@@ -14,7 +14,7 @@ The owner directed testing all four files before deletion. Offline, `test_front_
 
 These files are obsolete as runnable tests in this checkout; this does **not** establish that the research-policy concepts themselves are obsolete or that current research code has equivalent coverage. No tracked file with either missing module or the K-U3 config was found in current main; the searched reachable history did not establish when or whether the modules had been removed. Import errors prevent the 26 methods from running, so no individual assertion result is claimed. Historical and external consumers remain uncertain. See [current task ledger](cleanup-test-registration.md).
 
-If the owner agrees, the exact proposed reply is: «حذف سه فایل آزمون قدیمیِ وابسته به کد ناموجود در گزارش پاک‌سازی را تأیید می‌کنم و از دست رفتن ۲۶ آزمون غیرفعال را می‌پذیرم.» This is a proposed sentence, not approval. Recheck current file hashes and scope before any separately approved deletion.
+The owner sent the exact three-file approval in [the task chat](https://app.notion.com/chat?t=4136d1a593ca800985ab00a964680095). File hashes were rechecked before execution; see [deletion execution](approved-obsolete-test-deletion.md).
 
 ## Basis and limits
 
