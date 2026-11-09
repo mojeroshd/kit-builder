@@ -18441,6 +18441,12 @@
       "reason": "Read-only route view, missing-tool and out-of-order diagnostics"
     },
     {
+      "id": "test_front_route.RouteView.test_route_failure_is_reported_without_changing_doctor_exit",
+      "path": "tests/test_front_route.py",
+      "status": "active",
+      "reason": "Read-only route view, missing-tool and out-of-order diagnostics"
+    },
+    {
       "id": "test_front_route.RouteView.test_success_route_preserves_exit_and_doctor_fields",
       "path": "tests/test_front_route.py",
       "status": "active",

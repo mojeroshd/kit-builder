@@ -45,8 +45,13 @@ def dispatch(a):
  if a.cmd=='doctor':
   result=S.doctor(root)
   if a.route:
-   from front_route import route
-   result['route']=route(root,result)
+   try:
+    from front_route import route
+    result['route']=route(root,result)
+   except Exception as e:
+    detail=failure(a,e,2,record=False)
+    result['route']={'status':'FAIL','error_type':detail['error_type'],'error_text':detail['error_text']}
+
   return result
  if a.cmd=='checkpoint':return S.create(root,a.stage)
  if a.cmd=='consent':return S.consent(root,a.message,a.intent_ref,a.quota_units)

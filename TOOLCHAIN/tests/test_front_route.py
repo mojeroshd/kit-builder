@@ -80,6 +80,13 @@ class RouteView(unittest.TestCase):
   with patch.object(S,'doctor',return_value=dict(doctor)),patch.object(front_route,'route',return_value={'steps':[]}),contextlib.redirect_stdout(out):
    code=front_cli.main(['doctor',str(self.project),'--route'])
   result=json.loads(out.getvalue());result.pop('route');self.assertEqual(result,doctor);self.assertEqual(code,0)
+ def test_route_failure_is_reported_without_changing_doctor_exit(self):
+  import front_cli,front_route
+  out=io.StringIO();log=Path(self.tmp.name)/'failure.jsonl';doctor={'status':'READY_FOR_HANDOFF','checks':[],'missing':[]}
+  with patch.dict(os.environ,{'LEDGER_FRONT_FAILURE_LOG':str(log)}),patch.object(S,'doctor',return_value=dict(doctor)),patch.object(front_route,'route',side_effect=ValueError('bad fixture evidence')),contextlib.redirect_stdout(out):
+   code=front_cli.main(['doctor',str(self.project),'--route'])
+  result=json.loads(out.getvalue());self.assertEqual(code,0);self.assertEqual(result['status'],'READY_FOR_HANDOFF')
+  self.assertEqual(result['route']['status'],'FAIL');self.assertEqual(result['route']['error_text'],'bad fixture evidence');self.assertFalse(log.exists())
  def test_unverifiable_manual_steps_do_not_infer_approval(self):
   s,o,d=R.evidence(self.project,{'checks':[]})
   for key in ('visual_coverage','storyboard','render','video_review','publication'):self.assertFalse(s[key])
