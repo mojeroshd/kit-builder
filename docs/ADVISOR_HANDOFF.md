@@ -18,6 +18,8 @@ Advisor transition: the next advisor starts at [ADVISOR_START.md](ADVISOR_START.
 
 ### Next action
 
+Standing duties for this stage: record which repository files are read or executed without changing behavior or adding a gate; explicitly review number-reading proposals and listen to the generated audio until the improvement in [Backlog](../PROJECT.md#backlog) is implemented.
+
 Role: Kit Builder. Continue on task/first-episode-silver-research to the RUNBOOK step 3 owner gate:
 1. Reconcile the Volcker vs Corrigan timing tension on the bank credit from the primary texts; if unresolved, narrate only what both support and record the gap.
 2. Align the draft with Studio's asset report (Studio main 5f5190b: 17 distinct document pages mapped to sentences); keep claim IDs per sentence; adjust wording only where a sentence needs a matching visual.
