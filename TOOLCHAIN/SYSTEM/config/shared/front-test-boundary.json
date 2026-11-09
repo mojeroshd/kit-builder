@@ -18139,6 +18139,102 @@
       "path": "tests/test_comment_route.py",
       "status": "active",
       "reason": "Fixture-only scoped comment route and shared status accounting; network blocked"
+    },
+    {
+      "id": "test_groq_acquisition.Acquisition.test_bounded_start_boundary_and_previous_word_semantics",
+      "path": "tests/test_groq_acquisition.py",
+      "status": "active",
+      "reason": "Owner-directed silver timing regression coverage"
+    },
+    {
+      "id": "test_groq_acquisition.Acquisition.test_http_error_body_is_preserved_with_exact_status",
+      "path": "tests/test_groq_acquisition.py",
+      "status": "active",
+      "reason": "Owner-directed silver timing regression coverage"
+    },
+    {
+      "id": "test_groq_acquisition.Acquisition.test_k26_acquisition_preserves_late_word_for_alignment_evidence",
+      "path": "tests/test_groq_acquisition.py",
+      "status": "active",
+      "reason": "Owner-directed silver timing regression coverage"
+    },
+    {
+      "id": "test_groq_acquisition.Acquisition.test_other_word_checks_remain_unchanged",
+      "path": "tests/test_groq_acquisition.py",
+      "status": "active",
+      "reason": "Owner-directed silver timing regression coverage"
+    },
+    {
+      "id": "test_groq_acquisition.Acquisition.test_rejected_response_and_http_status_are_saved_before_validation",
+      "path": "tests/test_groq_acquisition.py",
+      "status": "active",
+      "reason": "Owner-directed silver timing regression coverage"
+    },
+    {
+      "id": "test_groq_acquisition.Acquisition.test_secret_echo_is_never_persisted",
+      "path": "tests/test_groq_acquisition.py",
+      "status": "active",
+      "reason": "Owner-directed silver timing regression coverage"
+    },
+    {
+      "id": "test_groq_acquisition.Acquisition.test_silver_e1_owner_approved_bounded_start_reversals",
+      "path": "tests/test_groq_acquisition.py",
+      "status": "active",
+      "reason": "Owner-directed silver timing regression coverage"
+    },
+    {
+      "id": "test_groq_acquisition.Acquisition.test_silver_e1_real_rejected_word_pairs_remain_out_of_order",
+      "path": "tests/test_groq_acquisition.py",
+      "status": "active",
+      "reason": "Owner-directed silver timing regression coverage"
+    },
+    {
+      "id": "test_handoff_v31.HandoffV31.test_projected_word_and_disclosed_gap_survive_verifier",
+      "path": "tests/test_handoff_v31.py",
+      "status": "active",
+      "reason": "Owner-directed silver timing regression coverage"
+    },
+    {
+      "id": "test_handoff_word_projection.Projection.test_above_bound_is_rejected",
+      "path": "tests/test_handoff_word_projection.py",
+      "status": "active",
+      "reason": "Owner-directed silver timing regression coverage"
+    },
+    {
+      "id": "test_handoff_word_projection.Projection.test_adjustment_must_remain_before_own_end",
+      "path": "tests/test_handoff_word_projection.py",
+      "status": "active",
+      "reason": "Owner-directed silver timing regression coverage"
+    },
+    {
+      "id": "test_handoff_word_projection.Projection.test_all_ten_real_pairs_are_projected_only_in_copies",
+      "path": "tests/test_handoff_word_projection.py",
+      "status": "active",
+      "reason": "Owner-directed silver timing regression coverage"
+    },
+    {
+      "id": "test_handoff_word_projection.Projection.test_at_bound_is_allowed",
+      "path": "tests/test_handoff_word_projection.py",
+      "status": "active",
+      "reason": "Owner-directed silver timing regression coverage"
+    },
+    {
+      "id": "test_handoff_word_projection.Projection.test_cascading_new_reversal_is_rejected",
+      "path": "tests/test_handoff_word_projection.py",
+      "status": "active",
+      "reason": "Owner-directed silver timing regression coverage"
+    },
+    {
+      "id": "test_handoff_word_projection.Projection.test_grant_is_bound_to_epoch_project_inputs_and_actual_reply",
+      "path": "tests/test_handoff_word_projection.py",
+      "status": "active",
+      "reason": "Owner-directed silver timing regression coverage"
+    },
+    {
+      "id": "test_handoff_word_projection.Projection.test_monotonic_overlap_is_never_adjusted",
+      "path": "tests/test_handoff_word_projection.py",
+      "status": "active",
+      "reason": "Owner-directed silver timing regression coverage"
     }
   ],
   "research_pytest_root": "tests/role_tests/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/tests",

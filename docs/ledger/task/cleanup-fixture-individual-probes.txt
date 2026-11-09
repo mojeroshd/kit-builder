@@ -1,0 +1,622 @@
+
+=== tests/fixtures/ep2/.ledger/reviews/d4cc01a285af5e7c57c976fd267a7b836505478ad58cdf44695ee84271b79c18.json ===
+Traceback (most recent call last):
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/acceptance_rebuild.py", line 63, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/acceptance_rebuild.py", line 37, in main
+    raise ValueError('Offline handoff doctor blocked: ' + json.dumps(doctor['missing']))
+ValueError: Offline handoff doctor blocked: [{"check": "original_research", "error": "Missing project path: .ledger/reviews/d4cc01a285af5e7c57c976fd267a7b836505478ad58cdf44695ee84271b79c18.json", "command": "front research bind PROJECT --pack ORIGINAL_EPISODE_PACK.zip"}, {"check": "Text_Lock", "error": "Text Lock missing or stale: Missing project path: .ledger/reviews/d4cc01a285af5e7c57c976fd267a7b836505478ad58cdf44695ee84271b79c18.json", "command": "front text-lock PROJECT"}]
+
+
+=== tests/fixtures/ep2/FRONT/PORTABLE_BINDINGS.json ===
+Traceback (most recent call last):
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/acceptance_rebuild.py", line 63, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/acceptance_rebuild.py", line 37, in main
+    raise ValueError('Offline handoff doctor blocked: ' + json.dumps(doctor['missing']))
+ValueError: Offline handoff doctor blocked: [{"check": "original_research", "error": "Safe bounded consent/project record required", "command": "front research bind PROJECT --pack ORIGINAL_EPISODE_PACK.zip"}, {"check": "Text_Lock", "error": "Text Lock missing or stale: Safe bounded consent/project record required", "command": "front text-lock PROJECT"}]
+
+
+=== tests/fixtures/ep2/FRONT/draft-EP2_R2a/OWNER_REVIEW_PACKET.json ===
+Traceback (most recent call last):
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/acceptance_rebuild.py", line 63, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/acceptance_rebuild.py", line 37, in main
+    raise ValueError('Offline handoff doctor blocked: ' + json.dumps(doctor['missing']))
+ValueError: Offline handoff doctor blocked: [{"check": "owner_text_review", "error": "Missing file: FRONT/draft-EP2_R2a/OWNER_REVIEW_PACKET.json", "command": "front review PROJECT --answer actual_owner_answer.json"}, {"check": "Text_Lock", "error": "Text Lock missing or stale: Missing file: FRONT/draft-EP2_R2a/OWNER_REVIEW_PACKET.json", "command": "front text-lock PROJECT"}]
+
+
+=== tests/fixtures/ep2/FRONT/draft-EP2_R2a/RETENTION_REPORT.json ===
+Traceback (most recent call last):
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/acceptance_rebuild.py", line 63, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/acceptance_rebuild.py", line 37, in main
+    raise ValueError('Offline handoff doctor blocked: ' + json.dumps(doctor['missing']))
+ValueError: Offline handoff doctor blocked: [{"check": "owner_text_review", "error": "Missing file: FRONT/draft-EP2_R2a/RETENTION_REPORT.json", "command": "front review PROJECT --answer actual_owner_answer.json"}, {"check": "Text_Lock", "error": "Text Lock missing or stale: Missing file: FRONT/draft-EP2_R2a/RETENTION_REPORT.json", "command": "front text-lock PROJECT"}]
+
+
+=== tests/fixtures/ep2/FRONT/ledger-9d3e695a9c41a4f5/claims.csv ===
+Traceback (most recent call last):
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/acceptance_rebuild.py", line 63, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/acceptance_rebuild.py", line 37, in main
+    raise ValueError('Offline handoff doctor blocked: ' + json.dumps(doctor['missing']))
+ValueError: Offline handoff doctor blocked: [{"check": "handoff_claim_mapping", "error": "Missing file: FRONT/ledger-9d3e695a9c41a4f5/claims.csv", "command": "front text-lock PROJECT"}]
+
+
+=== tests/fixtures/ep2/FRONT/ledger-9d3e695a9c41a4f5/claims.json ===
+Traceback (most recent call last):
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/acceptance_rebuild.py", line 63, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/acceptance_rebuild.py", line 37, in main
+    raise ValueError('Offline handoff doctor blocked: ' + json.dumps(doctor['missing']))
+ValueError: Offline handoff doctor blocked: [{"check": "structured_claims", "error": "Missing file: FRONT/ledger-9d3e695a9c41a4f5/claims.json", "command": "front ledger create PROJECT --spec claims.json"}, {"check": "draft_mechanical", "error": "Missing file: FRONT/ledger-9d3e695a9c41a4f5/claims.json", "command": "front draft PROJECT --spec draft.json"}, {"check": "Text_Lock", "error": "Text Lock missing or stale: Missing file: FRONT/ledger-9d3e695a9c41a4f5/claims.json", "command": "front text-lock PROJECT"}, {"check": "handoff_claim_mapping", "error": "Missing file: FRONT/ledger-9d3e695a9c41a4f5/claims.json", "command": "front text-lock PROJECT"}]
+
+
+=== tests/fixtures/ep2/FRONT/research-e8e38ced661516b58c79/EpisodePack.zip ===
+Traceback (most recent call last):
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/acceptance_rebuild.py", line 63, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/acceptance_rebuild.py", line 37, in main
+    raise ValueError('Offline handoff doctor blocked: ' + json.dumps(doctor['missing']))
+ValueError: Offline handoff doctor blocked: [{"check": "original_research", "error": "Missing file: FRONT/research-e8e38ced661516b58c79/EpisodePack.zip", "command": "front research bind PROJECT --pack ORIGINAL_EPISODE_PACK.zip"}, {"check": "Text_Lock", "error": "Text Lock missing or stale: Missing file: FRONT/research-e8e38ced661516b58c79/EpisodePack.zip", "command": "front text-lock PROJECT"}]
+
+
+=== tests/fixtures/ep2/FRONT/reviews/7f83183b92488e9d3e1d709bb7f5c40fb031ec455220662dcba230002aa6f493/review.json ===
+Traceback (most recent call last):
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/acceptance_rebuild.py", line 63, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/acceptance_rebuild.py", line 37, in main
+    raise ValueError('Offline handoff doctor blocked: ' + json.dumps(doctor['missing']))
+ValueError: Offline handoff doctor blocked: [{"check": "owner_text_review", "error": "Missing file: FRONT/reviews/7f83183b92488e9d3e1d709bb7f5c40fb031ec455220662dcba230002aa6f493/review.json", "command": "front review PROJECT --answer actual_owner_answer.json"}, {"check": "Text_Lock", "error": "Text Lock missing or stale: Missing file: FRONT/reviews/7f83183b92488e9d3e1d709bb7f5c40fb031ec455220662dcba230002aa6f493/review.json", "command": "front text-lock PROJECT"}]
+
+
+=== tests/fixtures/ep2/research/owner/editorial_exception.json ===
+Traceback (most recent call last):
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/acceptance_rebuild.py", line 63, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/acceptance_rebuild.py", line 37, in main
+    raise ValueError('Offline handoff doctor blocked: ' + json.dumps(doctor['missing']))
+ValueError: Offline handoff doctor blocked: [{"check": "original_research", "error": "Missing project path: research/owner/editorial_exception.json", "command": "front research bind PROJECT --pack ORIGINAL_EPISODE_PACK.zip"}, {"check": "Text_Lock", "error": "Text Lock missing or stale: Missing project path: research/owner/editorial_exception.json", "command": "front text-lock PROJECT"}]
+
+
+=== tests/fixtures/kreuger/01_SCRIPT.duration-plan.json ===
+setUpClass (test_front_handoff_v1.HandoffV1) ... ERROR
+
+======================================================================
+ERROR: setUpClass (test_front_handoff_v1.HandoffV1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/tests/test_front_handoff_v1.py", line 20, in setUpClass
+    cls.rs,cls.payload,cls.manifest=H.assemble(GOLDEN,LEDGER)
+                                    ~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 264, in assemble
+    rs.read(plan_rel)
+    ~~~~~~~^^^^^^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 92, in read
+    raw = self.path(rel).read_bytes()
+          ~~~~~~~~~^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 88, in path
+    require(p.is_file() and p.resolve().is_relative_to(self.root), 'Missing/unsafe file: ' + rel)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 37, in require
+    raise ValueError(message)
+ValueError: Missing/unsafe file: 01_SCRIPT.duration-plan.json
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.506s
+
+FAILED (errors=1)
+
+
+=== tests/fixtures/kreuger/01_SCRIPT.md ===
+setUpClass (test_front_handoff_v1.HandoffV1) ... ERROR
+
+======================================================================
+ERROR: setUpClass (test_front_handoff_v1.HandoffV1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/tests/test_front_handoff_v1.py", line 20, in setUpClass
+    cls.rs,cls.payload,cls.manifest=H.assemble(GOLDEN,LEDGER)
+                                    ~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 241, in assemble
+    require(sha(rs.read(rel)) == digest, 'Acceptance evidence changed: ' + rel)
+                ~~~~~~~^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 92, in read
+    raw = self.path(rel).read_bytes()
+          ~~~~~~~~~^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 88, in path
+    require(p.is_file() and p.resolve().is_relative_to(self.root), 'Missing/unsafe file: ' + rel)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 37, in require
+    raise ValueError(message)
+ValueError: Missing/unsafe file: 01_SCRIPT.md
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.163s
+
+FAILED (errors=1)
+
+
+=== tests/fixtures/kreuger/01_SCRIPT.text-lock.json ===
+setUpClass (test_front_handoff_v1.HandoffV1) ... ERROR
+
+======================================================================
+ERROR: setUpClass (test_front_handoff_v1.HandoffV1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/tests/test_front_handoff_v1.py", line 20, in setUpClass
+    cls.rs,cls.payload,cls.manifest=H.assemble(GOLDEN,LEDGER)
+                                    ~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 241, in assemble
+    require(sha(rs.read(rel)) == digest, 'Acceptance evidence changed: ' + rel)
+                ~~~~~~~^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 92, in read
+    raw = self.path(rel).read_bytes()
+          ~~~~~~~~~^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 88, in path
+    require(p.is_file() and p.resolve().is_relative_to(self.root), 'Missing/unsafe file: ' + rel)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 37, in require
+    raise ValueError(message)
+ValueError: Missing/unsafe file: 01_SCRIPT.text-lock.json
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.146s
+
+FAILED (errors=1)
+
+
+=== tests/fixtures/kreuger/04_REMOTION_EPISODE/out/owner-listening/LISTENING_CHECKPOINTS.json ===
+setUpClass (test_front_handoff_v1.HandoffV1) ... ERROR
+
+======================================================================
+ERROR: setUpClass (test_front_handoff_v1.HandoffV1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/tests/test_front_handoff_v1.py", line 20, in setUpClass
+    cls.rs,cls.payload,cls.manifest=H.assemble(GOLDEN,LEDGER)
+                                    ~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 241, in assemble
+    require(sha(rs.read(rel)) == digest, 'Acceptance evidence changed: ' + rel)
+                ~~~~~~~^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 92, in read
+    raw = self.path(rel).read_bytes()
+          ~~~~~~~~~^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 88, in path
+    require(p.is_file() and p.resolve().is_relative_to(self.root), 'Missing/unsafe file: ' + rel)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 37, in require
+    raise ValueError(message)
+ValueError: Missing/unsafe file: 04_REMOTION_EPISODE/out/owner-listening/LISTENING_CHECKPOINTS.json
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.145s
+
+FAILED (errors=1)
+
+
+=== tests/fixtures/kreuger/04_REMOTION_EPISODE/out/owner-listening/RECORD.json ===
+setUpClass (test_front_handoff_v1.HandoffV1) ... ERROR
+
+======================================================================
+ERROR: setUpClass (test_front_handoff_v1.HandoffV1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/tests/test_front_handoff_v1.py", line 20, in setUpClass
+    cls.rs,cls.payload,cls.manifest=H.assemble(GOLDEN,LEDGER)
+                                    ~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 241, in assemble
+    require(sha(rs.read(rel)) == digest, 'Acceptance evidence changed: ' + rel)
+                ~~~~~~~^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 92, in read
+    raw = self.path(rel).read_bytes()
+          ~~~~~~~~~^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 88, in path
+    require(p.is_file() and p.resolve().is_relative_to(self.root), 'Missing/unsafe file: ' + rel)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 37, in require
+    raise ValueError(message)
+ValueError: Missing/unsafe file: 04_REMOTION_EPISODE/out/owner-listening/RECORD.json
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.003s
+
+FAILED (errors=1)
+
+
+=== tests/fixtures/kreuger/04_REMOTION_EPISODE/out/owner-listening/timing_report.imported.json ===
+setUpClass (test_front_handoff_v1.HandoffV1) ... ERROR
+
+======================================================================
+ERROR: setUpClass (test_front_handoff_v1.HandoffV1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/tests/test_front_handoff_v1.py", line 20, in setUpClass
+    cls.rs,cls.payload,cls.manifest=H.assemble(GOLDEN,LEDGER)
+                                    ~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 241, in assemble
+    require(sha(rs.read(rel)) == digest, 'Acceptance evidence changed: ' + rel)
+                ~~~~~~~^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 92, in read
+    raw = self.path(rel).read_bytes()
+          ~~~~~~~~~^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 88, in path
+    require(p.is_file() and p.resolve().is_relative_to(self.root), 'Missing/unsafe file: ' + rel)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 37, in require
+    raise ValueError(message)
+ValueError: Missing/unsafe file: 04_REMOTION_EPISODE/out/owner-listening/timing_report.imported.json
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.288s
+
+FAILED (errors=1)
+
+
+=== tests/fixtures/kreuger/04_REMOTION_EPISODE/src/data/timing.json ===
+setUpClass (test_front_handoff_v1.HandoffV1) ... ERROR
+
+======================================================================
+ERROR: setUpClass (test_front_handoff_v1.HandoffV1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/tests/test_front_handoff_v1.py", line 20, in setUpClass
+    cls.rs,cls.payload,cls.manifest=H.assemble(GOLDEN,LEDGER)
+                                    ~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 241, in assemble
+    require(sha(rs.read(rel)) == digest, 'Acceptance evidence changed: ' + rel)
+                ~~~~~~~^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 92, in read
+    raw = self.path(rel).read_bytes()
+          ~~~~~~~~~^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 88, in path
+    require(p.is_file() and p.resolve().is_relative_to(self.root), 'Missing/unsafe file: ' + rel)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 37, in require
+    raise ValueError(message)
+ValueError: Missing/unsafe file: 04_REMOTION_EPISODE/src/data/timing.json
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.003s
+
+FAILED (errors=1)
+
+
+=== tests/fixtures/kreuger/04_REMOTION_EPISODE/src/data/words.json ===
+setUpClass (test_front_handoff_v1.HandoffV1) ... ERROR
+
+======================================================================
+ERROR: setUpClass (test_front_handoff_v1.HandoffV1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/tests/test_front_handoff_v1.py", line 20, in setUpClass
+    cls.rs,cls.payload,cls.manifest=H.assemble(GOLDEN,LEDGER)
+                                    ~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 281, in assemble
+    timing_raw, words_raw = rs.read(timing_rel), rs.read(words_rel)
+                                                 ~~~~~~~^^^^^^^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 92, in read
+    raw = self.path(rel).read_bytes()
+          ~~~~~~~~~^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 88, in path
+    require(p.is_file() and p.resolve().is_relative_to(self.root), 'Missing/unsafe file: ' + rel)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 37, in require
+    raise ValueError(message)
+ValueError: Missing/unsafe file: 04_REMOTION_EPISODE/src/data/words.json
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.482s
+
+FAILED (errors=1)
+
+
+=== tests/fixtures/kreuger/AUDIO_HANDOFF/NARRATION_EXPORT.json ===
+setUpClass (test_front_handoff_v1.HandoffV1) ... ERROR
+
+======================================================================
+ERROR: setUpClass (test_front_handoff_v1.HandoffV1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/tests/test_front_handoff_v1.py", line 20, in setUpClass
+    cls.rs,cls.payload,cls.manifest=H.assemble(GOLDEN,LEDGER)
+                                    ~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 241, in assemble
+    require(sha(rs.read(rel)) == digest, 'Acceptance evidence changed: ' + rel)
+                ~~~~~~~^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 92, in read
+    raw = self.path(rel).read_bytes()
+          ~~~~~~~~~^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 88, in path
+    require(p.is_file() and p.resolve().is_relative_to(self.root), 'Missing/unsafe file: ' + rel)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 37, in require
+    raise ValueError(message)
+ValueError: Missing/unsafe file: AUDIO_HANDOFF/NARRATION_EXPORT.json
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.148s
+
+FAILED (errors=1)
+
+
+=== tests/fixtures/kreuger/AUDIO_HANDOFF/NARRATION_SCRIPT.txt ===
+setUpClass (test_front_handoff_v1.HandoffV1) ... ERROR
+
+======================================================================
+ERROR: setUpClass (test_front_handoff_v1.HandoffV1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/tests/test_front_handoff_v1.py", line 20, in setUpClass
+    cls.rs,cls.payload,cls.manifest=H.assemble(GOLDEN,LEDGER)
+                                    ~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 241, in assemble
+    require(sha(rs.read(rel)) == digest, 'Acceptance evidence changed: ' + rel)
+                ~~~~~~~^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 92, in read
+    raw = self.path(rel).read_bytes()
+          ~~~~~~~~~^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 88, in path
+    require(p.is_file() and p.resolve().is_relative_to(self.root), 'Missing/unsafe file: ' + rel)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 37, in require
+    raise ValueError(message)
+ValueError: Missing/unsafe file: AUDIO_HANDOFF/NARRATION_SCRIPT.txt
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.149s
+
+FAILED (errors=1)
+
+
+=== tests/fixtures/kreuger/AUDIO_HANDOFF/spans.json ===
+setUpClass (test_front_handoff_v1.HandoffV1) ... ERROR
+
+======================================================================
+ERROR: setUpClass (test_front_handoff_v1.HandoffV1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/tests/test_front_handoff_v1.py", line 20, in setUpClass
+    cls.rs,cls.payload,cls.manifest=H.assemble(GOLDEN,LEDGER)
+                                    ~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 295, in assemble
+    spans_raw = rs.read('AUDIO_HANDOFF/spans.json')
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 92, in read
+    raw = self.path(rel).read_bytes()
+          ~~~~~~~~~^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 88, in path
+    require(p.is_file() and p.resolve().is_relative_to(self.root), 'Missing/unsafe file: ' + rel)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 37, in require
+    raise ValueError(message)
+ValueError: Missing/unsafe file: AUDIO_HANDOFF/spans.json
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.556s
+
+FAILED (errors=1)
+
+
+=== tests/fixtures/kreuger/Episode_Claim_Ledger_KREUGER_R3.csv ===
+setUpClass (test_front_handoff_v1.HandoffV1) ... ERROR
+
+======================================================================
+ERROR: setUpClass (test_front_handoff_v1.HandoffV1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/tests/test_front_handoff_v1.py", line 20, in setUpClass
+    cls.rs,cls.payload,cls.manifest=H.assemble(GOLDEN,LEDGER)
+                                    ~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 307, in assemble
+    ledger_raw = rs.read(relative(ledger))
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 92, in read
+    raw = self.path(rel).read_bytes()
+          ~~~~~~~~~^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 88, in path
+    require(p.is_file() and p.resolve().is_relative_to(self.root), 'Missing/unsafe file: ' + rel)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 37, in require
+    raise ValueError(message)
+ValueError: Missing/unsafe file: Episode_Claim_Ledger_KREUGER_R3.csv
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.665s
+
+FAILED (errors=1)
+
+
+=== tests/fixtures/kreuger/PROJECT.json ===
+setUpClass (test_front_handoff_v1.HandoffV1) ... ERROR
+
+======================================================================
+ERROR: setUpClass (test_front_handoff_v1.HandoffV1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/tests/test_front_handoff_v1.py", line 20, in setUpClass
+    cls.rs,cls.payload,cls.manifest=H.assemble(GOLDEN,LEDGER)
+                                    ~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 231, in assemble
+    pj = rs.obj('PROJECT.json')
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 100, in obj
+    value = decode(self.read(rel))
+                   ~~~~~~~~~^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 92, in read
+    raw = self.path(rel).read_bytes()
+          ~~~~~~~~~^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 88, in path
+    require(p.is_file() and p.resolve().is_relative_to(self.root), 'Missing/unsafe file: ' + rel)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 37, in require
+    raise ValueError(message)
+ValueError: Missing/unsafe file: PROJECT.json
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.002s
+
+FAILED (errors=1)
+
+
+=== tests/fixtures/kreuger/STATE.json ===
+setUpClass (test_front_handoff_v1.HandoffV1) ... ERROR
+
+======================================================================
+ERROR: setUpClass (test_front_handoff_v1.HandoffV1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/tests/test_front_handoff_v1.py", line 20, in setUpClass
+    cls.rs,cls.payload,cls.manifest=H.assemble(GOLDEN,LEDGER)
+                                    ~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 232, in assemble
+    state = rs.obj('STATE.json')
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 100, in obj
+    value = decode(self.read(rel))
+                   ~~~~~~~~~^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 92, in read
+    raw = self.path(rel).read_bytes()
+          ~~~~~~~~~^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 88, in path
+    require(p.is_file() and p.resolve().is_relative_to(self.root), 'Missing/unsafe file: ' + rel)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 37, in require
+    raise ValueError(message)
+ValueError: Missing/unsafe file: STATE.json
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.003s
+
+FAILED (errors=1)
+
+
+=== tests/fixtures/kreuger/audio/AUDIO_INTAKE_RECEIPT.json ===
+setUpClass (test_front_handoff_v1.HandoffV1) ... ERROR
+
+======================================================================
+ERROR: setUpClass (test_front_handoff_v1.HandoffV1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/tests/test_front_handoff_v1.py", line 20, in setUpClass
+    cls.rs,cls.payload,cls.manifest=H.assemble(GOLDEN,LEDGER)
+                                    ~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 291, in assemble
+    intake = rs.obj('audio/AUDIO_INTAKE_RECEIPT.json')
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 100, in obj
+    value = decode(self.read(rel))
+                   ~~~~~~~~~^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 92, in read
+    raw = self.path(rel).read_bytes()
+          ~~~~~~~~~^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 88, in path
+    require(p.is_file() and p.resolve().is_relative_to(self.root), 'Missing/unsafe file: ' + rel)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 37, in require
+    raise ValueError(message)
+ValueError: Missing/unsafe file: audio/AUDIO_INTAKE_RECEIPT.json
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.508s
+
+FAILED (errors=1)
+
+
+=== tests/fixtures/kreuger/audio/owner/narration_master.wav ===
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/usr/lib64/python3.13/unittest/__main__.py", line 18, in <module>
+    main(module=None)
+    ~~~~^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/unittest/main.py", line 103, in __init__
+    self.parseArgs(argv)
+    ~~~~~~~~~~~~~~^^^^^^
+  File "/usr/lib64/python3.13/unittest/main.py", line 142, in parseArgs
+    self.createTests()
+    ~~~~~~~~~~~~~~~~^^
+  File "/usr/lib64/python3.13/unittest/main.py", line 153, in createTests
+    self.test = self.testLoader.loadTestsFromNames(self.testNames,
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+                                                   self.module)
+                                                   ^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/unittest/loader.py", line 214, in loadTestsFromNames
+    suites = [self.loadTestsFromName(name, module) for name in names]
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/unittest/loader.py", line 141, in loadTestsFromName
+    module = __import__(module_name)
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/tests/test_front_handoff_v1.py", line 12, in <module>
+    GOLDEN=Path(os.environ['TIMELEDGER_GOLDEN_PROJECT']) if 'TIMELEDGER_GOLDEN_PROJECT' in os.environ else project_fixture('kreuger')
+                                                                                                           ~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/tests/fixture_support.py", line 34, in project_fixture
+    return copy_project(name, Path(temporary.name) / name)
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/tests/fixture_support.py", line 26, in copy_project
+    shutil.copyfile(destination / canonical, target)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ~~~~^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/kit-fixture-dmjxf83q/kreuger/audio/owner/narration_master.wav'
+
+
+=== tests/fixtures/kreuger/audio/owner/timing.json ===
+setUpClass (test_front_handoff_v1.HandoffV1) ... ERROR
+
+======================================================================
+ERROR: setUpClass (test_front_handoff_v1.HandoffV1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/tests/test_front_handoff_v1.py", line 20, in setUpClass
+    cls.rs,cls.payload,cls.manifest=H.assemble(GOLDEN,LEDGER)
+                                    ~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 285, in assemble
+    owner_raw = rs.read(owner_rel)
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 92, in read
+    raw = self.path(rel).read_bytes()
+          ~~~~~~~~~^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 88, in path
+    require(p.is_file() and p.resolve().is_relative_to(self.root), 'Missing/unsafe file: ' + rel)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 37, in require
+    raise ValueError(message)
+ValueError: Missing/unsafe file: audio/owner/timing.json
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.504s
+
+FAILED (errors=1)
+
+
+=== tests/fixtures/kreuger/reviews/CHECKPOINT_B_OWNER_HUMAN_R3.json ===
+setUpClass (test_front_handoff_v1.HandoffV1) ... ERROR
+
+======================================================================
+ERROR: setUpClass (test_front_handoff_v1.HandoffV1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/tests/test_front_handoff_v1.py", line 20, in setUpClass
+    cls.rs,cls.payload,cls.manifest=H.assemble(GOLDEN,LEDGER)
+                                    ~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 262, in assemble
+    rs.read(audit_rel)
+    ~~~~~~~^^^^^^^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 92, in read
+    raw = self.path(rel).read_bytes()
+          ~~~~~~~~~^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 88, in path
+    require(p.is_file() and p.resolve().is_relative_to(self.root), 'Missing/unsafe file: ' + rel)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cleanup-fixture-proof/probes/kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py", line 37, in require
+    raise ValueError(message)
+ValueError: Missing/unsafe file: reviews/CHECKPOINT_B_OWNER_HUMAN_R3.json
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.306s
+
+FAILED (errors=1)
