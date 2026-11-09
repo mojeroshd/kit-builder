@@ -20,6 +20,8 @@
 
 - Diagnostic failures now surface explicitly in `route.status=FAIL` while retaining the underlying doctor status and exit code; failure logging stays off for the read-only route. Focused tests 13/13, documentation 12/12, acceptance 726/726 and 29/29 suites; EP2 PASS with the pinned hash and 34 identical entries. Initial implementation checkpoint `8704245c92ed33efc90b4628d3c2ef06a4a335d1`.
 
+- Route now recognizes a recorded front handoff as including directing inputs, and checks existing sealed candidate state and delivery artifacts for later-stage observations. Synthetic tests cover a hash-checked candidate, tampering and an unverified delivery artifact; no owner or Studio approval is fabricated. Revised silver sample has directing and handoff DONE, visual coverage NEXT/unverified, later Studio stages unverified, publication MISSING-TOOL. Focused 16/16, docs 12/12, acceptance 729/729 in 29 suites and EP2 PASS.
+
 ## Resume here
 
 The implementation and exception fix are tested. Recheck command coverage, read-only behavior and sample limitations; do not change existing gates, approvals or default doctor exits. Identify steps from the current runbook, check documented command implementations and use only verifiable current project evidence. Run documentation, acceptance and the pinned EP2 rebuild, record sample output with its provenance, then merge under C40 and delete only this task branch. Never modify the episode branch.

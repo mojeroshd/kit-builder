@@ -18381,6 +18381,12 @@
       "reason": "Owner-requested comment collection order and existing stop safeguards"
     },
     {
+      "id": "test_front_route.RouteView.test_changed_sealed_candidate_is_not_treated_as_render",
+      "path": "tests/test_front_route.py",
+      "status": "active",
+      "reason": "Read-only route view, missing-tool and out-of-order diagnostics"
+    },
+    {
       "id": "test_front_route.RouteView.test_complete_synthetic_route_is_ordered",
       "path": "tests/test_front_route.py",
       "status": "active",
@@ -18441,6 +18447,12 @@
       "reason": "Read-only route view, missing-tool and out-of-order diagnostics"
     },
     {
+      "id": "test_front_route.RouteView.test_real_sealed_candidate_artifact_flags_missing_storyboard",
+      "path": "tests/test_front_route.py",
+      "status": "active",
+      "reason": "Read-only route view, missing-tool and out-of-order diagnostics"
+    },
+    {
       "id": "test_front_route.RouteView.test_route_failure_is_reported_without_changing_doctor_exit",
       "path": "tests/test_front_route.py",
       "status": "active",
@@ -18454,6 +18466,12 @@
     },
     {
       "id": "test_front_route.RouteView.test_unverifiable_manual_steps_do_not_infer_approval",
+      "path": "tests/test_front_route.py",
+      "status": "active",
+      "reason": "Read-only route view, missing-tool and out-of-order diagnostics"
+    },
+    {
+      "id": "test_front_route.RouteView.test_unverified_delivery_artifact_still_warns_out_of_order",
       "path": "tests/test_front_route.py",
       "status": "active",
       "reason": "Read-only route view, missing-tool and out-of-order diagnostics"

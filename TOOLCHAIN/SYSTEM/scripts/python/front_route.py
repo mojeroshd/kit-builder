@@ -5,7 +5,7 @@ unknown, and out-of-order reports are observations rather than new gates.
 """
 from pathlib import Path
 import json, re, shlex
-from front_common import load, project
+from front_common import load, project, safe
 
 KIT = Path(__file__).resolve().parents[3]
 REPO = KIT.parent
@@ -89,6 +89,25 @@ def evidence(root, doctor):
   events=[json.loads(line) for line in (root/'runlog.jsonl').read_text().splitlines()]
   handed_off=any(x.get('stage')=='front handoff' and x.get('accepted_rejected')=='accepted' and x.get('detail',{}).get('exit_code')==0 for x in events)
  except (OSError,ValueError,KeyError,TypeError):handed_off=False
+ # Legacy project state can record candidate artifacts, but cannot establish
+ # a Studio storyboard approval. Validate state paths before its hash check.
+ candidate=False; delivered=False; packaged=False; phase=None
+ try:
+  import workflow_state as W
+  state=load(safe(root,'STATE.json'))
+  for rel in (state.get('evidence') or {}):safe(root,rel)
+  checked=W.verify(root)
+  if checked.get('consistent'):
+   phase=checked.get('state')
+   candidates=[rel for rel in state.get('evidence',{}) if Path(rel).suffix.lower() in ('.mp4','.mov','.webm','.mkv')]
+   if candidates and phase in ('CANDIDATE_RENDERED','CANDIDATE_COMMITTED','DELIVERY_PACKAGED'):candidate=True
+   if '.ledger/DELIVERY.json' in state.get('evidence',{}):
+    receipt=load(safe(root,'.ledger/DELIVERY.json'));media=safe(root,receipt['media_file'])
+    if W.sha_file(media)==receipt.get('media_sha256'):
+     candidate=True;delivered=phase in ('CANDIDATE_COMMITTED','DELIVERY_PACKAGED')
+   packaged=phase=='DELIVERY_PACKAGED' and bool(state.get('evidence'))
+ except (OSError,ValueError,KeyError,TypeError,AttributeError):pass
+ candidate_done=candidate and phase in ('CANDIDATE_RENDERED','CANDIDATE_COMMITTED','DELIVERY_PACKAGED')
  timing='accepted_timing' in passed
  draft='draft_mechanical' in passed
  lock='Text_Lock' in passed
@@ -101,9 +120,9 @@ def evidence(root, doctor):
   'text_lock':lock and 'handoff_claim_mapping' in passed,
   'narration':lock and present('AUDIO_HANDOFF/NARRATION_EXPORT.json'),
   'listening':timing,
-  'directing':False, # export inputs may live outside this project
+  'directing':handed_off, # both supported front handoffs include directing inputs
   'handoff':handed_off, # recorded export, not independent release verification
-  'storyboard':False, 'render':False, 'video_review':False, 'publication':False,
+  'storyboard':False, 'render':candidate_done, 'video_review':False, 'publication':packaged,
  }
  observations={
   'research_scope':present('FRONT/RESEARCH_PLAN.json'),
@@ -114,21 +133,21 @@ def evidence(root, doctor):
   'text_lock':bool(c.get('authoritative',{}).get('script')),
   'narration':present('AUDIO_HANDOFF/NARRATION_EXPORT.json'),
   'listening':timing or present(str(c.get('host','04_REMOTION_EPISODE'))+'/out/owner-listening/RECORD.json'),
-  'directing':present('DIRECTING_INPUTS.json'),
+  'directing':present('DIRECTING_INPUTS.json') or handed_off,
   'handoff':handed_off,
-  'storyboard':False,'render':False,'video_review':False,'publication':False,
+  'storyboard':False,'render':candidate or present('.ledger/DELIVERY.json'),'video_review':delivered,'publication':packaged,
  }
  details={
   'research_scope':'Completed recorded research round; fresh consent is separately checked by doctor.',
   'topic_comments':'A completed recorded comment attempt; coverage and current consent are not inferred.',
   'topic_sources':'Bound research, claims and draft; topic-choice approval is not inferred.',
   'visual_coverage':'Studio output is not bound to the current draft by kit; inspect current result manually.',
-  'directing':'Directing inputs may be outside this project; inspect the handoff.',
+  'directing':'A recorded front handoff includes directing inputs; verify the external archive.',
   'handoff':'Recorded export only; independently verify the private archive and release.',
   'storyboard':'Studio owner-review evidence is not recorded by this kit.',
-  'render':'Studio render evidence is not recorded by this kit.',
+  'render':'Only hash-checked legacy candidate state is visible here; Studio may hold separate render evidence.',
   'video_review':'Owner video-review evidence is not recorded by this kit.',
-  'publication':'Publication pack implementation is superseded/missing; no upload is implied.',
+  'publication':'Legacy packaging state is not a publication authorization; current pack route is superseded/missing.',
  }
  return signals,observations,details
 

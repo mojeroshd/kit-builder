@@ -87,6 +87,26 @@ class RouteView(unittest.TestCase):
    code=front_cli.main(['doctor',str(self.project),'--route'])
   result=json.loads(out.getvalue());self.assertEqual(code,0);self.assertEqual(result['status'],'READY_FOR_HANDOFF')
   self.assertEqual(result['route']['status'],'FAIL');self.assertEqual(result['route']['error_text'],'bad fixture evidence');self.assertFalse(log.exists())
+ def test_real_sealed_candidate_artifact_flags_missing_storyboard(self):
+  import workflow_state as W
+  video=self.project/'candidate.mp4';video.write_bytes(b'synthetic non-media fixture')
+  state={'schema':W.SCHEMA,'state':'CANDIDATE_RENDERED','evidence':{'candidate.mp4':W.sha_file(video)}}
+  state['seal']=W._seal(state);(self.project/'STATE.json').write_text(json.dumps(state))
+  with patch.object(R,'project',return_value={}):out=R.route(self.project,{'checks':[]},self.kit,self.repo)
+  self.assertEqual(next(x['status'] for x in out['steps'] if x['step']=='Studio render'),'DONE')
+  self.assertTrue(any('Studio render' in w and 'storyboard' in w for w in out['warnings']))
+ def test_unverified_delivery_artifact_still_warns_out_of_order(self):
+  folder=self.project/'.ledger';folder.mkdir();(folder/'DELIVERY.json').write_text('{}')
+  with patch.object(R,'project',return_value={}):out=R.route(self.project,{'checks':[]},self.kit,self.repo)
+  self.assertNotEqual(next(x['status'] for x in out['steps'] if x['step']=='Studio render'),'DONE')
+  self.assertTrue(any('Studio render' in w and 'storyboard' in w for w in out['warnings']))
+ def test_changed_sealed_candidate_is_not_treated_as_render(self):
+  import workflow_state as W
+  video=self.project/'candidate.mp4';video.write_bytes(b'original synthetic')
+  state={'schema':W.SCHEMA,'state':'CANDIDATE_RENDERED','evidence':{'candidate.mp4':W.sha_file(video)}}
+  state['seal']=W._seal(state);(self.project/'STATE.json').write_text(json.dumps(state));video.write_bytes(b'changed')
+  with patch.object(R,'project',return_value={}):signals,observed,_=R.evidence(self.project,{'checks':[]})
+  self.assertFalse(signals['render']);self.assertFalse(observed['render'])
  def test_unverifiable_manual_steps_do_not_infer_approval(self):
   s,o,d=R.evidence(self.project,{'checks':[]})
   for key in ('visual_coverage','storyboard','render','video_review','publication'):self.assertFalse(s[key])
