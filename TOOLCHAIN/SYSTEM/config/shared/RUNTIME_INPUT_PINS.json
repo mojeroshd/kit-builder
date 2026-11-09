@@ -2501,8 +2501,8 @@
         "bytes": 15
       },
       "TOOLCHAIN/run.py": {
-        "sha256": "9fdefa3ab122deafe2741fbd26c3e22bb633d3afab1f2522c343eac20c8e4eb3",
-        "bytes": 915
+        "sha256": "77a33f78a9573e379b6136fea7c7d84739743482580fc9824e1af42ea1093f2e",
+        "bytes": 3407
       },
       "VERIFY_PACKAGE.py": {
         "sha256": "0832cd8e736f8c760aba12e8e0138691aab16367787adfa185b183a9fa377bdb",
