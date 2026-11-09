@@ -1,0 +1,87 @@
+"""Offline route diagnostics. All owner-related fixtures are synthetic only."""
+import contextlib, hashlib, io, json, os, shutil, subprocess, sys, tempfile, unittest
+from pathlib import Path
+from unittest.mock import patch
+ROOT=Path(__file__).resolve().parents[1]
+sys.path[:0]=[str(ROOT),str(ROOT/'tests'),str(ROOT/'SYSTEM/scripts/python')]
+import front_route as R, front_safety as S
+from fixture_support import copy_project
+
+class RouteView(unittest.TestCase):
+ def setUp(self):
+  self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
+  self.repo=Path(self.tmp.name)/'kit-builder';self.kit=self.repo/'TOOLCHAIN'
+  (self.repo/'docs').mkdir(parents=True);shutil.copy(ROOT.parent/'docs/RUNBOOK.md',self.repo/'docs/RUNBOOK.md')
+  def put(p):p.parent.mkdir(parents=True,exist_ok=True);p.write_text('# fixture only\n')
+  put(self.kit/'run.py');put(self.kit/'SYSTEM/scripts/python/front_cli.py')
+  for _,_,_,names in R.STEPS:
+   for name in names:put(self.kit/'SYSTEM/scripts/python'/name)
+  from front_research import TOOL
+  put(self.kit/('SYSTEM/scripts/python/research/'+TOOL+'src/yt_outlier/__main__.py'))
+  put(self.repo.parent/'studio/scripts/asset_availability.py')
+  put(self.kit/'.work/AI2_Pipeline_Agent/publishing.py')
+  self.project=Path(self.tmp.name)/'project';self.project.mkdir()
+  # Explicit hypothetical status fixture tests presentation logic, never an owner approval.
+  self.signals={row[0]:True for row in R.STEPS};self.observed=dict(self.signals)
+ def view(self):
+  with patch.object(R,'evidence',return_value=(self.signals,self.observed,{})):
+   return R.route(self.project,{'checks':[]},self.kit,self.repo)
+ def test_complete_synthetic_route_is_ordered(self):
+  out=self.view();self.assertEqual([x['step'] for x in out['steps']],[x[1] for x in R.STEPS]);self.assertTrue(all(x['status']=='DONE' for x in out['steps']));self.assertEqual(out['warnings'],[])
+  self.assertLess([x[0] for x in R.STEPS].index('visual_coverage'),[x[0] for x in R.STEPS].index('text_lock'))
+  self.assertLess([x[0] for x in R.STEPS].index('storyboard'),[x[0] for x in R.STEPS].index('render'))
+ def test_missing_dispatched_script_is_not_masked_by_run_py(self):
+  (self.kit/'SYSTEM/scripts/python/front_text.py').unlink();out=self.view()
+  bad=[x for x in out['steps'] if x['status']=='MISSING-TOOL']
+  self.assertTrue(any(x['step']=='Owner script review' and any('front_text.py' in y for y in x['missing_tools']) for x in bad))
+ def test_missing_publication_target(self):
+  (self.kit/'.work/AI2_Pipeline_Agent/publishing.py').unlink();out=self.view()
+  self.assertEqual(out['steps'][-1]['status'],'MISSING-TOOL')
+ def test_out_of_order_existing_later_artifact(self):
+  self.signals['text_lock']=False;self.observed['text_lock']=False
+  out=self.view();self.assertEqual(next(x['status'] for x in out['steps'] if x['step']=='Text Lock'),'NEXT')
+  self.assertTrue(any('OUT-OF-ORDER' in w and 'Narration' in w and 'Text Lock' in w for w in out['warnings']))
+ def test_missing_runbook_section_is_visible(self):
+  p=self.repo/'docs/RUNBOOK.md';p.write_text(p.read_text().replace('### Pre-Text Lock: asset availability','### Removed section'))
+  self.assertEqual(next(x['status'] for x in self.view()['steps'] if x['step']=='Visual-coverage check'),'MISSING-TOOL')
+ def test_default_and_route_exit_match_without_route_writes(self):
+  p=Path(self.tmp.name)/'ep2';copy_project('ep2',p)
+  def snapshot():return {x.relative_to(p).as_posix():hashlib.sha256(x.read_bytes()).hexdigest() for x in p.rglob('*') if x.is_file()}
+  expected=S.doctor(p);before=snapshot();log=Path(self.tmp.name)/'failure.jsonl'
+  env={**os.environ,'LEDGER_FRONT_FAILURE_LOG':str(log)}
+  proc=subprocess.run([sys.executable,'-B',str(ROOT/'run.py'),'front','doctor',str(p),'--route'],env=env,capture_output=True,text=True)
+  result=json.loads(proc.stdout);route=result.pop('route');self.assertEqual(result,expected)
+  self.assertEqual(proc.returncode,2 if expected['status']=='BLOCKED' else 0)
+  self.assertEqual(snapshot(),before);self.assertFalse(log.exists());self.assertEqual(len(route['steps']),len(R.STEPS))
+ def test_invalid_route_arguments_do_not_write_failure_log(self):
+  import front_cli
+  p=Path(self.tmp.name)/'failure.jsonl'
+  with patch.dict(os.environ,{'LEDGER_FRONT_FAILURE_LOG':str(p)}),contextlib.redirect_stderr(io.StringIO()):
+   self.assertEqual(front_cli.main(['doctor','--route']),2)
+  self.assertFalse(p.exists())
+ def test_documented_command_resolves_actual_dispatch_target(self):
+  cmd='python3 -B TOOLCHAIN/run.py front research plan "$PROJECT" --config "$CONFIG"'
+  self.assertEqual(R.resolve_command(cmd,self.kit),[])
+  (self.kit/'SYSTEM/scripts/python/front_research.py').unlink()
+  self.assertTrue(any('front_research.py' in x for x in R.resolve_command(cmd,self.kit)))
+ def test_embedded_documented_script_is_checked(self):
+  p=self.repo/'docs/RUNBOOK.md';text=p.read_text().replace('### Exact v3.1 export and release','### Exact v3.1 export and release\n\nVALUE=$(python3 -B TOOLCHAIN/SYSTEM/scripts/python/missing_example.py inspect)')
+  p.write_text(text);step=next(x for x in self.view()['steps'] if x['step']=='Private handoff export')
+  self.assertEqual(step['status'],'MISSING-TOOL');self.assertTrue(any('missing_example.py' in x for x in step['missing_tools']))
+ def test_exception_route_does_not_write_and_keeps_error_exit(self):
+  import front_cli
+  log=Path(self.tmp.name)/'failure.jsonl';out=io.StringIO()
+  with patch.dict(os.environ,{'LEDGER_FRONT_FAILURE_LOG':str(log)}),patch.object(S,'doctor',side_effect=ValueError('fixture error')),contextlib.redirect_stderr(out):
+   code=front_cli.main(['doctor',str(self.project),'--route'])
+  self.assertEqual(code,2);self.assertEqual(json.loads(out.getvalue())['error_text'],'fixture error');self.assertFalse(log.exists())
+ def test_success_route_preserves_exit_and_doctor_fields(self):
+  import front_cli, front_route
+  out=io.StringIO();doctor={'status':'READY_FOR_HANDOFF','checks':[],'missing':[]}
+  with patch.object(S,'doctor',return_value=dict(doctor)),patch.object(front_route,'route',return_value={'steps':[]}),contextlib.redirect_stdout(out):
+   code=front_cli.main(['doctor',str(self.project),'--route'])
+  result=json.loads(out.getvalue());result.pop('route');self.assertEqual(result,doctor);self.assertEqual(code,0)
+ def test_unverifiable_manual_steps_do_not_infer_approval(self):
+  s,o,d=R.evidence(self.project,{'checks':[]})
+  for key in ('visual_coverage','storyboard','render','video_review','publication'):self.assertFalse(s[key])
+
+if __name__=='__main__':unittest.main()

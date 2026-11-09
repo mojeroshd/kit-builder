@@ -18379,6 +18379,78 @@
       "path": "tests/test_rules_docs.py",
       "status": "active",
       "reason": "Owner-requested comment collection order and existing stop safeguards"
+    },
+    {
+      "id": "test_front_route.RouteView.test_complete_synthetic_route_is_ordered",
+      "path": "tests/test_front_route.py",
+      "status": "active",
+      "reason": "Read-only route view, missing-tool and out-of-order diagnostics"
+    },
+    {
+      "id": "test_front_route.RouteView.test_default_and_route_exit_match_without_route_writes",
+      "path": "tests/test_front_route.py",
+      "status": "active",
+      "reason": "Read-only route view, missing-tool and out-of-order diagnostics"
+    },
+    {
+      "id": "test_front_route.RouteView.test_documented_command_resolves_actual_dispatch_target",
+      "path": "tests/test_front_route.py",
+      "status": "active",
+      "reason": "Read-only route view, missing-tool and out-of-order diagnostics"
+    },
+    {
+      "id": "test_front_route.RouteView.test_embedded_documented_script_is_checked",
+      "path": "tests/test_front_route.py",
+      "status": "active",
+      "reason": "Read-only route view, missing-tool and out-of-order diagnostics"
+    },
+    {
+      "id": "test_front_route.RouteView.test_exception_route_does_not_write_and_keeps_error_exit",
+      "path": "tests/test_front_route.py",
+      "status": "active",
+      "reason": "Read-only route view, missing-tool and out-of-order diagnostics"
+    },
+    {
+      "id": "test_front_route.RouteView.test_invalid_route_arguments_do_not_write_failure_log",
+      "path": "tests/test_front_route.py",
+      "status": "active",
+      "reason": "Read-only route view, missing-tool and out-of-order diagnostics"
+    },
+    {
+      "id": "test_front_route.RouteView.test_missing_dispatched_script_is_not_masked_by_run_py",
+      "path": "tests/test_front_route.py",
+      "status": "active",
+      "reason": "Read-only route view, missing-tool and out-of-order diagnostics"
+    },
+    {
+      "id": "test_front_route.RouteView.test_missing_publication_target",
+      "path": "tests/test_front_route.py",
+      "status": "active",
+      "reason": "Read-only route view, missing-tool and out-of-order diagnostics"
+    },
+    {
+      "id": "test_front_route.RouteView.test_missing_runbook_section_is_visible",
+      "path": "tests/test_front_route.py",
+      "status": "active",
+      "reason": "Read-only route view, missing-tool and out-of-order diagnostics"
+    },
+    {
+      "id": "test_front_route.RouteView.test_out_of_order_existing_later_artifact",
+      "path": "tests/test_front_route.py",
+      "status": "active",
+      "reason": "Read-only route view, missing-tool and out-of-order diagnostics"
+    },
+    {
+      "id": "test_front_route.RouteView.test_success_route_preserves_exit_and_doctor_fields",
+      "path": "tests/test_front_route.py",
+      "status": "active",
+      "reason": "Read-only route view, missing-tool and out-of-order diagnostics"
+    },
+    {
+      "id": "test_front_route.RouteView.test_unverifiable_manual_steps_do_not_infer_approval",
+      "path": "tests/test_front_route.py",
+      "status": "active",
+      "reason": "Read-only route view, missing-tool and out-of-order diagnostics"
     }
   ],
   "research_pytest_root": "tests/role_tests/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/tests",

@@ -1,0 +1,168 @@
+"""Read-only, evidence-limited view of the documented episode route.
+
+The view does not authorize operations. Unknown external/manual evidence stays
+unknown, and out-of-order reports are observations rather than new gates.
+"""
+from pathlib import Path
+import json, re, shlex
+from front_common import load, project
+
+KIT = Path(__file__).resolve().parents[3]
+REPO = KIT.parent
+# Ordered runbook sections and their native implementation targets. Manual
+# Studio stages deliberately do not pretend to inspect another project.
+STEPS = (
+ ('research_scope','Research scope and quota','1. **Research scope', ('front_research.py','front_safety.py')),
+ ('topic_comments','Topic-check and comment evidence','Topic-check and comment evidence', ('front_research.py','front_comments.py')),
+ ('topic_sources','Topic choice and sources','2. **Topic and sources', ('research_stage.py','project_workflow.py','front_quantities.py','research_bridge.py','evidence_tools.py','front_research.py','front_text.py')),
+ ('visual_coverage','Visual-coverage check','Pre-Text Lock: asset availability', ()),
+ ('script_review','Owner script review','3. **Script review', ('front_text.py',)),
+ ('text_lock','Text Lock','3. **Script review', ('front_text.py',)),
+ ('narration','Narration and audio','4. **Narration and listening', ('front_audio.py','audioflow/owner_audio.py')),
+ ('listening','Owner listening and timing','4. **Narration and listening', ('front_audio.py','audioflow/owner_audio.py')),
+ ('directing','Directing inputs','5. **Directing and export', ('front_handoff_v31_export.py',)),
+ ('handoff','Private handoff export','Exact v3.1 export and release', ('front_handoff_v31_export.py','front_handoff_verify.py')),
+ ('storyboard','Owner storyboard review before render','Studio', ()),
+ ('render','Studio render','Studio', ()),
+ ('video_review','Owner video review','Video review (every render)', ()),
+ ('publication','Publication package','Studio', ()),
+)
+
+
+def sections(text):
+ """Extract section bodies from current RUNBOOK, not a frozen command copy."""
+ headings=list(re.finditer(r'^#{2,3} (.+)$',text,re.M)); result={}
+ for i,m in enumerate(headings): result[m.group(1)]=text[m.end():headings[i+1].start() if i+1<len(headings) else len(text)]
+ return result
+
+
+def documented(section):
+ """Return runnable documented script lines (comments and inline snippets excluded)."""
+ return [x.strip() for x in section.splitlines() if re.match(r'^\s*python3\s+(?:-B\s+)?(?:TOOLCHAIN/run\.py|TOOLCHAIN/SYSTEM/scripts/python/[^\s]+\.py)\b',x)]
+
+
+def resolve_command(line, kit=KIT):
+ """Resolve script and dispatch target, never execute the documented command."""
+ args=shlex.split(line,comments=True); i=1
+ if i<len(args) and args[i]=='-B':i+=1
+ if i>=len(args):return ['invalid command']
+ script=args[i]; missing=[]; repo=kit.parent
+ if not (repo/script).is_file():missing.append(script)
+ if script!='TOOLCHAIN/run.py':return missing
+ rest=args[i+1:]
+ if not rest:return missing
+ first=rest[0]
+ targets={'front':'front_cli.py','research':'research_stage.py','project':'project_workflow.py'}
+ if first=='publish':
+  if not (kit/'.work/AI2_Pipeline_Agent/publishing.py').is_file():missing.append('TOOLCHAIN/.work/AI2_Pipeline_Agent/publishing.py')
+ elif first in targets:
+  f=kit/'SYSTEM/scripts/python'/targets[first]
+  if not f.is_file():missing.append(str(f.relative_to(repo)))
+  if first=='front' and len(rest)>1:
+   action=rest[1]
+   targets2={'research':'front_research.py','comments':'front_comments.py','consent':'front_safety.py','ledger':'front_quantities.py','draft':'front_text.py','prepare-review':'front_text.py','review':'front_text.py','text-lock':'front_text.py','audio':'front_audio.py','handoff-v31':'front_handoff_v31_export.py','doctor':'front_safety.py'}
+   name=targets2.get(action)
+   if name and not (kit/'SYSTEM/scripts/python'/name).is_file():missing.append('TOOLCHAIN/SYSTEM/scripts/python/'+name)
+ else:missing.append('unrecognized run.py command: '+first)
+ return missing
+
+
+def evidence(root, doctor):
+ """Build a diagnostic route from existing checks and existing files only."""
+ root=Path(root)
+ passed={x['check'] for x in doctor.get('checks',[]) if x.get('status')=='PASS'}
+ try:c=project(root)
+ except (OSError,ValueError,KeyError,TypeError):c={}
+ def present(name):
+  p=root/name
+  return p.is_file() and not any(x.is_symlink() for x in (p,*p.parents))
+ # Completion of research artifacts is not evidence of current consent or a
+ # separately authenticated editorial decision. No authorization is inferred.
+ research='original_research' in passed
+ try:
+  rounds=load(root/'FRONT/RESEARCH_ROUNDS.json'); research_done=any(x.get('completed') is True and x.get('exit_code')==0 for x in rounds.get('rounds',[]))
+ except (OSError,ValueError,KeyError,TypeError):research_done=False
+ try:
+  attempts=load(root/'FRONT/COMMENT_ATTEMPTS.json'); comments_done=any(x.get('status')=='COMPLETE' and x.get('request_count',0)>0 for x in attempts.get('attempts',[]))
+ except (OSError,ValueError,KeyError,TypeError):comments_done=False
+ try:
+  events=[json.loads(line) for line in (root/'runlog.jsonl').read_text().splitlines()]
+  handed_off=any(x.get('stage')=='front handoff' and x.get('accepted_rejected')=='accepted' and x.get('detail',{}).get('exit_code')==0 for x in events)
+ except (OSError,ValueError,KeyError,TypeError):handed_off=False
+ timing='accepted_timing' in passed
+ draft='draft_mechanical' in passed
+ lock='Text_Lock' in passed
+ signals={
+  'research_scope':research_done,
+  'topic_comments':comments_done,
+  'topic_sources':research and 'structured_claims' in passed and draft,
+  'visual_coverage':False, # Studio's output is not bound to current draft by kit.
+  'script_review':'owner_text_review' in passed,
+  'text_lock':lock and 'handoff_claim_mapping' in passed,
+  'narration':lock and present('AUDIO_HANDOFF/NARRATION_EXPORT.json'),
+  'listening':timing,
+  'directing':False, # export inputs may live outside this project
+  'handoff':handed_off, # recorded export, not independent release verification
+  'storyboard':False, 'render':False, 'video_review':False, 'publication':False,
+ }
+ observations={
+  'research_scope':present('FRONT/RESEARCH_PLAN.json'),
+  'topic_comments':present('FRONT/COMMENTS_PLAN.json'),
+  'topic_sources':bool(c.get('front_draft') or c.get('front_research') or c.get('front_ledger')),
+  'visual_coverage':any((root/'research').glob('asset-*.json')) if (root/'research').is_dir() else False,
+  'script_review':bool(c.get('front_review')),
+  'text_lock':bool(c.get('authoritative',{}).get('script')),
+  'narration':present('AUDIO_HANDOFF/NARRATION_EXPORT.json'),
+  'listening':timing or present(str(c.get('host','04_REMOTION_EPISODE'))+'/out/owner-listening/RECORD.json'),
+  'directing':present('DIRECTING_INPUTS.json'),
+  'handoff':handed_off,
+  'storyboard':False,'render':False,'video_review':False,'publication':False,
+ }
+ details={
+  'research_scope':'Completed recorded research round; fresh consent is separately checked by doctor.',
+  'topic_comments':'A completed recorded comment attempt; coverage and current consent are not inferred.',
+  'topic_sources':'Bound research, claims and draft; topic-choice approval is not inferred.',
+  'visual_coverage':'Studio output is not bound to the current draft by kit; inspect current result manually.',
+  'directing':'Directing inputs may be outside this project; inspect the handoff.',
+  'handoff':'Recorded export only; independently verify the private archive and release.',
+  'storyboard':'Studio owner-review evidence is not recorded by this kit.',
+  'render':'Studio render evidence is not recorded by this kit.',
+  'video_review':'Owner video-review evidence is not recorded by this kit.',
+  'publication':'Publication pack implementation is superseded/missing; no upload is implied.',
+ }
+ return signals,observations,details
+
+
+def route(root, doctor, kit=KIT, repo=REPO):
+ """Build a diagnostic route from existing checks and existing files only."""
+ root=Path(root);kit=Path(kit);repo=Path(repo)
+ runbook=(repo/'docs/RUNBOOK.md').read_text(encoding='utf-8');sec=sections(runbook)
+ signals,observations,details=evidence(root,doctor)
+ rows=[]; first_pending=False
+ for key,label,heading,targets in STEPS:
+  matches=[body for h,body in sec.items() if h.startswith(heading)]
+  missing=[];commands=[]
+  if len(matches)!=1:missing.append('RUNBOOK section missing or ambiguous: '+heading)
+  else:
+   commands=documented(matches[0])
+   for cmd in commands:missing.extend(resolve_command(cmd,kit))
+   # Include scripts in inline examples and shell command substitutions.
+   for script in re.findall(r'python3\s+(?:-B\s+)?(TOOLCHAIN/[A-Za-z0-9_./-]+\.py)',matches[0]):
+    if not (repo/script).is_file():missing.append(script)
+   if 'python3 -B -m yt_outlier' in matches[0]:
+    from front_research import TOOL
+    name='SYSTEM/scripts/python/research/'+TOOL+'src/yt_outlier/__main__.py'
+    if not (kit/name).is_file():missing.append('TOOLCHAIN/'+name)
+  for name in targets:
+   if not (kit/'SYSTEM/scripts/python'/name).is_file():missing.append('TOOLCHAIN/SYSTEM/scripts/python/'+name)
+  if key=='visual_coverage' and not (repo.parent/'studio/scripts/asset_availability.py').is_file():missing.append('studio/scripts/asset_availability.py')
+  if key=='publication' and not (kit/'.work/AI2_Pipeline_Agent/publishing.py').is_file():missing.append('TOOLCHAIN/.work/AI2_Pipeline_Agent/publishing.py')
+  status='MISSING-TOOL' if missing else 'DONE' if signals[key] else 'NEXT' if not first_pending else 'BLOCKED'
+  if status!='DONE':first_pending=True
+  rows.append({'step':label,'status':status,'detail':details.get(key,'Verified by existing project evidence.' if signals[key] else 'No verified completion evidence in this project.'),'missing_tools':sorted(set(missing)),'documented_commands':commands,'observed':observations[key]})
+ warnings=[]
+ for i,row in enumerate(rows):
+  if row['status']!='DONE':
+   later=next((x for x in rows[i+1:] if x['observed'] or x['status']=='DONE'),None)
+   if later:warnings.append('OUT-OF-ORDER: '+later['step']+' evidence exists while '+row['step']+' is not verified done; investigate, not an approval or gate.')
+ return {'scope':'Read-only diagnostic; unverified is not proof of non-completion or approval. No new gates.','steps':rows,'warnings':warnings}
