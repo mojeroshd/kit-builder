@@ -262,3 +262,5 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L256 (legacy,diagnostics): A legacy command failed on a missing pinned asset, but restoring that exact asset from Git history alone would not restore its runtime.
 - L257 (phase1,checkpoint,consent): A returned Text Lock checkpoint omitted the independently recorded shot approval receipt.
 - L258 (phase1,consent,restore): A mechanically passing review could carry a negative owner message, and a fresh action grant could otherwise hide that invalid original decision.
+- L259 (phase1,quota,scope): An additional unknown-account-capacity check stopped an otherwise approved bounded provider workflow.
+- L260 (phase1,handoff,compatibility): The standalone frozen v2 exporter produced an archive after a v3.1 listening-approved visual intent was changed.
