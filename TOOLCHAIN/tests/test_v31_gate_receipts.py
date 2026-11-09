@@ -243,7 +243,8 @@ class NewProjectRouting(unittest.TestCase):
  def test_new_cli_project_requires_topic_and_witnessed_routes(self):
   import tempfile,front_cli as CLI
   from pathlib import Path
-  with tempfile.TemporaryDirectory() as tmp:
+  from unittest.mock import patch
+  with tempfile.TemporaryDirectory() as tmp,patch.dict('os.environ',{'LEDGER_CHANNEL_DIR':str(Path(tmp)/'channel'),'LEDGER_FRONT_CHECKPOINT_DIR':str(Path(tmp)/'checkpoints')}):
    root=Path(tmp)/'project';parse=CLI.parser().parse_args
    CLI.dispatch(parse(['init',str(root),'--slug','new-route','--episode','1']))
    self.assertEqual(C.project(root).get('front_gate_model'),'v31')
@@ -344,6 +345,11 @@ class ListeningExport(unittest.TestCase):
   with self.assertRaisesRegex(ValueError,'listening-bound'):CLI.dispatch(parse(['handoff',str(self.root),'--out',str(self.f.base/'legacy')]))
   out=CLI.dispatch(parse(['handoff-v31',str(self.root),'--out',str(self.f.base/'v31-cli'),'--listening-receipt',r['receipt_sha256']]))
   self.assertTrue(out['status'].startswith('EXPORTED'))
+ def test_legacy_listening_confirm_cannot_skip_review_packet(self):
+  import front_cli as CLI
+  self.pending();args=CLI.parser().parse_args(['audio',str(self.root),'confirm','--message','approve','--all-pass'])
+  with self.assertRaisesRegex(ValueError,'v31-listening'):CLI.dispatch(args)
+  self.assertEqual(C.load(self.root/'STATE.json')['state'],'LISTENING_REVIEW_PENDING')
  def test_listening_derived_confirmation_mutations_refused(self):
   import v31_listening as L
   self.pending();p=L.prepare(self.root);r=L.confirm(self.root,p['packet_sha256'],'approve','TEST-ONLY:listening');receipt=C.load(self.root/r['receipt'])

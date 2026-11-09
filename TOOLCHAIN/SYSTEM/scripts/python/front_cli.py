@@ -140,6 +140,8 @@ def dispatch(a):
   if a.action=='bind':require(a.pack,'--pack required');return R.bind(root,a.pack)
   return R.round_state(root)
  if a.cmd=='audio':
+  if a.action=='confirm':
+   require(project(root).get('front_gate_model')!='v31' and not list((root/'FRONT').glob('v31-text-approval-*')),'V3.1 projects must use v31-listening confirmation')
   # Old provider routes do not bind the reviewed v3.1 visual witness.
   # Keep them only for pre-v3.1 projects; never downgrade a witnessed project.
   if a.action in ('auto-plan','auto-run','asr-plan','asr-run'):

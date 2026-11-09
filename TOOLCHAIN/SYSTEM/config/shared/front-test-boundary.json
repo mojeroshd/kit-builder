@@ -3,6 +3,14 @@
   "selection": "Every active test declares default_acceptance or extended_active with its reason; legacy_quarantined records remain excluded. Extended includes both active profiles.",
   "tests": [
     {
+      "id": "test_v31_gate_receipts.ListeningExport.test_legacy_listening_confirm_cannot_skip_review_packet",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Prevent acceptance before v3.1 listening packet",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
       "id": "test_v31_gate_receipts.NewProjectRouting.test_new_cli_project_requires_topic_and_witnessed_routes",
       "path": "tests/test_v31_gate_receipts.py",
       "status": "active",
