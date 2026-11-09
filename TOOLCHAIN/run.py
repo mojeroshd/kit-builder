@@ -23,6 +23,19 @@ def friction_search(argv):
     return 0
 
 def dispatch():
+    if len(sys.argv)>1 and sys.argv[1] in ('-h','--help'):
+        print('Kit Builder Phase 1: front (episode workflow), test (default or --extended), friction (recorded stop search).')
+        print('Historical direct commands are retained but not certified; see TOOLCHAIN/README.md. Legacy check is isolated: run.py legacy check.')
+        return 0
+    if len(sys.argv)>1 and sys.argv[1]=='check':
+        print('Legacy check is not part of Phase 1; use run.py legacy check for its explicit status.',file=sys.stderr)
+        return 2
+    if len(sys.argv)>1 and sys.argv[1]=='legacy':
+        if len(sys.argv)==3 and sys.argv[2]=='check':
+            print('Legacy check unavailable: historical pinned runtime inputs are absent from the cleaned Phase 1 checkout. Implementation and recovery history are retained; see docs/ledger/task/external-static-audit.md.',file=sys.stderr)
+        else:
+            print('Legacy check is unavailable in this checkout; historical commands are documented in TOOLCHAIN/README.md.',file=sys.stderr)
+        return 2
     if len(sys.argv)>1 and sys.argv[1]=='friction':
         return friction_search(sys.argv[2:])
     if len(sys.argv)>1 and sys.argv[1]=='front':
