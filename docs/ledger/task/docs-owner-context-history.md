@@ -100,3 +100,45 @@ Keep `topic_check.csv`, its video detail and manifest as bounded evidence; an `I
 `````markdown
 The advisor gives the owner this fixed prompt; only the Context line changes per round. The owner returns Gemini's answer, one still per shot from the release (shot-1 ... shot-N) and his own opinion. Acceptance is the owner's decision; Gemini is evidence only. Verify every claim against the stills, word timings and decoded audio before acting; Gemini has reported present features as absent (document highlight) and mis-measured dissolves (1.0 s vs measured 0.5 s); in the Rehearsal 03 caption rounds it also reported a caption layout shift and a 0.3-0.4 s number delay that frame measurement did not confirm. For features verified present, add "verify before reporting otherwise" to Context. When only polish, flip-flops or test artifacts remain, lock (S50).
 `````
+
+## RUNBOOK.md previous Restore and fresh consent
+
+`````markdown
+Restore starts a new epoch. The actual fresh owner reply must name the action it authorizes; record it using `front consent` in the relevant section. The following historical planning-only message was genuinely given for Rehearsal 03; substitute the actual episode and verified cap in the request, and wait for the owner's own response. It does not permit synthesis or any provider request:
+
+> اجازه می‌دهم پس از این بازیابی، برای تمرین سوم برنامهٔ صدا با همان متن قفل‌شده، صدا و لحن، و حداکثر ۱۰ درخواست Groq ساخته شود. در این مرحله هیچ درخواست سرویسی مجاز نیست؛ ساخت صدا فقط بعد از تأیید جداگانهٔ هش برنامه.
+
+The generic consent file does not mechanically enforce the planning-only scope. An advisor clarified this exact route for Rehearsal 03; that did not change the code or grant a general exemption from platform review. Respect the actual message and do not run audio without the separate exact-plan approval. If review blocks the consent call, stop and quote it verbatim; never rephrase or bypass it (L225; friction 139–142). An embedded master can exist even if the generic restore summary says it was not supplied; check the manifest and hash, not the summary alone (friction 148).
+`````
+
+## RUNBOOK.md previous Paged comments route
+
+`````markdown
+For an explicitly approved paged scope, use `front comments plan "$PROJECT" --config "$CONFIG" --video-id "$VIDEO_ID" --max-requests 50`. This creates a fresh v2 plan binding both official endpoints, the 50-request per-video cap, per-page costs, parameters, output and config/tool identity. For a single-plan approval, show the exact video, cap and plan hash; record a fresh grant covering its `quota_units`, then use `comments run --confirm-plan`. Do not reuse a v1 approval. The v2 route fetches a relevance-ordered thread page, then its reply pages, before advancing to the next thread page. Every thread or reply page consumes one of the shared 50 per-video slots. It stops at the last page, the cap or the first error; at most 100 items per page is an upper bound, not a promise of 5,000 comments or a complete census. A partial failure preserves collected pages and statuses; the front command attempts a failure checkpoint. Never automatically retry. The same no-caption, free-tier, quota, retention and fresh-consent controls apply. The 1-page v1 route remains available for explicitly scoped legacy plans.
+`````
+
+## RUNBOOK.md previous Narration and listening
+
+`````markdown
+### 4. **Narration and listening — OWNER INPUT; free tiers only.** The default
+   route is Gemini TTS (`gemini-3.8-flash-tts`, Charon, `Investigative,
+   conversational`) followed by Groq Whisper, selected before synthesis. After
+   Text Lock/export, record the actual current owner consent, inspect the plan,
+   and use its exact `consent_sha256`. The agent uses the documented per-run ASR
+   cap without asking the owner, never above the provider's free-tier daily limit.
+   The existing exact-plan approval includes that ceiling; its interaction with
+   the standing decision is tracked in the `PROJECT.md` Backlog. Do not bypass
+   the existing gate. At most two TTS requests are permitted;
+   no automatic retry, paid call, or provider/manual fallback is authorized.
+   Put the API keys in the environment only for the authorized command.
+
+```sh
+python3 -B TOOLCHAIN/run.py front consent "$PROJECT" --message "$AUDIO_CONSENT_MESSAGE" --intent-ref "$AUDIO_INTENT_REF" --quota-units 0
+python3 -B TOOLCHAIN/run.py front audio "$PROJECT" auto-plan --asr-max-requests 10
+# After the actual exact-plan reply, record it, set PLAN_HASH to its consent_sha256, then run once.
+python3 -B TOOLCHAIN/run.py front consent "$PROJECT" --message "$PLAN_REPLY" --intent-ref "$PLAN_INTENT_REF" --quota-units 0
+python3 -B TOOLCHAIN/run.py front audio "$PROJECT" auto-run --asr-max-requests 10 --confirm-plan "$PLAN_HASH"
+```
+
+   The two separate owner messages are mandatory: first the planning-only message in Restore (or an actual fresh equivalent); after the new plan is shown, ask for the historically accepted exact response `تأیید طرح <PLAN_HASH>`. Wait for the actual reply, check the exact current `consent_sha256`, record that reply again through `front consent --quota-units 0` with the current-chat intent, then run once. Preserve the exact plan and checkpoint privately before the stop. `auto-run` includes synthesis and alignment; upload its actual success or automatic failure checkpoint immediately, not a fabricated intermediate stop. Log each provider request and exact HTTP status; on ASR/alignment rejection retain raw response and stop (L225; friction 145). Do not edit raw timestamps, weaken checks, or automatically retry. Any subsequent recovery must comply with active rules and its actual scoped owner approval. The run cap is 10 Groq requests only if within the current free daily limit; at most two TTS chunks, and the exact plan may specify fewer.
+`````

@@ -13,7 +13,9 @@ Discovery: existing documentation has repeated operational cap numbers, while `f
 - `06c8b52de99f89f608d07de4e0d9a3e6793a35ea`: preserved exact old-path rule text in [frozen history](frozen-studio-old-path-rules.md), linked S50, retained mixed-rule active portions, and pointed A15 to the canonical runbook prompt. Documentation 7/7 and EP2 passed.
 - Moved prior roadmap and handoff context plus specific runbook historical observations to [preserved context](docs-owner-context-history.md), leaving links. Roadmap has one line per stage; handoff is 21 lines. Clarified batch-manifest versus single-plan consent and linked quota conflict to friction 107 and Backlog without changing a gate.
 - Added stage-line, handoff-line-limit and unique rule-definition tests with negative fixtures. Before the restructure, the new structure test failed on the old multi-line stages and long handoff; after, documentation passed 9/9.
+- On checkpoint `c6bd5a4fb4b63c3d479b3658809acf4e5d41c20f`, full acceptance passed 708/708 tests and 28/28 suites; pinned EP2 matched with its one pre-existing gap.
+- Consolidated the active runbook’s audio and comment-route cap literals into README, retaining old operational text in the [context history](docs-owner-context-history.md). Runbook uses named variables populated from README; code and historic records remain unchanged. Documentation 9/9. The scope of a cap regression check remains unresolved pending the owner’s answer.
 
 ## Resume here
 
-Push this passing independent step. Resolve the cap-scope question before implementing or claiming the requested literal-only invariant; preserve runtime gates and history. Finish consolidation and regression tests, run documentation, acceptance and pinned EP2, push and merge under C40 only when complete.
+Push the passing active-document cap step. Resolve the cap-scope question before implementing or claiming the requested literal-only invariant; preserve runtime gates and history. Finish consolidation and regression tests, run documentation, acceptance and pinned EP2, push and merge under C40 only when complete.

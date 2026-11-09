@@ -107,4 +107,7 @@ After the required reading in [Advisor entry](docs/ADVISOR_START.md), use the
 state-specific commands, owner stops and checkpoint instructions. Select at most three competitor videos;
 transcripts are `owner_supplied`: do not download them yourself (K25). The
 documented automatic per-run ceiling is 10 Groq ASR requests and at most two TTS
-chunks, subject to the exact approved plan and provider free-tier daily limit.
+chunks, subject to the exact approved plan and provider free-tier daily limit. The
+comment route permits at most 50 requests per video, subject to the actual approved
+plan, total manifest limit and available free-tier quota; this is a route limit, not
+a verified provider account limit.
