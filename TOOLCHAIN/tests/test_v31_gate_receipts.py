@@ -122,6 +122,14 @@ class ContentAudio(unittest.TestCase):
   second=A.plan(restored,1)
   self.assertEqual(first['text_receipt_sha256'],second['text_receipt_sha256'])
   self.assertNotEqual(first['epoch_consent_sha256'],second['epoch_consent_sha256'])
+ def test_cli_v31_run_uses_text_receipt_and_caps(self):
+  import v31_gate_receipts as V,front_safety as S,front_cli as CLI
+  from unittest.mock import patch
+  receipt=V.require_shot_receipt(self.root);S.consent(self.root,receipt['owner_message'],receipt['intent_ref'],0)
+  with patch('audioflow.providers.request',side_effect=self.f.transport):
+   result=CLI.dispatch(CLI.parser().parse_args(['audio',str(self.root),'v31-run','--asr-max-requests','1']))
+  self.assertEqual(result['status'],'LISTENING_REVIEW_PENDING');self.assertEqual(len(self.f.calls),2)
+  self.assertEqual(result['checkpoint']['stage'],'audio')
  def test_v31_run_refuses_planning_only_grant(self):
   import v31_content_audio as A
   A.plan(self.root,1)
@@ -136,7 +144,7 @@ class ContentAudio(unittest.TestCase):
   with self.assertRaisesRegex(ValueError,'Fresh action-scoped'):A.run(restored,1,send=self.f.transport)
   self.assertEqual(self.f.calls,[])
   S.consent(restored,A.fresh_audio_consent_sentence(C.sha(C.encode(receipt))),'TEST-ONLY:fresh',0)
-  with patch.object(A,'require_verified_free_tier_capacity'):result=A.run(restored,1,send=self.f.transport)
+  result=A.run(restored,1,send=self.f.transport)
   self.assertEqual(result['status'],'LISTENING_REVIEW_PENDING')
  def test_v31_run_refuses_negative_text_lock_message(self):
   import v31_content_audio as A,front_safety as S,v31_gate_receipts as V
@@ -148,19 +156,20 @@ class ContentAudio(unittest.TestCase):
   receipt=dict(V.require_shot_receipt(self.root));receipt['owner_message']='no';S.new_epoch(self.root)
   S.consent(self.root,A.fresh_audio_consent_sentence(C.sha(C.encode(receipt))),'TEST-ONLY:fresh',0)
   with self.assertRaisesRegex(ValueError,'Explicit'):A._require_audio_authority(self.root,receipt)
- def test_v31_run_refuses_unknown_provider_account_limits(self):
+ def test_v31_run_unknown_account_balance_uses_documented_caps(self):
   import v31_content_audio as A,front_safety as S,v31_gate_receipts as V
   receipt=V.require_shot_receipt(self.root);S.consent(self.root,receipt['owner_message'],receipt['intent_ref'],0)
-  A.plan(self.root,1)
-  with self.assertRaisesRegex(ValueError,'verified provider/account free-tier capacity'):A.run(self.root,1,send=self.f.transport)
-  self.assertEqual(self.f.calls,[])
+  record=A.plan(self.root,1);result=A.run(self.root,1,send=self.f.transport)
+  self.assertEqual(result['status'],'LISTENING_REVIEW_PENDING')
+  self.assertEqual(record['plan']['external_requests'][1]['maximum_requests'],1)
+  self.assertEqual(len(self.f.calls),2)
  def test_v31_run_requires_bound_owner_grant_and_respects_caps(self):
   import v31_content_audio as A,front_safety as S,v31_gate_receipts as V
   receipt=V.require_shot_receipt(self.root)
   S.consent(self.root,receipt['owner_message'],receipt['intent_ref'],0)
   from unittest.mock import patch
   A.plan(self.root,1)
-  with patch.object(A,'require_verified_free_tier_capacity'):result=A.run(self.root,1,send=self.f.transport)
+  result=A.run(self.root,1,send=self.f.transport)
   self.assertEqual(result['status'],'LISTENING_REVIEW_PENDING');self.assertEqual(len(self.f.calls),2)
  def test_v31_run_stops_before_asr_when_visual_changes_during_synthesis(self):
   import v31_content_audio as A,front_safety as S,v31_gate_receipts as V
@@ -172,8 +181,48 @@ class ContentAudio(unittest.TestCase):
     p=self.root/'DRAFT_SCRIPT_v2.md';p.write_text(p.read_text().replace('[cause_chain]','[changed]',1))
    return result
   from unittest.mock import patch
-  with patch.object(A,'require_verified_free_tier_capacity'):
-   with self.assertRaises((ValueError,OSError)):A.run(self.root,1,send=changed)
+  with self.assertRaises((ValueError,OSError)):A.run(self.root,1,send=changed)
+  self.assertEqual(len(self.f.calls),1)
+ def test_v31_run_refuses_changed_metadata_bytes_before_dispatch(self):
+  import v31_content_audio as A,front_safety as S,v31_gate_receipts as V
+  receipt=V.require_shot_receipt(self.root);S.consent(self.root,receipt['owner_message'],receipt['intent_ref'],0)
+  A.plan(self.root,1);p=self.root/'AUDIO_HANDOFF/speech_metadata.json';p.write_bytes(p.read_bytes()+b' ')
+  with self.assertRaises((ValueError,OSError)):A.run(self.root,1,send=self.f.transport)
+  self.assertEqual(self.f.calls,[])
+ def test_v31_run_refuses_each_changed_audio_input(self):
+  import v31_content_audio as A,front_safety as S,v31_gate_receipts as V,workflow_state as W
+  from unittest.mock import patch
+  receipt=V.require_shot_receipt(self.root);S.consent(self.root,receipt['owner_message'],receipt['intent_ref'],0)
+  kit=W.kit_config;channel=W.channel_file;copies={}
+  for role,getter in [('kit',kit),('channel',channel)]:
+   for name in ('AUDIO_POLICY.json','AUDIO_ALIASES.json'):
+    path=self.f.base/(role+'-'+name);path.write_bytes(getter(name).read_bytes());copies[(role,name)]=path
+  def kit_file(name):return copies.get(('kit',name)) or kit(name)
+  def channel_file(name):return copies.get(('channel',name)) or channel(name)
+  with patch.object(W,'kit_config',side_effect=kit_file),patch.object(W,'channel_file',side_effect=channel_file):
+   record=A.plan(self.root,1)
+   for name in record['input_sha256']:
+    if name.startswith('kit:'):path=copies[('kit',name[4:])]
+    elif name.startswith('channel:'):path=copies[('channel',name[8:])]
+    elif name.startswith('project:'):path=self.root/name[8:]
+    else:path=self.root/name
+    old=path.read_bytes() if path.exists() else None
+    try:
+     path.write_bytes((old if old is not None else b'{}')+b' ')
+     with self.subTest(input=name):
+      with self.assertRaises((ValueError,OSError)):A.run(self.root,1,send=self.f.transport)
+      self.assertEqual(self.f.calls,[])
+    finally:
+     if old is None:path.unlink()
+     else:path.write_bytes(old)
+ def test_v31_run_stops_on_verbatim_provider_quota_error(self):
+  import v31_content_audio as A,front_safety as S,v31_gate_receipts as V
+  from audioflow.providers import ProviderHTTPFailure
+  receipt=V.require_shot_receipt(self.root);S.consent(self.root,receipt['owner_message'],receipt['intent_ref'],0)
+  A.plan(self.root,1)
+  def fail(url,headers,body):
+   self.f.calls.append((url,body));raise ProviderHTTPFailure(429,'TEST ONLY quota response')
+  with self.assertRaisesRegex(ProviderHTTPFailure,'TEST ONLY quota response'):A.run(self.root,1,send=fail)
   self.assertEqual(len(self.f.calls),1)
  def test_changed_audio_plan_is_refused(self):
   import v31_content_audio as A
