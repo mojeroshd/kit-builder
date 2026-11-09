@@ -15,8 +15,8 @@ def prepare(root, topic, brief, limitations):
         inputs[role]={'path':path,'sha256':sha(raw),'content':text}
     doc={'schema':'timeledger.v31-topic-review.v1','project_id':c['authorization_origin']['project_id'],
          'run_key':c['run_key'],'epoch_sha256':sha(safe(root,'.front-runtime/EPOCH.json').read_bytes()),
-         'inputs':inputs,'actions':['topic-choice','offline-research-plan','offline-comment-plan','bounded-official-research'],
-         'limits':'Plans are offline. Official research may run under existing code quota and retry limits; no paid services or publication.'}
+         'inputs':inputs,'actions':['topic-choice','offline-research-plan','offline-comment-plan'],
+         'limits':'Offline planning only; no provider calls, paid services or publication.'}
     raw=encode(doc); digest=sha(raw);folder='FRONT/v31-topic-reviews/'+digest
     publish_dir(root/folder,{'packet.json':raw})
     return {'packet':folder+'/packet.json','packet_sha256':digest}
@@ -27,7 +27,7 @@ def _packet(root,digest):
     raw=safe(root,'FRONT/v31-topic-reviews/'+digest+'/packet.json').read_bytes()
     require(sha(raw)==digest,'Topic packet changed'); d=load(safe(root,'FRONT/v31-topic-reviews/'+digest+'/packet.json'))
     c=project(root)
-    require(d['schema']=='timeledger.v31-topic-review.v1' and d['project_id']==c['authorization_origin']['project_id'] and d['run_key']==c['run_key'] and d['actions']==['topic-choice','offline-research-plan','offline-comment-plan','bounded-official-research'],'Topic review scope or identity changed')
+    require(d['schema']=='timeledger.v31-topic-review.v1' and d['project_id']==c['authorization_origin']['project_id'] and d['run_key']==c['run_key'] and d['actions']==['topic-choice','offline-research-plan','offline-comment-plan'],'Topic review scope or identity changed')
     require(set(d['inputs'])=={'topic','research_brief','limitations'},'Incomplete topic review')
     for row in d['inputs'].values():
         current=safe(root,row['path']).read_bytes()
@@ -47,17 +47,22 @@ def accept(root,packet_sha256,message,intent_ref):
 
 
 def fresh_consent_sentence(digest):
-    return 'I approve offline research and comment planning and bounded official research for topic receipt '+digest+', within code caps and without automatic retry.'
+    return 'I approve offline research and comment planning for topic receipt '+digest+'.'
 
 
-def require_topic(root,digest):
-    import front_safety
+def verify_topic_receipt(root,digest):
     root=private_project(root);require(isinstance(digest,str) and re.fullmatch('[0-9a-f]{64}',digest),'Invalid topic receipt hash')
     path=safe(root,'FRONT/v31-topic-receipts/'+digest+'/receipt.json');raw=path.read_bytes()
     require(sha(raw)==digest,'Topic receipt changed');receipt=load(path)
     require(set(receipt)=={'schema','packet_sha256','owner_message','intent_ref'} and receipt['schema']=='timeledger.v31-topic-receipt.v1','Invalid topic receipt')
     require(isinstance(receipt['owner_message'],str) and receipt['owner_message'].casefold().strip().rstrip('.!！。').strip() in {'approve','approved','تایید','تأیید','تایید میکنم','تأیید می‌کنم','تایید می‌کنم','تأیید میکنم'} and isinstance(receipt['intent_ref'],str) and bool(receipt['intent_ref'].strip()),'Explicit positive topic choice and reference required')
-    packet=_packet(root,receipt['packet_sha256']);grant=front_safety.require_consent(root)
+    packet=_packet(root,receipt['packet_sha256'])
+    return root,receipt,packet
+
+
+def require_topic(root,digest):
+    import front_safety
+    root,receipt,packet=verify_topic_receipt(root,digest);grant=front_safety.require_consent(root)
     epoch=sha(safe(root,'.front-runtime/EPOCH.json').read_bytes())
     if epoch==packet['epoch_sha256']:
         require(grant['owner_message']==receipt['owner_message'] and grant['intent_ref']==receipt['intent_ref'],'Current topic-choice grant required')
@@ -73,10 +78,19 @@ def _bound_plan(root,digest,kind,make,path):
     return {'topic_receipt_sha256':digest,'plan_sha256':record['plan_sha256'],'plan':result}
 
 
+def research_consent_sentence(digest,plan_hash):
+    return 'I approve bounded official research for topic receipt '+digest+' and research plan '+plan_hash+', within code caps and without automatic retry.'
+
+
 def require_research_run(root,digest):
-    """Check actual topic scope and the exact planned file before native dispatch."""
-    root=private_project(root);context=require_topic(root,digest)
+    """Check topic inputs, action-specific actual consent, and plan before dispatch."""
+    import front_safety
+    root,receipt,packet=verify_topic_receipt(root,digest)
+    epoch=sha(safe(root,'.front-runtime/EPOCH.json').read_bytes())
     plan_hash=sha(safe(root,'FRONT/RESEARCH_PLAN.json').read_bytes())
+    grant=front_safety.require_consent(root)
+    require(grant['owner_message']==research_consent_sentence(digest,plan_hash),'Explicit research execution consent for exact topic receipt and plan required')
+    context={'receipt_sha256':digest,'packet_sha256':receipt['packet_sha256'],'epoch_sha256':epoch,'consent_sha256':sha(safe(root,'.front-runtime/CONSENT.json').read_bytes())}
     records=[]
     for path in (root/'FRONT/v31-topic-plans').glob('*/plan.json'):
         raw=path.read_bytes();require(path.parent.name==sha(raw),'Topic-plan record changed')
