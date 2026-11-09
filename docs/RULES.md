@@ -29,7 +29,7 @@ This is the only source of active rules. Lessons: TOOLCHAIN/RULES/experience-jou
 - [C23] Keep the parsed consumer structure of copied templates but make every other sentence and command true for the actual release.
 - [C24] Keep dated historical observations labelled when removing release-specific values; confirm the literal refers to the same fact, not merely the same number.
 - [C25] Change pinned or hash-bound files only with their updated pins in the same commit and a check proving only the intended change; for the journal, prove all previous bytes identical and new entries appended at the end; never loosen the pin check.
-- [C26] Read this rules file and the whole experience journal at the start of work; make lessons available to future agents and avoid storing secrets or private unredacted material in them.
+- [C26] Read this rules file at the start of work; search the experience journal and FRICTION_LOG by task keywords and verbatim errors (run.py friction), never read the journal in full; make lessons available to future agents and avoid storing secrets or private unredacted material in them.
 - [C27] Size work so one session can complete it; split large work into separately pushed parts rather than treating a lost session as lost work.
 - [C28] Inventory all readers and visual-type switches before changing shared paths or types; keep selected-handoff state out of episode-specific code or configuration.
 

@@ -139,8 +139,8 @@ def document_errors(name, category, role, text):
         positions = [text.find(source) for source in SOURCES]
         if any(pos < 0 for pos in positions) or positions != sorted(positions):
             errors.append('Entry must list all sources in order: ' + name)
-        if not re.search(r'whole[^\n]*TOOLCHAIN/RULES/experience-journal\.jsonl', text, re.I):
-            errors.append('Entry must request the whole journal: ' + name)
+        if not re.search(r'search[^\n]*TOOLCHAIN/RULES/experience-journal\.jsonl', text, re.I) or not re.search(r'never read[^\n]*(?:in full|entire)', text, re.I):
+            errors.append('Entry must search, never read the journal in full: ' + name)
         if 'LESSONS.md' not in text or not re.search(r'\bindex\b', text, re.I):
             errors.append('Entry must identify the journal index: ' + name)
     elif category == 'pointer':
@@ -412,7 +412,7 @@ class RulesDocumentation(unittest.TestCase):
         self.assertTrue(document_errors('example.md', 'entry', 'entry',
                                        'docs/ADVISOR_HANDOFF.md docs/RULES.md'))
         self.assertEqual([], document_errors('example.md', 'entry', 'entry',
-            'docs/RULES.md\nwhole TOOLCHAIN/RULES/experience-journal.jsonl (LESSONS.md index)\ndocs/ADVISOR_HANDOFF.md'))
+            'docs/RULES.md\nSearch TOOLCHAIN/RULES/experience-journal.jsonl (LESSONS.md index); never read it in full\ndocs/ADVISOR_HANDOFF.md'))
         self.assertTrue(document_errors('example.md', 'pointer', 'pointer', 'No target'))
         self.assertTrue(document_errors('example.md', 'pointer', 'pointer', 'AGENTS.md' + 'x' * 1000))
         self.assertTrue(document_errors('example.md', 'history', 'history', 'Undated prose'))
