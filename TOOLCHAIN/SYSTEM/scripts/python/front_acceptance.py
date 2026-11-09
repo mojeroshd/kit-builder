@@ -1,7 +1,8 @@
 """Owner-approved Phase 1 acceptance suite identities, captured before selection."""
 ACCEPTED = {
+    'tests/test_handoff_word_projection.py': (7, '78e53e15f8c010dc910db1e70f12cde09bb9d365fceaf2f87639a6f116438744'),
     'tests/test_comment_route.py': (8, 'db1e8738ce6715240ad9f90a40f5811dd82fd53ed2f213e9b7fa5a66d972c787'),
-    'tests/test_handoff_v31.py': (8, '124b6c8fe673dd0b7d3d66b5241b6b57f217e5a04ee75506e007ad0fc6d06036'),
+    'tests/test_handoff_v31.py': (9, 'b6a454d8cd480bd7269d262f242eb37bfebc0e507e5418e00bf4a7f45e1c2080'),
     'tests/test_sandbox_bootstrap.py': (7, '303c3552b8a6a5929b6ce339dd8a93cc1781ac8b427a2db3ab20155662bd6368'),
     'tests/test_v3_k26_word_pipeline.py': (3, '5bea6894ba8f744a19eda084198022b947921007d299e23c5fbf610d464524d8'),
     'tests/test_rules_docs.py': (6, '7aad058cc0ded884a86c37d33d7718df75d6bc1da7900e0fcd4fecb56387bef3'),
@@ -23,7 +24,7 @@ ACCEPTED = {
     'tests/test_directing_inputs.py': (62, 'fb46d8680bc07776e9b3338ee73f6c3b71f0cc2f837c5f0cb94cbff305ba81ba'),
     'tests/test_groq_derivative.py': (5, '35996ed6b10be3ef44f583c6d8b8c6de2b7718b8d5c8273f61a2cbaf8d0a6022'),
     'tests/test_groq_provider.py': (15, '85be875a113f2302243d7a95c3ea6a133526179e7ceda19baad4f3f41c47a243'),
-    'tests/test_groq_acquisition.py': (8, '3c9b62bd607a642f2ec35350ed5ed5c9ea27ba8fcc1360761834ec030b29e4dd'),
+    'tests/test_groq_acquisition.py': (16, '7e813f2aa8d62375f1be65e5fed897bbf7a0f1498bfc1add4649e1657e9af06b'),
     'tests/test_groq_integration.py': (5, '833fab3d2024fa50332375d63c8f04e112753322808d103e7813c1e06de3945b'),
 }
 RESEARCH_ROOT = 'tests/role_tests/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/tests'
