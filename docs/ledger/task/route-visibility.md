@@ -22,6 +22,8 @@
 
 - Route now recognizes a recorded front handoff as including directing inputs, and checks existing sealed candidate state and delivery artifacts for later-stage observations. Synthetic tests cover a hash-checked candidate, tampering and an unverified delivery artifact; no owner or Studio approval is fabricated. Revised silver sample has directing and handoff DONE, visual coverage NEXT/unverified, later Studio stages unverified, publication MISSING-TOOL. Focused 16/16, docs 12/12, acceptance 729/729 in 29 suites and EP2 PASS.
 
+- Runbook command checks now use the real front argument parser (L232), resolve embedded Python script references and surface newly unmapped runbook sections instead of silently omitting them. Project-relative evidence rejects linked/escaping paths. Focused 19/19, documentation 12/12, acceptance 732/732 across 29/29 suites; EP2 PASS, 34 identical entries.
+
 ## Resume here
 
 The implementation and exception fix are tested. Recheck command coverage, read-only behavior and sample limitations; do not change existing gates, approvals or default doctor exits. Identify steps from the current runbook, check documented command implementations and use only verifiable current project evidence. Run documentation, acceptance and the pinned EP2 rebuild, record sample output with its provenance, then merge under C40 and delete only this task branch. Never modify the episode branch.

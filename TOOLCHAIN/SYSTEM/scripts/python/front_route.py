@@ -4,7 +4,7 @@ The view does not authorize operations. Unknown external/manual evidence stays
 unknown, and out-of-order reports are observations rather than new gates.
 """
 from pathlib import Path
-import json, re, shlex
+import contextlib, io, json, re, shlex
 from front_common import load, project, safe
 
 KIT = Path(__file__).resolve().parents[3]
@@ -59,6 +59,14 @@ def resolve_command(line, kit=KIT):
   f=kit/'SYSTEM/scripts/python'/targets[first]
   if not f.is_file():missing.append(str(f.relative_to(repo)))
   if first=='front' and len(rest)>1:
+   # The same parser used by L232 rejects removed subcommands and bad syntax.
+   from front_cli import parser
+   parsed=rest[1:]
+   for flag in ('--episode','--quota-units','--asr-max-requests','--max-requests','--total-requests'):
+    if flag in parsed and parsed.index(flag)+1<len(parsed) and parsed[parsed.index(flag)+1].startswith('$'):parsed[parsed.index(flag)+1]='1'
+   try:
+    with contextlib.redirect_stderr(io.StringIO()):parser().parse_args(parsed)
+   except SystemExit:missing.append('invalid front command: '+rest[1])
    action=rest[1]
    targets2={'research':'front_research.py','comments':'front_comments.py','consent':'front_safety.py','ledger':'front_quantities.py','draft':'front_text.py','prepare-review':'front_text.py','review':'front_text.py','text-lock':'front_text.py','audio':'front_audio.py','handoff-v31':'front_handoff_v31_export.py','doctor':'front_safety.py'}
    name=targets2.get(action)
@@ -74,8 +82,8 @@ def evidence(root, doctor):
  try:c=project(root)
  except (OSError,ValueError,KeyError,TypeError):c={}
  def present(name):
-  p=root/name
-  return p.is_file() and not any(x.is_symlink() for x in (p,*p.parents))
+  try:return safe(root,name,False).is_file()
+  except (OSError,ValueError,TypeError):return False
  # Completion of research artifacts is not evidence of current consent or a
  # separately authenticated editorial decision. No authorization is inferred.
  research='original_research' in passed
@@ -86,7 +94,7 @@ def evidence(root, doctor):
   attempts=load(root/'FRONT/COMMENT_ATTEMPTS.json'); comments_done=any(x.get('status')=='COMPLETE' and x.get('request_count',0)>0 for x in attempts.get('attempts',[]))
  except (OSError,ValueError,KeyError,TypeError):comments_done=False
  try:
-  events=[json.loads(line) for line in (root/'runlog.jsonl').read_text().splitlines()]
+  events=[json.loads(line) for line in safe(root,'runlog.jsonl').read_text().splitlines()]
   handed_off=any(x.get('stage')=='front handoff' and x.get('accepted_rejected')=='accepted' and x.get('detail',{}).get('exit_code')==0 for x in events)
  except (OSError,ValueError,KeyError,TypeError):handed_off=False
  # Legacy project state can record candidate artifacts, but cannot establish
@@ -128,7 +136,7 @@ def evidence(root, doctor):
   'research_scope':present('FRONT/RESEARCH_PLAN.json'),
   'topic_comments':present('FRONT/COMMENTS_PLAN.json'),
   'topic_sources':bool(c.get('front_draft') or c.get('front_research') or c.get('front_ledger')),
-  'visual_coverage':any((root/'research').glob('asset-*.json')) if (root/'research').is_dir() else False,
+  'visual_coverage':any(present('research/'+p.name) for p in (root/'research').glob('asset-*.json')) if (root/'research').is_dir() and not (root/'research').is_symlink() else False,
   'script_review':bool(c.get('front_review')),
   'text_lock':bool(c.get('authoritative',{}).get('script')),
   'narration':present('AUDIO_HANDOFF/NARRATION_EXPORT.json'),
@@ -179,6 +187,17 @@ def route(root, doctor, kit=KIT, repo=REPO):
   status='MISSING-TOOL' if missing else 'DONE' if signals[key] else 'NEXT' if not first_pending else 'BLOCKED'
   if status!='DONE':first_pending=True
   rows.append({'step':label,'status':status,'detail':details.get(key,'Verified by existing project evidence.' if signals[key] else 'No verified completion evidence in this project.'),'missing_tools':sorted(set(missing)),'documented_commands':commands,'observed':observations[key]})
+ # Surface newly inserted RUNBOOK headings instead of silently omitting them.
+ keys=list(sec);start=next((i for i,h in enumerate(keys) if h.startswith('1. **Research scope')),len(keys))
+ end=next((i for i,h in enumerate(keys) if h.startswith('Friction quick reference')),len(keys))
+ for i,h in reversed(list(enumerate(keys[start:end],start))):
+  if any(h.startswith(step[2]) for step in STEPS):continue
+  next_index=next((n for n,step in enumerate(STEPS) if any(k.startswith(step[2]) for k in keys[i+1:end])),len(rows))
+  rows.insert(next_index,{'step':'Unmapped RUNBOOK section: '+h,'status':'MISSING-TOOL','detail':'Route mapping is missing; inspect the documented section.','missing_tools':['route mapping'],'documented_commands':documented(sec[h]),'observed':False})
+ pending=False
+ for row in rows:
+  if row['status'] not in ('DONE','MISSING-TOOL'):row['status']='BLOCKED' if pending else 'NEXT'
+  if row['status']!='DONE':pending=True
  warnings=[]
  for i,row in enumerate(rows):
   if row['status']!='DONE':

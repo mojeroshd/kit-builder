@@ -107,6 +107,17 @@ class RouteView(unittest.TestCase):
   state['seal']=W._seal(state);(self.project/'STATE.json').write_text(json.dumps(state));video.write_bytes(b'changed')
   with patch.object(R,'project',return_value={}):signals,observed,_=R.evidence(self.project,{'checks':[]})
   self.assertFalse(signals['render']);self.assertFalse(observed['render'])
+ def test_unknown_front_subcommand_is_a_missing_tool(self):
+  cmd='python3 -B TOOLCHAIN/run.py front nonexistent "$PROJECT"'
+  self.assertTrue(any('invalid front command' in x for x in R.resolve_command(cmd,self.kit)))
+ def test_new_runbook_section_cannot_disappear_from_route(self):
+  p=self.repo/'docs/RUNBOOK.md';p.write_text(p.read_text().replace('### 3. **Script review','### New unrecognized stage\n\nManual work.\n\n### 3. **Script review'))
+  rows=self.view()['steps'];i=next(i for i,x in enumerate(rows) if x['step']=='Unmapped RUNBOOK section: New unrecognized stage')
+  self.assertEqual(rows[i]['status'],'MISSING-TOOL');self.assertEqual(rows[i+1]['step'],'Owner script review')
+ def test_escaping_project_host_is_not_followed(self):
+  with patch.object(R,'project',return_value={'host':'../../outside'}):
+   signals,observed,_=R.evidence(self.project,{'checks':[]})
+  self.assertFalse(signals['listening']);self.assertFalse(observed['listening'])
  def test_unverifiable_manual_steps_do_not_infer_approval(self):
   s,o,d=R.evidence(self.project,{'checks':[]})
   for key in ('visual_coverage','storyboard','render','video_review','publication'):self.assertFalse(s[key])

@@ -44,7 +44,7 @@ def dispatch(a):
  root=Path(a.project).absolute()
  if a.cmd=='doctor':
   result=S.doctor(root)
-  if a.route:
+  if getattr(a,'route',False):
    try:
     from front_route import route
     result['route']=route(root,result)
