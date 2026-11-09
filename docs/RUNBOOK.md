@@ -4,6 +4,14 @@
 
 On any stop, search docs/FRICTION_LOG.md by the verbatim error first.
 
+Run the route view at episode start and before every owner gate.
+
+```sh
+python3 -B TOOLCHAIN/run.py front doctor "$PROJECT" --route
+```
+
+The view is read-only and diagnostic, not an approval or a new gate. A missing or unverified record does not prove that an external Studio step was never done; verify it in Studio. A restore requires fresh consent independently of route status.
+
 Run `python3 -B TOOLCHAIN/run.py friction "<verbatim error>"` to list matching rows and their recorded resolutions. A matching message does not establish the same cause or transfer an approval.
 
 Use this after the ordered readings in [Advisor entry](ADVISOR_START.md); this is the first operational read. The command route is Phase 1; video review is an advisor procedure. Set every capitalized shell variable to the real, current episode value; never use example hashes, fixtures, past replies or guessed IDs as current evidence. Use canonical absolute paths (C09). Keep a task ledger with the state, commands, exact HTTP statuses, checkpoint hashes, actual owner-message references and evidence. No automatic retry; free tiers only. On quota, rate-limit, billing or auth error stop and report its verbatim message (C18). Stop on review/platform blocks or failed gates; preserve raw responses and failure checkpoints. An owner reply never implies approval outside the scope shown to them.
@@ -360,6 +368,8 @@ python3 -B TOOLCHAIN/SYSTEM/scripts/python/front_handoff_verify.py verify "$OUT/
 Follow `HANDOFF_SPEC.md` Consumer verification and producer baseline procedure. Verify a new private prerelease's repository privacy and absent tag first; upload `HANDOFF_V31.zip` and `CHECKSUMS.sha256` once, re-download both, compare their SHA-256 values, and verify the downloaded bundle. Record producer baseline and privately verify the returned handoff checkpoint and any research archive as above. Quote projection only recognizes a nonempty `exact quote: ` marker; never silently repair an owner-approved ledger or claim null quotes are present (L226/L228; friction 147).
 
 ## Studio
+
+Before render, show the owner the per-shot storyboard for review; this is visible in the route view and does not add a software gate. The future publication package step remains superseded/missing; see the [publication backlog](../PROJECT.md#backlog).
 
 Pass the verified private release and explicit gaps to Studio; read Studio `AGENTS.md`, `README.md`, and `docs/CATALOG.md` on its current main. Studio owns asset sourcing, clearance and rendering; no copied Studio commands or implied render/publication approval here. The historical closeout is linked from the [rehearsal ledger](ledger/task/rehearsal-03-handoff.md).
 

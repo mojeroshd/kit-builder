@@ -23,7 +23,8 @@ def parser():
   q=s.add_parser(name);q.add_argument('project');q.add_argument('--'+arg,required=True)
   if name=='draft':q.add_argument('--source-rebind-from',help='Project-relative original ledger for a source-only correction; creates a new full review packet with identical draft bytes')
  q=s.add_parser('prepare-review');q.add_argument('project');q.add_argument('--message-file',required=True);q.add_argument('--reviewer-id',required=True);q.add_argument('--intent-ref',required=True);q.add_argument('--out',required=True)
- for name in ('text-lock','doctor'):q=s.add_parser(name);q.add_argument('project')
+ q=s.add_parser('text-lock');q.add_argument('project')
+ q=s.add_parser('doctor');q.add_argument('project');q.add_argument('--route',action='store_true',help='Read-only episode route diagnostics')
  q=s.add_parser('consent');q.add_argument('project');q.add_argument('--message',required=True);q.add_argument('--intent-ref',required=True);q.add_argument('--quota-units',type=int,required=True)
  q=s.add_parser('checkpoint');q.add_argument('project');q.add_argument('--stage',default='manual')
  q=s.add_parser('handoff');q.add_argument('project');q.add_argument('--out',required=True)
@@ -41,7 +42,17 @@ def dispatch(a):
  if a.cmd=='quantities-review':return Q.review_legacy(a.ledger,a.out)
  if a.cmd=='restore':return S.restore(a.archive,a.into,a.overwrite,a.research_db)
  root=Path(a.project).absolute()
- if a.cmd=='doctor':return S.doctor(root)
+ if a.cmd=='doctor':
+  result=S.doctor(root)
+  if getattr(a,'route',False):
+   try:
+    from front_route import route
+    result['route']=route(root,result)
+   except Exception as e:
+    detail=failure(a,e,2,record=False)
+    result['route']={'status':'FAIL','error_type':detail['error_type'],'error_text':detail['error_text']}
+
+  return result
  if a.cmd=='checkpoint':return S.create(root,a.stage)
  if a.cmd=='consent':return S.consent(root,a.message,a.intent_ref,a.quota_units)
  project(root)
@@ -111,7 +122,7 @@ def dispatch(a):
   return S.finish_stage(root,'timing' if a.action=='confirm' else 'audio',result)
  raise ValueError('Unsupported front command')
 
-def failure(a,error,code):
+def failure(a,error,code,record=True):
  """No credentials/CLI values. Restore rejection must not mutate the target."""
  import runlog
  message=str(error)
@@ -119,6 +130,7 @@ def failure(a,error,code):
   if value and len(value)>=6 and any(t in key.upper() for t in ('KEY','TOKEN','PASSWORD','SECRET')):message=message.replace(value,'[REDACTED]')
  message=re.sub(r'AIza[0-9A-Za-z_-]{20,}','[REDACTED]',message)
  detail={'exit_code':code,'error_type':type(error).__name__,'error_text':message,'command':'front '+getattr(a,'cmd','parse')}
+ if not record:return detail
  root=Path(getattr(a,'project',''))
  if getattr(a,'cmd',None)!='restore' and getattr(a,'project',None) and (root/'PROJECT.json').is_file():
   try:
@@ -134,13 +146,14 @@ def main(argv=None):
  # Argparse rejects invalid commands before any project write; keep error/exit code
  # in the external log without storing raw argument values (which may be private).
  a=argparse.Namespace(cmd='parse')
+ route_requested=bool(argv and argv[0]=='doctor' and '--route' in argv)
  try:
   a=parser().parse_args(argv);d=dispatch(a)
   blocked=d.get('owner_review_ready') is False or d.get('status') in ('BLOCKED','FAIL','MISSING','SHOTS_BLOCKED') or d.get('result')=='FAIL'
-  if blocked:failure(a,ValueError('Command did not pass; see returned complete report'),2)
+  if blocked and not (a.cmd=='doctor' and a.route):failure(a,ValueError('Command did not pass; see returned complete report'),2)
   print(encode(d).decode(),end='');return 2 if blocked else 0
  except SystemExit as e:
-  if e.code:failure(a,ValueError('Invalid command arguments; see argparse error'),int(e.code))
+  if e.code:failure(a,ValueError('Invalid command arguments; see argparse error'),int(e.code),record=not route_requested)
   return e.code
  except Exception as e:
-  d=failure(a,e,2);print(encode({'status':'FAIL',**d}).decode(),end='',file=sys.stderr);return 2
+  d=failure(a,e,2,record=not (getattr(a,'cmd',None)=='doctor' and getattr(a,'route',False)));print(encode({'status':'FAIL',**d}).decode(),end='',file=sys.stderr);return 2
