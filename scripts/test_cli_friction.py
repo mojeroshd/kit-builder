@@ -1,4 +1,5 @@
-"""Regression tests for read-only friction search and stop hints."""
+"""Regression tests for the read-only friction search command."""
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -9,46 +10,39 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 RUN = ROOT / 'TOOLCHAIN/run.py'
-HINT = 'Stopped (exit {}). Before diagnosing, run: python3 -B TOOLCHAIN/run.py friction "<verbatim error>"\n'
+LOG = ROOT / 'docs/FRICTION_LOG.md'
 
 class FrictionCli(unittest.TestCase):
  def call(self,*args):
   with tempfile.TemporaryDirectory() as d:
    env = dict(os.environ, LEDGER_FRONT_FAILURE_LOG=str(Path(d)/'failures.jsonl'))
    return subprocess.run([sys.executable,'-B',str(RUN),*args],capture_output=True,text=True,env=env,cwd=ROOT)
- def test_friction_84_normalized(self):
+ def test_friction_84_normalized_and_read_only(self):
+  before=hashlib.sha256(LOG.read_bytes()).digest()
   r=self.call('friction','Invalid ASR  word timestamps;\nno retry or estimated fallback')
-  self.assertEqual(r.returncode,0,r.stderr);self.assertIn('84',r.stdout);self.assertIn('For Rehearsal 02, the owner authorized',r.stdout);self.assertEqual(r.stderr,'')
+  row=next(x for x in LOG.read_text().splitlines() if x.startswith('| 84 |'))
+  self.assertEqual(r.returncode,0,r.stderr);self.assertIn('84 | '+row.split('|')[6].strip(),r.stdout)
+  self.assertEqual(r.stderr,'');self.assertEqual(before,hashlib.sha256(LOG.read_bytes()).digest())
  def test_no_match(self):
   r=self.call('friction','synthetic UNKNOWN 74839')
   self.assertEqual(r.returncode,0);self.assertEqual(r.stdout,'no prior friction match\n');self.assertEqual(r.stderr,'')
- def test_nonzero_hint_and_exit(self):
-  r=self.call('front','nonsense')
-  self.assertEqual(r.returncode,2);self.assertIn('invalid choice',r.stderr);self.assertTrue(r.stderr.endswith(HINT.format(2)))
- def test_success_no_hint(self):
-  r=self.call('front','--help')
-  self.assertEqual(r.returncode,0);self.assertNotIn('Stopped (exit',r.stdout+r.stderr)
- def test_json_error_original_bytes_then_hint(self):
+ def test_empty_query_is_rejected(self):
+  r=self.call('friction','  \n  ')
+  self.assertEqual(r.returncode,2);self.assertIn('text must not be empty',r.stderr)
+ def test_handoff_failure_stderr_stays_json(self):
   r=self.call('handoff','verify','/no/such/handoff.zip')
-  self.assertEqual(r.returncode,2);self.assertTrue(r.stderr.endswith(HINT.format(2)));self.assertEqual(json.loads(r.stderr[:-len(HINT.format(2))])['exit_code'],2)
-
- def test_direct_child_output_is_unchanged_and_hinted(self):
-  script = """import os,runpy,sys,types
-p=sys.argv[1];m=types.ModuleType('front_cli')
-def main(_):
- os.write(2,b'direct child error\\n')
- return 3
-m.main=main;sys.modules['front_cli']=m;sys.argv=[p,'front'];runpy.run_path(p,run_name='__main__')
+  self.assertEqual(r.returncode,2);self.assertEqual(json.loads(r.stderr)['exit_code'],2);self.assertEqual(r.stdout,'')
+ def test_blocked_front_stdout_stays_json(self):
+  script="""import runpy,sys
+from pathlib import Path
+p=Path(sys.argv[1]);sys.path.insert(0,str(p.parent/'SYSTEM/scripts/python'))
+import front_cli
+front_cli.dispatch=lambda _: {'status':'BLOCKED','reason':'synthetic'}
+sys.argv=[str(p),'front','setup','--verify'];runpy.run_path(str(p),run_name='__main__')
 """
-  r=subprocess.run([sys.executable,'-B','-c',script,str(RUN)],capture_output=True,text=True)
-  self.assertEqual(r.returncode,3);self.assertEqual(r.stderr,'direct child error\n'+HINT.format(3))
- def test_uncaught_exception_prints_traceback_then_hint(self):
-  script = """import runpy,sys,types
-p=sys.argv[1];m=types.ModuleType('front_cli')
-def main(_): raise RuntimeError('synthetic error')
-m.main=main;sys.modules['front_cli']=m;sys.argv=[p,'front'];runpy.run_path(p,run_name='__main__')
-"""
-  r=subprocess.run([sys.executable,'-B','-c',script,str(RUN)],capture_output=True,text=True)
-  self.assertEqual(r.returncode,1);self.assertIn('RuntimeError: synthetic error\n',r.stderr);self.assertTrue(r.stderr.endswith(HINT.format(1)))
+  with tempfile.TemporaryDirectory() as d:
+   env=dict(os.environ,LEDGER_FRONT_FAILURE_LOG=str(Path(d)/'failure.jsonl'))
+   r=subprocess.run([sys.executable,'-B','-c',script,str(RUN)],env=env,capture_output=True,text=True)
+  self.assertEqual(r.returncode,2);self.assertEqual(json.loads(r.stdout)['status'],'BLOCKED');self.assertEqual(r.stderr,'')
 
 if __name__=='__main__':unittest.main()

@@ -4,6 +4,8 @@
 
 On any stop, search docs/FRICTION_LOG.md by the verbatim error first.
 
+Run `python3 -B TOOLCHAIN/run.py friction "<verbatim error>"` to list matching rows and their recorded resolutions. A matching message does not establish the same cause or transfer an approval.
+
 Use this after the ordered readings in [Advisor entry](ADVISOR_START.md); this is the first operational read. The command route is Phase 1; video review is an advisor procedure. Set every capitalized shell variable to the real, current episode value; never use example hashes, fixtures, past replies or guessed IDs as current evidence. Use canonical absolute paths (C09). Keep a task ledger with the state, commands, exact HTTP statuses, checkpoint hashes, actual owner-message references and evidence. No automatic retry; free tiers only. On quota, rate-limit, billing or auth error stop and report its verbatim message (C18). Stop on review/platform blocks or failed gates; preserve raw responses and failure checkpoints. An owner reply never implies approval outside the scope shown to them.
 
 ## Doctor state map

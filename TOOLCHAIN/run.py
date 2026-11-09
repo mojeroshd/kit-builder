@@ -53,40 +53,8 @@ def dispatch():
         return channel_main(sys.argv[2:])
     from SYSTEM.manager import main
     return main()
-def _stop_hint(code):
-    print('Stopped (exit %s). Before diagnosing, run: python3 -B TOOLCHAIN/run.py friction "<verbatim error>"' % code, file=sys.stderr)
-
-def _entry():
-    old_hook = sys.excepthook
-    def exception_hook(kind, value, tb):
-        old_hook(kind, value, tb)
-        _stop_hint(130 if issubclass(kind, KeyboardInterrupt) else 1)
-    sys.excepthook = exception_hook
-    try:
-        if len(sys.argv)>1 and sys.argv[1] in ('front','handoff','test','friction'):
-            result = dispatch()
-        else:
-            from runlog import frontdoor
-            result = frontdoor(dispatch)
-    except SystemExit as exc:
-        if isinstance(exc.code, int):
-            if exc.code:
-                _stop_hint(exc.code % 256)
-            raise
-        if exc.code is None:
-            raise
-        print(exc.code, file=sys.stderr)
-        _stop_hint(1)
-        raise SystemExit(1)
-    if isinstance(result, int):
-        if result:
-            _stop_hint(result % 256)
-        return result
-    if result is None:
-        return None
-    print(result, file=sys.stderr)
-    _stop_hint(1)
-    return 1
-
 if __name__=='__main__':
-    sys.exit(_entry())
+    if len(sys.argv)>1 and sys.argv[1] in ('front','handoff','test','friction'):
+        sys.exit(dispatch())
+    from runlog import frontdoor
+    sys.exit(frontdoor(dispatch))
