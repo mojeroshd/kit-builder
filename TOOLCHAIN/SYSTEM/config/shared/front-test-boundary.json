@@ -3,6 +3,62 @@
   "selection": "Every active test declares default_acceptance or extended_active with its reason; legacy_quarantined records remain excluded. Extended includes both active profiles.",
   "tests": [
     {
+      "id": "test_v31_gate_receipts.ContentAudio.test_v31_run_refuses_negative_text_lock_after_new_epoch",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic scoped audio prototype; live execution fails closed without verified account capacity",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.ContentAudio.test_v31_run_refuses_negative_text_lock_message",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic scoped audio prototype; live execution fails closed without verified account capacity",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.ContentAudio.test_v31_run_refuses_planning_only_grant",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic scoped audio prototype; live execution fails closed without verified account capacity",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.ContentAudio.test_v31_run_refuses_unknown_provider_account_limits",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic scoped audio prototype; live execution fails closed without verified account capacity",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.ContentAudio.test_v31_run_requires_bound_owner_grant_and_respects_caps",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic scoped audio prototype; live execution fails closed without verified account capacity",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.ContentAudio.test_v31_run_restored_epoch_requires_fresh_action_scope",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic scoped audio prototype; live execution fails closed without verified account capacity",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.ContentAudio.test_v31_run_stops_before_asr_when_visual_changes_during_synthesis",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic scoped audio prototype; live execution fails closed without verified account capacity",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
       "id": "test_v31_gate_receipts.ContentAudio.test_changed_audio_plan_is_refused",
       "path": "tests/test_v31_gate_receipts.py",
       "status": "active",

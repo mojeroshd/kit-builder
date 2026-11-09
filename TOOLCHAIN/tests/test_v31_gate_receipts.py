@@ -85,7 +85,10 @@ class ContentAudio(unittest.TestCase):
    result=draft(root,path);V.prepare_shot_review(root);return result
   def do_lock(root):
    V.verify_shot_packet(root);result=lock(root);V.record_shot_review(root);return result
-  with patch.object(T,'draft',side_effect=prepare),patch.object(T,'lock',side_effect=do_lock):self.f.ready()
+  original_answer=self.f.fixture.answer
+  def explicit_answer(*args,**kwargs):
+   path=original_answer(*args,**kwargs);answer=C.load(path);answer['owner_message']='approve';C.atomic(path,C.encode(answer));return path
+  with patch.object(T,'draft',side_effect=prepare),patch.object(T,'lock',side_effect=do_lock),patch.object(self.f.fixture,'answer',side_effect=explicit_answer):self.f.ready()
   self.f.calls=[]
  def test_plan_is_bound_to_text_and_shots(self):
   import v31_content_audio as A,v31_gate_receipts as V
@@ -119,6 +122,59 @@ class ContentAudio(unittest.TestCase):
   second=A.plan(restored,1)
   self.assertEqual(first['text_receipt_sha256'],second['text_receipt_sha256'])
   self.assertNotEqual(first['epoch_consent_sha256'],second['epoch_consent_sha256'])
+ def test_v31_run_refuses_planning_only_grant(self):
+  import v31_content_audio as A
+  A.plan(self.root,1)
+  with self.assertRaisesRegex(ValueError,'action-scoped'):A.run(self.root,1,send=self.f.transport)
+  self.assertEqual(self.f.calls,[])
+ def test_v31_run_restored_epoch_requires_fresh_action_scope(self):
+  import v31_content_audio as A,front_safety as S,v31_gate_receipts as V
+  from unittest.mock import patch
+  receipt=V.require_shot_receipt(self.root);S.consent(self.root,receipt['owner_message'],receipt['intent_ref'],0)
+  checkpoint=S.create(self.root,'audio');restored=self.f.base/'restored-v31-run';S.restore(checkpoint['zip'],restored)
+  S.consent(restored,'TEST ONLY planning consent','TEST-ONLY:planning',0)
+  with self.assertRaisesRegex(ValueError,'Fresh action-scoped'):A.run(restored,1,send=self.f.transport)
+  self.assertEqual(self.f.calls,[])
+  S.consent(restored,A.fresh_audio_consent_sentence(C.sha(C.encode(receipt))),'TEST-ONLY:fresh',0)
+  with patch.object(A,'require_verified_free_tier_capacity'):result=A.run(restored,1,send=self.f.transport)
+  self.assertEqual(result['status'],'LISTENING_REVIEW_PENDING')
+ def test_v31_run_refuses_negative_text_lock_message(self):
+  import v31_content_audio as A,front_safety as S,v31_gate_receipts as V
+  receipt=dict(V.require_shot_receipt(self.root));receipt['owner_message']='no'
+  S.consent(self.root,'no',receipt['intent_ref'],0)
+  with self.assertRaisesRegex(ValueError,'Explicit'):A._require_audio_authority(self.root,receipt)
+ def test_v31_run_refuses_negative_text_lock_after_new_epoch(self):
+  import v31_content_audio as A,front_safety as S,v31_gate_receipts as V
+  receipt=dict(V.require_shot_receipt(self.root));receipt['owner_message']='no';S.new_epoch(self.root)
+  S.consent(self.root,A.fresh_audio_consent_sentence(C.sha(C.encode(receipt))),'TEST-ONLY:fresh',0)
+  with self.assertRaisesRegex(ValueError,'Explicit'):A._require_audio_authority(self.root,receipt)
+ def test_v31_run_refuses_unknown_provider_account_limits(self):
+  import v31_content_audio as A,front_safety as S,v31_gate_receipts as V
+  receipt=V.require_shot_receipt(self.root);S.consent(self.root,receipt['owner_message'],receipt['intent_ref'],0)
+  A.plan(self.root,1)
+  with self.assertRaisesRegex(ValueError,'verified provider/account free-tier capacity'):A.run(self.root,1,send=self.f.transport)
+  self.assertEqual(self.f.calls,[])
+ def test_v31_run_requires_bound_owner_grant_and_respects_caps(self):
+  import v31_content_audio as A,front_safety as S,v31_gate_receipts as V
+  receipt=V.require_shot_receipt(self.root)
+  S.consent(self.root,receipt['owner_message'],receipt['intent_ref'],0)
+  from unittest.mock import patch
+  A.plan(self.root,1)
+  with patch.object(A,'require_verified_free_tier_capacity'):result=A.run(self.root,1,send=self.f.transport)
+  self.assertEqual(result['status'],'LISTENING_REVIEW_PENDING');self.assertEqual(len(self.f.calls),2)
+ def test_v31_run_stops_before_asr_when_visual_changes_during_synthesis(self):
+  import v31_content_audio as A,front_safety as S,v31_gate_receipts as V
+  receipt=V.require_shot_receipt(self.root);S.consent(self.root,receipt['owner_message'],receipt['intent_ref'],0)
+  A.plan(self.root,1)
+  def changed(url,headers,body):
+   result=self.f.transport(url,headers,body)
+   if 'generativelanguage' in url:
+    p=self.root/'DRAFT_SCRIPT_v2.md';p.write_text(p.read_text().replace('[cause_chain]','[changed]',1))
+   return result
+  from unittest.mock import patch
+  with patch.object(A,'require_verified_free_tier_capacity'):
+   with self.assertRaises((ValueError,OSError)):A.run(self.root,1,send=changed)
+  self.assertEqual(len(self.f.calls),1)
  def test_changed_audio_plan_is_refused(self):
   import v31_content_audio as A
   A.plan(self.root,1)

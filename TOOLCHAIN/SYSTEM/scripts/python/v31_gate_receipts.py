@@ -41,7 +41,9 @@ def prepare_shot_review(root):
     visual=safe(root,'DRAFT_SCRIPT_v2.md').read_bytes();shots=_shot_content(rows,visual)
     # Focused review must not carry an unseen prior visual choice.
     packet.pop('delta',None)
-    packet['notes']='Review the full narration, each sentence visual_intent, sources and rubric. No automatic PASS.'
+    packet['notes']='Review the full narration, every sentence visual_intent and source/rubric. Approval also covers free-tier synthesis and ASR under code caps; no paid services, retry, artwork, export approval or publication. No automatic PASS.'
+    packet['v31_actions']=['text-lock','free-tier-synthesis','free-tier-asr']
+    packet['v31_review_epoch_sha256']=sha(safe(root,'.front-runtime/EPOCH.json').read_bytes())
     packet['v31_shots']=shots
     packet['v31_shots_sha256']=sha(encode(shots))
     packet['v31_visual_draft_sha256']=sha(visual)
@@ -59,6 +61,9 @@ def verify_shot_packet(root):
     require('carry' not in review and 'delta' not in review,'A fresh full shot review is required')
     packet=load(safe(root,folder+'/OWNER_REVIEW_PACKET.json'))
     visual=safe(root,'DRAFT_SCRIPT_v2.md').read_bytes();shots=_shot_content(rows,visual)
+    require(packet.get('v31_actions')==['text-lock','free-tier-synthesis','free-tier-asr']
+            and isinstance(packet.get('v31_review_epoch_sha256'),str)
+            and len(packet['v31_review_epoch_sha256'])==64, 'Reviewed audio scope or epoch missing')
     require(packet.get('v31_shots')==shots and packet.get('v31_shots_sha256')==sha(encode(shots))
             and packet.get('v31_visual_draft_sha256')==sha(visual),'Shot content changed after owner review')
     return p,review,visual,shots
@@ -69,8 +74,11 @@ def verify_shot_review(root):
     from audioflow.owner_audio import _verify_text_lock
     root=private_project(root);p,review,visual,shots=verify_shot_packet(root)
     script=safe(root,p['authoritative']['script']['file']);lock=_verify_text_lock(script)
+    from front_common import load
+    packet=load(safe(root,p['front_draft']['directory']+'/OWNER_REVIEW_PACKET.json'))
     return {'schema':'timeledger.v31-text-shot-receipt.v1','project_id':p['authorization_origin']['project_id'],
             'run_key':p['run_key'],'review_sha256':p['front_review']['sha256'],
+            'review_epoch_sha256':packet['v31_review_epoch_sha256'],
             'text_lock_sha256':lock['text_lock_sha256'],'script_sha256':sha(script.read_bytes()),
             'shots_sha256':sha(encode(shots)),'visual_draft_sha256':sha(visual),
             'owner_message':review['answer']['owner_message'],'intent_ref':review['answer']['intent_ref']}
