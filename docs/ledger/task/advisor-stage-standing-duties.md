@@ -18,4 +18,4 @@ Lesson: L247, append-only commit `d1669368d7fd76b54bd2377e30e806ff6177dc31`; pri
 
 ## Resume here
 
-Tests passed. Push this docs-only branch, check the latest main, then merge under C40 only if main is unchanged and compatible. No episode work or provider requests.
+If interrupted before merge, verify the pushed branch and latest main and merge under C40 only if checks still apply. After merge, continue Stage 4 from the episode branch’s current ledger; this documentation task did not change its gates. No provider requests were made.
