@@ -6,7 +6,7 @@ ACCEPTED = {
     'tests/test_handoff_v31.py': (9, 'b6a454d8cd480bd7269d262f242eb37bfebc0e507e5418e00bf4a7f45e1c2080'),
     'tests/test_sandbox_bootstrap.py': (7, '303c3552b8a6a5929b6ce339dd8a93cc1781ac8b427a2db3ab20155662bd6368'),
     'tests/test_v3_k26_word_pipeline.py': (3, '5bea6894ba8f744a19eda084198022b947921007d299e23c5fbf610d464524d8'),
-    'tests/test_rules_docs.py': (6, '7aad058cc0ded884a86c37d33d7718df75d6bc1da7900e0fcd4fecb56387bef3'),
+    'tests/test_rules_docs.py': (11, '81f2c6f2cbd568d5f5461b4cbcbf7ee5b5a8b8e14e6701fdf02771cdca7cde6b'),
     'tests/test_handoff_v3_export.py': (15, 'd2e4620d58aa47079874f81ee5ae1304504801b879782fee9ffbc271932ce1c3'),
     'tests/test_handoff_v3.py': (14, '886c411e9091c5f82dce3afdc825981db403b0ac69c42f016b8ef7b590775672'),
     'tests/test_owner_transcript_intake.py': (18, '11bf7573a4551bac34814ac5e44bfabb909424e6170049d369f163d817cbfbaf'),

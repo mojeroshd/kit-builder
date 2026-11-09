@@ -1,5 +1,6 @@
 """Documentation invariants and the generated journal index."""
 from pathlib import Path
+import ast
 import json
 import contextlib
 import io
@@ -213,6 +214,129 @@ def review_markdown(root, classification):
     return errors
 
 
+HANDOFF_MAX_LINES = 30
+RULE_DEFINITION = re.compile(r'^\s*[-*]\s+\[([CAKS]\d{2})\]\s+', re.M)
+
+
+def single_source_structure_errors(roadmap, handoff, rule_documents):
+    errors = []
+    match = re.search(r'(?ms)^## Stages\n(.*?)^## Current step\s*$', roadmap)
+    if not match:
+        errors.append('Roadmap stages or current-step section missing')
+    else:
+        lines = [line for line in match.group(1).splitlines() if line.strip()]
+        ids = []
+        for line in lines:
+            item = re.fullmatch(r'(\d+)\. \*\*(?:DONE|IN PROGRESS|NEXT|LATER)\b.*?\*\*.*Done criterion:.*Evidence.*', line)
+            if item:
+                ids.append(int(item.group(1)))
+            else:
+                errors.append('Every stage must be exactly one status line: ' + line)
+        if ids != [1, 2, 3, 4, 5, 6]:
+            errors.append('Expected six distinct ordered stage lines')
+    if len(handoff.splitlines()) > HANDOFF_MAX_LINES:
+        errors.append('Advisor handoff exceeds fixed line limit')
+    locations = {}
+    for name, text in rule_documents.items():
+        for rule in RULE_DEFINITION.findall(text):
+            locations.setdefault(rule, []).append(name)
+    for rule, names in locations.items():
+        if len(names) > 1:
+            errors.append('Duplicate rule ID ' + rule + ': ' + ', '.join(names))
+    return errors
+
+
+# The scope is the owner's active operational documents, not code or records.
+CAP_DOCS = ('docs/RULES.md', 'docs/RUNBOOK.md', 'PROJECT.md',
+            'docs/ADVISOR_HANDOFF.md', 'AGENTS.md', 'START.md',
+            'START_HERE.md', 'START_HERE_FA.md', 'docs/ADVISOR_START.md')
+CAP_NUMBER = r'(?:[0-9۰-۹]+|one|two|three|four|five|six|seven|eight|nine|ten|fifty)'
+CAP_CONTEXT = r'(?:requests?|calls?|chunks?|synthesis|tts|asr|groq|درخواست)'
+CAP_PATTERNS = [
+    re.compile(r'--(?:asr-max-requests|max-requests)(?:\s+|=)[0-9۰-۹]+', re.I),
+    re.compile(r'(?:at most|no more than|maximum(?: of)?|ceiling(?: of)?|limit(?: of)?|cap(?: of)?|up to|حداکثر|سقف)\s*[:=]?\s*' + CAP_NUMBER + r'\s*(?:[- ]\s*)?(?:\w+\s+){0,2}' + CAP_CONTEXT, re.I),
+    re.compile(CAP_NUMBER + r'(?:[- ]\s*)(?:requests?|calls?|chunks?)\s+(?:per[- ]video\s+)?(?:cap|ceiling|limit)', re.I),
+    re.compile(r'(?:groq|asr|tts|synthesis|comment.{0,15}request).{0,30}(?:cap|ceiling|maximum|limit|max).{0,12}' + CAP_NUMBER + r'\b', re.I),
+    re.compile(CAP_NUMBER + r'\s+per[- ]video\s+slots', re.I),
+]
+
+
+def active_cap_literal_errors(documents):
+    errors = []
+    for name, text in documents.items():
+        for number, line in enumerate(text.splitlines(), 1):
+            if any(pattern.search(line) for pattern in CAP_PATTERNS):
+                errors.append(f'Provider/route cap literal in {name}:{number}')
+    return errors
+
+
+def function_node(source, name):
+    matches = [node for node in ast.parse(source).body if isinstance(node, ast.FunctionDef) and node.name == name]
+    if len(matches) != 1:
+        raise ValueError('Expected exactly one function: ' + name)
+    return matches[0]
+
+
+def argument_default(function, name):
+    names = [arg.arg for arg in function.args.args]
+    offset = len(names) - len(function.args.defaults)
+    index = names.index(name) - offset
+    if index < 0:
+        raise ValueError('Missing argument default: ' + name)
+    value = ast.literal_eval(function.args.defaults[index])
+    if type(value) is not int:
+        raise ValueError('Expected integer default: ' + name)
+    return value
+
+
+def guarded_upper_bound(function, expression):
+    bounds = []
+    for node in ast.walk(function):
+        if not isinstance(node, ast.Compare):
+            continue
+        operands = [node.left, *node.comparators]
+        for i, operand in enumerate(operands[:-1]):
+            if (ast.unparse(operand) == expression and isinstance(node.ops[i], ast.LtE)
+                    and isinstance(operands[i + 1], ast.Constant)
+                    and type(operands[i + 1].value) is int):
+                bounds.append(operands[i + 1].value)
+    if len(bounds) != 1:
+        raise ValueError('Expected exactly one upper guard for ' + expression)
+    return bounds[0]
+
+
+def cli_default(source, option):
+    values = []
+    for node in ast.walk(ast.parse(source)):
+        if not isinstance(node, ast.Call) or not any(isinstance(arg, ast.Constant) and arg.value == option for arg in node.args):
+            continue
+        values.extend(ast.literal_eval(kw.value) for kw in node.keywords if kw.arg == 'default')
+    if len(values) != 1 or type(values[0]) is not int:
+        raise ValueError('Expected one integer CLI default: ' + option)
+    return values[0]
+
+
+def cap_parity_errors(readme, audio_source, comments_source, cli_source):
+    patterns = (r'(\d+)\s+Groq ASR requests', r'(\d+)\s+TTS\s+chunks',
+                r'(\d+)\s+requests per video')
+    matches = [re.findall(pattern, readme, re.I) for pattern in patterns]
+    if any(len(values) != 1 for values in matches):
+        return ['README must document each cap exactly once']
+    documented = tuple(int(values[0]) for values in matches)
+    audio_plan = function_node(audio_source, 'auto_plan')
+    audio_run = function_node(audio_source, 'auto_run')
+    comments_plan = function_node(comments_source, 'plan')
+    code = (argument_default(audio_plan, 'max_asr_requests'),
+            guarded_upper_bound(audio_plan, 'len(parts)'),
+            guarded_upper_bound(comments_plan, 'max_requests'))
+    errors = []
+    if documented != code:
+        errors.append(f'README caps {documented} do not match code {code}')
+    if argument_default(audio_run, 'max_asr_requests') != code[0] or cli_default(cli_source, '--asr-max-requests') != code[0]:
+        errors.append('ASR defaults disagree between plan, run and CLI')
+    return errors
+
+
 def index_text():
     rows = [json.loads(line) for line in JOURNAL.read_text(encoding='utf-8').splitlines() if line.strip()]
     ids = [row['id'] for row in rows]
@@ -314,6 +438,61 @@ class RulesDocumentation(unittest.TestCase):
         self.assertIn('[C42] PROJECT.md is the single roadmap.', rules)
         self.maxDiff = None
         self.assertEqual([], review_markdown(ROOT, CLASSIFICATION), 'Markdown review failed')
+
+    def test_single_source_structure(self):
+        names = subprocess.check_output(['git', 'ls-files', '-z', '--', '*.md'], cwd=ROOT).decode().split('\0')
+        documents = {name: (ROOT / name).read_text(encoding='utf-8') for name in names if name}
+        self.assertEqual([], single_source_structure_errors(documents['PROJECT.md'],
+                         documents['docs/ADVISOR_HANDOFF.md'], documents))
+
+    def test_single_source_structure_rejects_regressions(self):
+        stages = '\n'.join(f'{n}. **DONE — Stage.** Done criterion: done. Evidence: ledger.' for n in range(1, 7))
+        roadmap = '## Stages\n\n' + stages + '\n\n## Current step\n'
+        good = {'docs/RULES.md': '- [C01] Rule.\n', 'history.md': '- [S02] Historical rule.\n'}
+        self.assertEqual([], single_source_structure_errors(roadmap, 'short\n', good))
+        self.assertTrue(single_source_structure_errors(roadmap.replace('2. **', 'continuation\n2. **'), 'short\n', good))
+        self.assertTrue(single_source_structure_errors(roadmap, 'line\n' * (HANDOFF_MAX_LINES + 1), good))
+        self.assertTrue(single_source_structure_errors(roadmap, 'short\n', {**good, 'duplicate.md': '- [C01] Duplicated.\n'}))
+        self.assertTrue(single_source_structure_errors(roadmap.replace('6. **', '5. **'), 'short\n', good))
+
+    def test_cap_single_source_and_runtime_parity(self):
+        documents = {name: (ROOT / name).read_text(encoding='utf-8') for name in CAP_DOCS}
+        self.assertEqual([], active_cap_literal_errors(documents))
+        readme = (ROOT / 'README.md').read_text(encoding='utf-8')
+        audio = (ROOT / 'TOOLCHAIN/SYSTEM/scripts/python/front_audio.py').read_text(encoding='utf-8')
+        comments = (ROOT / 'TOOLCHAIN/SYSTEM/scripts/python/front_comments.py').read_text(encoding='utf-8')
+        cli = (ROOT / 'TOOLCHAIN/SYSTEM/scripts/python/front_cli.py').read_text(encoding='utf-8')
+        self.assertEqual([], cap_parity_errors(readme, audio, comments, cli))
+
+    def test_cap_invariants_reject_regressions(self):
+        for text in ('at most two synthesis requests', 'maximum 11 Groq requests',
+                     '--asr-max-requests 10', '--max-requests=50',
+                     '50-request per-video cap', '50 per-video slots', 'Groq ASR cap is 12 requests',
+                     'حداکثر ۱۰ درخواست Groq'):
+            with self.subTest(text=text):
+                self.assertTrue(active_cap_literal_errors({'docs/RUNBOOK.md': text}))
+        self.assertEqual([], active_cap_literal_errors({'docs/RUNBOOK.md': 'One request was used for this exact plan; consult README for the caps.'}))
+        audio = 'def auto_plan(root, max_asr_requests=10):\n if 0 < len(parts) <= 2: pass\ndef auto_run(root, confirm, max_asr_requests=10): pass\n'
+        comments = 'def plan(root, max_requests=1):\n if 1 <= max_requests <= 50: pass\n'
+        cli = "parser.add_argument('--asr-max-requests', default=10)\n"
+        readme = '10 Groq ASR requests and 2 TTS chunks; 50 requests per video'
+        self.assertEqual([], cap_parity_errors(readme, audio, comments, cli))
+        self.assertTrue(cap_parity_errors(readme.replace('10 Groq', '11 Groq'), audio, comments, cli))
+        self.assertTrue(cap_parity_errors(readme, audio, comments.replace('<= 50', '<= 51'), cli))
+        self.assertTrue(cap_parity_errors(readme, audio, comments, cli.replace('default=10', 'default=11')))
+        with self.assertRaises(ValueError):
+            cap_parity_errors(readme, audio.replace('<= 2', '< 2'), comments, cli)
+
+    def test_comment_collection_order_and_stop_safeguards(self):
+        runbook = (ROOT / 'docs/RUNBOOK.md').read_text(encoding='utf-8')
+        self.assertEqual(1, runbook.count('**Comment collection order:**'))
+        paragraph = runbook.split('**Comment collection order:**', 1)[1].split('\n\n', 1)[0]
+        self.assertLess(paragraph.index('(1) use the official YouTube Data API'),
+                        paragraph.index('(2) only if that route fails for any reason'))
+        self.assertIn('GitHub-based fallback collector', paragraph)
+        self.assertIn('does not bypass mandatory stops or consent', paragraph)
+        self.assertIn('not currently cleared for use', paragraph)
+        self.assertIn('Stop and report quota, rate-limit or billing errors (C18)', paragraph)
 
     def test_runbook_front_commands_match_cli_parser(self):
         sys.path.insert(0, str(ROOT / 'TOOLCHAIN/SYSTEM/scripts/python'))
