@@ -82,7 +82,7 @@ This is the only source of active rules. Lessons: TOOLCHAIN/RULES/experience-jou
 - [K05] Include competitor transcripts and comments in gap analysis, including mistakes, omissions and audience needs; never treat titles as source proof.
 - [K06] Require owner Text Lock before synthesis; bind the approved audio plan to its inputs, apply the synthesis request cap in [README](../README.md) with no automatic retry, and obtain actual listening checkpoint results after alignment.
 - [K07] Use Gemini TTS with the channel voice and style and `groq_whisper` as the default audio route; offer owner-manual audio only as an explicit alternative, never an automatic fallback.
-- [K08] Deliver one exact-sentence `visual_intent` per shot, not an image or asset list; Studio owns sourcing, clearance and `ASSETS.json`; never request or reuse a plate catalogue.
+- [K08] Deliver one visual intent per shot bound to its exact narration sentence; in the v3.1 handoff, `visual_intent` is a non-`none` lowercase underscore marker, not prose. Do not deliver an image or asset list; Studio owns sourcing, clearance and `ASSETS.json`; never request or reuse a plate catalogue.
 - [K09] Publish verified handoffs as versioned private GitHub releases and never replace an existing release; store checkpoints and research archives as private `project-<run_key>` pre-release assets, verify hashes and never commit ZIPs.
 - [K10] Preserve the frozen EP2 release and contract, retain ND-01 as known debt and leave `ep2-nd01-fix` unmerged; do not edit any frozen contract directory, even labels or typos.
 - [K11] Store contract status only in `TOOLCHAIN/SYSTEM/contracts/VERSIONS.md`, outside versioned contract directories and byte-compared package members; use v3 for new handoffs.

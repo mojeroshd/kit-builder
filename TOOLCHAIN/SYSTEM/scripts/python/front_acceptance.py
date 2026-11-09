@@ -1,5 +1,9 @@
 """Owner-approved Phase 1 acceptance suite identities, captured before selection."""
 ACCEPTED = {
+    'tests/test_cleanup_fixtures.py': (6, '35645e9e15886789c7b037386c222e21fcff65965539af0ec5244f6af85f29f4'),
+    'tests/test_phase1_isolation.py': (4, '556bf4afc823809f333c7dcee94ef0fb0ab4aa5c3a3209d6dcb3ecb45429d6cf'),
+    'tests/test_run_help.py': (1, 'da5bdf2bd3add2e839e2140a11c78f98358ead86c50c2ae6ba17f4ee388cdbf7'),
+    'tests/test_audit_scope.py': (10, 'c5312a01ee02a1189e2ef06f5e2577a9a70f73f111dbd652cdf8a9e8f8bcae3a'),
     'tests/test_front_route.py': (20, '7f8a6a339650b125e481aebcf84d89349ce24e18a9b1b107ab3f72b31c538097'),
     'tests/test_front_ku1.py': (19, '02125065e046aa95134952c1f8620fcb195605ffcf4dd40ae1d302a3656efdbb'),
     'tests/test_handoff_word_projection.py': (7, '78e53e15f8c010dc910db1e70f12cde09bb9d365fceaf2f87639a6f116438744'),
@@ -7,7 +11,7 @@ ACCEPTED = {
     'tests/test_handoff_v31.py': (9, 'b6a454d8cd480bd7269d262f242eb37bfebc0e507e5418e00bf4a7f45e1c2080'),
     'tests/test_sandbox_bootstrap.py': (7, '303c3552b8a6a5929b6ce339dd8a93cc1781ac8b427a2db3ab20155662bd6368'),
     'tests/test_v3_k26_word_pipeline.py': (3, '5bea6894ba8f744a19eda084198022b947921007d299e23c5fbf610d464524d8'),
-    'tests/test_rules_docs.py': (11, '81f2c6f2cbd568d5f5461b4cbcbf7ee5b5a8b8e14e6701fdf02771cdca7cde6b'),
+    'tests/test_rules_docs.py': (12, 'fa9d106be69de6e47a21b2d18739a577c7f3a00528d0380fe8e776a4a027e8f7'),
     'tests/test_handoff_v3_export.py': (15, 'd2e4620d58aa47079874f81ee5ae1304504801b879782fee9ffbc271932ce1c3'),
     'tests/test_handoff_v3.py': (14, '886c411e9091c5f82dce3afdc825981db403b0ac69c42f016b8ef7b590775672'),
     'tests/test_owner_transcript_intake.py': (18, '11bf7573a4551bac34814ac5e44bfabb909424e6170049d369f163d817cbfbaf'),

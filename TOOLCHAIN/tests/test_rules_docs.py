@@ -487,12 +487,14 @@ class RulesDocumentation(unittest.TestCase):
         runbook = (ROOT / 'docs/RUNBOOK.md').read_text(encoding='utf-8')
         self.assertEqual(1, runbook.count('**Comment collection order:**'))
         paragraph = runbook.split('**Comment collection order:**', 1)[1].split('\n\n', 1)[0]
-        self.assertLess(paragraph.index('(1) use the official YouTube Data API'),
-                        paragraph.index('(2) only if that route fails for any reason'))
-        self.assertIn('GitHub-based fallback collector', paragraph)
-        self.assertIn('does not bypass mandatory stops or consent', paragraph)
-        self.assertIn('not currently cleared for use', paragraph)
-        self.assertIn('Stop and report quota, rate-limit or billing errors (C18)', paragraph)
+        self.assertLess(paragraph.index('Use the official YouTube Data API route first'),
+                        paragraph.index('on any official API failure, stop'))
+        self.assertIn('never switch automatically', paragraph)
+        self.assertIn('GitHub-based fallback', paragraph)
+        self.assertIn('fresh owner approval for that exact run', paragraph)
+        self.assertIn('policy permission, shared quota accounting', paragraph)
+        self.assertIn('not currently cleared', paragraph)
+        self.assertNotIn('only if that route fails for any reason', paragraph)
 
     def test_runbook_front_commands_match_cli_parser(self):
         sys.path.insert(0, str(ROOT / 'TOOLCHAIN/SYSTEM/scripts/python'))
