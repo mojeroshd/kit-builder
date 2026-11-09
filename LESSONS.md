@@ -258,3 +258,5 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L252 (diagnostics,cli,read-only): An otherwise read-only route view could create a failure checkpoint and channel policy when the underlying doctor was blocked.
 - L253 (diagnostics,runbook,dispatch): A documented publication command appeared to have an existing script because its common entry point existed, while the dispatched publishing implementation was absent.
 - L254 (documentation,testing): A repeated verification command was hidden inside a larger shell block, while an old setup sequence changed into a directory from which later relative commands could not run.
+- L255 (testing,registry): Active test files passed selected suites while individual test methods and whole offline regression files were absent from the active registry.
+- L256 (legacy,diagnostics): A legacy command failed on a missing pinned asset, but restoring that exact asset from Git history alone would not restore its runtime.
