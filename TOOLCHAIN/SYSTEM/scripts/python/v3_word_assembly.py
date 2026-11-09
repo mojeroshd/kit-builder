@@ -4,15 +4,71 @@ The isolated module instance leaves the v2 implementation and global behavior
 unchanged. Raw acquisition word files remain hash-checked evidence, not clock input.
 """
 import importlib.util
+import math
+from audioflow.tolerant_v3 import MAX_BACKWARD_START_SECONDS
 from pathlib import Path
 
 
-def assemble(root, ledger=None):
+def project_bounded_word_starts(words, fps):
+    """Project approved bounded reversals onto the preceding end, in frames.
+
+    Original alignment words are never mutated. Strict clock checks still run on
+    the projected copy; a resulting reversal, bad interval or excess is fatal.
+    """
+    from front_handoff_v2 import require
+    require(type(words) is list and bool(words), 'Missing word timestamps')
+    require(type(fps) in (int, float) and math.isfinite(fps) and 0 < fps <= 120, 'Invalid fps')
+    projected, gaps = [], []
+    for index, word in enumerate(words):
+        require(type(word) is dict and type(word.get('word')) is str and bool(word['word']), 'Invalid word')
+        a, b = word.get('start'), word.get('end')
+        require(all(type(x) in (int, float) and math.isfinite(x) for x in (a,b)) and 0 <= a < b, 'Invalid word interval')
+        item = dict(word)
+        if index and a < words[index - 1]['start']:
+            prev = words[index - 1]
+            require(a >= prev['start'] - MAX_BACKWARD_START_SECONDS, 'Word start reversal beyond approved bound')
+            adjusted = math.floor(prev['end'] * fps + 0.5) / fps
+            require(adjusted < b, 'Projected word start reaches its end')
+            item['start'] = adjusted
+            reason = (f"Owner-approved frame-quantized handoff-only adjustment: word {index} "
+                      f"{word['word']!r}, original start {a}, previous word {prev['word']!r} "
+                      f"start {prev['start']} end {prev['end']}, projected start {adjusted}, "
+                      f"own end {b}, fps {fps}; raw response and accepted timing unchanged; "
+                      "reviewed estimate, not measured exact word boundaries.")
+            gaps.append({'claim_id': None, 'field': f'timing.words.{index}.start', 'reason': reason})
+        if projected:
+            require(item['start'] >= projected[-1]['start'], 'Projection leaves non-monotonic word starts')
+        projected.append(item)
+    return projected, gaps
+
+
+def require_word_adjustment_grant(rs, alignment_raw, master, fps):
+    """Require the actual project, epoch and source-bound owner decision."""
+    from front_handoff_v2 import require, sha
+    grant = rs.obj('.front-runtime/HANDOFF_WORD_ADJUSTMENT.json')
+    pj = rs.obj('PROJECT.json')
+    required = {'schema','project_id','run_key','epoch_sha256','alignment_sha256',
+                'master_sha256','fps','approval_file','approval_sha256','intent_ref'}
+    require(set(grant) == required and grant['schema'] == 'timeledger.handoff-word-adjustment.v1', 'Invalid word adjustment grant')
+    require(grant['project_id'] == pj['authorization_origin']['project_id']
+            and grant['run_key'] == pj['run_key']
+            and grant['epoch_sha256'] == sha(rs.read('.front-runtime/EPOCH.json'))
+            and grant['alignment_sha256'] == sha(alignment_raw)
+            and grant['master_sha256'] == sha(master)
+            and grant['fps'] == fps, 'Word adjustment grant binding mismatch')
+    approval = rs.read(grant['approval_file'])
+    require(bool(approval.strip()) and sha(approval) == grant['approval_sha256']
+            and isinstance(grant['intent_ref'], str) and bool(grant['intent_ref'].strip()),
+            'Actual word adjustment approval required')
+
+
+def assemble(root, ledger=None, *, project_words=False):
     path = Path(__file__).with_name('front_handoff_v2.py')
     spec = importlib.util.spec_from_file_location('_isolated_v3_v2_assembly', path)
     frozen = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(frozen)
     current_readset = []
+    projection = []
     evidence_word_bytes = []
     original_readset = frozen.ReadSet
     original_clock = frozen.assert_clock
@@ -56,10 +112,23 @@ def assemble(root, ledger=None):
         frozen.require([{k: q.get(k) for k in fields} for q in report['checkpoints']]
                        == [{k: q.get(k) for k in fields} for q in cps['checkpoints']],
                        'V3 alignment/listening checkpoints mismatch')
-        # Never repeat K26 here; the original frozen gate validates all retained words.
-        return original_clock(timing, owner, {'words': report['in_audio_words']}, spans, master, record)
+        # Never repeat K26: use only the state-bound retained alignment words.
+        words = report['in_audio_words']
+        if project_words:
+            words, gaps = project_bounded_word_starts(words, timing.get('fps'))
+            if gaps:
+                require_word_adjustment_grant(rs, raw, master, timing['fps'])
+            projection.append((words, gaps))
+        # The unchanged frozen clock independently checks the projected copy.
+        return original_clock(timing, owner, {'words': words}, spans, master, record)
 
     frozen.ReadSet = V3ReadSet
     frozen.decode = evidence_only_decode
     frozen.assert_clock = checked_clock
-    return frozen._assemble(root, ledger, include_directing=False)
+    rs, source, manifest = frozen._assemble(root, ledger, include_directing=False)
+    if project_words:
+        frozen.require(len(projection) == 1, 'One checked word projection required')
+        words, gaps = projection[0]
+        source['handoff/projected-words.json'] = frozen.canonical({'words': words})
+        manifest['gaps'] = manifest['gaps'] + gaps
+    return rs, source, manifest

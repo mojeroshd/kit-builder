@@ -20,7 +20,7 @@ Advisor transition: the next advisor starts at [ADVISOR_START.md](ADVISOR_START.
 
 Standing duties for this stage: record which repository files are read or executed without changing behavior or adding a gate; explicitly review number-reading proposals and listen to the generated audio until the improvement in [Backlog](../PROJECT.md#backlog) is implemented.
 
-Next: merge only the two owner-approved isolated timing fixes with their tests; keep the rest of the episode branch unmerged. Then await the separate [Repository cleanup](../PROJECT.md#backlog) task, using this run's file-access evidence. The silver publication work is closed as a text-only draft; the legacy pack route is superseded/missing. See the [publication task ledger](ledger/task/silver-publication-package.md).
+Next: await the separately sent [Repository cleanup](../PROJECT.md#backlog) task, using this run's file-access evidence. The two owner-approved isolated timing fixes and their tests are complete; the rest of the episode branch remains unmerged. The silver publication work is closed as a text-only draft; the legacy pack route is superseded/missing. See the [publication task ledger](ledger/task/silver-publication-package.md).
 
 ## Decisions
 

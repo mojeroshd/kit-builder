@@ -1,4 +1,4 @@
-Silver publication task file-access evidence (snapshot through command 48).
+Silver publication and timing transfer file-access evidence (snapshot through command 57).
 Python audit hook logs open/exec paths under original kit-builder and studio roots; relative names shown below. Paths may reflect attempted opens, not successful content reads. Native shell, Git and child subprocesses with replaced environments or outside these roots are not exhaustively traced. Absence does not prove non-use. No secrets or file contents recorded.
 
 Command records:
@@ -50,18 +50,53 @@ Command records:
 46: inspect documented C40 merge examples, timing tests and baseline constraints; no modifications.
 47: trace timing fix execution paths, frozen EP2 producer isolation and unchanged source input requirements.
 48: record closeout tests, refresh bounded access evidence, commit policy/pins and roadmap with owner decisions, push private task branch.
+49: fetch/check main and draft task refs; merge tested documentation draft under C40, push main, then delete only the completed publication task branch.
+50: create isolated timing-fix branch from merged main; transplant only the two recorded implementation commits and their tests; preserve legacy v2 and episode branch.
+51: compare v3 isolated validator to frozen current validator; inspect pin manifest coverage and run transplanted focused tests with offline inputs.
+52: inspect acceptance registration and existing regression policy before deciding how to retain new focused tests; compare main protected boundaries.
+53: update only resolution text of friction rows 84, 155, 156 to local implementation links; record isolated transfer and focused test results.
+54: run documentation and offline acceptance after isolated timing transfer, including exact frozen EP2 rebuild; outputs saved under evidence.
+55: checkpoint passing isolated timing implementation and focused tests in private task branch while acceptance runs; no merge yet.
+56: read isolated timing documentation-test log and acceptance progress without changing test selection.
+57: verify transplanted implementation byte-identical to episode commits and v2 files unchanged; update roadmap, ledger and access evidence after passing acceptance.
 
 Observed Python paths (unique):
 exec kit-builder/TOOLCHAIN/SYSTEM/front_build.py
 exec kit-builder/TOOLCHAIN/SYSTEM/manager.py
+exec kit-builder/TOOLCHAIN/SYSTEM/scripts/python/artifact_security.py
+exec kit-builder/TOOLCHAIN/SYSTEM/scripts/python/audioflow/__init__.py
+exec kit-builder/TOOLCHAIN/SYSTEM/scripts/python/audioflow/asr_audio.py
+exec kit-builder/TOOLCHAIN/SYSTEM/scripts/python/audioflow/core.py
+exec kit-builder/TOOLCHAIN/SYSTEM/scripts/python/audioflow/groq_acquisition.py
+exec kit-builder/TOOLCHAIN/SYSTEM/scripts/python/audioflow/providers.py
+exec kit-builder/TOOLCHAIN/SYSTEM/scripts/python/audioflow/spoken.py
+exec kit-builder/TOOLCHAIN/SYSTEM/scripts/python/audioflow/tolerant.py
+exec kit-builder/TOOLCHAIN/SYSTEM/scripts/python/audioflow/tolerant_v3.py
+exec kit-builder/TOOLCHAIN/SYSTEM/scripts/python/audioflow/v3_words.py
+exec kit-builder/TOOLCHAIN/SYSTEM/scripts/python/audioflow/workflow.py
 exec kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_acceptance.py
 exec kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_cli.py
 exec kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_common.py
 exec kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py
+exec kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v2.py
+exec kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v3.py
+exec kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v31.py
+exec kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v31_export.py
+exec kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff_verify.py
 exec kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_recipe.py
 exec kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_research.py
+exec kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_safety.py
 exec kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_test_runner.py
+exec kit-builder/TOOLCHAIN/SYSTEM/scripts/python/handoff_contract.py
+exec kit-builder/TOOLCHAIN/SYSTEM/scripts/python/handoff_v31_evidence.py
+exec kit-builder/TOOLCHAIN/SYSTEM/scripts/python/manual_chat.py
+exec kit-builder/TOOLCHAIN/SYSTEM/scripts/python/scoped_requests.py
+exec kit-builder/TOOLCHAIN/SYSTEM/scripts/python/v3_word_assembly.py
 exec kit-builder/TOOLCHAIN/run.py
+exec kit-builder/TOOLCHAIN/tests/test_groq_acquisition.py
+exec kit-builder/TOOLCHAIN/tests/test_handoff_v3.py
+exec kit-builder/TOOLCHAIN/tests/test_handoff_v31.py
+exec kit-builder/TOOLCHAIN/tests/test_handoff_word_projection.py
 exec kit-builder/TOOLCHAIN/tests/test_rules_docs.py
 exec kit-builder/scripts/append_lesson.py
 exec kit-builder/scripts/bootstrap_sandbox.py
@@ -193,10 +228,12 @@ open kit-builder/.git
 open kit-builder/.git/info/exclude
 open kit-builder/.pytest_cache
 open kit-builder/02
+open kit-builder/09a04ee29bef89ea0a318867483adf9940105bde89c2eff5c9c5643b57c89ccd
 open kit-builder/0f
 open kit-builder/12
 open kit-builder/13
 open kit-builder/14
+open kit-builder/16904a093f8cad065a70375a9d5dcd8527df54d93a9b5984f126c5174adada1d
 open kit-builder/18
 open kit-builder/1b
 open kit-builder/1c
@@ -224,15 +261,19 @@ open kit-builder/5d
 open kit-builder/5e
 open kit-builder/62
 open kit-builder/64
+open kit-builder/648363bafda9b028a1e9d50436dcaa136d3e4f27c0fa13b79413e30bbf0c6670
 open kit-builder/66
 open kit-builder/68
+open kit-builder/6d8e8e570a4f1deef7cd1695f11904ed24d91005c7692de7bb71f6ccf819328c
 open kit-builder/6f
+open kit-builder/7043a05ccc2b136e88e28b0e38a14c25569db9d26d36a3921339401784ff76fd
 open kit-builder/72
 open kit-builder/75
 open kit-builder/77
 open kit-builder/78
 open kit-builder/79
 open kit-builder/7d
+open kit-builder/7d008fd7226d7c30b8dd8f7cac0b89cf6507b83c426416bf459f0acba9b59293
 open kit-builder/7e
 open kit-builder/81
 open kit-builder/82
@@ -241,6 +282,7 @@ open kit-builder/88
 open kit-builder/95
 open kit-builder/96
 open kit-builder/97
+open kit-builder/98
 open kit-builder/9a
 open kit-builder/9b
 open kit-builder/9c
@@ -263,6 +305,7 @@ open kit-builder/SYSTEM
 open kit-builder/TOOLCHAIN
 open kit-builder/TOOLCHAIN/.build/front-test-results/20261109T081236725247Z.json
 open kit-builder/TOOLCHAIN/.build/front-test-results/20261109T082024463941Z.json
+open kit-builder/TOOLCHAIN/.build/front-test-results/20261109T082526880753Z.json
 open kit-builder/TOOLCHAIN/.front-work/AI1_Research_Agent/TOOLS/youtube-outlier-research-v1.10.1/.env.example
 open kit-builder/TOOLCHAIN/.front-work/AI1_Research_Agent/TOOLS/youtube-outlier-research-v1.10.1/.gitignore
 open kit-builder/TOOLCHAIN/.front-work/AI1_Research_Agent/TOOLS/youtube-outlier-research-v1.10.1/MIGRATIONS.md
@@ -560,24 +603,73 @@ open kit-builder/TOOLCHAIN/SYSTEM/config/shared/front-test-boundary.json
 open kit-builder/TOOLCHAIN/SYSTEM/contracts/VERSIONS.md
 open kit-builder/TOOLCHAIN/SYSTEM/contracts/handoff-v1/README.md
 open kit-builder/TOOLCHAIN/SYSTEM/contracts/handoff-v2/README.md
+open kit-builder/TOOLCHAIN/SYSTEM/contracts/handoff-v2/ledger.schema.json
+open kit-builder/TOOLCHAIN/SYSTEM/contracts/handoff-v2/words.schema.json
+open kit-builder/TOOLCHAIN/SYSTEM/contracts/handoff-v3.1/manifest.schema.json
 open kit-builder/TOOLCHAIN/SYSTEM/contracts/handoff-v3/README.md
+open kit-builder/TOOLCHAIN/SYSTEM/contracts/handoff-v3/directing-inputs.schema.json
+open kit-builder/TOOLCHAIN/SYSTEM/contracts/handoff-v3/gaps.schema.json
+open kit-builder/TOOLCHAIN/SYSTEM/contracts/handoff-v3/shots.schema.json
+open kit-builder/TOOLCHAIN/SYSTEM/contracts/handoff-v3/timing.schema.json
 open kit-builder/TOOLCHAIN/SYSTEM/front_build.py
 open kit-builder/TOOLCHAIN/SYSTEM/manager.py
 open kit-builder/TOOLCHAIN/SYSTEM/modules.json
+open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/__pycache__/artifact_security.cpython-313.pyc
 open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/__pycache__/front_acceptance.cpython-313.pyc
 open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/__pycache__/front_cli.cpython-313.pyc
 open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/__pycache__/front_common.cpython-313.pyc
 open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/__pycache__/front_handoff.cpython-313.pyc
+open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/__pycache__/front_handoff_v2.cpython-313.pyc
+open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/__pycache__/front_handoff_v3.cpython-313.pyc
+open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/__pycache__/front_handoff_v31.cpython-313.pyc
+open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/__pycache__/front_handoff_v31_export.cpython-313.pyc
+open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/__pycache__/front_handoff_verify.cpython-313.pyc
 open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/__pycache__/front_recipe.cpython-313.pyc
 open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/__pycache__/front_research.cpython-313.pyc
+open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/__pycache__/front_safety.cpython-313.pyc
 open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/__pycache__/front_test_runner.cpython-313.pyc
+open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/__pycache__/handoff_contract.cpython-313.pyc
+open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/__pycache__/handoff_v31_evidence.cpython-313.pyc
+open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/__pycache__/manual_chat.cpython-313.pyc
+open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/__pycache__/scoped_requests.cpython-313.pyc
+open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/__pycache__/v3_word_assembly.cpython-313.pyc
+open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/artifact_security.py
+open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/audioflow/__init__.py
+open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/audioflow/__pycache__/__init__.cpython-313.pyc
+open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/audioflow/__pycache__/asr_audio.cpython-313.pyc
+open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/audioflow/__pycache__/core.cpython-313.pyc
+open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/audioflow/__pycache__/groq_acquisition.cpython-313.pyc
+open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/audioflow/__pycache__/providers.cpython-313.pyc
+open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/audioflow/__pycache__/spoken.cpython-313.pyc
+open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/audioflow/__pycache__/tolerant.cpython-313.pyc
+open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/audioflow/__pycache__/tolerant_v3.cpython-313.pyc
+open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/audioflow/__pycache__/v3_words.cpython-313.pyc
+open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/audioflow/__pycache__/workflow.cpython-313.pyc
+open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/audioflow/asr_audio.py
+open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/audioflow/core.py
+open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/audioflow/groq_acquisition.py
+open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/audioflow/providers.py
+open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/audioflow/spoken.py
+open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/audioflow/tolerant.py
+open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/audioflow/tolerant_v3.py
+open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/audioflow/v3_words.py
+open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/audioflow/workflow.py
 open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_acceptance.py
 open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_cli.py
 open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_common.py
 open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py
+open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v2.py
+open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v3.py
+open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v31.py
+open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v31_export.py
+open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_handoff_verify.py
 open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_recipe.py
 open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_research.py
+open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_safety.py
 open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/front_test_runner.py
+open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/handoff_contract.py
+open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/handoff_v31_evidence.py
+open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/manual_chat.py
 open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/src/yt_outlier/__init__.py
 open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/src/yt_outlier/__main__.py
 open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/src/yt_outlier/api.py
@@ -597,9 +689,12 @@ open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/research/TOOLS/youtube-outlier-
 open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/src/yt_outlier/topic_check.py
 open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/src/yt_outlier/tracking.py
 open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/src/yt_outlier/workflow.py
+open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/scoped_requests.py
+open kit-builder/TOOLCHAIN/SYSTEM/scripts/python/v3_word_assembly.py
 open kit-builder/TOOLCHAIN/run.py
 open kit-builder/TOOLCHAIN/tests/GUIDE.md
 open kit-builder/TOOLCHAIN/tests/SUITE_OWNERSHIP.md
+open kit-builder/TOOLCHAIN/tests/__pycache__/test_handoff_v3.cpython-313.pyc
 open kit-builder/TOOLCHAIN/tests/probe/README.md
 open kit-builder/TOOLCHAIN/tests/probe/READ_ME_FA.md
 open kit-builder/TOOLCHAIN/tests/role-byte-locks.json
@@ -622,29 +717,40 @@ open kit-builder/TOOLCHAIN/tests/role_tests/scripts/python/research/TOOLS/youtub
 open kit-builder/TOOLCHAIN/tests/role_tests/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/tests/test_topic_check.py
 open kit-builder/TOOLCHAIN/tests/role_tests/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/tests/test_windows_timezone.py
 open kit-builder/TOOLCHAIN/tests/role_tests/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/tests/test_workflows.py
+open kit-builder/TOOLCHAIN/tests/test_groq_acquisition.py
+open kit-builder/TOOLCHAIN/tests/test_handoff_v3.py
+open kit-builder/TOOLCHAIN/tests/test_handoff_v31.py
+open kit-builder/TOOLCHAIN/tests/test_handoff_word_projection.py
 open kit-builder/TOOLCHAIN/tests/test_rules_docs.py
 open kit-builder/a0
 open kit-builder/a2
+open kit-builder/a3de38bdbcc00fccf4882bb173b674349ad136da191de6c9dd3d0a827af79d2d
 open kit-builder/a8
 open kit-builder/ac
 open kit-builder/ad
+open kit-builder/asr-chunks
+open kit-builder/asr-responses
+open kit-builder/audio
 open kit-builder/b1
 open kit-builder/b2
 open kit-builder/b3
 open kit-builder/b6
 open kit-builder/ba
+open kit-builder/c0
 open kit-builder/c3
 open kit-builder/c5
 open kit-builder/c7
 open kit-builder/c8
 open kit-builder/cache
 open kit-builder/cc
+open kit-builder/ccda6aa8d40bf3bc1e7db5486666db74a6c4060bb5e818c94c2cb3ccc1b0bb01
 open kit-builder/cd
 open kit-builder/cf
 open kit-builder/config
 open kit-builder/d1
 open kit-builder/d4
 open kit-builder/d5
+open kit-builder/db
 open kit-builder/de
 open kit-builder/docs
 open kit-builder/docs/ADVISOR_HANDOFF.md
@@ -716,6 +822,7 @@ open kit-builder/docs/ledger/task/sandbox-bootstrap.md
 open kit-builder/docs/ledger/task/scene-reuse-inventory.md
 open kit-builder/docs/ledger/task/silver-publication-file-access.txt
 open kit-builder/docs/ledger/task/silver-publication-package.md
+open kit-builder/docs/ledger/task/silver-timing-fixes.md
 open kit-builder/docs/ledger/task/single-rule-source.md
 open kit-builder/docs/ledger/task/single-source-stops.md
 open kit-builder/docs/ledger/task/stage4-readiness.md
@@ -730,6 +837,7 @@ open kit-builder/f3
 open kit-builder/f5
 open kit-builder/f6
 open kit-builder/f9
+open kit-builder/fa7b1e643f1a776a2af4437a3da6de4dc2e964f80d3d3f7336fc3d227c1b8f86
 open kit-builder/ff
 open kit-builder/heads
 open kit-builder/hooks
@@ -740,6 +848,7 @@ open kit-builder/objects
 open kit-builder/pack
 open kit-builder/refs
 open kit-builder/repo
+open kit-builder/request-attempts
 open kit-builder/research-tool
 open kit-builder/scripts
 open kit-builder/scripts/append_lesson.py
@@ -888,6 +997,7 @@ open kit-builder/test-deps/yaml/__pycache__/serializer.cpython-313.pyc
 open kit-builder/test-deps/yaml/__pycache__/tokens.cpython-313.pyc
 open kit-builder/tests
 open kit-builder/v
+open kit-builder/work
 open kit-builder/yt_outlier
 open studio/.git/info/exclude
 open studio/docs/CATALOG.md

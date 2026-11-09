@@ -72,6 +72,7 @@ class HandoffV31(unittest.TestCase):
             def read(self, rel):return raw
             def recheck(self):pass
         source=dict(f)
+        source['handoff/projected-words.json']=encode({'words':w['words']})
         source['claims/ledger.json']=encode(q['ledger'])
         source['episode.json']=encode({'timing_precision':{'estimated':True,'alignment_status':'UNVERIFIED'}})
         source['evidence/timing-confirmation.json']=encode({'status':'CONFIRMED','exact_word_boundaries_verified':False,'accepted_precision_limits':['Fixture only']})
@@ -81,5 +82,31 @@ class HandoffV31(unittest.TestCase):
         self.assertEqual(bindings['words_sha256'],sha(files['timing/words.json']))
         self.assertEqual(bindings['quotes_sha256'],sha(files['evidence/quotes.json']))
         self.assertEqual(self.verify(files)['status'],'EXPORTED')
+
+    def test_projected_word_and_disclosed_gap_survive_verifier(self):
+        from unittest.mock import patch
+        from front_handoff_v31_export import prepare
+        from v3_word_assembly import project_bounded_word_starts
+        f=candidate();q=json.loads(f['evidence/quotes.json'])
+        original=[{'word':'first','start':.2,'end':.4},{'word':'second','start':.15,'end':.6}]
+        projected,gaps=project_bounded_word_starts(original,30)
+        report={'in_audio_words':original,'excluded_after_audio':[], 'measured_exact_boundaries':False}
+        raw=encode(report)
+        class ReadSet:
+            def obj(self, rel):return {'evidence':{'audio/ALIGNMENT_V3.json':sha(raw)}} if rel=='STATE.json' else report
+            def read(self, rel):return raw
+            def recheck(self):pass
+        source=dict(f)
+        source['handoff/projected-words.json']=encode({'words':projected})
+        source['claims/ledger.json']=encode(q['ledger'])
+        source['episode.json']=encode({'timing_precision':{'estimated':True,'alignment_status':'UNVERIFIED'}})
+        source['evidence/timing-confirmation.json']=encode({'status':'CONFIRMED','exact_word_boundaries_verified':False,'accepted_precision_limits':['Fixture only']})
+        with patch('v3_word_assembly.assemble',return_value=(ReadSet(),source,{'gaps':gaps})):
+            _,files,_=prepare('synthetic-not-a-project')
+        saved=json.loads(files['timing/words.json']); saved_gaps=json.loads(files['GAPS.json'])['gaps']
+        self.assertEqual(saved['words'],projected);self.assertEqual(saved_gaps,gaps)
+        self.assertIn(gaps[0]['reason'],saved['accepted_precision_limits'])
+        self.assertEqual(self.verify(files)['status'],'EXPORTED_WITH_GAPS')
+        self.assertEqual(report['in_audio_words'],original)
 
 if __name__=='__main__':unittest.main()
