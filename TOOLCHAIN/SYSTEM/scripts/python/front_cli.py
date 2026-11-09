@@ -104,6 +104,13 @@ def dispatch(a):
   if a.action=='bind':require(a.pack,'--pack required');return R.bind(root,a.pack)
   return R.round_state(root)
  if a.cmd=='audio':
+  # Old provider routes do not bind the reviewed v3.1 visual witness.
+  # Keep them only for pre-v3.1 projects; never downgrade a witnessed project.
+  if a.action in ('auto-run','asr-run'):
+   c=project(root);folder=c.get('front_draft',{}).get('directory')
+   packet=load(safe(root,folder+'/OWNER_REVIEW_PACKET.json')) if folder else {}
+   witnessed=bool(list((root/'FRONT').glob('v31-text-approval-*')))
+   require(not witnessed and 'v31_shots' not in packet,'V3.1 witnessed projects must use v31-run for provider requests')
   from audioflow import owner_audio as O
   if a.action=='export':result=O.export(root,route=a.route)
   else:

@@ -130,6 +130,14 @@ class ContentAudio(unittest.TestCase):
    result=CLI.dispatch(CLI.parser().parse_args(['audio',str(self.root),'v31-run','--asr-max-requests','1']))
   self.assertEqual(result['status'],'LISTENING_REVIEW_PENDING');self.assertEqual(len(self.f.calls),2)
   self.assertEqual(result['checkpoint']['stage'],'audio')
+ def test_legacy_provider_routes_cannot_bypass_v31_witness(self):
+  import front_cli as CLI
+  from unittest.mock import patch
+  for action,flags in [('auto-run',['--confirm-plan','0'*64]),('asr-run',['--asr-config','unused','--confirm-plan','0'*64])]:
+   with self.subTest(action=action),patch('audioflow.providers.request',side_effect=self.f.transport):
+    with self.assertRaisesRegex(ValueError,'v31-run'):
+     CLI.dispatch(CLI.parser().parse_args(['audio',str(self.root),action]+flags))
+  self.assertEqual(self.f.calls,[])
  def test_v31_run_refuses_planning_only_grant(self):
   import v31_content_audio as A
   A.plan(self.root,1)
