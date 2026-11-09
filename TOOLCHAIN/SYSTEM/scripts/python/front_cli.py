@@ -33,7 +33,7 @@ def parser():
  q=s.add_parser('restore');q.add_argument('archive');q.add_argument('--into',required=True);q.add_argument('--overwrite',action='store_true');q.add_argument('--research-db')
  q=s.add_parser('research');q.add_argument('action',choices=['plan','run','bind','status','reference']);q.add_argument('project');q.add_argument('--config');q.add_argument('--pack')
  q=s.add_parser('comments');q.add_argument('action',choices=['plan','manifest','run']);q.add_argument('project');q.add_argument('--config');q.add_argument('--video-id');q.add_argument('--confirm-plan');q.add_argument('--max-requests',type=int,default=1);q.add_argument('--plans-index');q.add_argument('--total-requests',type=int);q.add_argument('--manifest-hash')
- q=s.add_parser('audio');q.add_argument('project');q.add_argument('action',choices=['export','auto-plan','auto-run','intake','align','confirm','asr-plan','asr-run']);q.add_argument('--package',default='OWNER_AUDIO');q.add_argument('--message');q.add_argument('--results');q.add_argument('--all-pass',action='store_true');q.add_argument('--timing-report');q.add_argument('--asr-config');q.add_argument('--confirm-plan');q.add_argument('--route',choices=['gemini_tts_groq_whisper','owner_manual']);q.add_argument('--asr-max-requests',type=int,default=10)
+ q=s.add_parser('audio');q.add_argument('project');q.add_argument('action',choices=['export','auto-plan','auto-run','v31-plan','intake','align','confirm','asr-plan','asr-run']);q.add_argument('--package',default='OWNER_AUDIO');q.add_argument('--message');q.add_argument('--results');q.add_argument('--all-pass',action='store_true');q.add_argument('--timing-report');q.add_argument('--asr-config');q.add_argument('--confirm-plan');q.add_argument('--route',choices=['gemini_tts_groq_whisper','owner_manual']);q.add_argument('--asr-max-requests',type=int,default=10)
  return p
 
 def dispatch(a):
@@ -108,6 +108,10 @@ def dispatch(a):
   if a.action=='export':result=O.export(root,route=a.route)
   else:
    S.require_consent(root)
+   if a.action=='v31-plan':
+    from v31_content_audio import plan
+    record=plan(root,a.asr_max_requests)
+    return S.finish_stage(root,'audio',{'status':'V31_PLAN_BOUND','plan_sha256':record['plan_sha256'],'text_receipt_sha256':record['text_receipt_sha256'],'record':'FRONT/v31-audio-plans/'+record['epoch_sha256']+'/plan.json'})
    if a.action=='auto-plan':
     from front_audio import auto_plan
     return auto_plan(root,a.asr_max_requests)

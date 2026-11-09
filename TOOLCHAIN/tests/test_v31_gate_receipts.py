@@ -73,4 +73,57 @@ class TextShotReview(unittest.TestCase):
   c=C.project(self.root)
   self.assertFalse((self.root/c['front_draft']['directory']/'script.text-lock.json').exists())
 
+class ContentAudio(unittest.TestCase):
+ def setUp(self):
+  import front_text as T,v31_gate_receipts as V,test_auto_audio_route as F
+  from unittest.mock import patch
+  self.f=F.AutomaticRoute('runTest');self.f.setUp();self.addCleanup(self.f.doCleanups);self.root=self.f.root
+  draft=T.draft;lock=T.lock
+  def prepare(root,path):
+   spec=C.load(path);rows=[q for b in spec['beats'] for chunk in b['chunks'] for q in chunk]
+   (self.root/'DRAFT_SCRIPT_v2.md').write_text('\n'.join(q['text']+' [cause_chain]' for q in rows)+'\n')
+   result=draft(root,path);V.prepare_shot_review(root);return result
+  def do_lock(root):
+   V.verify_shot_packet(root);result=lock(root);V.record_shot_review(root);return result
+  with patch.object(T,'draft',side_effect=prepare),patch.object(T,'lock',side_effect=do_lock):self.f.ready()
+  self.f.calls=[]
+ def test_plan_is_bound_to_text_and_shots(self):
+  import v31_content_audio as A,v31_gate_receipts as V
+  plan=A.plan(self.root,1);receipt=V.require_shot_receipt(self.root)
+  self.assertEqual(plan['text_receipt_sha256'],C.sha(C.encode(receipt)))
+  self.assertEqual(plan['text_owner_message'],receipt['owner_message'])
+  self.assertEqual(plan,A.plan(self.root,1))
+ def test_visual_change_before_plan_never_reaches_provider(self):
+  import v31_content_audio as A
+  p=self.root/'DRAFT_SCRIPT_v2.md';p.write_text(p.read_text().replace('[cause_chain]','[changed]',1))
+  with self.assertRaises((ValueError,OSError)):A.plan(self.root,1)
+  self.assertEqual(self.f.calls,[])
+ def test_plan_requires_current_epoch_consent(self):
+  import v31_content_audio as A
+  (self.root/'.front-runtime/CONSENT.json').unlink()
+  with self.assertRaises((ValueError,OSError)):A.plan(self.root,1)
+  self.assertEqual(self.f.calls,[])
+ def test_cli_plan_creates_private_checkpoint_without_echoing_message(self):
+  import front_cli as CLI,zipfile
+  result=CLI.dispatch(CLI.parser().parse_args(['audio',str(self.root),'v31-plan','--asr-max-requests','1']))
+  self.assertNotIn('text_owner_message',result)
+  with zipfile.ZipFile(result['checkpoint']['zip']) as z:
+   record=C.decode(z.read('PROJECT/'+result['record']))
+  self.assertEqual(record['plan_sha256'],result['plan_sha256'])
+ def test_restored_plan_requires_fresh_consent_then_rebinds(self):
+  import front_safety as S,v31_content_audio as A
+  first=A.plan(self.root,1);checkpoint=S.create(self.root,'audio')
+  restored=self.f.base/'restored-v31-plan';S.restore(checkpoint['zip'],restored)
+  with self.assertRaises((ValueError,OSError)):A.plan(restored,1)
+  S.consent(restored,'SYNTHETIC TEST ONLY fresh consent','TEST-ONLY:fresh',0)
+  second=A.plan(restored,1)
+  self.assertEqual(first['text_receipt_sha256'],second['text_receipt_sha256'])
+  self.assertNotEqual(first['epoch_consent_sha256'],second['epoch_consent_sha256'])
+ def test_changed_audio_plan_is_refused(self):
+  import v31_content_audio as A
+  A.plan(self.root,1)
+  with self.assertRaises((ValueError,OSError)):A.plan(self.root,2)
+  self.assertEqual(self.f.calls,[])
+
+
 if __name__ == '__main__': unittest.main()
