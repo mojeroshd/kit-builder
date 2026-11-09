@@ -65,7 +65,12 @@ def require_export(root,digest,rs=None,bindings=None):
     root=private_project(root);require(isinstance(digest,str) and re.fullmatch('[0-9a-f]{64}',digest),'Invalid listening receipt hash')
     path=safe(root,'FRONT/v31-listening-receipts/'+digest+'/receipt.json');raw=path.read_bytes();require(sha(raw)==digest,'Listening receipt changed');r=load(path)
     require(r['schema']=='timeledger.v31-listening-receipt.v1' and positive(r['owner_message']) and bool(r['intent_ref'].strip()),'Invalid listening approval')
+    require(set(r)=={'schema','packet_sha256','owner_message','intent_ref','derived'},'Invalid listening receipt fields')
     p=_packet(root,r['packet_sha256'],pending=False);grant=front_safety.require_consent(root);epoch=sha(safe(root,'.front-runtime/EPOCH.json').read_bytes())
+    host=project(root)['host'];expected={'STATE.json',host+'/out/owner-listening/RECORD.json',host+'/out/owner-listening/LISTENING_CHECKPOINTS.json',host+'/out/owner-listening/timing_report.imported.json'}
+    require(isinstance(r['derived'],dict) and set(r['derived'])==expected,'Incomplete listening confirmation evidence')
+    native=load(safe(root,host+'/out/owner-listening/RECORD.json'))
+    require(native.get('status')=='CONFIRMED' and native.get('verbatim_user_message')==r['owner_message'],'Listening record and owner message differ')
     if epoch!=p['epoch_sha256']:require(grant['owner_message']==fresh_consent_sentence(digest),'Fresh scoped listening-export consent required after restore')
     for rel,h in r['derived'].items():require(sha(safe(root,rel).read_bytes())==h,'Listening confirmation changed: '+rel)
     if rs is not None:

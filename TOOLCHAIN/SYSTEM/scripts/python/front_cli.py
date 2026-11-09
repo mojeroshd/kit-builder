@@ -2,12 +2,14 @@
 from front_common import *
 import argparse,datetime,sys,uuid,traceback
 
-def init(root,slug,episode):
+def init(root,slug,episode,front_gate_model="v31"):
  require(re.fullmatch('[a-z0-9]+(?:-[a-z0-9]+)*',slug) and episode>0,'Lowercase slug and positive episode number required')
  p=Path(root).absolute();require(not p.exists() or not any(p.iterdir()),'front init requires a new empty project; never relabel an existing episode')
  run='RUN-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%d')+'-'+slug+'-e'+str(episode)
  from project_workflow import fresh_identity
  c={**fresh_identity(),'schema':'ledger.project-workflow.v1','front_policy':POLICY,'run_key':run,'language':'en','host':'04_REMOTION_EPISODE','storyboard':'AUDIO_HANDOFF/spans.json','inputs':[],'authoritative':{},'policy':{'automatic_paid_calls':False,'automatic_model_retry':False,'render_path':'RETIRED; use separate studio after verified handoff'}}
+ if front_gate_model is not None:
+  require(front_gate_model=='v31','Unknown gate model');c['front_gate_model']=front_gate_model
  publish_dir(p,{'PROJECT.json':encode(c)})
  from front_safety import finish_stage,new_epoch
  new_epoch(p);return finish_stage(p,'init',{'status':'CREATED','run_key':run,'project_id':c['authorization_origin']['project_id']})
@@ -60,12 +62,13 @@ def dispatch(a):
  if a.cmd=='consent':return S.consent(root,a.message,a.intent_ref,a.quota_units)
  project(root)
  if a.cmd=='handoff':
-  require(not list((root/'FRONT').glob('v31-text-approval-*')),'V3.1 witnessed projects require listening-bound handoff-v31')
+  require(project(root).get('front_gate_model')!='v31' and not list((root/'FRONT').glob('v31-text-approval-*')),'V3.1 witnessed projects require listening-bound handoff-v31')
   d=S.doctor(root);require(d['status']=='READY_FOR_HANDOFF','Front doctor blocked: '+json.dumps(d['missing']))
   from front_handoff_v2 import export
   c=project(root);result=export(root,a.out,c['front_handoff_ledger']['file']);return S.finish_stage(root,'handoff',result)
  if a.cmd=='handoff-v31':
   d=S.doctor(root);require(d['status']=='READY_FOR_HANDOFF','Front doctor blocked: '+json.dumps(d['missing']))
+  require(a.listening_receipt or project(root).get('front_gate_model')!='v31','V3.1 projects require listening-bound export')
   if a.listening_receipt:
    from v31_listening import export
    result=export(root,a.listening_receipt,a.out)
@@ -103,14 +106,16 @@ def dispatch(a):
   return prepare_shot_review(root)
  if a.cmd=='text-lock':
   c=project(root);packet=load(safe(root,c['front_draft']['directory']+'/OWNER_REVIEW_PACKET.json'))
-  if 'v31_shots' not in packet:return T.lock(root)
+  if 'v31_shots' not in packet:
+   require(c.get('front_gate_model')!='v31','V3.1 projects require the reviewed shot witness')
+   return T.lock(root)
   from v31_gate_receipts import verify_shot_packet,record_shot_review
   verify_shot_packet(root);result=T.lock(root);result['v31_shot_receipt']=record_shot_review(root)
   result['checkpoint']=S.create(root,'text-lock')
   atomic(root/'FRONT_LATEST_CHECKPOINT.json',encode(result['checkpoint']))
   return result
  if a.cmd in ('research','comments') and a.action=='plan':
-  require(not (root/'FRONT/v31-topic-reviews').exists() and not (root/'FRONT/v31-topic-receipts').exists(),'V3.1 topic review requires v31-plan')
+  require(project(root).get('front_gate_model')!='v31' and not (root/'FRONT/v31-topic-reviews').exists() and not (root/'FRONT/v31-topic-receipts').exists(),'V3.1 topic review requires v31-plan')
  if a.cmd=='comments':
   import front_comments as CC
   if a.action=='v31-plan':
@@ -137,11 +142,14 @@ def dispatch(a):
  if a.cmd=='audio':
   # Old provider routes do not bind the reviewed v3.1 visual witness.
   # Keep them only for pre-v3.1 projects; never downgrade a witnessed project.
-  if a.action in ('auto-run','asr-run'):
+  if a.action in ('auto-plan','auto-run','asr-plan','asr-run'):
    c=project(root);folder=c.get('front_draft',{}).get('directory')
    packet=load(safe(root,folder+'/OWNER_REVIEW_PACKET.json')) if folder else {}
    witnessed=bool(list((root/'FRONT').glob('v31-text-approval-*')))
-   require(not witnessed and 'v31_shots' not in packet,'V3.1 witnessed projects must use v31-run for provider requests')
+   require(c.get('front_gate_model')!='v31' and not witnessed and 'v31_shots' not in packet,'V3.1 projects must use v31-plan and v31-run')
+  if project(root).get('front_gate_model')=='v31' and a.action in ('export','intake','align'):
+   from v31_gate_receipts import require_shot_receipt
+   require_shot_receipt(root)
   from audioflow import owner_audio as O
   if a.action=='export':result=O.export(root,route=a.route)
   else:

@@ -104,7 +104,7 @@ def export(root, out, ledger=None, *, listening_receipt=None):
         from v31_listening import require_export
         require_export(root, listening_receipt, rs, bindings)
     else:
-        require(not list((Path(root)/'FRONT').glob('v31-text-approval-*')), 'V3.1 witnessed projects require listening-bound export')
+        require(project(root).get('front_gate_model')!='v31' and not list((Path(root)/'FRONT').glob('v31-text-approval-*')), 'V3.1 witnessed projects require listening-bound export')
         require_export_consent(root, bindings)
     target = Path(out).absolute()
     require(not target.resolve().is_relative_to(rs.root), 'Output must be outside project')

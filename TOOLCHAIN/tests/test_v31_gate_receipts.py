@@ -10,7 +10,7 @@ class TextShotReview(unittest.TestCase):
  def setUp(self):
   import test_front_milestone2 as F, front_text as T
   self.f=F.FrontM2('test_init_only_identity_empty_project');self.f.setUp();self.addCleanup(self.f.doCleanups)
-  self.root=self.f.root;self.spec=F.draft_spec();self.f.ledger()
+  self.root=self.f.root;config=C.project(self.root);config['front_gate_model']='v31';C.atomic(self.root/'PROJECT.json',C.encode(config));self.spec=F.draft_spec();self.f.ledger()
   rows=[q for b in self.spec['beats'] for chunk in b['chunks'] for q in chunk]
   for i,row in enumerate(rows): row['text']=row['text'].replace('authority','authority'+str(i))
   self.visual=self.root/'DRAFT_SCRIPT_v2.md';self.visual.write_text('\n'.join(r['text']+' [cause_chain]' for r in rows)+'\n')
@@ -78,6 +78,7 @@ class ContentAudio(unittest.TestCase):
   import front_text as T,v31_gate_receipts as V,test_auto_audio_route as F
   from unittest.mock import patch
   self.f=F.AutomaticRoute('runTest');self.f.setUp();self.addCleanup(self.f.doCleanups);self.root=self.f.root
+  config=C.project(self.root);config['front_gate_model']='v31';C.atomic(self.root/'PROJECT.json',C.encode(config))
   draft=T.draft;lock=T.lock
   def prepare(root,path):
    spec=C.load(path);rows=[q for b in spec['beats'] for chunk in b['chunks'] for q in chunk]
@@ -238,10 +239,22 @@ class ContentAudio(unittest.TestCase):
   with self.assertRaises((ValueError,OSError)):A.plan(self.root,2)
   self.assertEqual(self.f.calls,[])
 
+class NewProjectRouting(unittest.TestCase):
+ def test_new_cli_project_requires_topic_and_witnessed_routes(self):
+  import tempfile,front_cli as CLI
+  from pathlib import Path
+  with tempfile.TemporaryDirectory() as tmp:
+   root=Path(tmp)/'project';parse=CLI.parser().parse_args
+   CLI.dispatch(parse(['init',str(root),'--slug','new-route','--episode','1']))
+   self.assertEqual(C.project(root).get('front_gate_model'),'v31')
+   for command in (['research','plan',str(root),'--config','unused'],['comments','plan',str(root),'--config','unused','--video-id','abcdefghijk'],['audio',str(root),'auto-run','--confirm-plan','0'*64],['handoff',str(root),'--out',str(Path(tmp)/'out')]):
+    with self.subTest(command=command),self.assertRaises(ValueError):CLI.dispatch(parse(command))
+
 class TopicPlanning(unittest.TestCase):
  def setUp(self):
   import test_front_milestone2 as F
   self.f=F.FrontM2('test_init_only_identity_empty_project');self.f.setUp();self.addCleanup(self.f.doCleanups);self.root=self.f.root
+  config=C.project(self.root);config['front_gate_model']='v31';C.atomic(self.root/'PROJECT.json',C.encode(config))
   for name,value in [('topic.txt','Synthetic topic'),('brief.txt','Synthetic research brief'),('limits.txt','Synthetic limits')]: (self.root/name).write_text(value)
  def accepted(self):
   import v31_topic as V,front_safety as S
