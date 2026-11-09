@@ -1,6 +1,6 @@
 > Scope: contract. Active rules: docs/RULES.md.
 
-> **Latest release: rehearsal-03-handoff-v31 (v3.1)**. Consumer verification below describes this private release. The remaining v2 material is historical.
+> **Latest release: first-episode-silver-e1-r3-handoff-v31 (v3.1)**. Consumer verification below describes this private release. The remaining v2 material is historical.
 
 # Phase 1 → video builder handoff: v3.1, with historical v2 reference
 
@@ -11,7 +11,7 @@ The historical v2 output directory is `HANDOFF_<run_key>_<fingerprint-prefix>/`,
 ## Consumer verification
 
 For the video builder, the current package is the **`HANDOFF_V31.zip` asset**
-on [Release `rehearsal-03-handoff-v31`](https://github.com/mojeroshd/kit-builder/releases/tag/rehearsal-03-handoff-v31),
+on [Release `first-episode-silver-e1-r3-handoff-v31`](https://github.com/mojeroshd/kit-builder/releases/tag/first-episode-silver-e1-r3-handoff-v31),
 not GitHub's automatic “Source code” ZIP. **Always use a FULL Git clone of
 kit-builder at the pinned commit**, including schemas, contracts and supporting
 modules. Never copy individual verifier files: a partial copy failed because a
@@ -27,17 +27,17 @@ requires no pip installation. All paths below are relative to this empty directo
 
 ### 1. Obtain the full, pinned producer
 
-This pin is the producer commit for `rehearsal-03-handoff-v31`, not a floating `main`.
+This pin is the producer commit for `first-episode-silver-e1-r3-handoff-v31`, not a floating `main`.
 For another release, use its producer commit and the baseline at that commit.
 
 ```sh
 set -eu
 : "${KIT_GITHUB_TOKEN:?Supply a repository-scoped token in the environment}"
-PIN=e19fc345607d60e51d57157466b63fc7e3b08a08
+PIN=d5c3a57e3d9b7c36bd53682adeec62afe3102b84
 export PIN
 git -c credential.helper= -c 'credential.helper=!f() { printf "username=x-access-token\npassword=%s\n" "$KIT_GITHUB_TOKEN"; }; f' clone https://github.com/mojeroshd/kit-builder.git kit-builder
 git -C kit-builder checkout --detach "$PIN"
-test "$(git -C kit-builder rev-parse 'rehearsal-03-handoff-v31^{commit}')" = "$PIN"
+test "$(git -C kit-builder rev-parse 'first-episode-silver-e1-r3-handoff-v31^{commit}')" = "$PIN"
 ```
 
 ### 2A. Download the Release asset (normal route)
@@ -62,10 +62,10 @@ opener = request.build_opener(AssetRedirect())
 headers = {'Authorization': 'Bearer ' + os.environ['KIT_GITHUB_TOKEN'],
            'Accept': 'application/vnd.github+json',
            'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'kit-builder-consumer'}
-url = 'https://api.github.com/repos/mojeroshd/kit-builder/releases/tags/rehearsal-03-handoff-v31'
+url = 'https://api.github.com/repos/mojeroshd/kit-builder/releases/tags/first-episode-silver-e1-r3-handoff-v31'
 with opener.open(request.Request(url, headers=headers), timeout=120) as response:
     release = json.load(response)
-assert release['tag_name'] == 'rehearsal-03-handoff-v31' and not release['draft']
+assert release['tag_name'] == 'first-episode-silver-e1-r3-handoff-v31' and not release['draft']
 asset = next(a for a in release['assets'] if a['name'] == 'HANDOFF_V31.zip')
 headers['Accept'] = 'application/octet-stream'
 with opener.open(request.Request(asset['url'], headers=headers), timeout=120) as response:
@@ -91,7 +91,7 @@ from pathlib import Path
 
 # Read the canonical baseline from the SAME pinned clone, never floating main.
 baselines = Path('kit-builder/docs/BASELINES.md').read_text()
-rows = re.findall(r'^\| Rehearsal 03 v3\.1 handoff \| (\d+) \| `([0-9a-f]{64})` \|$', baselines, re.M)
+rows = re.findall(r'^\| First episode silver E1_R3 v3\.1 handoff \| (\d+) \| `([0-9a-f]{64})` \|$', baselines, re.M)
 assert len(rows) == 1, 'Expected exactly one current baseline row; stop if its format changed'
 expected_bytes, expected_sha256 = rows[0]
 package = Path(os.environ['PACKAGE'])
@@ -100,9 +100,9 @@ assert package.stat().st_size == int(expected_bytes), 'Baseline size mismatch'
 assert actual_sha256 == expected_sha256, 'Baseline SHA-256 mismatch'
 result = json.loads(Path('verification.json').read_text())
 assert result['zip_sha256'] == actual_sha256
-assert (result['status'], result['files'], result['shots'], result['gap_count']) == ('EXPORTED_WITH_GAPS', 9, 6, 6)
+assert (result['status'], result['files'], result['shots'], result['gap_count']) == ('EXPORTED_WITH_GAPS', 9, 48, 10)
 assert result['directing_inputs']['status'] == 'PASS'
-print('PASS: baseline matches docs/BASELINES.md; 9 files, 6 shots, 6 gaps; EXPORTED_WITH_GAPS')
+print('PASS: baseline matches docs/BASELINES.md; 9 files, 48 shots, 10 gaps; EXPORTED_WITH_GAPS')
 PY
 unset KIT_GITHUB_TOKEN
 ```
@@ -110,7 +110,7 @@ unset KIT_GITHUB_TOKEN
 **Expected success:** both commands exit `0`; the second prints exactly:
 
 ```text
-PASS: baseline matches docs/BASELINES.md; 9 files, 6 shots, 6 gaps; EXPORTED_WITH_GAPS
+PASS: baseline matches docs/BASELINES.md; 9 files, 48 shots, 10 gaps; EXPORTED_WITH_GAPS
 ```
 
 `verification.json` contains the producer's complete JSON result, including the
@@ -123,17 +123,18 @@ that file and are deliberately not copied into this specification.
 The ZIP contains exactly `manifest.json`, `script/locked-script.md`,
 `audio/narration.wav`, `timing/timing.json`, `timing/shots.json`,
 `directing_inputs.json`, `GAPS.json`, `timing/words.json` and
-`evidence/quotes.json`. Read `GAPS.json` before use: six quote fields are null,
-although their source locators contain excerpts; the owner approved the private
-handoff with these gaps. Verification is not factual approval, artwork
-clearance, render approval or public publication approval. Remove the token
-from the environment after use.
+`evidence/quotes.json`. Read `GAPS.json` before use: it discloses ten handoff-only
+word-start projections and the reviewed-estimate timing limitation. Original
+ASR responses and the accepted timing receipt remain unchanged. There are no
+null-quotation gaps. Verification is not factual approval, artwork clearance,
+render approval or public publication approval. Remove the token from the
+environment after use.
 
 ### v3.1 contract and implementation
 
-The first real v3.1 export is the private Rehearsal 03 release above. The version-dispatching verifier recognizes the v3.1 manifest tuple `("timeledger.studio-handoff.v3.1", 3)`. A v3.1 handoff has the seven v3 members plus `timing/words.json` and `evidence/quotes.json` (nine total), each included in the closed manifest and its hash bindings. Unknown members are rejected. Historical v3 packages retain their original verification rules.
+The first real v3.1 export was the private Rehearsal 03 release; the current release is listed above. The version-dispatching verifier recognizes the v3.1 manifest tuple `("timeledger.studio-handoff.v3.1", 3)`. A v3.1 handoff has the seven v3 members plus `timing/words.json` and `evidence/quotes.json` (nine total), each included in the closed manifest and its hash bindings. Unknown members are rejected. Historical v3 packages retain their original verification rules.
 
-`timing/words.json` uses the frozen v2 words schema: `words[]` retains the alignment's accepted `word`, `start`, `end` and any recorded optional fields unchanged; it is the state-bound `in_audio_words` list, not the raw ASR file. Its additional fields are `alignment_status`, `estimated`, `measured_exact_boundaries`, `exact_word_boundaries_verified`, `timing_acceptance` and `accepted_precision_limits`, copied from the accepted timing and review evidence. A confirmed review is not proof of measured word boundaries. Words starting after the WAV duration are rejected.
+`timing/words.json` uses the frozen v2 words schema: `words[]` derives from the state-bound accepted `in_audio_words` list, not the raw ASR file. When explicitly owner-approved and recorded in `GAPS.json`, the isolated v3.1 route may project bounded backward starts for handoff only; all other word fields remain unchanged. The raw ASR responses and accepted timing receipt are not changed. Its additional fields are `alignment_status`, `estimated`, `measured_exact_boundaries`, `exact_word_boundaries_verified`, `timing_acceptance` and `accepted_precision_limits`, copied from the accepted timing and review evidence. A confirmed review is not proof of measured word boundaries. Words starting after the WAV duration are rejected.
 
 `evidence/quotes.json` contains `schema`, the existing v2-shaped `ledger`, and `shots[]` with `shot_id`, `claim_id`, `quote`, `source_title`, `page` and `source` (the ledger's `refs`, `urls`, `capture_files`, `capture_sha256`, `locator`). Only text recorded after the ledger's explicit `exact quote: ` marker is projected as a quotation; no other text is inferred. A missing quote is `null` with a corresponding `GAPS.json` entry. Source titles and pages are `null` unless separately recorded. The verifier checks the projection against the included ledger; authenticity still depends on the producer's pinned archive and source records.
 
