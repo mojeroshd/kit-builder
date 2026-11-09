@@ -2,7 +2,7 @@
 
 # Episode runbook
 
-**On any stop, first search the relevant Known stops table for the verbatim error before writing prohibitions.** A matching message alone does not prove the same cause; follow the evidence, current rules and actual scoped approvals.
+On any stop, search docs/FRICTION_LOG.md by the verbatim error first.
 
 Use this after the ordered readings in [Advisor entry](ADVISOR_START.md); this is the first operational read. The command route is Phase 1; video review is an advisor procedure. Set every capitalized shell variable to the real, current episode value; never use example hashes, fixtures, past replies or guessed IDs as current evidence. Use canonical absolute paths (C09). Keep a task ledger with the state, commands, exact HTTP statuses, checkpoint hashes, actual owner-message references and evidence. No automatic retry; free tiers only. On quota, rate-limit, billing or auth error stop and report its verbatim message (C18). Stop on review/platform blocks or failed gates; preserve raw responses and failure checkpoints. An owner reply never implies approval outside the scope shown to them.
 
@@ -289,13 +289,7 @@ python3 -B TOOLCHAIN/run.py front consent "$PROJECT" --message "$PLAN_REPLY" --i
 python3 -B TOOLCHAIN/run.py front audio "$PROJECT" auto-run --asr-max-requests 10 --confirm-plan "$PLAN_HASH"
 ```
 
-   The two separate owner messages are mandatory: first the planning-only message in Restore (or an actual fresh equivalent); after the new plan is shown, ask for the historically accepted exact response `تأیید طرح <PLAN_HASH>`. Wait for the actual reply, check the exact current `consent_sha256`, record that reply again through `front consent --quota-units 0` with the current-chat intent, then run once. Preserve the exact plan and checkpoint privately before the stop. `auto-run` includes synthesis and alignment; upload its actual success or automatic failure checkpoint immediately, not a fabricated intermediate stop. Log each provider request and exact HTTP status; on ASR/alignment rejection retain raw response and stop (L225; friction 145). Search Known stops before prescribing prohibitions; do not edit raw timestamps, weaken checks, or automatically retry. Any subsequent recovery must comply with active rules and its actual scoped owner approval. The run cap is 10 Groq requests only if within the current free daily limit; at most two TTS chunks, and the exact plan may specify fewer.
-
-#### Known stops — step 4
-
-| Verbatim error | Proven resolution and evidence | Owner approval needed |
-| --- | --- | --- |
-| `Invalid ASR word timestamps; no retry or estimated fallback` | For silver E1 only, both Groq attempts had identical word arrays (the raw bodies had different metadata). After diagnosing eight `WORDS_OUT_OF_ORDER` cases, the isolated v3 validator accepted starts up to 1/3 s earlier than the preceding start, with other checks intact; the preserved second response then passed offline and alignment passed with warnings. [Silver E1 ledger](https://github.com/mojeroshd/kit-builder/blob/9e7c1a3911f0bd1d738eee0db41d266457968353/docs/ledger/task/silver-E1/README.md#L132-L151). This does not resolve other causes of the same error; do not assume a repeat request will help. | The owner specifically approved the bound for that episode; earlier one-request reconciliation was separately authorized. Neither approval transfers to another run or restored epoch. Follow current rules and obtain any applicable fresh scoped approval before a recovery or request. |
+   The two separate owner messages are mandatory: first the planning-only message in Restore (or an actual fresh equivalent); after the new plan is shown, ask for the historically accepted exact response `تأیید طرح <PLAN_HASH>`. Wait for the actual reply, check the exact current `consent_sha256`, record that reply again through `front consent --quota-units 0` with the current-chat intent, then run once. Preserve the exact plan and checkpoint privately before the stop. `auto-run` includes synthesis and alignment; upload its actual success or automatic failure checkpoint immediately, not a fabricated intermediate stop. Log each provider request and exact HTTP status; on ASR/alignment rejection retain raw response and stop (L225; friction 145). Do not edit raw timestamps, weaken checks, or automatically retry. Any subsequent recovery must comply with active rules and its actual scoped owner approval. The run cap is 10 Groq requests only if within the current free daily limit; at most two TTS chunks, and the exact plan may specify fewer.
 
    The explicit owner-selected alternative is the following; supply the real `OWNER_AUDIO/narration_master.wav`, `timing.json`, and `words.json`. It is never a fallback after an API failure:
 
@@ -364,14 +358,6 @@ python3 -B TOOLCHAIN/SYSTEM/scripts/python/front_handoff_verify.py verify "$OUT/
 ```
 
 Follow `HANDOFF_SPEC.md` Consumer verification and producer baseline procedure. Verify a new private prerelease's repository privacy and absent tag first; upload `HANDOFF_V31.zip` and `CHECKSUMS.sha256` once, re-download both, compare their SHA-256 values, and verify the downloaded bundle. Record producer baseline and privately verify the returned handoff checkpoint and any research archive as above. Quote projection only recognizes a nonempty `exact quote: ` marker; never silently repair an owner-approved ledger or claim null quotes are present (L226/L228; friction 147).
-
-#### Known stops — step 5
-
-| Verbatim error | Proven resolution and evidence | Owner approval needed |
-| --- | --- | --- |
-| `Invalid/non-monotonic word timestamp` | For silver E1, enumerate every adjacent strict backward start, including reversals smaller than one frame. The owner-approved isolated v3.1 handoff projection sets each backward start within 1/3 s to the preceding end rounded to the nearest frame, rejects starts beyond the bound, and fails if a projected start reaches its own end or any reversal remains, and records each adjustment as a gap. Raw ASR and accepted timing receipt stay unchanged; EP2 stays frozen. [Silver E1 ledger](https://github.com/mojeroshd/kit-builder/blob/9e7c1a3911f0bd1d738eee0db41d266457968353/docs/ledger/task/silver-E1/README.md#L165-L185). Other causes of this error require their own diagnosis. | Actual scoped projection approval was required for E1, followed by separate exact-binding export approval; it does not transfer to another project or restored epoch. |
-
-**Availability:** both implementations above are on the unmerged episode branch at the linked commit, not current main. Use its pinned producer for that release; do not assume these code paths exist on main or bypass integration, validation, or current rules.
 
 ## Studio
 
