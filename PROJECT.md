@@ -32,6 +32,8 @@ Historical stage 3 — Rehearsal 03: Text Lock was issued and the locked narrati
 
 ## Backlog
 
+- **IN PROGRESS — Docs single-source:** owner-approved consolidation of active docs and regression checks; see the [task ledger](docs/ledger/task/docs-owner-single-source.md).
+
 - **Topic notes only:** 1837 panic and 1987 crash remain possible future topics; neither is selected and no further topic-discovery work is authorized in this task.
 
 Nothing here starts without the owner's yes.
