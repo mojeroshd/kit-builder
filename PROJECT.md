@@ -13,13 +13,13 @@ A repeatable kit: the owner gives a topic and the four Phase 1 approvals; the ki
 1. **DONE — Phase 1 topic-to-handoff path.** Done criterion: verified new-topic handoff. Evidence: [rehearsal ledger](docs/ledger/task/rehearsal-03-handoff.md).
 2. **DONE — Lean visual templates.** Done criterion: owner accepts the final test with the required scene types. Evidence: [Studio timeline](https://github.com/mojeroshd/studio/blob/63d70e3bc113d48c9d4dee1b9433b5345d2b76db/docs/ledger/task/rehearsal-03-timeline.md).
 3. **DONE — Rehearsal 03.** Done criterion: owner accepts the full private test. Evidence: [rehearsal ledger](docs/ledger/task/rehearsal-03-handoff.md).
-4. **IN PROGRESS — Pipeline test done; real first episode pending a demand-proven topic.** Done criterion: a publish-ready file and three title/thumbnail pairings. Evidence: [silver ledger](docs/ledger/task/silver-publication-package.md).
+4. **IN PROGRESS — Pipeline test done; real first episode topic selected.** Done criterion: a publish-ready file and three title/thumbnail pairings. Evidence: [silver ledger](docs/ledger/task/silver-publication-package.md).
 5. **LATER — Routine production.** Done criterion: repeat the locked episode path without bypassing approvals. Evidence: [lesson journal](TOOLCHAIN/RULES/experience-journal.jsonl).
 6. **DONE — Repository hygiene.** Done criterion: classify guidance and preserve protected files. Evidence: [hygiene ledger](docs/ledger/task/doc-hygiene.md).
 
 ## Current step
 
-The silver pipeline test is complete; its render was rejected and its publication work stopped as a private text-only draft. The real first episode awaits a demand-proven topic. Documentation consolidation is recorded in its [task ledger](docs/ledger/task/docs-owner-single-source.md). No public publication is approved. Historical context: [preserved source excerpts](docs/ledger/task/docs-owner-context-history.md).
+The silver pipeline test is complete; its render was rejected and its publication work stopped as a private text-only draft. The owner selected the 1929 crash for the real first episode; the ranking is provisional and sentence-level visual availability remains unverified. See the [topic-choice ledger](docs/ledger/task/real-first-topic-ranking.md). Documentation consolidation is recorded in its [task ledger](docs/ledger/task/docs-owner-single-source.md). No public publication is approved. Historical context: [preserved source excerpts](docs/ledger/task/docs-owner-context-history.md).
 
 ## Backlog
 
