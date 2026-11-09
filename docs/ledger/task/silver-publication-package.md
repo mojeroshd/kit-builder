@@ -45,6 +45,13 @@ Chapters draft, shot starts at 30 fps (rounded down to whole seconds):
 
 These are requested source prompts, not final thumbnails. The active policy forbids upscaled 1280 substitutes for the final three native 1920×1080 JPEGs; obtain compliant native-resolution source imagery without waiving the contract.
 
+- Closeout verification after owner decisions and route notices: documentation 7/7 PASS; exact pin check PASS (only three intended policy entries); acceptance 673/673 and 26/26 suites PASS; EP2 rebuild 19,633,404 bytes / `05b3d4266481a1e1ee9cdd79476f34033e067dd630caf672c441ea238d4e40a4`, historical comparison PASS, 34 identical entries.
+
+## Owner decisions — 2026-11-09
+
+- Owner: “موافقم دو اصلاح زمان‌بندی این قسمت به نسخهٔ اصلی کیت منتقل شود.” Subsequently confirmed: no thumbnail images for this test; stop the package here as a draft, merge only the two isolated timing fixes and their tests, then await a separately sent cleanup task. No upload or public action is authorized.
+- Three titles, description, sources, tags and chapter draft remain above; the earlier image prompts are retained as historical work only, not a pending image request. No package or image validation is claimed.
+
 ## Resume here
 
-Waiting for the owner's three textless image inputs and resolution of the native-size conflict. Do not upload. First find the verified EP2 publication assets and actual legacy pack/validator, then assess whether their required inputs and Studio render can satisfy the existing delivery gate without changing it. Keep the private-test-only rights and 960×540 render limitations explicit. After valid images and any required owner decisions, use the documented route, inspect final pixels and mobile previews, validate and privately checkpoint. Then reclassify the existing cleanup inventory using the access record. Do not merge an unfinished task or alter the episode branch.
+Close and merge this documentation-only publication draft after checks under C40. Then transfer only the two isolated timing fixes with tests into a separate task branch from latest main; preserve the frozen EP2 producer, update related friction resolutions to the resulting main implementation, run focused checks, documentation and acceptance including exact EP2 rebuild, and merge under C40. Await the separate cleanup task; do not preempt it. Do not upload or publish media.
