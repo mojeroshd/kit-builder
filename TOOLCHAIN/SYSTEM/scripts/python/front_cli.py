@@ -24,13 +24,14 @@ def parser():
   if name=='draft':q.add_argument('--source-rebind-from',help='Project-relative original ledger for a source-only correction; creates a new full review packet with identical draft bytes')
  q=s.add_parser('prepare-review');q.add_argument('project');q.add_argument('--message-file',required=True);q.add_argument('--reviewer-id',required=True);q.add_argument('--intent-ref',required=True);q.add_argument('--out',required=True)
  q=s.add_parser('v31-topic');q.add_argument('action',choices=['prepare','accept']);q.add_argument('project');q.add_argument('--topic');q.add_argument('--brief');q.add_argument('--limitations');q.add_argument('--packet-sha256');q.add_argument('--message-file');q.add_argument('--intent-ref')
+ q=s.add_parser('v31-listening');q.add_argument('action',choices=['prepare','confirm']);q.add_argument('project');q.add_argument('--packet-sha256');q.add_argument('--message-file');q.add_argument('--intent-ref')
  q=s.add_parser('v31-shots');q.add_argument('project')
  q=s.add_parser('text-lock');q.add_argument('project')
  q=s.add_parser('doctor');q.add_argument('project');q.add_argument('--route',action='store_true',help='Read-only episode route diagnostics')
  q=s.add_parser('consent');q.add_argument('project');q.add_argument('--message',required=True);q.add_argument('--intent-ref',required=True);q.add_argument('--quota-units',type=int,required=True)
  q=s.add_parser('checkpoint');q.add_argument('project');q.add_argument('--stage',default='manual')
  q=s.add_parser('handoff');q.add_argument('project');q.add_argument('--out',required=True)
- q=s.add_parser('handoff-v31');q.add_argument('project');q.add_argument('--out',required=True)
+ q=s.add_parser('handoff-v31');q.add_argument('project');q.add_argument('--out',required=True);q.add_argument('--listening-receipt')
  q=s.add_parser('restore');q.add_argument('archive');q.add_argument('--into',required=True);q.add_argument('--overwrite',action='store_true');q.add_argument('--research-db')
  q=s.add_parser('research');q.add_argument('action',choices=['plan','v31-plan','run','bind','status','reference']);q.add_argument('project');q.add_argument('--config');q.add_argument('--pack');q.add_argument('--topic-receipt')
  q=s.add_parser('comments');q.add_argument('action',choices=['plan','v31-plan','manifest','run']);q.add_argument('project');q.add_argument('--topic-receipt');q.add_argument('--config');q.add_argument('--video-id');q.add_argument('--confirm-plan');q.add_argument('--max-requests',type=int,default=1);q.add_argument('--plans-index');q.add_argument('--total-requests',type=int);q.add_argument('--manifest-hash')
@@ -59,13 +60,19 @@ def dispatch(a):
  if a.cmd=='consent':return S.consent(root,a.message,a.intent_ref,a.quota_units)
  project(root)
  if a.cmd=='handoff':
+  require(not list((root/'FRONT').glob('v31-text-approval-*')),'V3.1 witnessed projects require listening-bound handoff-v31')
   d=S.doctor(root);require(d['status']=='READY_FOR_HANDOFF','Front doctor blocked: '+json.dumps(d['missing']))
   from front_handoff_v2 import export
   c=project(root);result=export(root,a.out,c['front_handoff_ledger']['file']);return S.finish_stage(root,'handoff',result)
  if a.cmd=='handoff-v31':
   d=S.doctor(root);require(d['status']=='READY_FOR_HANDOFF','Front doctor blocked: '+json.dumps(d['missing']))
-  from front_handoff_v31_export import export
-  c=project(root);result=export(root,a.out,c['front_handoff_ledger']['file']);return S.finish_stage(root,'handoff',result)
+  if a.listening_receipt:
+   from v31_listening import export
+   result=export(root,a.listening_receipt,a.out)
+  else:
+   from front_handoff_v31_export import export
+   c=project(root);result=export(root,a.out,c['front_handoff_ledger']['file'])
+  return S.finish_stage(root,'handoff',result)
  if a.cmd=='ledger':return Q.create_ledger(root,a.spec)
  if a.cmd in ('draft','prepare-review','review','carry-review'):
   require(bool(project(root).get('front_research')),'Bind a verified EpisodePack with eligible claim sources before draft/review')
@@ -86,6 +93,11 @@ def dispatch(a):
   require(a.packet_sha256 and a.message_file and a.intent_ref,'--packet-sha256, --message-file and --intent-ref required')
   message=Path(a.message_file).read_text(encoding='utf-8')
   return S.finish_stage(root,'research',V.accept(root,a.packet_sha256,message,a.intent_ref))
+ if a.cmd=='v31-listening':
+  import v31_listening as L
+  if a.action=='prepare':return L.prepare(root)
+  require(a.packet_sha256 and a.message_file and a.intent_ref,'--packet-sha256, --message-file and --intent-ref required')
+  return S.finish_stage(root,'timing',L.confirm(root,a.packet_sha256,Path(a.message_file).read_text(encoding='utf-8'),a.intent_ref))
  if a.cmd=='v31-shots':
   from v31_gate_receipts import prepare_shot_review
   return prepare_shot_review(root)

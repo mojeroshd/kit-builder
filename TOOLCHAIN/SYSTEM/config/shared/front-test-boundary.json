@@ -3,6 +3,70 @@
   "selection": "Every active test declares default_acceptance or extended_active with its reason; legacy_quarantined records remain excluded. Extended includes both active profiles.",
   "tests": [
     {
+      "id": "test_v31_gate_receipts.ListeningExport.test_listening_approval_produces_private_bound_export",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic listening-bound handoff and byte-mutation coverage",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.ListeningExport.test_pre_listening_bound_input_mutations_refused",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic listening-bound handoff and byte-mutation coverage",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.ListeningExport.test_post_listening_bound_input_mutations_refused",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic listening-bound handoff and byte-mutation coverage",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.ListeningExport.test_listening_cli_and_legacy_handoff_refusal",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic listening-bound handoff and byte-mutation coverage",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.ListeningExport.test_listening_derived_confirmation_mutations_refused",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic listening-bound handoff and byte-mutation coverage",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.ListeningExport.test_listening_export_after_restore_needs_fresh_scoped_consent",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic listening-bound handoff and byte-mutation coverage",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.ListeningExport.test_disclosed_word_projection_in_listening_scope",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic listening-bound handoff and byte-mutation coverage",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.ListeningExport.test_listening_negative_message_refused",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic listening-bound handoff and byte-mutation coverage",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
       "id": "test_v31_gate_receipts.TopicPlanning.test_topic_receipt_refuses_each_mutated_input",
       "path": "tests/test_v31_gate_receipts.py",
       "status": "active",

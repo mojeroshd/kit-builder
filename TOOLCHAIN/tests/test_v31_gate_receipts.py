@@ -293,5 +293,77 @@ class TopicPlanning(unittest.TestCase):
   self.assertEqual(comments['topic_receipt_sha256'],r['receipt_sha256'])
   self.assertEqual(research['plan']['network_calls'],0)
 
+class ListeningExport(unittest.TestCase):
+ def setUp(self):ContentAudio.setUp(self)
+ def pending(self):
+  import v31_gate_receipts as V,front_safety as S,v31_content_audio as A
+  r=V.require_shot_receipt(self.root);S.consent(self.root,r['owner_message'],r['intent_ref'],0)
+  A.run(self.root,1,send=self.f.transport)
+ def test_listening_approval_produces_private_bound_export(self):
+  import v31_listening as L
+  self.pending();p=L.prepare(self.root);r=L.confirm(self.root,p['packet_sha256'],'approve','TEST-ONLY:listening')
+  out=L.export(self.root,r['receipt_sha256'],self.f.base/'v31-handoff')
+  self.assertTrue(out['status'].startswith('EXPORTED'))
+ def test_pre_listening_bound_input_mutations_refused(self):
+  import v31_listening as L
+  self.pending();p=L.prepare(self.root);packet=C.load(self.root/p['packet'])
+  for rel in packet['inputs']:
+   path=self.root/rel;raw=path.read_bytes()
+   try:
+    path.write_bytes(raw+b' ')
+    with self.subTest(input=rel),self.assertRaises((ValueError,OSError)):L.confirm(self.root,p['packet_sha256'],'approve','TEST-ONLY:listening')
+   finally:path.write_bytes(raw)
+ def test_post_listening_bound_input_mutations_refused(self):
+  import v31_listening as L
+  self.pending();p=L.prepare(self.root);packet=C.load(self.root/p['packet']);r=L.confirm(self.root,p['packet_sha256'],'approve','TEST-ONLY:listening')
+  for rel in packet['inputs']:
+   path=self.root/rel;raw=path.read_bytes()
+   try:
+    path.write_bytes(raw+b' ')
+    with self.subTest(input=rel),self.assertRaises((ValueError,OSError)):L.export(self.root,r['receipt_sha256'],self.f.base/'must-not-export')
+   finally:path.write_bytes(raw)
+ def test_listening_cli_and_legacy_handoff_refusal(self):
+  import front_cli as CLI
+  self.pending();parse=CLI.parser().parse_args
+  p=CLI.dispatch(parse(['v31-listening','prepare',str(self.root)]))
+  msg=self.f.base/'listening-owner.txt';msg.write_text('approve')
+  r=CLI.dispatch(parse(['v31-listening','confirm',str(self.root),'--packet-sha256',p['packet_sha256'],'--message-file',str(msg),'--intent-ref','TEST-ONLY:listening']))
+  with self.assertRaisesRegex(ValueError,'listening-bound'):CLI.dispatch(parse(['handoff',str(self.root),'--out',str(self.f.base/'legacy')]))
+  out=CLI.dispatch(parse(['handoff-v31',str(self.root),'--out',str(self.f.base/'v31-cli'),'--listening-receipt',r['receipt_sha256']]))
+  self.assertTrue(out['status'].startswith('EXPORTED'))
+ def test_listening_derived_confirmation_mutations_refused(self):
+  import v31_listening as L
+  self.pending();p=L.prepare(self.root);r=L.confirm(self.root,p['packet_sha256'],'approve','TEST-ONLY:listening');receipt=C.load(self.root/r['receipt'])
+  for rel in receipt['derived']:
+   path=self.root/rel;raw=path.read_bytes()
+   try:
+    path.write_bytes(raw+b' ')
+    with self.subTest(input=rel),self.assertRaises((ValueError,OSError)):L.export(self.root,r['receipt_sha256'],self.f.base/'must-not-export')
+   finally:path.write_bytes(raw)
+ def test_listening_export_after_restore_needs_fresh_scoped_consent(self):
+  import v31_listening as L,front_safety as S
+  self.pending();p=L.prepare(self.root);r=L.confirm(self.root,p['packet_sha256'],'approve','TEST-ONLY:listening');checkpoint=S.create(self.root,'timing')
+  dest=self.f.base/'restore-listening';S.restore(checkpoint['zip'],dest)
+  with self.assertRaises((ValueError,OSError)):L.export(dest,r['receipt_sha256'],self.f.base/'restored-out')
+  S.consent(dest,'approve','TEST-ONLY:fresh',0)
+  with self.assertRaisesRegex(ValueError,'Fresh scoped'):L.export(dest,r['receipt_sha256'],self.f.base/'restored-out')
+  S.consent(dest,L.fresh_consent_sentence(r['receipt_sha256']),'TEST-ONLY:fresh',0)
+  out=L.export(dest,r['receipt_sha256'],self.f.base/'restored-out');self.assertTrue(out['status'].startswith('EXPORTED'))
+ def test_disclosed_word_projection_in_listening_scope(self):
+  import v31_gate_receipts as V,front_safety as S,v31_content_audio as A,v31_listening as L,json
+  r=V.require_shot_receipt(self.root);S.consent(self.root,r['owner_message'],r['intent_ref'],0)
+  def transport(url,headers,body):
+   if 'generativelanguage' in url:return self.f.transport(url,headers,body)
+   result=json.loads(self.f.transport(url,headers,body));result['words'][3]['start']=0.7
+   return json.dumps(result).encode()
+  A.run(self.root,1,send=transport);p=L.prepare(self.root);packet=C.load(self.root/p['packet'])
+  self.assertTrue(packet['word_projection_gaps'])
+  r=L.confirm(self.root,p['packet_sha256'],'approve','TEST-ONLY:listening')
+  self.assertTrue(L.export(self.root,r['receipt_sha256'],self.f.base/'word-out')['status'].startswith('EXPORTED'))
+ def test_listening_negative_message_refused(self):
+  import v31_listening as L
+  self.pending();p=L.prepare(self.root)
+  with self.assertRaises(ValueError):L.confirm(self.root,p['packet_sha256'],'no','TEST-ONLY:listening')
+
 
 if __name__ == '__main__': unittest.main()

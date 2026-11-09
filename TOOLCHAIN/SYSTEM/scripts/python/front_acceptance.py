@@ -1,6 +1,6 @@
 """Owner-approved Phase 1 acceptance suite identities, captured before selection."""
 ACCEPTED = {
-    'tests/test_v31_gate_receipts.py': (31, '70f5afcda777e9f458af3821a229a36325217ac0b1083923094ee1502103552c'),
+    'tests/test_v31_gate_receipts.py': (39, 'c75fd5ab625f241b264d7a62614f2bdf60af62eaf91aee147ec4b77172c620d7'),
     'tests/test_cleanup_fixtures.py': (6, '35645e9e15886789c7b037386c222e21fcff65965539af0ec5244f6af85f29f4'),
     'tests/test_phase1_isolation.py': (4, '556bf4afc823809f333c7dcee94ef0fb0ab4aa5c3a3209d6dcb3ecb45429d6cf'),
     'tests/test_run_help.py': (1, 'da5bdf2bd3add2e839e2140a11c78f98358ead86c50c2ae6ba17f4ee388cdbf7'),
