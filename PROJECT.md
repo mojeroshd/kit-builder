@@ -19,11 +19,11 @@ A repeatable kit: the owner gives a topic and the four Phase 1 approvals; the ki
 
 ## Current step
 
-The silver pipeline test is complete; its render was rejected and its publication work stopped as a private text-only draft. The real first episode awaits a demand-proven topic. Current owner-approved work: [docs single-source consolidation](docs/ledger/task/docs-owner-single-source.md). No public publication is approved. Historical context: [preserved source excerpts](docs/ledger/task/docs-owner-context-history.md).
+The silver pipeline test is complete; its render was rejected and its publication work stopped as a private text-only draft. The real first episode awaits a demand-proven topic. Documentation consolidation is recorded in its [task ledger](docs/ledger/task/docs-owner-single-source.md). No public publication is approved. Historical context: [preserved source excerpts](docs/ledger/task/docs-owner-context-history.md).
 
 ## Backlog
 
-- **IN PROGRESS — Docs single-source:** owner-approved consolidation of active docs and regression checks; see the [task ledger](docs/ledger/task/docs-owner-single-source.md).
+- **DONE — Docs single-source:** owner-approved consolidation of active docs and regression checks; see the [task ledger](docs/ledger/task/docs-owner-single-source.md).
 
 - **Topic notes only:** 1837 panic and 1987 crash remain possible future topics; neither is selected and no further topic-discovery work is authorized in this task.
 

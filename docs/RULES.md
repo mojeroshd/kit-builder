@@ -80,7 +80,7 @@ This is the only source of active rules. Lessons: TOOLCHAIN/RULES/experience-jou
 - [K03] Provide source quotation, document and page for every on-air claim; mark unsupported claims as gaps and exclude them from locked narration.
 - [K04] Label input origin honestly, including `native_collection`, `owner_supplied` and applicable `gemini_youtube_url`; never call an owner-supplied input native.
 - [K05] Include competitor transcripts and comments in gap analysis, including mistakes, omissions and audience needs; never treat titles as source proof.
-- [K06] Require owner Text Lock before synthesis; bind the approved audio plan to its inputs, permit at most two synthesis requests with no automatic retry, and obtain actual listening checkpoint results after alignment.
+- [K06] Require owner Text Lock before synthesis; bind the approved audio plan to its inputs, apply the synthesis request cap in [README](../README.md) with no automatic retry, and obtain actual listening checkpoint results after alignment.
 - [K07] Use Gemini TTS with the channel voice and style and `groq_whisper` as the default audio route; offer owner-manual audio only as an explicit alternative, never an automatic fallback.
 - [K08] Deliver one exact-sentence `visual_intent` per shot, not an image or asset list; Studio owns sourcing, clearance and `ASSETS.json`; never request or reuse a plate catalogue.
 - [K09] Publish verified handoffs as versioned private GitHub releases and never replace an existing release; store checkpoints and research archives as private `project-<run_key>` pre-release assets, verify hashes and never commit ZIPs.
