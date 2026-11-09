@@ -3,6 +3,70 @@
   "selection": "Every active test declares default_acceptance or extended_active with its reason; legacy_quarantined records remain excluded. Extended includes both active profiles.",
   "tests": [
     {
+      "id": "test_v31_gate_receipts.TextShotReview.test_cannot_attach_shots_after_owner_review",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic reviewed v3.1 shot-content witness and checkpoint safety",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TextShotReview.test_changed_shot_after_lock_is_refused",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic reviewed v3.1 shot-content witness and checkpoint safety",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TextShotReview.test_changed_shot_before_lock_is_refused_without_lock",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic reviewed v3.1 shot-content witness and checkpoint safety",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TextShotReview.test_cli_text_lock_writes_shot_receipt",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic reviewed v3.1 shot-content witness and checkpoint safety",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TextShotReview.test_missing_visual_intent_refused",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic reviewed v3.1 shot-content witness and checkpoint safety",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TextShotReview.test_packet_shows_and_binds_shots",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic reviewed v3.1 shot-content witness and checkpoint safety",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TextShotReview.test_receipt_cannot_be_created_inside_git_checkout",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic reviewed v3.1 shot-content witness and checkpoint safety",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TextShotReview.test_returned_text_lock_checkpoint_contains_shot_receipt",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic reviewed v3.1 shot-content witness and checkpoint safety",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
       "id": "test_handoff_v31.HandoffV31.test_excluded_post_audio_word_rejected",
       "path": "tests/test_handoff_v31.py",
       "status": "active",

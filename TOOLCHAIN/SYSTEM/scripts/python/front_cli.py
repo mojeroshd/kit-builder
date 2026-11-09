@@ -23,6 +23,7 @@ def parser():
   q=s.add_parser(name);q.add_argument('project');q.add_argument('--'+arg,required=True)
   if name=='draft':q.add_argument('--source-rebind-from',help='Project-relative original ledger for a source-only correction; creates a new full review packet with identical draft bytes')
  q=s.add_parser('prepare-review');q.add_argument('project');q.add_argument('--message-file',required=True);q.add_argument('--reviewer-id',required=True);q.add_argument('--intent-ref',required=True);q.add_argument('--out',required=True)
+ q=s.add_parser('v31-shots');q.add_argument('project')
  q=s.add_parser('text-lock');q.add_argument('project')
  q=s.add_parser('doctor');q.add_argument('project');q.add_argument('--route',action='store_true',help='Read-only episode route diagnostics')
  q=s.add_parser('consent');q.add_argument('project');q.add_argument('--message',required=True);q.add_argument('--intent-ref',required=True);q.add_argument('--quota-units',type=int,required=True)
@@ -76,7 +77,17 @@ def dispatch(a):
  if a.cmd=='prepare-review':return T.prepare_review_answer(root,a.message_file,a.reviewer_id,a.intent_ref,a.out)
  if a.cmd=='review':return T.record_review(root,a.answer)
  if a.cmd=='carry-review':return T.mechanical_carry(root,a.old_review)
- if a.cmd=='text-lock':return T.lock(root)
+ if a.cmd=='v31-shots':
+  from v31_gate_receipts import prepare_shot_review
+  return prepare_shot_review(root)
+ if a.cmd=='text-lock':
+  c=project(root);packet=load(safe(root,c['front_draft']['directory']+'/OWNER_REVIEW_PACKET.json'))
+  if 'v31_shots' not in packet:return T.lock(root)
+  from v31_gate_receipts import verify_shot_packet,record_shot_review
+  verify_shot_packet(root);result=T.lock(root);result['v31_shot_receipt']=record_shot_review(root)
+  result['checkpoint']=S.create(root,'text-lock')
+  atomic(root/'FRONT_LATEST_CHECKPOINT.json',encode(result['checkpoint']))
+  return result
  if a.cmd=='comments':
   import front_comments as CC
   if a.action=='plan':
