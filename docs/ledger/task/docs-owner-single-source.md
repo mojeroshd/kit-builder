@@ -23,6 +23,9 @@ Discovery: existing documentation has repeated operational cap numbers, while `f
 - The owner requested that both comment collection methods remain, with the official API first and the existing GitHub-based collector second only after failure. RUNBOOK states that order once. The bundled Innertube collector is an identified candidate, not verified as the intended GitHub-based tool; existing evidence says it lacks required accounting and stop behavior and express API permission is unestablished. The fallback is not cleared; no mandatory quota, billing, platform or consent stop was bypassed. See [comment-collection discovery](comment-collection.md).
 - Final acceptance before this additional documentation edit passed 712/712 across 28 suites; standalone EP2 matched the pinned hash with one pre-existing gap. Rerun after the new edit and its added regression.
 
+- Final tested tree `5e8a0c25fbcf1d9542d26caf093302267d7b5af2`: documentation 12/12; acceptance 713/713 across 28/28 suites, no failures/errors/skips; standalone EP2 SHA-256 `05b3d4266481a1e1ee9cdd79476f34033e067dd630caf672c441ea238d4e40a4`, 19,633,404 bytes, 34 historical entries identical, one pre-existing gap. No provider calls.
+- Line counts before → after: `docs/RULES.md` 158→141, `README.md` 110→114, `docs/RUNBOOK.md` 398→396, `PROJECT.md` 83→76, `docs/ADVISOR_HANDOFF.md` 56→21, `TOOLCHAIN/tests/test_rules_docs.py` 452→631.
+
 ## Resume here
 
-L251 was appended and verified. Register the comment-order regression in acceptance, rerun documentation, full acceptance and pinned EP2, and merge under C40 only after passing; delete the task branch. Preserve runtime gates and historical records.
+L251 was appended and verified; all requested checks passed on the tested tree. Push this ledger update and merge under C40, then delete the task branch. Do not run the unverified fallback or bypass runtime gates.
