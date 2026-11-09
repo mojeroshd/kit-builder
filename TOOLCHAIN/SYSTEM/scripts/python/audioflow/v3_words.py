@@ -1,5 +1,5 @@
 """V3 alignment word authority; provider bytes remain acquisition evidence."""
-from . import tolerant
+from . import tolerant_v3 as tolerant
 
 
 def exclude_after_end(words, duration, offset=0):

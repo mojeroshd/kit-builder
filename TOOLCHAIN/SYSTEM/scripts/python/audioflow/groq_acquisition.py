@@ -2,7 +2,7 @@
 from __future__ import annotations
 import tempfile
 from pathlib import Path
-from . import asr_audio, providers, tolerant, v3_words
+from . import asr_audio, providers, tolerant_v3 as tolerant, v3_words
 from .core import Blocked, atomic_bytes, atomic_json, file_sha, fingerprint, local, read_json, read_private_env, sha
 from .workflow import assert_unlocked, asr_journals, check_asr_replay, guarded_transport
 

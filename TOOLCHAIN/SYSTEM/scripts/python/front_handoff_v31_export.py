@@ -43,7 +43,7 @@ def prepare(root, ledger=None):
     """Read accepted producer inputs and derive the exact v3.1 package inputs."""
     from front_handoff_v2 import decode
     from v3_word_assembly import assemble
-    rs, source, manifest = assemble(root, ledger)
+    rs, source, manifest = assemble(root, ledger, project_words=True)
     original_timing = source['timing/timing.json']
     timing = decode(original_timing)
     rows = decode(source['timing/shots.json'])['shots']
@@ -56,7 +56,9 @@ def prepare(root, ledger=None):
     require(sha(rs.read(paths[0]))==state['evidence'][paths[0]], 'V3 alignment evidence changed')
     record = decode(source['evidence/timing-confirmation.json'])
     precision = decode(source['episode.json'])['timing_precision']
-    words = {'words': report['in_audio_words'], 'alignment_status': precision['alignment_status'], 'estimated': precision['estimated'], 'measured_exact_boundaries': report['measured_exact_boundaries'], 'exact_word_boundaries_verified': record['exact_word_boundaries_verified'], 'timing_acceptance': record['status'], 'accepted_precision_limits': record['accepted_precision_limits']}
+    projected = decode(source['handoff/projected-words.json'])['words']
+    word_gaps = [gap for gap in manifest['gaps'] if gap['field'].startswith('timing.words.') and gap['field'].endswith('.start')]
+    words = {'words': projected, 'alignment_status': precision['alignment_status'], 'estimated': precision['estimated'], 'measured_exact_boundaries': report['measured_exact_boundaries'], 'exact_word_boundaries_verified': record['exact_word_boundaries_verified'], 'timing_acceptance': record['status'], 'accepted_precision_limits': record['accepted_precision_limits'] + [gap['reason'] for gap in word_gaps]}
     ledger = decode(source['claims/ledger.json'])
     quote_rows, quote_gaps = quote_projection(ledger, [r['shot_id'] for r in shots])
     gaps = manifest['gaps'] + quote_gaps

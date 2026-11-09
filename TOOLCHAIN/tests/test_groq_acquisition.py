@@ -4,7 +4,7 @@ from functools import partial
 from pathlib import Path
 from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'SYSTEM/scripts/python'))
-from audioflow import asr_audio as A, groq_acquisition as G, providers as P, workflow as W
+from audioflow import asr_audio as A, groq_acquisition as G, providers as P, tolerant, workflow as W
 from audioflow.core import Blocked, file_sha
 
 class Acquisition(unittest.TestCase):
@@ -109,6 +109,58 @@ class Acquisition(unittest.TestCase):
   def send(*args):return json.dumps({'words':[{'word':'hello','start':.1,'end':.3},{'word':'phantom','start':8.1,'end':8.2}]}).encode()
   out=G.acquire(self.master,self.cfg,'en',self.work,p['consent_sha256'],fps=30,send=send)
   self.assertEqual(out['words'][-1],{'word':'phantom','start':8.1,'end':8.2})
+ def test_silver_e1_real_rejected_word_pairs_remain_out_of_order(self):
+  # Exact adjacent word pairs from the retained E1 raw response, not invented timing.
+  pairs=[
+   ({'word':'per','start':81.409996,'end':81.649994},{'word':'contract.','start':81.21,'end':83.09}),
+   ({'word':'not','start':87.21,'end':87.35},{'word':'describe','start':87.09,'end':87.85}),
+   ({'word':'tell','start':151.59999,'end':151.79999},{'word':'us','start':151.31999,'end':152.04}),
+   ({'word':'the','start':201.54,'end':201.64},{'word':'paying','start':201.5,'end':201.92}),
+   ({'word':'the','start':218.95,'end':219.13},{'word':'original','start':218.75,'end':219.53}),
+   ({'word':'thing','start':235.77,'end':235.95},{'word':'as','start':235.47,'end':236.21}),
+   ({'word':'mean','start':253.83,'end':254.17},{'word':'the','start':253.73,'end':254.45}),
+   ({'word':'losses','start':280.33002,'end':280.79},{'word':'or','start':280.29,'end':281.23}),
+  ]
+  for before,current in pairs:
+   with self.subTest(word=current['word'],start=current['start']):
+    decisions=[];errors=[];rows=[before.copy(),current.copy()]
+    tolerant.validate_words(rows,291.96,30,1,decisions,errors)
+    self.assertEqual([(e['code'],e['index']) for e in errors],[('WORDS_OUT_OF_ORDER',1)])
+    self.assertEqual(rows,[before,current])
+  self.assertEqual(self.calls,[])
+ def test_silver_e1_owner_approved_bounded_start_reversals(self):
+  from audioflow import tolerant_v3
+  pairs=[
+   ({'word':'per','start':81.409996,'end':81.649994},{'word':'contract.','start':81.21,'end':83.09}),
+   ({'word':'not','start':87.21,'end':87.35},{'word':'describe','start':87.09,'end':87.85}),
+   ({'word':'tell','start':151.59999,'end':151.79999},{'word':'us','start':151.31999,'end':152.04}),
+   ({'word':'the','start':201.54,'end':201.64},{'word':'paying','start':201.5,'end':201.92}),
+   ({'word':'the','start':218.95,'end':219.13},{'word':'original','start':218.75,'end':219.53}),
+   ({'word':'thing','start':235.77,'end':235.95},{'word':'as','start':235.47,'end':236.21}),
+   ({'word':'mean','start':253.83,'end':254.17},{'word':'the','start':253.73,'end':254.45}),
+   ({'word':'losses','start':280.33002,'end':280.79},{'word':'or','start':280.29,'end':281.23}),
+  ]
+  for before,current in pairs:
+   with self.subTest(word=current['word'],start=current['start']):
+    rows=[before.copy(),current.copy()];decisions=[];errors=[]
+    out=tolerant_v3.validate_words(rows,291.96,30,1,decisions,errors)
+    self.assertEqual(errors,[]);self.assertEqual(len(out),2);self.assertEqual(rows,[before,current])
+    self.assertEqual([d['word'] for d in decisions if d['type']=='bounded_backward_start'],[current['word']])
+  self.assertEqual(self.calls,[])
+ def test_bounded_start_boundary_and_previous_word_semantics(self):
+  from audioflow import tolerant_v3
+  def check(start):
+   errors=[];out=tolerant_v3.validate_words([{'word':'a','start':1,'end':1.1},{'word':'b','start':start,'end':1.2}],3,30,1,[],errors)
+   return out,errors
+  _,errors=check(1-tolerant_v3.MAX_BACKWARD_START_SECONDS);self.assertEqual(errors,[])
+  _,errors=check(1-tolerant_v3.MAX_BACKWARD_START_SECONDS-0.000001);self.assertEqual([e['code'] for e in errors],['WORDS_OUT_OF_ORDER'])
+  errors=[];rows=[{'word':'a','start':2,'end':2.1},{'word':'b','start':1.7,'end':1.8},{'word':'c','start':1.4,'end':1.5}]
+  tolerant_v3.validate_words(rows,3,30,1,[],errors);self.assertEqual(errors,[])
+ def test_other_word_checks_remain_unchanged(self):
+  from audioflow import tolerant_v3
+  for rows in ([{'word':'x','start':2.9,'end':3.04}], [{'word':'x','start':3,'end':3.1}], [{'word':'x','start':1,'end':0.8}], [{'word':'x','start':float('nan'),'end':1}]):
+   old=[];new=[];tolerant.validate_words(rows,3,30,1,[],old);tolerant_v3.validate_words(rows,3,30,1,[],new)
+   self.assertEqual([e['code'] for e in new],[e['code'] for e in old]);self.assertTrue(new)
  def test_free_only_must_be_selected(self):
   with self.assertRaisesRegex(Blocked,'free-only'):G.plan(self.master,{**self.cfg,'free_only':False},'en',prepare=self.prepare)
 if __name__=='__main__':unittest.main()
