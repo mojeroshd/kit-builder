@@ -24,4 +24,4 @@ Plan: register all 32 focused timing test cases while retaining prior selections
 
 ## Resume here
 
-Superseded by [cleanup test registration](cleanup-test-registration.md): the passing K-U1 file is retained; see that ledger and the updated [deletion proposal](cleanup-deletion-proposal.md) for the three-file decision. No deletion without actual approval; no silver-project replay or public action.
+Superseded by [cleanup test registration](cleanup-test-registration.md): the passing K-U1 file is retained. The approved three-file deletion is tracked in [deletion execution](approved-obsolete-test-deletion.md). No silver-project replay or public action.
