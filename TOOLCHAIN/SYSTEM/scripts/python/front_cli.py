@@ -136,7 +136,9 @@ def dispatch(a):
    from v31_topic import research_plan
    return S.finish_stage(root,'research',research_plan(root,a.topic_receipt,a.config))
   if a.action=='plan':require(a.config,'--config required');return R.plan(root,a.config)
-  if a.action=='run':return R.run(root)
+  if a.action=='run':
+   if project(root).get('front_gate_model')=='v31':require(a.topic_receipt,'--topic-receipt required for v3.1 research')
+   return R.run(root,topic_receipt=a.topic_receipt)
   if a.action=='bind':require(a.pack,'--pack required');return R.bind(root,a.pack)
   return R.round_state(root)
  if a.cmd=='audio':

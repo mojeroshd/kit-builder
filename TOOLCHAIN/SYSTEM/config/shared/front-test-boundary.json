@@ -3,6 +3,46 @@
   "selection": "Every active test declares default_acceptance or extended_active with its reason; legacy_quarantined records remain excluded. Extended includes both active profiles.",
   "tests": [
     {
+      "id": "test_v31_gate_receipts.TopicPlanning.test_research_run_rejects_configured_automatic_retries",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Enforce scoped research no-automatic-retry policy",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TopicPlanning.test_research_run_refuses_changed_topic_before_dispatch",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Topic receipt bound to native research dispatch",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TopicPlanning.test_research_run_requires_recorded_topic_receipt",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Topic receipt bound to native research dispatch",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TopicPlanning.test_research_run_uses_topic_scope_and_existing_quota",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Topic receipt bound to native research dispatch",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TopicPlanning.test_research_run_checks_topic_again_before_dispatch",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Topic receipt bound to native research dispatch",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
       "id": "test_v31_gate_receipts.ListeningExport.test_legacy_listening_confirm_cannot_skip_review_packet",
       "path": "tests/test_v31_gate_receipts.py",
       "status": "active",

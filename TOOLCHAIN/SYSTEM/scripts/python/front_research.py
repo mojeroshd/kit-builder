@@ -96,7 +96,11 @@ def round_state(root):
  require(not any(r.get('status')=='IN_PROGRESS' for r in d['rounds']),'Unfinished round: inspect native DB/doctor first; do not retry automatically')
  return d
 
-def run(root):
+def run(root,topic_receipt=None):
+ if project(root).get('front_gate_model')=='v31':
+  require(bool(topic_receipt),'--topic-receipt required for v3.1 research')
+  from v31_topic import require_research_run
+  require_research_run(root,topic_receipt)
  from front_safety import require_consent,finish_stage
  c=project(root);history=round_state(root);grant=require_consent(root);p=safe(root,'FRONT/RESEARCH_PLAN.json');doc=load(p);config=safe(root,doc['config']);require(sha(config.read_bytes())==doc['config_sha256'],'Config changed after estimate; plan again')
  dest,digest=tool();require(digest==doc['tool_sha256'],'Pinned tool changed after estimate; plan again')
@@ -106,13 +110,21 @@ def run(root):
  load_dotenv(config.parent/'.env',override=False);require(bool(os.getenv(doc['key_env'])),'Missing '+doc['key_env']+'; configure environment or .env beside research config; never put key in YAML/checkpoint')
  from yt_outlier.config import load_config
  cfg=load_config(config);dbpath=Path(cfg['database_path']);dbpath=dbpath if dbpath.is_absolute() else Path(root).absolute()/dbpath
+ if project(root).get('front_gate_model')=='v31':
+  require(cfg['runtime']['max_retries']==0,'Set runtime.max_retries to 0 before research')
+  require(not cfg['language']['enable_caption_language'],'Caption acquisition must be disabled')
  with contextlib.closing(sqlite3.connect(dbpath)) as con:before={r[0] for r in con.execute('SELECT id FROM runs')}
  row={'grant_sha256':gh,'plan_sha256':sha(p.read_bytes()),'reserved_units':doc['reservation_units'],'status':'IN_PROGRESS','completed':False}
+ if topic_receipt:row['topic_receipt_sha256']=topic_receipt
  import runlog
  with runlog.project_lock(root):
-  history=round_state(root);require(not any(r.get('grant_sha256')==gh for r in history['rounds']),'Grant already reserved; no concurrent use');history['rounds'].append(row);atomic(Path(root)/'FRONT/RESEARCH_ROUNDS.json',encode(history))
+  history=round_state(root);require(not any(r.get('grant_sha256')==gh for r in history['rounds']),'Grant already reserved; no concurrent use')
+  if project(root).get('front_gate_model')=='v31':
+   require(not any(r.get('topic_receipt_sha256')==topic_receipt and (not r.get('completed') or r.get('plan_sha256')==row['plan_sha256']) for r in history['rounds']),'Research plan already attempted or failed; no automatic retry')
+  history['rounds'].append(row);atomic(Path(root)/'FRONT/RESEARCH_ROUNDS.json',encode(history))
  require(reservation(cfg)==doc['quota_reservation'],'Native pool changed; plan again')
  env={**os.environ,'PYTHONPATH':os.pathsep.join([str(dest/'src'),str(ROOT.parent/'test-deps')]),'PYTHONDONTWRITEBYTECODE':'1'}
+ if project(root).get('front_gate_model')=='v31':require_research_run(root,topic_receipt)
  result=subprocess.run([sys.executable,'-B','-m','yt_outlier','research','--config',str(config),'--yes'],env=env,capture_output=True,text=True,cwd=str(Path(root).absolute()))
  # Never persist provider output/credentials in a public checkpoint. Native DB is authority.
  with contextlib.closing(sqlite3.connect(dbpath)) as con:
