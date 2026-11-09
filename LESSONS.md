@@ -257,3 +257,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L251 (documentation,testing): A documentation-only cap consolidation missed an active rule literal, and a request ceiling could be mistaken for a hard-coded runtime maximum.
 - L252 (diagnostics,cli,read-only): An otherwise read-only route view could create a failure checkpoint and channel policy when the underlying doctor was blocked.
 - L253 (diagnostics,runbook,dispatch): A documented publication command appeared to have an existing script because its common entry point existed, while the dispatched publishing implementation was absent.
+- L254 (documentation,testing): A repeated verification command was hidden inside a larger shell block, while an old setup sequence changed into a directory from which later relative commands could not run.
