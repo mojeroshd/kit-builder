@@ -250,3 +250,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L244 (research,transport): A zero-retry setting still allowed further requests after a YouTube HTTP 403.
 - L245 (research,quota,planning): An old unified-pool assumption can overstate the cost of YouTube search requests and confuse separate daily quota buckets.
 - L246 (advisor,prompt,documentation): An advisor prompt asking for edits can be based on stale or uninspected repository file contents.
+- L247 (advisor,handoff,roadmap): An in-stage duty stored only under a DONE Backlog item was omitted from advisor prompts across a handoff.
