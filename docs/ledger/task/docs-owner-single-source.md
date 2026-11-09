@@ -18,4 +18,4 @@ Discovery: existing documentation has repeated operational cap numbers, while `f
 
 ## Resume here
 
-Push the passing active-document cap step. Resolve the cap-scope question before implementing or claiming the requested literal-only invariant; preserve runtime gates and history. Finish consolidation and regression tests, run documentation, acceptance and pinned EP2, push and merge under C40 only when complete.
+Active-document cap consolidation was pushed at `7852127aa90a6706a323b31c0255de65a8a02491`. Await the owner’s cap-scope answer before implementing or claiming the literal-only invariant; preserve runtime gates and history. Finish consolidation and regression tests, run documentation, acceptance and pinned EP2, push and merge under C40 only when complete.
