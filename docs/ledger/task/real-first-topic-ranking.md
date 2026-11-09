@@ -39,7 +39,7 @@ Documentation suite: 12 tests, OK. Acceptance: 733/733, 0 failures/errors/skips,
 
 The owner selected 1929 in this chat. Exact message: `موضوع قسمت اول را انتخاب می‌کنم: سقوط ۱۹۲۹.` Source: https://app.notion.com/chat?t=4136d1a593ca80af89e500a913a5c828. This is an editorial topic choice, not approval of the research brief, script, providers, audio, render, or publication. The previous silver choice and its locked production history remain intact. Ranking is provisional; visual feasibility has not passed. Preserve source data and derivative expiry.
 
-Next: finish the running acceptance checks, merge the ranking evidence under C40, then continue in a separate Stage 4 task to prepare the 1929-specific brief and limitations, reuse the owner-supplied 1929 transcript where verified, and plan sentence-level visual availability before Text Lock. Obtain a new exact brief approval and any needed owner-supplied competitor transcripts; do not download captions, make paid calls, run YouTube Data API without its documented scoped consent, or lock a script. Restore requires fresh scoped consent for any consent-gated action.
+Next: after the verified ranking evidence is merged under C40, continue in a separate Stage 4 task to prepare the 1929-specific brief and limitations, reuse the owner-supplied 1929 transcript where verified, and plan sentence-level visual availability before Text Lock. Obtain a new exact brief approval and any needed owner-supplied competitor transcripts; do not download captions, make paid calls, run YouTube Data API without its documented scoped consent, or lock a script. Restore requires fresh scoped consent for any consent-gated action.
 
 ## Continuation access and setup — 2026-11-09
 
