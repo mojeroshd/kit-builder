@@ -483,6 +483,17 @@ class RulesDocumentation(unittest.TestCase):
         with self.assertRaises(ValueError):
             cap_parity_errors(readme, audio.replace('<= 2', '< 2'), comments, cli)
 
+    def test_comment_collection_order_and_stop_safeguards(self):
+        runbook = (ROOT / 'docs/RUNBOOK.md').read_text(encoding='utf-8')
+        self.assertEqual(1, runbook.count('**Comment collection order:**'))
+        paragraph = runbook.split('**Comment collection order:**', 1)[1].split('\n\n', 1)[0]
+        self.assertLess(paragraph.index('(1) use the official YouTube Data API'),
+                        paragraph.index('(2) only if that route fails for any reason'))
+        self.assertIn('GitHub-based fallback collector', paragraph)
+        self.assertIn('does not bypass mandatory stops or consent', paragraph)
+        self.assertIn('not currently cleared for use', paragraph)
+        self.assertIn('Stop and report quota, rate-limit or billing errors (C18)', paragraph)
+
     def test_runbook_front_commands_match_cli_parser(self):
         sys.path.insert(0, str(ROOT / 'TOOLCHAIN/SYSTEM/scripts/python'))
         try:

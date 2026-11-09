@@ -20,6 +20,9 @@ Discovery: existing documentation has repeated operational cap numbers, while `f
 - The red cap test caught K06's duplicated synthesis limit. K06 now points to README; changed README wording to accurately distinguish code default from an enforced upper bound. Documentation passed 11/11, including negative fixtures for literal duplication, mismatched code/defaults and altered guard structure.
 - Registered the four new cap and structure regression tests in Phase 1 acceptance, preserving all prior selections; the doc-suite identity is now 10 tests. The separate existing unselected owner-transcript test is unchanged. Detection uses targeted patterns, not a semantic proof of all possible prose.
 
+- The owner requested that both comment collection methods remain, with the official API first and the existing GitHub-based collector second only after failure. RUNBOOK states that order once. The bundled Innertube collector is an identified candidate, not verified as the intended GitHub-based tool; existing evidence says it lacks required accounting and stop behavior and express API permission is unestablished. The fallback is not cleared; no mandatory quota, billing, platform or consent stop was bypassed. See [comment-collection discovery](comment-collection.md).
+- Final acceptance before this additional documentation edit passed 712/712 across 28 suites; standalone EP2 matched the pinned hash with one pre-existing gap. Rerun after the new edit and its added regression.
+
 ## Resume here
 
-The owner-scoped cap checks and acceptance registration are prepared. Push the passing documentation step, record any new reusable lesson per C34, then run final documentation, full acceptance and pinned EP2; merge under C40 and delete the task branch only after passing. Preserve runtime gates and historical records.
+L251 was appended and verified. Register the comment-order regression in acceptance, rerun documentation, full acceptance and pinned EP2, and merge under C40 only after passing; delete the task branch. Preserve runtime gates and historical records.
