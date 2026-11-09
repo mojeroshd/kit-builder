@@ -4,7 +4,27 @@ import sys
 from pathlib import Path
 sys.dont_write_bytecode=True
 sys.path.insert(0,str(Path(__file__).resolve().parent/'SYSTEM/scripts/python'))
+def friction_search(argv):
+    import argparse
+    parser = argparse.ArgumentParser(prog='run.py friction', description='Search recorded stop resolutions')
+    parser.add_argument('text')
+    query = ' '.join(parser.parse_args(argv).text.split())
+    if not query:
+        parser.error('text must not be empty')
+    log = Path(__file__).resolve().parent.parent / 'docs/FRICTION_LOG.md'
+    found = False
+    for line in log.read_text(encoding='utf-8').splitlines():
+        cells = line.split('|')
+        if len(cells) == 8 and cells[1].strip().isdigit() and query in ' '.join(line.split()):
+            print(cells[1].strip() + ' | ' + cells[6].strip())
+            found = True
+    if not found:
+        print('no prior friction match')
+    return 0
+
 def dispatch():
+    if len(sys.argv)>1 and sys.argv[1]=='friction':
+        return friction_search(sys.argv[2:])
     if len(sys.argv)>1 and sys.argv[1]=='front':
         from front_cli import main
         return main(sys.argv[2:])
@@ -34,7 +54,7 @@ def dispatch():
     from SYSTEM.manager import main
     return main()
 if __name__=='__main__':
-    if len(sys.argv)>1 and sys.argv[1] in ('front','handoff','test'):
+    if len(sys.argv)>1 and sys.argv[1] in ('front','handoff','test','friction'):
         sys.exit(dispatch())
     from runlog import frontdoor
     sys.exit(frontdoor(dispatch))
