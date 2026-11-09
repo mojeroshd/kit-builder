@@ -255,3 +255,5 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L249 (cli,compatibility,stops): A universal stop hint appended to stderr broke JSON error consumers; moving it to stdout broke JSON blocked reports.
 - L250 (cleanup,testing): A deletion proposal treated unregistered test files as safe after selected suites passed, but direct execution found live current-code regression coverage.
 - L251 (documentation,testing): A documentation-only cap consolidation missed an active rule literal, and a request ceiling could be mistaken for a hard-coded runtime maximum.
+- L252 (diagnostics,cli,read-only): An otherwise read-only route view could create a failure checkpoint and channel policy when the underlying doctor was blocked.
+- L253 (diagnostics,runbook,dispatch): A documented publication command appeared to have an existing script because its common entry point existed, while the dispatched publishing implementation was absent.

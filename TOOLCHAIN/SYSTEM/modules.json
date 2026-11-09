@@ -5017,7 +5017,7 @@
         "AI1_Research_Agent/EXPERIENCE_JOURNAL.jsonl",
         "AI2_Pipeline_Agent/EXPERIENCE_JOURNAL.jsonl"
       ],
-      "release_sha256": "ccd85fdcf354d8d926d3cdd69d3c604bf7980b4a5b13e6205432770465c1c0ca"
+      "release_sha256": "25549f6e5453f27b8033952f7c65a486195a42e17ca334f650e154304e9296e9"
     },
     {
       "source": "RULES/policies.md",
