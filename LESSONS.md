@@ -248,3 +248,5 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L242 (studio,graphics,typography): Replacing zero padding with empty digit slots caused the existing fixed-box render check to fail even though horizontal slot widths stayed fixed.
 - L243 (studio,render,audio): Re-rendering an unchanged accepted timeline produced decoded pixel differences in 97 of 1283 frames during an audio-only correction.
 - L244 (research,transport): A zero-retry setting still allowed further requests after a YouTube HTTP 403.
+- L245 (research,quota,planning): An old unified-pool assumption can overstate the cost of YouTube search requests and confuse separate daily quota buckets.
+- L246 (advisor,prompt,documentation): An advisor prompt asking for edits can be based on stale or uninspected repository file contents.
