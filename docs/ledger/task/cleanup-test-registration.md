@@ -14,4 +14,4 @@ Plan: run each existing test file on current main, offline; register all passing
 
 ## Resume here
 
-Push registration evidence; record the reusable lesson on checking unselected tests, rerun documentation and acceptance including EP2, and merge under C40. Delete the task branch after merge. Request the owner's decision only on the three-file proposal; do not delete a proposed file without a separate actual approval. No silver project replay or public action.
+Registration evidence is pushed, and L250 records the tested lesson on checking unselected tests. Rerun documentation and acceptance including EP2, then merge under C40 and delete the task branch. Request the owner's decision only on the three-file proposal; do not delete a proposed file without a separate actual approval. No silver project replay or public action.
