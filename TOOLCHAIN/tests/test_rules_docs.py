@@ -213,6 +213,38 @@ def review_markdown(root, classification):
     return errors
 
 
+HANDOFF_MAX_LINES = 30
+RULE_DEFINITION = re.compile(r'^\s*[-*]\s+\[([CAKS]\d{2})\]\s+', re.M)
+
+
+def single_source_structure_errors(roadmap, handoff, rule_documents):
+    errors = []
+    match = re.search(r'(?ms)^## Stages\n(.*?)^## Current step\s*$', roadmap)
+    if not match:
+        errors.append('Roadmap stages or current-step section missing')
+    else:
+        lines = [line for line in match.group(1).splitlines() if line.strip()]
+        ids = []
+        for line in lines:
+            item = re.fullmatch(r'(\d+)\. \*\*(?:DONE|IN PROGRESS|NEXT|LATER)\b.*?\*\*.*Done criterion:.*Evidence.*', line)
+            if item:
+                ids.append(int(item.group(1)))
+            else:
+                errors.append('Every stage must be exactly one status line: ' + line)
+        if ids != [1, 2, 3, 4, 5, 6]:
+            errors.append('Expected six distinct ordered stage lines')
+    if len(handoff.splitlines()) > HANDOFF_MAX_LINES:
+        errors.append('Advisor handoff exceeds fixed line limit')
+    locations = {}
+    for name, text in rule_documents.items():
+        for rule in RULE_DEFINITION.findall(text):
+            locations.setdefault(rule, []).append(name)
+    for rule, names in locations.items():
+        if len(names) > 1:
+            errors.append('Duplicate rule ID ' + rule + ': ' + ', '.join(names))
+    return errors
+
+
 def index_text():
     rows = [json.loads(line) for line in JOURNAL.read_text(encoding='utf-8').splitlines() if line.strip()]
     ids = [row['id'] for row in rows]
@@ -314,6 +346,22 @@ class RulesDocumentation(unittest.TestCase):
         self.assertIn('[C42] PROJECT.md is the single roadmap.', rules)
         self.maxDiff = None
         self.assertEqual([], review_markdown(ROOT, CLASSIFICATION), 'Markdown review failed')
+
+    def test_single_source_structure(self):
+        names = subprocess.check_output(['git', 'ls-files', '-z', '--', '*.md'], cwd=ROOT).decode().split('\0')
+        documents = {name: (ROOT / name).read_text(encoding='utf-8') for name in names if name}
+        self.assertEqual([], single_source_structure_errors(documents['PROJECT.md'],
+                         documents['docs/ADVISOR_HANDOFF.md'], documents))
+
+    def test_single_source_structure_rejects_regressions(self):
+        stages = '\n'.join(f'{n}. **DONE — Stage.** Done criterion: done. Evidence: ledger.' for n in range(1, 7))
+        roadmap = '## Stages\n\n' + stages + '\n\n## Current step\n'
+        good = {'docs/RULES.md': '- [C01] Rule.\n', 'history.md': '- [S02] Historical rule.\n'}
+        self.assertEqual([], single_source_structure_errors(roadmap, 'short\n', good))
+        self.assertTrue(single_source_structure_errors(roadmap.replace('2. **', 'continuation\n2. **'), 'short\n', good))
+        self.assertTrue(single_source_structure_errors(roadmap, 'line\n' * (HANDOFF_MAX_LINES + 1), good))
+        self.assertTrue(single_source_structure_errors(roadmap, 'short\n', {**good, 'duplicate.md': '- [C01] Duplicated.\n'}))
+        self.assertTrue(single_source_structure_errors(roadmap.replace('6. **', '5. **'), 'short\n', good))
 
     def test_runbook_front_commands_match_cli_parser(self):
         sys.path.insert(0, str(ROOT / 'TOOLCHAIN/SYSTEM/scripts/python'))

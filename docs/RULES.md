@@ -34,7 +34,7 @@ This is the only source of active rules. Lessons: TOOLCHAIN/RULES/experience-jou
 - [C28] Inventory all readers and visual-type switches before changing shared paths or types; keep selected-handoff state out of episode-specific code or configuration.
 
 - [C29] Never weaken an approval gate for tests; obtain real scoped owner approval in the form the gate expects even for a scratch project.
-- [C30] Provider use has standing owner approval: free tiers only. Request caps stay in code; the agent uses the kit's documented per-run caps (README) without asking the owner, never above that provider's free-tier daily limit. On a quota, rate-limit or billing error, stop and report the verbatim message (C18). Do not use external compute, rendering, hosting or storage for project files and handoffs beyond the sandbox and authorized GitHub releases.
+- [C30] Follow C15 and C18 for provider use and quota errors. Do not use external compute, rendering, hosting or storage for project files and handoffs beyond the sandbox and authorized GitHub releases.
 - [C31] Validate a gate on known-good work and make a gate that inspects nothing fail; keep mechanical evidence, listening approval and factual approval distinct.
 - [C32] Verify owner-supplied inputs, existing identities and file hashes rather than inventing missing values; use a full clone rather than copying individual files from another repository.
 - [C33] When a standing decision changes, find and replace obsolete active wording rather than adding an exception alongside it; preserve historical records.

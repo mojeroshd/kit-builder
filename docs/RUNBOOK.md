@@ -111,8 +111,8 @@ python3 -B TOOLCHAIN/run.py front setup --verify
    research scope. The agent uses the kit's documented per-run caps without
    asking the owner, never above the provider's free-tier daily limit. The current code still
    requires a numeric grant covering the reservation; if its approval gate cannot
-   be satisfied without asking the owner to approve that amount, stop and record
-   the gap in the `PROJECT.md` Backlog. Do not bypass the gate or retry automatically.
+   be satisfied without asking the owner to approve that amount, stop and see
+   [friction 107](FRICTION_LOG.md) and the [Backlog](../PROJECT.md#backlog). Do not bypass the gate or retry automatically.
 
 ```sh
 CONFIG="$PROJECT/research/config.yaml" # author from TOOLCHAIN/SYSTEM/config/research/TOOLS/youtube-outlier-research-v1.10.1/config.example.yaml
@@ -140,7 +140,7 @@ The estimate is not an account balance and does not authorize execution. Check t
 (cd "$PROJECT" && PYTHONPATH="$TOOL/src:$PYTHONPATH" python3 -B -m yt_outlier topic-check "$TOPICS" --config "$CONFIG" --days 180 --out "$TOPIC_OUT" --yes)
 ```
 
-Keep `topic_check.csv`, its video detail and manifest as bounded evidence; an `INSUFFICIENT` result is not proof of demand. Rehearsal 03 used the normal native `front research run` and native topic-check, then a separately called `commentThreads.list` request for one relevance-ordered first page: 100 top-level comments, more available, no replies or further pages. All 57 audited YouTube requests returned HTTP 200; the single comment request was accounted separately from the native database. The recovery repeated that bounded route with 57 requests, all HTTP 200, again reserving one unit separately for comments. See [Rehearsal 03 research ledger](ledger/task/rehearsal-03-research.md), “Key supplied, research performed, preliminary review” and “Recovery after owner approval”. These observations do not prove a complete comment sample, current account quota, or a reusable exact comment command: that command was not recorded.
+Keep `topic_check.csv`, its video detail and manifest as bounded evidence; an `INSUFFICIENT` result is not proof of demand. Historical rehearsal observations and limitations are in the [research ledger](ledger/task/rehearsal-03-research.md) and [preserved context](ledger/task/docs-owner-context-history.md).
 
 The fixture-tested route is one official `commentThreads.list` request: one relevance-ordered first page of up to 100 top-level comments, no replies or pagination. It is not a complete census. The shared transport reserves the configured cost against the native project quota database before the request and records every HTTP response status there. The [Google quota calculator](https://developers.google.com/youtube/data/determine_quota_cost) lists one unit for `commentThreads.list`; a configured higher cost is reserved conservatively. HTTP redirects are not followed. No live proof has been made for this command.
 
@@ -150,7 +150,7 @@ Use the actual current episode's selected video ID, the same config, API profile
 python3 -B TOOLCHAIN/run.py front research plan "$PROJECT" --config "$CONFIG"
 python3 -B TOOLCHAIN/run.py front comments plan "$PROJECT" --config "$CONFIG" --video-id "$VIDEO_ID"
 # Show the actual plan, its hash and exactly one free-tier request to the owner.
-# STOP until the owner separately and explicitly approves that count and this plan.
+# STOP until the owner explicitly approves this exact single plan and count; for a batch, use the manifest route below.
 # Set COMMENT_PLAN_SHA256, COMMENT_QUOTA_UNITS, OWNER_MESSAGE and INTENT_REF from the actual plan and real reply.
 python3 -B TOOLCHAIN/run.py front consent "$PROJECT" --message "$OWNER_MESSAGE" --intent-ref "$INTENT_REF" --quota-units "$COMMENT_QUOTA_UNITS"
 python3 -B TOOLCHAIN/run.py front comments run "$PROJECT" --confirm-plan "$COMMENT_PLAN_SHA256"
@@ -366,7 +366,7 @@ Follow `HANDOFF_SPEC.md` Consumer verification and producer baseline procedure. 
 Pass the verified private release and explicit gaps to Studio; read Studio `AGENTS.md`, `README.md`, and `docs/CATALOG.md` on its current main. Studio owns asset sourcing, clearance and rendering; no copied Studio commands or implied render/publication approval here. The Rehearsal 03 accepted closeout is Studio `docs/ledger/task/rehearsal-03-timeline.md` at main commit `63d70e3bc113d48c9d4dee1b9433b5345d2b76db`.
 
 ## Video review (every render)
-The advisor gives the owner this fixed prompt; only the Context line changes per round. The owner returns Gemini's answer, one still per shot from the release (shot-1 ... shot-N) and his own opinion. Acceptance is the owner's decision; Gemini is evidence only. Verify every claim against the stills, word timings and decoded audio before acting; Gemini has reported present features as absent (document highlight) and mis-measured dissolves (1.0 s vs measured 0.5 s); in the Rehearsal 03 caption rounds it also reported a caption layout shift and a 0.3-0.4 s number delay that frame measurement did not confirm. For features verified present, add "verify before reporting otherwise" to Context. When only polish, flip-flops or test artifacts remain, lock (S50).
+The advisor gives the owner this fixed prompt; only the Context line changes per round. The owner returns Gemini's answer, one still per shot and their opinion. Acceptance is the owner's decision; Gemini is evidence only. Verify claims against stills, word timings and decoded audio before acting; for features verified present, add 'verify before reporting otherwise' to Context. When only polish, flip-flops or test artifacts remain, lock (S50). Historical review examples: [preserved context](ledger/task/docs-owner-context-history.md).
 
 ````
 You are a senior documentary film editor and motion designer. Watch the attached video completely, frame by frame where needed, including the audio.
