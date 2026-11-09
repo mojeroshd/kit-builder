@@ -1,4 +1,4 @@
-Silver publication task file-access evidence (snapshot through command 29; acceptance may still be running).
+Silver publication task file-access evidence (snapshot through command 35).
 Python audit hook logs open/exec paths under original kit-builder and studio roots; relative names shown below. Paths may reflect attempted opens, not successful content reads. Native shell, Git and child subprocesses with replaced environments or outside these roots are not exhaustively traced. Absence does not prove non-use. No secrets or file contents recorded.
 
 Command records:
@@ -31,6 +31,12 @@ Command records:
 27: record preliminary access evidence snapshot and inspect verification results; writes only task file-access ledger.
 28: inspect ongoing offline acceptance process and current private branch status; read acceptance log and Git metadata.
 29: save partial work to the private task branch; refresh access ledger from audited paths; stage roadmap and draft only.
+30: push previously committed draft to private task branch using documented bootstrap credential helper; no public release.
+31: inspect documented credential-helper setup and bootstrap activation metadata; no token contents printed.
+32: push draft commit via documented bootstrap Git helper with workspace-scoped credentials; no public release.
+33: inspect bootstrap helper parser to correct workspace argument placement; no credential contents.
+34: push draft commit via bootstrap printed Git helper with correct argument order; private branch only.
+35: rerun documentation tests with new ledger tracked; update task results and file-access evidence; commit and push WIP privately via bootstrap helper.
 
 Observed Python paths (unique):
 exec kit-builder/TOOLCHAIN/SYSTEM/front_build.py
@@ -172,12 +178,14 @@ open kit-builder/.front-tool-cache/ccf2bbba8c5963fc92db8e26a2eb966bef5e924fd34c8
 open kit-builder/.front-tool-cache/ccf2bbba8c5963fc92db8e26a2eb966bef5e924fd34c89732cf33bae3d9ea548/requirements.txt
 open kit-builder/.git
 open kit-builder/.git/info/exclude
+open kit-builder/.pytest_cache
 open kit-builder/02
 open kit-builder/0f
 open kit-builder/13
 open kit-builder/1b
 open kit-builder/1d
 open kit-builder/1e
+open kit-builder/21
 open kit-builder/22
 open kit-builder/2c
 open kit-builder/2f
@@ -208,6 +216,7 @@ open kit-builder/88
 open kit-builder/95
 open kit-builder/96
 open kit-builder/97
+open kit-builder/9a
 open kit-builder/9c
 open kit-builder/AGENTS.md
 open kit-builder/APPROVALS.md
@@ -225,6 +234,7 @@ open kit-builder/START_HERE_FA.md
 open kit-builder/STATUS.md
 open kit-builder/SYSTEM
 open kit-builder/TOOLCHAIN
+open kit-builder/TOOLCHAIN/.build/front-test-results/20261109T081236725247Z.json
 open kit-builder/TOOLCHAIN/.front-work/AI1_Research_Agent/TOOLS/youtube-outlier-research-v1.10.1/.env.example
 open kit-builder/TOOLCHAIN/.front-work/AI1_Research_Agent/TOOLS/youtube-outlier-research-v1.10.1/.gitignore
 open kit-builder/TOOLCHAIN/.front-work/AI1_Research_Agent/TOOLS/youtube-outlier-research-v1.10.1/MIGRATIONS.md
@@ -586,6 +596,7 @@ open kit-builder/TOOLCHAIN/tests/role_tests/scripts/python/research/TOOLS/youtub
 open kit-builder/TOOLCHAIN/tests/role_tests/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/tests/test_workflows.py
 open kit-builder/TOOLCHAIN/tests/test_rules_docs.py
 open kit-builder/a0
+open kit-builder/a2
 open kit-builder/a8
 open kit-builder/ac
 open kit-builder/ad
@@ -595,6 +606,7 @@ open kit-builder/b6
 open kit-builder/c3
 open kit-builder/c5
 open kit-builder/c7
+open kit-builder/cache
 open kit-builder/cc
 open kit-builder/cd
 open kit-builder/cf
@@ -679,6 +691,7 @@ open kit-builder/docs/ledger/task/stage4-readiness.md
 open kit-builder/docs/ledger/task/studio-review-backlog.md
 open kit-builder/e8
 open kit-builder/eb
+open kit-builder/exports
 open kit-builder/f1
 open kit-builder/f3
 open kit-builder/f5
@@ -693,10 +706,12 @@ open kit-builder/objects
 open kit-builder/pack
 open kit-builder/refs
 open kit-builder/repo
+open kit-builder/research-tool
 open kit-builder/scripts
 open kit-builder/scripts/append_lesson.py
 open kit-builder/scripts/bootstrap_sandbox.py
 open kit-builder/shared
+open kit-builder/src
 open kit-builder/tags
 open kit-builder/test-deps/__pycache__/six.cpython-313.pyc
 open kit-builder/test-deps/annotated_doc-0.0.5.dist-info/METADATA
@@ -838,6 +853,8 @@ open kit-builder/test-deps/yaml/__pycache__/scanner.cpython-313.pyc
 open kit-builder/test-deps/yaml/__pycache__/serializer.cpython-313.pyc
 open kit-builder/test-deps/yaml/__pycache__/tokens.cpython-313.pyc
 open kit-builder/tests
+open kit-builder/v
+open kit-builder/yt_outlier
 open studio/.git/info/exclude
 open studio/docs/CATALOG.md
 open studio/package-lock.json
