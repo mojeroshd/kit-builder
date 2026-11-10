@@ -13,5 +13,5 @@ If `task/review-template-wording` is unmerged, verify the final committed HEAD a
 ## Completed checks
 
 - Replaced only the two advisor-supplied strings; byte-for-byte comparison to base showed every other byte in both files unchanged.
-- Documentation suite: `Ran 12 tests ... OK`. Full default acceptance and the same-main extended failure-identity comparison remain to be run at the committed HEAD.
+- At wording commit `77948bd81c9b49e166880d392ca7a5311b0f359b`, documentation passed 12/12; default acceptance `ran=811 failures=0 errors=0 skipped=0` (34/34 suites) and frozen EP2 hash matched with one pre-existing gap. Extended on exact main `5627b186dc348aa98d539242638d2caff08d5ccb` and the wording commit each ran 1,444 tests with 2 failures and 89 errors; all 91 suite-qualified failure identities matched, none added or removed. Extended remains failing. The later closeout commit changes this ledger only.
 - Existing review guidance and Studio catalog were reused; no new reusable lesson was found, no gates were changed, and no render or provider request was made.
