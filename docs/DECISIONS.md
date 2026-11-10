@@ -106,3 +106,13 @@ Scope: all listening checkpoints and the described private v3.1 handoff for pack
 ## 2026-11-10 — 1929 opening Gate 4 MVP acceptance
 
 Scope: the owner accepted Studio's `test-1929-opening-02` video (SHA-256 `fb02d3a1b7a349b479ef4fe02abdde4809861dc51d5063699e7fae93deb8e2f3`) as an MVP test to assess the end-to-end kit, not as publication or Gate 5 approval. The exact owner verdict and source reference are retained in the private Gate 4 receipt; see Studio owner-verdict record in [session](session://f6629409-33c9-819a-8e5c-00038893298b/41429409-33c9-804a-ac17-00a90951bc53), event 1776, and [release](https://github.com/mojeroshd/studio/releases/tag/test-1929-opening-02).
+
+## 2026-11-10 — 1929 kit-launch test and future focus
+
+Scope: the owner directs that the 1929 episode not be worked on further; the video was a kit-launch test, and the next focus is improving topic attractiveness and presentation. This is not publication approval. The owner supplied these exact decisions in [this chat](https://app.notion.com/chat?t=4142940933c98057bb4600a9d8fb06a1):
+
+> «این ویدیو برام مهم نیست. هدفم این بود که مسیر باز بشه. حالا باید مدام بهترش کنم چون نه موضوع جذابه نه ارائه‌ی ویدیوها.»
+>
+> «این اپیزود رو دیگه کار نمیکنیم. فقط برای راه اندازی کیت بود و اصلا مهم نیست.»
+
+The requested closeout includes preserving the existing work and first privately uploading the identified local checkpoint; its current recovery status is in the [task history](ledger/task/1929-full-episode-prep.md#route-consolidation-checkpoint-stop).
