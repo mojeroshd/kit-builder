@@ -266,3 +266,7 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L260 (phase1,handoff,compatibility): The standalone frozen v2 exporter produced an archive after a v3.1 listening-approved visual intent was changed.
 - L261 (phase1,consent,topic): A planning-only topic approval or superseded topic choice could otherwise authorize a newer provider execution scope.
 - L262 (documentation,packaging,history): Moving a generated lesson index or legacy root input can break append-only history verification or archived package-member paths.
+- L263 (advisor,reuse,craft): Prior craft can be missed when design work is searched under only one name.
+- L264 (production,owner-gates): Sequential per-action owner stops obscured the five intended end-to-end owner decisions.
+- L265 (studio,adapter,availability): An intent-only Studio adapter could ignore a cleared document and select a graphic instead.
+- L266 (studio,quality,art-direction): A recovered-style private test was acceptable as a sample but the owner still judged it far from commercial quality.

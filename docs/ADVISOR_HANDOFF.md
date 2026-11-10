@@ -2,22 +2,22 @@
 
 # Advisor handoff
 
-Current stage and ordered work: [PROJECT.md](../PROJECT.md). Check live Git heads and releases before acting. Read [ADVISOR_START.md](ADVISOR_START.md), then [RUNBOOK.md](RUNBOOK.md). Prior context and decisions are preserved in the [context history](ledger/task/docs-owner-context-history.md).
+Start with [ADVISOR_START.md](ADVISOR_START.md); roadmap and Backlog: [PROJECT.md](../PROJECT.md). Check live Git heads and releases. Prior decisions: [context history](ledger/task/docs-owner-context-history.md); operations and gate messages: [RUNBOOK.md](RUNBOOK.md).
 
 ## Current context
 
-- Current Stage 4 status and next work are in [PROJECT.md](../PROJECT.md#current-step); episode evidence is in the [silver ledger](ledger/task/silver-publication-package.md).
-- The approved obsolete-test deletion and retained K-U1 tests are recorded in the [cleanup ledger](ledger/task/approved-obsolete-test-deletion.md). The rest of the silver episode branch remains unmerged.
-- Until the number-reading improvement is implemented, review pronunciation proposals and listen to generated audio. Record file access without changing behavior or adding a gate. See [Backlog](../PROJECT.md#backlog).
+The owner now wants a coherent, unified, stable and simply repeatable kit before more episodes. Destination: a topic and five scoped owner approvals yield a commercial-grade private video and publication package; publication still requires the owner's decision.
 
-## Standing decisions
+- The silver pipeline test is done and its lessons recorded. The kit is consolidated: five gates, with Kit Builder owning 1–3 and Studio render/publication owning 4–5; root reduced, S50/C26/A15 amended, friction searchable and route view available. [Five-gate work](ledger/task/routine-five-gates-part1.md); [root and rule history](ledger/task/advisor-transition-2026-11-10.md).
+- Studio's default is lean with an availability-aware adapter and recovered owner-accepted style elements. On private [`test-silver-v31-recovered-style-01`](https://github.com/mojeroshd/studio/releases/tag/test-silver-v31-recovered-style-01), the owner says: “better, acceptable as a test sample, still far from commercial grade.” This is not final-video or publication acceptance. [Studio render evidence](https://github.com/mojeroshd/studio/blob/baa9ae18b2aeb890585c5f3c399eef5fe94641b1/docs/ledger/task/silver-recovered-style.md).
+- The 1929 episode is paused for stabilisation: brief approved, draft E1_R1 has 42 sentences on `task/first-episode-1929-research`. Studio's [second availability pass](https://github.com/mojeroshd/studio/blob/baa9ae18b2aeb890585c5f3c399eef5fe94641b1/docs/ledger/task/1929-visual-availability-second-pass.md) assigned 27/42 distinct sources without repeat; this bounded example includes context-only candidates and is not final clearance. First-pass evidence: `first-episode-1929-visual-availability`. Do not restart or change the episode branch during transition.
 
-- The owner supplies competitor transcripts unmodified from the same video's public captions via the owner's script; record `owner_supplied` provenance without inventing dates or waiving gates (K04, K25). Original decision: [context history](ledger/task/docs-owner-context-history.md).
-- Demand and audience-gap evidence have equal weight in topic ranking; neither replaces the other. [Topic research ledger](ledger/task/first-episode-topic-research.md).
-- For several exact comment plans, use one hash-bound manifest approval; individual scopes, fresh consent, caps and stop gates remain. The earlier per-video-message procedure is superseded for that batch route. [Runbook](RUNBOOK.md#topic-check-and-comment-evidence); [decision history](ledger/task/docs-owner-context-history.md).
-- Provider use is free-tier only; standing approval does not replace current plan or scope gates. Legacy numeric grant conflict: [friction 107](FRICTION_LOG.md) and [Backlog](../PROJECT.md#backlog).
-- Test-video acceptance belongs to the owner; Gemini review is evidence. The fixed prompt is in the [runbook](RUNBOOK.md#video-review-every-render).
-- Owner-made textless AI images may serve only as generic graphic backgrounds or props; all text and graphics are code-rendered, and historical photos and documents remain real archival material. Source and licence rules still apply.
-- New-project Text Lock and listening receipts bind the covered audio and private handoff actions; restore requires fresh scoped consent. The legacy route retains its separate plan and export approvals. No public publication is approved.
+## Next action, in order
 
-- Prior root status and decisions are consolidated as historical evidence in [root history](archive/ROOT_HISTORY.md).
+1. Improve Studio templates toward commercial grade: shared rails, fades, typography and depth. Obtain owner style frames before code; reuse prior craft.
+2. Build the missing minimal publication step, then address remaining audit Backlog items by harm.
+3. Make route view show no `MISSING-TOOL`/`BLOCKED`; then run the one-minute 1929 opening end to end, followed by the full episode. Treat existing gates and scoped approvals as binding, not as statuses to bypass.
+
+## Standing duties
+
+Search prior work before building, including design, directing, storyboard and style under different names; consult Studio's catalog and both repositories/releases. Run route view at episode start and trace file access during real runs. Existing owner decisions and limitations remain in the linked history and runbook; no public publication is approved.
