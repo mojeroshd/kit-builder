@@ -40,6 +40,12 @@ class RouteView(unittest.TestCase):
   self.assertTrue(any('front comments v31-plan' in c and '--topic-receipt' in c for c in comments))
   self.assertFalse(any('front research plan ' in c or 'front comments plan ' in c for c in research+comments))
   self.assertFalse(any('editorial-test-route' in c for c in rows['Topic choice and sources']['documented_commands']))
+  self.assertIn('v31-shots',rows['Owner script review']['detail'])
+  self.assertIn('v31-plan',rows['Narration and audio']['detail'])
+  self.assertIn('v31-listening',rows['Owner listening and timing']['detail'])
+  self.assertIn('--listening-receipt',rows['Private handoff export']['detail'])
+  later=sum((rows[name]['documented_commands'] for name in ('Owner script review','Text Lock','Narration and audio','Owner listening and timing','Directing inputs','Private handoff export')),[])
+  self.assertFalse(any(' auto-plan ' in c or ' auto-run ' in c or 'front_handoff_v31_export.py consent' in c or ('front handoff-v31 ' in c and '--listening-receipt' not in c) for c in later))
  def test_missing_dispatched_script_is_not_masked_by_run_py(self):
   (self.kit/'SYSTEM/scripts/python/front_text.py').unlink();out=self.view()
   bad=[x for x in out['steps'] if x['status']=='MISSING-TOOL']
