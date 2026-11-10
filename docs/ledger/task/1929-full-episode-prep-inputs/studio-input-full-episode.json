@@ -1,0 +1,260 @@
+{
+  "period": [
+    1929,
+    1931
+  ],
+  "shots": [
+    {
+      "id": "S001",
+      "scene_type": "timeline",
+      "sentence": "The American economy had already reached its peak before the stock market crash.",
+      "visual_intent": "One continuous, progressively built month-level timeline shared across S001, S006, S008 and S009; retain the same state and positions through intervening photo/document/text shots, without restarting. Begin with the NBER August 1929 peak and a late-October crash marker, in chronological month positions; credit NBER. This is a retrospective chronology, not a causal claim."
+    },
+    {
+      "id": "S002",
+      "scene_type": "photo",
+      "sentence": "That timing changes a familiar question about what happened to money during the crisis.",
+      "visual_intent": "Use a clearly labeled post-crash 1929 New York stock-exchange crowd as crisis-period context, not as an image of the August peak or a pre-crash scene. Candidate date, identity and rights require independent reassessment."
+    },
+    {
+      "id": "S003",
+      "scene_type": "document",
+      "sentence": "A market price, a loan to a broker, and a bank deposit are different things.",
+      "visual_intent": "Federal Reserve Bulletin, November 1929, printed p. 703 / PDF p. 5: https://fraser.stlouisfed.org/files/docs/publications/FRB/1920s/frb_111929.pdf#page=5. C3 exact-quote locator: \"Loans to brokers by nonbanking lenders declined by $2,000,000,000 during October\". Show this archival page as an example of broker credit only. Qualitatively distinguish the narration’s market price, loan to a broker and bank deposit; do not suggest that this one quote directly defines all three, and use no comparative scales."
+    },
+    {
+      "id": "S004",
+      "scene_type": "document",
+      "sentence": "Mixing them together can turn a financial disaster into a misleading story about where every dollar went.",
+      "visual_intent": "Federal Reserve Bulletin, November 1929, printed p. 703 / PDF p. 5: https://fraser.stlouisfed.org/files/docs/publications/FRB/1920s/frb_111929.pdf#page=5. C3 exact-quote locator: \"Loans to brokers by nonbanking lenders declined by $2,000,000,000 during October\". Use the archival page as evidence of a broker-credit series, not as a source quote for the editorial warning. Preserve the qualitative distinction and the limitation that every dollar is not traced; no inferred ratios or flows."
+    },
+    {
+      "id": "S005",
+      "scene_type": "document",
+      "sentence": "We will follow the available records from market value to credit and then to the banking crisis.",
+      "visual_intent": "Federal Reserve Bulletin, November 1929, printed p. 703 / PDF p. 5: https://fraser.stlouisfed.org/files/docs/publications/FRB/1920s/frb_111929.pdf#page=5. C3 exact-quote locator: \"Loans to brokers by nonbanking lenders declined by $2,000,000,000 during October\". Use this archival page as the credit record within the editorial sequence of market value, credit and the later banking crisis; do not claim this one page documents all three or use causal arrows."
+    },
+    {
+      "id": "S006",
+      "scene_type": "timeline",
+      "sentence": "The answer begins before the most famous days of the crash, in the business-cycle record.",
+      "visual_intent": "One continuous, progressively built month-level timeline shared across S001, S006, S008 and S009; retain the same state and positions through intervening photo/document/text shots, without restarting. Preserve the earlier marks and emphasize the August 1929 NBER peak before the late-October crash; month positions required, credit NBER."
+    },
+    {
+      "id": "S007",
+      "scene_type": "text",
+      "sentence": "The National Bureau of Economic Research dates the American business-cycle peak to August 1929.",
+      "visual_intent": "Create an original code-drawn graphic of the August 1929 NBER business-cycle peak date, with visible NBER attribution to https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions. The date is retrospective, not a 1929 archival artifact; do not copy or screenshot the NBER page. Preserve the shared month-level timeline state through this graphic."
+    },
+    {
+      "id": "S008",
+      "scene_type": "timeline",
+      "sentence": "Its dating convention places the beginning of a recession in the month after a peak.",
+      "visual_intent": "One continuous, progressively built month-level timeline shared across S001, S006, S008 and S009; retain the same state and positions through intervening photo/document/text shots, without restarting. Retain earlier marks and add the September 1929 recession start after the August peak under the NBER convention; month positions required, credit NBER, and do not imply exact daily precision."
+    },
+    {
+      "id": "S009",
+      "scene_type": "timeline",
+      "sentence": "The downturn therefore predates the late-October financial upheaval rather than starting with it.",
+      "visual_intent": "One continuous, progressively built month-level timeline shared across S001, S006, S008 and S009; retain the same state and positions through intervening photo/document/text shots, without restarting. Retain prior marks and emphasize the late-October upheaval after the August peak and September recession start; month positions required. The order does not prove causation; credit NBER."
+    },
+    {
+      "id": "S010",
+      "scene_type": "text",
+      "sentence": "That chronology does not measure how much worse the crash made the downturn afterward.",
+      "visual_intent": "Present the stated limitation: chronology alone does not quantify how much worse the crash made the downturn."
+    },
+    {
+      "id": "S011",
+      "sentence": "The next distinction is about scale: what was the market worth, and what had investors borrowed?",
+      "visual_intent": "Research article, printed p.821 / PDF p.15, https://kjb.staff.sdu.dk/pdfs/The%20great%20margin%20call.%20Borowiecki%2C%20Dzielinski%20and%20Tepper.%20EHR%2C%202023.pdf#page=15; exact quotes: \"beginning of October 1929 was about $126 billion.\" and \"the total value of margin loans outstanding against stocks at the end of September 1929 was around $22.1 billion\". Show the relevant quotation as a modern retrospective research source, not a 1929 archival document; figures and dates are estimates, not individual investor margins. Frame the question rather than assert an individual borrowing percentage. Studio second-pass archival context candidate: https://www.loc.gov/resource/sn83045462/1929-10-29/ed-1/?sp=1&st=text; its recorded anchor is \"STOCKS IN RALLY / Margins Are Reduced\". Context: share-price movement and margin/credit requirements, not aggregate market value or investors’ total borrowing. Candidate only; check source, crop, period and rights; do not represent context as proof of the narration.",
+      "scene_type": "document"
+    },
+    {
+      "id": "S012",
+      "sentence": "Researchers estimate American stock market value at about US$126 billion at the beginning of 1929-10.",
+      "visual_intent": "Research article, printed p.821 / PDF p.15, https://kjb.staff.sdu.dk/pdfs/The%20great%20margin%20call.%20Borowiecki%2C%20Dzielinski%20and%20Tepper.%20EHR%2C%202023.pdf#page=15; exact quotes: \"beginning of October 1929 was about $126 billion.\" and \"the total value of margin loans outstanding against stocks at the end of September 1929 was around $22.1 billion\". Show the relevant quotation as a modern retrospective research source, not a 1929 archival document; figures and dates are estimates, not individual investor margins. Highlight only the market-value estimate and its beginning-of-October date. Studio second-pass archival context candidate: https://www.loc.gov/resource/sn83045462/1929-10-29/ed-1/?sp=15&st=text; its recorded anchor is \"CURB SHARES DROP IN HEAVY SELLING\". Context: individual Curb share price declines only; no $126 billion aggregate estimate. Candidate only; check source, crop, period and rights; do not represent context as proof of the narration.",
+      "scene_type": "document"
+    },
+    {
+      "id": "S013",
+      "sentence": "They estimate margin loans against stocks at about US$22.1 billion at the end of 1929-09.",
+      "visual_intent": "Research article, printed p.821 / PDF p.15, https://kjb.staff.sdu.dk/pdfs/The%20great%20margin%20call.%20Borowiecki%2C%20Dzielinski%20and%20Tepper.%20EHR%2C%202023.pdf#page=15; exact quotes: \"beginning of October 1929 was about $126 billion.\" and \"the total value of margin loans outstanding against stocks at the end of September 1929 was around $22.1 billion\". Show the relevant quotation as a modern retrospective research source, not a 1929 archival document; figures and dates are estimates, not individual investor margins. Highlight only the outstanding loan estimate and its end-of-September date. Studio second-pass archival context candidate: https://fraser.stlouisfed.org/files/docs/publications/FRB/1920s/frb_101929.pdf#page=16; its recorded anchor is \"BROKERS’ BORROWINGS ON COLLATERAL IN NEW YORK CITY\". Context: NYSE brokers’ collateral borrowing through August 1929 only; not September or the researchers’ $22.1 billion all-market margin estimate. Candidate only; check source, crop, period and rights; do not represent context as proof of the narration.",
+      "scene_type": "document"
+    },
+    {
+      "id": "S014",
+      "sentence": "These are related numbers, but they describe different things in the financial system.",
+      "visual_intent": "Research article, printed p.821 / PDF p.15, https://kjb.staff.sdu.dk/pdfs/The%20great%20margin%20call.%20Borowiecki%2C%20Dzielinski%20and%20Tepper.%20EHR%2C%202023.pdf#page=15; exact quotes: \"beginning of October 1929 was about $126 billion.\" and \"the total value of margin loans outstanding against stocks at the end of September 1929 was around $22.1 billion\". Show the relevant quotation as a modern retrospective research source, not a 1929 archival document; figures and dates are estimates, not individual investor margins. Use separate labelled concepts; do not imply the two measurements are identical.",
+      "scene_type": "document"
+    },
+    {
+      "id": "S015",
+      "sentence": "Market capitalization is an estimated value for stocks, not a count of outstanding margin loans.",
+      "visual_intent": "Research article, printed p.821 / PDF p.15, https://kjb.staff.sdu.dk/pdfs/The%20great%20margin%20call.%20Borowiecki%2C%20Dzielinski%20and%20Tepper.%20EHR%2C%202023.pdf#page=15; exact quotes: \"beginning of October 1929 was about $126 billion.\" and \"the total value of margin loans outstanding against stocks at the end of September 1929 was around $22.1 billion\". Show the relevant quotation as a modern retrospective research source, not a 1929 archival document; figures and dates are estimates, not individual investor margins. Keep capitalization and loan amounts as different aggregate measures.",
+      "scene_type": "document"
+    },
+    {
+      "id": "S016",
+      "sentence": "The loan estimate is substantially smaller than the researchers estimate of the overall stock market.",
+      "visual_intent": "Research article, printed p.821 / PDF p.15, https://kjb.staff.sdu.dk/pdfs/The%20great%20margin%20call.%20Borowiecki%2C%20Dzielinski%20and%20Tepper.%20EHR%2C%202023.pdf#page=15; exact quotes: \"beginning of October 1929 was about $126 billion.\" and \"the total value of margin loans outstanding against stocks at the end of September 1929 was around $22.1 billion\". Show the relevant quotation as a modern retrospective research source, not a 1929 archival document; figures and dates are estimates, not individual investor margins. Compare the two stated estimates without implying any individual account ratio.",
+      "scene_type": "document"
+    },
+    {
+      "id": "S017",
+      "sentence": "Neither figure tells us the borrowing percentage on every investor account or every individual purchase.",
+      "visual_intent": "Research article, printed p.821 / PDF p.15, https://kjb.staff.sdu.dk/pdfs/The%20great%20margin%20call.%20Borowiecki%2C%20Dzielinski%20and%20Tepper.%20EHR%2C%202023.pdf#page=15; exact quotes: \"beginning of October 1929 was about $126 billion.\" and \"the total value of margin loans outstanding against stocks at the end of September 1929 was around $22.1 billion\". Show the relevant quotation as a modern retrospective research source, not a 1929 archival document; figures and dates are estimates, not individual investor margins. The source aggregates do not establish any individual account; the caveat is an inference, not a direct quotation. Studio second-pass archival context candidate: https://www.loc.gov/resource/sn83045462/1929-10-29/ed-1/?sp=14&st=text; its recorded anchor is \"Requirements Cut From 40 to 25 Per Cent Today\". Context: local broker margin requirements were reduced from 40% to 25%; this is not a census of borrowing percentages for every purchase or account. Candidate only; check source, crop, period and rights; do not represent context as proof of the narration.",
+      "scene_type": "document"
+    },
+    {
+      "id": "S018",
+      "sentence": "Some of the loan data may also include borrowing backed by bonds rather than stocks alone.",
+      "visual_intent": "Research article, printed p.822 / PDF p.16, https://kjb.staff.sdu.dk/pdfs/The%20great%20margin%20call.%20Borowiecki%2C%20Dzielinski%20and%20Tepper.%20EHR%2C%202023.pdf#page=16; exact quote: \"an appreciable portion of margin loans could theoretically have been made against bonds.\". The possibility is qualified, not a verified amount or proof of individual positions. Do not claim a measured bond-backed proportion. Studio second-pass archival context candidate: https://fraser.stlouisfed.org/files/docs/publications/arfr/1920s/arfr_1929.pdf#page=121; its recorded anchor is \"LOANS TO BROKERS AND DEALERS, SECURED BY STOCKS AND BONDS\". Context: broker loans collateral includes stocks and bonds; does not prove the cited researchers used this dataset. Candidate only; check source, crop, period and rights; do not represent context as proof of the narration.",
+      "scene_type": "document"
+    },
+    {
+      "id": "S019",
+      "sentence": "The market valuation itself is an estimate, so its precision has limits as well.",
+      "visual_intent": "Research article, printed p.821 / PDF p.15, https://kjb.staff.sdu.dk/pdfs/The%20great%20margin%20call.%20Borowiecki%2C%20Dzielinski%20and%20Tepper.%20EHR%2C%202023.pdf#page=15; exact quotes: \"beginning of October 1929 was about $126 billion.\" and \"the total value of margin loans outstanding against stocks at the end of September 1929 was around $22.1 billion\". Show the relevant quotation as a modern retrospective research source, not a 1929 archival document; figures and dates are estimates, not individual investor margins. The uncertainty caveat follows from estimated value; no false precision.",
+      "scene_type": "document"
+    },
+    {
+      "id": "S020",
+      "sentence": "That means the comparison is evidence about aggregate scale, not a complete audit of every portfolio.",
+      "visual_intent": "Research article, printed p.821 / PDF p.15, https://kjb.staff.sdu.dk/pdfs/The%20great%20margin%20call.%20Borowiecki%2C%20Dzielinski%20and%20Tepper.%20EHR%2C%202023.pdf#page=15; exact quotes: \"beginning of October 1929 was about $126 billion.\" and \"the total value of margin loans outstanding against stocks at the end of September 1929 was around $22.1 billion\". Show the relevant quotation as a modern retrospective research source, not a 1929 archival document; figures and dates are estimates, not individual investor margins. The portfolio-audit caveat is editorial, not a source quotation. Studio second-pass archival context candidate: https://fraser.stlouisfed.org/files/docs/publications/FRB/1920s/frb_111929.pdf#page=25; its recorded anchor is \"REPORTING MEMBER BANKS (REVISED SERIES)\". Context: aggregate reporting-member-bank credit table; it is not a portfolio-by-portfolio audit or the two researchers’ estimates. Candidate only; check source, crop, period and rights; do not represent context as proof of the narration.",
+      "scene_type": "document"
+    },
+    {
+      "id": "S021",
+      "sentence": "What happened to broker credit as the crisis unfolded is recorded in a contemporary Federal Reserve report.",
+      "visual_intent": "Federal Reserve Bulletin November 1929, printed p.703 / PDF p.5, https://fraser.stlouisfed.org/files/docs/publications/FRB/1920s/frb_111929.pdf#page=5; exact quotes: \"Loans to brokers by nonbanking lenders declined by $2,000,000,000 during October\" and \"while loans by New York City banks for their own account increased by $1,000,000,000.\". Show the genuine page and its relevant excerpt. These are month-level aggregates, not individual transactions or a traced dollar-for-dollar transfer. Identify this as a broker-credit record, not all financial credit. Studio second-pass archival context candidate: https://fraser.stlouisfed.org/files/docs/publications/FRB/1920s/frb_121929.pdf#page=33; its recorded anchor is \"BROKERS’ BORROWINGS ON COLLATERAL IN NEW YORK CITY\". Direct: contemporary bulletin table reports broker borrowings by source and month; this is one recorded credit series, not all credit. Candidate only; check source, crop, period and rights; do not represent context as proof of the narration.",
+      "scene_type": "document"
+    },
+    {
+      "id": "S022",
+      "sentence": "For 1929-10, it reports that loans to brokers from nonbank lenders fell by US$2 billion.",
+      "visual_intent": "Federal Reserve Bulletin November 1929, printed p.703 / PDF p.5, https://fraser.stlouisfed.org/files/docs/publications/FRB/1920s/frb_111929.pdf#page=5; exact quotes: \"Loans to brokers by nonbanking lenders declined by $2,000,000,000 during October\" and \"while loans by New York City banks for their own account increased by $1,000,000,000.\". Show the genuine page and its relevant excerpt. These are month-level aggregates, not individual transactions or a traced dollar-for-dollar transfer. Highlight only the October nonbank-lender decrease. Studio second-pass archival context candidate: https://fraser.stlouisfed.org/files/docs/publications/FRB/1920s/frb_111929.pdf#page=5; its recorded anchor is \"$2,000,000,000\". Direct October nonbank decline on bulletin p.703. Candidate only; check source, crop, period and rights; do not represent context as proof of the narration.",
+      "scene_type": "document"
+    },
+    {
+      "id": "S023",
+      "sentence": "Over the same month, New York City banks increased their own broker loans by US$1 billion.",
+      "visual_intent": "Federal Reserve Bulletin November 1929, printed p.703 / PDF p.5, https://fraser.stlouisfed.org/files/docs/publications/FRB/1920s/frb_111929.pdf#page=5; exact quotes: \"Loans to brokers by nonbanking lenders declined by $2,000,000,000 during October\" and \"while loans by New York City banks for their own account increased by $1,000,000,000.\". Show the genuine page and its relevant excerpt. These are month-level aggregates, not individual transactions or a traced dollar-for-dollar transfer. Highlight the October increase in New York City banks’ own-account loans. Studio second-pass archival context candidate: https://fraser.stlouisfed.org/files/docs/publications/FRB/1920s/frb_121929.pdf#page=5; its recorded anchor is \"nonbanking lenders, as these lenders withdrew\". Partial/context: page says roughly $1 billion in broker loans taken over by New York banks during the week ending October 30; that week is not the whole-month own-account figure. November p.703 directly states the monthly figure but is assigned elsewhere. Candidate only; check source, crop, period and rights; do not represent context as proof of the narration.",
+      "scene_type": "document"
+    },
+    {
+      "id": "S024",
+      "sentence": "The report separates these lenders rather than treating all credit as a single undifferentiated pot.",
+      "visual_intent": "Federal Reserve Bulletin November 1929, printed p.703 / PDF p.5, https://fraser.stlouisfed.org/files/docs/publications/FRB/1920s/frb_111929.pdf#page=5; exact quotes: \"Loans to brokers by nonbanking lenders declined by $2,000,000,000 during October\" and \"while loans by New York City banks for their own account increased by $1,000,000,000.\". Show the genuine page and its relevant excerpt. These are month-level aggregates, not individual transactions or a traced dollar-for-dollar transfer. Distinguish source categories without inventing flows. Studio second-pass archival context candidate: https://fraser.stlouisfed.org/files/docs/publications/FRB/1920s/frb_121929.pdf#page=6; its recorded anchor is \"account of nonbanking lenders\". Context: separate lender categories; compare source scope. Candidate only; check source, crop, period and rights; do not represent context as proof of the narration.",
+      "scene_type": "document"
+    },
+    {
+      "id": "S025",
+      "sentence": "Those changes occurred over the whole month, not necessarily on a single trading day.",
+      "visual_intent": "Federal Reserve Bulletin November 1929, printed p.703 / PDF p.5, https://fraser.stlouisfed.org/files/docs/publications/FRB/1920s/frb_111929.pdf#page=5; exact quotes: \"Loans to brokers by nonbanking lenders declined by $2,000,000,000 during October\" and \"while loans by New York City banks for their own account increased by $1,000,000,000.\". Show the genuine page and its relevant excerpt. These are month-level aggregates, not individual transactions or a traced dollar-for-dollar transfer. Emphasize October as a month, not one trading day. Studio second-pass archival context candidate: https://fraser.stlouisfed.org/files/docs/publications/FRB/1920s/frb_111929.pdf#page=26; its recorded anchor is \"BROKERS' BORROWINGS ON COLLATERAL IN NEW YORK CITY\". Context: monthly table or October narrative; no individual-day claim. Candidate only; check source, crop, period and rights; do not represent context as proof of the narration.",
+      "scene_type": "document"
+    },
+    {
+      "id": "S026",
+      "sentence": "The report does not prove that each dollar leaving nonbank lenders went directly into bank loans.",
+      "visual_intent": "Federal Reserve Bulletin November 1929, printed p.703 / PDF p.5, https://fraser.stlouisfed.org/files/docs/publications/FRB/1920s/frb_111929.pdf#page=5; exact quotes: \"Loans to brokers by nonbanking lenders declined by $2,000,000,000 during October\" and \"while loans by New York City banks for their own account increased by $1,000,000,000.\". Show the genuine page and its relevant excerpt. These are month-level aggregates, not individual transactions or a traced dollar-for-dollar transfer. The absence of transaction tracing is a limitation, not a quoted dollar flow. Studio second-pass archival context candidate: https://fraser.stlouisfed.org/files/docs/publications/FRB/1920s/frb_121929.pdf#page=8; its recorded anchor is \"banks took over loans of nonbanking lenders\". Context: aggregate member-bank takeover of nonbank loans, not a tracing of each dollar; cannot establish individual direct flows. Candidate only; check source, crop, period and rights; do not represent context as proof of the narration.",
+      "scene_type": "document"
+    },
+    {
+      "id": "S027",
+      "sentence": "It also does not identify each seller or establish the exact trigger behind every transaction.",
+      "visual_intent": "Federal Reserve Bulletin November 1929, printed p.703 / PDF p.5, https://fraser.stlouisfed.org/files/docs/publications/FRB/1920s/frb_111929.pdf#page=5; exact quotes: \"Loans to brokers by nonbanking lenders declined by $2,000,000,000 during October\" and \"while loans by New York City banks for their own account increased by $1,000,000,000.\". Show the genuine page and its relevant excerpt. These are month-level aggregates, not individual transactions or a traced dollar-for-dollar transfer. Do not claim the page identifies each seller or the triggers. Studio second-pass archival context candidate: https://fraser.stlouisfed.org/files/docs/publications/FRB/1920s/frb_101929.pdf#page=6; its recorded anchor is \"funds loaned in the market by lenders other than domestic banks\". Context: aggregate securities-market credit and nonbank lending, not identification of sellers or transaction-level triggers. Candidate only; check source, crop, period and rights; do not represent context as proof of the narration.",
+      "scene_type": "document"
+    },
+    {
+      "id": "S028",
+      "sentence": "During the crisis week, the New York Fed also reported actions involving member banks and government securities.",
+      "visual_intent": "Federal Reserve Bulletin November 1929, printed p.703 / PDF p.5, https://fraser.stlouisfed.org/files/docs/publications/FRB/1920s/frb_111929.pdf#page=5; exact quote: \"The Federal Reserve Bank of New York increased its discounts for member banks by $150,000,000 during the week and in addition purchased $150,000,000 of United States Government securities in the open market.\". Attribute to the New York Fed and the stated week, not to the entire system or later policy. Show the source as evidence of the stated actions, not a full account of the crisis. Studio second-pass archival context candidate: https://fraser.stlouisfed.org/files/docs/publications/FRB/1920s/frb_121929.pdf#page=28; its recorded anchor is \"RESERVE BANK CREDIT OUTSTANDING AND FACTORS IN CHANGES\". Context: system-wide weekly discounted bills and U.S. securities holdings; not an isolated New York Fed account or a transaction-by-transaction record. Candidate only; check source, crop, period and rights; do not represent context as proof of the narration.",
+      "scene_type": "document"
+    },
+    {
+      "id": "S029",
+      "sentence": "Its discounts to member banks increased by US$150 million during that week.",
+      "visual_intent": "Federal Reserve Bulletin November 1929, printed p.703 / PDF p.5, https://fraser.stlouisfed.org/files/docs/publications/FRB/1920s/frb_111929.pdf#page=5; exact quote: \"The Federal Reserve Bank of New York increased its discounts for member banks by $150,000,000 during the week and in addition purchased $150,000,000 of United States Government securities in the open market.\". Attribute to the New York Fed and the stated week, not to the entire system or later policy. Highlight the $150 million increase in member-bank discounts. Studio second-pass archival context candidate: https://fraser.stlouisfed.org/files/docs/publications/FRB/1920s/frb_121929.pdf#page=29; its recorded anchor is \"DISCOUNTS WITH FEDERAL RESERVE BANKS\". Context: reporting-bank discounts chart/table includes New York; does not state the claimed $150 million weekly change. November p.703 does, but is assigned to S022. Candidate only; check source, crop, period and rights; do not represent context as proof of the narration.",
+      "scene_type": "document"
+    },
+    {
+      "id": "S030",
+      "sentence": "It also bought US$150 million of government securities in the open market.",
+      "visual_intent": "Federal Reserve Bulletin November 1929, printed p.703 / PDF p.5, https://fraser.stlouisfed.org/files/docs/publications/FRB/1920s/frb_111929.pdf#page=5; exact quote: \"The Federal Reserve Bank of New York increased its discounts for member banks by $150,000,000 during the week and in addition purchased $150,000,000 of United States Government securities in the open market.\". Attribute to the New York Fed and the stated week, not to the entire system or later policy. Highlight the $150 million government-securities purchase. Studio second-pass archival context candidate: https://fraser.stlouisfed.org/files/docs/publications/arfr/1920s/arfr_1929.pdf#page=19; its recorded anchor is \"purchased $150,000,000 of United States securities\". Direct: Federal Reserve Board says the New York reserve bank purchased $150 million of US securities in the open market. Candidate only; check source, crop, period and rights; do not represent context as proof of the narration.",
+      "scene_type": "document"
+    },
+    {
+      "id": "S031",
+      "sentence": "These documented actions distinguish an actual intervention from a claim that nothing happened at all.",
+      "visual_intent": "Federal Reserve Bulletin November 1929, printed p.703 / PDF p.5, https://fraser.stlouisfed.org/files/docs/publications/FRB/1920s/frb_111929.pdf#page=5; exact quote: \"The Federal Reserve Bank of New York increased its discounts for member banks by $150,000,000 during the week and in addition purchased $150,000,000 of United States Government securities in the open market.\". Attribute to the New York Fed and the stated week, not to the entire system or later policy. The intervention is documented; neither adequacy nor complete scope is proved. Studio second-pass archival context candidate: https://fraser.stlouisfed.org/files/docs/publications/FRB/1920s/frb_121929.pdf#page=9; its recorded anchor is \"DISCOUNTS FOR MEMBER BANKS\". Context: discounts for member banks and reserve-bank credit appear on the page; it does not establish the adequacy or full scope of intervention. Candidate only; check source, crop, period and rights; do not represent context as proof of the narration.",
+      "scene_type": "document"
+    },
+    {
+      "id": "S032",
+      "sentence": "But those actions alone do not settle whether subsequent policy was adequate or how much damage remained.",
+      "visual_intent": "Federal Reserve Bulletin November 1929, printed p.703 / PDF p.5, https://fraser.stlouisfed.org/files/docs/publications/FRB/1920s/frb_111929.pdf#page=5; exact quote: \"The Federal Reserve Bank of New York increased its discounts for member banks by $150,000,000 during the week and in addition purchased $150,000,000 of United States Government securities in the open market.\". Attribute to the New York Fed and the stated week, not to the entire system or later policy. Treat policy adequacy and remaining damage as unresolved, not a quoted factual determination.",
+      "scene_type": "document"
+    },
+    {
+      "id": "S033",
+      "sentence": "The next major chapter is not the same event as the initial market turmoil.",
+      "visual_intent": "Use the cited Federal Reserve Bulletin, printed p.703 / PDF p.5, https://fraser.stlouisfed.org/files/docs/publications/FRB/1920s/frb_111929.pdf#page=5, exact quote: \"Loans to brokers by nonbanking lenders declined by $2,000,000,000 during October\", and Federal Reserve History, https://www.federalreservehistory.org/essays/banking-panics-1930-31, exact quote: \"In November 1930, however, a series of crises among commercial banks turned what had been a typical recession into the beginning of the Great Depression.\", as distinct 1929 credit and later 1930 crisis records. The latter is a modern retrospective account, not a period document. Preserve the shared timeline state established in S001, S006, S008 and S009 through this document insert; do not reset markers or imply sole causation. Do not depict an unstated exact date. Studio second-pass archival context candidate: https://fraser.stlouisfed.org/files/docs/publications/arfr/1930s/arfr_1930.pdf#page=134; its recorded anchor is \"BANKS SUSPENDED AND REOPENED, BY YEARS, 1921-1930\". Context: annual bank suspensions by year; not in itself the October chronology. Candidate only; check source, crop, period and rights; do not represent context as proof of the narration.",
+      "scene_type": "document"
+    },
+    {
+      "id": "S034",
+      "sentence": "Federal Reserve History places a series of commercial-bank crises in 1930-11.",
+      "visual_intent": "Federal Reserve History, Banking Panics of 1930–31, https://www.federalreservehistory.org/essays/banking-panics-1930-31; exact quotes: \"In November 1930, however, a series of crises among commercial banks turned what had been a typical recession into the beginning of the Great Depression.\" and \"But on December 11, the fourth-largest bank in New York City, Bank of United States, ceased operations.\". This is a modern retrospective account, not a 1930 archival document; do not imply sole causation or absence of earlier failures. Use the first quotation for the November 1930 crises; do not relabel it a 1929 source. Studio second-pass archival context candidate: https://fraser.stlouisfed.org/files/docs/publications/arfr/1930s/arfr_1930.pdf#page=135; its recorded anchor is \"BANK SUSPENSIONS, BY MONTHS, 1926-1930\". Context: monthly bank suspensions, not the modern Federal Reserve History attribution. Candidate only; check source, crop, period and rights; do not represent context as proof of the narration.",
+      "scene_type": "document"
+    },
+    {
+      "id": "S035",
+      "sentence": "Its account describes these crises as a worsening of a recession that was already underway.",
+      "visual_intent": "Federal Reserve History, Banking Panics of 1930–31, https://www.federalreservehistory.org/essays/banking-panics-1930-31; exact quotes: \"In November 1930, however, a series of crises among commercial banks turned what had been a typical recession into the beginning of the Great Depression.\" and \"But on December 11, the fourth-largest bank in New York City, Bank of United States, ceased operations.\". This is a modern retrospective account, not a 1930 archival document; do not imply sole causation or absence of earlier failures. The first quotation describes its interpretation of an existing recession; do not infer a measured causal contribution.",
+      "scene_type": "document"
+    },
+    {
+      "id": "S036",
+      "sentence": "Bank of United States ceased operations on 1930-12-11, according to that account.",
+      "visual_intent": "Federal Reserve History, Banking Panics of 1930–31, https://www.federalreservehistory.org/essays/banking-panics-1930-31; exact quotes: \"In November 1930, however, a series of crises among commercial banks turned what had been a typical recession into the beginning of the Great Depression.\" and \"But on December 11, the fourth-largest bank in New York City, Bank of United States, ceased operations.\". This is a modern retrospective account, not a 1930 archival document; do not imply sole causation or absence of earlier failures. Use the second quotation for the December 11 closure. Studio second-pass archival context candidate: https://www.loc.gov/resource/sn83045462/1930-12-12/ed-1/?sp=14&fo=json; its recorded anchor is \"the Bank of the United States with its 59 branches had been closed\". Direct: the December 12 newspaper says the Bank of the United States had closed the preceding day; it does not establish the modern Federal Reserve History attribution. Candidate only; check source, crop, period and rights; do not represent context as proof of the narration.",
+      "scene_type": "document"
+    },
+    {
+      "id": "S037",
+      "sentence": "That is a bank closure, not the same measurement as the value of the stock market.",
+      "visual_intent": "Federal Reserve History, Banking Panics of 1930–31, https://www.federalreservehistory.org/essays/banking-panics-1930-31; exact quotes: \"In November 1930, however, a series of crises among commercial banks turned what had been a typical recession into the beginning of the Great Depression.\" and \"But on December 11, the fourth-largest bank in New York City, Bank of United States, ceased operations.\". This is a modern retrospective account, not a 1930 archival document; do not imply sole causation or absence of earlier failures. A bank closure and stock value are different measures; the conceptual distinction is not fully defined by this quotation. Studio second-pass archival context candidate: https://www.loc.gov/resource/sn83045462/1930-12-11/ed-1/?sp=13&fo=json; its recorded anchor is \"STOCKS ARE LOWER ON BANK CLOSING\". Context/direct elements: the December 11 article separately reports the closing of the Bank of the United States and the reaction of stock prices; it does not define market capitalization. Candidate only; check source, crop, period and rights; do not represent context as proof of the narration.",
+      "scene_type": "document"
+    },
+    {
+      "id": "S038",
+      "sentence": "Nor is a later bank crisis proof that no bank had failed before that date.",
+      "visual_intent": "Federal Reserve History, Banking Panics of 1930–31, https://www.federalreservehistory.org/essays/banking-panics-1930-31; exact quotes: \"In November 1930, however, a series of crises among commercial banks turned what had been a typical recession into the beginning of the Great Depression.\" and \"But on December 11, the fourth-largest bank in New York City, Bank of United States, ceased operations.\". This is a modern retrospective account, not a 1930 archival document; do not imply sole causation or absence of earlier failures. Earlier bank suspensions require the separate archival context below; do not infer this from the closure quotation alone. Studio second-pass archival context candidate: https://fraser.stlouisfed.org/files/docs/publications/arfr/1920s/arfr_1929.pdf#page=125; its recorded anchor is \"BANKS SUSPENDED AND REOPENED, BY YEARS, 1921-1929\". Direct contextual evidence of pre-1930 bank suspensions. Candidate only; check source, crop, period and rights; do not represent context as proof of the narration.",
+      "scene_type": "document"
+    },
+    {
+      "id": "S039",
+      "sentence": "The available records do not show that the market crash was the sole cause of those later failures.",
+      "visual_intent": "Federal Reserve History, Banking Panics of 1930–31, https://www.federalreservehistory.org/essays/banking-panics-1930-31; exact quotes: \"In November 1930, however, a series of crises among commercial banks turned what had been a typical recession into the beginning of the Great Depression.\" and \"But on December 11, the fourth-largest bank in New York City, Bank of United States, ceased operations.\". This is a modern retrospective account, not a 1930 archival document; do not imply sole causation or absence of earlier failures. Absence of proof of sole causation is a limitation, not proof of no causal effect.",
+      "scene_type": "document"
+    },
+    {
+      "id": "S040",
+      "sentence": "The record supports separate answers: an earlier downturn, different loan totals, and later banking crises.",
+      "visual_intent": "Federal Reserve History, Banking Panics of 1930–31, https://www.federalreservehistory.org/essays/banking-panics-1930-31; exact quotes: \"In November 1930, however, a series of crises among commercial banks turned what had been a typical recession into the beginning of the Great Depression.\" and \"But on December 11, the fourth-largest bank in New York City, Bank of United States, ceased operations.\". This is a modern retrospective account, not a 1930 archival document; do not imply sole causation or absence of earlier failures. Additional cited sources for the distinct pieces, not proof of the editorial synthesis: NBER https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions, exact quote: \"August 1929 (1929Q3)\"; research article https://kjb.staff.sdu.dk/pdfs/The%20great%20margin%20call.%20Borowiecki%2C%20Dzielinski%20and%20Tepper.%20EHR%2C%202023.pdf#page=15, exact quote: \"beginning of October 1929 was about $126 billion.\"; Federal Reserve Bulletin https://fraser.stlouisfed.org/files/docs/publications/FRB/1920s/frb_111929.pdf#page=5, exact quote: \"Loans to brokers by nonbanking lenders declined by $2,000,000,000 during October\". Separate chronology, credit aggregates and later banking crises; the one page is not evidence for all three.",
+      "scene_type": "document"
+    },
+    {
+      "id": "S041",
+      "sentence": "It does not give us a complete ledger naming everyone who lost, gained, or made each decision.",
+      "visual_intent": "Federal Reserve History, Banking Panics of 1930–31, https://www.federalreservehistory.org/essays/banking-panics-1930-31; exact quotes: \"In November 1930, however, a series of crises among commercial banks turned what had been a typical recession into the beginning of the Great Depression.\" and \"But on December 11, the fourth-largest bank in New York City, Bank of United States, ceased operations.\". This is a modern retrospective account, not a 1930 archival document; do not imply sole causation or absence of earlier failures. Additional cited sources for the distinct pieces, not proof of the editorial synthesis: NBER https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions, exact quote: \"August 1929 (1929Q3)\"; research article https://kjb.staff.sdu.dk/pdfs/The%20great%20margin%20call.%20Borowiecki%2C%20Dzielinski%20and%20Tepper.%20EHR%2C%202023.pdf#page=15, exact quote: \"beginning of October 1929 was about $126 billion.\"; Federal Reserve Bulletin https://fraser.stlouisfed.org/files/docs/publications/FRB/1920s/frb_111929.pdf#page=5, exact quote: \"Loans to brokers by nonbanking lenders declined by $2,000,000,000 during October\". The missing complete account is a limitation, not an assertion that no one gained or lost.",
+      "scene_type": "document"
+    },
+    {
+      "id": "S042",
+      "sentence": "Keeping value, debt, and bank failure separate is how we avoid turning uncertainty into a false answer.",
+      "visual_intent": "Federal Reserve History, Banking Panics of 1930–31, https://www.federalreservehistory.org/essays/banking-panics-1930-31; exact quotes: \"In November 1930, however, a series of crises among commercial banks turned what had been a typical recession into the beginning of the Great Depression.\" and \"But on December 11, the fourth-largest bank in New York City, Bank of United States, ceased operations.\". This is a modern retrospective account, not a 1930 archival document; do not imply sole causation or absence of earlier failures. Additional cited sources for the distinct pieces, not proof of the editorial synthesis: NBER https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions, exact quote: \"August 1929 (1929Q3)\"; research article https://kjb.staff.sdu.dk/pdfs/The%20great%20margin%20call.%20Borowiecki%2C%20Dzielinski%20and%20Tepper.%20EHR%2C%202023.pdf#page=15, exact quote: \"beginning of October 1929 was about $126 billion.\"; Federal Reserve Bulletin https://fraser.stlouisfed.org/files/docs/publications/FRB/1920s/frb_111929.pdf#page=5, exact quote: \"Loans to brokers by nonbanking lenders declined by $2,000,000,000 during October\". The intervention source is the same Federal Reserve Bulletin page, exact quote: \"The Federal Reserve Bank of New York increased its discounts for member banks by $150,000,000 during the week and in addition purchased $150,000,000 of United States Government securities in the open market.\". Closing synthesis is editorial and does not claim that the source directly defines all three concepts.",
+      "scene_type": "document"
+    }
+  ]
+}
