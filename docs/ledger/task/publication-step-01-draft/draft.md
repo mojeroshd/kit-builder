@@ -1,34 +1,34 @@
 # Private publication draft
 
-NEVER PUBLISHED. SYNTHETIC FIXTURE — NOT A RELEASE SUBTITLE
+NEVER PUBLISHED. FULL-EPISODE SRT IS A SYNTHETIC FIXTURE — NOT A RELEASE SUBTITLE
 
-## 1. The margin demand — recommended
+## 1. The $135 million demand — recommended
 
-**Title:** The Hunt Brothers’ Silver Bet Reached a Breaking Point
+**Title:** The $135 Million That Tested the Hunt Brothers’ Silver Bet
 
-**Nano Banana prompt:** Create a 16:9 cinematic editorial illustration for a historical finance video. One heavy silver bar tips a mechanical balance toward a smaller stack; harsh light and a dark charcoal background, simple high contrast and strong mobile-readable focal point. Optional text: THE MARGIN CALL. Conceptual imagery only. No photoreal identifiable real people. No fake documents, logos, amounts or institutions.
+**Nano Banana prompt:** Create a 16:9 cinematic editorial illustration for a historical finance video. One enormous silver bar hangs on the edge of a precipice, about to fall; dramatic directional light, deep charcoal background, uncluttered composition and a single focal point readable on a phone. Add at most these two words: PAY NOW? The image is a metaphor for an urgent margin demand, not a final loss. Stylized non-photoreal figures are permitted only if useful. No photoreal identifiable real people. No fake documents, logos or institutions.
 
-**Optional thumbnail text:** THE MARGIN CALL
+**Optional thumbnail text:** PAY NOW?
 
 **Supported claim IDs:** C4, C13
 
-## 2. The rule and its exceptions
+## 2. A rule with a narrow opening
 
-**Title:** Why Silver Trading Could Continue in 1980
+**Title:** The 1980 Exchange Rule That Still Left a Door Open
 
-**Nano Banana prompt:** Create a 16:9 cinematic editorial illustration for a historical finance video. A massive dark metal gate stands partly open between two groups of unmarked silver bars; emphasize the narrow opening with a beam of light, bold contrast and a clean silhouette. Optional text: LIQUIDATION ONLY. The gate is a metaphor, not an exchange or actual location. No photoreal identifiable real people. No fake documents, logos, numbers or institutions.
+**Nano Banana prompt:** Create a 16:9 cinematic editorial illustration for a historical finance video. A massive metal gate almost shuts on a single silver bar, but a narrow, brightly lit gap remains: one high-tension focal image, simple dark background, bold contrast and readable on a phone. Add at most these two words: ONLY SELL? The gate is a metaphor for a futures rule with exceptions, not a claim that all silver purchases were banned. Stylized non-photoreal figures are permitted only if useful. No photoreal identifiable real people. No fake documents, logos or institutions.
 
-**Optional thumbnail text:** LIQUIDATION ONLY
+**Optional thumbnail text:** ONLY SELL?
 
 **Supported claim IDs:** C1, C2
 
-## 3. The clearing mechanism
+## 3. The path through clearing
 
-**Title:** Who Received the Money When Silver Prices Fell?
+**Title:** When Silver Fell, Clearing Members Received Margin Payments
 
-**Nano Banana prompt:** Create a 16:9 cinematic editorial illustration for a historical finance video. Plain silver tokens travel from a central anonymous clearing mechanism into receiving trays; use a dramatic left-to-right visual path, directional lighting and a restrained silver and charcoal palette. Optional text: FOLLOW THE MARGIN. This is conceptual, not a claim about identifiable ultimate winners. No photoreal identifiable real people. No fake documents, logos, amounts or institutions.
+**Nano Banana prompt:** Create a 16:9 cinematic editorial illustration for a historical finance video. One stream of unmarked silver tokens disappears into a large anonymous mechanical clearing device, with a narrow illuminated exit; dramatic contrast, one high-tension focal image and a clean mobile-readable composition. Add at most these three words: WHERE'D IT GO? The mechanism is a metaphor for variation-margin payments, not evidence identifying ultimate winners. Stylized non-photoreal figures are permitted only if useful. No photoreal identifiable real people. No fake documents, logos, amounts or institutions.
 
-**Optional thumbnail text:** FOLLOW THE MARGIN
+**Optional thumbnail text:** WHERE'D IT GO?
 
 **Supported claim IDs:** C3
 
@@ -47,7 +47,6 @@ https://law.justia.com/cases/federal/district-courts/FSupp/718/168/2269252/
 Image credits:
 CFTC/U.S. Senate report, printed pages 61, 64, 75 and 76; Federal Reserve Board/FRASER statement, printed pages 8 and 9.
 Two owner-supplied graphic backgrounds are authorized for the private test only; public rights are not established.
-Music in the historical private test: CAVERNS — Density & Time, YouTube Audio Library, https://www.youtube.com/audiolibrary; broader rights not established.
 
 Chapters:
 0:00 The margin call
@@ -64,6 +63,6 @@ Hunt brothers, silver crisis, silver market, COMEX, margin calls, futures tradin
 
 ## Pinned-comment question
 
-Which part of this story changed how you think about a margin call or a trading restriction?
+Was COMEX’s liquidation-only rule fair, given the exceptions and the pressure in the silver market?
 
 Structural claim-ID checks do not prove editorial truth, image-title complementarity, visual quality, rights, video acceptance or public approval.

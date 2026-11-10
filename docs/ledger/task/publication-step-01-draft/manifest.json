@@ -2,7 +2,7 @@
   "status": "PRIVATE_FIXTURE",
   "handoff_sha256": "0c1192a9d56d8e9dd979a276fede4f2df2edbcd91a02b9af0097230c6dd708e7",
   "ledger_sha256": "ea889c73aa1957ead4434b3ee27fc8d59dfbee1df95514ea1683c9a40157ecef",
-  "authored_json_sha256": "44e84874d5d29592b48727785b970a63ce35af90ac01d9d94e0f1e5a25ee3fd6",
+  "authored_json_sha256": "b12ac754bd4454386edd2d37dd230f8946348cd52d9d8b0eb60557b4caf97fec",
   "subtitle_path": "captions.srt",
   "subtitle_sha256": "d113b0dc99f5ea6d46d74fd3d2249a6fe477fa35956bcc941a612295b3f45524",
   "studio_release": "SYNTHETIC-FIXTURE-NOT-A-RELEASE",

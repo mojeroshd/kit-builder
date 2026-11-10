@@ -76,5 +76,55 @@ class MetadataTests(unittest.TestCase):
         self.draft['chapters'][1]['shot_id'] = 'missing'
         with self.assertRaisesRegex(ValueError, 'shot'): pub.validate_metadata(self.draft, self.claims, self.shots, 30)
 
+class StudioCompatibilityTests(unittest.TestCase):
+    def test_committed_studio_style05(self):
+        import hashlib
+        data = (Path(__file__).parent / 'fixtures/publication/studio-style-05.srt').read_bytes()
+        self.assertEqual(hashlib.sha256(data).hexdigest(), '9d1115eef1c8b3780f4159d538367d485d9f3c6c2b84a4b47e926226d0e94f1c')
+        text = ('This was not a final accounting of his losses, but an urgent demand for additional funds. '
+                'Follow the rule, the margin call and the bank credit to see what the record actually establishes. '
+                'The rules distinguished contract types and existing positions, so that figure did not describe every account. '
+                'The COMEX spot future closed at $20.20 on March 25 and $15.80 on March 26.')
+        self.assertEqual(4, pub.validate_srt(data, text))
+
+class OwnerImageTests(unittest.TestCase):
+    def setUp(self):
+        import tempfile
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+    def make(self, size=(1280,720), fmt='PNG', exif=None, pad=0):
+        from PIL import Image
+        path = self.root / ('test.jpg' if fmt == 'JPEG' else 'test.png')
+        Image.new('RGB', size, 'red').save(path, format=fmt, **({'exif':exif} if exif else {}))
+        if pad:
+            with path.open('ab') as f: f.write(b'0' * pad)
+        return path
+    def test_green_png_and_jpg_and_ratio_tolerance(self):
+        for fmt, size in [('PNG',(1280,720)), ('JPEG',(1920,1080)), ('PNG',(1290,720))]:
+            self.assertIn(pub.validate_owner_image(self.make(size,fmt))['format'], ('PNG','JPEG'))
+    def test_reject_small(self):
+        with self.assertRaises(ValueError): pub.validate_owner_image(self.make((640,360)))
+    def test_reject_bad_ratio(self):
+        with self.assertRaises(ValueError): pub.validate_owner_image(self.make((1400,720)))
+    def test_reject_other_format(self):
+        from PIL import Image
+        path = self.root / 'test.gif'
+        Image.new('RGB', (1280,720), 'red').save(path, format='GIF')
+        with self.assertRaises(ValueError): pub.validate_owner_image(path)
+    def test_exact_size_limit(self):
+        path = self.make()
+        with path.open('ab') as f: f.write(b'0' * (2_000_000 - path.stat().st_size))
+        self.assertEqual(2_000_000, pub.validate_owner_image(path)['bytes'])
+    def test_reject_over_size(self):
+        with self.assertRaises(ValueError): pub.validate_owner_image(self.make(pad=2_000_001))
+    def test_reject_exif_detected_enlargement(self):
+        from PIL import Image
+        exif=Image.Exif(); exif[40962]=640; exif[40963]=360
+        with self.assertRaises(ValueError): pub.validate_owner_image(self.make((1280,720),'JPEG',exif))
+    def test_missing_provenance_is_not_a_native_pass(self):
+        result=pub.validate_owner_image(self.make())
+        self.assertIn('unverified', result['native_not_upscaled'])
+
 if __name__ == '__main__':
     unittest.main()

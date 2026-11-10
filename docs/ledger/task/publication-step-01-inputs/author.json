@@ -1,23 +1,122 @@
 {
   "recommendation": 1,
   "angles": [
-    {"angle":"The margin demand", "title":"The Hunt Brothers’ Silver Bet Reached a Breaking Point", "thumbnail_text":"THE MARGIN CALL", "prompt":"Create a 16:9 cinematic editorial illustration for a historical finance video. One heavy silver bar tips a mechanical balance toward a smaller stack; harsh light and a dark charcoal background, simple high contrast and strong mobile-readable focal point. Optional text: THE MARGIN CALL. Conceptual imagery only. No photoreal identifiable real people. No fake documents, logos, amounts or institutions.", "claim_ids":["C4","C13"]},
-    {"angle":"The rule and its exceptions", "title":"Why Silver Trading Could Continue in 1980", "thumbnail_text":"LIQUIDATION ONLY", "prompt":"Create a 16:9 cinematic editorial illustration for a historical finance video. A massive dark metal gate stands partly open between two groups of unmarked silver bars; emphasize the narrow opening with a beam of light, bold contrast and a clean silhouette. Optional text: LIQUIDATION ONLY. The gate is a metaphor, not an exchange or actual location. No photoreal identifiable real people. No fake documents, logos, numbers or institutions.", "claim_ids":["C1","C2"]},
-    {"angle":"The clearing mechanism", "title":"Who Received the Money When Silver Prices Fell?", "thumbnail_text":"FOLLOW THE MARGIN", "prompt":"Create a 16:9 cinematic editorial illustration for a historical finance video. Plain silver tokens travel from a central anonymous clearing mechanism into receiving trays; use a dramatic left-to-right visual path, directional lighting and a restrained silver and charcoal palette. Optional text: FOLLOW THE MARGIN. This is conceptual, not a claim about identifiable ultimate winners. No photoreal identifiable real people. No fake documents, logos, amounts or institutions.", "claim_ids":["C3"]}
+    {
+      "angle": "The $135 million demand",
+      "title": "The $135 Million That Tested the Hunt Brothers’ Silver Bet",
+      "thumbnail_text": "PAY NOW?",
+      "prompt": "Create a 16:9 cinematic editorial illustration for a historical finance video. One enormous silver bar hangs on the edge of a precipice, about to fall; dramatic directional light, deep charcoal background, uncluttered composition and a single focal point readable on a phone. Add at most these two words: PAY NOW? The image is a metaphor for an urgent margin demand, not a final loss. Stylized non-photoreal figures are permitted only if useful. No photoreal identifiable real people. No fake documents, logos or institutions.",
+      "claim_ids": [
+        "C4",
+        "C13"
+      ]
+    },
+    {
+      "angle": "A rule with a narrow opening",
+      "title": "The 1980 Exchange Rule That Still Left a Door Open",
+      "thumbnail_text": "ONLY SELL?",
+      "prompt": "Create a 16:9 cinematic editorial illustration for a historical finance video. A massive metal gate almost shuts on a single silver bar, but a narrow, brightly lit gap remains: one high-tension focal image, simple dark background, bold contrast and readable on a phone. Add at most these two words: ONLY SELL? The gate is a metaphor for a futures rule with exceptions, not a claim that all silver purchases were banned. Stylized non-photoreal figures are permitted only if useful. No photoreal identifiable real people. No fake documents, logos or institutions.",
+      "claim_ids": [
+        "C1",
+        "C2"
+      ]
+    },
+    {
+      "angle": "The path through clearing",
+      "title": "When Silver Fell, Clearing Members Received Margin Payments",
+      "thumbnail_text": "WHERE'D IT GO?",
+      "prompt": "Create a 16:9 cinematic editorial illustration for a historical finance video. One stream of unmarked silver tokens disappears into a large anonymous mechanical clearing device, with a narrow illuminated exit; dramatic contrast, one high-tension focal image and a clean mobile-readable composition. Add at most these three words: WHERE'D IT GO? The mechanism is a metaphor for variation-margin payments, not evidence identifying ultimate winners. Stylized non-photoreal figures are permitted only if useful. No photoreal identifiable real people. No fake documents, logos, amounts or institutions.",
+      "claim_ids": [
+        "C3"
+      ]
+    }
   ],
-  "description_parts":[
-    {"text":"A $135 million margin demand brought the Hunt brothers’ silver positions into sharp focus. But a margin call was not a final accounting of losses.","claim_ids":["C4"]},
-    {"text":"This episode follows COMEX’s liquidation-only silver futures rule and its exceptions, the movement of variation-margin payments through clearing members, and the subsequent bank credit line and Federal Reserve response. The rule was not a total ban on every silver purchase, and the record does not identify every ultimate winner.","claim_ids":["C1","C2","C3","C11","C12"]}
+  "description_parts": [
+    {
+      "text": "A $135 million margin demand brought the Hunt brothers’ silver positions into sharp focus. But a margin call was not a final accounting of losses.",
+      "claim_ids": [
+        "C4"
+      ]
+    },
+    {
+      "text": "This episode follows COMEX’s liquidation-only silver futures rule and its exceptions, the movement of variation-margin payments through clearing members, and the subsequent bank credit line and Federal Reserve response. The rule was not a total ban on every silver purchase, and the record does not identify every ultimate winner.",
+      "claim_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C11",
+        "C12"
+      ]
+    }
   ],
-  "sources":["https://www.govinfo.gov/content/pkg/CPRT-96SPRT61760O/pdf/CPRT-96SPRT61760O.pdf", "https://fraser.stlouisfed.org/files/docs/historical/volcker/Volcker_19800501.pdf", "https://fraser.stlouisfed.org/files/docs/historical/frbminn/presidents/corrigan/corrigan_19811001.pdf", "https://law.justia.com/cases/federal/district-courts/FSupp/718/168/2269252/"],
-  "image_credits":["CFTC/U.S. Senate report, printed pages 61, 64, 75 and 76; Federal Reserve Board/FRASER statement, printed pages 8 and 9.", "Two owner-supplied graphic backgrounds are authorized for the private test only; public rights are not established.", "Music in the historical private test: CAVERNS — Density & Time, YouTube Audio Library, https://www.youtube.com/audiolibrary; broader rights not established."],
-  "chapters":[
-    {"shot_id":"B1_C1","title":"The margin call","claim_ids":["C4"]},
-    {"shot_id":"B2_C1","title":"Rising prices and exchange rules","claim_ids":["C5","C7"]},
-    {"shot_id":"B3_C1","title":"Liquidation-only and exceptions","claim_ids":["C1","C2"]},
-    {"shot_id":"B4_C1","title":"Falling prices and margin payments","claim_ids":["C3","C10"]},
-    {"shot_id":"B5_C1","title":"Credit, official response and the court case","claim_ids":["C11","C12","C13"]}
+  "sources": [
+    "https://www.govinfo.gov/content/pkg/CPRT-96SPRT61760O/pdf/CPRT-96SPRT61760O.pdf",
+    "https://fraser.stlouisfed.org/files/docs/historical/volcker/Volcker_19800501.pdf",
+    "https://fraser.stlouisfed.org/files/docs/historical/frbminn/presidents/corrigan/corrigan_19811001.pdf",
+    "https://law.justia.com/cases/federal/district-courts/FSupp/718/168/2269252/"
   ],
-  "tags":["Hunt brothers", "silver crisis", "silver market", "COMEX", "margin calls", "futures trading", "financial history", "bank credit", "clearinghouse"],
-  "pinned_question":{"text":"Which part of this story changed how you think about a margin call or a trading restriction?", "claim_ids":["C1","C2","C4"]}
+  "image_credits": [
+    "CFTC/U.S. Senate report, printed pages 61, 64, 75 and 76; Federal Reserve Board/FRASER statement, printed pages 8 and 9.",
+    "Two owner-supplied graphic backgrounds are authorized for the private test only; public rights are not established."
+  ],
+  "chapters": [
+    {
+      "shot_id": "B1_C1",
+      "title": "The margin call",
+      "claim_ids": [
+        "C4"
+      ]
+    },
+    {
+      "shot_id": "B2_C1",
+      "title": "Rising prices and exchange rules",
+      "claim_ids": [
+        "C5",
+        "C7"
+      ]
+    },
+    {
+      "shot_id": "B3_C1",
+      "title": "Liquidation-only and exceptions",
+      "claim_ids": [
+        "C1",
+        "C2"
+      ]
+    },
+    {
+      "shot_id": "B4_C1",
+      "title": "Falling prices and margin payments",
+      "claim_ids": [
+        "C3",
+        "C10"
+      ]
+    },
+    {
+      "shot_id": "B5_C1",
+      "title": "Credit, official response and the court case",
+      "claim_ids": [
+        "C11",
+        "C12",
+        "C13"
+      ]
+    }
+  ],
+  "tags": [
+    "Hunt brothers",
+    "silver crisis",
+    "silver market",
+    "COMEX",
+    "margin calls",
+    "futures trading",
+    "financial history",
+    "bank credit",
+    "clearinghouse"
+  ],
+  "pinned_question": {
+    "text": "Was COMEX’s liquidation-only rule fair, given the exceptions and the pressure in the silver market?",
+    "claim_ids": [
+      "C1",
+      "C2"
+    ]
+  }
 }

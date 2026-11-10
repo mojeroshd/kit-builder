@@ -23,9 +23,7 @@ The [2026-11-10 owner decision](../../docs/DECISIONS.md) applies to every future
 ## Workflow integration
 AI1 research/title stage: propose three supported angles and paired titles tied to episode evidence. The owner makes the images with Nano Banana; the agent supplies three prompts and does not generate them. Once the owner supplies images, inspect the ACTUAL files and internal 320×180/160×90 mobile previews for legibility, clipping, overlap, hierarchy and honest promise. Internal previews remain outside thumbnails/. If tools fail, provenance is unclear, or an angle has no evidence, report the specific limitation, not a fake PASS.
 
-Run technical validation AFTER all packaging/copying as well as before packaging:
-`python run.py publish check /path/to/PUBLICATION --report /path/to/quality/THUMBNAIL_TECHNICAL_CHECK.json`
-Exit0 = technical folder/image checks only. Exit3 = do not label this thumbnail output contract complete; fix the listed defects. Technical PASS never proves title complementarity, three different content angles, a strong hook, actual visual review or CTR. Those require the external editorial/visual review note. Existing formal publication/source/independent-review gates remain separate and unchanged.
+Run available technical validation on supplied images after copying and before any later authorized packaging. The historic `python run.py publish check` command is absent and must not be presented as a working route. A technical pass never proves native provenance, title complementarity, three different content angles, actual visual review or CTR. Those require separate evidence and editorial/visual review. Existing publication, source and independent-review gates remain separate and unchanged.
 
 No automatic memory promise: load current PROJECT_MEMORY and this current policy in future sessions. No older instruction supersedes this current contract. No external-host installation is claimed.
 
@@ -34,4 +32,4 @@ The historic `python run.py publish pack` route and its former JPEG validator ar
 
 
 ## Three title alternatives (owner update)
-Always provide exactly THREE distinct, source-supported video title alternatives plus one recommendation. Pair the recommended title with each thumbnail as an honest, compelling complementary promise; avoid duplicate wording, unsupported clickbait and guaranteed CTR claims. Three title alternatives and three thumbnail images are separate requirements; the actual upload still selects ONE title and ONE thumbnail. The current publishing-text gate enforces title count/duplicates, not click appeal or semantic complementarity.
+Always provide exactly THREE distinct, source-supported video title alternatives plus one recommendation. Pair each title with its corresponding thumbnail as an honest, compelling complementary promise; when one upload title is selected, review it with each candidate thumbnail as well. Avoid duplicate wording, unsupported clickbait and guaranteed CTR claims. Three title alternatives and three thumbnail images are separate requirements; the actual upload still selects ONE title and ONE thumbnail. The current publishing-text gate enforces title count/duplicates, not click appeal or semantic complementarity.

@@ -122,19 +122,27 @@ def validate_owner_image(path):
     path = Path(path)
     if not path.is_file() or path.is_symlink():
         raise ValueError('unsafe or missing image')
+    size = path.stat().st_size
+    if size > 2_000_000:
+        raise ValueError('image exceeds owner maximum of 2 MB')
     with Image.open(path) as image:
         image.verify()
     with Image.open(path) as image:
         fmt, width, height = image.format, image.width, image.height
-    if fmt not in ('JPEG', 'PNG') or width < 640 or width * 9 != height * 16:
-        raise ValueError('image must be decodable JPEG/PNG, at least 640px wide and 16:9')
-    size = path.stat().st_size
-    if size >= 50_000_000:
-        raise ValueError('image exceeds desktop/API size guidance')
+        exif = image.getexif()
+        # EXIF PixelX/YDimension can be stale after editing. Smaller declared
+        # pixel dimensions are a detectable discrepancy, not proof of origin.
+        dimensions = [exif]
+        if 0x8769 in exif:
+            dimensions.append(exif.get_ifd(0x8769))
+        for tags in dimensions:
+            x, y = tags.get(40962), tags.get(40963)
+            if isinstance(x, int) and isinstance(y, int) and x > 0 and y > 0 and (x < width or y < height):
+                raise ValueError('smaller EXIF pixel dimensions: possible enlargement or stale metadata')
+    if fmt not in ('JPEG', 'PNG') or width < 1280 or height < 720 or abs(width * 9 - height * 16) > height * 16 * .01:
+        raise ValueError('image must be JPEG/PNG, at least 1280x720 and 16:9 within 1%')
     return {'format': fmt, 'width': width, 'height': height, 'bytes': size,
-            'mobile_under_2mb': size < 2_000_000,
-            'old_policy_dimensions_and_format': fmt == 'JPEG' and path.suffix == '.jpg' and (width, height) == (1920, 1080),
-            'native_not_upscaled': 'not mechanically established'}
+            'native_not_upscaled': 'unverified: image pixels and metadata cannot prove provenance'}
 
 
 def locked_narration(script_bytes, shots):
@@ -211,7 +219,7 @@ def run():
     if not out.parent.is_dir(): raise ValueError('output parent missing')
     temp = Path(tempfile.mkdtemp(prefix='.publication-', dir=out.parent))
     try:
-        mode = 'SYNTHETIC FIXTURE — NOT A RELEASE SUBTITLE' if args.fixture else 'Studio release provenance must be independently verified against the downloaded release and checksum manifest.'
+        mode = 'FULL-EPISODE SRT IS A SYNTHETIC FIXTURE — NOT A RELEASE SUBTITLE' if args.fixture else 'Studio release provenance must be independently verified against the downloaded release and checksum manifest.'
         lines = ['# Private publication draft', '', 'NEVER PUBLISHED. ' + mode, '']
         for i,a in enumerate(authored['angles'], 1):
             lines += [f'## {i}. {a["angle"]}' + (' — recommended' if i == authored['recommendation'] else ''), '', '**Title:** ' + a['title'], '', '**Nano Banana prompt:** ' + a['prompt'], '', '**Optional thumbnail text:** ' + (a.get('thumbnail_text') or '(none)'), '', '**Supported claim IDs:** ' + ', '.join(a['claim_ids']), '']

@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:05,533
+This was not a final accounting of his losses,
+but an urgent demand for additional funds.
+
+2
+00:00:05,533 --> 00:00:11,933
+Follow the rule, the margin call and the bank
+credit to see what the record actually establishes.
+
+3
+00:00:11,933 --> 00:00:18,133
+The rules distinguished contract types and existing positions,
+so that figure did not describe every account.
+
+4
+00:00:18,133 --> 00:00:28,867
+The COMEX spot future closed at $20.20
+on March 25 and $15.80 on March 26.
