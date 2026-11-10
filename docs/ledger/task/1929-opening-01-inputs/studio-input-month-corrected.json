@@ -1,0 +1,68 @@
+{
+  "period": [
+    1929,
+    1931
+  ],
+  "shots": [
+    {
+      "id": "S001",
+      "sentence": "The American economy had already reached its peak before the stock market crash.",
+      "visual_intent": "NBER retrospective business-cycle chronology: show the August 1929 peak before late-October 1929 crash events. Month-level positioning and labels are required; a year-only timeline cannot show the distinction. Credit NBER.",
+      "scene_type": "timeline"
+    },
+    {
+      "id": "S002",
+      "sentence": "That timing changes a familiar question about what happened to money during the crisis.",
+      "visual_intent": "Use a clearly labeled post-crash 1929 New York stock-exchange crowd as crisis-period context, not as an image of the August peak or a pre-crash scene. Candidate date, identity and rights require independent reassessment.",
+      "scene_type": "photo"
+    },
+    {
+      "id": "S003",
+      "sentence": "A market price, a loan to a broker, and a bank deposit are different things.",
+      "visual_intent": "Distinguish stock valuation, a broker loan and a bank deposit with qualitative text labels only; no numerical comparison, scaled bars, or implied equal quantities.",
+      "scene_type": "text"
+    },
+    {
+      "id": "S004",
+      "sentence": "Mixing them together can turn a financial disaster into a misleading story about where every dollar went.",
+      "visual_intent": "Use qualitative text labels to distinguish market valuation, broker credit and deposits; no numerical comparison or visual implication that every dollar can be traced.",
+      "scene_type": "text"
+    },
+    {
+      "id": "S005",
+      "sentence": "We will follow the available records from market value to credit and then to the banking crisis.",
+      "visual_intent": "Present market value, broker credit and the later banking crisis as the editorial order of topics, not a causal chain; do not use causal arrows or imply that one caused the next.",
+      "scene_type": "text"
+    },
+    {
+      "id": "S006",
+      "sentence": "The answer begins before the most famous days of the crash, in the business-cycle record.",
+      "visual_intent": "NBER retrospective business-cycle chronology: label the August 1929 peak before late-October crash events. Month-level positioning and labels are required; year-only positioning is insufficient. Credit NBER.",
+      "scene_type": "timeline"
+    },
+    {
+      "id": "S007",
+      "sentence": "The National Bureau of Economic Research dates the American business-cycle peak to 1929-08.",
+      "visual_intent": "NBER chronology entry for the 1929 peak",
+      "scene_type": "timeline"
+    },
+    {
+      "id": "S008",
+      "sentence": "Its dating convention places the beginning of a recession in the month after a peak.",
+      "visual_intent": "NBER retrospective convention: label the August 1929 peak and September 1929 start of recession. Month-level positioning and labels are required; year-only positioning is insufficient. Credit NBER.",
+      "scene_type": "timeline"
+    },
+    {
+      "id": "S009",
+      "sentence": "The downturn therefore predates the late-October financial upheaval rather than starting with it.",
+      "visual_intent": "Show the August 1929 NBER peak, September recession start and late-October financial upheaval in order. Month-level positioning and labels are required; year-only positioning is insufficient. Chronology does not by itself establish causation; credit NBER.",
+      "scene_type": "timeline"
+    },
+    {
+      "id": "S010",
+      "sentence": "That chronology does not measure how much worse the crash made the downturn afterward.",
+      "visual_intent": "Present the stated limitation: chronology alone does not quantify how much worse the crash made the downturn.",
+      "scene_type": "text"
+    }
+  ]
+}
