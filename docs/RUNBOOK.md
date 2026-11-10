@@ -4,6 +4,8 @@
 
 ## Route at a glance
 
+0. **Pre-topic discovery — candidate evidence only.** Create a private v3.1 project and a metadata-only config inside it; set retries to zero and captions off, retain the real quota ledger and account conservatively for outside usage. With the actual scoped owner message recorded in the current epoch, run the offline `front research discovery-plan "$PROJECT" --config "$CONFIG"` and use its returned hash in `front research run "$PROJECT" --discovery-plan "$DISCOVERY_PLAN_SHA256"`. Set the YouTube key in the process environment only. Allowed requests are `search`, `videos`, `channels`, and `playlistItems`; comments, captions, transcripts, automatic retries, paid calls, and a topic choice are excluded. Inspect every recorded HTTP status and stop on quota, rate-limit, billing, or authentication errors. Estimates are not account balances. Review relevance, sources and S06 visual availability; approximate half-shot coverage cannot be certified before actual shots exist. The owner still chooses the topic at gate 1.
+
 1. **Topic and brief — owner stop: yes.** Select a supported topic and approve its scoped research packet: [v3.1 topic gate](#new-project-v31-gates).
 2. **Research and claims — owner stop: no additional stop.** Execute only within that receipt and caps, then bind evidence: [v3.1 route](#new-project-v31-gates).
 3. **Studio availability — owner stop: no.** Check real visual candidates and rights before script review: [pre-Text Lock](#pre-text-lock-asset-availability).

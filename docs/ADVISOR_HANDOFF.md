@@ -10,13 +10,14 @@ The owner now wants a coherent, unified, stable and simply repeatable kit before
 
 - The silver pipeline test is done and its lessons recorded. The kit is consolidated: five gates, with Kit Builder owning 1–3 and Studio render/publication owning 4–5; root reduced, S50/C26/A15 amended, friction searchable and route view available. [Five-gate work](ledger/task/routine-five-gates-part1.md); [root and rule history](ledger/task/advisor-transition-2026-11-10.md).
 - Studio uses a lean availability-aware adapter; the private-sample style status and scoped owner verdicts are in the [Studio catalog](https://github.com/mojeroshd/studio/blob/8ea0b73/docs/CATALOG.md). This does not establish final-video or publication acceptance.
-- Current launch-test status and focus: [Stage 4](../PROJECT.md#stages); [owner decision](DECISIONS.md#2026-11-10--1929-kit-launch-test-and-future-focus); [checkpoint-loss history](ledger/task/1929-full-episode-prep.md#route-consolidation-checkpoint-stop).
+- The route reached an [MVP-accepted 1929 opening](DECISIONS.md#2026-11-10--1929-opening-gate-4-mvp-acceptance); see the [1929 closeout](DECISIONS.md#2026-11-10--1929-kit-launch-test-and-future-focus), [topic eras and credited imagery](DECISIONS.md#2026-11-10--topic-eras-and-credited-imagery), and [pre-topic discovery approval](DECISIONS.md#2026-11-10--pre-topic-discovery). Discovery results are [here](ledger/task/topic-discovery-route.md#discovery-results--2026-11-10). Use the [route at a glance](RUNBOOK.md#route-at-a-glance) and [friction log](FRICTION_LOG.md).
 
 ## Next action, in order
 
-1. **DONE —** Studio style milestone; see the [visual owner verdict](https://github.com/mojeroshd/studio/blob/8ea0b73/docs/CATALOG.md) and [register](DECISIONS.md). The three identified reuse gaps remain separate follow-up work.
-2. **DONE —** Minimal publication step delivered as a private draft; full-episode SRT and chapters remain pending a real render. See the [task ledger](ledger/task/publication-step-01.md). Address remaining audit Backlog items by harm.
-3. Follow the next focus and unresolved defects in [Stage 4](../PROJECT.md#stages), using the [route at a glance](RUNBOOK.md#route-at-a-glance). See the [offline topic-discovery diagnosis and proposed plan](ledger/task/first-episode-topic-research.md#offline-topic-discovery-diagnosis--2026-11-10); its v3.1 exploratory-scope question is not resolved. No new topic, provider run or publication is approved.
+1. The owner picks a topic from the [discovery table](ledger/task/topic-discovery-route.md#discovery-results--2026-11-10) at gate 1.
+2. Produce the first real episode on the proven route.
+3. Fix the open text-fit and stretched text-background defects in that episode's render round; see [Stage 4 evidence](../PROJECT.md#stages).
+4. Raise presentation quality.
 
 ## Standing duties
 

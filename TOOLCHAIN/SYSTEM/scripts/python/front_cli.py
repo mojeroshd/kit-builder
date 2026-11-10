@@ -35,7 +35,7 @@ def parser():
  q=s.add_parser('handoff');q.add_argument('project');q.add_argument('--out',required=True)
  q=s.add_parser('handoff-v31');q.add_argument('project');q.add_argument('--out',required=True);q.add_argument('--listening-receipt')
  q=s.add_parser('restore');q.add_argument('archive');q.add_argument('--into',required=True);q.add_argument('--overwrite',action='store_true');q.add_argument('--research-db')
- q=s.add_parser('research');q.add_argument('action',choices=['plan','v31-plan','run','bind','status','reference']);q.add_argument('project');q.add_argument('--config');q.add_argument('--pack');q.add_argument('--topic-receipt')
+ q=s.add_parser('research');q.add_argument('action',choices=['plan','v31-plan','discovery-plan','run','bind','status','reference']);q.add_argument('project');q.add_argument('--config');q.add_argument('--pack');q.add_argument('--topic-receipt');q.add_argument('--discovery-plan')
  q=s.add_parser('comments');q.add_argument('action',choices=['plan','v31-plan','manifest','run']);q.add_argument('project');q.add_argument('--topic-receipt');q.add_argument('--config');q.add_argument('--video-id');q.add_argument('--confirm-plan');q.add_argument('--max-requests',type=int,default=1);q.add_argument('--plans-index');q.add_argument('--total-requests',type=int);q.add_argument('--manifest-hash')
  q=s.add_parser('audio');q.add_argument('project');q.add_argument('action',choices=['export','auto-plan','auto-run','v31-plan','v31-run','intake','align','confirm','asr-plan','asr-run']);q.add_argument('--package',default='OWNER_AUDIO');q.add_argument('--message');q.add_argument('--results');q.add_argument('--all-pass',action='store_true');q.add_argument('--timing-report');q.add_argument('--asr-config');q.add_argument('--confirm-plan');q.add_argument('--route',choices=['gemini_tts_groq_whisper','owner_manual']);q.add_argument('--asr-max-requests',type=int,default=10)
  return p
@@ -131,14 +131,16 @@ def dispatch(a):
   if a.action=='reference':
    from current_consent import accounting_reference
    return accounting_reference(root)
+  if a.action=='discovery-plan':
+   require(a.config,'--config required');return R.discovery_plan(root,a.config)
   if a.action=='v31-plan':
    require(a.config and a.topic_receipt,'--config and --topic-receipt required')
    from v31_topic import research_plan
    return S.finish_stage(root,'research',research_plan(root,a.topic_receipt,a.config))
   if a.action=='plan':require(a.config,'--config required');return R.plan(root,a.config)
   if a.action=='run':
-   if project(root).get('front_gate_model')=='v31':require(a.topic_receipt,'--topic-receipt required for v3.1 research')
-   return R.run(root,topic_receipt=a.topic_receipt)
+   if project(root).get('front_gate_model')=='v31':require(a.topic_receipt or a.discovery_plan,'--topic-receipt or --discovery-plan required for v3.1 research')
+   return R.run(root,topic_receipt=a.topic_receipt,discovery_plan=a.discovery_plan)
   if a.action=='bind':require(a.pack,'--pack required');return R.bind(root,a.pack)
   return R.round_state(root)
  if a.cmd=='audio':

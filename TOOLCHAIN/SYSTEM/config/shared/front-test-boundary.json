@@ -22093,6 +22093,78 @@
       "reason": "Receipt binding and current private-draft route regressions",
       "profile": "default_acceptance",
       "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_discovery_route.DiscoveryRoute.test_unbound_run_refused",
+      "path": "tests/test_discovery_route.py",
+      "status": "active",
+      "reason": "Enforce bounded pre-topic metadata discovery without topic-gate bypass",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for the pre-topic discovery route."
+    },
+    {
+      "id": "test_discovery_route.DiscoveryRoute.test_changed_plan_refused_before_dispatch",
+      "path": "tests/test_discovery_route.py",
+      "status": "active",
+      "reason": "Enforce bounded pre-topic metadata discovery without topic-gate bypass",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for the pre-topic discovery route."
+    },
+    {
+      "id": "test_discovery_route.DiscoveryRoute.test_exceeded_cap_refused_offline",
+      "path": "tests/test_discovery_route.py",
+      "status": "active",
+      "reason": "Enforce bounded pre-topic metadata discovery without topic-gate bypass",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for the pre-topic discovery route."
+    },
+    {
+      "id": "test_discovery_route.DiscoveryRoute.test_dispatcher_refuses_comments_and_captions",
+      "path": "tests/test_discovery_route.py",
+      "status": "active",
+      "reason": "Enforce bounded pre-topic metadata discovery without topic-gate bypass",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for the pre-topic discovery route."
+    },
+    {
+      "id": "test_discovery_route.DiscoveryRoute.test_retry_and_caption_configuration_refused",
+      "path": "tests/test_discovery_route.py",
+      "status": "active",
+      "reason": "Enforce bounded pre-topic metadata discovery without topic-gate bypass",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for the pre-topic discovery route."
+    },
+    {
+      "id": "test_discovery_route.DiscoveryRoute.test_bound_run_dispatches_once_and_refuses_retry",
+      "path": "tests/test_discovery_route.py",
+      "status": "active",
+      "reason": "Enforce bounded pre-topic metadata discovery without topic-gate bypass",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for the pre-topic discovery route."
+    },
+    {
+      "id": "test_discovery_route.DiscoveryRoute.test_changed_config_or_epoch_refused",
+      "path": "tests/test_discovery_route.py",
+      "status": "active",
+      "reason": "Enforce bounded pre-topic metadata discovery without topic-gate bypass",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for the pre-topic discovery route."
+    },
+    {
+      "id": "test_discovery_route.DiscoveryRoute.test_changed_consent_stops_next_request",
+      "path": "tests/test_discovery_route.py",
+      "status": "active",
+      "reason": "Enforce bounded pre-topic metadata discovery without topic-gate bypass",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for the pre-topic discovery route."
+    },
+    {
+      "id": "test_discovery_route.DiscoveryRoute.test_cli_plans_in_fresh_process",
+      "path": "tests/test_discovery_route.py",
+      "status": "active",
+      "reason": "Enforce bounded pre-topic metadata discovery without topic-gate bypass",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for the pre-topic discovery route."
     }
   ],
   "research_pytest_root": "tests/role_tests/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/tests",

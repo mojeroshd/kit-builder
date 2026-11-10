@@ -124,3 +124,9 @@ Scope: future editorial direction and published visuals, not selection of a topi
 > «چرا روی موضوعاتی کار میکنیم که هیچ عکسی در موردشون نیست؟ اینکه همش شد پاورپوینت.موضوعات رو تا تاریخ معاصر کنیم. عکس‌هایی که ذکر منبعشون مجاز هست هم استفاده کنیم. یعنی در عکس داخل ویدیو منبع ذکر بشه.»
 
 Interpretation: consider any era through the present, still within the channel's US-connected focus; use actual S06-compliant public-domain, CC0, CC BY or CC BY-SA images, including US federal works where their actual rights qualify. Show the required source and license attribution on the relevant shot. Attribution by itself does not license an otherwise copyrighted image. S06's period accuracy and no-repeat requirements and other active rules remain unchanged. [Channel profile](CHANNEL.md); [offline diagnosis](ledger/task/first-episode-topic-research.md#offline-topic-discovery-diagnosis--2026-11-10).
+
+## 2026-11-10 — Pre-topic discovery
+
+Scope: pre-topic discovery using public video metadata only, within free-tier quota and code caps, without automatic retries; no comments, captions, transcripts, topic choice or publication. Exact owner message, [this chat](https://app.notion.com/chat?t=4148c179734e801f9cf200a9d7813439):
+
+> «تأیید می‌کنم: قبل از انتخاب موضوع، پژوهش کشف موضوع فقط با اطلاعات عمومی ویدیوها (بدون نظرها، زیرنویس یا متن ویدیو)، فقط از سهمیهٔ رایگان و در سقف کد و بدون تلاش خودکار دوباره انجام شود. نتیجه فقط فهرست موضوع‌های نامزد است و انتخاب موضوع همچنان با خودم است.»

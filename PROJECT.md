@@ -27,7 +27,7 @@ Stabilisation precedes further episode production. Follow the ordered current ac
 
 - **DONE — Docs single-source:** owner-approved consolidation of active docs and regression checks; see the [task ledger](docs/ledger/task/docs-owner-single-source.md).
 
-- **Topic notes only:** 1837 panic and 1987 crash remain possible future topics; neither is selected and no further topic-discovery work is authorized in this task.
+- **Topic notes:** The bounded pre-topic discovery run and candidate evidence are recorded in the [task ledger](docs/ledger/task/topic-discovery-route.md#discovery-results--2026-11-10); the owner has not selected a topic. See [decisions](docs/DECISIONS.md#2026-11-10--pre-topic-discovery).
 
 Nothing here starts without the owner's yes.
 
