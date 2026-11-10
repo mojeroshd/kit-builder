@@ -28,7 +28,7 @@ ACCEPTED = {
     'tests/test_owner_transcripts.py': (5, 'fde01e9168882ccd3e5fbcf7b81d5c58b6f4c0e6ecace99805aca7dec3831a9c'),
     'tests/test_runlog_v30_2.py': (14, '91fe6bd68cc280c77c0c8f21217df80648e1feeda767a0adf5dcf3c5ccf5e747'),
     'tests/test_stage3_asr_repair.py': (26, '4d89633fe751d0c39f629b2f22befc1e3e0eec68dbf9754c1f03aa614fd2d93f'),
-    'tests/test_front_milestone2.py': (86, 'f77f7954d8a558db044a200acaf8ebaa5ae1b98ed9c30c38708aa1ba0b63f0ad'),
+    'tests/test_front_milestone2.py': (90, '98e76022c531343cb6b9293ff1992e3396904246f4c6b17b2f76a73d6e6f47fe'),
     'tests/test_k23_visual_intent.py': (7, '7efd2b90808f0e7b031118ae21994e80356782a0945d5b3c99f7050fb7da24a5'),
     'tests/test_directing_inputs.py': (62, 'fb46d8680bc07776e9b3338ee73f6c3b71f0cc2f837c5f0cb94cbff305ba81ba'),
     'tests/test_groq_derivative.py': (5, '35996ed6b10be3ef44f583c6d8b8c6de2b7718b8d5c8273f61a2cbaf8d0a6022'),

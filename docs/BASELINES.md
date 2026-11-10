@@ -92,3 +92,11 @@ This is a private, minimal Studio testing handoff; it is not artwork, render or 
 | Rehearsal 03 v3.1 handoff | 1907676 | `7a2e48ab264834a5f1d4e17b73bfbed72f992bc612a5ffb3c33698d23b841833` |
 
 This is a private Studio testing handoff, independently verified as `EXPORTED_WITH_GAPS` with six shots and six explicit missing-quotation gaps. The owner authorized those gaps; source locators remain in the bundle but the six quote fields are null. It is not factual, artwork, render or public-publication approval. The earlier baselines above remain unchanged.
+
+## 1929 opening E1_R1 v3.1 handoff
+
+| Archive | Bytes | SHA-256 |
+| --- | ---: | --- |
+| 1929 opening E1_R1 v3.1 handoff | 2603426 | `67aa2b5188d3e9de5b2683b2dee1fe2cde7e3fd54450b44726f3badec81a8133` |
+
+This private opening handoff was independently verified as `EXPORTED` with 10 shots, nine files and zero listed package gaps. It is not a factual, artwork, render or public-publication approval. Source and research limitations remain separate from package-gap count. Earlier baselines remain unchanged.

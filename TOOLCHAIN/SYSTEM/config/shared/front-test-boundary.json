@@ -19183,6 +19183,38 @@
       "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
     },
     {
+      "id": "test_front_milestone2.FrontM2.test_month_name_matches_month_precision",
+      "path": "tests/test_front_milestone2.py",
+      "status": "active",
+      "reason": "Month-precision numeric claim mapping regression; synthetic only",
+      "profile": "default_acceptance",
+      "profile_reason": "New regression fixture for owner-authorized strict date mapping."
+    },
+    {
+      "id": "test_front_milestone2.FrontM2.test_month_mapping_rejects_lost_or_wrong_precision",
+      "path": "tests/test_front_milestone2.py",
+      "status": "active",
+      "reason": "Month-precision numeric claim mapping regression; synthetic only",
+      "profile": "default_acceptance",
+      "profile_reason": "New regression fixture for owner-authorized strict date mapping."
+    },
+    {
+      "id": "test_front_milestone2.FrontM2.test_month_name_source_literal_extraction",
+      "path": "tests/test_front_milestone2.py",
+      "status": "active",
+      "reason": "Month-precision numeric claim mapping regression; synthetic only",
+      "profile": "default_acceptance",
+      "profile_reason": "New regression fixture for owner-authorized strict date mapping."
+    },
+    {
+      "id": "test_front_milestone2.FrontM2.test_month_source_literal_quarter_conflict_rejected",
+      "path": "tests/test_front_milestone2.py",
+      "status": "active",
+      "reason": "Month-precision numeric claim mapping regression; synthetic only",
+      "profile": "default_acceptance",
+      "profile_reason": "New regression fixture for owner-authorized strict date mapping."
+    },
+    {
       "id": "test_front_milestone2.FrontM2.test_percentage_unit_required",
       "path": "tests/test_front_milestone2.py",
       "status": "active",

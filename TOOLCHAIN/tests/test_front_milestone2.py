@@ -139,6 +139,25 @@ class FrontM2(unittest.TestCase):
  def test_invalid_iso_date_rejected(self):
   c=claim();c['text']='It happened in 1929-19.';c['quantities'][0].update(type='date',source_literal='1929-19',value='1929-19',date='1929-19',unit=None)
   with self.assertRaises(ValueError):self.ledger(c)
+ def month_date_report(self,text):
+  c=claim();c['text']='The peak was 1929-08.';c['quantities'][0].update(type='date',source_literal='1929-08',value='1929-08',date='1929-08',unit=None)
+  self.ledger(c);s=draft_spec();s['beats'][0]['chunks'][0][0]['text']='The peak was '+text+'.';s['beats'][0]['chunks'][0][0]['visual_words']=[0]
+  config=C.project(self.root);raw,rows,_=T.render(s,config['run_key']);return T.assess(self.root,config,s,raw,rows)
+ def test_month_name_matches_month_precision(self):
+  for text in ('August 1929','August 1929 (1929Q3)','1929-08'):
+   with self.subTest(text=text):
+    report=self.month_date_report(text);self.assertFalse(report['errors'],report['errors'])
+ def test_month_mapping_rejects_lost_or_wrong_precision(self):
+  for text in ('1929','September 1929','August 1930','August 1929 (1929Q4)','August 1929 (1930Q3)'):
+   with self.subTest(text=text):
+    report=self.month_date_report(text);self.assertTrue(any('numeric claim not mapped' in e for e in report['errors']),report)
+ def test_month_name_source_literal_extraction(self):
+  for text in ('August 1929','August 1929 (1929Q3)'):
+   with self.subTest(text=text):
+    rows=Q.candidates(text);self.assertEqual([(r['literal'],r['value'],r['type'],r['date']) for r in rows],[(text,'1929-08','date','1929-08')])
+ def test_month_source_literal_quarter_conflict_rejected(self):
+  c=claim();c['text']='The peak was August 1929 (1929Q4).';c['quantities'][0].update(type='date',source_literal='August 1929 (1929Q4)',value='1929-08',date='1929-08',unit=None)
+  with self.assertRaises(ValueError):self.ledger(c)
  def test_percentage_unit_required(self):
   c=claim();c['text']='It reached 50%.';c['quantities'][0].update(type='percentage',source_literal='50%',unit='dollars')
   with self.assertRaises(ValueError):self.ledger(c)
