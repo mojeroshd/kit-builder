@@ -287,3 +287,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L281 (kit,studio,asset-availability,text-lock): A bounded asset-search NOT_FOUND was treated as mandatory shot revision even after a directly verified source candidate had been identified.
 - L282 (studio,v31,adapter): A consumer-verified v3.1 handoff failed Studio staging on plain timeline, text, photo and document intent markers despite otherwise valid sentence-bound availability.
 - L283 (studio,render,text-fit): A private opening sample improved a previously clipped line, yet a same-font diagnostic of its proportional text-fit calculation still exceeded the assigned box.
+- L284 (publication,claims,validation): Three publication angles all passed the supported-claim check while sharing the same primary claim.

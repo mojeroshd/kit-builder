@@ -1,0 +1,673 @@
+{
+  "beats": [
+    {
+      "chunks": [
+        [
+          {
+            "attribution": false,
+            "claim_ids": [
+              "C1"
+            ],
+            "kind": "factual",
+            "logic": "hook",
+            "sentence_id": "S001",
+            "text": "The American economy had already reached its peak before the stock market crash.",
+            "visual_words": [
+              0,
+              9
+            ]
+          },
+          {
+            "attribution": false,
+            "claim_ids": [
+              "C1"
+            ],
+            "kind": "factual",
+            "logic": "context",
+            "sentence_id": "S002",
+            "text": "That timing changes a familiar question about what happened to money during the crisis.",
+            "visual_words": [
+              0,
+              9
+            ]
+          },
+          {
+            "attribution": false,
+            "claim_ids": [
+              "C2",
+              "C3",
+              "C5"
+            ],
+            "kind": "factual",
+            "logic": "context",
+            "sentence_id": "S003",
+            "text": "A market price, a loan to a broker, and a bank deposit are different things.",
+            "visual_words": [
+              0,
+              9
+            ]
+          },
+          {
+            "attribution": false,
+            "claim_ids": [
+              "C2",
+              "C3"
+            ],
+            "kind": "explanation",
+            "logic": "but",
+            "sentence_id": "S004",
+            "text": "Mixing them together can turn a financial disaster into a misleading story about where every dollar went.",
+            "visual_words": [
+              0,
+              9
+            ]
+          },
+          {
+            "attribution": false,
+            "claim_ids": [
+              "C2",
+              "C3",
+              "C4",
+              "C5"
+            ],
+            "kind": "factual",
+            "logic": "context",
+            "sentence_id": "S005",
+            "text": "We will follow the available records from market value to credit and then to the banking crisis.",
+            "visual_words": [
+              0,
+              9
+            ]
+          },
+          {
+            "attribution": false,
+            "claim_ids": [
+              "C1"
+            ],
+            "kind": "factual",
+            "logic": "context",
+            "sentence_id": "S006",
+            "text": "The answer begins before the most famous days of the crash, in the business-cycle record.",
+            "visual_words": [
+              0,
+              9
+            ]
+          },
+          {
+            "attribution": false,
+            "claim_ids": [
+              "C1"
+            ],
+            "kind": "factual",
+            "logic": "context",
+            "sentence_id": "S007",
+            "text": "The National Bureau of Economic Research dates the American business-cycle peak to August 1929.",
+            "visual_words": [
+              0,
+              9
+            ]
+          },
+          {
+            "attribution": false,
+            "claim_ids": [
+              "C1"
+            ],
+            "kind": "explanation",
+            "logic": "therefore",
+            "sentence_id": "S008",
+            "text": "Its dating convention places the beginning of a recession in the month after a peak.",
+            "visual_words": [
+              0,
+              9
+            ]
+          },
+          {
+            "attribution": false,
+            "claim_ids": [
+              "C1",
+              "C3",
+              "C4"
+            ],
+            "kind": "explanation",
+            "logic": "payoff",
+            "sentence_id": "S009",
+            "text": "The downturn therefore predates the late-October financial upheaval rather than starting with it.",
+            "visual_words": [
+              0,
+              9
+            ]
+          },
+          {
+            "attribution": false,
+            "claim_ids": [
+              "C1"
+            ],
+            "kind": "factual",
+            "logic": "context",
+            "sentence_id": "S010",
+            "text": "That chronology does not measure how much worse the crash made the downturn afterward.",
+            "visual_words": [
+              0,
+              9
+            ]
+          }
+        ]
+      ],
+      "title": "The missing distinction"
+    },
+    {
+      "chunks": [
+        [
+          {
+            "attribution": false,
+            "claim_ids": [
+              "C2"
+            ],
+            "kind": "question",
+            "logic": "rehook",
+            "sentence_id": "S011",
+            "text": "The next distinction is about scale: what was the market worth, and what had investors borrowed?",
+            "visual_words": [
+              0,
+              9
+            ]
+          },
+          {
+            "attribution": false,
+            "claim_ids": [
+              "C2"
+            ],
+            "kind": "factual",
+            "logic": "context",
+            "sentence_id": "S012",
+            "text": "Researchers estimate American stock market value at about US$126 billion at the beginning of 1929-10.",
+            "visual_words": [
+              0,
+              9
+            ]
+          },
+          {
+            "attribution": false,
+            "claim_ids": [
+              "C2"
+            ],
+            "kind": "factual",
+            "logic": "context",
+            "sentence_id": "S013",
+            "text": "They estimate margin loans against stocks at about US$22.1 billion at the end of 1929-09.",
+            "visual_words": [
+              0,
+              9
+            ]
+          },
+          {
+            "attribution": false,
+            "claim_ids": [
+              "C2"
+            ],
+            "kind": "explanation",
+            "logic": "therefore",
+            "sentence_id": "S014",
+            "text": "These are related numbers, but they describe different things in the financial system.",
+            "visual_words": [
+              0,
+              9
+            ]
+          },
+          {
+            "attribution": false,
+            "claim_ids": [
+              "C2"
+            ],
+            "kind": "factual",
+            "logic": "context",
+            "sentence_id": "S015",
+            "text": "Market capitalization is an estimated value for stocks, not a count of outstanding margin loans.",
+            "visual_words": [
+              0,
+              9
+            ]
+          },
+          {
+            "attribution": false,
+            "claim_ids": [
+              "C2"
+            ],
+            "kind": "explanation",
+            "logic": "payoff",
+            "sentence_id": "S016",
+            "text": "The loan estimate is substantially smaller than the researchers estimate of the overall stock market.",
+            "visual_words": [
+              0,
+              9
+            ]
+          },
+          {
+            "attribution": false,
+            "claim_ids": [
+              "C2"
+            ],
+            "kind": "explanation",
+            "logic": "but",
+            "sentence_id": "S017",
+            "text": "Neither figure tells us the borrowing percentage on every investor account or every individual purchase.",
+            "visual_words": [
+              0,
+              9
+            ]
+          },
+          {
+            "attribution": false,
+            "claim_ids": [
+              "C2"
+            ],
+            "kind": "factual",
+            "logic": "context",
+            "sentence_id": "S018",
+            "text": "Some of the loan data may also include borrowing backed by bonds rather than stocks alone.",
+            "visual_words": [
+              0,
+              9
+            ]
+          },
+          {
+            "attribution": false,
+            "claim_ids": [
+              "C2"
+            ],
+            "kind": "factual",
+            "logic": "context",
+            "sentence_id": "S019",
+            "text": "The market valuation itself is an estimate, so its precision has limits as well.",
+            "visual_words": [
+              0,
+              9
+            ]
+          },
+          {
+            "attribution": false,
+            "claim_ids": [
+              "C2"
+            ],
+            "kind": "explanation",
+            "logic": "payoff",
+            "sentence_id": "S020",
+            "text": "That means the comparison is evidence about aggregate scale, not a complete audit of every portfolio.",
+            "visual_words": [
+              0,
+              9
+            ]
+          }
+        ]
+      ],
+      "title": "Market value and credit"
+    },
+    {
+      "chunks": [
+        [
+          {
+            "attribution": false,
+            "claim_ids": [
+              "C3"
+            ],
+            "kind": "explanation",
+            "logic": "rehook",
+            "sentence_id": "S021",
+            "text": "What happened to broker credit as the crisis unfolded is recorded in a contemporary Federal Reserve report.",
+            "visual_words": [
+              0,
+              9
+            ]
+          },
+          {
+            "attribution": false,
+            "claim_ids": [
+              "C3"
+            ],
+            "kind": "factual",
+            "logic": "context",
+            "sentence_id": "S022",
+            "text": "For 1929-10, it reports that loans to brokers from nonbank lenders fell by US$2 billion.",
+            "visual_words": [
+              0,
+              9
+            ]
+          },
+          {
+            "attribution": false,
+            "claim_ids": [
+              "C3"
+            ],
+            "kind": "factual",
+            "logic": "context",
+            "sentence_id": "S023",
+            "text": "Over the same month, New York City banks increased their own broker loans by US$1 billion.",
+            "visual_words": [
+              0,
+              9
+            ]
+          },
+          {
+            "attribution": false,
+            "claim_ids": [
+              "C3"
+            ],
+            "kind": "explanation",
+            "logic": "therefore",
+            "sentence_id": "S024",
+            "text": "The report separates these lenders rather than treating all credit as a single undifferentiated pot.",
+            "visual_words": [
+              0,
+              9
+            ]
+          },
+          {
+            "attribution": false,
+            "claim_ids": [
+              "C3"
+            ],
+            "kind": "explanation",
+            "logic": "but",
+            "sentence_id": "S025",
+            "text": "Those changes occurred over the whole month, not necessarily on a single trading day.",
+            "visual_words": [
+              0,
+              9
+            ]
+          },
+          {
+            "attribution": false,
+            "claim_ids": [
+              "C3"
+            ],
+            "kind": "factual",
+            "logic": "context",
+            "sentence_id": "S026",
+            "text": "The report does not prove that each dollar leaving nonbank lenders went directly into bank loans.",
+            "visual_words": [
+              0,
+              9
+            ]
+          },
+          {
+            "attribution": false,
+            "claim_ids": [
+              "C3"
+            ],
+            "kind": "factual",
+            "logic": "context",
+            "sentence_id": "S027",
+            "text": "It also does not identify each seller or establish the exact trigger behind every transaction.",
+            "visual_words": [
+              0,
+              9
+            ]
+          },
+          {
+            "attribution": false,
+            "claim_ids": [
+              "C4"
+            ],
+            "kind": "factual",
+            "logic": "context",
+            "sentence_id": "S028",
+            "text": "During the crisis week, the New York Fed also reported actions involving member banks and government securities.",
+            "visual_words": [
+              0,
+              9
+            ]
+          },
+          {
+            "attribution": false,
+            "claim_ids": [
+              "C4"
+            ],
+            "kind": "factual",
+            "logic": "context",
+            "sentence_id": "S029",
+            "text": "Its discounts to member banks increased by US$150 million during that week.",
+            "visual_words": [
+              0,
+              9
+            ]
+          },
+          {
+            "attribution": false,
+            "claim_ids": [
+              "C4"
+            ],
+            "kind": "factual",
+            "logic": "context",
+            "sentence_id": "S030",
+            "text": "It also bought US$150 million of government securities in the open market.",
+            "visual_words": [
+              0,
+              9
+            ]
+          },
+          {
+            "attribution": false,
+            "claim_ids": [
+              "C4"
+            ],
+            "kind": "explanation",
+            "logic": "payoff",
+            "sentence_id": "S031",
+            "text": "These documented actions distinguish an actual intervention from a claim that nothing happened at all.",
+            "visual_words": [
+              0,
+              9
+            ]
+          },
+          {
+            "attribution": false,
+            "claim_ids": [
+              "C4"
+            ],
+            "kind": "explanation",
+            "logic": "but",
+            "sentence_id": "S032",
+            "text": "But those actions alone do not settle whether subsequent policy was adequate or how much damage remained.",
+            "visual_words": [
+              0,
+              9
+            ]
+          }
+        ]
+      ],
+      "title": "Credit shifts"
+    },
+    {
+      "chunks": [
+        [
+          {
+            "attribution": false,
+            "claim_ids": [
+              "C3",
+              "C5"
+            ],
+            "kind": "explanation",
+            "logic": "rehook",
+            "sentence_id": "S033",
+            "text": "The next major chapter is not the same event as the initial market turmoil.",
+            "visual_words": [
+              0,
+              9
+            ]
+          },
+          {
+            "attribution": false,
+            "claim_ids": [
+              "C5"
+            ],
+            "kind": "factual",
+            "logic": "context",
+            "sentence_id": "S034",
+            "text": "Federal Reserve History places a series of commercial-bank crises in 1930-11.",
+            "visual_words": [
+              0,
+              9
+            ]
+          },
+          {
+            "attribution": false,
+            "claim_ids": [
+              "C5"
+            ],
+            "kind": "factual",
+            "logic": "context",
+            "sentence_id": "S035",
+            "text": "Its account describes these crises as a worsening of a recession that was already underway.",
+            "visual_words": [
+              0,
+              9
+            ]
+          },
+          {
+            "attribution": false,
+            "claim_ids": [
+              "C5"
+            ],
+            "kind": "factual",
+            "logic": "context",
+            "sentence_id": "S036",
+            "text": "Bank of United States ceased operations on 1930-12-11, according to that account.",
+            "visual_words": [
+              0,
+              9
+            ]
+          },
+          {
+            "attribution": false,
+            "claim_ids": [
+              "C2",
+              "C5"
+            ],
+            "kind": "explanation",
+            "logic": "therefore",
+            "sentence_id": "S037",
+            "text": "That is a bank closure, not the same measurement as the value of the stock market.",
+            "visual_words": [
+              0,
+              9
+            ]
+          },
+          {
+            "attribution": false,
+            "claim_ids": [
+              "C5"
+            ],
+            "kind": "explanation",
+            "logic": "but",
+            "sentence_id": "S038",
+            "text": "Nor is a later bank crisis proof that no bank had failed before that date.",
+            "visual_words": [
+              0,
+              9
+            ]
+          },
+          {
+            "attribution": false,
+            "claim_ids": [
+              "C5"
+            ],
+            "kind": "factual",
+            "logic": "context",
+            "sentence_id": "S039",
+            "text": "The available records do not show that the market crash was the sole cause of those later failures.",
+            "visual_words": [
+              0,
+              9
+            ]
+          },
+          {
+            "attribution": false,
+            "claim_ids": [
+              "C1",
+              "C2",
+              "C3",
+              "C5"
+            ],
+            "kind": "factual",
+            "logic": "context",
+            "sentence_id": "S040",
+            "text": "The record supports separate answers: an earlier downturn, different loan totals, and later banking crises.",
+            "visual_words": [
+              0,
+              9
+            ]
+          },
+          {
+            "attribution": false,
+            "claim_ids": [
+              "C2",
+              "C3",
+              "C5"
+            ],
+            "kind": "factual",
+            "logic": "context",
+            "sentence_id": "S041",
+            "text": "It does not give us a complete ledger naming everyone who lost, gained, or made each decision.",
+            "visual_words": [
+              0,
+              9
+            ]
+          },
+          {
+            "attribution": false,
+            "claim_ids": [
+              "C1",
+              "C2",
+              "C3",
+              "C4",
+              "C5"
+            ],
+            "kind": "explanation",
+            "logic": "payoff",
+            "sentence_id": "S042",
+            "text": "Keeping value, debt, and bank failure separate is how we avoid turning uncertainty into a false answer.",
+            "visual_words": [
+              0,
+              9
+            ]
+          }
+        ]
+      ],
+      "title": "A different banking crisis"
+    }
+  ],
+  "editorial": {
+    "causal_answer": "The chronology and credit records distinguish events; they do not prove a sole cause or a dollar-for-dollar transfer.",
+    "loops": [
+      {
+        "close": "S042",
+        "open": "S002"
+      }
+    ],
+    "promise": "Follow the documented distinction between market value, broker credit and later bank failures.",
+    "promise_sentence": "S005",
+    "spine": {
+      "who_bore_cost": {
+        "limitation": "A bank closure is documented, not a complete depositor loss accounting.",
+        "sentence_id": "S036"
+      },
+      "who_paid": {
+        "limitation": "New York banks increased broker loans; aggregate loans are not final losses.",
+        "sentence_id": "S023"
+      },
+      "who_profited": {
+        "limitation": "Individual beneficiaries and net profits are not identified in these sources.",
+        "sentence_id": "S041"
+      }
+    },
+    "strongest_hook_claim_id": "C1"
+  },
+  "producer_id": "kitbuilder_ai",
+  "revision": "E1_R2_fullprep",
+  "speech_metadata": {
+    "delivery_notes": "Clear and conversational; numbers and dates require owner speech review.",
+    "style": "Investigative, conversational",
+    "voice": "Charon"
+  },
+  "title": "The 1929 Crash: Market Value, Debt, and the Banks"
+}

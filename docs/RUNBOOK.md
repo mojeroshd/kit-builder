@@ -2,6 +2,19 @@
 
 # Episode runbook
 
+## Route at a glance
+
+1. **Topic and brief — owner stop: yes.** Select a supported topic and approve its scoped research packet: [v3.1 topic gate](#new-project-v31-gates).
+2. **Research and claims — owner stop: no additional stop.** Execute only within that receipt and caps, then bind evidence: [v3.1 route](#new-project-v31-gates).
+3. **Studio availability — owner stop: no.** Check real visual candidates and rights before script review: [pre-Text Lock](#pre-text-lock-asset-availability).
+4. **Script and Text Lock — owner stop: yes.** Review the exact narration, intents, sources and scope: [v3.1 gates](#new-project-v31-gates).
+5. **Audio and listening — owner stop: yes, for listening.** Run only the approved bounded plan and review the actual sound: [v3.1 gates](#new-project-v31-gates).
+6. **Verified private handoff — owner stop: no additional stop.** Export under the actual listening receipt: [v3.1 gates](#new-project-v31-gates).
+7. **Studio render and final video — owner stop: yes, for that exact video.** Follow [Studio](#studio) and its linked render route; review the actual output: [video review](#video-review-every-render).
+8. **Private publication draft — owner stop: no.** Use actual accepted video, captions and evidence: [Studio and publication](#studio). Public publication is outside this route and requires gate 5 in [owner-message formats](#owner-message-formats).
+
+Fresh-agent attachments, only when needed and unavailable: setup token, Gemini and Groq key files for approved provider work, and the applicable owner-supplied media and private receipts. See [checkpoint and restore](#restore-and-fresh-consent) and [Studio](#studio); never record credential fingerprints.
+
 On any stop, search docs/FRICTION_LOG.md by the verbatim error first.
 
 Run the route view at episode start and before every owner gate.
