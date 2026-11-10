@@ -1,5 +1,5 @@
 Exact same-main extended comparison: 91 identical failure/error identities; 0 added; 0 removed. Not a passing suite.
-Baseline Kit main 043c9c110bc944d9733a7d68feaedd961dd22952; branch before final module pin update.
+Fresh post-source-pin comparison (branch run started at d016fdd; lesson-only commit 93df7f4 was created during the run): baseline Kit main 043c9c110bc944d9733a7d68feaedd961dd22952 (1444 run, 2 failures, 89 errors, 0 skipped); branch (1481 run, 2 failures, 89 errors, 0 skipped). 91 full identities matched, 0 added, 0 removed. An initial improperly provisioned baseline was discarded and rerun with the bootstrap-linked test-deps; neither extended run is a passing suite.
 
 tests/test_adaptive_duration_v17.py | ERROR | test_audio_import_planning_blocks_before_runtime_or_secret_access (test_adaptive_duration_v17.AdaptiveDuration.test_audio_import_planning_blocks_before_runtime_or_secret_access)
 tests/test_adaptive_duration_v17.py | ERROR | test_both_exported_roles_have_same_code_and_policy (test_adaptive_duration_v17.AdaptiveDuration.test_both_exported_roles_have_same_code_and_policy)
