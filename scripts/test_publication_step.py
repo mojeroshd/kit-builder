@@ -46,12 +46,25 @@ class LockedNarrationTests(unittest.TestCase):
 
 class MetadataTests(unittest.TestCase):
     def setUp(self):
-        self.claims = {'C1': {'evidence_status': 'SUPPORTED'}}
+        self.claims = {f'C{i}': {'evidence_status': 'SUPPORTED'} for i in range(1, 4)}
         self.shots = [{'shot_id': 'A', 'start_frame': 0, 'end_frame': 300}, {'shot_id': 'B', 'start_frame': 300, 'end_frame': 600}, {'shot_id': 'C', 'start_frame': 600, 'end_frame': 900}]
-        self.draft = {'recommendation': 1, 'angles': [{'angle': str(i), 'title': f'Title {i}', 'prompt': f'Image {i}; 16:9, no photoreal identifiable real people, no fake documents', 'claim_ids': ['C1']} for i in range(3)], 'description_parts': [{'text': 'Supported hook and summary', 'claim_ids': ['C1']}], 'sources': ['https://example.org/source'], 'image_credits': ['example private credit'], 'chapters': [{'shot_id': x, 'title': x, 'claim_ids': ['C1']} for x in 'ABC'], 'tags': ['one tag', 'two'], 'pinned_question': {'text': 'What happened?', 'claim_ids': ['C1']}}
+        self.draft = {'recommendation': 1, 'angles': [{'angle': str(i), 'title': f'Title {i}', 'prompt': f'Image {i}; 16:9, no photoreal identifiable real people, no fake documents', 'claim_ids': [f'C{i+1}']} for i in range(3)], 'description_parts': [{'text': 'Supported hook and summary', 'claim_ids': ['C1']}], 'sources': ['https://example.org/source'], 'image_credits': ['example private credit'], 'chapters': [{'shot_id': x, 'title': x, 'claim_ids': ['C1']} for x in 'ABC'], 'tags': ['one tag', 'two'], 'pinned_question': {'text': 'What happened?', 'claim_ids': ['C1']}}
     def test_green(self):
         self.assertIn('PRIVATE TEST DRAFT', pub.validate_metadata(self.draft, self.claims, self.shots, 30))
+    def test_distinct_primary_claims_accepted(self):
+        self.claims.update({'C2': {'evidence_status': 'SUPPORTED'}, 'C3': {'evidence_status': 'SUPPORTED'}})
+        for angle, claim in zip(self.draft['angles'], ('C1', 'C2', 'C3')):
+            angle['claim_ids'] = [claim, 'C1'] if claim != 'C1' else ['C1']
+        self.assertIn('PRIVATE TEST DRAFT', pub.validate_metadata(self.draft, self.claims, self.shots, 30))
+    def test_duplicate_primary_claims_rejected(self):
+        self.claims.update({'C2': {'evidence_status': 'SUPPORTED'}, 'C3': {'evidence_status': 'SUPPORTED'}})
+        self.draft['angles'][0]['claim_ids'] = ['C1', 'C2']
+        self.draft['angles'][1]['claim_ids'] = ['C1', 'C3']
+        self.draft['angles'][2]['claim_ids'] = ['C3']
+        with self.assertRaisesRegex(ValueError, 'distinct primary'):
+            pub.validate_metadata(self.draft, self.claims, self.shots, 30)
     def test_unsupported_hook(self):
+        self.claims['C2']['evidence_status'] = 'UNSUPPORTED'
         self.draft['angles'][0]['claim_ids'] = ['C2']
         with self.assertRaisesRegex(ValueError, 'SUPPORTED'): pub.validate_metadata(self.draft, self.claims, self.shots, 30)
     def test_duplicate_title(self):

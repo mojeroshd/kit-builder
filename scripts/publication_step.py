@@ -77,6 +77,8 @@ def validate_metadata(draft, claims, shots, fps):
         if not isinstance(thumbnail_text, str) or len(thumbnail_text.split()) > 3:
             raise ValueError('thumbnail text exceeds three words')
         titles.add(title.casefold()); prompts.add(prompt.casefold()); names.add(name.casefold())
+    if len({angle['claim_ids'][0] for angle in angles}) != 3:
+        raise ValueError('three distinct primary SUPPORTED claims required')
     if len(titles) != 3 or len(prompts) != 3 or len(names) != 3:
         raise ValueError('duplicate angle, title or prompt')
     parts = draft.get('description_parts')
@@ -222,7 +224,7 @@ def run():
         mode = 'FULL-EPISODE SRT IS A SYNTHETIC FIXTURE — NOT A RELEASE SUBTITLE' if args.fixture else 'Studio release provenance must be independently verified against the downloaded release and checksum manifest.'
         lines = ['# Private publication draft', '', 'NEVER PUBLISHED. ' + mode, '']
         for i,a in enumerate(authored['angles'], 1):
-            lines += [f'## {i}. {a["angle"]}' + (' — recommended' if i == authored['recommendation'] else ''), '', '**Title:** ' + a['title'], '', '**Nano Banana prompt:** ' + a['prompt'], '', '**Optional thumbnail text:** ' + (a.get('thumbnail_text') or '(none)'), '', '**Supported claim IDs:** ' + ', '.join(a['claim_ids']), '']
+            lines += [f'## {i}. {a["angle"]}' + (' — recommended' if i == authored['recommendation'] else ''), '', '**Title:** ' + a['title'], '', '**Nano Banana prompt:** ' + a['prompt'], '', '**Optional thumbnail text:** ' + (a.get('thumbnail_text') or '(none)'), '', '**Primary supported claim:** ' + a['claim_ids'][0] + '; **all supported claim IDs:** ' + ', '.join(a['claim_ids']), '']
         lines += ['## Description', '', desc, '', '## Tags', '', ', '.join(authored['tags']), '', '## Pinned-comment question', '', authored['pinned_question']['text'], '', 'Structural claim-ID checks do not prove editorial truth, image-title complementarity, visual quality, rights, video acceptance or public approval.', '']
         (temp/'draft.md').write_text('\n'.join(lines), encoding='utf-8')
         (temp/'captions.srt').write_bytes(srt)
