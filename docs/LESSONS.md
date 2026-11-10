@@ -289,3 +289,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L283 (studio,render,text-fit): A private opening sample improved a previously clipped line, yet a same-font diagnostic of its proportional text-fit calculation still exceeded the assigned box.
 - L284 (publication,claims,validation): Three publication angles all passed the supported-claim check while sharing the same primary claim.
 - L285 (research,cli,fixtures): A new research CLI route passed in-process fixtures but failed in a fresh CLI process with a missing yt_outlier module.
+- L286 (research,discovery,relevance): A broad financial-history discovery run yielded reliable video outliers whose subjects or formats did not all fit the US investigative-history channel.
