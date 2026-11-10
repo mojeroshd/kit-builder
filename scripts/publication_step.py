@@ -1,0 +1,243 @@
+#!/usr/bin/env python3
+"""Offline helpers for private publication drafts; never generates subtitle timing."""
+import re
+
+_TIMESTAMP = re.compile(r'^(\d{2}):(\d{2}):(\d{2}),(\d{3})$')
+
+def _timestamp(value):
+    match = _TIMESTAMP.fullmatch(value)
+    if not match:
+        raise ValueError('bad timestamp: ' + value)
+    hours, minutes, seconds, millis = map(int, match.groups())
+    if minutes > 59 or seconds > 59:
+        raise ValueError('bad timestamp: ' + value)
+    return ((hours * 60 + minutes) * 60 + seconds) * 1000 + millis
+
+def validate_srt(data, narration):
+    try:
+        text = data.decode('utf-8')
+    except UnicodeDecodeError as exc:
+        raise ValueError('SRT must be UTF-8') from exc
+    text = text.replace('\r\n', '\n')
+    if '\r' in text or not text.strip():
+        raise ValueError('invalid SRT structure')
+    blocks = re.split(r'\n\s*\n', text.strip())
+    words, previous_end = [], 0
+    for expected, block in enumerate(blocks, 1):
+        lines = block.split('\n')
+        if len(lines) < 3 or lines[0] != str(expected):
+            raise ValueError('SRT sequence/index or structure invalid')
+        if len(lines[2:]) not in (1, 2) or any(not line.strip() for line in lines[2:]):
+            raise ValueError('SRT cue requires one or two nonempty lines')
+        parts = lines[1].split(' --> ')
+        if len(parts) != 2:
+            raise ValueError('bad timestamp range')
+        start, end = map(_timestamp, parts)
+        if start < previous_end:
+            raise ValueError('SRT cue overlap or nonmonotonic time')
+        if end <= start:
+            raise ValueError('SRT cue end must follow start')
+        previous_end = end
+        words.extend(' '.join(lines[2:]).split())
+    if words != narration.split():
+        raise ValueError('SRT text differs from locked narration')
+    return len(blocks)
+
+def check_claims(ids, ledger):
+    if not isinstance(ids, list) or not ids or any(not isinstance(x, str) for x in ids):
+        raise ValueError('claim IDs required for each factual hook')
+    if len(ids) != len(set(ids)):
+        raise ValueError('duplicate claim ID')
+    for claim_id in ids:
+        if claim_id not in ledger or ledger[claim_id].get('evidence_status') != 'SUPPORTED':
+            raise ValueError('claim is not SUPPORTED: ' + claim_id)
+
+# Video API field limits: https://developers.google.com/youtube/v3/docs/videos
+# Thumbnail guidance: https://support.google.com/youtube/answer/72431?hl=en
+# Chapter requirements: https://support.google.com/youtube/answer/9884579?hl=en
+# API media types and upload size: https://developers.google.com/youtube/data/reference/rest/v3/thumbnails/set
+
+def validate_metadata(draft, claims, shots, fps):
+    angles = draft.get('angles')
+    if not isinstance(angles, list) or len(angles) != 3:
+        raise ValueError('exactly three angles required')
+    if draft.get('recommendation') not in (1, 2, 3):
+        raise ValueError('recommendation must be 1, 2 or 3')
+    titles, prompts, names = set(), set(), set()
+    for angle in angles:
+        check_claims(angle.get('claim_ids'), claims)
+        title, prompt, name = (angle.get(k, '') for k in ('title', 'prompt', 'angle'))
+        if not all(isinstance(x, str) and x.strip() for x in (title, prompt, name)):
+            raise ValueError('angle, title and prompt required')
+        if len(title) > 100 or any(c in title for c in '<>'):
+            raise ValueError('title violates YouTube limits')
+        if not all(x in prompt.lower() for x in ('16:9', 'no photoreal identifiable real people', 'no fake documents')):
+            raise ValueError('prompt must state 16:9 and safety exclusions')
+        thumbnail_text = angle.get('thumbnail_text', '')
+        if not isinstance(thumbnail_text, str) or len(thumbnail_text.split()) > 3:
+            raise ValueError('thumbnail text exceeds three words')
+        titles.add(title.casefold()); prompts.add(prompt.casefold()); names.add(name.casefold())
+    if len(titles) != 3 or len(prompts) != 3 or len(names) != 3:
+        raise ValueError('duplicate angle, title or prompt')
+    parts = draft.get('description_parts')
+    if not isinstance(parts, list) or not parts:
+        raise ValueError('description parts required')
+    for part in parts:
+        if not isinstance(part.get('text'), str) or not part['text'].strip():
+            raise ValueError('description text required')
+        check_claims(part.get('claim_ids'), claims)
+    question = draft.get('pinned_question', {})
+    if not isinstance(question.get('text'), str) or not question['text'].strip().endswith('?'):
+        raise ValueError('pinned question required')
+    check_claims(question.get('claim_ids'), claims)
+    sources, credits, chapters, tags = (draft.get(k) for k in ('sources', 'image_credits', 'chapters', 'tags'))
+    if not isinstance(sources, list) or not sources or any(not isinstance(x, str) or not x.startswith('https://') for x in sources):
+        raise ValueError('HTTPS source URLs required')
+    if not isinstance(credits, list) or not credits or any(not isinstance(x, str) or not x.strip() for x in credits):
+        raise ValueError('image credits required')
+    if not isinstance(chapters, list) or len(chapters) < 3:
+        raise ValueError('at least three chapters required')
+    indexes = {x['shot_id']: x['start_frame'] for x in shots}
+    starts = []
+    for chapter in chapters:
+        if chapter.get('shot_id') not in indexes or not isinstance(chapter.get('title'), str) or not chapter['title'].strip():
+            raise ValueError('chapter must name an actual shot and title')
+        starts.append(indexes[chapter['shot_id']] // fps)
+        check_claims(chapter.get('claim_ids'), claims)
+    if starts[0] != 0 or any(b - a < 10 for a,b in zip(starts, starts[1:])) or shots[-1]['end_frame'] // fps - starts[-1] < 10:
+        raise ValueError('chapters must start at zero and each last at least 10 seconds of the handoff')
+    if not isinstance(tags, list) or not tags or any(not isinstance(t, str) or not t.strip() or ',' in t for t in tags):
+        raise ValueError('invalid tags')
+    if sum(len(t) + (2 if ' ' in t else 0) for t in tags) + len(tags) - 1 > 500:
+        raise ValueError('tags exceed YouTube 500-character limit')
+    def clock(n): return f'{n//60}:{n%60:02d}'
+    desc = '\n\n'.join(x['text'] for x in parts) + '\n\nSources:\n' + '\n'.join(sources) + '\n\nImage credits:\n' + '\n'.join(credits) + '\n\nChapters:\n' + '\n'.join(clock(n) + ' ' + c['title'] for n,c in zip(starts,chapters)) + '\n\nPRIVATE TEST DRAFT: Never published. Rights and final-video and publication approval remain unverified.'
+    if len(desc.encode('utf-8')) > 5000 or any(c in desc for c in '<>'):
+        raise ValueError('description violates YouTube limits')
+    return desc
+
+def validate_owner_image(path):
+    from pathlib import Path
+    from PIL import Image
+    path = Path(path)
+    if not path.is_file() or path.is_symlink():
+        raise ValueError('unsafe or missing image')
+    size = path.stat().st_size
+    if size > 2_000_000:
+        raise ValueError('image exceeds owner maximum of 2 MB')
+    with Image.open(path) as image:
+        image.verify()
+    with Image.open(path) as image:
+        fmt, width, height = image.format, image.width, image.height
+        exif = image.getexif()
+        # EXIF PixelX/YDimension can be stale after editing. Smaller declared
+        # pixel dimensions are a detectable discrepancy, not proof of origin.
+        dimensions = [exif]
+        if 0x8769 in exif:
+            dimensions.append(exif.get_ifd(0x8769))
+        for tags in dimensions:
+            x, y = tags.get(40962), tags.get(40963)
+            if isinstance(x, int) and isinstance(y, int) and x > 0 and y > 0 and (x < width or y < height):
+                raise ValueError('smaller EXIF pixel dimensions: possible enlargement or stale metadata')
+    if fmt not in ('JPEG', 'PNG') or width < 1280 or height < 720 or abs(width * 9 - height * 16) > height * 16 * .01:
+        raise ValueError('image must be JPEG/PNG, at least 1280x720 and 16:9 within 1%')
+    return {'format': fmt, 'width': width, 'height': height, 'bytes': size,
+            'native_not_upscaled': 'unverified: image pixels and metadata cannot prove provenance'}
+
+
+def locked_narration(script_bytes, shots):
+    """Use the producer's native parser and reject divergence from the verified shots."""
+    import importlib.util, tempfile
+    from pathlib import Path
+    parser_path = Path(__file__).resolve().parents[1] / 'TOOLCHAIN/SYSTEM/scripts/python/production/parse.py'
+    spec = importlib.util.spec_from_file_location('publication_native_parser', parser_path)
+    parser = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(parser)
+    with tempfile.NamedTemporaryFile() as handle:
+        handle.write(script_bytes)
+        handle.flush()
+        parsed = parser.read_script(handle.name)
+    if parsed.errors or not parsed.chunks:
+        raise ValueError('locked-script parser rejected input')
+    narration = ' '.join(parser.spoken_stream(chunk['text']) for _, _, chunk in parsed.chunks)
+    if narration.split() != ' '.join(x['narration'] for x in shots).split():
+        raise ValueError('verified shot text differs from locked narration')
+    return narration
+
+def run():
+    import argparse, hashlib, json, os, shutil, subprocess, sys, tempfile, zipfile
+    from pathlib import Path
+    parser = argparse.ArgumentParser(description='Build an offline private publication draft; never generate subtitle timing or publish.')
+    parser.add_argument('--handoff', required=True); parser.add_argument('--ledger', required=True)
+    parser.add_argument('--authored-json', required=True); parser.add_argument('--srt', required=True)
+    parser.add_argument('--srt-sha256', required=True); parser.add_argument('--studio-release', required=True)
+    parser.add_argument('--studio-checksums', required=True); parser.add_argument('--checksums-sha256', required=True)
+    parser.add_argument('--fixture', action='store_true', help='Label a synthetic SRT fixture; never imply release provenance')
+    parser.add_argument('--owner-image', help='Optionally inspect one owner-supplied image; never generates an image')
+    parser.add_argument('--out', required=True)
+    args = parser.parse_args()
+    def read_regular(name):
+        path = Path(name)
+        if not path.is_file() or path.is_symlink(): raise ValueError('missing or unsafe file: ' + name)
+        return path.read_bytes()
+    h = lambda b: hashlib.sha256(b).hexdigest()
+    handoff = read_regular(args.handoff)
+    ledger = json.loads(read_regular(args.ledger))
+    authored = json.loads(read_regular(args.authored_json))
+    srt, sums = read_regular(args.srt), read_regular(args.studio_checksums)
+    if h(srt) != args.srt_sha256 or h(sums) != args.checksums_sha256:
+        raise ValueError('SRT or checksum manifest SHA-256 mismatch')
+    if not args.fixture and not args.studio_release.startswith('https://github.com/mojeroshd/studio/releases/tag/'):
+        raise ValueError('verified Studio release URL required')
+    name = Path(args.srt).name
+    if not args.fixture and name != 'captions.srt':
+        raise ValueError('Studio subtitle asset must be captions.srt')
+    entries = [line for line in sums.decode('utf-8').splitlines() if re.fullmatch(r'[0-9a-f]{64}  \*?' + re.escape(name), line)]
+    if len(entries) != 1 or entries[0][:64] != args.srt_sha256:
+        raise ValueError('SRT not uniquely bound by checksum manifest')
+    root = Path(__file__).resolve().parents[1]
+    result = subprocess.run([sys.executable, '-B', str(root/'TOOLCHAIN/SYSTEM/scripts/python/front_handoff_verify.py'), 'verify', args.handoff], capture_output=True, text=True, check=False)
+    if result.returncode:
+        raise ValueError('handoff verifier failed: ' + result.stderr.strip())
+    checked = json.loads(result.stdout)
+    if checked.get('zip_sha256') != h(handoff) or checked.get('status') not in ('EXPORTED', 'EXPORTED_WITH_GAPS'):
+        raise ValueError('handoff verification result is not bound to input')
+    with zipfile.ZipFile(args.handoff) as z:
+        actual = json.loads(z.read('evidence/quotes.json'))['ledger']
+        shots = json.loads(z.read('timing/shots.json'))['shots']
+        fps = json.loads(z.read('timing/timing.json'))['fps']
+        script_bytes = z.read('script/locked-script.md')
+    if ledger != actual:
+        raise ValueError('claim ledger differs from verified handoff')
+    claims = {x['claim_id']: x for x in ledger['claims']}
+    if len(claims) != len(ledger['claims']): raise ValueError('duplicate claim IDs')
+    n = validate_srt(srt, locked_narration(script_bytes, shots))
+    desc = validate_metadata(authored, claims, shots, fps)
+    image_result = validate_owner_image(args.owner_image) if args.owner_image else None
+    out = Path(args.out)
+    if out.exists() or out.is_symlink(): raise ValueError('output already exists')
+    if not out.parent.is_dir(): raise ValueError('output parent missing')
+    temp = Path(tempfile.mkdtemp(prefix='.publication-', dir=out.parent))
+    try:
+        mode = 'FULL-EPISODE SRT IS A SYNTHETIC FIXTURE — NOT A RELEASE SUBTITLE' if args.fixture else 'Studio release provenance must be independently verified against the downloaded release and checksum manifest.'
+        lines = ['# Private publication draft', '', 'NEVER PUBLISHED. ' + mode, '']
+        for i,a in enumerate(authored['angles'], 1):
+            lines += [f'## {i}. {a["angle"]}' + (' — recommended' if i == authored['recommendation'] else ''), '', '**Title:** ' + a['title'], '', '**Nano Banana prompt:** ' + a['prompt'], '', '**Optional thumbnail text:** ' + (a.get('thumbnail_text') or '(none)'), '', '**Supported claim IDs:** ' + ', '.join(a['claim_ids']), '']
+        lines += ['## Description', '', desc, '', '## Tags', '', ', '.join(authored['tags']), '', '## Pinned-comment question', '', authored['pinned_question']['text'], '', 'Structural claim-ID checks do not prove editorial truth, image-title complementarity, visual quality, rights, video acceptance or public approval.', '']
+        (temp/'draft.md').write_text('\n'.join(lines), encoding='utf-8')
+        (temp/'captions.srt').write_bytes(srt)
+        manifest = {'status':'PRIVATE_FIXTURE' if args.fixture else 'PRIVATE_DRAFT', 'handoff_sha256':h(handoff), 'ledger_sha256':h(read_regular(args.ledger)), 'authored_json_sha256':h(read_regular(args.authored_json)), 'subtitle_path':'captions.srt', 'subtitle_sha256':h(srt), 'studio_release':args.studio_release, 'studio_asset_path':name, 'studio_checksums_path':Path(args.studio_checksums).name, 'studio_checksums_sha256':h(sums), 'subtitle_cues':n, 'handoff_status':checked['status'], 'source_provenance':'fixture' if args.fixture else 'caller-supplied; independently verify release and checksums', 'not_approved_for_publication':True, 'owner_image_check': image_result}
+        (temp/'manifest.json').write_text(json.dumps(manifest, indent=2, ensure_ascii=False)+'\n',encoding='utf-8')
+        os.rename(temp, out)
+    except Exception:
+        shutil.rmtree(temp)
+        raise
+    print('PRIVATE DRAFT written:', out, '(subtitle cues:', n, ')')
+
+if __name__ == '__main__':
+    try:
+        run()
+    except (ValueError, OSError, KeyError, TypeError) as exc:
+        import sys
+        print('FAIL:', exc, file=sys.stderr)
+        raise SystemExit(2)

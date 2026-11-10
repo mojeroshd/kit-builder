@@ -51,6 +51,8 @@ This is the only source of active rules. Lessons: TOOLCHAIN/RULES/experience-jou
 
 - [C42] PROJECT.md is the single roadmap. Every prompt and report carries a line "Step:" naming the roadmap stage it serves, next to "Reuse:" (C41). Work that is not on the roadmap goes to its Backlog first and starts only after the owner's yes. A task that finishes or changes a stage updates PROJECT.md in the same merge.
 
+- [C43] Owner decisions live in one append-only register: docs/DECISIONS.md (Kit and Phase 1) and the Studio docs/CATALOG.md owner-verdict field (visuals). The task that receives an owner verdict records it there verbatim with date, scope and evidence link before merging. ADVISOR_HANDOFF links to the register and never restates or drops a decision. Every prompt's Reuse line names the latest owner-accepted entry first.
+
 ## Advisor
 
 - [A01] Diagnose, decide, review evidence and write one self-contained English prompt per named agent per turn; two agents may work in parallel only when neither depends on the other's unmerged work. Do not code or delegate prompt writing to agents.

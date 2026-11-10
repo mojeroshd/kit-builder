@@ -42,6 +42,7 @@ CLASSIFICATION = {
     'docs/evidence/handoff-v3-red/output.txt': ('data', 'historical test output'),
     'docs/TOOLCHAIN_HISTORY.md': ('history', 'Toolchain historical-location notice'),
     'docs/ADVISOR_HANDOFF.md': ('active', 'status'),
+    'docs/DECISIONS.md': ('active', 'owner decisions'),
     'docs/ADVISOR_QUEUE.md': ('history', 'historical prompt queue'),
     'docs/ADVISOR_SKILL.md': ('pointer', 'advisor entry pointer'),
     'docs/ADVISOR_START.md': ('entry', 'advisor entry'),
@@ -76,6 +77,7 @@ SOURCES = ('docs/RULES.md', 'TOOLCHAIN/RULES/experience-journal.jsonl', 'docs/AD
 ACTIVE_ROLE_PATHS = {'setup and commands': 'README.md', 'creative direction': 'docs/CHANNEL.md',
                      'contract': 'HANDOFF_SPEC.md', 'status': 'docs/ADVISOR_HANDOFF.md',
                      'pins': 'docs/BASELINES.md', 'roadmap': 'PROJECT.md',
+                     'owner decisions': 'docs/DECISIONS.md',
                      'contract version status': 'TOOLCHAIN/SYSTEM/contracts/VERSIONS.md',
                      'episode operations': 'docs/RUNBOOK.md'}
 ACTIVE_ROLES = set(ACTIVE_ROLE_PATHS)
