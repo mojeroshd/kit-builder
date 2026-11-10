@@ -85,6 +85,49 @@ def plan(root,config):
  from front_safety import finish_stage
  return finish_stage(root,'research',doc)
 
+def discovery_plan(root,config):
+ # Pre-topic research is a separate route, not a substitute topic receipt.
+ from v31_gate_receipts import private_project
+ from v31_quota import check_caps
+ root=private_project(root);dest,digest=tool()
+ from yt_outlier.config import load_config
+ cfg=load_config(Path(config))
+ require(cfg['runtime']['max_retries']==0,'Set runtime.max_retries to 0 before discovery')
+ require(not cfg['language']['enable_caption_language'],'Caption acquisition must be disabled')
+ check_caps(cfg)
+ result=plan(root,config)
+ research=safe(root,'FRONT/RESEARCH_PLAN.json')
+ require(result['estimate']['can_safely_complete'],'Discovery estimate exceeds available configured quota')
+ c=project(root)
+ doc={'schema':'timeledger.pre-topic-discovery-plan.v1','project_id':c['authorization_origin']['project_id'],
+      'epoch_sha256':sha(safe(root,'.front-runtime/EPOCH.json').read_bytes()),
+      'research_plan_sha256':sha(research.read_bytes()),'tool_sha256':digest,
+      'scope':'public metadata only: search, videos, channels, playlistItems; no comments, captions or transcripts; no retry; candidate evidence only'}
+ raw=encode(doc);atomic(root/'FRONT/DISCOVERY_PLAN.json',raw)
+ return {'discovery_plan_sha256':sha(raw),'research_plan':result,'network_calls':0}
+
+def require_discovery(root,digest):
+ from v31_gate_receipts import private_project
+ from front_safety import require_consent
+ from v31_quota import check_caps
+ root=private_project(root)
+ if 'yt_outlier.config' not in sys.modules:tool()
+ from yt_outlier.config import load_config
+ require(isinstance(digest,str) and re.fullmatch('[0-9a-f]{64}',digest),'Invalid discovery-plan hash')
+ path=safe(root,'FRONT/DISCOVERY_PLAN.json');raw=path.read_bytes()
+ require(sha(raw)==digest,'Discovery plan changed; plan again')
+ doc=load(path);c=project(root)
+ require(doc.get('schema')=='timeledger.pre-topic-discovery-plan.v1' and doc.get('project_id')==c['authorization_origin']['project_id'],'Invalid discovery scope or project')
+ require(doc.get('scope')=='public metadata only: search, videos, channels, playlistItems; no comments, captions or transcripts; no retry; candidate evidence only','Discovery scope changed')
+ require(doc.get('epoch_sha256')==sha(safe(root,'.front-runtime/EPOCH.json').read_bytes()),'Discovery plan must be prepared in current epoch')
+ grant=require_consent(root)
+ research=safe(root,'FRONT/RESEARCH_PLAN.json');require(sha(research.read_bytes())==doc['research_plan_sha256'],'Research plan changed; plan again')
+ base=load(research);config=safe(root,base['config']);require(sha(config.read_bytes())==base['config_sha256'],'Discovery configuration changed; plan again')
+ require(base['tool_sha256']==doc['tool_sha256'],'Discovery tool binding changed')
+ cfg=load_config(config);require(cfg['runtime']['max_retries']==0,'Set runtime.max_retries to 0 before discovery')
+ require(not cfg['language']['enable_caption_language'],'Caption acquisition must be disabled');check_caps(cfg)
+ return {'plan_sha256':digest,'config':config,'grant_sha256':sha(encode(grant))}
+
 def round_state(root):
  p=Path(root)/'FRONT/RESEARCH_ROUNDS.json';d=load(p) if p.exists() else {'schema':'timeledger.research-rounds.v1','rounds':[]};empty=0
  for row in reversed(d['rounds']):
@@ -96,17 +139,20 @@ def round_state(root):
  require(not any(r.get('status')=='IN_PROGRESS' for r in d['rounds']),'Unfinished round: inspect native DB/doctor first; do not retry automatically')
  return d
 
-def run(root,topic_receipt=None):
+def run(root,topic_receipt=None,discovery_plan=None):
  from v31_topic import uses_v31
  v31=uses_v31(root)
- if v31:
+ if discovery_plan:
+  require(not topic_receipt,'Discovery is separate from topic research')
+  require_discovery(root,discovery_plan)
+ elif v31:
   require(bool(topic_receipt),'--topic-receipt required for v3.1 research')
   from v31_topic import require_research_run
   require_research_run(root,topic_receipt)
  from front_safety import require_consent,finish_stage
  c=project(root);history=round_state(root);grant=require_consent(root);p=safe(root,'FRONT/RESEARCH_PLAN.json');doc=load(p);config=safe(root,doc['config']);require(sha(config.read_bytes())==doc['config_sha256'],'Config changed after estimate; plan again')
  dest,digest=tool();require(digest==doc['tool_sha256'],'Pinned tool changed after estimate; plan again')
- if v31:
+ if v31 or discovery_plan:
   require(doc['reservation_units']>0,'Invalid native quota reservation')
   gh=sha(encode(grant))
  else:
@@ -114,12 +160,13 @@ def run(root,topic_receipt=None):
   from front_safety import require_legacy_plan
   plan_sha=sha(p.read_bytes());require_legacy_plan(root,plan_sha)
   gh=sha(encode(grant))
- if not v31:require(not any(r.get('grant_sha256')==gh for r in history['rounds']),'Grant already reserved; no automatic retry')
+ if not v31 and not discovery_plan:require(not any(r.get('grant_sha256')==gh for r in history['rounds']),'Grant already reserved; no automatic retry')
  from dotenv import load_dotenv
- load_dotenv(config.parent/'.env',override=False);require(bool(os.getenv(doc['key_env'])),'Missing '+doc['key_env']+'; configure environment or .env beside research config; never put key in YAML/checkpoint')
+ if not discovery_plan:load_dotenv(config.parent/'.env',override=False)
+ require(bool(os.getenv(doc['key_env'])),'Missing '+doc['key_env']+'; configure environment or .env beside research config; never put key in YAML/checkpoint')
  from yt_outlier.config import load_config
  cfg=load_config(config);dbpath=Path(cfg['database_path']);dbpath=dbpath if dbpath.is_absolute() else Path(root).absolute()/dbpath
- if v31:
+ if v31 or discovery_plan:
   require(cfg['runtime']['max_retries']==0,'Set runtime.max_retries to 0 before research')
   require(not cfg['language']['enable_caption_language'],'Caption acquisition must be disabled')
   from v31_quota import check_caps
@@ -127,19 +174,23 @@ def run(root,topic_receipt=None):
  with contextlib.closing(sqlite3.connect(dbpath)) as con:before={r[0] for r in con.execute('SELECT id FROM runs')}
  row={'grant_sha256':gh,'plan_sha256':sha(p.read_bytes()),'reserved_units':doc['reservation_units'],'status':'IN_PROGRESS','completed':False}
  if topic_receipt:row['topic_receipt_sha256']=topic_receipt
+ if discovery_plan:row['discovery_plan_sha256']=discovery_plan
  import runlog
  with runlog.project_lock(root):
   history=round_state(root)
-  if not v31:require(not any(r.get('grant_sha256')==gh for r in history['rounds']),'Grant already reserved; no concurrent use')
-  if v31:
+  if not v31 and not discovery_plan:require(not any(r.get('grant_sha256')==gh for r in history['rounds']),'Grant already reserved; no concurrent use')
+  if discovery_plan:
+   require(not any(r.get('discovery_plan_sha256')==discovery_plan for r in history['rounds']),'Discovery plan already attempted; no automatic retry')
+  elif v31:
    require(not any(r.get('topic_receipt_sha256')==topic_receipt and (not r.get('completed') or r.get('plan_sha256')==row['plan_sha256']) for r in history['rounds']),'Research plan already attempted or failed; no automatic retry')
   history['rounds'].append(row);atomic(Path(root)/'FRONT/RESEARCH_ROUNDS.json',encode(history))
  require(reservation(cfg)==doc['quota_reservation'],'Native pool changed; plan again')
  env={**os.environ,'PYTHONPATH':os.pathsep.join([str(dest/'src'),str(ROOT.parent/'test-deps')]),'PYTHONDONTWRITEBYTECODE':'1'}
- if v31:require_research_run(root,topic_receipt)
+ if discovery_plan:require_discovery(root,discovery_plan)
+ elif v31:require_research_run(root,topic_receipt)
  else:require(sha(p.read_bytes())==plan_sha and sha(encode(require_legacy_plan(root,plan_sha)))==gh,'Owner consent or research plan changed before dispatch')
  launcher=str(Path(__file__).with_name('v31_research_dispatch.py'))
- command=([sys.executable,'-B',launcher,str(root),topic_receipt,str(config)] if v31 else [sys.executable,'-B',launcher,str(root),'--legacy',plan_sha,gh,str(config)])
+ command=([sys.executable,'-B',launcher,str(root),'--discovery',discovery_plan,gh,str(config)] if discovery_plan else [sys.executable,'-B',launcher,str(root),topic_receipt,str(config)] if v31 else [sys.executable,'-B',launcher,str(root),'--legacy',plan_sha,gh,str(config)])
  result=subprocess.run(command,env=env,capture_output=True,text=True,cwd=str(Path(root).absolute()))
  # Never persist provider output/credentials in a public checkpoint. Native DB is authority.
  with contextlib.closing(sqlite3.connect(dbpath)) as con:

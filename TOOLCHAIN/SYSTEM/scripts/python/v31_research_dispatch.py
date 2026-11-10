@@ -8,7 +8,10 @@ from yt_outlier.api import YouTubeAPI
 
 root = Path(sys.argv[1]); receipt = sys.argv[2]
 legacy = receipt == '--legacy'
-if legacy:
+discovery = receipt == '--discovery'
+if discovery:
+    discovery_hash, grant_hash, config = sys.argv[3], sys.argv[4], Path(sys.argv[5])
+elif legacy:
     from front_safety import require_legacy_plan
     plan_hash, grant_hash, config = sys.argv[3], sys.argv[4], Path(sys.argv[5])
 else:
@@ -16,7 +19,13 @@ else:
 native = YouTubeAPI.request
 
 def guarded(api, *args, **kwargs):
-    if legacy:
+    if discovery:
+        from front_research import require_discovery
+        context = require_discovery(root, discovery_hash)
+        require(context['config'] == config and context['grant_sha256'] == grant_hash, 'Discovery config or consent changed')
+        endpoint = args[0] if args else kwargs.get('endpoint')
+        require(endpoint in {'search','videos','channels','playlistItems'} and not kwargs.get('authorized',False), 'Discovery endpoint forbidden')
+    elif legacy:
         from front_common import encode
         require(sha(safe(root, 'FRONT/RESEARCH_PLAN.json').read_bytes()) == plan_hash and sha(encode(require_legacy_plan(root, plan_hash))) == grant_hash, 'Owner consent or research plan changed before provider request')
     else:
