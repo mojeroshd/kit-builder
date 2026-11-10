@@ -9,3 +9,14 @@
 ## Resume here
 
 Read the 1929 research ledger and documented restore commands; locate and verify the actual project checkpoint before scratch restore. Do not assume the research branch's spec is an approved checkpoint or create a gate. Preserve zero provider/quota calls.
+
+### Offline checkpoint and P0 reproduction
+
+- Restored the verified private 1929 checkpoint into scratch only (archive SHA-256 `41312c41e343b5dfcf19d9c67d60f0650edd846bff58d4834b8c4e6a48ec4a14`); its 42-sentence draft SHA-256 matches the read-only research branch. Fresh consent remains required.
+- The initial route shows Research scope and quota NEXT; Topic-check and comment evidence and the remaining production gates BLOCKED; the final publication entry reports the obsolete tool missing. No provider was called and no gate was pre-filled.
+- Same-main extended baseline (`043c9c1`): 1,444 run, 2 failures, 89 errors; baseline report retained in scratch for exact comparison.
+- P0 confirmed offline: an unrelated synthetic consent permits a legacy audio dispatch with an unapproved plan hash to reach a mocked provider. The added regression is intentionally red; it makes no network calls.
+
+### Resume here
+
+Bind legacy provider requests to the actual current-epoch owner receipt for the exact plan; complete red/green offline regressions, register all new tests including the publication suite, and continue the scratch route without manufacturing owner consent or modifying the 1929 research branch.
