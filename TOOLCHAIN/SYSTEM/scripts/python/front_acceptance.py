@@ -1,13 +1,13 @@
 """Owner-approved Phase 1 acceptance suite identities, captured before selection."""
 ACCEPTED = {
     '../scripts/test_publication_step.py': (29, 'b0c6153dc5a176f514a89588b46c00051f86e918e5e1646f2c3e42dcab045a5f'),
-    'tests/test_legacy_plan_binding.py': (4, 'd445cf18a6d7401a732431b61c8796c1ea51b871a3380ec29587e8ec2b9032ef'),
+    'tests/test_legacy_plan_binding.py': (7, '97d61f45271959425df3003597a77c9312fbf5edb3f5d7fa51017debdeca308f'),
     'tests/test_v31_gate_receipts.py': (56, '2017fade1960a6ae599e11de939cf0189986cd7de8dda38535f0fa8d75c98111'),
     'tests/test_cleanup_fixtures.py': (6, '35645e9e15886789c7b037386c222e21fcff65965539af0ec5244f6af85f29f4'),
     'tests/test_phase1_isolation.py': (4, '556bf4afc823809f333c7dcee94ef0fb0ab4aa5c3a3209d6dcb3ecb45429d6cf'),
     'tests/test_run_help.py': (1, 'da5bdf2bd3add2e839e2140a11c78f98358ead86c50c2ae6ba17f4ee388cdbf7'),
     'tests/test_audit_scope.py': (10, 'c5312a01ee02a1189e2ef06f5e2577a9a70f73f111dbd652cdf8a9e8f8bcae3a'),
-    'tests/test_front_route.py': (20, '7f8a6a339650b125e481aebcf84d89349ce24e18a9b1b107ab3f72b31c538097'),
+    'tests/test_front_route.py': (21, '8df84b808ef3327e3815c6a5de51f428a08ea6b8385ec8a0395279f0182b2153'),
     'tests/test_front_ku1.py': (19, '02125065e046aa95134952c1f8620fcb195605ffcf4dd40ae1d302a3656efdbb'),
     'tests/test_handoff_word_projection.py': (7, '78e53e15f8c010dc910db1e70f12cde09bb9d365fceaf2f87639a6f116438744'),
     'tests/test_comment_route.py': (8, 'db1e8738ce6715240ad9f90a40f5811dd82fd53ed2f213e9b7fa5a66d972c787'),

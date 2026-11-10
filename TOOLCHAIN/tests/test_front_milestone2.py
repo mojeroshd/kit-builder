@@ -290,10 +290,10 @@ class FrontM2(unittest.TestCase):
   p=self.research_config();d=R.plan(self.root,p);S.consent(self.root,'TEST ONLY','TEST-ONLY:1',0)
   with patch.object(R.subprocess,'run',side_effect=AssertionError('No execution')):
    with self.assertRaisesRegex(ValueError,'quota-unit'):R.run(self.root)
-   S.consent(self.root,'TEST ONLY','TEST-ONLY:2',d['reservation_units'])
+   S.consent(self.root,'تأیید طرح '+C.sha((self.root/'FRONT/RESEARCH_PLAN.json').read_bytes()),'TEST-ONLY:2',d['reservation_units'])
    with self.assertRaisesRegex(ValueError,'Missing TEST_ONLY_YOUTUBE_KEY'):R.run(self.root)
  def test_native_round_records_actual_qualification_and_spent_grant(self):
-  p=self.research_config();d=R.plan(self.root,p);S.consent(self.root,'TEST ONLY NO LIVE CALL','TEST-ONLY:1',d['reservation_units'])
+  p=self.research_config();d=R.plan(self.root,p);S.consent(self.root,'تأیید طرح '+C.sha((self.root/'FRONT/RESEARCH_PLAN.json').read_bytes()),'TEST-ONLY:1',d['reservation_units'])
   def fake(*args,**kwargs):
    with contextlib.closing(sqlite3.connect(self.root/'research.db')) as con:
     con.execute("INSERT INTO runs(created_at,updated_at,status,stage,config_json) VALUES('test','test','completed','done','{}')");con.commit()

@@ -22013,6 +22013,38 @@
       "reason": "Legacy audio exact owner-plan binding and revocation",
       "profile": "default_acceptance",
       "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_legacy_plan_binding.LegacyPartialWitness.test_manual_asr_rejects_witnessed_v31_packet_without_receipt",
+      "path": "tests/test_legacy_plan_binding.py",
+      "status": "active",
+      "reason": "Receipt binding and current private-draft route regressions",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_legacy_plan_binding.LegacyResearchBinding.test_unrelated_quota_grant_never_dispatches_research",
+      "path": "tests/test_legacy_plan_binding.py",
+      "status": "active",
+      "reason": "Receipt binding and current private-draft route regressions",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_legacy_plan_binding.LegacyResearchBinding.test_launcher_rechecks_grant_and_plan_before_each_request",
+      "path": "tests/test_legacy_plan_binding.py",
+      "status": "active",
+      "reason": "Receipt binding and current private-draft route regressions",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_front_route.RouteView.test_current_private_publication_tool_not_confused_with_old_publisher",
+      "path": "tests/test_front_route.py",
+      "status": "active",
+      "reason": "Receipt binding and current private-draft route regressions",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
     }
   ],
   "research_pytest_root": "tests/role_tests/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/tests",

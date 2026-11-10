@@ -71,6 +71,11 @@ def confirm(root,message=None,results=None,all_pass=False,timing_report=None):
  return O.confirm(root,message=message,timing_report=root/folder/'timing_report.json')
 
 
+def _v31_audio_witnessed(root):
+ c=project(root);folder=c.get('front_draft',{}).get('directory')
+ packet=load(safe(root,folder+'/OWNER_REVIEW_PACKET.json')) if folder else {}
+ return c.get('front_gate_model')=='v31' or bool(list((Path(root)/'FRONT').glob('v31-text-approval-*'))) or 'v31_shots' in packet
+
 def asr_plan(root, package, config):
  from audioflow import groq_acquisition as GA, owner_audio as O
  root=Path(root);c=project(root)
@@ -87,7 +92,7 @@ def asr_run(root,package,config,confirm):
  from front_safety import require_legacy_audio_plan
  root=Path(root);c=project(root);expected=asr_plan(root,package,config)
  require(confirm==expected['consent_sha256'],'Exact current ASR plan consent hash required')
- require(c.get('front_gate_model')!='v31' and not list((root/'FRONT').glob('v31-text-approval-*')),'V3.1 projects must use v31-run')
+ require(not _v31_audio_witnessed(root),'V3.1 projects must use v31-run')
  grant=require_legacy_audio_plan(root,confirm)
  def guarded_send(url,headers,body):
   require(require_legacy_audio_plan(root,confirm)==grant,'Audio consent changed before provider request')
@@ -168,9 +173,7 @@ def auto_run(root, confirm, max_asr_requests=10, send=None):
  root=Path(root).resolve();plan=auto_plan(root,max_asr_requests)
  require(confirm==plan['consent_sha256'],'Exact current automatic audio plan consent required')
  from front_safety import require_legacy_audio_plan
- c=project(root);folder=c.get('front_draft',{}).get('directory')
- packet=load(safe(root,folder+'/OWNER_REVIEW_PACKET.json')) if folder else {}
- v31=c.get('front_gate_model')=='v31' or bool(list((root/'FRONT').glob('v31-text-approval-*'))) or 'v31_shots' in packet
+ v31=_v31_audio_witnessed(root)
  if v31:
   from v31_gate_receipts import require_shot_receipt
   from v31_content_audio import _require_audio_authority, plan as witness_plan

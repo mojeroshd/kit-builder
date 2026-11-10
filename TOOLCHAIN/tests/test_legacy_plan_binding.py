@@ -40,3 +40,41 @@ class LegacyPlanBinding(unittest.TestCase):
   with patch.object(A,'asr_plan',return_value=expected),patch.object(GA,'acquire',side_effect=AssertionError('SYNTHETIC ASR REACHED')) as acquire:
    with self.assertRaisesRegex(ValueError,'owner.*plan|plan.*owner'):A.asr_run(root,'OWNER_AUDIO','groq.json',expected['consent_sha256'])
    acquire.assert_not_called()
+
+class LegacyPartialWitness(unittest.TestCase):
+ def test_manual_asr_rejects_witnessed_v31_packet_without_receipt(self):
+  import front_common as C
+  from audioflow import groq_acquisition as GA
+  f=F.AutomaticRoute('runTest');f.setUp();self.addCleanup(f.doCleanups);f.ready();root=f.root
+  c=C.project(root);packet=root/c['front_draft']['directory']/'OWNER_REVIEW_PACKET.json';doc=C.load(packet);doc['v31_shots']={};C.atomic(packet,C.encode(doc))
+  (root/'OWNER_AUDIO').mkdir();(root/'OWNER_AUDIO/narration_master.wav').write_bytes(b'synthetic');(root/'groq.json').write_text('{}')
+  expected={'consent_sha256':'1'*64,'fps':30,'frame_tolerance':1};S.consent(root,'تأیید طرح '+expected['consent_sha256'],'TEST-ONLY:exact',0)
+  with patch.object(A,'asr_plan',return_value=expected),patch.object(GA,'acquire',side_effect=AssertionError('SYNTHETIC PARTIAL WITNESS REACHED')) as acquire:
+   with self.assertRaisesRegex(ValueError,'v31-run'):A.asr_run(root,'OWNER_AUDIO','groq.json',expected['consent_sha256'])
+   acquire.assert_not_called()
+
+class LegacyResearchBinding(unittest.TestCase):
+ def test_unrelated_quota_grant_never_dispatches_research(self):
+  import os,front_research as R,test_front_milestone2 as FM
+  f=FM.FrontM2('test_native_round_records_actual_qualification_and_spent_grant');f.setUp();self.addCleanup(f.doCleanups)
+  plan=R.plan(f.root,f.research_config())
+  S.consent(f.root,'SYNTHETIC unrelated approval','TEST-ONLY:unrelated',plan['reservation_units'])
+  with patch.dict(os.environ,{'TEST_ONLY_YOUTUBE_KEY':'FAKE_ONLY'}),patch.object(R.subprocess,'run',side_effect=AssertionError('SYNTHETIC RESEARCH DISPATCH REACHED')) as dispatch:
+   with self.assertRaisesRegex(ValueError,'owner.*plan|plan.*owner'):R.run(f.root)
+   dispatch.assert_not_called()
+
+ def test_launcher_rechecks_grant_and_plan_before_each_request(self):
+  import os,runpy,front_common as C,front_research as R,test_front_milestone2 as FM
+  f=FM.FrontM2('test_native_round_records_actual_qualification_and_spent_grant');f.setUp();self.addCleanup(f.doCleanups)
+  config=f.research_config();plan=R.plan(f.root,config);file=f.root/'FRONT/RESEARCH_PLAN.json';digest=C.sha(file.read_bytes())
+  S.consent(f.root,'تأیید طرح '+digest,'TEST-ONLY:research',plan['reservation_units']);grant=C.sha(C.encode(S.require_consent(f.root)))
+  from yt_outlier.api import YouTubeAPI
+  launcher=ROOT/'SYSTEM/scripts/python/v31_research_dispatch.py';calls=[]
+  def native(*a,**kw):calls.append(1);return {}
+  def execute(*a,**kw):
+   YouTubeAPI.request(None,'videos',{})
+   S.consent(f.root,'SYNTHETIC unrelated','TEST-ONLY:changed',plan['reservation_units'])
+   with self.assertRaises(ValueError):YouTubeAPI.request(None,'videos',{})
+  with patch.object(YouTubeAPI,'request',side_effect=native),patch.object(__import__('runpy'),'run_module',side_effect=execute),patch.object(sys,'argv',[str(launcher),str(f.root),'--legacy',digest,grant,str(config)]):
+   runpy.run_path(str(launcher),run_name='__test__')
+  self.assertEqual(calls,[1])

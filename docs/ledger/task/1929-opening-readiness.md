@@ -6,7 +6,7 @@
 - Plan: verify real checkpoint and restore a scratch copy; run the documented route and all safe dry steps; reproduce blockers before fixes, prioritize integrity/consent; compare extended failures to starting main; test docs, default acceptance and pins; merge only after applicable gates pass.
 - Starting Kit main: `043c9c110bc944d9733a7d68feaedd961dd22952`; 1929 research branch remains read-only; Studio main `e75c62986b2acceced2d49d8f3d6b71f43d51482`.
 
-## Resume here
+## Initial resume (historical)
 
 Read the 1929 research ledger and documented restore commands; locate and verify the actual project checkpoint before scratch restore. Do not assume the research branch's spec is an approved checkpoint or create a gate. Preserve zero provider/quota calls.
 
@@ -17,7 +17,7 @@ Read the 1929 research ledger and documented restore commands; locate and verify
 - Same-main extended baseline (`043c9c1`): 1,444 run, 2 failures, 89 errors; baseline report retained in scratch for exact comparison.
 - P0 confirmed offline: an unrelated synthetic consent permits a legacy audio dispatch with an unapproved plan hash to reach a mocked provider. The added regression is intentionally red; it makes no network calls.
 
-### Resume here
+### Intermediate resume (historical)
 
 Bind legacy provider requests to the actual current-epoch owner receipt for the exact plan; complete red/green offline regressions, register all new tests including the publication suite, and continue the scratch route without manufacturing owner consent or modifying the 1929 research branch.
 
@@ -28,6 +28,21 @@ Bind legacy provider requests to the actual current-epoch owner receipt for the 
 - Documentation tests 12/12 PASS. Same-main extended baseline remains recorded above, and an exact final extended comparison remains pending.
 - Further audit: pre-v3.1 research currently checks the quota amount and epoch but not the plan against the actual prose receipt; investigate with a fail-first offline test. The runbook also still describes the historical publication route as missing despite the new private draft tool; examine without treating draft creation as publication or an approval.
 
-### Resume here
+### Intermediate resume (historical)
 
 Reproduce and address remaining legacy research plan binding if confirmed; repair the stale publication diagnostic with red/green tests; execute only safe offline steps on the real scratch project, register any new tests, run docs/default/extended comparison and pin proofs. C41 catalog coordination and genuine owner approvals remain separate requirements; do not fake either or modify Studio under the Kit Builder role.
+
+### Further fixes and verified state (2026-11-10)
+
+- Legacy research P0 confirmed: an unrelated synthetic current-epoch grant with enough quota reached a mocked subprocess for a different plan. It now requires the actual exact-plan owner message and rechecks the plan and same receipt before every request in the existing research launcher. The v3.1 topic witness remains separate. The per-request launcher was exercised with a synthetic changed grant; no live calls were made.
+- Also reproduced and fixed a direct manual-ASR bypass of a partially witnessed v3.1 packet. Focused audio, milestone and v3.1 tests: 147/147 PASS; the added partial-witness and per-request research tests individually PASS. The final `test_legacy_plan_binding.py` has seven registered methods.
+- Route P1: the diagnostic tested the retired historical publisher rather than `scripts/publication_step.py`; red before fix (`MISSING-TOOL` instead of `NEXT`), then route tests 21/21 PASS. RUNBOOK now distinguishes the private draft from the still-missing historical publisher and from publication approval.
+- Actual scratch route after the fix: Research scope and quota NEXT; Topic-check/comments BLOCKED; Topic choice and sources DONE; all subsequent steps BLOCKED, including publication. No `MISSING-TOOL` remains. Two out-of-order warnings remain because bound research/draft exists but native rounds and comment attempts are not in this restored project. The adapted verified EpisodePack has topic-check evidence, but reports zero comments and `native_transfer: null`; do not forge prior round/attempt files or infer completion. Fresh consent is missing. The approved brief is not script, audio or publication approval. Studio second pass: 28/42 candidates and 27/42 distinct, with contextual-only items and unresolved rights; not clearance. Draft is 42 sentences / 634 words, estimated 275.65 seconds, not an approved one-minute opening. No opening was prepared or gate pre-filled.
+- Default acceptance prior to the final module-pin update: 731 registry + 117 research = 848 selected/run, 0 failures/errors/skips; 36/36 suites and offline handoff PASS. It includes the 29 publication tests and seven new binding tests. Documentation tests 12/12 PASS, and `git diff --check` PASS. A fresh acceptance with the final module pins was started; see `/vercel/sandbox/data/1929-opening-readiness/default-pins.json` if it finishes, otherwise rerun it.
+- Same-main extended (pre-final-module-pin) comparison: main 1,444 run, 2 failures, 89 errors; branch 1,481 run, 2 failures, 89 errors; no skips. All 91 failure/error identities are identical, including a suite-level import error; zero added/removed. This is not a passing suite. See `1929-opening-readiness-failure-comparison.txt`; raw JSON reports are in `/vercel/sandbox/data/1929-opening-readiness/` and its `main-baseline/` subdirectory.
+- Pin caveat: main's historical module registry already had stale entries for `front_safety.py` and `front_research.py`. The current changes update exactly those two `release_sha256` values to the current sources; a structural comparison proved all other module entries and fields unchanged. The earlier pushed intermediate commit `5e1c992` changed `front_safety.py` without updating its historical module pin in that same commit: this was an execution mistake against C25. The final task commit contains the further safety change and matching pins, but the intermediate history remains. Do not conceal this; resolve C25 transaction/merge semantics without rewriting the pushed branch unless authorized, and do not merge until resolved.
+- C41: Studio `origin/main` is `e75c62986b2acceced2d49d8f3d6b71f43d51482`, with its publication validator row. Studio worktree is older `630bbf9`; read the remote ref, not its worktree, for current catalog. Changed reusable front route, safety, and research tools need current Studio catalog coordination under C41, but Kit Builder must not execute Studio changes. No cross-role edit was made.
+
+### Resume here
+
+This is a deliberately incomplete, pushed working branch, not a merge or production authorization. Restore `task/1929-opening-readiness` from remote, read `docs/DECISIONS.md`, the rules and this ledger; re-run fresh post-pin default acceptance and extended same-main comparison if the saved processes/reports are unavailable. Verify and address C25's earlier intermediate commit, coordinate C41 catalog work without crossing roles, append any genuinely new reusable lessons with `scripts/append_lesson.py` and proof, and rerun documentation/pin proofs. Investigate the out-of-order imported research/comment evidence and complete the safe, zero-provider dry route only up to the next real owner stop; do not invent research history, consent, a one-minute script, or approvals. Resolve all blockers before C40 merge/delete; no upload, provider/quota call, render or publication is authorized by this task.

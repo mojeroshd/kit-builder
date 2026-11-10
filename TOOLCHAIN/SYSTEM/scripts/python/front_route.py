@@ -155,7 +155,7 @@ def evidence(root, doctor):
   'storyboard':'Studio owner-review evidence is not recorded by this kit.',
   'render':'Only hash-checked legacy candidate state is visible here; Studio may hold separate render evidence.',
   'video_review':'Owner video-review evidence is not recorded by this kit.',
-  'publication':'Legacy packaging state is only an observation; the current pack route is superseded/missing.',
+  'publication':'Private draft tool only; legacy packaging state is an observation, not video acceptance or publication approval.',
  }
  return signals,observations,details
 
@@ -183,7 +183,7 @@ def route(root, doctor, kit=KIT, repo=REPO):
   for name in targets:
    if not (kit/'SYSTEM/scripts/python'/name).is_file():missing.append('TOOLCHAIN/SYSTEM/scripts/python/'+name)
   if key=='visual_coverage' and not (repo.parent/'studio/scripts/asset_availability.py').is_file():missing.append('studio/scripts/asset_availability.py')
-  if key=='publication' and not (kit/'.work/AI2_Pipeline_Agent/publishing.py').is_file():missing.append('TOOLCHAIN/.work/AI2_Pipeline_Agent/publishing.py')
+  if key=='publication' and not (repo/'scripts/publication_step.py').is_file():missing.append('scripts/publication_step.py')
   status='MISSING-TOOL' if missing else 'DONE' if signals[key] else 'NEXT' if not first_pending else 'BLOCKED'
   if status!='DONE':first_pending=True
   rows.append({'step':label,'status':status,'detail':details.get(key,'Verified by existing project evidence.' if signals[key] else 'No verified completion evidence in this project.'),'missing_tools':sorted(set(missing)),'documented_commands':commands,'observed':observations[key]})
