@@ -126,7 +126,7 @@ def dispatch(a):
    require(a.config and a.video_id,'--config and --video-id required');return CC.plan(root,a.config,a.video_id,max_requests=a.max_requests)
   if a.action=='manifest':
    require(a.plans_index and a.total_requests,'--plans-index and --total-requests required');return CC.manifest(root,a.plans_index,a.total_requests)
-  require(a.confirm_plan,'--confirm-plan required');return S.finish_stage(root,'research',CC.run(root,a.confirm_plan,manifest_hash=a.manifest_hash))
+  require(a.confirm_plan,'--confirm-plan required');return S.finish_stage(root,'research',CC.run(root,a.confirm_plan,manifest_hash=a.manifest_hash,topic_receipt=a.topic_receipt))
  if a.cmd=='research':
   if a.action=='reference':
    from current_consent import accounting_reference

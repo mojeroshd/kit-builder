@@ -497,8 +497,8 @@ class RulesDocumentation(unittest.TestCase):
     def test_comment_collection_order_and_stop_safeguards(self):
         runbook = (ROOT / 'docs/RUNBOOK.md').read_text(encoding='utf-8')
         self.assertEqual(1, runbook.count('legacy, EP2 reproduction only; not an approved route for new projects'))
-        self.assertIn('topic packet covers offline planning only', runbook)
-        self.assertIn('separately requires an actual exact-topic-and-plan-scoped grant', runbook)
+        self.assertIn('planning-only packets never authorize execution', runbook)
+        self.assertIn('topic receipt and code caps', runbook)
         self.assertIn('Unknown remaining account quota alone is not a gate', runbook)
         self.assertIn('pre-v3.1 legacy projects only', runbook)
         self.assertEqual(1, runbook.count('**Comment collection order:**'))

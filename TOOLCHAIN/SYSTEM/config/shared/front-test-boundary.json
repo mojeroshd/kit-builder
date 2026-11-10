@@ -3,6 +3,86 @@
   "selection": "Every active test declares default_acceptance or extended_active with its reason; legacy_quarantined records remain excluded. Extended includes both active profiles.",
   "tests": [
     {
+      "id": "test_v31_gate_receipts.TopicPlanning.test_new_topic_choice_supersedes_old_receipt",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Prevent topic-bound provider scope, input, quota or retry regressions",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TopicPlanning.test_standing_topic_choice_authorizes_bounded_research",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Prevent topic-bound provider scope, input, quota or retry regressions",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TopicPlanning.test_standing_topic_choice_required_for_comment_execution",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Prevent topic-bound provider scope, input, quota or retry regressions",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TopicPlanning.test_standing_topic_comment_single_request_and_all_input_mutations",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Prevent topic-bound provider scope, input, quota or retry regressions",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TopicPlanning.test_paged_comments_recheck_changed_brief_before_next_request",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Prevent topic-bound provider scope, input, quota or retry regressions",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TopicPlanning.test_topic_execution_rejects_caps_and_restored_epoch",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Prevent topic-bound provider scope, input, quota or retry regressions",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TopicPlanning.test_topic_witness_prevents_project_marker_downgrade",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Prevent topic-bound provider scope, input, quota or retry regressions",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TopicPlanning.test_packet_cannot_misstate_execution_scope",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Prevent topic-bound provider scope, input, quota or retry regressions",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TopicPlanning.test_comment_quota_error_is_reported_without_retry",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Prevent topic-bound provider scope, input, quota or retry regressions",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TopicPlanning.test_research_launcher_checks_each_request",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Prevent topic-bound provider scope, input, quota or retry regressions",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
       "id": "test_v31_gate_receipts.TopicPlanning.test_research_run_rejects_configured_automatic_retries",
       "path": "tests/test_v31_gate_receipts.py",
       "status": "active",

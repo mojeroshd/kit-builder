@@ -272,6 +272,15 @@ class TopicPlanning(unittest.TestCase):
     p.write_bytes(raw+b' ')
     with self.subTest(name=name),self.assertRaises(ValueError):V.require_topic(self.root,r['receipt_sha256'])
    finally:p.write_bytes(raw)
+ def test_new_topic_choice_supersedes_old_receipt(self):
+  import v31_topic as V,front_safety as S
+  old=self.accepted()
+  (self.root/'topic2.txt').write_text('A different synthetic topic')
+  p=V.prepare(self.root,'topic2.txt','brief.txt','limits.txt')
+  new=V.accept(self.root,p['packet_sha256'],'approve','TEST-ONLY:second-topic')
+  with self.assertRaisesRegex(ValueError,'superseded'):V.require_topic(self.root,old['receipt_sha256'])
+  S.consent(self.root,'approve','TEST-ONLY:second-topic',0)
+  self.assertEqual(V.require_topic(self.root,new['receipt_sha256'])['receipt_sha256'],new['receipt_sha256'])
  def test_topic_receipt_refuses_negative_message(self):
   import v31_topic as V
   p=V.prepare(self.root,'topic.txt','brief.txt','limits.txt')
@@ -296,25 +305,11 @@ class TopicPlanning(unittest.TestCase):
   self.assertEqual(a['topic_receipt_sha256'],r['receipt_sha256']);self.assertEqual(b['topic_receipt_sha256'],r['receipt_sha256'])
   for kind,flags in [('research',['--config',str(cfg)]),('comments',['--config',str(cfg),'--video-id','abcdefghijk'])]:
    with self.subTest(kind=kind),self.assertRaisesRegex(ValueError,'v31-plan'):CLI.dispatch(parse([kind,'plan',str(self.root)]+flags))
- def test_research_run_refuses_changed_topic_before_dispatch(self):
-  import v31_topic as V,front_safety as S,front_cli as CLI
+ def test_standing_topic_choice_authorizes_bounded_research(self):
+  import v31_topic as V,front_cli as CLI,sqlite3,contextlib,subprocess
   from unittest.mock import patch
-  r=self.accepted();cfg=self.f.research_config();plan=V.research_plan(self.root,r['receipt_sha256'],cfg)['plan']
-  S.consent(self.root,V.research_consent_sentence(r['receipt_sha256'],C.sha((self.root/'FRONT/RESEARCH_PLAN.json').read_bytes())),'TEST-ONLY:research',plan['reservation_units'])
-  (self.root/'topic.txt').write_text('changed topic')
-  args=CLI.parser().parse_args(['research','run',str(self.root),'--topic-receipt',r['receipt_sha256']])
-  with patch.dict('os.environ',{'TEST_ONLY_YOUTUBE_KEY':'NOT_A_REAL_KEY'}),patch('front_research.subprocess.run',side_effect=AssertionError('DISPATCHED')) as send:
-   with self.assertRaises(ValueError):CLI.dispatch(args)
-   send.assert_not_called()
- def test_research_run_uses_topic_scope_and_existing_quota(self):
-  import v31_topic as V,front_safety as S,front_cli as CLI,sqlite3,contextlib,subprocess
-  from unittest.mock import patch
-  r=self.accepted();cfg=self.f.research_config();plan=V.research_plan(self.root,r['receipt_sha256'],cfg)['plan']
-  S.consent(self.root,'approve','TEST-ONLY:topic',plan['reservation_units'])
-  with patch.dict('os.environ',{'TEST_ONLY_YOUTUBE_KEY':'NOT_A_REAL_KEY'}),patch('front_research.subprocess.run',side_effect=AssertionError('PLANNING CONSENT DISPATCHED')) as send:
-   with self.assertRaisesRegex(ValueError,'Explicit research execution consent'):CLI.dispatch(CLI.parser().parse_args(['research','run',str(self.root),'--topic-receipt',r['receipt_sha256']]))
-   send.assert_not_called()
-  S.consent(self.root,V.research_consent_sentence(r['receipt_sha256'],C.sha((self.root/'FRONT/RESEARCH_PLAN.json').read_bytes())),'TEST-ONLY:research',plan['reservation_units']);calls=[]
+  r=self.accepted();cfg=self.f.research_config();V.research_plan(self.root,r['receipt_sha256'],cfg)
+  calls=[]
   def fake(*args,**kwargs):
    calls.append(1)
    with contextlib.closing(sqlite3.connect(self.root/'research.db')) as con:
@@ -323,21 +318,153 @@ class TopicPlanning(unittest.TestCase):
   with patch.dict('os.environ',{'TEST_ONLY_YOUTUBE_KEY':'NOT_A_REAL_KEY'}),patch('front_research.subprocess.run',side_effect=fake):
    result=CLI.dispatch(CLI.parser().parse_args(['research','run',str(self.root),'--topic-receipt',r['receipt_sha256']]))
   self.assertEqual(result['status'],'completed');self.assertEqual(calls,[1])
-  S.consent(self.root,V.research_consent_sentence(r['receipt_sha256'],C.sha((self.root/'FRONT/RESEARCH_PLAN.json').read_bytes())),'TEST-ONLY:research',plan['reservation_units'])
+ def test_standing_topic_choice_required_for_comment_execution(self):
+  import v31_topic as V,front_comments as CC
+  from unittest.mock import patch
+  r=self.accepted();cfg=self.f.research_config();V.research_plan(self.root,r['receipt_sha256'],cfg)
+  result=V.comments_plan(self.root,r['receipt_sha256'],cfg,'abcdefghijk',1);plan=result['plan']
+  with patch.object(CC,'_config',side_effect=AssertionError('NO DISPATCH')):
+   with self.assertRaisesRegex(ValueError,'topic.receipt'): CC.run(self.root,plan['consent_sha256'])
+ def test_standing_topic_comment_single_request_and_all_input_mutations(self):
+  import v31_topic as V,front_comments as CC
+  from unittest.mock import patch
+  r=self.accepted();cfg=self.f.research_config();V.research_plan(self.root,r['receipt_sha256'],cfg)
+  plan=V.comments_plan(self.root,r['receipt_sha256'],cfg,'abcdefghijk',1)['plan']
+  class Response:
+   status_code=200;content=b'{}';text='';headers={}
+   def json(self):return {'items':[]}
+  class Session:
+   def __init__(self):self.calls=[]
+   def get(self,*a,**k):self.calls.append(1);return Response()
+  sess=Session()
+  for name in ('topic.txt','brief.txt','limits.txt'):
+   p=self.root/name;before=p.read_bytes();p.write_bytes(before+b' ')
+   with self.subTest(name=name),self.assertRaises(ValueError):CC.run(self.root,plan['consent_sha256'],session=sess,topic_receipt=r['receipt_sha256'])
+   p.write_bytes(before)
+  self.assertEqual(sess.calls,[])
+  with patch.dict('os.environ',{'TEST_ONLY_YOUTUBE_KEY':'NOT_A_REAL_KEY'}):
+   result=CC.run(self.root,plan['consent_sha256'],session=sess,topic_receipt=r['receipt_sha256'])
+  self.assertEqual(result['status'],'NO_COMMENT_EVIDENCE');self.assertEqual(sess.calls,[1])
+  with self.assertRaises(ValueError):CC.run(self.root,plan['consent_sha256'],session=sess,topic_receipt=r['receipt_sha256'])
+ def test_paged_comments_recheck_changed_brief_before_next_request(self):
+  import v31_topic as V,front_comments as CC
+  from unittest.mock import patch
+  r=self.accepted();cfg=self.f.research_config();V.research_plan(self.root,r['receipt_sha256'],cfg)
+  plan=V.comments_plan(self.root,r['receipt_sha256'],cfg,'abcdefghijk',2)['plan']
+  class Response:
+   status_code=200;content=b'{}';text='';headers={}
+   def json(self):return {'items':[],'nextPageToken':'next'}
+  class Session:
+   def __init__(self):self.calls=[]
+   def get(inner,*a,**k):inner.calls.append(1);(self.root/'brief.txt').write_text('changed');return Response()
+  sess=Session()
+  with patch.dict('os.environ',{'TEST_ONLY_YOUTUBE_KEY':'NOT_A_REAL_KEY'}),self.assertRaisesRegex(ValueError,'Topic review input changed'):
+   CC.run(self.root,plan['consent_sha256'],session=sess,topic_receipt=r['receipt_sha256'])
+  self.assertEqual(sess.calls,[1])
+  history=C.load(self.root/'FRONT/COMMENT_ATTEMPTS.json');self.assertEqual(history['attempts'][-1]['status'],'FAILED')
+ def test_topic_execution_rejects_caps_and_restored_epoch(self):
+  import v31_topic as V,front_safety as S,front_research as R,yaml
+  from unittest.mock import patch
+  r=self.accepted();cfg=self.f.research_config();data=yaml.safe_load(cfg.read_text());data['quota']['general_daily_limit']=10001;cfg.write_text(yaml.safe_dump(data));V.research_plan(self.root,r['receipt_sha256'],cfg)
+  with patch.dict('os.environ',{'TEST_ONLY_YOUTUBE_KEY':'NOT_A_REAL_KEY'}),patch.object(R.subprocess,'run',side_effect=AssertionError('DISPATCHED')) as send:
+   with self.assertRaisesRegex(ValueError,'shipped free-tier cap'):R.run(self.root,r['receipt_sha256'])
+   send.assert_not_called()
+  S.new_epoch(self.root);S.consent(self.root,'approve','TEST-ONLY:topic',0)
+  with self.assertRaisesRegex(ValueError,'Fresh scoped topic'):V.require_research_run(self.root,r['receipt_sha256'])
+ def test_topic_witness_prevents_project_marker_downgrade(self):
+  import v31_topic as V,front_research as R,front_comments as CC
+  from unittest.mock import patch
+  r=self.accepted();cfg=self.f.research_config();V.research_plan(self.root,r['receipt_sha256'],cfg)
+  p=V.comments_plan(self.root,r['receipt_sha256'],cfg,'abcdefghijk',1)['plan']
+  project=C.project(self.root);project.pop('front_gate_model');C.atomic(self.root/'PROJECT.json',C.encode(project))
+  with patch.object(R.subprocess,'run',side_effect=AssertionError('DISPATCHED')):
+   with self.assertRaisesRegex(ValueError,'topic.receipt'):R.run(self.root)
+  with self.assertRaisesRegex(ValueError,'topic.receipt'):CC.run(self.root,p['consent_sha256'])
+ def test_packet_cannot_misstate_execution_scope(self):
+  import v31_topic as V
+  p=V.prepare(self.root,'topic.txt','brief.txt','limits.txt');packet=C.load(self.root/p['packet'])
+  packet['limits']='Offline planning only; no provider calls, paid services or publication.'
+  raw=C.encode(packet);digest=C.sha(raw);C.publish_dir(self.root/'FRONT/v31-topic-reviews'/digest,{'packet.json':raw})
+  with self.assertRaisesRegex(ValueError,'scope'):V.accept(self.root,digest,'approve','TEST-ONLY:topic')
+ def test_comment_quota_error_is_reported_without_retry(self):
+  import v31_topic as V,front_comments as CC
+  from unittest.mock import patch
+  r=self.accepted();cfg=self.f.research_config();V.research_plan(self.root,r['receipt_sha256'],cfg)
+  plan=V.comments_plan(self.root,r['receipt_sha256'],cfg,'abcdefghijk',1)['plan']
+  class Response:
+   status_code=403;content=b'{}';text='';headers={}
+   def json(self):return {'error':{'message':'Fixture quota exceeded','errors':[{'reason':'quotaExceeded'}]}}
+  class Session:
+   def __init__(self):self.calls=[]
+   def get(self,*a,**k):self.calls.append(1);return Response()
+  sess=Session()
+  with patch.dict('os.environ',{'TEST_ONLY_YOUTUBE_KEY':'NOT_A_REAL_KEY'}),self.assertRaisesRegex(Exception,'Fixture quota exceeded'):
+   CC.run(self.root,plan['consent_sha256'],session=sess,topic_receipt=r['receipt_sha256'])
+  again=V.comments_plan(self.root,r['receipt_sha256'],cfg,'abcdefghijk',1)['plan']
+  with self.assertRaisesRegex(ValueError,'failed or is incomplete'):
+   CC.run(self.root,again['consent_sha256'],session=sess,topic_receipt=r['receipt_sha256'])
+  self.assertEqual(sess.calls,[1])
+ def test_research_launcher_checks_each_request(self):
+  import v31_topic as V,front_research as R,runpy,sys
+  from unittest.mock import patch
+  R.tool()
+  from yt_outlier.api import YouTubeAPI
+  r=self.accepted();cfg=self.f.research_config();V.research_plan(self.root,r['receipt_sha256'],cfg)
+  launcher=ROOT/'SYSTEM/scripts/python/v31_research_dispatch.py'
+  for name in ('topic.txt','brief.txt','limits.txt','research.yaml'):
+   path=self.root/name;raw=path.read_bytes();calls=[]
+   def native(*a,**k):calls.append(1);return {}
+   def execute(*a,**k):
+    YouTubeAPI.request(None,'videos',{})
+    path.write_bytes(raw+b' ')
+    with self.assertRaises(ValueError):YouTubeAPI.request(None,'videos',{})
+   try:
+    with self.subTest(name=name),patch.object(YouTubeAPI,'request',side_effect=native),patch.object(runpy,'run_module',side_effect=execute),patch.object(sys,'argv',[str(launcher),str(self.root),r['receipt_sha256'],str(cfg)]):
+     runpy.run_path(str(launcher),run_name='__test__')
+    self.assertEqual(calls,[1])
+   finally:path.write_bytes(raw)
+ def test_research_run_refuses_changed_topic_before_dispatch(self):
+  import v31_topic as V,front_safety as S,front_cli as CLI
+  from unittest.mock import patch
+  r=self.accepted();cfg=self.f.research_config();plan=V.research_plan(self.root,r['receipt_sha256'],cfg)['plan']
+  (self.root/'topic.txt').write_text('changed topic')
+  args=CLI.parser().parse_args(['research','run',str(self.root),'--topic-receipt',r['receipt_sha256']])
+  with patch.dict('os.environ',{'TEST_ONLY_YOUTUBE_KEY':'NOT_A_REAL_KEY'}),patch('front_research.subprocess.run',side_effect=AssertionError('DISPATCHED')) as send:
+   with self.assertRaises(ValueError):CLI.dispatch(args)
+   send.assert_not_called()
+ def test_research_run_uses_topic_scope_and_existing_quota(self):
+  import v31_topic as V,front_safety as S,front_cli as CLI,sqlite3,contextlib,subprocess
+  from unittest.mock import patch
+  cfg=self.f.research_config();p=V.prepare(self.root,'topic.txt','brief.txt','limits.txt');packet=C.load(self.root/p['packet'])
+  packet['schema']='timeledger.v31-topic-review.v1';packet['actions']=['topic-choice','offline-research-plan','offline-comment-plan'];packet['limits']='Offline planning only; no provider calls, paid services or publication.'
+  raw=C.encode(packet);digest=C.sha(raw);C.publish_dir(self.root/'FRONT/v31-topic-reviews'/digest,{'packet.json':raw})
+  old=V.accept(self.root,digest,'approve','TEST-ONLY:topic');S.consent(self.root,'approve','TEST-ONLY:topic',0);V.research_plan(self.root,old['receipt_sha256'],cfg)
+  with patch.dict('os.environ',{'TEST_ONLY_YOUTUBE_KEY':'NOT_A_REAL_KEY'}),patch('front_research.subprocess.run',side_effect=AssertionError('PLANNING CONSENT DISPATCHED')) as send:
+   with self.assertRaisesRegex(ValueError,'Planning-only topic approval'):CLI.dispatch(CLI.parser().parse_args(['research','run',str(self.root),'--topic-receipt',old['receipt_sha256']]))
+   send.assert_not_called()
+  r=self.accepted();V.research_plan(self.root,r['receipt_sha256'],cfg);calls=[]
+  def fake(*args,**kwargs):
+   calls.append(1)
+   with contextlib.closing(sqlite3.connect(self.root/'research.db')) as con:
+    con.execute("INSERT INTO runs(created_at,updated_at,status,stage,config_json) VALUES('test','test','completed','done','{}')");con.commit()
+   return subprocess.CompletedProcess(args,0,'TEST ONLY','')
+  with patch.dict('os.environ',{'TEST_ONLY_YOUTUBE_KEY':'NOT_A_REAL_KEY'}),patch('front_research.subprocess.run',side_effect=fake):
+   result=CLI.dispatch(CLI.parser().parse_args(['research','run',str(self.root),'--topic-receipt',r['receipt_sha256']]))
+  self.assertEqual(result['status'],'completed');self.assertEqual(calls,[1])
   with patch.dict('os.environ',{'TEST_ONLY_YOUTUBE_KEY':'NOT_A_REAL_KEY'}),patch('front_research.subprocess.run',side_effect=AssertionError('RETRY DISPATCHED')):
-   with self.assertRaisesRegex(ValueError,'already attempted'):CLI.dispatch(CLI.parser().parse_args(['research','run',str(self.root),'--topic-receipt',r['receipt_sha256']]))
+   with self.assertRaisesRegex(ValueError,'already reserved|already attempted'):CLI.dispatch(CLI.parser().parse_args(['research','run',str(self.root),'--topic-receipt',r['receipt_sha256']]))
  def test_research_run_rejects_configured_automatic_retries(self):
   import v31_topic as V,front_safety as S,front_cli as CLI,yaml
   from unittest.mock import patch
   r=self.accepted();cfg=self.f.research_config();doc=yaml.safe_load(cfg.read_text());doc['runtime']['max_retries']=1;cfg.write_text(yaml.safe_dump(doc))
-  plan=V.research_plan(self.root,r['receipt_sha256'],cfg)['plan'];S.consent(self.root,V.research_consent_sentence(r['receipt_sha256'],C.sha((self.root/'FRONT/RESEARCH_PLAN.json').read_bytes())),'TEST-ONLY:research',plan['reservation_units'])
+  plan=V.research_plan(self.root,r['receipt_sha256'],cfg)['plan']
   with patch.dict('os.environ',{'TEST_ONLY_YOUTUBE_KEY':'NOT_A_REAL_KEY'}),patch('front_research.subprocess.run',side_effect=AssertionError('RETRY POLICY DISPATCHED')) as send:
    with self.assertRaisesRegex(ValueError,'max_retries'):CLI.dispatch(CLI.parser().parse_args(['research','run',str(self.root),'--topic-receipt',r['receipt_sha256']]))
    send.assert_not_called()
  def test_research_run_checks_topic_again_before_dispatch(self):
   import v31_topic as V,front_safety as S,front_cli as CLI,front_research as R
   from unittest.mock import patch
-  r=self.accepted();cfg=self.f.research_config();plan=V.research_plan(self.root,r['receipt_sha256'],cfg)['plan'];S.consent(self.root,V.research_consent_sentence(r['receipt_sha256'],C.sha((self.root/'FRONT/RESEARCH_PLAN.json').read_bytes())),'TEST-ONLY:research',plan['reservation_units']);native=R.reservation
+  r=self.accepted();cfg=self.f.research_config();plan=V.research_plan(self.root,r['receipt_sha256'],cfg)['plan'];native=R.reservation
   def changed(config):
    result=native(config);(self.root/'topic.txt').write_text('changed during preparation');return result
   with patch.dict('os.environ',{'TEST_ONLY_YOUTUBE_KEY':'NOT_A_REAL_KEY'}),patch.object(R,'reservation',side_effect=changed),patch.object(R.subprocess,'run',side_effect=AssertionError('DISPATCHED')) as send:
