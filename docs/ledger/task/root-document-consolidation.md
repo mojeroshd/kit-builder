@@ -2,7 +2,7 @@
 
 ## Resume here
 
-Part 2 merged as `ecd939afded0304cabb9e791b16b71f737789709`. Its final HEAD `441edb97a559b9e3625fbef713225fbec9440d07` passed default acceptance 811/811 and frozen EP2; extended had the same 91 failure identities as merged Part 1 (extended itself remains failing). Continue with the separate advisor S50 amendment in `docs/ledger/task/s50-advisor-amendment.md`. Never touch `task/first-episode-1929-research`.
+Part 2 merged as `ecd939afded0304cabb9e791b16b71f737789709`. Its final HEAD `441edb97a559b9e3625fbef713225fbec9440d07` passed default acceptance 811/811 and frozen EP2; extended had the same 91 failure identities as merged Part 1 (extended itself remains failing). The separate advisor S50 amendment is complete; see `docs/ledger/task/s50-advisor-amendment.md`. Never touch `task/first-episode-1929-research`.
 
 ## Baseline
 
