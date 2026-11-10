@@ -16,3 +16,4 @@ Tracked root before: `.gitignore`, `AGENTS.md`, `APPROVALS.md`, `CHANNEL_CONCEPT
 
 - Documentation suite after the final pin change: 12/12 PASS. Reusable lesson L262 was appended with the script; prior 261 entries preserved, single-commit and 69-commit history proofs PASS. Tracked root after: `.gitignore`, `AGENTS.md`, `DISTRIBUTION.json`, `HANDOFF_SPEC.md`, `PROJECT.md`, `README.md`.
 - Added regression coverage for both extracted-kit root inputs and archive fallback, including refusal of a broken root symlink; the standalone concept check retains its old root fallback. Documentation 12/12 PASS. Full suites must be rerun at the final committed HEAD.
+- Consolidated the seven prior status, decision, playbook and entry-pointer texts into the single historical owner `docs/archive/ROOT_HISTORY.md`, while retaining byte-identical originals as evidence. Current entry, setup and status owners link to the consolidated history.

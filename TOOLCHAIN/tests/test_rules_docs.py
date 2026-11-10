@@ -557,6 +557,8 @@ class RulesDocumentation(unittest.TestCase):
         for name, digest in archive_hashes.items():
             raw = (ROOT / 'docs/archive' / name).read_bytes()
             self.assertEqual(digest, hashlib.sha256(raw).hexdigest(), name)
+            if name != 'CHANNEL_CONCEPT_EN.txt':
+                self.assertIn(raw, (ROOT / 'docs/archive/ROOT_HISTORY.md').read_bytes(), name)
         # Legacy package member names must resolve to the archived source bytes
         # in this repository and to root bytes in a standalone extracted kit.
         sys.path.insert(0, str(ROOT / 'TOOLCHAIN'))
