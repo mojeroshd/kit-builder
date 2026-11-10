@@ -14,7 +14,7 @@ The owner now wants a coherent, unified, stable and simply repeatable kit before
 
 ## Next action, in order
 
-1. The owner picks a topic from the [discovery table](ledger/task/topic-discovery-route.md#discovery-results--2026-11-10) at gate 1.
+1. Complete the [harm-ranked audit pass](ledger/task/harm-triage-pass.md), then prepare and present the gate-1 packet for the [owner-selected topic](DECISIONS.md#2026-11-10--2008-housing-crisis-topic-selection); await the actual owner reply.
 2. Produce the first real episode on the proven route.
 3. Fix the open text-fit and stretched text-background defects in that episode's render round; see [Stage 4 evidence](../PROJECT.md#stages).
 4. Raise presentation quality.

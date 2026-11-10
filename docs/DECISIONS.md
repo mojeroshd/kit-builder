@@ -142,3 +142,10 @@ Scope: select candidate 1 and prepare the topic, research plan and limitations f
 Scope: one limited pre-approval pass ranking backlog and existing extended-test failures by harm; root-fix threats to approval or data integrity and damage to the next episode. Other items stay listed. This is not topic-packet approval, permission to delete or skip tests, paid calls, or publication. Exact owner message, [this chat](https://app.notion.com/chat?t=4148c179734e801f9cf200a9d7813439):
 
 > «تأیید می‌کنم: پیش از تأیید بستهٔ موضوع، یک دور محدود رفع ایراد انجام شود. فهرست کارهای بعدی و خطاهای قدیمی آزمون گسترده بر اساس میزان آسیب دسته‌بندی شوند. ایرادهایی که امنیت تأییدها یا درستی داده را تهدید می‌کنند یا اپیزود بعدی را خراب می‌کنند، از ریشه درست شوند و بقیه در فهرست بمانند. حذف یا کنار گذاشتن هر آزمون، تماس پولی و انتشار به تأیید جداگانهٔ من نیاز دارد.»
+
+
+## 2026-11-10 — Witness capture integrity and catalog maintenance
+
+Scope: require each witness video's ID, channel and view count to match that research's captured and dated evidence, rejecting missing or mismatched evidence; update the Studio catalog for new tools or changes to their use, not internal Kit tool bug fixes. This is not topic-packet approval, permission for provider calls or publication. Exact owner message, [this chat](https://app.notion.com/chat?t=4148c179734e801f9cf200a9d7813439):
+
+> «تأیید می‌کنم: ۱) شناسه، کانال و تعداد بازدید هر ویدیوی شاهد باید با دادهٔ ثبت‌شده و تاریخ‌دار همان پژوهش یکی باشد؛ اگر نبود یا فرق داشت، بسته رد شود. ۲) فهرست ابزارهای استودیو فقط برای ابزار تازه یا تغییر کاربرد به‌روز شود؛ رفع ایراد داخلی ابزارهای کیت لازم نیست آنجا ثبت شود.»
