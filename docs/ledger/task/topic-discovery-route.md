@@ -11,7 +11,7 @@
 
 ## Resume here
 
-The one permitted bound discovery run completed; the results and every request status are recorded below. The advisor directed preserving the historical C25 slip without rewriting and proceeding once the final pins match. Studio owns the C41 discovery catalog row: verify its merged row before any task merge. After Studio confirms, fetch current main and run fresh default acceptance and the same-main extended identity comparison if either side changed; then merge under C40. The owner chooses a topic at gate 1; no topic has been selected. A fresh agent may need the owner-supplied `Token.txt` setup credential; never hash or print credentials. No uploads or publication. Never fabricate source support, rights or HTTP statuses.
+The one permitted bound discovery run completed; the results and every request status are recorded below. The advisor directed preserving the historical C25 slip without rewriting and proceeding once final pins match; parity is confirmed. Studio catalog row is on main `80b087a`. Fresh default and same-main extended checks on task `4127035` versus main `962c5d6` passed the C40 comparison below. Merge under C40 only while main remains unchanged. The owner chooses a topic at gate 1; no topic has been selected. A fresh agent may need the owner-supplied `Token.txt` setup credential; never hash or print credentials. No uploads or publication. Never fabricate source support, rights or HTTP statuses.
 
 
 ## Offline route work — 2026-11-10
@@ -127,3 +127,10 @@ The other five qualified videos were reviewed by title/metadata only: one Philip
 513:channels.list=200 514:videos.list=200 515:playlistItems.list=200 516:playlistItems.list=200 517:videos.list=200 518:channels.list=200 519:videos.list=200 520:playlistItems.list=200
 521:videos.list=200 522:channels.list=200 523:playlistItems.list=200 524:playlistItems.list=200 525:videos.list=200 526:channels.list=200 527:videos.list=200
 ```
+
+
+## Final integration checks — 2026-11-10
+
+- Advisor directed preserving the historical `aabab1e` C25 transaction in history (C37) and proceeding normally with matching final pins. On merged task `4127035`, `front_research.py` matches its registered release hash. Studio main `80b087a` contains the Kit pre-topic discovery catalog row; Kit did not edit Studio.
+- Default: 863 ran, 0 failures, 0 errors, 0 skipped; 37/37 suites, EP2 handoff PASS, 34 historical entries identical and one existing gap. Same-main `962c5d6` extended: 1487 ran, 2 failures, 89 errors, 0 skipped, 56 suites; task `4127035`: 1496 ran, 2 failures, 89 errors, 0 skipped, 57 suites. All 91 full failure/error identities match; 0 new, 0 removed. Extended remains failing pre-existing debt. `run.py friction "main_extended=1 task_extended=1"` found no prior match.
+- New lesson L286 was appended by the canonical script, append-only proof PASS, docs 12/12, merged separately on main `962c5d6`; L285 was recorded earlier. Avoid an additional discovery run. The remaining limitation is the unproven full-episode distinct S06 visual coverage, not a topic choice.
