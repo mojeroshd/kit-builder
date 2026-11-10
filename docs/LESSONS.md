@@ -272,3 +272,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L266 (studio,quality,art-direction): A recovered-style private test was acceptable as a sample but the owner still judged it far from commercial quality.
 - L267 (studio,render,provenance): A private render's visible labels disagree with the tracked staging directions even though its handoff and video checksums verify.
 - L268 (studio,render,visual-review): A guarded sample passed automated checks while a decorative rail crossed labels, a document crop exposed a clipped line, and a chart title overlapped its frame.
+- L269 (studio,document,context): A highlighted quotation began at the first line of its scanned page, so a wider crop could not show prior text from that same page.
