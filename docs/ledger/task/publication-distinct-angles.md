@@ -22,4 +22,11 @@
 
 ## Resume here
 
-The implementation, generated draft, red/green tests, default acceptance and same-main comparison are complete; no further generation is needed. Coordinate the C41 Studio-owned catalog update without cross-executing Studio work, then re-fetch main and rerun any stale same-main comparison and required tests before C40 merge/delete. L284 is already recorded on main; do not duplicate it. Owner file a fresh sandbox may need: `Token.txt` setup credential; never record credential hashes. Do not upload media, publish, invoke providers or generate images.
+Studio catalog row updated on Studio main `595a551`. Main `5112313` was merged into this branch at `45014ac` and pushed; fresh task tests, documentation, default acceptance and same-main extended identities passed their respective C40 criteria as recorded below. Re-fetch main to confirm `5112313` remains current, merge this branch under C40 and delete its remote branch. L284 is already on main; do not duplicate it. Owner file a fresh sandbox may need: `Token.txt` setup credential; never record credential hashes. Do not upload media, publish, invoke providers or generate images.
+
+
+## 2026-11-10 — Fresh same-main closeout
+
+- Studio main `595a551` has the coordinated C41 catalog row naming `ec1eabb`. Kit main `5112313` was merged into this branch at `45014ac` and was still the fetched remote main during verification.
+- `python3 -B scripts/test_publication_step.py`: ran 31, OK. `python3 -B TOOLCHAIN/tests/test_rules_docs.py`: ran 12, OK. Default: ran 854, failures 0, errors 0, skipped 0, 36/36 suites; pinned handoff PASS, 34 historically identical entries and one existing gap.
+- Fresh same-main extended: ran 1485, failures 2, errors 89, skipped 0, 36/56 suites passed. Task at `45014ac`: ran 1487, failures 2, errors 89, skipped 0, 36/56 suites passed. All 91 failure/error identities, including the import-level suite error, match exactly: 0 new, 0 removed. Two additional registered tests explain the count difference. Extended is not green; known debt remains visible. Exact summary friction search: no match; L183 covers full identity comparison.
