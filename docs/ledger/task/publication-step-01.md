@@ -15,6 +15,8 @@
 
 - Addition from owner: «داخل بسته انتشار باید فایل SRT زیرنویس هم باشه» ([chat](https://app.notion.com/chat?t=414289fc81298047abd000a9791d14b4)); registered in `docs/DECISIONS.md`. Studio must ship SRT based on rendered caption cues; Kit validates UTF-8 SRT structure, non-overlap, word-for-word locked narration and the verified release manifest path/hash. Do not generate timing in Kit. Use a clearly labelled fixture until Studio ships its asset; cross-repo dependency is open. Add red cases: changed word, overlap, bad timestamp. No new render or release.
 
+- Pin correction: the Part A classification change modified `test_rules_docs.py` but its acceptance identity had not been updated in the same commit, contrary to C25. Corrected immediately on this branch: exact single hash entry updated, count remains 12; classification-only diff and focused docs pass recorded. The mistaken intermediate commit must not be merged as an independently complete result.
+
 ## Resume here
 
 Fetch both remotes first. Style lock is evidenced at Studio `8ea0b73`; preserve its private four-shot scope. Carry out Part B without marking final-video or publication approval. Capture each passing part in separate pushes; no public action or receipt fabrication.
