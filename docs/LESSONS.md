@@ -275,3 +275,5 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L269 (studio,document,context): A highlighted quotation began at the first line of its scanned page, so a wider crop could not show prior text from that same page.
 - L270 (studio,graphics,spoken-timing): A prior advisor's round-2 ban on counting through intermediate values was broader than S50, and the unchanged pixel check rejected even intended whole-pixel digit motion.
 - L271 (studio,graphics,stability,render): The pre-existing glyph stability check rejected intended rolling digits, and the first revised guarded run failed because its settled-frame lookup assumed a fixed filename padding.
+- L272 (studio,advisor,scope,stability): Advisor wording 'no check changes' blocked a value-driven rolling-counter request despite an existing owner receipt authorizing declared rolling motion.
+- L273 (studio,visual-review,camera): A document push-in described as perceptible was judged imperceptible in review, and its late frames entered the caption area.
