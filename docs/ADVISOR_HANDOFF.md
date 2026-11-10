@@ -16,7 +16,7 @@ The owner now wants a coherent, unified, stable and simply repeatable kit before
 
 1. **DONE —** Studio style milestone; see the [visual owner verdict](https://github.com/mojeroshd/studio/blob/8ea0b73/docs/CATALOG.md) and [register](DECISIONS.md). The three identified reuse gaps remain separate follow-up work.
 2. **DONE —** Minimal publication step delivered as a private draft; full-episode SRT and chapters remain pending a real render. See the [task ledger](ledger/task/publication-step-01.md). Address remaining audit Backlog items by harm.
-3. The 1929 opening has an MVP-accepted private video and a private publication draft using the real rendered-cue SRT; see the [opening ledger](ledger/task/1929-opening-publication-draft.md). This is not public clearance. Continue remaining route/audit work and the full episode; treat existing gates and scoped approvals as binding, not as statuses to bypass.
+3. Make route view show no `MISSING-TOOL`/`BLOCKED`; then complete the one-minute 1929 opening end to end, followed by the full episode. The opening has an MVP-accepted private video and a private publication draft using the real rendered-cue SRT; see the [opening ledger](ledger/task/1929-opening-publication-draft.md). This is not public clearance. Treat existing gates and scoped approvals as binding, not as statuses to bypass.
 
 ## Standing duties
 
