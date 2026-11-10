@@ -2,7 +2,7 @@
   "status": "PRIVATE_DRAFT",
   "handoff_sha256": "67aa2b5188d3e9de5b2683b2dee1fe2cde7e3fd54450b44726f3badec81a8133",
   "ledger_sha256": "da64ccd66ef96425603404f21b8bd5576438cf997a627a255c136906a0cd0e78",
-  "authored_json_sha256": "859e8a91f79ba0740eff73e0be894f41607f435d6cc7b6983e891535aecb7f1c",
+  "authored_json_sha256": "bd04d969fc9c070cad1a323fc53bd6c1498e9d62684f45b14947788ffb32c58b",
   "subtitle_path": "captions.srt",
   "subtitle_sha256": "9664ff731476bc5b847a0e1bb526ff6a1ef10037c55b9b220719a44d9c88c3dc",
   "studio_release": "https://github.com/mojeroshd/studio/releases/tag/test-1929-opening-02",

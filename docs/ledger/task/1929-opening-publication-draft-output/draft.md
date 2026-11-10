@@ -4,7 +4,7 @@ NEVER PUBLISHED. Studio release provenance must be independently verified agains
 
 ## 1. The timeline surprise — recommended
 
-**Title:** The Downturn Started Before the 1929 Crash
+**Title:** Why the 1929 Crash Timeline Changes the Story
 
 **Nano Banana prompt:** Create a 16:9 cinematic editorial illustration for a historical finance video. Show one clean horizontal timeline with two unmistakably ordered markers: an earlier economic peak and a later market crash. Use a strong contrast between a calm early point and a falling abstract line at the later point; spare, high-contrast composition readable on a phone. Optional text: BEFORE THE CRASH. The picture communicates chronology, not proof of causation. No photoreal identifiable real people. No fake documents, logos, fabricated figures or institutions.
 
