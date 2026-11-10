@@ -17,6 +17,8 @@
 
 - Acceptance identity correction: `0dd077b` mistakenly treated the documentation test identity hash as a file-content pin. `front_test_runner.py` hashes the selected test names, not file bytes; classification-only edits did not change those names. Restored the original identity entry without weakening or changing any test, and will run the full acceptance and pin proofs before merge. The two earlier intermediate commits are not individually complete results.
 
+- Subtitle/claim validation slice: `scripts/test_publication_step.py` against explicit no-op stubs reported `Ran 9 tests ... FAILED (failures=8)` (missing claim, unsupported claim, changed word, overlap, invalid timestamp, UTF-8 and line-count defects all red; one positive claim check passed). Friction search for `AssertionError: ValueError not raised`: none. Implemented strict UTF-8, sequential cue indices, HH:MM:SS,mmm range, at most two nonempty lines, non-overlap and exact whitespace-token narration equality; supported-claim references must be present. Fresh `Ran 9 tests in 0.001s / OK`. These are isolated helper fixtures, not real Studio subtitles or a complete package step.
+
 ## Resume here
 
-Fetch both remotes first. Style lock is evidenced at Studio `8ea0b73`; preserve its private four-shot scope. Carry out Part B without marking final-video or publication approval. Capture each passing part in separate pushes; no public action or receipt fabrication.
+Fetch both remotes first. Style lock is evidenced at Studio `8ea0b73`; preserve its private four-shot scope. Part B helper fixtures exist, not a full CLI or silver package. Implement manifest-bound SRT handling, verified handoff plus exact ledger and authored JSON, private draft output, field limits, thumbnail-later validation and red/green fixtures. Studio SRT remains a cross-repo dependency. Do not mark final-video or publication approval. Capture each passing part in separate pushes; no public action or receipt fabrication.
