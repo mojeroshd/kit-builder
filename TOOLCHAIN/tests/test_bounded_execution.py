@@ -28,7 +28,8 @@ class BoundedExecution(unittest.TestCase):
   x=copy.deepcopy(self.out);k='AI2_Pipeline_Agent/CHANNEL_CONCEPT_EN.txt';x[k]=x[k].replace(b'US-connected history',b'world history')
   with self.assertRaises(ValueError):m.validate_bounded_execution(x,R)
  def test_root_concept_same_bytes(self):
-  p=R.parent/'CHANNEL_CONCEPT_EN.txt'
+  p=R.parent/'docs/archive/CHANNEL_CONCEPT_EN.txt'
+  if not p.exists():p=R.parent/'CHANNEL_CONCEPT_EN.txt'
   if not p.exists():self.skipTest('Standalone toolchain has no kit root')
   self.assertEqual(p.read_bytes(),(R/'RULES/channel-concept-en.txt').read_bytes())
  def test_owner_relay_disabled(self):

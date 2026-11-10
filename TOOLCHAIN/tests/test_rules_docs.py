@@ -1,6 +1,7 @@
 """Documentation invariants and the generated journal index."""
 from pathlib import Path
 import ast
+import hashlib
 import json
 import contextlib
 import io
@@ -15,23 +16,15 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 JOURNAL = ROOT / 'TOOLCHAIN/RULES/experience-journal.jsonl'
-INDEX = ROOT / 'LESSONS.md'
+INDEX = ROOT / 'docs/LESSONS.md'
 
 # Exact paths are deliberate: every newly introduced guidance file requires review.
 CLASSIFICATION = {
     'AGENTS.md': ('entry', 'agent entry'),
-    'APPROVALS.md': ('history', 'decision history'),
-    'CHANNEL_CONCEPT_EN.txt': ('history', 'protected historical channel concept'),
-    'CURRENT_STATE.md': ('history', 'dated project state'),
     'HANDOFF_SPEC.md': ('active', 'contract'),
-    'KB_PLAYBOOK.md': ('pointer', 'old operating rules'),
-    'LESSONS.md': ('generated', 'generated journal index'),
     'PROJECT.md': ('active', 'roadmap'),
+    'docs/LESSONS.md': ('generated', 'generated journal index'),
     'README.md': ('active', 'setup and commands'),
-    'START.md': ('pointer', 'agent entry pointer'),
-    'START_HERE.md': ('pointer', 'agent entry pointer'),
-    'START_HERE_FA.md': ('pointer', 'agent entry pointer'),
-    'STATUS.md': ('pointer', 'old status'),
     'TOOLCHAIN/SYSTEM/contracts/VERSIONS.md': ('active', 'contract version status'),
     'TOOLCHAIN/RULES/experience-journal.jsonl': ('journal', 'active lesson journal'),
     'TOOLCHAIN/RULES/agent-practice-license.txt': ('data', 'license text'),
@@ -96,9 +89,11 @@ LOCATION_RULES = (
     ('TOOLCHAIN/SYSTEM/contracts/', 'contract', 'versioned contract material'),
     ('TOOLCHAIN/', 'history', 'historical implementation material'),
     ('docs/ledger/', 'history', 'historical task ledger'),
+    ('docs/archive/', 'history', 'archived root material'),
 )
 HISTORY_NOTICES = {'TOOLCHAIN/': 'docs/TOOLCHAIN_HISTORY.md',
-                   'CHANNEL_CONCEPT_EN.txt': 'docs/TOOLCHAIN_HISTORY.md'}
+                   'CHANNEL_CONCEPT_EN.txt': 'docs/TOOLCHAIN_HISTORY.md',
+                   'docs/archive/': 'docs/archive/README.md'}
 
 
 def location_covers(name, location):
@@ -248,8 +243,7 @@ def single_source_structure_errors(roadmap, handoff, rule_documents):
 
 # The scope is the owner's active operational documents, not code or records.
 CAP_DOCS = ('docs/RULES.md', 'docs/RUNBOOK.md', 'PROJECT.md',
-            'docs/ADVISOR_HANDOFF.md', 'AGENTS.md', 'START.md',
-            'START_HERE.md', 'START_HERE_FA.md', 'docs/ADVISOR_START.md')
+            'docs/ADVISOR_HANDOFF.md', 'AGENTS.md', 'docs/ADVISOR_START.md')
 CAP_NUMBER = r'(?:[0-9۰-۹]+|one|two|three|four|five|six|seven|eight|nine|ten|fifty)'
 CAP_CONTEXT = r'(?:requests?|calls?|chunks?|synthesis|tts|asr|groq|درخواست)'
 CAP_PATTERNS = [
@@ -553,6 +547,41 @@ class RulesDocumentation(unittest.TestCase):
         text = (ROOT / 'AGENTS.md').read_text(encoding='utf-8')
         self.assertIn('docs/RULES.md', text)
         self.assertIn('TOOLCHAIN/RULES/experience-journal.jsonl', text)
+        root_files = {p.name for p in ROOT.iterdir() if p.is_file() and not p.is_symlink()}
+        tracked = set(subprocess.check_output(['git', 'ls-files', '-z'], cwd=ROOT).decode().split('\0'))
+        self.assertEqual({'.gitignore', 'DISTRIBUTION.json', 'AGENTS.md', 'README.md', 'PROJECT.md', 'HANDOFF_SPEC.md'}, root_files & tracked)
+        self.assertIn('docs/LESSONS.md', text)
+        archive_hashes = json.loads((ROOT / 'docs/archive/ROOT_FILE_SHA256.json').read_text())
+        expected = {'APPROVALS.md','CHANNEL_CONCEPT_EN.txt','CURRENT_STATE.md','KB_PLAYBOOK.md','START.md','START_HERE.md','START_HERE_FA.md','STATUS.md'}
+        self.assertEqual(expected, set(archive_hashes))
+        for name, digest in archive_hashes.items():
+            raw = (ROOT / 'docs/archive' / name).read_bytes()
+            self.assertEqual(digest, hashlib.sha256(raw).hexdigest(), name)
+            if name != 'CHANNEL_CONCEPT_EN.txt':
+                self.assertIn(raw, (ROOT / 'docs/archive/ROOT_HISTORY.md').read_bytes(), name)
+        # Legacy package member names must resolve to the archived source bytes
+        # in this repository and to root bytes in a standalone extracted kit.
+        sys.path.insert(0, str(ROOT / 'TOOLCHAIN'))
+        try:
+            from SYSTEM import profiles
+            with tempfile.TemporaryDirectory(prefix='archive-source-') as td:
+                kit=Path(td); system=kit/'TOOLCHAIN/SYSTEM'; system.mkdir(parents=True)
+                archive=kit/'docs/archive'; archive.mkdir(parents=True)
+                names=['CHANNEL_CONCEPT_EN.txt','START.md','START_HERE_FA.md']
+                for name in names: (archive/name).write_bytes(('archived '+name).encode())
+                (system/'modules.json').write_text('{"format":1}')
+                (system/'source-inventory.json').write_text(json.dumps(names+['TOOLCHAIN/SYSTEM/modules.json','TOOLCHAIN/SYSTEM/source-inventory.json']))
+                out=profiles.inventory(kit)
+                for name in names: self.assertEqual(out[name],(archive/name).read_bytes())
+                for name in names: (kit/name).write_bytes(('root '+name).encode())
+                out=profiles.inventory(kit)
+                for name in names: self.assertEqual(out[name],(kit/name).read_bytes())
+                (kit/'START.md').unlink()
+                (kit/'START.md').symlink_to(kit/'missing-target')
+                with self.assertRaisesRegex(ValueError, 'unsafe|symlink'):
+                    profiles.inventory(kit)
+        finally:
+            sys.path.pop(0)
 
     def test_lessons_index_matches_journal(self):
         self.assertEqual(index_text(), INDEX.read_text(encoding='utf-8'))
@@ -567,7 +596,7 @@ class RulesDocumentation(unittest.TestCase):
     def test_lesson_append_transaction_and_proof(self):
         script = ROOT / 'scripts/append_lesson.py'
         self.assertTrue(script.is_file(), 'Standalone lesson append/proof script is missing')
-        paths = ['TOOLCHAIN/RULES/experience-journal.jsonl', 'LESSONS.md',
+        paths = ['TOOLCHAIN/RULES/experience-journal.jsonl', 'docs/LESSONS.md',
                  'TOOLCHAIN/SYSTEM/config/shared/RUNTIME_INPUT_PINS.json',
                  'TOOLCHAIN/SYSTEM/modules.json', 'TOOLCHAIN/tests/role-byte-locks.json']
         with tempfile.TemporaryDirectory(prefix='lesson-guard-test-') as td:

@@ -19,3 +19,5 @@ Current stage and ordered work: [PROJECT.md](../PROJECT.md). Check live Git head
 - Test-video acceptance belongs to the owner; Gemini review is evidence. The fixed prompt is in the [runbook](RUNBOOK.md#video-review-every-render).
 - Owner-made textless AI images may serve only as generic graphic backgrounds or props; all text and graphics are code-rendered, and historical photos and documents remain real archival material. Source and licence rules still apply.
 - New-project Text Lock and listening receipts bind the covered audio and private handoff actions; restore requires fresh scoped consent. The legacy route retains its separate plan and export approvals. No public publication is approved.
+
+- Prior root status and decisions are consolidated as historical evidence in [root history](archive/ROOT_HISTORY.md).

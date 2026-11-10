@@ -19,7 +19,7 @@ The previous unmerged attempt has known incomplete hash witnesses and a post-loc
 
 ## Resume here
 
-The advisor-authorized topic-bound research/comment implementation and five owner-message formats are checkpointed on this branch. Focused synthetic TopicPlanning tests passed 20/20; no real provider was called. Default acceptance passed 811/811, including frozen EP2; extended run reported the same 91 failure identities as main. L261 was appended with proof. Run both suites at this final committed HEAD and compare extended identities to `/vercel/sandbox/data/main-extended.json`; fix any new failures without dropping tests. If default and the no-new-failure comparison pass, merge Part 1 under C40, preserving the fact that extended is not green. Only after that merge begin Part 2 root consolidation, then the separate S50 amendment. Never touch `task/first-episode-1929-research`.
+Part 1 merged as `759380ffc0f6692693506d13163733b5819f58e9`; final committed HEAD `bba1101c410f9a2c2bec30062861a1bb15b5c2e5` passed default 811/811 and frozen EP2, and its extended run had the same 91 failing identities as baseline main (extended itself remains failing). Continue in `docs/ledger/task/root-document-consolidation.md` for Part 2, then the separate S50 amendment. Never touch `task/first-episode-1929-research`.
 
 ## Continuation baseline — 2026-11-09
 
