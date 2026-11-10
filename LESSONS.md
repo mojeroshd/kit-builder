@@ -264,3 +264,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L258 (phase1,consent,restore): A mechanically passing review could carry a negative owner message, and a fresh action grant could otherwise hide that invalid original decision.
 - L259 (phase1,quota,scope): An additional unknown-account-capacity check stopped an otherwise approved bounded provider workflow.
 - L260 (phase1,handoff,compatibility): The standalone frozen v2 exporter produced an archive after a v3.1 listening-approved visual intent was changed.
+- L261 (phase1,consent,topic): A planning-only topic approval or superseded topic choice could otherwise authorize a newer provider execution scope.
