@@ -265,3 +265,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L259 (phase1,quota,scope): An additional unknown-account-capacity check stopped an otherwise approved bounded provider workflow.
 - L260 (phase1,handoff,compatibility): The standalone frozen v2 exporter produced an archive after a v3.1 listening-approved visual intent was changed.
 - L261 (phase1,consent,topic): A planning-only topic approval or superseded topic choice could otherwise authorize a newer provider execution scope.
+- L262 (documentation,packaging,history): Moving a generated lesson index or legacy root input can break append-only history verification or archived package-member paths.
