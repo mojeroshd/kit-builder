@@ -27,7 +27,7 @@ Stabilisation precedes further episode production. Follow the ordered current ac
 
 - **DONE — Docs single-source:** owner-approved consolidation of active docs and regression checks; see the [task ledger](docs/ledger/task/docs-owner-single-source.md).
 
-- **Topic notes:** The bounded pre-topic discovery run and candidate evidence are recorded in the [task ledger](docs/ledger/task/topic-discovery-route.md#discovery-results--2026-11-10); the owner has not selected a topic. See [decisions](docs/DECISIONS.md#2026-11-10--pre-topic-discovery).
+- **Topic notes:** The bounded pre-topic discovery run and candidate evidence are recorded in the [task ledger](docs/ledger/task/topic-discovery-route.md#discovery-results--2026-11-10); the owner selected the 2008 US housing-crash candidate; the gate-1 topic packet remains unapproved. See [decisions](docs/DECISIONS.md).
 
 Nothing here starts without the owner's yes.
 
