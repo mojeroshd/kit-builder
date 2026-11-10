@@ -136,3 +136,9 @@ Scope: pre-topic discovery using public video metadata only, within free-tier qu
 Scope: select candidate 1 and prepare the topic, research plan and limitations for review. This is not approval of the gate-1 packet, a topic receipt, provider execution, Text Lock or publication. Owner's exact message, [this chat](https://app.notion.com/chat?t=4148c179734e801f9cf200a9d7813439):
 
 > «از جدول کشف موضوع، نامزد شمارهٔ ۱ را انتخاب می‌کنم: سقوط بازار مسکن آمریکا در ۲۰۰۸ و سرمایه‌گذارانی که آن را پیش‌بینی کردند. بستهٔ موضوع، طرح پژوهش و محدودیت‌هایش را آماده کنید تا بررسی کنم.»
+
+## 2026-11-10 — Limited harm-ranked audit pass before topic approval
+
+Scope: one limited pre-approval pass ranking backlog and existing extended-test failures by harm; root-fix threats to approval or data integrity and damage to the next episode. Other items stay listed. This is not topic-packet approval, permission to delete or skip tests, paid calls, or publication. Exact owner message, [this chat](https://app.notion.com/chat?t=4148c179734e801f9cf200a9d7813439):
+
+> «تأیید می‌کنم: پیش از تأیید بستهٔ موضوع، یک دور محدود رفع ایراد انجام شود. فهرست کارهای بعدی و خطاهای قدیمی آزمون گسترده بر اساس میزان آسیب دسته‌بندی شوند. ایرادهایی که امنیت تأییدها یا درستی داده را تهدید می‌کنند یا اپیزود بعدی را خراب می‌کنند، از ریشه درست شوند و بقیه در فهرست بمانند. حذف یا کنار گذاشتن هر آزمون، تماس پولی و انتشار به تأیید جداگانهٔ من نیاز دارد.»
