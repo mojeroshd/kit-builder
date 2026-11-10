@@ -278,5 +278,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L272 (studio,advisor,scope,stability): Advisor wording 'no check changes' blocked a value-driven rolling-counter request despite an existing owner receipt authorizing declared rolling motion.
 - L273 (studio,visual-review,camera): A document push-in described as perceptible was judged imperceptible in review, and its late frames entered the caption area.
 - L274 (studio,graphics,background,visual-review): A background drift of only a few whole pixels visibly stepped despite stable text; a longer movement initially exposed a thin empty frame edge.
-- L275 (git,pins,review): A pushed intermediate commit changed a pinned runtime file without its matching pin, although a later commit repaired the final pin.
-- L276 (publication,provenance): A music credit was removed from a private draft even though the actual full private render used that track.
+- L275 (studio,v31,delivery,provenance): A guarded v3.1 private render with an authorized music bed generated release notes claiming no music bed and omitted supplied per-run evidence and limitations.
