@@ -92,3 +92,14 @@ The task branch remains unmerged. Preserve all pushed work and the unchanged mai
 ### Resume here (main advanced)
 
 Current task branch remains unmerged; latest main is `1c91d164af8f33599bf2eaafe0f1166764cb7ff3`. Owner-supplied `Token.txt` SHA-256 `5f11bf0e21154f13161d71d8c463d9d3f40c351aa4dc43cafd56c170650530fe` must be reattached if a fresh sandbox lacks it. Record owner decision and C40 update, fix the publication author input and regenerate its fixture with matching manifest, run publication fixtures and documentation tests, and push each passing step. Do not merge the divergent journal histories or bypass the platform review. New `task/1929-opening-01` is ordered after the readiness merge; then prepare the selected ten sentences offline only, preserving the restored-epoch scope and asking for Text Lock on the actual packet, never pre-filling a gate. No provider, upload or publication is authorized.
+
+
+### Publication credit reproducibility (2026-11-10)
+
+- Reproduced missing author-input credit: `AssertionError: CAVERNS credit absent from authored input`; friction none. Added the exact original explicitly labeled music-credit line to the existing credit list (the generator's field is named `image_credits`; the entry identifies music). No generator or Studio file changed.
+- Retrieved the existing silver E1_R3 private handoff solely for fixture reconstruction, SHA-256 `0c1192a9d56d8e9dd979a276fede4f2df2edbcd91a02b9af0097230c6dd708e7`, verifier `EXPORTED_WITH_GAPS` with 10 gaps. Reconstructed the original exact-byte ledger and synthetic SRT checksum manifest; hashes matched the prior fixture manifest. The existing `scripts/publication_step.py` generated a new private fixture: draft and synthetic SRT are byte-identical to the previously restored versions; only the authored-input hash differs in the manifest. This is not a real SRT, release or publication.
+- Publication validator: `Ran 29 tests` / `OK`; exact-output and manifest-delta proof PASS. No provider, render or upload; Studio catalog row for the existing tool was read, and the tool itself was unchanged.
+
+### Resume here (credit regenerated)
+
+The task branch is pushed; the owner decision and supplied C40 text are recorded, and the publication input/fixture update has passed its local checks. The current main advanced and independently used journal ID L275, colliding with this branch's L275. Do not hand-edit pinned journal outputs, rewrite pushed history, or bypass the earlier platform review. Reconcile according to C37 with a lawful append-only path and a fresh same-current-main comparison before any merge. Bootstrap in a new sandbox needs `Token.txt` SHA-256 `5f11bf0e21154f13161d71d8c463d9d3f40c351aa4dc43cafd56c170650530fe` reattached if absent. After an authorized readiness merge, create `task/1929-opening-01` and use the owner's first-ten selection for offline work only; no Text Lock was granted.
