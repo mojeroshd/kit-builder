@@ -16,7 +16,7 @@ The owner now wants a coherent, unified, stable and simply repeatable kit before
 
 1. **DONE —** Studio style milestone; see the [visual owner verdict](https://github.com/mojeroshd/studio/blob/8ea0b73/docs/CATALOG.md) and [register](DECISIONS.md). The three identified reuse gaps remain separate follow-up work.
 2. **DONE —** Minimal publication step delivered as a private draft; full-episode SRT and chapters remain pending a real render. See the [task ledger](ledger/task/publication-step-01.md). Address remaining audit Backlog items by harm.
-3. Follow the next focus and unresolved defects in [Stage 4](../PROJECT.md#stages), using the [route at a glance](RUNBOOK.md#route-at-a-glance). No new topic or publication is approved.
+3. Follow the next focus and unresolved defects in [Stage 4](../PROJECT.md#stages), using the [route at a glance](RUNBOOK.md#route-at-a-glance). See the [offline topic-discovery diagnosis and proposed plan](ledger/task/first-episode-topic-research.md#offline-topic-discovery-diagnosis--2026-11-10); its v3.1 exploratory-scope question is not resolved. No new topic, provider run or publication is approved.
 
 ## Standing duties
 
