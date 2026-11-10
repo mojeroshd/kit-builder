@@ -50,3 +50,7 @@ Scope: publication-package draft; prompts for the owner, not agent-generated thu
 > «برای بسته انتشار نمیخوام خود ایجنت عکس‌های تامنیل رو بسازه. به جاش ۳ تا پرامپت بده که خودم با هوش مصنوعی نانوبنانا تامنیل‌ها رو بسازم.
 > ۳ تا عنوان هم که مرتبط با تامنیل‌هاست بسازه. تصاویر باید کلیک‌بیت باشن ... تامنیل‌ها و تایتل‌ها باید از ۳ زاویه مختلف از دل ویدیو ساخته بشن.
 > دیسکریپشن، تگ‌ها و سوال مخصوص پین کردن در کامنت‌ها رو بده.»
+
+## 2026-11-10 — Silver round-five style lock
+
+Owner: «چک کردم ویدیو خوبه.» Scope: the style of the four-shot private sample `test-silver-v31-chosen-style-05` only; not final-video acceptance, an entire episode, rights clearance or publication. Canonical visual verdict and evidence: [Studio catalog at 8ea0b73](https://github.com/mojeroshd/studio/blob/8ea0b73/docs/CATALOG.md), [owner-verdict ledger](https://github.com/mojeroshd/studio/blob/dea74fa/docs/ledger/task/style-lock-round5.md), [private sample](https://github.com/mojeroshd/studio/releases/tag/test-silver-v31-chosen-style-05).

@@ -14,7 +14,7 @@ The owner now wants a coherent, unified, stable and simply repeatable kit before
 
 ## Next action, in order
 
-1. Improve Studio templates toward commercial grade: shared rails, fades, typography and depth. Obtain owner style frames before code; reuse prior craft.
+1. **DONE —** Studio style milestone; see the [visual owner verdict](https://github.com/mojeroshd/studio/blob/8ea0b73/docs/CATALOG.md) and [register](DECISIONS.md). The three identified reuse gaps remain separate follow-up work.
 2. Build the missing minimal publication step, then address remaining audit Backlog items by harm.
 3. Make route view show no `MISSING-TOOL`/`BLOCKED`; then run the one-minute 1929 opening end to end, followed by the full episode. Treat existing gates and scoped approvals as binding, not as statuses to bypass.
 
