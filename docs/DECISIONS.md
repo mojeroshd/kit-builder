@@ -130,3 +130,9 @@ Interpretation: consider any era through the present, still within the channel's
 Scope: pre-topic discovery using public video metadata only, within free-tier quota and code caps, without automatic retries; no comments, captions, transcripts, topic choice or publication. Exact owner message, [this chat](https://app.notion.com/chat?t=4148c179734e801f9cf200a9d7813439):
 
 > «تأیید می‌کنم: قبل از انتخاب موضوع، پژوهش کشف موضوع فقط با اطلاعات عمومی ویدیوها (بدون نظرها، زیرنویس یا متن ویدیو)، فقط از سهمیهٔ رایگان و در سقف کد و بدون تلاش خودکار دوباره انجام شود. نتیجه فقط فهرست موضوع‌های نامزد است و انتخاب موضوع همچنان با خودم است.»
+
+## 2026-11-10 — 2008 housing crisis topic selection
+
+Scope: select candidate 1 and prepare the topic, research plan and limitations for review. This is not approval of the gate-1 packet, a topic receipt, provider execution, Text Lock or publication. Owner's exact message, [this chat](https://app.notion.com/chat?t=4148c179734e801f9cf200a9d7813439):
+
+> «از جدول کشف موضوع، نامزد شمارهٔ ۱ را انتخاب می‌کنم: سقوط بازار مسکن آمریکا در ۲۰۰۸ و سرمایه‌گذارانی که آن را پیش‌بینی کردند. بستهٔ موضوع، طرح پژوهش و محدودیت‌هایش را آماده کنید تا بررسی کنم.»
