@@ -274,3 +274,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L268 (studio,render,visual-review): A guarded sample passed automated checks while a decorative rail crossed labels, a document crop exposed a clipped line, and a chart title overlapped its frame.
 - L269 (studio,document,context): A highlighted quotation began at the first line of its scanned page, so a wider crop could not show prior text from that same page.
 - L270 (studio,graphics,spoken-timing): A prior advisor's round-2 ban on counting through intermediate values was broader than S50, and the unchanged pixel check rejected even intended whole-pixel digit motion.
+- L271 (studio,graphics,stability,render): The pre-existing glyph stability check rejected intended rolling digits, and the first revised guarded run failed because its settled-frame lookup assumed a fixed filename padding.
