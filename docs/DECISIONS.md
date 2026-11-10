@@ -115,4 +115,4 @@ Scope: the owner directs that the 1929 episode not be worked on further; the vid
 >
 > «این اپیزود رو دیگه کار نمیکنیم. فقط برای راه اندازی کیت بود و اصلا مهم نیست.»
 
-The requested closeout includes preserving the existing work and first privately uploading the identified local checkpoint; its current recovery status is in the [task history](ledger/task/1929-full-episode-prep.md#route-consolidation-checkpoint-stop).
+The earlier request to upload the identified local checkpoint is superseded by the advisor decision to proceed without that lost snapshot and never reconstruct it. Preserve the previously verified private history; see the [checkpoint-loss record](FRICTION_LOG.md#friction-log).
