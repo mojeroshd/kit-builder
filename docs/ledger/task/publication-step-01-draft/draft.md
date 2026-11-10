@@ -24,7 +24,7 @@ NEVER PUBLISHED. FULL-EPISODE SRT IS A SYNTHETIC FIXTURE — NOT A RELEASE SUBTI
 
 ## 3. The path through clearing
 
-**Title:** When Silver Fell, Clearing Members Received Margin Payments
+**Title:** Why Silver’s Fall Sent Margin Money Through Clearing
 
 **Nano Banana prompt:** Create a 16:9 cinematic editorial illustration for a historical finance video. One stream of unmarked silver tokens disappears into a large anonymous mechanical clearing device, with a narrow illuminated exit; dramatic contrast, one high-tension focal image and a clean mobile-readable composition. Add at most these three words: WHERE'D IT GO? The mechanism is a metaphor for variation-margin payments, not evidence identifying ultimate winners. Stylized non-photoreal figures are permitted only if useful. No photoreal identifiable real people. No fake documents, logos, amounts or institutions.
 
