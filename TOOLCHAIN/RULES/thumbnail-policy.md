@@ -1,15 +1,15 @@
 > **Superseded/missing — publication commands only.** The documented `publishing.py`, `thumbnail_contract.py` and EP2 publication example are absent from the current checkout and private release catalog; the old pack/check commands cannot be treated as available. See [publication draft and next-step backlog](../../docs/ledger/task/silver-publication-package.md). Image and editorial requirements below remain requirements, not a working implementation.
 
-# Mandatory thumbnail contract — THUMBNAILS-3-JPG-1920-v1.0
+# Mandatory thumbnail contract — three owner-made thumbnails
 
 ## Authority and scope
-Explicit owner instruction in this session. Mandatory for every future video from now on, irrespective of episode/topic; no 1/2-thumbnail default. This integrated current-source contract takes precedence over older thumbnail-count,1280x720,PNG/multi-format and mixed-folder instructions. Prior handoffs are not bundled or automatically rebuilt. Does not authorize public upload, spending, audio/video edits or any other production gate waiver.
+The [2026-11-10 owner decision](../../docs/DECISIONS.md) applies to every future video, irrespective of topic; no 1/2-thumbnail default. It supersedes the previous 1920×1080 JPEG-only and agent-made-image requirements. [YouTube thumbnail guidance](https://support.google.com/youtube/answer/72431) is referenced for context; the owner’s minimum and size cap are the contract. Prior handoffs are not bundled or automatically rebuilt. This does not authorize public upload, spending, audio/video edits or any other production gate waiver.
 
 ## Final deliverable — exact contract
 - Exactly THREE final thumbnails per video.
-- Each is a genuine decodable JPEG with filename extension .jpg and native delivered dimensions exactly1920x1080 pixels (16:9). Render at this resolution; do not deliver upscaled1280 substitutes.
-- Final lowercase `thumbnails/` directory contains exactly these THREE image files, nothing else: no PNG/WebP, no extra resolutions, no fourth alternative, no README/manifest/brief/source/preview/hidden file/subdirectory/symlink.
-- Suggested names:01_A.jpg,02_B.jpg,03_C.jpg. Names are recommendations, not an additional owner constraint.
+- Each is a genuine decodable JPG or PNG, 16:9 (at most 1% aspect-ratio tolerance), at least 1280×720 pixels, and at most 2,000,000 bytes. Artificial enlargement is prohibited. Dimensions alone cannot prove an image was not upscaled; record provenance and reject detectable enlargement.
+- Final lowercase `thumbnails/` directory contains exactly these THREE JPG or PNG image files, nothing else: no extra resolutions, fourth alternative, README/manifest/brief/source/preview/hidden file/subdirectory/symlink.
+- Suggested names: `01_A.jpg`, `02_B.png`, `03_C.jpg`; names and per-image format choice are not additional owner constraints.
 - Editing sources and internal preview/QA evidence stay OUTSIDE this folder. They are not extra public thumbnail versions; do not ship additional image formats/resolutions by default. Keep technical manifests in quality/ or package root.
 
 ## Editorial contract — all three required
@@ -21,7 +21,7 @@ Explicit owner instruction in this session. Mandatory for every future video fro
 6. Pair each with the actual locked title in a short external review note: angle, episode evidence/section, complementary information, hook/payoff, final image SHA256, and actual visual-review scope. Notes are not inside thumbnails/.
 
 ## Workflow integration
-AI1 research/title stage: propose three supported angles tied to the current title and episode evidence. AI2 production/publication stage: make three final JPEGs, not briefs alone; inspect ACTUAL final native-resolution JPEGs and internal320x180/160x90 mobile previews for legibility, clipping, overlap, hierarchy and honest promise. Internal preview files remain outside thumbnails/. If tools fail or an angle has no evidence, stop the thumbnail handoff and report the specific blocker, not a fake PASS.
+AI1 research/title stage: propose three supported angles and paired titles tied to episode evidence. The owner makes the images with Nano Banana; the agent supplies three prompts and does not generate them. Once the owner supplies images, inspect the ACTUAL files and internal 320×180/160×90 mobile previews for legibility, clipping, overlap, hierarchy and honest promise. Internal previews remain outside thumbnails/. If tools fail, provenance is unclear, or an angle has no evidence, report the specific limitation, not a fake PASS.
 
 Run technical validation AFTER all packaging/copying as well as before packaging:
 `python run.py publish check /path/to/PUBLICATION --report /path/to/quality/THUMBNAIL_TECHNICAL_CHECK.json`
@@ -30,7 +30,7 @@ Exit0 = technical folder/image checks only. Exit3 = do not label this thumbnail 
 No automatic memory promise: load current PROJECT_MEMORY and this current policy in future sessions. No older instruction supersedes this current contract. No external-host installation is claimed.
 
 ## Actual integrated final publication pack command
-`python run.py publish pack /path/to/PUBLICATION --out /path/outside/PUBLICATION.zip` validates all3 real JPEGs and a title/image-bound editorial review, reruns the existing publishing-script gate, then creates a ZIP atomically from explicit safe allowlisted members. No skip flag. `check.py pack` is the planning-text/spec gate only, NOT a final image package builder. Missing data blocks final packing. Both role exports include the policy and thumbnail validator; AI2 also includes publishing.py and uses it directly via `python publishing.py pack ...`. No sidecar overlay installation required.
+The historic `python run.py publish pack` route and its former JPEG validator are absent, as noted above. Do not claim that command currently works or that it enforces this revised contract. A private offline draft step can validate supplied images, but cannot establish their provenance or grant publication approval. Existing publication and source gates remain unchanged.
 
 
 ## Three title alternatives (owner update)

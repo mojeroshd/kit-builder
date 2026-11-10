@@ -58,3 +58,9 @@ Owner: «چک کردم ویدیو خوبه.» Scope: the style of the four-shot 
 ## 2026-11-10 — SRT in the publication package
 
 Scope: include subtitles in the publication package. Exact owner message, [this chat](https://app.notion.com/chat?t=414289fc81298047abd000a9791d14b4): «داخل بسته انتشار باید فایل SRT زیرنویس هم باشه» Studio supplies the rendered-cue SRT; Kit validates and packages it, but does not generate subtitle timing. This does not authorize upload or publication.
+
+## 2026-11-10 — Owner-made thumbnail format
+
+Scope: future thumbnail format and owner-made images, superseding the prior 1920×1080 JPEG-only and agent-made-image requirements, not publication or other gates. Exact owner message, [this chat](https://app.notion.com/chat?t=414289fc81298047abd000a9791d14b4):
+
+> «تأیید می‌کنم قانون تامنیل تغییر کند به: نسبت ۱۶:۹، حداقل ۱۲۸۰×۷۲۰، قالب JPG یا PNG، حداکثر ۲ مگابایت، بدون بزرگ‌نمایی مصنوعی. تصاویر را خودم با نانوبنانا می‌سازم.»
