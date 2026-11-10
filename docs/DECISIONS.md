@@ -98,3 +98,7 @@ Scope: replace only the spoken S007 date form `1929-08` with `August 1929`; reta
 ## 2026-11-10 — 1929 opening revised packet review
 
 Scope: the shown packet `722beab2c93c2c834974285d4d2d7fb993f21171e7cde9a5208da934595586a0`, Text Lock and free-tier synthesis and ASR within the shown caps; no paid service, retry, artwork, export or publication. Owner's actual standalone response in [this chat](https://app.notion.com/chat?t=4142940933c98057bb4600a9d8fb06a1): «تایید». The owner subsequently explicitly identified that message as the actual Text Lock reply for this packet and current epoch. Keep actual gate receipts in the private project, not Git; a later restore requires fresh consent.
+
+## 2026-11-10 — 1929 opening listening review
+
+Scope: all listening checkpoints and the described private v3.1 handoff for packet `77cc521147795f5d7d12e79ecd9c453923a08616c85420684ba3037b0a16cb10` in the current epoch; no video render or public publication. The owner's actual standalone response in [this chat](https://app.notion.com/chat?t=4142940933c98057bb4600a9d8fb06a1): «تایید». The owner subsequently explicitly identified that reply as passing all checkpoints and approving the described private handoff. Keep actual gate receipts in the private project, not Git; a later restore requires fresh consent.
