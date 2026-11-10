@@ -2,7 +2,7 @@
 
 ## Resume here
 
-Part 1 merged as `759380ffc0f6692693506d13163733b5819f58e9`. Root files have been relocated on this branch, originals preserved byte-for-byte in `docs/archive/`, generated lesson index moved to `docs/LESSONS.md`, and active entry/status/setup owners link to the archive. Package source aliases preserve legacy output names and lesson-append verification supports both historical and relocated index paths. Documentation tests passed 12/12; run them again after the final pin change, run default acceptance and frozen EP2, and compare extended failures with the Part 1 baseline before merge. L262 has been appended and history proof passed. Then merge under C40 and do the separate S50 amendment. Never touch `task/first-episode-1929-research`.
+Part 2 merged as `ecd939afded0304cabb9e791b16b71f737789709`. Its final HEAD `441edb97a559b9e3625fbef713225fbec9440d07` passed default acceptance 811/811 and frozen EP2; extended had the same 91 failure identities as merged Part 1 (extended itself remains failing). Continue with the separate advisor S50 amendment in `docs/ledger/task/s50-advisor-amendment.md`. Never touch `task/first-episode-1929-research`.
 
 ## Baseline
 
@@ -17,3 +17,5 @@ Tracked root before: `.gitignore`, `AGENTS.md`, `APPROVALS.md`, `CHANNEL_CONCEPT
 - Documentation suite after the final pin change: 12/12 PASS. Reusable lesson L262 was appended with the script; prior 261 entries preserved, single-commit and 69-commit history proofs PASS. Tracked root after: `.gitignore`, `AGENTS.md`, `DISTRIBUTION.json`, `HANDOFF_SPEC.md`, `PROJECT.md`, `README.md`.
 - Added regression coverage for both extracted-kit root inputs and archive fallback, including refusal of a broken root symlink; the standalone concept check retains its old root fallback. Documentation 12/12 PASS. Full suites must be rerun at the final committed HEAD.
 - Consolidated the seven prior status, decision, playbook and entry-pointer texts into the single historical owner `docs/archive/ROOT_HISTORY.md`, while retaining byte-identical originals as evidence. Current entry, setup and status owners link to the consolidated history.
+
+- Final Part 2 HEAD: default `ran=811 failures=0 errors=0 skipped=0`, 34/34 suites; EP2 PASS SHA-256 `05b3d4266481a1e1ee9cdd79476f34033e067dd630caf672c441ea238d4e40a4`, 19,633,404 bytes, 34 historical entries identical and one existing gap. Extended `ran=1444 failures=2 errors=89`, same 91 suite-qualified failure identities as Part 1, none added or removed.
