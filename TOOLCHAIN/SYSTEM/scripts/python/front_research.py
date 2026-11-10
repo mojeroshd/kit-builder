@@ -1,5 +1,5 @@
 """Front research orchestration; native collector/scoring and all source gates retained.
-No thresholds changed. Planning is offline; v3.1 execution is topic-bound.
+No thresholds changed. Planning is offline; execution is topic- or discovery-plan-bound.
 """
 from front_common import *
 import csv,io,sys,subprocess,sqlite3,zipfile,importlib,contextlib,importlib.metadata as metadata

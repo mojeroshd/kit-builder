@@ -5624,7 +5624,7 @@
         "AI1_Research_Agent/front_research.py",
         "AI2_Pipeline_Agent/front_research.py"
       ],
-      "release_sha256": "5926c9140cf6d5d9af45f99de4784b7f406d5432a98be24bdd247690fdb37271"
+      "release_sha256": "b649da9de728b4732becd9015d5ff02ee091b31029274f13bce188dfae3fab1c"
     }
   ],
   "fragments": {
