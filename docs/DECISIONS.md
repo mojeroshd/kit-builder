@@ -102,3 +102,7 @@ Scope: the shown packet `722beab2c93c2c834974285d4d2d7fb993f21171e7cde9a5208da93
 ## 2026-11-10 — 1929 opening listening review
 
 Scope: all listening checkpoints and the described private v3.1 handoff for packet `77cc521147795f5d7d12e79ecd9c453923a08616c85420684ba3037b0a16cb10` in the current epoch; no video render or public publication. The owner's actual standalone response in [this chat](https://app.notion.com/chat?t=4142940933c98057bb4600a9d8fb06a1): «تایید». The owner subsequently explicitly identified that reply as passing all checkpoints and approving the described private handoff. Keep actual gate receipts in the private project, not Git; a later restore requires fresh consent.
+
+## 2026-11-10 — 1929 opening Gate 4 MVP acceptance
+
+Scope: the owner accepted Studio's `test-1929-opening-02` video (SHA-256 `fb02d3a1b7a349b479ef4fe02abdde4809861dc51d5063699e7fae93deb8e2f3`) as an MVP test to assess the end-to-end kit, not as publication or Gate 5 approval. The exact owner verdict and source reference are retained in the private Gate 4 receipt; see Studio owner-verdict record in [session](session://f6629409-33c9-819a-8e5c-00038893298b/41429409-33c9-804a-ac17-00a90951bc53), event 1776, and [release](https://github.com/mojeroshd/studio/releases/tag/test-1929-opening-02).
