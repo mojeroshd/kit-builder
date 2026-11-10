@@ -1,4 +1,4 @@
-Fresh post-pin comparison against current origin/main 1c91d164af8f33599bf2eaafe0f1166764cb7ff3; task tree 61913cb. Extended suite is NOT PASS. Baseline setup verified against identical locked dependencies. The earlier 043c9c1 comparison is historical; no failure identity was dropped or quarantined.
+Fresh post-main-merge comparison against origin/main 1c91d164af8f33599bf2eaafe0f1166764cb7ff3; task merge 40c973f50a88e214b26e61613c8dd9f64b0838b2. Extended suite is NOT PASS. The baseline uses identical locked dependencies. No failure identity was dropped or quarantined.
 main ran=1444 failures=2 errors=89 skipped=0
 branch ran=1481 failures=2 errors=89 skipped=0
 added=0 removed=0
