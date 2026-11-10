@@ -139,8 +139,8 @@ def document_errors(name, category, role, text):
         positions = [text.find(source) for source in SOURCES]
         if any(pos < 0 for pos in positions) or positions != sorted(positions):
             errors.append('Entry must list all sources in order: ' + name)
-        if not re.search(r'whole[^\n]*TOOLCHAIN/RULES/experience-journal\.jsonl', text, re.I):
-            errors.append('Entry must request the whole journal: ' + name)
+        if not re.search(r'search[^\n]*TOOLCHAIN/RULES/experience-journal\.jsonl', text, re.I) or not re.search(r'never read[^\n]*(?:in full|entire)', text, re.I):
+            errors.append('Entry must search, never read the journal in full: ' + name)
         if 'LESSONS.md' not in text or not re.search(r'\bindex\b', text, re.I):
             errors.append('Entry must identify the journal index: ' + name)
     elif category == 'pointer':
@@ -265,6 +265,9 @@ def active_cap_literal_errors(documents):
     errors = []
     for name, text in documents.items():
         for number, line in enumerate(text.splitlines(), 1):
+            # The active synthesis rule owns its number; parity is checked separately.
+            if name == 'docs/RULES.md' and line.startswith('- [K06] '):
+                line = re.sub(r'at most (?:one|two|three|four|five|six|seven|eight|nine|ten|[0-9]+) synthesis requests', '', line, flags=re.I)
             if any(pattern.search(line) for pattern in CAP_PATTERNS):
                 errors.append(f'Provider/route cap literal in {name}:{number}')
     return errors
@@ -316,13 +319,16 @@ def cli_default(source, option):
     return values[0]
 
 
-def cap_parity_errors(readme, audio_source, comments_source, cli_source):
-    patterns = (r'(\d+)\s+Groq ASR requests', r'(\d+)\s+TTS\s+chunks',
-                r'(\d+)\s+requests per video')
+def cap_parity_errors(readme, rules, audio_source, comments_source, cli_source):
+    patterns = (r'(\d+)\s+Groq ASR requests', r'(\d+)\s+requests per video')
     matches = [re.findall(pattern, readme, re.I) for pattern in patterns]
-    if any(len(values) != 1 for values in matches):
-        return ['README must document each cap exactly once']
-    documented = tuple(int(values[0]) for values in matches)
+    rule_lines = re.findall(r'(?m)^- \[K06\] .*$', rules)
+    synthesis = re.findall(r'at most (one|two|three|four|five|six|seven|eight|nine|ten|[0-9]+) synthesis requests', rule_lines[0], re.I) if len(rule_lines) == 1 else []
+    if any(len(values) != 1 for values in matches) or len(synthesis) != 1 or re.search(r'(?:[0-9]+|one|two|three)\s+TTS\s+chunks', readme, re.I):
+        return ['Caps must have one canonical documented value']
+    words = {word: number for number, word in enumerate(('zero','one','two','three','four','five','six','seven','eight','nine','ten'))}
+    value = synthesis[0].lower()
+    documented = (int(matches[0][0]), int(value) if value.isdigit() else words[value], int(matches[1][0]))
     audio_plan = function_node(audio_source, 'auto_plan')
     audio_run = function_node(audio_source, 'auto_run')
     comments_plan = function_node(comments_source, 'plan')
@@ -406,7 +412,7 @@ class RulesDocumentation(unittest.TestCase):
         self.assertTrue(document_errors('example.md', 'entry', 'entry',
                                        'docs/ADVISOR_HANDOFF.md docs/RULES.md'))
         self.assertEqual([], document_errors('example.md', 'entry', 'entry',
-            'docs/RULES.md\nwhole TOOLCHAIN/RULES/experience-journal.jsonl (LESSONS.md index)\ndocs/ADVISOR_HANDOFF.md'))
+            'docs/RULES.md\nSearch TOOLCHAIN/RULES/experience-journal.jsonl (LESSONS.md index); never read it in full\ndocs/ADVISOR_HANDOFF.md'))
         self.assertTrue(document_errors('example.md', 'pointer', 'pointer', 'No target'))
         self.assertTrue(document_errors('example.md', 'pointer', 'pointer', 'AGENTS.md' + 'x' * 1000))
         self.assertTrue(document_errors('example.md', 'history', 'history', 'Undated prose'))
@@ -462,7 +468,7 @@ class RulesDocumentation(unittest.TestCase):
         audio = (ROOT / 'TOOLCHAIN/SYSTEM/scripts/python/front_audio.py').read_text(encoding='utf-8')
         comments = (ROOT / 'TOOLCHAIN/SYSTEM/scripts/python/front_comments.py').read_text(encoding='utf-8')
         cli = (ROOT / 'TOOLCHAIN/SYSTEM/scripts/python/front_cli.py').read_text(encoding='utf-8')
-        self.assertEqual([], cap_parity_errors(readme, audio, comments, cli))
+        self.assertEqual([], cap_parity_errors(readme, (ROOT / 'docs/RULES.md').read_text(encoding='utf-8'), audio, comments, cli))
 
     def test_cap_invariants_reject_regressions(self):
         for text in ('at most two synthesis requests', 'maximum 11 Groq requests',
@@ -475,16 +481,26 @@ class RulesDocumentation(unittest.TestCase):
         audio = 'def auto_plan(root, max_asr_requests=10):\n if 0 < len(parts) <= 2: pass\ndef auto_run(root, confirm, max_asr_requests=10): pass\n'
         comments = 'def plan(root, max_requests=1):\n if 1 <= max_requests <= 50: pass\n'
         cli = "parser.add_argument('--asr-max-requests', default=10)\n"
-        readme = '10 Groq ASR requests and 2 TTS chunks; 50 requests per video'
-        self.assertEqual([], cap_parity_errors(readme, audio, comments, cli))
-        self.assertTrue(cap_parity_errors(readme.replace('10 Groq', '11 Groq'), audio, comments, cli))
-        self.assertTrue(cap_parity_errors(readme, audio, comments.replace('<= 50', '<= 51'), cli))
-        self.assertTrue(cap_parity_errors(readme, audio, comments, cli.replace('default=10', 'default=11')))
+        readme = '10 Groq ASR requests; 50 requests per video'
+        rules = '- [K06] at most two synthesis requests; no automatic retry.'
+        self.assertEqual([], active_cap_literal_errors({'docs/RULES.md': rules}))
+        self.assertTrue(active_cap_literal_errors({'docs/RULES.md': rules + ' maximum 11 Groq requests'}))
+        self.assertEqual([], cap_parity_errors(readme, rules, audio, comments, cli))
+        self.assertTrue(cap_parity_errors(readme, rules.replace('two', 'three'), audio, comments, cli))
+        self.assertTrue(cap_parity_errors(readme + '; 2 TTS chunks', rules, audio, comments, cli))
+        self.assertTrue(cap_parity_errors(readme.replace('10 Groq', '11 Groq'), rules, audio, comments, cli))
+        self.assertTrue(cap_parity_errors(readme, rules, audio, comments.replace('<= 50', '<= 51'), cli))
+        self.assertTrue(cap_parity_errors(readme, rules, audio, comments, cli.replace('default=10', 'default=11')))
         with self.assertRaises(ValueError):
-            cap_parity_errors(readme, audio.replace('<= 2', '< 2'), comments, cli)
+            cap_parity_errors(readme, rules, audio.replace('<= 2', '< 2'), comments, cli)
 
     def test_comment_collection_order_and_stop_safeguards(self):
         runbook = (ROOT / 'docs/RUNBOOK.md').read_text(encoding='utf-8')
+        self.assertEqual(1, runbook.count('legacy, EP2 reproduction only; not an approved route for new projects'))
+        self.assertIn('planning-only packets never authorize execution', runbook)
+        self.assertIn('topic receipt and code caps', runbook)
+        self.assertIn('Unknown remaining account quota alone is not a gate', runbook)
+        self.assertIn('pre-v3.1 legacy projects only', runbook)
         self.assertEqual(1, runbook.count('**Comment collection order:**'))
         paragraph = runbook.split('**Comment collection order:**', 1)[1].split('\n\n', 1)[0]
         self.assertLess(paragraph.index('Use the official YouTube Data API route first'),

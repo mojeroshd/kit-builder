@@ -16,6 +16,49 @@ Run `python3 -B TOOLCHAIN/run.py friction "<verbatim error>"` to list matching r
 
 Use this after the ordered readings in [Advisor entry](ADVISOR_START.md); this is the first operational read. The command route is Phase 1; video review is an advisor procedure. Set every capitalized shell variable to the real, current episode value; never use example hashes, fixtures, past replies or guessed IDs as current evidence. Use canonical absolute paths (C09). Keep a task ledger with the state, commands, exact HTTP statuses, checkpoint hashes, actual owner-message references and evidence. No automatic retry; free tiers only. On quota, rate-limit, billing or auth error stop and report its verbatim message (C18). Stop on review/platform blocks or failed gates; preserve raw responses and failure checkpoints. An owner reply never implies approval outside the scope shown to them.
 
+## New-project v3.1 gates
+
+New projects created by `front init` use the v3.1 witness model. The numbered Phase 1 command sequence below describes the **pre-v3.1 legacy route**, not a runnable sequence for a v3.1 project: do not use its old planning, audio confirmation or export-consent commands on a marked project. Kit Builder front owns gates 1–3; Studio render owns gate 4 and the publication step owns gate 5. The front tests do not certify the latter two. Official research and comment execution after gate 1 is bound to the topic receipt and code caps; planning-only packets never authorize execution.
+
+The standalone v2 exporter is legacy, EP2 reproduction only; not an approved route for new projects. The [Backlog](../PROJECT.md#backlog) retains the frozen-producer isolation work.
+
+### Owner-message formats
+
+These are requests, not approvals. Show the complete actual packet and its hash before asking, retain the real reply and reference in a private project outside Git, and bind each decision to the exact shown inputs. Do not fabricate a reply or assume a request was approved. A changed approved input requires that gate again; a restore requires fresh scope-specific consent in the new epoch. Private test renders do not authorize publication.
+
+1. **Topic choice:** Show the actual topic, research brief and limitations in the v3.1 topic packet. Ask the owner to select that topic and approve the packet's disclosed free-tier official research and comment planning and execution scope. A standalone `تأیید` or `approve` is accepted only in response to the packet actually shown.
+2. **Text Lock:** Show the generated full narration, sentence-level visual intents, sources and review packet, including its explicit free-tier synthesis and ASR scope and code caps. Ask for approval of that exact packet and Text Lock. Record the actual positive reply and reference; a change request is not approval. No paid service, retry, artwork or publication is included.
+3. **Listening acceptance:** Present the audio, every listening checkpoint, the v3.1 listening packet and its disclosed word projections and private handoff scope. Ask whether every checkpoint passes and whether the disclosed private handoff is approved. A standalone `تأیید` or `approve` is accepted only after that exact scope is shown. If any checkpoint fails, do not mark all-pass.
+4. **Final-video acceptance:** Show the exact private rendered file and its SHA-256, evidence and limitations. Ask for acceptance of that specific video. Preserve the actual message, reference and file hash privately; no publication is implied. This is not a front-path gate.
+5. **Public publication:** Show the exact video and the actual destination, title, description, thumbnail and other material to be published, with their hashes where applicable. Ask for explicit public publication approval of that exact package and destination. Preserve the actual message, reference and bindings privately; acceptance of a video is not publication approval. This is not a front-path gate.
+
+
+Suggested owner-facing requests (replace placeholders only with actual values; these are not replies):
+
+- Topic: «موضوع، طرح پژوهش و محدودیت‌های بستهٔ `<TOPIC_PACKET_SHA256>` را برای انتخاب موضوع و برنامه‌ریزی و اجرای پژوهش و دریافت نظرها فقط از مسیر رسمی رایگان در سقف کد و بدون تلاش خودکار دوباره بررسی و در صورت موافقت تأیید کنید.»
+- Text Lock: «متن، منابع و قصد تصویری هر جمله در بستهٔ `<TEXT_PACKET_SHA256>` را بررسی کنید. آیا قفل متن و تبدیل گفتار و تشخیص گفتار در سقف رایگانِ نشان‌داده‌شده را تأیید می‌کنید؟»
+- Listening: «صدا، همهٔ نقاط شنیداری و اصلاح‌های زمانیِ افشاشده در بستهٔ `<LISTENING_PACKET_SHA256>` را بررسی کنید. آیا همهٔ نقاط را قبول دارید و تحویل خصوصیِ توصیف‌شده را تأیید می‌کنید؟»
+- Final video: «آیا نسخهٔ خصوصیِ ارائه‌شده با اثرانگشت `<VIDEO_SHA256>` را با محدودیت‌های نشان‌داده‌شده به‌عنوان ویدیوی نهایی قبول می‌کنید؟ این درخواست اجازهٔ انتشار نیست.»
+- Publication: «آیا انتشار عمومیِ بستهٔ ارائه‌شده با ویدیوی `<VIDEO_SHA256>`، عنوان، توضیحات و تصویر بندانگشتیِ نشان‌داده‌شده در مقصد `<DESTINATION>` را صریحاً تأیید می‌کنید؟»
+
+For v3.1, use real project-relative topic, brief and limitations files and a private actual owner reply file. Show the complete generated packet and scope before obtaining the real reply; capture the returned packet and receipt hashes and actual reference, not examples. Record the same reply and reference in the current epoch. These commands do not create an approval:
+
+```sh
+python3 -B TOOLCHAIN/run.py front v31-topic prepare "$PROJECT" --topic "$TOPIC_REL" --brief "$BRIEF_REL" --limitations "$LIMITATIONS_REL"
+python3 -B TOOLCHAIN/run.py front v31-topic accept "$PROJECT" --packet-sha256 "$TOPIC_PACKET_SHA256" --message-file "$TOPIC_REPLY_FILE" --intent-ref "$TOPIC_INTENT_REF"
+python3 -B TOOLCHAIN/run.py front consent "$PROJECT" --message "$(cat "$TOPIC_REPLY_FILE")" --intent-ref "$TOPIC_INTENT_REF" --quota-units 0
+python3 -B TOOLCHAIN/run.py front research v31-plan "$PROJECT" --config "$CONFIG" --topic-receipt "$TOPIC_RECEIPT_SHA256"
+python3 -B TOOLCHAIN/run.py front research run "$PROJECT" --topic-receipt "$TOPIC_RECEIPT_SHA256"
+python3 -B TOOLCHAIN/run.py front comments v31-plan "$PROJECT" --config "$CONFIG" --video-id "$VIDEO_ID" --topic-receipt "$TOPIC_RECEIPT_SHA256" --max-requests "$COMMENT_MAX_REQUESTS"
+python3 -B TOOLCHAIN/run.py front comments run "$PROJECT" --confirm-plan "$COMMENT_PLAN_SHA256" --topic-receipt "$TOPIC_RECEIPT_SHA256"
+```
+
+Plans are offline. Research and official comments verify the topic, brief, limitations, current epoch and exact plan before execution and before each provider request. Use the same native quota database and configured code caps; no automatic retries. After restore obtain a fresh scope-specific actual message for this topic receipt, record it in the new epoch, and regenerate each plan. Old planning-only packets require a new topic review, not a retroactive expansion. Comment plans must be individually topic-bound; the legacy manifest path is not a v3.1 route. Capture and privately verify each returned checkpoint.
+
+For Text Lock, run `front v31-shots` before `front prepare-review`, `front review`, and `front text-lock`. In the same epoch, record the **same actual Text Lock reply and reference** with `front consent "$PROJECT" --message "$(cat "$TEXT_REPLY_FILE")" --intent-ref "$REVIEW_INTENT_REF" --quota-units 0`; this records the already given gate-2 decision, not an additional approval. Then use `front audio "$PROJECT" v31-plan` and `front audio "$PROJECT" v31-run`, with the same explicit `--asr-max-requests` if needed. After listening, use `front v31-listening prepare` and `confirm` with the actual reply and reference, then `front handoff-v31 --listening-receipt` with its actual receipt. Observe each command's checks and checkpoints; these summaries do not replace its exact arguments or the remaining approval requirements.
+
+Unknown remaining account quota alone is not a gate. Apply the code caps and free-tier restrictions; stop and report quota, rate-limit or billing errors verbatim, preserving evidence without automatic retry. Do not infer an account balance. This does not remove a code-enforced grant or extend an owner's approval scope.
+
 ## Doctor state map
 
 Run `front setup --verify` and `front doctor` in the steps below. Doctor's missing checks are independent and may appear together, not a single linear state. Resolve each in dependency order; checkpoint and privately verify after each accepted stage and after any failure. A diagnostic status is not owner consent.
@@ -30,10 +73,10 @@ Run `front setup --verify` and `front doctor` in the steps below. Doctor's missi
 | `Text_Lock` | Only after genuine script approval and bound research, issue Text Lock and export narration (§3–4). |
 | `handoff_claim_mapping` | Resolve the actual claim-to-source mapping in the EpisodePack (§2); if a reviewed ledger changes, re-review using the source-rebind route; never transfer approval. |
 | `fresh_consent` | In a new/restored epoch obtain and record a new scope-specific owner message (§Restore); old records do not transfer. |
-| `accepted_timing` | Approved exact audio plan, one run, alignment and actual owner listening results (§4); failures stop. |
+| `accepted_timing` | For v3.1, use the Text Lock-bound audio plan, one run, alignment and the actual listening receipt; legacy §4 retains its exact-plan approval. |
 | `BLOCKED` | Read the missing list and resolve the actual blockers above; not permission to act. |
 | `RESTORE_CHECK_PASS` / `DRY_RUN_CHECK_PASS` | Narrow diagnostic-only permission; neither allows production or provider calls. Obtain the actual appropriate fresh permission. |
-| `READY_FOR_HANDOFF` | Independently inspect exact v3.1 bindings, get the separate export grant, then export/verify privately (§5). |
+| `READY_FOR_HANDOFF` | For a v3.1 witnessed project, verify the listening receipt and export privately with `handoff-v31 --listening-receipt`; the separate export grant in §5 applies only to pre-v3.1 projects. |
 
 `RESEARCH_IN_PROGRESS` uses §1–2. Audio workflow state may additionally read `TEXT_LOCKED`, `NARRATION_EXPORT_BLOCKED`, `AUDIO_PLAN_PENDING`, `WAITING_OWNER_AUDIO`, `AUDIO_ACCEPTED`, `ALIGNMENT_CORRECTION_ROUND`, `LISTENING_REVIEW_PENDING`, `LISTENING_SHOTS_BLOCKED`, or `TIMING_ACCEPTED`: use §3–5 and the actual gate output, not the status name as evidence of acceptance. Later Studio scene/render states belong to Studio's own docs (§Studio).
 
@@ -80,11 +123,17 @@ python3 -B TOOLCHAIN/run.py front restore "$CHECKPOINT" --into "$PROJECT" --rese
 python3 -B TOOLCHAIN/run.py front doctor "$PROJECT"
 ```
 
-Restore starts a new epoch. The actual fresh owner reply must name the action it authorizes; record it using `front consent` in the relevant section. For planning-only consent, show the actual episode and the verified ASR cap from [README](../README.md), then wait for the owner's own response. It does not permit synthesis or a provider request. The accepted historical example is in the [audio ledger](ledger/task/rehearsal-03-audio-plan.md).
+Restore starts a new epoch. The actual fresh owner reply must name the action it authorizes; record it using `front consent` in the relevant section. For a v3.1 action, present the actual scoped packet and ask the owner to reply with the applicable exact sentence only if they agree (replace the placeholder with the real receipt hash):
 
-The generic consent file does not mechanically enforce planning-only scope. Respect the actual message and do not run audio without the separate exact-plan approval. If review blocks the consent call, stop and quote it verbatim; never rephrase or bypass it (L225; friction 139–142). An embedded master can exist even if the generic restore summary says it was not supplied; check the manifest and hash, not the summary alone (friction 148).
+- Research and comments: `I approve free-tier official research and comment planning and execution for topic receipt <TOPIC_RECEIPT_SHA256>, within code caps and without automatic retry.`
+- Synthesis and ASR: `I approve free-tier synthesis and ASR for Text Lock receipt <TEXT_RECEIPT_SHA256>, within code caps and without automatic retry.`
+- Private handoff: `I approve private v3.1 handoff export for listening receipt <LISTENING_RECEIPT_SHA256>.`
 
-## Phase 1 commands
+These are requests, not owner replies; preserve the actual response and reference, and do not fabricate it. A legacy v1 topic packet is planning-only and uses its original planning-only phrase, never execution. For planning-only consent, show the actual episode and the verified ASR cap from [README](../README.md), then wait for the owner's own response. It does not permit synthesis or a provider request. The accepted historical example is in the [audio ledger](ledger/task/rehearsal-03-audio-plan.md).
+
+The generic consent file does not mechanically enforce planning-only scope. Respect the actual message; the separate exact-plan approval below applies to pre-v3.1 audio, while v3.1 audio requires the action-scoped Text Lock receipt or fresh scoped post-restore consent. If review blocks the consent call, stop and quote it verbatim; never rephrase or bypass it (L225; friction 139–142). An embedded master can exist even if the generic restore summary says it was not supplied; check the manifest and hash, not the summary alone (friction 148).
+
+## Phase 1 commands — pre-v3.1 legacy projects only
 
 
 

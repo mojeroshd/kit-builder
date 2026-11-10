@@ -67,7 +67,7 @@ python3 -B scripts/provider_models_check.py groq --model whisper-large-v3
 
 A models-list success does not establish the account tier or remaining quota.
 
-Default acceptance selects 638 explicitly registered tests in 32 suites plus 117 research pytest tests (755 selected tests in 33 groups), and an offline EP2 rebuild in a temporary copy. Every active registry test has a `default_acceptance` or `extended_active` profile and reason; 688 extended-only tests across 20 additional suites are retained, not quarantined. The extended command `python3 -B TOOLCHAIN/run.py test --extended` (legacy alias: `--legacy`) selects all 1,326 active registry tests plus 117 research tests; 1,782 historical quarantined IDs are excluded from both. Selected counts are not proof that all tests ran or passed: inspect each actual report. The legacy manager `run.py check` is isolated and unsupported in this cleaned Phase 1 checkout because historical pinned runtime inputs are absent; `run.py legacy check` reports that status without regenerating assets. Default acceptance
+Default acceptance selects 694 explicitly registered tests in 33 suites plus 117 research pytest tests (811 selected tests in 34 groups), and an offline EP2 rebuild in a temporary copy. Every active registry test has a `default_acceptance` or `extended_active` profile and reason; 688 extended-only tests across 20 additional suites are retained, not quarantined. The extended command `python3 -B TOOLCHAIN/run.py test --extended` (legacy alias: `--legacy`) selects all 1,382 active registry tests plus 117 research tests; 1,782 historical quarantined IDs are excluded from both. Selected counts are not proof that all tests ran or passed: inspect each actual report. The legacy manager `run.py check` is isolated and unsupported in this cleaned Phase 1 checkout because historical pinned runtime inputs are absent; `run.py legacy check` reports that status without regenerating assets. Default acceptance
 verifies the new handoff and compares its SHA-256 and size to the pinned
 document-only baseline in `docs/BASELINES.md`. The original owner-supplied K25
 sample is retained in `tests/fixtures/handoffs/EP2_HANDOFF_K25.zip`;
@@ -106,8 +106,8 @@ After the required reading in [Advisor entry](docs/ADVISOR_START.md), use the
 state-specific commands, owner stops and checkpoint instructions. Select at most three competitor videos;
 transcripts are `owner_supplied`: do not download them yourself (K25). The
 documented automatic per-run ceiling is 10 Groq ASR requests (also the code default;
-the code accepts other positive explicit values) and at most 2 TTS chunks, subject
-to the exact approved plan and provider free-tier daily limit. The
+the code accepts other positive explicit values); the synthesis cap is in [K06](docs/RULES.md).
+Both are subject to the exact approved plan and provider free-tier daily limit. The
 comment route permits at most 50 requests per video, subject to the actual approved
 plan, total manifest limit and available free-tier quota; this is a route limit, not
 a verified provider account limit.

@@ -116,12 +116,19 @@ def _manifest_scope(root,c,expected,active):
  total=m.get('total_request_cap');require(type(total) is int and 1<=total<=sum(x['request_cap'] for x in plans) and m.get('quota_units')==total*max(costs.values()),'Invalid manifest total cap')
  return m
 
-def run(root, confirm, session=None, manifest_hash=None):
+def run(root, confirm, session=None, manifest_hash=None, topic_receipt=None):
  import runlog
  from front_safety import require_consent
  root=Path(root).absolute();c=project(root);doc=load(safe(root,PLAN));body={k:v for k,v in doc.items() if k!='consent_sha256'}
+ from v31_topic import uses_v31
+ v31=uses_v31(root)
+ if v31:
+  require(bool(topic_receipt),'--topic-receipt required for v3.1 comment execution')
+  require(manifest_hash is None,'V3.1 comments use individually topic-bound plans')
+  from v31_topic import require_bound_run
+  require_bound_run(root,topic_receipt,'comments')
  if doc.get('schema')=='timeledger.comments-plan.v2':
-  return _run_paged(root,c,doc,confirm,session,manifest_hash)
+  return _run_paged(root,c,doc,confirm,session,manifest_hash,topic_receipt)
  require(manifest_hash is None,'Manifest approval applies only to paged plans')
  require(doc.get('schema')=='timeledger.comments-plan.v1' and sha(encode(body))==confirm==doc.get('consent_sha256'),'Exact unchanged comment plan hash required')
  require(doc['project_id']==c['authorization_origin']['project_id'] and doc['request_count']==1 and doc['retries']==0,'Comment plan scope mismatch')
@@ -134,14 +141,22 @@ def run(root, confirm, session=None, manifest_hash=None):
  with runlog.project_lock(root):
   grant=require_consent(root)
   msg=grant.get('owner_message','')
-  require(confirm in msg and re.search(r'(?:تأیید|تایید|approve)',msg,re.I) and re.search(r'(?<![\w۰-۹])(?:1|۱|یک|one)(?![\w۰-۹])',msg,re.I) and not re.search(r'(?:عدم|نمی|نمیکنم|مخالف|رد|\bnot\b|\bno\b)',msg,re.I),'Actual owner approval must explicitly include the plan hash and one request; never infer acceptance')
-  require(grant['quota_units']>=doc['quota_units']>0,'Owner quota grant does not cover the comment request')
-  gh=sha(encode(grant));path=safe(root,ATTEMPTS,False);history=load(path) if path.exists() else {'schema':'timeledger.comment-attempts.v1','attempts':[]}
+  if v31:
+   require_bound_run(root,topic_receipt,'comments')
+   from v31_quota import check_caps
+   check_caps(cfg);require(doc['quota_units']>0,'Invalid comment quota reservation')
+   gh=sha(encode(grant))
+  else:
+   require(confirm in msg and re.search(r'(?:تأیید|تایید|approve)',msg,re.I) and re.search(r'(?<![\w۰-۹])(?:1|۱|یک|one)(?![\w۰-۹])',msg,re.I) and not re.search(r'(?:عدم|نمی|نمیکنم|مخالف|رد|\bnot\b|\bno\b)',msg,re.I),'Actual owner approval must explicitly include the plan hash and one request; never infer acceptance')
+   require(grant['quota_units']>=doc['quota_units']>0,'Owner quota grant does not cover the comment request')
+   gh=sha(encode(grant))
+  path=safe(root,ATTEMPTS,False);history=load(path) if path.exists() else {'schema':'timeledger.comment-attempts.v1','attempts':[]}
   require(history.get('schema')=='timeledger.comment-attempts.v1' and isinstance(history.get('attempts'),list),'Invalid comment attempt history')
-  require(not any(x.get('plan_sha256')==confirm or x.get('grant_sha256')==gh for x in history['attempts']),'Plan or grant already used; never auto-retry')
+  require(not any(x.get('plan_sha256')==confirm or (not v31 and x.get('grant_sha256')==gh) for x in history['attempts']),'Plan or grant already used; never auto-retry')
   rounds=safe(root,'FRONT/RESEARCH_ROUNDS.json',False)
-  if rounds.exists():require(not any(x.get('grant_sha256')==gh for x in load(rounds).get('rounds',[])),'Research grant already used')
-  history['attempts'].append({'plan_sha256':confirm,'grant_sha256':gh,'status':'IN_PROGRESS','request_count':1})
+  if rounds.exists() and not v31:require(not any(x.get('grant_sha256')==gh for x in load(rounds).get('rounds',[])),'Research grant already used')
+  if v31:require(not any(x.get('topic_receipt_sha256')==topic_receipt and x.get('video_id')==doc['video_id'] and x.get('status')!='COMPLETE' for x in history['attempts']),'Previous comment attempt failed or is incomplete; no automatic retry')
+  history['attempts'].append({'plan_sha256':confirm,'grant_sha256':gh,'status':'IN_PROGRESS','request_count':1,**({'topic_receipt_sha256':topic_receipt,'video_id':doc['video_id']} if v31 else {})})
   atomic(path,encode(history))
  from dotenv import load_dotenv
  load_dotenv(safe(root,doc['config']).parent/'.env',override=False)
@@ -152,6 +167,10 @@ def run(root, confirm, session=None, manifest_hash=None):
  try:
   api=YouTubeAPI(db,cfg,session)
   with db.connect() as con:before=con.execute('SELECT COALESCE(MAX(id),0) FROM provider_http_status').fetchone()[0]
+  if v31:
+   require_bound_run(root,topic_receipt,'comments')
+   cfg2,rel2,ch2,tool2,db2,exp2=_config(root,safe(root,doc['config']))
+   require((rel2,ch2,tool2,db2,exp2,cfg2['api_profile'],endpoint_cost(cfg2,'commentThreads.list'))==(doc['config'],doc['config_sha256'],doc['tool_sha256'],doc['database'],doc['export_directory'],doc['api_profile'],doc['quota_units']),'Comment configuration changed before provider request')
   data=api.request('commentThreads',doc['params'],use_cache=False)
   with db.connect() as con:
    receipt=con.execute('SELECT http_status,observed_at FROM provider_http_status WHERE id>? AND api_profile=? AND endpoint=? ORDER BY id', (before,cfg['api_profile'],'commentThreads.list')).fetchall()
@@ -171,7 +190,7 @@ def run(root, confirm, session=None, manifest_hash=None):
   entry.update(status='COMPLETE',output=doc['output'],response_sha256=manifest['response_sha256']);atomic(safe(root,ATTEMPTS),encode(history))
  return {'status':'COLLECTED' if manifest['comment_count'] else 'NO_COMMENT_EVIDENCE','output':doc['output'],'manifest':manifest}
 
-def _run_paged(root,c,doc,confirm,session,manifest_hash):
+def _run_paged(root,c,doc,confirm,session,manifest_hash,topic_receipt=None):
  """Collect individual pages under a single plan-bound cap, never retrying."""
  from collections import deque
  import runlog
@@ -181,12 +200,20 @@ def _run_paged(root,c,doc,confirm,session,manifest_hash):
  cfg,rel,ch,tool_hash,dbpath,exports,costs=_paged_scope(root,c,doc)
  output=safe(root,doc['output'],False);require(not output.exists(),'Output exists; do not repeat a collection')
  with runlog.project_lock(root):
-  grant=require_consent(root);msg=grant.get('owner_message','')
+  from v31_topic import uses_v31
+  grant=require_consent(root);msg=grant.get('owner_message','');v31=uses_v31(root)
+  if v31:
+   from v31_topic import require_bound_run
+   from v31_quota import check_caps
+   require_bound_run(root,topic_receipt,'comments');check_caps(cfg)
   gh=sha(encode(grant));path=safe(root,ATTEMPTS,False);history=load(path) if path.exists() else {'schema':'timeledger.comment-attempts.v1','attempts':[]}
   require(history.get('schema')=='timeledger.comment-attempts.v1' and isinstance(history.get('attempts'),list),'Invalid comment attempt history')
   require(not any(x.get('plan_sha256')==confirm for x in history['attempts']),'Plan already used; never auto-retry')
   allowed=doc['request_cap']
-  if manifest_hash is None:
+  if v31:
+   require(doc['quota_units']>0,'Invalid comment quota reservation')
+   require(not any(x.get('topic_receipt_sha256')==topic_receipt and x.get('video_id')==doc['video_id'] and x.get('status')!='COMPLETE' for x in history['attempts']),'Previous comment attempt failed or is incomplete; no automatic retry')
+  elif manifest_hash is None:
    count=str(doc['request_cap']);persian=count.translate(str.maketrans('0123456789','۰۱۲۳۴۵۶۷۸۹'))
    require(confirm in msg and re.search(r'(?:تأیید|تایید|approve)',msg,re.I) and (re.search(r'(?<![\w۰-۹])(?:'+count+'|'+persian+r')(?![\w۰-۹])',msg) or (count=='50' and 'پنجاه' in msg)) and not re.search(r'(?:عدم|نمی|نمیکنم|مخالف|رد|\bnot\b|\bno\b)',msg,re.I),'Actual owner approval must explicitly include the plan hash and request cap; never infer acceptance')
    require(grant['quota_units']>=doc['quota_units']>0,'Owner quota grant does not cover the comment request cap')
@@ -202,8 +229,8 @@ def _run_paged(root,c,doc,confirm,session,manifest_hash):
    remaining=m['total_request_cap']-sum(x['request_count'] for x in previous)
    require(remaining>0,'Manifest total request cap reached');allowed=min(doc['request_cap'],remaining)
   rounds=safe(root,'FRONT/RESEARCH_ROUNDS.json',False)
-  if rounds.exists():require(not any(x.get('grant_sha256')==gh for x in load(rounds).get('rounds',[])),'Research grant already used')
-  history['attempts'].append({'plan_sha256':confirm,'grant_sha256':gh,'status':'IN_PROGRESS','request_cap':doc['request_cap'],'manifest_sha256':manifest_hash,'effective_request_cap':allowed})
+  if rounds.exists() and not v31:require(not any(x.get('grant_sha256')==gh for x in load(rounds).get('rounds',[])),'Research grant already used')
+  history['attempts'].append({'plan_sha256':confirm,'grant_sha256':gh,'status':'IN_PROGRESS','request_cap':doc['request_cap'],'manifest_sha256':manifest_hash,'effective_request_cap':allowed,**({'topic_receipt_sha256':topic_receipt,'video_id':doc['video_id']} if v31 else {})})
   atomic(path,encode(history))
  from dotenv import load_dotenv
  load_dotenv(safe(root,doc['config']).parent/'.env',override=False)
@@ -221,7 +248,9 @@ def _run_paged(root,c,doc,confirm,session,manifest_hash):
     key=(endpoint,params.get('parentId'),params.get('pageToken'))
     require(key not in seen,'Repeated page token; stop without retry');seen.add(key)
     prior=api.stats['api_requests']
-    try:data=api.request(endpoint,params,use_cache=False)
+    try:
+     if v31:require_bound_run(root,topic_receipt,'comments');_paged_scope(root,c,doc)
+     data=api.request(endpoint,params,use_cache=False)
     finally:spent+=(api.stats['api_requests']-prior)*costs[endpoint+'.list']
     pages.append({'endpoint':endpoint+'.list','params':params,'response':data})
     require(isinstance(data,dict) and isinstance(data.get('items'),list),'Comment response lacks an items list; not evidence')

@@ -93,14 +93,19 @@ def record_consent(root, bindings, message, intent_ref, ledger=None):
     return _record_scope(root, expected, message, intent_ref)
 
 
-def export(root, out, ledger=None):
+def export(root, out, ledger=None, *, listening_receipt=None):
     import io, tempfile, zipfile
     from front_common import publish_dir
     from front_handoff_v2 import FIXED_ZIP_DATE
     from front_handoff_v31 import verify_bundle
     front_safety.require_consent(root)
     rs, files, bindings = prepare(root, ledger)
-    require_export_consent(root, bindings)
+    if listening_receipt:
+        from v31_listening import require_export
+        require_export(root, listening_receipt, rs, bindings)
+    else:
+        require(project(root).get('front_gate_model')!='v31' and not list((Path(root)/'FRONT').glob('v31-text-approval-*')), 'V3.1 witnessed projects require listening-bound export')
+        require_export_consent(root, bindings)
     target = Path(out).absolute()
     require(not target.resolve().is_relative_to(rs.root), 'Output must be outside project')
     require(not any(p.is_symlink() for p in (target, *target.parents)), 'Linked output path')
@@ -119,7 +124,10 @@ def export(root, out, ledger=None):
         result = verify_bundle(archive)
     checksums = (sha(data) + '  HANDOFF_V31.zip\n').encode('ascii')
     rs.recheck()
-    require_export_consent(root, bindings)
+    if listening_receipt:
+        require_export(root, listening_receipt, rs, bindings)
+    else:
+        require_export_consent(root, bindings)
     action = publish_dir(target, {'HANDOFF_V31.zip': data, 'CHECKSUMS.sha256': checksums})
     return {**result, 'action': action, 'directory': str(target), 'archive': str(target / 'HANDOFF_V31.zip')}
 

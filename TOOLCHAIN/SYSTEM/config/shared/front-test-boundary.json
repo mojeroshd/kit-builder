@@ -3,6 +3,454 @@
   "selection": "Every active test declares default_acceptance or extended_active with its reason; legacy_quarantined records remain excluded. Extended includes both active profiles.",
   "tests": [
     {
+      "id": "test_v31_gate_receipts.TopicPlanning.test_new_topic_choice_supersedes_old_receipt",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Prevent topic-bound provider scope, input, quota or retry regressions",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TopicPlanning.test_standing_topic_choice_authorizes_bounded_research",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Prevent topic-bound provider scope, input, quota or retry regressions",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TopicPlanning.test_standing_topic_choice_required_for_comment_execution",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Prevent topic-bound provider scope, input, quota or retry regressions",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TopicPlanning.test_standing_topic_comment_single_request_and_all_input_mutations",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Prevent topic-bound provider scope, input, quota or retry regressions",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TopicPlanning.test_paged_comments_recheck_changed_brief_before_next_request",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Prevent topic-bound provider scope, input, quota or retry regressions",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TopicPlanning.test_topic_execution_rejects_caps_and_restored_epoch",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Prevent topic-bound provider scope, input, quota or retry regressions",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TopicPlanning.test_topic_witness_prevents_project_marker_downgrade",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Prevent topic-bound provider scope, input, quota or retry regressions",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TopicPlanning.test_packet_cannot_misstate_execution_scope",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Prevent topic-bound provider scope, input, quota or retry regressions",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TopicPlanning.test_comment_quota_error_is_reported_without_retry",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Prevent topic-bound provider scope, input, quota or retry regressions",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TopicPlanning.test_research_launcher_checks_each_request",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Prevent topic-bound provider scope, input, quota or retry regressions",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TopicPlanning.test_research_run_rejects_configured_automatic_retries",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Enforce scoped research no-automatic-retry policy",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TopicPlanning.test_research_run_refuses_changed_topic_before_dispatch",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Topic receipt bound to native research dispatch",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TopicPlanning.test_research_run_requires_recorded_topic_receipt",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Topic receipt bound to native research dispatch",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TopicPlanning.test_research_run_uses_topic_scope_and_existing_quota",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Topic receipt bound to native research dispatch",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TopicPlanning.test_research_run_checks_topic_again_before_dispatch",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Topic receipt bound to native research dispatch",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.ListeningExport.test_legacy_listening_confirm_cannot_skip_review_packet",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Prevent acceptance before v3.1 listening packet",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.NewProjectRouting.test_new_cli_project_requires_topic_and_witnessed_routes",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "New project defaults to guarded v3.1 CLI routes",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.ListeningExport.test_listening_approval_produces_private_bound_export",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic listening-bound handoff and byte-mutation coverage",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.ListeningExport.test_pre_listening_bound_input_mutations_refused",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic listening-bound handoff and byte-mutation coverage",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.ListeningExport.test_post_listening_bound_input_mutations_refused",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic listening-bound handoff and byte-mutation coverage",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.ListeningExport.test_listening_cli_and_legacy_handoff_refusal",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic listening-bound handoff and byte-mutation coverage",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.ListeningExport.test_listening_derived_confirmation_mutations_refused",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic listening-bound handoff and byte-mutation coverage",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.ListeningExport.test_listening_export_after_restore_needs_fresh_scoped_consent",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic listening-bound handoff and byte-mutation coverage",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.ListeningExport.test_disclosed_word_projection_in_listening_scope",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic listening-bound handoff and byte-mutation coverage",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.ListeningExport.test_listening_negative_message_refused",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic listening-bound handoff and byte-mutation coverage",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TopicPlanning.test_topic_receipt_refuses_each_mutated_input",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic topic-choice receipt and offline planning coverage",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TopicPlanning.test_topic_receipt_refuses_negative_message",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic topic-choice receipt and offline planning coverage",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TopicPlanning.test_topic_requires_new_epoch_consent",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic topic-choice receipt and offline planning coverage",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TopicPlanning.test_cli_topic_receipt_and_plans",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic topic-choice receipt and offline planning coverage",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TopicPlanning.test_topic_plans_bind_receipt_and_do_not_run_network",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic topic-choice receipt and offline planning coverage",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.ContentAudio.test_legacy_provider_routes_cannot_bypass_v31_witness",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic scoped audio receipt, input mutation, and no-retry coverage",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.ContentAudio.test_cli_v31_run_uses_text_receipt_and_caps",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic scoped audio receipt, input mutation, and no-retry coverage",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.ContentAudio.test_v31_run_refuses_changed_metadata_bytes_before_dispatch",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic scoped audio receipt, input mutation, and no-retry coverage",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.ContentAudio.test_v31_run_refuses_each_changed_audio_input",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic scoped audio receipt, input mutation, and no-retry coverage",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.ContentAudio.test_v31_run_stops_on_verbatim_provider_quota_error",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic scoped audio receipt, input mutation, and no-retry coverage",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.ContentAudio.test_v31_run_refuses_negative_text_lock_after_new_epoch",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic scoped audio prototype; live execution fails closed without verified account capacity",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.ContentAudio.test_v31_run_refuses_negative_text_lock_message",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic scoped audio prototype; live execution fails closed without verified account capacity",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.ContentAudio.test_v31_run_refuses_planning_only_grant",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic scoped audio prototype; live execution fails closed without verified account capacity",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.ContentAudio.test_v31_run_unknown_account_balance_uses_documented_caps",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Verify documented caps without claiming knowledge of account remaining quota",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.ContentAudio.test_v31_run_requires_bound_owner_grant_and_respects_caps",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic scoped audio prototype; live execution fails closed without verified account capacity",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.ContentAudio.test_v31_run_restored_epoch_requires_fresh_action_scope",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic scoped audio prototype; live execution fails closed without verified account capacity",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.ContentAudio.test_v31_run_stops_before_asr_when_visual_changes_during_synthesis",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic scoped audio prototype; live execution fails closed without verified account capacity",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.ContentAudio.test_changed_audio_plan_is_refused",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic reviewed v3.1 shot witness and evidence-bound offline audio planning",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.ContentAudio.test_cli_plan_creates_private_checkpoint_without_echoing_message",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic reviewed v3.1 shot witness and evidence-bound offline audio planning",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.ContentAudio.test_plan_is_bound_to_text_and_shots",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic reviewed v3.1 shot witness and evidence-bound offline audio planning",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.ContentAudio.test_plan_requires_current_epoch_consent",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic reviewed v3.1 shot witness and evidence-bound offline audio planning",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.ContentAudio.test_restored_plan_requires_fresh_consent_then_rebinds",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic reviewed v3.1 shot witness and evidence-bound offline audio planning",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.ContentAudio.test_visual_change_before_plan_never_reaches_provider",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic reviewed v3.1 shot witness and evidence-bound offline audio planning",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TextShotReview.test_cannot_attach_shots_after_owner_review",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic reviewed v3.1 shot witness and evidence-bound offline audio planning",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TextShotReview.test_changed_shot_after_lock_is_refused",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic reviewed v3.1 shot witness and evidence-bound offline audio planning",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TextShotReview.test_changed_shot_before_lock_is_refused_without_lock",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic reviewed v3.1 shot witness and evidence-bound offline audio planning",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TextShotReview.test_cli_text_lock_writes_shot_receipt",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic reviewed v3.1 shot witness and evidence-bound offline audio planning",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TextShotReview.test_missing_visual_intent_refused",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic reviewed v3.1 shot witness and evidence-bound offline audio planning",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TextShotReview.test_packet_shows_and_binds_shots",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic reviewed v3.1 shot witness and evidence-bound offline audio planning",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TextShotReview.test_receipt_cannot_be_created_inside_git_checkout",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic reviewed v3.1 shot witness and evidence-bound offline audio planning",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_v31_gate_receipts.TextShotReview.test_returned_text_lock_checkpoint_contains_shot_receipt",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic reviewed v3.1 shot witness and evidence-bound offline audio planning",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
       "id": "test_handoff_v31.HandoffV31.test_excluded_post_audio_word_rejected",
       "path": "tests/test_handoff_v31.py",
       "status": "active",
