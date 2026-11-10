@@ -6,11 +6,21 @@ from front_common import load, safe, sha, require
 from v31_topic import require_research_run
 from yt_outlier.api import YouTubeAPI
 
-root = Path(sys.argv[1]); receipt = sys.argv[2]; config = Path(sys.argv[3])
+root = Path(sys.argv[1]); receipt = sys.argv[2]
+legacy = receipt == '--legacy'
+if legacy:
+    from front_safety import require_legacy_plan
+    plan_hash, grant_hash, config = sys.argv[3], sys.argv[4], Path(sys.argv[5])
+else:
+    config = Path(sys.argv[3])
 native = YouTubeAPI.request
 
 def guarded(api, *args, **kwargs):
-    require_research_run(root, receipt)
+    if legacy:
+        from front_common import encode
+        require(sha(safe(root, 'FRONT/RESEARCH_PLAN.json').read_bytes()) == plan_hash and sha(encode(require_legacy_plan(root, plan_hash))) == grant_hash, 'Owner consent or research plan changed before provider request')
+    else:
+        require_research_run(root, receipt)
     plan = load(safe(root, 'FRONT/RESEARCH_PLAN.json'))
     require(safe(root, plan['config']) == config and sha(config.read_bytes()) == plan['config_sha256'], 'Research configuration changed before provider request')
     return native(api, *args, **kwargs)

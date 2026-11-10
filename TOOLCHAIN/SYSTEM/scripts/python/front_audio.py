@@ -71,6 +71,11 @@ def confirm(root,message=None,results=None,all_pass=False,timing_report=None):
  return O.confirm(root,message=message,timing_report=root/folder/'timing_report.json')
 
 
+def _v31_audio_witnessed(root):
+ c=project(root);folder=c.get('front_draft',{}).get('directory')
+ packet=load(safe(root,folder+'/OWNER_REVIEW_PACKET.json')) if folder else {}
+ return c.get('front_gate_model')=='v31' or bool(list((Path(root)/'FRONT').glob('v31-text-approval-*'))) or 'v31_shots' in packet
+
 def asr_plan(root, package, config):
  from audioflow import groq_acquisition as GA, owner_audio as O
  root=Path(root);c=project(root)
@@ -82,15 +87,22 @@ def asr_plan(root, package, config):
  return GA.plan(master,cfg,c.get('language','en'),fps=fps,frame_tolerance=tolerance)
 
 def asr_run(root,package,config,confirm):
- from audioflow import groq_acquisition as GA
+ from audioflow import groq_acquisition as GA, providers as P
  from audioflow.core import atomic_bytes
+ from front_safety import require_legacy_audio_plan
  root=Path(root);c=project(root);expected=asr_plan(root,package,config)
  require(confirm==expected['consent_sha256'],'Exact current ASR plan consent hash required')
+ require(not _v31_audio_witnessed(root),'V3.1 projects must use v31-run')
+ grant=require_legacy_audio_plan(root,confirm)
+ def guarded_send(url,headers,body):
+  require(require_legacy_audio_plan(root,confirm)==grant,'Audio consent changed before provider request')
+  require(asr_plan(root,package,config)==expected,'ASR plan changed before provider request')
+  return P.request(url,headers,body)
  target=safe(root,package+'/words.json',False)
  require(not target.exists(),'Existing owner words must not be overwritten')
  master=safe(root,package+'/narration_master.wav');cfg=load(safe(root,config))
  work=safe(root,'FRONT/asr-work',False)
- result=GA.acquire(master,cfg,c.get('language','en'),work,confirm,fps=expected['fps'],frame_tolerance=expected['frame_tolerance'])
+ result=GA.acquire(master,cfg,c.get('language','en'),work,confirm,fps=expected['fps'],frame_tolerance=expected['frame_tolerance'],send=guarded_send)
  require(result['audio_sha256']==sha(master.read_bytes()),'Master changed during acquisition')
  atomic_bytes(target,encode(result),replace=False)
  return {'status':'WORDS_ACQUIRED_UNVERIFIED','words_file':str(target.relative_to(root)),
@@ -160,6 +172,22 @@ def auto_run(root, confirm, max_asr_requests=10, send=None):
  from audioflow import core as C, workflow as W, providers as P, groq_acquisition as G, owner_audio as O
  root=Path(root).resolve();plan=auto_plan(root,max_asr_requests)
  require(confirm==plan['consent_sha256'],'Exact current automatic audio plan consent required')
+ from front_safety import require_legacy_audio_plan
+ v31=_v31_audio_witnessed(root)
+ if v31:
+  from v31_gate_receipts import require_shot_receipt
+  from v31_content_audio import _require_audio_authority, plan as witness_plan
+  text=require_shot_receipt(root);grant=_require_audio_authority(root,text);record=witness_plan(root,max_asr_requests)
+  require(record['plan_sha256']==confirm,'Current v3.1 plan differs from witnessed audio plan')
+ else:grant=require_legacy_audio_plan(root,confirm)
+ def guarded_send(url,headers,body):
+  if v31:
+   require(require_shot_receipt(root)==text and _require_audio_authority(root,text)==grant,'Audio consent or text receipt changed before provider request')
+   require(witness_plan(root,max_asr_requests)==record,'Witnessed audio plan changed before provider request')
+  else:
+   require(require_legacy_audio_plan(root,confirm)==grant,'Audio consent changed before provider request')
+   require(auto_plan(root,max_asr_requests)==plan,'Audio plan changed before provider request')
+  return (send or P.request)(url,headers,body)
  script=safe(root,project(root)['authoritative']['script']['file'])
  _,parts=_locked_tts_parts(root,script)
  rows=[{'shot_id':'part-'+str(i+1),'narration':text} for i,text in enumerate(parts)]
@@ -170,7 +198,7 @@ def auto_run(root, confirm, max_asr_requests=10, send=None):
  secrets=C.read_private_env(None,{tts['api_key_env'],plan['alignment']['api_key_env']})
  lock=W.assert_unlocked(audio_project)
  try:
-  raw,stitch=W.synthesize(audio_project,secrets,send or P.request)
+  raw,stitch=W.synthesize(audio_project,secrets,guarded_send)
   master_lock,master=W.lock_master(audio_project,raw,'.wav','tts')
   stitch_path=work/'stitch-record.json'
   if stitch_path.exists(): require(load(stitch_path)==stitch,'Synthesis stitch record changed')
@@ -183,7 +211,7 @@ def auto_run(root, confirm, max_asr_requests=10, send=None):
  require(auto_plan(root,max_asr_requests)==plan,'Audio policy or locked inputs changed during synthesis; no ASR request sent')
  asr_plan=G.plan(package,plan['alignment'],plan['language'],fps=plan['fps'],frame_tolerance=plan['frame_tolerance'])
  require(asr_plan['external_requests'][0]['maximum_requests']<=max_asr_requests,'ASR chunks exceed approved request ceiling; no ASR request sent')
- words=G.acquire(package,plan['alignment'],plan['language'],work,asr_plan['consent_sha256'],fps=plan['fps'],frame_tolerance=plan['frame_tolerance'],send=send)
+ words=G.acquire(package,plan['alignment'],plan['language'],work,asr_plan['consent_sha256'],fps=plan['fps'],frame_tolerance=plan['frame_tolerance'],send=guarded_send)
  target=package.parent/'words.json';encoded=encode(words)
  if target.exists(): require(target.read_bytes()==encoded,'Existing automatic words conflict; no overwrite')
  else: C.atomic_bytes(target,encoded,replace=False)

@@ -111,6 +111,8 @@ def run(root,topic_receipt=None):
   gh=sha(encode(grant))
  else:
   require(grant['quota_units']>=doc['reservation_units']>0,'Fresh owner quota-unit grant must cover the configured native pool; no automatic overspend or multiday work')
+  from front_safety import require_legacy_plan
+  plan_sha=sha(p.read_bytes());require_legacy_plan(root,plan_sha)
   gh=sha(encode(grant))
  if not v31:require(not any(r.get('grant_sha256')==gh for r in history['rounds']),'Grant already reserved; no automatic retry')
  from dotenv import load_dotenv
@@ -135,7 +137,9 @@ def run(root,topic_receipt=None):
  require(reservation(cfg)==doc['quota_reservation'],'Native pool changed; plan again')
  env={**os.environ,'PYTHONPATH':os.pathsep.join([str(dest/'src'),str(ROOT.parent/'test-deps')]),'PYTHONDONTWRITEBYTECODE':'1'}
  if v31:require_research_run(root,topic_receipt)
- command=([sys.executable,'-B',str(Path(__file__).with_name('v31_research_dispatch.py')),str(root),topic_receipt,str(config)] if v31 else [sys.executable,'-B','-m','yt_outlier','research','--config',str(config),'--yes'])
+ else:require(sha(p.read_bytes())==plan_sha and sha(encode(require_legacy_plan(root,plan_sha)))==gh,'Owner consent or research plan changed before dispatch')
+ launcher=str(Path(__file__).with_name('v31_research_dispatch.py'))
+ command=([sys.executable,'-B',launcher,str(root),topic_receipt,str(config)] if v31 else [sys.executable,'-B',launcher,str(root),'--legacy',plan_sha,gh,str(config)])
  result=subprocess.run(command,env=env,capture_output=True,text=True,cwd=str(Path(root).absolute()))
  # Never persist provider output/credentials in a public checkpoint. Native DB is authority.
  with contextlib.closing(sqlite3.connect(dbpath)) as con:

@@ -19,7 +19,7 @@ class RouteView(unittest.TestCase):
   from front_research import TOOL
   put(self.kit/('SYSTEM/scripts/python/research/'+TOOL+'src/yt_outlier/__main__.py'))
   put(self.repo.parent/'studio/scripts/asset_availability.py')
-  put(self.kit/'.work/AI2_Pipeline_Agent/publishing.py')
+  put(self.kit/'.work/AI2_Pipeline_Agent/publishing.py');put(self.repo/'scripts/publication_step.py')
   self.project=Path(self.tmp.name)/'project';self.project.mkdir()
   # Explicit hypothetical status fixture tests presentation logic, never an owner approval.
   self.signals={row[0]:True for row in R.STEPS};self.observed=dict(self.signals)
@@ -35,8 +35,13 @@ class RouteView(unittest.TestCase):
   bad=[x for x in out['steps'] if x['status']=='MISSING-TOOL']
   self.assertTrue(any(x['step']=='Owner script review' and any('front_text.py' in y for y in x['missing_tools']) for x in bad))
  def test_missing_publication_target(self):
-  (self.kit/'.work/AI2_Pipeline_Agent/publishing.py').unlink();out=self.view()
+  (self.repo/'scripts/publication_step.py').unlink();out=self.view()
   self.assertEqual(out['steps'][-1]['status'],'MISSING-TOOL')
+ def test_current_private_publication_tool_not_confused_with_old_publisher(self):
+  (self.kit/'.work/AI2_Pipeline_Agent/publishing.py').unlink()
+  self.signals['publication']=False
+  row=self.view()['steps'][-1]
+  self.assertEqual(row['status'],'NEXT');self.assertEqual(row['missing_tools'],[])
  def test_out_of_order_existing_later_artifact(self):
   self.signals['text_lock']=False;self.observed['text_lock']=False
   out=self.view();self.assertEqual(next(x['status'] for x in out['steps'] if x['step']=='Text Lock'),'NEXT')

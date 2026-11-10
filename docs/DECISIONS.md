@@ -64,3 +64,10 @@ Scope: include subtitles in the publication package. Exact owner message, [this 
 Scope: future thumbnail format and owner-made images, superseding the prior 1920×1080 JPEG-only and agent-made-image requirements, not publication or other gates. Exact owner message, [this chat](https://app.notion.com/chat?t=414289fc81298047abd000a9791d14b4):
 
 > «تأیید می‌کنم قانون تامنیل تغییر کند به: نسبت ۱۶:۹، حداقل ۱۲۸۰×۷۲۰، قالب JPG یا PNG، حداکثر ۲ مگابایت، بدون بزرگ‌نمایی مصنوعی. تصاویر را خودم با نانوبنانا می‌سازم.»
+
+
+## 2026-11-10 — Merge criteria and 1929 opening selection
+
+Scope: advance merge approval under the specified test conditions; select the first ten sentences of the current draft for the one-minute opening and permit offline preparation and checks only. This does not grant Text Lock, provider access or publication. Exact owner message, [this chat](https://app.notion.com/chat?t=414b445c30b8807288bc00a9a7e8a127):
+
+> «تأیید می‌کنم: ادغام هر کار بعد از پاس شدن آزمون‌های اصلی و آزمون‌های خود کار مجاز است، به شرطی که آزمون گسترده هیچ خطای تازه‌ای نسبت به نسخهٔ اصلی نداشته باشد؛ خطاهای قدیمی به‌عنوان بدهی ثبت‌شده باقی می‌مانند. همچنین ده جملهٔ اول متن فعلی برای شروع یک‌دقیقه‌ای انتخاب شود و فعلاً فقط آماده‌سازی و بررسی آفلاین انجام شود، بدون تماس با سرویس‌ها یا انتشار.»

@@ -5616,7 +5616,7 @@
         "AI1_Research_Agent/front_safety.py",
         "AI2_Pipeline_Agent/front_safety.py"
       ],
-      "release_sha256": "45ac85b781feba5470d11f8f194604fd0b54f9f67adbde1f6919f4c48756684b"
+      "release_sha256": "527d7b2dd3b0811c6551ec819db40de7fe252ddd79d711db030d6f1dc177bbb8"
     },
     {
       "source": "SYSTEM/scripts/python/front_research.py",
@@ -5624,7 +5624,7 @@
         "AI1_Research_Agent/front_research.py",
         "AI2_Pipeline_Agent/front_research.py"
       ],
-      "release_sha256": "ec5c939f32897742e66056a6af7e80eb6355c344c6dc9126b15b1024b339e735"
+      "release_sha256": "5926c9140cf6d5d9af45f99de4784b7f406d5432a98be24bdd247690fdb37271"
     }
   ],
   "fragments": {

@@ -47,6 +47,7 @@ https://law.justia.com/cases/federal/district-courts/FSupp/718/168/2269252/
 Image credits:
 CFTC/U.S. Senate report, printed pages 61, 64, 75 and 76; Federal Reserve Board/FRASER statement, printed pages 8 and 9.
 Two owner-supplied graphic backgrounds are authorized for the private test only; public rights are not established.
+Music in the historical private test: CAVERNS — Density & Time, YouTube Audio Library, https://www.youtube.com/audiolibrary; broader rights not established.
 
 Chapters:
 0:00 The margin call

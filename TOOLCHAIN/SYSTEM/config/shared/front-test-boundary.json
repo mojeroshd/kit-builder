@@ -21749,6 +21749,302 @@
       "reason": "Existing offline Phase 1 cleanup, isolation or CLI regression; directly verified on the current checkout.",
       "profile": "default_acceptance",
       "profile_reason": "Previously unregistered current regression, now explicitly included in default acceptance."
+    },
+    {
+      "id": "test_publication_step.SubtitleTests.test_green",
+      "path": "../scripts/test_publication_step.py",
+      "status": "active",
+      "reason": "Private draft publication and SRT validator fixtures",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_publication_step.SubtitleTests.test_changed_word",
+      "path": "../scripts/test_publication_step.py",
+      "status": "active",
+      "reason": "Private draft publication and SRT validator fixtures",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_publication_step.SubtitleTests.test_overlap",
+      "path": "../scripts/test_publication_step.py",
+      "status": "active",
+      "reason": "Private draft publication and SRT validator fixtures",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_publication_step.SubtitleTests.test_bad_timestamp",
+      "path": "../scripts/test_publication_step.py",
+      "status": "active",
+      "reason": "Private draft publication and SRT validator fixtures",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_publication_step.SubtitleTests.test_more_than_two_lines",
+      "path": "../scripts/test_publication_step.py",
+      "status": "active",
+      "reason": "Private draft publication and SRT validator fixtures",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_publication_step.SubtitleTests.test_invalid_utf8",
+      "path": "../scripts/test_publication_step.py",
+      "status": "active",
+      "reason": "Private draft publication and SRT validator fixtures",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_publication_step.ClaimTests.test_supported",
+      "path": "../scripts/test_publication_step.py",
+      "status": "active",
+      "reason": "Private draft publication and SRT validator fixtures",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_publication_step.ClaimTests.test_unverified_claim_rejected",
+      "path": "../scripts/test_publication_step.py",
+      "status": "active",
+      "reason": "Private draft publication and SRT validator fixtures",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_publication_step.ClaimTests.test_missing_claim_rejected",
+      "path": "../scripts/test_publication_step.py",
+      "status": "active",
+      "reason": "Private draft publication and SRT validator fixtures",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_publication_step.LockedNarrationTests.test_native_parser_and_shots_match",
+      "path": "../scripts/test_publication_step.py",
+      "status": "active",
+      "reason": "Private draft publication and SRT validator fixtures",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_publication_step.LockedNarrationTests.test_shot_text_changed",
+      "path": "../scripts/test_publication_step.py",
+      "status": "active",
+      "reason": "Private draft publication and SRT validator fixtures",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_publication_step.MetadataTests.test_green",
+      "path": "../scripts/test_publication_step.py",
+      "status": "active",
+      "reason": "Private draft publication and SRT validator fixtures",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_publication_step.MetadataTests.test_unsupported_hook",
+      "path": "../scripts/test_publication_step.py",
+      "status": "active",
+      "reason": "Private draft publication and SRT validator fixtures",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_publication_step.MetadataTests.test_duplicate_title",
+      "path": "../scripts/test_publication_step.py",
+      "status": "active",
+      "reason": "Private draft publication and SRT validator fixtures",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_publication_step.MetadataTests.test_title_limit",
+      "path": "../scripts/test_publication_step.py",
+      "status": "active",
+      "reason": "Private draft publication and SRT validator fixtures",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_publication_step.MetadataTests.test_description_byte_limit",
+      "path": "../scripts/test_publication_step.py",
+      "status": "active",
+      "reason": "Private draft publication and SRT validator fixtures",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_publication_step.MetadataTests.test_tags_with_space_quote_cost",
+      "path": "../scripts/test_publication_step.py",
+      "status": "active",
+      "reason": "Private draft publication and SRT validator fixtures",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_publication_step.MetadataTests.test_unsafe_prompt",
+      "path": "../scripts/test_publication_step.py",
+      "status": "active",
+      "reason": "Private draft publication and SRT validator fixtures",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_publication_step.MetadataTests.test_more_than_three_thumbnail_words",
+      "path": "../scripts/test_publication_step.py",
+      "status": "active",
+      "reason": "Private draft publication and SRT validator fixtures",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_publication_step.MetadataTests.test_missing_chapter_shot",
+      "path": "../scripts/test_publication_step.py",
+      "status": "active",
+      "reason": "Private draft publication and SRT validator fixtures",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_publication_step.StudioCompatibilityTests.test_committed_studio_style05",
+      "path": "../scripts/test_publication_step.py",
+      "status": "active",
+      "reason": "Private draft publication and SRT validator fixtures",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_publication_step.OwnerImageTests.test_green_png_and_jpg_and_ratio_tolerance",
+      "path": "../scripts/test_publication_step.py",
+      "status": "active",
+      "reason": "Private draft publication and SRT validator fixtures",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_publication_step.OwnerImageTests.test_reject_small",
+      "path": "../scripts/test_publication_step.py",
+      "status": "active",
+      "reason": "Private draft publication and SRT validator fixtures",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_publication_step.OwnerImageTests.test_reject_bad_ratio",
+      "path": "../scripts/test_publication_step.py",
+      "status": "active",
+      "reason": "Private draft publication and SRT validator fixtures",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_publication_step.OwnerImageTests.test_reject_other_format",
+      "path": "../scripts/test_publication_step.py",
+      "status": "active",
+      "reason": "Private draft publication and SRT validator fixtures",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_publication_step.OwnerImageTests.test_exact_size_limit",
+      "path": "../scripts/test_publication_step.py",
+      "status": "active",
+      "reason": "Private draft publication and SRT validator fixtures",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_publication_step.OwnerImageTests.test_reject_over_size",
+      "path": "../scripts/test_publication_step.py",
+      "status": "active",
+      "reason": "Private draft publication and SRT validator fixtures",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_publication_step.OwnerImageTests.test_reject_exif_detected_enlargement",
+      "path": "../scripts/test_publication_step.py",
+      "status": "active",
+      "reason": "Private draft publication and SRT validator fixtures",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_publication_step.OwnerImageTests.test_missing_provenance_is_not_a_native_pass",
+      "path": "../scripts/test_publication_step.py",
+      "status": "active",
+      "reason": "Private draft publication and SRT validator fixtures",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_legacy_plan_binding.LegacyPlanBinding.test_generic_grant_never_dispatches_automatic_audio",
+      "path": "tests/test_legacy_plan_binding.py",
+      "status": "active",
+      "reason": "Legacy audio exact owner-plan binding and revocation",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_legacy_plan_binding.LegacyPlanBinding.test_wrong_plan_receipt_never_dispatches_direct_audio",
+      "path": "tests/test_legacy_plan_binding.py",
+      "status": "active",
+      "reason": "Legacy audio exact owner-plan binding and revocation",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_legacy_plan_binding.LegacyPlanBinding.test_receipt_change_stops_before_second_provider",
+      "path": "tests/test_legacy_plan_binding.py",
+      "status": "active",
+      "reason": "Legacy audio exact owner-plan binding and revocation",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_legacy_plan_binding.LegacyPlanBinding.test_generic_grant_never_dispatches_manual_asr",
+      "path": "tests/test_legacy_plan_binding.py",
+      "status": "active",
+      "reason": "Legacy audio exact owner-plan binding and revocation",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_legacy_plan_binding.LegacyPartialWitness.test_manual_asr_rejects_witnessed_v31_packet_without_receipt",
+      "path": "tests/test_legacy_plan_binding.py",
+      "status": "active",
+      "reason": "Receipt binding and current private-draft route regressions",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_legacy_plan_binding.LegacyResearchBinding.test_unrelated_quota_grant_never_dispatches_research",
+      "path": "tests/test_legacy_plan_binding.py",
+      "status": "active",
+      "reason": "Receipt binding and current private-draft route regressions",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_legacy_plan_binding.LegacyResearchBinding.test_launcher_rechecks_grant_and_plan_before_each_request",
+      "path": "tests/test_legacy_plan_binding.py",
+      "status": "active",
+      "reason": "Receipt binding and current private-draft route regressions",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_front_route.RouteView.test_current_private_publication_tool_not_confused_with_old_publisher",
+      "path": "tests/test_front_route.py",
+      "status": "active",
+      "reason": "Receipt binding and current private-draft route regressions",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
     }
   ],
   "research_pytest_root": "tests/role_tests/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/tests",
