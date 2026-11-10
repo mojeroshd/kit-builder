@@ -71,3 +71,14 @@ Scope: future thumbnail format and owner-made images, superseding the prior 1920
 Scope: advance merge approval under the specified test conditions; select the first ten sentences of the current draft for the one-minute opening and permit offline preparation and checks only. This does not grant Text Lock, provider access or publication. Exact owner message, [this chat](https://app.notion.com/chat?t=414b445c30b8807288bc00a9a7e8a127):
 
 > «تأیید می‌کنم: ادغام هر کار بعد از پاس شدن آزمون‌های اصلی و آزمون‌های خود کار مجاز است، به شرطی که آزمون گسترده هیچ خطای تازه‌ای نسبت به نسخهٔ اصلی نداشته باشد؛ خطاهای قدیمی به‌عنوان بدهی ثبت‌شده باقی می‌مانند. همچنین ده جملهٔ اول متن فعلی برای شروع یک‌دقیقه‌ای انتخاب شود و فعلاً فقط آماده‌سازی و بررسی آفلاین انجام شود، بدون تماس با سرویس‌ها یا انتشار.»
+
+## 2026-11-10 — Additional background images and opening visual approach
+
+Scope: Studio may ask the owner later for additional owner-made background images for other concepts to reduce repetition. This is not a supplied image, asset clearance, render approval, Text Lock or provider authorization. Owner wording supplied verbatim in [this chat](https://app.notion.com/chat?t=414b445c30b8807288bc00a9a7e8a127):
+
+> «برای اینکه تصاویر بک‌گراند مدام تکراری در ویدیوها نداشته باشیم، استودیو اگر نیاز داشت میتونه بعدا اطلاع بده که تصاویر بیشتر و جدید برای مفاهیم دیگه تحویلش بدم.»
+
+Scope: the 1929 opening's proposed use of source-backed documents and one progressively built timeline, subject to source/rights verification and the existing review gates. This is acceptance by sending the prompt, not a separately quoted Persian owner statement, a Text Lock, render, or publication approval. Owner's exact prompt wording, [this chat](https://app.notion.com/chat?t=414b445c30b8807288bc00a9a7e8a127):
+
+> The owner sent this prompt, accepting the advisor's proposal: the opening should show real archival documents where the
+> cited source page exists, and one continuous timeline instead of separate timeline shots.
