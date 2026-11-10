@@ -437,7 +437,7 @@ Answer in English, precisely and only from what you actually see and hear. If so
 6. Captions and credits: phone legibility, size, position, contrast, line breaks, what they cover. For highlights or labels: readable on a phone, exactly on the words, when they appear relative to the spoken words.
 7. Overall: professional documentary or slideshow? What exactly causes that feeling?
 8. Top 5 problems ranked by viewer impact, with timestamps.
-9. For each, one concrete fix as a parameter of the existing motion, transition, grain, vignette, framing, highlight or caption settings. No new tools, AI images or new scene types.
+9. For each, one concrete fix as a parameter or improvement of the existing templates (motion, transition, grain, vignette, framing, highlight, layout, axes, captions). No new tools, AI images or new scene types.
 10. Compared with the previous round (if described in the context): what improved, what got worse.
 Finally, add a short summary of points 7 and 8 in simple Persian.
 Deliver your entire answer, including the Persian summary, inside one single plain code block (``` with no language tag), so it can be copied in one piece.
