@@ -9,6 +9,8 @@
 - Evidence gap: Studio catalog and `docs/ledger/task/silver-chosen-style-05.md` at `630bbf9` say the fifth private sample awaits owner review and acceptance. The prompt refers to today's style lock but supplies neither exact owner verdict nor evidence link. Do not invent a verdict or mark Next action 1 done until recorded evidence is available. Asked the owner for the exact message and evidence; safe independent work may continue.
 - Official YouTube video field documentation: https://developers.google.com/youtube/v3/docs/videos . Thumbnail guidance: https://support.google.com/youtube/answer/72431?hl=en . Current old policy demands native 1920×1080 JPEG; the official recommendation and later upload limits differ by device. Do not silently waive the old policy or infer an owner choice.
 
+- Independent Part A: C43 added verbatim, historical handoff decision section preserved and sourced, audio2 exact lock and this chat’s publication decision recorded, entry and handoff linked; Studio style acceptance remains unverified, so action 1 remains open. Documentation first failed `Unclassified: docs/DECISIONS.md`; classified as an active role. Second failed `Active document requires a scope line: docs/DECISIONS.md`; fixed the exact required header. Friction searches found no exact matches; existing L180 covers classification.
+
 ## Resume here
 
 Fetch both remotes first. Check whether the style-lock branch or owner reply contains an exact owner verdict and link. Preserve the pending state otherwise. Carry out independent Part A/B work without marking a style acceptance or publication approval. Capture each passing part in separate pushes; no public action or receipt fabrication.

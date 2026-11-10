@@ -2,7 +2,7 @@
 
 # Advisor handoff
 
-Start with [ADVISOR_START.md](ADVISOR_START.md); roadmap and Backlog: [PROJECT.md](../PROJECT.md). Check live Git heads and releases. Prior decisions: [context history](ledger/task/docs-owner-context-history.md); operations and gate messages: [RUNBOOK.md](RUNBOOK.md).
+Start with [ADVISOR_START.md](ADVISOR_START.md); roadmap and Backlog: [PROJECT.md](../PROJECT.md). Check live Git heads and releases. Owner decisions: [decision register](DECISIONS.md) and [Studio catalog](https://github.com/mojeroshd/studio/blob/main/docs/CATALOG.md); historical context: [context history](ledger/task/docs-owner-context-history.md); operations and gate messages: [RUNBOOK.md](RUNBOOK.md).
 
 ## Current context
 
@@ -20,4 +20,4 @@ The owner now wants a coherent, unified, stable and simply repeatable kit before
 
 ## Standing duties
 
-Search prior work before building, including design, directing, storyboard and style under different names; consult Studio's catalog and both repositories/releases. Run route view at episode start and trace file access during real runs. Existing owner decisions and limitations remain in the linked history and runbook; no public publication is approved.
+Search prior work before building, including design, directing, storyboard and style under different names; consult Studio's catalog and both repositories/releases. Run route view at episode start and trace file access during real runs. Owner decisions are in the linked register and Studio catalog; operational limitations remain in the runbook; no public publication is approved.
