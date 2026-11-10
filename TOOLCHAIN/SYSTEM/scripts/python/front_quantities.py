@@ -12,6 +12,14 @@ def candidates(text,word_review=False):
  rows=[];occupied=[]
  for m in re.finditer(r'(?<!\d)\d{4}-\d{2}(?:-\d{2})?(?!\d)',text):
   rows.append({'literal':m.group(),'value':m.group(),'type':'date','unit':None,'currency':None,'date':m.group(),'start':m.start(),'end':m.end()});occupied.append((m.start(),m.end()))
+ # Preserve month precision when narration uses a written month and numeric year.
+ # A parenthesized source quarter is accepted only when it agrees with both.
+ for m in re.finditer(r'\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+([12]\d{3})(?!\w)(?:\s*\(([0-9]{4})Q([0-9]+)\))?',text,re.I):
+  if any(m.start()<b and m.end()>a for a,b in occupied):continue
+  month=('january','february','march','april','may','june','july','august','september','october','november','december').index(m.group(1).lower())+1
+  value=m.group(2)+'-'+str(month).zfill(2)
+  if m.group(3) and (m.group(3)!=m.group(2) or int(m.group(4))!=(month-1)//3+1):value=None
+  rows.append({'literal':m.group(),'value':value,'type':'date','unit':None,'currency':None,'date':value,'start':m.start(),'end':m.end()});occupied.append((m.start(),m.end()))
  for m in DIGIT.finditer(text):
   if any(m.start()<b and m.end()>a for a,b in occupied):continue
   literal=m.group();n=re.search(r'[+-]?\d+(?:,\d{3})*(?:\.\d+)?',literal).group();value=Decimal(n.replace(',',''));scale=next((v for k,v in SCALES.items() if re.search(r'\b'+k+r'\b',literal,re.I)),1)
@@ -71,6 +79,7 @@ def validate_claims(d):
    if q['currency']:require(re.fullmatch(r'[A-Z]{3}',q['currency']) is not None,'Explicit ISO currency code required')
    if q['type']=='year':require(q['date']==q['value'] and re.fullmatch(r'\d{4}',q['date']),'Year precision mismatch')
    extracted=candidates(q['source_literal'],word_review=True)
+   require(not any(v['literal']==q['source_literal'] and v['type']=='date' and v['value'] is None for v in extracted),'Date and quarter disagree: '+cid)
    exact=[v for v in extracted if v['literal']==q['source_literal'] and v['value'] is not None]
    if exact:
     require(q['value']==exact[0]['value'],'Quantity value contradicts literal: '+cid)
