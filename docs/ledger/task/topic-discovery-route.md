@@ -11,7 +11,7 @@
 
 ## Resume here
 
-The task branch was created from `5112313` and pushed before edits; publication merge `a26151b` is incorporated without rebasing. The owner approval and exact advisor C17 text are recorded. The discovery route is implemented and the offline plan is prepared. Incorporate main `149fdb0` containing L285, rerun default and same-main extended tests after the network-guard test change, audit the corrected pin and obtain advisor direction for the historical C25 transaction, and coordinate the Studio-owned catalog under C41 before merge. Run discovery once only if the missing key is supplied and all relevant checks pass. A fresh agent needs the owner-supplied `Token.txt` setup credential and the still-missing YouTube Data API key file; do not hash or print either. No uploads or publication. Never fabricate topic choice, source support, rights or HTTP statuses.
+The task branch incorporates main `149fdb0`, and the corrected tree at `fea78db` passed fresh default acceptance and the same-main extended identity comparison recorded below. Obtain advisor/orchestrator direction for the historical C25 transaction and coordinate the Studio-owned catalog under C41 before any merge. Run discovery once only if the missing key is supplied and all relevant checks pass; verify the offline plan bindings and actual account quota first. A fresh agent needs the owner-supplied `Token.txt` setup credential and the still-missing YouTube Data API key file; do not hash or print either. No uploads or publication. Never fabricate topic choice, source support, rights or HTTP statuses.
 
 
 ## Offline route work — 2026-11-10
@@ -33,3 +33,9 @@ The task branch was created from `5112313` and pushed before edits; publication 
 ## Pin transaction defect — 2026-11-10
 
 Commit `aabab1e` changed the registered `front_research.py` source without simultaneously updating its `TOOLCHAIN/SYSTEM/modules.json` release hash; subsequent pushed commits retained that mismatch. This violated C25. A later correction updates the source description and its single module hash together, with a direct parity and one-field-only comparison; it does not make the earlier pushed transaction compliant. L276 applies. Do not rewrite pushed history. Advisor/orchestrator direction is needed for the historical transaction before any task merge; C40 alone is not treated as a waiver. The old test jobs were stopped or superseded when the mismatch was discovered; repeat relevant checks on the corrected tree. No provider calls were made.
+
+
+## Corrected-tree checks — 2026-11-10
+
+- On task `fea78db`, default acceptance ran 863, failures 0, errors 0, skipped 0, 37/37 suites; pinned EP2 PASS, 34 identical historical entries and one existing gap. Fresh main `149fdb0` extended ran 1487, failures 2, errors 89, skipped 0, 56 suites; corrected task extended ran 1496, failures 2, errors 89, skipped 0, 57 suites. The 91 full failure/error identities matched exactly, 0 new and 0 removed; extended is not green. `run.py friction "extended=1"` returned no prior match. Fetched `origin/main` remained at `149fdb0`.
+- These checks do not erase the historical C25 violation at `aabab1e`; advisor/orchestrator direction and Studio catalog coordination remain outstanding. No YouTube API requests, candidate ranking, source-support review, or visual-license review occurred because the YouTube key is missing. Public quota documentation was retrieved separately; its retrieval tool did not expose an HTTP status. No publication or upload.
