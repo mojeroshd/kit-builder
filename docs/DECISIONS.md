@@ -54,3 +54,7 @@ Scope: publication-package draft; prompts for the owner, not agent-generated thu
 ## 2026-11-10 — Silver round-five style lock
 
 Owner: «چک کردم ویدیو خوبه.» Scope: the style of the four-shot private sample `test-silver-v31-chosen-style-05` only; not final-video acceptance, an entire episode, rights clearance or publication. Canonical visual verdict and evidence: [Studio catalog at 8ea0b73](https://github.com/mojeroshd/studio/blob/8ea0b73/docs/CATALOG.md), [owner-verdict ledger](https://github.com/mojeroshd/studio/blob/dea74fa/docs/ledger/task/style-lock-round5.md), [private sample](https://github.com/mojeroshd/studio/releases/tag/test-silver-v31-chosen-style-05).
+
+## 2026-11-10 — SRT in the publication package
+
+Scope: include subtitles in the publication package. Exact owner message, [this chat](https://app.notion.com/chat?t=414289fc81298047abd000a9791d14b4): «داخل بسته انتشار باید فایل SRT زیرنویس هم باشه» Studio supplies the rendered-cue SRT; Kit validates and packages it, but does not generate subtitle timing. This does not authorize upload or publication.

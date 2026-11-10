@@ -1,7 +1,7 @@
 # Publication step 01
 
 - Step: PROJECT.md Stage 4; ADVISOR_HANDOFF Next action 2 (minimal publication step).
-- Reuse: 2026-11-10 silver round-five owner-accepted style entry in `docs/DECISIONS.md`; owner publication decision in this chat; `docs/ledger/task/silver-publication-package.md`; `TOOLCHAIN/RULES/thumbnail-policy.md`; K24; Studio catalog v3.1 adapter and audio-bed rows. Original publication route `publishing.py` and `thumbnail_contract.py` is absent in full git history (see silver draft at `e508913` and closeout `3401b3d`).
+- Reuse: 2026-11-10 SRT owner-accepted entry in `docs/DECISIONS.md`; silver round-five owner-accepted style entry; owner publication decision in this chat; `docs/ledger/task/silver-publication-package.md`; `TOOLCHAIN/RULES/thumbnail-policy.md`; K24; Studio catalog v3.1 adapter and audio-bed rows. Original publication route `publishing.py` and `thumbnail_contract.py` is absent in full git history (see silver draft at `e508913` and closeout `3401b3d`).
 - Goal: register owner decisions and deliver one offline, structurally validated, private, never-published silver draft from verified inputs; no image generation, upload, provider/quota call, gate-5 action, or gate 1–3 change.
 - Plan: A. add C43 verbatim and migrate decision context with citations, preserve historical ledgers, update entry and status only when supported; B. reuse verified inputs to implement and test a minimal offline step, retain the private draft here, run documentation, default acceptance, and pin proofs, then C40 merge/delete only after checks pass.
 - Starting Kit main: `b503ac5ba1aa637d7530060179e2623526e80eab`. Studio main `630bbf9ac43d040c0325451709e4a36f4a0884e7`; remote task branch `task/style-lock-round5` currently points at the same commit. Task branch created and pushed before work.
@@ -12,6 +12,8 @@
 - Independent Part A: C43 added verbatim, historical handoff decision section preserved and sourced, audio2 exact lock and this chat’s publication decision recorded, entry and handoff linked; Studio style acceptance was initially unverified. Studio then merged `8ea0b73`: actual owner wording «چک کردم ویدیو خوبه.» applies to the four-shot private sample style only. Recorded and linked it; action 1 is done, not gate 4 or publication. Documentation first failed `Unclassified: docs/DECISIONS.md`; classified as an active role. Second failed `Active document requires a scope line: docs/DECISIONS.md`; fixed the exact required header. Friction searches found no exact matches; existing L180 covers classification.
 
 - Silver producer verification executed from the exact three `HANDOFF_SPEC.md` shell blocks in a fresh full pinned clone: `PASS: baseline matches docs/BASELINES.md; 9 files, 48 shots, 10 gaps; EXPORTED_WITH_GAPS`. Package `evidence/quotes.json` contains 13 `SUPPORTED` claims including C1–C4 and C11–C12; retain the recorded limitations. No provider/quota request or upload.
+
+- Addition from owner: «داخل بسته انتشار باید فایل SRT زیرنویس هم باشه» ([chat](https://app.notion.com/chat?t=414289fc81298047abd000a9791d14b4)); registered in `docs/DECISIONS.md`. Studio must ship SRT based on rendered caption cues; Kit validates UTF-8 SRT structure, non-overlap, word-for-word locked narration and the verified release manifest path/hash. Do not generate timing in Kit. Use a clearly labelled fixture until Studio ships its asset; cross-repo dependency is open. Add red cases: changed word, overlap, bad timestamp. No new render or release.
 
 ## Resume here
 
