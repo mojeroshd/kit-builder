@@ -574,6 +574,10 @@ class RulesDocumentation(unittest.TestCase):
                 for name in names: (kit/name).write_bytes(('root '+name).encode())
                 out=profiles.inventory(kit)
                 for name in names: self.assertEqual(out[name],(kit/name).read_bytes())
+                (kit/'START.md').unlink()
+                (kit/'START.md').symlink_to(kit/'missing-target')
+                with self.assertRaisesRegex(ValueError, 'unsafe|symlink'):
+                    profiles.inventory(kit)
         finally:
             sys.path.pop(0)
 
