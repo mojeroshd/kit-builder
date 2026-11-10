@@ -116,3 +116,11 @@ Scope: the owner directs that the 1929 episode not be worked on further; the vid
 > «این اپیزود رو دیگه کار نمیکنیم. فقط برای راه اندازی کیت بود و اصلا مهم نیست.»
 
 The earlier request to upload the identified local checkpoint is superseded by the advisor decision to proceed without that lost snapshot and never reconstruct it. Preserve the previously verified private history; see the [checkpoint-loss record](FRICTION_LOG.md#friction-log).
+
+## 2026-11-10 — Topic eras and credited imagery
+
+Scope: future editorial direction and published visuals, not selection of a topic, permission for provider calls or publication. The owner's exact message in [this chat](https://app.notion.com/chat?t=4142940933c98057bb4600a9d8fb06a1):
+
+> «چرا روی موضوعاتی کار میکنیم که هیچ عکسی در موردشون نیست؟ اینکه همش شد پاورپوینت.موضوعات رو تا تاریخ معاصر کنیم. عکس‌هایی که ذکر منبعشون مجاز هست هم استفاده کنیم. یعنی در عکس داخل ویدیو منبع ذکر بشه.»
+
+Interpretation: consider any era through the present, still within the channel's US-connected focus; use actual S06-compliant public-domain, CC0, CC BY or CC BY-SA images, including US federal works where their actual rights qualify. Show the required source and license attribution on the relevant shot. Attribution by itself does not license an otherwise copyrighted image. S06's period accuracy and no-repeat requirements and other active rules remain unchanged. [Channel profile](CHANNEL.md); [offline diagnosis](ledger/task/first-episode-topic-research.md#offline-topic-discovery-diagnosis--2026-11-10).
