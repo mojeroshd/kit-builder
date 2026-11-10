@@ -30,6 +30,8 @@ class AutomaticRoute(unittest.TestCase):
   result=O.export(self.root,route=route)
   S.consent(self.root,'SYNTHETIC TEST ONLY, provider mocks','TEST-ONLY:grant',0)
   self.shots=C.load(self.root/'AUDIO_HANDOFF/NARRATION_SHOTS.json')['shots'];return result
+ def approve(self,plan):
+  S.consent(self.root,'تأیید طرح '+plan['consent_sha256'],'TEST-ONLY:exact-plan',0)
  def words(self):
   return [{'word':word,'start':i*6+j*.4,'end':i*6+j*.4+.3} for i,q in enumerate(self.shots) for j,word in enumerate(q['text'].split())]
  def transport(self,url,headers,body):
@@ -39,7 +41,7 @@ class AutomaticRoute(unittest.TestCase):
   return json.dumps({'words':self.words()}).encode()
  def test_full_automatic_path_and_origin(self):
   result=self.ready();self.assertEqual(result['route'],'gemini_tts_groq_whisper');self.calls=[]
-  plan=A.auto_plan(self.root,1);self.assertEqual([x['provider'] for x in plan['external_requests']],['gemini_interactions_tts','groq_whisper'])
+  plan=A.auto_plan(self.root,1);self.approve(plan);self.assertEqual([x['provider'] for x in plan['external_requests']],['gemini_interactions_tts','groq_whisper'])
   out=A.auto_run(self.root,plan['consent_sha256'],1,send=self.transport)
   self.assertEqual(out['status'],'LISTENING_REVIEW_PENDING');self.assertEqual(out['coverage_percent'],100.0)
   self.assertEqual(out['origin'],'kit_synthesis');self.assertEqual(out['alignment'],'tolerant-anchor@1')
@@ -63,7 +65,7 @@ class AutomaticRoute(unittest.TestCase):
    self.assertEqual(json.loads(z.read('timing/timing.json'))['audio_origin'],'kit_synthesis')
  def test_actual_cli_auto_run_with_mock_transport(self):
   from front_cli import main
-  self.ready();self.calls=[];plan=A.auto_plan(self.root,1);out=io.StringIO()
+  self.ready();self.calls=[];plan=A.auto_plan(self.root,1);self.approve(plan);out=io.StringIO()
   cwd=os.getcwd()
   try:
    os.chdir(self.base)
@@ -83,14 +85,14 @@ class AutomaticRoute(unittest.TestCase):
   self.assertEqual(C.load(self.root/'audio/AUDIO_INTAKE_RECEIPT.json')['origin'],'owner_supplied')
   self.assertEqual(A.confirm(self.root,message='TEST ONLY owner listening, not actual approval',all_pass=True)['status'],'CONFIRMED')
  def test_quota_failure_verbatim_and_no_retry(self):
-  self.ready();plan=A.auto_plan(self.root,1);calls=[];message='exact quota and rate-limit message'
+  self.ready();plan=A.auto_plan(self.root,1);self.approve(plan);calls=[];message='exact quota and rate-limit message'
   def fail(*args):calls.append(1);raise P.ProviderHTTPFailure(429,message)
   with self.assertRaises(P.ProviderHTTPFailure) as caught:A.auto_run(self.root,plan['consent_sha256'],1,send=fail)
   self.assertEqual(caught.exception.provider_message,message)
   with self.assertRaisesRegex(Exception,'RECONCILIATION_REQUIRED'):A.auto_run(self.root,plan['consent_sha256'],1,send=fail)
   self.assertEqual(len(calls),1);self.assertFalse((self.root/'OWNER_AUDIO').exists())
  def test_groq_quota_stops_without_resynthesis_or_fallback(self):
-  self.ready();self.calls=[];plan=A.auto_plan(self.root,1);message='groq quota exact response'
+  self.ready();self.calls=[];plan=A.auto_plan(self.root,1);self.approve(plan);message='groq quota exact response'
   def fail_asr(url,headers,body):
    if 'generativelanguage' in url:return self.transport(url,headers,body)
    self.calls.append((url,body));raise P.ProviderHTTPFailure(429,message)
@@ -99,7 +101,7 @@ class AutomaticRoute(unittest.TestCase):
   with self.assertRaisesRegex(Exception,'RECONCILIATION_REQUIRED'):A.auto_run(self.root,plan['consent_sha256'],1,send=fail_asr)
   self.assertEqual(len(self.calls),2);self.assertFalse((self.root/'OWNER_AUDIO').exists())
  def test_quote_cleaning_keeps_actual_locked_export(self):
-  self.ready(quoted=True);self.calls=[];plan=A.auto_plan(self.root,1)
+  self.ready(quoted=True);self.calls=[];plan=A.auto_plan(self.root,1);self.approve(plan)
   self.assertEqual(A.auto_run(self.root,plan['consent_sha256'],1,send=self.transport)['status'],'LISTENING_REVIEW_PENDING')
   payload=json.loads(self.calls[0][1]);sent=payload['input'][0]['content'][0]['text']
   self.assertEqual(sent,(self.root/'AUDIO_HANDOFF/NARRATION_SCRIPT.txt').read_text())

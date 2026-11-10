@@ -100,6 +100,15 @@ def require_consent(root,purpose='operation'):
  require(d.get('scope')!='dry-run-only' or purpose=='doctor','Dry-run-only consent does not authorize operations')
  return d
 
+def require_legacy_audio_plan(root, plan_hash):
+ """Require the documented actual legacy plan approval, not a planning grant."""
+ require(isinstance(plan_hash,str) and re.fullmatch(r'[0-9a-f]{64}',plan_hash),'Invalid owner audio plan hash')
+ grant=require_consent(root)
+ require(isinstance(grant.get('intent_ref'),str) and bool(grant['intent_ref'].strip()) and
+         isinstance(grant.get('owner_message'),str) and grant['owner_message'].strip()=='تأیید طرح '+plan_hash,
+         'Actual owner approval of exact audio plan required')
+ return grant
+
 def restore(archive,into,overwrite=False,research_db=None):
  import checkpoint as K,runlog
  target=Path(into).absolute();require(not any(p.is_symlink() for p in (target,*target.parents)),'Linked restore target')

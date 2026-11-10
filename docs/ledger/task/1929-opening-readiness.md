@@ -20,3 +20,14 @@ Read the 1929 research ledger and documented restore commands; locate and verify
 ### Resume here
 
 Bind legacy provider requests to the actual current-epoch owner receipt for the exact plan; complete red/green offline regressions, register all new tests including the publication suite, and continue the scratch route without manufacturing owner consent or modifying the 1929 research branch.
+
+### Initial P0 fix and acceptance registration
+
+- The documented legacy exact audio-plan owner message is now checked against the active epoch/project receipt, not merely the caller's hash. Automatic and manual ASR recheck the same receipt immediately before each mocked transport; automatic v3.1 continues to revalidate its separate Text Lock witness and action-scoped consent. No real consent or provider request was created. This is local structural binding, not authentication of the human.
+- Regression: generic grant, unrelated plan, changing grant mid-run and manual-ASR bypass were red before the change; focused audio/v3.1 run 73/73 PASS after it. Current full default acceptance selects 727 registry + 117 research = 844; 844 run, 0 failed/errors/skips, 36/36 groups, offline handoff PASS. Publication validator's 29 methods are included and separately pass.
+- Documentation tests 12/12 PASS. Same-main extended baseline remains recorded above, and an exact final extended comparison remains pending.
+- Further audit: pre-v3.1 research currently checks the quota amount and epoch but not the plan against the actual prose receipt; investigate with a fail-first offline test. The runbook also still describes the historical publication route as missing despite the new private draft tool; examine without treating draft creation as publication or an approval.
+
+### Resume here
+
+Reproduce and address remaining legacy research plan binding if confirmed; repair the stale publication diagnostic with red/green tests; execute only safe offline steps on the real scratch project, register any new tests, run docs/default/extended comparison and pin proofs. C41 catalog coordination and genuine owner approvals remain separate requirements; do not fake either or modify Studio under the Kit Builder role.

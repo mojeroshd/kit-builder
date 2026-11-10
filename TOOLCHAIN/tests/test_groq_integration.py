@@ -44,13 +44,15 @@ class Integration(Fixture):
  def test_front_plan_and_run_produces_words_without_overwrite(self):
   self.setup_groq();cfg=self.cfg['alignment'];(self.root/'OWNER_AUDIO').mkdir();(self.root/'AUDIO_HANDOFF').mkdir()
   (self.root/'OWNER_AUDIO/narration_master.wav').write_bytes(self.audio.read_bytes())
-  C.atomic_json(self.root/'PROJECT.json',{'front_policy':'timeledger.front.v31','language':'en'})
+  C.atomic_json(self.root/'PROJECT.json',{'front_policy':'timeledger.front.v31','language':'en','authorization_origin':{'project_id':'SYNTHETIC-TEST'}})
   C.atomic_json(self.root/'AUDIO_HANDOFF/NARRATION_EXPORT.json',{})
   C.atomic_json(self.root/'groq.json',cfg)
   calls=[]
   def send(url,headers,body):calls.append(1);return json.dumps({'words':self.words}).encode()
   with patch.object(O,'_state_ok',return_value={}),patch.object(P,'request',side_effect=send):
    plan=F.asr_plan(self.root,'OWNER_AUDIO','groq.json')
+   import front_safety as S
+   S.consent(self.root,'تأیید طرح '+plan['consent_sha256'],'TEST-ONLY:exact-plan',0)
    out=F.asr_run(self.root,'OWNER_AUDIO','groq.json',plan['consent_sha256'])
    self.assertEqual(out['word_count'],len(self.words));self.assertEqual(len(calls),1)
    words=C.read_json(self.root/'OWNER_AUDIO/words.json');self.assertEqual(words['audio_sha256'],C.file_sha(self.audio))
