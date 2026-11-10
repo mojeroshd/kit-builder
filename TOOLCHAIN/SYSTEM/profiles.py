@@ -14,7 +14,12 @@ def inventory(kit):
  for n in names:
   p=PurePosixPath(n)
   if p.is_absolute() or '..' in p.parts or '\\' in n or n=='PACK_MANIFEST.json' or any(x in SKIP for x in p.parts):raise ValueError('Unsafe reviewed source: '+n)
+  # Historical root inputs retain their original package-member names while
+  # their byte-identical source copies live in the repository archive.
+  archived={'CHANNEL_CONCEPT_EN.txt':'docs/archive/CHANNEL_CONCEPT_EN.txt',
+            'START.md':'docs/archive/START.md','START_HERE_FA.md':'docs/archive/START_HERE_FA.md'}
   q=kit/n
+  if not q.exists() and not q.is_symlink() and n in archived:q=kit/archived[n]
   if not q.is_file() or any(x.is_symlink() for x in [q,*q.parents] if x.is_relative_to(kit)):raise ValueError('Missing/unsafe reviewed source: '+n)
   if private(n) and not n.endswith('/.env.example'):raise ValueError('Private file in source: '+n)
   if n.endswith('/.env.example') and sha(q.read_bytes())!={'TOOLCHAIN/SYSTEM/assets/research/TOOLS/youtube-content-audit-collector-v1.3.1/.env.example': '86144d701921c6c005c25302757f9884c664ab0b0832880da19cf998691e9d20', 'TOOLCHAIN/SYSTEM/assets/research/TOOLS/youtube-outlier-research-v1.10.1/.env.example': '71b5b36527cfc9bbd7884eb61d62824c1538b8512efb6d56592e434d32aca62d'}.get(n):raise ValueError('Changed placeholder credential template: '+n)

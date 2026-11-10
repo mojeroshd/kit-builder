@@ -2249,8 +2249,8 @@
         "bytes": 42474
       },
       "TOOLCHAIN/SYSTEM/profiles.py": {
-        "sha256": "71c52f08b9c494a0a8d86c13d20b8eeeda5a4e2962f80b0213ffa04203b12b09",
-        "bytes": 12152
+        "sha256": "00a8fd8c66c420223f58922184b48f4d6e3768ce2a2bed1ea619ad8190f93bbc",
+        "bytes": 12557
       },
       "TOOLCHAIN/SYSTEM/reference-nonkit.json": {
         "sha256": "2dbe2924c1c861d0753a6ca911147c9cbb86a48928a9e03520c5506cb0ad3225",

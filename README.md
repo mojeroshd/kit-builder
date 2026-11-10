@@ -5,8 +5,7 @@
 Phase 1 ends at a checked Studio handoff; it does not render or publish video.
 After the ordered [advisor entry](docs/ADVISOR_START.md), read the [episode runbook](docs/RUNBOOK.md) first for operations.
 Active rules: `docs/RULES.md`; lessons: `TOOLCHAIN/RULES/experience-journal.jsonl`.
-Current status: `docs/ADVISOR_HANDOFF.md`. See `STATUS.md`, `HANDOFF_SPEC.md`,
-`KB_PLAYBOOK.md`, and `APPROVALS.md` for setup, interfaces and project context.
+Current status: `docs/ADVISOR_HANDOFF.md`. The interface is `HANDOFF_SPEC.md`; setup is here, operations are in `docs/RUNBOOK.md`, and historical state and decisions are in [the archive](docs/archive/README.md).
 
 ## Clone and acceptance
 

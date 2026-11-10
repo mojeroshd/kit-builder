@@ -12,7 +12,8 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 JOURNAL = 'TOOLCHAIN/RULES/experience-journal.jsonl'
-INDEX = 'LESSONS.md'
+INDEX = 'docs/LESSONS.md'
+LEGACY_INDEX = 'LESSONS.md'
 PINS = 'TOOLCHAIN/SYSTEM/config/shared/RUNTIME_INPUT_PINS.json'
 MODULES = 'TOOLCHAIN/SYSTEM/modules.json'
 LOCKS = 'TOOLCHAIN/tests/role-byte-locks.json'
@@ -138,9 +139,12 @@ def verify_commit(commit):
     require(len(parents) == 2, 'Proof requires a single-parent append commit')
     parent = parents[1]
     changed = set(git('diff', '--name-only', '-z', parent, identity).decode().split('\0')) - {''}
-    require(changed == set(OUTPUTS), 'Append commit must contain all and only the five derived outputs')
-    return identity, proof({n: object_bytes(parent, n) for n in OUTPUTS},
-                           {n: object_bytes(identity, n) for n in OUTPUTS})
+    legacy = (set(OUTPUTS) - {INDEX}) | {LEGACY_INDEX}
+    require(changed in (set(OUTPUTS), legacy), 'Append commit must contain all and only the five derived outputs')
+    source_index = LEGACY_INDEX if changed == legacy else INDEX
+    def canonical_bytes(ref):
+        return {n: object_bytes(ref, source_index if n == INDEX else n) for n in OUTPUTS}
+    return identity, proof(canonical_bytes(parent), canonical_bytes(identity))
 
 
 
