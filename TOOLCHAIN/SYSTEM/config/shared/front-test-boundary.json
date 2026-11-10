@@ -21879,6 +21879,22 @@
       "profile_reason": "Regression coverage for current five-gate work."
     },
     {
+      "id": "test_publication_step.MetadataTests.test_distinct_primary_claims_accepted",
+      "path": "../scripts/test_publication_step.py",
+      "status": "active",
+      "reason": "Distinct supported primary publication claims regression",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression fixtures for the requested distinct-angle invariant."
+    },
+    {
+      "id": "test_publication_step.MetadataTests.test_duplicate_primary_claims_rejected",
+      "path": "../scripts/test_publication_step.py",
+      "status": "active",
+      "reason": "Distinct supported primary publication claims regression",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression fixtures for the requested distinct-angle invariant."
+    },
+    {
       "id": "test_publication_step.MetadataTests.test_unsupported_hook",
       "path": "../scripts/test_publication_step.py",
       "status": "active",
