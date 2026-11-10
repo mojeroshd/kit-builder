@@ -165,6 +165,8 @@ def route(root, doctor, kit=KIT, repo=REPO):
  root=Path(root);kit=Path(kit);repo=Path(repo)
  runbook=(repo/'docs/RUNBOOK.md').read_text(encoding='utf-8');sec=sections(runbook)
  signals,observations,details=evidence(root,doctor)
+ try:v31=project(root).get('front_gate_model')=='v31' or (root/'FRONT/v31-topic-reviews').exists() or (root/'FRONT/v31-topic-receipts').exists()
+ except (OSError,ValueError,KeyError,TypeError):v31=False
  rows=[]; first_pending=False
  for key,label,heading,targets in STEPS:
   matches=[body for h,body in sec.items() if h.startswith(heading)]
@@ -172,6 +174,16 @@ def route(root, doctor, kit=KIT, repo=REPO):
   if len(matches)!=1:missing.append('RUNBOOK section missing or ambiguous: '+heading)
   else:
    commands=documented(matches[0])
+   if v31 and key in ('research_scope','topic_comments'):
+    gate=sec.get('Owner-message formats')
+    if gate is None:missing.append('RUNBOOK section missing: Owner-message formats');commands=[]
+    else:
+     prefixes=('front v31-topic ', 'front consent ', 'front research ') if key=='research_scope' else ('front comments ',)
+     commands=[cmd for cmd in documented(gate) if any(('TOOLCHAIN/run.py '+prefix) in cmd for prefix in prefixes)]
+     if not commands:missing.append('v3.1 documented commands missing: '+key)
+   if v31 and key=='topic_sources':
+    commands=[cmd for cmd in commands if 'editorial-test-route' not in cmd]
+    details[key]=details.get(key,'Topic choice and sources.')+' EDITORIAL_TEST permission applies only if that route is actually needed.'
    for cmd in commands:missing.extend(resolve_command(cmd,kit))
    # Include scripts in inline examples and shell command substitutions.
    for script in re.findall(r'python3\s+(?:-B\s+)?(TOOLCHAIN/[A-Za-z0-9_./-]+\.py)',matches[0]):

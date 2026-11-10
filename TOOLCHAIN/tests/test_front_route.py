@@ -30,6 +30,16 @@ class RouteView(unittest.TestCase):
   out=self.view();self.assertEqual([x['step'] for x in out['steps']],[x[1] for x in R.STEPS]);self.assertTrue(all(x['status']=='DONE' for x in out['steps']));self.assertEqual(out['warnings'],[])
   self.assertLess([x[0] for x in R.STEPS].index('visual_coverage'),[x[0] for x in R.STEPS].index('text_lock'))
   self.assertLess([x[0] for x in R.STEPS].index('storyboard'),[x[0] for x in R.STEPS].index('render'))
+ def test_v31_route_uses_bound_research_and_comment_commands(self):
+  with patch.object(R,'project',return_value={'front_gate_model':'v31'}):out=self.view()
+  rows={r['step']:r for r in out['steps']}
+  research=rows['Research scope and quota']['documented_commands']
+  comments=rows['Topic-check and comment evidence']['documented_commands']
+  self.assertTrue(any('front v31-topic prepare' in c for c in research))
+  self.assertTrue(any('front research v31-plan' in c and '--topic-receipt' in c for c in research))
+  self.assertTrue(any('front comments v31-plan' in c and '--topic-receipt' in c for c in comments))
+  self.assertFalse(any('front research plan ' in c or 'front comments plan ' in c for c in research+comments))
+  self.assertFalse(any('editorial-test-route' in c for c in rows['Topic choice and sources']['documented_commands']))
  def test_missing_dispatched_script_is_not_masked_by_run_py(self):
   (self.kit/'SYSTEM/scripts/python/front_text.py').unlink();out=self.view()
   bad=[x for x in out['steps'] if x['status']=='MISSING-TOOL']
