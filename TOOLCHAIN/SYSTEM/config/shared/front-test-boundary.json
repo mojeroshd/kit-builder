@@ -21567,6 +21567,14 @@
       "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
     },
     {
+      "id": "test_front_route.RouteView.test_v31_route_uses_bound_research_and_comment_commands",
+      "path": "tests/test_front_route.py",
+      "status": "active",
+      "reason": "V3.1 route diagnostics use receipt-bound documented commands.",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for v3.1 diagnostic command selection."
+    },
+    {
       "id": "test_front_route.RouteView.test_unverifiable_manual_steps_do_not_infer_approval",
       "path": "tests/test_front_route.py",
       "status": "active",
