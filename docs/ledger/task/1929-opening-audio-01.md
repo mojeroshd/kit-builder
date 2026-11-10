@@ -110,3 +110,7 @@ The owner-reply state and prepared review were privately checkpointed, screened,
 ## Resume here (audio export passed)
 
 `front audio ... export` PASS, automatic `gemini_tts_groq_whisper` plan ready for consent; no provider request yet. Private checkpoint `CHECKPOINT_FRONT_RUN-20261109-first-real-1929-e1_audio_a0b2bcebce0ee0fd.zip`, SHA-256 `bcd0d6833e4c492f293bc9de571d099ef70b68e83d0908636b1ff4471532baf0`, uploaded and re-download verified. Same epoch; no restore or replay. NEXT: exact documented `front consent` with actual verbatim reply and chat reference, `--quota-units 0`; checkpoint and privately verify, then plan, bounded one-time run and listening prepare. Stop on quota/rate-limit/billing/auth error, quote verbatim; no retries or credential hashes. No listening approval; extended comparison before merge.
+
+## Resume here (audio consent recorded)
+
+`front consent` recorded the actual owner reply and actual chat reference for this same epoch with `quota_units=0`, no paid services and no automatic retries. Private checkpoint `CHECKPOINT_FRONT_RUN-20261109-first-real-1929-e1_audio_f4bae488f7578680.zip`, SHA-256 `85ecdfae9691ddbac5bc0586d5ba4013f49a47541c5c374b53d0d1b570a61aa3`, uploaded and re-download verified. No provider request yet. Do not restore or replay. NEXT: exact `front audio "$PROJECT" v31-plan --asr-max-requests 10`, checkpoint/upload, then one bounded run and listening prepare. Stop on quota/rate-limit/billing/auth error, quote verbatim; no retry or credential hashes. No listening approval; extended comparison before merge.
