@@ -82,3 +82,9 @@ Scope: the 1929 opening's proposed use of source-backed documents and one progre
 
 > The owner sent this prompt, accepting the advisor's proposal: the opening should show real archival documents where the
 > cited source page exists, and one continuous timeline instead of separate timeline shots.
+
+## 2026-11-10 — 1929 opening packet review reply (prior epoch)
+
+Scope: the owner's actual reply to packet `6856e3cc1b105408857342d29a3c9e25a2a0b43dd3bf5c6c7cdf7775e3c87d7a`, Text Lock and free-tier speech synthesis and recognition within the shown caps. It does not approve paid services, retries, artwork, export or publication. Subsequent sandbox rollback required a restore into a fresh epoch; do not apply this old-packet reply or treat it as a current gate receipt. Exact owner message in [this chat](https://app.notion.com/chat?t=414b445c30b8807288bc00a9a7e8a127):
+
+> «متن، منابع و قصد تصویری هر جمله در بستهٔ 6856e3cc1b105408857342d29a3c9e25a2a0b43dd3bf5c6c7cdf7775e3c87d7a را بررسی کردم. قفل متن و تبدیل گفتار و تشخیص گفتار در سقف رایگانِ نشان‌داده‌شده را تأیید می‌کنم.»
