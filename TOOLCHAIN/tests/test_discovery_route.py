@@ -84,7 +84,8 @@ class DiscoveryRoute(unittest.TestCase):
 
  def test_cli_plans_in_fresh_process(self):
   import subprocess,os
-  env={k:v for k,v in os.environ.items() if k!='PYTHONPATH'}
+  guard=self.f.base/'network-guard';guard.mkdir();(guard/'sitecustomize.py').write_text("import socket\ndef denied(*a,**k): raise RuntimeError('Discovery tests forbid network')\nsocket.socket.connect=denied\nsocket.socket.connect_ex=denied\nsocket.create_connection=denied\nsocket.getaddrinfo=denied\n")
+  env={k:v for k,v in os.environ.items() if k!='PYTHONPATH'};env['PYTHONPATH']=str(guard)
   r=subprocess.run([sys.executable,'-B',str(ROOT/'run.py'),'front','research','discovery-plan',str(self.root),'--config',str(self.cfg)],cwd=ROOT.parent,env=env,text=True,capture_output=True)
   self.assertEqual(r.returncode,0,r.stdout+r.stderr)
   self.assertTrue((self.root/'FRONT/DISCOVERY_PLAN.json').is_file())
