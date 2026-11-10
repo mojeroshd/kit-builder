@@ -283,3 +283,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L277 (publication,provenance): A music credit was removed from a private draft even though the actual full private render used that track.
 - L278 (studio,graphics,typography,visual-review): A timeline rule was displaced from its centered label, and a half-render-pixel visual correction conflicted with whole-pixel text positioning.
 - L279 (studio,graphics,map,background): A gold rectangle appeared across a full-bleed map even though the map geometry did not draw a frame.
+- L280 (studio,asset-availability,visual-intent): A qualitative concept distinction remained NOT_FOUND after an initial document intent was changed to a numeric comparison scene.
