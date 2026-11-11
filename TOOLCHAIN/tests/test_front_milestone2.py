@@ -245,6 +245,9 @@ class FrontM2(unittest.TestCase):
  def test_checkpoint_secrets_and_runtime_excluded(self):
   (self.root/'.env').write_text('YOUTUBE_API_KEY=SECRET');S.consent(self.root,'TEST','TEST-ONLY',0);r=S.create(self.root,'manual')
   with zipfile.ZipFile(r['zip']) as z:self.assertFalse(any('.env' in n or '.front-runtime' in n for n in z.namelist()))
+  # Active front checkpoints must reject credential fields even in operational JSON.
+  attempt=self.root/'.audioflow/request-attempts/bad.json';attempt.parent.mkdir(parents=True);attempt.write_text('{"access_token":"SYNTHETIC_ONLY"}')
+  with self.assertRaisesRegex(ValueError,'Credential field'):S.create(self.root,'manual')
  def test_checkpoint_oversize_is_created_not_rejected(self):
   with patch.object(S,'cap',return_value=1):r=S.create(self.root,'manual')
   self.assertEqual(r['status'],'CREATED_OVERSIZE');self.assertTrue(Path(r['zip']).exists());self.assertIn('one attempt',r['attachment_policy'])
