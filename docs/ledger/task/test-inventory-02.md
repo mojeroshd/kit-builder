@@ -35,3 +35,9 @@ The owner identifies 90–91's failing legacy setup recipe as historical-only. A
 After the owner's new message, the private project checkpoint `CHECKPOINT_FRONT_RUN-20261110-first-real-episode-2008-e1_manual_ba5d293de878ea5d.zip` was uploaded without overwrite to the existing private 2008 release, downloaded and SHA-256-verified: `4055622daa4ba1e86740548633926faa6f64549cfb8dca5f44457b8706981896`. Its bound existing research archive was downloaded and verified as well. No restore or provider call was made.
 
 RUNBOOK now explicitly states checkpoint-after-owner/provider, friction-before-diagnosis, restore-only-on-missing-or-failed-verification, and verifier-output consent wording. Replaced instructions to reconstruct current scoped or manifest sentences by hand; legacy acceptance rules and standalone gate reply forms remain unchanged.
+
+## Final bounded-pass verification
+
+The suite classifier's 7 synthetic unit tests and the earlier conservative classifier's 7 tests passed. Fresh default acceptance after the bounded changes ran 873 tests: 0 failures, 0 errors, 0 skipped. Fresh extended comparison against unchanged main `377a1e2` ran 1,513 tests on each side: 2 failures, 88 errors, 0 skipped, 90 recorded suite-qualified failure identities on each side, and 0 new identities. The extended failures remain known debt, not passing tests. No tests were repaired, deleted or skipped by this work; no mocked bypass or provider call was added.
+
+C41: the two new scripts are fixed-input, one-off audit artifacts for this requested inventory, not a new reusable Studio visual, tool, production entrypoint, or changed tool use; no catalog row is added. The owner's bounded stop condition is met even though most identities remain unresolved. Keep the 90-identity Backlog item visible and do not infer deletion approval.
