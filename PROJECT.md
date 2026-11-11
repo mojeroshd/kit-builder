@@ -23,6 +23,8 @@ Stabilisation precedes further episode production. Follow the ordered current ac
 
 ## Backlog
 
+- **P1 — Known debt: 90 historical extended-test failure identities.** A bounded suite-level inventory found 4 identities in 4 ALIVE-BROKEN suites and left 86 identities in 16 suites unresolved; none is an approved deletion. Four masked identities cover multiple methods. Keep the missing pinned runtime recipe and lock outside the search scope. [Inventory and limits](docs/ledger/task/test-inventory-02.md); [machine-readable suite table](docs/ledger/task/test-inventory-02-suite-table.json).
+
 - **P1 — Verifier-generated owner consent sentences:** Implemented in fixture-tested restored-epoch review packets; default and same-main acceptance checked; pending C41-coordinated merge. Preserve the actual owner reply and all narrower approved limits. [Friction 193](docs/FRICTION_LOG.md); [task ledger](docs/ledger/task/kit-fix-01.md).
 
 **Harm pass merged:** P0 witness-capture consistency and frozen-master checkpoint protection, and P1 restore-lock and receipt-bound topic-check fixes were merged after final acceptance and the same-main comparison. Synthetic cache reuse and mixed-state recovery have passing fixture evidence; historical identity clusters are classified with explicit coverage limits. See the [harm-pass ledger](docs/ledger/task/harm-triage-pass.md). The current-epoch topic packet was approved for its disclosed scope; see the [decision register](docs/DECISIONS.md).

@@ -31,6 +31,16 @@ Run `python3 -B TOOLCHAIN/run.py friction "<verbatim error>"` to list matching r
 
 Use this after the ordered readings in [Advisor entry](ADVISOR_START.md); this is the first operational read. The command route is Phase 1; video review is an advisor procedure. Set every capitalized shell variable to the real, current episode value; never use example hashes, fixtures, past replies or guessed IDs as current evidence. Use canonical absolute paths (C09). Keep a task ledger with the state, commands, exact HTTP statuses, checkpoint hashes, actual owner-message references and evidence. No automatic retry; free tiers only. On quota, rate-limit, billing or auth error stop and report its verbatim message (C18). Stop on review/platform blocks or failed gates; preserve raw responses and failure checkpoints. An owner reply never implies approval outside the scope shown to them.
 
+## Operational recovery and consent invariants
+
+After every actual owner reply and every provider step, including a failed step, capture the current project checkpoint and privately upload and verify it using [Checkpoint and private upload](#checkpoint-and-private-upload-every-completed-or-failed-stage). If the identical asset already exists, verify its bytes rather than overwrite it.
+
+On every stop or error, run `python3 -B TOOLCHAIN/run.py friction "<verbatim error>"` and search the experience journal for the relevant lesson before diagnosing a new cause.
+
+Restore only when the project is missing or fails verification; do not restore a valid existing project merely because a chat or epoch changed. A restore opens a new epoch and requires fresh scoped consent for gated actions.
+
+For a verifier-controlled consent sentence, show and copy the sentence from the current verifier output; do not compose or alter it. This does not change what the verifier accepts: where a legacy verifier prints an example but accepts other qualifying wording, that example is not a new exact-match rule. Other reply forms, including standalone Text Lock approval, remain as specified for their gates.
+
 ## New chat resume
 
 Copy the template below into a new Kit Builder chat and replace bracketed placeholders with actual recorded values. Attach the setup token and every owner-supplied file named by the task ledger's Resume here. Routine non-gate operations are authorized within the scope in [the owner decision](DECISIONS.md#2026-11-11--routine-resume-authorization-and-testtopic-check-decisions); no prior gate or provider consent carries across restore.
@@ -39,7 +49,7 @@ Copy the template below into a new Kit Builder chat and replace bracketed placeh
 Kit Builder — resume [TASK / STEP], do not restart and do not use a GitHub connector.
 Read AGENTS.md, ADVISOR_START.md, DECISIONS, RULES, RUNBOOK and [CURRENT TASK LEDGER], including Resume here. Reuse [BRANCH AND COMMIT], [PROJECT CHECKPOINT AND RECORDED SHA-256], [BOUND DATABASE ARCHIVE AND SHA-256 IF ANY], and [PRIVATE RELEASE TAG].
 Check for rollback first. If setup is missing, clone main once with a command-scoped HTTPS credential helper using the attached setup-token file; never print, log or hash that token. Run scripts/bootstrap_sandbox.py --token-file with that same file, source the printed activate.sh, and use only its printed git helper for later fetch/push. Set GH_TOKEN="$(cat "$WORKSPACE/.kit-builder-secrets/setup-token")" on each gh command only; never export it.
-Check the release is private, download the exact recorded checkpoint and bound database archive, verify each SHA-256 and ZIP integrity, then restore using RUNBOOK only if the sandbox actually rolled back. Restore opens a new epoch: acquire the actual fresh scope-specific owner consent before any gated/provider action. Capture each completed or failed project stage and actual owner reply, upload each new checkpoint and bound archive to the same private release without overwriting, then re-download and verify the bytes, per RUNBOOK.
+Check the release is private, download the exact recorded checkpoint and bound database archive, verify each SHA-256 and ZIP integrity, then restore using RUNBOOK only if the project is missing or fails verification. Restore opens a new epoch: acquire the actual fresh scope-specific owner consent before any gated/provider action. Capture each completed or failed project stage and actual owner reply, upload each new checkpoint and bound archive to the same private release without overwriting, then re-download and verify the bytes, per RUNBOOK.
 Resume only the specified task and its existing scope. Run the documented default suite and a fresh same-main extended identity comparison; merge only under the recorded 2026-11-10 criteria when required tests pass and there are zero new failure identities. Never delete tests without the owner's actual approval, alter approved gates, publish, or infer consent. Push each passing step via the printed helper and keep Resume here current. Report real blockers and the exact next step.
 ```
 
@@ -162,18 +172,14 @@ test "$(sha256sum "$ASSET" | cut -d' ' -f1)" = "$(sha256sum "$VERIFY_DIR/$ASSET_
 
 ## Restore and fresh consent
 
-Download the exact checkpoint and, if its manifest binds one, the separate database archive. Verify both against recorded hashes before restoring to a new destination. Omit `--research-db` only if the checkpoint has no research archive.
+Only if the project is missing or fails verification, download the exact checkpoint and, if its manifest binds one, the separate database archive. Verify both against recorded hashes before restoring to a new destination. Omit `--research-db` only if the checkpoint has no research archive.
 
 ```sh
 python3 -B TOOLCHAIN/run.py front restore "$CHECKPOINT" --into "$PROJECT" --research-db "$RESEARCH_ARCHIVE"
 python3 -B TOOLCHAIN/run.py front doctor "$PROJECT"
 ```
 
-Restore starts a new epoch. The actual fresh owner reply must name the action it authorizes; record it using `front consent` in the relevant section. For a v3.1 action, present the actual scoped packet and ask the owner to reply with the applicable exact sentence only if they agree (replace the placeholder with the real receipt hash):
-
-- Research and comments: `I approve free-tier official research and comment planning and execution for topic receipt <TOPIC_RECEIPT_SHA256>, within code caps and without automatic retry.`
-- Synthesis and ASR: `I approve free-tier synthesis and ASR for Text Lock receipt <TEXT_RECEIPT_SHA256>, within code caps and without automatic retry.`
-- Private handoff: `I approve private v3.1 handoff export for listening receipt <LISTENING_RECEIPT_SHA256>.`
+Restore starts a new epoch. The actual fresh owner reply must name the action it authorizes; record it using `front consent` in the relevant section. For research and comments, synthesis and ASR, or private handoff, present the actual scoped packet and copy its verifier-generated sentence, with the real receipt already filled in. Do not build the sentence from a template. If the verifier does not print it, stop rather than inventing one.
 
 These are requests, not owner replies; preserve the actual response and reference, and do not fabricate it. A legacy v1 topic packet is planning-only and uses its original planning-only phrase, never execution. For planning-only consent, show the actual episode and the verified ASR cap from [README](../README.md), then wait for the owner's own response. It does not permit synthesis or a provider request. The accepted historical example is in the [audio ledger](ledger/task/rehearsal-03-audio-plan.md).
 
@@ -267,7 +273,7 @@ For one owner approval covering several exact v2 plans, first save their native 
 python3 -B TOOLCHAIN/run.py front comments manifest "$PROJECT" --plans-index "$INDEX" --total-requests "$TOTAL_REQUESTS"
 ```
 
-Show the owner every listed video, each per-video cap within the README limit, the total cap, exact manifest SHA-256 and free-tier/stop-on-first-error scope. One suggested Persian sentence is: «تأیید می‌کنم دریافت صفحه‌های نظرها و پاسخ‌های ویدئوهای فهرست با اثرانگشت `MANIFEST_SHA256`، با سقف هر ویدئو و سقف مجموع ثبت‌شده در همان فهرست، فقط از سهمیهٔ رایگان انجام شود.» This is a proposed sentence, not approval. Record the owner's actual explicit message with `front consent` and the manifest's `quota_units`; do not forge individual messages. After approval, for each listed video restore its exact saved snapshot to `FRONT/COMMENTS_PLAN.json`, verify its hash and quota, then call `front comments run "$PROJECT" --confirm-plan "$PLAN_SHA256" --manifest-hash "$MANIFEST_SHA256"`. The same manifest grant may cover its listed plans only; each plan is one attempt. Every run rechecks the manifest's exact file hash, epoch, project, every snapshot, configuration and both caps. A changed manifest, unlisted or modified plan, changed epoch, prior failed/incomplete attempt or exhausted total cap blocks the run. A failure stops the whole collection; do not retry or continue with another plan. A restored project needs a new epoch-bound manifest and fresh real owner approval. Preserve and privately verify the checkpoint after each owner reply and provider step.
+Show the owner every listed video, each per-video cap within the README limit, the total cap, exact manifest SHA-256 and free-tier/stop-on-first-error scope. Show the verifier-generated accepted example from the manifest output; do not compose it. This is a proposed sentence, not approval. Record the owner's actual explicit message with `front consent` and the manifest's `quota_units`; do not forge individual messages. After approval, for each listed video restore its exact saved snapshot to `FRONT/COMMENTS_PLAN.json`, verify its hash and quota, then call `front comments run "$PROJECT" --confirm-plan "$PLAN_SHA256" --manifest-hash "$MANIFEST_SHA256"`. The same manifest grant may cover its listed plans only; each plan is one attempt. Every run rechecks the manifest's exact file hash, epoch, project, every snapshot, configuration and both caps. A changed manifest, unlisted or modified plan, changed epoch, prior failed/incomplete attempt or exhausted total cap blocks the run. A failure stops the whole collection; do not retry or continue with another plan. A restored project needs a new epoch-bound manifest and fresh real owner approval. Preserve and privately verify the checkpoint after each owner reply and provider step.
 
 Stored API data expires after 30 days. The existing native `purge-expired` plan includes expired `comment_check_*` folders and API cache entries; inspect its dry-run before executing the existing deletion route. Check and handle copies, private checkpoints, database backups and archives separately before expiry; they are not automatically deleted by that purge. Preserve quota/status history without comment content. Do not treat the fixture pass as a live quota or provider-compliance proof. See [comment-collection ledger](ledger/task/comment-collection.md).
 
@@ -301,7 +307,7 @@ python3 -B TOOLCHAIN/run.py research import-transcript "$PROJECT" --brief "$BRIE
 python3 -B TOOLCHAIN/run.py research bind-comparison "$PROJECT" --brief "$BRIEF" --file "$COMPARISON"
 ```
 
-   Show the actual research brief and limitations and bind its SHA-256. The accepted Rehearsal 03 wording, with only the hash substituted, was: `تأیید می‌کنم. این تأیید فقط برای همین بستهٔ خلاصهٔ پژوهش و محدودیت‌ها با هش <BRIEF_HASH> است؛ قفل متن، صدا و انتشار را شامل نمی‌شود.` Wait for the real reply and store its current-chat reference; never treat this template itself as consent (rehearsal-03-research ledger). Checkpoint `research` and privately verify it.
+   Show the actual research brief and limitations and bind its SHA-256. For any verifier-controlled request sentence, use the current verifier output rather than reconstructing the historical wording. Wait for the real reply and store its current-chat reference; the past reply is not consent for the current packet (rehearsal-03-research ledger). Checkpoint `research` and privately verify it.
 
    Use the returned record path/hash in the decision log. Build actual native
    topic-check evidence, transcript evidence, and an EpisodePack input directory;
@@ -395,7 +401,7 @@ python3 -B TOOLCHAIN/run.py front consent "$PROJECT" --message "$PLAN_REPLY" --i
 python3 -B TOOLCHAIN/run.py front audio "$PROJECT" auto-run --asr-max-requests "$ASR_MAX_REQUESTS" --confirm-plan "$PLAN_HASH"
 ```
 
-   The two separate owner messages are mandatory: first the planning-only message in Restore (or an actual fresh equivalent); after the new plan is shown, ask for the historically accepted exact response `تأیید طرح <PLAN_HASH>`. Wait for the actual reply, check the exact current `consent_sha256`, record that reply again through `front consent --quota-units 0` with the current-chat intent, then run once. Preserve the exact plan and checkpoint privately before the stop. `auto-run` includes synthesis and alignment; upload its actual success or automatic failure checkpoint immediately, not a fabricated intermediate stop. Log each provider request and exact HTTP status; on ASR/alignment rejection retain raw response and stop (L225; friction 145). Do not edit raw timestamps, weaken checks, or automatically retry. Any subsequent recovery must comply with active rules and its actual scoped owner approval. Apply the [README](../README.md) caps only within the current free daily limit; the exact plan may specify fewer.
+   The two separate owner messages are mandatory: first the planning-only message in Restore (or an actual fresh equivalent); after the new plan is shown, ask for the exact sentence printed by its verifier; do not compose it from a historical example. Wait for the actual reply, check the exact current `consent_sha256`, record that reply again through `front consent --quota-units 0` with the current-chat intent, then run once. Preserve the exact plan and checkpoint privately before the stop. `auto-run` includes synthesis and alignment; upload its actual success or automatic failure checkpoint immediately, not a fabricated intermediate stop. Log each provider request and exact HTTP status; on ASR/alignment rejection retain raw response and stop (L225; friction 145). Do not edit raw timestamps, weaken checks, or automatically retry. Any subsequent recovery must comply with active rules and its actual scoped owner approval. Apply the [README](../README.md) caps only within the current free daily limit; the exact plan may specify fewer.
 
    The explicit owner-selected alternative is the following; supply the real `OWNER_AUDIO/narration_master.wav`, `timing.json`, and `words.json`. It is never a fallback after an API failure:
 

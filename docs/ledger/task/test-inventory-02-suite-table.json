@@ -1,0 +1,1550 @@
+{
+  "schema": "kit.test-inventory-suite-bounded.v1",
+  "criterion": "One pass: missing suite-wide required import or setup asset plus references in static v3.1 and EP2 import graphs. No missing runtime recipe/lock search, no execution or provider calls. No inference from one method to an entire suite.",
+  "limitations": [
+    "Static graph can miss dynamic or generated-code references; unresolved is not deletion approval.",
+    "Setup path expressions and delegated fixture calls are listed as expressions, not resolved values.",
+    "The specifically prohibited pinned runtime recipe and lock were not searched."
+  ],
+  "evidence": {
+    "visual_direction": {
+      "present_paths": [],
+      "v31_reference_paths": [
+        "TOOLCHAIN/SYSTEM/manager.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/channel_contract.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/continuation_state.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/project_workflow.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/silent_comprehension.py"
+      ],
+      "ep2_reference_paths": [
+        "TOOLCHAIN/SYSTEM/manager.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/channel_contract.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/continuation_state.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/project_workflow.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/silent_comprehension.py"
+      ]
+    },
+    "commercial_motion": {
+      "present_paths": [],
+      "v31_reference_paths": [
+        "TOOLCHAIN/SYSTEM/scripts/python/channel_contract.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/project_workflow.py"
+      ],
+      "ep2_reference_paths": [
+        "TOOLCHAIN/SYSTEM/scripts/python/channel_contract.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/project_workflow.py"
+      ]
+    },
+    "check": {
+      "present_paths": [],
+      "v31_reference_paths": [
+        "TOOLCHAIN/SYSTEM/distribution.py",
+        "TOOLCHAIN/SYSTEM/front_build.py",
+        "TOOLCHAIN/SYSTEM/manager.py",
+        "TOOLCHAIN/SYSTEM/profiles.py",
+        "TOOLCHAIN/SYSTEM/reference_closure.py",
+        "TOOLCHAIN/SYSTEM/runtime_pins.py",
+        "TOOLCHAIN/SYSTEM/runtime_selfcheck.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/adaptive_duration.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/audioflow/asr_audio.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/audioflow/cli.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/audioflow/ctc_audio.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/audioflow/groq_acquisition.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/audioflow/host.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/audioflow/owner_audio.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/audioflow/providers.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/audioflow/technical.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/audioflow/tolerant.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/audioflow/tolerant_v3.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/audioflow/web_package.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/audioflow/workflow.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/build_identity.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/channel_contract.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/checkpoint.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/checkpoint_safety.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/continuation_state.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/current_consent.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/directing_inputs.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/evidence_tools.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/execution_readiness.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/front_audio.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/front_cli.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/front_comments.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v2.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v31_export.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/front_recipe.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/front_research.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/front_route.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/front_safety.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/front_text.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/kit.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/locked_setup.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/manual_chat.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/offline_authoring.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/owner_master_binding.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/owner_state.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/presentation_identity.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/project_workflow.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/quiet_runner.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/research_bridge.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/research_stage.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/review_domain.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/review_evidence.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/routine_consent.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/runlog.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/scoped_requests.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/script_locks.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/synthetic_test.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/v31_gate_receipts.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/v31_listening.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/v31_quota.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/v31_topic.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/v31_topic_check.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/v3_word_assembly.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/workflow_checks.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/workflow_state.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/working_recipe.py",
+        "TOOLCHAIN/SYSTEM/unified_workflow.py"
+      ],
+      "ep2_reference_paths": [
+        "TOOLCHAIN/SYSTEM/distribution.py",
+        "TOOLCHAIN/SYSTEM/front_build.py",
+        "TOOLCHAIN/SYSTEM/manager.py",
+        "TOOLCHAIN/SYSTEM/profiles.py",
+        "TOOLCHAIN/SYSTEM/reference_closure.py",
+        "TOOLCHAIN/SYSTEM/runtime_pins.py",
+        "TOOLCHAIN/SYSTEM/runtime_selfcheck.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/acceptance_rebuild.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/adaptive_duration.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/audioflow/asr_audio.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/audioflow/cli.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/audioflow/ctc_audio.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/audioflow/groq_acquisition.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/audioflow/host.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/audioflow/owner_audio.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/audioflow/providers.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/audioflow/technical.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/audioflow/tolerant.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/audioflow/tolerant_v3.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/audioflow/web_package.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/audioflow/workflow.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/build_identity.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/channel_contract.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/checkpoint.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/checkpoint_safety.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/continuation_state.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/current_consent.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/directing_inputs.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/evidence_tools.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/execution_readiness.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/front_audio.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/front_comments.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/front_handoff.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v2.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/front_recipe.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/front_research.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/front_safety.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/front_text.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/handoff_history.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/kit.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/locked_setup.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/manual_chat.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/offline_authoring.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/owner_master_binding.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/owner_state.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/presentation_identity.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/project_workflow.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/quiet_runner.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/research_bridge.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/research_stage.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/review_domain.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/review_evidence.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/routine_consent.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/runlog.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/scoped_requests.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/script_locks.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/synthetic_test.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/v31_gate_receipts.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/v31_quota.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/v31_topic.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/workflow_checks.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/workflow_state.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/working_recipe.py",
+        "TOOLCHAIN/SYSTEM/unified_workflow.py",
+        "tests/fixtures/frozen-code/ep2-research-bridge.py.txt"
+      ]
+    },
+    "check_motion_timeline": {
+      "present_paths": [],
+      "v31_reference_paths": [],
+      "ep2_reference_paths": []
+    },
+    "production_guard": {
+      "present_paths": [],
+      "v31_reference_paths": [
+        "TOOLCHAIN/SYSTEM/manager.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/audioflow/technical.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/channel_contract.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/project_workflow.py",
+        "TOOLCHAIN/SYSTEM/unified_workflow.py"
+      ],
+      "ep2_reference_paths": [
+        "TOOLCHAIN/SYSTEM/manager.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/audioflow/technical.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/channel_contract.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/project_workflow.py",
+        "TOOLCHAIN/SYSTEM/unified_workflow.py"
+      ]
+    },
+    "audioflow.remotion": {
+      "present_paths": [],
+      "v31_reference_paths": [
+        "TOOLCHAIN/SYSTEM/scripts/python/audioflow/cli.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/audioflow/owner_audio.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/audioflow/technical.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/checkpoint.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/front_audio.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/front_cli.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/front_route.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/locked_setup.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/project_workflow.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/runtime_env.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/runtime_reuse.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/synthetic_test.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/workflow_checks.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/working_recipe.py"
+      ],
+      "ep2_reference_paths": [
+        "TOOLCHAIN/SYSTEM/scripts/python/audioflow/cli.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/audioflow/owner_audio.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/audioflow/technical.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/checkpoint.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/front_audio.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/locked_setup.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/project_workflow.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/runtime_env.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/runtime_reuse.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/synthetic_test.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/workflow_checks.py",
+        "TOOLCHAIN/SYSTEM/scripts/python/working_recipe.py"
+      ]
+    },
+    "Banner.jpg": {
+      "present_paths": [],
+      "v31_reference_paths": [
+        "TOOLCHAIN/SYSTEM/manager.py"
+      ],
+      "ep2_reference_paths": [
+        "TOOLCHAIN/SYSTEM/manager.py"
+      ]
+    },
+    "retained_7_28.json": {
+      "present_paths": [],
+      "v31_reference_paths": [],
+      "ep2_reference_paths": []
+    }
+  },
+  "suite_counts": {
+    "DEAD": 0,
+    "ALIVE-BROKEN": 4,
+    "UNRESOLVED": 16
+  },
+  "identity_counts": {
+    "DEAD": 0,
+    "ALIVE-BROKEN": 4,
+    "UNRESOLVED": 86
+  },
+  "suites": [
+    {
+      "suite": "TOOLCHAIN/tests/test_adaptive_duration_v17.py",
+      "identities": [
+        1,
+        2,
+        3
+      ],
+      "all_static_imports": [
+        "SYSTEM",
+        "SYSTEM.manager",
+        "adaptive_duration",
+        "audioflow",
+        "audioflow.workflow",
+        "check",
+        "contextlib",
+        "copy",
+        "io",
+        "json",
+        "kit",
+        "pathlib",
+        "pathlib.Path",
+        "runtime_env",
+        "script_locks",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "unittest",
+        "unittest.mock",
+        "unittest.mock.patch",
+        "wave",
+        "zipfile"
+      ],
+      "setup_inventory": [
+        {
+          "class": "AdaptiveDuration",
+          "test_methods": 40,
+          "setup": [
+            {
+              "method": "setUp",
+              "path_expressions": [
+                "self.root / '01_SCRIPT.md'",
+                "self.tmp.name"
+              ],
+              "calls": [
+                "Path",
+                "self.addCleanup",
+                "self.author",
+                "tempfile.TemporaryDirectory"
+              ]
+            }
+          ]
+        }
+      ],
+      "observed_failure_categories": [
+        "AttributeError: module 'audioflow' has no attribute 'remotion'",
+        "FileNotFoundError: [Errno 2] No such file or directory: 'TOOLCHAIN/SYSTEM/assets/shared/BRAND/Banner.jpg'",
+        "ModuleNotFoundError: No module named 'check'"
+      ],
+      "class": "UNRESOLVED",
+      "reason": "No suite-wide missing prerequisite established; an individual test failure or delegated fixture is not enough."
+    },
+    {
+      "suite": "TOOLCHAIN/tests/test_audioflow.py",
+      "identities": [
+        4
+      ],
+      "all_static_imports": [
+        "SYSTEM",
+        "SYSTEM.manager",
+        "audioflow",
+        "audioflow.cli",
+        "audioflow.core",
+        "audioflow.providers",
+        "audioflow.remotion",
+        "audioflow.workflow",
+        "base64",
+        "copy",
+        "io",
+        "json",
+        "os",
+        "pathlib",
+        "pathlib.Path",
+        "phase1_audio_helpers",
+        "phase1_audio_helpers.AudioFlow",
+        "phase1_audio_helpers.fixture_tts_audio",
+        "phase1_audio_helpers.wav",
+        "socket",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "types",
+        "unittest",
+        "unittest.mock",
+        "unittest.mock.Mock",
+        "unittest.mock.patch",
+        "wave"
+      ],
+      "setup_inventory": [
+        {
+          "class": "AudioFlow",
+          "test_methods": 101,
+          "setup": []
+        }
+      ],
+      "observed_failure_categories": [
+        "ImportError: cannot import name 'remotion' from 'audioflow' (TOOLCHAIN/SYSTEM/scripts/python/audioflow/__init__.py)"
+      ],
+      "class": "UNRESOLVED",
+      "reason": "No suite-wide missing prerequisite established; an individual test failure or delegated fixture is not enough."
+    },
+    {
+      "suite": "TOOLCHAIN/tests/test_audioflow_candidate.py",
+      "identities": [
+        5,
+        6
+      ],
+      "all_static_imports": [
+        "audioflow",
+        "audioflow.cli",
+        "audioflow.comparison",
+        "audioflow.core",
+        "audioflow.ctc_review",
+        "audioflow.remotion",
+        "audioflow.workflow",
+        "copy",
+        "hashlib",
+        "io",
+        "itertools",
+        "json",
+        "math",
+        "pathlib",
+        "pathlib.Path",
+        "socket",
+        "sys",
+        "tempfile",
+        "unittest",
+        "unittest.mock",
+        "unittest.mock.patch",
+        "wave"
+      ],
+      "setup_inventory": [
+        {
+          "class": "Decimal",
+          "test_methods": 34,
+          "setup": []
+        },
+        {
+          "class": "CTC",
+          "test_methods": 14,
+          "setup": []
+        },
+        {
+          "class": "Plans",
+          "test_methods": 28,
+          "setup": [
+            {
+              "method": "setUp",
+              "path_expressions": [
+                "'excerpt.wav'",
+                "'master.wav'",
+                "'observations.json'",
+                "'request.json'",
+                "'source.txt'",
+                "'target.txt'",
+                "self.audio",
+                "self.master",
+                "self.root / 'excerpt.wav'",
+                "self.root / 'master.wav'",
+                "self.root / 'request.json'",
+                "self.root / 'source.txt'",
+                "self.root / 'target.txt'",
+                "self.tmp.name"
+              ],
+              "calls": [
+                "(self.root / 'source.txt').write_text",
+                "(self.root / 'target.txt').write_text",
+                "Path",
+                "c.file_sha",
+                "self.addCleanup",
+                "self.audio.write_bytes",
+                "self.master.write_bytes",
+                "self.obs.update",
+                "self.save",
+                "super",
+                "super().setUp",
+                "synth",
+                "tempfile.TemporaryDirectory",
+                "wav"
+              ]
+            }
+          ]
+        },
+        {
+          "class": "NumericWorkflow",
+          "test_methods": 1,
+          "setup": []
+        },
+        {
+          "class": "FinancialSignRegression",
+          "test_methods": 13,
+          "setup": []
+        },
+        {
+          "class": "SignedCueRegression",
+          "test_methods": 7,
+          "setup": []
+        }
+      ],
+      "observed_failure_categories": [
+        "FileNotFoundError: [Errno 2] No such file or directory: 'TOOLCHAIN/tests/fixtures/audioflow_candidate/retained_7_28.json'",
+        "ImportError: cannot import name 'remotion' from 'audioflow' (TOOLCHAIN/SYSTEM/scripts/python/audioflow/__init__.py)"
+      ],
+      "class": "UNRESOLVED",
+      "reason": "No suite-wide missing prerequisite established; an individual test failure or delegated fixture is not enough."
+    },
+    {
+      "suite": "TOOLCHAIN/tests/test_bounded_execution.py",
+      "identities": [
+        7
+      ],
+      "all_static_imports": [
+        "copy",
+        "importlib.util",
+        "json",
+        "pathlib",
+        "pathlib.Path",
+        "unittest"
+      ],
+      "setup_inventory": [
+        {
+          "class": "BoundedExecution",
+          "test_methods": 13,
+          "setup": [
+            {
+              "method": "setUpClass",
+              "path_expressions": [],
+              "calls": [
+                "m.render"
+              ]
+            }
+          ]
+        }
+      ],
+      "observed_failure_categories": [
+        "FileNotFoundError: [Errno 2] No such file or directory: 'TOOLCHAIN/SYSTEM/assets/shared/BRAND/Banner.jpg'"
+      ],
+      "class": "ALIVE-BROKEN",
+      "reason": "Required top-level import or uniform class setup missing; references checked against the recorded static v3.1 and frozen producer graphs.",
+      "missing_required": [
+        "Banner.jpg"
+      ]
+    },
+    {
+      "suite": "TOOLCHAIN/tests/test_current_consent_v22.py",
+      "identities": [
+        8
+      ],
+      "all_static_imports": [
+        "artifact_security",
+        "copy",
+        "current_consent",
+        "execution_readiness",
+        "hashlib",
+        "inspect",
+        "json",
+        "module_acceptance",
+        "os",
+        "owner_state",
+        "pathlib",
+        "pathlib.Path",
+        "production_guard",
+        "project_workflow",
+        "re",
+        "research_bridge",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "test_owner_subtitle_stop_v16",
+        "test_owner_subtitle_stop_v16.OwnerSubtitleStop",
+        "test_scope_preservation_v26",
+        "test_scope_preservation_v26.SCOPED_EVOLUTIONS",
+        "test_scope_preservation_v26.assert_parent_contract",
+        "time",
+        "unittest",
+        "unittest.mock",
+        "unittest.mock.patch"
+      ],
+      "setup_inventory": [
+        {
+          "class": "CurrentConsent",
+          "test_methods": 33,
+          "setup": [
+            {
+              "method": "setUp",
+              "path_expressions": [
+                "'current-chat:SYNTHETIC UNIT FIXTURE ONLY NOT REAL USER PERMISSION'",
+                "Path(self.t.name) / 'new'",
+                "self.t.name"
+              ],
+              "calls": [
+                "Path",
+                "W.init",
+                "self.addCleanup",
+                "tempfile.TemporaryDirectory"
+              ]
+            }
+          ]
+        }
+      ],
+      "observed_failure_categories": [
+        "ModuleNotFoundError: No module named 'production_guard'"
+      ],
+      "class": "ALIVE-BROKEN",
+      "reason": "Required top-level import or uniform class setup missing; references checked against the recorded static v3.1 and frozen producer graphs.",
+      "missing_required": [
+        "production_guard"
+      ]
+    },
+    {
+      "suite": "TOOLCHAIN/tests/test_discovery_remediation.py",
+      "identities": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "all_static_imports": [
+        "audioflow",
+        "audioflow.cli",
+        "audioflow.core",
+        "audioflow.providers",
+        "audioflow.workflow",
+        "continuation_state",
+        "copy",
+        "front_fixture_current",
+        "front_fixture_current.bind_duration_lock",
+        "importlib.util",
+        "json",
+        "pathlib",
+        "pathlib.Path",
+        "project_workflow",
+        "silent_comprehension",
+        "socket",
+        "sys",
+        "tempfile",
+        "types",
+        "unittest",
+        "unittest.mock",
+        "unittest.mock.Mock",
+        "unittest.mock.patch",
+        "zipfile"
+      ],
+      "setup_inventory": [
+        {
+          "class": "CheckpointTests",
+          "test_methods": 19,
+          "setup": []
+        },
+        {
+          "class": "ScriptTests",
+          "test_methods": 10,
+          "setup": []
+        },
+        {
+          "class": "ReadinessTests",
+          "test_methods": 6,
+          "setup": []
+        },
+        {
+          "class": "ReviewTests",
+          "test_methods": 5,
+          "setup": []
+        },
+        {
+          "class": "PacketIntegrationTests",
+          "test_methods": 4,
+          "setup": []
+        }
+      ],
+      "observed_failure_categories": [
+        "ModuleNotFoundError: No module named 'visual_direction'"
+      ],
+      "class": "UNRESOLVED",
+      "reason": "No suite-wide missing prerequisite established; an individual test failure or delegated fixture is not enough."
+    },
+    {
+      "suite": "TOOLCHAIN/tests/test_hygiene_v30_2.py",
+      "identities": [
+        25
+      ],
+      "all_static_imports": [
+        "checkpoint",
+        "contextlib",
+        "importlib.util",
+        "io",
+        "json",
+        "kit",
+        "os",
+        "pathlib",
+        "pathlib.Path",
+        "project_workflow",
+        "quiet_runner",
+        "sys",
+        "tempfile",
+        "types",
+        "types.SimpleNamespace",
+        "unittest",
+        "unittest.mock",
+        "unittest.mock.patch",
+        "workflow_state"
+      ],
+      "setup_inventory": [
+        {
+          "class": "Hygiene",
+          "test_methods": 12,
+          "setup": [
+            {
+              "method": "setUp",
+              "path_expressions": [
+                "self.base / 'channel'",
+                "self.base / 'checkpoints'",
+                "self.base / 'engine'",
+                "self.base / 'logs'",
+                "self.base / 'project'",
+                "self.engine / 'run.py'",
+                "self.tmp.name"
+              ],
+              "calls": [
+                "(self.engine / 'run.py').write_text",
+                "Path",
+                "patch.dict",
+                "self.addCleanup",
+                "self.engine.mkdir",
+                "self.env.start",
+                "self.p.mkdir",
+                "str",
+                "tempfile.TemporaryDirectory"
+              ]
+            }
+          ]
+        }
+      ],
+      "observed_failure_categories": [
+        "ValueError: Missing/oversized recipe source: SYSTEM/assets/production/runtime-profiles/proven-svg-4.0.534/package.json"
+      ],
+      "class": "UNRESOLVED",
+      "reason": "No suite-wide missing prerequisite established; an individual test failure or delegated fixture is not enough."
+    },
+    {
+      "suite": "TOOLCHAIN/tests/test_importer_safety_local3.py",
+      "identities": [
+        26
+      ],
+      "all_static_imports": [
+        "SYSTEM",
+        "SYSTEM.manager",
+        "json",
+        "os",
+        "pathlib",
+        "pathlib.Path",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "unittest",
+        "wave"
+      ],
+      "setup_inventory": [
+        {
+          "class": "ImporterSafety",
+          "test_methods": 8,
+          "setup": [
+            {
+              "method": "setUpClass",
+              "path_expressions": [
+                "'AI2_Pipeline_Agent/'",
+                "'LIMITS.json'",
+                "'tools/align_timing.py'",
+                "'tools/timing_triage.py'",
+                "cls.export.name",
+                "cls.role / rel",
+                "p"
+              ],
+              "calls": [
+                "Path",
+                "manager.render",
+                "p.parent.mkdir",
+                "p.write_bytes",
+                "tempfile.TemporaryDirectory"
+              ]
+            },
+            {
+              "method": "setUp",
+              "path_expressions": [
+                "'constructor.json'",
+                "'spans.json'",
+                "'test.wav'",
+                "'timing.json'",
+                "'words.json'",
+                "self.p / 'constructor.json'",
+                "self.p / 'faster_whisper.py'",
+                "self.p / 'spans.json'",
+                "self.p / 'test.wav'",
+                "self.p / 'timing.json'",
+                "self.p / 'words.json'",
+                "self.temp.name",
+                "wave"
+              ],
+              "calls": [
+                "(self.p / 'faster_whisper.py').write_text",
+                "(self.p / 'spans.json').write_text",
+                "(self.p / 'words.json').write_text",
+                "Path",
+                "f.setparams",
+                "f.writeframes",
+                "json.dumps",
+                "str",
+                "tempfile.TemporaryDirectory",
+                "wave.open"
+              ]
+            }
+          ]
+        }
+      ],
+      "observed_failure_categories": [
+        "FileNotFoundError: [Errno 2] No such file or directory: 'TOOLCHAIN/SYSTEM/assets/shared/BRAND/Banner.jpg'"
+      ],
+      "class": "ALIVE-BROKEN",
+      "reason": "Required top-level import or uniform class setup missing; references checked against the recorded static v3.1 and frozen producer graphs.",
+      "missing_required": [
+        "Banner.jpg"
+      ]
+    },
+    {
+      "suite": "TOOLCHAIN/tests/test_listen_headerless_lr01.py",
+      "identities": [
+        27
+      ],
+      "all_static_imports": [
+        "adaptive_duration",
+        "check",
+        "contextlib",
+        "copy",
+        "hashlib",
+        "io",
+        "json",
+        "parse",
+        "pathlib",
+        "pathlib.Path",
+        "script_locks",
+        "socket",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "test_adaptive_duration_v17",
+        "unittest",
+        "unittest.mock",
+        "unittest.mock.patch"
+      ],
+      "setup_inventory": [
+        {
+          "class": "HeaderlessListen",
+          "test_methods": 23,
+          "setup": [
+            {
+              "method": "setUp",
+              "path_expressions": [
+                "self.script"
+              ],
+              "calls": [
+                "' '.join",
+                "adaptive_fixtures.AdaptiveDuration",
+                "len",
+                "raw.index",
+                "self.addCleanup",
+                "self.f.author",
+                "self.f.setUp",
+                "self.make_receipt",
+                "self.rebind_fixture",
+                "self.script.read_text",
+                "self.script.read_text().replace",
+                "self.script.read_text().replace('Run Key: SYNTHETIC-NOT-A-REAL-EPISODE', 'Run Key: RUN-20261028-synthetic-e1').replace",
+                "self.script.write_text"
+              ]
+            }
+          ]
+        }
+      ],
+      "observed_failure_categories": [
+        "ModuleNotFoundError: No module named 'check'"
+      ],
+      "class": "UNRESOLVED",
+      "reason": "No suite-wide missing prerequisite established; an individual test failure or delegated fixture is not enough."
+    },
+    {
+      "suite": "TOOLCHAIN/tests/test_offline_authoring.py",
+      "identities": [
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "all_static_imports": [
+        "SYSTEM",
+        "SYSTEM.manager",
+        "contextlib",
+        "csv",
+        "io",
+        "json",
+        "kit",
+        "offline_authoring",
+        "os",
+        "owner_state",
+        "pathlib",
+        "pathlib.Path",
+        "project_workflow",
+        "shutil",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "test_commercial_motion_v27",
+        "test_commercial_motion_v27.setup_contract",
+        "test_research_bridge",
+        "test_research_bridge.fixture",
+        "unittest",
+        "unittest.mock",
+        "unittest.mock.patch",
+        "zipfile"
+      ],
+      "setup_inventory": [
+        {
+          "class": "OfflineAuthoring",
+          "test_methods": 80,
+          "setup": [
+            {
+              "method": "setUp",
+              "path_expressions": [
+                "self.root / 'claims.csv'",
+                "self.root / 'evidence.md'",
+                "self.root / 'outline.md'",
+                "self.tmp.name"
+              ],
+              "calls": [
+                "(self.root / 'claims.csv').write_text",
+                "(self.root / 'evidence.md').write_text",
+                "(self.root / 'outline.md').write_text",
+                "Path",
+                "buf.getvalue",
+                "csv.DictWriter",
+                "fixture",
+                "io.StringIO",
+                "list",
+                "patch.dict",
+                "patch.object",
+                "self.write_record",
+                "tempfile.TemporaryDirectory",
+                "w.writeheader",
+                "w.writerow"
+              ]
+            }
+          ]
+        }
+      ],
+      "observed_failure_categories": [
+        "FileNotFoundError: [Errno 2] No such file or directory: 'TOOLCHAIN/SYSTEM/assets/shared/BRAND/Banner.jpg'",
+        "ModuleNotFoundError: No module named 'commercial_motion'",
+        "ValueError: Missing/oversized recipe source: SYSTEM/assets/production/runtime-profiles/proven-svg-4.0.534/package.json"
+      ],
+      "class": "UNRESOLVED",
+      "reason": "No suite-wide missing prerequisite established; an individual test failure or delegated fixture is not enough."
+    },
+    {
+      "suite": "TOOLCHAIN/tests/test_owner_audio_v30_2.py",
+      "identities": [
+        33,
+        34,
+        35
+      ],
+      "all_static_imports": [
+        "SYSTEM",
+        "SYSTEM.manager",
+        "audioflow",
+        "audioflow.core",
+        "audioflow.core.Blocked",
+        "audioflow.owner_audio",
+        "audioflow.spoken",
+        "audioflow.tolerant",
+        "audioflow.v3_words",
+        "checkpoint",
+        "copy",
+        "io",
+        "json",
+        "kit",
+        "os",
+        "owner_audio_parent_v30_2",
+        "owner_audio_parent_v30_2.DELTAS",
+        "owner_audio_parent_v30_2.reverse_v30_2",
+        "owner_fixture_v30_2",
+        "owner_fixture_v30_2.locked_script",
+        "pathlib",
+        "pathlib.Path",
+        "reviewed_estimate",
+        "sys",
+        "tempfile",
+        "unittest",
+        "unittest.mock",
+        "unittest.mock.patch",
+        "wave",
+        "workflow_state",
+        "zipfile"
+      ],
+      "setup_inventory": [
+        {
+          "class": "OwnerAudio",
+          "test_methods": 28,
+          "setup": [
+            {
+              "method": "setUp",
+              "path_expressions": [
+                "'host/src/data/meta.json'",
+                "'src/data'",
+                "self.base / 'channel'",
+                "self.base / 'checkpoints'",
+                "self.base / 'project'",
+                "self.host / 'src/data'",
+                "self.p / 'host'",
+                "self.tmp.name"
+              ],
+              "calls": [
+                "(self.host / 'src/data').mkdir",
+                "Path",
+                "patch.dict",
+                "self.addCleanup",
+                "self.env.start",
+                "self.p.mkdir",
+                "self.write",
+                "str",
+                "tempfile.TemporaryDirectory"
+              ]
+            }
+          ]
+        }
+      ],
+      "observed_failure_categories": [
+        "ModuleNotFoundError: No module named 'check_motion_timeline'",
+        "ValueError: Missing/oversized recipe source: SYSTEM/assets/production/runtime-profiles/proven-svg-4.0.534/package.json"
+      ],
+      "class": "UNRESOLVED",
+      "reason": "No suite-wide missing prerequisite established; an individual test failure or delegated fixture is not enough."
+    },
+    {
+      "suite": "TOOLCHAIN/tests/test_owner_subtitle_stop_v16.py",
+      "identities": [
+        36,
+        37,
+        38,
+        39
+      ],
+      "all_static_imports": [
+        "SYSTEM",
+        "SYSTEM.manager",
+        "audioflow",
+        "audioflow.workflow",
+        "copy",
+        "json",
+        "kit",
+        "offline_authoring",
+        "os",
+        "owner_state",
+        "pathlib",
+        "pathlib.Path",
+        "research_bridge",
+        "research_stage",
+        "script_locks",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "test_offline_authoring",
+        "test_offline_authoring.OfflineAuthoring",
+        "test_research_bridge",
+        "test_research_bridge.fixture",
+        "test_research_bridge.payload",
+        "unittest",
+        "unittest.mock",
+        "unittest.mock.patch",
+        "urllib.request",
+        "zipfile"
+      ],
+      "setup_inventory": [
+        {
+          "class": "OwnerSubtitleStop",
+          "test_methods": 37,
+          "setup": [
+            {
+              "method": "setUp",
+              "path_expressions": [
+                "'evidence/youtube/metadata.json'",
+                "'selection.json'",
+                "self.metadata",
+                "self.root / 'evidence/youtube/metadata.json'",
+                "self.root / 'selection.json'",
+                "self.sel"
+              ],
+              "calls": [
+                "A.prepare",
+                "OfflineAuthoring",
+                "S.H",
+                "json.dumps",
+                "self.addCleanup",
+                "self.fixture.setUp",
+                "self.metadata.parent.mkdir",
+                "self.metadata.read_bytes",
+                "self.metadata.write_text",
+                "self.sel.write_text",
+                "self.v"
+              ]
+            }
+          ]
+        }
+      ],
+      "observed_failure_categories": [
+        "FileNotFoundError: [Errno 2] No such file or directory: 'TOOLCHAIN/SYSTEM/assets/shared/BRAND/Banner.jpg'",
+        "ValueError: Missing/oversized recipe source: SYSTEM/assets/production/runtime-profiles/proven-svg-4.0.534/package.json"
+      ],
+      "class": "UNRESOLVED",
+      "reason": "No suite-wide missing prerequisite established; an individual test failure or delegated fixture is not enough."
+    },
+    {
+      "suite": "TOOLCHAIN/tests/test_rc10_audio_replay.py",
+      "identities": [
+        40,
+        41
+      ],
+      "all_static_imports": [
+        "SYSTEM.tests.regression_fixtures",
+        "SYSTEM.tests.regression_fixtures.text_locked",
+        "base64",
+        "importlib.util",
+        "json",
+        "os",
+        "pathlib",
+        "pathlib.Path",
+        "shutil",
+        "sys",
+        "tempfile",
+        "unittest"
+      ],
+      "setup_inventory": [
+        {
+          "class": "LogicalReplay",
+          "test_methods": 24,
+          "setup": [
+            {
+              "method": "setUp",
+              "path_expressions": [],
+              "calls": [
+                "B.AudioFlow",
+                "a.cloud",
+                "a.rows.append",
+                "a.words.append",
+                "os.environ.update",
+                "self.addCleanup",
+                "self.f.setUp"
+              ]
+            }
+          ]
+        },
+        {
+          "class": "AudioPartContract",
+          "test_methods": 6,
+          "setup": []
+        },
+        {
+          "class": "PacketReplay",
+          "test_methods": 2,
+          "setup": []
+        }
+      ],
+      "observed_failure_categories": [
+        "ModuleNotFoundError: No module named 'visual_direction'"
+      ],
+      "class": "UNRESOLVED",
+      "reason": "No suite-wide missing prerequisite established; an individual test failure or delegated fixture is not enough."
+    },
+    {
+      "suite": "TOOLCHAIN/tests/test_research_autonomy.py",
+      "identities": [
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65
+      ],
+      "all_static_imports": [
+        "copy",
+        "importlib.util",
+        "pathlib",
+        "pathlib.Path",
+        "tempfile",
+        "unittest",
+        "zipfile"
+      ],
+      "setup_inventory": [
+        {
+          "class": "ResearchAutonomyTests",
+          "test_methods": 15,
+          "setup": []
+        }
+      ],
+      "observed_failure_categories": [
+        "FileNotFoundError: [Errno 2] No such file or directory: 'TOOLCHAIN/SYSTEM/assets/shared/BRAND/Banner.jpg'"
+      ],
+      "class": "UNRESOLVED",
+      "reason": "No suite-wide missing prerequisite established; an individual test failure or delegated fixture is not enough."
+    },
+    {
+      "suite": "TOOLCHAIN/tests/test_research_bridge.py",
+      "identities": [
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79
+      ],
+      "all_static_imports": [
+        "SYSTEM",
+        "SYSTEM.manager",
+        "SYSTEM.tests.regression_fixtures",
+        "SYSTEM.tests.regression_fixtures.test_state",
+        "channel_contract",
+        "commercial_motion",
+        "copy",
+        "csv",
+        "datetime",
+        "datetime.datetime",
+        "datetime.timezone",
+        "evidence_tools",
+        "front_research",
+        "hashlib",
+        "importlib.util",
+        "io",
+        "json",
+        "os",
+        "owner_state",
+        "pathlib",
+        "pathlib.Path",
+        "project_workflow",
+        "research_bridge",
+        "research_stage",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "test_owner_subtitle_stop_v16",
+        "test_owner_subtitle_stop_v16.OwnerSubtitleStop",
+        "unittest",
+        "unittest.mock",
+        "unittest.mock.patch",
+        "zipfile"
+      ],
+      "setup_inventory": [
+        {
+          "class": "ResearchBridgeTests",
+          "test_methods": 98,
+          "setup": [
+            {
+              "method": "setUp",
+              "path_expressions": [
+                "self.tmp.name"
+              ],
+              "calls": [
+                "Path",
+                "fixture",
+                "tempfile.TemporaryDirectory"
+              ]
+            }
+          ]
+        }
+      ],
+      "observed_failure_categories": [
+        "FileNotFoundError: [Errno 2] No such file or directory: 'TOOLCHAIN/SYSTEM/assets/shared/BRAND/Banner.jpg'",
+        "ModuleNotFoundError: No module named 'commercial_motion'"
+      ],
+      "class": "UNRESOLVED",
+      "reason": "No suite-wide missing prerequisite established; an individual test failure or delegated fixture is not enough."
+    },
+    {
+      "suite": "TOOLCHAIN/tests/test_research_pack_status_v22_3.py",
+      "identities": [
+        80
+      ],
+      "all_static_imports": [
+        "SYSTEM",
+        "SYSTEM.manager",
+        "hashlib",
+        "json",
+        "pathlib",
+        "pathlib.Path",
+        "research_stage",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "test_owner_subtitle_stop_v16",
+        "unittest",
+        "zipfile"
+      ],
+      "setup_inventory": [
+        {
+          "class": "ResearchPackStatus",
+          "test_methods": 7,
+          "setup": [
+            {
+              "method": "setUp",
+              "path_expressions": [],
+              "calls": [
+                "fixtures.OwnerSubtitleStop",
+                "self.addCleanup",
+                "self.f.setUp"
+              ]
+            }
+          ]
+        }
+      ],
+      "observed_failure_categories": [
+        "FileNotFoundError: [Errno 2] No such file or directory: 'TOOLCHAIN/SYSTEM/assets/shared/BRAND/Banner.jpg'"
+      ],
+      "class": "UNRESOLVED",
+      "reason": "No suite-wide missing prerequisite established; an individual test failure or delegated fixture is not enough."
+    },
+    {
+      "suite": "TOOLCHAIN/tests/test_research_reuse.py",
+      "identities": [
+        81
+      ],
+      "all_static_imports": [
+        "SYSTEM.manager",
+        "SYSTEM.manager.render",
+        "json",
+        "pathlib",
+        "pathlib.Path",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "test_research_bridge",
+        "unittest"
+      ],
+      "setup_inventory": [
+        {
+          "class": "ResearchReuseTests",
+          "test_methods": 9,
+          "setup": [
+            {
+              "method": "setUpClass",
+              "path_expressions": [],
+              "calls": [
+                "render"
+              ]
+            }
+          ]
+        }
+      ],
+      "observed_failure_categories": [
+        "FileNotFoundError: [Errno 2] No such file or directory: 'TOOLCHAIN/SYSTEM/assets/shared/BRAND/Banner.jpg'"
+      ],
+      "class": "ALIVE-BROKEN",
+      "reason": "Required top-level import or uniform class setup missing; references checked against the recorded static v3.1 and frozen producer graphs.",
+      "missing_required": [
+        "Banner.jpg"
+      ]
+    },
+    {
+      "suite": "TOOLCHAIN/tests/test_research_stop.py",
+      "identities": [
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88
+      ],
+      "all_static_imports": [
+        "SYSTEM.manager",
+        "SYSTEM.manager.render",
+        "copy",
+        "pathlib",
+        "pathlib.Path",
+        "sys",
+        "unittest"
+      ],
+      "setup_inventory": [
+        {
+          "class": "ResearchStopTests",
+          "test_methods": 7,
+          "setup": []
+        }
+      ],
+      "observed_failure_categories": [
+        "FileNotFoundError: [Errno 2] No such file or directory: 'TOOLCHAIN/SYSTEM/assets/shared/BRAND/Banner.jpg'"
+      ],
+      "class": "UNRESOLVED",
+      "reason": "No suite-wide missing prerequisite established; an individual test failure or delegated fixture is not enough."
+    },
+    {
+      "suite": "TOOLCHAIN/tests/test_restore_runlog_v30_2_2.py",
+      "identities": [
+        90
+      ],
+      "all_static_imports": [
+        "checkpoint",
+        "concurrent.futures",
+        "hashlib",
+        "json",
+        "locked_setup",
+        "os",
+        "pathlib",
+        "pathlib.Path",
+        "runlog",
+        "shutil",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "threading",
+        "types",
+        "unittest",
+        "unittest.mock",
+        "unittest.mock.patch",
+        "workflow_state",
+        "zipfile"
+      ],
+      "setup_inventory": [
+        {
+          "class": "RestoreRunlog",
+          "test_methods": 22,
+          "setup": [
+            {
+              "method": "setUp",
+              "path_expressions": [
+                "'keep.txt'",
+                "K.create(self.p, 'scenes')['zip']",
+                "self.b / 'channel'",
+                "self.b / 'checkpoints'",
+                "self.b / 'project'",
+                "self.p / 'keep.txt'",
+                "self.p / 'runlog.jsonl'",
+                "self.tmp.name"
+              ],
+              "calls": [
+                "(self.p / 'keep.txt').write_text",
+                "(self.p / 'runlog.jsonl').read_bytes",
+                "K.create",
+                "L.append_step",
+                "Path",
+                "os.environ.pop",
+                "patch.dict",
+                "self.addCleanup",
+                "self.env.start",
+                "self.p.mkdir",
+                "str",
+                "tempfile.TemporaryDirectory"
+              ]
+            }
+          ]
+        }
+      ],
+      "observed_failure_categories": [
+        "AssertionError: 2 != 0"
+      ],
+      "class": "UNRESOLVED",
+      "reason": "No suite-wide missing prerequisite established; an individual test failure or delegated fixture is not enough.",
+      "historical_setup_disposition": "The failed legacy setup recipe is historical-only, per owner. Its pinned runtime package and lock were not searched. This is not proof that the whole suite setup is unavailable."
+    },
+    {
+      "suite": "TOOLCHAIN/tests/test_restore_script_v30_2_3.py",
+      "identities": [
+        91
+      ],
+      "all_static_imports": [
+        "adaptive_duration",
+        "audioflow.owner_audio",
+        "audioflow.owner_audio._script_path",
+        "audioflow.owner_audio._verify_text_lock",
+        "checkpoint",
+        "copy",
+        "hashlib",
+        "json",
+        "locked_setup",
+        "os",
+        "pathlib",
+        "pathlib.Path",
+        "routine_consent",
+        "runlog",
+        "script_locks",
+        "shutil",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "test_owner_audio_v30_2",
+        "time",
+        "unittest",
+        "unittest.mock",
+        "unittest.mock.patch",
+        "uuid",
+        "workflow_state",
+        "zipfile"
+      ],
+      "setup_inventory": [
+        {
+          "class": "RestoreScript",
+          "test_methods": 27,
+          "setup": [
+            {
+              "method": "setUp",
+              "path_expressions": [
+                "'OWNER_AUDIO/narration_master.wav'",
+                "'OWNER_AUDIO/timing.json'",
+                "'OWNER_AUDIO/timing_report.json'",
+                "'PROJECT.json'",
+                "'original.wav'",
+                "self.b / 'original.wav'",
+                "self.p / 'OWNER_AUDIO/narration_master.wav'",
+                "self.p / 'brief.md'"
+              ],
+              "calls": [
+                "(self.p / 'brief.md').write_text",
+                "F.OwnerAudio",
+                "K.collect",
+                "RC.sha",
+                "int",
+                "self.addCleanup",
+                "self.archive",
+                "self.f.fixture",
+                "self.f.setUp",
+                "self.f.timing",
+                "self.f.write",
+                "shutil.copyfile",
+                "str",
+                "time.time",
+                "uuid.uuid4"
+              ]
+            }
+          ]
+        }
+      ],
+      "observed_failure_categories": [
+        "AssertionError: 2 != 0"
+      ],
+      "class": "UNRESOLVED",
+      "reason": "No suite-wide missing prerequisite established; an individual test failure or delegated fixture is not enough.",
+      "historical_setup_disposition": "The failed legacy setup recipe is historical-only, per owner. Its pinned runtime package and lock were not searched. This is not proof that the whole suite setup is unavailable."
+    }
+  ]
+}
