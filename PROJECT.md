@@ -23,7 +23,7 @@ Stabilisation precedes further episode production. Follow the ordered current ac
 
 ## Backlog
 
-**Harm pass merged:** P0 witness-capture consistency and frozen-master checkpoint protection, and P1 restore-lock and receipt-bound topic-check fixes were merged after final acceptance and the same-main comparison. Synthetic cache reuse and mixed-state recovery have passing fixture evidence; historical identity clusters are classified with explicit coverage limits. See the [harm-pass ledger](docs/ledger/task/harm-triage-pass.md). The current-epoch topic packet is prepared but not approved.
+**Harm pass merged:** P0 witness-capture consistency and frozen-master checkpoint protection, and P1 restore-lock and receipt-bound topic-check fixes were merged after final acceptance and the same-main comparison. Synthetic cache reuse and mixed-state recovery have passing fixture evidence; historical identity clusters are classified with explicit coverage limits. See the [harm-pass ledger](docs/ledger/task/harm-triage-pass.md). The current-epoch topic packet was approved for its disclosed scope; see the [decision register](docs/DECISIONS.md).
 
 - **P1-next — Audit 8, number readings:** Active v3.1 sends locked numeric text verbatim to TTS and its readings list is empty; ASR aliases do not establish correct pronunciation. Investigate auditable proposals without altering locked text or gates. Mandatory listening remains the safety net, not proof that proposals exist. Backlog only; do not implement in this pass. [Evidence](docs/ledger/task/harm-triage-pass.md#current-harm-ranked-continuation-incomplete); [audit](docs/ledger/task/external-static-audit.md).
 - **P2 — Channel policy file writer:** Offline front checkpoint `front_safety.attach_cap` calls `workflow_state.policy()` without `LEDGER_CHANNEL_DIR` and can create untracked `TimeLedger_CHANNEL/AUDIO_POLICY.json`. Investigate explicit channel isolation in later work; preserve the existing file and do not delete it. [Evidence](docs/ledger/task/harm-triage-pass.md#resume-here).
@@ -35,7 +35,7 @@ Stabilisation precedes further episode production. Follow the ordered current ac
 
 - **DONE — Docs single-source:** owner-approved consolidation of active docs and regression checks; see the [task ledger](docs/ledger/task/docs-owner-single-source.md).
 
-- **Topic notes:** The bounded pre-topic discovery run and candidate evidence are recorded in the [task ledger](docs/ledger/task/topic-discovery-route.md#discovery-results--2026-11-10); the owner selected the 2008 US housing-crash candidate; the gate-1 topic packet remains unapproved. See [decisions](docs/DECISIONS.md).
+- **Topic notes:** The bounded pre-topic discovery run and candidate evidence are recorded in the [task ledger](docs/ledger/task/topic-discovery-route.md#discovery-results--2026-11-10); the owner selected the 2008 US housing-crash candidate; the current-epoch gate-1 topic packet was approved for its disclosed scope. See [decisions](docs/DECISIONS.md).
 
 Listing and prioritizing these items needs no new approval; starting work outside the roadmap still follows C42.
 
