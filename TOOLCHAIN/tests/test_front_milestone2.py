@@ -278,6 +278,13 @@ class FrontM2(unittest.TestCase):
   (self.root/'.env').write_text('YOUTUBE_API_KEY=SECRET');private=self.root/'FRONT/auto-work/tts-cache/synthetic/.env';private.parent.mkdir(parents=True);private.write_text('SYNTHETIC PRIVATE')
   S.consent(self.root,'TEST','TEST-ONLY',0);r=S.create(self.root,'manual')
   with zipfile.ZipFile(r['zip']) as z:self.assertFalse(any('.env' in n or '.front-runtime' in n for n in z.namelist()))
+  # A frozen master referenced by the active audio workspace cannot be silently lost.
+  work=self.root/'FRONT/auto-work';lock=work/'audio-lock.json';C.atomic(lock,C.encode({'file':'master.wav','audio_sha256':'0'*64}))
+  with self.assertRaisesRegex(ValueError,'Frozen master missing'):S.create(self.root,'manual')
+  master=work/'master.wav';master.write_bytes(b'SYNTHETIC MASTER')
+  with self.assertRaisesRegex(ValueError,'Frozen master changed'):S.create(self.root,'manual')
+  C.atomic(lock,C.encode({'file':'master.wav','audio_sha256':C.sha(master.read_bytes())}));S.create(self.root,'manual')
+  lock.unlink();master.unlink()
   # Active front checkpoints must reject credential fields even in operational JSON.
   attempt=self.root/'.audioflow/request-attempts/bad.json';attempt.parent.mkdir(parents=True);attempt.write_text('{"access_token":"SYNTHETIC_ONLY"}')
   with self.assertRaisesRegex(ValueError,'Credential field'):S.create(self.root,'manual')

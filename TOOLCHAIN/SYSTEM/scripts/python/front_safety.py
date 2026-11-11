@@ -35,6 +35,15 @@ def create(root,stage):
    continue
   if p.suffix=='.db':dbs[rel]=raw;continue
   screen_bytes(rel,raw);files['PROJECT/'+rel]=raw
+ # Reuse the frozen-master integrity boundary from the acquisition checkpoint:
+ # an active audio lock must never survive without its exact master bytes.
+ lock_key='PROJECT/FRONT/auto-work/audio-lock.json'
+ if lock_key in files:
+  audio_lock=decode(files[lock_key]);require(isinstance(audio_lock,dict) and isinstance(audio_lock.get('file'),str),'Invalid frozen master lock')
+  master_rel='FRONT/auto-work/'+audio_lock['file'];safe(root,master_rel,False)
+  master_key='PROJECT/'+master_rel
+  require(master_key in files,'Frozen master missing from acquisition checkpoint')
+  require(sha(files[master_key])==audio_lock.get('audio_sha256'),'Frozen master changed before checkpoint')
  rootsha=sha(encode(observed));dest=store(root);require(not dest.resolve().is_relative_to(root),'Checkpoint store must be outside project');dest.mkdir(parents=True,exist_ok=True)
  external=None
  if dbs:
