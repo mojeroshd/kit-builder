@@ -246,3 +246,11 @@ Scope: standing duration and presentation; the next episode's question; and topi
 Scope: the owner approved the general rule below for all episodes; no new provider request, narration change, gate acceptance or publication is implied. Actual owner message, [this chat](https://app.notion.com/chat?t=41583aada13b80a7875100a98fcbc6a7):
 
 > «تأیید می‌کنم: کلمه‌ای که زمان شروعش غیرممکن است، یعنی بعد از پایان صدا یا بیش از یک‌سوم ثانیه قبل از کلمهٔ قبلی، در هم‌ترازی کنار گذاشته و ثبت شود و جزو پوشش حساب نشود؛ بقیهٔ بررسی‌ها و شنیدن من بدون تغییر می‌ماند. این قانون برای همهٔ اپیزودهاست.»
+
+## 2026-11-12 — One 2008 restore
+
+Scope: this one restore only. The owner’s exact message in [this chat](https://app.notion.com/chat?t=4156d38a34f880f69ae400a92e164b8d), verbatim:
+
+> «اجازه می‌دهم پروژهٔ ۲۰۰۸ از نسخهٔ پشتیبان CHECKPOINT\_FRONT\_RUN-20261110-first-real-episode-2008-e1\_manual\_3aa95ab0d33eedf7.zip بازیابی شود و جای بازیابی اشتباهِ بدون صدا را بگیرد. این اجازه فقط برای بازیابی است.»
+
+The owner subsequently specified a clean project location and preservation of the incorrect restore; this does not authorize alignment or provider requests after restoration.
