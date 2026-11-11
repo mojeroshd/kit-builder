@@ -727,6 +727,35 @@ def topic_check(
         typer.echo(f"wrote {p}")
 
 
+@app.command("topic-check-review")
+def topic_check_review(
+    review_input: str = typer.Argument(..., help="Captured relevance_review_input.json"),
+    decisions: str = typer.Argument(..., help="JSON array of bound candidate decisions"),
+    out: str = typer.Option(..., "--out", help="New output directory; never overwrites capture"),
+):
+    """Finalize primary-subject reviews offline without requesting provider data."""
+    from . import topic_check as TC
+    try:
+        result = json.loads(Path(review_input).read_text(encoding="utf-8"))
+        review = json.loads(Path(decisions).read_text(encoding="utf-8"))
+        if not isinstance(review, list):
+            raise ValueError("Expected a JSON array of candidate decisions")
+        reviewed = TC.finalize_reviews(result, review)
+        topics = result.get("review_topics", [])
+        if not topics:
+            raise ValueError("Captured review input lacks topic definitions")
+        target = Path(out)
+        target.mkdir(parents=True, exist_ok=False)
+        paths = TC.write_outputs(reviewed, topics, target, {"offline_review": True})
+        (target / "relevance_decisions.json").write_text(json.dumps(review, ensure_ascii=False, indent=2), encoding="utf-8")
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    for row in reviewed["summary"]:
+        typer.echo(f"{row['verdict']} {row['topic']}: {row['alltime_on_topic']} all-time, {row['recent_on_topic']} recent")
+    for path in paths:
+        typer.echo(f"wrote {path}")
+
+
 @app.command("purge-expired")
 def purge_expired(
     config: str = typer.Option("config.yaml", "--config", "-c"),

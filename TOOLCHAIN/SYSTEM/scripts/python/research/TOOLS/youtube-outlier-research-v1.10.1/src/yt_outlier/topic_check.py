@@ -11,6 +11,8 @@ The verdict is a transparent heuristic for a human decision, not a forecast.
 from __future__ import annotations
 
 import csv
+import copy
+import hashlib
 import json
 import math
 import re
@@ -182,6 +184,7 @@ def run(api, cfg: dict, topics: list[dict], opts: dict | None = None, now: datet
                 if source == "titleDescription" and (conf or 0) < float(cfg.get("language", {}).get("confidence_threshold", 0.8)):
                     code = None   # a weak text guess is "unknown", never a reason to drop a video
                 ok, why = on_topic(v["title"], t, v["description"])
+                candidate = ok
                 if v["live"] != "none":
                     ok, why = False, "live/upcoming"
                 elif v["duration"] is None or v["duration"] < o["min_minutes"] * 60:
@@ -196,7 +199,8 @@ def run(api, cfg: dict, topics: list[dict], opts: dict | None = None, now: datet
                 rec = {**row, "title": v["title"], "channel": v["channel"], "channel_id": v["channel_id"], "subscribers": s,
                        "published": v["published"], "age_days": None if age is None else round(age, 1), "views": v["views"],
                        "life_vpd": vpd, "duration_min": None if v["duration"] is None else round(v["duration"] / 60, 1),
-                       "language": code or "unknown", "eligible": ok, "reason": why}
+                       "language": code or "unknown", "eligible": ok, "reason": why,
+                       "description": v["description"], "candidate": candidate, "candidate_eligible": ok, "candidate_reason": why}
                 rows.append(rec)
                 if ok:
                     kept.append(rec)
@@ -240,9 +244,84 @@ def run(api, cfg: dict, topics: list[dict], opts: dict | None = None, now: datet
     c = cfg.get("cache", {})
     ttl_h = max(float(c.get(k, 0) or 0) for k in ("search_ttl_hours", "metadata_ttl_hours", "channel_ttl_hours")) if c else 0.0
     oldest = now - timedelta(hours=ttl_h)
-    return {"summary": summary, "videos": rows, "published_after": after, "observed_at": _iso(now),
+    raw = {"summary": summary, "videos": rows, "published_after": after, "observed_at": _iso(now),
             "oldest_source_observation_bound": _iso(oldest),
-            "expires_at": _iso(oldest + timedelta(days=int(o["retention_days"]))), "options": o}
+            "expires_at": _iso(oldest + timedelta(days=int(o["retention_days"]))), "options": o,
+            "review_topics": [{k:t.get(k, "") for k in ("topic", "query", "match", "exclude")} for t in topics]}
+    return _review(raw, [], require_all=False)
+
+
+def review_metadata_sha(row: dict) -> str:
+    """Bind each judgment to its actual topic, video ID, title and captured description."""
+    value = {k: row.get(k, "") for k in ("topic", "video_id", "title", "description")}
+    return hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
+
+
+def _review(result: dict, decisions: list[dict], require_all: bool) -> dict:
+    result = copy.deepcopy(result)
+    lookup = {}
+    for d in decisions:
+        key = (d.get("topic"), d.get("video_id"))
+        if key in lookup or not isinstance(d.get("on_topic"), bool) or not isinstance(d.get("reason"), str) or not d["reason"].strip() or "\n" in d["reason"] or "\r" in d["reason"]:
+            raise ValueError("Invalid or duplicate relevance decision")
+        lookup[key] = d
+    candidates = {(r["topic"], r["video_id"]) for r in result["videos"] if r.get("candidate")}
+    if set(lookup) - candidates:
+        raise ValueError("Relevance decision does not match a candidate")
+    if require_all and set(lookup) != candidates:
+        raise ValueError("Every keyword candidate needs a relevance decision")
+    for row in result["videos"]:
+        if not row.get("candidate"):
+            continue
+        decision = lookup.get((row["topic"], row["video_id"]))
+        if decision and decision.get("metadata_sha256") != review_metadata_sha(row):
+            raise ValueError("Relevance decision metadata changed")
+        row["reviewed_on_topic"] = decision["on_topic"] if decision else None
+        row["review_reason"] = decision["reason"].strip() if decision else ""
+        row["eligible"] = bool(decision and decision["on_topic"] and row["candidate_eligible"])
+        row["reason"] = row["candidate_reason"] if row["eligible"] or not row["candidate_eligible"] else ("off-topic: " + row["review_reason"] if decision else "relevance review pending")
+    o = result["options"]
+    for old in result["summary"]:
+        topic = old["topic"]
+        d = [r for r in result["videos"] if r["topic"] == topic and r["pass"] == "demand" and r.get("eligible")]
+        r = [r for r in result["videos"] if r["topic"] == topic and r["pass"] == "recent" and r.get("eligible")]
+        small = lambda x: x["subscribers"] is not None and x["subscribers"] < o["small_subs"]
+        top10 = _median([x["views"] for x in sorted(d, key=lambda x: -x["views"])[:10]])
+        wins = [x for x in d if x["views"] >= o["small_win_views"] and small(x) and x["age_days"] <= o["small_win_days"]]
+        rs = [x for x in r if small(x) and x["age_days"] >= 3]
+        hits = [x for x in rs if x["life_vpd"] >= o["hit_vpd"]]
+        d_ch = len({x["channel_id"] for x in d})
+        has_small_proof = bool({x["channel_id"] for x in wins} or len({x["channel_id"] for x in hits}) >= 2)
+        pending = any(k[0] == topic and k not in lookup for k in candidates)
+        if pending or len(d) < o["min_evidence"] or d_ch < o["min_channels"]:
+            verdict = "INSUFFICIENT"
+        elif top10 < o["demand_floor"] and not has_small_proof:
+            verdict = "THIN"
+        elif len(r) >= o["crowded_n"] and not hits:
+            verdict = "CROWDED"
+        elif has_small_proof:
+            verdict = "OPEN"
+        else:
+            verdict = "INCUMBENT-HELD"
+        leader = max(d, key=lambda x: x["views"]) if d else None
+        old.update({"verdict": verdict, "alltime_on_topic": len(d), "alltime_channels": d_ch,
+                    "top10_median_views": top10, "leader_views": leader["views"] if leader else None,
+                    "leader_title": leader["title"][:80] if leader else "", "small_wins_24m": len(wins),
+                    "small_win_channels": len({x["channel_id"] for x in wins}), "recent_on_topic": len(r),
+                    "recent_channels": len({x["channel_id"] for x in r}),
+                    "recent_median_life_vpd": _median([x["life_vpd"] for x in r]),
+                    "recent_small_channels": len({x["channel_id"] for x in rs}),
+                    "recent_small_p75_life_vpd": _p75([x["life_vpd"] for x in rs]),
+                    "recent_small_hit_channels": len({x["channel_id"] for x in hits}),
+                    "unknown_subscribers": sum(1 for x in d+r if x["subscribers"] is None),
+                    "relevance_review": "PENDING" if pending else "COMPLETE"})
+    result["review_status"] = "PENDING" if set(lookup) != candidates else "COMPLETE"
+    return result
+
+
+def finalize_reviews(result: dict, decisions: list[dict]) -> dict:
+    """No provider calls: finalize only after every keyword candidate has a bound decision."""
+    return _review(result, decisions, require_all=True)
 
 
 def write_outputs(result: dict, topics: list[dict], outdir: Path, quota: dict | None = None) -> list[Path]:
@@ -256,7 +335,15 @@ def write_outputs(result: dict, topics: list[dict], outdir: Path, quota: dict | 
             w.writeheader()
             w.writerows(data)
         paths.append(path)
-    manifest = {"tool": "yt-outlier topic-check", "observed_at": result["observed_at"],
+    (outdir / "relevance_review_input.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    candidates = {}
+    for row in result["videos"]:
+        if row.get("candidate"):
+            candidates[(row["topic"], row["video_id"])] = {"topic": row["topic"], "video_id": row["video_id"],
+                "metadata_sha256": review_metadata_sha(row), "on_topic": row.get("reviewed_on_topic"),
+                "reason": row.get("review_reason", "")}
+    (outdir / "relevance_review_template.json").write_text(json.dumps(list(candidates.values()), ensure_ascii=False, indent=2), encoding="utf-8")
+    manifest = {"review_status": result.get("review_status", "PENDING"), "tool": "yt-outlier topic-check", "observed_at": result["observed_at"],
                 "oldest_source_observation_bound": result.get("oldest_source_observation_bound"),
                 "expires_at": result["expires_at"],
                 "published_after": result["published_after"], "options": result["options"], "quota": quota or {},

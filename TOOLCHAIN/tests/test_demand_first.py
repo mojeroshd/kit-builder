@@ -182,7 +182,12 @@ class TopicMatching(unittest.TestCase):
    def search(self,**kwargs):return {'items':[{'id':{'videoId':v['id']}} for v in (demand if kwargs['order']=='viewCount' else recent)]}
    def videos(self,ids):return {'items':[all_v[x] for x in ids]}
    def channels(self,ids):return {'items':[{'id':c,'statistics':{'subscriberCount':'5000' if c.startswith('small') else '500000'}} for c in ids]}
-  return self.T.run(API(),{'search':{'relevance_language':'en','region_code':'US'}},[self.topic],now=now)['summary'][0]
+  pending=self.T.run(API(),{'search':{'relevance_language':'en','region_code':'US'}},[self.topic],now=now)
+  reviewed={}
+  for row in pending['videos']:
+   if row.get('candidate'):
+    reviewed[(row['topic'],row['video_id'])]={'topic':row['topic'],'video_id':row['video_id'],'metadata_sha256':self.T.review_metadata_sha(row),'on_topic':True,'reason':'Synthetic interstate finance fixture.'}
+  return self.T.finalize_reviews(pending,list(reviewed.values()))['summary'][0]
  def test_small_win_precedes_demand_floor(self):
   row=self.run_topic(win=True);self.assertLess(row['top10_median_views'],200000);self.assertEqual(row['verdict'],'OPEN')
  def test_two_small_channel_hits_precede_demand_floor(self):self.assertEqual(self.run_topic(hits=2)['verdict'],'OPEN')

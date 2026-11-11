@@ -22293,6 +22293,14 @@
       "reason": "Synthetic legacy comment consent example and unchanged verifier behavior; no provider calls",
       "profile": "default_acceptance",
       "profile_reason": "Adds safety coverage without removing accepted identities."
+    },
+    {
+      "id": "test_v31_topic_check_route.TopicCheckRoute.test_keyword_candidate_requires_recorded_primary_subject_review",
+      "path": "tests/test_v31_topic_check_route.py",
+      "status": "active",
+      "reason": "Require evidence-bound primary-subject reviews before counting keyword candidates",
+      "profile": "extended_active",
+      "profile_reason": "New focused regression coverage; preserve the accepted default identity set."
     }
   ],
   "research_pytest_root": "tests/role_tests/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/tests",

@@ -47,6 +47,17 @@ class FakeAPI:
         return {"items": [{"id": c, "statistics": {"subscriberCount": str(self.subs.get(c, 1_000_000))}} for c in ids]}
 
 
+def reviewed_run(*args, **kwargs):
+    pending = TC.run(*args, **kwargs)
+    seen = {}
+    for row in pending["videos"]:
+        if row.get("candidate"):
+            seen[(row["topic"], row["video_id"])] = {"topic": row["topic"], "video_id": row["video_id"],
+                "metadata_sha256": TC.review_metadata_sha(row), "on_topic": True,
+                "reason": "Synthetic fixture title is the tested topic."}
+    return TC.finalize_reviews(pending, list(seen.values()))
+
+
 CFG = {"search": {"region_code": "US", "relevance_language": "en"}, "language": {"confidence_threshold": 0.8}}
 
 
@@ -87,7 +98,7 @@ def test_topic_file_errors(tmp_path):
 def test_open_when_small_channel_won(tmp_path):
     demand = big_demand() + [vid("w1", "The Interstate Highway money trail", 200, 300_000, "small1")]
     api = FakeAPI(demand, [], {"small1": 5_000})
-    r = TC.run(api, CFG, interstate(tmp_path), now=NOW)
+    r = reviewed_run(api, CFG, interstate(tmp_path), now=NOW)
     row = r["summary"][0]
     assert row["verdict"] == "OPEN" and row["small_win_channels"] == 1
     assert len(api.calls) == 3 and {c["order"] for c in api.calls} == {"viewCount", "date"}
@@ -96,17 +107,17 @@ def test_open_when_small_channel_won(tmp_path):
 
 def test_incumbent_held_thin_insufficient(tmp_path):
     t = interstate(tmp_path)
-    assert TC.run(FakeAPI(big_demand(), [], {}), CFG, t, now=NOW)["summary"][0]["verdict"] == "INCUMBENT-HELD"
+    assert reviewed_run(FakeAPI(big_demand(), [], {}), CFG, t, now=NOW)["summary"][0]["verdict"] == "INCUMBENT-HELD"
     low = [vid(f"d{i}", f"Interstate highway {i}", 900, 50_000, f"c{i}") for i in range(10)]
-    assert TC.run(FakeAPI(low, [], {}), CFG, t, now=NOW)["summary"][0]["verdict"] == "THIN"
+    assert reviewed_run(FakeAPI(low, [], {}), CFG, t, now=NOW)["summary"][0]["verdict"] == "THIN"
     few = big_demand(3)
-    assert TC.run(FakeAPI(few, [], {}), CFG, t, now=NOW)["summary"][0]["verdict"] == "INSUFFICIENT"
+    assert reviewed_run(FakeAPI(few, [], {}), CFG, t, now=NOW)["summary"][0]["verdict"] == "INSUFFICIENT"
 
 
 def test_crowded_when_many_recent_versions_and_no_small_hit(tmp_path):
     recent = [vid(f"r{i}", f"Interstate highway story {i}", 40, 1_000, f"s{i}") for i in range(12)]
     subs = {f"s{i}": 2_000 for i in range(12)}
-    row = TC.run(FakeAPI(big_demand(), recent, subs), CFG, interstate(tmp_path), now=NOW)["summary"][0]
+    row = reviewed_run(FakeAPI(big_demand(), recent, subs), CFG, interstate(tmp_path), now=NOW)["summary"][0]
     assert row["verdict"] == "CROWDED" and row["recent_on_topic"] == 12 and row["recent_small_hit_channels"] == 0
 
 
@@ -115,7 +126,7 @@ def test_filters_short_live_foreign_offtopic(tmp_path):
                              vid("l", "Interstate highway live", 100, 900_000, "x", live="live"),
                              vid("f", "Interstate highway film", 100, 900_000, "x", lang="de"),
                              vid("o", "Some other road", 100, 900_000, "x")]
-    r = TC.run(FakeAPI(demand, [], {}), CFG, interstate(tmp_path), now=NOW)
+    r = reviewed_run(FakeAPI(demand, [], {}), CFG, interstate(tmp_path), now=NOW)
     reasons = {v["video_id"]: v["reason"] for v in r["videos"]}
     assert reasons["s"].startswith("shorter") and reasons["l"].startswith("live")
     assert reasons["f"] == "language de" and reasons["o"].startswith("no match")
@@ -123,13 +134,13 @@ def test_filters_short_live_foreign_offtopic(tmp_path):
 
 
 def test_truncation_is_flagged(tmp_path):
-    row = TC.run(FakeAPI(big_demand(), [], {}, full_long=True), CFG, interstate(tmp_path), now=NOW)["summary"][0]
+    row = reviewed_run(FakeAPI(big_demand(), [], {}, full_long=True), CFG, interstate(tmp_path), now=NOW)["summary"][0]
     assert row["recent_truncated"] == "long"
 
 
 def test_outputs_and_manifest_expiry(tmp_path):
     t = interstate(tmp_path)
-    r = TC.run(FakeAPI(big_demand(), [], {}), CFG, t, now=NOW)
+    r = reviewed_run(FakeAPI(big_demand(), [], {}), CFG, t, now=NOW)
     paths = TC.write_outputs(r, t, tmp_path / "out")
     m = json.loads((tmp_path / "out" / "manifest.json").read_text())
     assert m["expires_at"] == (NOW + timedelta(days=30)).isoformat().replace("+00:00", "Z")
@@ -139,7 +150,7 @@ def test_outputs_and_manifest_expiry(tmp_path):
 def test_formula_cells_are_neutralised(tmp_path):
     t = interstate(tmp_path)
     demand = big_demand() + [vid("x", "=HYPERLINK(1) Interstate highway", 100, 900_000, "c")]
-    TC.write_outputs(TC.run(FakeAPI(demand, [], {}), CFG, t, now=NOW), t, tmp_path / "o")
+    TC.write_outputs(reviewed_run(FakeAPI(demand, [], {}), CFG, t, now=NOW), t, tmp_path / "o")
     assert "'=HYPERLINK" in (tmp_path / "o" / "topic_check_videos.csv").read_text()
 
 
@@ -175,8 +186,19 @@ def test_cli_run_writes_report(tmp_path, monkeypatch):
     res = CliRunner().invoke(cli.app, ["topic-check", str(tmp_path / "topics.csv"), "-c", str(cfgp), "--yes",
                                        "--out", str(tmp_path / "exports" / "topic_check_x")])
     assert res.exit_code == 0, res.output
-    assert "INCUMBENT-HELD" in res.output
-    assert (tmp_path / "exports" / "topic_check_x" / "manifest.json").exists()
+    assert "INSUFFICIENT" in res.output
+    capture = tmp_path / "exports" / "topic_check_x"
+    assert (capture / "manifest.json").exists()
+    pending = json.loads((capture / "relevance_review_input.json").read_text())
+    decisions = [{"topic": row["topic"], "video_id": row["video_id"], "metadata_sha256": TC.review_metadata_sha(row),
+                  "on_topic": True, "reason": "Synthetic interstate funding history."}
+                 for row in pending["videos"] if row.get("candidate")]
+    decision_path = tmp_path / "decisions.json"
+    decision_path.write_text(json.dumps(decisions))
+    reviewed = CliRunner().invoke(cli.app, ["topic-check-review", str(capture / "relevance_review_input.json"),
+                                           str(decision_path), "--out", str(tmp_path / "reviewed")])
+    assert reviewed.exit_code == 0, reviewed.output
+    assert "INCUMBENT-HELD" in reviewed.output
 
 
 # ---------- retention ----------
@@ -256,7 +278,7 @@ def test_cli_purge_dry_run_deletes_nothing(tmp_path, monkeypatch):
 
 def test_expiry_counts_from_oldest_cached_source(tmp_path):
     cfg = {**CFG, "cache": {"search_ttl_hours": 24, "metadata_ttl_hours": 24, "channel_ttl_hours": 72}}
-    r = TC.run(FakeAPI(big_demand(), [], {}), cfg, interstate(tmp_path), now=NOW)
+    r = reviewed_run(FakeAPI(big_demand(), [], {}), cfg, interstate(tmp_path), now=NOW)
     assert r["expires_at"] == (NOW - timedelta(hours=72) + timedelta(days=30)).isoformat().replace("+00:00", "Z")
 
 

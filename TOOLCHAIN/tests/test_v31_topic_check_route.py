@@ -81,4 +81,22 @@ class TopicCheckRoute(unittest.TestCase):
   r=self.accepted();cfg,topics,out=self.inputs();p=T.plan(self.root,r['receipt_sha256'],cfg,topics,out)
   recorded=self.root/'FRONT/v31-topic-check-plans'/p['plan_sha256']/'plan.json';recorded.write_bytes(recorded.read_bytes()+b' ')
   with self.assertRaisesRegex(ValueError,'not recorded'):T.require_plan(self.root,r['receipt_sha256'],p['plan_sha256'])
+ def test_keyword_candidate_requires_recorded_primary_subject_review(self):
+  sys.path.insert(0,str(ROOT/'SYSTEM/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/src'))
+  from yt_outlier import topic_check as TC
+  from datetime import datetime,timezone
+  class Fake:
+   def search(self,**kw):return {'items':[{'id':{'videoId':'synthetic01'}},{'id':{'videoId':'synthetic02'}}]} if kw['order']=='viewCount' else {'items':[]}
+   def videos(self,ids):return {'items':[{'id':i,'snippet':{'title':title,'description':description,'channelId':i,'channelTitle':i,'publishedAt':'2025-01-01T00:00:00Z','defaultAudioLanguage':'en'},'statistics':{'viewCount':'300000'},'contentDetails':{'duration':'PT12M'}} for i,title,description in [('synthetic01','Current housing crisis','Current housing today compared with 2008 crisis.'),('synthetic02','2008 housing crisis','A history of the 2008 mortgage crash.')]]}
+   def channels(self,ids):return {'items':[{'id':i,'statistics':{'subscriberCount':'5000'}} for i in ids]}
+  topic={'topic':'2008 crisis','query':'2008 housing','match':'2008;housing|mortgage','exclude':'','_match':TC.compile_groups('2008;housing|mortgage'),'_exclude':[]}
+  r=TC.run(Fake(),{'search':{'region_code':'US','relevance_language':'en'}},[topic],now=datetime(2026,1,1,tzinfo=timezone.utc))
+  self.assertEqual(r['summary'][0]['verdict'],'INSUFFICIENT');self.assertEqual(r['summary'][0]['alltime_on_topic'],0)
+  candidates=[x for x in r['videos'] if x.get('candidate')]
+  decisions=[{'topic':x['topic'],'video_id':x['video_id'],'metadata_sha256':TC.review_metadata_sha(x),'on_topic':x['video_id']=='synthetic02','reason':'Historical 2008 crash' if x['video_id']=='synthetic02' else 'Current market only, 2008 is a comparison'} for x in candidates]
+  final=TC.finalize_reviews(r,decisions);self.assertEqual(final['summary'][0]['alltime_on_topic'],1)
+  self.assertFalse(next(x for x in final['videos'] if x['video_id']=='synthetic01')['eligible'])
+  with self.assertRaises(ValueError):TC.finalize_reviews(r,decisions[:-1])
+  decisions[0]['metadata_sha256']='0'*64
+  with self.assertRaises(ValueError):TC.finalize_reviews(r,decisions)
 if __name__=='__main__':unittest.main()
