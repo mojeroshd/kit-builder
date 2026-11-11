@@ -12,6 +12,7 @@ import acceptance_rebuild
 seen = set()
 def profile(frame, event, arg):
     if event == 'call':
+        if frame.f_code.co_filename.startswith('<'): return
         try: path = Path(frame.f_code.co_filename).resolve().relative_to(ROOT)
         except (ValueError, OSError): return
         seen.add((path.as_posix(), frame.f_code.co_name))
