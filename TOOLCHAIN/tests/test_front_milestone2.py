@@ -242,10 +242,22 @@ class FrontM2(unittest.TestCase):
   S.consent(self.root,'TEST ONLY zero network','TEST-ONLY:1',0);S.require_consent(self.root);r=S.create(self.root,'manual');target=self.base/'restored';S.restore(r['zip'],target)
   with self.assertRaises(ValueError):S.require_consent(target)
   S.consent(target,'TEST ONLY new grant','TEST-ONLY:2',0);S.require_consent(target)
+  # Real synthetic synthesis caches survive the active front checkpoint and are reused without transport.
+  from audioflow import core as AC,workflow as AW,providers as AP
+  from phase1_audio_helpers import wav,fixture_tts_audio
+  from unittest.mock import Mock
+  rows=[{'shot_id':'first','narration':'Synthetic first sentence.'},{'shot_id':'second','narration':'Synthetic second sentence.'}]
+  cfg={'tts':{'provider':'gemini_interactions_tts','model':'SYNTHETIC','voice':'SYNTHETIC','style':'SYNTHETIC','api_key_env':'TEST_KEY','max_characters_per_request':1000,'turn_groups':[['first'],['second']]},'alignment':{'provider':'openai_whisper'},'stitch':{'gap_ms':0}}
+  work=self.root/'FRONT/auto-work';audio_project={'root':self.root,'workspace':work,'config':cfg,'spans':rows,'source_sha256':AC.fingerprint(rows)};sent=Mock(return_value=b'SYNTHETIC')
+  with patch.object(AP,'gemini_tts',side_effect=fixture_tts_audio([wav(1),wav(1)])):original_audio,_=AW.synthesize(audio_project,{'TEST_KEY':'SYNTHETIC'},sent)
+  self.assertEqual(sent.call_count,2);cache_snapshot=S.create(self.root,'audio');cache_restore=self.base/'cache-restored';S.restore(cache_snapshot['zip'],cache_restore)
+  resumed={**audio_project,'root':cache_restore,'workspace':cache_restore/'FRONT/auto-work'};no_send=Mock()
+  with patch.object(AP,'gemini_tts',side_effect=AssertionError('No new request')):reused,_=AW.synthesize(resumed,{},no_send)
+  self.assertEqual(reused,original_audio);no_send.assert_not_called()
   # A foreign in-flight audio lock is evidence, not a live lock on a restored host.
-  work=self.root/'FRONT/auto-work';work.mkdir(parents=True);(work/'run.lock').write_text('SYNTHETIC FOREIGN PROCESS')
+  work.mkdir(parents=True,exist_ok=True);(work/'run.lock').write_text('SYNTHETIC FOREIGN PROCESS')
   from audioflow import core as AC,workflow as AW
-  binding='synthetic-ambiguous';journal=work/'request-attempts'/(AC.fingerprint({'binding':binding,'operation':'synthesis'})+'.json');journal.parent.mkdir();journal.write_bytes(AC.canonical({'schema':'audioflow.attempt.v1','binding':binding,'operation':'synthesis','status':'RECONCILIATION_REQUIRED','attempts':[]}))
+  binding='synthetic-ambiguous';journal=work/'request-attempts'/(AC.fingerprint({'binding':binding,'operation':'synthesis'})+'.json');journal.parent.mkdir(exist_ok=True);journal.write_bytes(AC.canonical({'schema':'audioflow.attempt.v1','binding':binding,'operation':'synthesis','status':'RECONCILIATION_REQUIRED','attempts':[]}))
   snapshot=S.create(self.root,'manual');restored=self.base/'running-restored';S.restore(snapshot['zip'],restored);restwork=restored/'FRONT/auto-work'
   self.assertFalse((restwork/'run.lock').exists());marker=restwork/'resume-required.json';self.assertTrue(marker.is_file())
   from unittest.mock import Mock
