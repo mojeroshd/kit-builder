@@ -156,3 +156,18 @@ Scope: require each witness video's ID, channel and view count to match that res
 Scope: GitHub authentication for clone, fetch and push of `kit-builder` and `studio` only, using a command-scoped credential helper; not topic approval and not authorization for private-release download or restore. Exact owner message, [this chat](https://app.notion.com/chat?t=4151dd33284d80ff8d1100a9154779f3):
 
 > «اجازه می‌دهم توکن پیوست‌شده برای ورود به گیت‌هاب در دریافت، به‌روزرسانی و ارسال به مخزن‌های kit-builder و studio استفاده شود؛ فقط از راه کمک‌کنندهٔ اعتبارِ محدود به همان فرمان و بدون نمایش در خروجی، آدرس یا تنظیمات گیت. این تأیید موضوع نیست.»
+
+
+## 2026-11-11 — Private 2008 checkpoint restore, checkpoint uploads and conditional merges
+
+Scope: download the specified 2008 project's existing private release checkpoint, verify its SHA-256, restore it to a new epoch, upload new checkpoints only to that same private release without replacing existing assets, and merge the two named branches only under the recorded merge criteria. Topic consent is required after restore. This is not topic approval or a topic receipt, permission for provider calls or public publication. Exact owner messages, [this chat](https://app.notion.com/chat?t=4151dd33284d80ff8d1100a9154779f3):
+
+> «اجازه می‌دهم نسخهٔ خصوصی پروژهٔ ۲۰۰۸ از همان انتشار خصوصی دریافت و بعد از بررسی امضای دیجیتال در محیط جدید بازیابی شود، نسخهٔ پشتیبان تازه فقط در همان انتشار خصوصی بارگذاری شود بی‌آنکه فایل قبلی جایگزین شود، و دو شاخهٔ کار طبق شرط ادغام ثبت‌شده ادغام شوند. این تأیید موضوع، رسید موضوع، تماس با سرویس‌ها یا انتشار عمومی نیست.»
+
+> Clarification of my first message: "restore requires fresh consent" meant provider/topic consent AFTER restore, not consent to restore. The restore itself is now authorized by my previous message.
+>
+> Authority now covers, in this task: download the manual checkpoint from private release project-RUN-20261110-first-real-episode-2008-e1, SHA-256 verify it, and restore it per RUNBOOK; upload new stage checkpoints to that same private release per RUNBOOK (never overwrite an asset); merge Kit task/harm-triage-pass and Studio task/kit-live-catalog-links under the 2026-11-10 merge criteria; re-prepare and show the 2008 packet.
+>
+> Still prohibited: provider/paid/quota calls, real topic receipt, publication, and test deletion, skip or quarantine.
+>
+> Continue steps 1-6 of my first message in this chat unchanged, then send the same stop message (full packet, standalone «تأیید» reply form).
