@@ -7,6 +7,21 @@ PLAN = 'FRONT/COMMENTS_PLAN.json'
 ATTEMPTS = 'FRONT/COMMENT_ATTEMPTS.json'
 MANIFEST = 'FRONT/COMMENTS_MANIFEST.json'
 
+
+def legacy_consent_sentence(digest, count):
+ """One accepted example, not a grant; the existing verifier permits variants."""
+ require(isinstance(digest,str) and re.fullmatch(r'[0-9a-f]{64}',digest),'Invalid comment plan hash')
+ if count is None:return 'I approve comment manifest '+digest+'.'
+ require(type(count) is int and 1<=count<=50,'Invalid comment request cap')
+ return 'I approve comment plan '+digest+' for '+str(count)+' request(s).'
+
+def accepts_legacy_approval(msg, digest, count):
+ if digest not in msg or not re.search(r'(?:تأیید|تایید|approve)',msg,re.I) or re.search(r'(?:عدم|نمی|نمیکنم|مخالف|رد|\bnot\b|\bno\b)',msg,re.I):return False
+ if count is None:return True
+ if count==1:return bool(re.search(r'(?<![\w۰-۹])(?:1|۱|یک|one)(?![\w۰-۹])',msg,re.I))
+ value=str(count);persian=value.translate(str.maketrans('0123456789','۰۱۲۳۴۵۶۷۸۹'))
+ return bool(re.search(r'(?<![\w۰-۹])(?:'+value+'|'+persian+r')(?![\w۰-۹])',msg) or (value=='50' and 'پنجاه' in msg))
+
 def _location(root, name):
  root=Path(root).absolute();p=Path(name);p=p if p.is_absolute() else root/p
  p=p.absolute();require(p.is_relative_to(root),'Research paths must be inside project')
@@ -147,7 +162,7 @@ def run(root, confirm, session=None, manifest_hash=None, topic_receipt=None):
    check_caps(cfg);require(doc['quota_units']>0,'Invalid comment quota reservation')
    gh=sha(encode(grant))
   else:
-   require(confirm in msg and re.search(r'(?:تأیید|تایید|approve)',msg,re.I) and re.search(r'(?<![\w۰-۹])(?:1|۱|یک|one)(?![\w۰-۹])',msg,re.I) and not re.search(r'(?:عدم|نمی|نمیکنم|مخالف|رد|\bnot\b|\bno\b)',msg,re.I),'Actual owner approval must explicitly include the plan hash and one request; never infer acceptance')
+   require(accepts_legacy_approval(msg,confirm,1),'Actual owner approval must explicitly include the plan hash and one request; never infer acceptance')
    require(grant['quota_units']>=doc['quota_units']>0,'Owner quota grant does not cover the comment request')
    gh=sha(encode(grant))
   path=safe(root,ATTEMPTS,False);history=load(path) if path.exists() else {'schema':'timeledger.comment-attempts.v1','attempts':[]}
@@ -214,13 +229,12 @@ def _run_paged(root,c,doc,confirm,session,manifest_hash,topic_receipt=None):
    require(doc['quota_units']>0,'Invalid comment quota reservation')
    require(not any(x.get('topic_receipt_sha256')==topic_receipt and x.get('video_id')==doc['video_id'] and x.get('status')!='COMPLETE' for x in history['attempts']),'Previous comment attempt failed or is incomplete; no automatic retry')
   elif manifest_hash is None:
-   count=str(doc['request_cap']);persian=count.translate(str.maketrans('0123456789','۰۱۲۳۴۵۶۷۸۹'))
-   require(confirm in msg and re.search(r'(?:تأیید|تایید|approve)',msg,re.I) and (re.search(r'(?<![\w۰-۹])(?:'+count+'|'+persian+r')(?![\w۰-۹])',msg) or (count=='50' and 'پنجاه' in msg)) and not re.search(r'(?:عدم|نمی|نمیکنم|مخالف|رد|\bnot\b|\bno\b)',msg,re.I),'Actual owner approval must explicitly include the plan hash and request cap; never infer acceptance')
+   require(accepts_legacy_approval(msg,confirm,doc['request_cap']),'Actual owner approval must explicitly include the plan hash and request cap; never infer acceptance')
    require(grant['quota_units']>=doc['quota_units']>0,'Owner quota grant does not cover the comment request cap')
    require(not any(x.get('grant_sha256')==gh for x in history['attempts']),'Grant already used; never auto-retry')
   else:
    m=_manifest_scope(root,c,manifest_hash,doc)
-   require(manifest_hash in msg and re.search(r'(?:تأیید|تایید|approve)',msg,re.I) and not re.search(r'(?:عدم|نمی|نمیکنم|مخالف|رد|\bnot\b|\bno\b)',msg,re.I),'Actual owner manifest approval must include its exact hash')
+   require(accepts_legacy_approval(msg,manifest_hash,None),'Actual owner manifest approval must include its exact hash')
    require(grant['quota_units']>=m['quota_units']>0,'Owner grant does not cover manifest quota')
    previous=[x for x in history['attempts'] if x.get('manifest_sha256')==manifest_hash]
    require(all(x.get('status')=='COMPLETE' for x in previous),'Manifest has failed or incomplete attempt; stop')

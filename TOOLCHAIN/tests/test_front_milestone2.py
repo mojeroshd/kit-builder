@@ -27,6 +27,20 @@ class FrontM2(unittest.TestCase):
   c=C.project(self.root);p=self.root/c['front_draft']['directory']/'OWNER_REVIEW_PACKET.json';return self.file('answer.json',{'mode':'owner-attested','packet_sha256':C.sha(p.read_bytes()),'reviewer_id':'TEST_OWNER','owner_message':'TEST ONLY synthetic answer, not a production review.','intent_ref':'TEST-ONLY:synthetic','answers':{k:{'result':result,'reason':'TEST ONLY fixture.'} for k in T.HUMAN}})
  def reviewed(self):self.draft();T.record_review(self.root,self.answer())
  def inventory(self):return {str(p.relative_to(self.root)):C.sha(p.read_bytes()) for p in self.root.rglob('*') if p.is_file()}
+ def test_legacy_comment_packets_print_accepted_approval(self):
+  import front_comments as CC
+  cfg=self.research_config();CLI.dispatch(CLI.parser().parse_args(['research','plan',str(self.root),'--config',str(cfg)]))
+  for count in (1,2,50):
+   packet=CLI.dispatch(CLI.parser().parse_args(['comments','plan',str(self.root),'--config',str(cfg),'--video-id','abcdefghijk','--max-requests',str(count)]))
+   self.assertTrue(CC.accepts_legacy_approval(packet['accepted_sentence'],packet['consent_sha256'],count))
+   self.assertFalse(CC.accepts_legacy_approval('I approve plan '+packet['consent_sha256'],packet['consent_sha256'],count))
+   self.assertTrue(CC.accepts_legacy_approval(packet['accepted_sentence']+' please',packet['consent_sha256'],count))
+   self.assertFalse(CC.accepts_legacy_approval(packet['accepted_sentence']+' no',packet['consent_sha256'],count))
+  digest='a'*64
+  with patch.object(CC,'manifest',return_value={'manifest_sha256':digest}):
+   manifest=CLI.dispatch(CLI.parser().parse_args(['comments','manifest',str(self.root),'--plans-index','unused','--total-requests','1']))
+  self.assertTrue(CC.accepts_legacy_approval(manifest['accepted_sentence'],digest,None))
+  self.assertFalse(CC.accepts_legacy_approval('I deny '+digest,digest,None))
  def test_legacy_research_packet_prints_exact_plan_consent(self):
   cfg=self.research_config();args=CLI.parser().parse_args(['research','plan',str(self.root),'--config',str(cfg)])
   packet=CLI.dispatch(args);digest=C.sha((self.root/'FRONT/RESEARCH_PLAN.json').read_bytes())

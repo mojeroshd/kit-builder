@@ -22285,6 +22285,14 @@
       "reason": "Synthetic exact-consent or numeric review proposal regression; no provider calls",
       "profile": "default_acceptance",
       "profile_reason": "Adds safety coverage without removing accepted identities."
+    },
+    {
+      "id": "test_front_milestone2.FrontM2.test_legacy_comment_packets_print_accepted_approval",
+      "path": "tests/test_front_milestone2.py",
+      "status": "active",
+      "reason": "Synthetic legacy comment consent example and unchanged verifier behavior; no provider calls",
+      "profile": "default_acceptance",
+      "profile_reason": "Adds safety coverage without removing accepted identities."
     }
   ],
   "research_pytest_root": "tests/role_tests/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/tests",

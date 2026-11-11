@@ -129,9 +129,14 @@ def dispatch(a):
    from v31_topic import comments_plan
    return S.finish_stage(root,'research',comments_plan(root,a.topic_receipt,a.config,a.video_id,a.max_requests))
   if a.action=='plan':
-   require(a.config and a.video_id,'--config and --video-id required');return CC.plan(root,a.config,a.video_id,max_requests=a.max_requests)
+   require(a.config and a.video_id,'--config and --video-id required');result=CC.plan(root,a.config,a.video_id,max_requests=a.max_requests)
+   result['accepted_sentence']=CC.legacy_consent_sentence(result['consent_sha256'],a.max_requests)
+   return result
   if a.action=='manifest':
-   require(a.plans_index and a.total_requests,'--plans-index and --total-requests required');return CC.manifest(root,a.plans_index,a.total_requests)
+   require(a.plans_index and a.total_requests,'--plans-index and --total-requests required');result=CC.manifest(root,a.plans_index,a.total_requests)
+   from v31_topic import uses_v31
+   if not uses_v31(root):result['accepted_sentence']=CC.legacy_consent_sentence(result['manifest_sha256'],None)
+   return result
   require(a.confirm_plan,'--confirm-plan required');return S.finish_stage(root,'research',CC.run(root,a.confirm_plan,manifest_hash=a.manifest_hash,topic_receipt=a.topic_receipt))
  if a.cmd=='research':
   if a.action=='v31-topic-check-plan':
