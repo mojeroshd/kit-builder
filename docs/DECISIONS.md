@@ -201,3 +201,12 @@ Scope: select the three candidates qualified by the real 2008 research run for t
 Scope: this continuation only; offline witness and competitor review, the specified private restore/checkpoint route, and conditional branch merges. This does not authorize provider calls, transcripts, Text Lock or publication. The owner's exact authorization, [current chat](https://app.notion.com/chat?t=415170b3b2798091bf8700a9e1731aff):
 
 > Owner authorization, granted by me in this message and already recorded in DECISIONS 2026-11-11 (cite it there): use the attached Token.txt for GitHub clone/fetch/push to kit-builder and studio only through a command-scoped credential helper; for private releases, pass it to gh per command as GH_TOKEN="$(cat <token file>)" gh ... and never export it; download, SHA-256 verify and restore the 2008 private checkpoint; upload new checkpoints to the same private release without overwriting; merge task branches under the 2026-11-10 merge decision. Never print, log or hash the token.
+
+
+## 2026-11-11 — Replacement 2008 competitor set and supplied transcripts
+
+Scope: this replaces the competitor-video set recorded in the 2026-11-11 selection; relevance at the time of selection was judged from captured metadata only, not video contents. The exact owner message in [this chat](https://app.notion.com/chat?t=415170b3b2798091bf8700a9e1731aff), verbatim:
+
+> «این سه ویدیو جایگزین انتخاب قبلی شوند: W-Q9AOp2FW8، U1dpWiZoiJU و Iwz0fhJWN9Q. متن هر سه را با اسکریپت خودم می‌گیرم و می‌فرستم.»
+
+The owner subsequently supplied three associated VTT files and stated verbatim: “The three attached files are the owner-supplied transcripts for W-Q9AOp2FW8, U1dpWiZoiJU and Iwz0fhJWN9Q. Record them as owner_supplied under the 2026-11-08 standing transcript decision; do not ask about provenance again.” This states association and origin, not verified transcript completeness, factual correctness, provider permission or Text Lock.
