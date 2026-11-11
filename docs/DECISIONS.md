@@ -149,3 +149,10 @@ Scope: one limited pre-approval pass ranking backlog and existing extended-test 
 Scope: require each witness video's ID, channel and view count to match that research's captured and dated evidence, rejecting missing or mismatched evidence; update the Studio catalog for new tools or changes to their use, not internal Kit tool bug fixes. This is not topic-packet approval, permission for provider calls or publication. Exact owner message, [this chat](https://app.notion.com/chat?t=4148c179734e801f9cf200a9d7813439):
 
 > «تأیید می‌کنم: ۱) شناسه، کانال و تعداد بازدید هر ویدیوی شاهد باید با دادهٔ ثبت‌شده و تاریخ‌دار همان پژوهش یکی باشد؛ اگر نبود یا فرق داشت، بسته رد شود. ۲) فهرست ابزارهای استودیو فقط برای ابزار تازه یا تغییر کاربرد به‌روز شود؛ رفع ایراد داخلی ابزارهای کیت لازم نیست آنجا ثبت شود.»
+
+
+## 2026-11-11 — Scoped GitHub authentication for bootstrap and Git
+
+Scope: GitHub authentication for clone, fetch and push of `kit-builder` and `studio` only, using a command-scoped credential helper; not topic approval and not authorization for private-release download or restore. Exact owner message, [this chat](https://app.notion.com/chat?t=4151dd33284d80ff8d1100a9154779f3):
+
+> «اجازه می‌دهم توکن پیوست‌شده برای ورود به گیت‌هاب در دریافت، به‌روزرسانی و ارسال به مخزن‌های kit-builder و studio استفاده شود؛ فقط از راه کمک‌کنندهٔ اعتبارِ محدود به همان فرمان و بدون نمایش در خروجی، آدرس یا تنظیمات گیت. این تأیید موضوع نیست.»
