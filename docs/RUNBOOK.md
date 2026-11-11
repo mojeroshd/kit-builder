@@ -95,7 +95,7 @@ After a restore, generate and show the complete current consent packet rather th
 python3 -B TOOLCHAIN/run.py front v31-consent-packet "$PROJECT" --scope topic --receipt "$RECEIPT_SHA256"
 ```
 
-The verifier supplies `accepted_sentence` with the actual receipt hash and the reviewed packet. It is a request, not consent. Record only the owner's real reply and reference. This does not expand the old review scope, override stricter owner caps, or permit provider calls without a valid fresh grant.
+The verifier supplies `accepted_sentence` with the actual receipt hash and the reviewed packet. Legacy research and audio plan command output likewise includes the exact plan sentence from the legacy verifier; it does not change the plan bytes or accepted approval. It is a request, not consent. Record only the owner's real reply and reference. This does not expand the old review scope, override stricter owner caps, or permit provider calls without a valid fresh grant.
 
 ## Doctor state map
 

@@ -39,6 +39,14 @@ class AutomaticRoute(unittest.TestCase):
   if 'generativelanguage' in url:
    return json.dumps({'steps':[{'type':'model_output','content':[{'type':'audio','data':base64.b64encode(wav(84)).decode()}]}]}).encode()
   return json.dumps({'words':self.words()}).encode()
+ def test_legacy_audio_packet_prints_exact_plan_consent(self):
+  import front_cli as CLI
+  self.ready();packet=CLI.dispatch(CLI.parser().parse_args(['audio',str(self.root),'auto-plan','--asr-max-requests','1']))
+  self.assertEqual(packet['accepted_sentence'],'تأیید طرح '+packet['consent_sha256'])
+  S.consent(self.root,packet['accepted_sentence']+' please','TEST-ONLY:variant',0)
+  with self.assertRaisesRegex(ValueError,'Actual owner approval'):S.require_legacy_audio_plan(self.root,packet['consent_sha256'])
+  S.consent(self.root,packet['accepted_sentence'],'TEST-ONLY:exact',0)
+  S.require_legacy_audio_plan(self.root,packet['consent_sha256'])
  def test_full_automatic_path_and_origin(self):
   result=self.ready();self.assertEqual(result['route'],'gemini_tts_groq_whisper');self.calls=[]
   plan=A.auto_plan(self.root,1);self.approve(plan);self.assertEqual([x['provider'] for x in plan['external_requests']],['gemini_interactions_tts','groq_whisper'])

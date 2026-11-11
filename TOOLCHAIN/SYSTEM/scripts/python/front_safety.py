@@ -123,12 +123,16 @@ def require_consent(root,purpose='operation'):
  require(d.get('scope')!='dry-run-only' or purpose=='doctor','Dry-run-only consent does not authorize operations')
  return d
 
+def legacy_plan_sentence(plan_hash):
+ require(isinstance(plan_hash,str) and re.fullmatch(r'[0-9a-f]{64}',plan_hash),'Invalid owner plan hash')
+ return 'تأیید طرح '+plan_hash
+
 def require_legacy_plan(root, plan_hash):
  """Require actual approval of the exact legacy plan, not a planning grant."""
  require(isinstance(plan_hash,str) and re.fullmatch(r'[0-9a-f]{64}',plan_hash),'Invalid owner plan hash')
  grant=require_consent(root)
  require(isinstance(grant.get('intent_ref'),str) and bool(grant['intent_ref'].strip()) and
-         isinstance(grant.get('owner_message'),str) and grant['owner_message'].strip()=='تأیید طرح '+plan_hash,
+         isinstance(grant.get('owner_message'),str) and grant['owner_message'].strip()==legacy_plan_sentence(plan_hash),
          'Actual owner approval of exact plan required')
  return grant
 

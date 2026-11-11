@@ -27,6 +27,14 @@ class FrontM2(unittest.TestCase):
   c=C.project(self.root);p=self.root/c['front_draft']['directory']/'OWNER_REVIEW_PACKET.json';return self.file('answer.json',{'mode':'owner-attested','packet_sha256':C.sha(p.read_bytes()),'reviewer_id':'TEST_OWNER','owner_message':'TEST ONLY synthetic answer, not a production review.','intent_ref':'TEST-ONLY:synthetic','answers':{k:{'result':result,'reason':'TEST ONLY fixture.'} for k in T.HUMAN}})
  def reviewed(self):self.draft();T.record_review(self.root,self.answer())
  def inventory(self):return {str(p.relative_to(self.root)):C.sha(p.read_bytes()) for p in self.root.rglob('*') if p.is_file()}
+ def test_legacy_research_packet_prints_exact_plan_consent(self):
+  cfg=self.research_config();args=CLI.parser().parse_args(['research','plan',str(self.root),'--config',str(cfg)])
+  packet=CLI.dispatch(args);digest=C.sha((self.root/'FRONT/RESEARCH_PLAN.json').read_bytes())
+  self.assertEqual(packet['accepted_sentence'],'تأیید طرح '+digest)
+  S.consent(self.root,packet['accepted_sentence']+' please','TEST-ONLY:variant',0)
+  with self.assertRaisesRegex(ValueError,'Actual owner approval'):S.require_legacy_plan(self.root,digest)
+  S.consent(self.root,packet['accepted_sentence'],'TEST-ONLY:exact',0)
+  S.require_legacy_plan(self.root,digest)
  def test_init_only_identity_empty_project(self):
   c=C.project(self.root);self.assertTrue(c['run_key'].endswith('-road-funding-e7'));before=self.inventory()
   with self.assertRaises(ValueError):CLI.init(self.root,'changed',2)

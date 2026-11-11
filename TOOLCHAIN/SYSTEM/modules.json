@@ -5616,7 +5616,7 @@
         "AI1_Research_Agent/front_safety.py",
         "AI2_Pipeline_Agent/front_safety.py"
       ],
-      "release_sha256": "fc5c8da2c14ebdf986b084dbcaa8496ba04050af5953db2e51b16a77e6ada99b"
+      "release_sha256": "8ac74c6b9b07d3d882ca1d1ac563169a8e5dadb832f51e7de90d4e71f42f96aa"
     },
     {
       "source": "SYSTEM/scripts/python/front_research.py",

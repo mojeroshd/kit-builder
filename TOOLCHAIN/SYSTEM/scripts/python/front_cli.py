@@ -151,7 +151,10 @@ def dispatch(a):
    require(a.config and a.topic_receipt,'--config and --topic-receipt required')
    from v31_topic import research_plan
    return S.finish_stage(root,'research',research_plan(root,a.topic_receipt,a.config))
-  if a.action=='plan':require(a.config,'--config required');return R.plan(root,a.config)
+  if a.action=='plan':
+   require(a.config,'--config required');result=R.plan(root,a.config)
+   result['accepted_sentence']=S.legacy_plan_sentence(sha(safe(root,'FRONT/RESEARCH_PLAN.json').read_bytes()))
+   return result
   if a.action=='run':
    if project(root).get('front_gate_model')=='v31':require(a.topic_receipt or a.discovery_plan,'--topic-receipt or --discovery-plan required for v3.1 research')
    return R.run(root,topic_receipt=a.topic_receipt,discovery_plan=a.discovery_plan)
@@ -183,8 +186,10 @@ def dispatch(a):
     result=run(root,a.asr_max_requests)
     return S.finish_stage(root,'audio',result)
    if a.action=='auto-plan':
-    from front_audio import auto_plan
-    return auto_plan(root,a.asr_max_requests)
+    from front_audio import auto_plan,_v31_audio_witnessed
+    result=auto_plan(root,a.asr_max_requests)
+    if not _v31_audio_witnessed(root):result['accepted_sentence']=S.legacy_plan_sentence(result['consent_sha256'])
+    return result
    elif a.action=='auto-run':
     from front_audio import auto_run
     require(a.confirm_plan,'--confirm-plan required')
@@ -193,9 +198,11 @@ def dispatch(a):
     from front_audio import intake
     result=intake(root,a.package)
    elif a.action=='asr-plan':
-    from front_audio import asr_plan
+    from front_audio import asr_plan,_v31_audio_witnessed
     require(a.asr_config,'--asr-config required')
-    return asr_plan(root,a.package,a.asr_config)
+    result=asr_plan(root,a.package,a.asr_config)
+    if not _v31_audio_witnessed(root):result['accepted_sentence']=S.legacy_plan_sentence(result['consent_sha256'])
+    return result
    elif a.action=='asr-run':
     from front_audio import asr_run
     require(a.asr_config and a.confirm_plan,'--asr-config and --confirm-plan required')

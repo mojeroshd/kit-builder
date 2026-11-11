@@ -22221,6 +22221,70 @@
       "reason": "Enforce topic receipt, exact plan, native quota, endpoint and no-retry boundaries",
       "profile": "extended_active",
       "profile_reason": "New focused regression coverage; preserve the accepted default identity set."
+    },
+    {
+      "id": "test_v31_gate_receipts.NumberReadings.test_proposal_preserves_original_and_identifies_currency_percent_year",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic exact-consent or numeric review proposal regression; no provider calls",
+      "profile": "default_acceptance",
+      "profile_reason": "Adds safety coverage without removing accepted identities."
+    },
+    {
+      "id": "test_v31_gate_receipts.TextShotReview.test_packet_contains_auditable_numeric_proposal",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic exact-consent or numeric review proposal regression; no provider calls",
+      "profile": "default_acceptance",
+      "profile_reason": "Adds safety coverage without removing accepted identities."
+    },
+    {
+      "id": "test_v31_gate_receipts.TextShotReview.test_numeric_proposal_changes_are_refused_before_lock",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic exact-consent or numeric review proposal regression; no provider calls",
+      "profile": "default_acceptance",
+      "profile_reason": "Adds safety coverage without removing accepted identities."
+    },
+    {
+      "id": "test_v31_gate_receipts.TopicPlanning.test_restored_topic_consent_packet_is_the_accepted_sentence",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic exact-consent or numeric review proposal regression; no provider calls",
+      "profile": "default_acceptance",
+      "profile_reason": "Adds safety coverage without removing accepted identities."
+    },
+    {
+      "id": "test_v31_gate_receipts.ContentAudio.test_restored_audio_consent_packet_is_the_accepted_sentence",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic exact-consent or numeric review proposal regression; no provider calls",
+      "profile": "default_acceptance",
+      "profile_reason": "Adds safety coverage without removing accepted identities."
+    },
+    {
+      "id": "test_v31_gate_receipts.ListeningExport.test_restored_handoff_consent_packet_is_the_accepted_sentence",
+      "path": "tests/test_v31_gate_receipts.py",
+      "status": "active",
+      "reason": "Synthetic exact-consent or numeric review proposal regression; no provider calls",
+      "profile": "default_acceptance",
+      "profile_reason": "Adds safety coverage without removing accepted identities."
+    },
+    {
+      "id": "test_front_milestone2.FrontM2.test_legacy_research_packet_prints_exact_plan_consent",
+      "path": "tests/test_front_milestone2.py",
+      "status": "active",
+      "reason": "Synthetic exact-consent or numeric review proposal regression; no provider calls",
+      "profile": "default_acceptance",
+      "profile_reason": "Adds safety coverage without removing accepted identities."
+    },
+    {
+      "id": "test_auto_audio_route.AutomaticRoute.test_legacy_audio_packet_prints_exact_plan_consent",
+      "path": "tests/test_auto_audio_route.py",
+      "status": "active",
+      "reason": "Synthetic exact-consent or numeric review proposal regression; no provider calls",
+      "profile": "default_acceptance",
+      "profile_reason": "Adds safety coverage without removing accepted identities."
     }
   ],
   "research_pytest_root": "tests/role_tests/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/tests",
