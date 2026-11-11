@@ -1,5 +1,33 @@
 # QUESTION_R4 Studio document-verification input
 
+## Resume here — gate 3 blocked on missing provider keys (current)
+
+- Step: 2008 end-to-end MVP, currently gate 3; owner says do not publish. Reuse: owner-accepted lean document catalog, v3.1 Text Lock route and witnessed audio plan, number-reading proposals; not applied to narration. Owner directed execution to listening stop without other stops and to measure duration without rewriting outside 9–10 minutes. Actual direction is in `private-owner-replies/question-r4-mvp-intent-20261111.txt` and actual `تأیید` in `private-owner-replies/question-r4-text-approval.txt`; source https://app.notion.com/chat?t=41583aada13b80a7875100a98fcbc6a7 .
+- Review PASS for exact packet SHA-256 `031965ea6606707c6419598e53da3ef6cf8e21054b9b87a678e5b0ec08282942`; review receipt `9244e6053ef698875fdc6f1299a8453756cc702b74884d4121e0c7a4812e5868`. Text Lock PASS, 85 spans, script SHA-256 `eebe568d7402008cbf521dcedfb283f27af91cf2dc5f926bd511d54d513f19af`, v3.1 text shot receipt `b4e61045d44966410e2bf91134383e86baea0a941efbe55202417b7d42a0046a`. The same actual approval and reference were recorded for this epoch. Audio export PASS; offline `v31-plan` is bound to receipt, plan `1699fb242a84b67f2c08d47c321cbc8099bc750051f93c0c4dbe278d49c75b95`, 1 Gemini TTS request maximum, 10 Groq ASR requests maximum, free-only and no automatic retries.
+- No Gemini or Groq keys were present in environment or the designated external secrets directory. No provider request was attempted; no audio exists, so no measured duration, ASR, alignment or gate-3 packet may be claimed. Obtain both key files privately, never print or hash them. When available, use repo RUNBOOK and exact bound plan; check free-tier/no-billing conditions and call only within approved caps. Do not retry a provider, quota, billing, rate or authentication failure. No payment, publication or automatic owner-manual fallback.
+- Latest private checkpoint `CHECKPOINT_FRONT_RUN-20261110-first-real-episode-2008-e1_audio_cbe0b9706164f145.zip`, SHA-256 `0489aa3db3724f7fed3eb2083e249d46aba4b1b63eea2885c61161376a782a46`; release `project-RUN-20261110-first-real-episode-2008-e1`; bound DB archive `RESEARCH_DB_1d739eaa719bc1b12d4a.zip` SHA-256 `08d70f55cfee2f75f525c4db11cb21eb5314454f5fde85ea5f51083db7136a53`. Repo private; uploaded, redownloaded byte-identical and ZIP verified. Also preserved review checkpoints `...review_8866aadc8cf9dc22.zip` (`52b284c521e902e1505f5df3849bd76b344e745da4984203ac40914845dfe865`) and `...review_e6444c3a1410400c.zip` (`b1a9d3fb8720b8268e68e58a69ad1d532739d9f45ce9b0161fa5a7e349f54dd6`); text lock `...text-lock_06b65bcded6793eb.zip` (`f27863657c62b04ec4143329e1be719d35e2cf0f6338032c983b550516f89415`); same-epoch consent `...manual_ed43a021b51dc35f.zip` (`6052a4df0d0275ce444c20775a0c6a251cbcc58ba4db2de097a76eaa156f4d43`); audio export `...audio_2e2c8e7ea5637a67.zip` (`49eeee4d5f3671587a43af453c6379e7a107279914ae6b6155f496b6526ffadd`); all individually privately verified. Do not restore a valid project. If restore is required, it starts a new epoch and requires the verifier-generated fresh audio consent packet; do not infer consent.
+
+### Run log — UTC; factual detection times, not inferred owner-message timestamps
+
+- Gate 2 owner wait: exact start timestamp unavailable; complete packet was presented and actual response was saved at `2026-11-11T18:10:31Z`. Wait ended on actual `تأیید`. No error; friction match: not applicable.
+- Gate 2 review recorded `2026-11-11T18:11:06Z`; Text Lock result `2026-11-11T18:11:43Z`; epoch consent recorded `2026-11-11T18:12:10Z`. No stops or errors in these stages.
+- Gate 3 audio export `2026-11-11T18:13:11Z`, bound offline plan `2026-11-11T18:13:38Z`; no provider calls.
+- Gate 3 credential stop detected `2026-11-11T18:14:08Z`. Verbatim diagnostics: `GEMINI_API_KEY absent` and `GROQ_API_KEY absent`. These are local presence checks, not provider error responses; friction search returned entry 125 for each. Wait for both owner-supplied key files; no secrets in chat, logs, Git or checkpoint.
+- Gate 2 reading-copy update, logged `2026-11-11T18:14:55Z` (exact warning time unavailable): Notion edit warning was the following verbatim text; targeted individual replacements succeeded. Friction search: no prior match. The hash-bound native reviewed packet was not altered.
+
+```text
+No matches found for ## شکل پاسخ
+
+اگر کل همین بسته، قفل متن و محدودهٔ رایگان گفته‌شده را تأیید می‌کنید، پاسخ دقیق:
+
+**تأیید**
+
+اگر بخشی نیاز به تغییر دارد، همان تغییر را بنویسید؛ درخواست تغییر تأیید محسوب نمی‌شود..
+```
+- Earlier preparation encountered sandbox relocation and missing image/attachment helper; detailed record in the prior resume sections below, with friction entries 114 and 166. Exact occurrence timestamps were not recorded and must not be fabricated.
+
+## Previous resume record (superseded)
+
 ## Resume here — 2026-11-11 owner Text Lock review (current)
 
 - Step: 2008 episode, gate 2. Reuse: owner-accepted Studio lean document; RUNBOOK v3.1 shot review and Text Lock route; recorded numeric-reading proposal. Wait for the owner's actual response to the complete packet; no Text Lock, paid requests or publication.
