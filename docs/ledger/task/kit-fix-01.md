@@ -8,3 +8,8 @@
 ## Resume here
 
 Started from main `4676571` on `task/kit-fix-01`; pushed the branch before work. The episode task remains separately at `task/2008-angle-2-research`; restoration started a fresh epoch and the narrow read is waiting for a fresh owner reply. No episode pack finalization or script is permitted. This kit task does not authorize any provider calls. `Token.txt` is needed for bootstrap; never print or hash it.
+
+### Audit 8 — numeric owner-review proposal
+- Red: new synthetic fixture reported the missing `number_readings` function and missing packet field; friction searches found no prior matches.
+- Green: 11 focused tests pass. The v3.1 shot-review packet now contains per-sentence original text, character spans, recognized spoken suggestions and unresolved suggestions from the existing deterministic converter. It is explicitly a proposal, not applied to the script. Existing packets remain readable; a present proposal must match the current text at verification.
+- Friction rows 193–195 are copied from the episode branch so the P1 reference and subsequent observations survive the independent kit branch.

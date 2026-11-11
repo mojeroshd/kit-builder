@@ -26,6 +26,20 @@ def _shot_content(rows, visual):
     return {'schema':'timeledger.v31-text-lock-shots.v1','shots':shots}
 
 
+def number_readings(rows):
+    """Propose, but never apply, deterministic spoken forms for owner review."""
+    from audioflow.spoken import convert, VERSION
+    sentences=[]
+    for row in rows:
+        result=convert(row['text'])
+        if result['readings'] or result['unknown']:
+            sentences.append({'sentence_id':row['sentence_id'], 'text':row['text'],
+                              'readings':result['readings'], 'unknown':result['unknown']})
+    return {'schema':'timeledger.number-readings-proposal.v1', 'status':'PROPOSED_NOT_APPLIED',
+            'converter':VERSION, 'limitations':'Mechanical suggestions only; owner must review context and unresolved forms.',
+            'sentences':sentences}
+
+
 def prepare_shot_review(root):
     """Add the exact pre-alignment shots to the owner packet before review."""
     from front_common import atomic,load,require
@@ -45,6 +59,7 @@ def prepare_shot_review(root):
     packet['v31_actions']=['text-lock','free-tier-synthesis','free-tier-asr']
     packet['v31_review_epoch_sha256']=sha(safe(root,'.front-runtime/EPOCH.json').read_bytes())
     packet['v31_shots']=shots
+    packet['v31_number_readings']=number_readings(rows)
     packet['v31_shots_sha256']=sha(encode(shots))
     packet['v31_visual_draft_sha256']=sha(visual)
     atomic(packet_path,encode(packet))
@@ -61,6 +76,8 @@ def verify_shot_packet(root):
     require('carry' not in review and 'delta' not in review,'A fresh full shot review is required')
     packet=load(safe(root,folder+'/OWNER_REVIEW_PACKET.json'))
     visual=safe(root,'DRAFT_SCRIPT_v2.md').read_bytes();shots=_shot_content(rows,visual)
+    if 'v31_number_readings' in packet:
+        require(packet['v31_number_readings']==number_readings(rows),'Number reading proposal changed after review')
     require(packet.get('v31_actions')==['text-lock','free-tier-synthesis','free-tier-asr']
             and isinstance(packet.get('v31_review_epoch_sha256'),str)
             and len(packet['v31_review_epoch_sha256'])==64, 'Reviewed audio scope or epoch missing')

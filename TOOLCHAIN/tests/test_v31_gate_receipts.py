@@ -6,6 +6,25 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT),str(ROOT/'tests'),str(ROOT/'SYSTEM/scripts/python')]
 import front_common as C
 
+
+def T_current_rows(root):
+ import front_text as T
+ return T.current(root)[-1]
+
+class NumberReadings(unittest.TestCase):
+ def test_proposal_preserves_original_and_identifies_currency_percent_year(self):
+  import v31_gate_receipts as V
+  text='In 2008, losses reached $1.2 billion and 5%.'
+  result=V.number_readings([{'sentence_id':'S1','text':text}])
+  row=result['sentences'][0]
+  self.assertEqual(row['text'],text)
+  self.assertEqual({r['kind'] for r in row['readings']},{'year','currency','percent'})
+  for r in row['readings']:
+   self.assertEqual(text[r['start']:r['end']],r['original'])
+  self.assertIn('one point two billion dollars',[r['spoken'] for r in row['readings']])
+  self.assertIn('five percent',[r['spoken'] for r in row['readings']])
+  self.assertEqual(result['status'],'PROPOSED_NOT_APPLIED')
+
 class TextShotReview(unittest.TestCase):
  def setUp(self):
   import test_front_milestone2 as F, front_text as T
@@ -23,6 +42,15 @@ class TextShotReview(unittest.TestCase):
   from unittest.mock import patch
   self.prepare();T.record_review(self.root,self.f.answer())
   with patch.object(R,'require_research',return_value={'TEST_ONLY':True}):T.lock(self.root)
+ def test_packet_contains_auditable_numeric_proposal(self):
+  import v31_gate_receipts as V
+  self.prepare();c=C.project(self.root);packet=C.load(self.root/c['front_draft']['directory']/'OWNER_REVIEW_PACKET.json')
+  self.assertEqual(packet['v31_number_readings'],V.number_readings(T_current_rows(self.root)))
+ def test_numeric_proposal_changes_are_refused_before_lock(self):
+  import front_text as T,v31_gate_receipts as V
+  self.prepare();T.record_review(self.root,self.f.answer());c=C.project(self.root);p=self.root/c['front_draft']['directory']/'OWNER_REVIEW_PACKET.json'
+  packet=C.load(p);packet['v31_number_readings']['sentences'].append({'sentence_id':'tampered'});C.atomic(p,C.encode(packet))
+  with self.assertRaises(ValueError):V.verify_shot_packet(self.root)
  def test_packet_shows_and_binds_shots(self):
   import v31_gate_receipts as V
   self.locked();c=C.project(self.root);packet=C.load(self.root/c['front_draft']['directory']/'OWNER_REVIEW_PACKET.json')
