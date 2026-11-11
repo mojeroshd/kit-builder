@@ -27,6 +27,7 @@ def parser():
  q=s.add_parser('prepare-review');q.add_argument('project');q.add_argument('--message-file',required=True);q.add_argument('--reviewer-id',required=True);q.add_argument('--intent-ref',required=True);q.add_argument('--out',required=True)
  q=s.add_parser('v31-topic');q.add_argument('action',choices=['prepare','accept']);q.add_argument('project');q.add_argument('--topic');q.add_argument('--brief');q.add_argument('--limitations');q.add_argument('--packet-sha256');q.add_argument('--message-file');q.add_argument('--intent-ref')
  q=s.add_parser('v31-listening');q.add_argument('action',choices=['prepare','confirm']);q.add_argument('project');q.add_argument('--packet-sha256');q.add_argument('--message-file');q.add_argument('--intent-ref')
+ q=s.add_parser('v31-consent-packet');q.add_argument('project');q.add_argument('--scope',choices=['topic','audio','handoff'],required=True);q.add_argument('--receipt',required=True)
  q=s.add_parser('v31-shots');q.add_argument('project')
  q=s.add_parser('text-lock');q.add_argument('project')
  q=s.add_parser('doctor');q.add_argument('project');q.add_argument('--route',action='store_true',help='Read-only episode route diagnostics')
@@ -88,6 +89,11 @@ def dispatch(a):
  if a.cmd=='prepare-review':return T.prepare_review_answer(root,a.message_file,a.reviewer_id,a.intent_ref,a.out)
  if a.cmd=='review':return T.record_review(root,a.answer)
  if a.cmd=='carry-review':return T.mechanical_carry(root,a.old_review)
+ if a.cmd=='v31-consent-packet':
+  if a.scope=='topic':import v31_topic as V
+  elif a.scope=='audio':import v31_content_audio as V
+  else:import v31_listening as V
+  return V.consent_packet(root,a.receipt)
  if a.cmd=='v31-topic':
   import v31_topic as V
   if a.action=='prepare':

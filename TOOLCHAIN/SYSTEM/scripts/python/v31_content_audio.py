@@ -53,6 +53,17 @@ def fresh_audio_consent_sentence(text_receipt_sha256):
             + text_receipt_sha256 + ', within code caps and without automatic retry.')
 
 
+def consent_packet(root,digest):
+    from front_common import load, project
+    root=private_project(root);text=require_shot_receipt(root)
+    require(sha(encode(text))==digest,'Text receipt does not match')
+    packet=load(safe(root,project(root)['front_draft']['directory']+'/OWNER_REVIEW_PACKET.json'))
+    return {'schema':'timeledger.v31-fresh-consent-packet.v1','scope':'audio',
+            'receipt_sha256':digest,'reviewed_packet':packet,
+            'accepted_sentence':fresh_audio_consent_sentence(digest),
+            'notice':'Request only; no owner response or authorization is created.'}
+
+
 def _require_audio_authority(root, text):
     import front_safety
     grant = front_safety.require_consent(root)

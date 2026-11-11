@@ -44,8 +44,10 @@ class TextShotReview(unittest.TestCase):
   with patch.object(R,'require_research',return_value={'TEST_ONLY':True}):T.lock(self.root)
  def test_packet_contains_auditable_numeric_proposal(self):
   import v31_gate_receipts as V
-  self.prepare();c=C.project(self.root);packet=C.load(self.root/c['front_draft']['directory']/'OWNER_REVIEW_PACKET.json')
+  c=C.project(self.root);script=self.root/c['front_draft']['directory']/'script.md';before=script.read_bytes()
+  self.prepare();packet=C.load(self.root/c['front_draft']['directory']/'OWNER_REVIEW_PACKET.json')
   self.assertEqual(packet['v31_number_readings'],V.number_readings(T_current_rows(self.root)))
+  self.assertEqual(script.read_bytes(),before)
  def test_numeric_proposal_changes_are_refused_before_lock(self):
   import front_text as T,v31_gate_receipts as V
   self.prepare();T.record_review(self.root,self.f.answer());c=C.project(self.root);p=self.root/c['front_draft']['directory']/'OWNER_REVIEW_PACKET.json'
@@ -172,6 +174,14 @@ class ContentAudio(unittest.TestCase):
   A.plan(self.root,1)
   with self.assertRaisesRegex(ValueError,'action-scoped'):A.run(self.root,1,send=self.f.transport)
   self.assertEqual(self.f.calls,[])
+ def test_restored_audio_consent_packet_is_the_accepted_sentence(self):
+  import front_cli as CLI, v31_gate_receipts as V,front_safety as S,v31_content_audio as A
+  receipt=V.require_shot_receipt(self.root);digest=C.sha(C.encode(receipt));S.new_epoch(self.root)
+  packet=CLI.dispatch(CLI.parser().parse_args(['v31-consent-packet',str(self.root),'--scope','audio','--receipt',digest]))
+  S.consent(self.root,packet['accepted_sentence']+' please','TEST-ONLY:variant',0)
+  with self.assertRaisesRegex(ValueError,'Fresh action-scoped'):A._require_audio_authority(self.root,receipt)
+  S.consent(self.root,packet['accepted_sentence'],'TEST-ONLY:exact',0)
+  A._require_audio_authority(self.root,receipt)
  def test_v31_run_restored_epoch_requires_fresh_action_scope(self):
   import v31_content_audio as A,front_safety as S,v31_gate_receipts as V
   from unittest.mock import patch
@@ -313,6 +323,14 @@ class TopicPlanning(unittest.TestCase):
   import v31_topic as V
   p=V.prepare(self.root,'topic.txt','brief.txt','limits.txt')
   with self.assertRaises(ValueError):V.accept(self.root,p['packet_sha256'],'no','TEST-ONLY:topic')
+ def test_restored_topic_consent_packet_is_the_accepted_sentence(self):
+  import front_cli as CLI, v31_topic as V,front_safety as S
+  r=self.accepted();S.new_epoch(self.root)
+  packet=CLI.dispatch(CLI.parser().parse_args(['v31-consent-packet',str(self.root),'--scope','topic','--receipt',r['receipt_sha256']]))
+  S.consent(self.root,packet['accepted_sentence']+' please','TEST-ONLY:variant',0)
+  with self.assertRaisesRegex(ValueError,'Fresh scoped'):V.require_topic(self.root,r['receipt_sha256'])
+  S.consent(self.root,packet['accepted_sentence'],'TEST-ONLY:exact',0)
+  self.assertEqual(V.require_topic(self.root,r['receipt_sha256'])['receipt_sha256'],r['receipt_sha256'])
  def test_topic_requires_new_epoch_consent(self):
   import v31_topic as V,front_safety as S
   r=self.accepted();S.new_epoch(self.root);S.consent(self.root,'approve','TEST-ONLY:topic',0)
@@ -565,6 +583,14 @@ class ListeningExport(unittest.TestCase):
     path.write_bytes(raw+b' ')
     with self.subTest(input=rel),self.assertRaises((ValueError,OSError)):L.export(self.root,r['receipt_sha256'],self.f.base/'must-not-export')
    finally:path.write_bytes(raw)
+ def test_restored_handoff_consent_packet_is_the_accepted_sentence(self):
+  import front_cli as CLI,v31_listening as L,front_safety as S
+  self.pending();p=L.prepare(self.root);r=L.confirm(self.root,p['packet_sha256'],'approve','TEST-ONLY:listening');S.new_epoch(self.root)
+  packet=CLI.dispatch(CLI.parser().parse_args(['v31-consent-packet',str(self.root),'--scope','handoff','--receipt',r['receipt_sha256']]))
+  S.consent(self.root,packet['accepted_sentence']+' please','TEST-ONLY:variant',0)
+  with self.assertRaisesRegex(ValueError,'Fresh scoped'):L.require_export(self.root,r['receipt_sha256'])
+  S.consent(self.root,packet['accepted_sentence'],'TEST-ONLY:exact',0)
+  L.require_export(self.root,r['receipt_sha256'])
  def test_listening_export_after_restore_needs_fresh_scoped_consent(self):
   import v31_listening as L,front_safety as S
   self.pending();p=L.prepare(self.root);r=L.confirm(self.root,p['packet_sha256'],'approve','TEST-ONLY:listening');checkpoint=S.create(self.root,'timing')

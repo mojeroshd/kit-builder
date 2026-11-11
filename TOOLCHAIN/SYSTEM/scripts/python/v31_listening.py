@@ -60,19 +60,30 @@ def confirm(root,packet_sha256,message,intent_ref):
 
 def fresh_consent_sentence(digest):return 'I approve private v3.1 handoff export for listening receipt '+digest+'.'
 
-def require_export(root,digest,rs=None,bindings=None):
-    import front_safety
+def _verified_receipt(root,digest):
     root=private_project(root);require(isinstance(digest,str) and re.fullmatch('[0-9a-f]{64}',digest),'Invalid listening receipt hash')
     path=safe(root,'FRONT/v31-listening-receipts/'+digest+'/receipt.json');raw=path.read_bytes();require(sha(raw)==digest,'Listening receipt changed');r=load(path)
     require(r['schema']=='timeledger.v31-listening-receipt.v1' and positive(r['owner_message']) and bool(r['intent_ref'].strip()),'Invalid listening approval')
     require(set(r)=={'schema','packet_sha256','owner_message','intent_ref','derived'},'Invalid listening receipt fields')
-    p=_packet(root,r['packet_sha256'],pending=False);grant=front_safety.require_consent(root);epoch=sha(safe(root,'.front-runtime/EPOCH.json').read_bytes())
+    p=_packet(root,r['packet_sha256'],pending=False)
     host=project(root)['host'];expected={'STATE.json',host+'/out/owner-listening/RECORD.json',host+'/out/owner-listening/LISTENING_CHECKPOINTS.json',host+'/out/owner-listening/timing_report.imported.json'}
     require(isinstance(r['derived'],dict) and set(r['derived'])==expected,'Incomplete listening confirmation evidence')
     native=load(safe(root,host+'/out/owner-listening/RECORD.json'))
     require(native.get('status')=='CONFIRMED' and native.get('verbatim_user_message')==r['owner_message'],'Listening record and owner message differ')
-    if epoch!=p['epoch_sha256']:require(grant['owner_message']==fresh_consent_sentence(digest),'Fresh scoped listening-export consent required after restore')
     for rel,h in r['derived'].items():require(sha(safe(root,rel).read_bytes())==h,'Listening confirmation changed: '+rel)
+    return root,path,p,r
+
+def consent_packet(root,digest):
+    root,path,p,r=_verified_receipt(root,digest)
+    return {'schema':'timeledger.v31-fresh-consent-packet.v1','scope':'handoff',
+            'receipt_sha256':digest,'reviewed_packet':p,'accepted_sentence':fresh_consent_sentence(digest),
+            'notice':'Request only; no owner response or authorization is created.'}
+
+def require_export(root,digest,rs=None,bindings=None):
+    import front_safety
+    root,path,p,r=_verified_receipt(root,digest)
+    grant=front_safety.require_consent(root);epoch=sha(safe(root,'.front-runtime/EPOCH.json').read_bytes())
+    if epoch!=p['epoch_sha256']:require(grant['owner_message']==fresh_consent_sentence(digest),'Fresh scoped listening-export consent required after restore')
     if rs is not None:
         allowed=set(p['inputs'])|set(r['derived'])
         if p['word_projection_gaps']:allowed|={'.front-runtime/EPOCH.json','.front-runtime/HANDOFF_WORD_ADJUSTMENT.json',str(path.relative_to(root))}

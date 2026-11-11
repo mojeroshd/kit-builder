@@ -75,6 +75,14 @@ def verify_topic_receipt(root,digest):
     return root,receipt,packet
 
 
+def consent_packet(root,digest):
+    root,receipt,packet=verify_topic_receipt(root,digest)
+    sentence=fresh_planning_sentence(digest) if packet['schema']=='timeledger.v31-topic-review.v1' else fresh_consent_sentence(digest)
+    return {'schema':'timeledger.v31-fresh-consent-packet.v1','scope':'topic',
+            'receipt_sha256':digest,'reviewed_packet':packet,'accepted_sentence':sentence,
+            'notice':'Request only; no owner response or authorization is created.'}
+
+
 def require_topic(root,digest):
     import front_safety
     root,receipt,packet=verify_topic_receipt(root,digest);grant=front_safety.require_consent(root)
