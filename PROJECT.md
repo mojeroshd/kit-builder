@@ -25,6 +25,8 @@ Stabilisation precedes further episode production. Follow the ordered current ac
 
 ## Backlog
 
+- **Fix pass — latest full checkpoint selection:** Every `Resume here` must name the newest full checkpoint; the RUNBOOK new-chat route must pick the newest checkpoint of the latest stage from the private release, not blindly trust a stale ledger string. Preserve hash and ZIP verification and existing restore/consent gates. [Observed mismatch and recovery](docs/ledger/task/2008-resume-20261112.md). Deferred, not implemented in this recovery.
+
 - **P1 — Known debt: 90 historical extended-test failure identities.** A bounded suite-level inventory found 4 identities in 4 ALIVE-BROKEN suites and left 86 identities in 16 suites unresolved; none is an approved deletion. Four masked identities cover multiple methods. Keep the missing pinned runtime recipe and lock outside the search scope. [Inventory and limits](docs/ledger/task/test-inventory-02.md); [machine-readable suite table](docs/ledger/task/test-inventory-02-suite-table.json).
 
 - **P1 — Verifier-generated owner consent sentences:** Implemented in fixture-tested restored-epoch review packets; default and same-main acceptance checked; pending C41-coordinated merge. Preserve the actual owner reply and all narrower approved limits. [Friction 193](docs/FRICTION_LOG.md); [task ledger](docs/ledger/task/kit-fix-01.md).
