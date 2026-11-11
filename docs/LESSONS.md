@@ -294,3 +294,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L288 (setup,checkpoint,credentials): The documented private-release authentication route was blocked when shell-wide token export conflicted with the owner's command-scoped credential requirement.
 - L289 (audio,checkpoint,restore): A checkpoint copied an in-flight audio process lock to a new host, where the foreign PID lock blocked continuation without describing the required local reconciliation.
 - L290 (research,evidence,topic-check): A market-led research packet could declare qualifying witness video identifiers, channels or view counts without matching the captured topic-check evidence.
+- L291 (documentation,writing): The owner reported a script draft did not follow the kit's writing guide although the guide existed.
