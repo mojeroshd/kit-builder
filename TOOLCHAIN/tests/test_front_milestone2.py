@@ -288,6 +288,10 @@ class FrontM2(unittest.TestCase):
   r=S.create(self.root,'manual');target=self.base/'restored';target.mkdir();(target/'.front-runtime').symlink_to(self.base/'elsewhere');before=list(target.iterdir())
   with self.assertRaises(ValueError):S.restore(r['zip'],target,True)
   self.assertEqual(before,list(target.iterdir()))
+  # Source workspace links must also be rejected before archiving anything.
+  inside=self.root/'synthetic-cache';inside.mkdir();(inside/'data.bin').write_bytes(b'SYNTHETIC')
+  cache=self.root/'FRONT/auto-work/tts-cache';cache.parent.mkdir(parents=True);cache.symlink_to(inside,target_is_directory=True)
+  with self.assertRaisesRegex(ValueError,'Symlink refused in checkpoint'):S.create(self.root,'manual')
  def test_restore_appends_existing_runlog(self):
   import runlog
   r=S.create(self.root,'manual');runlog.append_step(self.root,'newer setup','accepted',detail={'exit_code':0});old=runlog.rows(self.root);S.restore(r['zip'],self.root,True);after=runlog.rows(self.root);self.assertTrue({q['step_id'] for q in old}<={q['step_id'] for q in after})
