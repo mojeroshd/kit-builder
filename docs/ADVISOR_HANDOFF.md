@@ -12,12 +12,9 @@ The owner now wants a coherent, unified, stable and simply repeatable kit before
 - Studio uses a lean availability-aware adapter; the private-sample style status and scoped owner verdicts are in the [Studio catalog](https://github.com/mojeroshd/studio/blob/8ea0b73/docs/CATALOG.md). This does not establish final-video or publication acceptance.
 - The route reached an [MVP-accepted 1929 opening](DECISIONS.md#2026-11-10--1929-opening-gate-4-mvp-acceptance); see the [1929 closeout](DECISIONS.md#2026-11-10--1929-kit-launch-test-and-future-focus), [topic eras and credited imagery](DECISIONS.md#2026-11-10--topic-eras-and-credited-imagery), and [pre-topic discovery approval](DECISIONS.md#2026-11-10--pre-topic-discovery). Discovery results are [here](ledger/task/topic-discovery-route.md#discovery-results--2026-11-10). Use the [route at a glance](RUNBOOK.md#route-at-a-glance) and [friction log](FRICTION_LOG.md).
 
-## Next action, in order
+## Next action
 
-1. Complete the [harm-ranked audit pass](ledger/task/harm-triage-pass.md), then prepare and present the gate-1 packet for the [owner-selected topic](DECISIONS.md#2026-11-10--2008-housing-crisis-topic-selection); await the actual owner reply.
-2. Produce the first real episode on the proven route.
-3. Fix the open text-fit and stretched text-background defects in that episode's render round; see [Stage 4 evidence](../PROJECT.md#stages).
-4. Raise presentation quality.
+Follow the current ordered work and priorities in [PROJECT](../PROJECT.md#current-step) and its [Backlog](../PROJECT.md#backlog); the in-progress evidence and resume point are in the [harm-pass ledger](ledger/task/harm-triage-pass.md#resume-here).
 
 ## Standing duties
 
