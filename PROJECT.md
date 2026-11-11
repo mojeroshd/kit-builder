@@ -23,6 +23,8 @@ Stabilisation precedes further episode production. Follow the ordered current ac
 
 ## Backlog
 
+- **P1 — Verifier-generated owner consent sentences:** Print each exact owner-consent sentence directly from the verifier code, never compose it manually as an agent. Preserve the actual owner reply and all narrower approved limits. [Friction 193](docs/FRICTION_LOG.md).
+
 **Harm pass merged:** P0 witness-capture consistency and frozen-master checkpoint protection, and P1 restore-lock and receipt-bound topic-check fixes were merged after final acceptance and the same-main comparison. Synthetic cache reuse and mixed-state recovery have passing fixture evidence; historical identity clusters are classified with explicit coverage limits. See the [harm-pass ledger](docs/ledger/task/harm-triage-pass.md). The current-epoch topic packet was approved for its disclosed scope; see the [decision register](docs/DECISIONS.md).
 
 - **P1-next — Audit 8, number readings:** Active v3.1 sends locked numeric text verbatim to TTS and its readings list is empty; ASR aliases do not establish correct pronunciation. Investigate auditable proposals without altering locked text or gates. Mandatory listening remains the safety net, not proof that proposals exist. Backlog only; do not implement in this pass. [Evidence](docs/ledger/task/harm-triage-pass.md#current-harm-ranked-continuation-incomplete); [audit](docs/ledger/task/external-static-audit.md).
