@@ -16,3 +16,5 @@ Project inputs: `research/QUESTION_R4-visuals-revised-for-studio.json` and `rese
 Verification: 85 sentence texts and claim bindings unchanged; only S002/S065 visual fields differ in the revised copy; original script, claims and original visual map byte-identical to the input checkpoint. Each listed source quote matched its existing text capture after whitespace normalization, not necessarily the original visual or exact typography. No new comments, external sourcing, provider calls, Text Lock, synthesis, render or publication. Wait for the Studio report on `task/question-r4-availability-20261111`; do not treat this input as clearance or approval. No episode project secrets or receipts were committed.
 
 Repository documentation test: 12 tests, OK. Full default and extended acceptance not run; no merge attempted while Studio review is pending.
+
+Local status after documentation test includes untracked `TimeLedger_CHANNEL/`; preserve it, do not delete or commit it. No content inspection or episode use is inferred.
