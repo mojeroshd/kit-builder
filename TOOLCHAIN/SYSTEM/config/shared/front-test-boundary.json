@@ -22173,6 +22173,54 @@
       "reason": "Enforce bounded pre-topic metadata discovery without topic-gate bypass",
       "profile": "default_acceptance",
       "profile_reason": "Regression coverage for the pre-topic discovery route."
+    },
+    {
+      "id": "test_v31_topic_check_route.TopicCheckRoute.test_plan_bound_to_receipt_inputs_epoch_and_no_network",
+      "path": "tests/test_v31_topic_check_route.py",
+      "status": "active",
+      "reason": "Enforce topic receipt, exact plan, native quota, endpoint and no-retry boundaries",
+      "profile": "extended_active",
+      "profile_reason": "New focused regression coverage; preserve the accepted default identity set."
+    },
+    {
+      "id": "test_v31_topic_check_route.TopicCheckRoute.test_unbound_and_caption_or_retry_refused",
+      "path": "tests/test_v31_topic_check_route.py",
+      "status": "active",
+      "reason": "Enforce topic receipt, exact plan, native quota, endpoint and no-retry boundaries",
+      "profile": "extended_active",
+      "profile_reason": "New focused regression coverage; preserve the accepted default identity set."
+    },
+    {
+      "id": "test_v31_topic_check_route.TopicCheckRoute.test_dispatch_rechecks_and_refuses_unrelated_endpoints",
+      "path": "tests/test_v31_topic_check_route.py",
+      "status": "active",
+      "reason": "Enforce topic receipt, exact plan, native quota, endpoint and no-retry boundaries",
+      "profile": "extended_active",
+      "profile_reason": "New focused regression coverage; preserve the accepted default identity set."
+    },
+    {
+      "id": "test_v31_topic_check_route.TopicCheckRoute.test_one_dispatch_uses_project_cwd_and_never_retries",
+      "path": "tests/test_v31_topic_check_route.py",
+      "status": "active",
+      "reason": "Enforce topic receipt, exact plan, native quota, endpoint and no-retry boundaries",
+      "profile": "extended_active",
+      "profile_reason": "New focused regression coverage; preserve the accepted default identity set."
+    },
+    {
+      "id": "test_v31_topic_check_route.TopicCheckRoute.test_failed_run_keeps_attempt_and_blocks_retry",
+      "path": "tests/test_v31_topic_check_route.py",
+      "status": "active",
+      "reason": "Enforce topic receipt, exact plan, native quota, endpoint and no-retry boundaries",
+      "profile": "extended_active",
+      "profile_reason": "New focused regression coverage; preserve the accepted default identity set."
+    },
+    {
+      "id": "test_v31_topic_check_route.TopicCheckRoute.test_plan_needs_immutable_planner_record",
+      "path": "tests/test_v31_topic_check_route.py",
+      "status": "active",
+      "reason": "Enforce topic receipt, exact plan, native quota, endpoint and no-retry boundaries",
+      "profile": "extended_active",
+      "profile_reason": "New focused regression coverage; preserve the accepted default identity set."
     }
   ],
   "research_pytest_root": "tests/role_tests/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/tests",

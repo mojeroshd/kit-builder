@@ -35,7 +35,7 @@ def parser():
  q=s.add_parser('handoff');q.add_argument('project');q.add_argument('--out',required=True)
  q=s.add_parser('handoff-v31');q.add_argument('project');q.add_argument('--out',required=True);q.add_argument('--listening-receipt')
  q=s.add_parser('restore');q.add_argument('archive');q.add_argument('--into',required=True);q.add_argument('--overwrite',action='store_true');q.add_argument('--research-db')
- q=s.add_parser('research');q.add_argument('action',choices=['plan','v31-plan','discovery-plan','run','bind','status','reference']);q.add_argument('project');q.add_argument('--config');q.add_argument('--pack');q.add_argument('--topic-receipt');q.add_argument('--discovery-plan')
+ q=s.add_parser('research');q.add_argument('action',choices=['plan','v31-plan','discovery-plan','v31-topic-check-plan','v31-topic-check-run','run','bind','status','reference']);q.add_argument('project');q.add_argument('--config');q.add_argument('--pack');q.add_argument('--topic-receipt');q.add_argument('--discovery-plan');q.add_argument('--topics');q.add_argument('--output');q.add_argument('--topic-check-plan')
  q=s.add_parser('comments');q.add_argument('action',choices=['plan','v31-plan','manifest','run']);q.add_argument('project');q.add_argument('--topic-receipt');q.add_argument('--config');q.add_argument('--video-id');q.add_argument('--confirm-plan');q.add_argument('--max-requests',type=int,default=1);q.add_argument('--plans-index');q.add_argument('--total-requests',type=int);q.add_argument('--manifest-hash')
  q=s.add_parser('audio');q.add_argument('project');q.add_argument('action',choices=['export','auto-plan','auto-run','v31-plan','v31-run','intake','align','confirm','asr-plan','asr-run']);q.add_argument('--package',default='OWNER_AUDIO');q.add_argument('--message');q.add_argument('--results');q.add_argument('--all-pass',action='store_true');q.add_argument('--timing-report');q.add_argument('--asr-config');q.add_argument('--confirm-plan');q.add_argument('--route',choices=['gemini_tts_groq_whisper','owner_manual']);q.add_argument('--asr-max-requests',type=int,default=10)
  return p
@@ -128,6 +128,14 @@ def dispatch(a):
    require(a.plans_index and a.total_requests,'--plans-index and --total-requests required');return CC.manifest(root,a.plans_index,a.total_requests)
   require(a.confirm_plan,'--confirm-plan required');return S.finish_stage(root,'research',CC.run(root,a.confirm_plan,manifest_hash=a.manifest_hash,topic_receipt=a.topic_receipt))
  if a.cmd=='research':
+  if a.action=='v31-topic-check-plan':
+   require(a.topic_receipt and a.config and a.topics and a.output,'--topic-receipt, --config, --topics and --output required')
+   import v31_topic_check as TC
+   return S.finish_stage(root,'research',TC.plan(root,a.topic_receipt,a.config,a.topics,a.output))
+  if a.action=='v31-topic-check-run':
+   require(a.topic_receipt and a.topic_check_plan,'--topic-receipt and --topic-check-plan required')
+   import v31_topic_check as TC
+   return TC.run(root,a.topic_receipt,a.topic_check_plan)
   if a.action=='reference':
    from current_consent import accounting_reference
    return accounting_reference(root)
