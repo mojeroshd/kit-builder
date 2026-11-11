@@ -210,3 +210,15 @@ Scope: this replaces the competitor-video set recorded in the 2026-11-11 selecti
 > «این سه ویدیو جایگزین انتخاب قبلی شوند: W-Q9AOp2FW8، U1dpWiZoiJU و Iwz0fhJWN9Q. متن هر سه را با اسکریپت خودم می‌گیرم و می‌فرستم.»
 
 The owner subsequently supplied three associated VTT files and stated verbatim: “The three attached files are the owner-supplied transcripts for W-Q9AOp2FW8, U1dpWiZoiJU and Iwz0fhJWN9Q. Record them as owner_supplied under the 2026-11-08 standing transcript decision; do not ask about provenance again.” This states association and origin, not verified transcript completeness, factual correctness, provider permission or Text Lock.
+
+## 2026-11-11 — Routine resume authorization and test/topic-check decisions
+
+The actual owner reply in [this chat](https://app.notion.com/chat?t=415170b3b2798091bf8700a9e1731aff), verbatim:
+
+> «تصمیم ۱ و ۳ را تأیید می‌کنم. تصمیم ۲ را تأیید نمی‌کنم؛ آزمون‌ها دوباره با این معیار دسته‌بندی شوند: آیا کدی که هر آزمون بررسی می‌کند هنوز در مسیر فعلی کیت استفاده می‌شود؟»
+
+Decision 1 approved the previously shown standing routine authorization, verbatim:
+
+> «اجازه می‌دهم برای ادامهٔ کارهای این پروژه، از فایل راه‌اندازی ارسالی من فقط برای دریافت و فرستادن تغییرات دو مخزن کیت و استودیو با روش امن و موقت، و برای دریافت، بررسی صحت، بازیابی و افزودن نسخهٔ پشتیبان به انتشار خصوصی همان پروژه بدون بازنویسی، و ادغام شاخه‌ها پس از گذر آزمون‌ها و شرایط ثبت‌شده استفاده شود. این اجازه شامل فراخوانی سرویس‌ها، هزینه، تأیید مرحله‌ها، حذف آزمون‌ها یا انتشار عمومی نیست؛ پس از بازیابی، برای هر کاری که به رضایت نیاز دارد، اجازهٔ تازه لازم است.»
+
+Decision 3 approved the previously presented proposal: keyword matching selects candidates only; review their primary subject before counting, using the captured evidence and recomputing offline. Decision 2, retention pending a protection-equivalence review, was declined in favor of classifying each test by whether its code is used by the current kit route. No test deletion, episode work, provider call, gate approval or publication is authorized by these decisions. The owner subsequently directed that frozen EP2 producer code remains kept and the episode and FCIC re-read are paused.

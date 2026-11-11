@@ -33,7 +33,7 @@ Use this after the ordered readings in [Advisor entry](ADVISOR_START.md); this i
 
 ## New chat resume
 
-Copy the template below into a new Kit Builder chat and replace bracketed placeholders with actual recorded values. Attach the setup token and every owner-supplied file named by the task ledger's Resume here. The routine authorization wording is a proposal until the owner actually approves it; no prior gate or provider consent carries across restore.
+Copy the template below into a new Kit Builder chat and replace bracketed placeholders with actual recorded values. Attach the setup token and every owner-supplied file named by the task ledger's Resume here. Routine non-gate operations are authorized within the scope in [the owner decision](DECISIONS.md#2026-11-11--routine-resume-authorization-and-testtopic-check-decisions); no prior gate or provider consent carries across restore.
 
 ```text
 Kit Builder — resume [TASK / STEP], do not restart and do not use a GitHub connector.
