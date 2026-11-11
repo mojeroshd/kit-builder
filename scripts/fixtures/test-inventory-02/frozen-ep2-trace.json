@@ -1,0 +1,1422 @@
+{
+  "scope": "Functions actually observed in one existing offline EP2 acceptance rebuild; absence is not proof of non-use",
+  "rebuild_status": "PASS",
+  "calls": [
+    {
+      "path": "<frozen _collections_abc>",
+      "function": "__contains__"
+    },
+    {
+      "path": "<frozen _collections_abc>",
+      "function": "__iter__"
+    },
+    {
+      "path": "<frozen _collections_abc>",
+      "function": "__subclasshook__"
+    },
+    {
+      "path": "<frozen _collections_abc>",
+      "function": "_check_methods"
+    },
+    {
+      "path": "<frozen _collections_abc>",
+      "function": "clear"
+    },
+    {
+      "path": "<frozen _collections_abc>",
+      "function": "get"
+    },
+    {
+      "path": "<frozen abc>",
+      "function": "__instancecheck__"
+    },
+    {
+      "path": "<frozen abc>",
+      "function": "__new__"
+    },
+    {
+      "path": "<frozen abc>",
+      "function": "__subclasscheck__"
+    },
+    {
+      "path": "<frozen abc>",
+      "function": "abstractmethod"
+    },
+    {
+      "path": "<frozen abc>",
+      "function": "register"
+    },
+    {
+      "path": "<frozen codecs>",
+      "function": "__init__"
+    },
+    {
+      "path": "<frozen codecs>",
+      "function": "__new__"
+    },
+    {
+      "path": "<frozen codecs>",
+      "function": "decode"
+    },
+    {
+      "path": "<frozen codecs>",
+      "function": "make_identity_dict"
+    },
+    {
+      "path": "<frozen genericpath>",
+      "function": "exists"
+    },
+    {
+      "path": "<frozen genericpath>",
+      "function": "isdir"
+    },
+    {
+      "path": "<frozen genericpath>",
+      "function": "isfile"
+    },
+    {
+      "path": "<frozen genericpath>",
+      "function": "samefile"
+    },
+    {
+      "path": "<frozen genericpath>",
+      "function": "samestat"
+    },
+    {
+      "path": "<frozen importlib._bootstrap>",
+      "function": "__enter__"
+    },
+    {
+      "path": "<frozen importlib._bootstrap>",
+      "function": "__exit__"
+    },
+    {
+      "path": "<frozen importlib._bootstrap>",
+      "function": "__init__"
+    },
+    {
+      "path": "<frozen importlib._bootstrap>",
+      "function": "__new__"
+    },
+    {
+      "path": "<frozen importlib._bootstrap>",
+      "function": "_call_with_frames_removed"
+    },
+    {
+      "path": "<frozen importlib._bootstrap>",
+      "function": "_find_and_load"
+    },
+    {
+      "path": "<frozen importlib._bootstrap>",
+      "function": "_find_and_load_unlocked"
+    },
+    {
+      "path": "<frozen importlib._bootstrap>",
+      "function": "_find_spec"
+    },
+    {
+      "path": "<frozen importlib._bootstrap>",
+      "function": "_get_module_lock"
+    },
+    {
+      "path": "<frozen importlib._bootstrap>",
+      "function": "_handle_fromlist"
+    },
+    {
+      "path": "<frozen importlib._bootstrap>",
+      "function": "_init_module_attrs"
+    },
+    {
+      "path": "<frozen importlib._bootstrap>",
+      "function": "_load_unlocked"
+    },
+    {
+      "path": "<frozen importlib._bootstrap>",
+      "function": "_lock_unlock_module"
+    },
+    {
+      "path": "<frozen importlib._bootstrap>",
+      "function": "_new_module"
+    },
+    {
+      "path": "<frozen importlib._bootstrap>",
+      "function": "_requires_builtin_wrapper"
+    },
+    {
+      "path": "<frozen importlib._bootstrap>",
+      "function": "_resolve_filename"
+    },
+    {
+      "path": "<frozen importlib._bootstrap>",
+      "function": "_verbose_message"
+    },
+    {
+      "path": "<frozen importlib._bootstrap>",
+      "function": "acquire"
+    },
+    {
+      "path": "<frozen importlib._bootstrap>",
+      "function": "cached"
+    },
+    {
+      "path": "<frozen importlib._bootstrap>",
+      "function": "cb"
+    },
+    {
+      "path": "<frozen importlib._bootstrap>",
+      "function": "create_module"
+    },
+    {
+      "path": "<frozen importlib._bootstrap>",
+      "function": "exec_module"
+    },
+    {
+      "path": "<frozen importlib._bootstrap>",
+      "function": "find_spec"
+    },
+    {
+      "path": "<frozen importlib._bootstrap>",
+      "function": "has_location"
+    },
+    {
+      "path": "<frozen importlib._bootstrap>",
+      "function": "is_package"
+    },
+    {
+      "path": "<frozen importlib._bootstrap>",
+      "function": "module_from_spec"
+    },
+    {
+      "path": "<frozen importlib._bootstrap>",
+      "function": "parent"
+    },
+    {
+      "path": "<frozen importlib._bootstrap>",
+      "function": "release"
+    },
+    {
+      "path": "<frozen importlib._bootstrap>",
+      "function": "remove"
+    },
+    {
+      "path": "<frozen importlib._bootstrap>",
+      "function": "setdefault"
+    },
+    {
+      "path": "<frozen importlib._bootstrap>",
+      "function": "spec_from_loader"
+    },
+    {
+      "path": "<frozen importlib._bootstrap_external>",
+      "function": "<genexpr>"
+    },
+    {
+      "path": "<frozen importlib._bootstrap_external>",
+      "function": "__init__"
+    },
+    {
+      "path": "<frozen importlib._bootstrap_external>",
+      "function": "_check_name_wrapper"
+    },
+    {
+      "path": "<frozen importlib._bootstrap_external>",
+      "function": "_classify_pyc"
+    },
+    {
+      "path": "<frozen importlib._bootstrap_external>",
+      "function": "_compile_bytecode"
+    },
+    {
+      "path": "<frozen importlib._bootstrap_external>",
+      "function": "_fill_cache"
+    },
+    {
+      "path": "<frozen importlib._bootstrap_external>",
+      "function": "_get_cached"
+    },
+    {
+      "path": "<frozen importlib._bootstrap_external>",
+      "function": "_get_spec"
+    },
+    {
+      "path": "<frozen importlib._bootstrap_external>",
+      "function": "_get_supported_file_loaders"
+    },
+    {
+      "path": "<frozen importlib._bootstrap_external>",
+      "function": "_path_abspath"
+    },
+    {
+      "path": "<frozen importlib._bootstrap_external>",
+      "function": "_path_hooks"
+    },
+    {
+      "path": "<frozen importlib._bootstrap_external>",
+      "function": "_path_importer_cache"
+    },
+    {
+      "path": "<frozen importlib._bootstrap_external>",
+      "function": "_path_is_mode_type"
+    },
+    {
+      "path": "<frozen importlib._bootstrap_external>",
+      "function": "_path_isabs"
+    },
+    {
+      "path": "<frozen importlib._bootstrap_external>",
+      "function": "_path_isdir"
+    },
+    {
+      "path": "<frozen importlib._bootstrap_external>",
+      "function": "_path_isfile"
+    },
+    {
+      "path": "<frozen importlib._bootstrap_external>",
+      "function": "_path_join"
+    },
+    {
+      "path": "<frozen importlib._bootstrap_external>",
+      "function": "_path_split"
+    },
+    {
+      "path": "<frozen importlib._bootstrap_external>",
+      "function": "_path_stat"
+    },
+    {
+      "path": "<frozen importlib._bootstrap_external>",
+      "function": "_relax_case"
+    },
+    {
+      "path": "<frozen importlib._bootstrap_external>",
+      "function": "_unpack_uint32"
+    },
+    {
+      "path": "<frozen importlib._bootstrap_external>",
+      "function": "_validate_timestamp_pyc"
+    },
+    {
+      "path": "<frozen importlib._bootstrap_external>",
+      "function": "cache_from_source"
+    },
+    {
+      "path": "<frozen importlib._bootstrap_external>",
+      "function": "create_module"
+    },
+    {
+      "path": "<frozen importlib._bootstrap_external>",
+      "function": "exec_module"
+    },
+    {
+      "path": "<frozen importlib._bootstrap_external>",
+      "function": "find_spec"
+    },
+    {
+      "path": "<frozen importlib._bootstrap_external>",
+      "function": "get_code"
+    },
+    {
+      "path": "<frozen importlib._bootstrap_external>",
+      "function": "get_data"
+    },
+    {
+      "path": "<frozen importlib._bootstrap_external>",
+      "function": "get_filename"
+    },
+    {
+      "path": "<frozen importlib._bootstrap_external>",
+      "function": "is_package"
+    },
+    {
+      "path": "<frozen importlib._bootstrap_external>",
+      "function": "path_hook_for_FileFinder"
+    },
+    {
+      "path": "<frozen importlib._bootstrap_external>",
+      "function": "path_stats"
+    },
+    {
+      "path": "<frozen importlib._bootstrap_external>",
+      "function": "source_to_code"
+    },
+    {
+      "path": "<frozen importlib._bootstrap_external>",
+      "function": "spec_from_file_location"
+    },
+    {
+      "path": "<frozen importlib.machinery>",
+      "function": "<module>"
+    },
+    {
+      "path": "<frozen os>",
+      "function": "__getitem__"
+    },
+    {
+      "path": "<frozen os>",
+      "function": "__subclasshook__"
+    },
+    {
+      "path": "<frozen os>",
+      "function": "decode"
+    },
+    {
+      "path": "<frozen os>",
+      "function": "encode"
+    },
+    {
+      "path": "<frozen os>",
+      "function": "fdopen"
+    },
+    {
+      "path": "<frozen os>",
+      "function": "fsdecode"
+    },
+    {
+      "path": "<frozen os>",
+      "function": "fsencode"
+    },
+    {
+      "path": "<frozen os>",
+      "function": "getenv"
+    },
+    {
+      "path": "<frozen os>",
+      "function": "makedirs"
+    },
+    {
+      "path": "<frozen posixpath>",
+      "function": "_get_sep"
+    },
+    {
+      "path": "<frozen posixpath>",
+      "function": "abspath"
+    },
+    {
+      "path": "<frozen posixpath>",
+      "function": "basename"
+    },
+    {
+      "path": "<frozen posixpath>",
+      "function": "dirname"
+    },
+    {
+      "path": "<frozen posixpath>",
+      "function": "expanduser"
+    },
+    {
+      "path": "<frozen posixpath>",
+      "function": "join"
+    },
+    {
+      "path": "<frozen posixpath>",
+      "function": "normcase"
+    },
+    {
+      "path": "<frozen posixpath>",
+      "function": "realpath"
+    },
+    {
+      "path": "<frozen posixpath>",
+      "function": "split"
+    },
+    {
+      "path": "<frozen posixpath>",
+      "function": "splitdrive"
+    },
+    {
+      "path": "<frozen zipimport>",
+      "function": "__init__"
+    },
+    {
+      "path": "<string>",
+      "function": "<lambda>"
+    },
+    {
+      "path": "<string>",
+      "function": "<module>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/acceptance_rebuild.py",
+      "function": "<genexpr>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/acceptance_rebuild.py",
+      "function": "<lambda>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/acceptance_rebuild.py",
+      "function": "main"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/adaptive_duration.py",
+      "function": "<genexpr>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/adaptive_duration.py",
+      "function": "<lambda>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/adaptive_duration.py",
+      "function": "<module>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/adaptive_duration.py",
+      "function": "load"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/adaptive_duration.py",
+      "function": "need"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/adaptive_duration.py",
+      "function": "number"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/adaptive_duration.py",
+      "function": "parser"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/adaptive_duration.py",
+      "function": "plan_path"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/adaptive_duration.py",
+      "function": "policy"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/adaptive_duration.py",
+      "function": "reference"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/adaptive_duration.py",
+      "function": "text"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/adaptive_duration.py",
+      "function": "validate"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/artifact_security.py",
+      "function": "<module>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/audioflow/__init__.py",
+      "function": "<module>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/audioflow/core.py",
+      "function": "<lambda>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/audioflow/core.py",
+      "function": "<module>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/audioflow/core.py",
+      "function": "Blocked"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/audioflow/core.py",
+      "function": "file_sha"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/audioflow/owner_audio.py",
+      "function": "<module>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/audioflow/owner_audio.py",
+      "function": "_parser"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/audioflow/owner_audio.py",
+      "function": "_verify_text_lock"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/audioflow/spoken.py",
+      "function": "<genexpr>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/audioflow/spoken.py",
+      "function": "<lambda>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/audioflow/spoken.py",
+      "function": "<module>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/audioflow/spoken.py",
+      "function": "_alias_matches"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/audioflow/spoken.py",
+      "function": "_cardinal"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/audioflow/spoken.py",
+      "function": "_currency"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/audioflow/spoken.py",
+      "function": "_fold"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/audioflow/spoken.py",
+      "function": "_year"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/audioflow/spoken.py",
+      "function": "amount"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/audioflow/spoken.py",
+      "function": "cardinal"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/audioflow/spoken.py",
+      "function": "compare_tokens"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/audioflow/spoken.py",
+      "function": "convert"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/audioflow/spoken.py",
+      "function": "free"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/audioflow/spoken.py",
+      "function": "three"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/audioflow/spoken.py",
+      "function": "two"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/audioflow/spoken.py",
+      "function": "year"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/audioflow/tolerant.py",
+      "function": "<module>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/audioflow/tolerant.py",
+      "function": "heard_tokens"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/audioflow/tolerant.py",
+      "function": "script_tokens"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/checkpoint_safety.py",
+      "function": "<genexpr>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/checkpoint_safety.py",
+      "function": "<module>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/checkpoint_safety.py",
+      "function": "private"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/checkpoint_safety.py",
+      "function": "screen_bytes"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/checkpoint_safety.py",
+      "function": "screen_json"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/current_consent.py",
+      "function": "<genexpr>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/current_consent.py",
+      "function": "<lambda>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/current_consent.py",
+      "function": "<module>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/current_consent.py",
+      "function": "accounting_reference"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/current_consent.py",
+      "function": "allowed"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/current_consent.py",
+      "function": "canonical"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/current_consent.py",
+      "function": "editorial_exception"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/current_consent.py",
+      "function": "pairs"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/current_consent.py",
+      "function": "project"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/current_consent.py",
+      "function": "read"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/current_consent.py",
+      "function": "registry"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/current_consent.py",
+      "function": "verify"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/directing_inputs.py",
+      "function": "<genexpr>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/directing_inputs.py",
+      "function": "<module>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/directing_inputs.py",
+      "function": "anchor_range"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/directing_inputs.py",
+      "function": "bundle_bindings"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/directing_inputs.py",
+      "function": "catalog_entries"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/directing_inputs.py",
+      "function": "decode"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/directing_inputs.py",
+      "function": "lexical_map"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/directing_inputs.py",
+      "function": "need"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/directing_inputs.py",
+      "function": "number"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/directing_inputs.py",
+      "function": "numeric_mentions"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/directing_inputs.py",
+      "function": "pairs"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/directing_inputs.py",
+      "function": "quantity_covers"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/directing_inputs.py",
+      "function": "sha"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/directing_inputs.py",
+      "function": "tokens"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/directing_inputs.py",
+      "function": "validate"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/directing_inputs.py",
+      "function": "validate_payload"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/evidence_tools.py",
+      "function": "<genexpr>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/evidence_tools.py",
+      "function": "<module>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/evidence_tools.py",
+      "function": "validate_artifact_name"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/evidence_tools.py",
+      "function": "validate_member_names"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_audio.py",
+      "function": "<genexpr>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_audio.py",
+      "function": "<module>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_audio.py",
+      "function": "validate_span_shots"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_common.py",
+      "function": "<genexpr>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_common.py",
+      "function": "atomic"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_common.py",
+      "function": "decode"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_common.py",
+      "function": "encode"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_common.py",
+      "function": "load"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_common.py",
+      "function": "pairs"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_common.py",
+      "function": "project"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_common.py",
+      "function": "require"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_common.py",
+      "function": "safe"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_common.py",
+      "function": "sha"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v2.py",
+      "function": "<genexpr>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v2.py",
+      "function": "<lambda>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v2.py",
+      "function": "__init__"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v2.py",
+      "function": "_assemble"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v2.py",
+      "function": "assemble"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v2.py",
+      "function": "assert_clock"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v2.py",
+      "function": "canonical"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v2.py",
+      "function": "decode"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v2.py",
+      "function": "export"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v2.py",
+      "function": "gap"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v2.py",
+      "function": "no_replace_rename"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v2.py",
+      "function": "norm"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v2.py",
+      "function": "number"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v2.py",
+      "function": "obj"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v2.py",
+      "function": "path"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v2.py",
+      "function": "read"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v2.py",
+      "function": "recheck"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v2.py",
+      "function": "relative"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v2.py",
+      "function": "require"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v2.py",
+      "function": "sha"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v2.py",
+      "function": "split"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v2.py",
+      "function": "strict_pairs"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v2.py",
+      "function": "unpack_ledger"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v2.py",
+      "function": "validate_visual_intents"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v2.py",
+      "function": "verify_bundle"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v2.py",
+      "function": "visual_intents"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v2.py",
+      "function": "write_zip"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_quantities.py",
+      "function": "<genexpr>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_quantities.py",
+      "function": "<lambda>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_quantities.py",
+      "function": "<module>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_quantities.py",
+      "function": "candidates"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_quantities.py",
+      "function": "validate_claims"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_research.py",
+      "function": "<module>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_research.py",
+      "function": "require_research"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_safety.py",
+      "function": "<lambda>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_safety.py",
+      "function": "check"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_safety.py",
+      "function": "doctor"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_safety.py",
+      "function": "dry_run_check_consent"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_safety.py",
+      "function": "grant_check"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_safety.py",
+      "function": "locked"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_safety.py",
+      "function": "new_epoch"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_safety.py",
+      "function": "require_consent"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_text.py",
+      "function": "<genexpr>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_text.py",
+      "function": "<module>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_text.py",
+      "function": "assess"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_text.py",
+      "function": "clean"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_text.py",
+      "function": "current"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_text.py",
+      "function": "duration_preflight"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_text.py",
+      "function": "fail"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_text.py",
+      "function": "ledger"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_text.py",
+      "function": "parser"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_text.py",
+      "function": "projection"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_text.py",
+      "function": "receipt"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_text.py",
+      "function": "render"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_text.py",
+      "function": "require_lock"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_text.py",
+      "function": "short_spans"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_text.py",
+      "function": "validate_packet"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_text.py",
+      "function": "verify_projection"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_text.py",
+      "function": "verify_review"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/front_text.py",
+      "function": "warn"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/handoff_contract.py",
+      "function": "<genexpr>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/handoff_contract.py",
+      "function": "<lambda>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/handoff_contract.py",
+      "function": "<module>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/handoff_contract.py",
+      "function": "validate"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/handoff_history.py",
+      "function": "<module>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/handoff_history.py",
+      "function": "compare"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/handoff_history.py",
+      "function": "digest"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/handoff_history.py",
+      "function": "json_diff"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/locked_setup.py",
+      "function": "<genexpr>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/locked_setup.py",
+      "function": "<module>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/locked_setup.py",
+      "function": "plain"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/owner_state.py",
+      "function": "<module>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/owner_state.py",
+      "function": "registry_row"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/production/parse.py",
+      "function": "<genexpr>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/production/parse.py",
+      "function": "<lambda>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/production/parse.py",
+      "function": "<module>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/production/parse.py",
+      "function": "LimitsError"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/production/parse.py",
+      "function": "Script"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/production/parse.py",
+      "function": "__init__"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/production/parse.py",
+      "function": "_protect_abbreviations"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/production/parse.py",
+      "function": "_restore_abbreviations"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/production/parse.py",
+      "function": "chunks"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/production/parse.py",
+      "function": "clean"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/production/parse.py",
+      "function": "count_words"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/production/parse.py",
+      "function": "header_fields"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/production/parse.py",
+      "function": "read_script"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/production/parse.py",
+      "function": "sentences"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/production/parse.py",
+      "function": "spoken_fingerprint"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/production/parse.py",
+      "function": "spoken_stream"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/production/parse.py",
+      "function": "strip_markdown"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/production/parse.py",
+      "function": "tokens"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/project_workflow.py",
+      "function": "<module>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/project_workflow.py",
+      "function": "safe"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/research_stage.py",
+      "function": "<genexpr>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/research_stage.py",
+      "function": "<lambda>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/research_stage.py",
+      "function": "<module>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/research_stage.py",
+      "function": "clock"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/research_stage.py",
+      "function": "evaluate"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/research_stage.py",
+      "function": "need"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/research_stage.py",
+      "function": "norm"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/research_stage.py",
+      "function": "obj"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/research_stage.py",
+      "function": "raw_file"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/research_stage.py",
+      "function": "reference"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/research_stage.py",
+      "function": "refs"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/research_stage.py",
+      "function": "result"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/research_stage.py",
+      "function": "subtitles"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/research_stage.py",
+      "function": "text"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/research_stage.py",
+      "function": "video"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/review_domain.py",
+      "function": "<module>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/review_domain.py",
+      "function": "check_project"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/runtime_env.py",
+      "function": "<module>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/runtime_env.py",
+      "function": "canonical_root"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/script_locks.py",
+      "function": "<genexpr>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/script_locks.py",
+      "function": "<module>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/script_locks.py",
+      "function": "content_sha"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/script_locks.py",
+      "function": "local"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/script_locks.py",
+      "function": "sha"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/script_locks.py",
+      "function": "text_lock"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/workflow_state.py",
+      "function": "<lambda>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/workflow_state.py",
+      "function": "<module>"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/workflow_state.py",
+      "function": "_seal"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/workflow_state.py",
+      "function": "canonical"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/workflow_state.py",
+      "function": "read"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/workflow_state.py",
+      "function": "sha_file"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/workflow_state.py",
+      "function": "state_path"
+    },
+    {
+      "path": "TOOLCHAIN/SYSTEM/scripts/python/workflow_state.py",
+      "function": "verify"
+    },
+    {
+      "path": "TOOLCHAIN/tests/fixture_support.py",
+      "function": "<module>"
+    },
+    {
+      "path": "TOOLCHAIN/tests/fixture_support.py",
+      "function": "copy_project"
+    },
+    {
+      "path": "TOOLCHAIN/tests/fixture_support.py",
+      "function": "frozen_ep2_research"
+    },
+    {
+      "path": "tests/fixtures/frozen-code/ep2-research-bridge.py.txt",
+      "function": "<genexpr>"
+    },
+    {
+      "path": "tests/fixtures/frozen-code/ep2-research-bridge.py.txt",
+      "function": "<lambda>"
+    },
+    {
+      "path": "tests/fixtures/frozen-code/ep2-research-bridge.py.txt",
+      "function": "<module>"
+    },
+    {
+      "path": "tests/fixtures/frozen-code/ep2-research-bridge.py.txt",
+      "function": "csv_rows"
+    },
+    {
+      "path": "tests/fixtures/frozen-code/ep2-research-bridge.py.txt",
+      "function": "digest"
+    },
+    {
+      "path": "tests/fixtures/frozen-code/ep2-research-bridge.py.txt",
+      "function": "editorial_permission"
+    },
+    {
+      "path": "tests/fixtures/frozen-code/ep2-research-bridge.py.txt",
+      "function": "evidence_status"
+    },
+    {
+      "path": "tests/fixtures/frozen-code/ep2-research-bridge.py.txt",
+      "function": "footer"
+    },
+    {
+      "path": "tests/fixtures/frozen-code/ep2-research-bridge.py.txt",
+      "function": "inspect_pack"
+    },
+    {
+      "path": "tests/fixtures/frozen-code/ep2-research-bridge.py.txt",
+      "function": "inspect_payload"
+    },
+    {
+      "path": "tests/fixtures/frozen-code/ep2-research-bridge.py.txt",
+      "function": "need"
+    },
+    {
+      "path": "tests/fixtures/frozen-code/ep2-research-bridge.py.txt",
+      "function": "pairs"
+    },
+    {
+      "path": "tests/fixtures/frozen-code/ep2-research-bridge.py.txt",
+      "function": "refs"
+    },
+    {
+      "path": "tests/fixtures/frozen-code/ep2-research-bridge.py.txt",
+      "function": "review"
+    },
+    {
+      "path": "tests/fixtures/frozen-code/ep2-research-bridge.py.txt",
+      "function": "section"
+    },
+    {
+      "path": "tests/fixtures/frozen-code/ep2-research-bridge.py.txt",
+      "function": "strict_json"
+    },
+    {
+      "path": "tests/fixtures/frozen-code/ep2-research-bridge.py.txt",
+      "function": "supported"
+    },
+    {
+      "path": "tests/fixtures/frozen-code/ep2-research-bridge.py.txt",
+      "function": "text"
+    },
+    {
+      "path": "tests/fixtures/frozen-code/ep2-research-bridge.py.txt",
+      "function": "unique"
+    },
+    {
+      "path": "tests/fixtures/frozen-code/ep2-research-bridge.py.txt",
+      "function": "validate_decision"
+    },
+    {
+      "path": "tests/fixtures/frozen-code/ep2-research-bridge.py.txt",
+      "function": "validate_native_transfer"
+    },
+    {
+      "path": "tests/fixtures/frozen-code/ep2-research-bridge.py.txt",
+      "function": "validate_selection"
+    },
+    {
+      "path": "tests/fixtures/frozen-code/ep2-research-bridge.py.txt",
+      "function": "validate_story"
+    },
+    {
+      "path": "tests/fixtures/frozen-code/ep2-research-bridge.py.txt",
+      "function": "validation_header"
+    }
+  ]
+}
