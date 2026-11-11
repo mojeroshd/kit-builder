@@ -228,3 +228,9 @@ Decision 3 approved the previously presented proposal: keyword matching selects 
 Scope: the twelve recorded off-topic calls in the offline 2008 topic-check recount, including the borderline present-day comparison. This accepts the metadata-based calls; it is not transcript verification, a new episode angle, a production gate approval, or permission for provider calls. The actual owner message in [this chat]([REDACTED]/chat?t=415170b3b2798091bf8700a9e1731aff), verbatim:
 
 > «فهرست ۱۲ ویدیوی کنارگذاشته را قبول دارم؛ مورد مرزیِ مقایسهٔ امروز با ۲۰۰۸ هم کنار بماند.»
+
+## 2026-11-11 — Standing duration and presentation; 2008 question and topic choice
+
+Scope: standing duration and presentation; the next episode's question; and topic choice, where the absence of a proven audience gap no longer independently disqualifies a topic if proven demand and a clear differentiated promise exist. This supersedes the hard audience-gap requirement in topic choice. It is not Text Lock, fresh provider consent, permission for paid calls, retries, caption downloads or publication. The owner's actual message in [this chat](https://app.notion.com/chat?t=41505dc66def80ee8f5200a9c6fd7b06), verbatim:
+
+> «تصمیم ثابت: مدت هر ویدیو ۹ تا ۱۰ دقیقه است و ارائه باید در سطح تجاری باشد: موشن‌گرافیک، تایپوگرافی، حرکت دوربین، ترنزیشن و افکت‌های صوتی و تصویری جذاب. ویدیوی بعدی به یک سؤال جواب می‌دهد: اگر سقوط ۲۰۰۸ را درست پیش‌بینی می‌کردی، چرا باز هم ممکن بود ورشکست شوی؟ از این به بعد نبودِ شکاف اثبات‌شده دلیل رد موضوع نیست؛ تقاضای ثابت‌شده و یک وعدهٔ روشن و متفاوت کافی است.»
