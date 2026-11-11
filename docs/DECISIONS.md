@@ -240,3 +240,9 @@ Scope: the twelve recorded off-topic calls in the offline 2008 topic-check recou
 Scope: standing duration and presentation; the next episode's question; and topic choice, where the absence of a proven audience gap no longer independently disqualifies a topic if proven demand and a clear differentiated promise exist. This supersedes the hard audience-gap requirement in topic choice. It is not Text Lock, fresh provider consent, permission for paid calls, retries, caption downloads or publication. The owner's actual message in [this chat](https://app.notion.com/chat?t=41505dc66def80ee8f5200a9c6fd7b06), verbatim:
 
 > «تصمیم ثابت: مدت هر ویدیو ۹ تا ۱۰ دقیقه است و ارائه باید در سطح تجاری باشد: موشن‌گرافیک، تایپوگرافی، حرکت دوربین، ترنزیشن و افکت‌های صوتی و تصویری جذاب. ویدیوی بعدی به یک سؤال جواب می‌دهد: اگر سقوط ۲۰۰۸ را درست پیش‌بینی می‌کردی، چرا باز هم ممکن بود ورشکست شوی؟ از این به بعد نبودِ شکاف اثبات‌شده دلیل رد موضوع نیست؛ تقاضای ثابت‌شده و یک وعدهٔ روشن و متفاوت کافی است.»
+
+## 2026-11-11 — General impossible ASR timestamp rule
+
+Scope: the owner approved the general rule below for all episodes; no new provider request, narration change, gate acceptance or publication is implied. Actual owner message, [this chat](https://app.notion.com/chat?t=41583aada13b80a7875100a98fcbc6a7):
+
+> «تأیید می‌کنم: کلمه‌ای که زمان شروعش غیرممکن است، یعنی بعد از پایان صدا یا بیش از یک‌سوم ثانیه قبل از کلمهٔ قبلی، در هم‌ترازی کنار گذاشته و ثبت شود و جزو پوشش حساب نشود؛ بقیهٔ بررسی‌ها و شنیدن من بدون تغییر می‌ماند. این قانون برای همهٔ اپیزودهاست.»
