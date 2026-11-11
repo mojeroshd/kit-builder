@@ -5,7 +5,7 @@ from pathlib import Path
 import copy,hashlib,json,os,shutil,sys,tempfile,unittest,zipfile
 ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT/'SYSTEM/scripts/python'),str(ROOT)]
-from fixture_support import FIXTURES, project_fixture
+from fixture_support import FIXTURES, project_fixture, frozen_ep2_research
 import directing_inputs as D
 import front_handoff_v2 as H
 
@@ -180,7 +180,8 @@ class EP2Directing(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.ep=project_fixture('ep2');pj=json.loads((cls.ep/'PROJECT.json').read_text());cls.ledger=pj['front_handoff_ledger']['file']
-        cls.rs,cls.payload,cls.manifest=H.assemble(cls.ep,cls.ledger)
+        with frozen_ep2_research(cls.ep):
+            cls.rs,cls.payload,cls.manifest=H.assemble(cls.ep,cls.ledger)
     def test_all_81_shots_23_boards_163_labels(self):
         r=D.validate_payload(self.payload);self.assertEqual((r['shots'],r['boards'],r['labels'],r['missing_plates']),(81,23,163,2));self.assertEqual(len(r['warnings']),1)
     def test_owner_three_labels_exception_is_exact(self):
@@ -210,7 +211,7 @@ class EP2Directing(unittest.TestCase):
         def read(rs,name):
             if name=='DIRECTING_INPUTS.json':raise ValueError('Missing directing source')
             return original(rs,name)
-        with patch.object(H.ReadSet,'read',read),self.assertRaisesRegex(ValueError,'Missing directing source'):H.assemble(self.ep,self.ledger)
+        with frozen_ep2_research(self.ep),patch.object(H.ReadSet,'read',read),self.assertRaisesRegex(ValueError,'Missing directing source'):H.assemble(self.ep,self.ledger)
     def test_invalid_sidecar_blocks_before_publication(self):
         p=dict(self.payload);d=json.loads(p['directing_inputs.json']);d['shots'][0]['labels'][0]['text']='invented words';p['directing_inputs.json']=H.canonical(d)
         with self.assertRaises(ValueError):D.validate_payload(p)

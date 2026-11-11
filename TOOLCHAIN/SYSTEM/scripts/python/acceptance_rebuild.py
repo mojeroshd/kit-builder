@@ -28,15 +28,18 @@ def main():
         project = base/'EP2'
         # The only writes and dry-run grant are in this disposable saved-input copy.
         sys.path.insert(0, str(ROOT/'tests'))
-        from fixture_support import FIXTURES, copy_project
+        from fixture_support import FIXTURES, copy_project, frozen_ep2_research
         copy_project('ep2', project)
         safety.new_epoch(project)
         safety.dry_run_check_consent(project, OWNER_MESSAGE, OWNER_INTENT)
-        doctor = safety.doctor(project)
-        if doctor['status'] != 'DRY_RUN_CHECK_PASS':
-            raise ValueError('Offline handoff doctor blocked: ' + json.dumps(doctor['missing']))
-        current = safety.project(project)
-        result = handoff.export(project, base/'output', current['front_handoff_ledger']['file'])
+        # Reproduce the approved historical producer only, never admit this
+        # historical verifier to an ordinary project or provider operation.
+        with frozen_ep2_research(project):
+            doctor = safety.doctor(project)
+            if doctor['status'] != 'DRY_RUN_CHECK_PASS':
+                raise ValueError('Offline handoff doctor blocked: ' + json.dumps(doctor['missing']))
+            current = safety.project(project)
+            result = handoff.export(project, base/'output', current['front_handoff_ledger']['file'])
         archive = Path(result['archive'])
         digest = hashlib.sha256()
         with archive.open('rb') as f:

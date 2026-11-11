@@ -5,7 +5,7 @@ from pathlib import Path
 import copy,json,os,sys,tempfile,unittest,zipfile,sqlite3,subprocess,contextlib
 from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1];sys.path[:0]=[str(ROOT),str(ROOT/'tests'),str(ROOT/'SYSTEM/scripts/python')]
-from fixture_support import project_fixture
+from fixture_support import project_fixture, frozen_ep2_research
 from SYSTEM.tests.regression_fixtures import test_state
 test_state()
 import front_common as C,front_cli as CLI,front_quantities as Q,front_text as T,front_safety as S,front_research as R
@@ -364,14 +364,24 @@ class FrontM2(unittest.TestCase):
   original=project_fixture('ep2');self.assertTrue(original.is_dir(),'EP2 fixture required')
   moved=self.base/'different-location'/'EPISODE_2';shutil.copytree(original,moved)
   S.new_epoch(moved);S.restore_check_consent(moved,'SYNTHETIC TEST ONLY','TEST-ONLY:restore')
-  self.assertEqual(S.doctor(moved)['status'],'RESTORE_CHECK_PASS')
-  with self.assertRaisesRegex(ValueError,'does not authorize operations'):S.require_consent(moved)
-  c=C.project(moved)
-  for relative in (c['authoritative']['script']['file'],'audio/owner/narration_master.wav'):
-   path=moved/relative;raw=path.read_bytes();path.write_bytes(bytes([raw[0]^1])+raw[1:])
-   try:self.assertEqual(S.doctor(moved)['status'],'BLOCKED',relative)
-   finally:path.write_bytes(raw)
-  self.assertEqual(S.doctor(moved)['status'],'RESTORE_CHECK_PASS')
+  # Ordinary runtime must reject the witness-free old packet under today's rule.
+  self.assertEqual(S.doctor(moved)['status'],'BLOCKED')
+  with frozen_ep2_research(moved):
+   self.assertEqual(S.doctor(moved)['status'],'RESTORE_CHECK_PASS')
+   with self.assertRaisesRegex(ValueError,'does not authorize operations'):S.require_consent(moved)
+   c=C.project(moved)
+   for relative in (c['authoritative']['script']['file'],'audio/owner/narration_master.wav'):
+    path=moved/relative;raw=path.read_bytes();path.write_bytes(bytes([raw[0]^1])+raw[1:])
+    try:self.assertEqual(S.doctor(moved)['status'],'BLOCKED',relative)
+    finally:path.write_bytes(raw)
+   self.assertEqual(S.doctor(moved)['status'],'RESTORE_CHECK_PASS')
+  self.assertEqual(S.doctor(moved)['status'],'BLOCKED')
+  # The historical-only context refuses any other packet reference.
+  project_file=moved/'PROJECT.json';raw=project_file.read_bytes();changed=json.loads(raw);changed['front_research']['sha256']='0'*64;project_file.write_bytes(C.encode(changed))
+  try:
+   with self.assertRaisesRegex(ValueError,'historical replay refused'):
+    with frozen_ep2_research(moved):pass
+  finally:project_file.write_bytes(raw)
  def test_structured_ledger_schema_and_semantic_validator_agree(self):
   import handoff_contract as H
   d={'schema':'timeledger.claim-ledger.v2','claims':[claim()]};schema=C.load(ROOT/'SYSTEM/contracts/front-ledger-v2.schema.json');H.validate(d,schema);Q.validate_claims(d)

@@ -10,7 +10,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT/'SYSTEM/scripts/python'), str(ROOT/'tests')]
-from fixture_support import FIXTURES, copy_project, project_fixture
+from fixture_support import FIXTURES, copy_project, project_fixture, frozen_ep2_research
 import front_handoff_v2 as handoff
 from handoff_history import compare
 
@@ -23,7 +23,8 @@ class CleanupFixtures(unittest.TestCase):
         cls.base = Path(cls.temp.name)
         project = project_fixture('ep2')
         cls.ledger = json.loads((project/'PROJECT.json').read_text())['front_handoff_ledger']['file']
-        _, cls.payload, _ = handoff.assemble(project, cls.ledger)
+        with frozen_ep2_research(project):
+            _, cls.payload, _ = handoff.assemble(project, cls.ledger)
         cls.current = cls.base/'current.zip'
         handoff.write_zip(cls.current, cls.payload)
         cls.old = FIXTURES/'handoffs/EP2_HANDOFF_K25.zip'
