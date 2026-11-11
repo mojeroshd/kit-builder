@@ -109,24 +109,23 @@ python3 -B TOOLCHAIN/run.py front checkpoint "$PROJECT" --stage "$STAGE"
 Close research processes before capture so SQLite has no active WAL; never delete WAL or local evidence. Check the ZIP integrity and secret screening, record `sha256sum`, and upload the separate `research_archive` too when reported. Follow K09: repository must be private; check release/tag absence before first creation, distinguish 404 from authentication errors, and never overwrite an existing asset. Use the owner-only bootstrap token without printing it; for each asset, set its exact local path and basename, use a new empty verification directory, and run:
 
 ```sh
-read -r GH_TOKEN < "$WORKSPACE/.kit-builder-secrets/setup-token"; export GH_TOKEN
-PRIVATE="$(gh api repos/mojeroshd/kit-builder --jq .private)" || { echo 'Repository privacy check failed' >&2; exit 1; }
+PRIVATE="$(GH_TOKEN="$(cat "$WORKSPACE/.kit-builder-secrets/setup-token")" gh api repos/mojeroshd/kit-builder --jq .private)" || { echo 'Repository privacy check failed' >&2; exit 1; }
 [ "$PRIVATE" = true ] || { echo 'Repository is not private' >&2; exit 1; }
-gh api "repos/mojeroshd/kit-builder/releases/tags/$TAG" --include
+GH_TOKEN="$(cat "$WORKSPACE/.kit-builder-secrets/setup-token")" gh api "repos/mojeroshd/kit-builder/releases/tags/$TAG" --include
 python3 -B scripts/bootstrap_sandbox.py git --workspace "$WORKSPACE" --repo kit-builder -- ls-remote --tags origin "refs/tags/$TAG"
 ```
 
 Create a release only after observing a release 404 and an absent tag. A 200 means inspect the existing release and skip creation; any other result stops. Do not run the creation command on an existing tag:
 
 ```sh
-gh release create "$TAG" --repo mojeroshd/kit-builder --target "$PIN" --prerelease --title "$TAG" --notes 'Private project recovery checkpoint.'
+GH_TOKEN="$(cat "$WORKSPACE/.kit-builder-secrets/setup-token")" gh release create "$TAG" --repo mojeroshd/kit-builder --target "$PIN" --prerelease --title "$TAG" --notes 'Private project recovery checkpoint.'
 ```
 
 Once the release is confirmed private and the asset name absent, upload and verify each asset once:
 
 ```sh
-gh release upload "$TAG" "$ASSET" --repo mojeroshd/kit-builder
-gh release download "$TAG" --repo mojeroshd/kit-builder --pattern "$ASSET_NAME" --dir "$VERIFY_DIR"
+GH_TOKEN="$(cat "$WORKSPACE/.kit-builder-secrets/setup-token")" gh release upload "$TAG" "$ASSET" --repo mojeroshd/kit-builder
+GH_TOKEN="$(cat "$WORKSPACE/.kit-builder-secrets/setup-token")" gh release download "$TAG" --repo mojeroshd/kit-builder --pattern "$ASSET_NAME" --dir "$VERIFY_DIR"
 test "$(sha256sum "$ASSET" | cut -d' ' -f1)" = "$(sha256sum "$VERIFY_DIR/$ASSET_NAME" | cut -d' ' -f1)"
 ```
 
