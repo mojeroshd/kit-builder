@@ -1,0 +1,20 @@
+# 2008 new-chat resume
+
+- Step: PROJECT Stage 4, recovery only; episode work remains paused.
+- Reuse: [2026-11-11 standing routine authorization](../../DECISIONS.md#2026-11-11--routine-resume-authorization-and-testtopic-check-decisions), RUNBOOK New chat resume and Restore, `test-inventory-02.md` Resume here, and the existing private 2008 release.
+- Goal: bootstrap and restore the latest verified project without episode work, then wait for the owner's next two messages.
+- Plan: check rollback and private release, verify recorded checkpoint and bound archive, restore only because the project is missing, preserve post-restore and diagnostic checkpoints, then stop.
+
+## Resume here
+
+Wait for the owner's next two messages; do not start episode work. Restored project: `/vercel/sandbox/data/episode-2008-work/projects/episode-2008`; restore opened a new epoch, and fresh scope-specific actual consent is required before any gated action. No old grant carries forward. Preserve the existing untracked `TimeLedger_CHANNEL/`; do not overwrite or remove it. No provider calls, topic work, gate approvals, publication, test deletion or merge were performed.
+
+Latest verified private checkpoint, including the blocked doctor diagnostic: `CHECKPOINT_FRONT_RUN-20261110-first-real-episode-2008-e1_manual_fa3334d1abce910f.zip`, SHA-256 `a7bfb769a2f9624660adc3e7bb98d3813c0ff9208ab9389e33e8c7c47b21c7c2`. Bound archive `RESEARCH_DB_1d739eaa719bc1b12d4a.zip`, SHA-256 `08d70f55cfee2f75f525c4db11cb21eb5314454f5fde85ea5f51083db7136a53`. Both are on [the existing private release](https://github.com/mojeroshd/kit-builder/releases/tag/project-RUN-20261110-first-real-episode-2008-e1) and were re-downloaded and hash-verified. Restore only if missing or verification fails.
+
+## Results
+
+- Bootstrap passed using the owner-supplied setup token. Kit main and fetched origin/main matched at `32685c4cdea70e4a2de3eb81b5a3f405addceed5`; the new task branch was checked absent and pushed before ledger work. No credential value or fingerprint recorded.
+- The project was absent. Repository privacy was verified, and recorded checkpoint `CHECKPOINT_FRONT_RUN-20261110-first-real-episode-2008-e1_manual_ba5d293de878ea5d.zip` (`4055622daa4ba1e86740548633926faa6f64549cfb8dca5f44457b8706981896`) and its bound database archive (`08d70f55cfee2f75f525c4db11cb21eb5314454f5fde85ea5f51083db7136a53`) passed SHA-256 and ZIP integrity. Native restore returned PASS, 87 project files and one research DB file verified; fresh consent REQUIRED.
+- A post-restore manual checkpoint `CHECKPOINT_FRONT_RUN-20261110-first-real-episode-2008-e1_manual_84bf19198a480bb5.zip`, SHA-256 `0973da2c1993a539f4b7c986f2429f4755766959226a0802362ee278dc677dbb`, passed ZIP integrity, was uploaded without overwrite and re-downloaded matching, as was the bound archive.
+- RUNBOOK doctor returned BLOCKED (exit 2): project PASS; structured claims, research binding, draft, text review, Text Lock, handoff mapping, fresh consent and accepted timing missing. It reported `Unsafe relative path`, `Missing file: .front-runtime/CONSENT.json`, `'front_ledger'`, `'front_draft'`, `'script'`, and `Owner audio intake/timing not yet accepted`. This is a diagnostic, not permission to advance. Its automatic failure checkpoint is the latest verified asset above.
+- Friction search: unauthenticated first clone returned `fatal: could not read Username for 'https://github.com': No such device or address`; corrected with command-scoped credential input and bootstrap. An incorrect `ADVISOR_START.md` path and an unset shell `WORKSPACE` produced `cat: ADVISOR_START.md: No such file or directory` and `ls: cannot access '': No such file or directory`; searched, corrected to `docs/ADVISOR_START.md` and bootstrap's actual workspace. Doctor errors searched; missing consent matches friction 44/139/141 and BLOCKED matches 44/45; all other exact errors returned no prior friction match. Journal L159, L200, L288 inform recovery; L161 warns blocked doctor can write a checkpoint and channel policy, which were preserved. No gate was bypassed.
