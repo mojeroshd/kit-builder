@@ -188,3 +188,9 @@ Scope: the previously shown current-epoch 2008 topic packet and its disclosed of
 The private receipt itself remains in the project and its private checkpoint, not Git. The owner subsequently specified this merge scope in the same chat, verbatim:
 
 > Merge docs branch task/harm-triage-handoff (c7b4a3f) under the owner's general 2026-11-10 merge decision («ادغام هر کار بعد از پاس شدن آزمون‌ها...», DECISIONS), after its tests pass.
+
+## 2026-11-11 — 2008 competitor-video selection
+
+Scope: select the three candidates qualified by the real 2008 research run for the owner to obtain and supply transcripts. This does not certify relevance, transcript content or any later gate. Actual owner reply in [this chat](https://app.notion.com/chat?t=4151dd33284d80ff8d1100a9154779f3), verbatim:
+
+> سه ویدیوی رقیب همان سه نامزد واجد شرایطِ پژوهش خودت باشند؛ پیوند، عنوان و مدت هرکدام را در یک پیام بده تا متن‌شان را با اسکریپت خودم بگیرم و بفرستم.
