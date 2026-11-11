@@ -23,6 +23,8 @@ Stabilisation precedes further episode production. Follow the ordered current ac
 
 ## Backlog
 
+**Harm pass in progress:** P0 witness-capture consistency and P1 restore-lock and receipt-bound topic-check fixes are on the task branch, not yet merged. P1 investigation continues for number-reading proposals and integrated cache reuse; unreviewed historical protections and gaps are not yet classified. K12 ideas without a recorded failure remain P2. See the [harm-pass ledger](docs/ledger/task/harm-triage-pass.md). No topic packet is approved.
+
 - **DONE — Route visibility:** read-only doctor route and diagnostics; see the [task ledger](docs/ledger/task/route-visibility.md).
 
 - **DONE — Docs single-source:** owner-approved consolidation of active docs and regression checks; see the [task ledger](docs/ledger/task/docs-owner-single-source.md).
