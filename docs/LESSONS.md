@@ -290,3 +290,5 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L284 (publication,claims,validation): Three publication angles all passed the supported-claim check while sharing the same primary claim.
 - L285 (research,cli,fixtures): A new research CLI route passed in-process fixtures but failed in a fresh CLI process with a missing yt_outlier module.
 - L286 (research,discovery,relevance): A broad financial-history discovery run yielded reliable video outliers whose subjects or formats did not all fit the US investigative-history channel.
+- L287 (checkpoint,audio,integrity): An active front checkpoint accepted an audio lock whose frozen master was absent or did not match its recorded digest.
+- L288 (setup,checkpoint,credentials): The documented private-release authentication route was blocked when shell-wide token export conflicted with the owner's command-scoped credential requirement.
