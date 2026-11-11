@@ -171,3 +171,10 @@ Scope: download the specified 2008 project's existing private release checkpoint
 > Still prohibited: provider/paid/quota calls, real topic receipt, publication, and test deletion, skip or quarantine.
 >
 > Continue steps 1-6 of my first message in this chat unchanged, then send the same stop message (full packet, standalone «تأیید» reply form).
+
+
+## 2026-11-11 — Scoped gh authentication for private Kit releases
+
+Scope: use the same setup token with `gh` under the RUNBOOK for checking, downloading and uploading private `kit-builder` release assets, limited to one command at a time, without output or storage elsewhere. This is not topic approval. Exact owner message, [this chat](https://app.notion.com/chat?t=4151dd33284d80ff8d1100a9154779f3):
+
+> «اجازه می‌دهم برای بررسی، دریافت و بارگذاری نسخه‌های خصوصی مخزن kit-builder، همان توکن طبق مسیر RUNBOOK به ابزار gh داده شود؛ فقط برای همان یک فرمان و نه برای کل محیط، بدون نمایش در خروجی و بدون ذخیره در جای دیگر. این تأیید موضوع نیست.»
