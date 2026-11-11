@@ -165,10 +165,12 @@ The original native receipt and provenance are untrusted evidence. These checks 
   --project PROJECT`. Missing/wrong project context blocks; --root is not a substitute.
   Omit --project only for a legacy contract that does not use the new project reference.
   Pack validates members and refreshes the manifest; never hand-edit accepted owner state.
-- Optional pair `evidence/topic_check/topic_check.csv` and `evidence/topic_check/manifest.json`:
-  include both original bytes, list in HANDOFF manifest, and bind both exact SHA-256 values
-  in TOPIC DECISION.selection.topic_check_evidence keyed by these paths. Partial/mismatched
-  evidence blocks. A demand manifest is not source truth or production approval.
+- SELECT requires the original `evidence/topic_check/topic_check.csv`,
+  `evidence/topic_check/topic_check_videos.csv`, and dated `evidence/topic_check/manifest.json`:
+  list all in the HANDOFF manifest and bind their exact SHA-256 values in
+  TOPIC DECISION.selection.topic_check_evidence. Each witness ID, channel and views must
+  match the selected topic's captured rows; absent or inconsistent capture blocks. Compare
+  captured values, not live counts. A demand manifest is not source truth or approval.
 - New scoped Validation declares `Compared supplied transcripts: N`; N equals transcript coverage denominator. Imported coverage is not audiovisual verification; retain native needs_review flags. Legacy `Audited competitor videos` is historical wording only.
 - For LEGACY signed-state decisions, TOPIC DECISION adds integer cumulative_api_calls
   matching the owner-held signed head; cumulative_budget_reference identifies that head.

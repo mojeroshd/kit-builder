@@ -274,7 +274,10 @@ python3 -B TOOLCHAIN/run.py research bind-comparison "$PROJECT" --brief "$BRIEF"
 
    Use the returned record path/hash in the decision log. Build actual native
    topic-check evidence, transcript evidence, and an EpisodePack input directory;
-   the required pack files are defined in `research_bridge.py` and
+   include the original summary, dated manifest and `topic_check_videos.csv` with exact
+   hashes in `selection.topic_check_evidence`. Each witness video ID, channel and
+   views must match the selected topic's recorded rows, not present-day counts; absent
+   or inconsistent capture blocks the pack. The required pack files are defined in `research_bridge.py` and
    `evidence_tools.py`; the saved EpisodePack in `tests/fixtures/ep2/FRONT/`
    is test evidence, not reusable evidence or approval. Use the original native
    gate and provenance when actually available, or the explicit owner-supplied

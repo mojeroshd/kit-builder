@@ -260,6 +260,7 @@
       "topic_check_topic": null,
       "topic_check_evidence": {
         "evidence/topic_check/topic_check.csv": null,
+        "evidence/topic_check/topic_check_videos.csv": null,
         "evidence/topic_check/manifest.json": null
       },
       "editorial_exception_permission": null

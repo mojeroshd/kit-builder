@@ -21,8 +21,8 @@
         "bytes": 29280
       },
       "TOOLCHAIN/RULES/reference/research/EPISODE_PACK_CONTRACT.md": {
-        "sha256": "950d3a38b89ab0e721ed375d8dd211fd93df46e7b37603b4078604136ff653f0",
-        "bytes": 17713
+        "sha256": "34646df73cf34cdbfb4e970617cb31ec70746f9465fb7acf200150036532d1b5",
+        "bytes": 17860
       },
       "TOOLCHAIN/RULES/reference/research/PROJECT_MEMORY/ARTIFACT_INDEX.md": {
         "sha256": "cfe4f7844318dd5d5027c7606868e0f05e79ec83c35d768d4edc208e60fd5e1a",
@@ -401,8 +401,8 @@
         "bytes": 16717
       },
       "TOOLCHAIN/SYSTEM/scripts/python/research_bridge.py": {
-        "sha256": "61407aad52b19c91b2c4865ffb03c727d4b40ca0135cd06f52d48d6b5e56936e",
-        "bytes": 48626
+        "sha256": "5ac21b681d11b3ce19430d698c72ed326e1d3d3623d2e826a93c227d7976d092",
+        "bytes": 49965
       },
       "TOOLCHAIN/SYSTEM/scripts/python/research_stage.py": {
         "sha256": "bc3cd3b51ff85b99d3dffa28de87650f7535c859e61c702930c03425548a1abf",
@@ -1581,8 +1581,8 @@
         "bytes": 10370
       },
       "TOOLCHAIN/RULES/audience-selection.md": {
-        "sha256": "6f500a450541d3451a296b3ebd5d6492eb3d5edde58e0629f8275bef9baac461",
-        "bytes": 17933
+        "sha256": "cb51730e3c0d73be29cdf938e58a117336d4c95189346ab5756f7984139c45e1",
+        "bytes": 18313
       },
       "TOOLCHAIN/RULES/audio-sync.md": {
         "sha256": "6e23a04b1f8a43bfeec8aad304f7d10f165b34545b6a064b15f1ceb15f1b9e30",
@@ -1669,8 +1669,8 @@
         "bytes": 366
       },
       "TOOLCHAIN/RULES/policies.md": {
-        "sha256": "e0c9757b88bec0b03b7643bb38320fe2d7ac43d03c64ce2860a72196192e87e8",
-        "bytes": 32807
+        "sha256": "f5bde1e6cdacd8d5bae80f0cc2e0b2100237d11e35d0419b4f6037b984409bd3",
+        "bytes": 33243
       },
       "TOOLCHAIN/RULES/production-profiles.md": {
         "sha256": "8017034e6574635a65fbd2e23b698e3b4e164437d1baff6c67478ee2788963b3",
@@ -1717,8 +1717,8 @@
         "bytes": 3248
       },
       "TOOLCHAIN/RULES/reference/shared/evidence_templates.json": {
-        "sha256": "ad741b5d90de276aaecf789187f15975b3ce2c12f1574f79f364b42d17617823",
-        "bytes": 8329
+        "sha256": "2c066f45ef37bd91828738ea1e0f1275e65f0f1089f802d6a371344c6dc1ff52",
+        "bytes": 8390
       },
       "TOOLCHAIN/RULES/reference/shared/skills/CHANNEL_CONSTRAINTS.md": {
         "sha256": "bcef6ca48d4aabe795d6bbd5e56878e06057abeb7fad6cc99c27e6eaf1987a3c",

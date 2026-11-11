@@ -89,7 +89,7 @@
         "AI1_Research_Agent/EPISODE_PACK_CONTRACT.md",
         "AI2_Pipeline_Agent/EPISODE_PACK_CONTRACT.md"
       ],
-      "release_sha256": "950d3a38b89ab0e721ed375d8dd211fd93df46e7b37603b4078604136ff653f0"
+      "release_sha256": "34646df73cf34cdbfb4e970617cb31ec70746f9465fb7acf200150036532d1b5"
     },
     {
       "source": "RULES/review/final-qa.md",
@@ -4429,7 +4429,7 @@
         "AI1_Research_Agent/TOOLS/evidence_templates.json",
         "AI2_Pipeline_Agent/TOOLS/evidence_templates.json"
       ],
-      "release_sha256": "ad741b5d90de276aaecf789187f15975b3ce2c12f1574f79f364b42d17617823",
+      "release_sha256": "2c066f45ef37bd91828738ea1e0f1275e65f0f1089f802d6a371344c6dc1ff52",
       "introduced_by": "C11.4-maintenance"
     },
     {
@@ -4553,7 +4553,7 @@
         "AI1_Research_Agent/TOOLS/research_bridge.py",
         "AI2_Pipeline_Agent/TOOLS/research_bridge.py"
       ],
-      "release_sha256": "61407aad52b19c91b2c4865ffb03c727d4b40ca0135cd06f52d48d6b5e56936e"
+      "release_sha256": "5ac21b681d11b3ce19430d698c72ed326e1d3d3623d2e826a93c227d7976d092"
     },
     {
       "source": "RULES/audience-selection.md",
@@ -4561,7 +4561,7 @@
         "AI1_Research_Agent/AUDIENCE_SELECTION.md",
         "AI2_Pipeline_Agent/AUDIENCE_SELECTION.md"
       ],
-      "release_sha256": "bcae097e65afb2ea768608b29eb4473b742253563d517399b775ebbed0957c29"
+      "release_sha256": "cb51730e3c0d73be29cdf938e58a117336d4c95189346ab5756f7984139c45e1"
     },
     {
       "source": "SYSTEM/assets/shared/semantic-studies/digital-file-classification/Pipeline_Classification_DRAFT_10s.mp4",
@@ -5025,7 +5025,7 @@
         "AI1_Research_Agent/POLICIES.md",
         "AI2_Pipeline_Agent/POLICIES.md"
       ],
-      "release_sha256": "e0c9757b88bec0b03b7643bb38320fe2d7ac43d03c64ce2860a72196192e87e8"
+      "release_sha256": "f5bde1e6cdacd8d5bae80f0cc2e0b2100237d11e35d0419b4f6037b984409bd3"
     },
     {
       "source": "SYSTEM/scripts/python/kit.py",

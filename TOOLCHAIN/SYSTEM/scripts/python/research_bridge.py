@@ -491,7 +491,7 @@ def inspect_payload(files, expected_run_key=None, require_native=True,project_ro
     match = re.fullmatch(patterns['validation'], selected['validation']); slug, ep = match.groups()
     for key, prefix, ext in [('brief', 'Episode_Research_Brief', 'md'), ('ledger', 'Episode_Claim_Ledger', 'csv'), ('decision', 'Episode_Decision_Log', 'md')]:
         need(selected[key] == f'{prefix}_{slug}_{ep}.{ext}', 'Mixed episode filenames')
-    allowed = {'REGISTRY_ROW.json','evidence/topic_check/topic_check.csv','evidence/topic_check/manifest.json','native/transcript_gate.json','native/TRANSCRIPT_PROVENANCE.json',OWNER_TRANSCRIPT_PROVENANCE} | set(selected.values()) | {'HANDOFF_README.md', f'Episode_Research_{slug}_{ep}.md', f'Episode_Calculations_{slug}_{ep}.csv', f'Episode_Calculations_{slug}_{ep}.json', f'Delta_Manifest_{slug}_{ep}.csv'}
+    allowed = {'REGISTRY_ROW.json','evidence/topic_check/topic_check.csv','evidence/topic_check/manifest.json','evidence/topic_check/topic_check_videos.csv','native/transcript_gate.json','native/TRANSCRIPT_PROVENANCE.json',OWNER_TRANSCRIPT_PROVENANCE} | set(selected.values()) | {'HANDOFF_README.md', f'Episode_Research_{slug}_{ep}.md', f'Episode_Calculations_{slug}_{ep}.csv', f'Episode_Calculations_{slug}_{ep}.json', f'Delta_Manifest_{slug}_{ep}.csv'}
     from research_stage import refs as youtube_refs,evaluate as youtube_evaluate
     current_story=section(files[selected['brief']],'RESEARCH TO STORY')
     extra=youtube_refs(current_story.get('youtube_audit'))
@@ -570,6 +570,9 @@ def inspect_payload(files, expected_run_key=None, require_native=True,project_ro
     need('REGISTRY_ROW.json' in files and strict_json(files['REGISTRY_ROW.json'])==expected_row, 'Missing/stale registry-row artifact or cumulative state mismatch')
     topic_names={'evidence/topic_check/topic_check.csv','evidence/topic_check/manifest.json'}
     need(topic_names <= set(files), 'SELECT requires topic-check CSV and original manifest')
+    witness_file='evidence/topic_check/topic_check_videos.csv'
+    need(witness_file in files, 'Witness capture missing topic-check videos CSV')
+    topic_names.add(witness_file)
     references = selection.get('topic_check_evidence')
     need(isinstance(references, dict) and set(references) == topic_names, 'Decision Log must reference exact topic-check evidence set')
     for name in topic_names:
@@ -580,6 +583,18 @@ def inspect_payload(files, expected_run_key=None, require_native=True,project_ro
     matched = [row for row in rows if row['topic'] == selection['topic_check_topic']]
     need(len(matched) == 1, 'Selected topic_check_topic must match exactly one topic-check row')
     matched_topic_row = matched[0]; verdict = matched_topic_row['verdict']
+    # A hash binds the captured values, not the truth or independence of the source.
+    captured_manifest = strict_json(files['evidence/topic_check/manifest.json'])
+    observed = captured_manifest.get('observed_at') if isinstance(captured_manifest, dict) else None
+    try:
+        when = datetime.fromisoformat(observed.replace('Z', '+00:00')) if isinstance(observed, str) else None
+    except ValueError:
+        when = None
+    need(when is not None and when.tzinfo is not None and when.utcoffset() is not None, 'Witness capture requires a dated observation with timezone')
+    captured = csv_rows(files[witness_file], {'topic', 'video_id', 'channel_id', 'views'}, 'Witness capture CSV')
+    for witness in selection['market_basis']['witness_videos']:
+        found = [r for r in captured if r['topic'] == selection['topic_check_topic'] and r['video_id'] == witness['video_id']]
+        need(found and all(r['channel_id'] == witness['channel_id'] and re.fullmatch(r'[0-9]+', r['views']) and int(r['views']) == witness['views'] for r in found), 'Witness capture missing or mismatched: ' + witness['video_id'])
     need(verdict in {'OPEN', 'INCUMBENT-HELD', 'INSUFFICIENT', 'THIN', 'CROWDED'}, 'Unknown topic-check verdict')
     need(decision['decision'] == 'SELECT', 'Only SELECT may be an AI2 handoff; DEFER/REJECT remain research outcomes')
     if selection['route'] == 'MARKET_LED':

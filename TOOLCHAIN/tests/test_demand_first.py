@@ -25,7 +25,7 @@ class DemandFirst(unittest.TestCase):
   self.decision['cumulative_api_calls']=None;self.decision['cumulative_budget_reference']=None;self.decision['current_project_reference']=C.accounting_reference(self.root)
   self.selection=self.decision['selection'];self.intent='current-chat:https://example.invalid/SYNTHETIC-owner-message-specific-editorial-exception'
  def pack(self,refresh_refs=True):
-  if refresh_refs:self.selection['topic_check_evidence']={n:B.digest(self.files[n]) for n in ('evidence/topic_check/topic_check.csv','evidence/topic_check/manifest.json') if n in self.files}
+  if refresh_refs:self.selection['topic_check_evidence']={n:B.digest(self.files[n]) for n in ('evidence/topic_check/topic_check.csv','evidence/topic_check/manifest.json','evidence/topic_check/topic_check_videos.csv') if n in self.files}
   self.files[self.decision_name]=('Run Key: '+self.run+'\n\n## TOPIC DECISION\n```json\n'+json.dumps(self.decision)+'\n```\n').encode()
   self.files['REGISTRY_ROW.json']=json.dumps(O.registry_row(self.run,self.decision,B.digest(self.files[self.brief]),B.digest(self.files[self.decision_name]),project_root=self.root)).encode()
   self.manifest();return self.files
@@ -76,6 +76,27 @@ class DemandFirst(unittest.TestCase):
     before=row[field];row[field]=bad
     with self.assertRaises(ValueError):B.validate_selection(self.selection)
     row[field]=before
+  for field,changed in [('video_id','ZYXWVUTSRQP'),('channel_id','SYNTHETIC-OTHER'),('views',999999999)]:
+   with self.subTest(witness_capture_field=field):
+    before=row[field];row[field]=changed
+    try:
+     with self.assertRaisesRegex(ValueError,'Witness capture'):self.inspect()
+    finally:row[field]=before
+  videos='evidence/topic_check/topic_check_videos.csv';manifest='evidence/topic_check/manifest.json'
+  original=self.files.pop(videos)
+  try:
+   with self.assertRaisesRegex(ValueError,'Witness capture missing'):self.inspect()
+  finally:self.files[videos]=original
+  old_manifest=self.files[manifest]
+  for value in (b'{}',b'{"observed_at":"not-a-date"}',b'{"observed_at":"2026-01-01T00:00:00"}'):
+   self.files[manifest]=value
+   with self.assertRaisesRegex(ValueError,'Witness capture requires a dated'):self.inspect()
+  self.files[manifest]=old_manifest
+  self.files[videos]=original+b'Synthetic promise family,abcdefghijk,SYNTHETIC-channel-0,3\n'
+  with self.assertRaisesRegex(ValueError,'Witness capture missing or mismatched'):self.inspect()
+  self.files[videos]=original
+  self.pack();self.files[videos]=original+b'\n';files=self.pack(refresh_refs=False)
+  with self.assertRaisesRegex(ValueError,'topic-check hash mismatch'):B.inspect_payload(files,project_root=self.root)
  def test_unknown_subscribers_valid(self):self.selection['market_basis']['witness_videos'][0]['subscribers']=None;self.inspect()
  def test_counter_examples_required(self):self.selection['market_basis']['counter_examples']=[];self.blocked('counter_examples')
  def test_counter_examples_string_list_valid(self):self.selection['market_basis']['counter_examples']=['Synthetic failed vague title; avoid by specifying the collection payoff.'];self.inspect()
