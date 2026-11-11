@@ -12,6 +12,7 @@
 
 - `2026-11-11T18:27:49.272691Z` to `2026-11-11T18:29:01.972578Z`: gate 3 `v31-run`, one Gemini TTS and one Groq ASR request, both HTTP 200. Verbatim error: `Invalid ASR word timestamps; no retry or estimated fallback`. Failed native checkpoint preserved and privately verified as above. Friction search matched entries 84 and 89: prior out-of-order and out-of-audio responses require preserved evidence; exceptions and retry authorizations do not automatically transfer. Owner wait caused by this blocker begins at the reported stop; no listening approval has been requested or inferred. Timestamp is the observed command interval, not a fabricated user-message time.
 - Audio duration was measured from the retained WAV: 11,375,040 frames / 24,000 Hz = 473.960 seconds. The out-of-target duration is reported without changing narration.
+- Gate 3 report push, error observed by `2026-11-11T18:32:13Z` (exact occurrence time not recorded): `python3: can't open file '/data/kit-sandbox/kit-builder/TOOLCHAIN/scripts/bootstrap_sandbox.py': [Errno 2] No such file or directory`. This was an invocation path error; no network request was made by that failed command. Friction matches 43, 63 and 129 (wrong paths/helper invocation); use the existing `scripts/bootstrap_sandbox.py` from repository root.
 
 ## Previous resume record (superseded)
 
