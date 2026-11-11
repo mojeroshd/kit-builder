@@ -12,7 +12,7 @@ def cap():
 def create(root,stage):
  from checkpoint_safety import private,screen_bytes
  import checkpoint as K
- root=Path(root).resolve();require(stage in STAGES,'Unknown front stage');files={};dbs={};observed={};skipped=[]
+ root=Path(root).resolve();require(stage in STAGES,'Unknown front stage');files={};dbs={};observed={};skipped=[];restored_locks=[]
  for p in sorted(root.rglob('*')):
   rel=p.relative_to(root).as_posix()
   if any(t in REBUILD for t in Path(rel).parts):continue
@@ -24,6 +24,15 @@ def create(root,stage):
   if p.name.endswith(('.db-wal','.db-shm')):
    require(p.stat().st_size==0 or p.name.endswith('.db-shm'),'Active SQLite WAL: close research processes to checkpoint SQLite safely, then retry; never delete WAL by hand');continue
   raw=p.read_bytes();observed[rel]=sha(raw)
+  if rel in ('FRONT/auto-work/run.lock','FRONT/asr-work/run.lock'):
+   # Never treat a foreign PID/lock as a live process after restore. Preserve
+   # its digest and require quiescence while leaving request journals intact.
+   marker_rel=str(Path(rel).with_name('resume-required.json'))
+   existing=safe(root,marker_rel,False)
+   if not existing.exists():
+    files['PROJECT/'+marker_rel]=encode({'schema':'audioflow.restore-required.v1','prior_run_lock_sha256':sha(raw),'process_liveness':'UNKNOWN_ON_RESTORED_HOST','retry_authorized':False,'required_action':'Verify local quiescence and acknowledge exact marker; unresolved request journals still require their own explicit reconciliation'})
+   restored_locks.append({'source':rel,'sha256':sha(raw),'restore_marker':marker_rel})
+   continue
   if p.suffix=='.db':dbs[rel]=raw;continue
   screen_bytes(rel,raw);files['PROJECT/'+rel]=raw
  rootsha=sha(encode(observed));dest=store(root);require(not dest.resolve().is_relative_to(root),'Checkpoint store must be outside project');dest.mkdir(parents=True,exist_ok=True)
@@ -49,6 +58,7 @@ def create(root,stage):
  readme=f'''# Front-half stage handoff: {stage}\n\nRestore to a new directory with front restore. No renderer/runtime is required.\nVerify SHA-256 first; run front doctor; then record ONE fresh bounded consent.\nDo not repeat intake, synthesis, ASR or research on resume unless the doctor finds\na missing artifact and the owner explicitly authorizes that action.\nNo render, G021-G026 or publication gate is part of this path.\nPersist finished work in GitHub in accordance with the current storage rule.\nOne transfer attempt only; never retry automatically or delete local evidence.\n'''
  files['PROJECT/FRONT_STAGE_HANDOFF.md']=readme.encode()
  manifest={'schema':K.SCHEMA,'project_dir_name':root.name,'episode':c.get('run_key',root.name),'stage':stage,'front_policy':POLICY,'files':{n:sha(b) for n,b in sorted(files.items())},'master_audio':None,'embedded_master':master,'research_archive':external,'skipped_private_paths':skipped,'consent_transfer':False,'source_inventory_sha256':rootsha}
+ if restored_locks:manifest['foreign_run_locks']=restored_locks
  files['CHECKPOINT_MANIFEST.json']=encode(manifest);name='CHECKPOINT_FRONT_'+re.sub(r'[^A-Za-z0-9_-]','-',c.get('run_key',root.name))+'_'+stage+'_'+sha(encode(manifest))[:16]+'.zip';out=dest/name
  if not out.exists():
   import tempfile
@@ -58,6 +68,10 @@ def create(root,stage):
     for n,b in sorted(files.items()):z.writestr(zipfile.ZipInfo(n,(1980,1,1,0,0,0)),b,compress_type=zipfile.ZIP_DEFLATED)
    # Input consistency immediately before commit, including all separated DBs.
    require(all(sha(safe(root,n).read_bytes())==digest for n,digest in observed.items()),'Project changed during checkpoint; no commit')
+   for lock_rel in ('FRONT/auto-work/run.lock','FRONT/asr-work/run.lock'):
+    marker_rel=str(Path(lock_rel).with_name('resume-required.json'))
+    require(safe(root,lock_rel,False).exists()==(lock_rel in observed),'Audio lock changed during checkpoint; no commit')
+    if lock_rel in observed:require(safe(root,marker_rel,False).exists()==(marker_rel in observed),'Audio restore marker changed during checkpoint; no commit')
    os.replace(temp,out)
   finally:
    if os.path.exists(temp):os.unlink(temp)

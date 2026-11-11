@@ -242,8 +242,29 @@ class FrontM2(unittest.TestCase):
   S.consent(self.root,'TEST ONLY zero network','TEST-ONLY:1',0);S.require_consent(self.root);r=S.create(self.root,'manual');target=self.base/'restored';S.restore(r['zip'],target)
   with self.assertRaises(ValueError):S.require_consent(target)
   S.consent(target,'TEST ONLY new grant','TEST-ONLY:2',0);S.require_consent(target)
+  # A foreign in-flight audio lock is evidence, not a live lock on a restored host.
+  work=self.root/'FRONT/auto-work';work.mkdir(parents=True);(work/'run.lock').write_text('SYNTHETIC FOREIGN PROCESS')
+  from audioflow import core as AC,workflow as AW
+  binding='synthetic-ambiguous';journal=work/'request-attempts'/(AC.fingerprint({'binding':binding,'operation':'synthesis'})+'.json');journal.parent.mkdir();journal.write_bytes(AC.canonical({'schema':'audioflow.attempt.v1','binding':binding,'operation':'synthesis','status':'RECONCILIATION_REQUIRED','attempts':[]}))
+  snapshot=S.create(self.root,'manual');restored=self.base/'running-restored';S.restore(snapshot['zip'],restored);restwork=restored/'FRONT/auto-work'
+  self.assertFalse((restwork/'run.lock').exists());marker=restwork/'resume-required.json';self.assertTrue(marker.is_file())
+  from unittest.mock import Mock
+  send=Mock()
+  with self.assertRaisesRegex(AC.Blocked,'RESTORE_RECONCILIATION'):AW.guarded_transport(restwork,binding,'synthesis',send)
+  AW.restore_clearance({'workspace':restwork},AC.file_sha(marker),'SYNTHETIC quiescence only')
+  with self.assertRaisesRegex(AC.Blocked,'RECONCILIATION_REQUIRED'):AW.guarded_transport(restwork,binding,'synthesis',send)
+  send.assert_not_called()
+  self.assertEqual((work/'run.lock').read_text(),'SYNTHETIC FOREIGN PROCESS')
+  asr=self.root/'FRONT/asr-work';asr.mkdir();(asr/'run.lock').write_text('SYNTHETIC ASR LOCK')
+  original=AC.canonical({'schema':'audioflow.restore-required.v1','note':'SYNTHETIC existing marker'});(asr/'resume-required.json').write_bytes(original)
+  cached=work/'tts-cache/synthetic/000000.wav';cached.parent.mkdir(parents=True);cached.write_bytes(b'SYNTHETIC CACHE')
+  snapshot=S.create(self.root,'manual');restored=self.base/'both-restored';S.restore(snapshot['zip'],restored)
+  self.assertFalse((restored/'FRONT/asr-work/run.lock').exists());self.assertEqual((restored/'FRONT/asr-work/resume-required.json').read_bytes(),original)
+  self.assertEqual((restored/'FRONT/auto-work/tts-cache/synthetic/000000.wav').read_bytes(),b'SYNTHETIC CACHE')
+  self.assertTrue((restored/'FRONT/auto-work/request-attempts'/journal.name).is_file())
  def test_checkpoint_secrets_and_runtime_excluded(self):
-  (self.root/'.env').write_text('YOUTUBE_API_KEY=SECRET');S.consent(self.root,'TEST','TEST-ONLY',0);r=S.create(self.root,'manual')
+  (self.root/'.env').write_text('YOUTUBE_API_KEY=SECRET');private=self.root/'FRONT/auto-work/tts-cache/synthetic/.env';private.parent.mkdir(parents=True);private.write_text('SYNTHETIC PRIVATE')
+  S.consent(self.root,'TEST','TEST-ONLY',0);r=S.create(self.root,'manual')
   with zipfile.ZipFile(r['zip']) as z:self.assertFalse(any('.env' in n or '.front-runtime' in n for n in z.namelist()))
   # Active front checkpoints must reject credential fields even in operational JSON.
   attempt=self.root/'.audioflow/request-attempts/bad.json';attempt.parent.mkdir(parents=True);attempt.write_text('{"access_token":"SYNTHETIC_ONLY"}')
