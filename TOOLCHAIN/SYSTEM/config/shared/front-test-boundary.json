@@ -22325,6 +22325,118 @@
       "reason": "Owner-approved impossible ASR start exclusion without weakening other checks",
       "profile": "extended_active",
       "profile_reason": "Task-specific regression tests for K26 before merge."
+    },
+    {
+      "id": "test_offline_asr_reconcile.Provenance.test_journal_hash_accepted",
+      "path": "tests/test_offline_asr_reconcile.py",
+      "status": "active",
+      "reason": "Offline preserved ASR reconciliation provenance and zero-send regression",
+      "profile": "extended_active",
+      "profile_reason": "Task-specific regression run explicitly and in the extended active selection."
+    },
+    {
+      "id": "test_offline_asr_reconcile.Provenance.test_sidecar_and_checkpoint_accepted",
+      "path": "tests/test_offline_asr_reconcile.py",
+      "status": "active",
+      "reason": "Offline preserved ASR reconciliation provenance and zero-send regression",
+      "profile": "extended_active",
+      "profile_reason": "Task-specific regression run explicitly and in the extended active selection."
+    },
+    {
+      "id": "test_offline_asr_reconcile.Provenance.test_sidecar_without_checkpoint_rejected",
+      "path": "tests/test_offline_asr_reconcile.py",
+      "status": "active",
+      "reason": "Offline preserved ASR reconciliation provenance and zero-send regression",
+      "profile": "extended_active",
+      "profile_reason": "Task-specific regression run explicitly and in the extended active selection."
+    },
+    {
+      "id": "test_offline_asr_reconcile.Provenance.test_altered_body_rejected",
+      "path": "tests/test_offline_asr_reconcile.py",
+      "status": "active",
+      "reason": "Offline preserved ASR reconciliation provenance and zero-send regression",
+      "profile": "extended_active",
+      "profile_reason": "Task-specific regression run explicitly and in the extended active selection."
+    },
+    {
+      "id": "test_offline_asr_reconcile.Provenance.test_later_different_bytes_rejected",
+      "path": "tests/test_offline_asr_reconcile.py",
+      "status": "active",
+      "reason": "Offline preserved ASR reconciliation provenance and zero-send regression",
+      "profile": "extended_active",
+      "profile_reason": "Task-specific regression run explicitly and in the extended active selection."
+    },
+    {
+      "id": "test_offline_asr_reconcile.Provenance.test_asset_digest_mismatch_rejected",
+      "path": "tests/test_offline_asr_reconcile.py",
+      "status": "active",
+      "reason": "Offline preserved ASR reconciliation provenance and zero-send regression",
+      "profile": "extended_active",
+      "profile_reason": "Task-specific regression run explicitly and in the extended active selection."
+    },
+    {
+      "id": "test_offline_asr_reconcile.Provenance.test_earliest_matching_upload_selected",
+      "path": "tests/test_offline_asr_reconcile.py",
+      "status": "active",
+      "reason": "Offline preserved ASR reconciliation provenance and zero-send regression",
+      "profile": "extended_active",
+      "profile_reason": "Task-specific regression run explicitly and in the extended active selection."
+    },
+    {
+      "id": "test_offline_asr_reconcile.Provenance.test_wrong_identity_rejected",
+      "path": "tests/test_offline_asr_reconcile.py",
+      "status": "active",
+      "reason": "Offline preserved ASR reconciliation provenance and zero-send regression",
+      "profile": "extended_active",
+      "profile_reason": "Task-specific regression run explicitly and in the extended active selection."
+    },
+    {
+      "id": "test_offline_asr_reconcile.Adoption.test_adopts_matching_checkpoint_without_provider",
+      "path": "tests/test_offline_asr_reconcile.py",
+      "status": "active",
+      "reason": "Offline preserved ASR reconciliation provenance and zero-send regression",
+      "profile": "extended_active",
+      "profile_reason": "Task-specific regression run explicitly and in the extended active selection."
+    },
+    {
+      "id": "test_offline_asr_reconcile.Adoption.test_adopts_journal_hash_without_checkpoint_or_sidecar",
+      "path": "tests/test_offline_asr_reconcile.py",
+      "status": "active",
+      "reason": "Offline preserved ASR reconciliation provenance and zero-send regression",
+      "profile": "extended_active",
+      "profile_reason": "Task-specific regression run explicitly and in the extended active selection."
+    },
+    {
+      "id": "test_offline_asr_reconcile.Adoption.test_altered_body_never_adopted",
+      "path": "tests/test_offline_asr_reconcile.py",
+      "status": "active",
+      "reason": "Offline preserved ASR reconciliation provenance and zero-send regression",
+      "profile": "extended_active",
+      "profile_reason": "Task-specific regression run explicitly and in the extended active selection."
+    },
+    {
+      "id": "test_offline_asr_reconcile.Adoption.test_wrong_request_binding_rejected",
+      "path": "tests/test_offline_asr_reconcile.py",
+      "status": "active",
+      "reason": "Offline preserved ASR reconciliation provenance and zero-send regression",
+      "profile": "extended_active",
+      "profile_reason": "Task-specific regression run explicitly and in the extended active selection."
+    },
+    {
+      "id": "test_offline_asr_reconcile.Adoption.test_changed_plan_or_audio_fails_closed",
+      "path": "tests/test_offline_asr_reconcile.py",
+      "status": "active",
+      "reason": "Offline preserved ASR reconciliation provenance and zero-send regression",
+      "profile": "extended_active",
+      "profile_reason": "Task-specific regression run explicitly and in the extended active selection."
+    },
+    {
+      "id": "test_offline_asr_reconcile.Adoption.test_missing_journal_hash_and_checkpoint_fails_closed",
+      "path": "tests/test_offline_asr_reconcile.py",
+      "status": "active",
+      "reason": "Offline preserved ASR reconciliation provenance and zero-send regression",
+      "profile": "extended_active",
+      "profile_reason": "Task-specific regression run explicitly and in the extended active selection."
     }
   ],
   "research_pytest_root": "tests/role_tests/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/tests",

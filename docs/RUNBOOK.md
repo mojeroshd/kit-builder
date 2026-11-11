@@ -170,6 +170,16 @@ test "$(sha256sum "$ASSET" | cut -d' ' -f1)" = "$(sha256sum "$VERIFY_DIR/$ASSET_
 
 `TAG` is `project-<run_key>`; `PIN` is the recorded producer commit. Existing project release: inspect it first and skip creation; if an asset name exists, do not overwrite, compare its bytes and stop on mismatch. Upload each asset once, re-download and verify SHA-256; document outcomes, exact HTTP statuses when available, local paths and hashes. Do not claim a checkpoint uploaded until verified (L60/L200, friction 113/145). An upload failure is not a reason to discard or regenerate local evidence.
 
+## Offline reconciliation of preserved ASR
+
+Only for a real unresolved ASR attempt with an intact frozen master and an actual fresh epoch-scoped offline grant: `front_offline_asr.py` checks the original v3.1 plan and Text Lock against current inputs, verifies the request identity, then reads the complete private release checkpoint inventory. It adopts a saved successful response only when its body matches the journaled hash or a matching sidecar in the earliest post-attempt uploaded checkpoint, and every post-attempt checkpoint containing the body agrees. Each ZIP is checked against its private release SHA-256 and integrity; the selected asset name and digest are recorded. Release upload time is an upper bound on when the bytes existed, not the archive creation time or independent proof of receipt-time bytes. The attempt-end timestamp must be established from the real provider run log; do not guess it or use the ZIP timestamp. No synthesis, ASR transport, retry or body edit occurs. Nonmatching inputs stop closed. Only after this step use the existing intake, K26 alignment and listening packet gates; the offline grant is not listening acceptance or publication approval.
+
+```sh
+GH_TOKEN="$(cat "$WORKSPACE/.kit-builder-secrets/setup-token")" python3 -B TOOLCHAIN/SYSTEM/scripts/python/front_offline_asr.py --project "$PROJECT" --plan-file "$ORIGINAL_V31_PLAN" --journal "$ASR_JOURNAL" --reply-file "$ACTUAL_OFFLINE_REPLY" --repo mojeroshd/kit-builder --cache "$PRIVATE_CHECKPOINT_CACHE" --attempt-end "$VERIFIED_ATTEMPT_END_UTC"
+```
+
+Never use this to convert a retry authorization into an offline grant, or to omit an unresolved request. Keep all checkpoints and the original body. Checkpoint and privately verify the resulting project and bound database archive after each completed or failed stage.
+
 ## Restore and fresh consent
 
 Only if the project is missing or fails verification, download the exact checkpoint and, if its manifest binds one, the separate database archive. Verify both against recorded hashes before restoring to a new destination. Omit `--research-db` only if the checkpoint has no research archive.
