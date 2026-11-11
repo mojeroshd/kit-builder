@@ -194,3 +194,10 @@ The private receipt itself remains in the project and its private checkpoint, no
 Scope: select the three candidates qualified by the real 2008 research run for the owner to obtain and supply transcripts. This does not certify relevance, transcript content or any later gate. Actual owner reply in [this chat](https://app.notion.com/chat?t=4151dd33284d80ff8d1100a9154779f3), verbatim:
 
 > سه ویدیوی رقیب همان سه نامزد واجد شرایطِ پژوهش خودت باشند؛ پیوند، عنوان و مدت هرکدام را در یک پیام بده تا متن‌شان را با اسکریپت خودم بگیرم و بفرستم.
+
+
+## 2026-11-11 — Resume 2008 competitor selection
+
+Scope: this continuation only; offline witness and competitor review, the specified private restore/checkpoint route, and conditional branch merges. This does not authorize provider calls, transcripts, Text Lock or publication. The owner's exact authorization, [current chat](https://app.notion.com/chat?t=415170b3b2798091bf8700a9e1731aff):
+
+> Owner authorization, granted by me in this message and already recorded in DECISIONS 2026-11-11 (cite it there): use the attached Token.txt for GitHub clone/fetch/push to kit-builder and studio only through a command-scoped credential helper; for private releases, pass it to gh per command as GH_TOKEN="$(cat <token file>)" gh ... and never export it; download, SHA-256 verify and restore the 2008 private checkpoint; upload new checkpoints to the same private release without overwriting; merge task branches under the 2026-11-10 merge decision. Never print, log or hash the token.
