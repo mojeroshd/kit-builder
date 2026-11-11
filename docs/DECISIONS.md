@@ -4,6 +4,12 @@ Visual owner verdicts belong in the [Studio catalog](https://github.com/mojerosh
 
 # Owner decisions
 
+## Project goal (standing)
+
+Date: 2026-11-11. Scope: governs every advisor and agent proposal until changed by the owner. The owner's exact message in [this chat](https://app.notion.com/chat?t=41505dc66def80ee8f5200a9c6fd7b06), verbatim:
+
+> «هدف ثابت پروژه: یک کانال انگلیسی یوتیوب دربارهٔ تاریخ پول و اقتصاد آمریکا. من موضوع می‌دهم و پنج تأیید؛ کیت یک ویدیوی ۹ تا ۱۰ دقیقه‌ای با ارائهٔ تجاری و بستهٔ انتشار تحویل می‌دهد؛ انتشار با خودم است. معیار موفقیت فعلی: سه ویدیوی منتشرشده تا ۲ دی ۱۴۰۵ (۲۳ دسامبر ۲۰۲۶). موضوع خوب یعنی تقاضای ثابت‌شده و یک سؤال روشن؛ شکاف اثبات‌شده لازم نیست. تا آن زمان کیت فقط برای رفع خرابی‌هایی تغییر می‌کند که جلوی تحویل ویدیو را می‌گیرند. درآمد یوتیوب و کیفیت انگلیسی نگرانی مشاور نیست. هر پیشنهادی که به این هدف کمک نکند به فهرست کارهای بعدی می‌رود.»
+
 ## Historical decisions imported 2026-11-10
 
 The following original decision-section text is retained verbatim from the [last pre-consolidation handoff at 629dbd05](https://github.com/mojeroshd/kit-builder/blob/629dbd05/docs/ADVISOR_HANDOFF.md). The [preserved context at c6bd5a4](https://github.com/mojeroshd/kit-builder/blob/c6bd5a4/docs/ledger/task/docs-owner-context-history.md) also retains it. Earlier original handoff decisions appeared at [6918f41](https://github.com/mojeroshd/kit-builder/blob/6918f41/docs/ADVISOR_HANDOFF.md); later wording supersedes the historical status where it says so. Dates in the text are decision dates where explicitly given; otherwise the original date is not recorded here. Translations and owner-reported wording are not presented as original-language messages. The source history remains immutable.

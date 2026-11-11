@@ -1,3 +1,5 @@
+[Project goal (standing)](DECISIONS.md#project-goal-standing)
+
 # Advisor entry point
 
 Read these sources in order before work:

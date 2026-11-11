@@ -1,5 +1,7 @@
 > Scope: status. Active rules: docs/RULES.md.
 
+[Project goal (standing)](DECISIONS.md#project-goal-standing)
+
 # Advisor handoff
 
 Start with [ADVISOR_START.md](ADVISOR_START.md); roadmap and Backlog: [PROJECT.md](../PROJECT.md). Check live Git heads and releases. Owner decisions: [decision register](DECISIONS.md) and [Studio catalog](https://github.com/mojeroshd/studio/blob/main/docs/CATALOG.md); historical context: [context history](ledger/task/docs-owner-context-history.md); operations and gate messages: [RUNBOOK.md](RUNBOOK.md).
