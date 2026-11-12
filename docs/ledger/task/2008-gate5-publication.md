@@ -13,10 +13,17 @@ Reuse: Studio catalog rows Lean document, SRT caption delivery and Kit publicati
 - Pushed task branch before changes. Owner’s exact closeout is recorded in [DECISIONS](../../DECISIONS.md#2026-11-13--2008-gate-4-route-test-closeout-and-private-gate-5-package); it does not approve commercial quality or public publication.
 - Independent release downloads: handoff SHA-256 `47b63221824fc01af3b05fcde83c9952fe0edad6409f0dbded80109e3367e29d`, captions `e089407249b0f8779fcf8a8570f29a61bbdeacced1eab5a87fc3dd2c1a91cb2b`, checksum file `856e31560dcdf5a7d403032ccc2ff1f4e6ba2a347d6ac64d609859e38c146ef7`; all matched supplied hashes. ZIP integrity passed. Downloaded release notes also matched `SHA256SUMS`. The checksum list records the owner-specified video hash, but the video itself was not downloaded or independently hashed.
 
+- Reused the verified Studio caption asset directly; `publication_step.py` independently verified the handoff and produced `PRIVATE_DRAFT` with 85 subtitle cues. The handoff is `EXPORTED_WITH_GAPS`: four owner-approved handoff-only word-time projections remain estimates, not exact acoustic measurements.
+- Editorial self-review: three distinct primary supported claims C11, C2, T; titles and thumbnail concepts are complementary and avoid invented Paulson bankruptcy or a specific collateral call. The ABACUS SEC account includes allegations; the $15 million deal fee is not a premium estimate. The second title was corrected before delivery because ABACUS closed in 2007, not 2008. Sources, credits and eight chapters use the release notes and actual shot clock; owner artwork is not listed as a public credit. Existing image/music rights and any image modifications need review before public use.
+- `python3 -B scripts/test_publication_step.py`: Ran 31 tests; OK. The specifically requested `python3 -B -m unittest discover -s tests -p 'test_*docs*.py' -v` returned `Ran 0 tests in 0.000s` / `NO TESTS RAN` (exit 5): it is not a pass. The actual repository docs test `python3 -B TOOLCHAIN/tests/test_rules_docs.py` returned `Ran 12 tests` / `OK`. The Toolchain default test is still running.
+- Lesson L300 was appended with the canonical script in `b2e20f1baa151805024c98aad8a3daa506e17a66`; append-only proof passed.
+
 ## Friction search
 
 An unauthenticated clone failed: `fatal: could not read Username for 'https://github.com': No such device or address`; `run.py friction` returned prior rows 105, 118, 150 and 178. The owner-authorized command-scoped GitHub token and canonical bootstrap succeeded. An initial search of the requested `reference/shared/skills/story_craft/` path failed because it is absent; the tracked `TOOLCHAIN/RULES/story_craft.md` was located and read, without claiming the missing guide was inspected.
 
+The requested `tests` discovery yielded no tests (exit 5); use the actual `TOOLCHAIN/tests/test_rules_docs.py` documentation suite and report the discrepancy rather than calling the empty selection a pass.
+
 ## Resume here
 
-Prepare supported metadata and the offline private package, run required tests, append a lesson via the canonical script in a clean separate append-only commit, then push each passing step. Preserve all receipts and do not request or infer publication approval.
+Finish and record the Toolchain default test, push final result, and present the private draft for owner review. The owner has not accepted Gate 5 or authorized public publication; do not infer either. The post-Gate-5 fix pass is deferred. Preserve all receipts.
