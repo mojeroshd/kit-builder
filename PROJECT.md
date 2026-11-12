@@ -25,6 +25,8 @@ Stabilisation precedes further episode production. Follow the ordered current ac
 
 ## Backlog
 
+- **Fix pass — cross-repository C41 merge ordering:** C41 “same merge” is impossible across two repositories. The rule should say: “Kit merges first, and the Studio row merges within the same task.” Owner-directed advisor decision; deferred, not an implemented rule change. [Evidence](docs/ledger/task/2008-resume-20261112.md).
+
 - **Fix pass — verifier sentences for all gated actions:** The verifier must print an accepted sentence for every consent-gated action, including offline alignment after restore. Preserve action-specific scope and existing gates; do not represent permission for synthesis or ASR as alignment-only permission. Owner-directed; not implemented in this pass. [Evidence](docs/ledger/task/2008-resume-20261112.md).
 
 - **Fix pass — latest full checkpoint selection:** Every `Resume here` must name the newest full checkpoint; the RUNBOOK new-chat route must pick the newest checkpoint of the latest stage from the private release, not blindly trust a stale ledger string. Preserve hash and ZIP verification and existing restore/consent gates. [Observed mismatch and recovery](docs/ledger/task/2008-resume-20261112.md). Deferred, not implemented in this recovery.
