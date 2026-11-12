@@ -590,8 +590,11 @@ class ListeningExport(unittest.TestCase):
   self.pending();p=L.prepare(self.root);r=L.confirm(self.root,p['packet_sha256'],'approve','TEST-ONLY:listening');S.new_epoch(self.root)
   packet=CLI.dispatch(CLI.parser().parse_args(['v31-consent-packet',str(self.root),'--scope','handoff','--receipt',r['receipt_sha256']]))
   S.consent(self.root,packet['accepted_sentence']+' please','TEST-ONLY:variant',0)
-  with self.assertRaises(ValueError) as rejected:L.require_export(self.root,r['receipt_sha256'])
-  self.assertIn(packet['accepted_sentence'],str(rejected.exception))
+  with self.assertRaisesRegex(ValueError,'Fresh scoped'):L.require_export(self.root,r['receipt_sha256'])
+  # Listening packets bind producer bytes, even error-only edits.
+  from unittest.mock import patch
+  with patch.object(L,'_producer_hashes',return_value={'synthetic':'different'}):
+   with self.assertRaisesRegex(ValueError,'Handoff producer changed'):L.require_export(self.root,r['receipt_sha256'])
   S.consent(self.root,packet['accepted_sentence'],'TEST-ONLY:exact',0)
   L.require_export(self.root,r['receipt_sha256'])
  def test_listening_export_after_restore_needs_fresh_scoped_consent(self):
