@@ -301,3 +301,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L295 (studio,handoff,visual-intents): A valid v3.1 handoff marker was rejected as an unmapped visual intent before shot-specific directions were considered.
 - L296 (studio,captions,timing): A source word could not fit inside its cue despite an accepted estimated handoff clock.
 - L297 (studio,render,graphics): A guarded render stopped because the graphic plan expected a 365 px label while rendered layout snapped it to 366 px.
+- L298 (studio,staging,asset-recovery): A verified handoff staging run refused a selected visual asset that was absent from the fresh sandbox.
