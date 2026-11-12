@@ -30,4 +30,8 @@ The owner accepted only private MVP route-test completion, not actual public pub
 
 ## Resume here
 
-Run fresh task tests, default acceptance and extended same-main identity comparison; only after C40 passes merge and delete the task branch. Then create and push the post-Gate-5 fixes branch from main. No public publication is authorized.
+The owner accepted the scoped route-test package; C40 checks at task code `8c787cef9927fe1c951fc8446da3614abda83618` against same-main `fc23bd6df62182804b2ba361e541494521770a19`: docs `Ran 12 tests` / `OK`; publication `Ran 31 tests in 0.237s` / `OK`; default `ran: 873, failures: 0, errors: 0, skipped: 0, successful: true, suites_passed: 37`, handoff and historical comparison `PASS`. Extended baseline and task both: `ran: 1531, failures: 2, errors: 88, skipped: 0, suites_passed: 40 of 60`; suite-qualified failure/error headers plus the suite import failure yielded 90 identities each, 0 new and 0 removed. This is a conditional comparison, not a green extended suite.
+
+A status inspection initially used an incorrectly typed working directory and returned `sandbox infrastructure error`; friction search found rows 48, 133 and 183. Repeated using the canonical working directory; no provider request or data change occurred.
+
+Next: verify main has not moved, merge this branch and push; delete the merged task branch. Then create and push `task/2008-post-gate5-fixes` from main. No public publication is authorized.
