@@ -24,6 +24,10 @@ An unauthenticated clone failed: `fatal: could not read Username for 'https://gi
 
 The requested `tests` discovery yielded no tests (exit 5); friction search found no prior match. The actual `TOOLCHAIN/tests/test_rules_docs.py` documentation suite passed instead; the empty selection is not a pass. Missing-guide friction search found rows 63 and 189. See [friction 206–207](../../FRICTION_LOG.md).
 
+## Owner route-test closeout — 2026-11-13
+
+The owner accepted only private MVP route-test completion, not actual public publication. The hash-bound receipt is stored outside the repository; the verbatim decision and chat evidence are in [DECISIONS](../../DECISIONS.md#2026-11-13--2008-gate-5-route-test-closeout). The three accepted package files are those at `602201d93c54d8e42c69db72b4409baf2a710089`; their exact hashes are recorded in the private receipt. The owner directed C40 closeout and the subsequent ranked fix pass.
+
 ## Resume here
 
-Present the [private draft](2008-gate5-publication-output/draft.md), [captions](2008-gate5-publication-output/captions.srt), and [manifest](2008-gate5-publication-output/manifest.json) for owner review. Keep this task branch available for that review; no merge or branch deletion is claimed. The owner has not accepted Gate 5 or authorized public publication; do not infer either. The post-Gate-5 fix pass is deferred. Preserve all receipts.
+Run fresh task tests, default acceptance and extended same-main identity comparison; only after C40 passes merge and delete the task branch. Then create and push the post-Gate-5 fixes branch from main. No public publication is authorized.

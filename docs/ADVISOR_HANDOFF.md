@@ -14,7 +14,7 @@ Gate 4 was closed by the owner solely as a route test on the hash-bound private 
 
 ## Next action
 
-The 2008 private Gate 5 publication draft is ready for owner review on `task/2008-gate5-publication`; follow the [task ledger](ledger/task/2008-gate5-publication.md#resume-here). The test is not for publication. Do not infer Gate 5 acceptance or public publication permission. After the package and owner review, perform the single ranked root-cause fix pass under the existing S50 limits.
+The owner closed the private Gate 5 route test; see the [decision register](DECISIONS.md#2026-11-13--2008-gate-5-route-test-closeout) and [task ledger](ledger/task/2008-gate5-publication.md#resume-here). This is not approval for public publication. After the publication branch satisfies C40, start the single ranked post-Gate-5 root-cause fix pass under the existing S50 limits.
 
 ## Standing duties
 

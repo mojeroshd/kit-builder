@@ -267,3 +267,10 @@ Scope: the presented 2008 listening packet `3e7cc3f3ae57d113762015a4d46b5d0aee78
 Scope: the specified private video and Gate 4 route-test closeout only; not commercial-quality acceptance or public publication. The owner's exact message in [this chat](https://app.notion.com/chat?t=4165af1ec82680da99bd00a954ac1099), verbatim:
 
 > دروازهٔ ۴ اپیزود ۲۰۰۸ را با ویدیوی خصوصی `test-2008-full-gate4-1080p-01` (`v31-full.mp4` با هش `4e7cd973f9141f891a1b4e357e078f7cb5b6a561086a4bb86d3c881b71a05ae1`) صرفاً به‌عنوان پایانِ تستِ مسیر می‌بندم تا به دروازهٔ ۵ برویم و تجربه‌ها را ثبت کنیم (کیفیت بصری تجاری نیست: متن اسناد نباید مات باشد، هایلایت نباید یک‌کلمه‌ای باشد، برای تصاویرِ خودم نباید `Source: Owner-supplied artwork` نوشته شود، و تعداد عکس‌های واقعی باید بیشتر و تکرار اسلایدها کمتر شود). این موارد را در فهرست اصلاحاتِ پس از دروازهٔ ۵ ثبت کن و همین الان بستهٔ انتشار خصوصی دروازهٔ ۵ (`draft.md`، `captions.srt` و `manifest.json`) را برای اپیزود ۲۰۰۸ بساز و تحویل بده.
+
+
+## 2026-11-13 — 2008 Gate 5 route-test closeout
+
+Scope: only the private MVP route-test package at commit `602201d93c54d8e42c69db72b4409baf2a710089`; this is not public-publication approval. The actual owner message in [this chat](https://app.notion.com/chat?t=4165af1ec82680da99bd00a954ac1099), verbatim:
+
+> بستهٔ انتشار خصوصی دروازهٔ ۵ اپیزود ۲۰۰۸ (`draft.md`، `captions.srt` و `manifest.json` در کامیت `602201d93c54d8e42c69db72b4409baf2a710089`) را به‌عنوان پایانِ تستِ مسیر دروازهٔ ۵ قبول می‌کنم (این اپیزود آزمایشی است و منتشر نمی‌شود). این تصمیم را ثبت کن، شاخهٔ `task/2008-gate5-publication` را طبق شرایط C40 در `main` ادغام کن، و بلافاصله مرحلهٔ «اصلاح ریشه‌ای پس از دروازهٔ ۵» (`Fix pass after 2008 gate 5` در `PROJECT.md`) را آغاز کن.
