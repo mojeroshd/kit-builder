@@ -21,7 +21,7 @@ A repeatable kit: the owner makes the five scoped decisions from topic choice th
 
 ## Current step
 
-The owner closed the private 2008 end-to-end MVP route test, including the gate-5 package, without authorizing publication; see the [decision](docs/DECISIONS.md#2026-11-13--2008-gate-5-route-test-closeout). After C40 closeout, start the single ranked post-gate-5 fix pass in the [advisor handoff](docs/ADVISOR_HANDOFF.md). Retain the original silver private text-only publication draft. The roadmap Backlog remains the source of outstanding work.
+The owner closed the private 2008 end-to-end MVP route test, including the gate-5 package, without authorizing publication; see the [decision](docs/DECISIONS.md#2026-11-13--2008-gate-5-route-test-closeout). The single ranked post-gate-5 fix pass has started; follow its [task ledger](docs/ledger/task/2008-post-gate5-fixes.md#resume-here) and the [advisor handoff](docs/ADVISOR_HANDOFF.md). Retain the original silver private text-only publication draft. The roadmap Backlog remains the source of outstanding work.
 
 ## Backlog
 

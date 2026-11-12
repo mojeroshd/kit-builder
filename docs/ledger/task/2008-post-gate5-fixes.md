@@ -1,0 +1,22 @@
+# 2008 post-Gate-5 fixes — Part 1
+
+## Goal and plan
+
+Step: PROJECT.md Stage 4, ranked fix pass after 2008 Gate 5. Reuse: [owner route-test closeout](../../DECISIONS.md#2026-11-13--2008-gate-5-route-test-closeout), [ranked fix-pass list](../../../PROJECT.md#fix-pass-after-2008-gate-5), `docs/RUNBOOK.md`, `checkpoint.py`, `front_safety.py`, `workflow_state.py`, existing v3.1 consent packets, [publication ledger](2008-gate5-publication.md), Studio catalog rows Kit route view and Kit v3.1 consent packets. Search both repositories and private release inventories before building; do not perform Studio work, public publication or provider calls.
+
+C02 risk: an old checkpoint, ambiguous consent wording or a misleading restore summary can misdirect a fresh operator; preserve all existing approvals, pinned baselines and actual evidence.
+
+## Evidence and progress
+
+- Gate 5 test closeout merged to main at `024074e5ac2fda1a4f331a714b7be8fa42726d5e`; the owner did not authorize publication. New branch pushed before work.
+- The new-chat template lacked an explicit newest-full-stage reconciliation and a through-next-stop attachment inventory. Existing documentation test enhanced first: targeted red `Ran 1 test` / `FAILED (failures=1)` with `AssertionError: 'newest full checkpoint of the latest stage' not found`. The template now names those requirements and preserves existing restore and fresh-consent safeguards.
+- Existing v3.1 consent packet work at `3a154ee` is already an ancestor of main; it covers topic, audio and handoff packets, not evidence that every consent stop or offline alignment is covered.
+- `checkpoint.py` is shared with legacy `manager.py` and front restore, and is runtime-pinned. Inventory frozen EP2 consumers and preserve its acceptance before any shared-code change. `front_safety.cap()` invokes `workflow_state.policy()` with no project/channel argument; no project-bound channel path was found in the inspected front code. Do not invent one.
+
+## Friction search
+
+An inspection used a mistyped working directory and returned `sandbox infrastructure error`; search returned 48, 133, 183, and the corrected canonical path worked. A search guessed absent `front_init.py` (`No such file or directory`); inspect tracked `front_cli.py` instead. The red documentation failure is intentional regression evidence.
+
+## Resume here
+
+Continue the ranked fix pass: reproduce and fix verified embedded-master reporting and project-channel policy isolation without changing frozen EP2 behavior, then inspect all action-specific consent stops including offline alignment. Preserve exact verifier wording and existing consent scope. Investigate C41 coordination: the user requested wording in C41, but C35 reserves rule additions to the advisor; do not silently change it or perform Studio work. For any reusable tool behavior change, arrange the required Studio catalog row within the same task before merge. Run requested docs, default and same-main extended comparisons; push each passing step. No new owner attachments are needed for offline fixture work; the setup token already exists outside the repository. No public publication is authorized.

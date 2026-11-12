@@ -509,6 +509,10 @@ class RulesDocumentation(unittest.TestCase):
         self.assertNotIn('only if that route fails for any reason', paragraph)
 
     def test_runbook_front_commands_match_cli_parser(self):
+        resume = (ROOT / 'docs/RUNBOOK.md').read_text(encoding='utf-8').split('## New chat resume', 1)[1].split('## New-project', 1)[0]
+        self.assertIn('newest full checkpoint of the latest stage', resume)
+        self.assertIn('newer task ledgers and private release assets', resume)
+        self.assertIn('all required owner attachments through the next owner stop', resume)
         sys.path.insert(0, str(ROOT / 'TOOLCHAIN/SYSTEM/scripts/python'))
         try:
             import front_cli
