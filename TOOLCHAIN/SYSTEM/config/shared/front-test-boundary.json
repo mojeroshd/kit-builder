@@ -22437,6 +22437,14 @@
       "reason": "Offline preserved ASR reconciliation provenance and zero-send regression",
       "profile": "extended_active",
       "profile_reason": "Task-specific regression run explicitly and in the extended active selection."
+    },
+    {
+      "id": "test_offline_asr_reconcile.Adoption.test_conflicting_cache_never_publishes_words",
+      "path": "tests/test_offline_asr_reconcile.py",
+      "status": "active",
+      "reason": "Offline preserved ASR reconciliation provenance and zero-send regression",
+      "profile": "extended_active",
+      "profile_reason": "Task-specific regression run explicitly and in the extended active selection."
     }
   ],
   "research_pytest_root": "tests/role_tests/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/tests",

@@ -87,6 +87,13 @@ class Adoption(Provenance):
   (self.work/'asr-responses'/self.ident['semantics']/'attempt-000001.body').write_bytes(self.raw+b' ')
   with self.assertRaises(Blocked):self.run_adopt()
   self.assertEqual(json.loads(self.journal.read_text())['status'],'RECONCILIATION_REQUIRED')
+ def test_conflicting_cache_never_publishes_words(self):
+  from audioflow.core import atomic_json
+  cache=self.work/'asr-chunks'/(self.ident['semantics']+'.json');atomic_json(cache,{'identity':self.ident,'words':[],'words_sha256':'wrong'})
+  output=self.root/'words.json'
+  with self.assertRaises(Blocked):self.run_adopt(output=output)
+  self.assertFalse(output.exists())
+  self.assertEqual(json.loads(self.journal.read_text())['status'],'RECONCILIATION_REQUIRED')
  def test_wrong_request_binding_rejected(self):
   from audioflow.core import atomic_json
   row=json.loads(self.journal.read_text());row['attempts'][-1]['dispatch_binding']='0'*64;atomic_json(self.journal,row)

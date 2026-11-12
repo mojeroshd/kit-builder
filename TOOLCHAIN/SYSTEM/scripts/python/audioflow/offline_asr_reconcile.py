@@ -120,16 +120,14 @@ def adopt(*,master,cfg,language,work,expected_master_sha256,expected_plan_sha256
             if errors:raise Blocked('Merged ASR words fail tolerant clock validation')
             if file_sha(master)!=expected_master_sha256 or body.read_bytes()!=raw or file_sha(journal)!=expected_journal_sha256:raise Blocked('Inputs changed during reconciliation')
             result={'schema':'audioflow.groq-words.v1','audio_sha256':rec['master_sha256'],'asr_derivative':G._description(rec),'plan_sha256':plan['consent_sha256'],'provider':'groq_whisper','model':'whisper-large-v3','words':merged,'alignment_status':'UNVERIFIED','production_ready':False}
-            if output is not None:
-                out=Path(output);encoded=(json.dumps(result,sort_keys=True,ensure_ascii=False,indent=2,allow_nan=False)+'\n').encode()
-                if out.exists():
-                    if out.is_symlink() or out.read_bytes()!=encoded:raise Blocked('Existing words conflict')
-                else:atomic_bytes(out,encoded,replace=False)
             cache=local(work,'asr-chunks/'+ident['semantics']+'.json')
             value={'identity':ident,'words':words,'words_sha256':fingerprint(words)}
-            if cache.exists():
-                if read_json(cache)!=value:raise Blocked('Existing ASR cache conflicts')
-            else:atomic_json(cache,value,replace=False)
+            if cache.exists() and read_json(cache)!=value:raise Blocked('Existing ASR cache conflicts')
+            if output is not None:
+                out=Path(output);encoded=(json.dumps(result,sort_keys=True,ensure_ascii=False,indent=2,allow_nan=False)+'\n').encode()
+                if out.exists() and (out.is_symlink() or out.read_bytes()!=encoded):raise Blocked('Existing words conflict')
+                if not out.exists():atomic_bytes(out,encoded,replace=False)
+            if not cache.exists():atomic_json(cache,value,replace=False)
             row.setdefault('reconciliations',[]).append({'attempt':attempt['number'],'decision':'PRESERVED_RESPONSE','prior_sha256':expected_journal_sha256,'asr_plan_sha256':expected_plan_sha256,'audio_sha256':expected_master_sha256,'provenance':provenance,'provider_requests':0})
             row['status']='CACHED';attempt['status']='CACHED';attempt['reconciliation']='PRESERVED_RESPONSE';atomic_json(journal,row)
             return result
