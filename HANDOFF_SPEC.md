@@ -1,6 +1,6 @@
 > Scope: contract. Active rules: docs/RULES.md.
 
-> **Latest release: 1929-opening-e1-r1-handoff-v31 (v3.1)**. Consumer verification below describes this private release. The remaining v2 material is historical.
+> **Latest release: 2008-question-e1-handoff-v31 (v3.1)**. Consumer verification below describes this private release. The remaining v2 material is historical.
 
 # Phase 1 → video builder handoff: v3.1, with historical v2 reference
 
@@ -11,7 +11,7 @@ The historical v2 output directory is `HANDOFF_<run_key>_<fingerprint-prefix>/`,
 ## Consumer verification
 
 For the video builder, the current package is the **`HANDOFF_V31.zip` asset**
-on [Release `1929-opening-e1-r1-handoff-v31`](https://github.com/mojeroshd/kit-builder/releases/tag/1929-opening-e1-r1-handoff-v31),
+on [Release `2008-question-e1-handoff-v31`](https://github.com/mojeroshd/kit-builder/releases/tag/2008-question-e1-handoff-v31),
 not GitHub's automatic “Source code” ZIP. **Always use a FULL Git clone of
 kit-builder at the pinned commit**, including schemas, contracts and supporting
 modules. Never copy individual verifier files: a partial copy failed because a
@@ -27,17 +27,17 @@ requires no pip installation. All paths below are relative to this empty directo
 
 ### 1. Obtain the full, pinned producer
 
-This pin is the producer commit for `1929-opening-e1-r1-handoff-v31`, not a floating `main`.
+This pin is the producer commit for `2008-question-e1-handoff-v31`, not a floating `main`.
 For another release, use its producer commit and the baseline at that commit.
 
 ```sh
 set -eu
 : "${KIT_GITHUB_TOKEN:?Supply a repository-scoped token in the environment}"
-PIN=5940d01361469e289237d5cbfd44f8a88f0d8372
+PIN=dbb4089cdef5206550f57593489f87bdb431df64
 export PIN
 git -c credential.helper= -c 'credential.helper=!f() { printf "username=x-access-token\npassword=%s\n" "$KIT_GITHUB_TOKEN"; }; f' clone https://github.com/mojeroshd/kit-builder.git kit-builder
 git -C kit-builder checkout --detach "$PIN"
-test "$(git -C kit-builder rev-parse '1929-opening-e1-r1-handoff-v31^{commit}')" = "$PIN"
+test "$(git -C kit-builder rev-parse '2008-question-e1-handoff-v31^{commit}')" = "$PIN"
 ```
 
 ### 2A. Download the Release asset (normal route)
@@ -62,10 +62,10 @@ opener = request.build_opener(AssetRedirect())
 headers = {'Authorization': 'Bearer ' + os.environ['KIT_GITHUB_TOKEN'],
            'Accept': 'application/vnd.github+json',
            'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'kit-builder-consumer'}
-url = 'https://api.github.com/repos/mojeroshd/kit-builder/releases/tags/1929-opening-e1-r1-handoff-v31'
+url = 'https://api.github.com/repos/mojeroshd/kit-builder/releases/tags/2008-question-e1-handoff-v31'
 with opener.open(request.Request(url, headers=headers), timeout=120) as response:
     release = json.load(response)
-assert release['tag_name'] == '1929-opening-e1-r1-handoff-v31' and not release['draft']
+assert release['tag_name'] == '2008-question-e1-handoff-v31' and not release['draft']
 asset = next(a for a in release['assets'] if a['name'] == 'HANDOFF_V31.zip')
 headers['Accept'] = 'application/octet-stream'
 with opener.open(request.Request(asset['url'], headers=headers), timeout=120) as response:
@@ -91,7 +91,7 @@ from pathlib import Path
 
 # Read the canonical baseline from the SAME pinned clone, never floating main.
 baselines = Path('kit-builder/docs/BASELINES.md').read_text()
-rows = re.findall(r'^\| 1929 opening E1_R1 v3\.1 handoff \| (\d+) \| `([0-9a-f]{64})` \|$', baselines, re.M)
+rows = re.findall(r'^\| 2008 question E1 v3\.1 handoff \| (\d+) \| `([0-9a-f]{64})` \|$', baselines, re.M)
 assert len(rows) == 1, 'Expected exactly one current baseline row; stop if its format changed'
 expected_bytes, expected_sha256 = rows[0]
 package = Path(os.environ['PACKAGE'])
@@ -100,9 +100,9 @@ assert package.stat().st_size == int(expected_bytes), 'Baseline size mismatch'
 assert actual_sha256 == expected_sha256, 'Baseline SHA-256 mismatch'
 result = json.loads(Path('verification.json').read_text())
 assert result['zip_sha256'] == actual_sha256
-assert (result['status'], result['files'], result['shots'], result['gap_count']) == ('EXPORTED', 9, 10, 0)
+assert (result['status'], result['files'], result['shots'], result['gap_count']) == ('EXPORTED_WITH_GAPS', 9, 85, 4)
 assert result['directing_inputs']['status'] == 'PASS'
-print('PASS: baseline matches docs/BASELINES.md; 9 files, 10 shots, 0 gaps; EXPORTED')
+print('PASS: baseline matches docs/BASELINES.md; 9 files, 85 shots, 4 gaps; EXPORTED_WITH_GAPS')
 PY
 unset KIT_GITHUB_TOKEN
 ```
@@ -110,7 +110,7 @@ unset KIT_GITHUB_TOKEN
 **Expected success:** both commands exit `0`; the second prints exactly:
 
 ```text
-PASS: baseline matches docs/BASELINES.md; 9 files, 10 shots, 0 gaps; EXPORTED
+PASS: baseline matches docs/BASELINES.md; 9 files, 85 shots, 4 gaps; EXPORTED_WITH_GAPS
 ```
 
 `verification.json` contains the producer's complete JSON result, including the
@@ -123,7 +123,7 @@ that file and are deliberately not copied into this specification.
 The ZIP contains exactly `manifest.json`, `script/locked-script.md`,
 `audio/narration.wav`, `timing/timing.json`, `timing/shots.json`,
 `directing_inputs.json`, `GAPS.json`, `timing/words.json` and
-`evidence/quotes.json`. Read `GAPS.json` before use: this package lists no gaps.
+`evidence/quotes.json`. Read `GAPS.json` before use: this package lists four owner-approved, handoff-only word-start projections.
 Word timing remains a reviewed estimate, not exact measured boundaries. Original
 ASR responses and the accepted timing receipt remain unchanged. Verification is
 not factual approval, artwork clearance,
@@ -140,7 +140,7 @@ The first real v3.1 export was the private Rehearsal 03 release; the current rel
 
 For v3.1, each shot’s `visual_intent` is a non-`none` lowercase underscore marker bound through the sidecar to that shot’s exact narration sentence: `stock_exchange` is a valid marker; the prose sentence `Show stock exchange` is not accepted by this field. This field contract does not turn a marker into a sourced asset or a rights clearance. Studio pre-lock availability input may separately use prose intent; do not confuse that input with the v3.1 field.
 
-The versioned `front handoff-v31` route uses the isolated `front_handoff_v31_export.py` by default; the existing v2 `front handoff` route remains unchanged. Its first real gated export passed with the owner-approved six quotation gaps. Each new export requires general consent and a v3.1-specific exact-input grant including word and quote hashes. A restored checkpoint does not carry consent. No media render or release is authorized by handoff verification.
+The versioned `front handoff-v31` route uses the isolated `front_handoff_v31_export.py` by default; the existing v2 `front handoff` route remains unchanged. Its first real gated export passed with the owner-approved six quotation gaps. New exports require current scoped consent and the applicable v3.1 exact-input or listening-receipt-bound approval, as described in RUNBOOK. A restored checkpoint does not carry consent. No media render or release is authorized by handoff verification.
 
 ## Core interchange and evidence
 
