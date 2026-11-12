@@ -83,7 +83,7 @@ def require_export(root,digest,rs=None,bindings=None):
     import front_safety
     root,path,p,r=_verified_receipt(root,digest)
     grant=front_safety.require_consent(root);epoch=sha(safe(root,'.front-runtime/EPOCH.json').read_bytes())
-    if epoch!=p['epoch_sha256']:require(grant['owner_message']==fresh_consent_sentence(digest),'Fresh scoped listening-export consent required after restore')
+    if epoch!=p['epoch_sha256']:require(grant['owner_message']==fresh_consent_sentence(digest),'Fresh scoped listening-export consent required after restore; accepted sentence: '+fresh_consent_sentence(digest))
     if rs is not None:
         allowed=set(p['inputs'])|set(r['derived'])
         if p['word_projection_gaps']:allowed|={'.front-runtime/EPOCH.json','.front-runtime/HANDOFF_WORD_ADJUSTMENT.json',str(path.relative_to(root))}

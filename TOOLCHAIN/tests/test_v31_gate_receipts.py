@@ -179,7 +179,8 @@ class ContentAudio(unittest.TestCase):
   receipt=V.require_shot_receipt(self.root);digest=C.sha(C.encode(receipt));S.new_epoch(self.root)
   packet=CLI.dispatch(CLI.parser().parse_args(['v31-consent-packet',str(self.root),'--scope','audio','--receipt',digest]))
   S.consent(self.root,packet['accepted_sentence']+' please','TEST-ONLY:variant',0)
-  with self.assertRaisesRegex(ValueError,'Fresh action-scoped'):A._require_audio_authority(self.root,receipt)
+  with self.assertRaises(ValueError) as rejected:A._require_audio_authority(self.root,receipt)
+  self.assertIn(packet['accepted_sentence'],str(rejected.exception))
   S.consent(self.root,packet['accepted_sentence'],'TEST-ONLY:exact',0)
   A._require_audio_authority(self.root,receipt)
  def test_v31_run_restored_epoch_requires_fresh_action_scope(self):
@@ -328,7 +329,8 @@ class TopicPlanning(unittest.TestCase):
   r=self.accepted();S.new_epoch(self.root)
   packet=CLI.dispatch(CLI.parser().parse_args(['v31-consent-packet',str(self.root),'--scope','topic','--receipt',r['receipt_sha256']]))
   S.consent(self.root,packet['accepted_sentence']+' please','TEST-ONLY:variant',0)
-  with self.assertRaisesRegex(ValueError,'Fresh scoped'):V.require_topic(self.root,r['receipt_sha256'])
+  with self.assertRaises(ValueError) as rejected:V.require_topic(self.root,r['receipt_sha256'])
+  self.assertIn(packet['accepted_sentence'],str(rejected.exception))
   S.consent(self.root,packet['accepted_sentence'],'TEST-ONLY:exact',0)
   self.assertEqual(V.require_topic(self.root,r['receipt_sha256'])['receipt_sha256'],r['receipt_sha256'])
  def test_topic_requires_new_epoch_consent(self):
@@ -588,7 +590,8 @@ class ListeningExport(unittest.TestCase):
   self.pending();p=L.prepare(self.root);r=L.confirm(self.root,p['packet_sha256'],'approve','TEST-ONLY:listening');S.new_epoch(self.root)
   packet=CLI.dispatch(CLI.parser().parse_args(['v31-consent-packet',str(self.root),'--scope','handoff','--receipt',r['receipt_sha256']]))
   S.consent(self.root,packet['accepted_sentence']+' please','TEST-ONLY:variant',0)
-  with self.assertRaisesRegex(ValueError,'Fresh scoped'):L.require_export(self.root,r['receipt_sha256'])
+  with self.assertRaises(ValueError) as rejected:L.require_export(self.root,r['receipt_sha256'])
+  self.assertIn(packet['accepted_sentence'],str(rejected.exception))
   S.consent(self.root,packet['accepted_sentence'],'TEST-ONLY:exact',0)
   L.require_export(self.root,r['receipt_sha256'])
  def test_listening_export_after_restore_needs_fresh_scoped_consent(self):

@@ -77,7 +77,7 @@ def _require_audio_authority(root, text):
                 'Current epoch needs the action-scoped Text Lock message and reference')
     else:
         require(grant['owner_message'] == fresh_audio_consent_sentence(sha(encode(text))),
-                'Fresh action-scoped audio consent required after restore')
+                'Fresh action-scoped audio consent required after restore; accepted sentence: ' + fresh_audio_consent_sentence(sha(encode(text))))
     return grant
 
 
