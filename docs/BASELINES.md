@@ -100,3 +100,11 @@ This is a private Studio testing handoff, independently verified as `EXPORTED_WI
 | 1929 opening E1_R1 v3.1 handoff | 2603426 | `67aa2b5188d3e9de5b2683b2dee1fe2cde7e3fd54450b44726f3badec81a8133` |
 
 This private opening handoff was independently verified as `EXPORTED` with 10 shots, nine files and zero listed package gaps. It is not a factual, artwork, render or public-publication approval. Source and research limitations remain separate from package-gap count. Earlier baselines remain unchanged.
+
+## 2008 question E1 v3.1 handoff
+
+| Archive | Bytes | SHA-256 |
+| --- | ---: | --- |
+| 2008 question E1 v3.1 handoff | 23185213 | `47b63221824fc01af3b05fcde83c9952fe0edad6409f0dbded80109e3367e29d` |
+
+Private Studio handoff, independently verified `EXPORTED_WITH_GAPS`, nine files, 85 shots, four owner-approved handoff-only word-start projections and directing inputs PASS. Timing remains estimated; no source, artwork or public-publication clearance is implied. Prior baselines remain unchanged.
