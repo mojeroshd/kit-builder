@@ -317,6 +317,22 @@ class FrontM2(unittest.TestCase):
   a=S.create(self.root,'manual');b=S.create(self.root,'manual');self.assertEqual(a['sha256'],b['sha256'])
   import checkpoint as K
   legacy=K.create(self.root,'manual');self.assertIn('GitHub',legacy['line']);self.assertNotIn('Notion',legacy['line']);self.assertNotIn('Notion',K.RESUME)
+  master=self.root/'audio/owner/narration_master.wav';master.parent.mkdir(parents=True,exist_ok=True);master.write_bytes(b'SYNTHETIC VERIFIED MASTER')
+  embedded=S.create(self.root,'manual');result=S.restore(embedded['zip'],self.base/'embedded-restored');self.assertIn('embedded master audio verified',result['line']);self.assertNotIn('master audio NOT supplied',result['line'])
+  self.assertEqual((self.base/'embedded-restored/audio/owner/narration_master.wav').read_bytes(),master.read_bytes())
+  # A contradictory embedded binding must never be described as verified.
+  bad=self.base/'bad-embedded.zip'
+  with zipfile.ZipFile(embedded['zip']) as source,zipfile.ZipFile(bad,'w') as dest:
+   for item in source.infolist():
+    raw=source.read(item.filename)
+    if item.filename=='CHECKPOINT_MANIFEST.json':
+     manifest=json.loads(raw);manifest['embedded_master']['sha256']='0'*64;raw=C.encode(manifest)
+    dest.writestr(item,raw)
+  self.assertIn('embedded master audio unverified',S.restore(bad,self.base/'bad-restored')['line'])
+  # Older front archives can contain the automatic master without embedded_master metadata.
+  master.unlink();auto=self.root/'FRONT/AUTO_AUDIO/narration_master.wav';auto.parent.mkdir(parents=True);auto.write_bytes(b'SYNTHETIC AUTO MASTER')
+  automatic=S.create(self.root,'manual');self.assertIn('embedded master audio verified',S.restore(automatic['zip'],self.base/'auto-restored')['line'])
+  self.assertIn('master audio NOT supplied',S.restore(a['zip'],self.base/'no-master-restored')['line'])
  def test_db_archive_hash_bound_restore(self):
   db=self.root/'research.db'
   with contextlib.closing(sqlite3.connect(db)) as c:c.execute('CREATE TABLE example(x)')

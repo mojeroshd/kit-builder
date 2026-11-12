@@ -225,10 +225,27 @@ def restore(zpath, into=None, audio=None, overwrite=False):
                 d = target / rel; d.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(audio, d)
                 if W.sha_file(d) != audio_bytes_sha: raise ValueError('Audio copy verification failed: ' + rel)
         if merged is not None:W.atomic_write(log,merged)
+        # A front checkpoint can carry the master inside PROJECT, rather than
+        # as the legacy external --audio input. Report only restored, manifest-
+        # verified bytes; this says nothing about listening or provenance.
+        audio_label = ', master audio verified' if audio else ', master audio NOT supplied'
+        embedded = m.get('embedded_master')
+        if not audio and m.get('front_policy'):
+            candidates = ('audio/owner/narration_master.wav', 'OWNER_AUDIO/narration_master.wav', 'FRONT/AUTO_AUDIO/narration_master.wav')
+            found = [rel for rel in candidates if 'PROJECT/' + rel in data]
+            if embedded is not None:
+                found = [rel for rel in found if isinstance(embedded, dict)
+                         and isinstance(embedded.get('restore_to'), list)
+                         and rel in embedded['restore_to']
+                         and embedded.get('sha256') == m['files']['PROJECT/' + rel]]
+            if found and all(W.sha_file(safe_dest(target, rel)) == m['files']['PROJECT/' + rel] for rel in found):
+                audio_label = ', embedded master audio verified'
+            elif embedded is not None:
+                audio_label = ', embedded master audio unverified'
         s = W.summary(target)
         return {'status': 'PASS', **({'runlog_merge':merge_detail} if merge_detail is not None else {}), **({'script_binding':script_binding} if script_binding is not None else {}), 'project': str(target), 'files': len(data), 'state': s.get('state'), 'consistent': s.get('consistent'),
                 'next_safe_action': s.get('next_safe_action'),
-                'line': 'RESTORED %s (%d files, all hashes verified%s). State %s. Next: %s' % (target, len(data), ', master audio verified' if audio else ', master audio NOT supplied', s.get('state'), s.get('next_safe_action'))}
+                'line': 'RESTORED %s (%d files, all hashes verified%s). State %s. Next: %s' % (target, len(data), audio_label, s.get('state'), s.get('next_safe_action'))}
 
 def latest(store=None):
     s = Path(store) if store else store_dir()
