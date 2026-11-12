@@ -296,3 +296,8 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L290 (research,evidence,topic-check): A market-led research packet could declare qualifying witness video identifiers, channels or view counts without matching the captured topic-check evidence.
 - L291 (documentation,writing): The owner reported a script draft did not follow the kit's writing guide although the guide existed.
 - L292 (handoff): A v3.1 handoff export refused an empty pre-created output directory with Output conflict; use a new revision, never overwrite.
+- L293 (resume,checkpoint): A stale resume ledger led to restoring an earlier 2008 checkpoint without later gate-3 audio and evidence.
+- L294 (audio,asr,recovery): A successful retained ASR response could not be adopted because its request journal remained reconciliation-required and lacked a response-body hash.
+- L295 (studio,handoff,visual-intents): A valid v3.1 handoff marker was rejected as an unmapped visual intent before shot-specific directions were considered.
+- L296 (studio,captions,timing): A source word could not fit inside its cue despite an accepted estimated handoff clock.
+- L297 (studio,render,graphics): A guarded render stopped because the graphic plan expected a 365 px label while rendered layout snapped it to 366 px.
