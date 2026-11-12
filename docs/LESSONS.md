@@ -302,3 +302,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L296 (studio,captions,timing): A source word could not fit inside its cue despite an accepted estimated handoff clock.
 - L297 (studio,render,graphics): A guarded render stopped because the graphic plan expected a 365 px label while rendered layout snapped it to 366 px.
 - L298 (studio,staging,asset-recovery): A verified handoff staging run refused a selected visual asset that was absent from the fresh sandbox.
+- L299 (studio,render,document): A guarded sample rejected document frames after stronger 3D perspective and a signed right-facing tilt were introduced.
