@@ -260,3 +260,10 @@ The owner subsequently specified a clean project location and preservation of th
 Scope: the presented 2008 listening packet `3e7cc3f3ae57d113762015a4d46b5d0aee7846fbd65e262499914c034eef6320`, its 15 checkpoints, four disclosed handoff-only word-start projections and private v3.1 handoff export. This is the owner's reply to the shown packet, not independent proof of what was heard. It does not approve public publication, a new provider request, or a standing change to the 9–10 minute target. Actual owner reply in [this chat](https://app.notion.com/chat?t=4156d38a34f880f69ae400a92e164b8d), verbatim:
 
 > «تایید»
+
+
+## 2026-11-13 — 2008 Gate 4 route-test closeout and private Gate 5 package
+
+Scope: the specified private video and Gate 4 route-test closeout only; not commercial-quality acceptance or public publication. The owner's exact message in [this chat](https://app.notion.com/chat?t=4165af1ec82680da99bd00a954ac1099), verbatim:
+
+> دروازهٔ ۴ اپیزود ۲۰۰۸ را با ویدیوی خصوصی `test-2008-full-gate4-1080p-01` (`v31-full.mp4` با هش `4e7cd973f9141f891a1b4e357e078f7cb5b6a561086a4bb86d3c881b71a05ae1`) صرفاً به‌عنوان پایانِ تستِ مسیر می‌بندم تا به دروازهٔ ۵ برویم و تجربه‌ها را ثبت کنیم (کیفیت بصری تجاری نیست: متن اسناد نباید مات باشد، هایلایت نباید یک‌کلمه‌ای باشد، برای تصاویرِ خودم نباید `Source: Owner-supplied artwork` نوشته شود، و تعداد عکس‌های واقعی باید بیشتر و تکرار اسلایدها کمتر شود). این موارد را در فهرست اصلاحاتِ پس از دروازهٔ ۵ ثبت کن و همین الان بستهٔ انتشار خصوصی دروازهٔ ۵ (`draft.md`، `captions.srt` و `manifest.json`) را برای اپیزود ۲۰۰۸ بساز و تحویل بده.
