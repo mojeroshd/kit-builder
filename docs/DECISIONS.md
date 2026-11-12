@@ -254,3 +254,9 @@ Scope: this one restore only. The owner’s exact message in [this chat](https:/
 > «اجازه می‌دهم پروژهٔ ۲۰۰۸ از نسخهٔ پشتیبان CHECKPOINT\_FRONT\_RUN-20261110-first-real-episode-2008-e1\_manual\_3aa95ab0d33eedf7.zip بازیابی شود و جای بازیابی اشتباهِ بدون صدا را بگیرد. این اجازه فقط برای بازیابی است.»
 
 The owner subsequently specified a clean project location and preservation of the incorrect restore; this does not authorize alignment or provider requests after restoration.
+
+## 2026-11-12 — 2008 listening packet acceptance
+
+Scope: the presented 2008 listening packet `3e7cc3f3ae57d113762015a4d46b5d0aee7846fbd65e262499914c034eef6320`, its 15 checkpoints, four disclosed handoff-only word-start projections and private v3.1 handoff export. This is the owner's reply to the shown packet, not independent proof of what was heard. It does not approve public publication, a new provider request, or a standing change to the 9–10 minute target. Actual owner reply in [this chat](https://app.notion.com/chat?t=4156d38a34f880f69ae400a92e164b8d), verbatim:
+
+> «تایید»
