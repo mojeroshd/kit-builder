@@ -615,11 +615,20 @@ class ListeningExport(unittest.TestCase):
   S.consent(self.root,packet['accepted_sentence'],'TEST-ONLY:exact',0)
   L.require_export(self.root,r['receipt_sha256'])
  def test_listening_export_after_restore_needs_fresh_scoped_consent(self):
-  import v31_listening as L,front_safety as S
+  import v31_listening as L,front_safety as S,front_cli as CLI
   self.pending();p=L.prepare(self.root);r=L.confirm(self.root,p['packet_sha256'],'approve','TEST-ONLY:listening');checkpoint=S.create(self.root,'timing')
   dest=self.f.base/'restore-listening';S.restore(checkpoint['zip'],dest)
+  expected=L.consent_packet(dest,r['receipt_sha256'])['accepted_sentence']
+  args=CLI.parser().parse_args(['handoff-v31',str(dest),'--out',str(self.f.base/'cli-restored-out'),'--listening-receipt',r['receipt_sha256']])
+  with self.assertRaises(ValueError) as missing:CLI.dispatch(args)
+  self.assertIn(expected,str(missing.exception))
+  S.consent(dest,'approve','TEST-ONLY:stale',0);S.new_epoch(dest)
+  with self.assertRaises(ValueError) as stale:CLI.dispatch(args)
+  self.assertIn(expected,str(stale.exception))
   with self.assertRaises((ValueError,OSError)):L.export(dest,r['receipt_sha256'],self.f.base/'restored-out')
   S.consent(dest,'approve','TEST-ONLY:fresh',0)
+  with self.assertRaises(ValueError) as mismatch:CLI.dispatch(args)
+  self.assertIn(expected,str(mismatch.exception))
   with self.assertRaisesRegex(ValueError,'Fresh scoped'):L.export(dest,r['receipt_sha256'],self.f.base/'restored-out')
   S.consent(dest,L.fresh_consent_sentence(r['receipt_sha256']),'TEST-ONLY:fresh',0)
   out=L.export(dest,r['receipt_sha256'],self.f.base/'restored-out');self.assertTrue(out['status'].startswith('EXPORTED'))

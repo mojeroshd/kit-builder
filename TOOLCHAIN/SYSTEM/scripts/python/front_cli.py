@@ -68,11 +68,26 @@ def dispatch(a):
   from front_handoff_v2 import export
   c=project(root);result=export(root,a.out,c['front_handoff_ledger']['file']);return S.finish_stage(root,'handoff',result)
  if a.cmd=='handoff-v31':
-  d=S.doctor(root);require(d['status']=='READY_FOR_HANDOFF','Front doctor blocked: '+json.dumps(d['missing']))
+  d=S.doctor(root)
+  if d['status']!='READY_FOR_HANDOFF':
+   message='Front doctor blocked: '+json.dumps(d['missing'])
+   if a.listening_receipt and any(q.get('check')=='fresh_consent' for q in d['missing']):
+    from v31_listening import _verified_receipt,consent_packet
+    try:_,_,packet,_=_verified_receipt(root,a.listening_receipt)
+    except (ValueError,OSError,KeyError,TypeError) as error:
+     raise ValueError(message+'; listening receipt cannot be verified: '+str(error)) from error
+    epoch=sha(safe(root,'.front-runtime/EPOCH.json').read_bytes())
+    if epoch!=packet['epoch_sha256']:
+     message+='; accepted sentence: '+consent_packet(root,a.listening_receipt)['accepted_sentence']
+   raise ValueError(message)
   require(a.listening_receipt or project(root).get('front_gate_model')!='v31','V3.1 projects require listening-bound export')
   if a.listening_receipt:
-   from v31_listening import export
-   result=export(root,a.listening_receipt,a.out)
+   from v31_listening import export,consent_packet
+   try:result=export(root,a.listening_receipt,a.out)
+   except ValueError as error:
+    if str(error)=='Fresh scoped listening-export consent required after restore':
+     raise ValueError(str(error)+'; accepted sentence: '+consent_packet(root,a.listening_receipt)['accepted_sentence']) from error
+    raise
   else:
    from front_handoff_v31_export import export
    c=project(root);result=export(root,a.out,c['front_handoff_ledger']['file'])
