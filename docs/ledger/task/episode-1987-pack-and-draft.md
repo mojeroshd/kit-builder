@@ -14,6 +14,16 @@ The attached SRT was copied byte-identically and imported as `owner_supplied`: S
 
 Research checkpoint `05960e027a3c6e2a62c757d998b4bbdd0015117f4a0ccd0e4f802d132bd9454c` and bound DB `1147cdd824e138bd9d6128c18d02b98c5d62361e76668d34b4d90546d02bba89` were ZIP-checked, uploaded without overwrite after release-asset and binding inspection, then re-downloaded and byte-compared. No YouTube/Gemini/Groq call or caption download was made. The requested path `docs/ledger/task/2008-question-research.md` does not exist; exact friction search found no match; the actual `2008-gate2-question.md` and the prior research ledger were inspected instead.
 
+## Restored-epoch consent stop
+
+Restore created a fresh epoch. The user's authorization was received before the restore and is not a post-restore topic-consent reply; the prior Gate 1 receipt is not a current-epoch grant. C16–C17 and RUNBOOK Restore and fresh consent require an actual fresh scoped reply for gated continuation. The actual verifier returned the complete original reviewed topic packet and this exact request (not an approval):
+
+> I approve free-tier official research and comment planning and execution for topic receipt 4a88ede7be8e98174e7a0424bb1288b578eb887d42d858f2df16238248e7c5f3, within code caps and without automatic retry.
+
+This sentence includes provider execution, while the current task explicitly prohibits YouTube, Gemini and Groq API calls. Do not silently broaden the request or execute providers; disclose the mismatch and obtain an actual owner decision. The older reviewed packet describes an earlier research snapshot; later actual research and owner transcript do not alter those historical bytes. The generated request is preserved at `research/fresh-topic-consent-packet.json`; it is not a grant. Independent official historical source captures were obtained for provisional research; they are not an approved claim ledger or completed EpisodePack.
+
+Research checkpoint `78cdb2ce5473e46fee9b75664f1a9ce156087ef7769e3f2720c6267e627233cd`, bound DB `1147cdd824e138bd9d6128c18d02b98c5d62361e76668d34b4d90546d02bba89`, and the request are in the existing private prerelease. Both assets were newly re-downloaded and byte-compared; no archive was overwritten. No EpisodePack, Gate 2 draft, review packet, Text Lock, provider call or branch merge is claimed. Preserve this task branch until its gates and C40 tests pass.
+
 ## Resume here
 
-Project `/data/projects/episode-1987`; restore the latest verified checkpoint and bound DB if needed; the actual owner message and transcript have been recorded. Build the sourced research packet and draft only through gates supported by current consent. Required attachments through the next owner stop: `Token-Github.txt` and the owner-supplied `DYqKaCZlR1E` English SRT. Do not download captions, call providers, issue Text Lock or infer approval.
+Project `/data/projects/episode-1987`; if the project still exists, do not restore; obtain the actual post-restore scoped owner decision shown with the verifier packet, without making prohibited provider calls. If another restore is required, verify the latest checkpoint and bound DB and regenerate the request for the new epoch. Then build the sourced research packet and draft only through valid gates. Required attachments through the next owner stop: `Token-Github.txt` and the owner-supplied `DYqKaCZlR1E` English SRT. Do not download captions, call providers, issue Text Lock or infer approval.
