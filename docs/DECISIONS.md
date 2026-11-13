@@ -335,3 +335,10 @@ Source: [owner message](https://app.notion.com/chat?t=41728cab52c9809295f400a945
 Source: [owner message](https://app.notion.com/chat?t=41728cab52c9809295f400a945214b53). The actual reply was to the previously presented restored-epoch packet. A subsequent sandbox reset required another project restore, which opened a new epoch; this earlier reply is not represented as a fresh post-restore grant for that subsequent epoch.
 
 > I approve free-tier official research and comment planning and execution for topic receipt 4a88ede7be8e98174e7a0424bb1288b578eb887d42d858f2df16238248e7c5f3, within code caps and without automatic retry.
+
+
+## 2026-11-13 — Fresh topic consent after subsequent restore
+
+Source: [actual owner reply](https://app.notion.com/chat?t=41728cab52c9809295f400a945214b53), after the most recent restore and the complete verifier packet were shown. This is the exact current-epoch reply; the current task still prohibits new provider calls.
+
+> I approve free-tier official research and comment planning and execution for topic receipt 4a88ede7be8e98174e7a0424bb1288b578eb887d42d858f2df16238248e7c5f3, within code caps and without automatic retry.
