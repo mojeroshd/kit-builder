@@ -306,3 +306,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L300 (studio,visual-review,route-closeout): The owner closed a full private route test while reporting blurred archival text, single-word highlights, an on-screen owner-artwork source label, and too few real photos with repetitive slides.
 - L301 (phase1,consent,restore): Three restored-epoch v3.1 consent mismatch stops rejected the owner message without printing the exact existing verifier sentence.
 - L302 (phase1,consent,handoff,compatibility): An error-only listening verifier edit changed the producer fingerprint bound by existing v3.1 listening packets.
+- L303 (phase1,consent,handoff,compatibility): A restored listening handoff CLI stopped before presenting the accepted receipt-bound sentence, while editing the verifier itself would invalidate earlier listening packets.
