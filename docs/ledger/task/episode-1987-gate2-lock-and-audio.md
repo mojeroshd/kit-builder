@@ -31,7 +31,10 @@ Each suffix is prefixed `CHECKPOINT_FRONT_RUN-20261113-first-real-episode-1987-e
 
 ## Tests and C40
 
-Test results pending; do not merge until the task's own checks, default acceptance, and same-main extended failure/error identity comparison satisfy C40. The incorrect CP02 timestamp remains a disclosed human-review defect, not proof of listening acceptance.
+- `python3 -B TOOLCHAIN/tests/test_rules_docs.py`: 12 tests, 0 failures, 0 errors; rerun after this final ledger change.
+- `python3 -B TOOLCHAIN/run.py test`: exit 0, 873 tests, 0 failures, 0 errors, 0 skipped, 37/37 suites passed; document-only handoff comparison PASS with `EXPORTED_WITH_GAPS`, one gap. This is not this episode's listening acceptance or private handoff.
+- `python3 -B TOOLCHAIN/run.py test --extended`: same-main baseline `adfb0abb2e6ae6de20ac2d478c7c85d6099aaa4c` and task both exit 1, each 1,531 tests, 2 failures, 88 errors, 0 skipped. Exact suite/failure-or-error/test identity comparison, including import/suite errors: baseline 90 identities, task 90, **0 new, 0 removed**. This is existing extended debt, not a clean pass.
+- Task-specific review, Text Lock, audio export, witnessed plan/run and listening-packet preparation succeeded mechanically; the CP02 timestamp defect and owner listening remain open. `git diff --check` must pass immediately before commit/merge. No packet or producer was silently altered.
 
 ## Resume here
 
