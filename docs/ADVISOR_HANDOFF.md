@@ -1,5 +1,7 @@
 > Scope: status. Active rules: docs/RULES.md.
 
+**Standing YouTube quota:** The owner permits the full free daily quota when genuinely useful to a better decision; code caps, stop-on-error rules, scoped consent and the current no-new-provider-calls instruction remain. [Decision](DECISIONS.md#2026-11-13--standing-youtube-quota-decision).
+
 [Project goal (standing)](DECISIONS.md#project-goal-standing)
 
 # Advisor handoff
@@ -14,7 +16,7 @@ Gate 4 was closed by the owner solely as a route test on the hash-bound private 
 
 ## Next action
 
-**Real Episode 1 — 1987:** The owner approved the shown topic packet; official research and comments are complete and private checkpoints verified. Topic-check is CROWDED: MARKET_LED selection is blocked, and a specific EDITORIAL_TEST exception needs an actual owner decision. The separate research-stage selection returned WAITING_OWNER_TRANSCRIPTS for one native qualified competitor; the brief is incomplete and captions must not be downloaded. See the [approval](DECISIONS.md#2026-11-13--1987-gate-1-packet-approval) and [research ledger](ledger/task/episode-1987-research.md).
+**Real Episode 1 — 1987:** Offline Federal Reserve-sourced EpisodePack is bound and the 82-shot draft and Gate 2 packet are ready for actual owner review; `CROWDED` remains an owner-authorized editorial test, not a market-led pass. Follow [Resume here](ledger/task/episode-1987-pack-and-draft.md#resume-here); preserve the unresolved date-reading proposal and all source, audio, Studio visual and publication gates. No Text Lock or audio has been executed.
 
 **Current Stage 4 handoff:** Studio merged reusable explainer work and closed its ledger; the corrected sample still needs the owner’s visual/audio review and opinion. Follow the exact sample evidence and review procedure in the [Studio task ledger](https://github.com/mojeroshd/studio/blob/bc3b1a080d2f104ad2f3bc7b1323e44c5d29ff34/docs/ledger/task/reusable-explainer-templates.md) and [catalog](https://github.com/mojeroshd/studio/blob/bc3b1a080d2f104ad2f3bc7b1323e44c5d29ff34/docs/CATALOG.md); the [Kit sync ledger](ledger/task/studio-delivery-sync.md) distinguishes prior Studio results from fresh Kit tests. No full-episode render, corrected-sample acceptance or public publication is implied.
 
