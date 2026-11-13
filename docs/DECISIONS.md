@@ -281,3 +281,10 @@ Scope: only the private MVP route-test package at commit `602201d93c54d8e42c69db
 Scope: the S50 timing rule for archival document text and its highlight; this is not authorization for public publication or acceptance of a new render. The owner's exact message in [this chat](https://app.notion.com/chat?t=4165af1ec82680da99bd00a954ac1099), verbatim:
 
 > اصلاحیهٔ قانون S50 را تأیید می‌کنم: در S50 تصریح شود که قانونِ عدم نمایشِ نام و عدد پیش از گفتار مربوط به گرافیک‌ها، نقشه‌ها، نمودارها، خط زمانی و زیرنویس است، اما متنِ چاپ‌شدهٔ اسناد آرشیوی از ابتدای نما کاملاً واضح و بدون تاری نمایش داده می‌شود و فقط نوار هایلایت روی عبارتِ کاملِ سند هم‌زمان با نشانهٔ گفتار ظاهر می‌شود. این اصلاحیه را ثبت کن و شاخهٔ `task/2008-post-gate5-fixes` را طبق شرایط C40 و C41 (ادغامِ اول در کیت‌بیلدر) در `main` ادغام کن.
+
+
+## 2026-11-13 — Post-Gate-5 Kit Builder scoped completion
+
+The owner completed the scoped Kit Builder portion and directed its C40/C41 merge. The Studio visual fix and same-task catalog update remain; the private route test is not approved for public publication. The owner message, verbatim ([chat](https://app.notion.com/chat?t=4165af1ec82680da99bd00a954ac1099)):
+
+> دامنهٔ مرحلهٔ اصلاحاتِ کیت‌بیلدر در `task/2008-post-gate5-fixes` به همین مواردِ پیاده‌سازی‌شده و تست‌شده در `18a0354b22f816fdbbbaa36008d971f59ce05eaa` (راهنمای RUNBOOK، گزارشِ صدای اصلیِ جاسازی‌شده در `checkpoint.py`، ترتیب ادغام C41، اصلاحیهٔ S50، و پیام‌های راهنمای تأیید در L301 تا L303 با حفظِ رفتارِ فعلیِ `front consent` و `LEDGER_CHANNEL_DIR`) محدود و کامل است؛ این وضعیت را در `PROJECT.md` و دفتر کار ثبت کن و شاخهٔ `task/2008-post-gate5-fixes` را طبق شرایط C40 و C41 همین الان در `main` ادغام و شاخه را حذف کن.
