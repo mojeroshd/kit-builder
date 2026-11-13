@@ -349,3 +349,10 @@ Source: [actual owner reply](https://app.notion.com/chat?t=41728cab52c9809295f40
 Source: [owner message](https://app.notion.com/chat?t=41728cab52c9809295f400a945214b53). The owner directed use of the already-captured Federal Reserve article and Carlson paper, owner-supplied transcript and captured comments; do not retry the GAO document or use unseen GAO material. GitHub recovery, private checkpoints and push were subsequently explicitly requested; no new external research-source or provider calls are authorized. Studio owns visual sourcing and clearance; the owner did not approve any asset, Text Lock, audio or public release. Restoring a checkpoint still requires fresh scoped consent in its new epoch.
 
 > توقف روی خطای ۴۰۳ سایت `gao.gov` درست بود؛ دیگر برای دریافت آن فایل تلاش نکن و هیچ ادعایی از محتوای دیده‌نشدهٔ GAO نیاور. همان منابع رسمی فدرال رزرو که از قبل در پروژه ذخیره شده‌اند (مقالهٔ تاریخ فدرال رزرو و پژوهش فدرال رزرو `200713pap.pdf` اثر Mark Carlson) به همراه زیرنویس و نظرهای ثبت‌شده برای این اپیزود کاملاً کافی هستند. بدون هیچ درخواست شبکه یا تماس بیرونی جدید، فقط با همین منابع ذخیره‌شدهٔ فعلی، دفتر ادعاها و بستهٔ پژوهش (`EpisodePack`) را کامل کن و ببند، پیش‌نویس کامل ۹ تا ۱۰ دقیقه‌ای (حدود ۱٬۵۰۰ کلمه) و بستهٔ بررسی دروازهٔ ۲ (`v31-shots`) را بدون قفل کردن متن آماده کن، و شاخه را طبق C40 در `kit-builder/main` ادغام کن. (پاک‌سازی حقوقی عکس‌ها و بررسی موجودی تصاویر طبق K08 بر عهدهٔ استودیو است و مانع بستن پیش‌نویس در کیت‌بیلدر نیست.)
+
+
+## 2026-11-13 — Fresh topic consent after latest restore
+
+Source: [owner's selected response in this chat](https://app.notion.com/chat?t=41728cab52c9809295f400a945214b53), after the current restore and complete verifier packet. This is the exact selected response; the owner separately restricts this continuation to existing sources without new provider calls.
+
+> I approve free-tier official research and comment planning and execution for topic receipt 4a88ede7be8e98174e7a0424bb1288b578eb887d42d858f2df16238248e7c5f3, within code caps and without automatic retry.
