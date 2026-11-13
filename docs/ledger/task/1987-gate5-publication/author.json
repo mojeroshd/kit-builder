@@ -1,0 +1,158 @@
+{
+  "angles": [
+    {
+      "angle": "The protection feedback loop",
+      "title": "Black Monday: When Portfolio Protection Added to the Selling",
+      "prompt": "Create a 16:9 editorial finance-history thumbnail: a single narrow exit becomes crowded with abstract gold portfolio markers, curving into a downward loop on a dark graphite background. Show the tension between individual safety and collective pressure without suggesting portfolio insurance alone caused the crash. Muted gold and warm ivory, premium minimal composition, clear focal point and generous negative space. Add only the large legible words SELL TO SAVE. No photoreal identifiable real people; no fake documents.",
+      "thumbnail_text": "SELL TO SAVE",
+      "claim_ids": [
+        "C16",
+        "C05",
+        "C07"
+      ]
+    },
+    {
+      "angle": "The missing opening prices",
+      "title": "Black Monday’s Missing Prices: Stocks Lagged as Futures Fell",
+      "prompt": "Create a 16:9 editorial finance-history thumbnail: contrast a dark, frozen grid of unlabelled stock tiles with a separate falling futures line, separated by a visible gap. Gold and restrained red on graphite; one clear visual hierarchy, no invented prices, logos or index values. Add only the large words 95 NOT OPEN to represent the documented count at midmorning, not a percentage. No photoreal identifiable real people; no fake documents.",
+      "thumbnail_text": "95 NOT OPEN",
+      "claim_ids": [
+        "C23",
+        "C13"
+      ]
+    },
+    {
+      "angle": "The funding problem after the crash",
+      "title": "After Black Monday: The Race to Keep Markets Funded",
+      "prompt": "Create a 16:9 editorial finance-history thumbnail: two abstract linked nodes for clearing and banks, with a broken gold payment path being bridged by a single muted teal connection. Dark graphite, warm ivory, restrained 1980s financial-history atmosphere, bold silhouette and no invented dollar amounts, emblems or real documents. Add only the words MARGIN DUE. No photoreal identifiable real people; no fake documents.",
+      "thumbnail_text": "MARGIN DUE",
+      "claim_ids": [
+        "C26",
+        "C41",
+        "C17"
+      ]
+    }
+  ],
+  "recommendation": 1,
+  "description_parts": [
+    {
+      "text": "تست مسیر بدون رندر کامل — UNRENDERED ROUTE-TEST FIXTURE. This is a private draft based on the approved handoff clock, not a finished full-episode video or a public-release package. Captions and chapters are estimated from that clock; ten handoff-only word-start projections remain estimates.",
+      "claim_ids": [
+        "C02"
+      ]
+    },
+    {
+      "text": "On October 19, 1987, the Dow Jones Industrial Average fell 22.6 percent in one trading session. Follow the protective strategy that sold into a falling market, the gap between futures and delayed stock openings, and the funding pressure that followed. The Dow figure is an index change, not every investor’s loss.",
+      "claim_ids": [
+        "C01",
+        "C02",
+        "C05",
+        "C13",
+        "C41"
+      ]
+    },
+    {
+      "text": "Portfolio insurance could reinforce selling as prices fell, but it was not the only cause of the crash; its separate contribution remains uncertain. On Tuesday the Federal Reserve announced its readiness to provide liquidity, while banks and clearinghouse members faced funding demands. Later circuit breakers offered a pause, not a guarantee against future losses.",
+      "claim_ids": [
+        "C16",
+        "C26",
+        "C41",
+        "C18"
+      ]
+    }
+  ],
+  "sources": [
+    "https://www.federalreservehistory.org/essays/stock-market-crash-of-1987",
+    "https://www.federalreserve.gov/Pubs/Feds/2007/200713/200713pap.pdf"
+  ],
+  "image_credits": [
+    "Federal Reserve Board, Mark Carlson, FEDS 2007-13 paper (https://www.federalreserve.gov/Pubs/Feds/2007/200713/200713pap.pdf): shown in the private start sample; author notice and public-use rights unresolved.",
+    "NYSE floor during President Reagan’s visit, March 28, 1985: White House photograph via Wikimedia Commons, public domain as recorded in the private sample notes; historical context, not the 1987 transactions. https://commons.wikimedia.org/wiki/File:President_Ronald_Reagan_During_a_Trip_to_New_York_and_a_Visit_to_The_New_York_Stock_Exchange_Nyse_and_Addressing_The_New_York_Stock_Exchange_Employees,_Including_Brokers,_Clerks,_an_-_DPLA_-_151b56214071912e19b10a868af8851c.jpg",
+    "Amsterdam exchange after the price fall: Bart Molendijk / Anefo, Nationaal Archief via Wikimedia Commons, CC0 as recorded in the private sample notes. https://commons.wikimedia.org/wiki/File:Effectenbeurs_Amsterdam_na_koersval,_Bestanddeelnr_934-1094.jpg",
+    "Alan Greenspan swearing-in, August 11, 1987: White House photograph via Wikimedia Commons, public domain as recorded in the private sample notes; contextual, not the narrated transaction. https://commons.wikimedia.org/wiki/File:President_Ronald_Reagan_Attends_The_Swearing-In_Ceremony_for_Alan_Greenspan_As_Chairman_of_The_Federal_Reserve_Board_in_The_East_Room_-_DPLA_-_8a8a5064dcd2b837e5b07cda82829a9a.jpg",
+    "Generic owner-supplied backgrounds and TORSION – Density & Time music: private sample review only; public rights and any final-episode usage are not verified."
+  ],
+  "chapters": [
+    {
+      "shot_id": "B1_C1",
+      "title": "A protection promise meets a plunge",
+      "claim_ids": [
+        "C02",
+        "C05"
+      ]
+    },
+    {
+      "shot_id": "B2_C1",
+      "title": "Unfinished selling before Monday",
+      "claim_ids": [
+        "C21",
+        "C04"
+      ]
+    },
+    {
+      "shot_id": "B3_C1",
+      "title": "Futures, cash and linked markets",
+      "claim_ids": [
+        "C08"
+      ]
+    },
+    {
+      "shot_id": "B4_C1",
+      "title": "Delayed openings and missing prices",
+      "claim_ids": [
+        "C23",
+        "C13"
+      ]
+    },
+    {
+      "shot_id": "B5_C1",
+      "title": "The selling feedback loop",
+      "claim_ids": [
+        "C16"
+      ]
+    },
+    {
+      "shot_id": "B6_C1",
+      "title": "Liquidity and the clearinghouse",
+      "claim_ids": [
+        "C26",
+        "C41"
+      ]
+    },
+    {
+      "shot_id": "B7_C1",
+      "title": "Markets come apart",
+      "claim_ids": [
+        "C38",
+        "C39"
+      ]
+    },
+    {
+      "shot_id": "B8_C1",
+      "title": "What protection missed",
+      "claim_ids": [
+        "C18",
+        "C16"
+      ]
+    }
+  ],
+  "tags": [
+    "Black Monday 1987",
+    "stock market crash",
+    "portfolio insurance",
+    "financial history",
+    "Dow Jones",
+    "market liquidity",
+    "stock index futures",
+    "Federal Reserve",
+    "circuit breakers",
+    "Time and Ledger"
+  ],
+  "pinned_question": {
+    "text": "When many investors use the same protection strategy, who should account for the pressure their combined trades can create?",
+    "claim_ids": [
+      "C16",
+      "C05"
+    ]
+  }
+}
