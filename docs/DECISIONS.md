@@ -372,3 +372,12 @@ Source: [owner's standalone reply in this chat](https://app.notion.com/chat?t=41
 > تایید
 
 This approves the displayed Text Lock and bounded free-tier synthesis and ASR only. It is not listening acceptance, asset clearance, paid use, automatic retry, private handoff or public publication. All later gates remain in force.
+
+
+## 2026-11-13 — 1987 Gate-3 listening and private handoff approval
+
+Source: [owner standalone reply in this chat](https://app.notion.com/chat?t=41728cab52c9809295f400a945214b53), after the master audio, every listening checkpoint, the CP02 timestamp discrepancy and separate approximate location, all ten handoff-only timing projections, duration and private-handoff scope were shown for packet `fc90a869733fd9efc98f988e19fde34bff85c2369028ec2f51d7159e26c0c006`. The exact reply was:
+
+> تایید
+
+This authorizes the displayed listening acceptance, disclosed timing projections for private handoff only, and private v3.1 handoff; it does not authorize public publication or waive Studio visual and asset gates. The reply is a real owner decision, not independent evidence that the agent listened.

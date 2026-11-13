@@ -108,3 +108,11 @@ This private opening handoff was independently verified as `EXPORTED` with 10 sh
 | 2008 question E1 v3.1 handoff | 23185213 | `47b63221824fc01af3b05fcde83c9952fe0edad6409f0dbded80109e3367e29d` |
 
 Private Studio handoff, independently verified `EXPORTED_WITH_GAPS`, nine files, 85 shots, four owner-approved handoff-only word-start projections and directing inputs PASS. Timing remains estimated; no source, artwork or public-publication clearance is implied. Prior baselines remain unchanged.
+
+## 1987 Black Monday E1 v3.1 handoff
+
+| Archive | Bytes | SHA-256 |
+| --- | ---: | --- |
+| 1987 Black Monday E1 v3.1 handoff | 30506521 | `4585a5875f2fab0fc6d2d66df184cf31659ee6ec4e5e4c42a044ba2942892211` |
+
+Private Studio handoff, independently verified `EXPORTED_WITH_GAPS`, nine files, 96 shots, ten disclosed owner-approved handoff-only word-start projections and directing inputs PASS. Timing remains estimated; the CP02 listening-packet timestamp defect was disclosed before approval. No independent source or artwork clearance, render, or public-publication approval is implied. Prior baselines remain unchanged.

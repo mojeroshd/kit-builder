@@ -25,9 +25,11 @@ The owner closed the private 2008 end-to-end MVP route test without authorizing 
 
 **Stage 4 — reusable explainer delivery sync:** Studio merged the reusable `ruled-list`, `bar-compare`, `money-flow` and `unit-grid` sample work at `568c7f1453b963cdaf6bc5099ea8365c473d19ba`; Studio main is `bc3b1a080d2f104ad2f3bc7b1323e44c5d29ff34`. The corrected 20-second sample awaits owner visual/audio review and acceptance; do not infer acceptance or public publication. The nine-frame hold is sample-only. See the [Studio task ledger](https://github.com/mojeroshd/studio/blob/bc3b1a080d2f104ad2f3bc7b1323e44c5d29ff34/docs/ledger/task/reusable-explainer-templates.md) and [catalog](https://github.com/mojeroshd/studio/blob/bc3b1a080d2f104ad2f3bc7b1323e44c5d29ff34/docs/CATALOG.md); [Kit sync ledger](docs/ledger/task/studio-delivery-sync.md) records tests and limits.
 
-**Real Episode 1 — Gate 3 listening pending:** The owner approved the 96-shot r3 Text Lock; bounded audio and ASR finished, and the listening packet awaits actual owner review. The 10:27.32 master exceeds the 9–10-minute target by 27.32 seconds; CP02 has an incorrect zero timestamp, with a separately recorded approximate shot location. Timing projections and listening remain unapproved; no private handoff, Studio asset clearance or publication has been granted. See [audio task ledger](docs/ledger/task/episode-1987-gate2-lock-and-audio.md#resume-here).
+**Real Episode 1 — private Studio handoff complete:** The owner accepted the disclosed Gate 3 listening packet, including the CP02 timestamp defect and ten handoff-only timing projections. The verified private v3.1 handoff is available; the master is 10:27.32, 27.32 seconds over the 10-minute target. Studio asset availability and rights clearance, subsequent visual gates and public publication remain separate. See [handoff task ledger](docs/ledger/task/episode-1987-gate3-and-handoff.md#resume-here).
 
 ## Backlog
+
+- **P2 — listening checkpoint zero timestamp:** For a short `EXTRA_HEARD_WORD` warning with no time field, `audioflow/tolerant_v3.py` defaults the checkpoint to zero and may merge it with a middle marker by shot; 1987 CP02 demonstrates the resulting wrong display. The owner saw the mismatch and approximate real location before approving that packet. Investigate a tested root-cause fix in a separately scoped task; preserve existing packet/verifier fingerprints and all gates. [Evidence](docs/ledger/task/episode-1987-gate2-lock-and-audio.md#recorded-work).
 
 ### Fix pass after 2008 gate 5
 
