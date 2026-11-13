@@ -381,3 +381,10 @@ Source: [owner standalone reply in this chat](https://app.notion.com/chat?t=4172
 > تایید
 
 This authorizes the displayed listening acceptance, disclosed timing projections for private handoff only, and private v3.1 handoff; it does not authorize public publication or waive Studio visual and asset gates. The reply is a real owner decision, not independent evidence that the agent listened.
+
+
+## 2026-11-13 — S50 SRT-only captions and stationary foreground graphics
+
+Source: [owner approval](https://app.notion.com/chat?t=417d7478aaae803fab0100a996aa7964). Scope: S50 amendment and Kit-first C40/C41 merge; Studio implementation and catalog coordination follow separately. No render, acceptance, or publication is authorized by this decision.
+
+> اصلاحیهٔ قانون S50 را تأیید می‌کنم: ۱) زیرنویسِ حک‌شده روی تصویر ویدیو (`hardsub`) وقتی `burnInCaptions: false` باشد حذف شود و فقط فایل زیرنویس `captions.srt` هماهنگ و کلمه‌به‌کلمه منطبق با متنِ تحویلی بررسی و تحویل شود؛ ۲) در تمام صحنه‌های گرافیکی، شکل‌ها و کادرها و میله‌ها و محورها (`SVG`) باید دقیقاً مثل متن‌هایشان در یک لایهٔ ثابتِ صفحه (بیرون از لایهٔ حرکت دوربینِ پس‌زمینه) قفل باشند تا هیچ کادر یا نموداری نسبت به متنِ خودش جابه‌جا نشود. این تصمیم را در `DECISIONS.md` و متن دقیق `S50` در `docs/RULES.md` ثبت کن و شاخه را طبق C40 و C41 (ادغام اول در کیت‌بیلدر) در `main` ادغام کن.

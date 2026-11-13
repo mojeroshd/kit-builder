@@ -438,6 +438,15 @@ class RulesDocumentation(unittest.TestCase):
         self.assertIn('a Step line (C42), a Reuse line (C41)', rules)
         self.assertIn('[C42] PROJECT.md is the single roadmap.', rules)
         self.assertIn('Kit merges first, and the Studio row merges within the same task.', rules)
+        s50 = re.findall(r'(?m)^- \[S50\] .+$', rules)
+        self.assertEqual(1, len(s50))
+        for clause in (
+            'captions (delivered as synced captions.srt, with burned-in video captions omitted when burnInCaptions is false) match the handoff word for word',
+            'caption legibility and safe frame on every frame when burned-in captions are enabled (or verified absence of burned-in caption boxes when burnInCaptions is false)',
+            'text, numbers and foreground SVG shapes/boxes/bars/axes in graphics do not jitter, shimmer or drift relative to each other unless the motion is intended (all foreground graphic shapes and their text share the same stationary screen layer outside scaling/drifting camera layers, whole-pixel positions, tabular digits for changing numbers)',
+        ):
+            with self.subTest(clause=clause):
+                self.assertIn(clause, s50[0])
         self.assertIn('in any graphic, map, chart, timeline or caption, no content value, year, name or label that the narration states becomes visible before its word is spoken (one-frame lead allowed); neutral scaffolding that the narration does not state (axis ticks, units, scale marks, unlabelled date gridlines) and printed text on archival document excerpts may be visible sharp from the shot start, while the document highlight band sweeps on its spoken trigger cue (one-frame lead allowed);', rules)
         self.maxDiff = None
         self.assertEqual([], review_markdown(ROOT, CLASSIFICATION), 'Markdown review failed')
