@@ -310,3 +310,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L304 (studio,graphics,money-flow,timing): A money-flow sample placed actors in the wrong reading order and left too little time to read the last spoken label.
 - L305 (studio,graphics,bar-compare,timing): A bar-comparison date header and spoken number label appeared out of sync with the narration.
 - L306 (studio,sandbox,dependencies,restore): A guarded sample invocation failed with Cannot find module '@remotion/bundler' after sandbox restore.
+- L307 (phase1,topic,consent,testing): A synthetic v3.1 topic planning dry pass rejected its current topic-choice grant even though the visible approval words matched.

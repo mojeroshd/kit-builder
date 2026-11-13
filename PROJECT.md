@@ -25,6 +25,8 @@ The owner closed the private 2008 end-to-end MVP route test without authorizing 
 
 **Stage 4 — reusable explainer delivery sync:** Studio merged the reusable `ruled-list`, `bar-compare`, `money-flow` and `unit-grid` sample work at `568c7f1453b963cdaf6bc5099ea8365c473d19ba`; Studio main is `bc3b1a080d2f104ad2f3bc7b1323e44c5d29ff34`. The corrected 20-second sample awaits owner visual/audio review and acceptance; do not infer acceptance or public publication. The nine-frame hold is sample-only. See the [Studio task ledger](https://github.com/mojeroshd/studio/blob/bc3b1a080d2f104ad2f3bc7b1323e44c5d29ff34/docs/ledger/task/reusable-explainer-templates.md) and [catalog](https://github.com/mojeroshd/studio/blob/bc3b1a080d2f104ad2f3bc7b1323e44c5d29ff34/docs/CATALOG.md); [Kit sync ledger](docs/ledger/task/studio-delivery-sync.md) records tests and limits.
 
+**Real Episode 1 — Gate 1:** The owner selected 1987 Black Monday for packet preparation, not packet acceptance. The private v3.1 review packet and both recovery checkpoints are prepared and byte-verified; owner review remains pending; C40 acceptance evidence is recorded in the task ledger. The topic retains the owner’s central question but treats causal attribution as research, not a settled finding. [Decision](docs/DECISIONS.md#2026-11-13--1987-black-monday-topic-selection-and-gate-1-preparation); [task ledger](docs/ledger/task/episode-1987-topic-gate.md).
+
 ## Backlog
 
 ### Fix pass after 2008 gate 5
