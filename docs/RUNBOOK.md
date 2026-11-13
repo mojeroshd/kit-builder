@@ -483,7 +483,7 @@ Follow `HANDOFF_SPEC.md` Consumer verification and producer baseline procedure. 
 
 ## Studio
 
-Before render, show the owner the per-shot storyboard for review; this is visible in the route view and does not add a software gate. The current `scripts/publication_step.py` creates a private draft only; the historical pack route remains missing. Full-episode SRT and chapters require a real render, and neither video acceptance nor public publication is implied. See the [publication task ledger](ledger/task/publication-step-01.md).
+Before render, show the owner the per-shot storyboard for review; this is visible in the route view and does not add a software gate. The current `scripts/publication_step.py` creates a private draft only; the historical pack route remains missing. Full-episode SRT and chapters require a real render for public release; when the owner closes Gate 4 as an unrendered MVP route test, a handoff-timed full-episode SRT and chapters labeled as an unrendered route-test fixture may be used for the private Gate 5 draft, and neither video acceptance nor public publication is implied. See the [publication task ledger](ledger/task/publication-step-01.md).
 
 Pass the verified private release and explicit gaps to Studio; read Studio `AGENTS.md`, `README.md`, and `docs/CATALOG.md` on its current main. Studio owns asset sourcing, clearance and rendering; no copied Studio commands or implied render/publication approval here. The historical closeout is linked from the [rehearsal ledger](ledger/task/rehearsal-03-handoff.md).
 
