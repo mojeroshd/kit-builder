@@ -311,3 +311,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L305 (studio,graphics,bar-compare,timing): A bar-comparison date header and spoken number label appeared out of sync with the narration.
 - L306 (studio,sandbox,dependencies,restore): A guarded sample invocation failed with Cannot find module '@remotion/bundler' after sandbox restore.
 - L307 (phase1,topic,consent,testing): A synthetic v3.1 topic planning dry pass rejected its current topic-choice grant even though the visible approval words matched.
+- L308 (studio,document,pdf,crop): Exact multiline searches of handoff quotations failed on a native PDF even though normalized text on the cited pages matched.
