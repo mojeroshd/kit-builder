@@ -12,7 +12,7 @@ Step: PROJECT.md Real Episode 1 Gate-5 MVP closeout and Studio asset-bank roadma
 
 ## Friction search
 
-Bootstrap initially failed because the prior sandbox absolute links pointed to `/vercel/sandbox/data/kit-sandbox`; the sandbox moved to `/data`. Searched the exact error and setup/path friction; existing L123, L155, L159, L200 and friction entries cover it. Moved old local links and activation aside and reran bootstrap successfully, without reinstalling or exposing credentials. An unnecessary attachment upload returned `file_transfer_failed` / `Vercel sandbox operation failed`; no exact friction match, and the existing private token made a retry unnecessary. No new reusable lesson.
+Bootstrap initially failed because the prior sandbox absolute links pointed to `/vercel/sandbox/data/kit-sandbox`; the sandbox moved to `/data`. Searched the exact error and setup/path friction; existing L123, L155, L159, L200 and friction entries cover it. Moved old local links and activation aside and reran bootstrap successfully, without reinstalling or exposing credentials. An unnecessary attachment upload returned `file_transfer_failed` / `Vercel sandbox operation failed`; no exact friction match, and the existing private token made a retry unnecessary. A request to terminate an in-progress test returned `Vercel sandbox operation failed`; its child completed before edits resumed, and friction search found no match. No new reusable lesson.
 
 ## Validation
 
