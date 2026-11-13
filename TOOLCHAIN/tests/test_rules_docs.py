@@ -439,6 +439,7 @@ class RulesDocumentation(unittest.TestCase):
         self.assertIn('a Step line (C42), a Reuse line (C41)', rules)
         self.assertIn('[C42] PROJECT.md is the single roadmap.', rules)
         self.assertIn('Kit merges first, and the Studio row merges within the same task.', rules)
+        self.assertIn('in any graphic, map, chart, timeline or caption, no content value, year, name or label that the narration states becomes visible before its word is spoken (one-frame lead allowed); neutral scaffolding that the narration does not state (axis ticks, units, scale marks, unlabelled date gridlines) and printed text on archival document excerpts may be visible sharp from the shot start, while the document highlight band sweeps on its spoken trigger cue (one-frame lead allowed);', rules)
         self.maxDiff = None
         self.assertEqual([], review_markdown(ROOT, CLASSIFICATION), 'Markdown review failed')
 

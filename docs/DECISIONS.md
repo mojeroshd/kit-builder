@@ -274,3 +274,10 @@ Scope: the specified private video and Gate 4 route-test closeout only; not comm
 Scope: only the private MVP route-test package at commit `602201d93c54d8e42c69db72b4409baf2a710089`; this is not public-publication approval. The actual owner message in [this chat](https://app.notion.com/chat?t=4165af1ec82680da99bd00a954ac1099), verbatim:
 
 > بستهٔ انتشار خصوصی دروازهٔ ۵ اپیزود ۲۰۰۸ (`draft.md`، `captions.srt` و `manifest.json` در کامیت `602201d93c54d8e42c69db72b4409baf2a710089`) را به‌عنوان پایانِ تستِ مسیر دروازهٔ ۵ قبول می‌کنم (این اپیزود آزمایشی است و منتشر نمی‌شود). این تصمیم را ثبت کن، شاخهٔ `task/2008-gate5-publication` را طبق شرایط C40 در `main` ادغام کن، و بلافاصله مرحلهٔ «اصلاح ریشه‌ای پس از دروازهٔ ۵» (`Fix pass after 2008 gate 5` در `PROJECT.md`) را آغاز کن.
+
+
+## 2026-11-13 — S50 archival-document clarification
+
+Scope: the S50 timing rule for archival document text and its highlight; this is not authorization for public publication or acceptance of a new render. The owner's exact message in [this chat](https://app.notion.com/chat?t=4165af1ec82680da99bd00a954ac1099), verbatim:
+
+> اصلاحیهٔ قانون S50 را تأیید می‌کنم: در S50 تصریح شود که قانونِ عدم نمایشِ نام و عدد پیش از گفتار مربوط به گرافیک‌ها، نقشه‌ها، نمودارها، خط زمانی و زیرنویس است، اما متنِ چاپ‌شدهٔ اسناد آرشیوی از ابتدای نما کاملاً واضح و بدون تاری نمایش داده می‌شود و فقط نوار هایلایت روی عبارتِ کاملِ سند هم‌زمان با نشانهٔ گفتار ظاهر می‌شود. این اصلاحیه را ثبت کن و شاخهٔ `task/2008-post-gate5-fixes` را طبق شرایط C40 و C41 (ادغامِ اول در کیت‌بیلدر) در `main` ادغام کن.
