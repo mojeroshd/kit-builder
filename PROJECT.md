@@ -25,7 +25,7 @@ The owner closed the private 2008 end-to-end MVP route test without authorizing 
 
 **Stage 4 — reusable explainer delivery sync:** Studio merged the reusable `ruled-list`, `bar-compare`, `money-flow` and `unit-grid` sample work at `568c7f1453b963cdaf6bc5099ea8365c473d19ba`; Studio main is `bc3b1a080d2f104ad2f3bc7b1323e44c5d29ff34`. The corrected 20-second sample awaits owner visual/audio review and acceptance; do not infer acceptance or public publication. The nine-frame hold is sample-only. See the [Studio task ledger](https://github.com/mojeroshd/studio/blob/bc3b1a080d2f104ad2f3bc7b1323e44c5d29ff34/docs/ledger/task/reusable-explainer-templates.md) and [catalog](https://github.com/mojeroshd/studio/blob/bc3b1a080d2f104ad2f3bc7b1323e44c5d29ff34/docs/CATALOG.md); [Kit sync ledger](docs/ledger/task/studio-delivery-sync.md) records tests and limits.
 
-**Real Episode 1 — Gate 2 review pending:** The 1987 owner-authorized CROWDED editorial test has a source-bound research pack and an unlocked 82-shot draft. Present the packet and numeric-reading limitations for owner review; no Text Lock, audio, Studio asset clearance or publication is granted. See [task ledger](docs/ledger/task/episode-1987-pack-and-draft.md#resume-here).
+**Real Episode 1 — Gate 2 review pending:** The owner-authorized CROWDED editorial test now has an offline Federal Reserve-sourced r3 pack and unlocked 96-shot draft for owner review. The written date carries one mechanical advisory, and the 138-wpm planning estimate is 11:06.5, so the 9–10-minute runtime is not demonstrated. No Text Lock, audio, Studio asset clearance or publication is granted. See [r3 task ledger](docs/ledger/task/episode-1987-draft-r3.md#resume-here).
 
 ## Backlog
 

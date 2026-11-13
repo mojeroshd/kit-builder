@@ -1,0 +1,25 @@
+# Real Episode 1 — Gate 2 draft r3
+
+## Scope and authority
+
+Kit Builder only. The owner rejected r2 Text Lock and requested an offline Federal Reserve-source rewrite in [DECISIONS](../../DECISIONS.md). On clarification, the owner selected 1,500–1,550 parser words, 94–97 sentences, mean no greater than 16 words, and GitHub-only networking for private recovery and repository operations. No general web, provider, transcript, audio, Studio or media work was authorized. The standing 9–10-minute aim and all source, subtitle, audio, visual and publication gates remain intact. The CROWDED topic is an owner-authorized editorial test, not a demand pass.
+
+## Evidence and text
+
+- Project is `/vercel/sandbox/data/projects/episode-1987` on this sandbox; preserve it if valid. Epoch `6eebbe714cdab46deaf0537f6df238bc6bd5f0a70dcd5a8cec42ac22e60a8225`, consent `37cfd213078da5d59fc833effd58db6389206c743b9c3f4c66fc002c84c6ed5c`. Do not treat these as current after restore.
+- Locally captured Federal Reserve History article and Carlson's 2007-13 paper only for historical factual claims; owner-supplied transcript and 322 bounded comments for comparison, not historical proof. No GAO fetch or unobserved GAO claims. Forty-one claims; ledger `1660ff2cce9978d57adcf92644de8b0729ad3bddf47ca6bfd6ddf0b622c269b3`. Source excerpts and exact-quote locators are in the private project and pack. Structural checking is not independent historical verification.
+- Rebound EpisodePack `6cf1b120b76b020492849242264abb7e10f6bbcef0b93f8430b7faa61e532939`; `episode-check` returned STRUCTURALLY_CONSISTENT, not factual validation or production authorization. Bound reviewed witnesses and editorial exception remain in the pack.
+- `front draft` and `front v31-shots` produced unlocked `FRONT/draft-r3/OWNER_REVIEW_PACKET.json` SHA-256 `e086e174928a81af405749229245b9a50515289d0e2646756a63f9e15e286295`, 96 shots, shot set `e0c4caa19a388d525dd24214bfef0c59adb7037fdf2d9f689f31e2174396d1f0`. 1,533 parser-counted words, 15.96875 mean words, 0 errors, 1 warning: S002's required written date conflicts with a mechanical ISO-date preference. Spoken converter proposes October nineteenth, nineteen eighty-seven with no unresolved number forms; proposals are not audio or owner approval.
+- At the tool's planning assumption of 138 words/minute, estimated duration is 666.52 seconds (11:06.5), exceeding the 9–10-minute goal. A 9–10-minute runtime would require about 153–170.3 parser words/minute before pauses and spoken-number expansion; actual voice speed and length are NOT VERIFIED, since no TTS was called. The author self-review is in `research/1987-self-review.md`; the ending revisits mechanisms and needs human evaluation. Studio draft input passes its local schema only; asset availability and legal clearance have not been checked.
+
+## Recovery
+
+Private prerelease `project-RUN-20261113-first-real-episode-1987-e1`: verify repo privacy and never overwrite assets. Research checkpoint `CHECKPOINT_FRONT_RUN-20261113-first-real-episode-1987-e1_research_a5a084eabc27d6d2.zip` SHA-256 `fdbc365f850c8f79cea317acb04e27cc448fcd1d6c4c6d2979d47c309ffdcb6d`; draft `CHECKPOINT_FRONT_RUN-20261113-first-real-episode-1987-e1_draft_5f6115614ac35b80.zip` SHA-256 `0b3e6a4ac6fb15914ad88733e59974f8c47f34cf4142e3c4d38ddaaa79c11d30`; latest review `CHECKPOINT_FRONT_RUN-20261113-first-real-episode-1987-e1_review_37c1911b65c26e71.zip` SHA-256 `ce0cfed12b78e6e72ab8acbd5f7f7bac2541422d12831fb833d59d98a00058ed`. Each uploaded absent and re-downloaded to a fresh directory, byte-compared and SHA-256 verified. Bound DB `RESEARCH_DB_86d409c69754b0b9bf44.zip` SHA-256 `1147cdd824e138bd9d6128c18d02b98c5d62361e76668d34b4d90546d02bba89` also checked. Checkpoints, receipts, sources, media and DBs are private and never committed to Git.
+
+## Tests and C40
+
+Default and same-main extended comparison are running; do not infer a pass or merge until recorded below. Doc checks and diff checks remain required. A date advisory and an unmet 138-wpm planning estimate remain owner-visible even if mechanical tests pass.
+
+## Resume here
+
+Present the full r3 script, every shot intent, sources and claim limits, the actual number-reading proposals, honest duration risk, and the exact RUNBOOK Gate 2 question for packet `e086e174928a81af405749229245b9a50515289d0e2646756a63f9e15e286295`. Await an actual owner decision; no Text Lock, TTS, ASR, asset clearance, production, or public publication has been authorized. Follow the standing C40 gate only after all applicable tests and a same-main extended failure/error identity comparison. If a sandbox reset occurs, restore the verified latest review checkpoint plus DB, and follow fresh-epoch consent/receipt requirements rather than assuming old hashes or permissions are current. Through the next owner stop, retain the supplied GitHub token for private recovery; any future audio provider credential is needed only after authorization. Transcript, source files and prior evidence are inside the checkpoint. No new external historical source fetches are permitted by this task.
