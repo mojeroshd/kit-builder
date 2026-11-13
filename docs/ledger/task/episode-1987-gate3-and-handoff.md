@@ -27,7 +27,10 @@ A bounded in-memory scan checked the three new checkpoint ZIPs and handoff ZIP a
 
 ## Tests and C40
 
-Pending fresh default acceptance, documentation checks and extended comparison against same-main `c4e803cc501ce94a36b9703f18c878e3050aadac`. Do not merge until C40 criteria are satisfied.
+- `python3 -B TOOLCHAIN/tests/test_rules_docs.py`: 12 tests, 0 failures, 0 errors; rerun after this final ledger edit.
+- `python3 -B TOOLCHAIN/run.py test`: exit 0, 873 tests, 0 failures, 0 errors, 0 skipped, 37/37 suites; historical document-only handoff comparison PASS with `EXPORTED_WITH_GAPS`, one gap. This is separate from this episode's private handoff verification.
+- `python3 -B TOOLCHAIN/run.py test --extended`: same-main baseline `c4e803cc501ce94a36b9703f18c878e3050aadac` and task both exit 1; each ran 1,531 tests, 2 failures, 88 errors, 0 skipped. Exact suite/failure-or-error/test identity comparison including import/suite errors: baseline 90, task 90, **0 new, 0 removed**. These are existing extended debt, not a clean pass.
+- The receipt, export, independent ZIP/checksum verifier, re-download and fresh-clone consumer checks passed as described above. `git diff --check` must pass before commit and merge. The CP02 defect remains visible, with no producer fix claimed.
 
 ## Resume here
 
