@@ -1,5 +1,7 @@
 > Scope: status. Active rules: docs/RULES.md.
 
+**Standing YouTube quota:** The owner permits the full free daily quota when genuinely useful to a better decision; code caps, stop-on-error rules, scoped consent and the current no-new-provider-calls instruction remain. [Decision](DECISIONS.md#2026-11-13--standing-youtube-quota-decision).
+
 [Project goal (standing)](DECISIONS.md#project-goal-standing)
 
 # Advisor handoff

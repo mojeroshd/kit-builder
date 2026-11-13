@@ -24,6 +24,12 @@ This sentence includes provider execution, while the current task explicitly pro
 
 Research checkpoint `78cdb2ce5473e46fee9b75664f1a9ce156087ef7769e3f2720c6267e627233cd`, bound DB `1147cdd824e138bd9d6128c18d02b98c5d62361e76668d34b4d90546d02bba89`, and the request are in the existing private prerelease. Both assets were newly re-downloaded and byte-compared; no archive was overwritten. No EpisodePack, Gate 2 draft, review packet, Text Lock, provider call or branch merge is claimed. Preserve this task branch until its gates and C40 tests pass.
 
+## Subsequent reset and standing quota decision
+
+The owner gave the exact previously requested topic-consent sentence and a separate standing YouTube quota decision; both are recorded verbatim in DECISIONS. The sandbox then reset before this continuation could act. The existing branch was fetched at `82ba04be7829aa21743bdb3b2bd46bf7c1188880`; the expected checkpoint `78cdb2ce5473e46fee9b75664f1a9ce156087ef7769e3f2720c6267e627233cd` and bound DB `1147cdd824e138bd9d6128c18d02b98c5d62361e76668d34b4d90546d02bba89` were downloaded, SHA-256 verified and ZIP-tested. Restore passed 66 files and one DB, and explicitly returned `fresh_consent: REQUIRED; checkpoint contains no reusable grant`. Because that restore happened after both owner messages, the earlier sentence is not a reply in the newly restored epoch. Do not record it as fresh consent, call providers, bind the pack or claim Gate 2 complete. Ask using the newly generated exact verifier packet; preserve the present project without restoring again if it survives.
+
+The standing YouTube decision permits full daily free quota when useful for better decisions; code caps and free-tier/error controls remain. The current task requires no new YouTube/Gemini/Groq calls.
+
 ## Resume here
 
 Project `/data/projects/episode-1987`; if the project still exists, do not restore; obtain the actual post-restore scoped owner decision shown with the verifier packet, without making prohibited provider calls. If another restore is required, verify the latest checkpoint and bound DB and regenerate the request for the new epoch. Then build the sourced research packet and draft only through valid gates. Required attachments through the next owner stop: `Token-Github.txt` and the owner-supplied `DYqKaCZlR1E` English SRT. Do not download captions, call providers, issue Text Lock or infer approval.
