@@ -518,3 +518,18 @@ Deliver your entire answer, including the Persian summary, inside one single pla
 - Checkpoint capture is not delivery: privately upload and verify download; preserve local copy (L60; friction 145).
 - Six absent v3.1 quote projections: disclose actual gaps; future SUPPORTED claims require the explicit marker (L226/L228; friction 147).
 - A restored master may be embedded even when generic summary says absent: verify manifest and hash (L227; friction 148).
+
+- Topic-check witnesses: bind video ID, channel and view counts to dated, hash-verified captures; capture consistency is not topic approval (L290).
+- Script drafting: read and apply the step's writing guides before acting; links alone do not prove compliance (L291).
+- Handoff output conflict: use a fresh, nonexistent output directory; preserve prior outputs (L292).
+- Restore: reconcile latest-stage ledgers and private-release inventory, select the newest full checkpoint and verify it; get fresh scoped consent after restore (L293).
+- Retained ASR response: use only the documented offline, hash- and identity-bound adoption with the recorded chronology decision (L294).
+- Studio marker mapping: supply explicit shot-specific directions; preserve sentence, evidence and rights binding (L295).
+- Caption boundary conflict: preserve locked text and source clock; only the documented projected cue clock is estimated, not measured (L296).
+- Graphic plan pixel mismatch: use the existing render snap and rerun guarded checks without weakening motion gates (L297).
+- Missing selected Studio asset: recover the exact rights-scoped asset and verify its recorded hash before fresh staging (L298).
+- Document perspective safety: verify rendered bounds on every frame, preserving thresholds and handling signed tilt (L299).
+- Visual review: keep archival text sharp and highlight complete phrases; no owner-artwork on-screen Source credit; distribute cleared photos; checks are not commercial acceptance (L300).
+- Restored-epoch consent diagnostics: use the existing verifier's exact sentence only for its tested receipt-bound scope; it is not consent (L301).
+- Listening packet compatibility: preserve `v31_listening.py` producer fingerprint bytes; an error-only edit can invalidate packets (L302).
+- Handoff CLI: verify the actual listening receipt before displaying the existing sentence; preserve `v31_listening.py` producer fingerprint bytes and all gates (L303).

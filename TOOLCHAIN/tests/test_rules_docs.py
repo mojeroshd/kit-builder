@@ -44,7 +44,6 @@ CLASSIFICATION = {
     'docs/ADVISOR_HANDOFF.md': ('active', 'status'),
     'docs/DECISIONS.md': ('active', 'owner decisions'),
     'docs/ADVISOR_QUEUE.md': ('history', 'historical prompt queue'),
-    'docs/ADVISOR_SKILL.md': ('pointer', 'advisor entry pointer'),
     'docs/ADVISOR_START.md': ('entry', 'advisor entry'),
     'docs/BASELINES.md': ('active', 'pins'),
     'docs/CHANNEL.md': ('active', 'creative direction'),
@@ -550,6 +549,32 @@ class RulesDocumentation(unittest.TestCase):
         for guidance in ('supply the requested full English competitor transcripts',
                          'when transcripts are missing, ask the owner'):
             self.assertEqual([], obsolete_guidance_regressions('example.md', 'active', 'status', guidance))
+
+    def test_five_gate_lesson_and_visual_policy_routing(self):
+        entry = (ROOT / 'AGENTS.md').read_text(encoding='utf-8')
+        section = entry.split('## Read before each step', 1)[1].split('\n\nFor repository-specific', 1)[0]
+        for label in ('Gate 1 — Topic & Research', 'Gate 2 — Script & Text Lock (~1,500 words)',
+                      'Gate 3 — Audio, ASR & v3.1 Handoff', 'Gate 4 — Studio Samples (3×20s) & 1080p Render',
+                      'Gate 5 — Publication Package'):
+            self.assertEqual(1, section.count(label), label)
+        for term in ('L221, L290', 'L206, L291', 'L292–L294, L301–L303', 'L295–L300',
+                     'TOOLCHAIN/RULES/thumbnail-policy.md', 'scripts/publication_step.py'):
+            self.assertIn(term, section)
+        self.assertFalse((ROOT / 'docs/ADVISOR_SKILL.md').exists())
+        self.assertNotIn('docs/ADVISOR_SKILL.md', CLASSIFICATION)
+        rules = (ROOT / 'docs/RULES.md').read_text(encoding='utf-8')
+        for phrase in ('credit external archival evidence on screen (never display an on-screen Source credit for owner-supplied atmosphere art)',
+                       'distribute cleared archival photographs across the episode rather than relying on repetitive background plates',
+                       'rather than decorative two-word text slides'):
+            self.assertIn(phrase, rules)
+        channel = (ROOT / 'docs/CHANNEL.md').read_text(encoding='utf-8')
+        for phrase in ('never display an on-screen Source credit for owner-supplied atmosphere art',
+                       'three 20-second samples (beginning, middle and end)',
+                       'Distribute cleared archival photographs across the episode', 'decorative two-word text slides'):
+            self.assertIn(phrase, channel)
+        quick = (ROOT / 'docs/RUNBOOK.md').read_text(encoding='utf-8').split('## Friction quick reference', 1)[1]
+        for number in range(290, 304):
+            self.assertIn(f'L{number}', quick)
 
     def test_agent_entry_points_to_both_sources(self):
         text = (ROOT / 'AGENTS.md').read_text(encoding='utf-8')
