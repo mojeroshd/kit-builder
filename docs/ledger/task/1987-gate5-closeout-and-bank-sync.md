@@ -16,8 +16,8 @@ Bootstrap initially failed because the prior sandbox absolute links pointed to `
 
 ## Validation
 
-Documentation test and C40 tests pending.
+At tested task revision `e2e910bbda5d4efe515c85bb11b9d007fc61869f`, `python3 -B TOOLCHAIN/tests/test_rules_docs.py` ran 12 tests / OK; `git diff --check` passed. Default `python3 -B TOOLCHAIN/run.py test` selected 756 registry and 117 research tests: 873 ran, 0 failures, 0 errors, 0 skipped, 37/37 suites passed. Pinned handoff comparison PASS with 34 identical historical entries and one existing export gap. Fresh extended on same Kit main `051c4e7a2b787b1a3e0be94140a468599203c42f` and on the tested task revision each ran 1531, with 2 failures, 88 errors, 0 skipped, 40/60 suites passing. The suite-qualified comparison yielded 90 identities on each side, 0 new and 0 removed. Extended itself remains failing known debt, not a pass. No suite, threshold or rule was changed.
 
 ## Resume here
 
-Run documentation and C40 default and fresh same-main extended comparison; record results, push passing work and merge only under C40. Preserve separate full-render, rights and public-publication gates. No provider calls or owner attachments are needed for this documentation sync; the setup token remains outside Git.
+C40 acceptance and same-main identity comparison are complete as recorded above. After this ledger-only update, rerun the documentation test, push and verify Kit main has not advanced, then fast-forward, push and verify main before deleting the task branch. Preserve separate full-render, rights and public-publication gates. No provider calls or owner attachments are needed for this documentation sync; the setup token remains outside Git.
