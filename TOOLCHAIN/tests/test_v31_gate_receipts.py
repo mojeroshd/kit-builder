@@ -178,6 +178,18 @@ class ContentAudio(unittest.TestCase):
   import front_cli as CLI, v31_gate_receipts as V,front_safety as S,v31_content_audio as A
   receipt=V.require_shot_receipt(self.root);digest=C.sha(C.encode(receipt));S.new_epoch(self.root)
   packet=CLI.dispatch(CLI.parser().parse_args(['v31-consent-packet',str(self.root),'--scope','audio','--receipt',digest]))
+  # A stale grant and a missing grant must reveal the same existing verifier sentence at the CLI precheck.
+  args=CLI.parser().parse_args(['audio',str(self.root),'v31-run','--asr-max-requests','1'])
+  with self.assertRaises(ValueError) as stale:CLI.dispatch(args)
+  self.assertIn(packet['accepted_sentence'],str(stale.exception))
+  (self.root/'.front-runtime/CONSENT.json').unlink()
+  with self.assertRaises(ValueError) as missing:CLI.dispatch(args)
+  self.assertIn(packet['accepted_sentence'],str(missing.exception))
+  import contextlib,io,json
+  stderr=io.StringIO()
+  with contextlib.redirect_stderr(stderr):status=CLI.main(['audio',str(self.root),'v31-run','--asr-max-requests','1'])
+  self.assertEqual(status,2);self.assertIn(packet['accepted_sentence'],json.loads(stderr.getvalue())['error_text'])
+  self.assertEqual(self.f.calls,[])
   S.consent(self.root,packet['accepted_sentence']+' please','TEST-ONLY:variant',0)
   with self.assertRaises(ValueError) as rejected:A._require_audio_authority(self.root,receipt)
   self.assertIn(packet['accepted_sentence'],str(rejected.exception))
@@ -328,6 +340,11 @@ class TopicPlanning(unittest.TestCase):
   import front_cli as CLI, v31_topic as V,front_safety as S
   r=self.accepted();S.new_epoch(self.root)
   packet=CLI.dispatch(CLI.parser().parse_args(['v31-consent-packet',str(self.root),'--scope','topic','--receipt',r['receipt_sha256']]))
+  with self.assertRaises(ValueError) as stale:V.require_topic(self.root,r['receipt_sha256'])
+  self.assertIn(packet['accepted_sentence'],str(stale.exception))
+  (self.root/'.front-runtime/CONSENT.json').unlink()
+  with self.assertRaises(ValueError) as missing:V.require_topic(self.root,r['receipt_sha256'])
+  self.assertIn(packet['accepted_sentence'],str(missing.exception))
   S.consent(self.root,packet['accepted_sentence']+' please','TEST-ONLY:variant',0)
   with self.assertRaises(ValueError) as rejected:V.require_topic(self.root,r['receipt_sha256'])
   self.assertIn(packet['accepted_sentence'],str(rejected.exception))

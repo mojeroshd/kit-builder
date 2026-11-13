@@ -85,12 +85,18 @@ def consent_packet(root,digest):
 
 def require_topic(root,digest):
     import front_safety
-    root,receipt,packet=verify_topic_receipt(root,digest);grant=front_safety.require_consent(root)
+    root,receipt,packet=verify_topic_receipt(root,digest)
     epoch=sha(safe(root,'.front-runtime/EPOCH.json').read_bytes())
+    expected=fresh_planning_sentence(digest) if packet['schema']=='timeledger.v31-topic-review.v1' else fresh_consent_sentence(digest)
+    try:grant=front_safety.require_consent(root)
+    except ValueError as error:
+        stops={'Missing file: .front-runtime/CONSENT.json','Fresh bounded owner consent required after restore/rebuild','Restore-check-only consent does not authorize operations','Dry-run-only consent does not authorize operations'}
+        if epoch!=packet['epoch_sha256'] and str(error) in stops:
+            raise ValueError(str(error)+'; accepted sentence: '+expected) from error
+        raise
     if epoch==packet['epoch_sha256']:
         require(grant['owner_message']==receipt['owner_message'] and grant['intent_ref']==receipt['intent_ref'],'Current topic-choice grant required')
     else:
-        expected=fresh_planning_sentence(digest) if packet['schema']=='timeledger.v31-topic-review.v1' else fresh_consent_sentence(digest)
         require(grant['owner_message']==expected,'Fresh scoped topic consent required after restore; accepted sentence: '+expected)
     return {'receipt_sha256':digest,'packet_sha256':receipt['packet_sha256'],'epoch_sha256':epoch,'consent_sha256':sha(safe(root,'.front-runtime/CONSENT.json').read_bytes())}
 

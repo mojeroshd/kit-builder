@@ -181,7 +181,20 @@ def dispatch(a):
   from audioflow import owner_audio as O
   if a.action=='export':result=O.export(root,route=a.route)
   else:
-   S.require_consent(root)
+   try:S.require_consent(root)
+   except ValueError as error:
+    # Only the restored v3.1 run has this existing, receipt-bound verifier.
+    # Never suggest its provider-authorizing text for offline alignment.
+    stops={'Missing file: .front-runtime/CONSENT.json','Fresh bounded owner consent required after restore/rebuild','Restore-check-only consent does not authorize operations','Dry-run-only consent does not authorize operations'}
+    if a.action=='v31-run' and str(error) in stops:
+     from v31_gate_receipts import require_shot_receipt
+     from v31_listening import positive
+     from v31_content_audio import consent_packet
+     text=require_shot_receipt(root);epoch=sha(safe(root,'.front-runtime/EPOCH.json').read_bytes())
+     if epoch!=text['review_epoch_sha256'] and positive(text['owner_message']):
+      packet=consent_packet(root,sha(encode(text)))
+      raise ValueError(str(error)+'; accepted sentence: '+packet['accepted_sentence']) from error
+    raise
    if a.action=='v31-plan':
     from v31_content_audio import plan
     record=plan(root,a.asr_max_requests)
