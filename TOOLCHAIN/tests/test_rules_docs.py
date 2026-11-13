@@ -550,7 +550,7 @@ class RulesDocumentation(unittest.TestCase):
                          'when transcripts are missing, ask the owner'):
             self.assertEqual([], obsolete_guidance_regressions('example.md', 'active', 'status', guidance))
 
-    def test_five_gate_lesson_and_visual_policy_routing(self):
+    def test_agent_entry_points_to_both_sources(self):
         entry = (ROOT / 'AGENTS.md').read_text(encoding='utf-8')
         section = entry.split('## Read before each step', 1)[1].split('\n\nFor repository-specific', 1)[0]
         for label in ('Gate 1 — Topic & Research', 'Gate 2 — Script & Text Lock (~1,500 words)',
@@ -576,7 +576,6 @@ class RulesDocumentation(unittest.TestCase):
         for number in range(290, 304):
             self.assertIn(f'L{number}', quick)
 
-    def test_agent_entry_points_to_both_sources(self):
         text = (ROOT / 'AGENTS.md').read_text(encoding='utf-8')
         self.assertIn('docs/RULES.md', text)
         self.assertIn('TOOLCHAIN/RULES/experience-journal.jsonl', text)
