@@ -29,6 +29,8 @@ The owner closed the private 2008 end-to-end MVP route test without authorizing 
 
 ## Backlog
 
+- **P2 — listening checkpoint zero timestamp:** For a short `EXTRA_HEARD_WORD` warning with no time field, `audioflow/tolerant_v3.py` defaults the checkpoint to zero and may merge it with a middle marker by shot; 1987 CP02 demonstrates the resulting wrong display. The owner saw the mismatch and approximate real location before approving that packet. Investigate a tested root-cause fix in a separately scoped task; preserve existing packet/verifier fingerprints and all gates. [Evidence](docs/ledger/task/episode-1987-gate2-lock-and-audio.md#recorded-work).
+
 ### Fix pass after 2008 gate 5
 
 One root-cause pass only, after the route and gate-5 package. Rank by recorded route-stop frequency, not presumed severity; ties are grouped and counts are lower bounds from the linked logs, not a complete incident census. Preserve gates, evidence and actual approvals. The [owner-approved Kit scope](docs/DECISIONS.md#2026-11-13--post-gate-5-kit-builder-scoped-completion) and the scoped [Studio visual fixes and C41 catalog update](https://github.com/mojeroshd/studio/blob/main/docs/ledger/task/2008-gate4-full.md#post-gate-5-owner-approval--2026-11-13) are complete and merged; the entries below retain historical evidence and independent limitations, not a mandate to redo this pass.
