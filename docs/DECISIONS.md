@@ -317,3 +317,9 @@ Scope: select Candidate 2 and prepare a v3.1 topic review packet and private rec
 ## 2026-11-13 — 1987 Gate 1 packet approval
 
 The owner reviewed the presented topic, brief and limitations for packet `e431c24bb74e756bbb8ab437c81d3fb560cf63f89cf8f8bb5da3f17e16513de0` and gave the actual standalone reply in [this chat](https://app.notion.com/chat?t=41728cab52c9809295f400a945214b53): «تایید». Scope: topic choice and official free-tier research and comment planning and execution within code caps and without automatic retries. Not Text Lock, paid services, captions, final-video approval or publication. The subsequent instruction refers to the reply as «تأیید»; preserve the actual reply's original spelling in the private receipt and consent.
+
+## 2026-11-13 — 1987 editorial-test permission and transcript declaration
+
+Source: [owner message](https://app.notion.com/chat?t=41728cab52c9809295f400a945214b53). Scope: this episode's editorial-test route and owner-supplied transcript; no source, transcript, audio, visual, Text Lock, or publication gate is waived.
+
+> اجازه می‌دهم این اپیزود (`RUN-20261113-first-real-episode-1987-e1`) با وجود نتیجهٔ CROWDED در بررسی موضوع، طبق تصمیم ثابت ۱۱ نوامبر ۲۰۲۶ (کفایت تقاضای ثابت‌شده و سؤال روشن) در مسیر `editorial-test-route` با تصمیم `ALLOW_EDITORIAL_TEST` ادامه پیدا کند؛ سند دقیق این استثنا را بدون حذف هیچ‌کدام از دروازه‌های منبع، زیرنویس، صدا یا تصویر ثبت کن. همچنین فایل زیرنویس انگلیسی پیوست‌شده در پیام بعدی مربوط به ویدیوی `DYqKaCZlR1E` (`The True Origin of the 1987 Stock Market Crash: What Historians Get Wrong`) است که امروز (`2026-11-13`) با اسکریپت شخصی خودم از زیرنویس عمومی یوتیوب استخراج کرده‌ام (تاریخ دانلود اصلی نامشخص است: `unknown (owner-stated)`)؛ آن را طبق تصمیم ثابت ۸ نوامبر ۲۰۲۶ با منشأ `owner_supplied` ثبت کن، بستهٔ پژوهش (`EpisodePack`) را ببند، و متن کامل ۹ تا ۱۰ دقیقه‌ای (حدود ۱٬۵۰۰ کلمه) و بستهٔ بررسی دروازهٔ ۲ را بدون قفل کردن متن آماده کن.
