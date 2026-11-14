@@ -61,14 +61,12 @@ def resolve_command(line, kit=KIT):
   if first=='front' and len(rest)>1:
    # The same parser used by L232 rejects removed subcommands and bad syntax.
    from front_cli import parser
-   parsed=rest[1:]
-   for flag in ('--episode','--quota-units','--asr-max-requests','--max-requests','--total-requests'):
-    if flag in parsed and parsed.index(flag)+1<len(parsed) and parsed[parsed.index(flag)+1].startswith('$'):parsed[parsed.index(flag)+1]='1'
+   parsed=['1' if arg.startswith('$') else arg for arg in rest[1:]]
    try:
     with contextlib.redirect_stderr(io.StringIO()):parser().parse_args(parsed)
    except SystemExit:missing.append('invalid front command: '+rest[1])
    action=rest[1]
-   targets2={'research':'front_research.py','comments':'front_comments.py','consent':'front_safety.py','ledger':'front_quantities.py','draft':'front_text.py','prepare-review':'front_text.py','review':'front_text.py','text-lock':'front_text.py','audio':'front_audio.py','handoff-v31':'front_handoff_v31_export.py','doctor':'front_safety.py'}
+   targets2={'research':'front_research.py','comments':'front_comments.py','consent':'front_safety.py','ledger':'front_quantities.py','draft':'front_text.py','prepare-review':'front_text.py','review':'front_text.py','text-lock':'front_text.py','audio':'front_audio.py','handoff-v31':'front_handoff_v31_export.py','doctor':'front_safety.py','v31-topic':'v31_topic.py','v31-shots':'v31_gate_receipts.py','v31-listening':'v31_listening.py','v31-consent-packet':{'topic':'v31_topic.py','audio':'v31_content_audio.py','handoff':'v31_listening.py'}.get(parsed[parsed.index('--scope')+1]) if '--scope' in parsed and parsed.index('--scope')+1<len(parsed) else None}
    name=targets2.get(action)
    if name and not (kit/'SYSTEM/scripts/python'/name).is_file():missing.append('TOOLCHAIN/SYSTEM/scripts/python/'+name)
  else:missing.append('unrecognized run.py command: '+first)

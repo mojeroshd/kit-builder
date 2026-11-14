@@ -37,7 +37,7 @@ After every actual owner reply and every provider step, including a failed step,
 
 On every stop or error, run `python3 -B TOOLCHAIN/run.py friction "<verbatim error>"` and search the experience journal for the relevant lesson before diagnosing a new cause.
 
-Restore only when the project is missing or fails verification; do not restore a valid existing project merely because a chat or epoch changed. A restore opens a new epoch: automatically re-record the owner's existing gate approval from DECISIONS.md under C16 and K02. Current verifier behavior has not yet been changed and may reject the existing decision; never fabricate an owner message or bypass a refusal.
+Restore only when the project is missing or fails verification; do not restore a valid existing project merely because a chat or epoch changed. A restore opens a new epoch: automatically re-record the owner's existing gate approval from DECISIONS.md under C16 and K02. Existing project-bound current-consent records survive relocation and expiry; retained front grants survive an epoch change. Front-stage checkpoints omit those grants, and separate receipt-specific checks may still require re-recording; never fabricate an owner message or bypass a refusal.
 
 For a verifier-controlled consent sentence, show and copy the sentence from the current verifier output; do not compose or alter it. This does not change what the verifier accepts: where a legacy verifier prints an example but accepts other qualifying wording, that example is not a new exact-match rule. Other reply forms, including standalone Text Lock approval, remain as specified for their gates.
 

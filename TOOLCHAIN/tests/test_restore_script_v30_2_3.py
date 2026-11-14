@@ -42,6 +42,10 @@ class RestoreScript(unittest.TestCase):
   self.assertEqual(script.read_bytes(),self.data['PROJECT/script.md'])
   after={r['step_id']:r for r in L.rows(self.p)};self.assertTrue(all(after.get(r['step_id'])==r for r in before))
  def test_reconstructs_from_export_not_filename_guess(self):
+  v31=copy.deepcopy(self.data);c=json.loads(v31['PROJECT/PROJECT.json']);c.pop('routine_consent_policy');c['front_gate_model']='v31';v31['PROJECT/PROJECT.json']=json.dumps(c).encode();self.assertEqual(K.restore_script_binding(v31)['status'],'REESTABLISHED')
+  early=copy.deepcopy(v31);early.pop('PROJECT/AUDIO_HANDOFF/NARRATION_EXPORT.json');self.assertIsNone(K.restore_script_binding(early))
+  broken=copy.deepcopy(v31);broken['PROJECT/script.md']+=b'tampered'
+  with self.assertRaises(L.RestoreConflict):K.restore_script_binding(broken)
   result=self.restore();c=json.loads((self.p/'PROJECT.json').read_bytes());self.assertEqual(c['authoritative']['script'],{'file':'script.md','sha256':H(self.data['PROJECT/script.md'])});self.assertEqual(c['inputs'],['brief.md','script.md']);self.assertEqual(result['script_binding']['status'],'REESTABLISHED')
  def test_other_project_fields_and_original_lock_unchanged(self):
   self.restore();c=json.loads((self.p/'PROJECT.json').read_bytes());self.assertEqual({k:v for k,v in c.items() if k not in ['authoritative','inputs']},{k:v for k,v in self.c.items() if k!='inputs'});self.assertEqual((self.p/'script.text-lock.json').read_bytes(),self.data['PROJECT/script.text-lock.json'])

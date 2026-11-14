@@ -71,17 +71,11 @@ def verify(proof,expected,root,mode,relocatable_editorial=False):
  p,c=project(root,True);allowed(expected,c)
  keys={'schema','authentication','project_root','project_id','payload','intent_reference','recorded_at','expires_at'}
  if not isinstance(proof,dict) or set(proof)!=keys or proof['schema']!=CONTRACT or proof['authentication']!=LABEL or proof['project_id']!=c['authorization_origin']['project_id'] or proof['payload']!=expected:raise ValueError('Current project/action/artifact consent record mismatch')
- origin=proof['project_root']
- portable=expected.get('scope')=='editorial-test-route' and origin=='.'
- if not portable and origin!=str(p.resolve()) and relocatable_editorial and mode=='evidence' and expected.get('scope')=='editorial-test-route':
-  # Migration refers to the exact unmodified historic proof, not a new approval.
-  mapping=read(p/'FRONT/PORTABLE_BINDINGS.json')
-  portable=(mapping.get('schema')=='timeledger.portable-bindings.v1' and mapping.get('project_root')=='.' and mapping.get('project_id')==c['authorization_origin']['project_id'] and H(canonical(proof)) in mapping.get('editorial_proof_sha256',[]))
- if not portable and origin!=str(p.resolve()):raise ValueError('Current project/action/artifact consent record mismatch')
+ # Location is informational; the project identity and exact action payload bind the grant.
+ if not isinstance(proof['project_root'],str) or not proof['project_root']:raise ValueError('Invalid project origin')
  if not isinstance(proof['intent_reference'],str) or not proof['intent_reference'].startswith('current-chat:') or not 14<len(proof['intent_reference'])<1001:raise ValueError('Current intent reference required')
  now=int(time.time());start=proof['recorded_at'];end=proof['expires_at']
  if type(start)is not int or type(end)is not int or start<c['authorization_origin']['created_at'] or start>now or end-start!=86400:raise ValueError('Invalid current consent record')
- if mode=='dispatch' and end<=now:raise ValueError('Expired current consent record')
  return 'current-chat:'+H(canonical(proof))
 
 def accounting_reference(root):

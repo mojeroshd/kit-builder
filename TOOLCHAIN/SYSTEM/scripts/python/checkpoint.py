@@ -2,7 +2,8 @@
 
 create  : zip + CHECKPOINT_MANIFEST.json (SHA-256 of every file). Excludes rebuildable
           content (runtimes, node_modules, caches, .work, role trees and renders) and the
-          master WAV (only its SHA-256/duration are recorded). Keeps the latest N per episode.
+          legacy master WAV (only its SHA-256/duration are recorded); front projects
+          include their recognized master WAVs. Keeps the latest N per episode.
 restore : verifies every hash (and the master WAV if supplied), refuses on any mismatch,
           restores files and prints the compact status line.
 Storage : keep the zip in the sandbox or GitHub only; local store LEDGER_CHECKPOINT_DIR.
@@ -18,6 +19,7 @@ EXCLUDE_DIRS = {'node_modules', '.work', '.build', '.cache', 'cache', '__pycache
                 '.runtime', 'runtime', '.remotion', 'AI1_Research_Agent', 'AI2_Pipeline_Agent', '.audioflow-cache', 'tmp', '.tmp'}
 EXCLUDE_EXT = {'.pyc'}
 KEEP_OUT = ('out/owner-listening/', 'out/render-receipts/', 'out/render-launch/', 'out/render-transactions/')          # receipts inside out/ that are irreplaceable
+FRONT_MASTERS = ('audio/owner/narration_master.wav', 'OWNER_AUDIO/narration_master.wav', 'FRONT/AUTO_AUDIO/narration_master.wav')
 STAGES = ('research', 'text-lock', 'audio', 'scenes', 'opening-sample', 'candidate', 'manual')
 
 
@@ -50,7 +52,8 @@ def collect(project):
     for p in sorted(project.rglob('*')):
         if not p.is_file() or p.is_symlink(): continue
         rel = p.relative_to(project).as_posix()
-        if not _included(rel): skipped.append(rel); continue
+        front_master = (project / 'FRONT').is_dir() and rel in FRONT_MASTERS
+        if not _included(rel) and not front_master: skipped.append(rel); continue
         if private(rel): skipped.append(rel); continue
         raw = p.read_bytes()
         screen_bytes(rel, raw)          # refuses credential fields in JSON
@@ -78,6 +81,7 @@ def create(project, stage, store=None):
                                   'restore_to': ['audio/owner/narration_master.wav', extra.get('host', '04_REMOTION_EPISODE') + '/public/audio/narration.wav']}
                                  if extra.get('master_sha256') else None),
                 'excluded_rebuildable_count': len(skipped)}
+    if (project / 'FRONT').is_dir(): manifest['front_policy'] = True
     try: manifest['kit_release'] = json.loads((Path(__file__).resolve().parents[3] / 'RELEASE.json').read_text()).get('release')
     except (OSError, ValueError): manifest['kit_release'] = 'unknown'
     store = Path(store) if store else store_dir(); store.mkdir(parents=True, exist_ok=True)
@@ -124,8 +128,9 @@ def restore_script_binding(data):
         return data[key]
     try:
         c=parsed(data[project_key])
-        if c.get('routine_consent_policy')!='ledger.routine-consent.v1':return None
+        if c.get('routine_consent_policy')!='ledger.routine-consent.v1' and c.get('front_gate_model')!='v31':return None
         if export_key not in data:
+            if c.get('routine_consent_policy')!='ledger.routine-consent.v1':return None  # v3.1 binding is attempted only with an export.
             if (c.get('authoritative') or {}).get('script'):raise ValueError('bound locked script needs its original narration export')
             return None  # Early research/text drafting checkpoint: no lock/export yet.
         export=parsed(data[export_key])
@@ -186,6 +191,9 @@ def restore(zpath, into=None, audio=None, overwrite=False):
         if not m.get('master_audio'): raise ValueError('RESTORE REFUSED: checkpoint has no master audio binding')
         audio_bytes_sha = W.sha_file(audio)
         if audio_bytes_sha != m['master_audio']['sha256']: raise ValueError('RESTORE REFUSED: narration_master.wav SHA-256 differs from checkpoint (wrong or modified audio)')
+        for rel in m['master_audio'].get('restore_to',[]):
+            key = 'PROJECT/' + rel
+            if key in data and m['files'][key] != audio_bytes_sha: raise ValueError('RESTORE REFUSED: supplied audio conflicts with embedded checkpoint file')
     dirname=m.get('project_dir_name')
     if not isinstance(dirname,str) or not dirname or Path(dirname).name!=dirname or dirname in ('.','..') or '\\' in dirname:raise ValueError('RESTORE REFUSED: unsafe project name')
     target = Path(into) if into else store_dir().parent / dirname
@@ -231,7 +239,7 @@ def restore(zpath, into=None, audio=None, overwrite=False):
         audio_label = ', master audio verified' if audio else ', master audio NOT supplied'
         embedded = m.get('embedded_master')
         if not audio and m.get('front_policy'):
-            candidates = ('audio/owner/narration_master.wav', 'OWNER_AUDIO/narration_master.wav', 'FRONT/AUTO_AUDIO/narration_master.wav')
+            candidates = FRONT_MASTERS
             found = [rel for rel in candidates if 'PROJECT/' + rel in data]
             if embedded is not None:
                 found = [rel for rel in found if isinstance(embedded, dict)
