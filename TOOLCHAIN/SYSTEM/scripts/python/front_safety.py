@@ -161,7 +161,11 @@ def restore(archive,into,overwrite=False,research_db=None):
  # Native restore retains all original runlog conflict/no-write preflight semantics.
  result=K.restore(archive,into=target,overwrite=overwrite)
  for n,b in extras.items():atomic(safe(target,n,False),b)
- new_epoch(target);return {**result,'fresh_consent':'REQUIRED; checkpoint contains no reusable grant','research_db_files':len(extras),'checkpoint_sha256':sha(raw)}
+ new_epoch(target)
+ try:
+  require_consent(target,'doctor');grant_status='RETAINED; existing project-bound grant, subject to its scope'
+ except (ValueError,OSError,KeyError,TypeError):grant_status='REQUIRED; checkpoint contains no reusable grant'
+ return {**result,'fresh_consent':grant_status,'research_db_files':len(extras),'checkpoint_sha256':sha(raw)}
 
 def doctor(root):
  root=Path(root);issues=[];checks=[]

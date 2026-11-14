@@ -277,7 +277,7 @@ class FrontM2(unittest.TestCase):
    self.assertTrue(CC.verify(proof,expected,moved,'dispatch'));proof['project_root']='.';self.assertTrue(CC.verify(proof,expected,moved,'dispatch'))
    with self.assertRaises(ValueError):CC.verify(proof,{**expected,'artifact_sha256':'d'*64},moved,'dispatch')
    with self.assertRaises(ValueError):CC.verify({**proof,'project_id':'wrong'},expected,moved,'dispatch')
-  r=S.create(self.root,'manual');target=self.base/'restored';S.restore(r['zip'],target)
+  r=S.create(self.root,'manual');retained=S.restore(r['zip'],self.root,overwrite=True);self.assertIn('RETAINED',retained['fresh_consent']);S.require_consent(self.root);target=self.base/'restored';result=S.restore(r['zip'],target);self.assertIn('REQUIRED',result['fresh_consent'])
   with self.assertRaises(ValueError):S.require_consent(target)
   S.consent(target,'TEST ONLY new grant','TEST-ONLY:2',0);S.require_consent(target)
   # Real synthetic synthesis caches survive the active front checkpoint and are reused without transport.
