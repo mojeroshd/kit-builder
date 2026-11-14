@@ -11,8 +11,8 @@ Repair portability, checkpoint audio reporting, v3.1 Text Lock binding, and comm
 
 ## Implementation
 - Project and exact payload bind existing unauthenticated cooperative consent; paths and elapsed 24-hour dispatch window do not invalidate it. Record structure, project creation time, future-time rejection and action/artifact checks remain.
-- Front grants with valid project identity and original scope survive epoch change when present. Front-stage checkpoint archives intentionally exclude `.front-runtime`; a new destination with no grant still needs the standing decision recorded. Receipt-specific epoch checks in protected files remain unchanged; no extra approval or provider permission is inferred.
-- General front checkpoints include recognized master WAVs and set `front_policy`; restored audio reports only archive-hash-verified bytes or separately supplied hash-bound bytes. Non-front legacy exclusions remain. Native Text Lock verification also applies to v3.1 projects with an export.
+- Front grants with valid project identity and original scope survive epoch change when present; restore status distinguishes retained grants from absent grants. Front-stage checkpoint archives intentionally exclude `.front-runtime`; a new destination with no grant still needs the standing decision recorded. Receipt-specific epoch checks in protected files remain unchanged; no extra approval or provider permission is inferred.
+- General front checkpoints include recognized master WAVs and set `front_policy`; restored audio reports only archive-hash-verified bytes or separately supplied hash-bound bytes; contradictory master bindings are not described as verified. Non-front legacy exclusions remain. Native Text Lock verification also applies to v3.1 projects with an export.
 - Route parser substitutes shell variable placeholders and checks v3.1 dispatch targets, including the scope-specific consent-packet implementation.
 - Current consent's existing runtime and role pins were stale at baseline (`0ef029...` vs source `3b36d8...`); updated only touched-source pins to the new bytes, including corresponding module hashes and applicable role locks.
 
@@ -22,7 +22,13 @@ Repair portability, checkpoint audio reporting, v3.1 Text Lock binding, and comm
 - `python3 -B TOOLCHAIN/run.py test` — `ran: 873, failures: 0, errors: 0, skipped: 0, successful: true; suites: 37/37; handoff: PASS`; a final rerun is required because edits overlapped that run.
 - Additional direct module run accidentally included two quarantined tests: `Ran 141 tests`, 1 failure and 1 error. The existing reset fixture reported `BLOCKED_RECIPE_DRIFT` for missing `SYSTEM/assets/production/runtime-profiles/proven-svg-4.0.534/package.json`; the byte-lock fixture `tests/fixtures/restorefix/protected-v3021.json` was absent. Neither was the requested active acceptance suite. Searched both verbatim friction messages; no matches. The focused v3.1 binding test passed independently.
 - Protected producer files: 19/19 unchanged versus `38a6d3e9a97cbdd47a83ebbb165a0d5197a10c19` (`git diff --exit-code`); no protected source touched.
-- Lesson append and final verification pending.
+- Lesson `L310`: `python3 -B scripts/append_lesson.py append --input ...` and `python3 -B scripts/append_lesson.py verify --commit c101a8ce5aedbc34a6a999ea37be85498069ebbc` — `append-only proof: PASS; previous_entries=309 added=1`. History verification: `append-only history: PASS; append_commits=103` before this append.
+- Implementation commits: `45537642c653178830b925506f152f891711a006`, `db207a1` (conflicting embedded/external audio binding), `96f0a45` (retained-grant status). The post-lesson active run at `db207a1` returned `ran=873 failures=0 errors=0 skipped=0 successful=true; 37/37 suites; handoff PASS`. The later retained-grant focused test: `Ran 1 test ... OK`. Final active and documentation checks must be run against the later code.
+- No owner gate was executed or newly approved; all four relevant implementation paths were tested offline with synthetic data.
 
 ## Not checked / risks
 No live provider calls, real owner decisions, public publication, production restore, or extended legacy suite. Runtime grants are not transferred inside front-stage checkpoints; the agent must re-record missing grants from the standing decision, and separate pinned receipt-specific checks still apply. Consent records are cooperative and unauthenticated, not cryptographic signatures.
+
+## Source integrity
+
+`current_consent.py` `7f2b672c247298e847bfe16f02993617c93bcdbcaa6a2980bb1144ba278941f3` (8288 bytes); `front_safety.py` `f82b88d67c9bf774d4a0eb4e4e48a12a47ebb97b35e8c7dd1f3dc5dd0404a0e3` (16758 bytes); `checkpoint.py` `568691975d42e6cbb8c0f45329049c008c20a9feccee7f7a50e9234a61f6aaef` (20862 bytes); `front_route.py` `16b560570c788d9f6de405e45acd1b48dad157f0dfe47a87ead682e55e56007e` (15426 bytes).
