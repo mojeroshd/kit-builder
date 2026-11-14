@@ -314,3 +314,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L308 (studio,document,pdf,crop): Exact multiline searches of handoff quotations failed on a native PDF even though normalized text on the cited pages matched.
 - L309 (studio,tests,captions,fixtures): A historical caption DOM test failed after the caption component began removing unrevealed words from layout, even with its checksum-verified rehearsal handoff.
 - L310 (phase1,restore,consent,checkpoint,route): Relocated or restored projects reported stale consent, missing master audio or invalid v3.1 route commands despite matching project evidence.
+- L311 (studio,document,pdf,crop,timing): A required complete document excerpt fell on the first or last body line of a PDF page, and proposed early highlight cue words were absent from the actual shot narration.
