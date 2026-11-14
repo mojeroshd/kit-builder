@@ -23,8 +23,28 @@ Repair portability, checkpoint audio reporting, v3.1 Text Lock binding, and comm
 - Additional direct module run accidentally included two quarantined tests: `Ran 141 tests`, 1 failure and 1 error. The existing reset fixture reported `BLOCKED_RECIPE_DRIFT` for missing `SYSTEM/assets/production/runtime-profiles/proven-svg-4.0.534/package.json`; the byte-lock fixture `tests/fixtures/restorefix/protected-v3021.json` was absent. Neither was the requested active acceptance suite. Searched both verbatim friction messages; no matches. The focused v3.1 binding test passed independently.
 - Protected producer files: 19/19 unchanged versus `38a6d3e9a97cbdd47a83ebbb165a0d5197a10c19` (`git diff --exit-code`); no protected source touched.
 - Lesson `L310`: `python3 -B scripts/append_lesson.py append --input ...` and `python3 -B scripts/append_lesson.py verify --commit c101a8ce5aedbc34a6a999ea37be85498069ebbc` — `append-only proof: PASS; previous_entries=309 added=1`. History verification: `append-only history: PASS; append_commits=103` before this append.
-- Implementation commits: `45537642c653178830b925506f152f891711a006`, `db207a1` (conflicting embedded/external audio binding), `96f0a45` (retained-grant status). The post-lesson active run at `db207a1` returned `ran=873 failures=0 errors=0 skipped=0 successful=true; 37/37 suites; handoff PASS`. The later retained-grant focused test: `Ran 1 test ... OK`. Final active and documentation checks must be run against the later code.
+- Implementation commits: `45537642c653178830b925506f152f891711a006`, `db207a1` (conflicting embedded/external audio binding), `96f0a45` (retained-grant status). The post-lesson active run at `db207a1` returned `ran=873 failures=0 errors=0 skipped=0 successful=true; 37/37 suites; handoff PASS`. The later retained-grant focused test: `Ran 1 test ... OK`. Final active and documentation checks below were run against the later code; the subsequent change records their results only.
 - No owner gate was executed or newly approved; all four relevant implementation paths were tested offline with synthetic data.
+
+## Final tests on implementation and lesson commits
+
+`python3 -B -m unittest TOOLCHAIN.tests.test_rules_docs`:
+
+```text
+............
+----------------------------------------------------------------------
+Ran 12 tests in 10.117s
+
+OK
+```
+
+`python3 -B TOOLCHAIN/run.py test`:
+
+```json
+{"scope": "Owner-approved Phase 1 default acceptance", "selected_registry_tests": 756, "selected_research_tests": 117, "ran": 873, "failures": 0, "errors": 0, "skipped": 0, "successful": true, "suites": 37, "suites_passed": 37, "handoff": {"status": "PASS", "comparison": "SHA-256 and size match the pinned document-only baseline", "sha256": "05b3d4266481a1e1ee9cdd79476f34033e067dd630caf672c441ea238d4e40a4", "bytes": 19633404, "export_status": "EXPORTED_WITH_GAPS", "gap_count": 1, "historical_comparison": "PASS", "historical_identical_entries": 34}, "report": "/vercel/sandbox/data/kit-sandbox/kit-builder/TOOLCHAIN/.build/front-test-results/20261114T073407002607Z.json"}
+```
+
+The only subsequent change was this ledger evidence; the documentation check was rerun on the completed ledger before merge. The default handoff rebuild reports one documented gap, not production acceptance. No new releases or project assets were created.
 
 ## Not checked / risks
 No live provider calls, real owner decisions, public publication, production restore, or extended legacy suite. Runtime grants are not transferred inside front-stage checkpoints; the agent must re-record missing grants from the standing decision, and separate pinned receipt-specific checks still apply. Consent records are cooperative and unauthenticated, not cryptographic signatures.
