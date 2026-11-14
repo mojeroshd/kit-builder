@@ -241,6 +241,9 @@ def restore(zpath, into=None, audio=None, overwrite=False):
         if not audio and m.get('front_policy'):
             candidates = FRONT_MASTERS
             found = [rel for rel in candidates if 'PROJECT/' + rel in data]
+            has_candidate = bool(found)
+            if m.get('master_audio'):
+                found = [rel for rel in found if m['files']['PROJECT/' + rel] == m['master_audio'].get('sha256')]
             if embedded is not None:
                 found = [rel for rel in found if isinstance(embedded, dict)
                          and isinstance(embedded.get('restore_to'), list)
@@ -248,7 +251,7 @@ def restore(zpath, into=None, audio=None, overwrite=False):
                          and embedded.get('sha256') == m['files']['PROJECT/' + rel]]
             if found and all(W.sha_file(safe_dest(target, rel)) == m['files']['PROJECT/' + rel] for rel in found):
                 audio_label = ', embedded master audio verified'
-            elif embedded is not None:
+            elif embedded is not None or (has_candidate and m.get('master_audio')):
                 audio_label = ', embedded master audio unverified'
         s = W.summary(target)
         return {'status': 'PASS', **({'runlog_merge':merge_detail} if merge_detail is not None else {}), **({'script_binding':script_binding} if script_binding is not None else {}), 'project': str(target), 'files': len(data), 'state': s.get('state'), 'consistent': s.get('consistent'),

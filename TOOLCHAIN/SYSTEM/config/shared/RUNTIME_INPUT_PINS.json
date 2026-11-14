@@ -2345,8 +2345,8 @@
         "bytes": 25038
       },
       "TOOLCHAIN/SYSTEM/scripts/python/checkpoint.py": {
-        "sha256": "21619487cd41b920ba0858f5d7dc2561671cfad7845e977dd915110414c536c6",
-        "bytes": 20625
+        "sha256": "568691975d42e6cbb8c0f45329049c008c20a9feccee7f7a50e9234a61f6aaef",
+        "bytes": 20862
       },
       "TOOLCHAIN/SYSTEM/scripts/python/checkpoint_safety.py": {
         "sha256": "f0068fbe90d6c0fb4d00d2f6ca420eabb5ca25262f86a100b99a6496b9835a8b",

@@ -346,6 +346,14 @@ class FrontM2(unittest.TestCase):
      manifest=json.loads(raw);manifest['master_audio']={'sha256':C.sha(master.read_bytes()),'restore_to':['audio/owner/narration_master.wav']};raw=C.encode(manifest)
     dst.writestr(item,raw)
   self.assertIn('master audio verified',K.restore(supplied,self.base/'supplied-restored',audio=master)['line'])
+  conflict=self.base/'conflict.zip'
+  with zipfile.ZipFile(supplied) as src,zipfile.ZipFile(conflict,'w') as dst:
+   for item in src.infolist():
+    raw=src.read(item.filename)
+    if item.filename=='CHECKPOINT_MANIFEST.json':
+     manifest=json.loads(raw);manifest['master_audio']['sha256']='0'*64;raw=C.encode(manifest)
+    dst.writestr(item,raw)
+  self.assertIn('embedded master audio unverified',K.restore(conflict,self.base/'conflict-restored')['line'])
   other=self.base/'wrong.wav';other.write_bytes(b'wrong');dest=self.base/'bad-supplied'
   with self.assertRaises(ValueError):K.restore(supplied,dest,audio=other)
   self.assertFalse(dest.exists())
