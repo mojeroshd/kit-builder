@@ -4,7 +4,7 @@
 
 ## Route at a glance
 
-0. **Pre-topic discovery — candidate evidence only.** Create a private v3.1 project and a metadata-only config inside it; set retries to zero and captions off, retain the real quota ledger and account conservatively for outside usage. With the actual scoped owner message recorded in the current epoch, run the offline `front research discovery-plan "$PROJECT" --config "$CONFIG"` and use its returned hash in `front research run "$PROJECT" --discovery-plan "$DISCOVERY_PLAN_SHA256"`. Set the YouTube key in the process environment only. Allowed requests are `search`, `videos`, `channels`, and `playlistItems`; comments, captions, transcripts, automatic retries, paid calls, and a topic choice are excluded. Inspect every recorded HTTP status and stop on quota, rate-limit, billing, or authentication errors. Estimates are not account balances. Review relevance, sources and S06 visual availability; approximate half-shot coverage cannot be certified before actual shots exist. The owner still chooses the topic at gate 1.
+0. **Pre-topic discovery — candidate evidence only.** Create a private v3.1 project and a metadata-only config inside it; set retries to zero and captions off, retain the real quota ledger and account conservatively for outside usage. With the actual scoped owner message recorded in the current epoch, run the offline `front research discovery-plan "$PROJECT" --config "$CONFIG"` and use its returned hash in `front research run "$PROJECT" --discovery-plan "$DISCOVERY_PLAN_SHA256"`. Set the YouTube key in the process environment only. Allowed requests are `search`, `videos`, `channels`, and `playlistItems`; comments, captions, transcripts, automatic retries, paid calls, and a topic choice are excluded. Inspect every recorded HTTP status and stop on an unrecoverable authentication or rate-limit error. Estimates are not account balances. Review relevance, sources and S06 visual availability; approximate half-shot coverage cannot be certified before actual shots exist. The owner still chooses the topic at gate 1.
 
 1. **Topic and brief — owner stop: yes.** Select a supported topic and approve its scoped research packet: [v3.1 topic gate](#new-project-v31-gates).
 2. **Research and claims — owner stop: no additional stop.** Execute only within that receipt and caps, then bind evidence: [v3.1 route](#new-project-v31-gates).
@@ -13,7 +13,7 @@
 5. **Audio and listening — owner stop: yes, for listening.** Run only the approved bounded plan and review the actual sound: [v3.1 gates](#new-project-v31-gates).
 6. **Verified private handoff — owner stop: no additional stop.** Export under the actual listening receipt: [v3.1 gates](#new-project-v31-gates).
 7. **Studio render and final video — owner stop: yes, for that exact video.** Follow [Studio](#studio) and its linked render route; review the actual output: [video review](#video-review-every-render).
-8. **Private publication draft — owner stop: no.** Use actual accepted video, captions and evidence: [Studio and publication](#studio). Public publication is outside this route and requires gate 5 in [owner-message formats](#owner-message-formats).
+8. **Private final package — owner stop: yes, for acceptance.** Use actual accepted video, captions and evidence: [Studio and publication](#studio) and [owner-message formats](#owner-message-formats).
 
 Fresh-agent attachments, only when needed and unavailable: setup token, Gemini and Groq key files for approved provider work, and the applicable owner-supplied media and private receipts. See [checkpoint and restore](#restore-and-fresh-consent) and [Studio](#studio); never record credential fingerprints.
 
@@ -25,11 +25,11 @@ Run the route view at episode start and before every owner gate.
 python3 -B TOOLCHAIN/run.py front doctor "$PROJECT" --route
 ```
 
-The view is read-only and diagnostic, not an approval or a new gate. A missing or unverified record does not prove that an external Studio step was never done; verify it in Studio. A restore requires fresh consent independently of route status.
+The view is read-only and diagnostic, not an approval or a new gate. A missing or unverified record does not prove that an external Studio step was never done; verify it in Studio. Under the owner's Sweet-Spot decision, re-record the actual approved gate decision after restore without asking again; current CLI checks remain as described below.
 
 Run `python3 -B TOOLCHAIN/run.py friction "<verbatim error>"` to list matching rows and their recorded resolutions. A matching message does not establish the same cause or transfer an approval.
 
-Use this after the ordered readings in [Advisor entry](ADVISOR_START.md); this is the first operational read. The command route is Phase 1; video review is an advisor procedure. Set every capitalized shell variable to the real, current episode value; never use example hashes, fixtures, past replies or guessed IDs as current evidence. Use canonical absolute paths (C09). Keep a task ledger with the state, commands, exact HTTP statuses, checkpoint hashes, actual owner-message references and evidence. No automatic retry; free tiers only. On quota, rate-limit, billing or auth error stop and report its verbatim message (C18). Stop on review/platform blocks or failed gates; preserve raw responses and failure checkpoints. An owner reply never implies approval outside the scope shown to them.
+Use this after the ordered readings in [Advisor entry](ADVISOR_START.md); this is the first operational read. The command route is Phase 1; video review is an advisor procedure. Set every capitalized shell variable to the real, current episode value; never use example hashes, fixtures, past replies or guessed IDs as current evidence. Use canonical absolute paths (C09). Keep a task ledger with the state, commands, exact HTTP statuses, checkpoint hashes, actual owner-message references and evidence. No automatic retry; free tiers only. On an unrecoverable quota, rate-limit or authentication error report its verbatim message (C18). Stop on review/platform blocks or failed gates; preserve raw responses and failure checkpoints. An owner reply never implies approval outside the scope shown to them.
 
 ## Operational recovery and consent invariants
 
@@ -37,20 +37,20 @@ After every actual owner reply and every provider step, including a failed step,
 
 On every stop or error, run `python3 -B TOOLCHAIN/run.py friction "<verbatim error>"` and search the experience journal for the relevant lesson before diagnosing a new cause.
 
-Restore only when the project is missing or fails verification; do not restore a valid existing project merely because a chat or epoch changed. A restore opens a new epoch and requires fresh scoped consent for gated actions.
+Restore only when the project is missing or fails verification; do not restore a valid existing project merely because a chat or epoch changed. A restore opens a new epoch: automatically re-record the owner's existing gate approval from DECISIONS.md under C16 and K02. Current verifier behavior has not yet been changed and may reject the existing decision; never fabricate an owner message or bypass a refusal.
 
 For a verifier-controlled consent sentence, show and copy the sentence from the current verifier output; do not compose or alter it. This does not change what the verifier accepts: where a legacy verifier prints an example but accepts other qualifying wording, that example is not a new exact-match rule. Other reply forms, including standalone Text Lock approval, remain as specified for their gates.
 
 ## New chat resume
 
-Copy the template below into a new Kit Builder chat and replace bracketed placeholders with actual recorded values. Attach the setup token and every owner-supplied file named by the task ledger's Resume here. Routine non-gate operations are authorized within the scope in [the owner decision](DECISIONS.md#2026-11-11--routine-resume-authorization-and-testtopic-check-decisions); no prior gate or provider consent carries across restore.
+Copy the template below into a new Kit Builder chat and replace bracketed placeholders with actual recorded values. Attach the setup token and every owner-supplied file named by the task ledger's Resume here. Routine work and automatic re-recording of existing gate approvals follow the [Sweet-Spot decision](DECISIONS.md#2026-11-14--sweet-spot--optimum-workflow-simplification). Current CLI limitations are disclosed below.
 
 ```text
 Kit Builder — resume [TASK / STEP], do not restart and do not use a GitHub connector.
 Read AGENTS.md, ADVISOR_START.md, DECISIONS, RULES, RUNBOOK and [CURRENT TASK LEDGER], including Resume here. Reuse [BRANCH AND COMMIT], [PROJECT CHECKPOINT AND RECORDED SHA-256], [BOUND DATABASE ARCHIVE AND SHA-256 IF ANY], and [PRIVATE RELEASE TAG]. List all required owner attachments through the next owner stop in Resume here; attach only those not already available, without exposing credentials. Reconcile newer task ledgers and private release assets before selecting the newest full checkpoint of the latest stage; upload order alone does not establish checkpoint creation order.
 Check for rollback first. If setup is missing, clone main once with a command-scoped HTTPS credential helper using the attached setup-token file; never print, log or hash that token. Run scripts/bootstrap_sandbox.py --token-file with that same file, source the printed activate.sh, and use only its printed git helper for later fetch/push. Set GH_TOKEN="$(cat "$WORKSPACE/.kit-builder-secrets/setup-token")" on each gh command only; never export it.
-Check the release is private, download the exact recorded checkpoint and bound database archive, verify each SHA-256 and ZIP integrity, then restore using RUNBOOK only if the project is missing or fails verification. Restore opens a new epoch: acquire the actual fresh scope-specific owner consent before any gated/provider action. Capture each completed or failed project stage and actual owner reply, upload each new checkpoint and bound archive to the same private release without overwriting, then re-download and verify the bytes, per RUNBOOK.
-Resume only the specified task and its existing scope. Run the documented default suite and a fresh same-main extended identity comparison; merge only under the recorded 2026-11-10 criteria when required tests pass and there are zero new failure identities. Never delete tests without the owner's actual approval, alter approved gates, publish, or infer consent. Push each passing step via the printed helper and keep Resume here current. Report real blockers and the exact next step.
+Check the release is private, download the exact recorded checkpoint and bound database archive, verify each SHA-256 and ZIP integrity, then restore using RUNBOOK only if the project is missing or fails verification. Restore opens a new epoch: automatically re-record the actual gate approval from DECISIONS.md using the required CLI receipt, without asking again; do not fabricate the owner message or bypass an existing verifier refusal. Capture each completed or failed project stage and actual owner reply, upload each new checkpoint and bound archive to the same private release without overwriting, then re-download and verify the bytes, per RUNBOOK.
+Resume only the specified task and its existing scope. Run `python3 -B TOOLCHAIN/tests/test_rules_docs.py` and `python3 -B TOOLCHAIN/run.py test` only; do not run `--extended`. Merge each repository independently when its own active checks pass. Never fabricate an owner decision or bypass an existing verifier refusal. Push each passing step via the printed helper and keep Resume here current. Report real blockers and the exact next step.
 ```
 
 ## New-project v3.1 gates
@@ -61,13 +61,13 @@ The standalone v2 exporter is legacy, EP2 reproduction only; not an approved rou
 
 ### Owner-message formats
 
-These are requests, not approvals. Show the complete actual packet and its hash before asking, retain the real reply and reference in a private project outside Git, and bind each decision to the exact shown inputs. Do not fabricate a reply or assume a request was approved. A changed approved input requires that gate again; a restore requires fresh scope-specific consent in the new epoch. Private test renders do not authorize publication.
+These are requests, not approvals. Show the complete actual packet and its hash before asking, retain the real reply and reference in a private project outside Git, and bind each decision to the exact shown inputs. Do not fabricate a reply or assume a request was approved. A changed approved input requires that gate again; following restore, the owner directs automatic re-recording of the recorded approval in the new epoch. Private test renders do not authorize publication.
 
 1. **Topic choice:** Show the actual topic, research brief and limitations in the v3.1 topic packet. Ask the owner to select that topic and approve the packet's disclosed free-tier official research and comment planning and execution scope. A standalone `تأیید` or `approve` is accepted only in response to the packet actually shown.
 2. **Text Lock:** Show the generated full narration, sentence-level visual intents, sources and review packet, including its explicit free-tier synthesis and ASR scope and code caps. Review the per-sentence numeric reading proposals and unresolved forms; they are suggestions, not changes to locked text. Ask for approval of that exact packet and Text Lock. Record the actual positive reply and reference; a change request is not approval. No paid service, retry, artwork or publication is included.
 3. **Listening acceptance:** Present the audio, every listening checkpoint, the v3.1 listening packet and its disclosed word projections and private handoff scope. Ask whether every checkpoint passes and whether the disclosed private handoff is approved. A standalone `تأیید` or `approve` is accepted only after that exact scope is shown. If any checkpoint fails, do not mark all-pass.
 4. **Final-video acceptance:** Show the exact private rendered file and its SHA-256, evidence and limitations. Ask for acceptance of that specific video. Preserve the actual message, reference and file hash privately; no publication is implied. This is not a front-path gate.
-5. **Public publication:** Show the exact video and the actual destination, title, description, thumbnail and other material to be published, with their hashes where applicable. Ask for explicit public publication approval of that exact package and destination. Preserve the actual message, reference and bindings privately; acceptance of a video is not publication approval. This is not a front-path gate.
+5. **Final package acceptance:** Show the owner the exact private package, its contents, hashes and limitations; preserve the actual acceptance and reference. This is not a front-path gate.
 
 
 Suggested owner-facing requests (replace placeholders only with actual values; these are not replies):
@@ -76,7 +76,7 @@ Suggested owner-facing requests (replace placeholders only with actual values; t
 - Text Lock: «متن، منابع و قصد تصویری هر جمله در بستهٔ `<TEXT_PACKET_SHA256>` را بررسی کنید. آیا قفل متن و تبدیل گفتار و تشخیص گفتار در سقف رایگانِ نشان‌داده‌شده را تأیید می‌کنید؟»
 - Listening: «صدا، همهٔ نقاط شنیداری و اصلاح‌های زمانیِ افشاشده در بستهٔ `<LISTENING_PACKET_SHA256>` را بررسی کنید. آیا همهٔ نقاط را قبول دارید و تحویل خصوصیِ توصیف‌شده را تأیید می‌کنید؟»
 - Final video: «آیا نسخهٔ خصوصیِ ارائه‌شده با اثرانگشت `<VIDEO_SHA256>` را با محدودیت‌های نشان‌داده‌شده به‌عنوان ویدیوی نهایی قبول می‌کنید؟ این درخواست اجازهٔ انتشار نیست.»
-- Publication: «آیا انتشار عمومیِ بستهٔ ارائه‌شده با ویدیوی `<VIDEO_SHA256>`، عنوان، توضیحات و تصویر بندانگشتیِ نشان‌داده‌شده در مقصد `<DESTINATION>` را صریحاً تأیید می‌کنید؟»
+- Final package: «آیا بستهٔ نهاییِ خصوصیِ ارائه‌شده با ویدیوی `<VIDEO_SHA256>`، عنوان، توضیحات و تصویر بندانگشتیِ نشان‌داده‌شده را تأیید می‌کنید؟»
 
 For v3.1, use real project-relative topic, brief and limitations files and a private actual owner reply file. Show the complete generated packet and scope before obtaining the real reply; capture the returned packet and receipt hashes and actual reference, not examples. Record the same reply and reference in the current epoch. These commands do not create an approval:
 
@@ -102,13 +102,13 @@ PYTHONPATH="$TOOL_SRC:$PYTHONPATH" python3 -B -m yt_outlier.cli topic-check-revi
 
 The first command resolves `TOOL_SRC` from the verified pinned research build. Missing, duplicate or metadata-mismatched judgments stop finalization. Use the reviewed CSVs and dated manifest for subsequent selection; this is metadata judgment, not proof of content or audience demand. Record the review and checkpoint. The unreviewed legacy capture is not a reviewed result.
 
-Plans are offline. Topic-check runs the native 180-day window in the project working directory, with the same project database, and only permits search, videos and channels; its exact topic CSV, configuration, output path, receipt and epoch are bound. A failed or unfinished plan is not retried automatically. Retain the native summary, videos CSV, dated manifest and recorded HTTP statuses. Research and official comments verify the topic, brief, limitations, current epoch and exact plan before execution and before each provider request. Use the same native quota database and configured code caps; no automatic retries. After restore obtain a fresh scope-specific actual message for this topic receipt, record it in the new epoch, and regenerate each plan. Old planning-only packets require a new topic review, not a retroactive expansion. Comment plans must be individually topic-bound; the legacy manifest path is not a v3.1 route. Capture and privately verify each returned checkpoint.
+Plans are offline. Topic-check runs the native 180-day window in the project working directory, with the same project database, and only permits search, videos and channels; its exact topic CSV, configuration, output path, receipt and epoch are bound. A failed or unfinished plan is not retried automatically. Retain the native summary, videos CSV, dated manifest and recorded HTTP statuses. Research and official comments verify the topic, brief, limitations, current epoch and exact plan before execution and before each provider request. Use the same native quota database and configured code caps; no automatic retries. After restore re-record the existing actual gate decision in the new epoch and regenerate each plan; current verifier checks still apply. Old planning-only packets require a new topic review, not a retroactive expansion. Comment plans must be individually topic-bound; the legacy manifest path is not a v3.1 route. Capture and privately verify each returned checkpoint.
 
 For Text Lock, run `front v31-shots` before `front prepare-review`, `front review`, and `front text-lock`. In the same epoch, record the **same actual Text Lock reply and reference** with `front consent "$PROJECT" --message "$(cat "$TEXT_REPLY_FILE")" --intent-ref "$REVIEW_INTENT_REF" --quota-units 0`; this records the already given gate-2 decision, not an additional approval. Then use `front audio "$PROJECT" v31-plan` and `front audio "$PROJECT" v31-run`, with the same explicit `--asr-max-requests` if needed. After listening, use `front v31-listening prepare` and `confirm` with the actual reply and reference, then `front handoff-v31 --listening-receipt` with its actual receipt. Observe each command's checks and checkpoints; these summaries do not replace its exact arguments or the remaining approval requirements.
 
-Unknown remaining account quota alone is not a gate. Apply the code caps and free-tier restrictions; stop and report quota, rate-limit or billing errors verbatim, preserving evidence without automatic retry. Do not infer an account balance. This does not remove a code-enforced grant or extend an owner's approval scope.
+Unknown remaining account quota alone is not a gate. Apply the code caps; report unrecoverable quota, rate-limit or authentication errors verbatim, preserving evidence without automatic retry. Do not infer an account balance. This does not remove a code-enforced grant or extend an owner's approval scope.
 
-After a restore, generate and show the complete current consent packet rather than composing a sentence. Use the actual verified receipt and the applicable scope (`topic`, `audio`, or `handoff`); the example selects `topic`:
+After a restore, generate the complete current consent packet and use the actual verified receipt and applicable scope (`topic`, `audio`, or `handoff`); the example selects `topic`. The owner directs automatic re-recording, but the current verifier still enforces its existing sentence and epoch checks:
 
 ```sh
 python3 -B TOOLCHAIN/run.py front v31-consent-packet "$PROJECT" --scope topic --receipt "$RECEIPT_SHA256"
@@ -129,7 +129,7 @@ Run `front setup --verify` and `front doctor` in the steps below. Doctor's missi
 | `owner_text_review` | Show the actual packet and get the actual owner review (§3). |
 | `Text_Lock` | Only after genuine script approval and bound research, issue Text Lock and export narration (§3–4). |
 | `handoff_claim_mapping` | Resolve the actual claim-to-source mapping in the EpisodePack (§2); if a reviewed ledger changes, re-review using the source-rebind route; never transfer approval. |
-| `fresh_consent` | In a new/restored epoch obtain and record a new scope-specific owner message (§Restore); old records do not transfer. |
+| `fresh_consent` | The current verifier requires a current-epoch scoped record. The owner directs automatic re-recording of the existing gate decision; implementation remains pending (§Restore). |
 | `accepted_timing` | For v3.1, use the Text Lock-bound audio plan, one run, alignment and the actual listening receipt; legacy §4 retains its exact-plan approval. |
 | `BLOCKED` | Read the missing list and resolve the actual blockers above; not permission to act. |
 | `RESTORE_CHECK_PASS` / `DRY_RUN_CHECK_PASS` | Narrow diagnostic-only permission; neither allows production or provider calls. Obtain the actual appropriate fresh permission. |
@@ -189,13 +189,15 @@ python3 -B TOOLCHAIN/run.py front restore "$CHECKPOINT" --into "$PROJECT" --rese
 python3 -B TOOLCHAIN/run.py front doctor "$PROJECT"
 ```
 
-Restore starts a new epoch. The actual fresh owner reply must name the action it authorizes; record it using `front consent` in the relevant section. For research and comments, synthesis and ASR, or private handoff, present the actual scoped packet and copy its verifier-generated sentence, with the real receipt already filled in. Do not build the sentence from a template. If the verifier does not print it, stop rather than inventing one.
+Restore starts a new epoch. Under C16 and K02, automatically re-record the owner's latest actual gate approval in DECISIONS.md with `front consent` or the required `editorial-test-route` record; no new owner stop is intended. **Runtime limitation:** the existing CLI and verifier still require their current epoch-bound scoped consent and may reject the historical message. This documentation change does not implement automatic rebinding; do not forge a reply or bypass an explicit verifier or platform refusal.
 
 These are requests, not owner replies; preserve the actual response and reference, and do not fabricate it. A legacy v1 topic packet is planning-only and uses its original planning-only phrase, never execution. For planning-only consent, show the actual episode and the verified ASR cap from [README](../README.md), then wait for the owner's own response. It does not permit synthesis or a provider request. The accepted historical example is in the [audio ledger](ledger/task/rehearsal-03-audio-plan.md).
 
 The generic consent file does not mechanically enforce planning-only scope. Respect the actual message; the separate exact-plan approval below applies to pre-v3.1 audio, while v3.1 audio requires the action-scoped Text Lock receipt or fresh scoped post-restore consent. If review blocks the consent call, stop and quote it verbatim; never rephrase or bypass it (L225; friction 139–142). An embedded master can exist even if the generic restore summary says it was not supplied; check the manifest and hash, not the summary alone (friction 148).
 
 ## Phase 1 commands — pre-v3.1 legacy projects only
+
+The following legacy commands and their exact receipt checks document existing runtime behavior, not extra owner-stop policy. Automatic re-recording remains unimplemented; do not invent a reply or bypass verifier refusals.
 
 
 
@@ -438,8 +440,7 @@ python3 -B TOOLCHAIN/run.py front audio "$PROJECT" confirm --message "$ACTUAL_LI
    exporter and verifier described by the handoff specification and follow
    `docs/RULES.md` for consent and asset responsibilities.
 
-Send a verified ZIP and its checksum to Studio, never a private key. Gaps and owner-reviewed timing remain explicit; export does not approve factual claims, artwork, render or publication. After restoration/rebuild, obtain fresh consent; never carry a
-grant forward.
+Send a verified ZIP and its checksum to Studio, never a private key. Gaps and owner-reviewed timing remain explicit; export does not approve factual claims, artwork, render or publication. After restoration/rebuild, re-record the actual owner gate decision in the new epoch under C16; the existing verifier may still enforce its older consent checks.
 
 
 
@@ -451,7 +452,7 @@ python3 -B TOOLCHAIN/run.py front audio "$PROJECT" confirm --message "$ACTUAL_LI
 
 ### Exact v3.1 export and release
 
-Once `front doctor` reports `READY_FOR_HANDOFF`, make the sentence-matched directing inputs and inspect the six actual bindings. If restoring first, get and record fresh bounded consent for inspection; the subsequent exact export approval is still separate. `LEDGER_CSV` must be the project's currently bound actual handoff ledger, not a guessed path (friction 100). `OUT` must be new.
+Once `front doctor` reports `READY_FOR_HANDOFF`, make the sentence-matched directing inputs and inspect the six actual bindings. After restore, re-record the relevant existing decision; the current verifier may still require its legacy epoch-bound receipt. `LEDGER_CSV` must be the project's currently bound actual handoff ledger, not a guessed path (friction 100). `OUT` must be new.
 
 ```sh
 LEDGER_CSV="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["front_handoff_ledger"]["file"])' "$PROJECT/PROJECT.json")"
@@ -483,7 +484,7 @@ Follow `HANDOFF_SPEC.md` Consumer verification and producer baseline procedure. 
 
 ## Studio
 
-Before render, show the owner the per-shot storyboard for review; this is visible in the route view and does not add a software gate. The current `scripts/publication_step.py` creates a private draft only; the historical pack route remains missing. Full-episode SRT and chapters require a real render for public release; when the owner closes Gate 4 as an unrendered MVP route test, a handoff-timed full-episode SRT and chapters labeled as an unrendered route-test fixture may be used for the private Gate 5 draft, and neither video acceptance nor public publication is implied. See the [publication task ledger](ledger/task/publication-step-01.md).
+Render private samples and authorized videos through the guarded render path without a pre-render appearance-description stop (S11). The current `scripts/publication_step.py` creates a private draft only; the historical pack route remains missing. Full-episode SRT and chapters require a real render for public release; when the owner closes Gate 4 as an unrendered MVP route test, a handoff-timed full-episode SRT and chapters labeled as an unrendered route-test fixture may be used for the private Gate 5 draft, and neither video acceptance nor public publication is implied. See the [publication task ledger](ledger/task/publication-step-01.md).
 
 Pass the verified private release and explicit gaps to Studio; read Studio `AGENTS.md`, `README.md`, and `docs/CATALOG.md` on its current main. Studio owns asset sourcing, clearance and rendering; no copied Studio commands or implied render/publication approval here. The historical closeout is linked from the [rehearsal ledger](ledger/task/rehearsal-03-handoff.md).
 
@@ -522,7 +523,7 @@ Deliver your entire answer, including the Persian summary, inside one single pla
 - Topic-check witnesses: bind video ID, channel and view counts to dated, hash-verified captures; capture consistency is not topic approval (L290).
 - Script drafting: read and apply the step's writing guides before acting; links alone do not prove compliance (L291).
 - Handoff output conflict: use a fresh, nonexistent output directory; preserve prior outputs (L292).
-- Restore: reconcile latest-stage ledgers and private-release inventory, select the newest full checkpoint and verify it; get fresh scoped consent after restore (L293).
+- Restore: reconcile latest-stage ledgers and private-release inventory, select and verify the newest full checkpoint; re-record the actual gate decision under C16, subject to current verifier limitations (L293).
 - Retained ASR response: use only the documented offline, hash- and identity-bound adoption with the recorded chronology decision (L294).
 - Studio marker mapping: supply explicit shot-specific directions; preserve sentence, evidence and rights binding (L295).
 - Caption boundary conflict: preserve locked text and source clock; only the documented projected cue clock is estimated, not measured (L296).

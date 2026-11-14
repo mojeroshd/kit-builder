@@ -437,7 +437,8 @@ class RulesDocumentation(unittest.TestCase):
         rules = (ROOT / 'docs/RULES.md').read_text(encoding='utf-8')
         self.assertIn('a Step line (C42), a Reuse line (C41)', rules)
         self.assertIn('[C42] PROJECT.md is the single roadmap.', rules)
-        self.assertIn('Kit merges first, and the Studio row merges within the same task.', rules)
+        self.assertIn('Each repository merges independently once its own active tests pass.', rules)
+        self.assertIn('Never run `--extended` legacy comparisons.', rules)
         s50 = re.findall(r'(?m)^- \[S50\] .+$', rules)
         self.assertEqual(1, len(s50))
         for clause in (
