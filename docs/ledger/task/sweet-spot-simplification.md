@@ -18,8 +18,8 @@ The first sandbox call returned `sandbox infrastructure error`; the restored san
 
 ## Validation
 
-Documentation and default tests pending. Extended is explicitly forbidden for this task and will not be run.
+At tested revision `47850267897cb5c94ea57eceda3c41d35da2c485`, `python3 -B TOOLCHAIN/tests/test_rules_docs.py`: 12 tests, OK; all 12 registered method names match the base. Static comparison confirmed exactly the 13 advisor-supplied rules changed, verbatim; all other rule texts and IDs remain unchanged. `python3 -B TOOLCHAIN/run.py test`: 873 ran, 0 failures, 0 errors, 0 skipped, 37/37 suites passed; pinned handoff and historical comparison PASS with one existing export gap. `git diff --check` PASS. Extended was not run, as explicitly requested.
 
 ## Resume here
 
-Run only `python3 -B TOOLCHAIN/tests/test_rules_docs.py`, `python3 -B TOOLCHAIN/run.py test`, and `git diff --check`; record exact results, push passing steps and merge under the owner-authorized policy. The setup token is already outside the checkout; no other owner attachments or provider calls are required for this task. Preserve actual owner messages and do not misrepresent policy-only changes as runtime proof.
+Documentation and default acceptance passed at the tested revision above. After this ledger-only update, rerun the documentation test and diff check, push, verify main is unchanged, fast-forward and push main, then verify before deleting the task branch. The setup token is outside the checkout; no other owner attachments or provider calls are required. Preserve actual owner messages and do not misrepresent policy-only changes as runtime proof.
