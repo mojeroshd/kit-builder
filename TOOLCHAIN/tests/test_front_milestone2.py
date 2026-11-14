@@ -261,7 +261,23 @@ class FrontM2(unittest.TestCase):
  def test_tts_no_third_request_or_chunk_split(self):
   with self.assertRaises(ValueError):T.tts_parts([('B1_C1','x'*20),('B1_C2','y'*20)],25)
  def test_fresh_consent_after_restore(self):
-  S.consent(self.root,'TEST ONLY zero network','TEST-ONLY:1',0);S.require_consent(self.root);r=S.create(self.root,'manual');target=self.base/'restored';S.restore(r['zip'],target)
+  S.consent(self.root,'TEST ONLY zero network','TEST-ONLY:1',0);S.require_consent(self.root);S.new_epoch(self.root);S.require_consent(self.root)
+  grant_path=self.root/'.front-runtime/CONSENT.json';grant=C.load(grant_path);bad={**grant,'project_id':'wrong'};C.atomic(grant_path,C.encode(bad))
+  with self.assertRaises(ValueError):S.require_consent(self.root)
+  C.atomic(grant_path,C.encode(grant))
+  S.restore_check_consent(self.root,'TEST ONLY','TEST-ONLY:restore');S.new_epoch(self.root)
+  with self.assertRaisesRegex(ValueError,'Restore-check-only'):S.require_consent(self.root)
+  C.atomic(grant_path,C.encode(grant))
+  import current_consent as CC,shutil,time
+  c=C.project(self.root);expected={'schema':'ledger.owner-authorization.v1','run_key':c['run_key'],'scope':'final-render-consent','artifact_sha256':'a'*64,'record_sha256':'b'*64,'source_inventory_sha256':'c'*64}
+  when=max(int(time.time()),c['authorization_origin']['created_at'])
+  with patch.object(CC.time,'time',return_value=when):proof=CC.make(expected,self.root,'current-chat:SYNTHETIC TEST ONLY')
+  moved=self.base/'relocated';shutil.copytree(self.root,moved)
+  with patch.object(CC.time,'time',return_value=when+86401):
+   self.assertTrue(CC.verify(proof,expected,moved,'dispatch'));proof['project_root']='.';self.assertTrue(CC.verify(proof,expected,moved,'dispatch'))
+   with self.assertRaises(ValueError):CC.verify(proof,{**expected,'artifact_sha256':'d'*64},moved,'dispatch')
+   with self.assertRaises(ValueError):CC.verify({**proof,'project_id':'wrong'},expected,moved,'dispatch')
+  r=S.create(self.root,'manual');retained=S.restore(r['zip'],self.root,overwrite=True);self.assertIn('RETAINED',retained['fresh_consent']);S.require_consent(self.root);target=self.base/'restored';result=S.restore(r['zip'],target);self.assertIn('REQUIRED',result['fresh_consent'])
   with self.assertRaises(ValueError):S.require_consent(target)
   S.consent(target,'TEST ONLY new grant','TEST-ONLY:2',0);S.require_consent(target)
   # Real synthetic synthesis caches survive the active front checkpoint and are reused without transport.
@@ -318,6 +334,29 @@ class FrontM2(unittest.TestCase):
   import checkpoint as K
   legacy=K.create(self.root,'manual');self.assertIn('GitHub',legacy['line']);self.assertNotIn('Notion',legacy['line']);self.assertNotIn('Notion',K.RESUME)
   master=self.root/'audio/owner/narration_master.wav';master.parent.mkdir(parents=True,exist_ok=True);master.write_bytes(b'SYNTHETIC VERIFIED MASTER')
+  (self.root/'FRONT').mkdir(exist_ok=True)
+  general=K.create(self.root,'manual');
+  with zipfile.ZipFile(general['zip']) as z:self.assertTrue(json.loads(z.read('CHECKPOINT_MANIFEST.json'))['front_policy']);self.assertIn('PROJECT/audio/owner/narration_master.wav',z.namelist())
+  self.assertIn('embedded master audio verified',K.restore(general['zip'],self.base/'general-restored')['line'])
+  supplied=self.base/'supplied.zip'
+  with zipfile.ZipFile(general['zip']) as src,zipfile.ZipFile(supplied,'w') as dst:
+   for item in src.infolist():
+    raw=src.read(item.filename)
+    if item.filename=='CHECKPOINT_MANIFEST.json':
+     manifest=json.loads(raw);manifest['master_audio']={'sha256':C.sha(master.read_bytes()),'restore_to':['audio/owner/narration_master.wav']};raw=C.encode(manifest)
+    dst.writestr(item,raw)
+  self.assertIn('master audio verified',K.restore(supplied,self.base/'supplied-restored',audio=master)['line'])
+  conflict=self.base/'conflict.zip'
+  with zipfile.ZipFile(supplied) as src,zipfile.ZipFile(conflict,'w') as dst:
+   for item in src.infolist():
+    raw=src.read(item.filename)
+    if item.filename=='CHECKPOINT_MANIFEST.json':
+     manifest=json.loads(raw);manifest['master_audio']['sha256']='0'*64;raw=C.encode(manifest)
+    dst.writestr(item,raw)
+  self.assertIn('embedded master audio unverified',K.restore(conflict,self.base/'conflict-restored')['line'])
+  other=self.base/'wrong.wav';other.write_bytes(b'wrong');dest=self.base/'bad-supplied'
+  with self.assertRaises(ValueError):K.restore(supplied,dest,audio=other)
+  self.assertFalse(dest.exists())
   embedded=S.create(self.root,'manual');result=S.restore(embedded['zip'],self.base/'embedded-restored');self.assertIn('embedded master audio verified',result['line']);self.assertNotIn('master audio NOT supplied',result['line'])
   self.assertEqual((self.base/'embedded-restored/audio/owner/narration_master.wav').read_bytes(),master.read_bytes())
   # A contradictory embedded binding must never be described as verified.

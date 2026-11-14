@@ -118,7 +118,10 @@ def dry_run_check_consent(root,message,intent_ref):
  atomic(Path(root)/'.front-runtime/CONSENT.json',encode(doc));return doc
 
 def require_consent(root,purpose='operation'):
- c=project(root);d=load(safe(root,'.front-runtime/CONSENT.json'));require(d['epoch_sha256']==sha(safe(root,'.front-runtime/EPOCH.json').read_bytes()) and d['project_id']==c['authorization_origin']['project_id'],'Fresh bounded owner consent required after restore/rebuild')
+ c=project(root);d=load(safe(root,'.front-runtime/CONSENT.json'))
+ # An existing project-bound grant survives a new epoch, but no grant is inferred.
+ safe(root,'.front-runtime/EPOCH.json').read_bytes()
+ require(isinstance(d,dict) and d.get('schema')=='timeledger.front-consent.v1' and d.get('project_id')==c['authorization_origin']['project_id'] and isinstance(d.get('epoch_sha256'),str) and re.fullmatch(r'[0-9a-f]{64}',d['epoch_sha256']) and isinstance(d.get('grant_nonce'),str) and bool(d['grant_nonce']) and isinstance(d.get('owner_message'),str) and bool(d['owner_message'].strip()) and isinstance(d.get('intent_ref'),str) and bool(d['intent_ref'].strip()) and type(d.get('quota_units')) is int and d['quota_units']>=0 and d.get('paid_services') is False and d.get('automatic_retries') is False,'Fresh bounded owner consent required after restore/rebuild')
  require(d.get('scope')!='restore-check-only' or purpose=='doctor','Restore-check-only consent does not authorize operations')
  require(d.get('scope')!='dry-run-only' or purpose=='doctor','Dry-run-only consent does not authorize operations')
  return d
@@ -158,7 +161,11 @@ def restore(archive,into,overwrite=False,research_db=None):
  # Native restore retains all original runlog conflict/no-write preflight semantics.
  result=K.restore(archive,into=target,overwrite=overwrite)
  for n,b in extras.items():atomic(safe(target,n,False),b)
- new_epoch(target);return {**result,'fresh_consent':'REQUIRED; checkpoint contains no reusable grant','research_db_files':len(extras),'checkpoint_sha256':sha(raw)}
+ new_epoch(target)
+ try:
+  require_consent(target,'doctor');grant_status='RETAINED; existing project-bound grant, subject to its scope'
+ except (ValueError,OSError,KeyError,TypeError):grant_status='REQUIRED; checkpoint contains no reusable grant'
+ return {**result,'fresh_consent':grant_status,'research_db_files':len(extras),'checkpoint_sha256':sha(raw)}
 
 def doctor(root):
  root=Path(root);issues=[];checks=[]

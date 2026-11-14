@@ -83,6 +83,14 @@ class RouteView(unittest.TestCase):
  def test_documented_command_resolves_actual_dispatch_target(self):
   cmd='python3 -B TOOLCHAIN/run.py front research plan "$PROJECT" --config "$CONFIG"'
   self.assertEqual(R.resolve_command(cmd,self.kit),[])
+  for name in ('v31_topic.py','v31_gate_receipts.py','v31_listening.py','v31_content_audio.py'):(self.kit/'SYSTEM/scripts/python'/name).write_text('# fixture\n')
+  for command in ('v31-topic prepare "$PROJECT" --topic "$TOPIC" --brief "$BRIEF" --limitations "$LIMITATIONS"', 'v31-shots "$PROJECT"', 'v31-listening prepare "$PROJECT"', 'v31-consent-packet "$PROJECT" --scope topic --receipt "$RECEIPT"', 'audio "$PROJECT" v31-plan --asr-max-requests "$ARBITRARY"'):
+   self.assertEqual(R.resolve_command('python3 -B TOOLCHAIN/run.py front '+command,self.kit),[],command)
+  with patch('front_cli.parser') as fake:
+   R.resolve_command('python3 -B TOOLCHAIN/run.py front doctor \"$ANY_VARIABLE\"',self.kit)
+   self.assertEqual(fake.return_value.parse_args.call_args.args[0],['doctor','1'])
+  (self.kit/'SYSTEM/scripts/python/v31_listening.py').unlink()
+  self.assertTrue(any('v31_listening.py' in x for x in R.resolve_command('python3 -B TOOLCHAIN/run.py front v31-listening prepare "$PROJECT"',self.kit)))
   (self.kit/'SYSTEM/scripts/python/front_research.py').unlink()
   self.assertTrue(any('front_research.py' in x for x in R.resolve_command(cmd,self.kit)))
  def test_embedded_documented_script_is_checked(self):

@@ -313,3 +313,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L307 (phase1,topic,consent,testing): A synthetic v3.1 topic planning dry pass rejected its current topic-choice grant even though the visible approval words matched.
 - L308 (studio,document,pdf,crop): Exact multiline searches of handoff quotations failed on a native PDF even though normalized text on the cited pages matched.
 - L309 (studio,tests,captions,fixtures): A historical caption DOM test failed after the caption component began removing unrevealed words from layout, even with its checksum-verified rehearsal handoff.
+- L310 (phase1,restore,consent,checkpoint,route): Relocated or restored projects reported stale consent, missing master audio or invalid v3.1 route commands despite matching project evidence.

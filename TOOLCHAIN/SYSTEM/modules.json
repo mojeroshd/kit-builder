@@ -5017,7 +5017,7 @@
         "AI1_Research_Agent/EXPERIENCE_JOURNAL.jsonl",
         "AI2_Pipeline_Agent/EXPERIENCE_JOURNAL.jsonl"
       ],
-      "release_sha256": "97807fcdd6bab84f4d9b143341bbd70dcd932d4c878de192026b5280337d6e8e"
+      "release_sha256": "00f89fedb6d58018a19f1d6182d00b76d08fc90f5be42c536a43440c1047c5f7"
     },
     {
       "source": "RULES/policies.md",
@@ -5203,7 +5203,7 @@
         "AI1_Research_Agent/TOOLS/current_consent.py",
         "AI2_Pipeline_Agent/TOOLS/current_consent.py"
       ],
-      "release_sha256": "3b36d8826fd92e12693eed6dfdc9e098f9b6614814ef275f2aa1355d877388ba"
+      "release_sha256": "7f2b672c247298e847bfe16f02993617c93bcdbcaa6a2980bb1144ba278941f3"
     },
     {
       "source": "RULES/current-consent.md",
@@ -5340,7 +5340,7 @@
         "AI1_Research_Agent/checkpoint.py",
         "AI2_Pipeline_Agent/checkpoint.py"
       ],
-      "release_sha256": "5e506dd43f7047bb6795813f035aef6c25e9d4267b89d01ddc1ac8376ce0f053"
+      "release_sha256": "568691975d42e6cbb8c0f45329049c008c20a9feccee7f7a50e9234a61f6aaef"
     },
     {
       "source": "SYSTEM/config/shared/AUDIO_POLICY.json",
@@ -5616,7 +5616,7 @@
         "AI1_Research_Agent/front_safety.py",
         "AI2_Pipeline_Agent/front_safety.py"
       ],
-      "release_sha256": "8ac74c6b9b07d3d882ca1d1ac563169a8e5dadb832f51e7de90d4e71f42f96aa"
+      "release_sha256": "f82b88d67c9bf774d4a0eb4e4e48a12a47ebb97b35e8c7dd1f3dc5dd0404a0e3"
     },
     {
       "source": "SYSTEM/scripts/python/front_research.py",
