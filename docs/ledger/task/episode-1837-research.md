@@ -35,3 +35,7 @@ The uncompleted separate `Episode_Research_Brief_national-debt-1837_e2.md` uses 
 ## Private recovery and resume
 
 Private prerelease [project checkpoint](https://github.com/mojeroshd/kit-builder/releases/tag/project-RUN-20261115-national-debt-1837-e2): final research checkpoint `CHECKPOINT_FRONT_RUN-20261115-national-debt-1837-e2_research_26150cb4cc0dcfd6.zip`, SHA-256 `daf4db0e2996e0385611bfc9ee3792375345871f773d3bcf094471be50b3816e`, and manifest-bound `RESEARCH_DB_c8e29205414b04dca39f.zip`, SHA-256 `7a0cd00ed447f2f1dfe2bc52d7aacbb2e3b7a483bbede120562cac50b9ce7635`; both were absent/appropriate before upload, ZIP-tested, freshly re-downloaded and byte-compared. Intermediate returned checkpoints and bound DBs were also privately verified. After restore, preserve project identity and rebind the approved gate in the new epoch per active rules and actual CLI checks. Do not repeat provider calls to replace already preserved data. The 1835 debt-narrative versus annual-table conflict and original contemporaneous source reading remain open.
+
+## Reusable lesson and verification
+
+L323 records the distinct outer and inner paged-comment hashes; append commit `c8fdda5559d1207e3b994caaa75ed20c80a6debb` passed append-only proof (322 prior entries, 1 new) with all derived pins. Existing L152 covers the guessed file path and L200 covers Git credential setup. Tests pending below.
