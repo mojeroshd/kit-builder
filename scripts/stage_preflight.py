@@ -22,6 +22,26 @@ LESSONS = {
 }
 PLACEHOLDERS = ('See mapped claims and causal roles in spec.json', 'Owner must review necessity in the stage packet')
 
+# New lessons beyond the explicit reviewed routing are always surfaced by their
+# stage tags. Unknown/ambiguous tags go to every gate rather than being lost.
+GATE_TAGS = {
+    1: {'topic','research','comments','transcript','provenance','claims','quantities','discovery'},
+    2: {'script','text','text-lock','gate2','editorial','duration','spoken-numbers','writing'},
+    3: {'audio','asr','listening','handoff','timing','alignment','v31'},
+    4: {'studio','render','graphics','visual','visual-review','document','pdf','crop','captions','camera','text-fit','motion'},
+    5: {'publication','package','release','thumbnail','delivery','handoff'},
+}
+COMMON_TAGS = {'restore','consent','checkpoint','route','sandbox','dependencies','setup','testing','tests','git','documentation','advisor'}
+IGNORED_TAGS = {'phase1'}
+
+def future_routes(entry):
+    tags={s.strip().lower() for s in entry.get('stage','').split(',') if s.strip()}
+    known=set().union(*GATE_TAGS.values(),COMMON_TAGS,IGNORED_TAGS)
+    if not tags or tags & COMMON_TAGS or tags-known:
+        return set(LESSONS)  # preserve visibility when scope is uncertain
+    gates={g for g,vals in GATE_TAGS.items() if tags & vals}
+    return gates or set(LESSONS)
+
 def fail(message):
     raise ValueError(message)
 
@@ -144,8 +164,10 @@ def run(a):
     with JOURNAL.open(encoding='utf-8') as f:
         for line in f:
             d=json.loads(line); m=re.fullmatch(r'L(\d+)',str(d.get('id','')))
-            if m and int(m.group(1)) in ids:
-                found.add(int(m.group(1))); print(d['id']+': '+d['symptom']+' Remedy: '+d['tested_remedy'])
+            number=int(m.group(1)) if m else -1
+            if number in ids or (number > 326 and a.gate in future_routes(d)):
+                if number in ids: found.add(number)
+                print(d['id']+': '+d['symptom']+' Remedy: '+d['tested_remedy'])
     if found != ids: fail('Required journal lessons missing: '+str(sorted(ids-found)))
     print('Standing: Sweet-Spot gates and recorded real consent apply; no retries or fabricated approvals.')
     if a.gate==1: print('Owner subtitle provenance: --retrieval-method "DownSub.com (owner-declared)" --original-download-date "unknown (owner-stated)"; use actual UTC supply date per file; a more specific owner-stated date wins.')

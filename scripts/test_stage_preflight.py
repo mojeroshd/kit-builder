@@ -19,6 +19,18 @@ class Preflight(unittest.TestCase):
   for gate in range(1,6):
    r=subprocess.run([sys.executable,'-B',str(ROOT/'scripts/stage_preflight.py'),'--gate',str(gate)],capture_output=True,text=True,timeout=1)
    self.assertEqual(r.returncode,0,r.stderr);self.assertIn('nor intercepts',r.stdout)
+ def test_future_lessons_route_to_relevant_or_all_gates(self):
+  self.assertEqual(P.future_routes({'stage':'research,transcript'}),{1})
+  self.assertEqual(P.future_routes({'stage':'studio,graphics'}),{4})
+  self.assertEqual(P.future_routes({'stage':'phase1,mystery'}),set(range(1,6)))
+  self.assertEqual(P.future_routes({'stage':'research,restore'}),set(range(1,6)))
+  source=P.JOURNAL.read_text();fake=Path(self.tmp.name)/'journal.jsonl'
+  row={'id':'L327','stage':'mystery','symptom':'synthetic new problem','tested_remedy':'synthetic new remedy'}
+  fake.write_text(source+json.dumps(row)+'\n')
+  args=type('A',(),{'gate':5,'check_tests':False,'project':None,'confirm_plan':None,'release_target':None,'run_key':None,'project_id':None,'review_ready':False})()
+  output=io.StringIO()
+  with patch.object(P,'JOURNAL',fake),contextlib.redirect_stdout(output):P.run(args)
+  self.assertIn('L327: synthetic new problem Remedy: synthetic new remedy',output.getvalue())
  def test_nested_plan_confirm_is_distinct_from_outer_file_hash(self):
   x=self.plan();path=self.root/'FRONT/COMMENTS_PLAN.json';outer=hashlib.sha256(path.read_bytes()).hexdigest()
   with contextlib.redirect_stdout(io.StringIO()):
@@ -69,6 +81,11 @@ class AuthoredPlan(unittest.TestCase):
    P.check_draft(self.f.root,c,True)
    packet['v31_review_epoch_sha256']='0'*64;C.atomic(packet_path,C.encode(packet))
    with self.assertRaisesRegex(ValueError,'Missing or stale'):P.check_draft(self.f.root,c,True)
+ def test_unresolved_spoken_number_blocks_review(self):
+  import audioflow.spoken as spoken
+  with patch.object(B.R,'require_research',return_value={'synthetic':True}):self.make()
+  with patch.object(spoken,'convert',return_value={'unknown':['unresolved']}),contextlib.redirect_stdout(io.StringIO()),self.assertRaisesRegex(ValueError,'Unresolved spoken-number'):
+   P.check_draft(self.f.root,C.project(self.f.root))
  def test_stale_plan_and_placeholder_fail_without_revision(self):
   for key,value in [('script_content_sha256','0'*64),('new_understanding',P.PLACEHOLDERS[0])]:
    d=copy.deepcopy(self.plan)
