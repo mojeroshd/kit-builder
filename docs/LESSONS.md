@@ -320,3 +320,7 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L314 (studio,render,photo,camera): A photo-inset plan passed initial layout and caption checks but failed the review audit for a missing camera observation.
 - L315 (studio,graphics,document-background,camera,render): A full guarded render failed its existing minimum background-motion audit only on graphic scenes using source-document images as the backdrop.
 - L316 (studio,document,pdf,highlight,ink): On justified PDF lines in B3_C7, vertically aligned highlights covered the preceding sentence period and clipped the final y of the intended phrase.
+- L317 (studio,render,text-fit): A proportional font-size reduction can leave fixed-tracking text wider than its assigned box even after a visually plausible render.
+- L318 (studio,github,private-release): Creating a private GitHub release at a short commit ID returned HTTP 422: Release.target_commitish is invalid.
+- L319 (research,transcript,provenance): A batch of owner-supplied transcripts arrived on different dates, but the native provenance helper applied a single receipt date to every file.
+- L320 (research,claims,quantities): A real claim ledger rejected the mathematically equivalent integer representation of a decimal-scaled monetary literal.
