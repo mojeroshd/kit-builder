@@ -251,3 +251,225 @@ That is the paradox behind the headline: a celebrated public ledger did not make
 ## Continuation verification
 
 After documentation commit `2554f37c111f099de296b2e0203d6de71b6bb6a0`, the required active checks passed: documentation 12/12; default suite 873/873 across 37/37 suites, no failures/errors/skips. The pinned handoff comparison passed while preserving `EXPORTED_WITH_GAPS` and one historical gap. All 19 producer-hashed and 10 additional frozen baseline files were byte-identical. These results do not resolve the duration binding, missing `check.py text`, asset checks, or review gate, so the task branch is retained and main is not merged.
+
+
+## E2_R2 continuation — Gate 2 preparation, 2026-11-15
+
+The owner authorized the specific preparation-only waiver and fuller readings of the existing approved Treasury, Harvard, NBER and LOC sources. The standing DownSub declaration and waiver are in DECISIONS and RUNBOOK. No new provider calls, audio, media downloads, Text Lock, or public publication occurred. The owner has not reviewed this revision.
+
+The Treasury annual table has no component breakdown. The instruction's proposed “unpaid matured obligations” description is therefore **not asserted**; nor is an exact January 1 payoff date or announcement. Treasury's history says interest-bearing debt was paid off by January 1835, while its annual aggregate snapshot for January 1 records $33,733.05. The apparent difference remains unresolved, rather than inventing the row's composition or chronology. Rousseau's domestic-reserves hypothesis and Temin's international-credit/cotton explanation are contested; neither establishes debt repayment as the sole cause. The cited LOC descriptions are not examined or cleared production assets. Research pack checks establish structural consistency, not independent factual review or transcript authenticity.
+
+E2_R2: 1,451 words, 95 sentences, mean 15.27; native front_text 0 errors and 7 advisories (three month-date style advisories are intentional for spoken conversion; other advisories are narrator/number-word patterns). Number proposals have zero unresolved forms. Native draft preflight passed; the 95-shot packet requires actual owner review. The native duration plan contains generic section placeholders and is not an authored semantic B audit. The owner waived external plan rebinding as a packet-merge blocker only; before Checkpoint B/audio an actual-script-bound authored plan and independent audit remain required by story_craft.md. Legacy `check.py text` is unavailable; waived for this merge. Studio asset checks were not done and are not waived for later use.
+
+Editorial metadata caveat: the generated `who_paid` pointer S032 describes liquidity rather than the buyer; S036 is the relevant land-buyer/receipts sentence. Review this mismatch before approving or advancing the text; the immutable R2 packet has not been altered after creation. No independent reviewer is represented.
+
+Bindings: research pack SHA-256 `5339e7d1f6699c17ba05740a6da57218cebef3fb028edbfc093e11e470d2edee`; claim ledger `abd8bdb812aa4016f525309ab1d812c396d4b68fc15721ab189c08a68ee4e496`; script `8ac8e650bd00c9ac2b34d3301e6134eed475322910db65bbd8d7810da55f4080`; native duration plan `419b8c265e19cfd6e055e004fe50bc4be2f4e9f13fb1b381d427146799b13f28`; shot list `63095fcf8c41ef5988dc397c188aba6032c5e8b456aa2e0fd85a23e4b1897fc5`. Packet actions are proposed, not granted.
+
+### Checkpoints
+- `CHECKPOINT_FRONT_RUN-20261115-national-debt-1837-e2_research_a55b1956f43e2fe6.zip` — SHA-256 `17def4856403cf6a76e0d536fdb52748d00ed9521291dd5141615dbc76384efb`.
+- `CHECKPOINT_FRONT_RUN-20261115-national-debt-1837-e2_draft_a144612a73854bd4.zip` — SHA-256 `ca55d68cebbc185bbf780c2b9c212f47fcb61b0f3c08b2e8255563c922a7a53a`.
+- `CHECKPOINT_FRONT_RUN-20261115-national-debt-1837-e2_review_4a503356070035e2.zip` — SHA-256 `22637ccd0b5d03ddb33d18e63f487956fd0cba1c8d0e40eb82329b150aa587cc`.
+- Research DB: `RESEARCH_DB_c8e29205414b04dca39f.zip` — SHA-256 `7a0cd00ed447f2f1dfe2bc52d7aacbb2e3b7a483bbede120562cac50b9ce7635`. Earlier private checkpoints retain the R1 source and draft.
+
+### خلاصهٔ هفت بخش
+
+1. بدهی بهره‌دار دولت تسویه شد، اما ردیف سالانه رقمی نشان می‌دهد و بانک‌های نیویورک در بحران پرداخت سکه را متوقف کردند.
+2. محدودهٔ دو گزارش یکسان نیست و ترکیب مانده در جدول روشن نشده است.
+3. رونق زمین، جابه‌جایی بومیان و اسکناس بانک‌ها بازار و اعتبار را به هم پیوند داد.
+4. مازاد دولت و انتقال‌های تکمیلی سپرده‌ها را جابه‌جا کرد؛ این انتقال‌ها با توزیع رسمی یکی نیستند.
+5. دستور پرداخت سکه برای زمین عمومی تقاضای پول فلزی را افزایش داد.
+6. تنگنای اعتبار بریتانیا و افت قیمت پنبه در توضیحی رقیب مطرح است؛ سهم عوامل محل اختلاف است.
+7. تسویهٔ بدهی دولت تضمینی برای نقدشوندگی وعده‌های بانک‌های خصوصی نبود.
+
+### Complete verbatim E2_R2 script
+
+# 01_SCRIPT
+Pipeline Version: Pipeline v4.2
+Run Key: RUN-20261115-national-debt-1837-e2
+Revision: E2_R2
+Status: DRAFT
+
+## BEAT 1 - The ledger and the panic
+### CHUNK 1
+#### TRANSCRIPT
+In 1835, the United States reached an extraordinary milestone: its interest-bearing federal debt was paid off.
+Yet a Treasury snapshot dated January 1, 1835 still records $33,733.05 outstanding.
+By May 10, 1837, New York banks had suspended coin payments, as panic spread.
+That combination sounds impossible only if every debt is the same thing, and every ledger answers the same question.
+
+### CHUNK 2
+#### TRANSCRIPT
+We will trace the difference between federal debt and the bank promises that broke under pressure.
+A public balance can shrink while private promises grow harder to keep, especially when many people demand payment together.
+So what exactly did the government pay, what did the table count, and why did banks run short?
+The answer follows money through land, banks, a federal surplus, and a contested international shock.
+
+### CHUNK 3
+#### TRANSCRIPT
+It also begins with a warning: the cleanest version of this story is not necessarily the truest.
+
+## BEAT 2 - What the zero means
+### CHUNK 1
+#### TRANSCRIPT
+Treasury's history says this was the only time all federal interest-bearing debt was paid off.
+That milestone describes a particular class of federal obligations, not every number in every ledger.
+But the historical debt series reports a balance in its annual snapshot at the start of that year.
+It does not break that amount into components, and the snapshot is not a daily account.
+
+### CHUNK 2
+#### TRANSCRIPT
+That means the table cannot tell us precisely what happened on every later day.
+The table does not identify the obligations inside that balance, or establish a daily payoff date.
+So the apparent contradiction remains visible: the annual snapshot and historical summary describe different things.
+Retiring interest-bearing debt is not the same claim as proving every obligation vanished everywhere.
+
+### CHUNK 3
+#### TRANSCRIPT
+And a federal accounting milestone does not tell us whether a private bank has enough coin for its customers.
+Those are different questions, asked of different books, and each book tells only part of the story.
+Imagine paying off a loan while an unrelated bill remains on the kitchen table.
+So a responsible account leaves the difference visible instead of filling it with a convenient guess.
+
+### CHUNK 4
+#### TRANSCRIPT
+The banking question leads away from the Treasury ledger and into the market for land.
+
+## BEAT 3 - Land and paper
+### CHUNK 1
+#### TRANSCRIPT
+Harvard's historical collection points to a real estate bubble and erratic banking policy in traditional explanations of the panic.
+Much of that speculation concerned western land opened to settlement after Indigenous removal.
+That context matters: the land market was tied to displacement, not an empty landscape waiting for buyers.
+The same account also describes overvalued holdings in northeastern forests.
+
+### CHUNK 2
+#### TRANSCRIPT
+Land could appear to be a golden opportunity while its price depended on an uncertain future buyer willing to pay more.
+After the Bank of the United States lost its charter, state banknotes multiplied across the economy.
+A banknote was useful because people expected it to be accepted and, when demanded, redeemed in coin.
+The confidence behind such a promise matters most when many holders ask for coin at once.
+
+### CHUNK 3
+#### TRANSCRIPT
+A rising price can support borrowing, but it does not guarantee that a bank can satisfy every demand immediately.
+That distinction is a central hinge in this story: an asset's apparent value is not the same as ready cash.
+The federal government was also involved, because it sold public land.
+The rule for paying that government would change, and the kind of money mattered.
+
+### CHUNK 4
+#### TRANSCRIPT
+That is why the land story cannot be reduced to the choices of a single buyer.
+Purchases connected people seeking land, banks issuing notes, and a government receiving payment.
+A rule applied at the government counter could therefore affect decisions made at a bank counter.
+Behind a land buyer stood a bank, and behind each paper note stood a promise to pay.
+
+## BEAT 4 - The surplus and the transfers
+### CHUNK 1
+#### TRANSCRIPT
+Treasury reports a $17.9 million budget surplus in 1835, larger than that year's government expenses.
+The Deposit Act of 1836 set up distribution of federal surplus funds to the states.
+But Treasury also ordered supplemental transfers among deposit banks before and during the distribution.
+Historian Peter Rousseau estimates more than $38 million in supplemental transfers were ordered.
+
+### CHUNK 2
+#### TRANSCRIPT
+By the end of 1836, he calculates $26.4 million had actually been transferred.
+These supplemental movements were separate from the formal distribution, not another name for it.
+A balance held at a bank can be large on paper while the bank's available coin is limited.
+When public funds move, the banks involved must settle obligations across their own balance sheets.
+
+### CHUNK 3
+#### TRANSCRIPT
+The mechanism is the tension between a claim to money and the coin available to meet it.
+Rousseau argues these transfers, alongside demand for specie, drained reserves and intensified the strain.
+His interpretation competes with other explanations; the evidence does not let us declare a single uncontested cause.
+And it is important not to substitute the official distribution for the earlier transfers in his account.
+
+### CHUNK 4
+#### TRANSCRIPT
+They are connected decisions, but they are not the same transaction.
+Consider a bank whose customers all hold valid claims against it.
+If the claims come due at different times, available coin can be enough to meet ordinary withdrawals.
+If demands arrive together, the timing can matter even when the underlying assets have not disappeared.
+
+### CHUNK 5
+#### TRANSCRIPT
+That simplified example illustrates liquidity, not the actual balance sheet of any named bank.
+Those movements intensified the timing problem in Rousseau’s interpretation, just as another rule demanded hard coin.
+
+## BEAT 5 - A new rule for buying land
+### CHUNK 1
+#### TRANSCRIPT
+The Specie Circular of 1836 required gold or silver for purchases of government land.
+Harvard's account describes paper money depreciating rapidly after that change.
+The policy did not simply ask a buyer to pay a different label for the same thing.
+It changed the form of payment demanded at the point where public land was sold.
+
+### CHUNK 2
+#### TRANSCRIPT
+If a buyer held paper but needed coin, the promise printed on the paper suddenly mattered more.
+A bank asked to redeem a note needed access to the kind of money the buyer could actually use at the land office.
+That demand could put pressure on reserves rather than merely change a price written in a ledger.
+But the existence of pressure does not prove that this policy alone produced the panic.
+
+### CHUNK 3
+#### TRANSCRIPT
+Harvard treats the circular as part of a broader story of speculative land and banking.
+Other historians assign different weights to the forces involved.
+Meanwhile, public balances had already been moving among the banks that held them.
+
+## BEAT 6 - A crisis across borders
+### CHUNK 1
+#### TRANSCRIPT
+Across the Atlantic, another part of the credit system was coming under pressure.
+In 1836, the Bank of England raised its discount rate twice, tightening credit.
+Historian Peter Temin connected that tightening and falling cotton prices to American credit losses.
+Rousseau challenges that interpretation and gives domestic transfers more weight, though he recognizes international pressure.
+
+### CHUNK 2
+#### TRANSCRIPT
+A bank does not need every loan to fail before a shortage of immediately available coin becomes dangerous.
+It needs enough holders to doubt that their claims can be redeemed when they ask.
+On May 10, 1837, New York banks suspended payment in gold and silver.
+For a person holding a banknote, that was more than an abstract change in a ledger.
+
+### CHUNK 3
+#### TRANSCRIPT
+A promise to exchange paper for coin was no longer being honored in the expected way.
+And for commerce built on trust in those promises, the consequences spread beyond the bank counter.
+Harvard describes a prolonged depression and lasting effects after the crisis.
+These sources do not tell us that every family suffered in the same way or by the same amount.
+
+### CHUNK 4
+#### TRANSCRIPT
+They do show why a federal fiscal milestone was not a guarantee of financial stability.
+Cotton-backed credit joined merchants and banks across the Atlantic; losses could travel through those connections.
+At home, public balances shifted between deposit banks while land buyers faced demands for coin.
+Those explanations can overlap even when researchers disagree about which mattered most.
+
+### CHUNK 5
+#### TRANSCRIPT
+The sources considered here do not establish exactly who profited from this sequence.
+
+## BEAT 7 - The answer
+### CHUNK 1
+#### TRANSCRIPT
+The debt story and the panic story share a setting, but they do not share a simple cause.
+The government retired interest-bearing debt; an annual Treasury series still shows an outstanding balance.
+The records we have cannot resolve the balance's components or prove the amount on every day.
+Meanwhile, land speculation, paper credit, new demand for coin and public-fund transfers intersected.
+
+### CHUNK 2
+#### TRANSCRIPT
+The historian's task is to decide how those forces interacted, not merely put them in sequence.
+Rousseau emphasizes supplemental transfers and specie demand, while allowing an international shock an aggravating role.
+Harvard summarizes a broader tradition of explanations centered on property speculation and banking policy.
+Neither account justifies saying that paying the debt alone broke the banks.
+
+### CHUNK 3
+#### TRANSCRIPT
+The useful distinction is between a government's long-term obligations and the financial system's immediate ability to pay.
+The fiscal position can improve while liquidity becomes fragile.
+That is the paradox behind the headline: a celebrated public ledger did not make private promises safe.
+
+

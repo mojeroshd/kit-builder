@@ -338,7 +338,7 @@ python3 -B TOOLCHAIN/run.py research bind-comparison "$PROJECT" --brief "$BRIEF"
 python3 -B TOOLCHAIN/run.py research owner-provenance "$PROJECT" --brief "$BRIEF" --supply-date "$SUPPLY_DATE" --retrieval-method "$ACTUAL_RETRIEVAL_METHOD"
 ```
 
-   Use the exact value `unknown (owner-stated)` for `--original-download-date` only if the owner says it is unknown; quote it in the shell. Omit that option if not stated. The legacy `--date` option is an alias for the supply date.
+   For owner-supplied competitor `.srt`, `.vtt`, or `.txt` files, follow the [standing owner declaration](DECISIONS.md#2026-11-15--standing-subtitle-provenance-and-1837-gate-2-preparation): use `--retrieval-method "DownSub.com (owner-declared)" --original-download-date "unknown (owner-stated)"` by default, with the actual UTC supply date; never ask again how they were downloaded. If the owner provides a more specific original download date, record it instead. Do not infer independent authentication. The legacy `--date` option is an alias for supply date.
    Carry `evidence/transcripts/OWNER_TRANSCRIPT_PROVENANCE.json` and the referenced
    exact transcript files into the pack. Put `Transcript origin: owner_supplied`
    in Validation and HANDOFF_README. The manifest binds the declared origin,
