@@ -1,6 +1,6 @@
 # E2 R5 — Text Lock and narration audio
 
-**Current outcome:** Native Text Lock and private free-tier audio succeeded. Gate 3 owner listening and the below-reference actual duration remain pending; earlier blocked entries below are history, not the current status.
+**Historical outcome at this checkpoint:** Native Text Lock and private free-tier audio succeeded. The owner subsequently accepted Gate 3 and the disclosed below-reference duration; see [Gate 3 handoff ledger](e2-r5-gate3-private-handoff.md). Earlier blocked and pending entries below are history.
 
 ## Execution checkpoint
 
