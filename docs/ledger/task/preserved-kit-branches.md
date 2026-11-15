@@ -22,6 +22,7 @@ The ten exact remote tips and their merge bases were verified against Kit main `
 - Both text-fit branches carry the same two source lessons L291/L292; current main L283 diagnosed the font problem but did not contain the later tested measured-fit remedy or the release-target lesson. Rebound from append commit `3042ab602171fb636e5c99fe012bdd6037e78a2f` to L317/L318.
 - The 1929 research branch also held two otherwise missing lessons L255/L256; rebound from append commit `76c6eb709a55bb3f425853af7775ea2c46f38c0c` to L319/L320. Applicability notes explicitly limit these records to historical evidence.
 - `scripts/append_lesson.py rebind` produced commit `eb7934b66a121d0e04a4865c2574377a01303237`, preserving 316 prior journal entries byte-for-byte while appending four and regenerating all five pin/index outputs.
+- New reusable lesson L321 was appended in `8e13dda678965ea70f13eea0f3e1f6cebea554aa`: raw Git patch context introduced trailing whitespace in Markdown; lossless gzip/base64 preserves exact bytes without relaxing checks. Both append commits passed native verification. An initial test run was deliberately stopped before completion to append this lesson; only the fresh subsequent run counts.
 
 ## `rehearsal-teapot-dome`
 
