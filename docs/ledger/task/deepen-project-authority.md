@@ -45,3 +45,11 @@ All refs below were checked with `git merge-base --is-ancestor` against the exac
 - All 19 producer-hashed paths compared byte-for-byte by SHA-256 with the initial baseline: unchanged.
 - No issue edits, provider calls, media, Chromium, npm install or render. No owner gate was advanced.
 - C34: no new reusable lesson; the test-first import failure was expected, and existing lessons cover these boundaries.
+
+## Verification and completion
+
+- `PYTHONUSERBASE=/data/journal-python python3 -B scripts/test_project_authority.py`: 6/6 passed in 1.114 s, including missing/wrong/correct detached research archive (`2dfc13b`).
+- `PYTHONUSERBASE=/data/journal-python python3 -B TOOLCHAIN/tests/test_rules_docs.py`: 12/12 passed; advisor handoff is 30 lines.
+- `PYTHONUSERBASE=/data/journal-python python3 -B TOOLCHAIN/run.py test`: 873/873, 37/37 suites passed, 0 failures, errors or skips. The suite's document-only handoff comparison passed with one previously reported export gap.
+- Test logs were local to this sandbox; no real project, live restore, provider, render or owner approval was exercised. Existing action-specific guards remain authoritative.
+- The branch audit was committed in `98ab889`; all other task refs were non-ancestors and retained. The pending merge is a fast-forward subject to current remote main remaining at the audited baseline.
