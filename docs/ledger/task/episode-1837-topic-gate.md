@@ -57,4 +57,8 @@ Real Episode 2 — The 1835 US national debt payoff and the Panic of 1837.
 
 ## Recovery and verification
 
-Pending: create and independently verify private recovery release, active tests and guarded merge.
+Private repository check returned `true`; release lookup returned HTTP 404 and the exact tag was absent. Created [private project prerelease](https://github.com/mojeroshd/kit-builder/releases/tag/project-RUN-20261115-national-debt-1837-e2) at pushed full commit `6b79294d31573a7ad2a78a65192b1555ee189b30`, with an initially empty asset list. Uploaded init and manual ZIPs once, then downloaded both and verified byte equality and SHA-256; hashes are recorded above. Both ZIP integrity checks passed and neither includes a separate research archive. The CLI did not expose individual upload/download HTTP status codes.
+
+The downloaded manual ZIP was restored into an isolated scratch project and separate channel: native restore PASS, input text byte-identical, fresh consent REQUIRED and no receipt created. **Restore limitation:** the archived packet was prepared in the old epoch; restore creates a new epoch, and the native acceptance check requires the packet epoch to match. Preparing the same three inputs after the scratch restore produced a different packet SHA-256 `f066260b60834255708a68d66cbc6c3979faffcfb04ef83c9443e7929d2bffd9`. This scratch digest is not the current live packet. If the real project is restored before approval, regenerate the packet in the restored epoch, show its full scope and new hash, and obtain the actual owner decision; do not fabricate or carry forward a packet acceptance.
+
+Pending: active tests and guarded merge. No provider call or owner gate acceptance occurred.
