@@ -443,3 +443,9 @@ Source: [owner directive in Issue #1](https://github.com/mojeroshd/kit-builder/i
 Source: [owner decision in Issue #1](https://github.com/mojeroshd/kit-builder/issues/1), reported at 2026-11-15 16:38 Asia/Tehran. The owner binds this decision to private Gate 2 packet ZIP SHA-256 `ad5ab38ccf9a4b5f9c9539ff47b42449f21615825954badd4523b34bdce9e0d4` and native packet SHA-256 `88d186e6657ef295d3f1da615a929490e6a753c12b8bca345e1fe25064c7324d`, containing script `d0ee6916b2dbc5592a18787dcf1c5bd2b0691100f06fead445aa7200005da5b3` and plan `9e1415352d6bfb3fadcc3f3ef68277ef81148c65ba288e64c3c6ef2726eb1db1`. The task states the scope is Text Lock of those exact bytes and the packet's listed free-tier synthesis and ASR within code caps; no paid service or public publication. Gate 3 listening acceptance is not included. Exact owner message:
 
 > متن R5 رو تأیید می‌کنم (Text Lock)
+
+## 2026-11-15 — Real Episode 2 refreshed Gate 2 approval
+
+Source: [owner reply recorded in Issue #1](https://github.com/mojeroshd/kit-builder/issues/1), reported at 16:48 Asia/Tehran after presentation of the refreshed private Gate 2 ZIP `E2_R5_gate2_epoch6e1a9606_v1.zip`, SHA-256 `0e8099932cd35812bbb835d6f13ed06ef190ef4f7a16a858be7daa09f155a788`, and native packet SHA-256 `6e1a9606992ce5af77b24c76cfb1cd1d755e52cde67378e973d620c633a8c03e`. Scope: Text Lock and free-tier synthesis and ASR within code caps; no paid service or publication. Gate 3 listening acceptance is not included. Exact reply:
+
+> تایید
