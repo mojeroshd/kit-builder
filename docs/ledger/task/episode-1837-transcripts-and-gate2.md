@@ -473,3 +473,9 @@ The fiscal position can improve while liquidity becomes fragile.
 That is the paradox behind the headline: a celebrated public ledger did not make private promises safe.
 
 
+
+### E2_R2 verification and private release
+
+The three new research, draft and review checkpoints listed above were uploaded without overwriting assets to the private repository's existing prerelease [project-RUN-20261115-national-debt-1837-e2](https://github.com/mojeroshd/kit-builder/releases/tag/project-RUN-20261115-national-debt-1837-e2); each archive passed `unzip -tq` and was re-downloaded and byte-compared successfully to its local original. The research DB archive listed above was independently re-downloaded and byte-verified during the prior continuation. The release is private; no public distribution is implied.
+
+Active checks on documentation checkpoint `2839a9c`: `test_rules_docs.py` 12/12 passed; default `run.py test` 873/873 passed across 37/37 suites, with zero failures, errors or skips. Historical pinned handoff comparison passed while preserving `EXPORTED_WITH_GAPS` and its one historical gap. The 19 producer-hashed files and 10 additionally frozen baseline files remained byte-identical. These mechanical checks are not owner or independent factual review.
