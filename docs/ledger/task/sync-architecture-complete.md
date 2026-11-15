@@ -18,4 +18,9 @@ Update the advisor handoff to reflect all five implemented architecture candidat
 
 ## Verification
 
-Pending: documentation test, default active suite, final byte and whitespace checks, followed by a fast-forward merge if all pass. The test dependencies will be installed under `/data/journal-python`, outside either checkout, only after the code/document checkpoint is pushed.
+- `PYTHONUSERBASE=/data/journal-python python3 -B TOOLCHAIN/tests/test_rules_docs.py`: **12/12 PASS**; advisor handoff is 30 lines.
+- `PYTHONUSERBASE=/data/journal-python python3 -B TOOLCHAIN/run.py test`: **873/873 PASS, 37/37 suites**, zero failures, errors or skips. The pinned document-only handoff comparison passed; its existing export disclosed one gap.
+- The fresh sandbox lacked `/data/journal-python`; after pushing checkpoint `1906238`, installed the pinned lightweight front Python requirements and pytest there, outside the repository. No npm, provider, media, Chromium or render was used.
+- `python3 -B scripts/append_lesson.py verify --commit 97ab1cee24c08a79fa40f16bb445ac83024c0668`: PASS, append-only with 315 previous and one added entry; the generated index and all pins were committed together.
+- SHA-256 comparisons against baseline: all 19 producer source paths and 10 additional producer-hashed v2 contract files byte-identical. `git diff --check` PASS. No owner gate or acceptance changed.
+- After these checks, fast-forward main only if its remote head remains at the stated baseline; then delete the task ref with an expected-SHA lease. No real render or visual review of the updated coordinates was attempted.
