@@ -1,0 +1,75 @@
+"""Offline, opt-in project authority diagnostics; no approvals are created.
+
+Local consent is cooperative, not authentication. Callers must supply the actual
+owner decision and still obey all existing action-specific and platform gates.
+Checkpoint verification restores only into a disposable isolated directory.
+"""
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+
+_REPO = Path(__file__).resolve().parents[1]
+_NATIVE = _REPO / 'TOOLCHAIN/SYSTEM/scripts/python'
+if str(_NATIVE) not in sys.path:
+    sys.path.insert(0, str(_NATIVE))
+import current_consent
+import front_route
+import front_safety
+
+class ProjectAuthority:
+    """One fail-closed inspection of consent, checkpoint and v3.1 route targets."""
+    def __init__(self, project):
+        self.project = Path(project).resolve()
+
+    def inspect(self, proof, expected, standing_decision, checkpoint, routes, *, mode='dispatch', research_db=None):
+        root, project = current_consent.project(self.project, True)
+        if root.resolve() != self.project:
+            raise ValueError('Project root must be explicit')
+        consent_reference = current_consent.verify(proof, expected, root, mode)
+        grant = front_safety.require_consent(root)
+        keys = ('owner_message', 'intent_ref', 'quota_units')
+        if not isinstance(standing_decision, dict) or set(standing_decision) != set(keys) or any(type(standing_decision[k]) is not type(grant[k]) or standing_decision[k] != grant[k] for k in keys):
+            raise ValueError('Standing decision does not match the existing scoped project grant; re-record only actual owner intent')
+        if not isinstance(routes, list) or not routes:
+            raise ValueError('At least one front route command required')
+        for command in routes:
+            if not isinstance(command, str) or not command.startswith('python3 -B TOOLCHAIN/run.py front '):
+                raise ValueError('Expected documented front command')
+            missing = front_route.resolve_command(command)
+            if missing:
+                raise ValueError('Invalid or unresolved route: ' + ', '.join(missing))
+        # Snapshot the two archive inputs before invoking native validation. Never
+        # restore to the real project or the operator's channel directory.
+        with tempfile.TemporaryDirectory(prefix='project-authority-') as td:
+            temp = Path(td).resolve()
+            archive = temp / 'checkpoint.zip'
+            shutil.copyfile(checkpoint, archive)
+            db = None
+            if research_db is not None:
+                db = temp / 'research.zip'; shutil.copyfile(research_db, db)
+            digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+            env = os.environ.copy()
+            env['LEDGER_CHANNEL_DIR'] = str(temp / 'channel')
+            env['PYTHONDONTWRITEBYTECODE'] = '1'
+            program = '''import json,sys\nfrom pathlib import Path\nimport front_safety,current_consent\nr=front_safety.restore(sys.argv[1],sys.argv[2],research_db=sys.argv[3] or None)\n_,p=current_consent.project(Path(sys.argv[2]),True)\nprint(json.dumps({'restore':r,'project_id':p['authorization_origin']['project_id'],'run_key':p['run_key']}))'''
+            env['PYTHONPATH'] = str(_NATIVE) + os.pathsep + env.get('PYTHONPATH', '')
+            proc = subprocess.run([sys.executable, '-B', '-c', program, str(archive), str(temp/'restored'), str(db) if db else ''], env=env, text=True, capture_output=True, timeout=120)
+            if proc.returncode:
+                raise ValueError('Native isolated checkpoint verification failed: ' + proc.stderr[-1500:])
+            try:
+                result = json.loads(proc.stdout)
+            except (ValueError, TypeError) as e:
+                raise ValueError('Native checkpoint verifier produced invalid output') from e
+            restored = result['restore']
+            if result['project_id'] != project['authorization_origin']['project_id'] or result['run_key'] != project['run_key']:
+                raise ValueError('Checkpoint belongs to a different project')
+            if restored.get('status') != 'PASS' or ', embedded master audio verified' not in restored.get('line', ''):
+                raise ValueError('Checkpoint lacks a verified recognized embedded master')
+            if 'REQUIRED;' not in restored.get('fresh_consent', ''):
+                raise ValueError('Unexpected isolated restore grant status')
+        return {'project_id':project['authorization_origin']['project_id'], 'consent_reference':consent_reference, 'checkpoint':{'sha256':digest,'master':'verified','research_db_files':restored['research_db_files'],'fresh_consent':'required after restore'}, 'routes':routes[:], 'scope':'Offline cooperative diagnostics only; no approval, provider, media acceptance or operation is granted.'}
