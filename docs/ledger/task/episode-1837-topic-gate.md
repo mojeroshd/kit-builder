@@ -61,4 +61,6 @@ Private repository check returned `true`; release lookup returned HTTP 404 and t
 
 The downloaded manual ZIP was restored into an isolated scratch project and separate channel: native restore PASS, input text byte-identical, fresh consent REQUIRED and no receipt created. **Restore limitation:** the archived packet was prepared in the old epoch; restore creates a new epoch, and the native acceptance check requires the packet epoch to match. Preparing the same three inputs after the scratch restore produced a different packet SHA-256 `f066260b60834255708a68d66cbc6c3979faffcfb04ef83c9443e7929d2bffd9`. This scratch digest is not the current live packet. If the real project is restored before approval, regenerate the packet in the restored epoch, show its full scope and new hash, and obtain the actual owner decision; do not fabricate or carry forward a packet acceptance.
 
+L322 was appended via `scripts/append_lesson.py` in `fd0145e13a5fa78d4e84384db19dbb5127449dbf`; the proof preserves all 321 prior entries and regenerates all five journal/index/pin outputs.
+
 Pending: active tests and guarded merge. No provider call or owner gate acceptance occurred.
