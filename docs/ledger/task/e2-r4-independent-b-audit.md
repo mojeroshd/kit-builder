@@ -1,10 +1,24 @@
-# E2 R4 independent B audit
+# E2 R4 independent B audit — blocked checkpoint
 
-## Checkpoint plan
+## Stop and exact blockers
 
-Risk: an author cannot truthfully present the same session's self-review as independent B approval, and archival intent is not an existing verified document.
+**No independent B audit, new Gate 2 packet, merge, or Text Lock is claimed.** The current session (`419b2060-60aa-8046-816c-00a9f4c05ed2`) authored R4 in the immediately preceding turn, so a review by this same session cannot honestly be identified as an independent B review. Use a separate independent reviewer/session, not a relabeled self-review. This issue asks for a real independent B and directs a checkpoint stop if the problem is not just wording.
 
-- Verify canonical project and checkpoint, consent, and Gate 2 review-ready preflight.
-- Inspect each sentence and every document intent against existing captured evidence; record source and archive gaps without invented verification.
-- Preserve and publish a private, accurately labeled packet and checkpoint, without Text Lock or provider calls.
-- Run the active suites, verify protected producer bytes and concise handoff, record applicable experience, merge only verified changes, and stop at Gate 2 with unresolved conditions explicit.
+`ProjectAuthority.inspect` was run with the real existing editorial-route proof and payload, matching existing front grant, the exact requested review archive and detached research archive, and the real `front v31-shots` route. It returned **`ValueError: Checkpoint lacks a verified recognized embedded master`**. Its source explicitly requires a recognized embedded audio master, but this is an intentional pre-Text-Lock, pre-audio project; the checkpoint manifest has no master. Do not fabricate or import one, weaken the guard, or claim its inspection passed. The user forbids synthesis and ASR in this turn. This is an applicability mismatch in the requested diagnostic: arrange an appropriately scoped pre-audio authority check or an explicitly approved safe design change before claiming ProjectAuthority validation. A native isolated restore occurred inside the authority's temporary verification and was refused at this requirement; no separate real-project restore was made or represented as a remedy. The live project was not reused for substantive audit after this refusal.
+
+Manual diagnostic only: the locally downloaded review archive matches SHA-256 `7f71f5edb29cf25e190de27feb17fb844adc04638bd320e3faa689c9da75ced6` and ZIP integrity; all ordinary manifest-bound project files matched (checkpoint-generated handoff/DB-reference files excluded) and the live research DB matched the bound DB hash. This comparison does **not** substitute for the requested ProjectAuthority pass. Existing `front consent` and editorial-route records were present; because no real restore or substantive review occurred, neither was overwritten or re-recorded, and no new owner authorization was created.
+
+Gate 2 `stage_preflight.py --review-ready --check-tests` passed before discovery; this establishes structural packet bindings, 95 shots, existing test environment and payer cue only, not independence, factual correctness, archival availability, or permission. The 19 producer files were not changed in this diagnostic task. No provider, synthesis, ASR, Chromium or media download was run.
+
+## Bounded archival inventory — not an audit verdict
+
+The existing project has no loose PDF, PNG, JPEG or TIFF files, and four contained EpisodePack ZIPs list no such file extensions. The text-only `evidence/sources/source-excerpts.md` has short quotations and provenance, not a demonstrated original same-page 5–8-line document capture. Thus **NEEDS_SOURCE / context not verified** for all 18 document-quote intents: `S002`, `S010`, `S011`, `S012`, `S013`, `S015`, `S016`, `S039`, `S041`, `S045`, `S046`, `S063`, `S067`, `S075`, `S082`, `S086`, `S087`, `S095`. This is an inventory limitation, not proof that documents do not exist and not a sentence-by-sentence factual audit. The 18/95 intent ratio does not verify actual scene assignments or document geometry. Owner responsibility for contextual B-roll is not evidence that a historical image, source passage or five-to-eight-line same-page context exists.
+
+## Remaining work
+
+1. Resolve the pre-audio `ProjectAuthority` applicability mismatch without falsifying master audio or bypassing a refusal; verify identity and source bindings under the permitted scope.
+2. Start a genuinely separate independent B session to assess all 95 sentences against captured evidence, assign each a real `SUPPORTED` / `ATTRIBUTE` / `SOFTEN` / `CUT` verdict, review all seven native warnings and the duration plan, and name the remaining archival gaps.
+3. If only wording changes are needed, prepare an immutable R5, refresh the shot witness and duration plan, and obtain a fresh independent review. If material source or asset gaps remain, preserve them and stop rather than invent support.
+4. Only after that review, build and verify the full private Gate 2 packet, run required tests, protect the producer hashes, and merge under the requested lease. No new release asset was uploaded here; the existing R4 checkpoint remains in the [private project release](https://github.com/mojeroshd/kit-builder/releases/tag/project-RUN-20261115-national-debt-1837-e2). This branch is deliberately retained as the requested checkpoint, and `main` has not been changed.
+
+Exact friction search for the Authority error returned no previous match. No reusable lesson was appended because this is an observed refusal with no tested fix; the existing Authority contract already documents the master requirement. No default or documentation suite was run because work stopped at the blocked diagnostic rather than a merge-ready change.
