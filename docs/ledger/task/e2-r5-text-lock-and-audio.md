@@ -1,5 +1,7 @@
 # E2 R5 — Text Lock and narration audio
 
+**Current outcome:** Native Text Lock and private free-tier audio succeeded. Gate 3 owner listening and the below-reference actual duration remain pending; earlier blocked entries below are history, not the current status.
+
 ## Execution checkpoint
 
 Reuse: independent B PASS and the full bound private Gate 2 packet in `docs/ledger/task/e2-r5-independent-b-review.md`, standing gate decisions, the native v3.1 front review/audio/listening route, L328, pinned test-dependency binding and the existing private project release. Original R5 author session `419b2060-60aa-8046-816c-00a9f4c05ed2`; base `51602cd70a7fa9e012dccc286187e496a3879bdb`; checkout realpath `/data/kit-builder`. The exact Gate 2 decision supplied in Issue #1 is recorded in `docs/DECISIONS.md`, without extending it to listening acceptance, paid services or publication.
@@ -33,3 +35,69 @@ In the same epoch, the actual standalone `تایید` from Issue #1 was re-recor
 Native audio export selected `gemini_tts_groq_whisper`, then `front audio v31-plan --asr-max-requests 10` bound the reviewed Text Lock receipt `22ebceebafa6c065bb97cdfbbe32ee151559d3e8f44da244ca92920e8901b39e` and native plan `52271111103a7f4f04191b7d329045b2f6bf3192fa8fd0d0f0fb953518e30249`. The plan has one Gemini synthesis request and a maximum of ten Groq ASR requests, `free_only: true`, `automatic_retry: false`; these are ceilings, not evidence of account balance or calls. No provider request has yet been made. The exact same owner reply and reference remain bound to the current epoch.
 
 [Export checkpoint](https://github.com/mojeroshd/kit-builder/releases/download/project-RUN-20261115-national-debt-1837-e2/CHECKPOINT_FRONT_RUN-20261115-national-debt-1837-e2_audio_ef5057b552f3accf.zip), SHA-256 `1c5ff8baf830f09d7426abd82b6330408cc9b0f003400c1afcd53b9bdac0b251`, and [audio-plan checkpoint](https://github.com/mojeroshd/kit-builder/releases/download/project-RUN-20261115-national-debt-1837-e2/CHECKPOINT_FRONT_RUN-20261115-national-debt-1837-e2_audio_3a1cbe7affe78dbd.zip), SHA-256 `1fef63bb5bfc71f809ed2b11a784582cbd8dea1065ca49b34a2e85d16ecb918b`, were privately uploaded without overwrite and re-downloaded, byte-compared, hashed and ZIP-tested. Both bind the same detached research archive. The actual free-tier account quota remains unknown.
+
+## Actual audio and Gate 3 — pending owner decision
+
+Native `v31-run --asr-max-requests 10` ran exactly once: one Gemini synthesis request and one Groq ASR request returned HTTP 200; no retry, further provider request, paid-service authorization or publication. Native state is `LISTENING_REVIEW_PENDING`; 1,335 recognized words, alignment `PASS_WITH_WARNINGS`, 98.98% coverage, 15 listening checkpoints and 16 warnings. `ffprobe` measures the actual master at **512.12 seconds (8:32.12)**, **27.88 seconds below** the 540–600-second reference; the earlier 581.30-second plan is an estimate, not an actual result. We did not pad, alter speed or treat the deviation as accepted. The owner must assess it.
+
+[Private narration master](https://github.com/mojeroshd/kit-builder/releases/download/project-RUN-20261115-national-debt-1837-e2/E2_R5_narration_d25203f74fea.wav), 24,581,804 bytes, SHA-256 `d25203f74feab7d43a49b7145242da335522efd89a78133ccbd62d494ea58f97`. [Full Persian owner listening ZIP](https://github.com/mojeroshd/kit-builder/releases/download/project-RUN-20261115-national-debt-1837-e2/E2_R5_Gate3_listening_packet_bdd216fdb741_v1.zip), SHA-256 `ddd189cd0d158a5f554ec536a04b21aa9e5acff1e8965c75f76d5e298f4b2fc8`, includes the actual master, unchanged native listening packet and bound input files (one duplicate master omitted), full alignment report, 15-point list, locked script, duration plan, warnings and SHA-256 manifest. Native listening packet SHA-256 `bdd216fdb741253f824a7965ffea728cc14f0355cda35334417bd488187d79c1`; it asks for all checkpoints to pass, eight disclosed frame-quantized word projections for handoff only, and private v3.1 handoff export, not a video, render or public publication. No listening decision is recorded. The generated native proposal text says “Owner-approved” before approval: this is misleading; all eight remain **unapproved proposals**, without changing the raw ASR or audio.
+
+Native CP02 wrongly points to 0.0 seconds for the `B4_C11` extra-heard phrase; ASR's actual extra-word timestamps place `and intensified the strain` approximately at 260.88–262.28 seconds (4:20.88–4:22.28), and the nearest shot is an estimate. The owner packet flags both; native evidence is preserved unchanged. The report says 13 shots with flagged items are not checkpointed, so the owner is asked to examine the full alignment and listen to the full recording, including numerals and names. ASR warning hypotheses are not proven spoken errors; `same` was excluded due to impossible relative timing and final `safe.` was end-clamped by 0.03 seconds. Historical evidence limitations, including the unexplained $33,733.05 and outstanding source gaps, remain.
+
+[Verified audio checkpoint](https://github.com/mojeroshd/kit-builder/releases/download/project-RUN-20261115-national-debt-1837-e2/CHECKPOINT_FRONT_RUN-20261115-national-debt-1837-e2_audio_15d87947d3798e27.zip), SHA-256 `7148f227f655499d62ec4ab3226c54882fc8b97e4a3737057a3250dc7bf2e05a`. [Verified timing/listening checkpoint](https://github.com/mojeroshd/kit-builder/releases/download/project-RUN-20261115-national-debt-1837-e2/CHECKPOINT_FRONT_RUN-20261115-national-debt-1837-e2_timing_de0b4f066075c853.zip), SHA-256 `a816d43691e5900897852dc58a722111f87badc8f5860f8a8ecabb09d3916b99`. Both, the audio and the owner ZIP were uploaded to the confirmed private repository release without replacement, downloaded, byte-compared and SHA-256 checked; both ZIPs tested. ProjectAuthority default-stage inspection passed with verified embedded master, isolated detached research DB, project consent and route `front v31-listening prepare`; a future restore requires fresh consent. This is an offline diagnostic, not media or owner acceptance.
+
+Lesson L329 was appended and verified atomically via ExperienceJournal: use the actual standalone decision only after presenting the refreshed epoch-bound packet, preserving the earlier FAIL and actual wording. No forged approval or producer edit. The current project stays in the same epoch; native `v31-listening confirm` can only confirm all points together, so any negative or partial response requires stopping for owner direction, not auto-confirmation.
+
+### Machine warning and checkpoint detail
+
+Full source data is in the owner ZIP. Approximate times are alignment estimates, not proof of mispronunciation.
+
+- `{"type":"clamp_end","severity":"warning","index":1333,"word":"safe.","from":512.15,"to":512.12,"reason":"end past audio end by 0.030s (<= 1 frame); clamped to audio end"}`
+- `{"code":"MISHEARD","words":1,"script":"as","heard":"its","approx_time_seconds":18.78,"shot_id":"B1_C3","text":"…York banks had suspended coin payments, as panic spread."}`
+- `{"code":"MISHEARD","words":1,"script":"this","heard":"the","approx_time_seconds":54.18,"shot_id":"B1_C9","text":"…with a warning: the cleanest version of this story is not necessarily the truest."}`
+- `{"code":"MISHEARD","words":1,"script":"is","heard":"its","approx_time_seconds":72.04,"shot_id":"B2_C4","text":"…apshot gives no component breakdown and is not a daily account."}`
+- `{"code":"MISHEARD","words":1,"script":"obligation","heard":"application","approx_time_seconds":89.72,"shot_id":"B2_C8","text":"…erest-bearing debt does not prove every obligation vanished."}`
+- `{"code":"MISHEARD","words":1,"script":"in","heard":"and","approx_time_seconds":114.6,"shot_id":"B3_C1","text":"…state bubble and erratic banking policy in traditional explanations of the panic."}`
+- `{"code":"MISHEARD","words":1,"script":"opened","heard":"open","approx_time_seconds":120.82,"shot_id":"B3_C2","text":"…that speculation concerned western land opened to settlement after Indigenous removal."}`
+- `{"code":"MISHEARD","words":1,"script":"in","heard":"and","approx_time_seconds":150.23,"shot_id":"B3_C7","text":"…escribes banks refusing to redeem paper in coin; acceptance can depend on confiden…"}`
+- `{"code":"MISHEARD","words":1,"script":"an","heard":"in","approx_time_seconds":170.37,"shot_id":"B3_C10","text":"…ction is a central hinge in this story: an asset's apparent value is not the same…"}`
+- `{"code":"MISHEARD","words":1,"script":"apparent","heard":"a parent","approx_time_seconds":171.05,"shot_id":"B3_C10","text":"…central hinge in this story: an asset's apparent value is not the same as ready cash."}`
+- `{"code":"MISHEARD","words":1,"script":"specie","heard":"species","approx_time_seconds":302.82,"shot_id":"B5_C1","text":"Harvard says the Specie Circular of 1836 required gold or silve…"}`
+- `{"code":"MISHEARD","words":1,"script":"temin","heard":"timmon","approx_time_seconds":362.92,"shot_id":"B6_C3","text":"In Rousseau's account, historian Peter Temin linked British credit tightening and fa…"}`
+- `{"code":"MISSING_WORDS","words":1,"script":"same","heard":"","approx_time_seconds":415.17,"shot_id":"B6_C12","text":"…mily suffered in the same way or by the same amount."}`
+- `{"code":"MISHEARD","words":1,"script":"temins","heard":"timmons","approx_time_seconds":425.17,"shot_id":"B6_C14","text":"…market values of cotton-backed bills in Temin’s account."}`
+- `{"code":"MISHEARD","words":1,"script":"balances","heard":"balance is","approx_time_seconds":426.87,"shot_id":"B6_C15","text":"Public balances moved between deposit banks; a buyer ne…"}`
+- `{"code":"EXTRA_HEARD_WORD","heard":"and intensified the strain","shot_id":"B4_C11","text":"His interpretation competes with other expl…"}`
+
+Listening checkpoints, native times in seconds; CP02 needs the separately disclosed 260.88–262.28-second check:
+
+- CP01 0.0s B1_C1 — NUMBER, PROPER_NAME, START
+- CP02 0.0s B4_C11 — EXTRA_HEARD_WORD
+- CP03 13.9s B1_C3 — MISHEARD, NUMBER, PROPER_NAME
+- CP04 53.2s B1_C9 — MISHEARD
+- CP05 71.0s B2_C4 — MISHEARD
+- CP06 88.7s B2_C8 — MISHEARD
+- CP07 113.6s B3_C1 — MISHEARD
+- CP08 116.4s B3_C2 — MISHEARD, PROPER_NAME
+- CP09 149.2s B3_C7 — MISHEARD
+- CP10 169.4s B3_C10 — MISHEARD
+- CP11 255.1s B4_C10 — MIDDLE
+- CP12 300.9s B5_C1 — MISHEARD, NUMBER, PROPER_NAME
+- CP13 359.7s B6_C3 — MISHEARD, PROPER_NAME
+- CP14 414.2s B6_C12 — MISSING_WORDS
+- CP15 511.1s B7_C11 — CLAMP_END, END
+
+Eight proposed start-time adjustments; the word and raw/projected timestamps and prior-word context below are generated packet text, with its misleading “Owner-approved” replaced for this report only. They are not yet approved:
+
+- `timing.words.557.start`: Proposed, not yet owner-approved: frame-quantized handoff-only adjustment: word 557 'but', original start 199.87, previous word 'redemption,' start 200.01001 end 200.61, projected start 200.6, own end 200.69, fps 30; raw response and accepted timing unchanged; reviewed estimate, not measured exact word boundaries.
+- `timing.words.788.start`: Proposed, not yet owner-approved: frame-quantized handoff-only adjustment: word 788 "bank's", original start 294.52, previous word 'named' start 294.66 end 294.9, projected start 294.9, own end 295.36, fps 30; raw response and accepted timing unchanged; reviewed estimate, not measured exact word boundaries.
+- `timing.words.845.start`: Proposed, not yet owner-approved: frame-quantized handoff-only adjustment: word 845 'public', original start 316.32, previous word 'the' start 316.38 end 316.46, projected start 316.46666666666664, own end 316.8, fps 30; raw response and accepted timing unchanged; reviewed estimate, not measured exact word boundaries.
+- `timing.words.929.start`: Proposed, not yet owner-approved: frame-quantized handoff-only adjustment: word 929 'weights', original start 343.91998, previous word 'different' start 344.02 end 344.38, projected start 344.3666666666667, own end 344.78, fps 30; raw response and accepted timing unchanged; reviewed estimate, not measured exact word boundaries.
+- `timing.words.944.start`: Proposed, not yet owner-approved: frame-quantized handoff-only adjustment: word 944 'that', original start 349.78, previous word 'banks' start 350.02 end 350.24, projected start 350.23333333333335, own end 350.47998, fps 30; raw response and accepted timing unchanged; reviewed estimate, not measured exact word boundaries.
+- `timing.words.1046.start`: Proposed, not yet owner-approved: frame-quantized handoff-only adjustment: word 1046 'banknote,', original start 391.59, previous word 'a' start 391.88998 end 392.03, projected start 392.03333333333336, own end 392.99, fps 30; raw response and accepted timing unchanged; reviewed estimate, not measured exact word boundaries.
+- `timing.words.1093.start`: Proposed, not yet owner-approved: frame-quantized handoff-only adjustment: word 1093 'the', original start 408.97, previous word 'after' start 409.19 end 409.45, projected start 409.46666666666664, own end 409.63, fps 30; raw response and accepted timing unchanged; reviewed estimate, not measured exact word boundaries.
+- `timing.words.1324.start`: Proposed, not yet owner-approved: frame-quantized handoff-only adjustment: word 1324 'A', original start 506.95, previous word 'headline.' start 507.09 end 507.93, projected start 507.93333333333334, own end 508.13, fps 30; raw response and accepted timing unchanged; reviewed estimate, not measured exact word boundaries.
+
+## Final verification
+
+`PYTHONUSERBASE=/data/journal-python python3 -B TOOLCHAIN/tests/test_rules_docs.py`: PASS, 12 tests. Default `PYTHONUSERBASE=/data/journal-python python3 -B TOOLCHAIN/run.py test`: PASS, 873/873 tests, 37/37 suites, zero failures/errors/skips; baseline document-only handoff SHA and historical comparison PASS. All 19 explicit `_producer_hashes()` script files byte-identical to starting main `51602cd70a7fa9e012dccc286187e496a3879bdb`; Advisor Handoff is 30 lines. Lesson L329's five coupled files were atomically generated and committed alone; `append_lesson.py verify --commit aecbb0c3a618ce47c7868ce86a88740cda618300` passed. This verification is not acceptance of the pending listening packet or duration exception.
