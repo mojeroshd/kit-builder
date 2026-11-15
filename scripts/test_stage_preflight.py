@@ -15,7 +15,7 @@ class Preflight(unittest.TestCase):
  def plan(self):
   x={'schema':'timeledger.comments-plan.v2','project_id':'fixture','output':'research/output','retries':0};x['consent_sha256']=C.sha(C.encode(x));(self.root/'FRONT/COMMENTS_PLAN.json').write_bytes(C.encode(x));return x
  def test_routing_includes_all_recent_lessons(self):
-  self.assertEqual(set(range(304,324)),set().union(*(set(v) for v in P.LESSONS.values())))
+  self.assertEqual(set(range(304,327)),set().union(*(set(v) for v in P.LESSONS.values())))
   for gate in range(1,6):
    r=subprocess.run([sys.executable,'-B',str(ROOT/'scripts/stage_preflight.py'),'--gate',str(gate)],capture_output=True,text=True,timeout=1)
    self.assertEqual(r.returncode,0,r.stderr);self.assertIn('nor intercepts',r.stdout)
@@ -57,6 +57,18 @@ class AuthoredPlan(unittest.TestCase):
   with contextlib.redirect_stdout(io.StringIO()):P.check_draft(self.f.root,c)
   self.assertNotIn('front_review',c);self.assertFalse((self.f.root/'FRONT/draft-r2/script.text-lock.json').exists());self.assertEqual(C.load(self.f.root/'FRONT/draft-r2/OWNER_REVIEW_PACKET.json')['bindings']['duration_plan_sha256'],c['front_draft']['duration_plan_sha256'])
   with patch.object(B.R,'require_research',return_value={'synthetic':True}),self.assertRaisesRegex(ValueError,'never overwrite'):self.make()
+ def test_review_ready_rejects_missing_or_stale_v31_shots(self):
+  import v31_gate_receipts as V
+  with patch.object(B.R,'require_research',return_value={'synthetic':True}):self.make()
+  c=C.project(self.f.root);c['front_gate_model']='v31';C.atomic(self.f.root/'PROJECT.json',C.encode(c));(self.f.root/'DRAFT_SCRIPT_v2.md').write_text('synthetic visual')
+  packet_path=self.f.root/c['front_draft']['directory']/'OWNER_REVIEW_PACKET.json';packet=C.load(packet_path)
+  shots={'schema':'synthetic','shots':[]};numbers={'schema':'synthetic','sentences':[]}
+  with patch.object(V,'_shot_content',return_value=shots),patch.object(V,'number_readings',return_value=numbers),contextlib.redirect_stdout(io.StringIO()):
+   with self.assertRaisesRegex(ValueError,'Missing or stale'):P.check_draft(self.f.root,c,True)
+   packet.update(v31_shots=shots,v31_shots_sha256=C.sha(C.encode(shots)),v31_visual_draft_sha256=C.sha((self.f.root/'DRAFT_SCRIPT_v2.md').read_bytes()),v31_number_readings=numbers,v31_review_epoch_sha256=C.sha((self.f.root/'.front-runtime/EPOCH.json').read_bytes()),v31_actions=['text-lock','free-tier-synthesis','free-tier-asr']);C.atomic(packet_path,C.encode(packet))
+   P.check_draft(self.f.root,c,True)
+   packet['v31_review_epoch_sha256']='0'*64;C.atomic(packet_path,C.encode(packet))
+   with self.assertRaisesRegex(ValueError,'Missing or stale'):P.check_draft(self.f.root,c,True)
  def test_stale_plan_and_placeholder_fail_without_revision(self):
   for key,value in [('script_content_sha256','0'*64),('new_understanding',P.PLACEHOLDERS[0])]:
    d=copy.deepcopy(self.plan)
