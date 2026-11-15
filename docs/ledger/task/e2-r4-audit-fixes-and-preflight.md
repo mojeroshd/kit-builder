@@ -35,7 +35,7 @@ R4 SHA-256 bindings: script `0ba76093e6e1896a9ad027851594d803eb8b5de2fed616cac92
 
 ## Verification
 
-Focused `scripts/test_stage_preflight.py`: 16/16 passed. The active default `TOOLCHAIN/run.py test` passed 873/873 across 37/37 suites, no failures, errors or skips; the document-only handoff comparison passed with one pre-existing historical gap (`EXPORTED_WITH_GAPS`). Rules-documentation test and final producer checks are recorded after the final journal update.
+After the L327 journal/pin update, focused `scripts/test_stage_preflight.py` passed 16/16, `TOOLCHAIN/tests/test_rules_docs.py` passed 12/12, and active default `TOOLCHAIN/run.py test` passed 873/873 across 37/37 suites, no failures, errors or skips. The document-only handoff comparison passed with one pre-existing historical gap (`EXPORTED_WITH_GAPS`). The 19 producer Python files and all 10 handoff-v2 contract files are byte-identical to starting main; handoff is 30 lines. `append_lesson.py verify --commit 3a8c5cf489de91860448dd86b8ae3883e10e7ecf` passed the append-only proof for L327 and the five coupled outputs. No structural or test pass proves historical truth, independently reviewed R4 quality, asset clearance or an owner decision.
 
 ## E2_R4 authored duration plan — verbatim
 
