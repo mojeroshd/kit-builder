@@ -38,4 +38,8 @@ Private prerelease [project checkpoint](https://github.com/mojeroshd/kit-builder
 
 ## Reusable lesson and verification
 
-L323 records the distinct outer and inner paged-comment hashes; append commit `c8fdda5559d1207e3b994caaa75ed20c80a6debb` passed append-only proof (322 prior entries, 1 new) with all derived pins. Existing L152 covers the guessed file path and L200 covers Git credential setup. Tests pending below.
+L323 records the distinct outer and inner paged-comment hashes; append commit `c8fdda5559d1207e3b994caaa75ed20c80a6debb` passed append-only proof (322 prior entries, 1 new) with all derived pins. Existing L152 covers the guessed file path and L200 covers Git credential setup.
+
+Active checks after commit `cad3097`: `PYTHONUSERBASE=/data/journal-python python3 -B TOOLCHAIN/tests/test_rules_docs.py`: 12/12 PASS; `PYTHONUSERBASE=/data/journal-python python3 -B TOOLCHAIN/run.py test`: 873/873, 37/37 suites, no failures/errors/skips; pinned handoff comparison PASS, `EXPORTED_WITH_GAPS`, one historical gap. No extended suite was run. The 19 producer and 10 frozen contract files were byte-compared with the prior task baseline and unchanged. `ADVISOR_HANDOFF.md` stays at or below 30 lines.
+
+Reuse and scope: the existing native v3.1 research/comment pipeline, research-story blank template, prior topic/discovery ledgers, channel guidance and owner-accepted Studio samples/asset-bank catalog remain reference material; no Studio or producer code or media was modified. Consulted Studio main catalog after the research run; no Studio work was undertaken. The exact final recovery checkpoint and DB were verified before test execution.
