@@ -12,7 +12,10 @@ The ten exact remote tips and their merge bases were verified against Kit main `
 
 ## Execution verification
 
-- Initial task branch pushed at base. Archive was generated from exact-SHA tips and verified through reverse-apply to each base tree. Tests and final cleanup are pending.
+- Initial task branch pushed at base. The complete archive is in commit `7d0cb48`; all ten embedded payloads decoded to their recorded SHA-256, and the ten original patches reverse-applied in isolated Git indexes to exactly their respective base trees.
+- `PYTHONUSERBASE=/data/journal-python python3 -B TOOLCHAIN/tests/test_rules_docs.py`: **12/12 PASS**. `PYTHONUSERBASE=/data/journal-python python3 -B TOOLCHAIN/run.py test`: **873/873 PASS across 37/37 suites**, no failures, errors or skips. The pinned document-only handoff comparison passed with one disclosed export gap.
+- Both append commits passed `scripts/append_lesson.py verify`; the task tip contains every one of the 292 entries from each text-fit lesson branch (exact fields apart from new IDs and appended historical-scope qualifications). This check must be repeated against the actual remote main before deleting those branches.
+- `git diff --check` passed and all 19 producer sources plus ten hashed v2 contract files match their baseline SHA-256. Merge requires the remote main to remain at the audited base; deletion requires expected-SHA leases for each named tip. Confirm the live branch list after cleanup rather than assuming deletion.
 - The 19 producer source files and ten producer-hashed v2 contract files were snapshotted for final SHA-256 comparison. No provider, media, Chromium, render or Issue #1 edit was performed.
 - C37 requires source lesson entries to exist on main before the two lesson branches are deleted, so deletion follows the verified fast-forward. All source branches remain available if tests or merge fail.
 
