@@ -28,3 +28,222 @@ The branch remains unmerged because the requested final deliverables and their g
 ## Verification and branch state
 
 On this partial continuation, `PYTHONUSERBASE=/data/journal-python python3 -B TOOLCHAIN/tests/test_rules_docs.py` passed 12/12 after the documentation edits. The default `python3 -B TOOLCHAIN/run.py test` passed 873/873 across 37/37 suites, with zero failures, errors or skips; pinned handoff comparison passed while retaining the existing `EXPORTED_WITH_GAPS`/one historical gap. No extended suite was run. Both `PROJECT.md` and `docs/ADVISOR_HANDOFF.md` are 30 lines. Tests do not establish research or Gate 2 completion. The first push attempt lacked the process token and failed before remote mutation; retry with the existing private credential succeeded. No secret was printed or committed.
+
+## 2026-11-15 — owner declaration and offline continuation
+
+Supersedes only the previous provenance gap: the owner declared in the current chat that DownSub.com is their standing source for subtitle downloads and asked not to repeat the question. The owner declaration and bounded offline scope are recorded in [DECISIONS](../../DECISIONS.md#2026-11-15--1837-transcript-provenance-and-offline-gate-2-preparation). Both files were supplied on 2026-11-15; the owner says the original download date is unknown, and accepts the first file's incomplete closing sign-off for content comparison. The native owner-provenance record SHA-256 is `9e54b1bca7ccd67b70947e0adb4b9d625e694d4fb9cc489b431160c882844593`. This records an owner declaration, not independent authentication or proof of full transcript coverage.
+
+No new web, YouTube, speech or other external provider calls were made. Two short Harvard sentences, two short Rousseau sentences and the Treasury API's original row were transcribed from prior tool captures in this same session into the existing source capture, not newly fetched. The first candidate claims file used incorrect quotation-mark glyphs in the Rousseau quotation; it was superseded by corrected ledger `d63406e8cc5683ca9b36640bc5d1103f6e17fff87dee41a10db766e449ff3716`, while its original checkpoint remains historical. No assertion of independent verification is made. The nine claims carry exact excerpt locators and explicit limitations; the Treasury table is a single aggregate annual snapshot, not a component breakdown or evidence of the balance on every day.
+
+A new pack-brief copy retained the original selection and comparison bytes while moving the comparison to the canonical pack evidence path; the previously bound brief was retained. Three distinct packaging concepts, one explicitly nonrepresentative sampled comment annotation, the original THIN topic-check witness, its capture hashes, the actual editorial exception, the supplied transcripts and the owner provenance were assembled. `research_bridge.py pack` and `evidence_tools.py episode-check` returned `STRUCTURALLY_CONSISTENT`; `front research bind` returned `VERIFIED_OWNER_TRANSCRIPT_RESEARCH`, pack SHA-256 `01ec4539bb443c40f8915bcbf89a46659c2c23024a4e1b76bc9c25a8036f4eb3`. Those statuses check declared structure and byte linkage only, not source truth, media rights, human review or production consent. The comment is a question and an assertion, not a verified correction or population-wide finding. Original primary accounting, full images, rights, and exact relative causal contributions remain unverified.
+
+The unlocked native draft `FRONT/draft-E2_R1/script.md` has 1,472 parser-counted words in seven beats. The `front_text` mechanical retention assessment returned zero errors and zero warnings; **this is not a `check.py text` result**. `front v31-shots` produced 98 sentence shots, shot hash `f3ccc01c4235187078a7cb84c7bc68fbb81d1f5023bb4f85d354a511a95acb37`, packet SHA-256 `0753dbd18735da22d66ca500d83d815e5acbaa7bf55c93accc89f88d54508d77`. The visual-intent labels are automatically keyword-proposed, not assessed assets; shot-source suitability and rights have not been checked. The packet's spoken-number converter does not recognize `1835-01-01` as a whole date and proposes an incorrect partial reading; it remains un-applied and requires a contextual human review. Sentence-to-claim mapping is broad at beat level, and must be substantively audited before the packet is presented as final. The draft is a provisional editorial text, not an independent factual or retention assessment.
+
+### Real blockers before a reliable Gate 2 handoff
+
+1. The active `front draft` implementation automatically creates and hash-binds a generic `script.duration-plan.json` to its immutable draft directory and owner packet. Its per-beat `new_understanding` and `loss_if_removed` are placeholders, despite structural PASS. The requested actual authored plan was created against an identical copy of the exact script in `research/provisional-duration/`, with real beat-specific explanations and a provisional 130–150 wpm range. It passed `duration plan` with SHA-256 `e4904c5a941fbe6da4a25d71bcdc4141ebd0f29ca26c65db7ff8862128bc90b1` and an estimated 588.8–679.4 seconds, but **is not bound to the native owner packet**. No immutable stage artifacts or protected runtime were modified to bypass this binding. Resolve the supported authored-plan/packet integration and issue a fresh packet before seeking approval.
+2. The cleaned Phase 1 checkout does not contain the pinned `TOOLCHAIN/SYSTEM/scripts/python/production/check.py`; `run.py legacy check` explicitly reports that the historical runtime inputs are unavailable. Therefore the specifically requested `check.py text` zero-error check was **not run** and must not be reported as passed. The active draft assessment is a distinct check.
+3. Pre-lock Studio asset availability and rights have not been verified. The local Studio checkout has an absent worktree and missing promised blobs, and no new network/provider retrieval was authorized. The LOC entries are catalog leads, not reviewed images or clearance.
+
+These are incomplete work items, not owner approval. The native v31 command's `READY_FOR_OWNER_REVIEW` is a mechanical status; because of the plan mismatch, missing requested text check and unchecked visuals, this continuation does not present it as a complete Gate 2 handoff. No Text Lock, TTS, ASR, listening, render, publication or merge occurred. Do not reuse the provisional packet as a reviewed receipt or infer approval.
+
+The private prerelease contains separately verified research checkpoint `CHECKPOINT_FRONT_RUN-20261115-national-debt-1837-e2_research_80d0510aac309593.zip` (`d294e5eccf912fd2d16fa7e0b73fd664ce77d3b1d0adb0442f475544318c13ae`), draft checkpoint `CHECKPOINT_FRONT_RUN-20261115-national-debt-1837-e2_draft_af01ad00f90ab27c.zip` (`f49775656bb26a7ef5ce562d94f34fdb8ac2c5363403b3479d75cbfec5ec6ccc`) and review-stage checkpoint `CHECKPOINT_FRONT_RUN-20261115-national-debt-1837-e2_review_f507e16f7430dfd1.zip` (`60ac1c24cd8b5b938655d9dbb033420e41c81da164e57d92a57bcfb3e9834f25`). All three and their unchanged manifest-bound DB archive were freshly downloaded and byte-compared; the three ZIPs passed integrity checks. A review-stage checkpoint name is not a review or approval. The latest checkpoint contains the provisional authored plan and owner files; respect the existing API-data expiration and private-copy retention requirements.
+
+### خلاصهٔ فارسی ضرب‌آهنگ
+
+۱) تفاوت بدهی بهره‌دار تسویه‌شده با ماندهٔ جدول سالانه. ۲) محدودیت حسابداری و پاسخ‌ندادن جدول به همهٔ روزها. ۳) زمین، جابه‌جایی اجباری بومیان و اعتبار بانکی. ۴) الزام پرداخت با سکه. ۵) تفاوت انتقال‌های تکمیلی و توزیع رسمی مازاد. ۶) فشار بین‌المللی و اختلاف نظر مورخان. ۷) نتیجه: بهبود حساب دولت به‌تنهایی تضمین نقدینگی بانک‌ها نیست.
+
+### Complete verbatim provisional script
+
+# 01_SCRIPT
+Pipeline Version: Pipeline v4.2
+Run Key: RUN-20261115-national-debt-1837-e2
+Revision: E2_R1
+Status: DRAFT
+
+## BEAT 1 - The ledger and the panic
+### CHUNK 1
+#### TRANSCRIPT
+The American government paid off its interest-bearing debt, yet a Treasury table still shows money outstanding.
+The table's snapshot is dated 1835-01-01, and the balance is $33,733.05.
+Then came the Panic of 1837, when the banking system stopped turning promises into coin.
+That combination sounds impossible only if every debt is the same thing, and every ledger answers the same question.
+
+### CHUNK 2
+#### TRANSCRIPT
+We will trace the difference between federal debt and the bank promises that broke under pressure.
+A public balance can shrink while private promises grow harder to keep.
+So what exactly did the government pay, what did the table count, and why did banks run short?
+The answer follows money through land, banks, a federal surplus, and a contested international shock.
+
+### CHUNK 3
+#### TRANSCRIPT
+It also begins with a warning: the cleanest version of this story is not necessarily the truest.
+
+## BEAT 2 - What the zero means
+### CHUNK 1
+#### TRANSCRIPT
+Treasury's own history says all of the government's interest-bearing debt was paid off.
+That is a remarkable statement about a specific class of federal obligations.
+But the historical debt series reports a balance in its annual snapshot at the start of that year.
+It does not break that amount into components, and the snapshot is not a daily account.
+
+### CHUNK 2
+#### TRANSCRIPT
+That means the table cannot tell us precisely what happened on every later day.
+It also cannot, by itself, tell us why the balance and the historical summary use different language.
+Both facts belong on screen together, without pretending the apparent tension has already been resolved.
+Retiring interest-bearing debt is not the same claim as proving every obligation vanished everywhere.
+
+### CHUNK 3
+#### TRANSCRIPT
+And a federal accounting milestone does not tell us whether a private bank has enough coin for its customers.
+Those are different questions, asked of different books.
+A person can carry no interest-bearing loan and still owe a bill that has not cleared.
+That example illustrates the distinction; it is not a reconstruction of the Treasury balance.
+
+### CHUNK 4
+#### TRANSCRIPT
+The record we have does not identify which obligations made up that historical figure.
+So a responsible account leaves the difference visible instead of filling it with a convenient guess.
+The banking question leads away from the Treasury ledger and into the market for land.
+
+## BEAT 3 - Land and paper
+### CHUNK 1
+#### TRANSCRIPT
+Harvard's historical collection points to a real estate bubble and erratic banking policy in traditional explanations of the panic.
+Much of that speculation concerned western land opened to settlement after Indigenous removal.
+That context matters: the land market was tied to displacement, not an empty landscape waiting for buyers.
+The same account also describes overvalued holdings in northeastern forests.
+
+### CHUNK 2
+#### TRANSCRIPT
+Land could appear to be an opportunity while its price depended on an uncertain future buyer.
+Banks and their paper notes connected that market to promises made elsewhere in the economy.
+A banknote was useful because people expected it to be accepted and, when demanded, redeemed in coin.
+The confidence behind such a promise matters most when many holders ask for coin at once.
+
+### CHUNK 3
+#### TRANSCRIPT
+A rising price can support borrowing, but it does not guarantee that a bank can satisfy every demand immediately.
+That distinction is a central hinge in this story: an asset's apparent value is not the same as ready cash.
+The federal government was also involved, because it sold public land.
+The rule for paying that government would change, and the kind of money mattered.
+
+### CHUNK 4
+#### TRANSCRIPT
+That is why the land story cannot be reduced to the choices of a single buyer.
+Purchases connected people seeking land, banks issuing notes, and a government receiving payment.
+A rule applied at the government counter could therefore affect decisions made at a bank counter.
+The sources describe the connection, but they do not measure the effect of every individual transaction.
+
+## BEAT 4 - A new rule for buying land
+### CHUNK 1
+#### TRANSCRIPT
+The Specie Circular of 1836 required gold or silver for purchases of government land.
+Harvard's account describes paper money depreciating rapidly after that change.
+The policy did not simply ask a buyer to pay a different label for the same thing.
+It changed the form of payment demanded at the point where public land was sold.
+
+### CHUNK 2
+#### TRANSCRIPT
+If a buyer held paper but needed coin, the promise printed on the paper suddenly mattered more.
+A bank asked to redeem a note needed access to the kind of money the buyer could use.
+That demand could put pressure on reserves rather than merely change a price written in a ledger.
+But the existence of pressure does not prove that this policy alone produced the panic.
+
+### CHUNK 3
+#### TRANSCRIPT
+Harvard treats the circular as part of a broader story of speculative land and banking.
+Other historians assign different weights to the forces involved.
+To understand why, follow the government's own balances instead of stopping at the land office.
+
+## BEAT 5 - The surplus and the transfers
+### CHUNK 1
+#### TRANSCRIPT
+Once the government had a surplus, officials faced a practical problem of where public balances would sit.
+Rousseau's research distinguishes official distribution of surplus funds from earlier supplemental transfers.
+That distinction matters because a transfer can rearrange money before the public sees a final distribution.
+His account places those transfers under the Deposit Act and links them to preparations for distribution.
+
+### CHUNK 2
+#### TRANSCRIPT
+He argues that the transfers and demand for specie imposed severe pressure on the banking system.
+This is an argument about the movement of reserves, not proof that a surplus was poisonous by itself.
+A balance held at a bank can be large on paper while the bank's available coin is limited.
+When public funds move, the banks involved must settle obligations across their own balance sheets.
+
+### CHUNK 3
+#### TRANSCRIPT
+The mechanism is the tension between a claim to money and the coin available to meet it.
+Rousseau gives this domestic movement a central role, while recognizing international pressures as aggravating factors.
+His interpretation competes with other explanations; the evidence does not let us declare a single uncontested cause.
+And it is important not to substitute the official distribution for the earlier transfers in his account.
+
+### CHUNK 4
+#### TRANSCRIPT
+They are connected decisions, but they are not the same transaction.
+Consider a bank whose customers all hold valid claims against it.
+If the claims come due at different times, available coin can be enough to meet ordinary withdrawals.
+If demands arrive together, the timing can matter even when the underlying assets have not disappeared.
+
+### CHUNK 5
+#### TRANSCRIPT
+That simplified example illustrates liquidity, not the actual balance sheet of any named bank.
+Rousseau uses historical records to argue that movements of public balances intensified that timing problem.
+
+## BEAT 6 - A crisis across borders
+### CHUNK 1
+#### TRANSCRIPT
+The strain did not stop at the borders of the United States.
+Rousseau discusses an international shock as another explanation and says it aggravated monetary pressure.
+Some accounts give international forces greater weight than his own interpretation does.
+That disagreement is not a flaw to hide; it is the question historians are trying to answer.
+
+### CHUNK 2
+#### TRANSCRIPT
+A bank does not need every loan to fail before a shortage of immediately available coin becomes dangerous.
+It needs enough holders to doubt that their claims can be redeemed when they ask.
+Harvard reports that banks eventually refused to redeem their notes in specie.
+For a person holding a banknote, that was more than an abstract change in a ledger.
+
+### CHUNK 3
+#### TRANSCRIPT
+A promise to exchange paper for coin was no longer being honored in the expected way.
+And for commerce built on trust in those promises, the consequences spread beyond the bank counter.
+Harvard describes a prolonged depression and lasting effects after the crisis.
+These sources do not tell us that every family suffered in the same way or by the same amount.
+
+### CHUNK 4
+#### TRANSCRIPT
+They do show why a federal fiscal milestone was not a guarantee of financial stability.
+The international explanation asks how credit and payments connected American borrowers to pressure overseas.
+The domestic explanation asks how government policy and specie demand affected reserves at home.
+Those explanations can overlap even when researchers disagree about which mattered most.
+
+### CHUNK 5
+#### TRANSCRIPT
+The sources considered here do not establish exactly who profited from this sequence.
+A responsible story can compare them without pretending that the comparison has settled the dispute.
+
+## BEAT 7 - The answer
+### CHUNK 1
+#### TRANSCRIPT
+The debt story and the panic story share a setting, but they do not share a simple cause.
+The government retired interest-bearing debt; an annual Treasury series still shows an outstanding balance.
+The records we have cannot resolve the balance's components or prove the amount on every day.
+Meanwhile, land speculation, paper credit, new demand for coin and public-fund transfers intersected.
+
+### CHUNK 2
+#### TRANSCRIPT
+The historian's task is to decide how those forces interacted, not merely put them in sequence.
+Rousseau emphasizes supplemental transfers and specie demand, while allowing an international shock an aggravating role.
+Harvard summarizes a broader tradition of explanations centered on property speculation and banking policy.
+Neither account justifies saying that paying the debt alone broke the banks.
+
+### CHUNK 3
+#### TRANSCRIPT
+The useful distinction is between a government's long-term obligations and the financial system's immediate ability to pay.
+The fiscal position can improve while liquidity becomes fragile.
+That is the paradox behind the headline: a celebrated public ledger did not make private promises safe.
+
