@@ -1,0 +1,5 @@
+# E2 R5 independent B review — checkpoint plan
+
+Step: Real Episode 2 corrected Gate 2 packet. Reuse: independent R4 audit, L328 ProjectAuthority pre-audio inspection, the standing 1837 offline preparation decision, R5 author's pinned dependency route and the existing private project release.
+
+Risk: R5 is authored but not independently approved; a native pass does not establish factual support, source-image rights or an owner decision. Starting main `ac7faec84cc141d35a56a98be22bc209a0144de2`; canonical checkout `/data/kit-builder`; reviewer session `419b2060-60aa-8081-8b31-00a9f7dd0214`, distinct from R5 author session. Plan: recover exact review checkpoint, rebind actual scoped consent, inspect project authority and preflight; review the 19 changed sentences and all unchanged sentences, duration, warnings and four source gaps; if and only if all sentences supported prepare and verify private owner packet, otherwise record exact fixes and DEFER. Run active suites before any merge. Never Text Lock, call providers, synthesize or ASR.
