@@ -327,3 +327,6 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L321 (git,history,archive,documentation): Embedding an exact Git patch in a new Markdown archive made git diff --check reject historical context lines and a final extra blank line.
 - L322 (phase1,topic,restore,checkpoint): A restored unaccepted v3.1 topic-review packet preserved its input text and packet bytes but was bound to the pre-restore epoch.
 - L323 (phase1,research,comments,v31): A v3.1 paged-comment run rejected the outer plan_sha256 with Exact unchanged comment plan hash required before making any provider request.
+- L324 (phase1,script,duration,gate2): The E2_R2 native draft packet bound a duration plan whose beat-level understanding and removal costs were generic placeholders rather than authored editorial judgments.
+- L325 (phase1,script,editorial,gate2): E2_R2 mapped who_paid to S032 about liquidity rather than S036 describing land buyers and government receipts.
+- L326 (phase1,script,spoken-numbers,gate2): An ISO-formatted 1835-01-01 in E2_R1 produced an unresolved spoken-number proposal even while the mechanical text assessment advised ISO date style.
