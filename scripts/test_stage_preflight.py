@@ -63,6 +63,11 @@ class Preflight(unittest.TestCase):
   (repo/'test-deps').symlink_to(repo/'absent',target_is_directory=True)
   with patch.object(P,'ROOT',repo),self.assertRaisesRegex(ValueError,'broken test-deps'):
    P.check_test_environment(True)
+ def test_runner_probe_really_blocks_missing_isolated_packages(self):
+  repo=Path(self.tmp.name)/'isolated';repo.mkdir();(repo/'TOOLCHAIN').mkdir();(repo/'test-deps').mkdir()
+  wrapper=repo/'python-no-site';wrapper.write_text('#!/bin/sh\nexec "'+sys.executable+'" -S "$@"\n');wrapper.chmod(0o755)
+  with patch.object(P,'ROOT',repo),patch.object(P.sys,'executable',str(wrapper)),self.assertRaisesRegex(ValueError,'Test dependencies missing'):
+   P.check_test_environment(True)
  def test_runner_probe_uses_clean_subprocess_path(self):
   repo=Path(self.tmp.name)/'repo';repo.mkdir();subprocess.run(['git','init','-q',str(repo)],check=True)
   deps=repo/'test-deps';deps.mkdir();calls=[]
