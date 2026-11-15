@@ -332,3 +332,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L326 (phase1,script,spoken-numbers,gate2): An ISO-formatted 1835-01-01 in E2_R1 produced an unresolved spoken-number proposal even while the mechanical text assessment advised ISO date style.
 - L327 (phase1,sandbox,dependencies,testing,documentation): An active test preflight passed with an untracked FRONT_FAILURES.jsonl while the default runner's clean child environment lacked pytest and other test dependencies.
 - L328 (phase1,checkpoint,consent,route,testing): Pre-audio review checkpoints were rejected by ProjectAuthority solely because a recognized narration master had not yet been created (friction 236).
+- L329 (phase1,review,consent,epoch): A substantive positive Gate 2 owner message returned native FAIL, and a restored epoch produced a different review packet hash.
