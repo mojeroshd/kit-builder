@@ -247,3 +247,7 @@ The useful distinction is between a government's long-term obligations and the f
 The fiscal position can improve while liquidity becomes fragile.
 That is the paradox behind the headline: a celebrated public ledger did not make private promises safe.
 
+
+## Continuation verification
+
+After documentation commit `2554f37c111f099de296b2e0203d6de71b6bb6a0`, the required active checks passed: documentation 12/12; default suite 873/873 across 37/37 suites, no failures/errors/skips. The pinned handoff comparison passed while preserving `EXPORTED_WITH_GAPS` and one historical gap. All 19 producer-hashed and 10 additional frozen baseline files were byte-identical. These results do not resolve the duration binding, missing `check.py text`, asset checks, or review gate, so the task branch is retained and main is not merged.
