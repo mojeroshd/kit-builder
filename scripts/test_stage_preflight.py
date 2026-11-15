@@ -48,6 +48,28 @@ class Preflight(unittest.TestCase):
    r=subprocess.run([sys.executable,'-B',str(ROOT/'scripts/stage_preflight.py'),*flags],capture_output=True,text=True);self.assertEqual(r.returncode,2,(flags,r.stdout,r.stderr))
   with patch.dict(os.environ,{'PYTHONUSERBASE':str(self.root/'absent')}),self.assertRaisesRegex(ValueError,'directory missing'):
    P.run(type('A',(),{'gate':1,'check_tests':False,'project':None,'confirm_plan':None,'release_target':None,'run_key':None,'project_id':None,'review_ready':False})())
+ def test_untracked_failure_log_blocks_with_safe_remedy(self):
+  repo=Path(self.tmp.name)/'repo';repo.mkdir();subprocess.run(['git','init','-q',str(repo)],check=True)
+  log=repo/'FRONT_FAILURES.jsonl';log.write_text('preserve evidence')
+  with patch.object(P,'ROOT',repo),self.assertRaisesRegex(ValueError,'FRONT_FAILURES.jsonl.*move.*outside.*test_rules_docs'):
+   P.check_test_environment(False)
+  self.assertEqual(log.read_text(),'preserve evidence')
+  subprocess.run(['git','-C',str(repo),'add','FRONT_FAILURES.jsonl'],check=True)
+  with patch.object(P,'ROOT',repo):P.check_test_environment(False)
+ def test_missing_and_broken_test_dependencies_fail_closed(self):
+  repo=Path(self.tmp.name)/'repo';repo.mkdir();subprocess.run(['git','init','-q',str(repo)],check=True)
+  with patch.object(P,'ROOT',repo),patch.object(P.subprocess,'run',return_value=subprocess.CompletedProcess([],1,'','missing pytest')):
+   with self.assertRaisesRegex(ValueError,'Test dependencies missing'):P.check_test_environment(True)
+  (repo/'test-deps').symlink_to(repo/'absent',target_is_directory=True)
+  with patch.object(P,'ROOT',repo),self.assertRaisesRegex(ValueError,'broken test-deps'):
+   P.check_test_environment(True)
+ def test_runner_probe_uses_clean_subprocess_path(self):
+  repo=Path(self.tmp.name)/'repo';repo.mkdir();subprocess.run(['git','init','-q',str(repo)],check=True)
+  deps=repo/'test-deps';deps.mkdir();calls=[]
+  def fake(cmd,**kwargs):
+   calls.append((cmd,kwargs));return subprocess.CompletedProcess(cmd,0,'OK','')
+  with patch.object(P,'ROOT',repo),patch.dict(os.environ,{'PYTHONPATH':'inherited-marker'}),patch.object(P.subprocess,'run',side_effect=fake),contextlib.redirect_stdout(io.StringIO()):P.check_test_environment(True)
+  env=calls[-1][1]['env'];self.assertIn(str(deps),env['PYTHONPATH']);self.assertNotIn('inherited-marker',env['PYTHONPATH']);self.assertIn('pytest',calls[-1][0][-1])
  def test_symlink_project_refused(self):
   link=self.root.parent/'link';link.symlink_to(self.root,target_is_directory=True)
   r=subprocess.run([sys.executable,'-B',str(ROOT/'scripts/stage_preflight.py'),'--gate','1','--project',str(link)],capture_output=True,text=True);self.assertEqual(r.returncode,2)

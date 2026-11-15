@@ -132,14 +132,38 @@ def check_draft(root, c, review_ready=False):
     print('who_paid:',paid,'—',target)
     print('Duration plan SHA-256:',native['plan_sha256'])
 
+def check_test_environment(check_tests):
+    # Test documentation scans untracked root files as well as tracked markdown.
+    log = ROOT / 'FRONT_FAILURES.jsonl'
+    if log.exists() or log.is_symlink():
+        tracked = subprocess.run(['git', 'ls-files', '--error-unmatch', '--', 'FRONT_FAILURES.jsonl'], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        if tracked.returncode == 1:
+            fail('Untracked FRONT_FAILURES.jsonl: preserve it, then move it outside the checkout before running test_rules_docs.py; do not delete evidence')
+        if tracked.returncode != 0: fail('Cannot verify whether FRONT_FAILURES.jsonl is tracked; inspect Git status before tests')
+    if not check_tests: return
+    deps = ROOT / 'test-deps'
+    if deps.is_symlink() and not deps.is_dir(): fail('broken test-deps symlink; restore the sandbox dependency binding before tests')
+    if deps.exists() and not deps.is_dir(): fail('test-deps is not a directory; inspect and preserve it before tests')
+    print('test-deps:', ('symlink to '+str(deps.resolve()) if deps.is_symlink() else 'directory' if deps.is_dir() else 'absent; checking installed packages'))
+    # Match front_test_runner's child interpreter and replacement PYTHONPATH,
+    # not the parent process's possibly misleading inherited PYTHONPATH.
+    toolchain=ROOT/'TOOLCHAIN'
+    env={k:v for k,v in os.environ.items() if not any(t in k.upper() for t in ('API_KEY','ACCESS_TOKEN','YOUTUBE_COOKIE','YOUTUBE_PO_TOKEN','YOUTUBE_VISITOR_DATA'))}
+    env['PYTHONPATH']=os.pathsep.join(map(str,[deps,toolchain,toolchain/'tests',toolchain/'SYSTEM/scripts/python',toolchain/'SYSTEM/scripts/python/production',toolchain/'.front-work/AI1_Research_Agent/TOOLS/youtube-outlier-research-v1.10.1/src']))
+    env['PYTHONDONTWRITEBYTECODE']='1'
+    probe="import importlib,importlib.metadata as m; pairs=[('typer','typer'),('langdetect','langdetect'),('requests','requests'),('yaml','PyYAML'),('dotenv','python-dotenv'),('pytest','pytest')]; [(importlib.import_module(mod),m.version(dist)) for mod,dist in pairs]; print('test runner imports: typer, langdetect, requests, PyYAML, python-dotenv, pytest available')"
+    r=subprocess.run([sys.executable,'-B','-c',probe],cwd=toolchain,env=env,capture_output=True,text=True)
+    if r.returncode: fail('Test dependencies missing in default test runner environment; restore test-deps or install required packages and pytest in the active interpreter before tests: '+r.stderr.strip().split('\n')[-1])
+    print(r.stdout.strip())
+
 def run(a):
+    check_test_environment(a.check_tests)
     print('Gate', a.gate, '| repository:', ROOT, '| cwd:', Path.cwd().resolve())
     print('Workspace /data resolves to:', Path('/data').resolve())
     base = os.environ.get('PYTHONUSERBASE')
     if base and not Path(base).is_dir(): fail('PYTHONUSERBASE directory missing: '+base)
     print('PYTHONUSERBASE:',base or '(unset; use /data/journal-python if already installed and applicable)')
-    print('Tests: typer='+str(bool(importlib.util.find_spec('typer')))+', langdetect='+str(bool(importlib.util.find_spec('langdetect'))))
-    if a.check_tests and not all(importlib.util.find_spec(n) for n in ('typer','langdetect')): fail('Test dependencies missing in this interpreter; verify PYTHONUSERBASE/worktree link')
+    print('Current interpreter: typer='+str(bool(importlib.util.find_spec('typer')))+', langdetect='+str(bool(importlib.util.find_spec('langdetect'))))
     if a.confirm_plan and (a.gate != 1 or not a.project): fail('--confirm-plan requires Gate 1 and --project')
     if (a.run_key or a.project_id) and not a.project: fail('Expected project identity requires --project')
     if a.review_ready and (a.gate != 2 or not a.project): fail('--review-ready requires Gate 2 and --project')
