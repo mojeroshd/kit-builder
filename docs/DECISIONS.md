@@ -413,3 +413,8 @@ Source: [owner message](https://app.notion.com/chat?t=417d7478aaae803fab0100a996
 ## 2026-11-15 — 1835 debt payoff and 1837 panic topic selection
 
 Source: [owner selection in the current Issue #1 task](https://github.com/mojeroshd/kit-builder/issues/1), verbatim: «صفر شدن کل بدهی ملی آمریکا در سال ۱۸۳۵ و بحران بانکی ۱۸۳۷». The owner selected discovery Candidate 3 for Real Episode 2 and requested a Gate 1 review packet addressing land sales, surplus redistribution, the Specie Circular and transatlantic credit as empirical research questions, not a settled causal claim. Scope: selection and packet preparation only; no acceptance of the packet, provider execution, Text Lock, audio, video or public publication.
+
+## 2026-11-15 — Real Episode 2 Gate 1 approval and editorial-test route
+
+- Owner verdict: «تایید.» as recorded in [Issue #1](https://github.com/mojeroshd/kit-builder/issues/1); receipt/consent response: `تایید`. Scope: `RUN-20261115-national-debt-1837-e2`, Gate 1 packet SHA-256 `faba6bc5081a030c0f9650209b9f1b1407d3d607e2ef53a468e3654f9baa61ae`, its five actions `topic-choice`, `offline-research-plan`, `offline-comment-plan`, `official-free-tier-research`, `official-free-tier-comments`, within code caps (zero retries, no captions/transcript downloads, no paid services). No Text Lock, audio, video, final package or public publication approval is implied.
+- The owner also authorizes `editorial-test-route` (`ALLOW_EDITORIAL_TEST`) for this run if topic-check is `CROWDED`, `THIN`, or `INSUFFICIENT`, under the standing Sweet-Spot decision. Preserve gates and rebind recorded approval after restore as required by active rules.
