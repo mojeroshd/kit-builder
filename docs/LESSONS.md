@@ -331,3 +331,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L325 (phase1,script,editorial,gate2): E2_R2 mapped who_paid to S032 about liquidity rather than S036 describing land buyers and government receipts.
 - L326 (phase1,script,spoken-numbers,gate2): An ISO-formatted 1835-01-01 in E2_R1 produced an unresolved spoken-number proposal even while the mechanical text assessment advised ISO date style.
 - L327 (phase1,sandbox,dependencies,testing,documentation): An active test preflight passed with an untracked FRONT_FAILURES.jsonl while the default runner's clean child environment lacked pytest and other test dependencies.
+- L328 (phase1,checkpoint,consent,route,testing): Pre-audio review checkpoints were rejected by ProjectAuthority solely because a recognized narration master had not yet been created (friction 236).
