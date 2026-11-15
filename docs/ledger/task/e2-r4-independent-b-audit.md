@@ -181,6 +181,8 @@ The original R4 author session resumed from `fbabe9c9909ca89edf2ce05a93958b34e87
 
 ## E2_R5 author continuation — unreviewed and not Text Locked
 
+Reuse: R4 independent audit and captured excerpts, `prepare_authored_draft.py`, native `v31-shots`, R4 visual intents, Studio `docs/CATALOG.md` at `b3537785b582c69a081099cad57c73caf1adabe2` (EpisodePlan and ViraLaunch registry), and existing `project-RUN-20261115-national-debt-1837-e2` private release; searched both repository files and private release names for 1837, document, catalog and layouts. No image or layout was selected or cleared.
+
 Original R4 author session `419b2060-60aa-8046-816c-00a9f4c05ed2`; independent R4 auditor session `419b2060-60aa-8081-8b31-00a9f7dd0214`. Base `main` `9aaa7fd7b04589a4ea6ecda73c63698856d2f322`; author branch resumed at `fbabe9c9909ca89edf2ce05a93958b34e876202c` and checkpointed the execution plan before downloads. `realpath /data/kit-builder` returned `/vercel/sandbox/data/kit-builder`. The independent B DEFER is not an R5 review. A separate independent B must review this exact R5 diff and its duration plan before Checkpoint B/audio; owner must separately decide Gate 2. No approval, Text Lock, provider, synthesis, ASR, asset retrieval or public publication occurred.
 
 ### Recovery and dependencies
