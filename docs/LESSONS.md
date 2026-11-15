@@ -325,3 +325,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L319 (research,transcript,provenance): A batch of owner-supplied transcripts arrived on different dates, but the native provenance helper applied a single receipt date to every file.
 - L320 (research,claims,quantities): A real claim ledger rejected the mathematically equivalent integer representation of a decimal-scaled monetary literal.
 - L321 (git,history,archive,documentation): Embedding an exact Git patch in a new Markdown archive made git diff --check reject historical context lines and a final extra blank line.
+- L322 (phase1,topic,restore,checkpoint): A restored unaccepted v3.1 topic-review packet preserved its input text and packet bytes but was bound to the pre-restore epoch.
