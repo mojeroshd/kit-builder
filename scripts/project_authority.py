@@ -12,6 +12,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import zipfile
 
 _REPO = Path(__file__).resolve().parents[1]
 _NATIVE = _REPO / 'TOOLCHAIN/SYSTEM/scripts/python'
@@ -26,7 +27,9 @@ class ProjectAuthority:
     def __init__(self, project):
         self.project = Path(project).resolve()
 
-    def inspect(self, proof, expected, standing_decision, checkpoint, routes, *, mode='dispatch', research_db=None):
+    def inspect(self, proof, expected, standing_decision, checkpoint, routes, *, mode='dispatch', research_db=None, stage=None):
+        if stage not in (None, 'pre_audio'):
+            raise ValueError('Unknown authority stage')
         root, project = current_consent.project(self.project, True)
         if root.resolve() != self.project:
             raise ValueError('Project root must be explicit')
@@ -68,8 +71,41 @@ class ProjectAuthority:
             restored = result['restore']
             if result['project_id'] != project['authorization_origin']['project_id'] or result['run_key'] != project['run_key']:
                 raise ValueError('Checkpoint belongs to a different project')
-            if restored.get('status') != 'PASS' or ', embedded master audio verified' not in restored.get('line', ''):
+            if restored.get('status') != 'PASS':
+                raise ValueError('Native checkpoint verification did not pass')
+            master = 'verified'
+            if stage == 'pre_audio':
+                # Examine only the exact snapshot whose native restore verified all
+                # members and hashes, plus the current project. No missing key is
+                # interpreted as evidence of an absent master.
+                with zipfile.ZipFile(archive) as z:
+                    manifest = json.loads(z.read('CHECKPOINT_MANIFEST.json'))
+                if (manifest.get('front_policy') != 'timeledger.front.v31'
+                    or manifest.get('stage') not in ('init', 'research', 'draft', 'review', 'manual')
+                    or 'master_audio' not in manifest or manifest['master_audio'] is not None
+                    or 'embedded_master' not in manifest or manifest['embedded_master'] is not None):
+                    raise ValueError('Pre-audio requires an explicit master-free early front checkpoint')
+                def later_record(rel):
+                    name = rel.lower(); parts = name.split('/'); base = parts[-1]
+                    return (base == 'narration_master.wav' or base.endswith(('.text-lock.json', '.listen-lock.json'))
+                            or base in ('audio-lock.json', 'listening_checkpoints.json', 'narration_export.json', 'narration.wav')
+                            or any(x.startswith('v31-text-approval-') or x in ('v31-listening-reviews', 'v31-listening-receipts', 'owner-listening') for x in parts))
+                names = [n[8:] for n in manifest['files'] if n.startswith('PROJECT/')]
+                if any(later_record(n) for n in names):
+                    raise ValueError('Pre-audio refused: checkpoint contains master, Text Lock or listening record')
+                for p in root.rglob('*'):
+                    if p.is_symlink():
+                        raise ValueError('Pre-audio refused: linked project entry')
+                    if p.is_file() and later_record(p.relative_to(root).as_posix()):
+                        raise ValueError('Pre-audio refused: current project contains master, Text Lock or listening record')
+                archived_project = current_consent.read(temp/'restored/PROJECT.json')
+                for candidate in (project, archived_project):
+                    authoritative = candidate.get('authoritative', {})
+                    if not isinstance(authoritative, dict) or authoritative.get('script'):
+                        raise ValueError('Pre-audio refused: authoritative locked script present or invalid')
+                master = 'absent (pre-audio)'
+            elif ', embedded master audio verified' not in restored.get('line', ''):
                 raise ValueError('Checkpoint lacks a verified recognized embedded master')
             if 'REQUIRED;' not in restored.get('fresh_consent', ''):
                 raise ValueError('Unexpected isolated restore grant status')
-        return {'project_id':project['authorization_origin']['project_id'], 'consent_reference':consent_reference, 'checkpoint':{'sha256':digest,'master':'verified','research_db_files':restored['research_db_files'],'fresh_consent':'required after restore'}, 'routes':routes[:], 'scope':'Offline cooperative diagnostics only; no approval, provider, media acceptance or operation is granted.'}
+        return {'project_id':project['authorization_origin']['project_id'], 'consent_reference':consent_reference, 'checkpoint':{'sha256':digest,'master':master,'research_db_files':restored['research_db_files'],'fresh_consent':'required after restore'}, 'routes':routes[:], 'scope':'Offline cooperative diagnostics only; no approval, provider, media acceptance or operation is granted.'}
