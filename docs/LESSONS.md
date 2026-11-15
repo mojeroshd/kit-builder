@@ -316,3 +316,6 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L310 (phase1,restore,consent,checkpoint,route): Relocated or restored projects reported stale consent, missing master audio or invalid v3.1 route commands despite matching project evidence.
 - L311 (studio,document,pdf,crop,timing): A required complete document excerpt fell on the first or last body line of a PDF page, and proposed early highlight cue words were absent from the actual shot narration.
 - L312 (advisor,handoff,documentation,testing): An architecture handoff expansion failed the documentation test because the advisor handoff exceeded its fixed line limit.
+- L313 (studio,render,motion,inventory): A causally timed flow connector passed the no-early-shape check but the guarded render rejected a missing motion inventory item before onset.
+- L314 (studio,render,photo,camera): A photo-inset plan passed initial layout and caption checks but failed the review audit for a missing camera observation.
+- L315 (studio,graphics,document-background,camera,render): A full guarded render failed its existing minimum background-motion audit only on graphic scenes using source-document images as the backdrop.
