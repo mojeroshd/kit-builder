@@ -329,3 +329,7 @@ Neither account justifies saying that paying the debt alone broke the banks.
 The useful distinction is between a government's long-term obligations and the financial system's immediate ability to pay.
 The fiscal position can improve while liquidity becomes fragile.
 That is the paradox behind the headline: a celebrated public ledger did not make private promises safe.
+
+## Final verification
+
+On code checkpoint `c108781c925d4c03c00cad4198a7ca358a614e97`, the focused offline preflight tests passed 12/12, the rules documentation tests passed 12/12, and the default active acceptance passed 873/873 across 37/37 suites, with no failures, errors or skips. The pinned document-only handoff comparison passed, while its export retains one historical gap (`EXPORTED_WITH_GAPS`). All five actual-project gate preflights completed in under one second. The 19 producer files and 10 attached contract files remain byte-identical to their baseline. Append-only lesson verification passed for commit `703774de3465443969d130f8667a3e6e82890cd2`. Both private checkpoints were downloaded and verified byte-for-byte after upload. Independent B audit and owner text approval remain pending; no provider call or text lock was performed.
