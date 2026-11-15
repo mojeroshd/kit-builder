@@ -449,3 +449,11 @@ Source: [owner decision in Issue #1](https://github.com/mojeroshd/kit-builder/is
 Source: [owner reply recorded in Issue #1](https://github.com/mojeroshd/kit-builder/issues/1), reported at 16:48 Asia/Tehran after presentation of the refreshed private Gate 2 ZIP `E2_R5_gate2_epoch6e1a9606_v1.zip`, SHA-256 `0e8099932cd35812bbb835d6f13ed06ef190ef4f7a16a858be7daa09f155a788`, and native packet SHA-256 `6e1a9606992ce5af77b24c76cfb1cd1d755e52cde67378e973d620c633a8c03e`. Scope: Text Lock and free-tier synthesis and ASR within code caps; no paid service or publication. Gate 3 listening acceptance is not included. Exact reply:
 
 > تایید
+
+## 2026-11-15 — Episode 2 R5 Gate 3 listening and private handoff
+
+Source: [actual owner reply in this chat](https://app.notion.com/chat?t=419b206060aa8046816c00a9f4c05ed2), after presentation of the private listening ZIP `E2_R5_Gate3_listening_packet_bdd216fdb741_v1.zip` (SHA-256 `ddd189cd0d158a5f554ec536a04b21aa9e5acff1e8965c75f76d5e298f4b2fc8`), native packet `bdd216fdb741253f824a7965ffea728cc14f0355cda35334417bd488187d79c1`, master `d25203f74feab7d43a49b7145242da335522efd89a78133ccbd62d494ea58f97`, its 15 checkpoints, CP02 discrepancy, eight handoff-only projections, private v3.1 handoff scope, and actual duration 512.12 seconds below the 540–600-second reference. Exact owner reply:
+
+> تایید
+
+This accepts the shown Gate 3 scope and this disclosed duration for this episode, not a standing change to the duration target. It is the actual owner decision, not independent proof of what was heard. It does not authorize another provider request, video, render or publication.

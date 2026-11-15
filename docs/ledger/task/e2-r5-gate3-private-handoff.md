@@ -1,0 +1,7 @@
+# Episode 2 R5 — Gate 3 and private handoff
+
+## Execution checkpoint
+
+The owner replied `تایید` in the [current chat](https://app.notion.com/chat?t=419b206060aa8046816c00a9f4c05ed2) immediately after receiving the full private Gate 3 listening packet, all 15 checkpoints, eight proposed handoff-only word projections, the CP02 discrepancy, private handoff scope, and the actual 512.12-second duration versus the 540–600-second reference. Exact scope and message are recorded in `docs/DECISIONS.md`; no video, render, public publication or provider request is authorized. This owner decision is not independent evidence that the agent heard the audio. The exception is episode-specific, not a target change.
+
+Reuse the same verified existing epoch `/data/e2-audio-work/episode-1837`, native packet `bdd216fdb741253f824a7965ffea728cc14f0355cda35334417bd488187d79c1`, and [prior ledger](e2-r5-text-lock-and-audio.md); do not restore or change producer inputs. Plan: confirm the actual owner message through the native v3.1 route, preserve and verify the returned checkpoint; export privately with its actual receipt, independently verify the exact archive, upload versioned private handoff and project checkpoint without overwrite and verify downloads. Run active green suites, keep all 19 producer files unchanged and Advisor Handoff <= 30 lines. No claim is made yet that confirmation or export succeeded. Stop for a real verifier/platform failure; no fabricated receipt or bypass.
