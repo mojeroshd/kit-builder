@@ -71,6 +71,8 @@ class AuthorityTests(unittest.TestCase):
   args=(data['proof'],data['payload'],data['decision'],data['archive'],data['routes'])
   with self.assertRaisesRegex(ValueError,'Checkpoint lacks a verified recognized embedded master'): obj.inspect(*args,research_db=data['research_db'])
   self.assertEqual(obj.inspect(*args,research_db=data['research_db'],stage='pre_audio')['checkpoint']['master'],'absent (pre-audio)')
+  with self.assertRaises(ValueError): obj.inspect(*args,stage='pre_audio')
+  with self.assertRaises(ValueError): obj.inspect(*args,research_db=self.archive,stage='pre_audio')
  def test_corrupt_checkpoint_fails_closed(self):
   broken=self.base/'broken.zip'; broken.write_bytes(self.archive.read_bytes()[:100])
   with self.assertRaises(ValueError):self.check(archive=broken)
