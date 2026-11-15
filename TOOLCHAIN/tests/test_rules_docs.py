@@ -570,6 +570,24 @@ class RulesDocumentation(unittest.TestCase):
         for term in ('L221, L290', 'L206, L291', 'L292–L294, L301–L303', 'L295–L300',
                      'TOOLCHAIN/RULES/thumbnail-policy.md', 'scripts/publication_step.py'):
             self.assertIn(term, section)
+        # Each named lesson must be actively routed at its gate in both entry and runbook.
+        sys.path.insert(0, str(ROOT / 'scripts'))
+        try:
+            from stage_preflight import LESSONS
+            quick_routing = (ROOT / 'docs/RUNBOOK.md').read_text(encoding='utf-8').split('## Friction quick reference', 1)[1]
+            for gate, ids in LESSONS.items():
+                row = next(line for line in section.splitlines() if f'| Gate {gate} —' in line)
+                qrow = next(line for line in quick_routing.splitlines() if line.startswith(f'**Gate {gate} —'))
+                for number in ids:
+                    self.assertIn(f'L{number}', row)
+                    self.assertIn(f'L{number}', qrow)
+            self.assertEqual(set(range(304, 324)), set().union(*(set(ids) for ids in LESSONS.values())))
+            for term in ('scripts/stage_preflight.py', '--gate', '--project', '--confirm-plan', '--release-target', 'DownSub.com', 'Sweet-Spot', 'scripts/append_lesson.py'):
+                self.assertIn(term, section)
+            for term in ('consent_sha256', 'DownSub.com', 'Sweet-Spot', 'scripts/append_lesson.py'):
+                self.assertIn(term, quick_routing)
+        finally:
+            sys.path.pop(0)
         self.assertFalse((ROOT / 'docs/ADVISOR_SKILL.md').exists())
         self.assertNotIn('docs/ADVISOR_SKILL.md', CLASSIFICATION)
         rules = (ROOT / 'docs/RULES.md').read_text(encoding='utf-8')

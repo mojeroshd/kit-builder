@@ -1,0 +1,160 @@
+#!/usr/bin/env python3
+"""Fast, offline gate-specific friction checks. Not consent, a gate, or a sandbox."""
+import argparse
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+JOURNAL = ROOT / 'TOOLCHAIN/RULES/experience-journal.jsonl'
+NATIVE = ROOT / 'TOOLCHAIN/SYSTEM/scripts/python'
+LESSONS = {
+    1: (307, 310, 312, 319, 320, 321, 322, 323),
+    2: (310, 312, 318, 320, 321),
+    3: (310, 312, 318, 321),
+    4: (304, 305, 306, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 321),
+    5: (310, 312, 318, 321),
+}
+PLACEHOLDERS = ('See mapped claims and causal roles in spec.json', 'Owner must review necessity in the stage packet')
+
+def fail(message):
+    raise ValueError(message)
+
+def local_file(p):
+    p = Path(p).absolute()
+    if any(q.is_symlink() for q in (p, *p.parents)) or not p.is_file():
+        fail('Missing or linked file: ' + str(p))
+    return p
+
+def digest(b):
+    return hashlib.sha256(b).hexdigest()
+
+def encode(d):
+    return (json.dumps(d, sort_keys=True, ensure_ascii=False, indent=2, allow_nan=False)+'\n').encode()
+
+def read(p):
+    raw = local_file(p).read_bytes()
+    if len(raw) > 2_000_000: fail('Oversized JSON evidence: ' + str(p))
+    def pairs(items):
+        result = {}
+        for k, v in items:
+            if k in result: fail('Duplicate JSON key: ' + k)
+            result[k] = v
+        return result
+    return json.loads(raw, object_pairs_hook=pairs)
+
+def check_comment(root, confirm):
+    p = local_file(root / 'FRONT/COMMENTS_PLAN.json'); d = read(p)
+    expected = d.get('consent_sha256')
+    if d.get('schema') not in ('timeledger.comments-plan.v1','timeledger.comments-plan.v2') or not re.fullmatch('[0-9a-f]{64}', str(expected)) or digest(encode({k:v for k,v in d.items() if k != 'consent_sha256'})) != expected:
+        fail('Invalid or changed comments plan; inspect and preserve evidence')
+    project = read(root / 'PROJECT.json')
+    if d.get('project_id') != project.get('authorization_origin',{}).get('project_id'):
+        fail('Comments plan belongs to a different project')
+    print('Comments plan file SHA-256:', digest(p.read_bytes()))
+    print('comments run --confirm-plan requires nested consent_sha256:', expected)
+    if confirm is not None:
+        if confirm != expected: fail('Wrong --confirm-plan: use nested consent_sha256, not outer file hash')
+        attempts = root / 'FRONT/COMMENT_ATTEMPTS.json'
+        if attempts.exists() and any(a.get('plan_sha256') == expected for a in read(attempts).get('attempts', [])):
+            fail('Plan already attempted; preserve result, do not retry')
+        out=d.get('output')
+        if not isinstance(out,str) or not out or Path(out).is_absolute() or any(x in ('','.','..') for x in out.split('/')): fail('Unsafe comment output path')
+        target=root/out
+        if any(q.is_symlink() for q in (target,*target.parents)): fail('Linked comment output path')
+        if target.exists(): fail('Comment output already exists; do not repeat')
+
+def check_draft(root, c, review_ready=False):
+    ref = c.get('front_draft')
+    if not ref:
+        if review_ready: fail('No draft available for review')
+        print('No draft yet: draft checks pending; rerun this preflight before owner review.')
+        return
+    folder = root / ref['directory']
+    if not folder.resolve().is_relative_to(root.resolve()): fail('Draft escapes project')
+    spec = read(folder / 'spec.json'); plan = read(folder / 'script.duration-plan.json')
+    packet = read(folder / 'OWNER_REVIEW_PACKET.json')
+    for name, key in [('spec.json','spec_sha256'),('script.md','script_sha256'),('script.duration-plan.json','duration_plan_sha256'),('RETENTION_REPORT.json','report_sha256')]:
+        if digest(local_file(folder / name).read_bytes()) != ref.get(key): fail('Stale draft binding: '+name)
+    if any(packet.get('bindings',{}).get(k) != ref.get(k) for k in ('spec_sha256','script_sha256','duration_plan_sha256','report_sha256','ledger_sha256')):
+        fail('Owner packet does not bind current draft and plan')
+    if any(not isinstance(x,dict) or any(x.get(k) in PLACEHOLDERS for k in ('new_understanding','loss_if_removed')) for x in plan.get('sections',[])):
+        fail('Duration plan has native placeholders: author and bind a new revision before review')
+    rows = [r for b in spec.get('beats',[]) for chunk in b.get('chunks',[]) for r in chunk]
+    paid = spec.get('editorial',{}).get('spine',{}).get('who_paid',{}).get('sentence_id')
+    target = next((r.get('text','') for r in rows if r.get('sentence_id') == paid), '')
+    if not re.search(r'\b(pay|paid|payments?|payer|buyer|buyers|buy|bought|purchase|purchases|purchaser|taxpayer|taxpayers)\b', target, re.I):
+        fail('who_paid pointer lacks an apparent payer/payment cue; correct or independently inspect the target')
+    sys.path.insert(0, str(NATIVE))
+    import adaptive_duration, front_text
+    native = adaptive_duration.validate(folder / 'script.md')
+    _, _, _, _, native_rows = front_text.current(root)
+    if review_ready and c.get('front_gate_model') == 'v31':
+        from v31_gate_receipts import _shot_content, number_readings
+        visual = local_file(root/'DRAFT_SCRIPT_v2.md').read_bytes()
+        shots = _shot_content(native_rows, visual)
+        epoch = digest(local_file(root/'.front-runtime/EPOCH.json').read_bytes())
+        if (packet.get('v31_shots') != shots or packet.get('v31_shots_sha256') != digest(encode(shots))
+            or packet.get('v31_visual_draft_sha256') != digest(visual)
+            or packet.get('v31_number_readings') != number_readings(native_rows)
+            or packet.get('v31_review_epoch_sha256') != epoch
+            or packet.get('v31_actions') != ['text-lock','free-tier-synthesis','free-tier-asr']):
+            fail('Missing or stale v3.1 shot packet; prepare and verify current review packet')
+    from audioflow.spoken import convert
+    unresolved = [(r['sentence_id'],convert(r['text'])['unknown']) for r in rows if convert(r['text'])['unknown']]
+    if unresolved: fail('Unresolved spoken-number/date forms: '+str(unresolved[:3]))
+    print('Draft bindings and authored-plan structural checks pass; semantic/independent review remains required.')
+    print('who_paid:',paid,'—',target)
+    print('Duration plan SHA-256:',native['plan_sha256'])
+
+def run(a):
+    print('Gate', a.gate, '| repository:', ROOT, '| cwd:', Path.cwd().resolve())
+    print('Workspace /data resolves to:', Path('/data').resolve())
+    base = os.environ.get('PYTHONUSERBASE')
+    if base and not Path(base).is_dir(): fail('PYTHONUSERBASE directory missing: '+base)
+    print('PYTHONUSERBASE:',base or '(unset; use /data/journal-python if already installed and applicable)')
+    print('Tests: typer='+str(bool(importlib.util.find_spec('typer')))+', langdetect='+str(bool(importlib.util.find_spec('langdetect'))))
+    if a.check_tests and not all(importlib.util.find_spec(n) for n in ('typer','langdetect')): fail('Test dependencies missing in this interpreter; verify PYTHONUSERBASE/worktree link')
+    if a.confirm_plan and (a.gate != 1 or not a.project): fail('--confirm-plan requires Gate 1 and --project')
+    if (a.run_key or a.project_id) and not a.project: fail('Expected project identity requires --project')
+    if a.review_ready and (a.gate != 2 or not a.project): fail('--review-ready requires Gate 2 and --project')
+    if a.release_target:
+        if not re.fullmatch('[0-9a-f]{40}', a.release_target): fail('Release target must be a full lowercase 40-character commit SHA')
+        v = subprocess.run(['git','cat-file','-e',a.release_target+'^{commit}'],cwd=ROOT,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        if v.returncode: fail('Release target is not a locally present commit')
+        print('Local release target exists; separately verify exact remote commit, privacy and absent release before creation.')
+    if a.project:
+        raw = Path(a.project).absolute()
+        if any(q.is_symlink() for q in (raw,*raw.parents)) or not raw.is_dir(): fail('Missing or linked project path: '+str(raw))
+        root = raw.resolve(); print('Project:',root)
+        c = read(root/'PROJECT.json')
+        if a.run_key and c.get('run_key') != a.run_key: fail('Project run key does not match expected identity')
+        if a.project_id and c.get('authorization_origin',{}).get('project_id') != a.project_id: fail('Project ID does not match expected identity')
+        print('Run key:',c.get('run_key','UNKNOWN'),'| project ID:',c.get('authorization_origin',{}).get('project_id','UNKNOWN'))
+        if a.gate==1 and (root/'FRONT/COMMENTS_PLAN.json').is_file(): check_comment(root,a.confirm_plan)
+        elif a.confirm_plan: fail('Active comment plan is missing')
+        if a.gate==2: check_draft(root,c,a.review_ready)
+    else: print('Project-specific checks NOT RUN; supply --project before project operations.')
+    ids = set(LESSONS[a.gate]); found = set()
+    with JOURNAL.open(encoding='utf-8') as f:
+        for line in f:
+            d=json.loads(line); m=re.fullmatch(r'L(\d+)',str(d.get('id','')))
+            if m and int(m.group(1)) in ids:
+                found.add(int(m.group(1))); print(d['id']+': '+d['symptom']+' Remedy: '+d['tested_remedy'])
+    if found != ids: fail('Required journal lessons missing: '+str(sorted(ids-found)))
+    print('Standing: Sweet-Spot gates and recorded real consent apply; no retries or fabricated approvals.')
+    if a.gate==1: print('Owner subtitle provenance: --retrieval-method "DownSub.com (owner-declared)" --original-download-date "unknown (owner-stated)"; use actual UTC supply date per file; a more specific owner-stated date wins.')
+    if a.gate==2: print('For spoken converter use month-day-year dates when ISO produces unresolved forms; retain and review date-style advisories. Author and bind plan; independent B review remains required.')
+    if a.gate in (3,4,5): print('Private releases: --target needs the full 40-character SHA; verify remote target and downloads. Existing rights, owner gates and hash-bound receipts still apply.')
+    print('Preflight is diagnostic only: it neither authorizes nor intercepts later commands.')
+
+def main(argv=None):
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--gate',type=int,choices=range(1,6),required=True);p.add_argument('--project');p.add_argument('--run-key');p.add_argument('--project-id');p.add_argument('--confirm-plan');p.add_argument('--release-target');p.add_argument('--check-tests',action='store_true');p.add_argument('--review-ready',action='store_true');a=p.parse_args(argv)
+    try: run(a);return 0
+    except (ValueError,OSError,KeyError,TypeError,json.JSONDecodeError) as e: print('BLOCKED:',str(e),file=sys.stderr);return 2
+if __name__=='__main__': sys.exit(main())

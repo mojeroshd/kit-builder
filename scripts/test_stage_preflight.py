@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""Offline regressions: gate routing, preflight traps and immutable plan binding."""
+import contextlib, copy, hashlib, io, json, os, subprocess, sys, tempfile, unittest
+from pathlib import Path
+from unittest.mock import patch
+ROOT=Path(__file__).resolve().parents[1]
+sys.path[:0]=[str(ROOT/'scripts'),str(ROOT/'TOOLCHAIN/SYSTEM/scripts/python'),str(ROOT/'TOOLCHAIN/tests')]
+import stage_preflight as P, prepare_authored_draft as B
+import front_common as C, front_text as T, front_safety as S, adaptive_duration as D, script_locks as L
+import test_front_milestone2 as M
+
+class Preflight(unittest.TestCase):
+ def setUp(self):
+  self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.root=Path(self.tmp.name)/'project';self.root.mkdir();(self.root/'FRONT').mkdir();(self.root/'PROJECT.json').write_bytes(C.encode({'authorization_origin':{'project_id':'fixture'},'run_key':'fixture'}))
+ def plan(self):
+  x={'schema':'timeledger.comments-plan.v2','project_id':'fixture','output':'research/output','retries':0};x['consent_sha256']=C.sha(C.encode(x));(self.root/'FRONT/COMMENTS_PLAN.json').write_bytes(C.encode(x));return x
+ def test_routing_includes_all_recent_lessons(self):
+  self.assertEqual(set(range(304,324)),set().union(*(set(v) for v in P.LESSONS.values())))
+  for gate in range(1,6):
+   r=subprocess.run([sys.executable,'-B',str(ROOT/'scripts/stage_preflight.py'),'--gate',str(gate)],capture_output=True,text=True,timeout=1)
+   self.assertEqual(r.returncode,0,r.stderr);self.assertIn('nor intercepts',r.stdout)
+ def test_nested_plan_confirm_is_distinct_from_outer_file_hash(self):
+  x=self.plan();path=self.root/'FRONT/COMMENTS_PLAN.json';outer=hashlib.sha256(path.read_bytes()).hexdigest()
+  with contextlib.redirect_stdout(io.StringIO()):
+   P.check_comment(self.root,x['consent_sha256'])
+   with self.assertRaisesRegex(ValueError,'Wrong --confirm-plan'):P.check_comment(self.root,outer)
+ def test_tamper_prior_attempt_and_existing_output_block(self):
+  x=self.plan(); path=self.root/'FRONT/COMMENTS_PLAN.json'; bad=dict(x,retries=1);path.write_bytes(C.encode(bad))
+  with self.assertRaisesRegex(ValueError,'changed comments plan'):P.check_comment(self.root,x['consent_sha256'])
+  path.write_bytes(C.encode(x)); (self.root/'FRONT/COMMENT_ATTEMPTS.json').write_bytes(C.encode({'attempts':[{'plan_sha256':x['consent_sha256']}]}))
+  with contextlib.redirect_stdout(io.StringIO()),self.assertRaisesRegex(ValueError,'already attempted'):P.check_comment(self.root,x['consent_sha256'])
+  (self.root/'FRONT/COMMENT_ATTEMPTS.json').unlink(); (self.root/'research/output').mkdir(parents=True)
+  with contextlib.redirect_stdout(io.StringIO()),self.assertRaisesRegex(ValueError,'output already exists'):P.check_comment(self.root,x['consent_sha256'])
+ def test_target_identity_and_bad_environment_fail_closed(self):
+  for flags in (['--gate','1','--project',str(self.root),'--run-key','other'],['--gate','4','--release-target','abc123'],['--gate','1','--confirm-plan','a'*64]):
+   r=subprocess.run([sys.executable,'-B',str(ROOT/'scripts/stage_preflight.py'),*flags],capture_output=True,text=True);self.assertEqual(r.returncode,2,(flags,r.stdout,r.stderr))
+  with patch.dict(os.environ,{'PYTHONUSERBASE':str(self.root/'absent')}),self.assertRaisesRegex(ValueError,'directory missing'):
+   P.run(type('A',(),{'gate':1,'check_tests':False,'project':None,'confirm_plan':None,'release_target':None,'run_key':None,'project_id':None,'review_ready':False})())
+ def test_symlink_project_refused(self):
+  link=self.root.parent/'link';link.symlink_to(self.root,target_is_directory=True)
+  r=subprocess.run([sys.executable,'-B',str(ROOT/'scripts/stage_preflight.py'),'--gate','1','--project',str(link)],capture_output=True,text=True);self.assertEqual(r.returncode,2)
+
+class AuthoredPlan(unittest.TestCase):
+ def setUp(self):
+  self.f=M.FrontM2('runTest');self.f.setUp();self.addCleanup(self.f.doCleanups);self.f.ledger();S.consent(self.f.root,'TEST ONLY','TEST ONLY',0)
+  spec=M.draft_spec();T.draft(self.f.root,self.f.file('old.json',spec));self.original=(self.f.root/'FRONT/draft-r1/spec.json').read_bytes()
+  spec['revision']='r2';self.spec=spec;self.specfile=self.f.file('new.json',spec)
+  raw,_,_=T.render(spec,C.project(self.f.root)['run_key']);s=self.f.base/'script.md';s.write_bytes(raw);parsed=D.parser().read_script(s);P0=D.parser()
+  rows=[{'beat_id':b['id'],'spoken_words':sum(P0.count_words(ch['text']) for ch in b['chunks']),'question':'Fixture question','new_understanding':'Fixture understanding','loss_if_removed':'Fixture loss','nonoverlap_hold_seconds':0,'hold_purpose':''} for b in parsed.beats]
+  n=sum(r['spoken_words'] for r in rows)/138*60
+  self.plan={'schema':D.SCHEMA,'policy':D.POLICY,'script_content_sha256':L.content_sha(s),'spoken_sha256':P0.spoken_fingerprint(parsed),'audience_promise':'Fixture promise','causal_answer':'Fixture answer','evidence_boundary':'Fixture only','runtime_reason':'Fixture only','scope_split_decision':'Fixture only','limitations':'Fixture only','position':'shorter' if n<540 else 'longer' if n>600 else 'reference','pacing':{'wpm_min':138,'wpm_max':138,'basis':'Fixture assumption','time_stretch':False,'padding':False},'sections':rows,'ending_seconds':0,'ending_purpose':'','editorial_checks':{'compression_loss':'Fixture','redundancy_removed':'Fixture','visual_vs_spoken':'Fixture'}}
+ def make(self,plan=None,spec=None):
+  return B.prepare(self.f.root,self.f.file('new.json',spec or self.spec),self.f.file('plan.json',plan or self.plan))
+ def test_authored_binding_is_new_and_has_no_approval(self):
+  with patch.object(B.R,'require_research',return_value={'synthetic':True}):r=self.make()
+  self.assertEqual(r['directory'],'FRONT/draft-r2');self.assertEqual(self.original,(self.f.root/'FRONT/draft-r1/spec.json').read_bytes());c=C.project(self.f.root);T.current(self.f.root)
+  with contextlib.redirect_stdout(io.StringIO()):P.check_draft(self.f.root,c)
+  self.assertNotIn('front_review',c);self.assertFalse((self.f.root/'FRONT/draft-r2/script.text-lock.json').exists());self.assertEqual(C.load(self.f.root/'FRONT/draft-r2/OWNER_REVIEW_PACKET.json')['bindings']['duration_plan_sha256'],c['front_draft']['duration_plan_sha256'])
+  with patch.object(B.R,'require_research',return_value={'synthetic':True}),self.assertRaisesRegex(ValueError,'never overwrite'):self.make()
+ def test_stale_plan_and_placeholder_fail_without_revision(self):
+  for key,value in [('script_content_sha256','0'*64),('new_understanding',P.PLACEHOLDERS[0])]:
+   d=copy.deepcopy(self.plan)
+   if key=='new_understanding':d['sections'][0][key]=value
+   else:d[key]=value
+   with patch.object(B.R,'require_research',return_value={'synthetic':True}),self.assertRaises(ValueError):self.make(plan=d)
+   self.assertFalse((self.f.root/'FRONT/draft-r2').exists())
+ def test_wrong_payer_fails(self):
+  bad=copy.deepcopy(self.spec);bad['beats'][0]['chunks'][0][0]['text']='The asset was fragile while liquidity remained limited.'
+  with patch.object(B.R,'require_research',return_value={'synthetic':True}),self.assertRaisesRegex(ValueError,'Payer pointer'):self.make(spec=bad)
+ def test_active_native_placeholder_detected(self):
+  with contextlib.redirect_stdout(io.StringIO()),self.assertRaisesRegex(ValueError,'placeholders'):P.check_draft(self.f.root,C.project(self.f.root))
+if __name__=='__main__':unittest.main()

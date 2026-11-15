@@ -511,6 +511,18 @@ Deliver your entire answer, including the Persian summary, inside one single pla
 
 ## Friction quick reference
 
+Run the [mandatory gate preflight](../scripts/stage_preflight.py) as the first command before each gate, as specified in [AGENTS.md](../AGENTS.md); supply the canonical existing project path and expected run identity when available. It only checks the inputs it sees and cannot intercept later commands; passing it does not approve a gate. Read the gate-specific journal entries it prints before acting. After errors or workarounds, record the evidence and remedy in the friction log and use `scripts/append_lesson.py` for a durable, evidenced lesson; do not invent independent review.
+
+**Gate 1 — topic/research:** L307 exact owner message/reference; L310 project-bound restore; L312 handoff cap; L319 distinct supply dates; L320 exact quantity strings; L321 preserved patches; L322 fresh unaccepted packet epoch; L323 nested `consent_sha256` is `comments run --confirm-plan`, not the outer file digest. Invoke preflight with `--confirm-plan` immediately before that command; it rejects changed or already-attempted plans. Apply the standing [DownSub.com](DECISIONS.md#2026-11-15--standing-subtitle-provenance-and-1837-gate-2-preparation) declaration, preserving real per-file UTC supply dates and more specific owner-stated acquisition dates.
+
+**Gate 2 — script:** L310 restore; L312 handoff cap; L318 full release target; L320 quantities; L321 history. Rerun preflight on the actual draft with `--review-ready` before review: placeholder plans, unresolved spoken numbers and unsupported payer pointers stop this diagnostic. A cue is not semantic proof. Month-day-year may avoid the converter's unresolved ISO form even when front_text advises ISO; review, do not suppress, advisories. Author the actual-script plan and bind a NEW revision with `python3 -B scripts/prepare_authored_draft.py --project "$PROJECT" --spec "$DRAFT_SPEC" --plan "$AUTHORED_PLAN"`; then run native `front v31-shots` and `--review-ready`. Never rewrite existing draft artifacts. Independent B review and Text Lock remain actual owner decisions.
+
+**Gate 3 — audio/listening:** L310 project/consent/checkpoint identity; L312 handoff cap; L318 full 40-character release target; L321 archive history. Verify real source-bound receipts, no retry after provider failure, and actual independent plan audit before new audio.
+
+**Gate 4 — Studio:** L304 actor order, L305 word onset, L306 verified dependency links, L308 PDF geometry, L309 caption fixture, L310 restore, L311 full context/real trigger, L312 handoff cap, L313 hidden DOM inventory, L314 camera observations, L315 background motion, L316 glyph ink, L317 measured text fit, L318 full release SHA, L321 archive history. Sample-specific approvals do not authorize full render.
+
+**Gate 5 — final package:** L310 identity/checkpoint, L312 handoff cap, L318 release SHA, L321 exact archival patches. Verify private release and downloaded hashes; do not imply publication. Across all five gates apply the standing [Sweet-Spot](DECISIONS.md#2026-11-14--sweet-spot--optimum-workflow-simplification) decision without bypassing actual owner gates.
+
 - Missing research inputs or packet after sandbox rollback: restore a hash-verified private checkpoint; never reconstruct owner evidence (L60/L200; friction 113).
 - Owner transcript date is not original download date: use actual supply date and declared method (L221; friction 112).
 - Source mismatch after review: bind corrected source and use the supported rebind/review flow, not transferred approval (L222; friction 119).
