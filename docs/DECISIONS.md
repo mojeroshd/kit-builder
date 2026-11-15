@@ -437,3 +437,9 @@ For this 1837 Gate 2 packet merge only, the owner waives legacy `check.py text`,
 Source: [owner directive in Issue #1](https://github.com/mojeroshd/kit-builder/issues/1). The owner asks that acquired experiences be durably recorded and actively used by following agents instead of being stored unused, and that recurring trial-and-error by stage be identified for focused surgery. Scope: gate-specific lesson routing and offline diagnostics; existing consent, independent review, producer fingerprints, and actual owner gates remain in force. The directive is not Text Lock approval.
 
 > تمام موارد و تجربیاتی که بدست میاریم رو برای همیشه تثبیت کن که دفعات بعد حتما رعایت بشه نه فقط ذخیره بشن بلااستفاده بمونن. ایجنت‌ها جوری تنظیم بشن که تجربیاتشون رو ثبت کنن و حتما ایجنت بعدی از تجربیات اول ایجنت قبلی استفاده کنه نه اینکه از اول آزمون و خطا کنه. از ایجنت‌ها بپرسیم کجاها در کدوم مراحل اشتباه زیاد میکنن تا به نتیجه درست برسن. این طوری میتونیم اون بخش‌ها رو جراحی کنیم اگر لازم باشه.
+
+## 2026-11-15 — Real Episode 2 Gate 2 decision on corrected E2_R5
+
+Source: [owner decision in Issue #1](https://github.com/mojeroshd/kit-builder/issues/1), reported at 2026-11-15 16:38 Asia/Tehran. The owner binds this decision to private Gate 2 packet ZIP SHA-256 `ad5ab38ccf9a4b5f9c9539ff47b42449f21615825954badd4523b34bdce9e0d4` and native packet SHA-256 `88d186e6657ef295d3f1da615a929490e6a753c12b8bca345e1fe25064c7324d`, containing script `d0ee6916b2dbc5592a18787dcf1c5bd2b0691100f06fead445aa7200005da5b3` and plan `9e1415352d6bfb3fadcc3f3ef68277ef81148c65ba288e64c3c6ef2726eb1db1`. The task states the scope is Text Lock of those exact bytes and the packet's listed free-tier synthesis and ASR within code caps; no paid service or public publication. Gate 3 listening acceptance is not included. Exact owner message:
+
+> متن R5 رو تأیید می‌کنم (Text Lock)
