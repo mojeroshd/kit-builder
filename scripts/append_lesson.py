@@ -189,12 +189,39 @@ def atomic_write(path, raw):
             os.unlink(tmp)
 
 
-def append(input_path):
-    require(not git('status', '--porcelain', '--untracked-files=all').strip(), 'Refusing unrelated tracked, staged or untracked changes')
+def read_input(input_path):
     source = Path(input_path).resolve(strict=True)
     require(not source.is_relative_to(ROOT), 'Input JSON must be outside the repository')
     incoming = load_json(source.read_bytes())
     require(isinstance(incoming, list) and bool(incoming), 'Input must be a nonempty JSON array')
+    return incoming
+
+
+def rebind_entries(specs):
+    entries = []
+    cache = {}
+    for spec in specs:
+        require(isinstance(spec, dict) and set(spec) <= {'source_commit', 'id', 'applicability_append'} and {'source_commit', 'id'} <= set(spec), 'Invalid rebind spec')
+        commit, lesson_id = spec['source_commit'], spec['id']
+        require(isinstance(commit, str) and re.fullmatch(r'[0-9a-f]{40}', commit), 'Rebind requires a full source commit SHA')
+        require(isinstance(lesson_id, str) and re.fullmatch(r'L\d+', lesson_id), 'Invalid source lesson ID')
+        if commit not in cache:
+            _, (prior, _) = verify_commit(commit)
+            cache[commit] = journal_rows(object_bytes(commit, JOURNAL))[prior:]
+        found = [x for x in cache[commit] if x['id'] == lesson_id]
+        require(len(found) == 1, 'Lesson was not appended in source commit: ' + lesson_id)
+        entry = {k: v for k, v in found[0].items() if k != 'id'}
+        if 'applicability_append' in spec:
+            extra = spec['applicability_append']
+            require(isinstance(extra, str) and extra.strip(), 'Invalid applicability addition')
+            entry['applicability_conditions'] += ' ' + extra.strip()
+        validate_new(entry)
+        entries.append(entry)
+    return entries
+
+
+def append_entries(incoming):
+    require(not git('status', '--porcelain', '--untracked-files=all').strip(), 'Refusing unrelated tracked, staged or untracked changes')
     old = {n: (ROOT / n).read_bytes() for n in OUTPUTS}
     check_unknown_hash_references(old)
     existing = journal_rows(old[JOURNAL]); sequence = next_id(existing)
@@ -227,11 +254,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='command', required=True)
     a = commands.add_parser('append'); a.add_argument('--input', required=True)
+    r = commands.add_parser('rebind'); r.add_argument('--input', required=True)
     v = commands.add_parser('verify'); v.add_argument('--commit', required=True)
     commands.add_parser('verify-history')
     args = parser.parse_args()
     if args.command == 'append':
-        append(args.input)
+        append_entries(read_input(args.input))
+    elif args.command == 'rebind':
+        append_entries(rebind_entries(read_input(args.input)))
     elif args.command == 'verify':
         identity, (prior, added) = verify_commit(args.commit)
         print('append-only proof: PASS; commit=%s previous_entries=%d added=%d' % (identity, prior, added))
