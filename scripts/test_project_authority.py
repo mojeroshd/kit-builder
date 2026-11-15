@@ -26,8 +26,8 @@ class AuthorityTests(unittest.TestCase):
   self.payload={'schema':'ledger.owner-authorization.v1','run_key':c['run_key'],'scope':'final-render-consent','artifact_sha256':'a'*64,'record_sha256':'b'*64,'source_inventory_sha256':'c'*64}
   self.proof=C.make(self.payload,self.root,'current-chat:fixture-test-only')
   self.routes=['python3 -B TOOLCHAIN/run.py front v31-shots "$PROJECT"']
- def check(self,root=None,archive=None,decision=None,routes=None,proof=None,payload=None):
-  return ProjectAuthority(root or self.root).inspect(proof or self.proof,payload or self.payload,decision or self.decision,archive or self.archive,self.routes if routes is None else routes)
+ def check(self,root=None,archive=None,decision=None,routes=None,proof=None,payload=None,research_db=None):
+  return ProjectAuthority(root or self.root).inspect(proof or self.proof,payload or self.payload,decision or self.decision,archive or self.archive,self.routes if routes is None else routes,research_db=research_db)
  def test_relocated_and_restored(self):
   moved=self.base/'moved';shutil.copytree(self.root,moved)
   self.assertEqual(self.check(moved)['checkpoint']['master'],'verified')
@@ -48,6 +48,14 @@ class AuthorityTests(unittest.TestCase):
  def test_corrupt_checkpoint_fails_closed(self):
   broken=self.base/'broken.zip'; broken.write_bytes(self.archive.read_bytes()[:100])
   with self.assertRaises(ValueError):self.check(archive=broken)
+ def test_detached_research_archive_required_and_hash_bound(self):
+  (self.root/'research.db').write_bytes(b'TEST ONLY database bytes')
+  result=S.create(self.root,'manual'); archive=Path(result['zip'])
+  db=archive.parent/result['research_archive']['filename']
+  with self.assertRaises(ValueError):self.check(archive=archive)
+  wrong=self.base/'wrong-db.zip';wrong.write_bytes(b'wrong')
+  with self.assertRaises(ValueError):self.check(archive=archive,research_db=wrong)
+  self.assertEqual(self.check(archive=archive,research_db=db)['checkpoint']['research_db_files'],1)
  def test_scoped_grants_not_operations(self):
   S.restore_check_consent(self.root,'TEST ONLY','fixture:restore')
   with self.assertRaises(ValueError):self.check()
