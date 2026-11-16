@@ -333,3 +333,7 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L327 (phase1,sandbox,dependencies,testing,documentation): An active test preflight passed with an untracked FRONT_FAILURES.jsonl while the default runner's clean child environment lacked pytest and other test dependencies.
 - L328 (phase1,checkpoint,consent,route,testing): Pre-audio review checkpoints were rejected by ProjectAuthority solely because a recognized narration master had not yet been created (friction 236).
 - L329 (phase1,review,consent,epoch): A substantive positive Gate 2 owner message returned native FAIL, and a restored epoch produced a different review packet hash.
+- L330 (studio,planning,document,gate4): A one-line PDF fragment or isolated numeric cell can pass character and ink checks while the intended clause is only partly highlighted and PaperEvidence transformOrigin shifts.
+- L331 (studio,planning,geometry,diversity,resolution,gate4): Pre-render samples churn when rotated evidence leaves safe bounds, four-shot layouts repeat, or source images cannot support the planned push and owner atmosphere is cropped.
+- L332 (studio,motion,commercial-documentary,gate4): PowerPoint-like freezes, flat staging and cluttered concurrent subjects undermine commercial documentary motion.
+- L333 (advisor,phase1,review,fixtures,checkpoint,gate2): Invented fixture labels, author-as-independent reviewer, pre-audio authority refusals and restored review epochs cause avoidable review churn.
