@@ -81,10 +81,10 @@ class Preflight(unittest.TestCase):
  def test_preflight_and_runner_share_isolated_child_environment(self):
   self.assertIs(P.child_test_environment,F.child_test_environment)
   scratch=Path(self.tmp.name)/'child';scratch.mkdir()
-  parent={'PATH':os.environ.get('PATH',''),'PYTHONPATH':'poison','PYTHONUSERBASE':'/outside','XDG_CACHE_HOME':'/outside','YOUTUBE_COOKIE':'secret','SERVICE_API_KEY':'secret','SERVICE_ACCESS_TOKEN':'secret'}
+  parent={'PATH':os.environ.get('PATH',''),'PYTHONPATH':'poison','PYTHONUSERBASE':'/outside','XDG_CACHE_HOME':'/outside','YOUTUBE_COOKIE':'secret','SERVICE_API_KEY':'secret','SERVICE_ACCESS_TOKEN':'secret','GH_TOKEN':'secret','SERVICE_PASSWORD':'secret'}
   env=P.child_test_environment(ROOT/'TOOLCHAIN',scratch,parent)
   self.assertEqual(env,F.child_test_environment(ROOT/'TOOLCHAIN',scratch,parent))
-  self.assertNotIn('poison',env['PYTHONPATH']);self.assertNotIn('SERVICE_API_KEY',env);self.assertNotIn('SERVICE_ACCESS_TOKEN',env);self.assertNotIn('YOUTUBE_COOKIE',env)
+  self.assertNotIn('poison',env['PYTHONPATH']);self.assertNotIn('SERVICE_API_KEY',env);self.assertNotIn('SERVICE_ACCESS_TOKEN',env);self.assertNotIn('YOUTUBE_COOKIE',env);self.assertNotIn('GH_TOKEN',env);self.assertNotIn('SERVICE_PASSWORD',env)
   self.assertTrue(Path(env['PYTHONUSERBASE']).is_relative_to(scratch));self.assertTrue(Path(env['XDG_CACHE_HOME']).is_relative_to(scratch))
   probe=subprocess.run([sys.executable,'-B','-c',"import socket; socket.create_connection(('example.com',80))"],env=env,capture_output=True,text=True,timeout=5)
   self.assertNotEqual(probe.returncode,0);self.assertIn('forbid network',probe.stderr)

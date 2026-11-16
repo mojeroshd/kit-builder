@@ -13,7 +13,7 @@ def child_test_environment(toolchain, scratch, environ=None, dependency_dir=None
     scratch.mkdir(parents=True, exist_ok=True)
     (scratch / 'sitecustomize.py').write_text(NETWORK_GUARD)
     env = {k: v for k, v in (os.environ if environ is None else environ).items()
-           if not any(s in k.upper() for s in ('API_KEY', 'ACCESS_TOKEN', 'YOUTUBE_COOKIE', 'YOUTUBE_PO_TOKEN', 'YOUTUBE_VISITOR_DATA'))}
+           if not any(s in k.upper() for s in ('API_KEY', 'TOKEN', 'PASSWORD', 'SECRET', 'AUTH', 'YOUTUBE_COOKIE', 'YOUTUBE_VISITOR_DATA'))}
     deps = Path(dependency_dir) if dependency_dir is not None else toolchain.parent / 'test-deps'
     paths = [scratch, deps, toolchain, toolchain/'tests', toolchain/'SYSTEM/scripts/python',
              toolchain/'SYSTEM/scripts/python/production', toolchain/'.front-work/AI1_Research_Agent/TOOLS/youtube-outlier-research-v1.10.1/src']
