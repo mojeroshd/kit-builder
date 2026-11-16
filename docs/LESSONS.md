@@ -337,3 +337,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L331 (studio,planning,geometry,diversity,resolution,gate4): Pre-render samples churn when rotated evidence leaves safe bounds, four-shot layouts repeat, or source images cannot support the planned push and owner atmosphere is cropped.
 - L332 (studio,motion,commercial-documentary,gate4): PowerPoint-like freezes, flat staging and cluttered concurrent subjects undermine commercial documentary motion.
 - L333 (advisor,phase1,review,fixtures,checkpoint,gate2): Invented fixture labels, author-as-independent reviewer, pre-audio authority refusals and restored review epochs cause avoidable review churn.
+- L334 (testing,sandbox,dependencies): Test preflight inherited user-site and cache paths and omitted the runner network guard; inherited GH_TOKEN and password variables could reach test children.
