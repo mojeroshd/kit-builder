@@ -11,6 +11,10 @@ import shutil
 import stat
 import subprocess
 import sys
+import tempfile
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "TOOLCHAIN/SYSTEM/scripts/python"))
+from front_test_environment import probe_python_dependencies
 
 REPOS = {'kit-builder': 'https://github.com/mojeroshd/kit-builder.git',
          'studio': 'https://github.com/mojeroshd/studio.git'}
@@ -168,15 +172,9 @@ def installed_marker(directory, spec):
 def verify_dependencies(python, node_modules, req):
     expected = [line.strip() for line in req.read_text().splitlines()
                 if line.strip() and not line.lstrip().startswith('#')] + list(PY_EXTRAS)
-    check = ('import importlib.metadata as m,json,sys,pathlib; '
-             'root=pathlib.Path(sys.argv[1]).resolve(); '
-             'specs=json.loads(sys.argv[2]); '
-             '[(lambda d,v: (_ for _ in ()).throw(ValueError(d.metadata["Name"]+" version/location mismatch")) '
-             'if d.version!=v or pathlib.Path(d.locate_file("" )).resolve()!=root else None)'
-             '(m.distribution(s.split("==")[0]),s.split("==")[1]) for s in specs]; '
-             'import requests,typer,langdetect,dotenv,yaml,pytest,responses,PIL,numpy,cv2')
-    env = dict(os.environ, PYTHONPATH=str(python), PYTHONDONTWRITEBYTECODE='1')
-    command([sys.executable, '-B', '-c', check, str(python), json.dumps(expected)], env=env)
+    with tempfile.TemporaryDirectory(prefix='bootstrap-python-probe-') as td:
+        result = probe_python_dependencies(req.parents[3], Path(td), dependency_dir=python, expected=expected)
+    require(result.returncode == 0, 'Python dependency version, location or import verification failed')
     require((node_modules / '.bin/remotion').exists(), 'Remotion installation missing')
     browser = node_modules / '.remotion/chrome-headless-shell/linux64/chrome-headless-shell-linux64/headless_shell'
     require(browser.is_file() and os.access(browser, os.X_OK), 'Remotion browser missing')

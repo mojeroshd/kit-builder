@@ -15,7 +15,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'TOOLCHAIN/SYSTEM/scripts/python'))
 import front_common as C, front_text as T, front_safety as S, front_research as R
 from v31_gate_receipts import private_project
-from stage_preflight import PLACEHOLDERS
+from authored_draft_policy import PLACEHOLDERS, validate_authored_policy
 
 def prepare(project_path,spec_path,plan_path):
     root=private_project(project_path);c=C.project(root)
@@ -28,9 +28,7 @@ def prepare(project_path,spec_path,plan_path):
     raw,rows,changes=T.render(spec,c['run_key'])
     C.require(not changes,'Input must match native narration exactly; fix mechanical changes in spec')
     spine=spec.get('editorial',{}).get('spine',{}).get('who_paid',{}).get('sentence_id')
-    target_text=next((x['text'] for x in rows if x['sentence_id']==spine),'')
-    C.require(bool(re.search(r'\b(pay|paid|payments?|payer|buyer|buyers|buy|bought|purchase|purchases|purchaser|taxpayer|taxpayers)\b',target_text,re.I)), 'Payer pointer needs apparent payer/payment cue; not proof of meaning')
-    C.require(isinstance(plan.get('sections'),list) and all(isinstance(x,dict) and all(x.get(k) not in PLACEHOLDERS for k in ('new_understanding','loss_if_removed')) for x in plan['sections']), 'Authored plan must not use native placeholders')
+    validate_authored_policy(rows, spine, plan)
     report=T.assess(root,c,spec,raw,rows)
     with tempfile.TemporaryDirectory(prefix='authored-plan-') as td:
         script=Path(td)/'script.md';script.write_bytes(raw);script.with_suffix('.duration-plan.json').write_bytes(C.encode(plan));native=T.duration_preflight(script)

@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 JOURNAL = ROOT / 'TOOLCHAIN/RULES/experience-journal.jsonl'
@@ -20,7 +21,9 @@ LESSONS = {
     4: (304, 305, 306, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 321),
     5: (310, 312, 318, 321),
 }
-PLACEHOLDERS = ('See mapped claims and causal roles in spec.json', 'Owner must review necessity in the stage packet')
+sys.path.insert(0, str(NATIVE))
+from authored_draft_policy import PLACEHOLDERS, validate_authored_policy
+from front_test_environment import child_test_environment, probe_python_dependencies
 
 # New lessons beyond the explicit reviewed routing are always surfaced by their
 # stage tags. Unknown/ambiguous tags go to every gate rather than being lost.
@@ -103,13 +106,10 @@ def check_draft(root, c, review_ready=False):
         if digest(local_file(folder / name).read_bytes()) != ref.get(key): fail('Stale draft binding: '+name)
     if any(packet.get('bindings',{}).get(k) != ref.get(k) for k in ('spec_sha256','script_sha256','duration_plan_sha256','report_sha256','ledger_sha256')):
         fail('Owner packet does not bind current draft and plan')
-    if any(not isinstance(x,dict) or any(x.get(k) in PLACEHOLDERS for k in ('new_understanding','loss_if_removed')) for x in plan.get('sections',[])):
-        fail('Duration plan has native placeholders: author and bind a new revision before review')
     rows = [r for b in spec.get('beats',[]) for chunk in b.get('chunks',[]) for r in chunk]
     paid = spec.get('editorial',{}).get('spine',{}).get('who_paid',{}).get('sentence_id')
+    validate_authored_policy(rows, paid, plan)
     target = next((r.get('text','') for r in rows if r.get('sentence_id') == paid), '')
-    if not re.search(r'\b(pay|paid|payments?|payer|buyer|buyers|buy|bought|purchase|purchases|purchaser|taxpayer|taxpayers)\b', target, re.I):
-        fail('who_paid pointer lacks an apparent payer/payment cue; correct or independently inspect the target')
     sys.path.insert(0, str(NATIVE))
     import adaptive_duration, front_text
     native = adaptive_duration.validate(folder / 'script.md')
@@ -145,14 +145,9 @@ def check_test_environment(check_tests):
     if deps.is_symlink() and not deps.is_dir(): fail('broken test-deps symlink; restore the sandbox dependency binding before tests')
     if deps.exists() and not deps.is_dir(): fail('test-deps is not a directory; inspect and preserve it before tests')
     print('test-deps:', ('symlink to '+str(deps.resolve()) if deps.is_symlink() else 'directory' if deps.is_dir() else 'absent; checking installed packages'))
-    # Match front_test_runner's child interpreter and replacement PYTHONPATH,
-    # not the parent process's possibly misleading inherited PYTHONPATH.
     toolchain=ROOT/'TOOLCHAIN'
-    env={k:v for k,v in os.environ.items() if not any(t in k.upper() for t in ('API_KEY','ACCESS_TOKEN','YOUTUBE_COOKIE','YOUTUBE_PO_TOKEN','YOUTUBE_VISITOR_DATA'))}
-    env['PYTHONPATH']=os.pathsep.join(map(str,[deps,toolchain,toolchain/'tests',toolchain/'SYSTEM/scripts/python',toolchain/'SYSTEM/scripts/python/production',toolchain/'.front-work/AI1_Research_Agent/TOOLS/youtube-outlier-research-v1.10.1/src']))
-    env['PYTHONDONTWRITEBYTECODE']='1'
-    probe="import importlib,importlib.metadata as m; pairs=[('typer','typer'),('langdetect','langdetect'),('requests','requests'),('yaml','PyYAML'),('dotenv','python-dotenv'),('pytest','pytest')]; [(importlib.import_module(mod),m.version(dist)) for mod,dist in pairs]; print('test runner imports: typer, langdetect, requests, PyYAML, python-dotenv, pytest available')"
-    r=subprocess.run([sys.executable,'-B','-c',probe],cwd=toolchain,env=env,capture_output=True,text=True)
+    with tempfile.TemporaryDirectory(prefix='front-test-probe-') as td:
+        r=probe_python_dependencies(toolchain, Path(td), python=sys.executable)
     if r.returncode: fail('Test dependencies missing in default test runner environment; restore test-deps or install required packages and pytest in the active interpreter before tests: '+r.stderr.strip().split('\n')[-1])
     print(r.stdout.strip())
 

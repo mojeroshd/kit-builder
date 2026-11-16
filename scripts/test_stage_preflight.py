@@ -73,8 +73,11 @@ class Preflight(unittest.TestCase):
   deps=repo/'test-deps';deps.mkdir();calls=[]
   def fake(cmd,**kwargs):
    calls.append((cmd,kwargs));return subprocess.CompletedProcess(cmd,0,'OK','')
-  with patch.object(P,'ROOT',repo),patch.dict(os.environ,{'PYTHONPATH':'inherited-marker'}),patch.object(P.subprocess,'run',side_effect=fake),contextlib.redirect_stdout(io.StringIO()):P.check_test_environment(True)
-  env=calls[-1][1]['env'];self.assertIn(str(deps),env['PYTHONPATH']);self.assertNotIn('inherited-marker',env['PYTHONPATH']);self.assertIn('pytest',calls[-1][0][-1])
+  scratch=Path(self.tmp.name)/'probe-scratch';scratch.mkdir()
+  with patch.object(P,'ROOT',repo),patch.dict(os.environ,{'PYTHONPATH':'inherited-marker','PYTHONUSERBASE':'/outside','XDG_CACHE_HOME':'/outside','SAMPLE_API_KEY':'secret'}),patch.object(P.tempfile,'TemporaryDirectory',return_value=contextlib.nullcontext(str(scratch))),patch.object(P.subprocess,'run',side_effect=fake),contextlib.redirect_stdout(io.StringIO()):
+   P.check_test_environment(True)
+   expected=F.child_test_environment(repo/'TOOLCHAIN',scratch)
+  env=calls[-1][1]['env'];self.assertEqual(env,expected);self.assertIn(str(deps),env['PYTHONPATH']);self.assertNotIn('inherited-marker',env['PYTHONPATH']);self.assertNotIn('SAMPLE_API_KEY',env);self.assertIn('pytest',calls[-1][0][-1])
  def test_preflight_and_runner_share_isolated_child_environment(self):
   self.assertIs(P.child_test_environment,F.child_test_environment)
   scratch=Path(self.tmp.name)/'child';scratch.mkdir()
@@ -109,9 +112,11 @@ class AuthoredPlan(unittest.TestCase):
    for validate in (P.validate_authored_policy,B.validate_authored_policy):
     with self.assertRaises(ValueError):validate(badrows,'s',badplan)
  def test_authored_binding_is_new_and_has_no_approval(self):
-  with patch.object(B.R,'require_research',return_value={'synthetic':True}):r=self.make()
+  with patch.object(B.R,'require_research',return_value={'synthetic':True}),patch.object(B,'validate_authored_policy',wraps=B.validate_authored_policy) as prepare_policy:
+   r=self.make();prepare_policy.assert_called_once()
   self.assertEqual(r['directory'],'FRONT/draft-r2');self.assertEqual(self.original,(self.f.root/'FRONT/draft-r1/spec.json').read_bytes());c=C.project(self.f.root);T.current(self.f.root)
-  with contextlib.redirect_stdout(io.StringIO()):P.check_draft(self.f.root,c)
+  with patch.object(P,'validate_authored_policy',wraps=P.validate_authored_policy) as preflight_policy,contextlib.redirect_stdout(io.StringIO()):
+   P.check_draft(self.f.root,c);preflight_policy.assert_called_once()
   self.assertNotIn('front_review',c);self.assertFalse((self.f.root/'FRONT/draft-r2/script.text-lock.json').exists());self.assertEqual(C.load(self.f.root/'FRONT/draft-r2/OWNER_REVIEW_PACKET.json')['bindings']['duration_plan_sha256'],c['front_draft']['duration_plan_sha256'])
   with patch.object(B.R,'require_research',return_value={'synthetic':True}),self.assertRaisesRegex(ValueError,'never overwrite'):self.make()
  def test_review_ready_rejects_missing_or_stale_v31_shots(self):

@@ -2,6 +2,7 @@
 from pathlib import Path
 import argparse,ast,datetime,hashlib,json,os,re,shutil,subprocess,sys,tempfile,xml.etree.ElementTree as ET
 from front_acceptance import ACCEPTED, RESEARCH_ROOT, RESEARCH_COUNT
+from front_test_environment import child_test_environment, probe_python_dependencies
 ROOT=Path(__file__).resolve().parents[3]
 
 def select_groups(registry, accepted, extended):
@@ -50,13 +51,7 @@ def main(argv=None):
  reports=[]
  with tempfile.TemporaryDirectory() as td:
   guard=Path(td)
-  # No network, models, TTS, render or installs in test children. LOCAL audio decode
-  # and source-only build operations required by existing front-half tests remain.
-  (guard/'sitecustomize.py').write_text("import socket\ndef denied(*a,**k): raise RuntimeError('Active front-half tests forbid network')\nsocket.socket.connect=denied\nsocket.socket.connect_ex=denied\nsocket.create_connection=denied\nsocket.getaddrinfo=denied\n")
-  deps=ROOT.parent/'test-deps'
-  env={k:v for k,v in os.environ.items() if not any(s in k.upper() for s in ('API_KEY','ACCESS_TOKEN','YOUTUBE_COOKIE','YOUTUBE_PO_TOKEN','YOUTUBE_VISITOR_DATA'))}
-  paths=[str(guard),str(deps),str(ROOT),str(ROOT/'tests'),str(ROOT/'SYSTEM/scripts/python'),str(ROOT/'SYSTEM/scripts/python/production'),str(ROOT/'.front-work/AI1_Research_Agent/TOOLS/youtube-outlier-research-v1.10.1/src')]
-  env['PYTHONPATH']=os.pathsep.join(paths);env['PYTHONDONTWRITEBYTECODE']='1'
+  env=child_test_environment(ROOT,guard)
   launcher="import sys,unittest;from pathlib import Path;import importlib;sys.path.insert(0,str(Path(sys.argv[1]).parent));m=importlib.import_module(Path(sys.argv[1]).stem);s=unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromName(n,m) for n in sys.argv[2:]);r=unittest.TextTestRunner(verbosity=2).run(s);sys.exit(not r.wasSuccessful())"
   for path,names in groups.items():
    r=subprocess.run([sys.executable,'-B','-c',launcher,str(ROOT/path),*names],cwd=ROOT,env=env,capture_output=True,text=True)
