@@ -5,7 +5,7 @@ from pathlib import Path
 from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT/'scripts'),str(ROOT/'TOOLCHAIN/SYSTEM/scripts/python'),str(ROOT/'TOOLCHAIN/tests')]
-import stage_preflight as P, prepare_authored_draft as B
+import stage_preflight as P, prepare_authored_draft as B, front_test_runner as F
 import front_common as C, front_text as T, front_safety as S, adaptive_duration as D, script_locks as L
 import test_front_milestone2 as M
 
@@ -75,6 +75,16 @@ class Preflight(unittest.TestCase):
    calls.append((cmd,kwargs));return subprocess.CompletedProcess(cmd,0,'OK','')
   with patch.object(P,'ROOT',repo),patch.dict(os.environ,{'PYTHONPATH':'inherited-marker'}),patch.object(P.subprocess,'run',side_effect=fake),contextlib.redirect_stdout(io.StringIO()):P.check_test_environment(True)
   env=calls[-1][1]['env'];self.assertIn(str(deps),env['PYTHONPATH']);self.assertNotIn('inherited-marker',env['PYTHONPATH']);self.assertIn('pytest',calls[-1][0][-1])
+ def test_preflight_and_runner_share_isolated_child_environment(self):
+  self.assertIs(P.child_test_environment,F.child_test_environment)
+  scratch=Path(self.tmp.name)/'child';scratch.mkdir()
+  parent={'PATH':os.environ.get('PATH',''),'PYTHONPATH':'poison','PYTHONUSERBASE':'/outside','XDG_CACHE_HOME':'/outside','YOUTUBE_COOKIE':'secret','SERVICE_API_KEY':'secret','SERVICE_ACCESS_TOKEN':'secret'}
+  env=P.child_test_environment(ROOT/'TOOLCHAIN',scratch,parent)
+  self.assertEqual(env,F.child_test_environment(ROOT/'TOOLCHAIN',scratch,parent))
+  self.assertNotIn('poison',env['PYTHONPATH']);self.assertNotIn('SERVICE_API_KEY',env);self.assertNotIn('SERVICE_ACCESS_TOKEN',env);self.assertNotIn('YOUTUBE_COOKIE',env)
+  self.assertTrue(Path(env['PYTHONUSERBASE']).is_relative_to(scratch));self.assertTrue(Path(env['XDG_CACHE_HOME']).is_relative_to(scratch))
+  probe=subprocess.run([sys.executable,'-B','-c',"import socket; socket.create_connection(('example.com',80))"],env=env,capture_output=True,text=True,timeout=5)
+  self.assertNotEqual(probe.returncode,0);self.assertIn('forbid network',probe.stderr)
  def test_symlink_project_refused(self):
   link=self.root.parent/'link';link.symlink_to(self.root,target_is_directory=True)
   r=subprocess.run([sys.executable,'-B',str(ROOT/'scripts/stage_preflight.py'),'--gate','1','--project',str(link)],capture_output=True,text=True);self.assertEqual(r.returncode,2)
@@ -90,6 +100,14 @@ class AuthoredPlan(unittest.TestCase):
   self.plan={'schema':D.SCHEMA,'policy':D.POLICY,'script_content_sha256':L.content_sha(s),'spoken_sha256':P0.spoken_fingerprint(parsed),'audience_promise':'Fixture promise','causal_answer':'Fixture answer','evidence_boundary':'Fixture only','runtime_reason':'Fixture only','scope_split_decision':'Fixture only','limitations':'Fixture only','position':'shorter' if n<540 else 'longer' if n>600 else 'reference','pacing':{'wpm_min':138,'wpm_max':138,'basis':'Fixture assumption','time_stretch':False,'padding':False},'sections':rows,'ending_seconds':0,'ending_purpose':'','editorial_checks':{'compression_loss':'Fixture','redundancy_removed':'Fixture','visual_vs_spoken':'Fixture'}}
  def make(self,plan=None,spec=None):
   return B.prepare(self.f.root,self.f.file('new.json',spec or self.spec),self.f.file('plan.json',plan or self.plan))
+ def test_payer_and_placeholder_policy_is_one_shared_pure_seam(self):
+  self.assertIs(P.validate_authored_policy,B.validate_authored_policy)
+  rows=[{'sentence_id':'s','text':'Taxpayers paid the bill.'}]
+  good={'sections':[{'new_understanding':'specific insight','loss_if_removed':'specific loss'}]}
+  self.assertEqual(P.validate_authored_policy(rows,'s',good),None)
+  for badrows,badplan in [([{'sentence_id':'s','text':'Markets moved.'}],good),(rows,{'sections':[{'new_understanding':P.PLACEHOLDERS[0]}]}),(rows,{}),(rows,{'sections':'invalid'})]:
+   for validate in (P.validate_authored_policy,B.validate_authored_policy):
+    with self.assertRaises(ValueError):validate(badrows,'s',badplan)
  def test_authored_binding_is_new_and_has_no_approval(self):
   with patch.object(B.R,'require_research',return_value={'synthetic':True}):r=self.make()
   self.assertEqual(r['directory'],'FRONT/draft-r2');self.assertEqual(self.original,(self.f.root/'FRONT/draft-r1/spec.json').read_bytes());c=C.project(self.f.root);T.current(self.f.root)
