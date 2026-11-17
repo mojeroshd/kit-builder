@@ -338,3 +338,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L332 (studio,motion,commercial-documentary,gate4): PowerPoint-like freezes, flat staging and cluttered concurrent subjects undermine commercial documentary motion.
 - L333 (advisor,phase1,review,fixtures,checkpoint,gate2): Invented fixture labels, author-as-independent reviewer, pre-audio authority refusals and restored review epochs cause avoidable review churn.
 - L334 (testing,sandbox,dependencies): Test preflight inherited user-site and cache paths and omitted the runner network guard; inherited GH_TOKEN and password variables could reach test children.
+- L335 (studio,planning,visual-repetition,provenance): Distinct crop hashes made a visually repetitive whole-episode image plan appear more varied than its original source material.
