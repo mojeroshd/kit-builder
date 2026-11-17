@@ -457,3 +457,9 @@ Source: [actual owner reply in this chat](https://app.notion.com/chat?t=419b2060
 > تایید
 
 This accepts the shown Gate 3 scope and this disclosed duration for this episode, not a standing change to the duration target. It is the actual owner decision, not independent proof of what was heard. It does not authorize another provider request, video, render or publication.
+
+## 2026-11-17 — Reproducible workflow priority and deferred discrepancy
+
+Source: [owner continuation](https://app.notion.com/chat?t=41b98b1f5fad808a84fe00a9c3e00f71). The owner directs that work on correcting the historical-source discrepancy be set aside in favor of a sound, repeatable workflow and pipeline, with durable progress and experience records and self-review before delivery. The discrepancy remains unresolved; the instruction does not approve a changed script, unreviewed visuals, a final video or publication. Existing scoped gates continue. Exact instruction excerpt:
+
+> از اصلاح اختلاف منبع تاریخی صرف نظر کن. مهم نیست. الان میخوام ورکفلو و پایپلاین صحیح و سالم برای کارهای تکرارپذیر بشه.
