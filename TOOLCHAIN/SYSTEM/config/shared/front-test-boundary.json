@@ -22111,6 +22111,30 @@
       "profile_reason": "Regression coverage for current five-gate work."
     },
     {
+      "id": "test_front_route.RouteView.test_studio_status_record_drives_route_signals",
+      "path": "tests/test_front_route.py",
+      "status": "active",
+      "reason": "Read-only route view, missing-tool and out-of-order diagnostics",
+      "profile": "default_acceptance",
+      "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
+    },
+    {
+      "id": "test_front_route.RouteView.test_studio_status_visual_coverage_binds_current_draft",
+      "path": "tests/test_front_route.py",
+      "status": "active",
+      "reason": "Read-only route view, missing-tool and out-of-order diagnostics",
+      "profile": "default_acceptance",
+      "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
+    },
+    {
+      "id": "test_front_route.RouteView.test_failure_log_default_lives_outside_any_checkout",
+      "path": "tests/test_front_route.py",
+      "status": "active",
+      "reason": "Read-only route view, missing-tool and out-of-order diagnostics",
+      "profile": "default_acceptance",
+      "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
+    },
+    {
       "id": "test_discovery_route.DiscoveryRoute.test_unbound_run_refused",
       "path": "tests/test_discovery_route.py",
       "status": "active",

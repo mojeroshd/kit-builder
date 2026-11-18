@@ -8,7 +8,7 @@ ACCEPTED = {
     'tests/test_phase1_isolation.py': (4, '556bf4afc823809f333c7dcee94ef0fb0ab4aa5c3a3209d6dcb3ecb45429d6cf'),
     'tests/test_run_help.py': (1, 'da5bdf2bd3add2e839e2140a11c78f98358ead86c50c2ae6ba17f4ee388cdbf7'),
     'tests/test_audit_scope.py': (10, 'c5312a01ee02a1189e2ef06f5e2577a9a70f73f111dbd652cdf8a9e8f8bcae3a'),
-    'tests/test_front_route.py': (22, 'a4657deffbf864be7cbfd97e4cffad5c700e545ec1823456d0197ce5f5b88a7d'),
+    'tests/test_front_route.py': (25, '047ec2e8f16affdc3a1fa95904e11c35cb1ff1291f856fbe65e94da65f30ccbb'),
     'tests/test_front_ku1.py': (19, '02125065e046aa95134952c1f8620fcb195605ffcf4dd40ae1d302a3656efdbb'),
     'tests/test_handoff_word_projection.py': (7, '78e53e15f8c010dc910db1e70f12cde09bb9d365fceaf2f87639a6f116438744'),
     'tests/test_comment_route.py': (8, 'db1e8738ce6715240ad9f90a40f5811dd82fd53ed2f213e9b7fa5a66d972c787'),
