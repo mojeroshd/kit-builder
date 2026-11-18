@@ -1,1 +1,50 @@
-{"binaries":{"ffmpeg":"any","ffprobe":"any","git":"any","node":">=22 (verified v24.22.1)","npm":"any (used only by bootstrap for the Studio checkout)","openssl":"any"},"bootstrap":"python3 -B scripts/bootstrap_sandbox.py --workspace <existing dir outside any checkout> --token-file <owner token file> --git-name <agent name> --git-email <agent email>","purpose":"The single recorded environment for this repo (workflow audit 01, F3). A fresh sandbox follows scripts/bootstrap_sandbox.py with these values, then proves the result with the verify command below. If a pinned input changes, update this manifest in the same commit (C25).","python":{"acquisition":"Any CPython 3.13. In the Muse sandbox: extract the python-build-standalone install_only tarball under the workspace runtime directory and use its python3 for every command below.","note":"scripts/bootstrap_sandbox.py refuses other interpreters; the default suite is verified on 3.13 only. The system Python 3.12 in the delivery sandbox cannot run it.","required_version":[3,13],"verified_with":"CPython 3.13.18 (python-build-standalone release 20261110, install_only tarball)"},"python_dependencies":{"extras":["pytest==8.4.2","responses==0.26.3","Pillow==13.0.0","numpy==2.5.4","opencv-python-headless==5.0.0.93"],"install":"python3 -m pip install --target <deps-dir> -r TOOLCHAIN/SYSTEM/config/shared/front-requirements.lock <extras>","link":"Symlink <repo>/test-deps -> <deps-dir> (git-ignored via .git/info/exclude; bootstrap_sandbox.py manages this in its own workspace layout).","lock":"TOOLCHAIN/SYSTEM/config/shared/front-requirements.lock","lock_sha256":"8b9f53e01b872be03816df15174ad3566dedfc237a4f86eeda1e1fe835b4753f"},"recorded":"2026-11-18","repo":"mojeroshd/kit-builder","schema":"environment-manifest.v1","test_run":{"default_suite":"python3 -B TOOLCHAIN/run.py test","docs_check":"python3 -B TOOLCHAIN/tests/test_rules_docs.py","user":"non-root: TOOLCHAIN owner verification refuses euid 0, and the workspace must be readable/writable by that user","verified_baseline":"2026-11-18, clean main 5fb64c7, CPython 3.13.18, non-root: 754 ran, 0 failures, 0 errors, 1 skipped, 36/36 suites passed"},"verify":"python3 -B scripts/verify_environment.py [--deps <deps-dir>]"}
+{
+    "binaries": {
+        "ffmpeg": "any",
+        "ffprobe": "any",
+        "git": "any",
+        "node": ">=22 (verified v24.22.1)",
+        "npm": "any (used only by bootstrap for the Studio checkout)",
+        "openssl": "any"
+    },
+    "bootstrap": "python3 -B scripts/bootstrap_sandbox.py --workspace <existing dir outside any checkout> --token-file <owner token file> --git-name <agent name> --git-email <agent email>",
+    "node_test_dependencies": {
+        "zod": {
+            "supply": "Set LEDGER_TEST_ZOD to a directory containing the zod package (offline, no install). tests/test_owner_transcripts.py refuses to run without it. In the Muse sandbox: copy node_modules/zod from the Studio checkout.",
+            "version": "4 (verified 4.5.4 from the Studio checkout node_modules)"
+        }
+    },
+    "purpose": "The single recorded environment for this repo (workflow audit 01, F3). A fresh sandbox follows scripts/bootstrap_sandbox.py with these values, then proves the result with the verify command below. If a pinned input changes, update this manifest in the same commit (C25).",
+    "python": {
+        "acquisition": "Any CPython 3.13. In the Muse sandbox: extract the python-build-standalone install_only tarball under the workspace runtime directory and use its python3 for every command below.",
+        "note": "scripts/bootstrap_sandbox.py refuses other interpreters; the default suite is verified on 3.13 only. The system Python 3.12 in the delivery sandbox cannot run it.",
+        "required_version": [
+            3,
+            13
+        ],
+        "verified_with": "CPython 3.13.18 (python-build-standalone release 20261110, install_only tarball)"
+    },
+    "python_dependencies": {
+        "extras": [
+            "pytest==8.4.2",
+            "responses==0.26.3",
+            "Pillow==13.0.0",
+            "numpy==2.5.4",
+            "opencv-python-headless==5.0.0.93"
+        ],
+        "install": "python3 -m pip install --target <deps-dir> -r TOOLCHAIN/SYSTEM/config/shared/front-requirements.lock <extras>",
+        "link": "Symlink <repo>/test-deps -> <deps-dir> (git-ignored via .git/info/exclude; bootstrap_sandbox.py manages this in its own workspace layout).",
+        "lock": "TOOLCHAIN/SYSTEM/config/shared/front-requirements.lock",
+        "lock_sha256": "8b9f53e01b872be03816df15174ad3566dedfc237a4f86eeda1e1fe835b4753f"
+    },
+    "recorded": "2026-11-18",
+    "repo": "mojeroshd/kit-builder",
+    "schema": "environment-manifest.v1",
+    "test_run": {
+        "default_suite": "python3 -B TOOLCHAIN/run.py test",
+        "docs_check": "python3 -B TOOLCHAIN/tests/test_rules_docs.py",
+        "user": "non-root: TOOLCHAIN owner verification refuses euid 0, and the workspace must be readable/writable by that user",
+        "verified_baseline": "2026-11-18, clean main 5fb64c7, CPython 3.13.18, non-root: 754 ran, 0 failures, 0 errors, 1 skipped, 36/36 suites passed"
+    },
+    "verify": "python3 -B scripts/verify_environment.py [--deps <deps-dir>]"
+}

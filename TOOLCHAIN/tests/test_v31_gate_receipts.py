@@ -148,6 +148,14 @@ class ContentAudio(unittest.TestCase):
   import front_safety as S,v31_content_audio as A
   first=A.plan(self.root,1);checkpoint=S.create(self.root,'audio')
   restored=self.f.base/'restored-v31-plan';S.restore(checkpoint['zip'],restored)
+  # F2: the checkpoint carries the project-bound consent, so the restored
+  # project plans against the same epoch binding without a fresh grant.
+  carried=A.plan(restored,1)
+  self.assertEqual(first['epoch_consent_sha256'],carried['epoch_consent_sha256'])
+  # Without a usable grant the restored project cannot plan; a fresh consent
+  # rebinds it (the pre-F2 restore reached this state by carrying nothing).
+  # The epoch rotates too, so the rebound plan publishes under its own epoch.
+  (restored/'.front-runtime/CONSENT.json').unlink();S.new_epoch(restored)
   with self.assertRaises((ValueError,OSError)):A.plan(restored,1)
   S.consent(restored,'SYNTHETIC TEST ONLY fresh consent','TEST-ONLY:fresh',0)
   second=A.plan(restored,1)
@@ -200,6 +208,9 @@ class ContentAudio(unittest.TestCase):
   from unittest.mock import patch
   receipt=V.require_shot_receipt(self.root);S.consent(self.root,receipt['owner_message'],receipt['intent_ref'],0)
   checkpoint=S.create(self.root,'audio');restored=self.f.base/'restored-v31-run';S.restore(checkpoint['zip'],restored)
+  # The subject is a changed epoch after restore: rotate it explicitly (an F2
+  # restore keeps the checkpoint epoch, so the change is made on purpose).
+  S.new_epoch(restored)
   S.consent(restored,'TEST ONLY planning consent','TEST-ONLY:planning',0)
   with self.assertRaisesRegex(ValueError,'Fresh action-scoped'):A.run(restored,1,send=self.f.transport)
   self.assertEqual(self.f.calls,[])
@@ -618,6 +629,11 @@ class ListeningExport(unittest.TestCase):
   import v31_listening as L,front_safety as S,front_cli as CLI
   self.pending();p=L.prepare(self.root);r=L.confirm(self.root,p['packet_sha256'],'approve','TEST-ONLY:listening');checkpoint=S.create(self.root,'timing')
   dest=self.f.base/'restore-listening';S.restore(checkpoint['zip'],dest)
+  # F2 carries any recorded consent inside the checkpoint; this test's subject
+  # is the no-usable-grant path, so remove the carried grant and rotate the
+  # epoch to reach the exact pre-F2 post-restore state (the carried path is
+  # covered by the checkpoint tests in test_front_milestone2).
+  (dest/'.front-runtime/CONSENT.json').unlink(missing_ok=True);S.new_epoch(dest)
   expected=L.consent_packet(dest,r['receipt_sha256'])['accepted_sentence']
   args=CLI.parser().parse_args(['handoff-v31',str(dest),'--out',str(self.f.base/'cli-restored-out'),'--listening-receipt',r['receipt_sha256']])
   with self.assertRaises(ValueError) as missing:CLI.dispatch(args)
