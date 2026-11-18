@@ -289,15 +289,17 @@ Show the owner every listed video, each per-video cap within the README limit, t
 
 Stored API data expires after 30 days. The existing native `purge-expired` plan includes expired `comment_check_*` folders and API cache entries; inspect its dry-run before executing the existing deletion route. Check and handle copies, private checkpoints, database backups and archives separately before expiry; they are not automatically deleted by that purge. Preserve quota/status history without comment content. Do not treat the fixture pass as a live quota or provider-compliance proof. See [comment-collection ledger](ledger/task/comment-collection.md).
 
-**Comment collection order:** Use the official YouTube Data API route first; on any official API failure, stop, preserve evidence and report the error (C18), never switch automatically. Keep the existing GitHub-based fallback as a separate candidate: it may run only after fresh owner approval for that exact run and only if policy permission, shared quota accounting, bounded failure behavior and all other gates are established. The bundled v1.3.1 Innertube collector is not currently cleared: its identity as the requested fallback is unverified, it does not use the shared quota ledger and it can continue after network failure. YouTube's [Developer Policies](https://developers.google.com/youtube/terms/developer-policies) prohibit undocumented APIs without express permission, which has not been established here. K25 still requires owner-supplied transcripts; never download captions. If no compliant scoped route can run or verified current-episode evidence is unavailable, stop; never treat titles as comments.
+**Comment collection order:** Use the official YouTube Data API route first; on any official API failure, stop, preserve evidence and report the error (C18), never switch automatically. Keep the existing GitHub-based fallback as a separate candidate: it may run only after fresh owner approval for that exact run and only if policy permission, shared quota accounting, bounded failure behavior and all other gates are established. The bundled v1.3.1 Innertube collector is not currently cleared: its identity as the requested fallback is unverified, it does not use the shared quota ledger and it can continue after network failure. YouTube's [Developer Policies](https://developers.google.com/youtube/terms/developer-policies) prohibit undocumented APIs without express permission, which has not been established here. Transcripts follow K25 as amended (agent retrieval is the default since the owner decision of 2026-11-19; owner supply only when retrieval fails); that transcript rule does not authorize any comment route. If no compliant scoped route can run or verified current-episode evidence is unavailable, stop; never treat titles as comments.
 
 ### 2. **Topic and sources — OWNER INPUT.** Show candidates and have the owner
    select the topic and approve the research brief and limitations. Select at
-   most three competitor videos and send the owner one message with their URLs,
-   titles, channels and durations; wait for their full transcript files. Label
-   them `owner_supplied`. Do not download YouTube captions or transcripts or use
-   watch pages as a transcript source yourself. Collect comments and compare the
-   supplied transcripts and other available evidence;
+   most three competitor videos and fetch their full transcripts yourself
+   (K25 as amended 2026-11-19: yt-dlp from YouTube or another working method),
+   labelling them `agent_fetched` with method, retrieval date and exact-file
+   SHA-256. Only when agent retrieval actually fails, send the owner one
+   message with their URLs, titles, channels and durations and wait for their
+   full transcript files, labelled `owner_supplied`. Collect comments and
+   compare the transcripts and other available evidence;
    do not treat video titles as proof. If demand is not established, an
    `EDITORIAL_TEST` needs its own explicit owner permission. For that route,
    prepare a project-relative episode-specific JSON decision file (`EDITORIAL_DECISION`) with `run_key`, `scope` =
@@ -310,7 +312,7 @@ Stored API data expires after 30 days. The existing native `purge-expired` plan 
 python3 -B TOOLCHAIN/run.py project record "$PROJECT" --file "$EDITORIAL_DECISION" --role user --scope editorial-test-route --intent-ref "$EDITORIAL_INTENT_REF"
 ```
 
-   After research, use the real brief and selections with the native stage; all paths and selection JSON must come from the current project. Never download transcripts yourself:
+   After research, use the real brief and selections with the native stage; all paths and selection JSON must come from the current project. Fetch the selected transcripts first (above); pass `--owner-supplied` on import only for files the owner actually supplied:
 
 ```sh
 python3 -B TOOLCHAIN/run.py research status "$PROJECT" --brief "$BRIEF"
@@ -329,10 +331,10 @@ python3 -B TOOLCHAIN/run.py research bind-comparison "$PROJECT" --brief "$BRIEF"
    or inconsistent capture blocks the pack. The required pack files are defined in `research_bridge.py` and
    `evidence_tools.py`; the saved EpisodePack in `tests/fixtures/ep2/FRONT/`
    is test evidence, not reusable evidence or approval. Use the original native
-   gate and provenance when actually available, or the explicit owner-supplied
-   transcript provenance route below. Never fabricate or relabel a native gate.
-   After the owner-supplied transcript comparison is bound, record the actual
-   owner-declared retrieval method and supply date (when the owner gave the file to the kit, not the original download date):
+   gate and provenance when actually available, or the explicit transcript
+   provenance route below for the actual origin. Never fabricate or relabel a native gate.
+   For owner-supplied files, after the transcript comparison is bound, record the actual
+   owner-declared retrieval method and supply date (when the owner gave the file to the kit, not the original download date); for agent-fetched files, the method, retrieval date and hashes recorded at import are the provenance and no owner-provenance call is made:
 
 ```sh
 python3 -B TOOLCHAIN/run.py research owner-provenance "$PROJECT" --brief "$BRIEF" --supply-date "$SUPPLY_DATE" --retrieval-method "$ACTUAL_RETRIEVAL_METHOD"
@@ -341,6 +343,7 @@ python3 -B TOOLCHAIN/run.py research owner-provenance "$PROJECT" --brief "$BRIEF
    For owner-supplied competitor `.srt`, `.vtt`, or `.txt` files, follow the [standing owner declaration](DECISIONS.md#2026-11-15--standing-subtitle-provenance-and-1837-gate-2-preparation): use `--retrieval-method "DownSub.com (owner-declared)" --original-download-date "unknown (owner-stated)"` by default, with the actual UTC supply date; never ask again how they were downloaded. If the owner provides a more specific original download date, record it instead. Do not infer independent authentication. The legacy `--date` option is an alias for supply date.
    Carry `evidence/transcripts/OWNER_TRANSCRIPT_PROVENANCE.json` and the referenced
    exact transcript files into the pack. Put `Transcript origin: owner_supplied`
+   or `Transcript origin: agent_fetched`, matching the actual origin,
    in Validation and HANDOFF_README. The manifest binds the declared origin,
    selected video identities, dates and exact file SHA-256; it authenticates neither
    the owner nor transcript completeness. Other evidence and approval gates remain.

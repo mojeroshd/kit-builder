@@ -519,3 +519,25 @@ Source: owner reply in the main Muse on 2026-11-19, approving the main agent's p
 > موافقم که اضافه بشه و همیشه رعایت بشه
 
 Scope: for every episode, the independent reviewer of the narration text records a story-craft review sheet (TOOLCHAIN/RULES/story_craft.md) with eight items — hook quality, hook payoff, central question answered, per-beat forward pressure, question chain, escalation turns, written-for-the-ear spot checks, and full source-map coverage. Each item requires a pass/fail verdict plus quoted evidence from the script; bare ticks are invalid. Any fail means fix and re-review before the text is delivered for the owner's text approval. The sheet replaces free-form review notes; it is a recorded artifact of the existing independent review, not an additional owner gate. First application: the E3 (1907) narration in this same task.
+
+## 2026-11-19 — E3 Gate 2: owner approval of the 1907 narration draft (not a Text Lock)
+
+Source: owner reply in the main Muse on 2026-11-19, after receiving the independently reviewed draft narration for E3 (Review B: FIX-FIRST → fix pass → independent re-review DELIVER; story-craft review sheet 8/8 PASS). Exact owner reply:
+
+> متن تاییده
+
+Scope: approval of the draft narration as the base text for E3 (the Panic of 1907 and the birth of the Federal Reserve). This is explicitly NOT a Text Lock: at the time of approval the mandatory competitor content comparison (research-story v16) had not yet been run, and the lock waits for that comparison and for the owner's re-approval of any changes it produces. No synthesis, listening acceptance, visual production or publication is authorized by this entry.
+
+## 2026-11-19 — Competitor transcripts: agent retrieval replaces owner supply; Gate 2 presentation guard
+
+Source: owner messages in the main Muse on 2026-11-19. The owner asked why the competitor-transcript comparison had been run out of order (after the draft instead of before it), whether the kit's sequence itself is wrong and must be fixed, and stated why he had originally required owner supply and why that stop is no longer needed. Exact owner words:
+
+> علت اینکه من خواسته بودم حتما خودم زیرنویس تحویل بدم این بود که اون ایجنت قبلی نمیتونست از طریق اسکریپت دانلود کنه. ولی اگر تو میتونی از خود سایت یوتیوب را هر روش دیگه‌ای دانلود کنی نیاز به این توقف در ورکفلو دیگه نیست.
+
+Scope and effect:
+
+- Retrieval: the agent now fetches competitor subtitles directly from YouTube or any working method (proven the same day via yt-dlp on both selected E3 videos, iBlwfpzrlyY and KZxW4d2Hfpw). Provenance is recorded as agent_fetched with method, retrieval date and exact-file SHA-256. The workflow stop for owner supply is removed; owner supply remains only as the fallback when agent retrieval actually fails, and the 2026-11-15 standing declaration (DownSub.com, owner-declared) remains the provenance record for files the owner himself supplies. Amended in the same task: K25 in docs/RULES.md, the v16 section of TOOLCHAIN/RULES/research-story.md, docs/RUNBOOK.md, README.md and docs/CHANNEL.md; the documentation test's workflow pin is updated to the new wording (C25).
+- Sequence: the kit's stage order was already correct — the comparison precedes drafting and any Text Lock. The E3 failure was an execution omission (the Gate 1+2 coordinator's brief skipped the stage and the draft was presented without it), not a mis-sequenced kit. The comparison has since been run for E3 before any Text Lock; it produced exactly one narration delta (a Rockefeller sentence in B6, claim C31), which itself needs the owner's re-approval before the lock.
+- Guard: so the omission cannot recur silently, a mechanical guard is added to the Gate 2 flow: `scripts/stage_preflight.py --gate 2 --review-ready --packet PACKET_DIR` now fails unless the episode packet holds a comparison record binding each preserved transcript by its exact SHA-256, or a recorded owner waiver of the comparison (regression tests in scripts/test_stage_preflight.py). The comparison remains mandatory before owner text-approval presentation and before any Text Lock.
+
+This entry changes no owner gate and grants no episode approval beyond the scopes stated.

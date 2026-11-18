@@ -94,6 +94,29 @@ class Preflight(unittest.TestCase):
  def test_symlink_project_refused(self):
   link=self.root.parent/'link';link.symlink_to(self.root,target_is_directory=True)
   r=subprocess.run([sys.executable,'-B',str(ROOT/'scripts/stage_preflight.py'),'--gate','1','--project',str(link)],capture_output=True,text=True);self.assertEqual(r.returncode,2)
+ def packet_args(self,**kw):
+  base={'gate':2,'check_tests':False,'project':None,'confirm_plan':None,'release_target':None,'run_key':None,'project_id':None,'review_ready':True,'packet':None}
+  base.update(kw);return type('A',(),base)()
+ def make_packet(self,name='packet',bind=True,waiver=False):
+  pkt=Path(self.tmp.name)/name;(pkt/'transcripts').mkdir(parents=True)
+  f=pkt/'transcripts'/'abc123.en.srt';f.write_text('1\n00:00:00,000 --> 00:00:01,000\nhello\n')
+  if waiver:(pkt/'comparison-waiver.md').write_text('Comparison waived by owner decision dated 2026-11-19.')
+  elif bind:(pkt/'comparison.md').write_text('Comparison record. Transcript abc123 SHA-256 '+hashlib.sha256(f.read_bytes()).hexdigest())
+  else:(pkt/'comparison.md').write_text('Comparison record without any transcript binding.')
+  return pkt
+ def test_packet_review_ready_passes_with_bound_comparison_or_waiver(self):
+  with contextlib.redirect_stdout(io.StringIO()):
+   P.run(self.packet_args(packet=str(self.make_packet())))
+   P.run(self.packet_args(packet=str(self.make_packet('packet-waiver',waiver=True))))
+ def test_packet_review_ready_blocks_unbound_or_missing_comparison(self):
+  with self.assertRaisesRegex(ValueError,'does not bind'):
+   with contextlib.redirect_stdout(io.StringIO()):P.run(self.packet_args(packet=str(self.make_packet('packet-unbound',bind=False))))
+  empty=Path(self.tmp.name)/'packet-empty';empty.mkdir()
+  with self.assertRaisesRegex(ValueError,'No competitor comparison record'):
+   with contextlib.redirect_stdout(io.StringIO()):P.run(self.packet_args(packet=str(empty)))
+ def test_packet_requires_gate2_review_ready(self):
+  with self.assertRaisesRegex(ValueError,'--packet requires Gate 2'):
+   with contextlib.redirect_stdout(io.StringIO()):P.run(self.packet_args(packet=str(self.make_packet('packet-gate')),review_ready=False))
 
 class AuthoredPlan(unittest.TestCase):
  def setUp(self):

@@ -135,6 +135,40 @@ def check_draft(root, c, review_ready=False):
     print('who_paid:',paid,'—',target)
     print('Duration plan SHA-256:',native['plan_sha256'])
 
+def check_packet_review(packet):
+    # Gate 2 presentation guard for ledger packets (owner decision, 2026-11-19):
+    # a narration may not be presented for owner text approval unless the
+    # competitor comparison record exists in the packet, binding every
+    # preserved transcript by its exact SHA-256, or a recorded owner waiver
+    # of the comparison exists instead.
+    raw = Path(packet).absolute()
+    if any(q.is_symlink() for q in (raw, *raw.parents)) or not raw.is_dir():
+        fail('Missing or linked packet path: ' + str(raw))
+    root = raw.resolve()
+    waiver = root / 'comparison-waiver.md'
+    if waiver.is_file() and not waiver.is_symlink():
+        if not re.search(r'20\d\d-\d\d-\d\d', waiver.read_text(encoding='utf-8')):
+            fail('Comparison waiver does not cite an owner decision date: ' + str(waiver))
+        print('Competitor comparison waived by recorded owner decision:', waiver)
+        return
+    comp = None
+    for name in ('comparison.md', 'comparison.json'):
+        candidate = root / name
+        if candidate.is_file() and not candidate.is_symlink(): comp = candidate; break
+    if comp is None:
+        fail('No competitor comparison record in packet (comparison.md/comparison.json) and no comparison-waiver.md; run the research-story comparison before presenting narration for owner text approval')
+    transcripts = root / 'transcripts'
+    files = []
+    if transcripts.is_dir() and not transcripts.is_symlink():
+        files = sorted(p for p in transcripts.iterdir() if p.is_file() and not p.is_symlink() and p.suffix.lower() in ('.srt', '.vtt', '.txt'))
+    if not files:
+        fail('No preserved competitor transcripts in packet transcripts/; nothing for the comparison to bind')
+    text = comp.read_text(encoding='utf-8')
+    missing = [p.name for p in files if digest(p.read_bytes()) not in text]
+    if missing:
+        fail('Comparison record does not bind these transcripts by SHA-256: ' + ', '.join(missing))
+    print('Competitor comparison record binds', len(files), 'transcript(s) by SHA-256:', comp)
+
 def check_test_environment(check_tests):
     # Test documentation scans untracked root files as well as tracked markdown.
     log = ROOT / 'FRONT_FAILURES.jsonl'
@@ -164,7 +198,9 @@ def run(a):
     print('Current interpreter: typer='+str(bool(importlib.util.find_spec('typer')))+', langdetect='+str(bool(importlib.util.find_spec('langdetect'))))
     if a.confirm_plan and (a.gate != 1 or not a.project): fail('--confirm-plan requires Gate 1 and --project')
     if (a.run_key or a.project_id) and not a.project: fail('Expected project identity requires --project')
-    if a.review_ready and (a.gate != 2 or not a.project): fail('--review-ready requires Gate 2 and --project')
+    if a.review_ready and (a.gate != 2 or not (a.project or getattr(a, 'packet', None))): fail('--review-ready requires Gate 2 and --project (or --packet for a ledger packet)')
+    packet = getattr(a, 'packet', None)
+    if packet and (a.gate != 2 or not a.review_ready): fail('--packet requires Gate 2 --review-ready')
     if a.release_target:
         if not re.fullmatch('[0-9a-f]{40}', a.release_target): fail('Release target must be a full lowercase 40-character commit SHA')
         v = subprocess.run(['git','cat-file','-e',a.release_target+'^{commit}'],cwd=ROOT,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
@@ -182,6 +218,7 @@ def run(a):
         elif a.confirm_plan: fail('Active comment plan is missing')
         if a.gate==2: check_draft(root,c,a.review_ready)
     else: print('Project-specific checks NOT RUN; supply --project before project operations.')
+    if packet: check_packet_review(packet)
     ids = set(LESSONS[a.gate]); found = set()
     with JOURNAL.open(encoding='utf-8') as f:
         for line in f:
@@ -192,13 +229,13 @@ def run(a):
                 print(d['id']+': '+d['symptom']+' Remedy: '+d['tested_remedy'])
     if found != ids: fail('Required journal lessons missing: '+str(sorted(ids-found)))
     print('Standing: Sweet-Spot gates and recorded real consent apply; no retries or fabricated approvals.')
-    if a.gate==1: print('Owner subtitle provenance: --retrieval-method "DownSub.com (owner-declared)" --original-download-date "unknown (owner-stated)"; use actual UTC supply date per file; a more specific owner-stated date wins.')
+    if a.gate==1: print('Competitor transcripts: the agent fetches them directly (K25, owner decision 2026-11-19) and records origin agent_fetched with method, date and SHA-256. Owner supply is the fallback only when retrieval fails; then use --retrieval-method "DownSub.com (owner-declared)" --original-download-date "unknown (owner-stated)" with the actual UTC supply date per file; a more specific owner-stated date wins.')
     if a.gate==2: print('For spoken converter use month-day-year dates when ISO produces unresolved forms; retain and review date-style advisories. Author and bind plan; independent B review remains required.')
     if a.gate in (3,4,5): print('Private releases: --target needs the full 40-character SHA; verify remote target and downloads. Existing rights, owner gates and hash-bound receipts still apply.')
     print('Preflight is diagnostic only: it neither authorizes nor intercepts later commands.')
 
 def main(argv=None):
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--gate',type=int,choices=range(1,6),required=True);p.add_argument('--project');p.add_argument('--run-key');p.add_argument('--project-id');p.add_argument('--confirm-plan');p.add_argument('--release-target');p.add_argument('--check-tests',action='store_true');p.add_argument('--review-ready',action='store_true');a=p.parse_args(argv)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--gate',type=int,choices=range(1,6),required=True);p.add_argument('--project');p.add_argument('--packet');p.add_argument('--run-key');p.add_argument('--project-id');p.add_argument('--confirm-plan');p.add_argument('--release-target');p.add_argument('--check-tests',action='store_true');p.add_argument('--review-ready',action='store_true');a=p.parse_args(argv)
     try: run(a);return 0
     except (ValueError,OSError,KeyError,TypeError,json.JSONDecodeError) as e: print('BLOCKED:',str(e),file=sys.stderr);return 2
 if __name__=='__main__': sys.exit(main())

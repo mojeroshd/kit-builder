@@ -546,13 +546,14 @@ class RulesDocumentation(unittest.TestCase):
         finally:
             sys.path.pop(0)
 
-    def test_owner_supplied_competitor_transcript_workflow(self):
+    def test_competitor_transcript_retrieval_workflow(self):
         rules = (ROOT / 'docs/RULES.md').read_text(encoding='utf-8')
         readme = (ROOT / 'README.md').read_text(encoding='utf-8')
-        self.assertIn('[K25] Competitor transcripts come from the owner.', rules)
+        self.assertIn('[K25] Competitor transcripts are retrieved by the agent', rules)
         self.assertIn('at most three competitor videos', ' '.join(readme.split()))
+        self.assertIn('agent_fetched', readme)
         self.assertIn('owner_supplied', readme)
-        self.assertIn('do not download', readme.lower())
+        self.assertNotIn('do not download them yourself', readme)
         self.assertNotIn('if the owner voluntarily supplies transcripts', ' '.join(readme.split()))
         channel = (ROOT / 'docs/CHANNEL.md').read_text(encoding='utf-8')
         self.assertNotIn('label any voluntarily owner-supplied transcripts', channel)
