@@ -41,12 +41,12 @@ Restore only when the project is missing or fails verification; do not restore a
 
 For a verifier-controlled consent sentence, show and copy the sentence from the current verifier output; do not compose or alter it. This does not change what the verifier accepts: where a legacy verifier prints an example but accepts other qualifying wording, that example is not a new exact-match rule. Other reply forms, including standalone Text Lock approval, remain as specified for their gates.
 
-## Resume in a new session
+## New chat resume
 
-The owner works with one main agent in one ongoing conversation (2026-11-18); work is not handed between chats. When a session must resume cold, the repositories are the source of truth — no copied prompt is needed:
+The owner works with one main agent in one ongoing conversation (2026-11-18); work is not handed between chats, and this heading is kept as a stable anchor. When a session must resume cold, the repositories are the source of truth — no copied prompt is needed:
 
 1. Read AGENTS.md (Step 0), ADVISOR_START.md, DECISIONS, RULES, this RUNBOOK and the current task ledger, including its Resume here. Reuse the recorded branch and commit, project checkpoint and SHA-256, bound database archive and SHA-256 if any, and private release tag from that ledger.
-2. List the owner attachments the ledger names through the next owner stop; use only those not already available, without exposing credentials. Reconcile newer task ledgers and private release assets before selecting the newest full checkpoint of the latest stage; upload order alone does not establish checkpoint creation order.
+2. List all required owner attachments through the next owner stop, as named in the ledger's Resume here; attach only those not already available, without exposing credentials. Reconcile newer task ledgers and private release assets before selecting the newest full checkpoint of the latest stage; upload order alone does not establish checkpoint creation order.
 3. Check for rollback first. If setup is missing, bootstrap per AGENTS.md Step 0; never print, log or hash the setup token.
 4. Check the release is private, download the exact recorded checkpoint and bound database archive, verify each SHA-256 and ZIP integrity, then restore using this RUNBOOK only if the project is missing or fails verification. A current checkpoint carries its epoch and consent (see [Restore and fresh consent](#restore-and-fresh-consent)); for an older archive, automatically re-record the actual gate approval from DECISIONS.md using the required CLI receipt, without asking again; do not fabricate the owner message or bypass an existing verifier refusal.
 5. Resume only the recorded task and its existing scope. Run `python3 -B TOOLCHAIN/tests/test_rules_docs.py` and `python3 -B TOOLCHAIN/run.py test` only; do not run `--extended`. Merge each repository independently when its own active checks pass. Push each passing step and keep Resume here current. Report real blockers and the exact next step.

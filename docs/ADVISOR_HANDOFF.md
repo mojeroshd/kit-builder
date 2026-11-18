@@ -3,11 +3,7 @@
 **Sweet-Spot policy:** Follow the [owner decision](DECISIONS.md#2026-11-14--sweet-spot--optimum-workflow-simplification) and active rules; default and documentation tests govern independent merges. The CLI still enforces older receipt checks. Front checkpoints carry the epoch and project-bound consent under their existing bindings (workflow-audit F2, 2026-11-18), so a fresh-directory restore retains them; automatic re-recording from DECISIONS remains the path for archives created before that carry.
 
 [Project goal (standing)](DECISIONS.md#project-goal-standing)
-# Status and handoff
-
-This file's name is historical: it is the single status record the main agent
-keeps current (owner decisions live in DECISIONS.md and are linked, never
-restated — C43).
+# Status and handoff — the main agent's single status record (filename historical; owner decisions live in DECISIONS.md, linked never restated — C43)
 Start with [ADVISOR_START.md](ADVISOR_START.md); roadmap and Backlog: [PROJECT.md](../PROJECT.md). Check live Git heads and releases. Owner decisions: [decision register](DECISIONS.md) and [Studio catalog](https://github.com/mojeroshd/studio/blob/main/docs/CATALOG.md); historical context: [context history](ledger/task/docs-owner-context-history.md); operations and gate messages: [RUNBOOK.md](RUNBOOK.md).
 ## Current context
 ### Current 1987 and cross-repository architecture handoff — 2026-11-14
