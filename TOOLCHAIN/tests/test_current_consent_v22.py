@@ -40,13 +40,16 @@ class CurrentConsent(unittest.TestCase):
  def test_expired_record_remains_historical_evidence_only(self):
   recorded=self.c['authorization_origin']['created_at']+100
   with patch.object(C.time,'time',return_value=recorded):p=self.proof()
-  with patch.object(C.time,'time',return_value=recorded+86401):
-   self.assertTrue(C.verify(p,self.expected(),self.p,'evidence'))
-   self.assertTrue(C.verify(p,self.expected(),self.p,'dispatch'))
+  # Relocation tolerance holds inside the recorded validity window (F12).
+  with patch.object(C.time,'time',return_value=recorded+3600):
    import shutil
    moved=self.p.parent/'moved';shutil.copytree(self.p,moved)
    self.assertTrue(C.verify(p,self.expected(),moved,'dispatch'))
    p['project_root']='.';self.assertTrue(C.verify(p,self.expected(),moved,'dispatch'))
+  # After the window the record is evidence of a past grant, never dispatch authority.
+  with patch.object(C.time,'time',return_value=recorded+86401):
+   self.assertTrue(C.verify(p,self.expected(),self.p,'evidence'))
+   with self.assertRaises(ValueError):C.verify(p,self.expected(),self.p,'dispatch')
  def test_future_record_is_rejected_in_both_modes(self):
   p=self.proof();p['recorded_at']+=1;p['expires_at']+=1
   for mode in ('dispatch','evidence'):

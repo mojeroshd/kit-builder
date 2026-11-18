@@ -74,6 +74,17 @@ class RouteView(unittest.TestCase):
   result=json.loads(proc.stdout);route=result.pop('route');self.assertEqual(result,expected)
   self.assertEqual(proc.returncode,2 if expected['status']=='BLOCKED' else 0)
   self.assertEqual(snapshot(),before);self.assertFalse(log.exists());self.assertEqual(len(route['steps']),len(R.STEPS))
+ def test_failure_log_default_lives_outside_any_checkout(self):
+  import front_cli
+  state=Path(self.tmp.name)/'state'
+  env={k:v for k,v in os.environ.items() if k!='LEDGER_FRONT_FAILURE_LOG'}
+  env['XDG_STATE_HOME']=str(state)
+  args=type('A',(),{'cmd':'parse','project':''})()
+  with patch.dict(os.environ,env,clear=True):
+   front_cli.failure(args,ValueError('fixture'),2)
+  dest=state/'kit-builder'/'FRONT_FAILURES.jsonl'
+  self.assertTrue(dest.is_file());self.assertIn('fixture',dest.read_text())
+  self.assertFalse((ROOT.parent/'FRONT_FAILURES.jsonl').exists() and 'fixture' in (ROOT.parent/'FRONT_FAILURES.jsonl').read_text())
  def test_invalid_route_arguments_do_not_write_failure_log(self):
   import front_cli
   p=Path(self.tmp.name)/'failure.jsonl'

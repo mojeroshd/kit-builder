@@ -76,6 +76,10 @@ def verify(proof,expected,root,mode,relocatable_editorial=False):
  if not isinstance(proof['intent_reference'],str) or not proof['intent_reference'].startswith('current-chat:') or not 14<len(proof['intent_reference'])<1001:raise ValueError('Current intent reference required')
  now=int(time.time());start=proof['recorded_at'];end=proof['expires_at']
  if type(start)is not int or type(end)is not int or start<c['authorization_origin']['created_at'] or start>now or end-start!=86400:raise ValueError('Invalid current consent record')
+ # F12: the recorded 24 h window is enforced where it authorizes action.
+ # 'evidence' mode only proves a record was validly made for a past action,
+ # so historical records stay verifiable after their window closes.
+ if mode=='dispatch' and now>end:raise ValueError('Expired current consent record; record a fresh current-chat consent')
  return 'current-chat:'+H(canonical(proof))
 
 def accounting_reference(root):

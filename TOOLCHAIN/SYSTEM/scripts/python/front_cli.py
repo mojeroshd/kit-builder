@@ -263,7 +263,10 @@ def failure(a,error,code,record=True):
    from front_safety import create
    detail['failure_checkpoint']=create(root,'manual');return detail
   except (ValueError,OSError) as secondary:detail['logging_error']=type(secondary).__name__
- dest=Path(os.environ.get('LEDGER_FRONT_FAILURE_LOG',str(ROOT.parent/'FRONT_FAILURES.jsonl')));dest.parent.mkdir(parents=True,exist_ok=True)
+ # F13: the default failure log lives in the per-user state dir, outside any
+ # checkout, so the documentation test suite never trips over it (audit 01).
+ state=Path(os.environ.get('XDG_STATE_HOME',str(Path.home()/'.local'/'state')))
+ dest=Path(os.environ.get('LEDGER_FRONT_FAILURE_LOG',str(state/'kit-builder'/'FRONT_FAILURES.jsonl')));dest.parent.mkdir(parents=True,exist_ok=True)
  with dest.open('a') as f:f.write(json.dumps(detail,ensure_ascii=False)+'\n');f.flush();os.fsync(f.fileno())
  return detail
 
