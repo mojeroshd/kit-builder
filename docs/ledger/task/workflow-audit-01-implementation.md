@@ -197,14 +197,41 @@ pass; extended suite shows no NEW failures versus main. Kit merges before Studio
   offline Zod 4 package via `LEDGER_TEST_ZOD` (`test_owner_transcripts`);
   the kit environment manifest now records it (verified: zod 4.5.4 from the
   Studio checkout's node_modules).
+## Reconciliation — F2 landed twice (2026-11-18, at the merge)
+
+- The F2 subagent's implementation reached origin/main (`9c6e05a`) only after
+  the coordinator had verified its absence and implemented F2 independently
+  on this branch. Both implementations are semantically equivalent (carry
+  epoch + project-bound consent as hash-bound members; pre-validate before
+  any write; retain on restore; legacy archives keep the new-epoch path).
+  The merged result keeps **the subagent's `front_safety.py`** — it was
+  already on main and validates the full grant field set at create — with
+  its `modules.json` pin and its `project_authority.py` consumer alignment.
+  The coordinator's variant was dropped in the merge; its extra regression
+  test (`test_checkpoint_consent_carry_bindings`: create-side refusals,
+  epoch-only carry, forged-archive refusal) was kept, with assertions aligned
+  to the kept implementation's messages, and the F12 expiry correction was
+  applied on top of the subagent's `test_fresh_consent_after_restore`.
+- Registry after reconciliation: milestone2 94 tests (both new F2 tests),
+  route 25, v31 62 — digests recomputed in `front_acceptance.py`.
+- Merged-tree evidence (clean sandbox, CPython 3.13, non-root):
+  `test_rules_docs.py` OK; `test_front_milestone2` 94 OK;
+  `test_v31_gate_receipts` 62 OK; full default suite **878 ran, 0 failures,
+  37/37, handoff PASS** (report `20261118T172227936087Z`); extended suite
+  1,536 ran with a failing-identity set **identical** to pristine main
+  (165 common, zero new — report `20261118T172659161255Z` vs main's
+  `20261118T171404173660Z`).
+
 ## Final integration verification (merge gate, 2026-11-18)
 
 - Environment: clean sandbox, CPython 3.13.18, non-root, deps from the lock
   plus the recorded extras, `LEDGER_TEST_ZOD` supplied per the manifest.
-- Default suite on this branch: **877 ran (760 registry + 117 research),
-  0 failures, 0 errors, 37/37 suites passed, handoff comparison PASS**
-  (report `20261118T170454342927Z`). Baseline on clean main `5fb64c7` in the
-  same environment: 754 registry tests, 0 failures, 36/36 suites.
+- Default suite on this branch (pre-reconciliation run): 877 ran
+  (760 registry + 117 research), 0 failures, 0 errors, 37/37 suites passed,
+  handoff comparison PASS (report `20261118T170454342927Z`); the merged
+  final state re-verified at 878 ran / 761 registry, 0 failures (above).
+  Baseline on clean main `5fb64c7` in the same environment: 754 registry
+  tests, 0 failures, 36/36 suites.
 - Extended suite comparison (owner merge criteria, 2026-11-10): branch
   1,535 ran, 2 failures, 172 errors; pristine main 1,531 ran, 2 failures,
   172 errors. **The failing test identity sets are identical (165 common,
