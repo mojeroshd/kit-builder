@@ -491,3 +491,7 @@ Scope: timing discrepancies strictly under one-third of a second (333 ms) in sub
 ## 2026-11-18 — Bounded pre-episode cleanup scope
 
 Source: owner reply in the main Muse on 2026-11-18 («پیشنهاد خودت رو انجام بده»), accepting the main agent's proposal. Scope: before the next episode, only (1) implement the sub-one-third-second timing tolerance in the timing checks, and (2) clean the remaining old three-agent code identifiers/paths recorded as the F10 follow-up. Explicitly NOT in scope: the 165 pre-existing extended-suite failures and retiring the legacy parallel dispatch paths (F14) — both stay recorded backlog until one actually blocks an episode.
+
+## 2026-11-19 — Quality-tools adoption plan approved
+
+Source: owner reply in the main Muse on 2026-11-19 («همین برنامه رو انجام بده»), accepting the plan presented from the 2026-11-18 deep-research findings. Scope: (1) install and integrate the genuinely new free tools — DepthFlow (3D motion on archival photos, as pre-render plates) and the official Remotion transitions/effects packages; (2) build one short sample on real episode material using the already-vendored Remocn components and shotcraft-style scenes plus the new tools, for the owner's opinion; (3) only the tools the owner approves from that sample become eligible in the Studio inventory manifest. Paid template packs (RenderComp, Onda) are NOT approved and stay deferred. Licensing is not a constraint per the owner's standing instruction.
