@@ -546,7 +546,7 @@ class RulesDocumentation(unittest.TestCase):
         finally:
             sys.path.pop(0)
 
-    def test_competitor_transcript_retrieval_workflow(self):
+    def test_owner_supplied_competitor_transcript_workflow(self):
         rules = (ROOT / 'docs/RULES.md').read_text(encoding='utf-8')
         readme = (ROOT / 'README.md').read_text(encoding='utf-8')
         self.assertIn('[K25] Competitor transcripts are retrieved by the agent', rules)
