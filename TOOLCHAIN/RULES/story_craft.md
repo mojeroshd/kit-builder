@@ -18,3 +18,18 @@ New hosts use `duration_policy=adaptive-understanding.v1`. Actual decoded narrat
 
 ## Written for the ear
 One idea per sentence; clear referents; purposeful variation of sentence length; numbers with sourced units/comparisons; no padded clauses or generic suspense. Existing check.py advisories remain advisories. Treat minimum words as a planning proxy, not a reason to damage an accepted narrative. For all new episodes, use the independently reviewed adaptive pre-audio plan at Checkpoint B, whether shorter or longer. The old planned-short contract is legacy-only; no fabricated review or automatic duration-driven regeneration. Exact decoded runtime remains separate.
+
+## Story-craft review sheet — mandatory Gate 2 artifact (owner decision, 2026-11-19)
+
+For EVERY episode, the independent reviewer of the narration text (a reviewer who did not write the draft) records a story-craft review sheet in the episode packet before the text may be delivered for the owner's Gate 2 approval. The sheet replaces free-form review notes; it is a recorded artifact of the existing independent review, not an extra gate. Each of the eight items requires a PASS or FAIL verdict PLUS quoted evidence from the script itself; a bare tick, or a verdict without quoted evidence, is invalid.
+
+1. **Hook.** The hook opens with the most consequential unresolved fact; no greeting, topic announcement or call to action. Evidence: quote the opening lines.
+2. **Payoff.** The hook's promise is paid off. Evidence: quote the closing lines that pay it off.
+3. **Central question.** The episode's one central question is answered by the end. Evidence: state the answer in one line.
+4. **Forward pressure.** Every beat ends with forward pressure created by substance. Evidence: list each beat's closing pressure, or flag the exception.
+5. **Question chain.** Each answered question opens a deeper one. Evidence: map the chain briefly.
+6. **Escalation.** Escalation changes the viewer's model at least twice. Evidence: name the turns.
+7. **Written for the ear.** One idea per sentence, clear referents, no padded clauses. Evidence: spot-check quotations.
+8. **Source coverage.** Every claim and number in the script maps to the source map. Evidence: confirm coverage (state what was checked and any unmapped item).
+
+Any FAIL means the author fixes the script and the reviewer re-reviews the changed material before delivery. The completed sheet is stored with the episode packet and accompanies the narration when it is presented for owner text approval.

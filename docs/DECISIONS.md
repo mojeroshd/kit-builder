@@ -511,3 +511,11 @@ Source: owner replies in the main Muse on 2026-11-19. The owner opened the next 
 Selected topic: the Panic of 1907 and the birth of the Federal Reserve. The one clear question: "In 1907 one 70-year-old private citizen, J.P. Morgan, was America's central bank — why did Congress decide the country could never again depend on one man?"
 
 Scope: Gate 1 topic selection only. This is not a Text Lock, not a listening or video acceptance, and not publication approval; each later gate keeps its own separate owner decision.
+
+## 2026-11-19 — Permanent rule: story-craft review sheet in every Gate 2 independent review
+
+Source: owner reply in the main Muse on 2026-11-19, approving the main agent's proposal to make the sheet a permanent, always-applied part of the Gate 2 flow. Exact owner reply:
+
+> موافقم که اضافه بشه و همیشه رعایت بشه
+
+Scope: for every episode, the independent reviewer of the narration text records a story-craft review sheet (TOOLCHAIN/RULES/story_craft.md) with eight items — hook quality, hook payoff, central question answered, per-beat forward pressure, question chain, escalation turns, written-for-the-ear spot checks, and full source-map coverage. Each item requires a pass/fail verdict plus quoted evidence from the script; bare ticks are invalid. Any fail means fix and re-review before the text is delivered for the owner's text approval. The sheet replaces free-form review notes; it is a recorded artifact of the existing independent review, not an additional owner gate. First application: the E3 (1907) narration in this same task.
