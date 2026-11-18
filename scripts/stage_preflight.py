@@ -34,7 +34,10 @@ GATE_TAGS = {
     4: {'studio','render','graphics','visual','visual-review','document','pdf','crop','captions','camera','text-fit','motion'},
     5: {'publication','package','release','thumbnail','delivery','handoff'},
 }
-COMMON_TAGS = {'restore','consent','checkpoint','route','sandbox','dependencies','setup','testing','tests','git','documentation','advisor'}
+# 'advisor' remains a routing key only because ~90 immutable journal entries
+# carry it as their stage tag and the journal's append-only bytes cannot be
+# renamed. New lessons use 'main-agent' (single-main-agent model, 2026-11-18).
+COMMON_TAGS = {'restore','consent','checkpoint','route','sandbox','dependencies','setup','testing','tests','git','documentation','advisor','main-agent'}
 IGNORED_TAGS = {'phase1'}
 
 def future_routes(entry):

@@ -13,9 +13,27 @@ class SubtitleTests(unittest.TestCase):
     def test_changed_word(self):
         with self.assertRaisesRegex(ValueError, 'narration'):
             pub.validate_srt(self.good.replace('rose', 'soared').encode(), 'Silver rose then fell.')
-    def test_overlap(self):
+    def test_overlap_within_tolerance_passes_with_note(self):
+        notes = []
+        count = pub.validate_srt(self.good.replace('00:00:01,250 -->', '00:00:01,249 -->').encode(), 'Silver rose then fell.', notes)
+        self.assertEqual(2, count)
+        self.assertEqual(1, len(notes))
+        self.assertIn('1 ms', notes[0])
+    def test_overlap_just_below_tolerance_passes(self):
+        notes = []
+        count = pub.validate_srt(self.good.replace('00:00:01,250 -->', '00:00:00,918 -->').encode(), 'Silver rose then fell.', notes)
+        self.assertEqual(2, count)
+        self.assertEqual(1, len(notes))
+        self.assertIn('332 ms', notes[0])
+    def test_overlap_at_tolerance_rejected(self):
         with self.assertRaisesRegex(ValueError, 'overlap'):
-            pub.validate_srt(self.good.replace('00:00:01,250 -->', '00:00:01,249 -->').encode(), 'Silver rose then fell.')
+            pub.validate_srt(self.good.replace('00:00:01,250 -->', '00:00:00,917 -->').encode(), 'Silver rose then fell.')
+    def test_overlap_above_tolerance_rejected(self):
+        with self.assertRaisesRegex(ValueError, 'overlap'):
+            pub.validate_srt(self.good.replace('00:00:01,250 -->', '00:00:00,850 -->').encode(), 'Silver rose then fell.')
+    def test_changed_word_with_tolerated_overlap_still_rejected(self):
+        with self.assertRaisesRegex(ValueError, 'narration'):
+            pub.validate_srt(self.good.replace('rose', 'soared').replace('00:00:01,250 -->', '00:00:01,249 -->').encode(), 'Silver rose then fell.')
     def test_bad_timestamp(self):
         with self.assertRaisesRegex(ValueError, 'timestamp'):
             pub.validate_srt(self.good.replace('00:00:01,250 -->', '00:00:61,250 -->').encode(), 'Silver rose then fell.')

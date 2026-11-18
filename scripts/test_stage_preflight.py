@@ -20,6 +20,9 @@ class Preflight(unittest.TestCase):
    r=subprocess.run([sys.executable,'-B',str(ROOT/'scripts/stage_preflight.py'),'--gate',str(gate)],capture_output=True,text=True,timeout=1)
    self.assertEqual(r.returncode,0,r.stderr);self.assertIn('nor intercepts',r.stdout)
  def test_future_lessons_route_to_relevant_or_all_gates(self):
+  self.assertEqual(P.future_routes({'stage':'main-agent'}),set(range(1,6)))
+  self.assertEqual(P.future_routes({'stage':'main-agent,script'}),set(range(1,6)))
+  self.assertEqual(P.future_routes({'stage':'advisor'}),set(range(1,6)))
   self.assertEqual(P.future_routes({'stage':'research,transcript'}),{1})
   self.assertEqual(P.future_routes({'stage':'studio,graphics'}),{4})
   self.assertEqual(P.future_routes({'stage':'phase1,mystery'}),set(range(1,6)))

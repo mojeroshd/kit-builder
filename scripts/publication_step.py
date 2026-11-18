@@ -4,6 +4,13 @@ import re
 
 _TIMESTAMP = re.compile(r'^(\d{2}):(\d{2}):(\d{2}),(\d{3})$')
 
+# Owner decision 2026-11-18 (docs/DECISIONS.md, commit b67b477): a timing
+# discrepancy strictly under one-third of a second in subtitle/alignment
+# timing checks passes with a recorded note instead of failing the step.
+# This tolerance covers timing only; content checks (the subtitle word
+# stream must equal the locked narration) are exactly as strict as before.
+TIMING_TOLERANCE_MS = 333
+
 def _timestamp(value):
     match = _TIMESTAMP.fullmatch(value)
     if not match:
@@ -13,7 +20,7 @@ def _timestamp(value):
         raise ValueError('bad timestamp: ' + value)
     return ((hours * 60 + minutes) * 60 + seconds) * 1000 + millis
 
-def validate_srt(data, narration):
+def validate_srt(data, narration, notes=None):
     try:
         text = data.decode('utf-8')
     except UnicodeDecodeError as exc:
@@ -34,7 +41,11 @@ def validate_srt(data, narration):
             raise ValueError('bad timestamp range')
         start, end = map(_timestamp, parts)
         if start < previous_end:
-            raise ValueError('SRT cue overlap or nonmonotonic time')
+            overlap_ms = previous_end - start
+            if overlap_ms >= TIMING_TOLERANCE_MS:
+                raise ValueError('SRT cue overlap or nonmonotonic time')
+            if notes is not None:
+                notes.append(f'cue {expected}: start is {overlap_ms} ms before the previous cue end; accepted under the {TIMING_TOLERANCE_MS} ms timing tolerance (owner decision 2026-11-18), no correction applied')
         if end <= start:
             raise ValueError('SRT cue end must follow start')
         previous_end = end
@@ -213,7 +224,8 @@ def run():
         raise ValueError('claim ledger differs from verified handoff')
     claims = {x['claim_id']: x for x in ledger['claims']}
     if len(claims) != len(ledger['claims']): raise ValueError('duplicate claim IDs')
-    n = validate_srt(srt, locked_narration(script_bytes, shots))
+    timing_notes = []
+    n = validate_srt(srt, locked_narration(script_bytes, shots), timing_notes)
     desc = validate_metadata(authored, claims, shots, fps)
     image_result = validate_owner_image(args.owner_image) if args.owner_image else None
     out = Path(args.out)
@@ -228,12 +240,14 @@ def run():
         lines += ['## Description', '', desc, '', '## Tags', '', ', '.join(authored['tags']), '', '## Pinned-comment question', '', authored['pinned_question']['text'], '', 'Structural claim-ID checks do not prove editorial truth, image-title complementarity, visual quality, rights, video acceptance or public approval.', '']
         (temp/'draft.md').write_text('\n'.join(lines), encoding='utf-8')
         (temp/'captions.srt').write_bytes(srt)
-        manifest = {'status':'PRIVATE_FIXTURE' if args.fixture else 'PRIVATE_DRAFT', 'handoff_sha256':h(handoff), 'ledger_sha256':h(read_regular(args.ledger)), 'authored_json_sha256':h(read_regular(args.authored_json)), 'subtitle_path':'captions.srt', 'subtitle_sha256':h(srt), 'studio_release':args.studio_release, 'studio_asset_path':name, 'studio_checksums_path':Path(args.studio_checksums).name, 'studio_checksums_sha256':h(sums), 'subtitle_cues':n, 'handoff_status':checked['status'], 'source_provenance':'fixture' if args.fixture else 'caller-supplied; independently verify release and checksums', 'not_approved_for_publication':True, 'owner_image_check': image_result}
+        manifest = {'status':'PRIVATE_FIXTURE' if args.fixture else 'PRIVATE_DRAFT', 'handoff_sha256':h(handoff), 'ledger_sha256':h(read_regular(args.ledger)), 'authored_json_sha256':h(read_regular(args.authored_json)), 'subtitle_path':'captions.srt', 'subtitle_sha256':h(srt), 'studio_release':args.studio_release, 'studio_asset_path':name, 'studio_checksums_path':Path(args.studio_checksums).name, 'studio_checksums_sha256':h(sums), 'subtitle_cues':n, 'timing_tolerance_notes':timing_notes, 'handoff_status':checked['status'], 'source_provenance':'fixture' if args.fixture else 'caller-supplied; independently verify release and checksums', 'not_approved_for_publication':True, 'owner_image_check': image_result}
         (temp/'manifest.json').write_text(json.dumps(manifest, indent=2, ensure_ascii=False)+'\n',encoding='utf-8')
         os.rename(temp, out)
     except Exception:
         shutil.rmtree(temp)
         raise
+    for note in timing_notes:
+        print('TIMING NOTE:', note)
     print('PRIVATE DRAFT written:', out, '(subtitle cues:', n, ')')
 
 if __name__ == '__main__':

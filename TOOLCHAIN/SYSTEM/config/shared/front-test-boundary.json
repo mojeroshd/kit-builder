@@ -21815,7 +21815,39 @@
       "profile_reason": "Regression coverage for current five-gate work."
     },
     {
-      "id": "test_publication_step.SubtitleTests.test_overlap",
+      "id": "test_publication_step.SubtitleTests.test_overlap_within_tolerance_passes_with_note",
+      "path": "../scripts/test_publication_step.py",
+      "status": "active",
+      "reason": "Private draft publication and SRT validator fixtures",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_publication_step.SubtitleTests.test_overlap_just_below_tolerance_passes",
+      "path": "../scripts/test_publication_step.py",
+      "status": "active",
+      "reason": "Private draft publication and SRT validator fixtures",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_publication_step.SubtitleTests.test_overlap_at_tolerance_rejected",
+      "path": "../scripts/test_publication_step.py",
+      "status": "active",
+      "reason": "Private draft publication and SRT validator fixtures",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_publication_step.SubtitleTests.test_overlap_above_tolerance_rejected",
+      "path": "../scripts/test_publication_step.py",
+      "status": "active",
+      "reason": "Private draft publication and SRT validator fixtures",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_publication_step.SubtitleTests.test_changed_word_with_tolerated_overlap_still_rejected",
       "path": "../scripts/test_publication_step.py",
       "status": "active",
       "reason": "Private draft publication and SRT validator fixtures",
