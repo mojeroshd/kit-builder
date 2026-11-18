@@ -471,3 +471,11 @@ Source: owner reply in the main Muse on 2026-11-18, after reviewing the private 
 > دیدمش. خوب بود. البته هنوز کلی تصویر تکراری داره ولی فعلا ترجیح میدم همین طوری منتشرش کنم و بریم سراغ موارد بعدی.
 
 This accepts the E2 candidate as-is at the final review gate, with the repeated-images reservation recorded and knowingly not fixed in this round. The owner will publish it himself; publication is his own action. This closes the E2 continuation task (Studio ledger, commit 695bee3).
+
+## 2026-11-18 — All ten workflow-audit proposals approved for implementation
+
+Source: owner reply in the main Muse on 2026-11-18, after the read-only workflow audit report (`docs/ledger/task/workflow-audit-01.md`, kit main c252b07) and a plain-language presentation of its ten recommended changes. Exact owner reply:
+
+> هر ۱۰ پیشنهاد رو تأیید می‌کنم، انجام بده
+
+Scope: implement the audit's ten recommended workflow changes (bootstrap manifest; consent surviving restore; topic-step inventory coverage; inventory-first mechanical gate at episode-plan construction; full-set staging dry-run at sample time with unconditional bought checks; documented chunked full-render path; one full-render approval rule; one Gate 5 draft run against the real E2 candidate; single status source with generated anchors; single-agent language pass) plus the two minor fixes named in the same presentation (consent expiry enforcement; failure-log location). For the full-render rule, the model is the one in the owner's own 2026-11-18 working method: a full private render only with his explicit permission, full-video acceptance separate; the contradictory automatic-render text is removed. This approval does not waive any episode gate and does not authorize publication.
