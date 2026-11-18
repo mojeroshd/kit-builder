@@ -179,6 +179,24 @@ pass; extended suite shows no NEW failures versus main. Kit merges before Studio
   ADVISOR_QUEUE.md was already marked superseded/historical and stays as a
   record. Kit AGENTS.md pre-attempt wording updated ("main-agent, Kit Builder
   or Studio work").
+- **Suite-registry registration (found at the merge gate):** new test methods
+  must be registered in `TOOLCHAIN/SYSTEM/config/shared/front-test-boundary.json`
+  and the per-file accepted digests in `front_acceptance.py` updated, or
+  `TOOLCHAIN/run.py test` fails closed before running. The F7/F13 route tests
+  and the F2 milestone test were registered this way (route suite 22 → 25,
+  milestone2 92 → 93). Direct `unittest` runs bypass this validation — the
+  full runner is the only trustworthy gate.
+- **F2 fallout in `test_v31_gate_receipts` (3 tests):** three tests encoded
+  the pre-F2 restore state (fresh epoch, no grant). They were updated to
+  reach their guarded preconditions explicitly — the carried-grant path is
+  asserted first where relevant, then the no-grant/changed-epoch state is
+  created on purpose (remove the carried grant; rotate the epoch) and every
+  original refusal/rebind assertion runs unchanged. Fresh evidence:
+  `test_v31_gate_receipts` 62 OK, `test_front_milestone2` 93 OK.
+- **F3 manifest gap found at the gate:** the default suite also needs an
+  offline Zod 4 package via `LEDGER_TEST_ZOD` (`test_owner_transcripts`);
+  the kit environment manifest now records it (verified: zod 4.5.4 from the
+  Studio checkout's node_modules).
 - **Code identifiers — scoped follow-up (recorded, not changed):** the role
   byte-locks in `scripts/append_lesson.py` (`AI1_Research_Agent` /
   `AI2_Pipeline_Agent`), the `.front-work/AI1_Research_Agent/TOOLS/…` path in
