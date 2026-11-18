@@ -147,3 +147,31 @@ are `AI1_Research_Agent` and `AI2_Pipeline_Agent`
   kept for the reasons in the analysis above: they name the shipped
   distribution layout and the append-only journal's routing keys, so
   renaming them would be a behaviour change, which the item forbids.
+
+## Merge-gate verification (fresh, clean clones, recorded environment)
+
+Environment: CPython 3.13.18 standalone, deps from the lock + extras
+(`test-deps` → the recorded deps dir), `LEDGER_TEST_ZOD` from the Studio
+checkout, run as a non-root user (the suites refuse root: "Owner
+verification requires a non-root isolated agent" — a root run of the
+branch showed exactly those 57 refusals and nothing else).
+
+- Documentation check: `test_rules_docs.py` — **12 tests OK**.
+- Default suite, this branch: **882 ran, 0 failures, 0 errors, 37/37
+  suites, handoff PASS** (report `20261118T180032942053Z`). Registry 765
+  = main's 761 + 4 net new publication tests.
+- Default suite, pristine main `242c3ab`, same environment: **878 ran,
+  0 failures, 0 errors, 37/37, handoff PASS** (report
+  `20261118T180439790786Z`) — the recorded baseline reproduced exactly.
+- Extended suite (owner 2026-11-10 criteria): branch 1,540 ran
+  (2 failures, 88 errors); main 1,536 ran (2 failures, 88 errors).
+  **Failing-identity sets are identical (157 each in this environment;
+  zero branch-only, zero main-only)** — no new failures; the +4 ran is
+  exactly the new tolerance tests. (The 165 figure in the audit
+  implementation report was measured in the earlier sandbox; the paired
+  same-environment comparison is the criterion.)
+- Task tests standalone: `test_publication_step.py` **35 OK**;
+  `test_stage_preflight.py` **18 OK**.
+- Studio branch (README sentence only): lean-render discover **102 tests
+  OK**, `test_catalog.py` PASS, `verify-toolkit-pins.py` PASS,
+  `verify-environment.cjs` PASS.
