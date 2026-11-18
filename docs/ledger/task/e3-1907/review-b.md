@@ -266,3 +266,131 @@ follows this log.
 - **Sheet watch item (item 4) — APPLIED.** B6 now ends on the cash
   premium ("But cash itself had grown so scarce it traded at a
   premium"), with the gold inflow moved before it.
+
+## Re-review of the fix pass
+
+Re-reviewer: independent (did not write the draft or the fixes).
+Scope: only the material changed by the fix pass at head `55ca541`,
+checked against Review B's findings above (commit `07c7089`).
+Unchanged beats were not re-audited. The narration was not edited.
+
+**1. MAJOR-1 (B7 / C21) — CONFIRMED.** The Washington passage now
+reads: "On Monday, November 4th, U.S. Steel's Gary and Frick
+carried Morgan's plan to President Roosevelt — and won his promise
+not to block U.S. Steel's purchase of Tennessee Coal and Iron's
+shares under antitrust law: the purchase that saved the brokerage.
+One man's word had set the terms; a president underwrote them."
+Factually right: Elbert Gary and Henry Clay Frick were the
+emissaries, November 4, 1907 was a Monday (calendar-checked), the
+assurance was Roosevelt's non-prosecution promise on antitrust
+grounds, and the transaction is described as a purchase of TC&I
+shares — "merger" appears nowhere in the script. C21's claim,
+limitation and sentence fields match the shipped text: the claim
+names Gary and Frick, the November 4 date and the share purchase;
+the limitation records that the rewrite followed MAJOR-1's
+rejection of crediting the clearance to Morgan personally.
+
+**2. MAJOR-2 (B8 / C13) — CONFIRMED.** B8 now reads: "The
+Knickerbocker was left to fall because he could not certify its
+books in the hours he had." B5 still states the outcome correctly
+("the Knickerbocker had suspended payments"), and C13's limitation
+now records the March 1908 reopening. No remaining wording claims
+or implies the trust died or failed permanently; B1's generic
+"which institutions lived, and which died" is the pre-existing
+framing of Morgan's decision power, names no institution, and was
+not the wording Review B flagged.
+
+**3. MINOR-1 (B8 / C25) — CONFIRMED.** The quotation now reads,
+inside the quotation marks: "Before money or anything else. Money
+cannot buy it. Because a man I do not trust could not get money
+from me on all the bonds in Christendom." — matching the
+December 19, 1912 transcript wording recorded at S4. C25 updated.
+
+**4. MINOR-2 (B2 / C05) — CONFIRMED.** B2 now reads: "President
+Cleveland went not to Congress, but to Morgan — and a syndicate he
+co-led with August Belmont delivered more than sixty-five million
+dollars in gold". C05's limitation records the Morgan–Belmont
+co-leadership.
+
+**5. MINOR-3 (B8 / C24) — CONFIRMED.** B8 now reads: "The committee
+counted what one network around Morgan held: three hundred
+forty-one directorships, in one hundred twelve corporations,
+holding more than twenty-two billion dollars in resources and
+capitalization." Both fixes present: "held" for "controlled", and
+"resources and capitalization" for the Pujo metric. C24 updated.
+
+**6. MINOR-4 (B1) — CONFIRMED.** "The richest nation on earth" is
+gone (full-text search: absent). B1 now reads: "This is how the
+United States came to depend on one man's heartbeat".
+
+**7. MINOR-5 (B7 / C20) — CONFIRMED.** C20's claim text now covers
+both details: "Morgan summoned the trust company presidents to his
+library on East 36th Street" and "during the night Morgan played
+solitaire in his study while the presidents argued". Chernow,
+*The House of Morgan* (1990), is present as S10 in `source-map.md`
+(mapped C20→S8+S6+S10) and as S10 in the research brief's source
+list.
+
+**8. MINOR-6 (B6 / C17) — CONFIRMED.** B6 now reads: "Treasury
+Secretary Cortelyou put twenty-five million dollars into New
+York's national banks; within days, nearly thirty-eight million.
+The effort nearly emptied the Treasury itself." The "nearly
+emptied" clause is a separate sentence, detached from the
+"within days" timing; C17's limitation records the mid-November
+basis for the near-exhaustion state.
+
+**9. MINOR-11 (ledger hygiene) — CONFIRMED.** The ledger parses as
+clean CSV, machine-checked: 30 data rows × 18 columns, claim IDs
+C01–C30 in order, every row's `evidence_status` = SUPPORTED. The
+`narration_sentence` fields for C05, C11, C13, C16, C17, C18, C19,
+C20, C21, C24, C25 and C28 were each matched against `narration.md`
+(whitespace-normalised; C20/C21 use "…" between verbatim fragments)
+and all match the shipped text. Sole typographic note: C25's
+ledger field delimits the Morgan quotation with single quotes
+where the narration uses double quotes; the quoted wording itself
+is character-identical, including "Because".
+
+**10. Story-craft sheet impact (changed items only).**
+- Item 4 (forward pressure) — **PASS.** B6 now ends on the cash
+  premium, not on relief: "Gold flowed in from Europe — more than
+  a hundred million dollars of it. But cash itself had grown so
+  scarce it traded at a premium." The beat closes on an unresolved
+  emergency state (cash itself scarce), and B7 opens into it
+  ("But on Saturday, November 2nd, the fire reached Moore and
+  Schley"). Forward pressure is improved over the reviewed draft,
+  whose B6 ended on the gold inflow.
+- Item 6 (escalation) — **PASS.** The B7 turn survives its factual
+  repair: "One man's word had set the terms; a president
+  underwrote them." The viewer's model still changes at this point
+  — a private citizen's plan, carried by his emissaries, is ratified
+  by the President — and it now does so without crediting Morgan
+  personally with the Washington trip or misnaming the transaction.
+- Item 8 (source coverage) — **PASS.** Every detail changed in
+  B1, B2, B5, B6, B7 and B8 maps to a claim ID and source: the
+  removed "richest nation on earth" is unmapped no longer because
+  it is absent; solitaire and East 36th Street are inside C20 with
+  S10 added; the B7 Washington passage is inside the rewritten C21;
+  no changed sentence introduces an unmapped number or detail.
+
+**11. Global check, changed beats only (B1, B2, B5, B6, B7, B8) —
+CONFIRMED.** The offsetting trims introduce no new factual error,
+unmapped number, or broken referent: B1's "deciding which
+institutions lived, and which died" restates the original framing;
+B2's trims ("even", "at once" removed) change no fact; B5's "with
+only hours to do it" and "stopped clearing the Knickerbocker's
+checks" match S1/C11; B6's pool sentence drops the funder phrase
+but keeps C16's $25M pool claim intact, and the gold/premium
+reorder asserts no new date; B7's "Tennessee Coal and Iron shares
+no one could price" matches C21's collateral account; B8's changes
+are items 2, 3 and 5 above. Word count recounted per beat against
+`duration-plan.json`: 108+140+78+105+159+165+199+195+203+96 =
+1,448 words — unchanged, and inside the 1,300–1,450 brief range.
+
+### Overall verdict: DELIVER
+
+All fix-pass items (MAJOR-1, MAJOR-2, MINOR-1 through MINOR-6,
+MINOR-11) are CONFIRMED, and the three affected story-craft sheet
+items (4, 6, 8) are PASS on the new text. No remaining items. The
+changed material is ready to proceed to the Gate 2 owner text
+review; this re-review is not a Text Lock and does not substitute
+for the owner's approval.
