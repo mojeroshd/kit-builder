@@ -519,7 +519,7 @@ Run the [mandatory gate preflight](../scripts/stage_preflight.py) as the first c
 
 **Gate 3 — audio/listening:** L310 project/consent/checkpoint identity; L312 handoff cap; L318 full 40-character release target; L321 archive history. Verify real source-bound receipts, no retry after provider failure, and actual independent plan audit before new audio.
 
-**Gate 4 — Studio:** L304 actor order, L305 word onset, L306 verified dependency links, L308 PDF geometry, L309 caption fixture, L310 restore, L311 full context/real trigger, L312 handoff cap, L313 hidden DOM inventory, L314 camera observations, L315 background motion, L316 glyph ink, L317 measured text fit, L318 full release SHA, L321 archive history. Sample-specific approvals do not authorize full render.
+**Gate 4 — Studio:** L304 actor order, L305 word onset, L306 verified dependency links, L308 PDF geometry, L309 caption fixture, L310 restore, L311 full context/real trigger, L312 handoff cap, L313 hidden DOM inventory, L314 camera observations, L315 background motion, L316 glyph ink, L317 measured text fit, L318 full release SHA, L321 archive history. Sample-specific approvals do not authorize a full render: a full private render runs only with the owner's explicit permission, and the owner's acceptance of the full video is a separate decision at gate 4.
 
 **Gate 5 — final package:** L310 identity/checkpoint, L312 handoff cap, L318 release SHA, L321 exact archival patches. Verify private release and downloaded hashes; do not imply publication. Across all five gates apply the standing [Sweet-Spot](DECISIONS.md#2026-11-14--sweet-spot--optimum-workflow-simplification) decision without bypassing actual owner gates.
 
