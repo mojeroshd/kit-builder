@@ -4,6 +4,26 @@ import argparse,datetime,json,os,uuid,zipfile
 from front_common import *
 STAGES={'init','research','draft','review','text-lock','audio','timing','handoff','manual'}
 REBUILD={'.work','.build','node_modules','__pycache__','.pytest_cache','.git','runtime','.runtime','dist','cache','.front-runtime'}
+EPOCH_REL='.front-runtime/EPOCH.json';CONSENT_REL='.front-runtime/CONSENT.json'
+EPOCH_KEY='PROJECT/'+EPOCH_REL;CONSENT_KEY='PROJECT/'+CONSENT_REL
+def check_grant(doc,project_id):
+ # The existing require_consent binding, reused for transport: a recorded grant
+ # may be carried only for the project it was recorded for, with its fields intact.
+ require(isinstance(doc,dict) and doc.get('schema')=='timeledger.front-consent.v1' and doc.get('project_id')==project_id and isinstance(doc.get('epoch_sha256'),str) and re.fullmatch(r'[0-9a-f]{64}',doc['epoch_sha256']) and isinstance(doc.get('grant_nonce'),str) and bool(doc['grant_nonce']) and isinstance(doc.get('owner_message'),str) and bool(doc['owner_message'].strip()) and isinstance(doc.get('intent_ref'),str) and bool(doc['intent_ref'].strip()) and type(doc.get('quota_units')) is int and doc['quota_units']>=0 and doc.get('paid_services') is False and doc.get('automatic_retries') is False,'Recorded consent is not bound to this project; refusing transport')
+def check_epoch(raw):
+ doc=decode(raw);require(isinstance(doc,dict) and isinstance(doc.get('nonce'),str) and bool(doc['nonce']),'Invalid epoch record');return doc
+def carried_runtime(root):
+ # Minimal runtime state for transport (F2): the epoch, plus the consent recorded
+ # under it. Nothing else in .front-runtime is carried. A consent without its
+ # epoch is incoherent transport and is refused, never silently dropped or minted.
+ epoch_path=safe(root,EPOCH_REL,False);consent_path=safe(root,CONSENT_REL,False)
+ carried={}
+ if epoch_path.is_file():
+  raw=epoch_path.read_bytes();check_epoch(raw);carried[EPOCH_REL]=raw
+ if consent_path.is_file():
+  require(EPOCH_REL in carried,'Recorded consent without an epoch cannot be checkpointed; record consent again so it binds a current epoch')
+  raw=consent_path.read_bytes();check_grant(decode(raw),project(root)['authorization_origin']['project_id']);carried[CONSENT_REL]=raw
+ return carried
 def store(root):return Path(os.environ.get('LEDGER_FRONT_CHECKPOINT_DIR',str(Path(root).parent/'FRONT_CHECKPOINTS')))
 def cap():
  from workflow_state import policy
@@ -35,6 +55,10 @@ def create(root,stage):
    continue
   if p.suffix=='.db':dbs[rel]=raw;continue
   screen_bytes(rel,raw);files['PROJECT/'+rel]=raw
+ # Carry the minimal epoch/consent runtime state under the same hash binding as
+ # every other member, so a restore can reinstate the recorded grant (F2).
+ for rel,raw in sorted(carried_runtime(root).items()):
+  screen_bytes(rel,raw);files['PROJECT/'+rel]=raw;observed[rel]=sha(raw)
  # Reuse the frozen-master integrity boundary from the acquisition checkpoint:
  # an active audio lock must never survive without its exact master bytes.
  lock_key='PROJECT/FRONT/auto-work/audio-lock.json'
@@ -64,9 +88,10 @@ def create(root,stage):
  for rel in ('audio/owner/narration_master.wav','OWNER_AUDIO/narration_master.wav'):
   if (root/rel).is_file():master={'sha256':sha((root/rel).read_bytes()),'restore_to':[rel]};break
  # WAV is INCLUDED in this front checkpoint; no phantom external audio dependency.
- readme=f'''# Front-half stage handoff: {stage}\n\nRestore to a new directory with front restore. No renderer/runtime is required.\nVerify SHA-256 first; run front doctor; then record ONE fresh bounded consent.\nDo not repeat intake, synthesis, ASR or research on resume unless the doctor finds\na missing artifact and the owner explicitly authorizes that action.\nNo render, G021-G026 or publication gate is part of this path.\nPersist finished work in GitHub in accordance with the current storage rule.\nOne transfer attempt only; never retry automatically or delete local evidence.\n'''
+ readme=f'''# Front-half stage handoff: {stage}\n\nRestore to a new directory with front restore. No renderer/runtime is required.\nVerify SHA-256 first; run front doctor. If the manifest records consent_transfer,\nrestore reinstates the recorded epoch and consent; otherwise record ONE fresh\nbounded consent. Do not repeat intake, synthesis, ASR or research on resume unless the doctor finds\na missing artifact and the owner explicitly authorizes that action.\nNo render, G021-G026 or publication gate is part of this path.\nPersist finished work in GitHub in accordance with the current storage rule.\nOne transfer attempt only; never retry automatically or delete local evidence.\n'''
  files['PROJECT/FRONT_STAGE_HANDOFF.md']=readme.encode()
- manifest={'schema':K.SCHEMA,'project_dir_name':root.name,'episode':c.get('run_key',root.name),'stage':stage,'front_policy':POLICY,'files':{n:sha(b) for n,b in sorted(files.items())},'master_audio':None,'embedded_master':master,'research_archive':external,'skipped_private_paths':skipped,'consent_transfer':False,'source_inventory_sha256':rootsha}
+ runtime_transfer={'epoch':EPOCH_KEY in files,'consent':CONSENT_KEY in files,'epoch_sha256':sha(files[EPOCH_KEY]) if EPOCH_KEY in files else None,'consent_sha256':sha(files[CONSENT_KEY]) if CONSENT_KEY in files else None}
+ manifest={'schema':K.SCHEMA,'project_dir_name':root.name,'episode':c.get('run_key',root.name),'stage':stage,'front_policy':POLICY,'files':{n:sha(b) for n,b in sorted(files.items())},'master_audio':None,'embedded_master':master,'research_archive':external,'skipped_private_paths':skipped,'consent_transfer':bool(runtime_transfer['epoch'] and runtime_transfer['consent']),'runtime_transfer':runtime_transfer,'source_inventory_sha256':rootsha}
  if restored_locks:manifest['foreign_run_locks']=restored_locks
  files['CHECKPOINT_MANIFEST.json']=encode(manifest);name='CHECKPOINT_FRONT_'+re.sub(r'[^A-Za-z0-9_-]','-',c.get('run_key',root.name))+'_'+stage+'_'+sha(encode(manifest))[:16]+'.zip';out=dest/name
  if not out.exists():
@@ -149,7 +174,24 @@ def restore(archive,into,overwrite=False,research_db=None):
  require(not epoch.exists() or epoch.is_file(),'Unsafe epoch output type')
  require(all(not p.exists() or p.is_dir() for p in epoch.parents),'Unsafe epoch output parent type')
  raw=Path(archive).read_bytes();extras={}
- with zipfile.ZipFile(archive) as z:m=decode(z.read('CHECKPOINT_MANIFEST.json'));main_members=set(z.namelist())
+ with zipfile.ZipFile(archive) as z:
+  m=decode(z.read('CHECKPOINT_MANIFEST.json'));main_members=set(z.namelist())
+  # Pre-validate any carried epoch/consent before a single byte is restored:
+  # hash-bound to the manifest and project-bound to the archived project.
+  carried={}
+  listed=m.get('files') or {}
+  require(CONSENT_KEY not in listed or EPOCH_KEY in listed,'Checkpoint carries consent without its epoch; refusing restore')
+  if EPOCH_KEY in listed:
+   epoch_raw=z.read(EPOCH_KEY);require(sha(epoch_raw)==listed[EPOCH_KEY],'Carried epoch hash mismatch');check_epoch(epoch_raw);carried[EPOCH_REL]=epoch_raw
+   descriptor=m.get('runtime_transfer')
+   if isinstance(descriptor,dict):require(descriptor.get('epoch') is True and descriptor.get('epoch_sha256')==listed[EPOCH_KEY],'Checkpoint runtime transfer descriptor mismatch')
+  if CONSENT_KEY in listed:
+   consent_raw=z.read(CONSENT_KEY);require(sha(consent_raw)==listed[CONSENT_KEY],'Carried consent hash mismatch')
+   archived_project=decode(z.read('PROJECT/PROJECT.json'))
+   require(isinstance(archived_project,dict) and m.get('episode')==archived_project.get('run_key'),'Checkpoint run key does not match archived project')
+   check_grant(decode(consent_raw),archived_project['authorization_origin']['project_id']);carried[CONSENT_REL]=consent_raw
+   descriptor=m.get('runtime_transfer')
+   if isinstance(descriptor,dict):require(descriptor.get('consent') is True and descriptor.get('consent_sha256')==listed[CONSENT_KEY],'Checkpoint runtime transfer descriptor mismatch')
  ref=m.get('research_archive')
  if ref:
   require(research_db is not None,'Reattach hash-bound research DB archive: '+ref['filename'])
@@ -161,11 +203,17 @@ def restore(archive,into,overwrite=False,research_db=None):
  # Native restore retains all original runlog conflict/no-write preflight semantics.
  result=K.restore(archive,into=target,overwrite=overwrite)
  for n,b in extras.items():atomic(safe(target,n,False),b)
- new_epoch(target)
+ if carried:
+  # The archive carried the epoch (and any recorded consent) under the bindings
+  # verified above; reinstate them exactly instead of minting a new epoch, so
+  # epoch-bound review packets and the recorded grant remain valid (F2).
+  for rel,raw in carried.items():require(safe(target,rel).read_bytes()==raw,'Restored runtime state differs from checkpoint: '+rel)
+ else:
+  new_epoch(target)
  try:
   require_consent(target,'doctor');grant_status='RETAINED; existing project-bound grant, subject to its scope'
  except (ValueError,OSError,KeyError,TypeError):grant_status='REQUIRED; checkpoint contains no reusable grant'
- return {**result,'fresh_consent':grant_status,'research_db_files':len(extras),'checkpoint_sha256':sha(raw)}
+ return {**result,'fresh_consent':grant_status,'epoch_transfer':EPOCH_REL in carried,'consent_transfer':CONSENT_REL in carried,'research_db_files':len(extras),'checkpoint_sha256':sha(raw)}
 
 def doctor(root):
  root=Path(root);issues=[];checks=[]
