@@ -1,0 +1,66 @@
+{
+  "schema": "adaptive-duration-plan.v1",
+  "episode": "1907-panic E3",
+  "duration_policy": "adaptive-understanding.v1",
+  "basis": "pre-audio estimate at 150 wpm planning rate; actual decoded narration governs later",
+  "total_words": 1448,
+  "estimated_seconds": 579,
+  "reference_window_seconds": [
+    540,
+    600
+  ],
+  "justification": "Shortest complete narrative answering the one approved question: event (panic and rescue), causal mechanism (members-only club + one man's discretion), evidence boundary (Pujo count, testimony, Fed design). No beat is padding; each beat's loss-if-removed is recorded in 00_PLAN.md.",
+  "scope_split_assessment": "One promise only; no split.",
+  "beats": [
+    {
+      "beat_id": "## B1",
+      "words": 113,
+      "estimated_seconds": 45
+    },
+    {
+      "beat_id": "## B2",
+      "words": 137,
+      "estimated_seconds": 55
+    },
+    {
+      "beat_id": "## B3",
+      "words": 79,
+      "estimated_seconds": 32
+    },
+    {
+      "beat_id": "## B4",
+      "words": 108,
+      "estimated_seconds": 43
+    },
+    {
+      "beat_id": "## B5",
+      "words": 158,
+      "estimated_seconds": 63
+    },
+    {
+      "beat_id": "## B6",
+      "words": 183,
+      "estimated_seconds": 73
+    },
+    {
+      "beat_id": "## B7",
+      "words": 186,
+      "estimated_seconds": 74
+    },
+    {
+      "beat_id": "## B8",
+      "words": 189,
+      "estimated_seconds": 76
+    },
+    {
+      "beat_id": "## B9",
+      "words": 205,
+      "estimated_seconds": 82
+    },
+    {
+      "beat_id": "## B10",
+      "words": 96,
+      "estimated_seconds": 38
+    }
+  ]
+}

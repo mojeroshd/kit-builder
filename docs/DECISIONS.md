@@ -501,3 +501,13 @@ Source: owner reply in the main Muse on 2026-11-19 («همین برنامه رو
 Source: owner replies in the main Muse on 2026-11-19, after reviewing the private sample `test-quality-tools-sample-20261119-01`. Exact owner words: «همشون رو میخوام. باز هم اگر موارد بیشتری هست اضافه کنیم.» and, on the frame-rate question, «همون ۳۰ فریم بمونه».
 
 Scope: every technique demonstrated in the sample is approved and becomes eligible in the Studio inventory manifest — the vendored Remocn components, shotcraft-style depth-layer scenes, DepthFlow 3D photo plates, and the official Remotion transitions / motion-blur / light-leaks / noise packages. The 12 vendor diagram layouts were not in the sample and remain ineligible under the 2026-11-15 verdict until a new sample is approved. Paid packs (RenderComp, Onda) remain unapproved purchases. Frame rate stays 30 fps; no pipeline change.
+
+## 2026-11-19 — E3 topic selection: the Panic of 1907 and the birth of the Federal Reserve
+
+Source: owner replies in the main Muse on 2026-11-19. The owner opened the next episode («بریم سراغ ساختن اپیزود بعدی»), received the five-candidate Gate 1 shortlist (`docs/ledger/task/e3-topic-shortlist.md`), asked for the agent's recommendation with reasons («پیشنهاد خودت چیه؟ با دلیل بگو»), the agent recommended candidate 1, and the owner approved it. Exact approving reply:
+
+> موافقم
+
+Selected topic: the Panic of 1907 and the birth of the Federal Reserve. The one clear question: "In 1907 one 70-year-old private citizen, J.P. Morgan, was America's central bank — why did Congress decide the country could never again depend on one man?"
+
+Scope: Gate 1 topic selection only. This is not a Text Lock, not a listening or video acceptance, and not publication approval; each later gate keeps its own separate owner decision.
