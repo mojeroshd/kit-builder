@@ -74,6 +74,37 @@ class RouteView(unittest.TestCase):
   result=json.loads(proc.stdout);route=result.pop('route');self.assertEqual(result,expected)
   self.assertEqual(proc.returncode,2 if expected['status']=='BLOCKED' else 0)
   self.assertEqual(snapshot(),before);self.assertFalse(log.exists());self.assertEqual(len(route['steps']),len(R.STEPS))
+ def test_studio_status_record_drives_route_signals(self):
+  import studio_status as SS
+  p=Path(self.tmp.name)/'ep2-status';copy_project('ep2',p)
+  run_key=json.loads((p/'PROJECT.json').read_text())['run_key']
+  record=SS.empty(run_key);SS.record_step(record,'render','test-fixture-release','ab'*32)
+  SS.record_step(record,'video_review','owner verdict fixture')
+  (p/'STUDIO_STATUS.json').write_text(json.dumps(record))
+  signals,_,_=R.evidence(p,{'checks':[]})
+  self.assertTrue(signals['render']);self.assertTrue(signals['video_review']);self.assertFalse(signals['publication'])
+  record['steps']['render']['evidence']='tampered'
+  (p/'STUDIO_STATUS.json').write_text(json.dumps(record))
+  signals,_,_=R.evidence(p,{'checks':[]})
+  self.assertFalse(signals['render']);self.assertFalse(signals['video_review'])
+  other=SS.empty('RUN-OTHER');SS.record_step(other,'render','test-fixture-release')
+  (p/'STUDIO_STATUS.json').write_text(json.dumps(other))
+  signals,_,_=R.evidence(p,{'checks':[]})
+  self.assertFalse(signals['render'])
+ def test_studio_status_visual_coverage_binds_current_draft(self):
+  import studio_status as SS
+  p=Path(self.tmp.name)/'ep2-coverage';copy_project('ep2',p)
+  project=json.loads((p/'PROJECT.json').read_text());run_key=project['run_key']
+  draft_sha=project['authoritative']['script']['sha256']
+  record=SS.empty(run_key);SS.record_step(record,'visual_coverage','availability fixture',draft_sha256=draft_sha)
+  (p/'STUDIO_STATUS.json').write_text(json.dumps(record))
+  signals,_,_=R.evidence(p,{'checks':[]})
+  self.assertTrue(signals['visual_coverage'])
+  record=SS.empty(run_key);SS.record_step(record,'visual_coverage','availability fixture',draft_sha256='0'*64)
+  record['seal']=SS.seal(record)
+  (p/'STUDIO_STATUS.json').write_text(json.dumps(record))
+  signals,_,_=R.evidence(p,{'checks':[]})
+  self.assertFalse(signals['visual_coverage'])
  def test_failure_log_default_lives_outside_any_checkout(self):
   import front_cli
   state=Path(self.tmp.name)/'state'

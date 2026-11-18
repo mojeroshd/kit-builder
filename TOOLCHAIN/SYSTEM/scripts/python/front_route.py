@@ -114,6 +114,20 @@ def evidence(root, doctor):
    packaged=phase=='DELIVERY_PACKAGED' and bool(state.get('evidence'))
  except (OSError,ValueError,KeyError,TypeError,AttributeError):pass
  candidate_done=candidate and phase in ('CANDIDATE_RENDERED','CANDIDATE_COMMITTED','DELIVERY_PACKAGED')
+ # Studio-side steps are visible only through the sealed, run-key-bound
+ # STUDIO_STATUS.json record written when a step completes (audit 01, F7).
+ import studio_status as SS
+ studio={step:False for step in SS.STEPS}
+ try:
+  record=load(safe(root,'STUDIO_STATUS.json'))
+  script=(c.get('authoritative') or {}).get('script')
+  if isinstance(script,dict):draft_sha=script.get('sha256')
+  elif script:
+   import hashlib as _hashlib
+   draft_sha=_hashlib.sha256(safe(root,script).read_bytes()).hexdigest()
+  else:draft_sha=None
+  studio=SS.verify_record(record,c.get('run_key'),draft_sha)
+ except (OSError,ValueError,KeyError,TypeError,AttributeError):pass
  timing='accepted_timing' in passed
  draft='draft_mechanical' in passed
  lock='Text_Lock' in passed
@@ -121,14 +135,14 @@ def evidence(root, doctor):
   'research_scope':research_done,
   'topic_comments':comments_done,
   'topic_sources':research and 'structured_claims' in passed and draft,
-  'visual_coverage':False, # Studio's output is not bound to current draft by kit.
+  'visual_coverage':studio['visual_coverage'], # sealed Studio status record, bound to run_key and current draft
   'script_review':'owner_text_review' in passed,
   'text_lock':lock and 'handoff_claim_mapping' in passed,
   'narration':lock and present('AUDIO_HANDOFF/NARRATION_EXPORT.json'),
   'listening':timing,
   'directing':handed_off, # both supported front handoffs include directing inputs
   'handoff':handed_off, # recorded export, not independent release verification
-  'storyboard':False, 'render':candidate_done, 'video_review':False, 'publication':False, # no active package receipt contract
+  'storyboard':studio['storyboard'], 'render':candidate_done or studio['render'], 'video_review':studio['video_review'], 'publication':studio['publication'], # sealed Studio status record (F7)
  }
  observations={
   'research_scope':present('FRONT/RESEARCH_PLAN.json'),
@@ -141,19 +155,19 @@ def evidence(root, doctor):
   'listening':timing or present(str(c.get('host','04_REMOTION_EPISODE'))+'/out/owner-listening/RECORD.json'),
   'directing':present('DIRECTING_INPUTS.json') or handed_off,
   'handoff':handed_off,
-  'storyboard':False,'render':candidate or present('.ledger/DELIVERY.json'),'video_review':delivered,'publication':packaged,
+  'storyboard':studio['storyboard'],'render':candidate or present('.ledger/DELIVERY.json') or studio['render'],'video_review':delivered or studio['video_review'],'publication':packaged or studio['publication'],
  }
  details={
   'research_scope':'Completed recorded research round; fresh consent is separately checked by doctor.',
   'topic_comments':'A completed recorded comment attempt; coverage and current consent are not inferred.',
   'topic_sources':'Bound research, claims and draft; topic-choice approval is not inferred.',
-  'visual_coverage':'Studio output is not bound to the current draft by kit; inspect current result manually.',
+  'visual_coverage':'Sealed Studio status record (STUDIO_STATUS.json), bound to the run_key and the current locked draft; absent or stale records stay invisible here.',
   'directing':'A recorded front handoff includes directing inputs; verify the external archive.',
   'handoff':'Recorded export only; independently verify the private archive and release.',
-  'storyboard':'Studio owner-review evidence is not recorded by this kit.',
-  'render':'Only hash-checked legacy candidate state is visible here; Studio may hold separate render evidence.',
-  'video_review':'Owner video-review evidence is not recorded by this kit.',
-  'publication':'Private draft tool only; legacy packaging state is an observation, not video acceptance or publication approval.',
+  'storyboard':'Sealed Studio status record (STUDIO_STATUS.json) in the project; written when the owner storyboard review completes.',
+  'render':'Hash-checked legacy candidate state, or the sealed Studio status record (STUDIO_STATUS.json) written at delivery.',
+  'video_review':'Sealed Studio status record (STUDIO_STATUS.json); the record is status evidence, not the owner acceptance itself (DECISIONS.md holds verdicts).',
+  'publication':'Sealed Studio status record (STUDIO_STATUS.json), or legacy packaging state as an observation; neither is publication approval — the owner publishes.',
  }
  return signals,observations,details
 
