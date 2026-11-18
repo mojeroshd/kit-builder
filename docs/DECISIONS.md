@@ -479,3 +479,11 @@ Source: owner reply in the main Muse on 2026-11-18, after the read-only workflow
 > هر ۱۰ پیشنهاد رو تأیید می‌کنم، انجام بده
 
 Scope: implement the audit's ten recommended workflow changes (bootstrap manifest; consent surviving restore; topic-step inventory coverage; inventory-first mechanical gate at episode-plan construction; full-set staging dry-run at sample time with unconditional bought checks; documented chunked full-render path; one full-render approval rule; one Gate 5 draft run against the real E2 candidate; single status source with generated anchors; single-agent language pass) plus the two minor fixes named in the same presentation (consent expiry enforcement; failure-log location). For the full-render rule, the model is the one in the owner's own 2026-11-18 working method: a full private render only with his explicit permission, full-video acceptance separate; the contradictory automatic-render text is removed. This approval does not waive any episode gate and does not authorize publication.
+
+## 2026-11-18 — Sub-one-third-second timing discrepancies are acceptable
+
+Source: owner statement in the main Muse on 2026-11-18, after the Gate 5 real run failed closed on a 1 ms SRT cue overlap at a chunk seam. Exact owner words:
+
+> از نظر من زیر یک‌سوم ثانیه چه زیرنویس چه موارد دیگه قابل قبوله و خیلی نباید سختگیری کنیم. چون در اپیزودهای قبل بارها دیدم چندین روز به خاطر کمتر از نیم ثانیه اختلاف دردسر کشیدم در حالی که بیننده اصلا متوجه اون اختلاف خیلی ناچیز نمیشه.
+
+Scope: timing discrepancies strictly under one-third of a second (333 ms) in subtitle and alignment timing checks pass with a recorded note instead of failing the step. This loosens timing tolerance only; content checks (subtitle words must equal the locked narration) are unchanged. It generalizes the tolerance already present in the 2026-11-11 impossible-ASR-timestamp rule.
