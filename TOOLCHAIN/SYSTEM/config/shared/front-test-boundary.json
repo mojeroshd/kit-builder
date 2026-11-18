@@ -19415,6 +19415,14 @@
       "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
     },
     {
+      "id": "test_front_milestone2.FrontM2.test_checkpoint_consent_carry_bindings",
+      "path": "tests/test_front_milestone2.py",
+      "status": "active",
+      "reason": "M2 approved front text/quantities/research/checkpoint responsibility; no real review, render or API",
+      "profile": "default_acceptance",
+      "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
+    },
+    {
       "id": "test_front_milestone2.FrontM2.test_checkpoint_oversize_is_created_not_rejected",
       "path": "tests/test_front_milestone2.py",
       "status": "active",
@@ -19615,7 +19623,7 @@
       "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
     },
     {
-      "id": "test_front_milestone2.FrontM2.test_new_episode_reset_restore_timing_and_fresh_consent",
+      "id": "test_front_milestone2.FrontM2.test_new_episode_reset_restore_timing_and_carried_consent",
       "path": "tests/test_front_milestone2.py",
       "status": "active",
       "reason": "M2 approved front text/quantities/research/checkpoint responsibility; no real review, render or API",
