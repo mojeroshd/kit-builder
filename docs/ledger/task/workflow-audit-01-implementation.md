@@ -197,6 +197,24 @@ pass; extended suite shows no NEW failures versus main. Kit merges before Studio
   offline Zod 4 package via `LEDGER_TEST_ZOD` (`test_owner_transcripts`);
   the kit environment manifest now records it (verified: zod 4.5.4 from the
   Studio checkout's node_modules).
+## Final integration verification (merge gate, 2026-11-18)
+
+- Environment: clean sandbox, CPython 3.13.18, non-root, deps from the lock
+  plus the recorded extras, `LEDGER_TEST_ZOD` supplied per the manifest.
+- Default suite on this branch: **877 ran (760 registry + 117 research),
+  0 failures, 0 errors, 37/37 suites passed, handoff comparison PASS**
+  (report `20261118T170454342927Z`). Baseline on clean main `5fb64c7` in the
+  same environment: 754 registry tests, 0 failures, 36/36 suites.
+- Extended suite comparison (owner merge criteria, 2026-11-10): branch
+  1,535 ran, 2 failures, 172 errors; pristine main 1,531 ran, 2 failures,
+  172 errors. **The failing test identity sets are identical (165 common,
+  zero branch-only)** — all extended failures are pre-existing debt (led by
+  `test_current_consent_v22`, which cannot import the missing
+  `production_guard` module on main either). No new failures.
+- Studio main (contains the env manifest merge and the audit implementation
+  merge): lean-render discover **102 tests OK (skipped=9)**,
+  `test_catalog.py` PASS, `verify-toolkit-pins.py` PASS,
+  `node scripts/verify-environment.cjs` PASS.
 - **Code identifiers — scoped follow-up (recorded, not changed):** the role
   byte-locks in `scripts/append_lesson.py` (`AI1_Research_Agent` /
   `AI2_Pipeline_Agent`), the `.front-work/AI1_Research_Agent/TOOLS/…` path in
