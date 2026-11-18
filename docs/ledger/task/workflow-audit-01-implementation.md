@@ -251,3 +251,35 @@ pass; extended suite shows no NEW failures versus main. Kit merges before Studio
   these would churn pinned hashes and distributed copies across both repos
   with no behavioural gain; they are internal identifiers, not owner-facing
   language. Recommended as a separate, owner-approved cleanup if ever wanted.
+
+## Bounded pre-episode cleanup — completion (2026-11-18)
+
+Owner-approved scope (DECISIONS `242c3ab`): only the L345 follow-up and the
+item-10 code-identifier follow-up. Full record:
+`docs/ledger/task/pre-episode-cleanup-20261118.md`.
+
+- **L345 follow-up — closed by the owner's tolerance ruling, not by
+  clamping.** The owner ruled (DECISIONS `b67b477`) that timing
+  discrepancies strictly under one-third of a second pass with a recorded
+  note. Implemented as `TIMING_TOLERANCE_MS = 333` in
+  `scripts/publication_step.py`: a cue overlap < 333 ms is accepted and
+  noted in the draft manifest; ≥ 333 ms still fails; the locked-narration
+  word check is unchanged. The Gate 5 step was re-run once against the real
+  E2 candidate and now **completes** as a private draft (95 cues, exactly
+  one note: cue 82, 1 ms); the accepted candidate was not modified. The
+  Studio chunked-path README (step 5) states the ruling — keep exported cue
+  times, do not clamp. L345's clamp remedy is superseded.
+- **Item-10 code identifiers — closed.** All distribution-derived AI1/AI2
+  identifiers and the 'advisor' routing key are **kept**, with reasons
+  recorded in the cleanup ledger: they name the shipped distribution layout
+  (`modules.json` managed roots, byte-lock keys, `.work`/`.front-work`
+  build paths) and the append-only journal's routing keys, so renaming
+  them would change behaviour. The one additive change: `COMMON_TAGS`
+  gains `'main-agent'` for new lessons, with a snapshot proof that all
+  345 existing journal entries route exactly as before.
+- Verification (clean clones, recorded environment, non-root): kit
+  default suite on the cleanup branch **882 ran, 0 failures, 0 errors,
+  37/37, handoff PASS** (main baseline 878/0/0 reproduced); extended
+  failing-identity sets **identical** to main (zero new); docs check
+  12 OK; Studio lean-render 102 tests OK, catalog/pins/environment PASS.
+  Merged: kit main `55200da`, Studio main `ac3e19c`; task branches deleted.
