@@ -8,7 +8,7 @@ Read these sources in order before work:
 2. Search `TOOLCHAIN/RULES/experience-journal.jsonl` by task keywords (`docs/LESSONS.md` is its index); never read the journal in full. Search `docs/FRICTION_LOG.md` by verbatim errors with `run.py friction`.
 3. `docs/ADVISOR_HANDOFF.md`.
 
-**Step 0 pre-attempt checklist:** Before attempting Advisor, Kit Builder or Studio work, read journal entries L330–L333 in `TOOLCHAIN/RULES/experience-journal.jsonl` and friction entries 237–240 in `docs/FRICTION_LOG.md`; apply the relevant offline document, geometry, motion and independent-review remedies within `docs/RULES.md` and S50.
+**Step 0 pre-attempt checklist:** Before attempting main-agent, Kit Builder or Studio work, read journal entries L330–L333 in `TOOLCHAIN/RULES/experience-journal.jsonl` and friction entries 237–240 in `docs/FRICTION_LOG.md`; apply the relevant offline document, geometry, motion and independent-review remedies within `docs/RULES.md` and S50.
 
 ## Read before each step
 

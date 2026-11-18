@@ -1,6 +1,10 @@
 [Project goal (standing)](DECISIONS.md#project-goal-standing)
 
-# Advisor entry point
+# Main-agent entry point
+
+The owner works with one main agent (advisor, coordinator and executor in one
+conversation; owner decision, 2026-11-18). This file's name is historical; it is
+the main agent's reading order, not a separate advisor role.
 
 Read these sources in order before work:
 

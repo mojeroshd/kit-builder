@@ -176,7 +176,7 @@ def verify_dependencies(python, node_modules, req):
         result = probe_python_dependencies(req.parents[3], Path(td), dependency_dir=python, expected=expected)
     require(result.returncode == 0, 'Python dependency version, location or import verification failed')
     require((node_modules / '.bin/remotion').exists(), 'Remotion installation missing')
-    browser = node_modules / '.remotion/chrome-headless-shell/linux64/chrome-headless-shell-linux64/headless_shell'
+    browser = node_modules / '.remotion/chrome-headless-shell/linux64/chrome-headless-shell-linux64/chrome-headless-shell'
     require(browser.is_file() and os.access(browser, os.X_OK), 'Remotion browser missing')
 
 

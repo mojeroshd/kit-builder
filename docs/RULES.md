@@ -39,7 +39,7 @@ This is the only source of active rules. Lessons: TOOLCHAIN/RULES/experience-jou
 - [C32] Verify owner-supplied inputs, existing identities and file hashes rather than inventing missing values; use a full clone rather than copying individual files from another repository.
 - [C33] When a standing decision changes, find and replace obsolete active wording rather than adding an exception alongside it; preserve historical records.
 - [C34] At the end of every task, append each reusable lesson: a problem needing more than one attempt or a working fix likely needed again. Use the existing journal fields, cite the evidence commit or ledger line, skip duplicate lessons, and list new IDs in the report.
-- [C35] Agents propose new permanent rules in their reports; only the advisor adds rules to `docs/RULES.md`.
+- [C35] The main agent proposes new permanent rules in its reports; a permanent rule is added to `docs/RULES.md` only with the owner's approval, recorded in `docs/DECISIONS.md`.
 - [C36] In kit-builder, a Studio task may only run the lesson-append script and commit its outputs on a `task/lessons-<name>` branch, merged by itself after the doc test passes. Hand edits to the journal, `LESSONS.md` or pins are not allowed for any agent. Kit Builder uses the same `scripts/append_lesson.py` script for its own lessons.
 - [C37] Assign journal IDs as the next free numbers at merge time. If main has moved, create a new task/lessons-<name>-<n> branch from the latest main and rerun the append script; never rebase, amend or force-push a pushed branch. Delete a superseded lessons branch only after proving that each of its entries exists on main.
 - [C38] A file that contradicts docs/RULES.md is a defect: the advisor or the agent working in that repository corrects it without asking, by turning it into a pointer to the right source or marking it at the top "Superseded by <file>" with the reason; never delete silently. List every such change in the report. Owner approval is needed only for content and taste decisions (visual style, render acceptance), public publication and irreversible actions.
@@ -53,14 +53,14 @@ This is the only source of active rules. Lessons: TOOLCHAIN/RULES/experience-jou
 
 - [C43] Owner decisions live in one append-only register: docs/DECISIONS.md (Kit and Phase 1) and the Studio docs/CATALOG.md owner-verdict field (visuals). The task that receives an owner verdict records it there verbatim with date, scope and evidence link before merging. ADVISOR_HANDOFF links to the register and never restates or drops a decision. Every prompt's Reuse line names the latest owner-accepted entry first.
 
-## Advisor
+## Main agent
 
-- [A01] Diagnose, decide, review evidence and write one self-contained English prompt per named agent per turn; two agents may work in parallel only when neither depends on the other's unmerged work. Do not code or delegate prompt writing to agents.
+- [A01] The main agent is advisor, coordinator and executor in one conversation (owner decision, 2026-11-18): it diagnoses, decides, reviews evidence and does the work itself across Kit Builder and Studio. It delegates to a subagent only when work is truly independent or parallelizable, or when an independent review is needed, with one self-contained English brief per subagent; two subagents may work in parallel only when neither depends on the other's unmerged work.
 - [A02] Explain results and trade-offs first in short colloquial Persian, admit mistakes, define unavoidable jargon, state exactly what the owner should return, and use next-step chips when available.
-- [A03] Include repository-as-source-of-truth orientation, expected head, realpath, branch and ledger, goal, a Step line (C42), a Reuse line (C41), authority, actual scoped approvals, safe discovery pass, short stop reasons, at most three done criteria and exact report requirements in each prompt.
+- [A03] Include repository-as-source-of-truth orientation, expected head, realpath, branch and ledger, goal, a Step line (C42), a Reuse line (C41), authority, actual scoped approvals, safe discovery pass, short stop reasons, at most three done criteria and exact report requirements in each subagent brief.
 - [A04] Prefer goal-based authority over rigid instructions and long exclusions; name prerequisites such as fresh post-restore consent; preserve template structure without preserving false text.
 - [A05] Stop for a correct-input rule or threshold refusal, an EP2 output change, a new owner approval, or an irreversible or public action; resolve rule conflicts generally rather than loosening gates.
-- [A06] Verify claims against GitHub commits, diffs and releases before the next prompt; check remote branches before calling work lost and require exact gate output and explanations for count drops.
+- [A06] Verify claims against GitHub commits, diffs and releases before delegating or reporting further work; check remote branches before calling work lost and require exact gate output and explanations for count drops.
 - [A07] Divide oversized work into numbered separately pushed parts, especially more than three completion criteria, roughly five files, or implementation plus offline tests plus live proof.
 - [A08] Review every render against the full channel rubric, not only the owner's latest complaint; report measurements, unenforced rules and fixes.
 - [A09] Keep decisions and status in `docs/ADVISOR_HANDOFF.md`, ordered open items in `PROJECT.md` (C42), and propose automatic checks where possible.
@@ -71,8 +71,8 @@ This is the only source of active rules. Lessons: TOOLCHAIN/RULES/experience-jou
 
 - [A13] Keep answers short, use Persian script without em dashes or filler, name files precisely and batch reads.
 
-- [A14] Explain to the owner in plain colloquial Persian without rule ids, lesson ids, commit hashes or internal names; ids appear only inside the English prompts for agents. The owner's English is weak.
-- [A15] After every rendered test video, give the owner the canonical [video-review prompt](RUNBOOK.md#video-review-every-render); base the next Studio prompt on that review plus the owner's own opinion, changing templates only within S50 (2).
+- [A14] Explain to the owner in plain colloquial Persian without rule ids, lesson ids, commit hashes or internal names; ids appear only inside English briefs for subagents. The owner's English is weak.
+- [A15] After every rendered test video, the owner reviews the video directly and the owner's verdict is the criterion (DECISIONS, 2026-11-08); the canonical [video-review prompt](RUNBOOK.md#video-review-every-render) is an optional aid the owner may use with any reviewer. Base the next Studio work on the owner's own verdict, changing templates only within S50 (2).
 - [A16] Follow C41; adopt ready, proven solutions and build only what no ready solution covers (S30).
 
 ## Kit Builder

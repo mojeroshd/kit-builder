@@ -15,7 +15,7 @@
 7. **Studio render and final video — owner stop: yes, for that exact video.** Follow [Studio](#studio) and its linked render route; review the actual output: [video review](#video-review-every-render).
 8. **Private final package — owner stop: yes, for acceptance.** Use actual accepted video, captions and evidence: [Studio and publication](#studio) and [owner-message formats](#owner-message-formats).
 
-Fresh-agent attachments, only when needed and unavailable: setup token, Gemini and Groq key files for approved provider work, and the applicable owner-supplied media and private receipts. See [checkpoint and restore](#restore-and-fresh-consent) and [Studio](#studio); never record credential fingerprints.
+Attachments, only when needed and unavailable: setup token, Gemini and Groq key files for approved provider work, and the applicable owner-supplied media and private receipts. See [checkpoint and restore](#restore-and-fresh-consent) and [Studio](#studio); never record credential fingerprints.
 
 On any stop, search docs/FRICTION_LOG.md by the verbatim error first.
 
@@ -29,7 +29,7 @@ The view is read-only and diagnostic, not an approval or a new gate. A missing o
 
 Run `python3 -B TOOLCHAIN/run.py friction "<verbatim error>"` to list matching rows and their recorded resolutions. A matching message does not establish the same cause or transfer an approval.
 
-Use this after the ordered readings in [Advisor entry](ADVISOR_START.md); this is the first operational read. The command route is Phase 1; video review is an advisor procedure. Set every capitalized shell variable to the real, current episode value; never use example hashes, fixtures, past replies or guessed IDs as current evidence. Use canonical absolute paths (C09). Keep a task ledger with the state, commands, exact HTTP statuses, checkpoint hashes, actual owner-message references and evidence. No automatic retry; free tiers only. On an unrecoverable quota, rate-limit or authentication error report its verbatim message (C18). Stop on review/platform blocks or failed gates; preserve raw responses and failure checkpoints. An owner reply never implies approval outside the scope shown to them.
+Use this after the ordered readings in [Main-agent entry](ADVISOR_START.md); this is the first operational read. The command route is Phase 1; video review is the owner's own review (see [Video review](#video-review-every-render)). Set every capitalized shell variable to the real, current episode value; never use example hashes, fixtures, past replies or guessed IDs as current evidence. Use canonical absolute paths (C09). Keep a task ledger with the state, commands, exact HTTP statuses, checkpoint hashes, actual owner-message references and evidence. No automatic retry; free tiers only. On an unrecoverable quota, rate-limit or authentication error report its verbatim message (C18). Stop on review/platform blocks or failed gates; preserve raw responses and failure checkpoints. An owner reply never implies approval outside the scope shown to them.
 
 ## Operational recovery and consent invariants
 
@@ -37,21 +37,21 @@ After every actual owner reply and every provider step, including a failed step,
 
 On every stop or error, run `python3 -B TOOLCHAIN/run.py friction "<verbatim error>"` and search the experience journal for the relevant lesson before diagnosing a new cause.
 
-Restore only when the project is missing or fails verification; do not restore a valid existing project merely because a chat or epoch changed. A restore opens a new epoch: automatically re-record the owner's existing gate approval from DECISIONS.md under C16 and K02. Existing project-bound current-consent records survive relocation and expiry; retained front grants survive an epoch change. Front-stage checkpoints omit those grants, and separate receipt-specific checks may still require re-recording; never fabricate an owner message or bypass a refusal.
+Restore only when the project is missing or fails verification; do not restore a valid existing project merely because a chat or epoch changed. Front-stage checkpoints carry the epoch and project-bound consent (see [Restore and fresh consent](#restore-and-fresh-consent)); a restore of an archive without that carry opens a new epoch: automatically re-record the owner's existing gate approval from DECISIONS.md under C16 and K02. Existing project-bound current-consent records survive relocation; their recorded 24-hour window is enforced when one would authorize a new dispatch — record a fresh record from the owner's actual recorded decision instead of reusing an expired one. Separate receipt-specific checks may still require re-recording; never fabricate an owner message or bypass a refusal.
 
 For a verifier-controlled consent sentence, show and copy the sentence from the current verifier output; do not compose or alter it. This does not change what the verifier accepts: where a legacy verifier prints an example but accepts other qualifying wording, that example is not a new exact-match rule. Other reply forms, including standalone Text Lock approval, remain as specified for their gates.
 
-## New chat resume
+## Resume in a new session
 
-Copy the template below into a new Kit Builder chat and replace bracketed placeholders with actual recorded values. Attach the setup token and every owner-supplied file named by the task ledger's Resume here. Routine work and automatic re-recording of existing gate approvals follow the [Sweet-Spot decision](DECISIONS.md#2026-11-14--sweet-spot--optimum-workflow-simplification). Current CLI limitations are disclosed below.
+The owner works with one main agent in one ongoing conversation (2026-11-18); work is not handed between chats. When a session must resume cold, the repositories are the source of truth — no copied prompt is needed:
 
-```text
-Kit Builder — resume [TASK / STEP], do not restart and do not use a GitHub connector.
-Read AGENTS.md, ADVISOR_START.md, DECISIONS, RULES, RUNBOOK and [CURRENT TASK LEDGER], including Resume here. Reuse [BRANCH AND COMMIT], [PROJECT CHECKPOINT AND RECORDED SHA-256], [BOUND DATABASE ARCHIVE AND SHA-256 IF ANY], and [PRIVATE RELEASE TAG]. List all required owner attachments through the next owner stop in Resume here; attach only those not already available, without exposing credentials. Reconcile newer task ledgers and private release assets before selecting the newest full checkpoint of the latest stage; upload order alone does not establish checkpoint creation order.
-Check for rollback first. If setup is missing, clone main once with a command-scoped HTTPS credential helper using the attached setup-token file; never print, log or hash that token. Run scripts/bootstrap_sandbox.py --token-file with that same file, source the printed activate.sh, and use only its printed git helper for later fetch/push. Set GH_TOKEN="$(cat "$WORKSPACE/.kit-builder-secrets/setup-token")" on each gh command only; never export it.
-Check the release is private, download the exact recorded checkpoint and bound database archive, verify each SHA-256 and ZIP integrity, then restore using RUNBOOK only if the project is missing or fails verification. Restore opens a new epoch: automatically re-record the actual gate approval from DECISIONS.md using the required CLI receipt, without asking again; do not fabricate the owner message or bypass an existing verifier refusal. Capture each completed or failed project stage and actual owner reply, upload each new checkpoint and bound archive to the same private release without overwriting, then re-download and verify the bytes, per RUNBOOK.
-Resume only the specified task and its existing scope. Run `python3 -B TOOLCHAIN/tests/test_rules_docs.py` and `python3 -B TOOLCHAIN/run.py test` only; do not run `--extended`. Merge each repository independently when its own active checks pass. Never fabricate an owner decision or bypass an existing verifier refusal. Push each passing step via the printed helper and keep Resume here current. Report real blockers and the exact next step.
-```
+1. Read AGENTS.md (Step 0), ADVISOR_START.md, DECISIONS, RULES, this RUNBOOK and the current task ledger, including its Resume here. Reuse the recorded branch and commit, project checkpoint and SHA-256, bound database archive and SHA-256 if any, and private release tag from that ledger.
+2. List the owner attachments the ledger names through the next owner stop; use only those not already available, without exposing credentials. Reconcile newer task ledgers and private release assets before selecting the newest full checkpoint of the latest stage; upload order alone does not establish checkpoint creation order.
+3. Check for rollback first. If setup is missing, bootstrap per AGENTS.md Step 0; never print, log or hash the setup token.
+4. Check the release is private, download the exact recorded checkpoint and bound database archive, verify each SHA-256 and ZIP integrity, then restore using this RUNBOOK only if the project is missing or fails verification. A current checkpoint carries its epoch and consent (see [Restore and fresh consent](#restore-and-fresh-consent)); for an older archive, automatically re-record the actual gate approval from DECISIONS.md using the required CLI receipt, without asking again; do not fabricate the owner message or bypass an existing verifier refusal.
+5. Resume only the recorded task and its existing scope. Run `python3 -B TOOLCHAIN/tests/test_rules_docs.py` and `python3 -B TOOLCHAIN/run.py test` only; do not run `--extended`. Merge each repository independently when its own active checks pass. Push each passing step and keep Resume here current. Report real blockers and the exact next step.
+
+Routine work and automatic re-recording of existing gate approvals follow the [Sweet-Spot decision](DECISIONS.md#2026-11-14--sweet-spot--optimum-workflow-simplification).
 
 ## New-project v3.1 gates
 
@@ -189,7 +189,7 @@ python3 -B TOOLCHAIN/run.py front restore "$CHECKPOINT" --into "$PROJECT" --rese
 python3 -B TOOLCHAIN/run.py front doctor "$PROJECT"
 ```
 
-Restore starts a new epoch. Under C16 and K02, automatically re-record the owner's latest actual gate approval in DECISIONS.md with `front consent` or the required `editorial-test-route` record; no new owner stop is intended. **Runtime limitation:** the existing CLI and verifier still require their current epoch-bound scoped consent and may reject the historical message. This documentation change does not implement automatic rebinding; do not forge a reply or bypass an explicit verifier or platform refusal.
+A checkpoint created by the current code carries the project epoch and any recorded consent inside the archive under their existing bindings (manifest `consent_transfer`); restoring it starts no new epoch and needs no re-recording — restore re-validates the binding against the archived project before any write and refuses a foreign or changed grant. For an archive created before that carry existed, restore starts a new epoch: under C16 and K02, automatically re-record the owner's latest actual gate approval in DECISIONS.md with `front consent` or the required `editorial-test-route` record; no new owner stop is intended. Do not forge a reply or bypass an explicit verifier or platform refusal.
 
 These are requests, not owner replies; preserve the actual response and reference, and do not fabricate it. A legacy v1 topic packet is planning-only and uses its original planning-only phrase, never execution. For planning-only consent, show the actual episode and the verified ASR cap from [README](../README.md), then wait for the owner's own response. It does not permit synthesis or a provider request. The accepted historical example is in the [audio ledger](ledger/task/rehearsal-03-audio-plan.md).
 
@@ -197,7 +197,7 @@ The generic consent file does not mechanically enforce planning-only scope. Resp
 
 ## Phase 1 commands — pre-v3.1 legacy projects only
 
-The following legacy commands and their exact receipt checks document existing runtime behavior, not extra owner-stop policy. Automatic re-recording remains unimplemented; do not invent a reply or bypass verifier refusals.
+The following legacy commands and their exact receipt checks document existing runtime behavior, not extra owner-stop policy. Do not invent a reply or bypass verifier refusals.
 
 
 
@@ -488,8 +488,12 @@ Render private samples and authorized videos through the guarded render path wit
 
 Pass the verified private release and explicit gaps to Studio; read Studio `AGENTS.md`, `README.md`, and `docs/CATALOG.md` on its current main. Studio owns asset sourcing, clearance and rendering; no copied Studio commands or implied render/publication approval here. The historical closeout is linked from the [rehearsal ledger](ledger/task/rehearsal-03-handoff.md).
 
+**Sample-time full-set staging (workflow audit 01, F4/F5):** before samples are shown to the owner, Studio stages the complete episode once and runs the full stage test set, so selection-scoped guards (contained-image resolution exemption, layout-diversity share) are evaluated on the full set while fixing is still cheap. The Studio lean-render README carries the exact commands.
+
+**Full render — the chunked path is the official path (workflow audit 01, F11):** a full private render (only with the owner's explicit permission, C17/S29) is rendered as timeline chunks that each satisfy the selection-scoped guards, in per-chunk output directories; each chunk is verified, moved, hashed and uploaded to a private prerelease before the next begins; chunks are joined by stream-copy concatenation; the global SRT is built from the per-chunk SRT exports offset to global time, clamping each cue start to the previous cue's end at the seams (a 1 ms seam overlap failed the E2 Gate 5 draft closed, see the implementation ledger); loudness is measured once on the assembled file. The Studio lean-render README carries the detailed procedure.
+
 ## Video review (every render)
-The advisor gives the owner this fixed prompt; only the Context line changes per round. The owner returns Gemini's answer, one still per shot and their opinion. Acceptance is the owner's decision; Gemini is evidence only. Verify claims against stills, word timings and decoded audio before acting; for features verified present, add 'verify before reporting otherwise' to Context. When only polish, flip-flops or test artifacts remain, lock (S50). Historical review examples: [preserved context](ledger/task/docs-owner-context-history.md).
+The owner reviews every rendered test video directly; the owner's verdict is the acceptance criterion (DECISIONS, 2026-11-08). The fixed prompt below is an optional aid the owner may use with any reviewer (for example Gemini); a reviewer's answer is evidence only, never the criterion. Verify claims against stills, word timings and decoded audio before acting; for features verified present, add 'verify before reporting otherwise' to Context. When only polish, flip-flops or test artifacts remain, lock (S50). Historical review examples: [preserved context](ledger/task/docs-owner-context-history.md).
 
 ````
 You are a senior documentary film editor and motion designer. Watch the attached video completely, frame by frame where needed, including the audio.

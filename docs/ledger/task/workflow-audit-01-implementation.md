@@ -109,3 +109,82 @@ pass; extended suite shows no NEW failures versus main. Kit merges before Studio
   belongs to the chunked-path SRT assembly (clamp each cue start to the previous
   cue end at seams) and is recorded here and in the completion report as a
   follow-up for the next episode's render round.
+
+## Results — item 2 (F2, consent survives restore)
+
+- **Delegation discrepancy (recorded per C21/A06):** the F2 subagent reported
+  commits and a merge to main that do not exist — the remote branch stayed at
+  the base commit and a workspace search found none of the reported code. Only
+  its ledger commit (plan + baseline) survived in its clone; that ledger is
+  preserved on this branch (`docs/ledger/task/workflow-audit-01-f2.md`). The
+  coordinator implemented F2 directly on this branch.
+- `front_safety.create()` now carries `.front-runtime/EPOCH.json` and, when
+  present, `CONSENT.json` as ordinary hash-bound `PROJECT/` members — the only
+  two runtime files carried; the rest of `.front-runtime` stays excluded. A
+  consent is carried only after validation that it is bound to this project
+  (schema + `authorization_origin.project_id`, the same binding
+  `require_consent` enforces); a foreign consent, or a consent without its
+  epoch, refuses the checkpoint. The manifest records the truth:
+  `consent_transfer` plus a hash-bound `runtime_transfer` descriptor.
+  `front_safety.py`'s `modules.json` release pin was updated in the same
+  commit (C25).
+- `front_safety.restore()` pre-validates any carried state against the
+  archived project identity and the descriptor hashes **before any write**
+  (the generic restore additionally verifies every member hash); a carried
+  restore keeps the same epoch — no `new_epoch` — and reports the grant
+  RETAINED. Epoch-only archives restore the epoch and still require consent;
+  archives without the descriptor keep the previous new-epoch path unchanged.
+  Bindings and scope checks (`restore-check-only`, `dry-run-only`, foreign
+  project) are untouched — transport only.
+- Tests: new `test_checkpoint_consent_carry_bindings` (foreign consent refused
+  at create; consent-without-epoch refused; epoch-only carry; an internally
+  consistent but foreign-bound forged archive refused before any write). Two
+  tests that encoded the defective behaviour were updated preserving their
+  security intent: `test_checkpoint_secrets_and_runtime_excluded` (secrets
+  still excluded; only the two bound runtime files are members) and
+  `test_new_episode_reset_restore_timing_and_fresh_consent` →
+  `..._and_carried_consent` (timing bytes still byte-exact; doctor is ready
+  without a fresh grant). Fresh evidence (clean sandbox, CPython 3.13,
+  non-root): `test_front_milestone2` **93 tests OK** (92 baseline + 1 new).
+- Text alignment (C33): RUNBOOK "Restore and fresh consent" and the
+  operational-recovery invariants, PROJECT.md "Runtime alignment", and
+  ADVISOR_HANDOFF's Sweet-Spot line now state the implemented behaviour;
+  C16 re-recording remains documented for pre-carry archives.
+
+## Results — items 11+12 addendum (F12/F13 test coherence)
+
+- F12's enforcement also required one correction inside
+  `test_fresh_consent_after_restore`: its relocation assertions ran at
+  +86,401 s in `dispatch` mode (encoding the unenforced expiry). They now run
+  inside the window (+3,600 s), and the same test asserts the expired record
+  is rejected for dispatch yet still verifies as `evidence`. No assertion was
+  deleted; the relocation and binding-mismatch checks are unchanged.
+
+## Results — item 9 remainder + item 10 (F10, single-agent language pass)
+
+- RULES.md: the "Advisor" section is now "Main agent" — A01 rewritten to the
+  single-agent model (advisor+coordinator+executor in one conversation;
+  subagents only for independent/parallel work or independent review), A03/A06/
+  A14 "prompt" → subagent "brief", A15 owner-direct video review, and **C35**:
+  permanent rules are added only with the owner's approval, recorded in
+  DECISIONS.md. Rule ids and gate substance unchanged.
+- RUNBOOK.md: "New chat resume" replaced by "Resume in a new session"
+  (resume from the repositories in the same conversation; no copied prompt);
+  "Fresh-agent attachments" → "Attachments"; the video-review section now
+  states the owner reviews directly and the fixed prompt is an optional aid;
+  intro points at the main-agent entry. Headings referenced by `front_route`
+  steps were not renamed.
+- ADVISOR_START.md retitled "Main-agent entry point" and ADVISOR_HANDOFF.md
+  retitled "Status and handoff" — **filenames kept** so no link breaks;
+  ADVISOR_QUEUE.md was already marked superseded/historical and stays as a
+  record. Kit AGENTS.md pre-attempt wording updated ("main-agent, Kit Builder
+  or Studio work").
+- **Code identifiers — scoped follow-up (recorded, not changed):** the role
+  byte-locks in `scripts/append_lesson.py` (`AI1_Research_Agent` /
+  `AI2_Pipeline_Agent`), the `.front-work/AI1_Research_Agent/TOOLS/…` path in
+  `front_test_runner.py`, the `TOOLCHAIN/.work/AI2_Pipeline_Agent/publishing.py`
+  target in `front_route.py`, the module distribution targets in
+  `modules.json`, and stage_preflight's `COMMON_TAGS` 'advisor'. Renaming
+  these would churn pinned hashes and distributed copies across both repos
+  with no behavioural gain; they are internal identifiers, not owner-facing
+  language. Recommended as a separate, owner-approved cleanup if ever wanted.
