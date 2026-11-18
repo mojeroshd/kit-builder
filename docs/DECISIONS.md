@@ -487,3 +487,7 @@ Source: owner statement in the main Muse on 2026-11-18, after the Gate 5 real ru
 > از نظر من زیر یک‌سوم ثانیه چه زیرنویس چه موارد دیگه قابل قبوله و خیلی نباید سختگیری کنیم. چون در اپیزودهای قبل بارها دیدم چندین روز به خاطر کمتر از نیم ثانیه اختلاف دردسر کشیدم در حالی که بیننده اصلا متوجه اون اختلاف خیلی ناچیز نمیشه.
 
 Scope: timing discrepancies strictly under one-third of a second (333 ms) in subtitle and alignment timing checks pass with a recorded note instead of failing the step. This loosens timing tolerance only; content checks (subtitle words must equal the locked narration) are unchanged. It generalizes the tolerance already present in the 2026-11-11 impossible-ASR-timestamp rule.
+
+## 2026-11-18 — Bounded pre-episode cleanup scope
+
+Source: owner reply in the main Muse on 2026-11-18 («پیشنهاد خودت رو انجام بده»), accepting the main agent's proposal. Scope: before the next episode, only (1) implement the sub-one-third-second timing tolerance in the timing checks, and (2) clean the remaining old three-agent code identifiers/paths recorded as the F10 follow-up. Explicitly NOT in scope: the 165 pre-existing extended-suite failures and retiring the legacy parallel dispatch paths (F14) — both stay recorded backlog until one actually blocks an episode.
