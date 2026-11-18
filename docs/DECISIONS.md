@@ -512,7 +512,7 @@ Selected topic: the Panic of 1907 and the birth of the Federal Reserve. The one 
 
 Scope: Gate 1 topic selection only. This is not a Text Lock, not a listening or video acceptance, and not publication approval; each later gate keeps its own separate owner decision.
 
-## 2026-11-19 — Permanent rule: story-craft review sheet in every Gate 2 independent review
+## 2026-11-19 — Standing rule: story-craft review sheet in every Gate 2 independent review
 
 Source: owner reply in the main Muse on 2026-11-19, approving the main agent's proposal to make the sheet a permanent, always-applied part of the Gate 2 flow. Exact owner reply:
 
