@@ -1,6 +1,6 @@
 # Narration — 1907-panic E3 (Gate 2 draft for owner text approval)
 
-Status: independently reviewed draft (see review-b.md). Not a Text
+Status: independently reviewed draft; Review B fix pass applied, re-review of changed material recorded in review-b.md. Not a Text
 Lock. Claim IDs refer to Episode_Claim_Ledger_1907-panic_E3.csv.
 
 ## B1 — Hook
@@ -14,10 +14,10 @@ He was seventy years old. He held no public office. No law gave him
 any power at all.
 
 But for two weeks, John Pierpont Morgan had been the closest thing
-the United States had to a central bank — deciding, personally,
-which institutions would live, and which would die.
+the United States had to a central bank — deciding which
+institutions lived, and which died.
 
-This is how the richest nation on earth came to depend on one man's
+This is how the United States came to depend on one man's
 heartbeat — and why Congress decided it could never happen again.
 
 ## B2 — A country with no fire department
@@ -32,22 +32,21 @@ private club of big banks that could rescue its own members, and
 only its own members. The Treasury, which could push government
 cash into banks, until its own cash ran short. And one man.
 
-It was not even the first time the country had leaned on him. In
-1895, when the Treasury's gold reserve had bled down to about
-forty-two million dollars, President Cleveland went not to
-Congress, but to Morgan — whose syndicate delivered more than
-sixty-five million dollars in gold and saved the government's
-credit.
+It was not the first time the country had leaned on him. In 1895,
+when the Treasury's gold reserve had bled down to about forty-two
+million dollars, President Cleveland went not to Congress, but to
+Morgan — and a syndicate he co-led with August Belmont delivered
+more than sixty-five million dollars in gold and saved the
+government's credit.
 
-Twelve years later, it would need him again — for everything at
-once.
+Twelve years later, it would need him again — for everything.
 
 ## B3 — The shadow banks of 1907
 
 The danger came from the part of the system nobody was watching.
 
 New York's trust companies took deposits the public could withdraw
-on demand, just like banks. But they played by far looser rules.
+on demand, just like banks — but under far looser rules.
 Where a national bank kept twenty-five cents in cash for every
 dollar of deposits, a trust kept about five.
 
@@ -60,8 +59,8 @@ owed it anything.
 It began, as panics often do, with greed — and copper.
 
 On October 16th, two speculators, F. Augustus Heinze and Charles W.
-Morse, lost a fortune in a failed attempt to corner the stock of
-United Copper. Depositors ran on the banks tied to them.
+Morse, lost a fortune trying to corner the stock of United Copper.
+Depositors ran on the banks tied to them.
 
 The Clearing House moved fast — for its own. It examined the Heinze
 banks, declared them solvent, forced Heinze and Morse out, and lent
@@ -82,21 +81,20 @@ money was reserved for members.
 
 So the Knickerbocker went to the only other door in America:
 Morgan's. He sent a young banker, Benjamin Strong — later the
-first head of the Federal Reserve Bank of New York — through the
-trust's books overnight. Strong came back with the only honest
-answer there was: he could not say whether the Knickerbocker was
-solvent.
+first head of the Federal Reserve Bank of New York — to examine
+the trust's books, with only hours to do it. Strong came back with
+the only honest answer there was: he could not say whether the
+Knickerbocker was solvent.
 
 Morgan would not rescue what he could not verify. He said no.
 
 That same day, the trust's board forced Barney out, and its
-clearing agent announced it would no longer clear the
-Knickerbocker's checks.
+clearing agent stopped clearing the Knickerbocker's checks.
 
 On October 22nd, depositors pulled out nearly eight million dollars
-in a matter of hours. By midday, the Knickerbocker Trust had
-suspended payments — and sixty million dollars of other people's
-savings were locked behind its doors.
+in a matter of hours. By midday, the Knickerbocker had suspended
+payments — and sixty million dollars of other people's savings
+were locked behind its doors.
 
 ## B6 — Contagion
 
@@ -110,40 +108,40 @@ percent… then, on October 24th, one hundred percent. At moments,
 there was no money at any price.
 
 The stock exchange was close to shutting early when Morgan raised
-a twenty-five-million-dollar pool from the great banks and firms,
-and had the cash rushed to the loan post on the exchange floor so
-brokers could keep lending.
+a twenty-five-million-dollar pool and had the cash rushed to the
+loan post on the exchange floor so brokers could keep lending.
 
-The government did what it could. Treasury Secretary Cortelyou
-put twenty-five million dollars into New York's national banks;
-within days the Treasury had placed nearly thirty-eight million —
-and nearly emptied itself doing it.
+Treasury Secretary Cortelyou put twenty-five million dollars into
+New York's national banks; within days, nearly thirty-eight
+million. The effort nearly emptied the Treasury itself.
 
 On October 26th, the Clearing House banks issued emergency paper
-and restricted the cash depositors could withdraw. Cash grew so
-scarce it traded at a premium — and gold, more than a hundred
-million dollars of it, flowed in from Europe.
+and restricted the cash depositors could withdraw. Gold flowed in
+from Europe — more than a hundred million dollars of it. But cash
+itself had grown so scarce it traded at a premium.
 
 ## B7 — The library
 
-But on Saturday, November 2nd, the fire reached Moore and Schley —
-a brokerage whose loans rested on shares of Tennessee Coal and
-Iron, a stock no one could price.
+But on Saturday, November 2nd, the fire reached Moore and Schley,
+a brokerage whose loans rested on Tennessee Coal and Iron shares
+no one could price.
 
 That night, Morgan summoned the city's trust presidents and
 bankers to his private library on East 36th Street — and the doors
 were locked behind them. Morgan played solitaire, and waited.
 
 His price: he would save Moore and Schley if the trust presidents
-first put up twenty-five million dollars to save their own weakest
+first put up twenty-five million dollars for their own weakest
 houses — the Trust Company of America and the Lincoln Trust.
 
 By about four in the morning, exhausted, they signed.
 
-Then the rescue was finished in Washington: President Roosevelt
-promised not to use antitrust law to block U.S. Steel from buying
-Tennessee Coal and Iron, the purchase that saved the brokerage. A
-private citizen had cleared a merger with the President.
+Then the rescue was finished in Washington. On Monday, November
+4th, U.S. Steel's Gary and Frick carried Morgan's plan to
+President Roosevelt — and won his promise not to block U.S.
+Steel's purchase of Tennessee Coal and Iron's shares under
+antitrust law: the purchase that saved the brokerage. One man's
+word had set the terms; a president underwrote them.
 
 The panic ebbed. Charles Barney, forced out and disgraced, shot
 himself on November 14th. The economic bill came due the next
@@ -157,22 +155,23 @@ Here is the uncomfortable truth. It worked.
 
 Morgan's rescue very likely saved the economy from something far
 worse. But look at what it actually was: one man, choosing. The
-Knickerbocker died because he could not certify its books in a
-night. The Trust Company of America lived because he chose to save
-it. No vote. No law. No appeal.
+Knickerbocker was left to fall because he could not certify its
+books in the hours he had. The Trust Company of America lived
+because he chose to save it. No vote. No law. No appeal.
 
 And the man was mortal. Five years later, Congress hauled him
 before the Pujo Committee, investigating the so-called money
-trust. The committee counted what one network of men around Morgan
-controlled: three hundred forty-one directorships, in one hundred
-twelve corporations, holding more than twenty-two billion dollars
-in resources.
+trust. The committee counted what one network around Morgan held:
+three hundred forty-one directorships, in one hundred twelve
+corporations, holding more than twenty-two billion dollars in
+resources and capitalization.
 
 Morgan — seventy-five, three months from his death — told them
 how his world worked. Asked whether credit rested on money or
 property, he answered: "No, sir; the first thing is character.
-Before money or anything else. Money cannot buy it. A man I do not
-trust could not get money from me on all the bonds in Christendom."
+Before money or anything else. Money cannot buy it. Because a man
+I do not trust could not get money from me on all the bonds in
+Christendom."
 
 He meant it as a defense. Congress heard a confession: a system
 that runs on one man's character runs on one man's lifespan.
@@ -193,7 +192,7 @@ Aldrich, to study Europe's central banks.
 Then, the secret draft. In November 1910, Aldrich and a handful of
 bankers — among them a partner of Morgan's firm — hid away on
 Jekyll Island, Georgia, under first names only, supposedly on a
-duck hunt, and drafted a plan for one central association.
+duck hunt, and drafted a plan for a central association.
 
 The country would not have it: the Aldrich Plan looked like the
 money trust with a charter — too much power for bankers, too

@@ -219,3 +219,50 @@ padding detected — every beat carries a loss-if-removed in
   packet's planning rate.
 - This review audited factual and story-craft content only; it
   did not assess visual/asset availability for any beat.
+
+## Author fix pass (after Review B)
+
+Applied by the author to `narration.md`, the claim ledger,
+`source-map.md`, the brief and `00_PLAN.md`; word count held at
+1,448 (trims offset additions). Re-review of the changed material
+follows this log.
+
+- **MAJOR-1 (B7/C21) — FIXED.** The Washington passage now names
+  U.S. Steel's Gary and Frick carrying Morgan's plan to President
+  Roosevelt on Monday, November 4th; "merger" is gone (it was a
+  purchase of TC&I shares); the closing line reads "One man's word
+  had set the terms; a president underwrote them." C21's claim,
+  limitation and sentence fields rewritten to match.
+- **MAJOR-2 (B8/C13) — FIXED.** "The Knickerbocker died because he
+  could not certify its books in a night" → "The Knickerbocker was
+  left to fall because he could not certify its books in the hours
+  he had." C13's limitation now records the March 1908 reopening.
+- **MINOR-1 — FIXED.** "Because" restored inside the quotation.
+  C25 updated.
+- **MINOR-2 — FIXED.** B2 now reads "a syndicate he co-led with
+  August Belmont". C05 updated.
+- **MINOR-3 — FIXED.** "in resources and capitalization";
+  "controlled" → "held" in the same sentence. C24 updated.
+- **MINOR-4 — FIXED.** "the richest nation on earth" removed; B1
+  now reads "This is how the United States came to depend on one
+  man's heartbeat".
+- **MINOR-5 — FIXED by mapping.** Solitaire and East 36th Street
+  are now inside C20's claim text, with Chernow added as source
+  S10 in the source map and the brief.
+- **MINOR-6 — FIXED.** The "nearly emptied" clause is detached
+  from "within days": "within days, nearly thirty-eight million.
+  The effort nearly emptied the Treasury itself." C17 limitation
+  records the mid-November basis.
+- **MINOR-7 — no change** (reviewer: defensible as recorded).
+- **MINOR-8, MINOR-9, MINOR-10, MINOR-12 — notes only**, no text
+  change; C28/C30 limitations record the compressions. B5's
+  "overnight" was nonetheless replaced with "with only hours to
+  do it" for consistency with MAJOR-2.
+- **MINOR-11 — FIXED.** The claim ledger was regenerated with
+  correct CSV quoting throughout (the original file had unquoted
+  commas in several free-text fields, corrupting column alignment)
+  and every `narration_sentence` field synced to the final text.
+  Verified: 30 rows × 18 columns, C01–C30, all SUPPORTED.
+- **Sheet watch item (item 4) — APPLIED.** B6 now ends on the cash
+  premium ("But cash itself had grown so scarce it traded at a
+  premium"), with the gold inflow moved before it.

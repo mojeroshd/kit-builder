@@ -98,12 +98,18 @@ reproductions.
   NYSE money pool counted at $25,000,000 (as cited in sourced
   summaries). Variance recorded in the claim ledger: some accounts
   give $23M actually lent that afternoon.
+- **S10 — Chernow, *The House of Morgan* (1990).** The standard
+  Morgan biography: the library-night sequence, including Morgan
+  playing solitaire in his study while the trust presidents argued,
+  and the Gary–Frick Washington trip of November 4, 1907 within
+  Morgan's rescue plan. Added at the Review B fix pass to map the
+  solitaire detail (MINOR-5).
 
 ## Claim → source index
 
 C01→S6 · C02→S2 · C03→S1 · C04→S1 · C05→S5 · C06→S1 · C07→S1 ·
 C08→S1 · C09→S6 · C10→S1 · C11→S1 · C12→S1 · C13→S1+S6 · C14→S1 ·
-C15→S1 · C16→S1+S9 · C17→S7 · C18→S1 · C19→S1+S7 · C20→S8+S6 ·
+C15→S1 · C16→S1+S9 · C17→S7 · C18→S1 · C19→S1+S7 · C20→S8+S6+S10 ·
 C21→S6 · C22→S6 · C23→S1 · C24→S3 · C25→S4 · C26→S2 · C27→S2 ·
 C28→S2 · C29→S6 · C30→S2.
 

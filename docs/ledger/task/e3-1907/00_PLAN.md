@@ -23,7 +23,7 @@ bank since 1836; 1895 precedent) → Where would the crisis start?
 (the unregulated trusts outside the rescue club) → What happens when
 the club refuses and Morgan says no? (Knickerbocker falls; contagion;
 call money at 100%) → What does it take to stop it? (the locked
-library; a private citizen clearing a merger with a President) →
+library; a president ratifying one man's plan) →
 If it worked, why change anything? (the choice itself was the
 problem; Pujo's count; the character testimony) → What did Congress
 build instead? (study, a rejected bankers' plan, then twelve
