@@ -342,3 +342,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L336 (studio,render,provenance): A serialized timeline override silently took priority over a supplied guarded stage, allowing the renderer to skip reconstruction and its existing whole-plan review.
 - L337 (studio,review,provenance,dependencies): A whole-plan review remained valid after staging caption-timing or map-geometry code changed.
 - L338 (studio,planning,visual-repetition,provenance): Distinct native page-image identities masked reuse of the same multipage archival document in a whole-plan inventory.
+- L339 (studio,research,provenance,rights): A collection search excerpt showed CC0 beside a media-reuse restriction, creating an apparent permission conflict.
