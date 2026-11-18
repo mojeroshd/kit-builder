@@ -495,3 +495,9 @@ Source: owner reply in the main Muse on 2026-11-18 («پیشنهاد خودت ر
 ## 2026-11-19 — Quality-tools adoption plan approved
 
 Source: owner reply in the main Muse on 2026-11-19 («همین برنامه رو انجام بده»), accepting the plan presented from the 2026-11-18 deep-research findings. Scope: (1) install and integrate the genuinely new free tools — DepthFlow (3D motion on archival photos, as pre-render plates) and the official Remotion transitions/effects packages; (2) build one short sample on real episode material using the already-vendored Remocn components and shotcraft-style scenes plus the new tools, for the owner's opinion; (3) only the tools the owner approves from that sample become eligible in the Studio inventory manifest. Paid template packs (RenderComp, Onda) are NOT approved and stay deferred. Licensing is not a constraint per the owner's standing instruction.
+
+## 2026-11-19 — Quality sample verdict: all techniques approved; frame rate stays 30
+
+Source: owner replies in the main Muse on 2026-11-19, after reviewing the private sample `test-quality-tools-sample-20261119-01`. Exact owner words: «همشون رو میخوام. باز هم اگر موارد بیشتری هست اضافه کنیم.» and, on the frame-rate question, «همون ۳۰ فریم بمونه».
+
+Scope: every technique demonstrated in the sample is approved and becomes eligible in the Studio inventory manifest — the vendored Remocn components, shotcraft-style depth-layer scenes, DepthFlow 3D photo plates, and the official Remotion transitions / motion-blur / light-leaks / noise packages. The 12 vendor diagram layouts were not in the sample and remain ineligible under the 2026-11-15 verdict until a new sample is approved. Paid packs (RenderComp, Onda) remain unapproved purchases. Frame rate stays 30 fps; no pipeline change.
