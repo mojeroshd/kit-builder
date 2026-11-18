@@ -463,3 +463,11 @@ This accepts the shown Gate 3 scope and this disclosed duration for this episode
 Source: [owner continuation](https://app.notion.com/chat?t=41b98b1f5fad808a84fe00a9c3e00f71). The owner directs that work on correcting the historical-source discrepancy be set aside in favor of a sound, repeatable workflow and pipeline, with durable progress and experience records and self-review before delivery. The discrepancy remains unresolved; the instruction does not approve a changed script, unreviewed visuals, a final video or publication. Existing scoped gates continue. Exact instruction excerpt:
 
 > از اصلاح اختلاف منبع تاریخی صرف نظر کن. مهم نیست. الان میخوام ورکفلو و پایپلاین صحیح و سالم برای کارهای تکرارپذیر بشه.
+
+## 2026-11-18 — E2 final-gate acceptance (as-is) and publication decision
+
+Source: owner reply in the main Muse on 2026-11-18, after reviewing the private full-episode candidate `test-e2-full-candidate-20261118-01` (video SHA-256 `47c1bc729ddbf8fd0bc8c2f42c4831d067c372d2e569bbd73052690d33ca1f3e`). Exact owner reply:
+
+> دیدمش. خوب بود. البته هنوز کلی تصویر تکراری داره ولی فعلا ترجیح میدم همین طوری منتشرش کنم و بریم سراغ موارد بعدی.
+
+This accepts the E2 candidate as-is at the final review gate, with the repeated-images reservation recorded and knowingly not fixed in this round. The owner will publish it himself; publication is his own action. This closes the E2 continuation task (Studio ledger, commit 695bee3).
