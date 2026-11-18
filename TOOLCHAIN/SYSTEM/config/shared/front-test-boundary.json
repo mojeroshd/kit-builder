@@ -19407,7 +19407,15 @@
       "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
     },
     {
-      "id": "test_front_milestone2.FrontM2.test_checkpoint_secrets_and_runtime_excluded",
+      "id": "test_front_milestone2.FrontM2.test_consent_and_epoch_survive_fresh_restore_f2",
+      "path": "tests/test_front_milestone2.py",
+      "status": "active",
+      "reason": "M2 approved front text/quantities/research/checkpoint responsibility; no real review, render or API",
+      "profile": "default_acceptance",
+      "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
+    },
+    {
+      "id": "test_front_milestone2.FrontM2.test_checkpoint_secrets_excluded_and_runtime_minimal",
       "path": "tests/test_front_milestone2.py",
       "status": "active",
       "reason": "M2 approved front text/quantities/research/checkpoint responsibility; no real review, render or API",
