@@ -30,9 +30,12 @@ no TTS, no Studio work.
 4. Author 00_PLAN + narration per story_craft / CHANNEL.md. DONE.
 5. Independent B review (reviewer subagent, not the author): factual
    accuracy vs source map, engagement, question answered, timing.
-   Fix material flaws; record fixes. PENDING at first commit.
+   Fix material flaws; record fixes. DONE — Review B verdict
+   FIX-FIRST (0 blockers, 2 MAJOR + 12 MINOR; story-craft sheet 8/8
+   PASS); fix pass applied; independent re-review verdict DELIVER
+   (all items CONFIRMED). See `e3-1907/review-b.md`.
 6. Run documentation test + default acceptance suite; merge to main
-   per C40/C41 when green; delete task branch.
+   per C40/C41 when green; delete task branch. DONE — see Results.
 
 ## Packet (docs/ledger/task/e3-1907/)
 
@@ -60,4 +63,42 @@ no TTS, no Studio work.
 
 ## Results
 
-(to be completed at merge)
+- Gate 1 closed: owner topic decision recorded in docs/DECISIONS.md
+  (2026-11-19, scope = topic selection only). Shortlist evidence
+  cherry-picked into this branch (c7510c8).
+- Standing rule added (owner decision, 2026-11-19): the 8-item
+  story-craft review sheet is a mandatory recorded artifact of every
+  episode's Gate 2 independent text review
+  (TOOLCHAIN/RULES/story_craft.md; DECISIONS.md).
+- Research packet complete: 30 claims (C01–C30), all SUPPORTED,
+  mapped in source-map.md to sources S1–S10 (Federal Reserve
+  History; Pujo report and Dec 19, 1912 hearing transcript;
+  congress.gov serial set for the 1895 syndicate; Tallman & Moen
+  1990; Bruner & Carr; Morgan Library & Museum; Chernow). Known
+  fabrications deliberately excluded (Wilson "unwittingly ruined"
+  line; "Money is gold" attribution; $30M NYC loan).
+- Narration: 1,448 words (≈9.65 min at 150 wpm), 10 beats, hook →
+  lock-in → Pujo/character testimony → Aldrich/NMC/Jekyll Island →
+  Federal Reserve Act (Dec 23, 1913) → Morgan's death (Mar 31,
+  1913). Review B: FIX-FIRST → fixes applied (Gary & Frick named
+  for the Nov 4 White House trip; Knickerbocker "suspended", not
+  "died"; "Because" restored to the character quote; Belmont named
+  as 1895 co-lead; Pujo metric corrected to "resources and
+  capitalization"; unmapped superlative removed; solitaire and
+  East 36th Street mapped via Chernow S10) → re-review DELIVER,
+  sheet items 4/6/8 re-confirmed PASS on the final text.
+- Tests (bootstrap environment, kit-sandbox checkout, Python 3.13,
+  LEDGER_TEST_ZOD set): documentation test test_rules_docs.py 12/12
+  PASS. Default acceptance suite: branch head and main (1b29df2)
+  run under identical conditions — both 872 ran, 0 failures, 57
+  errors, 31/37 suites passed; all 57 errors are the single
+  pre-existing environmental error `ValueError: Owner verification
+  requires a non-root isolated agent` (this VM exposes only a root
+  identity and blocks non-root access to the home tree, so the
+  owner-verification tests cannot run here for ANY branch; main is
+  affected identically). The branch introduces zero new failures
+  versus main. A fully green default-suite run still requires a
+  non-root environment (last recorded green: 882 tests, 0 failures,
+  2026-11-18). Extended suite not run (comparison only, never a
+  gate, C41).
+- Merged to kit main; task branch deleted.
