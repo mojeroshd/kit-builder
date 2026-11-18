@@ -19407,7 +19407,15 @@
       "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
     },
     {
-      "id": "test_front_milestone2.FrontM2.test_checkpoint_secrets_and_runtime_excluded",
+      "id": "test_front_milestone2.FrontM2.test_consent_and_epoch_survive_fresh_restore_f2",
+      "path": "tests/test_front_milestone2.py",
+      "status": "active",
+      "reason": "M2 approved front text/quantities/research/checkpoint responsibility; no real review, render or API",
+      "profile": "default_acceptance",
+      "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
+    },
+    {
+      "id": "test_front_milestone2.FrontM2.test_checkpoint_secrets_excluded_and_runtime_minimal",
       "path": "tests/test_front_milestone2.py",
       "status": "active",
       "reason": "M2 approved front text/quantities/research/checkpoint responsibility; no real review, render or API",
@@ -19616,14 +19624,6 @@
     },
     {
       "id": "test_front_milestone2.FrontM2.test_new_episode_native_path_to_frozen_handoff",
-      "path": "tests/test_front_milestone2.py",
-      "status": "active",
-      "reason": "M2 approved front text/quantities/research/checkpoint responsibility; no real review, render or API",
-      "profile": "default_acceptance",
-      "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
-    },
-    {
-      "id": "test_front_milestone2.FrontM2.test_new_episode_reset_restore_timing_and_carried_consent",
       "path": "tests/test_front_milestone2.py",
       "status": "active",
       "reason": "M2 approved front text/quantities/research/checkpoint responsibility; no real review, render or API",
@@ -22325,6 +22325,14 @@
       "reason": "Synthetic legacy comment consent example and unchanged verifier behavior; no provider calls",
       "profile": "default_acceptance",
       "profile_reason": "Adds safety coverage without removing accepted identities."
+    },
+    {
+      "id": "test_front_milestone2.FrontM2.test_new_episode_reset_restore_timing_and_fresh_consent",
+      "path": "tests/test_front_milestone2.py",
+      "status": "active",
+      "reason": "M2 approved front text/quantities/research/checkpoint responsibility; no real review, render or API",
+      "profile": "default_acceptance",
+      "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
     },
     {
       "id": "test_v31_topic_check_route.TopicCheckRoute.test_keyword_candidate_requires_recorded_primary_subject_review",
