@@ -3,8 +3,8 @@
   "episode": "1907-panic E3",
   "duration_policy": "adaptive-understanding.v1",
   "basis": "pre-audio estimate at 150 wpm planning rate; actual decoded narration governs later",
-  "total_words": 1448,
-  "estimated_seconds": 579,
+  "total_words": 1469,
+  "estimated_seconds": 587,
   "reference_window_seconds": [
     540,
     600
@@ -39,8 +39,8 @@
     },
     {
       "beat_id": "## B6",
-      "words": 165,
-      "estimated_seconds": 66
+      "words": 186,
+      "estimated_seconds": 74
     },
     {
       "beat_id": "## B7",

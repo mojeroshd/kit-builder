@@ -1,7 +1,9 @@
 # Narration — 1907-panic E3 (Gate 2 draft for owner text approval)
 
-Status: independently reviewed draft; Review B fix pass applied, re-review of changed material recorded in review-b.md. Not a Text
-Lock. Claim IDs refer to Episode_Claim_Ledger_1907-panic_E3.csv.
+Status: independently reviewed draft; Review B fix pass applied, re-review of changed material recorded in review-b.md.
+Competitor content comparison completed 2026-11-19 (comparison.md): one delta applied — the Rockefeller sentence in B6
+(claim C31) — which requires the owner's re-approval before any Text Lock. Not a Text Lock. Claim IDs refer to
+Episode_Claim_Ledger_1907-panic_E3.csv.
 
 ## B1 — Hook
 
@@ -114,6 +116,9 @@ loan post on the exchange floor so brokers could keep lending.
 Treasury Secretary Cortelyou put twenty-five million dollars into
 New York's national banks; within days, nearly thirty-eight
 million. The effort nearly emptied the Treasury itself.
+
+Even John D. Rockefeller put ten million dollars of his own
+money into the Union Trust — and publicly backed Morgan.
 
 On October 26th, the Clearing House banks issued emergency paper
 and restricted the cash depositors could withdraw. Gold flowed in

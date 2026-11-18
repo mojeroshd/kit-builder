@@ -52,12 +52,13 @@ signed.
 | B3 | Trusts: 5% reserves, outside the club | Where the system was guaranteed to break | The Knickerbocker run is unintelligible |
 | B4 | United Copper corner; club saves its own; Barney named | The trigger and the contagion path | The run appears from nowhere |
 | B5 | The refusal: Strong's audit, Morgan's no; $8M and suspension | Morgan's discretion decides life and death | The episode's core evidence vanishes |
-| B6 | Contagion: 100% call money; NYSE pool; Treasury empties; certificates; gold inflow | The full scale, and that even the government was nearly out of tools | The library night has no pressure behind it |
+| B6 | Contagion: 100% call money; NYSE pool; Treasury empties; Rockefeller's $10M deposit (added at the competitor-comparison pass, C31); certificates; gold inflow | The full scale, and that even the government was nearly out of tools | The library night has no pressure behind it |
 | B7 | The library lock-in; TC&I bargain; Barney; 1908 costs | The rescue's price and its human/economic bill | No climax; costs invisible |
 | B8 | It worked — and that was the problem; Pujo count; character quote | Reframe: success as indictment; concentration measured | The "why" of the question is never earned |
 | B9 | NMC study; Jekyll Island; Aldrich Plan rejected; Glass/Owen design; Dec 23, 1913 | The institutional answer, point by point | The question is answered with a slogan, not a design |
 | B10 | Morgan dies before the signing; close | The mortal-man argument made literal | The loop stays open |
 
-Duration: adaptive (duration-plan.json) — script ~1,400 words,
-≈9.3 minutes at 150 wpm, inside the 9–10 minute planning reference
+Duration: adaptive (duration-plan.json) — script 1,469 words
+(1,448 as reviewed + the 21-word comparison delta in B6),
+≈9.8 minutes at 150 wpm, inside the 9–10 minute planning reference
 without padding.

@@ -82,11 +82,16 @@ reproductions.
   on November 14, 1907 (prologue); library-night sequence and
   signing in the early morning; Morgan's death in Rome, March 31,
   1913; Morgan born April 17, 1837 (standard biographical record).
-- **S7 — Tallman & Moen, Cleveland Fed Economic Review (1990), as
-  reported in sourced summaries.** Cortelyou deposited $25 million
-  in New York national banks (October 24); October 21–31 Treasury
-  placements totaled $37.6 million plus $36 million in small bills;
-  gold drawn from abroad about $103 million by February 1908.
+- **S7 — Tallman & Moen, Cleveland Fed Economic Review (1990).**
+  Originally read via sourced summaries; full text captured via
+  FRASER (Federal Reserve Archival System for Economic Research)
+  at the competitor-comparison pass, 2026-11-19. Cortelyou
+  deposited $25 million in New York national banks (October 24);
+  October 21–31 Treasury placements totaled $37.6 million plus
+  $36 million in small bills; gold drawn from abroad about $103
+  million by February 1908; "J.D. Rockefeller deposited $10
+  million with the Union Trust to help the trusts and announced
+  his support for Morgan" (C31).
 - **S8 — Morgan Library & Museum, exhibition account.** J. Pierpont
   Morgan "summoned the trust company presidents to his library and
   quietly locked the front doors"; he was "determined to resolve the
@@ -104,6 +109,12 @@ reproductions.
   and the Gary–Frick Washington trip of November 4, 1907 within
   Morgan's rescue plan. Added at the Review B fix pass to map the
   solitaire detail (MINOR-5).
+- **S11 — "The Panic of 1907", EH.net encyclopedia (Economic
+  History Association).** Added at the competitor-comparison
+  pass, 2026-11-19, as corroboration for C31: "J.D. Rockefeller
+  deposited $10 million with the Union Trust to help the trusts
+  and announced his support for Morgan." Contemporary newspaper
+  reports of October 24–25, 1907 carry the same deposit.
 
 ## Claim → source index
 
@@ -111,7 +122,7 @@ C01→S6 · C02→S2 · C03→S1 · C04→S1 · C05→S5 · C06→S1 · C07→S1
 C08→S1 · C09→S6 · C10→S1 · C11→S1 · C12→S1 · C13→S1+S6 · C14→S1 ·
 C15→S1 · C16→S1+S9 · C17→S7 · C18→S1 · C19→S1+S7 · C20→S8+S6+S10 ·
 C21→S6 · C22→S6 · C23→S1 · C24→S3 · C25→S4 · C26→S2 · C27→S2 ·
-C28→S2 · C29→S6 · C30→S2.
+C28→S2 · C29→S6 · C30→S2 · C31→S7+S11.
 
 ## Deliberately excluded (unverified or unsafe)
 
@@ -124,5 +135,8 @@ C28→S2 · C29→S6 · C30→S2.
 - A $30M Morgan loan to New York City — appears in secondary
   summaries of Tallman & Moen but was not verified against a primary
   or Fed source in this pass; excluded from the narration.
+  Reaffirmed at the competitor-comparison pass (2026-11-19): both
+  selected competitor videos state it flatly; the exclusion stands
+  (see comparison.md).
 - Any claim that Morgan personally profited from the rescue — no
   sourced basis established; excluded.
