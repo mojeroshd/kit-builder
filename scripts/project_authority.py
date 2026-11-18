@@ -106,6 +106,14 @@ class ProjectAuthority:
                 master = 'absent (pre-audio)'
             elif ', embedded master audio verified' not in restored.get('line', ''):
                 raise ValueError('Checkpoint lacks a verified recognized embedded master')
-            if 'REQUIRED;' not in restored.get('fresh_consent', ''):
+            # A checkpoint may carry its recorded project-bound consent (F2), in
+            # which case the isolated restore truthfully reports it retained; a
+            # checkpoint without one reports that fresh consent is required.
+            # Either way this diagnostic grants nothing by itself.
+            if 'REQUIRED;' in restored.get('fresh_consent', ''):
+                grant_status = 'required after restore'
+            elif 'RETAINED;' in restored.get('fresh_consent', ''):
+                grant_status = 'retained from checkpoint'
+            else:
                 raise ValueError('Unexpected isolated restore grant status')
-        return {'project_id':project['authorization_origin']['project_id'], 'consent_reference':consent_reference, 'checkpoint':{'sha256':digest,'master':master,'research_db_files':restored['research_db_files'],'fresh_consent':'required after restore'}, 'routes':routes[:], 'scope':'Offline cooperative diagnostics only; no approval, provider, media acceptance or operation is granted.'}
+        return {'project_id':project['authorization_origin']['project_id'], 'consent_reference':consent_reference, 'checkpoint':{'sha256':digest,'master':master,'research_db_files':restored['research_db_files'],'fresh_consent':grant_status}, 'routes':routes[:], 'scope':'Offline cooperative diagnostics only; no approval, provider, media acceptance or operation is granted.'}

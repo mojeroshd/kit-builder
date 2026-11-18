@@ -277,9 +277,10 @@ class FrontM2(unittest.TestCase):
    self.assertTrue(CC.verify(proof,expected,moved,'dispatch'));proof['project_root']='.';self.assertTrue(CC.verify(proof,expected,moved,'dispatch'))
    with self.assertRaises(ValueError):CC.verify(proof,{**expected,'artifact_sha256':'d'*64},moved,'dispatch')
    with self.assertRaises(ValueError):CC.verify({**proof,'project_id':'wrong'},expected,moved,'dispatch')
-  r=S.create(self.root,'manual');retained=S.restore(r['zip'],self.root,overwrite=True);self.assertIn('RETAINED',retained['fresh_consent']);S.require_consent(self.root);target=self.base/'restored';result=S.restore(r['zip'],target);self.assertIn('REQUIRED',result['fresh_consent'])
-  with self.assertRaises(ValueError):S.require_consent(target)
-  S.consent(target,'TEST ONLY new grant','TEST-ONLY:2',0);S.require_consent(target)
+  r=S.create(self.root,'manual');retained=S.restore(r['zip'],self.root,overwrite=True);self.assertIn('RETAINED',retained['fresh_consent']);S.require_consent(self.root);target=self.base/'restored';result=S.restore(r['zip'],target);self.assertIn('RETAINED',result['fresh_consent']);self.assertTrue(result['consent_transfer'])
+  # F2: the checkpoint carries the epoch and the recorded grant, so a fresh
+  # restore reinstates both exactly instead of forcing a new epoch and grant.
+  self.assertEqual((target/'.front-runtime/EPOCH.json').read_bytes(),(self.root/'.front-runtime/EPOCH.json').read_bytes());self.assertEqual(S.require_consent(target),grant)
   # Real synthetic synthesis caches survive the active front checkpoint and are reused without transport.
   from audioflow import core as AC,workflow as AW,providers as AP
   from phase1_audio_helpers import wav,fixture_tts_audio
@@ -312,10 +313,56 @@ class FrontM2(unittest.TestCase):
   self.assertFalse((restored/'FRONT/asr-work/run.lock').exists());self.assertEqual((restored/'FRONT/asr-work/resume-required.json').read_bytes(),original)
   self.assertEqual((restored/'FRONT/auto-work/tts-cache/synthetic/000000.wav').read_bytes(),b'SYNTHETIC CACHE')
   self.assertTrue((restored/'FRONT/auto-work/request-attempts'/journal.name).is_file())
- def test_checkpoint_secrets_and_runtime_excluded(self):
+ def test_consent_and_epoch_survive_fresh_restore_f2(self):
+  # (1) Consent recorded -> checkpoint -> fresh restore: consent verifies, the
+  # epoch is unchanged, and an epoch-bound packet check still passes.
+  S.consent(self.root,'TEST ONLY f2 grant','TEST-ONLY:f2',3)
+  packet_epoch=C.sha((self.root/'.front-runtime/EPOCH.json').read_bytes())
+  r=S.create(self.root,'manual')
+  with zipfile.ZipFile(r['zip']) as z:manifest=json.loads(z.read('CHECKPOINT_MANIFEST.json'))
+  self.assertTrue(manifest['consent_transfer']);self.assertTrue(manifest['runtime_transfer']['consent'])
+  target=self.base/'f2-restored';result=S.restore(r['zip'],target)
+  self.assertIn('RETAINED',result['fresh_consent']);self.assertTrue(result['epoch_transfer'] and result['consent_transfer'])
+  self.assertEqual(C.sha((target/'.front-runtime/EPOCH.json').read_bytes()),packet_epoch)
+  self.assertEqual(S.require_consent(target)['intent_ref'],'TEST-ONLY:f2')
+  # (2) A checkpoint whose consent belongs to a different project is rejected
+  # before any restore write, even with manifest hashes recomputed.
+  other=self.base/'other-project';CLI.init(other,'foreign',2);S.consent(other,'TEST ONLY foreign','TEST-ONLY:foreign',0)
+  foreign=S.create(other,'manual')
+  with zipfile.ZipFile(foreign['zip']) as z:foreign_consent=z.read('PROJECT/.front-runtime/CONSENT.json')
+  files={}
+  with zipfile.ZipFile(r['zip']) as z:
+   for n in z.namelist():files[n]=z.read(n)
+  files['PROJECT/.front-runtime/CONSENT.json']=foreign_consent;tampered=json.loads(files['CHECKPOINT_MANIFEST.json']);tampered['files']['PROJECT/.front-runtime/CONSENT.json']=C.sha(foreign_consent);tampered['runtime_transfer']['consent_sha256']=C.sha(foreign_consent);files['CHECKPOINT_MANIFEST.json']=C.encode(tampered)
+  bad=self.base/'foreign-consent.zip'
+  with zipfile.ZipFile(bad,'w') as z:
+   for n,b in files.items():z.writestr(n,b)
+  refused=self.base/'f2-refused'
+  with self.assertRaisesRegex(ValueError,'not bound to this project'):S.restore(str(bad),refused)
+  self.assertFalse(refused.exists())
+  # (3) An old-format checkpoint without carried consent still restores via
+  # the new_epoch path and then accepts a newly recorded grant.
+  legacy={}
+  with zipfile.ZipFile(r['zip']) as z:
+   for n in z.namelist():
+    if '.front-runtime' not in n:legacy[n]=z.read(n)
+  old_manifest=json.loads(legacy['CHECKPOINT_MANIFEST.json'])
+  for key in [k for k in old_manifest['files'] if '.front-runtime' in k]:del old_manifest['files'][key]
+  old_manifest['consent_transfer']=False;old_manifest.pop('runtime_transfer',None);legacy['CHECKPOINT_MANIFEST.json']=C.encode(old_manifest)
+  old_zip=self.base/'old-format.zip'
+  with zipfile.ZipFile(old_zip,'w') as z:
+   for n,b in legacy.items():z.writestr(n,b)
+  old_target=self.base/'f2-old-restored';old_result=S.restore(str(old_zip),old_target)
+  self.assertIn('REQUIRED',old_result['fresh_consent']);self.assertFalse(old_result['consent_transfer'])
+  self.assertNotEqual(C.sha((old_target/'.front-runtime/EPOCH.json').read_bytes()),packet_epoch)
+  with self.assertRaises(ValueError):S.require_consent(old_target)
+  S.consent(old_target,'TEST ONLY new grant','TEST-ONLY:f2-old',0);S.require_consent(old_target)
+ def test_checkpoint_secrets_excluded_and_runtime_minimal(self):
   (self.root/'.env').write_text('YOUTUBE_API_KEY=SECRET');private=self.root/'FRONT/auto-work/tts-cache/synthetic/.env';private.parent.mkdir(parents=True);private.write_text('SYNTHETIC PRIVATE')
-  S.consent(self.root,'TEST','TEST-ONLY',0);r=S.create(self.root,'manual')
-  with zipfile.ZipFile(r['zip']) as z:self.assertFalse(any('.env' in n or '.front-runtime' in n for n in z.namelist()))
+  S.consent(self.root,'TEST','TEST-ONLY',0);(self.root/'.front-runtime/OTHER.json').write_text('{}');r=S.create(self.root,'manual')
+  # Secrets stay excluded; of the runtime state only the epoch and the recorded
+  # consent are carried (F2), never any other .front-runtime file.
+  with zipfile.ZipFile(r['zip']) as z:names=z.namelist();self.assertFalse(any('.env' in n for n in names));self.assertEqual({n for n in names if '.front-runtime' in n},{'PROJECT/.front-runtime/EPOCH.json','PROJECT/.front-runtime/CONSENT.json'})
   # A frozen master referenced by the active audio workspace cannot be silently lost.
   work=self.root/'FRONT/auto-work';lock=work/'audio-lock.json';C.atomic(lock,C.encode({'file':'master.wav','audio_sha256':'0'*64}))
   with self.assertRaisesRegex(ValueError,'Frozen master missing'):S.create(self.root,'manual')
@@ -478,7 +525,7 @@ class FrontM2(unittest.TestCase):
   with zipfile.ZipFile(result['archive']) as z:
    claims=json.loads(z.read('claims/ledger.json'))['claims'];self.assertEqual(len(json.loads(claims[0]['original_fields']['narration_mappings_json'])),14)
  def test_new_episode_reset_restore_timing_and_fresh_consent(self):
-  self.complete_owner_timing();before={n:C.sha((self.root/n).read_bytes()) for n in ['audio/owner/narration_master.wav','04_REMOTION_EPISODE/src/data/timing.json','04_REMOTION_EPISODE/src/data/words.json']};r=S.create(self.root,'timing');target=self.base/'reset';S.restore(r['zip'],target);self.assertEqual(before,{n:C.sha((target/n).read_bytes()) for n in before});d=S.doctor(target);self.assertEqual([q['check'] for q in d['missing']],['fresh_consent']);S.consent(target,'TEST ONLY new grant','TEST-ONLY:reset',0);self.assertEqual(S.doctor(target)['status'],'READY_FOR_HANDOFF')
+  self.complete_owner_timing();before={n:C.sha((self.root/n).read_bytes()) for n in ['audio/owner/narration_master.wav','04_REMOTION_EPISODE/src/data/timing.json','04_REMOTION_EPISODE/src/data/words.json']};r=S.create(self.root,'timing');target=self.base/'reset';S.restore(r['zip'],target);self.assertEqual(before,{n:C.sha((target/n).read_bytes()) for n in before});d=S.doctor(target);self.assertEqual([q['check'] for q in d['missing']],[]);self.assertEqual(d['status'],'READY_FOR_HANDOFF')
  def test_moved_ep2_doctor_detects_changed_text_and_audio(self):
   # This moves historical immutable evidence as data; the only new grant is a synthetic test fixture.
   import shutil

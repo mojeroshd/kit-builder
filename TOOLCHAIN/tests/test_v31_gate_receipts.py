@@ -148,6 +148,11 @@ class ContentAudio(unittest.TestCase):
   import front_safety as S,v31_content_audio as A
   first=A.plan(self.root,1);checkpoint=S.create(self.root,'audio')
   restored=self.f.base/'restored-v31-plan';S.restore(checkpoint['zip'],restored)
+  # F2: the carried epoch and consent rebind the plan exactly after restore.
+  self.assertEqual(first,A.plan(restored,1))
+  # A changed epoch with no recorded grant still requires fresh consent, and
+  # recording it rebinds the plan to the new epoch consent.
+  (restored/'.front-runtime/CONSENT.json').unlink();S.new_epoch(restored)
   with self.assertRaises((ValueError,OSError)):A.plan(restored,1)
   S.consent(restored,'SYNTHETIC TEST ONLY fresh consent','TEST-ONLY:fresh',0)
   second=A.plan(restored,1)
@@ -200,7 +205,14 @@ class ContentAudio(unittest.TestCase):
   from unittest.mock import patch
   receipt=V.require_shot_receipt(self.root);S.consent(self.root,receipt['owner_message'],receipt['intent_ref'],0)
   checkpoint=S.create(self.root,'audio');restored=self.f.base/'restored-v31-run';S.restore(checkpoint['zip'],restored)
+  # F2: the carried grant is the action-scoped Text Lock grant and the epoch is
+  # unchanged, so the restored project passes the audio authority check as-is.
+  A._require_audio_authority(restored,V.require_shot_receipt(restored))
   S.consent(restored,'TEST ONLY planning consent','TEST-ONLY:planning',0)
+  with self.assertRaisesRegex(ValueError,'action-scoped'):A.run(restored,1,send=self.f.transport)
+  self.assertEqual(self.f.calls,[])
+  # Once the epoch actually changes, the fresh action-scoped sentence is required.
+  S.new_epoch(restored);S.consent(restored,'TEST ONLY planning consent','TEST-ONLY:planning',0)
   with self.assertRaisesRegex(ValueError,'Fresh action-scoped'):A.run(restored,1,send=self.f.transport)
   self.assertEqual(self.f.calls,[])
   S.consent(restored,A.fresh_audio_consent_sentence(C.sha(C.encode(receipt))),'TEST-ONLY:fresh',0)
@@ -620,8 +632,10 @@ class ListeningExport(unittest.TestCase):
   dest=self.f.base/'restore-listening';S.restore(checkpoint['zip'],dest)
   expected=L.consent_packet(dest,r['receipt_sha256'])['accepted_sentence']
   args=CLI.parser().parse_args(['handoff-v31',str(dest),'--out',str(self.f.base/'cli-restored-out'),'--listening-receipt',r['receipt_sha256']])
-  with self.assertRaises(ValueError) as missing:CLI.dispatch(args)
-  self.assertIn(expected,str(missing.exception))
+  # F2: the carried epoch and consent keep the epoch-bound listening packet
+  # valid, so the restored export proceeds without re-recording consent.
+  self.assertTrue(CLI.dispatch(args)['status'].startswith('EXPORTED'))
+  # Once the epoch actually changes, the fresh scoped sentence is required again.
   S.consent(dest,'approve','TEST-ONLY:stale',0);S.new_epoch(dest)
   with self.assertRaises(ValueError) as stale:CLI.dispatch(args)
   self.assertIn(expected,str(stale.exception))

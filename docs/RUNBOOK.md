@@ -129,7 +129,7 @@ Run `front setup --verify` and `front doctor` in the steps below. Doctor's missi
 | `owner_text_review` | Show the actual packet and get the actual owner review (§3). |
 | `Text_Lock` | Only after genuine script approval and bound research, issue Text Lock and export narration (§3–4). |
 | `handoff_claim_mapping` | Resolve the actual claim-to-source mapping in the EpisodePack (§2); if a reviewed ledger changes, re-review using the source-rebind route; never transfer approval. |
-| `fresh_consent` | The current verifier requires a current-epoch scoped record. The owner directs automatic re-recording of the existing gate decision; implementation remains pending (§Restore). |
+| `fresh_consent` | The current verifier requires a current-epoch scoped record. Front checkpoints carry that record with the epoch, so restore reinstates it; only a checkpoint without carried consent needs the existing gate decision re-recorded (§Restore). |
 | `accepted_timing` | For v3.1, use the Text Lock-bound audio plan, one run, alignment and the actual listening receipt; legacy §4 retains its exact-plan approval. |
 | `BLOCKED` | Read the missing list and resolve the actual blockers above; not permission to act. |
 | `RESTORE_CHECK_PASS` / `DRY_RUN_CHECK_PASS` | Narrow diagnostic-only permission; neither allows production or provider calls. Obtain the actual appropriate fresh permission. |
@@ -189,15 +189,15 @@ python3 -B TOOLCHAIN/run.py front restore "$CHECKPOINT" --into "$PROJECT" --rese
 python3 -B TOOLCHAIN/run.py front doctor "$PROJECT"
 ```
 
-Restore starts a new epoch. Under C16 and K02, automatically re-record the owner's latest actual gate approval in DECISIONS.md with `front consent` or the required `editorial-test-route` record; no new owner stop is intended. **Runtime limitation:** the existing CLI and verifier still require their current epoch-bound scoped consent and may reject the historical message. This documentation change does not implement automatic rebinding; do not forge a reply or bypass an explicit verifier or platform refusal.
+A front checkpoint carries the epoch and the consent recorded under it (manifest `consent_transfer: true`, bound to the project identity and run key), and restore reinstates both exactly: the epoch does not change, the recorded grant verifies in the new directory, and epoch-bound review packets remain valid. This is transport of an already-recorded approval, not a new approval; restore never creates consent where none was recorded, and a checkpoint whose consent belongs to a different project is refused. Only a checkpoint without carried consent (an older archive) starts a new epoch on restore; for those, under C16 and K02, automatically re-record the owner's latest actual gate approval from the [decision register](DECISIONS.md) with `front consent` or the required `editorial-test-route` record; no new owner stop is intended. Do not forge a reply or bypass an explicit verifier or platform refusal.
 
 These are requests, not owner replies; preserve the actual response and reference, and do not fabricate it. A legacy v1 topic packet is planning-only and uses its original planning-only phrase, never execution. For planning-only consent, show the actual episode and the verified ASR cap from [README](../README.md), then wait for the owner's own response. It does not permit synthesis or a provider request. The accepted historical example is in the [audio ledger](ledger/task/rehearsal-03-audio-plan.md).
 
-The generic consent file does not mechanically enforce planning-only scope. Respect the actual message; the separate exact-plan approval below applies to pre-v3.1 audio, while v3.1 audio requires the action-scoped Text Lock receipt or fresh scoped post-restore consent. If review blocks the consent call, stop and quote it verbatim; never rephrase or bypass it (L225; friction 139–142). An embedded master can exist even if the generic restore summary says it was not supplied; check the manifest and hash, not the summary alone (friction 148).
+The generic consent file does not mechanically enforce planning-only scope. Respect the actual message; the separate exact-plan approval below applies to pre-v3.1 audio, while v3.1 audio requires the action-scoped Text Lock receipt — carried unchanged by a checkpoint restore — or, when the epoch has changed or no consent was carried, fresh scoped post-restore consent. If review blocks the consent call, stop and quote it verbatim; never rephrase or bypass it (L225; friction 139–142). An embedded master can exist even if the generic restore summary says it was not supplied; check the manifest and hash, not the summary alone (friction 148).
 
 ## Phase 1 commands — pre-v3.1 legacy projects only
 
-The following legacy commands and their exact receipt checks document existing runtime behavior, not extra owner-stop policy. Automatic re-recording remains unimplemented; do not invent a reply or bypass verifier refusals.
+The following legacy commands and their exact receipt checks document existing runtime behavior, not extra owner-stop policy. For a legacy checkpoint without carried consent, re-record the existing approval as described under [Restore and fresh consent](#restore-and-fresh-consent); do not invent a reply or bypass verifier refusals.
 
 
 
