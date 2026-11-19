@@ -17,6 +17,7 @@ against http.client so 308 (Resume Incomplete) responses are handled without
 redirect-handler surprises.
 """
 import argparse
+import base64
 import hashlib
 import http.client
 import json
@@ -317,13 +318,59 @@ def access_token(client, token_path):
 # YouTube upload (resumable), captions and thumbnail
 # --------------------------------------------------------------------------
 
+def _proxy_for(parts):
+    """Resolve the environment proxy for an https target URL.
+
+    Returns (proxy_host, proxy_port, proxy_authorization) or None for a direct
+    connection. Reads the standard *_proxy variables through urllib — the same
+    source urllib.request honors automatically, which is why the GitHub and
+    token paths worked in proxied sandboxes while raw http.client did not.
+    urllib.request.proxy_bypass() applies no_proxy. The returned authorization
+    is a ready Basic header value built from the proxy URL's userinfo; it is
+    sent only on the CONNECT to the proxy and is never printed or logged.
+    """
+    if urllib.request.proxy_bypass(parts.hostname):
+        return None
+    proxies = urllib.request.getproxies()
+    proxy_url = proxies.get("https") or proxies.get("all") or proxies.get("http")
+    if not proxy_url:
+        return None
+    if "://" not in proxy_url:
+        proxy_url = "http://" + proxy_url
+    parsed = urllib.parse.urlsplit(proxy_url)
+    if parsed.scheme != "http":
+        raise UploadError(
+            f"unsupported proxy scheme {parsed.scheme!r}: only http CONNECT proxies are supported")
+    if not parsed.hostname:
+        raise UploadError("proxy URL from the environment has no host")
+    authorization = None
+    if parsed.username:
+        credentials = urllib.parse.unquote(parsed.username)
+        if parsed.password:
+            credentials += ":" + urllib.parse.unquote(parsed.password)
+        authorization = "Basic " + base64.b64encode(credentials.encode()).decode()
+    return parsed.hostname, parsed.port or 80, authorization
+
+
 def http_request(method, url, headers=None, body=None):
     """One raw HTTP(S) request via http.client. Returns (status, headers, body).
-    Injectable in tests. Never follows redirects."""
+    Injectable in tests. Never follows redirects. Honors the standard proxy
+    environment (see _proxy_for) via CONNECT tunneling, so the resumable
+    initiation, chunk PUTs, captions.insert and thumbnails.set all work in
+    sandboxes whose egress goes through a proxy."""
     parts = urllib.parse.urlsplit(url)
     if parts.scheme != "https":
         raise UploadError("only https URLs are allowed")
-    connection = http.client.HTTPSConnection(parts.hostname, parts.port or 443, timeout=120)
+    proxy = _proxy_for(parts)
+    if proxy is None:
+        connection = http.client.HTTPSConnection(parts.hostname, parts.port or 443, timeout=120)
+    else:
+        proxy_host, proxy_port, authorization = proxy
+        connection = http.client.HTTPSConnection(proxy_host, proxy_port, timeout=120)
+        tunnel_headers = {}
+        if authorization:
+            tunnel_headers["Proxy-Authorization"] = authorization
+        connection.set_tunnel(parts.hostname, parts.port or 443, headers=tunnel_headers)
     target = parts.path + ("?" + parts.query if parts.query else "")
     connection.request(method, target, body=body, headers=headers or {})
     response = connection.getresponse()
