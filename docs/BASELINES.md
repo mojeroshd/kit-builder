@@ -146,3 +146,25 @@ No episode data, timing, schema or other manifest field changed. The historical 
 ### Producer source diff
 
 Of the nine fingerprinted sources, exactly one changed: `script_locks.py`, which gains the episode-state gate call at the top of `text_lock` (five added lines: a comment, the `episode_state.enforce_near` import and the call). The other eight are byte-identical. `audioflow/workflow.py` also gained its voice gate but is not a fingerprinted producer source. The new fingerprint was independently recomputed by `tests/test_cleanup_fixtures.py` (`fingerprint_matches`) and by the acceptance rebuild itself after this pin update. The historical comparison's documented-difference set in `handoff_history.py` gains exactly one path, `/producer/source_sha256` — a difference the standard above (clause (b)) already lists as allowed; the comparison remains fail-closed (the manifest difference set must equal the documented set exactly) and the fingerprint recomputation is unchanged. To keep the newly allowed path bound, `compare()` now also recomputes `producer.source_sha256` from the nine actual source files (the same list and canonical form the exporter binds) and rejects any manifest whose recorded value differs from them — a forged source hash is rejected as an undocumented manifest change, so the net effect is a stronger check than before this record, not a looser one.
+
+## 2026-11-19 UTC — document-only acceptance baseline update (option-B assessor semantics in one fingerprinted source)
+
+Reason: the owner-approved option-B decision (docs/DECISIONS.md, 2026-11-19, E3 front draft gate) changes the numeric semantics of `front_text.assess` — one of the nine fingerprinted producer sources — so the offline EP2 rebuild now honestly reports a new `producer.source_sha256` and derived `input_fingerprint`. Per C25 the pin ships in the same commit as the source change, with the proof below that only the intended change occurred. The pin check itself is not loosened.
+
+| Archive | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Previous document-only acceptance baseline | 19633404 | `538472cd0060a277a4e3c545a7e5d3446eacd39111cbf0017980bc459fd1a5bd` |
+| New document-only acceptance baseline | 19633404 | `80a6a24d695693fd5969622ec0ca06acb5fbf5507b5f9d1ab9559a8402d88db6` |
+
+### Entry-level diff (old rebuild vs new rebuild, both produced 2026-11-19 in this workspace)
+
+All 36 entry names were compared by name, uncompressed size, SHA-256 and bytes. 35 entries are byte-identical, including script, WAV, timing, words, ledger, directing inputs, evidence and schemas. The only differing entry is `manifest.json` (11303 bytes in both), and within it exactly two fields:
+
+- `/input_fingerprint`: `d7249f79d415cd09e55fb15d1706c6775417d7fcde1ec1d110fef9bb692f82ac` → `2754b5f75d0d3b952d80cd00dc3766765ac14b5937b56eb66cac1273346242a4`
+- `/producer/source_sha256`: `8911d8cd1b81090d34633a17c60e567f387a5dc3173d90b880c021c09f92b73c` → `a78e07b34a80c02a777c8afe326578c54ba313e4adfe6e127d182ca5f58d3515`
+
+No episode data, timing, schema or other manifest field changed. The control rebuild from unmodified main reproduced the previous pin byte-exactly before the new pin was recorded.
+
+### Producer source diff
+
+Of the nine fingerprinted sources, exactly one changed: `front_text.py`, whose `assess` numeric block now accepts exact matches, ledger-declared faithful roundings and declared derivation quantities, and treats genuinely ambiguous word references as warnings (see the DECISIONS entry and `TOOLCHAIN/tests/test_front_numeric_semantics.py`). `front_quantities.py` and the front-ledger schema also changed but are not fingerprinted producer sources. The documented-difference set in `handoff_history.py` is unchanged — it already equals exactly these two paths — and `compare()` still recomputes `producer.source_sha256` from the nine actual source files, so a forged source hash is still rejected. The new fingerprint was independently recomputed by `tests/test_cleanup_fixtures.py` (`fingerprint_matches`) and by the acceptance rebuild itself after this pin update.

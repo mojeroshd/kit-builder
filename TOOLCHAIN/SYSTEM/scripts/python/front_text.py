@@ -2,6 +2,7 @@
 Mechanical checks are not factual/editorial review. No automatic human PASS.
 """
 from pathlib import Path
+from decimal import Decimal,InvalidOperation
 import json,re,statistics,csv,io
 from front_common import *
 from front_quantities import WORDS,MONTH,candidates,validate_claims
@@ -59,17 +60,47 @@ def assess(root,c,spec,script_raw,rows):
   for cid in s['claim_ids']:
    if cid not in by:continue
    claim=by[cid];fail(claim['evidence_status']=='SUPPORTED',sid+': unsupported/contradicted claim '+cid)
-  supported_values={q['value'] for cid in s['claim_ids'] if cid in by for q in by[cid]['quantities']}
+  # Numeric semantics (owner decision 2026-11-19, DECISIONS "option B"): a
+  # spoken number in a factual sentence is backed when it exactly matches a
+  # mapped quantity by numeric value, matches a rounding declared for that
+  # quantity in the ledger data (declared_spoken_values — mechanically
+  # verified faithful at ledger validation, never inferred here), or matches
+  # a declared derivation quantity. Dates and years compare as exact strings
+  # at their own precision, so a coarser spoken date passes only when the
+  # ledger declares that precision prefix. Anything unmapped or unverifiable
+  # still fails. Purely grammatical constructions (determiner/pronoun 'one'
+  # with no unit after it; the 'first time' idiom beside 'first of all' /
+  # 'at first'; the 'first name' compound; a sentence-initial enumeration
+  # 'First,') and word references the parser leaves genuinely ambiguous
+  # assert no definite quantity and are not quantity claims.
+  quantities=[q for cid in s['claim_ids'] if cid in by for q in by[cid]['quantities']]
+  exact_dates={q['value'] for q in quantities if q['type'] in ('date','year')}
+  declared_dates={v for q in quantities if q['type']=='date' for v in q.get('declared_spoken_values',[])}
+  exact_values=set();declared_values=set()
+  for q in quantities:
+   if q['type'] in ('date','year'):continue
+   exact_values.add(Decimal(q['value']));declared_values.update(Decimal(v) for v in q.get('declared_spoken_values',[]))
   for q in candidates(t,word_review=True):
    lit=q['literal'].lower();tail=t[q['end']:].lower();head=t[:q['start']].lower()
    if lit=='one' and re.match(r'\s+another\b',tail):continue
-   if lit=='first' and (re.match(r'\s+of all\b',tail) or re.search(r'\bat\s+$',head)):continue
+   if lit=='one' and not re.match(r'\s+(?:percent|dollars?|hundred|thousand|million|billion|trillion)\b',tail):continue
+   if lit=='first' and (re.match(r'\s+of all\b',tail) or re.search(r'\bat\s+$',head) or re.match(r'\s+time\b',tail) or re.match(r'\s+names?\b',tail) or (not head.strip() and re.match(r'\s*,',tail))):continue
    value=q['value'];parts=re.findall(r'[a-z]+',lit)
    # The review-only parser treats 'twenty one' as a year; here it means 21.
    ones={'one':1,'two':2,'three':3,'four':4,'five':5,'six':6,'seven':7,'eight':8,'nine':9}
    tens={'twenty':20,'thirty':30,'forty':40,'fifty':50,'sixty':60,'seventy':70,'eighty':80,'ninety':90}
-   if len(parts)==2 and parts[0] in tens and parts[1] in ones:value=str(tens[parts[0]]+ones[parts[1]])
-   fail(value is not None and value in supported_values,sid+': numeric claim not mapped to exact ledger quantity: '+q['literal'])
+   cardinal=False
+   if len(parts)==2 and parts[0] in tens and parts[1] in ones:value=str(tens[parts[0]]+ones[parts[1]]);cardinal=True
+   msg=sid+': numeric claim not mapped to exact ledger quantity: '+q['literal']
+   if value is None:
+    if q['type']=='AMBIGUOUS_WORD_REFERENCE':warnings.append(sid+': ambiguous word reference not machine-verified: '+q['literal']);continue
+    fail(False,msg);continue
+   if q['type'] in ('date','year','YEAR_WORD_CANDIDATE') and not cardinal:
+    fail(value in exact_dates or value in declared_dates,msg)
+   else:
+    try:backed=Decimal(value) in exact_values or Decimal(value) in declared_values
+    except InvalidOperation:backed=False
+    fail(backed,msg)
   fail(s['logic'] in ('hook','but','therefore','payoff','rehook','context'),sid+': explicit causal/retention role required')
   offsets=s['visual_words'];fail(isinstance(offsets,list) and all(type(v)is int and 0<=v<n for v in offsets) and offsets==sorted(set(offsets)),sid+': visual-word markers must be ordered real words');warn(not isinstance(offsets,list) or bool(offsets),sid+': no visual-word marker')
   if isinstance(offsets,list) and all(type(v)is int for v in offsets):visual.extend(starts[sid]+v/138*60 for v in offsets)

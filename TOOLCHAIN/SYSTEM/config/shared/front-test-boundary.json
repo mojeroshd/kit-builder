@@ -22517,6 +22517,118 @@
       "reason": "Offline preserved ASR reconciliation provenance and zero-send regression",
       "profile": "extended_active",
       "profile_reason": "Task-specific regression run explicitly and in the extended active selection."
+    },
+    {
+      "id": "test_front_numeric_semantics.FrontNumericSemantics.test_faithful_rounding_passes_when_declared",
+      "path": "tests/test_front_numeric_semantics.py",
+      "status": "active",
+      "reason": "Prevent numeric-gate fabrication, rounding or parsing regressions in the front draft assessor",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_front_numeric_semantics.FrontNumericSemantics.test_same_rounding_fails_when_undeclared",
+      "path": "tests/test_front_numeric_semantics.py",
+      "status": "active",
+      "reason": "Prevent numeric-gate fabrication, rounding or parsing regressions in the front draft assessor",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_front_numeric_semantics.FrontNumericSemantics.test_fabricated_number_still_fails_with_declaration_present",
+      "path": "tests/test_front_numeric_semantics.py",
+      "status": "active",
+      "reason": "Prevent numeric-gate fabrication, rounding or parsing regressions in the front draft assessor",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_front_numeric_semantics.FrontNumericSemantics.test_wrong_rounding_fails_against_declared_value",
+      "path": "tests/test_front_numeric_semantics.py",
+      "status": "active",
+      "reason": "Prevent numeric-gate fabrication, rounding or parsing regressions in the front draft assessor",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_front_numeric_semantics.FrontNumericSemantics.test_wrong_or_restated_rounding_rejected_at_ledger_validation",
+      "path": "tests/test_front_numeric_semantics.py",
+      "status": "active",
+      "reason": "Prevent numeric-gate fabrication, rounding or parsing regressions in the front draft assessor",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_front_numeric_semantics.FrontNumericSemantics.test_faithful_rounding_function",
+      "path": "tests/test_front_numeric_semantics.py",
+      "status": "active",
+      "reason": "Prevent numeric-gate fabrication, rounding or parsing regressions in the front draft assessor",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_front_numeric_semantics.FrontNumericSemantics.test_declared_date_prefix_passes_and_undeclared_fails",
+      "path": "tests/test_front_numeric_semantics.py",
+      "status": "active",
+      "reason": "Prevent numeric-gate fabrication, rounding or parsing regressions in the front draft assessor",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_front_numeric_semantics.FrontNumericSemantics.test_and_a_half_idiom_matches_exact_quantity",
+      "path": "tests/test_front_numeric_semantics.py",
+      "status": "active",
+      "reason": "Prevent numeric-gate fabrication, rounding or parsing regressions in the front draft assessor",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_front_numeric_semantics.FrontNumericSemantics.test_cardinal_grammar_never_normalizes_ungrammatical_sequence",
+      "path": "tests/test_front_numeric_semantics.py",
+      "status": "active",
+      "reason": "Prevent numeric-gate fabrication, rounding or parsing regressions in the front draft assessor",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_front_numeric_semantics.FrontNumericSemantics.test_ambiguous_word_reference_warns_instead_of_failing",
+      "path": "tests/test_front_numeric_semantics.py",
+      "status": "active",
+      "reason": "Prevent numeric-gate fabrication, rounding or parsing regressions in the front draft assessor",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_front_numeric_semantics.FrontNumericSemantics.test_grammatical_one_is_not_a_quantity_but_one_percent_is",
+      "path": "tests/test_front_numeric_semantics.py",
+      "status": "active",
+      "reason": "Prevent numeric-gate fabrication, rounding or parsing regressions in the front draft assessor",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_front_numeric_semantics.FrontNumericSemantics.test_first_name_compound_and_enumeration_first_are_not_quantities",
+      "path": "tests/test_front_numeric_semantics.py",
+      "status": "active",
+      "reason": "Prevent numeric-gate fabrication, rounding or parsing regressions in the front draft assessor",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_front_numeric_semantics.FrontNumericSemantics.test_first_time_idiom_is_not_a_quantity",
+      "path": "tests/test_front_numeric_semantics.py",
+      "status": "active",
+      "reason": "Prevent numeric-gate fabrication, rounding or parsing regressions in the front draft assessor",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_front_numeric_semantics.FrontNumericSemantics.test_declared_spoken_values_agree_with_json_schema",
+      "path": "tests/test_front_numeric_semantics.py",
+      "status": "active",
+      "reason": "Prevent numeric-gate fabrication, rounding or parsing regressions in the front draft assessor",
+      "profile": "default_acceptance",
+      "profile_reason": "Regression coverage for current five-gate work."
     }
   ],
   "research_pytest_root": "tests/role_tests/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/tests",

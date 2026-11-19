@@ -8,6 +8,20 @@ WORDS=re.compile(r'\b(?:'+'|'.join(NUMBER_WORDS)+r')\b',re.I)
 DIGIT=re.compile(r'(?<![\w.])(?:US\$|USD\s*|EUR\s*|GBP\s*|\$|€|£)?[+-]?\d+(?:,\d{3})*(?:\.\d+)?(?:\s*(?:million|billion|trillion|thousand))?(?:%|\s+percent)?(?:st|nd|rd|th)?(?!\w)',re.I)
 SCALES={'thousand':1000,'million':10**6,'billion':10**9,'trillion':10**12}
 MONTH=re.compile(r'\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\b',re.I)
+def faithful_rounding(precise,spoken):
+ """A declared spoken value is faithful only when it is the precise value
+ rounded (half-up) at the precision the spoken form itself carries: the last
+ significant digit of the spoken string fixes the quantum (37.6M declared as
+ 38000000 is faithful; declared as 39000000 is not). A restatement of the
+ precise value is not a rounding declaration."""
+ from decimal import ROUND_HALF_UP
+ try:p=Decimal(precise);s=Decimal(spoken)
+ except InvalidOperation:return False
+ if s==p:return False
+ if '.' in spoken:quantum=Decimal(1).scaleb(-len(spoken.split('.',1)[1]))
+ else:
+  digits=spoken.lstrip('+-');quantum=Decimal(1).scaleb(len(digits)-len(digits.rstrip('0')))
+ return p.quantize(quantum,rounding=ROUND_HALF_UP)==s
 def candidates(text,word_review=False):
  rows=[];occupied=[]
  for m in re.finditer(r'(?<!\d)\d{4}-\d{2}(?:-\d{2})?(?!\d)',text):
@@ -34,21 +48,42 @@ def candidates(text,word_review=False):
   values={w:i for i,w in enumerate(NUMBER_WORDS[:20])};values.update(dict(zip('twenty thirty forty fifty sixty seventy eighty ninety'.split(),range(20,100,10))))
   ordinals=dict(zip('first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth twentieth thirtieth fortieth fiftieth sixtieth seventieth eightieth ninetieth hundredth thousandth'.split(),list(range(1,20))+[20,30,40,50,60,70,80,90,100,1000]))
   pattern=r'\b(?:'+'|'.join(NUMBER_WORDS)+r')(?:[ -]+(?:and[ -]+)?(?:'+'|'.join(NUMBER_WORDS)+r'))*\b'
+  ones_teens=set(NUMBER_WORDS[:20]);tens_words={'twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'}
   for m in re.finditer(pattern,text,re.I):
    if any(m.start()<b and m.end()>a for a,b in occupied):continue
-   parts=re.findall(r'[a-z]+',m.group().lower());current=total=0;ambiguous=False
+   parts=re.findall(r'[a-z]+',m.group().lower());current=total=0;ambiguous=False;grammar=False;prev=None
    for w in parts:
     if w=='and':continue
-    if w in values:current+=values[w]
-    elif w=='hundred':current=max(1,current)*100
-    elif w in SCALES:total+=max(1,current)*SCALES[w];current=0
+    if w in values:
+     # English cardinals compose as [ones] hundred [tens] [ones] per scale
+     # group: a tens word after a ones/tens word, or a ones word after a ones
+     # word, is not one cardinal ('one seventy' is never 71). Such sequences
+     # stay explicitly ambiguous below, never normalized into a quantity.
+     cls='ones' if w in ones_teens else 'tens'
+     if (cls=='tens' and prev in ('ones','tens')) or (cls=='ones' and prev=='ones'):grammar=True
+     prev=cls;current+=values[w]
+    elif w=='hundred':prev='hundred';current=max(1,current)*100
+    elif w in SCALES:prev='scale';total+=max(1,current)*SCALES[w];current=0
     else:ambiguous=True
    kind='AMBIGUOUS_WORD_REFERENCE'
    if len(parts)>=2 and parts[0] in ('nineteen','twenty') and all(w in values for w in parts[1:]) and 0<sum(values[w] for w in parts[1:])<100:
     current=values[parts[0]]*100+sum(values[w] for w in parts[1:]);total=0;ambiguous=False;kind='YEAR_WORD_CANDIDATE'
    elif parts[-1] in ordinals and all(w in values for w in parts[:-1]):
     current=sum(values[w] for w in parts[:-1])+ordinals[parts[-1]];total=0;ambiguous=False;kind='ORDINAL_WORD_CANDIDATE'
-   rows.append({'literal':m.group(),'value':None if ambiguous else str(total+current),'type':kind,'unit':None,'currency':None,'date':None,'start':m.start(),'end':m.end()})
+   elif grammar:ambiguous=True
+   row={'literal':m.group(),'value':None if ambiguous else str(total+current),'type':kind,'unit':None,'currency':None,'date':None,'start':m.start(),'end':m.end()}
+   if row['value'] is not None and kind=='AMBIGUOUS_WORD_REFERENCE' and total==0:
+    # The standard fractional idiom '<cardinal> and a half' (optionally scaled:
+    # 'one and a half million') is one spoken quantity, not the cardinal alone.
+    half=re.match(r'\s+and\s+a\s+half\b',text[row['end']:],re.I)
+    if half:
+     end=row['end']+half.end();scale=1
+     sm=re.match(r'\s+(thousand|million|billion|trillion)\b',text[end:],re.I)
+     if sm:scale=SCALES[sm.group(1).lower()];end+=sm.end()
+     rendered=format((Decimal(row['value'])+Decimal('0.5'))*scale,'f')
+     row['value']=rendered.rstrip('0').rstrip('.') if '.' in rendered else rendered
+     row['literal']=text[row['start']:end];row['end']=end;occupied.append((row['start'],end))
+   rows.append(row)
  return sorted(rows,key=lambda x:x['start'])
 def validate_claims(d):
  require(isinstance(d,dict) and set(d)=={'schema','claims'},'Ledger fields must be schema,claims')
@@ -63,7 +98,7 @@ def validate_claims(d):
   for u in source['urls']:require(re.match(r'https?://[^\s]+$',u),'Source URL must be explicit http(s)')
   qs=c['quantities'];require(isinstance(qs,list),'quantities[] REQUIRED, including explicit [] for nonquantitative claims');literals=[]
   for q in qs:
-   require(isinstance(q,dict) and set(q)=={'type','value','unit','currency','date','semantic_limitation','source_literal'},'Quantity fields must be explicit')
+   require(isinstance(q,dict) and set(q)<={'type','value','unit','currency','date','semantic_limitation','source_literal','declared_spoken_values'} and {'type','value','unit','currency','date','semantic_limitation','source_literal'}<=set(q),'Quantity fields must be explicit')
    require(q['type'] in ('amount','year','date','count','percentage','ordinal','ratio','other'),'Invalid quantity type')
    require(all(q[k] is None or isinstance(q[k],str) and q[k].strip() for k in ('unit','currency','date')),'unit/currency/date must be string or null')
    require(isinstance(q['value'],str) and q['value'] and isinstance(q['semantic_limitation'],str) and q['semantic_limitation'].strip(),'Exact string value and semantic limitation required')
@@ -84,6 +119,21 @@ def validate_claims(d):
    if exact:
     require(q['value']==exact[0]['value'],'Quantity value contradicts literal: '+cid)
     if exact[0]['currency']:require(q['currency']==exact[0]['currency'],'Quantity currency contradicts literal: '+cid)
+   # Owner decision 2026-11-19 (DECISIONS, option B): narration may speak a
+   # quantity rounded, but only when the rounding is declared here in the
+   # ledger data and mechanically verified faithful — never inferred by the
+   # assessor. Dates declare a coarser precision prefix instead of a rounding.
+   declared=q.get('declared_spoken_values',[])
+   require(isinstance(declared,list) and len(declared)==len(set(declared)) and all(isinstance(x,str) and x.strip() for x in declared),'declared_spoken_values must be distinct nonempty strings')
+   require(not declared or q['type'] not in ('year','ordinal'),'Years and ordinals are already spoken-precision values; no rounding declaration: '+cid)
+   for dv in declared:
+    if q['type']=='date':
+     import datetime
+     require(re.fullmatch(r'\d{4}(?:-\d{2})?',dv) and q['value'].startswith(dv+'-'),'Declared spoken date must be a precision prefix of the quantity date: '+cid)
+     datetime.date.fromisoformat(dv+('-01-01' if len(dv)==4 else '-01'))
+    else:
+     require(re.fullmatch(r'[+-]?(?:0|[1-9]\d*)(?:\.\d+)?',dv) is not None,'Declared spoken value must be an exact decimal string: '+cid)
+     require(faithful_rounding(q['value'],dv),'Declared spoken value is not the quantity value rounded at its own precision: '+cid)
   for token in candidates(c['text']):require(any(token['literal'] in s for s in literals),'Unmapped quantity/reference '+repr(token['literal'])+' in '+cid)
  return d
 

@@ -127,6 +127,13 @@
                     "string",
                     "null"
                   ]
+                },
+                "declared_spoken_values": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
                 }
               }
             }
