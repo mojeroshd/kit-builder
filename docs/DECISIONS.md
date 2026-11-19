@@ -683,3 +683,17 @@ Scope and effect:
 
 - The agent now produces the three thumbnail images itself (programmatic compositing over the episode's real period imagery, with code-rendered text), superseding the 2026-11-10 arrangement under which the owner made the images with Nano Banana from agent-supplied prompts. The exact deliverable contract is unchanged: exactly three images, 16:9, at least 1280×720, JPG/PNG, at most 2 MB each, three genuinely different source-supported angles paired with the three titles.
 - First application: Episode 2's three concepts from its delivered publication package ("DEBT: ZERO", "$17.9M SURPLUS", "GOLD ONLY"), built from real E2 pool imagery. This grants no publication or upload approval by itself.
+
+## 2026-11-19 — E3 Gate 4 v3 samples approved; full private render permission
+
+Source: owner replies in the main Muse on 2026-11-19, given in response to the delivered v3 samples (private prerelease `test-e3-scene-samples-20261119-03`, SHA-256 `87b4d4bffaf9dcdc3b15802e81c689983c6ebb588921c2f7e1710e4b5907664f`) — the round that truly rebalanced the image dwell durations (opening pair B1_C1 8.00 s / B1_C2 8.70 s; episode max 9.43 s) and placed the Barney photographic portrait. Exact owner replies, in order:
+
+> تاییده
+
+> اجازه رندر کامل میدم
+
+Scope and effect:
+
+- **v3 samples accepted.** The Gate 4 sample stage closes on the v3 record (`docs/ledger/task/e3-1907/scene-sample-record-v3.json`, artifact SHA-256 `c23f037a0d34de3ddb7b85e62d0283ed7179dd7e3f2e4289fccf654a97fca678`, recorded in the episode state record): documents readable, node-chain icons uniform, music bed audible (≈24 dB under speech), dwell durations rebalanced, Barney photographic portrait in B4_C8, pool at 103 distinct images with zero repeats.
+- **One full private render authorized.** Exactly one full private render of Episode 3 (1920×1080, 30 fps, Studio lean route, official chunked path) and delivery of the assembled candidate as one private prerelease for the owner's review.
+- **Not included.** This is **not** full-video acceptance, **not** the Gate 5 final package and **not** publication approval; each remains a separate later owner decision. The owner publishes publicly himself.
