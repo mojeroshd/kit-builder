@@ -504,6 +504,29 @@ Pass the verified private release and explicit gaps to Studio; read Studio `AGEN
 
 **Full render — the chunked path is the official path (workflow audit 01, F11):** a full private render (only with the owner's explicit permission, C17/S29) is rendered as timeline chunks that each satisfy the selection-scoped guards, in per-chunk output directories; each chunk is verified, moved, hashed and uploaded to a private prerelease before the next begins; chunks are joined by stream-copy concatenation; the global SRT is built from the per-chunk SRT exports offset to global time, clamping each cue start to the previous cue's end at the seams (a 1 ms seam overlap failed the E2 Gate 5 draft closed, see the implementation ledger); loudness is measured once on the assembled file. The Studio lean-render README carries the detailed procedure.
 
+**YouTube private-draft upload (owner decision, 2026-11-19).**
+
+After the owner's Gate 5 acceptance of an episode, the approved video is uploaded to the owner's channel as a **private draft** through the official YouTube Data API v3; the owner publishes himself from YouTube Studio. The tool is `scripts/youtube_upload.py` (implementation: `TOOLCHAIN/SYSTEM/scripts/python/youtube_upload.py`, standard library only). `privacyStatus` is hard-coded to `private` — there is no option to change it, and the tool refuses any other status before the first request. Tests: `python3 -B scripts/test_youtube_upload.py` (standalone; not yet in the acceptance registry).
+
+**Where the secrets live (never in a repo, never printed):** the protected directory `~/workspace/user/files/` (mode 0600): `Token-Github.txt` (existing setup token), `YouTube-OAuth-Client.json` (the owner's Desktop-app OAuth client), `YouTube-OAuth-Token.json` (created by `auth-exchange`; holds the refresh token).
+
+**One-time owner setup (agent relays these steps; ~10 minutes):** see the task ledger `docs/ledger/task/youtube-upload-e2-thumbnails.md` for the exact owner step list (Google Cloud project → enable YouTube Data API v3 → OAuth consent screen, External, **Publish app** so the refresh token does not expire after 7 days → Credentials → Create OAuth client ID, type **Desktop app** → download the JSON into the protected directory → agent runs `auth-url`, owner opens the link signed in as the channel account, approves, and returns the full failing-redirect URL containing `code=` → agent runs `auth-exchange`).
+
+**Per-episode upload (exact commands, from the kit-builder root):**
+
+```bash
+# 1. Check the package parses and see the release (no download, no YouTube call)
+python3 -B scripts/youtube_upload.py dry-run --package <publication-package.md> --tag <release-tag>
+# 2. Download the approved assets (video + captions.srt + SHA256SUMS), hash-verified
+python3 -B scripts/youtube_upload.py download --tag <release-tag> --out <runtime-dir>
+# 3. Upload as a private draft with the package metadata; --approved asserts the owner's acceptance
+python3 -B scripts/youtube_upload.py upload --package <publication-package.md> \
+  --video <runtime-dir>/<episode>.mp4 --captions <runtime-dir>/captions.srt \
+  --thumbnail <thumbnail.jpg> --approved
+```
+
+The upload prints the video id and the Studio edit link. Captions attach via `captions.insert` (English, not draft) and the thumbnail via `thumbnails.set` when the files are passed. The resumable upload resumes after interruptions by asking the session for its received range; never restart a completed upload — a duplicate private draft is the failure mode, so check Studio/`videos.list` state from the printed id before any retry.
+
 ## Video review (every render)
 The owner reviews every rendered test video directly; the owner's verdict is the acceptance criterion (DECISIONS, 2026-11-08). The fixed prompt below is an optional aid the owner may use with any reviewer (for example Gemini); a reviewer's answer is evidence only, never the criterion. Verify claims against stills, word timings and decoded audio before acting; for features verified present, add 'verify before reporting otherwise' to Context. When only polish, flip-flops or test artifacts remain, lock (S50). Historical review examples: [preserved context](ledger/task/docs-owner-context-history.md).
 

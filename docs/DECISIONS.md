@@ -658,3 +658,28 @@ Scope and effect:
 
 - **Pacing verdict recorded.** The -02 round's pacing fix (a midpoint camera beat on long holds) is judged insufficient: the dwell durations themselves must move. The v3 round rebalanced the visual cut points in the episode plan (target 3–8 s per still, hard band 2.5–10 s, designated accent beats frozen, the opening pair B1_C1/B1_C2 not an accent exception) and delivered revised samples as prerelease `test-e3-scene-samples-20261119-03` for the owner's re-review. This is **not** full-render approval and **not** final-video acceptance; each remains a separate later owner decision.
 - **Barney placement — owner-delegated decision (agent's choice, recorded as such).** Main slot B4_C8 gets the photographic portrait of Charles T. Barney by Pirie MacDonald (frontispiece, Twelfth Annual Report of the New York Zoological Society, 1907; via Internet Archive; "No known copyright restrictions"), credited on screen to the Internet Archive. The undersized painted portrait (424×792) is retired and used in no slot. The second Barney slot (B7_C12) keeps its existing pool visual — The Sun front page of November 15, 1907 ("BARNEY DEAD BY HIS OWN HAND"), verified by inspection — a distinct, gate-passing image that fits its beat exactly; it is neither the photograph nor the painting, and nothing is repeated.
+
+## 2026-11-19 — YouTube private-draft upload route approved; Episode 2 is the first test
+
+Source: owner replies in the main Muse on 2026-11-19. The owner asked for a way to upload finished videos directly from GitHub to his YouTube channel, with full episodes uploaded only after his approval and left as unpublished drafts; he then approved the proposed route (official YouTube Data API v3) and the first test on Episode 2. Exact owner replies:
+
+> میخوام ویدیوها رو بتونم مستقیم از گیت‌هاب آپولد کنم کانال یوتیوب. چه راهکاری داری؟ اپیزودهای کامل بعد از تایید من آپلود بشن روی درفت بمونن و منتشر نشن.
+
+> آره، راه‌اندازی کن و با اپیزود ۲ تست کن
+
+Scope and effect:
+
+- **Route.** After the owner's acceptance of an episode's final package, the agent downloads the approved video (and captions/thumbnail) from the episode's private mojeroshd/Studio GitHub release and uploads it to the owner's channel through the official YouTube Data API v3 with the publication package's title, description and tags. The upload is always `privacyStatus=private` (a Studio draft); the uploader hard-codes this and refuses any other status. **Publication is always the owner's own action in YouTube Studio**; this decision never authorizes the agent to publish.
+- **Credentials.** Upload uses OAuth credentials from a Google Cloud project the owner creates under the channel's Google account (one-time setup; see the RUNBOOK section "YouTube private-draft upload"). The OAuth client JSON and refresh token live only in the protected location outside the repos (`~/workspace/user/files/`, mode 0600), like the other keys; values are never printed, logged or committed.
+- **First test.** Episode 2 (already owner-accepted; package delivered) is the pilot upload once the one-time setup is complete. No upload happens before that setup, and no other episode is covered until its own acceptance.
+
+## 2026-11-19 — Agent-made thumbnails (owner request)
+
+Source: owner reply in the main Muse on 2026-11-19:
+
+> اگه تصاویر تامنیل هم خودت بسازی خوب میشه. از چه روشی میتونی تامنیل‌ها رو بسازی؟
+
+Scope and effect:
+
+- The agent now produces the three thumbnail images itself (programmatic compositing over the episode's real period imagery, with code-rendered text), superseding the 2026-11-10 arrangement under which the owner made the images with Nano Banana from agent-supplied prompts. The exact deliverable contract is unchanged: exactly three images, 16:9, at least 1280×720, JPG/PNG, at most 2 MB each, three genuinely different source-supported angles paired with the three titles.
+- First application: Episode 2's three concepts from its delivered publication package ("DEBT: ZERO", "$17.9M SURPLUS", "GOLD ONLY"), built from real E2 pool imagery. This grants no publication or upload approval by itself.
