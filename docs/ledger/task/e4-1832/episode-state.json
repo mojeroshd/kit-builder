@@ -19,7 +19,13 @@
       "date": "2026-11-19",
       "recorded_by": "Agent (E4, owner full delegation)",
       "sha256": "38f32c6504f436172a8a641fe8390c9b5dfeae926bfc9d5607784507779fb15f"
+    },
+    "voice": {
+      "artifact": "voice.md",
+      "date": "2026-11-19",
+      "recorded_by": "Agent (E4, owner full delegation)",
+      "sha256": "a3c7240f915cc304ee62d19a1deece0c6939b225daa79b9cbfb9225c82137965"
     }
   },
-  "state_sha256": "51ef69733871610ff40d37783b3ad901c8a541e283e60918762df13e9f43724f"
+  "state_sha256": "3c2e844cb941d82c8174101a31ebb42ad4aef7cbb07c0978fc2797396a22318c"
 }
