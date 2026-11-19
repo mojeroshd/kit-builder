@@ -519,3 +519,36 @@ Source: owner reply in the main Muse on 2026-11-19, approving the main agent's p
 > موافقم که اضافه بشه و همیشه رعایت بشه
 
 Scope: for every episode, the independent reviewer of the narration text records a story-craft review sheet (TOOLCHAIN/RULES/story_craft.md) with eight items — hook quality, hook payoff, central question answered, per-beat forward pressure, question chain, escalation turns, written-for-the-ear spot checks, and full source-map coverage. Each item requires a pass/fail verdict plus quoted evidence from the script; bare ticks are invalid. Any fail means fix and re-review before the text is delivered for the owner's text approval. The sheet replaces free-form review notes; it is a recorded artifact of the existing independent review, not an additional owner gate. First application: the E3 (1907) narration in this same task.
+
+## 2026-11-19 — E3 Gate 2: owner approval of the 1907 narration draft (not a Text Lock)
+
+Source: owner reply in the main Muse on 2026-11-19, after receiving the independently reviewed draft narration for E3 (Review B: FIX-FIRST → fix pass → independent re-review DELIVER; story-craft review sheet 8/8 PASS). Exact owner reply:
+
+> متن تاییده
+
+Scope: approval of the draft narration as the base text for E3 (the Panic of 1907 and the birth of the Federal Reserve). This is explicitly NOT a Text Lock: at the time of approval the mandatory competitor content comparison (research-story v16) had not yet been run, and the lock waits for that comparison and for the owner's re-approval of any changes it produces. No synthesis, listening acceptance, visual production or publication is authorized by this entry.
+
+## 2026-11-19 — Competitor transcripts: agent retrieval replaces owner supply; Gate 2 presentation guard
+
+Source: owner messages in the main Muse on 2026-11-19. The owner asked why the competitor-transcript comparison had been run out of order (after the draft instead of before it), whether the kit's sequence itself is wrong and must be fixed, and stated why he had originally required owner supply and why that stop is no longer needed. Exact owner words:
+
+> علت اینکه من خواسته بودم حتما خودم زیرنویس تحویل بدم این بود که اون ایجنت قبلی نمیتونست از طریق اسکریپت دانلود کنه. ولی اگر تو میتونی از خود سایت یوتیوب را هر روش دیگه‌ای دانلود کنی نیاز به این توقف در ورکفلو دیگه نیست.
+
+Scope and effect:
+
+- Retrieval: the agent now fetches competitor subtitles directly from YouTube or any working method (proven the same day via yt-dlp on both selected E3 videos, iBlwfpzrlyY and KZxW4d2Hfpw). Provenance is recorded as agent_fetched with method, retrieval date and exact-file SHA-256. The workflow stop for owner supply is removed; owner supply remains only as the fallback when agent retrieval actually fails, and the 2026-11-15 standing declaration (DownSub.com, owner-declared) remains the provenance record for files the owner himself supplies. Amended in the same task: K25 in docs/RULES.md, the v16 section of TOOLCHAIN/RULES/research-story.md, docs/RUNBOOK.md, README.md and docs/CHANNEL.md; the documentation test's workflow pin is updated to the new wording (C25).
+- Sequence: the kit's stage order was already correct — the comparison precedes drafting and any Text Lock. The E3 failure was an execution omission (the Gate 1+2 coordinator's brief skipped the stage and the draft was presented without it), not a mis-sequenced kit. The comparison has since been run for E3 before any Text Lock; it produced exactly one narration delta (a Rockefeller sentence in B6, claim C31), which itself needs the owner's re-approval before the lock.
+- Guard: so the omission cannot recur silently, a mechanical guard is added to the Gate 2 flow: `scripts/stage_preflight.py --gate 2 --review-ready --packet PACKET_DIR` now fails unless the episode packet holds a comparison record binding each preserved transcript by its exact SHA-256, or a recorded owner waiver of the comparison (regression tests in scripts/test_stage_preflight.py). The comparison remains mandatory before owner text-approval presentation and before any Text Lock.
+
+This entry changes no owner gate and grants no episode approval beyond the scopes stated.
+
+## 2026-11-19 — Full stage-gate system: one hash-bound episode state record, hard transition gates, no side routes
+
+Source: owner message in the main Muse on 2026-11-19, verbatim: «همین طرح کامل رو اجرا کن» ("execute the full plan"), approving the complete stage-gate plan after the E3 comparison ordering failure. Scope and effect:
+
+- **One state record per episode.** Each episode carries a single `episode-state.json` with its packet or project state (checkpointed project state, never scratch), recording the stages in order — topic, comparison, text_lock, voice, scene_sample, full_render, final_package. Each entry records the artifact path, its SHA-256, the date, and who recorded it; an entry is valid only while the artifact's current hash matches the recorded hash, and the record itself is sealed with a SHA-256 over its canonical form. Tooling: `TOOLCHAIN/SYSTEM/scripts/python/episode_state.py` (core) and `scripts/episode_state.py` (CLI: record / verify / status); recording a stage requires the previous stage present and intact.
+- **Hard transition gates.** Before Text Lock (`script_locks.text_lock`), voice/TTS acquisition (`audioflow.workflow.run`), the full render (Studio `lean-render/stage_v31.py` full staging via `episode_stage_gate.py` — the owner-approved addition to Studio's closed render-gate list), and the final package (`scripts/publication_step.py`), the previous stage's entry must exist and its hash must match the artifact on disk; missing or mismatched is a hard stop with a plain-language reason. Gates check existence and integrity of evidence only, never quality judgments. Where no state record exists (episodes predating this system) the gates stay inactive. Tests: `scripts/test_episode_state.py` (record order, seal tampering, blocked-when-missing, blocked-when-changed, passes-when-valid, live Text Lock and publication wiring) and Studio `lean-render/test_episode_stage_gate.py`.
+- **No side routes.** Kit `AGENTS.md` (Step 0 read path) now states that episode deliverables without the state record are invalid and no owner approval may be presented for off-pipeline work. The Gate 2 preflight (`--packet`) also reports the packet's episode-state status and fails on a stale or altered record.
+- **E3 backfill.** Episode 3's record was created at its true current position on adoption: topic recorded (artifact `00_PLAN.md`), comparison recorded (artifact `comparison.md`), text_lock not recorded — the owner's draft approval is a base approval, not a Text Lock; the revised narration (one Rockefeller sentence in B6) still needs his re-approval before any Text Lock.
+
+This entry changes no owner gate and grants no episode approval beyond the scopes stated.

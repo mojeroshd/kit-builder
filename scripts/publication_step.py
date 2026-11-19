@@ -189,6 +189,11 @@ def run():
     parser.add_argument('--owner-image', help='Optionally inspect one owner-supplied image; never generates an image')
     parser.add_argument('--out', required=True)
     args = parser.parse_args()
+    # Stage gate (owner decision, 2026-11-19): a state-managed episode may
+    # not build its final package before the full render is recorded intact.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'TOOLCHAIN/SYSTEM/scripts/python'))
+    from episode_state import enforce_near
+    enforce_near([Path(args.handoff), Path(args.ledger), Path(args.out)], 'final_package')
     def read_regular(name):
         path = Path(name)
         if not path.is_file() or path.is_symlink(): raise ValueError('missing or unsafe file: ' + name)

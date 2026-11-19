@@ -394,3 +394,30 @@ items (4, 6, 8) are PASS on the new text. No remaining items. The
 changed material is ready to proceed to the Gate 2 owner text
 review; this re-review is not a Text Lock and does not substitute
 for the owner's approval.
+
+## Addendum — competitor-comparison delta, story-craft sheet re-run (2026-11-19)
+
+The competitor content comparison (comparison.md, run after this
+review at the owner's direction) produced exactly one narration
+change: a new B6 paragraph — "Even John D. Rockefeller put ten
+million dollars of his own money into the Union Trust — and
+publicly backed Morgan." — mapped to new claim C31 (Tallman &
+Moen 1990 full text via FRASER, S7; EH.net encyclopedia, S11).
+Word count recounted per beat against duration-plan.json:
+108+140+78+105+159+186+199+195+203+96 = 1,469 words.
+
+Story-craft sheet items re-run on the changed beat:
+
+- Item 4 (forward pressure): PASS. The new paragraph sits
+  mid-beat; B6's closing pressure is unchanged (the
+  cash-premium ending recorded at the fix pass).
+- Item 6 (escalation): PASS. The escalation turns are
+  unchanged; the sentence adds a rescuer, not a turn.
+- Item 8 (source coverage): PASS. C31 is in the claim ledger
+  (SUPPORTED) and indexed in source-map.md (C31→S7+S11);
+  coverage is again complete over C01–C31.
+
+All other sheet items are unaffected by a mid-B6 factual
+sentence and stand as recorded (8/8 PASS). The delta requires
+the owner's re-approval before any Text Lock; this addendum is
+not a Text Lock.

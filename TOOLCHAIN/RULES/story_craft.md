@@ -32,4 +32,4 @@ For EVERY episode, the independent reviewer of the narration text (a reviewer wh
 7. **Written for the ear.** One idea per sentence, clear referents, no padded clauses. Evidence: spot-check quotations.
 8. **Source coverage.** Every claim and number in the script maps to the source map. Evidence: confirm coverage (state what was checked and any unmapped item).
 
-Any FAIL means the author fixes the script and the reviewer re-reviews the changed material before delivery. The completed sheet is stored with the episode packet and accompanies the narration when it is presented for owner text approval.
+Any FAIL means the author fixes the script and the reviewer re-reviews the changed material before delivery. The completed sheet is stored with the episode packet and accompanies the narration when it is presented for owner text approval. Presentation additionally requires the bound competitor content comparison (research-story.md v16) — for ledger packets this is mechanically guarded by `scripts/stage_preflight.py --gate 2 --review-ready --packet PACKET_DIR`, which fails without a hash-bound comparison record or a recorded owner waiver.
