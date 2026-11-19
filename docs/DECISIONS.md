@@ -658,3 +658,17 @@ Scope and effect:
 
 - **Pacing verdict recorded.** The -02 round's pacing fix (a midpoint camera beat on long holds) is judged insufficient: the dwell durations themselves must move. The v3 round rebalanced the visual cut points in the episode plan (target 3–8 s per still, hard band 2.5–10 s, designated accent beats frozen, the opening pair B1_C1/B1_C2 not an accent exception) and delivered revised samples as prerelease `test-e3-scene-samples-20261119-03` for the owner's re-review. This is **not** full-render approval and **not** final-video acceptance; each remains a separate later owner decision.
 - **Barney placement — owner-delegated decision (agent's choice, recorded as such).** Main slot B4_C8 gets the photographic portrait of Charles T. Barney by Pirie MacDonald (frontispiece, Twelfth Annual Report of the New York Zoological Society, 1907; via Internet Archive; "No known copyright restrictions"), credited on screen to the Internet Archive. The undersized painted portrait (424×792) is retired and used in no slot. The second Barney slot (B7_C12) keeps its existing pool visual — The Sun front page of November 15, 1907 ("BARNEY DEAD BY HIS OWN HAND"), verified by inspection — a distinct, gate-passing image that fits its beat exactly; it is neither the photograph nor the painting, and nothing is repeated.
+
+## 2026-11-19 — E3 Gate 4 v3 samples approved; full private render permission
+
+Source: owner replies in the main Muse on 2026-11-19, given in response to the delivered v3 samples (private prerelease `test-e3-scene-samples-20261119-03`, SHA-256 `87b4d4bffaf9dcdc3b15802e81c689983c6ebb588921c2f7e1710e4b5907664f`) — the round that truly rebalanced the image dwell durations (opening pair B1_C1 8.00 s / B1_C2 8.70 s; episode max 9.43 s) and placed the Barney photographic portrait. Exact owner replies, in order:
+
+> تاییده
+
+> اجازه رندر کامل میدم
+
+Scope and effect:
+
+- **v3 samples accepted.** The Gate 4 sample stage closes on the v3 record (`docs/ledger/task/e3-1907/scene-sample-record-v3.json`, artifact SHA-256 `c23f037a0d34de3ddb7b85e62d0283ed7179dd7e3f2e4289fccf654a97fca678`, recorded in the episode state record): documents readable, node-chain icons uniform, music bed audible (≈24 dB under speech), dwell durations rebalanced, Barney photographic portrait in B4_C8, pool at 103 distinct images with zero repeats.
+- **One full private render authorized.** Exactly one full private render of Episode 3 (1920×1080, 30 fps, Studio lean route, official chunked path) and delivery of the assembled candidate as one private prerelease for the owner's review.
+- **Not included.** This is **not** full-video acceptance, **not** the Gate 5 final package and **not** publication approval; each remains a separate later owner decision. The owner publishes publicly himself.
