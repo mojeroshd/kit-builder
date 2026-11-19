@@ -412,6 +412,11 @@ def run(project,audio=None,env_file=None,confirm=None,send=None):
             script=local(project['root'],adopted['authoritative']['script']['file'])
             identity=script_stream_identity(project)
             text_lock(script,identity['spoken_sha256'])
+    # Stage gate (owner decision, 2026-11-19): voice acquisition for a
+    # state-managed episode requires the recorded Text Lock stage, intact.
+    from episode_state import enforce_near
+    try:enforce_near([project['root']],'voice')
+    except ValueError as exc:raise Blocked(str(exc))
     plan=make_plan(project,audio)
     if confirm!=plan['consent_sha256']:raise Blocked('Explicit current plan consent hash is required before executing; input/settings changes invalidate it')
     import scoped_requests as accounting

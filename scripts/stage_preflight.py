@@ -168,6 +168,18 @@ def check_packet_review(packet):
     if missing:
         fail('Comparison record does not bind these transcripts by SHA-256: ' + ', '.join(missing))
     print('Competitor comparison record binds', len(files), 'transcript(s) by SHA-256:', comp)
+    state_file = root / 'episode-state.json'
+    if state_file.is_file():
+        import episode_state as E
+        try:
+            stages = E.status(state_file)
+        except ValueError as exc:
+            fail('Episode state record invalid: ' + str(exc))
+        stale = [name for name, value in stages.items() if value == 'STALE']
+        if stale:
+            fail('Episode state record has stale stage(s) whose artifacts changed: ' +
+                 ', '.join(stale))
+        print('Episode state: ' + ', '.join(k + '=' + v for k, v in stages.items()) + '.')
 
 def check_test_environment(check_tests):
     # Test documentation scans untracked root files as well as tracked markdown.

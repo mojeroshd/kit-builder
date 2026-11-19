@@ -124,3 +124,25 @@ Private Studio handoff, independently verified `EXPORTED_WITH_GAPS`, nine files,
 | 1837 national debt E2_R5 v3.1 handoff | 25294352 | `da22271d075e2467e50468b2f731d8139586a80365205565043f81ba9b4b94da` |
 
 Private Studio handoff, independently verified `EXPORTED_WITH_GAPS`, nine files, 95 shots, eight disclosed owner-approved handoff-only word-start projections and directing inputs PASS. Timing remains estimated. CP02's incorrect zero timestamp and approximate 4:20.88 location were disclosed before approval. Actual audio is 512.12 seconds, below the 540–600-second reference, disclosed and accepted for this episode. No independent source or artwork clearance, render, or public-publication approval is implied. Previous baselines remain unchanged.
+
+## 2026-11-19 UTC — document-only acceptance baseline update (stage-gate change in one fingerprinted source)
+
+Reason: the owner-approved stage-gate system (docs/DECISIONS.md, 2026-11-19, «همین طرح کامل رو اجرا کن») adds a hard transition gate at the top of `script_locks.text_lock` — one of the nine fingerprinted producer sources — so the offline EP2 rebuild now honestly reports a new `producer.source_sha256` and derived `input_fingerprint`. Per C25 the pin ships in the same commit as the source change, with the proof below that only the intended change occurred. The pin check itself is not loosened.
+
+| Archive | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Previous document-only acceptance baseline | 19633404 | `05b3d4266481a1e1ee9cdd79476f34033e067dd630caf672c441ea238d4e40a4` |
+| New document-only acceptance baseline | 19633404 | `538472cd0060a277a4e3c545a7e5d3446eacd39111cbf0017980bc459fd1a5bd` |
+
+### Entry-level diff (old rebuild vs new rebuild, both produced 2026-11-19 in this workspace)
+
+All 36 entry names were compared by name, uncompressed size, SHA-256 and bytes. 35 entries are byte-identical, including script, WAV, timing, words, ledger, directing inputs, evidence and schemas. The only differing entry is `manifest.json` (11303 bytes in both), and within it exactly two fields:
+
+- `/input_fingerprint`: `ff0545fa4be9d99b489d573793f495a58f2bdc200123af7e69e14c4affd0f40c` → `d7249f79d415cd09e55fb15d1706c6775417d7fcde1ec1d110fef9bb692f82ac`
+- `/producer/source_sha256`: `3e7d1ddd923659d87430a390113891b3bf8fd9553cce4a963a86e08eb9758e72` → `8911d8cd1b81090d34633a17c60e567f387a5dc3173d90b880c021c09f92b73c`
+
+No episode data, timing, schema or other manifest field changed. The historical comparison against the original K25 archive still yields the same 34 byte-identical entries.
+
+### Producer source diff
+
+Of the nine fingerprinted sources, exactly one changed: `script_locks.py`, which gains the episode-state gate call at the top of `text_lock` (five added lines: a comment, the `episode_state.enforce_near` import and the call). The other eight are byte-identical. `audioflow/workflow.py` also gained its voice gate but is not a fingerprinted producer source. The new fingerprint was independently recomputed by `tests/test_cleanup_fixtures.py` (`fingerprint_matches`) and by the acceptance rebuild itself after this pin update. The historical comparison's documented-difference set in `handoff_history.py` gains exactly one path, `/producer/source_sha256` — a difference the standard above (clause (b)) already lists as allowed; the comparison remains fail-closed (the manifest difference set must equal the documented set exactly) and the fingerprint recomputation is unchanged. To keep the newly allowed path bound, `compare()` now also recomputes `producer.source_sha256` from the nine actual source files (the same list and canonical form the exporter binds) and rejects any manifest whose recorded value differs from them — a forged source hash is rejected as an undocumented manifest change, so the net effect is a stronger check than before this record, not a looser one.

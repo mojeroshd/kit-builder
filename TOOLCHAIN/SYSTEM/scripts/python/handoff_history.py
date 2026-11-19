@@ -45,9 +45,29 @@ def compare(old_archive, new_archive, ledger_path):
             raise ValueError('Undocumented entry changes: ' + repr(changed))
         before, after = json.loads(old.read('manifest.json')), json.loads(new.read('manifest.json'))
         differences = json_diff(before, after)
-        allowed = {'/files/README.md/bytes', '/files/README.md/sha256', '/input_fingerprint'}
+        # Documented differences (docs/BASELINES.md standard, clause (b)):
+        # the README entry, the bundle fingerprint, and producer.source_sha256
+        # (added 2026-11-19 when the owner-approved stage gate changed one
+        # fingerprinted producer source; see the dated BASELINES.md record).
+        allowed = {'/files/README.md/bytes', '/files/README.md/sha256', '/input_fingerprint',
+                   '/producer/source_sha256'}
         if {r['path'] for r in differences} != allowed:
             raise ValueError('Undocumented manifest changes: ' + repr(differences))
+        # A differing producer source hash is documented only when it is the
+        # hash of the actual current producer sources (the same nine files
+        # and canonical form front_handoff_v2.assemble binds); anything else
+        # is an undocumented manifest change.
+        code_root = Path(__file__).resolve().parents[3]
+        code_names = ['SYSTEM/scripts/python/' + name for name in
+                      ('front_handoff_v2.py', 'directing_inputs.py', 'audioflow/spoken.py',
+                       'audioflow/tolerant.py', 'front_text.py', 'handoff_contract.py',
+                       'script_locks.py', 'adaptive_duration.py', 'production/parse.py')]
+        encoded_sources = (json.dumps(
+            {name: digest((code_root / name).read_bytes()) for name in code_names},
+            ensure_ascii=False, sort_keys=True, indent=2, allow_nan=False) + '\n').encode()
+        if after['producer']['source_sha256'] != digest(encoded_sources):
+            raise ValueError('Undocumented manifest change: /producer/source_sha256 '
+                             'does not match the current producer sources')
         # Read and hash actual new entries; do not trust the manifest's hashes.
         for name, metadata in after['files'].items():
             raw = new.read(name)

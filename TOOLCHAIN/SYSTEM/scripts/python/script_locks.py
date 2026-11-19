@@ -14,6 +14,10 @@ def local(root,name):
     return p
 
 def text_lock(script,spoken,audit=None):
+    # Stage gate (owner decision, 2026-11-19): a state-managed episode may
+    # not lock text before its competitor comparison is recorded and intact.
+    from episode_state import enforce_near
+    enforce_near([Path(script)],'text_lock')
     from front_text import require_lock
     require_lock(script)
     script=Path(script);target=script.with_suffix('.text-lock.json')

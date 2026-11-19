@@ -1,0 +1,19 @@
+{
+  "episode": "",
+  "schema": "timeledger.episode-state.v1",
+  "stages": {
+    "comparison": {
+      "artifact": "comparison.md",
+      "date": "2026-11-19",
+      "recorded_by": "saeed-main-agent",
+      "sha256": "b403c8d1a4dbeb12f8e8b980aebee62e4e6349c4504aca33500baec9b22ca943"
+    },
+    "topic": {
+      "artifact": "00_PLAN.md",
+      "date": "2026-11-19",
+      "recorded_by": "saeed-main-agent",
+      "sha256": "d8645151be39741c0189212470a9386f6719148b7b9249062c74b2201e9e056f"
+    }
+  },
+  "state_sha256": "06bb15dd01f0feac3e8a005d8ac571a23cf5ef3ca4cf24c3c8f8c8b7159e4ce7"
+}
