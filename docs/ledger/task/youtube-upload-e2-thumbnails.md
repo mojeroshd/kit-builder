@@ -77,3 +77,5 @@ Applied on branch `task/youtube-upload-publish-at` (from kit main `618f3b4`, whi
 
 - `build_video_body()` gains an optional `publish_at`; `validate_publish_at()` enforces strict ISO 8601 UTC (`YYYY-MM-DDTHH:MM:SSZ`, real calendar date) before any request. CLI `upload` gains `--publish-at`; the upload output states the scheduled time when set. Module docstring's hard-rules section updated; one sentence added to the RUNBOOK upload section; DECISIONS entry added.
 - Tests and suite evidence, merge result and the pilot outcome are recorded in the continuation below.
+
+- Verification (2026-11-19): `scripts/test_youtube_upload.py` **25/25 PASS** (21 + 4 publish-at tests: default absent, scheduled-and-still-private, malformed refused, publishAt reaches the insert body). Docs test 12/12 PASS. Default suite, branch vs pristine main control (`618f3b4`; same CPython 3.13 + kitdeps313): both **750 ran / 3 failures / 101 errors / 1 skipped**, handoff PASS against baseline `80a6a24d…`, failing-id sets **identical (104, zero diff)** — zero regressions. Merged to kit main (see the pilot record below for the merge hash).
