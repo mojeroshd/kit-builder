@@ -6,6 +6,9 @@ Hard rules baked into this module:
 - privacyStatus is always "private". There is no CLI option, environment
   variable or metadata field that can change it; build_video_body() refuses
   to emit anything else and upload() re-checks before the first request.
+  An optional publishAt (owner scheduling rule, 2026-11-19) may schedule
+  when YouTube flips the video to public, but the uploaded body still says
+  "private" — the tool never uploads a video directly as public.
 - No YouTube request is made without OAuth credentials that the owner created
   in his own Google Cloud project and approved in a one-time consent flow.
 - Secrets (GitHub token, OAuth client JSON, OAuth token JSON) live only in
@@ -17,6 +20,7 @@ against http.client so 308 (Resume Incomplete) responses are handled without
 redirect-handler surprises.
 """
 import argparse
+import base64
 import hashlib
 import http.client
 import json
@@ -26,6 +30,7 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+from datetime import datetime
 from pathlib import Path
 
 PRIVACY_STATUS = "private"  # the only status this tool will ever send
@@ -120,8 +125,31 @@ def parse_publication_package(text, title_number=None):
     return {"title": title, "description": description, "tags": tags, "titles": titles}
 
 
-def build_video_body(metadata, category_id=DEFAULT_CATEGORY_ID):
-    """The exact JSON body for videos.insert. Privacy is not a parameter."""
+_PUBLISH_AT_SHAPE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
+
+
+def validate_publish_at(value):
+    """Validate an ISO 8601 UTC publishAt ('YYYY-MM-DDTHH:MM:SSZ').
+
+    Returns the value unchanged. Anything else is refused before any request:
+    YouTube only honors publishAt on a private upload, and a malformed value
+    would silently unschedule (or mis-schedule) the episode."""
+    if not _PUBLISH_AT_SHAPE.match(value or ""):
+        raise UploadError(f"publishAt must be ISO 8601 UTC (YYYY-MM-DDTHH:MM:SSZ), got {value!r}")
+    try:
+        datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ")
+    except ValueError:
+        raise UploadError(f"publishAt is not a real date/time: {value!r}") from None
+    return value
+
+
+def build_video_body(metadata, category_id=DEFAULT_CATEGORY_ID, publish_at=None):
+    """The exact JSON body for videos.insert. Privacy is not a parameter.
+    publish_at optionally schedules publication (status.publishAt); the
+    body's privacyStatus stays "private" either way."""
+    status = {"privacyStatus": PRIVACY_STATUS, "selfDeclaredMadeForKids": False}
+    if publish_at is not None:
+        status["publishAt"] = validate_publish_at(publish_at)
     body = {
         "snippet": {
             "title": metadata["title"],
@@ -129,7 +157,7 @@ def build_video_body(metadata, category_id=DEFAULT_CATEGORY_ID):
             "tags": metadata["tags"],
             "categoryId": str(category_id),
         },
-        "status": {"privacyStatus": PRIVACY_STATUS, "selfDeclaredMadeForKids": False},
+        "status": status,
     }
     assert_private(body)
     return body
@@ -317,13 +345,59 @@ def access_token(client, token_path):
 # YouTube upload (resumable), captions and thumbnail
 # --------------------------------------------------------------------------
 
+def _proxy_for(parts):
+    """Resolve the environment proxy for an https target URL.
+
+    Returns (proxy_host, proxy_port, proxy_authorization) or None for a direct
+    connection. Reads the standard *_proxy variables through urllib — the same
+    source urllib.request honors automatically, which is why the GitHub and
+    token paths worked in proxied sandboxes while raw http.client did not.
+    urllib.request.proxy_bypass() applies no_proxy. The returned authorization
+    is a ready Basic header value built from the proxy URL's userinfo; it is
+    sent only on the CONNECT to the proxy and is never printed or logged.
+    """
+    if urllib.request.proxy_bypass(parts.hostname):
+        return None
+    proxies = urllib.request.getproxies()
+    proxy_url = proxies.get("https") or proxies.get("all") or proxies.get("http")
+    if not proxy_url:
+        return None
+    if "://" not in proxy_url:
+        proxy_url = "http://" + proxy_url
+    parsed = urllib.parse.urlsplit(proxy_url)
+    if parsed.scheme != "http":
+        raise UploadError(
+            f"unsupported proxy scheme {parsed.scheme!r}: only http CONNECT proxies are supported")
+    if not parsed.hostname:
+        raise UploadError("proxy URL from the environment has no host")
+    authorization = None
+    if parsed.username:
+        credentials = urllib.parse.unquote(parsed.username)
+        if parsed.password:
+            credentials += ":" + urllib.parse.unquote(parsed.password)
+        authorization = "Basic " + base64.b64encode(credentials.encode()).decode()
+    return parsed.hostname, parsed.port or 80, authorization
+
+
 def http_request(method, url, headers=None, body=None):
     """One raw HTTP(S) request via http.client. Returns (status, headers, body).
-    Injectable in tests. Never follows redirects."""
+    Injectable in tests. Never follows redirects. Honors the standard proxy
+    environment (see _proxy_for) via CONNECT tunneling, so the resumable
+    initiation, chunk PUTs, captions.insert and thumbnails.set all work in
+    sandboxes whose egress goes through a proxy."""
     parts = urllib.parse.urlsplit(url)
     if parts.scheme != "https":
         raise UploadError("only https URLs are allowed")
-    connection = http.client.HTTPSConnection(parts.hostname, parts.port or 443, timeout=120)
+    proxy = _proxy_for(parts)
+    if proxy is None:
+        connection = http.client.HTTPSConnection(parts.hostname, parts.port or 443, timeout=120)
+    else:
+        proxy_host, proxy_port, authorization = proxy
+        connection = http.client.HTTPSConnection(proxy_host, proxy_port, timeout=120)
+        tunnel_headers = {}
+        if authorization:
+            tunnel_headers["Proxy-Authorization"] = authorization
+        connection.set_tunnel(parts.hostname, parts.port or 443, headers=tunnel_headers)
     target = parts.path + ("?" + parts.query if parts.query else "")
     connection.request(method, target, body=body, headers=headers or {})
     response = connection.getresponse()
@@ -343,6 +417,12 @@ def parse_range_offset(range_header):
     return int(match.group(1)) + 1
 
 
+MAX_CHUNK_TRANSPORT_FAILURES = 3
+# Bound at module level: inside resumable_upload the name `http` is the
+# injectable request function, not the stdlib package.
+_TRANSPORT_ERRORS = (OSError, http.client.HTTPException)
+
+
 def resumable_upload(token, video_body, video_path, http=http_request):
     assert_private(video_body)
     video_path = Path(video_path)
@@ -358,35 +438,55 @@ def resumable_upload(token, video_body, video_path, http=http_request):
         raise UploadError(f"resumable session start failed: HTTP {status}")
     session_url = headers["location"]
 
+    # No preliminary status query. That zero-length PUT is the only request
+    # this tool would ever send without a body, and zero-length requests to
+    # www.googleapis.com do not survive this sandbox's egress proxy — the
+    # upload frontend answers 411 Length Required before UploadServer sees
+    # them (task ledger post-mortem, 2026-11-19). Chunk PUTs carry the
+    # synchronization instead: every 308 answers with the Range the server
+    # actually holds, so the loop re-syncs after any interruption simply by
+    # (re)sending chunks.
     offset = 0
+    transport_failures = 0
     with video_path.open("rb") as handle:
         while offset < size:
-            # Ask the server how much it already has (also the resume path
-            # after an interruption): a 308 with a Range header answers.
-            status, headers, data = http("PUT", session_url, {
-                "Authorization": f"Bearer {token}",
-                "Content-Length": "0",
-                "Content-Range": f"bytes */{size}",
-            }, b"")
-            if status in (200, 201):
-                return json.loads(data)["id"]
-            if status != 308:
-                raise UploadError(f"upload status check failed: HTTP {status}")
-            offset = parse_range_offset(headers.get("range"))
             end = min(offset + CHUNK_SIZE, size) - 1
             handle.seek(offset)
             chunk = handle.read(end - offset + 1)
-            status, headers, data = http("PUT", session_url, {
-                "Authorization": f"Bearer {token}",
-                "Content-Length": str(len(chunk)),
-                "Content-Range": f"bytes {offset}-{end}/{size}",
-            }, chunk)
+            try:
+                status, headers, data = http("PUT", session_url, {
+                    "Authorization": f"Bearer {token}",
+                    "Content-Length": str(len(chunk)),
+                    "Content-Range": f"bytes {offset}-{end}/{size}",
+                }, chunk)
+            except _TRANSPORT_ERRORS as exc:
+                # The connection died mid-chunk; the server may hold part or
+                # all of it. Re-send the same range: the 308 Range answer (or
+                # a 200, if the upload actually completed) re-syncs the loop.
+                transport_failures += 1
+                if transport_failures > MAX_CHUNK_TRANSPORT_FAILURES:
+                    raise UploadError(
+                        f"chunk upload at byte {offset} failed "
+                        f"{transport_failures} times in a row: {exc}") from exc
+                continue
+            transport_failures = 0
             if status in (200, 201):
                 return json.loads(data)["id"]
             if status != 308:
                 raise UploadError(f"chunk upload failed at byte {offset}: HTTP {status}")
             offset = parse_range_offset(headers.get("range"))
-    raise UploadError("upload ended without a video id from YouTube")
+    # Every byte was sent but no completion response was ever seen (e.g. the
+    # final 200 was lost). One status query as a last resort: a completed
+    # upload answers 200 with the resource.
+    status, headers, data = http("PUT", session_url, {
+        "Authorization": f"Bearer {token}",
+        "Content-Length": "0",
+        "Content-Range": f"bytes */{size}",
+    }, b"")
+    if status in (200, 201):
+        return json.loads(data)["id"]
+    raise UploadError("upload ended without a video id from YouTube; check "
+                      "videos.list/Studio before retrying (duplicate-draft guard)")
 
 
 def set_thumbnail(token, video_id, image_path, http=http_request):
@@ -494,13 +594,17 @@ def cmd_upload(args):
     if not args.approved:
         raise UploadError("refusing: --approved is required (the owner's Gate 5 acceptance for this episode)")
     metadata = parse_publication_package(Path(args.package).read_text(encoding="utf-8"), args.title)
-    body = build_video_body(metadata, args.category_id)
+    body = build_video_body(metadata, args.category_id, publish_at=args.publish_at)
     client = load_client(args.client)
     token = access_token(client, args.token)
     video_id = resumable_upload(token, body, args.video)
     print(f"video id: {video_id}")
     print(f"Studio: https://studio.youtube.com/video/{video_id}/edit")
-    print("privacy: private (draft). The owner publishes from Studio.")
+    if args.publish_at:
+        print(f"privacy: private until the scheduled publication at {args.publish_at} (UTC); "
+              "YouTube flips it to public then. The owner can unschedule or publish earlier in Studio.")
+    else:
+        print("privacy: private (draft). The owner publishes from Studio.")
     if args.captions:
         insert_captions(token, video_id, args.captions)
         print("captions attached (en).")
@@ -555,6 +659,8 @@ def main(argv=None):
     p.add_argument("--thumbnail")
     p.add_argument("--title", type=int)
     p.add_argument("--category-id", default=DEFAULT_CATEGORY_ID)
+    p.add_argument("--publish-at", help="schedule publication: ISO 8601 UTC, e.g. 2026-11-19T21:00:00Z "
+                                        "(the body stays private; YouTube flips it at that time)")
     p.add_argument("--client", default=str(DEFAULT_CLIENT_FILE))
     p.add_argument("--token", default=str(DEFAULT_TOKEN_FILE))
     p.add_argument("--approved", action="store_true", help="assert the owner's acceptance for this episode")

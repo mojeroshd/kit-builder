@@ -1,8 +1,11 @@
+import base64
 import importlib.util
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 spec = importlib.util.spec_from_file_location(
     "youtube_upload",
@@ -110,6 +113,49 @@ class PrivacyGuardTests(unittest.TestCase):
                 up.resumable_upload("token", body, video, http=forbidden)
 
 
+class PublishAtTests(unittest.TestCase):
+    """Optional scheduling (owner rule, 2026-11-19): status.publishAt may be
+    set, but the body must stay private — YouTube does the flipping."""
+
+    def setUp(self):
+        self.meta = up.parse_publication_package(PACKAGE)
+
+    def test_no_publish_at_by_default(self):
+        body = up.build_video_body(self.meta)
+        self.assertNotIn("publishAt", body["status"])
+
+    def test_publish_at_scheduled_and_still_private(self):
+        body = up.build_video_body(self.meta, publish_at="2026-11-19T21:00:00Z")
+        self.assertEqual(body["status"]["publishAt"], "2026-11-19T21:00:00Z")
+        self.assertEqual(body["status"]["privacyStatus"], "private")
+
+    def test_malformed_publish_at_refused(self):
+        for bad in ("2026-11-19 21:00:00", "19/11/2026", "2026-13-40T99:99:99Z",
+                    "2026-11-19T21:00:00+01:00", ""):
+            with self.assertRaisesRegex(up.UploadError, "publishAt"):
+                up.build_video_body(self.meta, publish_at=bad)
+
+    def test_publish_at_reaches_insert_body(self):
+        sent = {}
+
+        def fake_http(method, url, headers=None, body=None):
+            if url.endswith("part=snippet,status"):
+                sent.update(json.loads(body))
+                return 200, {"location": "https://upload.example/session"}, b""
+            if (headers or {}).get("Content-Range", "").startswith("bytes */"):
+                return 308, {}, b""
+            return 200, {}, json.dumps({"id": "VID9"}).encode()
+
+        with tempfile.TemporaryDirectory() as tmp:
+            video = Path(tmp) / "v.mp4"
+            video.write_bytes(b"x" * 4)
+            body = up.build_video_body(self.meta, publish_at="2026-11-19T21:00:00Z")
+            video_id = up.resumable_upload("token", body, video, http=fake_http)
+        self.assertEqual(video_id, "VID9")
+        self.assertEqual(sent["status"]["publishAt"], "2026-11-19T21:00:00Z")
+        self.assertEqual(sent["status"]["privacyStatus"], "private")
+
+
 class OAuthHelperTests(unittest.TestCase):
     def test_extract_code_from_url(self):
         url = "http://127.0.0.1:8765/?code=4/0AbCdEf&scope=https://www.googleapis.com/auth/youtube.upload"
@@ -142,10 +188,6 @@ class ResumableTests(unittest.TestCase):
             if url.endswith("part=snippet,status"):
                 return 200, {"location": "https://upload.example/session"}, b""
             content_range = (headers or {}).get("Content-Range", "")
-            if content_range.startswith("bytes */"):
-                if state["received"] == 0:
-                    return 308, {}, b""
-                return 308, {"range": f"bytes=0-{state['received'] - 1}"}, b""
             if content_range.startswith("bytes 0-"):
                 # server kept only the first 4 bytes of the chunk
                 state["received"] = 4
@@ -162,6 +204,130 @@ class ResumableTests(unittest.TestCase):
         self.assertEqual(sent["status"]["privacyStatus"], "private")
         ranges = [c[2].get("Content-Range", "") for c in calls]
         self.assertIn("bytes 4-9/10", ranges)
+        # the standard flow never sends a zero-length request (no status query)
+        self.assertTrue(all(c[3] for c in calls))
+
+    def test_mid_chunk_transport_failure_resyncs(self):
+        ranges = []
+        state = {"failed_once": False}
+
+        def fake_http(method, url, headers=None, body=None):
+            if url.endswith("part=snippet,status"):
+                return 200, {"location": "https://upload.example/session"}, b""
+            content_range = (headers or {}).get("Content-Range", "")
+            ranges.append(content_range)
+            if content_range == "bytes 0-9/10" and not state["failed_once"]:
+                state["failed_once"] = True
+                raise ConnectionResetError("connection dropped mid-chunk")
+            if content_range == "bytes 0-9/10":
+                # the re-sent range answers with what the server actually kept
+                return 308, {"range": "bytes=0-3"}, b""
+            return 200, {}, json.dumps({"id": "VID7"}).encode()
+
+        with tempfile.TemporaryDirectory() as tmp:
+            video = Path(tmp) / "v.mp4"
+            video.write_bytes(b"0123456789")
+            body = up.build_video_body(up.parse_publication_package(PACKAGE))
+            video_id = up.resumable_upload("token", body, video, http=fake_http)
+        self.assertEqual(video_id, "VID7")
+        self.assertEqual(ranges, ["bytes 0-9/10", "bytes 0-9/10", "bytes 4-9/10"])
+
+    def test_transport_failures_are_bounded(self):
+        attempts = {"put": 0}
+
+        def fake_http(method, url, headers=None, body=None):
+            if url.endswith("part=snippet,status"):
+                return 200, {"location": "https://upload.example/session"}, b""
+            attempts["put"] += 1
+            raise ConnectionResetError("endpoint down")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            video = Path(tmp) / "v.mp4"
+            video.write_bytes(b"0123456789")
+            body = up.build_video_body(up.parse_publication_package(PACKAGE))
+            with self.assertRaisesRegex(up.UploadError, "failed"):
+                up.resumable_upload("token", body, video, http=fake_http)
+        self.assertEqual(attempts["put"], up.MAX_CHUNK_TRANSPORT_FAILURES + 1)
+
+
+class _FakeResponse:
+    status = 200
+
+    def read(self):
+        return b"{}"
+
+    def getheaders(self):
+        return []
+
+
+class ProxyTests(unittest.TestCase):
+    """http_request must honor the standard *_proxy environment via CONNECT
+    tunneling (the sandbox egress proxy), exactly like urllib already does
+    for the GitHub/token paths."""
+
+    URL = "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable"
+
+    def _run(self, env):
+        created = {}
+
+        class FakeConnection:
+            def __init__(self, host, port=None, timeout=None):
+                created["connect"] = (host, port)
+                created["tunnel"] = None
+                created["request"] = None
+
+            def set_tunnel(self, host, port=None, headers=None):
+                created["tunnel"] = (host, port, headers or {})
+
+            def request(self, method, target, body=None, headers=None):
+                created["request"] = (method, target)
+
+            def getresponse(self):
+                return _FakeResponse()
+
+            def close(self):
+                pass
+
+        with mock.patch.dict(os.environ, env, clear=True), \
+                mock.patch.object(up.http.client, "HTTPSConnection", FakeConnection):
+            status, _, _ = up.http_request("POST", self.URL, {}, b"{}")
+        self.assertEqual(status, 200)
+        return created
+
+    def test_direct_connection_without_proxy_env(self):
+        created = self._run({})
+        self.assertEqual(created["connect"], ("www.googleapis.com", 443))
+        self.assertIsNone(created["tunnel"])
+
+    def test_connect_tunnel_with_proxy_auth(self):
+        created = self._run({"https_proxy": "http://user:pass@proxy.example:3128"})
+        self.assertEqual(created["connect"], ("proxy.example", 3128))
+        host, port, headers = created["tunnel"]
+        self.assertEqual((host, port), ("www.googleapis.com", 443))
+        expected = "Basic " + base64.b64encode(b"user:pass").decode()
+        self.assertEqual(headers.get("Proxy-Authorization"), expected)
+        # credentials travel only on the CONNECT, never in the origin request
+        self.assertNotIn("pass", created["request"][1])
+
+    def test_no_proxy_bypasses_proxy(self):
+        created = self._run({"https_proxy": "http://proxy.example:3128",
+                             "no_proxy": "www.googleapis.com"})
+        self.assertEqual(created["connect"], ("www.googleapis.com", 443))
+        self.assertIsNone(created["tunnel"])
+
+    def test_all_proxy_fallback_without_auth(self):
+        created = self._run({"all_proxy": "http://proxy.example:3128"})
+        self.assertEqual(created["connect"], ("proxy.example", 3128))
+        self.assertEqual(created["tunnel"][2], {})
+
+    def test_schemeless_proxy_value(self):
+        parts = up.urllib.parse.urlsplit(self.URL)
+        with mock.patch.dict(os.environ, {"https_proxy": "proxy.example:3128"}, clear=True):
+            self.assertEqual(up._proxy_for(parts), ("proxy.example", 3128, None))
+
+    def test_https_scheme_proxy_refused(self):
+        with self.assertRaisesRegex(up.UploadError, "unsupported proxy scheme"):
+            self._run({"https_proxy": "https://proxy.example:3128"})
 
 
 class CaptionTests(unittest.TestCase):
