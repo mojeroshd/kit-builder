@@ -417,6 +417,12 @@ def parse_range_offset(range_header):
     return int(match.group(1)) + 1
 
 
+MAX_CHUNK_TRANSPORT_FAILURES = 3
+# Bound at module level: inside resumable_upload the name `http` is the
+# injectable request function, not the stdlib package.
+_TRANSPORT_ERRORS = (OSError, http.client.HTTPException)
+
+
 def resumable_upload(token, video_body, video_path, http=http_request):
     assert_private(video_body)
     video_path = Path(video_path)
@@ -432,35 +438,55 @@ def resumable_upload(token, video_body, video_path, http=http_request):
         raise UploadError(f"resumable session start failed: HTTP {status}")
     session_url = headers["location"]
 
+    # No preliminary status query. That zero-length PUT is the only request
+    # this tool would ever send without a body, and zero-length requests to
+    # www.googleapis.com do not survive this sandbox's egress proxy — the
+    # upload frontend answers 411 Length Required before UploadServer sees
+    # them (task ledger post-mortem, 2026-11-19). Chunk PUTs carry the
+    # synchronization instead: every 308 answers with the Range the server
+    # actually holds, so the loop re-syncs after any interruption simply by
+    # (re)sending chunks.
     offset = 0
+    transport_failures = 0
     with video_path.open("rb") as handle:
         while offset < size:
-            # Ask the server how much it already has (also the resume path
-            # after an interruption): a 308 with a Range header answers.
-            status, headers, data = http("PUT", session_url, {
-                "Authorization": f"Bearer {token}",
-                "Content-Length": "0",
-                "Content-Range": f"bytes */{size}",
-            }, b"")
-            if status in (200, 201):
-                return json.loads(data)["id"]
-            if status != 308:
-                raise UploadError(f"upload status check failed: HTTP {status}")
-            offset = parse_range_offset(headers.get("range"))
             end = min(offset + CHUNK_SIZE, size) - 1
             handle.seek(offset)
             chunk = handle.read(end - offset + 1)
-            status, headers, data = http("PUT", session_url, {
-                "Authorization": f"Bearer {token}",
-                "Content-Length": str(len(chunk)),
-                "Content-Range": f"bytes {offset}-{end}/{size}",
-            }, chunk)
+            try:
+                status, headers, data = http("PUT", session_url, {
+                    "Authorization": f"Bearer {token}",
+                    "Content-Length": str(len(chunk)),
+                    "Content-Range": f"bytes {offset}-{end}/{size}",
+                }, chunk)
+            except _TRANSPORT_ERRORS as exc:
+                # The connection died mid-chunk; the server may hold part or
+                # all of it. Re-send the same range: the 308 Range answer (or
+                # a 200, if the upload actually completed) re-syncs the loop.
+                transport_failures += 1
+                if transport_failures > MAX_CHUNK_TRANSPORT_FAILURES:
+                    raise UploadError(
+                        f"chunk upload at byte {offset} failed "
+                        f"{transport_failures} times in a row: {exc}") from exc
+                continue
+            transport_failures = 0
             if status in (200, 201):
                 return json.loads(data)["id"]
             if status != 308:
                 raise UploadError(f"chunk upload failed at byte {offset}: HTTP {status}")
             offset = parse_range_offset(headers.get("range"))
-    raise UploadError("upload ended without a video id from YouTube")
+    # Every byte was sent but no completion response was ever seen (e.g. the
+    # final 200 was lost). One status query as a last resort: a completed
+    # upload answers 200 with the resource.
+    status, headers, data = http("PUT", session_url, {
+        "Authorization": f"Bearer {token}",
+        "Content-Length": "0",
+        "Content-Range": f"bytes */{size}",
+    }, b"")
+    if status in (200, 201):
+        return json.loads(data)["id"]
+    raise UploadError("upload ended without a video id from YouTube; check "
+                      "videos.list/Studio before retrying (duplicate-draft guard)")
 
 
 def set_thumbnail(token, video_id, image_path, http=http_request):

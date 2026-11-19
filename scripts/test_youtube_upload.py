@@ -188,10 +188,6 @@ class ResumableTests(unittest.TestCase):
             if url.endswith("part=snippet,status"):
                 return 200, {"location": "https://upload.example/session"}, b""
             content_range = (headers or {}).get("Content-Range", "")
-            if content_range.startswith("bytes */"):
-                if state["received"] == 0:
-                    return 308, {}, b""
-                return 308, {"range": f"bytes=0-{state['received'] - 1}"}, b""
             if content_range.startswith("bytes 0-"):
                 # server kept only the first 4 bytes of the chunk
                 state["received"] = 4
@@ -208,6 +204,50 @@ class ResumableTests(unittest.TestCase):
         self.assertEqual(sent["status"]["privacyStatus"], "private")
         ranges = [c[2].get("Content-Range", "") for c in calls]
         self.assertIn("bytes 4-9/10", ranges)
+        # the standard flow never sends a zero-length request (no status query)
+        self.assertTrue(all(c[3] for c in calls))
+
+    def test_mid_chunk_transport_failure_resyncs(self):
+        ranges = []
+        state = {"failed_once": False}
+
+        def fake_http(method, url, headers=None, body=None):
+            if url.endswith("part=snippet,status"):
+                return 200, {"location": "https://upload.example/session"}, b""
+            content_range = (headers or {}).get("Content-Range", "")
+            ranges.append(content_range)
+            if content_range == "bytes 0-9/10" and not state["failed_once"]:
+                state["failed_once"] = True
+                raise ConnectionResetError("connection dropped mid-chunk")
+            if content_range == "bytes 0-9/10":
+                # the re-sent range answers with what the server actually kept
+                return 308, {"range": "bytes=0-3"}, b""
+            return 200, {}, json.dumps({"id": "VID7"}).encode()
+
+        with tempfile.TemporaryDirectory() as tmp:
+            video = Path(tmp) / "v.mp4"
+            video.write_bytes(b"0123456789")
+            body = up.build_video_body(up.parse_publication_package(PACKAGE))
+            video_id = up.resumable_upload("token", body, video, http=fake_http)
+        self.assertEqual(video_id, "VID7")
+        self.assertEqual(ranges, ["bytes 0-9/10", "bytes 0-9/10", "bytes 4-9/10"])
+
+    def test_transport_failures_are_bounded(self):
+        attempts = {"put": 0}
+
+        def fake_http(method, url, headers=None, body=None):
+            if url.endswith("part=snippet,status"):
+                return 200, {"location": "https://upload.example/session"}, b""
+            attempts["put"] += 1
+            raise ConnectionResetError("endpoint down")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            video = Path(tmp) / "v.mp4"
+            video.write_bytes(b"0123456789")
+            body = up.build_video_body(up.parse_publication_package(PACKAGE))
+            with self.assertRaisesRegex(up.UploadError, "failed"):
+                up.resumable_upload("token", body, video, http=fake_http)
+        self.assertEqual(attempts["put"], up.MAX_CHUNK_TRANSPORT_FAILURES + 1)
 
 
 class _FakeResponse:
