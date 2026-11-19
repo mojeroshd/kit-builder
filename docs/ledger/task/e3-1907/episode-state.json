@@ -8,6 +8,12 @@
       "recorded_by": "saeed-main-agent",
       "sha256": "b403c8d1a4dbeb12f8e8b980aebee62e4e6349c4504aca33500baec9b22ca943"
     },
+    "scene_sample": {
+      "artifact": "scene-sample-record.json",
+      "date": "2026-11-19",
+      "recorded_by": "Agent (Gate 4 continuation)",
+      "sha256": "843e57263ccfb48987dd254f30652a6fbc1833cf680d9eef37244e6f17b3e11c"
+    },
     "text_lock": {
       "artifact": "narration.md",
       "date": "2026-11-19",
@@ -27,5 +33,5 @@
       "sha256": "fb7b09430b78397da421fe30d971423fe931fbb97653ae8babec6d0355d2c2cf"
     }
   },
-  "state_sha256": "4fb4015c6c28ec974ad73e82dfcbe181ae50bf08232373176b6daebf59bc5c38"
+  "state_sha256": "7f3f6b2a145c0310e5a82a85f12511af40e580ed98798e6f05921c7f2a8450d7"
 }
