@@ -611,3 +611,14 @@ Scope and effect (recorded under the C03 owner-exception path for check-semantic
 - **Locked text untouched.** The locked narration bytes (`docs/ledger/task/e3-1907/narration.md`, SHA-256 `d409ccf4291a6cb5497c14d7ffd20d828519dabc892b3f611d9179c8c779ed7b`) do not change. This decision is not a Text Lock of the front packet, not listening acceptance and not publication approval: the generated front review packet still requires the owner's standalone approval bound to that exact packet, and the recorded Gate 3 audio consent is exercised only after it.
 
 This entry changes no owner gate and grants no episode approval beyond the scopes stated.
+
+## 2026-11-19 — E3 front Text Lock: owner approval of the front review packet (draft-r1)
+
+Source: owner reply in the main Muse on 2026-11-19, given through the options widget in response to the front review packet shown to him — packet `FRONT/draft-r1/OWNER_REVIEW_PACKET.json` (front project `e3-1907-panic`, run_key `RUN-20261119-panic-1907-e3`), packet-file SHA-256 `f19547d8426642bb7291d4ef6fb19559bfc9ea4936f950940c6a9c9d2d6a0bf6`, shots SHA-256 `fabb0bb9b6b5cce7227e1cd2e3515e4a37b1635ab91184b2e361d4a3d9081625`, epoch `54f09dc2bdaa2c8517ffe041fe45e2caf083db95ef4b97fe9bd3b5362a70b43d`. The packet binds the same locked narration bytes as the ledger-track Text Lock (`docs/ledger/task/e3-1907/narration.md`, SHA-256 `d409ccf4291a6cb5497c14d7ffd20d828519dabc892b3f611d9179c8c779ed7b`; word identity 1,459 = 1,459 proven at draft). Exact owner reply:
+
+> تأیید
+
+Scope and effect:
+
+- **Front Text Lock recorded.** The reply was recorded through the route's own path in the same epoch: `front prepare-review` (owner-attested answer, full scope, PASS) → `front review` PASS (receipt `FRONT/reviews/c6585022093057c6d627d36ef3eeb6b6ba9b4336c8f75b8965d41d08a8c7d81c/review.json`) → `front text-lock` issued (state TEXT_LOCKED; v3.1 shot receipt `90f1b4003e86808a3c86abde379005538b6eea98ef0efe47d17df3265bb88482`, shots SHA-256 `fabb0bb9…`) → the same reply recorded via `front consent` in the same epoch (status RECORDED, quota-units 0).
+- **Scope is the front-packet Text Lock only.** This approval exercises the previously recorded Gate 3 audio consent (synthesis + ASR, as amended by the standing no-limit API rule) for voice production. It is **not** listening acceptance and **not** publication approval; both remain separate later owner decisions.
