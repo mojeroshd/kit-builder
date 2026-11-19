@@ -6,6 +6,9 @@ Hard rules baked into this module:
 - privacyStatus is always "private". There is no CLI option, environment
   variable or metadata field that can change it; build_video_body() refuses
   to emit anything else and upload() re-checks before the first request.
+  An optional publishAt (owner scheduling rule, 2026-11-19) may schedule
+  when YouTube flips the video to public, but the uploaded body still says
+  "private" — the tool never uploads a video directly as public.
 - No YouTube request is made without OAuth credentials that the owner created
   in his own Google Cloud project and approved in a one-time consent flow.
 - Secrets (GitHub token, OAuth client JSON, OAuth token JSON) live only in
@@ -27,6 +30,7 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+from datetime import datetime
 from pathlib import Path
 
 PRIVACY_STATUS = "private"  # the only status this tool will ever send
@@ -121,8 +125,31 @@ def parse_publication_package(text, title_number=None):
     return {"title": title, "description": description, "tags": tags, "titles": titles}
 
 
-def build_video_body(metadata, category_id=DEFAULT_CATEGORY_ID):
-    """The exact JSON body for videos.insert. Privacy is not a parameter."""
+_PUBLISH_AT_SHAPE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
+
+
+def validate_publish_at(value):
+    """Validate an ISO 8601 UTC publishAt ('YYYY-MM-DDTHH:MM:SSZ').
+
+    Returns the value unchanged. Anything else is refused before any request:
+    YouTube only honors publishAt on a private upload, and a malformed value
+    would silently unschedule (or mis-schedule) the episode."""
+    if not _PUBLISH_AT_SHAPE.match(value or ""):
+        raise UploadError(f"publishAt must be ISO 8601 UTC (YYYY-MM-DDTHH:MM:SSZ), got {value!r}")
+    try:
+        datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ")
+    except ValueError:
+        raise UploadError(f"publishAt is not a real date/time: {value!r}") from None
+    return value
+
+
+def build_video_body(metadata, category_id=DEFAULT_CATEGORY_ID, publish_at=None):
+    """The exact JSON body for videos.insert. Privacy is not a parameter.
+    publish_at optionally schedules publication (status.publishAt); the
+    body's privacyStatus stays "private" either way."""
+    status = {"privacyStatus": PRIVACY_STATUS, "selfDeclaredMadeForKids": False}
+    if publish_at is not None:
+        status["publishAt"] = validate_publish_at(publish_at)
     body = {
         "snippet": {
             "title": metadata["title"],
@@ -130,7 +157,7 @@ def build_video_body(metadata, category_id=DEFAULT_CATEGORY_ID):
             "tags": metadata["tags"],
             "categoryId": str(category_id),
         },
-        "status": {"privacyStatus": PRIVACY_STATUS, "selfDeclaredMadeForKids": False},
+        "status": status,
     }
     assert_private(body)
     return body
@@ -541,13 +568,17 @@ def cmd_upload(args):
     if not args.approved:
         raise UploadError("refusing: --approved is required (the owner's Gate 5 acceptance for this episode)")
     metadata = parse_publication_package(Path(args.package).read_text(encoding="utf-8"), args.title)
-    body = build_video_body(metadata, args.category_id)
+    body = build_video_body(metadata, args.category_id, publish_at=args.publish_at)
     client = load_client(args.client)
     token = access_token(client, args.token)
     video_id = resumable_upload(token, body, args.video)
     print(f"video id: {video_id}")
     print(f"Studio: https://studio.youtube.com/video/{video_id}/edit")
-    print("privacy: private (draft). The owner publishes from Studio.")
+    if args.publish_at:
+        print(f"privacy: private until the scheduled publication at {args.publish_at} (UTC); "
+              "YouTube flips it to public then. The owner can unschedule or publish earlier in Studio.")
+    else:
+        print("privacy: private (draft). The owner publishes from Studio.")
     if args.captions:
         insert_captions(token, video_id, args.captions)
         print("captions attached (en).")
@@ -602,6 +633,8 @@ def main(argv=None):
     p.add_argument("--thumbnail")
     p.add_argument("--title", type=int)
     p.add_argument("--category-id", default=DEFAULT_CATEGORY_ID)
+    p.add_argument("--publish-at", help="schedule publication: ISO 8601 UTC, e.g. 2026-11-19T21:00:00Z "
+                                        "(the body stays private; YouTube flips it at that time)")
     p.add_argument("--client", default=str(DEFAULT_CLIENT_FILE))
     p.add_argument("--token", default=str(DEFAULT_TOKEN_FILE))
     p.add_argument("--approved", action="store_true", help="assert the owner's acceptance for this episode")

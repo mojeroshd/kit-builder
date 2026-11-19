@@ -68,3 +68,14 @@ Continuation on branch `task/youtube-upload-proxy-fix` (own clone `~/workspace/s
 - Live smoke check (no YouTube side effects): the fixed `http_request` GET to `www.googleapis.com/youtube/v3/videos` without credentials returned Google's structured API error (HTTP 403) through the tunnel — TLS + HTTP round trip works; no `SSLError`.
 - Default suite, branch vs pristine main control (same standalone CPython 3.13 + `PYTHONPATH=runtime/kitdeps313`, this VM): both **750 ran / 3 failures / 101 errors / 1 skipped**, handoff comparison PASS against the pinned baseline `80a6a24d…`; the failing/erroring test-id sets extracted from the two JSON reports are **identical (104 ids, zero diff)** — the pre-existing environmental set only (`/data` layout absent; bootstrap fails identically on main). Zero regressions.
 - Thumbnail change for the pilot (owner, 2026-11-19): the owner generated his own thumbnails with Nano Banana and picked the "DEBT: ZERO" one; the cleaned exact-1280×720 file `~/workspace/your_files/e2-thumb-debt-zero.jpg` (JPEG, 154,359 B, verified 1280×720) replaces `e2-thumbnail-1.jpg` as the pilot's `--thumbnail`.
+
+## Scheduling rule change — publish-at support (2026-11-19)
+
+Owner rule change (2026-11-19, relayed by the coordinator; recorded in DECISIONS the same day): episodes are no longer left as plain private drafts — after the owner's acceptance they are uploaded private with `status.publishAt` set to the next free daily slot (one video per day, 16:00 America/New_York). For the E2 pilot: `publishAt=2026-11-19T21:00:00Z`. The never-upload-directly-public guard is untouched: the body still says `privacyStatus=private`; YouTube flips it at the scheduled time.
+
+Applied on branch `task/youtube-upload-publish-at` (from kit main `618f3b4`, which carries the proxy fix merge):
+
+- `build_video_body()` gains an optional `publish_at`; `validate_publish_at()` enforces strict ISO 8601 UTC (`YYYY-MM-DDTHH:MM:SSZ`, real calendar date) before any request. CLI `upload` gains `--publish-at`; the upload output states the scheduled time when set. Module docstring's hard-rules section updated; one sentence added to the RUNBOOK upload section; DECISIONS entry added.
+- Tests and suite evidence, merge result and the pilot outcome are recorded in the continuation below.
+
+- Verification (2026-11-19): `scripts/test_youtube_upload.py` **25/25 PASS** (21 + 4 publish-at tests: default absent, scheduled-and-still-private, malformed refused, publishAt reaches the insert body). Docs test 12/12 PASS. Default suite, branch vs pristine main control (`618f3b4`; same CPython 3.13 + kitdeps313): both **750 ran / 3 failures / 101 errors / 1 skipped**, handoff PASS against baseline `80a6a24d…`, failing-id sets **identical (104, zero diff)** — zero regressions. Merged to kit main (see the pilot record below for the merge hash).

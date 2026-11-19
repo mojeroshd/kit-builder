@@ -683,3 +683,13 @@ Scope and effect:
 
 - The agent now produces the three thumbnail images itself (programmatic compositing over the episode's real period imagery, with code-rendered text), superseding the 2026-11-10 arrangement under which the owner made the images with Nano Banana from agent-supplied prompts. The exact deliverable contract is unchanged: exactly three images, 16:9, at least 1280×720, JPG/PNG, at most 2 MB each, three genuinely different source-supported angles paired with the three titles.
 - First application: Episode 2's three concepts from its delivered publication package ("DEBT: ZERO", "$17.9M SURPLUS", "GOLD ONLY"), built from real E2 pool imagery. This grants no publication or upload approval by itself.
+
+## 2026-11-19 — Scheduled publication replaces the draft-only model
+
+Source: owner decision in the main Muse on 2026-11-19, superseding the draft-only half of the "YouTube private-draft upload route" decision above (same day).
+
+Scope and effect:
+
+- **Scheduling model.** After the owner's acceptance of an episode, the agent uploads it private with `status.publishAt` set to the next free daily slot — one video per day at 16:00 America/New_York. The upload body still says `privacyStatus=private` and the uploader's never-upload-directly-public guard is unchanged; the owner's acceptance still precedes every upload. YouTube flips the video to public at the scheduled time; the owner can unschedule, reschedule or publish earlier himself in YouTube Studio.
+- **First application.** Episode 2's pilot upload is scheduled for 2026-11-19 16:00 ET (`publishAt=2026-11-19T21:00:00Z`).
+- **Tooling.** `scripts/youtube_upload.py upload` gains an optional `--publish-at` (strict ISO 8601 UTC, validated before any request). Without the flag, behavior is unchanged (a plain private draft).
