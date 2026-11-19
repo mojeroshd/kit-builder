@@ -33,3 +33,25 @@ For EVERY episode, the independent reviewer of the narration text (a reviewer wh
 8. **Source coverage.** Every claim and number in the script maps to the source map. Evidence: confirm coverage (state what was checked and any unmapped item).
 
 Any FAIL means the author fixes the script and the reviewer re-reviews the changed material before delivery. The completed sheet is stored with the episode packet and accompanies the narration when it is presented for owner text approval. Presentation additionally requires the bound competitor content comparison (research-story.md v16) — for ledger packets this is mechanically guarded by `scripts/stage_preflight.py --gate 2 --review-ready --packet PACKET_DIR`, which fails without a hash-bound comparison record or a recorded owner waiver.
+
+### Rationalizations and red flags — read before signing the sheet
+
+The sheet fails in predictable ways. These are the skip modes already paid for in production (E3, 2026-11-19), each with its rebuttal; the anatomy is adopted from addyosmani/agent-skills (owner decision, 2026-11-19, docs/DECISIONS.md).
+
+| Rationalization | Rebuttal |
+| --- | --- |
+| "The competitor comparison is only about tone and pacing." | It is a content record — opening promise, covered angles, unanswered points, supported quotes, competitor errors and our truthful treatment difference (research-story.md v16). E3's first draft skipped it and the omission reached the owner. |
+| "The owner already approved a similar packet." | An approval binds the exact packet and hash shown. A similar packet is a different packet; a changed input requires that gate again. |
+| "The mechanical check is just a formality." | Mechanical gates verify integrity, not quality; their pass never replaces this sheet — and their failure is a real stop, not paperwork to route around. |
+| "The draft reads well; the sheet is a formality." | A verdict without quoted evidence is invalid by the sheet's own rule. If the evidence cannot be quoted from the script, the item fails. |
+| "We can fix it after the owner sees the text." | Fix and re-review happen before delivery. The owner's approval is a decision on finished work, not the review step. |
+| "That number is just a rounding of the source value." | A rounding passes only when it is declared in the claim ledger and mechanically verified against the sourced precise value (owner decision, option B, 2026-11-19). An undeclared rounding fails like any unmapped number. |
+| "The reviewer can be the author; they know the material best." | The sheet requires a reviewer who did not write the draft. Self-review is the configuration that let the E3 comparison skip through. |
+
+Red flags — stop and re-check before the narration is presented:
+
+- The narration is about to be shown to the owner and the comparison record is not hash-bound to the packet.
+- An item's evidence cell quotes the plan, or the reviewer's paraphrase, instead of the script itself.
+- A diagnostic pass (doctor, preflight) is being treated as consent, or as a quality verdict.
+- An earlier approval is being cited for an artifact whose bytes changed after that approval.
+- A gate step was run off-pipeline "to save time" and the episode state record will be "caught up later".

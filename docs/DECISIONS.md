@@ -622,3 +622,20 @@ Scope and effect:
 
 - **Front Text Lock recorded.** The reply was recorded through the route's own path in the same epoch: `front prepare-review` (owner-attested answer, full scope, PASS) → `front review` PASS (receipt `FRONT/reviews/c6585022093057c6d627d36ef3eeb6b6ba9b4336c8f75b8965d41d08a8c7d81c/review.json`) → `front text-lock` issued (state TEXT_LOCKED; v3.1 shot receipt `90f1b4003e86808a3c86abde379005538b6eea98ef0efe47d17df3265bb88482`, shots SHA-256 `fabb0bb9…`) → the same reply recorded via `front consent` in the same epoch (status RECORDED, quota-units 0).
 - **Scope is the front-packet Text Lock only.** This approval exercises the previously recorded Gate 3 audio consent (synthesis + ASR, as amended by the standing no-limit API rule) for voice production. It is **not** listening acceptance and **not** publication approval; both remain separate later owner decisions.
+
+## 2026-11-19 — Adopted external practices: five surveyed repos cherry-picked at documentation level; claude-mem not adopted; no installs
+
+Source: owner reply in the main Muse on 2026-11-19, given after a survey of six GitHub repos was read directly and presented to him with a per-repo verdict and a ranked shortlist of adoptable items. Exact owner reply:
+
+> موارد مفید رو اعمال کن
+
+Scope and effect (documentation and practice level only — no repository is installed, no code changes, no new gate; where an adopted practice and an existing rule conflict, the existing rule governs):
+
+- **addyosmani/agent-skills — anti-rationalization skill anatomy.** The story-craft review sheet in `TOOLCHAIN/RULES/story_craft.md` gains a Rationalizations table (excuse → rebuttal) and a Red Flags list targeting the skip modes actually hit in production. The anatomy — Process, Rationalizations, Red Flags, Verification (evidence required; "seems right" is never sufficient) — is the documented standard for future custom skills, recorded in the RUNBOOK working conventions.
+- **DietrichGebert/ponytail — reuse ladder and debt markers.** The reuse ladder (does it need to exist → already in the inventory or repo → standard library or native feature → installed dependency → one line → only then the minimum build) is recorded at Step 0 in `AGENTS.md`, generalizing the workflow-audit F1 inventory gate to code and tools. Deliberate in-code deferrals are marked `shortcut:` at the site and harvested into the task ledger (RUNBOOK working conventions).
+- **obra/superpowers — post-mortem and two-stage review.** After any failed or burned run, the task ledger records an evidence-based post-mortem (what happened, the evidence, root cause, verified fix) before any retry of that step. Delegated work is reviewed in two separate passes: spec compliance first, quality second (RUNBOOK working conventions; AGENTS.md pointer).
+- **mvanhorn/last30days-skill — Gate 1 social-demand supplement.** A Gate 1 brief may cite a social-demand sweep (engagement signals across public platforms such as Reddit, Hacker News and YouTube) as comparative-priority evidence alongside the primary sources and inventory coverage (`TOOLCHAIN/RULES/audience-selection.md`). It informs topic choice only, is not topic-check evidence, and may never support a narration claim. No tool is installed.
+- **sickn33/agentic-awesome-skills — quarry only.** Its catalog index is searched before a new custom skill is written from scratch, and a single playbook may be adapted. No bulk adoption: the catalog is unvetted community material and importing it wholesale would contradict the curated, gate-tested skill set.
+- **thedotmack/claude-mem — explicitly NOT adopted.** It is a closed parallel memory store (background worker, vector database, commercial account layer). All working state here must remain resumable from the repositories and owner-visible files; a second, closed memory would break that principle and reduce auditability.
+
+This entry changes no owner gate and grants no episode approval beyond the scope stated.
