@@ -586,3 +586,13 @@ Source: owner message in the main Muse on 2026-11-19, verbatim: «تو قوان�
 - **Volume only.** This rule governs usage volume. What data is sent to which provider is unchanged and remains governed by the existing disclosures and consents; all services remain free-tier (no paid service is authorized by this rule), and integrity mechanisms that are not volume bounds (hash-bound receipts, one-shot attempt records, stage gates) are unaffected.
 
 This entry changes no owner gate and grants no episode approval beyond the scope stated.
+
+## 2026-11-19 — Standing directive: record every workflow path step by step (roadmap recording)
+
+Source: owner message in the main Muse on 2026-11-19, verbatim: «برای اینکه دفعات بعد توکن کمتری بسوزونیم خیلی مهمه که مسیر و نقشه راه، قدم به قدم ثبت بشه تا با آزمون و خطاهای پی در پی گرفتار نشیم. ایجنت بعدی دقیقا بدونه مثلا در چه مرحله‌ای دقیقا از چه تنظیماتی توسط چه ابزاری استفاده کنه» ("So that next time we burn fewer tokens, it is very important that the path and roadmap be recorded step by step, so we don't get stuck in repeated trial-and-error. The next agent must know exactly, at each stage, which tool with which settings to use."). This is a standing directive for all workflow work, not an episode-scoped approval. Scope and effect:
+
+- **Executable granularity.** Every workflow's path is recorded as it is executed — in the task ledger for the run at hand, and distilled into a permanent runbook where the next agent's Step 0 read path finds it (docs/RUNBOOK.md). Each stage records the exact tool and command shape, the settings/flags/environment that matter, the expected result, and the traps already paid for with their verified fixes.
+- **No rediscovery.** A later agent executes from the record instead of re-deriving commands, settings or failure modes. Where the record and reality disagree, the record is corrected in the same run that finds the discrepancy.
+- **First application.** The v3.1 front route: the step-by-step front-route runbook in docs/RUNBOOK.md ("Front-route runbook — step-by-step"), distilled from the E3 runs recorded in docs/ledger/task/e3-1907-comparison-20261119.md.
+
+This entry changes no owner gate and grants no episode approval beyond the scope stated.

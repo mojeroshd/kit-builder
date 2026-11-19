@@ -553,3 +553,101 @@ Run the [mandatory gate preflight](../scripts/stage_preflight.py) as the first c
 - Restored-epoch consent diagnostics: use the existing verifier's exact sentence only for its tested receipt-bound scope; it is not consent (L301).
 - Listening packet compatibility: preserve `v31_listening.py` producer fingerprint bytes; an error-only edit can invalidate packets (L302).
 - Handoff CLI: verify the actual listening receipt before displaying the existing sentence; preserve `v31_listening.py` producer fingerprint bytes and all gates (L303).
+
+## Front-route runbook — step-by-step (v3.1, verified on E3 2026-11-19)
+
+Standing owner directive (docs/DECISIONS.md, "Standing directive: record every workflow path step by step", 2026-11-19): execute from this record; do not rediscover. Every `front` command below runs from the kit-builder root as `python3 -B TOOLCHAIN/run.py front …` with the standalone CPython 3.13 interpreter and `PYTHONPATH=<runtime>/kitdeps313` (front_cli.py has no `__main__` guard; invoking the file directly silently does nothing). Secrets live ONLY in `~/workspace/studio-work/.kit-builder-secrets/api-keys.env` (mode 0600, outside both repos): `YOUTUBE_API_KEY`, `GEMINI_API_KEY`, `GROQ_API_KEY`. Source the file; never print a value. Standing API rule (DECISIONS 2026-11-19): no volume limits — raise plan/receipt bounds through re-planning/recording when a quality-improving call needs it; daily free-tier quotas are the only ceiling.
+
+### Stage 0 — environment (before ANY front research/topic-check run)
+
+1. Repo-root `test-deps/` must exist and be populated: run `front setup --fetch` WITHOUT any PYTHONPATH that makes the deps importable from elsewhere, or it reports PASS without installing (lesson L347). The dispatch subprocess builds its own PYTHONPATH (pinned tool src + repo-root `test-deps`) and does NOT inherit the shell env.
+2. Smoke-test the dispatch environment before spending a round: `env -i PYTHONPATH=<tool-cache src>:<kit>/test-deps <py313> -c "import yt_outlier.api, requests, typer, langdetect, yaml, dotenv"` must exit 0. A failed research run still consumes the one-shot round (rounds are keyed by topic receipt; a burned receipt can only be superseded by a fresh owner accept of the same packet, never re-run).
+3. Trap: with repo-root `test-deps/` present, `TOOLCHAIN/tests/test_rules_docs.py` fails (it classifies test-deps dist-info text as unclassified markdown). Run that suite with `test-deps` temporarily moved aside, then restore it and re-run the smoke test.
+
+### Stage 1 — topic packet, accept, consent (owner gate)
+
+1. Author `FRONT/inputs/topic.md`, `research-brief.md`, `limitations.md` in the project, then prepare the packet. The owner's standalone approval binds to the packet file's SHA-256; approvals never transfer between packets or tracks.
+2. Accept with the owner's ACTUAL standalone reply (approve / approved / تایید / تأیید / …) saved to a message file, with a fresh intent_ref per accept; a second accept of the same packet mints a NEW receipt in the same epoch (supersede pattern — the only recovery from a burned round). Then record the SAME reply as consent in the same epoch.
+3. Epoch handling: checkpoints carry the epoch hash-bound; restoring a checkpoint reinstates its epoch, never rotates it. Never hand-edit PROJECT.json, receipts or the epoch.
+
+Commands:
+
+```text
+python3 -B TOOLCHAIN/run.py front v31-topic prepare PROJ
+python3 -B TOOLCHAIN/run.py front v31-topic accept PROJ --packet-sha256 SHA --message-file MSG --intent-ref REF
+python3 -B TOOLCHAIN/run.py front consent PROJ --message MSG --intent-ref REF --quota-units 0
+python3 -B TOOLCHAIN/run.py front checkpoint PROJ --stage research
+python3 -B TOOLCHAIN/run.py front doctor PROJ
+```
+
+### Stage 2 — research + topic-check (provider calls; YOUTUBE_API_KEY from the secrets env file)
+
+1. Plan first (offline): the `--config` path must be ABSOLUTE and inside the project, or planning fails ("Keep config inside project for reset recovery"). Planning failures do not consume the round; only `run` does. Config: project-local DB `./research/youtube_outliers.db`, `runtime.max_retries: 0`, captions disabled unless planned.
+2. Run research; then verify ground truth DIRECTLY in `FRONT/RESEARCH_ROUNDS.json` and the native DB (`research/youtube_outliers.db`, runs table) — background exec-completion notifications have reported both false FAILED and false COMPLETED states; never trust them. An IN_PROGRESS round blocks new runs: inspect the DB/process list; never auto-retry, never fabricate an outcome.
+3. Topic-check: plan (output dir must NOT pre-exist) then run (one-shot per plan hash). A raw capture has `relevance_review: PENDING` and verdict INSUFFICIENT until the offline review is finalized.
+4. Offline relevance review (no provider call): judge EVERY candidate in `evidence/topic_check/relevance_review_input.json` on title+description; decisions file = the template rows with `on_topic` (bool) + one-line `reason` added and `metadata_sha256` unchanged. Run the pinned tool's own finalizer into a NEW directory: `env -i PYTHONPATH=<tool-cache src>:<kit>/test-deps <py313> -m yt_outlier topic-check-review <evidence>/relevance_review_input.json <decisions.json> --out <new dir>`. Route consequence: `research_bridge` MARKET_LED requires verdict OPEN; any other verdict needs the editorial route — write `FRONT/editorial-exception.json` (decision ALLOW_EDITORIAL_TEST, truthful exception text, the owner's actual selection message as reference) and record `editorial-test-route` via `project_workflow.record(...)`; never edit the capture to fake OPEN.
+
+```text
+python3 -B TOOLCHAIN/run.py front research v31-plan PROJ --topic-receipt RECEIPT --config ABS_CONFIG
+python3 -B TOOLCHAIN/run.py front research run PROJ --topic-receipt RECEIPT
+python3 -B TOOLCHAIN/run.py front research v31-topic-check-plan PROJ --topic-receipt RECEIPT --config ABS_CONFIG --topics research/topics.csv --output evidence/topic_check
+python3 -B TOOLCHAIN/run.py front research v31-topic-check-run PROJ --topic-receipt RECEIPT --topic-check-plan PLAN_SHA256
+python3 -B TOOLCHAIN/run.py front research status PROJ
+```
+
+### Stage 3 — transcripts (agent-fetched route; owner decision 2026-11-19)
+
+1. Fetch competitor subtitles directly: venv `~/workspace/studio-work/runtime/e3/venv`, `yt-dlp --skip-download --write-subs --write-auto-subs --sub-langs "en.*" --sub-format srt <video url>`. Provenance is recorded as `agent_fetched` with method + retrieval date + SHA-256; owner supply remains the fallback. The comparison itself is mandatory before Text Lock and studies angles, gaps and errors — not tone.
+2. In the pack source, drive `research_stage.py` by its CLI: `select` → `import-transcript --agent-fetched` per video → `bind-comparison` → `agent-provenance --retrieval-date YYYY-MM-DD --retrieval-method "yt-dlp subtitle download (agent)"`. Exactly one of `--owner-supplied` / `--agent-fetched` per import; never mix origins in one pack.
+
+```text
+python3 -B TOOLCHAIN/SYSTEM/scripts/python/research_stage.py select --packet PACKET_JSON --out AUDIT_JSON --run-key RUN_KEY --topic TOPIC --selected-video VIDEO_ID
+python3 -B TOOLCHAIN/SYSTEM/scripts/python/research_stage.py import-transcript --audit AUDIT_JSON --video-id VIDEO_ID --file SRT --agent-fetched
+python3 -B TOOLCHAIN/SYSTEM/scripts/python/research_stage.py bind-comparison --audit AUDIT_JSON --comparison COMPARISON_MD
+python3 -B TOOLCHAIN/SYSTEM/scripts/python/research_stage.py agent-provenance --audit AUDIT_JSON --retrieval-date YYYY-MM-DD --retrieval-method "yt-dlp subtitle download (agent)"
+```
+
+### Stage 4 — EpisodePack build + bind
+
+1. Create the front claim ledger FIRST (`front ledger create` with a spec whose claims carry quantities built by `front_quantities.candidates()` on the claim texts; `source_literal` must be a verbatim substring of the claim text and every numeric token of the claim text must be covered by some quantity literal).
+2. Pack source layout: brief JSON (schema `ledger.episode-brief.v1`), the research file, `source-map.md` (verbatim `## S#` headings + `Transcript coverage:` / `Transcript gate:` footers), the validation md (all footers incl. `Compared supplied transcripts: N` or `Transcript origin: agent_fetched`), `HANDOFF_README.md`, the audit JSON + provenance JSON, `evidence/topic_check{,_reviewed}/` (3 files each), and the claim CSV. Traps, all paid for on E3:
+   - Pack member filenames must end with `-<slug>-<ep>` from the run_key (e.g. `*_panic-1907_E3.csv`); any other suffix is rejected at pack time.
+   - The pack claim CSV is the FRONT ledger format (claim_id, run_key, claim, source_refs `;`-joined, source_urls, source_locator, evidence_status, limitations, quantities_json, quantities_v2_json) PLUS `scope_basis` and `contradictions` — bind compares text/status/limitations/refs/urls/locator against the front ledger exactly; every claim needs a non-empty limitations text.
+   - The Decision Log's `current_project_reference` must equal `current_consent.accounting_reference(project)` byte-exactly, and its `topic_check_evidence` must be the REVIEWED capture's three file hashes when a review was finalized.
+   - The pack source folder is packed WHOLE: keep only canonical members in it.
+3. Pack with `research_bridge.py pack <source> <dest.zip> --project PROJ` (dest must not exist, not inside source), self-check with `research_bridge.py inspect <zip>`, then bind.
+
+```text
+python3 -B TOOLCHAIN/run.py front ledger create PROJ --spec LEDGER_SPEC_JSON
+python3 -B TOOLCHAIN/SYSTEM/scripts/python/research_bridge.py pack PACK_SOURCE PACK.zip --project PROJ
+python3 -B TOOLCHAIN/SYSTEM/scripts/python/research_bridge.py inspect PACK.zip
+python3 -B TOOLCHAIN/run.py front research bind PROJ --pack PACK.zip
+```
+
+### Stage 5 — draft from a locked narration (STOP conditions)
+
+1. Segment the locked spoken body into sentences; author the spec (fields exactly {revision, title, producer_id, beats, editorial, speech_metadata}; sentence kind ∈ factual/question/explanation/consequence/nonfactual; logic ∈ hook/but/therefore/payoff/rehook/context). `front_text.clean()` strips double quotes and unwraps single-quoted spans — pre-clean spec text; spoken WORDS are unaffected. Prove carriage with a word-level diff: tokens `[A-Za-z0-9]+(?:'[A-Za-z]+)?` of the locked body vs the spec sentences, in order, must be identical (E3: 1,459 = 1,459, zero divergences).
+2. HARD GATE (paid for on E3): `front_text.assess()` errors on EVERY numeric candidate in a factual sentence whose exact value is not among the mapped claims' ledger quantities — including grammatical numbers (one/first/two), ordinals and dates. A narration locked BEFORE the front route whose prose rounds figures (e.g. "nearly thirty-eight million" for a sourced $37.6M) CANNOT pass: 47 errors on E3's locked text. Do NOT loosen assess, do NOT add quantities the claim text does not literally carry, do NOT edit the locked text. STOP and escalate: the resolutions are owner decisions (amend + re-lock the narration's number phrasings, approve an assessor semantics change, or keep production on the track that holds the lock).
+3. With zero assess errors, `prepare_authored_draft.py` also runs the native adaptive-duration validation; then author `DRAFT_SCRIPT_v2.md` at the project root (one shot per sentence, per-sentence visual_intent) and run `v31-shots` — the draft's OWNER_REVIEW_PACKET.json gains the v31 shots binding and becomes READY_FOR_OWNER_REVIEW. STOP there: `prepare-review` and any review answer need a FUTURE owner message; the owner's standalone Text Lock approval binds to packet path + packet-file SHA-256 + shots SHA-256 + epoch, and the same reply is recorded via `front consent` in the same epoch. No TTS/ASR before that approval.
+
+```text
+python3 -B TOOLCHAIN/run.py front draft PROJ --spec SPEC_JSON
+python3 -B scripts/prepare_authored_draft.py --project PROJ --spec SPEC_JSON --plan DURATION_PLAN_JSON
+python3 -B TOOLCHAIN/run.py front v31-shots PROJ
+python3 -B TOOLCHAIN/run.py front prepare-review PROJ --message-file MSG --reviewer-id OWNER_ID --intent-ref REF --out ANSWER_JSON
+python3 -B TOOLCHAIN/run.py front review PROJ --answer ANSWER_JSON
+```
+
+### Stage 6 — episode state record (parallel ledger track; kit scripts/)
+
+One hash-bound record per episode (`scripts/episode_state.py record|verify|status`); stages in order topic → comparison → text_lock → voice → scene_sample → full_render → final_package; hard transitions verify the previous stage's artifact hash. The front project and the state record are two views of the same episode — keep both current; neither replaces the other's gates.
+
+```text
+python3 -B scripts/episode_state.py record --state STATE_JSON --stage text_lock --artifact NARRATION_MD --date YYYY-MM-DD
+python3 -B scripts/episode_state.py verify --state STATE_JSON --stage voice
+python3 -B scripts/episode_state.py status --state STATE_JSON
+```
+
+### Stage 7 — audio (only after the front Text Lock approval; separate owner listening gate)
+
+Exercised under the recorded Gate 3 consent: Gemini TTS (voice Charon, free tier; narration text only to Google) and Groq `whisper-large-v3` ASR on a 16 kHz mono FLAC derivative; keys from the secrets env file. Listening acceptance is a separate owner stop — synthesis approval never implies it.
