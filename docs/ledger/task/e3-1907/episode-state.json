@@ -19,7 +19,13 @@
       "date": "2026-11-19",
       "recorded_by": "saeed-main-agent",
       "sha256": "d8645151be39741c0189212470a9386f6719148b7b9249062c74b2201e9e056f"
+    },
+    "voice": {
+      "artifact": "voice-record.json",
+      "date": "2026-11-19",
+      "recorded_by": "saeed-main-agent",
+      "sha256": "fb7b09430b78397da421fe30d971423fe931fbb97653ae8babec6d0355d2c2cf"
     }
   },
-  "state_sha256": "f8881ddac82e34012e12032b604dabc5caeef64a474ed580eb8ae9299206a003"
+  "state_sha256": "4fb4015c6c28ec974ad73e82dfcbe181ae50bf08232373176b6daebf59bc5c38"
 }
