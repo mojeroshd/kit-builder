@@ -697,3 +697,18 @@ Scope and effect:
 - **v3 samples accepted.** The Gate 4 sample stage closes on the v3 record (`docs/ledger/task/e3-1907/scene-sample-record-v3.json`, artifact SHA-256 `c23f037a0d34de3ddb7b85e62d0283ed7179dd7e3f2e4289fccf654a97fca678`, recorded in the episode state record): documents readable, node-chain icons uniform, music bed audible (≈24 dB under speech), dwell durations rebalanced, Barney photographic portrait in B4_C8, pool at 103 distinct images with zero repeats.
 - **One full private render authorized.** Exactly one full private render of Episode 3 (1920×1080, 30 fps, Studio lean route, official chunked path) and delivery of the assembled candidate as one private prerelease for the owner's review.
 - **Not included.** This is **not** full-video acceptance, **not** the Gate 5 final package and **not** publication approval; each remains a separate later owner decision. The owner publishes publicly himself.
+
+## 2026-11-19 — E4 full delegation: the agent takes every decision for Episode 4
+
+Source: owner reply in the main Muse on 2026-11-19, given after the agent proposed four Gate 1 topics for Episode 4 (the E3 render is still completing) and recommended topic A. Exact owner reply:
+
+> این دفعه میخوام همه چیز رو به عهده خودت بزارم. همیشه بهترین تصمیم که صلاح میدونی رو بگیر و عمل کن تا آخرین مرحله‌ای که میتونی ادامه بده
+
+("This time I want to leave everything to you. Always take the best decision you see fit and act, and continue to the last stage you can.")
+
+Scope and effect:
+
+- **Topic.** Acting under this delegation, the agent chose topic A of its proposal set: the Bank War of 1832 — Andrew Jackson's veto of the Second Bank's recharter and what happened to the country's money next. Episode question: "In 1832, Andrew Jackson killed America's central bank on purpose. What actually happened to the country's money next — step by step?" The choice is the prequel linking E2 (the Panic of 1837) and E3 (1907 and the birth of the Federal Reserve).
+- **Decisions delegated.** For this episode only, the agent takes every production decision itself — research, narration lock, and the standard Gate 3 voice plan (Gemini TTS, voice Charon, style "Investigative, conversational"; Groq whisper-large-v3 ASR on a 16 kHz mono FLAC derivative; free tier only; narration text to Google and the audio derivative to Groq, the channel's established data scope) — and proceeds autonomously to the last stage it can reach. No per-stage owner approval is sought for E4; approvals the owner gave for earlier episodes are unaffected, and this delegation does not extend to any other episode.
+- **What the delegation does not change.** The pipeline's integrity mechanics stand as built. The v3.1 front route's witness receipts validate the owner's message against a fixed set of standalone approval tokens; the delegation is a free-text instruction and is not such a token, and no reply is ever fabricated or re-interpreted to satisfy a witness check (the E3 precedent). Where a stage is mechanically reserved to such a token, the agent stops at that boundary, records the exact stop, and reports it — that is part of "the last stage it can" reach. The episode-state track (topic / comparison / text_lock records) is executed under this delegation, with the delegation cited as the authorization basis and the agent named as recorder.
+- **Delivery point.** The produced narration audio is delivered to the owner as the listening copy (`~/workspace/your_files/e4-1832-narration-audio.mp3` when produced); his listening judgment, scene work, publication and scheduling remain later steps outside this entry.
