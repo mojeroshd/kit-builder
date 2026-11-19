@@ -113,6 +113,49 @@ class PrivacyGuardTests(unittest.TestCase):
                 up.resumable_upload("token", body, video, http=forbidden)
 
 
+class PublishAtTests(unittest.TestCase):
+    """Optional scheduling (owner rule, 2026-11-19): status.publishAt may be
+    set, but the body must stay private — YouTube does the flipping."""
+
+    def setUp(self):
+        self.meta = up.parse_publication_package(PACKAGE)
+
+    def test_no_publish_at_by_default(self):
+        body = up.build_video_body(self.meta)
+        self.assertNotIn("publishAt", body["status"])
+
+    def test_publish_at_scheduled_and_still_private(self):
+        body = up.build_video_body(self.meta, publish_at="2026-11-19T21:00:00Z")
+        self.assertEqual(body["status"]["publishAt"], "2026-11-19T21:00:00Z")
+        self.assertEqual(body["status"]["privacyStatus"], "private")
+
+    def test_malformed_publish_at_refused(self):
+        for bad in ("2026-11-19 21:00:00", "19/11/2026", "2026-13-40T99:99:99Z",
+                    "2026-11-19T21:00:00+01:00", ""):
+            with self.assertRaisesRegex(up.UploadError, "publishAt"):
+                up.build_video_body(self.meta, publish_at=bad)
+
+    def test_publish_at_reaches_insert_body(self):
+        sent = {}
+
+        def fake_http(method, url, headers=None, body=None):
+            if url.endswith("part=snippet,status"):
+                sent.update(json.loads(body))
+                return 200, {"location": "https://upload.example/session"}, b""
+            if (headers or {}).get("Content-Range", "").startswith("bytes */"):
+                return 308, {}, b""
+            return 200, {}, json.dumps({"id": "VID9"}).encode()
+
+        with tempfile.TemporaryDirectory() as tmp:
+            video = Path(tmp) / "v.mp4"
+            video.write_bytes(b"x" * 4)
+            body = up.build_video_body(self.meta, publish_at="2026-11-19T21:00:00Z")
+            video_id = up.resumable_upload("token", body, video, http=fake_http)
+        self.assertEqual(video_id, "VID9")
+        self.assertEqual(sent["status"]["publishAt"], "2026-11-19T21:00:00Z")
+        self.assertEqual(sent["status"]["privacyStatus"], "private")
+
+
 class OAuthHelperTests(unittest.TestCase):
     def test_extract_code_from_url(self):
         url = "http://127.0.0.1:8765/?code=4/0AbCdEf&scope=https://www.googleapis.com/auth/youtube.upload"
