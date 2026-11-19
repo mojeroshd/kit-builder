@@ -7,7 +7,7 @@ import front_handoff_v2 as handoff
 
 # Document-only baseline; entry-by-entry comparison with the original
 # owner-supplied K25 archive is recorded in docs/BASELINES.md.
-EXPECTED_SHA256 = '538472cd0060a277a4e3c545a7e5d3446eacd39111cbf0017980bc459fd1a5bd'
+EXPECTED_SHA256 = '80a6a24d695693fd5969622ec0ca06acb5fbf5507b5f9d1ab9559a8402d88db6'
 EXPECTED_SIZE = 19633404
 OWNER_MESSAGE = 'Accept Phase 1 on evidence: the byte-identical offline handoff rebuild plus the 13 passing suites.'
 OWNER_INTENT = 'https://app.notion.com/chat?t=40e1da1f5d7b80d9966200a9a9766fef'

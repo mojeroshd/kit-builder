@@ -596,3 +596,18 @@ Source: owner message in the main Muse on 2026-11-19, verbatim: «برای ای�
 - **First application.** The v3.1 front route: the step-by-step front-route runbook in docs/RUNBOOK.md ("Front-route runbook — step-by-step"), distilled from the E3 runs recorded in docs/ledger/task/e3-1907-comparison-20261119.md.
 
 This entry changes no owner gate and grants no episode approval beyond the scope stated.
+
+## 2026-11-19 — E3 front draft gate: owner-approved assessor semantics (option B) — declared roundings and a completed claim ledger; locked narration untouched
+
+Source: owner reply in the main Muse on 2026-11-19, given through the options widget after the E3 front draft gate stopped with 47 assessor errors on the locked narration — every one a faithful spoken rounding of a sourced precise value, or a sourced number the claim ledger did not literally carry — and the three resolutions were presented (A: amend the narration's number phrasings and re-lock; B: root fix to the assessor and the ledger; C: keep E3 production on the ledger track and pause the front migration). Exact owner reply:
+
+> گزینه B: اصلاح ریشه‌ای بررسی‌کننده و دفتر ادعاها
+
+Scope and effect (recorded under the C03 owner-exception path for check-semantics changes):
+
+- **Ledger completion.** The E3 front claim ledger is completed so every spoken number in the locked narration is carried by a mapped claim quantity: exactly, as a declared faithful rounding of a sourced precise value, or as a declared derivation from carried claims or sources. Every added quantity traces to an existing source (S1–S11) or to stated arithmetic on carried claims; no value is invented. Claim texts, sources, limitations and evidence statuses do not change, so the bound EpisodePack still binds.
+- **Assessor semantics (general; no per-sentence or per-episode exceptions).** A numeric candidate in a factual sentence passes when it (a) exactly matches a mapped quantity by numeric value, (b) matches a rounding declared in the ledger data for that quantity (`declared_spoken_values`) and mechanically verified — at ledger validation and again by construction in the assessor — as the precise value rounded at the spoken precision (for dates, a declared precision prefix of the quantity's date), or (c) matches a declared derivation quantity added under the ledger completion. Anything unmapped or unverifiable still fails: the anti-fabrication protection is unchanged in strength, and an undeclared rounding fails exactly as before.
+- **Supporting parser and grammar rules (same decision).** The review parser recognizes the standard fractional idiom "… and a half"; ungrammatical word-cardinal sequences (for example "one seventy") stay explicitly ambiguous and are never normalized into a quantity; purely grammatical number words in established constructions — determiner/pronoun "one" not followed by a unit, and the "first time" idiom beside the existing "first of all" / "at first" — are not quantity assertions.
+- **Locked text untouched.** The locked narration bytes (`docs/ledger/task/e3-1907/narration.md`, SHA-256 `d409ccf4291a6cb5497c14d7ffd20d828519dabc892b3f611d9179c8c779ed7b`) do not change. This decision is not a Text Lock of the front packet, not listening acceptance and not publication approval: the generated front review packet still requires the owner's standalone approval bound to that exact packet, and the recorded Gate 3 audio consent is exercised only after it.
+
+This entry changes no owner gate and grants no episode approval beyond the scopes stated.

@@ -30,6 +30,7 @@ ACCEPTED = {
     'tests/test_runlog_v30_2.py': (14, '91fe6bd68cc280c77c0c8f21217df80648e1feeda767a0adf5dcf3c5ccf5e747'),
     'tests/test_stage3_asr_repair.py': (26, '4d89633fe751d0c39f629b2f22befc1e3e0eec68dbf9754c1f03aa614fd2d93f'),
     'tests/test_front_milestone2.py': (94, '6a80c2457782ab753f2cb98299ccdd23d86180105ac399d399b50183c9fd7edc'),
+    'tests/test_front_numeric_semantics.py': (14, '835dd0cabce3a552c2e499821431fc6578124b106c06d260a6facc5969341754'),
     'tests/test_k23_visual_intent.py': (7, '7efd2b90808f0e7b031118ae21994e80356782a0945d5b3c99f7050fb7da24a5'),
     'tests/test_directing_inputs.py': (62, 'fb46d8680bc07776e9b3338ee73f6c3b71f0cc2f837c5f0cb94cbff305ba81ba'),
     'tests/test_groq_derivative.py': (5, '35996ed6b10be3ef44f583c6d8b8c6de2b7718b8d5c8273f61a2cbaf8d0a6022'),
