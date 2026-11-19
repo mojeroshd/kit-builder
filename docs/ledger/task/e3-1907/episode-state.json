@@ -9,10 +9,10 @@
       "sha256": "b403c8d1a4dbeb12f8e8b980aebee62e4e6349c4504aca33500baec9b22ca943"
     },
     "scene_sample": {
-      "artifact": "scene-sample-record-v2.json",
+      "artifact": "scene-sample-record-v3.json",
       "date": "2026-11-19",
-      "recorded_by": "Agent (Gate 4 revision round)",
-      "sha256": "30043d6c9ad9ed6e8235f0dd9cc48d3a555b4f425ee73501622ff80b20fb3a0d"
+      "recorded_by": "Agent (Gate 4 v3 round)",
+      "sha256": "c23f037a0d34de3ddb7b85e62d0283ed7179dd7e3f2e4289fccf654a97fca678"
     },
     "text_lock": {
       "artifact": "narration.md",
@@ -33,5 +33,5 @@
       "sha256": "fb7b09430b78397da421fe30d971423fe931fbb97653ae8babec6d0355d2c2cf"
     }
   },
-  "state_sha256": "f647ab14147872bd4e208530ac36bca3ec3cb3e1df4f05841e5aa59821e5a2eb"
+  "state_sha256": "9c77e07d1c09538735123fe486d8960f7a80488ee975e1242752e7d4bad274c0"
 }
