@@ -41,6 +41,15 @@ Restore only when the project is missing or fails verification; do not restore a
 
 For a verifier-controlled consent sentence, show and copy the sentence from the current verifier output; do not compose or alter it. This does not change what the verifier accepts: where a legacy verifier prints an example but accepts other qualifying wording, that example is not a new exact-match rule. Other reply forms, including standalone Text Lock approval, remain as specified for their gates.
 
+## Working conventions (adopted 2026-11-19)
+
+Practices adopted at documentation level from a survey of external agent-skill repositories (docs/DECISIONS.md, 2026-11-19). They bind how work is done, not what the gates check; no command in this section is a gate step.
+
+- **Post-mortem before retry.** After any failed or burned run — a step that failed, a round consumed without its result, work that went off-pipeline — the task ledger first records a short post-mortem: what happened, the evidence (exact errors, statuses, hashes), the root cause, and the verified fix. No retry of that step begins before the post-mortem is written. A friction-log entry records the error; the post-mortem records the run. (From obra/superpowers' diagnosing practice.)
+- **Two-stage review of delegated work.** Work produced by a subagent or executor is reviewed in two separate passes, in this order: first spec compliance — the result does exactly what the brief required, nothing missing and nothing extra; then quality — it is correct, clean and consistent with the repository's rules. A pass in one stage does not substitute for the other, and findings are fixed and re-reviewed in the stage that raised them. (From obra/superpowers.)
+- **Skill anatomy.** Any new or revised skill document carries four sections: Process (the steps), Rationalizations (the excuses for skipping steps, each with its rebuttal), Red Flags (observable signs the skill is being misapplied — stop conditions), and Verification (the evidence that must exist before the work may be called done; "seems right" is never sufficient). The story-craft review sheet in TOOLCHAIN/RULES/story_craft.md is the worked example. (From addyosmani/agent-skills.)
+- **`shortcut:` debt markers.** A deliberate in-code deferral — a simplification taken on purpose, to be revisited — is marked at the site with a `shortcut:` comment naming what was deferred and why, and is harvested into the current task ledger in the same change. An unmarked deferral is a defect; a marked one is tracked debt that cannot silently become permanent. (From DietrichGebert/ponytail.)
+
 ## New chat resume
 
 The owner works with one main agent in one ongoing conversation (2026-11-18); work is not handed between chats, and this heading is kept as a stable anchor. When a session must resume cold, the repositories are the source of truth — no copied prompt is needed:
