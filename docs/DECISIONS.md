@@ -560,3 +560,11 @@ Source: owner reply in the main Muse on 2026-11-19, given through the options wi
 > تغییر تأییده، متن رو قفل کن
 
 Scope: the owner approves the B6 delta and authorizes the Text Lock of the current E3 narration bytes (`docs/ledger/task/e3-1907/narration.md`, 1,469 words; the spoken body is byte-identical to the draft he approved as a base plus the one approved sentence). The lock is executed through the gated tooling: Gate 2 packet preflight (`--review-ready --packet`) and the episode-state record, whose text_lock stage binds the locked artifact by SHA-256. This is a Text Lock only — it is not listening acceptance (Gate 3), not video acceptance, and not publication approval; each later gate keeps its own separate owner decision.
+
+## 2026-11-19 — E3 Gate 3: owner consent for the bounded audio plan (synthesis + ASR)
+
+Source: owner reply in the main Muse on 2026-11-19, given through the options widget after the exact bounded Gate 3 audio plan was presented to him (front project creation, local export of the locked narration, Gemini TTS synthesis and Groq Whisper ASR under the caps below, free tier only). Exact owner reply:
+
+> تأیید می‌کنم، صدا رو بساز
+
+Scope: the owner approves the bounded Gate 3 audio plan for E3 — create the front project and export the locked narration locally, then (a) synthesize the locked 1,469-word narration (`docs/ledger/task/e3-1907/narration.md`, SHA-256 `d409ccf4291a6cb5497c14d7ffd20d828519dabc892b3f611d9179c8c779ed7b`) with Google Gemini TTS (model per the channel audio rules, voice Charon), free tier only, at most 2 synthesis requests in total, no automatic retries; the narration text is the only data sent to Google; and (b) run Groq Whisper ASR (`whisper-large-v3`) on a 16 kHz mono FLAC derivative of the master, silence-split into chunks under 25 MB, under an explicit maximum ASR request count bound in the audio plan, for word alignment against the locked text. Local checks (ASR word-match, loudness, decoded duration against the 587 s duration plan) follow. This consent is synthesis and ASR only — it is not listening acceptance, not handoff approval, not video acceptance and not publication approval; the owner's listening decision remains a separate later stop.
