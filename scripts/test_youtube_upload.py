@@ -1,8 +1,11 @@
+import base64
 import importlib.util
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 spec = importlib.util.spec_from_file_location(
     "youtube_upload",
@@ -162,6 +165,86 @@ class ResumableTests(unittest.TestCase):
         self.assertEqual(sent["status"]["privacyStatus"], "private")
         ranges = [c[2].get("Content-Range", "") for c in calls]
         self.assertIn("bytes 4-9/10", ranges)
+
+
+class _FakeResponse:
+    status = 200
+
+    def read(self):
+        return b"{}"
+
+    def getheaders(self):
+        return []
+
+
+class ProxyTests(unittest.TestCase):
+    """http_request must honor the standard *_proxy environment via CONNECT
+    tunneling (the sandbox egress proxy), exactly like urllib already does
+    for the GitHub/token paths."""
+
+    URL = "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable"
+
+    def _run(self, env):
+        created = {}
+
+        class FakeConnection:
+            def __init__(self, host, port=None, timeout=None):
+                created["connect"] = (host, port)
+                created["tunnel"] = None
+                created["request"] = None
+
+            def set_tunnel(self, host, port=None, headers=None):
+                created["tunnel"] = (host, port, headers or {})
+
+            def request(self, method, target, body=None, headers=None):
+                created["request"] = (method, target)
+
+            def getresponse(self):
+                return _FakeResponse()
+
+            def close(self):
+                pass
+
+        with mock.patch.dict(os.environ, env, clear=True), \
+                mock.patch.object(up.http.client, "HTTPSConnection", FakeConnection):
+            status, _, _ = up.http_request("POST", self.URL, {}, b"{}")
+        self.assertEqual(status, 200)
+        return created
+
+    def test_direct_connection_without_proxy_env(self):
+        created = self._run({})
+        self.assertEqual(created["connect"], ("www.googleapis.com", 443))
+        self.assertIsNone(created["tunnel"])
+
+    def test_connect_tunnel_with_proxy_auth(self):
+        created = self._run({"https_proxy": "http://user:pass@proxy.example:3128"})
+        self.assertEqual(created["connect"], ("proxy.example", 3128))
+        host, port, headers = created["tunnel"]
+        self.assertEqual((host, port), ("www.googleapis.com", 443))
+        expected = "Basic " + base64.b64encode(b"user:pass").decode()
+        self.assertEqual(headers.get("Proxy-Authorization"), expected)
+        # credentials travel only on the CONNECT, never in the origin request
+        self.assertNotIn("pass", created["request"][1])
+
+    def test_no_proxy_bypasses_proxy(self):
+        created = self._run({"https_proxy": "http://proxy.example:3128",
+                             "no_proxy": "www.googleapis.com"})
+        self.assertEqual(created["connect"], ("www.googleapis.com", 443))
+        self.assertIsNone(created["tunnel"])
+
+    def test_all_proxy_fallback_without_auth(self):
+        created = self._run({"all_proxy": "http://proxy.example:3128"})
+        self.assertEqual(created["connect"], ("proxy.example", 3128))
+        self.assertEqual(created["tunnel"][2], {})
+
+    def test_schemeless_proxy_value(self):
+        parts = up.urllib.parse.urlsplit(self.URL)
+        with mock.patch.dict(os.environ, {"https_proxy": "proxy.example:3128"}, clear=True):
+            self.assertEqual(up._proxy_for(parts), ("proxy.example", 3128, None))
+
+    def test_https_scheme_proxy_refused(self):
+        with self.assertRaisesRegex(up.UploadError, "unsupported proxy scheme"):
+            self._run({"https_proxy": "https://proxy.example:3128"})
 
 
 class CaptionTests(unittest.TestCase):
