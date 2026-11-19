@@ -102,8 +102,8 @@ def evaluate(record,root=None,files=None):
  for v in vs:
   video(v);t=v['transcript']
   if t is None:missing.append({k:v[k] for k in ['video_id','title','url','language']});continue
-  need(isinstance(t,dict) and set(t)=={'video_id','language','supplied_by','coverage','format','evidence','text_sha256','segments'},'Invalid owner transcript receipt')
-  need(t['video_id']==v['video_id'] and t['language']==v['language'] and t['supplied_by']=='owner' and t['coverage']=='full','Transcript video/language/owner/full-coverage mismatch')
+  need(isinstance(t,dict) and set(t)=={'video_id','language','supplied_by','coverage','format','evidence','text_sha256','segments'},'Invalid transcript receipt')
+  need(t['video_id']==v['video_id'] and t['language']==v['language'] and t['supplied_by'] in {'owner','agent'} and t['coverage']=='full','Transcript video/language/origin/full-coverage mismatch')
   raw=reference(root,t['evidence'],files);need(Path(t['evidence']['file']).suffix.lower()=='.'+t['format'],'Subtitle file/format mismatch')
   need(t['evidence']['sha256'] not in used_transcripts,'One transcript cannot silently cover multiple selected videos');used_transcripts.add(t['evidence']['sha256'])
   parsed=subtitles(raw,t['format']);need(t['text_sha256']==parsed['text_sha256'] and t['segments']==parsed['segments'],'Transcript content identity changed')
@@ -201,6 +201,18 @@ def import_transcript(root,brief,video_id,file,language,owner_supplied=False):
   evaluate(record,Path(root))
   commit(root,brief,before,record)
  return status(root,brief)
+def import_agent_transcript(root,brief,video_id,file,language):
+ before,record=read_brief(root,brief);a=record.get('youtube_audit');need(isinstance(a,dict),'Select videos first')
+ evaluate(record,Path(root));rows=[v for v in a['videos'] if v['video_id']==video_id];need(len(rows)==1,'Video was not selected')
+ v=rows[0];need(language==v['language'],'Transcript language differs from selected video language')
+ raw=raw_file(root,file);fmt=Path(file).suffix.lower().lstrip('.');p=subtitles(raw,fmt)
+ t={'video_id':video_id,'language':language,'supplied_by':'agent','coverage':'full','format':fmt,'evidence':{'file':file,'sha256':H(raw)},'text_sha256':p['text_sha256'],'segments':p['segments']}
+ if v['transcript'] is not None:need(v['transcript']==t,'Existing imported transcript differs; preserve it. Explicit reviewed brief revision required, never silently overwrite.')
+ else:
+  v['transcript']=t
+  evaluate(record,Path(root))
+  commit(root,brief,before,record)
+ return status(root,brief)
 def bind_comparison(root,brief,file):
  before,record=read_brief(root,brief);d=evaluate(record,Path(root));need(d['status'] in {'WAITING_CONTENT_COMPARISON','SUBTITLES_AND_COMPARISON_READY'},'Import all selected owner transcripts before comparison')
  raw=raw_file(root,file);ref={'file':file,'sha256':H(raw)}
@@ -230,13 +242,41 @@ def owner_provenance(root,brief,supply_date,retrieval_method,original_download_d
  return {'schema':'ledger.owner-transcript-provenance.v1','status':'RECORDED',
          'file':OWNER_TRANSCRIPT_PROVENANCE,'sha256':H(raw),'transcript_evidence':validated,
          'ready_for_research_review':True,'research_complete':False,'production_authorized':False,'network_calls':0}
+def agent_provenance(root,brief,retrieval_date,retrieval_method):
+ from research_bridge import AGENT_TRANSCRIPT_PROVENANCE,validate_agent_transcript_transfer
+ _,record=read_brief(root,brief);ready=evaluate(record,Path(root))
+ need(ready['ready_for_research_review'],'Complete the selected agent-fetched transcript comparison first')
+ if (Path(root)/'PROJECT.json').exists():run_key=obj(raw_file(root,'PROJECT.json')).get('run_key')
+ else:run_key=record.get('run_key')
+ need(text(run_key),'Project Run Key required')
+ rows=[]
+ for v in record['youtube_audit']['videos']:
+  t=v['transcript'];need(t['supplied_by']=='agent','Agent provenance requires agent-fetched transcripts')
+  rows.append({'video_id':v['video_id'],'video_url':v['url'],'title':v['title'],
+               'retrieval_method':retrieval_method,'retrieval_date':retrieval_date,
+               'transcript_file':t['evidence']['file'],'sha256':t['evidence']['sha256']})
+ doc={'schema':'ledger.agent-transcript-provenance.v1','run_key':run_key,'origin':'agent_fetched','transcripts':rows}
+ raw=(json.dumps(doc,ensure_ascii=False,indent=2)+'\n').encode()
+ files={AGENT_TRANSCRIPT_PROVENANCE:raw}
+ for row in rows:files[row['transcript_file']]=raw_file(root,row['transcript_file'])
+ validated=validate_agent_transcript_transfer(files,run_key,f'{len(rows)}/{len(rows)}','COMPLETE',record['youtube_audit'])
+ path=safe(root,AGENT_TRANSCRIPT_PROVENANCE);path.parent.mkdir(parents=True,exist_ok=True)
+ if path.exists():need(path.read_bytes()==raw,'Existing agent provenance differs; preserve prior evidence')
+ else:
+  with path.open('xb') as f:f.write(raw)
+ return {'schema':'ledger.agent-transcript-provenance.v1','status':'RECORDED',
+         'file':AGENT_TRANSCRIPT_PROVENANCE,'sha256':H(raw),'transcript_evidence':validated,
+         'ready_for_research_review':True,'research_complete':False,'production_authorized':False,'network_calls':0}
 def main(argv=None):
  p=argparse.ArgumentParser(description=__doc__);s=p.add_subparsers(dest='command',required=True)
- for cmd in ['status','select','import-transcript','bind-comparison','owner-provenance']:
+ for cmd in ['status','select','import-transcript','bind-comparison','owner-provenance','agent-provenance']:
   x=s.add_parser(cmd);x.add_argument('project');x.add_argument('--brief',required=cmd!='status')
   if cmd=='select':x.add_argument('--selection',required=True)
   if cmd in {'import-transcript','bind-comparison'}:x.add_argument('--file',required=True)
-  if cmd=='import-transcript':x.add_argument('--video-id',required=True);x.add_argument('--language',required=True);x.add_argument('--owner-supplied',action='store_true',help='Declare actual user-provided full file; never generated/downloaded captions')
+  if cmd=='import-transcript':x.add_argument('--video-id',required=True);x.add_argument('--language',required=True);x.add_argument('--owner-supplied',action='store_true',help='Declare actual user-provided full file; never generated/downloaded captions');x.add_argument('--agent-fetched',action='store_true',help='Declare actual agent-retrieved full file (owner decision 2026-11-19); never label owner-supplied or native')
+  if cmd=='agent-provenance':
+   x.add_argument('--retrieval-date',required=True,help='Date the agent retrieved the transcripts (YYYY-MM-DD)')
+   x.add_argument('--retrieval-method',required=True,help='Actual retrieval method, e.g. yt-dlp subtitle download')
   if cmd=='owner-provenance':
    x.add_argument('--supply-date','--date',dest='supply_date',required=True,help='Date the owner supplied the transcript to the kit (YYYY-MM-DD), NOT the original download date')
    x.add_argument('--original-download-date',default=None,help='Owner-stated original download date (YYYY-MM-DD), or exactly unknown (owner-stated); omit if not stated')
@@ -246,8 +286,11 @@ def main(argv=None):
   root=Path(a.project).resolve()
   if a.command=='status':d=project_status(root,a.brief)
   elif a.command=='select':d=select(root,a.brief,a.selection)
-  elif a.command=='import-transcript':d=import_transcript(root,a.brief,a.video_id,a.file,a.language,a.owner_supplied)
+  elif a.command=='import-transcript':
+   need(a.owner_supplied!=a.agent_fetched,'Declare exactly one transcript origin: --owner-supplied or --agent-fetched')
+   d=import_transcript(root,a.brief,a.video_id,a.file,a.language,True) if a.owner_supplied else import_agent_transcript(root,a.brief,a.video_id,a.file,a.language)
   elif a.command=='bind-comparison':d=bind_comparison(root,a.brief,a.file)
+  elif a.command=='agent-provenance':d=agent_provenance(root,a.brief,a.retrieval_date,a.retrieval_method)
   else:d=owner_provenance(root,a.brief,a.supply_date,a.retrieval_method,a.original_download_date)
  except (OSError,ValueError,KeyError,TypeError,UnicodeError)as e:d=result('BLOCKED_INVALID_RESEARCH_EVIDENCE',reason=str(e))
  print(json.dumps(d,ensure_ascii=False,indent=2));return 0 if d['ready_for_research_review'] else 2

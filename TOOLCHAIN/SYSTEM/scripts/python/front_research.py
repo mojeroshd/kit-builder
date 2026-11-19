@@ -51,7 +51,8 @@ def bind(root,pack):
  name='FRONT/research-'+sha(raw)[:20];publish_dir(Path(root)/name,{'EpisodePack.zip':raw,'INSPECTION.json':encode(result)})
  c['front_research']={'file':name+'/EpisodePack.zip','sha256':sha(raw),'ledger_sha256':c['front_ledger']['sha256']};atomic(Path(root)/'PROJECT.json',encode(c))
  from front_safety import finish_stage
- return finish_stage(root,'research',{'status':'VERIFIED_OWNER_TRANSCRIPT_RESEARCH' if result.get('transcript_origin')=='owner_supplied' else 'VERIFIED_NATIVE_RESEARCH','transcript_origin':result.get('transcript_origin','legacy_native_transfer_origin_unspecified'),'binding':c['front_research']})
+ status={'owner_supplied':'VERIFIED_OWNER_TRANSCRIPT_RESEARCH','agent_fetched':'VERIFIED_AGENT_TRANSCRIPT_RESEARCH'}.get(result.get('transcript_origin'),'VERIFIED_NATIVE_RESEARCH')
+ return finish_stage(root,'research',{'status':status,'transcript_origin':result.get('transcript_origin','legacy_native_transfer_origin_unspecified'),'binding':c['front_research']})
 def require_research(root):
  import research_bridge as B
  c=project(root);ref=c.get('front_research',{});p=safe(root,ref.get('file'));require(sha(p.read_bytes())==ref.get('sha256') and ref.get('ledger_sha256')==c['front_ledger']['sha256'],'Original research changed; bind current native EpisodePack')

@@ -266,7 +266,7 @@ def validate_story(record, ledger_raw, files, draft=False):
         cid = row['claim_id']
         need(cid not in claims and row.get('run_key') == (run_key or ''), 'Duplicate claim or wrong Run Key')
         need(evidence_status(row.get('evidence_status')) in {'SUPPORTED', 'UNRESOLVED', 'CONTRADICTED'}, 'Claim evidence status required')
-        ids = row['source_refs'].split('|') if row.get('source_refs') else []
+        ids = [x.strip() for x in re.split(r'[|;]', row['source_refs']) if x.strip()] if row.get('source_refs') else []
         refs(ids, sources, 'claim sources', required=False)
         need(all(text(row.get(x)) for x in ('scope_basis', 'limitations', 'contradictions')), 'Claim units/date/denominator/currency/scope and limitations required; use explicit not-applicable/none-observed reasons')
         if row['evidence_status'] == 'SUPPORTED':
@@ -382,6 +382,7 @@ def validate_native_transfer(files, run_key, coverage, gate, required=True):
 
 
 OWNER_TRANSCRIPT_PROVENANCE = 'evidence/transcripts/OWNER_TRANSCRIPT_PROVENANCE.json'
+AGENT_TRANSCRIPT_PROVENANCE = 'evidence/transcripts/AGENT_TRANSCRIPT_PROVENANCE.json'
 
 
 def validate_owner_transcript_transfer(files, run_key, coverage, gate, audit):
@@ -444,6 +445,56 @@ def validate_owner_transcript_transfer(files, run_key, coverage, gate, audit):
             'limits':'Owner declaration and byte linkage only; not transcript completeness, source truth, independent review, or production approval.'}
 
 
+def validate_agent_transcript_transfer(files, run_key, coverage, gate, audit):
+    """Validate declared agent retrieval against the selected, hash-bound transcript bytes."""
+    need(not any(n in files for n in ('native/transcript_gate.json', 'native/TRANSCRIPT_PROVENANCE.json')),
+         'Agent-fetched transcript evidence cannot also be claimed as native')
+    need(OWNER_TRANSCRIPT_PROVENANCE not in files,
+         'Agent-fetched and owner-supplied transcript provenance cannot be mixed')
+    p = strict_json(files[AGENT_TRANSCRIPT_PROVENANCE].decode('utf-8'))
+    need(isinstance(p, dict) and set(p) == {'schema', 'run_key', 'origin', 'transcripts'}
+         and p['schema'] == 'ledger.agent-transcript-provenance.v1'
+         and p['run_key'] == run_key and p['origin'] == 'agent_fetched',
+         'Agent transcript provenance identity/origin invalid')
+    rows = p['transcripts']
+    videos = audit['videos']
+    need(isinstance(rows, list) and len(rows) == len(videos) > 0
+         and coverage == f'{len(videos)}/{len(videos)}' and gate == 'COMPLETE',
+         'Agent transcript coverage does not match selected videos')
+    by_id = {v['video_id']: v for v in videos}
+    need(all(isinstance(row, dict) for row in rows), 'Agent transcript records must be objects')
+    ids = [row.get('video_id') for row in rows]
+    need(all(isinstance(i, str) for i in ids), 'Agent transcript video identity required')
+    need(len(set(ids)) == len(ids) and set(ids) == set(by_id), 'Agent transcript video inventory mismatch')
+    fields = {'video_id', 'video_url', 'title', 'retrieval_method', 'retrieval_date', 'transcript_file', 'sha256'}
+    for row in rows:
+        need(set(row) == fields, 'Agent transcript provenance fields missing or unexpected')
+        video = by_id[row['video_id']]
+        transcript = video['transcript']
+        need(row['video_url'] == video['url'] and row['title'] == video['title'],
+             'Agent transcript video metadata mismatch')
+        need(text(row['retrieval_method']) and len(row['retrieval_method']) <= 300,
+             'Agent transcript retrieval method required')
+        need(isinstance(row['retrieval_date'], str) and re.fullmatch(r'\d{4}-\d{2}-\d{2}', row['retrieval_date']),
+             'Agent transcript retrieval date must be an ISO calendar date')
+        try:
+            observed = date.fromisoformat(row['retrieval_date'])
+        except (TypeError, ValueError):
+            raise ValueError('Agent transcript retrieval date must be an ISO calendar date')
+        need(observed <= (datetime.now(timezone.utc) + timedelta(days=1)).date(),
+             'Agent transcript retrieval date cannot be in the future')
+        need(transcript['supplied_by'] == 'agent'
+             and row['transcript_file'] == transcript['evidence']['file']
+             and row['sha256'] == transcript['evidence']['sha256']
+             and row['transcript_file'] in files
+             and digest(files[row['transcript_file']]) == row['sha256'],
+             'Agent transcript bytes/provenance mismatch')
+    return {'status':'AGENT_TRANSCRIPT_BYTES_AND_HANDOFF_CONSISTENT',
+            'origin':'agent_fetched', 'video_ids':ids, 'transcripts':rows,
+            'authenticity':'NOT_AUTHENTICATED',
+            'limits':'Agent retrieval declaration and byte linkage only; not transcript completeness, source truth, independent review, or production approval.'}
+
+
 def validation_header(validation):
     """Research readiness is never production permission. Legacy labels remain readable."""
     scoped = re.search(r'^(?:Validation scope|Research handoff gate|Production|Advice-distance check|Compared supplied transcripts):', validation, re.M) is not None
@@ -491,7 +542,7 @@ def inspect_payload(files, expected_run_key=None, require_native=True,project_ro
     match = re.fullmatch(patterns['validation'], selected['validation']); slug, ep = match.groups()
     for key, prefix, ext in [('brief', 'Episode_Research_Brief', 'md'), ('ledger', 'Episode_Claim_Ledger', 'csv'), ('decision', 'Episode_Decision_Log', 'md')]:
         need(selected[key] == f'{prefix}_{slug}_{ep}.{ext}', 'Mixed episode filenames')
-    allowed = {'REGISTRY_ROW.json','evidence/topic_check/topic_check.csv','evidence/topic_check/manifest.json','evidence/topic_check/topic_check_videos.csv','native/transcript_gate.json','native/TRANSCRIPT_PROVENANCE.json',OWNER_TRANSCRIPT_PROVENANCE} | set(selected.values()) | {'HANDOFF_README.md', f'Episode_Research_{slug}_{ep}.md', f'Episode_Calculations_{slug}_{ep}.csv', f'Episode_Calculations_{slug}_{ep}.json', f'Delta_Manifest_{slug}_{ep}.csv'}
+    allowed = {'REGISTRY_ROW.json','evidence/topic_check/topic_check.csv','evidence/topic_check/manifest.json','evidence/topic_check/topic_check_videos.csv','native/transcript_gate.json','native/TRANSCRIPT_PROVENANCE.json',OWNER_TRANSCRIPT_PROVENANCE,AGENT_TRANSCRIPT_PROVENANCE} | set(selected.values()) | {'HANDOFF_README.md', f'Episode_Research_{slug}_{ep}.md', f'Episode_Calculations_{slug}_{ep}.csv', f'Episode_Calculations_{slug}_{ep}.json', f'Delta_Manifest_{slug}_{ep}.csv'}
     from research_stage import refs as youtube_refs,evaluate as youtube_evaluate
     current_story=section(files[selected['brief']],'RESEARCH TO STORY')
     extra=youtube_refs(current_story.get('youtube_audit'))
@@ -531,7 +582,12 @@ def inspect_payload(files, expected_run_key=None, require_native=True,project_ro
         story=section(brief_text,'RESEARCH TO STORY')
         need(audited==0 and not any(x.get('kind')=='competitor' for x in story.get('sources',[])) and not re.search(r'\bcompetitor(?:s)?\b[^\n]*(?:claim|gap|miss|omit|video|audit)',brief_text,re.I), 'Competitor claims cannot pass with 0/0 transcript coverage')
     need(total>0 and gate=='COMPLETE','Zero-video/waived transcript handoff is not supported for new YouTube episodes')
-    if OWNER_TRANSCRIPT_PROVENANCE in files:
+    if AGENT_TRANSCRIPT_PROVENANCE in files:
+        transfer = validate_agent_transcript_transfer(files, run_key, coverage, gate, current_story['youtube_audit'])
+        native = None
+        for name in [selected['validation'], 'HANDOFF_README.md']:
+            footer(files[name].decode('utf-8'), 'Transcript origin', 'agent_fetched')
+    elif OWNER_TRANSCRIPT_PROVENANCE in files:
         transfer = validate_owner_transcript_transfer(files, run_key, coverage, gate, current_story['youtube_audit'])
         native = None
         for name in [selected['validation'], 'HANDOFF_README.md']:
