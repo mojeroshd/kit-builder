@@ -1,8 +1,10 @@
-# Narration — 1907-panic E3 (Gate 2 draft for owner text approval)
+# Narration — 1907-panic E3 (TEXT LOCKED 2026-11-19)
 
-Status: independently reviewed draft; Review B fix pass applied, re-review of changed material recorded in review-b.md.
-Competitor content comparison completed 2026-11-19 (comparison.md): one delta applied — the Rockefeller sentence in B6
-(claim C31) — which requires the owner's re-approval before any Text Lock. Not a Text Lock. Claim IDs refer to
+Status: TEXT LOCKED on 2026-11-19 under the owner's authorization (docs/DECISIONS.md, "E3 Text Lock: owner approval
+of the B6 delta and lock authorization"). The owner approved the draft as a base; the competitor content comparison
+(comparison.md) produced exactly one delta — the Rockefeller sentence in B6 (claim C31) — and the owner approved
+that delta and ordered the lock. Review B fix pass applied; re-review of changed material recorded in review-b.md.
+The spoken body below is the locked text; any change to it requires a new owner decision. Claim IDs refer to
 Episode_Claim_Ledger_1907-panic_E3.csv.
 
 ## B1 — Hook

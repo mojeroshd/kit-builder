@@ -8,6 +8,12 @@
       "recorded_by": "saeed-main-agent",
       "sha256": "b403c8d1a4dbeb12f8e8b980aebee62e4e6349c4504aca33500baec9b22ca943"
     },
+    "text_lock": {
+      "artifact": "narration.md",
+      "date": "2026-11-19",
+      "recorded_by": "saeed-main-agent",
+      "sha256": "d409ccf4291a6cb5497c14d7ffd20d828519dabc892b3f611d9179c8c779ed7b"
+    },
     "topic": {
       "artifact": "00_PLAN.md",
       "date": "2026-11-19",
@@ -15,5 +21,5 @@
       "sha256": "d8645151be39741c0189212470a9386f6719148b7b9249062c74b2201e9e056f"
     }
   },
-  "state_sha256": "06bb15dd01f0feac3e8a005d8ac571a23cf5ef3ca4cf24c3c8f8c8b7159e4ce7"
+  "state_sha256": "f8881ddac82e34012e12032b604dabc5caeef64a474ed580eb8ae9299206a003"
 }

@@ -552,3 +552,11 @@ Source: owner message in the main Muse on 2026-11-19, verbatim: «همین طر�
 - **E3 backfill.** Episode 3's record was created at its true current position on adoption: topic recorded (artifact `00_PLAN.md`), comparison recorded (artifact `comparison.md`), text_lock not recorded — the owner's draft approval is a base approval, not a Text Lock; the revised narration (one Rockefeller sentence in B6) still needs his re-approval before any Text Lock.
 
 This entry changes no owner gate and grants no episode approval beyond the scopes stated.
+
+## 2026-11-19 — E3 Text Lock: owner approval of the B6 delta and lock authorization
+
+Source: owner reply in the main Muse on 2026-11-19, given through the options widget after the competitor comparison report was presented (exactly one narration change: the Rockefeller sentence in B6, claim C31). Exact owner reply:
+
+> تغییر تأییده، متن رو قفل کن
+
+Scope: the owner approves the B6 delta and authorizes the Text Lock of the current E3 narration bytes (`docs/ledger/task/e3-1907/narration.md`, 1,469 words; the spoken body is byte-identical to the draft he approved as a base plus the one approved sentence). The lock is executed through the gated tooling: Gate 2 packet preflight (`--review-ready --packet`) and the episode-state record, whose text_lock stage binds the locked artifact by SHA-256. This is a Text Lock only — it is not listening acceptance (Gate 3), not video acceptance, and not publication approval; each later gate keeps its own separate owner decision.
