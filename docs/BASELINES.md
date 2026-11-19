@@ -125,6 +125,14 @@ Private Studio handoff, independently verified `EXPORTED_WITH_GAPS`, nine files,
 
 Private Studio handoff, independently verified `EXPORTED_WITH_GAPS`, nine files, 95 shots, eight disclosed owner-approved handoff-only word-start projections and directing inputs PASS. Timing remains estimated. CP02's incorrect zero timestamp and approximate 4:20.88 location were disclosed before approval. Actual audio is 512.12 seconds, below the 540–600-second reference, disclosed and accepted for this episode. No independent source or artwork clearance, render, or public-publication approval is implied. Previous baselines remain unchanged.
 
+## 1907 panic E3 v3.1 handoff
+
+| Archive | Bytes | SHA-256 |
+| --- | ---: | --- |
+| 1907 panic E3 v3.1 handoff | 26368110 | `56e8ea219c5390ef8b476a9c045054562aeb7bdb64c152a3a75ac18ebd0f2713` |
+
+Private Studio handoff, independently verified `EXPORTED_WITH_GAPS`, nine files, 104 shots, 27 listed package gaps (source-ledger URL gaps on claims; no quote or timing gaps), two disclosed owner-approved handoff-only word-start projections (listening packet `6eb887b6…`) and directing inputs PASS. Exported under listening receipt `9279ad0d…` after the owner's listening acceptance of master `2e3b3054…` (540.76 s). Timing remains estimated. No independent source or artwork clearance, render, or public-publication approval is implied. Previous baselines remain unchanged.
+
 ## 2026-11-19 UTC — document-only acceptance baseline update (stage-gate change in one fingerprinted source)
 
 Reason: the owner-approved stage-gate system (docs/DECISIONS.md, 2026-11-19, «همین طرح کامل رو اجرا کن») adds a hard transition gate at the top of `script_locks.text_lock` — one of the nine fingerprinted producer sources — so the offline EP2 rebuild now honestly reports a new `producer.source_sha256` and derived `input_fingerprint`. Per C25 the pin ships in the same commit as the source change, with the proof below that only the intended change occurred. The pin check itself is not loosened.

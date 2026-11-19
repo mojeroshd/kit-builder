@@ -639,3 +639,13 @@ Scope and effect (documentation and practice level only — no repository is ins
 - **thedotmack/claude-mem — explicitly NOT adopted.** It is a closed parallel memory store (background worker, vector database, commercial account layer). All working state here must remain resumable from the repositories and owner-visible files; a second, closed memory would break that principle and reduce auditability.
 
 This entry changes no owner gate and grants no episode approval beyond the scope stated.
+## 2026-11-19 — E3 listening acceptance: owner approval of the Gate 3 master
+
+Source: owner reply in the main Muse on 2026-11-19, given through the options widget in response to the delivered listening audio (an MP3 encode of the master, delivered at `~/workspace/your_files/e3-1907-narration-audio.mp3`) with the ask that approval means the audio is accepted and work moves to the visuals stage. Master: front project `e3-1907-panic`, `FRONT/AUTO_AUDIO/narration_master.wav`, SHA-256 `2e3b305435afb663e26503ba063e918d0dd0cb33117ea51682b21be814b0ef7d`, 540.76 s. Exact owner reply:
+
+> تأیید
+
+Scope and effect:
+
+- **Listening acceptance recorded.** The v3.1 listening packet was prepared and verified to bind exactly this master and the produced alignment/checkpoints before recording (packet `FRONT/v31-listening-reviews/6eb887b6de703cde4a7c48c4f31c6695012028f97df130b210b0a2455d0e9003/packet.json`, packet SHA-256 `6eb887b6de703cde4a7c48c4f31c6695012028f97df130b210b0a2455d0e9003`; packet inputs bind `audio/owner/narration_master.wav` and the Remotion narration copy at `2e3b3054…`, `audio/ALIGNMENT_REPORT.json` at `ace0f56b…`, `audio/LISTENING_CHECKPOINTS.json` at `ab278d34…`, 15 checkpoints CP01–CP15, epoch `54f09dc2bdaa2c8517ffe041fe45e2caf083db95ef4b97fe9bd3b5362a70b43d`). `front v31-listening confirm` with the owner's actual reply and chat intent_ref produced listening receipt `FRONT/v31-listening-receipts/9279ad0d9fad0c18a8b7d343767b56e5e5a425235b5ae09c02bfcab390b426a7/receipt.json`, receipt SHA-256 `9279ad0d9fad0c18a8b7d343767b56e5e5a425235b5ae09c02bfcab390b426a7`, and a timing checkpoint (SHA-256 `4a5a3005f596d3ac962fe4ed7c4be9ba851dc28bbc3ce61ba3d72990d9f7a063`).
+- **Scope is listening acceptance of this master only.** It authorizes the private v3.1 handoff export under this receipt and Gate 4 scene work (design + short samples). It is **not** full-render approval, **not** final-video acceptance and **not** publication approval; each remains a separate later owner decision.
