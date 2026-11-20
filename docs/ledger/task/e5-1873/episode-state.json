@@ -19,7 +19,13 @@
       "date": "2026-11-20",
       "recorded_by": "Agent (E5, owner full autonomy)",
       "sha256": "34fd20a7dd844035ed6a88a46284afb3c19aead9b9e114afbb6e133e4379cec1"
+    },
+    "voice": {
+      "artifact": "voice.md",
+      "date": "2026-11-20",
+      "recorded_by": "Agent (E5, owner full autonomy)",
+      "sha256": "202be11d3435b8ef256641300e0aec564cc7e612d13c196a70eed44a53c2be79"
     }
   },
-  "state_sha256": "748af6465cb643b4d576f226af065b5db5ca6493bcc1e554ab034205549605ac"
+  "state_sha256": "3f2750e7c00dfed27e018383e4e4ed79d4b75f70109b0eb5caf6f9cc9a47af72"
 }
