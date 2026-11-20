@@ -836,3 +836,24 @@ Scope and effect:
 - **Standing invitation.** Whenever the agent has a better suggestion for raising the quality of the work, it must proactively bring it to the owner — not wait to be asked. Suggestions are still the owner's to approve or reject; the invitation changes who raises them and when, not who decides.
 
 Relation to earlier entries: this converts the five agent proposals in the 2026-11-20 broadened-directive entry directly above into approved standards, and builds on the map-flow standard and the quality-tools adoption (2026-11-19); it changes no rule text.
+
+## 2026-11-20 — Levers 6–9 approved (cold open, audio signature, voice direction, animated data); voice direction bound to AI Studio speech-generation controls
+
+Source: owner replies in the main Muse on 2026-11-20 (America/Chicago), immediately after the five-levers approval above. Under the standing invitation, the agent presented four further levers (numbered 6–9 in the conversation); the owner approved all four and, for lever 8, specified the reference tool the direction must be based on. Exact owner replies:
+
+> موارد ۶ تا ۹ هم تایید میکنم.
+
+("I approve items 6 to 9 as well.")
+
+> برای گزینه ۸ مطلع باش که من از ابزار لینک زیر استفاده می‌کنم و کارگردانی صدا رو بر اساس اون میتونی اعمال کنی.
+> https://aistudio.google.com/docs/speech-generation
+
+("For option 8, be aware that I use the tool at the link below, and you can apply the voice direction based on it.")
+
+Scope and effect:
+
+- **Levers 6–9 are approved.** Four further agent-proposed levers join the production standards from Episode 5, alongside the five approved in the entry directly above: (6) **cold open** — the strongest moment or question of the story comes in the first 30 seconds, before any introduction; (7) **channel audio signature** — a fixed short musical motif recurring at the open, at chapter turns and at the outro, as the channel's audio identity; (8) **voice direction for the narration** — the narration is directed rather than delivered in one flat style (bound to the AI Studio controls below); (9) **animated data** — charts and timelines move instead of appearing as static tables.
+- **Lever 8 is bound to the AI Studio speech-generation controls.** The owner directed that voice direction be applied through the tool he uses: Google AI Studio speech generation (https://aistudio.google.com/docs/speech-generation). Per that documentation, Gemini TTS direction works two ways: (a) per-turn style metadata — `speech_metadata.style` carries emotion, delivery style, prosody, pacing and volume in natural language, while the transcript text stays strictly verbatim and the directions are never read aloud; and (b) inline angle-bracket vocal tags inside the text for point-in-time events, e.g. `<short pause>`. From Episode 5 the voice stage writes a direction layer: a style per section following the story's tension arc, plus pause tags at dramatic beats — replacing the single flat style ('Investigative, conversational') used through Episode 4.
+- **Applies from Episode 5.** Episode 4 is unchanged: its voice was produced with the flat style and its design stays as produced.
+
+Relation to earlier entries: this extends the 2026-11-20 five-levers approval directly above with four more approved levers and binds lever 8 to the documented AI Studio speech-generation controls; it builds on the broadened motion-graphics/typography directive and the map-flow standard (2026-11-20) and the quality-tools adoption (2026-11-19); it changes no rule text.
