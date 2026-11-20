@@ -25,3 +25,25 @@ witness «تایید», main chat 2026-11-19 13:30 CST).
   itself); the single authorized retry completed and is CACHED.
 - Listening MP3: ~/workspace/your_files/e4-1832-narration-audio.mp3,
   SHA-256 82bea1f33cf4b7b2cc6a36d10f4a79770ea0e63bd332ee41806ba745ccdb318a.
+
+## Listening confirmation (2026-11-19, Gate 4 continuation)
+
+- Owner witness: standalone «تایید» in the main chat, 2026-11-19
+  14:09 CST, after delivery of the listening MP3. Written verbatim to
+  the front project root as `owner-reply-listening.txt` (10 bytes,
+  byte-identical to the topic witness file).
+- `front v31-listening prepare` → packet
+  FRONT/v31-listening-reviews/649b8ec4f5905c81cb7ba5b4a4c777f644806015450244643fbdeca4db728522/packet.json,
+  packet SHA-256 649b8ec4f5905c81cb7ba5b4a4c777f644806015450244643fbdeca4db728522.
+- `front v31-listening confirm` (message file = the witness file;
+  intent-ref "main-chat 2026-11-19 14:09 CST: owner standalone «تایید»
+  confirming the E4 listening checkpoints (v31-listening packet
+  649b8ec4…)") → SUCCEEDED. Listening receipt:
+  FRONT/v31-listening-receipts/cf29c8004ebed4916de54adb5e83e3ec32c553e0811d637b95e23d8672ced2ae/receipt.json,
+  receipt SHA-256 cf29c8004ebed4916de54adb5e83e3ec32c553e0811d637b95e23d8672ced2ae.
+  A timing checkpoint was sealed
+  (CHECKPOINT_FRONT_RUN-20261119-bank-war-e4_timing_87e8b0558d807e46.zip).
+- Project state advanced LISTENING_REVIEW_PENDING → TIMING_ACCEPTED
+  (history entry "audio owner-confirm", 2026-11-19T20:11:40Z). All 15
+  listening checkpoints confirmed; no blocked shots. The voice stage
+  is complete: production + owner listening acceptance both recorded.

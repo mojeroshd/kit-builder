@@ -133,6 +133,14 @@ Private Studio handoff, independently verified `EXPORTED_WITH_GAPS`, nine files,
 
 Private Studio handoff, independently verified `EXPORTED_WITH_GAPS`, nine files, 104 shots, 27 listed package gaps (source-ledger URL gaps on claims; no quote or timing gaps), two disclosed owner-approved handoff-only word-start projections (listening packet `6eb887b6…`) and directing inputs PASS. Exported under listening receipt `9279ad0d…` after the owner's listening acceptance of master `2e3b3054…` (540.76 s). Timing remains estimated. No independent source or artwork clearance, render, or public-publication approval is implied. Previous baselines remain unchanged.
 
+## 1832 Bank War E4 v3.1 handoff
+
+| Archive | Bytes | SHA-256 |
+| --- | ---: | --- |
+| 1832 Bank War E4 v3.1 handoff | 25466549 | `25a531c32b8791f7b51712798c3609875543b8d90d1fc52c900335268974027f` |
+
+Private Studio handoff, independently verified `EXPORTED_WITH_GAPS`, nine files, 112 shots, 29 listed package gaps (5 source-ledger URL gaps on claims, 9 handoff-only word-start projections, 15 missing shot quotations) and directing inputs PASS. Exported under listening receipt `cf29c800…` after the owner's listening acceptance of master `54903da0…` (522.32 s). Timing remains estimated. No independent source or artwork clearance, render, or public-publication approval is implied. Previous baselines remain unchanged.
+
 ## 2026-11-19 UTC — document-only acceptance baseline update (stage-gate change in one fingerprinted source)
 
 Reason: the owner-approved stage-gate system (docs/DECISIONS.md, 2026-11-19, «همین طرح کامل رو اجرا کن») adds a hard transition gate at the top of `script_locks.text_lock` — one of the nine fingerprinted producer sources — so the offline EP2 rebuild now honestly reports a new `producer.source_sha256` and derived `input_fingerprint`. Per C25 the pin ships in the same commit as the source change, with the proof below that only the intended change occurred. The pin check itself is not loosened.

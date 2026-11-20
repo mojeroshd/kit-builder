@@ -722,6 +722,17 @@ Scope and effect:
 - **First application.** Episode 2's pilot upload is scheduled for 2026-11-19 16:00 ET (`publishAt=2026-11-19T21:00:00Z`).
 - **Tooling.** `scripts/youtube_upload.py upload` gains an optional `--publish-at` (strict ISO 8601 UTC, validated before any request). Without the flag, behavior is unchanged (a plain private draft).
 
+## 2026-11-19 — E4 listening acceptance: owner approval of the Gate 3 master
+
+Source: owner standalone reply «تایید» in the main chat on 2026-11-19 at 14:09 CST, in reply to the E4 listening-confirmation request for the delivered listening audio (an MP3 encode of the master, delivered at `~/workspace/your_files/e4-1832-narration-audio.mp3`, SHA-256 `82bea1f33cf4b7b2cc6a36d10f4a79770ea0e63bd332ee41806ba745ccdb318a`). Master: front project `e4-1832-bank-war` (`dce8ee9b-35fb-4779-b4d7-1bfe48ef7271`), `FRONT/AUTO_AUDIO/narration_master.wav`, SHA-256 `54903da09eb088d32e6b3de67dcbc119e600c4d2250aff416115df457f0e7f73`, 522.32 s. Exact owner reply:
+
+> تایید
+
+Scope and effect:
+
+- **Listening acceptance recorded.** The v3.1 listening packet was prepared and verified to bind exactly this master and the produced alignment/checkpoints before recording (packet `FRONT/v31-listening-reviews/649b8ec4f5905c81cb7ba5b4a4c777f644806015450244643fbdeca4db728522/packet.json`, packet SHA-256 `649b8ec4f5905c81cb7ba5b4a4c777f644806015450244643fbdeca4db728522`; 15 listening checkpoints, no blocked shots). `front v31-listening confirm` with the owner's actual reply and chat intent_ref produced listening receipt `FRONT/v31-listening-receipts/cf29c8004ebed4916de54adb5e83e3ec32c553e0811d637b95e23d8672ced2ae/receipt.json`, receipt SHA-256 `cf29c8004ebed4916de54adb5e83e3ec32c553e0811d637b95e23d8672ced2ae`, and the project advanced to TIMING_ACCEPTED.
+- **Scope is listening acceptance of this master only.** It authorizes the private v3.1 handoff export under this receipt and Gate 4 scene work (design + short samples). It is **not** full-render approval, **not** final-video acceptance and **not** publication approval; each remains a separate later owner decision. Episode 4 runs under the owner's full delegation for this episode; the listening confirmation itself was still his standalone approval, recorded verbatim as above.
+
 ## 2026-11-19 — YouTube OAuth: picker structure, Personal mode closed, weekly Testing fallback
 
 Source: live Google OAuth consents and console attempts in the main Muse on 2026-11-19, taught and corrected by the owner after the first consent bound the wrong channel. Recorded the same evening under the GitHub-first recording rule below. Lesson L350.
