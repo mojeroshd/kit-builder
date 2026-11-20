@@ -15,7 +15,16 @@ Authorization: owner directive in the main Muse on 2026-11-19 (20:38 CST) — pr
   1. Daily autonomous production + scheduled publication under the established model (private upload, `publishAt` next free daily slot, 16:00 America/New_York, 1 video/day); the E4 episode-scoped delegation is generalized to every episode.
   2. Per-stage owner approvals retired; the stage gates remain as internal quality checks the agent must still pass and record in the episode-state record.
   3. Owner approval remains required ONLY for: deleting a video, deleting the channel, deleting GitHub repositories, and blockers unsolvable after genuine search (L349).
-  4. Pre-publication QC the agent cannot do itself (watching/listening to renders) moves to Gemini API multimodal review per episode (research, narration, audio, image/video); the owner offers free API access (a key is already on file in the protected directory); the adoption verdict is to be recorded in DECISIONS when the research lands.
+  4. Pre-publication QC the agent cannot do itself (watching/listening to renders) moves to Gemini API multimodal review per episode (research, narration, audio, image/video); the owner offers free API access (a key is already on file in the protected directory).
+
+## Follow-up (same day): Gemini QC adoption verdict recorded
+
+The research landed while this branch was still open, so the verdict was recorded in the same DECISIONS entry (its QC bullet) rather than a later entry:
+
+- **ADOPTED design:** Files API upload (the YouTube-URL route is public-only, unusable pre-publication); per episode 4–5 batched requests — one video pass (static 1 FPS, high media resolution for text-heavy checks), one audio pass (verbatim transcript diffed against the locked script), one batched stills/thumbnail pass, and text checks against the episode's provided sources only (free Search grounding is NOT available on the successor models — not depended on).
+- **Models/quotas:** routine passes on gemini-3.5-flash-lite (reported free quota ~500 requests/day); gemini-3.8-flash reserved for a few consolidated passes (reported ~20 requests/day); requests/day, not tokens, is the binding limit. Same AI Studio API key as the Gemini TTS already in the pipeline.
+- **Known limits recorded:** no published defect-detection accuracy benchmark; small/clipped text needs the high-res pass plus full-res stills; audio cannot reliably catch mispronunciations that transcribe as the correct word; silence/music-level checks stay local (ffmpeg); duplicate-image detection stays mechanical (existing no-repeat audit).
+- **Validation gate:** the QC must first prove itself on Episode 3's five known owner-caught defects before it is trusted as the sole pre-publication check.
   5. Standing technical exception: the weekly OAuth consent (Testing-mode refresh token) still needs one owner consent + code per upload week — a technical necessity, not an approval gate.
 
 ## Conflicts flagged in the DECISIONS entry (not reconciled)
