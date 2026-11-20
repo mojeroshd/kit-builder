@@ -1,0 +1,80 @@
+{
+  "episode": "",
+  "schema": "timeledger.episode-state.v1",
+  "stage_rules": "stage-rules.v1",
+  "stages": {
+    "comparison": {
+      "artifact": "comparison.md",
+      "attestations": [
+        {
+          "rule": "M1",
+          "status": "done"
+        },
+        {
+          "rule": "M2",
+          "status": "done"
+        },
+        {
+          "rule": "M3",
+          "status": "done"
+        }
+      ],
+      "date": "2026-11-20",
+      "recorded_by": "Agent (E1, owner full autonomy)",
+      "sha256": "ac6a0fd22d6e018bed06d84e5ae40447ceac5747c60e52fbbd2a23a674aceb6e"
+    },
+    "text_lock": {
+      "artifact": "narration.md",
+      "attestations": [
+        {
+          "rule": "X1",
+          "status": "done"
+        },
+        {
+          "rule": "X2",
+          "status": "done"
+        },
+        {
+          "rule": "X3",
+          "status": "done"
+        },
+        {
+          "rule": "X4",
+          "status": "done"
+        },
+        {
+          "rule": "X5",
+          "status": "done"
+        }
+      ],
+      "date": "2026-11-20",
+      "recorded_by": "Agent (E1, owner full autonomy)",
+      "sha256": "e749fd71e068fd03bce6c34648529d3f8e91977918840b402c41f0ce872af37d"
+    },
+    "topic": {
+      "artifact": "00_PLAN.md",
+      "attestations": [
+        {
+          "rule": "T1",
+          "status": "done"
+        },
+        {
+          "rule": "T2",
+          "status": "done"
+        },
+        {
+          "rule": "T3",
+          "status": "done"
+        },
+        {
+          "rule": "T4",
+          "status": "done"
+        }
+      ],
+      "date": "2026-11-20",
+      "recorded_by": "Agent (E1, owner full autonomy)",
+      "sha256": "8a68cd8f3ff6c67053fa08940578321073ecc0b4052fae85e092a8b8ba8a0724"
+    }
+  },
+  "state_sha256": "608ec35814ea1ab98c1f69bd27ac6496e5466610afebaafc998cd1dd84c0aa37"
+}
