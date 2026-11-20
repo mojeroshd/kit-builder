@@ -38,6 +38,8 @@ Per the task instruction, conflicting rule text was flagged, not rewritten:
 - Studio repo `lean-render/README.md` (scoped render approval; owner's acceptance of samples before any full-length render; "Do not add gates or infer approval") and Studio `AGENTS.md` ("Keep S50 and scoped approvals intact") — Studio-side wording flagged for the same reconciliation pass; not touched by this task.
 - Mechanical boundary noted (limit, not a conflict): v3.1 witness receipts validate exact standalone owner tokens; the directive is free text and is not such a token, and no owner reply may be fabricated (E3/E4 precedent). Token-reserved stages remain a stop-and-record boundary until the pipeline is deliberately changed.
 
-## Tests
+## Tests (branch vs main, identical conditions)
 
-(To be filled with the branch-vs-main comparison before merge.)
+- `python3 -B TOOLCHAIN/tests/test_rules_docs.py` — branch: 12 tests, 1 failure. Main (`b1a14a5`): 12 tests, 1 failure — the identical test, `test_tracked_markdown_has_no_obsolete_labels`, caused only by unclassified `test-deps/*.dist-info` files in this VM (the known environment artifact, L347). Zero new failures.
+- `python3 -B TOOLCHAIN/run.py test` (unified suite) — branch: ran 769, failures 2, errors 62, suites 38 / 28 passed, handoff comparison PASS (SHA-256 `80a6a24d…`). Main (`b1a14a5`): ran 769, failures 2, errors 62, suites 38 / 28 passed, handoff comparison PASS with the identical SHA-256. Identical results — zero new failures; the pre-existing failures/errors are environmental (missing optional packages in this VM) and unchanged by this docs-only change.
+- `git diff --check` clean. Commits on this branch: `423ea95` (directive + ledger) and `b3e7f13` (Gemini QC adoption verdict).
