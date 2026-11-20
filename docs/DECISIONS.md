@@ -989,3 +989,22 @@ Scope and effect:
 - **Standing effect.** From the next episode, the Gemini QC runs as the pre-publication machine check with the stills pass as the primary visual gate; the existing mechanical gates (ASR word-match, no-repeat audit, loudness) remain in force alongside it. Two follow-ups are owed, in order: port the ASR equivalence norm into the audio diff, and re-run the high-resolution video pass on a future episode when the provider has capacity, recording the result in that episode's ledger.
 
 Relation to earlier entries: this completes the validation gate set by the 2026-11-19 adoption entry; it changes no rule text and retires no existing check.
+
+## 2026-11-20 — Levers 10–13 approved (hero moments, series motif, next-episode hook, scored music arc) from Episode 6 scene design; vertical Shorts deferred
+
+Source: owner reply in the main Muse on 2026-11-20 (America/Chicago), under the standing invitation recorded in the five-levers entry above. The agent proposed four further quality measures (numbered 10–13 in the conversation) plus vertical Shorts as a later option; the owner approved the four. Exact owner reply:
+
+> موافقم.
+
+("I agree.")
+
+Scope and effect:
+
+- **Lever 10 — hero moments.** Each episode designates 2–3 peak story moments that receive disproportionate craft — DepthFlow parallax, scene atmosphere and full sound design — above the episode's baseline treatment. These are the moments viewers remember and clip; the scene design names them explicitly rather than spreading the extra effort evenly.
+- **Lever 11 — series motif.** A recurring element runs across episodes so the catalogue reads as one series: the period map returns each episode and lights up the new region, and data is presented in a consistent "ledger" card style. New episodes reuse the established motif components instead of inventing a fresh visual identity each time.
+- **Lever 12 — next-episode hook.** The final ~20 seconds of each episode plant the next episode's question. The production schedule is known a day ahead under the buffer model, so the hook can name the actual next story at zero extra production cost.
+- **Lever 13 — scored music arc.** Music follows the same tension arc as the voice-direction layer (lever 8): it rises and falls with the story's beats instead of running as one flat bed under the whole episode. The music plan is written alongside the voice-direction layer, beat by beat.
+- **Applies from Episode 6 scene design onward.** Episode 5's full-render brief is already locked and is unchanged by this entry; levers 10–13 first bind at Episode 6's scene design and at every later episode's corresponding stage (the next-episode hook and the music arc are written with the narration and voice-direction work of each episode from Episode 6 onward).
+- **Vertical Shorts — considered and deferred, not adopted.** One vertical Short per episode, cut from the hero moment, was proposed in the same conversation as a later option. It is explicitly deferred until after Episodes 5 and 6 stabilize; no Shorts are produced under this entry, and adopting them later requires a new owner decision.
+
+Relation to earlier entries: this extends the 2026-11-20 five-levers approval and the levers 6–9 approval above with four more approved production standards, numbered continuously (10–13) after the nine; it changes no rule text.
