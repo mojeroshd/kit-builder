@@ -1,0 +1,25 @@
+{
+  "episode": "e5-1873",
+  "schema": "timeledger.episode-state.v1",
+  "stages": {
+    "comparison": {
+      "artifact": "comparison.md",
+      "date": "2026-11-20",
+      "recorded_by": "Agent (E5, owner full autonomy)",
+      "sha256": "06faa3641bdad665308309391740596adc1434424586bd8421ad43f668d9210b"
+    },
+    "text_lock": {
+      "artifact": "narration.md",
+      "date": "2026-11-20",
+      "recorded_by": "Agent (E5, owner full autonomy)",
+      "sha256": "60983d3336fa1bd71dfaced317fea1575721b0e735f1f297f961d2633303cd87"
+    },
+    "topic": {
+      "artifact": "00_PLAN.md",
+      "date": "2026-11-20",
+      "recorded_by": "Agent (E5, owner full autonomy)",
+      "sha256": "34fd20a7dd844035ed6a88a46284afb3c19aead9b9e114afbb6e133e4379cec1"
+    }
+  },
+  "state_sha256": "748af6465cb643b4d576f226af065b5db5ca6493bcc1e554ab034205549605ac"
+}
