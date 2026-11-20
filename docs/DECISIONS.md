@@ -778,3 +778,28 @@ Conflicts flagged — recorded here, NOT reconciled by this entry; the rule text
 - The DECISIONS entry "Scheduled publication replaces the draft-only model" (2026-11-19, above) states "the owner's acceptance still precedes every upload" — superseded in effect by this directive; the scheduling model itself stands.
 - Studio repo `lean-render/README.md` (scoped render approval; "Obtain the owner's acceptance of those samples before any full-length render"; "Do not add gates or infer approval") and Studio `AGENTS.md` ("Keep S50 and scoped approvals intact") — Studio-side wording is outside this kit entry's reach and is flagged for the same reconciliation pass.
 - Mechanical boundary (a limit, not a conflict): the v3.1 witness receipts validate exact standalone owner tokens; this directive is a free-text instruction and is not such a token, and no owner reply may be fabricated or re-interpreted to satisfy a witness check (E3/E4 precedent). Any stage mechanically reserved to a token remains a stop-and-record boundary until the pipeline is deliberately changed; this entry changes no pipeline code.
+
+## 2026-11-20 — Map-flow chain treatment adopted as the standard from Episode 5; standing motion-graphics directive
+
+Source: owner replies in the main Muse on 2026-11-20 (America/Chicago). Reviewing a chain shot from the Episode 4 samples, the owner asked whether the two-big-black-boxes treatment is world-class; the agent's verdict was no (the boxes bury the photo, nothing visually flows, node text sizes are inconsistent), and the owner ruled the new treatment applies from Episode 5 and asked for short tests first. Exact owner reply:
+
+> از قسمت ۵ طرح جدید رو اجرا کن ولی قبلا چتد تست کوتاه ۱۰ ثانیه‌ای از چیزی که میگی نشونم بده. اگر نیاز به دانلود قالب‌های جدید هست و اگر مطمئن هستی داخل ابزارهای خودمون نداریم میتونی سرچ کنی.
+
+("Run the new design from Episode 5, but first show me a few short ~10-second tests of what you are describing. If new templates need downloading, and you are sure we do not have them in our own tools, you may search.")
+
+After viewing the three delivered tests, the owner picked test 1 and added the standing directive. Exact owner replies:
+
+> chain-test-1-map-flow.mp4 بهتر از موارد دیگه بودن.
+
+> من از موشن‌گرافیک خیلی استقبال می‌کنم. اگر در ابزارهامون برای انتقال هر چه بهتر مفاهیم میتونیم از موشن‌گرافیک استفاده کنیم حتما استفاده کنیم.
+
+("chain-test-1-map-flow.mp4 was better than the others." / "I really welcome motion graphics. Wherever we can use motion graphics in our tools to convey concepts better, we must definitely use them.")
+
+Scope and effect:
+
+- **The tests.** Three ~10-second tests of the proposed replacement for the two-big-black-boxes chain treatment, all on the same Episode 4 beat ("The federal money flowed out into a first group of twenty-three state banks" — the pet banks, 1833) with the real narration audio: (1) **MAP FLOW** — a period U.S. map full-bleed with a slow push-in, gold paths drawing themselves out of Washington to state points, bank markers stamping in, and a counter ticking up to a hero "23 STATE BANKS"; (2) **LIVING PHOTO, SMALL CARDS** — the bank-building photo kept as the living scene, a slim lower-third strip and a compact hero-number card; (3) **MINIMAL CHAIN** — the current design fixed: small pill nodes appearing one at a time, a gold line drawing itself between them, one consistent text size in every node. Delivered as prerelease `test-chain-design-20261120-01` in mojeroshd/Studio (each exactly 10.0 s, 960×540 @ 30 fps, verified by re-download + SHA-256).
+- **Decision: test 1, MAP FLOW, is the standard.** From Episode 5 onward, chain/flow beats are treated by SHOWING the flow — animated gold path, counting numbers, markers, hero numbers — not by static text boxes over a dimmed photo. The tests were built entirely from the existing approved inventory (Remotion 4.0.534 and the Studio clone's machinery; path-draw, counter and stamp-in are plain Remotion/SVG): no external template was needed, so none was searched for, downloaded or bought. The only external asset is the map image itself — S. Augustus Mitchell / J. H. Young, *A New Map of the United States* (1835), public domain, fetched from Wikimedia Commons under the RUNBOOK recipe.
+- **Episode 4 is unchanged.** Episode 4 keeps the current two-box chain design it was produced with; this standard takes effect from Episode 5.
+- **Standing motion-graphics directive.** Wherever motion graphics convey a concept better, the pipeline must use motion graphics; static boxes or still photos are never the default when the concept can be shown moving. The directive is stated generally — it covers concept transfer across an episode, not only chain/flow beats.
+
+Relation to earlier entries: this builds on the quality-tools adoption (2026-11-19 — Remotion packages approved and exercised) and changes no rule text; the treatment standard applies at Gate 4 scene design from Episode 5 onward.
