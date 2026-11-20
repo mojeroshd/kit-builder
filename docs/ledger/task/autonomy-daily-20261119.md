@@ -1,0 +1,34 @@
+# Task ledger — Recording the full-autonomy daily-production directive (2026-11-19)
+
+Authorization: owner directive in the main Muse on 2026-11-19 (20:38 CST) — produce and publish 1 video per day automatically, with no owner approvals except sensitive cases (deleting a video, the channel, or GitHub repos; blockers unsolvable even after searching), and move pre-publication content QC the agent cannot do itself to free Gemini API multimodal review per episode. This task is the RECORDING of that directive only: no pipeline code changed, no production work started.
+
+## Environment
+
+- Kit root `~/workspace/studio-work/kit-builder`; GitHub auth via `~/workspace/studio-work/gh-env.sh` + `gh auth setup-git` before git operations; `git pull` on main first (main was `b1a14a5`).
+- `scripts/bootstrap_sandbox.py` FAILS in this VM (`/data` does not exist) — the known environment quirk recorded in the E4 and record-experiences ledgers; the suite criterion is branch vs main under identical conditions.
+- Branch: `task/autonomy-daily-20261119` from kit main `b1a14a5`.
+- The pre-existing untracked directory `TimeLedger_CHANNEL/` is not part of this task and appears in no commit.
+
+## What was recorded
+
+- `docs/DECISIONS.md`, new entry "2026-11-19 — Full autonomy: one video per day, produced and published without per-stage owner approvals", with the owner's exact text and translation. Scope recorded:
+  1. Daily autonomous production + scheduled publication under the established model (private upload, `publishAt` next free daily slot, 16:00 America/New_York, 1 video/day); the E4 episode-scoped delegation is generalized to every episode.
+  2. Per-stage owner approvals retired; the stage gates remain as internal quality checks the agent must still pass and record in the episode-state record.
+  3. Owner approval remains required ONLY for: deleting a video, deleting the channel, deleting GitHub repositories, and blockers unsolvable after genuine search (L349).
+  4. Pre-publication QC the agent cannot do itself (watching/listening to renders) moves to Gemini API multimodal review per episode (research, narration, audio, image/video); the owner offers free API access (a key is already on file in the protected directory); the adoption verdict is to be recorded in DECISIONS when the research lands.
+  5. Standing technical exception: the weekly OAuth consent (Testing-mode refresh token) still needs one owner consent + code per upload week — a technical necessity, not an approval gate.
+
+## Conflicts flagged in the DECISIONS entry (not reconciled)
+
+Per the task instruction, conflicting rule text was flagged, not rewritten:
+
+- Kit `docs/RULES.md` **C16** — five owner gates defined as owner approvals.
+- Kit `docs/RULES.md` **C06** — stop conditions tied to the C16 gates.
+- Kit `docs/RULES.md` **C17** exception and **S29** — full private render only with the owner's explicit permission; full-video acceptance a separate owner decision at gate 4.
+- DECISIONS "Scheduled publication replaces the draft-only model" (2026-11-19) — "the owner's acceptance still precedes every upload", superseded in effect; the scheduling model stands.
+- Studio repo `lean-render/README.md` (scoped render approval; owner's acceptance of samples before any full-length render; "Do not add gates or infer approval") and Studio `AGENTS.md` ("Keep S50 and scoped approvals intact") — Studio-side wording flagged for the same reconciliation pass; not touched by this task.
+- Mechanical boundary noted (limit, not a conflict): v3.1 witness receipts validate exact standalone owner tokens; the directive is free text and is not such a token, and no owner reply may be fabricated (E3/E4 precedent). Token-reserved stages remain a stop-and-record boundary until the pipeline is deliberately changed.
+
+## Tests
+
+(To be filled with the branch-vs-main comparison before merge.)
