@@ -23,9 +23,9 @@
     "voice": {
       "artifact": "voice.md",
       "date": "2026-11-20",
-      "recorded_by": "Agent (E6, owner full autonomy)",
-      "sha256": "67a398d703f5c5b89aa19dbd1bae4510b940811fdf2feb39a90e14ad78a0d888"
+      "recorded_by": "Agent (E6 flat redo, owner ruling 2026-11-20)",
+      "sha256": "48d93fe1dd94cc1f0bd00717456289c04b2d3be8f448992125c65587a78d678d"
     }
   },
-  "state_sha256": "2f659ccabb9d4b09a44372683832ad364a0d78a435b3e54f14dd5ed28d5b9b69"
+  "state_sha256": "bc60b9edcfaf3d36d58520dd65fb65565eddf8c58d8931a8a249aa2d31ccfffc"
 }

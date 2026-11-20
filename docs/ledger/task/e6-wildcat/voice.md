@@ -107,3 +107,89 @@ hash-bound topic artifact and is not appended to). Working files —
 direction spec, per-section WAVs, stitch record, ASR reports and clip
 checks, and the TTS journal with the one 429 post-mortem — are kept at
 ~/workspace/studio-work/runtime/e6/voice/.
+
+## Flat redo (owner ruling 2026-11-20)
+
+The owner watched E5 in full and rejected per-section voice direction:
+differently styled sections create audible seams at the boundaries
+("voice direction is terrible"). New rule: ONE flat, consistent delivery
+per episode — the single style "Investigative, conversational" for all
+ten sections, the locked text byte-identical, the same 7 inline
+<short pause> tags, the same pre-planned sentence cut points. The
+directed master (633.48 s, SHA 896374ed...) is preserved on disk as
+narration_master_directed.wav and must NOT ship; the flat master below
+replaces it.
+
+Flat sections (all verified under the same two-pass standard; accepted
+takes in runtime sections-flat/):
+
+| Beat | Duration | SHA-256 (first 12) | Notes |
+|---|---|---|---|
+| B1 | 48.04 s | b64a8b9a032b | flat1; tokenization noise only |
+| B2 | 48.70 s | 70b519af1514 | flat1 + sentence-1 splice fix (below) |
+| B3 | 47.04 s | 34eadbc0b25d | flat1; number forms only |
+| B4 | 52.52 s | b79a1d6c898d | flat1 + sentence-4 fragment-split repair (below) |
+| B5 | 54.24 s | 50e0518fc193 | flat1; number form only |
+| B6 | 55.90 s | f5c750db316b | flat1 + sentence-5 splice fix (below) |
+| B7 | 43.72 s | 853626bc2240 | flat1; jitter pairs only |
+| B8 | 61.00 s | d9d71114ffd1 | flat1; number forms, values exact |
+| B9 | 43.84 s | 9184ee4278a8 | flat1; number forms + tokenization |
+| B10 | 96.72 s | 7c2424afabd5 | flat1; locked "is" heard as "it's" (contraction equivalence) |
+
+**FLAT MASTER: narration_master.wav — 551.72 s, SHA-256
+7824585ba88dfd4d20b58a4823d941e2cba8ddb381e474e80c3a3532874e1d84**
+(24 kHz mono; simple concatenation, gap 0). Listening MP3 at
+~/workspace/your_files/e6-wildcat-narration-audio.mp3 now carries the
+flat master.
+
+Sentence-level fixes:
+- B2 sentence 1: flat1 spoke "with THE killing" for locked "with A
+  killing". A sentence-1 unit was generated, verified 100.00% clean,
+  spliced at the pre-planned boundary, and the spliced section
+  re-verified in full (clip hears "with a killing").
+- B6 sentence 5: flat1 spoke "borrowed dollars OR paid in" for locked
+  "WERE paid in" (full-section pass + two clips). A sentence-5 unit was
+  generated on the newest key, verified (only number-form renderings of
+  5,000 / 15,000, values exact; "were" present), spliced at the
+  silencedetect pause midpoints, and the spliced section re-verified in
+  full — zero genuine deviations.
+- B4 sentence 4 — DETERMINISTIC DROP, diagnosed and repaired: the word
+  "dollars" in "carrying nearly four million dollars of nominal capital"
+  was omitted in SIX independent generations (directed section take,
+  flat section take, two flat sentence-unit takes, a clause-only take,
+  and a fragment ending on the word) — word timings showed "million"
+  immediately followed by "of" with zero gap; even the directed master's
+  B4 lacks the word (it passed the directed adjudication unnoticed).
+  Plain re-rolls are futile. Repair: fragment split BEFORE the word —
+  fragment A (sentence 4 up to "...four million") joined to fragment C
+  ("dollars of nominal capital.", verified 100.00%, "dollars" spoken as
+  the fragment's first word at full energy). The assembled sentence was
+  verified, spliced into B4 at the pause midpoints, and the section
+  re-verified in full. One recognizer artifact along the way: one
+  full-section pass hallucinated a second "dollars" from the decay tail
+  of "million"; an RMS profile proved no second articulation exists
+  (tail ~30 dB below speech), and the tail was trimmed in the final
+  splice.
+
+Full-master ASR adjudication (flat): strict 1,401/1,484 = 94.41%.
+Classified — number forms (all values exact), compound tokenization
+(tenpenny / brandnew / noteholders), the capital/capitol homophone, 8
+insert/delete jitter pairs, and three loci resolved by targeted clips
+plus acoustic profiles: B4 "dollars" (present exactly once — 4 clips +
+energy profile), B6 "paper" not "papers" (no /z/ frication segment
+before "standing"; the pre-/st/ segment is the voiced /r/), B7 "at" not
+"in" (a ~50 ms stop-closure silence gap before "bank", incompatible
+with a nasal-final "in"). **Genuine deviations remaining: ZERO.
+Adjudicated adjusted coverage: 100%.** (Detail: runtime
+asr-report-flat.json, asr-classification-flat output,
+asr-adjudication-flat.json.)
+
+Quota / keys: there are now FOUR distinct Gemini projects — A
+(API-Gemini.txt and API-Gemini-2.txt are the same key), B
+(API-Gemini-3.txt), C (API-Gemini-4.txt), and D (API-Gemini-5.txt,
+supplied by the owner during this redo; byte-distinct from all others,
+classic AIza form, TTS probe passed, saved mode 0600). The B6/B4 fixes
+and the probe used 6 of project D's 10 daily requests. Projects A/B/C
+were capped during the redo and reopen Sat 2026-11-21 ~07:55-08:04 UTC.
+The directed-era quota note above ("two effective projects") is
+superseded by this paragraph.
