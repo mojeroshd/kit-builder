@@ -58,5 +58,15 @@ replaced; no parallel system built.
 
 ## Results
 
-- Commit hashes: recorded in the DECISIONS entry's test line and the merge
-  report to the main agent (this ledger is merged with the change itself).
+- Commits: c0879dd (gate enforcement), 3e210dd (checklist + DECISIONS +
+  pointer + this ledger), 5dd29b0 (RUNBOOK reword).
+- Full default acceptance (`TOOLCHAIN/run.py test`), same-environment
+  comparison against a pristine origin/main worktree: baseline ran 769,
+  failures 2, errors 62, suites 28/38; this branch ran 769, failures 1,
+  errors 62, suites 29/38. The only suite-level difference is
+  test_rules_docs (1 failure → 0, the fixed cap-literal line). The 62 errors
+  are identical in both runs — pre-existing in this VM (no /data workspace;
+  the front suites expect it) and untouched by this change. The touched-area
+  suites are green standalone: test_episode_state 26/26,
+  test_rules_docs 12/12, test_publication_step 35/35,
+  test_stage_preflight 21/21.
