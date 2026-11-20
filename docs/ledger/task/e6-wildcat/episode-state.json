@@ -1,0 +1,25 @@
+{
+  "episode": "e6-wildcat",
+  "schema": "timeledger.episode-state.v1",
+  "stages": {
+    "comparison": {
+      "artifact": "comparison.md",
+      "date": "2026-11-20",
+      "recorded_by": "Agent (E6, owner full autonomy)",
+      "sha256": "6b132ec27727df4eb9bca563e384443e203ea9bf92a9db8ebfffb9fe8d01ffa6"
+    },
+    "text_lock": {
+      "artifact": "narration.md",
+      "date": "2026-11-20",
+      "recorded_by": "Agent (E6, owner full autonomy)",
+      "sha256": "78cd394e59cc520958c099c8be89c28a44f6e8067124739265450f7ffbf34c70"
+    },
+    "topic": {
+      "artifact": "00_PLAN.md",
+      "date": "2026-11-20",
+      "recorded_by": "Agent (E6, owner full autonomy)",
+      "sha256": "96e6cea34d63d345ae1de3c646f0400e422a66d73c8c4357c4042c6e43754b08"
+    }
+  },
+  "state_sha256": "e6df612e7ec3a38f37e185b612552ad65626f8a6f1f980a6d3296b9d6612eda1"
+}
