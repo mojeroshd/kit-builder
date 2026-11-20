@@ -921,6 +921,62 @@ Scope and effect:
 
 Relation to earlier entries: this executes the 2026-11-19 full-autonomy entry as refined on 2026-11-20 and the 2026-11-19 story-craft review-sheet rule; it changes no rule text. Titles and thumbnail prompts for the episode were delivered to the owner with the run's report (thumbnail priority rule: the owner's own Nano Banana creations take priority; the prompts follow his prompt rules).
 
+## 2026-11-20 — Gate rules reconciled with the full-autonomy directive: owner gates become internal checks
+
+Source: the reconciliation pass deferred by the 2026-11-19 full-autonomy entry ("Conflicts flagged — recorded here, NOT reconciled by this entry ... until a separate reconciliation pass"). Authority: the owner's full-autonomy directive (2026-11-19, 20:38 CST) and its 2026-11-20 refinement (production uncapped; publication capped at one video per day in the 16:00 America/New_York scheduled slot). Doc-only pass over kit-builder and Studio; no pipeline code changed, and no technical quality gate (verification, read-back, no-repeat, sourcing) was weakened — those checks keep their full force and are executed and recorded by the agent.
+
+Scope and effect — every conflicting passage was rewritten to the directive: owner-approval gates become internal quality checks the agent runs and records; owner approval survives only for the sensitive list (deleting a video, the channel or a GitHub repository; a blocker unsolvable after genuine search); the publication cap stays explicit.
+
+Kit `docs/RULES.md`:
+
+- **C16** — rewritten: the five gates (topic choice with research brief, Text Lock, listening acceptance, video review acceptance, final package acceptance) are internal quality checks, not owner approvals; the agent runs each, passes it on evidence and records the result in the episode-state record and this register. The rule now also states the pace (production uncapped; publication capped at one video per day, 16:00 America/New_York), the sensitive list, and the witness boundary: gate receipts are recorded by the agent, and where a legacy mechanism still demands an owner witness token the agent stops at that mechanism and records the boundary — never fabricating or re-interpreting an owner message.
+- **C06** — the stop set is now the C16 sensitive list plus an unrecoverable external API/auth failure (401/403/429); the five-owner-gate stop is removed.
+- **C17** — the full-render exception is now a boundary: a full private render runs only after the internal gate-4 checks pass (the recorded scene sample verified against the episode state), and the agent's recorded full-video check at gate 4 replaces any separate owner acceptance; no owner permission is sought.
+- **S29** — the same replacement for the full native-resolution render: internal gate-4 checks; no owner permission, no separate owner acceptance of the full video.
+- **A05** — the main-agent stop list names the C16 sensitive list instead of "a new owner approval, or an irreversible or public action"; scheduled publication within the daily cap is explicitly not a stop.
+- **A15** — the criterion after a rendered test video is now the agent's recorded review against the full channel rubric (A08) and the machine QC; the 2026-11-08 owner-verdict criterion is superseded. A volunteered owner verdict is still recorded in this register and applied to the next Studio work, but no stage waits for it; the S50 (2) template brake is unchanged.
+- **C38** — the closing sentence now limits owner approval to the C16 sensitive list (it previously named content and taste decisions, public publication and irreversible actions); production content and taste decisions are the agent's internal gate checks, and scheduled publication within the daily cap is authorized.
+- **K06** — "listening acceptance" before handoff export is now the recorded internal listening check (alignment verification and machine review of the audio); the Text Lock precondition and the synthesis caps are unchanged.
+- **K25** — the competitor comparison remains mandatory before any Text Lock; the former "before owner text-approval presentation" precondition is removed.
+
+Kit `docs/RUNBOOK.md`:
+
+- Full-render paragraph (chunked path): "(only with the owner's explicit permission, C17/S29)" → an internal gate-4 check under the full-autonomy directive, no owner permission.
+- Gate 2 view: "Independent B review and Text Lock remain actual owner decisions" → recorded internal gate decisions, not owner approvals.
+- Gate 4 view: the sample-approval / explicit-permission / separate-acceptance sentence → the internal gate-4 formulation (recorded scene sample verified against the episode state; the agent's recorded full-video check replaces separate owner acceptance).
+- Gate 5 view: "without bypassing actual owner gates" → "without bypassing the internal gate checks".
+
+Kit `docs/CHANNEL.md`:
+
+- Operations paragraph: "one full native 1920x1080 render only after owner approval" → only after the internal gate-4 checks pass (no owner approval; C16/S29).
+
+Studio `lean-render/README.md`:
+
+- "One render round" intro: "before owner gates; its doctor view is diagnostic, not consent" → "before the gate checks; its doctor view is diagnostic, not a gate pass".
+- Step 1: "the current scoped approvals" → "the current recorded gate state".
+- Step 3: "obtain scoped render approval ... a full private render runs only with the owner's explicit permission, and full-video acceptance is a separate owner decision ... Do not add gates or infer approval" → pass the internal gate checks; a full private render runs on the passed internal gate-4 checks and full-video acceptance is the agent's recorded internal check; "Do not add gates" retained.
+- Step 4: "only when separately authorized, deliver the complete private release" → "when the internal checks pass, deliver the complete private release".
+- Layout-geometry note: "owner review" → "the recorded review" (planning never substitutes for the recorded review).
+- Full-stage dry run: "Before samples are shown to the owner" → "Before samples are reviewed" (the full-stage requirement itself is unchanged).
+- "Chunked full render" opening: the explicit-permission / sample-approval / separate-decision sentence → the internal gate-4 formulation; the episode-state stage-gate paragraph after it is unchanged (a technical evidence gate).
+- Chunked path step 6: "for the owner's separate full-video acceptance decision" → the agent records the internal full-video check and proceeds to the scheduled upload under the daily publication cap.
+- "Owner review method" section (heading kept — Studio `AGENTS.md` anchors to it): the owner-acceptance sentences → the agent reviews the three samples against the rubric and machine QC and records the result before any full-length render; a volunteered owner verdict is recorded and applied but never awaited. The 2026-11-12 standing decision on sample format (three 20-second samples) is unchanged.
+
+Studio `AGENTS.md`:
+
+- "Keep S50 and scoped approvals intact" → "Keep S50 and the internal gate checks intact"; the pre-1080p pointer now describes the agent's recorded review of the three samples.
+
+Left unchanged, deliberately:
+
+- This register's historical lines — the 2026-11-19 entry "Scheduled publication replaces the draft-only model" ("the owner's acceptance still precedes every upload") and the earlier draft-only entry ("Publication is always the owner's own action in YouTube Studio; this decision never authorizes the agent to publish") — are records of what was decided at the time. This register is append-only (C43) and supersession is recorded, not rewritten; the 2026-11-19 autonomy entry already recorded the scheduling line's supersession. The active wording is C16 as reconciled here: no owner acceptance precedes an upload.
+- **C42** (backlog work "starts only after the owner's yes") governs whether off-roadmap work may start — a scope decision, not a per-stage production approval or an upload precondition; the directive does not clearly supersede it, so its text stands.
+- The RUNBOOK's v3.1 witness and `front consent` mechanics, and the comment-collection scoped grants (including "fresh owner approval for that exact run" for the uncleared fallback route — a phrase the documentation tests assert), describe pipeline code and a policy-risk route, not episode stage gates. Under the 2026-11-19 entry's mechanical boundary they remain stop-and-record boundaries until the pipeline itself is deliberately changed; this pass changes no code.
+- **S50 (1)** ("adding any other check requires the owner's explicit approval") governs changes to the closed check list — rule governance, not a production stage. **C29** and **K02** restore mechanics re-record already-recorded gate results without stopping and require no new owner message. **C35** governs rule adoption. None of these makes an owner message a precondition for a production stage or an upload, so none was rewritten.
+- `docs/ADVISOR_HANDOFF.md` is a dated status snapshot that defers to `docs/RULES.md` rather than stating gate rules; its historical narrative (1987/2008 route tests) is preserved. Studio `docs/CATALOG.md` owner-verdict rows are the C43 verdict register — historical records, not standing gates — and are likewise preserved.
+
+Tests: no test encoded an old conflicting rule, so no test was changed. Kit `TOOLCHAIN/tests/test_rules_docs.py` passes in full (12 tests) with these rewrites — its asserted phrases (the S50 clauses, the CHANNEL.md direction phrases, the cap literals, the comment-collection safeguards) are untouched. Studio has no documentation test; a grep of its code and tests confirms nothing asserts the replaced approval strings.
+
+Relation to earlier entries: this executes the reconciliation deferred by the 2026-11-19 full-autonomy entry, applying that directive as refined on 2026-11-20 to every passage it flagged (C16, C06, C17, S29, the Studio gate wording, the owner-acceptance-before-upload line) and to the siblings found by grep (A05, A15, C38, K06, K25, the RUNBOOK gate views, CHANNEL.md operations, the Studio lean-render README and AGENTS.md). Where this entry and an older rule text disagree, this entry and the reconciled rules govern.
 ## 2026-11-20 — Gemini machine QC built and validated on E3's five defects (gate passed with stated limits)
 
 Source: agent execution on 2026-11-20 under the full-autonomy directive and the adoption entry "Gemini multimodal QC adopted" (2026-11-19, above), which required the QC to prove itself on Episode 3's five owner-caught defects before being trusted. Full evidence: `docs/ledger/task/gemini-qc-validation-20261120.md`.
