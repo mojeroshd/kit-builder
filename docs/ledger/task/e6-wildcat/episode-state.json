@@ -8,6 +8,12 @@
       "recorded_by": "Agent (E6, owner full autonomy)",
       "sha256": "6b132ec27727df4eb9bca563e384443e203ea9bf92a9db8ebfffb9fe8d01ffa6"
     },
+    "scene_sample": {
+      "artifact": "scene-sample-record.json",
+      "date": "2026-11-20",
+      "recorded_by": "Agent (E6 Stage 3a+3b, owner full autonomy)",
+      "sha256": "e44605150d4db79731a1b8a9d01641a6e530c07c1511fad5c075d8ff15713176"
+    },
     "text_lock": {
       "artifact": "narration.md",
       "date": "2026-11-20",
@@ -27,5 +33,5 @@
       "sha256": "67a398d703f5c5b89aa19dbd1bae4510b940811fdf2feb39a90e14ad78a0d888"
     }
   },
-  "state_sha256": "2f659ccabb9d4b09a44372683832ad364a0d78a435b3e54f14dd5ed28d5b9b69"
+  "state_sha256": "d903d6719db63d61dc0c756ae543a0941f1451f3454153975c4a5b221081ee69"
 }

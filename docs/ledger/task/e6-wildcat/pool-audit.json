@@ -1,0 +1,34 @@
+{
+ "pool_files": 106,
+ "unique_sha256": 106,
+ "duplicate_sha256": [],
+ "near_duplicate_pairs_le6": [
+  [
+   "bd-b10c1-question-slate.jpg",
+   "ps-b7c4-felch-commissioner.jpg",
+   0
+  ],
+  [
+   "bd-b3c11-name-card.jpg",
+   "ps-b3c5-signed-bonds.jpg",
+   5
+  ]
+ ],
+ "pass": true,
+ "adjudications": [
+  {
+   "pair": [
+    "bd-b10c1-question-slate.jpg",
+    "ps-b7c4-felch-commissioner.jpg"
+   ],
+   "verdict": "FALSE POSITIVE \u2014 both are generated procedural plates with different base colours (dark slate #26282e vs light parchment #c6b28e); 16x16 phash collapses on near-uniform textures. Visually unrelated."
+  },
+  {
+   "pair": [
+    "bd-b3c11-name-card.jpg",
+    "ps-b3c5-signed-bonds.jpg"
+   ],
+   "verdict": "FALSE POSITIVE \u2014 a Commons photograph of a brass factory nameplate vs a generated green-baize plate; different subjects, different sources, coincidental phash proximity at distance 5."
+  }
+ ]
+}

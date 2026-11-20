@@ -1,0 +1,9 @@
+{
+ "pass": "stills",
+ "model": "gemini-3.5-flash-lite",
+ "requests_used": 1,
+ "result": "7 of 8 stills clean; 1 finding on 07-band-traffic (band allegedly overflows into the right margin and covers lines beyond the quoted sentence)",
+ "adjudication": "NOT A DEFECT. The B6_C8 narration cue quotes the passage continuously: \"...was an ordinary traffic, and the same money, set in motion a number of times, did duty in a number of institutions. Specie certificates, verified by oath, were everywhere exhibited.\" The band covers exactly those lines (verified on the full-res rendered frame, qc/proof-8-crop.jpg). The next line begins with the single spill word \"exhibited\" followed by unquoted text; banding it would cover mostly unquoted lines \u2014 the worse violation of the tightened rule. The band right edge follows the djvu line boxes of the justified text block.",
+ "video_pass": "HTTP 503 from the provider (high demand) on the single permitted attempt; 0 requests consumed; standing follow-up, does not block (same pattern as E5).",
+ "budget": "2 of 4 planned requests used (1 stills + 1 video attempt); hard cap 5 respected."
+}
