@@ -857,3 +857,19 @@ Scope and effect:
 - **Applies from Episode 5.** Episode 4 is unchanged: its voice was produced with the flat style and its design stays as produced.
 
 Relation to earlier entries: this extends the 2026-11-20 five-levers approval directly above with four more approved levers and binds lever 8 to the documented AI Studio speech-generation controls; it builds on the broadened motion-graphics/typography directive and the map-flow standard (2026-11-20) and the quality-tools adoption (2026-11-19); it changes no rule text.
+
+## 2026-11-20 — Full-autonomy refinement: production uncapped (build a buffer), publication capped at 1 video per day
+
+Source: owner reply in the main Muse on 2026-11-20 (America/Chicago), refining the full-autonomy directive recorded on 2026-11-19. The owner separated the production pace from the publication pace. Exact owner reply:
+
+> هر روز محدودیتی در تولید محتوا نداری. یعنی میتونی بیشتر از ۱ اپیزود تولید کنی که همیشه از برنامه جلو باشیم. اما روزانه حداکثر ۱ ویدیو در کانال یوتیوب باید پابلیش بشه.
+
+("You have no daily limit on content production. That means you can produce more than one episode so we are always ahead of schedule. But at most 1 video per day must be published on the YouTube channel.")
+
+Scope and effect:
+
+- **Production is uncapped.** The 2026-11-19 autonomy entry set one pace — one video per day — for production and publication together. That limit no longer applies to production: the agent may, and should, produce more than one episode per day whenever capacity allows, so the channel always stays ahead of schedule with a buffer of finished episodes waiting for their publication slots.
+- **Publication stays capped at a maximum of 1 video per day.** The cap is a hard limit on the YouTube channel: at most one video per day is published, in the established model — private upload, publishAt set to the next free daily slot at 16:00 America/New_York. A finished buffer never justifies publishing a second video on the same day.
+- **The rest of the 2026-11-19 directive stands unchanged.** Production and publication still run with no per-stage owner approvals — the agent decides topic, research, narration, voice, scenes, render, package and scheduled upload itself — and the owner's approval is still required for the same sensitive cases only: deleting a video, the channel, or GitHub repos, and problems that stay unsolvable even after genuine searching.
+
+Relation to earlier entries: this refines the 2026-11-19 entry "Full autonomy: one video per day, produced and published without per-stage owner approvals" — only the production pace is uncapped; the publication cap of 1 video per day and every other part of that directive remain exactly as recorded. It changes no rule text.
