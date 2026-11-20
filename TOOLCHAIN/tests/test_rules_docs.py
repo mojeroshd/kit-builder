@@ -53,6 +53,7 @@ CLASSIFICATION = {
     'docs/LEGACY_STUDIO_TESTS.md': ('history', 'historical legacy inventory'),
     'docs/PHASE1_ISOLATION_REPORT.md': ('history', 'historical investigation'),
     'docs/RULES.md': ('rules', 'canonical active rules'),
+    'docs/STAGE_RULES.md': ('rules', 'stage hard-rules checklists'),
     'docs/RUNBOOK.md': ('active', 'episode operations'),
     'docs/STUDIO_TEST_DEPENDENCIES.md': ('history', 'historical investigation'),
     'docs/agent-skills/kit-builder-agent-SKILL.md': ('pointer', 'Kit Builder skill'),

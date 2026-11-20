@@ -1,0 +1,99 @@
+# Stage hard rules — the operational checklists
+
+> Operational copy, not a new source of rules. The canonical text of every
+> rule below is its cited source; this file states no rule of its own. Where
+> this file and a source disagree, the source governs and this file is the
+> defect (docs/RULES.md, C38). Adopted by owner decision, 2026-11-20
+> (docs/DECISIONS.md): the scattered standing rules are consolidated here as
+> one short checklist per production stage, the machine-checkable rules are
+> enforced by the episode-state gate, and production runs through that
+> system only — no side scripts bypassing the plan/gate machinery.
+
+How enforcement works:
+
+- `[machine]` — the episode-state gate reads the value from the stage's own
+  record entry and fails closed (`scripts/episode_state.py`, core
+  `TOOLCHAIN/SYSTEM/scripts/python/episode_state.py`).
+- `[attestation]` — not machine-checkable; the stage record must carry one
+  attestation line per rule (`done`, or `na` with a reason), and the gate
+  fails closed on a missing, extra or unexplained line.
+- Records created before 2026-11-20 carry no stage-rules marker and are
+  grandfathered: their stages verify on existence and integrity only.
+- Rule ids (T, M, X, V, D, F, P) are local to this file and exist so the
+  gate and the record can name a rule in one token.
+
+Cross-stage rules, enforced by the state-record mechanics themselves rather
+than by attestation: read the recorded lessons, decisions and rules for a
+stage before designing any method for it (docs/DECISIONS.md, 2026-11-20);
+record every stage in the episode's one hash-bound `episode-state.json` —
+work without the record is off-pipeline and invalid (AGENTS.md); run the
+five gates as recorded internal checks and seek owner approval only for the
+sensitive list — deleting a video, the channel or a GitHub repository, or a
+blocker unsolvable after genuine search (docs/RULES.md, C16); stop on an
+HTTP 401/403/429 provider error and report the verbatim message
+(docs/RULES.md, C18).
+
+## Topic (state stage: topic)
+
+- T1 — Pick a source-backed investigative money-history topic whose documented US connection is central, not peripheral. [attestation] Source: docs/RULES.md [K23]; docs/CHANNEL.md.
+- T2 — Open the claim ledger with the brief: give every claim its source quotation, document and page; record unsupported claims as gaps. [attestation] Source: docs/RULES.md [K03].
+- T3 — Label every input's origin honestly (`native_collection`, `owner_supplied`, `gemini_youtube_url`); never present an owner-supplied input as native. [attestation] Source: docs/RULES.md [K04].
+- T4 — Preserve exact source entity names and roles; where sources conflict, record a gap instead of silently choosing. [attestation] Source: docs/RULES.md [K19].
+
+## Comparison (state stage: comparison)
+
+- M1 — Fetch at most three competitor transcripts by agent retrieval and record origin, method, retrieval date and exact-file SHA-256 for each; involve the owner only when retrieval actually fails. [attestation] Source: docs/RULES.md [K25].
+- M2 — Record the comparison as content — covered angles, gaps, omissions, competitor errors and our truthful treatment difference; never treat titles or tone as the comparison. [attestation] Source: docs/RULES.md [K05].
+- M3 — Finish and record the comparison before any Text Lock is recorded. [attestation] Source: docs/RULES.md [K25]; AGENTS.md (episode state record).
+
+## Text (state stage: text_lock)
+
+- X1 — Record the independent story-craft review sheet before the lock: eight items, each PASS or FAIL with quoted evidence from the script; a bare tick is invalid. [attestation] Source: docs/DECISIONS.md, 2026-11-19 (story-craft review sheet); TOOLCHAIN/RULES/story_craft.md.
+- X2 — Fix and re-review every FAIL and every independent-review watch item, or record an explicit waiver, before sealing the lock. [attestation] Source: docs/DECISIONS.md, 2026-11-19 (story-craft review sheet); docs/LESSONS.md, L353.
+- X3 — Map every claim and number in the narration to the claim ledger; allow only declared roundings, verified against the precise sourced value. [attestation] Source: docs/DECISIONS.md, 2026-11-19 (declared roundings, option B); TOOLCHAIN/RULES/story_craft.md, sheet item 8.
+- X4 — Bind a duration plan to the actual script; never stretch, pad or speed the narration to hit a duration target. [attestation] Source: TOOLCHAIN/RULES/story_craft.md (adaptive duration, v17).
+- X5 — Verify every verbatim quotation in the narration as an exact substring of its cited source. [attestation] Source: docs/RULES.md [K03] (source quotation for every claim; mechanical form proven in the Episode 6 Stage 1 record).
+
+## Voice (state stage: voice)
+
+- V1 — Synthesize the locked narration in at most two synthesis requests in total; never retry automatically. [machine] Source: docs/RULES.md [K06]; docs/CHANNEL.md; docs/DECISIONS.md, 2026-11-19 (E3 Gate 3 audio plan); TOOLCHAIN/RULES/owner-audio.md.
+- V2 — Deliver the whole episode in one flat, consistent voice style (a single style, or none); never vary style per section; allow only minimal inline bracket tags on individual words or sentences. [attestation] Source: docs/DECISIONS.md, 2026-11-20 (voice direction reversed); docs/LESSONS.md, L359.
+- V3 — Use Gemini TTS with the channel voice (Charon) and `groq_whisper` alignment as the default route; use owner-manual audio only as an explicit alternative, never as an automatic fallback. [attestation] Source: docs/RULES.md [K07]; TOOLCHAIN/RULES/owner-audio.md.
+- V4 — Bind the audio plan to the Text Lock receipt and to the request caps in code before any synthesis runs. [attestation] Source: docs/RULES.md [K06].
+- V5 — Run the internal listening check (alignment verification and machine review) plus a listen-through at every section join, and record both before handoff export; a clean transcript diff does not clear a seam. [attestation] Source: docs/RULES.md [K06]; docs/DECISIONS.md, 2026-11-20 (voice direction reversed); docs/LESSONS.md, L359.
+- V6 — Repair a proven misread with a sentence-level splice at a pre-planned cut point; never let ASR disagreement alone authorize resynthesis. [attestation] Source: docs/RULES.md [K22]; docs/LESSONS.md, L358.
+- V7 — Exclude ASR words with impossible timestamps from alignment, record each exclusion with its reason, and count excluded words as uncovered. [attestation] Source: docs/RULES.md [K26].
+
+## Scene design and samples (state stage: scene_sample)
+
+- D1 — Designate two or three hero moments in the design and give them disproportionate craft (parallax, atmosphere, full sound). [attestation] Source: docs/DECISIONS.md, 2026-11-20 (lever 10).
+- D2 — Carry the series motif: the period map returns and lights up the new region, and data appears in the consistent ledger card style. [attestation] Source: docs/DECISIONS.md, 2026-11-20 (lever 11).
+- D3 — Show chains and flows as map flow; never use the two-big-black-boxes chain treatment. [attestation] Source: docs/DECISIONS.md, 2026-11-20 (map-flow standard).
+- D4 — Use only licensed published content (PD, CC0, CC BY or CC BY-SA), period-accurate to about ten years, and never repeat an image within the episode. [attestation] Source: docs/RULES.md [S06].
+- D5 — Credit external archival evidence on screen on its own shot; never display a Source credit for owner-supplied atmosphere art; never use AI images of real people, of real places presented as real, or of documents. [attestation] Source: docs/RULES.md [S23]; docs/RULES.md [S06].
+- D6 — Hold every on-screen text fully revealed for at least its reading time: words ÷ 2.5 per second, with a floor of about 1.2 s. [attestation] Source: docs/DECISIONS.md, 2026-11-20 (text-hold minimum).
+- D7 — Highlight exactly the spoken words and lines, on body text only — never chapter titles, running headers or whole-section bands — and set typography over busy backgrounds on a backing plate. [attestation] Source: docs/DECISIONS.md, 2026-11-20 (highlight rule tightened); docs/LESSONS.md, L356.
+- D8 — Give each scene one explanatory job — initial state, meaningful action, readable payoff — with at least three labeled parts attached to the objects they name, understandable with the sound muted. [attestation] Source: docs/RULES.md [S25].
+- D9 — Plant the next episode's question in the final ~20 seconds. [attestation] Source: docs/DECISIONS.md, 2026-11-20 (lever 12).
+- D10 — Score the music to the story's tension arc from a written beat plan; never run one flat bed under the whole episode. [attestation] Source: docs/DECISIONS.md, 2026-11-20 (lever 13).
+- D11 — Open cold on the strongest moment or question inside the first 30 seconds, and keep every frame moving: animate data and concepts instead of showing static tables or stills where motion can carry them. [attestation] Source: docs/DECISIONS.md, 2026-11-20 (levers 1–9).
+- D12 — Stage the complete episode set once at sample time and run the full stage test set before the samples are reviewed; render three 20-second samples (beginning, middle, end) at 960x540 plus 1080p stills for text readability. [attestation] Source: docs/RUNBOOK.md (sample-time full-set staging); docs/CHANNEL.md (operations).
+
+## Full render (state stage: full_render)
+
+- F1 — Run the full render only after the internal gate-4 checks pass, with the recorded scene sample verified against the episode state. [attestation] Source: docs/RULES.md [C17]; docs/RULES.md [S29].
+- F2 — Route the render through the guarded render entry point only; install nothing and fetch nothing from the network during a render. [attestation] Source: docs/RULES.md [S38]; docs/RULES.md [S40].
+- F3 — Render in timeline chunks; verify, hash and upload each chunk to a private prerelease before the next begins, and join the chunks by stream-copy concatenation. [attestation] Source: docs/RUNBOOK.md (full render, chunked path).
+- F4 — Deliver the accepted bytes without re-encoding; keep the render deterministic. [attestation] Source: docs/RULES.md [S29]; docs/CHANNEL.md.
+- F5 — Keep the lean-path check list closed: add no check without the owner's explicit approval. [attestation] Source: docs/RULES.md [S50].
+- F6 — Review the moving video against the full channel rubric and the machine QC, and record that review; stills alone never pass this stage. [attestation] Source: docs/RULES.md [A15]; docs/RULES.md [S29].
+
+## Publication (state stage: final_package)
+
+- P1 — Upload as private with `publishAt` in the next free daily slot, 16:00 America/New_York; never upload directly as public, and publish at most one video per day. [attestation] Source: docs/RULES.md [C16]; docs/RUNBOOK.md (YouTube upload).
+- P2 — Verify with `channels.list` that the upload token sees Time And Ledger before any upload; never upload with a token bound to another channel. [attestation] Source: docs/RUNBOOK.md (OAuth picker rule); docs/LESSONS.md, L352.
+- P3 — Deliver captions as a separate `captions.srt`, never burned in, and verify the inserted captions track by read-back before claiming it exists. [attestation] Source: docs/RULES.md [S50]; docs/DECISIONS.md, 2026-11-10 (SRT in the publication package); docs/LESSONS.md, L351.
+- P4 — Ship exactly three distinct, truthful title and thumbnail pairings with one recommendation; each thumbnail is a genuine decodable JPG or PNG, 16:9, at least 1280×720 and at most 2,000,000 bytes, never artificially enlarged. [attestation] Source: docs/RULES.md [K24]; TOOLCHAIN/RULES/thumbnail-policy.md.
+- P5 — Run the Gemini machine QC as the pre-publication check inside its code-enforced request budget; on HTTP 429 stop with the partial report. [attestation] Source: docs/DECISIONS.md, 2026-11-20 (Gemini machine QC); docs/RUNBOOK.md (Gemini machine QC).
+- P6 — Publish verified handoffs as versioned private GitHub releases; never replace an existing release. [attestation] Source: docs/RULES.md [K09].
+- P7 — Set the video language and the title/description language to English in the upload metadata. [attestation] Source: TOOLCHAIN/SYSTEM/scripts/python/youtube_upload.py (built-in defaults, 2026-11-20).
