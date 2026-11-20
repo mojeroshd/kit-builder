@@ -1021,3 +1021,15 @@ Scope and effect:
 - **Highlight rule tightened.** Highlights cover exactly the words/lines the narration refers to at that moment, on body text only — never chapter titles, running headers, or whole-section bands. The owner still found violations in E5 after the first fix round, including a band over the statute's chapter-title lines (17 Stat. 424). This tightens L356: "exactly the narrated lines" now explicitly excludes titles, headers and section bands even when they sit inside the narrated passage's page region.
 
 Relation to earlier entries: this entry reverses the voice-direction half of the 2026-11-20 levers approvals (lever 8 as implemented per-section) while leaving the other levers intact; lever 13's scored music arc stands, keyed to the story's tension arc as written in the narration plan rather than to a per-section voice-style layer. It tightens L356 (highlights/backing plates) and partially supersedes L358 (voice-stage checklist point 1). The full record of the seam evidence is lesson L359.
+
+## 2026-11-20 — Read recorded experience first (owner standing rule)
+
+Source: owner directive in the main Muse on 2026-11-20 (America/Chicago), issued while correcting the agent's per-beat TTS section splitting. The two-request synthesis cap [K06] had been standing in writing all along — `docs/RULES.md` [K06], `docs/CHANNEL.md`, and the E3 Gate 3 audio plan — and the agent's section workflow diverged from it for E4–E6 because the recorded rule was never re-read before that workflow was designed. The owner's point: recording experience that is never used is worthless; the agent must first read the previous recorded experience, and only then design its own methods.
+
+Scope and effect:
+
+- **Read first, then design.** Before designing any method or workflow for a stage, the agent first reads the recorded lessons, decisions and rules for that stage: `docs/LESSONS.md`, `docs/DECISIONS.md`, `docs/RULES.md`, the stage's toolchain rules, and prior episode ledgers.
+- **Replacement must be explicit.** A new method may replace a recorded one only explicitly, with the reason recorded (in this register or the stage's ledger). Silent divergence from a recorded rule is a defect, as the [K06] case showed.
+- **Standing, all stages.** This applies to every stage and to delegated work: briefs given to subagents carry the same instruction.
+
+Relation to earlier entries: this generalizes the 2026-11-19 reuse ladder (AGENTS.md, code and tools) to methods and workflows. The triggering failure and its remedy are recorded as lesson L360. The rule is also stated in AGENTS.md's agent entry point, where future agents read before work.
