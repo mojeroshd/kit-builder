@@ -167,7 +167,7 @@ class OAuthHelperTests(unittest.TestCase):
     def test_auth_url_requests_offline_consent_and_both_scopes(self):
         url = up.build_auth_url({"client_id": "cid", "client_secret": "sec"})
         self.assertIn("access_type=offline", url)
-        self.assertIn("prompt=consent", url)
+        self.assertIn("prompt=consent+select_account", url)
         self.assertIn("youtube.upload", url)
         self.assertIn("youtube.force-ssl", url)
 

@@ -276,7 +276,7 @@ def build_auth_url(client, redirect_uri=DEFAULT_REDIRECT_URI):
         "response_type": "code",
         "scope": " ".join(SCOPES),
         "access_type": "offline",
-        "prompt": "consent",
+        "prompt": "consent select_account",
     }
     return AUTH_URL + "?" + urllib.parse.urlencode(params)
 
@@ -324,7 +324,7 @@ def exchange_code(client, code, token_out, redirect_uri=DEFAULT_REDIRECT_URI):
         "grant_type": "authorization_code",
     })
     if "refresh_token" not in token_data:
-        raise UploadError("Google returned no refresh_token; re-run consent with prompt=consent")
+        raise UploadError("Google returned no refresh_token; re-run consent with prompt=consent select_account")
     return save_token(token_out, token_data)
 
 
@@ -576,8 +576,9 @@ def cmd_download(args):
 def cmd_auth_url(args):
     client = load_client(args.client)
     print(build_auth_url(client, args.redirect_uri))
-    print("Open this link signed in as the channel's Google account, approve,")
-    print("then copy the full address-bar URL of the page that fails to load")
+    print("Open this link, and in Google's account chooser pick \"What's going on?\"")
+    print("FIRST, then the brand account \"Your Money Your Life\" (Time And Ledger);")
+    print("approve, then copy the full address-bar URL of the page that fails to load")
     print("(it contains code=...) and hand it back for auth-exchange.")
     return 0
 
