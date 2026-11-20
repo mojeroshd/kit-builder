@@ -94,6 +94,89 @@ journal; the fix was transport-only — a curl `send` injected into the
 kit's `groq_words` adapter, carrying the identical kit-built payload to
 the identical endpoint, kit parsing and SHA bindings unchanged.
 
+## Correction — B5/B7 re-roll COMPLETED (2026-11-20, later the same day)
+
+This section supersedes the B5 and B7 rows of the table above, the master
+line above, and the "Provider cap — pending follow-up" section, which is
+now CLOSED. The follow-up ran the same day instead of waiting for the
+reset: the owner supplied a second Gemini API key (classic AIza format),
+stored at `~/workspace/user/files/API-Gemini-2.txt` (location recorded
+only, never the value; the original `API-Gemini.txt` was not modified).
+A TTS probe on that key returned HTTP 200 at 2026-11-20 12:20 UTC, and
+the re-roll ran immediately on it. Identical locked text (direction tags
+included), identical per-section styles, voice Charon, model
+`gemini-3.8-flash-tts`, same route and stitch (gap 0).
+
+New accepted takes (the two rejected early-attempt takes in
+`runtime/e5/voice/takes-rejected/` were not reused):
+
+| Section | Take | Seconds | Bytes | SHA-256 |
+| --- | --- | ---: | ---: | --- |
+| B5 | reroll3 | 67.52 | 3,248,668 | `7ab46944eca88b995e05765960af4faf2c6f1dd65706a74d22c6e56950ac7ee6` |
+| B7 | reroll1 | 46.00 | 2,215,708 | `7239dce736263954dff1c43fd8c10e0bfcd702da7772c1349b608b74d3e0f20b` |
+
+Two-pass verification (Groq whisper-large-v3, full-section diff +
+independent clip passes):
+
+- B5: full-section deviations are number-form only. Independent clip
+  passes confirm ALL FOUR unstable loci clean: "deleted **coin**",
+  "Had the Mint's **door**", "Silver's price **slid**", "carried their
+  **bullion** to the Mint". The old 'on' deletion ("profit on every
+  dollar") is also gone.
+- B7: full-section deviations are name orthography (Cooke→Cook) and
+  number forms only. The independent opening clip hears "Onto this slow
+  squeeze, the panic dropped" exactly — the function-word defect is gone.
+
+New master: `narration_master.wav` — 613.24 s (10:13.2), 24 kHz mono
+PCM, 29,435,564 bytes, SHA-256
+`e9be25f17705151b2066ce64f706b7582232355ee91e6d9b67fc22d9c33d7534`.
+Section durations changed for Stage 3b boundary re-conform: B5 = 67.52 s
+(was 65.00), B7 = 46.00 s (was 43.36); all other sections are the
+byte-identical original takes. Listening MP3 regenerated (96 kbps) and
+replaced at `~/workspace/your_files/e5-1873-narration-audio.mp3`.
+
+Full-master ASR re-verification (chunk cache cleared first — the cache
+is keyed by chunk index only): strict 1,393/1,454 = 95.80%. Classified
+(number-form 37, name orthography 8, tokenization 2, jitter pairs 8) →
+mechanical adjusted 99.59%. The classifier's 4 residual entries
+(6 tokens) were each adjudicated with an independent clip pass on the
+new master; all four are ASR-side artifacts, not speech errors:
+
+- B2 "three hundred and seventy-one and a quarter" — clip hears "371
+  and a quarter grains of pure silver" (number form).
+- B3 "The dollar coin was **a** definition" — clip hears "was a
+  definition" exactly; the previously unconfirmed B3 single is resolved
+  CLEAN.
+- B7 "forty years **before**" — clip hears "40 years before" (the full
+  pass's insert/delete was alignment jitter).
+- B9 "when **the** bill arrived" — clip hears "when the bill arrived.
+  But politics, in the end, answered back." (the full pass had merged
+  the next sentence's "But").
+
+Genuine deviations remaining: ZERO. Adjudicated adjusted coverage:
+1,454/1,454 = 100%. The voice stage was re-recorded in
+`episode-state.json` against this amended file.
+
+### Lessons from the correction
+
+1. The Gemini TTS free-tier quota reopens GRADUALLY (rolling window):
+   a single successful probe call does NOT mean the daily cap has
+   reset. On 2026-11-20 a probe plus two generations succeeded on the
+   original key and the third request hit HTTP 429 ("retry in
+   19h44m16s"). Never treat one probe success as a full reset; budget
+   generations accordingly and keep the hard stop on 429.
+2. B5 of this episode has FOUR unstable TTS loci — "deleted coin",
+   "Mint's door", "bullion", "price slid" — and across four takes each
+   failed a different one. Rule: a re-rolled section is accepted only
+   when a full-section ASR diff AND an independent clip pass agree it
+   is clean at every known unstable locus.
+3. A second API key on a separate project is a working route around a
+   per-project daily cap (quotas bind to the project, not the key).
+   The key that unblocked this correction lives at
+   `~/workspace/user/files/API-Gemini-2.txt`. (The AQ-format key in
+   `API.txt` remains unusable — Google rejects it on every surface
+   with 401 ACCESS_TOKEN_TYPE_UNSUPPORTED.)
+
 ## Run-record note
 
 The episode ledger for this packet is the packet itself; this voice
