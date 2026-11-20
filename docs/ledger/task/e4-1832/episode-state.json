@@ -8,6 +8,12 @@
       "recorded_by": "Agent (E4, owner full delegation)",
       "sha256": "8cc5e2c55a974eaab77a92dfeedb2cb62ff1c49f97cc42dedf0de165f6fe9ec6"
     },
+    "full_render": {
+      "artifact": "full-render-record.json",
+      "date": "2026-11-20",
+      "recorded_by": "Agent (E4, owner full delegation)",
+      "sha256": "06be61e78dee643512b958b93c57fe632eacf647eebcc90ad4a26cb90f71f6cc"
+    },
     "scene_sample": {
       "artifact": "scene-sample-record.json",
       "date": "2026-11-19",
@@ -33,5 +39,5 @@
       "sha256": "9ca07716b1fb78f1ec83bdbf9d6bd82721049d40a3277d69d76bdc02f577e2bb"
     }
   },
-  "state_sha256": "02ecde84ac703a4dfce454678f579e371a612815a5e0218df35e8a159b1d23a7"
+  "state_sha256": "c1e2156ef1977f02048f14c18101beb9257e1c3c7f2c78d568e76ae3d572e6a1"
 }
