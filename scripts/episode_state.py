@@ -3,11 +3,22 @@
 
 Usage:
   episode_state.py record STATE STAGE ARTIFACT --by WHO [--date YYYY-MM-DD]
+      [--synthesis-requests N] [--attestations FILE]
   episode_state.py verify STATE TRANSITION   (text_lock|voice|full_render|final_package)
+  episode_state.py check STATE STAGE         (any stage; hard rules, docs/STAGE_RULES.md)
   episode_state.py status STATE
 Core logic: TOOLCHAIN/SYSTEM/scripts/python/episode_state.py.
+
+On a rules-bound record (created by this tooling), `record` fails
+closed unless the stage's hard rules are satisfied: the voice
+stage requires --synthesis-requests (at most 2, rule [K06]) and
+every stage requires --attestations, a JSON file holding one
+{"rule", "status"} entry per checklist rule of the stage
+(status "done", or "na" with a "reason"). Legacy records without
+the stage-rules marker are grandfathered and record as before.
 """
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -25,20 +36,37 @@ def main(argv=None):
     r.add_argument('artifact')
     r.add_argument('--by', required=True)
     r.add_argument('--date')
+    r.add_argument('--synthesis-requests', type=int)
+    r.add_argument('--attestations')
     v = sub.add_parser('verify')
     v.add_argument('state')
     v.add_argument('transition', choices=E.TRANSITIONS)
+    c = sub.add_parser('check')
+    c.add_argument('state')
+    c.add_argument('stage', choices=E.STAGES)
     s = sub.add_parser('status')
     s.add_argument('state')
     a = parser.parse_args(argv)
     try:
         if a.cmd == 'record':
-            rec = E.record_stage(a.state, a.stage, a.artifact, a.by, a.date)
+            checks = None
+            if a.synthesis_requests is not None:
+                checks = {'synthesis_requests': a.synthesis_requests}
+            attestations = None
+            if a.attestations is not None:
+                attestations = json.loads(
+                    Path(a.attestations).read_text(encoding='utf-8'))
+            rec = E.record_stage(a.state, a.stage, a.artifact, a.by, a.date,
+                                 checks=checks, attestations=attestations)
             print('Recorded stage ' + a.stage + ': ' + rec['stages'][a.stage]['sha256'])
         elif a.cmd == 'verify':
             prev = E.verify_previous(a.state, a.transition)
             print('Stage gate OK: ' + a.transition + ' may run; previous stage ' +
                   prev + ' is recorded and intact.')
+        elif a.cmd == 'check':
+            E.verify_stage(a.state, a.stage)
+            print('Stage rules OK: ' + a.stage +
+                  ' is recorded, intact and hard-rule clean.')
         else:
             for stage, state in E.status(a.state).items():
                 print(stage + ': ' + state)

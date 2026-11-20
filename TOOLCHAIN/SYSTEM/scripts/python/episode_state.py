@@ -19,6 +19,20 @@ episodes). Canonical form: the record without ``state_sha256``,
 JSON with sorted keys, two-space indent, UTF-8, trailing newline;
 ``state_sha256`` is the SHA-256 of that encoding. Artifact paths
 are relative to the record's directory and must stay inside it.
+
+Stage rules (owner decision, 2026-11-20): a record created by this
+tooling carries the top-level marker ``stage_rules`` and is
+*rules-bound*. Sealing or verifying a stage of a rules-bound
+record fails closed on the stage's hard rules
+(``docs/STAGE_RULES.md``): the machine-checkable rules are read
+from the stage entry itself (voice: ``checks.synthesis_requests``
+must be present and at most ``MAX_SYNTHESIS_REQUESTS`` — rule
+[K06]); every other hard rule of the stage must carry an
+attestation line in the entry (``attestations``: one entry per
+rule id in ``ATTESTATION_RULES``, status ``done``, or ``na`` with
+a non-empty reason). Records without the marker predate the
+system (E2–E5) and are grandfathered: their entries are checked
+for existence and integrity only, exactly as before.
 """
 import hashlib
 import json
@@ -34,6 +48,24 @@ PREVIOUS = {'comparison': 'topic', 'text_lock': 'comparison',
             'full_render': 'scene_sample', 'final_package': 'full_render'}
 TRANSITIONS = ('text_lock', 'voice', 'full_render', 'final_package')
 MAX_WALK = 6
+
+RULES_MARKER = 'stage-rules.v1'
+MAX_SYNTHESIS_REQUESTS = 2
+# Machine-checked hard rules per stage (docs/STAGE_RULES.md ids).
+MACHINE_RULES = {'voice': ('V1',)}
+# Attested hard rules per stage: every other hard rule of the stage.
+# This table mirrors docs/STAGE_RULES.md exactly; the episode-state
+# tests parse the document and fail if the two drift apart.
+ATTESTATION_RULES = {
+    'topic': ('T1', 'T2', 'T3', 'T4'),
+    'comparison': ('M1', 'M2', 'M3'),
+    'text_lock': ('X1', 'X2', 'X3', 'X4', 'X5'),
+    'voice': ('V2', 'V3', 'V4', 'V5', 'V6', 'V7'),
+    'scene_sample': ('D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'D8',
+                     'D9', 'D10', 'D11', 'D12'),
+    'full_render': ('F1', 'F2', 'F3', 'F4', 'F5', 'F6'),
+    'final_package': ('P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7'),
+}
 
 
 def _digest(b):
@@ -80,6 +112,93 @@ def stage_valid(record, base, stage):
     return p.is_file() and _digest(p.read_bytes()) == entry['sha256']
 
 
+def rules_bound(record):
+    return record.get('stage_rules') == RULES_MARKER
+
+
+def stage_rule_errors(record, stage, entry=None):
+    """Hard-rule violations of one stage entry (docs/STAGE_RULES.md).
+
+    Returns a list of human-readable violations. Legacy records
+    (no ``stage_rules`` marker) are grandfathered and always
+    return []. An absent entry is the caller's existence check,
+    not a rule violation, and also returns [].
+    """
+    if not rules_bound(record):
+        return []
+    if entry is None:
+        entry = record.get('stages', {}).get(stage)
+    if not entry:
+        return []
+    errors = []
+    if stage in MACHINE_RULES:
+        checks = entry.get('checks')
+        count = checks.get('synthesis_requests') if isinstance(checks, dict) else None
+        if not isinstance(count, int) or isinstance(count, bool):
+            errors.append(
+                "stage '" + stage + "' must carry checks.synthesis_requests "
+                '(the audio plan\'s synthesis-request count) in its record entry [K06]')
+        elif count < 0 or count > MAX_SYNTHESIS_REQUESTS:
+            errors.append(
+                "stage '" + stage + "' synthesis_requests is " + str(count) +
+                '; the cap is at most ' + str(MAX_SYNTHESIS_REQUESTS) + ' [K06]')
+    want = ATTESTATION_RULES[stage]
+    got = entry.get('attestations')
+    if not isinstance(got, list):
+        errors.append(
+            "stage '" + stage + "' must carry an attestations list covering " +
+            ', '.join(want) + ' (docs/STAGE_RULES.md)')
+    else:
+        seen = []
+        for item in got:
+            if not isinstance(item, dict) or not isinstance(item.get('rule'), str):
+                errors.append("stage '" + stage + "' has a malformed attestation entry: " +
+                              json.dumps(item, ensure_ascii=False, sort_keys=True))
+                continue
+            rule = item['rule']
+            seen.append(rule)
+            if item.get('status') not in ('done', 'na'):
+                errors.append(
+                    "stage '" + stage + "' attestation " + rule +
+                    " must have status 'done' or 'na'")
+            elif item['status'] == 'na':
+                reason = item.get('reason')
+                if not isinstance(reason, str) or not reason.strip():
+                    errors.append(
+                        "stage '" + stage + "' attestation " + rule +
+                        " is 'na' without a reason")
+        if sorted(seen) != sorted(want):
+            errors.append(
+                "stage '" + stage + "' attestations must cover exactly " +
+                ', '.join(want) + '; got ' +
+                (', '.join(sorted(seen)) if seen else 'none'))
+    return errors
+
+
+def verify_stage(path, stage):
+    """Raise ValueError unless `stage` is recorded, intact and rule-clean."""
+    if stage not in STAGES:
+        raise ValueError('Unknown episode stage: ' + str(stage))
+    record = load(path)
+    base = Path(path).parent
+    entry = record.get('stages', {}).get(stage)
+    if not entry:
+        raise ValueError(
+            "Stage rules: stage '" + stage + "' is not recorded in the episode "
+            'state record (' + str(path) + ').')
+    p = _artifact_path(base, entry['artifact'])
+    if not p.is_file() or _digest(p.read_bytes()) != entry['sha256']:
+        raise ValueError(
+            "Stage rules: the recorded '" + stage + "' artifact is missing or "
+            'has changed since it was recorded: ' + str(p))
+    errors = stage_rule_errors(record, stage, entry)
+    if errors:
+        raise ValueError(
+            "Stage rules: stage '" + stage + "' violates hard rules: " +
+            '; '.join(errors))
+    return stage
+
+
 def status(path):
     record = load(path)
     base = Path(path).parent
@@ -114,10 +233,16 @@ def verify_previous(path, transition):
         raise ValueError(
             "Stage gate: cannot run " + transition + " - the recorded " + prev +
             ' artifact has changed since it was recorded (SHA-256 mismatch): ' + str(p))
+    errors = stage_rule_errors(record, prev, entry)
+    if errors:
+        raise ValueError(
+            "Stage gate: cannot run " + transition + " - the recorded '" + prev +
+            "' stage violates hard rules (docs/STAGE_RULES.md): " + '; '.join(errors))
     return prev
 
 
-def record_stage(path, stage, artifact, recorded_by, on=None):
+def record_stage(path, stage, artifact, recorded_by, on=None,
+                 checks=None, attestations=None):
     if stage not in STAGES:
         raise ValueError('Unknown episode stage: ' + str(stage))
     path = Path(path)
@@ -125,7 +250,8 @@ def record_stage(path, stage, artifact, recorded_by, on=None):
     if path.exists():
         record = load(path)
     else:
-        record = {'schema': SCHEMA, 'episode': base.name, 'stages': {}}
+        record = {'schema': SCHEMA, 'episode': base.name, 'stages': {},
+                  'stage_rules': RULES_MARKER}
     art = _artifact_path(base, artifact)
     if not art.is_file():
         raise ValueError('Stage artifact missing: ' + str(art))
@@ -134,11 +260,26 @@ def record_stage(path, stage, artifact, recorded_by, on=None):
         raise ValueError(
             "Cannot record stage '" + stage + "': the previous stage '" + prev +
             "' is missing or its artifact no longer matches its recorded SHA-256.")
-    record.setdefault('stages', {})[stage] = {
+    if not rules_bound(record) and (checks is not None or attestations is not None):
+        # New-format data on a legacy record opts that record into the
+        # stage-rules system from this stage on (explicit, recorded here).
+        record['stage_rules'] = RULES_MARKER
+    entry = {
         'artifact': artifact,
         'sha256': _digest(art.read_bytes()),
         'date': on or date.today().isoformat(),
         'recorded_by': recorded_by}
+    if checks is not None:
+        entry['checks'] = checks
+    if attestations is not None:
+        entry['attestations'] = attestations
+    if rules_bound(record):
+        errors = stage_rule_errors(record, stage, entry)
+        if errors:
+            raise ValueError(
+                "Cannot record stage '" + stage + "': hard-rule violations "
+                '(docs/STAGE_RULES.md): ' + '; '.join(errors))
+    record.setdefault('stages', {})[stage] = entry
     record['state_sha256'] = _seal(record)
     path.write_bytes(_encode(record))
     return record
