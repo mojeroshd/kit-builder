@@ -803,3 +803,20 @@ Scope and effect:
 - **Standing motion-graphics directive.** Wherever motion graphics convey a concept better, the pipeline must use motion graphics; static boxes or still photos are never the default when the concept can be shown moving. The directive is stated generally — it covers concept transfer across an episode, not only chain/flow beats.
 
 Relation to earlier entries: this builds on the quality-tools adoption (2026-11-19 — Remotion packages approved and exercised) and changes no rule text; the treatment standard applies at Gate 4 scene design from Episode 5 onward.
+
+## 2026-11-20 — Motion graphics and typography directive broadened: use everywhere they help; "Hollywood level" ambition
+
+Source: owner reply in the main Muse on 2026-11-20 (America/Chicago), immediately after the map-flow entry above. Reviewing that directive, the owner ruled it must not stay limited to the cases named, stated the channel's quality ambition, and invited the agent's own suggestions for raising the level of the work. Exact owner reply:
+
+> موشن‌گرافیک و تایپو گرافیک رو محدود فقط به مواردی که گفتی نکن. هر جایی که کمک میکنه حتما استفاده بشه. اگر هم پیشنهادهای بهتری برای بالاتر بردن سطح کار داری بده. میخوام کارمون در سطح هالیوودی باشه.
+
+("Do not limit motion graphics and typography only to the cases you mentioned. Wherever they help, they must definitely be used. And if you have better suggestions for raising the level of the work, give them. I want our work to be at a Hollywood level.")
+
+Scope and effect:
+
+- **The broadening.** The standing motion-graphics directive (entry above) is not limited to chain/flow beats or to any other named cases: motion graphics AND typography are to be used anywhere in an episode where they help convey the content better. Static presentation is the fallback only where movement or a type treatment genuinely adds nothing.
+- **The ambition.** In the owner's words, the work should be at a "Hollywood level" (در سطح هالیوودی). That is the stated quality bar for production decisions from here on: where a treatment choice trades effort against visible quality, the ambition argues for the higher-quality option within the approved inventory.
+- **Agent suggestions presented (proposals, not owner rulings).** In the same exchange, at the owner's invitation, the agent presented five levers for raising quality, recorded here as agent proposals to be applied under the broadened directive where they fit: (1) per-scene sound design instead of one flat music bed; (2) kinetic typography everywhere — quotes, key numbers, chapter titles; (3) no truly static frames — camera movement or parallax on every photo — plus one signature cinematic color grade for the whole channel; (4) motivated transitions between scenes instead of plain cuts; (5) scene atmosphere — dust/smoke particles, dramatic light and shadow on photos.
+- **Episode 4 is unchanged.** As with the entry above, this broadening applies from Episode 5 onward; Episode 4 keeps the design it was produced with.
+
+Relation to earlier entries: this broadens the standing motion-graphics directive in the 2026-11-20 map-flow entry directly above and builds on the quality-tools adoption (2026-11-19); it changes no rule text.
