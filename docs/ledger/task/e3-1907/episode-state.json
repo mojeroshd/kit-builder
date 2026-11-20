@@ -8,6 +8,12 @@
       "recorded_by": "saeed-main-agent",
       "sha256": "b403c8d1a4dbeb12f8e8b980aebee62e4e6349c4504aca33500baec9b22ca943"
     },
+    "final_package": {
+      "artifact": "final-package-record.json",
+      "date": "2026-11-19",
+      "recorded_by": "Agent",
+      "sha256": "743c588670941ad1b6879f58ec7afd23a05bc38451a45166492cbd120dbabd35"
+    },
     "full_render": {
       "artifact": "full-render-record.json",
       "date": "2026-11-19",
@@ -39,5 +45,5 @@
       "sha256": "fb7b09430b78397da421fe30d971423fe931fbb97653ae8babec6d0355d2c2cf"
     }
   },
-  "state_sha256": "e509944ff09d259c9bc9f5b4eaa2bd58095a37751f6d954025dad6609c4eaf64"
+  "state_sha256": "29d53e974d2ac7c03d9e6bb1c8e78e5043dd6dcfaa4dcd9ff5a860b7284fe139"
 }
