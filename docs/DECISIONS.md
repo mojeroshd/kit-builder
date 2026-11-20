@@ -803,3 +803,107 @@ Scope and effect:
 - **Standing motion-graphics directive.** Wherever motion graphics convey a concept better, the pipeline must use motion graphics; static boxes or still photos are never the default when the concept can be shown moving. The directive is stated generally — it covers concept transfer across an episode, not only chain/flow beats.
 
 Relation to earlier entries: this builds on the quality-tools adoption (2026-11-19 — Remotion packages approved and exercised) and changes no rule text; the treatment standard applies at Gate 4 scene design from Episode 5 onward.
+
+## 2026-11-20 — Motion graphics and typography directive broadened: use everywhere they help; "Hollywood level" ambition
+
+Source: owner reply in the main Muse on 2026-11-20 (America/Chicago), immediately after the map-flow entry above. Reviewing that directive, the owner ruled it must not stay limited to the cases named, stated the channel's quality ambition, and invited the agent's own suggestions for raising the level of the work. Exact owner reply:
+
+> موشن‌گرافیک و تایپو گرافیک رو محدود فقط به مواردی که گفتی نکن. هر جایی که کمک میکنه حتما استفاده بشه. اگر هم پیشنهادهای بهتری برای بالاتر بردن سطح کار داری بده. میخوام کارمون در سطح هالیوودی باشه.
+
+("Do not limit motion graphics and typography only to the cases you mentioned. Wherever they help, they must definitely be used. And if you have better suggestions for raising the level of the work, give them. I want our work to be at a Hollywood level.")
+
+Scope and effect:
+
+- **The broadening.** The standing motion-graphics directive (entry above) is not limited to chain/flow beats or to any other named cases: motion graphics AND typography are to be used anywhere in an episode where they help convey the content better. Static presentation is the fallback only where movement or a type treatment genuinely adds nothing.
+- **The ambition.** In the owner's words, the work should be at a "Hollywood level" (در سطح هالیوودی). That is the stated quality bar for production decisions from here on: where a treatment choice trades effort against visible quality, the ambition argues for the higher-quality option within the approved inventory.
+- **Agent suggestions presented (proposals, not owner rulings).** In the same exchange, at the owner's invitation, the agent presented five levers for raising quality, recorded here as agent proposals to be applied under the broadened directive where they fit: (1) per-scene sound design instead of one flat music bed; (2) kinetic typography everywhere — quotes, key numbers, chapter titles; (3) no truly static frames — camera movement or parallax on every photo — plus one signature cinematic color grade for the whole channel; (4) motivated transitions between scenes instead of plain cuts; (5) scene atmosphere — dust/smoke particles, dramatic light and shadow on photos.
+- **Episode 4 is unchanged.** As with the entry above, this broadening applies from Episode 5 onward; Episode 4 keeps the design it was produced with.
+
+Relation to earlier entries: this broadens the standing motion-graphics directive in the 2026-11-20 map-flow entry directly above and builds on the quality-tools adoption (2026-11-19); it changes no rule text.
+
+## 2026-11-20 — Five quality levers approved as production standards from Episode 5; standing invitation for agent suggestions
+
+Source: owner reply in the main Muse on 2026-11-20 (America/Chicago), immediately after the broadened-directive entry above. The owner approved the five agent-proposed levers in full and added a standing invitation for further suggestions. Exact owner reply:
+
+> هر ۵ پیشنهادی که دادی رو تایید میکنم. اگر باز هم پیشنهادهای بهتری داری حتما با من به اشتراک بزار و مطرحشون کن.
+
+("I approve all five suggestions you gave. If you have still better suggestions, definitely share them with me and raise them.")
+
+Scope and effect:
+
+- **The five levers are approved.** The five items recorded in the entry directly above as agent proposals — (1) per-scene sound design instead of one flat music bed; (2) kinetic typography everywhere — quotes, key numbers, chapter titles; (3) no truly static frames — camera movement or parallax on every photo — plus one signature cinematic color grade for the whole channel; (4) motivated transitions between scenes instead of plain cuts; (5) scene atmosphere — dust/smoke particles, dramatic light and shadow on photos — are no longer proposals: they are owner-approved production standards, to be applied under the broadened motion-graphics and typography directive wherever they fit.
+- **Applies from Episode 5.** These standards take effect from Episode 5 onward. Episode 4 is unchanged and keeps the design it was produced with.
+- **Standing invitation.** Whenever the agent has a better suggestion for raising the quality of the work, it must proactively bring it to the owner — not wait to be asked. Suggestions are still the owner's to approve or reject; the invitation changes who raises them and when, not who decides.
+
+Relation to earlier entries: this converts the five agent proposals in the 2026-11-20 broadened-directive entry directly above into approved standards, and builds on the map-flow standard and the quality-tools adoption (2026-11-19); it changes no rule text.
+
+## 2026-11-20 — Levers 6–9 approved (cold open, audio signature, voice direction, animated data); voice direction bound to AI Studio speech-generation controls
+
+Source: owner replies in the main Muse on 2026-11-20 (America/Chicago), immediately after the five-levers approval above. Under the standing invitation, the agent presented four further levers (numbered 6–9 in the conversation); the owner approved all four and, for lever 8, specified the reference tool the direction must be based on. Exact owner replies:
+
+> موارد ۶ تا ۹ هم تایید میکنم.
+
+("I approve items 6 to 9 as well.")
+
+> برای گزینه ۸ مطلع باش که من از ابزار لینک زیر استفاده می‌کنم و کارگردانی صدا رو بر اساس اون میتونی اعمال کنی.
+> https://aistudio.google.com/docs/speech-generation
+
+("For option 8, be aware that I use the tool at the link below, and you can apply the voice direction based on it.")
+
+Scope and effect:
+
+- **Levers 6–9 are approved.** Four further agent-proposed levers join the production standards from Episode 5, alongside the five approved in the entry directly above: (6) **cold open** — the strongest moment or question of the story comes in the first 30 seconds, before any introduction; (7) **channel audio signature** — a fixed short musical motif recurring at the open, at chapter turns and at the outro, as the channel's audio identity; (8) **voice direction for the narration** — the narration is directed rather than delivered in one flat style (bound to the AI Studio controls below); (9) **animated data** — charts and timelines move instead of appearing as static tables.
+- **Lever 8 is bound to the AI Studio speech-generation controls.** The owner directed that voice direction be applied through the tool he uses: Google AI Studio speech generation (https://aistudio.google.com/docs/speech-generation). Per that documentation, Gemini TTS direction works two ways: (a) per-turn style metadata — `speech_metadata.style` carries emotion, delivery style, prosody, pacing and volume in natural language, while the transcript text stays strictly verbatim and the directions are never read aloud; and (b) inline angle-bracket vocal tags inside the text for point-in-time events, e.g. `<short pause>`. From Episode 5 the voice stage writes a direction layer: a style per section following the story's tension arc, plus pause tags at dramatic beats — replacing the single flat style ('Investigative, conversational') used through Episode 4.
+- **Applies from Episode 5.** Episode 4 is unchanged: its voice was produced with the flat style and its design stays as produced.
+
+Relation to earlier entries: this extends the 2026-11-20 five-levers approval directly above with four more approved levers and binds lever 8 to the documented AI Studio speech-generation controls; it builds on the broadened motion-graphics/typography directive and the map-flow standard (2026-11-20) and the quality-tools adoption (2026-11-19); it changes no rule text.
+
+## 2026-11-20 — Full-autonomy refinement: production uncapped (build a buffer), publication capped at 1 video per day
+
+Source: owner reply in the main Muse on 2026-11-20 (America/Chicago), refining the full-autonomy directive recorded on 2026-11-19. The owner separated the production pace from the publication pace. Exact owner reply:
+
+> هر روز محدودیتی در تولید محتوا نداری. یعنی میتونی بیشتر از ۱ اپیزود تولید کنی که همیشه از برنامه جلو باشیم. اما روزانه حداکثر ۱ ویدیو در کانال یوتیوب باید پابلیش بشه.
+
+("You have no daily limit on content production. That means you can produce more than one episode so we are always ahead of schedule. But at most 1 video per day must be published on the YouTube channel.")
+
+Scope and effect:
+
+- **Production is uncapped.** The 2026-11-19 autonomy entry set one pace — one video per day — for production and publication together. That limit no longer applies to production: the agent may, and should, produce more than one episode per day whenever capacity allows, so the channel always stays ahead of schedule with a buffer of finished episodes waiting for their publication slots.
+- **Publication stays capped at a maximum of 1 video per day.** The cap is a hard limit on the YouTube channel: at most one video per day is published, in the established model — private upload, publishAt set to the next free daily slot at 16:00 America/New_York. A finished buffer never justifies publishing a second video on the same day.
+- **The rest of the 2026-11-19 directive stands unchanged.** Production and publication still run with no per-stage owner approvals — the agent decides topic, research, narration, voice, scenes, render, package and scheduled upload itself — and the owner's approval is still required for the same sensitive cases only: deleting a video, the channel, or GitHub repos, and problems that stay unsolvable even after genuine searching.
+
+Relation to earlier entries: this refines the 2026-11-19 entry "Full autonomy: one video per day, produced and published without per-stage owner approvals" — only the production pace is uncapped; the publication cap of 1 video per day and every other part of that directive remain exactly as recorded. It changes no rule text.
+
+## 2026-11-20 — OAuth permanent route found: publish to Production without verification or an owned domain (2026-11-19 conclusion overturned)
+
+Source: agent research on 2026-11-20, verified against official Google documentation only (developers.google.com, support.google.com); full report at `~/workspace/research_notes/oauth-production-no-domain-20261120/report.md`. The research was commissioned after the owner asked how YouTube uploads could stop needing him at all. Exact owner reply:
+
+> برای اینکه برای آپلود کردن در یوتیوب دیگه نیازی به من نباشیه به نظرت از ابزارهای آنلاین رایگانی مثلا n8n یا ifff استفاده کنیم یا ارزش نداره و کار رو پیچیده‌تر میکنه.
+
+("So that uploading to YouTube no longer needs me at all, in your opinion should we use free online tools like n8n or IFTTT, or is it not worth it and does it just make things more complicated?")
+
+(The agent's answer on the tools stands: neither n8n nor IFTTT removes the weekly consent, because both ride on the same Google OAuth rules — the fix is in the app's publishing status, not in another tool.)
+
+Scope and effect:
+
+- **The 2026-11-19 conclusion is overturned.** The conclusion recorded on 2026-11-19 — that the Publish-app/Production route is a dead end without an owned domain and that no permanent free route exists for this channel — was WRONG. It conflated two different requirement sets: the domain-ownership proof (Search Console / DNS verification) belongs to **brand verification and scope verification**, not to **publishing**. Every official statement tying domain ownership to verification places that check inside the verification process; publishing itself requires only completed Branding.
+- **Confirmed mechanics (official docs).** The 7-day refresh-token expiry is strictly a **Testing-mode** rule ("Using OAuth 2.0 to Access Google APIs — Refresh token expiration"). Publishing to Production requires completed Branding only: an application home page and a privacy policy link, whose domains must be listed under Authorized domains. An unverified Production app keeps working with a **100-user lifetime cap** (it cannot be reset) and an **"unverified app" warning click-through** at consent; Google explicitly blesses this pattern for personal use ("Exceptions to verification requirements — Personal use"). The remaining token-expiry causes in Production are revocation, six months unused, and the like — not a weekly clock. The channel being a Brand Account changes none of this.
+- **A fresh consent after publishing is mandatory.** The existing token was minted under Testing and keeps its Testing terms — it will still die in 7 days. After the app is In production, the owner re-runs the proven consent flow once (picker: "What's going on?" first, then "Your Money Your Life"; channels.list must return Time And Ledger, per the 2026-11-19 entry) and the new token is durable.
+- **The plan.** Branding home page = the public Studio repo, `https://github.com/mojeroshd/Studio`; privacy policy link = `PRIVACY.md` in that repo (created alongside this entry, so the link is live before the console step); authorized domain = `github.com`. Whether the console accepts `github.com` as an authorized-domain value is the one point the official docs neither grant nor forbid — the attempt itself settles it in seconds, costs nothing, and is fully reversible. Fallback if it is rejected: one of the owner's own Cloudflare domains with a small hosted page. No logo upload (name/logo display is what brand verification gates; it is not needed).
+- **Standing caution: never submit for verification.** Never click "Submit for verification" / "Verify Branding". Verification is the only path that would demand the owned, DNS-verified domain and a scope review; this route deliberately never enters it.
+- **Until the route is executed, nothing changes operationally.** The weekly Testing fallback (one owner consent + code per token week, token saved to disk) remains the operating route; this entry records the verified exit from it, not its completion.
+
+Relation to earlier entries: this overturns only the closing conclusion of the 2026-11-19 entry "YouTube OAuth: picker structure, Personal mode closed, weekly Testing fallback" — the picker structure, the permanent closure of Personal mode, and the weekly fallback procedure in that entry all stand exactly as recorded — and corrects the same "dead end" statement in lesson L350; the operational form of this finding is recorded as lesson L351. It is also the resolution of the Publish-app wall first cited in lesson L349 (search-before-blocker): the official route existed and surfaced only when the official documentation was finally read end to end. It changes no rule text.
+
+## 2026-11-20 — Upload app published to Production; permanent token minted; picker structure corrected (owner was right)
+
+Source: executed live on 2026-11-20 (America/Chicago). The owner completed the console steps prepared from the research recorded in the entry directly above; the agent exchanged the fresh consent code and verified the result against the YouTube API before recording anything here. The owner had insisted, throughout the picker dispute, that "What's going on?" is the pick for this channel; the live `channels.list` result proved him right.
+
+Scope and effect:
+
+- **The app is In production.** The owner completed Branding on the existing "Upload to YouTube" project — application home page `https://github.com/mojeroshd/Studio`, privacy policy `https://github.com/mojeroshd/Studio/blob/main/PRIVACY.md`, authorized domain `github.com` (accepted by the console, settling the one point the official docs left open) — and clicked Publish app → Confirm. The Audience page then read "In production". No verification was submitted, and the standing caution stands: never click "Submit for verification" / "Verify Branding".
+- **The permanent token is minted and verified.** A fresh consent was exchanged and `channels.list` returned UC60bHFNe0g4hlUEC1dyTdog "Time And Ledger"; the token is saved at `~/workspace/user/files/YouTube-OAuth-Token.json`. Because the app is In production, this token has no 7-day expiry; it persists unless revoked or unused for six months. **The weekly-consent era is over** — uploads no longer need the owner.
+- **Picker structure corrected — the 2026-11-19 map is superseded.** The consent flow now shows ONE delegation screen, "Choose your account or a brand account", listing the Google account and all brand identities together. On this screen, selecting **"What's going on?"** binds the token to Time And Ledger (proven by the `channels.list` check above). Selecting **"Your Money Your Life"** bound the token to **"Sir Papion"** (UCxLUSU0MscxJirp2z3-7a_w); that token was set aside at `~/workspace/user/files/YouTube-OAuth-Token-SirPapion-backup.json` and must never be used for uploads. This corrects the picker description recorded on 2026-11-19 (a two-step chooser: account entry "What's going on?" first, then brand "Your Money Your Life") — that map described an earlier screen, not the current delegation screen. The owner was right all along; the agent's stale map caused a repeated argument and one wasted consent before the API check settled the question.
+- **Standing rules going forward.** On the delegation screen, always pick "What's going on?" for Time And Ledger. Always verify a minted token with `channels.list` before any upload — the verification, not the remembered label map, is the authority.
+
+Relation to earlier entries: this completes the plan recorded in the entry directly above (including its one open question — the console accepted `github.com` as the authorized domain) and supersedes the picker structure in the 2026-11-19 entry "YouTube OAuth: picker structure, Personal mode closed, weekly Testing fallback" for the current delegation screen; the Personal-mode closure in that entry stands, and its weekly fallback procedure is retired — kept in the record as history, no longer the operating route. It also corrects the picker line in the entry directly above, which repeated the old two-step selection. The operational lesson is recorded as L352. It changes no rule text.
