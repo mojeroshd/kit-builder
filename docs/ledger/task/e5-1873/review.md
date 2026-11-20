@@ -122,3 +122,33 @@ House" (defensible for the bill's House sponsor; flagged ambiguity);
 B2's "disappearance… nearly disappeared" echo is the weakest line in
 the set by ear. Any future change to the locked text voids this
 review and requires re-review of the changed material.
+
+## Correction — external review, 2026-11-20 (post-lock)
+
+An external independent review of the locked text (reviewer outside
+this pipeline, findings vetted before adoption) returned three items:
+**1 new defect + the 2 watch items above, confirmed.** Per this file's
+own rule, the locked text was changed and the changed material is the
+reviewer's prescribed minimal fixes, adopted verbatim; nothing else in
+the text moved (diff = 3 sentences; new word count 1,460).
+
+1. **B4 (new defect).** "Milton Friedman, **no enemy of the gold
+   standard**, put it plainly a century later: the omission was
+   intentional." The characterization is historically backwards —
+   Friedman criticized the gold standard and the 1873 omission itself —
+   and it was unsourced: claim C24 supports only the intentionality.
+   Fix: the characterization is deleted — "Milton Friedman put it
+   plainly a century later: the omission was intentional." No
+   substitute characterization was added. C24's limitations column
+   carries the note; the claim itself is unchanged.
+2. **B8 (watch item 2, confirmed).** "the man who had **carried** the
+   bill through the House" → "the man who had **introduced** the bill
+   in the House", matching C21's sourced wording.
+3. **B9 (watch item 1, confirmed).** "**No trace** of the bribe money
+   has ever been **found**" → "**No evidence** of the bribe money has
+   ever been **produced**", inside C23's scope ("scant evidence exists
+   that the 1873 act had a corrupt motivation").
+
+Text Lock re-sealed in `episode-state.json` against the amended
+`narration.md` (2026-11-20). Sections B4, B8 and B9 were re-recorded
+from the amended text; see `voice.md`, "Correction 2".
