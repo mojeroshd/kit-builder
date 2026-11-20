@@ -1,37 +1,43 @@
 {
- "episode": "e5-1873",
- "schema": "timeledger.episode-state.v1",
- "stages": {
-  "comparison": {
-   "artifact": "comparison.md",
-   "date": "2026-11-20",
-   "recorded_by": "Agent (E5, owner full autonomy)",
-   "sha256": "06faa3641bdad665308309391740596adc1434424586bd8421ad43f668d9210b"
+  "episode": "e5-1873",
+  "schema": "timeledger.episode-state.v1",
+  "stages": {
+    "comparison": {
+      "artifact": "comparison.md",
+      "date": "2026-11-20",
+      "recorded_by": "Agent (E5, owner full autonomy)",
+      "sha256": "06faa3641bdad665308309391740596adc1434424586bd8421ad43f668d9210b"
+    },
+    "full_render": {
+      "artifact": "full-render-record.json",
+      "date": "2026-11-20",
+      "recorded_by": "Agent (Stage 4 full-render workstream)",
+      "sha256": "3ef2f121c21f602121753f4707e5722ad6ca085a751f8590bf429e9ebe39f01d"
+    },
+    "scene_sample": {
+      "artifact": "scene-sample-record.json",
+      "date": "2026-11-20",
+      "recorded_by": "Agent (E5, owner full autonomy)",
+      "sha256": "9cccaca691f9c3e92983fd1aa033ed19f93468ccc6be167e65afdbeaa22d7f3e"
+    },
+    "text_lock": {
+      "artifact": "narration.md",
+      "date": "2026-11-20",
+      "recorded_by": "Agent (E5, owner full autonomy)",
+      "sha256": "a205a908779deab639fcc9c9d97494750e519ca330aa7570f06867f78a874d46"
+    },
+    "topic": {
+      "artifact": "00_PLAN.md",
+      "date": "2026-11-20",
+      "recorded_by": "Agent (E5, owner full autonomy)",
+      "sha256": "34fd20a7dd844035ed6a88a46284afb3c19aead9b9e114afbb6e133e4379cec1"
+    },
+    "voice": {
+      "artifact": "voice.md",
+      "date": "2026-11-20",
+      "recorded_by": "Agent (E5, owner full autonomy)",
+      "sha256": "00e27f55e8fa575c198bfb9f10ff17732477289569134adafd43cb4d1f7ea748"
+    }
   },
-  "text_lock": {
-   "artifact": "narration.md",
-   "date": "2026-11-20",
-   "recorded_by": "Agent (E5, owner full autonomy)",
-   "sha256": "a205a908779deab639fcc9c9d97494750e519ca330aa7570f06867f78a874d46"
-  },
-  "topic": {
-   "artifact": "00_PLAN.md",
-   "date": "2026-11-20",
-   "recorded_by": "Agent (E5, owner full autonomy)",
-   "sha256": "34fd20a7dd844035ed6a88a46284afb3c19aead9b9e114afbb6e133e4379cec1"
-  },
-  "voice": {
-   "artifact": "voice.md",
-   "date": "2026-11-20",
-   "recorded_by": "Agent (E5, owner full autonomy)",
-   "sha256": "00e27f55e8fa575c198bfb9f10ff17732477289569134adafd43cb4d1f7ea748"
-  },
-  "scene_sample": {
-   "artifact": "scene-sample-record.json",
-   "date": "2026-11-20",
-   "recorded_by": "Agent (E5, owner full autonomy)",
-   "sha256": "9cccaca691f9c3e92983fd1aa033ed19f93468ccc6be167e65afdbeaa22d7f3e"
-  }
- },
- "state_sha256": "0aa6d4d8fb751379ca8fc719aaff0993af20e2914f11a55b793fda54b6039ee5"
+  "state_sha256": "1943b23ea4c07de091ac150c0824cd135bb7be3c88943cb0b5b16c12049ffbdf"
 }
