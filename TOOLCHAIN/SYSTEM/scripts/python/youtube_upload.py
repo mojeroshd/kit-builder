@@ -156,6 +156,13 @@ def build_video_body(metadata, category_id=DEFAULT_CATEGORY_ID, publish_at=None)
             "description": metadata["description"],
             "tags": metadata["tags"],
             "categoryId": str(category_id),
+            # Owner's standing upload-metadata rule (2026-11-19): the video
+            # language and the title/description language are English. E3 set
+            # these by hand in the insert snippet; they are defaults here now.
+            # (Location cannot be set via the API at all — proven on E3,
+            # silently dropped on read-back; the owner sets it in Studio.)
+            "defaultLanguage": "en",
+            "defaultAudioLanguage": "en",
         },
         "status": status,
     }

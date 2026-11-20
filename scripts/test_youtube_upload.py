@@ -93,6 +93,11 @@ class PrivacyGuardTests(unittest.TestCase):
         self.assertEqual(body["status"]["privacyStatus"], "private")
         self.assertEqual(body["snippet"]["categoryId"], "27")
 
+    def test_body_sets_english_language_defaults(self):
+        body = up.build_video_body(self.meta)
+        self.assertEqual(body["snippet"]["defaultLanguage"], "en")
+        self.assertEqual(body["snippet"]["defaultAudioLanguage"], "en")
+
     def test_tampered_body_refused(self):
         body = up.build_video_body(self.meta)
         body["status"]["privacyStatus"] = "public"
