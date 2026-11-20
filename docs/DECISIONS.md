@@ -820,3 +820,19 @@ Scope and effect:
 - **Episode 4 is unchanged.** As with the entry above, this broadening applies from Episode 5 onward; Episode 4 keeps the design it was produced with.
 
 Relation to earlier entries: this broadens the standing motion-graphics directive in the 2026-11-20 map-flow entry directly above and builds on the quality-tools adoption (2026-11-19); it changes no rule text.
+
+## 2026-11-20 — Five quality levers approved as production standards from Episode 5; standing invitation for agent suggestions
+
+Source: owner reply in the main Muse on 2026-11-20 (America/Chicago), immediately after the broadened-directive entry above. The owner approved the five agent-proposed levers in full and added a standing invitation for further suggestions. Exact owner reply:
+
+> هر ۵ پیشنهادی که دادی رو تایید میکنم. اگر باز هم پیشنهادهای بهتری داری حتما با من به اشتراک بزار و مطرحشون کن.
+
+("I approve all five suggestions you gave. If you have still better suggestions, definitely share them with me and raise them.")
+
+Scope and effect:
+
+- **The five levers are approved.** The five items recorded in the entry directly above as agent proposals — (1) per-scene sound design instead of one flat music bed; (2) kinetic typography everywhere — quotes, key numbers, chapter titles; (3) no truly static frames — camera movement or parallax on every photo — plus one signature cinematic color grade for the whole channel; (4) motivated transitions between scenes instead of plain cuts; (5) scene atmosphere — dust/smoke particles, dramatic light and shadow on photos — are no longer proposals: they are owner-approved production standards, to be applied under the broadened motion-graphics and typography directive wherever they fit.
+- **Applies from Episode 5.** These standards take effect from Episode 5 onward. Episode 4 is unchanged and keeps the design it was produced with.
+- **Standing invitation.** Whenever the agent has a better suggestion for raising the quality of the work, it must proactively bring it to the owner — not wait to be asked. Suggestions are still the owner's to approve or reject; the invitation changes who raises them and when, not who decides.
+
+Relation to earlier entries: this converts the five agent proposals in the 2026-11-20 broadened-directive entry directly above into approved standards, and builds on the map-flow standard and the quality-tools adoption (2026-11-19); it changes no rule text.
