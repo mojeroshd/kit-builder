@@ -12,7 +12,7 @@
       "artifact": "narration.md",
       "date": "2026-11-20",
       "recorded_by": "Agent (E5, owner full autonomy)",
-      "sha256": "60983d3336fa1bd71dfaced317fea1575721b0e735f1f297f961d2633303cd87"
+      "sha256": "a205a908779deab639fcc9c9d97494750e519ca330aa7570f06867f78a874d46"
     },
     "topic": {
       "artifact": "00_PLAN.md",
@@ -24,8 +24,8 @@
       "artifact": "voice.md",
       "date": "2026-11-20",
       "recorded_by": "Agent (E5, owner full autonomy)",
-      "sha256": "b75126b7c4e7e87ff16a65c20ee22da06238ccb5d1072cb1187f87f3d3a6282f"
+      "sha256": "00e27f55e8fa575c198bfb9f10ff17732477289569134adafd43cb4d1f7ea748"
     }
   },
-  "state_sha256": "50a8044c01a6e852be721c3933f673c54652ce8b7ea9d01f6adc43f416c8262c"
+  "state_sha256": "a82d4f9ed402b0cc2de6480c38cd5d92200ebdde1341999b7213df4f6b6a6b1d"
 }

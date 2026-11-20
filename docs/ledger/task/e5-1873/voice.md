@@ -177,6 +177,96 @@ Genuine deviations remaining: ZERO. Adjudicated adjusted coverage:
    `API.txt` remains unusable — Google rejects it on every surface
    with 401 ACCESS_TOKEN_TYPE_UNSUPPORTED.)
 
+## Correction 2 — external-review text fixes (2026-11-20)
+
+This section supersedes the B4, B8 and B9 rows of the table above and
+the 613.24 s master line in Correction 1. An external independent review
+of the locked script (owner-relayed; every finding vetted against the
+claim ledger before anything was acted on) found three spoken defects —
+one new, two already sitting in the internal re-review's watch items
+(see `review.md`, "Correction — external review, 2026-11-20"). The text
+was amended in exactly three sentences (1,466 → 1,460 words) and
+`text_lock` was re-sealed (narration.md SHA-256
+`a205a908779deab639fcc9c9d97494750e519ca330aa7570f06867f78a874d46`):
+
+1. B4 — "Milton Friedman, no enemy of the gold standard, put it plainly
+   a century later: the omission was intentional." → "Milton Friedman
+   put it plainly a century later: the omission was intentional." (The
+   characterization was historically backwards and unsourced; C24
+   sources only the intentionality judgment. Deleted, no substitute.)
+2. B8 — "the man who had carried the bill through the House" → "the man
+   who had introduced the bill in the House" (C21's source wording).
+3. B9 — "No trace of the bribe money has ever been found." → "No
+   evidence of the bribe money has ever been produced." (C23's scope is
+   "scant evidence"; the old sentence overstated it.)
+
+Generation history: the first correction attempt stopped on the
+provider quota per the hard rule — B4 and B8 takes were generated on
+the second key, then both keys returned HTTP 429 before B9. Nothing was
+spliced. The resume ran the same day on a third owner-supplied key
+(`~/workspace/user/files/API-Gemini-3.txt`, separate project; location
+recorded only, never the value): a minimal probe returned valid audio
+(2.36 s), and B9 was generated on that key. Identical amended text,
+per-section styles, voice Charon, model `gemini-3.8-flash-tts`, same
+route and stitch (gap 0).
+
+New accepted takes:
+
+| Section | Take | Seconds | Bytes | SHA-256 |
+| --- | --- | ---: | ---: | --- |
+| B4 | fix2-1 | 67.36 | 3,240,988 | `89dacc963a085b98044ab256fcfa38460a2f10d3a44edc086323dbcb3e77c4f7` |
+| B8 | fix2-1 | 56.92 | 2,739,868 | `d492efdfbe391a8b90e6c24e99dc50cbf743239a3e6e361b0217e1ee0fe14ef6` |
+| B9 | fix2-1 | 58.96 | 2,837,788 | `f8cfd571e1038c95b4aa5d92c966676b614d38cb55a462c4cf6762ecf5cda944` |
+
+Two-pass verification (Groq whisper-large-v3, full-section diff +
+independent clip passes on each changed sentence):
+
+- B4: strict 98.58%; deviations are initial/homophone orthography only
+  (Jay→J, Lode→load — "load" is the homophone spelling). The clip pass
+  hears the amended sentence exactly: "Milton Friedman put it plainly
+  a century later, the omission was intentional."
+- B8: strict 91.89%; deviations are name orthography (Kelley→Kelly,
+  Seyd→Sade) and number forms (£100,000 / $550,000). The clip pass
+  hears the amended phrase exactly: "the man who had introduced the
+  bill in the House".
+- B9: strict 96.80%; deviations are name orthography (Seyd→Sade ×2),
+  one tokenization split (gold-standard) and one alignment jitter pair
+  on the repeated "and"s of the closing passage. Clip passes hear the
+  amended sentence exactly — "No evidence of the bribe money has ever
+  been produced." — and the closing passage complete.
+
+New master: `narration_master.wav` — 614.40 s (10:14.4), 24 kHz mono
+PCM, 29,491,244 bytes, SHA-256
+`2d69417d27eb3d1581dcf4a4ad040dbc00ffa2ecda4d46ca62157075488cb410`.
+Section durations changed for Stage 3b/4 boundary re-conform: B4 =
+67.36 s (was 67.48), B8 = 56.92 s (was 55.32), B9 = 58.96 s (was
+59.28); all other sections are byte-identical to the Correction 1
+master. Listening MP3 regenerated (96 kbps) and replaced at
+`~/workspace/your_files/e5-1873-narration-audio.mp3`.
+
+Full-master ASR re-verification (chunk cache cleared first): strict
+1,388/1,448 = 95.86%. Classified (number-form 42, name orthography 7,
+tokenization 2, jitter pairs 6) → mechanical adjusted 99.79%. The
+classifier's 3 residual entries were each adjudicated with an
+independent clip pass on the new master; all are ASR-side artifacts:
+
+- B3 "The dollar coin was **a** definition" — clip hears "was a
+  definition" exactly (CLEAN; same locus as Correction 1).
+- B8 "Ernest **Seyd**" — clip renders the name "Sade", the same
+  orthography the section passes produce for this take (Whisper's
+  spelling of the spoken name varies by pass — B9's instances render
+  "Saeed" in the master pass); the clip's one-off "people" for
+  "pounds" is contradicted by two fuller passes that hear "pounds".
+- B9 "**He** objected, in writing" — clip hears "He objected" present;
+  the chunk pass dropped the word.
+
+Genuine deviations remaining: ZERO. Adjudicated adjusted coverage:
+1,448/1,448 = 100%. The voice stage was re-recorded in
+`episode-state.json` against this amended file. Process lesson recorded
+as L353: independent-review watch items must be resolved or explicitly
+waived before text lock seals, and characterizations riding next to a
+sourced claim need their own source check.
+
 ## Run-record note
 
 The episode ledger for this packet is the packet itself; this voice
