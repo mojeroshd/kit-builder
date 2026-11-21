@@ -326,6 +326,39 @@ def main() -> int:
                     v.add(f"{sid}: DocPage zoom target centre ({tcx:.3f}, {tcy:.3f}) is not the "
                           f"view centre — crop the excerpt so the spoken lines sit at its centre "
                           f"(visible-zoom rule, iteration -05)")
+            # Land-and-hold mirror (iteration -06): the layout engine
+            # computes the landing time as min(max zoom window,
+            # duration - holdNeed) with holdNeed = the D6 reading
+            # time of the shot's caption (floored) — the -05
+            # NumberCard formula. If the window left for the push-in
+            # is under the minimum, the layout throws; surface it
+            # here first.
+            gates = limits.get("gates") or {}
+            cap_t = (props.get("caption") or {}).get("text", "")
+            need_hold = max(lim_g["min_hold_s"],
+                            (words(cap_t) / lim_g["hold_words_per_second"]) if cap_t else 0)
+            min_win = gates.get("docpage_min_zoom_window_s", 0.8)
+            if dur - need_hold < min_win - 1e-6:
+                v.add(f"{sid}: DocPage shot too short for a visible push-in + reading hold: "
+                      f"{dur:.2f}s shot, hold {need_hold:.2f}s leaves a "
+                      f"{dur - need_hold:.2f}s zoom window < {min_win}s minimum (iteration -06)")
+            # Band draw-on mirror (iteration -06): bandWindow.reveal
+            # is the draw window; too short a span is a rectangle
+            # appearing all at once, and the draw must finish before
+            # the band leaves.
+            if band:
+                bw = props.get("bandWindow") or {}
+                rev = bw.get("reveal")
+                if rev and len(rev) == 2:
+                    min_draw = gates.get("docpage_band_min_draw_s", 0.6)
+                    if rev[1] - rev[0] < min_draw - 1e-6:
+                        v.add(f"{sid}: DocPage band draw window {rev[1] - rev[0]:.2f}s < "
+                              f"{min_draw}s minimum — the highlight must draw on, "
+                              f"not appear (iteration -06)")
+                    bout = bw.get("out")
+                    if bout is not None and rev[1] > bout + 1e-6:
+                        v.add(f"{sid}: DocPage band draw ends at {rev[1]:.2f}s after the "
+                              f"band leaves at {bout:.2f}s (iteration -06)")
         elif tpl == "MapShot":
             label = props.get("label")
             if label:

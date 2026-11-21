@@ -1173,19 +1173,27 @@ export function layoutShot(shot, env) {
       // credit rect is inviolable. In -02 the B6_C2 push-in scaled
       // the page UNDER the credit plate and the translucent plate
       // washed out over the bright page — the credit read as
-      // obscured. Neither the page's base box nor its push-in end
-      // state may enter the credit rect (inflated by a margin).
-      // Iteration -03 cleared the zone by shifting the zoom centre
-      // RIGHT (cx ~1400 on B6_C2/B2_C9/B8_C1); the owner rejected
-      // that outright — in the pre-pilot videos the zoom went to the
-      // document's centre, and his screenshots showed the page slid
-      // right with black at the left and the credit squeezed.
-      // Iteration -04: the push-in scales about the VIEW CENTRE and
-      // the centre never moves — `zoom` records the view centre
-      // itself as (cx, cy). Iteration -05 keeps the centre rule and
-      // restores the visible zoom (block below): collisions are
-      // cleared by scaling the VIEW down — never by stepping the
-      // zoom below its floor and never by shifting.
+      // obscured. Iteration -03 cleared the zone by shifting the
+      // zoom centre RIGHT (cx ~1400 on B6_C2/B2_C9/B8_C1); the owner
+      // rejected that outright — in the pre-pilot videos the zoom
+      // went to the document's centre, and his screenshots showed
+      // the page slid right with black at the left and the credit
+      // squeezed. Iteration -04: the push-in scales about the VIEW
+      // CENTRE and the centre never moves — `zoom` records the view
+      // centre itself as (cx, cy). Iteration -05 kept the centre
+      // rule and restored the visible zoom: collisions were cleared
+      // by scaling the VIEW down — never by stepping the zoom below
+      // its floor and never by shifting.
+      // Iteration -06 REPLACES the end-state half of that rule (see
+      // the placement loop below): barring the END STATE from the
+      // credit rect was satisfiable only by shrinking the view —
+      // B6_C2's viewScale fell to 0.44 and the page started at
+      // 18.6% of frame width (the owner's -05 verdict: documents
+      // start zooming from a tiny size and cut away before they can
+      // be read). The BASE box still may not enter the credit rect;
+      // the end state may pass BENEATH the credit's plate (0.92
+      // opaque, rendered above the page), and check_render section
+      // F proves the credit still reads on the end-state pixels.
       const creditRect = credit
         ? { x: credit.bbox.x - 8 * s, y: credit.bbox.y - 8 * s, w: credit.bbox.w + 16 * s, h: credit.bbox.h + 16 * s }
         : null;
@@ -1201,10 +1209,6 @@ export function layoutShot(shot, env) {
       // the data crops the excerpt to centre the spoken lines, so a
       // z≈1.0 or off-centre DocPage is unrepresentable. The pivot
       // stays the view centre (zoom.cx/cy == the doc box centre).
-      // Credit protection: if the base box or the centred end state
-      // would enter the credit rect, the VIEW scales down and
-      // placement retries — the zoom never steps below the floor
-      // and the view never shifts.
       const GATE = LIMITS.gates;
       const target = focus ?? (shot.props.band
         ? { x0: shot.props.band.x0, y0: shot.props.band.y0, x1: shot.props.band.x1, y1: shot.props.band.y1 }
@@ -1217,6 +1221,37 @@ export function layoutShot(shot, env) {
           throw new LimitError(`${shot.shot_id}: DocPage zoom target centre (${round2(tcx)}, ${round2(tcy)}) is not the view centre — crop the excerpt so the spoken lines sit at its centre`);
         }
       }
+      // LAND AND HOLD (pilot iteration -06, owner verdict on the
+      // -05 samples): the push-in used to run the baked spring over
+      // the WHOLE shot, so it reached its final state only at the
+      // last frame and the hold at full size was ~0 — the pages cut
+      // away before they could be read. The landing time is now
+      // computed HERE, mirroring the -05 NumberCard final-value
+      // hold: the final state must rest for the D6 reading time of
+      // the shot's own text (its caption, floored at
+      // global.min_hold_s) before the shot ends, and the zoom
+      // window is capped at gates.docpage_max_zoom_window_s — the
+      // zoom shortens to fit the hold, never the reverse. The
+      // renderer runs the spring over [0, land_s] exactly as the
+      // manifest records it (zoom.land_s).
+      const holdNeed = Math.max(
+        G.min_hold_s,
+        hasCaption ? wordCount(shot.props.caption.text) / G.hold_words_per_second : 0,
+      );
+      const landS = Math.min(GATE.docpage_max_zoom_window_s, shot.duration_s - holdNeed);
+      if (target && landS < GATE.docpage_min_zoom_window_s) {
+        throw new LimitError(`${shot.shot_id}: DocPage shot too short for a visible push-in + reading hold: ${round2(shot.duration_s)}s shot, hold ${round2(holdNeed)}s leaves a ${round2(landS)}s zoom window < ${GATE.docpage_min_zoom_window_s}s minimum`);
+      }
+      // Placement (iteration -06): credit protection guards the
+      // BASE box only, and may shrink the view only to
+      // gates.docpage_min_view_scale — below that the shot is
+      // unrepresentable and the DATA must change (re-crop, shorter
+      // credit). The push-in end state is no longer barred from
+      // the credit rect: at z >= 1.5 over a readable view it covers
+      // the bottom-left by geometry, and the credit rides on its
+      // own 0.92-opaque plate above the page (legibility proven on
+      // pixels by check_render section F). The zoom never steps
+      // below its floor and the view never shifts.
       const maxW = W * L.doc_max_width_frac;
       const maxH = H * (hasCaption ? 0.8 : L.doc_max_height_frac);
       let dw = 0, dh = 0, dx = 0, dy = 0, zoom = null;
@@ -1227,24 +1262,28 @@ export function layoutShot(shot, env) {
         if (dh > maxH * viewScale) { dh = maxH * viewScale; dw = dh * viewAspect; }
         dx = (W - dw) / 2;
         dy = (hasCaption ? H * 0.46 : H / 2) - dh / 2;
-        let clear = !creditRect || !rectsHit({ x: dx, y: dy, w: dw, h: dh }, creditRect);
-        zoom = null;
-        if (clear && target) {
-          const fw = (target.x1 - target.x0) * dw;
-          const fh = (target.y1 - target.y0) * dh;
-          const zFill = Math.min((W * 0.94) / fw, (H * 0.86) / fh);
-          const z = Math.min(GATE.docpage_max_end_zoom, Math.max(GATE.docpage_min_end_zoom, zFill));
-          const vcx = dx + dw / 2;
-          const vcy = dy + dh / 2;
-          const foot = { x: vcx - (dw * z) / 2, y: vcy - (dh * z) / 2, w: dw * z, h: dh * z };
-          if (creditRect && rectsHit(foot, creditRect)) clear = false;
-          else zoom = { z: round2(z), cx: round2(vcx), cy: round2(vcy) };
-        }
+        const clear = !creditRect || !rectsHit({ x: dx, y: dy, w: dw, h: dh }, creditRect);
         if (clear) break;
-        if (viewScale <= 0.4) {
-          throw new LimitError(`${shot.shot_id}: doc page cannot clear the credit zone at the minimum visible zoom`);
+        if (viewScale <= GATE.docpage_min_view_scale) {
+          throw new LimitError(`${shot.shot_id}: doc page cannot clear the credit zone at the minimum view scale ${GATE.docpage_min_view_scale} — re-crop the excerpt or shorten the credit`);
         }
-        viewScale = Math.round(viewScale * 0.95 * 1000) / 1000;
+        viewScale = Math.max(GATE.docpage_min_view_scale, Math.round(viewScale * 0.95 * 1000) / 1000);
+      }
+      if (target) {
+        const fw = (target.x1 - target.x0) * dw;
+        const fh = (target.y1 - target.y0) * dh;
+        const zFill = Math.min((W * 0.94) / fw, (H * 0.86) / fh);
+        const z = Math.min(GATE.docpage_max_end_zoom, Math.max(GATE.docpage_min_end_zoom, zFill));
+        zoom = { z: round2(z), cx: round2(dx + dw / 2), cy: round2(dy + dh / 2), land_s: round2(landS) };
+        // START / END SIZE FLOORS (iteration -06): the document
+        // must open readable and land big — either dimension may
+        // satisfy a floor, so a portrait page qualifies by height.
+        if (dw < GATE.docpage_min_start_width_frac * W && dh < GATE.docpage_min_start_height_frac * H) {
+          throw new LimitError(`${shot.shot_id}: DocPage starts too small (${round2(dw / W * 100)}%W / ${round2(dh / H * 100)}%H; floor ${GATE.docpage_min_start_width_frac * 100}%W or ${GATE.docpage_min_start_height_frac * 100}%H)`);
+        }
+        if (dw * z < GATE.docpage_min_end_width_frac * W && dh * z < GATE.docpage_min_end_height_frac * H) {
+          throw new LimitError(`${shot.shot_id}: DocPage end state too small (${round2(dw * z / W * 100)}%W / ${round2(dh * z / H * 100)}%H; floor ${GATE.docpage_min_end_width_frac * 100}%W or ${GATE.docpage_min_end_height_frac * 100}%H)`);
+        }
       }
       const docEl = {
         id: `${shot.shot_id}:doc`, shot_id: shot.shot_id, kind: 'doc', plate: false,
@@ -1260,7 +1299,23 @@ export function layoutShot(shot, env) {
           if (!(b[k] >= 0 && b[k] <= 1)) throw new LimitError(`${shot.shot_id}: band ${k} out of [0,1]`);
         }
         if (!(b.x1 > b.x0 && b.y1 > b.y0)) throw new LimitError(`${shot.shot_id}: degenerate band`);
-        const bw = shot.props.bandWindow ?? { reveal: [0, 0.3], out: shot.duration_s };
+        const bw = shot.props.bandWindow ?? { reveal: [0, 1.2], out: shot.duration_s };
+        // BAND DRAW-ON (pilot iteration -06, owner verdict on the
+        // -05 samples): the band used to fade in as a complete
+        // rectangle; in the pre-pilot videos the highlight was
+        // DRAWN as a strip across the text, and that was better.
+        // The band now draws on left-to-right over its window —
+        // bandWindow.reveal IS the draw window, recorded on the
+        // element as draw {from, to}; the renderer clips the band
+        // by the baked spring's progress over that window. A draw
+        // shorter than gates.docpage_band_min_draw_s is a rectangle
+        // appearing all at once by another name — unrepresentable.
+        if (!(bw.reveal[1] - bw.reveal[0] >= GATE.docpage_band_min_draw_s)) {
+          throw new LimitError(`${shot.shot_id}: DocPage band draw window ${round2(bw.reveal[1] - bw.reveal[0])}s < ${GATE.docpage_band_min_draw_s}s minimum — the highlight must draw on, not appear (bandWindow.reveal)`);
+        }
+        if (bw.reveal[1] > bw.out + 1e-6) {
+          throw new LimitError(`${shot.shot_id}: DocPage band draw ends at ${round2(bw.reveal[1])}s after the band leaves at ${round2(bw.out)}s`);
+        }
         elements.push({
           id: `${shot.shot_id}:band`, shot_id: shot.shot_id, kind: 'band', plate: false,
           bbox: {
@@ -1268,6 +1323,7 @@ export function layoutShot(shot, env) {
             w: round2((b.x1 - b.x0) * dw), h: round2((b.y1 - b.y0) * dh),
           },
           frames: frames(env.fps, bw.reveal[0], bw.out),
+          draw: { from: round2(bw.reveal[0]), to: round2(bw.reveal[1]) },
         });
       }
       if (hasCaption) captionPlate(shot, ctx, elements, shot.props.caption, 'caption', L);

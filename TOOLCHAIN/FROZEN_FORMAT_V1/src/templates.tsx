@@ -258,9 +258,29 @@ export const DocPage: React.FC<{ shot: ShotData }> = ({ shot }) => {
   const credit = pick(elements, 'credit');
   const frame = useCurrentFrame();
   const { width, height, fps } = useVideoConfig();
-  const table = useMemo(() => springTable(shot.duration_s), [shot.duration_s]);
-  const p = springAt(table, frame / fps, shot.duration_s);
+  const zoom = (doc as any)?.zoom as { z: number; cx: number; cy: number; land_s?: number } | undefined;
+  // LAND AND HOLD (iteration -06): the push-in runs the baked spring
+  // over the layout-recorded landing window [0, zoom.land_s], NOT
+  // the whole shot — at land_s the spring sits at 1 and the final
+  // state holds for its reading time before the shot ends. (Before
+  // -06 the spring ran over the full shot duration, so the page
+  // reached full size only in the last frames and cut away unread.)
+  const zoomDur = zoom?.land_s ?? shot.duration_s;
+  const table = useMemo(() => springTable(zoomDur), [zoomDur]);
+  const p = springAt(table, frame / fps, zoomDur);
   const b = shot.props.band;
+  // BAND DRAW-ON (iteration -06): the highlight is DRAWN across the
+  // spoken lines left-to-right over its recorded window (the band
+  // element's draw {from, to}), following the same baked spring —
+  // a clip sweep, never a complete rectangle fading in. The band
+  // rides inside the doc div, so the draw tracks the zoom.
+  const draw = (band as any)?.draw as { from: number; to: number } | undefined;
+  const drawDur = draw ? Math.max(0.1, draw.to - draw.from) : 0;
+  const drawTable = useMemo(
+    () => (draw ? springTable(drawDur) : null),
+    [draw, drawDur],
+  );
+  const drawP = draw ? springAt(drawTable, frame / fps - draw.from, drawDur) : 1;
   // Push-in (iteration -02; centre rule in iteration -04; visible
   // zoom restored in iteration -05): when the layout recorded a
   // zoom (target = props.focus, else the highlight band), the camera
@@ -275,7 +295,6 @@ export const DocPage: React.FC<{ shot: ShotData }> = ({ shot }) => {
   // by re-aiming the zoom at an off-center rect.
   let docTransform = `scale(${1 + 0.05 * p})`;
   let docOrigin = '50% 50%';
-  const zoom = (doc as any)?.zoom as { z: number; cx: number; cy: number } | undefined;
   const crop = (doc as any)?.crop as { x0: number; y0: number; x1: number; y1: number } | undefined;
   // Iteration -05: the zoom target may be the highlight band (no
   // focus prop) — the transform keys on the recorded zoom alone.
@@ -319,6 +338,7 @@ export const DocPage: React.FC<{ shot: ShotData }> = ({ shot }) => {
               background: 'rgba(201,170,115,0.30)',
               border: `${Math.max(2, doc.bbox.h * 0.004)}px solid rgba(201,170,115,0.95)`,
               boxSizing: 'border-box', opacity: elOpacity(frame, band, 8, 5),
+              clipPath: draw ? `inset(0 ${(1 - drawP) * 100}% 0 0)` : undefined,
             }} />
           ) : null}
         </div>

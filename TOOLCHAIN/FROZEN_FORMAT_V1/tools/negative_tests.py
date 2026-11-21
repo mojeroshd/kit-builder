@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""FROZEN FORMAT v1.5 — negative tests for the chart templates
-(+ iteration -05: DocPage zoom centre, NumberCard final-value hold).
+"""FROZEN FORMAT v1.6 — negative tests for the chart templates
+(+ iteration -05: DocPage zoom centre, NumberCard final-value hold;
++ iteration -06: DocPage land-and-hold, band draw-on).
 
 Proves the two enforcement layers reject an out-of-limits prop for
 EVERY new template: the pre-render validator (exit 1 with the rule
@@ -217,7 +218,7 @@ def main() -> int:
                  "asset": {"file": "a1.jpg"}, "credit": "Public domain",
                  "props": {"docAspect": 0.63, "focus": doc_focus,
                            "band": {"x0": 0.15, "y0": 0.3, "x1": 0.85, "y1": 0.7},
-                           "bandWindow": {"reveal": [0.4, 0.7], "out": 5.8}}},
+                           "bandWindow": {"reveal": [0.4, 1.6], "out": 5.8}}},
                 {"shot_id": "N-NumberCard", "template": "NumberCard",
                  "start": 6.0, "end": 12.0, "duration_s": 6.0,
                  "narration": {"cue_id": "X2"}, "asset_id": "A2",
@@ -281,6 +282,80 @@ def main() -> int:
             print(f"BAD {name}: layout/manifest exit {rc}, rule named: {fragment in out} (want 1 + rule)")
             if not ok:
                 fails.append(f"{name}: layout engine did not throw as expected:\n{out}")
+
+        # ---- iteration -06 rules: DocPage land-and-hold + band draw ----
+        # GOOD -05 fixture manifest (built above): the zoom must now
+        # carry a landing time whose remaining hold satisfies D6, and
+        # the band must carry a legal draw window.
+        man2 = json.loads((td / "manifest2.json").read_text())
+        doc2 = next(s for s in man2["shots"] if s["shot_id"] == "N-DocPage")
+        zoom2 = next(e for e in doc2["elements"] if e["kind"] == "doc").get("zoom") or {}
+        band2 = next(e for e in doc2["elements"] if e["kind"] == "band")
+        land = zoom2.get("land_s")
+        ok = land is not None and 6.0 - land >= 1.2 - 1e-9
+        print(f"GOOD -06 DocPage land_s={land} (want recorded, hold >= 1.2s)")
+        if not ok:
+            fails.append(f"GOOD -06 DocPage land_s missing or hold short: {zoom2}")
+        draw2 = band2.get("draw") or {}
+        ok = draw2.get("to", 0) - draw2.get("from", 0) >= 0.6 - 1e-9
+        print(f"GOOD -06 DocPage band draw={draw2} (want span >= 0.6s)")
+        if not ok:
+            fails.append(f"GOOD -06 DocPage band draw missing/short: {band2}")
+
+        cues3 = {"spans": [{"id": "Y1", "span_start": 0.0, "span_end": 2.0}]}
+        (td / "cues3.json").write_text(json.dumps(cues3))
+
+        def short_shotlist():
+            return {"shots": [
+                {"shot_id": "N-DocPageShort", "template": "DocPage",
+                 "start": 0.0, "end": 2.0, "duration_s": 2.0,
+                 "narration": {"cue_id": "Y1"}, "asset_id": "A1",
+                 "asset": {"file": "a1.jpg"}, "credit": "Public domain",
+                 "props": {"docAspect": 0.63,
+                           "caption": {"text": "FOUR WORD CAPTION HERE",
+                                       "reveal": [0.1, 0.3], "out": 2.0},
+                           "focus": {"x0": 0.1, "y0": 0.2, "x1": 0.9, "y1": 0.8},
+                           "band": {"x0": 0.15, "y0": 0.3, "x1": 0.85, "y1": 0.7},
+                           "bandWindow": {"reveal": [0.3, 1.5], "out": 2.0}}},
+            ]}
+
+        def run_both3(shotlist):
+            p = td / "shotlist3.json"
+            p.write_text(json.dumps(shotlist))
+            rv = subprocess.run(
+                [sys.executable, str(HERE / "validate_shotlist.py"),
+                 "--shotlist", str(p), "--pool", str(td / "pool.json"),
+                 "--cues", str(td / "cues3.json"), "--assets-dir", str(assets)],
+                capture_output=True, text=True)
+            rm = subprocess.run(
+                ["node", str(HERE / "build_manifest.mjs"), str(p), str(td / "manifest3.json")],
+                capture_output=True, text=True)
+            return (rv.returncode, rv.stdout + rv.stderr), (rm.returncode, rm.stdout + rm.stderr)
+
+        (rcv, outv), (rcm, outm) = run_both3(short_shotlist())
+        frag = "too short for a visible push-in"
+        ok = rcv == 1 and frag in outv
+        print(f"BAD DocPage too short for push-in + hold: validator exit {rcv}, rule named: {frag in outv} (want exit 1 + rule)")
+        if not ok:
+            fails.append(f"DocPage too-short: validator did not reject as expected:\n{outv}")
+        ok = rcm == 1 and frag in outm
+        print(f"BAD DocPage too short for push-in + hold: layout/manifest exit {rcm}, rule named: {frag in outm} (want 1 + rule)")
+        if not ok:
+            fails.append(f"DocPage too-short: layout engine did not throw as expected:\n{outm}")
+
+        fast = extra_shotlist({"x0": 0.1, "y0": 0.2, "x1": 0.9, "y1": 0.8}, 3.0)
+        fast["shots"][0]["props"]["bandWindow"] = {"reveal": [0.4, 0.7], "out": 5.8}
+        rc, out = run_validator2(fast)
+        frag = "band draw window"
+        ok = rc == 1 and frag in out
+        print(f"BAD DocPage band draw too fast: validator exit {rc}, rule named: {frag in out} (want exit 1 + rule)")
+        if not ok:
+            fails.append(f"DocPage band draw: validator did not reject as expected:\n{out}")
+        rc, out = run_manifest2(fast)
+        ok = rc == 1 and frag in out
+        print(f"BAD DocPage band draw too fast: layout/manifest exit {rc}, rule named: {frag in out} (want 1 + rule)")
+        if not ok:
+            fails.append(f"DocPage band draw: layout engine did not throw as expected:\n{out}")
 
     if fails:
         print(f"\nNEGATIVE TESTS FAIL ({len(fails)}):")
