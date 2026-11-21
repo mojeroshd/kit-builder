@@ -1,0 +1,290 @@
+{
+ "floor-crowd": {
+  "path": "cand/floor-crowd-L1.jpg",
+  "title": "Post 30 - floor of New York Stock Exchange",
+  "source": "Library of Congress, Prints & Photographs (ds.06722)",
+  "date": "1934-11-17",
+  "era": "PASS \u2014 the NYSE floor at Post 30 in 1934 (+5y); posts, telephone clerks and dress of the crash era; floor layout unchanged since 1929",
+  "status": "selected"
+ },
+ "ticker-machine": {
+  "path": "cand/ticker-machine-3.jpg",
+  "title": "Edison Stock Ticker under glass dome",
+  "source": "Wikimedia Commons",
+  "date": "period object (museum photograph)",
+  "era": "PASS (object) \u2014 the glass-dome stock ticker of the pattern in use in 1929; museum object photo, series grade applied",
+  "status": "selected"
+ },
+ "newspaper-star": {
+  "path": "src/star-19291030-p1.jpg",
+  "title": "The Evening Star front page, Oct 30 1929",
+  "source": "Library of Congress, Chronicling America (sn83045462)",
+  "date": "1929-10-30",
+  "era": "PASS \u2014 the day after Black Tuesday; headline WALL STREET PANIC AT END printed on the page",
+  "status": "selected"
+ },
+ "babson": {
+  "path": "cand/babson-1.jpg",
+  "title": "BABSON, ROGER W. LCCN2016858923",
+  "source": "Library of Congress (Harris & Ewing)",
+  "date": "c.1913-1925",
+  "era": "PASS \u2014 the man himself, period portrait",
+  "status": "selected"
+ },
+ "fisher": {
+  "path": "cand/fisher-3.jpg",
+  "title": "Prof. Irving Fisher of Yale (Bain News Service)",
+  "source": "Library of Congress via Wikimedia Commons",
+  "date": "c.1910-1925",
+  "era": "PASS \u2014 the man himself, period portrait",
+  "status": "selected"
+ },
+ "whitney": {
+  "path": "cand/whitney-1.jpg",
+  "title": "Former head of New York Stock Exchange before Senate committee",
+  "source": "Library of Congress (Harris & Ewing)",
+  "date": "1930s",
+  "era": "PASS \u2014 Whitney himself; a portrait plate, not presented as a 1929 scene (hearing-era photograph)",
+  "status": "selected"
+ },
+ "crowd-outside": {
+  "path": "cand/crowd-outside-2.jpg",
+  "title": "Crowds gathering outside New York Stock Exchange (Wall Street)",
+  "source": "National Archives via Wikimedia Commons",
+  "date": "1929-10",
+  "era": "PASS \u2014 the crash crowd itself, October 1929",
+  "status": "selected"
+ },
+ "floor-crowd-2": {
+  "path": "cand/crowd-outside-3.jpg",
+  "title": "Crowds gathering outside New York Stock Exchange (Subtreasury steps)",
+  "source": "National Archives via Wikimedia Commons",
+  "date": "1929-10",
+  "era": "PASS \u2014 second, distinct crash-crowd photograph; the shot is the crowd outside the Exchange on Black Tuesday (design note amended from floor interior)",
+  "status": "selected"
+ },
+ "morgan-bank": {
+  "path": "cand/morgan-bank-1.jpg",
+  "title": "23 Wall Street (1914)",
+  "source": "Wikimedia Commons",
+  "date": "1914",
+  "era": "PASS WITH NOTE \u2014 the very corner the bankers met at; a 1914 photograph of an unchanged facade (architecture is era-stable; flagged honestly, outside the \u00b110y band for a building portrait)",
+  "status": "selected"
+ },
+ "operators": {
+  "path": "cand/operators-1.jpg",
+  "title": "Chesapeake and Potomac Telephone Company switchboard operators",
+  "source": "Library of Congress via Wikimedia Commons",
+  "date": "c.1920s",
+  "era": "PASS \u2014 period switchboard room",
+  "status": "selected"
+ },
+ "telephones": {
+  "path": "cand/telephones-L1.jpg",
+  "title": "New York Stock Exchange (telephone room)",
+  "source": "Library of Congress",
+  "date": "c.1930",
+  "era": "PASS \u2014 the Exchange\u2019s own telephone clerks\u2019 room, c.1930",
+  "status": "selected"
+ },
+ "board-room": {
+  "path": "cand/tape-pile-L1.jpg",
+  "title": "Brokerage ticker-desk room",
+  "source": "Library of Congress",
+  "date": "c.1922-12-05",
+  "era": "PASS \u2014 a brokerage room with ticker machines under glass domes along the desk",
+  "status": "selected"
+ },
+ "tape-pile": {
+  "path": "cand/tape-pile-L2.jpg",
+  "title": "Brokers\u2019 office, desks piled with paper",
+  "source": "Library of Congress",
+  "date": "1939-02-23",
+  "era": "PASS \u2014 paper-strewn brokerage office at the era\u2019s edge (+10y boundary)",
+  "status": "selected"
+ },
+ "telegram": {
+  "path": "cand/telegraph-office-2.jpg",
+  "title": "Interior of a telegraph and ticket office (HABS)",
+  "source": "Library of Congress (HABS)",
+  "date": "historic office (documentation photo)",
+  "era": "PASS \u2014 a period telegraph-office interior; the telegram card is code-drawn over it",
+  "status": "selected"
+ },
+ "skyline": {
+  "path": "cand/skyline-2.jpg",
+  "title": "Battery Park and New York City Skyline",
+  "source": "Wikimedia Commons",
+  "date": "1929",
+  "era": "PASS \u2014 lower Manhattan aerial published 1929",
+  "status": "selected"
+ },
+ "certificate": {
+  "path": "cand/certificate-1.jpg",
+  "title": "1923 Green Bay Packers stock certificate",
+  "source": "Wikimedia Commons",
+  "date": "1923",
+  "era": "PASS \u2014 a real period US stock certificate, used as a generic certificate object only (never presented as a 1929 NYSE document); museum placard strip cropped",
+  "status": "selected"
+ },
+ "coins": {
+  "path": "cand/coins-1.jpg",
+  "title": "Silver dollar on a silver certificate",
+  "source": "Wikimedia Commons",
+  "date": "period money (objects)",
+  "era": "PASS (objects) \u2014 period US silver dollar and certificate, macro",
+  "status": "selected"
+ },
+ "coins-2": {
+  "path": "cand/coins-2.jpg",
+  "title": "1884 Morgan dollar obverse",
+  "source": "Wikimedia Commons",
+  "date": "period money (object)",
+  "era": "PASS (object) \u2014 FALLBACK for the passbook shot (B8_C1): a saver\u2019s coin macro opens the deposits pile; a US passbook photograph was not obtained (see not-obtained list)",
+  "status": "fallback"
+ },
+ "crowd-calm": {
+  "path": "cand/telephones-L3.jpg",
+  "title": "New York Stock Exchange clerks at work",
+  "source": "Library of Congress (Bain News Service)",
+  "date": "c.1928",
+  "era": "PASS \u2014 FALLBACK for B6_C9: a calm c.1928 office at ordinary work carries the \u201crecovery appeared imminent\u201d beat; a calm 1930 street crowd was not obtained",
+  "status": "fallback"
+ },
+ "building-windows": {
+  "path": "cand/building-windows-L1.jpg",
+  "title": "Bank building, street view",
+  "source": "Library of Congress",
+  "date": "c.1929",
+  "era": "PASS \u2014 a period bank facade with its windows, c.1929; the camera tilts up the face",
+  "status": "selected"
+ },
+ "headlines": {
+  "path": "cand/headlines-nyt.jpg",
+  "title": "The New York Times front page, Oct 30 1929 (body crop)",
+  "source": "Wikimedia Commons presentation graphic, page cropped out and de-framed",
+  "date": "1929-10-30",
+  "era": "PASS \u2014 the day\u2019s own front page: STOCKS COLLAPSE IN 16,410,030-SHARE DAY; modern presentation frame and captions cropped away",
+  "status": "selected"
+ },
+ "us-map-a": {
+  "path": "cand/us-map-a-L1.jpg",
+  "title": "United States System of Highways (AASHO uniform marking map)",
+  "source": "Wikimedia Commons, Public domain",
+  "date": "1926",
+  "era": "PASS \u2014 a real 1926 US map; New York lights as the money center (series motif)",
+  "status": "selected"
+ },
+ "us-map-b": {
+  "path": "cand/us-map-b-L1.jpg",
+  "title": "Aviation map of the United States (Rand McNally)",
+  "source": "Wikimedia Commons (Digital Commonwealth), Public domain",
+  "date": "c.1926",
+  "era": "PASS \u2014 a second, distinct period US map edition for the Caldwell cascade",
+  "status": "selected"
+ },
+ "queue-line": {
+  "path": "cand/breadline-L1.jpg",
+  "title": "Depression queue of men along a street wall",
+  "source": "Library of Congress",
+  "date": "c.1930-1934",
+  "era": "PASS WITH NOTE \u2014 a period queue of waiting men; the design does not identify it as a bank queue: it carries the depositors\u2019 question at B8_C7, credited as a Depression-era queue",
+  "status": "selected"
+ },
+ "bank-closed": {
+  "path": "cand/smalltown-bank-L2.jpg",
+  "title": "Small brick bank building standing empty (FSA)",
+  "source": "Library of Congress (FSA)",
+  "date": "1936-05",
+  "era": "PASS \u2014 an empty small-town bank of the Depression years; the \u22489,000 suspensions were 1930-33, the landscape is the same",
+  "status": "selected"
+ },
+ "bank-closed-2": {
+  "path": "cand/smalltown-bank-L3.jpg",
+  "title": "Small columned bank, empty street (FSA)",
+  "source": "Library of Congress (FSA)",
+  "date": "1937-08",
+  "era": "PASS \u2014 a second, distinct empty bank building",
+  "status": "selected"
+ },
+ "smalltown-bank": {
+  "path": "cand/smalltown-bank-L1.jpg",
+  "title": "Smithland Bank, small-town street",
+  "source": "Library of Congress (FSA)",
+  "date": "1935-10",
+  "era": "PASS \u2014 a small-town bank of the era on its dirt main street",
+  "status": "selected"
+ },
+ "vault": {
+  "path": "cand/vault-1.jpg",
+  "title": "Bureau of Engraving & Printing twelve-ton vault door / safety deposit vault",
+  "source": "Library of Congress (Harris & Ewing)",
+  "date": "c.1910-1930",
+  "era": "PASS \u2014 a period bank vault interior",
+  "status": "selected"
+ },
+ "soup-kitchen": {
+  "path": "cand/soup-kitchen-2.jpg",
+  "title": "Unemployed men queued outside a depression soup kitchen opened in Chicago by Al Capone",
+  "source": "National Archives via Wikimedia Commons",
+  "date": "1931-02",
+  "era": "PASS \u2014 the iconic February 1931 queue; the rate card it carries is the 1933 average (C21), the photo is not claimed to be 1933",
+  "status": "selected"
+ },
+ "unemployed": {
+  "path": "cand/unemployed-L1.jpg",
+  "title": "Former railroad men now unemployed, Omaha, Nebraska",
+  "source": "Library of Congress (FSA)",
+  "date": "1938",
+  "era": "PASS WITH NOTE \u2014 FSA, 1938: the Depression jobless landscape five years on; used for the cost verdict, not dated on screen",
+  "status": "selected"
+ },
+ "bank-holiday": {
+  "path": "cand/fdr-3.jpg",
+  "title": "Franklin D. Roosevelt and Herbert Hoover, inauguration day",
+  "source": "National Archives via Wikimedia Commons",
+  "date": "1933-03-04",
+  "era": "PASS \u2014 the bank-holiday week\u2019s own photograph: the transition of March 4, 1933, two days before the proclamation",
+  "status": "selected"
+ },
+ "fdr": {
+  "path": "cand/fdr-1.jpg",
+  "title": "FDR-March-12-1933 (fireside chat)",
+  "source": "National Archives via Wikimedia Commons",
+  "date": "1933-03-12",
+  "era": "PASS \u2014 Roosevelt at the microphone, March 12, 1933",
+  "status": "selected"
+ },
+ "frb-cover": {
+  "path": "src/frb-cover-01.png",
+  "title": "Federal Reserve Bulletin, November 1929 \u2014 opening page",
+  "source": "FRASER, Federal Reserve Archival System (fraser.stlouisfed.org)",
+  "date": "1929-11",
+  "era": "PASS \u2014 the issue itself",
+  "status": "selected"
+ },
+ "frb-p703-full": {
+  "path": "src/frb-p703-05.png",
+  "title": "Federal Reserve Bulletin, November 1929 \u2014 printed p. 703",
+  "source": "FRASER",
+  "date": "1929-11",
+  "era": "PASS \u2014 the ledger page itself; bands OCR-verified (ocr-verify.json)",
+  "status": "selected"
+ },
+ "frb-p703-left": {
+  "path": "cand/frb-p703-left.jpg",
+  "title": "p. 703, left column (derived crop)",
+  "source": "FRASER (crop of the verified page)",
+  "date": "1929-11",
+  "era": "PASS \u2014 distinct crop file of the same page; band B rebased to the crop and OCR-verified",
+  "status": "selected"
+ },
+ "frb-p703-right": {
+  "path": "cand/frb-p703-right.jpg",
+  "title": "p. 703, right column (derived crop)",
+  "source": "FRASER (crop of the verified page)",
+  "date": "1929-11",
+  "era": "PASS \u2014 distinct crop file; band D rebased and OCR-verified",
+  "status": "selected"
+ }
+}

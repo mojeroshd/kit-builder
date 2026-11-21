@@ -1,0 +1,180 @@
+{
+ "audits": {
+  "design_coverage": "PASS \u2014 102/102 locked sentences covered, splits complementary, shot boundaries monotonic (5 clamps \u22640.98 s where ASR spans overlapped)",
+  "design_text_hold": "PASS \u2014 140 elements, 0 fails (design-resolved.json; hold = effective shot end \u2212 ASR anchor reveal \u2265 max(1.2, words/2.5))",
+  "frame_counts": "PASS \u2014 final files carry exactly their planned frames (1003/1354/1173/939; concat 3530 = exact sum)",
+  "highlight_ocr": "PASS \u2014 bands A/B/C/D: unique infix match, body line-height check, re-read 11/11, 14/14, 9/9, 31/32 tokens (ocr-verify.json); frame-proven on the rendered ProofDoc and on E1S2 frames",
+  "muted_viewing_checklist_SEG_C": "PASS \u2014 hero numbers nameable (\u2248$126B / \u2248$22B / $100-$10-$90); each cause reveals before its effect; drawn objects distinguishable from the real certificate photo; the insight reads from captions alone; no un-sourced figure, link or cause implied",
+  "pool_no_repeat": "PASS \u2014 36 selected assets, SHA-256 exact + 16x16 perceptual hash, 0 duplicates / 0 near-duplicates (pool-audit.json)",
+  "sample_collision": "PASS \u2014 0 overlapping element-box pairs over time across all segments (mechanical, on the renderer's own boxes)",
+  "sample_text_hold": "PASS \u2014 26 sampled elements, 0 fails (sample-audit.json). One boundary note: the B1_C5 question completes its word-by-word reveal at the sample segment's final frame (33.06 of 33.44 s); in the full design it persists into B1_C6 (out 42.64 s) and passes there",
+  "sample_timing": "PASS \u2014 worst |element reveal \u2212 ASR anchor| = 0.0 s across 26 elements (merged-token proportional estimates included)",
+  "sfx_discipline_levels": "PASS \u2014 recurring families (ticker, tick, clink, paper, stamp) use 3 variants each, never the same take twice in a row; every effect tied to a named visible action; measured: beds 26.5\u201330.8 dB under narration RMS (\u224824 dB standard), every effect \u22654 dB under the quietest segment narration RMS"
+ },
+ "date": "2026-11-21",
+ "design": {
+  "by_treatment": {
+   "data": 25,
+   "doc": 5,
+   "mapflow": 3,
+   "mech": 9,
+   "photo": 22,
+   "typo": 30
+  },
+  "doc": "scene-design.md",
+  "elements": 140,
+  "heroes": [
+   "B1_C1-C2 Black Tuesday / 16.4M counter",
+   "B6_C1-C6 the October ledger",
+   "B9_C2-C3 the pool underwater"
+  ],
+  "hook": "B10_C9 end card 'NEXT \u2014 MARCH 1933: WHICH BANKS REOPEN?' reveals ~569 s, holds to the end",
+  "motif": "Period map returns: 1926 US highway map lights New York (B2_C1); c.1926 Rand McNally aviation map for the Caldwell cascade (B8_C2-C3); ledger card style and grade unchanged from E5/E6",
+  "pool_assets": 36,
+  "shots": 94
+ },
+ "episode": "E1",
+ "five_binding_checks_2026_11_21": [
+  {
+   "check": "1. COLLISION-FREEDOM",
+   "evidence": "Design: declared zone per element, stacks in distinct zones. Samples: mechanical box-overlap audit on the renderer's own element boxes = 0 overlaps; dense frame review of all segments.",
+   "result": "PASS"
+  },
+  {
+   "check": "2. SFX DISCIPLINE",
+   "evidence": "3 variants per recurring family, no take twice in a row (placement audit); every sync effect tied to a named visible action in the design's Sound lines; levels measured against narration (beds \u224824+ dB under; effects \u22654 dB under).",
+   "result": "PASS"
+  },
+  {
+   "check": "3. READABILITY",
+   "evidence": "Every text over a photo/document sits on a backing plate keyed to its own window (plates render inside the element window only \u2014 the E6 t=0 plate defect designed out); verified on rendered frames at element peaks in all segments and on 1080p stills.",
+   "result": "PASS"
+  },
+  {
+   "check": "4. TIMING",
+   "evidence": "Every element reveal = the ASR start of its spoken word (audit re-derivation: worst diff 0.0 s); document bands sweep line-by-line with the spoken passage.",
+   "result": "PASS"
+  },
+  {
+   "check": "5. PHOTO ERA/SUBJECT FIT",
+   "evidence": "Per-asset dated verdicts in scene-design.md's pool table (36 assets). Modern items rejected on sight during selection (2013/2015 FRBNY photos, modern crowds, a modern then-and-now gimmick photo, Russian savings books for the US passbook slot). Three items not obtainable in PD sources are named with fallbacks in the design doc \u2014 nothing silently substituted.",
+   "result": "PASS"
+  }
+ ],
+ "frame_review_findings_fixed": [
+  "DepthFlow plate for the floor photograph warped the interior (depth-model failure) \u2014 rejected on frame review; replaced with a camera-move photo treatment; recorded in scene-design.md",
+  "Kinetic container visible before its reveal (fade-out clamp) \u2014 fixed by gating the container on the reveal window; verified on re-render",
+  "DayCards/LedgerTotal text elements rendered inside shot sequences read segment-absolute times and never appeared \u2014 restructured to segment-level rendering; verified on stills",
+  "Document bands swept at the number word and cameras focused by guess \u2014 bands now sweep line-by-line with the passage and focus on the OCR band centers; verified on frames",
+  "Pyramid re-rose from zero at B2_C10 and its CALL tag showed early \u2014 C10 now starts built, tag gated to its card's reveal",
+  "Gemini stills finding (minor, verified real): the 16.4M counter text wrapped and clipped inside its plate \u2014 RollCounter now sizes by final-string length with nowrap; fixed and re-verified on a 1080p still"
+ ],
+ "gemini_qc": {
+  "budget": "4 planned (stills 1 + video 1 = 2 planned requests)",
+  "report": "gemini-qc-report.json",
+  "stills_pass": "DONE \u2014 5 stills at 1920x1080 with context sidecars; 1 minor finding (counter text overflow, Image 1), verified real against the still, fixed at the root (see frame_review_findings_fixed), re-verified locally on a new 1080p still",
+  "tool": "kit scripts/gemini_qc.py",
+  "verdict": "INCOMPLETE (video pass only); stills pass clean after the verified fix",
+  "video_pass": "INCOMPLETE \u2014 HTTP 503 (provider high demand) on the single permitted attempt; 0 generate requests consumed by the attempt (used_requests total = 1, the stills pass). Same standing provider pattern as E5/E6; retry belongs to the full-render gate"
+ },
+ "master": {
+  "duration_s": 581.97,
+  "file": "narration_master.wav",
+  "note": "FLAT master, sealed at the voice stage. All sample timings conform to this master from its ASR word stream.",
+  "sha256": "0f4f87a661695f9d23af5455cfbebbd2746ef59bab524a7022a9e8e488843812"
+ },
+ "not_obtained_escalations": [
+  "Bank of United States run photograph, Bronx, December 11, 1930 (press archives: Bettmann/Getty, NY Daily News) \u2014 would restore B8_C4's designed photo shot",
+  "A 1920s American savings-bank passbook (deposit book) photograph \u2014 would restore B8_C1's designed passbook shot",
+  "A period photograph of the Federal Reserve Bank of New York \u2014 would restore B3_C4's designed photo shot"
+ ],
+ "release": {
+  "duration_s": 117.82,
+  "file": "e1-samples.mp4",
+  "frames": 3530,
+  "loudness": {
+   "integrated_lufs": -14.41,
+   "method": "two-pass linear loudnorm",
+   "true_peak_db": -1.49
+  },
+  "proof_file": "e1-proof.mp4",
+  "proof_sha256": "aeb46bb33ff9b399cd991247b347fe301960701a45c251568601a3da93fdad8d",
+  "repo": "mojeroshd/Studio",
+  "sha256": "e4e08c19322b431989d6348f406a2e652c1fde8e26f1c8f52b9c0f2aa48b6099",
+  "tag": "test-e1-samples-20261120-01",
+  "verified": "Redownloaded from the prerelease; sha256sum -c OK for both assets"
+ },
+ "segments": [
+  {
+   "frames": 1003,
+   "id": "E1S1",
+   "master_span_s": [
+    0.0,
+    33.44
+   ],
+   "name": "cold open",
+   "shots": [
+    "B1_C1",
+    "B1_C2",
+    "B1_C3",
+    "B1_C4",
+    "B1_C5"
+   ],
+   "size": "960x540"
+  },
+  {
+   "frames": 1354,
+   "id": "E1S2",
+   "master_span_s": [
+    272.02,
+    317.14
+   ],
+   "name": "the ledger / three piles hero",
+   "shots": [
+    "B6_C1",
+    "B6_C2",
+    "B6_C3",
+    "B6_C4",
+    "B6_C5",
+    "B6_C6"
+   ],
+   "size": "960x540"
+  },
+  {
+   "frames": 1173,
+   "id": "E1S3",
+   "master_span_s": [
+    69.74,
+    108.84
+   ],
+   "name": "mechanism \u2014 the margin pyramid",
+   "shots": [
+    "B2_C5",
+    "B2_C6",
+    "B2_C7",
+    "B2_C8",
+    "B2_C9",
+    "B2_C10"
+   ],
+   "size": "960x540"
+  },
+  {
+   "frames": 939,
+   "id": "E1Proof",
+   "master_span_s": [
+    278.4,
+    309.7
+   ],
+   "name": "ProofDoc \u2014 all four OCR bands on FRB p.703",
+   "shots": [
+    "B6_C2",
+    "B6_C3",
+    "B6_C4",
+    "B6_C5"
+   ],
+   "size": "960x540"
+  }
+ ],
+ "stage": "scene_sample",
+ "title": "Where Did the Money Go? The Crash of 1929"
+}
