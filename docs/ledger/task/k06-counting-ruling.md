@@ -60,8 +60,8 @@ extended, not replaced; no parallel system built.
 
 ## Results
 
-- Commits on main: (gate amendment), (checklist + DECISIONS + this
-  ledger) — hashes recorded in the closing report.
+- Commits on main: `84fcdfd` (gate amendment: core + CLI + tests),
+  `713c308` (STAGE_RULES V1 + DECISIONS + this ledger).
 - E1 voice sealed on branch task/e1-1929-stage1 under the amended
   machinery: synthesis_requests = 2, repair_requests = 7,
   repair_log → the episode's voice.md + synthesis journal;
