@@ -10,15 +10,15 @@
     },
     "final_package": {
       "artifact": "final-package-record.json",
-      "date": "2026-11-20",
-      "recorded_by": "Agent (E6 Gate 5, owner full autonomy)",
-      "sha256": "4ef40c391dd330951dc7751bf245020806845e11c08525a8cd8a8db0945b7a6e"
+      "date": "2026-11-21",
+      "recorded_by": "Agent (E6 fix run 2026-11-21)",
+      "sha256": "0a892d199f1a9ad984f8f606370a6d90d8152db7003c5c61ce76199550526418"
     },
     "full_render": {
       "artifact": "full-render-record.json",
-      "date": "2026-11-20",
-      "recorded_by": "Agent (E6 full-render workstream, owner full autonomy)",
-      "sha256": "64379202d363497981b997f3af79e43eca52a8e9f2f2142c71be38370e239270"
+      "date": "2026-11-21",
+      "recorded_by": "Agent (E6 fix run 2026-11-21)",
+      "sha256": "1a6007ce0626f6b33bb31094ffd170081ce94b78b0750a905f894b2c38170aa0"
     },
     "scene_sample": {
       "artifact": "scene-sample-record.json",
@@ -45,5 +45,5 @@
       "sha256": "48d93fe1dd94cc1f0bd00717456289c04b2d3be8f448992125c65587a78d678d"
     }
   },
-  "state_sha256": "513850a71981158b3f3d9700843243e6c9c906b5230b61c35430aea1edf28155"
+  "state_sha256": "6483bc3c23523ccfc261f8cf302ac0155cf30054a4865768dc8727ab54b230a7"
 }
