@@ -59,3 +59,107 @@
 
 Working files: `~/workspace/studio-work/runtime/e1/voice/`
 (spec.json, tts-journal.jsonl, candidates/, parts/, ASR reports).
+
+## Execution record (2026-11-20/21)
+
+### Request log — every synthesis generation (journal: tts-journal.jsonl)
+
+| # | UTC | Key | Request | Result |
+|---|---|---|---|---|
+| 1 | 2026-11-20 23:54:19 | D (key5) | P1 main (B1–B5) | OK — 271.52 s, SHA 0f881f29… |
+| 2 | 2026-11-20 23:56:37 | D (key5) | P2 main (B6–B10) | OK — 310.80 s, SHA 681c2b23… |
+| 3 | 2026-11-20 23:58:48 | D (key5) | F1 fragment "dollars at the end of September." | OK — verified 100% |
+| 4 | 2026-11-20 23:58:55 | D (key5) | F2 fragment "dollars out of broker loans." | OK — verified 100% |
+| 5 | 2026-11-20 23:59:07 | A (key1) | F3 fragment "dollars in that single month." | OK — verified 100% |
+| 6 | 2026-11-20 23:59:17 | A (key1) | F4 fragment "dollars was a price — … number changed." | OK — verified 100% |
+| 7 | 2026-11-20 23:59:30 | A (key1) | U1 sentence unit (B7S8, "prices") | OK audio — DEFECTIVE (said "crisis" again); discarded |
+| 8 | 2026-11-20 23:59:38 | A (key1) | U2 sentence unit (B5S3, "brokers") | OK — verified 100% |
+| 9 | 2026-11-21 00:00:08 | A (key1) | F5 fragment attempt | REFUSED — HTTP 429 (provider: retry in 7h59m50s); no audio produced; key not retried |
+| 10 | 2026-11-21 00:00:18 | B (key3) | F5 fragment "the prices, owed by people who now had to pay in cash." | OK — verified 100% + single-burst frication proof of "prices" |
+
+**Completed synthesis generations: 9** (2 mains + 7 repair units).
+Refused attempts (no audio): 1. Key state after the run: D capped
+(10/10 with E6 use), A capped (429, reopen ≈ 08:00 UTC), B 1 used
+today, C unused today.
+
+### What the two main takes contained (per-part ASR on arrival)
+
+Both parts were complete and in order; every deviation was
+number-form rendering, tokenization or alignment jitter EXCEPT six
+genuine defects, all proven acoustically before any repair (L358 —
+clip passes and energy profiles first, repairs after):
+
+1. **"dollars" dropped after "billion" ×4** — P1 B2S8 ("twenty-two
+   billion dollars at…"), P2 B6S2 ("pulled two billion dollars out
+   of…"), P2 B6S4 ("two point four billion dollars in…"), P2 B10S3
+   ("twenty-six billion dollars was a price"). Proof: "billion"
+   token spans 0.32–0.38 s (the bare-word signature) with continuous
+   flow into the next word and no /d/ closure dip; two further
+   "dollars" loci in the same takes were PROVEN PRESENT by their
+   0.92–0.98 s spans and left unrepaired. Same failure family as
+   E6's B4 deterministic drop.
+2. **"prices" spoken as "crisis"** — P2 B7S8 ("debts that survived
+   the prices"). Proof: TWO frication bursts in the token (the
+   /s…s/ of "crisis") in the P2 take and again in the U1 sentence
+   unit — a context-driven misread, deterministic across two
+   generations, like E6's drop.
+3. **"brokers" heard as "broker"** — P1 B5S3. Two ASR passes agreed;
+   no /z/ frication stretch found. Treated as a genuine defect and
+   repaired (the U2 unit renders "brokers" at 100%).
+
+### Repairs (sentence/fragment level only, V6; splice-record.json)
+
+- The four "dollars" loci: tail fragments with **"dollars" as the
+  fragment-initial word** (the E6-proven fix) spliced in after
+  "billion" at energy-minimum word boundaries; sentence spans cut
+  at pause midpoints.
+- B7S8: U1 (whole sentence) repeated the misread and was
+  discarded; F5 (tail fragment without the "survived the" trigger
+  context) verified 100% with a single-burst "prices" profile and
+  was spliced in after "survived".
+- B5S3: U2 whole-sentence unit spliced at pause midpoints.
+- Every insert was proven **bit-identical** inside the repaired
+  parts; both repaired parts were re-verified in full.
+
+### Master
+
+- Assembly: plain concatenation of the two repaired parts, gap 0.
+- **narration_master.wav — 581.97 s, SHA-256
+  `0f4f87a661695f9d23af5455cfbebbd2746ef59bab524a7022a9e8e488843812`**
+  (24 kHz mono), at `~/workspace/studio-work/runtime/e1/voice/`.
+  Repaired parts: P1 271.63 s, P2 310.34 s.
+- Listening MP3: `~/workspace/your_files/e1-1929-narration-audio.mp3`
+  (96 kbps mono).
+- **Full-master ASR adjudication: genuine deviations ZERO, adjusted
+  coverage 100%** (strict 1,444/1,573 = 91.8%; all residuals
+  classified — number forms with exact values, tokenization, jitter
+  pairs, and the loci ruled by evidence in asr-adjudication.json,
+  including the master pass's own "crisis" rendering, disproven by
+  the master's single-burst frication profile). K26 [V7]: zero
+  impossible-timestamp words; no exclusions.
+- **Join check [V5, L359]** (join-seam-analysis.json, join-clip.wav):
+  the single P1→P2 join scored against the 8 internal beat
+  boundaries — pause 0.55 s (internal range 0.01–1.09, median 0.42);
+  after-join speech rate 2.5 wps and level inside the episode's
+  internal band; the step sizes (+4.15 dB level, +49.7% rate) are
+  inflated by B5's quiet closing cadence inside the before-window
+  and are matched or exceeded by boundaries inside single requests
+  (B9: +4.96 dB, +36.6%). No seam signature attributable to the
+  two-request split. Machine measures only; the owner's ear on the
+  listening MP3 remains the human check, as with E6.
+
+### GATE CONFLICT — stage NOT recorded
+
+The plan's counting rule (above) and STAGE_RULES.md V1 bind the
+stage record's `checks.synthesis_requests` to every completed
+synthesis generation. The honest total is **9**, which exceeds the
+[K06] cap of 2. Per the fail-closed design, the voice stage has
+**NOT** been recorded in episode-state.json: sealing it would
+require either declaring a false count or recording a violation as
+if it had passed. The master, this record and all working files are
+complete and delivered; what is missing is only the gate seal,
+which needs a decision above this run (for example: a recorded
+owner/DECISIONS ruling on whether proven-defect splice repairs
+count toward the [K06] two-request cap, or a re-plan of the stage).
+`episode_state.py status` still shows voice: missing, and
+`verify … voice` still passes on the intact text_lock.
