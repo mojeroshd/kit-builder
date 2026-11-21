@@ -11,7 +11,7 @@ import {
   AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig,
 } from 'remotion';
 import { layoutShot } from './layout.mjs';
-import { lerp, springAt, springTable } from './camera.mjs';
+import { lerp, springAt, springProgress, springTable } from './camera.mjs';
 import { FONT_CSS, GOLD, GRADE_FILTER, INK, LINE_HEIGHT, MUTED, PLATE_BG } from './theme';
 // @remotion/layout-utils is vendored with the library (vendor/@remotion/
 // layout-utils) and copied into the host project's node_modules by the
@@ -572,8 +572,254 @@ export const EndCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
   );
 };
 
+/* ---------------- chart templates (format v1.4) ----------------
+ * Ported from the vendored Remocn registry. The components render
+ * EXACTLY the geometry payload layout.mjs computed (points, rects,
+ * paths, label boxes) — no local layout, no local data. Animation is
+ * a draw-on: progress u follows the baked spring step response over
+ * the chart's recorded draw window; at u = 1 the frame is the
+ * complete static chart (static-first contract). */
+
+const ChartLabel: React.FC<{ l: any }> = ({ l }) => (
+  <div style={{
+    position: 'absolute', left: l.x, top: l.y, width: l.w, height: l.h,
+    ...FONT_CSS[l.fontKey], fontSize: l.size, color: l.color,
+    lineHeight: `${l.h}px`, textAlign: l.align, whiteSpace: 'nowrap',
+  }}>{l.text}</div>
+);
+
+const ChartEl: React.FC<{ el: El }> = ({ el }) => {
+  const frame = useCurrentFrame();
+  const { width, height } = useVideoConfig();
+  const anyEl = el as any;
+  const g = anyEl.geometry;
+  const d = anyEl.drawFrames ?? el.frames;
+  const raw = d.to > d.from ? (frame - d.from) / (d.to - d.from) : 1;
+  const u = springProgress(Math.min(1, Math.max(0, raw)));
+  const baseO = elOpacity(frame, el);
+  const fade = Math.min(1, Math.max(0, (u - 0.55) / 0.45)) * baseO;
+  if (!g) return null;
+  const stag = (i: number, n = 0.07) => Math.min(1, Math.max(0, u * (1 + n * 6) - i * n));
+  let svg: React.ReactNode = null;
+  switch (anyEl.chartKind) {
+    case 'MoneyFlow': {
+      const clipW = el.bbox.x + u * el.bbox.w;
+      svg = (
+        <g>
+          <defs>
+            <clipPath id={`${el.id}-clip`}><rect x={el.bbox.x} y={0} width={Math.max(0, clipW - el.bbox.x)} height={height} /></clipPath>
+          </defs>
+          <g clipPath={`url(#${el.id}-clip)`}>
+            {g.bands.map((b: any, i: number) => (
+              <polygon key={i} points={b.pts.map((p: number[]) => p.join(',')).join(' ')} fill={b.color} opacity={0.72} stroke="rgba(10,11,14,0.9)" strokeWidth={3} />
+            ))}
+          </g>
+          {g.nodes.map((n: any, i: number) => (
+            <rect key={i} x={n.x} y={n.y} width={n.w} height={n.h} fill={n.color} opacity={stag(i, 0.05)} />
+          ))}
+        </g>
+      );
+      break;
+    }
+    case 'BarChart': {
+      svg = (
+        <g>
+          <line x1={g.baseline.x0} y1={g.baseline.y} x2={g.baseline.x1} y2={g.baseline.y} stroke="rgba(184,176,160,0.4)" strokeWidth={2} />
+          {g.rects.map((r: any, i: number) => {
+            const p = springProgress(stag(i, 0.05));
+            return <rect key={i} x={r.x} y={g.baseline.y - r.h * p} width={r.w} height={r.h * p} fill={r.color} />;
+          })}
+        </g>
+      );
+      break;
+    }
+    case 'LineChart': {
+      const pts = g.line as number[][];
+      let dot = pts[pts.length - 1];
+      let walked = 0;
+      const target = u * g.length;
+      for (let i = 1; i < pts.length; i++) {
+        const seg = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+        if (walked + seg >= target) {
+          const t = seg === 0 ? 0 : (target - walked) / seg;
+          dot = [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * t, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * t];
+          break;
+        }
+        walked += seg;
+      }
+      svg = (
+        <g>
+          <polyline points={pts.map((p) => p.join(',')).join(' ')} fill="none" stroke={GOLD} strokeWidth={3.5}
+            strokeDasharray={g.length} strokeDashoffset={g.length * (1 - u)} strokeLinejoin="round" strokeLinecap="round" />
+          {pts.map((p, i) => (
+            <circle key={i} cx={p[0]} cy={p[1]} r={5.5} fill={GOLD} opacity={u >= i / (pts.length - 1) - 0.02 ? 1 : 0.15} />
+          ))}
+          <circle cx={dot[0]} cy={dot[1]} r={10} fill="none" stroke={GOLD} strokeWidth={2} opacity={0.8} />
+          <circle cx={dot[0]} cy={dot[1]} r={4.5} fill={GOLD} />
+        </g>
+      );
+      break;
+    }
+    case 'WaterfallChart': {
+      svg = (
+        <g>
+          <line x1={el.bbox.x} y1={g.zeroY} x2={el.bbox.x + el.bbox.w} y2={g.zeroY} stroke="rgba(184,176,160,0.4)" strokeWidth={2} />
+          {g.connectors.map((c: any, i: number) => (
+            <line key={i} x1={c.x0} y1={c.y0} x2={c.x1} y2={c.y1} stroke="rgba(184,176,160,0.55)" strokeWidth={1.6} strokeDasharray="5 5" opacity={u} />
+          ))}
+          {g.rects.map((r: any, i: number) => {
+            const p = springProgress(stag(i, 0.05));
+            return <rect key={i} x={r.x} y={g.zeroY + (r.y - g.zeroY) * p} width={r.w} height={r.h * p} fill={r.color} />;
+          })}
+        </g>
+      );
+      break;
+    }
+    case 'SlopeChart': {
+      svg = (
+        <g>
+          <line x1={g.axis.x1} y1={g.axis.y0} x2={g.axis.x1} y2={g.axis.y1} stroke="rgba(184,176,160,0.3)" strokeWidth={1.5} />
+          <line x1={g.axis.x2} y1={g.axis.y0} x2={g.axis.x2} y2={g.axis.y1} stroke="rgba(184,176,160,0.3)" strokeWidth={1.5} />
+          {g.lines.map((ln: any, i: number) => {
+            const len = Math.hypot(ln.x2 - ln.x1, ln.y2 - ln.y1);
+            return (
+              <g key={i}>
+                <line x1={ln.x1} y1={ln.y1} x2={ln.x2} y2={ln.y2} stroke={ln.color} strokeWidth={ln.w}
+                  strokeDasharray={len} strokeDashoffset={len * (1 - u)} strokeLinecap="round" />
+                <circle cx={ln.x1} cy={ln.y1} r={5} fill={ln.color} opacity={u > 0.05 ? 1 : 0} />
+                <circle cx={ln.x2} cy={ln.y2} r={5} fill={ln.color} opacity={u > 0.9 ? 1 : 0} />
+              </g>
+            );
+          })}
+        </g>
+      );
+      break;
+    }
+    case 'AreaCompare': {
+      svg = (
+        <g>
+          {g.squares.map((sq: any, i: number) => (
+            <rect key={i} x={sq.x} y={sq.y} width={sq.w} height={sq.h} fill={sq.color}
+              opacity={0.92} style={{ transform: `scaleY(${springProgress(stag(i, 0.1))})`, transformBox: 'fill-box', transformOrigin: 'bottom' }} />
+          ))}
+        </g>
+      );
+      break;
+    }
+    case 'ShareDonut': {
+      svg = (
+        <g>
+          {g.paths.map((p: any, i: number) => (
+            <path key={i} d={p.d} fill={p.color} opacity={p.opacity * stag(i, 0.09)} />
+          ))}
+        </g>
+      );
+      break;
+    }
+    case 'TimeBreakdown': {
+      svg = (
+        <g>
+          {g.rows.map((row: any, ri: number) => row.rects.map((r: any, i: number) => (
+            <rect key={`${ri}-${i}`} x={r.x} y={r.y} width={r.w} height={r.h} fill={r.color}
+              style={{ transform: `scaleX(${springProgress(stag(ri * 3 + i, 0.04))})`, transformBox: 'fill-box', transformOrigin: 'left' }} />
+          )))}
+        </g>
+      );
+      break;
+    }
+    case 'UnitGrid': {
+      const totalCells = g.cells.length;
+      svg = (
+        <g>
+          {g.cells.map((c: any, i: number) => {
+            const lit = u >= ((i + 1) / totalCells) * 0.85;
+            return (
+              <rect key={i} x={c.x} y={c.y} width={c.w} height={c.h} rx={2}
+                fill={c.on && lit ? GOLD : 'rgba(201,170,115,0.10)'}
+                stroke="rgba(184,176,160,0.45)" strokeWidth={1} />
+            );
+          })}
+        </g>
+      );
+      break;
+    }
+    case 'TimelineChart': {
+      svg = (
+        <g>
+          <line x1={g.axis.x0} y1={g.axis.y} x2={g.axis.x1} y2={g.axis.y} stroke="rgba(184,176,160,0.5)" strokeWidth={2} />
+          {g.ticks.map((t: any, i: number) => (
+            <line key={i} x1={t.x} y1={g.axis.y - 6} x2={t.x} y2={g.axis.y + 6} stroke="rgba(184,176,160,0.5)" strokeWidth={2} />
+          ))}
+          {g.milestones.map((m: any, i: number) => (
+            <rect key={i} x={m.x - 7} y={m.y - 7} width={14} height={14} fill={GOLD}
+              style={{ transform: 'rotate(45deg)', transformBox: 'fill-box', transformOrigin: 'center' }} opacity={stag(i, 0.1)} />
+          ))}
+          {g.bars.map((b: any, i: number) => (
+            <rect key={i} x={b.x} y={b.y} width={b.w} height={b.h} fill={b.color}
+              stroke={b.stroke ?? 'none'} strokeWidth={b.stroke ? 2 : 0}
+              style={{ transform: `scaleX(${springProgress(stag(i, 0.08))})`, transformBox: 'fill-box', transformOrigin: 'left' }} />
+          ))}
+        </g>
+      );
+      break;
+    }
+    default:
+      return null;
+  }
+  const allLabels = [...(g.labels ?? []), ...(g.callouts ?? [])];
+  return (
+    <>
+      <svg style={{ position: 'absolute', inset: 0, opacity: baseO }} width={width} height={height}>{svg}</svg>
+      {allLabels.map((l: any, i: number) => (
+        <div key={i} style={{ opacity: fade }}><ChartLabel l={l} /></div>
+      ))}
+      {(g.legendRows ?? []).map((r: any, i: number) => {
+        const size = r.chip ?? 26;
+        return (
+          <div key={i} style={{
+            position: 'absolute', left: r.x, top: r.y - size / 2, width: size, height: size,
+            background: r.color, borderRadius: 2, opacity: fade,
+          }} />
+        );
+      })}
+    </>
+  );
+};
+
+const ChartShot: React.FC<{ shot: ShotData }> = ({ shot }) => {
+  const { elements } = useLayout(shot);
+  const plate = elements.find((e) => e.id.endsWith(':chart-plate'));
+  const chart = elements.find((e) => e.kind === 'chart');
+  const title = pick(elements, 'text', 'chart-title');
+  const caption = pick(elements, 'text', 'chart-caption');
+  const credit = pick(elements, 'credit');
+  return (
+    <AbsoluteFill>
+      <PhotoBg shot={shot} dim={0.5} />
+      {plate ? <PlateEl el={plate} radius={8} /> : null}
+      {chart ? <ChartEl el={chart} /> : null}
+      {title ? <TextEl el={title} color={GOLD} align="center" /> : null}
+      {caption ? <TextEl el={caption} color={MUTED} align="center" /> : null}
+      {credit ? <CreditEl el={credit} /> : null}
+    </AbsoluteFill>
+  );
+};
+
+export const MoneyFlow: React.FC<{ shot: ShotData }> = ChartShot;
+export const BarChart: React.FC<{ shot: ShotData }> = ChartShot;
+export const LineChart: React.FC<{ shot: ShotData }> = ChartShot;
+export const WaterfallChart: React.FC<{ shot: ShotData }> = ChartShot;
+export const SlopeChart: React.FC<{ shot: ShotData }> = ChartShot;
+export const AreaCompare: React.FC<{ shot: ShotData }> = ChartShot;
+export const ShareDonut: React.FC<{ shot: ShotData }> = ChartShot;
+export const TimeBreakdown: React.FC<{ shot: ShotData }> = ChartShot;
+export const UnitGrid: React.FC<{ shot: ShotData }> = ChartShot;
+export const TimelineChart: React.FC<{ shot: ShotData }> = ChartShot;
+
 export const TEMPLATES: Record<string, React.FC<{ shot: ShotData }>> = {
   PhotoFull, PhotoCard, DocPage, MapShot, NumberCard, QuoteCard, KineticStatement, EndCard,
+  MoneyFlow, BarChart, LineChart, WaterfallChart, SlopeChart, AreaCompare,
+  ShareDonut, TimeBreakdown, UnitGrid, TimelineChart,
 };
 
 export const FrozenShot: React.FC<{ shot: ShotData }> = ({ shot }) => {

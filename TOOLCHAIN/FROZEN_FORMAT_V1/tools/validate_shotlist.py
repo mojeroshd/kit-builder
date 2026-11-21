@@ -37,6 +37,15 @@ Pilot iteration -02 additions (owner + Gemini review, 2026-11-21):
     (the pixel-level black-screen gate in check_render.py is the
     backstop for shots that do carry an image)
 
+Format v1.4 additions (Remocn port, 2026-11-21):
+  * the ten chart templates: per-template text/value caps, count caps,
+    chart draw-window discipline, and the TOTALS INVARIANTS — MoneyFlow
+    sources must sum to the declared target, a WaterfallChart bridge
+    must close on its declared total, ShareDonut segments must sum to
+    the declared whole, TimeBreakdown sides must each sum to their
+    declared totals. The layout engine enforces the same rules at
+    render time; tools/negative_tests.py proves both layers reject.
+
 Usage:
   python3 tools/validate_shotlist.py --shotlist S.json --pool P.json \
       --cues cue-timings.json [--assets-dir DIR] [--limits src/limits.json]
@@ -46,8 +55,20 @@ import json
 import sys
 from pathlib import Path
 
-ASSET_REQUIRED = {"PhotoFull", "PhotoCard", "DocPage", "MapShot", "NumberCard", "KineticStatement"}
+ASSET_REQUIRED = {"PhotoFull", "PhotoCard", "DocPage", "MapShot", "NumberCard", "KineticStatement",
+                  "MoneyFlow", "BarChart", "LineChart", "WaterfallChart", "SlopeChart",
+                  "AreaCompare", "ShareDonut", "TimeBreakdown", "UnitGrid", "TimelineChart"}
 ASSET_OPTIONAL = {"QuoteCard", "EndCard"}
+
+# Chart templates (format v1.4, ported from the vendored Remocn
+# registry): one shared scaffold — photo backing, chart plate, optional
+# D6 title, one chart element whose geometry the layout engine
+# computes. They are NOT in REAL_BACKING_REQUIRED: the per-line
+# narration fit binds templates whose photo IS the content
+# (NumberCard/KineticStatement); a chart's content is its data, the
+# photo is atmosphere — the PhotoCard position.
+CHART_TEMPLATES = {"MoneyFlow", "BarChart", "LineChart", "WaterfallChart", "SlopeChart",
+                   "AreaCompare", "ShareDonut", "TimeBreakdown", "UnitGrid", "TimelineChart"}
 
 # Templates whose full-frame backing must be a REAL image (photo or
 # document), never a generated matte — iteration -02 black-screen rule.
@@ -74,6 +95,42 @@ class Violations:
 
     def __bool__(self):
         return bool(self.items)
+
+
+def check_chart_window(v: Violations, shot_id: str, chart, duration: float, limits: dict):
+    """The chart draw window, held to the text-window discipline:
+    sane bounds, the chart lives at least the D6 floor, and the
+    completed chart rests >= the static-first minimum."""
+    if chart is None:
+        v.add(f"{shot_id}: chart template missing its chart/flow props")
+        return
+    reveal = chart.get("reveal") or []
+    out = chart.get("out")
+    if len(reveal) != 2 or out is None:
+        v.add(f"{shot_id}: chart missing reveal/out window")
+        return
+    rs, re_ = reveal
+    if not (0 <= rs < re_ <= out <= duration + 1e-6):
+        v.add(f"{shot_id}: chart window reveal={reveal} out={out} outside shot duration {duration}")
+        return
+    lim_g = limits["global"]
+    if out - rs < lim_g["min_hold_s"] - 1e-6:
+        v.add(f"{shot_id}: chart lives {out - rs:.2f}s < {lim_g['min_hold_s']}s floor")
+    sf = (limits.get("complexity") or {}).get("static_first_min_complete_s", 0.3)
+    if out - re_ < sf - 1e-6:
+        v.add(f"{shot_id}: completed chart rests {out - re_:.2f}s < static-first minimum {sf}s")
+
+
+def _str_check(v: Violations, shot_id: str, value, max_chars: int, label: str):
+    if not isinstance(value, str) or not value.strip():
+        v.add(f"{shot_id}: {label} missing text")
+    elif len(value) > max_chars:
+        v.add(f"{shot_id}: {label} over {max_chars} chars")
+
+
+def _num_check(v: Violations, shot_id: str, value, label: str):
+    if not isinstance(value, (int, float)) or isinstance(value, bool):
+        v.add(f"{shot_id}: {label} must be a number")
 
 
 def check_window(v: Violations, shot_id: str, label: str, prop, duration: float, limits_g):
@@ -353,6 +410,221 @@ def main() -> int:
             if len(card.get("subline", "")) > L["subline_max_chars"]:
                 v.add(f"{sid}: endcard subline over {L['subline_max_chars']} chars")
             check_window(v, sid, "endcard", {"text": card.get("title", ""), "reveal": card.get("reveal"), "out": card.get("out")}, dur, lim_g)
+        elif tpl in CHART_TEMPLATES:
+            # Format v1.4 chart family: mirror of the layout engine's
+            # rules, including the totals invariants (a chart whose
+            # parts do not sum to its declared whole is a false chart).
+            title = props.get("title")
+            if title:
+                if len(title.get("text", "")) > L["title_max_chars"]:
+                    v.add(f"{sid}: chart title over {L['title_max_chars']} chars")
+                check_window(v, sid, "chart-title", title, dur, lim_g)
+            if tpl == "MoneyFlow":
+                flow = props.get("flow") or {}
+                check_chart_window(v, sid, flow, dur, limits)
+                srcs = flow.get("sources") or []
+                if not (L["min_sources"] <= len(srcs) <= L["max_sources"]):
+                    v.add(f"{sid}: MoneyFlow needs {L['min_sources']}..{L['max_sources']} sources")
+                total_sum = 0.0
+                for i, x in enumerate(srcs):
+                    _str_check(v, sid, x.get("label"), L["label_max_chars"], f"flow source {i} label")
+                    _str_check(v, sid, x.get("valueText"), L["value_max_chars"], f"flow source {i} valueText")
+                    _num_check(v, sid, x.get("value"), f"flow source {i} value")
+                    if isinstance(x.get("value"), (int, float)):
+                        if x["value"] <= 0:
+                            v.add(f"{sid}: flow source {i} value must be > 0")
+                        total_sum += x["value"]
+                tgt = flow.get("target") or {}
+                _str_check(v, sid, tgt.get("label"), L["target_max_chars"], "flow target label")
+                _str_check(v, sid, tgt.get("valueText"), L["value_max_chars"], "flow target valueText")
+                _num_check(v, sid, tgt.get("value"), "flow target value")
+                if isinstance(tgt.get("value"), (int, float)) and srcs:
+                    tol = L["totals_tolerance_frac"] * max(1.0, abs(tgt["value"]))
+                    if abs(total_sum - tgt["value"]) > tol:
+                        v.add(f"{sid}: MoneyFlow totals invariant — sources sum {total_sum} != target {tgt['value']}")
+            else:
+                chart = props.get("chart") or {}
+                check_chart_window(v, sid, chart, dur, limits)
+                if tpl == "BarChart":
+                    bars = chart.get("bars") or []
+                    if not (L["min_bars"] <= len(bars) <= L["max_bars"]):
+                        v.add(f"{sid}: BarChart needs {L['min_bars']}..{L['max_bars']} bars")
+                    for i, b in enumerate(bars):
+                        _str_check(v, sid, b.get("label"), L["label_max_chars"], f"bar {i} label")
+                        _str_check(v, sid, b.get("valueText"), L["value_max_chars"], f"bar {i} valueText")
+                        _num_check(v, sid, b.get("value"), f"bar {i} value")
+                        if isinstance(b.get("value"), (int, float)) and b["value"] < 0:
+                            v.add(f"{sid}: bar {i} value must be >= 0 (signed bridges are WaterfallChart)")
+                    hl = chart.get("highlight")
+                    if hl is not None and hl not in [b.get("label") for b in bars]:
+                        v.add(f"{sid}: BarChart highlight {hl!r} is not a bar label")
+                elif tpl == "LineChart":
+                    pts = chart.get("points") or []
+                    if not (L["min_points"] <= len(pts) <= L["max_points"]):
+                        v.add(f"{sid}: LineChart needs {L['min_points']}..{L['max_points']} points")
+                    for i, p in enumerate(pts):
+                        _str_check(v, sid, p.get("label"), L["label_max_chars"], f"point {i} label")
+                        _num_check(v, sid, p.get("value"), f"point {i} value")
+                        if p.get("valueText") is not None:
+                            _str_check(v, sid, p.get("valueText"), L["value_max_chars"], f"point {i} valueText")
+                    vals = [p.get("value") for p in pts if isinstance(p.get("value"), (int, float))]
+                    if len(vals) == len(pts) and vals:
+                        if max(vals) == min(vals):
+                            v.add(f"{sid}: LineChart of a flat series says nothing — use NumberCard")
+                        else:
+                            peak = vals.index(max(vals))
+                            for i in {0, peak, len(pts) - 1}:
+                                if not pts[i].get("valueText"):
+                                    v.add(f"{sid}: LineChart point {i} (first/peak/last) needs a valueText callout")
+                elif tpl == "WaterfallChart":
+                    start = chart.get("start") or {}
+                    _str_check(v, sid, start.get("label"), L["label_max_chars"], "waterfall start label")
+                    _str_check(v, sid, start.get("valueText"), L["value_max_chars"], "waterfall start valueText")
+                    _num_check(v, sid, start.get("value"), "waterfall start value")
+                    steps = chart.get("steps") or []
+                    if not (1 <= len(steps) <= L["max_steps"]):
+                        v.add(f"{sid}: WaterfallChart needs 1..{L['max_steps']} steps")
+                    for i, st in enumerate(steps):
+                        _str_check(v, sid, st.get("label"), L["label_max_chars"], f"waterfall step {i} label")
+                        _str_check(v, sid, st.get("valueText"), L["value_max_chars"], f"waterfall step {i} valueText")
+                        _num_check(v, sid, st.get("value"), f"waterfall step {i} value")
+                    tot = chart.get("total")
+                    if tot:
+                        _str_check(v, sid, tot.get("label"), L["label_max_chars"], "waterfall total label")
+                        _str_check(v, sid, tot.get("valueText"), L["value_max_chars"], "waterfall total valueText")
+                        _num_check(v, sid, tot.get("value"), "waterfall total value")
+                        nums = [start.get("value")] + [st.get("value") for st in steps] + [tot.get("value")]
+                        if all(isinstance(x, (int, float)) for x in nums):
+                            end = start["value"] + sum(st["value"] for st in steps)
+                            tol = L["totals_tolerance_frac"] * max(1.0, abs(tot["value"]))
+                            if abs(end - tot["value"]) > tol:
+                                v.add(f"{sid}: WaterfallChart bridge does not close — start + steps = {end}, total says {tot['value']}")
+                elif tpl == "SlopeChart":
+                    _str_check(v, sid, chart.get("beforeLabel"), L["head_max_chars"], "slope beforeLabel")
+                    _str_check(v, sid, chart.get("afterLabel"), L["head_max_chars"], "slope afterLabel")
+                    lines = chart.get("lines") or []
+                    if not (L["min_lines"] <= len(lines) <= L["max_lines"]):
+                        v.add(f"{sid}: SlopeChart needs {L['min_lines']}..{L['max_lines']} lines")
+                    for i, ln in enumerate(lines):
+                        _str_check(v, sid, ln.get("label"), L["label_max_chars"], f"slope line {i} label")
+                        _str_check(v, sid, ln.get("beforeText"), L["value_max_chars"], f"slope line {i} beforeText")
+                        _str_check(v, sid, ln.get("afterText"), L["value_max_chars"], f"slope line {i} afterText")
+                        _num_check(v, sid, ln.get("before"), f"slope line {i} before")
+                        _num_check(v, sid, ln.get("after"), f"slope line {i} after")
+                    hl = chart.get("highlight")
+                    if hl is not None and hl not in [ln.get("label") for ln in lines]:
+                        v.add(f"{sid}: SlopeChart highlight {hl!r} is not a line label")
+                elif tpl == "AreaCompare":
+                    for key in ("before", "after"):
+                        d = chart.get(key) or {}
+                        _str_check(v, sid, d.get("label"), L["label_max_chars"], f"area {key} label")
+                        _str_check(v, sid, d.get("valueText"), L["value_max_chars"], f"area {key} valueText")
+                        _num_check(v, sid, d.get("value"), f"area {key} value")
+                        if isinstance(d.get("value"), (int, float)) and d["value"] <= 0:
+                            v.add(f"{sid}: area {key} value must be > 0")
+                    b, a = (chart.get("before") or {}).get("value"), (chart.get("after") or {}).get("value")
+                    if isinstance(b, (int, float)) and isinstance(a, (int, float)) and b > 0 and a > 0:
+                        if max(b, a) / min(b, a) > L["max_ratio"]:
+                            v.add(f"{sid}: AreaCompare ratio over {L['max_ratio']} — the small magnitude vanishes; use BarChart")
+                    cap = props.get("caption")
+                    if cap:
+                        if len(cap.get("text", "")) > L["caption_max_chars"]:
+                            v.add(f"{sid}: chart caption over {L['caption_max_chars']} chars")
+                        check_window(v, sid, "chart-caption", cap, dur, lim_g)
+                elif tpl == "ShareDonut":
+                    segs = chart.get("segments") or []
+                    if not (L["min_segments"] <= len(segs) <= L["max_segments"]):
+                        v.add(f"{sid}: ShareDonut needs {L['min_segments']}..{L['max_segments']} segments")
+                    seg_sum = 0.0
+                    for i, sg in enumerate(segs):
+                        _str_check(v, sid, sg.get("label"), L["label_max_chars"], f"donut segment {i} label")
+                        _str_check(v, sid, sg.get("valueText"), L["value_max_chars"], f"donut segment {i} valueText")
+                        _num_check(v, sid, sg.get("value"), f"donut segment {i} value")
+                        if isinstance(sg.get("value"), (int, float)):
+                            if sg["value"] <= 0:
+                                v.add(f"{sid}: donut segment {i} value must be > 0")
+                            seg_sum += sg["value"]
+                    tot = chart.get("total") or {}
+                    _str_check(v, sid, tot.get("valueText"), L["total_max_chars"], "donut total valueText")
+                    _str_check(v, sid, tot.get("label"), L["label_max_chars"], "donut total label")
+                    _num_check(v, sid, tot.get("value"), "donut total value")
+                    if isinstance(tot.get("value"), (int, float)) and segs:
+                        tol = L["totals_tolerance_frac"] * abs(tot["value"])
+                        if abs(seg_sum - tot["value"]) > tol:
+                            v.add(f"{sid}: ShareDonut totals invariant — segments sum {seg_sum} != declared total {tot['value']}")
+                    hl = chart.get("highlight")
+                    if hl is not None and hl not in [sg.get("label") for sg in segs]:
+                        v.add(f"{sid}: ShareDonut highlight {hl!r} is not a segment label")
+                elif tpl == "TimeBreakdown":
+                    _str_check(v, sid, chart.get("beforeLabel"), L["head_max_chars"], "breakdown beforeLabel")
+                    _str_check(v, sid, chart.get("afterLabel"), L["head_max_chars"], "breakdown afterLabel")
+                    _num_check(v, sid, chart.get("beforeTotal"), "breakdown beforeTotal")
+                    _num_check(v, sid, chart.get("afterTotal"), "breakdown afterTotal")
+                    segs = chart.get("segments") or []
+                    if not (L["min_segments"] <= len(segs) <= L["max_segments"]):
+                        v.add(f"{sid}: TimeBreakdown needs {L['min_segments']}..{L['max_segments']} segments")
+                    sum_b = sum(sg["before"] for sg in segs if isinstance(sg.get("before"), (int, float)))
+                    sum_a = sum(sg["after"] for sg in segs if isinstance(sg.get("after"), (int, float)))
+                    for i, sg in enumerate(segs):
+                        _str_check(v, sid, sg.get("label"), L["label_max_chars"], f"breakdown segment {i} label")
+                        _str_check(v, sid, sg.get("beforeText"), L["value_max_chars"], f"breakdown segment {i} beforeText")
+                        _str_check(v, sid, sg.get("afterText"), L["value_max_chars"], f"breakdown segment {i} afterText")
+                        _num_check(v, sid, sg.get("before"), f"breakdown segment {i} before")
+                        _num_check(v, sid, sg.get("after"), f"breakdown segment {i} after")
+                    bt, at = chart.get("beforeTotal"), chart.get("afterTotal")
+                    if isinstance(bt, (int, float)) and abs(sum_b - bt) > L["totals_tolerance_frac"] * abs(bt):
+                        v.add(f"{sid}: TimeBreakdown totals invariant — before segments sum {sum_b} != beforeTotal {bt}")
+                    if isinstance(at, (int, float)) and abs(sum_a - at) > L["totals_tolerance_frac"] * abs(at):
+                        v.add(f"{sid}: TimeBreakdown totals invariant — after segments sum {sum_a} != afterTotal {at}")
+                elif tpl == "UnitGrid":
+                    _num_check(v, sid, chart.get("total"), "unit grid total")
+                    _num_check(v, sid, chart.get("highlighted"), "unit grid highlighted")
+                    _str_check(v, sid, chart.get("countText"), L["count_max_chars"], "unit grid countText")
+                    tot = chart.get("total")
+                    if isinstance(tot, (int, float)):
+                        import math as _math
+                        n = _math.isqrt(int(tot)) if float(tot).is_integer() else 0
+                        if not float(tot).is_integer() or n * n != int(tot) or not (16 <= tot <= 100):
+                            v.add(f"{sid}: UnitGrid total must be a perfect square 16..100 (got {tot})")
+                    hl = chart.get("highlighted")
+                    if isinstance(hl, (int, float)) and isinstance(tot, (int, float)):
+                        if not float(hl).is_integer() or not (0 <= hl <= tot):
+                            v.add(f"{sid}: UnitGrid highlighted must be an integer 0..total")
+                    cap = props.get("caption")
+                    if cap:
+                        if len(cap.get("text", "")) > L["caption_max_chars"]:
+                            v.add(f"{sid}: chart caption over {L['caption_max_chars']} chars")
+                        check_window(v, sid, "chart-caption", cap, dur, lim_g)
+                elif tpl == "TimelineChart":
+                    import re as _re
+                    def _mi(x):
+                        m = _re.match(r"^(\d{4})(?:-(\d{2}))?$", str(x or ""))
+                        if not m:
+                            return None
+                        mo = int(m.group(2) or 1)
+                        return int(m.group(1)) * 12 + (mo - 1) if 1 <= mo <= 12 else None
+                    axis = chart.get("axis") or {}
+                    a0, a1 = _mi(axis.get("from")), _mi(axis.get("to"))
+                    if a0 is None or a1 is None or not a1 > a0:
+                        v.add(f"{sid}: TimelineChart axis is empty or malformed")
+                    evs = chart.get("events") or []
+                    if not (1 <= len(evs) <= L["max_events"]):
+                        v.add(f"{sid}: TimelineChart needs 1..{L['max_events']} events")
+                    for i, ev in enumerate(evs):
+                        _str_check(v, sid, ev.get("label"), L["label_max_chars"], f"timeline event {i} label")
+                        f, t = _mi(ev.get("from")), _mi(ev.get("to"))
+                        if f is None or t is None or not t > f:
+                            v.add(f"{sid}: timeline event {i} ends before it starts or is malformed")
+                        elif a0 is not None and a1 is not None and (f < a0 or t > a1 + 1):
+                            v.add(f"{sid}: timeline event {i} lies outside the axis")
+                    miles = chart.get("milestones") or []
+                    if len(miles) > L["max_milestones"]:
+                        v.add(f"{sid}: TimelineChart allows at most {L['max_milestones']} milestones")
+                    for i, mstone in enumerate(miles):
+                        _str_check(v, sid, mstone.get("label"), L["milestone_max_chars"], f"timeline milestone {i} label")
+                        at = _mi(mstone.get("at"))
+                        if at is None or (a0 is not None and a1 is not None and not (a0 <= at <= a1)):
+                            v.add(f"{sid}: timeline milestone {i} lies outside the axis or is malformed")
 
         # ---- first-reveal offset (iteration -02) ----
         # A shot whose full-frame element is a real image is never empty.
@@ -364,7 +636,9 @@ def main() -> int:
         gates = limits.get("gates") or {}
         is_matte_backing = bool(entry) and (entry.get("license") or "").strip().lower() == "generated in-house"
         has_real_image = bool(asset_id) and not is_matte_backing and tpl in (
-            "PhotoFull", "PhotoCard", "DocPage", "MapShot", "NumberCard", "KineticStatement", "QuoteCard")
+            "PhotoFull", "PhotoCard", "DocPage", "MapShot", "NumberCard", "KineticStatement", "QuoteCard",
+            "MoneyFlow", "BarChart", "LineChart", "WaterfallChart", "SlopeChart",
+            "AreaCompare", "ShareDonut", "TimeBreakdown", "UnitGrid", "TimelineChart")
         if not has_real_image:
             firsts = []
             for key in ("caption", "label", "quote", "attribution"):
@@ -454,6 +728,20 @@ def main() -> int:
                 card = props.get("card") or {}
                 texts += 2 + (1 if card.get("subline") else 0)
                 _w({"reveal": card.get("reveal"), "out": card.get("out")})
+            elif tpl in CHART_TEMPLATES:
+                # photo + chart plate + chart element; the chart's own
+                # labels are data ink on the chart element (the
+                # KineticStatement words precedent) — only the title
+                # and caption count as text elements.
+                plates += 1
+                extras += 1
+                if props.get("title"):
+                    texts += 1; _w(props["title"])
+                if props.get("caption"):
+                    texts += 1; _w(props["caption"])
+                cp = props.get("flow") if tpl == "MoneyFlow" else props.get("chart")
+                if cp and cp.get("reveal") and cp.get("out") is not None:
+                    windows.append((cp["reveal"][1], cp["out"]))
             total = 1 + plates + texts + extras + has_credit
             text_total = texts + has_credit
             focal = texts - (1 if tpl == "EndCard" else 0)  # the fixed NEXT kicker is not focal content

@@ -46,6 +46,7 @@ PROBE_RULES = {  # kind -> (min_std, min_mean)
     "plate": (5.0, None),
     "band": (5.0, None),
     "path": (5.0, None),
+    "chart": (5.0, None),
     "credit": (5.0, None),
     "photo": (8.0, 14.0),
     "doc": (8.0, 14.0),
@@ -125,7 +126,7 @@ def main() -> int:
         # plate-required roles over photos
         if shot.get("asset_id"):
             for e in texts:
-                if e["kind"] == "text" and e.get("role") in {"caption", "card-title", "card-subline", "label", "quote", "attribution", "statement"}:
+                if e["kind"] == "text" and e.get("role") in {"caption", "card-title", "card-subline", "label", "quote", "attribution", "statement", "chart-title", "chart-caption"}:
                     if not e.get("plate"):
                         fails.append(f"{e['id']}: text over photo without a plate")
         # credit-zone reservation (iterations -03/-04): a DocPage

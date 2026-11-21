@@ -12,6 +12,30 @@ export const LIMITS = {
   "width_safety_factor": 1.05
  },
  "templates": {
+  "AreaCompare": {
+   "caption_font_px_at_1080": 28,
+   "caption_max_chars": 70,
+   "caption_min_font_px_at_1080": 24,
+   "label_font_px_at_1080": 30,
+   "label_max_chars": 20,
+   "max_ratio": 100,
+   "title_font_px_at_1080": 40,
+   "title_max_chars": 56,
+   "title_min_font_px_at_1080": 32,
+   "value_font_px_at_1080": 40,
+   "value_max_chars": 10
+  },
+  "BarChart": {
+   "label_font_px_at_1080": 26,
+   "label_max_chars": 14,
+   "max_bars": 8,
+   "min_bars": 2,
+   "title_font_px_at_1080": 40,
+   "title_max_chars": 56,
+   "title_min_font_px_at_1080": 32,
+   "value_font_px_at_1080": 28,
+   "value_max_chars": 10
+  },
   "DocPage": {
    "caption_font_px_at_1080": 30,
    "caption_max_chars": 80,
@@ -32,10 +56,34 @@ export const LIMITS = {
    "statement_max_chars": 220,
    "statement_max_words": 40
   },
+  "LineChart": {
+   "label_font_px_at_1080": 24,
+   "label_max_chars": 10,
+   "max_points": 12,
+   "min_points": 2,
+   "title_font_px_at_1080": 40,
+   "title_max_chars": 56,
+   "title_min_font_px_at_1080": 32,
+   "value_font_px_at_1080": 28,
+   "value_max_chars": 10
+  },
   "MapShot": {
    "label_font_px_at_1080": 36,
    "label_max_chars": 48,
    "label_min_font_px_at_1080": 30
+  },
+  "MoneyFlow": {
+   "label_font_px_at_1080": 26,
+   "label_max_chars": 20,
+   "max_sources": 6,
+   "min_sources": 2,
+   "target_max_chars": 24,
+   "title_font_px_at_1080": 40,
+   "title_max_chars": 56,
+   "title_min_font_px_at_1080": 32,
+   "total_font_px_at_1080": 64,
+   "totals_tolerance_frac": 0.005,
+   "value_max_chars": 10
   },
   "NumberCard": {
    "label_font_px_at_1080": 34,
@@ -66,9 +114,76 @@ export const LIMITS = {
    "quote_font_px_at_1080": 42,
    "quote_max_chars": 180,
    "quote_min_font_px_at_1080": 32
+  },
+  "ShareDonut": {
+   "label_font_px_at_1080": 26,
+   "label_max_chars": 16,
+   "max_segments": 6,
+   "min_segments": 2,
+   "title_font_px_at_1080": 40,
+   "title_max_chars": 56,
+   "title_min_font_px_at_1080": 32,
+   "total_font_px_at_1080": 54,
+   "total_max_chars": 10,
+   "totals_tolerance_frac": 0.005,
+   "value_max_chars": 10
+  },
+  "SlopeChart": {
+   "head_max_chars": 12,
+   "label_font_px_at_1080": 26,
+   "label_max_chars": 14,
+   "max_lines": 6,
+   "min_lines": 2,
+   "title_font_px_at_1080": 40,
+   "title_max_chars": 56,
+   "title_min_font_px_at_1080": 32,
+   "value_max_chars": 10
+  },
+  "TimeBreakdown": {
+   "head_max_chars": 10,
+   "label_font_px_at_1080": 25,
+   "label_max_chars": 16,
+   "max_segments": 5,
+   "min_segments": 2,
+   "title_font_px_at_1080": 40,
+   "title_max_chars": 56,
+   "title_min_font_px_at_1080": 32,
+   "totals_tolerance_frac": 0.005,
+   "value_max_chars": 8
+  },
+  "TimelineChart": {
+   "label_font_px_at_1080": 25,
+   "label_max_chars": 22,
+   "max_events": 6,
+   "max_milestones": 4,
+   "milestone_max_chars": 24,
+   "title_font_px_at_1080": 40,
+   "title_max_chars": 56,
+   "title_min_font_px_at_1080": 32
+  },
+  "UnitGrid": {
+   "caption_font_px_at_1080": 28,
+   "caption_max_chars": 70,
+   "caption_min_font_px_at_1080": 24,
+   "count_font_px_at_1080": 64,
+   "count_max_chars": 12,
+   "title_font_px_at_1080": 40,
+   "title_max_chars": 56,
+   "title_min_font_px_at_1080": 32
+  },
+  "WaterfallChart": {
+   "label_font_px_at_1080": 25,
+   "label_max_chars": 14,
+   "max_steps": 6,
+   "title_font_px_at_1080": 40,
+   "title_max_chars": 56,
+   "title_min_font_px_at_1080": 32,
+   "totals_tolerance_frac": 0.005,
+   "value_font_px_at_1080": 27,
+   "value_max_chars": 10
   }
  },
- "version": "1.3",
+ "version": "1.4",
  "gates": {
   "first_reveal_max_offset_s": 0.5,
   "count_min_window_s": 1.2,
