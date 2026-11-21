@@ -5,7 +5,7 @@
   "fps": 30,
   "frame": 150
  },
- "note": "Rendered from goldens/golden-props.json in the 06_FROZEN_PILOT host project (kit sync at render time recorded in goldens.json via kit_commit). Any template change must regenerate these and report tools/golden_diff.py output. Iteration -03 (format v1.2): credit gold rule is now a vertical bar at the left of the credit text and the credit plate is near-opaque (0.92); KineticStatement renders words on the layout engine's lines; DocPage push-in end state is computed by the layout engine (credit-zone reservation). Diff vs v1.1 goldens: DocPage 0.258%, KineticStatement 1.646%, MapShot 1.057%, NumberCard 1.266%, PhotoCard 0.855%, PhotoFull 1.345% pixels changed; EndCard and QuoteCard identical.",
+ "note": "Rendered from goldens/golden-props.json in the 06_FROZEN_PILOT host project (kit sync at render time recorded in goldens.json via kit_commit). Any template change must regenerate these and report tools/golden_diff.py output. Iteration -04 (format v1.3): DocPage golden now exercises props.crop (excerpt view) + a centred push-in \u2014 the zoom lands on the document's own centre by construction; the golden's band/focus are recorded in crop-view coordinates. Diff vs v1.2 goldens: DocPage 55.533% pixels changed (the excerpt replaces the full-page view); the other seven goldens are pixel-IDENTICAL (0.000%).",
  "files": {
   "G-PhotoFull.png": {
    "shot_id": "G-PhotoFull",
@@ -20,7 +20,7 @@
   "G-DocPage.png": {
    "shot_id": "G-DocPage",
    "template": "DocPage",
-   "sha256": "2dc83127a5a350eb46bc4c16814e10d595e92fbd88ac325d37f6ad8df419b9d0"
+   "sha256": "e5da1522ebe7affc5cd4b40761dd4f0e498b307c3319df68b7a17484073b4c52"
   },
   "G-MapShot.png": {
    "shot_id": "G-MapShot",
@@ -48,5 +48,5 @@
    "sha256": "0f799ff73e4fca5526ccb415606d9d773441c0da2292e8f5daa9f885351c3e71"
   }
  },
- "kit_commit": "0a39692216240ca69afc67b7c5eef6691fae4c18"
+ "kit_commit": "e24531a98aa89665babdd6a70bde5da3152e9e95"
 }

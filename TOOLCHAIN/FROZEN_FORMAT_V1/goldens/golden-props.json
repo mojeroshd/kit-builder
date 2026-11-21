@@ -1,5 +1,5 @@
 {
- "comment": "Fixed sample props for the golden renders — one shot per template. Any template change regenerates the goldens from THIS file and reports tools/golden_diff.py output. Assets are E6 pilot pool files (public/img names in the host project).",
+ "comment": "Fixed sample props for the golden renders \u2014 one shot per template. Any template change regenerates the goldens from THIS file and reports tools/golden_diff.py output. Assets are E6 pilot pool files (public/img names in the host project).",
  "env": {
   "fps": 30,
   "height": 1080,
@@ -10,7 +10,7 @@
    "asset": {
     "file": "cx-b2c9-michigan-capitol.jpg"
    },
-   "credit": "William James Bennett · Public domain",
+   "credit": "William James Bennett \u00b7 Public domain",
    "duration_s": 6,
    "props": {
     "caption": {
@@ -19,7 +19,7 @@
       0.4,
       1.2
      ],
-     "text": "DETROIT, MICHIGAN — 1837"
+     "text": "DETROIT, MICHIGAN \u2014 1837"
     }
    },
    "shot_id": "G-PhotoFull",
@@ -29,7 +29,7 @@
    "asset": {
     "file": "ps-b1c1-bank-interior.jpg"
    },
-   "credit": "Jan Lamsvelt · Public domain",
+   "credit": "Jan Lamsvelt \u00b7 Public domain",
    "duration_s": 6,
    "props": {
     "card": {
@@ -49,14 +49,14 @@
    "asset": {
     "file": "doc-b3c3-statute-sec3.jpg"
    },
-   "credit": "Laws of the State of Michigan · Public domain",
+   "credit": "Laws of the State of Michigan \u00b7 Public domain",
    "duration_s": 6,
    "props": {
     "band": {
-     "x0": 0.1008,
-     "x1": 0.8264,
-     "y0": 0.1486,
-     "y1": 0.2161
+     "x0": 0.1087,
+     "y0": 0.4075,
+     "x1": 0.8913,
+     "y1": 0.5925
     },
     "bandWindow": {
      "out": 5.8,
@@ -73,7 +73,19 @@
      ],
      "text": "THE ACT OF MARCH 15, 1837"
     },
-    "docAspect": 0.6324
+    "docAspect": 0.6324,
+    "focus": {
+     "x0": 0.06,
+     "y0": 0.34,
+     "x1": 0.94,
+     "y1": 0.66
+    },
+    "crop": {
+     "x0": 0.0,
+     "y0": 0.0,
+     "x1": 0.9272,
+     "y1": 0.3647
+    }
    },
    "shot_id": "G-DocPage",
    "template": "DocPage"
@@ -82,7 +94,7 @@
    "asset": {
     "file": "map-b4c3-michigan-1837.jpg"
    },
-   "credit": "Period map · Public domain",
+   "credit": "Period map \u00b7 Public domain",
    "duration_s": 6,
    "props": {
     "label": {
@@ -150,7 +162,7 @@
    "asset": {
     "file": "ps-b10c15-counted-coin.jpg"
    },
-   "credit": "Wikimedia Commons · Public domain"
+   "credit": "Wikimedia Commons \u00b7 Public domain"
   },
   {
    "duration_s": 6,
@@ -201,7 +213,7 @@
    "asset": {
     "file": "ps-b1c3-half-dollars.jpg"
    },
-   "credit": "National Museum of American History · Public domain"
+   "credit": "National Museum of American History \u00b7 Public domain"
   },
   {
    "duration_s": 6,
@@ -212,7 +224,7 @@
       0.4,
       1.2
      ],
-     "subline": "The bank holiday — next on Time And Ledger",
+     "subline": "The bank holiday \u2014 next on Time And Ledger",
      "title": "MARCH 1933: WHICH BANKS REOPEN?"
     }
    },
