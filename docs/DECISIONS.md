@@ -1185,3 +1185,38 @@ v1.2; the changes are recorded in docs/FROZEN_FORMAT_V1.md
   (test-e6-pilot-samples-20261121-03) are delivered and production
   stops again: no full render, no upload, until the owner + Gemini
   review them. DYdylHOoG3w stays private and unscheduled.
+
+## 2026-11-21 — Pilot iteration -04: rulings from the third pilot review (owner)
+
+- **The music recipe is a real track at the owner-approved ratio.**
+  The owner rejected the -03 synthesized follower bed (audible but
+  too loud and artificial) and calibrated the level himself on
+  three 5-second tests, approving v3 («تاییده»): the bank track
+  "Density & Time" by EBB — the track E5's shipped mix used — at
+  the v3 bed:narration relationship, measured on the test's
+  decomposed components as −13.83 dB (pooled bed RMS over
+  narration-inactive 50 ms windows minus pooled narration RMS over
+  active windows). The -03 small-speaker gate's LEVEL thresholds
+  are superseded by this ear calibration; the gate keeps its
+  spectral criteria and now takes the binding ratio from the
+  finished mix (`--mix`). No synthesized bed, no follower, one
+  constant gain — until the owner rules otherwise.
+- **Mastering is one bus with a closed-loop gain solve.** Any
+  per-segment loudness normalization measurably breaks a pooled
+  bed:narration ratio (+3.28 dB dynamic / +2.41 dB linear on this
+  material), so the samples mix is loudnormed once as a whole and
+  the bed gain iterates against the mastered file's measured
+  ratio. The delivered -04 file: −14.62 LUFS, TP −1.12 dBTP,
+  ratio −13.32 dB (Δ +0.51 vs approved).
+- **The DocPage zoom lands on the document's centre.** The push-in
+  scales about the presented view's centre by construction in the
+  layout engine; it is never re-aimed at a focus rect and never
+  shifted to clear the credit (the view scales down instead).
+  Aiming data travels via `props.crop` — the presented excerpt
+  whose centre is the spoken lines — with focus/band coordinates
+  in crop-view coordinates. A layout test in check_render.py
+  asserts zoom centre == document centre on every DocPage shot.
+- **Autonomy remains suspended.** The -04 samples
+  (test-e6-pilot-samples-20261121-04) are delivered and production
+  stops again: no full render, no upload, until the owner +
+  Gemini review them. DYdylHOoG3w stays private and unscheduled.

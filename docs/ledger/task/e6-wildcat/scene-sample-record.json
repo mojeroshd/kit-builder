@@ -351,5 +351,34 @@
    "verified_by_redownload": "SHA-256 re-verified after download from the release; ffprobe: 960x540, 2405 video frames, 80.20 s"
   },
   "stop": "Delivered for owner + Gemini review. NO full render, NO YouTube upload. DYdylHOoG3w stays private and unscheduled. Autonomy remains suspended at the samples checkpoint."
+ },
+ "pilot_frozen_format_v1_iteration_04": {
+  "date": "2026-11-21",
+  "trigger": "Owner review of pilot samples -03: music audible but TOO LOUD and artificial-sounding (synthesized follower recipe rejected) + DocPage zoom drifts right (owner screenshots: page slides right, black at left, credit squeezed). Owner then calibrated music levels on three 5 s tests and APPROVED v3 (the real EBB track at one-third of v2's bed amplitude). Brief: TWO changes only vs -03.",
+  "verification": "Both brief items verified against -03 artifacts before building: (1) v3 stems decomposed exactly (v1 = N + B, v2 = N + B/2 -> N = 2*v2 - v1, B = 2*(v1 - v2); reconstruction corr 0.999998); the approved ratio measured by the gate's method (50 ms windows, active = narration >= -50 dBFS, pooled) = -13.83 dB; v3 decoded-mp4 gap RMS over 2.15-2.75 s = -32.75 dBFS vs the reported -32.77. (2) -03 manifest zoom centres: B2_C9 cx 1384.81, B6_C2 cx 1407.51, B8_C1 cx 1397.71 vs doc centres 960 — the right-shift confirmed in the layout's own numbers.",
+  "library_changes": "FROZEN FORMAT v1.3 (kit branch task/frozen-format-v1-pilot02): layout.mjs DocPage — props.crop (presented excerpt view; view aspect = docAspect x crop w/h), zoom scales about the VIEW CENTRE and records it as zoom.cx/cy (never re-aimed at focus, never shifted for the credit; zoom steps down, then the view scales down), focus only sizes the zoom; templates.tsx — pivot = view centre, crop rendered by scaling the full page inside the doc view; check_render.py — centred-footprint mirror + LAYOUT TEST asserting zoom centre == doc centre (0.51 px); validate_shotlist.py — crop geometry; small_speaker_check.py — level criterion replaced by the APPROVED RATIO (limits gates.music_approved_gap_rel_db = -13.83, tolerance 1.5), binding measurement on the finished mix via --mix, spectral criteria kept; limits.json v1.3 records the music-rule amendment. Golden DocPage regenerated with crop+focus (55.533% pixels vs v1.2); the other seven goldens pixel-identical (0.000%).",
+  "data_changes": "patch_pilot04.py (backup shotlist-03-backup.json): crops + focus rects converted to crop-view coordinates on the four focus DocPage shots only — B1_C1 crop y 0.749-1.0 (nails paragraph), B2_C9 top half, B6_C2 top 72%, B8_C1 top 55%; each crop centres the -03 focus (asserted in the patch). No other shot data changed; narration stems bit-identical to -03 (SHA-256 compared per segment).",
+  "audio_music": "build_audio04.py: bed = real EBB track 'Density & Time' (runtime/e3/bank) excerpts at episode time + 0.80 s (E5's measured offset), ONE constant gain, no synthesis/follower. Mastering: the inherited per-segment loudnorm measurably breaks a pooled bed:narration ratio (+3.28 dB dynamic, +2.41 dB linear — bed energy sits in SegC, narration is even), so the concatenated mix is loudnormed ONCE (iterated measured passes to -14.5, TP target -1.3) and the bed gain is solved in a closed loop on the mastered file (iterations: gain -12.51 -> REL -11.04; gain -15.30 -> REL -13.37 on the mastered wav). Final file: -14.62 LUFS, TP -1.12 dBTP, ratio -13.32 dB (delta +0.51 vs approved -13.83, inside +/-1); bed present in every narration gap (quietest gap -44.1 dBFS).",
+  "gates": {
+   "validate_shotlist": "PASS (92 shots, 100 cues exactly once, 91 unique assets, all holds satisfy D6)",
+   "word_sync_audit": "PASS (10 words-mode shots, 104 words, tolerances -0.05/+0.20 s; staleness clean) — unchanged data, re-run",
+   "check_render": "PASS (358 elements; appearance probe clean; black-screen gate: all 16 sampled shots are real images, midpoint means 30.2-148.5 range as -03 except reframed DocPages; zoom-centre layout test PASS on all 10 DocPage shots — the four zoom centres equal the doc centres exactly: (960, 496.8), (960, 489.79), (960, 489.79), (960, 496.8))",
+   "final_gates": "PASS (2405/2405 frames, A/V 80.20/80.19 s, zero black >=1 s, zero silence >=5 s, -14.62 LUFS, TP -1.12)",
+   "small_speaker_check_amended": "stems04 + final mix PASS (band loss -2.65 dB; mono 0.0; corr 1.0; mix ratio -13.32 within 1.5 of approved -13.83; recovery 100%; stem ratio -16.62 reported — the closed loop pre-compensates the mastering shift); TEETH: stems02 + its file FAIL (band -36.63, mix ratio -10.30), stems03 + its file FAIL (mix ratio -5.28 — the -03 DELIVERED file was far louder than its stems, matching the owner's verdict)",
+   "golden_diff": "vs v1.2 goldens: DocPage 55.533% (new crop+centred-zoom golden installed), all other templates 0.000% pixel-identical; non-DocPage manifest element diff vs -03: zero"
+  },
+  "contact_sheets": "contact-sheets-04/ (4 sheets, all 16 sampled shots at 10/50/90%) reviewed; sheets04/ diff sheets (-03 vs -04 at 50% for all 16 + a DocPage end-state proof strip): only B1_C1 and B6_C2 reframed (gold-framed); B1_C1 excerpt is large and legible with the caption plate and bottom-left credit clear; B6_C2's tall excerpt sits centred (matte at the sides, as all tall DocPages) with the credit fully clear; every other shot visually identical.",
+  "escalations": [
+   "Unchanged from -03: a genuine period photograph of the nine boxes and of tenpenny nails/lead remains UNOBTAINABLE (single chest photo / report pages used, reasons in the -02/-03 sections); B1_C4's backing is a detail crop of the B1_C2 chest photo (flagged for owner judgment in -03, unchanged); B5_C5 Humbug Glory Bank note only 640px LoC copy fetchable (1536px Commons TIFF = recorded full-render upgrade)."
+  ],
+  "deliverable": {
+   "kind": "GitHub prerelease (TEST samples — not for publication)",
+   "repo": "mojeroshd/Studio",
+   "tag": "test-e6-pilot-samples-20261121-04",
+   "url": "https://github.com/mojeroshd/Studio/releases/tag/test-e6-pilot-samples-20261121-04",
+   "sha256": "400d9a441c82b706760e4b41898e5a984a06b5f82ca17463c69baaf44628e29d",
+   "redownload_verified": true
+  },
+  "stop": "Delivered for owner + Gemini review. NO full render, NO YouTube upload. DYdylHOoG3w stays private and unscheduled."
  }
 }

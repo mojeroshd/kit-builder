@@ -338,6 +338,110 @@ their -02 teeth. Goldens regenerated (diff vs v1.1: 0.26–1.65% on
 the six credit/statement templates; EndCard and QuoteCard
 identical).
 
+## Iteration -04 (2026-11-21) — approved music recipe; DocPage zoom centre
+
+The owner reviewed the -03 samples: TEXT and structure stood, but
+(1) the music, though finally audible, was TOO LOUD and sounded
+manipulated — the synthesized follower recipe is rejected; and
+(2) the DocPage push-in drifts RIGHT (his screenshots: the page
+slides right, black opens at the left, the credit is squeezed at
+the frame edge) — in the pre-pilot videos the zoom went to the
+document's centre. TWO changes only; everything else is -03's.
+Limits are now v1.3.
+
+- **Music: the recipe is now a real track at an owner-approved
+  ratio.** On the owner's order, three 5-second tests were built
+  from the cold open: the pre-pilot bed was identified as the real
+  track "Density & Time" by EBB (E3 asset bank; E5's shipped mix
+  proven to carry it ~continuously at episode time + ~0.8 s by
+  cross-correlation). v1 laid it at E5's gap relationship — far too
+  loud, narrator masked (the bed exceeded narration power in 26/36
+  speech windows). v2 at exactly −6 dB — still far too loud. v3 at
+  one-third of v2's bed amplitude — APPROVED by the owner. The
+  approved relationship was extracted from the test stems
+  (v1 = N + B and v2 = N + B/2 exactly, so N = 2·v2 − v1 and
+  B = 2·(v1 − v2); reconstruction corr 0.999998): pooled bed RMS
+  over narration-inactive 50 ms windows minus pooled narration RMS
+  over active windows (active = narration ≥ −50 dBFS) =
+  **−13.83 dB** (cross-check: v3's decoded gap RMS over the owner's
+  2.15–2.75 s window −32.75 dBFS vs the reported −32.77).
+  **MUSIC RULE AMENDED (recorded here and in limits.json):** the
+  -03 gate's LEVEL thresholds (gap bed ≥ −12 dB rel etc.) are
+  superseded by the owner's ear calibration — the music level rule
+  is now "the v3-approved bed:narration ratio"
+  (`gates.music_approved_gap_rel_db = −13.83`, tolerance ±1.5 dB in
+  the gate, ±1 dB in the build's own verification), checked
+  mechanically on the delivered mix. The gate is NOT deleted:
+  `tools/small_speaker_check.py` keeps its spectral sanity criteria
+  (band loss ≥ −6 dB, mono, correlation, recovery) and takes the
+  binding ratio from the finished file via `--mix`. The recipe
+  itself: EBB excerpts at episode time + 0.80 s, ONE constant gain,
+  no synthesis, no follower.
+- **Mastering is one bus, and the gain solve is a closed loop.**
+  The brief masters the finished mix "scaling both components
+  together so the approved ratio is preserved" — the inherited
+  per-segment loudnorm cannot do that, measured on this material:
+  per-segment dynamic loudnorm shifted the pooled ratio by
+  +3.28 dB (delivered −10.55), per-segment linear loudnorm by
+  +2.41 dB (delivered −11.42), because the bed's energy sits mostly
+  in SegC while the narration is spread evenly, so any per-segment
+  gain difference lands in the pooled ratio and dynamic riding
+  lifts the gaps further. -04 loudnorms the CONCATENATED mix once
+  (measured two-pass, iterated — the raw mix's true peak already
+  sits at −1.03, so loudness comes only from limiting and one pass
+  under-delivers: −19.12 → −15.41 → −14.79 LUFS over two passes)
+  and iterates the bed gain against the mastered file's measured
+  ratio (2 iterations: gain −12.51 → −15.30 dB). A plain volume
+  trim cannot reach the norm either (it pushed TP to −0.78, and
+  ffmpeg's alimiter did not catch the TP-setting peaks at any
+  ceiling; loudnorm's true-peak stage with a −1.3 target lands
+  TP ≈ −1.29). Delivered file: **−14.62 LUFS, TP −1.12 dBTP,
+  ratio −13.32 dB (Δ +0.51 vs approved, inside ±1)**; bed present
+  in every narration gap. Gate with teeth: -04 PASS (band loss
+  −2.65 dB, mix ratio −13.32); -02 FAIL (band loss −36.63, mix
+  ratio −10.30); -03 FAIL (mix ratio −5.28 — its DELIVERED file
+  was far louder than its stems' −11.16 suggested, which matches
+  the owner's "too loud" verdict on -03 exactly).
+- **DocPage zoom: the centre by construction.** The layout engine
+  now scales the push-in about the document VIEW's centre and
+  records that centre as `zoom.cx/cy` — the zoom can never be
+  re-aimed at a focus rect or shifted to clear the credit. The
+  focus rect only SIZES the zoom (as deep as the lines need,
+  stepped down until the centred footprint clears the credit
+  zone; if the view itself cannot clear it, the view scales down
+  — never shifts). Aiming data travels via the new `props.crop`:
+  where the spoken lines are not at the page centre, the shot data
+  crops the page to an excerpt whose centre IS those lines, and
+  focus/band coordinates are read in the crop's view coordinates
+  (the template renders the crop by scaling the full page inside
+  the doc view). The four focus shots: B1_C1 crop = the report
+  page's bottom band (the nails paragraph) → zoom 1.09 at
+  (960, 496.8); B2_C9 crop = top half of the 1837 act page →
+  z 1.00 at (960, 489.79); B6_C2 crop = top 72% → z 1.00 at
+  (960, 489.79) (was z 1.97 at cx 1407.51); B8_C1 crop = top 55% →
+  z 1.10 at (960, 496.8) (was cx 1397.71). A layout test in
+  check_render.py asserts zoom centre == doc box centre for every
+  DocPage shot (0.51 px tolerance) and mirrors the centred
+  footprint against the credit zone. One bug was caught by the
+  manifest diff during the build: the 0.02-step zoom search could
+  step over z = 1.00 exactly (grid parity) and trigger a spurious
+  view scale-down on B6_C2 — the search now always tests z = 1.00.
+  Golden: the DocPage golden now carries a crop + focus (it had no
+  zoom coverage before); regenerated — DocPage 55.533% pixels
+  changed vs v1.2 (the excerpt view replaces the full page), the
+  other seven goldens pixel-IDENTICAL (0.000%), which also proves
+  no other template moved. Non-DocPage manifest diff vs -03: zero
+  elements.
+
+Samples -04: prerelease `test-e6-pilot-samples-20261121-04`
+(SHA-256 400d9a44…). All gates pass: validator, word-sync audit
+(104 words), appearance audit + black-screen gate + zoom-centre
+test, final gates (2,405/2,405 frames, A/V 80.20/80.19 s, zero
+silence ≥5 s, zero black ≥1 s, −14.62 LUFS, TP −1.12), amended
+small-speaker gate (above). Diff contact sheets (sheets04) show
+only B1_C1 and B6_C2 reframed; every other sampled shot is
+unchanged.
+
 ## STAGE_RULES triage appendix
 
 Each of the 44 rules of docs/STAGE_RULES.md, classified for this
