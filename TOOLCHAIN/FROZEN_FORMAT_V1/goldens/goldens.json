@@ -1,0 +1,52 @@
+{
+ "env": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "frame": 150
+ },
+ "note": "Rendered from goldens/golden-props.json in the 06_FROZEN_PILOT host project (kit sync at render time recorded in goldens.json via kit_commit). Any template change must regenerate these and report tools/golden_diff.py output.",
+ "files": {
+  "G-PhotoFull.png": {
+   "shot_id": "G-PhotoFull",
+   "template": "PhotoFull",
+   "sha256": "b8d2602a97378ceebaaa1c17db9b9566b89f717906ad19b2ac067ac50257a7f9"
+  },
+  "G-PhotoCard.png": {
+   "shot_id": "G-PhotoCard",
+   "template": "PhotoCard",
+   "sha256": "e33a6a15945905d91f7c664dd28e160e2298353707e1f5e5a42444b70a2ca7ad"
+  },
+  "G-DocPage.png": {
+   "shot_id": "G-DocPage",
+   "template": "DocPage",
+   "sha256": "f5561d0e9fba4dbf54bc9078f748ce854f5ede19916c6c81165b5550184655ec"
+  },
+  "G-MapShot.png": {
+   "shot_id": "G-MapShot",
+   "template": "MapShot",
+   "sha256": "9c8978be9175d9e007fc12709130d2263d7558f2e28abb121284266f96c8f63f"
+  },
+  "G-NumberCard.png": {
+   "shot_id": "G-NumberCard",
+   "template": "NumberCard",
+   "sha256": "b31c225a3cd4b7ecd316a08e3a1716b0a0b320f348f7b350d446a239bc58c6c2"
+  },
+  "G-QuoteCard.png": {
+   "shot_id": "G-QuoteCard",
+   "template": "QuoteCard",
+   "sha256": "bf45e014bac4046e522f3c4cdb50879483b4f51bf78ee652ad493ae8ef5ecebf"
+  },
+  "G-KineticStatement.png": {
+   "shot_id": "G-KineticStatement",
+   "template": "KineticStatement",
+   "sha256": "c278ee17f0f806f11a66af72017888ae6c011c7f161d60b2fc2fc27c5013b981"
+  },
+  "G-EndCard.png": {
+   "shot_id": "G-EndCard",
+   "template": "EndCard",
+   "sha256": "0f799ff73e4fca5526ccb415606d9d773441c0da2292e8f5daa9f885351c3e71"
+  }
+ },
+ "kit_commit": "145e70efee9e25c59dc07b790b83a3aca178d0e2"
+}
