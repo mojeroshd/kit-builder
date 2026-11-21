@@ -5,7 +5,7 @@
   "fps": 30,
   "frame": 150
  },
- "note": "Rendered from goldens/golden-props.json in the 06_FROZEN_PILOT host project (kit sync at render time recorded in goldens.json via kit_commit). Any template change must regenerate these and report tools/golden_diff.py output. Iteration -04 (format v1.3): DocPage golden now exercises props.crop (excerpt view) + a centred push-in \u2014 the zoom lands on the document's own centre by construction; the golden's band/focus are recorded in crop-view coordinates. Diff vs v1.2 goldens: DocPage 55.533% pixels changed (the excerpt replaces the full-page view); the other seven goldens are pixel-IDENTICAL (0.000%).",
+ "note": "Rendered from goldens/golden-props.json in the 06_FROZEN_PILOT host project (kit sync at render time recorded in goldens.json via kit_commit). Any template change must regenerate these and report tools/golden_diff.py output. Iteration -04 (format v1.3): DocPage golden now exercises props.crop (excerpt view) + a centred push-in \u2014 the zoom lands on the document's own centre by construction; the golden's band/focus are recorded in crop-view coordinates. Diff vs v1.2 goldens: DocPage 55.533% pixels changed (the excerpt replaces the full-page view); the other seven goldens are pixel-IDENTICAL (0.000%). Iteration -05 (format v1.4): the Remocn port adds ten chart-template goldens (MoneyFlow, BarChart, LineChart, WaterfallChart, SlopeChart, AreaCompare, ShareDonut, TimeBreakdown, UnitGrid, TimelineChart), rendered in a scratch copy of the pilot host so the E6 project stayed untouched; the eight v1.3 goldens re-rendered pixel-IDENTICAL (0.000%, golden_diff PASS over all 18) \u2014 QuoteCard unchanged, as decided in the audit.",
  "files": {
   "G-PhotoFull.png": {
    "shot_id": "G-PhotoFull",
@@ -46,7 +46,57 @@
    "shot_id": "G-EndCard",
    "template": "EndCard",
    "sha256": "0f799ff73e4fca5526ccb415606d9d773441c0da2292e8f5daa9f885351c3e71"
+  },
+  "G-MoneyFlow.png": {
+   "shot_id": "G-MoneyFlow",
+   "template": "MoneyFlow",
+   "sha256": "a785ad95a73ea8b1f5a029abeeaf7b50d2a71d68def416396533f8865c41c4ba"
+  },
+  "G-BarChart.png": {
+   "shot_id": "G-BarChart",
+   "template": "BarChart",
+   "sha256": "c169e0d9849746ebda10157dbd8bca700fc3df332eb7f4c6578e8c5ee62819f2"
+  },
+  "G-LineChart.png": {
+   "shot_id": "G-LineChart",
+   "template": "LineChart",
+   "sha256": "07baf273caf739c1c4ad1d7d239952c7911d1b5d7ba9a6d5eb2ee7c186cd2c0f"
+  },
+  "G-WaterfallChart.png": {
+   "shot_id": "G-WaterfallChart",
+   "template": "WaterfallChart",
+   "sha256": "de5c57d01e3d491ca3d3de6bc78828ff90446b1c659fc4d54c2f2ee468b045c0"
+  },
+  "G-SlopeChart.png": {
+   "shot_id": "G-SlopeChart",
+   "template": "SlopeChart",
+   "sha256": "352993b7d7b7276d343eba79788b1af0ec8dd6179ef91b61c5661c6247ffc377"
+  },
+  "G-AreaCompare.png": {
+   "shot_id": "G-AreaCompare",
+   "template": "AreaCompare",
+   "sha256": "84230f9025e26fe68f0bd5114cba62c46a8c551a572e95edbf7739df9eb8f72e"
+  },
+  "G-ShareDonut.png": {
+   "shot_id": "G-ShareDonut",
+   "template": "ShareDonut",
+   "sha256": "1e1c0f84e24a6b7529dd138e9d7cb71d77e5eee9be343766c7421142ae606a37"
+  },
+  "G-TimeBreakdown.png": {
+   "shot_id": "G-TimeBreakdown",
+   "template": "TimeBreakdown",
+   "sha256": "460ee47327aec4c520ac724299d306d3d8f77bdd1a418280c82ad549aebc7dc2"
+  },
+  "G-UnitGrid.png": {
+   "shot_id": "G-UnitGrid",
+   "template": "UnitGrid",
+   "sha256": "9f6f4b7a555ed831a4593291b89efddd4482595d976878e673540e5d7b47cb79"
+  },
+  "G-TimelineChart.png": {
+   "shot_id": "G-TimelineChart",
+   "template": "TimelineChart",
+   "sha256": "d5cb074a16682080a2d5764beb4d95a7f83b17154c32ec8e96cc37734786b390"
   }
  },
- "kit_commit": "e24531a98aa89665babdd6a70bde5da3152e9e95"
+ "kit_commit": "ee9ed4c96a17e333df8f8b22ac2c26e35ceb8d1a"
 }

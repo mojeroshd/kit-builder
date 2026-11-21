@@ -442,6 +442,101 @@ small-speaker gate (above). Diff contact sheets (sheets04) show
 only B1_C1 and B6_C2 reframed; every other sampled shot is
 unchanged.
 
+## Library v1.4 (2026-11-21) — the Remocn port
+
+The owner asked why the format was built from eight new templates
+when the Studio repo already held **18 ready Remocn components**
+(vendored at `Studio/lean-render/vendor/remocn/registry/remocn/`,
+MIT, recorded in Studio `docs/LICENSES.md`) — built before E2 and
+used in zero episodes, because every episode plan waived them for
+the lean/stills route and no gate ever forced starting from
+inventory. He approved the remedy: audit all 18, port the useful
+ones into this library as hardened templates, drop the rest with
+recorded reasons. (His challenge and the inventory failure are
+recorded in MEMORY and in the DECISIONS entry of the same date.)
+
+**The porting rule.** A port keeps the component's DATA GRAMMAR and
+replaces everything else: channel palette (gold data ink, teal =
+money in/growth, muted red = loss/risk), channel fonts, no logos,
+no fictional demo data, no non-baked springs — and all geometry is
+computed in `src/layout.mjs` (helpers in `src/chart.mjs`) so the
+manifest and the render cannot disagree. Every chart template
+shares one scaffold: a real photo backing (dimmed), one near-opaque
+chart plate inside the safe area, an optional D6 title, and ONE
+chart element carrying the computed geometry; chart-internal labels
+are data ink on that element (the KineticStatement wordTimes
+precedent), so the complexity budgets hold unchanged. Animation is
+a draw-on over the recorded draw window following the baked spring
+step response (`springProgress`); at progress 1 the frame is the
+complete static chart (static-first). The chart templates are not
+in the validator's REAL_BACKING_REQUIRED set — the per-line fit
+binds templates whose photo IS the content; a chart's content is
+its data, the photo is atmosphere (the PhotoCard position).
+
+**Totals invariants (the Sankey grammar, enforced in layout +
+validator).** MoneyFlow: sources sum == declared target.
+WaterfallChart: start + steps == declared total (the bridge
+closes). ShareDonut: segments sum == declared whole.
+TimeBreakdown: each side's segments sum == that side's declared
+total. A chart whose parts do not sum to its declared whole is a
+false chart — unrepresentable, not a warning.
+
+### The audit — all 18
+
+| Remocn component | Verdict | Frozen template / reason |
+|---|---|---|
+| sankey-flow | PORT | **MoneyFlow** — the money-flow template the format was missing; many-to-one flow (sources → one holder) with the totals invariant added |
+| animated-bar-chart | ADAPT | **BarChart** — bare `number[]` becomes sourced {label, value, valueText} bars (a documentary bar must carry its label and value); negative values rejected (signed bridges are WaterfallChart) |
+| animated-line-chart | ADAPT | **LineChart** — adds period labels and mandatory first/peak/last value callouts (an unlabelled line is decoration, not evidence); a flat series is rejected |
+| waterfall-chart | PORT | **WaterfallChart** — the money bridge (start, signed steps, total) with the bridge invariant added |
+| slope-chart | PORT | **SlopeChart** — before/after across entities, one highlight; endpoint label collisions throw instead of overlapping |
+| area-compare | PORT | **AreaCompare** — two magnitudes as area-true squares; ratio capped at 100 (beyond it the small magnitude vanishes — use BarChart) |
+| share-donut | PORT | **ShareDonut** — composition of a whole with the sum-to-whole invariant added |
+| time-breakdown | PORT | **TimeBreakdown** — composition before vs after as two stacked bars; per-side totals invariants added |
+| unit-grid | PORT | **UnitGrid** — N-of-M waffle (perfect-square totals 16..100, highlighted ≤ total) |
+| roadmap-timeline | ADAPT | **TimelineChart** — the PM semantics (leads, progress, drag, status) are stripped; what survives is dated event spans + milestones on a month axis, the chronology grammar history episodes need |
+| quote-hero | DROP | Testimonial rotator (multiple quotes cycling, avatar/name/role/company). Decision on the port-vs-merge question: NEITHER — QuoteCard already covers the documentary quotation and takes nothing from it (its rotation grammar violates one-quote-per-shot; its one distinctive device, the in-quote highlight sweep, is the marker-highlight device, annotation-only). **QuoteCard is unchanged; its golden is pixel-identical.** |
+| marker-highlight | DROP | A text-annotation device, not a shot grammar. Its only sanctioned role is secondary annotation (the rough-notation ruling); as a standalone shot it duplicates KineticStatement emphasis, and wiring it into DocPage would put it in competition with the mandated OCR-line highlight band |
+| candle-rally | DROP | Not data-driven at all: the OHLC candles are hardcoded fictional constants under a live-market "breakout to ATH" slam grammar. Historical price action is LineChart's job, on sourced data |
+| stock-scrub | DROP | A phone-mockup live-trading app (portrait device frame, intraday scrub, buy lines); its series grammar is covered by LineChart |
+| ticker-tape | DROP | A perpetual marquee of fictional symbols: decoration with no sourced-data grammar, and no static-first instant exists — the frame is never complete |
+| treemap-split | DROP | Duplicates ShareDonut's composition grammar with worse legibility (treemap areas cannot be read precisely at documentary sizes) |
+| versus-split | DROP | Brand face-off grammar with the vendor's own logo hardwired as one side; its two-sided comparison job is covered by SlopeChart and AreaCompare |
+| redline-measure | DROP | A UI-design QA overlay (it measures distances and corner radii on app mockups) — not story content in any form |
+
+### Verification
+
+- `tools/negative_tests.py` (new): a GOOD 10-template shot list
+  passes the validator and the layout engine; for EACH new template
+  a signature violation (totals mismatch, bridge not closing, count
+  over cap, flat series, bad highlight, ratio over cap, highlighted
+  > total, event outside axis) is rejected by BOTH the validator
+  (exit 1, rule named) and the layout engine (manifest build fails —
+  the render fails closed). All pass.
+- Manifest layer on the 18 golden shots: 87 elements, appearance
+  audit clean; every chart shot is 5–6 elements (photo, credit,
+  plate, title/caption, chart) — inside the budgets.
+- Goldens: one new golden per ported template (18 total), rendered
+  from `goldens/golden-props.json` in a scratch copy of the pilot
+  host project (the E6 project itself untouched). Self-check:
+  `tools/golden_diff.py` over all 18 files — PASS, every file
+  0.000% pixels changed (max delta 0); the eight v1.3 goldens,
+  QuoteCard included, are pixel-identical under v1.4. Registry:
+  `goldens/goldens.json` (kit_commit ee9ed4c). Three defects were
+  caught by reading the golden frames and fixed at the rule level
+  before the registry was written: MoneyFlow bands merged into one
+  block (now teal lightness steps + a plate-coloured separator
+  stroke, opacity 0.72); the legend chip size was derived in the
+  renderer from an unrelated label's font size and overlapped the
+  legend text (the chip size is now computed in the layout engine
+  and carried in the payload, 14·s); TimelineChart bars were solid
+  gold slabs that washed out their ivory labels (now a translucent
+  gold wash with a gold outline — the label sits on near-plate
+  darkness).
+
+No episode material was touched: the E6 shot list, the -04 samples
+and the pilot records are exactly as iteration -04 left them.
+
 ## STAGE_RULES triage appendix
 
 Each of the 44 rules of docs/STAGE_RULES.md, classified for this

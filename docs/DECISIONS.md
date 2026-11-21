@@ -1220,3 +1220,48 @@ v1.2; the changes are recorded in docs/FROZEN_FORMAT_V1.md
   (test-e6-pilot-samples-20261121-04) are delivered and production
   stops again: no full render, no upload, until the owner +
   Gemini review them. DYdylHOoG3w stays private and unscheduled.
+
+## 2026-11-21 — Frozen Format v1.4: the Remocn port (owner-approved)
+
+- **The owner's challenge, accepted.** The owner asked why the
+  Frozen Format was built from eight new templates when 18 ready
+  Remocn components already sat vendored in the Studio repo — and
+  whether they had been deleted. Verified on disk: all 18 intact,
+  never deleted, used in zero episodes; every episode plan waived
+  them and no gate ever forced starting from inventory. He
+  approved («تایید») the remedy: audit all 18 and port the useful
+  ones into the library as hardened templates.
+- **Verdicts (full 18-row table in docs/FROZEN_FORMAT_V1.md).**
+  PORT: sankey-flow → MoneyFlow (first priority — the money-flow
+  template the format was missing), waterfall-chart, slope-chart,
+  area-compare, share-donut, time-breakdown, unit-grid. ADAPT:
+  animated-bar-chart → BarChart (sourced labelled bars, not bare
+  numbers), animated-line-chart → LineChart (period labels +
+  mandatory first/peak/last callouts; flat series rejected),
+  roadmap-timeline → TimelineChart (PM semantics stripped to dated
+  chronology). DROP: candle-rally (hardcoded fictional data,
+  live-market grammar), stock-scrub (phone-mockup trading app),
+  ticker-tape (perpetual fictional marquee, no static-first
+  instant), treemap-split (duplicates ShareDonut, worse
+  legibility), versus-split (vendor logo hardwired; covered by
+  SlopeChart/AreaCompare), redline-measure (UI-design QA overlay),
+  marker-highlight (annotation-only device, not a shot grammar),
+  quote-hero (below).
+- **quote-hero: neither port nor merge.** QuoteCard already covers
+  the documentary quotation and takes nothing from the testimonial
+  rotator (its rotation grammar violates one-quote-per-shot; its
+  highlight sweep is the marker-highlight device). QuoteCard is
+  UNCHANGED — its golden re-rendered pixel-identical under v1.4,
+  as did all eight v1.3 goldens (golden_diff PASS over 18 files).
+- **Totals invariants are law for chart templates.** A chart whose
+  parts do not sum to its declared whole is a false chart and is
+  unrepresentable: MoneyFlow sources == target, WaterfallChart
+  bridge closes, ShareDonut segments == whole, TimeBreakdown each
+  side == its declared total — enforced in the layout engine AND
+  the validator, proven by tools/negative_tests.py (each new
+  template rejected by both layers on its signature violation).
+- **Scope kept.** Library work only, on the pilot branch: the E6
+  shot list, the -04 samples and all episode material are
+  untouched; no merge to main (the merge still waits for the
+  owner's acceptance of a samples version). Autonomy remains
+  suspended.
