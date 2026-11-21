@@ -76,9 +76,9 @@
           "status": "na"
         }
       ],
-      "date": "2026-11-20",
-      "recorded_by": "Agent (E1 samples fix run -02)",
-      "sha256": "899ca0633555712eb9bade862e1269daadb8df9ccf8aee8fe19265f9e9896296"
+      "date": "2026-11-21",
+      "recorded_by": "Agent (E1 samples fix run -03)",
+      "sha256": "48eb09244e8ff40c5f38f897a1c4d06af3fdde2f24260c0e416e5717df423e28"
     },
     "text_lock": {
       "artifact": "narration.md",
@@ -168,5 +168,5 @@
       "sha256": "aed252633002c64bb6ed252b6e413b9b811d34fbee16960f186082c3fccbae88"
     }
   },
-  "state_sha256": "a40485a1e0f25339ea67dff81f568d4adbc7523bb8e3ad44a6932490ca39c2f6"
+  "state_sha256": "9a1f539ef8c5e9b5cba1d43d49a35e97ee2ac0e231720f34f98c7f50160b4638"
 }
