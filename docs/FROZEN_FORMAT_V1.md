@@ -132,6 +132,94 @@ source recorded in the episode record). Fixed mix recipe:
   registry (`goldens.json`). Any template change must regenerate them
   and report `tools/golden_diff.py` output.
 
+## Iteration -02 (2026-11-21) — pilot review fixes
+
+The owner + Gemini reviewed the E6 pilot samples (-01): verdict FIX.
+Every finding was verified against the rendered file first (14/14
+confirmed in substance; the verification table lives in the episode's
+scene-sample record). Root fixes, all at template/validator level —
+limits are now v1.1:
+
+- **Credits move bottom-LEFT with a gold rule line** (owner style
+  preference, overriding the pilot's bottom-right strip). One layout
+  change in `creditElement`; captions and PhotoCards re-flow around it
+  (PhotoCard now defaults to the right side when a credit is present,
+  and card-left + credit is a layout error). Every other template's
+  golden moved only by this relocation.
+- **Real backings are construction now.** KineticStatement and
+  NumberCard REQUIRE an asset, and the layout engine throws on a
+  matte backing: every shot carries a real photo/document (the -01
+  matte text shots read as black screens to the viewer). The validator
+  additionally requires the backing's pool entry to be a non-generated
+  asset with a recorded per-line fit (`narration_line`).
+- **Word-by-word typography.** KineticStatement gains a words mode:
+  `statement.words` [{text, at}] synced to ASR word timings, carrying
+  full narration sentences (caps raised: 40 words / 220 chars, font
+  floor 40 px). The joined words must equal the statement text exactly
+  (validator + layout). Reading happens with the voice, so the D6
+  post-reveal hold is replaced by a static-first tail: the completed
+  statement must rest ≥0.3 s after the last word + its 0.25 s fade.
+  Grouped reveals remain for designed fragments/emphasis lines.
+- **Counter discipline.** NumberCard values sit on a plate over the
+  photo. A count's window must be ≥1.2 s (`gates.count_min_window_s`),
+  or the value uses **steps** — discrete values whose spacing is
+  ≥0.6 s (`gates.counter_step_min_hold_s`), the last step equal to the
+  value text. The -01 Oakland card's 0.3 s three-value flicker is now
+  unrepresentable.
+- **DocPage push-in.** A DocPage needs a highlight band or a `focus`
+  rect; with focus, the template pushes in on the band/focus region
+  over the shot (baked spring), so the relevant text is legible
+  full-screen. An unmarked full page is a validator violation.
+- **Credit-fit rule (validator).** The on-screen credit text is
+  content: a credit naming an unrelated modern institution (police,
+  sheriff, fire department, FBI, prison, …) fails the shot list. The
+  -01 samples showed "Palm Beach Police Department" over a wood
+  texture — the asset was a police evidence photo whose texture was
+  fine and whose credit was the defect.
+- **First-reveal offset (validator).** A shot with no real-image
+  element must show its first text within 0.5 s of its start
+  (`gates.first_reveal_max_offset_s`). Shots with a real image are
+  never empty by construction.
+- **Black-screen gate (check_render).** Per sampled shot, the midpoint
+  frame is measured whole-frame; a text-only shot (no photo/doc/map
+  element) with mean luma <26 and stddev <14 FAILS
+  (`gates.blackscreen_*`). Calibration on the -01 samples: the empty
+  Oakland matte measured 21.0/4.8 (fails), real photos ≥93/≥53. This
+  is the pixel backstop for the textured matte that blackdetect
+  could not see at 01:15–01:18 of the -01 samples.
+- **Music audibility (audio recipe supersedes step 2 of the v1
+  recipe).** The -01 bed (median margin 20 dB, gap RMS ≈ −40 dBFS)
+  was inaudible on the owner's speakers; his hearing is the ground
+  truth. A constant bed level cannot be both present in the gaps and
+  safely under speech — speech itself dips ~10 dB inside phrases
+  (measured on the stems: at a −50 dBFS activity threshold the p5
+  margin measures inter-word micro-gaps, ~3–5 dB; over genuinely
+  active windows, narration RMS ≥ −38 dBFS, it is 10–16 dB). The bed
+  therefore rides a **deterministic envelope follower** computed from
+  the known narration: gap gain in the pauses (gap level = narration
+  average −13.5 dB, inside the owner's 12–15 dB band), speech gain
+  under speech (the lesser of the 15 dB median-margin gain and the
+  p5 ≥8 dB guard gain, both over active windows), soft knee
+  −38..−28 dBFS, ~150 ms smoothing. Measured on the -02 samples:
+  gap level −13.7..−14.1 dB vs narration average in all three
+  segments; post-gain speech margins median 16.8–18.6 dB, p5
+  4.3–5.7 dB — the p5 windows are phrase onsets, where the follower
+  is still travelling from gap gain; that is the accepted price of
+  gap presence without pumping, and the owner's listening check on
+  the samples is the deciding gate. Post-gain margins and the gap
+  level (re-measured on the final file in its narration-inactive
+  windows) are reported per episode.
+
+Asset consequences in the E6 pilot: 24 assets replaced/added with
+per-line identity reads (the wrong-era engraving, the police-credit
+texture, the ancient-fragment "silver", the Cyrillic-seal vault, the
+literal curtain, the generated mattes), including a genuine 1837 half
+dollar for the silver line and a page of the 1837 banking act itself
+for the state-House line. Two findings were closed with the mismatch
+kept and the reason recorded (the single chest for the nine-boxes
+line — no period multi-box image is obtainable; the single nail —
+Gemini-minor), and both are escalated by name in the episode record.
+
 ## STAGE_RULES triage appendix
 
 Each of the 44 rules of docs/STAGE_RULES.md, classified for this

@@ -28,9 +28,9 @@ export const LIMITS = {
   },
   "KineticStatement": {
    "font_px_at_1080": 58,
-   "min_font_px_at_1080": 44,
-   "statement_max_chars": 64,
-   "statement_max_words": 9
+   "min_font_px_at_1080": 40,
+   "statement_max_chars": 220,
+   "statement_max_words": 40
   },
   "MapShot": {
    "label_font_px_at_1080": 36,
@@ -68,7 +68,15 @@ export const LIMITS = {
    "quote_min_font_px_at_1080": 32
   }
  },
- "version": 1,
+ "version": "1.1",
+ "gates": {
+  "first_reveal_max_offset_s": 0.5,
+  "counter_step_min_hold_s": 0.6,
+  "count_min_window_s": 1.2,
+  "blackscreen_mean_max": 26.0,
+  "blackscreen_std_max": 14.0,
+  "_note": "Pilot iteration -02 (2026-11-21, owner + Gemini review of the E6 pilot samples): first_reveal = a shot with no real-image element must show its first text within this offset of its start; counter_step = each intermediate value of a stepped NumberCard holds at least this long; count_min_window = a smooth count animates over at least this window (the -01 Oakland count swept in ~0.3 s and read as flicker); blackscreen = per-shot midpoint frame gate (mean luma / stddev on 0-255) for shots whose only full-frame element is a matte or texture \u2014 the textured matte defeated blackdetect in -01 (01:15-01:18 empty), so the gate samples pixels per shot instead of scanning for pure black."
+ },
  "complexity": {
   "max_elements_per_shot": 7,
   "max_text_elements_per_shot": 3,

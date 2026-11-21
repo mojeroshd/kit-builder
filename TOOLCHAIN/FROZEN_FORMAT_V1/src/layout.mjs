@@ -111,14 +111,22 @@ function baseEnv(env) {
   return { W, H, s, safe };
 }
 
+// The credit sits bottom-LEFT on its own plate with a gold rule line
+// above the text (owner style ruling, pilot iteration -02: the earlier
+// channel style — bottom-left with a gold rule — beat the pilot's
+// bottom-right strip). The rule is part of the credit element's box so
+// the manifest and the render describe the same pixels.
 function creditElement(shot, ctx, elements) {
   if (!shot.credit) return null;
   const { W, H, s, safe } = ctx;
   const size = LIMITS.global.credit_font_px_at_1080 * s;
   const padX = 18 * s;
   const padY = 9 * s;
+  const ruleH = 3 * s;
+  const ruleGap = 7 * s;
+  const ruleW = 56 * s;
   const w = measureText(shot.credit, 'garamond400', size, 0.6 * s) + 2 * padX;
-  const h = size * FONT_METRICS.garamond400.line_height + 2 * padY;
+  const h = size * FONT_METRICS.garamond400.line_height + 2 * padY + ruleH + ruleGap;
   const el = {
     id: `${shot.shot_id}:credit`,
     shot_id: shot.shot_id,
@@ -127,7 +135,8 @@ function creditElement(shot, ctx, elements) {
     fontKey: 'garamond400',
     fontSize: round2(size),
     plate: true,
-    bbox: { x: round2(W - safe.x - w), y: round2(H - H * G.credit_bottom_frac - h), w: round2(w), h: round2(h) },
+    rule: { w: round2(ruleW), h: round2(ruleH), gap: round2(ruleGap), padX: round2(padX), padY: round2(padY) },
+    bbox: { x: round2(safe.x), y: round2(H - H * G.credit_bottom_frac - h), w: round2(w), h: round2(h) },
     frames: frames(ctx.fps, 0.15, shot.duration_s - 0.1),
   };
   elements.push(el);
@@ -153,8 +162,10 @@ function captionPlate(shot, ctx, elements, prop, label, lim) {
   let maxW = ctx.safe.w * 0.8;
   let stacked = false;
   if (credit) {
-    const allowedRight = credit.bbox.x - 16 * s;
-    maxW = Math.min(maxW, 2 * (allowedRight - W / 2));
+    // credit is bottom-left: the centred caption's left edge must clear
+    // the credit's right edge by 16px@scale
+    const allowedLeft = credit.bbox.x + credit.bbox.w + 16 * s;
+    maxW = Math.min(maxW, 2 * (W / 2 - allowedLeft));
   }
   let fit = null;
   try {
@@ -217,9 +228,9 @@ export function layoutShot(shot, env) {
       elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false });
       const card = shot.props.card;
       if (!card) throw new LimitError(`${shot.shot_id}: PhotoCard requires props.card`);
-      const side = card.side ?? 'left';
-      if (side === 'right' && credit) {
-        throw new LimitError(`${shot.shot_id}: card side=right collides with the credit zone; use left`);
+      const side = card.side ?? (credit ? 'right' : 'left');
+      if (side === 'left' && credit) {
+        throw new LimitError(`${shot.shot_id}: card side=left collides with the bottom-left credit zone; use right`);
       }
       const win = textWindow(shot, { text: card.title, reveal: card.reveal, out: card.out }, 'card');
       const cardW = Math.min(W * L.card_width_frac, safe.w);
@@ -241,7 +252,22 @@ export function layoutShot(shot, env) {
       const gap2 = 6 * s;
       const cardH = pad * 2 + ruleH + gap1 + titleFit.height + (subFit ? gap2 + subFit.height : 0);
       const cardX = side === 'left' ? safe.x : W - safe.x - cardW;
-      const cardY = H - H * G.safe_margin_bottom_frac - cardH;
+      let cardY = H - H * G.safe_margin_bottom_frac - cardH;
+      // A long credit can reach under a bottom-anchored card (pilot
+      // -02: B6_C4's 84-char credit overlapped the card subline).
+      // Construction fix: when the credit's box would intersect the
+      // card's, the card stacks above the credit zone.
+      if (credit) {
+        const cb = credit.bbox;
+        const xOverlap = cb.x + cb.w > cardX && cb.x < cardX + cardW;
+        const yOverlap = cb.y < cardY + cardH && cb.y + cb.h > cardY;
+        if (xOverlap && yOverlap) {
+          cardY = cb.y - 16 * s - cardH;
+          if (cardY < safe.y) {
+            throw new LimitError(`${shot.shot_id}: card cannot clear the credit zone inside the safe area`);
+          }
+        }
+      }
       elements.push({
         id: `${shot.shot_id}:card-plate`, shot_id: shot.shot_id, kind: 'plate', plate: true,
         bbox: { x: round2(cardX), y: round2(cardY), w: round2(cardW), h: round2(cardH) },
@@ -279,9 +305,26 @@ export function layoutShot(shot, env) {
       if (dh > maxH) { dh = maxH; dw = dh * aspect; }
       const dx = (W - dw) / 2;
       const dy = (hasCaption ? H * 0.46 : H / 2) - dh / 2;
+      // Optional push-in focus (pilot iteration -02): a normalized rect
+      // of the page the camera pushes toward so the relevant lines are
+      // legible at full-screen (the -01 Senate page rendered too small
+      // to read). The doc element's box stays the un-zoomed page; the
+      // zoom is a camera move on the image layer, computed in the
+      // template from this recorded rect — the manifest carries it so
+      // the checker knows the page is meant to move.
+      let focus = null;
+      if (shot.props.focus) {
+        const f = shot.props.focus;
+        for (const k of ['x0', 'y0', 'x1', 'y1']) {
+          if (!(f[k] >= 0 && f[k] <= 1)) throw new LimitError(`${shot.shot_id}: focus ${k} out of [0,1]`);
+        }
+        if (!(f.x1 > f.x0 && f.y1 > f.y0)) throw new LimitError(`${shot.shot_id}: degenerate focus`);
+        focus = { x0: f.x0, y0: f.y0, x1: f.x1, y1: f.y1 };
+      }
       const docEl = {
         id: `${shot.shot_id}:doc`, shot_id: shot.shot_id, kind: 'doc', plate: false,
         bbox: { x: round2(dx), y: round2(dy), w: round2(dw), h: round2(dh) }, frames: allFrames,
+        ...(focus ? { focus } : {}),
       };
       elements.push(docEl);
       if (shot.props.band) {
@@ -337,34 +380,103 @@ export function layoutShot(shot, env) {
       break;
     }
     case 'NumberCard': {
-      elements.push({ id: `${shot.shot_id}:matte`, shot_id: shot.shot_id, kind: 'matte', bbox: full, frames: allFrames, plate: false });
+      // Pilot iteration -02 (owner ruling): a NumberCard carries a REAL
+      // photo backing like every other shot — the -01 card floated on a
+      // near-black matte and read as a black screen, and its empty 3.4 s
+      // lead-in defeated blackdetect. Value + label sit on one plate.
+      requireAsset(shot, 'NumberCard');
+      elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false });
       const v = shot.props.value;
       if (!v) throw new LimitError(`${shot.shot_id}: NumberCard requires props.value`);
       if (v.text.length > L.value_max_chars) throw new LimitError(`${shot.shot_id}: value over ${L.value_max_chars} chars`);
-      const win = textWindow(shot, v, 'value');
+      const GATE = LIMITS.gates;
+      let win;
+      let steps = null;
+      if (v.steps) {
+        // Stepped count (the Oakland fix): discrete values, each
+        // intermediate held >= counter_step_min_hold_s so every figure
+        // can actually be read — a smooth sweep is flicker.
+        if (!Array.isArray(v.steps) || v.steps.length < 2) {
+          throw new LimitError(`${shot.shot_id}: value.steps needs at least 2 steps`);
+        }
+        steps = v.steps;
+        for (let i = 0; i < steps.length; i++) {
+          const st = steps[i];
+          if (typeof st.text !== 'string' || st.text.length > L.value_max_chars) {
+            throw new LimitError(`${shot.shot_id}: step ${i} text over ${L.value_max_chars} chars`);
+          }
+          if (!(st.at >= 0 && st.at <= shot.duration_s)) {
+            throw new LimitError(`${shot.shot_id}: step ${i} at=${st.at} outside the shot`);
+          }
+          if (i > 0 && st.at - steps[i - 1].at < GATE.counter_step_min_hold_s - 1e-6) {
+            throw new LimitError(`${shot.shot_id}: step ${i} holds ${round2(st.at - steps[i - 1].at)}s < ${GATE.counter_step_min_hold_s}s minimum (counter flicker rule)`);
+          }
+        }
+        if (steps[steps.length - 1].text !== v.text) {
+          throw new LimitError(`${shot.shot_id}: last step must equal props.value.text`);
+        }
+        if (!(v.out > steps[steps.length - 1].at && v.out <= shot.duration_s + 1e-6)) {
+          throw new LimitError(`${shot.shot_id}: value out must follow the last step`);
+        }
+        // D6 for a stepped card: the card is on screen, counting, from
+        // the first step; the sequence span must satisfy the hold and
+        // the final value must rest >= the static-first minimum.
+        const need = Math.max(G.min_hold_s, wordCount(v.text) / G.hold_words_per_second);
+        if (v.out - steps[0].at < need - 1e-6) {
+          throw new LimitError(`${shot.shot_id}: stepped value span ${round2(v.out - steps[0].at)}s < required ${round2(need)}s (D6)`);
+        }
+        if (v.out - steps[steps.length - 1].at < LIMITS.complexity.static_first_min_complete_s - 1e-6) {
+          throw new LimitError(`${shot.shot_id}: final step rests < ${LIMITS.complexity.static_first_min_complete_s}s (static-first)`);
+        }
+        win = { rs: steps[0].at, re: steps[0].at + 0.3, out: v.out };
+      } else {
+        win = textWindow(shot, v, 'value');
+        if (v.count && win.re - win.rs < GATE.count_min_window_s - 1e-6) {
+          throw new LimitError(`${shot.shot_id}: count window ${round2(win.re - win.rs)}s < ${GATE.count_min_window_s}s minimum (counter flicker rule)`);
+        }
+      }
       const fit = fitText(v.text, {
         fontKey: 'playfair900', startSize: L.value_font_px_at_1080 * s, minSize: L.value_min_font_px_at_1080 * s,
         maxWidth: safe.w * 0.92, maxLines: 1,
       });
       const vx = (W - fit.width) / 2;
       const vy = H * 0.44 - fit.height / 2;
-      elements.push({
-        id: `${shot.shot_id}:value`, shot_id: shot.shot_id, kind: 'text', role: 'value',
-        text: v.text, fontKey: 'playfair900', fontSize: round2(fit.size), plate: false,
-        bbox: { x: round2(vx), y: round2(vy), w: round2(fit.width), h: round2(fit.height) },
-        frames: frames(env.fps, win.rs, win.out),
-      });
+      let labelFit = null;
+      let labelWin = null;
       if (shot.props.label) {
-        const lw = textWindow(shot, shot.props.label, 'value-label');
-        const lfit = fitText(shot.props.label.text, {
+        labelWin = textWindow(shot, shot.props.label, 'value-label');
+        labelFit = fitText(shot.props.label.text, {
           fontKey: 'garamond400', startSize: L.label_font_px_at_1080 * s, minSize: 28 * s,
           maxWidth: safe.w * 0.8, maxLines: 1, letterSpacing: 0.06 * L.label_font_px_at_1080 * s,
         });
+      }
+      const padX = 34 * s;
+      const padY = 22 * s;
+      const labelGap = labelFit ? 20 * s : 0;
+      const blockW = Math.max(fit.width, labelFit ? labelFit.width : 0);
+      const blockH = fit.height + labelGap + (labelFit ? labelFit.height : 0);
+      const plateFrom = Math.min(win.rs, labelWin ? labelWin.rs : win.rs);
+      elements.push({
+        id: `${shot.shot_id}:value-plate`, shot_id: shot.shot_id, kind: 'plate', plate: true,
+        bbox: {
+          x: round2((W - blockW) / 2 - padX), y: round2(vy - padY),
+          w: round2(blockW + 2 * padX), h: round2(blockH + 2 * padY),
+        },
+        frames: frames(env.fps, Math.max(0, plateFrom - 0.15), win.out),
+      });
+      elements.push({
+        id: `${shot.shot_id}:value`, shot_id: shot.shot_id, kind: 'text', role: 'value',
+        text: v.text, fontKey: 'playfair900', fontSize: round2(fit.size), plate: true,
+        bbox: { x: round2(vx), y: round2(vy), w: round2(fit.width), h: round2(fit.height) },
+        frames: frames(env.fps, win.rs, win.out),
+        ...(steps ? { steps: steps.map((st) => ({ text: st.text, at: st.at })) } : {}),
+      });
+      if (labelFit && labelWin) {
         elements.push({
           id: `${shot.shot_id}:value-label`, shot_id: shot.shot_id, kind: 'text', role: 'value-label',
-          text: shot.props.label.text, fontKey: 'garamond400', fontSize: round2(lfit.size), plate: false,
-          bbox: { x: round2((W - lfit.width) / 2), y: round2(vy + fit.height + 20 * s), w: round2(lfit.width), h: round2(lfit.height) },
-          frames: frames(env.fps, lw.rs, lw.out),
+          text: shot.props.label.text, fontKey: 'garamond400', fontSize: round2(labelFit.size), plate: true,
+          bbox: { x: round2((W - labelFit.width) / 2), y: round2(vy + fit.height + labelGap), w: round2(labelFit.width), h: round2(labelFit.height) },
+          frames: frames(env.fps, labelWin.rs, labelWin.out),
         });
       }
       break;
@@ -421,11 +533,12 @@ export function layoutShot(shot, env) {
       break;
     }
     case 'KineticStatement': {
-      if (shot.asset) {
-        elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false });
-      } else {
-        elements.push({ id: `${shot.shot_id}:matte`, shot_id: shot.shot_id, kind: 'matte', bbox: full, frames: allFrames, plate: false });
-      }
+      // Pilot iteration -02 (owner ruling): a KineticStatement carries a
+      // REAL photo backing — text-only shots on the near-black matte
+      // read as black screens. The validator additionally rejects
+      // generated-matte backings for this template.
+      requireAsset(shot, 'KineticStatement');
+      elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false });
       const st = shot.props.statement;
       if (!st) throw new LimitError(`${shot.shot_id}: KineticStatement requires props.statement`);
       if (wordCount(st.text) > L.statement_max_words) {
@@ -434,25 +547,61 @@ export function layoutShot(shot, env) {
       if (st.text.length > L.statement_max_chars) {
         throw new LimitError(`${shot.shot_id}: statement over ${L.statement_max_chars} chars`);
       }
-      const win = textWindow(shot, st, 'statement');
+      let win;
+      let wordTimes = null;
+      if (st.words) {
+        // Word-by-word mode (owner style ruling, iteration -02): the
+        // statement is the narration sentence itself, each word
+        // revealing at its ASR spoken time. D6's post-reveal hold does
+        // not apply — the reading happens WITH the voice, word by word;
+        // what is enforced instead: the words concatenate exactly to
+        // the statement, times are non-decreasing inside the shot, and
+        // the completed statement rests fully visible for at least the
+        // static-first minimum before out.
+        if (!Array.isArray(st.words) || !st.words.length) {
+          throw new LimitError(`${shot.shot_id}: statement.words must be a non-empty array`);
+        }
+        const joined = st.words.map((w) => w.text).join(' ');
+        if (joined !== st.text) {
+          throw new LimitError(`${shot.shot_id}: statement words do not concatenate to the statement text`);
+        }
+        let prev = -Infinity;
+        for (const w of st.words) {
+          if (!(w.at >= 0 && w.at <= shot.duration_s)) {
+            throw new LimitError(`${shot.shot_id}: word ${JSON.stringify(w.text)} at=${w.at} outside the shot`);
+          }
+          if (w.at < prev) throw new LimitError(`${shot.shot_id}: word times not non-decreasing`);
+          prev = w.at;
+        }
+        const lastAt = st.words[st.words.length - 1].at;
+        if (!(st.out > lastAt && st.out <= shot.duration_s + 1e-6)) {
+          throw new LimitError(`${shot.shot_id}: statement out must follow the last word`);
+        }
+        if (st.out - (lastAt + 0.25) < LIMITS.complexity.static_first_min_complete_s - 1e-6) {
+          throw new LimitError(`${shot.shot_id}: completed statement rests ${round2(st.out - lastAt - 0.25)}s < static-first minimum (word-by-word tail rule)`);
+        }
+        win = { rs: st.words[0].at, re: lastAt + 0.25, out: st.out };
+        wordTimes = st.words.map((w) => ({ text: w.text, at: w.at }));
+      } else {
+        win = textWindow(shot, st, 'statement');
+      }
       const fit = fitText(st.text, {
         fontKey: 'playfair700', startSize: L.font_px_at_1080 * s, minSize: L.min_font_px_at_1080 * s,
         maxWidth: safe.w * 0.88, maxLines: 3,
       });
       const by = H * 0.46 - fit.height / 2;
-      if (shot.asset) {
-        elements.push({
-          id: `${shot.shot_id}:statement-plate`, shot_id: shot.shot_id, kind: 'plate', plate: true,
-          bbox: { x: round2((W - fit.width) / 2 - 28 * s), y: round2(by - 20 * s), w: round2(fit.width + 56 * s), h: round2(fit.height + 40 * s) },
-          frames: frames(env.fps, Math.max(0, win.rs - 0.15), win.out),
-        });
-      }
+      elements.push({
+        id: `${shot.shot_id}:statement-plate`, shot_id: shot.shot_id, kind: 'plate', plate: true,
+        bbox: { x: round2((W - fit.width) / 2 - 28 * s), y: round2(by - 20 * s), w: round2(fit.width + 56 * s), h: round2(fit.height + 40 * s) },
+        frames: frames(env.fps, Math.max(0, win.rs - 0.15), win.out),
+      });
       elements.push({
         id: `${shot.shot_id}:statement`, shot_id: shot.shot_id, kind: 'text', role: 'statement',
-        text: st.text, fontKey: 'playfair700', fontSize: round2(fit.size), plate: !!shot.asset,
+        text: st.text, fontKey: 'playfair700', fontSize: round2(fit.size), plate: true,
         bbox: { x: round2((W - fit.width) / 2), y: round2(by), w: round2(fit.width), h: round2(fit.height) },
         frames: frames(env.fps, win.rs, win.out),
         lines: fit.lines,
+        ...(wordTimes ? { wordTimes } : {}),
       });
       break;
     }

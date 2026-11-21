@@ -14,6 +14,15 @@ Two layers, both fail-closed:
      brightness thresholds per kind). This proves the element actually
      reached the screen — the E6 -02 failure mode (designed elements
      that never appeared) cannot pass silently.
+  C) Black-screen gate (iteration -02): for every sampled shot, the
+     shot's MIDPOINT frame is measured whole-frame. A shot with no
+     real-image element (photo/doc/map in the manifest) whose midpoint
+     is near-black (mean luma < gates.blackscreen_mean_max AND stddev
+     < gates.blackscreen_std_max) FAILS — the -01 samples carried a
+     textured matte that blackdetect could not see (01:15-01:18 empty),
+     and the owner reads every matte text shot as a black screen. The
+     structural fix lives in the validator (real backings required);
+     this gate is the pixel backstop and reports every shot's stats.
 
 Usage:
   python3 tools/check_render.py --shotlist S.json --manifest M.json \
@@ -159,6 +168,39 @@ def main() -> int:
                                 f"probe {el['id']} @frame {gframe}: std={std:.1f} mean={mean:.1f} "
                                 f"(needs std>={min_std}" + (f", mean>={min_mean}" if min_mean else "") + ")")
         print(f"pixel probe: {probed} elements probed on rendered files")
+
+    # ---- C) black-screen gate (per-shot midpoint, text-only shots) ----
+    if args.segments:
+        segments = json.loads(Path(args.segments).read_text())
+        gates = limits.get("gates") or {}
+        mean_max = gates.get("blackscreen_mean_max", 26.0)
+        std_max = gates.get("blackscreen_std_max", 14.0)
+        shotlist_by_id = {s_["shot_id"]: s_ for s_ in shotlist["shots"]}
+        with tempfile.TemporaryDirectory() as td:
+            for seg in segments:
+                starts = {sh["shot_id"]: sh["start_frame"] for sh in seg["shots"]}
+                for sh in seg["shots"]:
+                    sid = sh["shot_id"]
+                    mshot = man_shots.get(sid)
+                    srec = shotlist_by_id.get(sid)
+                    if not mshot or not srec:
+                        continue
+                    dur_frames = round(srec["duration_s"] * seg.get("fps", 30))
+                    mid = starts[sid] + dur_frames // 2
+                    png = Path(td) / f"bs-{sid}.png"
+                    subprocess.run(
+                        ["ffmpeg", "-y", "-v", "error", "-i", seg["video"], "-vf",
+                         f"select=eq(n\\,{mid})", "-vsync", "0", "-frames:v", "1", str(png)],
+                        check=True, stdin=subprocess.DEVNULL)
+                    img = np.asarray(Image.open(png).convert("L"), dtype=np.float64)
+                    mean, std = float(img.mean()), float(img.std())
+                    has_image = any(e["kind"] in ("photo", "doc", "map") for e in mshot["elements"])
+                    tag = "image" if has_image else "TEXT-ONLY"
+                    print(f"black-screen gate: {sid} midpoint mean={mean:.1f} std={std:.1f} [{tag}]")
+                    if not has_image and mean < mean_max and std < std_max:
+                        fails.append(
+                            f"black-screen gate {sid}: midpoint frame near-black "
+                            f"(mean={mean:.1f} < {mean_max}, std={std:.1f} < {std_max}) on a text-only shot")
 
     if fails:
         print(f"CHECK FAIL ({len(fails)}):")

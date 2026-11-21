@@ -20,6 +20,23 @@ Checks (docs/FROZEN_FORMAT_V1.md):
   * DocPage band geometry inside the image; KineticStatement groups
     concatenate to the statement text; at most one EndCard, last
 
+Pilot iteration -02 additions (owner + Gemini review, 2026-11-21):
+  * KineticStatement and NumberCard REQUIRE a real visual backing: an
+    asset whose pool entry is not a generated matte (the matte shots
+    read as black screens) and whose pool narration_line states the
+    line it illustrates (asset fit is per narration LINE, not per beat)
+  * CREDIT-FIT: the on-screen credit text is content — a credit naming
+    an unrelated modern institution (police department, sheriff, ...)
+    fails the shot list outright
+  * NumberCard counter rules: stepped values hold >= the gates minimum
+    per step; a smooth count window >= the gates minimum (flicker)
+  * KineticStatement word-by-word mode: words concatenate exactly,
+    times non-decreasing, completed statement rests >= static-first
+  * first-reveal offset: a shot with no real-image element must show
+    its first text within gates.first_reveal_max_offset_s of its start
+    (the pixel-level black-screen gate in check_render.py is the
+    backstop for shots that do carry an image)
+
 Usage:
   python3 tools/validate_shotlist.py --shotlist S.json --pool P.json \
       --cues cue-timings.json [--assets-dir DIR] [--limits src/limits.json]
@@ -29,8 +46,17 @@ import json
 import sys
 from pathlib import Path
 
-ASSET_REQUIRED = {"PhotoFull", "PhotoCard", "DocPage", "MapShot"}
-ASSET_OPTIONAL = {"NumberCard", "QuoteCard", "KineticStatement", "EndCard"}
+ASSET_REQUIRED = {"PhotoFull", "PhotoCard", "DocPage", "MapShot", "NumberCard", "KineticStatement"}
+ASSET_OPTIONAL = {"QuoteCard", "EndCard"}
+
+# Templates whose full-frame backing must be a REAL image (photo or
+# document), never a generated matte — iteration -02 black-screen rule.
+REAL_BACKING_REQUIRED = {"NumberCard", "KineticStatement"}
+
+# Credit-fit rule: the credit text is itself on-screen content. A credit
+# naming one of these unrelated modern institutions fails closed.
+CREDIT_DENYLIST = ("police", "sheriff", "fire department", "fire dept",
+                   "fbi", "prison", "mugshot", "highway patrol")
 
 
 def words(text: str) -> int:
@@ -154,6 +180,13 @@ def main() -> int:
         asset_id = s.get("asset_id")
         if tpl in ASSET_REQUIRED and not asset_id:
             v.add(f"{sid}: {tpl} requires an asset")
+        # credit-fit: the credit text is on-screen content
+        credit = s.get("credit") or ""
+        for bad in CREDIT_DENYLIST:
+            if bad in credit.lower():
+                v.add(f"{sid}: credit {credit!r} names an unrelated modern institution "
+                      f"({bad!r}) — credit-fit rule (iteration -02)")
+        entry = None
         if asset_id:
             if asset_id in used_assets:
                 v.add(f"{sid}: asset {asset_id} already used by {used_assets[asset_id]} (no-repeat rule)")
@@ -168,6 +201,13 @@ def main() -> int:
                     f = Path(args.assets_dir) / entry.get("file", "")
                     if not f.exists():
                         v.add(f"{sid}: asset file missing on disk: {f}")
+                if tpl in REAL_BACKING_REQUIRED:
+                    if (entry.get("license") or "").strip().lower() == "generated in-house":
+                        v.add(f"{sid}: {tpl} backing {asset_id} is a generated matte — "
+                              f"a real photo/document is required (black-screen rule)")
+                    if not (entry.get("narration_line") or "").strip():
+                        v.add(f"{sid}: {tpl} backing {asset_id} has no pool narration_line — "
+                              f"the per-line fit must be recorded (asset-fit rule)")
         L = lim_t[tpl]
         if tpl == "PhotoFull":
             cap = props.get("caption")
@@ -192,6 +232,13 @@ def main() -> int:
             if band:
                 if not (0 <= band["x0"] < band["x1"] <= 1 and 0 <= band["y0"] < band["y1"] <= 1):
                     v.add(f"{sid}: band geometry outside image or degenerate")
+            focus = props.get("focus")
+            if focus:
+                if not (0 <= focus["x0"] < focus["x1"] <= 1 and 0 <= focus["y0"] < focus["y1"] <= 1):
+                    v.add(f"{sid}: focus geometry outside image or degenerate")
+            if not band and not focus:
+                v.add(f"{sid}: DocPage needs a highlight band or a push-in focus — "
+                      f"an unmarked full page renders too small to read (iteration -02)")
         elif tpl == "MapShot":
             label = props.get("label")
             if label:
@@ -202,7 +249,35 @@ def main() -> int:
             val = props.get("value") or {}
             if len(val.get("text", "")) > L["value_max_chars"]:
                 v.add(f"{sid}: value over {L['value_max_chars']} chars")
-            check_window(v, sid, "value", val, dur, lim_g)
+            gates = limits.get("gates") or {}
+            steps = val.get("steps")
+            if steps:
+                if len(steps) < 2:
+                    v.add(f"{sid}: value.steps needs at least 2 steps")
+                ats = [st.get("at") for st in steps]
+                if any(a is None or not (0 <= a <= dur) for a in ats):
+                    v.add(f"{sid}: step time outside the shot: {ats}")
+                for i in range(1, len(ats)):
+                    if ats[i] is not None and ats[i - 1] is not None and \
+                            ats[i] - ats[i - 1] < gates.get("counter_step_min_hold_s", 0.6) - 1e-6:
+                        v.add(f"{sid}: counter step {i} holds {ats[i] - ats[i - 1]:.2f}s < "
+                              f"{gates.get('counter_step_min_hold_s', 0.6)}s minimum (counter flicker rule)")
+                if steps and steps[-1].get("text") != val.get("text"):
+                    v.add(f"{sid}: last counter step must equal props.value.text")
+                out = val.get("out")
+                if out is None or not (ats and out > ats[-1] and out <= dur + 1e-6):
+                    v.add(f"{sid}: stepped value out must follow the last step")
+                elif ats:
+                    need = max(lim_g["min_hold_s"], words(val.get("text", "")) / lim_g["hold_words_per_second"])
+                    if out - ats[0] < need - 1e-6:
+                        v.add(f"{sid}: stepped value span {out - ats[0]:.2f}s < required {need:.2f}s (D6)")
+            else:
+                check_window(v, sid, "value", val, dur, lim_g)
+                if val.get("count"):
+                    rev = val.get("reveal") or []
+                    if len(rev) == 2 and rev[1] - rev[0] < gates.get("count_min_window_s", 1.2) - 1e-6:
+                        v.add(f"{sid}: count window {rev[1] - rev[0]:.2f}s < "
+                              f"{gates.get('count_min_window_s', 1.2)}s minimum (counter flicker rule)")
             lab = props.get("label")
             if lab:
                 if len(lab["text"]) > L["label_max_chars"]:
@@ -222,15 +297,32 @@ def main() -> int:
                 v.add(f"{sid}: statement over {L['statement_max_words']} words")
             if len(st.get("text", "")) > L["statement_max_chars"]:
                 v.add(f"{sid}: statement over {L['statement_max_chars']} chars")
-            check_window(v, sid, "statement", st, dur, lim_g)
-            groups = st.get("groups")
-            if groups:
-                joined = " ".join(g["text"] for g in groups)
+            wlist = st.get("words")
+            if wlist:
+                joined = " ".join(w["text"] for w in wlist)
                 if joined != st["text"]:
-                    v.add(f"{sid}: kinetic groups do not concatenate to the statement text")
-                ats = [g["at"] for g in groups]
+                    v.add(f"{sid}: kinetic words do not concatenate to the statement text")
+                ats = [w["at"] for w in wlist]
                 if ats != sorted(ats):
-                    v.add(f"{sid}: kinetic group times not increasing")
+                    v.add(f"{sid}: kinetic word times not non-decreasing")
+                if any(not (0 <= a <= dur) for a in ats):
+                    v.add(f"{sid}: kinetic word time outside the shot")
+                out = st.get("out")
+                if out is None or not (ats and out > ats[-1] and out <= dur + 1e-6):
+                    v.add(f"{sid}: word-by-word statement out must follow the last word")
+                elif ats and out - (ats[-1] + 0.25) < (limits.get("complexity") or {}).get(
+                        "static_first_min_complete_s", 0.3) - 1e-6:
+                    v.add(f"{sid}: completed statement rests < static-first minimum (word-by-word tail rule)")
+            else:
+                check_window(v, sid, "statement", st, dur, lim_g)
+                groups = st.get("groups")
+                if groups:
+                    joined = " ".join(g["text"] for g in groups)
+                    if joined != st["text"]:
+                        v.add(f"{sid}: kinetic groups do not concatenate to the statement text")
+                    ats = [g["at"] for g in groups]
+                    if ats != sorted(ats):
+                        v.add(f"{sid}: kinetic group times not increasing")
         elif tpl == "EndCard":
             endcards += 1
             if idx != len(shots) - 1:
@@ -241,6 +333,45 @@ def main() -> int:
             if len(card.get("subline", "")) > L["subline_max_chars"]:
                 v.add(f"{sid}: endcard subline over {L['subline_max_chars']} chars")
             check_window(v, sid, "endcard", {"text": card.get("title", ""), "reveal": card.get("reveal"), "out": card.get("out")}, dur, lim_g)
+
+        # ---- first-reveal offset (iteration -02) ----
+        # A shot whose full-frame element is a real image is never empty.
+        # Any other shot (matte-backed QuoteCard / EndCard) must show its
+        # first text within the gates offset of its start — a late first
+        # reveal over a matte is an empty stretch (the -01 Oakland card
+        # sat empty for 3.4 s; its textured matte defeated blackdetect,
+        # so check_render.py adds a per-shot pixel gate as backstop).
+        gates = limits.get("gates") or {}
+        is_matte_backing = bool(entry) and (entry.get("license") or "").strip().lower() == "generated in-house"
+        has_real_image = bool(asset_id) and not is_matte_backing and tpl in (
+            "PhotoFull", "PhotoCard", "DocPage", "MapShot", "NumberCard", "KineticStatement", "QuoteCard")
+        if not has_real_image:
+            firsts = []
+            for key in ("caption", "label", "quote", "attribution"):
+                p = props.get(key)
+                if p and p.get("reveal"):
+                    firsts.append(p["reveal"][0])
+            card = props.get("card") or {}
+            if card.get("reveal"):
+                firsts.append(card["reveal"][0])
+            val = props.get("value") or {}
+            if val.get("steps"):
+                firsts.append(val["steps"][0]["at"])
+            elif val.get("reveal"):
+                firsts.append(val["reveal"][0])
+            st = props.get("statement") or {}
+            if st.get("words"):
+                firsts.append(st["words"][0]["at"])
+            elif st.get("groups"):
+                firsts.append(min(g["at"] for g in st["groups"]))
+            elif st.get("reveal"):
+                firsts.append(st["reveal"][0])
+            max_off = gates.get("first_reveal_max_offset_s", 0.5)
+            if not firsts:
+                v.add(f"{sid}: no real-image backing and no text element — empty shot")
+            elif min(firsts) > max_off + 1e-6:
+                v.add(f"{sid}: first text reveals at {min(firsts):.2f}s with no real-image backing "
+                      f"(> {max_off}s first-reveal offset)")
 
         # ---- complexity budgets + static-first contract ----
         cx = limits.get("complexity") or {}
@@ -273,7 +404,13 @@ def main() -> int:
                 if props.get("path"):
                     extras += 1
             elif tpl == "NumberCard":
-                texts += 1; _w(props.get("value"))
+                texts += 1; plates += 1
+                val = props.get("value") or {}
+                if val.get("steps"):
+                    if val.get("out") is not None:
+                        windows.append((val["steps"][0]["at"] + 0.3, val["out"]))
+                else:
+                    _w(props.get("value"))
                 if props.get("label"):
                     texts += 1; _w(props["label"])
             elif tpl == "QuoteCard":
@@ -286,7 +423,10 @@ def main() -> int:
                 texts += 1
                 if asset_id:
                     plates += 1
-                if st.get("groups"):
+                if st.get("words"):
+                    if st.get("out") is not None:
+                        windows.append((st["words"][-1]["at"] + 0.25, st["out"]))
+                elif st.get("groups"):
                     _w(st, reveal_end=max(g["at"] for g in st["groups"]) + 0.3)
                 else:
                     _w(st)

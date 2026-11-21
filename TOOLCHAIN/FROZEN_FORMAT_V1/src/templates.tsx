@@ -152,16 +152,28 @@ const MatteBg: React.FC = () => (
   }} />
 );
 
+// Bottom-left credit (owner style ruling, pilot iteration -02): a gold
+// rule line above the credit text, both inside the plate the layout
+// engine boxed. The rule geometry rides on the element (el.rule) so the
+// render draws exactly what the manifest describes.
 const CreditEl: React.FC<{ el: El }> = ({ el }) => {
   const frame = useCurrentFrame();
   fitGuard(el, 0.6);
+  const rule = (el as any).rule as { w: number; h: number; gap: number; padX: number; padY: number } | undefined;
   return (
     <div style={{
       ...box(el), background: 'rgba(10,11,13,0.72)', borderRadius: 2,
-      display: 'flex', alignItems: 'center', justifyContent: 'center',
-      ...FONT_CSS.garamond400, fontSize: el.fontSize, color: MUTED, letterSpacing: 0.6,
+      display: 'flex', flexDirection: 'column', justifyContent: 'center',
+      padding: rule ? `${rule.padY}px ${rule.padX}px` : undefined,
+      boxSizing: 'border-box',
       opacity: elOpacity(frame, el, 6, 4),
-    }}>{el.text}</div>
+    }}>
+      {rule ? <div style={{ width: rule.w, height: rule.h, background: GOLD, marginBottom: rule.gap }} /> : null}
+      <div style={{
+        ...FONT_CSS.garamond400, fontSize: el.fontSize, color: MUTED, letterSpacing: 0.6,
+        whiteSpace: 'nowrap',
+      }}>{el.text}</div>
+    </div>
   );
 };
 
@@ -224,15 +236,38 @@ export const DocPage: React.FC<{ shot: ShotData }> = ({ shot }) => {
   const plate = elements.find((e) => e.id.endsWith(':caption-plate'));
   const credit = pick(elements, 'credit');
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { width, height, fps } = useVideoConfig();
   const table = useMemo(() => springTable(shot.duration_s), [shot.duration_s]);
   const p = springAt(table, frame / fps, shot.duration_s);
   const b = shot.props.band;
+  // Push-in focus (iteration -02): when props.focus names a page region,
+  // the camera (image layer only — the band rides inside the same div)
+  // pushes from the full page to that region, following the same baked
+  // spring as every other camera move. Zoom/translation derive from the
+  // layout-computed doc box and the recorded focus rect, nothing else.
+  let docTransform = `scale(${1 + 0.05 * p})`;
+  let docOrigin = '50% 50%';
+  const focus = (doc as any)?.focus as { x0: number; y0: number; x1: number; y1: number } | undefined;
+  if (doc && focus) {
+    const db = doc.bbox;
+    const fcx = db.x + ((focus.x0 + focus.x1) / 2) * db.w;
+    const fcy = db.y + ((focus.y0 + focus.y1) / 2) * db.h;
+    const fw = (focus.x1 - focus.x0) * db.w;
+    const fh = (focus.y1 - focus.y0) * db.h;
+    const zMax = Math.max(1, Math.min((width * 0.94) / fw, (height * 0.86) / fh, 3));
+    const cx = width / 2;
+    const cy = height * (shot.props.caption ? 0.46 : 0.5);
+    const z = 1 + (zMax - 1) * p;
+    const tx = (cx - fcx) * p;
+    const ty = (cy - fcy) * p;
+    docOrigin = `${fcx - db.x}px ${fcy - db.y}px`;
+    docTransform = `translate(${tx}px, ${ty}px) scale(${z})`;
+  }
   return (
     <AbsoluteFill style={{ background: '#0e0d0b' }}>
       {doc && shot.asset ? (
         <div style={{
-          ...box(doc), transform: `scale(${1 + 0.05 * p})`,
+          ...box(doc), transform: docTransform, transformOrigin: docOrigin,
           boxShadow: '0 10px 60px rgba(0,0,0,0.6)', overflow: 'hidden',
         }}>
           <Img src={staticFile(`img/${shot.asset.file}`)} style={{
@@ -335,14 +370,25 @@ function formatCount(target: number, progress: number) {
 
 export const NumberCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
   const { elements } = useLayout(shot);
+  const plate = elements.find((e) => e.id.endsWith(':value-plate'));
   const value = pick(elements, 'text', 'value');
   const label = pick(elements, 'text', 'value-label');
+  const credit = pick(elements, 'credit');
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   let valueText = value?.text ?? '';
   const v = shot.props.value;
   if (value) fitGuard(value);
-  if (value && v?.count) {
+  if (value && v?.steps) {
+    // Stepped count: show the latest step whose time has come (each
+    // step's minimum hold is enforced in layout.mjs).
+    const t = frame / fps;
+    let cur = v.steps[0].text;
+    for (const st of v.steps) {
+      if (t >= st.at) cur = st.text;
+    }
+    valueText = cur;
+  } else if (value && v?.count) {
     const m = /^(\D*)([\d,]+(?:\.\d+)?)(.*)$/.exec(v.text);
     if (m) {
       const target = parseFloat(m[2].replace(/,/g, ''));
@@ -354,7 +400,8 @@ export const NumberCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
   }
   return (
     <AbsoluteFill>
-      <MatteBg />
+      <PhotoBg shot={shot} dim={0.72} />
+      {plate ? <PlateEl el={plate} radius={8} /> : null}
       {value ? (
         <div style={{
           ...box(value), ...FONT_CSS.playfair900, fontSize: value.fontSize, color: GOLD,
@@ -363,6 +410,7 @@ export const NumberCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
         }}>{valueText}</div>
       ) : null}
       {label ? <TextEl el={label} color={INK} align="center" letterSpacing={label.fontSize ? label.fontSize * 0.06 : 0} /> : null}
+      {credit ? <CreditEl el={credit} /> : null}
     </AbsoluteFill>
   );
 };
@@ -392,10 +440,11 @@ export const KineticStatement: React.FC<{ shot: ShotData }> = ({ shot }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const groups: { text: string; at: number }[] = shot.props.statement?.groups ?? [];
+  const wordList: { text: string; at: number }[] | undefined = shot.props.statement?.words;
   if (st) fitGuard(st);
   const words = (st?.text ?? '').split(/\s+/).filter(Boolean);
   const groupOf: number[] = [];
-  if (groups.length) {
+  if (!wordList && groups.length) {
     let gi = 0;
     let acc = '';
     for (const w of words) {
@@ -418,7 +467,9 @@ export const KineticStatement: React.FC<{ shot: ShotData }> = ({ shot }) => {
         }}>
           {words.map((w, i) => {
             const g = groups.length ? groups[groupOf[i]] : null;
-            const at = g ? Math.round(g.at * fps) : st.frames.from + Math.round((st.frames.to - st.frames.from) * (words.length <= 1 ? 0 : i / (words.length - 1)));
+            const at = wordList
+              ? Math.round((wordList[i]?.at ?? 0) * fps)
+              : g ? Math.round(g.at * fps) : st.frames.from + Math.round((st.frames.to - st.frames.from) * (words.length <= 1 ? 0 : i / (words.length - 1)));
             const o = interpolate(frame, [at, at + 7], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
             const outO = interpolate(frame, [st.frames.to - 5, st.frames.to], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
             return <span key={i} style={{ opacity: o * outO }}>{w}</span>;
