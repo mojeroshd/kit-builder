@@ -5,7 +5,10 @@
   "source": "Library of Congress, Prints & Photographs (ds.06722)",
   "date": "1934-11-17",
   "era": "PASS \u2014 the NYSE floor at Post 30 in 1934 (+5y); posts, telephone clerks and dress of the crash era; floor layout unchanged since 1929",
-  "status": "selected"
+  "status": "selected",
+  "identity_as_read": "NYSE floor room with ticker-tape conveyor rig and clerks; no legible text",
+  "identity_verdict": "PASS",
+  "identity_method": "fix run -02: full-resolution visual read of the image itself + tesseract OCR for text-bearing documents (OCR dumps in runtime/e1/design/identity-audit/)"
  },
  "ticker-machine": {
   "path": "cand/ticker-machine-3.jpg",
@@ -13,7 +16,10 @@
   "source": "Wikimedia Commons",
   "date": "period object (museum photograph)",
   "era": "PASS (object) \u2014 the glass-dome stock ticker of the pattern in use in 1929; museum object photo, series grade applied",
-  "status": "selected"
+  "status": "selected",
+  "identity_as_read": "Edison stock ticker under a glass dome (museum display); plaque reads 'EDISON STOCK TICKER'; period object, modern colour photograph",
+  "identity_verdict": "PASS-note",
+  "identity_method": "fix run -02: full-resolution visual read of the image itself + tesseract OCR for text-bearing documents (OCR dumps in runtime/e1/design/identity-audit/)"
  },
  "newspaper-star": {
   "path": "src/star-19291030-p1.jpg",
@@ -21,7 +27,10 @@
   "source": "Library of Congress, Chronicling America (sn83045462)",
   "date": "1929-10-30",
   "era": "PASS \u2014 the day after Black Tuesday; headline WALL STREET PANIC AT END printed on the page",
-  "status": "selected"
+  "status": "selected",
+  "identity_as_read": "The Evening Star, Washington, D.C. \u2014 dateline 'WEDNESDAY, OCTOBER 30, 1929'; stock-crash headlines",
+  "identity_verdict": "PASS",
+  "identity_method": "fix run -02: full-resolution visual read of the image itself + tesseract OCR for text-bearing documents (OCR dumps in runtime/e1/design/identity-audit/)"
  },
  "babson": {
   "path": "cand/babson-1.jpg",
@@ -29,7 +38,10 @@
   "source": "Library of Congress (Harris & Ewing)",
   "date": "c.1913-1925",
   "era": "PASS \u2014 the man himself, period portrait",
-  "status": "selected"
+  "status": "selected",
+  "identity_as_read": "Portrait of Roger Babson (catalogued); no text",
+  "identity_verdict": "PASS",
+  "identity_method": "fix run -02: full-resolution visual read of the image itself + tesseract OCR for text-bearing documents (OCR dumps in runtime/e1/design/identity-audit/)"
  },
  "fisher": {
   "path": "cand/fisher-3.jpg",
@@ -37,7 +49,10 @@
   "source": "Library of Congress via Wikimedia Commons",
   "date": "c.1910-1925",
   "era": "PASS \u2014 the man himself, period portrait",
-  "status": "selected"
+  "status": "selected",
+  "identity_as_read": "Portrait of Irving Fisher (catalogued); no text",
+  "identity_verdict": "PASS",
+  "identity_method": "fix run -02: full-resolution visual read of the image itself + tesseract OCR for text-bearing documents (OCR dumps in runtime/e1/design/identity-audit/)"
  },
  "whitney": {
   "path": "cand/whitney-1.jpg",
@@ -45,7 +60,10 @@
   "source": "Library of Congress (Harris & Ewing)",
   "date": "1930s",
   "era": "PASS \u2014 Whitney himself; a portrait plate, not presented as a 1929 scene (hearing-era photograph)",
-  "status": "selected"
+  "status": "selected",
+  "identity_as_read": "Richard Whitney at his desk with a candlestick telephone and papers (catalogued portrait); no legible text",
+  "identity_verdict": "PASS",
+  "identity_method": "fix run -02: full-resolution visual read of the image itself + tesseract OCR for text-bearing documents (OCR dumps in runtime/e1/design/identity-audit/)"
  },
  "crowd-outside": {
   "path": "cand/crowd-outside-2.jpg",
@@ -53,7 +71,10 @@
   "source": "National Archives via Wikimedia Commons",
   "date": "1929-10",
   "era": "PASS \u2014 the crash crowd itself, October 1929",
-  "status": "selected"
+  "status": "selected",
+  "identity_as_read": "Dense crowd on Broad Street outside the NYSE; one small sign, illegible; period dress and cars",
+  "identity_verdict": "PASS",
+  "identity_method": "fix run -02: full-resolution visual read of the image itself + tesseract OCR for text-bearing documents (OCR dumps in runtime/e1/design/identity-audit/)"
  },
  "floor-crowd-2": {
   "path": "cand/crowd-outside-3.jpg",
@@ -61,7 +82,10 @@
   "source": "National Archives via Wikimedia Commons",
   "date": "1929-10",
   "era": "PASS \u2014 second, distinct crash-crowd photograph; the shot is the crowd outside the Exchange on Black Tuesday (design note amended from floor interior)",
-  "status": "selected"
+  "status": "selected",
+  "identity_as_read": "Crowd before Federal Hall (Washington statue), Wall Street; period cars and dress; no legible text",
+  "identity_verdict": "PASS",
+  "identity_method": "fix run -02: full-resolution visual read of the image itself + tesseract OCR for text-bearing documents (OCR dumps in runtime/e1/design/identity-audit/)"
  },
  "morgan-bank": {
   "path": "cand/morgan-bank-1.jpg",
@@ -69,7 +93,10 @@
   "source": "Wikimedia Commons",
   "date": "1914",
   "era": "PASS WITH NOTE \u2014 the very corner the bankers met at; a 1914 photograph of an unchanged facade (architecture is era-stable; flagged honestly, outside the \u00b110y band for a building portrait)",
-  "status": "selected"
+  "status": "selected",
+  "identity_as_read": "J.P. Morgan building, 23 Wall Street at Broad Street, with crowds; no legible signage",
+  "identity_verdict": "PASS",
+  "identity_method": "fix run -02: full-resolution visual read of the image itself + tesseract OCR for text-bearing documents (OCR dumps in runtime/e1/design/identity-audit/)"
  },
  "operators": {
   "path": "cand/operators-1.jpg",
@@ -77,7 +104,10 @@
   "source": "Library of Congress via Wikimedia Commons",
   "date": "c.1920s",
   "era": "PASS \u2014 period switchboard room",
-  "status": "selected"
+  "status": "selected",
+  "identity_as_read": "Women at a telephone switchboard, numbered panels 20-25; no legible text",
+  "identity_verdict": "PASS",
+  "identity_method": "fix run -02: full-resolution visual read of the image itself + tesseract OCR for text-bearing documents (OCR dumps in runtime/e1/design/identity-audit/)"
  },
  "telephones": {
   "path": "cand/telephones-L1.jpg",
@@ -85,7 +115,10 @@
   "source": "Library of Congress",
   "date": "c.1930",
   "era": "PASS \u2014 the Exchange\u2019s own telephone clerks\u2019 room, c.1930",
-  "status": "selected"
+  "status": "selected",
+  "identity_as_read": "NYSE quotation room with wall quote boards and ticker stools (glass-negative caption 'New York Stock Exchange'); no legible figures",
+  "identity_verdict": "PASS",
+  "identity_method": "fix run -02: full-resolution visual read of the image itself + tesseract OCR for text-bearing documents (OCR dumps in runtime/e1/design/identity-audit/)"
  },
  "board-room": {
   "path": "cand/tape-pile-L1.jpg",
@@ -93,7 +126,10 @@
   "source": "Library of Congress",
   "date": "c.1922-12-05",
   "era": "PASS \u2014 a brokerage room with ticker machines under glass domes along the desk",
-  "status": "selected"
+  "status": "selected",
+  "identity_as_read": "Brokerage ticker/quote room: long table of tickers under glass domes; no legible text. Slot name says 'board-room'; the file is tape-pile-L1 \u2014 identity fits the B5_C3 brokerage-room claim",
+  "identity_verdict": "PASS-note",
+  "identity_method": "fix run -02: full-resolution visual read of the image itself + tesseract OCR for text-bearing documents (OCR dumps in runtime/e1/design/identity-audit/)"
  },
  "tape-pile": {
   "path": "cand/tape-pile-L2.jpg",
@@ -101,7 +137,10 @@
   "source": "Library of Congress",
   "date": "1939-02-23",
   "era": "PASS \u2014 paper-strewn brokerage office at the era\u2019s edge (+10y boundary)",
-  "status": "selected"
+  "status": "selected",
+  "identity_as_read": "Office interior: two workers at desks with ticker domes and paper records; no tape pile visible, no legible text. Fits B4_C2 loosely (ticker office on the record day)",
+  "identity_verdict": "PASS-note",
+  "identity_method": "fix run -02: full-resolution visual read of the image itself + tesseract OCR for text-bearing documents (OCR dumps in runtime/e1/design/identity-audit/)"
  },
  "telegram": {
   "path": "cand/telegraph-office-2.jpg",
@@ -109,7 +148,11 @@
   "source": "Library of Congress (HABS)",
   "date": "historic office (documentation photo)",
   "era": "PASS \u2014 a period telegraph-office interior; the telegram card is code-drawn over it",
-  "status": "selected"
+  "status": "selected",
+  "identity_as_read": "HABS survey photograph (edge mark 'HABS No. RI-400-11') of a DERELICT office interior; door sign 'PRIVATE'; NO telegraph or telegram subject anywhere in the image",
+  "identity_verdict": "REJECT",
+  "identity_method": "fix run -02: full-resolution visual read of the image itself + tesseract OCR for text-bearing documents (OCR dumps in runtime/e1/design/identity-audit/)",
+  "replacement_status": "ESCALATED by description (for the full render): a 1920s telegraph office interior WITH telegraph equipment, or a Western Union telegram form close-up, public domain (LOC / Flickr Commons). Until replaced, B5_C1 must not claim a telegraph office."
  },
  "skyline": {
   "path": "cand/skyline-2.jpg",
@@ -117,7 +160,10 @@
   "source": "Wikimedia Commons",
   "date": "1929",
   "era": "PASS \u2014 lower Manhattan aerial published 1929",
-  "status": "selected"
+  "status": "selected",
+  "identity_as_read": "Aerial of Lower Manhattan; printed caption 'Copyright 1929 by Irving Underhill'",
+  "identity_verdict": "PASS",
+  "identity_method": "fix run -02: full-resolution visual read of the image itself + tesseract OCR for text-bearing documents (OCR dumps in runtime/e1/design/identity-audit/)"
  },
  "certificate": {
   "path": "cand/certificate-1.jpg",
@@ -125,7 +171,11 @@
   "source": "Wikimedia Commons",
   "date": "1923",
   "era": "PASS \u2014 a real period US stock certificate, used as a generic certificate object only (never presented as a 1929 NYSE document); museum placard strip cropped",
-  "status": "selected"
+  "status": "selected",
+  "identity_as_read": "Museum-display photograph of a 'GREEN BAY FOOTBALL CORPORATION' share certificate ('SHARES $5.00 EACH') with a modern museum placard, (c) Midwest Communications, Inc. 2016 \u2014 a football club certificate, NOT a Wall Street issuer",
+  "identity_verdict": "REJECT",
+  "identity_method": "fix run -02: full-resolution visual read of the image itself + tesseract OCR for text-bearing documents (OCR dumps in runtime/e1/design/identity-audit/)",
+  "replacement_status": "ESCALATED by name: 'Chicago, Burlington & Quincy Railroad Stock Certificate 1887', Wikimedia Commons, public domain, 2168x1499 \u2014 download blocked by upload.wikimedia.org HTTP 429 (hard stop) during the fix run. Samples -02 use a drawn-certificate treatment at B2_C7 (no wrong photo shown). Restore the photo treatment when the file is fetched."
  },
  "coins": {
   "path": "cand/coins-1.jpg",
@@ -133,7 +183,10 @@
   "source": "Wikimedia Commons",
   "date": "period money (objects)",
   "era": "PASS (objects) \u2014 period US silver dollar and certificate, macro",
-  "status": "selected"
+  "status": "selected",
+  "identity_as_read": "Morgan silver dollar reverse ('UNITED STATES OF AMERICA / ONE DOLLAR') resting on a US SILVER CERTIFICATE banknote ('Payable to the bearer', serial 551588 visible)",
+  "identity_verdict": "PASS",
+  "identity_method": "fix run -02: full-resolution visual read of the image itself + tesseract OCR for text-bearing documents (OCR dumps in runtime/e1/design/identity-audit/)"
  },
  "coins-2": {
   "path": "cand/coins-2.jpg",
@@ -141,7 +194,10 @@
   "source": "Wikimedia Commons",
   "date": "period money (object)",
   "era": "PASS (object) \u2014 FALLBACK for the passbook shot (B8_C1): a saver\u2019s coin macro opens the deposits pile; a US passbook photograph was not obtained (see not-obtained list)",
-  "status": "fallback"
+  "status": "fallback",
+  "identity_as_read": "Morgan silver dollar reverse: 'UNITED STATES OF AMERICA / In God we trust / ONE DOLLAR'",
+  "identity_verdict": "PASS",
+  "identity_method": "fix run -02: full-resolution visual read of the image itself + tesseract OCR for text-bearing documents (OCR dumps in runtime/e1/design/identity-audit/)"
  },
  "crowd-calm": {
   "path": "cand/telephones-L3.jpg",
@@ -149,7 +205,11 @@
   "source": "Library of Congress (Bain News Service)",
   "date": "c.1928",
   "era": "PASS \u2014 FALLBACK for B6_C9: a calm c.1928 office at ordinary work carries the \u201crecovery appeared imminent\u201d beat; a calm 1930 street crowd was not obtained",
-  "status": "fallback"
+  "status": "fallback",
+  "identity_as_read": "Row of headset operators at a long table with typewriters (telephones-L3) \u2014 an operating room, NOT a calm street/exchange crowd as the design claims for B6_C8",
+  "identity_verdict": "REJECT",
+  "identity_method": "fix run -02: full-resolution visual read of the image itself + tesseract OCR for text-bearing documents (OCR dumps in runtime/e1/design/identity-audit/)",
+  "replacement_status": "Design-claim mismatch only (the B6_S9 narration makes no crowd claim). Replace at full-render design with an actual calm 1930 street/exchange crowd, or re-scope the shot to the operating-room subject."
  },
  "building-windows": {
   "path": "cand/building-windows-L1.jpg",
@@ -157,7 +217,10 @@
   "source": "Library of Congress",
   "date": "c.1929",
   "era": "PASS \u2014 a period bank facade with its windows, c.1929; the camera tilts up the face",
-  "status": "selected"
+  "status": "selected",
+  "identity_as_read": "23 Wall Street (Morgan house) from street level; period cars; glass-negative caption strip, illegible",
+  "identity_verdict": "PASS",
+  "identity_method": "fix run -02: full-resolution visual read of the image itself + tesseract OCR for text-bearing documents (OCR dumps in runtime/e1/design/identity-audit/)"
  },
  "headlines": {
   "path": "cand/headlines-nyt.jpg",
@@ -165,7 +228,10 @@
   "source": "Wikimedia Commons presentation graphic, page cropped out and de-framed",
   "date": "1929-10-30",
   "era": "PASS \u2014 the day\u2019s own front page: STOCKS COLLAPSE IN 16,410,030-SHARE DAY; modern presentation frame and captions cropped away",
-  "status": "selected"
+  "status": "selected",
+  "identity_as_read": "New York Times front page, Oct 30 1929: 'STOCKS COLLAPSE IN 16,410,030-SHARE DAY...'; NYSE total market value $87,073,630,423 on Oct 1 printed in body text",
+  "identity_verdict": "PASS",
+  "identity_method": "fix run -02: full-resolution visual read of the image itself + tesseract OCR for text-bearing documents (OCR dumps in runtime/e1/design/identity-audit/)"
  },
  "us-map-a": {
   "path": "cand/us-map-a-L1.jpg",
@@ -173,7 +239,10 @@
   "source": "Wikimedia Commons, Public domain",
   "date": "1926",
   "era": "PASS \u2014 a real 1926 US map; New York lights as the money center (series motif)",
-  "status": "selected"
+  "status": "selected",
+  "identity_as_read": "'UNITED STATES SYSTEM OF HIGHWAYS' \u2014 Dept. of Agriculture / Bureau of Public Roads, adopted November 11, 1926 (cartouche read on the image)",
+  "identity_verdict": "PASS",
+  "identity_method": "fix run -02: full-resolution visual read of the image itself + tesseract OCR for text-bearing documents (OCR dumps in runtime/e1/design/identity-audit/)"
  },
  "us-map-b": {
   "path": "cand/us-map-b-L1.jpg",
@@ -181,7 +250,10 @@
   "source": "Wikimedia Commons (Digital Commonwealth), Public domain",
   "date": "c.1926",
   "era": "PASS \u2014 a second, distinct period US map edition for the Caldwell cascade",
-  "status": "selected"
+  "status": "selected",
+  "identity_as_read": "'AVIATION MAP OF UNITED STATES FEATURING LANDING FIELDS' \u2014 National Aeronautic Association / U.S. Touring Information Bureau, Rand McNally, 1920s (cartouche read on the image)",
+  "identity_verdict": "PASS",
+  "identity_method": "fix run -02: full-resolution visual read of the image itself + tesseract OCR for text-bearing documents (OCR dumps in runtime/e1/design/identity-audit/)"
  },
  "queue-line": {
   "path": "cand/breadline-L1.jpg",
@@ -189,7 +261,11 @@
   "source": "Library of Congress",
   "date": "c.1930-1934",
   "era": "PASS WITH NOTE \u2014 a period queue of waiting men; the design does not identify it as a bank queue: it carries the depositors\u2019 question at B8_C7, credited as a Depression-era queue",
-  "status": "selected"
+  "status": "selected",
+  "identity_as_read": "A BREADLINE: unemployed men queuing along a street of wooden shacks (breadline-L1). Not depositors at a bank \u2014 contradicts B8_C7's line 'they went to find out in person' at their bank",
+  "identity_verdict": "REJECT",
+  "identity_method": "fix run -02: full-resolution visual read of the image itself + tesseract OCR for text-bearing documents (OCR dumps in runtime/e1/design/identity-audit/)",
+  "replacement_status": "ESCALATED by description (for the full render): depositors queueing at a bank door/branch, 1930-33, public domain (LOC). The owner-supplied LOC crowd (bank-us-run-loc) is assigned to B8_C4 and may not repeat at B8_C7 (zero-repeat rule)."
  },
  "bank-closed": {
   "path": "cand/smalltown-bank-L2.jpg",
@@ -197,7 +273,10 @@
   "source": "Library of Congress (FSA)",
   "date": "1936-05",
   "era": "PASS \u2014 an empty small-town bank of the Depression years; the \u22489,000 suspensions were 1930-33, the landscape is the same",
-  "status": "selected"
+  "status": "selected",
+  "identity_as_read": "Boarded-up brick bank building, sign 'BANK'; FSA film edge mark '54 2383-E'; deserted",
+  "identity_verdict": "PASS",
+  "identity_method": "fix run -02: full-resolution visual read of the image itself + tesseract OCR for text-bearing documents (OCR dumps in runtime/e1/design/identity-audit/)"
  },
  "bank-closed-2": {
   "path": "cand/smalltown-bank-L3.jpg",
@@ -205,7 +284,10 @@
   "source": "Library of Congress (FSA)",
   "date": "1937-08",
   "era": "PASS \u2014 a second, distinct empty bank building",
-  "status": "selected"
+  "status": "selected",
+  "identity_as_read": "'MERCHANTS & MINERS STATE BANK' \u2014 name read on the frieze and windows; classical-revival small-town bank; FSA edge mark 'RA 30354-D'",
+  "identity_verdict": "PASS",
+  "identity_method": "fix run -02: full-resolution visual read of the image itself + tesseract OCR for text-bearing documents (OCR dumps in runtime/e1/design/identity-audit/)"
  },
  "smalltown-bank": {
   "path": "cand/smalltown-bank-L1.jpg",
@@ -213,7 +295,10 @@
   "source": "Library of Congress (FSA)",
   "date": "1935-10",
   "era": "PASS \u2014 a small-town bank of the era on its dirt main street",
-  "status": "selected"
+  "status": "selected",
+  "identity_as_read": "'SMITHLAND BANK' \u2014 name and 'CAP. $5,000.00' read on the window; Smithland Bank incorporated (arch); period car and dress",
+  "identity_verdict": "PASS",
+  "identity_method": "fix run -02: full-resolution visual read of the image itself + tesseract OCR for text-bearing documents (OCR dumps in runtime/e1/design/identity-audit/)"
  },
  "vault": {
   "path": "cand/vault-1.jpg",
@@ -221,7 +306,10 @@
   "source": "Library of Congress (Harris & Ewing)",
   "date": "c.1910-1930",
   "era": "PASS \u2014 a period bank vault interior",
-  "status": "selected"
+  "status": "selected",
+  "identity_as_read": "Open bank vault door and safe-deposit interior; no legible text",
+  "identity_verdict": "PASS",
+  "identity_method": "fix run -02: full-resolution visual read of the image itself + tesseract OCR for text-bearing documents (OCR dumps in runtime/e1/design/identity-audit/)"
  },
  "soup-kitchen": {
   "path": "cand/soup-kitchen-2.jpg",
@@ -229,7 +317,10 @@
   "source": "National Archives via Wikimedia Commons",
   "date": "1931-02",
   "era": "PASS \u2014 the iconic February 1931 queue; the rate card it carries is the 1933 average (C21), the photo is not claimed to be 1933",
-  "status": "selected"
+  "status": "selected",
+  "identity_as_read": "Queue at a free soup kitchen; banner 'FREE ... COFFEE & DOUGHNUTS FOR THE UNEMPLOYED'; 'HORAN' sign",
+  "identity_verdict": "PASS",
+  "identity_method": "fix run -02: full-resolution visual read of the image itself + tesseract OCR for text-bearing documents (OCR dumps in runtime/e1/design/identity-audit/)"
  },
  "unemployed": {
   "path": "cand/unemployed-L1.jpg",
@@ -237,7 +328,10 @@
   "source": "Library of Congress (FSA)",
   "date": "1938",
   "era": "PASS WITH NOTE \u2014 FSA, 1938: the Depression jobless landscape five years on; used for the cost verdict, not dated on screen",
-  "status": "selected"
+  "status": "selected",
+  "identity_as_read": "Two unemployed men against a brick wall (FSA); no text",
+  "identity_verdict": "PASS",
+  "identity_method": "fix run -02: full-resolution visual read of the image itself + tesseract OCR for text-bearing documents (OCR dumps in runtime/e1/design/identity-audit/)"
  },
  "bank-holiday": {
   "path": "cand/fdr-3.jpg",
@@ -245,7 +339,10 @@
   "source": "National Archives via Wikimedia Commons",
   "date": "1933-03-04",
   "era": "PASS \u2014 the bank-holiday week\u2019s own photograph: the transition of March 4, 1933, two days before the proclamation",
-  "status": "selected"
+  "status": "selected",
+  "identity_as_read": "Herbert Hoover and Franklin D. Roosevelt riding together in an open car \u2014 inauguration day, March 4, 1933. Slot name is 'bank-holiday'; the image identity is the Hoover-FDR inauguration ride, which matches the B10 March-1933 narration",
+  "identity_verdict": "PASS-note",
+  "identity_method": "fix run -02: full-resolution visual read of the image itself + tesseract OCR for text-bearing documents (OCR dumps in runtime/e1/design/identity-audit/)"
  },
  "fdr": {
   "path": "cand/fdr-1.jpg",
@@ -253,7 +350,10 @@
   "source": "National Archives via Wikimedia Commons",
   "date": "1933-03-12",
   "era": "PASS \u2014 Roosevelt at the microphone, March 12, 1933",
-  "status": "selected"
+  "status": "selected",
+  "identity_as_read": "Franklin D. Roosevelt at a desk with microphones; no text",
+  "identity_verdict": "PASS",
+  "identity_method": "fix run -02: full-resolution visual read of the image itself + tesseract OCR for text-bearing documents (OCR dumps in runtime/e1/design/identity-audit/)"
  },
  "frb-cover": {
   "path": "src/frb-cover-01.png",
@@ -261,7 +361,10 @@
   "source": "FRASER, Federal Reserve Archival System (fraser.stlouisfed.org)",
   "date": "1929-11",
   "era": "PASS \u2014 the issue itself",
-  "status": "selected"
+  "status": "selected",
+  "identity_as_read": "'FEDERAL RESERVE BULLETIN / NOVEMBER, 1929 / ISSUED BY THE FEDERAL RESERVE BOARD AT WASHINGTON' (read on the cover)",
+  "identity_verdict": "PASS",
+  "identity_method": "fix run -02: full-resolution visual read of the image itself + tesseract OCR for text-bearing documents (OCR dumps in runtime/e1/design/identity-audit/)"
  },
  "frb-p703-full": {
   "path": "src/frb-p703-05.png",
@@ -269,7 +372,10 @@
   "source": "FRASER",
   "date": "1929-11",
   "era": "PASS \u2014 the ledger page itself; bands OCR-verified (ocr-verify.json)",
-  "status": "selected"
+  "status": "selected",
+  "identity_as_read": "Federal Reserve Bulletin, Vol. 15, No. 11, November 1929, p. 703 'REVIEW OF THE MONTH' \u2014 the brokers'-loans passage; highlight bands OCR-verified at design",
+  "identity_verdict": "PASS",
+  "identity_method": "fix run -02: full-resolution visual read of the image itself + tesseract OCR for text-bearing documents (OCR dumps in runtime/e1/design/identity-audit/)"
  },
  "frb-p703-left": {
   "path": "cand/frb-p703-left.jpg",
@@ -277,7 +383,10 @@
   "source": "FRASER (crop of the verified page)",
   "date": "1929-11",
   "era": "PASS \u2014 distinct crop file of the same page; band B rebased to the crop and OCR-verified",
-  "status": "selected"
+  "status": "selected",
+  "identity_as_read": "Left column crop of the same p. 703 (NYC banks passage); OCR-verified band",
+  "identity_verdict": "PASS",
+  "identity_method": "fix run -02: full-resolution visual read of the image itself + tesseract OCR for text-bearing documents (OCR dumps in runtime/e1/design/identity-audit/)"
  },
  "frb-p703-right": {
   "path": "cand/frb-p703-right.jpg",
@@ -285,6 +394,48 @@
   "source": "FRASER (crop of the verified page)",
   "date": "1929-11",
   "era": "PASS \u2014 distinct crop file; band D rebased and OCR-verified",
-  "status": "selected"
+  "status": "selected",
+  "identity_as_read": "Right column crop of the same p. 703 (FRBNY $150,000,000 passages); OCR-verified band",
+  "identity_verdict": "PASS",
+  "identity_method": "fix run -02: full-resolution visual read of the image itself + tesseract OCR for text-bearing documents (OCR dumps in runtime/e1/design/identity-audit/)"
+ },
+ "owner_supplied": {
+  "frbny-abbott-1936": {
+   "path": "owner-supplied/frbny-abbott-1936.jpg",
+   "slot_use": "B3_C4 (replaces the data-card fallback)",
+   "identity_as_read": "Federal Reserve Bank of New York facade on Maiden Lane \u2014 Berenice Abbott, July 16, 1936, NYPL Changing New York (parent-agent visual verification + this run's sheet read)",
+   "identity_verdict": "PASS",
+   "credit": "Berenice Abbott / NYPL",
+   "rights": "public domain (US)"
+  },
+  "bank-us-run-loc": {
+   "path": "owner-supplied/bank-us-run-loc.jpg",
+   "slot_use": "B8_C4 (replaces the typography-led fallback)",
+   "identity_as_read": "Large crowd of demonstrators with placards in the rain (partly legible: 'TAX', '...BE PAID...'); Library of Congress item 96521489, catalogued 1931. NOT verified as the Bronx branch and NOT a queue at a branch door",
+   "identity_verdict": "PASS-with-caption-constraint",
+   "credit": "Library of Congress",
+   "rights": "public domain (staff photo, no known restrictions)",
+   "caption_rule": "Credit honestly as depositors demonstrating after the failure; NEVER caption as the Bronx branch or December 1930. A higher-resolution copy should be fetched from the LOC item record at render time (this copy is 1024 px wide)."
+  },
+  "passbook-allentown-1921": {
+   "path": null,
+   "slot_use": "B8_C1 (pending; coin-macro fallback stands)",
+   "identity_as_read": "NOT OBTAINED. The file delivered into owner-supplied/ on 2026-11-21 was a Wikimedia HTTP 429 error page saved under a .jpg name; it was renamed to passbook-allentown-1921.429-error.html so it can never be mistaken for the photo.",
+   "identity_verdict": "PENDING",
+   "credit": "Wikimedia Commons (file: 1921 - Savings Account Passbook - Allentown National Bank - Allentown PA.jpg, 1552x1147, marked public domain)",
+   "caption_rule": "Fetch later with the paced L348 recipe; BEFORE any use, verify visually that it shows handwritten entries; if it does not, the coin-macro fallback at B8_C1 stands. The two St. Joseph Museums passbook photos are watermarked with unverified licences \u2014 do NOT use them (owner watermark rule, 2026-11-20)."
+  }
+ },
+ "identity_audit": {
+  "date": "2026-11-20",
+  "run": "E1 samples fix run -02 (owner identity-audit order)",
+  "rule": "identity read from the image itself (issuer/subject/date/place as printed), never from filename or search result; contradiction with the scene = automatic reject",
+  "rejects": [
+   "certificate (Green Bay Football Corporation)",
+   "telegram (HABS derelict interior)",
+   "queue-line at B8_C7 (breadline, not depositors)",
+   "crowd-calm at B6_C8 (operators room, not a crowd)"
+  ],
+  "gemini_second_read": "stills pass over all pool document images ran (gemini-3.5-flash-lite, PASS, no findings, but generic summary without explicit identity statements); the strong-model (gemini-3.8-flash) identity re-run was provider-blocked (HTTP 503, 0 requests consumed) \u2014 standing retry. The audit rests on the full-resolution visual reads + OCR recorded here."
  }
 }

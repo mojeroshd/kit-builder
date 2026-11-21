@@ -76,9 +76,9 @@
           "status": "na"
         }
       ],
-      "date": "2026-11-21",
-      "recorded_by": "Agent (E1, owner full autonomy)",
-      "sha256": "279f8d50b7084e90b54e076ab1ab83952c39154d1cac74fcc3ac59499ff1c793"
+      "date": "2026-11-20",
+      "recorded_by": "Agent (E1 samples fix run -02)",
+      "sha256": "899ca0633555712eb9bade862e1269daadb8df9ccf8aee8fe19265f9e9896296"
     },
     "text_lock": {
       "artifact": "narration.md",
@@ -161,14 +161,12 @@
         }
       ],
       "checks": {
-        "repair_log": "voice.md; journal: runtime/e1/voice/tts-journal.jsonl",
-        "repair_requests": 7,
         "synthesis_requests": 2
       },
       "date": "2026-11-20",
-      "recorded_by": "Agent (E1, owner full autonomy)",
-      "sha256": "9c475e43add03e23fccdaf252e4bdc688553e02aab6d03a35b3d6a8d6e186f49"
+      "recorded_by": "Agent (E1 samples fix run -02)",
+      "sha256": "aed252633002c64bb6ed252b6e413b9b811d34fbee16960f186082c3fccbae88"
     }
   },
-  "state_sha256": "e354cee38c23917d606598fc2da4cb956855376adeb9dfc9fd53a0f2053dee66"
+  "state_sha256": "a40485a1e0f25339ea67dff81f568d4adbc7523bb8e3ad44a6932490ca39c2f6"
 }

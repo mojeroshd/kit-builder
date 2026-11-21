@@ -176,5 +176,33 @@
   }
  ],
  "stage": "scene_sample",
- "title": "Where Did the Money Go? The Crash of 1929"
+ "title": "Where Did the Money Go? The Crash of 1929",
+ "fix_run_02": {
+  "date": "2026-11-20",
+  "trigger": "Owner rejected samples -01 (screenshots + written review + relayed Gemini review) and stopped the full render; autonomy suspended \u2014 production stops at samples.",
+  "release": "test-e1-samples-20261120-02 (mojeroshd/Studio prerelease, redownload-verified)",
+  "files": {
+   "e1-samples.mp4": "857a89374b87256b209ddaeaa1eaec5e0e7a8c35c00ab335677ffa27dff39ce9",
+   "e1-proof.mp4": "8399c5ce23dbdc041ebeba69855bbd2bbbe7a6d8fb30562f4bd17b340e05bb99"
+  },
+  "frames": {
+   "samples": 3536,
+   "plan": 3536,
+   "proof": 943,
+   "proof_plan": 943
+  },
+  "loudness": {
+   "samples_LUFS": -14.13,
+   "proof_LUFS": -14.18
+  },
+  "master": "corrected master e35b5e5c (A2 join re-spacing; see voice.md addendum)",
+  "report": "samples-fix-report-02.md",
+  "qc": {
+   "dense_frames_reviewed": 105,
+   "clipping": "pixel scan on uniform plates 10/10 + native-crop visual verification for photo-backed elements",
+   "audio": "runtime/e1/design/mix-report.json \u2014 new_13 targets, documented exceptions (ticker band margin; 3 band near-misses; one 6.42 s cue gap); A3 violations 0",
+   "gemini_stills": "PASS, no findings (samples + pool documents); strong-model identity re-run 503-incomplete; video pass 429-incomplete (0 requests consumed for both)"
+  },
+  "endpoint": "STOP at samples per owner directive. No full render prepared."
+ }
 }
