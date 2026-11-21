@@ -1307,3 +1307,57 @@ v1.2; the changes are recorded in docs/FROZEN_FORMAT_V1.md
   YouTube upload; DYdylHOoG3w stays private and unscheduled. The
   branch is not merged — that still waits for the owner's
   acceptance of a samples version.
+
+## 2026-11-21 — Pilot iteration -06: land-and-hold, the credit trade-off reversed, band draw-on (owner)
+
+Trigger: the owner's two verdicts on the -05 samples — (1) documents
+start zooming from a very tiny size and cut away before they reach
+full-screen and can be read; (2) the highlight appears all at once as
+a complete rectangle, where the pre-pilot videos drew it as a strip
+across the text, which was better. Gemini's cold review of -05
+independently read the Senate page as tiny texture flashing by.
+Method: red repro first (new `tools/docpage_readability.py` on the
+delivered -05 artifacts — table in docs/FROZEN_FORMAT_V1.md), ranked
+hypotheses tied to measurements, then a template-level fix only.
+
+- **The push-in lands and holds (library v1.6).** The zoom's clock
+  was the whole shot (landing ≈ 85% of every shot; holds 0.47–1.60 s
+  against up to 2.80 s required). The layout engine now computes
+  the landing time — `zoom.land_s = min(2.5 s, duration − holdNeed)`,
+  holdNeed = the D6 reading time of the shot's caption floored at
+  1.2 s (the -05 NumberCard formula) — records it in the manifest,
+  and throws when the remaining zoom window is under 0.8 s; the
+  renderer runs the spring over the landing window. The hold basis
+  is the shot's own on-screen text, stated explicitly: the narration
+  cue's reading time ≈ the whole shot by construction, so a
+  post-landing hold equal to it is impossible in any shot that also
+  zooms (the repro tool prints it as a reference column).
+- **Documents start readable and land big.** Start/end size floors
+  are gates (start ≥ 55% of frame width or ≥ 70% of height; end
+  ≥ 85% on either dimension — a portrait page qualifies by height),
+  enforced in layout and mirrored in check_render.
+- **The end-state credit prohibition is REPLACED.** The -03/-04 rule
+  barring the push-in end state from the credit rect was the proven
+  cause of the tiny documents: it was satisfiable only by shrinking
+  the view (B6_C2 viewScale 0.44; end footprint bottom at 967.7 px
+  vs the inflated credit top at 967.8 px). From v1.6: the BASE box
+  still may not enter the credit rect; credit protection may shrink
+  the view only to 0.85; the end state may pass BENEATH the credit's
+  0.92-opaque plate, and check_render section F proves the credit
+  still reads on the end-state pixels (mean luma / glyph stddev
+  inside the credit box). B6_C2 on -06: start 36.2%W × 77.2%H
+  (was 18.6%W), end 72.5%W × 154.4%H (was 37.2%W), hold 1.20 s
+  (was 0.47 s); credit box mean 36.8, std 38.1 — legible.
+- **The highlight draws on.** `bandWindow.reveal` is now the draw
+  window: the band sweeps left-to-right across the spoken lines on
+  the baked spring (clip), tracked through the zoom; a draw span
+  under 0.6 s is unrepresentable in layout + validator. The pixel
+  proof is two-sided (check_render section D): the not-yet-drawn
+  zone must measure COLD early in the draw (Δ +1.2 / +0.45 on -06)
+  and the full rect WARM after it (Δ +18.4 / +26.7). Data change is
+  one rule applied to the eight band shots' windows
+  (`patch_pilot06.py`); no other data changed.
+- **Scope kept.** Same three sample segments; audio chain untouched
+  (deterministic rebuild of the approved recipe, REL −13.63 dB);
+  goldens: only G-DocPage regenerated, the other 17 pixel-identical.
+  No full render, no YouTube upload; the branch is not merged.

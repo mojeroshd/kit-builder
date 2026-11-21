@@ -412,5 +412,37 @@
    "redownload_verified": true
   },
   "stop": "Delivered for owner + Gemini review. NO full render, NO YouTube upload. DYdylHOoG3w stays private and unscheduled."
+ },
+ "pilot_frozen_format_v1_iteration_06": {
+  "date": "2026-11-21",
+  "trigger": "Owner verdicts on pilot samples -05 (two items, one round): (1) documents start zooming from a very tiny size and cut away before reaching full-screen and the viewer can read; Gemini's cold review of -05 independently read the Senate page (0:52-54) as tiny texture flashing by, and -05's recorded residual (a) was the same fact. (2) The highlight appears all at once as a complete rectangle; in the pre-pilot videos it was drawn as a strip across the text, and that was better.",
+  "verification": "Red repro BEFORE any fix (diagnosing-bugs discipline): new tools/docpage_readability.py on the DELIVERED -05 artifacts \u2014 exit 1. Sampled shots: B1_C1 start 76.6%W/56.3%H, land 7.54s of 8.86s, hold 1.32s < 1.60s need, band INSTANT; B6_C2 start 18.6%W/39.6%H, land 2.67s of 3.14s, hold 0.47s < 1.20s, end 37.2%W, band INSTANT. All 10 DocPage shots fail hold and/or size and/or band. Mechanisms proven from the artifacts: the renderer ran the zoom spring over the whole shot (landing = 0.855 x duration by construction); B6_C2's -05 end footprint bottom sits at 967.7px vs the inflated credit top at 967.8px \u2014 the end-state credit rule forced viewScale 0.44; the band element carries no draw data (8-frame opacity fade of a full rect). Pixel spot-checks of the -05 file confirm the table (tiny island at start; ~37% width at 3.0s of 3.14s). Hold basis stated explicitly: D6 of the shot's own caption (the -05 NumberCard formula) \u2014 the narration cue's reading time approximates the whole shot by construction (B1_C1 cue 8.40s in an 8.86s shot; B6_C2 cue 3.60s in a 3.14s shot) and the band's printed words run to ~109 words (43.6s), so neither can be a post-landing hold.",
+  "library_changes": "FROZEN FORMAT v1.6 (kit branch task/frozen-format-v1-pilot02): layout.mjs \u2014 DocPage land-and-hold (zoom.land_s = min(2.5s, duration - holdNeed); throw when the zoom window left is < 0.8s), credit protection guards the base box only with viewScale floored at 0.85 (the -03/-04 end-state prohibition REPLACED \u2014 see DECISIONS 2026-11-21 iteration -06), start/end size floors throw, band draw {from,to} recorded with a 0.6s minimum span; templates.tsx \u2014 zoom spring over [0, land_s], band clip draw-on over its window; limits.json v1.6 gates; validate_shotlist.py mirrors (hold window, draw span); check_render.py \u2014 section A mirrors land/hold/floors/draw and no longer fails the end state for entering the credit zone, section D two-sided draw proof retimed to the landing clock, new section F credit-legibility proof at the end state; negative_tests.py -06 fixtures; goldens \u2014 only G-DocPage regenerated (56.482%), other 17 pixel-identical; new tools/docpage_readability.py.",
+  "data_changes": "patch_pilot06.py (backup shotlist-05-backup.json): the eight band shots' bandWindow.reveal widened into draw windows by one rule (from = spoken lines' start; to = min(bandOut - holdNeed, cueEnd - 0.3), floored at from + 0.8): B1_C1 [0.64, 7.26], B3_C3 [0.35, 6.74], B5_C9 [5.33, 6.13], B6_C2 [0.30, 1.94], B6_C8 [3.71, 8.36], B6_C9 [1.65, 7.78], B7_C2 [0.67, 5.52], B10_C12 [10.01, 12.46]. NO other data changes \u2014 the new layout places all 10 DocPage shots inside the floors with the existing crops (B6_C2 viewScale 0.44 -> 0.857).",
+  "audio_music": "build_audio06.py = the -05 chain unchanged (sealed flat narration + EBB 'Density & Time', bed self-leveling 15s/+/-4dB, one loudnorm bus, closed-loop ratio solve). Delivered file measures REL -13.63 dB (approved -13.83, delta +0.20 \u2014 identical to -05, deterministic), -14.63 LUFS, TP -1.11.",
+  "gates": {
+   "docpage_readability": "GREEN on -06 (B1_C1 start 94.0%W, land 2.50s, hold 6.36s >= 1.60s; B6_C2 start 36.2%W/77.2%H, land 1.94s, hold 1.20s = need, end 72.5%W/154.4%H; all 10 DocPage shots pass) \u2014 and RED on -05 (the Step-1 table); the -06 check_render against -05 artifacts FAILS with 23 findings",
+   "validate_shotlist": "PASS (92 shots, 100 cues exactly once, 91 unique assets, D6 holds incl. land-and-hold and draw-span mirrors)",
+   "word_sync_audit": "PASS (10 words-mode shots, 104 words, tolerances -0.05/+0.20 s)",
+   "check_render": "PASS (361 elements; appearance probe clean; highlight proof LATE delta +18.4 (B1_C1) / +26.7 (B6_C2) >= 6.0; highlight proof EARLY undrawn-zone delta +1.2 / +0.45 < 6.0 \u2014 the band is measurably absent where it has not drawn yet; credit end-state proof B1_C1 mean 38.6 std 34.3, B6_C2 mean 36.8 std 38.1 (bounds <= 70 / >= 5); black-screen gate: B6_C2 midpoint mean 152.8 (was 65.6 in -05); photo motion gate unchanged PASS)",
+   "final_gates": "PASS (2405/2405 frames, vdur 80.20 / adur 80.19, silence_events 0, black_events 0, -14.63 LUFS, TP -1.11)",
+   "small_speaker_check": "PASS on the delivered file (--mix): approved ratio -13.63 dB, band loss -2.8 dB, mono loss 0.0, gap recovery fraction 1.0",
+   "golden_diff": "vs v1.5 registry: only G-DocPage changed (56.482%, intended \u2014 landed state + drawn band + unshrunk view); the other 17 pixel-identical (0.000%). Registry updated to the new G-DocPage",
+   "negative_tests": "PASS (incl. the two new -06 fixture pairs: DocPage too short for push-in + hold, DocPage band draw too fast \u2014 both rejected by validator AND layout; GOOD -06 assertions on land_s + draw)"
+  },
+  "contact_sheets": "sheets06/ (contact sheets for all 16 sampled shots + before/after diff sheets vs -05 for B1_C1 and B6_C2 at start/mid-draw/end-state + a B6_C2 credit close-up at the end state), viewed by the coordinator: at ~55% draw the strip stops mid-line on both sampled DocPage shots; at the B6_C2 end state the page passes beneath the credit plate and the credit reads cleanly; B6_C2 opens ~2x larger than -05 and lands big.",
+  "escalations": [
+   "B6_C2's start qualifies by HEIGHT (77.2% of frame height; 36.2% of width): the excerpt is a portrait page top shown whole \u2014 it opens readable and lands at 154.4% of frame height. Whether the owner prefers a tighter re-crop for this shot is his call; no rule is violated.",
+   "Unchanged from -05: B6_C4's card covers the note's denomination band/vignette and the first letter of 'The' (obligation text, amount, signatures fully visible); B1_C4's backing remains a detail crop of the B1_C2 chest photo (flagged since -01); the genuine-period-photo escalations (nine boxes, nails/lead, 1837 Michigan bank stock certificate) stand."
+  ],
+  "deliverable": {
+   "kind": "GitHub prerelease (TEST samples \u2014 not for publication)",
+   "repo": "mojeroshd/Studio",
+   "tag": "test-e6-pilot-samples-20261121-06",
+   "url": "https://github.com/mojeroshd/Studio/releases/tag/test-e6-pilot-samples-20261121-06",
+   "sha256": "4420df0ff87f566cc2d8587f6d5810a06cef7f3e41702e31bb6397a5633f1def",
+   "redownload_verified": true
+  },
+  "stop": "Delivered for owner + Gemini review. NO full render, NO YouTube upload. DYdylHOoG3w stays private and unscheduled."
  }
 }

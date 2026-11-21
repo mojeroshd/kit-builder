@@ -645,6 +645,158 @@ prerelease `test-e6-pilot-samples-20261121-05`, SHA-256
 `e2a4bebcac6fd627cfdaa5df44c5a78b3f72754655c15df964cc2873bf6aa564`,
 redownload-verified. NO full render, NO YouTube upload.
 
+## Iteration -06 (2026-11-21) — land-and-hold, size floors, the credit trade-off, band draw-on
+
+Owner verdicts on the -05 samples, two items, one round: (1) «اسناد از
+سایز خیلی ریزی شروع به زوم میشن و قبل از اینکه فول اسکرین بشن و
+بیننده فرصت کنه بخونه رد میشن میرن شات بعدی» — documents start zooming
+from a very tiny size, and before they reach full-screen and the viewer
+can read, the shot cuts to the next. Gemini's cold review of -05 read
+the Senate page (0:52–54) the same way, and -05's own recorded residual
+(a) was the same fact from the inside. (2) «هایلایت به صورت یکدفعه کادر
+مستطیل ظاهر میشه در حالی که قبلا به صورت نوار روی متن کشیده میشد و
+بهتر بود» — the highlight appears all at once as a complete rectangle;
+in the pre-pilot videos it was DRAWN as a strip across the text, and
+that was better.
+
+### Step 0 — inventory (what this fix reuses, extends, drops)
+
+REUSED: the -05 NumberCard final-value hold mechanism (layout-computed
+event end + holdNeed + layout/validator throws) — mirrored for the
+DocPage landing; the `doc.zoom` manifest record (extended with
+`land_s`, the renderer keys on the record exactly as it already did
+for z/cx/cy); the D6 constants (no new hold constants invented); the
+check_render section D pixel proof (extended, retimed); the baked
+spring and the MapShot path-table pattern (a spring over a sub-window)
+for both the zoom retiming and the band draw; the credit's 0.92-opacity
+plate as the protection that makes the trade-off change safe.
+EXTENDED: the DocPage layout case; limits gates (v1.6); check_render
+sections A and D plus a new section F; negative tests; the DocPage
+golden. DROPPED, as an explicit rule replacement (reason below): the
+-03/-04 prohibition on the push-in END STATE entering the credit rect,
+in the layout loop and its check_render mirror.
+
+### Step 1 — red repro before any fix (diagnosing-bugs discipline)
+
+New tool `tools/docpage_readability.py` — one command over a shotlist +
+manifest + cue timings + segments file; it tabulates every DocPage
+shot's start size, landing time, post-landing hold vs required hold,
+end size and band status, and exits 1 on any failure. On the DELIVERED
+-05 artifacts it is RED on exactly the owner's symptom:
+
+| shot | scope | dur | start W%/H% | z | land | hold | need | end W%/H% | band |
+|---|---|---|---|---|---|---|---|---|---|
+| B1_C1 | SAMPLED | 8.86 | 76.6/56.3 | 1.50 | 7.54 | 1.32 | 1.60 | 114.9/84.5 | INSTANT |
+| B6_C2 | SAMPLED | 3.14 | 18.6/39.6 | 2.00 | 2.67 | 0.47 | 1.20 | 37.2/79.2 | INSTANT |
+| B2_C9 | full | 3.32 | 27.0/39.6 | 2.00 | 2.82 | 0.49 | 1.20 | 54.1/79.2 | — |
+| B8_C1 | full | 6.43 | 26.5/43.2 | 1.69 | 5.47 | 0.96 | 2.40 | 44.7/73.0 | — |
+| B3_C3 | full | 7.94 | 76.6/56.3 | 1.50 | 6.76 | 1.18 | 1.20 | 114.9/84.5 | INSTANT |
+| B5_C9 | full | 6.94 | 76.6/31.6 | 1.50 | 5.90 | 1.03 | 1.20 | 114.9/47.3 | INSTANT |
+| B6_C8 | full | 10.76 | 76.6/53.1 | 1.50 | 9.16 | 1.60 | 2.40 | 114.9/79.7 | INSTANT |
+| B6_C9 | full | 10.58 | 76.6/56.3 | 1.50 | 9.00 | 1.58 | 2.80 | 114.9/84.5 | INSTANT |
+| B7_C2 | full | 6.72 | 76.6/56.3 | 1.50 | 5.72 | 1.00 | 1.20 | 114.9/84.5 | INSTANT |
+| B10_C12 | full | 14.06 | 76.6/38.5 | 1.50 | 11.96 | 2.10 | 1.60 | 114.9/57.7 | INSTANT |
+
+Hold basis (stated, not silent): the required hold is the D6 reading
+time of the shot's OWN on-screen text — its caption, floored at 1.2 s —
+the -05 NumberCard formula. The narration cue's reading time cannot be
+the basis: a cue is spoken across the whole shot by construction
+(B1_C1's cue is 8.40 s of reading inside an 8.86 s shot; B6_C2's cue
+needs 3.60 s inside a 3.14 s shot), so a post-landing hold equal to it
+is arithmetically impossible in any shot that also zooms; the band's
+printed words (OCR-counted ≈109 words on B1_C1 → 43.6 s) are further
+still. The tool prints the cue reading time as a reference column so
+the relationship stays visible. Pixel spot-checks of the -05 file
+confirm the table: B6_C2 opens as a small island of paper in black and
+at 3.0 s of 3.14 s has reached only ~37% width with the band already a
+complete rectangle.
+
+Ranked hypotheses, each tied to a measurement: H1 — the push-in's
+clock is the whole shot (the renderer ran `springTable(shot.duration_s)`;
+landing at 98% of travel = 0.855 × duration on every shot, so the hold
+is the leftover ~15%). H2 — credit protection shrinks the VIEW, not the
+zoom: B6_C2's -05 end footprint bottom sits at 967.7 px against the
+inflated credit top at 967.8 px — the layout loop scaled the view to
+0.44 to satisfy the end-state rule exactly. H3 — the band is an opacity
+fade of a complete rect (8-frame `elOpacity` fade; no draw data exists
+in the manifest). H4 (rejected) — the crops are too small: at full
+viewScale B6_C2's excerpt fills 90% of frame height; the viewScale,
+not the crop, was binding.
+
+### The v1.6 contract (limits.json gates)
+
+- LAND AND HOLD: layout computes `land_s = min(docpage_max_zoom_window_s
+  2.5, duration − holdNeed)` and records it as `zoom.land_s`; layout
+  throws when the remaining window is under `docpage_min_zoom_window_s`
+  0.8 — the zoom shortens to fit the hold, never the reverse (the
+  validator mirrors the arithmetic). The renderer runs the spring over
+  [0, land_s]; after land_s the final state simply rests.
+- SIZE FLOORS: start ≥ `docpage_min_start_width_frac` 0.55 of frame
+  width OR `docpage_min_start_height_frac` 0.70 of height; end ≥ 0.85
+  on either dimension (a portrait page qualifies by height). Layout
+  throws on violation; check_render section A mirrors from the
+  manifest.
+- THE CREDIT TRADE-OFF: the base box still may not enter the inflated
+  credit rect, and credit protection may shrink the view only to
+  `docpage_min_view_scale` 0.85 (below that the shot is unrepresentable
+  and the DATA must change). The end state may pass beneath the
+  credit's plate (rgba(10,11,13,0.92), rendered above the page);
+  check_render section F proves legibility on the end-state pixels
+  (credit-box mean luma ≤ `credit_endstate_max_mean_luma` 70, glyph
+  stddev ≥ `credit_endstate_min_std` 5). The -02 washout this rule
+  family originally fought predated the 0.92 plate.
+- BAND DRAW-ON: `bandWindow.reveal` IS the draw window; layout records
+  `draw {from, to}` on the band element and throws when the span is
+  under `docpage_band_min_draw_s` 0.6 or the draw ends after the band
+  leaves (validator mirrors). The renderer clips the band by the baked
+  spring's progress over the window (`inset` clip, left-to-right),
+  riding inside the doc div so the draw tracks the zoom. check_render
+  section D is two-sided: EARLY in the draw, the not-yet-drawn right
+  end of the band rect must still be COLD (warmth Δ < 6.0); AFTER the
+  draw, the full rect must be WARM (Δ ≥ 6.0) — with the band-rect
+  reconstruction retimed to the landing clock.
+
+Data: `patch_pilot06.py` widens the eight band shots' draw windows by
+one rule (from = the spoken lines' start; to = min(bandOut − holdNeed,
+cueEnd − 0.3), floored at from + 0.8). NO other data changes — the new
+layout places all ten DocPage shots inside the floors with the existing
+crops (B6_C2's viewScale recovers 0.44 → 0.857).
+
+### Verification on the -06 file (all on the delivered artifacts)
+
+- docpage_readability GREEN: B1_C1 start 94.0%W, land 2.50 s, hold
+  6.36 s ≥ 1.60; B6_C2 start 36.2%W/77.2%H, land 1.94 s, hold 1.20 s =
+  need, end 72.5%W/154.4%H; every other DocPage shot likewise inside
+  the floors with holds ≥ need. The same tool on -05 stays RED (above),
+  and the -06 check_render run against the -05 artifacts FAILS with 23
+  findings (missing land_s / draw windows, end states too small) — the
+  repro property holds at both layers.
+- check_render PASS: highlight proof late Δ +18.4 (B1_C1) / +26.7
+  (B6_C2) ≥ 6.0; early undrawn-zone Δ +1.2 / +0.45 < 6.0 (the band is
+  measurably absent where it has not drawn yet); credit end-state
+  proof mean 38.6/std 34.3 (B1_C1), mean 36.8/std 38.1 (B6_C2);
+  B6_C2's black-screen midpoint mean rose 65.6 → 152.8 (the page fills
+  the frame). Frame inspection confirms both: at ~55% draw the strip
+  stops mid-line on both sampled shots; at the B6_C2 end state the page
+  passes beneath the credit plate and the credit reads cleanly.
+- validate_shotlist PASS (92 shots, 100 cues exactly once, D6 holds
+  incl. land-and-hold mirrors); word_sync_audit PASS (104 words);
+  final_gates PASS (2,405/2,405 frames, A/V parity, zero black ≥1 s,
+  zero silence ≥5 s, −14.63 LUFS, TP −1.11); small_speaker_check PASS
+  (mix REL −13.63 dB vs approved −13.83 ± 1.5 — audio chain untouched,
+  deterministic rebuild of the -05 recipe); negative_tests PASS (new
+  -06 fixtures — too-short shot, too-fast draw — rejected by BOTH
+  layers; the -05 GOOD fixture's band window widened to a legal draw
+  span as part of the fixture update).
+- Goldens: ONLY G-DocPage changed (56.482% of pixels — at frame 150
+  the old golden was mid-flight with the band mid-fade; the new one is
+  landed with the band fully drawn and the page beneath the credit
+  plate); the other 17 are pixel-identical (0.000%). Registry updated.
+- Deliverable: prerelease `test-e6-pilot-samples-20261121-06`
+  (mojeroshd/Studio), SHA-256
+  `4420df0ff87f566cc2d8587f6d5810a06cef7f3e41702e31bb6397a5633f1def`,
+  redownload-verified. NO full render, NO upload.
+
 ## STAGE_RULES triage appendix
 
 Each of the 44 rules of docs/STAGE_RULES.md, classified for this

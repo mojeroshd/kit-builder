@@ -23,8 +23,8 @@
     "scene_sample": {
       "artifact": "scene-sample-record.json",
       "date": "2026-11-21",
-      "recorded_by": "Agent (E6 pilot iteration -05, owner + Gemini cold review fixes)",
-      "sha256": "4cda0ab66e662590c266f3935626c31ac21d917ac79228e706ee4490ac6eff32"
+      "recorded_by": "Agent (E6 pilot iteration -06, owner verdict fixes)",
+      "sha256": "e68e08d341562e15dbacc1e5ec035e0552ea854801ce3165f6e775ff87c29b08"
     },
     "text_lock": {
       "artifact": "narration.md",
@@ -45,5 +45,5 @@
       "sha256": "48d93fe1dd94cc1f0bd00717456289c04b2d3be8f448992125c65587a78d678d"
     }
   },
-  "state_sha256": "08fbdd3c388a70d9c84cd293e2f7761834d40ff50bc962704f203c5a7f69ec07"
+  "state_sha256": "d4731a6d2b9878a3303f2fbbcc9a2c9958b9361c841a400e193fa95ea7889761"
 }
