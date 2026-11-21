@@ -5,7 +5,7 @@
   "fps": 30,
   "frame": 150
  },
- "note": "Rendered from goldens/golden-props.json in the 06_FROZEN_PILOT host project (kit sync at render time recorded in goldens.json via kit_commit). Any template change must regenerate these and report tools/golden_diff.py output. Iteration -04 (format v1.3): DocPage golden now exercises props.crop (excerpt view) + a centred push-in \u2014 the zoom lands on the document's own centre by construction; the golden's band/focus are recorded in crop-view coordinates. Diff vs v1.2 goldens: DocPage 55.533% pixels changed (the excerpt replaces the full-page view); the other seven goldens are pixel-IDENTICAL (0.000%). Iteration -05 (format v1.4): the Remocn port adds ten chart-template goldens (MoneyFlow, BarChart, LineChart, WaterfallChart, SlopeChart, AreaCompare, ShareDonut, TimeBreakdown, UnitGrid, TimelineChart), rendered in a scratch copy of the pilot host so the E6 project stayed untouched; the eight v1.3 goldens re-rendered pixel-IDENTICAL (0.000%, golden_diff PASS over all 18) \u2014 QuoteCard unchanged, as decided in the audit.",
+ "note": "Rendered from goldens/golden-props.json in the 06_FROZEN_PILOT host project (kit sync at render time recorded in goldens.json via kit_commit). Any template change must regenerate these and report tools/golden_diff.py output. Iteration -04 (format v1.3): DocPage golden now exercises props.crop (excerpt view) + a centred push-in \u2014 the zoom lands on the document's own centre by construction; the golden's band/focus are recorded in crop-view coordinates. Diff vs v1.2 goldens: DocPage 55.533% pixels changed (the excerpt replaces the full-page view); the other seven goldens are pixel-IDENTICAL (0.000%). Iteration -05 (format v1.4): the Remocn port adds ten chart-template goldens (MoneyFlow, BarChart, LineChart, WaterfallChart, SlopeChart, AreaCompare, ShareDonut, TimeBreakdown, UnitGrid, TimelineChart), rendered in a scratch copy of the pilot host so the E6 project stayed untouched; the eight v1.3 goldens re-rendered pixel-IDENTICAL (0.000%, golden_diff PASS over all 18) \u2014 QuoteCard unchanged, as decided in the audit. Iteration -05 (format v1.5): DocPage golden regenerated \u2014 the visible-zoom rule (end zoom clamped to 1.5\u20132.0, target centred) pushes the golden's excerpt to z=1.50 at the recorded frame; diff vs v1.4 registry: DocPage 15.606% pixels changed, the other 17 goldens pixel-IDENTICAL (0.000%) \u2014 NumberCard (final-value hold is a layout/validator rule, no geometry change), KineticStatement (zone defaults to the v1.4 centre geometry) and PhotoCard (anchor defaults to bottom) unchanged by design.",
  "files": {
   "G-PhotoFull.png": {
    "shot_id": "G-PhotoFull",
@@ -20,7 +20,7 @@
   "G-DocPage.png": {
    "shot_id": "G-DocPage",
    "template": "DocPage",
-   "sha256": "e5da1522ebe7affc5cd4b40761dd4f0e498b307c3319df68b7a17484073b4c52"
+   "sha256": "a63ea91d0aeadeceab46f77acb323eb0a85b9ed9b242e32b7e968e54badef2cc"
   },
   "G-MapShot.png": {
    "shot_id": "G-MapShot",
@@ -98,5 +98,5 @@
    "sha256": "d5cb074a16682080a2d5764beb4d95a7f83b17154c32ec8e96cc37734786b390"
   }
  },
- "kit_commit": "ee9ed4c96a17e333df8f8b22ac2c26e35ceb8d1a"
+ "kit_commit": "397d8e6dc5b9"
 }
