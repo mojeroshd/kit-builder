@@ -306,7 +306,7 @@ def main() -> int:
                          f"select=eq(n\\,{gframe})", "-vsync", "0", "-frames:v", "1", str(png)],
                         check=True, stdin=subprocess.DEVNULL)
                     img = np.asarray(Image.open(png).convert("RGB"), dtype=np.float64)
-                    ih, iw = img.shape
+                    ih, iw = img.shape[:2]
                     kx, ky = iw / W, ih / H
                     # band screen rect at this frame: base rect scaled
                     # about the zoom centre by the spring's progress.

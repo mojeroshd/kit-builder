@@ -537,6 +537,114 @@ false chart — unrepresentable, not a warning.
 No episode material was touched: the E6 shot list, the -04 samples
 and the pilot records are exactly as iteration -04 left them.
 
+## Iteration -05 (2026-11-21) — visible zoom, counter hold, highlights, bed leveling, motion floor, zones
+
+One combined iteration from the owner's -04 verdict and the Gemini
+COLD review of -04 (coordinator-triaged; two Gemini items rejected
+with reasons in the scene-sample record). Limits are now v1.5.
+
+- **DocPage zoom is VISIBLE by construction.** The -04 centering fix
+  overcorrected: credit protection stepped the zoom down to 1.00 on
+  two shots and 1.09–1.10 on two more — centred but static. v1.5:
+  the zoom target is `focus ?? band`; the end zoom is CLAMPED to
+  `gates.docpage_min_end_zoom` 1.5 – `docpage_max_end_zoom` 2.0;
+  the target's centre must sit at the presented view's centre
+  within `docpage_target_center_tolerance` 0.06 of the view size
+  or layout AND validator throw (aiming is data: `props.crop`);
+  credit protection steps the zoom down only to the 1.5 floor,
+  then scales the view down — it never shifts and never goes below
+  the floor. A z≈1.0 DocPage is unrepresentable. All 10 DocPage
+  shots in the E6 list now end at z 1.5–2.0 with centres exactly on
+  the doc centres; the layout test asserts centre AND min-zoom on
+  every DocPage shot. The DocPage golden is regenerated (15.606%
+  pixels vs v1.4 at the golden frame); the other 17 goldens are
+  pixel-identical.
+- **NumberCard final-value hold.** The count's end (last anchor, or
+  the count window's end) is computed in the layout engine; layout
+  AND validator throw unless the final value then rests FULLY
+  VISIBLE for its D6 reading time — both to the value's own fade
+  (`value.out`) and to the shot end. B6_C6's anchors were re-timed
+  to the ASR onsets of the spoken figures (3.48/3.74/3.90 s), the
+  count lands at 3.90 s and $5,000 rests 1.38 s (was: fade at
+  0.42 s after landing).
+- **Highlights: root cause + fail-closed proof.** The owner saw NO
+  highlight in -04 because the two sampled DocPage shots carried
+  NO `band` prop at all — the -04 crop redesign dropped the data,
+  not the renderer. Bands are restored from tesseract OCR line
+  boxes over the pool images (body lines only, never furniture),
+  and the six band-only DocPages got crops centred on their bands.
+  check_render section D proves each band ON THE RENDERED FILE: at
+  70% of the band window it reconstructs the band's screen rect
+  (base rect scaled about the zoom centre by the baked spring's
+  progress at that frame) and requires the mean warmth (R−B)
+  inside to exceed the strips above/below by
+  `gates.highlight_min_warmth_delta` 6.0. Measured on -05: B1_C1
+  Δ +13.2, B6_C2 Δ +28.2. (The page's own running head on B6_C2
+  reads "420 SENATE DOCUMENTS." — the pool identity said p.430;
+  the image wins, pool corrected.)
+- **Music: gentle bed self-leveling.** The approved -04 recipe
+  stands (real EBB track, one constant gain, one loudnorm bus,
+  closed-loop ratio solve); before the solve, the bed ALONE is
+  evened: 50 ms window levels smoothed over 15 s, gain ride =
+  median − smoothed, clamped to ±4 dB, per-sample interpolation.
+  Nothing reads the narration — no follower, no ducking. The bed's
+  2 s-window p90−p10 spread narrowed 27.21 → 19.21 dB (the ride
+  hits the ±4 dB clamps at both ends: the track's own dynamics
+  exceed the gentle cap, by design). Delivered file: REL −13.63 dB
+  (Δ +0.20 vs the approved −13.83), −14.63 LUFS, TP −1.11 dBTP;
+  the amended small-speaker gate passes on the delivered file.
+- **Photo motion floor — calibrated, and the obvious metric
+  rejected.** A pixel frame-diff audit of the -04 file (photo-
+  region masked mean-abs-diff, text/plate/credit/card excluded)
+  was measured and REJECTED as the gate: B6_C5 scored HIGH
+  (35.4/25.8) yet reads frozen — frame-diff tracks texture energy,
+  not composition travel. The gate is the manifest camera path:
+  every photo element now records its camera (`props.camera`,
+  default = the exact seed drift so untouched shots render
+  pixel-identical); check_render requires path ≥
+  `gates.photo_min_camera_path` 0.14 AND scale travel ≥
+  `gates.photo_min_scale_travel` 0.10 on sampled PhotoFull/
+  PhotoCard shots. The seed default (0.092) is below the floor —
+  a sampled photo shot must now DECLARE a real move. Sampled
+  shots: paths 0.160–0.290 (B6_C5: push-in toward the obverse
+  coin, 1.05→1.26).
+- **KineticStatement zones.** `statement.zone` ∈ center (default =
+  the v1.4 geometry, golden pixel-identical) / left / right /
+  lower; side zones cap the plate at 54% of the safe width and
+  left-align the words; layout throws if a zone plate would cover
+  the credit. Sampled statements now alternate center/lower/left/
+  right so no two consecutive sampled shots share a treatment.
+  B1_C6's left zone takes the "lead, and tenpenny nails" plate off
+  the report's $ figure columns (page x ≈ 0.79–0.89; verified on
+  the diff sheet — the column is fully visible).
+- **PhotoCard `card.anchor: 'top'`.** Default 'bottom' = golden
+  geometry. B6_C4's STOCK NOTES card now sits top-left over the
+  note's denomination band; the obligation text, amount and
+  signatures stay clear (proof strip). The side=left + credit
+  throw is relaxed only for a top-anchored card; the bbox
+  intersection check still applies.
+- **B1_C7 backing replaced.** The plain brown plank texture
+  (Gemini: "reads cheap") is replaced by a real period asset:
+  Frank Gray, "Strong Box", c. 1940 — an Index of American Design
+  watercolor of an early American pine strong box (National
+  Gallery of Art, CC0), identity-read by viewing; the line it
+  backs is the opening of the commissioners' boxes. The same
+  audit corrected a standing pool error: the "silver skin"
+  texture is ancient Chinese coin fragments on museum cloth (the
+  -01 Gemini flag) — pool identity now REJECT.
+
+Gates on the -05 file: validator PASS; word-sync PASS (104 words);
+check_render PASS (appearance audit clean; black-screen gate: all
+16 sampled shots real images; highlight proof Δ +13.2/+28.2; photo
+motion gate all above floor); final gates PASS (2,405/2,405
+frames, A/V parity 0.01 s, zero black ≥1 s, zero silence ≥5 s);
+small-speaker PASS on the delivered file. Negative tests PASS,
+including the two new -05 fixtures (off-centre DocPage target;
+counter final-hold shortfall — both layers reject). Deliverable:
+prerelease `test-e6-pilot-samples-20261121-05`, SHA-256
+`e2a4bebcac6fd627cfdaa5df44c5a78b3f72754655c15df964cc2873bf6aa564`,
+redownload-verified. NO full render, NO YouTube upload.
+
 ## STAGE_RULES triage appendix
 
 Each of the 44 rules of docs/STAGE_RULES.md, classified for this

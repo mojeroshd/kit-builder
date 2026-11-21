@@ -1265,3 +1265,45 @@ v1.2; the changes are recorded in docs/FROZEN_FORMAT_V1.md
   untouched; no merge to main (the merge still waits for the
   owner's acceptance of a samples version). Autonomy remains
   suspended.
+
+## 2026-11-21 — Pilot iteration -05: rulings from the fourth pilot review (owner + Gemini cold)
+
+- **A DocPage push-in must be VISIBLE: end zoom 1.5–2.0, centred.**
+  The -04 centering fix overcorrected — credit protection stepped
+  the zoom to 1.00–1.10 and the pages read as static. The zoom now
+  clamps to [1.5, 2.0] in the layout engine; the target must be
+  centred by the crop data or the shot is unrepresentable; credit
+  protection scales the VIEW down, never the zoom below the floor
+  and never by shifting. (Owner: «روی سند زوم نمیشه».)
+- **A count's final value rests for its reading time.** After a
+  NumberCard count lands, the final value holds fully visible for
+  its D6 reading time before any fade or shot end — enforced in
+  layout + validator. (Owner on -04: the number faded the moment
+  it arrived.)
+- **A highlight that is not in the data does not exist.** The -04
+  sampled DocPages carried no band at all; bands are data (OCR
+  line boxes, body lines only) and check_render now proves each
+  band on the rendered pixels (warmth delta vs surround) —
+  fail-closed. (Owner on -04: he saw no highlight anywhere.)
+- **Bed self-leveling is approved as the standing music finish.**
+  The owner approved the -04 level and asked for the track's own
+  loud/quiet places to be evened gently. The bed alone is ridden
+  (15 s windows, ±4 dB clamp, nothing narration-reactive) before
+  the unchanged closed-loop ratio solve; the delivered file must
+  still measure the approved ratio. -05 file: REL −13.63 dB
+  (Δ +0.20), bed dynamic spread 27.21 → 19.21 dB.
+- **Photo motion is gated on the camera path, not pixel diff.**
+  Frame-diff was measured and rejected (it tracks texture, not
+  travel — the frozen-reading coin shot scored high). Sampled
+  PhotoFull/PhotoCard shots must declare a camera with path
+  ≥ 0.14 and scale travel ≥ 0.10 in the manifest; the old seed
+  drift (0.092) no longer passes for a sampled shot.
+- **Statement placement varies by zone.** KineticStatement gains
+  `statement.zone` (center/left/right/lower); word-by-word reveal
+  and plates-behind-text are unchanged rulings — the variety is
+  placement and footprint, and no two consecutive sampled shots
+  share a treatment.
+- **Scope kept.** Same three sample segments; no full render, no
+  YouTube upload; DYdylHOoG3w stays private and unscheduled. The
+  branch is not merged — that still waits for the owner's
+  acceptance of a samples version.
