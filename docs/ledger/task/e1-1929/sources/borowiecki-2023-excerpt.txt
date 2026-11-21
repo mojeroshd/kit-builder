@@ -1,0 +1,187 @@
+821
+
+beginning of October 1929 was about $126 billion. Together, these imply a market cap for over-thecounter and regional exchanges of $17 billion, which is not unreasonable, especially given that all
+banks traded in the over-the-counter market to avoid exchange disclosure requirements.64 This
+same method yields a market capitalisation of $52 billion for the NYSE and $75 billion for all US
+stocks in March 1936.
+To estimate the quantity of margin credit, we use data from the Federal Reserve, which indicate
+that the total value of margin loans outstanding against stocks at the end of September 1929 was
+around $22.1 billion, of which perhaps $17.7 billion was to constrained investors. In what follows,
+we explain this estimate in detail. Margin loans to investors came from two main sources: banks
+and brokerage firms. Brokerage firms, in turn, funded their share of those loans on the call money
+market. Data are available on direct bank lending to investors on collateral of securities, as well
+as on brokers’ borrowings on the call market.
+Beginning in 1928, US banks were required to report a classification of their loans at a quarterly
+frequency to the Federal Reserve.65 Of interest for our purposes is the category ‘Loans on securities, except to banks’. As of 4 October 1929, such loans totalled $9.994 billion, of which $1.885
+billion was to broker-dealers in New York City, $0.939 billion was to broker-dealers in other parts
+of the United States, and $7.17 billion was to others.
+Separately, the Federal Reserve compiled data on the sources of borrowing by broker-dealers
+in New York City.66 As of 4 October 1929, broker-dealers in New York City had total borrowings
+of $8.525 billion, of which $1.885 billion came from banks67 and $6.640 billion from other, nonbank sources. The fact that broker-dealers had roughly 3.5 times as much in borrowings from
+non-banks than from banks was a striking feature of 1929 and, according to Smiley and Keehn,68
+contributed to the speculative boom in stock prices.69 Unfortunately, the amount of borrowing
+from non-banks by broker-dealers outside New York City is not reported in the data. However,
+as mentioned earlier, we do know that broker-dealers outside New York City borrowed $0.939
+billion from banks as of 4 October 1929. Hence, assuming the structure of their borrowings was
+similar to broker-dealers in New York City, we can estimate the amount borrowed from nonbanks by broker-dealers outside New York City to be approximately $3.3 billion, bringing their
+total borrowings to $4.24 billion. In sum, we estimate total borrowings by broker-dealers in and
+outside New York City to be $12.77 billion as of 4 October 1929.
+However, this represents broker-dealers’ total borrowings on the call market and could include
+loans used to finance their own inventories, meaning that potentially only part of this total represents margin loans to their customers. On the other hand, these loans were not the only source
+of financing for margin loans; brokers also used their own capital and other customers’ credit
+balances for this purpose. According to the Federal Reserve, brokers’ borrowings are mainly an
+indication of margin loans made by brokers.70 Beginning in November 1931, the Federal Reserve
+
+64 Wigmore, Crash and its aftermath.
+65 Board of Governors of the Federal Reserve System, Banking and monetary statistics, table 19.
+66 Ibid., table 139.
+67 As evidenced earlier in ibid., table 19.
+68 Smiley and Keehn, ‘Margin purchases’.
+69 Saleuddin, ‘Shadow credit’, also points out that the levels of non-bank ‘shadow’ credit were unprecedented during the
+
+18 months leading up to the great crash and argues that this also limited the influence the US Federal Reserve could have
+had on limiting speculation.
+70 Board of Governors of the Federal Reserve System, Banking and monetary statistics, p. 435.
+
+14680289, 2023, 3, Downloaded from https://onlinelibrary.wiley.com/doi/10.1111/ehr.13213 by Royal Danish Library, Wiley Online Library on [12/12/2024]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+THE GREAT MARGIN CALL
+
+BOROWIECKI et al.
+
+explicitly collected data on margin loans to customers.71 These significantly exceeded loans to brokers, typically by about 2.5 per cent of the capitalisation of the NYSE in the early 1930s. We thus
+assume that brokers’ loans to customers in September 1929 exceeded brokers’ borrowings on the
+call market by the same fraction, or about $2.2 billion.
+This important source of credit to securities markets has been left out of all previous analyses
+of margin borrowing during the 1920s of which we are aware. The notes to Banking and monetary
+statistics make clear that these were also loans extended for the purpose of carrying securities
+and should thus be included. Beckhart discusses the shifting back and forth of securities credit
+between bank loans and broker loans.72
+Combining the $7.17 billion in bank lending to non-broker-dealers, $12.77 billion in brokerdealer loans, and $2.2 billion in margin loans from brokers funded outside the call market, gives
+total margin loans to stock investors (excluding banks) of $22.1 billion at the beginning of October 1929. Compare this to March 1936, when direct bank loans to non-broker-dealers were $2.832
+billion and broker-dealers’ margin loans to customers were $1.351 billion, for total margin loans
+of $4.183 billion.
+For both of these time frames, the Federal Reserve does not break out the data by type of security, meaning that bonds, as well as stocks, may be included. Because the total value of bonds
+outstanding in the United States totalled at least $70 billion in 1929 (more than half the value of the
+stock market), an appreciable portion of margin loans could theoretically have been made against
+bonds. However, the literature appears to contain no discussion of bond purchases on margin in
+the 1920s. Indeed, with call money rates well above other fixed income benchmark rates in 1929,
+it would have made little sense to engage in such an investment strategy. Thus, it seems reasonable to assume all the margin lending was against stocks. Finally, not all margin loans would have
+been to investors that were near-maximally levered. There were 600,000 margin accounts out of
+a total of 1.55 million.73 If margin accounts had, on average, the same net worth as cash accounts
+(a doubtful assumption but a useful benchmark), then these margin accounts would have been
+worth a total of $42 billion, and would, on average, have been levered with about 43 cents of debt
+for each dollar of equity. Equity in margin accounts probably varied widely, however. Data on this
+is not available for the 1920s, but it is available for the 1970s and early 1980s, when approximately
+70 per cent of margin debt was held by accounts with less than 60 per cent equity in the account,
+within 10 per cent of the margin requirement.74 We assume that in light of the sharp tightening
+in margin requirements from the autumn of 1928 through the summer of 1929, the percentage of
+constrained accounts in 1929 was probably somewhat larger than this, and therefore that 80 per
+cent of margin loans were held in accounts that behaved like the speculators in the model.
+This leads to an estimate of margin loans to constrained investors of $17.7 billion in September
+1929 and $3.35 billion in March 1936.
+Finally, we turn to estimating the leverage ratio of speculators. Smiley and Keehn survey evidence on margin requirements prior to the crash and find that they were generally between 40
+and 50 per cent, depending on the security.75 We assume that net worth (equity) of constrained
+investors is divided equally between accounts with 40, 50, and 60 per cent margin requirements.
+
+71 Ibid., table 143.
+72 Beckhart, New York money market, pp. 155–60.
+73 Galbraith, Great crash.
+74 New York Stock Exchange, ‘NYSE exchange proprietary market data’.
+75 Smiley and Keehn, ‘Margin purchases’.
+
+14680289, 2023, 3, Downloaded from https://onlinelibrary.wiley.com/doi/10.1111/ehr.13213 by Royal Danish Library, Wiley Online Library on [12/12/2024]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+822
+
+TA B L E 1
+
+US stock market stability in 1929 versus 1936
+September 1929
+
+March 1936
+
+Margin borrowings of constrained investors
+
+$17.7 bn
+
+$3.35 bn
+
+Average equity-to-assets (𝜆)
+
+0.49
+
+0.55
+
+Net worth of constrained investors
+
+$16.8 bn
+
+$4.1 bn
+
+MinMaSS
+
+$70.8 bn
+
+$13.5 bn
+
+Market capitalisation of US stocks
+
+$126 bn
+
+$75 bn
+
+Stability ratio
+
+1.78
+
+5.58
+
+Source: See section IV.
+
+This implies an average equity:assets ratio of 0.49, with a variance of 0.12. For 1936, we assume
+that constrained investors faced the Federal Reserve’s margin requirement of 55 per cent, leading
+to an equity:assets ratio of 0.55, with zero variance.
+Since assets are equal to the sum of debt and equity, we can combine our estimates of constrained investors’ leverage with the amount of their borrowings calculated in the previous section
+to derive their net worth (that is the amount of assets financed with equity). We obtain $16.8 billion
+for 1929 and $4.1 billion for 1936.
+
+V
+
+STABILITY ANALYSIS
+
+We are now able to put all the components together to complete our stability analysis. We use
+Equation 6 to compute MinMaSS and summarise the results in table 1.76
+The results of the stability analysis are striking. In 1929, margin borrowings were of the right
+order of magnitude necessary to destabilise the stock market. By 1936, they were much further
+away. Though the exact threshold for instability remains elusive in light of uncertainties about
+unlevered investors’ elasticity of demand, directionally, the US stock market appeared far less
+stable in 1929 than in 1936.
+In light of the simplistic behavioural assumptions in the model, quality of data available for the
+period, and uncertainty around demand elasticity, the results suggest that, with proper portfolio
+data, the instability or near-instability might have been even more apparent. We have also not
+attempted to model the additional embedded leverage of investment trusts, which could have
+raised MinMASS in 1929 further.77
+The events of September and October of 1929 back up the model presented in this paper in
+qualitative ways as well. The shocks that are strong candidates for being triggers of the crash
+are consistent with the present theory of instability. We have already discussed the tightening
+of margin requirements that caused more investors to behave approximately like the model’s
+76 In the absence of good data, we assume that 𝜂
+
+𝐷 (unlevered investors’ elasticity of demand) is equal to one as a benchmark. This corresponds to investors who seek to keep the same dollar amount invested in the market regardless of price.
+It is for this reason that we argue the model provides directional intelligence and that the exact threshold for instability is
+elusive.
+
+77 One can bring the stability ratio in comparison with the calculations conducted by Adrian et al., ‘Financial stability’,
+
+who evaluate the build up of vulnerability in the run-up to the 1998 long-term capital management crisis. The authors
+find the stability ratio in the markets for equity volatility and bank funding to be equal to 3 and 3.2, respectively. This was
+sufficient to bring various asset markets to a collapse and precipitate a financial crisis.
+
+14680289, 2023, 3, Downloaded from https://onlinelibrary.wiley.com/doi/10.1111/ehr.13213 by Royal Danish Library, Wiley Online Library on [12/12/2024]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+823
+
+THE GREAT MARGIN CALL
+
+

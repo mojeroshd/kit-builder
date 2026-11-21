@@ -1,0 +1,117 @@
+{
+  "episode": "",
+  "schema": "timeledger.episode-state.v1",
+  "stage_rules": "stage-rules.v1",
+  "stages": {
+    "comparison": {
+      "artifact": "comparison.md",
+      "attestations": [
+        {
+          "rule": "M1",
+          "status": "done"
+        },
+        {
+          "rule": "M2",
+          "status": "done"
+        },
+        {
+          "rule": "M3",
+          "status": "done"
+        }
+      ],
+      "date": "2026-11-20",
+      "recorded_by": "Agent (E1, owner full autonomy)",
+      "sha256": "ac6a0fd22d6e018bed06d84e5ae40447ceac5747c60e52fbbd2a23a674aceb6e"
+    },
+    "text_lock": {
+      "artifact": "narration.md",
+      "attestations": [
+        {
+          "rule": "X1",
+          "status": "done"
+        },
+        {
+          "rule": "X2",
+          "status": "done"
+        },
+        {
+          "rule": "X3",
+          "status": "done"
+        },
+        {
+          "rule": "X4",
+          "status": "done"
+        },
+        {
+          "rule": "X5",
+          "status": "done"
+        }
+      ],
+      "date": "2026-11-20",
+      "recorded_by": "Agent (E1, owner full autonomy)",
+      "sha256": "e749fd71e068fd03bce6c34648529d3f8e91977918840b402c41f0ce872af37d"
+    },
+    "topic": {
+      "artifact": "00_PLAN.md",
+      "attestations": [
+        {
+          "rule": "T1",
+          "status": "done"
+        },
+        {
+          "rule": "T2",
+          "status": "done"
+        },
+        {
+          "rule": "T3",
+          "status": "done"
+        },
+        {
+          "rule": "T4",
+          "status": "done"
+        }
+      ],
+      "date": "2026-11-20",
+      "recorded_by": "Agent (E1, owner full autonomy)",
+      "sha256": "8a68cd8f3ff6c67053fa08940578321073ecc0b4052fae85e092a8b8ba8a0724"
+    },
+    "voice": {
+      "artifact": "voice.md",
+      "attestations": [
+        {
+          "rule": "V2",
+          "status": "done"
+        },
+        {
+          "rule": "V3",
+          "status": "done"
+        },
+        {
+          "rule": "V4",
+          "status": "done"
+        },
+        {
+          "rule": "V5",
+          "status": "done"
+        },
+        {
+          "rule": "V6",
+          "status": "done"
+        },
+        {
+          "rule": "V7",
+          "status": "done"
+        }
+      ],
+      "checks": {
+        "repair_log": "voice.md; journal: runtime/e1/voice/tts-journal.jsonl",
+        "repair_requests": 7,
+        "synthesis_requests": 2
+      },
+      "date": "2026-11-20",
+      "recorded_by": "Agent (E1, owner full autonomy)",
+      "sha256": "9c475e43add03e23fccdaf252e4bdc688553e02aab6d03a35b3d6a8d6e186f49"
+    }
+  },
+  "state_sha256": "4fa4fc4d7f13eb3ac03538ea9b048a2ba9f891a14671a44c58a4e91362d41197"
+}
