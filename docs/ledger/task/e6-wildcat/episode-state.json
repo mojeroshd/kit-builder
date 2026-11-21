@@ -24,7 +24,7 @@
       "artifact": "scene-sample-record.json",
       "date": "2026-11-21",
       "recorded_by": "Agent (E6 pilot iteration -03, owner + Gemini review fixes)",
-      "sha256": "359e33fcd09095af9a96c3b7b677ad9c0b8f473c8ba3932fedcbad406cae64c7"
+      "sha256": "dc6d8f2d9aba462ba73710480a5b35d2d1911120fff9674f6f15ce97c60d5501"
     },
     "text_lock": {
       "artifact": "narration.md",
@@ -45,5 +45,5 @@
       "sha256": "48d93fe1dd94cc1f0bd00717456289c04b2d3be8f448992125c65587a78d678d"
     }
   },
-  "state_sha256": "efa1b4873f49680bae1e04f0ae954026f09c4326a6284260704d22414b20ef78"
+  "state_sha256": "bb541bb25f68be965667b5328189109422ed6568fb7d5e5c7201ba824ee8b9d3"
 }
