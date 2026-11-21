@@ -163,9 +163,12 @@ class StageRules(EpisodeStateFixture):
         E.record_stage(self.state, 'text_lock', 'lock.json', 'test', '2026-11-19',
                        attestations=attest('text_lock'))
 
-    def record_voice(self, count=2):
+    def record_voice(self, count=2, repairs=0, log=None):
+        checks = {'synthesis_requests': count, 'repair_requests': repairs}
+        if log is not None:
+            checks['repair_log'] = log
         E.record_stage(self.state, 'voice', 'voice.mp3', 'test', '2026-11-19',
-                       checks={'synthesis_requests': count},
+                       checks=checks,
                        attestations=attest('voice'))
 
     def test_new_record_is_rules_bound(self):
@@ -204,6 +207,32 @@ class StageRules(EpisodeStateFixture):
         self.record_voice(count=2)
         self.assertEqual(E.verify_stage(self.state, 'voice'), 'voice')
         self.assertEqual(E.verify_previous(self.state, 'scene_sample'), 'voice')
+
+    def test_voice_mains_and_repairs_with_log_pass(self):
+        # Owner counting ruling, 2026-11-20: the [K06] cap counts the
+        # planned main takes; proven-defect repairs count separately
+        # when the repair log is referenced.
+        self.record_through_text_lock()
+        self.record_voice(count=2, repairs=7, log='voice.md')
+        self.assertEqual(E.verify_stage(self.state, 'voice'), 'voice')
+        self.assertEqual(E.verify_previous(self.state, 'scene_sample'), 'voice')
+
+    def test_voice_main_takes_over_cap_block_even_with_repairs(self):
+        self.record_through_text_lock()
+        with self.assertRaisesRegex(ValueError, 'the cap is at most 2'):
+            self.record_voice(count=3, repairs=7, log='voice.md')
+
+    def test_voice_repairs_without_log_reference_block(self):
+        self.record_through_text_lock()
+        with self.assertRaisesRegex(ValueError, 'checks.repair_log'):
+            self.record_voice(count=2, repairs=3)
+
+    def test_voice_missing_repair_count_blocks(self):
+        self.record_through_text_lock()
+        with self.assertRaisesRegex(ValueError, 'checks.repair_requests'):
+            E.record_stage(self.state, 'voice', 'voice.mp3', 'test', '2026-11-19',
+                           checks={'synthesis_requests': 2},
+                           attestations=attest('voice'))
 
     def test_verify_blocks_a_resealed_rule_violation(self):
         self.record_through_text_lock()
@@ -293,7 +322,8 @@ class StageRules(EpisodeStateFixture):
         self.assertEqual(blocked.returncode, 2)
         self.assertIn('synthesis_requests', blocked.stderr)
         ok = run('record', str(self.state), 'voice', 'voice.mp3', '--by', 'test',
-                 '--synthesis-requests', '2', '--attestations', str(att))
+                 '--synthesis-requests', '2', '--repair-requests', '0',
+                 '--attestations', str(att))
         self.assertEqual(ok.returncode, 0, ok.stderr)
         checked = run('check', str(self.state), 'voice')
         self.assertEqual(checked.returncode, 0, checked.stderr)

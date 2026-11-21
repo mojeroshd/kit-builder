@@ -26,8 +26,14 @@ tooling carries the top-level marker ``stage_rules`` and is
 record fails closed on the stage's hard rules
 (``docs/STAGE_RULES.md``): the machine-checkable rules are read
 from the stage entry itself (voice: ``checks.synthesis_requests``
-must be present and at most ``MAX_SYNTHESIS_REQUESTS`` — rule
-[K06]); every other hard rule of the stage must carry an
+— the planned main takes — must be present and at most
+``MAX_SYNTHESIS_REQUESTS``, and ``checks.repair_requests`` must
+be present; repairs of acoustically proven defects are counted
+separately from the cap, and when any occurred
+``checks.repair_log`` must reference the voice record file that
+logs each repair with its defect proof and post-repair
+verification — rule [K06] under the owner's counting ruling of
+2026-11-20, docs/DECISIONS.md); every other hard rule of the stage must carry an
 attestation line in the entry (``attestations``: one entry per
 rule id in ``ATTESTATION_RULES``, status ``done``, or ``na`` with
 a non-empty reason). Records without the marker predate the
@@ -133,15 +139,35 @@ def stage_rule_errors(record, stage, entry=None):
     errors = []
     if stage in MACHINE_RULES:
         checks = entry.get('checks')
-        count = checks.get('synthesis_requests') if isinstance(checks, dict) else None
+        if not isinstance(checks, dict):
+            checks = {}
+        count = checks.get('synthesis_requests')
         if not isinstance(count, int) or isinstance(count, bool):
             errors.append(
                 "stage '" + stage + "' must carry checks.synthesis_requests "
-                '(the audio plan\'s synthesis-request count) in its record entry [K06]')
+                "(the audio plan's planned main-take count) in its record entry [K06]")
         elif count < 0 or count > MAX_SYNTHESIS_REQUESTS:
             errors.append(
                 "stage '" + stage + "' synthesis_requests is " + str(count) +
                 '; the cap is at most ' + str(MAX_SYNTHESIS_REQUESTS) + ' [K06]')
+        repairs = checks.get('repair_requests')
+        if not isinstance(repairs, int) or isinstance(repairs, bool):
+            errors.append(
+                "stage '" + stage + "' must carry checks.repair_requests "
+                '(the proven-defect repair-generation count, 0 when none) '
+                'in its record entry [K06]')
+        elif repairs < 0:
+            errors.append(
+                "stage '" + stage + "' repair_requests is " + str(repairs) +
+                '; it cannot be negative [K06]')
+        elif repairs > 0:
+            log = checks.get('repair_log')
+            if not isinstance(log, str) or not log.strip():
+                errors.append(
+                    "stage '" + stage + "' carries repair_requests > 0 but no "
+                    'checks.repair_log reference to the repair log (the voice '
+                    'record file logging each repair with its defect proof '
+                    'and post-repair verification) [K06]')
     want = ATTESTATION_RULES[stage]
     got = entry.get('attestations')
     if not isinstance(got, list):

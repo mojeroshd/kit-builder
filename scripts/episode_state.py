@@ -3,7 +3,8 @@
 
 Usage:
   episode_state.py record STATE STAGE ARTIFACT --by WHO [--date YYYY-MM-DD]
-      [--synthesis-requests N] [--attestations FILE]
+      [--synthesis-requests N] [--repair-requests N] [--repair-log REF]
+      [--attestations FILE]
   episode_state.py verify STATE TRANSITION   (text_lock|voice|full_render|final_package)
   episode_state.py check STATE STAGE         (any stage; hard rules, docs/STAGE_RULES.md)
   episode_state.py status STATE
@@ -11,8 +12,11 @@ Core logic: TOOLCHAIN/SYSTEM/scripts/python/episode_state.py.
 
 On a rules-bound record (created by this tooling), `record` fails
 closed unless the stage's hard rules are satisfied: the voice
-stage requires --synthesis-requests (at most 2, rule [K06]) and
-every stage requires --attestations, a JSON file holding one
+stage requires --synthesis-requests (the planned main takes, at
+most 2, rule [K06]) and --repair-requests (proven-defect repair
+generations, counted separately from the cap; when above 0,
+--repair-log must reference the repair log), and every stage
+requires --attestations, a JSON file holding one
 {"rule", "status"} entry per checklist rule of the stage
 (status "done", or "na" with a "reason"). Legacy records without
 the stage-rules marker are grandfathered and record as before.
@@ -37,6 +41,8 @@ def main(argv=None):
     r.add_argument('--by', required=True)
     r.add_argument('--date')
     r.add_argument('--synthesis-requests', type=int)
+    r.add_argument('--repair-requests', type=int)
+    r.add_argument('--repair-log')
     r.add_argument('--attestations')
     v = sub.add_parser('verify')
     v.add_argument('state')
@@ -49,9 +55,14 @@ def main(argv=None):
     a = parser.parse_args(argv)
     try:
         if a.cmd == 'record':
-            checks = None
+            provided = {}
             if a.synthesis_requests is not None:
-                checks = {'synthesis_requests': a.synthesis_requests}
+                provided['synthesis_requests'] = a.synthesis_requests
+            if a.repair_requests is not None:
+                provided['repair_requests'] = a.repair_requests
+            if a.repair_log is not None:
+                provided['repair_log'] = a.repair_log
+            checks = provided or None
             attestations = None
             if a.attestations is not None:
                 attestations = json.loads(
