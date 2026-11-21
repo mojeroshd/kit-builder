@@ -1,6 +1,6 @@
 {
  "stage": "scene_sample",
- "episode": "E6 \u2014 The Vault Was Full of Nails (Michigan wildcat banks, 1837\u201339)",
+ "episode": "E6 — The Vault Was Full of Nails (Michigan wildcat banks, 1837–39)",
  "date": "2026-11-20",
  "recorded_by": "Agent (E6 Stage 3a+3b, owner full autonomy)",
  "audits": {
@@ -11,29 +11,29 @@
    "target_lufs": -14,
    "method": "ffmpeg loudnorm two-pass (linear) on the concatenated file; per-segment mixes built in the Remotion compositions (narration at unity from the flat master, synthesized beds ducked per design, spot SFX, channel motif)"
   },
-  "no_repeat_images": "PASS \u2014 episode pool: 106 files, 106 unique SHA-256, zero exact duplicates (pool-audit.json; two 16x16 phash pairs adjudicated false positives with reasons recorded). The 18 images used across the sampled shots are pairwise distinct.",
+  "no_repeat_images": "PASS — episode pool: 106 files, 106 unique SHA-256, zero exact duplicates (pool-audit.json; two 16x16 phash pairs adjudicated false positives with reasons recorded). The 18 images used across the sampled shots are pairwise distinct.",
   "segment_concat": "ffmpeg concat (stream copy) of the three segment renders + loudnorm pass; total 96.32 s = 26.58 + 52.89 + 16.78 within rounding/encoding tails",
-  "timing_reconform": "DONE before sampling: all cue boundaries re-derived word-exact from the FLAT master ASR word stream (reconform_flat.py, E5 difflib method; overall locked-token match 0.9456 \u2014 low-match cues are number/name equivalence cases; the flat master itself was adjudicated zero-genuine-deviation at the voice stage). 100 cue spans tile 0.26-551.73 s contiguously, no gaps. The directed master (633.48 s) and its timings are superseded everywhere; the directed cue map is archived as cue-timings.DIRECTED-SUPERSEDED.json.",
-  "text_hold": "PASS \u2014 mechanical audit of all 23 sample text elements against the owner's rule (hold after reveal >= max(1.2 s, words/2.5)): text-hold-audit-samples.json. One initial failure (B1_C6 'AND TENPENNY NAILS.', hold 1.03 s) fixed by tightening the reveal window; re-audit 23/23. Design-stage audit of all 118 episode elements re-run on flat timings (text-hold-audit.json; 36 elements flagged for render-prep remedies at full render).",
-  "highlight_rule": "Tightened owner rule applied episode-wide (highlight-audit.json): of 9 document shots, 6 KEEP a band (exactly the spoken body-text lines; tight render boxes at 0.10 line-height pad in doc-bands.json) and 3 REMOVE (B2_C9 band sat on the Act's title; B6_C2 page heading + broad band; B8_C1 band sat on the report's title lines \u2014 none of the three narrations quote the banded lines). Kept bands verified three ways: OCR second-engine pass (ocr-verify.json \u2014 Tesseract token scores + structural battery: line-height \u00b135%, line count, djvu-band agreement; all 6 PASS, two adjudicated over 1830s-type OCR noise), djvu.xml line geometry, and frame-level proof renders (ProofDoc composition; bands confirmed on the rendered frames for B6_C8 and B6_C9)."
+  "timing_reconform": "DONE before sampling: all cue boundaries re-derived word-exact from the FLAT master ASR word stream (reconform_flat.py, E5 difflib method; overall locked-token match 0.9456 — low-match cues are number/name equivalence cases; the flat master itself was adjudicated zero-genuine-deviation at the voice stage). 100 cue spans tile 0.26-551.73 s contiguously, no gaps. The directed master (633.48 s) and its timings are superseded everywhere; the directed cue map is archived as cue-timings.DIRECTED-SUPERSEDED.json.",
+  "text_hold": "PASS — mechanical audit of all 23 sample text elements against the owner's rule (hold after reveal >= max(1.2 s, words/2.5)): text-hold-audit-samples.json. One initial failure (B1_C6 'AND TENPENNY NAILS.', hold 1.03 s) fixed by tightening the reveal window; re-audit 23/23. Design-stage audit of all 118 episode elements re-run on flat timings (text-hold-audit.json; 36 elements flagged for render-prep remedies at full render).",
+  "highlight_rule": "Tightened owner rule applied episode-wide (highlight-audit.json): of 9 document shots, 6 KEEP a band (exactly the spoken body-text lines; tight render boxes at 0.10 line-height pad in doc-bands.json) and 3 REMOVE (B2_C9 band sat on the Act's title; B6_C2 page heading + broad band; B8_C1 band sat on the report's title lines — none of the three narrations quote the banded lines). Kept bands verified three ways: OCR second-engine pass (ocr-verify.json — Tesseract token scores + structural battery: line-height ±35%, line count, djvu-band agreement; all 6 PASS, two adjudicated over 1830s-type OCR noise), djvu.xml line geometry, and frame-level proof renders (ProofDoc composition; bands confirmed on the rendered frames for B6_C8 and B6_C9)."
  },
  "content": {
   "format": "Three contiguous-cue segments rendered with the real flat-master narration, per-scene sound design and the channel audio signature, concatenated into one sample file (E5 precedent). A fourth composition (ProofDoc) renders the two banded B6 document shots for band-placement proof stills; it is evidence, not part of the sample file.",
-  "route_decision": "Standalone Remotion composition (front-projects/e6-wildcat/04_REMOTION_SAMPLES), NOT the lean v31 staging route \u2014 same mechanical reasons as E5 (distinct period-map mapflows, kinetic typography/data language, DepthFlow plates, per-scene sound design have no lean-route mechanism).",
+  "route_decision": "Standalone Remotion composition (front-projects/e6-wildcat/04_REMOTION_SAMPLES), NOT the lean v31 staging route — same mechanical reasons as E5 (distinct period-map mapflows, kinetic typography/data language, DepthFlow plates, per-scene sound design have no lean-route mechanism).",
   "segments": [
    {
     "id": "s1",
     "beat": "B1 (cold open)",
     "shots": "B1_C1-B1_C6",
     "duration_seconds": 26.58,
-    "treatments": "portrait-plate treatment of the counting-house engraving (full height over its own blurred fill) + dateline (C1); antique money chest + panel card NINE BOXES (C2); macro push on 1822 capped-bust half dollars (C3); kinetic line HE CHOSE A BOX \u2014 HIMSELF. over the dark counter, persisting across the cut per the text-hold remedies (C4-C5); cut-silver pieces (C5); HERO: DepthFlow plate of the rusty-nail macro, kinetic slam LEAD. / AND TENPENNY NAILS. (C6). Sound: two-note gold motif at 0.12 s, wood rap, coin clinks, nail-scatter on the reveal, room tone, tension bed."
+    "treatments": "portrait-plate treatment of the counting-house engraving (full height over its own blurred fill) + dateline (C1); antique money chest + panel card NINE BOXES (C2); macro push on 1822 capped-bust half dollars (C3); kinetic line HE CHOSE A BOX — HIMSELF. over the dark counter, persisting across the cut per the text-hold remedies (C4-C5); cut-silver pieces (C5); HERO: DepthFlow plate of the rusty-nail macro, kinetic slam LEAD. / AND TENPENNY NAILS. (C6). Sound: two-note gold motif at 0.12 s, wood rap, coin clinks, nail-scatter on the reveal, room tone, tension bed."
    },
    {
     "id": "s2",
     "beat": "B8 (the count)",
     "shots": "B8_C1-B8_C6",
     "duration_seconds": 52.89,
-    "treatments": "document shot of the third-circuit report opening over a leather-books context plate, NO highlight band (the narration quotes no visible line \u2014 tightened rule) (C1); ledger page + REPORTED card (C2); animated bars (reported $39,000 vs true $84,000+, the $44,000 segment marked) + rolling counters + NO ENTRY card (C3); uncut Iowa scrip sheet + 7-cents and $22,000 counters (C4); open empty safe, tight push + $38,000+ DEBTS / ASSETS \u2014 NONE (C5); HERO: DepthFlow plate of the antique strong chest, $70,000 vs < $5,000 counters (C6). Sound: paper, pen ticks, stamp slam, low bed."
+    "treatments": "document shot of the third-circuit report opening over a leather-books context plate, NO highlight band (the narration quotes no visible line — tightened rule) (C1); ledger page + REPORTED card (C2); animated bars (reported $39,000 vs true $84,000+, the $44,000 segment marked) + rolling counters + NO ENTRY card (C3); uncut Iowa scrip sheet + 7-cents and $22,000 counters (C4); open empty safe, tight push + $38,000+ DEBTS / ASSETS — NONE (C5); HERO: DepthFlow plate of the antique strong chest, $70,000 vs < $5,000 counters (C6). Sound: paper, pen ticks, stamp slam, low bed."
    },
    {
     "id": "s3",
@@ -57,27 +57,69 @@
  },
  "gemini_qc": {
   "budget": "episode budget 4 planned / 5 hard cap; used 2 (1 stills request + 1 video attempt)",
-  "stills_pass": "1 finding, ADJUDICATED NOT A DEFECT \u2014 gemini-3.5-flash-lite over 8 stills with context sidecars: 7 clean; on the B6_C8 band still it claimed the band overflows the right margin and covers lines beyond the quote. The cue's quotation runs continuously into the 'Specie certificates, verified by oath, were everywhere exhibited' sentence, and the band covers exactly those lines (frame-verified, qc/proof-8-crop.jpg); the following line is mostly unquoted text, so extending the band would be the worse violation. Full adjudication in gemini-qc-record.json (runtime design dir).",
-  "video_pass": "INCOMPLETE \u2014 the single permitted attempt returned HTTP 503 (provider high demand), 0 requests consumed. Standing follow-up pattern (same as E5); re-run at Gate 5 on the full render. Does not block: the stills pass and frame-level self-review covered every sampled shot."
+  "stills_pass": "1 finding, ADJUDICATED NOT A DEFECT — gemini-3.5-flash-lite over 8 stills with context sidecars: 7 clean; on the B6_C8 band still it claimed the band overflows the right margin and covers lines beyond the quote. The cue's quotation runs continuously into the 'Specie certificates, verified by oath, were everywhere exhibited' sentence, and the band covers exactly those lines (frame-verified, qc/proof-8-crop.jpg); the following line is mostly unquoted text, so extending the band would be the worse violation. Full adjudication in gemini-qc-record.json (runtime design dir).",
+  "video_pass": "INCOMPLETE — the single permitted attempt returned HTTP 503 (provider high demand), 0 requests consumed. Standing follow-up pattern (same as E5); re-run at Gate 5 on the full render. Does not block: the stills pass and frame-level self-review covered every sampled shot."
  },
  "known_open_items": [
-  "Gemini QC video pass INCOMPLETE (provider 503) \u2014 re-run at Gate 5 on the full render.",
-  "DepthFlow on this VM image: /usr/lib lacked libEGL.so.1 entirely (the L357 symlink target was dangling); fixed by installing libegl1 + libegl-mesa0 via apt and re-pointing the gllibs symlink. If a future VM image repeats this, the plate batch fails with 'libEGL.so not loaded' \u2014 install the packages first.",
+  "Gemini QC video pass INCOMPLETE (provider 503) — re-run at Gate 5 on the full render.",
+  "DepthFlow on this VM image: /usr/lib lacked libEGL.so.1 entirely (the L357 symlink target was dangling); fixed by installing libegl1 + libegl-mesa0 via apt and re-pointing the gllibs symlink. If a future VM image repeats this, the plate batch fails with 'libEGL.so not loaded' — install the packages first.",
   "B1_C1 treatment changed at samples: the counting-house engraving is portrait; a landscape DepthFlow plate pillar-boxed it. The shot now uses the portrait-plate treatment (also recorded in scene-design.md); DepthFlow remains on the two landscape heroes (B1_C6, B8_C6).",
   "DepthFlow edge smear on the nails macro: mitigated with a low-drift plate (0.06) + 1.18 composition crop; a faint edge line remains at the extreme frame edges. The chest plate is clean.",
-  "Pool fallbacks (all recorded per-slot in scene-design.md and pool-manifest.json): no Felch portrait exists (B3_C9 = the opening page of his own paper with byline; B7_C4 became typography over a generated parchment plate); specie boxes as a period photo unobtainable (B8_C6 hero = museum antique strong chest); B7_C3 oath = kinetic typography over a generated dark-paper plate; 9 further slots are generated texture plates (backdrops only \u2014 slate, counter wood, ledgers, baize, sign board, letters, coin-counter) after 3-5 Commons rounds each returned wrong subjects.",
+  "Pool fallbacks (all recorded per-slot in scene-design.md and pool-manifest.json): no Felch portrait exists (B3_C9 = the opening page of his own paper with byline; B7_C4 became typography over a generated parchment plate); specie boxes as a period photo unobtainable (B8_C6 hero = museum antique strong chest); B7_C3 oath = kinetic typography over a generated dark-paper plate; 9 further slots are generated texture plates (backdrops only — slate, counter wood, ledgers, baize, sign board, letters, coin-counter) after 3-5 Commons rounds each returned wrong subjects.",
   "Gate-4 stage_preflight not run: same constraint as E5 (it requires a front-project PROJECT.json that does not exist for this ledger-packet episode; the binding record is this file + the episode-state entry, verified with episode_state.py)."
  ],
  "photo_pool": "106 distinct pool files episode-wide (audit PASS); 18 distinct images used across the sampled shots (incl. 2 DepthFlow plate sources and 3 document pages)",
  "review": {
   "method": "Frame-level stills proofed for every sampled shot plus the two banded document proofs, each defect fixed at the root and the affected segment re-rendered; final proofs extracted from the rendered MP4s.",
   "defects_found_and_fixed": [
-   "B1_C1 DepthFlow plate pillar-boxed the portrait engraving \u2192 portrait-plate treatment (blurred fill + full-height push).",
-   "B1_C6 nails DepthFlow plate: stock drift smeared the edges into stripes \u2192 low-drift plate (0.06) + composition crop 1.18.",
-   "B8_C5 empty-safe photo framed too wide (safe small in a plain room) \u2192 push range tightened to 1.38-1.52 so the open safe fills the frame.",
-   "DocShot dims lookup crashed the S2 render (img/ prefix mismatch) \u2192 key normalized in the component.",
-   "Text-hold audit: B1_C6 'AND TENPENNY NAILS.' held 1.03 s < 1.20 s minimum \u2192 reveal window tightened; re-audit 23/23 PASS."
+   "B1_C1 DepthFlow plate pillar-boxed the portrait engraving → portrait-plate treatment (blurred fill + full-height push).",
+   "B1_C6 nails DepthFlow plate: stock drift smeared the edges into stripes → low-drift plate (0.06) + composition crop 1.18.",
+   "B8_C5 empty-safe photo framed too wide (safe small in a plain room) → push range tightened to 1.38-1.52 so the open safe fills the frame.",
+   "DocShot dims lookup crashed the S2 render (img/ prefix mismatch) → key normalized in the component.",
+   "Text-hold audit: B1_C6 'AND TENPENNY NAILS.' held 1.03 s < 1.20 s minimum → reveal window tightened; re-audit 23/23 PASS."
   ],
-  "verdict": "All 13 quality levers exercised: per-scene sound design; kinetic typography; no static frames + signature ledger grade; motivated cuts on narration beats; atmosphere (grade/grain/vignette); cold open (motif + dateline in the first seconds); channel audio signature; flat voice (owner reversal \u2014 no per-section direction); animated data (bars + rolling counters); hero moments (B1_C5-C6 nine-boxes reveal, B8_C6 Jackson count, both DepthFlow); series motif (Farmer map lights Michigan; ledger card style/grade carried from E5); next-episode hook is design-only in B10 (not sampled); music beds scored per beat to the tension arc. Owner corrections applied: text-hold audit PASS, tightened highlight rule (6 KEEP / 3 REMOVE, OCR-verified), flat-master timings throughout. No repeated image; captions not burned in."
+  "verdict": "All 13 quality levers exercised: per-scene sound design; kinetic typography; no static frames + signature ledger grade; motivated cuts on narration beats; atmosphere (grade/grain/vignette); cold open (motif + dateline in the first seconds); channel audio signature; flat voice (owner reversal — no per-section direction); animated data (bars + rolling counters); hero moments (B1_C5-C6 nine-boxes reveal, B8_C6 Jackson count, both DepthFlow); series motif (Farmer map lights Michigan; ledger card style/grade carried from E5); next-episode hook is design-only in B10 (not sampled); music beds scored per beat to the tension arc. Owner corrections applied: text-hold audit PASS, tightened highlight rule (6 KEEP / 3 REMOVE, OCR-verified), flat-master timings throughout. No repeated image; captions not burned in."
+ },
+ "pilot_frozen_format_v1": {
+  "date": "2026-11-21",
+  "method": "FROZEN FORMAT v1 (docs/FROZEN_FORMAT_V1.md; library TOOLCHAIN/FROZEN_FORMAT_V1). The owner stopped the -03 patch run on 2026-11-21 and approved a method reset; E6 was rebuilt as DATA (a JSON shot list over the eight frozen templates), not patched. This pilot supersedes the -01/-02 sample records above as the current scene_sample deliverable; the -02 full_render/final_package records stand as superseded history.",
+  "shot_list": {
+   "shots": 92,
+   "cues_covered": "100/100 exactly once",
+   "by_template": {
+    "PhotoFull": 21,
+    "PhotoCard": 20,
+    "KineticStatement": 26,
+    "NumberCard": 11,
+    "DocPage": 9,
+    "MapShot": 4,
+    "EndCard": 1,
+    "QuoteCard": 0
+   },
+   "elements": {
+    "designed_in_old_plan": 117,
+    "mapped": 75,
+    "dropped_recorded": 42
+   },
+   "merges": 9,
+   "validator": "PASS — 92 shots, 100 cues covered exactly once, 80 unique assets, all text within limits, all holds satisfy D6",
+   "coin_replacement": "The rejected generated 'coins' blob matte (B6_C5) is replaced by a real photograph: 1834 Classic Head $5 half eagle, National Numismatic Collection (NMAH), public domain, Wikimedia Commons File:NNC-US-1834-G$5-Classic Head.jpg, SHA-256 2a210d3f1fcb7bec16ba4b72dacf95904a75f50027c5bcbd5299fab988108f89; identity read from the image (LIBERTY headband, 13 stars, 1834; reverse UNITED STATES OF AMERICA / 5 D.). Different coin and photograph from B1_C3's 1822 Capped Bust half dollars.",
+   "certificate": "The unobtainable 1837 Michigan bank stock certificate (B6_C3) stays a KineticStatement treatment on a generated matte, recorded as unobtainable."
+  },
+  "audio": "Narration (sealed flat master, unchanged) + music bed only; NO sound effects. The banned horn is the channel motif sting motif.wav (SHA-256 0ae652e2c2b59fb3d1a80427b9b227860ff4c873caa5d4321cb2b29700114baa; the -02 bank's re-leveled copy 8c4657073411026a5dde065e626d27dd550d3b0773b888c03b8199f757791341), placed 7 times in -02; it is excluded from the library and this episode. Bed: the episode's in-house synthesized chord-pad bed (ffmpeg lavfi, beat tension arc). Per-moment margins (400 ms windows): median 20.0 dB under speech in every segment; bed RMS in narration gaps -39.4/-40.3/-39.9 dBFS (clearly audible).",
+  "samples_release": {
+   "tag": "test-e6-pilot-samples-20261121-01",
+   "repo": "mojeroshd/Studio",
+   "file": "e6-pilot-samples.mp4",
+   "sha256": "d4f42f2db5f24a13ab46e45540cbd8701b19f8c467c66d26c59a3bcf53b6a94e",
+   "segments": "SegA cold open B1_C1-C4 (627 f) + SegB nine-boxes hero B1_C5-C12 (818 f) + SegC document segment B6_C1-C6 (960 f) = 2405 frames, 80.2 s, 960x540",
+   "redownload_verified": "hash matches; decoded frames 2405"
+  },
+  "gates": {
+   "appearance_audit": "PASS — 337 manifest elements across 92 shots; 57 elements pixel-probed on the 16 sampled shots, all present",
+   "final_gates": "PASS on all three segments and the concatenated samples file: decoded frames == plan (627/818/960/2405), audio duration == video duration (±0.01 s), zero black events >=1 s, zero silence runs >=5 s, loudness -14.9 LUFS (concat), true peak -1.48 dBTP",
+   "contact_sheets": "16 sampled shots reviewed in full at 10/50/90% against spec — all elements visible in their windows, credits inside the safe strip, no overlaps or clipped text"
+  },
+  "status": "DELIVERED AS TEST SAMPLES ONLY under the owner's autonomy suspension (2026-11-20). No full render. No upload. DYdylHOoG3w stays private/unscheduled, untouched. Awaiting the owner's + Gemini's flaw list."
  }
 }
