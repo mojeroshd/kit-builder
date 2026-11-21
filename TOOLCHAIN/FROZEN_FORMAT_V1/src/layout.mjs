@@ -317,17 +317,31 @@ export function layoutShot(shot, env) {
       const aspect = shot.props.docAspect;
       if (!(aspect > 0)) throw new LimitError(`${shot.shot_id}: DocPage requires props.docAspect (w/h)`);
       const hasCaption = !!shot.props.caption;
-      const maxW = W * L.doc_max_width_frac;
-      const maxH = H * (hasCaption ? 0.8 : L.doc_max_height_frac);
-      let dw = maxW;
-      let dh = dw / aspect;
-      if (dh > maxH) { dh = maxH; dw = dh * aspect; }
-      const dx = (W - dw) / 2;
-      let dy = (hasCaption ? H * 0.46 : H / 2) - dh / 2;
-      // Optional push-in focus (pilot iteration -02): a normalized rect
-      // of the page the camera pushes toward so the relevant lines are
-      // legible at full-screen (the -01 Senate page rendered too small
-      // to read).
+      // Optional excerpt crop (pilot iteration -04): a normalized rect
+      // of the source page that IS the presented document view. The
+      // owner's rule: the push-in zoom lands on the document's CENTER
+      // — never re-aimed at an off-center focus rect — so where the
+      // spoken lines are not at the page centre, the DATA crops the
+      // page to an excerpt whose centre is those lines, and focus /
+      // band coordinates are read in the cropped view's coordinates.
+      let crop = null;
+      if (shot.props.crop) {
+        const c = shot.props.crop;
+        for (const k of ['x0', 'y0', 'x1', 'y1']) {
+          if (!(c[k] >= 0 && c[k] <= 1)) throw new LimitError(`${shot.shot_id}: crop ${k} out of [0,1]`);
+        }
+        if (!(c.x1 > c.x0 && c.y1 > c.y0)) throw new LimitError(`${shot.shot_id}: degenerate crop`);
+        crop = { x0: c.x0, y0: c.y0, x1: c.x1, y1: c.y1 };
+      }
+      const viewAspect = crop ? aspect * ((crop.x1 - crop.x0) / (crop.y1 - crop.y0)) : aspect;
+      // Optional push-in focus (pilot iteration -02): a normalized
+      // rect of the VIEW (crop coordinates when a crop is set) naming
+      // the lines the shot is about, so they are legible at
+      // full-screen (the -01 Senate page rendered too small to read).
+      // Since iteration -04 the focus no longer AIMS the zoom — the
+      // zoom is centred on the document (below) — it only SIZES it:
+      // the push-in is as deep as the focus rect needs, capped by the
+      // credit zone.
       let focus = null;
       if (shot.props.focus) {
         const f = shot.props.focus;
@@ -337,76 +351,71 @@ export function layoutShot(shot, env) {
         if (!(f.x1 > f.x0 && f.y1 > f.y0)) throw new LimitError(`${shot.shot_id}: degenerate focus`);
         focus = { x0: f.x0, y0: f.y0, x1: f.x1, y1: f.y1 };
       }
-      // Credit-zone reservation (pilot iteration -03): the credit rect
-      // is inviolable. In -02 the B6_C2 push-in scaled the page UNDER
-      // the credit plate and the translucent plate washed out over the
-      // bright page — the credit read as obscured. Neither the page's
-      // base box nor its push-in end state may enter the credit rect
-      // (inflated by a margin): the base page shifts up until it
-      // clears, and the zoom end state is computed HERE — one code
-      // path, recorded on the doc element as `zoom` — capped/panned so
-      // its footprint clears the credit while keeping the whole focus
-      // rect inside the frame whenever that is achievable.
+      // Credit-zone reservation (pilot iterations -03/-04): the
+      // credit rect is inviolable. In -02 the B6_C2 push-in scaled
+      // the page UNDER the credit plate and the translucent plate
+      // washed out over the bright page — the credit read as
+      // obscured. Neither the page's base box nor its push-in end
+      // state may enter the credit rect (inflated by a margin).
+      // Iteration -03 cleared the zone by shifting the zoom centre
+      // RIGHT (cx ~1400 on B6_C2/B2_C9/B8_C1); the owner rejected
+      // that outright — in the pre-pilot videos the zoom went to the
+      // document's centre, and his screenshots showed the page slid
+      // right with black at the left and the credit squeezed.
+      // Iteration -04: the push-in scales about the VIEW CENTRE and
+      // the centre never moves — `zoom` records the view centre
+      // itself as (cx, cy). If the centred document would collide
+      // with the zone, the zoom steps down; if the view cannot clear
+      // it at any zoom, the document view scales down and placement
+      // retries — it never shifts right.
       const creditRect = credit
         ? { x: credit.bbox.x - 8 * s, y: credit.bbox.y - 8 * s, w: credit.bbox.w + 16 * s, h: credit.bbox.h + 16 * s }
         : null;
       const rectsHit = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
-      if (creditRect && rectsHit({ x: dx, y: dy, w: dw, h: dh }, creditRect)) {
-        dy = creditRect.y - dh;
-        if (dy < -dh * 0.5) {
-          throw new LimitError(`${shot.shot_id}: doc page cannot clear the credit zone`);
+      const maxW = W * L.doc_max_width_frac;
+      const maxH = H * (hasCaption ? 0.8 : L.doc_max_height_frac);
+      let dw = 0, dh = 0, dx = 0, dy = 0, zoom = null;
+      let viewScale = 1;
+      while (true) {
+        dw = maxW * viewScale;
+        dh = dw / viewAspect;
+        if (dh > maxH * viewScale) { dh = maxH * viewScale; dw = dh * viewAspect; }
+        dx = (W - dw) / 2;
+        dy = (hasCaption ? H * 0.46 : H / 2) - dh / 2;
+        let clear = true;
+        if (creditRect && rectsHit({ x: dx, y: dy, w: dw, h: dh }, creditRect)) {
+          dy = creditRect.y - dh;
+          if (dy < -dh * 0.5) clear = false;
         }
-      }
-      let zoom = null;
-      if (focus) {
-        const fcx = dx + ((focus.x0 + focus.x1) / 2) * dw;
-        const fcy = dy + ((focus.y0 + focus.y1) / 2) * dh;
-        const fw = (focus.x1 - focus.x0) * dw;
-        const fh = (focus.y1 - focus.y0) * dh;
-        const zMax = Math.max(1, Math.min((W * 0.94) / fw, (H * 0.86) / fh, 3));
-        const cyBase = hasCaption ? H * 0.46 : H / 2;
-        const footprint = (z, cx, cy) => ({
-          x: cx - (fcx - dx) * z, y: cy - (fcy - dy) * z, w: dw * z, h: dh * z,
-        });
-        const focusRect = (z, cx, cy) => ({
-          x: cx - (fcx - (dx + focus.x0 * dw)) * z, y: cy - (fcy - (dy + focus.y0 * dh)) * z,
-          w: fw * z, h: fh * z,
-        });
-        const focusInFrame = (r) => r.x >= -1 && r.y >= -1 && r.x + r.w <= W + 1 && r.y + r.h <= H + 1;
-        if (!creditRect) {
-          zoom = { z: round2(zMax), cx: round2(W / 2), cy: round2(cyBase) };
-        } else {
-          let chosen = null;
-          let firstClear = null;
-          for (let z = zMax; z >= 1.0 && !chosen; z = Math.round((z - 0.02) * 100) / 100) {
-            // 1 px of real clearance beyond touching: the manifest
-            // rounds the recorded zoom to 2 decimals, and a footprint
-            // that merely TOUCHES the zone recomputes as a sub-pixel
-            // overlap downstream (B2_C9/B8_C1 in the first -03 build).
-            const panUp = creditRect.y - 1 - (dy + dh - fcy) * z;
-            const shiftRight = creditRect.x + creditRect.w + 1 + (fcx - dx) * z;
-            const candidates = [
-              { cx: W / 2, cy: cyBase },
-              ...(panUp < cyBase ? [{ cx: W / 2, cy: panUp }] : []),
-              ...(shiftRight > W / 2 ? [{ cx: shiftRight, cy: cyBase }] : []),
-              ...(panUp < cyBase && shiftRight > W / 2 ? [{ cx: shiftRight, cy: panUp }] : []),
-            ];
-            for (const c of candidates) {
-              if (rectsHit(footprint(z, c.cx, c.cy), creditRect)) continue;
-              if (!firstClear) firstClear = { z, ...c };
-              if (focusInFrame(focusRect(z, c.cx, c.cy))) { chosen = { z, ...c }; break; }
-            }
+        zoom = null;
+        if (clear && focus) {
+          const fw = (focus.x1 - focus.x0) * dw;
+          const fh = (focus.y1 - focus.y0) * dh;
+          const zMax = Math.max(1, Math.min((W * 0.94) / fw, (H * 0.86) / fh, 3));
+          const vcx = dx + dw / 2;
+          const vcy = dy + dh / 2;
+          let z = null;
+          // Step down from zMax in 0.02 steps; z = 1.0 is ALWAYS a
+          // candidate (a fixed 0.02 grid can step over it — parity).
+          for (let zz = Math.floor(zMax * 100) / 100; ; zz = Math.round((zz - 0.02) * 100) / 100) {
+            if (zz < 1) zz = 1;
+            const foot = { x: vcx - (dw * zz) / 2, y: vcy - (dh * zz) / 2, w: dw * zz, h: dh * zz };
+            if (!creditRect || !rectsHit(foot, creditRect)) { z = zz; break; }
+            if (zz <= 1) break;
           }
-          const pick = chosen ?? firstClear;
-          if (!pick) {
-            throw new LimitError(`${shot.shot_id}: push-in footprint cannot clear the credit zone at any zoom`);
-          }
-          zoom = { z: round2(pick.z), cx: round2(pick.cx), cy: round2(pick.cy) };
+          if (z === null) clear = false;
+          else zoom = { z: round2(z), cx: round2(vcx), cy: round2(vcy) };
         }
+        if (clear) break;
+        if (viewScale <= 0.4) {
+          throw new LimitError(`${shot.shot_id}: doc page cannot clear the credit zone at any view scale`);
+        }
+        viewScale = Math.round(viewScale * 0.95 * 1000) / 1000;
       }
       const docEl = {
         id: `${shot.shot_id}:doc`, shot_id: shot.shot_id, kind: 'doc', plate: false,
         bbox: { x: round2(dx), y: round2(dy), w: round2(dw), h: round2(dh) }, frames: allFrames,
+        ...(crop ? { crop } : {}),
         ...(focus ? { focus } : {}),
         ...(zoom ? { zoom } : {}),
       };

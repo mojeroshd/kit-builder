@@ -243,26 +243,26 @@ export const DocPage: React.FC<{ shot: ShotData }> = ({ shot }) => {
   const table = useMemo(() => springTable(shot.duration_s), [shot.duration_s]);
   const p = springAt(table, frame / fps, shot.duration_s);
   const b = shot.props.band;
-  // Push-in focus (iteration -02): when props.focus names a page region,
-  // the camera (image layer only — the band rides inside the same div)
-  // pushes from the full page to that region, following the same baked
-  // spring as every other camera move. Zoom/translation derive from the
-  // layout-computed doc box and the recorded focus rect, nothing else.
+  // Push-in (iteration -02; centre rule in iteration -04): when
+  // props.focus names the lines a shot is about, the camera (image
+  // layer only — the band rides inside the same div) pushes in,
+  // following the same baked spring as every other camera move. The
+  // end state is computed by the layout engine and recorded as
+  // doc.zoom, so the zoom that renders is the zoom the manifest
+  // describes. Since iteration -04 the pivot is the document VIEW's
+  // own centre — (zoom.cx, zoom.cy) IS that centre and never moves —
+  // so the push-in lands on the document's centre by construction;
+  // the data aims it via props.crop (the presented excerpt), never
+  // by re-aiming the zoom at an off-center rect.
   let docTransform = `scale(${1 + 0.05 * p})`;
   let docOrigin = '50% 50%';
   const focus = (doc as any)?.focus as { x0: number; y0: number; x1: number; y1: number } | undefined;
   const zoom = (doc as any)?.zoom as { z: number; cx: number; cy: number } | undefined;
+  const crop = (doc as any)?.crop as { x0: number; y0: number; x1: number; y1: number } | undefined;
   if (doc && focus && zoom) {
-    // Push-in focus (iteration -02; end state computed by the layout
-    // engine in iteration -03 and recorded as doc.zoom, so the zoom
-    // that renders is the zoom the manifest describes — including the
-    // credit-zone cap the layout applied). At progress p the zoom
-    // interpolates from identity to the recorded end state: the focus
-    // centre travels from its base position to (zoom.cx, zoom.cy)
-    // while the scale goes 1 -> zoom.z, following the baked spring.
     const db = doc.bbox;
-    const ox = ((focus.x0 + focus.x1) / 2) * db.w;
-    const oy = ((focus.y0 + focus.y1) / 2) * db.h;
+    const ox = db.w / 2;
+    const oy = db.h / 2;
     const fcx = db.x + ox;
     const fcy = db.y + oy;
     const zp = 1 + (zoom.z - 1) * p;
@@ -280,7 +280,15 @@ export const DocPage: React.FC<{ shot: ShotData }> = ({ shot }) => {
           ...box(doc), transform: docTransform, transformOrigin: docOrigin,
           boxShadow: '0 10px 60px rgba(0,0,0,0.6)', overflow: 'hidden',
         }}>
-          <Img src={staticFile(`img/${shot.asset.file}`)} style={{
+          <Img src={staticFile(`img/${shot.asset.file}`)} style={crop ? {
+            // Excerpt crop (iteration -04): the full page is scaled so
+            // the recorded crop rect exactly fills the doc view; the
+            // band (positioned in view coordinates) rides on top.
+            position: 'absolute', maxWidth: 'none',
+            width: `${100 / (crop.x1 - crop.x0)}%`, height: `${100 / (crop.y1 - crop.y0)}%`,
+            left: `${(-crop.x0 / (crop.x1 - crop.x0)) * 100}%`, top: `${(-crop.y0 / (crop.y1 - crop.y0)) * 100}%`,
+            objectFit: 'fill', filter: GRADE_FILTER,
+          } : {
             width: '100%', height: '100%', objectFit: 'fill', filter: GRADE_FILTER,
           }} />
           {band && b ? (

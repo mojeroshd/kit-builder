@@ -128,10 +128,12 @@ def main() -> int:
                 if e["kind"] == "text" and e.get("role") in {"caption", "card-title", "card-subline", "label", "quote", "attribution", "statement"}:
                     if not e.get("plate"):
                         fails.append(f"{e['id']}: text over photo without a plate")
-        # credit-zone reservation (iteration -03): a DocPage image —
-        # base box AND push-in end-state footprint — may never enter
-        # the credit rect (inflated). The layout engine enforces this
-        # at build time; this is the manifest-level mirror.
+        # credit-zone reservation (iterations -03/-04): a DocPage
+        # image — base box AND push-in end-state footprint — may never
+        # enter the credit rect (inflated). The layout engine enforces
+        # this at build time; this is the manifest-level mirror. Since
+        # -04 the push-in footprint is centred on the doc box centre
+        # (the zoom never re-aims at a focus rect or shifts right).
         credit_el = next((e for e in els if e["kind"] == "credit"), None)
         doc_el = next((e for e in els if e["kind"] == "doc"), None)
         if credit_el and doc_el:
@@ -141,13 +143,17 @@ def main() -> int:
             if overlap(doc_el["bbox"], infl) > 0:
                 fails.append(f"{sid}: doc base box enters the credit zone")
             zoom = doc_el.get("zoom")
-            focus = doc_el.get("focus")
-            if zoom and focus:
+            if zoom:
                 db = doc_el["bbox"]
-                fcx = db["x"] + (focus["x0"] + focus["x1"]) / 2 * db["w"]
-                fcy = db["y"] + (focus["y0"] + focus["y1"]) / 2 * db["h"]
-                foot = {"x": zoom["cx"] - (fcx - db["x"]) * zoom["z"],
-                        "y": zoom["cy"] - (fcy - db["y"]) * zoom["z"],
+                # LAYOUT TEST (iteration -04): the push-in's centre is
+                # the document's own centre. The layout engine records
+                # the view centre as (zoom.cx, zoom.cy); it must equal
+                # the doc box centre (0.51 px = manifest rounding).
+                if (abs(zoom["cx"] - (db["x"] + db["w"] / 2)) > 0.51
+                        or abs(zoom["cy"] - (db["y"] + db["h"] / 2)) > 0.51):
+                    fails.append(f"{sid}: doc zoom centre is not the document centre")
+                foot = {"x": zoom["cx"] - db["w"] * zoom["z"] / 2,
+                        "y": zoom["cy"] - db["h"] * zoom["z"] / 2,
                         "w": db["w"] * zoom["z"], "h": db["h"] * zoom["z"]}
                 if overlap(foot, infl) > 0:
                     fails.append(f"{sid}: doc push-in end state enters the credit zone")

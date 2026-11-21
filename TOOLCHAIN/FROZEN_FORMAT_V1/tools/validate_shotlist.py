@@ -236,6 +236,10 @@ def main() -> int:
             if focus:
                 if not (0 <= focus["x0"] < focus["x1"] <= 1 and 0 <= focus["y0"] < focus["y1"] <= 1):
                     v.add(f"{sid}: focus geometry outside image or degenerate")
+            crop = props.get("crop")
+            if crop:
+                if not (0 <= crop["x0"] < crop["x1"] <= 1 and 0 <= crop["y0"] < crop["y1"] <= 1):
+                    v.add(f"{sid}: crop geometry outside image or degenerate")
             if not band and not focus:
                 v.add(f"{sid}: DocPage needs a highlight band or a push-in focus — "
                       f"an unmarked full page renders too small to read (iteration -02)")

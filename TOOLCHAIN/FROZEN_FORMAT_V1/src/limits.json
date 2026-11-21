@@ -67,7 +67,7 @@
       "quote_min_font_px_at_1080": 32
     }
   },
-  "version": "1.2",
+  "version": "1.3",
   "gates": {
     "first_reveal_max_offset_s": 0.5,
     "count_min_window_s": 1.2,
@@ -75,7 +75,9 @@
     "blackscreen_std_max": 14.0,
     "word_sync_early_tolerance_s": 0.05,
     "word_sync_late_tolerance_s": 0.2,
-    "_note": "Pilot iteration -02 (2026-11-21, owner + Gemini review of the E6 pilot samples): first_reveal = a shot with no real-image element must show its first text within this offset of its start; count_min_window = a smooth count animates over at least this window (the -01 Oakland count swept in ~0.3 s and read as flicker); blackscreen = per-shot midpoint frame gate (mean luma / stddev on 0-255) for shots whose only full-frame element is a matte or texture — the textured matte defeated blackdetect in -01 (01:15-01:18 empty), so the gate samples pixels per shot instead of scanning for pure black. Pilot iteration -03 (2026-11-21, owner + Gemini review of the -02 samples): STEPPED NumberCard values are REMOVED (counter_step_min_hold_s deleted) — discrete value swaps read as a broken counter to the owner even at 0.6 s holds; multi-value cards now count CONTINUOUSLY through value.anchors anchored to the narration beats. word_sync tolerances bind tools/word_sync_audit.py: a word may reveal at most this early / this late against its ASR spoken onset."
+    "music_approved_gap_rel_db": -13.83,
+    "music_ratio_tolerance_db": 1.5,
+    "_note": "Pilot iteration -02 (2026-11-21, owner + Gemini review of the E6 pilot samples): first_reveal = a shot with no real-image element must show its first text within this offset of its start; count_min_window = a smooth count animates over at least this window (the -01 Oakland count swept in ~0.3 s and read as flicker); blackscreen = per-shot midpoint frame gate (mean luma / stddev on 0-255) for shots whose only full-frame element is a matte or texture — the textured matte defeated blackdetect in -01 (01:15-01:18 empty), so the gate samples pixels per shot instead of scanning for pure black. Pilot iteration -03 (2026-11-21, owner + Gemini review of the -02 samples): STEPPED NumberCard values are REMOVED (counter_step_min_hold_s deleted) — discrete value swaps read as a broken counter to the owner even at 0.6 s holds; multi-value cards now count CONTINUOUSLY through value.anchors anchored to the narration beats. word_sync tolerances bind tools/word_sync_audit.py: a word may reveal at most this early / this late against its ASR spoken onset. Pilot iteration -04 (2026-11-21, owner rulings on the -03 samples + music test v3): (1) MUSIC RULE AMENDED — the -03 small-speaker LEVEL thresholds (gap bed >= -12 dB rel etc.) are superseded by the owner's ear calibration: he approved music test v3 (the real EBB track 'Density & Time' at the v3 level) after rejecting the -03 follower bed as too loud and artificial, and v1/v2 as masking the narration. music_approved_gap_rel_db = the v3 relationship measured on the test's decomposed components (pooled bed RMS over narration-inactive 50 ms windows minus pooled narration RMS over active windows, active = narration >= -50 dBFS) = -13.83 dB; tools/small_speaker_check.py now enforces that ratio (music_ratio_tolerance_db) on mix stems and keeps its spectral sanity criteria (band loss / mono / correlation / recovery). The music recipe itself is now: a real track from the channel bank at one constant gain per segment set by this ratio — no synthesized pad, no arpeggio, no envelope follower. (2) DocPage zoom centre rule: the push-in scales about the document view's own centre (zoom.cx/cy == the doc box centre, asserted in tools/check_render.py); aiming data travels via props.crop (the presented excerpt), never via the zoom."
   },
   "complexity": {
     "max_elements_per_shot": 7,

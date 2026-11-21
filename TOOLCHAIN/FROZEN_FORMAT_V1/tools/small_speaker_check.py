@@ -19,22 +19,37 @@ PASS criteria (ALL must hold):
   * band loss (bed RMS after the chain vs before, dB) >= -6 dB
   * mono-sum loss >= -3 dB (0 dB by construction for a mono pipeline)
   * L/R correlation > +0.3 (1.0 by construction for mono)
-  * >= 90% of narration gaps >= 0.7 s (first 150 ms of each gap
-    skipped — forward masking) measure the bed at >= -12 dB relative
-    to the narration level, both on the simulated stems
-  * recovery: in >= 90% of those gaps the bed reaches within 3 dB of
-    its gap level <= 300 ms after speech offset
+  * APPROVED RATIO (iteration -04, replaces the -12 dB gap-presence
+    level criterion): the bed-to-narration relationship — pooled
+    bed RMS over narration-inactive 50 ms windows minus pooled
+    narration RMS over active windows (active = narration window
+    >= -50 dBFS) — must sit within gates.music_ratio_tolerance_db
+    of gates.music_approved_gap_rel_db in src/limits.json. That
+    constant is the relationship the owner APPROVED by ear on
+    music test v3 (real EBB track; measured on the test's
+    decomposed components). The -03 level thresholds were reasoned
+    starting points; the owner's ear calibration on v3 superseded
+    them, so the gate now checks the approved ratio instead of an
+    invented level. The spectral criteria above stay: a real track
+    passes them by nature, a sub-bass bed still cannot. The ratio
+    is measured on the RAW STEMS by default; with --mix <finished
+    file> it is measured on the delivered mix instead (the loudness
+    stage is part of the mix and shifts the pooled ratio — see the
+    ratio section in the code), which is the binding form.
+  * recovery: in >= 90% of gaps >= 0.7 s the bed reaches within 3 dB
+    of its gap level <= 300 ms after speech offset (trivially true
+    for a constant-gain bed; still binding if a follower returns)
 
-Levels are RMS-based (reported as dB rel); the thresholds are
-reasoned starting points, NOT validated standards — the owner's ear
-on the delivered samples is the final calibration (see the method
-doc). Run on the -02 stems this check MUST FAIL; on -03 it passes.
+Run on the -02 stems this check MUST FAIL (spectrum); on the -03
+stems it MUST FAIL (ratio — the -03 follower targeted -9 dB, not
+the approved -13.83 dB); on -04 it passes.
 
 Usage:
   small_speaker_check.py --narration NARR.wav --bed BED.wav [--label X]
-Both stems must be the exact tracks that were mixed (the bed stem is
-the follower-applied bed), same length, any sample rate (ffmpeg
-normalizes to 48 kHz mono/stereo PCM for measurement).
+Both stems must be the exact tracks that were mixed (the bed stem
+as mixed — follower-ridden in -03, constant-gain since -04), same
+length, any sample rate (ffmpeg normalizes to 48 kHz mono/stereo
+PCM for measurement).
 Exit 0 = PASS, 1 = FAIL.
 """
 from __future__ import annotations
@@ -89,6 +104,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--narration", required=True)
     ap.add_argument("--bed", required=True)
+    ap.add_argument("--mix", help="finished mix file; when given, the approved-ratio "
+                                  "criterion is measured on it (see the ratio section)")
     ap.add_argument("--label", default="mix")
     ap.add_argument("--json-out")
     args = ap.parse_args()
@@ -100,6 +117,7 @@ def main() -> int:
         chain = "highpass=f=250,highpass=f=250,equalizer=f=2500:width_type=o:width=1:g=3,lowpass=f=11000"
         bed_sim = load_wav(Path(args.bed), work, "bedsim", chain)
         narr_sim = load_wav(Path(args.narration), work, "narrsim", chain)
+        mix_arr = load_wav(Path(args.mix), work, "mix", None) if args.mix else None
 
     # --- channel metrics on the raw bed ---
     if bed.shape[1] >= 2:
@@ -154,21 +172,53 @@ def main() -> int:
                           "recovery_s": None if rec is None else round(rec, 3)})
     rels = [g["bed_db_rel"] for g in gap_stats]
     recs = [g["recovery_s"] for g in gap_stats if g["recovery_s"] is not None]
-    frac_present = (sum(1 for x in rels if x >= -12.0) / len(rels)) if rels else 0.0
     frac_recovered = (sum(1 for x in recs if x <= 0.300) / len(gap_stats)) if gap_stats else 0.0
+
+    # --- approved ratio (iteration -04) ---
+    limits = json.loads((Path(__file__).resolve().parent.parent / "src" / "limits.json")
+                        .read_text(encoding="utf-8"))
+    approved_rel = float(limits["gates"]["music_approved_gap_rel_db"])
+    ratio_tol = float(limits["gates"]["music_ratio_tolerance_db"])
+    narr_w_raw = win_rms_db(narr_mono)
+    bed_w_raw = win_rms_db(bed_mono)
+    act_raw = narr_w_raw >= -50.0
+    pooled = lambda w, m: float(10 * np.log10(np.mean(10 ** (w[m] / 10.0))))
+    if act_raw.any() and (~act_raw).any():
+        rel_raw = pooled(bed_w_raw, ~act_raw) - pooled(narr_w_raw, act_raw)
+    else:
+        rel_raw = float("nan")
+    # The ratio is a property of the DELIVERED mix: the loudness
+    # stage is part of the mix, and per-segment or dynamic loudness
+    # processing shifts the pooled ratio by decibels (measured
+    # +3.28 dB on the first -04 build). When --mix names the finished
+    # file, the binding ratio is measured THERE (activity windows
+    # from the narration stem, time-aligned; on the mix the active
+    # term is the mix itself, whose bed contribution is ~0.2 dB at
+    # this ratio); the stem ratio is still reported.
+    rel_mix = None
+    if mix_arr is not None:
+        mix_mono = mix_arr.mean(axis=1)
+        mix_w_raw = win_rms_db(mix_mono)
+        k = min(len(mix_w_raw), len(narr_w_raw))
+        if act_raw[:k].any() and (~act_raw[:k]).any():
+            rel_mix = pooled(mix_w_raw[:k], ~act_raw[:k]) - pooled(mix_w_raw[:k], act_raw[:k])
+    rel_binding = rel_mix if rel_mix is not None else rel_raw
+    ratio_ok = bool(rel_binding == rel_binding and abs(rel_binding - approved_rel) <= ratio_tol)
 
     checks = {
         "band_loss_db >= -6": round(band_loss, 2),
         "mono_sum_loss_db >= -3": round(mono_loss, 2),
         "lr_correlation > 0.3": round(corr, 3),
         "gaps_>=0.7s": len(gap_stats),
-        "frac_gaps_bed >= -12 dB rel >= 0.90": round(frac_present, 3),
+        f"approved_ratio rel (approved {approved_rel} +/- {ratio_tol})": round(rel_binding, 2),
         "frac_gaps_recovery <= 300 ms >= 0.90": round(frac_recovered, 3),
     }
     ok = bool(band_loss >= -6.0 and mono_loss >= -3.0 and corr > 0.3
-              and frac_present >= 0.90 and frac_recovered >= 0.90 and len(gap_stats) > 0)
+              and ratio_ok and frac_recovered >= 0.90 and len(gap_stats) > 0)
     report = {"label": args.label, "pass": ok, "checks": checks,
               "narration_level_db_sim": round(narr_level, 2),
+              "approved_ratio_rel_db_raw": round(rel_raw, 2),
+              "approved_ratio_rel_db_mix": None if rel_mix is None else round(rel_mix, 2),
               "gap_median_bed_db_rel": round(float(np.median(rels)), 2) if rels else None,
               "gaps": gap_stats}
     print(json.dumps(report, indent=1))
