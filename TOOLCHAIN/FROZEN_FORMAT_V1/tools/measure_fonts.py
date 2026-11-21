@@ -44,7 +44,9 @@ def main() -> int:
             return 1
         font = ImageFont.truetype(str(path), SIZE)
         widths = {}
-        chars = [chr(c) for c in range(32, 127)] + list("·—–‘’“”…×§©°")
+        chars = ([chr(c) for c in range(32, 127)] + list("·—–‘’“”…×§©°")
+                 + [chr(c) for c in range(0xA0, 0x100)] + [chr(c) for c in range(0x100, 0x180)]
+                 + [chr(c) for c in range(0x370, 0x400)] + [chr(c) for c in range(0x400, 0x500)])
         for ch in chars:
             widths[ch] = round(font.getlength(ch) / SIZE * 1000, 2)
         ascent, descent = font.getmetrics()

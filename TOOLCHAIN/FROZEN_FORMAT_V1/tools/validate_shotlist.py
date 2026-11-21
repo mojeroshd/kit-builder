@@ -34,7 +34,9 @@ ASSET_OPTIONAL = {"NumberCard", "QuoteCard", "KineticStatement", "EndCard"}
 
 
 def words(text: str) -> int:
-    return len(text.split())
+    # a "word" for reading time contains a letter or digit (a standalone
+    # dash is punctuation) — same definition as layout.mjs wordCount
+    return sum(1 for t in text.split() if any(c.isalnum() for c in t))
 
 
 class Violations:
@@ -94,23 +96,39 @@ def main() -> int:
     # must tile the cue's span exactly (no overlap, no gap) — that is how
     # the final cue carries its EndCard split.
     cue_segments = {}
+    group_covered = set()
     prev_end = None
+    cue_order = list(cues.keys())
     for s in shots:
-        cue_id = (s.get("narration") or {}).get("cue_id")
-        if cue_id not in cues:
-            v.add(f"{s.get('shot_id')}: unknown cue_id {cue_id}")
+        nar = s.get("narration") or {}
+        cue_ids = nar.get("cue_ids") or ([nar["cue_id"]] if nar.get("cue_id") else [])
+        if not cue_ids or any(c not in cues for c in cue_ids):
+            v.add(f"{s.get('shot_id')}: unknown cue_id(s) {cue_ids}")
             continue
-        cue = cues[cue_id]
-        if s["start"] < cue["span_start"] - 0.02 or s["end"] > cue["span_end"] + 0.02:
-            v.add(f"{s['shot_id']}: shot [{s['start']}, {s['end']}) lies outside cue span "
-                  f"[{cue['span_start']}, {cue['span_end']})")
-        cue_segments.setdefault(cue_id, []).append((s["start"], s["end"]))
+        if len(cue_ids) > 1:
+            # a merged shot: must span exactly from the first cue's start
+            # to the last cue's end, over consecutive cues
+            idxs = [cue_order.index(c) for c in cue_ids]
+            if idxs != list(range(idxs[0], idxs[0] + len(idxs))):
+                v.add(f"{s['shot_id']}: cue_ids {cue_ids} are not consecutive")
+            if abs(s["start"] - cues[cue_ids[0]]["span_start"]) > 0.02 or \
+                    abs(s["end"] - cues[cue_ids[-1]]["span_end"]) > 0.02:
+                v.add(f"{s['shot_id']}: merged shot does not span its cues exactly")
+            group_covered.update(cue_ids)
+        else:
+            cue = cues[cue_ids[0]]
+            if s["start"] < cue["span_start"] - 0.02 or s["end"] > cue["span_end"] + 0.02:
+                v.add(f"{s['shot_id']}: shot [{s['start']}, {s['end']}) lies outside cue span "
+                      f"[{cue['span_start']}, {cue['span_end']})")
+            cue_segments.setdefault(cue_ids[0], []).append((s["start"], s["end"]))
         if prev_end is not None and abs(s["start"] - prev_end) > 0.02:
             v.add(f"{s['shot_id']}: timeline gap/overlap — starts {s['start']} after previous end {prev_end}")
         prev_end = s["end"]
         if abs(s["duration_s"] - (s["end"] - s["start"])) > 0.02:
             v.add(f"{s['shot_id']}: duration_s != end-start")
     for cue_id, cue in cues.items():
+        if cue_id in group_covered:
+            continue
         segs = sorted(cue_segments.get(cue_id, []))
         if not segs:
             v.add(f"narration coverage broken: cue {cue_id} is not covered by any shot")

@@ -68,7 +68,9 @@ export function fitText(text, { fontKey, startSize, minSize, maxWidth, maxLines,
 }
 
 function wordCount(text) {
-  return text.split(/\s+/).filter(Boolean).length;
+  // A "word" for reading-time purposes is a token containing a letter or
+  // a digit — a standalone dash or bullet is punctuation, not reading.
+  return text.split(/\s+/).filter((t) => /[\p{L}\p{N}]/u.test(t)).length;
 }
 
 // Every text prop carries {text, reveal:[startS,endS], out:outS} in
@@ -133,31 +135,46 @@ function creditElement(shot, ctx, elements) {
 }
 
 // A bottom-centre caption plate (PhotoFull / DocPage). When a credit chip
-// exists, the caption width is capped so the two can never touch.
+// exists, the caption width is capped so the two can never touch; when a
+// long credit leaves no room beside it, the caption stacks ABOVE the
+// credit strip instead (still inside the safe area, never overlapping).
 function captionPlate(shot, ctx, elements, prop, label, lim) {
   const { W, H, s } = ctx;
   const credit = elements.find((e) => e.kind === 'credit');
-  let maxW = ctx.safe.w * 0.8;
-  if (credit) {
-    const allowedRight = credit.bbox.x - 16 * s;
-    maxW = Math.min(maxW, 2 * (allowedRight - W / 2));
-    if (maxW < 200 * s) throw new LimitError(`${shot.shot_id}: no room for caption beside credit`);
-  }
   const win = textWindow(shot, prop, label);
-  const fit = fitText(prop.text, {
+  const fitArgs = (maxWidth) => ({
     fontKey: 'garamond700',
     startSize: lim.caption_font_px_at_1080 * s,
     minSize: lim.caption_min_font_px_at_1080 * s,
-    maxWidth: maxW,
+    maxWidth,
     maxLines: 1,
     letterSpacing: 0.1 * lim.caption_font_px_at_1080 * s,
   });
+  let maxW = ctx.safe.w * 0.8;
+  let stacked = false;
+  if (credit) {
+    const allowedRight = credit.bbox.x - 16 * s;
+    maxW = Math.min(maxW, 2 * (allowedRight - W / 2));
+  }
+  let fit = null;
+  try {
+    fit = fitText(prop.text, fitArgs(maxW));
+  } catch {
+    fit = null;
+  }
+  if (!fit) {
+    if (!credit) throw new LimitError(`${shot.shot_id}: caption does not fit the safe width`);
+    stacked = true;
+    fit = fitText(prop.text, fitArgs(ctx.safe.w * 0.8)); // throws if it truly cannot fit
+  }
   const padX = 24 * s;
   const padY = 13 * s;
   const plateW = fit.width + 2 * padX;
   const plateH = fit.height + 2 * padY;
   const plateX = (W - plateW) / 2;
-  const plateY = H - H * G.safe_margin_bottom_frac - plateH;
+  const plateY = stacked
+    ? credit.bbox.y - 10 * s - plateH
+    : H - H * G.safe_margin_bottom_frac - plateH;
   const plate = {
     id: `${shot.shot_id}:${label}-plate`, shot_id: shot.shot_id, kind: 'plate', plate: true,
     bbox: { x: round2(plateX), y: round2(plateY), w: round2(plateW), h: round2(plateH) },
