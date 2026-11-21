@@ -152,26 +152,29 @@ const MatteBg: React.FC = () => (
   }} />
 );
 
-// Bottom-left credit (owner style ruling, pilot iteration -02): a gold
-// rule line above the credit text, both inside the plate the layout
-// engine boxed. The rule geometry rides on the element (el.rule) so the
-// render draws exactly what the manifest describes.
+// Bottom-left credit (owner style ruling, pilot iteration -02;
+// geometry corrected in iteration -03): a gold VERTICAL bar at the
+// left edge of the credit text, both inside the plate the layout
+// engine boxed. The rule geometry rides on the element (el.rule) so
+// the render draws exactly what the manifest describes. The plate is
+// near-opaque: at 0.72 alpha it washed out over bright document pages
+// (the -02 B6_C2 credit) even where the boxes did not overlap.
 const CreditEl: React.FC<{ el: El }> = ({ el }) => {
   const frame = useCurrentFrame();
   fitGuard(el, 0.6);
   const rule = (el as any).rule as { w: number; h: number; gap: number; padX: number; padY: number } | undefined;
   return (
     <div style={{
-      ...box(el), background: 'rgba(10,11,13,0.72)', borderRadius: 2,
-      display: 'flex', flexDirection: 'column', justifyContent: 'center',
+      ...box(el), background: 'rgba(10,11,13,0.92)', borderRadius: 2,
+      display: 'flex', flexDirection: 'row', alignItems: 'center',
       padding: rule ? `${rule.padY}px ${rule.padX}px` : undefined,
       boxSizing: 'border-box',
       opacity: elOpacity(frame, el, 6, 4),
     }}>
-      {rule ? <div style={{ width: rule.w, height: rule.h, background: GOLD, marginBottom: rule.gap }} /> : null}
+      {rule ? <div style={{ width: rule.w, height: rule.h, background: GOLD, flexShrink: 0 }} /> : null}
       <div style={{
         ...FONT_CSS.garamond400, fontSize: el.fontSize, color: MUTED, letterSpacing: 0.6,
-        whiteSpace: 'nowrap',
+        whiteSpace: 'nowrap', marginLeft: rule ? rule.gap : 0,
       }}>{el.text}</div>
     </div>
   );
@@ -248,20 +251,27 @@ export const DocPage: React.FC<{ shot: ShotData }> = ({ shot }) => {
   let docTransform = `scale(${1 + 0.05 * p})`;
   let docOrigin = '50% 50%';
   const focus = (doc as any)?.focus as { x0: number; y0: number; x1: number; y1: number } | undefined;
-  if (doc && focus) {
+  const zoom = (doc as any)?.zoom as { z: number; cx: number; cy: number } | undefined;
+  if (doc && focus && zoom) {
+    // Push-in focus (iteration -02; end state computed by the layout
+    // engine in iteration -03 and recorded as doc.zoom, so the zoom
+    // that renders is the zoom the manifest describes — including the
+    // credit-zone cap the layout applied). At progress p the zoom
+    // interpolates from identity to the recorded end state: the focus
+    // centre travels from its base position to (zoom.cx, zoom.cy)
+    // while the scale goes 1 -> zoom.z, following the baked spring.
     const db = doc.bbox;
-    const fcx = db.x + ((focus.x0 + focus.x1) / 2) * db.w;
-    const fcy = db.y + ((focus.y0 + focus.y1) / 2) * db.h;
-    const fw = (focus.x1 - focus.x0) * db.w;
-    const fh = (focus.y1 - focus.y0) * db.h;
-    const zMax = Math.max(1, Math.min((width * 0.94) / fw, (height * 0.86) / fh, 3));
-    const cx = width / 2;
-    const cy = height * (shot.props.caption ? 0.46 : 0.5);
-    const z = 1 + (zMax - 1) * p;
-    const tx = (cx - fcx) * p;
-    const ty = (cy - fcy) * p;
-    docOrigin = `${fcx - db.x}px ${fcy - db.y}px`;
-    docTransform = `translate(${tx}px, ${ty}px) scale(${z})`;
+    const ox = ((focus.x0 + focus.x1) / 2) * db.w;
+    const oy = ((focus.y0 + focus.y1) / 2) * db.h;
+    const fcx = db.x + ox;
+    const fcy = db.y + oy;
+    const zp = 1 + (zoom.z - 1) * p;
+    const cxp = fcx + (zoom.cx - fcx) * p;
+    const cyp = fcy + (zoom.cy - fcy) * p;
+    const tx = cxp - db.x - ox * zp;
+    const ty = cyp - db.y - oy * zp;
+    docOrigin = '0 0';
+    docTransform = `translate(${tx}px, ${ty}px) scale(${zp})`;
   }
   return (
     <AbsoluteFill style={{ background: '#0e0d0b' }}>
@@ -379,15 +389,32 @@ export const NumberCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
   let valueText = value?.text ?? '';
   const v = shot.props.value;
   if (value) fitGuard(value);
-  if (value && v?.steps) {
-    // Stepped count: show the latest step whose time has come (each
-    // step's minimum hold is enforced in layout.mjs).
-    const t = frame / fps;
-    let cur = v.steps[0].text;
-    for (const st of v.steps) {
-      if (t >= st.at) cur = st.text;
+  if (value && v?.anchors) {
+    // Anchored count (iteration -03, replacing the removed steps):
+    // the number rolls CONTINUOUSLY, passing each anchor value at
+    // its recorded time (the narration beats), with a smoothstep ease
+    // inside each leg so it settles onto each spoken figure instead
+    // of swapping cards.
+    const m = /^(\D*)([\d,]+(?:\.\d+)?)(.*)$/.exec(v.text);
+    if (m) {
+      const t = frame / fps;
+      const A = v.anchors as { value: number; at: number }[];
+      let val = A[0].value;
+      if (t >= A[A.length - 1].at) {
+        val = A[A.length - 1].value;
+      } else {
+        for (let i = 1; i < A.length; i++) {
+          if (t <= A[i].at) {
+            const span = A[i].at - A[i - 1].at;
+            const u = span <= 0 ? 1 : (t - A[i - 1].at) / span;
+            const e = u * u * (3 - 2 * u);
+            val = A[i - 1].value + (A[i].value - A[i - 1].value) * e;
+            break;
+          }
+        }
+      }
+      valueText = `${m[1]}${Math.round(val).toLocaleString('en-US')}${m[3]}`;
     }
-    valueText = cur;
   } else if (value && v?.count) {
     const m = /^(\D*)([\d,]+(?:\.\d+)?)(.*)$/.exec(v.text);
     if (m) {
@@ -453,27 +480,68 @@ export const KineticStatement: React.FC<{ shot: ShotData }> = ({ shot }) => {
       if (acc === groups[gi]?.text) { gi = Math.min(gi + 1, groups.length - 1); acc = ''; }
     }
   }
+  // Render the words on the LAYOUT's lines (iteration -03): the -02
+  // renderer let flexbox re-wrap the statement freely, so the lines
+  // on screen could diverge from the manifest's lines whenever the
+  // browser's font metrics differed from the layout engine's. Words
+  // are assigned to lines by token count; each line is one nowrap row.
+  const layoutLines: string[] | undefined = (st as any)?.lines;
+  let lineWords: { text: string; i: number }[][] | null = null;
+  if (layoutLines && layoutLines.length) {
+    const rows: { text: string; i: number }[][] = [];
+    let idx = 0;
+    let ok = true;
+    for (const L of layoutLines) {
+      const n = L.split(/\s+/).filter(Boolean).length;
+      const row: { text: string; i: number }[] = [];
+      for (let k = 0; k < n; k++) {
+        if (idx + k >= words.length) { ok = false; break; }
+        row.push({ text: words[idx + k], i: idx + k });
+      }
+      if (!ok) break;
+      rows.push(row);
+      idx += n;
+    }
+    if (ok && idx === words.length) lineWords = rows;
+  }
+  const wordSpan = (w: string, i: number, lastInLine: boolean) => {
+    const g = groups.length ? groups[groupOf[i]] : null;
+    let at: number;
+    if (wordList) {
+      const entry = wordList[i];
+      if (!entry) {
+        // No silent fallback (iteration -03): layout.mjs already
+        // throws on a token/entry mismatch; a missing entry here is
+        // the B6_C3 'not.' bug and must fail the render, not render
+        // the word from frame 0.
+        throw new Error(`${shot.shot_id}: statement.words has no entry for rendered token ${i} (${JSON.stringify(w)})`);
+      }
+      at = Math.round(entry.at * fps);
+    } else {
+      at = g ? Math.round(g.at * fps) : st!.frames.from + Math.round((st!.frames.to - st!.frames.from) * (words.length <= 1 ? 0 : i / (words.length - 1)));
+    }
+    const o = interpolate(frame, [at, at + 7], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+    const outO = interpolate(frame, [st!.frames.to - 5, st!.frames.to], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+    return <span key={i} style={{ opacity: o * outO, marginRight: lastInLine ? 0 : '0.32em' }}>{w}</span>;
+  };
   return (
     <AbsoluteFill>
       {shot.asset ? <PhotoBg shot={shot} dim={0.8} /> : <MatteBg />}
       {plate ? <PlateEl el={plate} radius={8} /> : null}
       {st ? (
         <div style={{
-          ...box(st), display: 'flex', flexWrap: 'wrap', justifyContent: 'center',
-          alignContent: 'center', columnGap: '0.32em',
+          ...box(st),
           ...FONT_CSS.playfair700, fontSize: st.fontSize, color: INK,
           lineHeight: `${(st.fontSize ?? 50) * LINE_HEIGHT.playfair700}px`,
           textShadow: '0 2px 12px rgba(0,0,0,0.8)', textAlign: 'center',
         }}>
-          {words.map((w, i) => {
-            const g = groups.length ? groups[groupOf[i]] : null;
-            const at = wordList
-              ? Math.round((wordList[i]?.at ?? 0) * fps)
-              : g ? Math.round(g.at * fps) : st.frames.from + Math.round((st.frames.to - st.frames.from) * (words.length <= 1 ? 0 : i / (words.length - 1)));
-            const o = interpolate(frame, [at, at + 7], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-            const outO = interpolate(frame, [st.frames.to - 5, st.frames.to], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-            return <span key={i} style={{ opacity: o * outO }}>{w}</span>;
-          })}
+          {lineWords
+            ? lineWords.map((row, ri) => (
+              <div key={ri} style={{ whiteSpace: 'nowrap' }}>
+                {row.map((wd, wi) => wordSpan(wd.text, wd.i, wi === row.length - 1))}
+              </div>
+            ))
+            : words.map((w, i) => wordSpan(w, i, i === words.length - 1))}
         </div>
       ) : null}
       {credit ? <CreditEl el={credit} /> : null}

@@ -128,6 +128,37 @@ def main() -> int:
                 if e["kind"] == "text" and e.get("role") in {"caption", "card-title", "card-subline", "label", "quote", "attribution", "statement"}:
                     if not e.get("plate"):
                         fails.append(f"{e['id']}: text over photo without a plate")
+        # credit-zone reservation (iteration -03): a DocPage image —
+        # base box AND push-in end-state footprint — may never enter
+        # the credit rect (inflated). The layout engine enforces this
+        # at build time; this is the manifest-level mirror.
+        credit_el = next((e for e in els if e["kind"] == "credit"), None)
+        doc_el = next((e for e in els if e["kind"] == "doc"), None)
+        if credit_el and doc_el:
+            cb = credit_el["bbox"]
+            infl = {"x": cb["x"] - 8 * s, "y": cb["y"] - 8 * s,
+                    "w": cb["w"] + 16 * s, "h": cb["h"] + 16 * s}
+            if overlap(doc_el["bbox"], infl) > 0:
+                fails.append(f"{sid}: doc base box enters the credit zone")
+            zoom = doc_el.get("zoom")
+            focus = doc_el.get("focus")
+            if zoom and focus:
+                db = doc_el["bbox"]
+                fcx = db["x"] + (focus["x0"] + focus["x1"]) / 2 * db["w"]
+                fcy = db["y"] + (focus["y0"] + focus["y1"]) / 2 * db["h"]
+                foot = {"x": zoom["cx"] - (fcx - db["x"]) * zoom["z"],
+                        "y": zoom["cy"] - (fcy - db["y"]) * zoom["z"],
+                        "w": db["w"] * zoom["z"], "h": db["h"] * zoom["z"]}
+                if overlap(foot, infl) > 0:
+                    fails.append(f"{sid}: doc push-in end state enters the credit zone")
+        # statement token integrity (iteration -03 mirror of the
+        # layout/validator rule): one data word per rendered token.
+        for e in els:
+            if e["kind"] == "text" and e.get("role") == "statement" and e.get("words"):
+                tokens = (e.get("text") or "").split()
+                wlist = e["words"]
+                if len(wlist) != len(tokens) or any(w["text"] != t for w, t in zip(wlist, tokens)):
+                    fails.append(f"{e['id']}: statement words do not pair 1:1 with rendered tokens")
     print(f"manifest checks: {sum(len(sh['elements']) for sh in manifest['shots'])} elements across {len(man_shots)} shots")
 
     # ---- B) pixel probe ----

@@ -250,27 +250,30 @@ def main() -> int:
             if len(val.get("text", "")) > L["value_max_chars"]:
                 v.add(f"{sid}: value over {L['value_max_chars']} chars")
             gates = limits.get("gates") or {}
-            steps = val.get("steps")
-            if steps:
-                if len(steps) < 2:
-                    v.add(f"{sid}: value.steps needs at least 2 steps")
-                ats = [st.get("at") for st in steps]
+            if val.get("steps"):
+                v.add(f"{sid}: value.steps was removed in format v1.2 — stepped values read as a "
+                      f"broken counter; use value.anchors (continuous count)")
+            anchors = val.get("anchors")
+            if anchors:
+                if len(anchors) < 2:
+                    v.add(f"{sid}: value.anchors needs at least 2 anchors")
+                ats = [a.get("at") for a in anchors]
+                vals = [a.get("value") for a in anchors]
                 if any(a is None or not (0 <= a <= dur) for a in ats):
-                    v.add(f"{sid}: step time outside the shot: {ats}")
-                for i in range(1, len(ats)):
-                    if ats[i] is not None and ats[i - 1] is not None and \
-                            ats[i] - ats[i - 1] < gates.get("counter_step_min_hold_s", 0.6) - 1e-6:
-                        v.add(f"{sid}: counter step {i} holds {ats[i] - ats[i - 1]:.2f}s < "
-                              f"{gates.get('counter_step_min_hold_s', 0.6)}s minimum (counter flicker rule)")
-                if steps and steps[-1].get("text") != val.get("text"):
-                    v.add(f"{sid}: last counter step must equal props.value.text")
+                    v.add(f"{sid}: anchor time outside the shot: {ats}")
+                if any(not isinstance(x, (int, float)) for x in vals):
+                    v.add(f"{sid}: anchor values must be numbers: {vals}")
+                if ats == sorted(ats) and len(ats) >= 2 and \
+                        ats[-1] - ats[0] < gates.get("count_min_window_s", 1.2) - 1e-6:
+                    v.add(f"{sid}: anchored count span {ats[-1] - ats[0]:.2f}s < "
+                          f"{gates.get('count_min_window_s', 1.2)}s minimum (counter flicker rule)")
                 out = val.get("out")
                 if out is None or not (ats and out > ats[-1] and out <= dur + 1e-6):
-                    v.add(f"{sid}: stepped value out must follow the last step")
+                    v.add(f"{sid}: anchored value out must follow the last anchor")
                 elif ats:
                     need = max(lim_g["min_hold_s"], words(val.get("text", "")) / lim_g["hold_words_per_second"])
                     if out - ats[0] < need - 1e-6:
-                        v.add(f"{sid}: stepped value span {out - ats[0]:.2f}s < required {need:.2f}s (D6)")
+                        v.add(f"{sid}: anchored value span {out - ats[0]:.2f}s < required {need:.2f}s (D6)")
             else:
                 check_window(v, sid, "value", val, dur, lim_g)
                 if val.get("count"):
@@ -302,6 +305,19 @@ def main() -> int:
                 joined = " ".join(w["text"] for w in wlist)
                 if joined != st["text"]:
                     v.add(f"{sid}: kinetic words do not concatenate to the statement text")
+                # Token integrity (iteration -03): the renderer maps
+                # data words to rendered tokens by index; a multi-token
+                # entry silently shifts every later word and leaves the
+                # last token timed at 0 (B6_C3 'not.' in -02).
+                tokens = st["text"].split()
+                if len(wlist) != len(tokens):
+                    v.add(f"{sid}: kinetic words has {len(wlist)} entries for {len(tokens)} rendered "
+                          f"tokens — one entry per token, no multi-token entries")
+                else:
+                    for i, (w, t) in enumerate(zip(wlist, tokens)):
+                        if w["text"] != t:
+                            v.add(f"{sid}: kinetic words[{i}] {w['text']!r} != rendered token {t!r}")
+                            break
                 ats = [w["at"] for w in wlist]
                 if ats != sorted(ats):
                     v.add(f"{sid}: kinetic word times not non-decreasing")
@@ -355,8 +371,8 @@ def main() -> int:
             if card.get("reveal"):
                 firsts.append(card["reveal"][0])
             val = props.get("value") or {}
-            if val.get("steps"):
-                firsts.append(val["steps"][0]["at"])
+            if val.get("anchors"):
+                firsts.append(val["anchors"][0]["at"])
             elif val.get("reveal"):
                 firsts.append(val["reveal"][0])
             st = props.get("statement") or {}
