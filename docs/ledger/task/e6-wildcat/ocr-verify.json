@@ -1,0 +1,106 @@
+{
+ "B3_C3": {
+  "target": "the capital stock shall be subscribed nor until thirty per centum of such capital stock shall be paid in in legal money of the united states",
+  "match_score": 0.577,
+  "lines_matched": 3,
+  "page_median_line_h": 0.0171,
+  "matched_median_line_h": 0.0168,
+  "line_height_check": true,
+  "line_count_check": true,
+  "djvu_band_agreement": true,
+  "ocr_band": {
+   "x0": 0.113,
+   "y0": 0.15528146742567994,
+   "x1": 0.8145,
+   "y1": 0.20936116382036685
+  },
+  "verdict": "PASS (adjudicated)",
+  "adjudication": "ACCEPTED \u2014 structural battery passes (line-height, count, djvu agreement); token score 0.577 reflects Tesseract noise on 1837 type; band visually verified on the proof crop (exactly the \u00a73 subscribed/thirty-per-centum/legal-money lines)."
+ },
+ "B5_C9": {
+  "target": "actually paid in and possessed in specie thirty per centum of their capital stock but this proposition was voted down",
+  "match_score": 1.0,
+  "lines_matched": 3,
+  "page_median_line_h": 0.0165,
+  "matched_median_line_h": 0.0165,
+  "line_height_check": true,
+  "line_count_check": true,
+  "djvu_band_agreement": true,
+  "ocr_band": {
+   "x0": 0.103,
+   "y0": 0.11149936467598476,
+   "x1": 0.959,
+   "y1": 0.1616899618805591
+  },
+  "verdict": "PASS"
+ },
+ "B6_C8": {
+  "target": "the loan of specie from established corporations became an ordinary traffic and the same money set in motion a number of institutions",
+  "match_score": 0.5,
+  "lines_matched": 2,
+  "page_median_line_h": 0.0172,
+  "matched_median_line_h": 0.0194,
+  "line_height_check": true,
+  "line_count_check": true,
+  "djvu_band_agreement": true,
+  "ocr_band": {
+   "x0": 0.17,
+   "y0": 0.4474342928660826,
+   "x1": 0.8725,
+   "y1": 0.48247809762202754
+  },
+  "verdict": "PASS (adjudicated)",
+  "adjudication": "ACCEPTED \u2014 structural battery passes; token score 0.5 reflects the printed hyphenation \u201cor-dinary\u201d and merged OCR tokens; band visually verified on the proof crop (exactly the \u201cordinary traffic\u201d sentence)."
+ },
+ "B6_C9": {
+  "target": "jackson county bank held a specie certificate from h h brown co for 10000",
+  "match_score": 1.0,
+  "lines_matched": 3,
+  "page_median_line_h": 0.0175,
+  "matched_median_line_h": 0.0172,
+  "line_height_check": true,
+  "line_count_check": true,
+  "djvu_band_agreement": true,
+  "ocr_band": {
+   "x0": 0.162,
+   "y0": 0.5994993742177722,
+   "x1": 0.858,
+   "y1": 0.6567584480600751
+  },
+  "verdict": "PASS"
+ },
+ "B7_C2": {
+  "target": "there shall be three persons to be styled the bank commissioners of the state of michigan who shall be appointed by the governor",
+  "match_score": 0.609,
+  "lines_matched": 3,
+  "page_median_line_h": 0.0165,
+  "matched_median_line_h": 0.0165,
+  "line_height_check": true,
+  "line_count_check": true,
+  "djvu_band_agreement": true,
+  "ocr_band": {
+   "x0": 0.211,
+   "y0": 0.104328165374677,
+   "x1": 0.8775,
+   "y1": 0.16020671834625322
+  },
+  "verdict": "PASS"
+ },
+ "B10_C12": {
+  "target": "the notion that banks without real capital or a currency which can never be redeemed can relieve from debts or insolvency is tried and exploded",
+  "match_score": 1.0,
+  "lines_matched": 3,
+  "page_median_line_h": 0.0172,
+  "matched_median_line_h": 0.0187,
+  "line_height_check": true,
+  "line_count_check": true,
+  "djvu_band_agreement": true,
+  "ocr_band": {
+   "x0": 0.0815,
+   "y0": 0.20806861499364676,
+   "x1": 0.9415,
+   "y1": 0.2611181702668361
+  },
+  "verdict": "PASS"
+ }
+}
