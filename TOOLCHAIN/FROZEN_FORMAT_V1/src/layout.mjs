@@ -290,7 +290,7 @@ export function layoutShot(shot, env) {
       requireAsset(shot, 'MapShot');
       elements.push({ id: `${shot.shot_id}:map`, shot_id: shot.shot_id, kind: 'map', bbox: full, frames: allFrames, plate: false });
       const label = shot.props.label;
-      if (!label) throw new LimitError(`${shot.shot_id}: MapShot requires props.label`);
+      if (label) {
       const win = textWindow(shot, label, 'label');
       const fit = fitText(label.text, {
         fontKey: 'garamond700', startSize: L.label_font_px_at_1080 * s, minSize: L.label_min_font_px_at_1080 * s,
@@ -309,6 +309,7 @@ export function layoutShot(shot, env) {
         bbox: { x: round2(safe.x + padX), y: round2(safe.y + padY), w: round2(fit.width), h: round2(fit.height) },
         frames: frames(env.fps, win.rs, win.out),
       });
+      }
       if (shot.props.path) {
         const pw = shot.props.pathWindow ?? { reveal: [0, 1], out: shot.duration_s };
         elements.push({

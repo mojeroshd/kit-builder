@@ -84,6 +84,17 @@ def main() -> int:
             continue
         els = mshot["elements"]
         texts = [e for e in els if e["kind"] in TEXT_KINDS]
+        # complexity budgets on the rendered manifest (same caps the
+        # validator enforces on the shot list — defense in depth)
+        cx = limits.get("complexity") or {}
+        if cx:
+            if len(els) > cx["max_elements_per_shot"]:
+                fails.append(f"{sid}: {len(els)} rendered elements over budget {cx['max_elements_per_shot']}")
+            if len(texts) > cx["max_text_elements_per_shot"]:
+                fails.append(f"{sid}: {len(texts)} rendered text elements over budget {cx['max_text_elements_per_shot']}")
+            focal = [e for e in texts if e["kind"] == "text" and e.get("role") != "kicker"]
+            if len(focal) > cx["max_focal_text_per_shot"]:
+                fails.append(f"{sid}: {len(focal)} rendered focal text elements over budget {cx['max_focal_text_per_shot']}")
         # safe margins: nothing textual within 24px@1080 of an edge;
         # credit bottom strip is the one designed exception (>= 40px@1080).
         for e in texts:

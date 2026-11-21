@@ -68,5 +68,12 @@ export const LIMITS = {
    "quote_min_font_px_at_1080": 32
   }
  },
- "version": 1
+ "version": 1,
+ "complexity": {
+  "max_elements_per_shot": 7,
+  "max_text_elements_per_shot": 3,
+  "max_focal_text_per_shot": 2,
+  "static_first_min_complete_s": 0.3,
+  "_note": "diagram-design layout-budget adapted (2026-11-21 steer): split-don't-cram; focal = text elements excluding credit; static-first = every shot must have an instant where all its text is fully revealed together for >= static_first_min_complete_s (the final frame is complete with motion removed)."
+ }
 };

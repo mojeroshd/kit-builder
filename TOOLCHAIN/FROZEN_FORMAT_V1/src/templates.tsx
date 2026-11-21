@@ -11,7 +11,13 @@ import {
   AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig,
 } from 'remotion';
 import { layoutShot } from './layout.mjs';
+import { lerp, springAt, springTable } from './camera.mjs';
 import { FONT_CSS, GOLD, GRADE_FILTER, INK, LINE_HEIGHT, MUTED, PLATE_BG } from './theme';
+// @remotion/layout-utils is vendored with the library (vendor/@remotion/
+// layout-utils) and copied into the host project's node_modules by the
+// pilot prep step; see docs/FROZEN_FORMAT_V1.md.
+// @ts-ignore - vendored package, no bundled types resolution in host
+import { fitText as luFitText, fitTextOnNLines } from '@remotion/layout-utils';
 
 export type ShotData = {
   shot_id: string;
@@ -46,10 +52,56 @@ const box = (el: El): React.CSSProperties => ({
   position: 'absolute', left: el.bbox.x, top: el.bbox.y, width: el.bbox.w, height: el.bbox.h,
 });
 
+/* Fit-or-fail backstop (2026-11-21 steer): the deterministic PIL-metric
+ * engine in layout.mjs is the primary measurement and the one the manifest
+ * shares; @remotion/layout-utils fitText / fitTextOnNLines re-measure the
+ * same text in the browser with the actually-loaded font. If the browser
+ * says the placed size does not fit the placed box, the render throws —
+ * the E1 clipped-card defect class becomes a render error, not a finding.
+ * A font-not-loaded error skips the guard for that pass (the deterministic
+ * engine and the validator remain the gate); a measured overflow throws. */
+const FIT_META: Record<string, { family: string; weight: number; style?: string }> = {
+  playfair700: { family: 'Playfair Display', weight: 700 },
+  playfair900: { family: 'Playfair Display', weight: 900 },
+  garamond400: { family: 'EB Garamond', weight: 400 },
+  garamond400i: { family: 'EB Garamond', weight: 400, style: 'italic' },
+  garamond700: { family: 'EB Garamond', weight: 700 },
+};
+const fitCache = new Map<string, number | null>();
+function fitGuard(el: El, letterSpacingPx = 0) {
+  if (!el.fontKey || !el.fontSize || !el.text) return;
+  const meta = FIT_META[el.fontKey];
+  if (!meta) return;
+  const lines = Math.max(1, Math.round(el.bbox.h / (el.fontSize * LINE_HEIGHT[el.fontKey])));
+  const key = [el.text, el.fontKey, el.fontSize, Math.round(el.bbox.w), lines, letterSpacingPx].join('|');
+  if (!fitCache.has(key)) {
+    let got: number | null = null;
+    try {
+      const common: any = {
+        fontFamily: meta.family, fontWeight: meta.weight, validateFontIsLoaded: true,
+        letterSpacing: letterSpacingPx ? `${letterSpacingPx}px` : undefined,
+        additionalStyles: meta.style ? { fontStyle: meta.style } : undefined,
+      };
+      const r = lines <= 1
+        ? luFitText({ text: el.text, withinWidth: el.bbox.w, ...common })
+        : fitTextOnNLines({ text: el.text, maxLines: lines, maxBoxWidth: el.bbox.w, maxFontSize: el.fontSize + 60, ...common });
+      got = r.fontSize;
+    } catch {
+      got = null; // font not loaded yet / measurement unavailable: skip this pass
+    }
+    fitCache.set(key, got);
+  }
+  const got = fitCache.get(key);
+  if (got !== null && got !== undefined && got < el.fontSize - 1) {
+    throw new Error(`FIT FAIL: "${el.text}" placed at ${el.fontSize}px in a ${Math.round(el.bbox.w)}px box, browser fit says ${got.toFixed(1)}px`);
+  }
+}
+
 const TextEl: React.FC<{ el: El; color?: string; align?: string; letterSpacing?: number; shadow?: boolean }> =
   ({ el, color = INK, align = 'left', letterSpacing = 0, shadow = false }) => {
     const frame = useCurrentFrame();
     if (!el.fontKey || !el.fontSize) return null;
+    fitGuard(el, letterSpacing);
     return (
       <div style={{
         ...box(el), ...FONT_CSS[el.fontKey], fontSize: el.fontSize, color,
@@ -74,16 +126,20 @@ const PlateEl: React.FC<{ el: El; radius?: number }> = ({ el, radius = 3 }) => {
 const PhotoBg: React.FC<{ shot: ShotData; dim?: number }> = ({ shot, dim = 1 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const dur = Math.max(1, Math.round(shot.duration_s * fps));
-  const p = interpolate(frame, [0, dur], [0, 1], { easing: easeInOut, extrapolateRight: 'clamp' });
+  // Baked critically-damped spring camera (src/camera.mjs): the motion
+  // history is a precomputed table, so the drift is frame-deterministic.
+  // Only this background layer ever moves — text is never transformed.
+  const table = useMemo(() => springTable(shot.duration_s), [shot.duration_s]);
+  const p = springAt(table, frame / fps, shot.duration_s);
   const seed = [...shot.shot_id].reduce((a, c) => a + c.charCodeAt(0), 0);
-  const scale = seed % 2 === 0 ? 1.05 + 0.07 * p : 1.12 - 0.07 * p;
+  const scale = seed % 2 === 0 ? lerp(1.05, 1.12, p) : lerp(1.12, 1.05, p);
+  const tx = (seed % 2 === 0 ? 1 : -1) * (p - 0.5) * 2.2;
   if (!shot.asset) return null;
   return (
     <AbsoluteFill style={{ overflow: 'hidden', background: '#0e0d0b' }}>
       <Img src={staticFile(`img/${shot.asset.file}`)} style={{
         width: '100%', height: '100%', objectFit: 'cover',
-        transform: `scale(${scale})`,
+        transform: `translate(${tx}%, 0%) scale(${scale})`,
         filter: GRADE_FILTER.replace('0.97', String(0.97 * dim)),
       }} />
     </AbsoluteFill>
@@ -98,6 +154,7 @@ const MatteBg: React.FC = () => (
 
 const CreditEl: React.FC<{ el: El }> = ({ el }) => {
   const frame = useCurrentFrame();
+  fitGuard(el, 0.6);
   return (
     <div style={{
       ...box(el), background: 'rgba(10,11,13,0.72)', borderRadius: 2,
@@ -146,19 +203,14 @@ export const PhotoCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
   const title = pick(elements, 'text', 'card-title');
   const sub = pick(elements, 'text', 'card-subline');
   const credit = pick(elements, 'credit');
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const y = title ? interpolate(frame, [title.frames.from, title.frames.from + 8], [10, 0], {
-    easing: easeOut, extrapolateLeft: 'clamp', extrapolateRight: 'clamp',
-  }) : 0;
+  // Text is never transformed (the E1 shaking-card class): the card fades
+  // in via PlateEl/TextEl opacity only; the spring camera moves the photo.
   return (
     <AbsoluteFill>
       <PhotoBg shot={shot} />
       {plate ? <PlateEl el={plate} /> : null}
-      <div style={{ position: 'absolute', inset: 0, transform: `translateY(${y}px)` }}>
-        {title ? <TextEl el={title} shadow /> : null}
-        {sub ? <TextEl el={sub} color={MUTED} shadow /> : null}
-      </div>
+      {title ? <TextEl el={title} shadow /> : null}
+      {sub ? <TextEl el={sub} color={MUTED} shadow /> : null}
       {credit ? <CreditEl el={credit} /> : null}
     </AbsoluteFill>
   );
@@ -173,8 +225,8 @@ export const DocPage: React.FC<{ shot: ShotData }> = ({ shot }) => {
   const credit = pick(elements, 'credit');
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const dur = Math.max(1, Math.round(shot.duration_s * fps));
-  const p = interpolate(frame, [0, dur], [0, 1], { easing: easeInOut, extrapolateRight: 'clamp' });
+  const table = useMemo(() => springTable(shot.duration_s), [shot.duration_s]);
+  const p = springAt(table, frame / fps, shot.duration_s);
   const b = shot.props.band;
   return (
     <AbsoluteFill style={{ background: '#0e0d0b' }}>
@@ -213,15 +265,20 @@ export const MapShot: React.FC<{ shot: ShotData }> = ({ shot }) => {
   const credit = pick(elements, 'credit');
   const frame = useCurrentFrame();
   const { width, height, fps } = useVideoConfig();
+  const pathTable = useMemo(() => {
+    if (!pathEl) return null;
+    return springTable(Math.max(0.1, (pathEl.frames.to - pathEl.frames.from) / fps));
+  }, [pathEl, fps]);
   const pts: [number, number][] = (shot.props.path?.points ?? []).map(
     ([x, y]: [number, number]) => [x * width, y * height] as [number, number],
   );
   let pathNode: React.ReactNode = null;
   if (pathEl && pts.length > 1) {
     const total = pts.reduce((a, pt, i) => (i === 0 ? 0 : a + Math.hypot(pt[0] - pts[i - 1][0], pt[1] - pts[i - 1][1])), 0);
-    const prog = interpolate(frame, [pathEl.frames.from, pathEl.frames.to], [0, 1], {
-      easing: easeInOut, extrapolateLeft: 'clamp', extrapolateRight: 'clamp',
-    });
+    // The traveling coin follows the baked spring: it decelerates into its
+    // destination instead of arriving at constant speed.
+    const winS = Math.max(0.1, (pathEl.frames.to - pathEl.frames.from) / fps);
+    const prog = pathTable ? springAt(pathTable, (frame - pathEl.frames.from) / fps, winS) : 0;
     let walked = 0;
     let dot = pts[pts.length - 1];
     for (let i = 1; i < pts.length; i++) {
@@ -234,14 +291,29 @@ export const MapShot: React.FC<{ shot: ShotData }> = ({ shot }) => {
       walked += seg;
     }
     const d = `M ${pts.map((pt) => pt.join(' ')).join(' L ')}`;
+    const pulseFrac = ((frame % 36) + 36) % 36 / 36;
+    // Series motif: a gold coin travels the route; each documented point
+    // glows as the coin passes it.
     pathNode = (
       <svg style={{ position: 'absolute', inset: 0 }} width={width} height={height}>
         <path d={d} fill="none" stroke="rgba(201,170,115,0.35)" strokeWidth={7} strokeLinecap="round"
           strokeDasharray={total} strokeDashoffset={total * (1 - prog)} />
         <path d={d} fill="none" stroke={GOLD} strokeWidth={2.6} strokeLinecap="round"
           strokeDasharray={total} strokeDashoffset={total * (1 - prog)} />
-        <circle cx={dot[0]} cy={dot[1]} r={13} fill="rgba(201,170,115,0.30)" />
-        <circle cx={dot[0]} cy={dot[1]} r={5.5} fill={GOLD} />
+        {pts.map((pt, i) => (
+          <circle key={i} cx={pt[0]} cy={pt[1]} r={4} fill={GOLD} opacity={0.4} />
+        ))}
+        <circle cx={dot[0]} cy={dot[1]} r={15 + pulseFrac * 15} fill="none"
+          stroke="rgba(201,170,115,0.55)" strokeWidth={2} opacity={0.55 * (1 - pulseFrac)} />
+        <g>
+          <circle cx={dot[0]} cy={dot[1]} r={13} fill={GOLD} stroke="#7a5f2e" strokeWidth={2} />
+          <circle cx={dot[0]} cy={dot[1]} r={8.6} fill="none" stroke="rgba(90,64,20,0.85)" strokeWidth={1.6} />
+          <polygon
+            points="0,-4.6 1.2,-1.2 4.6,0 1.2,1.2 0,4.6 -1.2,1.2 -4.6,0 -1.2,-1.2"
+            transform={`translate(${dot[0]} ${dot[1]})`}
+            fill="#7a5f2e"
+          />
+        </g>
       </svg>
     );
   }
@@ -269,6 +341,7 @@ export const NumberCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
   const { fps } = useVideoConfig();
   let valueText = value?.text ?? '';
   const v = shot.props.value;
+  if (value) fitGuard(value);
   if (value && v?.count) {
     const m = /^(\D*)([\d,]+(?:\.\d+)?)(.*)$/.exec(v.text);
     if (m) {
@@ -319,6 +392,7 @@ export const KineticStatement: React.FC<{ shot: ShotData }> = ({ shot }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const groups: { text: string; at: number }[] = shot.props.statement?.groups ?? [];
+  if (st) fitGuard(st);
   const words = (st?.text ?? '').split(/\s+/).filter(Boolean);
   const groupOf: number[] = [];
   if (groups.length) {

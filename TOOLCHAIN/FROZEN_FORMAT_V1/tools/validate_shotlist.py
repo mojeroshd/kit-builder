@@ -5,9 +5,13 @@ and fails closed: exit 1 with every violation listed.
 Checks (docs/FROZEN_FORMAT_V1.md):
   * every shot names a known template; shot ids unique
   * narration coverage: the shots reference cue ids from the episode's
-    ASR cue timings — every cue covered exactly once; each shot's
-    [start, end) equals its cue span; shots tile the timeline with no
-    gaps or overlaps
+    ASR cue timings — every cue is covered exactly once; a cue may be
+    split across consecutive shots only when they tile its span exactly
+    (the EndCard split); shots tile the timeline with no gaps or overlaps
+  * complexity budgets (limits.complexity, diagram-design layout-budget
+    adapted): per-shot element / text-element / focal-text caps
+  * static-first contract: every shot has an instant where all its text
+    is fully revealed together (the frame is complete with motion removed)
   * assets: templates that need an image have one; the asset exists in
     the pool manifest with an identity verdict of PASS and its file
     exists on disk; no image asset is used by more than one shot
@@ -86,26 +90,37 @@ def main() -> int:
         v.add("duplicate shot_id in shot list")
 
     # ---- narration coverage + tiling ----
-    seen_cues = []
+    # A cue is covered exactly once; consecutive shots sharing a cue_id
+    # must tile the cue's span exactly (no overlap, no gap) — that is how
+    # the final cue carries its EndCard split.
+    cue_segments = {}
     prev_end = None
     for s in shots:
         cue_id = (s.get("narration") or {}).get("cue_id")
         if cue_id not in cues:
             v.add(f"{s.get('shot_id')}: unknown cue_id {cue_id}")
             continue
-        seen_cues.append(cue_id)
         cue = cues[cue_id]
-        if abs(s["start"] - cue["span_start"]) > 0.02 or abs(s["end"] - cue["span_end"]) > 0.02:
-            v.add(f"{s['shot_id']}: [start,end) != cue span [{cue['span_start']}, {cue['span_end']})")
+        if s["start"] < cue["span_start"] - 0.02 or s["end"] > cue["span_end"] + 0.02:
+            v.add(f"{s['shot_id']}: shot [{s['start']}, {s['end']}) lies outside cue span "
+                  f"[{cue['span_start']}, {cue['span_end']})")
+        cue_segments.setdefault(cue_id, []).append((s["start"], s["end"]))
         if prev_end is not None and abs(s["start"] - prev_end) > 0.02:
             v.add(f"{s['shot_id']}: timeline gap/overlap — starts {s['start']} after previous end {prev_end}")
         prev_end = s["end"]
         if abs(s["duration_s"] - (s["end"] - s["start"])) > 0.02:
             v.add(f"{s['shot_id']}: duration_s != end-start")
-    if sorted(seen_cues) != sorted(cues.keys()):
-        missing = sorted(set(cues) - set(seen_cues))
-        dup = sorted({c for c in seen_cues if seen_cues.count(c) > 1})
-        v.add(f"narration coverage broken: missing={missing[:6]} duplicated={dup[:6]}")
+    for cue_id, cue in cues.items():
+        segs = sorted(cue_segments.get(cue_id, []))
+        if not segs:
+            v.add(f"narration coverage broken: cue {cue_id} is not covered by any shot")
+            continue
+        tiles = (abs(segs[0][0] - cue["span_start"]) <= 0.02
+                 and abs(segs[-1][1] - cue["span_end"]) <= 0.02
+                 and all(abs(segs[i][1] - segs[i + 1][0]) <= 0.02 for i in range(len(segs) - 1)))
+        if not tiles:
+            v.add(f"narration coverage broken: cue {cue_id} segments {segs} do not tile "
+                  f"[{cue['span_start']}, {cue['span_end']}) exactly")
 
     # ---- per-shot template / asset / text checks ----
     used_assets = {}
@@ -160,10 +175,11 @@ def main() -> int:
                 if not (0 <= band["x0"] < band["x1"] <= 1 and 0 <= band["y0"] < band["y1"] <= 1):
                     v.add(f"{sid}: band geometry outside image or degenerate")
         elif tpl == "MapShot":
-            label = props.get("label") or {}
-            if len(label.get("text", "")) > L["label_max_chars"]:
-                v.add(f"{sid}: map label over {L['label_max_chars']} chars")
-            check_window(v, sid, "label", label, dur, lim_g)
+            label = props.get("label")
+            if label:
+                if len(label.get("text", "")) > L["label_max_chars"]:
+                    v.add(f"{sid}: map label over {L['label_max_chars']} chars")
+                check_window(v, sid, "label", label, dur, lim_g)
         elif tpl == "NumberCard":
             val = props.get("value") or {}
             if len(val.get("text", "")) > L["value_max_chars"]:
@@ -207,6 +223,74 @@ def main() -> int:
             if len(card.get("subline", "")) > L["subline_max_chars"]:
                 v.add(f"{sid}: endcard subline over {L['subline_max_chars']} chars")
             check_window(v, sid, "endcard", {"text": card.get("title", ""), "reveal": card.get("reveal"), "out": card.get("out")}, dur, lim_g)
+
+        # ---- complexity budgets + static-first contract ----
+        cx = limits.get("complexity") or {}
+        if cx:
+            has_credit = 1 if s.get("credit") else 0
+            texts = 0
+            plates = 0
+            extras = 0
+            windows = []
+
+            def _w(prop, reveal_end=None):
+                if prop and prop.get("reveal") and prop.get("out") is not None:
+                    windows.append((reveal_end if reveal_end is not None else prop["reveal"][1], prop["out"]))
+
+            if tpl == "PhotoFull":
+                if props.get("caption"):
+                    texts += 1; plates += 1; _w(props["caption"])
+            elif tpl == "PhotoCard":
+                card = props.get("card") or {}
+                texts += 1 + (1 if card.get("subline") else 0); plates += 1
+                _w({"reveal": card.get("reveal"), "out": card.get("out")})
+            elif tpl == "DocPage":
+                if props.get("caption"):
+                    texts += 1; plates += 1; _w(props["caption"])
+                if props.get("band"):
+                    extras += 1
+            elif tpl == "MapShot":
+                if props.get("label"):
+                    texts += 1; plates += 1; _w(props["label"])
+                if props.get("path"):
+                    extras += 1
+            elif tpl == "NumberCard":
+                texts += 1; _w(props.get("value"))
+                if props.get("label"):
+                    texts += 1; _w(props["label"])
+            elif tpl == "QuoteCard":
+                texts += 1 + (1 if props.get("attribution") else 0)
+                if asset_id:
+                    plates += 1
+                _w(props.get("quote"))
+            elif tpl == "KineticStatement":
+                st = props.get("statement") or {}
+                texts += 1
+                if asset_id:
+                    plates += 1
+                if st.get("groups"):
+                    _w(st, reveal_end=max(g["at"] for g in st["groups"]) + 0.3)
+                else:
+                    _w(st)
+            elif tpl == "EndCard":
+                card = props.get("card") or {}
+                texts += 2 + (1 if card.get("subline") else 0)
+                _w({"reveal": card.get("reveal"), "out": card.get("out")})
+            total = 1 + plates + texts + extras + has_credit
+            text_total = texts + has_credit
+            focal = texts - (1 if tpl == "EndCard" else 0)  # the fixed NEXT kicker is not focal content
+            if total > cx["max_elements_per_shot"]:
+                v.add(f"{sid}: complexity — {total} elements over budget {cx['max_elements_per_shot']} (split, don't cram)")
+            if text_total > cx["max_text_elements_per_shot"]:
+                v.add(f"{sid}: complexity — {text_total} text elements over budget {cx['max_text_elements_per_shot']}")
+            if focal > cx["max_focal_text_per_shot"]:
+                v.add(f"{sid}: complexity — {focal} focal text elements over budget {cx['max_focal_text_per_shot']}")
+            if windows:
+                complete_at = max(w[0] for w in windows)
+                gone_at = min(w[1] for w in windows)
+                if complete_at > gone_at - cx["static_first_min_complete_s"]:
+                    v.add(f"{sid}: static-first — no instant where all text is fully revealed together "
+                          f"(complete at {complete_at:.2f}s, first exit {gone_at:.2f}s)")
     if endcards > 1:
         v.add("more than one EndCard")
 
