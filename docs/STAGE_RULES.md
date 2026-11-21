@@ -56,7 +56,7 @@ HTTP 401/403/429 provider error and report the verbatim message
 
 ## Voice (state stage: voice)
 
-- V1 — Synthesize the locked narration in at most two synthesis requests in total; never retry automatically. [machine] Source: docs/RULES.md [K06]; docs/CHANNEL.md; docs/DECISIONS.md, 2026-11-19 (E3 Gate 3 audio plan); TOOLCHAIN/RULES/owner-audio.md.
+- V1 — Synthesize the locked narration in at most two planned main synthesis requests (the record's `checks.synthesis_requests`: the main-take count, present and ≤ 2); never retry automatically. Count repairs of acoustically proven defects (sentence/fragment splices) separately in `checks.repair_requests` (present, ≥ 0); when it is above 0, the record must carry `checks.repair_log` referencing the voice record file where each repair is logged with its defect proof and post-repair verification. [machine] Source: docs/RULES.md [K06]; docs/CHANNEL.md; docs/DECISIONS.md, 2026-11-19 (E3 Gate 3 audio plan); docs/DECISIONS.md, 2026-11-20 ([K06] counting ruling); TOOLCHAIN/RULES/owner-audio.md.
 - V2 — Deliver the whole episode in one flat, consistent voice style (a single style, or none); never vary style per section; allow only minimal inline bracket tags on individual words or sentences. [attestation] Source: docs/DECISIONS.md, 2026-11-20 (voice direction reversed); docs/LESSONS.md, L359.
 - V3 — Use Gemini TTS with the channel voice (Charon) and `groq_whisper` alignment as the default route; use owner-manual audio only as an explicit alternative, never as an automatic fallback. [attestation] Source: docs/RULES.md [K07]; TOOLCHAIN/RULES/owner-audio.md.
 - V4 — Bind the audio plan to the Text Lock receipt and to the request caps in code before any synthesis runs. [attestation] Source: docs/RULES.md [K06].

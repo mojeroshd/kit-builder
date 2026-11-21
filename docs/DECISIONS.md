@@ -1054,3 +1054,22 @@ Scope and effect:
 Tests: `scripts/test_episode_state.py` 26/26 (twelve new stage-rule tests, including the real legacy records and the document/code drift check); `TOOLCHAIN/tests/test_rules_docs.py` 12/12 (the new document is registered in its classification map). Task ledger: `docs/ledger/task/stage-rules-consolidation.md`.
 
 Relation to earlier entries: this executes the remedy half of L360 and of the read-first entry above. It changes no rule's content — the caps, gates and standards are exactly the ones already standing; it changes where the operational copy lives and what checks it (the gate, not memory).
+
+## 2026-11-20 — [K06] counting ruling: the cap counts planned main takes; proven-defect repairs counted separately
+
+Source: owner approval in the main Muse on 2026-11-20 (America/Chicago), given in reply to the E1 voice-stage conflict report. The E1 voice run followed its recorded plan exactly — two main synthesis requests, one flat style — but the two mains carried six genuine, acoustically proven defects: "dollars" dropped after "billion" four times (the deterministic drop already met in E6), "prices" read as "crisis", and "brokers" read as "broker". Each defect was proven on the audio before any repair (token-span and frication evidence, in the episode's voice record), then fixed with a sentence- or fragment-level splice: seven repair generations in total, each verified after splicing, all logged. The gate's first reading of [K06] counted every generation against the cap of two, so the honest count (2 mains + 7 repairs) blocked sealing. The agent did not seal, did not declare a false count, and recorded the conflict at the end of the episode's voice.md. Exact owner reply:
+
+> تایید
+
+("Confirmed" — approving the proposed definition: the [K06] cap counts the planned main takes only; repairs of proven defects are counted separately.)
+
+Scope and effect:
+
+- **The counting definition.** [K06]'s cap counts the planned MAIN narration takes only. Repairs of acoustically PROVEN defects — sentence/fragment splices at pre-planned cut points, the repair route [K22] and checklist V6 already prescribe — are allowed and counted separately as repair requests. Every repair must be logged with its defect proof and its post-repair verification. Unproven or convenience re-generations remain forbidden, and the no-automatic-retry half of [K06] stands unchanged. This defines the count; it does not raise the cap — a third main take is as forbidden as before.
+- **Checklist amended — `docs/STAGE_RULES.md`.** The V1 line now states the machine rule in the amended form: `checks.synthesis_requests` is the planned main-take count (present, ≤ 2); `checks.repair_requests` is present (≥ 0); when repairs occurred, `checks.repair_log` references the voice record file holding each repair's proof and verification. No other checklist line changes.
+- **Gate amended — the episode-state machinery.** `stage_rule_errors` enforces the amended V1 on rules-bound records and fails closed: a missing count fails; main takes above two fail; repairs above zero without the repair-log reference fail. The CLI gains `--repair-requests` and `--repair-log`. Records without the stage-rules marker keep the old behavior exactly — grandfathered, existence and integrity only.
+- **First application.** The E1 voice stage is sealed under the amended machinery with `synthesis_requests` = 2, `repair_requests` = 7 and the repair log referenced (the episode's voice.md and its synthesis journal). The conflict statement in voice.md stays as written — history is not rewritten; a resolution note citing this entry is appended to it.
+
+Tests: `scripts/test_episode_state.py` 30/30 (four new: mains 2 + repairs 7 + log reference passes and verifies; mains 3 fail even with repairs logged; repairs without the log reference fail; a missing repair count fails — and the real E3/E4/E5 legacy records still verify every transition); `TOOLCHAIN/tests/test_rules_docs.py` 12/12. Task ledger: `docs/ledger/task/k06-counting-ruling.md`.
+
+Relation to earlier entries: this refines the enforcement half of the stage-rules consolidation entry above, whose first implementation counted raw generations; the owner's ruling defines what the count means. It also puts into gate form what the owner's same-day voice-chunking correction already prescribed in prose: build the narration in at most two parts, and keep sentence-level splices for fixes.
