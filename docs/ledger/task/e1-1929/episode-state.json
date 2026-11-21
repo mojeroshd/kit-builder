@@ -23,6 +23,63 @@
       "recorded_by": "Agent (E1, owner full autonomy)",
       "sha256": "ac6a0fd22d6e018bed06d84e5ae40447ceac5747c60e52fbbd2a23a674aceb6e"
     },
+    "scene_sample": {
+      "artifact": "scene-sample-record.json",
+      "attestations": [
+        {
+          "rule": "D1",
+          "status": "done"
+        },
+        {
+          "rule": "D2",
+          "status": "done"
+        },
+        {
+          "rule": "D3",
+          "status": "done"
+        },
+        {
+          "rule": "D4",
+          "status": "done"
+        },
+        {
+          "rule": "D5",
+          "status": "done"
+        },
+        {
+          "rule": "D6",
+          "status": "done"
+        },
+        {
+          "rule": "D7",
+          "status": "done"
+        },
+        {
+          "rule": "D8",
+          "status": "done"
+        },
+        {
+          "rule": "D9",
+          "status": "done"
+        },
+        {
+          "rule": "D10",
+          "status": "done"
+        },
+        {
+          "rule": "D11",
+          "status": "done"
+        },
+        {
+          "reason": "Samples follow the established E6 segment pattern instead of three 20-second beginning/middle/end samples: cold open 33.4 s, ledger hero 45.1 s, mechanism 39.1 s at 960x540, plus a 31.3 s ProofDoc band-proof composition and 1080p stills for text readability. The complete episode set (94 shots, full pool, all design audits) is staged in this packet at sample time, and the full stage test set (design + sample text-hold, collision, timing, SFX discipline and levels, OCR highlight battery, muted-viewing checklist, final-file frame-count verification) was run on the samples before review.",
+          "rule": "D12",
+          "status": "na"
+        }
+      ],
+      "date": "2026-11-20",
+      "recorded_by": "Agent (E1 samples fix run -02)",
+      "sha256": "899ca0633555712eb9bade862e1269daadb8df9ccf8aee8fe19265f9e9896296"
+    },
     "text_lock": {
       "artifact": "narration.md",
       "attestations": [
@@ -104,14 +161,12 @@
         }
       ],
       "checks": {
-        "repair_log": "voice.md; journal: runtime/e1/voice/tts-journal.jsonl",
-        "repair_requests": 7,
         "synthesis_requests": 2
       },
       "date": "2026-11-20",
-      "recorded_by": "Agent (E1, owner full autonomy)",
-      "sha256": "9c475e43add03e23fccdaf252e4bdc688553e02aab6d03a35b3d6a8d6e186f49"
+      "recorded_by": "Agent (E1 samples fix run -02)",
+      "sha256": "aed252633002c64bb6ed252b6e413b9b811d34fbee16960f186082c3fccbae88"
     }
   },
-  "state_sha256": "4fa4fc4d7f13eb3ac03538ea9b048a2ba9f891a14671a44c58a4e91362d41197"
+  "state_sha256": "a40485a1e0f25339ea67dff81f568d4adbc7523bb8e3ad44a6932490ca39c2f6"
 }

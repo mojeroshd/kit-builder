@@ -185,3 +185,31 @@ The voice stage is therefore recorded under the amended counting:
 file and the journal. The conflict statement above stands exactly
 as written — it was true under the reading then in force, and
 history is not rewritten.
+
+---
+
+## Addendum — A2 join correction (samples fix run -02, 2026-11-20)
+
+After the owner's review of samples -01 (glued words at repair joins),
+every repair join was measured acoustically against the master's own
+pause distribution. Five joins were unnaturally tight (R1a, R3a, R4a,
+R6a at ≈ 0 ms clean gap; R5a at 50 ms for a sentence join), R2a was low
+and R3b high. The joins were re-spaced with slices of the master's own
+floor (never digital silence, never added noise) — inserts +100/+60/
++100/+100/+400/+100 ms and one −75 ms pause trim — per
+`runtime/e1/voice/joinfix.py` and `correction-record.json` (which also
+records the caught-and-discarded first attempt).
+
+- **Sealed master (unchanged, preserved as `narration_master_sealed.wav`):**
+  SHA-256 `0f4f87a661695f9d23af5455cfbebbd2746ef59bab524a7022a9e8e488843812`, 581.97 s.
+- **Corrected master (the working master from this date):**
+  SHA-256 `e35b5e5c30ad71173d568345eb264fa5cf484fd47a0792e482303ee2bcd7c810`, 582.7575 s.
+- No new synthesis was performed: `synthesis_requests` remains 2,
+  `repair_requests` remains 7. The correction edited only inter-word
+  spacing in the assembled master.
+- Verification: join-gap table (`join-qc-corrected.json`) — all
+  sentence joins inside the calibrated 390–590 ms band; full-master ASR
+  re-adjudication (`asr-adjudication-corrected.json`) — **zero genuine
+  deviations**, strict coverage 92.12%. All cue timings were
+  re-conformed from the corrected master and the -02 samples re-cut
+  from it.

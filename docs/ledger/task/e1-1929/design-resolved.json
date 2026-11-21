@@ -1,0 +1,4289 @@
+{
+ "shots": [
+  {
+   "id": "B1_C1",
+   "beat": 1,
+   "sents": [
+    [
+     "B1_S1",
+     "to",
+     "history:"
+    ]
+   ],
+   "treat": "photo",
+   "recipe": "amount reveal",
+   "asset": "floor-crowd",
+   "plate": "depthflow-moderate",
+   "sound": [
+    "ticker-v1 (tape stream starts, visible: ticker machine in frame next shot; clatter tied to the tape)"
+   ],
+   "notes": "HERO 1a. DepthFlow plate on the floor photograph; slow push.",
+   "start": 0.0,
+   "end": 8.5,
+   "dur": 8.5,
+   "elements": [
+    {
+     "text": "TUESDAY, OCTOBER 29, 1929",
+     "kind": "dateline",
+     "anchor": [
+      "B1_S1",
+      "Tuesday,"
+     ],
+     "reveal": 0.42,
+     "words": 4,
+     "need": 1.6,
+     "zone": "top",
+     "persist": false,
+     "hold": 8.08
+    }
+   ]
+  },
+  {
+   "id": "B1_C2",
+   "beat": 1,
+   "sents": [
+    [
+     "B1_S1",
+     "from",
+     "history:"
+    ]
+   ],
+   "treat": "data",
+   "recipe": "amount reveal",
+   "asset": null,
+   "sound": [
+    "ticker-v2 (clatter swells under the counter)"
+   ],
+   "notes": "HERO 1b. Counter rolls with the spoken number over the dark plate; shares figure is C10 (16.4M, displayed at source precision).",
+   "start": 8.5,
+   "end": 9.78,
+   "dur": 1.28,
+   "elements": [
+    {
+     "text": "16.4 MILLION SHARES",
+     "kind": "counter",
+     "anchor": [
+      "B1_S1",
+      "16"
+     ],
+     "persist": true,
+     "reveal": 8.68,
+     "words": 3,
+     "need": 1.2,
+     "zone": "center",
+     "hold": 9.72
+    },
+    {
+     "text": "A ONE-DAY RECORD",
+     "kind": "card",
+     "anchor": [
+      "B1_S1",
+      "million."
+     ],
+     "persist": true,
+     "reveal": 9.28,
+     "words": 3,
+     "need": 1.2,
+     "zone": "lower",
+     "hold": 9.12
+    }
+   ]
+  },
+  {
+   "id": "B1_C3",
+   "beat": 1,
+   "sents": [
+    [
+     "B1_S2"
+    ]
+   ],
+   "treat": "photo",
+   "recipe": "document quote",
+   "asset": "ticker-machine",
+   "sound": [
+    "ticker-v3 (clatter, slowing, sparse)"
+   ],
+   "notes": "Ticker machine photo, macro push; paper tape leads the eye.",
+   "start": 10.62,
+   "end": 17.32,
+   "dur": 6.7,
+   "elements": [
+    {
+     "text": "THE TICKER RAN HOURS BEHIND",
+     "kind": "card",
+     "anchor": [
+      "B1_S2",
+      "behind"
+     ],
+     "reveal": 13.22,
+     "words": 5,
+     "need": 2.0,
+     "zone": "lower",
+     "persist": false,
+     "hold": 5.18
+    },
+    {
+     "text": "STILL PRINTING AT 7:45 PM",
+     "kind": "card",
+     "anchor": [
+      "B1_S2",
+      "eight"
+     ],
+     "zone": "upper",
+     "persist": true,
+     "reveal": 16.34,
+     "words": 5,
+     "need": 2.0,
+     "hold": 9.44
+    }
+   ]
+  },
+  {
+   "id": "B1_C4",
+   "beat": 1,
+   "sents": [
+    [
+     "B1_S3"
+    ],
+    [
+     "B1_S4"
+    ]
+   ],
+   "treat": "data",
+   "recipe": "ledger compare",
+   "asset": null,
+   "sound": [
+    "stamp-v1 (first card)",
+    "stamp-v2 (second card)"
+   ],
+   "notes": "Two ledger day-cards slam in sequence, muted red. Anchors C10.",
+   "start": 18.4,
+   "end": 24.92,
+   "dur": 6.52,
+   "elements": [
+    {
+     "text": "MONDAY \u2014 DOWN NEARLY 13%",
+     "kind": "card",
+     "anchor": [
+      "B1_S3",
+      "13"
+     ],
+     "reveal": 20.98,
+     "words": 4,
+     "need": 1.6,
+     "zone": "lower",
+     "persist": false,
+     "hold": 4.8
+    },
+    {
+     "text": "TUESDAY \u2014 NEARLY 12% MORE",
+     "kind": "card",
+     "anchor": [
+      "B1_S4",
+      "12"
+     ],
+     "zone": "right",
+     "persist": true,
+     "reveal": 23.74,
+     "words": 4,
+     "need": 1.6,
+     "hold": 9.7
+    }
+   ]
+  },
+  {
+   "id": "B1_C5",
+   "beat": 1,
+   "sents": [
+    [
+     "B1_S5"
+    ]
+   ],
+   "treat": "doc",
+   "recipe": "document quote",
+   "asset": "newspaper-star",
+   "sound": [
+    "paper-v1 (page settle)"
+   ],
+   "notes": "Evening Star front page, Oct 30 1929 (LOC). Headline WALL STREET PANIC AT END is the paper\u2019s own; no band (headline is not body text; narration quotes no line).",
+   "start": 25.78,
+   "end": 33.06,
+   "dur": 7.28,
+   "elements": [
+    {
+     "text": "WHERE DID ALL THE MONEY GO?",
+     "kind": "kinetic",
+     "anchor": [
+      "B1_S5",
+      "Where"
+     ],
+     "zone": "upper",
+     "persist": true,
+     "reveal": 31.54,
+     "words": 6,
+     "need": 2.4,
+     "hold": 11.1
+    }
+   ]
+  },
+  {
+   "id": "B1_C6",
+   "beat": 1,
+   "sents": [
+    [
+     "B1_S6"
+    ],
+    [
+     "B1_S7",
+     "to",
+     "table:"
+    ]
+   ],
+   "treat": "typo",
+   "recipe": "claim stack",
+   "asset": "plate-dark",
+   "sound": [
+    "bed shift: motif fragment"
+   ],
+   "notes": "Kinetic line over the dark counter plate.",
+   "start": 33.44,
+   "end": 42.64,
+   "dur": 9.2,
+   "elements": [
+    {
+     "text": "THREE QUESTIONS WEARING ONE COAT",
+     "kind": "kinetic",
+     "anchor": [
+      "B1_S6",
+      "three"
+     ],
+     "reveal": 35.98,
+     "words": 5,
+     "need": 2.0,
+     "zone": "center",
+     "persist": false,
+     "hold": 6.66
+    }
+   ]
+  },
+  {
+   "id": "B1_C7",
+   "beat": 1,
+   "sents": [
+    [
+     "B1_S7",
+     "from",
+     "table:"
+    ]
+   ],
+   "treat": "mech",
+   "recipe": "claim stack",
+   "asset": null,
+   "mech": "three-piles-intro",
+   "sound": [
+    "clink-v1 (pile 1)",
+    "clink-v2 (pile 2)",
+    "paper-v2 (pile 3)"
+   ],
+   "notes": "Three labeled piles build on the ledger table in spoken order. Schematic objects; no quantities yet (values arrive in B2/B6/B8).",
+   "start": 42.64,
+   "end": 47.42,
+   "dur": 4.78,
+   "elements": [
+    {
+     "text": "THE PRICES",
+     "kind": "label",
+     "anchor": [
+      "B1_S7",
+      "prices"
+     ],
+     "reveal": 42.86,
+     "words": 2,
+     "need": 1.2,
+     "zone": "lower",
+     "persist": false,
+     "hold": 5.5
+    },
+    {
+     "text": "THE LOANS",
+     "kind": "label",
+     "anchor": [
+      "B1_S7",
+      "loans"
+     ],
+     "reveal": 44.26,
+     "words": 2,
+     "need": 1.2,
+     "zone": "lower",
+     "persist": false,
+     "hold": 4.1
+    },
+    {
+     "text": "THE DEPOSITS",
+     "kind": "label",
+     "anchor": [
+      "B1_S7",
+      "deposits"
+     ],
+     "reveal": 45.94,
+     "words": 2,
+     "need": 1.2,
+     "zone": "lower",
+     "persist": false,
+     "hold": 2.42
+    }
+   ]
+  },
+  {
+   "id": "B1_C8",
+   "beat": 1,
+   "sents": [
+    [
+     "B1_S8"
+    ],
+    [
+     "B1_S9"
+    ]
+   ],
+   "treat": "typo",
+   "recipe": "claim stack",
+   "asset": "plate-ledger",
+   "sound": [
+    "motif (two-note gold, channel signature)"
+   ],
+   "notes": "Blank ledger plate (atmosphere, text-free art); the words land on the page.",
+   "start": 48.36,
+   "end": 53.56,
+   "dur": 5.2,
+   "elements": [
+    {
+     "text": "FOLLOW EACH PILE SEPARATELY",
+     "kind": "kinetic",
+     "anchor": [
+      "B1_S8",
+      "Follow"
+     ],
+     "reveal": 48.36,
+     "words": 4,
+     "need": 1.6,
+     "zone": "center",
+     "persist": false,
+     "hold": 5.66
+    },
+    {
+     "text": "IT BECOMES A LEDGER.",
+     "kind": "kinetic",
+     "anchor": [
+      "B1_S9",
+      "becomes"
+     ],
+     "persist": true,
+     "reveal": 52.16,
+     "words": 4,
+     "need": 1.6,
+     "zone": "center",
+     "hold": 3.42
+    }
+   ]
+  },
+  {
+   "id": "B2_C1",
+   "beat": 2,
+   "sents": [
+    [
+     "B2_S1"
+    ]
+   ],
+   "treat": "mapflow",
+   "recipe": "map route",
+   "asset": "us-map-a",
+   "sound": [
+    "whoosh-v1 (camera travel into the map)"
+   ],
+   "notes": "SERIES MOTIF: the returning period US map; camera travels to New York, the money center lights gold.",
+   "start": 54.02,
+   "end": 54.92,
+   "dur": 0.9,
+   "elements": [
+    {
+     "text": "PILE ONE \u2014 THE PRICES",
+     "kind": "card",
+     "anchor": [
+      "B2_S1",
+      "prices."
+     ],
+     "persist": true,
+     "reveal": 54.46,
+     "words": 4,
+     "need": 1.6,
+     "zone": "lower",
+     "hold": 4.9
+    }
+   ]
+  },
+  {
+   "id": "B2_C2",
+   "beat": 2,
+   "sents": [
+    [
+     "B2_S2",
+     "to",
+     "63"
+    ]
+   ],
+   "treat": "data",
+   "recipe": "amount reveal",
+   "asset": null,
+   "sound": [
+    "tick-v1 (line drawing)"
+   ],
+   "notes": "Dow line begins at the documented 63 anchor (C02). Line between anchors is drawn plain; anchors are the data.",
+   "start": 55.58,
+   "end": 59.36,
+   "dur": 3.78,
+   "elements": [
+    {
+     "text": "63 \u2014 AUGUST 1921",
+     "kind": "label",
+     "anchor": [
+      "B2_S2",
+      "63"
+     ],
+     "persist": true,
+     "reveal": 58.8,
+     "words": 3,
+     "need": 1.2,
+     "zone": "lower",
+     "hold": 7.48
+    }
+   ]
+  },
+  {
+   "id": "B2_C3",
+   "beat": 2,
+   "sents": [
+    [
+     "B2_S2",
+     "from",
+     "63"
+    ]
+   ],
+   "treat": "data",
+   "recipe": "amount reveal",
+   "asset": null,
+   "sound": [
+    "tick-v2",
+    "riser-v1 (peak)"
+   ],
+   "notes": "Line reaches the documented 381.17 peak anchor; display rounds to 381 as the source chart does (C02).",
+   "start": 59.36,
+   "end": 65.46,
+   "dur": 6.1,
+   "elements": [
+    {
+     "text": "381 \u2014 SEPTEMBER 3, 1929",
+     "kind": "label",
+     "anchor": [
+      "B2_S2",
+      "381"
+     ],
+     "zone": "upper",
+     "reveal": 61.34,
+     "words": 4,
+     "need": 1.6,
+     "persist": false,
+     "hold": 4.94
+    },
+    {
+     "text": "SIXFOLD IN EIGHT YEARS",
+     "kind": "card",
+     "anchor": [
+      "B2_S2",
+      "381"
+     ],
+     "reveal": 61.34,
+     "words": 4,
+     "need": 1.6,
+     "zone": "lower",
+     "persist": false,
+     "hold": 4.94
+    }
+   ]
+  },
+  {
+   "id": "B2_C4",
+   "beat": 2,
+   "sents": [
+    [
+     "B2_S3"
+    ],
+    [
+     "B2_S4"
+    ]
+   ],
+   "treat": "typo",
+   "recipe": "claim stack",
+   "asset": "plate-dark",
+   "sound": [
+    "bed: low pulse enters"
+   ],
+   "notes": "Kinetic slam over the dark plate.",
+   "start": 66.28,
+   "end": 69.62,
+   "dur": 3.34,
+   "elements": [
+    {
+     "text": "YOU DID NOT NEED THE MONEY.",
+     "kind": "kinetic",
+     "anchor": [
+      "B2_S4",
+      "You"
+     ],
+     "persist": true,
+     "reveal": 68.12,
+     "words": 6,
+     "need": 2.4,
+     "zone": "center",
+     "hold": 8.51
+    }
+   ]
+  },
+  {
+   "id": "B2_C5",
+   "beat": 2,
+   "sents": [
+    [
+     "B2_S5",
+     "to",
+     "collateral."
+    ]
+   ],
+   "treat": "mech",
+   "recipe": "money flow",
+   "asset": null,
+   "mech": "margin-build",
+   "sound": [
+    "clink-v3 (own coin)",
+    "paper-v3 (loan slip)"
+   ],
+   "notes": "MECHANISM (Pattern 6 build): one purchase assembled \u2014 gold $10 base, ivory $90 loan slip, $100 stock certificate object on top. Typical 10% per C03 (displayed as the typical case).",
+   "start": 69.74,
+   "end": 76.63,
+   "dur": 6.89,
+   "elements": [
+    {
+     "text": "$100 OF STOCK",
+     "kind": "label",
+     "anchor": [
+      "B2_S5",
+      "price"
+     ],
+     "zone": "upper",
+     "reveal": 71.74,
+     "words": 3,
+     "need": 1.2,
+     "persist": false,
+     "hold": 4.89
+    },
+    {
+     "text": "$10 YOUR OWN",
+     "kind": "label",
+     "anchor": [
+      "B2_S5",
+      "10"
+     ],
+     "zone": "lower",
+     "reveal": 70.92,
+     "words": 3,
+     "need": 1.2,
+     "persist": false,
+     "hold": 5.71
+    },
+    {
+     "text": "$90 BORROWED",
+     "kind": "label",
+     "anchor": [
+      "B2_S5",
+      "borrowed"
+     ],
+     "zone": "bottom",
+     "reveal": 72.44,
+     "words": 2,
+     "need": 1.2,
+     "persist": false,
+     "hold": 4.19
+    }
+   ]
+  },
+  {
+   "id": "B2_C6",
+   "beat": 2,
+   "sents": [
+    [
+     "B2_S5",
+     "from",
+     "collateral."
+    ],
+    [
+     "B2_S6",
+     "to",
+     "own"
+    ]
+   ],
+   "treat": "typo",
+   "recipe": "claim stack",
+   "asset": "plate-dark",
+   "sound": [
+    "tick-v3 (tag tie-on)"
+   ],
+   "notes": "Collateral tag ties to the stock object (object continuity from B2_C5).",
+   "start": 76.63,
+   "end": 79.95,
+   "dur": 3.32,
+   "elements": [
+    {
+     "text": "THE STOCK ITSELF WAS THE COLLATERAL",
+     "kind": "card",
+     "anchor": [
+      "B2_S5",
+      "collateral."
+     ],
+     "reveal": 75.37,
+     "words": 6,
+     "need": 2.4,
+     "zone": "lower",
+     "persist": false,
+     "hold": 4.58
+    }
+   ]
+  },
+  {
+   "id": "B2_C7",
+   "beat": 2,
+   "sents": [
+    [
+     "B2_S6",
+     "from",
+     "own"
+    ]
+   ],
+   "treat": "photo",
+   "recipe": "amount reveal",
+   "asset": "certificate",
+   "sound": [
+    "paper-v1"
+   ],
+   "notes": "Period stock certificate photograph, slow push.",
+   "start": 79.95,
+   "end": 83.75,
+   "dur": 3.8,
+   "elements": [
+    {
+     "text": "AS LONG AS PRICES ROSE, THE LOAN FELT FREE",
+     "kind": "card",
+     "anchor": [
+      "B2_S6",
+      "rose,"
+     ],
+     "persist": true,
+     "reveal": 81.07,
+     "words": 9,
+     "need": 3.6,
+     "zone": "lower",
+     "hold": 11.6
+    }
+   ]
+  },
+  {
+   "id": "B2_C8",
+   "beat": 2,
+   "sents": [
+    [
+     "B2_S7"
+    ]
+   ],
+   "treat": "data",
+   "recipe": "amount reveal",
+   "asset": "skyline",
+   "sound": [
+    "riser-v2 (mountain)"
+   ],
+   "notes": "Amount reveal over the 1929 skyline. Estimated certainty (C04): \u2248 + soft band styling per the data contract.",
+   "start": 83.75,
+   "end": 91.47,
+   "dur": 7.72,
+   "elements": [
+    {
+     "text": "THE WHOLE MARKET \u2014 RESEARCHERS\u2019 ESTIMATE",
+     "kind": "card",
+     "anchor": [
+      "B2_S7",
+      "estimate,"
+     ],
+     "zone": "upper",
+     "reveal": 86.71,
+     "words": 5,
+     "need": 2.0,
+     "persist": false,
+     "hold": 5.96
+    },
+    {
+     "text": "\u2248 $126 BILLION",
+     "kind": "counter",
+     "anchor": [
+      "B2_S7",
+      "126"
+     ],
+     "reveal": 89.29,
+     "words": 2,
+     "need": 1.2,
+     "zone": "center",
+     "persist": false,
+     "hold": 3.38
+    }
+   ]
+  },
+  {
+   "id": "B2_C9",
+   "beat": 2,
+   "sents": [
+    [
+     "B2_S8"
+    ]
+   ],
+   "treat": "data",
+   "recipe": "amount reveal",
+   "asset": null,
+   "sound": [
+    "clink-v2 (gold base pour)"
+   ],
+   "notes": "The gold base bar forms under the price mountain silhouette. Estimated certainty (C04).",
+   "start": 92.67,
+   "end": 101.23,
+   "dur": 8.56,
+   "elements": [
+    {
+     "text": "MARGIN LOANS \u2014 REAL BORROWED CASH",
+     "kind": "card",
+     "anchor": [
+      "B2_S8",
+      "margin"
+     ],
+     "reveal": 95.91,
+     "words": 5,
+     "need": 2.0,
+     "zone": "lower",
+     "persist": false,
+     "hold": 5.32
+    },
+    {
+     "text": "\u2248 $22 BILLION",
+     "kind": "counter",
+     "anchor": [
+      "B2_S8",
+      "22"
+     ],
+     "reveal": 96.99,
+     "words": 2,
+     "need": 1.2,
+     "zone": "center",
+     "persist": false,
+     "hold": 4.24
+    }
+   ]
+  },
+  {
+   "id": "B2_C10",
+   "beat": 2,
+   "sents": [
+    [
+     "B2_S9"
+    ]
+   ],
+   "treat": "mech",
+   "recipe": "cause chain",
+   "asset": null,
+   "mech": "pyramid-full",
+   "sound": [
+    "tick-v1 (call lever tag)",
+    "bed: tension holds"
+   ],
+   "notes": "MECHANISM: the full pyramid \u2014 \u2248$126B ivory price tower on the \u2248$22B gold loan base; a CALL tag hangs from the base. Schematic; quantities at source precision (C04).",
+   "start": 101.23,
+   "end": 108.65,
+   "dur": 7.42,
+   "elements": [
+    {
+     "text": "EVERY LOAN COULD BE CALLED",
+     "kind": "card",
+     "anchor": [
+      "B2_S9",
+      "called"
+     ],
+     "reveal": 105.83,
+     "words": 5,
+     "need": 2.0,
+     "zone": "lower",
+     "persist": false,
+     "hold": 3.1
+    }
+   ]
+  },
+  {
+   "id": "B3_C1",
+   "beat": 3,
+   "sents": [
+    [
+     "B3_S1"
+    ]
+   ],
+   "treat": "typo",
+   "recipe": "claim stack",
+   "asset": "plate-dark",
+   "sound": [
+    "bed: motif fragment, low"
+   ],
+   "notes": "Kinetic over dark plate.",
+   "start": 108.93,
+   "end": 113.67,
+   "dur": 4.74,
+   "elements": [
+    {
+     "text": "THE ECONOMY HAD ALREADY TURNED.",
+     "kind": "kinetic",
+     "anchor": [
+      "B3_S1",
+      "economy"
+     ],
+     "reveal": 111.53,
+     "words": 5,
+     "need": 2.0,
+     "zone": "center",
+     "persist": false,
+     "hold": 2.14
+    }
+   ]
+  },
+  {
+   "id": "B3_C2",
+   "beat": 3,
+   "sents": [
+    [
+     "B3_S2"
+    ]
+   ],
+   "treat": "data",
+   "recipe": "timeline",
+   "asset": null,
+   "sound": [
+    "stamp-v3 (peak marker)"
+   ],
+   "notes": "Timeline strip: the peak marker lands at August 1929 (C01).",
+   "start": 113.67,
+   "end": 119.53,
+   "dur": 5.86,
+   "elements": [
+    {
+     "text": "NBER BUSINESS-CYCLE DATING",
+     "kind": "card",
+     "anchor": [
+      "B3_S2",
+      "Research"
+     ],
+     "reveal": 115.01,
+     "words": 3,
+     "need": 1.2,
+     "zone": "lower",
+     "persist": false,
+     "hold": 4.52
+    },
+    {
+     "text": "AUGUST 1929 \u2014 THE PEAK",
+     "kind": "label",
+     "anchor": [
+      "B3_S2",
+      "August"
+     ],
+     "persist": true,
+     "reveal": 117.57,
+     "words": 4,
+     "need": 1.6,
+     "zone": "lower",
+     "hold": 6.94
+    }
+   ]
+  },
+  {
+   "id": "B3_C3",
+   "beat": 3,
+   "sents": [
+    [
+     "B3_S3"
+    ]
+   ],
+   "treat": "data",
+   "recipe": "timeline",
+   "asset": null,
+   "sound": [
+    "tick-v2"
+   ],
+   "notes": "Timeline extends one month; the crash marker sits AFTER the peak marker \u2014 order is the argument (C01).",
+   "start": 119.53,
+   "end": 124.51,
+   "dur": 4.98,
+   "elements": [
+    {
+     "text": "THE RECESSION BEGAN BEFORE THE CRASH",
+     "kind": "card",
+     "anchor": [
+      "B3_S3",
+      "recession"
+     ],
+     "reveal": 119.67,
+     "words": 6,
+     "need": 2.4,
+     "zone": "lower",
+     "persist": false,
+     "hold": 4.84
+    }
+   ]
+  },
+  {
+   "id": "B3_C4",
+   "beat": 3,
+   "sents": [
+    [
+     "B3_S4"
+    ]
+   ],
+   "treat": "data",
+   "recipe": "amount reveal",
+   "asset": "plate-ledger",
+   "sound": [
+    "paper-v2"
+   ],
+   "notes": "FALLBACK (recorded): no period photograph of the Federal Reserve Bank of New York was obtained in PD sources (Commons returns only modern building photos) \u2014 the rate is carried as a ledger data card over the ledger plate. Rate per C05.",
+   "start": 124.51,
+   "end": 132.57,
+   "dur": 8.06,
+   "elements": [
+    {
+     "text": "DISCOUNT RATE \u2014 6%",
+     "kind": "card",
+     "anchor": [
+      "B3_S4",
+      "6"
+     ],
+     "reveal": 130.73,
+     "words": 3,
+     "need": 1.2,
+     "zone": "lower",
+     "persist": false,
+     "hold": 1.84
+    }
+   ]
+  },
+  {
+   "id": "B3_C5",
+   "beat": 3,
+   "sents": [
+    [
+     "B3_S5",
+     "to",
+     "that"
+    ]
+   ],
+   "treat": "photo",
+   "recipe": "document quote",
+   "asset": "babson",
+   "plate": "depthflow-gentle",
+   "sound": [
+    "paper-v3"
+   ],
+   "notes": "Babson portrait plate (Bain News Service, LOC via Commons), gentle drift envelope (portrait, L355).",
+   "start": 132.57,
+   "end": 137.69,
+   "dur": 5.12,
+   "elements": [
+    {
+     "text": "SEPTEMBER 5, 1929",
+     "kind": "dateline",
+     "anchor": [
+      "B3_S5",
+      "September"
+     ],
+     "reveal": 132.71,
+     "words": 3,
+     "need": 1.2,
+     "zone": "top",
+     "persist": false,
+     "hold": 4.98
+    }
+   ]
+  },
+  {
+   "id": "B3_C6",
+   "beat": 3,
+   "sents": [
+    [
+     "B3_S5",
+     "from",
+     "that"
+    ],
+    [
+     "B3_S6"
+    ]
+   ],
+   "treat": "typo",
+   "recipe": "document quote",
+   "asset": "plate-parchment",
+   "sound": [
+    "tick-v3"
+   ],
+   "notes": "Verbatim quote (C06, substring-verified at Text Lock) set as a document quote on the parchment plate.",
+   "start": 137.69,
+   "end": 142.93,
+   "dur": 5.24,
+   "elements": [
+    {
+     "text": "\u201cA CRASH IS COMING, AND IT MAY BE TERRIFIC.\u201d",
+     "kind": "quote",
+     "anchor": [
+      "B3_S5",
+      "crash"
+     ],
+     "reveal": 137.35,
+     "words": 9,
+     "need": 3.6,
+     "zone": "center",
+     "persist": false,
+     "hold": 5.58
+    },
+    {
+     "text": "ROGER BABSON, SEPTEMBER 5, 1929",
+     "kind": "card",
+     "anchor": [
+      "B3_S5",
+      "terrific."
+     ],
+     "reveal": 138.97,
+     "words": 5,
+     "need": 2.0,
+     "zone": "lower",
+     "persist": false,
+     "hold": 3.96
+    },
+    {
+     "text": "IT DIPPED, RECOVERED \u2014 AND MOCKED HIM.",
+     "kind": "kinetic",
+     "anchor": [
+      "B3_S6",
+      "The"
+     ],
+     "zone": "bottom",
+     "reveal": 139.51,
+     "words": 6,
+     "need": 2.4,
+     "persist": false,
+     "hold": 3.42
+    }
+   ]
+  },
+  {
+   "id": "B3_C7",
+   "beat": 3,
+   "sents": [
+    [
+     "B3_S7",
+     "to",
+     "reached"
+    ]
+   ],
+   "treat": "photo",
+   "recipe": "document quote",
+   "asset": "fisher",
+   "plate": "depthflow-gentle",
+   "sound": [
+    "paper-v1"
+   ],
+   "notes": "Fisher portrait plate (Bain News Service), gentle drift.",
+   "start": 142.93,
+   "end": 149.05,
+   "dur": 6.12,
+   "elements": [
+    {
+     "text": "MID-OCTOBER 1929",
+     "kind": "dateline",
+     "anchor": [
+      "B3_S7",
+      "mid-October,"
+     ],
+     "reveal": 144.31,
+     "words": 2,
+     "need": 1.2,
+     "zone": "top",
+     "persist": false,
+     "hold": 4.74
+    }
+   ]
+  },
+  {
+   "id": "B3_C8",
+   "beat": 3,
+   "sents": [
+    [
+     "B3_S7",
+     "from",
+     "reached"
+    ],
+    [
+     "B3_S8"
+    ]
+   ],
+   "treat": "typo",
+   "recipe": "document quote",
+   "asset": "plate-parchment",
+   "sound": [
+    "tick-v2"
+   ],
+   "notes": "Verbatim quote (C07, substring-verified).",
+   "start": 149.05,
+   "end": 155.67,
+   "dur": 6.62,
+   "elements": [
+    {
+     "text": "\u201cWHAT LOOKS LIKE A PERMANENTLY HIGH PLATEAU.\u201d",
+     "kind": "quote",
+     "anchor": [
+      "B3_S7",
+      "permanently"
+     ],
+     "reveal": 150.23,
+     "words": 7,
+     "need": 2.8,
+     "zone": "center",
+     "persist": false,
+     "hold": 5.44
+    },
+    {
+     "text": "IRVING FISHER, MID-OCTOBER 1929",
+     "kind": "card",
+     "anchor": [
+      "B3_S8",
+      "quoted"
+     ],
+     "reveal": 153.79,
+     "words": 4,
+     "need": 1.6,
+     "zone": "lower",
+     "persist": false,
+     "hold": 1.88
+    }
+   ]
+  },
+  {
+   "id": "B3_C9",
+   "beat": 3,
+   "sents": [
+    [
+     "B3_S9"
+    ]
+   ],
+   "treat": "typo",
+   "recipe": "claim stack",
+   "asset": "plate-dark",
+   "sound": [
+    "stamp-v1 (verdict)"
+   ],
+   "notes": "Two-second cue; the slam lands on the word.",
+   "start": 155.67,
+   "end": 157.69,
+   "dur": 2.02,
+   "elements": [
+    {
+     "text": "BABSON WAS RIGHT.",
+     "kind": "kinetic",
+     "anchor": [
+      "B3_S9",
+      "right."
+     ],
+     "reveal": 156.21,
+     "words": 3,
+     "need": 1.2,
+     "zone": "center",
+     "persist": false,
+     "hold": 1.48
+    }
+   ]
+  },
+  {
+   "id": "B3_C10",
+   "beat": 3,
+   "sents": [
+    [
+     "B3_S10"
+    ]
+   ],
+   "treat": "mech",
+   "recipe": "cause chain",
+   "asset": null,
+   "mech": "pyramid-full",
+   "sound": [
+    "bed: tension, low"
+   ],
+   "notes": "The pyramid object returns, darker (object continuity; code-drawn, not a repeated image).",
+   "start": 157.69,
+   "end": 165.91,
+   "dur": 8.22,
+   "elements": [
+    {
+     "text": "LOANS CALLABLE AT ANY HOUR",
+     "kind": "card",
+     "anchor": [
+      "B3_S10",
+      "loans"
+     ],
+     "reveal": 163.67,
+     "words": 5,
+     "need": 2.0,
+     "zone": "lower",
+     "persist": false,
+     "hold": 2.72
+    }
+   ]
+  },
+  {
+   "id": "B4_C1",
+   "beat": 4,
+   "sents": [
+    [
+     "B4_S1"
+    ],
+    [
+     "B4_S2"
+    ]
+   ],
+   "treat": "photo",
+   "recipe": "amount reveal",
+   "asset": "crowd-outside",
+   "sound": [
+    "ticker-v1 (clatter returns)",
+    "crowd-bed (room tone, low)"
+   ],
+   "notes": "Crowd outside the Exchange, Oct 1929 (NARA via Commons). Fall at the open per C08.",
+   "start": 166.39,
+   "end": 171.37,
+   "dur": 4.98,
+   "elements": [
+    {
+     "text": "THURSDAY, OCTOBER 24",
+     "kind": "dateline",
+     "anchor": [
+      "B4_S1",
+      "Thursday,"
+     ],
+     "reveal": 167.15,
+     "words": 3,
+     "need": 1.2,
+     "zone": "top",
+     "persist": false,
+     "hold": 5.78
+    },
+    {
+     "text": "DOWN 11% AT THE OPEN",
+     "kind": "card",
+     "anchor": [
+      "B4_S2",
+      "dropped"
+     ],
+     "persist": true,
+     "reveal": 170.99,
+     "words": 5,
+     "need": 2.0,
+     "zone": "lower",
+     "hold": 5.16
+    }
+   ]
+  },
+  {
+   "id": "B4_C2",
+   "beat": 4,
+   "sents": [
+    [
+     "B4_S3",
+     "to",
+     "hands,"
+    ]
+   ],
+   "treat": "photo",
+   "recipe": "amount reveal",
+   "asset": "tape-pile",
+   "sound": [
+    "ticker-v2 (dense clatter)"
+   ],
+   "notes": "Tape and paper: the record day (C08).",
+   "start": 172.93,
+   "end": 176.15,
+   "dur": 3.22,
+   "elements": [
+    {
+     "text": "12.9 MILLION SHARES",
+     "kind": "counter",
+     "anchor": [
+      "B4_S3",
+      "12.9"
+     ],
+     "reveal": 173.35,
+     "words": 3,
+     "need": 1.2,
+     "zone": "center",
+     "persist": false,
+     "hold": 2.8
+    }
+   ]
+  },
+  {
+   "id": "B4_C3",
+   "beat": 4,
+   "sents": [
+    [
+     "B4_S3",
+     "from",
+     "hands,"
+    ]
+   ],
+   "treat": "typo",
+   "recipe": "claim stack",
+   "asset": "plate-dark",
+   "sound": [
+    "ticker-v3 (clatter thins)"
+   ],
+   "notes": "Kinetic over dark plate; the ticker is hours behind (C08).",
+   "start": 176.15,
+   "end": 180.17,
+   "dur": 4.02,
+   "elements": [
+    {
+     "text": "BROKERS QUOTED PRICES THAT NO LONGER EXISTED",
+     "kind": "kinetic",
+     "anchor": [
+      "B4_S3",
+      "brokers"
+     ],
+     "persist": true,
+     "reveal": 177.81,
+     "words": 7,
+     "need": 2.8,
+     "zone": "center",
+     "hold": 9.04
+    }
+   ]
+  },
+  {
+   "id": "B4_C4",
+   "beat": 4,
+   "sents": [
+    [
+     "B4_S4",
+     "to",
+     "1907:"
+    ]
+   ],
+   "treat": "photo",
+   "recipe": "split compare",
+   "asset": "morgan-bank",
+   "sound": [
+    "door-v1 (meeting door)",
+    "paper-v2"
+   ],
+   "notes": "23 Wall Street (1914 photograph). The three bank labels attach in spoken order (C09).",
+   "start": 180.73,
+   "end": 186.85,
+   "dur": 6.12,
+   "elements": [
+    {
+     "text": "MORGAN",
+     "kind": "label",
+     "anchor": [
+      "B4_S4",
+      "Morgan,"
+     ],
+     "zone": "left",
+     "reveal": 182.53,
+     "words": 1,
+     "need": 1.2,
+     "persist": false,
+     "hold": 4.32
+    },
+    {
+     "text": "CHASE",
+     "kind": "label",
+     "anchor": [
+      "B4_S4",
+      "Chase"
+     ],
+     "zone": "center",
+     "reveal": 183.15,
+     "words": 1,
+     "need": 1.2,
+     "persist": false,
+     "hold": 3.7
+    },
+    {
+     "text": "NATIONAL CITY",
+     "kind": "label",
+     "anchor": [
+      "B4_S4",
+      "National"
+     ],
+     "zone": "right",
+     "reveal": 183.61,
+     "words": 2,
+     "need": 1.2,
+     "persist": false,
+     "hold": 3.24
+    }
+   ]
+  },
+  {
+   "id": "B4_C5",
+   "beat": 4,
+   "sents": [
+    [
+     "B4_S4",
+     "from",
+     "1907:"
+    ]
+   ],
+   "treat": "typo",
+   "recipe": "cause chain",
+   "asset": "plate-dark",
+   "sound": [
+    "clink-v1 (real money)"
+   ],
+   "notes": "The 1907 rhyme stated in words.",
+   "start": 186.85,
+   "end": 190.01,
+   "dur": 3.16,
+   "elements": [
+    {
+     "text": "THEY SPENT REAL MONEY TO DEFEND A PRICE",
+     "kind": "kinetic",
+     "anchor": [
+      "B4_S4",
+      "money"
+     ],
+     "persist": true,
+     "reveal": 188.25,
+     "words": 8,
+     "need": 3.2,
+     "zone": "center",
+     "hold": 13.74
+    }
+   ]
+  },
+  {
+   "id": "B4_C6",
+   "beat": 4,
+   "sents": [
+    [
+     "B4_S5",
+     "to",
+     "posts."
+    ]
+   ],
+   "treat": "photo",
+   "recipe": "amount reveal",
+   "asset": "whitney",
+   "plate": "depthflow-gentle",
+   "sound": [
+    "crowd-bed (floor hush)",
+    "stamp-v2 (the bid)"
+   ],
+   "notes": "Whitney portrait plate (Senate-committee photograph, LOC via Commons). Bid per C09 \u2014 exact documented figures.",
+   "start": 190.41,
+   "end": 201.99,
+   "dur": 11.58,
+   "elements": [
+    {
+     "text": "$205 A SHARE",
+     "kind": "counter",
+     "anchor": [
+      "B4_S5",
+      "205"
+     ],
+     "reveal": 195.31,
+     "words": 3,
+     "need": 1.2,
+     "zone": "center",
+     "persist": false,
+     "hold": 6.68
+    },
+    {
+     "text": "25,000 SHARES OF U.S. STEEL",
+     "kind": "card",
+     "anchor": [
+      "B4_S5",
+      "25,000"
+     ],
+     "reveal": 196.67,
+     "words": 5,
+     "need": 2.0,
+     "zone": "lower",
+     "persist": false,
+     "hold": 5.32
+    }
+   ]
+  },
+  {
+   "id": "B4_C7",
+   "beat": 4,
+   "sents": [
+    [
+     "B4_S5",
+     "from",
+     "posts."
+    ],
+    [
+     "B4_S6"
+    ]
+   ],
+   "treat": "typo",
+   "recipe": "claim stack",
+   "asset": "plate-dark",
+   "sound": [
+    "riser-v1 (brief lift)"
+   ],
+   "notes": "Same bid at the other posts, then the two-word verdict.",
+   "start": 201.99,
+   "end": 203.19,
+   "dur": 1.2,
+   "elements": [
+    {
+     "text": "IT WORKED.",
+     "kind": "kinetic",
+     "anchor": [
+      "B4_S6",
+      "worked."
+     ],
+     "persist": true,
+     "reveal": 202.11,
+     "words": 2,
+     "need": 1.2,
+     "zone": "center",
+     "hold": 6.98
+    }
+   ]
+  },
+  {
+   "id": "B4_C8",
+   "beat": 4,
+   "sents": [
+    [
+     "B4_S7"
+    ]
+   ],
+   "treat": "data",
+   "recipe": "ledger compare",
+   "asset": null,
+   "sound": [
+    "tick-v3"
+   ],
+   "notes": "Day line: open \u221211% vs close \u22122% \u2014 two documented anchors (C08/C09), nothing between.",
+   "start": 203.19,
+   "end": 209.09,
+   "dur": 5.9,
+   "elements": [
+    {
+     "text": "THURSDAY\u2019S CLOSE \u2014 DOWN BARELY 2%",
+     "kind": "card",
+     "anchor": [
+      "B4_S7",
+      "2"
+     ],
+     "reveal": 204.39,
+     "words": 5,
+     "need": 2.0,
+     "zone": "lower",
+     "persist": false,
+     "hold": 4.7
+    }
+   ]
+  },
+  {
+   "id": "B4_C9",
+   "beat": 4,
+   "sents": [
+    [
+     "B4_S8"
+    ],
+    [
+     "B4_S9"
+    ]
+   ],
+   "treat": "photo",
+   "recipe": "cause chain",
+   "asset": "operators",
+   "sound": [
+    "tick-v1 (switchboard plugs, tied to the visible switchboard)"
+   ],
+   "notes": "Telephone switchboard, 1920s: the calls going out (waiver-recorded timing at Text Lock).",
+   "start": 209.09,
+   "end": 218.33,
+   "dur": 9.24,
+   "elements": [
+    {
+     "text": "THE LOANS WERE STILL THERE.",
+     "kind": "kinetic",
+     "anchor": [
+      "B4_S8",
+      "cash"
+     ],
+     "reveal": 210.59,
+     "words": 5,
+     "need": 2.0,
+     "zone": "center",
+     "persist": false,
+     "hold": 7.74
+    },
+    {
+     "text": "OVER THE WEEKEND, THE MARGIN CALLS WENT OUT",
+     "kind": "card",
+     "anchor": [
+      "B4_S9",
+      "margin"
+     ],
+     "persist": true,
+     "reveal": 216.53,
+     "words": 8,
+     "need": 3.2,
+     "zone": "lower",
+     "hold": 7.17
+    }
+   ]
+  },
+  {
+   "id": "B5_C1",
+   "beat": 5,
+   "sents": [
+    [
+     "B5_S1"
+    ]
+   ],
+   "treat": "typo",
+   "recipe": "document quote",
+   "asset": "telegram",
+   "sound": [
+    "tick-v2 (telegraph key, tied to the telegram office photo)"
+   ],
+   "notes": "The margin call as a telegram card over the telegraph-office photograph. The words are the narration\u2019s own definition (C03 mechanic).",
+   "start": 218.33,
+   "end": 223.16,
+   "dur": 4.83,
+   "elements": [
+    {
+     "text": "PUT UP MORE CASH \u2014 OR WE SELL YOUR STOCK TODAY.",
+     "kind": "quote",
+     "anchor": [
+      "B5_S1",
+      "Put"
+     ],
+     "persist": true,
+     "reveal": 220.43,
+     "words": 10,
+     "need": 4.0,
+     "zone": "center",
+     "hold": 8.01
+    }
+   ]
+  },
+  {
+   "id": "B5_C2",
+   "beat": 5,
+   "sents": [
+    [
+     "B5_S2"
+    ]
+   ],
+   "treat": "photo",
+   "recipe": "cause chain",
+   "asset": "telephones",
+   "sound": [
+    "ticker-v1",
+    "telephones-bed (office tone)"
+   ],
+   "notes": "Brokers at telephones: investors could not put up the cash.",
+   "start": 223.7,
+   "end": 228.44,
+   "dur": 4.74,
+   "elements": [
+    {
+     "text": "MONDAY, OCTOBER 28",
+     "kind": "dateline",
+     "anchor": [
+      "B5_S2",
+      "Monday,"
+     ],
+     "reveal": 223.8,
+     "words": 3,
+     "need": 1.2,
+     "zone": "top",
+     "persist": false,
+     "hold": 4.64
+    }
+   ]
+  },
+  {
+   "id": "B5_C3",
+   "beat": 5,
+   "sents": [
+    [
+     "B5_S3"
+    ]
+   ],
+   "treat": "photo",
+   "recipe": "cause chain",
+   "asset": "board-room",
+   "sound": [
+    "ticker-v2 (selling wave)"
+   ],
+   "notes": "Brokerage board room: everyone selling at once.",
+   "start": 228.44,
+   "end": 233.44,
+   "dur": 5.0,
+   "elements": [
+    {
+     "text": "THE BROKERS SOLD FOR THEM",
+     "kind": "card",
+     "anchor": [
+      "B5_S3",
+      "sold"
+     ],
+     "reveal": 229.02,
+     "words": 5,
+     "need": 2.0,
+     "zone": "lower",
+     "persist": false,
+     "hold": 4.5
+    }
+   ]
+  },
+  {
+   "id": "B5_C4",
+   "beat": 5,
+   "sents": [
+    [
+     "B5_S4"
+    ],
+    [
+     "B5_S5",
+     "to",
+     "more,"
+    ]
+   ],
+   "treat": "data",
+   "recipe": "ledger compare",
+   "asset": null,
+   "sound": [
+    "stamp-v1",
+    "stamp-v2",
+    "ticker-v3 (peak clatter)"
+   ],
+   "notes": "The two day-cards return larger (visual rhyme with B1_C4, code-drawn). Volume C10.",
+   "start": 233.52,
+   "end": 238.28,
+   "dur": 4.76,
+   "elements": [
+    {
+     "text": "MONDAY \u2014 DOWN NEARLY 13%",
+     "kind": "card",
+     "anchor": [
+      "B5_S4",
+      "nearly"
+     ],
+     "reveal": 234.0,
+     "words": 4,
+     "need": 1.6,
+     "zone": "lower",
+     "persist": false,
+     "hold": 4.28
+    },
+    {
+     "text": "TUESDAY \u2014 NEARLY 12% MORE",
+     "kind": "card",
+     "anchor": [
+      "B5_S5",
+      "12"
+     ],
+     "persist": true,
+     "reveal": 237.32,
+     "words": 4,
+     "need": 1.6,
+     "zone": "lower",
+     "hold": 3.66
+    }
+   ]
+  },
+  {
+   "id": "B5_C5",
+   "beat": 5,
+   "sents": [
+    [
+     "B5_S5",
+     "from",
+     "more,"
+    ]
+   ],
+   "treat": "photo",
+   "recipe": "amount reveal",
+   "asset": "floor-crowd-2",
+   "sound": [
+    "ticker-v1 (full roar, then cut)"
+   ],
+   "notes": "Second floor photograph (distinct file from B1_C1): Black Tuesday\u2019s floor at full stretch. No text \u2014 the picture carries it.",
+   "start": 238.28,
+   "end": 239.86,
+   "dur": 1.58,
+   "elements": [
+    {
+     "text": "16.4 MILLION SHARES",
+     "kind": "counter",
+     "anchor": [
+      "B5_S5",
+      "16"
+     ],
+     "reveal": 238.96,
+     "words": 3,
+     "need": 1.2,
+     "zone": "center",
+     "persist": false,
+     "hold": 2.02
+    }
+   ]
+  },
+  {
+   "id": "B5_C6",
+   "beat": 5,
+   "sents": [
+    [
+     "B5_S6"
+    ],
+    [
+     "B5_S7"
+    ]
+   ],
+   "treat": "typo",
+   "recipe": "claim stack",
+   "asset": "plate-dark",
+   "sound": [
+    "bed: pulse",
+    "tick-v3 (single, hard, on LOAN)"
+   ],
+   "notes": "The two lines stack (upper, then center; LOAN lands gold). Both are the spoken sentences, revealed word-by-word with the voice (read-along).",
+   "start": 240.98,
+   "end": 246.16,
+   "dur": 5.18,
+   "elements": [
+    {
+     "text": "FORCED SELLING DOES NOT CARE WHAT A STOCK IS WORTH.",
+     "kind": "kinetic",
+     "anchor": [
+      "B5_S6",
+      "Forced"
+     ],
+     "zone": "upper",
+     "reveal": 240.98,
+     "words": 10,
+     "need": 4.0,
+     "persist": false,
+     "hold": 5.54
+    },
+    {
+     "text": "IT CARES WHAT THE LOAN IS WORTH.",
+     "kind": "kinetic",
+     "anchor": [
+      "B5_S7",
+      "It"
+     ],
+     "zone": "center",
+     "persist": true,
+     "reveal": 243.96,
+     "words": 7,
+     "need": 2.8,
+     "hold": 10.56
+    }
+   ]
+  },
+  {
+   "id": "B5_C7",
+   "beat": 5,
+   "sents": [
+    [
+     "B5_S8",
+     "to",
+     "sales."
+    ]
+   ],
+   "treat": "mech",
+   "recipe": "cause chain",
+   "asset": null,
+   "mech": "spiral-loop",
+   "sound": [
+    "tick-v1",
+    "tick-v2",
+    "tick-v3 (the loop\u2019s three stations)"
+   ],
+   "notes": "MECHANISM: the spiral as a three-station loop; each station lights as its clause is spoken (cause \u2192 transmission \u2192 consequence). Mechanism per C03; no quantities \u2014 SCHEMATIC.",
+   "start": 246.52,
+   "end": 254.52,
+   "dur": 8.0,
+   "elements": [
+    {
+     "text": "A SALE LOWERS PRICES",
+     "kind": "label",
+     "anchor": [
+      "B5_S8",
+      "sale"
+     ],
+     "reveal": 246.72,
+     "words": 4,
+     "need": 1.6,
+     "zone": "lower",
+     "persist": false,
+     "hold": 7.8
+    },
+    {
+     "text": "LOWER PRICES TRIGGER NEW CALLS",
+     "kind": "label",
+     "anchor": [
+      "B5_S8",
+      "triggered"
+     ],
+     "reveal": 249.56,
+     "words": 5,
+     "need": 2.0,
+     "zone": "lower",
+     "persist": false,
+     "hold": 4.96
+    },
+    {
+     "text": "NEW CALLS FORCE NEW SALES",
+     "kind": "label",
+     "anchor": [
+      "B5_S8",
+      "forced"
+     ],
+     "reveal": 252.36,
+     "words": 5,
+     "need": 2.0,
+     "zone": "lower",
+     "persist": false,
+     "hold": 2.16
+    }
+   ]
+  },
+  {
+   "id": "B5_C8",
+   "beat": 5,
+   "sents": [
+    [
+     "B5_S8",
+     "from",
+     "sales."
+    ]
+   ],
+   "treat": "mech",
+   "recipe": "cause chain",
+   "asset": null,
+   "mech": "spiral-loop",
+   "sound": [
+    "riser-v2 (loop accelerates)"
+   ],
+   "notes": "The return pulse travels the loop once more, faster. Same code object as B5_C8 (continuity, not a repeated image).",
+   "start": 254.52,
+   "end": 254.52,
+   "dur": 0.0,
+   "elements": [
+    {
+     "text": "AND AROUND AGAIN",
+     "kind": "card",
+     "anchor": [
+      "B5_S8",
+      "sales."
+     ],
+     "reveal": 253.56,
+     "words": 3,
+     "need": 1.2,
+     "zone": "lower",
+     "persist": false,
+     "hold": 1.54
+    }
+   ]
+  },
+  {
+   "id": "B5_C9",
+   "beat": 5,
+   "sents": [
+    [
+     "B5_S9"
+    ]
+   ],
+   "treat": "data",
+   "recipe": "amount reveal",
+   "asset": null,
+   "sound": [
+    "bed: falls away"
+   ],
+   "notes": "Dow line resumes: 381 anchor to the mid-November \u201calmost half\u201d state (C11) \u2014 displayed as the source words it, no invented point value.",
+   "start": 255.1,
+   "end": 260.28,
+   "dur": 5.18,
+   "elements": [
+    {
+     "text": "BY MID-NOVEMBER \u2014 NEARLY HALF GONE",
+     "kind": "card",
+     "anchor": [
+      "B5_S9",
+      "half"
+     ],
+     "reveal": 257.42,
+     "words": 5,
+     "need": 2.0,
+     "zone": "lower",
+     "persist": false,
+     "hold": 3.4
+    }
+   ]
+  },
+  {
+   "id": "B5_C10",
+   "beat": 5,
+   "sents": [
+    [
+     "B5_S10"
+    ],
+    [
+     "B5_S11"
+    ],
+    [
+     "B5_S12"
+    ]
+   ],
+   "treat": "typo",
+   "recipe": "claim stack",
+   "asset": "plate-ledger",
+   "sound": [
+    "motif (chapter turn)"
+   ],
+   "notes": "Chapter turn on the ledger plate.",
+   "start": 260.82,
+   "end": 272.04,
+   "dur": 11.22,
+   "elements": [
+    {
+     "text": "PILE ONE \u2014 THE PRICES \u2014 HAD COLLAPSED.",
+     "kind": "kinetic",
+     "anchor": [
+      "B5_S10",
+      "collapsed."
+     ],
+     "reveal": 262.86,
+     "words": 6,
+     "need": 2.4,
+     "zone": "center",
+     "persist": false,
+     "hold": 9.3
+    },
+    {
+     "text": "NOW FOLLOW PILE TWO: THE LOANS.",
+     "kind": "kinetic",
+     "anchor": [
+      "B5_S11",
+      "loans."
+     ],
+     "reveal": 266.52,
+     "words": 6,
+     "need": 2.4,
+     "zone": "center",
+     "persist": false,
+     "hold": 5.64
+    }
+   ]
+  },
+  {
+   "id": "B6_C1",
+   "beat": 6,
+   "sents": [
+    [
+     "B6_S1"
+    ]
+   ],
+   "treat": "doc",
+   "recipe": "document quote",
+   "asset": "frb-cover",
+   "sound": [
+    "paper-v1 (the Bulletin opens)"
+   ],
+   "notes": "The Bulletin opens: cover page, then a page-turn crossfade to printed p. 703 in full within the same shot; the camera settles on the left column. No band yet \u2014 lines are banded as they are spoken in the following shots. Two distinct page files, one shot.",
+   "start": 272.16,
+   "end": 277.6,
+   "dur": 5.44,
+   "elements": [
+    {
+     "text": "FEDERAL RESERVE BULLETIN \u2014 NOVEMBER 1929",
+     "kind": "card",
+     "anchor": [
+      "B6_S1",
+      "November"
+     ],
+     "reveal": 273.04,
+     "words": 5,
+     "need": 2.0,
+     "zone": "lower",
+     "persist": false,
+     "hold": 5.52
+    }
+   ]
+  },
+  {
+   "id": "B6_C2",
+   "beat": 6,
+   "sents": [
+    [
+     "B6_S2"
+    ]
+   ],
+   "treat": "doc",
+   "recipe": "ledger compare",
+   "asset": "frb-p703-full",
+   "band": "A-nonbank",
+   "sound": [
+    "paper-v3",
+    "stamp-v3 (ledger line written)"
+   ],
+   "notes": "BAND A: exactly the spoken sentence\u2019s lines (nonbank lenders \u2212$2,000,000,000). Ledger card writes the line in muted red (money out). C12.",
+   "start": 278.56,
+   "end": 286.9,
+   "dur": 8.34,
+   "elements": [
+    {
+     "text": "OUTSIDE LENDERS \u2014 $2.0 BILLION OUT",
+     "kind": "card",
+     "anchor": [
+      "B6_S2",
+      "2"
+     ],
+     "reveal": 284.89,
+     "words": 5,
+     "need": 2.0,
+     "zone": "lower",
+     "persist": false,
+     "hold": 2.83
+    }
+   ]
+  },
+  {
+   "id": "B6_C3",
+   "beat": 6,
+   "sents": [
+    [
+     "B6_S3"
+    ]
+   ],
+   "treat": "doc",
+   "recipe": "ledger compare",
+   "asset": "frb-p703-left",
+   "band": "B-nyc",
+   "sound": [
+    "clink-v1 (money in)",
+    "stamp-v1"
+   ],
+   "notes": "BAND B: exactly the spoken phrase\u2019s lines (\u201cwhile loans by New York City banks for their own account increased by $1,000,000,000\u201d), per-line OCR boxes. Left-column crop (distinct file). Ledger line in teal (money in). C12.",
+   "start": 287.72,
+   "end": 294.88,
+   "dur": 7.16,
+   "elements": [
+    {
+     "text": "NEW YORK CITY BANKS \u2014 $1.0 BILLION IN",
+     "kind": "card",
+     "anchor": [
+      "B6_S3",
+      "1"
+     ],
+     "reveal": 291.13,
+     "words": 7,
+     "need": 2.8,
+     "zone": "lower",
+     "persist": false,
+     "hold": 4.21
+    }
+   ]
+  },
+  {
+   "id": "B6_C4",
+   "beat": 6,
+   "sents": [
+    [
+     "B6_S4"
+    ]
+   ],
+   "treat": "data",
+   "recipe": "ledger compare",
+   "asset": null,
+   "sound": [
+    "stamp-v2 (total ruled)"
+   ],
+   "notes": "The ledger card totals the month (C12). The page\u2019s own \u2212$2.4B band is proven in the sample ProofDoc composition (evidence), keeping the episode\u2019s page file to one narrative use per crop.",
+   "start": 295.34,
+   "end": 300.36,
+   "dur": 5.02,
+   "elements": [
+    {
+     "text": "ALL SECURITY LOANS \u2014 OCTOBER",
+     "kind": "label",
+     "anchor": [
+      "B6_S4",
+      "loans"
+     ],
+     "reveal": 296.04,
+     "words": 4,
+     "need": 1.6,
+     "zone": "lower",
+     "persist": false,
+     "hold": 5.1
+    },
+    {
+     "text": "\u2212 $2.4 BILLION IN ONE MONTH",
+     "kind": "counter",
+     "anchor": [
+      "B6_S4",
+      "2.4"
+     ],
+     "reveal": 297.62,
+     "words": 5,
+     "need": 2.0,
+     "zone": "center",
+     "persist": false,
+     "hold": 3.52
+    }
+   ]
+  },
+  {
+   "id": "B6_C5",
+   "beat": 6,
+   "sents": [
+    [
+     "B6_S5"
+    ]
+   ],
+   "treat": "doc",
+   "recipe": "ledger compare",
+   "asset": "frb-p703-right",
+   "band": "D-fedny",
+   "sound": [
+    "clink-v2",
+    "clink-v3"
+   ],
+   "notes": "BAND D: the FRBNY sentence\u2019s lines, right column (distinct crop file). Pattern 5 (the Window) in ledger form: reserves move to member banks. C13.",
+   "start": 301.14,
+   "end": 308.82,
+   "dur": 7.68,
+   "elements": [
+    {
+     "text": "FED OF NEW YORK \u2014 $150 MILLION LENT",
+     "kind": "card",
+     "anchor": [
+      "B6_S5",
+      "150"
+     ],
+     "zone": "upper",
+     "reveal": 305.24,
+     "words": 7,
+     "need": 2.8,
+     "persist": false,
+     "hold": 4.74
+    },
+    {
+     "text": "+$150 MILLION IN BONDS BOUGHT",
+     "kind": "card",
+     "anchor": [
+      "B6_S5",
+      "bought"
+     ],
+     "reveal": 306.8,
+     "words": 5,
+     "need": 2.0,
+     "zone": "lower",
+     "persist": false,
+     "hold": 3.18
+    }
+   ]
+  },
+  {
+   "id": "B6_C6",
+   "beat": 6,
+   "sents": [
+    [
+     "B6_S6"
+    ]
+   ],
+   "treat": "data",
+   "recipe": "split compare",
+   "asset": null,
+   "sound": [
+    "bed: first warmth"
+   ],
+   "notes": "Split compare payoff: prices collapsed / loans called home / center banks open \u2014 the three piles, separated at last (C14).",
+   "start": 309.98,
+   "end": 316.96,
+   "dur": 6.98,
+   "elements": [
+    {
+     "text": "THE BANKS AT THE CENTER STAYED OPEN",
+     "kind": "card",
+     "anchor": [
+      "B6_S6",
+      "banks"
+     ],
+     "reveal": 314.16,
+     "words": 7,
+     "need": 2.8,
+     "zone": "lower",
+     "persist": false,
+     "hold": 3.24
+    }
+   ]
+  },
+  {
+   "id": "B6_C7",
+   "beat": 6,
+   "sents": [
+    [
+     "B6_S7"
+    ],
+    [
+     "B6_S8"
+    ]
+   ],
+   "treat": "typo",
+   "recipe": "claim stack",
+   "asset": "plate-dark",
+   "sound": [
+    "stamp-v3 (first line)",
+    "motif fragment (second line, gold)"
+   ],
+   "notes": "Two-beat kinetic pair; the second line lands gold.",
+   "start": 317.4,
+   "end": 320.92,
+   "dur": 3.52,
+   "elements": [
+    {
+     "text": "THE STOCK MARKET HAD COLLAPSED.",
+     "kind": "kinetic",
+     "anchor": [
+      "B6_S7",
+      "collapsed."
+     ],
+     "zone": "upper",
+     "reveal": 318.18,
+     "words": 5,
+     "need": 2.0,
+     "persist": false,
+     "hold": 3.5
+    },
+    {
+     "text": "THE BANKING SYSTEM HAD NOT.",
+     "kind": "kinetic",
+     "anchor": [
+      "B6_S8",
+      "banking"
+     ],
+     "zone": "center",
+     "reveal": 319.36,
+     "words": 5,
+     "need": 2.0,
+     "persist": false,
+     "hold": 2.32
+    }
+   ]
+  },
+  {
+   "id": "B6_C8",
+   "beat": 6,
+   "sents": [
+    [
+     "B6_S9"
+    ]
+   ],
+   "treat": "photo",
+   "recipe": "timeline",
+   "asset": "crowd-calm",
+   "sound": [
+    "bed: calm street tone"
+   ],
+   "notes": "A calm 1930 street/exchange crowd (distinct file from B4_C1). C15.",
+   "start": 321.68,
+   "end": 326.46,
+   "dur": 4.78,
+   "elements": [
+    {
+     "text": "FALL 1930 \u2014 RECOVERY IMMINENT",
+     "kind": "card",
+     "anchor": [
+      "B6_S9",
+      "recovery"
+     ],
+     "reveal": 324.74,
+     "words": 4,
+     "need": 1.6,
+     "zone": "lower",
+     "persist": false,
+     "hold": 2.18
+    }
+   ]
+  },
+  {
+   "id": "B6_C9",
+   "beat": 6,
+   "sents": [
+    [
+     "B6_S10"
+    ]
+   ],
+   "treat": "typo",
+   "recipe": "claim stack",
+   "asset": "plate-dark",
+   "sound": [
+    "bed: holds, unresolved"
+   ],
+   "notes": "The beat\u2019s thesis, word-synced.",
+   "start": 326.92,
+   "end": 331.52,
+   "dur": 4.6,
+   "elements": [
+    {
+     "text": "THE GREAT DEPRESSION WAS NOT MADE IN OCTOBER 1929.",
+     "kind": "kinetic",
+     "anchor": [
+      "B6_S10",
+      "The"
+     ],
+     "reveal": 328.76,
+     "words": 9,
+     "need": 3.6,
+     "zone": "center",
+     "persist": false,
+     "hold": 4.16
+    }
+   ]
+  },
+  {
+   "id": "B7_C1",
+   "beat": 7,
+   "sents": [
+    [
+     "B7_S1",
+     "to",
+     "window."
+    ]
+   ],
+   "treat": "photo",
+   "recipe": "claim stack",
+   "asset": "building-windows",
+   "sound": [
+    "wind-bed (high, thin)"
+   ],
+   "notes": "A period office facade; the camera tilts up the windows. No person, no fall \u2014 the image is the myth\u2019s, handled as an image.",
+   "start": 332.92,
+   "end": 338.86,
+   "dur": 5.94,
+   "elements": [
+    {
+     "text": "THE CRASH\u2019S MOST FAMOUS IMAGE",
+     "kind": "card",
+     "anchor": [
+      "B7_S1",
+      "famous"
+     ],
+     "reveal": 335.3,
+     "words": 5,
+     "need": 2.0,
+     "zone": "lower",
+     "persist": false,
+     "hold": 3.56
+    }
+   ]
+  },
+  {
+   "id": "B7_C2",
+   "beat": 7,
+   "sents": [
+    [
+     "B7_S1",
+     "from",
+     "window."
+    ],
+    [
+     "B7_S2"
+    ]
+   ],
+   "treat": "typo",
+   "recipe": "claim stack",
+   "asset": "plate-dark",
+   "sound": [
+    "stamp-v1 (denial)"
+   ],
+   "notes": "The refutation lands in two slams (C16).",
+   "start": 338.86,
+   "end": 341.66,
+   "dur": 2.8,
+   "elements": [
+    {
+     "text": "IT DID NOT HAPPEN.",
+     "kind": "kinetic",
+     "anchor": [
+      "B7_S2",
+      "it"
+     ],
+     "persist": true,
+     "reveal": 339.18,
+     "words": 4,
+     "need": 1.6,
+     "zone": "center",
+     "hold": 11.82
+    }
+   ]
+  },
+  {
+   "id": "B7_C3",
+   "beat": 7,
+   "sents": [
+    [
+     "B7_S3"
+    ]
+   ],
+   "treat": "data",
+   "recipe": "document quote",
+   "asset": null,
+   "sound": [
+    "paper-v1 (records)"
+   ],
+   "notes": "Ledger-style record card (C16).",
+   "start": 342.02,
+   "end": 350.36,
+   "dur": 8.34,
+   "elements": [
+    {
+     "text": "GALBRAITH WENT THROUGH THE DEATH RECORDS",
+     "kind": "card",
+     "anchor": [
+      "B7_S3",
+      "records:"
+     ],
+     "reveal": 343.86,
+     "words": 6,
+     "need": 2.4,
+     "zone": "lower",
+     "persist": false,
+     "hold": 7.14
+    },
+    {
+     "text": "OCT\u2013NOV 1929: AMONG THE YEAR\u2019S LOWEST",
+     "kind": "card",
+     "anchor": [
+      "B7_S3",
+      "lowest"
+     ],
+     "reveal": 348.58,
+     "words": 6,
+     "need": 2.4,
+     "zone": "lower",
+     "persist": false,
+     "hold": 2.42
+    }
+   ]
+  },
+  {
+   "id": "B7_C4",
+   "beat": 7,
+   "sents": [
+    [
+     "B7_S4"
+    ]
+   ],
+   "treat": "data",
+   "recipe": "ledger compare",
+   "asset": null,
+   "sound": [
+    "tick-v1",
+    "tick-v2 (the two counts)"
+   ],
+   "notes": "Two documented counts, compared (C16). Bars share one scale.",
+   "start": 351.0,
+   "end": 360.36,
+   "dur": 9.36,
+   "elements": [
+    {
+     "text": "MANHATTAN SUICIDES \u2014 FOUR WEEKS",
+     "kind": "label",
+     "anchor": [
+      "B7_S4",
+      "suicides"
+     ],
+     "reveal": 354.6,
+     "words": 4,
+     "need": 1.6,
+     "zone": "lower",
+     "persist": false,
+     "hold": 5.76
+    },
+    {
+     "text": "1929 \u2014 44",
+     "kind": "counter",
+     "anchor": [
+      "B7_S4",
+      "44"
+     ],
+     "reveal": 353.48,
+     "words": 2,
+     "need": 1.2,
+     "zone": "center",
+     "persist": false,
+     "hold": 6.88
+    },
+    {
+     "text": "1928 \u2014 53",
+     "kind": "counter",
+     "anchor": [
+      "B7_S4",
+      "53"
+     ],
+     "reveal": 357.2,
+     "words": 2,
+     "need": 1.2,
+     "zone": "center",
+     "persist": false,
+     "hold": 3.16
+    }
+   ]
+  },
+  {
+   "id": "B7_C5",
+   "beat": 7,
+   "sents": [
+    [
+     "B7_S5"
+    ],
+    [
+     "B7_S6",
+     "to",
+     "work."
+    ]
+   ],
+   "treat": "data",
+   "recipe": "timeline",
+   "asset": null,
+   "sound": [
+    "bed: darkens"
+   ],
+   "notes": "Two anchors only (C16); the climb is dated to the Depression years, not the crash week.",
+   "start": 360.36,
+   "end": 371.57,
+   "dur": 11.21,
+   "elements": [
+    {
+     "text": "17.0 PER 100,000 \u2014 1929",
+     "kind": "label",
+     "anchor": [
+      "B7_S6",
+      "17"
+     ],
+     "reveal": 363.3,
+     "words": 4,
+     "need": 1.6,
+     "zone": "lower",
+     "persist": false,
+     "hold": 8.27
+    },
+    {
+     "text": "21.3 \u2014 1932",
+     "kind": "label",
+     "anchor": [
+      "B7_S6",
+      "21"
+     ],
+     "reveal": 366.77,
+     "words": 2,
+     "need": 1.2,
+     "zone": "lower",
+     "persist": false,
+     "hold": 4.8
+    }
+   ]
+  },
+  {
+   "id": "B7_C6",
+   "beat": 7,
+   "sents": [
+    [
+     "B7_S6",
+     "from",
+     "work."
+    ],
+    [
+     "B7_S7"
+    ]
+   ],
+   "treat": "typo",
+   "recipe": "claim stack",
+   "asset": "headlines",
+   "sound": [
+    "paper-v2"
+   ],
+   "notes": "Over the headlines crowd photograph.",
+   "start": 371.57,
+   "end": 379.03,
+   "dur": 7.46,
+   "elements": [
+    {
+     "text": "A LEGEND NEEDS A DATE.",
+     "kind": "kinetic",
+     "anchor": [
+      "B7_S7",
+      "legend"
+     ],
+     "persist": true,
+     "reveal": 377.77,
+     "words": 5,
+     "need": 2.0,
+     "zone": "center",
+     "hold": 9.68
+    }
+   ]
+  },
+  {
+   "id": "B7_C7",
+   "beat": 7,
+   "sents": [
+    [
+     "B7_S8"
+    ]
+   ],
+   "treat": "typo",
+   "recipe": "claim stack",
+   "asset": "plate-ledger",
+   "sound": [
+    "stamp-v2 (entered in the ledger)"
+   ],
+   "notes": "The cost ledger opens on the ledger plate \u2014 bridge into pile three.",
+   "start": 379.43,
+   "end": 386.63,
+   "dur": 7.2,
+   "elements": [
+    {
+     "text": "DEBTS THAT SURVIVED THE PRICES",
+     "kind": "kinetic",
+     "anchor": [
+      "B7_S8",
+      "debts"
+     ],
+     "reveal": 382.13,
+     "words": 5,
+     "need": 2.0,
+     "zone": "center",
+     "persist": false,
+     "hold": 5.32
+    }
+   ]
+  },
+  {
+   "id": "B8_C1",
+   "beat": 8,
+   "sents": [
+    [
+     "B8_S1"
+    ]
+   ],
+   "treat": "photo",
+   "recipe": "amount reveal",
+   "asset": "coins-2",
+   "sound": [
+    "paper-v3 (passbook opens)",
+    "motif fragment"
+   ],
+   "notes": "FALLBACK (recorded): a US savings-passbook photograph was not obtained in PD sources (only Russian savings books and modern items surfaced) \u2014 the pile opens on a saver\u2019s coin macro (Morgan dollar, distinct file): saved money, coin by coin. Escalated by name in the design doc.",
+   "start": 387.45,
+   "end": 393.47,
+   "dur": 6.02,
+   "elements": [
+    {
+     "text": "PILE THREE \u2014 THE DEPOSITS",
+     "kind": "card",
+     "anchor": [
+      "B8_S1",
+      "deposits"
+     ],
+     "reveal": 388.57,
+     "words": 4,
+     "need": 1.6,
+     "zone": "lower",
+     "persist": false,
+     "hold": 4.9
+    }
+   ]
+  },
+  {
+   "id": "B8_C2",
+   "beat": 8,
+   "sents": [
+    [
+     "B8_S2",
+     "to",
+     "South."
+    ]
+   ],
+   "treat": "mapflow",
+   "recipe": "map route",
+   "asset": "us-map-b",
+   "sound": [
+    "whoosh-v2 (map travel south)"
+   ],
+   "notes": "MAP FLOW: second period US map (distinct edition). Nashville lights; the South is the new region.",
+   "start": 393.47,
+   "end": 400.95,
+   "dur": 7.48,
+   "elements": [
+    {
+     "text": "NOVEMBER 1930 \u2014 CALDWELL & COMPANY, NASHVILLE",
+     "kind": "card",
+     "anchor": [
+      "B8_S2",
+      "Caldwell"
+     ],
+     "reveal": 395.05,
+     "words": 5,
+     "need": 2.0,
+     "zone": "lower",
+     "persist": false,
+     "hold": 5.9
+    }
+   ]
+  },
+  {
+   "id": "B8_C3",
+   "beat": 8,
+   "sents": [
+    [
+     "B8_S2",
+     "from",
+     "South."
+    ]
+   ],
+   "treat": "mapflow",
+   "recipe": "map route",
+   "asset": "us-map-b",
+   "sound": [
+    "tick-v1 (Knoxville)",
+    "tick-v2 (Louisville)",
+    "bed: spread"
+   ],
+   "notes": "Documented pulses only along the documented affiliate links (Nashville\u2013Knoxville, Nashville\u2013Louisville, C17); the wider cascade is a soft regional wash (schematic), per the data contract. Same map file as B8_C2 \u2014 one continuous map shot in two design cues (counted once in the pool; see design doc note).",
+   "start": 400.95,
+   "end": 400.95,
+   "dur": 0.0,
+   "elements": [
+    {
+     "text": "AFFILIATES FELL \u2014 THEN SCORES OF BANKS",
+     "kind": "card",
+     "anchor": [
+      "B8_S2",
+      "dragged"
+     ],
+     "reveal": 398.93,
+     "words": 6,
+     "need": 2.4,
+     "zone": "lower",
+     "persist": false,
+     "hold": 2.48
+    }
+   ]
+  },
+  {
+   "id": "B8_C4",
+   "beat": 8,
+   "sents": [
+    [
+     "B8_S3"
+    ]
+   ],
+   "treat": "typo",
+   "recipe": "amount reveal",
+   "asset": "plate-dark",
+   "sound": [
+    "crowd-bed (dense, anxious)",
+    "door-v2 (the doors close)"
+   ],
+   "notes": "FALLBACK (recorded): the Bank of United States run photographs are press-archive images, not in LOC/Commons PD collections (searched both, plus the 1914 Schwenk queue \u2014 era-rejected). The shot goes typography-led: dateline + card over the dark plate, crowd room-tone under. Escalated by name in the design doc. C18.",
+   "start": 401.41,
+   "end": 407.87,
+   "dur": 6.46,
+   "elements": [
+    {
+     "text": "DECEMBER 11, 1930",
+     "kind": "dateline",
+     "anchor": [
+      "B8_S3",
+      "December"
+     ],
+     "reveal": 401.51,
+     "words": 3,
+     "need": 1.2,
+     "zone": "top",
+     "persist": false,
+     "hold": 6.88
+    },
+    {
+     "text": "FOURTH-LARGEST BANK IN NEW YORK",
+     "kind": "card",
+     "anchor": [
+      "B8_S3",
+      "fourth"
+     ],
+     "reveal": 404.93,
+     "words": 5,
+     "need": 2.0,
+     "zone": "lower",
+     "persist": false,
+     "hold": 3.46
+    }
+   ]
+  },
+  {
+   "id": "B8_C5",
+   "beat": 8,
+   "sents": [
+    [
+     "B8_S4"
+    ]
+   ],
+   "treat": "typo",
+   "recipe": "claim stack",
+   "asset": "plate-dark",
+   "sound": [
+    "bed: address changes \u2014 motif inverted"
+   ],
+   "notes": "Kinetic pivot.",
+   "start": 408.39,
+   "end": 410.35,
+   "dur": 1.96,
+   "elements": [
+    {
+     "text": "NOW THE FEAR CHANGED ADDRESS.",
+     "kind": "kinetic",
+     "anchor": [
+      "B8_S4",
+      "Now"
+     ],
+     "reveal": 408.39,
+     "words": 5,
+     "need": 2.0,
+     "zone": "center",
+     "persist": false,
+     "hold": 2.22
+    }
+   ]
+  },
+  {
+   "id": "B8_C6",
+   "beat": 8,
+   "sents": [
+    [
+     "B8_S5"
+    ]
+   ],
+   "treat": "typo",
+   "recipe": "claim stack",
+   "asset": "plate-dark",
+   "sound": [
+    "tick-v3"
+   ],
+   "notes": "First half of the question pair.",
+   "start": 410.61,
+   "end": 413.17,
+   "dur": 2.56,
+   "elements": [
+    {
+     "text": "NOT WHAT THEIR STOCKS WERE WORTH \u2014",
+     "kind": "kinetic",
+     "anchor": [
+      "B8_S5",
+      "no"
+     ],
+     "persist": true,
+     "reveal": 410.77,
+     "words": 6,
+     "need": 2.4,
+     "zone": "center",
+     "hold": 8.14
+    }
+   ]
+  },
+  {
+   "id": "B8_C7",
+   "beat": 8,
+   "sents": [
+    [
+     "B8_S6"
+    ]
+   ],
+   "treat": "photo",
+   "recipe": "cause chain",
+   "asset": "queue-line",
+   "sound": [
+    "crowd-bed (queue murmur)"
+   ],
+   "notes": "Depositors in line: they went to find out in person, all at once.",
+   "start": 413.35,
+   "end": 418.91,
+   "dur": 5.56,
+   "elements": [
+    {
+     "text": "WHETHER THEIR BANK WOULD OPEN TOMORROW",
+     "kind": "kinetic",
+     "anchor": [
+      "B8_S6",
+      "bank"
+     ],
+     "reveal": 414.03,
+     "words": 6,
+     "need": 2.4,
+     "zone": "center",
+     "persist": false,
+     "hold": 4.88
+    }
+   ]
+  },
+  {
+   "id": "B8_C8",
+   "beat": 8,
+   "sents": [
+    [
+     "B8_S7"
+    ],
+    [
+     "B8_S8"
+    ]
+   ],
+   "treat": "mech",
+   "recipe": "cause chain",
+   "asset": null,
+   "mech": "the-counter",
+   "sound": [
+    "clink-v1 (coins run out)",
+    "stamp-v3 (shutter)"
+   ],
+   "notes": "MECHANISM (Pattern 1, The Counter): claims wall of deposit slips vs the vault\u2019s coin stack; the queue drains the coins while most slips stay pinned. Ratio is illustrative (no bank-specific figure is sourced) \u2014 hatched fills + ILLUSTRATIVE stamp per the data contract.",
+   "start": 418.91,
+   "end": 424.81,
+   "dur": 5.9,
+   "elements": [
+    {
+     "text": "A BANK CANNOT PAY EVERY DEPOSITOR ON THE SAME DAY.",
+     "kind": "card",
+     "anchor": [
+      "B8_S7",
+      "cannot"
+     ],
+     "reveal": 419.57,
+     "words": 10,
+     "need": 4.0,
+     "zone": "lower",
+     "persist": false,
+     "hold": 5.24
+    },
+    {
+     "text": "NOT FRAUD. ARITHMETIC.",
+     "kind": "kinetic",
+     "anchor": [
+      "B8_S8",
+      "arithmetic."
+     ],
+     "persist": true,
+     "reveal": 423.61,
+     "words": 3,
+     "need": 1.2,
+     "zone": "center",
+     "hold": 5.38
+    }
+   ]
+  },
+  {
+   "id": "B8_C9",
+   "beat": 8,
+   "sents": [
+    [
+     "B8_S9",
+     "to",
+     "cash,"
+    ]
+   ],
+   "treat": "data",
+   "recipe": "money flow",
+   "asset": null,
+   "sound": [
+    "bed: circulation slows"
+   ],
+   "notes": "Money-stock gauge introduced full; it falls in the next shot (C19).",
+   "start": 424.81,
+   "end": 428.99,
+   "dur": 4.18,
+   "elements": [
+    {
+     "text": "THE RUNS SPREAD \u2014 CASH WAS HOARDED",
+     "kind": "card",
+     "anchor": [
+      "B8_S9",
+      "runs"
+     ],
+     "reveal": 425.47,
+     "words": 6,
+     "need": 2.4,
+     "zone": "lower",
+     "persist": false,
+     "hold": 3.52
+    }
+   ]
+  },
+  {
+   "id": "B8_C10",
+   "beat": 8,
+   "sents": [
+    [
+     "B8_S9",
+     "from",
+     "cash,"
+    ]
+   ],
+   "treat": "data",
+   "recipe": "money flow",
+   "asset": "coins",
+   "sound": [
+    "clink-v2 (coins into a drawer, hoarded)"
+   ],
+   "notes": "The gauge falls between the two documented endpoints (C19); coin macro as the hoard visual.",
+   "start": 428.99,
+   "end": 435.15,
+   "dur": 6.16,
+   "elements": [
+    {
+     "text": "MONEY SUPPLY \u2014 DOWN NEARLY 30%",
+     "kind": "counter",
+     "anchor": [
+      "B8_S9",
+      "30"
+     ],
+     "reveal": 430.59,
+     "words": 5,
+     "need": 2.0,
+     "zone": "center",
+     "persist": false,
+     "hold": 4.94
+    },
+    {
+     "text": "FALL 1930 \u2192 WINTER 1933",
+     "kind": "label",
+     "anchor": [
+      "B8_S9",
+      "winter"
+     ],
+     "reveal": 433.39,
+     "words": 4,
+     "need": 1.6,
+     "zone": "lower",
+     "persist": false,
+     "hold": 2.14
+    }
+   ]
+  },
+  {
+   "id": "B8_C11",
+   "beat": 8,
+   "sents": [
+    [
+     "B8_S10"
+    ]
+   ],
+   "treat": "photo",
+   "recipe": "amount reveal",
+   "asset": "bank-closed",
+   "sound": [
+    "door-v1 (one more door)"
+   ],
+   "notes": "A closed bank door; the count is the source\u2019s own \u201cabout\u201d (C20) \u2014 \u2248 styling.",
+   "start": 435.53,
+   "end": 440.77,
+   "dur": 5.24,
+   "elements": [
+    {
+     "text": "\u2248 9,000 BANKS SUSPENDED",
+     "kind": "counter",
+     "anchor": [
+      "B8_S10",
+      "9,000"
+     ],
+     "reveal": 437.27,
+     "words": 3,
+     "need": 1.2,
+     "zone": "center",
+     "persist": false,
+     "hold": 3.5
+    }
+   ]
+  },
+  {
+   "id": "B8_C12",
+   "beat": 8,
+   "sents": [
+    [
+     "B8_S11"
+    ]
+   ],
+   "treat": "data",
+   "recipe": "amount reveal",
+   "asset": "vault",
+   "sound": [
+    "bed: vault hush"
+   ],
+   "notes": "The empty vault behind the loss figure (C20, \u201cabout\u201d figures).",
+   "start": 440.77,
+   "end": 448.05,
+   "dur": 7.28,
+   "elements": [
+    {
+     "text": "\u2248 $1.3 BILLION \u2014 DEPOSITORS\u2019 LOSSES",
+     "kind": "counter",
+     "anchor": [
+      "B8_S11",
+      "1.3"
+     ],
+     "reveal": 442.32,
+     "words": 4,
+     "need": 1.6,
+     "zone": "center",
+     "persist": false,
+     "hold": 6.83
+    },
+    {
+     "text": "NO DEPOSIT INSURANCE",
+     "kind": "card",
+     "anchor": [
+      "B8_S11",
+      "insurance."
+     ],
+     "reveal": 447.65,
+     "words": 3,
+     "need": 1.2,
+     "zone": "lower",
+     "persist": false,
+     "hold": 1.5
+    }
+   ]
+  },
+  {
+   "id": "B8_C13",
+   "beat": 8,
+   "sents": [
+    [
+     "B8_S12"
+    ]
+   ],
+   "treat": "photo",
+   "recipe": "amount reveal",
+   "asset": "soup-kitchen",
+   "sound": [
+    "crowd-bed (soup line, quiet)"
+   ],
+   "notes": "Unemployed men at the Chicago soup kitchen, February 1931 (NARA). Rate is the 1933 average (C21).",
+   "start": 449.15,
+   "end": 455.55,
+   "dur": 6.4,
+   "elements": [
+    {
+     "text": "24.9% UNEMPLOYED \u2014 1933",
+     "kind": "counter",
+     "anchor": [
+      "B8_S12",
+      "24.9"
+     ],
+     "reveal": 451.19,
+     "words": 3,
+     "need": 1.2,
+     "zone": "center",
+     "persist": false,
+     "hold": 4.36
+    },
+    {
+     "text": "ONE WORKER IN FOUR",
+     "kind": "card",
+     "anchor": [
+      "B8_S12",
+      "one"
+     ],
+     "reveal": 452.83,
+     "words": 4,
+     "need": 1.6,
+     "zone": "lower",
+     "persist": false,
+     "hold": 2.72
+    }
+   ]
+  },
+  {
+   "id": "B8_C14",
+   "beat": 8,
+   "sents": [
+    [
+     "B8_S13"
+    ]
+   ],
+   "treat": "typo",
+   "recipe": "claim stack",
+   "asset": "unemployed",
+   "sound": [
+    "bed: resolves, somber"
+   ],
+   "notes": "The beat\u2019s verdict over the unemployed photograph (designed card summarizing the spoken sentence).",
+   "start": 455.55,
+   "end": 467.67,
+   "dur": 12.12,
+   "elements": [
+    {
+     "text": "THE COST WAS BORNE BY THE DEPOSITORS \u2014 AND THE JOBLESS.",
+     "kind": "kinetic",
+     "anchor": [
+      "B8_S13",
+      "depositors"
+     ],
+     "reveal": 461.63,
+     "words": 10,
+     "need": 4.0,
+     "zone": "center",
+     "persist": false,
+     "hold": 6.04
+    }
+   ]
+  },
+  {
+   "id": "B9_C1",
+   "beat": 9,
+   "sents": [
+    [
+     "B9_S1"
+    ],
+    [
+     "B9_S2"
+    ]
+   ],
+   "treat": "typo",
+   "recipe": "ledger compare",
+   "asset": "plate-ledger",
+   "sound": [
+    "paper-v1 (ledger page turns)"
+   ],
+   "notes": "The profit column of the ledger: ruled, and empty.",
+   "start": 467.67,
+   "end": 472.65,
+   "dur": 4.98,
+   "elements": [
+    {
+     "text": "AND WHO PROFITED?",
+     "kind": "kinetic",
+     "anchor": [
+      "B9_S1",
+      "profited?"
+     ],
+     "reveal": 467.91,
+     "words": 3,
+     "need": 1.2,
+     "zone": "center",
+     "persist": false,
+     "hold": 5.24
+    },
+    {
+     "text": "THE COLUMN IS ALMOST EMPTY.",
+     "kind": "kinetic",
+     "anchor": [
+      "B9_S2",
+      "column"
+     ],
+     "reveal": 470.99,
+     "words": 5,
+     "need": 2.0,
+     "zone": "center",
+     "persist": false,
+     "hold": 2.16
+    }
+   ]
+  },
+  {
+   "id": "B9_C2",
+   "beat": 9,
+   "sents": [
+    [
+     "B9_S3",
+     "to",
+     "calm;"
+    ]
+   ],
+   "treat": "data",
+   "recipe": "split compare",
+   "asset": null,
+   "sound": [
+    "clink-v3 (the pool\u2019s cash)"
+   ],
+   "notes": "HERO 3 build: the pool\u2019s purchase line is drawn at the documented $205 bid (C09).",
+   "start": 473.15,
+   "end": 477.27,
+   "dur": 4.12,
+   "elements": [
+    {
+     "text": "THE POOL BOUGHT AT $205",
+     "kind": "label",
+     "anchor": [
+      "B9_S3",
+      "cash"
+     ],
+     "reveal": 474.49,
+     "words": 5,
+     "need": 2.0,
+     "zone": "lower",
+     "persist": false,
+     "hold": 2.78
+    }
+   ]
+  },
+  {
+   "id": "B9_C3",
+   "beat": 9,
+   "sents": [
+    [
+     "B9_S3",
+     "from",
+     "calm;"
+    ]
+   ],
+   "treat": "data",
+   "recipe": "split compare",
+   "asset": null,
+   "sound": [
+    "riser-v2 reversed (the line sinks)",
+    "bed: sub-bass drop"
+   ],
+   "notes": "HERO 3: the market line falls through the pool\u2019s line; below the crossing, the frame\u2019s lower half takes the water tint \u2014 the purchases are underwater like everyone else\u2019s (C09+C10 arithmetic, waiver W7 recorded at Text Lock).",
+   "start": 477.27,
+   "end": 482.91,
+   "dur": 5.64,
+   "elements": [
+    {
+     "text": "BY TUESDAY \u2014 UNDERWATER",
+     "kind": "card",
+     "anchor": [
+      "B9_S3",
+      "Tuesday,"
+     ],
+     "reveal": 477.37,
+     "words": 3,
+     "need": 1.2,
+     "zone": "lower",
+     "persist": false,
+     "hold": 6.62
+    },
+    {
+     "text": "DOWN NEARLY A QUARTER IN TWO DAYS",
+     "kind": "label",
+     "anchor": [
+      "B9_S3",
+      "quarter"
+     ],
+     "reveal": 479.37,
+     "words": 7,
+     "need": 2.8,
+     "zone": "lower",
+     "persist": false,
+     "hold": 4.62
+    }
+   ]
+  },
+  {
+   "id": "B9_C4",
+   "beat": 9,
+   "sents": [
+    [
+     "B9_S4"
+    ]
+   ],
+   "treat": "typo",
+   "recipe": "claim stack",
+   "asset": "plate-dark",
+   "sound": [
+    "tick-v1"
+   ],
+   "notes": "Short sellers: the mechanism truth (C24).",
+   "start": 483.99,
+   "end": 488.27,
+   "dur": 4.28,
+   "elements": [
+    {
+     "text": "A FALLING MARKET PAYS THEM BY DESIGN.",
+     "kind": "kinetic",
+     "anchor": [
+      "B9_S4",
+      "falling"
+     ],
+     "persist": true,
+     "reveal": 486.31,
+     "words": 7,
+     "need": 2.8,
+     "zone": "center",
+     "hold": 12.1
+    }
+   ]
+  },
+  {
+   "id": "B9_C5",
+   "beat": 9,
+   "sents": [
+    [
+     "B9_S5"
+    ]
+   ],
+   "treat": "typo",
+   "recipe": "document quote",
+   "asset": "plate-parchment",
+   "sound": [
+    "paper-v2"
+   ],
+   "notes": "The evidence boundary, stated on screen (C24).",
+   "start": 488.45,
+   "end": 497.93,
+   "dur": 9.48,
+   "elements": [
+    {
+     "text": "THEIR FAMOUS FORTUNES REST ON MEMOIRS AND LEGEND",
+     "kind": "card",
+     "anchor": [
+      "B9_S5",
+      "memoirs"
+     ],
+     "zone": "upper",
+     "reveal": 489.87,
+     "words": 8,
+     "need": 3.2,
+     "persist": false,
+     "hold": 8.54
+    },
+    {
+     "text": "NOT ON RECORDS THAT SURVIVE CHECKING",
+     "kind": "card",
+     "anchor": [
+      "B9_S5",
+      "records"
+     ],
+     "reveal": 491.61,
+     "words": 6,
+     "need": 2.4,
+     "zone": "lower",
+     "persist": false,
+     "hold": 6.8
+    }
+   ]
+  },
+  {
+   "id": "B9_C6",
+   "beat": 9,
+   "sents": [
+    [
+     "B9_S6"
+    ],
+    [
+     "B9_S7",
+     "to",
+     "peak."
+    ]
+   ],
+   "treat": "data",
+   "recipe": "timeline",
+   "asset": null,
+   "sound": [
+    "bed: long fall"
+   ],
+   "notes": "The Dow line completes its fall to the documented bottom (C22).",
+   "start": 498.41,
+   "end": 508.51,
+   "dur": 10.1,
+   "elements": [
+    {
+     "text": "41.22 \u2014 JULY 8, 1932",
+     "kind": "counter",
+     "anchor": [
+      "B9_S7",
+      "41.22"
+     ],
+     "reveal": 505.15,
+     "words": 4,
+     "need": 1.6,
+     "zone": "center",
+     "persist": false,
+     "hold": 3.36
+    },
+    {
+     "text": "89% BELOW THE PEAK",
+     "kind": "label",
+     "anchor": [
+      "B9_S7",
+      "89"
+     ],
+     "reveal": 506.93,
+     "words": 4,
+     "need": 1.6,
+     "zone": "lower",
+     "persist": false,
+     "hold": 1.58
+    }
+   ]
+  },
+  {
+   "id": "B9_C7",
+   "beat": 9,
+   "sents": [
+    [
+     "B9_S7",
+     "from",
+     "peak."
+    ],
+    [
+     "B9_S8"
+    ],
+    [
+     "B9_S9"
+    ]
+   ],
+   "treat": "data",
+   "recipe": "timeline",
+   "asset": null,
+   "sound": [
+    "tick-v2 (1954 marker)"
+   ],
+   "notes": "The timeline stretches to 1954 (C22).",
+   "start": 508.51,
+   "end": 515.79,
+   "dur": 7.28,
+   "elements": [
+    {
+     "text": "381 AGAIN \u2014 NOVEMBER 1954",
+     "kind": "card",
+     "anchor": [
+      "B9_S8",
+      "381"
+     ],
+     "reveal": 510.07,
+     "words": 4,
+     "need": 1.6,
+     "zone": "lower",
+     "persist": false,
+     "hold": 5.72
+    },
+    {
+     "text": "TWENTY-FIVE YEARS.",
+     "kind": "kinetic",
+     "anchor": [
+      "B9_S9",
+      "years."
+     ],
+     "reveal": 514.43,
+     "words": 2,
+     "need": 1.2,
+     "zone": "center",
+     "persist": false,
+     "hold": 1.36
+    }
+   ]
+  },
+  {
+   "id": "B9_C8",
+   "beat": 9,
+   "sents": [
+    [
+     "B9_S10"
+    ],
+    [
+     "B9_S11"
+    ]
+   ],
+   "treat": "typo",
+   "recipe": "claim stack",
+   "asset": "bank-closed-2",
+   "sound": [
+    "door-v2 (soft, final)"
+   ],
+   "notes": "A second closed-bank photograph (distinct file from B8_C11).",
+   "start": 515.79,
+   "end": 521.63,
+   "dur": 5.84,
+   "elements": [
+    {
+     "text": "THE DEPOSITORS OF 9,000 BANKS\nWERE NEVER MADE WHOLE.",
+     "kind": "kinetic",
+     "anchor": [
+      "B9_S11",
+      "depositors"
+     ],
+     "reveal": 518.05,
+     "words": 9,
+     "need": 3.6,
+     "zone": "center",
+     "persist": false,
+     "hold": 4.32
+    }
+   ]
+  },
+  {
+   "id": "B10_C1",
+   "beat": 10,
+   "sents": [
+    [
+     "B10_S1"
+    ],
+    [
+     "B10_S2"
+    ]
+   ],
+   "treat": "typo",
+   "recipe": "claim stack",
+   "asset": "plate-dark",
+   "sound": [
+    "motif fragment"
+   ],
+   "notes": "The question returns, and the first answer lands.",
+   "start": 522.37,
+   "end": 528.63,
+   "dur": 6.26,
+   "elements": [
+    {
+     "text": "SO: WHERE DID THE MONEY GO?",
+     "kind": "kinetic",
+     "anchor": [
+      "B10_S1",
+      "So"
+     ],
+     "zone": "upper",
+     "reveal": 522.37,
+     "words": 6,
+     "need": 2.4,
+     "persist": false,
+     "hold": 6.26
+    },
+    {
+     "text": "MOST OF IT NEVER EXISTED AS MONEY.",
+     "kind": "kinetic",
+     "anchor": [
+      "B10_S2",
+      "Most"
+     ],
+     "zone": "center",
+     "reveal": 524.83,
+     "words": 7,
+     "need": 2.8,
+     "persist": false,
+     "hold": 3.8
+    }
+   ]
+  },
+  {
+   "id": "B10_C2",
+   "beat": 10,
+   "sents": [
+    [
+     "B10_S3",
+     "to",
+     "changed,"
+    ]
+   ],
+   "treat": "mech",
+   "recipe": "amount reveal",
+   "asset": null,
+   "mech": "price-tag",
+   "sound": [
+    "paper-v3 (the tag)"
+   ],
+   "notes": "The price tag object returns (continuity with B2_C8/C10): the last trade, multiplied by every share.",
+   "start": 528.63,
+   "end": 535.67,
+   "dur": 7.04,
+   "elements": [
+    {
+     "text": "\u2248 $126 BILLION \u2014 A PRICE",
+     "kind": "label",
+     "anchor": [
+      "B10_S3",
+      "price"
+     ],
+     "reveal": 529.89,
+     "words": 4,
+     "need": 1.6,
+     "zone": "lower",
+     "persist": false,
+     "hold": 5.78
+    }
+   ]
+  },
+  {
+   "id": "B10_C3",
+   "beat": 10,
+   "sents": [
+    [
+     "B10_S3",
+     "from",
+     "changed,"
+    ]
+   ],
+   "treat": "mech",
+   "recipe": "amount reveal",
+   "asset": null,
+   "mech": "price-tag",
+   "sound": [
+    "stamp-v1 (REPRICED stamp)"
+   ],
+   "notes": "When the last trade changed, the tag is stamped REPRICED. Same code object as B10_C2.",
+   "start": 535.67,
+   "end": 536.93,
+   "dur": 1.26,
+   "elements": [
+    {
+     "text": "REPRICED",
+     "kind": "kinetic",
+     "anchor": [
+      "B10_S3",
+      "changed."
+     ],
+     "reveal": 534.73,
+     "words": 1,
+     "need": 1.2,
+     "zone": "center",
+     "persist": false,
+     "hold": 2.34
+    }
+   ]
+  },
+  {
+   "id": "B10_C4",
+   "beat": 10,
+   "sents": [
+    [
+     "B10_S4"
+    ],
+    [
+     "B10_S5"
+    ],
+    [
+     "B10_S6"
+    ]
+   ],
+   "treat": "typo",
+   "recipe": "claim stack",
+   "asset": "plate-dark",
+   "sound": [
+    "stamp-v2",
+    "stamp-v3",
+    "stamp-v1 (three stamps, never the same take twice in a row)"
+   ],
+   "notes": "The three-beat slam trio; each lands on its spoken word.",
+   "start": 537.07,
+   "end": 540.77,
+   "dur": 3.7,
+   "elements": [
+    {
+     "text": "NOTHING BURNED.",
+     "kind": "kinetic",
+     "anchor": [
+      "B10_S4",
+      "burned."
+     ],
+     "reveal": 537.25,
+     "words": 2,
+     "need": 1.2,
+     "zone": "center",
+     "persist": false,
+     "hold": 4.48
+    },
+    {
+     "text": "NOTHING WAS STOLEN.",
+     "kind": "kinetic",
+     "anchor": [
+      "B10_S5",
+      "stolen."
+     ],
+     "reveal": 538.53,
+     "words": 3,
+     "need": 1.2,
+     "zone": "center",
+     "persist": false,
+     "hold": 3.2
+    },
+    {
+     "text": "IT WAS REPRICED.",
+     "kind": "kinetic",
+     "anchor": [
+      "B10_S6",
+      "repriced."
+     ],
+     "reveal": 539.95,
+     "words": 3,
+     "need": 1.2,
+     "zone": "center",
+     "persist": false,
+     "hold": 1.78
+    }
+   ]
+  },
+  {
+   "id": "B10_C5",
+   "beat": 10,
+   "sents": [
+    [
+     "B10_S7"
+    ]
+   ],
+   "treat": "data",
+   "recipe": "money flow",
+   "asset": null,
+   "sound": [
+    "clink-v2 (gold path home)"
+   ],
+   "notes": "Ledger reprise: the October line from B6, now as the answer\u2019s second pile (C12). Code-drawn card; no image repeats.",
+   "start": 541.73,
+   "end": 548.63,
+   "dur": 6.9,
+   "elements": [
+    {
+     "text": "THE BORROWED MONEY WENT HOME",
+     "kind": "card",
+     "anchor": [
+      "B10_S7",
+      "home:"
+     ],
+     "zone": "upper",
+     "reveal": 542.69,
+     "words": 5,
+     "need": 2.0,
+     "persist": false,
+     "hold": 6.84
+    },
+    {
+     "text": "\u2212$2.0 BILLION IN A SINGLE MONTH",
+     "kind": "label",
+     "anchor": [
+      "B10_S7",
+      "two"
+     ],
+     "reveal": 543.61,
+     "words": 6,
+     "need": 2.4,
+     "zone": "lower",
+     "persist": false,
+     "hold": 5.92
+    }
+   ]
+  },
+  {
+   "id": "B10_C6",
+   "beat": 10,
+   "sents": [
+    [
+     "B10_S8",
+     "to",
+     "kill."
+    ]
+   ],
+   "treat": "photo",
+   "recipe": "cause chain",
+   "asset": "smalltown-bank",
+   "sound": [
+    "bed: three-year toll, sparse"
+   ],
+   "notes": "A small-town bank of the era: banks that a rumor could kill.",
+   "start": 549.53,
+   "end": 560.35,
+   "dur": 10.82,
+   "elements": [
+    {
+     "text": "THE DEPOSITS DIED LAST \u2014 AND WORST",
+     "kind": "card",
+     "anchor": [
+      "B10_S8",
+      "died"
+     ],
+     "reveal": 552.13,
+     "words": 6,
+     "need": 2.4,
+     "zone": "lower",
+     "persist": false,
+     "hold": 8.22
+    }
+   ]
+  },
+  {
+   "id": "B10_C7",
+   "beat": 10,
+   "sents": [
+    [
+     "B10_S8",
+     "from",
+     "kill."
+    ],
+    [
+     "B10_S9",
+     "to",
+     "America."
+    ]
+   ],
+   "treat": "photo",
+   "recipe": "timeline",
+   "asset": "bank-holiday",
+   "sound": [
+    "door-v1 (doors, nationwide)"
+   ],
+   "notes": "Bank-holiday America (fallback: fdr photo moves here and C8 uses the holiday sign detail).",
+   "start": 560.35,
+   "end": 568.89,
+   "dur": 8.54,
+   "elements": [
+    {
+     "text": "MARCH 1933",
+     "kind": "dateline",
+     "anchor": [
+      "B10_S9",
+      "March"
+     ],
+     "reveal": 560.89,
+     "words": 2,
+     "need": 1.2,
+     "zone": "top",
+     "persist": false,
+     "hold": 8.0
+    }
+   ]
+  },
+  {
+   "id": "B10_C8",
+   "beat": 10,
+   "sents": [
+    [
+     "B10_S9",
+     "from",
+     "America."
+    ]
+   ],
+   "treat": "photo",
+   "recipe": "document quote",
+   "asset": "fdr",
+   "plate": "depthflow-gentle",
+   "sound": [
+    "paper-v1"
+   ],
+   "notes": "Roosevelt, March 1933 (NARA).",
+   "start": 568.89,
+   "end": 568.89,
+   "dur": -0.0,
+   "elements": [
+    {
+     "text": "FRANKLIN ROOSEVELT \u2014 THE NEW PRESIDENT",
+     "kind": "card",
+     "anchor": [
+      "B10_S9",
+      "Roosevelt,"
+     ],
+     "reveal": 566.57,
+     "words": 5,
+     "need": 2.0,
+     "zone": "lower",
+     "persist": false,
+     "hold": 3.4
+    }
+   ]
+  },
+  {
+   "id": "B10_C9",
+   "beat": 10,
+   "sents": [
+    [
+     "B10_S10"
+    ],
+    [
+     "B10_S11"
+    ]
+   ],
+   "treat": "typo",
+   "recipe": "claim stack",
+   "asset": "plate-dark",
+   "sound": [
+    "motif (unresolved fifth, channel signature)"
+   ],
+   "notes": "HOOK (lever 12): the end card plants the bank-holiday episode\u2019s question inside the final ~20 s (reveals at B10_S10, ~569 s; holds through the end). Narration already speaks the question; the card is its visual form.",
+   "start": 569.97,
+   "end": 582.21,
+   "dur": 12.24,
+   "elements": [
+    {
+     "text": "NEXT \u2014 MARCH 1933: WHICH BANKS REOPEN?",
+     "kind": "card",
+     "anchor": [
+      "B10_S10",
+      "reopen,"
+     ],
+     "reveal": 573.37,
+     "words": 6,
+     "need": 2.4,
+     "zone": "lower",
+     "persist": false,
+     "hold": 8.6
+    }
+   ]
+  }
+ ],
+ "mechanisms": {
+  "three-piles-intro": {
+   "pattern": "claim stack (shared object library)",
+   "props": [
+    {
+     "name": "pile-prices",
+     "display": "THE PRICES",
+     "certainty": "documented",
+     "source": "narration structure; quantities arrive at B2_C8/B6/B8"
+    },
+    {
+     "name": "pile-loans",
+     "display": "THE LOANS",
+     "certainty": "documented",
+     "source": "narration structure"
+    },
+    {
+     "name": "pile-deposits",
+     "display": "THE DEPOSITS",
+     "certainty": "documented",
+     "source": "narration structure"
+    }
+   ],
+   "rhythm": "labels attach to their piles in spoken order; no quantities shown before their sourced reveals"
+  },
+  "margin-build": {
+   "pattern": "Pattern 6 (The Pyramid) \u2014 build step",
+   "props": [
+    {
+     "name": "stock",
+     "display": "$100 OF STOCK",
+     "certainty": "documented",
+     "source": "C03 typical case"
+    },
+    {
+     "name": "own",
+     "display": "$10 YOUR OWN",
+     "certainty": "documented",
+     "source": "C03 (typically 10 percent)"
+    },
+    {
+     "name": "loan",
+     "display": "$90 BORROWED",
+     "certainty": "documented",
+     "source": "C03"
+    }
+   ],
+   "rhythm": "cue (price named) \u2192 transmission (coin + slip move in) \u2192 consequence (stack stands, collateral tag ties)"
+  },
+  "pyramid-full": {
+   "pattern": "Pattern 6 (The Pyramid)",
+   "props": [
+    {
+     "name": "base-loans",
+     "display": "\u2248 $22 BILLION",
+     "certainty": "estimated",
+     "source": "C04/S2"
+    },
+    {
+     "name": "tower-prices",
+     "display": "\u2248 $126 BILLION",
+     "certainty": "estimated",
+     "source": "C04/S2"
+    }
+   ],
+   "rhythm": "tower stands on the base; the CALL tag is the cue for B5\u2019s spiral; numbers at source precision, \u2248 styling for estimates"
+  },
+  "spiral-loop": {
+   "pattern": "Pattern 3 (The Circulation) as a closed loop / cause chain",
+   "props": [
+    {
+     "name": "station-sale",
+     "display": "A SALE LOWERS PRICES",
+     "certainty": "documented",
+     "source": "C03 mechanic"
+    },
+    {
+     "name": "station-call",
+     "display": "LOWER PRICES TRIGGER NEW CALLS",
+     "certainty": "documented",
+     "source": "C03 mechanic"
+    },
+    {
+     "name": "station-forced",
+     "display": "NEW CALLS FORCE NEW SALES",
+     "certainty": "documented",
+     "source": "C03 mechanic"
+    }
+   ],
+   "rhythm": "each station lights only as its clause is spoken; the return pulse closes the loop; no quantities (mechanism only) \u2014 SCHEMATIC"
+  },
+  "the-counter": {
+   "pattern": "Pattern 1 (The Counter)",
+   "props": [
+    {
+     "name": "claims-wall",
+     "display": "DEPOSIT SLIPS (CLAIMS)",
+     "certainty": "illustrative",
+     "source": "mechanism per narration B8_S7; no bank-specific ratio sourced"
+    },
+    {
+     "name": "vault-coins",
+     "display": "CASH IN THE VAULT",
+     "certainty": "illustrative",
+     "source": "same"
+    }
+   ],
+   "rhythm": "queue arrives (cue) \u2192 coins cross the counter (transmission) \u2192 coins end while slips remain (consequence); hatched fills + ILLUSTRATIVE stamp"
+  },
+  "price-tag": {
+   "pattern": "amount reveal / object reprise",
+   "props": [
+    {
+     "name": "tag",
+     "display": "\u2248 $126 BILLION \u2014 A PRICE",
+     "certainty": "estimated",
+     "source": "C04/S2"
+    }
+   ],
+   "rhythm": "the tag is the last trade made visible; the REPRICED stamp is the consequence"
+  }
+ },
+ "music_plan": {
+  "1": "Cold open \u2014 urgent, forensic: low strings pulse + ticker rhythm under; motif at 0:00; bed \u2248 \u221224 dB under speech, rising only in the S5 question gap.",
+  "2": "The build \u2014 measured, greedy: slow cello + coin ticks on the pyramid build; swell at the \u2248$126B reveal; \u221224 dB.",
+  "3": "The turn \u2014 dry, ironic: muted piano, metronomic; a hollow tick for Babson, a warm (false) major swell for Fisher, cut dead at \u201cBabson was right.\u201d",
+  "4": "Black Thursday \u2014 panic contained: strings ostinato + dense ticker; hard duck under Whitney\u2019s bid; false calm (major) over the weekend line, then a low call-tone.",
+  "5": "The spiral \u2014 mechanical dread: pulse tightens each loop; day-cards on drum-less stamps; bed thins to a single held note by pile one\u2019s collapse.",
+  "6": "The ledger \u2014 forensic, cold, then warm: near-silence + paper for the page turns; struck coin on each ledger line; first warm chord at \u201cthe banking system had not.\u201d Fullest forensic cue of the episode.",
+  "7": "The legend \u2014 wry, dry: solo piano, sparse; the two counts on wood ticks; bed darkens as the rate line climbs.",
+  "8": "Pile three \u2014 human, heaviest: low strings return, slow; crowd room tones; the counter scene near-silent except coins; long somber resolve at the verdict.",
+  "9": "Who profited \u2014 empty room: bed drops out under the empty column; a sub-bass sink under \u201cunderwater\u201d; sparse piano over the long fall to 1932; silence at \u201cnever made whole.\u201d",
+  "10": "The answer \u2014 resolved, then open: cello returns; the three stamps dry; motif resolves at \u201crepriced\u201d, then re-opens (unresolved fifth) under the 1933 hook card."
+ },
+ "grade": "ledger (series standard, from E5/E6): charcoal shadows, warm gold #c9aa73, ink #f2ece1, teal = money in, muted red = loss/risk"
+}
