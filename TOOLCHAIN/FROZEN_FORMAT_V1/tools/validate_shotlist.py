@@ -266,6 +266,14 @@ def main() -> int:
                         v.add(f"{sid}: {tpl} backing {asset_id} has no pool narration_line — "
                               f"the per-line fit must be recorded (asset-fit rule)")
         L = lim_t[tpl]
+        cam = props.get("camera")
+        if cam:
+            for k in ("scaleFrom", "scaleTo"):
+                if not isinstance(cam.get(k), (int, float)) or not (1.0 <= cam[k] <= 1.4):
+                    v.add(f"{sid}: camera.{k} must be within [1.0, 1.4]")
+            for k in ("txFrom", "txTo"):
+                if cam.get(k) is not None and not (-10 <= cam[k] <= 10):
+                    v.add(f"{sid}: camera.{k} must stay within +/-10% of frame width")
         if tpl == "PhotoFull":
             cap = props.get("caption")
             if cap:
@@ -278,6 +286,10 @@ def main() -> int:
                 v.add(f"{sid}: card title over {L['title_max_chars']} chars")
             if len(card.get("subline", "")) > L["subline_max_chars"]:
                 v.add(f"{sid}: card subline over {L['subline_max_chars']} chars")
+            if card.get("anchor", "bottom") not in ("bottom", "top"):
+                v.add(f"{sid}: card.anchor must be 'bottom' or 'top'")
+            if card.get("side") not in (None, "left", "right"):
+                v.add(f"{sid}: card.side must be 'left' or 'right'")
             check_window(v, sid, "card", {"text": card.get("title", ""), "reveal": card.get("reveal"), "out": card.get("out")}, dur, lim_g)
         elif tpl == "DocPage":
             cap = props.get("caption")
@@ -300,6 +312,20 @@ def main() -> int:
             if not band and not focus:
                 v.add(f"{sid}: DocPage needs a highlight band or a push-in focus — "
                       f"an unmarked full page renders too small to read (iteration -02)")
+            # Visible-zoom centre rule (iteration -05): the zoom
+            # target (focus, else band) must be centred in the view —
+            # the layout engine enforces the 1.5–2.0 end zoom and
+            # throws on an off-centre target; this is the data-level
+            # mirror so the failure surfaces before render.
+            target = focus or band
+            if target:
+                tol = (limits.get("gates") or {}).get("docpage_target_center_tolerance", 0.06)
+                tcx = (target["x0"] + target["x1"]) / 2
+                tcy = (target["y0"] + target["y1"]) / 2
+                if abs(tcx - 0.5) > tol or abs(tcy - 0.5) > tol:
+                    v.add(f"{sid}: DocPage zoom target centre ({tcx:.3f}, {tcy:.3f}) is not the "
+                          f"view centre — crop the excerpt so the spoken lines sit at its centre "
+                          f"(visible-zoom rule, iteration -05)")
         elif tpl == "MapShot":
             label = props.get("label")
             if label:
@@ -335,6 +361,20 @@ def main() -> int:
                     need = max(lim_g["min_hold_s"], words(val.get("text", "")) / lim_g["hold_words_per_second"])
                     if out - ats[0] < need - 1e-6:
                         v.add(f"{sid}: anchored value span {out - ats[0]:.2f}s < required {need:.2f}s (D6)")
+                # Final-value hold (iteration -05): after the last
+                # anchor the value rests fully visible for its D6
+                # reading time (value + label) before fade/shot end.
+                if ats:
+                    lab_t = (props.get("label") or {}).get("text", "")
+                    need_hold = max(lim_g["min_hold_s"],
+                                    words(val.get("text", "")) / lim_g["hold_words_per_second"],
+                                    (words(lab_t) / lim_g["hold_words_per_second"]) if lab_t else 0)
+                    if dur - ats[-1] < need_hold - 1e-6:
+                        v.add(f"{sid}: final value holds {dur - ats[-1]:.2f}s to shot end < "
+                              f"required {need_hold:.2f}s (final-value hold, iteration -05)")
+                    if out is not None and out - ats[-1] < need_hold - 1e-6:
+                        v.add(f"{sid}: final value holds {out - ats[-1]:.2f}s to its fade < "
+                              f"required {need_hold:.2f}s (final-value hold, iteration -05)")
             else:
                 check_window(v, sid, "value", val, dur, lim_g)
                 if val.get("count"):
@@ -342,6 +382,18 @@ def main() -> int:
                     if len(rev) == 2 and rev[1] - rev[0] < gates.get("count_min_window_s", 1.2) - 1e-6:
                         v.add(f"{sid}: count window {rev[1] - rev[0]:.2f}s < "
                               f"{gates.get('count_min_window_s', 1.2)}s minimum (counter flicker rule)")
+                    if len(rev) == 2:
+                        lab_t = (props.get("label") or {}).get("text", "")
+                        need_hold = max(lim_g["min_hold_s"],
+                                        words(val.get("text", "")) / lim_g["hold_words_per_second"],
+                                        (words(lab_t) / lim_g["hold_words_per_second"]) if lab_t else 0)
+                        if dur - rev[1] < need_hold - 1e-6:
+                            v.add(f"{sid}: final counted value holds {dur - rev[1]:.2f}s to shot end < "
+                                  f"required {need_hold:.2f}s (final-value hold, iteration -05)")
+                        outv = val.get("out")
+                        if outv is not None and outv - rev[1] < need_hold - 1e-6:
+                            v.add(f"{sid}: final counted value holds {outv - rev[1]:.2f}s to its fade < "
+                                  f"required {need_hold:.2f}s (final-value hold, iteration -05)")
             lab = props.get("label")
             if lab:
                 if len(lab["text"]) > L["label_max_chars"]:
@@ -357,6 +409,8 @@ def main() -> int:
                 v.add(f"{sid}: attribution over {L['attribution_max_chars']} chars")
         elif tpl == "KineticStatement":
             st = props.get("statement") or {}
+            if st.get("zone", "center") not in ("center", "left", "right", "lower"):
+                v.add(f"{sid}: statement.zone must be center, left, right or lower")
             if words(st.get("text", "")) > L["statement_max_words"]:
                 v.add(f"{sid}: statement over {L['statement_max_words']} words")
             if len(st.get("text", "")) > L["statement_max_chars"]:

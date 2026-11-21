@@ -23,6 +23,22 @@ Two layers, both fail-closed:
      and the owner reads every matte text shot as a black screen. The
      structural fix lives in the validator (real backings required);
      this gate is the pixel backstop and reports every shot's stats.
+  D) Highlight proof (iteration -05): for every sampled DocPage shot
+     with a band element, one frame inside the band window is checked
+     for pixel evidence of the band: the band's SCREEN rect at that
+     frame (base rect scaled about the zoom centre by the baked
+     spring's progress) must be measurably WARMER (mean R-B) than the
+     strips just above and below it — the gold tint's signature. The
+     -04 samples carried no band on the focus shots at all and the
+     owner saw no highlight anywhere; a designed-but-invisible band
+     now fails closed.
+  E) Photo motion floor (iteration -05): for every sampled
+     PhotoFull/PhotoCard shot, the photo element's recorded camera
+     path must clear gates.photo_min_camera_path with at least
+     gates.photo_min_scale_travel of scale travel. Pixel frame-diff
+     was measured and rejected as the gate: on the -04 file the coin
+     shot's diff measured HIGH (35) while reading as frozen — diff
+     tracks texture, not the composition travel a viewer perceives.
 
 Usage:
   python3 tools/check_render.py --shotlist S.json --manifest M.json \
@@ -137,13 +153,17 @@ def main() -> int:
         # (the zoom never re-aims at a focus rect or shifts right).
         credit_el = next((e for e in els if e["kind"] == "credit"), None)
         doc_el = next((e for e in els if e["kind"] == "doc"), None)
+        infl = None
         if credit_el and doc_el:
             cb = credit_el["bbox"]
             infl = {"x": cb["x"] - 8 * s, "y": cb["y"] - 8 * s,
                     "w": cb["w"] + 16 * s, "h": cb["h"] + 16 * s}
             if overlap(doc_el["bbox"], infl) > 0:
                 fails.append(f"{sid}: doc base box enters the credit zone")
+        if doc_el:
             zoom = doc_el.get("zoom")
+            if shot["template"] == "DocPage" and not zoom:
+                fails.append(f"{sid}: DocPage carries no push-in zoom (visible-zoom rule, iteration -05)")
             if zoom:
                 db = doc_el["bbox"]
                 # LAYOUT TEST (iteration -04): the push-in's centre is
@@ -153,11 +173,20 @@ def main() -> int:
                 if (abs(zoom["cx"] - (db["x"] + db["w"] / 2)) > 0.51
                         or abs(zoom["cy"] - (db["y"] + db["h"] / 2)) > 0.51):
                     fails.append(f"{sid}: doc zoom centre is not the document centre")
-                foot = {"x": zoom["cx"] - db["w"] * zoom["z"] / 2,
-                        "y": zoom["cy"] - db["h"] * zoom["z"] / 2,
-                        "w": db["w"] * zoom["z"], "h": db["h"] * zoom["z"]}
-                if overlap(foot, infl) > 0:
-                    fails.append(f"{sid}: doc push-in end state enters the credit zone")
+                # LAYOUT TEST (iteration -05): the end zoom must sit
+                # inside the visible band — the -04 samples shipped
+                # z = 1.00–1.10 and the pages read as static.
+                gates = limits.get("gates") or {}
+                zmin = gates.get("docpage_min_end_zoom", 1.5)
+                zmax = gates.get("docpage_max_end_zoom", 2.0)
+                if not (zmin - 0.011 <= zoom["z"] <= zmax + 0.011):
+                    fails.append(f"{sid}: doc end zoom {zoom['z']} outside [{zmin}, {zmax}] (visible-zoom rule)")
+                if infl:
+                    foot = {"x": zoom["cx"] - db["w"] * zoom["z"] / 2,
+                            "y": zoom["cy"] - db["h"] * zoom["z"] / 2,
+                            "w": db["w"] * zoom["z"], "h": db["h"] * zoom["z"]}
+                    if overlap(foot, infl) > 0:
+                        fails.append(f"{sid}: doc push-in end state enters the credit zone")
         # statement token integrity (iteration -03 mirror of the
         # layout/validator rule): one data word per rendered token.
         for e in els:
@@ -239,6 +268,111 @@ def main() -> int:
                         fails.append(
                             f"black-screen gate {sid}: midpoint frame near-black "
                             f"(mean={mean:.1f} < {mean_max}, std={std:.1f} < {std_max}) on a text-only shot")
+
+    # ---- D) highlight proof (iteration -05) ----
+    if args.segments:
+        import math
+
+        def spring_progress(u):
+            u = min(1.0, max(0.0, u))
+            raw = 1.0 - (1.0 + 6.0 * u) * math.exp(-6.0 * u)
+            return raw / (1.0 - 7.0 * math.exp(-6.0))
+
+        segments = json.loads(Path(args.segments).read_text())
+        gates = limits.get("gates") or {}
+        warm_min = gates.get("highlight_min_warmth_delta", 6.0)
+        shotlist_by_id = {s_["shot_id"]: s_ for s_ in shotlist["shots"]}
+        with tempfile.TemporaryDirectory() as td:
+            for seg in segments:
+                fps = seg.get("fps", 30)
+                starts = {sh["shot_id"]: sh["start_frame"] for sh in seg["shots"]}
+                for sh in seg["shots"]:
+                    sid = sh["shot_id"]
+                    mshot = man_shots.get(sid)
+                    srec = shotlist_by_id.get(sid)
+                    if not mshot or not srec or srec["template"] != "DocPage":
+                        continue
+                    band = next((e for e in mshot["elements"] if e["kind"] == "band"), None)
+                    if not band:
+                        fails.append(f"highlight proof {sid}: DocPage shot carries no highlight band")
+                        continue
+                    doc = next((e for e in mshot["elements"] if e["kind"] == "doc"), None)
+                    dur_s = srec["duration_s"]
+                    local = band["frames"]["from"] + 0.7 * (band["frames"]["to"] - band["frames"]["from"])
+                    gframe = starts[sid] + int(round(local))
+                    png = Path(td) / f"hl-{sid}.png"
+                    subprocess.run(
+                        ["ffmpeg", "-y", "-v", "error", "-i", seg["video"], "-vf",
+                         f"select=eq(n\\,{gframe})", "-vsync", "0", "-frames:v", "1", str(png)],
+                        check=True, stdin=subprocess.DEVNULL)
+                    img = np.asarray(Image.open(png).convert("RGB"), dtype=np.float64)
+                    ih, iw = img.shape
+                    kx, ky = iw / W, ih / H
+                    # band screen rect at this frame: base rect scaled
+                    # about the zoom centre by the spring's progress.
+                    zoom = (doc or {}).get("zoom")
+                    cx = zoom["cx"] if zoom else doc["bbox"]["x"] + doc["bbox"]["w"] / 2
+                    cy = zoom["cy"] if zoom else doc["bbox"]["y"] + doc["bbox"]["h"] / 2
+                    z_end = zoom["z"] if zoom else 1.05
+                    p = spring_progress((local / fps) / dur_s) if dur_s > 0 else 1.0
+                    zp = 1.0 + (z_end - 1.0) * p
+                    b = band["bbox"]
+                    sx0 = (cx + (b["x"] - cx) * zp) * kx
+                    sx1 = (cx + (b["x"] + b["w"] - cx) * zp) * kx
+                    sy0 = (cy + (b["y"] - cy) * zp) * ky
+                    sy1 = (cy + (b["y"] + b["h"] - cy) * zp) * ky
+                    x0, x1 = max(0, int(sx0)), min(iw, int(sx1))
+                    y0, y1 = max(0, int(sy0)), min(ih, int(sy1))
+                    if x1 - x0 < 8 or y1 - y0 < 4:
+                        fails.append(f"highlight proof {sid}: band is off-frame at frame {gframe}")
+                        continue
+                    rb = img[:, :, 0] - img[:, :, 2]
+                    inside = float(rb[y0:y1, x0:x1].mean())
+                    strip = max(4, int((y1 - y0) * 0.35))
+                    parts = []
+                    if y0 - strip >= 0:
+                        parts.append(float(rb[y0 - strip:y0, x0:x1].mean()))
+                    if y1 + strip <= ih:
+                        parts.append(float(rb[y1:y1 + strip, x0:x1].mean()))
+                    if not parts:
+                        fails.append(f"highlight proof {sid}: no surround strips available at frame {gframe}")
+                        continue
+                    surround = sum(parts) / len(parts)
+                    delta = inside - surround
+                    print(f"highlight proof: {sid} @frame {gframe} warmth inside={inside:.1f} "
+                          f"surround={surround:.1f} delta={delta:.1f} (needs >= {warm_min})")
+                    if delta < warm_min:
+                        fails.append(
+                            f"highlight proof {sid}: band not visible at frame {gframe} "
+                            f"(warmth delta {delta:.1f} < {warm_min})")
+
+    # ---- E) photo motion floor (iteration -05) ----
+    if args.segments:
+        segments = json.loads(Path(args.segments).read_text())
+        gates = limits.get("gates") or {}
+        path_min = gates.get("photo_min_camera_path", 0.14)
+        scale_min = gates.get("photo_min_scale_travel", 0.10)
+        shotlist_by_id = {s_["shot_id"]: s_ for s_ in shotlist["shots"]}
+        for seg in segments:
+            for sh in seg["shots"]:
+                sid = sh["shot_id"]
+                srec = shotlist_by_id.get(sid)
+                mshot = man_shots.get(sid)
+                if not srec or not mshot or srec["template"] not in ("PhotoFull", "PhotoCard"):
+                    continue
+                photo = next((e for e in mshot["elements"] if e["kind"] == "photo"), None)
+                cam = (photo or {}).get("camera")
+                if not cam:
+                    fails.append(f"photo motion gate {sid}: photo element carries no camera path")
+                    continue
+                path = abs(cam["scaleTo"] - cam["scaleFrom"]) + abs(cam["txTo"] - cam["txFrom"]) / 100.0
+                travel = abs(cam["scaleTo"] - cam["scaleFrom"])
+                print(f"photo motion gate: {sid} path={path:.3f} scale_travel={travel:.3f} "
+                      f"(needs path >= {path_min}, travel >= {scale_min})")
+                if path < path_min or travel < scale_min:
+                    fails.append(
+                        f"photo motion gate {sid}: camera path {path:.3f} / scale travel {travel:.3f} "
+                        f"below the floor ({path_min} / {scale_min}) — the shot reads as frozen")
 
     if fails:
         print(f"CHECK FAIL ({len(fails)}):")

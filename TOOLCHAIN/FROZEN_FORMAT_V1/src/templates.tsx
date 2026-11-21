@@ -125,15 +125,33 @@ const PlateEl: React.FC<{ el: El; radius?: number }> = ({ el, radius = 3 }) => {
 
 const PhotoBg: React.FC<{ shot: ShotData; dim?: number }> = ({ shot, dim = 1 }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { width, height, fps } = useVideoConfig();
   // Baked critically-damped spring camera (src/camera.mjs): the motion
   // history is a precomputed table, so the drift is frame-deterministic.
   // Only this background layer ever moves — text is never transformed.
   const table = useMemo(() => springTable(shot.duration_s), [shot.duration_s]);
   const p = springAt(table, frame / fps, shot.duration_s);
-  const seed = [...shot.shot_id].reduce((a, c) => a + c.charCodeAt(0), 0);
-  const scale = seed % 2 === 0 ? lerp(1.05, 1.12, p) : lerp(1.12, 1.05, p);
-  const tx = (seed % 2 === 0 ? 1 : -1) * (p - 0.5) * 2.2;
+  // Camera path (pilot iteration -05): the layout engine records the
+  // backdrop camera on the photo element (props.camera in the shot
+  // data, else the historical seed drift); render exactly that path,
+  // so the manifest's camera is the camera on screen.
+  const cam = useMemo(() => {
+    try {
+      const l = layoutShot(shot as any, { width, height, fps }) as { elements: El[] };
+      return (l.elements.find((e) => e.kind === 'photo') as any)?.camera as
+        { scaleFrom: number; scaleTo: number; txFrom: number; txTo: number } | undefined;
+    } catch { return undefined; }
+  }, [shot, width, height, fps]);
+  let scale: number;
+  let tx: number;
+  if (cam) {
+    scale = lerp(cam.scaleFrom, cam.scaleTo, p);
+    tx = lerp(cam.txFrom, cam.txTo, p);
+  } else {
+    const seed = [...shot.shot_id].reduce((a, c) => a + c.charCodeAt(0), 0);
+    scale = seed % 2 === 0 ? lerp(1.05, 1.12, p) : lerp(1.12, 1.05, p);
+    tx = (seed % 2 === 0 ? 1 : -1) * (p - 0.5) * 2.2;
+  }
   if (!shot.asset) return null;
   return (
     <AbsoluteFill style={{ overflow: 'hidden', background: '#0e0d0b' }}>
@@ -243,9 +261,10 @@ export const DocPage: React.FC<{ shot: ShotData }> = ({ shot }) => {
   const table = useMemo(() => springTable(shot.duration_s), [shot.duration_s]);
   const p = springAt(table, frame / fps, shot.duration_s);
   const b = shot.props.band;
-  // Push-in (iteration -02; centre rule in iteration -04): when
-  // props.focus names the lines a shot is about, the camera (image
-  // layer only — the band rides inside the same div) pushes in,
+  // Push-in (iteration -02; centre rule in iteration -04; visible
+  // zoom restored in iteration -05): when the layout recorded a
+  // zoom (target = props.focus, else the highlight band), the camera
+  // (image layer only — the band rides inside the same div) pushes in,
   // following the same baked spring as every other camera move. The
   // end state is computed by the layout engine and recorded as
   // doc.zoom, so the zoom that renders is the zoom the manifest
@@ -256,10 +275,11 @@ export const DocPage: React.FC<{ shot: ShotData }> = ({ shot }) => {
   // by re-aiming the zoom at an off-center rect.
   let docTransform = `scale(${1 + 0.05 * p})`;
   let docOrigin = '50% 50%';
-  const focus = (doc as any)?.focus as { x0: number; y0: number; x1: number; y1: number } | undefined;
   const zoom = (doc as any)?.zoom as { z: number; cx: number; cy: number } | undefined;
   const crop = (doc as any)?.crop as { x0: number; y0: number; x1: number; y1: number } | undefined;
-  if (doc && focus && zoom) {
+  // Iteration -05: the zoom target may be the highlight band (no
+  // focus prop) — the transform keys on the recorded zoom alone.
+  if (doc && zoom) {
     const db = doc.bbox;
     const ox = db.w / 2;
     const oy = db.h / 2;
@@ -541,7 +561,8 @@ export const KineticStatement: React.FC<{ shot: ShotData }> = ({ shot }) => {
           ...box(st),
           ...FONT_CSS.playfair700, fontSize: st.fontSize, color: INK,
           lineHeight: `${(st.fontSize ?? 50) * LINE_HEIGHT.playfair700}px`,
-          textShadow: '0 2px 12px rgba(0,0,0,0.8)', textAlign: 'center',
+          textShadow: '0 2px 12px rgba(0,0,0,0.8)',
+          textAlign: ((st as any).align ?? 'center') as any,
         }}>
           {lineWords
             ? lineWords.map((row, ri) => (

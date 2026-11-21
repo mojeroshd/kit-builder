@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""FROZEN FORMAT v1.4 — negative tests for the chart templates.
+"""FROZEN FORMAT v1.5 — negative tests for the chart templates
+(+ iteration -05: DocPage zoom centre, NumberCard final-value hold).
 
 Proves the two enforcement layers reject an out-of-limits prop for
 EVERY new template: the pre-render validator (exit 1 with the rule
@@ -202,6 +203,84 @@ def main() -> int:
             print(f"BAD {tpl}: layout/manifest exit {rc} (want 1 — render fails closed)")
             if not ok:
                 fails.append(f"{tpl}: layout engine did not throw:\n{out}")
+
+        # ---- iteration -05 rules: DocPage zoom centre + counter hold ----
+        cues2 = {"spans": [{"id": "X1", "span_start": 0.0, "span_end": 6.0},
+                           {"id": "X2", "span_start": 6.0, "span_end": 12.0}]}
+        (td / "cues2.json").write_text(json.dumps(cues2))
+
+        def extra_shotlist(doc_focus, last_anchor_at):
+            return {"shots": [
+                {"shot_id": "N-DocPage", "template": "DocPage",
+                 "start": 0.0, "end": 6.0, "duration_s": 6.0,
+                 "narration": {"cue_id": "X1"}, "asset_id": "A1",
+                 "asset": {"file": "a1.jpg"}, "credit": "Public domain",
+                 "props": {"docAspect": 0.63, "focus": doc_focus,
+                           "band": {"x0": 0.15, "y0": 0.3, "x1": 0.85, "y1": 0.7},
+                           "bandWindow": {"reveal": [0.4, 0.7], "out": 5.8}}},
+                {"shot_id": "N-NumberCard", "template": "NumberCard",
+                 "start": 6.0, "end": 12.0, "duration_s": 6.0,
+                 "narration": {"cue_id": "X2"}, "asset_id": "A2",
+                 "asset": {"file": "a2.jpg"}, "credit": "Public domain",
+                 "props": {"value": {"text": "$5,000", "count": False, "reveal": [0.0, 0.3],
+                                     "out": 5.8,
+                                     "anchors": [{"at": 0.0, "value": 0},
+                                                 {"at": last_anchor_at, "value": 5000}]},
+                           "label": {"text": "PAID IN", "reveal": [0.0, 0.3], "out": 5.8}}},
+            ]}
+
+        def run_validator2(shotlist):
+            p = td / "shotlist2.json"
+            p.write_text(json.dumps(shotlist))
+            r = subprocess.run(
+                [sys.executable, str(HERE / "validate_shotlist.py"),
+                 "--shotlist", str(p), "--pool", str(td / "pool.json"),
+                 "--cues", str(td / "cues2.json"), "--assets-dir", str(assets)],
+                capture_output=True, text=True)
+            return r.returncode, r.stdout + r.stderr
+
+        def run_manifest2(shotlist):
+            p = td / "shotlist2.json"
+            p.write_text(json.dumps(shotlist))
+            r = subprocess.run(
+                ["node", str(HERE / "build_manifest.mjs"), str(p), str(td / "manifest2.json")],
+                capture_output=True, text=True)
+            return r.returncode, r.stdout + r.stderr
+
+        good2 = extra_shotlist({"x0": 0.1, "y0": 0.2, "x1": 0.9, "y1": 0.8}, 3.0)
+        rc, out = run_validator2(good2)
+        print(f"GOOD -05 fixtures (DocPage + NumberCard): validator exit {rc} (want 0)")
+        if rc != 0:
+            fails.append(f"GOOD -05 fixtures rejected:\n{out}")
+        rc, out = run_manifest2(good2)
+        print(f"GOOD -05 fixtures: layout/manifest exit {rc} (want 0)")
+        if rc != 0:
+            fails.append(f"GOOD -05 fixtures failed layout:\n{out}")
+        else:
+            man2 = json.loads((td / "manifest2.json").read_text())
+            doc = next(s for s in man2["shots"] if s["shot_id"] == "N-DocPage")
+            zoom = next(e for e in doc["elements"] if e["kind"] == "doc").get("zoom") or {}
+            ok = 1.5 - 0.011 <= zoom.get("z", 0) <= 2.0 + 0.011
+            print(f"GOOD -05 DocPage end zoom z={zoom.get('z')} (want within [1.5, 2.0])")
+            if not ok:
+                fails.append(f"GOOD -05 DocPage zoom out of band: {zoom}")
+
+        for name, shotlist, fragment in (
+            ("DocPage off-centre zoom target",
+             extra_shotlist({"x0": 0.0, "y0": 0.2, "x1": 0.6, "y1": 0.8}, 3.0), "zoom target centre"),
+            ("NumberCard final-value hold shortfall",
+             extra_shotlist({"x0": 0.1, "y0": 0.2, "x1": 0.9, "y1": 0.8}, 5.5), "final-value hold"),
+        ):
+            rc, out = run_validator2(shotlist)
+            ok = rc == 1 and fragment in out
+            print(f"BAD {name}: validator exit {rc}, rule named: {fragment in out} (want exit 1 + rule)")
+            if not ok:
+                fails.append(f"{name}: validator did not reject as expected:\n{out}")
+            rc, out = run_manifest2(shotlist)
+            ok = rc == 1 and fragment in out
+            print(f"BAD {name}: layout/manifest exit {rc}, rule named: {fragment in out} (want 1 + rule)")
+            if not ok:
+                fails.append(f"{name}: layout engine did not throw as expected:\n{out}")
 
     if fails:
         print(f"\nNEGATIVE TESTS FAIL ({len(fails)}):")

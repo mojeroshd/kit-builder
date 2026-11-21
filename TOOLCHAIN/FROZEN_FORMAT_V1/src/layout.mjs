@@ -89,6 +89,37 @@ function wordCount(text) {
   return text.split(/\s+/).filter((t) => /[\p{L}\p{N}]/u.test(t)).length;
 }
 
+// Backdrop camera (pilot iteration -05): the baked-spring move a photo
+// element travels, recorded ON the element so the manifest describes
+// the motion the render performs. Default = the historical seed drift
+// (shot_id char-sum parity), so shots without props.camera render
+// pixel-identically to v1.0–v1.4. props.camera overrides it in data:
+// {scaleFrom, scaleTo, txFrom, txTo} with tx in % of frame width.
+export function cameraFor(shot) {
+  const c = shot.props && shot.props.camera;
+  if (c) {
+    for (const k of ['scaleFrom', 'scaleTo']) {
+      if (!(typeof c[k] === 'number' && c[k] >= 1.0 && c[k] <= 1.4)) {
+        throw new LimitError(`${shot.shot_id}: camera.${k} must be within [1.0, 1.4]`);
+      }
+    }
+    const txF = c.txFrom ?? 0;
+    const txT = c.txTo ?? 0;
+    if (!(Math.abs(txF) <= 10 && Math.abs(txT) <= 10)) {
+      throw new LimitError(`${shot.shot_id}: camera tx must stay within +/-10% of frame width`);
+    }
+    return { scaleFrom: c.scaleFrom, scaleTo: c.scaleTo, txFrom: txF, txTo: txT };
+  }
+  const seed = [...shot.shot_id].reduce((a, ch) => a + ch.charCodeAt(0), 0);
+  return seed % 2 === 0
+    ? { scaleFrom: 1.05, scaleTo: 1.12, txFrom: -1.1, txTo: 1.1 }
+    : { scaleFrom: 1.12, scaleTo: 1.05, txFrom: 1.1, txTo: -1.1 };
+}
+
+export function cameraPath(cam) {
+  return Math.abs(cam.scaleTo - cam.scaleFrom) + Math.abs(cam.txTo - cam.txFrom) / 100;
+}
+
 // Every text prop carries {text, reveal:[startS,endS], out:outS} in
 // shot-local seconds. The hold rule (STAGE_RULES D6) is enforced here.
 function textWindow(shot, prop, label) {
@@ -285,7 +316,7 @@ function chartScaffold(shot, ctx, elements, credit, allFrames, opts) {
   const { W, H, s, safe } = ctx;
   const L = LIMITS.templates[shot.template];
   requireAsset(shot, shot.template);
-  elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: { x: 0, y: 0, w: W, h: H }, frames: allFrames, plate: false });
+  elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: { x: 0, y: 0, w: W, h: H }, frames: allFrames, plate: false, camera: cameraFor(shot) });
   const chartProp = shot.props[opts.chartProp];
   const win = chartWindow(shot, chartProp, `props.${opts.chartProp}`);
   const plateBox = { x: safe.x, y: safe.y, w: safe.w, h: safe.h };
@@ -1009,17 +1040,25 @@ export function layoutShot(shot, env) {
   switch (shot.template) {
     case 'PhotoFull': {
       requireAsset(shot, 'PhotoFull');
-      elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false });
+      elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false, camera: cameraFor(shot) });
       if (shot.props.caption) captionPlate(shot, ctx, elements, shot.props.caption, 'caption', L);
       break;
     }
     case 'PhotoCard': {
       requireAsset(shot, 'PhotoCard');
-      elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false });
+      elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false, camera: cameraFor(shot) });
       const card = shot.props.card;
       if (!card) throw new LimitError(`${shot.shot_id}: PhotoCard requires props.card`);
       const side = card.side ?? (credit ? 'right' : 'left');
-      if (side === 'left' && credit) {
+      // Card anchor (pilot iteration -05): 'bottom' (default, the
+      // v1.0–v1.4 geometry) or 'top' — a top-anchored card keeps the
+      // card off the lower part of a document-photo (the -04 STOCK
+      // NOTES card sat on the banknote's printed obligation text).
+      const anchor = card.anchor ?? 'bottom';
+      if (anchor !== 'bottom' && anchor !== 'top') {
+        throw new LimitError(`${shot.shot_id}: card.anchor must be 'bottom' or 'top'`);
+      }
+      if (side === 'left' && credit && anchor === 'bottom') {
         throw new LimitError(`${shot.shot_id}: card side=left collides with the bottom-left credit zone; use right`);
       }
       const win = textWindow(shot, { text: card.title, reveal: card.reveal, out: card.out }, 'card');
@@ -1042,12 +1081,20 @@ export function layoutShot(shot, env) {
       const gap2 = 6 * s;
       const cardH = pad * 2 + ruleH + gap1 + titleFit.height + (subFit ? gap2 + subFit.height : 0);
       const cardX = side === 'left' ? safe.x : W - safe.x - cardW;
-      let cardY = H - H * G.safe_margin_bottom_frac - cardH;
+      let cardY = anchor === 'top' ? safe.y : H - H * G.safe_margin_bottom_frac - cardH;
       // A long credit can reach under a bottom-anchored card (pilot
       // -02: B6_C4's 84-char credit overlapped the card subline).
       // Construction fix: when the credit's box would intersect the
-      // card's, the card stacks above the credit zone.
-      if (credit) {
+      // card's, the card stacks above the credit zone. A top-anchored
+      // card sits at the safe top and cannot reach the credit; if it
+      // somehow does, fail closed.
+      if (credit && anchor === 'top') {
+        const cb = credit.bbox;
+        if (cb.x + cb.w > cardX && cb.x < cardX + cardW && cb.y < cardY + cardH && cb.y + cb.h > cardY) {
+          throw new LimitError(`${shot.shot_id}: top-anchored card intersects the credit zone`);
+        }
+      }
+      if (credit && anchor === 'bottom') {
         const cb = credit.bbox;
         const xOverlap = cb.x + cb.w > cardX && cb.x < cardX + cardW;
         const yOverlap = cb.y < cardY + cardH && cb.y + cb.h > cardY;
@@ -1135,14 +1182,41 @@ export function layoutShot(shot, env) {
       // right with black at the left and the credit squeezed.
       // Iteration -04: the push-in scales about the VIEW CENTRE and
       // the centre never moves — `zoom` records the view centre
-      // itself as (cx, cy). If the centred document would collide
-      // with the zone, the zoom steps down; if the view cannot clear
-      // it at any zoom, the document view scales down and placement
-      // retries — it never shifts right.
+      // itself as (cx, cy). Iteration -05 keeps the centre rule and
+      // restores the visible zoom (block below): collisions are
+      // cleared by scaling the VIEW down — never by stepping the
+      // zoom below its floor and never by shifting.
       const creditRect = credit
         ? { x: credit.bbox.x - 8 * s, y: credit.bbox.y - 8 * s, w: credit.bbox.w + 16 * s, h: credit.bbox.h + 16 * s }
         : null;
       const rectsHit = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+      // Pilot iteration -05 (owner ruling on the -04 samples): the
+      // -04 centre rule held, but its zoom died — end zooms of
+      // 1.00–1.10 read as static pages ("no zoom on the document").
+      // The push-in now ENDS inside [gates.docpage_min_end_zoom,
+      // gates.docpage_max_end_zoom] (1.5–2.0) on every DocPage shot.
+      // The zoom target is the focus rect, else the highlight band;
+      // its size sets the fill zoom and its CENTRE must sit at the
+      // view centre within gates.docpage_target_center_tolerance —
+      // the data crops the excerpt to centre the spoken lines, so a
+      // z≈1.0 or off-centre DocPage is unrepresentable. The pivot
+      // stays the view centre (zoom.cx/cy == the doc box centre).
+      // Credit protection: if the base box or the centred end state
+      // would enter the credit rect, the VIEW scales down and
+      // placement retries — the zoom never steps below the floor
+      // and the view never shifts.
+      const GATE = LIMITS.gates;
+      const target = focus ?? (shot.props.band
+        ? { x0: shot.props.band.x0, y0: shot.props.band.y0, x1: shot.props.band.x1, y1: shot.props.band.y1 }
+        : null);
+      if (target) {
+        const tcx = (target.x0 + target.x1) / 2;
+        const tcy = (target.y0 + target.y1) / 2;
+        if (Math.abs(tcx - 0.5) > GATE.docpage_target_center_tolerance
+          || Math.abs(tcy - 0.5) > GATE.docpage_target_center_tolerance) {
+          throw new LimitError(`${shot.shot_id}: DocPage zoom target centre (${round2(tcx)}, ${round2(tcy)}) is not the view centre — crop the excerpt so the spoken lines sit at its centre`);
+        }
+      }
       const maxW = W * L.doc_max_width_frac;
       const maxH = H * (hasCaption ? 0.8 : L.doc_max_height_frac);
       let dw = 0, dh = 0, dx = 0, dy = 0, zoom = null;
@@ -1153,33 +1227,22 @@ export function layoutShot(shot, env) {
         if (dh > maxH * viewScale) { dh = maxH * viewScale; dw = dh * viewAspect; }
         dx = (W - dw) / 2;
         dy = (hasCaption ? H * 0.46 : H / 2) - dh / 2;
-        let clear = true;
-        if (creditRect && rectsHit({ x: dx, y: dy, w: dw, h: dh }, creditRect)) {
-          dy = creditRect.y - dh;
-          if (dy < -dh * 0.5) clear = false;
-        }
+        let clear = !creditRect || !rectsHit({ x: dx, y: dy, w: dw, h: dh }, creditRect);
         zoom = null;
-        if (clear && focus) {
-          const fw = (focus.x1 - focus.x0) * dw;
-          const fh = (focus.y1 - focus.y0) * dh;
-          const zMax = Math.max(1, Math.min((W * 0.94) / fw, (H * 0.86) / fh, 3));
+        if (clear && target) {
+          const fw = (target.x1 - target.x0) * dw;
+          const fh = (target.y1 - target.y0) * dh;
+          const zFill = Math.min((W * 0.94) / fw, (H * 0.86) / fh);
+          const z = Math.min(GATE.docpage_max_end_zoom, Math.max(GATE.docpage_min_end_zoom, zFill));
           const vcx = dx + dw / 2;
           const vcy = dy + dh / 2;
-          let z = null;
-          // Step down from zMax in 0.02 steps; z = 1.0 is ALWAYS a
-          // candidate (a fixed 0.02 grid can step over it — parity).
-          for (let zz = Math.floor(zMax * 100) / 100; ; zz = Math.round((zz - 0.02) * 100) / 100) {
-            if (zz < 1) zz = 1;
-            const foot = { x: vcx - (dw * zz) / 2, y: vcy - (dh * zz) / 2, w: dw * zz, h: dh * zz };
-            if (!creditRect || !rectsHit(foot, creditRect)) { z = zz; break; }
-            if (zz <= 1) break;
-          }
-          if (z === null) clear = false;
+          const foot = { x: vcx - (dw * z) / 2, y: vcy - (dh * z) / 2, w: dw * z, h: dh * z };
+          if (creditRect && rectsHit(foot, creditRect)) clear = false;
           else zoom = { z: round2(z), cx: round2(vcx), cy: round2(vcy) };
         }
         if (clear) break;
         if (viewScale <= 0.4) {
-          throw new LimitError(`${shot.shot_id}: doc page cannot clear the credit zone at any view scale`);
+          throw new LimitError(`${shot.shot_id}: doc page cannot clear the credit zone at the minimum visible zoom`);
         }
         viewScale = Math.round(viewScale * 0.95 * 1000) / 1000;
       }
@@ -1249,7 +1312,7 @@ export function layoutShot(shot, env) {
       // near-black matte and read as a black screen, and its empty 3.4 s
       // lead-in defeated blackdetect. Value + label sit on one plate.
       requireAsset(shot, 'NumberCard');
-      elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false });
+      elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false, camera: cameraFor(shot) });
       const v = shot.props.value;
       if (!v) throw new LimitError(`${shot.shot_id}: NumberCard requires props.value`);
       if (v.text.length > L.value_max_chars) throw new LimitError(`${shot.shot_id}: value over ${L.value_max_chars} chars`);
@@ -1314,6 +1377,29 @@ export function layoutShot(shot, env) {
           throw new LimitError(`${shot.shot_id}: count window ${round2(win.re - win.rs)}s < ${GATE.count_min_window_s}s minimum (counter flicker rule)`);
         }
       }
+      // Final-value hold (pilot iteration -05, owner ruling on the
+      // -04 samples): the count was right but the final number faded
+      // the instant it arrived, with no time to read it. After the
+      // count reaches its final value (last anchor, or the reveal
+      // end of a plain count), the value must rest FULLY VISIBLE for
+      // its D6 reading time — the value's own words and any label's,
+      // floored at global.min_hold_s — before any fade (value.out)
+      // and before the shot ends.
+      if (anchors || v.count) {
+        const countEnd = anchors ? anchors[anchors.length - 1].at : win.re;
+        const labelText = shot.props.label ? shot.props.label.text : '';
+        const holdNeed = Math.max(
+          G.min_hold_s,
+          wordCount(v.text) / G.hold_words_per_second,
+          labelText ? wordCount(labelText) / G.hold_words_per_second : 0,
+        );
+        if (shot.duration_s - countEnd < holdNeed - 1e-6) {
+          throw new LimitError(`${shot.shot_id}: final value holds ${round2(shot.duration_s - countEnd)}s to shot end < required ${round2(holdNeed)}s (final-value hold)`);
+        }
+        if (v.out - countEnd < holdNeed - 1e-6) {
+          throw new LimitError(`${shot.shot_id}: final value holds ${round2(v.out - countEnd)}s to its fade < required ${round2(holdNeed)}s (final-value hold)`);
+        }
+      }
       const fit = fitText(v.text, {
         fontKey: 'playfair900', startSize: L.value_font_px_at_1080 * s, minSize: L.value_min_font_px_at_1080 * s,
         maxWidth: safe.w * 0.92, maxLines: 1,
@@ -1362,7 +1448,7 @@ export function layoutShot(shot, env) {
     }
     case 'QuoteCard': {
       if (shot.asset) {
-        elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false });
+        elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false, camera: cameraFor(shot) });
       } else {
         elements.push({ id: `${shot.shot_id}:matte`, shot_id: shot.shot_id, kind: 'matte', bbox: full, frames: allFrames, plate: false });
       }
@@ -1417,7 +1503,7 @@ export function layoutShot(shot, env) {
       // read as black screens. The validator additionally rejects
       // generated-matte backings for this template.
       requireAsset(shot, 'KineticStatement');
-      elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false });
+      elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false, camera: cameraFor(shot) });
       const st = shot.props.statement;
       if (!st) throw new LimitError(`${shot.shot_id}: KineticStatement requires props.statement`);
       if (wordCount(st.text) > L.statement_max_words) {
@@ -1488,33 +1574,61 @@ export function layoutShot(shot, env) {
       // none is (the statement must be reworded).
       const hasOrphan = (f) => f.lines.length > 1
         && f.lines.some((ln) => ln.split(/\s+/).filter(Boolean).length === 1);
+      // Statement zone (pilot iteration -05, Gemini cold review of
+      // the -04 samples): the repeated "faded backdrop + big dark
+      // CENTRE plate" treatment read as slides. statement.zone picks
+      // the plate's placement — 'center' (default; the v1.0–v1.4
+      // geometry, pixel-identical), 'left' / 'right' (plate keyed to
+      // a side zone, text left-aligned, narrower measure), 'lower'
+      // (plate centred low). Word-by-word reveal and the plate
+      // behind the text are unchanged; only placement/footprint vary.
+      const zone = st.zone ?? 'center';
+      if (!['center', 'left', 'right', 'lower'].includes(zone)) {
+        throw new LimitError(`${shot.shot_id}: statement.zone must be center, left, right or lower`);
+      }
+      const fitMaxW = (zone === 'left' || zone === 'right') ? safe.w * 0.54 : safe.w * 0.88;
       let fit = fitText(st.text, {
         fontKey: 'playfair700', startSize: L.font_px_at_1080 * s, minSize: L.min_font_px_at_1080 * s,
-        maxWidth: safe.w * 0.88, maxLines: 3,
+        maxWidth: fitMaxW, maxLines: 3,
       });
       while (fit && hasOrphan(fit) && fit.size > L.min_font_px_at_1080 * s) {
         try {
           fit = fitText(st.text, {
             fontKey: 'playfair700', startSize: fit.size - 1, minSize: L.min_font_px_at_1080 * s,
-            maxWidth: safe.w * 0.88, maxLines: 3,
+            maxWidth: fitMaxW, maxLines: 3,
           });
         } catch { fit = null; }
       }
       if (!fit || hasOrphan(fit)) {
         throw new LimitError(`${shot.shot_id}: statement cannot be wrapped without an orphan line within the font floor`);
       }
-      const by = H * 0.46 - fit.height / 2;
+      const align = zone === 'center' || zone === 'lower' ? 'center' : 'left';
+      const blockX = zone === 'left' ? safe.x + 28 * s
+        : zone === 'right' ? safe.x + safe.w - 28 * s - fit.width
+          : (W - fit.width) / 2;
+      const by = (zone === 'lower' ? H * 0.70 : H * 0.46) - fit.height / 2;
+      const plateBox = {
+        x: round2(blockX - 28 * s), y: round2(by - 20 * s),
+        w: round2(fit.width + 56 * s), h: round2(fit.height + 40 * s),
+      };
+      if (credit) {
+        const cb = credit.bbox;
+        if (plateBox.x < cb.x + cb.w && plateBox.x + plateBox.w > cb.x
+          && plateBox.y < cb.y + cb.h && plateBox.y + plateBox.h > cb.y) {
+          throw new LimitError(`${shot.shot_id}: statement plate (zone ${zone}) intersects the credit zone — pick another zone`);
+        }
+      }
       elements.push({
         id: `${shot.shot_id}:statement-plate`, shot_id: shot.shot_id, kind: 'plate', plate: true,
-        bbox: { x: round2((W - fit.width) / 2 - 28 * s), y: round2(by - 20 * s), w: round2(fit.width + 56 * s), h: round2(fit.height + 40 * s) },
+        bbox: plateBox,
         frames: frames(env.fps, Math.max(0, win.rs - 0.15), win.out),
       });
       elements.push({
         id: `${shot.shot_id}:statement`, shot_id: shot.shot_id, kind: 'text', role: 'statement',
         text: st.text, fontKey: 'playfair700', fontSize: round2(fit.size), plate: true,
-        bbox: { x: round2((W - fit.width) / 2), y: round2(by), w: round2(fit.width), h: round2(fit.height) },
+        bbox: { x: round2(blockX), y: round2(by), w: round2(fit.width), h: round2(fit.height) },
         frames: frames(env.fps, win.rs, win.out),
-        lines: fit.lines,
+        lines: fit.lines, align, zone,
         ...(wordTimes ? { wordTimes } : {}),
       });
       break;
