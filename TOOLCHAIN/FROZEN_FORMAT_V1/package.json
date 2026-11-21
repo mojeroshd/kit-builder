@@ -1,0 +1,1 @@
+{"description":"FROZEN FORMAT v1 — the Time And Ledger frozen shot-template library. Host projects vendor src/ via tools/sync_library.py; this package is never installed directly.","name":"frozen-format","private":true,"version":"1.0.0"}

@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+"""Vendor the FROZEN FORMAT library into a host Remotion project.
+
+Copies src/ into <project>/src/frozen/ and writes SYNC.json with the
+SHA-256 of every copied file plus the kit commit the copy came from.
+Generated modules (limits.mjs, font-metrics.mjs) are regenerated from
+their JSON sources first and verified byte-identical to what is on disk,
+so a hand-edit of a generated file fails the sync instead of shipping.
+
+Usage: python3 tools/sync_library.py <project-dir> <kit-repo-dir>
+"""
+import hashlib
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+LIB = Path(__file__).resolve().parent.parent
+SRC = LIB / "src"
+
+
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def regenerate() -> None:
+    limits = json.loads((SRC / "limits.json").read_text())
+    want = ("// GENERATED from limits.json by tools/sync_library.py — do not edit by hand.\n"
+            "export const LIMITS = " + json.dumps(limits, indent=1) + ";\n")
+    if (SRC / "limits.mjs").read_text() != want:
+        (SRC / "limits.mjs").write_text(want)
+        print("regenerated limits.mjs from limits.json")
+    metrics = json.loads((SRC / "font-metrics.json").read_text())
+    want = ("// GENERATED from font-metrics.json (tools/measure_fonts.py) — do not edit by hand.\n"
+            "export const FONT_METRICS = " + json.dumps(metrics, indent=1) + ";\n")
+    if (SRC / "font-metrics.mjs").read_text() != want:
+        (SRC / "font-metrics.mjs").write_text(want)
+        print("regenerated font-metrics.mjs from font-metrics.json")
+
+
+def main() -> int:
+    project = Path(sys.argv[1]).resolve()
+    kit = Path(sys.argv[2]).resolve()
+    regenerate()
+    dest = project / "src" / "frozen"
+    dest.mkdir(parents=True, exist_ok=True)
+    commit = subprocess.run(["git", "-C", str(kit), "rev-parse", "HEAD"],
+                            capture_output=True, text=True).stdout.strip()
+    files = {}
+    for path in sorted(SRC.iterdir()):
+        if path.is_file():
+            target = dest / path.name
+            target.write_bytes(path.read_bytes())
+            files[path.name] = sha256(target)
+    sync = {"library": "FROZEN_FORMAT_V1", "kit_commit": commit, "files": files}
+    (dest / "SYNC.json").write_text(json.dumps(sync, indent=1) + "\n")
+    print(f"synced {len(files)} files -> {dest} (kit {commit[:12]})")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

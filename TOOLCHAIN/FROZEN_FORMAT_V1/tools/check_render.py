@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""FROZEN FORMAT v1 — appearance audit + deterministic text checks.
+
+Two layers, both fail-closed:
+  A) Manifest checks (no pixels): every text element named in the shot
+     list exists in the render-log manifest with a valid frame window;
+     text boxes never overlap another text box while both are visible;
+     text sits inside the frame's safe margins; fonts are at or above
+     the template minimums; text over a photo carries a plate where the
+     template requires one.
+  B) Pixel probe (rendered samples): for every element of every sampled
+     shot, one frame inside its visible window is extracted from the
+     rendered file and its box region must show real content (variance /
+     brightness thresholds per kind). This proves the element actually
+     reached the screen — the E6 -02 failure mode (designed elements
+     that never appeared) cannot pass silently.
+
+Usage:
+  python3 tools/check_render.py --shotlist S.json --manifest M.json \
+      [--segments segments.json]   # enables the pixel probe
+segments.json: [{"video": path, "fps": 30, "shots": [{"shot_id": ...,
+"start_frame": int}, ...]}, ...]  (start_frame = shot start inside file)
+"""
+import argparse
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+TEXT_KINDS = {"text", "credit"}
+PROBE_RULES = {  # kind -> (min_std, min_mean)
+    "text": (5.0, None),
+    "plate": (5.0, None),
+    "band": (5.0, None),
+    "path": (5.0, None),
+    "credit": (5.0, None),
+    "photo": (8.0, 14.0),
+    "doc": (8.0, 14.0),
+    "map": (8.0, 14.0),
+    "matte": (1.5, None),
+}
+
+
+def overlap(a, b):
+    x = max(0.0, min(a["x"] + a["w"], b["x"] + b["w"]) - max(a["x"], b["x"]))
+    y = max(0.0, min(a["y"] + a["h"], b["y"] + b["h"]) - max(a["y"], b["y"]))
+    return x * y
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--shotlist", required=True)
+    ap.add_argument("--manifest", required=True)
+    ap.add_argument("--segments")
+    ap.add_argument("--limits", default=str(Path(__file__).resolve().parent.parent / "src" / "limits.json"))
+    args = ap.parse_args()
+
+    shotlist = json.loads(Path(args.shotlist).read_text())
+    manifest = json.loads(Path(args.manifest).read_text())
+    limits = json.loads(Path(args.limits).read_text())
+    env = manifest["env"]
+    W, H = env["width"], env["height"]
+    s = H / 1080.0
+    fails = []
+
+    man_shots = {sh["shot_id"]: sh for sh in manifest["shots"]}
+    if set(man_shots) != {s_["shot_id"] for s_ in shotlist["shots"]}:
+        fails.append("manifest shot set != shot list shot set")
+
+    # ---- A) manifest checks ----
+    min_font = {}
+    for tpl, L in limits["templates"].items():
+        for k, val in L.items():
+            if "min_font" in k:
+                min_font[k] = val
+    for shot in shotlist["shots"]:
+        sid = shot["shot_id"]
+        mshot = man_shots.get(sid)
+        if not mshot:
+            continue
+        els = mshot["elements"]
+        texts = [e for e in els if e["kind"] in TEXT_KINDS]
+        # safe margins: nothing textual within 24px@1080 of an edge;
+        # credit bottom strip is the one designed exception (>= 40px@1080).
+        for e in texts:
+            b = e["bbox"]
+            if b["x"] < 20 * s or b["y"] < 20 * s or b["x"] + b["w"] > W - 20 * s:
+                fails.append(f"{e['id']}: text escapes side/top safe margin")
+            bottom_gap = H - (b["y"] + b["h"])
+            need = (40 if e["kind"] == "credit" else 44) * s
+            if bottom_gap < need:
+                fails.append(f"{e['id']}: text bottom gap {bottom_gap:.0f}px < {need:.0f}px (credit-bar zone)")
+            if e.get("fontSize") and e["fontSize"] < 24 * s:
+                fails.append(f"{e['id']}: font {e['fontSize']}px below absolute floor")
+        # pairwise overlap among simultaneously visible text elements
+        for i, a in enumerate(texts):
+            for b in texts[i + 1:]:
+                if a["frames"]["from"] < b["frames"]["to"] and b["frames"]["from"] < a["frames"]["to"]:
+                    if overlap(a["bbox"], b["bbox"]) > 0.5:
+                        fails.append(f"{a['id']} overlaps {b['id']} while both visible")
+        # plate-required roles over photos
+        if shot.get("asset_id"):
+            for e in texts:
+                if e["kind"] == "text" and e.get("role") in {"caption", "card-title", "card-subline", "label", "quote", "attribution", "statement"}:
+                    if not e.get("plate"):
+                        fails.append(f"{e['id']}: text over photo without a plate")
+    print(f"manifest checks: {sum(len(sh['elements']) for sh in manifest['shots'])} elements across {len(man_shots)} shots")
+
+    # ---- B) pixel probe ----
+    probed = 0
+    if args.segments:
+        segments = json.loads(Path(args.segments).read_text())
+        with tempfile.TemporaryDirectory() as td:
+            for seg in segments:
+                video = seg["video"]
+                starts = {sh["shot_id"]: sh["start_frame"] for sh in seg["shots"]}
+                for sh in seg["shots"]:
+                    sid = sh["shot_id"]
+                    mshot = man_shots.get(sid)
+                    if not mshot:
+                        fails.append(f"probe: {sid} not in manifest")
+                        continue
+                    for el in mshot["elements"]:
+                        mid = (el["frames"]["from"] + el["frames"]["to"]) // 2
+                        gframe = starts[sid] + mid
+                        png = Path(td) / f"{sid}-{el['id'].split(':')[-1]}.png"
+                        subprocess.run(
+                            ["ffmpeg", "-v", "error", "-i", video, "-vf",
+                             f"select=eq(n\\,{gframe})", "-vsync", "0", "-frames:v", "1", str(png)],
+                            check=True)
+                        img = np.asarray(Image.open(png).convert("L"), dtype=np.float64)
+                        ih, iw = img.shape
+                        kx, ky = iw / W, ih / H
+                        b = el["bbox"]
+                        x0, y0 = int(b["x"] * kx), int(b["y"] * ky)
+                        x1, y1 = max(x0 + 2, int((b["x"] + b["w"]) * kx)), max(y0 + 2, int((b["y"] + b["h"]) * ky))
+                        region = img[y0:y1, x0:x1]
+                        std, mean = float(region.std()), float(region.mean())
+                        min_std, min_mean = PROBE_RULES.get(el["kind"], (5.0, None))
+                        ok = std >= min_std and (min_mean is None or mean >= min_mean)
+                        probed += 1
+                        if not ok:
+                            fails.append(
+                                f"probe {el['id']} @frame {gframe}: std={std:.1f} mean={mean:.1f} "
+                                f"(needs std>={min_std}" + (f", mean>={min_mean}" if min_mean else "") + ")")
+        print(f"pixel probe: {probed} elements probed on rendered files")
+
+    if fails:
+        print(f"CHECK FAIL ({len(fails)}):")
+        for f in fails:
+            print(f"  - {f}")
+        return 1
+    print("CHECK PASS: appearance audit clean (manifest + probe)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

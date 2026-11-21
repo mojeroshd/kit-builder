@@ -1,0 +1,497 @@
+// FROZEN FORMAT v1 — deterministic layout engine.
+//
+// This module is the ONLY place where element geometry is decided. The
+// Remotion templates (templates.tsx) render exactly what layoutShot()
+// returns, and tools/build_manifest.mjs runs the same functions to produce
+// the render-log manifest. If the two ever disagree, the manifest check
+// fails — by construction they cannot, because there is one code path.
+//
+// Hard limits live in limits.json (mirrored in limits.mjs). A prop that
+// violates a limit THROWS here: the render fails, nothing silently
+// overflows, clips or overlaps.
+
+import { LIMITS } from './limits.mjs';
+import { FONT_METRICS } from './font-metrics.mjs';
+
+export class LimitError extends Error {}
+
+const G = LIMITS.global;
+
+export function measureText(text, fontKey, fontSize, letterSpacing = 0) {
+  const m = FONT_METRICS[fontKey];
+  if (!m) throw new LimitError(`unknown font key ${fontKey}`);
+  let w = 0;
+  for (const ch of text) {
+    const cw = m.widths[ch];
+    if (cw === undefined) throw new LimitError(`unmeasured char ${JSON.stringify(ch)} in ${fontKey}`);
+    w += (cw / 1000) * fontSize;
+  }
+  if (text.length > 1) w += letterSpacing * (text.length - 1);
+  return w * G.width_safety_factor;
+}
+
+export function wrapText(text, fontKey, fontSize, maxWidth, letterSpacing = 0) {
+  const words = text.split(/\s+/).filter(Boolean);
+  const lines = [];
+  let line = '';
+  for (const word of words) {
+    const trial = line ? `${line} ${word}` : word;
+    if (measureText(trial, fontKey, fontSize, letterSpacing) <= maxWidth || !line) {
+      line = trial;
+    } else {
+      lines.push(line);
+      line = word;
+    }
+  }
+  if (line) lines.push(line);
+  // A single word wider than maxWidth can never fit.
+  for (const l of lines) {
+    if (measureText(l, fontKey, fontSize, letterSpacing) > maxWidth) return null;
+  }
+  return lines;
+}
+
+// Shrink from startSize to minSize until the text wraps within maxLines.
+// Throws LimitError when it cannot fit — a hard-limit failure, by design.
+export function fitText(text, { fontKey, startSize, minSize, maxWidth, maxLines, letterSpacing = 0 }) {
+  const lh = FONT_METRICS[fontKey].line_height;
+  for (let size = startSize; size >= minSize; size -= 1) {
+    const lines = wrapText(text, fontKey, size, maxWidth, letterSpacing);
+    if (lines && lines.length <= maxLines) {
+      const width = Math.max(...lines.map((l) => measureText(l, fontKey, size, letterSpacing)));
+      return { size, lines, width, height: lines.length * size * lh, lineHeight: size * lh };
+    }
+  }
+  throw new LimitError(
+    `text does not fit: ${JSON.stringify(text.slice(0, 40))}… font=${fontKey} maxWidth=${Math.round(maxWidth)} maxLines=${maxLines} minSize=${minSize}`,
+  );
+}
+
+function wordCount(text) {
+  return text.split(/\s+/).filter(Boolean).length;
+}
+
+// Every text prop carries {text, reveal:[startS,endS], out:outS} in
+// shot-local seconds. The hold rule (STAGE_RULES D6) is enforced here.
+function textWindow(shot, prop, label) {
+  if (!prop || typeof prop.text !== 'string' || !prop.text.trim()) {
+    throw new LimitError(`${shot.shot_id}: ${label} missing text`);
+  }
+  const [rs, re] = prop.reveal ?? [];
+  const out = prop.out;
+  if (!(rs >= 0 && re > rs && out > re && out <= shot.duration_s + 1e-6)) {
+    throw new LimitError(`${shot.shot_id}: ${label} bad window reveal=${prop.reveal} out=${out} dur=${shot.duration_s}`);
+  }
+  const need = Math.max(G.min_hold_s, wordCount(prop.text) / G.hold_words_per_second);
+  if (out - re < need - 1e-6) {
+    throw new LimitError(`${shot.shot_id}: ${label} hold ${round2(out - re)}s < required ${round2(need)}s (D6)`);
+  }
+  return { rs, re, out };
+}
+
+const round2 = (x) => Math.round(x * 100) / 100;
+
+function frames(fps, rs, out) {
+  return { from: Math.round(rs * fps), to: Math.round(out * fps) };
+}
+
+function baseEnv(env) {
+  const { width: W, height: H } = env;
+  const s = H / 1080; // design scale: limits are stated at 1080p
+  const safe = {
+    x: W * G.safe_margin_x_frac,
+    y: H * G.safe_margin_top_frac,
+    w: W * (1 - 2 * G.safe_margin_x_frac),
+    h: H * (1 - G.safe_margin_top_frac - G.safe_margin_bottom_frac),
+  };
+  safe.right = safe.x + safe.w;
+  safe.bottom = safe.y + safe.h;
+  return { W, H, s, safe };
+}
+
+function creditElement(shot, ctx, elements) {
+  if (!shot.credit) return null;
+  const { W, H, s, safe } = ctx;
+  const size = LIMITS.global.credit_font_px_at_1080 * s;
+  const padX = 18 * s;
+  const padY = 9 * s;
+  const w = measureText(shot.credit, 'garamond400', size, 0.6 * s) + 2 * padX;
+  const h = size * FONT_METRICS.garamond400.line_height + 2 * padY;
+  const el = {
+    id: `${shot.shot_id}:credit`,
+    shot_id: shot.shot_id,
+    kind: 'credit',
+    text: shot.credit,
+    fontKey: 'garamond400',
+    fontSize: round2(size),
+    plate: true,
+    bbox: { x: round2(W - safe.x - w), y: round2(H - H * G.credit_bottom_frac - h), w: round2(w), h: round2(h) },
+    frames: frames(ctx.fps, 0.15, shot.duration_s - 0.1),
+  };
+  elements.push(el);
+  return el;
+}
+
+// A bottom-centre caption plate (PhotoFull / DocPage). When a credit chip
+// exists, the caption width is capped so the two can never touch.
+function captionPlate(shot, ctx, elements, prop, label, lim) {
+  const { W, H, s } = ctx;
+  const credit = elements.find((e) => e.kind === 'credit');
+  let maxW = ctx.safe.w * 0.8;
+  if (credit) {
+    const allowedRight = credit.bbox.x - 16 * s;
+    maxW = Math.min(maxW, 2 * (allowedRight - W / 2));
+    if (maxW < 200 * s) throw new LimitError(`${shot.shot_id}: no room for caption beside credit`);
+  }
+  const win = textWindow(shot, prop, label);
+  const fit = fitText(prop.text, {
+    fontKey: 'garamond700',
+    startSize: lim.caption_font_px_at_1080 * s,
+    minSize: lim.caption_min_font_px_at_1080 * s,
+    maxWidth: maxW,
+    maxLines: 1,
+    letterSpacing: 0.1 * lim.caption_font_px_at_1080 * s,
+  });
+  const padX = 24 * s;
+  const padY = 13 * s;
+  const plateW = fit.width + 2 * padX;
+  const plateH = fit.height + 2 * padY;
+  const plateX = (W - plateW) / 2;
+  const plateY = H - H * G.safe_margin_bottom_frac - plateH;
+  const plate = {
+    id: `${shot.shot_id}:${label}-plate`, shot_id: shot.shot_id, kind: 'plate', plate: true,
+    bbox: { x: round2(plateX), y: round2(plateY), w: round2(plateW), h: round2(plateH) },
+    frames: frames(ctx.fps, Math.max(0, win.rs - 0.15), win.out),
+  };
+  const text = {
+    id: `${shot.shot_id}:${label}`, shot_id: shot.shot_id, kind: 'text', role: label,
+    text: prop.text, fontKey: 'garamond700', fontSize: round2(fit.size), plate: true,
+    bbox: { x: round2(plateX + padX), y: round2(plateY + padY), w: round2(fit.width), h: round2(fit.height) },
+    frames: frames(ctx.fps, win.rs, win.out),
+  };
+  elements.push(plate, text);
+  return text;
+}
+
+function requireAsset(shot, templates) {
+  if (!shot.asset || !shot.asset.file) throw new LimitError(`${shot.shot_id}: ${templates} requires an asset`);
+}
+
+export function layoutShot(shot, env) {
+  const ctx = { ...baseEnv(env), fps: env.fps };
+  const { W, H, s, safe } = ctx;
+  const L = LIMITS.templates[shot.template];
+  if (!L) throw new LimitError(`${shot.shot_id}: unknown template ${shot.template}`);
+  const elements = [];
+  const full = { x: 0, y: 0, w: W, h: H };
+  const allFrames = frames(env.fps, 0, shot.duration_s);
+  // Credit first: caption/card geometry depends on where the credit sits.
+  const credit = creditElement(shot, ctx, elements);
+
+  switch (shot.template) {
+    case 'PhotoFull': {
+      requireAsset(shot, 'PhotoFull');
+      elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false });
+      if (shot.props.caption) captionPlate(shot, ctx, elements, shot.props.caption, 'caption', L);
+      break;
+    }
+    case 'PhotoCard': {
+      requireAsset(shot, 'PhotoCard');
+      elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false });
+      const card = shot.props.card;
+      if (!card) throw new LimitError(`${shot.shot_id}: PhotoCard requires props.card`);
+      const side = card.side ?? 'left';
+      if (side === 'right' && credit) {
+        throw new LimitError(`${shot.shot_id}: card side=right collides with the credit zone; use left`);
+      }
+      const win = textWindow(shot, { text: card.title, reveal: card.reveal, out: card.out }, 'card');
+      const cardW = Math.min(W * L.card_width_frac, safe.w);
+      const pad = 20 * s;
+      const titleFit = fitText(card.title, {
+        fontKey: 'playfair700', startSize: L.title_font_px_at_1080 * s, minSize: L.title_min_font_px_at_1080 * s,
+        maxWidth: cardW - 2 * pad, maxLines: L.title_max_lines,
+      });
+      let subFit = null;
+      if (card.subline) {
+        textWindow(shot, { text: card.subline, reveal: card.reveal, out: card.out }, 'card-subline');
+        subFit = fitText(card.subline, {
+          fontKey: 'garamond400i', startSize: L.subline_font_px_at_1080 * s, minSize: 26 * s,
+          maxWidth: cardW - 2 * pad, maxLines: 1,
+        });
+      }
+      const ruleH = 3 * s;
+      const gap1 = 10 * s;
+      const gap2 = 6 * s;
+      const cardH = pad * 2 + ruleH + gap1 + titleFit.height + (subFit ? gap2 + subFit.height : 0);
+      const cardX = side === 'left' ? safe.x : W - safe.x - cardW;
+      const cardY = H - H * G.safe_margin_bottom_frac - cardH;
+      elements.push({
+        id: `${shot.shot_id}:card-plate`, shot_id: shot.shot_id, kind: 'plate', plate: true,
+        bbox: { x: round2(cardX), y: round2(cardY), w: round2(cardW), h: round2(cardH) },
+        frames: frames(env.fps, Math.max(0, win.rs - 0.15), win.out),
+      });
+      elements.push({
+        id: `${shot.shot_id}:card-title`, shot_id: shot.shot_id, kind: 'text', role: 'card-title',
+        text: card.title, fontKey: 'playfair700', fontSize: round2(titleFit.size), plate: true,
+        bbox: { x: round2(cardX + pad), y: round2(cardY + pad + ruleH + gap1), w: round2(titleFit.width), h: round2(titleFit.height) },
+        frames: frames(env.fps, win.rs, win.out),
+      });
+      if (subFit) {
+        elements.push({
+          id: `${shot.shot_id}:card-subline`, shot_id: shot.shot_id, kind: 'text', role: 'card-subline',
+          text: card.subline, fontKey: 'garamond400i', fontSize: round2(subFit.size), plate: true,
+          bbox: {
+            x: round2(cardX + pad),
+            y: round2(cardY + pad + ruleH + gap1 + titleFit.height + gap2),
+            w: round2(subFit.width), h: round2(subFit.height),
+          },
+          frames: frames(env.fps, win.rs, win.out),
+        });
+      }
+      break;
+    }
+    case 'DocPage': {
+      requireAsset(shot, 'DocPage');
+      const aspect = shot.props.docAspect;
+      if (!(aspect > 0)) throw new LimitError(`${shot.shot_id}: DocPage requires props.docAspect (w/h)`);
+      const hasCaption = !!shot.props.caption;
+      const maxW = W * L.doc_max_width_frac;
+      const maxH = H * (hasCaption ? 0.8 : L.doc_max_height_frac);
+      let dw = maxW;
+      let dh = dw / aspect;
+      if (dh > maxH) { dh = maxH; dw = dh * aspect; }
+      const dx = (W - dw) / 2;
+      const dy = (hasCaption ? H * 0.46 : H / 2) - dh / 2;
+      const docEl = {
+        id: `${shot.shot_id}:doc`, shot_id: shot.shot_id, kind: 'doc', plate: false,
+        bbox: { x: round2(dx), y: round2(dy), w: round2(dw), h: round2(dh) }, frames: allFrames,
+      };
+      elements.push(docEl);
+      if (shot.props.band) {
+        const b = shot.props.band;
+        for (const k of ['x0', 'y0', 'x1', 'y1']) {
+          if (!(b[k] >= 0 && b[k] <= 1)) throw new LimitError(`${shot.shot_id}: band ${k} out of [0,1]`);
+        }
+        if (!(b.x1 > b.x0 && b.y1 > b.y0)) throw new LimitError(`${shot.shot_id}: degenerate band`);
+        const bw = shot.props.bandWindow ?? { reveal: [0, 0.3], out: shot.duration_s };
+        elements.push({
+          id: `${shot.shot_id}:band`, shot_id: shot.shot_id, kind: 'band', plate: false,
+          bbox: {
+            x: round2(dx + b.x0 * dw), y: round2(dy + b.y0 * dh),
+            w: round2((b.x1 - b.x0) * dw), h: round2((b.y1 - b.y0) * dh),
+          },
+          frames: frames(env.fps, bw.reveal[0], bw.out),
+        });
+      }
+      if (hasCaption) captionPlate(shot, ctx, elements, shot.props.caption, 'caption', L);
+      break;
+    }
+    case 'MapShot': {
+      requireAsset(shot, 'MapShot');
+      elements.push({ id: `${shot.shot_id}:map`, shot_id: shot.shot_id, kind: 'map', bbox: full, frames: allFrames, plate: false });
+      const label = shot.props.label;
+      if (!label) throw new LimitError(`${shot.shot_id}: MapShot requires props.label`);
+      const win = textWindow(shot, label, 'label');
+      const fit = fitText(label.text, {
+        fontKey: 'garamond700', startSize: L.label_font_px_at_1080 * s, minSize: L.label_min_font_px_at_1080 * s,
+        maxWidth: W * 0.5, maxLines: 1, letterSpacing: 0.08 * L.label_font_px_at_1080 * s,
+      });
+      const padX = 20 * s;
+      const padY = 11 * s;
+      elements.push({
+        id: `${shot.shot_id}:label-plate`, shot_id: shot.shot_id, kind: 'plate', plate: true,
+        bbox: { x: round2(safe.x), y: round2(safe.y), w: round2(fit.width + 2 * padX), h: round2(fit.height + 2 * padY) },
+        frames: frames(env.fps, Math.max(0, win.rs - 0.15), win.out),
+      });
+      elements.push({
+        id: `${shot.shot_id}:label`, shot_id: shot.shot_id, kind: 'text', role: 'label',
+        text: label.text, fontKey: 'garamond700', fontSize: round2(fit.size), plate: true,
+        bbox: { x: round2(safe.x + padX), y: round2(safe.y + padY), w: round2(fit.width), h: round2(fit.height) },
+        frames: frames(env.fps, win.rs, win.out),
+      });
+      if (shot.props.path) {
+        const pw = shot.props.pathWindow ?? { reveal: [0, 1], out: shot.duration_s };
+        elements.push({
+          id: `${shot.shot_id}:path`, shot_id: shot.shot_id, kind: 'path', plate: false,
+          bbox: full, frames: frames(env.fps, pw.reveal[0], pw.out),
+        });
+      }
+      break;
+    }
+    case 'NumberCard': {
+      elements.push({ id: `${shot.shot_id}:matte`, shot_id: shot.shot_id, kind: 'matte', bbox: full, frames: allFrames, plate: false });
+      const v = shot.props.value;
+      if (!v) throw new LimitError(`${shot.shot_id}: NumberCard requires props.value`);
+      if (v.text.length > L.value_max_chars) throw new LimitError(`${shot.shot_id}: value over ${L.value_max_chars} chars`);
+      const win = textWindow(shot, v, 'value');
+      const fit = fitText(v.text, {
+        fontKey: 'playfair900', startSize: L.value_font_px_at_1080 * s, minSize: L.value_min_font_px_at_1080 * s,
+        maxWidth: safe.w * 0.92, maxLines: 1,
+      });
+      const vx = (W - fit.width) / 2;
+      const vy = H * 0.44 - fit.height / 2;
+      elements.push({
+        id: `${shot.shot_id}:value`, shot_id: shot.shot_id, kind: 'text', role: 'value',
+        text: v.text, fontKey: 'playfair900', fontSize: round2(fit.size), plate: false,
+        bbox: { x: round2(vx), y: round2(vy), w: round2(fit.width), h: round2(fit.height) },
+        frames: frames(env.fps, win.rs, win.out),
+      });
+      if (shot.props.label) {
+        const lw = textWindow(shot, shot.props.label, 'value-label');
+        const lfit = fitText(shot.props.label.text, {
+          fontKey: 'garamond400', startSize: L.label_font_px_at_1080 * s, minSize: 28 * s,
+          maxWidth: safe.w * 0.8, maxLines: 1, letterSpacing: 0.06 * L.label_font_px_at_1080 * s,
+        });
+        elements.push({
+          id: `${shot.shot_id}:value-label`, shot_id: shot.shot_id, kind: 'text', role: 'value-label',
+          text: shot.props.label.text, fontKey: 'garamond400', fontSize: round2(lfit.size), plate: false,
+          bbox: { x: round2((W - lfit.width) / 2), y: round2(vy + fit.height + 20 * s), w: round2(lfit.width), h: round2(lfit.height) },
+          frames: frames(env.fps, lw.rs, lw.out),
+        });
+      }
+      break;
+    }
+    case 'QuoteCard': {
+      if (shot.asset) {
+        elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false });
+      } else {
+        elements.push({ id: `${shot.shot_id}:matte`, shot_id: shot.shot_id, kind: 'matte', bbox: full, frames: allFrames, plate: false });
+      }
+      const q = shot.props.quote;
+      if (!q) throw new LimitError(`${shot.shot_id}: QuoteCard requires props.quote`);
+      if (q.text.length > L.quote_max_chars) throw new LimitError(`${shot.shot_id}: quote over ${L.quote_max_chars} chars`);
+      const win = textWindow(shot, q, 'quote');
+      const blockW = W * L.block_width_frac;
+      const fit = fitText(q.text, {
+        fontKey: 'garamond400i', startSize: L.quote_font_px_at_1080 * s, minSize: L.quote_min_font_px_at_1080 * s,
+        maxWidth: blockW, maxLines: 6,
+      });
+      let attrFit = null;
+      let attrH = 0;
+      if (shot.props.attribution) {
+        const a = shot.props.attribution;
+        if (a.text.length > L.attribution_max_chars) throw new LimitError(`${shot.shot_id}: attribution over limit`);
+        attrFit = fitText(a.text, {
+          fontKey: 'garamond700', startSize: L.attribution_font_px_at_1080 * s, minSize: 24 * s,
+          maxWidth: blockW, maxLines: 1, letterSpacing: 0.08 * L.attribution_font_px_at_1080 * s,
+        });
+        attrH = 14 * s + attrFit.height;
+      }
+      const totalH = fit.height + attrH;
+      const by = H * 0.47 - totalH / 2;
+      if (shot.asset) {
+        elements.push({
+          id: `${shot.shot_id}:quote-plate`, shot_id: shot.shot_id, kind: 'plate', plate: true,
+          bbox: { x: round2((W - blockW) / 2 - 26 * s), y: round2(by - 22 * s), w: round2(blockW + 52 * s), h: round2(totalH + 44 * s) },
+          frames: frames(env.fps, Math.max(0, win.rs - 0.15), win.out),
+        });
+      }
+      elements.push({
+        id: `${shot.shot_id}:quote`, shot_id: shot.shot_id, kind: 'text', role: 'quote',
+        text: q.text, fontKey: 'garamond400i', fontSize: round2(fit.size), plate: !!shot.asset,
+        bbox: { x: round2((W - blockW) / 2), y: round2(by), w: round2(blockW), h: round2(fit.height) },
+        frames: frames(env.fps, win.rs, win.out),
+      });
+      if (attrFit) {
+        elements.push({
+          id: `${shot.shot_id}:attribution`, shot_id: shot.shot_id, kind: 'text', role: 'attribution',
+          text: shot.props.attribution.text, fontKey: 'garamond700', fontSize: round2(attrFit.size), plate: !!shot.asset,
+          bbox: { x: round2((W + blockW) / 2 - attrFit.width), y: round2(by + fit.height + 14 * s), w: round2(attrFit.width), h: round2(attrFit.height) },
+          frames: frames(env.fps, win.rs, win.out),
+        });
+      }
+      break;
+    }
+    case 'KineticStatement': {
+      if (shot.asset) {
+        elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false });
+      } else {
+        elements.push({ id: `${shot.shot_id}:matte`, shot_id: shot.shot_id, kind: 'matte', bbox: full, frames: allFrames, plate: false });
+      }
+      const st = shot.props.statement;
+      if (!st) throw new LimitError(`${shot.shot_id}: KineticStatement requires props.statement`);
+      if (wordCount(st.text) > L.statement_max_words) {
+        throw new LimitError(`${shot.shot_id}: statement over ${L.statement_max_words} words`);
+      }
+      if (st.text.length > L.statement_max_chars) {
+        throw new LimitError(`${shot.shot_id}: statement over ${L.statement_max_chars} chars`);
+      }
+      const win = textWindow(shot, st, 'statement');
+      const fit = fitText(st.text, {
+        fontKey: 'playfair700', startSize: L.font_px_at_1080 * s, minSize: L.min_font_px_at_1080 * s,
+        maxWidth: safe.w * 0.88, maxLines: 3,
+      });
+      const by = H * 0.46 - fit.height / 2;
+      if (shot.asset) {
+        elements.push({
+          id: `${shot.shot_id}:statement-plate`, shot_id: shot.shot_id, kind: 'plate', plate: true,
+          bbox: { x: round2((W - fit.width) / 2 - 28 * s), y: round2(by - 20 * s), w: round2(fit.width + 56 * s), h: round2(fit.height + 40 * s) },
+          frames: frames(env.fps, Math.max(0, win.rs - 0.15), win.out),
+        });
+      }
+      elements.push({
+        id: `${shot.shot_id}:statement`, shot_id: shot.shot_id, kind: 'text', role: 'statement',
+        text: st.text, fontKey: 'playfair700', fontSize: round2(fit.size), plate: !!shot.asset,
+        bbox: { x: round2((W - fit.width) / 2), y: round2(by), w: round2(fit.width), h: round2(fit.height) },
+        frames: frames(env.fps, win.rs, win.out),
+        lines: fit.lines,
+      });
+      break;
+    }
+    case 'EndCard': {
+      elements.push({ id: `${shot.shot_id}:matte`, shot_id: shot.shot_id, kind: 'matte', bbox: full, frames: allFrames, plate: false });
+      const c = shot.props.card;
+      if (!c) throw new LimitError(`${shot.shot_id}: EndCard requires props.card`);
+      const win = textWindow(shot, { text: c.title, reveal: c.reveal, out: c.out }, 'endcard');
+      const kicker = L.kicker_text;
+      const kSize = 30 * s;
+      const kW = measureText(kicker, 'garamond700', kSize, 6 * s);
+      const kH = kSize * FONT_METRICS.garamond700.line_height;
+      const tFit = fitText(c.title, {
+        fontKey: 'playfair700', startSize: L.title_font_px_at_1080 * s, minSize: 40 * s,
+        maxWidth: safe.w * 0.9, maxLines: 2,
+      });
+      let sFit = null;
+      if (c.subline) {
+        sFit = fitText(c.subline, {
+          fontKey: 'garamond400i', startSize: L.subline_font_px_at_1080 * s, minSize: 27 * s,
+          maxWidth: safe.w * 0.85, maxLines: 1,
+        });
+      }
+      const gapK = 16 * s;
+      const gapS = 14 * s;
+      const totalH = kH + gapK + tFit.height + (sFit ? gapS + sFit.height : 0);
+      let y = H * 0.47 - totalH / 2;
+      elements.push({
+        id: `${shot.shot_id}:kicker`, shot_id: shot.shot_id, kind: 'text', role: 'kicker',
+        text: kicker, fontKey: 'garamond700', fontSize: round2(kSize), plate: false,
+        bbox: { x: round2((W - kW) / 2), y: round2(y), w: round2(kW), h: round2(kH) },
+        frames: frames(env.fps, win.rs, win.out),
+      });
+      y += kH + gapK;
+      elements.push({
+        id: `${shot.shot_id}:endcard-title`, shot_id: shot.shot_id, kind: 'text', role: 'endcard-title',
+        text: c.title, fontKey: 'playfair700', fontSize: round2(tFit.size), plate: false,
+        bbox: { x: round2((W - tFit.width) / 2), y: round2(y), w: round2(tFit.width), h: round2(tFit.height) },
+        frames: frames(env.fps, win.rs, win.out),
+      });
+      if (sFit) {
+        y += tFit.height + gapS;
+        elements.push({
+          id: `${shot.shot_id}:endcard-subline`, shot_id: shot.shot_id, kind: 'text', role: 'endcard-subline',
+          text: c.subline, fontKey: 'garamond400i', fontSize: round2(sFit.size), plate: false,
+          bbox: { x: round2((W - sFit.width) / 2), y: round2(y), w: round2(sFit.width), h: round2(sFit.height) },
+          frames: frames(env.fps, win.rs, win.out),
+        });
+      }
+      break;
+    }
+    default:
+      throw new LimitError(`${shot.shot_id}: unhandled template ${shot.template}`);
+  }
+  return { shot_id: shot.shot_id, template: shot.template, elements };
+}
+
+export function layoutShotList(shotlist, env) {
+  return shotlist.shots.map((shot) => layoutShot(shot, env));
+}
