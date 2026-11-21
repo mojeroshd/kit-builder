@@ -163,3 +163,25 @@ owner/DECISIONS ruling on whether proven-defect splice repairs
 count toward the [K06] two-request cap, or a re-plan of the stage).
 `episode_state.py status` still shows voice: missing, and
 `verify … voice` still passes on the intact text_lock.
+
+### Resolution (2026-11-20) — stage sealed under the owner's counting ruling
+
+The decision the conflict above asked for was made. Owner ruling,
+2026-11-20 (approved in chat; recorded in kit `docs/DECISIONS.md`,
+"[K06] counting ruling", and in `docs/STAGE_RULES.md` V1 as
+amended): the [K06] cap of two counts the planned MAIN narration
+takes only; repairs of acoustically proven defects are allowed and
+counted separately as repair requests, each logged with its defect
+proof and its post-repair verification — the log this file carries
+(the request log above, the defect proofs and repair verifications
+in the sections above, and the journal `tts-journal.jsonl` in
+`~/workspace/studio-work/runtime/e1/voice/`). STAGE_RULES V1 and
+the episode-state gate were amended to match (kit main `84fcdfd`,
+`713c308`).
+
+The voice stage is therefore recorded under the amended counting:
+`checks.synthesis_requests` = 2 (the two mains),
+`checks.repair_requests` = 7, `checks.repair_log` referencing this
+file and the journal. The conflict statement above stands exactly
+as written — it was true under the reading then in force, and
+history is not rewritten.
