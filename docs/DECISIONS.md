@@ -1136,3 +1136,52 @@ is now v1.1; the changes are recorded in docs/FROZEN_FORMAT_V1.md
   (test-e6-pilot-samples-20261121-02) are delivered and production
   stops again: no full render, no upload, until the owner + Gemini
   review them. DYdylHOoG3w stays private and unscheduled.
+
+## 2026-11-21 — Pilot iteration -03: rulings from the second pilot review (owner + Gemini)
+
+Context: the owner and Gemini reviewed the pilot samples -02
+(test-e6-pilot-samples-20261121-02); Gemini's verdict was FIX (old
+problems 1–7 gone, the counter still present, ten new findings), and
+the owner added three findings of his own (counter, credit rule
+position, early words) plus a third report that the music was still
+inaudible to him. Every finding was verified against the -02 file
+before any fix (8 confirmed, 2 partly, 1 not supported as a defect;
+the table is in the E6 scene-sample record). The library is now
+v1.2; the changes are recorded in docs/FROZEN_FORMAT_V1.md
+(iteration -03 section) and the run as lesson L368.
+
+- **A word reveals at its spoken onset — never before.** The owner
+  asked whether words appearing before they are spoken is correct;
+  it is NOT, and it is now a gated property: token integrity (one
+  data entry per rendered token) in layout + validator, and
+  tools/word_sync_audit.py comparing every word's reveal to its ASR
+  onset (−0.05/+0.20 s) fail-closed, with teeth proven on the -02
+  data. The -02 "not." defect was a data-entry/render-index mismatch
+  (one entry holding two tokens + a silent renderer fallback), not a
+  scheduling error.
+- **Counters count.** Stepped value cards are removed from the
+  format: a multi-value NumberCard counts continuously through
+  anchors set on the spoken values, starting at the segment start.
+  The -02 compromise (steps with 0.6 s holds) still read as a broken
+  counter to the owner; this supersedes the -02 "counters never
+  flicker" formulation — the invariant is now continuous counting,
+  with the ≥1.2 s count-window rule unchanged for plain counts.
+- **The credit's gold rule is a vertical bar at the left of the
+  credit text** (owner ruling, correcting the -02 horizontal line on
+  top of the plate), and the DocPage credit zone is reserved by
+  construction: a document page — base box or push-in end state —
+  may never enter it.
+- **Music audibility is gated the way the owner hears it.** A bed
+  that measures present full-band can be physically absent on small
+  speakers (the -02 bed: 98.5% of energy <100 Hz; −49.6 dB rel after
+  a small-speaker simulation). The format now carries
+  tools/small_speaker_check.py as a fail-closed gate, and the bed
+  recipe is spectrum-first (pad as glue + identifying content at
+  300 Hz–5 kHz). The gate's thresholds are reasoned starting points,
+  not validated standards; the owner's ear on the -03 samples is the
+  final calibration, and a calibration pack is the agreed next step
+  if he still hears nothing.
+- **Autonomy remains suspended.** The -03 samples
+  (test-e6-pilot-samples-20261121-03) are delivered and production
+  stops again: no full render, no upload, until the owner + Gemini
+  review them. DYdylHOoG3w stays private and unscheduled.

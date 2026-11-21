@@ -247,5 +247,109 @@
    "download_url": "https://github.com/mojeroshd/Studio/releases/download/test-e6-pilot-samples-20261121-02/e6-pilot-samples.mp4"
   },
   "stop": "STOP per the owner's autonomy suspension: no full render, no YouTube upload. DYdylHOoG3w stays private and unscheduled. Waiting for the owner + Gemini review of the -02 samples."
+ },
+ "pilot_frozen_format_v1_iteration_03": {
+  "date": "2026-11-21",
+  "trigger": "Owner + Gemini review of pilot samples -02 (test-e6-pilot-samples-20261121-02): Gemini verdict FIX — old problems 1-7 GONE, old problem 8 (counter) STILL PRESENT, new findings N1-N10; owner additions P1 (counter must count, starting on time), P2 (credit gold rule must be a vertical bar at the LEFT of the credit text), P3 (words appearing before they are spoken — owner asked if correct; answer: NOT correct), and a THIRD owner report that the music is still inaudible to him (Gemini heard it; final-file gap RMS -24 dBFS).",
+  "verification": [
+   {
+    "id": "P1",
+    "verdict": "CONFIRMED",
+    "evidence": "B6_C6 used stepped static cards ($3,587 @3.48, $4,906 @4.08, $5,000 @4.68 shot-local; owner's screenshots show the swaps). The amounts are never spoken; anchors sit on the spoken beats 'paid' (ASR 281.11), 'three', 'times' (282.23). First reveal at 3.48 s = the -01 lateness complaint returning."
+   },
+   {
+    "id": "P2",
+    "verdict": "CONFIRMED",
+    "evidence": "v1.1 creditElement draws a horizontal gold rule (56x3 px @540 scale, gap 7) ON TOP of the credit text inside the plate; visible in every -02 frame."
+   },
+   {
+    "id": "P3",
+    "verdict": "CONFIRMED as a defect class",
+    "evidence": "See N5/N7. Standing rule restated: a word reveals AT its spoken onset."
+   },
+   {
+    "id": "N1",
+    "verdict": "CONFIRMED (SERIOUS)",
+    "evidence": "Frame f-4.0: columned bank portrait captioned on screen 'JACKSON, MICHIGAN — EARLY 1838'; the pool's own identity read for ps-b1c1-usbank says the plate is captioned 'UNITED STATES BANK, PHILADELPHIA' (Burton, London, 1 Mar 1831; LoC LCCN2015650264). The -02 run knowingly used it as an archetypal bank building; the composite asserts it IS the Jackson bank."
+   },
+   {
+    "id": "N2",
+    "verdict": "CONFIRMED",
+    "evidence": "Frame f-25.0 + the asset itself: a large rusty round BOLT HEAD in weathered wood — not a tenpenny nail, no lead. The pool entry's narration_line misread the subject. Asset rejected."
+   },
+   {
+    "id": "N3",
+    "verdict": "PARTLY",
+    "evidence": "B1_C9's card out = shot end 34.90; its sentence ends at ASR 'pieces.' 33.66 (+~0.3 s tail); the next sentence's first word 'The' is at 34.90 — frames f-34.8/f-35.4 show B1_C10 already revealing. NO overlap into the next sentence (Gemini's 00:34 is ~1 s early: file 00:34 = episode 34.26, mid-pause). The card does sit static through the ~0.94 s inter-sentence pause — the format's designed hold-to-shot-end. No data change; the new staleness check in word_sync_audit.py passes this shot and would catch a true overrun."
+   },
+   {
+    "id": "N4",
+    "verdict": "PARTLY",
+    "evidence": "B1_C10's data word times match ASR onsets EXACTLY (zip from ASR). The perceived lag is the template's 7-frame (0.23 s) fade ramp. The orphan 'written' was NOT reproduced (frame f-38.2 wraps exactly on the layout's lines, 10/7/5 words) — BUT the render used free flex-wrap, so browser lines could diverge from layout lines in principle. Fixed at the root: words render on the layout's lines + orphan-line ban in the layout engine."
+   },
+   {
+    "id": "N5",
+    "verdict": "NOT SUPPORTED as a defect",
+    "evidence": "B1_C12's manual word times are IDENTICAL to ASR onsets (last word 'nails?' data 4.54 = ASR 47.22 - 42.68). With reveal-at-onset the completed sentence is necessarily visible ~0.2-0.3 s before the voice finishes the final word — a by-design consequence of the owner's own onset rule, not a sync error. Data unchanged."
+   },
+   {
+    "id": "N6",
+    "verdict": "CONFIRMED",
+    "evidence": "Frame f-53.0: B6_C2's push-in (template-computed zMax ~2.51) scales the page until its footprint covers the bottom-left credit zone; the credit plate at 0.72 alpha washes out over the bright page. Root: zoom computed in the TEMPLATE with no credit awareness; the layout never reserved the credit rect against the zoom end state."
+   },
+   {
+    "id": "N7",
+    "verdict": "CONFIRMED — ROOT CAUSE FOUND",
+    "evidence": "B6_C3 data word times match ASR exactly ('not.' at shot-local 6.88 = ASR 264.63 - 257.75). The bug is the RENDER's index mapping: the statement splits into 20 render tokens but the data words array has 19 entries — one entry's text is 'certificates\" —' (contains a space = two tokens). Every later word shifts one index; the LAST token ('not.') finds wordList[19] undefined and falls back to ?? 0 → reveals at frame 0. Frame f-55.3 proves it ('There were' revealed, 'not.' already fully visible). Audit over all 92 shots: the ONLY token mismatch in the episode."
+   },
+   {
+    "id": "N8",
+    "verdict": "CONFIRMED",
+    "evidence": "Frame f-66.0: the note reads 'LA BANQUE DES LOUISIANE / CITIZENS' BANK OF LOUISIANA / FIVE DOLLARS / New Orleans' under 'STOCK NOTES / THE OWNERS' OWN IOUs' (B6_C4). Replaced with a genuine Michigan note."
+   },
+   {
+    "id": "N9",
+    "verdict": "PARTLY — KEEP with recorded reason",
+    "evidence": "Frame f-72.0: 1834 Classic Head $5 half eagle (NMAH, PD; identity read from the coin). Narration is a general specie line ('real coin, borrowed for the occasion'); an era-correct real gold coin is a fair illustration and the specific borrowed coins are unknowable. No better-fitting unused pool asset exists. Gemini rated it MINOR."
+   },
+   {
+    "id": "N10",
+    "verdict": "CONFIRMED",
+    "evidence": "Same root as P1."
+   },
+   {
+    "id": "MUSIC",
+    "verdict": "CONFIRMED — root cause SPECTRUM, then DENSITY",
+    "evidence": "Measured on the -02 stems/final file: raw bed RMS -42.0 dBFS with 98.5% of energy <100 Hz, 0.0% >=180 Hz. Final -02 file gaps: -24.2 dBFS full-band but only 0.3% of energy >=180 Hz; small-speaker simulation (mono + double HP 250 + presence EQ + LP 11k) on the as-mixed stems: band loss -36.0 dB, gap bed median -49.6 dB rel — physically inaudible on laptop/phone speakers, exactly as the owner reported three times. Follower + loudnorm exonerated (ratio preserved; recovery already <=300 ms)."
+   }
+  ],
+  "library_changes": "FROZEN FORMAT v1.2 (kit branch commits 0a39692 library + b9d765a goldens): token integrity in layout+validator (one entry per rendered token, fail-closed); renderer throws on a missing word entry (no ?? 0 fallback); KineticStatement renders words on the layout's lines; wrapText rebalance + fit descent ban single-word lines; value.steps REMOVED — value.anchors continuous count (smoothstep per leg); credit gold rule = vertical bar at the LEFT of the credit text; credit plate opacity 0.72 -> 0.92; DocPage zoom end state computed in the layout and recorded as doc.zoom with the credit zone reserved (base box + zoom footprint, 1 px real clearance); check_render mirrors (credit-zone + token integrity); NEW tools/word_sync_audit.py and tools/small_speaker_check.py, both fail-closed with teeth proven on -02 data/file. Golden diff vs v1.1: DocPage 0.258%, KineticStatement 1.646%, MapShot 1.057%, NumberCard 1.266%, PhotoCard 0.855%, PhotoFull 1.345%; EndCard/QuoteCard identical.",
+  "data_changes": "patch_pilot03.py: B6_C3 entry split (certificates\" + —, both at the ASR onset 0.76); ALL words-mode word times regenerated from ASR with the audit's matcher (10 shots, 104 words); B6_C6 steps -> anchors [{0,0},{3.48,3587},{4.08,4906},{4.68,5000}], value reveal [0,4.68], label reveal [0,0.3]; B1_C1 PhotoFull/Philadelphia engraving -> DocPage of the commissioners' report (Michigan Historical Collections vol. 2, 1877, p. 320; IA leaf n335; focus (0.094,0.798)-(0.958,0.951) from the djvu word coordinates, crop-verified); B1_C6 bolt photo -> p. 321 of the same report (IA leaf n336); B6_C4 Louisiana note -> Bank of Washtenaw $100 note, Ann Arbor, dated 7 Oct 1836 (CC BY-SA 2.0, Wystan from Ann Arbor). Pool: 3 assets added with identity reads; ps-b1c1-usbank REJECT (adjudication corrected); ps-b1c1-bank-interior identity read CORRECTED (it IS the Jan Lamsvelt engraving from pilot -01) + REJECT; ps-b1c6-nails-lead REJECT (bolt head); ps-b6c4-banknote superseded note; candidate-macomb-note-rejected recorded (payable at the Bank of Tonawanda, NY — rejected before use).",
+  "audio_music": "Bed rebuilt (build_bed03.py): pad stem = original sine stack high-passed at 90 Hz + octave-up harmonic layer + sustained x4/x6 presence floor; motif stem = plucked arpeggio on chord tones x4 (fundamentals 260-1000 Hz, 95.5% of motif energy at 300 Hz-5 kHz), onsets ~0.85 s, overlapping 2.4 s rings (first -03 mix at ~1.4 s onsets FAILED the small-speaker gap-presence criterion — inter-note troughs — and was densified). Follower v2 (build_audio03.py): gap target narration average -9 dB (measured -8.3..-10.2 per segment); speech gains from the combined-bed margin rule (post-gain median margins 16.0-19.7 dB); motif -4 dB extra under speech; 150 ms lookahead, ~30 ms duck, ~80 ms release; recovery max 0.1 s, 100% of gaps <=300 ms. Loudnorm/mux/concat machinery unchanged; final file -14.95 LUFS / -1.5 TP. Narration: the sealed flat master, untouched; zero new synthesis.",
+  "gates": {
+   "validate_shotlist": "PASS on -03 (92 shots, 100 cues exactly once, 91 unique assets); the -02 backup list is rejected by the new rules (token integrity, steps removed)",
+   "word_sync_audit": "PASS on -03 (10 words-mode shots, 104 words, tolerances -0.05/+0.20 s; staleness check clean); FAILS on the -02 backup list (B6_C3: 19 entries for 20 tokens) — teeth",
+   "check_render": "PASS (358 elements; appearance probe clean; black-screen gate: all 16 sampled shots are real images, midpoint means 30.2-148.5; DocPage credit-zone mirror clean after the 1 px clearance fix — its first run caught B2_C9/B8_C1 sub-pixel overlaps)",
+   "final_gates": "PASS (2405/2405 frames, A/V 80.20/80.19 s, zero black >=1 s, zero silence >=5 s, -14.95 LUFS, TP -1.5)",
+   "small_speaker_check": "-02 as-mixed stems FAIL (band loss -36.0 dB; mono-sum loss 0.0 dB; L/R corr 1.0; 12 gaps >=0.7 s, 0% with bed >= -12 dB rel; gap median -49.6 dB rel; recovery 100% <=300 ms) -> -03 PASS (band loss -2.2 dB; 91.7% of gaps present; gap median -9.2 dB rel; recovery 100%). Thresholds are reasoned starting points, NOT validated standards; the owner's ear is the final calibration (calibration pack is the agreed next step if he still hears nothing)",
+   "golden_diff": "PASS (registry regenerated for v1.2; self-diff 0.000%)"
+  },
+  "contact_sheets": "contact-sheets-03/ (4 sheets, all 16 sampled shots at 10/50/90%) reviewed in full; sheets03/ diff sheets (-02 vs -03 at 50%, changed shots gold-framed) + proof-not.png (B6_C3 @0.5 s: 'not.' visible in -02, absent in -03) + proof-count.png (B6_C6 count rolling $24 -> $3,548 -> $4,524 -> $4,973 -> $5,000 across the spoken beats, label present from 0 s).",
+  "escalations": [
+   "A genuine period photograph of tenpenny nails / lead pieces remains UNOBTAINABLE (searches across Commons/LoC/DPLA in iterations -02 and -03 found only horseshoe-nail trade cards and book PDFs). B1_C6 now plays over p. 321 of the commissioners' own report instead of the misidentified bolt photo.",
+   "A real 'nine boxes' photograph remains unobtainable (standing -02 escalation); B1_C2's single chest stays.",
+   "B1_C4's backing remains a detail crop of the B1_C2 chest photo (standing -02 flag for the owner's judgment)."
+  ],
+  "deliverable": {
+   "kind": "GitHub prerelease (TEST samples — not for publication)",
+   "repo": "mojeroshd/Studio",
+   "tag": "test-e6-pilot-samples-20261121-03",
+   "asset": "e6-pilot-samples.mp4",
+   "asset_sha256": "cddcbf4d19568cd525e1f4eea5b61a8aa89e77d7b289d306da1286fb656dec2c",
+   "duration_seconds": 80.2,
+   "format": "960x540, 30 fps, 2405 frames, AAC 192k",
+   "verified_by_redownload": "SHA-256 re-verified after download from the release; ffprobe: 960x540, 2405 video frames, 80.20 s"
+  },
+  "stop": "Delivered for owner + Gemini review. NO full render, NO YouTube upload. DYdylHOoG3w stays private and unscheduled. Autonomy remains suspended at the samples checkpoint."
  }
 }

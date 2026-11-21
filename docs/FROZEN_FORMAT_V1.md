@@ -220,6 +220,124 @@ kept and the reason recorded (the single chest for the nine-boxes
 line — no period multi-box image is obtainable; the single nail —
 Gemini-minor), and both are escalated by name in the episode record.
 
+## Iteration -03 (2026-11-21) — word-sync, counter, credits, music spectrum
+
+The owner + Gemini reviewed the pilot samples -02: verdict FIX (old
+problems 1–7 gone; the counter still present) plus three owner
+findings (counter, credit rule position, early words) and a third
+owner report that the music was STILL inaudible to him. Every finding
+was verified against the -02 file first (the table lives in the
+episode's scene-sample record): 8 confirmed, 2 partly, 1 not
+supported as a defect. Root fixes, all at template/validator/layout
+level — limits are now v1.2:
+
+- **Word-sync is a data-integrity property, then an audit.** The
+  "not." that appeared ~6.9 s before it was spoken (B6_C3) was not a
+  scheduling error: the shot's data held one entry, `certificates" —`,
+  for two rendered tokens. The renderer maps data words to tokens by
+  index after splitting the statement on whitespace, so every later
+  word shifted one slot and the LAST token found no entry and fell
+  back to a silent `?? 0` — revealed at frame 0. The data times
+  themselves were ASR-exact everywhere (all 92 shots audited). Fixes:
+  one entry per rendered token enforced in layout + validator
+  (fail-closed); the renderer throws on a missing entry; words render
+  on the layout engine's own lines so browser wrapping can never
+  diverge from the manifest; the layout's wrap can no longer leave a
+  single-word line (rebalance + fit descent + throw). New fail-closed
+  gate `tools/word_sync_audit.py`: every words-mode word's reveal vs
+  its ASR onset (tolerances −0.05/+0.20 s from limits gates), plus a
+  cross-shot staleness check (no element's `out` past the next shot's
+  first spoken word + 0.05 s — the "WINDOW GLASS" complaint measured
+  as a designed hold through the inter-sentence pause, NOT an
+  overlap; the check now proves that distinction mechanically).
+  Teeth: the audit FAILS on the -02 shot list (B6_C3 token integrity)
+  and passes on -03 (104 words). All -03 word times were regenerated
+  from ASR with the audit's own matcher.
+- **Stepped counter values are removed; counts are anchored.**
+  Discrete value swaps read as a broken counter at ANY hold (0.6 s
+  holds in -02; the owner: "the counter doesn't work"). A multi-value
+  NumberCard now counts CONTINUOUSLY through `value.anchors` —
+  [{at, value}] set on the narration beats (Oakland: $0 at the
+  segment start, $3,587 at "paid", $4,906 at "three", $5,000 at
+  "times") with a smoothstep ease per leg, so each spoken figure is
+  passed at the moment it is spoken and the final value rests for
+  its reading time. `value.steps` throws in layout and validator.
+- **Credit geometry (owner ruling).** The gold rule is a VERTICAL
+  bar at the left edge of the credit text, inside the plate (in -02
+  it sat as a horizontal line on top). The plate is near-opaque
+  (0.92): at 0.72 it washed out over bright document pages.
+- **The credit zone is reserved against DocPage push-ins.** In -02
+  the template computed the zoom itself and scaled the B6_C2 page
+  under the credit plate. The zoom end state is now computed in the
+  layout engine (one code path) and recorded on the doc element as
+  `zoom`; neither the page's base box nor its zoom end-state
+  footprint may enter the credit rect inflated by 8·s, with 1 px of
+  real clearance beyond touching (the manifest's 2-decimal rounding
+  otherwise recomputes a touching footprint as a sub-pixel overlap —
+  caught by the new mirror check in check_render.py on B2_C9/B8_C1
+  during this very build). The layout searches zoom/pan candidates
+  deterministically and throws if nothing clears.
+- **Music: the defect was spectrum, then density — not level.** The
+  -02 bed measured −24.2 dBFS in gaps on the final file, yet the
+  owner heard nothing: 98.5% of the raw bed's energy sat below
+  100 Hz (four detuned sines, roots 65–82 Hz), and after a
+  small-speaker simulation (mono, double high-pass 250 Hz, presence
+  EQ, low-pass 11 kHz) the gap bed measured −49.6 dB relative to the
+  narration — physically absent on laptop/phone speakers. The
+  follower and loudnorm were exonerated (they preserve the ratio;
+  recovery was already ≤300 ms). The -03 bed (build_bed03.py) keeps
+  the pad as glue only — high-passed at 90 Hz plus an octave-up
+  harmonic layer and a sustained ×4/×6 presence floor — and adds the
+  identifying content where small speakers live: a plucked arpeggio
+  on the beat's chord tones (fundamentals 260–1000 Hz, harmonics to
+  ~4 kHz), onsets ~0.85 s with overlapping 2.4 s rings. The first
+  -03 mix still failed the new gate on gap PRESENCE (a sparse
+  arpeggio leaves inter-note troughs that 0.7–0.95 s gaps fall
+  inside); the shipped density + presence floor fixed that. Follower
+  v2: gap target = narration average −9 dB; under speech the median
+  margin rule (17 dB median / 10 dB p5 guard over active windows)
+  with the motif taking an extra −4 dB under speech instead of
+  heavier full-band ducking; 150 ms lookahead, ~30 ms duck, ~80 ms
+  release. New fail-closed gate `tools/small_speaker_check.py`
+  (criteria: band loss ≥ −6 dB; mono-sum loss ≥ −3 dB; L/R
+  correlation > +0.3; ≥90% of gaps ≥0.7 s with bed ≥ −12 dB rel on
+  the simulated stems; recovery ≤300 ms in ≥90% of gaps). Measured:
+  -02 FAIL (band loss −36.0 dB, gap median −49.6 dB rel, 0% of gaps
+  present) → -03 PASS (band loss −2.2 dB, gap median −9.2 dB rel,
+  11/12 gaps present, recovery 100%). CAVEAT: these thresholds are
+  reasoned starting points from a vetted external consultation, NOT
+  validated standards; the final calibration is the owner's ear on
+  the -03 samples. If -03 passes the gate but he still hears
+  nothing, the next step is a calibration pack (one passage at
+  several gap levels + one muted, shuffled) — not another recipe
+  change.
+- **Assets (identity rule, applied to the letter).** B1_C1: the 1831
+  engraving whose own plate caption reads "UNITED STATES BANK,
+  PHILADELPHIA" is out — replaced by a DocPage of the bank
+  commissioners' own report (Felch & Prichette, 3 April 1838, on
+  their 22 February 1838 examination of the Jackson County Bank;
+  Michigan Historical Collections vol. 2, 1877, p. 320), push-in
+  focus on the specie-examination paragraph ending "...the remaining
+  portion consisted of lead and ten-penny nails." B1_C6: the "nail"
+  photo is a rusty bolt head — out; the line now plays over p. 321
+  of the same report (a different page; the genuine period
+  nails/lead photograph remains unobtainable and is escalated by
+  name in the episode record). B6_C4: the Citizens' Bank of
+  Louisiana note is replaced by a genuine Michigan note — Bank of
+  Washtenaw, Ann Arbor, $100, dated 7 Oct 1836, identity read from
+  the note itself. During that search a Bank of Macomb County note
+  was identity-read and rejected BEFORE use: it is payable at the
+  Bank of Tonawanda, New York — the same trap in mirror image.
+  B6_C5's 1834 $5 coin stays with the reason recorded (era-correct
+  real specie; the narration speaks of borrowed coin generally; no
+  better-fitting unused pool asset exists).
+
+Samples -03: prerelease `test-e6-pilot-samples-20261121-03`
+(SHA-256 cddcbf4d…). All gates pass, including the two new ones with
+their -02 teeth. Goldens regenerated (diff vs v1.1: 0.26–1.65% on
+the six credit/statement templates; EndCard and QuoteCard
+identical).
+
 ## STAGE_RULES triage appendix
 
 Each of the 44 rules of docs/STAGE_RULES.md, classified for this
