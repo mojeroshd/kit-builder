@@ -121,5 +121,131 @@
    "contact_sheets": "16 sampled shots reviewed in full at 10/50/90% against spec — all elements visible in their windows, credits inside the safe strip, no overlaps or clipped text"
   },
   "status": "DELIVERED AS TEST SAMPLES ONLY under the owner's autonomy suspension (2026-11-20). No full render. No upload. DYdylHOoG3w stays private/unscheduled, untouched. Awaiting the owner's + Gemini's flaw list."
+ },
+ "pilot_frozen_format_v1_iteration_02": {
+  "date": "2026-11-21",
+  "trigger": "Owner + Gemini review of the -01 pilot samples: Gemini verdict FIX (14 findings G1-G14); owner findings O1 music inaudible on his speakers, O2 matte text shots read as black screens, O3 word-by-word typography + bottom-left gold-rule credits preferred. Autonomy remains suspended: samples delivered, then STOP.",
+  "verification": {
+   "method": "Every finding frame-checked against the -01 samples file and the shot list/manifest before any fix. 14/14 CONFIRMED in substance.",
+   "findings": [
+    {
+     "id": "G1",
+     "verdict": "CONFIRMED",
+     "evidence": "Frame @4s: Dutch Golden-Age engraving, ruffs/antique garb, coin exchange at a table; on-screen credit names Jan Lamsvelt (1674-after 1743) — Gemini's 'Jan Luyken 1649-1712' misreads the name; substance (wrong era/subject for the 1838 Jackson cold open) right."
+    },
+    {
+     "id": "G2",
+     "verdict": "CONFIRMED (minor)",
+     "evidence": "Frame @11s: one ornate iron chest, red lining, few coins vs the line's nine boxes. Closed with the mismatch kept and the reason recorded (see escalations)."
+    },
+    {
+     "id": "G3",
+     "verdict": "CONFIRMED",
+     "evidence": "Frame @18.3s: bare dark wood, no text. B1_C4's first text sat at shot-local 0.61 s."
+    },
+    {
+     "id": "G4",
+     "verdict": "CONFIRMED (serious)",
+     "evidence": "Frame @19.5s: credit 'Palm Beach Police Department - Public domain' over a wood texture (B1_C4 backing was a police evidence photo). The credit text itself was the defect."
+    },
+    {
+     "id": "G5",
+     "verdict": "CONFIRMED",
+     "evidence": "Frame @22s: ancient Chinese metal fragments (credit 'Gary Todd from Xinzheng, China - CC0') under 'A THIN SKIN OF SILVER'."
+    },
+    {
+     "id": "G6",
+     "verdict": "CONFIRMED (minor)",
+     "evidence": "Frame @25s: a single rusty nail head in wood under 'LEAD. AND TENPENNY NAILS.' Kept with reason recorded (see escalations)."
+    },
+    {
+     "id": "G7",
+     "verdict": "CONFIRMED",
+     "evidence": "B1_C7/C9/C10 on generated mattes; B1_C10 additionally had a 3.59 s matte-only lead-in before its first text."
+    },
+    {
+     "id": "G8",
+     "verdict": "CONFIRMED",
+     "evidence": "Frame @45s: modern pale vault door, circular seal with legible Cyrillic lettering (B1_C12). The -02-era pool note 'no legible identity text' for this asset was wrong."
+    },
+    {
+     "id": "G9",
+     "verdict": "CONFIRMED",
+     "evidence": "Frame @50s: literal modern red stage curtain under 'THEATER' (B6_C1)."
+    },
+    {
+     "id": "G10",
+     "verdict": "CONFIRMED",
+     "evidence": "Frame @53s: Senate page at ~40% of frame width, body text illegible full-screen, no highlight band, no push-in (B6_C2)."
+    },
+    {
+     "id": "G11",
+     "verdict": "CONFIRMED",
+     "evidence": "B6_C3 (8.02 s) generated noise matte + one statement at 2.15 s; B6_C4 PhotoCard over a generated noise matte — ~13 s of text-on-matte."
+    },
+    {
+     "id": "G12",
+     "verdict": "CONFIRMED (minor)",
+     "evidence": "Frame @72s: 1834 half eagle fine; credit plate hugged the bottom edge over the coin's rim. Resolved by the O3b credit relocation."
+    },
+    {
+     "id": "G13",
+     "verdict": "CONFIRMED",
+     "evidence": "Frames @76s/@78.35s: pure dark textured matte, empty. B6_C6 had asset_id null and its value reveal at shot-local 3.429 s (~3.4 s empty). blackdetect missed it (textured, not pure black); measured midpoint luma 21.0/4.8."
+    },
+    {
+     "id": "G14",
+     "verdict": "CONFIRMED",
+     "evidence": "The Oakland count swept $3,587 -> $4,906 -> $5,000 inside a 0.3 s reveal window — unreadable flicker."
+    },
+    {
+     "id": "O1",
+     "verdict": "CONFIRMED (owner)",
+     "evidence": "-01 bed: median margin 20 dB, gap RMS approx -40 dBFS on stems; owner heard nothing on his speakers. His hearing is the ground truth."
+    },
+    {
+     "id": "O2",
+     "verdict": "CONFIRMED (owner)",
+     "evidence": "Matte text-only shots (G7/G11 class) read as black screens to the viewer."
+    },
+    {
+     "id": "O3",
+     "verdict": "OWNER RULING",
+     "evidence": "(a) word-by-word reveal preferred over grouped; (b) bottom-left gold-rule credits preferred over the pilot's bottom-right strip."
+    }
+   ]
+  },
+  "library_changes": "FROZEN FORMAT v1.1 (kit branch task/frozen-format-v1-pilot02, commits f9bb1ba + goldens): real backings required by construction for KineticStatement/NumberCard; word-by-word words mode with ASR timings (caps 40 words/220 chars); NumberCard value plate + stepped values (>=0.6 s holds) / count window >=1.2 s; DocPage focus push-in; credits bottom-left with gold rule (PhotoCard flips right, and stacks above an intersecting credit zone); validator credit denylist + per-line backing fit + first-reveal offset (<=0.5 s for text-only shots); check_render black-screen gate (text-only midpoint mean<26 and std<14 FAILS). Goldens regenerated: PhotoFull 2.6% / PhotoCard 14.0% / DocPage 3.3% / MapShot 31.2% / NumberCard 88.0% / KineticStatement 92.7% changed pixels vs v1.0; QuoteCard/EndCard 0.000% (no credit — correctly untouched). Full detail: docs/FROZEN_FORMAT_V1.md iteration -02 section; DECISIONS 2026-11-21 pilot iteration -02; lesson L367.",
+  "audio_o1": {
+   "recipe": "Deterministic envelope follower on the bed (build_audio02.py): gap gain in pauses, speech gain under speech, soft knee -38..-28 dBFS, ~150 ms smoothing. A constant level cannot meet both targets — speech dips ~10 dB inside phrases (measured: p5 margin at a -50 dBFS activity threshold is 3-5 dB because it measures inter-word micro-gaps; over genuinely active windows, narration RMS >= -38 dBFS, p5 is 10-16 dB).",
+   "stem_measurements": "Per segment: gap level vs narration average -13.98 / -14.07 / -13.71 dB (owner band 12-15 dB); post-gain speech margins (400 ms windows, >= -38 dBFS) median 18.61 / 16.82 / 17.96 dB, p5 5.66 / 4.28 / 4.74 dB (the p5 windows are phrase onsets, where the follower is still travelling from gap gain — accepted, reported, and the owner's listening check decides).",
+   "final_file_measurements": "Identical method on both delivered files: -01 gap RMS -30.28 dBFS (15.66 dB below the active mix); -02 gap RMS -23.96 dBFS (9.41 dB below the active mix). The bed in gaps is +6.3 dB louder on the delivered file than in -01. (The final-file delta differs from the stem delta because the loudnorm stage is dynamic and lifts quiet passages; both bases are reported, none hidden.)",
+   "narration": "Unchanged sealed flat master (SHA-256 7824585b...), zero new synthesis."
+  },
+  "gates": {
+   "validator": "PASS — 92 shots, 100 cues covered exactly once, 91 unique assets, all text within limits, all holds satisfy D6 (words-mode tail rule applied). The new validator REJECTS the -01 shot list (113 violations incl. 'B2_C1: NumberCard requires an asset').",
+   "manifest": "358 elements (manifest-540/1080 rebuilt from the same layout engine).",
+   "check_render": "PASS — appearance audit clean (manifest + pixel probe, 58 elements probed); black-screen gate: all 16 sampled shots carry image elements (midpoint means 30.2-173.1). One real failure was caught and fixed during the run: B6_C4's 84-char credit overlapped the card subline — fixed by construction (card stacks above the credit zone), SegC re-rendered, audit then PASS.",
+   "black_screen_gate_teeth": "Applied to the -01 renders with -01 classification: B6_C6 FAILS (mean 22.4, std 4.8, text-only) — exactly the G13 shot; all other -01 shots pass the pixel half. On -02 the same shot measures 139.6/37.7 [image].",
+   "final_gates": "PASS — decoded frames 2405/2405 exact; A/V duration parity 0.01 s; zero silence runs >=5 s; zero black events >=1 s; -14.97 LUFS; TP -1.46 dBTP.",
+   "first_reveal_offsets": "From the -02 manifest: every sampled shot's first text element reveals <=0.5 s after its first ASR word or sits on a real image from frame 0 (words-mode first words: B1_C4 0.02 s, B1_C5 0.00, B1_C6 0.04, B1_C7 0.03, B1_C10 0.00, B1_C12 0.01, B6_C1 0.07, B6_C3 0.00 after shot start, relative to narration)."
+  },
+  "contact_sheets": "All 16 sampled shots reviewed at 10/50/90% against spec (sheets02/sheet-00..03): word-by-word reveals track the voice; B6_C2 push-in lands on the SPECIE CERTIFICATES / BANK OF GIBRALTAR / DETROIT CITY BANK list, legible at 90%; B6_C6 steps land on the coin-stacks photo; B6_C4 card/credit no longer overlap. Before/after diff sheets (sheets02/diff-sheet-1/2, -02 frames gold-framed) confirm every changed shot. Observations: B1_C7 (wood texture of the boxes) is the darkest remaining shot (midpoint 30.2) — a real backing with crisp plated text, kept; B1_C10's endorsement page is a DPLA scan whose handwriting runs inverted in its top strip (source orientation, identity read from the page).",
+  "escalations": [
+   "Nine boxes: no period image of multiple specie boxes/strongboxes was obtainable (five Commons search rounds + LoC/DPLA routes). B1_C2 keeps the single ornate chest (the commissioners'-chest beat; the only genuine specie-chest photograph found). If the owner can source a multi-box image, it swaps in without other changes.",
+   "Pile of antique cut/tenpenny nails: searches returned noise; B1_C6 keeps the single rusty nail in wood (G6 was Gemini-minor).",
+   "Humbug Glory Bank note (B5_C5, non-sampled): only the 640 px LoC service copy was fetchable; the 1536 px Commons TIFF is the recorded full-render upgrade.",
+   "B1_C4's backing (ps-b1c4-chest-coins) is a detail crop of the B1_C2 chest photograph — a deliberate establishing->detail rhyme, derivation recorded in the pool; flagged for the owner/Gemini to judge. Fallback if rejected: B1_C4 takes the wood texture, B1_C7 the paper texture."
+  ],
+  "deliverable": {
+   "release": "test-e6-pilot-samples-20261121-02 (mojeroshd/Studio prerelease)",
+   "file": "e6-pilot-samples.mp4",
+   "sha256": "025bb121a1cd164f4a1ebca4d3a6ca85f48f48ed746cdba5fba25cea33db1f32",
+   "bytes": 46238385,
+   "spec": "960x540, 2405 frames, 80.20 s, -14.97 LUFS, TP -1.46",
+   "redownload_verified": "YES — asset re-downloaded from the release; SHA-256 matches; ffprobe 960x540 / 2405 frames / 80.20 s.",
+   "download_url": "https://github.com/mojeroshd/Studio/releases/download/test-e6-pilot-samples-20261121-02/e6-pilot-samples.mp4"
+  },
+  "stop": "STOP per the owner's autonomy suspension: no full render, no YouTube upload. DYdylHOoG3w stays private and unscheduled. Waiting for the owner + Gemini review of the -02 samples."
  }
 }

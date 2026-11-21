@@ -1097,3 +1097,42 @@ Scope and effect:
 - **Pilot.** Episode 6 is rebuilt under the frozen format as the pilot (three sample segments, prerelease test-e6-pilot-samples-20261121-01); its earlier full_render/final_package records stand as superseded history and are not erased.
 
 Relation to earlier entries: this supersedes the per-episode bespoke scene-design practice used for E1–E6 and the per-scene sound-design lever of 2026-11-20 (lever 1) for as long as the owner keeps SFX removed; the nine quality levers otherwise stand, now carried by the templates (heroes, motif, hook, music arc) instead of by per-episode code. The regression loop's root causes and the remedy are recorded as lesson L366.
+
+## 2026-11-21 — Pilot iteration -02: rulings from the pilot samples review (owner + Gemini)
+
+Context: the owner and Gemini reviewed the FROZEN FORMAT pilot samples
+(test-e6-pilot-samples-20261121-01); Gemini's verdict was FIX with 14
+findings, and the owner added three findings of his own. Every finding
+was verified against the rendered file before any fix (14/14 confirmed
+in substance; the table is in the E6 scene-sample record). The library
+is now v1.1; the changes are recorded in docs/FROZEN_FORMAT_V1.md
+(iteration -02 section) and the run as lesson L367.
+
+- **The owner's hearing is the ground truth for the music bed.** The
+  -01 bed measured 20 dB under speech with gap RMS ≈ −40 dBFS and he
+  heard nothing. The bed now rides a deterministic envelope follower:
+  gap level = narration average −13.5 dB (his 12–15 dB band), speech
+  margins median 16.8–18.6 dB measured post-gain. A mix that measures
+  "clearly audible in gaps" on paper but is inaudible on his speakers
+  is a failed mix.
+- **No black-screen shots.** A text-only shot on a near-black matte
+  reads as a black screen to the viewer, whatever the design intent.
+  KineticStatement and NumberCard require a real visual backing by
+  construction, and check_render carries a per-shot midpoint
+  brightness/variance gate for text-only shots.
+- **Typography is word-by-word** for narration sentences (the owner's
+  standing preference over grouped reveals), synced to ASR word
+  timings; **credits sit bottom-left with a gold rule line** (his
+  earlier style), inside the safe area, on a plate.
+- **The on-screen credit text is content.** A credit naming an
+  unrelated modern institution (the -01 samples showed "Palm Beach
+  Police Department" over a wood texture) is a defect even when the
+  image itself is fine; the validator rejects such credits, and every
+  asset must fit its shot's specific narration line, not just its beat.
+- **Counters never flicker.** An intermediate value holds ≥0.6 s
+  (stepped values) or the count animates over ≥1.2 s; the -01 Oakland
+  card's 0.3 s three-value sweep is unrepresentable in v1.1.
+- **Autonomy remains suspended.** The -02 samples
+  (test-e6-pilot-samples-20261121-02) are delivered and production
+  stops again: no full render, no upload, until the owner + Gemini
+  review them. DYdylHOoG3w stays private and unscheduled.
