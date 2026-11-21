@@ -1073,3 +1073,14 @@ Scope and effect:
 Tests: `scripts/test_episode_state.py` 30/30 (four new: mains 2 + repairs 7 + log reference passes and verifies; mains 3 fail even with repairs logged; repairs without the log reference fail; a missing repair count fails — and the real E3/E4/E5 legacy records still verify every transition); `TOOLCHAIN/tests/test_rules_docs.py` 12/12. Task ledger: `docs/ledger/task/k06-counting-ruling.md`.
 
 Relation to earlier entries: this refines the enforcement half of the stage-rules consolidation entry above, whose first implementation counted raw generations; the owner's ruling defines what the count means. It also puts into gate form what the owner's same-day voice-chunking correction already prescribed in prose: build the narration in at most two parts, and keep sentence-level splices for fixes.
+
+## 2026-11-20 — Branch hygiene: main-only steady state in both repositories
+
+Source: owner decision in the main Muse on 2026-11-20 (America/Chicago). The owner asked whether the task branches in mojeroshd/kit-builder and mojeroshd/Studio need to exist, and approved the proposed cleanup: harvest unique records into main, then delete, leaving only `main`.
+
+Scope and effect:
+
+- **The standing convention.** Each repository's steady state is a single `main` branch. A task branch is merged into main and deleted when its stage or work seals (the merge-and-delete half of C11/C40, now stated as the owner's standing expectation for both repos, not only where the rules already imply it). No branch is ever deleted while it holds records that exist nowhere else: unmerged records are harvested into main first, and a merge that conflicts is left untouched until its records are reconciled — the branch stays as the record's home in the meantime.
+- **Execution (2026-11-21).** kit-builder: seven already-merged task branches deleted after ancestor verification; task/e3-topic-shortlist, task/e6-wildcat-stage1, task/e1-1929-stage1 and task/e1-1929-scene-design merged into main and deleted. Two branches were left in place under the rule above because their merges conflict: task/lessons-document-backplate-credit-20261118 (a stale lesson append; remedy per C37 is a fresh lessons branch re-running the append script) and task/e6-wildcat-scene-design (its episode-state.json extension collides with the stage-1 record merged in this cleanup; remedy is a state-record reconciliation via scripts/episode_state.py). Studio: the four E2-era task branches were audited for unique records, the unique records harvested into main under docs/ledger/archive/e2-branches/, and all four branches deleted. Tags and releases were not touched.
+
+Relation to earlier entries: this makes C11's delete-after-merge the owner's explicit standing convention for both repositories and applies it retroactively to the accumulated branches; it changes no gate, cap or production rule.
