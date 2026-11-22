@@ -1216,6 +1216,217 @@ thumbnail and captions happen only after the owner's acceptance
 of the private video. No merge to main in this run.
 
 
+## Format v2.0 (2026-11-22) — the owner's E6 flaw list, fixed in the library
+
+E6 shipped as-is on the owner's decision; his six flaws (plus two
+credit labels) are fixed here, in the shared library, so the next
+episode cannot produce them. Method per flaw: deterministic repro
+on the shipped data/file first, fix in template/layout/validator,
+a gate that fails closed, negative tests, proof on re-rendered E6
+sample segments (SegA/SegB/SegC, the -08 segment set, rendered
+with the corrected proof corpus — the shipped episode's own files
+untouched). Library version 1.9 → 2.0 (`src/limits.json`).
+
+**Inventory (what already existed).** The -07 plate work had
+already made caption/statement/value/label plates hug their text
+by construction (measured pads 16/9, 18/12, 24/14, 20/11 px); the
+DocPage band_none declaration existed (v1.9) but only for DocPage;
+the credit denylist existed (credit-fit, -02) but credits were
+unbound free text; check_render section D reconstructed the band
+rect with a formula that agreed with the renderer only while the
+landing was the page centre; the MapShot route was drawn in
+templates.tsx as a screen-space sibling of the PhotoBg map, and
+layout recorded neither the map's camera nor the path's points.
+
+**F1 — the highlight band leaves the frame.** Repro (manifest
+arithmetic on the shipped manifest-full, renderer-exact): visible
+band fraction at the landed state — B1_C1 77.8%, B1_C9 75.7%,
+B3_C3 94.3%, B5_C9 81.4%, B6_C8 96.3%, B6_C9 98.4%, B7_C2 91.0%,
+B10_C12 81.0%; only B6_C2 (narrow band, z=2.0) is whole. Root
+cause: layout set the fill zoom from the target, then CLAMPED it
+to [1.5, 2.0] about the page centre — the min-zoom clamp
+overrides the fit, and a band spanning ~86% of the frame width
+covers ~128% of it at z=1.5. Fix (layout, banded shots): the
+landing follows the band — (1) the view may shrink below the
+credit-only floor (bounded by the -06 start-size floors) until
+the whole band fits inside the safe margins at the target zoom;
+(2) zoom.cx/cy record where the doc centre LANDS (the renderer's
+exact semantics) so the band's centre lands on the frame centre,
+clamped so page coverage never regresses; (3) below
+gates.docpage_band_fit_min_zoom (1.15) the shot is
+unrepresentable and layout throws. The -05 centre rule now binds
+only band-less (focus) shots, in layout and in the validator
+mirror. Gates: check_render section A reconstructs the band end
+rect with the renderer's formula and requires it inside the safe
+margins; section D's band_rect_at uses the same corrected
+formula (C(p) interpolation); docpage_readability reports band
+end margins per shot. Proof: on the full E6 corpus the fixed
+layout lands all 9 banded DocPages at z=1.50 (B6_C2 2.00) with
+100% of every band inside the safe frame (start widths 66–85%,
+inside the floors); the new section A fails the shipped manifest
+on all 8 clipped shots.
+
+**F2 — plates not sized to the text.** Repro (plate-vs-text
+measurement over all 92 shipped shots): every plate family hugged
+except the PhotoCard card plate — a fixed 845 px (0.44W) slab:
+right padding up to 514 px, plate/text area ratio up to 3.68×
+(B8_C2; also B2_C3 3.42, B5_C3 3.35, B9_C2 3.26, B10_C5 3.23,
+B6_C4 3.19). The QuoteCard plate was likewise fixed-width (no
+QuoteCard in E6). Fix: PhotoCard fits its text against the cap
+width, then the card shrinks to the widest fitted line + padding;
+QuoteCard's block shrinks to its widest fitted line and the plate
+follows. Gate: check_render section A plate-hug — every
+hug-class plate's per-side padding must sit inside
+[gates.plate_pad_min_px_at_1080, gates.plate_pad_max_px_at_1080]
+= [8, 32] px (the credit is checked through its recorded rule
+geometry). The chart scaffold's plate is excluded by id: it is a
+full-safe-area DATA panel (chart + axis + caption are the
+content), not a text plate. Proof: the shipped manifest fails
+the new gate on 17 card plates; the fixed corpus passes;
+G-PhotoCard/G-QuoteCard regenerated.
+
+**F3 — "an empty page" at the "$4 million" line.** The cue is
+B4_C5 [157.79–163.93 s, "…carrying nearly four million dollars
+of nominal capital"] and the shot is a **NumberCard, not a
+DocPage** (the brief's premise corrected): frames show the
+two-coin backing photo alone until the value plate arrives at
+shot-local ~3.1 s; the frame's centre at that moment is the dark
+gap between the two coin faces. Diagnosis in three parts:
+(a) no blank page exists in the episode — all 11 DocPages
+measure ink fractions 0.10–0.28 at the land frame; (b) B4_C5's
+payload delay (3.10 s) is NOT an outlier — E6's first-foreground
+offsets run to 10.17 s by design (cards land with their spoken
+line); (c) no pixel statistic separates B4_C5's centre (mean
+73.7, std 41.6; zero void cells on a 4×3 grid test) from
+legitimate shots — the emptiness is composition (subject split
+to the frame edges, void centre), an asset-fit/zone judgment,
+not an empty frame. Deliverables: the brief's DocPage gate —
+check_render section G, a land-frame ink-density floor
+(gates.docpage_min_ink_frac = 0.02; real pages 0.10–0.28, a
+blank leaf < 0.01) that fails closed on near-blank pages; and
+section H, a centre-content backstop for every sampled shot
+(+0.5 s and midpoint; the section-C thresholds) that catches a
+genuinely empty frame on any template — it fires zero times on
+E6's 92 shots (emptiest centre: the EndCard matte, mean 31.9).
+Named gap: the B4_C5 composition void itself is not machine-
+caught; it belongs to asset-fit review and the cold review.
+
+**F4 — documents with no highlight.** Audit of all 92 shots
+(pool identity reads + content classes): 11 DocPages (9 banded;
+B2_C9, B8_C1 with declared band_none) and **15 document-content
+shots in other templates with no band and no declaration** —
+PhotoFull: B3_C7 (a literal statute body-text page), B5_C5,
+B10_C10; PhotoCard: B3_C6, B3_C9 (a Felch text page used as a
+"portrait" card), B4_C4, B6_C4, B10_C3; NumberCard backings:
+B2_C1, B4_C2, B9_C3; KineticStatement backings: B1_C10, B5_C7,
+B6_C3, B7_C5. Policy (validator): the pool records
+`content_class` at identity-audit time; a document-class asset
+in ANY template must be a banded DocPage or declare
+props.band_none with the reason. Not documents (identity reads:
+no legible text / objects, not pages): bd-b2c7-queue-paper,
+ps-b10c8-ledgers-argue, bd-b3c8-four-votes, cx-b8c1-report-stack,
+the strongbox photographs. Note on B3_C7: its declaration in the
+proof corpus records the artifact judgment; a future episode
+whose narration QUOTES a page shown full-frame belongs in
+DocPage with a band — the declaration is an attestation, and
+this is the one audit case where it is weakest.
+
+**F5 — the MapShot route slides and is hard to see.** Root
+cause, by construction: templates.tsx rendered the map through
+PhotoBg (which found no 'photo' element on a MapShot and fell
+back to the LEGACY SEED DRIFT — the map's camera was not even
+recorded) while the route SVG was a sibling in raw screen
+coordinates. Deterministic repro from the renderer's own
+formulas and the real path points: the map slides **76–85 px**
+(1080p) beneath the fixed route across each path shot (B2_C4,
+B4_C3, B5_C2). Fix: one transformed wrapper (MapLayer) driven by
+a shared useBackdropCamera hook carries BOTH the map image and
+the route SVG; layout records the camera on the map element and
+the points + space:'map' on the path element. Visibility: the
+route now wears a dark casing (10 px, rgba(13,11,8,0.88)) under
+a 4 px gold core (was: 2.6 px core in a translucent gold halo);
+waypoints are ringed in the same casing. Gates: section A
+requires the glue record (old manifests fail); section I
+measures the travelling coin's gold centroid against the
+camera-predicted position (drift ≤
+gates.map_registration_max_drift_px_at_1080 = 24) and samples
+the drawn route for its warm signature (≥
+gates.map_line_min_on_line_frac = 0.75 of samples). Proof:
+[SEGMENT RESULTS]
+
+**F6 — credit labels.** Premise corrected: E6 contains NO chart
+templates; the five "generated in-house" credits sit on
+KineticStatement shots (B2_C7, B3_C1, B5_C8, B7_C3, B10_C8)
+whose generated backings carry pool license "generated
+in-house", copied into shot.credit by the shotlist builder. The
+"Virgin Islands" credit is B10_C1 (also KineticStatement): a raw
+Wikimedia category string; its pool entry records no credit at
+all. Root cause of the class: shot.credit was unbound free
+text. The audit found more of the class in the shipped strings:
+B2_C6 truncated ("· Public d"), B4_C4 truncated mid-sentence,
+B5_C1 a scraped page fragment, B8_C2 a sentence fragment,
+B10_C6 a duplicated name, B10_C9 a literal "&amp;" entity.
+Fix: (a) the validator binds shot.credit EXACTLY to the pool
+entry's credit (the pool entry must record one); (b) credit-
+shaped defects fail by shape ("generated in-house", a
+"Category:" prefix, an HTML entity); (c) chart templates
+require props.source (the data source), the credit renders from
+it in layout's creditElement, and a chart shot's free-text
+credit is rejected. Data corrections live in the proof corpus
+(pool becomes the credit source; the five generated backings and
+the question slate are credited "Time And Ledger"; truncations
+completed; the entity and duplication fixed) — listed in the
+build report; the shipped episode's files are untouched.
+
+**F7 — voice method amendment (records only).** DECISIONS entry
+(2026-11-22): up to 5 pieces at real breath points, whole-piece
+regeneration for defects, splices retired; [K06] main-take cap
+now 5, repairs counted separately. STAGE_RULES V1 and V6 text
+updated to match in this build — flagged here and in the build
+report, per the owner's own proposal (his F5 approval for the
+text change). Still outstanding: scripts/episode_state.py's
+machine enforcement of the cap and docs/RULES.md [K06]'s "two
+planned requests" wording.
+
+**Goldens.** Regenerated only for designed changes (diff vs the
+v1.9 registry, channel delta > 8): G-DocPage 31.939% (banded
+landing), G-MapShot 45.503% (glued + cased route, recorded
+camera), G-PhotoCard 12.232% (hug), G-QuoteCard 1.135% (block
+hug; attribution re-anchors), the ten chart goldens 0.253–0.507%
+(credit renders the data source). NOT regenerated: G-PhotoFull,
+G-KineticStatement, G-NumberCard, G-EndCard — layouts unchanged;
+their renders in this run differ only by bake-set grain
+(bake_grade draws grain from one run-wide seeded stream, so a
+file's grain depends on which files bake with it; G-EndCard,
+no image backing, is the 0.000% control). Observation for a
+future build: per-file grain seeding would make goldens
+bake-set-independent.
+
+**Proof renders & gates.** The three -08 sample segments
+(SegA/SegB/SegC, 16 shots) re-rendered at 960×540 with the fixed
+library and the corrected proof corpus: validator PASS on the
+corpus (the shipped data fails it on the credit classes above);
+build_manifest clean at 1080 and 540; check_render with segments
+CHECK PASS — 61 elements probed, highlight proof on all three
+sampled DocPages (warmth 14.4 / 20.4 / 23.2 ≥ 6), credit
+end-state legible where the page passes beneath it, DocPage ink
+floor 0.091–0.102 (≥ 0.02), centre-content backstop silent;
+docpage_readability PASS with all band end margins positive;
+negative_tests PASS (all pre-v2.0 cases plus the v2.0 set:
+chart source both layers, chart free-text credit, credit drift,
+missing pool credit, the three credit shapes, document-class
+declaration both ways, the wide-band landing positive case, and
+doctored-manifest fixtures for the plate-hug and map-glue
+gates). One latent defect found by the new gates en route: a
+chart's longer data-source credit overlapped the chart caption
+on the AreaCompare/UnitGrid goldens — the chart scaffold now
+caps the caption width to clear the credit (the captionPlate
+construction), and those goldens were re-rendered after the
+fix. Audio-side gates (final_gates, word_sync, small_speaker)
+do not apply to this build: no audio code or data changed, and
+the proof segments carry no audio track, as in -08.
+
+
 ## STAGE_RULES triage appendix
 
 Each of the 44 rules of docs/STAGE_RULES.md, classified for this
