@@ -157,5 +157,51 @@ class OwnerImageTests(unittest.TestCase):
         result=pub.validate_owner_image(self.make())
         self.assertIn('unverified', result['native_not_upscaled'])
 
+class FixtureSelfCancellingTests(unittest.TestCase):
+    """--fixture is self-cancelling (audit 2026-11-22, item S): it
+    refuses real provenance, and its PRIVATE_FIXTURE output status
+    has a reader that refuses it as a later input."""
+    def test_fixture_with_synthetic_provenance_passes(self):
+        self.assertEqual(
+            'fixture',
+            pub.validate_fixture_claim(True, 'SYNTHETIC', 'fixture.srt'))
+    def test_fixture_with_real_release_url_refused(self):
+        with self.assertRaisesRegex(ValueError, 'self-cancelling'):
+            pub.validate_fixture_claim(
+                True,
+                'https://github.com/mojeroshd/studio/releases/tag/test-x',
+                'fixture.srt')
+    def test_fixture_with_release_asset_name_refused(self):
+        with self.assertRaisesRegex(ValueError, 'self-cancelling'):
+            pub.validate_fixture_claim(True, 'fixture', 'captions.srt')
+    def test_release_mode_still_requires_real_provenance(self):
+        with self.assertRaisesRegex(ValueError, 'release URL'):
+            pub.validate_fixture_claim(False, 'fixture', 'captions.srt')
+        with self.assertRaisesRegex(ValueError, 'captions.srt'):
+            pub.validate_fixture_claim(
+                False,
+                'https://github.com/mojeroshd/studio/releases/tag/test-x',
+                'other.srt')
+        self.assertEqual(
+            'release',
+            pub.validate_fixture_claim(
+                False,
+                'https://github.com/mojeroshd/studio/releases/tag/test-x',
+                'captions.srt'))
+    def test_fixture_manifest_refused_as_input(self):
+        import json, tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'manifest.json').write_text(
+                json.dumps({'status': 'PRIVATE_FIXTURE'}))
+            (root / 'captions.srt').write_text('x')
+            with self.assertRaisesRegex(ValueError, 'PRIVATE_FIXTURE'):
+                pub.reject_fixture_manifest(root / 'manifest.json')
+            with self.assertRaisesRegex(ValueError, 'PRIVATE_FIXTURE'):
+                pub.reject_fixture_manifest(root / 'captions.srt')
+            (root / 'manifest.json').write_text(
+                json.dumps({'status': 'PRIVATE_DRAFT'}))
+            pub.reject_fixture_manifest(root / 'captions.srt')
+
 if __name__ == '__main__':
     unittest.main()
