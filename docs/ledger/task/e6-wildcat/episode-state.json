@@ -75,8 +75,8 @@
         }
       ],
       "date": "2026-11-22",
-      "recorded_by": "Agent (E6 pilot iteration -07, owner-approved plate treatment + period asset fixes)",
-      "sha256": "01d4b136d24f22963d59cc6f921c75861e19f15c2e3996bb336ac2665aee1da9"
+      "recorded_by": "agent",
+      "sha256": "b00094e3b3a62a6b3186f17825c3ca96e0ea32601e19df14026a443f04e1ae1b"
     },
     "text_lock": {
       "artifact": "narration.md",
@@ -97,5 +97,5 @@
       "sha256": "48d93fe1dd94cc1f0bd00717456289c04b2d3be8f448992125c65587a78d678d"
     }
   },
-  "state_sha256": "ffdcda9174a0a26f62ee0538a882550a6cb28825b8b22df14f7db0cea0cd913d"
+  "state_sha256": "97024ebf84363c7615637aa4f9c21c9f73821e45440f6166b079bf022eed22e9"
 }

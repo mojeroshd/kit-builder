@@ -1410,3 +1410,40 @@ request and NOT adopted; the typography question is closed).
   test-e6-pilot-samples-20261121-07 (SHA-256 b2afadb3…00e8,
   redownload-verified). No full render, no YouTube upload; the branch
   is not merged.
+
+## 2026-11-22 — E6 pilot iteration -08: grade 3 adopted as the library grade (v1.8); the three -07 review items fixed
+
+- **The series grade is V3 WARM UNIFIED, adopted into the library
+  (v1.8).** The owner was torn between the grade test's V2 and V3
+  and asked the other AIs: Duck, ChatGPT and Gemini all picked V3;
+  the coordinator concurred; the owner confirmed. The grade lives
+  at the prep-time asset seam (tools/bake_grade.py; recipe in
+  limits.json "grade") on the image layer only — GRADE_FILTER is
+  neutralized to the test's form — with the reviewers' calibration
+  conditions folded in (black-point lift ≈6.6%, cream ceiling
+  ≈92.9%, documents/maps lightest and near-neutral, nothing warmer
+  or more saturated than the test). Graphics identity proven on
+  lossless stills (0/1,003 glyph pixels differ; the two unbacked
+  goldens pixel-identical). Goldens: 16 regenerated as designed
+  changes, 2 identical.
+- **B1_C9's page furniture.** The glass page is the 1878 Pioneer
+  Society reprint of the 1838 report; its "ANNUAL MEETING OF 1878"
+  running head is now outside the crop (y 0.095–0.198) at both the
+  start and the zoom end state, the band covers the one spoken line
+  only, and the credit names the reprint. The original 1838
+  printing was not fetchable in usable form; the crop route (the
+  brief's fallback) was taken and recorded.
+- **Segment-head fade.** The samples' fade-from-black is the film's
+  opening only: segment data flags fadeIn on the first segment;
+  internal joins are clean cuts (proof: join frames at full
+  brightness, no black frame — the -07 file had a pure-black frame
+  at each join).
+- **Counter label.** B6_C6 "PAID IN — AGAIN" → "IN THREE PAYMENTS"
+  (one $5,000 total, three pay-ins — the locked narration's own
+  words; the 4-word alternative failed the final-value hold).
+- **Scope kept.** Audio frozen (REL −13.63 dB delivered); all gates
+  PASS; samples -08 prerelease test-e6-pilot-samples-20261121-08
+  (SHA-256 1915647e…b90, redownload-verified). No upload; the
+  branch is not merged. Cold reviews of -08 run through the
+  coordinator's browser routes; the last Gemini API unit is
+  reserved for the full render.

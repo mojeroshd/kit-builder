@@ -1006,6 +1006,126 @@ merge. The winning grade is adopted only on the owner's pick, as a
 template/asset-treatment rule in its own iteration.
 
 
+## Iteration -08 (2026-11-22) — grade 3 adopted (library v1.8), 1878 header, segment-head fade, counter label
+
+Four items: the -07 cold-review triage the owner agreed to (the
+1878 reprint header on the glass page; the segment-join dark dip;
+the closing counter's unclear figures) and the grade decision of
+2026-11-22 — the owner, torn between the grade test's V2 (full B&W)
+and V3 (warm unified), asked the other AIs; Duck, ChatGPT and Gemini
+ALL picked V3, the coordinator concurred, and the owner confirmed.
+
+### Item 1 — the grade, adopted at the test's own seam (library v1.8)
+
+The grade test's V3 design becomes the library's image-layer grade:
+the bake moves from the test's one-off script into
+`tools/bake_grade.py`, driven by the `grade` block of
+`src/limits.json` (the single source of truth), and `GRADE_FILTER`
+is neutralized to the test's exact form (`contrast(1.02)
+brightness(0.97)` — the `brightness(0.97)` literal stays
+load-bearing for PhotoBg dimming). The bake applies at asset-prep
+time to the image layer only; graphics, charts and typography never
+pass through it. Calibration conditions from the three verdicts are
+folded into the recipe: shared endpoints black (20,16,12) —
+luminance ≈6.6% (Duck: lift 6–8%, never ≥12%; ChatGPT: the test
+bake's deepest shadows went muddy, lift slightly) — and white
+(242,236,226), luminance ≈92.9% (Duck: cream ceiling 92–94%);
+documents and maps are the lightest classes (retention 0.90/0.85,
+near-neutral endpoints (16,15,14)/(238,236,232) — Duck: documents
+least-treated), coins keep metal warmth (0.40), photographs the
+strongest treatment (0.25); grain σ per class as the test. Measured
+effect of the document fix: the Felch page's saturation now FALLS
+under the bake (0.2526→0.2223; the test's warm endpoints had RAISED
+it to 0.2704, the tint the test disclosed). Proofs (L374 method,
+lossless stills): statement-glyph interiors at SegA frame 580 — 0
+differing pixels of 1,003 between the -07 (V1) still and the -08
+still; the two goldens with no image backing (EndCard, QuoteCard)
+are pixel-identical to v1.7's. Highlight on the graded B1_C1 page:
+late +18.14 (the grade test's own V3 proof was +18.06) — no
+regression. Goldens: 16 regenerated, each a designed change (the
+adopted grade on that template's image backing; the chart goldens'
+diffs are their photo backings only — chart graphics are ungraded
+by construction), 2 pixel-identical; registry updated, self-check
+PASS.
+
+### Item 2 — B1_C9: the 1878 running head is out of the frame
+
+Red repro (OCR on the page image): the running head "ANNUAL
+MEETING OF 1878." sits at page y 0.058–0.073 with its rule at
+~0.088; the -07 crop started at y0 0.055, so the head was inside
+both the start view and the zoom path. The original 1838 printing
+was not fetchable in usable form in this run; the brief's fallback
+was taken. Data fix: crop y 0.095–0.198 (below head and rule), and
+the band/focus narrowed to the ONE spoken line — the locked
+narration's words ("window glass, broken into small pieces") live
+only on the page's third line (y 0.1378–0.1552); the -07 three-line
+band over-covered, against the highlight rule — centred in the
+crop per the -05 centre rule. The credit now names the page
+honestly: "Pioneer Society of Michigan · 1878 reprint of the 1838
+report · Public domain", and the pool record carries the full
+identity read. Two honest failures on the way are recorded in
+`patch_pilot08.py`: an uncentred crop and the 4-word counter label
+threw in the validator; a centred 3-line strip passed the
+validator but the draw-on proof's surround strips fell off the
+thin page onto the black matte (frame 298 of that render proves
+the band itself drew on correctly) — the 1-line band restores
+paper surround (early proof +0.23) and is the rule-correct scope.
+Frame proof: the B1_C9 start frame shows no head and no "1878"
+(OCR search clean). Readability: start 94.0%W, z 1.50, land
+2.50 s, hold 2.54 s ≥ 1.60 s need.
+
+### Item 3 — the segment-head fade no longer dips mid-caption
+
+Red repro on the -07 file: frame 627 — the SegA→SegB join at
+20.90 s — is PURE BLACK (mean luma 0.0), ramping over 10 frames
+while B1_C5's first words are already revealing; the same at the
+SegC join (48.17 s). Cause: the pilot Grade wrapper's
+fade-from-black fired at every segment head. (The "~23.5 s" in the
+review notes was an earlier conflation with the B1_C5→B1_C6 cut;
+the measured defect is at the joins.) Fix: the fade is the film's
+opening, not an internal transition — segment data now flags
+`fadeIn` only on the first segment and the wrapper honours it.
+Proof on the -08 file: join frame 627 luma 66.0 (a clean cut from
+54.8), SegC join frame 94.5 — no black frame, no ramp.
+
+### Item 4 — the counter says what the number is
+
+B6_C6's label "PAID IN — AGAIN" → "IN THREE PAYMENTS": the locked
+narration is "Five thousand borrowed dollars were paid in three
+separate times" — one $5,000 total, paid in three times; the
+count-up is the three pay-ins accumulating to it. The first choice
+("PAID IN THREE TIMES", 4 words) failed the final-value hold in
+the validator (1.6 s D6 need vs 1.38 s after the last anchor; the
+narration-tied anchors do not move); the 3-word label meets the
+floor with the same meaning.
+
+### Frozen in this iteration
+
+Audio chain (the -06 solved stems muxed verbatim; delivered REL
+−13.63 dB, −14.63 LUFS, TP −1.11 — inside the −13.83 ± 1.5
+ratchet); word-by-word reveal and word-sync (104 words PASS);
+frosted plates and measured zones (-07); DocPage land-and-hold
+(-06).
+
+### Gates on the delivered -08 file (all PASS)
+
+validator (92 shots, 100 cues exactly once, 91 unique assets, D6
+holds incl. land-and-hold and draw mirrors); word_sync_audit (104
+words); check_render (361 elements; highlight proofs B1_C1
++18.14/+0.24, B1_C9 +18.13/+0.23, B6_C2 +23.51/−0.09);
+docpage_readability (all 11 DocPage shots); final_gates (2405/2405
+frames, 80.20 s, 0 silence / 0 black events, −14.63 LUFS, TP
+−1.11); small_speaker_check (mix REL −13.63 dB); negative_tests;
+golden_diff self-check. Contact sheets for all 16 sampled shots +
+before/after diff sheets in `sheets08/`. Deliverable: prerelease
+`test-e6-pilot-samples-20261121-08`, SHA-256
+`1915647eb34d578171483ef91aa9dc42317d12589ca0f20a4c303bb98d8c6b90`,
+redownload-verified. Cold reviews (Gemini web + ChatGPT web) are
+run by the coordinator via the browser route and appended to the
+scene-sample record; the last Gemini API budget unit stays in
+reserve for the full render. No upload, no merge.
+
+
 ## STAGE_RULES triage appendix
 
 Each of the 44 rules of docs/STAGE_RULES.md, classified for this
