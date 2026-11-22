@@ -23,6 +23,25 @@ def run(cmd):
     return subprocess.run(cmd, capture_output=True, text=True)
 
 
+def _probe_json(result, fails, label):
+    """Parse an ffprobe JSON result, failing closed on any defect.
+
+    A detector that could not measure must never certify absence
+    (audit 2026-11-22, finding 9): a nonzero exit, unparseable
+    output or an empty stream list is a FAIL, not a pass.
+    """
+    if result.returncode != 0:
+        fails.append(f"{label}: ffprobe exited {result.returncode}; "
+                     "measurement unavailable, failing closed")
+        return None
+    try:
+        return json.loads(result.stdout)
+    except ValueError:
+        fails.append(f"{label}: ffprobe output unparseable; "
+                     "measurement unavailable, failing closed")
+        return None
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("file")
@@ -33,14 +52,25 @@ def main() -> int:
 
     probe = run(["ffprobe", "-v", "error", "-count_frames", "-select_streams", "v:0",
                  "-show_entries", "stream=nb_read_frames,duration", "-of", "json", f])
-    vstream = json.loads(probe.stdout)["streams"][0]
+    pdata = _probe_json(probe, fails, "video probe")
+    vstream = (pdata or {}).get("streams") or []
+    if not vstream:
+        if not fails:
+            fails.append("video probe: no video stream found")
+        print(f"file={f} frames=?/{args.plan_frames}")
+        print(f"FINAL GATES FAIL ({len(fails)}):")
+        for x in fails:
+            print(f"  - {x}")
+        return 1
+    vstream = vstream[0]
     frames = int(vstream["nb_read_frames"])
     vdur = float(vstream["duration"])
     if frames != args.plan_frames:
         fails.append(f"frame count {frames} != plan {args.plan_frames}")
     aprobe = run(["ffprobe", "-v", "error", "-select_streams", "a:0",
                   "-show_entries", "stream=duration", "-of", "json", f])
-    astream = json.loads(aprobe.stdout)["streams"]
+    adata = _probe_json(aprobe, fails, "audio probe")
+    astream = (adata or {}).get("streams") or []
     if not astream:
         fails.append("no audio stream")
         adur = 0.0
@@ -50,27 +80,49 @@ def main() -> int:
         fails.append(f"audio/video duration parity {abs(adur - vdur):.3f}s > 0.5s (a={adur:.2f} v={vdur:.2f})")
 
     sil = run(["ffmpeg", "-v", "info", "-i", f, "-af", "silencedetect=noise=-50dB:d=4.9", "-f", "null", "-"])
-    sil_events = re.findall(r"silence_duration: ([0-9.]+)", sil.stderr)
+    if sil.returncode != 0:
+        fails.append(f"silencedetect: ffmpeg exited {sil.returncode}; "
+                     "silence unmeasured, failing closed")
+        sil_events = []
+    else:
+        sil_events = re.findall(r"silence_duration: ([0-9.]+)", sil.stderr)
     bad_sil = [float(x) for x in sil_events if float(x) >= 5.0]
     if bad_sil:
         fails.append(f"silence runs >= 5 s: {bad_sil}")
 
     blk = run(["ffmpeg", "-v", "info", "-i", f, "-vf", "blackdetect=d=0.9:pix_th=0.10", "-an", "-f", "null", "-"])
-    blk_events = re.findall(r"black_start:([0-9.]+) black_end:([0-9.]+)", blk.stderr)
+    if blk.returncode != 0:
+        fails.append(f"blackdetect: ffmpeg exited {blk.returncode}; "
+                     "black frames unmeasured, failing closed")
+        blk_events = []
+    else:
+        blk_events = re.findall(r"black_start:([0-9.]+) black_end:([0-9.]+)", blk.stderr)
     bad_blk = [(a, b) for a, b in blk_events if float(b) - float(a) >= 1.0]
     if bad_blk:
         fails.append(f"black events >= 1.0 s: {bad_blk}")
 
     loud = run(["ffmpeg", "-v", "info", "-i", f, "-af", "loudnorm=print_format=json", "-f", "null", "-"])
-    m = re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", loud.stderr, re.S)
+    m = None
+    if loud.returncode != 0:
+        fails.append(f"loudnorm: ffmpeg exited {loud.returncode}; "
+                     "loudness unmeasured, failing closed")
+    else:
+        m = re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", loud.stderr, re.S)
+        if not m:
+            fails.append("loudnorm: no measurement JSON in ffmpeg output; "
+                         "loudness unmeasured, failing closed")
     lufs = tp = None
     if m:
         lj = json.loads(m.group(0))
         lufs, tp = float(lj["input_i"]), float(lj["input_tp"])
-        if not (-15.5 <= lufs <= -12.5):
-            fails.append(f"integrated loudness {lufs} LUFS outside -15.5..-12.5")
-        if tp > -0.9:
-            fails.append(f"true peak {tp} dBTP above -0.9")
+        import math
+        if not (math.isfinite(lufs) and math.isfinite(tp)):
+            fails.append(f"loudnorm: non-finite measurement (LUFS={lufs}, TP={tp}); failing closed")
+        else:
+            if not (-15.5 <= lufs <= -12.5):
+                fails.append(f"integrated loudness {lufs} LUFS outside -15.5..-12.5")
+            if tp > -0.9:
+                fails.append(f"true peak {tp} dBTP above -0.9")
 
     print(f"file={f} frames={frames}/{args.plan_frames} vdur={vdur:.2f} adur={adur:.2f} "
           f"silence_events={len(sil_events)} black_events={len(blk_events)} LUFS={lufs} TP={tp}")

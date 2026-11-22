@@ -26,6 +26,12 @@ def main() -> int:
     a = {p.name: p for p in Path(args.dir_a).glob("*.png")}
     b = {p.name: p for p in Path(args.dir_b).glob("*.png")}
     fail = False
+    if not a or not b:
+        # An empty golden set proves nothing: two empty directories
+        # used to PASS (audit 2026-11-22, finding 9). Fail closed.
+        print(f"empty golden set: dir-a has {len(a)} PNGs, dir-b has {len(b)}; "
+              "nothing was compared, failing closed")
+        fail = True
     if set(a) != set(b):
         print(f"file sets differ: only-a={sorted(set(a) - set(b))} only-b={sorted(set(b) - set(a))}")
         fail = True
