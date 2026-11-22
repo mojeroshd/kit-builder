@@ -1,0 +1,197 @@
+# FROZEN FORMAT — chunked episode render on GitHub Actions.
+#
+# INSTALL: this file takes effect only at .github/workflows/render.yml
+# in the kit repo. It is versioned HERE because the repo's stored
+# fine-grained PAT has no Workflows permission — on 2026-11-22 a push
+# adding any .github/workflows file was rejected server-side
+# ("refusing to allow a Personal Access Token to create or update
+# workflow ... without `workflow` scope"), and the account's SSH key
+# is not registered for git either. Install it once, either by
+# granting the token the Workflows permission and pushing it to
+# .github/workflows/render.yml, or by pasting this file into
+# .github/workflows/render.yml in the GitHub web UI. After install,
+# dispatch it from any ref (the workflow definition is read from the
+# ref being dispatched; keep this copy and the installed copy equal).
+#
+# ROUTE: the render inputs (tools/package_render_inputs.py output)
+# ride a prerelease of THIS repo, so every download below uses the
+# job's built-in GITHUB_TOKEN — no other credential exists in this
+# workflow. The render uses no API keys; QC stays a gate, upload
+# stays local.
+#
+# SHAPE: plan (chunk matrix from the package's data.json) ->
+# render (one matrix job per frame-range chunk, each rendering via
+# tools/render_chunks.py --chunk against its own bundle) ->
+# join (stream-copy join, frame-count verification, check_render /
+# final_gates, finished segments + merged run record as artifacts,
+# timings in the run summary).
+
+name: render
+
+on:
+  workflow_dispatch:
+    inputs:
+      inputs_tag:
+        description: "Prerelease tag in this repo holding render-inputs.zip"
+        required: true
+        type: string
+      chunk_frames:
+        description: "Frames per chunk (bounds each job well under the 6h cap)"
+        required: false
+        default: "900"
+        type: string
+      segments:
+        description: "Comma-separated segment ids (empty = all)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download render inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUTS_TAG: ${{ inputs.inputs_tag }}
+        run: gh release download "$INPUTS_TAG" --pattern 'render-inputs*.zip' --dir dl
+      - name: Compute the chunk matrix
+        id: plan
+        env:
+          CHUNK_FRAMES: ${{ inputs.chunk_frames }}
+          SEGMENTS: ${{ inputs.segments }}
+        run: |
+          unzip -q dl/render-inputs*.zip -d inputs
+          SEGARG=""; [ -n "$SEGMENTS" ] && SEGARG="--segments $SEGMENTS"
+          python3 TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py \
+            --project inputs/project --out plan-out $SEGARG \
+            --chunk-frames "$CHUNK_FRAMES" --plan > plan.json
+          echo "matrix=$(jq -c '{include: [.chunks[] | {segment, start, end}]}' plan.json)" >> "$GITHUB_OUTPUT"
+          jq -c . plan.json
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download render inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUTS_TAG: ${{ inputs.inputs_tag }}
+        run: |
+          gh release download "$INPUTS_TAG" --pattern 'render-inputs*.zip' --dir dl
+          unzip -q dl/render-inputs*.zip -d inputs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: inputs/project/package-lock.json
+      - name: Install project dependencies
+        working-directory: inputs/project
+        run: npm ci --no-audit --no-fund
+      - name: Render this chunk
+        env:
+          SEGMENT: ${{ matrix.segment }}
+          START: ${{ matrix.start }}
+          END: ${{ matrix.end }}
+        run: |
+          mkdir -p out
+          PADDED="$(printf '%s-%06d-%06d' "$SEGMENT" "$START" "$END")"
+          echo "PADDED=$PADDED" >> "$GITHUB_ENV"
+          python3 TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py \
+            --project inputs/project --out out \
+            --chunk "$SEGMENT:$START-$END" \
+            --chunk-out "out/$PADDED.mp4" \
+            --record out/timing.json
+      - name: Upload chunk
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.segment }}-${{ matrix.start }}-${{ matrix.end }}
+          path: |
+            out/${{ env.PADDED }}.mp4
+            out/timing.json
+          retention-days: 7
+
+  join:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download render inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUTS_TAG: ${{ inputs.inputs_tag }}
+        run: |
+          gh release download "$INPUTS_TAG" --pattern 'render-inputs*.zip' --dir dl
+          unzip -q dl/render-inputs*.zip -d inputs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install gate dependencies
+        run: pip install --quiet numpy pillow
+      - name: Download all chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          path: artifacts
+      - name: Join, verify and gate
+        env:
+          CHUNK_FRAMES: ${{ inputs.chunk_frames }}
+          SEGMENTS: ${{ inputs.segments }}
+        run: |
+          mkdir -p out/chunks
+          for d in artifacts/chunk-*; do
+            cp "$d"/*.mp4 out/chunks/
+            cp "$d/timing.json" "out/timing-$(basename "$d").json"
+          done
+          GATEARGS=""
+          [ -f inputs/gates/shotlist.json ] && GATEARGS="--shotlist inputs/gates/shotlist.json --manifest inputs/gates/manifest.json"
+          PLAN_FRAMES=$(jq -r '.final_gates.plan_frames // empty' inputs/plan.json)
+          FINAL_SEG=$(jq -r '.final_gates.segment // empty' inputs/plan.json)
+          [ -n "$PLAN_FRAMES" ] && GATEARGS="$GATEARGS --plan-frames $PLAN_FRAMES"
+          SEGARG=""; [ -n "$SEGMENTS" ] && SEGARG="--segments $SEGMENTS"
+          python3 TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py \
+            --project inputs/project --out out $SEGARG \
+            --chunk-frames "$CHUNK_FRAMES" --join-only \
+            --record out/run-record.json $GATEARGS
+      - name: Merge timings into the run record and summary
+        if: always()
+        run: |
+          python3 - <<'EOF'
+          import glob, json, os
+          phases = []
+          for f in sorted(glob.glob("out/timing-*.json")):
+              phases += json.load(open(f)).get("phases", [])
+          rec_path = "out/run-record.json"
+          rec = json.load(open(rec_path)) if os.path.exists(rec_path) else {"phases": []}
+          rec["phases"] = phases + rec.get("phases", [])
+          json.dump(rec, open(rec_path, "w"), indent=1)
+          lines = ["## Render timings", "", "| phase | seconds |", "|---|---:|"]
+          total = 0.0
+          for p in rec["phases"]:
+              lines.append(f"| {p['name']} | {p['seconds']} |")
+              total += p.get("seconds", 0)
+          lines.append(f"| **sum of phases** | **{round(total, 1)}** |")
+          open("out/timings.md", "w").write("\n".join(lines) + "\n")
+          print("\n".join(lines))
+          EOF
+          cat out/timings.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload finished segments
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendered-segments
+          path: |
+            out/*.mp4
+            out/segments.json
+            out/run-record.json
+            out/timings.md
+          retention-days: 7
