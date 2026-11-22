@@ -17,6 +17,7 @@ import json
 import re
 import subprocess
 import sys
+import time
 
 
 def run(cmd):
@@ -49,6 +50,20 @@ def main() -> int:
     args = ap.parse_args()
     f = args.file
     fails = []
+    # Phase timing (audit 2026-11-22, group F): QC wall-clock is
+    # logged per phase so the slow part is measured, not guessed.
+    phases = {}
+    _mark = time.monotonic()
+
+    def phase(name):
+        nonlocal _mark
+        now = time.monotonic()
+        phases[name] = now - _mark
+        _mark = now
+
+    def timing_line():
+        return "timing: " + " ".join(
+            f"{k}={v:.1f}s" for k, v in phases.items())
 
     probe = run(["ffprobe", "-v", "error", "-count_frames", "-select_streams", "v:0",
                  "-show_entries", "stream=nb_read_frames,duration", "-of", "json", f])
@@ -61,6 +76,8 @@ def main() -> int:
         print(f"FINAL GATES FAIL ({len(fails)}):")
         for x in fails:
             print(f"  - {x}")
+        phase("probe")
+        print(timing_line())
         return 1
     vstream = vstream[0]
     frames = int(vstream["nb_read_frames"])
@@ -78,6 +95,7 @@ def main() -> int:
         adur = float(astream[0]["duration"])
     if abs(adur - vdur) > 0.5:
         fails.append(f"audio/video duration parity {abs(adur - vdur):.3f}s > 0.5s (a={adur:.2f} v={vdur:.2f})")
+    phase("probe")
 
     sil = run(["ffmpeg", "-v", "info", "-i", f, "-af", "silencedetect=noise=-50dB:d=4.9", "-f", "null", "-"])
     if sil.returncode != 0:
@@ -89,6 +107,7 @@ def main() -> int:
     bad_sil = [float(x) for x in sil_events if float(x) >= 5.0]
     if bad_sil:
         fails.append(f"silence runs >= 5 s: {bad_sil}")
+    phase("silence")
 
     blk = run(["ffmpeg", "-v", "info", "-i", f, "-vf", "blackdetect=d=0.9:pix_th=0.10", "-an", "-f", "null", "-"])
     if blk.returncode != 0:
@@ -100,6 +119,7 @@ def main() -> int:
     bad_blk = [(a, b) for a, b in blk_events if float(b) - float(a) >= 1.0]
     if bad_blk:
         fails.append(f"black events >= 1.0 s: {bad_blk}")
+    phase("black")
 
     loud = run(["ffmpeg", "-v", "info", "-i", f, "-af", "loudnorm=print_format=json", "-f", "null", "-"])
     m = None
@@ -124,8 +144,10 @@ def main() -> int:
             if tp > -0.9:
                 fails.append(f"true peak {tp} dBTP above -0.9")
 
+    phase("loudnorm")
     print(f"file={f} frames={frames}/{args.plan_frames} vdur={vdur:.2f} adur={adur:.2f} "
           f"silence_events={len(sil_events)} black_events={len(blk_events)} LUFS={lufs} TP={tp}")
+    print(timing_line())
     if fails:
         print(f"FINAL GATES FAIL ({len(fails)}):")
         for x in fails:

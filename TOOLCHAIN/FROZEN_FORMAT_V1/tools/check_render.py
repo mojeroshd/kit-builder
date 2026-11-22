@@ -86,6 +86,7 @@ import json
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 import numpy as np
@@ -113,6 +114,7 @@ def overlap(a, b):
 
 
 def main() -> int:
+    _t0 = time.monotonic()
     ap = argparse.ArgumentParser()
     ap.add_argument("--shotlist", required=True)
     ap.add_argument("--manifest", required=True)
@@ -921,8 +923,10 @@ def main() -> int:
         print(f"CHECK FAIL ({len(fails)}):")
         for f in fails:
             print(f"  - {f}")
+        print(f"elapsed: {time.monotonic() - _t0:.1f}s")
         return 1
     print("CHECK PASS: appearance audit clean (manifest + probe)")
+    print(f"elapsed: {time.monotonic() - _t0:.1f}s")
     return 0
 
 
