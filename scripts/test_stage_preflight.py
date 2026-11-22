@@ -15,7 +15,7 @@ class Preflight(unittest.TestCase):
  def plan(self):
   x={'schema':'timeledger.comments-plan.v2','project_id':'fixture','output':'research/output','retries':0};x['consent_sha256']=C.sha(C.encode(x));(self.root/'FRONT/COMMENTS_PLAN.json').write_bytes(C.encode(x));return x
  def test_routing_includes_all_recent_lessons(self):
-  self.assertEqual(set(range(304,327)),set().union(*(set(v) for v in P.LESSONS.values())))
+  self.assertEqual(set(range(304,327)) | {364, 365, 366},set().union(*(set(v) for v in P.LESSONS.values())))
   for gate in range(1,6):
    r=subprocess.run([sys.executable,'-B',str(ROOT/'scripts/stage_preflight.py'),'--gate',str(gate)],capture_output=True,text=True,timeout=1)
    self.assertEqual(r.returncode,0,r.stderr);self.assertIn('nor intercepts',r.stdout)
