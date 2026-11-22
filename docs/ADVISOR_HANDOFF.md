@@ -1,10 +1,10 @@
-> Scope: status. Active rules: docs/RULES.md. Current production route (2026-11-22): Frozen Format only; autonomy suspended at the sample stage — see docs/RUNBOOK.md, "Current route (2026-11-22)".
+> Scope: status. Active rules: docs/RULES.md.
 
 **Sweet-Spot policy:** Follow the [owner decision](DECISIONS.md#2026-11-14--sweet-spot--optimum-workflow-simplification) and active rules; default and documentation tests govern independent merges. The CLI still enforces its receipt checks; front checkpoints now carry the recorded epoch and consent, so a restore reinstates them under the existing project bindings — see the [F2 ledger](ledger/task/workflow-audit-01-f2.md).
 
 [Project goal (standing)](DECISIONS.md#project-goal-standing)
 # Advisor handoff
-Start with [ADVISOR_START.md](ADVISOR_START.md); roadmap and Backlog: [PROJECT.md](../PROJECT.md). Check live Git heads and releases. Owner decisions: [decision register](DECISIONS.md) and [Studio catalog](https://github.com/mojeroshd/studio/blob/main/docs/CATALOG.md); historical context: [context history](ledger/task/docs-owner-context-history.md); operations and gate messages: [RUNBOOK.md](RUNBOOK.md).
+Start with [ADVISOR_START.md](ADVISOR_START.md); roadmap and Backlog: [PROJECT.md](../PROJECT.md). Check live Git heads and releases. Owner decisions: [decision register](DECISIONS.md) and [Studio catalog](https://github.com/mojeroshd/studio/blob/main/docs/CATALOG.md); historical context: [context history](ledger/task/docs-owner-context-history.md); operations and gate messages: [RUNBOOK.md](RUNBOOK.md). Current production route (2026-11-22): Frozen Format only, with autonomy suspended at the sample stage — see RUNBOOK.md, "Current route (2026-11-22)".
 ## Current context
 ### Current 1987 and cross-repository architecture handoff — 2026-11-14
 - Current code anchors: [Kit `main`](https://github.com/mojeroshd/kit-builder/tree/main) was `09d3d759a51d9ecabfbf4ba5ecda7d718686b800` at the start of this handoff update; the linked branch is authoritative for the current head (the commit containing this document necessarily comes later). Studio `main` at synchronization: [`77f6bfa815d2aa9e4cd51cc1ed149f59aabfb95f`](https://github.com/mojeroshd/studio/tree/77f6bfa815d2aa9e4cd51cc1ed149f59aabfb95f); verify both live heads before work.
