@@ -4,7 +4,8 @@
 Usage:
   episode_state.py record STATE STAGE ARTIFACT --by WHO [--date YYYY-MM-DD]
       [--synthesis-requests N] [--repair-requests N] [--repair-log REF]
-      [--attestations FILE] [--cold-review FILE]
+      [--attestations FILE] [--cold-review FILE] [--byte-source FILE]
+      [--evidence FILE]
   episode_state.py verify STATE TRANSITION   (text_lock|voice|full_render|final_package)
   episode_state.py check STATE STAGE         (any stage; hard rules, docs/STAGE_RULES.md)
   episode_state.py status STATE
@@ -13,8 +14,9 @@ Core logic: TOOLCHAIN/SYSTEM/scripts/python/episode_state.py.
 On a rules-bound record (created by this tooling), `record` fails
 closed unless the stage's hard rules are satisfied: the voice
 stage requires --synthesis-requests (the planned main takes, at
-most 2, rule [K06]) and --repair-requests (proven-defect repair
-generations, counted separately from the cap; when above 0,
+most 5 pieces split at real breath points, rule [K06] as amended
+2026-11-22) and --repair-requests (whole-piece regenerations for
+proven defects, counted separately from the cap; when above 0,
 --repair-log must reference the repair log), and every stage
 requires --attestations, a JSON file holding one
 {"rule", "status"} entry per checklist rule of the stage
@@ -24,9 +26,14 @@ docs/exceptions-register.json — owner and expiry mandatory
 there). A scene_sample or full_render stage dated on or after
 2026-11-22 additionally requires --cold-review, a JSON file
 holding the entry's cold_review record {file_sha256, routes,
-triage_ref} (owner decision, 2026-11-22; rules D13/F7). Legacy
-records without the stage-rules marker are grandfathered and
-record as before.
+triage_ref} (owner decision, 2026-11-22; rules D13/F7); the
+triage_ref must resolve to a real structured triage file and the
+record also stores its SHA-256 as triage_sha256. --byte-source
+takes a JSON file {repo, tag, asset} naming where the sealed
+bytes of a git-external artifact live; --evidence takes a JSON
+file {name: packet-relative path, ..., reviewer: NAME} binding a
+text_lock entry's evidence files by hash. Legacy records without
+the stage-rules marker are grandfathered and record as before.
 """
 import argparse
 import json
@@ -52,6 +59,8 @@ def main(argv=None):
     r.add_argument('--repair-log')
     r.add_argument('--attestations')
     r.add_argument('--cold-review')
+    r.add_argument('--byte-source')
+    r.add_argument('--evidence')
     v = sub.add_parser('verify')
     v.add_argument('state')
     v.add_argument('transition', choices=E.TRANSITIONS)
@@ -79,9 +88,18 @@ def main(argv=None):
             if a.cold_review is not None:
                 cold_review = json.loads(
                     Path(a.cold_review).read_text(encoding='utf-8'))
+            byte_source = None
+            if a.byte_source is not None:
+                byte_source = json.loads(
+                    Path(a.byte_source).read_text(encoding='utf-8'))
+            evidence = None
+            if a.evidence is not None:
+                evidence = json.loads(
+                    Path(a.evidence).read_text(encoding='utf-8'))
             rec = E.record_stage(a.state, a.stage, a.artifact, a.by, a.date,
                                  checks=checks, attestations=attestations,
-                                 cold_review=cold_review)
+                                 cold_review=cold_review,
+                                 byte_source=byte_source, evidence=evidence)
             print('Recorded stage ' + a.stage + ': ' + rec['stages'][a.stage]['sha256'])
         elif a.cmd == 'verify':
             prev = E.verify_previous(a.state, a.transition)
