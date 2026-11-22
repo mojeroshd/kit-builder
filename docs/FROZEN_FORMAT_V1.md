@@ -1563,6 +1563,26 @@ The Actions dispatch itself is the one step still outstanding:
 it cannot run until the workflow file is installed, per the
 blocker above.
 
+**Install update (2026-11-22, later the same day).** The owner
+granted the token the Workflows permission, and the install
+push succeeded on the first attempt — the permission test
+passed (branch push accepted, pre-push hook green; no
+workflow-scope rejection). The workflow is now installed at
+`.github/workflows/render.yml` on main, byte-identical to the
+versioned copy (install commit `458b455`, merge `0103cbf`).
+The proof dispatch then hit a SECOND, distinct permission:
+the fine-grained token lacks the **Actions** repository
+permission, so both `gh workflow run` and the raw dispatches
+endpoint answer HTTP 403 "Resource not accessible by personal
+access token" — the token can now install workflow files but
+cannot call the Actions API. The proof run (inputs tag
+`render-inputs-e6-samples-20261122`, chunk_frames 450) awaits
+either that one additional toggle on the same token (Actions:
+Read and write) or a manual "Run workflow" click in the
+GitHub web UI. Until one of those happens there is no Actions
+run, no run URL, and no Actions wall clock to report — the
+local simulation above remains the verification of record.
+
 **نوشن timing (tools/time_one_chunk.sh).** A one-command script
 the owner runs in that environment against the same inputs
 package: it renders the first chunk of the first segment with
