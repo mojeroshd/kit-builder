@@ -518,5 +518,78 @@ class BoundaryTests(unittest.TestCase):
                                    http=self.fake_api(track_kind="asr"))
 
 
+class UploadOrderingTests(unittest.TestCase):
+    """cmd_upload must finish every verification before the upload
+    itself starts (audit round 2, item 7b): the individual verify
+    functions are unit-tested above, but the composition — channel
+    binding, then the state record, and only then the resumable
+    upload session — was not pinned anywhere. A verification
+    failure must mean the upload callable was never invoked."""
+
+    def run_upload(self, fail_at=None):
+        """Drive cmd_upload with recording doubles; returns
+        (calls, error) where error is None on success."""
+        import contextlib
+        import io
+        calls = []
+
+        def recorder(name, result=None):
+            def _fn(*a, **k):
+                calls.append(name)
+                if fail_at == name:
+                    raise up.UploadError("refused at " + name)
+                return result
+            return _fn
+
+        error = None
+        with tempfile.TemporaryDirectory() as tmp:
+            package = Path(tmp) / "package.md"
+            package.write_text(PACKAGE, encoding="utf-8")
+            video = Path(tmp) / "v.mp4"
+            video.write_bytes(b"x" * 10)
+            args = mock.Mock(approved=True, state="state.json",
+                             package=str(package), video=str(video),
+                             captions=None, thumbnail=None, title=None,
+                             category_id=up.DEFAULT_CATEGORY_ID,
+                             publish_at=None, client="client.json",
+                             token="token.json")
+            with mock.patch.object(up, "load_client", return_value={}), \
+                    mock.patch.object(up, "access_token",
+                                      return_value="tok"), \
+                    mock.patch.object(up, "verify_channel",
+                                      side_effect=recorder("verify_channel")), \
+                    mock.patch.object(
+                        up, "verify_state_record",
+                        side_effect=recorder(
+                            "verify_state_record",
+                            {"repair_requests": 3})), \
+                    mock.patch.object(
+                        up, "resumable_upload",
+                        side_effect=recorder("resumable_upload", "VID")):
+                with contextlib.redirect_stdout(io.StringIO()):
+                    try:
+                        up.cmd_upload(args)
+                    except up.UploadError as exc:
+                        error = exc
+        return calls, error
+
+    def test_state_verification_failure_means_no_upload(self):
+        calls, error = self.run_upload(fail_at="verify_state_record")
+        self.assertIsNotNone(error)
+        self.assertEqual(calls, ["verify_channel", "verify_state_record"])
+        self.assertNotIn("resumable_upload", calls)
+
+    def test_channel_failure_stops_before_state_and_upload(self):
+        calls, error = self.run_upload(fail_at="verify_channel")
+        self.assertIsNotNone(error)
+        self.assertEqual(calls, ["verify_channel"])
+
+    def test_happy_path_order_is_channel_state_upload(self):
+        calls, error = self.run_upload()
+        self.assertIsNone(error)
+        self.assertEqual(calls, ["verify_channel", "verify_state_record",
+                                 "resumable_upload"])
+
+
 if __name__ == "__main__":
     unittest.main()
