@@ -19,6 +19,13 @@
 # workflow. The render uses no API keys; QC stays a gate, upload
 # stays local.
 #
+# INTEGRITY (audit round 2, item 10): the dispatcher passes the
+# inputs zip's SHA-256 as the inputs_sha256 input (the packager
+# prints it), and every job verifies the downloaded zip against it
+# BEFORE extraction, failing closed on mismatch. The remaining
+# dispatch-ref trust is a recorded, accepted residual risk
+# (docs/DECISIONS.md, 2026-11-22).
+#
 # SHAPE: plan (chunk matrix from the package's data.json) ->
 # render (one matrix job per frame-range chunk, each rendering via
 # tools/render_chunks.py --chunk against its own bundle) ->
@@ -33,6 +40,10 @@ on:
     inputs:
       inputs_tag:
         description: "Prerelease tag in this repo holding render-inputs.zip"
+        required: true
+        type: string
+      inputs_sha256:
+        description: "Expected SHA-256 of the inputs zip (printed by package_render_inputs.py); verified before extraction"
         required: true
         type: string
       chunk_frames:
@@ -61,6 +72,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           INPUTS_TAG: ${{ inputs.inputs_tag }}
         run: gh release download "$INPUTS_TAG" --pattern 'render-inputs*.zip' --dir dl
+      - name: Verify inputs hash
+        env:
+          EXPECTED_SHA256: ${{ inputs.inputs_sha256 }}
+        run: |
+          actual="$(sha256sum dl/render-inputs*.zip | cut -d' ' -f1)"
+          if [ "$actual" != "$EXPECTED_SHA256" ]; then
+            echo "::error::render inputs SHA-256 mismatch: got $actual, expected $EXPECTED_SHA256 — refusing to extract"
+            exit 1
+          fi
+          echo "render inputs SHA-256 verified: $actual"
       - name: Compute the chunk matrix
         id: plan
         env:
@@ -91,9 +112,19 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           INPUTS_TAG: ${{ inputs.inputs_tag }}
+        run: gh release download "$INPUTS_TAG" --pattern 'render-inputs*.zip' --dir dl
+      - name: Verify inputs hash
+        env:
+          EXPECTED_SHA256: ${{ inputs.inputs_sha256 }}
         run: |
-          gh release download "$INPUTS_TAG" --pattern 'render-inputs*.zip' --dir dl
-          unzip -q dl/render-inputs*.zip -d inputs
+          actual="$(sha256sum dl/render-inputs*.zip | cut -d' ' -f1)"
+          if [ "$actual" != "$EXPECTED_SHA256" ]; then
+            echo "::error::render inputs SHA-256 mismatch: got $actual, expected $EXPECTED_SHA256 — refusing to extract"
+            exit 1
+          fi
+          echo "render inputs SHA-256 verified: $actual"
+      - name: Extract render inputs
+        run: unzip -q dl/render-inputs*.zip -d inputs
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
@@ -138,9 +169,19 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           INPUTS_TAG: ${{ inputs.inputs_tag }}
+        run: gh release download "$INPUTS_TAG" --pattern 'render-inputs*.zip' --dir dl
+      - name: Verify inputs hash
+        env:
+          EXPECTED_SHA256: ${{ inputs.inputs_sha256 }}
         run: |
-          gh release download "$INPUTS_TAG" --pattern 'render-inputs*.zip' --dir dl
-          unzip -q dl/render-inputs*.zip -d inputs
+          actual="$(sha256sum dl/render-inputs*.zip | cut -d' ' -f1)"
+          if [ "$actual" != "$EXPECTED_SHA256" ]; then
+            echo "::error::render inputs SHA-256 mismatch: got $actual, expected $EXPECTED_SHA256 — refusing to extract"
+            exit 1
+          fi
+          echo "render inputs SHA-256 verified: $actual"
+      - name: Extract render inputs
+        run: unzip -q dl/render-inputs*.zip -d inputs
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
