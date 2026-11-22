@@ -91,15 +91,23 @@
           "status": "done"
         }
       ],
+      "byte_source": {
+        "asset": "e6-full.mp4",
+        "repo": "mojeroshd/Studio",
+        "tag": "test-e6-full-candidate-20261122-01"
+      },
       "cold_review": {
         "file_sha256": "2d18936c1405a83488243960a9ddf3f2f1bcd0f35c3a64e776df8b311e27ec4a",
         "routes": [
           "gemini-web"
         ],
-        "triage_ref": "docs/ledger/task/e6-wildcat/cold-review-triage.md"
+        "triage_ref": "docs/ledger/task/e6-wildcat/cold-review-triage.md",
+        "triage_sha256": "633095ab0195583e6b6921dad1a8d279f1b908002f1ff0a02996f27b82d29366"
       },
       "date": "2026-11-22",
+      "prev_digest": "1ffdba9e40b7967b699a2e5f18a01b7fe726bc0d4df26883c374eeb3cfcce144",
       "recorded_by": "agent",
+      "sealed_on": "2026-11-22",
       "sha256": "2d18936c1405a83488243960a9ddf3f2f1bcd0f35c3a64e776df8b311e27ec4a"
     },
     "scene_sample": {
@@ -155,15 +163,23 @@
           "status": "na"
         }
       ],
+      "byte_source": {
+        "asset": "e6-pilot-samples.mp4",
+        "repo": "mojeroshd/Studio",
+        "tag": "test-e6-pilot-samples-20261121-08"
+      },
       "cold_review": {
         "file_sha256": "1915647eb34d578171483ef91aa9dc42317d12589ca0f20a4c303bb98d8c6b90",
         "routes": [
           "gemini-web"
         ],
-        "triage_ref": "docs/ledger/task/e6-wildcat/cold-review-triage.md"
+        "triage_ref": "docs/ledger/task/e6-wildcat/cold-review-triage.md",
+        "triage_sha256": "633095ab0195583e6b6921dad1a8d279f1b908002f1ff0a02996f27b82d29366"
       },
       "date": "2026-11-22",
+      "prev_digest": "885e53168728e29dfde45dbb0e1dc6bfe022d0d52a0d1330f95d4ad0f5c81327",
       "recorded_by": "agent",
+      "sealed_on": "2026-11-22",
       "sha256": "1915647eb34d578171483ef91aa9dc42317d12589ca0f20a4c303bb98d8c6b90"
     },
     "text_lock": {
@@ -267,5 +283,5 @@
       "sha256": "48d93fe1dd94cc1f0bd00717456289c04b2d3be8f448992125c65587a78d678d"
     }
   },
-  "state_sha256": "1702227f4eab672ddf1064aab82ad18fdc171bf05ccc53234e9ed6d13ec8cbb4"
+  "state_sha256": "7b53dcd220d63ac6f66af8917ec8581af27570143c18d183b37dd3e3988d379a"
 }
