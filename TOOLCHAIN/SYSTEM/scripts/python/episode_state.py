@@ -279,6 +279,43 @@ def _chain_errors(record):
     return errors
 
 
+def _date_errors(record):
+    """Stage-date violations across the sealed chain (verify side).
+
+    record_stage refuses a future or non-monotone stage date when
+    an entry is written (audit 2026-11-22, finding 5); this is the
+    same discipline read back at verify time, so a record forged
+    by hand — re-sealed and re-chained, both unkeyed — cannot carry
+    a date the writer would have refused. Only sealed entries are
+    bound (the population _chain_errors binds); unsealed legacy
+    entries are untouched.
+    """
+    errors = []
+    stages = record.get('stages', {})
+    prev_stage, prev_date = None, None
+    for stage in STAGES:
+        entry = stages.get(stage)
+        if not isinstance(entry, dict) or 'sealed_on' not in entry:
+            continue
+        parsed = _parse_date(entry.get('date'))
+        if parsed is None:
+            continue
+        if parsed > date.today():
+            errors.append(
+                "stage '" + stage + "' date " + str(entry.get('date')) +
+                ' is in the future — stage dates are never future '
+                '(audit 2026-11-22, finding 5)')
+        if prev_date is not None and parsed < prev_date:
+            errors.append(
+                "stage '" + stage + "' date " + str(entry.get('date')) +
+                " precedes the previous sealed stage '" + prev_stage +
+                "' date " + str(stages[prev_stage].get('date')) +
+                ' — stage dates are monotone (audit 2026-11-22, '
+                'finding 5)')
+        prev_stage, prev_date = stage, parsed
+    return errors
+
+
 def _byte_source_note(entry):
     """A human pointer to the sealed bytes of an absent artifact."""
     src = entry.get('byte_source') if isinstance(entry, dict) else None
@@ -852,6 +889,7 @@ def verify_stage(path, stage):
     errors = stage_rule_errors(record, stage, entry, base=base,
                                record_path=path)
     errors.extend(_chain_errors(record))
+    errors.extend(_date_errors(record))
     errors.extend(_evidence_errors(base, stage, entry))
     if stage == 'text_lock':
         errors.extend(_quote_errors(base, entry))
@@ -931,6 +969,11 @@ def verify_previous(path, transition):
         raise ValueError(
             "Stage gate: cannot run " + transition + ' - ' +
             '; '.join(chain))
+    dates = _date_errors(record)
+    if dates:
+        raise ValueError(
+            "Stage gate: cannot run " + transition + ' - ' +
+            '; '.join(dates))
     return prev
 
 
