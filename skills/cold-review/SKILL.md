@@ -126,10 +126,13 @@ acting on it:
   the owner. The owner must never be the first viewer — a defect the owner finds
   first is a failure of this process, not of the owner's eyes.
 
-## Closing note — this skill is not a gate
+## Closing note — gate status
 
-Wiring this checklist as a `STAGE_RULES` gate is a separate F5 item requiring the
-owner's explicit approval. **This skill does NOT claim gate status.** Until that
-approval exists, this checklist is a mandatory working procedure carried by this
-skill — it is not a `[machine]` or `[attestation]` rule in `docs/STAGE_RULES.md`,
-and no stage record may cite it as one.
+**Gate status (2026-11-22): this review IS a stage gate** — the owner approved
+the F5 item explicitly («اجازه میدم», 2026-11-22): rules D13/F7 (`[machine]`)
+in `docs/STAGE_RULES.md`, enforced by `scripts/episode_state.py` on
+scene_sample and full_render records dated on or after 2026-11-22.
+
+Before that approval this skill was a mandatory working procedure only, and
+its closing note stated plainly that it did not claim gate status; that
+position is superseded by the line above.

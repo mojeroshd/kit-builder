@@ -516,5 +516,115 @@ class RealRecordsUnchanged(EpisodeStateFixture):
                              E.PREVIOUS[transition])
 
 
+class ColdReviewGate(EpisodeStateFixture):
+    """Cold-review gate (owner decision, 2026-11-22; rules D13/F7):
+    a scene_sample / full_render entry dated on or after the cutoff
+    must carry a cold_review record of the exact delivered file."""
+
+    def record_through_voice(self):
+        self.record_all()
+        E.record_stage(self.state, 'text_lock', 'lock.json', 'test',
+                       '2026-11-19', attestations=attest('text_lock'))
+        E.record_stage(self.state, 'voice', 'voice.mp3', 'test',
+                       '2026-11-19',
+                       checks={'synthesis_requests': 2,
+                               'repair_requests': 0},
+                       attestations=attest('voice'))
+
+    @staticmethod
+    def review(name, routes=('gemini-web', 'chatgpt-web')):
+        import hashlib
+        return {'file_sha256': hashlib.sha256(
+                    (name + '-bytes').encode()).hexdigest(),
+                'routes': list(routes),
+                'triage_ref': 'cold-review-triage.md'}
+
+    def record_sample(self, day='2026-11-22', **kw):
+        E.record_stage(self.state, 'scene_sample', 'sample.mp4', 'test',
+                       day, attestations=attest('scene_sample'), **kw)
+
+    def test_sample_after_cutoff_without_cold_review_blocks(self):
+        self.record_through_voice()
+        with self.assertRaisesRegex(ValueError, 'cold_review record'):
+            self.record_sample()
+
+    def test_sample_with_cold_review_passes_and_verifies(self):
+        self.record_through_voice()
+        self.record_sample(cold_review=self.review('sample.mp4'))
+        self.assertEqual(E.verify_stage(self.state, 'scene_sample'),
+                         'scene_sample')
+        self.assertEqual(E.verify_previous(self.state, 'full_render'),
+                         'scene_sample')
+
+    def test_cold_review_hash_mismatch_blocks(self):
+        self.record_through_voice()
+        bad = self.review('sample.mp4')
+        bad['file_sha256'] = '0' * 64
+        with self.assertRaisesRegex(ValueError, 'does not match'):
+            self.record_sample(cold_review=bad)
+
+    def test_cold_review_without_gemini_web_blocks(self):
+        self.record_through_voice()
+        with self.assertRaisesRegex(ValueError, 'gemini-web'):
+            self.record_sample(
+                cold_review=self.review('sample.mp4',
+                                        routes=('chatgpt-web',)))
+
+    def test_cold_review_without_triage_ref_blocks(self):
+        self.record_through_voice()
+        bad = self.review('sample.mp4')
+        del bad['triage_ref']
+        with self.assertRaisesRegex(ValueError, 'triage_ref'):
+            self.record_sample(cold_review=bad)
+
+    def test_full_render_after_cutoff_without_cold_review_blocks(self):
+        self.record_through_voice()
+        self.record_sample(cold_review=self.review('sample.mp4'))
+        with self.assertRaisesRegex(ValueError, 'cold_review record'):
+            E.record_stage(self.state, 'full_render', 'full.mp4', 'test',
+                           '2026-11-22',
+                           attestations=attest('full_render'))
+        E.record_stage(self.state, 'full_render', 'full.mp4', 'test',
+                       '2026-11-22', attestations=attest('full_render'),
+                       cold_review=self.review('full.mp4'))
+        self.assertEqual(E.verify_stage(self.state, 'full_render'),
+                         'full_render')
+        self.assertEqual(E.verify_previous(self.state, 'final_package'),
+                         'full_render')
+
+    def test_sample_before_cutoff_needs_no_cold_review(self):
+        self.record_through_voice()
+        self.record_sample(day='2026-11-21')
+        self.assertEqual(E.verify_stage(self.state, 'scene_sample'),
+                         'scene_sample')
+
+    def test_markerless_legacy_record_unaffected(self):
+        # No stage-rules marker: existence and integrity only, even
+        # for entries dated on or after the cold-review cutoff.
+        import hashlib
+        record = {'schema': E.SCHEMA, 'episode': 'legacy', 'stages': {}}
+        for stage, name in (('topic', 'plan.md'),
+                            ('comparison', 'comparison.md'),
+                            ('text_lock', 'lock.json'),
+                            ('voice', 'voice.mp3'),
+                            ('scene_sample', 'sample.mp4'),
+                            ('full_render', 'full.mp4'),
+                            ('final_package', 'package.zip')):
+            record['stages'][stage] = {
+                'artifact': name,
+                'sha256': hashlib.sha256(
+                    (name + '-bytes').encode()).hexdigest(),
+                'date': '2026-11-22', 'recorded_by': 'test'}
+        record['state_sha256'] = E._seal(record)
+        self.state.write_bytes(E._encode(record))
+        loaded = E.load(self.state)
+        for stage in E.STAGES:
+            self.assertEqual(E.stage_rule_errors(loaded, stage), [])
+        self.assertEqual(E.verify_previous(self.state, 'full_render'),
+                         'scene_sample')
+        self.assertEqual(E.verify_previous(self.state, 'final_package'),
+                         'full_render')
+
+
 if __name__ == '__main__':
     unittest.main()
