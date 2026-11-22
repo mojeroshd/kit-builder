@@ -12,7 +12,7 @@ import {
 } from 'remotion';
 import { layoutShot } from './layout.mjs';
 import { lerp, springAt, springProgress, springTable } from './camera.mjs';
-import { FONT_CSS, GOLD, GRADE_FILTER, INK, LINE_HEIGHT, MUTED, PLATE_BG } from './theme';
+import { FONT_CSS, GOLD, GRADE_FILTER, INK, LINE_HEIGHT, MUTED, PLATE_BG, PLATE_BG_FROSTED } from './theme';
 // @remotion/layout-utils is vendored with the library (vendor/@remotion/
 // layout-utils) and copied into the host project's node_modules by the
 // pilot prep step; see docs/FROZEN_FORMAT_V1.md.
@@ -30,7 +30,7 @@ export type ShotData = {
 
 type El = {
   id: string; kind: string; role?: string; text?: string;
-  fontKey?: string; fontSize?: number; plate?: boolean;
+  fontKey?: string; fontSize?: number; plate?: boolean; frosted?: boolean;
   bbox: { x: number; y: number; w: number; h: number };
   frames: { from: number; to: number };
 };
@@ -115,6 +115,25 @@ const TextEl: React.FC<{ el: El; color?: string; align?: string; letterSpacing?:
 
 const PlateEl: React.FC<{ el: El; radius?: number }> = ({ el, radius = 3 }) => {
   const frame = useCurrentFrame();
+  const { height } = useVideoConfig();
+  // Frosted text-backing plates (format v1.7, pilot iteration -07):
+  // the layout engine flags text-backing plates (statement / caption /
+  // card / value) frosted; the plate turns translucent and the
+  // background blurs beneath it, so the image ghosts through instead
+  // of a solid black slab. Blur scales with the render height so the
+  // treatment is identical at sample and full-res scales. Chart
+  // plates and the credit plate are never flagged.
+  if ((el as any).frosted) {
+    const blur = Math.max(2, Math.round(12 * (height / 1080)));
+    return (
+      <div style={{
+        ...box(el), background: PLATE_BG_FROSTED, borderRadius: radius,
+        backdropFilter: `blur(${blur}px) saturate(0.85) brightness(0.94)`,
+        WebkitBackdropFilter: `blur(${blur}px) saturate(0.85) brightness(0.94)`,
+        boxShadow: '0 6px 30px rgba(0,0,0,0.45)', opacity: elOpacity(frame, el),
+      }} />
+    );
+  }
   return (
     <div style={{
       ...box(el), background: PLATE_BG, borderRadius: radius,

@@ -5,22 +5,22 @@
   "fps": 30,
   "frame": 150
  },
- "note": "Rendered from goldens/golden-props.json in the 06_FROZEN_PILOT host project (kit sync at render time recorded in goldens.json via kit_commit). Any template change must regenerate these and report tools/golden_diff.py output. Iteration -04 (format v1.3): DocPage golden now exercises props.crop (excerpt view) + a centred push-in \u2014 the zoom lands on the document's own centre by construction; the golden's band/focus are recorded in crop-view coordinates. Diff vs v1.2 goldens: DocPage 55.533% pixels changed (the excerpt replaces the full-page view); the other seven goldens are pixel-IDENTICAL (0.000%). Iteration -05 (format v1.4): the Remocn port adds ten chart-template goldens (MoneyFlow, BarChart, LineChart, WaterfallChart, SlopeChart, AreaCompare, ShareDonut, TimeBreakdown, UnitGrid, TimelineChart), rendered in a scratch copy of the pilot host so the E6 project stayed untouched; the eight v1.3 goldens re-rendered pixel-IDENTICAL (0.000%, golden_diff PASS over all 18) \u2014 QuoteCard unchanged, as decided in the audit. Iteration -05 (format v1.5): DocPage golden regenerated \u2014 the visible-zoom rule (end zoom clamped to 1.5\u20132.0, target centred) pushes the golden's excerpt to z=1.50 at the recorded frame; diff vs v1.4 registry: DocPage 15.606% pixels changed, the other 17 goldens pixel-IDENTICAL (0.000%) \u2014 NumberCard (final-value hold is a layout/validator rule, no geometry change), KineticStatement (zone defaults to the v1.4 centre geometry) and PhotoCard (anchor defaults to bottom) unchanged by design. Iteration -06 (format v1.6): DocPage golden regenerated \u2014 the push-in now lands at land_s=2.5s (frame 150 shows the LANDED state, not a mid-flight frame), the band is fully drawn over its widened draw window [1.2, 2.6], and the view is no longer shrunk by the end-state credit rule, so the page passes beneath the credit's plate. Diff vs v1.5 goldens: DocPage 56.482% pixels changed; all other 17 goldens pixel-identical (0.000%).",
+ "note": "Rendered from goldens/golden-props.json in the 06_FROZEN_PILOT host project (kit sync at render time recorded in goldens.json via kit_commit). Any template change must regenerate these and report tools/golden_diff.py output. Iteration -04 (format v1.3): DocPage golden now exercises props.crop (excerpt view) + a centred push-in \u2014 the zoom lands on the document's own centre by construction; the golden's band/focus are recorded in crop-view coordinates. Diff vs v1.2 goldens: DocPage 55.533% pixels changed (the excerpt replaces the full-page view); the other seven goldens are pixel-IDENTICAL (0.000%). Iteration -05 (format v1.4): the Remocn port adds ten chart-template goldens (MoneyFlow, BarChart, LineChart, WaterfallChart, SlopeChart, AreaCompare, ShareDonut, TimeBreakdown, UnitGrid, TimelineChart), rendered in a scratch copy of the pilot host so the E6 project stayed untouched; the eight v1.3 goldens re-rendered pixel-IDENTICAL (0.000%, golden_diff PASS over all 18) \u2014 QuoteCard unchanged, as decided in the audit. Iteration -05 (format v1.5): DocPage golden regenerated \u2014 the visible-zoom rule (end zoom clamped to 1.5\u20132.0, target centred) pushes the golden's excerpt to z=1.50 at the recorded frame; diff vs v1.4 registry: DocPage 15.606% pixels changed, the other 17 goldens pixel-IDENTICAL (0.000%) \u2014 NumberCard (final-value hold is a layout/validator rule, no geometry change), KineticStatement (zone defaults to the v1.4 centre geometry) and PhotoCard (anchor defaults to bottom) unchanged by design. Iteration -06 (format v1.6): DocPage golden regenerated \u2014 the push-in now lands at land_s=2.5s (frame 150 shows the LANDED state, not a mid-flight frame), the band is fully drawn over its widened draw window [1.2, 2.6], and the view is no longer shrunk by the end-state credit rule, so the page passes beneath the credit's plate. Diff vs v1.5 goldens: DocPage 56.482% pixels changed; all other 17 goldens pixel-identical (0.000%). Iteration -07 (format v1.7): five goldens regenerated for the owner-approved plate treatment (frosted text-backing plates + tightened padding) \u2014 G-KineticStatement (statement plate), G-PhotoFull and G-DocPage (caption plates), G-PhotoCard (card plate), G-NumberCard (value plate); the other 13 goldens are pixel-identical to v1.6 (all chart plates, the MapShot label plate and the QuoteCard plate are deliberately unchanged in this iteration).",
  "files": {
   "G-PhotoFull.png": {
    "shot_id": "G-PhotoFull",
    "template": "PhotoFull",
-   "sha256": "b33975a671ca26e6e8e81726248567e88d10ed0017816250f1902629139beae0"
+   "sha256": "566181c7f83d0d600a992567db78805d3d8e6f7b8f181dfae58008ad3e70c7a5"
   },
   "G-PhotoCard.png": {
    "shot_id": "G-PhotoCard",
    "template": "PhotoCard",
-   "sha256": "c92b2642b8b45e86c954904b874e85408150afd63ce9f687ffe59bceae980f05"
+   "sha256": "dbfe394d8be7e6bf9d14cf7e614b4d09bc41f098719c0adbf73c813dd2d77426"
   },
   "G-DocPage.png": {
    "shot_id": "G-DocPage",
    "template": "DocPage",
-   "sha256": "ddbe5ff3178727096dd980f6c1d514bdc9ab43e691a2ce192c381df90bea7937"
+   "sha256": "b1b15d46bb1d03e8082d65b30f521c0d38f1f033e41284787c2c99e52a525348"
   },
   "G-MapShot.png": {
    "shot_id": "G-MapShot",
@@ -30,7 +30,7 @@
   "G-NumberCard.png": {
    "shot_id": "G-NumberCard",
    "template": "NumberCard",
-   "sha256": "019e5a3bb086322e62c3968102be5c30d40b05bc34c47d8cf205a8df68083744"
+   "sha256": "85fda2e7ba0ec550a198c70251d11249c63acb485725cbb40732f1eec4be390c"
   },
   "G-QuoteCard.png": {
    "shot_id": "G-QuoteCard",
@@ -40,7 +40,7 @@
   "G-KineticStatement.png": {
    "shot_id": "G-KineticStatement",
    "template": "KineticStatement",
-   "sha256": "2709e477b971965179ad2636894c4b07ce4a7935d5fd28664f8a60189fa5dc34"
+   "sha256": "9d35c7019f2727b00d46cb1758258ad1dbe34104d693c07336b9a85a28342311"
   },
   "G-EndCard.png": {
    "shot_id": "G-EndCard",

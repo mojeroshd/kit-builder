@@ -1361,3 +1361,52 @@ hypotheses tied to measurements, then a template-level fix only.
   (deterministic rebuild of the approved recipe, REL −13.63 dB);
   goldens: only G-DocPage regenerated, the other 17 pixel-identical.
   No full render, no YouTube upload; the branch is not merged.
+
+## 2026-11-22 — Pilot iteration -07: frosted plates, measured zones, three period assets (owner)
+
+Trigger: the owner's decisions of 2026-11-22 on the convergent Gemini
++ ChatGPT cold reviews of -06. He FULLY AGREED with both convergent
+findings — (1) three modern-reading assets clash with the film's
+period world; (2) the black text plates are heavy and cover the
+documents — APPROVED the coordinator's plate proposal as shown to him
+in a before/after picture demo, and REAFFIRMED word-by-word reveal
+exactly as it is (a middle-path typography demo was built at his
+request and NOT adopted; the typography question is closed).
+
+- **Plate treatment (library v1.7).** Text-backing plates (statement,
+  caption, PhotoCard card, NumberCard value) are frosted:
+  rgba(12,13,16,0.80) with a height-scaled backdrop blur, so the
+  backing ghosts through; padding tightened (statement 28/20 -> 18/12
+  at the 1080 scale, caption 24/13 -> 16/9, card 20 -> 14, value
+  34/22 -> 24/14) so a plate hugs its text. The credit plate is NOT
+  frosted (frozen form; the section-F legibility proof depends on
+  it). Chart plates, the MapShot label plate and the QuoteCard plate
+  are unchanged in this iteration — a recorded follow-up alignment,
+  not scope silently widened. Every existing plate/credit pixel check
+  stayed green with no per-shot tint strengthening.
+- **Zone choice is measured.** A statement's zone is the legal zone
+  whose plate rect covers the least backing content at the camera end
+  state (edge density; new tools/zone_scan.mjs + the pilot's density
+  pass; ties within 2% keep the current zone). -07 choices: B1_C4
+  left, B1_C5 left, B1_C6 right, B1_C7 right, B1_C10 lower, B1_C12
+  left, B6_C1 lower, B6_C3 left.
+- **The three assets, identity-read.** B6_C6: the Oakland counter now
+  counts over the reverse of the 1836 Gobrecht dollar (Smithsonian
+  National Numismatic Collection, public domain). B1_C7: the HABS
+  1937 photograph of a bank strong box standing open (Library of
+  Congress, public domain). B1_C9: document-led — a DocPage on the
+  commissioners' report's own p.321, the page that reports the
+  window-glass substratum, with the drawn band on those lines.
+  Forced consequence: B1_C6's backing (formerly that same page) moved
+  to the companion HABS photograph of the same box, closed — no page
+  repeats. No item needed escalation; sourcing rejects (a museum
+  panel legible on the Darien-chest photo; the Wells Fargo porch
+  pairing) are recorded in the method doc.
+- **Scope kept.** Same three sample segments; audio chain frozen
+  (the -06 solved stems; REL −13.63 dB on the delivered file);
+  word-by-word reveal, the counter, DocPage land-and-hold and the
+  drawn band untouched. Goldens: 5 regenerated for the plate
+  treatment, 13 pixel-identical. Samples -07 delivered as prerelease
+  test-e6-pilot-samples-20261121-07 (SHA-256 b2afadb3…00e8,
+  redownload-verified). No full render, no YouTube upload; the branch
+  is not merged.

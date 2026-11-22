@@ -229,8 +229,10 @@ function captionPlate(shot, ctx, elements, prop, label, lim) {
     stacked = true;
     fit = fitText(prop.text, fitArgs(ctx.safe.w * 0.8)); // throws if it truly cannot fit
   }
-  const padX = 24 * s;
-  const padY = 13 * s;
+  // Plate padding tightened in format v1.7 (pilot iteration -07,
+  // owner-approved plate treatment): the plate hugs the text lines.
+  const padX = 16 * s;
+  const padY = 9 * s;
   const plateW = fit.width + 2 * padX;
   const plateH = fit.height + 2 * padY;
   const plateX = (W - plateW) / 2;
@@ -239,6 +241,7 @@ function captionPlate(shot, ctx, elements, prop, label, lim) {
     : H - H * G.safe_margin_bottom_frac - plateH;
   const plate = {
     id: `${shot.shot_id}:${label}-plate`, shot_id: shot.shot_id, kind: 'plate', plate: true,
+    frosted: true,
     bbox: { x: round2(plateX), y: round2(plateY), w: round2(plateW), h: round2(plateH) },
     frames: frames(ctx.fps, Math.max(0, win.rs - 0.15), win.out),
   };
@@ -1063,7 +1066,9 @@ export function layoutShot(shot, env) {
       }
       const win = textWindow(shot, { text: card.title, reveal: card.reveal, out: card.out }, 'card');
       const cardW = Math.min(W * L.card_width_frac, safe.w);
-      const pad = 20 * s;
+      // Card padding tightened in format v1.7 (pilot iteration -07,
+      // owner-approved plate treatment).
+      const pad = 14 * s;
       const titleFit = fitText(card.title, {
         fontKey: 'playfair700', startSize: L.title_font_px_at_1080 * s, minSize: L.title_min_font_px_at_1080 * s,
         maxWidth: cardW - 2 * pad, maxLines: L.title_max_lines,
@@ -1107,6 +1112,7 @@ export function layoutShot(shot, env) {
       }
       elements.push({
         id: `${shot.shot_id}:card-plate`, shot_id: shot.shot_id, kind: 'plate', plate: true,
+        frosted: true,
         bbox: { x: round2(cardX), y: round2(cardY), w: round2(cardW), h: round2(cardH) },
         frames: frames(env.fps, Math.max(0, win.rs - 0.15), win.out),
       });
@@ -1471,14 +1477,17 @@ export function layoutShot(shot, env) {
           maxWidth: safe.w * 0.8, maxLines: 1, letterSpacing: 0.06 * L.label_font_px_at_1080 * s,
         });
       }
-      const padX = 34 * s;
-      const padY = 22 * s;
+      // Value plate padding tightened in format v1.7 (pilot
+      // iteration -07, owner-approved plate treatment).
+      const padX = 24 * s;
+      const padY = 14 * s;
       const labelGap = labelFit ? 20 * s : 0;
       const blockW = Math.max(fit.width, labelFit ? labelFit.width : 0);
       const blockH = fit.height + labelGap + (labelFit ? labelFit.height : 0);
       const plateFrom = Math.min(win.rs, labelWin ? labelWin.rs : win.rs);
       elements.push({
         id: `${shot.shot_id}:value-plate`, shot_id: shot.shot_id, kind: 'plate', plate: true,
+        frosted: true,
         bbox: {
           x: round2((W - blockW) / 2 - padX), y: round2(vy - padY),
           w: round2(blockW + 2 * padX), h: round2(blockH + 2 * padY),
@@ -1663,9 +1672,12 @@ export function layoutShot(shot, env) {
         : zone === 'right' ? safe.x + safe.w - 28 * s - fit.width
           : (W - fit.width) / 2;
       const by = (zone === 'lower' ? H * 0.70 : H * 0.46) - fit.height / 2;
+      // Statement plate padding tightened in format v1.7 (pilot
+      // iteration -07, owner-approved plate treatment): the plate
+      // hugs the text lines — 18/12 at 1080 scale, was 28/20.
       const plateBox = {
-        x: round2(blockX - 28 * s), y: round2(by - 20 * s),
-        w: round2(fit.width + 56 * s), h: round2(fit.height + 40 * s),
+        x: round2(blockX - 18 * s), y: round2(by - 12 * s),
+        w: round2(fit.width + 36 * s), h: round2(fit.height + 24 * s),
       };
       if (credit) {
         const cb = credit.bbox;
@@ -1676,6 +1688,7 @@ export function layoutShot(shot, env) {
       }
       elements.push({
         id: `${shot.shot_id}:statement-plate`, shot_id: shot.shot_id, kind: 'plate', plate: true,
+        frosted: true,
         bbox: plateBox,
         frames: frames(env.fps, Math.max(0, win.rs - 0.15), win.out),
       });

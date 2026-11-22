@@ -5,6 +5,13 @@ export const INK = '#f2ece1';
 export const MUTED = '#b8b0a0';
 export const CHARCOAL = '#14161a';
 export const PLATE_BG = 'rgba(12,13,16,0.88)';
+// Frosted text-backing plate (format v1.7, pilot iteration -07; owner
+// approved the treatment 2026-11-22): translucent warm-dark tint with
+// the background blurred beneath it (PlateEl applies backdrop-filter),
+// so the document/photo ghosts through instead of a solid black slab.
+// Text-backing plates only (statement / caption / card / value);
+// chart plates and the credit plate keep PLATE_BG / their own fill.
+export const PLATE_BG_FROSTED = 'rgba(12,13,16,0.80)';
 export const GRADE_FILTER = 'sepia(0.26) contrast(1.06) brightness(0.97) saturate(0.92)';
 
 export const FONT_CSS: Record<string, React.CSSProperties> = {

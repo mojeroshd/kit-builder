@@ -797,6 +797,147 @@ crops (B6_C2's viewScale recovers 0.44 → 0.857).
   `4420df0ff87f566cc2d8587f6d5810a06cef7f3e41702e31bb6397a5633f1def`,
   redownload-verified. NO full render, NO upload.
 
+## Iteration -07 (2026-11-22) — frosted plates, measured zones, three period assets
+
+Owner decisions of 2026-11-22 on the convergent Gemini + ChatGPT cold
+reviews of -06 (two independent reviewers, the same two findings):
+(1) three modern-reading assets clash with the film's period world —
+the stacked-coins photo behind the Oakland counter (flagged in three
+consecutive cold reviews), the Frank Gray strong-box watercolor
+(a clean modern illustration), the broken-glass stock photo;
+(2) the black text plates are heavy and cover the documents. The
+owner FULLY AGREED with both, APPROVED the coordinator's plate
+proposal (shown to him as a before/after picture demo: the plate hugs
+the text lines, is semi-transparent with the background BLURRED
+beneath it, and sits over the emptiest region of the picture), and
+REAFFIRMED word-by-word reveal exactly as it is — reveal mechanics,
+timing and word-sync are untouched in this iteration. A middle-path
+typography demo (fixed plate, phrase chunks) was built at his request
+and NOT adopted; the question is closed.
+
+### Step 0 — inventory (what this fix reuses, extends, drops)
+
+REUSED: the -05 statement-zone system (zones stay data; the choice
+rule is extended, the system is not replaced); the shared `PlateEl`
+component — the frost lands at the manifest->PlateEl seam, one deep
+module changed, no new components (codebase-design); every existing
+plate/credit pixel check in check_render (unchanged floors); the
+pool's identity-audit machinery (reads recorded in pool.json, the
+validator's denylist and video-wide no-repeat rule); the RUNBOOK L348
+Wikimedia sourcing recipe for the new assets.
+SURVEY FINDING that shaped Item 2: of the pool's 114 assets, the only
+unused PASS assets are generated parchment mattes (unusable as
+statement/number backings — mattes throw), an early-20th-century
+vault door (wrong era; an -01 reject class), a dark counter backdrop,
+the rejected red curtain, and the -02-rejected Louisiana $5 note. NO
+unused period coin or box photograph existed — every period coin in
+the pool is already used by another shot and no-repeat is video-wide.
+All three Item-2 replacements were therefore newly sourced.
+DROPPED (sourcing rejects, recorded): the Darien-chest open-strongbox
+photograph (CC BY-SA 2.0) — a modern museum panel is legible ON the
+image ("Kingdom of the Scots / Kings / Medieval / Queens\u2026"),
+contradicting the film's world; the HABS Wells Fargo porch photograph
+(the strong box is paired with a cradle, closed and small); generic
+Commons strongbox results (modern safes).
+
+### Item 1 — the plate treatment (library v1.7)
+
+- **Hug.** Plate padding tightened at the 1080 scale: statement
+  28/20 -> 18/12, caption 24/13 -> 16/9, PhotoCard card 20 -> 14,
+  NumberCard value 34/22 -> 24/14. A plate is now its text plus a
+  fixed margin (e.g. B1_C9's caption plate at 960x540 measures
+  274.71x28.58 over text 258.71x19.58; B1_C5's one-line statement
+  plate 445.52x50.66).
+- **Frost.** `PLATE_BG_FROSTED = rgba(12,13,16,0.80)`; layout marks
+  the statement / caption / card / value plate elements
+  `frosted: true`; `PlateEl` renders them with a backdrop blur scaled
+  to the render height (blur(12px) at 1080, saturate(0.85),
+  brightness(0.94)) — the document or coin ghosts through instead of
+  a solid black slab. The CREDIT plate is deliberately not frosted:
+  its form is frozen and check_render section F depends on its 0.92
+  opacity. Chart plates, the MapShot label plate and the QuoteCard
+  plate are deliberately unchanged in this iteration (sampled scope;
+  recorded as a follow-up alignment, not silently widened).
+- **Measured zones.** New `tools/zone_scan.mjs` lays each statement
+  shot out once per zone through the one layout engine; the pilot's
+  `zone_density07.py` renders the backing as displayed at the camera
+  END state and measures edge density inside each legal zone's plate
+  rect — the emptiest zone wins, ties within 2% keep the current
+  zone. Results (density, lower = emptier): B1_C4 lower->left
+  (17.68 vs 19.50), B1_C5 centre->left (38.15 vs 43.41 — the plate
+  leaves Liberty's face), B1_C6 left->right (14.71 vs 25.32, on the
+  new backing), B1_C7 right kept (13.79, outright emptiest),
+  B1_C10 left->lower (4.84 vs 6.13), B1_C12 centre->left (45.00 vs
+  47.88), B6_C1 lower kept (59.49, outright emptiest), B6_C3
+  right->left (32.61 vs 33.59 — all zones dense on a handwritten
+  note).
+- **Readability did not regress.** Every existing plate/credit pixel
+  check stayed green on the frosted plates with NO per-shot tint
+  strengthening needed: the appearance probe is clean, and the
+  highlight proofs (below) match -06's magnitudes.
+
+### Item 2 — the three assets (identity audit on every one)
+
+- **B6_C6** `bd-b6c6-oakland-count` (modern Canadian quarters) ->
+  `bd-b6c6-gobrecht-dollar`: the REVERSE of the 1836 Gobrecht dollar,
+  cropped from the Smithsonian National Numismatic Collection's own
+  strip (public domain). Read on the crop itself: eagle in flight,
+  UNITED STATES OF AMERICA, ONE DOLLAR, 26 stars (the strip's
+  obverse reads 1836, C. GOBRECHT F.). The Oakland counter now counts
+  $0 -> $5,000 over a genuine 1836 US dollar.
+- **B1_C7** `ps-b1c7-strong-box` (the watercolor) ->
+  `ps-b1c7-habs-strongbox-open`: HABS photograph NJ,3-MOUHO,10-4
+  (1937, public domain) — an iron bank strong box standing OPEN, its
+  pierced inner lid raised, a bound ledger leaning against it; the
+  caption printed ON the photograph reads "Strong Box in which the
+  Securities of the Bank were formerly kept."
+- **B1_C9** `ps-b1c9-window-glass` (modern stock) -> a DOCUMENT-LED
+  treatment: the shot becomes a DocPage on the commissioners'
+  report's own p.321 (new pool id `doc-b1c9-felch-p321`; Michigan
+  Historical Collections vol. 2) — the page that itself reports "the
+  substratum was window-glass broken in small pieces". The lines were
+  located by OCR on the page image (page fractions x 0.029-0.886,
+  y 0.104-0.155); crop y 0.055-0.205; band = focus centred in the
+  crop (centre 0.500/0.496 against the 0.06 tolerance); caption
+  "THE LAST \u2014 WINDOW GLASS"; band draws 0.30-3.44s across the
+  spoken sentence; readability: start 94.0%W, z 1.5, land 2.50s,
+  hold 2.54s >= 1.60s need.
+- **Forced consequence, recorded:** p.321 was B1_C6's statement
+  backing and a page may not repeat, so B1_C6 moved to the companion
+  HABS photograph of the SAME strong box, CLOSED (NJ,3-MOUHO,10-3).
+  The sampled sequence now runs: skin of silver -> the closed box ->
+  the boxes opened -> the report page itself. No escalation was
+  needed for any of the three items.
+
+### Frozen in this iteration
+
+Audio chain (the -06 solved stems muxed onto the new renders with the
+-06 commands verbatim; REL -13.63 dB on the delivered file,
+-14.63 LUFS, TP -1.11); DocPage zoom/land-and-hold and the drawn
+band (-06); the counter and its hold (-05); word-by-word reveal and
+word-sync (104 words, PASS, unchanged); credits' position and form.
+
+### Gates on the delivered -07 file (all PASS)
+
+validator (92 shots, 100 cues exactly once, 91 unique assets, D6
+holds incl. land-and-hold and draw mirrors); word_sync_audit (104
+words); check_render (361 elements; highlight proofs on THREE sampled
+DocPages — B1_C1 late +17.43 / early undrawn +1.13, B6_C2 +26.82 /
++0.44, B1_C9 +9.46 / -2.10, bounds >= 6.0 / < 6.0; black-screen gate
+all 16 sampled shots; photo motion; credit end-state);
+docpage_readability (all 11 DocPage shots incl. the new B1_C9);
+final_gates (2405/2405 frames, 80.20s, 0 silence / 0 black events);
+small_speaker_check (REL -13.63 dB); negative_tests. Goldens: 5
+regenerated for Item 1 (G-KineticStatement 3.886%, G-PhotoCard
+4.303%, G-NumberCard 3.951%, G-DocPage 1.639%, G-PhotoFull 1.448%),
+13 pixel-identical; registry updated, self-check PASS. Contact sheets
+for all 16 sampled shots + before/after diff sheets for every changed
+shot in `sheets07/`, viewed by the coordinator. Deliverable:
+prerelease `test-e6-pilot-samples-20261121-07`, SHA-256
+`b2afadb31a07d3048f005af45b4f43f7d103854a8dac5076ee7a80efc78100e8`,
+redownload-verified. No full render, no upload, no merge.
+
+
 ## STAGE_RULES triage appendix
 
 Each of the 44 rules of docs/STAGE_RULES.md, classified for this
