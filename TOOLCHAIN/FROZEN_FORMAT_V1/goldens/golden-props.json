@@ -1,5 +1,5 @@
 {
- "comment": "Fixed sample props for the golden renders \u2014 one shot per template. Any template change regenerates the goldens from THIS file and reports tools/golden_diff.py output. Assets are E6 pilot pool files (public/img names in the host project).",
+ "comment": "Fixed sample props for the golden renders — one shot per template. Any template change regenerates the goldens from THIS file and reports tools/golden_diff.py output. Assets are E6 pilot pool files (public/img names in the host project).",
  "env": {
   "fps": 30,
   "height": 1080,
@@ -10,7 +10,7 @@
    "asset": {
     "file": "cx-b2c9-michigan-capitol.jpg"
    },
-   "credit": "William James Bennett \u00b7 Public domain",
+   "credit": "William James Bennett · Public domain",
    "duration_s": 6,
    "props": {
     "caption": {
@@ -19,7 +19,7 @@
       0.4,
       1.2
      ],
-     "text": "DETROIT, MICHIGAN \u2014 1837"
+     "text": "DETROIT, MICHIGAN — 1837"
     }
    },
    "shot_id": "G-PhotoFull",
@@ -29,7 +29,7 @@
    "asset": {
     "file": "ps-b1c1-bank-interior.jpg"
    },
-   "credit": "Jan Lamsvelt \u00b7 Public domain",
+   "credit": "Jan Lamsvelt · Public domain",
    "duration_s": 6,
    "props": {
     "card": {
@@ -49,7 +49,7 @@
    "asset": {
     "file": "doc-b3c3-statute-sec3.jpg"
    },
-   "credit": "Laws of the State of Michigan \u00b7 Public domain",
+   "credit": "Laws of the State of Michigan · Public domain",
    "duration_s": 6,
    "props": {
     "band": {
@@ -94,7 +94,7 @@
    "asset": {
     "file": "map-b4c3-michigan-1837.jpg"
    },
-   "credit": "Period map \u00b7 Public domain",
+   "credit": "Period map · Public domain",
    "duration_s": 6,
    "props": {
     "label": {
@@ -162,7 +162,7 @@
    "asset": {
     "file": "ps-b10c15-counted-coin.jpg"
    },
-   "credit": "Wikimedia Commons \u00b7 Public domain"
+   "credit": "Wikimedia Commons · Public domain"
   },
   {
    "duration_s": 6,
@@ -213,7 +213,7 @@
    "asset": {
     "file": "ps-b1c3-half-dollars.jpg"
    },
-   "credit": "National Museum of American History \u00b7 Public domain"
+   "credit": "National Museum of American History · Public domain"
   },
   {
    "duration_s": 6,
@@ -224,7 +224,7 @@
       0.4,
       1.2
      ],
-     "subline": "The bank holiday \u2014 next on Time And Ledger",
+     "subline": "The bank holiday — next on Time And Ledger",
      "title": "MARCH 1933: WHICH BANKS REOPEN?"
     }
    },
@@ -235,7 +235,6 @@
    "asset": {
     "file": "ps-b1c3-half-dollars.jpg"
    },
-   "credit": "National Museum of American History \u00b7 Public domain",
    "duration_s": 6,
    "props": {
     "flow": {
@@ -274,7 +273,8 @@
       0.9
      ],
      "text": "WHERE THE MONEY CAME FROM"
-    }
+    },
+    "source": "Time And Ledger · illustrative fixture data"
    },
    "shot_id": "G-MoneyFlow",
    "template": "MoneyFlow"
@@ -283,7 +283,6 @@
    "asset": {
     "file": "cx-b2c9-michigan-capitol.jpg"
    },
-   "credit": "William James Bennett \u00b7 Public domain",
    "duration_s": 6,
    "props": {
     "chart": {
@@ -323,7 +322,8 @@
       0.9
      ],
      "text": "BANKS CHARTERED IN MICHIGAN"
-    }
+    },
+    "source": "Time And Ledger · illustrative fixture data"
    },
    "shot_id": "G-BarChart",
    "template": "BarChart"
@@ -332,7 +332,6 @@
    "asset": {
     "file": "ps-b10c15-counted-coin.jpg"
    },
-   "credit": "Wikimedia Commons \u00b7 Public domain",
    "duration_s": 6,
    "props": {
     "chart": {
@@ -378,7 +377,8 @@
       0.9
      ],
      "text": "NOTES IN CIRCULATION"
-    }
+    },
+    "source": "Time And Ledger · illustrative fixture data"
    },
    "shot_id": "G-LineChart",
    "template": "LineChart"
@@ -387,7 +387,6 @@
    "asset": {
     "file": "ps-b1c1-bank-interior.jpg"
    },
-   "credit": "Jan Lamsvelt \u00b7 Public domain",
    "duration_s": 6,
    "props": {
     "chart": {
@@ -436,7 +435,8 @@
       0.9
      ],
      "text": "THE VAULT, AUDITED"
-    }
+    },
+    "source": "Time And Ledger · illustrative fixture data"
    },
    "shot_id": "G-WaterfallChart",
    "template": "WaterfallChart"
@@ -445,12 +445,11 @@
    "asset": {
     "file": "cx-b2c9-michigan-capitol.jpg"
    },
-   "credit": "William James Bennett \u00b7 Public domain",
    "duration_s": 6,
    "props": {
     "chart": {
-     "afterLabel": "OPEN \u00b7 1839",
-     "beforeLabel": "OPEN \u00b7 1837",
+     "afterLabel": "OPEN · 1839",
+     "beforeLabel": "OPEN · 1837",
      "highlight": "MICHIGAN",
      "lines": [
       {
@@ -495,7 +494,8 @@
       0.9
      ],
      "text": "BANKS STILL OPEN"
-    }
+    },
+    "source": "Time And Ledger · illustrative fixture data"
    },
    "shot_id": "G-SlopeChart",
    "template": "SlopeChart"
@@ -504,7 +504,6 @@
    "asset": {
     "file": "ps-b10c15-counted-coin.jpg"
    },
-   "credit": "Wikimedia Commons \u00b7 Public domain",
    "duration_s": 6,
    "props": {
     "caption": {
@@ -539,7 +538,8 @@
       0.9
      ],
      "text": "PROMISED VS PRESENT"
-    }
+    },
+    "source": "Time And Ledger · illustrative fixture data"
    },
    "shot_id": "G-AreaCompare",
    "template": "AreaCompare"
@@ -548,7 +548,6 @@
    "asset": {
     "file": "ps-b1c3-half-dollars.jpg"
    },
-   "credit": "National Museum of American History \u00b7 Public domain",
    "duration_s": 6,
    "props": {
     "chart": {
@@ -588,7 +587,8 @@
       0.9
      ],
      "text": "INSIDE THE NINE BOXES"
-    }
+    },
+    "source": "Time And Ledger · illustrative fixture data"
    },
    "shot_id": "G-ShareDonut",
    "template": "ShareDonut"
@@ -597,7 +597,6 @@
    "asset": {
     "file": "ps-b1c1-bank-interior.jpg"
    },
-   "credit": "Jan Lamsvelt \u00b7 Public domain",
    "duration_s": 6,
    "props": {
     "chart": {
@@ -641,7 +640,8 @@
       0.9
      ],
      "text": "WHAT BACKED THE NOTES"
-    }
+    },
+    "source": "Time And Ledger · illustrative fixture data"
    },
    "shot_id": "G-TimeBreakdown",
    "template": "TimeBreakdown"
@@ -650,7 +650,6 @@
    "asset": {
     "file": "ps-b10c15-counted-coin.jpg"
    },
-   "credit": "Wikimedia Commons \u00b7 Public domain",
    "duration_s": 6,
    "props": {
     "caption": {
@@ -659,7 +658,7 @@
       1.4,
       2.0
      ],
-     "text": "SEVENTEEN WERE COIN \u2014 THE REST WAS PAPER AND LEAD"
+     "text": "SEVENTEEN WERE COIN — THE REST WAS PAPER AND LEAD"
     },
     "chart": {
      "countText": "17 OF 100",
@@ -678,7 +677,8 @@
       0.9
      ],
      "text": "OF EVERY 100 DOLLARS PROMISED"
-    }
+    },
+    "source": "Time And Ledger · illustrative fixture data"
    },
    "shot_id": "G-UnitGrid",
    "template": "UnitGrid"
@@ -687,7 +687,6 @@
    "asset": {
     "file": "cx-b2c9-michigan-capitol.jpg"
    },
-   "credit": "William James Bennett \u00b7 Public domain",
    "duration_s": 6,
    "props": {
     "chart": {
@@ -740,7 +739,8 @@
       0.9
      ],
      "text": "TWO YEARS OF FREE BANKING"
-    }
+    },
+    "source": "Time And Ledger · illustrative fixture data"
    },
    "shot_id": "G-TimelineChart",
    "template": "TimelineChart"
