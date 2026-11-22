@@ -31,6 +31,13 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+# The pool holds trusted archival scans, several over 100 MP
+# (a 268 MP map stopped the first full-episode bake). The safety
+# limit is lifted for THIS tool only, and processing is strip-wise
+# so memory stays bounded regardless of image size.
+Image.MAX_IMAGE_PIXELS = None
+STRIP_ROWS = 512
+
 LIMITS = Path(__file__).resolve().parent.parent / "src" / "limits.json"
 IMG_EXT = {".jpg", ".jpeg", ".png"}
 
@@ -54,17 +61,24 @@ def bake(src_path, dst_path, cls, recipe, rng):
     retain = spec["retain"]
     sigma = spec["grain_sigma"]
     im = Image.open(src_path).convert("RGB")
-    a = np.asarray(im).astype(np.float64)
-    before = stats(a)
-    lum = (a @ np.array([0.299, 0.587, 0.114]))[..., None]
-    a = lum + (a - lum) * retain
-    a = black + np.clip(a, 0, 255) / 255.0 * (white - black)
-    if sigma > 0:
-        noise = rng.normal(0.0, sigma, a.shape[:2])[..., None]
-        a = a + noise
-    a = np.clip(a, 0, 255)
-    after = stats(a)
-    Image.fromarray(a.astype(np.uint8)).save(dst_path, quality=92)
+    # uint8 master (a 268 MP scan is 0.8 GB as uint8 but 6.4 GB as
+    # float64 — never materialize the whole image as float).
+    au = np.asarray(im)
+    # Stats from a strided sample (reporting only; the recipe itself
+    # is exact per pixel).
+    before = stats(au[::4, ::4].astype(np.float64))
+    out = np.empty_like(au)
+    for y0 in range(0, au.shape[0], STRIP_ROWS):
+        s = au[y0:y0 + STRIP_ROWS].astype(np.float64)
+        lum = (s @ np.array([0.299, 0.587, 0.114]))[..., None]
+        s = lum + (s - lum) * retain
+        s = black + np.clip(s, 0, 255) / 255.0 * (white - black)
+        if sigma > 0:
+            noise = rng.normal(0.0, sigma, s.shape[:2])[..., None]
+            s = s + noise
+        out[y0:y0 + STRIP_ROWS] = np.clip(s, 0, 255).astype(np.uint8)
+    after = stats(out[::4, ::4].astype(np.float64))
+    Image.fromarray(out).save(dst_path, quality=92)
     return {"asset": src_path.name, "class": cls, "retain": retain,
             "grain_sigma": sigma, "before": before, "after": after}
 
