@@ -586,7 +586,7 @@ class RulesDocumentation(unittest.TestCase):
                 for number in ids:
                     self.assertIn(f'L{number}', row)
                     self.assertIn(f'L{number}', qrow)
-            self.assertEqual(set(range(304, 327)), set().union(*(set(ids) for ids in LESSONS.values())))
+            self.assertEqual(set(range(304, 327)) | {364, 365, 366}, set().union(*(set(ids) for ids in LESSONS.values())))
             for term in ('scripts/stage_preflight.py', '--gate', '--project', '--confirm-plan', '--release-target', 'DownSub.com', 'Sweet-Spot', 'scripts/append_lesson.py'):
                 self.assertIn(term, section)
             for term in ('consent_sha256', 'DownSub.com', 'Sweet-Spot', 'scripts/append_lesson.py'):
