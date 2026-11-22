@@ -172,8 +172,24 @@ function baseEnv(env) {
 // horizontal line above the text that -02 shipped. The rule geometry
 // is part of the credit element's box so the manifest and the render
 // describe the same pixels.
+// The ten chart templates share one scaffold (see the validator).
+const CHART_TEMPLATES = new Set(['MoneyFlow', 'BarChart', 'LineChart', 'WaterfallChart', 'SlopeChart', 'AreaCompare', 'ShareDonut', 'TimeBreakdown', 'UnitGrid', 'TimelineChart']);
+
 function creditElement(shot, ctx, elements) {
-  if (!shot.credit) return null;
+  // Format v2.0 (flaw F6a): a chart's credit names its DATA SOURCE
+  // and renders from props.source — a chart shot's free-text
+  // `credit` field is not read at all (the validator rejects it).
+  // Before v2.0 the chart scaffold fell back to the pool entry's
+  // licence string, so generated chart plates carried the credit
+  // "generated in-house", which names no source at all.
+  let creditText = shot.credit;
+  if (CHART_TEMPLATES.has(shot.template)) {
+    creditText = shot.props && shot.props.source;
+    if (!creditText) {
+      throw new LimitError(`${shot.shot_id}: chart credit renders from props.source (the data source) — declare it`);
+    }
+  }
+  if (!creditText) return null;
   const { W, H, s, safe } = ctx;
   const size = LIMITS.global.credit_font_px_at_1080 * s;
   const padX = 18 * s;
@@ -181,14 +197,14 @@ function creditElement(shot, ctx, elements) {
   const barW = 3 * s;
   const barGap = 12 * s;
   const textH = size * FONT_METRICS.garamond400.line_height;
-  const textW = measureText(shot.credit, 'garamond400', size, 0.6 * s);
+  const textW = measureText(creditText, 'garamond400', size, 0.6 * s);
   const w = padX + barW + barGap + textW + padX;
   const h = textH + 2 * padY;
   const el = {
     id: `${shot.shot_id}:credit`,
     shot_id: shot.shot_id,
     kind: 'credit',
-    text: shot.credit,
+    text: creditText,
     fontKey: 'garamond400',
     fontSize: round2(size),
     plate: true,
@@ -358,9 +374,25 @@ function chartScaffold(shot, ctx, elements, credit, allFrames, opts) {
     if (shot.props.caption.text.length > L.caption_max_chars) {
       throw new LimitError(`${shot.shot_id}: chart caption over ${L.caption_max_chars} chars`);
     }
+    // Credit avoidance (format v2.0): the caption row sits at the
+    // plate's bottom, level with the bottom-left credit. The plot
+    // already stops above the credit; the caption did not — a
+    // long credit (a chart's data-source string, from v2.0) ran
+    // into a wide centred caption (check_render's overlap gate
+    // caught it on the AreaCompare/UnitGrid goldens). Same
+    // construction as captionPlate: cap the caption's width so
+    // its left edge clears the credit's right edge.
+    let capMaxW = plateBox.w - 80 * s;
+    if (credit) {
+      const allowedLeft = credit.bbox.x + credit.bbox.w + 16 * s;
+      capMaxW = Math.min(capMaxW, 2 * (W / 2 - allowedLeft));
+      if (capMaxW < 200 * s) {
+        throw new LimitError(`${shot.shot_id}: credit leaves no room for the chart caption — shorten the credit/source string`);
+      }
+    }
     const fit = fitText(shot.props.caption.text, {
       fontKey: 'garamond400', startSize: L.caption_font_px_at_1080 * s, minSize: L.caption_min_font_px_at_1080 * s,
-      maxWidth: plateBox.w - 80 * s, maxLines: 1,
+      maxWidth: capMaxW, maxLines: 1,
     });
     const cy = plateBox.y + plateBox.h - 24 * s - fit.height;
     elements.push({
@@ -1071,22 +1103,29 @@ export function layoutShot(shot, env) {
         throw new LimitError(`${shot.shot_id}: card side=left collides with the bottom-left credit zone; use right`);
       }
       const win = textWindow(shot, { text: card.title, reveal: card.reveal, out: card.out }, 'card');
-      const cardW = Math.min(W * L.card_width_frac, safe.w);
       // Card padding tightened in format v1.7 (pilot iteration -07,
       // owner-approved plate treatment).
       const pad = 14 * s;
+      // PLATE HUGS THE TEXT (format v2.0, flaw F2): the card used
+      // to be a fixed card_width_frac slab regardless of its
+      // text — on E6 the plate ran to 3.7x the text's area with
+      // 500+ px of empty plate right of short titles. The text is
+      // fitted against the cap width, then the card shrinks to
+      // the widest fitted line plus the padding on both sides.
+      const cardCapW = Math.min(W * L.card_width_frac, safe.w);
       const titleFit = fitText(card.title, {
         fontKey: 'playfair700', startSize: L.title_font_px_at_1080 * s, minSize: L.title_min_font_px_at_1080 * s,
-        maxWidth: cardW - 2 * pad, maxLines: L.title_max_lines,
+        maxWidth: cardCapW - 2 * pad, maxLines: L.title_max_lines,
       });
       let subFit = null;
       if (card.subline) {
         textWindow(shot, { text: card.subline, reveal: card.reveal, out: card.out }, 'card-subline');
         subFit = fitText(card.subline, {
           fontKey: 'garamond400i', startSize: L.subline_font_px_at_1080 * s, minSize: 26 * s,
-          maxWidth: cardW - 2 * pad, maxLines: 1,
+          maxWidth: cardCapW - 2 * pad, maxLines: 1,
         });
       }
+      const cardW = Math.min(cardCapW, Math.max(titleFit.width, subFit ? subFit.width : 0) + 2 * pad);
       const ruleH = 3 * s;
       const gap1 = 10 * s;
       const gap2 = 6 * s;
@@ -1221,11 +1260,33 @@ export function layoutShot(shot, env) {
       // the data crops the excerpt to centre the spoken lines, so a
       // z≈1.0 or off-centre DocPage is unrepresentable. The pivot
       // stays the view centre (zoom.cx/cy == the doc box centre).
+      //
+      // Format v2.0 (owner verdict on the finished E6, 2026-11-22):
+      // the -05 centre rule and the 1.5 zoom floor TOGETHER pushed
+      // the highlight band out of the frame — a band spanning ~86%
+      // of the frame width at base covers ~128% of it at z=1.5
+      // about the view centre, so on 8 of E6's 9 banded DocPages
+      // only 76–98% of the band was visible in the landed state
+      // and the highlighted lines ran off the left/right edges.
+      // For BANDED shots the landing now follows the BAND, not the
+      // page centre: (1) the view may shrink below the credit-only
+      // floor (bounded by the -06 start-size floors) until the
+      // whole band fits inside the frame's safe margins at the
+      // target zoom; (2) zoom.cx/cy record where the doc centre
+      // LANDS (the renderer's exact semantics) so the band's
+      // centre lands on the frame centre, clamped so the page's
+      // end coverage of the frame never regresses; (3) if the band
+      // still cannot fit at gates.docpage_band_fit_min_zoom, the
+      // shot is unrepresentable — the data must narrow the band
+      // or split the shot. The centre rule below now binds only
+      // band-less (focus) targets; check_render section A proves
+      // the band-in-frame property from this record on pixels.
       const GATE = LIMITS.gates;
-      const target = focus ?? (shot.props.band
-        ? { x0: shot.props.band.x0, y0: shot.props.band.y0, x1: shot.props.band.x1, y1: shot.props.band.y1 }
+      const bandProp = shot.props.band ?? null;
+      const target = focus ?? (bandProp
+        ? { x0: bandProp.x0, y0: bandProp.y0, x1: bandProp.x1, y1: bandProp.y1 }
         : null);
-      if (target) {
+      if (target && !bandProp) {
         const tcx = (target.x0 + target.x1) / 2;
         const tcy = (target.y0 + target.y1) / 2;
         if (Math.abs(tcx - 0.5) > GATE.docpage_target_center_tolerance
@@ -1285,8 +1346,68 @@ export function layoutShot(shot, env) {
         const fw = (target.x1 - target.x0) * dw;
         const fh = (target.y1 - target.y0) * dh;
         const zFill = Math.min((W * 0.94) / fw, (H * 0.86) / fh);
-        const z = Math.min(GATE.docpage_max_end_zoom, Math.max(GATE.docpage_min_end_zoom, zFill));
-        zoom = { z: round2(z), cx: round2(dx + dw / 2), cy: round2(dy + dh / 2), land_s: round2(landS) };
+        const zWant = Math.min(GATE.docpage_max_end_zoom, Math.max(GATE.docpage_min_end_zoom, zFill));
+        let z = zWant;
+        let landCx = dx + dw / 2;
+        let landCy = dy + dh / 2;
+        if (bandProp) {
+          // BANDED LANDING (format v2.0, flaw F1): the band must
+          // be FULLY inside the frame's safe margins in the landed
+          // state. The band's screen size at zoom z is its base
+          // size times z; if it cannot fit at the wanted zoom,
+          // shrink the view — bounded by the -06 start-size
+          // floors — until it can. The zoom itself may step below
+          // the 1.5 floor only down to
+          // gates.docpage_band_fit_min_zoom; below that the shot
+          // is unrepresentable and the data must change.
+          const mx = W * G.safe_margin_x_frac;
+          const mt = H * G.safe_margin_top_frac;
+          const mb = H * G.safe_margin_bottom_frac;
+          const bwFrac = bandProp.x1 - bandProp.x0;
+          const bhFrac = bandProp.y1 - bandProp.y0;
+          const bandFitZ = () => Math.min((W - 2 * mx) / (bwFrac * dw), (H - mt - mb) / (bhFrac * dh));
+          while (bandFitZ() < zWant) {
+            const nvs = Math.round(viewScale * 0.95 * 1000) / 1000;
+            const ndw = Math.min(maxW * nvs, maxH * nvs * viewAspect);
+            const ndh = ndw / viewAspect;
+            if (ndw < GATE.docpage_min_start_width_frac * W && ndh < GATE.docpage_min_start_height_frac * H) break;
+            viewScale = nvs;
+            dw = maxW * viewScale;
+            dh = dw / viewAspect;
+            if (dh > maxH * viewScale) { dh = maxH * viewScale; dw = dh * viewAspect; }
+            dx = (W - dw) / 2;
+            dy = (hasCaption ? H * 0.46 : H / 2) - dh / 2;
+          }
+          z = Math.min(zWant, bandFitZ());
+          if (z < GATE.docpage_band_fit_min_zoom) {
+            throw new LimitError(`${shot.shot_id}: DocPage highlight band (${round2(bwFrac * 100)}% x ${round2(bhFrac * 100)}% of the view) cannot fit inside the frame at the minimum band-fit zoom ${GATE.docpage_band_fit_min_zoom} — narrow the band to the spoken lines or split the shot`);
+          }
+          // Land the band's centre on the frame centre (zoom.cx/cy
+          // record where the doc centre LANDS — the renderer's
+          // exact semantics); clamp so the page's end coverage of
+          // the frame never regresses on an axis it covered.
+          const docCx = dx + dw / 2;
+          const docCy = dy + dh / 2;
+          const bcx = dx + ((bandProp.x0 + bandProp.x1) / 2) * dw;
+          const bcy = dy + ((bandProp.y0 + bandProp.y1) / 2) * dh;
+          landCx = W / 2 - z * (bcx - docCx);
+          landCy = H / 2 - z * (bcy - docCy);
+          const endW = dw * z;
+          const endH = dh * z;
+          if (endW >= W) landCx = Math.min(endW / 2, Math.max(W - endW / 2, landCx));
+          if (endH >= H) landCy = Math.min(endH / 2, Math.max(H - endH / 2, landCy));
+          // Prove the band end rect sits inside the safe margins
+          // after clamping; if coverage and band-fit conflict,
+          // the shot is unrepresentable as cropped.
+          const bx0 = landCx + z * ((dx + bandProp.x0 * dw) - docCx);
+          const bx1 = landCx + z * ((dx + bandProp.x1 * dw) - docCx);
+          const by0 = landCy + z * ((dy + bandProp.y0 * dh) - docCy);
+          const by1 = landCy + z * ((dy + bandProp.y1 * dh) - docCy);
+          if (bx0 < mx - 1 || bx1 > W - mx + 1 || by0 < mt - 1 || by1 > H - mb + 1) {
+            throw new LimitError(`${shot.shot_id}: DocPage band cannot be kept inside the frame while the page covers it — re-crop the excerpt so the spoken lines sit nearer the page centre`);
+          }
+        }
+        zoom = { z: round2(z), cx: round2(landCx), cy: round2(landCy), land_s: round2(landS) };
         // START / END SIZE FLOORS (iteration -06): the document
         // must open readable and land big — either dimension may
         // satisfy a floor, so a portrait page qualifies by height.
@@ -1343,7 +1464,16 @@ export function layoutShot(shot, env) {
     }
     case 'MapShot': {
       requireAsset(shot, 'MapShot');
-      elements.push({ id: `${shot.shot_id}:map`, shot_id: shot.shot_id, kind: 'map', bbox: full, frames: allFrames, plate: false });
+      // Format v2.0 (flaw F5): the map element carries its camera
+      // like every photo element, and the path element records its
+      // points in MAP space. The renderer draws the route INSIDE
+      // the same transformed layer as the map image, driven by
+      // this one record — before v2.0 the route was a sibling
+      // overlay in raw screen coordinates while the map slid and
+      // zoomed beneath it (the owner's "the line slides against
+      // the map"), and the manifest recorded neither the camera
+      // nor the points, so no gate could see the defect.
+      elements.push({ id: `${shot.shot_id}:map`, shot_id: shot.shot_id, kind: 'map', bbox: full, frames: allFrames, plate: false, camera: cameraFor(shot) });
       const label = shot.props.label;
       if (label) {
       const win = textWindow(shot, label, 'label');
@@ -1370,6 +1500,8 @@ export function layoutShot(shot, env) {
         elements.push({
           id: `${shot.shot_id}:path`, shot_id: shot.shot_id, kind: 'path', plate: false,
           bbox: full, frames: frames(env.fps, pw.reveal[0], pw.out),
+          points: shot.props.path.points.map((p) => [round2(p[0] * 10000) / 10000, round2(p[1] * 10000) / 10000]),
+          space: 'map',
         });
       }
       break;
@@ -1527,11 +1659,16 @@ export function layoutShot(shot, env) {
       if (!q) throw new LimitError(`${shot.shot_id}: QuoteCard requires props.quote`);
       if (q.text.length > L.quote_max_chars) throw new LimitError(`${shot.shot_id}: quote over ${L.quote_max_chars} chars`);
       const win = textWindow(shot, q, 'quote');
-      const blockW = W * L.block_width_frac;
+      // PLATE HUGS THE TEXT (format v2.0, flaw F2): the quote
+      // block used to be a fixed block_width_frac slab and the
+      // plate inherited the slack. Fit against the cap, then
+      // shrink the block to the widest fitted line.
+      const blockCapW = W * L.block_width_frac;
       const fit = fitText(q.text, {
         fontKey: 'garamond400i', startSize: L.quote_font_px_at_1080 * s, minSize: L.quote_min_font_px_at_1080 * s,
-        maxWidth: blockW, maxLines: 6,
+        maxWidth: blockCapW, maxLines: 6,
       });
+      const blockW = fit.width;
       let attrFit = null;
       let attrH = 0;
       if (shot.props.attribution) {
