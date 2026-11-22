@@ -1,0 +1,24 @@
+name: diagnosing_bugs
+title: Diagnosing bugs with a deterministic repro
+description: Diagnose a reported defect by reproducing it deterministically before hypothesizing and verifying the fix on the final artifact.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:abfaf386-f34f-42ca-a002-3721266678aa
+  - message:6dac6947-4282-4f4f-b3a9-e411bcd3b224
+  - message:d10ab399-2ac9-4a84-aff6-4fdf62d4bd5f
+  - message:5eee3330-9cfb-4abc-90c6-e6469b8c574c
+  - message:62f20210-86cd-4a75-8d57-625f1cc7d248
+  - message:01958402-b003-4b18-a328-2a01c6fe5f83
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the 30 day window after install, fixes claimed complete cite a deterministic red repro and fresh final-file verification, and no defect class repeats in a later delivery after a fix for that class was claimed complete.
+    window_days: 30
+  needs_review: false
+  rationale: 'The same shape recurred across 2026-11-21: E1 samples had audio only in the first 33 seconds while loudness was measured, E6 pilot black stretches were seen and dismissed as intentional, pilot music was inaudible to the owner despite gap RMS and a clean review, and pilot -04 DocPage zoom measured centred at 1.00 to 1.10 with no visible zoom. The owner then challenged the agent to analyse deeply and reach a simple repeatable path, and proposed a cold first-viewer review plus a fixed obvious-things checklist. The repo-review shortlist already named mattpocock diagnosing-bugs as the adaptation for this, no existing skill covers it by skill_search, and the inventory holds 0 custom skills, so a new managed skill is the change. Kit-side gates for the frozen format, music recipe, identity audit and word sync are not duplicated here. The deterministic repeated-handoff-suppression candidates were rejected as policy rollups with no failing behaviour and no skill mechanism, and the learn-taste shortlist item was not proposed because its owner go-ahead was still pending and its corrections already live in memory.'
+  review_after: 2026-12-21T16:47:35.748099+00:00
+  reviewed_at: 2026-11-21T16:47:35.748099+00:00
+  run_id: sirun_13a779d2935b46b38c8d563fb11e6d94

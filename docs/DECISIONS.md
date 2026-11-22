@@ -1097,3 +1097,15 @@ Scope and effect:
 - **Pilot.** Episode 6 is rebuilt under the frozen format as the pilot (three sample segments, prerelease test-e6-pilot-samples-20261121-01); its earlier full_render/final_package records stand as superseded history and are not erased.
 
 Relation to earlier entries: this supersedes the per-episode bespoke scene-design practice used for E1–E6 and the per-scene sound-design lever of 2026-11-20 (lever 1) for as long as the owner keeps SFX removed; the nine quality levers otherwise stand, now carried by the templates (heroes, motif, hook, music arc) instead of by per-episode code. The regression loop's root causes and the remedy are recorded as lesson L366.
+
+## 2026-11-22 — Skills archive in this repo: every custom skill also lives in `skills/`
+
+Source: owner direction in the main Muse on 2026-11-22 (Asia/Tehran). The owner asked whether everything is recorded in GitHub so a next agent could continue, and directed that a folder be created in GitHub holding the files of every skill in use, so the skills can be handed to a future agent even if his access to the current agent is ever cut off: whenever a skill is added to the agent or to the toolchain, it is placed in that folder too. The agent confirmed and executed the same day.
+
+Scope and effect:
+
+- **The folder.** A top-level `skills/` folder in this repo now holds a byte-for-byte copy of every custom skill in the agent's working set (`~/workspace/custom-skills/`): codebase-design, constraint-driven-development, diagnosing_bugs, doubt-driven-development, retro, tdd, verification-before-completion, writing-for-agents — each folder whole, including its `SOURCE.md` / `ADAPTATION.md` / `references/` / `scripts/` companions where present. `skills/README.md` carries the inventory, each skill's purpose and provenance, and the sync rule. The one file not archived is `diagnosing_bugs/.write-lock`, a zero-byte transient lock file of the local skill manager, not skill content.
+- **The sync rule (standing).** Whenever a skill is added to the agent's custom skills or to the toolchain, it is copied into `skills/` in the same change; a skill install is not complete until this copy exists. Edits to a skill are mirrored the same way. Product built-in skills are not copied: they ship with the product itself, so a future agent already has them.
+- **What this does not change.** MEMORY.md and the profile files (USER.md, IDENTITY.md, SOUL.md, AGENTS.md) remain agent-local by design and are not part of this change; the durable project record continues to live in this repo's docs, lessons and ledgers as before. No skill's content was modified by this change — the archive is a copy, not an edit.
+
+Relation to earlier entries: this extends the owner's GitHub-first experience-recording rule (2026-11-19) from lessons and decisions to the skill files themselves. It changes no rule text and no gate.
