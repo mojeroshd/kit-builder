@@ -161,12 +161,16 @@
         }
       ],
       "checks": {
+        "repair_log": "voice.md",
+        "repair_requests": 7,
         "synthesis_requests": 2
       },
       "date": "2026-11-20",
-      "recorded_by": "Agent (E1 samples fix run -02)",
+      "prev_digest": "0d4d2385a1cbf0bb482cb11467ae0aa95a1fc70ae02bab975493e4e02f4fdb6b",
+      "recorded_by": "claude-code (Opus) — E1 rebuild, coordinator-delegated voice run",
+      "sealed_on": "2026-11-22",
       "sha256": "aed252633002c64bb6ed252b6e413b9b811d34fbee16960f186082c3fccbae88"
     }
   },
-  "state_sha256": "9a1f539ef8c5e9b5cba1d43d49a35e97ee2ac0e231720f34f98c7f50160b4638"
+  "state_sha256": "ca38234ac481c73a9ad48f476501c9f8006f3eb1e3ef3ae6a526468684e1685c"
 }
