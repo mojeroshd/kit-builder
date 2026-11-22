@@ -1492,3 +1492,17 @@ against the claim ledger.
 | P5 | A | Gemini QC budget enforced in code; 429 = hard stop |
 | P6 | A | versioned private releases; never replace |
 | P7 | C | English language defaults built into the uploader |
+
+## Timing independence (audit 2026-11-22, item T)
+
+A note on what the timing checks do and do not prove. The frozen
+route derives every shot's timing from the narration's ASR word
+timings — an independent measurement of the delivered audio —
+never from the graphics layer's own declarations. The word-sync
+audit therefore compares two independent sources (ASR onsets vs
+rendered reveals). The circularity to avoid: a check that reads
+the shot list's declared timings and compares them against the
+same declarations rendered — such a check can only prove the
+renderer obeyed the data, not that the data matches the voice.
+Where a future check can only see declared timings, it must say
+so in its output rather than claim sync.
