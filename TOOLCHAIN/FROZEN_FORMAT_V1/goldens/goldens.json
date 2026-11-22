@@ -5,32 +5,32 @@
   "fps": 30,
   "frame": 150
  },
- "note": "Rendered from goldens/golden-props.json in the 06_FROZEN_PILOT host project (kit sync at render time recorded in goldens.json via kit_commit). Any template change must regenerate these and report tools/golden_diff.py output. Iteration -04 (format v1.3): DocPage golden now exercises props.crop (excerpt view) + a centred push-in — the zoom lands on the document's own centre by construction; the golden's band/focus are recorded in crop-view coordinates. Diff vs v1.2 goldens: DocPage 55.533% pixels changed (the excerpt replaces the full-page view); the other seven goldens are pixel-IDENTICAL (0.000%). Iteration -05 (format v1.4): the Remocn port adds ten chart-template goldens (MoneyFlow, BarChart, LineChart, WaterfallChart, SlopeChart, AreaCompare, ShareDonut, TimeBreakdown, UnitGrid, TimelineChart), rendered in a scratch copy of the pilot host so the E6 project stayed untouched; the eight v1.3 goldens re-rendered pixel-IDENTICAL (0.000%, golden_diff PASS over all 18) — QuoteCard unchanged, as decided in the audit. Iteration -05 (format v1.5): DocPage golden regenerated — the visible-zoom rule (end zoom clamped to 1.5–2.0, target centred) pushes the golden's excerpt to z=1.50 at the recorded frame; diff vs v1.4 registry: DocPage 15.606% pixels changed, the other 17 goldens pixel-IDENTICAL (0.000%) — NumberCard (final-value hold is a layout/validator rule, no geometry change), KineticStatement (zone defaults to the v1.4 centre geometry) and PhotoCard (anchor defaults to bottom) unchanged by design. Iteration -06 (format v1.6): DocPage golden regenerated — the push-in now lands at land_s=2.5s (frame 150 shows the LANDED state, not a mid-flight frame), the band is fully drawn over its widened draw window [1.2, 2.6], and the view is no longer shrunk by the end-state credit rule, so the page passes beneath the credit's plate. Diff vs v1.5 goldens: DocPage 56.482% pixels changed; all other 17 goldens pixel-identical (0.000%). Iteration -07 (format v1.7): five goldens regenerated for the owner-approved plate treatment (frosted text-backing plates + tightened padding) — G-KineticStatement (statement plate), G-PhotoFull and G-DocPage (caption plates), G-PhotoCard (card plate), G-NumberCard (value plate); the other 13 goldens are pixel-identical to v1.6 (all chart plates, the MapShot label plate and the QuoteCard plate are deliberately unchanged in this iteration). Iteration -08 (format v1.8): the image-layer grade (WARM UNIFIED, owner decision 2026-11-22) is baked into every golden asset at prep time (tools/bake_grade.py), so every golden WITH an image backing changed — PhotoFull 96.171%, MapShot 95.093%, DocPage 94.116%, PhotoCard 90.779%, KineticStatement 90.355%, NumberCard 53.028%, TimeBreakdown 18.128%, WaterfallChart 17.680%, ShareDonut 15.768%, MoneyFlow 14.228%, SlopeChart 13.072%, TimelineChart 13.070%, BarChart 12.954%, LineChart 6.135%, UnitGrid 6.116%, AreaCompare 6.029% (chart diffs are their photo backings only; the chart graphics are ungraded by construction). EndCard and QuoteCard carry no image backing and are PIXEL-IDENTICAL (0.000%) — the control proving the grade touches the image layer only. Each regeneration is a designed change: the adopted grade itself. Library v1.9 (2026-11-22, E6 full-render gate catches): the default backdrop camera rose to the library's own photo-motion floor (travel 0.16) and the grade bake went strip-wise (grain realization differs) — every image-backed golden regenerated as a designed change; EndCard and QuoteCard again pixel-identical (0.000%), the no-image-backing control. Format v2.0 (2026-11-22, owner's E6 flaw list): fourteen goldens regenerated for designed changes only — DocPage 31.939% (the banded landing: the zoom now lands on the highlight band and keeps it inside the frame), MapShot 45.503% (the route is drawn inside the map's transformed layer with a dark casing + 4px gold core, and the map rides the recorded camera instead of the legacy seed drift), PhotoCard 12.232% (the card plate hugs its text), QuoteCard 1.135% (the quote block hugs its widest line; the attribution re-anchors to the narrower block), and the ten chart goldens 0.253-0.507% (the credit now renders the data source from props.source instead of a free-text credit). NOT regenerated: PhotoFull, KineticStatement, NumberCard, EndCard — their layouts are unchanged in v2.0; their renders in this run differ only by the bake set's grain realization (bake_grade draws grain from one run-wide seeded stream, so a file's grain depends on the bake set — EndCard, with no image backing, is the 0.000% control). The first v2.0 golden pass also surfaced a latent scaffold defect: a chart's data-source credit is longer than the old free-text credits, and the chart caption row (AreaCompare, UnitGrid) ran into it — the scaffold now caps the caption width to clear the credit, the captionPlate construction; those two goldens were re-rendered after the fix and the golden manifest passes check_render section A clean.",
+ "note": "Rendered from goldens/golden-props.json in the 06_FROZEN_PILOT host project (kit sync at render time recorded in goldens.json via kit_commit). Any template change must regenerate these and report tools/golden_diff.py output. Iteration -04 (format v1.3): DocPage golden now exercises props.crop (excerpt view) + a centred push-in \u2014 the zoom lands on the document's own centre by construction; the golden's band/focus are recorded in crop-view coordinates. Diff vs v1.2 goldens: DocPage 55.533% pixels changed (the excerpt replaces the full-page view); the other seven goldens are pixel-IDENTICAL (0.000%). Iteration -05 (format v1.4): the Remocn port adds ten chart-template goldens (MoneyFlow, BarChart, LineChart, WaterfallChart, SlopeChart, AreaCompare, ShareDonut, TimeBreakdown, UnitGrid, TimelineChart), rendered in a scratch copy of the pilot host so the E6 project stayed untouched; the eight v1.3 goldens re-rendered pixel-IDENTICAL (0.000%, golden_diff PASS over all 18) \u2014 QuoteCard unchanged, as decided in the audit. Iteration -05 (format v1.5): DocPage golden regenerated \u2014 the visible-zoom rule (end zoom clamped to 1.5\u20132.0, target centred) pushes the golden's excerpt to z=1.50 at the recorded frame; diff vs v1.4 registry: DocPage 15.606% pixels changed, the other 17 goldens pixel-IDENTICAL (0.000%) \u2014 NumberCard (final-value hold is a layout/validator rule, no geometry change), KineticStatement (zone defaults to the v1.4 centre geometry) and PhotoCard (anchor defaults to bottom) unchanged by design. Iteration -06 (format v1.6): DocPage golden regenerated \u2014 the push-in now lands at land_s=2.5s (frame 150 shows the LANDED state, not a mid-flight frame), the band is fully drawn over its widened draw window [1.2, 2.6], and the view is no longer shrunk by the end-state credit rule, so the page passes beneath the credit's plate. Diff vs v1.5 goldens: DocPage 56.482% pixels changed; all other 17 goldens pixel-identical (0.000%). Iteration -07 (format v1.7): five goldens regenerated for the owner-approved plate treatment (frosted text-backing plates + tightened padding) \u2014 G-KineticStatement (statement plate), G-PhotoFull and G-DocPage (caption plates), G-PhotoCard (card plate), G-NumberCard (value plate); the other 13 goldens are pixel-identical to v1.6 (all chart plates, the MapShot label plate and the QuoteCard plate are deliberately unchanged in this iteration). Iteration -08 (format v1.8): the image-layer grade (WARM UNIFIED, owner decision 2026-11-22) is baked into every golden asset at prep time (tools/bake_grade.py), so every golden WITH an image backing changed \u2014 PhotoFull 96.171%, MapShot 95.093%, DocPage 94.116%, PhotoCard 90.779%, KineticStatement 90.355%, NumberCard 53.028%, TimeBreakdown 18.128%, WaterfallChart 17.680%, ShareDonut 15.768%, MoneyFlow 14.228%, SlopeChart 13.072%, TimelineChart 13.070%, BarChart 12.954%, LineChart 6.135%, UnitGrid 6.116%, AreaCompare 6.029% (chart diffs are their photo backings only; the chart graphics are ungraded by construction). EndCard and QuoteCard carry no image backing and are PIXEL-IDENTICAL (0.000%) \u2014 the control proving the grade touches the image layer only. Each regeneration is a designed change: the adopted grade itself. Library v1.9 (2026-11-22, E6 full-render gate catches): the default backdrop camera rose to the library's own photo-motion floor (travel 0.16) and the grade bake went strip-wise (grain realization differs) \u2014 every image-backed golden regenerated as a designed change; EndCard and QuoteCard again pixel-identical (0.000%), the no-image-backing control. Format v2.0 (2026-11-22, owner's E6 flaw list): fourteen goldens regenerated for designed changes only \u2014 DocPage 31.939% (the banded landing: the zoom now lands on the highlight band and keeps it inside the frame), MapShot 45.503% (the route is drawn inside the map's transformed layer with a dark casing + 4px gold core, and the map rides the recorded camera instead of the legacy seed drift), PhotoCard 12.232% (the card plate hugs its text), QuoteCard 1.135% (the quote block hugs its widest line; the attribution re-anchors to the narrower block), and the ten chart goldens 0.253-0.507% (the credit now renders the data source from props.source instead of a free-text credit). NOT regenerated: PhotoFull, KineticStatement, NumberCard, EndCard \u2014 their layouts are unchanged in v2.0; their renders in this run differ only by the bake set's grain realization (bake_grade draws grain from one run-wide seeded stream, so a file's grain depends on the bake set \u2014 EndCard, with no image backing, is the 0.000% control). The first v2.0 golden pass also surfaced a latent scaffold defect: a chart's data-source credit is longer than the old free-text credits, and the chart caption row (AreaCompare, UnitGrid) ran into it \u2014 the scaffold now caps the caption width to clear the credit, the captionPlate construction; those two goldens were re-rendered after the fix and the golden manifest passes check_render section A clean. Render-speed build (2026-11-22): all 18 goldens re-rendered after bake_grade moved to per-file grain seeding \u2014 pixel movement vs the v2.0 registry is the designed grain canonicalization only (golden_diff: full-photo goldens 5.7\u20137.9% of pixels at mean delta 3.4\u20133.9; charts \u22640.008% at mean \u22640.7; G-EndCard and G-QuoteCard pixel-identical). Goldens are now bake-set-independent.",
  "files": {
   "G-PhotoFull.png": {
    "shot_id": "G-PhotoFull",
    "template": "PhotoFull",
-   "sha256": "694d545de3d85b527f41f776b78be7b45dca74cec2b97da00e769e29d955a2b0"
+   "sha256": "8936767cec4dec2902ce393560bc7c25fd18e4da3917ac717897e0fc7449cfdc"
   },
   "G-PhotoCard.png": {
    "shot_id": "G-PhotoCard",
    "template": "PhotoCard",
-   "sha256": "d87da741bd613d8cf0afebd96a81144ee21062725fc9471721f9f65493d449f6"
+   "sha256": "3517e7ae470b8754be246b2092c50f7c66534d1575aca3b8685b9a505e8cda8e"
   },
   "G-DocPage.png": {
    "shot_id": "G-DocPage",
    "template": "DocPage",
-   "sha256": "77625786e1aad837cc4bd364629c57fb5d6b05405cc3811688821cfe43e88f58"
+   "sha256": "fbb8be0cfd9b96fde848f6903a8d8d378c27ef8d096776e70092b10288cc235f"
   },
   "G-MapShot.png": {
    "shot_id": "G-MapShot",
    "template": "MapShot",
-   "sha256": "23708c2f1c919f0a355654837bfe3995e2d55bb39f3c8ad6688ef2226ea35f73"
+   "sha256": "0914f2e73efe8d212f7c8fb93969112e57ea0307fc1f7ef14e24db62aacd68e3"
   },
   "G-NumberCard.png": {
    "shot_id": "G-NumberCard",
    "template": "NumberCard",
-   "sha256": "a7d0a1e79185f32b9819bda0d99eb5538e3c6787eed341c1d8d637d369f80100"
+   "sha256": "05f302bafd6e1f68c0ec21147314cd882e4b69663df198bfd48ddbcf0810f65a"
   },
   "G-QuoteCard.png": {
    "shot_id": "G-QuoteCard",
@@ -40,7 +40,7 @@
   "G-KineticStatement.png": {
    "shot_id": "G-KineticStatement",
    "template": "KineticStatement",
-   "sha256": "6ab1bfb67e5b76e35eec3da6ca5ec881965d8bdfdf37fc4a86a69746f4ecc472"
+   "sha256": "7c865a21860e9d2fb473a09986fc6cca36bfbdd715f30752c0937239b00f6a48"
   },
   "G-EndCard.png": {
    "shot_id": "G-EndCard",
@@ -50,53 +50,53 @@
   "G-MoneyFlow.png": {
    "shot_id": "G-MoneyFlow",
    "template": "MoneyFlow",
-   "sha256": "c6bf31c400eb3a187892f0eab60666eba459c736bf94c99d06f62d6d8e5b3b20"
+   "sha256": "67cfb2167905bb42ee8b6d650a6ab899d06005a6b873c7c28fb02fe5e6860539"
   },
   "G-BarChart.png": {
    "shot_id": "G-BarChart",
    "template": "BarChart",
-   "sha256": "e9ad1256621f1bcf70fdb4e474922b1589a9930fc6f3f7440ce8b3ea7757eceb"
+   "sha256": "e273c991b900e10b14a10417f866cd47dc983d82a39a22b4053668e5178fa1b9"
   },
   "G-LineChart.png": {
    "shot_id": "G-LineChart",
    "template": "LineChart",
-   "sha256": "d1adc99c96a827126623f4d34cb1fa46f2705ec9a3a6efcd385a20f8dddaa518"
+   "sha256": "aff6d310fc83d86243f831102f2cabfb1ce2f09a0e81bc51b049da5c064a252c"
   },
   "G-WaterfallChart.png": {
    "shot_id": "G-WaterfallChart",
    "template": "WaterfallChart",
-   "sha256": "d995b670d05724b2d0a79faab0fd8b891d1414509874de7050c489804d5de196"
+   "sha256": "9403fd62279faab1d22c50fc6b96e2da54cd8f3771b035c40159c80ceffc8687"
   },
   "G-SlopeChart.png": {
    "shot_id": "G-SlopeChart",
    "template": "SlopeChart",
-   "sha256": "b3bb76f87ec20a050068c07e5c25cdb07a2aef537ca08e3a56bd325863dd3146"
+   "sha256": "d26a7a3d12401008d6064ffe765b3d69dc11a7aaa050e21786a58a7211552ad1"
   },
   "G-AreaCompare.png": {
    "shot_id": "G-AreaCompare",
    "template": "AreaCompare",
-   "sha256": "6bdc936de7103a462e6846c4a881d151371fac4017c78a48c4cc4b9bd55e800e"
+   "sha256": "d3393b1879d7ae91b2fe89ca1c7abd92645203a18832e46f525f8dc199bda4ee"
   },
   "G-ShareDonut.png": {
    "shot_id": "G-ShareDonut",
    "template": "ShareDonut",
-   "sha256": "be54efc844f7ed91665bd4d39eda98a780dbc35316371be5db3eadb1b5ea947a"
+   "sha256": "e5867d7bb6ea6e21f3a1e21fc595ac93734ed5ca6bebb7caa21e713a021e0b60"
   },
   "G-TimeBreakdown.png": {
    "shot_id": "G-TimeBreakdown",
    "template": "TimeBreakdown",
-   "sha256": "b440dfb63d4f75a8af9f7444ef5e9884fb7c76aab816b8843da9623bbf996e42"
+   "sha256": "0102fa91f11e4a2fc12ed4ec0f5626ba11a455c7b9121cf79a842cb4420f4759"
   },
   "G-UnitGrid.png": {
    "shot_id": "G-UnitGrid",
    "template": "UnitGrid",
-   "sha256": "e2c9b3fe21a32a78878581bd5cadd7405ccb38688ae4289da9333665fca86e6b"
+   "sha256": "9ebdf2e2b122c2450058e1e5953b6a75976a33f45fe1bec7be276d5180f8108c"
   },
   "G-TimelineChart.png": {
    "shot_id": "G-TimelineChart",
    "template": "TimelineChart",
-   "sha256": "049ad8f701d1ab0ff4270ef41cc70c36b0946877ce1b8aaca83d119c3374f004"
+   "sha256": "10168696917af59e1fad39f405773c394186dbfbe63abc0df9e8ca9297ad40f7"
   }
  },
- "kit_commit": "27d7c2e"
+ "kit_commit": "8ef8ab0"
 }
