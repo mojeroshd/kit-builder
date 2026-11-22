@@ -1,6 +1,7 @@
 {
   "episode": "e6-wildcat",
   "schema": "timeledger.episode-state.v1",
+  "stage_rules": "stage-rules.v1",
   "stages": {
     "comparison": {
       "artifact": "comparison.md",
@@ -22,9 +23,60 @@
     },
     "scene_sample": {
       "artifact": "scene-sample-record.json",
-      "date": "2026-11-21",
-      "recorded_by": "Agent (E6 pilot iteration -06, owner verdict fixes)",
-      "sha256": "e68e08d341562e15dbacc1e5ec035e0552ea854801ce3165f6e775ff87c29b08"
+      "attestations": [
+        {
+          "rule": "D1",
+          "status": "done"
+        },
+        {
+          "rule": "D2",
+          "status": "done"
+        },
+        {
+          "rule": "D3",
+          "status": "done"
+        },
+        {
+          "rule": "D4",
+          "status": "done"
+        },
+        {
+          "rule": "D5",
+          "status": "done"
+        },
+        {
+          "rule": "D6",
+          "status": "done"
+        },
+        {
+          "rule": "D7",
+          "status": "done"
+        },
+        {
+          "rule": "D8",
+          "status": "done"
+        },
+        {
+          "rule": "D9",
+          "status": "done"
+        },
+        {
+          "rule": "D10",
+          "status": "done"
+        },
+        {
+          "rule": "D11",
+          "status": "done"
+        },
+        {
+          "reason": "Frozen Format pilot iteration -07: samples follow the established E6 pilot segment pattern (the same three segments, 80.20 s at 960x540) rather than three 20-second beginning/middle/end samples; the complete 92-shot episode set is staged as data against the frozen library and the full gate suite (validator, word-sync, check_render appearance/highlight/black-screen proofs, DocPage readability, final gates, small-speaker, negative tests, golden diff) was run on the delivered file before review.",
+          "rule": "D12",
+          "status": "na"
+        }
+      ],
+      "date": "2026-11-22",
+      "recorded_by": "Agent (E6 pilot iteration -07, owner-approved plate treatment + period asset fixes)",
+      "sha256": "01d4b136d24f22963d59cc6f921c75861e19f15c2e3996bb336ac2665aee1da9"
     },
     "text_lock": {
       "artifact": "narration.md",
@@ -45,5 +97,5 @@
       "sha256": "48d93fe1dd94cc1f0bd00717456289c04b2d3be8f448992125c65587a78d678d"
     }
   },
-  "state_sha256": "d4731a6d2b9878a3303f2fbbcc9a2c9958b9361c841a400e193fa95ea7889761"
+  "state_sha256": "ffdcda9174a0a26f62ee0538a882550a6cb28825b8b22df14f7db0cea0cd913d"
 }
