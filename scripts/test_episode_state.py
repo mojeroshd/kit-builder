@@ -524,15 +524,31 @@ class RealRecordsUnchanged(EpisodeStateFixture):
             self.assertEqual(E.verify_previous(state, transition),
                              E.PREVIOUS[transition])
 
-    def test_real_markerless_e6_record_unchanged(self):
+    def test_real_e6_record_current_baseline(self):
+        # Re-pinned 2026-11-22 (audit-fix build): the old test's
+        # premise — E6's record is markerless — was falsified when
+        # the E6 pilot/file closure sealed scene_sample and
+        # full_render under the stage-rules system. The record's
+        # current baseline: rules-bound, every stage rule-clean,
+        # the early transitions open, and the two media-bound
+        # stages carrying byte_source prereleases (their gitignored
+        # MP4s are absent on a fresh checkout by design).
         state = (ROOT / 'docs/ledger/task/e6-wildcat/episode-state.json')
         record = E.load(state)
-        self.assertNotIn('stage_rules', record)
+        self.assertEqual(record.get('stage_rules'), E.RULES_MARKER)
         for stage in E.STAGES:
-            self.assertEqual(E.stage_rule_errors(record, stage), [])
-        for transition in E.TRANSITIONS:
+            self.assertEqual(E.stage_rule_errors(record, stage), [],
+                             stage)
+        for transition in ('text_lock', 'voice', 'scene_sample'):
             self.assertEqual(E.verify_previous(state, transition),
                              E.PREVIOUS[transition])
+        if not (state.parent / 'e6-full.mp4').is_file():
+            self.assertEqual(E.status(state)['scene_sample'],
+                             'in-release')
+            self.assertEqual(E.status(state)['full_render'],
+                             'in-release')
+            with self.assertRaisesRegex(ValueError, 'byte_source'):
+                E.verify_previous(state, 'final_package')
 
 
 class ColdReviewGate(EpisodeStateFixture):
