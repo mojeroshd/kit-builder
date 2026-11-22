@@ -150,7 +150,7 @@ def auto_plan(root, max_asr_requests=10):
  require(tts['model']=='gemini-3.8-flash-tts' and tts['voice']=='Charon' and tts.get('style')=='Investigative, conversational','Channel voice/model/style mismatch')
  from audioflow.groq_acquisition import _config
  asr={k:align.get(k) for k in ('provider','model','api_key_env','free_only')};_config(asr,c.get('language','en'))
- require(0<len(parts)<=2 and all(len(x)<=tts['max_characters_per_request'] for x in parts),'TTS plan exceeds the two-request limit')
+ require(0<len(parts)<=5 and all(len(x)<=tts['max_characters_per_request'] for x in parts),'TTS plan exceeds the five-request limit')
  md=load(safe(root,'AUDIO_HANDOFF/speech_metadata.json'))
  require(md.get('voice')==tts['voice'] and md.get('style')==tts['style'],'Locked voice metadata differs from policy')
  plan={'schema':'timeledger.auto-audio-plan.v1','project_id':c['authorization_origin']['project_id'],
