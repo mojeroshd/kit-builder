@@ -182,7 +182,7 @@
       "value_max_chars": 10
     }
   },
-  "version": "1.7",
+  "version": "1.8",
   "gates": {
     "first_reveal_max_offset_s": 0.5,
     "count_min_window_s": 1.2,
@@ -216,5 +216,64 @@
     "max_focal_text_per_shot": 2,
     "static_first_min_complete_s": 0.3,
     "_note": "diagram-design layout-budget adapted (2026-11-21 steer): split-don't-cram; focal = text elements excluding credit; static-first = every shot must have an instant where all its text is fully revealed together for >= static_first_min_complete_s (the final frame is complete with motion removed)."
+  },
+  "grade": {
+    "_note": "Pilot iteration -08 (2026-11-22): the image-layer grade, adopted from the grade test's V3 WARM UNIFIED (owner decision 2026-11-22; Duck + ChatGPT + Gemini + coordinator unanimous for V3). Applied by tools/bake_grade.py at asset-prep time — NEVER at render time and NEVER to graphics/charts/typography (image layer only). Calibration conditions folded in: black endpoint luminance ~6.6% (Duck: lift 6-8%, never >=12%; ChatGPT: the test bake's deepest shadows went muddy, lift slightly); white endpoint luminance ~92.9% (Duck: cream ceiling 92-94%); documents are the lightest class, near-neutral endpoints and the highest saturation retention (Duck: documents least-treated); nothing warmer or more saturated than the test bake (ChatGPT + Gemini). Gold never sits bare on cream — the plate rule (text over images always plated) already covers it.",
+    "endpoints": {
+      "black": [
+        20,
+        16,
+        12
+      ],
+      "white": [
+        242,
+        236,
+        226
+      ]
+    },
+    "classes": {
+      "document": {
+        "retain": 0.9,
+        "grain_sigma": 1.5,
+        "endpoints": {
+          "black": [
+            16,
+            15,
+            14
+          ],
+          "white": [
+            238,
+            236,
+            232
+          ]
+        }
+      },
+      "map": {
+        "retain": 0.85,
+        "grain_sigma": 1.5,
+        "endpoints": {
+          "black": [
+            16,
+            15,
+            14
+          ],
+          "white": [
+            238,
+            236,
+            232
+          ]
+        }
+      },
+      "coin": {
+        "retain": 0.4,
+        "grain_sigma": 4.0
+      },
+      "photo": {
+        "retain": 0.25,
+        "grain_sigma": 5.0
+      }
+    },
+    "default_class": "photo",
+    "seed": 20261122
   }
 }
