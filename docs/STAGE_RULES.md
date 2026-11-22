@@ -16,7 +16,16 @@ How enforcement works:
   `TOOLCHAIN/SYSTEM/scripts/python/episode_state.py`).
 - `[attestation]` — not machine-checkable; the stage record must carry one
   attestation line per rule (`done`, or `na` with a reason), and the gate
-  fails closed on a missing, extra or unexplained line.
+  fails closed on a missing, extra or unexplained line. An attestation is
+  a declaration by the recorder that the rule was satisfied — declared,
+  not checked; the gate verifies its presence and shape only, never the
+  underlying fact (audit 2026-11-22, finding 1).
+- An `na` attestation is invalid for D6 and D12 — rules that state a
+  count, a duration or a measurement — on entries dated on or after
+  2026-11-23: such a rule can only be `done`, or `waived` on a register
+  row. The E1 (2026-11-21) and E6 (2026-11-22) scene_sample D12 `na`
+  entries are grandfathered as the documented old practice (audit
+  2026-11-22, item M).
 - Records created before 2026-11-20 carry no stage-rules marker and are
   grandfathered: their stages verify on existence and integrity only.
 - Rule ids (T, M, X, V, D, F, P) are local to this file and exist so the
@@ -67,7 +76,7 @@ it unblocks.
 
 ## Voice (state stage: voice)
 
-- V1 — Synthesize the locked narration in at most five planned main synthesis requests — the narration may be generated in up to 5 pieces split at real breath points (the record's `checks.synthesis_requests`: the main-take count, present and ≤ 5); never retry automatically. Count repairs separately in `checks.repair_requests` (present, ≥ 0): a repair is the WHOLE-PIECE regeneration of a piece carrying an acoustically proven defect — word/sentence splices are retired (owner ruling, 2026-11-22); when it is above 0, the record must carry `checks.repair_log` referencing the voice record file where each repair is logged with its defect proof and post-repair verification. [machine] Source: docs/RULES.md [K06]; docs/CHANNEL.md; docs/DECISIONS.md, 2026-11-22 (voice method amendment — supersedes the 2026-11-19 two-request plan and the 2026-11-20 splice counting in this line); TOOLCHAIN/RULES/owner-audio.md.
+- V1 — Synthesize the locked narration in at most five planned main synthesis requests — the narration may be generated in up to 5 pieces split at real breath points (the record's `checks.synthesis_requests`: the main-take count, present and ≤ 5; the machine count check binds voice entries dated on or after 2026-11-21 — earlier entries ran under the methods their own voice records document); never retry automatically. Count repairs separately in `checks.repair_requests` (present, ≥ 0): a repair is the WHOLE-PIECE regeneration of a piece carrying an acoustically proven defect — word/sentence splices are retired (owner ruling, 2026-11-22); when it is above 0, the record must carry `checks.repair_log` referencing the voice record file where each repair is logged with its defect proof and post-repair verification. [machine] Source: docs/RULES.md [K06]; docs/CHANNEL.md; docs/DECISIONS.md, 2026-11-22 (voice method amendment — supersedes the 2026-11-19 two-request plan and the 2026-11-20 splice counting in this line); TOOLCHAIN/RULES/owner-audio.md.
 - V2 — Deliver the whole episode in one flat, consistent voice style (a single style, or none); never vary style per section; allow only minimal inline bracket tags on individual words or sentences. [attestation] Source: docs/DECISIONS.md, 2026-11-20 (voice direction reversed); docs/LESSONS.md, L359.
 - V3 — Use Gemini TTS with the channel voice (Charon) and `groq_whisper` alignment as the default route; use owner-manual audio only as an explicit alternative, never as an automatic fallback. [attestation] Source: docs/RULES.md [K07]; TOOLCHAIN/RULES/owner-audio.md.
 - V4 — Bind the audio plan to the Text Lock receipt and to the request caps in code before any synthesis runs. [attestation] Source: docs/RULES.md [K06].
@@ -89,7 +98,7 @@ it unblocks.
 - D10 — Score the music to the story's tension arc from a written beat plan; never run one flat bed under the whole episode. [attestation] Source: docs/DECISIONS.md, 2026-11-20 (lever 13).
 - D11 — Open cold on the strongest moment or question inside the first 30 seconds, and keep every frame moving: animate data and concepts instead of showing static tables or stills where motion can carry them. [attestation] Source: docs/DECISIONS.md, 2026-11-20 (levers 1–9).
 - D12 — Stage the complete episode set once at sample time and run the full stage test set before the samples are reviewed; render three 20-second samples (beginning, middle, end) at 960x540 plus 1080p stills for text readability. [attestation] Source: docs/RUNBOOK.md (sample-time full-set staging); docs/CHANNEL.md (operations).
-- D13 — Deliver the samples to the owner only with a recorded cold review of the exact delivered file: the stage entry carries `cold_review` {`file_sha256` equal to the stage artifact's recorded SHA-256, `routes`, `triage_ref`}; the Gemini web route is mandatory, the ChatGPT web route is required when that route is available, and the coordinator's triage of every finding (accepted / rejected-with-evidence / sample-context) is recorded with the stage record; a re-render invalidates the review. Applies to stage entries dated on or after 2026-11-22. [machine] Source: docs/DECISIONS.md, 2026-11-22 (cold-review gate); the cold-review skill.
+- D13 — Deliver the samples to the owner only with a recorded cold review of the exact delivered file: the stage entry carries `cold_review` {`file_sha256` equal to the stage artifact's recorded SHA-256, `routes`, `triage_ref`}; the Gemini web route is mandatory, the ChatGPT web route is required when that route is available, and the coordinator's triage of every finding (accepted / rejected-with-evidence / sample-context) is recorded with the stage record; a re-render invalidates the review. The `triage_ref` must resolve to the real structured triage file, and entries sealed by the current tooling also store its SHA-256 as `triage_sha256` (audit 2026-11-22, item H). Applies to stage entries dated on or after 2026-11-22. [machine] Source: docs/DECISIONS.md, 2026-11-22 (cold-review gate); the cold-review skill.
 
 ## Full render (state stage: full_render)
 
@@ -99,7 +108,7 @@ it unblocks.
 - F4 — Deliver the accepted bytes without re-encoding; keep the render deterministic. [attestation] Source: docs/RULES.md [S29]; docs/CHANNEL.md.
 - F5 — Keep the lean-path check list closed: add no check without the owner's explicit approval. [attestation] Source: docs/RULES.md [S50].
 - F6 — Review the moving video against the full channel rubric and the machine QC, and record that review; stills alone never pass this stage. [attestation] Source: docs/RULES.md [A15]; docs/RULES.md [S29].
-- F7 — Deliver the full render to the owner only with a recorded cold review of the exact delivered file: the stage entry carries `cold_review` {`file_sha256` equal to the stage artifact's recorded SHA-256, `routes`, `triage_ref`}; the Gemini web route is mandatory, the ChatGPT web route is required when that route is available, and the coordinator's triage of every finding (accepted / rejected-with-evidence / sample-context) is recorded with the stage record; a re-render invalidates the review. Applies to stage entries dated on or after 2026-11-22. [machine] Source: docs/DECISIONS.md, 2026-11-22 (cold-review gate); the cold-review skill.
+- F7 — Deliver the full render to the owner only with a recorded cold review of the exact delivered file: the stage entry carries `cold_review` {`file_sha256` equal to the stage artifact's recorded SHA-256, `routes`, `triage_ref`}; the Gemini web route is mandatory, the ChatGPT web route is required when that route is available, and the coordinator's triage of every finding (accepted / rejected-with-evidence / sample-context) is recorded with the stage record; a re-render invalidates the review. The `triage_ref` must resolve to the real structured triage file, and entries sealed by the current tooling also store its SHA-256 as `triage_sha256` (audit 2026-11-22, item H). Applies to stage entries dated on or after 2026-11-22. [machine] Source: docs/DECISIONS.md, 2026-11-22 (cold-review gate); the cold-review skill.
 
 ## Publication (state stage: final_package)
 

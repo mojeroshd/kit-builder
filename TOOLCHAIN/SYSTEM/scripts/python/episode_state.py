@@ -12,13 +12,37 @@ the previous stage before running:
     final_package requires full_render
 
 Gates check existence and integrity of evidence only, never
-quality. Discovery walks up from a starting path; when no record
-exists the episode predates the system and gates stay inactive
-(kit AGENTS.md forbids presenting off-pipeline work for new
-episodes). Canonical form: the record without ``state_sha256``,
+quality. Discovery walks up from a starting path. When no record
+exists nearby, the gate fails closed (audit 2026-11-22, finding
+2): the only inactive case left is a pre-system episode whose
+directory carries an explicit legacy marker
+(``legacy-no-record.json`` with the episode name and the reason
+no record exists) — an unmarked absence is an error, never a
+silent pass. Canonical form: the record without ``state_sha256``,
 JSON with sorted keys, two-space indent, UTF-8, trailing newline;
 ``state_sha256`` is the SHA-256 of that encoding. Artifact paths
 are relative to the record's directory and must stay inside it.
+
+Chain binding (audit 2026-11-22, finding 4): every entry sealed
+by this tooling carries ``sealed_on`` (the calendar date the
+entry was actually sealed, distinct from the stage's own
+``date``) and ``prev_digest`` (the SHA-256 of the previous
+stage entry exactly as stored, or None for the first recorded
+stage). Verification recomputes the chain for every entry that
+carries ``sealed_on``; entries sealed before the mechanism
+existed carry neither field and verify exactly as before.
+A stage's ``date`` may not precede the previous stage's date
+or lie in the future, so a preserved historical date on a
+re-sealed entry is always exposed by its ``sealed_on``.
+
+Byte source (audit 2026-11-22, E6 closure): a stage artifact
+may be a large media file kept out of git (gitignored MP4s).
+Such an entry may carry ``byte_source`` naming where the sealed
+bytes live (a GitHub prerelease repo/tag/asset). The binding
+intent is unchanged — whenever the bytes are present their hash
+is checked — but an absent artifact with a recorded byte source
+reports as ``in-release`` instead of a bare STALE, and gate
+errors name the source to fetch the bytes from.
 
 Stage rules (owner decision, 2026-11-20): a record created by this
 tooling carries the top-level marker ``stage_rules`` and is
@@ -74,7 +98,30 @@ invalidates the review), routes must include ``gemini-web`` (the
 mandatory sound+vision route), and triage_ref must reference the
 recorded triage of every finding. Entries dated before the cutoff
 verify exactly as before, as do markerless legacy records.
+
+Triage receipt (audit 2026-11-22, item H): the triage_ref must
+resolve to a real file (relative to the record's directory, or
+to the repository root) holding a structured triage — per-finding
+verdicts, mechanically recognisable by its ACCEPTED / REJECTED
+lines. An entry sealed by the current tooling (it carries
+``sealed_on``) must also store ``triage_sha256``, the SHA-256 of
+that exact file, inside cold_review. When a stage artifact is
+itself a JSON manifest that declares the delivered media's hash,
+file_sha256 must equal that media hash, not the manifest's own
+(audit finding 6).
+
+Text-lock evidence (audit 2026-11-22, findings 7/14): a
+text_lock entry dated on or after ``EVIDENCE_FROM`` must bind
+its evidence files in ``evidence`` — the independent review
+sheet and the claim ledger, each by path and SHA-256, plus the
+reviewer's identity — and verification checks those files exist
+and still match. Rule X5 is additionally machine-checked at
+verify time: every verbatim quotation in the narration must
+appear in the packet's source-side corpus (sources/, transcripts/,
+source-map.md, the claim ledger, the research brief — never the
+review sheet or the comparison, which quote the script itself).
 """
+import re
 import hashlib
 import json
 import os
@@ -97,7 +144,36 @@ RULES_MARKER = 'stage-rules.v1'
 # a waiver at all (owner decision, 2026-11-22).
 LEGACY_CUTOFF = '2026-11-20'
 REGISTER_ENV = 'EPISODE_STATE_EXCEPTIONS_REGISTER'
-MAX_SYNTHESIS_REQUESTS = 2
+# The marker file that alone keeps a record-less episode's gates
+# inactive (audit 2026-11-22, finding 2): a JSON object with the
+# episode name and the reason no state record exists.
+LEGACY_MARKER = 'legacy-no-record.json'
+# Voice cap (owner amendment, 2026-11-22): at most five planned
+# main synthesis requests (pieces split at real breath points);
+# proven-defect repairs are whole-piece regenerations counted
+# separately in checks.repair_requests.
+MAX_SYNTHESIS_REQUESTS = 5
+# Machine-check binding dates, the RULE_EFFECTIVE_DATES pattern
+# applied to the machine checks: the [K06] count check binds
+# voice entries dated on or after this date. E6's voice entry
+# (2026-11-20) ran under the per-section pipeline method its
+# voice.md documents — ten section takes for the shipped flat
+# master — before the record-field cap was consolidated; its
+# truthful counts stay recorded as data (docs/DECISIONS.md,
+# 2026-11-22 audit-fix entry).
+MACHINE_RULE_EFFECTIVE_DATES = {('voice', 'V1'): '2026-11-21'}
+# An 'na' attestation is invalid for rules whose subject is a
+# count, a duration or a measurement (audit 2026-11-22, item M):
+# D6 (text-hold seconds) and D12 (sample count, durations,
+# resolution). The ban binds entries dated on or after
+# NA_FORBIDDEN_FROM; the E1 (2026-11-21) and E6 (2026-11-22)
+# scene_sample D12 'na' entries are the documented grandfathered
+# examples of the old practice.
+NA_FORBIDDEN_RULES = frozenset({'D6', 'D12'})
+NA_FORBIDDEN_FROM = '2026-11-23'
+# Text-lock entries dated on or after this date must bind their
+# evidence files (review sheet + claim ledger) by hash.
+EVIDENCE_FROM = '2026-11-23'
 # The cold-review gate applies to scene_sample / full_render
 # entries dated on or after this date (owner decision, 2026-11-22);
 # earlier entries verify exactly as before.
@@ -154,6 +230,92 @@ def _encode(d):
 def _seal(record):
     return _digest(_encode({k: v for k, v in record.items()
                              if k != 'state_sha256'}))
+
+
+def _entry_digest(entry):
+    """The chain digest of one stage entry exactly as stored."""
+    return _digest(_encode(entry))
+
+
+def _machine_rule_binds(stage, rule, entry_date):
+    """Whether a machine check binds a stage entry of `entry_date`.
+
+    Same pattern as _rule_binds: a check listed in
+    MACHINE_RULE_EFFECTIVE_DATES binds only entries dated on or
+    after its adoption; an unparseable entry date fails closed.
+    """
+    since = MACHINE_RULE_EFFECTIVE_DATES.get((stage, rule))
+    if since is None:
+        return True
+    if entry_date is None:
+        return True
+    return entry_date >= _parse_date(since)
+
+
+def _chain_errors(record):
+    """Predecessor-digest violations across the recorded chain.
+
+    Only entries carrying ``sealed_on`` are chain-bound (they were
+    sealed by tooling that writes ``prev_digest``); older entries
+    are skipped over, so a new entry chains to the last entry
+    actually recorded before it, whatever its age.
+    """
+    errors = []
+    stages = record.get('stages', {})
+    prev_entry = None
+    for stage in STAGES:
+        entry = stages.get(stage)
+        if not isinstance(entry, dict):
+            continue
+        if 'sealed_on' in entry:
+            want = (_entry_digest(prev_entry)
+                    if prev_entry is not None else None)
+            if entry.get('prev_digest') != want:
+                errors.append(
+                    "stage '" + stage + "' breaks the record chain: its "
+                    'prev_digest does not match the preceding stage entry '
+                    'as stored (audit 2026-11-22, finding 4)')
+        prev_entry = entry
+    return errors
+
+
+def _byte_source_note(entry):
+    """A human pointer to the sealed bytes of an absent artifact."""
+    src = entry.get('byte_source') if isinstance(entry, dict) else None
+    if not isinstance(src, dict):
+        return ''
+    parts = [str(src.get(k)) for k in ('repo', 'tag', 'asset')
+             if src.get(k)]
+    return ('; the sealed bytes are recorded as byte_source (' +
+            ', '.join(parts) + ') — fetch them there to verify')
+
+
+def _json_media(base, entry):
+    """Media declared by a JSON stage artifact, if any.
+
+    Returns (media_sha256, media_relpath_or_None) when the artifact
+    is a JSON manifest declaring the delivered media's hash (a
+    top-level ``file_sha256``/``media_sha256``, or a ``deliverable``
+    object's ``sha256``), else (None, None).
+    """
+    rel = entry.get('artifact') if isinstance(entry, dict) else None
+    if not isinstance(rel, str) or not rel.endswith('.json'):
+        return None, None
+    try:
+        data = json.loads(_artifact_path(base, rel).read_text(
+            encoding='utf-8'))
+    except (OSError, ValueError):
+        return None, None
+    if not isinstance(data, dict):
+        return None, None
+    media = data.get('file_sha256') or data.get('media_sha256')
+    media_file = data.get('media_file') or data.get('file')
+    if media is None and isinstance(data.get('deliverable'), dict):
+        media = data['deliverable'].get('sha256')
+        media_file = data['deliverable'].get('file') or media_file
+    if not isinstance(media, str):
+        return None, None
+    return media, media_file if isinstance(media_file, str) else None
 
 
 def load(path):
@@ -260,8 +422,33 @@ def _load_register():
     return by_id, errors
 
 
-def _waiver_errors(stage, rule, item, entry):
-    """A 'waived' attestation stands only on a matching register row."""
+def _record_relpath(record_path):
+    """The record's path relative to the repository root, or None.
+
+    The register's rows name records by their repository-relative
+    path; the root is where the register itself lives
+    (<root>/docs/exceptions-register.json).
+    """
+    if record_path is None:
+        return None
+    root = _register_path().resolve().parents[1]
+    try:
+        return Path(record_path).resolve().relative_to(root).as_posix()
+    except ValueError:
+        return None
+
+
+def _waiver_errors(stage, rule, item, entry, record_path=None):
+    """A 'waived' attestation stands only on a matching register row.
+
+    The row must cover the same rule, be unexpired on the entry's
+    own date, and — when the gate knows the record's path and the
+    real register is in use — name THIS record (and this stage,
+    where the row is stage-scoped). A waiver borrowed from another
+    episode's row does not stand (audit 2026-11-22, finding 5).
+    Fixture registers (REGISTER_ENV override, used by the test
+    suite) describe fixture records and skip the path match.
+    """
     wid = item.get('waiver')
     if not isinstance(wid, str) or not wid.strip():
         return ["stage '" + stage + "' attestation " + rule +
@@ -282,6 +469,23 @@ def _waiver_errors(stage, rule, item, entry):
         out.append("stage '" + stage + "' attestation " + rule + ' claims waiver ' +
                    wid + ', which covers rule ' + str(row.get('rule')) +
                    ', not ' + rule)
+    if record_path is not None and not os.environ.get(REGISTER_ENV):
+        relpath = _record_relpath(record_path)
+        row_path = str(row.get('path') or '')
+        scoped = re.match(r'^(.*?)\s*\((\w+) stage only\)\s*$', row_path)
+        if scoped:
+            row_path = scoped.group(1)
+            if scoped.group(2) != stage:
+                out.append(
+                    "stage '" + stage + "' attestation " + rule +
+                    ' claims waiver ' + wid + ', which is scoped to the ' +
+                    scoped.group(2) + ' stage only, not ' + stage)
+        if relpath is None or row_path != relpath:
+            out.append(
+                "stage '" + stage + "' attestation " + rule + ' claims waiver ' +
+                wid + ', whose register row names ' + row_path +
+                ', not this record (' + str(relpath) +
+                ') — a waiver stands only on its own record')
     entry_date = _parse_date(entry.get('date'))
     if entry_date is None:
         out.append("stage '" + stage + "' attestation " + rule + ' claims waiver ' +
@@ -304,7 +508,25 @@ def _uses_waiver(entry):
     return False
 
 
-def _cold_review_errors(stage, entry):
+def _resolve_triage(base, triage):
+    """Resolve a cold_review triage_ref to an existing file.
+
+    The reference is read relative to the record's directory
+    first, then relative to the repository root (the E6 record
+    names its triage by the root-relative ledger path).
+    """
+    if base is not None:
+        candidate = Path(base) / triage
+        if candidate.is_file():
+            return candidate
+    root = _register_path().resolve().parents[1]
+    candidate = root / triage
+    if candidate.is_file():
+        return candidate
+    return None
+
+
+def _cold_review_errors(stage, entry, base=None):
     """The cold-review gate (owner decision, 2026-11-22).
 
     A scene_sample / full_render entry dated on or after
@@ -325,10 +547,20 @@ def _cold_review_errors(stage, entry):
                 'exact delivered file is required before the file is '
                 'delivered to the owner (docs/STAGE_RULES.md, ' + rule + ')']
     errors = []
-    if review.get('file_sha256') != entry.get('sha256'):
+    # Finding 6: when the stage artifact is a JSON manifest that
+    # declares the delivered media's hash, the review binds the
+    # MEDIA, not the manifest that names it.
+    media_sha = None
+    if base is not None:
+        media_sha, _media_file = _json_media(base, entry)
+    want_sha = media_sha if media_sha is not None else entry.get('sha256')
+    if review.get('file_sha256') != want_sha:
         errors.append(
             "stage '" + stage + "' cold_review.file_sha256 does not match "
-            "the stage artifact's recorded SHA-256 — the review must be "
+            + ('the media hash declared by the stage manifest'
+               if media_sha is not None else
+               "the stage artifact's recorded SHA-256") +
+            " — the review must be "
             'of the exact delivered file, and a re-render invalidates it '
             '(docs/STAGE_RULES.md, ' + rule + ')')
     routes = review.get('routes')
@@ -347,16 +579,50 @@ def _cold_review_errors(stage, entry):
             'the recorded triage of every cold-review finding '
             '(accepted / rejected-with-evidence / sample-context) '
             '(docs/STAGE_RULES.md, ' + rule + ')')
+    else:
+        # Item H: the reference must resolve to a real structured
+        # triage file; entries sealed by the current tooling must
+        # also pin its SHA-256 inside cold_review.
+        resolved = _resolve_triage(base, triage)
+        if resolved is None:
+            errors.append(
+                "stage '" + stage + "' cold_review.triage_ref '" + triage +
+                "' does not resolve to an existing file (looked relative "
+                'to the record directory and the repository root) — the '
+                'triage receipt must be a real recorded file '
+                '(docs/STAGE_RULES.md, ' + rule + ')')
+        else:
+            text = resolved.read_text(encoding='utf-8', errors='replace')
+            if not re.search(r'ACCEPTED|REJECTED', text):
+                errors.append(
+                    "stage '" + stage + "' cold_review.triage_ref '" +
+                    triage + "' holds no structured triage (no ACCEPTED / "
+                    'REJECTED finding verdicts) — the receipt must record '
+                    'the verdict and evidence per finding '
+                    '(docs/STAGE_RULES.md, ' + rule + ')')
+            if 'sealed_on' in entry:
+                digest = _digest(resolved.read_bytes())
+                if review.get('triage_sha256') != digest:
+                    errors.append(
+                        "stage '" + stage + "' cold_review.triage_sha256 "
+                        'does not match the triage file at ' + triage +
+                        ' — the receipt stored in the record must be the '
+                        'exact triage file (docs/STAGE_RULES.md, ' +
+                        rule + ')')
     return errors
 
 
-def stage_rule_errors(record, stage, entry=None):
+def stage_rule_errors(record, stage, entry=None, base=None,
+                      record_path=None):
     """Hard-rule violations of one stage entry (docs/STAGE_RULES.md).
 
     Returns a list of human-readable violations. Legacy records
     (no ``stage_rules`` marker) are grandfathered and always
     return []. An absent entry is the caller's existence check,
-    not a rule violation, and also returns [].
+    not a rule violation, and also returns []. ``base`` (the
+    record's directory) and ``record_path`` let the cold-review
+    receipt and the waiver path match run against the real
+    files; direct callers without them skip those two checks.
     """
     if not rules_bound(record):
         # Hard legacy definition (owner decision, 2026-11-22):
@@ -385,7 +651,8 @@ def stage_rule_errors(record, stage, entry=None):
     if not entry:
         return []
     errors = []
-    if stage == 'voice':
+    if stage == 'voice' and _machine_rule_binds(
+            'voice', 'V1', _parse_date(entry.get('date'))):
         checks = entry.get('checks')
         if not isinstance(checks, dict):
             checks = {}
@@ -417,7 +684,7 @@ def stage_rule_errors(record, stage, entry=None):
                     'record file logging each repair with its defect proof '
                     'and post-repair verification) [K06]')
     if stage in COLD_REVIEW_STAGES:
-        errors.extend(_cold_review_errors(stage, entry))
+        errors.extend(_cold_review_errors(stage, entry, base=base))
     full = ATTESTATION_RULES[stage]
     entry_date = _parse_date(entry.get('date'))
     want = [rule for rule in full
@@ -446,8 +713,18 @@ def stage_rule_errors(record, stage, entry=None):
                     errors.append(
                         "stage '" + stage + "' attestation " + rule +
                         " is 'na' without a reason")
+                if (rule in NA_FORBIDDEN_RULES and entry_date is not None
+                        and entry_date >= _parse_date(NA_FORBIDDEN_FROM)):
+                    errors.append(
+                        "stage '" + stage + "' attestation " + rule +
+                        " is 'na', but " + rule + ' states a count, a '
+                        'duration or a measurement — it can only be done '
+                        'or waived on a register row, never not-applicable '
+                        '(docs/STAGE_RULES.md enforcement notes; audit '
+                        '2026-11-22)')
             elif item['status'] == 'waived':
-                errors.extend(_waiver_errors(stage, rule, item, entry))
+                errors.extend(_waiver_errors(stage, rule, item, entry,
+                                             record_path=record_path))
         unknown = [rule for rule in seen if rule not in full]
         if unknown or len(seen) != len(set(seen)) or \
                 any(rule not in seen for rule in want):
@@ -456,6 +733,103 @@ def stage_rule_errors(record, stage, entry=None):
                 ', '.join(want) + '; got ' +
                 (', '.join(sorted(seen)) if seen else 'none'))
     return errors
+
+
+def _evidence_errors(base, stage, entry):
+    """Text-lock evidence binding (audit 2026-11-22, findings 7/14).
+
+    A text_lock entry dated on or after EVIDENCE_FROM must bind
+    its evidence files by hash in ``evidence``; each bound file
+    must exist beside the record and still match. Older entries
+    verify exactly as before.
+    """
+    if stage != 'text_lock':
+        return []
+    entry_date = _parse_date(entry.get('date'))
+    if (entry_date is not None
+            and entry_date < _parse_date(EVIDENCE_FROM)):
+        return []
+    evidence = entry.get('evidence')
+    if not isinstance(evidence, dict) \
+            or not isinstance(evidence.get('files'), dict) \
+            or not evidence['files']:
+        return ["stage 'text_lock' must bind its evidence in 'evidence' "
+                '({files: {name: {artifact, sha256}}, reviewer}) — the '
+                'independent review sheet and the claim ledger, by hash '
+                '(audit 2026-11-22)']
+    errors = []
+    reviewer = evidence.get('reviewer')
+    if not isinstance(reviewer, str) or not reviewer.strip():
+        errors.append("stage 'text_lock' evidence must name the "
+                      'independent reviewer')
+    for name, spec in sorted(evidence['files'].items()):
+        if not isinstance(spec, dict) \
+                or not isinstance(spec.get('artifact'), str) \
+                or not isinstance(spec.get('sha256'), str):
+            errors.append("stage 'text_lock' evidence file '" + str(name) +
+                          "' must record {artifact, sha256}")
+            continue
+        try:
+            p = _artifact_path(base, spec['artifact'])
+        except ValueError:
+            errors.append("stage 'text_lock' evidence file '" + name +
+                          "' path escapes the record directory: " +
+                          spec['artifact'])
+            continue
+        if not p.is_file():
+            errors.append("stage 'text_lock' evidence file '" + name +
+                          "' is missing: " + str(p))
+        elif _digest(p.read_bytes()) != spec['sha256']:
+            errors.append("stage 'text_lock' evidence file '" + name +
+                          "' has changed since it was bound (SHA-256 "
+                          'mismatch): ' + str(p))
+    return errors
+
+
+def _quote_errors(base, entry):
+    """Rule X5's mechanical half: narration quotations vs sources.
+
+    Every verbatim quotation (double-quoted, at least 12
+    characters) in the locked narration must appear in the
+    packet's source-side corpus: files under sources/ or
+    transcripts/, source-map.md, the claim ledger and the
+    research brief. The review sheet and the comparison are
+    deliberately NOT corpus — they quote the script itself, so a
+    match there would prove nothing. Comparison is
+    whitespace-normalised and case-insensitive.
+    """
+    rel = entry.get('artifact')
+    if not isinstance(rel, str) or not rel.endswith('.md'):
+        return []
+    try:
+        narration = _artifact_path(base, rel).read_text(encoding='utf-8')
+    except (OSError, ValueError):
+        return []
+    quotes = re.findall(r'"([^"\n]{12,})"', narration)
+    if not quotes:
+        return []
+    corpus_files = []
+    for sub in ('sources', 'transcripts'):
+        folder = Path(base) / sub
+        if folder.is_dir():
+            corpus_files.extend(
+                p for p in sorted(folder.rglob('*')) if p.is_file())
+    for pattern in ('source-map.md', '*Claim_Ledger*', '*Research_Brief*'):
+        corpus_files.extend(
+            p for p in sorted(Path(base).glob(pattern)) if p.is_file())
+    if not corpus_files:
+        return ["stage 'text_lock' narration carries verbatim quotations "
+                'but the packet holds no source-side corpus (sources/, '
+                'transcripts/, source-map.md, claim ledger, research '
+                'brief) to verify them against [X5]']
+    norm = lambda s: re.sub(r'\s+', ' ', s).strip().lower()
+    corpus = norm('\n'.join(
+        p.read_text(encoding='utf-8', errors='ignore')
+        for p in corpus_files))
+    missing = [q for q in quotes if norm(q) not in corpus]
+    return ["stage 'text_lock' quotation is not found verbatim in the "
+            'packet source corpus [X5]: "' + q[:80] + '"'
+            for q in missing]
 
 
 def verify_stage(path, stage):
@@ -473,8 +847,14 @@ def verify_stage(path, stage):
     if not p.is_file() or _digest(p.read_bytes()) != entry['sha256']:
         raise ValueError(
             "Stage rules: the recorded '" + stage + "' artifact is missing or "
-            'has changed since it was recorded: ' + str(p))
-    errors = stage_rule_errors(record, stage, entry)
+            'has changed since it was recorded: ' + str(p) +
+            _byte_source_note(entry))
+    errors = stage_rule_errors(record, stage, entry, base=base,
+                               record_path=path)
+    errors.extend(_chain_errors(record))
+    errors.extend(_evidence_errors(base, stage, entry))
+    if stage == 'text_lock':
+        errors.extend(_quote_errors(base, entry))
     if errors:
         raise ValueError(
             "Stage rules: stage '" + stage + "' violates hard rules: " +
@@ -485,13 +865,51 @@ def verify_stage(path, stage):
 def status(path):
     record = load(path)
     base = Path(path).parent
+    bound = rules_bound(record)
     out = {}
     for stage in STAGES:
-        if stage not in record.get('stages', {}):
+        entry = record.get('stages', {}).get(stage)
+        if not entry:
             out[stage] = 'missing'
+            continue
+        p = _artifact_path(base, entry['artifact'])
+        if not p.is_file():
+            # Item N (audit 2026-11-22): a markerless record's stages
+            # are rules-vacuous by construction; say so, and say when
+            # absent bytes live in a named release instead of a bare
+            # STALE.
+            out[stage] = ('in-release'
+                          if isinstance(entry.get('byte_source'), dict)
+                          else 'STALE')
+        elif not stage_valid(record, base, stage):
+            out[stage] = 'STALE'
+        elif bound:
+            out[stage] = 'recorded'
         else:
-            out[stage] = 'recorded' if stage_valid(record, base, stage) else 'STALE'
+            out[stage] = 'legacy-recorded'
     return out
+
+
+def _previous_stage_errors(record, base, prev, record_path=None):
+    """The ONE previous-stage validation (audit 2026-11-22, item G).
+
+    record_stage and verify_previous both call this, so what
+    recording accepted is exactly what the transition gate later
+    demands: the previous entry exists, its artifact is present
+    and hash-intact, and the entry is rule-clean.
+    """
+    entry = record.get('stages', {}).get(prev)
+    if not entry:
+        return ["the previous stage '" + prev + "' is not recorded"]
+    p = _artifact_path(base, entry['artifact'])
+    if not p.is_file():
+        return ["the recorded '" + prev + "' artifact is missing: " +
+                str(p) + _byte_source_note(entry)]
+    if _digest(p.read_bytes()) != entry['sha256']:
+        return ["the recorded '" + prev + "' artifact has changed since "
+                'it was recorded (SHA-256 mismatch): ' + str(p)]
+    return stage_rule_errors(record, prev, entry, base=base,
+                             record_path=record_path)
 
 
 def verify_previous(path, transition):
@@ -501,31 +919,24 @@ def verify_previous(path, transition):
     record = load(path)
     base = Path(path).parent
     prev = PREVIOUS[transition]
-    entry = record.get('stages', {}).get(prev)
-    if not entry:
-        raise ValueError(
-            "Stage gate: cannot run " + transition + " - the previous stage '" + prev +
-            "' is not recorded in the episode state record (" + str(path) +
-            '). Record it first; off-pipeline work is invalid (AGENTS.md).')
-    p = _artifact_path(base, entry['artifact'])
-    if not p.is_file():
-        raise ValueError(
-            "Stage gate: cannot run " + transition + " - the recorded " + prev +
-            ' artifact is missing: ' + str(p))
-    if _digest(p.read_bytes()) != entry['sha256']:
-        raise ValueError(
-            "Stage gate: cannot run " + transition + " - the recorded " + prev +
-            ' artifact has changed since it was recorded (SHA-256 mismatch): ' + str(p))
-    errors = stage_rule_errors(record, prev, entry)
+    errors = _previous_stage_errors(record, base, prev, record_path=path)
     if errors:
         raise ValueError(
-            "Stage gate: cannot run " + transition + " - the recorded '" + prev +
-            "' stage violates hard rules (docs/STAGE_RULES.md): " + '; '.join(errors))
+            "Stage gate: cannot run " + transition + " - the recorded '" +
+            prev + "' stage is missing or violates hard rules: " +
+            '; '.join(errors) +
+            '. Record it first; off-pipeline work is invalid (AGENTS.md).')
+    chain = _chain_errors(record)
+    if chain:
+        raise ValueError(
+            "Stage gate: cannot run " + transition + ' - ' +
+            '; '.join(chain))
     return prev
 
 
 def record_stage(path, stage, artifact, recorded_by, on=None,
-                 checks=None, attestations=None, cold_review=None):
+                 checks=None, attestations=None, cold_review=None,
+                 byte_source=None, evidence=None):
     if stage not in STAGES:
         raise ValueError('Unknown episode stage: ' + str(stage))
     path = Path(path)
@@ -539,10 +950,32 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
     if not art.is_file():
         raise ValueError('Stage artifact missing: ' + str(art))
     prev = PREVIOUS.get(stage)
-    if prev and not stage_valid(record, base, prev):
-        raise ValueError(
-            "Cannot record stage '" + stage + "': the previous stage '" + prev +
-            "' is missing or its artifact no longer matches its recorded SHA-256.")
+    prev_entry = record.get('stages', {}).get(prev) if prev else None
+    if prev:
+        # Item G: recording demands exactly what the transition
+        # gate will demand later — existence, hash AND rules.
+        prev_errors = _previous_stage_errors(record, base, prev,
+                                             record_path=path)
+        if prev_errors:
+            raise ValueError(
+                "Cannot record stage '" + stage + "': the previous stage '" +
+                prev + "' is missing or invalid: " + '; '.join(prev_errors))
+    entry_date = on or date.today().isoformat()
+    parsed = _parse_date(entry_date)
+    if parsed is not None:
+        if parsed > date.today():
+            raise ValueError(
+                "Cannot record stage '" + stage + "': date " + entry_date +
+                ' is in the future — backdating and postdating are both '
+                'closed (audit 2026-11-22, finding 5)')
+        prev_date = _parse_date(prev_entry.get('date')) if prev_entry else None
+        if prev_date is not None and parsed < prev_date:
+            raise ValueError(
+                "Cannot record stage '" + stage + "': date " + entry_date +
+                " precedes the previous stage '" + prev + "' date " +
+                prev_entry['date'] + ' — stage dates are monotone; a '
+                're-sealed historical entry keeps its date visible next '
+                'to its sealed_on (audit 2026-11-22, finding 5)')
     if not rules_bound(record) and (checks is not None
                                     or attestations is not None
                                     or cold_review is not None):
@@ -552,16 +985,41 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
     entry = {
         'artifact': artifact,
         'sha256': _digest(art.read_bytes()),
-        'date': on or date.today().isoformat(),
-        'recorded_by': recorded_by}
+        'date': entry_date,
+        'recorded_by': recorded_by,
+        'sealed_on': date.today().isoformat(),
+        'prev_digest': (_entry_digest(prev_entry)
+                        if prev_entry is not None else None)}
     if checks is not None:
         entry['checks'] = checks
     if attestations is not None:
         entry['attestations'] = attestations
     if cold_review is not None:
         entry['cold_review'] = cold_review
+    if byte_source is not None:
+        if not isinstance(byte_source, dict) \
+                or not byte_source.get('repo') \
+                or not byte_source.get('tag'):
+            raise ValueError(
+                'byte_source must name at least the repo and release tag '
+                'holding the sealed bytes')
+        entry['byte_source'] = byte_source
+    if evidence is not None:
+        files = {}
+        for name, rel in evidence.items():
+            if name == 'reviewer':
+                continue
+            fpath = _artifact_path(base, rel)
+            if not fpath.is_file():
+                raise ValueError('Evidence file missing: ' + str(fpath))
+            files[name] = {'artifact': rel,
+                           'sha256': _digest(fpath.read_bytes())}
+        entry['evidence'] = {'files': files,
+                             'reviewer': evidence.get('reviewer')}
     if rules_bound(record):
-        errors = stage_rule_errors(record, stage, entry)
+        errors = stage_rule_errors(record, stage, entry, base=base,
+                                   record_path=path)
+        errors.extend(_evidence_errors(base, stage, entry))
         if errors:
             raise ValueError(
                 "Cannot record stage '" + stage + "': hard-rule violations "
@@ -585,13 +1043,56 @@ def discover(start):
     return None
 
 
+def _legacy_marker(start):
+    """The explicit legacy marker near `start`, or None.
+
+    A marker is a ``legacy-no-record.json`` file holding the
+    episode name and the reason no state record exists. A marker
+    that exists but is malformed fails closed — a broken excuse
+    is not an excuse.
+    """
+    p = Path(start)
+    if p.is_file():
+        p = p.parent
+    for depth, candidate in enumerate((p, *p.parents)):
+        if depth > MAX_WALK:
+            break
+        f = candidate / LEGACY_MARKER
+        if f.is_file():
+            try:
+                data = json.loads(f.read_text(encoding='utf-8'))
+            except ValueError:
+                data = None
+            if not isinstance(data, dict) \
+                    or not str(data.get('episode') or '').strip() \
+                    or not str(data.get('reason') or '').strip():
+                raise ValueError(
+                    'Legacy marker ' + str(f) + ' is malformed: it must '
+                    'name the episode and the reason no state record '
+                    'exists ({"episode": ..., "reason": ...})')
+            return f
+    return None
+
+
 def enforce_near(starts, transition):
     """Verify `transition`'s gate against the first state record found near
-    any start path. Returns the record path, or None when no record exists
-    nearby (legacy episode; gates inactive)."""
+    any start path. Returns the record path, or None when an explicit
+    legacy marker (``legacy-no-record.json``) covers the episode.
+
+    A missing record with no marker raises (audit 2026-11-22,
+    finding 2): absence used to disable the gates silently, so a
+    typo'd path or a fresh checkout read as "legacy episode".
+    """
     for start in starts:
         found = discover(start)
         if found is not None:
             verify_previous(found, transition)
             return found
-    return None
+    for start in starts:
+        if _legacy_marker(start) is not None:
+            return None
+    raise ValueError(
+        'Stage gate: no episode state record found near ' +
+        ', '.join(str(s) for s in starts) + ' and no ' + LEGACY_MARKER +
+        ' marker covers the episode — the gate fails closed rather than '
+        'treating a missing record as a legacy episode (audit 2026-11-22)')

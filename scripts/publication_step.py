@@ -158,6 +158,66 @@ def validate_owner_image(path):
             'native_not_upscaled': 'unverified: image pixels and metadata cannot prove provenance'}
 
 
+REAL_RELEASE_PREFIX = 'https://github.com/mojeroshd/studio/releases/tag/'
+
+def validate_fixture_claim(fixture, studio_release, srt_name):
+    """--fixture is self-cancelling (audit 2026-11-22, item S).
+
+    Fixture mode exists to label a SYNTHETIC subtitle fixture. If
+    the inputs claim real release provenance — a real Studio
+    release URL, or the release asset name captions.srt — the
+    fixture label would be a lie about real inputs, so the step
+    refuses instead of quietly skipping the provenance checks.
+    Returns the provenance mode for the manifest.
+    """
+    if fixture:
+        if isinstance(studio_release, str) and \
+                studio_release.startswith(REAL_RELEASE_PREFIX):
+            raise ValueError(
+                'fixture mode refuses a real Studio release URL: a '
+                'fixture label on real inputs is self-cancelling — '
+                'rerun without --fixture to verify the release '
+                'provenance for real')
+        if srt_name == 'captions.srt':
+            raise ValueError(
+                'fixture mode refuses an SRT named captions.srt (the '
+                'release asset name): a fixture label on real inputs '
+                'is self-cancelling — rerun without --fixture')
+        return 'fixture'
+    if not (isinstance(studio_release, str)
+            and studio_release.startswith(REAL_RELEASE_PREFIX)):
+        raise ValueError('verified Studio release URL required')
+    if srt_name != 'captions.srt':
+        raise ValueError('Studio subtitle asset must be captions.srt')
+    return 'release'
+
+
+def reject_fixture_manifest(path):
+    """A PRIVATE_FIXTURE manifest is load-bearing (item S): nothing
+    may consume a fixture draft — or any file inside one — as the
+    input of a later run. Raises ValueError when `path` is a
+    fixture manifest or lives in a fixture draft directory."""
+    import json as _json
+    from pathlib import Path as _Path
+    candidate = _Path(path)
+    manifests = []
+    if candidate.name == 'manifest.json':
+        manifests.append(candidate)
+    manifests.append(candidate.parent / 'manifest.json')
+    for manifest in manifests:
+        if manifest.is_file():
+            try:
+                data = _json.loads(manifest.read_text(encoding='utf-8'))
+            except ValueError:
+                continue
+            if isinstance(data, dict) \
+                    and data.get('status') == 'PRIVATE_FIXTURE':
+                raise ValueError(
+                    'input is a PRIVATE_FIXTURE draft (or inside one): '
+                    + str(candidate) + ' — a fixture draft can never be '
+                    'consumed as a real publication input')
+
+
 def locked_narration(script_bytes, shots):
     """Use the producer's native parser and reject divergence from the verified shots."""
     import importlib.util, tempfile
@@ -194,6 +254,9 @@ def run():
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'TOOLCHAIN/SYSTEM/scripts/python'))
     from episode_state import enforce_near
     enforce_near([Path(args.handoff), Path(args.ledger), Path(args.out)], 'final_package')
+    for input_path in (args.handoff, args.ledger, args.authored_json,
+                       args.srt, args.studio_checksums):
+        reject_fixture_manifest(input_path)
     def read_regular(name):
         path = Path(name)
         if not path.is_file() or path.is_symlink(): raise ValueError('missing or unsafe file: ' + name)
@@ -205,11 +268,8 @@ def run():
     srt, sums = read_regular(args.srt), read_regular(args.studio_checksums)
     if h(srt) != args.srt_sha256 or h(sums) != args.checksums_sha256:
         raise ValueError('SRT or checksum manifest SHA-256 mismatch')
-    if not args.fixture and not args.studio_release.startswith('https://github.com/mojeroshd/studio/releases/tag/'):
-        raise ValueError('verified Studio release URL required')
     name = Path(args.srt).name
-    if not args.fixture and name != 'captions.srt':
-        raise ValueError('Studio subtitle asset must be captions.srt')
+    validate_fixture_claim(args.fixture, args.studio_release, name)
     entries = [line for line in sums.decode('utf-8').splitlines() if re.fullmatch(r'[0-9a-f]{64}  \*?' + re.escape(name), line)]
     if len(entries) != 1 or entries[0][:64] != args.srt_sha256:
         raise ValueError('SRT not uniquely bound by checksum manifest')

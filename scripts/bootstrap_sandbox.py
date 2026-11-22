@@ -134,6 +134,20 @@ def prepare_repo(root, name, origin, secret, author_name, author_email):
     return repo
 
 
+def install_hooks(repo, hooks):
+    """Point this clone's core.hooksPath at its tracked hooks.
+
+    Audit 2026-11-22, item R: the kit pre-push hook runs the gate
+    suites before a push; Studio's tracked .githooks/pre-commit
+    existed for months without ever running because no clone had
+    hooksPath set. This binds only clones on machines where the
+    bootstrap ran — stated honestly in docs/RUNBOOK.md; it is not
+    a server-side guarantee.
+    """
+    require(hooks.is_dir(), 'Hooks directory missing: ' + str(hooks))
+    git(repo, 'config', '--local', 'core.hooksPath', str(hooks))
+
+
 def safe_link(link, target):
     if link.is_symlink():
         require(link.resolve(strict=True) == target.resolve(strict=True), 'Existing dependency link points elsewhere: '+str(link))
@@ -244,6 +258,9 @@ def bootstrap(workspace, token_file=None, repositories=None, author_name=NAME, a
     print('kit-builder: full clone '+str(kit))
     studio = prepare_repo(root, 'studio', repos['studio'], secret, author_name, author_email)
     print('studio: full clone '+str(studio))
+    install_hooks(kit, kit / 'scripts' / 'hooks')
+    install_hooks(studio, studio / '.githooks')
+    print('git hooks: core.hooksPath installed in both clones (binds only these clones)')
     print('git identity: '+author_name+' <'+author_email+'> (local only)')
     python, node_modules = install_dependencies(root, kit, studio)
     ignore_local_link(kit, 'test-deps')

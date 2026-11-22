@@ -4,7 +4,7 @@
 
 [Project goal (standing)](DECISIONS.md#project-goal-standing)
 # Advisor handoff
-Start with [ADVISOR_START.md](ADVISOR_START.md); roadmap and Backlog: [PROJECT.md](../PROJECT.md). Check live Git heads and releases. Owner decisions: [decision register](DECISIONS.md) and [Studio catalog](https://github.com/mojeroshd/studio/blob/main/docs/CATALOG.md); historical context: [context history](ledger/task/docs-owner-context-history.md); operations and gate messages: [RUNBOOK.md](RUNBOOK.md).
+Start with [ADVISOR_START.md](ADVISOR_START.md); roadmap and Backlog: [PROJECT.md](../PROJECT.md). Check live Git heads and releases. Owner decisions: [decision register](DECISIONS.md) and [Studio catalog](https://github.com/mojeroshd/studio/blob/main/docs/CATALOG.md); historical context: [context history](ledger/task/docs-owner-context-history.md); operations and gate messages: [RUNBOOK.md](RUNBOOK.md). Current production route (2026-11-22): Frozen Format only, with autonomy suspended at the sample stage — see RUNBOOK.md, "Current route (2026-11-22)".
 ## Current context
 ### Current 1987 and cross-repository architecture handoff — 2026-11-14
 - Current code anchors: [Kit `main`](https://github.com/mojeroshd/kit-builder/tree/main) was `09d3d759a51d9ecabfbf4ba5ecda7d718686b800` at the start of this handoff update; the linked branch is authoritative for the current head (the commit containing this document necessarily comes later). Studio `main` at synchronization: [`77f6bfa815d2aa9e4cd51cc1ed149f59aabfb95f`](https://github.com/mojeroshd/studio/tree/77f6bfa815d2aa9e4cd51cc1ed149f59aabfb95f); verify both live heads before work.

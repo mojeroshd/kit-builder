@@ -1,0 +1,16 @@
+#!/bin/sh
+# Pre-push gate hook (audit 2026-11-22, item R).
+#
+# The gate suites must be green before this clone pushes:
+# the episode-state gate tests, the uploader boundary tests, and
+# the lesson-append history proof. Installed per clone via
+# core.hooksPath by scripts/bootstrap_sandbox.py — it binds only
+# clones on machines where that config ran; it is a local
+# tripwire, not a server-side guarantee (free private repos have
+# no branch protection, and there is no CI).
+set -e
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+python3 -B -m unittest scripts.test_episode_state scripts.test_youtube_upload
+python3 -B scripts/append_lesson.py verify-history
+echo "pre-push: gate suites green"

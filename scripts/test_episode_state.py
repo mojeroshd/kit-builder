@@ -100,7 +100,21 @@ class RecordAndVerify(EpisodeStateFixture):
         self.assertEqual(st['voice'], 'missing')
 
     def test_enforce_near_legacy_is_inactive(self):
+        # Only an explicit legacy marker keeps a record-less
+        # episode's gates inactive (audit 2026-11-22, finding 2).
+        (self.dir / E.LEGACY_MARKER).write_text(
+            '{"episode": "legacy", "reason": "predates the record system"}',
+            encoding='utf-8')
         self.assertIsNone(E.enforce_near([self.dir], 'voice'))
+
+    def test_enforce_near_without_record_or_marker_fails_closed(self):
+        with self.assertRaisesRegex(ValueError, 'fails closed'):
+            E.enforce_near([self.dir], 'voice')
+
+    def test_enforce_near_malformed_marker_fails_closed(self):
+        (self.dir / E.LEGACY_MARKER).write_text('{}', encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'malformed'):
+            E.enforce_near([self.dir], 'voice')
 
 
 class TextLockWiring(EpisodeStateFixture):
@@ -157,10 +171,13 @@ class PublicationWiring(EpisodeStateFixture):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("'full_render' is not recorded", result.stderr + result.stdout)
 
-    def test_publication_gate_inactive_without_record(self):
+    def test_publication_gate_fails_closed_without_record(self):
+        # Audit 2026-11-22, finding 2: a missing record used to
+        # disable this gate silently; it now blocks, by design.
         result = self.run_step()
         self.assertNotEqual(result.returncode, 0)
-        self.assertNotIn('Stage gate', result.stderr + result.stdout)
+        self.assertIn('no episode state record found',
+                      result.stderr + result.stdout)
 
 
 class StageRules(EpisodeStateFixture):
@@ -175,7 +192,9 @@ class StageRules(EpisodeStateFixture):
         checks = {'synthesis_requests': count, 'repair_requests': repairs}
         if log is not None:
             checks['repair_log'] = log
-        E.record_stage(self.state, 'voice', 'voice.mp3', 'test', '2026-11-19',
+        # 2026-11-21: the first date the [K06] machine check binds
+        # (MACHINE_RULE_EFFECTIVE_DATES); earlier entries predate it.
+        E.record_stage(self.state, 'voice', 'voice.mp3', 'test', '2026-11-21',
                        checks=checks,
                        attestations=attest('voice'))
 
@@ -231,8 +250,8 @@ class StageRules(EpisodeStateFixture):
 
     def test_voice_record_over_cap_blocks(self):
         self.record_through_text_lock()
-        with self.assertRaisesRegex(ValueError, 'the cap is at most 2'):
-            self.record_voice(count=3)
+        with self.assertRaisesRegex(ValueError, 'the cap is at most 5'):
+            self.record_voice(count=6)
 
     def test_voice_record_within_cap_passes_and_verifies(self):
         self.record_through_text_lock()
@@ -251,8 +270,8 @@ class StageRules(EpisodeStateFixture):
 
     def test_voice_main_takes_over_cap_block_even_with_repairs(self):
         self.record_through_text_lock()
-        with self.assertRaisesRegex(ValueError, 'the cap is at most 2'):
-            self.record_voice(count=3, repairs=7, log='voice.md')
+        with self.assertRaisesRegex(ValueError, 'the cap is at most 5'):
+            self.record_voice(count=6, repairs=7, log='voice.md')
 
     def test_voice_repairs_without_log_reference_block(self):
         self.record_through_text_lock()
@@ -262,7 +281,7 @@ class StageRules(EpisodeStateFixture):
     def test_voice_missing_repair_count_blocks(self):
         self.record_through_text_lock()
         with self.assertRaisesRegex(ValueError, 'checks.repair_requests'):
-            E.record_stage(self.state, 'voice', 'voice.mp3', 'test', '2026-11-19',
+            E.record_stage(self.state, 'voice', 'voice.mp3', 'test', '2026-11-21',
                            checks={'synthesis_requests': 2},
                            attestations=attest('voice'))
 
@@ -270,7 +289,7 @@ class StageRules(EpisodeStateFixture):
         self.record_through_text_lock()
         self.record_voice(count=2)
         record = E.load(self.state)
-        record['stages']['voice']['checks']['synthesis_requests'] = 5
+        record['stages']['voice']['checks']['synthesis_requests'] = 6
         record['state_sha256'] = E._seal(record)
         self.state.write_bytes(E._encode(record))
         with self.assertRaisesRegex(ValueError, 'violates hard rules'):
@@ -505,21 +524,48 @@ class RealRecordsUnchanged(EpisodeStateFixture):
             self.assertEqual(E.verify_previous(state, transition),
                              E.PREVIOUS[transition])
 
-    def test_real_markerless_e6_record_unchanged(self):
+    def test_real_e6_record_current_baseline(self):
+        # Re-pinned 2026-11-22 (audit-fix build): the old test's
+        # premise — E6's record is markerless — was falsified when
+        # the E6 pilot/file closure sealed scene_sample and
+        # full_render under the stage-rules system. The record's
+        # current baseline: rules-bound, every stage rule-clean,
+        # the early transitions open, and the two media-bound
+        # stages carrying byte_source prereleases (their gitignored
+        # MP4s are absent on a fresh checkout by design).
         state = (ROOT / 'docs/ledger/task/e6-wildcat/episode-state.json')
         record = E.load(state)
-        self.assertNotIn('stage_rules', record)
+        self.assertEqual(record.get('stage_rules'), E.RULES_MARKER)
         for stage in E.STAGES:
-            self.assertEqual(E.stage_rule_errors(record, stage), [])
-        for transition in E.TRANSITIONS:
+            self.assertEqual(E.stage_rule_errors(record, stage), [],
+                             stage)
+        for transition in ('text_lock', 'voice', 'scene_sample'):
             self.assertEqual(E.verify_previous(state, transition),
                              E.PREVIOUS[transition])
+        if not (state.parent / 'e6-full.mp4').is_file():
+            self.assertEqual(E.status(state)['scene_sample'],
+                             'in-release')
+            self.assertEqual(E.status(state)['full_render'],
+                             'in-release')
+            with self.assertRaisesRegex(ValueError, 'byte_source'):
+                E.verify_previous(state, 'final_package')
 
 
 class ColdReviewGate(EpisodeStateFixture):
     """Cold-review gate (owner decision, 2026-11-22; rules D13/F7):
     a scene_sample / full_render entry dated on or after the cutoff
     must carry a cold_review record of the exact delivered file."""
+
+    TRIAGE_TEXT = ('# Cold-review triage (fixture)\n\n'
+                   '- 00:01 caption clipped — ACCEPTED: fixed in the '
+                   'template.\n'
+                   '- 00:07 claimed seam — REJECTED: frame evidence '
+                   'shows a designed cut.\n')
+
+    def setUp(self):
+        super().setUp()
+        (self.dir / 'cold-review-triage.md').write_text(
+            self.TRIAGE_TEXT, encoding='utf-8')
 
     def record_through_voice(self):
         self.record_all()
@@ -531,13 +577,14 @@ class ColdReviewGate(EpisodeStateFixture):
                                'repair_requests': 0},
                        attestations=attest('voice'))
 
-    @staticmethod
-    def review(name, routes=('gemini-web', 'chatgpt-web')):
+    def review(self, name, routes=('gemini-web', 'chatgpt-web')):
         import hashlib
         return {'file_sha256': hashlib.sha256(
                     (name + '-bytes').encode()).hexdigest(),
                 'routes': list(routes),
-                'triage_ref': 'cold-review-triage.md'}
+                'triage_ref': 'cold-review-triage.md',
+                'triage_sha256': hashlib.sha256(
+                    self.TRIAGE_TEXT.encode()).hexdigest()}
 
     def record_sample(self, day='2026-11-22', **kw):
         E.record_stage(self.state, 'scene_sample', 'sample.mp4', 'test',
@@ -624,6 +671,189 @@ class ColdReviewGate(EpisodeStateFixture):
                          'scene_sample')
         self.assertEqual(E.verify_previous(self.state, 'final_package'),
                          'full_render')
+
+
+class AuditFixes(EpisodeStateFixture):
+    """Audit 2026-11-22 fixes: chain digests, date monotonicity,
+    the shared previous-stage validation (item G), the triage
+    receipt (item H), waiver path matching, the na ban for
+    numeric rules (item M), the rules-vacuous status (item N),
+    byte_source, and text-lock evidence binding."""
+
+    def record_through_voice(self, voice_day='2026-11-19'):
+        self.record_all()
+        E.record_stage(self.state, 'text_lock', 'lock.json', 'test',
+                       '2026-11-19', attestations=attest('text_lock'))
+        E.record_stage(self.state, 'voice', 'voice.mp3', 'test',
+                       voice_day,
+                       checks={'synthesis_requests': 2,
+                               'repair_requests': 0},
+                       attestations=attest('voice'))
+
+    def test_record_seals_chain_and_sealed_on(self):
+        import datetime
+        self.record_through_voice()
+        record = E.load(self.state)
+        today = datetime.date.today().isoformat()
+        topic = record['stages']['topic']
+        self.assertEqual(topic['sealed_on'], today)
+        self.assertIsNone(topic['prev_digest'])
+        self.assertEqual(record['stages']['comparison']['prev_digest'],
+                         E._entry_digest(topic))
+        # Tampering with an early entry (re-sealed) breaks the chain.
+        record['stages']['topic']['recorded_by'] = 'forged'
+        record['state_sha256'] = E._seal(record)
+        self.state.write_bytes(E._encode(record))
+        with self.assertRaisesRegex(ValueError, 'breaks the record chain'):
+            E.verify_previous(self.state, 'text_lock')
+
+    def test_record_rejects_backdated_and_future_stage_dates(self):
+        self.record_all()
+        with self.assertRaisesRegex(ValueError, 'precedes the previous stage'):
+            E.record_stage(self.state, 'text_lock', 'lock.json', 'test',
+                           '2026-11-18', attestations=attest('text_lock'))
+        with self.assertRaisesRegex(ValueError, 'in the future'):
+            E.record_stage(self.state, 'text_lock', 'lock.json', 'test',
+                           '2999-01-01', attestations=attest('text_lock'))
+
+    def test_record_rejects_rule_violating_previous_stage(self):
+        # Item G: recording used to check only the previous stage's
+        # hash; a rule-violating (but hash-intact) previous entry
+        # must block the next record exactly as it blocks the gate.
+        self.record_through_voice()
+        record = E.load(self.state)
+        record['stages']['text_lock']['attestations'] = []
+        record['state_sha256'] = E._seal(record)
+        self.state.write_bytes(E._encode(record))
+        with self.assertRaisesRegex(ValueError, "previous stage 'text_lock'"):
+            E.record_stage(self.state, 'voice', 'voice.mp3', 'test',
+                           '2026-11-19',
+                           checks={'synthesis_requests': 2,
+                                   'repair_requests': 0},
+                           attestations=attest('voice'))
+
+    def test_waiver_path_must_match_the_record(self):
+        entry = {'artifact': 'narration.md', 'sha256': 'x' * 64,
+                 'date': '2026-11-20', 'recorded_by': 'test',
+                 'attestations': attest(
+                     'text_lock',
+                     X2={'status': 'waived', 'waiver': 'W1'})}
+        record = {'schema': E.SCHEMA, 'episode': 'fixture',
+                  'stage_rules': E.RULES_MARKER,
+                  'stages': {'text_lock': entry}}
+        e6 = ROOT / 'docs/ledger/task/e6-wildcat/episode-state.json'
+        e1 = ROOT / 'docs/ledger/task/e1-1929/episode-state.json'
+        errors = E.stage_rule_errors(record, 'text_lock',
+                                     record_path=e6)
+        self.assertTrue(any('not this record' in e for e in errors),
+                        errors)
+        # W1 is E1's own row: on E1's path the waiver stands.
+        self.assertEqual(
+            E.stage_rule_errors(record, 'text_lock', record_path=e1), [])
+
+    def test_na_forbidden_for_numeric_rules_from_binding_date(self):
+        base_entry = {'artifact': 'sample.mp4', 'sha256': 'x' * 64,
+                      'recorded_by': 'test',
+                      'cold_review': {
+                          'file_sha256': 'x' * 64,
+                          'routes': ['gemini-web'],
+                          'triage_ref': 'cold-review-triage.md'},
+                      'attestations': attest(
+                          'scene_sample',
+                          D12={'status': 'na', 'reason': 'fixture'})}
+        record = {'schema': E.SCHEMA, 'episode': 'fixture',
+                  'stage_rules': E.RULES_MARKER, 'stages': {}}
+        entry = dict(base_entry, date='2026-11-23')
+        errors = E.stage_rule_errors(record, 'scene_sample', entry)
+        self.assertTrue(any('not-applicable' in e for e in errors),
+                        errors)
+        # The documented old practice (E1/E6, 2026-11-21/22) is
+        # grandfathered: the same entry a day earlier is clean.
+        entry = dict(base_entry, date='2026-11-22')
+        errors = E.stage_rule_errors(record, 'scene_sample', entry)
+        self.assertFalse(any('not-applicable' in e for e in errors),
+                         errors)
+
+    def test_status_names_legacy_and_release_states(self):
+        import hashlib
+        record = {'schema': E.SCHEMA, 'episode': 'legacy', 'stages': {
+            'topic': {'artifact': 'plan.md',
+                      'sha256': hashlib.sha256(
+                          b'plan.md-bytes').hexdigest(),
+                      'date': '2026-11-19', 'recorded_by': 'test'}}}
+        record['state_sha256'] = E._seal(record)
+        self.state.write_bytes(E._encode(record))
+        self.assertEqual(E.status(self.state)['topic'],
+                         'legacy-recorded')
+        self.record_all()
+        E.record_stage(self.state, 'text_lock', 'lock.json', 'test',
+                       '2026-11-19', attestations=attest('text_lock'),
+                       byte_source={'repo': 'mojeroshd/Studio',
+                                    'tag': 'test-fixture-01',
+                                    'asset': 'lock.json'})
+        (self.dir / 'lock.json').unlink()
+        self.assertEqual(E.status(self.state)['text_lock'],
+                         'in-release')
+        with self.assertRaisesRegex(ValueError, 'byte_source'):
+            E.verify_stage(self.state, 'text_lock')
+
+    def test_triage_receipt_must_resolve_and_match(self):
+        (self.dir / 'cold-review-triage.md').write_text(
+            ColdReviewGate.TRIAGE_TEXT, encoding='utf-8')
+        self.record_through_voice()
+        import hashlib
+        good = {'file_sha256': hashlib.sha256(
+                    b'sample.mp4-bytes').hexdigest(),
+                'routes': ['gemini-web'],
+                'triage_ref': 'cold-review-triage.md',
+                'triage_sha256': hashlib.sha256(
+                    ColdReviewGate.TRIAGE_TEXT.encode()).hexdigest()}
+        E.record_stage(self.state, 'scene_sample', 'sample.mp4',
+                       'test', '2026-11-22',
+                       attestations=attest('scene_sample'),
+                       cold_review=good)
+        bad = dict(good, triage_sha256='0' * 64)
+        with self.assertRaisesRegex(ValueError, 'triage_sha256'):
+            E.record_stage(self.state, 'scene_sample', 'sample.mp4',
+                           'test', '2026-11-22',
+                           attestations=attest('scene_sample'),
+                           cold_review=bad)
+        missing = dict(good, triage_ref='no-such-triage.md')
+        with self.assertRaisesRegex(ValueError, 'does not resolve'):
+            E.record_stage(self.state, 'scene_sample', 'sample.mp4',
+                           'test', '2026-11-22',
+                           attestations=attest('scene_sample'),
+                           cold_review=missing)
+
+    def test_text_lock_evidence_binding(self):
+        (self.dir / 'review.md').write_text('review sheet\n')
+        (self.dir / 'ledger.csv').write_text('claim,status\nC01,SUPPORTED\n')
+        self.record_all()
+        import hashlib
+        files = {name: {'artifact': name,
+                        'sha256': hashlib.sha256(
+                            (self.dir / name).read_bytes()).hexdigest()}
+                 for name in ('review.md', 'ledger.csv')}
+        entry = {'artifact': 'lock.json',
+                 'sha256': hashlib.sha256(
+                     b'lock.json-bytes').hexdigest(),
+                 'date': '2026-11-23', 'recorded_by': 'test',
+                 'attestations': attest('text_lock'),
+                 'evidence': {'files': files,
+                              'reviewer': 'Fixture Reviewer'}}
+        record = {'schema': E.SCHEMA, 'episode': 'fixture',
+                  'stage_rules': E.RULES_MARKER,
+                  'stages': {'text_lock': entry}}
+        self.assertEqual(
+            E._evidence_errors(self.dir, 'text_lock', entry), [])
+        (self.dir / 'ledger.csv').write_text('claim,status\nC01,WRONG\n')
+        errors = E._evidence_errors(self.dir, 'text_lock', entry)
+        self.assertTrue(any('evidence' in e for e in errors), errors)
+        no_evidence = dict(entry)
+        del no_evidence['evidence']
+        errors = E._evidence_errors(self.dir, 'text_lock', no_evidence)
+        self.assertTrue(any('must bind its evidence' in e
+                            for e in errors), errors)
 
 
 if __name__ == '__main__':
