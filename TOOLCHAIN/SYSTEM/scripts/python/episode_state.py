@@ -40,6 +40,15 @@ a non-empty reason). Records without the marker predate the
 system (E2–E5) and are grandfathered: their entries are checked
 for existence and integrity only, exactly as before.
 
+Rule effective dates (owner decision, 2026-11-22): a hard rule
+adopted after a stage entry was sealed does not retroactively
+invalidate that entry. ``RULE_EFFECTIVE_DATES`` records the
+adoption date of such a rule; the rule binds a stage entry only
+when the entry's own date is on or after that date (an
+unparseable entry date fails closed and the rule binds). An
+entry recorded earlier may still carry the attestation — early
+compliance is not an error.
+
 Waivers (owner decision, 2026-11-22): an attestation may instead
 be answered ``waived``, naming a row of the exceptions register
 (``docs/exceptions-register.json``; the same rows are rendered
@@ -86,13 +95,32 @@ MACHINE_RULES = {'voice': ('V1',)}
 ATTESTATION_RULES = {
     'topic': ('T1', 'T2', 'T3', 'T4'),
     'comparison': ('M1', 'M2', 'M3'),
-    'text_lock': ('X1', 'X2', 'X3', 'X4', 'X5'),
+    'text_lock': ('X1', 'X2', 'X3', 'X4', 'X5', 'X6'),
     'voice': ('V2', 'V3', 'V4', 'V5', 'V6', 'V7'),
     'scene_sample': ('D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'D8',
                      'D9', 'D10', 'D11', 'D12'),
     'full_render': ('F1', 'F2', 'F3', 'F4', 'F5', 'F6'),
     'final_package': ('P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7'),
 }
+# Rules adopted after the stage-rules system already held sealed
+# records: a rule listed here binds only stage entries recorded on
+# or after its adoption date (judged on the entry's own date, like
+# waivers). A rule absent here binds every rules-bound entry.
+RULE_EFFECTIVE_DATES = {('text_lock', 'X6'): '2026-11-22'}
+
+
+def _rule_binds(stage, rule, entry_date):
+    """Whether `rule` binds a stage entry recorded on `entry_date`.
+
+    Rules without an adoption date bind every entry. For a dated
+    rule, an unparseable entry date fails closed (the rule binds).
+    """
+    since = RULE_EFFECTIVE_DATES.get((stage, rule))
+    if since is None:
+        return True
+    if entry_date is None:
+        return True
+    return entry_date >= _parse_date(since)
 
 
 def _digest(b):
@@ -323,7 +351,10 @@ def stage_rule_errors(record, stage, entry=None):
                     'checks.repair_log reference to the repair log (the voice '
                     'record file logging each repair with its defect proof '
                     'and post-repair verification) [K06]')
-    want = ATTESTATION_RULES[stage]
+    full = ATTESTATION_RULES[stage]
+    entry_date = _parse_date(entry.get('date'))
+    want = [rule for rule in full
+            if _rule_binds(stage, rule, entry_date)]
     got = entry.get('attestations')
     if not isinstance(got, list):
         errors.append(
@@ -350,7 +381,9 @@ def stage_rule_errors(record, stage, entry=None):
                         " is 'na' without a reason")
             elif item['status'] == 'waived':
                 errors.extend(_waiver_errors(stage, rule, item, entry))
-        if sorted(seen) != sorted(want):
+        unknown = [rule for rule in seen if rule not in full]
+        if unknown or len(seen) != len(set(seen)) or \
+                any(rule not in seen for rule in want):
             errors.append(
                 "stage '" + stage + "' attestations must cover exactly " +
                 ', '.join(want) + '; got ' +
