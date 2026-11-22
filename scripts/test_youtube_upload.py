@@ -2,6 +2,7 @@ import base64
 import importlib.util
 import json
 import os
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -342,6 +343,179 @@ class CaptionTests(unittest.TestCase):
         self.assertIn(b'"isDraft": false', body)
         self.assertIn(b"Hi", body)
         self.assertTrue(body.endswith(f"--{boundary}--\r\n".encode()))
+
+
+def _srt_bytes(cues):
+    out = []
+    for i, text in enumerate(cues, 1):
+        out.append(f"{i}\n00:00:{i:02d},000 --> 00:00:{i:02d},500\n{text}\n")
+    return ("\n".join(out)).encode()
+
+
+class BoundaryTests(unittest.TestCase):
+    """Upload-boundary verification (audit 2026-11-22, finding 1 +
+    items I/J): channel binding, the daily slot, the state record,
+    rights status, repair visibility, caption read-back."""
+
+    def fake_api(self, channel_id=None, publish_ats=(), track_kind="standard",
+                 served_cues=("One.", "Two.")):
+        channel_id = up.EXPECTED_CHANNEL_ID if channel_id is None else channel_id
+
+        def http(method, url, headers=None, body=None):
+            if "/channels?part=id" in url:
+                payload = {"items": [{"id": channel_id}]}
+            elif "/channels?part=contentDetails" in url:
+                payload = {"items": [{"contentDetails": {
+                    "relatedPlaylists": {"uploads": "PL1"}}}]}
+            elif "/playlistItems" in url:
+                payload = {"items": [{"contentDetails": {"videoId": "V1"}}]}
+            elif "/videos?part=status" in url:
+                payload = {"items": [{"status": {"publishAt": p}}
+                                     for p in publish_ats]}
+            elif "/captions?part=snippet" in url:
+                payload = {"items": [{"id": "T1", "snippet": {
+                    "language": "en", "trackKind": track_kind}}]}
+            elif "/captions/T1" in url:
+                return 200, {}, _srt_bytes(served_cues)
+            else:  # pragma: no cover - unexpected call
+                raise AssertionError("unexpected URL: " + url)
+            return 200, {}, json.dumps(payload).encode()
+
+        return http
+
+    def test_channel_binding_ok(self):
+        self.assertEqual(up.verify_channel("t", http=self.fake_api()),
+                         up.EXPECTED_CHANNEL_ID)
+
+    def test_wrong_channel_refused(self):
+        with self.assertRaisesRegex(up.UploadError, "not Time And Ledger"):
+            up.verify_channel("t", http=self.fake_api(
+                channel_id="UCxLUSU0MscxJirp2z3-7a_w"))
+
+    def test_slot_free_at_1600_et_passes(self):
+        up.validate_publish_slot("2026-11-24T21:00:00Z", [])
+
+    def test_slot_wrong_local_time_refused(self):
+        with self.assertRaisesRegex(up.UploadError, "not 16:00"):
+            up.validate_publish_slot("2026-11-24T20:00:00Z", [])
+
+    def test_slot_taken_refused(self):
+        with self.assertRaisesRegex(up.UploadError, "already held"):
+            up.validate_publish_slot(
+                "2026-11-24T21:00:00Z", ["2026-11-24T21:00:00Z"])
+
+    def test_scheduled_publish_ats_collected(self):
+        found = up._scheduled_publish_ats(
+            "t", self.fake_api(publish_ats=["2026-11-24T21:00:00Z"]))
+        self.assertEqual(found, ["2026-11-24T21:00:00Z"])
+
+    # -- state record -------------------------------------------------
+
+    def build_record(self, tmp, repairs=3, package=None):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]
+                               / "TOOLCHAIN/SYSTEM/scripts/python"))
+        import episode_state as E
+
+        def attest(stage):
+            return [{"rule": r, "status": "done"}
+                    for r in E.ATTESTATION_RULES[stage]]
+
+        base = Path(tmp)
+        files = {"topic": "plan.md", "comparison": "comparison.md",
+                 "text_lock": "lock.json", "voice": "voice.md",
+                 "scene_sample": "sample.mp4", "full_render": "full.mp4",
+                 "final_package": "package.json"}
+        for name in files.values():
+            (base / name).write_bytes((name + "-bytes").encode())
+        if package is not None:
+            (base / "package.json").write_text(json.dumps(package))
+        state = base / "episode-state.json"
+        for stage in E.STAGES:
+            kw = {"attestations": attest(stage)}
+            if stage == "voice":
+                kw["checks"] = {"synthesis_requests": 2,
+                                "repair_requests": repairs,
+                                "repair_log": "voice.md"}
+            E.record_stage(state, stage, files[stage], "test",
+                           "2026-11-19", **kw)
+        return state, base / "full.mp4"
+
+    def test_state_record_happy_path(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            state, video = self.build_record(
+                tmp, package={"qc_status": "PASS"})
+            report = up.verify_state_record(state, video)
+            self.assertEqual(report["repair_requests"], 3)
+
+    def test_state_record_qc_block_shape_accepted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            state, video = self.build_record(
+                tmp, package={"gemini_qc_video_pass": {"attempts": 4}})
+            up.verify_state_record(state, video)
+
+    def test_video_hash_mismatch_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            state, video = self.build_record(
+                tmp, package={"qc_status": "PASS"})
+            other = Path(tmp) / "other.mp4"
+            other.write_bytes(b"different bytes")
+            with self.assertRaisesRegex(up.UploadError, "does not match"):
+                up.verify_state_record(state, other)
+
+    def test_missing_qc_statement_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            state, video = self.build_record(tmp, package={"title": "x"})
+            with self.assertRaisesRegex(up.UploadError, "no QC outcome"):
+                up.verify_state_record(state, video)
+
+    def test_rights_case_review_blocks(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            state, video = self.build_record(
+                tmp, package={"qc_status": "PASS", "assets": [
+                    {"name": "photo.jpg",
+                     "rights_status": "case_review_required"}]})
+            with self.assertRaisesRegex(up.UploadError,
+                                        "case_review_required"):
+                up.verify_state_record(state, video)
+
+    def test_high_repair_count_needs_note(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            state, video = self.build_record(
+                tmp, repairs=12, package={"qc_status": "PASS"})
+            with self.assertRaisesRegex(up.UploadError, "repair_note"):
+                up.verify_state_record(state, video)
+        with tempfile.TemporaryDirectory() as tmp:
+            state, video = self.build_record(
+                tmp, repairs=12,
+                package={"qc_status": "PASS",
+                         "repair_note": "12 whole-piece regenerations, "
+                                        "each logged with proof in voice.md"})
+            up.verify_state_record(state, video)
+
+    # -- caption read-back ---------------------------------------------
+
+    def test_caption_readback_match(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            srt = Path(tmp) / "captions.srt"
+            srt.write_bytes(_srt_bytes(["One.", "Two."]))
+            count = up.verify_captions("t", "V1", srt,
+                                       http=self.fake_api())
+            self.assertEqual(count, 2)
+
+    def test_caption_readback_mismatch_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            srt = Path(tmp) / "captions.srt"
+            srt.write_bytes(_srt_bytes(["One.", "Changed."]))
+            with self.assertRaisesRegex(up.UploadError, "mismatch"):
+                up.verify_captions("t", "V1", srt, http=self.fake_api())
+
+    def test_caption_readback_asr_only_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            srt = Path(tmp) / "captions.srt"
+            srt.write_bytes(_srt_bytes(["One.", "Two."]))
+            with self.assertRaisesRegex(up.UploadError, "no non-ASR"):
+                up.verify_captions("t", "V1", srt,
+                                   http=self.fake_api(track_kind="asr"))
 
 
 if __name__ == "__main__":

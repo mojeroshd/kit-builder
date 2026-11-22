@@ -11,6 +11,17 @@ Hard rules baked into this module:
   "private" — the tool never uploads a video directly as public.
 - No YouTube request is made without OAuth credentials that the owner created
   in his own Google Cloud project and approved in a one-time consent flow.
+- The upload command verifies its boundary before uploading (audit
+  2026-11-22, finding 1): --approved alone is not sufficient. The token
+  must be bound to Time And Ledger (channels.list), a requested publishAt
+  must satisfy the daily-slot rule (16:00 America/New_York, one episode
+  per New York date, checked against the channel's scheduled videos),
+  and --state must name the episode's state record, whose final_package
+  stage must verify, whose sealed full_render hash must equal the video
+  file's, and whose final-package record must state QC explicitly.
+  Attached captions are verified by read-back (track list + cue-text
+  comparison), because captions.insert can report success with no
+  track serving.
 - Secrets (GitHub token, OAuth client JSON, OAuth token JSON) live only in
   the protected location outside every repo (default ~/workspace/user/files/,
   mode 0600). They are read into memory, never printed and never logged.
@@ -30,10 +41,34 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 PRIVACY_STATUS = "private"  # the only status this tool will ever send
+API_BASE = "https://www.googleapis.com/youtube/v3"
+# The one channel this tool may ever upload to (Time And Ledger).
+# A token bound to any other channel — the picker trap of lesson
+# L352, where "Your Money Your Life" bound a token to Sir Papion —
+# is refused before any upload (audit 2026-11-22, finding 1).
+EXPECTED_CHANNEL_ID = "UC60bHFNe0g4hlUEC1dyTdog"
+# Owner scheduling rule: one episode per day, published at 16:00
+# America/New_York. A publishAt at any other local time, or on a
+# New York date another video already holds, is refused.
+SLOT_HOUR = 16
+SLOT_TZ = ZoneInfo("America/New_York")
+# Repair-count visibility (audit 2026-11-22, item J): the voice
+# entry's repair_requests is printed in every upload report; at
+# or above this count the final package must carry a recorded
+# repair_note. Visibility only — the owner's counting ruling
+# forbids a hard cap, and none is imposed here.
+REPAIR_NOTE_THRESHOLD = 10
+# Per-asset rights status (audit 2026-11-22, item I): the fixed
+# vocabulary a final-package record may declare per asset.
+# case_review_required blocks the upload; an unlisted status
+# fails closed as unreviewed.
+RIGHTS_OK = {"PD", "CC0", "CC BY", "CC BY-SA", "licensed"}
+RIGHTS_BLOCKED = {"case_review_required"}
 YOUTUBE_UPLOAD_SCOPE = "https://www.googleapis.com/auth/youtube.upload"
 YOUTUBE_CAPTIONS_SCOPE = "https://www.googleapis.com/auth/youtube.force-ssl"
 SCOPES = [YOUTUBE_UPLOAD_SCOPE, YOUTUBE_CAPTIONS_SCOPE]
@@ -141,6 +176,186 @@ def validate_publish_at(value):
     except ValueError:
         raise UploadError(f"publishAt is not a real date/time: {value!r}") from None
     return value
+
+
+# --------------------------------------------------------------------------
+# Boundary verification (audit 2026-11-22, finding 1 + items I/J)
+#
+# --approved used to be the ONLY check before an upload. The upload
+# boundary now verifies, in order: the token's channel binding, the
+# daily-slot rule, and the episode state record (final_package
+# stage rule-clean, the video file hash-equal to the sealed
+# full_render entry, an explicit QC statement in the final-package
+# record, per-asset rights status, repair-count visibility).
+# Every failure is an UploadError raised before the upload starts.
+# --------------------------------------------------------------------------
+
+def _api_get(token, path, http):
+    status, _, data = http("GET", API_BASE + path,
+                           {"Authorization": f"Bearer {token}"})
+    if status != 200:
+        raise UploadError(f"YouTube API GET {path.split('?')[0]} failed: "
+                          f"HTTP {status}")
+    return json.loads(data)
+
+
+def verify_channel(token, http=None):
+    """The token must be bound to Time And Ledger, exactly."""
+    data = _api_get(token, "/channels?part=id&mine=true",
+                    http or http_request)
+    ids = [item.get("id") for item in data.get("items", [])]
+    if ids != [EXPECTED_CHANNEL_ID]:
+        raise UploadError(
+            f"refusing: the OAuth token is bound to channel(s) {ids}, not "
+            f"Time And Ledger ({EXPECTED_CHANNEL_ID}). The account-picker "
+            "rule (lesson L352): pick \"What's going on?\" first, then the "
+            "brand account; verify with channels.list before any upload.")
+    return EXPECTED_CHANNEL_ID
+
+
+def _scheduled_publish_ats(token, http=None):
+    """Every publishAt instant currently held on the channel."""
+    http = http or http_request
+    data = _api_get(token, "/channels?part=contentDetails&mine=true", http)
+    items = data.get("items", [])
+    if not items:
+        raise UploadError("channels.list returned no channel for the token")
+    uploads = items[0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    video_ids = []
+    page = ""
+    while True:
+        data = _api_get(
+            token,
+            "/playlistItems?part=contentDetails&maxResults=50"
+            f"&playlistId={uploads}" + (f"&pageToken={page}" if page else ""),
+            http)
+        for item in data.get("items", []):
+            video_ids.append(item["contentDetails"]["videoId"])
+        page = data.get("nextPageToken") or ""
+        if not page:
+            break
+    found = []
+    for i in range(0, len(video_ids), 50):
+        chunk = ",".join(video_ids[i:i + 50])
+        data = _api_get(token, f"/videos?part=status&id={chunk}", http)
+        for item in data.get("items", []):
+            publish_at = item.get("status", {}).get("publishAt")
+            if publish_at:
+                found.append(publish_at)
+    return found
+
+
+def validate_publish_slot(publish_at, existing_publish_ats):
+    """The daily-slot rule: exactly 16:00 America/New_York, and no
+    other video may already hold that New York date."""
+    validate_publish_at(publish_at)
+    target = datetime.strptime(
+        publish_at, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    local = target.astimezone(SLOT_TZ)
+    if (local.hour, local.minute, local.second) != (SLOT_HOUR, 0, 0):
+        raise UploadError(
+            f"refusing: publishAt {publish_at} is {local:%H:%M} in "
+            "America/New_York, not 16:00 — the daily slot is 16:00 "
+            "America/New_York (owner scheduling rule)")
+    for other in existing_publish_ats:
+        try:
+            other_dt = datetime.strptime(
+                other, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        except (TypeError, ValueError):
+            continue
+        if other_dt.astimezone(SLOT_TZ).date() == local.date():
+            raise UploadError(
+                f"refusing: the {local.date()} slot (16:00 "
+                f"America/New_York) is already held by a video scheduled "
+                f"at {other} — one episode per day (owner scheduling rule)")
+    return publish_at
+
+
+def _sha256_file(path):
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def verify_state_record(state_path, video_path):
+    """Bind the upload to the episode's sealed state record.
+
+    The final_package stage must verify rule-clean; the video
+    file's SHA-256 must equal the sealed full_render entry; the
+    final-package record must state QC explicitly (a qc_status
+    string or the gemini_qc_video_pass accounting block), declare
+    no asset whose rights still need case review, and — when the
+    voice repair count is high — carry a repair_note. Returns a
+    report dict including the repair count for the upload report.
+    """
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import episode_state as state_mod
+    state_path = Path(state_path)
+    try:
+        state_mod.verify_stage(state_path, "final_package")
+        record = state_mod.load(state_path)
+    except ValueError as exc:
+        raise UploadError(
+            f"refusing: the episode state record does not verify: {exc}"
+        ) from exc
+    stages = record.get("stages", {})
+    full_render = stages.get("full_render", {})
+    digest = _sha256_file(video_path)
+    if digest != full_render.get("sha256"):
+        raise UploadError(
+            "refusing: the video file's SHA-256 does not match the "
+            "state record's sealed full_render entry — the upload must "
+            "be the exact sealed render")
+    base = state_path.parent
+    artifact_rel = stages.get("final_package", {}).get("artifact", "")
+    artifact_path = base / artifact_rel
+    if not artifact_path.is_file():
+        raise UploadError(
+            f"refusing: the final-package record is missing: {artifact_path}")
+    try:
+        package = json.loads(artifact_path.read_text(encoding="utf-8"))
+    except ValueError as exc:
+        raise UploadError(
+            f"refusing: the final-package record is not JSON: {exc}"
+        ) from exc
+    qc_status = package.get("qc_status")
+    qc_block = package.get("gemini_qc_video_pass")
+    if not (isinstance(qc_status, str) and qc_status.strip()) \
+            and not isinstance(qc_block, dict):
+        raise UploadError(
+            "refusing: the final-package record states no QC outcome "
+            "(neither a qc_status nor the gemini_qc_video_pass accounting "
+            "block) — QC presence must be explicit, not assumed")
+    for asset in package.get("assets") or []:
+        if not isinstance(asset, dict) or "rights_status" not in asset:
+            continue
+        status = asset["rights_status"]
+        name = asset.get("name") or asset.get("file") or "<unnamed>"
+        if status in RIGHTS_BLOCKED:
+            raise UploadError(
+                f"refusing: asset {name} has rights_status "
+                "case_review_required — per-asset rights review must "
+                "clear before release (audit 2026-11-22, item I)")
+        if status not in RIGHTS_OK:
+            raise UploadError(
+                f"refusing: asset {name} has unreviewed rights_status "
+                f"{status!r} (allowed: {sorted(RIGHTS_OK)})")
+    repairs = stages.get("voice", {}).get("checks", {}).get(
+        "repair_requests")
+    if isinstance(repairs, int) and repairs >= REPAIR_NOTE_THRESHOLD:
+        note = package.get("repair_note")
+        if not (isinstance(note, str) and note.strip()):
+            raise UploadError(
+                f"refusing: the voice entry records {repairs} repair "
+                f"generations (>={REPAIR_NOTE_THRESHOLD}) but the "
+                "final-package record carries no repair_note explaining "
+                "them (audit 2026-11-22, item J — visibility, not a cap)")
+    return {"video_sha256": digest,
+            "repair_requests": repairs,
+            "qc_status": qc_status if isinstance(qc_status, str) else
+            "gemini_qc_video_pass accounting present"}
 
 
 def build_video_body(metadata, category_id=DEFAULT_CATEGORY_ID, publish_at=None):
@@ -528,6 +743,56 @@ def insert_captions(token, video_id, srt_path, http=http_request, **kwargs):
         raise UploadError(f"caption insert failed: HTTP {status}: {data[:200]!r}")
 
 
+def _srt_cues(srt_bytes):
+    """Cue texts of an SRT file, whitespace-normalised, in order."""
+    text = srt_bytes.decode("utf-8", errors="replace")
+    cues = []
+    for block in re.split(r"\r?\n\r?\n", text.strip()):
+        lines = [ln for ln in block.splitlines() if ln.strip()]
+        timing = next((i for i, ln in enumerate(lines) if "-->" in ln),
+                      None)
+        if timing is None:
+            continue
+        cues.append(" ".join(" ".join(lines[timing + 1:]).split()))
+    return cues
+
+
+def verify_captions(token, video_id, srt_path, http=None):
+    """Caption read-back (owner rule): captions.insert reporting
+    success is not proof — list the tracks, require a non-ASR
+    English track, download it, and compare its cue texts with the
+    local SRT's. Any mismatch refuses."""
+    http = http or http_request
+    data = _api_get(token, f"/captions?part=snippet&videoId={video_id}",
+                    http)
+    track = None
+    for item in data.get("items", []):
+        snippet = item.get("snippet", {})
+        if snippet.get("language", "").lower().startswith("en") \
+                and snippet.get("trackKind") != "asr":
+            track = item
+            break
+    if track is None:
+        raise UploadError(
+            "caption read-back failed: no non-ASR English caption track "
+            "is serving on the uploaded video")
+    status, _, data = http(
+        "GET", API_BASE + f"/captions/{track['id']}?tfmt=srt",
+        {"Authorization": f"Bearer {token}"})
+    if status != 200:
+        raise UploadError(f"caption read-back download failed: HTTP {status}")
+    served = _srt_cues(data)
+    local = _srt_cues(Path(srt_path).read_bytes())
+    if served != local:
+        first = next((i for i, pair in enumerate(zip(served, local))
+                      if pair[0] != pair[1]), min(len(served), len(local)))
+        raise UploadError(
+            f"caption read-back mismatch: {len(served)} cues serving vs "
+            f"{len(local)} in the local SRT; first difference at cue "
+            f"{first + 1}")
+    return len(local)
+
+
 # --------------------------------------------------------------------------
 # CLI
 # --------------------------------------------------------------------------
@@ -601,10 +866,28 @@ def cmd_auth_exchange(args):
 def cmd_upload(args):
     if not args.approved:
         raise UploadError("refusing: --approved is required (the owner's Gate 5 acceptance for this episode)")
+    if not args.state:
+        raise UploadError(
+            "refusing: --state is required with --approved — the upload "
+            "boundary verifies the episode state record, the channel "
+            "binding and the daily slot, not the flag alone "
+            "(audit 2026-11-22, finding 1)")
     metadata = parse_publication_package(Path(args.package).read_text(encoding="utf-8"), args.title)
     body = build_video_body(metadata, args.category_id, publish_at=args.publish_at)
     client = load_client(args.client)
     token = access_token(client, args.token)
+    verify_channel(token)
+    print(f"channel verified: Time And Ledger ({EXPECTED_CHANNEL_ID})")
+    if args.publish_at:
+        validate_publish_slot(args.publish_at,
+                               _scheduled_publish_ats(token, http_request))
+        print(f"slot verified: {args.publish_at} is the free 16:00 "
+              "America/New_York slot for its date")
+    report = verify_state_record(args.state, args.video)
+    print(f"state record verified: final_package rule-clean; video "
+          f"SHA-256 matches the sealed full_render entry")
+    print(f"voice repair generations on record: "
+          f"{report['repair_requests']} (visibility, item J)")
     video_id = resumable_upload(token, body, args.video)
     print(f"video id: {video_id}")
     print(f"Studio: https://studio.youtube.com/video/{video_id}/edit")
@@ -615,7 +898,9 @@ def cmd_upload(args):
         print("privacy: private (draft). The owner publishes from Studio.")
     if args.captions:
         insert_captions(token, video_id, args.captions)
-        print("captions attached (en).")
+        cues = verify_captions(token, video_id, args.captions)
+        print(f"captions attached (en) and verified by read-back "
+              f"({cues} cues match the local SRT).")
     if args.thumbnail:
         set_thumbnail(token, video_id, args.thumbnail)
         print("thumbnail attached.")
@@ -671,6 +956,9 @@ def main(argv=None):
                                         "(the body stays private; YouTube flips it at that time)")
     p.add_argument("--client", default=str(DEFAULT_CLIENT_FILE))
     p.add_argument("--token", default=str(DEFAULT_TOKEN_FILE))
+    p.add_argument("--state", help="the episode's episode-state.json — required with "
+                                   "--approved; the upload verifies the sealed record, "
+                                   "the channel binding and the daily slot before uploading")
     p.add_argument("--approved", action="store_true", help="assert the owner's acceptance for this episode")
     p.set_defaults(fn=cmd_upload)
 
