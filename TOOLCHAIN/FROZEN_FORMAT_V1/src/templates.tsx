@@ -11,8 +11,8 @@ import {
   AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig,
 } from 'remotion';
 import { layoutShot } from './layout.mjs';
-import { lerp, springAt, springTable } from './camera.mjs';
-import { FONT_CSS, GOLD, GRADE_FILTER, INK, LINE_HEIGHT, MUTED, PLATE_BG } from './theme';
+import { lerp, springAt, springProgress, springTable } from './camera.mjs';
+import { FONT_CSS, GOLD, GRADE_FILTER, INK, LINE_HEIGHT, MUTED, PLATE_BG, PLATE_BG_FROSTED } from './theme';
 // @remotion/layout-utils is vendored with the library (vendor/@remotion/
 // layout-utils) and copied into the host project's node_modules by the
 // pilot prep step; see docs/FROZEN_FORMAT_V1.md.
@@ -30,7 +30,7 @@ export type ShotData = {
 
 type El = {
   id: string; kind: string; role?: string; text?: string;
-  fontKey?: string; fontSize?: number; plate?: boolean;
+  fontKey?: string; fontSize?: number; plate?: boolean; frosted?: boolean;
   bbox: { x: number; y: number; w: number; h: number };
   frames: { from: number; to: number };
 };
@@ -115,6 +115,25 @@ const TextEl: React.FC<{ el: El; color?: string; align?: string; letterSpacing?:
 
 const PlateEl: React.FC<{ el: El; radius?: number }> = ({ el, radius = 3 }) => {
   const frame = useCurrentFrame();
+  const { height } = useVideoConfig();
+  // Frosted text-backing plates (format v1.7, pilot iteration -07):
+  // the layout engine flags text-backing plates (statement / caption /
+  // card / value) frosted; the plate turns translucent and the
+  // background blurs beneath it, so the image ghosts through instead
+  // of a solid black slab. Blur scales with the render height so the
+  // treatment is identical at sample and full-res scales. Chart
+  // plates and the credit plate are never flagged.
+  if ((el as any).frosted) {
+    const blur = Math.max(2, Math.round(12 * (height / 1080)));
+    return (
+      <div style={{
+        ...box(el), background: PLATE_BG_FROSTED, borderRadius: radius,
+        backdropFilter: `blur(${blur}px) saturate(0.85) brightness(0.94)`,
+        WebkitBackdropFilter: `blur(${blur}px) saturate(0.85) brightness(0.94)`,
+        boxShadow: '0 6px 30px rgba(0,0,0,0.45)', opacity: elOpacity(frame, el),
+      }} />
+    );
+  }
   return (
     <div style={{
       ...box(el), background: PLATE_BG, borderRadius: radius,
@@ -125,15 +144,33 @@ const PlateEl: React.FC<{ el: El; radius?: number }> = ({ el, radius = 3 }) => {
 
 const PhotoBg: React.FC<{ shot: ShotData; dim?: number }> = ({ shot, dim = 1 }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { width, height, fps } = useVideoConfig();
   // Baked critically-damped spring camera (src/camera.mjs): the motion
   // history is a precomputed table, so the drift is frame-deterministic.
   // Only this background layer ever moves — text is never transformed.
   const table = useMemo(() => springTable(shot.duration_s), [shot.duration_s]);
   const p = springAt(table, frame / fps, shot.duration_s);
-  const seed = [...shot.shot_id].reduce((a, c) => a + c.charCodeAt(0), 0);
-  const scale = seed % 2 === 0 ? lerp(1.05, 1.12, p) : lerp(1.12, 1.05, p);
-  const tx = (seed % 2 === 0 ? 1 : -1) * (p - 0.5) * 2.2;
+  // Camera path (pilot iteration -05): the layout engine records the
+  // backdrop camera on the photo element (props.camera in the shot
+  // data, else the historical seed drift); render exactly that path,
+  // so the manifest's camera is the camera on screen.
+  const cam = useMemo(() => {
+    try {
+      const l = layoutShot(shot as any, { width, height, fps }) as { elements: El[] };
+      return (l.elements.find((e) => e.kind === 'photo') as any)?.camera as
+        { scaleFrom: number; scaleTo: number; txFrom: number; txTo: number } | undefined;
+    } catch { return undefined; }
+  }, [shot, width, height, fps]);
+  let scale: number;
+  let tx: number;
+  if (cam) {
+    scale = lerp(cam.scaleFrom, cam.scaleTo, p);
+    tx = lerp(cam.txFrom, cam.txTo, p);
+  } else {
+    const seed = [...shot.shot_id].reduce((a, c) => a + c.charCodeAt(0), 0);
+    scale = seed % 2 === 0 ? lerp(1.05, 1.12, p) : lerp(1.12, 1.05, p);
+    tx = (seed % 2 === 0 ? 1 : -1) * (p - 0.5) * 2.2;
+  }
   if (!shot.asset) return null;
   return (
     <AbsoluteFill style={{ overflow: 'hidden', background: '#0e0d0b' }}>
@@ -152,16 +189,31 @@ const MatteBg: React.FC = () => (
   }} />
 );
 
+// Bottom-left credit (owner style ruling, pilot iteration -02;
+// geometry corrected in iteration -03): a gold VERTICAL bar at the
+// left edge of the credit text, both inside the plate the layout
+// engine boxed. The rule geometry rides on the element (el.rule) so
+// the render draws exactly what the manifest describes. The plate is
+// near-opaque: at 0.72 alpha it washed out over bright document pages
+// (the -02 B6_C2 credit) even where the boxes did not overlap.
 const CreditEl: React.FC<{ el: El }> = ({ el }) => {
   const frame = useCurrentFrame();
   fitGuard(el, 0.6);
+  const rule = (el as any).rule as { w: number; h: number; gap: number; padX: number; padY: number } | undefined;
   return (
     <div style={{
-      ...box(el), background: 'rgba(10,11,13,0.72)', borderRadius: 2,
-      display: 'flex', alignItems: 'center', justifyContent: 'center',
-      ...FONT_CSS.garamond400, fontSize: el.fontSize, color: MUTED, letterSpacing: 0.6,
+      ...box(el), background: 'rgba(10,11,13,0.92)', borderRadius: 2,
+      display: 'flex', flexDirection: 'row', alignItems: 'center',
+      padding: rule ? `${rule.padY}px ${rule.padX}px` : undefined,
+      boxSizing: 'border-box',
       opacity: elOpacity(frame, el, 6, 4),
-    }}>{el.text}</div>
+    }}>
+      {rule ? <div style={{ width: rule.w, height: rule.h, background: GOLD, flexShrink: 0 }} /> : null}
+      <div style={{
+        ...FONT_CSS.garamond400, fontSize: el.fontSize, color: MUTED, letterSpacing: 0.6,
+        whiteSpace: 'nowrap', marginLeft: rule ? rule.gap : 0,
+      }}>{el.text}</div>
+    </div>
   );
 };
 
@@ -224,18 +276,77 @@ export const DocPage: React.FC<{ shot: ShotData }> = ({ shot }) => {
   const plate = elements.find((e) => e.id.endsWith(':caption-plate'));
   const credit = pick(elements, 'credit');
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const table = useMemo(() => springTable(shot.duration_s), [shot.duration_s]);
-  const p = springAt(table, frame / fps, shot.duration_s);
+  const { width, height, fps } = useVideoConfig();
+  const zoom = (doc as any)?.zoom as { z: number; cx: number; cy: number; land_s?: number } | undefined;
+  // LAND AND HOLD (iteration -06): the push-in runs the baked spring
+  // over the layout-recorded landing window [0, zoom.land_s], NOT
+  // the whole shot — at land_s the spring sits at 1 and the final
+  // state holds for its reading time before the shot ends. (Before
+  // -06 the spring ran over the full shot duration, so the page
+  // reached full size only in the last frames and cut away unread.)
+  const zoomDur = zoom?.land_s ?? shot.duration_s;
+  const table = useMemo(() => springTable(zoomDur), [zoomDur]);
+  const p = springAt(table, frame / fps, zoomDur);
   const b = shot.props.band;
+  // BAND DRAW-ON (iteration -06): the highlight is DRAWN across the
+  // spoken lines left-to-right over its recorded window (the band
+  // element's draw {from, to}), following the same baked spring —
+  // a clip sweep, never a complete rectangle fading in. The band
+  // rides inside the doc div, so the draw tracks the zoom.
+  const draw = (band as any)?.draw as { from: number; to: number } | undefined;
+  const drawDur = draw ? Math.max(0.1, draw.to - draw.from) : 0;
+  const drawTable = useMemo(
+    () => (draw ? springTable(drawDur) : null),
+    [draw, drawDur],
+  );
+  const drawP = draw ? springAt(drawTable, frame / fps - draw.from, drawDur) : 1;
+  // Push-in (iteration -02; centre rule in iteration -04; visible
+  // zoom restored in iteration -05): when the layout recorded a
+  // zoom (target = props.focus, else the highlight band), the camera
+  // (image layer only — the band rides inside the same div) pushes in,
+  // following the same baked spring as every other camera move. The
+  // end state is computed by the layout engine and recorded as
+  // doc.zoom, so the zoom that renders is the zoom the manifest
+  // describes. Since iteration -04 the pivot is the document VIEW's
+  // own centre — (zoom.cx, zoom.cy) IS that centre and never moves —
+  // so the push-in lands on the document's centre by construction;
+  // the data aims it via props.crop (the presented excerpt), never
+  // by re-aiming the zoom at an off-center rect.
+  let docTransform = `scale(${1 + 0.05 * p})`;
+  let docOrigin = '50% 50%';
+  const crop = (doc as any)?.crop as { x0: number; y0: number; x1: number; y1: number } | undefined;
+  // Iteration -05: the zoom target may be the highlight band (no
+  // focus prop) — the transform keys on the recorded zoom alone.
+  if (doc && zoom) {
+    const db = doc.bbox;
+    const ox = db.w / 2;
+    const oy = db.h / 2;
+    const fcx = db.x + ox;
+    const fcy = db.y + oy;
+    const zp = 1 + (zoom.z - 1) * p;
+    const cxp = fcx + (zoom.cx - fcx) * p;
+    const cyp = fcy + (zoom.cy - fcy) * p;
+    const tx = cxp - db.x - ox * zp;
+    const ty = cyp - db.y - oy * zp;
+    docOrigin = '0 0';
+    docTransform = `translate(${tx}px, ${ty}px) scale(${zp})`;
+  }
   return (
     <AbsoluteFill style={{ background: '#0e0d0b' }}>
       {doc && shot.asset ? (
         <div style={{
-          ...box(doc), transform: `scale(${1 + 0.05 * p})`,
+          ...box(doc), transform: docTransform, transformOrigin: docOrigin,
           boxShadow: '0 10px 60px rgba(0,0,0,0.6)', overflow: 'hidden',
         }}>
-          <Img src={staticFile(`img/${shot.asset.file}`)} style={{
+          <Img src={staticFile(`img/${shot.asset.file}`)} style={crop ? {
+            // Excerpt crop (iteration -04): the full page is scaled so
+            // the recorded crop rect exactly fills the doc view; the
+            // band (positioned in view coordinates) rides on top.
+            position: 'absolute', maxWidth: 'none',
+            width: `${100 / (crop.x1 - crop.x0)}%`, height: `${100 / (crop.y1 - crop.y0)}%`,
+            left: `${(-crop.x0 / (crop.x1 - crop.x0)) * 100}%`, top: `${(-crop.y0 / (crop.y1 - crop.y0)) * 100}%`,
+            objectFit: 'fill', filter: GRADE_FILTER,
+          } : {
             width: '100%', height: '100%', objectFit: 'fill', filter: GRADE_FILTER,
           }} />
           {band && b ? (
@@ -246,6 +357,7 @@ export const DocPage: React.FC<{ shot: ShotData }> = ({ shot }) => {
               background: 'rgba(201,170,115,0.30)',
               border: `${Math.max(2, doc.bbox.h * 0.004)}px solid rgba(201,170,115,0.95)`,
               boxSizing: 'border-box', opacity: elOpacity(frame, band, 8, 5),
+              clipPath: draw ? `inset(0 ${(1 - drawP) * 100}% 0 0)` : undefined,
             }} />
           ) : null}
         </div>
@@ -335,14 +447,42 @@ function formatCount(target: number, progress: number) {
 
 export const NumberCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
   const { elements } = useLayout(shot);
+  const plate = elements.find((e) => e.id.endsWith(':value-plate'));
   const value = pick(elements, 'text', 'value');
   const label = pick(elements, 'text', 'value-label');
+  const credit = pick(elements, 'credit');
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   let valueText = value?.text ?? '';
   const v = shot.props.value;
   if (value) fitGuard(value);
-  if (value && v?.count) {
+  if (value && v?.anchors) {
+    // Anchored count (iteration -03, replacing the removed steps):
+    // the number rolls CONTINUOUSLY, passing each anchor value at
+    // its recorded time (the narration beats), with a smoothstep ease
+    // inside each leg so it settles onto each spoken figure instead
+    // of swapping cards.
+    const m = /^(\D*)([\d,]+(?:\.\d+)?)(.*)$/.exec(v.text);
+    if (m) {
+      const t = frame / fps;
+      const A = v.anchors as { value: number; at: number }[];
+      let val = A[0].value;
+      if (t >= A[A.length - 1].at) {
+        val = A[A.length - 1].value;
+      } else {
+        for (let i = 1; i < A.length; i++) {
+          if (t <= A[i].at) {
+            const span = A[i].at - A[i - 1].at;
+            const u = span <= 0 ? 1 : (t - A[i - 1].at) / span;
+            const e = u * u * (3 - 2 * u);
+            val = A[i - 1].value + (A[i].value - A[i - 1].value) * e;
+            break;
+          }
+        }
+      }
+      valueText = `${m[1]}${Math.round(val).toLocaleString('en-US')}${m[3]}`;
+    }
+  } else if (value && v?.count) {
     const m = /^(\D*)([\d,]+(?:\.\d+)?)(.*)$/.exec(v.text);
     if (m) {
       const target = parseFloat(m[2].replace(/,/g, ''));
@@ -354,7 +494,8 @@ export const NumberCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
   }
   return (
     <AbsoluteFill>
-      <MatteBg />
+      <PhotoBg shot={shot} dim={0.72} />
+      {plate ? <PlateEl el={plate} radius={8} /> : null}
       {value ? (
         <div style={{
           ...box(value), ...FONT_CSS.playfair900, fontSize: value.fontSize, color: GOLD,
@@ -363,6 +504,7 @@ export const NumberCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
         }}>{valueText}</div>
       ) : null}
       {label ? <TextEl el={label} color={INK} align="center" letterSpacing={label.fontSize ? label.fontSize * 0.06 : 0} /> : null}
+      {credit ? <CreditEl el={credit} /> : null}
     </AbsoluteFill>
   );
 };
@@ -392,10 +534,11 @@ export const KineticStatement: React.FC<{ shot: ShotData }> = ({ shot }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const groups: { text: string; at: number }[] = shot.props.statement?.groups ?? [];
+  const wordList: { text: string; at: number }[] | undefined = shot.props.statement?.words;
   if (st) fitGuard(st);
   const words = (st?.text ?? '').split(/\s+/).filter(Boolean);
   const groupOf: number[] = [];
-  if (groups.length) {
+  if (!wordList && groups.length) {
     let gi = 0;
     let acc = '';
     for (const w of words) {
@@ -404,25 +547,69 @@ export const KineticStatement: React.FC<{ shot: ShotData }> = ({ shot }) => {
       if (acc === groups[gi]?.text) { gi = Math.min(gi + 1, groups.length - 1); acc = ''; }
     }
   }
+  // Render the words on the LAYOUT's lines (iteration -03): the -02
+  // renderer let flexbox re-wrap the statement freely, so the lines
+  // on screen could diverge from the manifest's lines whenever the
+  // browser's font metrics differed from the layout engine's. Words
+  // are assigned to lines by token count; each line is one nowrap row.
+  const layoutLines: string[] | undefined = (st as any)?.lines;
+  let lineWords: { text: string; i: number }[][] | null = null;
+  if (layoutLines && layoutLines.length) {
+    const rows: { text: string; i: number }[][] = [];
+    let idx = 0;
+    let ok = true;
+    for (const L of layoutLines) {
+      const n = L.split(/\s+/).filter(Boolean).length;
+      const row: { text: string; i: number }[] = [];
+      for (let k = 0; k < n; k++) {
+        if (idx + k >= words.length) { ok = false; break; }
+        row.push({ text: words[idx + k], i: idx + k });
+      }
+      if (!ok) break;
+      rows.push(row);
+      idx += n;
+    }
+    if (ok && idx === words.length) lineWords = rows;
+  }
+  const wordSpan = (w: string, i: number, lastInLine: boolean) => {
+    const g = groups.length ? groups[groupOf[i]] : null;
+    let at: number;
+    if (wordList) {
+      const entry = wordList[i];
+      if (!entry) {
+        // No silent fallback (iteration -03): layout.mjs already
+        // throws on a token/entry mismatch; a missing entry here is
+        // the B6_C3 'not.' bug and must fail the render, not render
+        // the word from frame 0.
+        throw new Error(`${shot.shot_id}: statement.words has no entry for rendered token ${i} (${JSON.stringify(w)})`);
+      }
+      at = Math.round(entry.at * fps);
+    } else {
+      at = g ? Math.round(g.at * fps) : st!.frames.from + Math.round((st!.frames.to - st!.frames.from) * (words.length <= 1 ? 0 : i / (words.length - 1)));
+    }
+    const o = interpolate(frame, [at, at + 7], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+    const outO = interpolate(frame, [st!.frames.to - 5, st!.frames.to], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+    return <span key={i} style={{ opacity: o * outO, marginRight: lastInLine ? 0 : '0.32em' }}>{w}</span>;
+  };
   return (
     <AbsoluteFill>
       {shot.asset ? <PhotoBg shot={shot} dim={0.8} /> : <MatteBg />}
       {plate ? <PlateEl el={plate} radius={8} /> : null}
       {st ? (
         <div style={{
-          ...box(st), display: 'flex', flexWrap: 'wrap', justifyContent: 'center',
-          alignContent: 'center', columnGap: '0.32em',
+          ...box(st),
           ...FONT_CSS.playfair700, fontSize: st.fontSize, color: INK,
           lineHeight: `${(st.fontSize ?? 50) * LINE_HEIGHT.playfair700}px`,
-          textShadow: '0 2px 12px rgba(0,0,0,0.8)', textAlign: 'center',
+          textShadow: '0 2px 12px rgba(0,0,0,0.8)',
+          textAlign: ((st as any).align ?? 'center') as any,
         }}>
-          {words.map((w, i) => {
-            const g = groups.length ? groups[groupOf[i]] : null;
-            const at = g ? Math.round(g.at * fps) : st.frames.from + Math.round((st.frames.to - st.frames.from) * (words.length <= 1 ? 0 : i / (words.length - 1)));
-            const o = interpolate(frame, [at, at + 7], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-            const outO = interpolate(frame, [st.frames.to - 5, st.frames.to], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-            return <span key={i} style={{ opacity: o * outO }}>{w}</span>;
-          })}
+          {lineWords
+            ? lineWords.map((row, ri) => (
+              <div key={ri} style={{ whiteSpace: 'nowrap' }}>
+                {row.map((wd, wi) => wordSpan(wd.text, wd.i, wi === row.length - 1))}
+              </div>
+            ))
+            : words.map((w, i) => wordSpan(w, i, i === words.length - 1))}
         </div>
       ) : null}
       {credit ? <CreditEl el={credit} /> : null}
@@ -445,8 +632,254 @@ export const EndCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
   );
 };
 
+/* ---------------- chart templates (format v1.4) ----------------
+ * Ported from the vendored Remocn registry. The components render
+ * EXACTLY the geometry payload layout.mjs computed (points, rects,
+ * paths, label boxes) — no local layout, no local data. Animation is
+ * a draw-on: progress u follows the baked spring step response over
+ * the chart's recorded draw window; at u = 1 the frame is the
+ * complete static chart (static-first contract). */
+
+const ChartLabel: React.FC<{ l: any }> = ({ l }) => (
+  <div style={{
+    position: 'absolute', left: l.x, top: l.y, width: l.w, height: l.h,
+    ...FONT_CSS[l.fontKey], fontSize: l.size, color: l.color,
+    lineHeight: `${l.h}px`, textAlign: l.align, whiteSpace: 'nowrap',
+  }}>{l.text}</div>
+);
+
+const ChartEl: React.FC<{ el: El }> = ({ el }) => {
+  const frame = useCurrentFrame();
+  const { width, height } = useVideoConfig();
+  const anyEl = el as any;
+  const g = anyEl.geometry;
+  const d = anyEl.drawFrames ?? el.frames;
+  const raw = d.to > d.from ? (frame - d.from) / (d.to - d.from) : 1;
+  const u = springProgress(Math.min(1, Math.max(0, raw)));
+  const baseO = elOpacity(frame, el);
+  const fade = Math.min(1, Math.max(0, (u - 0.55) / 0.45)) * baseO;
+  if (!g) return null;
+  const stag = (i: number, n = 0.07) => Math.min(1, Math.max(0, u * (1 + n * 6) - i * n));
+  let svg: React.ReactNode = null;
+  switch (anyEl.chartKind) {
+    case 'MoneyFlow': {
+      const clipW = el.bbox.x + u * el.bbox.w;
+      svg = (
+        <g>
+          <defs>
+            <clipPath id={`${el.id}-clip`}><rect x={el.bbox.x} y={0} width={Math.max(0, clipW - el.bbox.x)} height={height} /></clipPath>
+          </defs>
+          <g clipPath={`url(#${el.id}-clip)`}>
+            {g.bands.map((b: any, i: number) => (
+              <polygon key={i} points={b.pts.map((p: number[]) => p.join(',')).join(' ')} fill={b.color} opacity={0.72} stroke="rgba(10,11,14,0.9)" strokeWidth={3} />
+            ))}
+          </g>
+          {g.nodes.map((n: any, i: number) => (
+            <rect key={i} x={n.x} y={n.y} width={n.w} height={n.h} fill={n.color} opacity={stag(i, 0.05)} />
+          ))}
+        </g>
+      );
+      break;
+    }
+    case 'BarChart': {
+      svg = (
+        <g>
+          <line x1={g.baseline.x0} y1={g.baseline.y} x2={g.baseline.x1} y2={g.baseline.y} stroke="rgba(184,176,160,0.4)" strokeWidth={2} />
+          {g.rects.map((r: any, i: number) => {
+            const p = springProgress(stag(i, 0.05));
+            return <rect key={i} x={r.x} y={g.baseline.y - r.h * p} width={r.w} height={r.h * p} fill={r.color} />;
+          })}
+        </g>
+      );
+      break;
+    }
+    case 'LineChart': {
+      const pts = g.line as number[][];
+      let dot = pts[pts.length - 1];
+      let walked = 0;
+      const target = u * g.length;
+      for (let i = 1; i < pts.length; i++) {
+        const seg = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+        if (walked + seg >= target) {
+          const t = seg === 0 ? 0 : (target - walked) / seg;
+          dot = [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * t, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * t];
+          break;
+        }
+        walked += seg;
+      }
+      svg = (
+        <g>
+          <polyline points={pts.map((p) => p.join(',')).join(' ')} fill="none" stroke={GOLD} strokeWidth={3.5}
+            strokeDasharray={g.length} strokeDashoffset={g.length * (1 - u)} strokeLinejoin="round" strokeLinecap="round" />
+          {pts.map((p, i) => (
+            <circle key={i} cx={p[0]} cy={p[1]} r={5.5} fill={GOLD} opacity={u >= i / (pts.length - 1) - 0.02 ? 1 : 0.15} />
+          ))}
+          <circle cx={dot[0]} cy={dot[1]} r={10} fill="none" stroke={GOLD} strokeWidth={2} opacity={0.8} />
+          <circle cx={dot[0]} cy={dot[1]} r={4.5} fill={GOLD} />
+        </g>
+      );
+      break;
+    }
+    case 'WaterfallChart': {
+      svg = (
+        <g>
+          <line x1={el.bbox.x} y1={g.zeroY} x2={el.bbox.x + el.bbox.w} y2={g.zeroY} stroke="rgba(184,176,160,0.4)" strokeWidth={2} />
+          {g.connectors.map((c: any, i: number) => (
+            <line key={i} x1={c.x0} y1={c.y0} x2={c.x1} y2={c.y1} stroke="rgba(184,176,160,0.55)" strokeWidth={1.6} strokeDasharray="5 5" opacity={u} />
+          ))}
+          {g.rects.map((r: any, i: number) => {
+            const p = springProgress(stag(i, 0.05));
+            return <rect key={i} x={r.x} y={g.zeroY + (r.y - g.zeroY) * p} width={r.w} height={r.h * p} fill={r.color} />;
+          })}
+        </g>
+      );
+      break;
+    }
+    case 'SlopeChart': {
+      svg = (
+        <g>
+          <line x1={g.axis.x1} y1={g.axis.y0} x2={g.axis.x1} y2={g.axis.y1} stroke="rgba(184,176,160,0.3)" strokeWidth={1.5} />
+          <line x1={g.axis.x2} y1={g.axis.y0} x2={g.axis.x2} y2={g.axis.y1} stroke="rgba(184,176,160,0.3)" strokeWidth={1.5} />
+          {g.lines.map((ln: any, i: number) => {
+            const len = Math.hypot(ln.x2 - ln.x1, ln.y2 - ln.y1);
+            return (
+              <g key={i}>
+                <line x1={ln.x1} y1={ln.y1} x2={ln.x2} y2={ln.y2} stroke={ln.color} strokeWidth={ln.w}
+                  strokeDasharray={len} strokeDashoffset={len * (1 - u)} strokeLinecap="round" />
+                <circle cx={ln.x1} cy={ln.y1} r={5} fill={ln.color} opacity={u > 0.05 ? 1 : 0} />
+                <circle cx={ln.x2} cy={ln.y2} r={5} fill={ln.color} opacity={u > 0.9 ? 1 : 0} />
+              </g>
+            );
+          })}
+        </g>
+      );
+      break;
+    }
+    case 'AreaCompare': {
+      svg = (
+        <g>
+          {g.squares.map((sq: any, i: number) => (
+            <rect key={i} x={sq.x} y={sq.y} width={sq.w} height={sq.h} fill={sq.color}
+              opacity={0.92} style={{ transform: `scaleY(${springProgress(stag(i, 0.1))})`, transformBox: 'fill-box', transformOrigin: 'bottom' }} />
+          ))}
+        </g>
+      );
+      break;
+    }
+    case 'ShareDonut': {
+      svg = (
+        <g>
+          {g.paths.map((p: any, i: number) => (
+            <path key={i} d={p.d} fill={p.color} opacity={p.opacity * stag(i, 0.09)} />
+          ))}
+        </g>
+      );
+      break;
+    }
+    case 'TimeBreakdown': {
+      svg = (
+        <g>
+          {g.rows.map((row: any, ri: number) => row.rects.map((r: any, i: number) => (
+            <rect key={`${ri}-${i}`} x={r.x} y={r.y} width={r.w} height={r.h} fill={r.color}
+              style={{ transform: `scaleX(${springProgress(stag(ri * 3 + i, 0.04))})`, transformBox: 'fill-box', transformOrigin: 'left' }} />
+          )))}
+        </g>
+      );
+      break;
+    }
+    case 'UnitGrid': {
+      const totalCells = g.cells.length;
+      svg = (
+        <g>
+          {g.cells.map((c: any, i: number) => {
+            const lit = u >= ((i + 1) / totalCells) * 0.85;
+            return (
+              <rect key={i} x={c.x} y={c.y} width={c.w} height={c.h} rx={2}
+                fill={c.on && lit ? GOLD : 'rgba(201,170,115,0.10)'}
+                stroke="rgba(184,176,160,0.45)" strokeWidth={1} />
+            );
+          })}
+        </g>
+      );
+      break;
+    }
+    case 'TimelineChart': {
+      svg = (
+        <g>
+          <line x1={g.axis.x0} y1={g.axis.y} x2={g.axis.x1} y2={g.axis.y} stroke="rgba(184,176,160,0.5)" strokeWidth={2} />
+          {g.ticks.map((t: any, i: number) => (
+            <line key={i} x1={t.x} y1={g.axis.y - 6} x2={t.x} y2={g.axis.y + 6} stroke="rgba(184,176,160,0.5)" strokeWidth={2} />
+          ))}
+          {g.milestones.map((m: any, i: number) => (
+            <rect key={i} x={m.x - 7} y={m.y - 7} width={14} height={14} fill={GOLD}
+              style={{ transform: 'rotate(45deg)', transformBox: 'fill-box', transformOrigin: 'center' }} opacity={stag(i, 0.1)} />
+          ))}
+          {g.bars.map((b: any, i: number) => (
+            <rect key={i} x={b.x} y={b.y} width={b.w} height={b.h} fill={b.color}
+              stroke={b.stroke ?? 'none'} strokeWidth={b.stroke ? 2 : 0}
+              style={{ transform: `scaleX(${springProgress(stag(i, 0.08))})`, transformBox: 'fill-box', transformOrigin: 'left' }} />
+          ))}
+        </g>
+      );
+      break;
+    }
+    default:
+      return null;
+  }
+  const allLabels = [...(g.labels ?? []), ...(g.callouts ?? [])];
+  return (
+    <>
+      <svg style={{ position: 'absolute', inset: 0, opacity: baseO }} width={width} height={height}>{svg}</svg>
+      {allLabels.map((l: any, i: number) => (
+        <div key={i} style={{ opacity: fade }}><ChartLabel l={l} /></div>
+      ))}
+      {(g.legendRows ?? []).map((r: any, i: number) => {
+        const size = r.chip ?? 26;
+        return (
+          <div key={i} style={{
+            position: 'absolute', left: r.x, top: r.y - size / 2, width: size, height: size,
+            background: r.color, borderRadius: 2, opacity: fade,
+          }} />
+        );
+      })}
+    </>
+  );
+};
+
+const ChartShot: React.FC<{ shot: ShotData }> = ({ shot }) => {
+  const { elements } = useLayout(shot);
+  const plate = elements.find((e) => e.id.endsWith(':chart-plate'));
+  const chart = elements.find((e) => e.kind === 'chart');
+  const title = pick(elements, 'text', 'chart-title');
+  const caption = pick(elements, 'text', 'chart-caption');
+  const credit = pick(elements, 'credit');
+  return (
+    <AbsoluteFill>
+      <PhotoBg shot={shot} dim={0.5} />
+      {plate ? <PlateEl el={plate} radius={8} /> : null}
+      {chart ? <ChartEl el={chart} /> : null}
+      {title ? <TextEl el={title} color={GOLD} align="center" /> : null}
+      {caption ? <TextEl el={caption} color={MUTED} align="center" /> : null}
+      {credit ? <CreditEl el={credit} /> : null}
+    </AbsoluteFill>
+  );
+};
+
+export const MoneyFlow: React.FC<{ shot: ShotData }> = ChartShot;
+export const BarChart: React.FC<{ shot: ShotData }> = ChartShot;
+export const LineChart: React.FC<{ shot: ShotData }> = ChartShot;
+export const WaterfallChart: React.FC<{ shot: ShotData }> = ChartShot;
+export const SlopeChart: React.FC<{ shot: ShotData }> = ChartShot;
+export const AreaCompare: React.FC<{ shot: ShotData }> = ChartShot;
+export const ShareDonut: React.FC<{ shot: ShotData }> = ChartShot;
+export const TimeBreakdown: React.FC<{ shot: ShotData }> = ChartShot;
+export const UnitGrid: React.FC<{ shot: ShotData }> = ChartShot;
+export const TimelineChart: React.FC<{ shot: ShotData }> = ChartShot;
+
 export const TEMPLATES: Record<string, React.FC<{ shot: ShotData }>> = {
   PhotoFull, PhotoCard, DocPage, MapShot, NumberCard, QuoteCard, KineticStatement, EndCard,
+  MoneyFlow, BarChart, LineChart, WaterfallChart, SlopeChart, AreaCompare,
+  ShareDonut, TimeBreakdown, UnitGrid, TimelineChart,
 };
 
 export const FrozenShot: React.FC<{ shot: ShotData }> = ({ shot }) => {

@@ -1098,6 +1098,270 @@ Scope and effect:
 
 Relation to earlier entries: this supersedes the per-episode bespoke scene-design practice used for E1–E6 and the per-scene sound-design lever of 2026-11-20 (lever 1) for as long as the owner keeps SFX removed; the nine quality levers otherwise stand, now carried by the templates (heroes, motif, hook, music arc) instead of by per-episode code. The regression loop's root causes and the remedy are recorded as lesson L366.
 
+## 2026-11-21 — Pilot iteration -02: rulings from the pilot samples review (owner + Gemini)
+
+Context: the owner and Gemini reviewed the FROZEN FORMAT pilot samples
+(test-e6-pilot-samples-20261121-01); Gemini's verdict was FIX with 14
+findings, and the owner added three findings of his own. Every finding
+was verified against the rendered file before any fix (14/14 confirmed
+in substance; the table is in the E6 scene-sample record). The library
+is now v1.1; the changes are recorded in docs/FROZEN_FORMAT_V1.md
+(iteration -02 section) and the run as lesson L367.
+
+- **The owner's hearing is the ground truth for the music bed.** The
+  -01 bed measured 20 dB under speech with gap RMS ≈ −40 dBFS and he
+  heard nothing. The bed now rides a deterministic envelope follower:
+  gap level = narration average −13.5 dB (his 12–15 dB band), speech
+  margins median 16.8–18.6 dB measured post-gain. A mix that measures
+  "clearly audible in gaps" on paper but is inaudible on his speakers
+  is a failed mix.
+- **No black-screen shots.** A text-only shot on a near-black matte
+  reads as a black screen to the viewer, whatever the design intent.
+  KineticStatement and NumberCard require a real visual backing by
+  construction, and check_render carries a per-shot midpoint
+  brightness/variance gate for text-only shots.
+- **Typography is word-by-word** for narration sentences (the owner's
+  standing preference over grouped reveals), synced to ASR word
+  timings; **credits sit bottom-left with a gold rule line** (his
+  earlier style), inside the safe area, on a plate.
+- **The on-screen credit text is content.** A credit naming an
+  unrelated modern institution (the -01 samples showed "Palm Beach
+  Police Department" over a wood texture) is a defect even when the
+  image itself is fine; the validator rejects such credits, and every
+  asset must fit its shot's specific narration line, not just its beat.
+- **Counters never flicker.** An intermediate value holds ≥0.6 s
+  (stepped values) or the count animates over ≥1.2 s; the -01 Oakland
+  card's 0.3 s three-value sweep is unrepresentable in v1.1.
+- **Autonomy remains suspended.** The -02 samples
+  (test-e6-pilot-samples-20261121-02) are delivered and production
+  stops again: no full render, no upload, until the owner + Gemini
+  review them. DYdylHOoG3w stays private and unscheduled.
+
+## 2026-11-21 — Pilot iteration -03: rulings from the second pilot review (owner + Gemini)
+
+Context: the owner and Gemini reviewed the pilot samples -02
+(test-e6-pilot-samples-20261121-02); Gemini's verdict was FIX (old
+problems 1–7 gone, the counter still present, ten new findings), and
+the owner added three findings of his own (counter, credit rule
+position, early words) plus a third report that the music was still
+inaudible to him. Every finding was verified against the -02 file
+before any fix (8 confirmed, 2 partly, 1 not supported as a defect;
+the table is in the E6 scene-sample record). The library is now
+v1.2; the changes are recorded in docs/FROZEN_FORMAT_V1.md
+(iteration -03 section) and the run as lesson L368.
+
+- **A word reveals at its spoken onset — never before.** The owner
+  asked whether words appearing before they are spoken is correct;
+  it is NOT, and it is now a gated property: token integrity (one
+  data entry per rendered token) in layout + validator, and
+  tools/word_sync_audit.py comparing every word's reveal to its ASR
+  onset (−0.05/+0.20 s) fail-closed, with teeth proven on the -02
+  data. The -02 "not." defect was a data-entry/render-index mismatch
+  (one entry holding two tokens + a silent renderer fallback), not a
+  scheduling error.
+- **Counters count.** Stepped value cards are removed from the
+  format: a multi-value NumberCard counts continuously through
+  anchors set on the spoken values, starting at the segment start.
+  The -02 compromise (steps with 0.6 s holds) still read as a broken
+  counter to the owner; this supersedes the -02 "counters never
+  flicker" formulation — the invariant is now continuous counting,
+  with the ≥1.2 s count-window rule unchanged for plain counts.
+- **The credit's gold rule is a vertical bar at the left of the
+  credit text** (owner ruling, correcting the -02 horizontal line on
+  top of the plate), and the DocPage credit zone is reserved by
+  construction: a document page — base box or push-in end state —
+  may never enter it.
+- **Music audibility is gated the way the owner hears it.** A bed
+  that measures present full-band can be physically absent on small
+  speakers (the -02 bed: 98.5% of energy <100 Hz; −49.6 dB rel after
+  a small-speaker simulation). The format now carries
+  tools/small_speaker_check.py as a fail-closed gate, and the bed
+  recipe is spectrum-first (pad as glue + identifying content at
+  300 Hz–5 kHz). The gate's thresholds are reasoned starting points,
+  not validated standards; the owner's ear on the -03 samples is the
+  final calibration, and a calibration pack is the agreed next step
+  if he still hears nothing.
+- **Autonomy remains suspended.** The -03 samples
+  (test-e6-pilot-samples-20261121-03) are delivered and production
+  stops again: no full render, no upload, until the owner + Gemini
+  review them. DYdylHOoG3w stays private and unscheduled.
+
+## 2026-11-21 — Pilot iteration -04: rulings from the third pilot review (owner)
+
+- **The music recipe is a real track at the owner-approved ratio.**
+  The owner rejected the -03 synthesized follower bed (audible but
+  too loud and artificial) and calibrated the level himself on
+  three 5-second tests, approving v3 («تاییده»): the bank track
+  "Density & Time" by EBB — the track E5's shipped mix used — at
+  the v3 bed:narration relationship, measured on the test's
+  decomposed components as −13.83 dB (pooled bed RMS over
+  narration-inactive 50 ms windows minus pooled narration RMS over
+  active windows). The -03 small-speaker gate's LEVEL thresholds
+  are superseded by this ear calibration; the gate keeps its
+  spectral criteria and now takes the binding ratio from the
+  finished mix (`--mix`). No synthesized bed, no follower, one
+  constant gain — until the owner rules otherwise.
+- **Mastering is one bus with a closed-loop gain solve.** Any
+  per-segment loudness normalization measurably breaks a pooled
+  bed:narration ratio (+3.28 dB dynamic / +2.41 dB linear on this
+  material), so the samples mix is loudnormed once as a whole and
+  the bed gain iterates against the mastered file's measured
+  ratio. The delivered -04 file: −14.62 LUFS, TP −1.12 dBTP,
+  ratio −13.32 dB (Δ +0.51 vs approved).
+- **The DocPage zoom lands on the document's centre.** The push-in
+  scales about the presented view's centre by construction in the
+  layout engine; it is never re-aimed at a focus rect and never
+  shifted to clear the credit (the view scales down instead).
+  Aiming data travels via `props.crop` — the presented excerpt
+  whose centre is the spoken lines — with focus/band coordinates
+  in crop-view coordinates. A layout test in check_render.py
+  asserts zoom centre == document centre on every DocPage shot.
+- **Autonomy remains suspended.** The -04 samples
+  (test-e6-pilot-samples-20261121-04) are delivered and production
+  stops again: no full render, no upload, until the owner +
+  Gemini review them. DYdylHOoG3w stays private and unscheduled.
+
+## 2026-11-21 — Frozen Format v1.4: the Remocn port (owner-approved)
+
+- **The owner's challenge, accepted.** The owner asked why the
+  Frozen Format was built from eight new templates when 18 ready
+  Remocn components already sat vendored in the Studio repo — and
+  whether they had been deleted. Verified on disk: all 18 intact,
+  never deleted, used in zero episodes; every episode plan waived
+  them and no gate ever forced starting from inventory. He
+  approved («تایید») the remedy: audit all 18 and port the useful
+  ones into the library as hardened templates.
+- **Verdicts (full 18-row table in docs/FROZEN_FORMAT_V1.md).**
+  PORT: sankey-flow → MoneyFlow (first priority — the money-flow
+  template the format was missing), waterfall-chart, slope-chart,
+  area-compare, share-donut, time-breakdown, unit-grid. ADAPT:
+  animated-bar-chart → BarChart (sourced labelled bars, not bare
+  numbers), animated-line-chart → LineChart (period labels +
+  mandatory first/peak/last callouts; flat series rejected),
+  roadmap-timeline → TimelineChart (PM semantics stripped to dated
+  chronology). DROP: candle-rally (hardcoded fictional data,
+  live-market grammar), stock-scrub (phone-mockup trading app),
+  ticker-tape (perpetual fictional marquee, no static-first
+  instant), treemap-split (duplicates ShareDonut, worse
+  legibility), versus-split (vendor logo hardwired; covered by
+  SlopeChart/AreaCompare), redline-measure (UI-design QA overlay),
+  marker-highlight (annotation-only device, not a shot grammar),
+  quote-hero (below).
+- **quote-hero: neither port nor merge.** QuoteCard already covers
+  the documentary quotation and takes nothing from the testimonial
+  rotator (its rotation grammar violates one-quote-per-shot; its
+  highlight sweep is the marker-highlight device). QuoteCard is
+  UNCHANGED — its golden re-rendered pixel-identical under v1.4,
+  as did all eight v1.3 goldens (golden_diff PASS over 18 files).
+- **Totals invariants are law for chart templates.** A chart whose
+  parts do not sum to its declared whole is a false chart and is
+  unrepresentable: MoneyFlow sources == target, WaterfallChart
+  bridge closes, ShareDonut segments == whole, TimeBreakdown each
+  side == its declared total — enforced in the layout engine AND
+  the validator, proven by tools/negative_tests.py (each new
+  template rejected by both layers on its signature violation).
+- **Scope kept.** Library work only, on the pilot branch: the E6
+  shot list, the -04 samples and all episode material are
+  untouched; no merge to main (the merge still waits for the
+  owner's acceptance of a samples version). Autonomy remains
+  suspended.
+
+## 2026-11-21 — Pilot iteration -05: rulings from the fourth pilot review (owner + Gemini cold)
+
+- **A DocPage push-in must be VISIBLE: end zoom 1.5–2.0, centred.**
+  The -04 centering fix overcorrected — credit protection stepped
+  the zoom to 1.00–1.10 and the pages read as static. The zoom now
+  clamps to [1.5, 2.0] in the layout engine; the target must be
+  centred by the crop data or the shot is unrepresentable; credit
+  protection scales the VIEW down, never the zoom below the floor
+  and never by shifting. (Owner: «روی سند زوم نمیشه».)
+- **A count's final value rests for its reading time.** After a
+  NumberCard count lands, the final value holds fully visible for
+  its D6 reading time before any fade or shot end — enforced in
+  layout + validator. (Owner on -04: the number faded the moment
+  it arrived.)
+- **A highlight that is not in the data does not exist.** The -04
+  sampled DocPages carried no band at all; bands are data (OCR
+  line boxes, body lines only) and check_render now proves each
+  band on the rendered pixels (warmth delta vs surround) —
+  fail-closed. (Owner on -04: he saw no highlight anywhere.)
+- **Bed self-leveling is approved as the standing music finish.**
+  The owner approved the -04 level and asked for the track's own
+  loud/quiet places to be evened gently. The bed alone is ridden
+  (15 s windows, ±4 dB clamp, nothing narration-reactive) before
+  the unchanged closed-loop ratio solve; the delivered file must
+  still measure the approved ratio. -05 file: REL −13.63 dB
+  (Δ +0.20), bed dynamic spread 27.21 → 19.21 dB.
+- **Photo motion is gated on the camera path, not pixel diff.**
+  Frame-diff was measured and rejected (it tracks texture, not
+  travel — the frozen-reading coin shot scored high). Sampled
+  PhotoFull/PhotoCard shots must declare a camera with path
+  ≥ 0.14 and scale travel ≥ 0.10 in the manifest; the old seed
+  drift (0.092) no longer passes for a sampled shot.
+- **Statement placement varies by zone.** KineticStatement gains
+  `statement.zone` (center/left/right/lower); word-by-word reveal
+  and plates-behind-text are unchanged rulings — the variety is
+  placement and footprint, and no two consecutive sampled shots
+  share a treatment.
+- **Scope kept.** Same three sample segments; no full render, no
+  YouTube upload; DYdylHOoG3w stays private and unscheduled. The
+  branch is not merged — that still waits for the owner's
+  acceptance of a samples version.
+
+## 2026-11-21 — Pilot iteration -06: land-and-hold, the credit trade-off reversed, band draw-on (owner)
+
+Trigger: the owner's two verdicts on the -05 samples — (1) documents
+start zooming from a very tiny size and cut away before they reach
+full-screen and can be read; (2) the highlight appears all at once as
+a complete rectangle, where the pre-pilot videos drew it as a strip
+across the text, which was better. Gemini's cold review of -05
+independently read the Senate page as tiny texture flashing by.
+Method: red repro first (new `tools/docpage_readability.py` on the
+delivered -05 artifacts — table in docs/FROZEN_FORMAT_V1.md), ranked
+hypotheses tied to measurements, then a template-level fix only.
+
+- **The push-in lands and holds (library v1.6).** The zoom's clock
+  was the whole shot (landing ≈ 85% of every shot; holds 0.47–1.60 s
+  against up to 2.80 s required). The layout engine now computes
+  the landing time — `zoom.land_s = min(2.5 s, duration − holdNeed)`,
+  holdNeed = the D6 reading time of the shot's caption floored at
+  1.2 s (the -05 NumberCard formula) — records it in the manifest,
+  and throws when the remaining zoom window is under 0.8 s; the
+  renderer runs the spring over the landing window. The hold basis
+  is the shot's own on-screen text, stated explicitly: the narration
+  cue's reading time ≈ the whole shot by construction, so a
+  post-landing hold equal to it is impossible in any shot that also
+  zooms (the repro tool prints it as a reference column).
+- **Documents start readable and land big.** Start/end size floors
+  are gates (start ≥ 55% of frame width or ≥ 70% of height; end
+  ≥ 85% on either dimension — a portrait page qualifies by height),
+  enforced in layout and mirrored in check_render.
+- **The end-state credit prohibition is REPLACED.** The -03/-04 rule
+  barring the push-in end state from the credit rect was the proven
+  cause of the tiny documents: it was satisfiable only by shrinking
+  the view (B6_C2 viewScale 0.44; end footprint bottom at 967.7 px
+  vs the inflated credit top at 967.8 px). From v1.6: the BASE box
+  still may not enter the credit rect; credit protection may shrink
+  the view only to 0.85; the end state may pass BENEATH the credit's
+  0.92-opaque plate, and check_render section F proves the credit
+  still reads on the end-state pixels (mean luma / glyph stddev
+  inside the credit box). B6_C2 on -06: start 36.2%W × 77.2%H
+  (was 18.6%W), end 72.5%W × 154.4%H (was 37.2%W), hold 1.20 s
+  (was 0.47 s); credit box mean 36.8, std 38.1 — legible.
+- **The highlight draws on.** `bandWindow.reveal` is now the draw
+  window: the band sweeps left-to-right across the spoken lines on
+  the baked spring (clip), tracked through the zoom; a draw span
+  under 0.6 s is unrepresentable in layout + validator. The pixel
+  proof is two-sided (check_render section D): the not-yet-drawn
+  zone must measure COLD early in the draw (Δ +1.2 / +0.45 on -06)
+  and the full rect WARM after it (Δ +18.4 / +26.7). Data change is
+  one rule applied to the eight band shots' windows
+  (`patch_pilot06.py`); no other data changed.
+- **Scope kept.** Same three sample segments; audio chain untouched
+  (deterministic rebuild of the approved recipe, REL −13.63 dB);
+  goldens: only G-DocPage regenerated, the other 17 pixel-identical.
+  No full render, no YouTube upload; the branch is not merged.
+
 ## 2026-11-22 — Constraint-driven adoption: exceptions register, gate-file commits, structured waivers, first ratchet (proposal P1–P6 as amended)
 
 Source: owner approval in the main Muse on 2026-11-22 (America/Chicago), under his delegation rule of the same date: whichever items he, the coordinator and the other AIs approve are approved by him. The proposal (constraint-driven-kit-proposal.md, prepared from the constraint-driven-development adaptation in ~/workspace/custom-skills/) was reviewed by Gemini and by Duck.ai (Opus 5.5): no item was rejected by either reviewer, and their amendments below are part of the adoption. This entry is the F5 approval record for the checklist and gate changes it describes.
@@ -1169,3 +1433,126 @@ Scope and effect:
 Tests: `scripts/test_episode_state.py` 54/54 on the merged main (46 after the story-format lock landed the same day; 8 new here: post-cutoff sample without `cold_review` blocked; matching-hash review with `gemini-web` seals and verifies; hash mismatch, missing `gemini-web` and missing `triage_ref` each fail closed; the full_render stage gated the same way; a pre-cutoff sample entry needs no review; a markerless legacy record unaffected even with post-cutoff entry dates). The gate files landed in their own commit under the P3 discipline, its message carrying the five-move summary (all five moves: no — a requirement is added; no threshold moves, no test eases, no checker is silenced, no exception appears).
 
 Relation to earlier entries: this completes the F5 item the skills-batch entry above recorded as pending. It adds one requirement and changes no threshold, cap or production rule beyond what is stated; the Frozen Format pilot branch is untouched.
+## 2026-11-22 — Pilot iteration -07: frosted plates, measured zones, three period assets (owner)
+
+Trigger: the owner's decisions of 2026-11-22 on the convergent Gemini
++ ChatGPT cold reviews of -06. He FULLY AGREED with both convergent
+findings — (1) three modern-reading assets clash with the film's
+period world; (2) the black text plates are heavy and cover the
+documents — APPROVED the coordinator's plate proposal as shown to him
+in a before/after picture demo, and REAFFIRMED word-by-word reveal
+exactly as it is (a middle-path typography demo was built at his
+request and NOT adopted; the typography question is closed).
+
+- **Plate treatment (library v1.7).** Text-backing plates (statement,
+  caption, PhotoCard card, NumberCard value) are frosted:
+  rgba(12,13,16,0.80) with a height-scaled backdrop blur, so the
+  backing ghosts through; padding tightened (statement 28/20 -> 18/12
+  at the 1080 scale, caption 24/13 -> 16/9, card 20 -> 14, value
+  34/22 -> 24/14) so a plate hugs its text. The credit plate is NOT
+  frosted (frozen form; the section-F legibility proof depends on
+  it). Chart plates, the MapShot label plate and the QuoteCard plate
+  are unchanged in this iteration — a recorded follow-up alignment,
+  not scope silently widened. Every existing plate/credit pixel check
+  stayed green with no per-shot tint strengthening.
+- **Zone choice is measured.** A statement's zone is the legal zone
+  whose plate rect covers the least backing content at the camera end
+  state (edge density; new tools/zone_scan.mjs + the pilot's density
+  pass; ties within 2% keep the current zone). -07 choices: B1_C4
+  left, B1_C5 left, B1_C6 right, B1_C7 right, B1_C10 lower, B1_C12
+  left, B6_C1 lower, B6_C3 left.
+- **The three assets, identity-read.** B6_C6: the Oakland counter now
+  counts over the reverse of the 1836 Gobrecht dollar (Smithsonian
+  National Numismatic Collection, public domain). B1_C7: the HABS
+  1937 photograph of a bank strong box standing open (Library of
+  Congress, public domain). B1_C9: document-led — a DocPage on the
+  commissioners' report's own p.321, the page that reports the
+  window-glass substratum, with the drawn band on those lines.
+  Forced consequence: B1_C6's backing (formerly that same page) moved
+  to the companion HABS photograph of the same box, closed — no page
+  repeats. No item needed escalation; sourcing rejects (a museum
+  panel legible on the Darien-chest photo; the Wells Fargo porch
+  pairing) are recorded in the method doc.
+- **Scope kept.** Same three sample segments; audio chain frozen
+  (the -06 solved stems; REL −13.63 dB on the delivered file);
+  word-by-word reveal, the counter, DocPage land-and-hold and the
+  drawn band untouched. Goldens: 5 regenerated for the plate
+  treatment, 13 pixel-identical. Samples -07 delivered as prerelease
+  test-e6-pilot-samples-20261121-07 (SHA-256 b2afadb3…00e8,
+  redownload-verified). No full render, no YouTube upload; the branch
+  is not merged.
+
+## 2026-11-22 — E6 pilot iteration -08: grade 3 adopted as the library grade (v1.8); the three -07 review items fixed
+
+- **The series grade is V3 WARM UNIFIED, adopted into the library
+  (v1.8).** The owner was torn between the grade test's V2 and V3
+  and asked the other AIs: Duck, ChatGPT and Gemini all picked V3;
+  the coordinator concurred; the owner confirmed. The grade lives
+  at the prep-time asset seam (tools/bake_grade.py; recipe in
+  limits.json "grade") on the image layer only — GRADE_FILTER is
+  neutralized to the test's form — with the reviewers' calibration
+  conditions folded in (black-point lift ≈6.6%, cream ceiling
+  ≈92.9%, documents/maps lightest and near-neutral, nothing warmer
+  or more saturated than the test). Graphics identity proven on
+  lossless stills (0/1,003 glyph pixels differ; the two unbacked
+  goldens pixel-identical). Goldens: 16 regenerated as designed
+  changes, 2 identical.
+- **B1_C9's page furniture.** The glass page is the 1878 Pioneer
+  Society reprint of the 1838 report; its "ANNUAL MEETING OF 1878"
+  running head is now outside the crop (y 0.095–0.198) at both the
+  start and the zoom end state, the band covers the one spoken line
+  only, and the credit names the reprint. The original 1838
+  printing was not fetchable in usable form; the crop route (the
+  brief's fallback) was taken and recorded.
+- **Segment-head fade.** The samples' fade-from-black is the film's
+  opening only: segment data flags fadeIn on the first segment;
+  internal joins are clean cuts (proof: join frames at full
+  brightness, no black frame — the -07 file had a pure-black frame
+  at each join).
+- **Counter label.** B6_C6 "PAID IN — AGAIN" → "IN THREE PAYMENTS"
+  (one $5,000 total, three pay-ins — the locked narration's own
+  words; the 4-word alternative failed the final-value hold).
+- **Scope kept.** Audio frozen (REL −13.63 dB delivered); all gates
+  PASS; samples -08 prerelease test-e6-pilot-samples-20261121-08
+  (SHA-256 1915647e…b90, redownload-verified). No upload; the
+  branch is not merged. Cold reviews of -08 run through the
+  coordinator's browser routes; the last Gemini API unit is
+  reserved for the full render.
+
+## 2026-11-22 — E6 full render delivered (library v1.9); private YouTube viewing copy
+
+- **Completion order executed.** On the owner's order («اپیزود ۶ رو
+  تکمیل کنیم بعد پروندش رو ببندیم»), E6 was rendered in full on the
+  Frozen Format: 92 shots, 1920×1080, 16,552 frames, the sealed
+  flat master; the approved music recipe across the whole episode
+  (delivered REL −14.21 dB, Δ −0.38 inside the 1.5 dB ratchet;
+  −14.67 LUFS; TP −1.14). All final-file gates PASS (method doc,
+  full-render section).
+- **Library v1.9 — two full-scope gate catches.** (1) The default
+  backdrop camera (travel 0.07) sat below the library's own -05
+  photo-motion floor (0.10) and failed on 35 shots at full-episode
+  scope; the default is now 1.04↔1.20 (travel 0.16). (2) A
+  document-as-evidence DocPage (narration names the document,
+  quotes no line) declares `props.band_none` with its reason —
+  validator-required, checker-honoured; an undeclared missing
+  band still fails closed.
+- **Counter three-cycle:** the -08 treatment stands (label "IN
+  THREE PAYMENTS", one continuous count). Discrete payment events
+  would need stepped holds (rejected by the owner's counter
+  ruling) or per-payment amounts the record does not contain.
+- **Delivery per the owner's 2026-11-22 rule:** full videos the
+  owner must watch are delivered as PRIVATE YouTube uploads.
+  E6: video `HiRxLd_L3ZE` on Time And Ledger (channels.list
+  verified first), ★ title + package description, NO publishAt,
+  NO thumbnail, NO captions — read-back verified. The rendered
+  file + captions.srt are also kept in prerelease
+  `test-e6-full-candidate-20261122-01` (SHA-256 2d18936c…c4a,
+  redownload-verified). Scheduling/thumbnail/captions happen only
+  after the owner's acceptance of the private video.
+- **Cold review state:** the Gemini API video pass failed
+  provider-side twice on the final file (503, then a dropped
+  connection; 0 budget requests consumed — E6 remains 3/4). The
+  web cold reviews run through the coordinator on the exact
+  delivered file; the full_render episode-state record is sealed
+  with its `cold_review` field (D13/F7) from those verdicts.
+  The pilot branch is not merged in this run.

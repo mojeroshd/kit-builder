@@ -20,6 +20,32 @@ Checks (docs/FROZEN_FORMAT_V1.md):
   * DocPage band geometry inside the image; KineticStatement groups
     concatenate to the statement text; at most one EndCard, last
 
+Pilot iteration -02 additions (owner + Gemini review, 2026-11-21):
+  * KineticStatement and NumberCard REQUIRE a real visual backing: an
+    asset whose pool entry is not a generated matte (the matte shots
+    read as black screens) and whose pool narration_line states the
+    line it illustrates (asset fit is per narration LINE, not per beat)
+  * CREDIT-FIT: the on-screen credit text is content — a credit naming
+    an unrelated modern institution (police department, sheriff, ...)
+    fails the shot list outright
+  * NumberCard counter rules: stepped values hold >= the gates minimum
+    per step; a smooth count window >= the gates minimum (flicker)
+  * KineticStatement word-by-word mode: words concatenate exactly,
+    times non-decreasing, completed statement rests >= static-first
+  * first-reveal offset: a shot with no real-image element must show
+    its first text within gates.first_reveal_max_offset_s of its start
+    (the pixel-level black-screen gate in check_render.py is the
+    backstop for shots that do carry an image)
+
+Format v1.4 additions (Remocn port, 2026-11-21):
+  * the ten chart templates: per-template text/value caps, count caps,
+    chart draw-window discipline, and the TOTALS INVARIANTS — MoneyFlow
+    sources must sum to the declared target, a WaterfallChart bridge
+    must close on its declared total, ShareDonut segments must sum to
+    the declared whole, TimeBreakdown sides must each sum to their
+    declared totals. The layout engine enforces the same rules at
+    render time; tools/negative_tests.py proves both layers reject.
+
 Usage:
   python3 tools/validate_shotlist.py --shotlist S.json --pool P.json \
       --cues cue-timings.json [--assets-dir DIR] [--limits src/limits.json]
@@ -29,8 +55,29 @@ import json
 import sys
 from pathlib import Path
 
-ASSET_REQUIRED = {"PhotoFull", "PhotoCard", "DocPage", "MapShot"}
-ASSET_OPTIONAL = {"NumberCard", "QuoteCard", "KineticStatement", "EndCard"}
+ASSET_REQUIRED = {"PhotoFull", "PhotoCard", "DocPage", "MapShot", "NumberCard", "KineticStatement",
+                  "MoneyFlow", "BarChart", "LineChart", "WaterfallChart", "SlopeChart",
+                  "AreaCompare", "ShareDonut", "TimeBreakdown", "UnitGrid", "TimelineChart"}
+ASSET_OPTIONAL = {"QuoteCard", "EndCard"}
+
+# Chart templates (format v1.4, ported from the vendored Remocn
+# registry): one shared scaffold — photo backing, chart plate, optional
+# D6 title, one chart element whose geometry the layout engine
+# computes. They are NOT in REAL_BACKING_REQUIRED: the per-line
+# narration fit binds templates whose photo IS the content
+# (NumberCard/KineticStatement); a chart's content is its data, the
+# photo is atmosphere — the PhotoCard position.
+CHART_TEMPLATES = {"MoneyFlow", "BarChart", "LineChart", "WaterfallChart", "SlopeChart",
+                   "AreaCompare", "ShareDonut", "TimeBreakdown", "UnitGrid", "TimelineChart"}
+
+# Templates whose full-frame backing must be a REAL image (photo or
+# document), never a generated matte — iteration -02 black-screen rule.
+REAL_BACKING_REQUIRED = {"NumberCard", "KineticStatement"}
+
+# Credit-fit rule: the credit text is itself on-screen content. A credit
+# naming one of these unrelated modern institutions fails closed.
+CREDIT_DENYLIST = ("police", "sheriff", "fire department", "fire dept",
+                   "fbi", "prison", "mugshot", "highway patrol")
 
 
 def words(text: str) -> int:
@@ -48,6 +95,42 @@ class Violations:
 
     def __bool__(self):
         return bool(self.items)
+
+
+def check_chart_window(v: Violations, shot_id: str, chart, duration: float, limits: dict):
+    """The chart draw window, held to the text-window discipline:
+    sane bounds, the chart lives at least the D6 floor, and the
+    completed chart rests >= the static-first minimum."""
+    if chart is None:
+        v.add(f"{shot_id}: chart template missing its chart/flow props")
+        return
+    reveal = chart.get("reveal") or []
+    out = chart.get("out")
+    if len(reveal) != 2 or out is None:
+        v.add(f"{shot_id}: chart missing reveal/out window")
+        return
+    rs, re_ = reveal
+    if not (0 <= rs < re_ <= out <= duration + 1e-6):
+        v.add(f"{shot_id}: chart window reveal={reveal} out={out} outside shot duration {duration}")
+        return
+    lim_g = limits["global"]
+    if out - rs < lim_g["min_hold_s"] - 1e-6:
+        v.add(f"{shot_id}: chart lives {out - rs:.2f}s < {lim_g['min_hold_s']}s floor")
+    sf = (limits.get("complexity") or {}).get("static_first_min_complete_s", 0.3)
+    if out - re_ < sf - 1e-6:
+        v.add(f"{shot_id}: completed chart rests {out - re_:.2f}s < static-first minimum {sf}s")
+
+
+def _str_check(v: Violations, shot_id: str, value, max_chars: int, label: str):
+    if not isinstance(value, str) or not value.strip():
+        v.add(f"{shot_id}: {label} missing text")
+    elif len(value) > max_chars:
+        v.add(f"{shot_id}: {label} over {max_chars} chars")
+
+
+def _num_check(v: Violations, shot_id: str, value, label: str):
+    if not isinstance(value, (int, float)) or isinstance(value, bool):
+        v.add(f"{shot_id}: {label} must be a number")
 
 
 def check_window(v: Violations, shot_id: str, label: str, prop, duration: float, limits_g):
@@ -154,6 +237,13 @@ def main() -> int:
         asset_id = s.get("asset_id")
         if tpl in ASSET_REQUIRED and not asset_id:
             v.add(f"{sid}: {tpl} requires an asset")
+        # credit-fit: the credit text is on-screen content
+        credit = s.get("credit") or ""
+        for bad in CREDIT_DENYLIST:
+            if bad in credit.lower():
+                v.add(f"{sid}: credit {credit!r} names an unrelated modern institution "
+                      f"({bad!r}) — credit-fit rule (iteration -02)")
+        entry = None
         if asset_id:
             if asset_id in used_assets:
                 v.add(f"{sid}: asset {asset_id} already used by {used_assets[asset_id]} (no-repeat rule)")
@@ -168,7 +258,22 @@ def main() -> int:
                     f = Path(args.assets_dir) / entry.get("file", "")
                     if not f.exists():
                         v.add(f"{sid}: asset file missing on disk: {f}")
+                if tpl in REAL_BACKING_REQUIRED:
+                    if (entry.get("license") or "").strip().lower() == "generated in-house":
+                        v.add(f"{sid}: {tpl} backing {asset_id} is a generated matte — "
+                              f"a real photo/document is required (black-screen rule)")
+                    if not (entry.get("narration_line") or "").strip():
+                        v.add(f"{sid}: {tpl} backing {asset_id} has no pool narration_line — "
+                              f"the per-line fit must be recorded (asset-fit rule)")
         L = lim_t[tpl]
+        cam = props.get("camera")
+        if cam:
+            for k in ("scaleFrom", "scaleTo"):
+                if not isinstance(cam.get(k), (int, float)) or not (1.0 <= cam[k] <= 1.4):
+                    v.add(f"{sid}: camera.{k} must be within [1.0, 1.4]")
+            for k in ("txFrom", "txTo"):
+                if cam.get(k) is not None and not (-10 <= cam[k] <= 10):
+                    v.add(f"{sid}: camera.{k} must stay within +/-10% of frame width")
         if tpl == "PhotoFull":
             cap = props.get("caption")
             if cap:
@@ -181,6 +286,10 @@ def main() -> int:
                 v.add(f"{sid}: card title over {L['title_max_chars']} chars")
             if len(card.get("subline", "")) > L["subline_max_chars"]:
                 v.add(f"{sid}: card subline over {L['subline_max_chars']} chars")
+            if card.get("anchor", "bottom") not in ("bottom", "top"):
+                v.add(f"{sid}: card.anchor must be 'bottom' or 'top'")
+            if card.get("side") not in (None, "left", "right"):
+                v.add(f"{sid}: card.side must be 'left' or 'right'")
             check_window(v, sid, "card", {"text": card.get("title", ""), "reveal": card.get("reveal"), "out": card.get("out")}, dur, lim_g)
         elif tpl == "DocPage":
             cap = props.get("caption")
@@ -192,6 +301,69 @@ def main() -> int:
             if band:
                 if not (0 <= band["x0"] < band["x1"] <= 1 and 0 <= band["y0"] < band["y1"] <= 1):
                     v.add(f"{sid}: band geometry outside image or degenerate")
+            focus = props.get("focus")
+            if focus:
+                if not (0 <= focus["x0"] < focus["x1"] <= 1 and 0 <= focus["y0"] < focus["y1"] <= 1):
+                    v.add(f"{sid}: focus geometry outside image or degenerate")
+            crop = props.get("crop")
+            if crop:
+                if not (0 <= crop["x0"] < crop["x1"] <= 1 and 0 <= crop["y0"] < crop["y1"] <= 1):
+                    v.add(f"{sid}: crop geometry outside image or degenerate")
+            if not band and not focus:
+                v.add(f"{sid}: DocPage needs a highlight band or a push-in focus — "
+                      f"an unmarked full page renders too small to read (iteration -02)")
+            if not band and not props.get("band_none"):
+                v.add(f"{sid}: DocPage without a highlight band must declare "
+                      f"props.band_none with the reason (document-as-evidence: the "
+                      f"narration quotes no line from this page) — an undeclared "
+                      f"absence can hide a silently dropped band (v1.9)")
+            # Visible-zoom centre rule (iteration -05): the zoom
+            # target (focus, else band) must be centred in the view —
+            # the layout engine enforces the 1.5–2.0 end zoom and
+            # throws on an off-centre target; this is the data-level
+            # mirror so the failure surfaces before render.
+            target = focus or band
+            if target:
+                tol = (limits.get("gates") or {}).get("docpage_target_center_tolerance", 0.06)
+                tcx = (target["x0"] + target["x1"]) / 2
+                tcy = (target["y0"] + target["y1"]) / 2
+                if abs(tcx - 0.5) > tol or abs(tcy - 0.5) > tol:
+                    v.add(f"{sid}: DocPage zoom target centre ({tcx:.3f}, {tcy:.3f}) is not the "
+                          f"view centre — crop the excerpt so the spoken lines sit at its centre "
+                          f"(visible-zoom rule, iteration -05)")
+            # Land-and-hold mirror (iteration -06): the layout engine
+            # computes the landing time as min(max zoom window,
+            # duration - holdNeed) with holdNeed = the D6 reading
+            # time of the shot's caption (floored) — the -05
+            # NumberCard formula. If the window left for the push-in
+            # is under the minimum, the layout throws; surface it
+            # here first.
+            gates = limits.get("gates") or {}
+            cap_t = (props.get("caption") or {}).get("text", "")
+            need_hold = max(lim_g["min_hold_s"],
+                            (words(cap_t) / lim_g["hold_words_per_second"]) if cap_t else 0)
+            min_win = gates.get("docpage_min_zoom_window_s", 0.8)
+            if dur - need_hold < min_win - 1e-6:
+                v.add(f"{sid}: DocPage shot too short for a visible push-in + reading hold: "
+                      f"{dur:.2f}s shot, hold {need_hold:.2f}s leaves a "
+                      f"{dur - need_hold:.2f}s zoom window < {min_win}s minimum (iteration -06)")
+            # Band draw-on mirror (iteration -06): bandWindow.reveal
+            # is the draw window; too short a span is a rectangle
+            # appearing all at once, and the draw must finish before
+            # the band leaves.
+            if band:
+                bw = props.get("bandWindow") or {}
+                rev = bw.get("reveal")
+                if rev and len(rev) == 2:
+                    min_draw = gates.get("docpage_band_min_draw_s", 0.6)
+                    if rev[1] - rev[0] < min_draw - 1e-6:
+                        v.add(f"{sid}: DocPage band draw window {rev[1] - rev[0]:.2f}s < "
+                              f"{min_draw}s minimum — the highlight must draw on, "
+                              f"not appear (iteration -06)")
+                    bout = bw.get("out")
+                    if bout is not None and rev[1] > bout + 1e-6:
+                        v.add(f"{sid}: DocPage band draw ends at {rev[1]:.2f}s after the "
+                              f"band leaves at {bout:.2f}s (iteration -06)")
         elif tpl == "MapShot":
             label = props.get("label")
             if label:
@@ -202,7 +374,64 @@ def main() -> int:
             val = props.get("value") or {}
             if len(val.get("text", "")) > L["value_max_chars"]:
                 v.add(f"{sid}: value over {L['value_max_chars']} chars")
-            check_window(v, sid, "value", val, dur, lim_g)
+            gates = limits.get("gates") or {}
+            if val.get("steps"):
+                v.add(f"{sid}: value.steps was removed in format v1.2 — stepped values read as a "
+                      f"broken counter; use value.anchors (continuous count)")
+            anchors = val.get("anchors")
+            if anchors:
+                if len(anchors) < 2:
+                    v.add(f"{sid}: value.anchors needs at least 2 anchors")
+                ats = [a.get("at") for a in anchors]
+                vals = [a.get("value") for a in anchors]
+                if any(a is None or not (0 <= a <= dur) for a in ats):
+                    v.add(f"{sid}: anchor time outside the shot: {ats}")
+                if any(not isinstance(x, (int, float)) for x in vals):
+                    v.add(f"{sid}: anchor values must be numbers: {vals}")
+                if ats == sorted(ats) and len(ats) >= 2 and \
+                        ats[-1] - ats[0] < gates.get("count_min_window_s", 1.2) - 1e-6:
+                    v.add(f"{sid}: anchored count span {ats[-1] - ats[0]:.2f}s < "
+                          f"{gates.get('count_min_window_s', 1.2)}s minimum (counter flicker rule)")
+                out = val.get("out")
+                if out is None or not (ats and out > ats[-1] and out <= dur + 1e-6):
+                    v.add(f"{sid}: anchored value out must follow the last anchor")
+                elif ats:
+                    need = max(lim_g["min_hold_s"], words(val.get("text", "")) / lim_g["hold_words_per_second"])
+                    if out - ats[0] < need - 1e-6:
+                        v.add(f"{sid}: anchored value span {out - ats[0]:.2f}s < required {need:.2f}s (D6)")
+                # Final-value hold (iteration -05): after the last
+                # anchor the value rests fully visible for its D6
+                # reading time (value + label) before fade/shot end.
+                if ats:
+                    lab_t = (props.get("label") or {}).get("text", "")
+                    need_hold = max(lim_g["min_hold_s"],
+                                    words(val.get("text", "")) / lim_g["hold_words_per_second"],
+                                    (words(lab_t) / lim_g["hold_words_per_second"]) if lab_t else 0)
+                    if dur - ats[-1] < need_hold - 1e-6:
+                        v.add(f"{sid}: final value holds {dur - ats[-1]:.2f}s to shot end < "
+                              f"required {need_hold:.2f}s (final-value hold, iteration -05)")
+                    if out is not None and out - ats[-1] < need_hold - 1e-6:
+                        v.add(f"{sid}: final value holds {out - ats[-1]:.2f}s to its fade < "
+                              f"required {need_hold:.2f}s (final-value hold, iteration -05)")
+            else:
+                check_window(v, sid, "value", val, dur, lim_g)
+                if val.get("count"):
+                    rev = val.get("reveal") or []
+                    if len(rev) == 2 and rev[1] - rev[0] < gates.get("count_min_window_s", 1.2) - 1e-6:
+                        v.add(f"{sid}: count window {rev[1] - rev[0]:.2f}s < "
+                              f"{gates.get('count_min_window_s', 1.2)}s minimum (counter flicker rule)")
+                    if len(rev) == 2:
+                        lab_t = (props.get("label") or {}).get("text", "")
+                        need_hold = max(lim_g["min_hold_s"],
+                                        words(val.get("text", "")) / lim_g["hold_words_per_second"],
+                                        (words(lab_t) / lim_g["hold_words_per_second"]) if lab_t else 0)
+                        if dur - rev[1] < need_hold - 1e-6:
+                            v.add(f"{sid}: final counted value holds {dur - rev[1]:.2f}s to shot end < "
+                                  f"required {need_hold:.2f}s (final-value hold, iteration -05)")
+                        outv = val.get("out")
+                        if outv is not None and outv - rev[1] < need_hold - 1e-6:
+                            v.add(f"{sid}: final counted value holds {outv - rev[1]:.2f}s to its fade < "
+                                  f"required {need_hold:.2f}s (final-value hold, iteration -05)")
             lab = props.get("label")
             if lab:
                 if len(lab["text"]) > L["label_max_chars"]:
@@ -218,19 +447,51 @@ def main() -> int:
                 v.add(f"{sid}: attribution over {L['attribution_max_chars']} chars")
         elif tpl == "KineticStatement":
             st = props.get("statement") or {}
+            if st.get("zone", "center") not in ("center", "left", "right", "lower"):
+                v.add(f"{sid}: statement.zone must be center, left, right or lower")
             if words(st.get("text", "")) > L["statement_max_words"]:
                 v.add(f"{sid}: statement over {L['statement_max_words']} words")
             if len(st.get("text", "")) > L["statement_max_chars"]:
                 v.add(f"{sid}: statement over {L['statement_max_chars']} chars")
-            check_window(v, sid, "statement", st, dur, lim_g)
-            groups = st.get("groups")
-            if groups:
-                joined = " ".join(g["text"] for g in groups)
+            wlist = st.get("words")
+            if wlist:
+                joined = " ".join(w["text"] for w in wlist)
                 if joined != st["text"]:
-                    v.add(f"{sid}: kinetic groups do not concatenate to the statement text")
-                ats = [g["at"] for g in groups]
+                    v.add(f"{sid}: kinetic words do not concatenate to the statement text")
+                # Token integrity (iteration -03): the renderer maps
+                # data words to rendered tokens by index; a multi-token
+                # entry silently shifts every later word and leaves the
+                # last token timed at 0 (B6_C3 'not.' in -02).
+                tokens = st["text"].split()
+                if len(wlist) != len(tokens):
+                    v.add(f"{sid}: kinetic words has {len(wlist)} entries for {len(tokens)} rendered "
+                          f"tokens — one entry per token, no multi-token entries")
+                else:
+                    for i, (w, t) in enumerate(zip(wlist, tokens)):
+                        if w["text"] != t:
+                            v.add(f"{sid}: kinetic words[{i}] {w['text']!r} != rendered token {t!r}")
+                            break
+                ats = [w["at"] for w in wlist]
                 if ats != sorted(ats):
-                    v.add(f"{sid}: kinetic group times not increasing")
+                    v.add(f"{sid}: kinetic word times not non-decreasing")
+                if any(not (0 <= a <= dur) for a in ats):
+                    v.add(f"{sid}: kinetic word time outside the shot")
+                out = st.get("out")
+                if out is None or not (ats and out > ats[-1] and out <= dur + 1e-6):
+                    v.add(f"{sid}: word-by-word statement out must follow the last word")
+                elif ats and out - (ats[-1] + 0.25) < (limits.get("complexity") or {}).get(
+                        "static_first_min_complete_s", 0.3) - 1e-6:
+                    v.add(f"{sid}: completed statement rests < static-first minimum (word-by-word tail rule)")
+            else:
+                check_window(v, sid, "statement", st, dur, lim_g)
+                groups = st.get("groups")
+                if groups:
+                    joined = " ".join(g["text"] for g in groups)
+                    if joined != st["text"]:
+                        v.add(f"{sid}: kinetic groups do not concatenate to the statement text")
+                    ats = [g["at"] for g in groups]
+                    if ats != sorted(ats):
+                        v.add(f"{sid}: kinetic group times not increasing")
         elif tpl == "EndCard":
             endcards += 1
             if idx != len(shots) - 1:
@@ -241,6 +502,262 @@ def main() -> int:
             if len(card.get("subline", "")) > L["subline_max_chars"]:
                 v.add(f"{sid}: endcard subline over {L['subline_max_chars']} chars")
             check_window(v, sid, "endcard", {"text": card.get("title", ""), "reveal": card.get("reveal"), "out": card.get("out")}, dur, lim_g)
+        elif tpl in CHART_TEMPLATES:
+            # Format v1.4 chart family: mirror of the layout engine's
+            # rules, including the totals invariants (a chart whose
+            # parts do not sum to its declared whole is a false chart).
+            title = props.get("title")
+            if title:
+                if len(title.get("text", "")) > L["title_max_chars"]:
+                    v.add(f"{sid}: chart title over {L['title_max_chars']} chars")
+                check_window(v, sid, "chart-title", title, dur, lim_g)
+            if tpl == "MoneyFlow":
+                flow = props.get("flow") or {}
+                check_chart_window(v, sid, flow, dur, limits)
+                srcs = flow.get("sources") or []
+                if not (L["min_sources"] <= len(srcs) <= L["max_sources"]):
+                    v.add(f"{sid}: MoneyFlow needs {L['min_sources']}..{L['max_sources']} sources")
+                total_sum = 0.0
+                for i, x in enumerate(srcs):
+                    _str_check(v, sid, x.get("label"), L["label_max_chars"], f"flow source {i} label")
+                    _str_check(v, sid, x.get("valueText"), L["value_max_chars"], f"flow source {i} valueText")
+                    _num_check(v, sid, x.get("value"), f"flow source {i} value")
+                    if isinstance(x.get("value"), (int, float)):
+                        if x["value"] <= 0:
+                            v.add(f"{sid}: flow source {i} value must be > 0")
+                        total_sum += x["value"]
+                tgt = flow.get("target") or {}
+                _str_check(v, sid, tgt.get("label"), L["target_max_chars"], "flow target label")
+                _str_check(v, sid, tgt.get("valueText"), L["value_max_chars"], "flow target valueText")
+                _num_check(v, sid, tgt.get("value"), "flow target value")
+                if isinstance(tgt.get("value"), (int, float)) and srcs:
+                    tol = L["totals_tolerance_frac"] * max(1.0, abs(tgt["value"]))
+                    if abs(total_sum - tgt["value"]) > tol:
+                        v.add(f"{sid}: MoneyFlow totals invariant — sources sum {total_sum} != target {tgt['value']}")
+            else:
+                chart = props.get("chart") or {}
+                check_chart_window(v, sid, chart, dur, limits)
+                if tpl == "BarChart":
+                    bars = chart.get("bars") or []
+                    if not (L["min_bars"] <= len(bars) <= L["max_bars"]):
+                        v.add(f"{sid}: BarChart needs {L['min_bars']}..{L['max_bars']} bars")
+                    for i, b in enumerate(bars):
+                        _str_check(v, sid, b.get("label"), L["label_max_chars"], f"bar {i} label")
+                        _str_check(v, sid, b.get("valueText"), L["value_max_chars"], f"bar {i} valueText")
+                        _num_check(v, sid, b.get("value"), f"bar {i} value")
+                        if isinstance(b.get("value"), (int, float)) and b["value"] < 0:
+                            v.add(f"{sid}: bar {i} value must be >= 0 (signed bridges are WaterfallChart)")
+                    hl = chart.get("highlight")
+                    if hl is not None and hl not in [b.get("label") for b in bars]:
+                        v.add(f"{sid}: BarChart highlight {hl!r} is not a bar label")
+                elif tpl == "LineChart":
+                    pts = chart.get("points") or []
+                    if not (L["min_points"] <= len(pts) <= L["max_points"]):
+                        v.add(f"{sid}: LineChart needs {L['min_points']}..{L['max_points']} points")
+                    for i, p in enumerate(pts):
+                        _str_check(v, sid, p.get("label"), L["label_max_chars"], f"point {i} label")
+                        _num_check(v, sid, p.get("value"), f"point {i} value")
+                        if p.get("valueText") is not None:
+                            _str_check(v, sid, p.get("valueText"), L["value_max_chars"], f"point {i} valueText")
+                    vals = [p.get("value") for p in pts if isinstance(p.get("value"), (int, float))]
+                    if len(vals) == len(pts) and vals:
+                        if max(vals) == min(vals):
+                            v.add(f"{sid}: LineChart of a flat series says nothing — use NumberCard")
+                        else:
+                            peak = vals.index(max(vals))
+                            for i in {0, peak, len(pts) - 1}:
+                                if not pts[i].get("valueText"):
+                                    v.add(f"{sid}: LineChart point {i} (first/peak/last) needs a valueText callout")
+                elif tpl == "WaterfallChart":
+                    start = chart.get("start") or {}
+                    _str_check(v, sid, start.get("label"), L["label_max_chars"], "waterfall start label")
+                    _str_check(v, sid, start.get("valueText"), L["value_max_chars"], "waterfall start valueText")
+                    _num_check(v, sid, start.get("value"), "waterfall start value")
+                    steps = chart.get("steps") or []
+                    if not (1 <= len(steps) <= L["max_steps"]):
+                        v.add(f"{sid}: WaterfallChart needs 1..{L['max_steps']} steps")
+                    for i, st in enumerate(steps):
+                        _str_check(v, sid, st.get("label"), L["label_max_chars"], f"waterfall step {i} label")
+                        _str_check(v, sid, st.get("valueText"), L["value_max_chars"], f"waterfall step {i} valueText")
+                        _num_check(v, sid, st.get("value"), f"waterfall step {i} value")
+                    tot = chart.get("total")
+                    if tot:
+                        _str_check(v, sid, tot.get("label"), L["label_max_chars"], "waterfall total label")
+                        _str_check(v, sid, tot.get("valueText"), L["value_max_chars"], "waterfall total valueText")
+                        _num_check(v, sid, tot.get("value"), "waterfall total value")
+                        nums = [start.get("value")] + [st.get("value") for st in steps] + [tot.get("value")]
+                        if all(isinstance(x, (int, float)) for x in nums):
+                            end = start["value"] + sum(st["value"] for st in steps)
+                            tol = L["totals_tolerance_frac"] * max(1.0, abs(tot["value"]))
+                            if abs(end - tot["value"]) > tol:
+                                v.add(f"{sid}: WaterfallChart bridge does not close — start + steps = {end}, total says {tot['value']}")
+                elif tpl == "SlopeChart":
+                    _str_check(v, sid, chart.get("beforeLabel"), L["head_max_chars"], "slope beforeLabel")
+                    _str_check(v, sid, chart.get("afterLabel"), L["head_max_chars"], "slope afterLabel")
+                    lines = chart.get("lines") or []
+                    if not (L["min_lines"] <= len(lines) <= L["max_lines"]):
+                        v.add(f"{sid}: SlopeChart needs {L['min_lines']}..{L['max_lines']} lines")
+                    for i, ln in enumerate(lines):
+                        _str_check(v, sid, ln.get("label"), L["label_max_chars"], f"slope line {i} label")
+                        _str_check(v, sid, ln.get("beforeText"), L["value_max_chars"], f"slope line {i} beforeText")
+                        _str_check(v, sid, ln.get("afterText"), L["value_max_chars"], f"slope line {i} afterText")
+                        _num_check(v, sid, ln.get("before"), f"slope line {i} before")
+                        _num_check(v, sid, ln.get("after"), f"slope line {i} after")
+                    hl = chart.get("highlight")
+                    if hl is not None and hl not in [ln.get("label") for ln in lines]:
+                        v.add(f"{sid}: SlopeChart highlight {hl!r} is not a line label")
+                elif tpl == "AreaCompare":
+                    for key in ("before", "after"):
+                        d = chart.get(key) or {}
+                        _str_check(v, sid, d.get("label"), L["label_max_chars"], f"area {key} label")
+                        _str_check(v, sid, d.get("valueText"), L["value_max_chars"], f"area {key} valueText")
+                        _num_check(v, sid, d.get("value"), f"area {key} value")
+                        if isinstance(d.get("value"), (int, float)) and d["value"] <= 0:
+                            v.add(f"{sid}: area {key} value must be > 0")
+                    b, a = (chart.get("before") or {}).get("value"), (chart.get("after") or {}).get("value")
+                    if isinstance(b, (int, float)) and isinstance(a, (int, float)) and b > 0 and a > 0:
+                        if max(b, a) / min(b, a) > L["max_ratio"]:
+                            v.add(f"{sid}: AreaCompare ratio over {L['max_ratio']} — the small magnitude vanishes; use BarChart")
+                    cap = props.get("caption")
+                    if cap:
+                        if len(cap.get("text", "")) > L["caption_max_chars"]:
+                            v.add(f"{sid}: chart caption over {L['caption_max_chars']} chars")
+                        check_window(v, sid, "chart-caption", cap, dur, lim_g)
+                elif tpl == "ShareDonut":
+                    segs = chart.get("segments") or []
+                    if not (L["min_segments"] <= len(segs) <= L["max_segments"]):
+                        v.add(f"{sid}: ShareDonut needs {L['min_segments']}..{L['max_segments']} segments")
+                    seg_sum = 0.0
+                    for i, sg in enumerate(segs):
+                        _str_check(v, sid, sg.get("label"), L["label_max_chars"], f"donut segment {i} label")
+                        _str_check(v, sid, sg.get("valueText"), L["value_max_chars"], f"donut segment {i} valueText")
+                        _num_check(v, sid, sg.get("value"), f"donut segment {i} value")
+                        if isinstance(sg.get("value"), (int, float)):
+                            if sg["value"] <= 0:
+                                v.add(f"{sid}: donut segment {i} value must be > 0")
+                            seg_sum += sg["value"]
+                    tot = chart.get("total") or {}
+                    _str_check(v, sid, tot.get("valueText"), L["total_max_chars"], "donut total valueText")
+                    _str_check(v, sid, tot.get("label"), L["label_max_chars"], "donut total label")
+                    _num_check(v, sid, tot.get("value"), "donut total value")
+                    if isinstance(tot.get("value"), (int, float)) and segs:
+                        tol = L["totals_tolerance_frac"] * abs(tot["value"])
+                        if abs(seg_sum - tot["value"]) > tol:
+                            v.add(f"{sid}: ShareDonut totals invariant — segments sum {seg_sum} != declared total {tot['value']}")
+                    hl = chart.get("highlight")
+                    if hl is not None and hl not in [sg.get("label") for sg in segs]:
+                        v.add(f"{sid}: ShareDonut highlight {hl!r} is not a segment label")
+                elif tpl == "TimeBreakdown":
+                    _str_check(v, sid, chart.get("beforeLabel"), L["head_max_chars"], "breakdown beforeLabel")
+                    _str_check(v, sid, chart.get("afterLabel"), L["head_max_chars"], "breakdown afterLabel")
+                    _num_check(v, sid, chart.get("beforeTotal"), "breakdown beforeTotal")
+                    _num_check(v, sid, chart.get("afterTotal"), "breakdown afterTotal")
+                    segs = chart.get("segments") or []
+                    if not (L["min_segments"] <= len(segs) <= L["max_segments"]):
+                        v.add(f"{sid}: TimeBreakdown needs {L['min_segments']}..{L['max_segments']} segments")
+                    sum_b = sum(sg["before"] for sg in segs if isinstance(sg.get("before"), (int, float)))
+                    sum_a = sum(sg["after"] for sg in segs if isinstance(sg.get("after"), (int, float)))
+                    for i, sg in enumerate(segs):
+                        _str_check(v, sid, sg.get("label"), L["label_max_chars"], f"breakdown segment {i} label")
+                        _str_check(v, sid, sg.get("beforeText"), L["value_max_chars"], f"breakdown segment {i} beforeText")
+                        _str_check(v, sid, sg.get("afterText"), L["value_max_chars"], f"breakdown segment {i} afterText")
+                        _num_check(v, sid, sg.get("before"), f"breakdown segment {i} before")
+                        _num_check(v, sid, sg.get("after"), f"breakdown segment {i} after")
+                    bt, at = chart.get("beforeTotal"), chart.get("afterTotal")
+                    if isinstance(bt, (int, float)) and abs(sum_b - bt) > L["totals_tolerance_frac"] * abs(bt):
+                        v.add(f"{sid}: TimeBreakdown totals invariant — before segments sum {sum_b} != beforeTotal {bt}")
+                    if isinstance(at, (int, float)) and abs(sum_a - at) > L["totals_tolerance_frac"] * abs(at):
+                        v.add(f"{sid}: TimeBreakdown totals invariant — after segments sum {sum_a} != afterTotal {at}")
+                elif tpl == "UnitGrid":
+                    _num_check(v, sid, chart.get("total"), "unit grid total")
+                    _num_check(v, sid, chart.get("highlighted"), "unit grid highlighted")
+                    _str_check(v, sid, chart.get("countText"), L["count_max_chars"], "unit grid countText")
+                    tot = chart.get("total")
+                    if isinstance(tot, (int, float)):
+                        import math as _math
+                        n = _math.isqrt(int(tot)) if float(tot).is_integer() else 0
+                        if not float(tot).is_integer() or n * n != int(tot) or not (16 <= tot <= 100):
+                            v.add(f"{sid}: UnitGrid total must be a perfect square 16..100 (got {tot})")
+                    hl = chart.get("highlighted")
+                    if isinstance(hl, (int, float)) and isinstance(tot, (int, float)):
+                        if not float(hl).is_integer() or not (0 <= hl <= tot):
+                            v.add(f"{sid}: UnitGrid highlighted must be an integer 0..total")
+                    cap = props.get("caption")
+                    if cap:
+                        if len(cap.get("text", "")) > L["caption_max_chars"]:
+                            v.add(f"{sid}: chart caption over {L['caption_max_chars']} chars")
+                        check_window(v, sid, "chart-caption", cap, dur, lim_g)
+                elif tpl == "TimelineChart":
+                    import re as _re
+                    def _mi(x):
+                        m = _re.match(r"^(\d{4})(?:-(\d{2}))?$", str(x or ""))
+                        if not m:
+                            return None
+                        mo = int(m.group(2) or 1)
+                        return int(m.group(1)) * 12 + (mo - 1) if 1 <= mo <= 12 else None
+                    axis = chart.get("axis") or {}
+                    a0, a1 = _mi(axis.get("from")), _mi(axis.get("to"))
+                    if a0 is None or a1 is None or not a1 > a0:
+                        v.add(f"{sid}: TimelineChart axis is empty or malformed")
+                    evs = chart.get("events") or []
+                    if not (1 <= len(evs) <= L["max_events"]):
+                        v.add(f"{sid}: TimelineChart needs 1..{L['max_events']} events")
+                    for i, ev in enumerate(evs):
+                        _str_check(v, sid, ev.get("label"), L["label_max_chars"], f"timeline event {i} label")
+                        f, t = _mi(ev.get("from")), _mi(ev.get("to"))
+                        if f is None or t is None or not t > f:
+                            v.add(f"{sid}: timeline event {i} ends before it starts or is malformed")
+                        elif a0 is not None and a1 is not None and (f < a0 or t > a1 + 1):
+                            v.add(f"{sid}: timeline event {i} lies outside the axis")
+                    miles = chart.get("milestones") or []
+                    if len(miles) > L["max_milestones"]:
+                        v.add(f"{sid}: TimelineChart allows at most {L['max_milestones']} milestones")
+                    for i, mstone in enumerate(miles):
+                        _str_check(v, sid, mstone.get("label"), L["milestone_max_chars"], f"timeline milestone {i} label")
+                        at = _mi(mstone.get("at"))
+                        if at is None or (a0 is not None and a1 is not None and not (a0 <= at <= a1)):
+                            v.add(f"{sid}: timeline milestone {i} lies outside the axis or is malformed")
+
+        # ---- first-reveal offset (iteration -02) ----
+        # A shot whose full-frame element is a real image is never empty.
+        # Any other shot (matte-backed QuoteCard / EndCard) must show its
+        # first text within the gates offset of its start — a late first
+        # reveal over a matte is an empty stretch (the -01 Oakland card
+        # sat empty for 3.4 s; its textured matte defeated blackdetect,
+        # so check_render.py adds a per-shot pixel gate as backstop).
+        gates = limits.get("gates") or {}
+        is_matte_backing = bool(entry) and (entry.get("license") or "").strip().lower() == "generated in-house"
+        has_real_image = bool(asset_id) and not is_matte_backing and tpl in (
+            "PhotoFull", "PhotoCard", "DocPage", "MapShot", "NumberCard", "KineticStatement", "QuoteCard",
+            "MoneyFlow", "BarChart", "LineChart", "WaterfallChart", "SlopeChart",
+            "AreaCompare", "ShareDonut", "TimeBreakdown", "UnitGrid", "TimelineChart")
+        if not has_real_image:
+            firsts = []
+            for key in ("caption", "label", "quote", "attribution"):
+                p = props.get(key)
+                if p and p.get("reveal"):
+                    firsts.append(p["reveal"][0])
+            card = props.get("card") or {}
+            if card.get("reveal"):
+                firsts.append(card["reveal"][0])
+            val = props.get("value") or {}
+            if val.get("anchors"):
+                firsts.append(val["anchors"][0]["at"])
+            elif val.get("reveal"):
+                firsts.append(val["reveal"][0])
+            st = props.get("statement") or {}
+            if st.get("words"):
+                firsts.append(st["words"][0]["at"])
+            elif st.get("groups"):
+                firsts.append(min(g["at"] for g in st["groups"]))
+            elif st.get("reveal"):
+                firsts.append(st["reveal"][0])
+            max_off = gates.get("first_reveal_max_offset_s", 0.5)
+            if not firsts:
+                v.add(f"{sid}: no real-image backing and no text element — empty shot")
+            elif min(firsts) > max_off + 1e-6:
+                v.add(f"{sid}: first text reveals at {min(firsts):.2f}s with no real-image backing "
+                      f"(> {max_off}s first-reveal offset)")
 
         # ---- complexity budgets + static-first contract ----
         cx = limits.get("complexity") or {}
@@ -273,7 +790,13 @@ def main() -> int:
                 if props.get("path"):
                     extras += 1
             elif tpl == "NumberCard":
-                texts += 1; _w(props.get("value"))
+                texts += 1; plates += 1
+                val = props.get("value") or {}
+                if val.get("steps"):
+                    if val.get("out") is not None:
+                        windows.append((val["steps"][0]["at"] + 0.3, val["out"]))
+                else:
+                    _w(props.get("value"))
                 if props.get("label"):
                     texts += 1; _w(props["label"])
             elif tpl == "QuoteCard":
@@ -286,7 +809,10 @@ def main() -> int:
                 texts += 1
                 if asset_id:
                     plates += 1
-                if st.get("groups"):
+                if st.get("words"):
+                    if st.get("out") is not None:
+                        windows.append((st["words"][-1]["at"] + 0.25, st["out"]))
+                elif st.get("groups"):
                     _w(st, reveal_end=max(g["at"] for g in st["groups"]) + 0.3)
                 else:
                     _w(st)
@@ -294,6 +820,20 @@ def main() -> int:
                 card = props.get("card") or {}
                 texts += 2 + (1 if card.get("subline") else 0)
                 _w({"reveal": card.get("reveal"), "out": card.get("out")})
+            elif tpl in CHART_TEMPLATES:
+                # photo + chart plate + chart element; the chart's own
+                # labels are data ink on the chart element (the
+                # KineticStatement words precedent) — only the title
+                # and caption count as text elements.
+                plates += 1
+                extras += 1
+                if props.get("title"):
+                    texts += 1; _w(props["title"])
+                if props.get("caption"):
+                    texts += 1; _w(props["caption"])
+                cp = props.get("flow") if tpl == "MoneyFlow" else props.get("chart")
+                if cp and cp.get("reveal") and cp.get("out") is not None:
+                    windows.append((cp["reveal"][1], cp["out"]))
             total = 1 + plates + texts + extras + has_credit
             text_total = texts + has_credit
             focal = texts - (1 if tpl == "EndCard" else 0)  # the fixed NEXT kicker is not focal content

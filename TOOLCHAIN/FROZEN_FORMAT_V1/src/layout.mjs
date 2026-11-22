@@ -12,6 +12,7 @@
 
 import { LIMITS } from './limits.mjs';
 import { FONT_METRICS } from './font-metrics.mjs';
+import { CH, arcPath, cubicPoints, monthIndex } from './chart.mjs';
 
 export class LimitError extends Error {}
 
@@ -48,6 +49,21 @@ export function wrapText(text, fontKey, fontSize, maxWidth, letterSpacing = 0) {
   for (const l of lines) {
     if (measureText(l, fontKey, fontSize, letterSpacing) > maxWidth) return null;
   }
+  // Rebalance (pilot iteration -03): a multi-line wrap may not strand a
+  // single word on the last line when a word can be pulled down from
+  // the line above — orphan lines read as broken typography, and in
+  // word-by-word reveal a stranded word sits alone on screen.
+  while (lines.length > 1) {
+    const lastWords = lines[lines.length - 1].split(/\s+/).filter(Boolean);
+    if (lastWords.length !== 1) break;
+    const prevWords = lines[lines.length - 2].split(/\s+/).filter(Boolean);
+    if (prevWords.length < 2) break;
+    const moved = prevWords[prevWords.length - 1];
+    const trialLast = `${moved} ${lines[lines.length - 1]}`;
+    if (measureText(trialLast, fontKey, fontSize, letterSpacing) > maxWidth) break;
+    lines[lines.length - 2] = prevWords.slice(0, -1).join(' ');
+    lines[lines.length - 1] = trialLast;
+  }
   return lines;
 }
 
@@ -71,6 +87,43 @@ function wordCount(text) {
   // A "word" for reading-time purposes is a token containing a letter or
   // a digit — a standalone dash or bullet is punctuation, not reading.
   return text.split(/\s+/).filter((t) => /[\p{L}\p{N}]/u.test(t)).length;
+}
+
+// Backdrop camera (pilot iteration -05): the baked-spring move a photo
+// element travels, recorded ON the element so the manifest describes
+// the motion the render performs. Default = the seed drift (shot_id
+// char-sum parity). LIBRARY v1.9 (E6 full-render gate catch): the
+// historical default (1.05<->1.12, travel 0.07) sat BELOW the -05
+// photo-motion floor (travel >= 0.10, path >= 0.14) the checker
+// enforces — every default-camera shot failed the library's own
+// gate at full-episode scope (35 shots in E6; the sampled shots all
+// carried overrides, so the contradiction stayed hidden through
+// -08). The default now travels 0.16 (path 0.184). props.camera
+// overrides it in data: {scaleFrom, scaleTo, txFrom, txTo} with tx
+// in % of frame width.
+export function cameraFor(shot) {
+  const c = shot.props && shot.props.camera;
+  if (c) {
+    for (const k of ['scaleFrom', 'scaleTo']) {
+      if (!(typeof c[k] === 'number' && c[k] >= 1.0 && c[k] <= 1.4)) {
+        throw new LimitError(`${shot.shot_id}: camera.${k} must be within [1.0, 1.4]`);
+      }
+    }
+    const txF = c.txFrom ?? 0;
+    const txT = c.txTo ?? 0;
+    if (!(Math.abs(txF) <= 10 && Math.abs(txT) <= 10)) {
+      throw new LimitError(`${shot.shot_id}: camera tx must stay within +/-10% of frame width`);
+    }
+    return { scaleFrom: c.scaleFrom, scaleTo: c.scaleTo, txFrom: txF, txTo: txT };
+  }
+  const seed = [...shot.shot_id].reduce((a, ch) => a + ch.charCodeAt(0), 0);
+  return seed % 2 === 0
+    ? { scaleFrom: 1.04, scaleTo: 1.20, txFrom: -1.2, txTo: 1.2 }
+    : { scaleFrom: 1.20, scaleTo: 1.04, txFrom: 1.2, txTo: -1.2 };
+}
+
+export function cameraPath(cam) {
+  return Math.abs(cam.scaleTo - cam.scaleFrom) + Math.abs(cam.txTo - cam.txFrom) / 100;
 }
 
 // Every text prop carries {text, reveal:[startS,endS], out:outS} in
@@ -111,14 +164,26 @@ function baseEnv(env) {
   return { W, H, s, safe };
 }
 
+// The credit sits bottom-LEFT on its own plate (owner style ruling,
+// pilot iteration -02: the earlier channel style — bottom-left with a
+// gold rule — beat the pilot's bottom-right strip). Pilot iteration
+// -03 (owner ruling on the -02 samples): the gold rule is a VERTICAL
+// bar at the LEFT edge of the credit text, inside the plate — not the
+// horizontal line above the text that -02 shipped. The rule geometry
+// is part of the credit element's box so the manifest and the render
+// describe the same pixels.
 function creditElement(shot, ctx, elements) {
   if (!shot.credit) return null;
   const { W, H, s, safe } = ctx;
   const size = LIMITS.global.credit_font_px_at_1080 * s;
   const padX = 18 * s;
   const padY = 9 * s;
-  const w = measureText(shot.credit, 'garamond400', size, 0.6 * s) + 2 * padX;
-  const h = size * FONT_METRICS.garamond400.line_height + 2 * padY;
+  const barW = 3 * s;
+  const barGap = 12 * s;
+  const textH = size * FONT_METRICS.garamond400.line_height;
+  const textW = measureText(shot.credit, 'garamond400', size, 0.6 * s);
+  const w = padX + barW + barGap + textW + padX;
+  const h = textH + 2 * padY;
   const el = {
     id: `${shot.shot_id}:credit`,
     shot_id: shot.shot_id,
@@ -127,7 +192,8 @@ function creditElement(shot, ctx, elements) {
     fontKey: 'garamond400',
     fontSize: round2(size),
     plate: true,
-    bbox: { x: round2(W - safe.x - w), y: round2(H - H * G.credit_bottom_frac - h), w: round2(w), h: round2(h) },
+    rule: { w: round2(barW), h: round2(textH), gap: round2(barGap), padX: round2(padX), padY: round2(padY), side: 'left' },
+    bbox: { x: round2(safe.x), y: round2(H - H * G.credit_bottom_frac - h), w: round2(w), h: round2(h) },
     frames: frames(ctx.fps, 0.15, shot.duration_s - 0.1),
   };
   elements.push(el);
@@ -153,8 +219,10 @@ function captionPlate(shot, ctx, elements, prop, label, lim) {
   let maxW = ctx.safe.w * 0.8;
   let stacked = false;
   if (credit) {
-    const allowedRight = credit.bbox.x - 16 * s;
-    maxW = Math.min(maxW, 2 * (allowedRight - W / 2));
+    // credit is bottom-left: the centred caption's left edge must clear
+    // the credit's right edge by 16px@scale
+    const allowedLeft = credit.bbox.x + credit.bbox.w + 16 * s;
+    maxW = Math.min(maxW, 2 * (W / 2 - allowedLeft));
   }
   let fit = null;
   try {
@@ -167,8 +235,10 @@ function captionPlate(shot, ctx, elements, prop, label, lim) {
     stacked = true;
     fit = fitText(prop.text, fitArgs(ctx.safe.w * 0.8)); // throws if it truly cannot fit
   }
-  const padX = 24 * s;
-  const padY = 13 * s;
+  // Plate padding tightened in format v1.7 (pilot iteration -07,
+  // owner-approved plate treatment): the plate hugs the text lines.
+  const padX = 16 * s;
+  const padY = 9 * s;
   const plateW = fit.width + 2 * padX;
   const plateH = fit.height + 2 * padY;
   const plateX = (W - plateW) / 2;
@@ -177,6 +247,7 @@ function captionPlate(shot, ctx, elements, prop, label, lim) {
     : H - H * G.safe_margin_bottom_frac - plateH;
   const plate = {
     id: `${shot.shot_id}:${label}-plate`, shot_id: shot.shot_id, kind: 'plate', plate: true,
+    frosted: true,
     bbox: { x: round2(plateX), y: round2(plateY), w: round2(plateW), h: round2(plateH) },
     frames: frames(ctx.fps, Math.max(0, win.rs - 0.15), win.out),
   };
@@ -194,6 +265,776 @@ function requireAsset(shot, templates) {
   if (!shot.asset || !shot.asset.file) throw new LimitError(`${shot.shot_id}: ${templates} requires an asset`);
 }
 
+/* ================= chart templates (format v1.4) =================
+ * Ported from the vendored Remocn registry (see src/chart.mjs). Every
+ * chart template shares one scaffold: a real photo backing (dimmed in
+ * the renderer), one near-opaque chart plate inside the safe area, an
+ * optional D6 title, and ONE chart element whose geometry payload is
+ * computed HERE — the renderer draws exactly the payload, so the
+ * manifest and the render cannot disagree. Chart-internal labels ride
+ * on the chart element (the KineticStatement wordTimes precedent:
+ * data ink, not focal text elements); the only separate text elements
+ * are the title, an optional caption, and the credit, so the
+ * complexity budgets hold unchanged.
+ */
+
+function reqNum(shot, v, label) {
+  if (!(typeof v === 'number' && Number.isFinite(v))) {
+    throw new LimitError(`${shot.shot_id}: ${label} must be a finite number`);
+  }
+  return v;
+}
+
+function reqStr(shot, v, max, label) {
+  if (typeof v !== 'string' || !v.trim()) throw new LimitError(`${shot.shot_id}: ${label} missing text`);
+  if (v.length > max) throw new LimitError(`${shot.shot_id}: ${label} over ${max} chars`);
+  return v;
+}
+
+// A chart's draw window, held to the same discipline as a text window:
+// the completed chart must rest fully drawn (static-first) and the
+// chart must live at least the D6 floor before it leaves.
+function chartWindow(shot, chart, label) {
+  if (!chart) throw new LimitError(`${shot.shot_id}: ${shot.template} requires ${label}`);
+  const [rs, re] = chart.reveal ?? [];
+  const out = chart.out;
+  if (!(rs >= 0 && re > rs && out > re && out <= shot.duration_s + 1e-6)) {
+    throw new LimitError(`${shot.shot_id}: chart bad window reveal=${chart.reveal} out=${out} dur=${shot.duration_s}`);
+  }
+  if (out - rs < G.min_hold_s - 1e-6) {
+    throw new LimitError(`${shot.shot_id}: chart lives ${round2(out - rs)}s < ${G.min_hold_s}s floor`);
+  }
+  if (out - re < LIMITS.complexity.static_first_min_complete_s - 1e-6) {
+    throw new LimitError(`${shot.shot_id}: completed chart rests < static-first minimum`);
+  }
+  return { rs, re, out };
+}
+
+function chartLabel(text, x, y, w, fontKey, size, color, align = 'left') {
+  return {
+    text, x: round2(x), y: round2(y), w: round2(w), fontKey,
+    size: round2(size), color, align,
+    h: round2(size * FONT_METRICS[fontKey].line_height),
+  };
+}
+
+// Pushes photo + chart plate + optional title (+ optional bottom
+// caption), returns { plot, win } for the caller's geometry builder.
+// opts: { chartProp: 'chart'|'flow', caption: bool }
+function chartScaffold(shot, ctx, elements, credit, allFrames, opts) {
+  const { W, H, s, safe } = ctx;
+  const L = LIMITS.templates[shot.template];
+  requireAsset(shot, shot.template);
+  elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: { x: 0, y: 0, w: W, h: H }, frames: allFrames, plate: false, camera: cameraFor(shot) });
+  const chartProp = shot.props[opts.chartProp];
+  const win = chartWindow(shot, chartProp, `props.${opts.chartProp}`);
+  const plateBox = { x: safe.x, y: safe.y, w: safe.w, h: safe.h };
+  elements.push({
+    id: `${shot.shot_id}:chart-plate`, shot_id: shot.shot_id, kind: 'plate', plate: true,
+    bbox: { x: round2(plateBox.x), y: round2(plateBox.y), w: round2(plateBox.w), h: round2(plateBox.h) },
+    frames: frames(ctx.fps, Math.max(0, win.rs - 0.15), win.out),
+  });
+  let plotTop = plateBox.y + 28 * s;
+  if (shot.props.title) {
+    const tw = textWindow(shot, shot.props.title, 'chart-title');
+    if (shot.props.title.text.length > L.title_max_chars) {
+      throw new LimitError(`${shot.shot_id}: chart title over ${L.title_max_chars} chars`);
+    }
+    const fit = fitText(shot.props.title.text, {
+      fontKey: 'playfair700', startSize: L.title_font_px_at_1080 * s, minSize: L.title_min_font_px_at_1080 * s,
+      maxWidth: plateBox.w - 56 * s, maxLines: 1,
+    });
+    elements.push({
+      id: `${shot.shot_id}:chart-title`, shot_id: shot.shot_id, kind: 'text', role: 'chart-title',
+      text: shot.props.title.text, fontKey: 'playfair700', fontSize: round2(fit.size), plate: true,
+      bbox: { x: round2(plateBox.x + (plateBox.w - fit.width) / 2), y: round2(plotTop), w: round2(fit.width), h: round2(fit.height) },
+      frames: frames(ctx.fps, tw.rs, tw.out),
+    });
+    plotTop += fit.height + 16 * s;
+  }
+  let plotBottom = plateBox.y + plateBox.h - 28 * s;
+  if (opts.caption && shot.props.caption) {
+    const cw = textWindow(shot, shot.props.caption, 'chart-caption');
+    if (shot.props.caption.text.length > L.caption_max_chars) {
+      throw new LimitError(`${shot.shot_id}: chart caption over ${L.caption_max_chars} chars`);
+    }
+    const fit = fitText(shot.props.caption.text, {
+      fontKey: 'garamond400', startSize: L.caption_font_px_at_1080 * s, minSize: L.caption_min_font_px_at_1080 * s,
+      maxWidth: plateBox.w - 80 * s, maxLines: 1,
+    });
+    const cy = plateBox.y + plateBox.h - 24 * s - fit.height;
+    elements.push({
+      id: `${shot.shot_id}:chart-caption`, shot_id: shot.shot_id, kind: 'text', role: 'chart-caption',
+      text: shot.props.caption.text, fontKey: 'garamond400', fontSize: round2(fit.size), plate: true,
+      bbox: { x: round2(plateBox.x + (plateBox.w - fit.width) / 2), y: round2(cy), w: round2(fit.width), h: round2(fit.height) },
+      frames: frames(ctx.fps, cw.rs, cw.out),
+    });
+    plotBottom = Math.min(plotBottom, cy - 16 * s);
+  }
+  if (credit) plotBottom = Math.min(plotBottom, credit.bbox.y - 14 * s);
+  const plot = {
+    x: round2(plateBox.x + 36 * s), y: round2(plotTop),
+    w: round2(plateBox.w - 72 * s), h: round2(plotBottom - plotTop),
+  };
+  if (plot.w < 300 * s || plot.h < 180 * s) {
+    throw new LimitError(`${shot.shot_id}: chart plot area too small (${Math.round(plot.w)}x${Math.round(plot.h)})`);
+  }
+  return { plot, win, L };
+}
+
+function pushChart(shot, ctx, elements, chartKind, plot, win, geometry) {
+  elements.push({
+    id: `${shot.shot_id}:chart`, shot_id: shot.shot_id, kind: 'chart', chartKind,
+    bbox: plot, frames: frames(ctx.fps, win.rs, win.out),
+    drawFrames: frames(ctx.fps, win.rs, win.re),
+    geometry,
+  });
+}
+
+function buildMoneyFlow(shot, ctx, plot, L) {
+  const { s } = ctx;
+  const flow = shot.props.flow;
+  const srcs = flow.sources;
+  if (!Array.isArray(srcs) || srcs.length < L.min_sources || srcs.length > L.max_sources) {
+    throw new LimitError(`${shot.shot_id}: MoneyFlow needs ${L.min_sources}..${L.max_sources} sources`);
+  }
+  let sum = 0;
+  for (const [i, x] of srcs.entries()) {
+    reqStr(shot, x.label, L.label_max_chars, `flow source ${i} label`);
+    reqStr(shot, x.valueText, L.value_max_chars, `flow source ${i} valueText`);
+    if (!(reqNum(shot, x.value, `flow source ${i} value`) > 0)) {
+      throw new LimitError(`${shot.shot_id}: flow source ${i} value must be > 0`);
+    }
+    sum += x.value;
+  }
+  const tgt = flow.target ?? {};
+  reqStr(shot, tgt.label, L.target_max_chars, 'flow target label');
+  reqStr(shot, tgt.valueText, L.value_max_chars, 'flow target valueText');
+  reqNum(shot, tgt.value, 'flow target value');
+  // TOTALS INVARIANT (diagram-design Sankey grammar): what flows in
+  // is what arrives. A declared target that does not equal the sum of
+  // its sources is a false chart — unrepresentable, not a warning.
+  const tol = L.totals_tolerance_frac * Math.max(1, Math.abs(tgt.value));
+  if (Math.abs(sum - tgt.value) > tol) {
+    throw new LimitError(`${shot.shot_id}: MoneyFlow totals invariant — sources sum ${sum} != target ${tgt.value}`);
+  }
+  const labelSize = L.label_font_px_at_1080 * s;
+  const totalSize = L.total_font_px_at_1080 * s;
+  let leftW = 0;
+  for (const x of srcs) {
+    leftW = Math.max(leftW,
+      measureText(x.label, 'garamond400', labelSize) + 10 * s + measureText(x.valueText, 'garamond700', labelSize));
+  }
+  const rightW = Math.max(
+    measureText(tgt.valueText, 'playfair900', totalSize),
+    measureText(tgt.label, 'garamond700', labelSize),
+  );
+  const barW = 12 * s;
+  const bandX0 = plot.x + leftW + 18 * s + barW;
+  const bandX1 = plot.x + plot.w - rightW - 18 * s - barW;
+  if (bandX1 - bandX0 < plot.w * 0.26) {
+    throw new LimitError(`${shot.shot_id}: MoneyFlow bands squeezed — labels leave no room to flow`);
+  }
+  const gap = 10 * s;
+  const colH = plot.h * 0.88;
+  const scale = (colH - gap * (srcs.length - 1)) / sum;
+  let sy = plot.y + (plot.h - colH) / 2;
+  const tgtH = sum * scale;
+  let ty = plot.y + plot.h / 2 - tgtH / 2;
+  const nodes = [];
+  const bands = [];
+  const labels = [];
+  const lh = labelSize * FONT_METRICS.garamond400.line_height;
+  for (const [bi, x] of srcs.entries()) {
+    const h = x.value * scale;
+    const midX = (bandX0 + bandX1) / 2;
+    const top = cubicPoints([bandX0, sy], [midX, sy], [midX, ty], [bandX1, ty]);
+    const bot = cubicPoints([bandX1, ty + h], [midX, ty + h], [midX, sy + h], [bandX0, sy + h]);
+    bands.push({ pts: [...top, ...bot], color: CH.flowCycle[bi % CH.flowCycle.length] });
+    nodes.push({ x: round2(bandX0 - barW), y: round2(sy), w: round2(barW), h: round2(h), color: CH.muted });
+    const midY = sy + h / 2 - lh / 2;
+    const vw = measureText(x.valueText, 'garamond700', labelSize);
+    labels.push(chartLabel(x.label, plot.x, midY, leftW - vw - 10 * s, 'garamond400', labelSize, CH.ink, 'right'));
+    labels.push(chartLabel(x.valueText, plot.x + leftW - vw, midY, vw, 'garamond700', labelSize, CH.gold, 'left'));
+    sy += h + gap;
+    ty += h;
+  }
+  nodes.push({ x: round2(bandX1), y: round2(plot.y + plot.h / 2 - tgtH / 2), w: round2(barW), h: round2(tgtH), color: CH.gold });
+  const totalH = totalSize * FONT_METRICS.playfair900.line_height;
+  const tgtLabelH = labelSize * FONT_METRICS.garamond700.line_height;
+  const blockH = totalH + 8 * s + tgtLabelH;
+  const by = plot.y + plot.h / 2 - blockH / 2;
+  labels.push(chartLabel(tgt.valueText, bandX1 + barW + 18 * s, by, rightW, 'playfair900', totalSize, CH.gold, 'left'));
+  labels.push(chartLabel(tgt.label, bandX1 + barW + 18 * s, by + totalH + 8 * s, rightW, 'garamond700', labelSize, CH.muted, 'left'));
+  return { nodes, bands, labels };
+}
+
+function buildBarChart(shot, ctx, plot, L) {
+  const { s } = ctx;
+  const bars = shot.props.chart.bars;
+  if (!Array.isArray(bars) || bars.length < L.min_bars || bars.length > L.max_bars) {
+    throw new LimitError(`${shot.shot_id}: BarChart needs ${L.min_bars}..${L.max_bars} bars`);
+  }
+  let maxV = 0;
+  for (const [i, b] of bars.entries()) {
+    reqStr(shot, b.label, L.label_max_chars, `bar ${i} label`);
+    reqStr(shot, b.valueText, L.value_max_chars, `bar ${i} valueText`);
+    if (!(reqNum(shot, b.value, `bar ${i} value`) >= 0)) {
+      throw new LimitError(`${shot.shot_id}: bar ${i} value must be >= 0 (signed bridges are WaterfallChart)`);
+    }
+    maxV = Math.max(maxV, b.value);
+  }
+  if (!(maxV > 0)) throw new LimitError(`${shot.shot_id}: BarChart of all-zero bars says nothing`);
+  const hl = shot.props.chart.highlight;
+  if (hl !== undefined && !bars.some((b) => b.label === hl)) {
+    throw new LimitError(`${shot.shot_id}: BarChart highlight ${JSON.stringify(hl)} is not a bar label`);
+  }
+  const labelSize = L.label_font_px_at_1080 * s;
+  const valueSize = L.value_font_px_at_1080 * s;
+  const labelH = labelSize * FONT_METRICS.garamond400.line_height;
+  const valueH = valueSize * FONT_METRICS.garamond700.line_height;
+  const baseY = plot.y + plot.h - labelH - 8 * s;
+  const topY = plot.y + valueH + 10 * s;
+  const gap = 18 * s;
+  const barW = (plot.w - gap * (bars.length + 1)) / bars.length;
+  if (barW < 30 * s) throw new LimitError(`${shot.shot_id}: BarChart bars too narrow`);
+  const rects = [];
+  const labels = [];
+  for (const [i, b] of bars.entries()) {
+    const x = plot.x + gap + i * (barW + gap);
+    const h = (b.value / maxV) * (baseY - topY);
+    rects.push({ x: round2(x), y: round2(baseY - h), w: round2(barW), h: round2(h), color: b.label === hl ? CH.teal : CH.gold });
+    const vw = measureText(b.valueText, 'garamond700', valueSize);
+    if (vw > barW + gap) throw new LimitError(`${shot.shot_id}: bar ${i} valueText does not fit its slot`);
+    labels.push(chartLabel(b.valueText, x + barW / 2 - vw / 2, baseY - h - valueH - 4 * s, vw, 'garamond700', valueSize, CH.ink, 'left'));
+    const lw = measureText(b.label, 'garamond400', labelSize);
+    if (lw > barW + gap) throw new LimitError(`${shot.shot_id}: bar ${i} label does not fit its slot`);
+    labels.push(chartLabel(b.label, x + barW / 2 - lw / 2, baseY + 8 * s, lw, 'garamond400', labelSize, CH.muted, 'left'));
+  }
+  return { rects, labels, baseline: { x0: round2(plot.x), x1: round2(plot.x + plot.w), y: round2(baseY) } };
+}
+
+function buildLineChart(shot, ctx, plot, L) {
+  const { s } = ctx;
+  const ptsIn = shot.props.chart.points;
+  if (!Array.isArray(ptsIn) || ptsIn.length < L.min_points || ptsIn.length > L.max_points) {
+    throw new LimitError(`${shot.shot_id}: LineChart needs ${L.min_points}..${L.max_points} points`);
+  }
+  for (const [i, p] of ptsIn.entries()) {
+    reqStr(shot, p.label, L.label_max_chars, `point ${i} label`);
+    reqNum(shot, p.value, `point ${i} value`);
+    if (p.valueText !== undefined) reqStr(shot, p.valueText, L.value_max_chars, `point ${i} valueText`);
+  }
+  const values = ptsIn.map((p) => p.value);
+  const minV = Math.min(...values);
+  const maxV = Math.max(...values);
+  if (maxV === minV) throw new LimitError(`${shot.shot_id}: LineChart of a flat series says nothing — use NumberCard`);
+  const peakI = values.indexOf(maxV);
+  for (const i of new Set([0, peakI, ptsIn.length - 1])) {
+    if (!ptsIn[i].valueText) {
+      throw new LimitError(`${shot.shot_id}: LineChart point ${i} (first/peak/last) needs a valueText callout`);
+    }
+  }
+  const labelSize = L.label_font_px_at_1080 * s;
+  const valueSize = L.value_font_px_at_1080 * s;
+  const labelH = labelSize * FONT_METRICS.garamond400.line_height;
+  const valueH = valueSize * FONT_METRICS.garamond700.line_height;
+  const axisY = plot.y + plot.h - labelH - 8 * s;
+  const topY = plot.y + valueH + 12 * s;
+  const padX = 14 * s;
+  const stepX = (plot.w - 2 * padX) / (ptsIn.length - 1);
+  const lo = minV - (maxV - minV) * 0.08;
+  const hi = maxV + (maxV - minV) * 0.08;
+  const pts = ptsIn.map((p, i) => [
+    round2(plot.x + padX + i * stepX),
+    round2(axisY - ((p.value - lo) / (hi - lo)) * (axisY - topY)),
+  ]);
+  const labels = [];
+  for (const [i, p] of ptsIn.entries()) {
+    const lw = measureText(p.label, 'garamond400', labelSize);
+    if (lw > stepX) throw new LimitError(`${shot.shot_id}: point ${i} label does not fit its slot — thin the series`);
+    labels.push(chartLabel(p.label, pts[i][0] - lw / 2, axisY + 8 * s, lw, 'garamond400', labelSize, CH.muted, 'left'));
+  }
+  const callouts = [];
+  for (const i of new Set([0, peakI, ptsIn.length - 1])) {
+    const vw = measureText(ptsIn[i].valueText, 'garamond700', valueSize);
+    let cx = pts[i][0] - vw / 2;
+    cx = Math.max(plot.x, Math.min(plot.x + plot.w - vw, cx));
+    const below = pts[i][1] - valueH - 10 * s < plot.y;
+    callouts.push(chartLabel(ptsIn[i].valueText, cx, below ? pts[i][1] + 12 * s : pts[i][1] - valueH - 10 * s, vw, 'garamond700', valueSize, CH.gold, 'left'));
+  }
+  let length = 0;
+  for (let i = 1; i < pts.length; i++) length += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+  return { line: pts, length: round2(length), labels, callouts };
+}
+
+function buildWaterfall(shot, ctx, plot, L) {
+  const { s } = ctx;
+  const c = shot.props.chart;
+  const start = c.start ?? {};
+  reqStr(shot, start.label, L.label_max_chars, 'waterfall start label');
+  reqStr(shot, start.valueText, L.value_max_chars, 'waterfall start valueText');
+  reqNum(shot, start.value, 'waterfall start value');
+  const steps = c.steps;
+  if (!Array.isArray(steps) || steps.length < 1 || steps.length > L.max_steps) {
+    throw new LimitError(`${shot.shot_id}: WaterfallChart needs 1..${L.max_steps} steps`);
+  }
+  for (const [i, st] of steps.entries()) {
+    reqStr(shot, st.label, L.label_max_chars, `waterfall step ${i} label`);
+    reqStr(shot, st.valueText, L.value_max_chars, `waterfall step ${i} valueText`);
+    reqNum(shot, st.value, `waterfall step ${i} value`);
+  }
+  let end = start.value + steps.reduce((a, st) => a + st.value, 0);
+  let total = null;
+  if (c.total) {
+    reqStr(shot, c.total.label, L.label_max_chars, 'waterfall total label');
+    reqStr(shot, c.total.valueText, L.value_max_chars, 'waterfall total valueText');
+    reqNum(shot, c.total.value, 'waterfall total value');
+    // BRIDGE INVARIANT: start + steps must land exactly on the
+    // declared total — a bridge that does not close is a false chart.
+    const tol = L.totals_tolerance_frac * Math.max(1, Math.abs(c.total.value));
+    if (Math.abs(end - c.total.value) > tol) {
+      throw new LimitError(`${shot.shot_id}: WaterfallChart bridge does not close — start + steps = ${end}, total says ${c.total.value}`);
+    }
+    total = c.total;
+    end = c.total.value;
+  }
+  const cols = [
+    { label: start.label, valueText: start.valueText, from: 0, to: start.value, color: CH.gold },
+    ...steps.map((st, i) => {
+      const from = start.value + steps.slice(0, i).reduce((a, x) => a + x.value, 0);
+      return { label: st.label, valueText: st.valueText, from, to: from + st.value, color: st.value >= 0 ? CH.teal : CH.rust };
+    }),
+    ...(total ? [{ label: total.label, valueText: total.valueText, from: 0, to: total.value, color: CH.gold }] : []),
+  ];
+  const labelSize = L.label_font_px_at_1080 * s;
+  const valueSize = L.value_font_px_at_1080 * s;
+  const labelH = labelSize * FONT_METRICS.garamond400.line_height;
+  const valueH = valueSize * FONT_METRICS.garamond700.line_height;
+  const baseBottom = plot.y + plot.h - labelH - 8 * s;
+  const topY = plot.y + valueH + 12 * s;
+  let lo = 0;
+  let hi = 0;
+  for (const col of cols) { lo = Math.min(lo, col.from, col.to); hi = Math.max(hi, col.from, col.to); }
+  const span = (hi - lo) || 1;
+  lo -= span * 0.06;
+  hi += span * 0.06;
+  const y = (v) => baseBottom - ((v - lo) / (hi - lo)) * (baseBottom - topY);
+  const gap = 16 * s;
+  const colW = (plot.w - gap * (cols.length + 1)) / cols.length;
+  if (colW < 30 * s) throw new LimitError(`${shot.shot_id}: WaterfallChart columns too narrow`);
+  const rects = [];
+  const connectors = [];
+  const labels = [];
+  for (const [i, col] of cols.entries()) {
+    const x = plot.x + gap + i * (colW + gap);
+    const yTop = y(Math.max(col.from, col.to));
+    const yBot = y(Math.min(col.from, col.to));
+    rects.push({ x: round2(x), y: round2(yTop), w: round2(colW), h: round2(Math.max(2 * s, yBot - yTop)), color: col.color });
+    if (i > 0) {
+      connectors.push({ x0: round2(x - gap), y0: round2(y(cols[i - 1].to)), x1: round2(x), y1: round2(y(cols[i - 1].to)) });
+    }
+    const vw = measureText(col.valueText, 'garamond700', valueSize);
+    if (vw > colW + gap) throw new LimitError(`${shot.shot_id}: waterfall column ${i} valueText does not fit its slot`);
+    labels.push(chartLabel(col.valueText, x + colW / 2 - vw / 2, yTop - valueH - 4 * s, vw, 'garamond700', valueSize, CH.ink, 'left'));
+    const lw = measureText(col.label, 'garamond400', labelSize);
+    if (lw > colW + gap) throw new LimitError(`${shot.shot_id}: waterfall column ${i} label does not fit its slot`);
+    labels.push(chartLabel(col.label, x + colW / 2 - lw / 2, baseBottom + 8 * s, lw, 'garamond400', labelSize, CH.muted, 'left'));
+  }
+  return { rects, connectors, labels, zeroY: round2(y(0)) };
+}
+
+function buildSlope(shot, ctx, plot, L) {
+  const { s } = ctx;
+  const c = shot.props.chart;
+  reqStr(shot, c.beforeLabel, L.head_max_chars, 'slope beforeLabel');
+  reqStr(shot, c.afterLabel, L.head_max_chars, 'slope afterLabel');
+  const lines = c.lines;
+  if (!Array.isArray(lines) || lines.length < L.min_lines || lines.length > L.max_lines) {
+    throw new LimitError(`${shot.shot_id}: SlopeChart needs ${L.min_lines}..${L.max_lines} lines`);
+  }
+  for (const [i, ln] of lines.entries()) {
+    reqStr(shot, ln.label, L.label_max_chars, `slope line ${i} label`);
+    reqStr(shot, ln.beforeText, L.value_max_chars, `slope line ${i} beforeText`);
+    reqStr(shot, ln.afterText, L.value_max_chars, `slope line ${i} afterText`);
+    reqNum(shot, ln.before, `slope line ${i} before`);
+    reqNum(shot, ln.after, `slope line ${i} after`);
+  }
+  const hl = c.highlight;
+  if (hl !== undefined && !lines.some((ln) => ln.label === hl)) {
+    throw new LimitError(`${shot.shot_id}: SlopeChart highlight ${JSON.stringify(hl)} is not a line label`);
+  }
+  const labelSize = L.label_font_px_at_1080 * s;
+  const lh = labelSize * FONT_METRICS.garamond700.line_height;
+  const leftText = (ln) => `${ln.label} ${ln.beforeText}`;
+  const rightText = (ln) => `${ln.label} ${ln.afterText}`;
+  const leftW = Math.max(...lines.map((ln) => measureText(leftText(ln), 'garamond700', labelSize)));
+  const rightW = Math.max(...lines.map((ln) => measureText(rightText(ln), 'garamond700', labelSize)));
+  const x1 = plot.x + leftW + 16 * s;
+  const x2 = plot.x + plot.w - rightW - 16 * s;
+  if (x2 - x1 < plot.w * 0.3) throw new LimitError(`${shot.shot_id}: SlopeChart labels leave no room for the slopes`);
+  const headH = lh + 12 * s;
+  const topY = plot.y + headH + 8 * s;
+  const botY = plot.y + plot.h - 6 * s;
+  const all = lines.flatMap((ln) => [ln.before, ln.after]);
+  let lo = Math.min(...all);
+  let hi = Math.max(...all);
+  const span = (hi - lo) || 1;
+  lo -= span * 0.08;
+  hi += span * 0.08;
+  const y = (v) => botY - ((v - lo) / (hi - lo)) * (botY - topY);
+  // Label collisions are unrepresentable: endpoints closer than a
+  // label height on either side fail the layout, they do not overlap.
+  for (const side of ['before', 'after']) {
+    const ys = lines.map((ln) => y(ln[side])).sort((a, b) => a - b);
+    for (let i = 1; i < ys.length; i++) {
+      if (ys[i] - ys[i - 1] < lh * 1.05) {
+        throw new LimitError(`${shot.shot_id}: SlopeChart ${side} labels collide — spread the values or drop a line`);
+      }
+    }
+  }
+  const geoLines = lines.map((ln) => ({
+    x1: round2(x1), y1: round2(y(ln.before)), x2: round2(x2), y2: round2(y(ln.after)),
+    color: ln.label === hl ? CH.gold : ln.after > ln.before ? CH.teal : ln.after < ln.before ? CH.rust : CH.muted,
+    w: round2((ln.label === hl ? 4.5 : 2.5) * s),
+  }));
+  const labels = [];
+  for (const ln of lines) {
+    labels.push(chartLabel(leftText(ln), plot.x, y(ln.before) - lh / 2, leftW, 'garamond700', labelSize, CH.ink, 'right'));
+    labels.push(chartLabel(rightText(ln), x2 + 16 * s, y(ln.after) - lh / 2, rightW, 'garamond700', labelSize, CH.ink, 'left'));
+  }
+  labels.push(chartLabel(c.beforeLabel, x1 - measureText(c.beforeLabel, 'garamond400', labelSize), plot.y, measureText(c.beforeLabel, 'garamond400', labelSize), 'garamond400', labelSize, CH.muted, 'left'));
+  labels.push(chartLabel(c.afterLabel, x2, plot.y, measureText(c.afterLabel, 'garamond400', labelSize), 'garamond400', labelSize, CH.muted, 'left'));
+  return { lines: geoLines, labels, axis: { x1: round2(x1), x2: round2(x2), y0: round2(topY - 4 * s), y1: round2(botY + 4 * s) } };
+}
+
+function buildAreaCompare(shot, ctx, plot, L) {
+  const { s } = ctx;
+  const c = shot.props.chart;
+  for (const key of ['before', 'after']) {
+    reqStr(shot, c[key]?.label, L.label_max_chars, `area ${key} label`);
+    reqStr(shot, c[key]?.valueText, L.value_max_chars, `area ${key} valueText`);
+    if (!(reqNum(shot, c[key]?.value, `area ${key} value`) > 0)) {
+      throw new LimitError(`${shot.shot_id}: area ${key} value must be > 0`);
+    }
+  }
+  const ratio = Math.max(c.before.value, c.after.value) / Math.min(c.before.value, c.after.value);
+  if (ratio > L.max_ratio) {
+    throw new LimitError(`${shot.shot_id}: AreaCompare ratio ${round2(ratio)} > ${L.max_ratio} — the small magnitude vanishes; use BarChart`);
+  }
+  const labelSize = L.label_font_px_at_1080 * s;
+  const valueSize = L.value_font_px_at_1080 * s;
+  const nameH = labelSize * FONT_METRICS.garamond700.line_height;
+  const valH = valueSize * FONT_METRICS.playfair700.line_height;
+  const baseline = plot.y + plot.h - nameH - valH - 16 * s;
+  const sideMax = baseline - plot.y - 8 * s;
+  const k = sideMax / Math.sqrt(Math.max(c.before.value, c.after.value));
+  const sides = [k * Math.sqrt(c.before.value), k * Math.sqrt(c.after.value)];
+  if (Math.min(...sides) < 34 * s) throw new LimitError(`${shot.shot_id}: AreaCompare smaller square would be illegible`);
+  const gap = 64 * s;
+  const totalW = sides[0] + gap + sides[1];
+  let x = plot.x + (plot.w - totalW) / 2;
+  const squares = [];
+  const labels = [];
+  const items = [
+    { d: c.before, side: sides[0], color: CH.gold },
+    { d: c.after, side: sides[1], color: CH.teal },
+  ];
+  // Name/value labels centre on their square and may extend past its
+  // edges — the exact constraints are: each label stays inside the
+  // plot, and the two labels' extensions into the gap never meet.
+  const nameWs = items.map((it) => measureText(it.d.label, 'garamond700', labelSize));
+  const valWs = items.map((it) => measureText(it.d.valueText, 'playfair700', valueSize));
+  for (const [i, ws] of [nameWs, valWs].entries()) {
+    const ext = (ws[0] - sides[0]) / 2 + (ws[1] - sides[1]) / 2;
+    if (ext > gap) {
+      throw new LimitError(`${shot.shot_id}: AreaCompare ${i === 0 ? 'name' : 'value'} labels would meet in the gap — shorten them`);
+    }
+  }
+  for (const [i, it] of items.entries()) {
+    squares.push({ x: round2(x), y: round2(baseline - it.side), w: round2(it.side), h: round2(it.side), color: it.color });
+    for (const [w, size, key, dy] of [
+      [nameWs[i], labelSize, 'garamond700', 10 * s],
+      [valWs[i], valueSize, 'playfair700', 10 * s + nameH + 4 * s],
+    ]) {
+      const lx = x + it.side / 2 - w / 2;
+      if (lx < plot.x || lx + w > plot.x + plot.w) {
+        throw new LimitError(`${shot.shot_id}: AreaCompare label ${JSON.stringify(it.d.label)} escapes the plot`);
+      }
+      labels.push(chartLabel(key === 'garamond700' ? it.d.label : it.d.valueText,
+        lx, baseline + dy, w, key, size, key === 'garamond700' ? CH.ink : CH.gold, 'left'));
+    }
+    x += it.side + gap;
+  }
+  return { squares, labels, baseline: round2(baseline) };
+}
+
+function donutLegend(shot, plot, items, labelSize, s) {
+  // items: [{label, valueText, color}] — shared by ShareDonut and
+  // TimeBreakdown. Returns { rows, w } with rows positioned by caller.
+  const lh = labelSize * FONT_METRICS.garamond400.line_height;
+  let w = 0;
+  for (const it of items) {
+    w = Math.max(w, 14 * s + 10 * s + measureText(it.label, 'garamond400', labelSize)
+      + 12 * s + measureText(it.valueText, 'garamond700', labelSize));
+  }
+  return { w, lh };
+}
+
+function buildShareDonut(shot, ctx, plot, L) {
+  const { s } = ctx;
+  const c = shot.props.chart;
+  const segs = c.segments;
+  if (!Array.isArray(segs) || segs.length < L.min_segments || segs.length > L.max_segments) {
+    throw new LimitError(`${shot.shot_id}: ShareDonut needs ${L.min_segments}..${L.max_segments} segments`);
+  }
+  let sum = 0;
+  for (const [i, sg] of segs.entries()) {
+    reqStr(shot, sg.label, L.label_max_chars, `donut segment ${i} label`);
+    reqStr(shot, sg.valueText, L.value_max_chars, `donut segment ${i} valueText`);
+    if (!(reqNum(shot, sg.value, `donut segment ${i} value`) > 0)) {
+      throw new LimitError(`${shot.shot_id}: donut segment ${i} value must be > 0`);
+    }
+    sum += sg.value;
+  }
+  const total = c.total ?? {};
+  reqStr(shot, total.valueText, L.total_max_chars, 'donut total valueText');
+  reqStr(shot, total.label, L.label_max_chars, 'donut total label');
+  reqNum(shot, total.value, 'donut total value');
+  // TOTALS INVARIANT: the shares must BE the whole they claim to
+  // divide — a donut whose segments sum to 94% of its declared total
+  // is a false chart.
+  const tol = L.totals_tolerance_frac * Math.abs(total.value);
+  if (Math.abs(sum - total.value) > tol) {
+    throw new LimitError(`${shot.shot_id}: ShareDonut totals invariant — segments sum ${sum} != declared total ${total.value}`);
+  }
+  if (c.highlight !== undefined && !segs.some((sg) => sg.label === c.highlight)) {
+    throw new LimitError(`${shot.shot_id}: ShareDonut highlight ${JSON.stringify(c.highlight)} is not a segment label`);
+  }
+  const labelSize = L.label_font_px_at_1080 * s;
+  const legend = donutLegend(shot, plot, segs, labelSize, s);
+  const R = Math.min(plot.h * 0.44, (plot.w - legend.w - 44 * s) / 2);
+  if (R < 58 * s) throw new LimitError(`${shot.shot_id}: ShareDonut leaves no room for the ring`);
+  const cx = plot.x + R + 8 * s;
+  const cy = plot.y + plot.h / 2;
+  const gapA = 0.014;
+  let a = 0;
+  const paths = [];
+  for (const [i, sg] of segs.entries()) {
+    const sweep = (sg.value / total.value) * Math.PI * 2;
+    if (sweep <= gapA * 2 && segs.length > 1) {
+      throw new LimitError(`${shot.shot_id}: donut segment ${i} too small to draw — merge it`);
+    }
+    paths.push({
+      d: arcPath(cx, cy, R, R * 0.62, a + gapA / 2, a + sweep - gapA / 2),
+      color: CH.segCycle[i % CH.segCycle.length],
+      opacity: c.highlight && sg.label !== c.highlight ? 0.45 : 1,
+    });
+    a += sweep;
+  }
+  const labels = [];
+  const totalSize = L.total_font_px_at_1080 * s;
+  const totalH = totalSize * FONT_METRICS.playfair900.line_height;
+  const capH = labelSize * FONT_METRICS.garamond400.line_height;
+  const innerW = R * 0.62 * 2 * 0.92;
+  labels.push(chartLabel(total.valueText, cx - innerW / 2, cy - totalH - 2 * s, innerW, 'playfair900', totalSize, CH.gold, 'center'));
+  labels.push(chartLabel(total.label, cx - innerW / 2, cy + 4 * s, innerW, 'garamond400', labelSize, CH.muted, 'center'));
+  const lx = cx + R + 30 * s;
+  const rowH = legend.lh + 10 * s;
+  let ly = cy - (rowH * segs.length) / 2;
+  const legendRows = [];
+  for (const [i, sg] of segs.entries()) {
+    legendRows.push({ x: round2(lx), y: round2(ly + legend.lh / 2 - 7 * s), chip: round2(14 * s), color: CH.segCycle[i % CH.segCycle.length] });
+    labels.push(chartLabel(sg.label, lx + 24 * s, ly, measureText(sg.label, 'garamond400', labelSize), 'garamond400', labelSize, CH.ink, 'left'));
+    const vw = measureText(sg.valueText, 'garamond700', labelSize);
+    labels.push(chartLabel(sg.valueText, lx + 24 * s + measureText(sg.label, 'garamond400', labelSize) + 12 * s, ly, vw, 'garamond700', labelSize, CH.gold, 'left'));
+    ly += rowH;
+  }
+  return { paths, labels, legendRows, center: { x: round2(cx), y: round2(cy) } };
+}
+
+function buildTimeBreakdown(shot, ctx, plot, L) {
+  const { s } = ctx;
+  const c = shot.props.chart;
+  reqStr(shot, c.beforeLabel, L.head_max_chars, 'breakdown beforeLabel');
+  reqStr(shot, c.afterLabel, L.head_max_chars, 'breakdown afterLabel');
+  reqNum(shot, c.beforeTotal, 'breakdown beforeTotal');
+  reqNum(shot, c.afterTotal, 'breakdown afterTotal');
+  const segs = c.segments;
+  if (!Array.isArray(segs) || segs.length < L.min_segments || segs.length > L.max_segments) {
+    throw new LimitError(`${shot.shot_id}: TimeBreakdown needs ${L.min_segments}..${L.max_segments} segments`);
+  }
+  let sumB = 0;
+  let sumA = 0;
+  for (const [i, sg] of segs.entries()) {
+    reqStr(shot, sg.label, L.label_max_chars, `breakdown segment ${i} label`);
+    reqStr(shot, sg.beforeText, L.value_max_chars, `breakdown segment ${i} beforeText`);
+    reqStr(shot, sg.afterText, L.value_max_chars, `breakdown segment ${i} afterText`);
+    if (!(reqNum(shot, sg.before, `breakdown segment ${i} before`) >= 0)) throw new LimitError(`${shot.shot_id}: breakdown segment ${i} before must be >= 0`);
+    if (!(reqNum(shot, sg.after, `breakdown segment ${i} after`) >= 0)) throw new LimitError(`${shot.shot_id}: breakdown segment ${i} after must be >= 0`);
+    sumB += sg.before;
+    sumA += sg.after;
+  }
+  // TOTALS INVARIANT, per side: each stacked bar must BE its declared
+  // whole — the same Sankey discipline applied to compositions.
+  if (Math.abs(sumB - c.beforeTotal) > L.totals_tolerance_frac * Math.abs(c.beforeTotal)) {
+    throw new LimitError(`${shot.shot_id}: TimeBreakdown totals invariant — before segments sum ${sumB} != beforeTotal ${c.beforeTotal}`);
+  }
+  if (Math.abs(sumA - c.afterTotal) > L.totals_tolerance_frac * Math.abs(c.afterTotal)) {
+    throw new LimitError(`${shot.shot_id}: TimeBreakdown totals invariant — after segments sum ${sumA} != afterTotal ${c.afterTotal}`);
+  }
+  const labelSize = L.label_font_px_at_1080 * s;
+  const lh = labelSize * FONT_METRICS.garamond400.line_height;
+  const headW = Math.max(
+    measureText(c.beforeLabel, 'garamond700', labelSize),
+    measureText(c.afterLabel, 'garamond700', labelSize),
+  );
+  const barX = plot.x + headW + 16 * s;
+  const barW = plot.w - headW - 16 * s;
+  const barH = Math.min(58 * s, plot.h * 0.17);
+  const y1 = plot.y + plot.h * 0.16;
+  const y2 = y1 + barH + plot.h * 0.17;
+  const rows = [];
+  for (const [ri, key] of ['before', 'after'].entries()) {
+    const tot = key === 'before' ? c.beforeTotal : c.afterTotal;
+    let x = barX;
+    const rects = segs.map((sg, i) => {
+      const w = (sg[key] / tot) * barW;
+      const r = { x: round2(x), y: round2(ri === 0 ? y1 : y2), w: round2(w), h: round2(barH), color: CH.segCycle[i % CH.segCycle.length] };
+      x += w;
+      return r;
+    });
+    rows.push({ rects, head: key === 'before' ? c.beforeLabel : c.afterLabel, y: ri === 0 ? y1 : y2 });
+  }
+  const labels = [];
+  for (const row of rows) {
+    labels.push(chartLabel(row.head, plot.x, row.y + barH / 2 - lh / 2, headW, 'garamond700', labelSize, CH.ink, 'right'));
+  }
+  const legendItems = segs.map((sg) => ({ label: sg.label, valueText: `${sg.beforeText} » ${sg.afterText}`, color: '' }));
+  const legend = donutLegend(shot, plot, legendItems, labelSize, s);
+  if (legend.w > plot.w) throw new LimitError(`${shot.shot_id}: TimeBreakdown legend does not fit`);
+  const legendRows = [];
+  let ly = y2 + barH + 22 * s;
+  for (const [i, sg] of segs.entries()) {
+    if (ly + legend.lh > plot.y + plot.h) throw new LimitError(`${shot.shot_id}: TimeBreakdown legend overflows the plot`);
+    legendRows.push({ x: round2(plot.x), y: round2(ly + legend.lh / 2 - 7 * s), chip: round2(14 * s), color: CH.segCycle[i % CH.segCycle.length] });
+    labels.push(chartLabel(sg.label, plot.x + 24 * s, ly, measureText(sg.label, 'garamond400', labelSize), 'garamond400', labelSize, CH.ink, 'left'));
+    const vt = `${sg.beforeText} » ${sg.afterText}`;
+    labels.push(chartLabel(vt, plot.x + 24 * s + measureText(sg.label, 'garamond400', labelSize) + 12 * s, ly, measureText(vt, 'garamond700', labelSize), 'garamond700', labelSize, CH.gold, 'left'));
+    ly += legend.lh + 10 * s;
+  }
+  return { rows: rows.map((r) => ({ rects: r.rects })), labels, legendRows };
+}
+
+function buildUnitGrid(shot, ctx, plot, L) {
+  const { s } = ctx;
+  const c = shot.props.chart;
+  reqNum(shot, c.total, 'unit grid total');
+  reqNum(shot, c.highlighted, 'unit grid highlighted');
+  reqStr(shot, c.countText, L.count_max_chars, 'unit grid countText');
+  const n = Math.sqrt(c.total);
+  if (!Number.isInteger(n) || c.total < 16 || c.total > 100) {
+    throw new LimitError(`${shot.shot_id}: UnitGrid total must be a perfect square 16..100 (got ${c.total})`);
+  }
+  if (!Number.isInteger(c.highlighted) || c.highlighted < 0 || c.highlighted > c.total) {
+    throw new LimitError(`${shot.shot_id}: UnitGrid highlighted must be an integer 0..total`);
+  }
+  const side = Math.min(plot.h, plot.w * 0.56);
+  const cell = side / n;
+  const gap = Math.max(2 * s, cell * 0.1);
+  const gx = plot.x;
+  const gy = plot.y + (plot.h - side) / 2;
+  const cells = [];
+  for (let i = 0; i < c.total; i++) {
+    const cx = gx + (i % n) * cell;
+    const cyy = gy + Math.floor(i / n) * cell;
+    cells.push({
+      x: round2(cx + gap / 2), y: round2(cyy + gap / 2),
+      w: round2(cell - gap), h: round2(cell - gap),
+      on: i < c.highlighted,
+    });
+  }
+  const countSize = L.count_font_px_at_1080 * s;
+  const countH = countSize * FONT_METRICS.playfair900.line_height;
+  const countW = measureText(c.countText, 'playfair900', countSize);
+  const rx = gx + side + 42 * s;
+  if (rx + countW > plot.x + plot.w) throw new LimitError(`${shot.shot_id}: UnitGrid count readout does not fit beside the grid`);
+  const labels = [chartLabel(c.countText, rx, plot.y + plot.h / 2 - countH / 2, countW, 'playfair900', countSize, CH.gold, 'left')];
+  return { cells, labels };
+}
+
+function buildTimeline(shot, ctx, plot, L) {
+  const { s } = ctx;
+  const c = shot.props.chart;
+  const a0 = monthIndex(c.axis?.from, `${shot.shot_id} axis.from`);
+  const a1 = monthIndex(c.axis?.to, `${shot.shot_id} axis.to`);
+  if (!(a1 > a0)) throw new LimitError(`${shot.shot_id}: TimelineChart axis is empty`);
+  const events = c.events;
+  if (!Array.isArray(events) || events.length < 1 || events.length > L.max_events) {
+    throw new LimitError(`${shot.shot_id}: TimelineChart needs 1..${L.max_events} events`);
+  }
+  const evT = events.map((ev, i) => {
+    reqStr(shot, ev.label, L.label_max_chars, `timeline event ${i} label`);
+    const f = monthIndex(ev.from, `${shot.shot_id} event ${i} from`);
+    const t = monthIndex(ev.to, `${shot.shot_id} event ${i} to`);
+    if (!(t > f)) throw new LimitError(`${shot.shot_id}: timeline event ${i} ends before it starts`);
+    if (f < a0 || t > a1 + 1) throw new LimitError(`${shot.shot_id}: timeline event ${i} lies outside the axis`);
+    return { f, t };
+  });
+  const miles = c.milestones ?? [];
+  if (miles.length > L.max_milestones) throw new LimitError(`${shot.shot_id}: TimelineChart allows at most ${L.max_milestones} milestones`);
+  const miT = miles.map((m, i) => {
+    reqStr(shot, m.label, L.milestone_max_chars, `timeline milestone ${i} label`);
+    const at = monthIndex(m.at, `${shot.shot_id} milestone ${i} at`);
+    if (at < a0 || at > a1) throw new LimitError(`${shot.shot_id}: timeline milestone ${i} lies outside the axis`);
+    return at;
+  });
+  const labelSize = L.label_font_px_at_1080 * s;
+  const lh = labelSize * FONT_METRICS.garamond400.line_height;
+  const x = (m) => plot.x + ((m - a0) / (a1 - a0)) * plot.w;
+  const axisY = plot.y + lh + 16 * s;
+  const labels = [];
+  // Milestone labels sit above the axis, centred on their point;
+  // adjacent labels may not touch.
+  const sorted = miles.map((m, i) => ({ m, at: miT[i] })).sort((p, q) => p.at - q.at);
+  let prevRight = -Infinity;
+  const mileGeo = [];
+  for (const { m, at } of sorted) {
+    const w = measureText(m.label, 'garamond700', labelSize);
+    const cx = x(at);
+    if (cx - w / 2 < prevRight + 6 * s) {
+      throw new LimitError(`${shot.shot_id}: TimelineChart milestone labels collide — spread them or drop one`);
+    }
+    prevRight = cx + w / 2;
+    mileGeo.push({ x: round2(cx), y: round2(axisY) });
+    labels.push(chartLabel(m.label, cx - w / 2, plot.y, w, 'garamond700', labelSize, CH.gold, 'left'));
+  }
+  // Year ticks under the axis line.
+  const ticks = [];
+  for (let yr = Math.ceil(a0 / 12) * 12; yr <= a1; yr += 12) {
+    ticks.push({ x: round2(x(yr)), text: String(yr / 12) });
+    labels.push(chartLabel(String(yr / 12), x(yr) - 24 * s, axisY + 6 * s, 48 * s, 'garamond400', 20 * s, CH.muted, 'center'));
+  }
+  const rowTop = axisY + 34 * s;
+  const rowH = (plot.y + plot.h - rowTop) / events.length;
+  const barH = Math.min(30 * s, rowH * 0.52);
+  const bars = [];
+  for (const [i, ev] of events.entries()) {
+    const bx = x(evT[i].f);
+    const bw = Math.max(4 * s, x(evT[i].t) - bx);
+    const by = rowTop + i * rowH + (rowH - barH) / 2;
+    bars.push({ x: round2(bx), y: round2(by), w: round2(bw), h: round2(barH), color: CH.goldWash, stroke: CH.gold });
+    const lw = measureText(ev.label, 'garamond400', labelSize);
+    const inside = lw + 16 * s <= bw;
+    const lx = inside ? bx + 10 * s : bx + bw + 10 * s;
+    if (!inside && lx + lw > plot.x + plot.w) {
+      throw new LimitError(`${shot.shot_id}: timeline event ${i} label fits neither inside nor beside its bar`);
+    }
+    labels.push(chartLabel(ev.label, lx, by + barH / 2 - lh / 2, lw, 'garamond400', labelSize, CH.ink, 'left'));
+  }
+  return { axis: { x0: round2(plot.x), x1: round2(plot.x + plot.w), y: round2(axisY) }, ticks, milestones: mileGeo, bars, labels };
+}
+
 export function layoutShot(shot, env) {
   const ctx = { ...baseEnv(env), fps: env.fps };
   const { W, H, s, safe } = ctx;
@@ -208,22 +1049,32 @@ export function layoutShot(shot, env) {
   switch (shot.template) {
     case 'PhotoFull': {
       requireAsset(shot, 'PhotoFull');
-      elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false });
+      elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false, camera: cameraFor(shot) });
       if (shot.props.caption) captionPlate(shot, ctx, elements, shot.props.caption, 'caption', L);
       break;
     }
     case 'PhotoCard': {
       requireAsset(shot, 'PhotoCard');
-      elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false });
+      elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false, camera: cameraFor(shot) });
       const card = shot.props.card;
       if (!card) throw new LimitError(`${shot.shot_id}: PhotoCard requires props.card`);
-      const side = card.side ?? 'left';
-      if (side === 'right' && credit) {
-        throw new LimitError(`${shot.shot_id}: card side=right collides with the credit zone; use left`);
+      const side = card.side ?? (credit ? 'right' : 'left');
+      // Card anchor (pilot iteration -05): 'bottom' (default, the
+      // v1.0–v1.4 geometry) or 'top' — a top-anchored card keeps the
+      // card off the lower part of a document-photo (the -04 STOCK
+      // NOTES card sat on the banknote's printed obligation text).
+      const anchor = card.anchor ?? 'bottom';
+      if (anchor !== 'bottom' && anchor !== 'top') {
+        throw new LimitError(`${shot.shot_id}: card.anchor must be 'bottom' or 'top'`);
+      }
+      if (side === 'left' && credit && anchor === 'bottom') {
+        throw new LimitError(`${shot.shot_id}: card side=left collides with the bottom-left credit zone; use right`);
       }
       const win = textWindow(shot, { text: card.title, reveal: card.reveal, out: card.out }, 'card');
       const cardW = Math.min(W * L.card_width_frac, safe.w);
-      const pad = 20 * s;
+      // Card padding tightened in format v1.7 (pilot iteration -07,
+      // owner-approved plate treatment).
+      const pad = 14 * s;
       const titleFit = fitText(card.title, {
         fontKey: 'playfair700', startSize: L.title_font_px_at_1080 * s, minSize: L.title_min_font_px_at_1080 * s,
         maxWidth: cardW - 2 * pad, maxLines: L.title_max_lines,
@@ -241,9 +1092,33 @@ export function layoutShot(shot, env) {
       const gap2 = 6 * s;
       const cardH = pad * 2 + ruleH + gap1 + titleFit.height + (subFit ? gap2 + subFit.height : 0);
       const cardX = side === 'left' ? safe.x : W - safe.x - cardW;
-      const cardY = H - H * G.safe_margin_bottom_frac - cardH;
+      let cardY = anchor === 'top' ? safe.y : H - H * G.safe_margin_bottom_frac - cardH;
+      // A long credit can reach under a bottom-anchored card (pilot
+      // -02: B6_C4's 84-char credit overlapped the card subline).
+      // Construction fix: when the credit's box would intersect the
+      // card's, the card stacks above the credit zone. A top-anchored
+      // card sits at the safe top and cannot reach the credit; if it
+      // somehow does, fail closed.
+      if (credit && anchor === 'top') {
+        const cb = credit.bbox;
+        if (cb.x + cb.w > cardX && cb.x < cardX + cardW && cb.y < cardY + cardH && cb.y + cb.h > cardY) {
+          throw new LimitError(`${shot.shot_id}: top-anchored card intersects the credit zone`);
+        }
+      }
+      if (credit && anchor === 'bottom') {
+        const cb = credit.bbox;
+        const xOverlap = cb.x + cb.w > cardX && cb.x < cardX + cardW;
+        const yOverlap = cb.y < cardY + cardH && cb.y + cb.h > cardY;
+        if (xOverlap && yOverlap) {
+          cardY = cb.y - 16 * s - cardH;
+          if (cardY < safe.y) {
+            throw new LimitError(`${shot.shot_id}: card cannot clear the credit zone inside the safe area`);
+          }
+        }
+      }
       elements.push({
         id: `${shot.shot_id}:card-plate`, shot_id: shot.shot_id, kind: 'plate', plate: true,
+        frosted: true,
         bbox: { x: round2(cardX), y: round2(cardY), w: round2(cardW), h: round2(cardH) },
         frames: frames(env.fps, Math.max(0, win.rs - 0.15), win.out),
       });
@@ -272,16 +1147,162 @@ export function layoutShot(shot, env) {
       const aspect = shot.props.docAspect;
       if (!(aspect > 0)) throw new LimitError(`${shot.shot_id}: DocPage requires props.docAspect (w/h)`);
       const hasCaption = !!shot.props.caption;
+      // Optional excerpt crop (pilot iteration -04): a normalized rect
+      // of the source page that IS the presented document view. The
+      // owner's rule: the push-in zoom lands on the document's CENTER
+      // — never re-aimed at an off-center focus rect — so where the
+      // spoken lines are not at the page centre, the DATA crops the
+      // page to an excerpt whose centre is those lines, and focus /
+      // band coordinates are read in the cropped view's coordinates.
+      let crop = null;
+      if (shot.props.crop) {
+        const c = shot.props.crop;
+        for (const k of ['x0', 'y0', 'x1', 'y1']) {
+          if (!(c[k] >= 0 && c[k] <= 1)) throw new LimitError(`${shot.shot_id}: crop ${k} out of [0,1]`);
+        }
+        if (!(c.x1 > c.x0 && c.y1 > c.y0)) throw new LimitError(`${shot.shot_id}: degenerate crop`);
+        crop = { x0: c.x0, y0: c.y0, x1: c.x1, y1: c.y1 };
+      }
+      const viewAspect = crop ? aspect * ((crop.x1 - crop.x0) / (crop.y1 - crop.y0)) : aspect;
+      // Optional push-in focus (pilot iteration -02): a normalized
+      // rect of the VIEW (crop coordinates when a crop is set) naming
+      // the lines the shot is about, so they are legible at
+      // full-screen (the -01 Senate page rendered too small to read).
+      // Since iteration -04 the focus no longer AIMS the zoom — the
+      // zoom is centred on the document (below) — it only SIZES it:
+      // the push-in is as deep as the focus rect needs, capped by the
+      // credit zone.
+      let focus = null;
+      if (shot.props.focus) {
+        const f = shot.props.focus;
+        for (const k of ['x0', 'y0', 'x1', 'y1']) {
+          if (!(f[k] >= 0 && f[k] <= 1)) throw new LimitError(`${shot.shot_id}: focus ${k} out of [0,1]`);
+        }
+        if (!(f.x1 > f.x0 && f.y1 > f.y0)) throw new LimitError(`${shot.shot_id}: degenerate focus`);
+        focus = { x0: f.x0, y0: f.y0, x1: f.x1, y1: f.y1 };
+      }
+      // Credit-zone reservation (pilot iterations -03/-04): the
+      // credit rect is inviolable. In -02 the B6_C2 push-in scaled
+      // the page UNDER the credit plate and the translucent plate
+      // washed out over the bright page — the credit read as
+      // obscured. Iteration -03 cleared the zone by shifting the
+      // zoom centre RIGHT (cx ~1400 on B6_C2/B2_C9/B8_C1); the owner
+      // rejected that outright — in the pre-pilot videos the zoom
+      // went to the document's centre, and his screenshots showed
+      // the page slid right with black at the left and the credit
+      // squeezed. Iteration -04: the push-in scales about the VIEW
+      // CENTRE and the centre never moves — `zoom` records the view
+      // centre itself as (cx, cy). Iteration -05 kept the centre
+      // rule and restored the visible zoom: collisions were cleared
+      // by scaling the VIEW down — never by stepping the zoom below
+      // its floor and never by shifting.
+      // Iteration -06 REPLACES the end-state half of that rule (see
+      // the placement loop below): barring the END STATE from the
+      // credit rect was satisfiable only by shrinking the view —
+      // B6_C2's viewScale fell to 0.44 and the page started at
+      // 18.6% of frame width (the owner's -05 verdict: documents
+      // start zooming from a tiny size and cut away before they can
+      // be read). The BASE box still may not enter the credit rect;
+      // the end state may pass BENEATH the credit's plate (0.92
+      // opaque, rendered above the page), and check_render section
+      // F proves the credit still reads on the end-state pixels.
+      const creditRect = credit
+        ? { x: credit.bbox.x - 8 * s, y: credit.bbox.y - 8 * s, w: credit.bbox.w + 16 * s, h: credit.bbox.h + 16 * s }
+        : null;
+      const rectsHit = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+      // Pilot iteration -05 (owner ruling on the -04 samples): the
+      // -04 centre rule held, but its zoom died — end zooms of
+      // 1.00–1.10 read as static pages ("no zoom on the document").
+      // The push-in now ENDS inside [gates.docpage_min_end_zoom,
+      // gates.docpage_max_end_zoom] (1.5–2.0) on every DocPage shot.
+      // The zoom target is the focus rect, else the highlight band;
+      // its size sets the fill zoom and its CENTRE must sit at the
+      // view centre within gates.docpage_target_center_tolerance —
+      // the data crops the excerpt to centre the spoken lines, so a
+      // z≈1.0 or off-centre DocPage is unrepresentable. The pivot
+      // stays the view centre (zoom.cx/cy == the doc box centre).
+      const GATE = LIMITS.gates;
+      const target = focus ?? (shot.props.band
+        ? { x0: shot.props.band.x0, y0: shot.props.band.y0, x1: shot.props.band.x1, y1: shot.props.band.y1 }
+        : null);
+      if (target) {
+        const tcx = (target.x0 + target.x1) / 2;
+        const tcy = (target.y0 + target.y1) / 2;
+        if (Math.abs(tcx - 0.5) > GATE.docpage_target_center_tolerance
+          || Math.abs(tcy - 0.5) > GATE.docpage_target_center_tolerance) {
+          throw new LimitError(`${shot.shot_id}: DocPage zoom target centre (${round2(tcx)}, ${round2(tcy)}) is not the view centre — crop the excerpt so the spoken lines sit at its centre`);
+        }
+      }
+      // LAND AND HOLD (pilot iteration -06, owner verdict on the
+      // -05 samples): the push-in used to run the baked spring over
+      // the WHOLE shot, so it reached its final state only at the
+      // last frame and the hold at full size was ~0 — the pages cut
+      // away before they could be read. The landing time is now
+      // computed HERE, mirroring the -05 NumberCard final-value
+      // hold: the final state must rest for the D6 reading time of
+      // the shot's own text (its caption, floored at
+      // global.min_hold_s) before the shot ends, and the zoom
+      // window is capped at gates.docpage_max_zoom_window_s — the
+      // zoom shortens to fit the hold, never the reverse. The
+      // renderer runs the spring over [0, land_s] exactly as the
+      // manifest records it (zoom.land_s).
+      const holdNeed = Math.max(
+        G.min_hold_s,
+        hasCaption ? wordCount(shot.props.caption.text) / G.hold_words_per_second : 0,
+      );
+      const landS = Math.min(GATE.docpage_max_zoom_window_s, shot.duration_s - holdNeed);
+      if (target && landS < GATE.docpage_min_zoom_window_s) {
+        throw new LimitError(`${shot.shot_id}: DocPage shot too short for a visible push-in + reading hold: ${round2(shot.duration_s)}s shot, hold ${round2(holdNeed)}s leaves a ${round2(landS)}s zoom window < ${GATE.docpage_min_zoom_window_s}s minimum`);
+      }
+      // Placement (iteration -06): credit protection guards the
+      // BASE box only, and may shrink the view only to
+      // gates.docpage_min_view_scale — below that the shot is
+      // unrepresentable and the DATA must change (re-crop, shorter
+      // credit). The push-in end state is no longer barred from
+      // the credit rect: at z >= 1.5 over a readable view it covers
+      // the bottom-left by geometry, and the credit rides on its
+      // own 0.92-opaque plate above the page (legibility proven on
+      // pixels by check_render section F). The zoom never steps
+      // below its floor and the view never shifts.
       const maxW = W * L.doc_max_width_frac;
       const maxH = H * (hasCaption ? 0.8 : L.doc_max_height_frac);
-      let dw = maxW;
-      let dh = dw / aspect;
-      if (dh > maxH) { dh = maxH; dw = dh * aspect; }
-      const dx = (W - dw) / 2;
-      const dy = (hasCaption ? H * 0.46 : H / 2) - dh / 2;
+      let dw = 0, dh = 0, dx = 0, dy = 0, zoom = null;
+      let viewScale = 1;
+      while (true) {
+        dw = maxW * viewScale;
+        dh = dw / viewAspect;
+        if (dh > maxH * viewScale) { dh = maxH * viewScale; dw = dh * viewAspect; }
+        dx = (W - dw) / 2;
+        dy = (hasCaption ? H * 0.46 : H / 2) - dh / 2;
+        const clear = !creditRect || !rectsHit({ x: dx, y: dy, w: dw, h: dh }, creditRect);
+        if (clear) break;
+        if (viewScale <= GATE.docpage_min_view_scale) {
+          throw new LimitError(`${shot.shot_id}: doc page cannot clear the credit zone at the minimum view scale ${GATE.docpage_min_view_scale} — re-crop the excerpt or shorten the credit`);
+        }
+        viewScale = Math.max(GATE.docpage_min_view_scale, Math.round(viewScale * 0.95 * 1000) / 1000);
+      }
+      if (target) {
+        const fw = (target.x1 - target.x0) * dw;
+        const fh = (target.y1 - target.y0) * dh;
+        const zFill = Math.min((W * 0.94) / fw, (H * 0.86) / fh);
+        const z = Math.min(GATE.docpage_max_end_zoom, Math.max(GATE.docpage_min_end_zoom, zFill));
+        zoom = { z: round2(z), cx: round2(dx + dw / 2), cy: round2(dy + dh / 2), land_s: round2(landS) };
+        // START / END SIZE FLOORS (iteration -06): the document
+        // must open readable and land big — either dimension may
+        // satisfy a floor, so a portrait page qualifies by height.
+        if (dw < GATE.docpage_min_start_width_frac * W && dh < GATE.docpage_min_start_height_frac * H) {
+          throw new LimitError(`${shot.shot_id}: DocPage starts too small (${round2(dw / W * 100)}%W / ${round2(dh / H * 100)}%H; floor ${GATE.docpage_min_start_width_frac * 100}%W or ${GATE.docpage_min_start_height_frac * 100}%H)`);
+        }
+        if (dw * z < GATE.docpage_min_end_width_frac * W && dh * z < GATE.docpage_min_end_height_frac * H) {
+          throw new LimitError(`${shot.shot_id}: DocPage end state too small (${round2(dw * z / W * 100)}%W / ${round2(dh * z / H * 100)}%H; floor ${GATE.docpage_min_end_width_frac * 100}%W or ${GATE.docpage_min_end_height_frac * 100}%H)`);
+        }
+      }
       const docEl = {
         id: `${shot.shot_id}:doc`, shot_id: shot.shot_id, kind: 'doc', plate: false,
         bbox: { x: round2(dx), y: round2(dy), w: round2(dw), h: round2(dh) }, frames: allFrames,
+        ...(crop ? { crop } : {}),
+        ...(focus ? { focus } : {}),
+        ...(zoom ? { zoom } : {}),
       };
       elements.push(docEl);
       if (shot.props.band) {
@@ -290,7 +1311,23 @@ export function layoutShot(shot, env) {
           if (!(b[k] >= 0 && b[k] <= 1)) throw new LimitError(`${shot.shot_id}: band ${k} out of [0,1]`);
         }
         if (!(b.x1 > b.x0 && b.y1 > b.y0)) throw new LimitError(`${shot.shot_id}: degenerate band`);
-        const bw = shot.props.bandWindow ?? { reveal: [0, 0.3], out: shot.duration_s };
+        const bw = shot.props.bandWindow ?? { reveal: [0, 1.2], out: shot.duration_s };
+        // BAND DRAW-ON (pilot iteration -06, owner verdict on the
+        // -05 samples): the band used to fade in as a complete
+        // rectangle; in the pre-pilot videos the highlight was
+        // DRAWN as a strip across the text, and that was better.
+        // The band now draws on left-to-right over its window —
+        // bandWindow.reveal IS the draw window, recorded on the
+        // element as draw {from, to}; the renderer clips the band
+        // by the baked spring's progress over that window. A draw
+        // shorter than gates.docpage_band_min_draw_s is a rectangle
+        // appearing all at once by another name — unrepresentable.
+        if (!(bw.reveal[1] - bw.reveal[0] >= GATE.docpage_band_min_draw_s)) {
+          throw new LimitError(`${shot.shot_id}: DocPage band draw window ${round2(bw.reveal[1] - bw.reveal[0])}s < ${GATE.docpage_band_min_draw_s}s minimum — the highlight must draw on, not appear (bandWindow.reveal)`);
+        }
+        if (bw.reveal[1] > bw.out + 1e-6) {
+          throw new LimitError(`${shot.shot_id}: DocPage band draw ends at ${round2(bw.reveal[1])}s after the band leaves at ${round2(bw.out)}s`);
+        }
         elements.push({
           id: `${shot.shot_id}:band`, shot_id: shot.shot_id, kind: 'band', plate: false,
           bbox: {
@@ -298,6 +1335,7 @@ export function layoutShot(shot, env) {
             w: round2((b.x1 - b.x0) * dw), h: round2((b.y1 - b.y0) * dh),
           },
           frames: frames(env.fps, bw.reveal[0], bw.out),
+          draw: { from: round2(bw.reveal[0]), to: round2(bw.reveal[1]) },
         });
       }
       if (hasCaption) captionPlate(shot, ctx, elements, shot.props.caption, 'caption', L);
@@ -337,41 +1375,151 @@ export function layoutShot(shot, env) {
       break;
     }
     case 'NumberCard': {
-      elements.push({ id: `${shot.shot_id}:matte`, shot_id: shot.shot_id, kind: 'matte', bbox: full, frames: allFrames, plate: false });
+      // Pilot iteration -02 (owner ruling): a NumberCard carries a REAL
+      // photo backing like every other shot — the -01 card floated on a
+      // near-black matte and read as a black screen, and its empty 3.4 s
+      // lead-in defeated blackdetect. Value + label sit on one plate.
+      requireAsset(shot, 'NumberCard');
+      elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false, camera: cameraFor(shot) });
       const v = shot.props.value;
       if (!v) throw new LimitError(`${shot.shot_id}: NumberCard requires props.value`);
       if (v.text.length > L.value_max_chars) throw new LimitError(`${shot.shot_id}: value over ${L.value_max_chars} chars`);
-      const win = textWindow(shot, v, 'value');
+      const GATE = LIMITS.gates;
+      let win;
+      let anchors = null;
+      if (v.steps) {
+        // Pilot iteration -03: stepped values are REMOVED. The -02
+        // Oakland card swapped $3,587 -> $4,906 -> $5,000 as discrete
+        // cards at 0.6 s holds and the owner read it as a broken
+        // counter ('the counter doesn't work'). Multi-value cards now
+        // count CONTINUOUSLY through value.anchors.
+        throw new LimitError(`${shot.shot_id}: value.steps was removed in format v1.2 — use value.anchors (continuous count)`);
+      }
+      if (v.anchors) {
+        // Anchored count: the number rolls continuously and passes
+        // each anchor value at its recorded time — the anchors are
+        // the narration beats the count is synced to (set from ASR).
+        if (!Array.isArray(v.anchors) || v.anchors.length < 2) {
+          throw new LimitError(`${shot.shot_id}: value.anchors needs at least 2 anchors`);
+        }
+        anchors = v.anchors;
+        let prevAt = -Infinity;
+        for (let i = 0; i < anchors.length; i++) {
+          const a = anchors[i];
+          if (!(typeof a.value === 'number' && Number.isFinite(a.value))) {
+            throw new LimitError(`${shot.shot_id}: anchor ${i} value is not a finite number`);
+          }
+          if (!(a.at >= 0 && a.at <= shot.duration_s)) {
+            throw new LimitError(`${shot.shot_id}: anchor ${i} at=${a.at} outside the shot`);
+          }
+          if (a.at < prevAt) throw new LimitError(`${shot.shot_id}: anchor times not non-decreasing`);
+          prevAt = a.at;
+        }
+        const m = /^(\D*)([\d,]+(?:\.\d+)?)(.*)$/.exec(v.text);
+        if (!m) throw new LimitError(`${shot.shot_id}: cannot parse value text ${JSON.stringify(v.text)} for anchors`);
+        const lastA = anchors[anchors.length - 1];
+        const formatted = `${m[1]}${Math.round(lastA.value).toLocaleString('en-US')}${m[3]}`;
+        if (formatted !== v.text) {
+          throw new LimitError(`${shot.shot_id}: last anchor formats to ${formatted}, not props.value.text ${v.text}`);
+        }
+        if (!(v.out > lastA.at && v.out <= shot.duration_s + 1e-6)) {
+          throw new LimitError(`${shot.shot_id}: value out must follow the last anchor`);
+        }
+        if (lastA.at - anchors[0].at < GATE.count_min_window_s - 1e-6) {
+          throw new LimitError(`${shot.shot_id}: anchored count span ${round2(lastA.at - anchors[0].at)}s < ${GATE.count_min_window_s}s minimum (counter flicker rule)`);
+        }
+        // D6 for an anchored card: the card is on screen, counting,
+        // from the first anchor; the whole span must satisfy the hold
+        // and the final value must rest >= the static-first minimum.
+        const need = Math.max(G.min_hold_s, wordCount(v.text) / G.hold_words_per_second);
+        if (v.out - anchors[0].at < need - 1e-6) {
+          throw new LimitError(`${shot.shot_id}: anchored value span ${round2(v.out - anchors[0].at)}s < required ${round2(need)}s (D6)`);
+        }
+        if (v.out - lastA.at < LIMITS.complexity.static_first_min_complete_s - 1e-6) {
+          throw new LimitError(`${shot.shot_id}: final anchored value rests < ${LIMITS.complexity.static_first_min_complete_s}s (static-first)`);
+        }
+        win = { rs: anchors[0].at, re: anchors[0].at + 0.3, out: v.out };
+      } else {
+        win = textWindow(shot, v, 'value');
+        if (v.count && win.re - win.rs < GATE.count_min_window_s - 1e-6) {
+          throw new LimitError(`${shot.shot_id}: count window ${round2(win.re - win.rs)}s < ${GATE.count_min_window_s}s minimum (counter flicker rule)`);
+        }
+      }
+      // Final-value hold (pilot iteration -05, owner ruling on the
+      // -04 samples): the count was right but the final number faded
+      // the instant it arrived, with no time to read it. After the
+      // count reaches its final value (last anchor, or the reveal
+      // end of a plain count), the value must rest FULLY VISIBLE for
+      // its D6 reading time — the value's own words and any label's,
+      // floored at global.min_hold_s — before any fade (value.out)
+      // and before the shot ends.
+      if (anchors || v.count) {
+        const countEnd = anchors ? anchors[anchors.length - 1].at : win.re;
+        const labelText = shot.props.label ? shot.props.label.text : '';
+        const holdNeed = Math.max(
+          G.min_hold_s,
+          wordCount(v.text) / G.hold_words_per_second,
+          labelText ? wordCount(labelText) / G.hold_words_per_second : 0,
+        );
+        if (shot.duration_s - countEnd < holdNeed - 1e-6) {
+          throw new LimitError(`${shot.shot_id}: final value holds ${round2(shot.duration_s - countEnd)}s to shot end < required ${round2(holdNeed)}s (final-value hold)`);
+        }
+        if (v.out - countEnd < holdNeed - 1e-6) {
+          throw new LimitError(`${shot.shot_id}: final value holds ${round2(v.out - countEnd)}s to its fade < required ${round2(holdNeed)}s (final-value hold)`);
+        }
+      }
       const fit = fitText(v.text, {
         fontKey: 'playfair900', startSize: L.value_font_px_at_1080 * s, minSize: L.value_min_font_px_at_1080 * s,
         maxWidth: safe.w * 0.92, maxLines: 1,
       });
       const vx = (W - fit.width) / 2;
       const vy = H * 0.44 - fit.height / 2;
-      elements.push({
-        id: `${shot.shot_id}:value`, shot_id: shot.shot_id, kind: 'text', role: 'value',
-        text: v.text, fontKey: 'playfair900', fontSize: round2(fit.size), plate: false,
-        bbox: { x: round2(vx), y: round2(vy), w: round2(fit.width), h: round2(fit.height) },
-        frames: frames(env.fps, win.rs, win.out),
-      });
+      let labelFit = null;
+      let labelWin = null;
       if (shot.props.label) {
-        const lw = textWindow(shot, shot.props.label, 'value-label');
-        const lfit = fitText(shot.props.label.text, {
+        labelWin = textWindow(shot, shot.props.label, 'value-label');
+        labelFit = fitText(shot.props.label.text, {
           fontKey: 'garamond400', startSize: L.label_font_px_at_1080 * s, minSize: 28 * s,
           maxWidth: safe.w * 0.8, maxLines: 1, letterSpacing: 0.06 * L.label_font_px_at_1080 * s,
         });
+      }
+      // Value plate padding tightened in format v1.7 (pilot
+      // iteration -07, owner-approved plate treatment).
+      const padX = 24 * s;
+      const padY = 14 * s;
+      const labelGap = labelFit ? 20 * s : 0;
+      const blockW = Math.max(fit.width, labelFit ? labelFit.width : 0);
+      const blockH = fit.height + labelGap + (labelFit ? labelFit.height : 0);
+      const plateFrom = Math.min(win.rs, labelWin ? labelWin.rs : win.rs);
+      elements.push({
+        id: `${shot.shot_id}:value-plate`, shot_id: shot.shot_id, kind: 'plate', plate: true,
+        frosted: true,
+        bbox: {
+          x: round2((W - blockW) / 2 - padX), y: round2(vy - padY),
+          w: round2(blockW + 2 * padX), h: round2(blockH + 2 * padY),
+        },
+        frames: frames(env.fps, Math.max(0, plateFrom - 0.15), win.out),
+      });
+      elements.push({
+        id: `${shot.shot_id}:value`, shot_id: shot.shot_id, kind: 'text', role: 'value',
+        text: v.text, fontKey: 'playfair900', fontSize: round2(fit.size), plate: true,
+        bbox: { x: round2(vx), y: round2(vy), w: round2(fit.width), h: round2(fit.height) },
+        frames: frames(env.fps, win.rs, win.out),
+        ...(anchors ? { anchors: anchors.map((a) => ({ value: a.value, at: a.at })) } : {}),
+      });
+      if (labelFit && labelWin) {
         elements.push({
           id: `${shot.shot_id}:value-label`, shot_id: shot.shot_id, kind: 'text', role: 'value-label',
-          text: shot.props.label.text, fontKey: 'garamond400', fontSize: round2(lfit.size), plate: false,
-          bbox: { x: round2((W - lfit.width) / 2), y: round2(vy + fit.height + 20 * s), w: round2(lfit.width), h: round2(lfit.height) },
-          frames: frames(env.fps, lw.rs, lw.out),
+          text: shot.props.label.text, fontKey: 'garamond400', fontSize: round2(labelFit.size), plate: true,
+          bbox: { x: round2((W - labelFit.width) / 2), y: round2(vy + fit.height + labelGap), w: round2(labelFit.width), h: round2(labelFit.height) },
+          frames: frames(env.fps, labelWin.rs, labelWin.out),
         });
       }
       break;
     }
     case 'QuoteCard': {
       if (shot.asset) {
-        elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false });
+        elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false, camera: cameraFor(shot) });
       } else {
         elements.push({ id: `${shot.shot_id}:matte`, shot_id: shot.shot_id, kind: 'matte', bbox: full, frames: allFrames, plate: false });
       }
@@ -421,11 +1569,12 @@ export function layoutShot(shot, env) {
       break;
     }
     case 'KineticStatement': {
-      if (shot.asset) {
-        elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false });
-      } else {
-        elements.push({ id: `${shot.shot_id}:matte`, shot_id: shot.shot_id, kind: 'matte', bbox: full, frames: allFrames, plate: false });
-      }
+      // Pilot iteration -02 (owner ruling): a KineticStatement carries a
+      // REAL photo backing — text-only shots on the near-black matte
+      // read as black screens. The validator additionally rejects
+      // generated-matte backings for this template.
+      requireAsset(shot, 'KineticStatement');
+      elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false, camera: cameraFor(shot) });
       const st = shot.props.statement;
       if (!st) throw new LimitError(`${shot.shot_id}: KineticStatement requires props.statement`);
       if (wordCount(st.text) > L.statement_max_words) {
@@ -434,25 +1583,128 @@ export function layoutShot(shot, env) {
       if (st.text.length > L.statement_max_chars) {
         throw new LimitError(`${shot.shot_id}: statement over ${L.statement_max_chars} chars`);
       }
-      const win = textWindow(shot, st, 'statement');
-      const fit = fitText(st.text, {
+      let win;
+      let wordTimes = null;
+      if (st.words) {
+        // Word-by-word mode (owner style ruling, iteration -02): the
+        // statement is the narration sentence itself, each word
+        // revealing at its ASR spoken time. D6's post-reveal hold does
+        // not apply — the reading happens WITH the voice, word by word;
+        // what is enforced instead: the words concatenate exactly to
+        // the statement, times are non-decreasing inside the shot, and
+        // the completed statement rests fully visible for at least the
+        // static-first minimum before out.
+        if (!Array.isArray(st.words) || !st.words.length) {
+          throw new LimitError(`${shot.shot_id}: statement.words must be a non-empty array`);
+        }
+        const joined = st.words.map((w) => w.text).join(' ');
+        if (joined !== st.text) {
+          throw new LimitError(`${shot.shot_id}: statement words do not concatenate to the statement text`);
+        }
+        // Token integrity (pilot iteration -03): the renderer maps
+        // data words to rendered tokens BY INDEX after splitting the
+        // statement on whitespace. A data entry containing a space
+        // (B6_C3 in -02: 'certificates" —' as one entry) silently
+        // shifted every later word by one slot and left the LAST
+        // token with no entry — it fell back to at=0 and was on
+        // screen from the first frame ('not.' visible ~6.9 s before
+        // it was spoken). Fail closed: exactly one entry per
+        // rendered token, identical text, in order.
+        const tokens = st.text.split(/\s+/).filter(Boolean);
+        if (st.words.length !== tokens.length) {
+          throw new LimitError(`${shot.shot_id}: statement.words has ${st.words.length} entries for ${tokens.length} rendered tokens — one entry per token, no multi-token entries`);
+        }
+        for (let i = 0; i < tokens.length; i++) {
+          if (st.words[i].text !== tokens[i]) {
+            throw new LimitError(`${shot.shot_id}: statement.words[${i}] ${JSON.stringify(st.words[i].text)} != rendered token ${JSON.stringify(tokens[i])}`);
+          }
+        }
+        let prev = -Infinity;
+        for (const w of st.words) {
+          if (!(w.at >= 0 && w.at <= shot.duration_s)) {
+            throw new LimitError(`${shot.shot_id}: word ${JSON.stringify(w.text)} at=${w.at} outside the shot`);
+          }
+          if (w.at < prev) throw new LimitError(`${shot.shot_id}: word times not non-decreasing`);
+          prev = w.at;
+        }
+        const lastAt = st.words[st.words.length - 1].at;
+        if (!(st.out > lastAt && st.out <= shot.duration_s + 1e-6)) {
+          throw new LimitError(`${shot.shot_id}: statement out must follow the last word`);
+        }
+        if (st.out - (lastAt + 0.25) < LIMITS.complexity.static_first_min_complete_s - 1e-6) {
+          throw new LimitError(`${shot.shot_id}: completed statement rests ${round2(st.out - lastAt - 0.25)}s < static-first minimum (word-by-word tail rule)`);
+        }
+        win = { rs: st.words[0].at, re: lastAt + 0.25, out: st.out };
+        wordTimes = st.words.map((w) => ({ text: w.text, at: w.at }));
+      } else {
+        win = textWindow(shot, st, 'statement');
+      }
+      // Fit with the orphan rule (pilot iteration -03): no wrapped
+      // line of a multi-line statement may hold a single word. Take
+      // the largest fitting size whose wrap is clean; fail closed if
+      // none is (the statement must be reworded).
+      const hasOrphan = (f) => f.lines.length > 1
+        && f.lines.some((ln) => ln.split(/\s+/).filter(Boolean).length === 1);
+      // Statement zone (pilot iteration -05, Gemini cold review of
+      // the -04 samples): the repeated "faded backdrop + big dark
+      // CENTRE plate" treatment read as slides. statement.zone picks
+      // the plate's placement — 'center' (default; the v1.0–v1.4
+      // geometry, pixel-identical), 'left' / 'right' (plate keyed to
+      // a side zone, text left-aligned, narrower measure), 'lower'
+      // (plate centred low). Word-by-word reveal and the plate
+      // behind the text are unchanged; only placement/footprint vary.
+      const zone = st.zone ?? 'center';
+      if (!['center', 'left', 'right', 'lower'].includes(zone)) {
+        throw new LimitError(`${shot.shot_id}: statement.zone must be center, left, right or lower`);
+      }
+      const fitMaxW = (zone === 'left' || zone === 'right') ? safe.w * 0.54 : safe.w * 0.88;
+      let fit = fitText(st.text, {
         fontKey: 'playfair700', startSize: L.font_px_at_1080 * s, minSize: L.min_font_px_at_1080 * s,
-        maxWidth: safe.w * 0.88, maxLines: 3,
+        maxWidth: fitMaxW, maxLines: 3,
       });
-      const by = H * 0.46 - fit.height / 2;
-      if (shot.asset) {
-        elements.push({
-          id: `${shot.shot_id}:statement-plate`, shot_id: shot.shot_id, kind: 'plate', plate: true,
-          bbox: { x: round2((W - fit.width) / 2 - 28 * s), y: round2(by - 20 * s), w: round2(fit.width + 56 * s), h: round2(fit.height + 40 * s) },
-          frames: frames(env.fps, Math.max(0, win.rs - 0.15), win.out),
-        });
+      while (fit && hasOrphan(fit) && fit.size > L.min_font_px_at_1080 * s) {
+        try {
+          fit = fitText(st.text, {
+            fontKey: 'playfair700', startSize: fit.size - 1, minSize: L.min_font_px_at_1080 * s,
+            maxWidth: fitMaxW, maxLines: 3,
+          });
+        } catch { fit = null; }
+      }
+      if (!fit || hasOrphan(fit)) {
+        throw new LimitError(`${shot.shot_id}: statement cannot be wrapped without an orphan line within the font floor`);
+      }
+      const align = zone === 'center' || zone === 'lower' ? 'center' : 'left';
+      const blockX = zone === 'left' ? safe.x + 28 * s
+        : zone === 'right' ? safe.x + safe.w - 28 * s - fit.width
+          : (W - fit.width) / 2;
+      const by = (zone === 'lower' ? H * 0.70 : H * 0.46) - fit.height / 2;
+      // Statement plate padding tightened in format v1.7 (pilot
+      // iteration -07, owner-approved plate treatment): the plate
+      // hugs the text lines — 18/12 at 1080 scale, was 28/20.
+      const plateBox = {
+        x: round2(blockX - 18 * s), y: round2(by - 12 * s),
+        w: round2(fit.width + 36 * s), h: round2(fit.height + 24 * s),
+      };
+      if (credit) {
+        const cb = credit.bbox;
+        if (plateBox.x < cb.x + cb.w && plateBox.x + plateBox.w > cb.x
+          && plateBox.y < cb.y + cb.h && plateBox.y + plateBox.h > cb.y) {
+          throw new LimitError(`${shot.shot_id}: statement plate (zone ${zone}) intersects the credit zone — pick another zone`);
+        }
       }
       elements.push({
+        id: `${shot.shot_id}:statement-plate`, shot_id: shot.shot_id, kind: 'plate', plate: true,
+        frosted: true,
+        bbox: plateBox,
+        frames: frames(env.fps, Math.max(0, win.rs - 0.15), win.out),
+      });
+      elements.push({
         id: `${shot.shot_id}:statement`, shot_id: shot.shot_id, kind: 'text', role: 'statement',
-        text: st.text, fontKey: 'playfair700', fontSize: round2(fit.size), plate: !!shot.asset,
-        bbox: { x: round2((W - fit.width) / 2), y: round2(by), w: round2(fit.width), h: round2(fit.height) },
+        text: st.text, fontKey: 'playfair700', fontSize: round2(fit.size), plate: true,
+        bbox: { x: round2(blockX), y: round2(by), w: round2(fit.width), h: round2(fit.height) },
         frames: frames(env.fps, win.rs, win.out),
-        lines: fit.lines,
+        lines: fit.lines, align, zone,
+        ...(wordTimes ? { wordTimes } : {}),
       });
       break;
     }
@@ -502,6 +1754,56 @@ export function layoutShot(shot, env) {
           frames: frames(env.fps, win.rs, win.out),
         });
       }
+      break;
+    }
+    case 'MoneyFlow': {
+      const { plot, win } = chartScaffold(shot, ctx, elements, credit, allFrames, { chartProp: 'flow' });
+      pushChart(shot, ctx, elements, 'MoneyFlow', plot, win, buildMoneyFlow(shot, ctx, plot, L));
+      break;
+    }
+    case 'BarChart': {
+      const { plot, win } = chartScaffold(shot, ctx, elements, credit, allFrames, { chartProp: 'chart' });
+      pushChart(shot, ctx, elements, 'BarChart', plot, win, buildBarChart(shot, ctx, plot, L));
+      break;
+    }
+    case 'LineChart': {
+      const { plot, win } = chartScaffold(shot, ctx, elements, credit, allFrames, { chartProp: 'chart' });
+      pushChart(shot, ctx, elements, 'LineChart', plot, win, buildLineChart(shot, ctx, plot, L));
+      break;
+    }
+    case 'WaterfallChart': {
+      const { plot, win } = chartScaffold(shot, ctx, elements, credit, allFrames, { chartProp: 'chart' });
+      pushChart(shot, ctx, elements, 'WaterfallChart', plot, win, buildWaterfall(shot, ctx, plot, L));
+      break;
+    }
+    case 'SlopeChart': {
+      const { plot, win } = chartScaffold(shot, ctx, elements, credit, allFrames, { chartProp: 'chart' });
+      pushChart(shot, ctx, elements, 'SlopeChart', plot, win, buildSlope(shot, ctx, plot, L));
+      break;
+    }
+    case 'AreaCompare': {
+      const { plot, win } = chartScaffold(shot, ctx, elements, credit, allFrames, { chartProp: 'chart', caption: true });
+      pushChart(shot, ctx, elements, 'AreaCompare', plot, win, buildAreaCompare(shot, ctx, plot, L));
+      break;
+    }
+    case 'ShareDonut': {
+      const { plot, win } = chartScaffold(shot, ctx, elements, credit, allFrames, { chartProp: 'chart' });
+      pushChart(shot, ctx, elements, 'ShareDonut', plot, win, buildShareDonut(shot, ctx, plot, L));
+      break;
+    }
+    case 'TimeBreakdown': {
+      const { plot, win } = chartScaffold(shot, ctx, elements, credit, allFrames, { chartProp: 'chart' });
+      pushChart(shot, ctx, elements, 'TimeBreakdown', plot, win, buildTimeBreakdown(shot, ctx, plot, L));
+      break;
+    }
+    case 'UnitGrid': {
+      const { plot, win } = chartScaffold(shot, ctx, elements, credit, allFrames, { chartProp: 'chart', caption: true });
+      pushChart(shot, ctx, elements, 'UnitGrid', plot, win, buildUnitGrid(shot, ctx, plot, L));
+      break;
+    }
+    case 'TimelineChart': {
+      const { plot, win } = chartScaffold(shot, ctx, elements, credit, allFrames, { chartProp: 'chart' });
+      pushChart(shot, ctx, elements, 'TimelineChart', plot, win, buildTimeline(shot, ctx, plot, L));
       break;
     }
     default:

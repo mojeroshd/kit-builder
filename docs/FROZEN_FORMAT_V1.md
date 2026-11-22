@@ -132,6 +132,1090 @@ source recorded in the episode record). Fixed mix recipe:
   registry (`goldens.json`). Any template change must regenerate them
   and report `tools/golden_diff.py` output.
 
+## Iteration -02 (2026-11-21) — pilot review fixes
+
+The owner + Gemini reviewed the E6 pilot samples (-01): verdict FIX.
+Every finding was verified against the rendered file first (14/14
+confirmed in substance; the verification table lives in the episode's
+scene-sample record). Root fixes, all at template/validator level —
+limits are now v1.1:
+
+- **Credits move bottom-LEFT with a gold rule line** (owner style
+  preference, overriding the pilot's bottom-right strip). One layout
+  change in `creditElement`; captions and PhotoCards re-flow around it
+  (PhotoCard now defaults to the right side when a credit is present,
+  and card-left + credit is a layout error). Every other template's
+  golden moved only by this relocation.
+- **Real backings are construction now.** KineticStatement and
+  NumberCard REQUIRE an asset, and the layout engine throws on a
+  matte backing: every shot carries a real photo/document (the -01
+  matte text shots read as black screens to the viewer). The validator
+  additionally requires the backing's pool entry to be a non-generated
+  asset with a recorded per-line fit (`narration_line`).
+- **Word-by-word typography.** KineticStatement gains a words mode:
+  `statement.words` [{text, at}] synced to ASR word timings, carrying
+  full narration sentences (caps raised: 40 words / 220 chars, font
+  floor 40 px). The joined words must equal the statement text exactly
+  (validator + layout). Reading happens with the voice, so the D6
+  post-reveal hold is replaced by a static-first tail: the completed
+  statement must rest ≥0.3 s after the last word + its 0.25 s fade.
+  Grouped reveals remain for designed fragments/emphasis lines.
+- **Counter discipline.** NumberCard values sit on a plate over the
+  photo. A count's window must be ≥1.2 s (`gates.count_min_window_s`),
+  or the value uses **steps** — discrete values whose spacing is
+  ≥0.6 s (`gates.counter_step_min_hold_s`), the last step equal to the
+  value text. The -01 Oakland card's 0.3 s three-value flicker is now
+  unrepresentable.
+- **DocPage push-in.** A DocPage needs a highlight band or a `focus`
+  rect; with focus, the template pushes in on the band/focus region
+  over the shot (baked spring), so the relevant text is legible
+  full-screen. An unmarked full page is a validator violation.
+- **Credit-fit rule (validator).** The on-screen credit text is
+  content: a credit naming an unrelated modern institution (police,
+  sheriff, fire department, FBI, prison, …) fails the shot list. The
+  -01 samples showed "Palm Beach Police Department" over a wood
+  texture — the asset was a police evidence photo whose texture was
+  fine and whose credit was the defect.
+- **First-reveal offset (validator).** A shot with no real-image
+  element must show its first text within 0.5 s of its start
+  (`gates.first_reveal_max_offset_s`). Shots with a real image are
+  never empty by construction.
+- **Black-screen gate (check_render).** Per sampled shot, the midpoint
+  frame is measured whole-frame; a text-only shot (no photo/doc/map
+  element) with mean luma <26 and stddev <14 FAILS
+  (`gates.blackscreen_*`). Calibration on the -01 samples: the empty
+  Oakland matte measured 21.0/4.8 (fails), real photos ≥93/≥53. This
+  is the pixel backstop for the textured matte that blackdetect
+  could not see at 01:15–01:18 of the -01 samples.
+- **Music audibility (audio recipe supersedes step 2 of the v1
+  recipe).** The -01 bed (median margin 20 dB, gap RMS ≈ −40 dBFS)
+  was inaudible on the owner's speakers; his hearing is the ground
+  truth. A constant bed level cannot be both present in the gaps and
+  safely under speech — speech itself dips ~10 dB inside phrases
+  (measured on the stems: at a −50 dBFS activity threshold the p5
+  margin measures inter-word micro-gaps, ~3–5 dB; over genuinely
+  active windows, narration RMS ≥ −38 dBFS, it is 10–16 dB). The bed
+  therefore rides a **deterministic envelope follower** computed from
+  the known narration: gap gain in the pauses (gap level = narration
+  average −13.5 dB, inside the owner's 12–15 dB band), speech gain
+  under speech (the lesser of the 15 dB median-margin gain and the
+  p5 ≥8 dB guard gain, both over active windows), soft knee
+  −38..−28 dBFS, ~150 ms smoothing. Measured on the -02 samples:
+  gap level −13.7..−14.1 dB vs narration average in all three
+  segments; post-gain speech margins median 16.8–18.6 dB, p5
+  4.3–5.7 dB — the p5 windows are phrase onsets, where the follower
+  is still travelling from gap gain; that is the accepted price of
+  gap presence without pumping, and the owner's listening check on
+  the samples is the deciding gate. Post-gain margins and the gap
+  level (re-measured on the final file in its narration-inactive
+  windows) are reported per episode.
+
+Asset consequences in the E6 pilot: 24 assets replaced/added with
+per-line identity reads (the wrong-era engraving, the police-credit
+texture, the ancient-fragment "silver", the Cyrillic-seal vault, the
+literal curtain, the generated mattes), including a genuine 1837 half
+dollar for the silver line and a page of the 1837 banking act itself
+for the state-House line. Two findings were closed with the mismatch
+kept and the reason recorded (the single chest for the nine-boxes
+line — no period multi-box image is obtainable; the single nail —
+Gemini-minor), and both are escalated by name in the episode record.
+
+## Iteration -03 (2026-11-21) — word-sync, counter, credits, music spectrum
+
+The owner + Gemini reviewed the pilot samples -02: verdict FIX (old
+problems 1–7 gone; the counter still present) plus three owner
+findings (counter, credit rule position, early words) and a third
+owner report that the music was STILL inaudible to him. Every finding
+was verified against the -02 file first (the table lives in the
+episode's scene-sample record): 8 confirmed, 2 partly, 1 not
+supported as a defect. Root fixes, all at template/validator/layout
+level — limits are now v1.2:
+
+- **Word-sync is a data-integrity property, then an audit.** The
+  "not." that appeared ~6.9 s before it was spoken (B6_C3) was not a
+  scheduling error: the shot's data held one entry, `certificates" —`,
+  for two rendered tokens. The renderer maps data words to tokens by
+  index after splitting the statement on whitespace, so every later
+  word shifted one slot and the LAST token found no entry and fell
+  back to a silent `?? 0` — revealed at frame 0. The data times
+  themselves were ASR-exact everywhere (all 92 shots audited). Fixes:
+  one entry per rendered token enforced in layout + validator
+  (fail-closed); the renderer throws on a missing entry; words render
+  on the layout engine's own lines so browser wrapping can never
+  diverge from the manifest; the layout's wrap can no longer leave a
+  single-word line (rebalance + fit descent + throw). New fail-closed
+  gate `tools/word_sync_audit.py`: every words-mode word's reveal vs
+  its ASR onset (tolerances −0.05/+0.20 s from limits gates), plus a
+  cross-shot staleness check (no element's `out` past the next shot's
+  first spoken word + 0.05 s — the "WINDOW GLASS" complaint measured
+  as a designed hold through the inter-sentence pause, NOT an
+  overlap; the check now proves that distinction mechanically).
+  Teeth: the audit FAILS on the -02 shot list (B6_C3 token integrity)
+  and passes on -03 (104 words). All -03 word times were regenerated
+  from ASR with the audit's own matcher.
+- **Stepped counter values are removed; counts are anchored.**
+  Discrete value swaps read as a broken counter at ANY hold (0.6 s
+  holds in -02; the owner: "the counter doesn't work"). A multi-value
+  NumberCard now counts CONTINUOUSLY through `value.anchors` —
+  [{at, value}] set on the narration beats (Oakland: $0 at the
+  segment start, $3,587 at "paid", $4,906 at "three", $5,000 at
+  "times") with a smoothstep ease per leg, so each spoken figure is
+  passed at the moment it is spoken and the final value rests for
+  its reading time. `value.steps` throws in layout and validator.
+- **Credit geometry (owner ruling).** The gold rule is a VERTICAL
+  bar at the left edge of the credit text, inside the plate (in -02
+  it sat as a horizontal line on top). The plate is near-opaque
+  (0.92): at 0.72 it washed out over bright document pages.
+- **The credit zone is reserved against DocPage push-ins.** In -02
+  the template computed the zoom itself and scaled the B6_C2 page
+  under the credit plate. The zoom end state is now computed in the
+  layout engine (one code path) and recorded on the doc element as
+  `zoom`; neither the page's base box nor its zoom end-state
+  footprint may enter the credit rect inflated by 8·s, with 1 px of
+  real clearance beyond touching (the manifest's 2-decimal rounding
+  otherwise recomputes a touching footprint as a sub-pixel overlap —
+  caught by the new mirror check in check_render.py on B2_C9/B8_C1
+  during this very build). The layout searches zoom/pan candidates
+  deterministically and throws if nothing clears.
+- **Music: the defect was spectrum, then density — not level.** The
+  -02 bed measured −24.2 dBFS in gaps on the final file, yet the
+  owner heard nothing: 98.5% of the raw bed's energy sat below
+  100 Hz (four detuned sines, roots 65–82 Hz), and after a
+  small-speaker simulation (mono, double high-pass 250 Hz, presence
+  EQ, low-pass 11 kHz) the gap bed measured −49.6 dB relative to the
+  narration — physically absent on laptop/phone speakers. The
+  follower and loudnorm were exonerated (they preserve the ratio;
+  recovery was already ≤300 ms). The -03 bed (build_bed03.py) keeps
+  the pad as glue only — high-passed at 90 Hz plus an octave-up
+  harmonic layer and a sustained ×4/×6 presence floor — and adds the
+  identifying content where small speakers live: a plucked arpeggio
+  on the beat's chord tones (fundamentals 260–1000 Hz, harmonics to
+  ~4 kHz), onsets ~0.85 s with overlapping 2.4 s rings. The first
+  -03 mix still failed the new gate on gap PRESENCE (a sparse
+  arpeggio leaves inter-note troughs that 0.7–0.95 s gaps fall
+  inside); the shipped density + presence floor fixed that. Follower
+  v2: gap target = narration average −9 dB; under speech the median
+  margin rule (17 dB median / 10 dB p5 guard over active windows)
+  with the motif taking an extra −4 dB under speech instead of
+  heavier full-band ducking; 150 ms lookahead, ~30 ms duck, ~80 ms
+  release. New fail-closed gate `tools/small_speaker_check.py`
+  (criteria: band loss ≥ −6 dB; mono-sum loss ≥ −3 dB; L/R
+  correlation > +0.3; ≥90% of gaps ≥0.7 s with bed ≥ −12 dB rel on
+  the simulated stems; recovery ≤300 ms in ≥90% of gaps). Measured:
+  -02 FAIL (band loss −36.0 dB, gap median −49.6 dB rel, 0% of gaps
+  present) → -03 PASS (band loss −2.2 dB, gap median −9.2 dB rel,
+  11/12 gaps present, recovery 100%). CAVEAT: these thresholds are
+  reasoned starting points from a vetted external consultation, NOT
+  validated standards; the final calibration is the owner's ear on
+  the -03 samples. If -03 passes the gate but he still hears
+  nothing, the next step is a calibration pack (one passage at
+  several gap levels + one muted, shuffled) — not another recipe
+  change.
+- **Assets (identity rule, applied to the letter).** B1_C1: the 1831
+  engraving whose own plate caption reads "UNITED STATES BANK,
+  PHILADELPHIA" is out — replaced by a DocPage of the bank
+  commissioners' own report (Felch & Prichette, 3 April 1838, on
+  their 22 February 1838 examination of the Jackson County Bank;
+  Michigan Historical Collections vol. 2, 1877, p. 320), push-in
+  focus on the specie-examination paragraph ending "...the remaining
+  portion consisted of lead and ten-penny nails." B1_C6: the "nail"
+  photo is a rusty bolt head — out; the line now plays over p. 321
+  of the same report (a different page; the genuine period
+  nails/lead photograph remains unobtainable and is escalated by
+  name in the episode record). B6_C4: the Citizens' Bank of
+  Louisiana note is replaced by a genuine Michigan note — Bank of
+  Washtenaw, Ann Arbor, $100, dated 7 Oct 1836, identity read from
+  the note itself. During that search a Bank of Macomb County note
+  was identity-read and rejected BEFORE use: it is payable at the
+  Bank of Tonawanda, New York — the same trap in mirror image.
+  B6_C5's 1834 $5 coin stays with the reason recorded (era-correct
+  real specie; the narration speaks of borrowed coin generally; no
+  better-fitting unused pool asset exists).
+
+Samples -03: prerelease `test-e6-pilot-samples-20261121-03`
+(SHA-256 cddcbf4d…). All gates pass, including the two new ones with
+their -02 teeth. Goldens regenerated (diff vs v1.1: 0.26–1.65% on
+the six credit/statement templates; EndCard and QuoteCard
+identical).
+
+## Iteration -04 (2026-11-21) — approved music recipe; DocPage zoom centre
+
+The owner reviewed the -03 samples: TEXT and structure stood, but
+(1) the music, though finally audible, was TOO LOUD and sounded
+manipulated — the synthesized follower recipe is rejected; and
+(2) the DocPage push-in drifts RIGHT (his screenshots: the page
+slides right, black opens at the left, the credit is squeezed at
+the frame edge) — in the pre-pilot videos the zoom went to the
+document's centre. TWO changes only; everything else is -03's.
+Limits are now v1.3.
+
+- **Music: the recipe is now a real track at an owner-approved
+  ratio.** On the owner's order, three 5-second tests were built
+  from the cold open: the pre-pilot bed was identified as the real
+  track "Density & Time" by EBB (E3 asset bank; E5's shipped mix
+  proven to carry it ~continuously at episode time + ~0.8 s by
+  cross-correlation). v1 laid it at E5's gap relationship — far too
+  loud, narrator masked (the bed exceeded narration power in 26/36
+  speech windows). v2 at exactly −6 dB — still far too loud. v3 at
+  one-third of v2's bed amplitude — APPROVED by the owner. The
+  approved relationship was extracted from the test stems
+  (v1 = N + B and v2 = N + B/2 exactly, so N = 2·v2 − v1 and
+  B = 2·(v1 − v2); reconstruction corr 0.999998): pooled bed RMS
+  over narration-inactive 50 ms windows minus pooled narration RMS
+  over active windows (active = narration ≥ −50 dBFS) =
+  **−13.83 dB** (cross-check: v3's decoded gap RMS over the owner's
+  2.15–2.75 s window −32.75 dBFS vs the reported −32.77).
+  **MUSIC RULE AMENDED (recorded here and in limits.json):** the
+  -03 gate's LEVEL thresholds (gap bed ≥ −12 dB rel etc.) are
+  superseded by the owner's ear calibration — the music level rule
+  is now "the v3-approved bed:narration ratio"
+  (`gates.music_approved_gap_rel_db = −13.83`, tolerance ±1.5 dB in
+  the gate, ±1 dB in the build's own verification), checked
+  mechanically on the delivered mix. The gate is NOT deleted:
+  `tools/small_speaker_check.py` keeps its spectral sanity criteria
+  (band loss ≥ −6 dB, mono, correlation, recovery) and takes the
+  binding ratio from the finished file via `--mix`. The recipe
+  itself: EBB excerpts at episode time + 0.80 s, ONE constant gain,
+  no synthesis, no follower.
+- **Mastering is one bus, and the gain solve is a closed loop.**
+  The brief masters the finished mix "scaling both components
+  together so the approved ratio is preserved" — the inherited
+  per-segment loudnorm cannot do that, measured on this material:
+  per-segment dynamic loudnorm shifted the pooled ratio by
+  +3.28 dB (delivered −10.55), per-segment linear loudnorm by
+  +2.41 dB (delivered −11.42), because the bed's energy sits mostly
+  in SegC while the narration is spread evenly, so any per-segment
+  gain difference lands in the pooled ratio and dynamic riding
+  lifts the gaps further. -04 loudnorms the CONCATENATED mix once
+  (measured two-pass, iterated — the raw mix's true peak already
+  sits at −1.03, so loudness comes only from limiting and one pass
+  under-delivers: −19.12 → −15.41 → −14.79 LUFS over two passes)
+  and iterates the bed gain against the mastered file's measured
+  ratio (2 iterations: gain −12.51 → −15.30 dB). A plain volume
+  trim cannot reach the norm either (it pushed TP to −0.78, and
+  ffmpeg's alimiter did not catch the TP-setting peaks at any
+  ceiling; loudnorm's true-peak stage with a −1.3 target lands
+  TP ≈ −1.29). Delivered file: **−14.62 LUFS, TP −1.12 dBTP,
+  ratio −13.32 dB (Δ +0.51 vs approved, inside ±1)**; bed present
+  in every narration gap. Gate with teeth: -04 PASS (band loss
+  −2.65 dB, mix ratio −13.32); -02 FAIL (band loss −36.63, mix
+  ratio −10.30); -03 FAIL (mix ratio −5.28 — its DELIVERED file
+  was far louder than its stems' −11.16 suggested, which matches
+  the owner's "too loud" verdict on -03 exactly).
+- **DocPage zoom: the centre by construction.** The layout engine
+  now scales the push-in about the document VIEW's centre and
+  records that centre as `zoom.cx/cy` — the zoom can never be
+  re-aimed at a focus rect or shifted to clear the credit. The
+  focus rect only SIZES the zoom (as deep as the lines need,
+  stepped down until the centred footprint clears the credit
+  zone; if the view itself cannot clear it, the view scales down
+  — never shifts). Aiming data travels via the new `props.crop`:
+  where the spoken lines are not at the page centre, the shot data
+  crops the page to an excerpt whose centre IS those lines, and
+  focus/band coordinates are read in the crop's view coordinates
+  (the template renders the crop by scaling the full page inside
+  the doc view). The four focus shots: B1_C1 crop = the report
+  page's bottom band (the nails paragraph) → zoom 1.09 at
+  (960, 496.8); B2_C9 crop = top half of the 1837 act page →
+  z 1.00 at (960, 489.79); B6_C2 crop = top 72% → z 1.00 at
+  (960, 489.79) (was z 1.97 at cx 1407.51); B8_C1 crop = top 55% →
+  z 1.10 at (960, 496.8) (was cx 1397.71). A layout test in
+  check_render.py asserts zoom centre == doc box centre for every
+  DocPage shot (0.51 px tolerance) and mirrors the centred
+  footprint against the credit zone. One bug was caught by the
+  manifest diff during the build: the 0.02-step zoom search could
+  step over z = 1.00 exactly (grid parity) and trigger a spurious
+  view scale-down on B6_C2 — the search now always tests z = 1.00.
+  Golden: the DocPage golden now carries a crop + focus (it had no
+  zoom coverage before); regenerated — DocPage 55.533% pixels
+  changed vs v1.2 (the excerpt view replaces the full page), the
+  other seven goldens pixel-IDENTICAL (0.000%), which also proves
+  no other template moved. Non-DocPage manifest diff vs -03: zero
+  elements.
+
+Samples -04: prerelease `test-e6-pilot-samples-20261121-04`
+(SHA-256 400d9a44…). All gates pass: validator, word-sync audit
+(104 words), appearance audit + black-screen gate + zoom-centre
+test, final gates (2,405/2,405 frames, A/V 80.20/80.19 s, zero
+silence ≥5 s, zero black ≥1 s, −14.62 LUFS, TP −1.12), amended
+small-speaker gate (above). Diff contact sheets (sheets04) show
+only B1_C1 and B6_C2 reframed; every other sampled shot is
+unchanged.
+
+## Library v1.4 (2026-11-21) — the Remocn port
+
+The owner asked why the format was built from eight new templates
+when the Studio repo already held **18 ready Remocn components**
+(vendored at `Studio/lean-render/vendor/remocn/registry/remocn/`,
+MIT, recorded in Studio `docs/LICENSES.md`) — built before E2 and
+used in zero episodes, because every episode plan waived them for
+the lean/stills route and no gate ever forced starting from
+inventory. He approved the remedy: audit all 18, port the useful
+ones into this library as hardened templates, drop the rest with
+recorded reasons. (His challenge and the inventory failure are
+recorded in MEMORY and in the DECISIONS entry of the same date.)
+
+**The porting rule.** A port keeps the component's DATA GRAMMAR and
+replaces everything else: channel palette (gold data ink, teal =
+money in/growth, muted red = loss/risk), channel fonts, no logos,
+no fictional demo data, no non-baked springs — and all geometry is
+computed in `src/layout.mjs` (helpers in `src/chart.mjs`) so the
+manifest and the render cannot disagree. Every chart template
+shares one scaffold: a real photo backing (dimmed), one near-opaque
+chart plate inside the safe area, an optional D6 title, and ONE
+chart element carrying the computed geometry; chart-internal labels
+are data ink on that element (the KineticStatement wordTimes
+precedent), so the complexity budgets hold unchanged. Animation is
+a draw-on over the recorded draw window following the baked spring
+step response (`springProgress`); at progress 1 the frame is the
+complete static chart (static-first). The chart templates are not
+in the validator's REAL_BACKING_REQUIRED set — the per-line fit
+binds templates whose photo IS the content; a chart's content is
+its data, the photo is atmosphere (the PhotoCard position).
+
+**Totals invariants (the Sankey grammar, enforced in layout +
+validator).** MoneyFlow: sources sum == declared target.
+WaterfallChart: start + steps == declared total (the bridge
+closes). ShareDonut: segments sum == declared whole.
+TimeBreakdown: each side's segments sum == that side's declared
+total. A chart whose parts do not sum to its declared whole is a
+false chart — unrepresentable, not a warning.
+
+### The audit — all 18
+
+| Remocn component | Verdict | Frozen template / reason |
+|---|---|---|
+| sankey-flow | PORT | **MoneyFlow** — the money-flow template the format was missing; many-to-one flow (sources → one holder) with the totals invariant added |
+| animated-bar-chart | ADAPT | **BarChart** — bare `number[]` becomes sourced {label, value, valueText} bars (a documentary bar must carry its label and value); negative values rejected (signed bridges are WaterfallChart) |
+| animated-line-chart | ADAPT | **LineChart** — adds period labels and mandatory first/peak/last value callouts (an unlabelled line is decoration, not evidence); a flat series is rejected |
+| waterfall-chart | PORT | **WaterfallChart** — the money bridge (start, signed steps, total) with the bridge invariant added |
+| slope-chart | PORT | **SlopeChart** — before/after across entities, one highlight; endpoint label collisions throw instead of overlapping |
+| area-compare | PORT | **AreaCompare** — two magnitudes as area-true squares; ratio capped at 100 (beyond it the small magnitude vanishes — use BarChart) |
+| share-donut | PORT | **ShareDonut** — composition of a whole with the sum-to-whole invariant added |
+| time-breakdown | PORT | **TimeBreakdown** — composition before vs after as two stacked bars; per-side totals invariants added |
+| unit-grid | PORT | **UnitGrid** — N-of-M waffle (perfect-square totals 16..100, highlighted ≤ total) |
+| roadmap-timeline | ADAPT | **TimelineChart** — the PM semantics (leads, progress, drag, status) are stripped; what survives is dated event spans + milestones on a month axis, the chronology grammar history episodes need |
+| quote-hero | DROP | Testimonial rotator (multiple quotes cycling, avatar/name/role/company). Decision on the port-vs-merge question: NEITHER — QuoteCard already covers the documentary quotation and takes nothing from it (its rotation grammar violates one-quote-per-shot; its one distinctive device, the in-quote highlight sweep, is the marker-highlight device, annotation-only). **QuoteCard is unchanged; its golden is pixel-identical.** |
+| marker-highlight | DROP | A text-annotation device, not a shot grammar. Its only sanctioned role is secondary annotation (the rough-notation ruling); as a standalone shot it duplicates KineticStatement emphasis, and wiring it into DocPage would put it in competition with the mandated OCR-line highlight band |
+| candle-rally | DROP | Not data-driven at all: the OHLC candles are hardcoded fictional constants under a live-market "breakout to ATH" slam grammar. Historical price action is LineChart's job, on sourced data |
+| stock-scrub | DROP | A phone-mockup live-trading app (portrait device frame, intraday scrub, buy lines); its series grammar is covered by LineChart |
+| ticker-tape | DROP | A perpetual marquee of fictional symbols: decoration with no sourced-data grammar, and no static-first instant exists — the frame is never complete |
+| treemap-split | DROP | Duplicates ShareDonut's composition grammar with worse legibility (treemap areas cannot be read precisely at documentary sizes) |
+| versus-split | DROP | Brand face-off grammar with the vendor's own logo hardwired as one side; its two-sided comparison job is covered by SlopeChart and AreaCompare |
+| redline-measure | DROP | A UI-design QA overlay (it measures distances and corner radii on app mockups) — not story content in any form |
+
+### Verification
+
+- `tools/negative_tests.py` (new): a GOOD 10-template shot list
+  passes the validator and the layout engine; for EACH new template
+  a signature violation (totals mismatch, bridge not closing, count
+  over cap, flat series, bad highlight, ratio over cap, highlighted
+  > total, event outside axis) is rejected by BOTH the validator
+  (exit 1, rule named) and the layout engine (manifest build fails —
+  the render fails closed). All pass.
+- Manifest layer on the 18 golden shots: 87 elements, appearance
+  audit clean; every chart shot is 5–6 elements (photo, credit,
+  plate, title/caption, chart) — inside the budgets.
+- Goldens: one new golden per ported template (18 total), rendered
+  from `goldens/golden-props.json` in a scratch copy of the pilot
+  host project (the E6 project itself untouched). Self-check:
+  `tools/golden_diff.py` over all 18 files — PASS, every file
+  0.000% pixels changed (max delta 0); the eight v1.3 goldens,
+  QuoteCard included, are pixel-identical under v1.4. Registry:
+  `goldens/goldens.json` (kit_commit ee9ed4c). Three defects were
+  caught by reading the golden frames and fixed at the rule level
+  before the registry was written: MoneyFlow bands merged into one
+  block (now teal lightness steps + a plate-coloured separator
+  stroke, opacity 0.72); the legend chip size was derived in the
+  renderer from an unrelated label's font size and overlapped the
+  legend text (the chip size is now computed in the layout engine
+  and carried in the payload, 14·s); TimelineChart bars were solid
+  gold slabs that washed out their ivory labels (now a translucent
+  gold wash with a gold outline — the label sits on near-plate
+  darkness).
+
+No episode material was touched: the E6 shot list, the -04 samples
+and the pilot records are exactly as iteration -04 left them.
+
+## Iteration -05 (2026-11-21) — visible zoom, counter hold, highlights, bed leveling, motion floor, zones
+
+One combined iteration from the owner's -04 verdict and the Gemini
+COLD review of -04 (coordinator-triaged; two Gemini items rejected
+with reasons in the scene-sample record). Limits are now v1.5.
+
+- **DocPage zoom is VISIBLE by construction.** The -04 centering fix
+  overcorrected: credit protection stepped the zoom down to 1.00 on
+  two shots and 1.09–1.10 on two more — centred but static. v1.5:
+  the zoom target is `focus ?? band`; the end zoom is CLAMPED to
+  `gates.docpage_min_end_zoom` 1.5 – `docpage_max_end_zoom` 2.0;
+  the target's centre must sit at the presented view's centre
+  within `docpage_target_center_tolerance` 0.06 of the view size
+  or layout AND validator throw (aiming is data: `props.crop`);
+  credit protection steps the zoom down only to the 1.5 floor,
+  then scales the view down — it never shifts and never goes below
+  the floor. A z≈1.0 DocPage is unrepresentable. All 10 DocPage
+  shots in the E6 list now end at z 1.5–2.0 with centres exactly on
+  the doc centres; the layout test asserts centre AND min-zoom on
+  every DocPage shot. The DocPage golden is regenerated (15.606%
+  pixels vs v1.4 at the golden frame); the other 17 goldens are
+  pixel-identical.
+- **NumberCard final-value hold.** The count's end (last anchor, or
+  the count window's end) is computed in the layout engine; layout
+  AND validator throw unless the final value then rests FULLY
+  VISIBLE for its D6 reading time — both to the value's own fade
+  (`value.out`) and to the shot end. B6_C6's anchors were re-timed
+  to the ASR onsets of the spoken figures (3.48/3.74/3.90 s), the
+  count lands at 3.90 s and $5,000 rests 1.38 s (was: fade at
+  0.42 s after landing).
+- **Highlights: root cause + fail-closed proof.** The owner saw NO
+  highlight in -04 because the two sampled DocPage shots carried
+  NO `band` prop at all — the -04 crop redesign dropped the data,
+  not the renderer. Bands are restored from tesseract OCR line
+  boxes over the pool images (body lines only, never furniture),
+  and the six band-only DocPages got crops centred on their bands.
+  check_render section D proves each band ON THE RENDERED FILE: at
+  70% of the band window it reconstructs the band's screen rect
+  (base rect scaled about the zoom centre by the baked spring's
+  progress at that frame) and requires the mean warmth (R−B)
+  inside to exceed the strips above/below by
+  `gates.highlight_min_warmth_delta` 6.0. Measured on -05: B1_C1
+  Δ +13.2, B6_C2 Δ +28.2. (The page's own running head on B6_C2
+  reads "420 SENATE DOCUMENTS." — the pool identity said p.430;
+  the image wins, pool corrected.)
+- **Music: gentle bed self-leveling.** The approved -04 recipe
+  stands (real EBB track, one constant gain, one loudnorm bus,
+  closed-loop ratio solve); before the solve, the bed ALONE is
+  evened: 50 ms window levels smoothed over 15 s, gain ride =
+  median − smoothed, clamped to ±4 dB, per-sample interpolation.
+  Nothing reads the narration — no follower, no ducking. The bed's
+  2 s-window p90−p10 spread narrowed 27.21 → 19.21 dB (the ride
+  hits the ±4 dB clamps at both ends: the track's own dynamics
+  exceed the gentle cap, by design). Delivered file: REL −13.63 dB
+  (Δ +0.20 vs the approved −13.83), −14.63 LUFS, TP −1.11 dBTP;
+  the amended small-speaker gate passes on the delivered file.
+- **Photo motion floor — calibrated, and the obvious metric
+  rejected.** A pixel frame-diff audit of the -04 file (photo-
+  region masked mean-abs-diff, text/plate/credit/card excluded)
+  was measured and REJECTED as the gate: B6_C5 scored HIGH
+  (35.4/25.8) yet reads frozen — frame-diff tracks texture energy,
+  not composition travel. The gate is the manifest camera path:
+  every photo element now records its camera (`props.camera`,
+  default = the exact seed drift so untouched shots render
+  pixel-identical); check_render requires path ≥
+  `gates.photo_min_camera_path` 0.14 AND scale travel ≥
+  `gates.photo_min_scale_travel` 0.10 on sampled PhotoFull/
+  PhotoCard shots. The seed default (0.092) is below the floor —
+  a sampled photo shot must now DECLARE a real move. Sampled
+  shots: paths 0.160–0.290 (B6_C5: push-in toward the obverse
+  coin, 1.05→1.26).
+- **KineticStatement zones.** `statement.zone` ∈ center (default =
+  the v1.4 geometry, golden pixel-identical) / left / right /
+  lower; side zones cap the plate at 54% of the safe width and
+  left-align the words; layout throws if a zone plate would cover
+  the credit. Sampled statements now alternate center/lower/left/
+  right so no two consecutive sampled shots share a treatment.
+  B1_C6's left zone takes the "lead, and tenpenny nails" plate off
+  the report's $ figure columns (page x ≈ 0.79–0.89; verified on
+  the diff sheet — the column is fully visible).
+- **PhotoCard `card.anchor: 'top'`.** Default 'bottom' = golden
+  geometry. B6_C4's STOCK NOTES card now sits top-left over the
+  note's denomination band; the obligation text, amount and
+  signatures stay clear (proof strip). The side=left + credit
+  throw is relaxed only for a top-anchored card; the bbox
+  intersection check still applies.
+- **B1_C7 backing replaced.** The plain brown plank texture
+  (Gemini: "reads cheap") is replaced by a real period asset:
+  Frank Gray, "Strong Box", c. 1940 — an Index of American Design
+  watercolor of an early American pine strong box (National
+  Gallery of Art, CC0), identity-read by viewing; the line it
+  backs is the opening of the commissioners' boxes. The same
+  audit corrected a standing pool error: the "silver skin"
+  texture is ancient Chinese coin fragments on museum cloth (the
+  -01 Gemini flag) — pool identity now REJECT.
+
+Gates on the -05 file: validator PASS; word-sync PASS (104 words);
+check_render PASS (appearance audit clean; black-screen gate: all
+16 sampled shots real images; highlight proof Δ +13.2/+28.2; photo
+motion gate all above floor); final gates PASS (2,405/2,405
+frames, A/V parity 0.01 s, zero black ≥1 s, zero silence ≥5 s);
+small-speaker PASS on the delivered file. Negative tests PASS,
+including the two new -05 fixtures (off-centre DocPage target;
+counter final-hold shortfall — both layers reject). Deliverable:
+prerelease `test-e6-pilot-samples-20261121-05`, SHA-256
+`e2a4bebcac6fd627cfdaa5df44c5a78b3f72754655c15df964cc2873bf6aa564`,
+redownload-verified. NO full render, NO YouTube upload.
+
+## Iteration -06 (2026-11-21) — land-and-hold, size floors, the credit trade-off, band draw-on
+
+Owner verdicts on the -05 samples, two items, one round: (1) «اسناد از
+سایز خیلی ریزی شروع به زوم میشن و قبل از اینکه فول اسکرین بشن و
+بیننده فرصت کنه بخونه رد میشن میرن شات بعدی» — documents start zooming
+from a very tiny size, and before they reach full-screen and the viewer
+can read, the shot cuts to the next. Gemini's cold review of -05 read
+the Senate page (0:52–54) the same way, and -05's own recorded residual
+(a) was the same fact from the inside. (2) «هایلایت به صورت یکدفعه کادر
+مستطیل ظاهر میشه در حالی که قبلا به صورت نوار روی متن کشیده میشد و
+بهتر بود» — the highlight appears all at once as a complete rectangle;
+in the pre-pilot videos it was DRAWN as a strip across the text, and
+that was better.
+
+### Step 0 — inventory (what this fix reuses, extends, drops)
+
+REUSED: the -05 NumberCard final-value hold mechanism (layout-computed
+event end + holdNeed + layout/validator throws) — mirrored for the
+DocPage landing; the `doc.zoom` manifest record (extended with
+`land_s`, the renderer keys on the record exactly as it already did
+for z/cx/cy); the D6 constants (no new hold constants invented); the
+check_render section D pixel proof (extended, retimed); the baked
+spring and the MapShot path-table pattern (a spring over a sub-window)
+for both the zoom retiming and the band draw; the credit's 0.92-opacity
+plate as the protection that makes the trade-off change safe.
+EXTENDED: the DocPage layout case; limits gates (v1.6); check_render
+sections A and D plus a new section F; negative tests; the DocPage
+golden. DROPPED, as an explicit rule replacement (reason below): the
+-03/-04 prohibition on the push-in END STATE entering the credit rect,
+in the layout loop and its check_render mirror.
+
+### Step 1 — red repro before any fix (diagnosing-bugs discipline)
+
+New tool `tools/docpage_readability.py` — one command over a shotlist +
+manifest + cue timings + segments file; it tabulates every DocPage
+shot's start size, landing time, post-landing hold vs required hold,
+end size and band status, and exits 1 on any failure. On the DELIVERED
+-05 artifacts it is RED on exactly the owner's symptom:
+
+| shot | scope | dur | start W%/H% | z | land | hold | need | end W%/H% | band |
+|---|---|---|---|---|---|---|---|---|---|
+| B1_C1 | SAMPLED | 8.86 | 76.6/56.3 | 1.50 | 7.54 | 1.32 | 1.60 | 114.9/84.5 | INSTANT |
+| B6_C2 | SAMPLED | 3.14 | 18.6/39.6 | 2.00 | 2.67 | 0.47 | 1.20 | 37.2/79.2 | INSTANT |
+| B2_C9 | full | 3.32 | 27.0/39.6 | 2.00 | 2.82 | 0.49 | 1.20 | 54.1/79.2 | — |
+| B8_C1 | full | 6.43 | 26.5/43.2 | 1.69 | 5.47 | 0.96 | 2.40 | 44.7/73.0 | — |
+| B3_C3 | full | 7.94 | 76.6/56.3 | 1.50 | 6.76 | 1.18 | 1.20 | 114.9/84.5 | INSTANT |
+| B5_C9 | full | 6.94 | 76.6/31.6 | 1.50 | 5.90 | 1.03 | 1.20 | 114.9/47.3 | INSTANT |
+| B6_C8 | full | 10.76 | 76.6/53.1 | 1.50 | 9.16 | 1.60 | 2.40 | 114.9/79.7 | INSTANT |
+| B6_C9 | full | 10.58 | 76.6/56.3 | 1.50 | 9.00 | 1.58 | 2.80 | 114.9/84.5 | INSTANT |
+| B7_C2 | full | 6.72 | 76.6/56.3 | 1.50 | 5.72 | 1.00 | 1.20 | 114.9/84.5 | INSTANT |
+| B10_C12 | full | 14.06 | 76.6/38.5 | 1.50 | 11.96 | 2.10 | 1.60 | 114.9/57.7 | INSTANT |
+
+Hold basis (stated, not silent): the required hold is the D6 reading
+time of the shot's OWN on-screen text — its caption, floored at 1.2 s —
+the -05 NumberCard formula. The narration cue's reading time cannot be
+the basis: a cue is spoken across the whole shot by construction
+(B1_C1's cue is 8.40 s of reading inside an 8.86 s shot; B6_C2's cue
+needs 3.60 s inside a 3.14 s shot), so a post-landing hold equal to it
+is arithmetically impossible in any shot that also zooms; the band's
+printed words (OCR-counted ≈109 words on B1_C1 → 43.6 s) are further
+still. The tool prints the cue reading time as a reference column so
+the relationship stays visible. Pixel spot-checks of the -05 file
+confirm the table: B6_C2 opens as a small island of paper in black and
+at 3.0 s of 3.14 s has reached only ~37% width with the band already a
+complete rectangle.
+
+Ranked hypotheses, each tied to a measurement: H1 — the push-in's
+clock is the whole shot (the renderer ran `springTable(shot.duration_s)`;
+landing at 98% of travel = 0.855 × duration on every shot, so the hold
+is the leftover ~15%). H2 — credit protection shrinks the VIEW, not the
+zoom: B6_C2's -05 end footprint bottom sits at 967.7 px against the
+inflated credit top at 967.8 px — the layout loop scaled the view to
+0.44 to satisfy the end-state rule exactly. H3 — the band is an opacity
+fade of a complete rect (8-frame `elOpacity` fade; no draw data exists
+in the manifest). H4 (rejected) — the crops are too small: at full
+viewScale B6_C2's excerpt fills 90% of frame height; the viewScale,
+not the crop, was binding.
+
+### The v1.6 contract (limits.json gates)
+
+- LAND AND HOLD: layout computes `land_s = min(docpage_max_zoom_window_s
+  2.5, duration − holdNeed)` and records it as `zoom.land_s`; layout
+  throws when the remaining window is under `docpage_min_zoom_window_s`
+  0.8 — the zoom shortens to fit the hold, never the reverse (the
+  validator mirrors the arithmetic). The renderer runs the spring over
+  [0, land_s]; after land_s the final state simply rests.
+- SIZE FLOORS: start ≥ `docpage_min_start_width_frac` 0.55 of frame
+  width OR `docpage_min_start_height_frac` 0.70 of height; end ≥ 0.85
+  on either dimension (a portrait page qualifies by height). Layout
+  throws on violation; check_render section A mirrors from the
+  manifest.
+- THE CREDIT TRADE-OFF: the base box still may not enter the inflated
+  credit rect, and credit protection may shrink the view only to
+  `docpage_min_view_scale` 0.85 (below that the shot is unrepresentable
+  and the DATA must change). The end state may pass beneath the
+  credit's plate (rgba(10,11,13,0.92), rendered above the page);
+  check_render section F proves legibility on the end-state pixels
+  (credit-box mean luma ≤ `credit_endstate_max_mean_luma` 70, glyph
+  stddev ≥ `credit_endstate_min_std` 5). The -02 washout this rule
+  family originally fought predated the 0.92 plate.
+- BAND DRAW-ON: `bandWindow.reveal` IS the draw window; layout records
+  `draw {from, to}` on the band element and throws when the span is
+  under `docpage_band_min_draw_s` 0.6 or the draw ends after the band
+  leaves (validator mirrors). The renderer clips the band by the baked
+  spring's progress over the window (`inset` clip, left-to-right),
+  riding inside the doc div so the draw tracks the zoom. check_render
+  section D is two-sided: EARLY in the draw, the not-yet-drawn right
+  end of the band rect must still be COLD (warmth Δ < 6.0); AFTER the
+  draw, the full rect must be WARM (Δ ≥ 6.0) — with the band-rect
+  reconstruction retimed to the landing clock.
+
+Data: `patch_pilot06.py` widens the eight band shots' draw windows by
+one rule (from = the spoken lines' start; to = min(bandOut − holdNeed,
+cueEnd − 0.3), floored at from + 0.8). NO other data changes — the new
+layout places all ten DocPage shots inside the floors with the existing
+crops (B6_C2's viewScale recovers 0.44 → 0.857).
+
+### Verification on the -06 file (all on the delivered artifacts)
+
+- docpage_readability GREEN: B1_C1 start 94.0%W, land 2.50 s, hold
+  6.36 s ≥ 1.60; B6_C2 start 36.2%W/77.2%H, land 1.94 s, hold 1.20 s =
+  need, end 72.5%W/154.4%H; every other DocPage shot likewise inside
+  the floors with holds ≥ need. The same tool on -05 stays RED (above),
+  and the -06 check_render run against the -05 artifacts FAILS with 23
+  findings (missing land_s / draw windows, end states too small) — the
+  repro property holds at both layers.
+- check_render PASS: highlight proof late Δ +18.4 (B1_C1) / +26.7
+  (B6_C2) ≥ 6.0; early undrawn-zone Δ +1.2 / +0.45 < 6.0 (the band is
+  measurably absent where it has not drawn yet); credit end-state
+  proof mean 38.6/std 34.3 (B1_C1), mean 36.8/std 38.1 (B6_C2);
+  B6_C2's black-screen midpoint mean rose 65.6 → 152.8 (the page fills
+  the frame). Frame inspection confirms both: at ~55% draw the strip
+  stops mid-line on both sampled shots; at the B6_C2 end state the page
+  passes beneath the credit plate and the credit reads cleanly.
+- validate_shotlist PASS (92 shots, 100 cues exactly once, D6 holds
+  incl. land-and-hold mirrors); word_sync_audit PASS (104 words);
+  final_gates PASS (2,405/2,405 frames, A/V parity, zero black ≥1 s,
+  zero silence ≥5 s, −14.63 LUFS, TP −1.11); small_speaker_check PASS
+  (mix REL −13.63 dB vs approved −13.83 ± 1.5 — audio chain untouched,
+  deterministic rebuild of the -05 recipe); negative_tests PASS (new
+  -06 fixtures — too-short shot, too-fast draw — rejected by BOTH
+  layers; the -05 GOOD fixture's band window widened to a legal draw
+  span as part of the fixture update).
+- Goldens: ONLY G-DocPage changed (56.482% of pixels — at frame 150
+  the old golden was mid-flight with the band mid-fade; the new one is
+  landed with the band fully drawn and the page beneath the credit
+  plate); the other 17 are pixel-identical (0.000%). Registry updated.
+- Deliverable: prerelease `test-e6-pilot-samples-20261121-06`
+  (mojeroshd/Studio), SHA-256
+  `4420df0ff87f566cc2d8587f6d5810a06cef7f3e41702e31bb6397a5633f1def`,
+  redownload-verified. NO full render, NO upload.
+
+## Iteration -07 (2026-11-22) — frosted plates, measured zones, three period assets
+
+Owner decisions of 2026-11-22 on the convergent Gemini + ChatGPT cold
+reviews of -06 (two independent reviewers, the same two findings):
+(1) three modern-reading assets clash with the film's period world —
+the stacked-coins photo behind the Oakland counter (flagged in three
+consecutive cold reviews), the Frank Gray strong-box watercolor
+(a clean modern illustration), the broken-glass stock photo;
+(2) the black text plates are heavy and cover the documents. The
+owner FULLY AGREED with both, APPROVED the coordinator's plate
+proposal (shown to him as a before/after picture demo: the plate hugs
+the text lines, is semi-transparent with the background BLURRED
+beneath it, and sits over the emptiest region of the picture), and
+REAFFIRMED word-by-word reveal exactly as it is — reveal mechanics,
+timing and word-sync are untouched in this iteration. A middle-path
+typography demo (fixed plate, phrase chunks) was built at his request
+and NOT adopted; the question is closed.
+
+### Step 0 — inventory (what this fix reuses, extends, drops)
+
+REUSED: the -05 statement-zone system (zones stay data; the choice
+rule is extended, the system is not replaced); the shared `PlateEl`
+component — the frost lands at the manifest->PlateEl seam, one deep
+module changed, no new components (codebase-design); every existing
+plate/credit pixel check in check_render (unchanged floors); the
+pool's identity-audit machinery (reads recorded in pool.json, the
+validator's denylist and video-wide no-repeat rule); the RUNBOOK L348
+Wikimedia sourcing recipe for the new assets.
+SURVEY FINDING that shaped Item 2: of the pool's 114 assets, the only
+unused PASS assets are generated parchment mattes (unusable as
+statement/number backings — mattes throw), an early-20th-century
+vault door (wrong era; an -01 reject class), a dark counter backdrop,
+the rejected red curtain, and the -02-rejected Louisiana $5 note. NO
+unused period coin or box photograph existed — every period coin in
+the pool is already used by another shot and no-repeat is video-wide.
+All three Item-2 replacements were therefore newly sourced.
+DROPPED (sourcing rejects, recorded): the Darien-chest open-strongbox
+photograph (CC BY-SA 2.0) — a modern museum panel is legible ON the
+image ("Kingdom of the Scots / Kings / Medieval / Queens\u2026"),
+contradicting the film's world; the HABS Wells Fargo porch photograph
+(the strong box is paired with a cradle, closed and small); generic
+Commons strongbox results (modern safes).
+
+### Item 1 — the plate treatment (library v1.7)
+
+- **Hug.** Plate padding tightened at the 1080 scale: statement
+  28/20 -> 18/12, caption 24/13 -> 16/9, PhotoCard card 20 -> 14,
+  NumberCard value 34/22 -> 24/14. A plate is now its text plus a
+  fixed margin (e.g. B1_C9's caption plate at 960x540 measures
+  274.71x28.58 over text 258.71x19.58; B1_C5's one-line statement
+  plate 445.52x50.66).
+- **Frost.** `PLATE_BG_FROSTED = rgba(12,13,16,0.80)`; layout marks
+  the statement / caption / card / value plate elements
+  `frosted: true`; `PlateEl` renders them with a backdrop blur scaled
+  to the render height (blur(12px) at 1080, saturate(0.85),
+  brightness(0.94)) — the document or coin ghosts through instead of
+  a solid black slab. The CREDIT plate is deliberately not frosted:
+  its form is frozen and check_render section F depends on its 0.92
+  opacity. Chart plates, the MapShot label plate and the QuoteCard
+  plate are deliberately unchanged in this iteration (sampled scope;
+  recorded as a follow-up alignment, not silently widened).
+- **Measured zones.** New `tools/zone_scan.mjs` lays each statement
+  shot out once per zone through the one layout engine; the pilot's
+  `zone_density07.py` renders the backing as displayed at the camera
+  END state and measures edge density inside each legal zone's plate
+  rect — the emptiest zone wins, ties within 2% keep the current
+  zone. Results (density, lower = emptier): B1_C4 lower->left
+  (17.68 vs 19.50), B1_C5 centre->left (38.15 vs 43.41 — the plate
+  leaves Liberty's face), B1_C6 left->right (14.71 vs 25.32, on the
+  new backing), B1_C7 right kept (13.79, outright emptiest),
+  B1_C10 left->lower (4.84 vs 6.13), B1_C12 centre->left (45.00 vs
+  47.88), B6_C1 lower kept (59.49, outright emptiest), B6_C3
+  right->left (32.61 vs 33.59 — all zones dense on a handwritten
+  note).
+- **Readability did not regress.** Every existing plate/credit pixel
+  check stayed green on the frosted plates with NO per-shot tint
+  strengthening needed: the appearance probe is clean, and the
+  highlight proofs (below) match -06's magnitudes.
+
+### Item 2 — the three assets (identity audit on every one)
+
+- **B6_C6** `bd-b6c6-oakland-count` (modern Canadian quarters) ->
+  `bd-b6c6-gobrecht-dollar`: the REVERSE of the 1836 Gobrecht dollar,
+  cropped from the Smithsonian National Numismatic Collection's own
+  strip (public domain). Read on the crop itself: eagle in flight,
+  UNITED STATES OF AMERICA, ONE DOLLAR, 26 stars (the strip's
+  obverse reads 1836, C. GOBRECHT F.). The Oakland counter now counts
+  $0 -> $5,000 over a genuine 1836 US dollar.
+- **B1_C7** `ps-b1c7-strong-box` (the watercolor) ->
+  `ps-b1c7-habs-strongbox-open`: HABS photograph NJ,3-MOUHO,10-4
+  (1937, public domain) — an iron bank strong box standing OPEN, its
+  pierced inner lid raised, a bound ledger leaning against it; the
+  caption printed ON the photograph reads "Strong Box in which the
+  Securities of the Bank were formerly kept."
+- **B1_C9** `ps-b1c9-window-glass` (modern stock) -> a DOCUMENT-LED
+  treatment: the shot becomes a DocPage on the commissioners'
+  report's own p.321 (new pool id `doc-b1c9-felch-p321`; Michigan
+  Historical Collections vol. 2) — the page that itself reports "the
+  substratum was window-glass broken in small pieces". The lines were
+  located by OCR on the page image (page fractions x 0.029-0.886,
+  y 0.104-0.155); crop y 0.055-0.205; band = focus centred in the
+  crop (centre 0.500/0.496 against the 0.06 tolerance); caption
+  "THE LAST \u2014 WINDOW GLASS"; band draws 0.30-3.44s across the
+  spoken sentence; readability: start 94.0%W, z 1.5, land 2.50s,
+  hold 2.54s >= 1.60s need.
+- **Forced consequence, recorded:** p.321 was B1_C6's statement
+  backing and a page may not repeat, so B1_C6 moved to the companion
+  HABS photograph of the SAME strong box, CLOSED (NJ,3-MOUHO,10-3).
+  The sampled sequence now runs: skin of silver -> the closed box ->
+  the boxes opened -> the report page itself. No escalation was
+  needed for any of the three items.
+
+### Frozen in this iteration
+
+Audio chain (the -06 solved stems muxed onto the new renders with the
+-06 commands verbatim; REL -13.63 dB on the delivered file,
+-14.63 LUFS, TP -1.11); DocPage zoom/land-and-hold and the drawn
+band (-06); the counter and its hold (-05); word-by-word reveal and
+word-sync (104 words, PASS, unchanged); credits' position and form.
+
+### Gates on the delivered -07 file (all PASS)
+
+validator (92 shots, 100 cues exactly once, 91 unique assets, D6
+holds incl. land-and-hold and draw mirrors); word_sync_audit (104
+words); check_render (361 elements; highlight proofs on THREE sampled
+DocPages — B1_C1 late +17.43 / early undrawn +1.13, B6_C2 +26.82 /
++0.44, B1_C9 +9.46 / -2.10, bounds >= 6.0 / < 6.0; black-screen gate
+all 16 sampled shots; photo motion; credit end-state);
+docpage_readability (all 11 DocPage shots incl. the new B1_C9);
+final_gates (2405/2405 frames, 80.20s, 0 silence / 0 black events);
+small_speaker_check (REL -13.63 dB); negative_tests. Goldens: 5
+regenerated for Item 1 (G-KineticStatement 3.886%, G-PhotoCard
+4.303%, G-NumberCard 3.951%, G-DocPage 1.639%, G-PhotoFull 1.448%),
+13 pixel-identical; registry updated, self-check PASS. Contact sheets
+for all 16 sampled shots + before/after diff sheets for every changed
+shot in `sheets07/`, viewed by the coordinator. Deliverable:
+prerelease `test-e6-pilot-samples-20261121-07`, SHA-256
+`b2afadb31a07d3048f005af45b4f43f7d103854a8dac5076ee7a80efc78100e8`,
+redownload-verified. No full render, no upload, no merge.
+
+
+## Grade test (2026-11-22) — the image-layer grade, three ways, owner's pick pending
+
+The owner asked why the film has no old-film / black-and-white look,
+then refined the question himself: any period grade applies ONLY to
+the image layer (photos, documents, maps) — the charts and the
+channel's own gold-on-black typography stay crisp. One combined
+comparison file: Segment A of the -07 samples (B1_C1–B1_C4, 627
+frames, 20.90 s) rendered three times, audio stream-copied identical
+from `audio07/SegA.mp4`, a small gold-on-dark corner badge "1"/"2"/"3"
+per variant, concatenated with the -07 recipe. The library is
+UNCHANGED (still v1.7); the variants were built in three disposable
+copies of the pilot project.
+
+- **V1 CONTROL** — the -07 look exactly (untouched copy; its frozen
+  check_render numbers reproduce -07's: B1_C1 highlight late +17.34
+  vs +17.43 delivered, credit end-state std identical).
+- **V2 FULL BLACK-AND-WHITE** (the owner's original proposal, as
+  proposed) — at the template seam: `GRADE_FILTER` swapped to
+  `grayscale(1) contrast(1.06) brightness(0.97)` in the copy's
+  theme.ts only. The literal `brightness(0.97)` is load-bearing:
+  PhotoBg dimming string-matches it out of GRADE_FILTER.
+- **V3 WARM UNIFIED** (the Duck-vetted recipe, `new_16.md`) — CSS
+  cannot express point remaps, split-tone endpoints or grain, so the
+  four Segment-A assets were PRE-BAKED (saturation retention around
+  luminance first — document 0.85, coin 0.40, photographs 0.25 — then
+  per-channel endpoints black (14,11,8) / white (235,228,216), the
+  endpoints themselves being the brown-black/cream split-tone, then
+  monochrome Gaussian grain, σ document 1.5 / coin 4.0 / photos 5.0)
+  and the copy's theme filter neutralized to `contrast(1.02)
+  brightness(0.97)` so the standing sepia grade does not
+  double-process the bake. Measured at asset level: black points
+  lifted +6.9…+10.9, white points capped −17.9…−22.0; saturation
+  document 0.2526→0.2704 (the warm endpoints tint a near-neutral page;
+  the document is the lightest-touch class by design), coin
+  0.2597→0.1979, photographs 0.2746→0.1722 and 0.4439→0.2373.
+  Disclosed deviation: the pilot's segment-level Grade wrapper
+  (vignette + fine grain over the whole frame) is part of the -07
+  baseline and is identical in all three variants, so V3's vignette
+  is the wrapper's and its medium grain rides on top of the wrapper's
+  fine grain; changing the wrapper would have graded/differed the
+  graphics and confounded the comparison.
+
+**Proof (lesson L374 holds the method).** (a) Graphics untouched:
+lossless Remotion stills at frame 620 — statement-glyph interiors
+pixel-IDENTICAL between variants (0 differing pixels of 1,398, both
+pairs); the DocPage matte at frame 2 differs by mean ≤0.35 / max ≤4
+(the re-encode floor; same-content control V1-vs-delivered-07: 0.053 /
+3). Credit-plate and frosted-plate surfaces differ only by their
+designed alpha leak of the image beneath (pre-encode means 1.37/0.81
+and 2.35/1.57). Encoded-frame glyph diffs (~4.5 mean) are h264 block
+noise, proven by the stills — never adjudicate graphics identity from
+encoded frames. (b) Frame saturation: photographs/kinetic V1
+0.289–0.397 → V2 ≈0.0001 → V3 0.208–0.240 (clearly between); document
+region (sampled at frame 15, before the band's 0.64 s reveal —
+otherwise the gold band contaminates the sample) V1 0.2577, V2
+0.0000, V3 0.2681. (c) B1_C1 highlight on V3: late +18.06 (floor 6.0;
+control +17.34), early undrawn +1.52 (< 6.0) — no regression. (d)
+627 frames / 20.90 s per variant; combined 1,881 frames / 62.70 s;
+audio MD5 identical across variants (stream copy).
+
+Deliverable: prerelease `test-e6-grade-test-20261122-01`,
+`e6-grade-test.mp4`, SHA-256
+`79bee5a6d0e81d8d692bbb130bb8b9ded2af72ae8e803925fa2525e28f245f8f`,
+redownload-verified. TEST FILE ONLY — no full render, no upload, no
+merge. The winning grade is adopted only on the owner's pick, as a
+template/asset-treatment rule in its own iteration.
+
+
+## Iteration -08 (2026-11-22) — grade 3 adopted (library v1.8), 1878 header, segment-head fade, counter label
+
+Four items: the -07 cold-review triage the owner agreed to (the
+1878 reprint header on the glass page; the segment-join dark dip;
+the closing counter's unclear figures) and the grade decision of
+2026-11-22 — the owner, torn between the grade test's V2 (full B&W)
+and V3 (warm unified), asked the other AIs; Duck, ChatGPT and Gemini
+ALL picked V3, the coordinator concurred, and the owner confirmed.
+
+### Item 1 — the grade, adopted at the test's own seam (library v1.8)
+
+The grade test's V3 design becomes the library's image-layer grade:
+the bake moves from the test's one-off script into
+`tools/bake_grade.py`, driven by the `grade` block of
+`src/limits.json` (the single source of truth), and `GRADE_FILTER`
+is neutralized to the test's exact form (`contrast(1.02)
+brightness(0.97)` — the `brightness(0.97)` literal stays
+load-bearing for PhotoBg dimming). The bake applies at asset-prep
+time to the image layer only; graphics, charts and typography never
+pass through it. Calibration conditions from the three verdicts are
+folded into the recipe: shared endpoints black (20,16,12) —
+luminance ≈6.6% (Duck: lift 6–8%, never ≥12%; ChatGPT: the test
+bake's deepest shadows went muddy, lift slightly) — and white
+(242,236,226), luminance ≈92.9% (Duck: cream ceiling 92–94%);
+documents and maps are the lightest classes (retention 0.90/0.85,
+near-neutral endpoints (16,15,14)/(238,236,232) — Duck: documents
+least-treated), coins keep metal warmth (0.40), photographs the
+strongest treatment (0.25); grain σ per class as the test. Measured
+effect of the document fix: the Felch page's saturation now FALLS
+under the bake (0.2526→0.2223; the test's warm endpoints had RAISED
+it to 0.2704, the tint the test disclosed). Proofs (L374 method,
+lossless stills): statement-glyph interiors at SegA frame 580 — 0
+differing pixels of 1,003 between the -07 (V1) still and the -08
+still; the two goldens with no image backing (EndCard, QuoteCard)
+are pixel-identical to v1.7's. Highlight on the graded B1_C1 page:
+late +18.14 (the grade test's own V3 proof was +18.06) — no
+regression. Goldens: 16 regenerated, each a designed change (the
+adopted grade on that template's image backing; the chart goldens'
+diffs are their photo backings only — chart graphics are ungraded
+by construction), 2 pixel-identical; registry updated, self-check
+PASS.
+
+### Item 2 — B1_C9: the 1878 running head is out of the frame
+
+Red repro (OCR on the page image): the running head "ANNUAL
+MEETING OF 1878." sits at page y 0.058–0.073 with its rule at
+~0.088; the -07 crop started at y0 0.055, so the head was inside
+both the start view and the zoom path. The original 1838 printing
+was not fetchable in usable form in this run; the brief's fallback
+was taken. Data fix: crop y 0.095–0.198 (below head and rule), and
+the band/focus narrowed to the ONE spoken line — the locked
+narration's words ("window glass, broken into small pieces") live
+only on the page's third line (y 0.1378–0.1552); the -07 three-line
+band over-covered, against the highlight rule — centred in the
+crop per the -05 centre rule. The credit now names the page
+honestly: "Pioneer Society of Michigan · 1878 reprint of the 1838
+report · Public domain", and the pool record carries the full
+identity read. Two honest failures on the way are recorded in
+`patch_pilot08.py`: an uncentred crop and the 4-word counter label
+threw in the validator; a centred 3-line strip passed the
+validator but the draw-on proof's surround strips fell off the
+thin page onto the black matte (frame 298 of that render proves
+the band itself drew on correctly) — the 1-line band restores
+paper surround (early proof +0.23) and is the rule-correct scope.
+Frame proof: the B1_C9 start frame shows no head and no "1878"
+(OCR search clean). Readability: start 94.0%W, z 1.50, land
+2.50 s, hold 2.54 s ≥ 1.60 s need.
+
+### Item 3 — the segment-head fade no longer dips mid-caption
+
+Red repro on the -07 file: frame 627 — the SegA→SegB join at
+20.90 s — is PURE BLACK (mean luma 0.0), ramping over 10 frames
+while B1_C5's first words are already revealing; the same at the
+SegC join (48.17 s). Cause: the pilot Grade wrapper's
+fade-from-black fired at every segment head. (The "~23.5 s" in the
+review notes was an earlier conflation with the B1_C5→B1_C6 cut;
+the measured defect is at the joins.) Fix: the fade is the film's
+opening, not an internal transition — segment data now flags
+`fadeIn` only on the first segment and the wrapper honours it.
+Proof on the -08 file: join frame 627 luma 66.0 (a clean cut from
+54.8), SegC join frame 94.5 — no black frame, no ramp.
+
+### Item 4 — the counter says what the number is
+
+B6_C6's label "PAID IN — AGAIN" → "IN THREE PAYMENTS": the locked
+narration is "Five thousand borrowed dollars were paid in three
+separate times" — one $5,000 total, paid in three times; the
+count-up is the three pay-ins accumulating to it. The first choice
+("PAID IN THREE TIMES", 4 words) failed the final-value hold in
+the validator (1.6 s D6 need vs 1.38 s after the last anchor; the
+narration-tied anchors do not move); the 3-word label meets the
+floor with the same meaning.
+
+### Frozen in this iteration
+
+Audio chain (the -06 solved stems muxed verbatim; delivered REL
+−13.63 dB, −14.63 LUFS, TP −1.11 — inside the −13.83 ± 1.5
+ratchet); word-by-word reveal and word-sync (104 words PASS);
+frosted plates and measured zones (-07); DocPage land-and-hold
+(-06).
+
+### Gates on the delivered -08 file (all PASS)
+
+validator (92 shots, 100 cues exactly once, 91 unique assets, D6
+holds incl. land-and-hold and draw mirrors); word_sync_audit (104
+words); check_render (361 elements; highlight proofs B1_C1
++18.14/+0.24, B1_C9 +18.13/+0.23, B6_C2 +23.51/−0.09);
+docpage_readability (all 11 DocPage shots); final_gates (2405/2405
+frames, 80.20 s, 0 silence / 0 black events, −14.63 LUFS, TP
+−1.11); small_speaker_check (mix REL −13.63 dB); negative_tests;
+golden_diff self-check. Contact sheets for all 16 sampled shots +
+before/after diff sheets in `sheets08/`. Deliverable: prerelease
+`test-e6-pilot-samples-20261121-08`, SHA-256
+`1915647eb34d578171483ef91aa9dc42317d12589ca0f20a4c303bb98d8c6b90`,
+redownload-verified. Cold reviews (Gemini web + ChatGPT web) are
+run by the coordinator via the browser route and appended to the
+scene-sample record; the last Gemini API budget unit stays in
+reserve for the full render. No upload, no merge.
+
+
+## Full render (2026-11-22) — E6 completed on library v1.9
+
+The owner's completion order («اپیزود ۶ رو تکمیل کنیم بعد پروندش رو
+ببندیم») extended the -08 run: all 92 frozen shots at 1920×1080,
+16,552 frames, the sealed flat master (551.72 s, SHA 7824585b…),
+audio = the approved recipe across the whole episode (one EBB
+excerpt at the E5 offset, bed self-leveling, one constant solved
+gain, one-bus loudnorm, closed-loop REL solve). Delivered file:
+REL −14.21 dB (Δ −0.38 vs the −13.83 baseline, inside the 1.5 dB
+ratchet), −14.67 LUFS, TP −1.14.
+
+**Two gate catches at full-episode scope (library v1.9).** The
+samples never exercised them; the full shot list did.
+(1) *The default backdrop camera failed the library's own motion
+floor.* check_render's photo-motion gate (path ≥ 0.14, travel
+≥ 0.10) failed on 35 PhotoFull/PhotoCard shots — every one a
+DEFAULT-camera shot (the -05 seed drift 1.05↔1.12, travel 0.07);
+every sampled shot had carried a props.camera override, hiding
+the contradiction through -08. Fix in `layout.mjs cameraFor`:
+default raised to 1.04↔1.20, tx ∓1.2 (travel 0.16, path 0.184).
+All 16 image-backed goldens regenerated as designed changes
+(EndCard/QuoteCard pixel-identical control); the -08 samples are
+unaffected (no default-camera shot is sampled).
+(2) *Band-less DocPages need a declaration, not an assumption.*
+B2_C9 (statute title page) and B8_C1 (commissioners' report page)
+are document-as-evidence shots: the narration names the document
+but quotes no line, so a band would highlight unspoken lines.
+check_render's highlight proof assumed every DocPage carries a
+band. The data now declares `props.band_none` with the reason;
+the validator requires the declaration on any band-less DocPage
+and the checker honours it — an UNDECLARED absence still fails,
+so a silently dropped band (the -04 defect) stays impossible.
+
+**Counter three-cycle note (from the -07 reviews):** the Oakland
+count keeps the -08 treatment — label "IN THREE PAYMENTS", one
+continuous count to $5,000. Three discrete payment events would
+need either stepped holds (the owner's counter ruling: stepped
+reads as broken) or per-payment amounts the record does not give
+(only the $5,000 total and "three separate times" are documented;
+the anchor values are interpolation points, not installments).
+Inventing installment amounts would break the claims discipline.
+
+**Render engineering (recorded for the next full render):** the
+pool holds scans up to 268 MP; Chromium tab memory OOM-killed the
+first chunked render, and the bake itself needed strip-wise
+processing (v1.8 tool fix). Baked render copies are capped at
+4096 px wide in prep (still >2× oversampling at 1080p, >1:1 at a
+2× zoom) and chunks render at --concurrency=2. check_render's
+pixel probe runs against per-shot clips cut from the chunks (the
+naive whole-file probe is O(n²) seeks, and its PNG temp dir must
+sit on workspace storage via TMPDIR — the 512 MB /tmp tmpfs fills
+and ffmpeg writes fail).
+
+**Gates on the delivered file (ALL PASS):** validator (92 shots,
+100 cues exactly once, band_none declarations in force);
+final_gates 16552/16552 frames, 0 silence / 0 black events,
+−14.67 LUFS, TP −1.14; check_render PASS (361 elements probed,
+highlight proofs on the 9 banded DocPages, 2 declared band_none
+skips, photo-motion floor met on all 39 photo shots);
+docpage_readability PASS (all 11 DocPage shots); word_sync PASS
+(104 words, 10 words-mode shots); small_speaker PASS (mix REL
+−14.21 dB); negative_tests PASS; golden_diff self-check PASS.
+Contact sheets for all 92 shots + a before/after diff sheet
+against the -08 samples in `sheets-full/`. captions.srt: 100
+events from the locked text + master timings.
+
+**Cold review:** the Gemini API video pass was attempted twice on
+the final file and failed provider-side both times (HTTP 503,
+then a dropped connection; the tool's ledger shows
+used_requests 0 — the last budget unit is UNspent, E6 stays at
+3/4). The web cold reviews (Gemini web + ChatGPT web) run through
+the coordinator's browser route on this exact file (SHA below);
+the episode-state full_render record is sealed with its
+`cold_review` field (D13/F7 gate) once those verdicts and their
+triage exist.
+
+**Deliverables:** prerelease `test-e6-full-candidate-20261122-01`
+(`e6-full.mp4` SHA-256
+`2d18936c1405a83488243960a9ddf3f2f1bcd0f35c3a64e776df8b311e27ec4a`,
+redownload-verified; captions.srt SHA-256
+`141d6480221a05ee7efccee878956feafa730d67376208938f096decf385c02a`).
+Per the owner's 2026-11-22 delivery rule, the viewing copy is a
+PRIVATE YouTube upload: video `HiRxLd_L3ZE` (Time And Ledger,
+channels.list verified before upload), ★ title set, package
+description set, NO publishAt, NO thumbnail, NO captions —
+read-back verified private with publishAt absent. Scheduling,
+thumbnail and captions happen only after the owner's acceptance
+of the private video. No merge to main in this run.
+
+
 ## STAGE_RULES triage appendix
 
 Each of the 44 rules of docs/STAGE_RULES.md, classified for this
