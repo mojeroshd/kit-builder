@@ -1,0 +1,145 @@
+---
+name: channel-taste
+description: Use when making or checking a visual decision for a Time And Ledger episode — typography, text plates, credits, number cards, document shots, highlights, grade, image selection, or thumbnails — and before delivering any visual sample, as the pre-delivery checklist of the owner's settled rulings.
+---
+
+# Channel Taste — the owner's settled visual rulings, as a pre-delivery checklist
+
+> Written for this toolchain, 2026-11-22, from the owner's settled rulings and the recorded production practice; no upstream.
+
+## How to use this skill
+
+These are **stable principles**, stated as the questions to ask before any visual
+delivery. They encode the owner's settled rulings so a delivery can be checked
+against them without re-deriving them each time.
+
+- **Living sources:** the principles point to where the binding detail lives —
+  the kit's `docs/FROZEN_FORMAT_V1.md` and the owner's rulings as recorded in
+  MEMORY. Read those for the current form of a ruling; this checklist carries the
+  principle, not a copy of the detail.
+- **No hardcoded numbers here.** Ratios and thresholds drift as the format is
+  tuned, so they are **not** written into this skill. They live in the Frozen
+  Format `limits.json`, which is their single source.
+- **Precedence:** where a ruling here and the Frozen Format doc disagree, the
+  **Frozen Format doc and `limits.json` govern the numbers** and **this checklist
+  governs the questions to ask**. A disagreement is reported, not silently
+  resolved in favour of this file.
+
+Run every item below against the delivered file before delivery. An item that
+fails is fixed in the work, not argued away.
+
+## Typography — word-by-word reveal
+
+- [ ] Is the typography revealed **word by word, at the spoken onsets** — each
+      word appearing as it is spoken?
+- This is a **CLOSED question**. The owner heard the alternatives and settled it.
+  Do not reopen it, and do not propose alternatives (grouped reveals, full-sentence
+  reveals) in a delivery, a brief, or a review triage.
+
+## Text plates — hug, frosted, emptiest zone
+
+- [ ] Does each text plate **hug the text** — no oversized boxes, no dead padding?
+- [ ] Is the plate **frosted, so the backing ghosts through** it, rather than an
+      opaque block?
+- [ ] Is the plate placed on the **measured emptiest zone** of the picture — the
+      zone actually measured as emptiest, not the zone that merely looked empty?
+
+## Credits — bottom-left, vertical gold bar, unfrosted plate
+
+- [ ] Is every credit **bottom-left**?
+- [ ] Does it carry a **vertical gold bar at the credit's left**?
+- [ ] Does it sit on an **unfrosted** plate? (The frosted-plate rule above is for
+      narration text plates; credits are the stated exception.)
+
+## Number cards — truly count, land on time, hold
+
+- [ ] Does the number **truly count continuously** — rolling through the values —
+      rather than stepping between a few static values?
+- [ ] Does the count **land on time**, starting and finishing with its spoken
+      moment?
+- [ ] Does the **final value hold for its reading time** — long enough to be read —
+      instead of vanishing or cutting away the instant it lands?
+
+## DocPage zooms — visible push-in, centre, readable throughout
+
+- [ ] Is the zoom **visibly a push-in of about 1.6–2×** — a real zoom the viewer
+      can see, not a token scale change? (The binding figures live in
+      `limits.json`; the principle is that the zoom must read as a zoom.)
+- [ ] Does the shot **start at a readable size** — never unreadably small?
+- [ ] Does the zoom **land on the document's centre** — not drifted toward a focus
+      paragraph or pushed aside to clear another element?
+- [ ] Does it **hold at the final size for the spoken lines' reading time**, so the
+      lines can actually be read before the shot ends?
+
+## Highlights — draw on, exactly the spoken lines, body text only
+
+- [ ] Does each highlight **draw on progressively across the line**, like a marker
+      stroke, as the line is spoken — never popping in as a full rectangle?
+- [ ] Does it cover **exactly the lines the narration refers to at that moment** —
+      no more, no fewer?
+- [ ] Is it on **body text only — never page furniture** (running heads, headers,
+      folios, reprint banners)?
+
+## Shot backing — no black-screen shots
+
+- [ ] Does **every shot carry a real visual backing** (photo, document, map —
+      treated for text where text sits on it)?
+- [ ] Is there **no text-only shot on a near-black matte**? A text-only matte reads
+      to the owner as a black screen, whatever it was designed as.
+
+## The series grade — warm unified, image layer only
+
+- [ ] Is the grade the **warm unified grade (grade 3)** — the owner's pick from the
+      eye test — and is it applied to the **image layer only**?
+- [ ] Do **charts and the gold-on-black typography stay crisp**, outside the grade?
+- [ ] Are the grade's calibration conditions held?
+  - Deepest shadows **lifted slightly**, never crushed to black.
+  - **Documents near-neutral, with the lightest touch** of the grade.
+  - **Gold never bare on cream.**
+  - **Never warmer or more saturated than the approved test.** The approved test
+    is the ceiling; a grade that exceeds it fails, however good it looks alone.
+- A grade fixes colour mismatch. It never excuses a wrong-looking object — that is
+  an identity problem (next item), not a grade problem.
+
+## Image identity — read every image before use
+
+- [ ] Has every image been **identity-read before use**: issuer / subject / date
+      **as printed on the image itself**?
+- [ ] Does that read include **page furniture** (running heads, headers, dates
+      printed on the page) and the **credit text** that will appear on screen?
+- An image whose own printed text contradicts the narration line it illustrates —
+  or belongs to another era, issuer, or subject — is rejected before use, not
+  explained after delivery.
+
+## Thumbnails — dramatic scenes, owner's first, exact size
+
+- [ ] Is the thumbnail a **dramatic AI-generated scene** (faces, story moment,
+      motion) rather than a plain document / photo composite?
+- [ ] Is it **the owner's own creation first**? Agent-generated thumbnails are
+      **only the fallback** for when the owner is unavailable or has provided
+      none.
+- [ ] Has the chosen image been **polished to exactly 1280×720**, with crisp text?
+- [ ] If an image has a defect the owner can re-render, has he been **told
+      explicitly** so he can re-render that same image — never silently accepted,
+      substituted, or worked around?
+
+## Sound — judged with every visual delivery
+
+Included because a "visual" delivery is judged with sound on:
+
+- [ ] Is the sound **narration + the approved music recipe only**?
+- [ ] Is there **no sound effect** anywhere in the sample? SFX are removed.
+- [ ] Is the **horn motif absent**? It is banned forever, not merely unused.
+
+## Verification
+
+This checklist was applied correctly when:
+
+- [ ] Every item above was checked on the delivered file, not on the design or the
+      render settings
+- [ ] No number in this skill was relied on — every ratio or threshold was read
+      from the Frozen Format `limits.json`
+- [ ] Any disagreement between this checklist and `docs/FROZEN_FORMAT_V1.md` was
+      reported, with the Frozen Format doc governing the numbers
+- [ ] No closed question (word-by-word typography above all) was reopened or
+      offered as an alternative
