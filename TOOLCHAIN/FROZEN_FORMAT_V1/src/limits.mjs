@@ -183,7 +183,7 @@ export const LIMITS = {
    "value_max_chars": 10
   }
  },
- "version": "1.8",
+ "version": "1.9",
  "gates": {
   "first_reveal_max_offset_s": 0.5,
   "count_min_window_s": 1.2,
