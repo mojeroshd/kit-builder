@@ -1447,3 +1447,41 @@ request and NOT adopted; the typography question is closed).
   branch is not merged. Cold reviews of -08 run through the
   coordinator's browser routes; the last Gemini API unit is
   reserved for the full render.
+
+## 2026-11-22 — E6 full render delivered (library v1.9); private YouTube viewing copy
+
+- **Completion order executed.** On the owner's order («اپیزود ۶ رو
+  تکمیل کنیم بعد پروندش رو ببندیم»), E6 was rendered in full on the
+  Frozen Format: 92 shots, 1920×1080, 16,552 frames, the sealed
+  flat master; the approved music recipe across the whole episode
+  (delivered REL −14.21 dB, Δ −0.38 inside the 1.5 dB ratchet;
+  −14.67 LUFS; TP −1.14). All final-file gates PASS (method doc,
+  full-render section).
+- **Library v1.9 — two full-scope gate catches.** (1) The default
+  backdrop camera (travel 0.07) sat below the library's own -05
+  photo-motion floor (0.10) and failed on 35 shots at full-episode
+  scope; the default is now 1.04↔1.20 (travel 0.16). (2) A
+  document-as-evidence DocPage (narration names the document,
+  quotes no line) declares `props.band_none` with its reason —
+  validator-required, checker-honoured; an undeclared missing
+  band still fails closed.
+- **Counter three-cycle:** the -08 treatment stands (label "IN
+  THREE PAYMENTS", one continuous count). Discrete payment events
+  would need stepped holds (rejected by the owner's counter
+  ruling) or per-payment amounts the record does not contain.
+- **Delivery per the owner's 2026-11-22 rule:** full videos the
+  owner must watch are delivered as PRIVATE YouTube uploads.
+  E6: video `HiRxLd_L3ZE` on Time And Ledger (channels.list
+  verified first), ★ title + package description, NO publishAt,
+  NO thumbnail, NO captions — read-back verified. The rendered
+  file + captions.srt are also kept in prerelease
+  `test-e6-full-candidate-20261122-01` (SHA-256 2d18936c…c4a,
+  redownload-verified). Scheduling/thumbnail/captions happen only
+  after the owner's acceptance of the private video.
+- **Cold review state:** the Gemini API video pass failed
+  provider-side twice on the final file (503, then a dropped
+  connection; 0 budget requests consumed — E6 remains 3/4). The
+  web cold reviews run through the coordinator on the exact
+  delivered file; the full_render episode-state record is sealed
+  with its `cold_review` field (D13/F7) from those verdicts.
+  The pilot branch is not merged in this run.

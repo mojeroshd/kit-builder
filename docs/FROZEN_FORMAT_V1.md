@@ -1126,6 +1126,96 @@ scene-sample record; the last Gemini API budget unit stays in
 reserve for the full render. No upload, no merge.
 
 
+## Full render (2026-11-22) — E6 completed on library v1.9
+
+The owner's completion order («اپیزود ۶ رو تکمیل کنیم بعد پروندش رو
+ببندیم») extended the -08 run: all 92 frozen shots at 1920×1080,
+16,552 frames, the sealed flat master (551.72 s, SHA 7824585b…),
+audio = the approved recipe across the whole episode (one EBB
+excerpt at the E5 offset, bed self-leveling, one constant solved
+gain, one-bus loudnorm, closed-loop REL solve). Delivered file:
+REL −14.21 dB (Δ −0.38 vs the −13.83 baseline, inside the 1.5 dB
+ratchet), −14.67 LUFS, TP −1.14.
+
+**Two gate catches at full-episode scope (library v1.9).** The
+samples never exercised them; the full shot list did.
+(1) *The default backdrop camera failed the library's own motion
+floor.* check_render's photo-motion gate (path ≥ 0.14, travel
+≥ 0.10) failed on 35 PhotoFull/PhotoCard shots — every one a
+DEFAULT-camera shot (the -05 seed drift 1.05↔1.12, travel 0.07);
+every sampled shot had carried a props.camera override, hiding
+the contradiction through -08. Fix in `layout.mjs cameraFor`:
+default raised to 1.04↔1.20, tx ∓1.2 (travel 0.16, path 0.184).
+All 16 image-backed goldens regenerated as designed changes
+(EndCard/QuoteCard pixel-identical control); the -08 samples are
+unaffected (no default-camera shot is sampled).
+(2) *Band-less DocPages need a declaration, not an assumption.*
+B2_C9 (statute title page) and B8_C1 (commissioners' report page)
+are document-as-evidence shots: the narration names the document
+but quotes no line, so a band would highlight unspoken lines.
+check_render's highlight proof assumed every DocPage carries a
+band. The data now declares `props.band_none` with the reason;
+the validator requires the declaration on any band-less DocPage
+and the checker honours it — an UNDECLARED absence still fails,
+so a silently dropped band (the -04 defect) stays impossible.
+
+**Counter three-cycle note (from the -07 reviews):** the Oakland
+count keeps the -08 treatment — label "IN THREE PAYMENTS", one
+continuous count to $5,000. Three discrete payment events would
+need either stepped holds (the owner's counter ruling: stepped
+reads as broken) or per-payment amounts the record does not give
+(only the $5,000 total and "three separate times" are documented;
+the anchor values are interpolation points, not installments).
+Inventing installment amounts would break the claims discipline.
+
+**Render engineering (recorded for the next full render):** the
+pool holds scans up to 268 MP; Chromium tab memory OOM-killed the
+first chunked render, and the bake itself needed strip-wise
+processing (v1.8 tool fix). Baked render copies are capped at
+4096 px wide in prep (still >2× oversampling at 1080p, >1:1 at a
+2× zoom) and chunks render at --concurrency=2. check_render's
+pixel probe runs against per-shot clips cut from the chunks (the
+naive whole-file probe is O(n²) seeks, and its PNG temp dir must
+sit on workspace storage via TMPDIR — the 512 MB /tmp tmpfs fills
+and ffmpeg writes fail).
+
+**Gates on the delivered file (ALL PASS):** validator (92 shots,
+100 cues exactly once, band_none declarations in force);
+final_gates 16552/16552 frames, 0 silence / 0 black events,
+−14.67 LUFS, TP −1.14; check_render PASS (361 elements probed,
+highlight proofs on the 9 banded DocPages, 2 declared band_none
+skips, photo-motion floor met on all 39 photo shots);
+docpage_readability PASS (all 11 DocPage shots); word_sync PASS
+(104 words, 10 words-mode shots); small_speaker PASS (mix REL
+−14.21 dB); negative_tests PASS; golden_diff self-check PASS.
+Contact sheets for all 92 shots + a before/after diff sheet
+against the -08 samples in `sheets-full/`. captions.srt: 100
+events from the locked text + master timings.
+
+**Cold review:** the Gemini API video pass was attempted twice on
+the final file and failed provider-side both times (HTTP 503,
+then a dropped connection; the tool's ledger shows
+used_requests 0 — the last budget unit is UNspent, E6 stays at
+3/4). The web cold reviews (Gemini web + ChatGPT web) run through
+the coordinator's browser route on this exact file (SHA below);
+the episode-state full_render record is sealed with its
+`cold_review` field (D13/F7 gate) once those verdicts and their
+triage exist.
+
+**Deliverables:** prerelease `test-e6-full-candidate-20261122-01`
+(`e6-full.mp4` SHA-256
+`2d18936c1405a83488243960a9ddf3f2f1bcd0f35c3a64e776df8b311e27ec4a`,
+redownload-verified; captions.srt SHA-256
+`141d6480221a05ee7efccee878956feafa730d67376208938f096decf385c02a`).
+Per the owner's 2026-11-22 delivery rule, the viewing copy is a
+PRIVATE YouTube upload: video `HiRxLd_L3ZE` (Time And Ledger,
+channels.list verified before upload), ★ title set, package
+description set, NO publishAt, NO thumbnail, NO captions —
+read-back verified private with publishAt absent. Scheduling,
+thumbnail and captions happen only after the owner's acceptance
+of the private video. No merge to main in this run.
+
+
 ## STAGE_RULES triage appendix
 
 Each of the 44 rules of docs/STAGE_RULES.md, classified for this
