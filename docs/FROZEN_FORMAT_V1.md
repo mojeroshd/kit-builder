@@ -938,6 +938,74 @@ prerelease `test-e6-pilot-samples-20261121-07`, SHA-256
 redownload-verified. No full render, no upload, no merge.
 
 
+## Grade test (2026-11-22) — the image-layer grade, three ways, owner's pick pending
+
+The owner asked why the film has no old-film / black-and-white look,
+then refined the question himself: any period grade applies ONLY to
+the image layer (photos, documents, maps) — the charts and the
+channel's own gold-on-black typography stay crisp. One combined
+comparison file: Segment A of the -07 samples (B1_C1–B1_C4, 627
+frames, 20.90 s) rendered three times, audio stream-copied identical
+from `audio07/SegA.mp4`, a small gold-on-dark corner badge "1"/"2"/"3"
+per variant, concatenated with the -07 recipe. The library is
+UNCHANGED (still v1.7); the variants were built in three disposable
+copies of the pilot project.
+
+- **V1 CONTROL** — the -07 look exactly (untouched copy; its frozen
+  check_render numbers reproduce -07's: B1_C1 highlight late +17.34
+  vs +17.43 delivered, credit end-state std identical).
+- **V2 FULL BLACK-AND-WHITE** (the owner's original proposal, as
+  proposed) — at the template seam: `GRADE_FILTER` swapped to
+  `grayscale(1) contrast(1.06) brightness(0.97)` in the copy's
+  theme.ts only. The literal `brightness(0.97)` is load-bearing:
+  PhotoBg dimming string-matches it out of GRADE_FILTER.
+- **V3 WARM UNIFIED** (the Duck-vetted recipe, `new_16.md`) — CSS
+  cannot express point remaps, split-tone endpoints or grain, so the
+  four Segment-A assets were PRE-BAKED (saturation retention around
+  luminance first — document 0.85, coin 0.40, photographs 0.25 — then
+  per-channel endpoints black (14,11,8) / white (235,228,216), the
+  endpoints themselves being the brown-black/cream split-tone, then
+  monochrome Gaussian grain, σ document 1.5 / coin 4.0 / photos 5.0)
+  and the copy's theme filter neutralized to `contrast(1.02)
+  brightness(0.97)` so the standing sepia grade does not
+  double-process the bake. Measured at asset level: black points
+  lifted +6.9…+10.9, white points capped −17.9…−22.0; saturation
+  document 0.2526→0.2704 (the warm endpoints tint a near-neutral page;
+  the document is the lightest-touch class by design), coin
+  0.2597→0.1979, photographs 0.2746→0.1722 and 0.4439→0.2373.
+  Disclosed deviation: the pilot's segment-level Grade wrapper
+  (vignette + fine grain over the whole frame) is part of the -07
+  baseline and is identical in all three variants, so V3's vignette
+  is the wrapper's and its medium grain rides on top of the wrapper's
+  fine grain; changing the wrapper would have graded/differed the
+  graphics and confounded the comparison.
+
+**Proof (lesson L374 holds the method).** (a) Graphics untouched:
+lossless Remotion stills at frame 620 — statement-glyph interiors
+pixel-IDENTICAL between variants (0 differing pixels of 1,398, both
+pairs); the DocPage matte at frame 2 differs by mean ≤0.35 / max ≤4
+(the re-encode floor; same-content control V1-vs-delivered-07: 0.053 /
+3). Credit-plate and frosted-plate surfaces differ only by their
+designed alpha leak of the image beneath (pre-encode means 1.37/0.81
+and 2.35/1.57). Encoded-frame glyph diffs (~4.5 mean) are h264 block
+noise, proven by the stills — never adjudicate graphics identity from
+encoded frames. (b) Frame saturation: photographs/kinetic V1
+0.289–0.397 → V2 ≈0.0001 → V3 0.208–0.240 (clearly between); document
+region (sampled at frame 15, before the band's 0.64 s reveal —
+otherwise the gold band contaminates the sample) V1 0.2577, V2
+0.0000, V3 0.2681. (c) B1_C1 highlight on V3: late +18.06 (floor 6.0;
+control +17.34), early undrawn +1.52 (< 6.0) — no regression. (d)
+627 frames / 20.90 s per variant; combined 1,881 frames / 62.70 s;
+audio MD5 identical across variants (stream copy).
+
+Deliverable: prerelease `test-e6-grade-test-20261122-01`,
+`e6-grade-test.mp4`, SHA-256
+`79bee5a6d0e81d8d692bbb130bb8b9ded2af72ae8e803925fa2525e28f245f8f`,
+redownload-verified. TEST FILE ONLY — no full render, no upload, no
+merge. The winning grade is adopted only on the owner's pick, as a
+template/asset-treatment rule in its own iteration.
+
+
 ## STAGE_RULES triage appendix
 
 Each of the 44 rules of docs/STAGE_RULES.md, classified for this
