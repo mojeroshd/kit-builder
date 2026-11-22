@@ -1583,6 +1583,57 @@ GitHub web UI. Until one of those happens there is no Actions
 run, no run URL, and no Actions wall clock to report — the
 local simulation above remains the verification of record.
 
+**Live proof (2026-11-22, later still).** The owner granted
+the Actions permission; the permission test passed
+(`gh workflow list` answers) and the proof dispatch ran.
+Three dispatches tell the whole story. Run `45035248333`
+failed in all 7 chunk jobs: the renders themselves
+completed, then the driver's post-render frame-count probe
+crashed — `FileNotFoundError: 'ffprobe'`; the ubuntu-latest
+image ships no ffmpeg, and the local simulation never saw
+it because this VM has ffmpeg installed. Fix (merge
+`2716241`): the render and join jobs apt-install ffmpeg
+right after checkout. Run `45035632051`: all 7 chunks
+passed; the join job then failed immediately —
+`--join-only` exits at startup without the Remotion CLI and
+the join job never ran npm ci (the simulation's join shared
+one filesystem with its chunk jobs, so it never saw that
+either). Fix (merge `2eb48c5`): the join job mirrors the
+render jobs (setup-node + npm ci). Run `45036101034`
+SUCCEEDED end-to-end
+(https://github.com/mojeroshd/kit-builder/actions/runs/45036101034):
+plan 15 s; the 7 chunk jobs in parallel, 59–92 s each
+(setup + ffmpeg install + npm ci + bundle 10–13 s + one
+chunk render 9–29 s + upload); join 2 m 53 s including its
+npm ci, the stream-copy joins (0.1 s each; frame counts
+verified 627/818/960) and check_render — the only gate
+this samples package declares, as its plan.json carries no
+final_gates block — exit 0, CHECK PASS, 121.2 s. Total run
+wall 4 m 48 s. The same work locally: render wall 192.0 s
+through the local pool (the Actions render stage — first
+chunk start to last chunk end — took 93 s of wall for the
+same 7 chunks), joins 0.7 s, check_render 193.1 s;
+≈198 s to finished segments and ≈391 s with the gate,
+against the run's 288 s end-to-end with the gate and every
+job paying full runner setup. Per-chunk render phases on
+the runners (9–29 s) also beat the local per-chunk times
+(18–68 s) two-to-threefold. Output identity: frame counts
+identical (627/818/960), but framemd5 is NOT identical to
+the local driver run — the runner's ffmpeg/x264 build
+quantizes differently from this VM's ffmpeg 8.1.2, so
+decoded frames differ at noise level on textured frames
+(462 of SegA's 627 frame hashes differ; sampled frames
+across all three segments measure mean |Δ| 0.00–1.94,
+p99 ≤ 11, ≤0.11% of pixels >16, several frames
+pixel-identical) — inside the envelope this section
+already records for encoder-quantization differences.
+Framemd5 identity remains the bar within one encoder
+environment (locally it held 627/627 across three
+independent renders and the workflow simulation); across
+environments the bar is frame counts + gates + the
+pixel-noise envelope, and all three hold. The Actions
+route is proven live.
+
 **نوشن timing (tools/time_one_chunk.sh).** A one-command script
 the owner runs in that environment against the same inputs
 package: it renders the first chunk of the first segment with
