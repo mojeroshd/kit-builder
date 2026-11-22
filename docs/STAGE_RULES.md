@@ -63,6 +63,7 @@ it unblocks.
 - X3 — Map every claim and number in the narration to the claim ledger; allow only declared roundings, verified against the precise sourced value. [attestation] Source: docs/DECISIONS.md, 2026-11-19 (declared roundings, option B); TOOLCHAIN/RULES/story_craft.md, sheet item 8.
 - X4 — Bind a duration plan to the actual script; never stretch, pad or speed the narration to hit a duration target. [attestation] Source: TOOLCHAIN/RULES/story_craft.md (adaptive duration, v17).
 - X5 — Verify every verbatim quotation in the narration as an exact substring of its cited source. [attestation] Source: docs/RULES.md [K03] (source quotation for every claim; mechanical form proven in the Episode 6 Stage 1 record).
+- X6 — Follow the locked story format: the narration follows docs/STORY_FORMAT.md — eight sections in order, shares within the flex rule, no section skipped without a row in the Exceptions register. Applies to text locks recorded on or after 2026-11-22. [attestation] Source: docs/STORY_FORMAT.md; docs/DECISIONS.md, 2026-11-22 (story format locked).
 
 ## Voice (state stage: voice)
 

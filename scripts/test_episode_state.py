@@ -192,6 +192,30 @@ class StageRules(EpisodeStateFixture):
             E.record_stage(self.state, 'topic', 'plan.md', 'test',
                            attestations=attest('topic')[:-1])
 
+    def test_rule_adopted_later_does_not_bind_earlier_entries(self):
+        # X6 (the locked story format, docs/STORY_FORMAT.md) was
+        # adopted 2026-11-22: a text_lock entry recorded before that
+        # date verifies without an X6 attestation, and one recorded
+        # earlier that carries it anyway (early compliance) is not
+        # an error either.
+        self.record_all()
+        att = [i for i in attest('text_lock') if i['rule'] != 'X6']
+        E.record_stage(self.state, 'text_lock', 'lock.json', 'test',
+                       '2026-11-21', attestations=att)
+        self.assertEqual(
+            E.stage_rule_errors(E.load(self.state), 'text_lock'), [])
+
+    def test_rule_adopted_later_binds_entries_from_adoption(self):
+        self.record_all()
+        att = [i for i in attest('text_lock') if i['rule'] != 'X6']
+        with self.assertRaisesRegex(ValueError, 'must cover exactly'):
+            E.record_stage(self.state, 'text_lock', 'lock.json', 'test',
+                           '2026-11-22', attestations=att)
+        E.record_stage(self.state, 'text_lock', 'lock.json', 'test',
+                       '2026-11-22', attestations=attest('text_lock'))
+        self.assertEqual(
+            E.stage_rule_errors(E.load(self.state), 'text_lock'), [])
+
     def test_na_attestation_needs_a_reason(self):
         bad = attest('topic', T1={'status': 'na'})
         with self.assertRaisesRegex(ValueError, "'na' without a reason"):
