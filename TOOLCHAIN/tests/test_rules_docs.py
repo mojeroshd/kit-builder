@@ -614,7 +614,7 @@ class RulesDocumentation(unittest.TestCase):
         self.assertIn('TOOLCHAIN/RULES/experience-journal.jsonl', text)
         root_files = {p.name for p in ROOT.iterdir() if p.is_file() and not p.is_symlink()}
         tracked = set(subprocess.check_output(['git', 'ls-files', '-z'], cwd=ROOT).decode().split('\0'))
-        self.assertEqual({'.gitignore', 'DISTRIBUTION.json', 'AGENTS.md', 'README.md', 'PROJECT.md', 'HANDOFF_SPEC.md'}, root_files & tracked)
+        self.assertEqual({'.gitignore', '.gitattributes', 'DISTRIBUTION.json', 'AGENTS.md', 'README.md', 'PROJECT.md', 'HANDOFF_SPEC.md'}, root_files & tracked)
         self.assertIn('docs/LESSONS.md', text)
         archive_hashes = json.loads((ROOT / 'docs/archive/ROOT_FILE_SHA256.json').read_text())
         expected = {'APPROVALS.md','CHANNEL_CONCEPT_EN.txt','CURRENT_STATE.md','KB_PLAYBOOK.md','START.md','START_HERE.md','START_HERE_FA.md','STATUS.md'}

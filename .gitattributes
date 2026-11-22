@@ -1,0 +1,14 @@
+# Byte-compared files (audit round 2, item 12): scripts/append_lesson.py
+# proves lesson appends byte-for-byte against canonical LF output, and
+# the rules-docs suite hashes docs/archive bytes against recorded
+# SHA-256 digests. A checkout with core.autocrlf=true must not rewrite
+# these files' line endings, or those proofs fail on byte comparison
+# alone (reproduced 2026-11-22: an autocrlf checkout of the five
+# append outputs makes test_lesson_append_transaction_and_proof fail
+# with "Existing generated index is out of sync").
+TOOLCHAIN/RULES/experience-journal.jsonl text eol=lf
+docs/LESSONS.md text eol=lf
+TOOLCHAIN/SYSTEM/config/shared/RUNTIME_INPUT_PINS.json text eol=lf
+TOOLCHAIN/SYSTEM/modules.json text eol=lf
+TOOLCHAIN/tests/role-byte-locks.json text eol=lf
+docs/archive/** text eol=lf

@@ -1,0 +1,39 @@
+# Gate suites on push to main (audit round 2, item 11).
+#
+# The pre-push hook (scripts/hooks/pre-push) is a local tripwire:
+# it binds only clones where the bootstrap set core.hooksPath, and
+# --no-verify skips it. This workflow runs the same suites
+# server-side on every push to main, so the guarantee holds for
+# every clone. The hook script itself is invoked for its suites —
+# its command list stays the single source — and CI adds the one
+# suite the round-2 triage named alongside them,
+# TOOLCHAIN/tests/test_rules_docs.py (the hook does not run it;
+# it roughly doubles local push latency).
+#
+# fetch-depth 0 is required: append_lesson.py verify-history walks
+# the full history from its introduction commit, which a shallow
+# checkout cannot see.
+
+name: ci
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  gate-suites:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pre-push gate suites (hook command list)
+        run: sh scripts/hooks/pre-push
+      - name: Rules-docs suite
+        run: python3 -B TOOLCHAIN/tests/test_rules_docs.py

@@ -1701,3 +1701,46 @@ docs/FROZEN_FORMAT_V1.md, "Render speed (2026-11-22)".
   that permission or installs the file via the web UI, the
   route is proven by local simulation only and local rendering
   remains the working route.
+
+## 2026-11-22 — Round-2 audit fix build: inputs hash pin, render-readiness packaging rule, accepted dispatch-ref residual risk
+
+Date: 2026-11-22. Source: the delta audit (round 2) of the
+audit-fix build and the render route; triage at
+~/workspace/studio-work/runtime/repo-review/audit2-20261122-triage.md
+(reports #1–#2; the owner confirmed the third report will not
+arrive). Applied on branch task/audit2-fixes.
+
+- **Inputs are hash-pinned end to end.** The render workflow's
+  dispatch inputs carry the expected SHA-256 of the inputs zip
+  (package_render_inputs.py prints it), and every job verifies
+  the downloaded zip before extraction, failing closed on
+  mismatch. The packager itself now refuses symlinks, traversal
+  asset names and out-of-allowlist zip entries, and the chunk
+  driver never certifies a stale chunk file.
+- **Render-readiness is a packaging rule.** A package whose
+  project cannot render — package.json not declaring
+  @remotion/cli, or no packaged lock installing the `remotion`
+  bin — fails at package time, not on every runner (E1 Actions
+  run 45046116526 burned all 42 chunk jobs on an unprepared
+  first package).
+- **Accepted residual risk: workflow dispatch-ref trust.**
+  workflow_dispatch executes the workflow definition from the
+  dispatched ref, so anyone holding dispatch rights could run a
+  modified workflow with the job's read token and reach repo
+  content. GitHub offers no native main-only dispatch
+  restriction. The exposure is accepted, not papered over: the
+  repo is private, only the owner and the agent token can
+  dispatch, the workflow's token is contents:read, and the hash
+  pin above binds the inputs independently of the ref. Revisit
+  if the repo ever goes public or gains collaborators.
+- **Gate suites now also run server-side.** A CI workflow runs
+  the pre-push hook's suites plus test_rules_docs on every push
+  to main; the hook remains a local tripwire, no longer the only
+  runner.
+- **TimeLedger_CHANNEL/ stays in the checkout.** It is the
+  channel working copy workflow_state.py resolves by default
+  (repo-root/TimeLedger_CHANNEL when LEDGER_CHANNEL_DIR is
+  unset), byte-identical to the kit defaults and re-seeded by
+  the reader if absent; moving it would only recreate it.
+  Lesson appends therefore keep running from clean worktrees,
+  where the append guard's clean-tree requirement holds.

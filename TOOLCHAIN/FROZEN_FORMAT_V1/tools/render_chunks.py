@@ -22,6 +22,12 @@ What this driver does instead:
     4-core box, 2x2, is exactly what the defaults produce);
   * joins each segment's chunks by ffmpeg stream-copy and verifies
     the decoded frame count of the joined file;
+  * never certifies a stale file (audit round 2, item 9): a chunk's
+    destination is unlinked before its render starts, and the file
+    probed afterwards must be the one that render produced (present,
+    written no earlier than the render start); every frame-count
+    probe failure — in a chunk or in the join — is a controlled
+    FAIL with a message, never a raw traceback;
   * emits a check_render segments file for the joined segments;
   * optionally runs the gate suite (check_render, final_gates)
     against the joined output;
@@ -72,6 +78,31 @@ def now_phase(record_path, phase):
 
 def run(cmd, cwd=None):
     return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+
+
+def clear_stale(dest):
+    """Unlink a pre-existing destination file, so the probe after a
+    render can only ever see the file that render produced. Returns
+    True when a stale file was removed."""
+    if dest.is_symlink() or dest.exists():
+        dest.unlink()
+        return True
+    return False
+
+
+def probe_frames(dest):
+    """Decoded frame count of dest, or None when ffprobe fails or
+    its output is unusable — callers turn None into a controlled
+    FAIL instead of crashing on int('') ."""
+    try:
+        probe = run(["ffprobe", "-v", "error", "-count_frames",
+                     "-select_streams", "v:0", "-show_entries",
+                     "stream=nb_read_frames", "-of", "csv=p=0",
+                     str(dest)])
+    except OSError:
+        return None
+    out = probe.stdout.strip()
+    return int(out) if out.isdigit() else None
 
 
 def plan_chunks(segments, chunk_frames):
@@ -163,6 +194,13 @@ def main() -> int:
         # --chunk-out would land inside the project tree.
         dest = (Path(args.chunk_out).resolve() if args.chunk_out
                 else chunks_dir / name)
+        # Freshness (audit round 2, item 9): a reused out dir must
+        # never let a previous run's file pass this run's probe.
+        stale = clear_stale(dest)
+        if stale:
+            print(f"chunk {name}: removed a stale pre-existing file "
+                  f"at {dest}")
+        start_ns = time.time_ns()
         t0 = time.perf_counter()
         r = run([str(remotion), "render", serve_url, item["segment"], str(dest),
                  f"--frames={item['start']}-{item['end']}",
@@ -171,25 +209,29 @@ def main() -> int:
         if r.returncode != 0:
             print(r.stdout[-2000:], r.stderr[-2000:])
             raise SystemExit(f"render failed: {name}")
+        if not dest.is_file() or dest.stat().st_mtime_ns < start_ns:
+            raise SystemExit(
+                f"chunk {name}: {dest} is not the file this render "
+                "produced (missing, or older than the render start) "
+                "— failing closed rather than certifying a stale "
+                "or absent chunk")
         # Fail closed on the chunk itself: a render flag the CLI
         # silently ignores (this driver's first run passed
         # --frame-range, which 4.0.534 does not know, and every
         # "chunk" came back as the full segment) must never reach
         # the join. The decoded count is the only trustworthy proof.
-        probe = run(["ffprobe", "-v", "error", "-count_frames", "-select_streams",
-                     "v:0", "-show_entries", "stream=nb_read_frames",
-                     "-of", "csv=p=0", str(dest)])
-        if not probe.stdout.strip().isdigit():
+        got = probe_frames(dest)
+        if got is None:
             raise SystemExit(f"chunk {name}: frame-count probe failed on "
-                             f"{dest}: {probe.stderr.strip()[-300:]}")
-        got = int(probe.stdout.strip())
+                             f"{dest} — failing closed")
         if got != item["frames"]:
             raise SystemExit(f"chunk {name}: decoded {got} frames, "
                              f"requested {item['frames']} — failing closed")
         print(f"chunk {name}: {got} frames verified in {secs}s")
         return {"name": f"render:{name}", "seconds": secs,
                 "segment": item["segment"], "start": item["start"],
-                "end": item["end"], "frames": item["frames"]}
+                "end": item["end"], "frames": item["frames"],
+                "stale_cleared": stale}
 
     if args.chunk:
         seg_id, rng = args.chunk.split(":", 1)
@@ -224,6 +266,7 @@ def main() -> int:
         if missing:
             raise SystemExit(f"missing chunk files for {seg['id']}: {missing}")
         dest = out / f"{seg['id']}.mp4"
+        clear_stale(dest)
         t0 = time.perf_counter()
         if len(files) == 1:
             dest.write_bytes(files[0].read_bytes())
@@ -237,10 +280,11 @@ def main() -> int:
                 print(r.stderr[-2000:])
                 raise SystemExit(f"ffmpeg concat failed for {seg['id']}")
         secs = round(time.perf_counter() - t0, 3)
-        probe = run(["ffprobe", "-v", "error", "-count_frames", "-select_streams",
-                     "v:0", "-show_entries", "stream=nb_read_frames",
-                     "-of", "csv=p=0", str(dest)])
-        got = int(probe.stdout.strip())
+        got = probe_frames(dest)
+        if got is None:
+            raise SystemExit(
+                f"{seg['id']}: frame-count probe failed on the joined "
+                f"file {dest} — failing closed")
         if got != seg["frames"]:
             raise SystemExit(f"{seg['id']}: joined file has {got} frames, "
                              f"plan says {seg['frames']}")

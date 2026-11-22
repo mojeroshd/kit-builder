@@ -707,6 +707,28 @@ class AuditFixes(EpisodeStateFixture):
         with self.assertRaisesRegex(ValueError, 'breaks the record chain'):
             E.verify_previous(self.state, 'text_lock')
 
+    def forge_stage_date(self, stage, new_date):
+        """Hand-edit a sealed entry's date and re-seal the record, so
+        only the verify-side date discipline can catch it."""
+        record = E.load(self.state)
+        record['stages'][stage]['date'] = new_date
+        record['state_sha256'] = E._seal(record)
+        self.state.write_bytes(E._encode(record))
+
+    def test_verify_rejects_forged_future_stage_date(self):
+        # Round-1 finding 5 closed future dates on the write path;
+        # the verify path must refuse them too (audit round 2, 7b).
+        self.record_all()
+        self.forge_stage_date('comparison', '2999-01-01')
+        with self.assertRaisesRegex(ValueError, 'in the future'):
+            E.verify_previous(self.state, 'text_lock')
+
+    def test_verify_rejects_forged_non_monotone_stage_date(self):
+        self.record_all()
+        self.forge_stage_date('comparison', '2026-11-18')
+        with self.assertRaisesRegex(ValueError, 'precedes the previous'):
+            E.verify_previous(self.state, 'text_lock')
+
     def test_record_rejects_backdated_and_future_stage_dates(self):
         self.record_all()
         with self.assertRaisesRegex(ValueError, 'precedes the previous stage'):
