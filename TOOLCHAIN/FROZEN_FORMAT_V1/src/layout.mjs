@@ -91,10 +91,16 @@ function wordCount(text) {
 
 // Backdrop camera (pilot iteration -05): the baked-spring move a photo
 // element travels, recorded ON the element so the manifest describes
-// the motion the render performs. Default = the historical seed drift
-// (shot_id char-sum parity), so shots without props.camera render
-// pixel-identically to v1.0–v1.4. props.camera overrides it in data:
-// {scaleFrom, scaleTo, txFrom, txTo} with tx in % of frame width.
+// the motion the render performs. Default = the seed drift (shot_id
+// char-sum parity). LIBRARY v1.9 (E6 full-render gate catch): the
+// historical default (1.05<->1.12, travel 0.07) sat BELOW the -05
+// photo-motion floor (travel >= 0.10, path >= 0.14) the checker
+// enforces — every default-camera shot failed the library's own
+// gate at full-episode scope (35 shots in E6; the sampled shots all
+// carried overrides, so the contradiction stayed hidden through
+// -08). The default now travels 0.16 (path 0.184). props.camera
+// overrides it in data: {scaleFrom, scaleTo, txFrom, txTo} with tx
+// in % of frame width.
 export function cameraFor(shot) {
   const c = shot.props && shot.props.camera;
   if (c) {
@@ -112,8 +118,8 @@ export function cameraFor(shot) {
   }
   const seed = [...shot.shot_id].reduce((a, ch) => a + ch.charCodeAt(0), 0);
   return seed % 2 === 0
-    ? { scaleFrom: 1.05, scaleTo: 1.12, txFrom: -1.1, txTo: 1.1 }
-    : { scaleFrom: 1.12, scaleTo: 1.05, txFrom: 1.1, txTo: -1.1 };
+    ? { scaleFrom: 1.04, scaleTo: 1.20, txFrom: -1.2, txTo: 1.2 }
+    : { scaleFrom: 1.20, scaleTo: 1.04, txFrom: 1.2, txTo: -1.2 };
 }
 
 export function cameraPath(cam) {

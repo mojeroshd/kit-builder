@@ -312,6 +312,11 @@ def main() -> int:
             if not band and not focus:
                 v.add(f"{sid}: DocPage needs a highlight band or a push-in focus — "
                       f"an unmarked full page renders too small to read (iteration -02)")
+            if not band and not props.get("band_none"):
+                v.add(f"{sid}: DocPage without a highlight band must declare "
+                      f"props.band_none with the reason (document-as-evidence: the "
+                      f"narration quotes no line from this page) — an undeclared "
+                      f"absence can hide a silently dropped band (v1.9)")
             # Visible-zoom centre rule (iteration -05): the zoom
             # target (focus, else band) must be centred in the view —
             # the layout engine enforces the 1.5–2.0 end zoom and

@@ -345,6 +345,20 @@ def main() -> int:
                         continue
                     band = next((e for e in mshot["elements"] if e["kind"] == "band"), None)
                     if not band:
+                        # A DocPage may legitimately carry NO band:
+                        # a document shown as evidence while the
+                        # narration names it but quotes no line (a
+                        # band would highlight unspoken lines). That
+                        # must be DECLARED in the data as
+                        # props.band_none (validator-enforced); an
+                        # undeclared absence still fails — a silently
+                        # dropped band is the -04 defect. (v1.9, E6
+                        # full-render gate catch: B2_C9 statute title
+                        # page, B8_C1 report page.)
+                        if (srec.get("props") or {}).get("band_none"):
+                            print(f"highlight proof: {sid} declared band_none "
+                                  f"(document-as-evidence) — proof skipped")
+                            continue
                         fails.append(f"highlight proof {sid}: DocPage shot carries no highlight band")
                         continue
                     doc = next((e for e in mshot["elements"] if e["kind"] == "doc"), None)
