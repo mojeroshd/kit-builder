@@ -46,6 +46,19 @@ Format v1.4 additions (Remocn port, 2026-11-21):
     declared totals. The layout engine enforces the same rules at
     render time; tools/negative_tests.py proves both layers reject.
 
+Format v2.0 additions (owner's E6 flaw list, 2026-11-22):
+  * CREDIT BINDING: a credited shot's credit must equal the pool
+    entry's recorded credit for its asset; credit-shaped defects
+    (a 'generated in-house' production note, a raw 'Category:'
+    string, an HTML entity) fail by shape
+  * chart templates require props.source (the data source the
+    on-screen credit renders from) and carry no free-text credit
+  * DOCUMENT-CONTENT POLICY: an asset the pool classes as document
+    content (content_class 'document') shown outside DocPage must
+    declare props.band_none with the reason
+  * the DocPage centre mirror binds only band-less shots — for a
+    banded shot the landing follows the band (layout + check_render)
+
 Usage:
   python3 tools/validate_shotlist.py --shotlist S.json --pool P.json \
       --cues cue-timings.json [--assets-dir DIR] [--limits src/limits.json]
@@ -243,6 +256,33 @@ def main() -> int:
             if bad in credit.lower():
                 v.add(f"{sid}: credit {credit!r} names an unrelated modern institution "
                       f"({bad!r}) — credit-fit rule (iteration -02)")
+        # Format v2.0 (flaw F6): credit TEXT defects that shipped
+        # on E6 — a production note rendered as a credit, a raw
+        # Wikimedia category string, an HTML entity pasted into
+        # the string — fail here by shape, before the pool binding
+        # below compares the string itself.
+        if "generated in-house" in credit.lower():
+            v.add(f"{sid}: credit {credit!r} is a production note, not a credit — "
+                  f"name the source or the channel (format v2.0)")
+        if credit.lower().startswith("category:"):
+            v.add(f"{sid}: credit {credit!r} is a raw category string, not a credit (format v2.0)")
+        if "&amp;" in credit or "&#" in credit:
+            v.add(f"{sid}: credit {credit!r} contains an HTML entity — credits are "
+                  f"plain text bound to the pool record (format v2.0)")
+        # Format v2.0 (flaw F6a): a chart's credit names its DATA
+        # SOURCE and renders from props.source; a chart shot
+        # carries no free-text credit at all.
+        if tpl in CHART_TEMPLATES:
+            if credit:
+                v.add(f"{sid}: chart shots carry no free-text credit — the credit "
+                      f"renders from props.source, the data source (format v2.0)")
+            src = (props.get("source") or "").strip()
+            if not src:
+                v.add(f"{sid}: chart template requires props.source — the data "
+                      f"source the on-screen credit names (format v2.0)")
+            elif "generated in-house" in src.lower():
+                v.add(f"{sid}: chart source {src!r} names no data source — "
+                      f"'generated in-house' is a production note (format v2.0)")
         entry = None
         if asset_id:
             if asset_id in used_assets:
@@ -265,6 +305,37 @@ def main() -> int:
                     if not (entry.get("narration_line") or "").strip():
                         v.add(f"{sid}: {tpl} backing {asset_id} has no pool narration_line — "
                               f"the per-line fit must be recorded (asset-fit rule)")
+                # Credit binding (format v2.0, flaw F6b): a credited
+                # shot's credit must EQUAL the pool entry's recorded
+                # credit for its asset. The pool credit is written
+                # once, at sourcing, from the verified source page;
+                # the shotlist credit is a copy, and a copy that
+                # drifts — truncated paste, scraped fragment,
+                # wrong-entity string — fails here instead of
+                # reaching the screen.
+                if tpl not in CHART_TEMPLATES and credit:
+                    pc = entry.get("credit")
+                    if not pc:
+                        v.add(f"{sid}: pool entry {asset_id} records no credit — the "
+                              f"on-screen credit is bound to the pool record; write it "
+                              f"once at sourcing (format v2.0)")
+                    elif credit != pc:
+                        v.add(f"{sid}: credit {credit!r} does not match the pool record "
+                              f"{pc!r} for {asset_id} — credits are bound to the pool "
+                              f"(format v2.0)")
+                # Document-content policy (format v2.0, flaw F4):
+                # an asset the identity audit classed as document
+                # content (a page or note whose text IS the visual)
+                # shown in any template other than DocPage must
+                # declare props.band_none with the reason — the
+                # DocPage declaration discipline, extended to
+                # document-class assets everywhere.
+                if entry.get("content_class") == "document" and tpl != "DocPage":
+                    if not (props.get("band_none") or "").strip():
+                        v.add(f"{sid}: asset {asset_id} is document-class content shown "
+                              f"in {tpl} with no highlight declaration — declare "
+                              f"props.band_none with the reason, or present the page "
+                              f"as a DocPage with a band (format v2.0)")
         L = lim_t[tpl]
         cam = props.get("camera")
         if cam:
@@ -322,7 +393,13 @@ def main() -> int:
             # the layout engine enforces the 1.5–2.0 end zoom and
             # throws on an off-centre target; this is the data-level
             # mirror so the failure surfaces before render.
-            target = focus or band
+            # Format v2.0 (flaw F1): the rule binds only BAND-LESS
+            # shots. For a banded shot the landing follows the band
+            # — layout keeps the whole band inside the frame and
+            # check_render section A proves it from the record; a
+            # centred-band demand here would re-create the defect
+            # (8 of E6's 9 bands sat off-centre and were clipped).
+            target = None if band else focus
             if target:
                 tol = (limits.get("gates") or {}).get("docpage_target_center_tolerance", 0.06)
                 tcx = (target["x0"] + target["x1"]) / 2
@@ -762,7 +839,7 @@ def main() -> int:
         # ---- complexity budgets + static-first contract ----
         cx = limits.get("complexity") or {}
         if cx:
-            has_credit = 1 if s.get("credit") else 0
+            has_credit = 1 if (s.get("credit") or (tpl in CHART_TEMPLATES and (s.get("props") or {}).get("source"))) else 0
             texts = 0
             plates = 0
             extras = 0

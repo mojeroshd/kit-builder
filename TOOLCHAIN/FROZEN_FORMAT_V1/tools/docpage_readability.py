@@ -153,6 +153,28 @@ def main() -> int:
             else:
                 draw_txt = "INSTANT full rectangle (no draw window)"
                 draw_bad = True
+            # Band end margins (format v2.0, flaw F1): where the
+            # band's end rect sits against the safe frame, in px —
+            # the owner's E6 complaint ("the highlight leaves the
+            # frame") as a reported number per shot. Negative =
+            # outside the safe frame = violation.
+            if zoom:
+                bb = band["bbox"]
+                fx = doc["bbox"]["x"] + doc["bbox"]["w"] / 2
+                fy = doc["bbox"]["y"] + doc["bbox"]["h"] / 2
+                ex0 = zoom["cx"] + z * (bb["x"] - fx)
+                ex1 = zoom["cx"] + z * (bb["x"] + bb["w"] - fx)
+                ey0 = zoom["cy"] + z * (bb["y"] - fy)
+                ey1 = zoom["cy"] + z * (bb["y"] + bb["h"] - fy)
+                mx = glob.get("safe_margin_x_frac", 0.033) * W
+                mt = glob.get("safe_margin_top_frac", 0.044) * H
+                mb = glob.get("safe_margin_bottom_frac", 0.052) * H
+                margins = (ex0 - mx, (W - mx) - ex1, ey0 - mt, (H - mb) - ey1)
+                draw_txt += (f"; band end margins L{margins[0]:.0f} R{margins[1]:.0f} "
+                             f"T{margins[2]:.0f} B{margins[3]:.0f}px")
+                if min(margins) < -2:
+                    draw_bad = True
+                    draw_txt += " — BAND LEAVES THE SAFE FRAME"
         else:
             draw_txt = "no band (focus only)"
             draw_bad = False

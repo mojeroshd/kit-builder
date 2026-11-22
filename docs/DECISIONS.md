@@ -1556,3 +1556,71 @@ request and NOT adopted; the typography question is closed).
   delivered file; the full_render episode-state record is sealed
   with its `cold_review` field (D13/F7) from those verdicts.
   The pilot branch is not merged in this run.
+
+## 2026-11-22 — Voice method amendment: up to 5 pieces at breath points; whole-piece regeneration (owner)
+
+The owner ruled (2026-11-22, after hearing a glued voice join at
+"4 million dollars" in E6): narration may be generated in **up to
+5 pieces**, split at **real breath points** so the joins are
+inaudible; a defective piece is **regenerated whole** — word- and
+sentence-level splices are **retired** as the repair method. This
+supersedes the 2-part practice and the splice-repair rule. The
+[K06] counting discipline still applies to the planned main
+takes — the cap is now **5** — and repairs are counted separately
+as whole-piece regenerations. Recorded with library v2.0
+(flaw-fix build, F7): STAGE_RULES V1/V6 text updated to match in
+the same build (the owner proposed this change himself — his F5
+approval for the STAGE_RULES text change). Still outstanding and
+flagged in the build report: `scripts/episode_state.py`'s machine
+enforcement of the cap and docs/RULES.md [K06]'s "two planned
+requests" wording need the matching change.
+
+## 2026-11-22 — Banded DocPage landing: the band-in-frame requirement wins over end-at-page-centre (owner flaw list, F1)
+
+The owner's first flaw on the finished E6: at the end of the
+DocPage zoom the highlight band leaves the frame. Root cause
+(measured): the -05 centre rule landed the zoom on the page
+centre while the 1.5 zoom floor scaled the band about that
+centre; on 8 of E6's 9 banded DocPages only 76–98% of the band
+was visible in the landed state. Ruling for banded shots: the
+end framing must keep the **full band inside the frame's safe
+margins**; the landing follows the band (the view may shrink,
+bounded by the start-size floors; the zoom may step below 1.5
+only to the band-fit floor of 1.15), and this requirement wins
+over end-at-page-centre. The centre rule continues to bind
+band-less (focus) DocPages. Implemented in library v2.0
+(layout + check_render banded-landing test + readability
+margins).
+
+## 2026-11-22 — Credits are bound to the pool record; chart credits name the data source (owner flaw list, F6)
+
+The owner's flaw list carried two credit-label defects that ship
+as-is on E6 and are binding from the next episode: chart plates
+credited "generated in-house", and one shot credited with a raw
+Wikimedia category string naming an unrelated entity. Audit of
+the shipped data found the class is wider: `shot.credit` was
+unbound free text — truncated pastes, a scraped page fragment, a
+duplicated name, an HTML entity all reached the screen. Ruling:
+(1) every credited shot's credit must **equal the pool entry's
+recorded credit** for its asset (written once, at sourcing, from
+the verified source page); the validator fails any drift.
+(2) A chart's credit names its **data source**: chart shots
+declare `props.source`, the credit renders from it, and a chart
+shot carries no free-text credit. (3) Credit-shaped defects (a
+"generated in-house" production note, a "Category:" string, an
+HTML entity) fail by shape. Implemented in library v2.0.
+
+## 2026-11-22 — Document-content declaration discipline extended to every template (owner flaw list, F4)
+
+The owner's fourth flaw: many documents carry no highlight.
+Audit of all 92 E6 shots: besides the 11 DocPages (9 banded, 2
+with declared `band_none`), **15 shots show document content** —
+a page or banknote whose text is the visual — in other templates
+(PhotoFull, PhotoCard, NumberCard and KineticStatement backings)
+with no highlight mechanism or declaration. Ruling: the pool
+records each asset's `content_class` at identity-audit time; a
+document-class asset shown in **any** template must either be a
+DocPage carrying a band on the spoken lines or declare
+`props.band_none` with the reason. The validator fails an
+undeclared absence. Implemented in library v2.0; the E6 audit
+list is in the method doc's v2.0 section.

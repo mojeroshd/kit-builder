@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """FROZEN FORMAT v1.6 — negative tests for the chart templates
 (+ iteration -05: DocPage zoom centre, NumberCard final-value hold;
-+ iteration -06: DocPage land-and-hold, band draw-on).
++ iteration -06: DocPage land-and-hold, band draw-on;
++ format v2.0: chart data-source credits, credit/pool binding,
+  document-content declarations, banded DocPage landing,
+  plate-hug + MapShot glue manifest gates).
 
 Proves the two enforcement layers reject an out-of-limits prop for
 EVERY new template: the pre-render validator (exit 1 with the rule
@@ -129,6 +132,13 @@ BAD = {
 }
 
 
+# Format v2.0: every chart fixture declares its DATA SOURCE — the
+# on-screen credit renders from props.source, and a chart shot
+# carries no free-text credit at all.
+for _p in GOOD_PROPS.values():
+    _p["source"] = "Fixture Census of 1837 · Public record"
+
+
 def build_shotlist(props_by_template):
     shots = []
     templates = list(GOOD_PROPS)
@@ -140,7 +150,6 @@ def build_shotlist(props_by_template):
             "narration": {"cue_id": f"C{i + 1:02d}"},
             "asset_id": f"A{i + 1}",
             "asset": {"file": f"a{i + 1}.jpg"},
-            "credit": "Public domain",
             "props": copy.deepcopy(props_by_template[tpl]),
         })
     return {"shots": shots}
@@ -156,7 +165,8 @@ def main() -> int:
         for i in range(len(GOOD_PROPS)):
             (assets / f"a{i + 1}.jpg").write_bytes(b"\xff\xd8\xff\xd9")
             pool["assets"][f"A{i + 1}"] = {"file": f"a{i + 1}.jpg", "verdict": "PASS",
-                                           "license": "Public domain", "narration_line": "fixture"}
+                                           "license": "Public domain", "narration_line": "fixture",
+                                           "credit": "Public domain"}
         (td / "pool.json").write_text(json.dumps(pool))
         cues = {"spans": [{"id": f"C{i + 1:02d}", "span_start": i * 6.0, "span_end": i * 6.0 + 6.0}
                           for i in range(len(GOOD_PROPS))]}
@@ -266,9 +276,18 @@ def main() -> int:
             if not ok:
                 fails.append(f"GOOD -05 DocPage zoom out of band: {zoom}")
 
+        # Format v2.0: the centre rule binds only BAND-LESS shots —
+        # the off-centre fixture is now a focus-only DocPage (with
+        # its band_none declaration, so the centre rule is the one
+        # that fires). A banded off-centre shot is the F1 POSITIVE
+        # case below: it must now PASS, landing on its band.
+        offcentre = extra_shotlist({"x0": 0.0, "y0": 0.2, "x1": 0.6, "y1": 0.8}, 3.0)
+        del offcentre["shots"][0]["props"]["band"]
+        del offcentre["shots"][0]["props"]["bandWindow"]
+        offcentre["shots"][0]["props"]["band_none"] = "fixture: focus-only excerpt, no band"
         for name, shotlist, fragment in (
-            ("DocPage off-centre zoom target",
-             extra_shotlist({"x0": 0.0, "y0": 0.2, "x1": 0.6, "y1": 0.8}, 3.0), "zoom target centre"),
+            ("DocPage off-centre zoom target (focus-only)",
+             offcentre, "zoom target centre"),
             ("NumberCard final-value hold shortfall",
              extra_shotlist({"x0": 0.1, "y0": 0.2, "x1": 0.9, "y1": 0.8}, 5.5), "final-value hold"),
         ):
@@ -356,6 +375,226 @@ def main() -> int:
         print(f"BAD DocPage band draw too fast: layout/manifest exit {rc}, rule named: {frag in out} (want 1 + rule)")
         if not ok:
             fails.append(f"DocPage band draw: layout engine did not throw as expected:\n{out}")
+
+        # ---- format v2.0 rules ----
+        # (a) chart data-source credits: missing source is rejected
+        # by BOTH layers; a free-text credit on a chart is rejected
+        # by the validator (the credit renders from the source).
+        nosrc = build_shotlist(GOOD_PROPS)
+        del nosrc["shots"][0]["props"]["source"]
+        rc, out = run_validator(nosrc)
+        ok = rc == 1 and "props.source" in out
+        print(f"BAD chart without props.source: validator exit {rc}, rule named: {'props.source' in out} (want exit 1 + rule)")
+        if not ok:
+            fails.append(f"chart source: validator did not reject as expected:\n{out}")
+        rc, out = run_manifest(nosrc)
+        ok = rc == 1 and "props.source" in out
+        print(f"BAD chart without props.source: layout/manifest exit {rc}, rule named: {'props.source' in out} (want 1 + rule)")
+        if not ok:
+            fails.append(f"chart source: layout engine did not throw as expected:\n{out}")
+        freecredit = build_shotlist(GOOD_PROPS)
+        freecredit["shots"][0]["credit"] = "Public domain"
+        rc, out = run_validator(freecredit)
+        ok = rc == 1 and "no free-text credit" in out
+        print(f"BAD chart with free-text credit: validator exit {rc}, rule named: {'no free-text credit' in out} (want exit 1 + rule)")
+        if not ok:
+            fails.append(f"chart credit: validator did not reject as expected:\n{out}")
+
+        # (b) credit binding: mismatch, missing pool credit, and the
+        # credit-shaped defects that shipped on E6.
+        def credit_case(mutate_shot=None, mutate_pool=None):
+            slx = extra_shotlist({"x0": 0.1, "y0": 0.2, "x1": 0.9, "y1": 0.8}, 3.0)
+            poolx = json.loads((td / "pool.json").read_text())
+            if mutate_shot:
+                mutate_shot(slx["shots"][1])
+            if mutate_pool:
+                mutate_pool(poolx["assets"]["A2"])
+            (td / "poolx.json").write_text(json.dumps(poolx))
+            p = td / "shotlistx.json"
+            p.write_text(json.dumps(slx))
+            r = subprocess.run(
+                [sys.executable, str(HERE / "validate_shotlist.py"),
+                 "--shotlist", str(p), "--pool", str(td / "poolx.json"),
+                 "--cues", str(td / "cues2.json"), "--assets-dir", str(assets)],
+                capture_output=True, text=True)
+            return r.returncode, r.stdout + r.stderr
+
+        for name, kw, fragment in (
+            ("credit drifts from the pool record",
+             {"mutate_shot": lambda s: s.__setitem__("credit", "Somebody Else · Public domain")},
+             "does not match the pool record"),
+            ("pool entry records no credit",
+             {"mutate_pool": lambda e: e.pop("credit", None)},
+             "records no credit"),
+            ("credit is a production note",
+             {"mutate_shot": lambda s: s.__setitem__("credit", "generated in-house"),
+              "mutate_pool": lambda e: e.__setitem__("credit", "generated in-house")},
+             "production note"),
+            ("credit is a raw category string",
+             {"mutate_shot": lambda s: s.__setitem__("credit", "Category:Some Place · Public domain"),
+              "mutate_pool": lambda e: e.__setitem__("credit", "Category:Some Place · Public domain")},
+             "raw category string"),
+            ("credit carries an HTML entity",
+             {"mutate_shot": lambda s: s.__setitem__("credit", "Harris &amp; Ewing · Public domain"),
+              "mutate_pool": lambda e: e.__setitem__("credit", "Harris &amp; Ewing · Public domain")},
+             "HTML entity"),
+        ):
+            rc, out = credit_case(**kw)
+            ok = rc == 1 and fragment in out
+            print(f"BAD {name}: validator exit {rc}, rule named: {fragment in out} (want exit 1 + rule)")
+            if not ok:
+                fails.append(f"{name}: validator did not reject as expected:\n{out}")
+
+        # (c) document-content policy: a document-class asset in a
+        # PhotoCard must declare band_none; with the declaration it
+        # passes.
+        def doc_case(declare):
+            slx = {"shots": [
+                {"shot_id": "N-DocCard", "template": "PhotoCard",
+                 "start": 0.0, "end": 6.0, "duration_s": 6.0,
+                 "narration": {"cue_id": "X1"}, "asset_id": "A1",
+                 "asset": {"file": "a1.jpg"}, "credit": "Public domain",
+                 "props": {"card": {"title": "A BANKNOTE, SHOWN AS AN ARTIFACT",
+                                    "reveal": [0.3, 0.9], "out": 5.8}}},
+            ]}
+            if declare:
+                slx["shots"][0]["props"]["band_none"] = \
+                    "document shown as an artifact; no line of its text is quoted"
+            poolx = json.loads((td / "pool.json").read_text())
+            poolx["assets"]["A1"]["content_class"] = "document"
+            (td / "poolx.json").write_text(json.dumps(poolx))
+            p = td / "shotlistx.json"
+            p.write_text(json.dumps(slx))
+            cuesx = {"spans": [{"id": "X1", "span_start": 0.0, "span_end": 6.0}]}
+            (td / "cuesx.json").write_text(json.dumps(cuesx))
+            r = subprocess.run(
+                [sys.executable, str(HERE / "validate_shotlist.py"),
+                 "--shotlist", str(p), "--pool", str(td / "poolx.json"),
+                 "--cues", str(td / "cuesx.json"), "--assets-dir", str(assets)],
+                capture_output=True, text=True)
+            return r.returncode, r.stdout + r.stderr
+
+        rc, out = doc_case(False)
+        ok = rc == 1 and "document-class" in out
+        print(f"BAD document-class PhotoCard without band_none: validator exit {rc}, rule named: {'document-class' in out} (want exit 1 + rule)")
+        if not ok:
+            fails.append(f"document policy: validator did not reject as expected:\n{out}")
+        rc, out = doc_case(True)
+        print(f"GOOD document-class PhotoCard with band_none: validator exit {rc} (want 0)")
+        if rc != 0:
+            fails.append(f"document policy: declared shot rejected:\n{out}")
+
+        # (d) F1 POSITIVE: a wide, off-centre band on a landscape
+        # page — unrepresentable under the -05 centre rule — must
+        # now lay out, land at the full 1.5 zoom, and keep the
+        # whole band inside the safe frame in the manifest.
+        wide = {"shots": [
+            {"shot_id": "N-DocWide", "template": "DocPage",
+             "start": 0.0, "end": 6.0, "duration_s": 6.0,
+             "narration": {"cue_id": "X1"}, "asset_id": "A1",
+             "asset": {"file": "a1.jpg"}, "credit": "Public domain",
+             "props": {"docAspect": 1.9,
+                       "band": {"x0": 0.05, "y0": 0.40, "x1": 0.90, "y1": 0.52},
+                       "bandWindow": {"reveal": [0.4, 1.6], "out": 5.8}}},
+        ]}
+        p = td / "shotlistw.json"
+        p.write_text(json.dumps(wide))
+        r = subprocess.run(["node", str(HERE / "build_manifest.mjs"), str(p), str(td / "manifestw.json")],
+                           capture_output=True, text=True)
+        ok = r.returncode == 0
+        print(f"GOOD wide-band DocPage: layout/manifest exit {r.returncode} (want 0)")
+        if not ok:
+            fails.append(f"wide-band DocPage failed layout:\n{r.stdout + r.stderr}")
+        else:
+            manw = json.loads((td / "manifestw.json").read_text())
+            docw = next(e for e in manw["shots"][0]["elements"] if e["kind"] == "doc")
+            bandw = next(e for e in manw["shots"][0]["elements"] if e["kind"] == "band")
+            zw = docw["zoom"]
+            db = docw["bbox"]
+            fx = db["x"] + db["w"] / 2
+            fy = db["y"] + db["h"] / 2
+            bb = bandw["bbox"]
+            ex0 = zw["cx"] + zw["z"] * (bb["x"] - fx)
+            ex1 = zw["cx"] + zw["z"] * (bb["x"] + bb["w"] - fx)
+            ey0 = zw["cy"] + zw["z"] * (bb["y"] - fy)
+            ey1 = zw["cy"] + zw["z"] * (bb["y"] + bb["h"] - fy)
+            _glob = json.loads((LIB / "src" / "limits.json").read_text())["global"]
+            _mx = _glob["safe_margin_x_frac"] * 1920
+            _mt = _glob["safe_margin_top_frac"] * 1080
+            _mb = _glob["safe_margin_bottom_frac"] * 1080
+            ok = zw["z"] >= 1.5 - 0.011 and ex0 >= _mx - 2 and ex1 <= 1920 - _mx + 2 \
+                and ey0 >= _mt - 2 and ey1 <= 1080 - _mb + 2
+            print(f"GOOD wide-band DocPage: z={zw['z']} band end rect x {ex0:.0f}..{ex1:.0f} "
+                  f"y {ey0:.0f}..{ey1:.0f} inside safe frame: {ok} (want z>=1.5, rect inside)")
+            if not ok:
+                fails.append(f"wide-band DocPage band not kept in frame: z={zw['z']} rect=({ex0:.0f},{ey0:.0f})-({ex1:.0f},{ey1:.0f})")
+
+        # (e) check_render manifest gates: an inflated card plate
+        # and a camera-less MapShot manifest must fail section A;
+        # the same manifests, correct, must pass.
+        def run_check(shotlist_obj, manifest_obj):
+            ps = td / "ck-shotlist.json"
+            pm = td / "ck-manifest.json"
+            ps.write_text(json.dumps(shotlist_obj))
+            pm.write_text(json.dumps(manifest_obj))
+            r = subprocess.run(
+                [sys.executable, str(HERE / "check_render.py"),
+                 "--shotlist", str(ps), "--manifest", str(pm)],
+                capture_output=True, text=True)
+            return r.returncode, r.stdout + r.stderr
+
+        env1080 = {"width": 1920, "height": 1080, "fps": 30}
+        card_sl = {"shots": [{"shot_id": "K1", "template": "PhotoCard", "duration_s": 6.0,
+                              "asset_id": "A1", "props": {}}]}
+
+        def card_manifest(plate_w):
+            return {"env": env1080, "shots": [{"shot_id": "K1", "elements": [
+                {"id": "K1:photo", "kind": "photo", "bbox": {"x": 0, "y": 0, "w": 1920, "h": 1080},
+                 "frames": {"from": 0, "to": 180}, "plate": False,
+                 "camera": {"scaleFrom": 1.04, "scaleTo": 1.2, "txFrom": -1.2, "txTo": 1.2}},
+                {"id": "K1:card-plate", "kind": "plate", "plate": True,
+                 "bbox": {"x": 1400, "y": 886, "w": plate_w, "h": 68}, "frames": {"from": 5, "to": 175}},
+                {"id": "K1:card-title", "kind": "text", "role": "card-title", "plate": True,
+                 "text": "A TITLE", "fontSize": 40,
+                 "bbox": {"x": 1414, "y": 900, "w": 200, "h": 40}, "frames": {"from": 9, "to": 175}},
+            ]}]}
+
+        rc, out = run_check(card_sl, card_manifest(228))
+        print(f"GOOD hugging card plate manifest: check_render exit {rc} (want 0)")
+        if rc != 0:
+            fails.append(f"plate-hug GOOD manifest rejected:\n{out}")
+        rc, out = run_check(card_sl, card_manifest(700))
+        ok = rc == 1 and "plate padding" in out
+        print(f"BAD inflated card plate manifest: check_render exit {rc}, rule named: {'plate padding' in out} (want exit 1 + rule)")
+        if not ok:
+            fails.append(f"plate-hug BAD manifest not rejected as expected:\n{out}")
+
+        map_sl = {"shots": [{"shot_id": "K2", "template": "MapShot", "duration_s": 6.0,
+                             "asset_id": "A1", "props": {}}]}
+
+        def map_manifest(glued):
+            path_el = {"id": "K2:path", "kind": "path", "plate": False,
+                       "bbox": {"x": 0, "y": 0, "w": 1920, "h": 1080},
+                       "frames": {"from": 12, "to": 175}}
+            if glued:
+                path_el["points"] = [[0.3, 0.6], [0.5, 0.5]]
+                path_el["space"] = "map"
+            map_el = {"id": "K2:map", "kind": "map", "plate": False,
+                      "bbox": {"x": 0, "y": 0, "w": 1920, "h": 1080},
+                      "frames": {"from": 0, "to": 180}}
+            if glued:
+                map_el["camera"] = {"scaleFrom": 1.04, "scaleTo": 1.2, "txFrom": -1.2, "txTo": 1.2}
+            return {"env": env1080, "shots": [{"shot_id": "K2", "elements": [map_el, path_el]}]}
+
+        rc, out = run_check(map_sl, map_manifest(True))
+        print(f"GOOD glued MapShot manifest: check_render exit {rc} (want 0)")
+        if rc != 0:
+            fails.append(f"map-glue GOOD manifest rejected:\n{out}")
+        rc, out = run_check(map_sl, map_manifest(False))
+        ok = rc == 1 and "map-space" in out
+        print(f"BAD screen-space MapShot manifest: check_render exit {rc}, rule named: {'map-space' in out} (want exit 1 + rule)")
+        if not ok:
+            fails.append(f"map-glue BAD manifest not rejected as expected:\n{out}")
 
     if fails:
         print(f"\nNEGATIVE TESTS FAIL ({len(fails)}):")

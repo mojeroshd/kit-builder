@@ -47,6 +47,26 @@ Two layers, both fail-closed:
      gates.credit_endstate_min_std). A washed-out credit fails
      closed — the -02 failure mode, now guarded on pixels instead
      of by shrinking the document.
+  G) DocPage content floor (format v2.0): at the landed frame, the
+     visible page region's ink fraction (dark-print coverage) must
+     clear gates.docpage_min_ink_frac — a near-blank page (wrong
+     crop, blank leaf, washed-out scan) fails closed.
+  I) MapShot route registration + visibility (format v2.0): the
+     travelling coin's measured gold centroid must sit within
+     gates.map_registration_max_drift_px_at_1080 of the position
+     the manifest's camera record predicts (an unglued route
+     drifts by the camera travel and fails), and sampled points
+     along the drawn route must show the line's warm signature on
+     at least gates.map_line_min_on_line_frac of samples.
+  A additions (format v2.0): the banded-landing test — a banded
+     DocPage's band end rect, reconstructed with the renderer's
+     exact formula, must sit fully inside the frame's safe
+     margins; the plate-hug gate — every hug-class plate's
+     padding around its text must sit inside
+     [gates.plate_pad_min_px_at_1080, gates.plate_pad_max_px_at_1080]
+     (the chart scaffold's data-panel plate is excluded by id);
+     the MapShot glue record — a path element must carry
+     map-space points and the map element a camera record.
   E) Photo motion floor (iteration -05): for every sampled
      PhotoFull/PhotoCard shot, the photo element's recorded camera
      path must clear gates.photo_min_camera_path with at least
@@ -187,18 +207,56 @@ def main() -> int:
                 fails.append(f"{sid}: DocPage carries no push-in zoom (visible-zoom rule, iteration -05)")
             if zoom:
                 db = doc_el["bbox"]
-                # LAYOUT TEST (iteration -04): the push-in's centre is
-                # the document's own centre. The layout engine records
-                # the view centre as (zoom.cx, zoom.cy); it must equal
-                # the doc box centre (0.51 px = manifest rounding).
-                if (abs(zoom["cx"] - (db["x"] + db["w"] / 2)) > 0.51
-                        or abs(zoom["cy"] - (db["y"] + db["h"] / 2)) > 0.51):
-                    fails.append(f"{sid}: doc zoom centre is not the document centre")
+                gates = limits.get("gates") or {}
+                band_el_a = next((e for e in els if e["kind"] == "band"), None)
+                if band_el_a is None:
+                    # LAYOUT TEST (iteration -04): for a BAND-LESS
+                    # DocPage the push-in's landing is the document's
+                    # own centre. The layout engine records where the
+                    # doc centre lands as (zoom.cx, zoom.cy); it must
+                    # equal the doc box centre (0.51 px = manifest
+                    # rounding).
+                    if (abs(zoom["cx"] - (db["x"] + db["w"] / 2)) > 0.51
+                            or abs(zoom["cy"] - (db["y"] + db["h"] / 2)) > 0.51):
+                        fails.append(f"{sid}: doc zoom centre is not the document centre")
+                else:
+                    # BANDED LANDING TEST (format v2.0, flaw F1):
+                    # reconstruct the band's end rect with the
+                    # renderer's exact formula — screen(p) =
+                    # C + z*(p - F) with C = (zoom.cx, zoom.cy) the
+                    # landed doc centre and F the base doc centre —
+                    # and require the FULL band inside the frame's
+                    # safe margins. On the shipped E6 this test fails
+                    # for 8 of 9 banded shots (76–98% of the band
+                    # visible); the -04 centre test it replaces could
+                    # not see the defect at all.
+                    bb = band_el_a["bbox"]
+                    fx = db["x"] + db["w"] / 2
+                    fy = db["y"] + db["h"] / 2
+                    zz = zoom["z"]
+                    ex0 = zoom["cx"] + zz * (bb["x"] - fx)
+                    ex1 = zoom["cx"] + zz * (bb["x"] + bb["w"] - fx)
+                    ey0 = zoom["cy"] + zz * (bb["y"] - fy)
+                    ey1 = zoom["cy"] + zz * (bb["y"] + bb["h"] - fy)
+                    glob_a = limits.get("global") or {}
+                    mx = glob_a.get("safe_margin_x_frac", 0.05) * W
+                    mt = glob_a.get("safe_margin_top_frac", 0.055) * H
+                    mb = glob_a.get("safe_margin_bottom_frac", 0.055) * H
+                    if ex0 < mx - 2 or ex1 > W - mx + 2 or ey0 < mt - 2 or ey1 > H - mb + 2:
+                        fails.append(
+                            f"{sid}: highlight band leaves the frame at the end of the zoom "
+                            f"(band end rect x {ex0:.0f}..{ex1:.0f}, y {ey0:.0f}..{ey1:.0f}; "
+                            f"safe frame x {mx:.0f}..{W - mx:.0f}, y {mt:.0f}..{H - mb:.0f}) "
+                            f"(band-in-frame rule, format v2.0)")
                 # LAYOUT TEST (iteration -05): the end zoom must sit
                 # inside the visible band — the -04 samples shipped
-                # z = 1.00–1.10 and the pages read as static.
-                gates = limits.get("gates") or {}
+                # z = 1.00–1.10 and the pages read as static. Format
+                # v2.0: a BANDED shot whose band cannot fit at 1.5
+                # may land lower, but never below
+                # gates.docpage_band_fit_min_zoom.
                 zmin = gates.get("docpage_min_end_zoom", 1.5)
+                if band_el_a is not None:
+                    zmin = gates.get("docpage_band_fit_min_zoom", 1.15)
                 zmax = gates.get("docpage_max_end_zoom", 2.0)
                 if not (zmin - 0.011 <= zoom["z"] <= zmax + 0.011):
                     fails.append(f"{sid}: doc end zoom {zoom['z']} outside [{zmin}, {zmax}] (visible-zoom rule)")
@@ -246,6 +304,64 @@ def main() -> int:
                 wlist = e["words"]
                 if len(wlist) != len(tokens) or any(w["text"] != t for w, t in zip(wlist, tokens)):
                     fails.append(f"{e['id']}: statement words do not pair 1:1 with rendered tokens")
+        # PLATE-HUG GATE (format v2.0, flaw F2): every hug-class
+        # plate's padding around the text it carries must sit
+        # inside [gates.plate_pad_min_px_at_1080,
+        # gates.plate_pad_max_px_at_1080] on every side. On the
+        # shipped E6 the PhotoCard card plate was a fixed-width
+        # slab: right padding up to 514 px, plate up to 3.7x the
+        # text area. The chart scaffold's plate is excluded by id:
+        # it is a full-safe-area DATA panel (the chart, its axis
+        # and its caption are the content), not a text plate — the
+        # distinction is recorded in docs/FROZEN_FORMAT_V1.md.
+        gates_a = limits.get("gates") or {}
+        pad_min = gates_a.get("plate_pad_min_px_at_1080", 8) * s
+        pad_max = gates_a.get("plate_pad_max_px_at_1080", 32) * s
+        for e in els:
+            if e["kind"] == "credit" and e.get("rule"):
+                r = e["rule"]
+                if not (pad_min - 0.6 <= r["padX"] <= pad_max + 0.6
+                        and pad_min - 0.6 <= r["padY"] <= pad_max + 0.6):
+                    fails.append(f"{e['id']}: credit plate padding ({r['padX']}/{r['padY']}px) "
+                                 f"outside [{pad_min:.0f}, {pad_max:.0f}]px (plate-hug rule, format v2.0)")
+                continue
+            if e["kind"] != "plate" or e["id"].endswith(":chart-plate"):
+                continue
+            pb = e["bbox"]
+            kids = [t for t in els
+                    if t["kind"] in TEXT_KINDS and t.get("plate")
+                    and t["bbox"]["x"] >= pb["x"] - 1 and t["bbox"]["y"] >= pb["y"] - 1
+                    and t["bbox"]["x"] + t["bbox"]["w"] <= pb["x"] + pb["w"] + 1
+                    and t["bbox"]["y"] + t["bbox"]["h"] <= pb["y"] + pb["h"] + 1]
+            if not kids:
+                continue
+            ux0 = min(t["bbox"]["x"] for t in kids)
+            uy0 = min(t["bbox"]["y"] for t in kids)
+            ux1 = max(t["bbox"]["x"] + t["bbox"]["w"] for t in kids)
+            uy1 = max(t["bbox"]["y"] + t["bbox"]["h"] for t in kids)
+            pads = (ux0 - pb["x"], (pb["x"] + pb["w"]) - ux1,
+                    uy0 - pb["y"], (pb["y"] + pb["h"]) - uy1)
+            if min(pads) < pad_min - 0.6 or max(pads) > pad_max + 0.6:
+                fails.append(f"{e['id']}: plate padding L{pads[0]:.0f} "
+                             f"R{pads[1]:.0f} T{pads[2]:.0f} B{pads[3]:.0f}px outside "
+                             f"[{pad_min:.0f}, {pad_max:.0f}]px — the plate must hug "
+                             f"its text (plate-hug rule, format v2.0)")
+        # MAPSHOT GLUE RECORD (format v2.0, flaw F5): a path element
+        # must record its points in MAP space and the map element
+        # must carry the camera the renderer drives both layers
+        # with. Before v2.0 the manifest recorded neither, and the
+        # route was drawn in screen space over a moving map.
+        if shot["template"] == "MapShot":
+            path_el_a = next((e for e in els if e["kind"] == "path"), None)
+            map_el_a = next((e for e in els if e["kind"] == "map"), None)
+            if path_el_a is not None:
+                if path_el_a.get("space") != "map" or not path_el_a.get("points"):
+                    fails.append(f"{sid}: route path carries no map-space points — the route "
+                                 f"must be recorded in the map's coordinate space so it can be "
+                                 f"drawn inside the map's transformed layer (format v2.0)")
+                if not (map_el_a or {}).get("camera"):
+                    fails.append(f"{sid}: map element carries no camera record — the route "
+                                 f"and the map must share one recorded camera (format v2.0)")
     print(f"manifest checks: {sum(len(sh['elements']) for sh in manifest['shots'])} elements across {len(man_shots)} shots")
 
     # ---- B) pixel probe ----
@@ -386,10 +502,24 @@ def main() -> int:
                         p = spring_progress((local_frame / fps) / land_s) if land_s > 0 else 1.0
                         zp = 1.0 + (z_end - 1.0) * p
                         b = band["bbox"]
-                        sx0 = (cx + (b["x"] - cx) * zp) * kx
-                        sx1 = (cx + (b["x"] + b["w"] - cx) * zp) * kx
-                        sy0 = (cy + (b["y"] - cy) * zp) * ky
-                        sy1 = (cy + (b["y"] + b["h"] - cy) * zp) * ky
+                        # Renderer-exact reconstruction (format
+                        # v2.0): screen(p) = C(p) + zp*(p - F),
+                        # where F is the doc's base centre and C(p)
+                        # interpolates F -> (zoom.cx, zoom.cy) with
+                        # the same spring progress. The pre-v2.0
+                        # formula scaled about (cx, cy) directly,
+                        # which agreed with the renderer only while
+                        # the landing WAS the doc centre — for a
+                        # banded landing (F1) it would have measured
+                        # the wrong rect.
+                        fx0 = doc["bbox"]["x"] + doc["bbox"]["w"] / 2
+                        fy0 = doc["bbox"]["y"] + doc["bbox"]["h"] / 2
+                        ccx = fx0 + (cx - fx0) * p
+                        ccy = fy0 + (cy - fy0) * p
+                        sx0 = (ccx + (b["x"] - fx0) * zp) * kx
+                        sx1 = (ccx + (b["x"] + b["w"] - fx0) * zp) * kx
+                        sy0 = (ccy + (b["y"] - fy0) * zp) * ky
+                        sy1 = (ccy + (b["y"] + b["h"] - fy0) * zp) * ky
                         rect = (max(0, int(sx0)), min(iw, int(sx1)),
                                 max(0, int(sy0)), min(ih, int(sy1)), ih)
                         return img[:, :, 0] - img[:, :, 2], rect, gframe
@@ -541,6 +671,251 @@ def main() -> int:
                             f"credit end-state proof {sid}: credit washed out by the "
                             f"page beneath its plate at frame {gframe} (mean={mean:.1f}, "
                             f"std={std:.1f}) (iteration -06)")
+
+    # ---- G) DocPage content floor (format v2.0, flaw F3) ----
+    # A DocPage must show a real, readable page: at the landed
+    # frame, the fraction of the visible page region covered by
+    # dark print ("ink") must clear gates.docpage_min_ink_frac.
+    # A near-blank page — wrong crop onto a blank leaf, a blank
+    # verso, content washed out by the grade — measures ~0 and
+    # fails closed. Calibrated on E6's eleven DocPages (real text
+    # pages measure 0.10–0.28 at the land frame; a blank region
+    # measures < 0.01).
+    if args.segments:
+        segments = json.loads(Path(args.segments).read_text())
+        gates = limits.get("gates") or {}
+        ink_min = gates.get("docpage_min_ink_frac", 0.02)
+        shotlist_by_id = {s_["shot_id"]: s_ for s_ in shotlist["shots"]}
+        with tempfile.TemporaryDirectory() as td:
+            for seg in segments:
+                fps = seg.get("fps", 30)
+                starts = {sh["shot_id"]: sh["start_frame"] for sh in seg["shots"]}
+                for sh in seg["shots"]:
+                    sid = sh["shot_id"]
+                    mshot = man_shots.get(sid)
+                    srec = shotlist_by_id.get(sid)
+                    if not mshot or not srec or srec["template"] != "DocPage":
+                        continue
+                    doc = next((e for e in mshot["elements"] if e["kind"] == "doc"), None)
+                    zoom = (doc or {}).get("zoom")
+                    if not doc or not zoom:
+                        continue
+                    dur_frames = round(srec["duration_s"] * fps)
+                    land_s = zoom.get("land_s") or 0.7 * srec["duration_s"]
+                    local = max(0, min(dur_frames - 2, int(round((land_s + 0.3) * fps))))
+                    gframe = starts[sid] + local
+                    png = Path(td) / f"ink-{sid}.png"
+                    subprocess.run(
+                        ["ffmpeg", "-y", "-v", "error", "-i", seg["video"], "-vf",
+                         f"select=eq(n\\,{gframe})", "-vsync", "0", "-frames:v", "1", str(png)],
+                        check=True, stdin=subprocess.DEVNULL)
+                    img = np.asarray(Image.open(png).convert("L"), dtype=np.float64)
+                    ih, iw = img.shape
+                    kx, ky = iw / W, ih / H
+                    db = doc["bbox"]
+                    fx0 = int(max(0.0, (zoom["cx"] - db["w"] * zoom["z"] / 2)) * kx)
+                    fy0 = int(max(0.0, (zoom["cy"] - db["h"] * zoom["z"] / 2)) * ky)
+                    fx1 = int(min(W, zoom["cx"] + db["w"] * zoom["z"] / 2) * kx)
+                    fy1 = int(min(H, zoom["cy"] + db["h"] * zoom["z"] / 2) * ky)
+                    region = img[fy0:fy1, fx0:fx1]
+                    if region.size == 0:
+                        fails.append(f"docpage content floor {sid}: page end state is off-frame at frame {gframe}")
+                        continue
+                    ink = float((region < 110).mean())
+                    print(f"docpage content floor: {sid} @frame {gframe} ink fraction={ink:.3f} "
+                          f"(needs >= {ink_min})")
+                    if ink < ink_min:
+                        fails.append(
+                            f"docpage content floor {sid}: landed page is near-blank "
+                            f"(ink fraction {ink:.3f} < {ink_min}) at frame {gframe} — "
+                            f"wrong crop, blank leaf or washed-out scan (format v2.0)")
+
+    # ---- H) Centre-content backstop (format v2.0, flaw F3) ----
+    # For EVERY sampled shot (image-backed included — section C
+    # covers only text-only shots, at the midpoint), the frame's
+    # centre region (middle 50% x 44%) at +0.5 s and at the
+    # midpoint must not be near-black AND flat. This is the
+    # backstop for a genuinely empty frame (failed asset, wrong
+    # render) on any template. Calibrated on the delivered E6:
+    # all 92 shots pass with margin (the emptiest centre, the
+    # EndCard's matte at +0.5 s, measures mean 31.9 / std 35.3
+    # against the 26 / 14 thresholds shared with section C).
+    # Honest scope note: the owner's F3 instance (B4_C5, the
+    # "$4 million" NumberCard) is NOT caught by this or any
+    # pixel statistic measured — its centre is a dark composition
+    # void between two coin faces (mean 73.7, std 41.6), a
+    # composition/asset-fit judgment, not an empty frame. The
+    # DocPage half of F3 is section G above.
+    if args.segments:
+        segments = json.loads(Path(args.segments).read_text())
+        gates = limits.get("gates") or {}
+        c_mean_max = gates.get("centre_content_mean_max", gates.get("blackscreen_mean_max", 26.0))
+        c_std_max = gates.get("centre_content_std_max", gates.get("blackscreen_std_max", 14.0))
+        shotlist_by_id = {s_["shot_id"]: s_ for s_ in shotlist["shots"]}
+        with tempfile.TemporaryDirectory() as td:
+            for seg in segments:
+                fps = seg.get("fps", 30)
+                starts = {sh["shot_id"]: sh["start_frame"] for sh in seg["shots"]}
+                for sh in seg["shots"]:
+                    sid = sh["shot_id"]
+                    srec = shotlist_by_id.get(sid)
+                    if not srec:
+                        continue
+                    dur_frames = round(srec["duration_s"] * fps)
+                    for tag, local in (("+0.5s", int(0.5 * fps)),
+                                       ("mid", dur_frames // 2)):
+                        gframe = starts[sid] + local
+                        png = Path(td) / f"cc-{sid}-{tag}.png"
+                        subprocess.run(
+                            ["ffmpeg", "-y", "-v", "error", "-i", seg["video"], "-vf",
+                             f"select=eq(n\\,{gframe})", "-vsync", "0", "-frames:v", "1", str(png)],
+                            check=True, stdin=subprocess.DEVNULL)
+                        img = np.asarray(Image.open(png).convert("L"), dtype=np.float64)
+                        ih, iw = img.shape
+                        c = img[int(ih * 0.28):int(ih * 0.72), int(iw * 0.25):int(iw * 0.75)]
+                        mean, std = float(c.mean()), float(c.std())
+                        print(f"centre-content gate: {sid} @{tag} centre mean={mean:.1f} std={std:.1f}")
+                        if mean < c_mean_max and std < c_std_max:
+                            fails.append(
+                                f"centre-content gate {sid} @{tag}: frame centre is near-black "
+                                f"and flat (mean={mean:.1f} < {c_mean_max}, std={std:.1f} < "
+                                f"{c_std_max}) — an empty frame on an image-backed shot "
+                                f"(format v2.0)")
+
+    # ---- I) MapShot route registration + visibility (v2.0, F5) ----
+    # Registration: the travelling coin's measured gold centroid
+    # must sit within gates.map_registration_max_drift_px_at_1080
+    # of the position the manifest's camera record predicts for
+    # it — the prediction assumes the route is glued to the map,
+    # so an unglued (screen-space) route drifts by the camera's
+    # travel (tens to hundreds of px) and fails. Visibility: along
+    # the drawn route, sample points must show the line's warm
+    # signature against their local surround.
+    if args.segments:
+        import math
+
+        def spring_progress_i(u):
+            u = min(1.0, max(0.0, u))
+            raw = 1.0 - (1.0 + 6.0 * u) * math.exp(-6.0 * u)
+            return raw / (1.0 - 7.0 * math.exp(-6.0))
+
+        segments = json.loads(Path(args.segments).read_text())
+        gates = limits.get("gates") or {}
+        drift_max = gates.get("map_registration_max_drift_px_at_1080", 24) * s
+        vis_min = gates.get("map_line_min_on_line_frac", 0.75)
+        warm_min_i = gates.get("map_line_min_warmth_delta", 25.0)
+        shotlist_by_id = {s_["shot_id"]: s_ for s_ in shotlist["shots"]}
+        with tempfile.TemporaryDirectory() as td:
+            for seg in segments:
+                fps = seg.get("fps", 30)
+                starts = {sh["shot_id"]: sh["start_frame"] for sh in seg["shots"]}
+                for sh in seg["shots"]:
+                    sid = sh["shot_id"]
+                    mshot = man_shots.get(sid)
+                    srec = shotlist_by_id.get(sid)
+                    if not mshot or not srec or srec["template"] != "MapShot":
+                        continue
+                    path_el = next((e for e in mshot["elements"] if e["kind"] == "path"), None)
+                    map_el = next((e for e in mshot["elements"] if e["kind"] == "map"), None)
+                    if not path_el or path_el.get("space") != "map" or not path_el.get("points"):
+                        continue  # the manifest half of this gate already failed it in section A
+                    cam = (map_el or {}).get("camera")
+                    if not cam:
+                        continue
+                    pts = [(x * W, y * H) for x, y in path_el["points"]]
+                    segs_len = [math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])
+                                for i in range(1, len(pts))]
+                    total = sum(segs_len)
+
+                    def walk(dist):
+                        acc = 0.0
+                        for i, sg in enumerate(segs_len):
+                            if acc + sg >= dist:
+                                t = 0.0 if sg == 0 else (dist - acc) / sg
+                                return (pts[i][0] + (pts[i + 1][0] - pts[i][0]) * t,
+                                        pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t)
+                            acc += sg
+                        return pts[-1]
+
+                    def to_screen(q, local_frame):
+                        p = spring_progress_i((local_frame / fps) / srec["duration_s"]) \
+                            if srec["duration_s"] > 0 else 1.0
+                        scale = cam["scaleFrom"] + (cam["scaleTo"] - cam["scaleFrom"]) * p
+                        tx = cam["txFrom"] + (cam["txTo"] - cam["txFrom"]) * p
+                        return (W / 2 + scale * (q[0] - W / 2) + tx / 100.0 * W,
+                                H / 2 + scale * (q[1] - H / 2))
+
+                    pf, pt = path_el["frames"]["from"], path_el["frames"]["to"]
+                    probes = [pf + (pt - pf) * f for f in (0.3, 0.65, 0.95)]
+                    last_img = None
+                    last_local = None
+                    for local in probes:
+                        local_i = int(round(local))
+                        prog = spring_progress_i(((local_i - pf) / fps) / max(0.1, (pt - pf) / fps))
+                        coin = walk(prog * total)
+                        pred = to_screen(coin, local_i)
+                        gframe = starts[sid] + local_i
+                        png = Path(td) / f"map-{sid}-{local_i}.png"
+                        subprocess.run(
+                            ["ffmpeg", "-y", "-v", "error", "-i", seg["video"], "-vf",
+                             f"select=eq(n\\,{gframe})", "-vsync", "0", "-frames:v", "1", str(png)],
+                            check=True, stdin=subprocess.DEVNULL)
+                        img = np.asarray(Image.open(png).convert("RGB"), dtype=np.float64)
+                        ih, iw = img.shape[:2]
+                        kx, ky = iw / W, ih / H
+                        px, py = pred[0] * kx, pred[1] * ky
+                        win = 45 * s * kx
+                        x0, x1 = max(0, int(px - win)), min(iw, int(px + win))
+                        y0, y1 = max(0, int(py - win)), min(ih, int(py + win))
+                        sub = img[y0:y1, x0:x1]
+                        gold = (sub[:, :, 0] > 140) & (sub[:, :, 1] > 95) & \
+                               (sub[:, :, 2] < 130) & ((sub[:, :, 0] - sub[:, :, 2]) > 55)
+                        if gold.sum() < 12:
+                            fails.append(f"map registration {sid}: travelling coin not found near "
+                                         f"its predicted position at frame {gframe}")
+                            continue
+                        ys, xs = np.nonzero(gold)
+                        cxm, cym = xs.mean() + x0, ys.mean() + y0
+                        drift = math.hypot(cxm - px, cym - py) / kx
+                        print(f"map registration: {sid} @frame {gframe} drift={drift:.1f}px "
+                              f"(needs <= {drift_max:.0f}px at 1080 scale)")
+                        if drift > drift_max:
+                            fails.append(f"map registration {sid}: route drifts {drift:.0f}px from "
+                                         f"the map at frame {gframe} — the route is not glued "
+                                         f"to the map layer (format v2.0)")
+                        last_img, last_local = img, local_i
+                    # visibility along the drawn route at the last probe
+                    if last_img is not None:
+                        img = last_img
+                        ih, iw = img.shape[:2]
+                        kx, ky = iw / W, ih / H
+                        prog = spring_progress_i(((last_local - pf) / fps) / max(0.1, (pt - pf) / fps))
+                        rb = img[:, :, 0] - img[:, :, 2]
+                        on = 0
+                        n = 14
+                        ring_r = max(6, int(16 * s * kx))
+                        for k in range(n):
+                            q = walk(prog * total * (k + 0.5) / n)
+                            sx, sy = to_screen(q, last_local)
+                            cxp, cyp = int(sx * kx), int(sy * ky)
+                            if not (2 <= cxp < iw - 2 and 2 <= cyp < ih - 2):
+                                continue
+                            centre = float(rb[cyp - 1:cyp + 2, cxp - 1:cxp + 2].mean())
+                            ring = []
+                            for dx, dy in ((ring_r, 0), (-ring_r, 0), (0, ring_r), (0, -ring_r)):
+                                rx, ry = cxp + dx, cyp + dy
+                                if 0 <= rx < iw and 0 <= ry < ih:
+                                    ring.append(float(rb[ry, rx]))
+                            if not ring:
+                                continue
+                            if centre - sum(ring) / len(ring) >= warm_min_i:
+                                on += 1
+                        frac = on / n
+                        print(f"map visibility: {sid} on-line fraction={frac:.2f} (needs >= {vis_min})")
+                        if frac < vis_min:
+                            fails.append(f"map visibility {sid}: route reads on only "
+                                         f"{frac:.2f} of sampled points (< {vis_min}) — the line "
+                                         f"is too faint against the map (format v2.0)")
 
     if fails:
         print(f"CHECK FAIL ({len(fails)}):")

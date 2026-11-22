@@ -142,35 +142,40 @@ const PlateEl: React.FC<{ el: El; radius?: number }> = ({ el, radius = 3 }) => {
   );
 };
 
-const PhotoBg: React.FC<{ shot: ShotData; dim?: number }> = ({ shot, dim = 1 }) => {
+// Baked critically-damped spring camera (src/camera.mjs): the motion
+// history is a precomputed table, so the drift is frame-deterministic.
+// Only background layers ever move — text is never transformed.
+// Camera path (pilot iteration -05): the layout engine records the
+// backdrop camera on the element (props.camera in the shot data, else
+// the historical seed drift); render exactly that path, so the
+// manifest's camera is the camera on screen. Shared by PhotoBg and
+// the MapShot layer (format v2.0): ONE code path computes the camera
+// for every moving backdrop, so a layer glued to a backdrop can
+// never drift from it.
+function useBackdropCamera(shot: ShotData, kind: string) {
   const frame = useCurrentFrame();
   const { width, height, fps } = useVideoConfig();
-  // Baked critically-damped spring camera (src/camera.mjs): the motion
-  // history is a precomputed table, so the drift is frame-deterministic.
-  // Only this background layer ever moves — text is never transformed.
   const table = useMemo(() => springTable(shot.duration_s), [shot.duration_s]);
   const p = springAt(table, frame / fps, shot.duration_s);
-  // Camera path (pilot iteration -05): the layout engine records the
-  // backdrop camera on the photo element (props.camera in the shot
-  // data, else the historical seed drift); render exactly that path,
-  // so the manifest's camera is the camera on screen.
   const cam = useMemo(() => {
     try {
       const l = layoutShot(shot as any, { width, height, fps }) as { elements: El[] };
-      return (l.elements.find((e) => e.kind === 'photo') as any)?.camera as
+      return (l.elements.find((e) => e.kind === kind) as any)?.camera as
         { scaleFrom: number; scaleTo: number; txFrom: number; txTo: number } | undefined;
     } catch { return undefined; }
-  }, [shot, width, height, fps]);
-  let scale: number;
-  let tx: number;
+  }, [shot, width, height, fps, kind]);
   if (cam) {
-    scale = lerp(cam.scaleFrom, cam.scaleTo, p);
-    tx = lerp(cam.txFrom, cam.txTo, p);
-  } else {
-    const seed = [...shot.shot_id].reduce((a, c) => a + c.charCodeAt(0), 0);
-    scale = seed % 2 === 0 ? lerp(1.05, 1.12, p) : lerp(1.12, 1.05, p);
-    tx = (seed % 2 === 0 ? 1 : -1) * (p - 0.5) * 2.2;
+    return { scale: lerp(cam.scaleFrom, cam.scaleTo, p), tx: lerp(cam.txFrom, cam.txTo, p) };
   }
+  const seed = [...shot.shot_id].reduce((a, c) => a + c.charCodeAt(0), 0);
+  return {
+    scale: seed % 2 === 0 ? lerp(1.05, 1.12, p) : lerp(1.12, 1.05, p),
+    tx: (seed % 2 === 0 ? 1 : -1) * (p - 0.5) * 2.2,
+  };
+}
+
+const PhotoBg: React.FC<{ shot: ShotData; dim?: number }> = ({ shot, dim = 1 }) => {
+  const { scale, tx } = useBackdropCamera(shot, 'photo');
   if (!shot.asset) return null;
   return (
     <AbsoluteFill style={{ overflow: 'hidden', background: '#0e0d0b' }}>
@@ -179,6 +184,29 @@ const PhotoBg: React.FC<{ shot: ShotData; dim?: number }> = ({ shot, dim = 1 }) 
         transform: `translate(${tx}%, 0%) scale(${scale})`,
         filter: GRADE_FILTER.replace('0.97', String(0.97 * dim)),
       }} />
+    </AbsoluteFill>
+  );
+};
+
+// MapShot layer (format v2.0, flaw F5): the map image and everything
+// drawn ON the map (the route) live inside ONE div carrying the
+// backdrop camera transform, so the route is glued to the map by
+// construction. Before v2.0 the route was a sibling overlay in raw
+// screen coordinates — and the map underneath it moved on the legacy
+// seed drift, its camera not even recorded — so the line visibly
+// slid against the map whenever the camera moved.
+const MapLayer: React.FC<{ shot: ShotData; children?: React.ReactNode }> = ({ shot, children }) => {
+  const { scale, tx } = useBackdropCamera(shot, 'map');
+  if (!shot.asset) return null;
+  return (
+    <AbsoluteFill style={{ overflow: 'hidden', background: '#0e0d0b' }}>
+      <div style={{ position: 'absolute', inset: 0, transform: `translate(${tx}%, 0%) scale(${scale})` }}>
+        <Img src={staticFile(`img/${shot.asset.file}`)} style={{
+          width: '100%', height: '100%', objectFit: 'cover',
+          filter: GRADE_FILTER.replace('0.97', String(0.97 * 0.92)),
+        }} />
+        {children}
+      </div>
     </AbsoluteFill>
   );
 };
@@ -406,14 +434,19 @@ export const MapShot: React.FC<{ shot: ShotData }> = ({ shot }) => {
     const pulseFrac = ((frame % 36) + 36) % 36 / 36;
     // Series motif: a gold coin travels the route; each documented point
     // glows as the coin passes it.
+    // Route visibility (format v2.0, flaw F5): the old line was a
+    // 2.6 px gold core inside a translucent gold halo — over a busy
+    // antique map it washed out. The route now wears a dark casing
+    // (10 px, near-opaque) under a 4 px gold core, the cartographic
+    // convention for a route that must read over any terrain.
     pathNode = (
       <svg style={{ position: 'absolute', inset: 0 }} width={width} height={height}>
-        <path d={d} fill="none" stroke="rgba(201,170,115,0.35)" strokeWidth={7} strokeLinecap="round"
+        <path d={d} fill="none" stroke="rgba(13,11,8,0.88)" strokeWidth={10} strokeLinecap="round"
           strokeDasharray={total} strokeDashoffset={total * (1 - prog)} />
-        <path d={d} fill="none" stroke={GOLD} strokeWidth={2.6} strokeLinecap="round"
+        <path d={d} fill="none" stroke={GOLD} strokeWidth={4} strokeLinecap="round"
           strokeDasharray={total} strokeDashoffset={total * (1 - prog)} />
         {pts.map((pt, i) => (
-          <circle key={i} cx={pt[0]} cy={pt[1]} r={4} fill={GOLD} opacity={0.4} />
+          <circle key={i} cx={pt[0]} cy={pt[1]} r={4.5} fill={GOLD} opacity={0.95} stroke="rgba(13,11,8,0.88)" strokeWidth={1.6} />
         ))}
         <circle cx={dot[0]} cy={dot[1]} r={15 + pulseFrac * 15} fill="none"
           stroke="rgba(201,170,115,0.55)" strokeWidth={2} opacity={0.55 * (1 - pulseFrac)} />
@@ -431,8 +464,7 @@ export const MapShot: React.FC<{ shot: ShotData }> = ({ shot }) => {
   }
   return (
     <AbsoluteFill>
-      <PhotoBg shot={shot} dim={0.92} />
-      {pathNode}
+      <MapLayer shot={shot}>{pathNode}</MapLayer>
       {plate ? <PlateEl el={plate} /> : null}
       {label ? <TextEl el={label} color={GOLD} letterSpacing={label.fontSize ? label.fontSize * 0.08 : 0} /> : null}
       {credit ? <CreditEl el={credit} /> : null}
