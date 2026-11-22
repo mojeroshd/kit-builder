@@ -1427,6 +1427,150 @@ do not apply to this build: no audio code or data changed, and
 the proof segments carry no audio track, as in -08.
 
 
+## Render speed (2026-11-22) — chunked rendering, per-file grain, Actions route
+
+Owner's order for this phase: speed first — render bug fixes,
+then GitHub Actions chunked rendering as the PRIMARY render
+route, with this machine and the owner's نوشن environment as
+overflow when the Actions quota runs out (DECISIONS 2026-11-22).
+The audit's render findings (16/17: a 515 s episode logged
+RENDER_SECONDS=6637 across three serial passes at concurrency 1,
+staging computed twice) were recorded against the lean route;
+the frozen route carried the same disease class in milder form —
+serial per-segment CLI invocations, each re-bundling the project;
+a full re-bake on every proof run; and no timing record anywhere
+in the render pipeline (the audit build timed only the QC
+gates). This build closes those four.
+
+**Per-file grain seeding + bake cache (tools/bake_grade.py).**
+The grain stream is now seeded per file —
+`sha256("<recipe seed>:<file name>")` — so a file's baked pixels
+depend only on the file, its class and the recipe, never on the
+bake set (scheme tag `per-file-v1`; the recipe seed itself is
+unchanged). Proof on the E6 pool: with the old code the same
+file baked to `06154701…` alone and `5624186d…` inside a set of
+three; with the new code it bakes to `952db062…` both ways. A
+content-addressed cache (`bake-manifest.json` in the output
+directory: source SHA-256 + class + recipe hash per file) skips
+unchanged files on re-runs — measured on the proof prep: a cold
+bake of the 21 proof assets took 26.2 s, the identical re-prep
+0.34 s. `--force` rebakes; the stats file keeps rows for skipped
+files, so downstream consumers see the full set either way.
+
+**Chunked render driver (tools/render_chunks.py).** One entry
+point for every frozen render: bundle ONCE (`remotion bundle`),
+split each segment composition into frame-range chunks, render
+chunks through a process pool whose shape derives from the
+machine's cores (jobs = max(1, cores//2), per-render
+`--concurrency` = cores//jobs — 2×2 on a 4-core box, the
+E6-proven setting), join per segment by ffmpeg stream-copy.
+Every chunk's decoded frame count is verified against the
+requested range before it may join, and every joined segment's
+count against the plan — both fail closed. (The verification
+exists because the driver's first run passed `--frame-range`,
+which Remotion 4.0.534's render CLI silently ignores — the flag
+is `--frames` — and every "chunk" came back as a full segment;
+identical chunk file sizes exposed it, the join count would
+have caught it, and now the chunk check catches it at the
+source.) Modes `--plan` / `--chunk SEG:A-B` / `--join-only`
+are the Actions job shapes below. Every run writes its phase
+timings into the run record (`--record`, the same `phases`
+shape bake_grade writes): bake, bundle, render per chunk,
+render-wall, join per segment, gates per gate — the render
+pipeline's missing central timing log.
+
+**Inputs packager (tools/package_render_inputs.py).** Builds
+the self-contained zip a remote worker renders from: project
+sources, ONLY the baked images data.json names (a host project's
+accumulated public/ directory is never shipped whole), a pinned
+package.json + package-lock.json when supplied, gate inputs,
+and a plan.json (segment frame counts; optional final_gates
+target). The pinned manifest must name every package the frozen
+source imports directly — including ones Studio's tree only
+hoists transitively (`@remotion/layout-utils` is the proven
+case: bundle fails without it as a direct dependency).
+
+**Proof (E6 pilot sample segments, 2,405 frames at 960×540,
+this VM).** Old route — three serial whole-segment CLI renders
+at `--concurrency=2`, each invocation bundling itself: ≈58 s +
+65 s + 73 s ≈ 195 s. New route: bake 0.34 s (cached) + bundle
+4.9 s once + render wall 192.0 s (7 chunks of ≤450 frames) +
+joins 0.7 s; check_render on the joined segments CHECK PASS
+(193.1 s — the gate now costs as much as the render on this
+machine; recorded, not attacked here). On this VM the raw
+render wall is a wash — it is metered at 1.5 shared CPU and
+both routes saturate the same share; the local wins are the
+single bundle, the bake cache, the one staging, and the timing
+record. The structural win is the chunk shape itself: the same
+7 chunks on 7 separate runners run concurrently instead of
+sharing one metered share. Identity: the joined output vs the
+v2.0 proof renders differs only by the designed grain
+reseeding (sampled frames mean |Δ| 1.7–2.2, p99 ≤ 9); chunk
+encodes of identical ranges are framemd5-identical across the
+bundle route, the entry-point route, solo and parallel runs
+(627/627 frames on SegA, three independent renders); a joined
+segment vs a whole-segment encode of the same inputs differs
+only by encoder quantization on textured frames (worst
+measured frame mean |Δ| 2.48, p99 11 — below the bake's own
+grain amplitude).
+
+**Goldens.** All 18 re-rendered against the per-file bake and
+the registry regenerated — the pixel movement is the designed
+grain canonicalization and nothing else (golden_diff vs the
+v2.0 registry: full-photo goldens 5.7–7.9% of pixels at mean
+delta 3.4–3.9; DocPage 0.034%, NumberCard 0.331%; charts
+≤0.008% at mean ≤0.7; G-EndCard — no image backing — and
+G-QuoteCard pixel-identical, the controls). 16 of 18 registry
+hashes changed. The v2.0 observation is closed: goldens are
+now bake-set-independent, so a future golden diff that moves
+is a template change, never a bake-set accident.
+
+**GitHub Actions (the primary route).** The workflow lives at
+`TOOLCHAIN/FROZEN_FORMAT_V1/workflows/render.yml` — versioned
+there, NOT under `.github/workflows/`, because the repo's
+stored fine-grained PAT has no Workflows permission: on
+2026-11-22 GitHub rejected a push adding any workflow file
+server-side ("refusing to allow a Personal Access Token to
+create or update workflow … without `workflow` scope"), and
+the account's SSH key is not registered for git either. The
+file's header carries the one-time install (grant the token
+the Workflows permission and push it to
+`.github/workflows/render.yml`, or paste it there in the web
+UI). Design: `workflow_dispatch` (inputs tag, chunk frames,
+segment filter) → a plan job computes the chunk matrix from
+the package's data.json → one matrix job per chunk renders via
+the driver's `--chunk` mode on its own runner (concurrency
+from the runner's cores; chunk size defaults to 900 frames,
+bounding each job far under the 6-hour cap) → a join job joins
+with `--join-only`, verifies frame counts, runs check_render /
+final_gates when the package declares them, uploads the
+finished segments + merged run record as artifacts, and puts
+the per-phase timings table in the run summary. Inputs ride a
+prerelease of THIS repo (built by the packager), so every
+download uses the job's built-in GITHUB_TOKEN — the render
+needs no other credential and no API keys; QC stays a gate,
+upload stays local. The Studio-prerelease alternative was
+rejected: a kit-repo workflow cannot read Studio releases with
+the built-in token, and embedding a PAT in the workflow is not
+acceptable. Proof status: the prerelease route is live
+(`render-inputs-e6-samples-20261122` on this repo; a fresh
+download verified byte-identical), and the workflow's exact
+steps were simulated locally end-to-end from that download —
+npm ci from the generated lockfile (8 s), two chunk jobs, the
+join job with check_render exit 0 — producing a SegA
+framemd5-identical to the local driver run (627/627 frames).
+The Actions dispatch itself is the one step still outstanding:
+it cannot run until the workflow file is installed, per the
+blocker above.
+
+**نوشن timing (tools/time_one_chunk.sh).** A one-command script
+the owner runs in that environment against the same inputs
+package: it renders the first chunk of the first segment with
+the same driver and prints the machine facts + phase timings,
+so the overflow split rests on one measured number per machine.
+Prepared, not run — that environment is the owner's.
+
+
 ## STAGE_RULES triage appendix
 
 Each of the 44 rules of docs/STAGE_RULES.md, classified for this

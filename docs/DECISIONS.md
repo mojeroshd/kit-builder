@@ -1668,3 +1668,36 @@ build; the triage itself is the working record
   weekly-Testing-fallback text in this register is superseded
   by the RUNBOOK recovery section, not edited — this register
   is append-only history.
+
+## 2026-11-22 — Render route: GitHub Actions chunked rendering is primary; local machine and نوشن are overflow (owner)
+
+Date: 2026-11-22. Source: the owner's render-infrastructure
+order of 2026-11-22 (speed first in the trial-and-error phase:
+bug fixes, then Actions, then overflow). Recorded by the
+render-speed build; the method and proof live in
+docs/FROZEN_FORMAT_V1.md, "Render speed (2026-11-22)".
+
+- **Primary route.** Episode renders run as chunked GitHub
+  Actions jobs on the kit repo (tools/render_chunks.py
+  plan/chunk/join shapes; workflow versioned at
+  TOOLCHAIN/FROZEN_FORMAT_V1/workflows/render.yml). Render
+  inputs travel as a prerelease of the kit repo itself, so the
+  workflow needs no credential beyond the built-in GITHUB_TOKEN
+  and no API keys; QC gates run inside the join job, upload
+  stays local.
+- **Overflow.** When the Actions quota runs out, the
+  coordinator's machine and the owner's نوشن environment render
+  chunks with the same driver; tools/time_one_chunk.sh measures
+  that environment before work is split to it.
+- **Cost accepted.** The kit repo is private, so Actions
+  minutes beyond the included 2,000/month are a paid cost the
+  owner accepts for render speed. The public-render-repo
+  alternative was NOT chosen: it would expose episode inputs
+  before publication.
+- **Install blocker (open).** The stored fine-grained PAT has
+  no Workflows permission, so the workflow file cannot be
+  pushed under .github/workflows/ from this environment
+  (server-side rejection, 2026-11-22). Until the owner grants
+  that permission or installs the file via the web UI, the
+  route is proven by local simulation only and local rendering
+  remains the working route.
