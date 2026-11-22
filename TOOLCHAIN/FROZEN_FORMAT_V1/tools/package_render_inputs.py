@@ -22,16 +22,99 @@ downloads it with the built-in GITHUB_TOKEN of the same repo — no
 extra credential anywhere. (A Studio-repo prerelease would need a
 cross-repo token; that route was rejected on exactly that ground.)
 
+Trust boundary (audit round 2, item 9): the zip is built only from
+paths proven to be what they claim —
+  * no symlinks anywhere: a symlink in the walked trees, a symlinked
+    baked image, or a symlinked named input fails the build (a link
+    inside src/ otherwise smuggles its target's bytes into the zip
+    under the link's name);
+  * every walked file must resolve inside its root (project/src,
+    project/public/img);
+  * data.json asset names must be plain basenames — a traversal
+    name (../, a/b, an absolute path) fails the build instead of
+    escaping the image dir;
+  * after writing, the zip's entries are compared against the exact
+    allowlist of arcnames the build intended; any other entry fails
+    the build and the zip is removed.
+
+Render readiness (E1 Actions run 45046116526 failed on all 42
+chunks with "remotion CLI not found" because the first package
+carried an unprepared project): the packaged project must be able
+to render — its package.json must declare @remotion/cli (the
+package that provides the `remotion` bin) and a package-lock.json
+must be packaged whose install tree contains a package providing
+that bin, because the workflow installs with `npm ci`. Anything
+less fails here, at package time, not on every runner.
+
+The zip's SHA-256 is printed at the end: the render workflow takes
+it as the `inputs_sha256` dispatch input and verifies the download
+against it before extraction (audit round 2, item 10).
+
 Usage:
   python3 tools/package_render_inputs.py --project DIR --out F.zip \
       [--shotlist F] [--manifest F] [--package-json F] \
       [--plan-frames SEG=N]
 """
 import argparse
+import hashlib
 import json
-import shutil
 import zipfile
 from pathlib import Path
+
+
+def check_named_input(path, what):
+    """A CLI-named input file: must exist and must not be a symlink."""
+    p = Path(path)
+    if p.is_symlink():
+        raise SystemExit(f"{what} is a symlink ({p}) — refusing to "
+                         "package a linked file")
+    if not p.is_file():
+        raise SystemExit(f"{what} not found: {p}")
+    return p
+
+
+def check_render_ready(pkg_path, lock_path):
+    """Fail unless the packaged project can actually render: its
+    package.json declares @remotion/cli and the packaged lock's
+    install tree provides the `remotion` bin to `npm ci`."""
+    try:
+        pkg = json.loads(pkg_path.read_text())
+    except (OSError, json.JSONDecodeError) as exc:
+        raise SystemExit(f"package.json is not readable JSON: {exc}")
+    deps = {}
+    for key in ("dependencies", "devDependencies"):
+        if isinstance(pkg.get(key), dict):
+            deps.update(pkg[key])
+    if "@remotion/cli" not in deps:
+        raise SystemExit(
+            "packaged project is not render-ready: its package.json "
+            "does not declare @remotion/cli, so `npm ci` produces no "
+            "remotion CLI and every render chunk fails (E1 run "
+            "45046116526)")
+    if lock_path is None:
+        raise SystemExit(
+            "packaged project is not render-ready: no "
+            "package-lock.json to package, so the workflow's "
+            "`npm ci` cannot install the project at all")
+    try:
+        lock = json.loads(lock_path.read_text())
+    except (OSError, json.JSONDecodeError) as exc:
+        raise SystemExit(f"package-lock.json is not readable JSON: {exc}")
+    providers = []
+    if isinstance(lock.get("packages"), dict):
+        providers = [name for name, entry in lock["packages"].items()
+                     if isinstance(entry, dict)
+                     and isinstance(entry.get("bin"), dict)
+                     and "remotion" in entry["bin"]]
+    elif isinstance(lock.get("dependencies"), dict):
+        providers = [name for name in lock["dependencies"]
+                     if name == "@remotion/cli"]
+    if not providers:
+        raise SystemExit(
+            "packaged project is not render-ready: package-lock.json "
+            "installs no package providing the `remotion` bin "
+            "(@remotion/cli) — regenerate the lock from the project's "
+            "package.json")
 
 
 def main() -> int:
@@ -56,6 +139,12 @@ def main() -> int:
     for g in data.get("goldens", []):
         if g["shot"].get("asset"):
             needed.add(g["shot"]["asset"]["file"])
+    for name in sorted(needed):
+        if Path(name).name != name or name in ("", ".", ".."):
+            raise SystemExit(
+                f"data.json names a non-basename asset: {name!r} — "
+                "asset names must be plain file names inside "
+                "public/img; refusing to package a traversal path")
     plan = {"fps": data.get("fps", 30),
             "segments": [{"id": s["id"], "frames": s["frames"]}
                          for s in data["segments"]]}
@@ -63,33 +152,83 @@ def main() -> int:
         seg_id, _, n = args.plan_frames.partition("=")
         plan["final_gates"] = {"segment": seg_id, "plan_frames": int(n)}
 
+    pkg = check_named_input(
+        Path(args.package_json) if args.package_json
+        else project / "package.json", "package.json")
+    lock_given = (Path(args.package_lock) if args.package_lock
+                  else project / "package-lock.json")
+    lock = None
+    if lock_given.is_symlink():
+        raise SystemExit(f"package-lock.json is a symlink ({lock_given}) "
+                         "— refusing to package a linked file")
+    if lock_given.is_file():
+        lock = lock_given
+    check_render_ready(pkg, lock)
+
     out = Path(args.out).expanduser().resolve()
+    written = []
     n_files = 0
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+        src_root = (project / "src").resolve()
         for p in sorted((project / "src").rglob("*")):
+            if p.is_symlink():
+                raise SystemExit(
+                    f"symlink inside project/src: {p} — refusing to "
+                    "package a linked path (its target would enter "
+                    "the zip under the link's name)")
             if p.is_file():
-                z.write(p, f"project/src/{p.relative_to(project / 'src')}")
+                if not p.resolve().is_relative_to(src_root):
+                    raise SystemExit(
+                        f"project/src file escapes its root: {p}")
+                arc = f"project/src/{p.relative_to(project / 'src')}"
+                z.write(p, arc)
+                written.append(arc)
                 n_files += 1
         img_dir = project / "public" / "img"
+        img_root = img_dir.resolve()
         for name in sorted(needed):
             p = img_dir / name
+            if p.is_symlink():
+                raise SystemExit(
+                    f"baked image is a symlink: {p} — refusing to "
+                    "package a linked file")
             if not p.exists():
                 raise SystemExit(f"data.json names a missing baked image: {name}")
-            z.write(p, f"project/public/img/{name}")
+            if not p.resolve().is_relative_to(img_root):
+                raise SystemExit(f"baked image escapes public/img: {p}")
+            arc = f"project/public/img/{name}"
+            z.write(p, arc)
+            written.append(arc)
             n_files += 1
-        pkg = Path(args.package_json) if args.package_json else project / "package.json"
         z.write(pkg, "project/package.json")
-        lock = Path(args.package_lock) if args.package_lock else project / "package-lock.json"
-        if lock.exists():
+        written.append("project/package.json")
+        if lock is not None:
             z.write(lock, "project/package-lock.json")
+            written.append("project/package-lock.json")
         if args.shotlist:
-            z.write(args.shotlist, "gates/shotlist.json")
+            z.write(check_named_input(args.shotlist, "shotlist"),
+                    "gates/shotlist.json")
+            written.append("gates/shotlist.json")
         if args.manifest:
-            z.write(args.manifest, "gates/manifest.json")
+            z.write(check_named_input(args.manifest, "manifest"),
+                    "gates/manifest.json")
+            written.append("gates/manifest.json")
         z.writestr("plan.json", json.dumps(plan, indent=1) + "\n")
+        written.append("plan.json")
+    with zipfile.ZipFile(out) as z:
+        actual = z.namelist()
+    if sorted(actual) != sorted(written):
+        out.unlink()
+        raise SystemExit(
+            "packaged zip holds entries outside the intended allowlist "
+            f"(extra: {sorted(set(actual) - set(written))}, missing: "
+            f"{sorted(set(written) - set(actual))}) — zip removed")
+    digest = hashlib.sha256(out.read_bytes()).hexdigest()
     print(f"packaged {n_files} project files + plan.json "
           f"({', '.join(s['id'] for s in plan['segments'])}) -> {out} "
           f"({out.stat().st_size / 1e6:.1f} MB)")
+    print(f"sha256: {digest} (pass as the render workflow's "
+          "inputs_sha256 dispatch input)")
     return 0
 
 
