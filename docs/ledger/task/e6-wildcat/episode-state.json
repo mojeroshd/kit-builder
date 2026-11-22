@@ -5,8 +5,24 @@
   "stages": {
     "comparison": {
       "artifact": "comparison.md",
+      "attestations": [
+        {
+          "rule": "M1",
+          "status": "done"
+        },
+        {
+          "rule": "M2",
+          "status": "done"
+        },
+        {
+          "rule": "M3",
+          "status": "done"
+        }
+      ],
       "date": "2026-11-20",
+      "prev_digest": "0df5cad875bbf5303c20d6c065d071fa9259964a1e80c79cec60a7eb307c9f55",
       "recorded_by": "Agent (E6, owner full autonomy)",
+      "sealed_on": "2026-11-22",
       "sha256": "6b132ec27727df4eb9bca563e384443e203ea9bf92a9db8ebfffb9fe8d01ffa6"
     },
     "final_package": {
@@ -152,22 +168,104 @@
     },
     "text_lock": {
       "artifact": "narration.md",
+      "attestations": [
+        {
+          "rule": "X1",
+          "status": "done"
+        },
+        {
+          "rule": "X2",
+          "status": "waived",
+          "waiver": "W3"
+        },
+        {
+          "rule": "X3",
+          "status": "done"
+        },
+        {
+          "rule": "X4",
+          "status": "done"
+        },
+        {
+          "rule": "X5",
+          "status": "done"
+        }
+      ],
       "date": "2026-11-20",
+      "prev_digest": "a3d83e5c8f9c1de4f5c24f59f499057d82f959a1c24dc1e54f4155d570af6c06",
       "recorded_by": "Agent (E6, owner full autonomy)",
+      "sealed_on": "2026-11-22",
       "sha256": "78cd394e59cc520958c099c8be89c28a44f6e8067124739265450f7ffbf34c70"
     },
     "topic": {
       "artifact": "00_PLAN.md",
+      "attestations": [
+        {
+          "rule": "T1",
+          "status": "done"
+        },
+        {
+          "rule": "T2",
+          "status": "done"
+        },
+        {
+          "rule": "T3",
+          "status": "done"
+        },
+        {
+          "rule": "T4",
+          "status": "done"
+        }
+      ],
       "date": "2026-11-20",
+      "prev_digest": null,
       "recorded_by": "Agent (E6, owner full autonomy)",
+      "sealed_on": "2026-11-22",
       "sha256": "96e6cea34d63d345ae1de3c646f0400e422a66d73c8c4357c4042c6e43754b08"
     },
     "voice": {
       "artifact": "voice.md",
+      "attestations": [
+        {
+          "rule": "V2",
+          "status": "done"
+        },
+        {
+          "rule": "V3",
+          "status": "done"
+        },
+        {
+          "reason": "Request caps in code (the consolidated [K06] gate) postdate this 2026-11-20 run; synthesis ran on the byte-identical locked narration under the audio plan recorded in voice.md, and the true counts are in this entry's checks.",
+          "rule": "V4",
+          "status": "na"
+        },
+        {
+          "reason": "The flat master received the full-master ASR adjudication and targeted clip/acoustic checks recorded in voice.md; a human listen-through at every section join was not recorded for this master (the owner's 2026-11-22 viewing later found one glued join, which produced the 2026-11-22 voice-chunking amendment).",
+          "rule": "V5",
+          "status": "na"
+        },
+        {
+          "reason": "The three repairs ran under the then-current sentence-splice method, each logged with its acoustic proof in voice.md; the owner's 2026-11-22 ruling retires splices and requires whole-piece regeneration prospectively.",
+          "rule": "V6",
+          "status": "na"
+        },
+        {
+          "reason": "No wrong-voice, clipped-word or impossible-timestamp segment is documented in the flat run record; the three documented defect loci were repaired and each repaired section re-verified in full (voice.md).",
+          "rule": "V7",
+          "status": "na"
+        }
+      ],
+      "checks": {
+        "repair_log": "voice.md",
+        "repair_requests": 3,
+        "synthesis_requests": 10
+      },
       "date": "2026-11-20",
+      "prev_digest": "1ba87a978924fd789d8efa3a855026adce245cce74a300a26b1d20d4ed3295d2",
       "recorded_by": "Agent (E6 flat redo, owner ruling 2026-11-20)",
+      "sealed_on": "2026-11-22",
       "sha256": "48d93fe1dd94cc1f0bd00717456289c04b2d3be8f448992125c65587a78d678d"
     }
   },
-  "state_sha256": "69a5fc4fcf0551219ebef2628e856f125c769691430b51d3f55831898312635b"
+  "state_sha256": "1702227f4eab672ddf1064aab82ad18fdc171bf05ccc53234e9ed6d13ec8cbb4"
 }
