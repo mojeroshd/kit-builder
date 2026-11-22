@@ -1744,3 +1744,26 @@ arrive). Applied on branch task/audit2-fixes.
   the reader if absent; moving it would only recreate it.
   Lesson appends therefore keep running from clean worktrees,
   where the append guard's clean-tree requirement holds.
+
+## 2026-11-22 — Repository visibility: both repos stay private
+
+Date: 2026-11-22. Source: the owner's decision after the
+public-repo question was put to him with the history-scan
+results («مخزن خصوصی بمونه»).
+
+- **Decision.** mojeroshd/kit-builder and mojeroshd/Studio
+  remain private. The unlimited-Actions-minutes benefit of a
+  public repo does not outweigh the exposure below.
+- **Scan.** Both repos' full histories were scanned
+  (1,420 + 1,064 commits): no committed secrets, keys or
+  private-key material found (pattern scan of the local
+  clones; GitHub-side-only content was not scanned).
+- **The real exposure is the prereleases, not the code.**
+  GitHub releases inherit repo visibility, and the
+  render-inputs prereleases carry full unreleased narration
+  text (data.json spoken lines); sample, thumbnail and
+  caption prereleases would become public with the repos.
+- **Quota is not pressing.** 127 of the included 2,000
+  monthly Actions minutes used (owner's billing screenshot,
+  2026-11-22), $0 billed. Revisit only if the quota actually
+  binds.
