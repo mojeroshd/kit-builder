@@ -39,9 +39,25 @@ rule id in ``ATTESTATION_RULES``, status ``done``, or ``na`` with
 a non-empty reason). Records without the marker predate the
 system (E2–E5) and are grandfathered: their entries are checked
 for existence and integrity only, exactly as before.
+
+Waivers (owner decision, 2026-11-22): an attestation may instead
+be answered ``waived``, naming a row of the exceptions register
+(``docs/exceptions-register.json``; the same rows are rendered
+for humans in docs/STAGE_RULES.md). The gate loads the register
+and fails closed unless the named row exists, covers the same
+rule, and is unexpired on the stage entry's own date; a
+structurally defective register (an empty field, an unparseable
+expiry, a duplicated id, or more than one renewal row for one
+rule+path) fails every waiver claim. Legacy is hard-defined by
+``LEGACY_CUTOFF``: a markerless record may present a waiver at
+all only when every stage entry predates the cutoff — a newer
+record cannot claim legacy to dodge the register. The register
+path may be overridden with the ``EPISODE_STATE_EXCEPTIONS_REGISTER``
+environment variable (the test suite uses fixture registers).
 """
 import hashlib
 import json
+import os
 from datetime import date
 from pathlib import Path
 
@@ -56,6 +72,11 @@ TRANSITIONS = ('text_lock', 'voice', 'full_render', 'final_package')
 MAX_WALK = 6
 
 RULES_MARKER = 'stage-rules.v1'
+# Records created before this date are legacy (see the header);
+# the date also hard-defines which markerless records may present
+# a waiver at all (owner decision, 2026-11-22).
+LEGACY_CUTOFF = '2026-11-20'
+REGISTER_ENV = 'EPISODE_STATE_EXCEPTIONS_REGISTER'
 MAX_SYNTHESIS_REQUESTS = 2
 # Machine-checked hard rules per stage (docs/STAGE_RULES.md ids).
 MACHINE_RULES = {'voice': ('V1',)}
@@ -122,6 +143,120 @@ def rules_bound(record):
     return record.get('stage_rules') == RULES_MARKER
 
 
+def _parse_date(value):
+    if not isinstance(value, str):
+        return None
+    try:
+        return date.fromisoformat(value)
+    except ValueError:
+        return None
+
+
+def _register_path():
+    override = os.environ.get(REGISTER_ENV)
+    if override:
+        return Path(override)
+    return (Path(__file__).resolve().parents[4] / 'docs'
+            / 'exceptions-register.json')
+
+
+def _load_register():
+    """The exceptions register, structurally validated.
+
+    Returns (rows_by_id, errors). The register is a gate file: a
+    malformed row must fail closed, never silently weaken a
+    waiver check, so every structural defect is an error.
+    """
+    path = _register_path()
+    try:
+        data = json.loads(path.read_text(encoding='utf-8'))
+    except (OSError, ValueError) as exc:
+        return None, ['the exceptions register is unreadable: ' +
+                      str(path) + ': ' + str(exc)]
+    rows = data.get('exceptions') if isinstance(data, dict) else None
+    if not isinstance(rows, list):
+        return None, ['the exceptions register holds no exceptions list: ' +
+                      str(path)]
+    errors = []
+    by_id = {}
+    groups = {}
+    for row in rows:
+        if not isinstance(row, dict):
+            errors.append('exceptions register row is not an object: ' +
+                          json.dumps(row, ensure_ascii=False, sort_keys=True))
+            continue
+        rid = row.get('id')
+        label = rid if isinstance(rid, str) and rid else '<no id>'
+        for field in ('id', 'rule', 'path', 'reason', 'owner'):
+            value = row.get(field)
+            if not isinstance(value, str) or not value.strip():
+                errors.append('exceptions register row ' + label +
+                              ' has an empty ' + field +
+                              ' (no owner, no waiver)')
+        if _parse_date(row.get('expires')) is None:
+            errors.append('exceptions register row ' + label +
+                          ' has a missing or unparseable expires' +
+                          ' (no expiry, no waiver)')
+        if isinstance(rid, str) and rid:
+            if rid in by_id:
+                errors.append('exceptions register id ' + rid +
+                              ' is duplicated')
+            by_id[rid] = row
+        key = (row.get('rule'), row.get('path'))
+        groups[key] = groups.get(key, 0) + 1
+    for (rule, path), count in sorted(groups.items(), key=str):
+        if count > 2:
+            errors.append(
+                'exceptions register holds ' + str(count) + ' rows for rule ' +
+                str(rule) + ' at ' + str(path) + '; at most one renewal row ' +
+                'per (rule, path) — fix the underlying item instead')
+    return by_id, errors
+
+
+def _waiver_errors(stage, rule, item, entry):
+    """A 'waived' attestation stands only on a matching register row."""
+    wid = item.get('waiver')
+    if not isinstance(wid, str) or not wid.strip():
+        return ["stage '" + stage + "' attestation " + rule +
+                " is 'waived' without naming an exceptions register row" +
+                " ('waiver': <row id>)"]
+    by_id, errors = _load_register()
+    if errors:
+        return ["stage '" + stage + "' attestation " + rule + ' claims waiver ' +
+                wid + ' but the exceptions register is defective: ' +
+                '; '.join(errors)]
+    row = by_id.get(wid)
+    if row is None:
+        return ["stage '" + stage + "' attestation " + rule + ' claims waiver ' +
+                wid + ', which has no row in the exceptions register' +
+                ' (docs/exceptions-register.json)']
+    out = []
+    if row.get('rule') != rule:
+        out.append("stage '" + stage + "' attestation " + rule + ' claims waiver ' +
+                   wid + ', which covers rule ' + str(row.get('rule')) +
+                   ', not ' + rule)
+    entry_date = _parse_date(entry.get('date'))
+    if entry_date is None:
+        out.append("stage '" + stage + "' attestation " + rule + ' claims waiver ' +
+                   wid + ' but the stage entry carries no parseable date' +
+                   " to test the waiver's expiry against")
+    elif _parse_date(row['expires']) < entry_date:
+        out.append("stage '" + stage + "' attestation " + rule + ' claims waiver ' +
+                   wid + ', which expired ' + row['expires'] +
+                   ", before the stage entry's date " + str(entry.get('date')) +
+                   ' — an expired waiver is a red check, not a historical note')
+    return out
+
+
+def _uses_waiver(entry):
+    got = entry.get('attestations') if isinstance(entry, dict) else None
+    if isinstance(got, list):
+        for item in got:
+            if isinstance(item, dict) and item.get('status') == 'waived':
+                return True
+    return False
+
+
 def stage_rule_errors(record, stage, entry=None):
     """Hard-rule violations of one stage entry (docs/STAGE_RULES.md).
 
@@ -131,6 +266,26 @@ def stage_rule_errors(record, stage, entry=None):
     not a rule violation, and also returns [].
     """
     if not rules_bound(record):
+        # Hard legacy definition (owner decision, 2026-11-22):
+        # grandfathering covers records created before LEGACY_CUTOFF.
+        # A markerless record may present a waiver at all only when
+        # every stage entry predates the cutoff; a newer record
+        # cannot claim legacy to dodge the exceptions register.
+        # Records that present no waiver verify exactly as before.
+        entries = record.get('stages', {})
+        if isinstance(entries, dict) and any(
+                _uses_waiver(e) for e in entries.values()):
+            dates = [_parse_date(e.get('date')) for e in entries.values()
+                     if isinstance(e, dict)]
+            cutoff = _parse_date(LEGACY_CUTOFF)
+            if (not dates or any(d is None for d in dates)
+                    or any(d >= cutoff for d in dates)):
+                return [
+                    'the record presents a waived attestation without the '
+                    'stage-rules marker and its entries do not all predate ' +
+                    LEGACY_CUTOFF + '; a newer record cannot claim legacy — ' +
+                    'the waiver must stand on a row of the exceptions ' +
+                    'register (docs/STAGE_RULES.md)']
         return []
     if entry is None:
         entry = record.get('stages', {}).get(stage)
@@ -183,16 +338,18 @@ def stage_rule_errors(record, stage, entry=None):
                 continue
             rule = item['rule']
             seen.append(rule)
-            if item.get('status') not in ('done', 'na'):
+            if item.get('status') not in ('done', 'na', 'waived'):
                 errors.append(
                     "stage '" + stage + "' attestation " + rule +
-                    " must have status 'done' or 'na'")
+                    " must have status 'done', 'na' or 'waived'")
             elif item['status'] == 'na':
                 reason = item.get('reason')
                 if not isinstance(reason, str) or not reason.strip():
                     errors.append(
                         "stage '" + stage + "' attestation " + rule +
                         " is 'na' without a reason")
+            elif item['status'] == 'waived':
+                errors.extend(_waiver_errors(stage, rule, item, entry))
         if sorted(seen) != sorted(want):
             errors.append(
                 "stage '" + stage + "' attestations must cover exactly " +

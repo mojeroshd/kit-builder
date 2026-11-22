@@ -6,6 +6,7 @@ blocked-when-missing / blocked-when-changed / passes-when-valid,
 and the live wiring at Text Lock (script_locks.text_lock) and at
 the final package step (scripts/publication_step.py).
 """
+import os
 import subprocess
 import sys
 import tempfile
@@ -26,6 +27,13 @@ def attest(stage, **overrides):
         item.update(overrides.get(rule, {}))
         out.append(item)
     return out
+
+
+def register_row(rid, rule='X2', path='fixture text_lock record',
+                 reason='fixture reason', owner='Nikita',
+                 expires='2027-02-20'):
+    return {'id': rid, 'rule': rule, 'path': path, 'reason': reason,
+            'owner': owner, 'expires': expires}
 
 
 class EpisodeStateFixture(unittest.TestCase):
@@ -328,6 +336,160 @@ class StageRules(EpisodeStateFixture):
         checked = run('check', str(self.state), 'voice')
         self.assertEqual(checked.returncode, 0, checked.stderr)
         self.assertIn('Stage rules OK', checked.stdout)
+
+
+class Waivers(EpisodeStateFixture):
+    """Structured waivers (owner decision, 2026-11-22): an attestation
+    answered 'waived' stands only on a matching exceptions-register row."""
+
+    def setUp(self):
+        super().setUp()
+        self.register = self.dir / 'exceptions-register.json'
+        self._old_env = os.environ.get(E.REGISTER_ENV)
+        os.environ[E.REGISTER_ENV] = str(self.register)
+        self.addCleanup(self._restore_env)
+        self.write_register([
+            register_row('W-OK'),
+            register_row('W-OLD', path='fixture old record',
+                         expires='2026-11-01'),
+            register_row('W-WRONGRULE', rule='X3'),
+        ])
+
+    def _restore_env(self):
+        if self._old_env is None:
+            os.environ.pop(E.REGISTER_ENV, None)
+        else:
+            os.environ[E.REGISTER_ENV] = self._old_env
+
+    def write_register(self, rows):
+        import json
+        self.register.write_text(
+            json.dumps({'version': 1, 'exceptions': rows}),
+            encoding='utf-8')
+
+    def record_text_lock(self, x2):
+        self.record_all()
+        E.record_stage(self.state, 'text_lock', 'lock.json', 'test',
+                       '2026-11-19',
+                       attestations=attest('text_lock', X2=x2))
+
+    def test_registered_waiver_seals_and_verifies(self):
+        self.record_text_lock({'status': 'waived', 'waiver': 'W-OK'})
+        self.assertEqual(E.verify_stage(self.state, 'text_lock'), 'text_lock')
+        self.assertEqual(E.verify_previous(self.state, 'voice'), 'text_lock')
+
+    def test_one_renewal_row_is_allowed(self):
+        self.write_register([
+            register_row('W-OK'),
+            register_row('W-RENEW', reason='renewed reason',
+                         expires='2027-05-01'),
+        ])
+        self.record_text_lock({'status': 'waived', 'waiver': 'W-RENEW'})
+        self.assertEqual(E.verify_stage(self.state, 'text_lock'), 'text_lock')
+
+    def test_waiver_without_row_id_blocks(self):
+        with self.assertRaisesRegex(ValueError,
+                                    'without naming an exceptions register row'):
+            self.record_text_lock({'status': 'waived'})
+
+    def test_unregistered_waiver_blocks(self):
+        with self.assertRaisesRegex(ValueError,
+                                    'no row in the exceptions register'):
+            self.record_text_lock({'status': 'waived', 'waiver': 'W-MISSING'})
+
+    def test_waiver_for_another_rule_blocks(self):
+        with self.assertRaisesRegex(ValueError, 'covers rule X3, not X2'):
+            self.record_text_lock({'status': 'waived', 'waiver': 'W-WRONGRULE'})
+
+    def test_expired_waiver_blocks(self):
+        with self.assertRaisesRegex(ValueError, 'expired 2026-11-01'):
+            self.record_text_lock({'status': 'waived', 'waiver': 'W-OLD'})
+
+    def test_ownerless_register_row_blocks(self):
+        self.write_register([register_row('W-OK'),
+                             register_row('W-NOOWNER', owner='')])
+        with self.assertRaisesRegex(ValueError, 'empty owner'):
+            self.record_text_lock({'status': 'waived', 'waiver': 'W-OK'})
+
+    def test_third_row_for_same_rule_and_path_blocks(self):
+        self.write_register([register_row('W-A'), register_row('W-B'),
+                             register_row('W-C')])
+        with self.assertRaisesRegex(ValueError, 'at most one renewal row'):
+            self.record_text_lock({'status': 'waived', 'waiver': 'W-A'})
+
+    def test_unreadable_register_blocks(self):
+        os.environ[E.REGISTER_ENV] = str(self.dir / 'missing-register.json')
+        with self.assertRaisesRegex(ValueError,
+                                    'exceptions register is unreadable'):
+            self.record_text_lock({'status': 'waived', 'waiver': 'W-OK'})
+
+    def markerless_record(self, day):
+        return {'schema': E.SCHEMA, 'episode': 'handmade', 'stages': {
+            'topic': {'date': day, 'attestations': attest('topic')},
+            'text_lock': {'date': day, 'attestations': attest(
+                'text_lock', X2={'status': 'waived', 'waiver': 'W-OK'})}}}
+
+    def test_markerless_post_cutoff_record_cannot_claim_legacy(self):
+        record = self.markerless_record('2026-11-21')
+        errors = E.stage_rule_errors(record, 'text_lock')
+        self.assertTrue(any('cannot claim legacy' in e for e in errors),
+                        errors)
+
+    def test_markerless_pre_cutoff_record_stays_grandfathered(self):
+        record = self.markerless_record('2026-11-19')
+        self.assertEqual(E.stage_rule_errors(record, 'text_lock'), [])
+
+
+class ExceptionsRegisterDocs(unittest.TestCase):
+    """The register's two renderings — docs/exceptions-register.json
+    (machine) and the STAGE_RULES.md table (human) — must not drift."""
+
+    def test_stage_rules_table_matches_register_file(self):
+        old = os.environ.pop(E.REGISTER_ENV, None)
+        try:
+            by_id, errors = E._load_register()
+        finally:
+            if old is not None:
+                os.environ[E.REGISTER_ENV] = old
+        self.assertEqual(errors, [])
+        text = (ROOT / 'docs/STAGE_RULES.md').read_text(encoding='utf-8')
+        section = text.split('## Exceptions register', 1)[1]
+        rows = []
+        for line in section.splitlines():
+            if not line.startswith('|'):
+                continue
+            cells = [c.strip() for c in line.strip().strip('|').split('|')]
+            if cells[0] == 'ID' or cells[0].startswith('---'):
+                continue
+            rows.append(tuple(cells))
+        from_json = [(r['id'], r['rule'], r['path'], r['reason'],
+                      r['owner'], r['expires'])
+                     for r in by_id.values()]
+        self.assertEqual(sorted(rows), sorted(from_json))
+
+
+class RealRecordsUnchanged(EpisodeStateFixture):
+    """Existing sealed records verify exactly as before the waiver
+    mechanics landed (baseline captured 2026-11-22, pre-change)."""
+
+    def test_real_rules_bound_e1_record_unchanged(self):
+        state = (ROOT / 'docs/ledger/task/e1-1929/episode-state.json')
+        record = E.load(state)
+        self.assertEqual(record.get('stage_rules'), E.RULES_MARKER)
+        self.assertEqual(E.stage_rule_errors(record, 'text_lock'), [])
+        for transition in ('text_lock', 'voice', 'full_render'):
+            self.assertEqual(E.verify_previous(state, transition),
+                             E.PREVIOUS[transition])
+
+    def test_real_markerless_e6_record_unchanged(self):
+        state = (ROOT / 'docs/ledger/task/e6-wildcat/episode-state.json')
+        record = E.load(state)
+        self.assertNotIn('stage_rules', record)
+        for stage in E.STAGES:
+            self.assertEqual(E.stage_rule_errors(record, stage), [])
+        for transition in E.TRANSITIONS:
+            self.assertEqual(E.verify_previous(state, transition),
+                             E.PREVIOUS[transition])
 
 
 if __name__ == '__main__':

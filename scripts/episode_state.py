@@ -18,8 +18,11 @@ generations, counted separately from the cap; when above 0,
 --repair-log must reference the repair log), and every stage
 requires --attestations, a JSON file holding one
 {"rule", "status"} entry per checklist rule of the stage
-(status "done", or "na" with a "reason"). Legacy records without
-the stage-rules marker are grandfathered and record as before.
+(status "done", or "na" with a "reason", or "waived" with a
+"waiver" naming a row of the exceptions register,
+docs/exceptions-register.json — owner and expiry mandatory
+there). Legacy records without the stage-rules marker are
+grandfathered and record as before.
 """
 import argparse
 import json
