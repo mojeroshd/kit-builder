@@ -1624,3 +1624,47 @@ DocPage carrying a band on the spoken lines or declare
 `props.band_none` with the reason. The validator fails an
 undeclared absence. Implemented in library v2.0; the E6 audit
 list is in the method doc's v2.0 section.
+
+## 2026-11-22 — Audit-fix build: mechanism choices recorded (four external audits, triaged)
+
+The combined audit-fix build (branch `task/audit-fixes`) records
+these mechanism choices, each implemented and tested in that
+build; the triage itself is the working record
+(`audit-20261122-triage.md` in the coordinator's runtime):
+
+- **Voice count check binding date.** The [K06] machine count
+  check binds voice entries dated on or after **2026-11-21**
+  (`MACHINE_RULE_EFFECTIVE_DATES`, the RULE_EFFECTIVE_DATES
+  pattern). E6's voice entry (2026-11-20) ran under the
+  per-section pipeline method its voice.md documents — ten
+  section takes for the shipped flat master — before the
+  record-field cap was consolidated; its truthful counts
+  (10 mains, 3 repairs) are recorded as data in the entry.
+- **`na` ban set.** An `na` attestation is invalid for **D6 and
+  D12** (rules stating a count, a duration or a measurement) on
+  entries dated on or after **2026-11-23**. The E1 (2026-11-21)
+  and E6 (2026-11-22) scene_sample D12 `na` entries are
+  grandfathered as the documented old practice; no register
+  waiver was fabricated for them, because the owner never
+  approved one.
+- **Media byte source.** A stage entry whose artifact is a
+  git-external media file may carry `byte_source` {repo, tag,
+  asset} naming the GitHub prerelease holding the sealed bytes.
+  The byte binding is unchanged whenever the bytes are present;
+  an absent artifact with a byte source reports `in-release`
+  and gate errors name the source. Applied to E6's
+  scene_sample/full_render entries.
+- **Append-history grandfather.** Commit
+  `2502dae639ec69d168baac2ce17ce9d47a626d16` (L374) bundled its
+  method-doc section with the five derived append outputs
+  before verify-history was enforced against history; it is
+  named in `GRANDFATHERED_APPEND_COMMITS` in
+  scripts/append_lesson.py. Every later append is a clean
+  five-output commit; any new bundled append still fails.
+- **Route clarification.** The production route is Frozen
+  Format; the v3.1/lean route is legacy/reference (RUNBOOK,
+  "Current route (2026-11-22)"). The YouTube OAuth token is
+  permanent (app In production since 2026-11-20); the older
+  weekly-Testing-fallback text in this register is superseded
+  by the RUNBOOK recovery section, not edited — this register
+  is append-only history.

@@ -1,4 +1,4 @@
-> Scope: status. Active rules: docs/RULES.md.
+> Scope: status. Active rules: docs/RULES.md. Current production route (2026-11-22): Frozen Format only; autonomy suspended at the sample stage — see docs/RUNBOOK.md, "Current route (2026-11-22)".
 
 **Sweet-Spot policy:** Follow the [owner decision](DECISIONS.md#2026-11-14--sweet-spot--optimum-workflow-simplification) and active rules; default and documentation tests govern independent merges. The CLI still enforces its receipt checks; front checkpoints now carry the recorded epoch and consent, so a restore reinstates them under the existing project bindings — see the [F2 ledger](ledger/task/workflow-audit-01-f2.md).
 

@@ -58,7 +58,11 @@ API_BASE = "https://generativelanguage.googleapis.com/v1beta"
 UPLOAD_BASE = "https://generativelanguage.googleapis.com/upload/v1beta"
 MODEL_QUALITY = "gemini-3.8-flash"        # consolidated high-value passes (~20 req/day reported)
 MODEL_ROUTINE = "gemini-3.5-flash-lite"   # routine passes (~500 req/day reported)
-DEFAULT_BUDGET = 5
+DEFAULT_BUDGET = 5  # per-run sanity bound for THIS tool only — a
+# safety default against a runaway plan, not an owner policy cap:
+# the owner's standing rule (docs/RULES.md [C15], restated
+# 2026-11-20) is no agent-side rationing; raise --budget freely
+# when a planned run needs more.
 PROTECTED_DIR = Path.home() / "workspace" / "user" / "files"
 DEFAULT_KEY_FILE = PROTECTED_DIR / "API-Gemini.txt"
 MIME_BY_SUFFIX = {
