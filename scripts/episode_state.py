@@ -4,7 +4,7 @@
 Usage:
   episode_state.py record STATE STAGE ARTIFACT --by WHO [--date YYYY-MM-DD]
       [--synthesis-requests N] [--repair-requests N] [--repair-log REF]
-      [--attestations FILE]
+      [--attestations FILE] [--cold-review FILE]
   episode_state.py verify STATE TRANSITION   (text_lock|voice|full_render|final_package)
   episode_state.py check STATE STAGE         (any stage; hard rules, docs/STAGE_RULES.md)
   episode_state.py status STATE
@@ -21,8 +21,12 @@ requires --attestations, a JSON file holding one
 (status "done", or "na" with a "reason", or "waived" with a
 "waiver" naming a row of the exceptions register,
 docs/exceptions-register.json — owner and expiry mandatory
-there). Legacy records without the stage-rules marker are
-grandfathered and record as before.
+there). A scene_sample or full_render stage dated on or after
+2026-11-22 additionally requires --cold-review, a JSON file
+holding the entry's cold_review record {file_sha256, routes,
+triage_ref} (owner decision, 2026-11-22; rules D13/F7). Legacy
+records without the stage-rules marker are grandfathered and
+record as before.
 """
 import argparse
 import json
@@ -47,6 +51,7 @@ def main(argv=None):
     r.add_argument('--repair-requests', type=int)
     r.add_argument('--repair-log')
     r.add_argument('--attestations')
+    r.add_argument('--cold-review')
     v = sub.add_parser('verify')
     v.add_argument('state')
     v.add_argument('transition', choices=E.TRANSITIONS)
@@ -70,8 +75,13 @@ def main(argv=None):
             if a.attestations is not None:
                 attestations = json.loads(
                     Path(a.attestations).read_text(encoding='utf-8'))
+            cold_review = None
+            if a.cold_review is not None:
+                cold_review = json.loads(
+                    Path(a.cold_review).read_text(encoding='utf-8'))
             rec = E.record_stage(a.state, a.stage, a.artifact, a.by, a.date,
-                                 checks=checks, attestations=attestations)
+                                 checks=checks, attestations=attestations,
+                                 cold_review=cold_review)
             print('Recorded stage ' + a.stage + ': ' + rec['stages'][a.stage]['sha256'])
         elif a.cmd == 'verify':
             prev = E.verify_previous(a.state, a.transition)

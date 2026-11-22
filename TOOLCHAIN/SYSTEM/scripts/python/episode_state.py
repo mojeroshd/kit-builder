@@ -63,6 +63,17 @@ all only when every stage entry predates the cutoff — a newer
 record cannot claim legacy to dodge the register. The register
 path may be overridden with the ``EPISODE_STATE_EXCEPTIONS_REGISTER``
 environment variable (the test suite uses fixture registers).
+
+Cold review (owner decision, 2026-11-22): a scene_sample or
+full_render entry dated on or after ``COLD_REVIEW_CUTOFF`` must
+carry a structured ``cold_review`` record — {file_sha256, routes,
+triage_ref} — proving a cold first-viewer review of the exact
+delivered file ran before delivery to the owner: file_sha256 must
+equal the entry's own recorded artifact hash (a re-render
+invalidates the review), routes must include ``gemini-web`` (the
+mandatory sound+vision route), and triage_ref must reference the
+recorded triage of every finding. Entries dated before the cutoff
+verify exactly as before, as do markerless legacy records.
 """
 import hashlib
 import json
@@ -87,8 +98,16 @@ RULES_MARKER = 'stage-rules.v1'
 LEGACY_CUTOFF = '2026-11-20'
 REGISTER_ENV = 'EPISODE_STATE_EXCEPTIONS_REGISTER'
 MAX_SYNTHESIS_REQUESTS = 2
+# The cold-review gate applies to scene_sample / full_render
+# entries dated on or after this date (owner decision, 2026-11-22);
+# earlier entries verify exactly as before.
+COLD_REVIEW_CUTOFF = '2026-11-22'
+COLD_REVIEW_STAGES = ('scene_sample', 'full_render')
+COLD_REVIEW_RULES = {'scene_sample': 'D13', 'full_render': 'F7'}
+COLD_REVIEW_ROUTE = 'gemini-web'
 # Machine-checked hard rules per stage (docs/STAGE_RULES.md ids).
-MACHINE_RULES = {'voice': ('V1',)}
+MACHINE_RULES = {'voice': ('V1',), 'scene_sample': ('D13',),
+                 'full_render': ('F7',)}
 # Attested hard rules per stage: every other hard rule of the stage.
 # This table mirrors docs/STAGE_RULES.md exactly; the episode-state
 # tests parse the document and fail if the two drift apart.
@@ -285,6 +304,52 @@ def _uses_waiver(entry):
     return False
 
 
+def _cold_review_errors(stage, entry):
+    """The cold-review gate (owner decision, 2026-11-22).
+
+    A scene_sample / full_render entry dated on or after
+    COLD_REVIEW_CUTOFF stands only with a structured cold_review
+    record of the exact delivered file. An entry whose date cannot
+    be parsed cannot prove it predates the gate, so the gate
+    applies (fail closed).
+    """
+    rule = COLD_REVIEW_RULES[stage]
+    entry_date = _parse_date(entry.get('date'))
+    if (entry_date is not None
+            and entry_date < _parse_date(COLD_REVIEW_CUTOFF)):
+        return []
+    review = entry.get('cold_review')
+    if not isinstance(review, dict):
+        return ["stage '" + stage + "' must carry a cold_review record "
+                '{file_sha256, routes, triage_ref}: a cold review of the '
+                'exact delivered file is required before the file is '
+                'delivered to the owner (docs/STAGE_RULES.md, ' + rule + ')']
+    errors = []
+    if review.get('file_sha256') != entry.get('sha256'):
+        errors.append(
+            "stage '" + stage + "' cold_review.file_sha256 does not match "
+            "the stage artifact's recorded SHA-256 — the review must be "
+            'of the exact delivered file, and a re-render invalidates it '
+            '(docs/STAGE_RULES.md, ' + rule + ')')
+    routes = review.get('routes')
+    if (not isinstance(routes, list)
+            or any(not isinstance(r, str) for r in routes)
+            or COLD_REVIEW_ROUTE not in routes):
+        errors.append(
+            "stage '" + stage + "' cold_review.routes must list the "
+            'routes that ran and include ' + "'" + COLD_REVIEW_ROUTE + "'"
+            ' (the Gemini web route is mandatory) '
+            '(docs/STAGE_RULES.md, ' + rule + ')')
+    triage = review.get('triage_ref')
+    if not isinstance(triage, str) or not triage.strip():
+        errors.append(
+            "stage '" + stage + "' cold_review.triage_ref must reference "
+            'the recorded triage of every cold-review finding '
+            '(accepted / rejected-with-evidence / sample-context) '
+            '(docs/STAGE_RULES.md, ' + rule + ')')
+    return errors
+
+
 def stage_rule_errors(record, stage, entry=None):
     """Hard-rule violations of one stage entry (docs/STAGE_RULES.md).
 
@@ -320,7 +385,7 @@ def stage_rule_errors(record, stage, entry=None):
     if not entry:
         return []
     errors = []
-    if stage in MACHINE_RULES:
+    if stage == 'voice':
         checks = entry.get('checks')
         if not isinstance(checks, dict):
             checks = {}
@@ -351,6 +416,8 @@ def stage_rule_errors(record, stage, entry=None):
                     'checks.repair_log reference to the repair log (the voice '
                     'record file logging each repair with its defect proof '
                     'and post-repair verification) [K06]')
+    if stage in COLD_REVIEW_STAGES:
+        errors.extend(_cold_review_errors(stage, entry))
     full = ATTESTATION_RULES[stage]
     entry_date = _parse_date(entry.get('date'))
     want = [rule for rule in full
@@ -458,7 +525,7 @@ def verify_previous(path, transition):
 
 
 def record_stage(path, stage, artifact, recorded_by, on=None,
-                 checks=None, attestations=None):
+                 checks=None, attestations=None, cold_review=None):
     if stage not in STAGES:
         raise ValueError('Unknown episode stage: ' + str(stage))
     path = Path(path)
@@ -476,7 +543,9 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
         raise ValueError(
             "Cannot record stage '" + stage + "': the previous stage '" + prev +
             "' is missing or its artifact no longer matches its recorded SHA-256.")
-    if not rules_bound(record) and (checks is not None or attestations is not None):
+    if not rules_bound(record) and (checks is not None
+                                    or attestations is not None
+                                    or cold_review is not None):
         # New-format data on a legacy record opts that record into the
         # stage-rules system from this stage on (explicit, recorded here).
         record['stage_rules'] = RULES_MARKER
@@ -489,6 +558,8 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
         entry['checks'] = checks
     if attestations is not None:
         entry['attestations'] = attestations
+    if cold_review is not None:
+        entry['cold_review'] = cold_review
     if rules_bound(record):
         errors = stage_rule_errors(record, stage, entry)
         if errors:
