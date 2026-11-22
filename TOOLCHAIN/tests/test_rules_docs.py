@@ -54,6 +54,8 @@ CLASSIFICATION = {
     'docs/PHASE1_ISOLATION_REPORT.md': ('history', 'historical investigation'),
     'docs/RULES.md': ('rules', 'canonical active rules'),
     'docs/STAGE_RULES.md': ('rules', 'stage hard-rules checklists'),
+    'docs/FROZEN_FORMAT_V1.md': ('rules', 'frozen format method'),
+    'docs/STORY_FORMAT.md': ('rules', 'locked story format'),
     'docs/RUNBOOK.md': ('active', 'episode operations'),
     'docs/STUDIO_TEST_DEPENDENCIES.md': ('history', 'historical investigation'),
     'docs/agent-skills/kit-builder-agent-SKILL.md': ('pointer', 'Kit Builder skill'),
@@ -92,6 +94,7 @@ LOCATION_RULES = (
     ('TOOLCHAIN/', 'history', 'historical implementation material'),
     ('docs/ledger/', 'history', 'historical task ledger'),
     ('docs/archive/', 'history', 'archived root material'),
+    ('skills/', 'data', 'archived agent skill playbooks'),
 )
 HISTORY_NOTICES = {'TOOLCHAIN/': 'docs/TOOLCHAIN_HISTORY.md',
                    'CHANNEL_CONCEPT_EN.txt': 'docs/TOOLCHAIN_HISTORY.md',
