@@ -1767,3 +1767,15 @@ results («مخزن خصوصی بمونه»).
   monthly Actions minutes used (owner's billing screenshot,
   2026-11-22), $0 billed. Revisit only if the quota actually
   binds.
+
+## 2026-11-22 — Cold-review triage record: not stricter
+
+Date: 2026-11-22. Source: the owner's ruling on the round-2
+audit fix build's one deferred item («نباید سختگیرانه‌تر بشه»).
+
+- The cold-review triage record keeps its current form. The
+  round-2 auditor's proposal to require a per-finding
+  id/verdict/evidence structure is NOT adopted: the gate's
+  verdict-presence check stays as it is, and the sealed E6
+  receipt is untouched. Round-2 fix item 7c is closed as
+  not-to-do.
