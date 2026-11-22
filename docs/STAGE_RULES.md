@@ -33,6 +33,16 @@ blocker unsolvable after genuine search (docs/RULES.md, C16); stop on an
 HTTP 401/403/429 provider error and report the verbatim message
 (docs/RULES.md, C18).
 
+Gate-file integrity (owner decision, 2026-11-22; docs/DECISIONS.md):
+any change to this file, to `scripts/episode_state.py` or its core
+module (`TOOLCHAIN/SYSTEM/scripts/python/episode_state.py`), or to the
+Frozen Format limits, validators, negative tests or goldens lands in a
+commit that touches nothing else; the commit message carries the
+five-move summary — threshold moved / test made easier / checker
+silenced / work unfinished / exception appeared, each answered yes or
+no with one line; and a loosening never shares a commit with the work
+it unblocks.
+
 ## Topic (state stage: topic)
 
 - T1 — Pick a source-backed investigative money-history topic whose documented US connection is central, not peripheral. [attestation] Source: docs/RULES.md [K23]; docs/CHANNEL.md.
@@ -49,7 +59,7 @@ HTTP 401/403/429 provider error and report the verbatim message
 ## Text (state stage: text_lock)
 
 - X1 — Record the independent story-craft review sheet before the lock: eight items, each PASS or FAIL with quoted evidence from the script; a bare tick is invalid. [attestation] Source: docs/DECISIONS.md, 2026-11-19 (story-craft review sheet); TOOLCHAIN/RULES/story_craft.md.
-- X2 — Fix and re-review every FAIL and every independent-review watch item, or record an explicit waiver, before sealing the lock. [attestation] Source: docs/DECISIONS.md, 2026-11-19 (story-craft review sheet); docs/LESSONS.md, L353.
+- X2 — Fix and re-review every FAIL and every independent-review watch item, or record an explicit waiver as a row in the Exceptions register (owner and expiry mandatory), before sealing the lock. [attestation] Source: docs/DECISIONS.md, 2026-11-19 (story-craft review sheet); docs/LESSONS.md, L353.
 - X3 — Map every claim and number in the narration to the claim ledger; allow only declared roundings, verified against the precise sourced value. [attestation] Source: docs/DECISIONS.md, 2026-11-19 (declared roundings, option B); TOOLCHAIN/RULES/story_craft.md, sheet item 8.
 - X4 — Bind a duration plan to the actual script; never stretch, pad or speed the narration to hit a duration target. [attestation] Source: TOOLCHAIN/RULES/story_craft.md (adaptive duration, v17).
 - X5 — Verify every verbatim quotation in the narration as an exact substring of its cited source. [attestation] Source: docs/RULES.md [K03] (source quotation for every claim; mechanical form proven in the Episode 6 Stage 1 record).
@@ -97,3 +107,26 @@ HTTP 401/403/429 provider error and report the verbatim message
 - P5 — Run the Gemini machine QC as the pre-publication check inside its code-enforced request budget; on HTTP 429 stop with the partial report. [attestation] Source: docs/DECISIONS.md, 2026-11-20 (Gemini machine QC); docs/RUNBOOK.md (Gemini machine QC).
 - P6 — Publish verified handoffs as versioned private GitHub releases; never replace an existing release. [attestation] Source: docs/RULES.md [K09].
 - P7 — Set the video language and the title/description language to English in the upload metadata. [attestation] Source: TOOLCHAIN/SYSTEM/scripts/python/youtube_upload.py (built-in defaults, 2026-11-20).
+
+## Exceptions register
+
+A waiver of any rule above exists only as a row in this register. A
+waiver mentioned in a stage record or a run report without a row here
+is not a waiver. No owner, no waiver; no expiry, no waiver. Default
+lifetime 90 days from the owner's approval. On expiry the rule bites
+again until the owner renews the waiver — renewal is a NEW row with a
+new reason, never an edited expiry — or the underlying item is fixed.
+At most one renewal row per (rule, path): a third row requires fixing
+the underlying item instead.
+
+The machine-readable source the episode-state gate reads is
+`docs/exceptions-register.json`; the table below renders the same rows
+for human readers, and the two must not drift (the episode-state tests
+fail if they do). Seeded 2026-11-22 with the standing waivers, by the
+owner's delegated approval of the same date (docs/DECISIONS.md).
+
+| ID | Rule | Path | Reason | Owner | Expires |
+|----|------|------|--------|-------|---------|
+| W1 | X2 | docs/ledger/task/e1-1929/episode-state.json (text_lock stage only) | E1 review waiver W7: the pool "underwater by Tuesday" line (B9S3) is a spoken inference; basis declared in claim C09's limitations (arithmetic on C09+C10: pool bought above Thursday's market; Dow fell about 23% Mon-Tue); the reworded sentence carries its own quantification. Lapses earlier if E1's final seal lands first. | Nikita | 2027-02-20 |
+| W2 | X2 | docs/ledger/task/e1-1929/episode-state.json (text_lock stage only) | E1 review waiver W8: "Babson was right" / "mocked him" (B3) are narration-voice verdicts on the documented C06 prediction and the documented dip-and-recovery; no new fact, quantity or cause asserted. Lapses earlier if E1's final seal lands first. | Nikita | 2027-02-20 |
+| W3 | X2 | docs/ledger/task/e6-wildcat/episode-state.json (text_lock stage only) | E6 Oakland County figure ($5,000 x 3) is single-source: waived with basis recorded in claim C20 — Felch presents the example as drawn from the commissioners' report, and Pritchette's report (S3) independently documents the same machinery at the Oakland banks; the round-1 reviewer concurred with the waiver. | Nikita | 2027-02-20 |
