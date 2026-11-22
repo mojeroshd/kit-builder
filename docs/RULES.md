@@ -53,6 +53,8 @@ This is the only source of active rules. Lessons: TOOLCHAIN/RULES/experience-jou
 
 - [C43] Owner decisions live in one append-only register: docs/DECISIONS.md (Kit and Phase 1) and the Studio docs/CATALOG.md owner-verdict field (visuals). The task that receives an owner verdict records it there verbatim with date, scope and evidence link before merging. ADVISOR_HANDOFF links to the register and never restates or drops a decision. Every prompt's Reuse line names the latest owner-accepted entry first.
 
+- [C44] Mark every deliberate deferral in kit code at the exact line that carries it with a comment of the form `shortcut: <limit>, <upgrade trigger>`, naming its ceiling and the condition that forces the upgrade; a marker without an upgrade trigger is a defect. Before writing new code, climb the reuse ladder in AGENTS.md (need → inventory → stdlib/platform → installed dependency → one line → minimum code), the code-level form of C41. Harvest the markers into a debt ledger with `scripts/shortcut_debt.py`. Adopted narrowly from ponytail (owner-approved skills batch, 2026-11-22; see docs/DECISIONS.md): the marker and the ladder only — a session-wide smallest-change mode is NOT adopted, because the gates here are deliberately not minimal.
+
 ## Main agent
 
 - [A01] The main agent is advisor, coordinator and executor in one conversation (owner decision, 2026-11-18): it diagnoses, decides, reviews evidence and does the work itself across Kit Builder and Studio. It delegates to a subagent only when work is truly independent or parallelizable, or when an independent review is needed, with one self-contained English brief per subagent; two subagents may work in parallel only when neither depends on the other's unmerged work.
