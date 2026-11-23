@@ -1871,3 +1871,46 @@ cannot catch a pool audit that itself bound a wrong-subject
 photo to its line (Stage C is the catch), face geometry applies
 only where the pool records a face box, and structured
 depicts/date pool fields do not exist yet in episode pools.
+
+## Early-detection layer (2026-11-23) — checks, not templates
+
+Owner-approved build (DECISIONS, 2026-11-23) extending the
+funnel one stage earlier. No template behavior changed; the
+goldens are untouched. Four methods:
+
+- **Manifest math checks** in `tools/check_render.py` section A:
+  plate-vs-foreign-text overlap (a plate may cover only text it
+  backs, ≥90% containment = its own), orphan plates fail instead
+  of being skipped, and plates geometry cannot pair are paired
+  by element id for the same 0.3 s plate-lead gate. Negative
+  tests in `tools/gate_negative_tests.py` are built from the E7
+  type-case geometry (court DocPage credit/caption; NumberCard
+  plate/count frames 10 vs 190; corrected timings pass).
+  Shipped-data proof: E1 manifest — exactly the three known
+  residuals, identical to the unmodified checker; corrected E7
+  manifest — CHECK PASS.
+- **Unexpected-text scan** (`tools/unexpected_text_scan.py`):
+  multi-pass tesseract OCR of probe stills for non-document
+  shots (whole frame 2×, 3×2 tile grid, 4× top/bottom edge
+  strips; grayscale + autocontrast first — the series grade
+  defeats raw OCR, and tesseract options must precede the
+  input file). Flags words absent from the shot's declared
+  texts and the pool asset's audit fields; a triage report,
+  exit 0 with flags, exit 1 when nothing was inspected. On
+  the E7 pre-fix stills it flags the "HOUSEKEEPING." running
+  head (conf 45, edge-strip pass) among true column-edge words
+  of the backing page. Cost ~2–4 min/still on this VM.
+  Negative tests: `tools/text_scan_negative_tests.py`.
+- **Stills pack + muted-viewer probe**
+  (`tools/build_stills_pack.py`): contact sheets of ALL shots'
+  probe stills (a shot without a still fails the build) and
+  questions.json — per NumberCard/MapShot/chart key frame, the
+  sound-off question plus the expected reading extracted from
+  the manifest. pack.json hash-chains sheets + questions.
+  Tests: `tools/stills_pack_negative_tests.py`; on the real
+  E7 data the builder fails closed naming the 53 shots that
+  have no probe stills yet.
+- **Stage record**: STAGE_RULES D14/F8 ([machine],
+  owner-approved) + episode_state.py `stills_review` — see
+  docs/DECISIONS.md, 2026-11-23. The stills cold prompt is a
+  new fixed artifact in skills/cold-review/SKILL.md.
