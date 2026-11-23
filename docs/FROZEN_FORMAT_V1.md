@@ -1856,7 +1856,16 @@ section A
 fires the plate-lead gate on the shipped manifest's three
 remaining leads (B1_C5's disclosed 0.87 s residual and the two
 adjudicated sub-second overlaps) and is clean on a manifest
-rebuilt by the new layout from the same shotlist. Named gaps,
+rebuilt by the new layout from the same shotlist. The pixel
+proof on E1's bytes (recalibrated sections B/C/H, runs recorded
+in runtime/tmp/rootfix-proof/): on the pre-fix file the seven
+calibration shots produce no B/C/H findings (the eleven rejected
+findings stay silent) while B7_C6 — probed against its
+reconstructed pre-fix manifest — fires at both layers
+(plate-lead in section A; section B statement-plate std 4.7 and
+statement std 3.9 against the 5.0 floor, the adjudication's own
+measured values); on the delivered file B7_C6 and both bare
+QuoteCards are clean. Named gaps,
 accepted with precedent in v2.0's F3 note: the binding audit
 cannot catch a pool audit that itself bound a wrong-subject
 photo to its line (Stage C is the catch), face geometry applies
