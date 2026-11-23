@@ -182,7 +182,7 @@
       "value_max_chars": 10
     }
   },
-  "version": "2.0",
+  "version": "2.1",
   "gates": {
     "first_reveal_max_offset_s": 0.5,
     "count_min_window_s": 1.2,
@@ -217,7 +217,11 @@
     "map_line_min_on_line_frac": 0.75,
     "map_line_min_warmth_delta": 25,
     "centre_content_mean_max": 26,
-    "centre_content_std_max": 14
+    "centre_content_std_max": 14,
+    "plate_max_lead_s": 0.3,
+    "probe_start_offset_s": 0.35,
+    "centre_content_chart_mean_max": 8.0,
+    "centre_content_chart_std_max": 6.0
   },
   "complexity": {
     "max_elements_per_shot": 7,
