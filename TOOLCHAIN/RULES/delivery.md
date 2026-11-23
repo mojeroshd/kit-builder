@@ -187,11 +187,11 @@ Prevents `ERR_PNPM_IGNORED_BUILDS` for esbuild.
 
 | Package | Version |
 | --- | --- |
-| `remotion` | `4.0.534` |
-| `@remotion/cli` | `4.0.534` |
-| `@remotion/fonts` | `4.0.534` (local Inter) |
-| `@remotion/google-fonts` | `4.0.534` (always include) |
-| `@remotion/three` | `4.0.534` |
+| `remotion` | `4.0.546` |
+| `@remotion/cli` | `4.0.546` |
+| `@remotion/fonts` | `4.0.546` (local Inter) |
+| `@remotion/google-fonts` | `4.0.546` (always include) |
+| `@remotion/three` | `4.0.546` |
 | `three` / `@types/three` | `0.170.0` |
 | `@react-three/fiber` | `8.17.14` (v8 = React 18) |
 | `@react-three/postprocessing` | `2.16.6` |

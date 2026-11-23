@@ -1,6 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.measureText = void 0;
+// Browsers keep this module alive for the whole session (e.g. in Remotion
+// Studio), so the cache must not grow without bound for long editing sessions.
+const WORD_CACHE_MAX_ENTRIES = 1000;
 const wordCache = new Map();
 const takeMeasurement = ({ text, fontFamily, fontSize, fontWeight, letterSpacing, fontVariantNumeric, additionalStyles, textTransform, }) => {
     if (typeof document === 'undefined') {
@@ -48,7 +51,7 @@ const takeMeasurement = ({ text, fontFamily, fontSize, fontWeight, letterSpacing
  * @see [Documentation](https://remotion.dev/docs/layout-utils/measure-text)
  */
 const measureText = ({ text, fontFamily, fontSize, fontWeight, letterSpacing, fontVariantNumeric, validateFontIsLoaded, additionalStyles, textTransform, }) => {
-    const key = `${text}-${fontFamily}-${fontWeight}-${fontSize}-${letterSpacing}-${textTransform}-${JSON.stringify(additionalStyles)}`;
+    const key = `${text}-${fontFamily}-${fontWeight}-${fontSize}-${letterSpacing}-${fontVariantNumeric}-${textTransform}-${JSON.stringify(additionalStyles)}`;
     if (wordCache.has(key)) {
         return wordCache.get(key);
     }
@@ -88,6 +91,12 @@ const measureText = ({ text, fontFamily, fontSize, fontWeight, letterSpacing, fo
         }
     }
     const result = { height: boundingBox.height, width: boundingBox.width };
+    if (wordCache.size >= WORD_CACHE_MAX_ENTRIES) {
+        const oldest = wordCache.keys().next().value;
+        if (oldest !== undefined) {
+            wordCache.delete(oldest);
+        }
+    }
     wordCache.set(key, result);
     return result;
 };

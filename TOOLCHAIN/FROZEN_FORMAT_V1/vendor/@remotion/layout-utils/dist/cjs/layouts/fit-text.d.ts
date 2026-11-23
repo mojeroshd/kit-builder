@@ -3,12 +3,12 @@ export declare const fitText: ({ text, withinWidth, fontFamily, fontVariantNumer
     text: string;
     withinWidth: number;
     fontFamily: string;
-    fontWeight?: string | number | undefined;
-    letterSpacing?: string | undefined;
-    fontVariantNumeric?: string | undefined;
-    validateFontIsLoaded?: boolean | undefined;
-    textTransform?: TextTransform | undefined;
-    additionalStyles?: ModifyableCSSProperties<Partial<CSSStyleDeclaration>> | undefined;
+    fontWeight?: number | string;
+    letterSpacing?: string;
+    fontVariantNumeric?: string;
+    validateFontIsLoaded?: boolean;
+    textTransform?: TextTransform;
+    additionalStyles?: ModifyableCSSProperties;
 }) => {
     fontSize: number;
 };

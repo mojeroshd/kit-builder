@@ -302,7 +302,7 @@ NEVER be copied as generic project requirements.
 | ASR | `faster-whisper==1.2.1`, `ctranslate2==4.8.3`, CPU/int8 | Real local model executed; no speech sent to a cloud ASR provider. Not phonetic forced alignment. |
 | Audio decoding | `av==16.1.0` in an isolated Python 3.13.14 venv | Initial PyAV 19.0.1 failed on `metadata_errors`; 16.1.0 resolved THIS tested environment. This is an explicit compatibility recipe, not a universal supported-version matrix. |
 | Local model | `Systran/faster-whisper-base.en`, revision `3d3d5dee26484f91867d81cb899cfcf72b96be6c` | Explicit prepared download; English-specific weights, not a multilingual project default. |
-| Native host | Remotion 4.0.534; React 18.3.1; TypeScript 5.6.3; Chromium executable set explicitly | Existing protected production pins were not changed. Do not substitute installed host defaults. |
+| Native host | Remotion 4.0.546; React 18.3.1; TypeScript 5.6.3; Chromium executable set explicitly | Existing protected production pins were not changed. Do not substitute installed host defaults. |
 | Presentation | Local Inter; one finite semantic event at a time; common volume scale; quiet holds | Related level changes and transfer arrow share ONE earned event. Not permission for unrelated co-animation. |
 
 The prepared local model content digest in this reference is

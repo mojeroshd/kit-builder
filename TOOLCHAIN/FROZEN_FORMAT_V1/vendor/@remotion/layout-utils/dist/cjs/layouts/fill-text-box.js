@@ -3,6 +3,9 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.fillTextBox = void 0;
 const measure_text_1 = require("./measure-text");
 const fillTextBox = ({ maxBoxWidth, maxLines, }) => {
+    if (!Number.isInteger(maxLines) || maxLines < 1) {
+        throw new Error(`"maxLines" must be a positive integer, got ${maxLines}`);
+    }
     const lines = new Array(maxLines).fill(0).map(() => []);
     return {
         add: ({ text, fontFamily, fontWeight, fontSize, letterSpacing, fontVariantNumeric, validateFontIsLoaded, textTransform, additionalStyles, }) => {

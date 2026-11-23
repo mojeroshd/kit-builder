@@ -164,7 +164,7 @@ Every `04_REMOTION_EPISODE/` **must** match `EPISODE_SKELETON/` for tooling:
 
 1. Scripts: `start`, `studio`, `studio:audio`, `render`, `render:preview` (see skeleton `package.json`; `render:linux` = software GL).
 2. `pnpm.onlyBuiltDependencies: ["esbuild"]`.
-3. Pins: Remotion stack **4.0.534** (incl. `@remotion/three`), `three@0.170.0`, `@react-three/fiber@8.17.14`, `@react-three/postprocessing@2.16.6`, `postprocessing@6.36.4`, `lucide-react@0.468.0`, React **18.3.1**; retain `@remotion/google-fonts` only because it is pinned for upstream stack compatibility. Do not import/use it to load fonts; new approved typography loads bundled local Inter (no automatic migration of locked projects) via `@remotion/fonts@4.0.534` (no network font requests).
+3. Pins: Remotion stack **4.0.546** (incl. `@remotion/three`), `three@0.170.0`, `@react-three/fiber@8.17.14`, `@react-three/postprocessing@2.16.6`, `postprocessing@6.36.4`, `lucide-react@0.468.0`, React **18.3.1**; retain `@remotion/google-fonts` only because it is pinned for upstream stack compatibility. Do not import/use it to load fonts; new approved typography loads bundled local Inter (no automatic migration of locked projects) via `@remotion/fonts@4.0.546` (no network font requests).
 4. Root `props.final.json` always present; no `package-lock.json`; no unused `pnpm-workspace.yaml`.
 5. `<Composition id="Main" />` static string only (never `id={variable}`).
 6. README: Windows-safe — `pnpm run studio:audio` / `--props=props.final.json`; never single-quoted inline JSON props.
