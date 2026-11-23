@@ -25,6 +25,78 @@
       "sealed_on": "2026-11-23",
       "sha256": "6f554e4c299105f976d8fb7acef4ad613e8a995d5c49f5cb00e0631c7bde6eaf"
     },
+    "scene_sample": {
+      "artifact": "scene-sample-record.json",
+      "attestations": [
+        {
+          "rule": "D1",
+          "status": "done"
+        },
+        {
+          "rule": "D2",
+          "status": "done"
+        },
+        {
+          "rule": "D3",
+          "status": "done"
+        },
+        {
+          "rule": "D4",
+          "status": "done"
+        },
+        {
+          "rule": "D5",
+          "status": "done"
+        },
+        {
+          "rule": "D6",
+          "status": "done"
+        },
+        {
+          "rule": "D7",
+          "status": "done"
+        },
+        {
+          "rule": "D8",
+          "status": "done"
+        },
+        {
+          "rule": "D9",
+          "status": "done"
+        },
+        {
+          "rule": "D10",
+          "status": "done"
+        },
+        {
+          "rule": "D11",
+          "status": "done"
+        },
+        {
+          "rule": "D12",
+          "status": "done"
+        }
+      ],
+      "byte_source": {
+        "asset": "e7-samples.mp4",
+        "repo": "mojeroshd/Studio",
+        "tag": "test-e7-samples-20261123-01"
+      },
+      "cold_review": {
+        "file_sha256": "b725a0447909915fe1ad0210eca1ba0712d96c0d96c7b846236d50e61aab9f0e",
+        "routes": [
+          "gemini-web",
+          "chatgpt-web"
+        ],
+        "triage_ref": "docs/ledger/task/e7-central-america/cold-review-triage-samples.md",
+        "triage_sha256": "8b0e43c1fd0b25b7f893c88a17ce9214a1574a7300344c423b0b73f74d92aab4"
+      },
+      "date": "2026-11-23",
+      "prev_digest": "26c2ed66f9c1f6df204b26069b43ecc5c5353e2e0d3be3964471664cdb672eaa",
+      "recorded_by": "Agent (coordinator)",
+      "sealed_on": "2026-11-23",
+      "sha256": "3c731e85a4909c5f8747a41d5717984b986d1195a53435c3dd77fe111b0fdec9"
+    },
     "text_lock": {
       "artifact": "narration.md",
       "attestations": [
@@ -142,5 +214,5 @@
       "sha256": "ca9ccf67997631101f04df89699ebfd69a628fa3cd1278640d958bb6e385ef68"
     }
   },
-  "state_sha256": "dac3561d159acdba044b47b439f3ee49209d0a85f4eeabc6097162f5bb712629"
+  "state_sha256": "150623dc45242fdd9fbbd8545b4dce9fe16ee60422cf11edbec1a2c741068212"
 }
