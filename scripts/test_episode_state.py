@@ -361,18 +361,28 @@ class StageRules(EpisodeStateFixture):
                 capture_output=True, text=True)
         art = {'topic': 'plan.md', 'comparison': 'comparison.md',
                'text_lock': 'lock.json'}
+        # Pin the entry date: 2026-11-22 is on/after the voice count
+        # check's binding date (2026-11-21, so the blocked attempt
+        # below still fails on synthesis_requests) and before
+        # EVIDENCE_FROM (2026-11-23), so this happy-path fixture does
+        # not fall under the text-lock evidence-binding rule, which
+        # has its own dedicated tests. An unpinned 'today' made the
+        # test calendar-bound: it started failing on 2026-11-23.
         for stage in ('topic', 'comparison', 'text_lock'):
             result = run('record', str(self.state), stage, art[stage],
-                         '--by', 'test', '--attestations',
+                         '--by', 'test', '--date', '2026-11-22',
+                         '--attestations',
                          str(self.dir / ('att-' + stage + '.json')))
             self.assertEqual(result.returncode, 0, result.stderr)
         att = self.dir / 'att-voice.json'
         att.write_text(json.dumps(attest('voice')), encoding='utf-8')
         blocked = run('record', str(self.state), 'voice', 'voice.mp3',
-                      '--by', 'test', '--attestations', str(att))
+                      '--by', 'test', '--date', '2026-11-22',
+                      '--attestations', str(att))
         self.assertEqual(blocked.returncode, 2)
         self.assertIn('synthesis_requests', blocked.stderr)
         ok = run('record', str(self.state), 'voice', 'voice.mp3', '--by', 'test',
+                 '--date', '2026-11-22',
                  '--synthesis-requests', '2', '--repair-requests', '0',
                  '--attestations', str(att))
         self.assertEqual(ok.returncode, 0, ok.stderr)
