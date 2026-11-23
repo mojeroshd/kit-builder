@@ -1779,3 +1779,16 @@ audit fix build's one deferred item («نباید سختگیرانه‌تر بش
   verdict-presence check stays as it is, and the sealed E6
   receipt is untouched. Round-2 fix item 7c is closed as
   not-to-do.
+
+## 2026-11-23 — Correction to lesson L382's test count
+
+Date: 2026-11-23. Source: the closing agent's own disclosure
+on the L382 append (commit da04a05).
+
+- L382's tested_remedy and evidence say "gate suites pass
+  130/130". The count verified by the pre-push hook is
+  **112 tests, OK**; 130 is the broader direct unittest run
+  of the two test modules (scripts.test_episode_state +
+  scripts.test_youtube_upload). Both runs had zero failures;
+  only the attribution in L382 is wrong. The journal is
+  append-only, so the correction lives here.
