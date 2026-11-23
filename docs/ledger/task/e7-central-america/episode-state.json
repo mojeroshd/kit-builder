@@ -1,0 +1,107 @@
+{
+  "episode": "e7-central-america",
+  "schema": "timeledger.episode-state.v1",
+  "stage_rules": "stage-rules.v1",
+  "stages": {
+    "comparison": {
+      "artifact": "comparison.md",
+      "attestations": [
+        {
+          "rule": "M1",
+          "status": "done"
+        },
+        {
+          "rule": "M2",
+          "status": "done"
+        },
+        {
+          "rule": "M3",
+          "status": "done"
+        }
+      ],
+      "date": "2026-11-23",
+      "prev_digest": "ce12d42aaf025de4f7ef45e0d1278fd802b13fe3c649dbeadf775bde140d8b70",
+      "recorded_by": "Agent (E7 text stage)",
+      "sealed_on": "2026-11-23",
+      "sha256": "6f554e4c299105f976d8fb7acef4ad613e8a995d5c49f5cb00e0631c7bde6eaf"
+    },
+    "text_lock": {
+      "artifact": "narration.md",
+      "attestations": [
+        {
+          "rule": "X1",
+          "status": "done"
+        },
+        {
+          "rule": "X2",
+          "status": "done"
+        },
+        {
+          "rule": "X3",
+          "status": "done"
+        },
+        {
+          "rule": "X4",
+          "status": "done"
+        },
+        {
+          "rule": "X5",
+          "status": "done"
+        },
+        {
+          "rule": "X6",
+          "status": "done"
+        }
+      ],
+      "date": "2026-11-23",
+      "evidence": {
+        "files": {
+          "claim_ledger": {
+            "artifact": "Episode_Claim_Ledger_SS-Central-America_E7.csv",
+            "sha256": "23d803f4460b8fc2e18e734c18bd812666553c7290b19dd9bc14f8787e0b5992"
+          },
+          "independent_review": {
+            "artifact": "review.md",
+            "sha256": "ab77849fd39aa3804b497919c2a756acb0f22c9c77037dd3f8f7b5ed60c69d4a"
+          },
+          "story_craft_sheet": {
+            "artifact": "self-check.md",
+            "sha256": "80ec5632b35835db5955663973224d0e4bd754e5921cb4eeca1c1eeba1d04478"
+          }
+        },
+        "reviewer": "Independent reviewer (Agent), 2026-11-23"
+      },
+      "prev_digest": "55ba5b5fcdc6e7398f7a337f9f28da6e652e5c017edb011656ac9695a4b6b692",
+      "recorded_by": "Agent (E7 text lock) — shora decision 2026-11-23 under owner delegation",
+      "sealed_on": "2026-11-23",
+      "sha256": "2e934c66f4df786806e088fcaaaf714204e38b99f1a4c3454581df66d71008aa"
+    },
+    "topic": {
+      "artifact": "00_PLAN.md",
+      "attestations": [
+        {
+          "rule": "T1",
+          "status": "done"
+        },
+        {
+          "rule": "T2",
+          "status": "done"
+        },
+        {
+          "rule": "T3",
+          "status": "done"
+        },
+        {
+          "rule": "T4",
+          "status": "done"
+        }
+      ],
+      "date": "2026-11-23",
+      "prev_digest": null,
+      "recorded_by": "Agent (E7 text stage)",
+      "sealed_on": "2026-11-23",
+      "sha256": "ecb0a7a652d196eb296b4748a5f9671082199e93bbc2a179534675b0b6aac509"
+    }
+  },
+  "state_sha256": "4adc97482de5da097c4abc5c5dde08577a7894f62d9a541c03585bb195864bfa"
+}
