@@ -4,7 +4,10 @@
 + iteration -06: DocPage land-and-hold, band draw-on;
 + format v2.0: chart data-source credits, credit/pool binding,
   document-content declarations, banded DocPage landing,
-  plate-hug + MapShot glue manifest gates).
+  plate-hug + MapShot glue manifest gates;
++ root-fix build 2026-11-23: KineticStatement groups window
+  derivation + tail rule, rendered-string audit, asset-binding
+  audit, focal range + face geometry, QuoteCard backdrop).
 
 Proves the two enforcement layers reject an out-of-limits prop for
 EVERY new template: the pre-render validator (exit 1 with the rule
@@ -595,6 +598,229 @@ def main() -> int:
         print(f"BAD screen-space MapShot manifest: check_render exit {rc}, rule named: {'map-space' in out} (want exit 1 + rule)")
         if not ok:
             fails.append(f"map-glue BAD manifest not rejected as expected:\n{out}")
+
+        # ---- root-fix build (2026-11-23): Stage A gates, groups
+        # window derivation, string audit, binding audit, focal /
+        # face geometry, QuoteCard backdrop ----
+        (td / "cues_r.json").write_text(json.dumps(
+            {"spans": [{"id": "C01", "span_start": 0.0, "span_end": 6.0}]}))
+
+        def run_validator_r(shotlist):
+            p = td / "shotlist_r.json"
+            p.write_text(json.dumps(shotlist))
+            r = subprocess.run(
+                [sys.executable, str(HERE / "validate_shotlist.py"),
+                 "--shotlist", str(p), "--pool", str(td / "pool.json"),
+                 "--cues", str(td / "cues_r.json"), "--assets-dir", str(assets)],
+                capture_output=True, text=True)
+            return r.returncode, r.stdout + r.stderr
+
+        def ks_shotlist(groups, extra=None):
+            st = {"text": "A LEGEND NEEDS A DATE", "groups": groups, "out": 5.8}
+            if extra:
+                st.update(extra)
+            return {"shots": [{"shot_id": "R-KS", "template": "KineticStatement",
+                               "start": 0.0, "end": 6.0, "duration_s": 6.0,
+                               "narration": {"cue_id": "C01"}, "asset_id": "A1",
+                               "asset": {"file": "a1.jpg"}, "credit": "Public domain",
+                               "props": {"statement": st}}]}
+
+        good_groups = [{"text": "A LEGEND", "at": 3.0},
+                       {"text": "NEEDS A DATE", "at": 4.0}]
+        rc, out = run_validator_r(ks_shotlist(good_groups))
+        print(f"GOOD groups statement: validator exit {rc} (want 0)")
+        if rc != 0:
+            fails.append(f"GOOD groups statement rejected:\n{out}")
+        rc, out = run_manifest(ks_shotlist(good_groups))
+        ok = rc == 0
+        if ok:
+            man_r = json.loads((td / "manifest.json").read_text())
+            ks = man_r["shots"][0]
+            plate = next(e for e in ks["elements"] if e["id"].endswith(":statement-plate"))
+            stmt = next(e for e in ks["elements"] if e["id"].endswith(":statement"))
+            ok = plate["frames"]["from"] == 86 and bool(stmt.get("groupTimes"))
+            detail = f"plate.from={plate['frames']['from']} groupTimes={bool(stmt.get('groupTimes'))}"
+        else:
+            detail = out
+        print(f"GOOD groups statement: layout derives the plate window from the first "
+              f"group's onset (plate.from == 86, groupTimes recorded): {ok} ({detail})")
+        if not ok:
+            fails.append(f"groups window derivation wrong: {detail}")
+
+        # The E1 defect shape: groups landing seconds in, with the
+        # old hardcoded-era reveal [0.05, 0.9] still in the data.
+        # The layout must derive the same window (the reveal is
+        # inert in groups mode) — the class cannot recur.
+        rc, out = run_manifest(ks_shotlist(good_groups, {"reveal": [0.05, 0.9]}))
+        ok = rc == 0
+        if ok:
+            man_r = json.loads((td / "manifest.json").read_text())
+            plate = next(e for e in man_r["shots"][0]["elements"]
+                         if e["id"].endswith(":statement-plate"))
+            ok = plate["frames"]["from"] == 86
+            detail = f"plate.from={plate['frames']['from']}"
+        else:
+            detail = out
+        print(f"E1-shape groups data (reveal [0.05, 0.9], groups at 3.0/4.0): derived "
+              f"window still starts at the first onset: {ok} ({detail})")
+        if not ok:
+            fails.append(f"E1-shape groups data did not derive the onset window: {detail}")
+
+        tail_groups = [{"text": "A LEGEND", "at": 3.0},
+                       {"text": "NEEDS A DATE", "at": 5.5}]
+        rc, out = run_validator_r(ks_shotlist(tail_groups))
+        ok = rc == 1 and "static-first" in out
+        print(f"BAD groups tail (completed statement rests 0.05s): validator exit {rc}, "
+              f"rule named: {'static-first' in out} (want exit 1 + rule)")
+        if not ok:
+            fails.append(f"groups tail: validator did not reject as expected:\n{out}")
+        rc, out = run_manifest(ks_shotlist(tail_groups))
+        ok = rc == 1 and "static-first" in out
+        print(f"BAD groups tail: layout/manifest exit {rc}, rule named: {'static-first' in out} (want 1 + rule)")
+        if not ok:
+            fails.append(f"groups tail: layout engine did not throw as expected:\n{out}")
+
+        # Rendered-string audit: the E1 '· locked text' leak shape
+        # in a chart source, and a TODO in a caption.
+        props = copy.deepcopy(GOOD_PROPS)
+        props["MoneyFlow"]["source"] = "Internal draft — locked text"
+        rc, out = run_validator(build_shotlist(props))
+        ok = rc == 1 and "rendered-string audit" in out
+        print(f"BAD chart source carrying a production note: validator exit {rc}, "
+              f"rule named: {'rendered-string audit' in out} (want exit 1 + rule)")
+        if not ok:
+            fails.append(f"string audit (source): validator did not reject as expected:\n{out}")
+        props = copy.deepcopy(GOOD_PROPS)
+        props["AreaCompare"]["caption"]["text"] = "TODO: fix the wording"
+        rc, out = run_validator(build_shotlist(props))
+        ok = rc == 1 and "rendered-string audit" in out
+        print(f"BAD caption carrying a TODO: validator exit {rc}, "
+              f"rule named: {'rendered-string audit' in out} (want exit 1 + rule)")
+        if not ok:
+            fails.append(f"string audit (caption): validator did not reject as expected:\n{out}")
+
+        # Asset-binding audit: pool audited the asset for one line;
+        # the shotlist spends it on another.
+        pool3 = {"assets": {
+            "A1": {"file": "a1.jpg", "verdict": "PASS", "license": "Public domain",
+                   "narration_line": "fixture", "credit": "Public domain"},
+            "A9": {"file": "a9.jpg", "verdict": "PASS", "license": "Public domain",
+                   "narration_line": "X9 — the bankers met at noon",
+                   "credit": "Public domain"}}}
+        (assets / "a9.jpg").write_bytes(b"\xff\xd8\xff\xd9")
+        (td / "pool3.json").write_text(json.dumps(pool3))
+        (td / "cues_x.json").write_text(json.dumps({"spans": [
+            {"id": "X9", "span_start": 0.0, "span_end": 6.0,
+             "text": "the bankers met at noon to plan the pool"}]}))
+        (td / "cues_y.json").write_text(json.dumps({"spans": [
+            {"id": "Y9", "span_start": 0.0, "span_end": 6.0,
+             "text": "depositors lost their savings in the panic"}]}))
+
+        def run_validator3(shotlist, cues_name="cues_x.json"):
+            p = td / "shotlist3.json"
+            p.write_text(json.dumps(shotlist))
+            r = subprocess.run(
+                [sys.executable, str(HERE / "validate_shotlist.py"),
+                 "--shotlist", str(p), "--pool", str(td / "pool3.json"),
+                 "--cues", str(td / cues_name), "--assets-dir", str(assets)],
+                capture_output=True, text=True)
+            return r.returncode, r.stdout + r.stderr
+
+        def binding_shotlist(cue_id, override=None):
+            props = {"card": {"text": "A CARD", "reveal": [0.4, 1.0], "out": 5.8}}
+            if override:
+                props["asset_override"] = override
+            return {"shots": [{"shot_id": "R-BIND", "template": "PhotoCard",
+                               "start": 0.0, "end": 6.0, "duration_s": 6.0,
+                               "narration": {"cue_id": cue_id}, "asset_id": "A9",
+                               "asset": {"file": "a9.jpg"}, "credit": "Public domain",
+                               "props": props}]}
+
+        rc, out = run_validator3(binding_shotlist("X9"))
+        print(f"GOOD asset binding (asset on its audited line): validator exit {rc} (want 0)")
+        if rc != 0:
+            fails.append(f"GOOD binding rejected:\n{out}")
+        rc, out = run_validator3(binding_shotlist("Y9"), "cues_y.json")
+        ok = rc == 1 and "asset-binding audit" in out
+        print(f"BAD asset binding (the E1 FDR shape): validator exit {rc}, "
+              f"rule named: {'asset-binding audit' in out} (want exit 1 + rule)")
+        if not ok:
+            fails.append(f"binding audit: validator did not reject as expected:\n{out}")
+        rc, out = run_validator3(binding_shotlist("Y9", "fixture: deliberate atmospheric reuse"),
+                                 "cues_y.json")
+        print(f"GOOD asset binding with a recorded override: validator exit {rc} (want 0)")
+        if rc != 0:
+            fails.append(f"binding override rejected:\n{out}")
+
+        # Focal range + face geometry.
+        focal_shot = binding_shotlist("X9")
+        focal_shot["shots"][0]["props"]["focal"] = {"x": 1.4, "y": 0.5}
+        rc, out = run_validator3(focal_shot)
+        ok = rc == 1 and "focal" in out
+        print(f"BAD focal outside [0, 1]: validator exit {rc}, rule named: {'focal' in out} (want exit 1 + rule)")
+        if not ok:
+            fails.append(f"focal range: validator did not reject as expected:\n{out}")
+        rc, out = run_manifest(focal_shot)
+        ok = rc == 1 and "focal" in out
+        print(f"BAD focal outside [0, 1]: layout/manifest exit {rc}, rule named: {'focal' in out} (want 1 + rule)")
+        if not ok:
+            fails.append(f"focal range: layout engine did not throw as expected:\n{out}")
+
+        from PIL import Image as _Image
+        _Image.new("RGB", (1000, 1500), (90, 80, 70)).save(assets / "a8.jpg")
+        pool3["assets"]["A8"] = {"file": "a8.jpg", "verdict": "PASS",
+                                 "license": "Public domain",
+                                 "narration_line": "X9 — the bankers met at noon",
+                                 "credit": "Public domain",
+                                 "face": {"x0": 0.3, "y0": 0.0, "x1": 0.7, "y1": 0.25}}
+        (td / "pool3.json").write_text(json.dumps(pool3))
+
+        def face_shotlist(focal=None):
+            props = {}
+            if focal:
+                props["focal"] = focal
+            return {"shots": [{"shot_id": "R-FACE", "template": "PhotoFull",
+                               "start": 0.0, "end": 6.0, "duration_s": 6.0,
+                               "narration": {"cue_id": "X9"}, "asset_id": "A8",
+                               "asset": {"file": "a8.jpg"}, "credit": "Public domain",
+                               "props": props}]}
+
+        rc, out = run_validator3(face_shotlist())
+        ok = rc == 1 and "face" in out
+        print(f"BAD face geometry (top face, centre crop, portrait): validator exit {rc}, "
+              f"rule named: {'face' in out} (want exit 1 + rule)")
+        if not ok:
+            fails.append(f"face geometry: validator did not reject as expected:\n{out}")
+        rc, out = run_validator3(face_shotlist({"x": 0.5, "y": 0.0}))
+        print(f"GOOD face geometry with focal on the face: validator exit {rc} (want 0)")
+        if rc != 0:
+            fails.append(f"face geometry with focal rejected:\n{out}")
+
+        # QuoteCard backdrop: a bare quote renders over a banked
+        # backdrop element, never a bare matte.
+        quote_sl = {"shots": [{"shot_id": "R-QUOTE", "template": "QuoteCard",
+                               "start": 0.0, "end": 6.0, "duration_s": 6.0,
+                               "narration": {"cue_id": "C01"},
+                               "props": {"quote": {"text": "A QUOTED LINE",
+                                                   "reveal": [0.4, 1.0], "out": 5.8},
+                                         "attribution": {"text": "A SPEAKER",
+                                                         "reveal": [1.2, 1.6], "out": 5.8}}}]}
+        rc, out = run_validator_r(quote_sl)
+        print(f"GOOD bare QuoteCard: validator exit {rc} (want 0)")
+        if rc != 0:
+            fails.append(f"GOOD bare QuoteCard rejected:\n{out}")
+        rc, out = run_manifest(quote_sl)
+        ok = rc == 0
+        if ok:
+            man_r = json.loads((td / "manifest.json").read_text())
+            bd = next((e for e in man_r["shots"][0]["elements"] if e["kind"] == "backdrop"), None)
+            ok = bd is not None and (bd.get("file") or "").startswith("quote-bg-")
+            detail = f"backdrop={bd and bd.get('file')}"
+        else:
+            detail = out
+        print(f"GOOD bare QuoteCard: manifest carries a banked backdrop element: {ok} ({detail})")
+        if not ok:
+            fails.append(f"QuoteCard backdrop missing from manifest: {detail}")
 
     if fails:
         print(f"\nNEGATIVE TESTS FAIL ({len(fails)}):")

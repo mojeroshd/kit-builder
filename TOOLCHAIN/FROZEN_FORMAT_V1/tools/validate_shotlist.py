@@ -59,6 +59,22 @@ Format v2.0 additions (owner's E6 flaw list, 2026-11-22):
   * the DocPage centre mirror binds only band-less shots — for a
     banded shot the landing follows the band (layout + check_render)
 
+Root-fix build additions (2026-11-23; shora #3 Stage A, lesson L382):
+  * RENDERED-STRING AUDIT: every string the templates can print is
+    walked and scanned against a production-annotation deny-list
+    (the E1 '· locked text' leak class)
+  * ASSET-BINDING AUDIT: a shot's asset must be the asset the pool
+    audited for the shot's narration line — by cue id or content
+    overlap — or declare props.asset_override (the E1 FDR class)
+  * FOCAL / FACE GEOMETRY: props.focal is range-checked; when the
+    pool records a face box, the cover + camera geometry must keep
+    the face in frame at both ends of the move (the E1 Fisher class)
+  * KineticStatement groups mode mirrors the layout contract: the
+    window derives from the first group's onset, the D6 hold aligns
+    with words mode (tail rule instead); the visible-start
+    discipline itself is gated on the manifest by check_render
+    section A's plate-lead gate (gates.plate_max_lead_s)
+
 Usage:
   python3 tools/validate_shotlist.py --shotlist S.json --pool P.json \
       --cues cue-timings.json [--assets-dir DIR] [--limits src/limits.json]
@@ -91,6 +107,192 @@ REAL_BACKING_REQUIRED = {"NumberCard", "KineticStatement"}
 # naming one of these unrelated modern institutions fails closed.
 CREDIT_DENYLIST = ("police", "sheriff", "fire department", "fire dept",
                    "fbi", "prison", "mugshot", "highway patrol")
+
+# ------------------------------------------------------------------
+# Root-fix build (2026-11-23) — Stage A data gates (shora #3 funnel,
+# owner-approved 2026-11-22/23; lesson L382). Three checks that run
+# on DATA, seconds before any render:
+#
+# (b) RENDERED-STRING AUDIT: every string the templates can print is
+#     walked (the walk itself is the per-template field allow-list —
+#     only the fields below can reach the screen) and scanned
+#     against a production-annotation deny-list. E1's MoneyFlow
+#     source line printed the internal note "· locked text" on
+#     screen because chart source strings were free text with no
+#     audit; credits already had shape rules (v2.0) — this extends
+#     the same discipline to every rendered field.
+# (c) ASSET-BINDING AUDIT: the identity audit binds each pool asset
+#     to the narration line it was audited FOR (pool narration_line,
+#     written once at audit time). A shot using the asset must cover
+#     that line — by cue id when the pool line names its sentence
+#     ids, else by content-word overlap with the covered cues' text
+#     — or declare props.asset_override with the reason. E1's
+#     shotlist assigned three pool-audited FDR photos to lines they
+#     were never audited for; the pool audit alone could not see it.
+# (d) FOCAL / FACE GEOMETRY: props.focal is range-checked here
+#     (layout throws too), and when the pool records a face box for
+#     an asset (the audit's `face` field, image-relative), the
+#     analytic cover + camera geometry must keep the face's centre
+#     inside the frame at both ends of the camera move — the E1
+#     Fisher class, caught in data instead of after a render.
+# ------------------------------------------------------------------
+import re as _re
+
+STRING_DENY_PATTERNS = [
+    (_re.compile(r"locked text", _re.I), "an internal production note ('locked text')"),
+    (_re.compile(r"\bTODO\b|\bFIXME\b|\bTBD\b", _re.I), "a production marker (TODO/FIXME/TBD)"),
+    (_re.compile(r"lorem ipsum", _re.I), "placeholder text"),
+    (_re.compile(r"\bplaceholder\b", _re.I), "placeholder text"),
+    (_re.compile(r"generated in-house", _re.I), "a production note ('generated in-house') naming no source"),
+    (_re.compile(r"&(?:amp|lt|gt|quot|#\d+);"), "an HTML entity — rendered strings are plain text"),
+    (_re.compile(r"\b[A-Z]\d+_[A-Z]\d+\b"), "an internal sentence/shot id"),
+    (_re.compile(r"\[\s*(?:internal|production|note|todo)[^\]]*\]", _re.I), "a bracketed production note"),
+    (_re.compile(r"^\s*category\s*:", _re.I), "a raw category string"),
+]
+
+# Prop subtrees that never reach the screen as text: declarations,
+# geometry, timing. Everything else under props is rendered text.
+STRING_SKIP_KEYS = {"band_none", "asset_override", "band", "focus", "crop",
+                    "camera", "focal", "path", "bandWindow", "pathWindow",
+                    "reveal", "words", "groups", "anchors", "zone", "side",
+                    "anchor", "docAspect"}
+
+# Templates whose photo IS the content (the v1.4 position: a chart's
+# photo is atmosphere, its data is the content — chart templates are
+# exempt from the binding audit, as they are from narration_line).
+BINDING_TEMPLATES = {"PhotoFull", "PhotoCard", "DocPage", "MapShot",
+                     "NumberCard", "KineticStatement", "QuoteCard"}
+
+# Templates whose full-frame photo is a PhotoBg cover crop — the
+# focal/face geometry applies (DocPage has its own crop system;
+# MapShot and the charts are out of scope by the same reasoning).
+FOCAL_TEMPLATES = {"PhotoFull", "PhotoCard", "QuoteCard",
+                   "KineticStatement", "NumberCard"}
+
+_BINDING_STOPWORDS = {"with", "from", "that", "this", "were", "been",
+                      "have", "their", "there", "where", "when", "what",
+                      "into", "over", "under", "after", "before", "about",
+                      "would", "could", "should", "than", "then", "them",
+                      "they", "your", "ours", "once", "only", "also",
+                      "just", "very", "more", "most", "other", "which"}
+
+
+def _content_words(text: str) -> set:
+    return {w for w in _re.findall(r"[a-z0-9']+", (text or "").lower())
+            if len(w) >= 4 and w not in _BINDING_STOPWORDS}
+
+
+def check_rendered_strings(v, shot_id: str, props: dict):
+    """Walk every rendered string under props and deny-list it."""
+    def walk(node, path):
+        if isinstance(node, str):
+            for pat, why in STRING_DENY_PATTERNS:
+                if pat.search(node):
+                    v.add(f"{shot_id}: rendered string at {path} {node!r} carries "
+                          f"{why} — production annotations never reach the screen "
+                          f"(rendered-string audit, root-fix build)")
+                    return
+        elif isinstance(node, dict):
+            for k, val in node.items():
+                if k not in STRING_SKIP_KEYS:
+                    walk(val, f"{path}.{k}")
+        elif isinstance(node, list):
+            for i, val in enumerate(node):
+                walk(val, f"{path}[{i}]")
+    walk(props or {}, "props")
+
+
+def check_asset_binding(v, shot_id: str, tpl: str, props: dict,
+                        entry: dict, cue_ids: list, cues: dict):
+    """The shot's asset must be the asset the pool audited for the
+    shot's narration line (or carry a recorded override)."""
+    if tpl not in BINDING_TEMPLATES or not entry:
+        return
+    line = (entry.get("narration_line") or "").strip()
+    if not line:
+        return  # no audited line recorded — nothing to bind against
+    if (props.get("asset_override") or "").strip():
+        return  # a recorded override: the divergence is declared
+    head = line.split("—")[0]
+    target_ids = set(_re.findall(r"[A-Z]\d+_[A-Z]\d+", head))
+    if target_ids and set(cue_ids) & target_ids:
+        return
+    line_text = line.split("—", 1)[1] if "—" in line else line
+    cue_texts = " ".join((cues.get(c) or {}).get("text", "") for c in cue_ids)
+    if not cue_texts.strip():
+        return  # cue texts unavailable — the id check above is all
+        # the data supports (synthetic fixtures carry no text)
+    if _content_words(line_text) & _content_words(cue_texts):
+        return
+    v.add(f"{shot_id}: asset was audited for the line {line!r} but this shot's "
+          f"narration is {cue_texts.strip()[:90]!r} — the pool binding and the "
+          f"shotlist assignment diverge (the E1 FDR class); rebind the asset or "
+          f"record props.asset_override with the reason (asset-binding audit, "
+          f"root-fix build)")
+
+
+def check_focal_face(v, shot_id: str, tpl: str, props: dict,
+                     entry: dict, assets_dir):
+    """props.focal range + the analytic face-in-frame check."""
+    focal = props.get("focal")
+    if focal is not None:
+        if not isinstance(focal, dict) \
+                or not all(isinstance(focal.get(k), (int, float))
+                           and 0 <= focal[k] <= 1 for k in ("x", "y")):
+            v.add(f"{shot_id}: props.focal must be {{x, y}} with both in [0, 1]")
+            return
+    if tpl not in FOCAL_TEMPLATES or not entry:
+        return
+    face = entry.get("face")
+    if not face:
+        return  # no face recorded at audit time — nothing to verify
+    if not assets_dir:
+        v.add(f"{shot_id}: pool records a face box for this asset but no "
+              f"--assets-dir was given — the crop geometry cannot be "
+              f"verified (focal/face audit, root-fix build)")
+        return
+    try:
+        from PIL import Image
+        with Image.open(Path(assets_dir) / entry.get("file", "")) as im:
+            iw, ih = im.size
+    except Exception as exc:  # unreadable image: fail closed
+        v.add(f"{shot_id}: cannot read the asset image for the face "
+              f"geometry check: {exc}")
+        return
+    # Cover-fit visible rect (image-relative), anchored at the focal
+    # point (centre by default), then the backdrop camera (layout's
+    # cameraFor, mirrored: props.camera, else the shot-id seed path)
+    # applied about the frame centre at both ends of the move.
+    frame_a = 16 / 9
+    img_a = iw / ih
+    if img_a > frame_a:
+        wfrac, hfrac = frame_a / img_a, 1.0
+    else:
+        wfrac, hfrac = 1.0, img_a / frame_a
+    fx = (focal or {}).get("x", 0.5)
+    fy = (focal or {}).get("y", 0.5)
+    x0 = fx * (1 - wfrac)
+    y0 = fy * (1 - hfrac)
+    cam = props.get("camera") or {}
+    if cam:
+        path = [(cam.get("scaleFrom", 1.0), cam.get("txFrom", 0)),
+                (cam.get("scaleTo", 1.0), cam.get("txTo", 0))]
+    else:
+        seed = sum(ord(c) for c in shot_id)
+        path = [(1.04, -1.2), (1.20, 1.2)] if seed % 2 == 0 \
+            else [(1.20, 1.2), (1.04, -1.2)]
+    fcx = (face["x0"] + face["x1"]) / 2
+    fcy = (face["y0"] + face["y1"]) / 2
+    for scale, tx in path:
+        u = 0.5 + scale * ((fcx - x0) / wfrac - 0.5) + tx / 100.0
+        w = 0.5 + scale * ((fcy - y0) / hfrac - 0.5)
+        if not (0 <= u <= 1 and 0 <= w <= 1):
+            v.add(f"{shot_id}: the audited face (centre {fcx:.2f}, {fcy:.2f} of "
+                  f"the image) leaves the frame under the cover crop + camera "
+                  f"(lands at {u:.2f}, {w:.2f}) — set props.focal toward the "
+                  f"face or choose another asset (focal/face audit, root-fix "
+                  f"build; the E1 Fisher class)")
+            return
 
 
 def words(text: str) -> int:
@@ -336,6 +538,15 @@ def main() -> int:
                               f"in {tpl} with no highlight declaration — declare "
                               f"props.band_none with the reason, or present the page "
                               f"as a DocPage with a band (format v2.0)")
+                # Root-fix build (2026-11-23), Stage A(c)+(d): the
+                # asset-binding audit and the focal/face geometry.
+                _nar = s.get("narration") or {}
+                _cue_ids = _nar.get("cue_ids") or ([_nar["cue_id"]] if _nar.get("cue_id") else [])
+                check_asset_binding(v, sid, tpl, props, entry, _cue_ids, cues)
+                check_focal_face(v, sid, tpl, props, entry, args.assets_dir)
+        # Root-fix build (2026-11-23), Stage A(b): every rendered
+        # string is deny-listed before any render.
+        check_rendered_strings(v, sid, props)
         L = lim_t[tpl]
         cam = props.get("camera")
         if cam:
@@ -559,16 +770,59 @@ def main() -> int:
                 elif ats and out - (ats[-1] + 0.25) < (limits.get("complexity") or {}).get(
                         "static_first_min_complete_s", 0.3) - 1e-6:
                     v.add(f"{sid}: completed statement rests < static-first minimum (word-by-word tail rule)")
+            elif st.get("groups"):
+                # Groups mode (root-fix build, 2026-11-23): the
+                # window is derived from the first group's onset in
+                # the layout engine — the mirror of that contract:
+                # exact concatenation, group boundaries on token
+                # boundaries, times non-decreasing, and the same
+                # tail rule words mode carries (the completed
+                # statement rests >= the static-first minimum). The
+                # generic D6 hold does NOT apply — the reading
+                # happens with the voice, as in words mode (the D6
+                # alignment). A declared reveal window may not start
+                # the plate before the first group's onset beyond
+                # the design lead — that data shape was the E1
+                # empty-plate defect (nine shots).
+                groups = st["groups"]
+                joined = " ".join(g["text"] for g in groups)
+                if joined != st["text"]:
+                    v.add(f"{sid}: kinetic groups do not concatenate to the statement text")
+                tokens = st["text"].split()
+                ti = 0
+                partition_ok = True
+                for g in groups:
+                    gt = g["text"].split()
+                    if not gt or ti + len(gt) > len(tokens) or tokens[ti:ti + len(gt)] != gt:
+                        partition_ok = False
+                        break
+                    ti += len(gt)
+                if not partition_ok or ti != len(tokens):
+                    v.add(f"{sid}: kinetic groups do not partition the statement's "
+                          f"tokens — group boundaries must fall on token boundaries")
+                ats = [g["at"] for g in groups]
+                if ats != sorted(ats):
+                    v.add(f"{sid}: kinetic group times not increasing")
+                if any(not (0 <= a <= dur) for a in ats):
+                    v.add(f"{sid}: kinetic group time outside the shot")
+                out = st.get("out")
+                if out is None or not (ats and out > ats[-1] and out <= dur + 1e-6):
+                    v.add(f"{sid}: groups statement out must follow the last group")
+                elif ats and out - (ats[-1] + 0.25) < (limits.get("complexity") or {}).get(
+                        "static_first_min_complete_s", 0.3) - 1e-6:
+                    v.add(f"{sid}: completed statement rests < static-first minimum (groups tail rule)")
+                # NOTE: a declared statement.reveal is NOT checked
+                # against the onsets here — in groups mode the field
+                # is inert (the layout engine derives the window
+                # from the first group's onset, so the data cannot
+                # reintroduce the empty plate), and two shipped E1
+                # shots carry sub-second reveal leads that were
+                # adjudicated as designed overlaps. The onset
+                # discipline is enforced where the visible start is
+                # real: check_render section A's plate-lead gate
+                # over the manifest (gates.plate_max_lead_s).
             else:
                 check_window(v, sid, "statement", st, dur, lim_g)
-                groups = st.get("groups")
-                if groups:
-                    joined = " ".join(g["text"] for g in groups)
-                    if joined != st["text"]:
-                        v.add(f"{sid}: kinetic groups do not concatenate to the statement text")
-                    ats = [g["at"] for g in groups]
-                    if ats != sorted(ats):
-                        v.add(f"{sid}: kinetic group times not increasing")
         elif tpl == "EndCard":
             endcards += 1
             if idx != len(shots) - 1:
