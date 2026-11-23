@@ -9,11 +9,22 @@ Two layers, both fail-closed:
      the template minimums; text over a photo carries a plate where the
      template requires one.
   B) Pixel probe (rendered samples): for every element of every sampled
-     shot, one frame inside its visible window is extracted from the
+     shot, one frame at a RULE-CHOSEN timestamp is extracted from the
      rendered file and its box region must show real content (variance /
      brightness thresholds per kind). This proves the element actually
      reached the screen — the E6 -02 failure mode (designed elements
      that never appeared) cannot pass silently.
+     Root-fix build (2026-11-23): the probe timestamp is chosen per
+     element kind, replacing the universal mid-element sample that
+     let E1's short empty-plate windows escape (the probe landed
+     inside the plate's span but the emptiness was at its start):
+     plates and texts probe at element START + gates.probe_start_
+     offset_s (an empty plate is empty exactly there); a statement
+     text probes at its completion (last word/group onset + the
+     layout tail) — mid-reveal it is legitimately partial; a chart
+     probes at its complete state (draw end); band and path keep a
+     mid-window probe because sections D and I own their proofs and
+     their designed start state is legitimately partial.
   C) Black-screen gate (iteration -02): for every sampled shot, the
      shot's MIDPOINT frame is measured whole-frame. A shot with no
      real-image element (photo/doc/map in the manifest) whose midpoint
@@ -103,8 +114,31 @@ PROBE_RULES = {  # kind -> (min_std, min_mean)
     "photo": (8.0, 14.0),
     "doc": (8.0, 14.0),
     "map": (8.0, 14.0),
+    "backdrop": (8.0, 14.0),
     "matte": (1.5, None),
 }
+
+CHART_TEMPLATES = {"MoneyFlow", "BarChart", "LineChart", "WaterfallChart",
+                   "SlopeChart", "AreaCompare", "ShareDonut", "TimeBreakdown",
+                   "UnitGrid", "TimelineChart"}
+
+
+def probe_frame(el, fps, gates):
+    """The rule-chosen probe timestamp for one element (shot-local
+    frame). See the section B note in the module docstring."""
+    fr, to = el["frames"]["from"], el["frames"]["to"]
+    off = int(round(gates.get("probe_start_offset_s", 0.35) * fps))
+    if el.get("role") == "statement" and (el.get("wordTimes") or el.get("groupTimes")):
+        times = el.get("wordTimes") or el.get("groupTimes")
+        done = int(round((max(w["at"] for w in times) + 0.25) * fps))
+        return min(to - 1, max(fr, done + 3))
+    if el["kind"] == "chart":
+        return max(fr, to - 1 - off)
+    if el["kind"] in ("band", "path"):
+        return (fr + to) // 2
+    if to - fr <= off:
+        return (fr + to) // 2
+    return min(to - 1, fr + off)
 
 
 def overlap(a, b):
@@ -348,6 +382,40 @@ def main() -> int:
                              f"R{pads[1]:.0f} T{pads[2]:.0f} B{pads[3]:.0f}px outside "
                              f"[{pad_min:.0f}, {pad_max:.0f}]px — the plate must hug "
                              f"its text (plate-hug rule, format v2.0)")
+            # PLATE-LEAD gate (root-fix build, 2026-11-23): a plate
+            # may not sit on screen empty ahead of the text it backs.
+            # The E1 defect class — nine shots whose statement plate
+            # arrived seconds before the first word — escaped the old
+            # section B because its probe sampled the element's
+            # midpoint; the visible start is a data fact, so it is
+            # gated here, at the earliest stage that can express it
+            # (shora #3 Stage A). A statement kid's onset: its own
+            # word/group times in the manifest, else the shotlist's
+            # statement timings (pre-fix manifests record neither
+            # groupTimes nor a derived window — the shotlist is the
+            # record of when the words land).
+            fps_a = env.get("fps", 30)
+            lead_frames = int(round(gates_a.get("plate_max_lead_s", 0.2) * fps_a))
+
+            def _kid_onset(kid, _shot=shot, _fps=fps_a):
+                if kid.get("role") == "statement":
+                    for key in ("wordTimes", "groupTimes"):
+                        times = kid.get(key)
+                        if times:
+                            return int(round(times[0]["at"] * _fps))
+                    st = ((_shot.get("props") or {}).get("statement") or {})
+                    for key in ("words", "groups"):
+                        times = st.get(key)
+                        if times:
+                            return int(round(times[0]["at"] * _fps))
+                return kid["frames"]["from"]
+
+            onset = min(_kid_onset(k) for k in kids)
+            if e["frames"]["from"] < onset - lead_frames:
+                fails.append(f"{sid}: plate {e['id']} is visible from frame "
+                             f"{e['frames']['from']} but the text it backs lands at "
+                             f"frame {onset} — an empty plate ahead of its words "
+                             f"(plate-lead gate, root-fix build)")
         # MAPSHOT GLUE RECORD (format v2.0, flaw F5): a path element
         # must record its points in MAP space and the map element
         # must carry the camera the renderer drives both layers
@@ -368,8 +436,10 @@ def main() -> int:
 
     # ---- B) pixel probe ----
     probed = 0
+    probe_ok_by_shot = {}
     if args.segments:
         segments = json.loads(Path(args.segments).read_text())
+        gates_b = limits.get("gates") or {}
         with tempfile.TemporaryDirectory() as td:
             for seg in segments:
                 video = seg["video"]
@@ -380,8 +450,12 @@ def main() -> int:
                     if not mshot:
                         fails.append(f"probe: {sid} not in manifest")
                         continue
+                    probe_ok_by_shot.setdefault(sid, True)
                     for el in mshot["elements"]:
-                        mid = (el["frames"]["from"] + el["frames"]["to"]) // 2
+                        # Rule-chosen timestamp (root-fix build):
+                        # start +ε for plates/texts, completion for
+                        # statements and charts — see probe_frame.
+                        mid = probe_frame(el, seg.get("fps", 30), gates_b)
                         gframe = starts[sid] + mid
                         png = Path(td) / f"{sid}-{el['id'].split(':')[-1]}.png"
                         subprocess.run(
@@ -400,6 +474,7 @@ def main() -> int:
                         ok = std >= min_std and (min_mean is None or mean >= min_mean)
                         probed += 1
                         if not ok:
+                            probe_ok_by_shot[sid] = False
                             fails.append(
                                 f"probe {el['id']} @frame {gframe}: std={std:.1f} mean={mean:.1f} "
                                 f"(needs std>={min_std}" + (f", mean>={min_mean}" if min_mean else "") + ")")
@@ -433,6 +508,23 @@ def main() -> int:
                     has_image = any(e["kind"] in ("photo", "doc", "map") for e in mshot["elements"])
                     tag = "image" if has_image else "TEXT-ONLY"
                     print(f"black-screen gate: {sid} midpoint mean={mean:.1f} std={std:.1f} [{tag}]")
+                    # RECALIBRATION (root-fix build, 2026-11-23): a
+                    # dark midpoint is a designed state when every
+                    # element of the shot passed its own section B
+                    # probe in this run — the designed content
+                    # provably reached the screen (E1 calibration:
+                    # two bare QuoteCards measured 21.5/11.1 and
+                    # 21.7/12.2 at midpoint with the quote fully
+                    # legible; the statistic alone cannot tell a
+                    # quiet designed frame from an empty one). When
+                    # any element probe failed, or the shot was not
+                    # probed, the statistic still fails the shot.
+                    if (not has_image and mean < mean_max and std < std_max
+                            and probe_ok_by_shot.get(sid)):
+                        print(f"black-screen gate: {sid} dark midpoint accepted — every "
+                              f"element passed its section B probe (designed frame, "
+                              f"root-fix recalibration)")
+                        continue
                     if not has_image and mean < mean_max and std < std_max:
                         fails.append(
                             f"black-screen gate {sid}: midpoint frame near-black "
@@ -748,11 +840,27 @@ def main() -> int:
     # void between two coin faces (mean 73.7, std 41.6), a
     # composition/asset-fit judgment, not an empty frame. The
     # DocPage half of F3 is section G above.
+    # RECALIBRATION for chart templates (root-fix build,
+    # 2026-11-23): the v2.0 calibration set was E6-only, and E6
+    # used none of the Remocn-port chart templates. On E1 the
+    # +0.5 s probe lands in the charts' designed pre-reveal state
+    # (plate up, nothing drawn yet) and the fixed centre box can
+    # sit in the empty plot area under a drawn line — seven false
+    # findings, all frame-adjudicated as designed states. A chart
+    # shot is therefore probed ONCE, at its complete state (chart
+    # draw end), over the chart-plate region, against chart floors
+    # (gates.centre_content_chart_*): measured on the delivered
+    # E1, the emptiest legitimate chart plate at completion is
+    # mean 19.6 / std 12.0 (a thin gold line on the dark plate),
+    # against floors of 8 / 6 — a genuinely empty frame still
+    # measures ~0 / ~0 and fails.
     if args.segments:
         segments = json.loads(Path(args.segments).read_text())
         gates = limits.get("gates") or {}
         c_mean_max = gates.get("centre_content_mean_max", gates.get("blackscreen_mean_max", 26.0))
         c_std_max = gates.get("centre_content_std_max", gates.get("blackscreen_std_max", 14.0))
+        ch_mean_max = gates.get("centre_content_chart_mean_max", 8.0)
+        ch_std_max = gates.get("centre_content_chart_std_max", 6.0)
         shotlist_by_id = {s_["shot_id"]: s_ for s_ in shotlist["shots"]}
         with tempfile.TemporaryDirectory() as td:
             for seg in segments:
@@ -763,6 +871,35 @@ def main() -> int:
                     srec = shotlist_by_id.get(sid)
                     if not srec:
                         continue
+                    mshot_h = man_shots.get(sid)
+                    if srec["template"] in CHART_TEMPLATES and mshot_h:
+                        chart_el = next((e for e in mshot_h["elements"] if e["kind"] == "chart"), None)
+                        plate_el = next((e for e in mshot_h["elements"]
+                                         if e["id"].endswith(":chart-plate")), None)
+                        if chart_el is not None and plate_el is not None:
+                            local = max(0, chart_el["frames"]["to"] - 1
+                                        - int(round(gates.get("probe_start_offset_s", 0.35) * fps)))
+                            gframe = starts[sid] + local
+                            png = Path(td) / f"cc-{sid}-chart-done.png"
+                            subprocess.run(
+                                ["ffmpeg", "-y", "-v", "error", "-i", seg["video"], "-vf",
+                                 f"select=eq(n\\,{gframe})", "-vsync", "0", "-frames:v", "1", str(png)],
+                                check=True, stdin=subprocess.DEVNULL)
+                            img = np.asarray(Image.open(png).convert("L"), dtype=np.float64)
+                            ih, iw = img.shape
+                            kx, ky = iw / W, ih / H
+                            b = plate_el["bbox"]
+                            reg = img[int(b["y"] * ky):int((b["y"] + b["h"]) * ky),
+                                      int(b["x"] * kx):int((b["x"] + b["w"]) * kx)]
+                            mean, std = float(reg.mean()), float(reg.std())
+                            print(f"centre-content gate: {sid} @chart-done plate mean={mean:.1f} std={std:.1f}")
+                            if mean < ch_mean_max and std < ch_std_max:
+                                fails.append(
+                                    f"centre-content gate {sid} @chart-done: chart plate is "
+                                    f"near-black and flat (mean={mean:.1f} < {ch_mean_max}, "
+                                    f"std={std:.1f} < {ch_std_max}) at the chart's complete "
+                                    f"state — an empty frame (root-fix recalibration)")
+                            continue
                     dur_frames = round(srec["duration_s"] * fps)
                     for tag, local in (("+0.5s", int(0.5 * fps)),
                                        ("mid", dur_frames // 2)):
