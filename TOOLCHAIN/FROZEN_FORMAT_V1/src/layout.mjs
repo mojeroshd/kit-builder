@@ -126,6 +126,46 @@ export function cameraPath(cam) {
   return Math.abs(cam.scaleTo - cam.scaleFrom) + Math.abs(cam.txTo - cam.txFrom) / 100;
 }
 
+// Focal point (root-fix build, 2026-11-23; lesson L382 item 10):
+// props.focal {x, y} in [0, 1] image coordinates names the point of
+// the backing photo that must stay in frame — the renderer's
+// PhotoBg feeds it to object-position, and the element record
+// carries it so the appearance audit can verify the crop geometry
+// analytically. Before this, PhotoBg was a centre-locked cover
+// crop with no data-level control: a portrait whose face sits
+// outside the centre band was cropped out at every zoom (the E1
+// Fisher shot, B3_C7 — five period portraits surveyed, every one
+// unusable, resolved only by swapping the asset).
+export function focalFor(shot) {
+  const f = shot.props && shot.props.focal;
+  if (f === undefined || f === null) return null;
+  if (typeof f !== 'object'
+      || !(typeof f.x === 'number' && f.x >= 0 && f.x <= 1)
+      || !(typeof f.y === 'number' && f.y >= 0 && f.y <= 1)) {
+    throw new LimitError(`${shot.shot_id}: props.focal must be {x, y} with both in [0, 1]`);
+  }
+  return { x: f.x, y: f.y };
+}
+
+// QuoteCard backdrop bank (root-fix build, 2026-11-23): a QuoteCard
+// with no asset of its own no longer sits on the flat matte — it
+// takes a standard backdrop from the owner's banked set (the
+// lower-ray family, coordinator's design choice; the files ship
+// with the library in assets/quote-backdrops/ and sync_library.py
+// copies them into the host project's public/img). The pick is
+// deterministic (shot-id seed, the cameraFor convention) and is
+// recorded on the element, so the manifest and the render agree.
+export const QUOTE_BACKDROPS = [
+  'quote-bg-04-low-thinline.jpg',
+  'quote-bg-05-low-softglow.jpg',
+  'quote-bg-06-low-dust.jpg',
+];
+
+export function quoteBackdropFor(shot) {
+  const seed = [...shot.shot_id].reduce((a, ch) => a + ch.charCodeAt(0), 0);
+  return QUOTE_BACKDROPS[seed % QUOTE_BACKDROPS.length];
+}
+
 // Every text prop carries {text, reveal:[startS,endS], out:outS} in
 // shot-local seconds. The hold rule (STAGE_RULES D6) is enforced here.
 function textWindow(shot, prop, label) {
@@ -341,7 +381,7 @@ function chartScaffold(shot, ctx, elements, credit, allFrames, opts) {
   const { W, H, s, safe } = ctx;
   const L = LIMITS.templates[shot.template];
   requireAsset(shot, shot.template);
-  elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: { x: 0, y: 0, w: W, h: H }, frames: allFrames, plate: false, camera: cameraFor(shot) });
+  elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: { x: 0, y: 0, w: W, h: H }, frames: allFrames, plate: false, camera: cameraFor(shot), ...(focalFor(shot) ? { focal: focalFor(shot) } : {}) });
   const chartProp = shot.props[opts.chartProp];
   const win = chartWindow(shot, chartProp, `props.${opts.chartProp}`);
   const plateBox = { x: safe.x, y: safe.y, w: safe.w, h: safe.h };
@@ -1081,13 +1121,13 @@ export function layoutShot(shot, env) {
   switch (shot.template) {
     case 'PhotoFull': {
       requireAsset(shot, 'PhotoFull');
-      elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false, camera: cameraFor(shot) });
+      elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false, camera: cameraFor(shot), ...(focalFor(shot) ? { focal: focalFor(shot) } : {}) });
       if (shot.props.caption) captionPlate(shot, ctx, elements, shot.props.caption, 'caption', L);
       break;
     }
     case 'PhotoCard': {
       requireAsset(shot, 'PhotoCard');
-      elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false, camera: cameraFor(shot) });
+      elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false, camera: cameraFor(shot), ...(focalFor(shot) ? { focal: focalFor(shot) } : {}) });
       const card = shot.props.card;
       if (!card) throw new LimitError(`${shot.shot_id}: PhotoCard requires props.card`);
       const side = card.side ?? (credit ? 'right' : 'left');
@@ -1473,7 +1513,7 @@ export function layoutShot(shot, env) {
       // zoomed beneath it (the owner's "the line slides against
       // the map"), and the manifest recorded neither the camera
       // nor the points, so no gate could see the defect.
-      elements.push({ id: `${shot.shot_id}:map`, shot_id: shot.shot_id, kind: 'map', bbox: full, frames: allFrames, plate: false, camera: cameraFor(shot) });
+      elements.push({ id: `${shot.shot_id}:map`, shot_id: shot.shot_id, kind: 'map', bbox: full, frames: allFrames, plate: false, camera: cameraFor(shot), ...(focalFor(shot) ? { focal: focalFor(shot) } : {}) });
       const label = shot.props.label;
       if (label) {
       const win = textWindow(shot, label, 'label');
@@ -1512,7 +1552,7 @@ export function layoutShot(shot, env) {
       // near-black matte and read as a black screen, and its empty 3.4 s
       // lead-in defeated blackdetect. Value + label sit on one plate.
       requireAsset(shot, 'NumberCard');
-      elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false, camera: cameraFor(shot) });
+      elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false, camera: cameraFor(shot), ...(focalFor(shot) ? { focal: focalFor(shot) } : {}) });
       const v = shot.props.value;
       if (!v) throw new LimitError(`${shot.shot_id}: NumberCard requires props.value`);
       if (v.text.length > L.value_max_chars) throw new LimitError(`${shot.shot_id}: value over ${L.value_max_chars} chars`);
@@ -1651,9 +1691,11 @@ export function layoutShot(shot, env) {
     }
     case 'QuoteCard': {
       if (shot.asset) {
-        elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false, camera: cameraFor(shot) });
+        elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false, camera: cameraFor(shot), ...(focalFor(shot) ? { focal: focalFor(shot) } : {}) });
       } else {
-        elements.push({ id: `${shot.shot_id}:matte`, shot_id: shot.shot_id, kind: 'matte', bbox: full, frames: allFrames, plate: false });
+        // No asset of its own: the standard banked backdrop
+        // (root-fix build, 2026-11-23) replaces the flat matte.
+        elements.push({ id: `${shot.shot_id}:backdrop`, shot_id: shot.shot_id, kind: 'backdrop', bbox: full, frames: allFrames, plate: false, file: quoteBackdropFor(shot) });
       }
       const q = shot.props.quote;
       if (!q) throw new LimitError(`${shot.shot_id}: QuoteCard requires props.quote`);
@@ -1711,7 +1753,7 @@ export function layoutShot(shot, env) {
       // read as black screens. The validator additionally rejects
       // generated-matte backings for this template.
       requireAsset(shot, 'KineticStatement');
-      elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false, camera: cameraFor(shot) });
+      elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false, camera: cameraFor(shot), ...(focalFor(shot) ? { focal: focalFor(shot) } : {}) });
       const st = shot.props.statement;
       if (!st) throw new LimitError(`${shot.shot_id}: KineticStatement requires props.statement`);
       if (wordCount(st.text) > L.statement_max_words) {
@@ -1722,6 +1764,7 @@ export function layoutShot(shot, env) {
       }
       let win;
       let wordTimes = null;
+      let groupTimes = null;
       if (st.words) {
         // Word-by-word mode (owner style ruling, iteration -02): the
         // statement is the narration sentence itself, each word
@@ -1773,6 +1816,61 @@ export function layoutShot(shot, env) {
         }
         win = { rs: st.words[0].at, re: lastAt + 0.25, out: st.out };
         wordTimes = st.words.map((w) => ({ text: w.text, at: w.at }));
+      } else if (st.groups) {
+        // Groups mode (root-fix build, 2026-11-23; lesson L382
+        // items 4+6): the statement reveals in narration-anchored
+        // groups. The window is DERIVED from the first group's
+        // onset — never from a declared reveal window. Before this
+        // fix, groups data fell through to textWindow() with the
+        // builder's hardcoded reveal [0.05, 0.9], so the plate
+        // (started at win.rs - 0.15) sat EMPTY on screen from the
+        // shot's first frames until the first group landed —
+        // nine instances on E1, eight of which the mid-element
+        // checker probe could not see. D6 alignment: groups mode
+        // carries the same hold discipline as word-by-word mode —
+        // the reading happens WITH the voice as the groups land,
+        // so the generic post-reveal D6 hold does not apply; what
+        // is enforced instead is the same contract words mode
+        // enforces: exact concatenation, group boundaries on token
+        // boundaries (the renderer's accumulation mapping), times
+        // non-decreasing inside the shot, and the completed
+        // statement resting fully visible for at least the
+        // static-first minimum before out. An exact-onset window
+        // now validates in both modes.
+        if (!Array.isArray(st.groups) || !st.groups.length) {
+          throw new LimitError(`${shot.shot_id}: statement.groups must be a non-empty array`);
+        }
+        const joined = st.groups.map((g) => g.text).join(' ');
+        if (joined !== st.text) {
+          throw new LimitError(`${shot.shot_id}: statement groups do not concatenate to the statement text`);
+        }
+        const tokens = st.text.split(/\s+/).filter(Boolean);
+        let ti = 0;
+        for (const g of st.groups) {
+          const gt = String(g.text).split(/\s+/).filter(Boolean);
+          if (!gt.length || ti + gt.length > tokens.length
+              || gt.some((t, k) => tokens[ti + k] !== t)) {
+            throw new LimitError(`${shot.shot_id}: statement group ${JSON.stringify(g.text)} does not align with the statement's tokens — group boundaries must fall on token boundaries`);
+          }
+          ti += gt.length;
+        }
+        let prev = -Infinity;
+        for (const g of st.groups) {
+          if (!(g.at >= 0 && g.at <= shot.duration_s)) {
+            throw new LimitError(`${shot.shot_id}: group ${JSON.stringify(g.text)} at=${g.at} outside the shot`);
+          }
+          if (g.at < prev) throw new LimitError(`${shot.shot_id}: group times not non-decreasing`);
+          prev = g.at;
+        }
+        const lastAt = st.groups[st.groups.length - 1].at;
+        if (!(st.out > lastAt && st.out <= shot.duration_s + 1e-6)) {
+          throw new LimitError(`${shot.shot_id}: statement out must follow the last group`);
+        }
+        if (st.out - (lastAt + 0.25) < LIMITS.complexity.static_first_min_complete_s - 1e-6) {
+          throw new LimitError(`${shot.shot_id}: completed statement rests ${round2(st.out - lastAt - 0.25)}s < static-first minimum (groups tail rule)`);
+        }
+        win = { rs: st.groups[0].at, re: lastAt + 0.25, out: st.out };
+        groupTimes = st.groups.map((g) => ({ text: g.text, at: g.at }));
       } else {
         win = textWindow(shot, st, 'statement');
       }
@@ -1842,6 +1940,7 @@ export function layoutShot(shot, env) {
         frames: frames(env.fps, win.rs, win.out),
         lines: fit.lines, align, zone,
         ...(wordTimes ? { wordTimes } : {}),
+        ...(groupTimes ? { groupTimes } : {}),
       });
       break;
     }

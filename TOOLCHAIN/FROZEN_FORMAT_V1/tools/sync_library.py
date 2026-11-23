@@ -7,6 +7,12 @@ Generated modules (limits.mjs, font-metrics.mjs) are regenerated from
 their JSON sources first and verified byte-identical to what is on disk,
 so a hand-edit of a generated file fails the sync instead of shipping.
 
+Also copies the library's asset banks (assets/quote-backdrops/, the
+QuoteCard standard backdrops — root-fix build, 2026-11-23) into
+<project>/public/img/, where the renderer loads images from; their
+hashes are recorded in SYNC.json under "assets" so a host project
+can prove which bank it carries.
+
 Usage: python3 tools/sync_library.py <project-dir> <kit-repo-dir>
 """
 import hashlib
@@ -52,9 +58,21 @@ def main() -> int:
             target = dest / path.name
             target.write_bytes(path.read_bytes())
             files[path.name] = sha256(target)
-    sync = {"library": "FROZEN_FORMAT_V1", "kit_commit": commit, "files": files}
+    assets = {}
+    bank = LIB / "assets" / "quote-backdrops"
+    if bank.is_dir():
+        img_dest = project / "public" / "img"
+        img_dest.mkdir(parents=True, exist_ok=True)
+        for path in sorted(bank.iterdir()):
+            if path.is_file():
+                target = img_dest / path.name
+                target.write_bytes(path.read_bytes())
+                assets[path.name] = sha256(target)
+    sync = {"library": "FROZEN_FORMAT_V1", "kit_commit": commit, "files": files,
+            "assets": assets}
     (dest / "SYNC.json").write_text(json.dumps(sync, indent=1) + "\n")
-    print(f"synced {len(files)} files -> {dest} (kit {commit[:12]})")
+    print(f"synced {len(files)} files -> {dest} (kit {commit[:12]}); "
+          f"{len(assets)} banked assets -> public/img")
     return 0
 
 

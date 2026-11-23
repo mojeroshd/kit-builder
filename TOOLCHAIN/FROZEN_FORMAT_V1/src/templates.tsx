@@ -6,9 +6,9 @@
 // sizing. A prop that violates a hard limit makes layoutShot() throw and
 // the render fails — that is the enforcement mechanism.
 
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
-  AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig,
+  AbsoluteFill, continueRender, delayRender, Easing, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig,
 } from 'remotion';
 import { layoutShot } from './layout.mjs';
 import { lerp, springAt, springProgress, springTable } from './camera.mjs';
@@ -31,6 +31,7 @@ export type ShotData = {
 type El = {
   id: string; kind: string; role?: string; text?: string;
   fontKey?: string; fontSize?: number; plate?: boolean; frosted?: boolean;
+  file?: string;
   bbox: { x: number; y: number; w: number; h: number };
   frames: { from: number; to: number };
 };
@@ -68,10 +69,39 @@ const FIT_META: Record<string, { family: string; weight: number; style?: string 
   garamond700: { family: 'EB Garamond', weight: 700 },
 };
 const fitCache = new Map<string, number | null>();
+/* Fonts-ready gate (root-fix build, 2026-11-23; lesson L382 item 1):
+ * a measurement taken before document.fonts.ready can silently be a
+ * FALLBACK-font measurement — @remotion/layout-utils' fallback
+ * detection only fires for strings with more than 4 unique
+ * characters, so a short string ("6%", 2 unique chars) measured
+ * early returned the fallback serif's width and fitCache then held
+ * that wrong width for the whole chunk process; every frame of the
+ * shot threw FIT FAIL and two E1 chunks died. Two-part fix:
+ * (1) FrozenShot holds the render with delayRender until
+ * document.fonts.ready resolves, so no frame is ever captured
+ * pre-fonts; (2) fitGuard itself refuses to measure — and above
+ * all refuses to CACHE a measurement — before the ready flag is
+ * set, so no pre-ready pass (metadata, a stray early render) can
+ * poison the cache. */
+let fontsReadyFlag = false;
+
+function useFontsReady() {
+  const [handle] = useState(() => delayRender('frozen-format: waiting for document.fonts.ready'));
+  useEffect(() => {
+    let live = true;
+    document.fonts.ready.then(() => {
+      fontsReadyFlag = true;
+      if (live) continueRender(handle);
+    });
+    return () => { live = false; };
+  }, [handle]);
+}
+
 function fitGuard(el: El, letterSpacingPx = 0) {
   if (!el.fontKey || !el.fontSize || !el.text) return;
   const meta = FIT_META[el.fontKey];
   if (!meta) return;
+  if (!fontsReadyFlag) return; // never measure or cache before fonts are ready
   const lines = Math.max(1, Math.round(el.bbox.h / (el.fontSize * LINE_HEIGHT[el.fontKey])));
   const key = [el.text, el.fontKey, el.fontSize, Math.round(el.bbox.w), lines, letterSpacingPx].join('|');
   if (!fitCache.has(key)) {
@@ -177,10 +207,18 @@ function useBackdropCamera(shot: ShotData, kind: string) {
 const PhotoBg: React.FC<{ shot: ShotData; dim?: number }> = ({ shot, dim = 1 }) => {
   const { scale, tx } = useBackdropCamera(shot, 'photo');
   if (!shot.asset) return null;
+  // Focal point (root-fix build, 2026-11-23): props.focal {x, y}
+  // in [0, 1] image coordinates becomes the cover crop's
+  // object-position, so a portrait's face can be held in frame by
+  // data instead of by swapping the asset (the E1 Fisher case).
+  // layout.mjs validates the range and records the focal on the
+  // photo element; absent, the crop stays centre-locked as before.
+  const focal = (shot.props as any)?.focal as { x: number; y: number } | undefined;
   return (
     <AbsoluteFill style={{ overflow: 'hidden', background: '#0e0d0b' }}>
       <Img src={staticFile(`img/${shot.asset.file}`)} style={{
         width: '100%', height: '100%', objectFit: 'cover',
+        objectPosition: focal ? `${focal.x * 100}% ${focal.y * 100}%` : undefined,
         transform: `translate(${tx}%, 0%) scale(${scale})`,
         filter: GRADE_FILTER.replace('0.97', String(0.97 * dim)),
       }} />
@@ -215,6 +253,21 @@ const MatteBg: React.FC = () => (
   <AbsoluteFill style={{
     background: 'radial-gradient(ellipse at 50% 42%, #1d1a15 0%, #12100d 62%, #0b0a09 100%)',
   }} />
+);
+
+// QuoteCard standard backdrop (root-fix build, 2026-11-23): the
+// banked atmosphere image the layout engine picked for this shot
+// (element kind 'backdrop', its file recorded in the manifest),
+// rendered still and dimmed under the quote — the treatment the
+// owner's banked set was made for. No camera: the backdrop is
+// atmosphere, not evidence.
+const BackdropBg: React.FC<{ file: string; dim?: number }> = ({ file, dim = 0.8 }) => (
+  <AbsoluteFill style={{ overflow: 'hidden', background: '#0e0d0b' }}>
+    <Img src={staticFile(`img/${file}`)} style={{
+      width: '100%', height: '100%', objectFit: 'cover',
+      filter: GRADE_FILTER.replace('0.97', String(0.97 * dim)),
+    }} />
+  </AbsoluteFill>
 );
 
 // Bottom-left credit (owner style ruling, pilot iteration -02;
@@ -544,12 +597,15 @@ export const NumberCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
 export const QuoteCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
   const { elements } = useLayout(shot);
   const plate = elements.find((e) => e.id.endsWith(':quote-plate'));
+  const backdrop = elements.find((e) => e.kind === 'backdrop');
   const quote = pick(elements, 'text', 'quote');
   const attr = pick(elements, 'text', 'attribution');
   const credit = pick(elements, 'credit');
   return (
     <AbsoluteFill>
-      {shot.asset ? <PhotoBg shot={shot} dim={0.8} /> : <MatteBg />}
+      {shot.asset ? <PhotoBg shot={shot} dim={0.8} />
+        : backdrop?.file ? <BackdropBg file={backdrop.file} dim={0.8} />
+        : <MatteBg />}
       {plate ? <PlateEl el={plate} radius={8} /> : null}
       {quote ? <TextEl el={quote} color={INK} /> : null}
       {attr ? <TextEl el={attr} color={GOLD} align="right" letterSpacing={attr.fontSize ? attr.fontSize * 0.08 : 0} /> : null}
@@ -915,6 +971,7 @@ export const TEMPLATES: Record<string, React.FC<{ shot: ShotData }>> = {
 };
 
 export const FrozenShot: React.FC<{ shot: ShotData }> = ({ shot }) => {
+  useFontsReady();
   const C = TEMPLATES[shot.template];
   if (!C) throw new Error(`unknown template ${shot.template}`);
   return <C shot={shot} />;
