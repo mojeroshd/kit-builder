@@ -4,8 +4,8 @@
 Usage:
   episode_state.py record STATE STAGE ARTIFACT --by WHO [--date YYYY-MM-DD]
       [--synthesis-requests N] [--repair-requests N] [--repair-log REF]
-      [--attestations FILE] [--cold-review FILE] [--byte-source FILE]
-      [--evidence FILE]
+      [--attestations FILE] [--cold-review FILE] [--stills-review FILE]
+      [--byte-source FILE] [--evidence FILE]
   episode_state.py verify STATE TRANSITION   (text_lock|voice|full_render|final_package)
   episode_state.py check STATE STAGE         (any stage; hard rules, docs/STAGE_RULES.md)
   episode_state.py status STATE
@@ -28,7 +28,15 @@ there). A scene_sample or full_render stage dated on or after
 holding the entry's cold_review record {file_sha256, routes,
 triage_ref} (owner decision, 2026-11-22; rules D13/F7); the
 triage_ref must resolve to a real structured triage file and the
-record also stores its SHA-256 as triage_sha256. --byte-source
+record also stores its SHA-256 as triage_sha256. A scene_sample
+or full_render stage dated on or after 2026-11-24 additionally
+requires --stills-review, a JSON file holding the entry's
+stills_review record {pack_ref, pack_sha256, routes, triage_ref,
+muted_probe} (owner decision, 2026-11-23; rules D14/F8): the
+cold review of the assembled stills pack that ran before the
+video render, its pack hash bound to the pack file and its
+muted-viewer probe carrying one reading per key-frame question.
+--byte-source
 takes a JSON file {repo, tag, asset} naming where the sealed
 bytes of a git-external artifact live; --evidence takes a JSON
 file {name: packet-relative path, ..., reviewer: NAME} binding a
@@ -59,6 +67,7 @@ def main(argv=None):
     r.add_argument('--repair-log')
     r.add_argument('--attestations')
     r.add_argument('--cold-review')
+    r.add_argument('--stills-review')
     r.add_argument('--byte-source')
     r.add_argument('--evidence')
     v = sub.add_parser('verify')
@@ -88,6 +97,10 @@ def main(argv=None):
             if a.cold_review is not None:
                 cold_review = json.loads(
                     Path(a.cold_review).read_text(encoding='utf-8'))
+            stills_review = None
+            if a.stills_review is not None:
+                stills_review = json.loads(
+                    Path(a.stills_review).read_text(encoding='utf-8'))
             byte_source = None
             if a.byte_source is not None:
                 byte_source = json.loads(
@@ -99,6 +112,7 @@ def main(argv=None):
             rec = E.record_stage(a.state, a.stage, a.artifact, a.by, a.date,
                                  checks=checks, attestations=attestations,
                                  cold_review=cold_review,
+                                 stills_review=stills_review,
                                  byte_source=byte_source, evidence=evidence)
             print('Recorded stage ' + a.stage + ': ' + rec['stages'][a.stage]['sha256'])
         elif a.cmd == 'verify':

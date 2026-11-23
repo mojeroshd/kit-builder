@@ -683,6 +683,153 @@ class ColdReviewGate(EpisodeStateFixture):
                          'full_render')
 
 
+class StillsReviewGate(EpisodeStateFixture):
+    """Stills-review gate (owner decision, 2026-11-23; rules
+    D14/F8): a scene_sample / full_render entry dated on or after
+    the cutoff must carry a stills_review record of the assembled
+    stills pack — pack hash bound to the pack file, gemini-web
+    mandatory, structured triage, and one muted-probe reading per
+    key-frame question with a note on every mismatch."""
+
+    TRIAGE_TEXT = ('# Stills-review triage (fixture)\n\n'
+                   '- E7_13 route reads as overland — ACCEPTED: '
+                   'route redrawn along the coast.\n'
+                   '- E7_02 plate texture — REJECTED: period '
+                   'engraving, frame evidence.\n')
+    PACK_TEXT = '{"sheets": ["sheet-00.jpg"], "questions": 2}\n'
+
+    def setUp(self):
+        super().setUp()
+        (self.dir / 'stills-triage.md').write_text(
+            self.TRIAGE_TEXT, encoding='utf-8')
+        (self.dir / 'stills-pack.json').write_text(
+            self.PACK_TEXT, encoding='utf-8')
+
+    def stills(self, **overrides):
+        import hashlib
+        rec = {'pack_ref': 'stills-pack.json',
+               'pack_sha256': hashlib.sha256(
+                   self.PACK_TEXT.encode()).hexdigest(),
+               'routes': ['gemini-web'],
+               'triage_ref': 'stills-triage.md',
+               'triage_sha256': hashlib.sha256(
+                   self.TRIAGE_TEXT.encode()).hexdigest(),
+               'muted_probe': {
+                   'questions': 2,
+                   'results': [
+                       {'qid': 'Q-G5', 'verdict': 'match'},
+                       {'qid': 'Q-G4', 'verdict': 'mismatch',
+                        'note': 'route redrawn; re-probe recorded '
+                                'in the triage'}]}}
+        rec.update(overrides)
+        return rec
+
+    def entry(self, stage, day='2026-11-24', **kw):
+        import hashlib
+        name = 'sample.mp4' if stage == 'scene_sample' else 'full.mp4'
+        e = {'artifact': name,
+             'sha256': hashlib.sha256(
+                 (name + '-bytes').encode()).hexdigest(),
+             'date': day, 'recorded_by': 'test', 'sealed_on': day,
+             'attestations': attest(stage),
+             'cold_review': {
+                 'file_sha256': hashlib.sha256(
+                     (name + '-bytes').encode()).hexdigest(),
+                 'routes': ['gemini-web'],
+                 'triage_ref': 'stills-triage.md',
+                 'triage_sha256': hashlib.sha256(
+                     self.TRIAGE_TEXT.encode()).hexdigest()}}
+        e.update(kw)
+        return e
+
+    def errors(self, stage, entry):
+        record = {'schema': E.SCHEMA, 'episode': 'fixture',
+                  'stage_rules': E.RULES_MARKER, 'stages': {}}
+        return E.stage_rule_errors(record, stage, entry, base=self.dir)
+
+    def test_sample_after_cutoff_without_stills_blocks(self):
+        errs = self.errors('scene_sample', self.entry('scene_sample'))
+        self.assertTrue(any('stills_review record' in e for e in errs),
+                        errs)
+
+    def test_sample_with_valid_stills_passes(self):
+        e = self.entry('scene_sample',
+                       stills_review=self.stills())
+        self.assertEqual(self.errors('scene_sample', e), [])
+
+    def test_full_render_after_cutoff_without_stills_blocks(self):
+        errs = self.errors('full_render', self.entry('full_render'))
+        self.assertTrue(any('stills_review record' in e for e in errs),
+                        errs)
+
+    def test_full_render_with_valid_stills_passes(self):
+        e = self.entry('full_render', stills_review=self.stills())
+        self.assertEqual(self.errors('full_render', e), [])
+
+    def test_pack_hash_mismatch_blocks(self):
+        e = self.entry('scene_sample',
+                       stills_review=self.stills(pack_sha256='0' * 64))
+        errs = self.errors('scene_sample', e)
+        self.assertTrue(any('pack_sha256' in e for e in errs), errs)
+
+    def test_pack_ref_unresolvable_blocks(self):
+        e = self.entry('scene_sample',
+                       stills_review=self.stills(
+                           pack_ref='no-such-pack.json'))
+        errs = self.errors('scene_sample', e)
+        self.assertTrue(any('pack_ref' in e for e in errs), errs)
+
+    def test_routes_without_gemini_web_blocks(self):
+        e = self.entry('scene_sample',
+                       stills_review=self.stills(routes=['chatgpt-web']))
+        errs = self.errors('scene_sample', e)
+        self.assertTrue(any('gemini-web' in e for e in errs), errs)
+
+    def test_probe_reading_count_mismatch_blocks(self):
+        probe = {'questions': 2,
+                 'results': [{'qid': 'Q-G5', 'verdict': 'match'}]}
+        e = self.entry('scene_sample',
+                       stills_review=self.stills(muted_probe=probe))
+        errs = self.errors('scene_sample', e)
+        self.assertTrue(any('muted_probe' in e for e in errs), errs)
+
+    def test_probe_mismatch_without_note_blocks(self):
+        probe = {'questions': 1,
+                 'results': [{'qid': 'Q-G4', 'verdict': 'mismatch'}]}
+        e = self.entry('scene_sample',
+                       stills_review=self.stills(muted_probe=probe))
+        errs = self.errors('scene_sample', e)
+        self.assertTrue(any('triage note' in e for e in errs), errs)
+
+    def test_before_cutoff_no_stills_needed(self):
+        e = self.entry('scene_sample', day='2026-11-23')
+        self.assertEqual(self.errors('scene_sample', e), [])
+
+    def test_record_before_cutoff_with_stills_roundtrips(self):
+        # Voluntary early adoption: a 2026-11-23 sample may carry
+        # the record; it is stored and verifies clean.
+        self.record_all()
+        E.record_stage(self.state, 'text_lock', 'lock.json', 'test',
+                       '2026-11-19', attestations=attest('text_lock'))
+        E.record_stage(self.state, 'voice', 'voice.mp3', 'test',
+                       '2026-11-19',
+                       checks={'synthesis_requests': 2,
+                               'repair_requests': 0},
+                       attestations=attest('voice'))
+        import hashlib
+        cold = {'file_sha256': hashlib.sha256(
+                    b'sample.mp4-bytes').hexdigest(),
+                'routes': ['gemini-web'],
+                'triage_ref': 'stills-triage.md',
+                'triage_sha256': hashlib.sha256(
+                    self.TRIAGE_TEXT.encode()).hexdigest()}
+        E.record_stage(self.state, 'scene_sample', 'sample.mp4', 'test',
+                       '2026-11-23', attestations=attest('scene_sample'),
+                       cold_review=cold, stills_review=self.stills())
+        self.assertEqual(E.verify_stage(self.state, 'scene_sample'),
+                         'scene_sample')
+
+
 class AuditFixes(EpisodeStateFixture):
     """Audit 2026-11-22 fixes: chain digests, date monotonicity,
     the shared previous-stage validation (item G), the triage

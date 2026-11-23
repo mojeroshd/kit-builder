@@ -1826,3 +1826,54 @@ from lesson L382 and the shora #3 synthesis
   (Stage C contact-sheet review is the designed catch); face
   geometry binds only where the pool records a face box;
   structured depicts/date pool fields are future work.
+
+## 2026-11-23 — Early-detection layer: four pre-render defect checks (owner-approved)
+
+The owner asked why defects keep surfacing only after the
+render — "is there no way to catch them earlier, before spending
+the time and tokens: photographing every frame, mathematical
+methods, or other methods?" — and approved the coordinator's
+4-method proposal the same day (main chat, 2026-11-23). The
+build extends the شورا #3 funnel (2026-11-22) one stage earlier
+on every axis; it adds checks, never template behavior:
+
+1. **Manifest math checks** (no render): check_render.py
+   section A now also fails a plate that covers text it does
+   not back (the E7 court-DocPage credit under the caption
+   plate), fails a plate with no identifiable content instead
+   of silently skipping it, and lead-checks plates paired to
+   their content by element id where geometry cannot pair
+   them (the E7 NumberCard plate standing empty ~5 s before
+   its count). Proof on shipped data: the E1 manifest yields
+   exactly its three known residuals, unchanged; the corrected
+   E7 manifest passes.
+2. **Unexpected-text scan**: tools/unexpected_text_scan.py OCRs
+   probe stills of non-document shots and flags every legible
+   word that is neither the shot's declared on-screen text nor
+   recorded in the pool asset's audit fields — a triage report,
+   not a gate (period images carry legitimate text; the scan's
+   job is that no visible word goes unseen). On the E7 samples
+   stills it flags the "HOUSEKEEPING." running head the cold
+   review later caught by eye. Measured cost: ~2–4 minutes per
+   still on this VM (multi-pass tesseract; options must precede
+   the input file or PSM is silently ignored — recorded in the
+   lesson). It runs once per stage on probe stills and
+   parallelizes per shot.
+3. **Cold stills review** (stage rules D14/F8, [machine],
+   owner-approved STAGE_RULES additions under F5): scene_sample
+   and full_render entries dated on or after 2026-11-24 carry a
+   `stills_review` record — the assembled stills pack's hash,
+   the gemini-web route, a structured triage receipt, and the
+   muted-probe readings — failing closed when missing or
+   mismatched. The adoption date is deliberate: E7's in-flight
+   scene_sample seals under D13 alone; every later entry,
+   E7's full_render included, binds.
+4. **Muted-viewer probe**: tools/build_stills_pack.py assembles
+   the pack (all shots' stills; a shot without a still fails
+   the build) and emits questions.json — for each NumberCard
+   held final, MapShot completed route and chart completed
+   frame, the question the reviewer answers from the picture
+   alone, with the expected reading extracted from the
+   manifest/shotlist. The stills cold prompt is a new fixed
+   artifact in the cold-review skill, distinct from the video
+   cold prompt.

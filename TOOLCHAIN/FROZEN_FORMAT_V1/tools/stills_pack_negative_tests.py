@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""FROZEN FORMAT v1 — tests for tools/build_stills_pack.py.
+
+The pack is what the stills_review record (rules D14/F8) hashes,
+so its failure modes are completeness failures:
+
+  * a complete stills set -> exit 0; pack.json's sheet hashes
+    and questions hash match the files on disk; the muted-probe
+    questions carry the expected readings from the manifest
+    (NumberCard amount + line, MapShot title + narration) and
+    no question for a template without a key reading
+  * one shot without a still -> exit 1 naming the shot (a pack
+    missing shots must never assemble)
+
+Usage: python3 tools/stills_pack_negative_tests.py (exit 0 = pass)
+"""
+import hashlib
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+from PIL import Image
+
+HERE = Path(__file__).resolve().parent
+
+
+def run(args):
+    return subprocess.run([sys.executable, *args], capture_output=True,
+                          text=True)
+
+
+def main() -> int:
+    failures = []
+
+    def expect(name, cond, detail=""):
+        print(("PASS " if cond else "FAIL ") + name
+              + (f" — {detail}" if detail and not cond else ""))
+        if not cond:
+            failures.append(name)
+
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        stills = td / "stills"; stills.mkdir()
+        for name in ("N1__start.png", "N1__final.png",
+                     "M1__end.png", "P1.png"):
+            Image.new("RGB", (640, 360), (120, 110, 95)).save(
+                stills / name)
+        manifest = {"env": {"width": 960, "height": 540, "fps": 30},
+                    "shots": [
+                        {"shot_id": "N1", "template": "NumberCard",
+                         "elements": [
+                             {"id": "N1:value", "kind": "text",
+                              "text": "$1.2 MILLION"},
+                             {"id": "N1:value-label", "kind": "text",
+                              "text": "REGISTERED TREASURE"}]},
+                        {"shot_id": "M1", "template": "MapShot",
+                         "elements": [
+                             {"id": "M1:label", "kind": "text",
+                              "text": "THE NEW GOLD CAME BY SEA"}]},
+                        {"shot_id": "P1", "template": "PhotoFull",
+                         "elements": [
+                             {"id": "P1:photo", "kind": "photo",
+                              "text": ""}]}]}
+        shotlist = {"shots": [
+            {"shot_id": "N1", "template": "NumberCard",
+             "start_frame": 0, "end_frame": 300,
+             "narration_sentence_ids": ["s1"]},
+            {"shot_id": "M1", "template": "MapShot",
+             "start_frame": 300, "end_frame": 600,
+             "narration_sentence_ids": ["s2"]},
+            {"shot_id": "P1", "template": "PhotoFull",
+             "start_frame": 600, "end_frame": 900,
+             "narration_sentence_ids": ["s3"]}]}
+        cues = {"sentences": [
+            {"id": "s1", "text": "One point two million dollars."},
+            {"id": "s2",
+             "text": "Down the Pacific, across Panama, up the "
+                     "Atlantic."},
+            {"id": "s3", "text": "The ship herself."}]}
+        pm = td / "manifest.json"; pm.write_text(json.dumps(manifest))
+        ps = td / "shotlist.json"; ps.write_text(json.dumps(shotlist))
+        pc = td / "cues.json"; pc.write_text(json.dumps(cues))
+        out = td / "pack"
+        base = [str(HERE / "build_stills_pack.py"),
+                "--stills-dir", str(stills), "--manifest", str(pm),
+                "--shotlist", str(ps), "--cues", str(pc),
+                "--out", str(out)]
+
+        r = run(base)
+        ok = r.returncode == 0 and (out / "pack.json").exists()
+        expect("pack builds from a complete stills set", ok,
+               r.stdout[-200:] + r.stderr[-200:])
+        if ok:
+            pack = json.loads((out / "pack.json").read_text())
+            sheets_ok = all(
+                hashlib.sha256(
+                    (out / s["file"]).read_bytes()).hexdigest()
+                == s["sha256"] for s in pack["sheets"])
+            q_bytes = (out / "questions.json").read_bytes()
+            expect("pack hash chain matches the files on disk",
+                   sheets_ok and hashlib.sha256(
+                       q_bytes).hexdigest() == pack["questions_sha256"]
+                   and pack["shots"] == 3)
+            qs = {q["qid"]: q for q in
+                  json.loads(q_bytes)["questions"]}
+            n1 = qs.get("Q-N1", {})
+            m1 = qs.get("Q-M1", {})
+            expect("muted-probe questions carry the expected readings",
+                   n1.get("expected", {}).get("amount")
+                   == "$1.2 MILLION"
+                   and n1.get("expected", {}).get("line")
+                   == "REGISTERED TREASURE"
+                   and n1.get("key_still") == "N1__final.png"
+                   and m1.get("expected", {}).get("title")
+                   == "THE NEW GOLD CAME BY SEA"
+                   and "Panama" in " ".join(
+                       m1.get("expected", {}).get("narration", []))
+                   and "Q-P1" not in qs,
+                   json.dumps(qs)[:300])
+
+        (stills / "P1.png").unlink()
+        r = run(base)
+        expect("a shot without a still fails the build, named",
+               r.returncode == 1 and "P1" in r.stdout,
+               r.stdout[-200:] + r.stderr[-200:])
+
+    print("STILLS PACK TESTS: " + ("FAIL" if failures else "PASS"))
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

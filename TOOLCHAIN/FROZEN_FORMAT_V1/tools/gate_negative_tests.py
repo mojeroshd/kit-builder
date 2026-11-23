@@ -25,6 +25,20 @@ Root-fix build (2026-11-23) — check_render's new gates:
     carries content at the chart's complete state -> exit 0; the
     same shot rendered pure black -> exit 1, chart plate named
 
+Early-detection layer (2026-11-23) — check_render section A:
+  * plate vs foreign text: the E7 court-DocPage geometry (caption
+    plate over the credit's glyphs) -> exit 1, plate-covers named;
+    an isolated variant whose TEXT boxes never overlap (only the
+    plate covers the credit) -> exit 1, plate-covers named, and
+    the text-vs-text check stays silent; the corrected E7
+    geometry -> exit 0
+  * plate-content gap, id-paired: a NumberCard whose value texts
+    sit outside the plate's box (containment pairing blind) with
+    the plate 6 s ahead of the count -> exit 1, id-paired
+    plate-lead named; a plate with no content at all -> exit 1,
+    no-identifiable-content named; the corrected E7 timings
+    (plate 4 frames ahead of the count) -> exit 0
+
 Usage: python3 tools/gate_negative_tests.py   (exit 0 = all pass)
 """
 import subprocess
@@ -226,6 +240,127 @@ def main() -> int:
         expect("check_render centre-content fires on an empty chart plate",
                r.returncode == 1 and "chart plate is near-black" in r.stdout,
                r.stdout[-300:] + r.stderr[-200:])
+
+        # ---- check_render early-detection gates (2026-11-23) ---------
+        # Fixtures at the real 960x540 manifest scale, geometry and
+        # numbers taken from the E7 type cases (court DocPage credit
+        # vs caption plate; NumberCard empty plate).
+        env960 = {"width": 960, "height": 540, "fps": 30}
+        credit_rule = {"w": 1.5, "h": 16.97, "gap": 6, "padX": 9,
+                       "padY": 4.5, "side": "left"}
+
+        def docpage_manifest(credit_w, plate_bbox, caption_bbox):
+            return {"env": env960, "shots": [{"shot_id": "G4", "elements": [
+                {"id": "G4:credit", "kind": "credit", "plate": True,
+                 "text": "U.S. Court of Appeals, Fourth Circuit",
+                 "fontSize": 13, "rule": credit_rule,
+                 "bbox": {"x": 31.7, "y": 491.9, "w": credit_w, "h": 26},
+                 "frames": {"from": 5, "to": 172}},
+                {"id": "G4:doc", "kind": "doc", "plate": False,
+                 "bbox": {"x": 313.1, "y": 32.4, "w": 333.8, "h": 432},
+                 "frames": {"from": 0, "to": 175},
+                 "zoom": {"cx": 480.0, "cy": 248.4, "z": 1.6,
+                          "land_s": 2.0}},
+                {"id": "G4:caption-plate", "kind": "plate", "plate": True,
+                 "bbox": plate_bbox, "frames": {"from": 106, "to": 175}},
+                {"id": "G4:caption", "kind": "text", "role": "caption",
+                 "plate": True, "text": "THE INSURERS' SUIT",
+                 "fontSize": 15, "bbox": caption_bbox,
+                 "frames": {"from": 110, "to": 175}}]}]}
+
+        docpage_sl = {"shots": [{"shot_id": "G4", "template": "DocPage",
+                                 "duration_s": 5.9,
+                                 "props": {"caption": {
+                                     "text": "THE INSURERS' SUIT"}}}]}
+        # Type case: the caption plate (x 278..628) sits on the
+        # credit's glyphs (credit text runs to x 429.7).
+        r = run_check(docpage_sl, docpage_manifest(
+            398, {"x": 278, "y": 493.4, "w": 350, "h": 28.6},
+            {"x": 286, "y": 497.9, "w": 334, "h": 19.6}))
+        expect("check_render plate-covers fires on the E7 court geometry",
+               r.returncode == 1 and "plate covers foreign text" in r.stdout,
+               r.stdout[-300:] + r.stderr[-200:])
+        # Isolated: the caption TEXT starts right of the credit's end
+        # (no text-vs-text overlap); only the plate covers glyphs.
+        r = run_check(docpage_sl, docpage_manifest(
+            398, {"x": 428, "y": 493.4, "w": 210, "h": 28.6},
+            {"x": 436, "y": 497.9, "w": 194, "h": 19.6}))
+        expect("check_render plate-covers fires when only the plate "
+               "overlaps (text-vs-text silent)",
+               r.returncode == 1 and "plate covers foreign text" in r.stdout
+               and "while both visible" not in r.stdout,
+               r.stdout[-300:] + r.stderr[-200:])
+        # Corrected E7 geometry: credit ends x 258.3, plate x 379.2.
+        r = run_check(docpage_sl, docpage_manifest(
+            226.6, {"x": 379.2, "y": 483.4, "w": 201.6, "h": 28.6},
+            {"x": 387.2, "y": 487.9, "w": 185.6, "h": 19.6}))
+        expect("check_render accepts the corrected E7 court geometry",
+               r.returncode == 0, r.stdout[-300:] + r.stderr[-200:])
+
+        def numbercard_manifest(plate_from, value_from, displaced=False,
+                                orphan=False):
+            els = [
+                {"id": "G5:photo", "kind": "photo", "plate": False,
+                 "bbox": {"x": 0, "y": 0, "w": 960, "h": 540},
+                 "frames": {"from": 0, "to": 522},
+                 "camera": {"scaleFrom": 1.2, "scaleTo": 1.04,
+                            "txFrom": 1.2, "txTo": -1.2}},
+                {"id": "G5:credit", "kind": "credit", "plate": True,
+                 "text": "Harper's Weekly — Oct. 3, 1857", "fontSize": 13,
+                 "rule": credit_rule,
+                 "bbox": {"x": 31.68, "y": 491.9, "w": 200.77, "h": 25.97},
+                 "frames": {"from": 5, "to": 519}},
+                {"id": "G5:value-plate", "kind": "plate", "plate": True,
+                 "frosted": True,
+                 "bbox": {"x": 206.71, "y": 180.61, "w": 546.58,
+                          "h": 146.16},
+                 "frames": {"from": plate_from, "to": 522}}]
+            if not orphan:
+                vy = 340 if displaced else 187.61
+                ly = 460 if displaced else 297.59
+                els += [
+                    {"id": "G5:value", "kind": "text", "role": "value",
+                     "plate": True, "text": "$1.2 MILLION", "fontSize": 75,
+                     "bbox": {"x": 218.71, "y": vy, "w": 522.58,
+                              "h": 99.98},
+                     "frames": {"from": value_from, "to": 522}},
+                    {"id": "G5:value-label", "kind": "text",
+                     "role": "value-label", "plate": True,
+                     "text": "REGISTERED TREASURE, SHIPPER BY SHIPPER",
+                     "fontSize": 17,
+                     "bbox": {"x": 271.54, "y": ly, "w": 416.92,
+                              "h": 22.19},
+                     "frames": {"from": value_from, "to": 522}}]
+            return {"env": env960,
+                    "shots": [{"shot_id": "G5", "elements": els}]}
+
+        numbercard_sl = {"shots": [{"shot_id": "G5",
+                                    "template": "NumberCard",
+                                    "duration_s": 17.4, "props": {}}]}
+        # Type case: plate at the shot's start, count ~6 s later
+        # (the pre-fix E7_02 numbers).
+        r = run_check(numbercard_sl, numbercard_manifest(10, 190))
+        expect("check_render plate-lead fires on the E7 NumberCard gap",
+               r.returncode == 1 and "plate-lead" in r.stdout,
+               r.stdout[-300:] + r.stderr[-200:])
+        # Same gap with the texts displaced outside the plate's box:
+        # containment pairing is blind; the id pairing must fire.
+        r = run_check(numbercard_sl,
+                      numbercard_manifest(10, 190, displaced=True))
+        expect("check_render id-paired plate-lead fires when containment "
+               "pairing is blind",
+               r.returncode == 1 and "id-paired" in r.stdout,
+               r.stdout[-300:] + r.stderr[-200:])
+        # A plate carrying nothing at all must fail, not skip.
+        r = run_check(numbercard_sl,
+                      numbercard_manifest(10, 190, orphan=True))
+        expect("check_render orphan plate fails instead of skipping",
+               r.returncode == 1 and "no identifiable content" in r.stdout,
+               r.stdout[-300:] + r.stderr[-200:])
+        # Corrected E7 timings: plate 4 frames ahead of the count.
+        r = run_check(numbercard_sl, numbercard_manifest(198, 202))
+        expect("check_render accepts the corrected E7 NumberCard timings",
+               r.returncode == 0, r.stdout[-300:] + r.stderr[-200:])
 
     print("GATE NEGATIVE TESTS: " + ("FAIL" if failures else "PASS"))
     return 1 if failures else 0

@@ -110,6 +110,22 @@ itself a JSON manifest that declares the delivered media's hash,
 file_sha256 must equal that media hash, not the manifest's own
 (audit finding 6).
 
+Stills review (owner decision, 2026-11-23; early-detection
+layer): a scene_sample or full_render entry dated on or after
+``STILLS_REVIEW_CUTOFF`` must ALSO carry a structured
+``stills_review`` record — {pack_ref, pack_sha256, routes,
+triage_ref, muted_probe} — proving the stills pack (contact
+sheets of every shot's probe stills, assembled by
+tools/build_stills_pack.py) was cold-reviewed BEFORE the video
+render: pack_sha256 must equal the SHA-256 of the pack file at
+pack_ref (a changed shot list or still invalidates the pack),
+routes must include ``gemini-web``, triage_ref follows the same
+receipt rules as cold review, and muted_probe records one
+reading per key-frame question ({questions, results:[{qid,
+verdict, note?}]}), every mismatch carrying its triage note.
+The stills review never replaces the cold review of the
+rendered file (D13/F7); it moves discovery before the render.
+
 Text-lock evidence (audit 2026-11-22, findings 7/14): a
 text_lock entry dated on or after ``EVIDENCE_FROM`` must bind
 its evidence files in ``evidence`` — the independent review
@@ -181,9 +197,20 @@ COLD_REVIEW_CUTOFF = '2026-11-22'
 COLD_REVIEW_STAGES = ('scene_sample', 'full_render')
 COLD_REVIEW_RULES = {'scene_sample': 'D13', 'full_render': 'F7'}
 COLD_REVIEW_ROUTE = 'gemini-web'
+# The stills-review gate (owner decision, 2026-11-23) applies to
+# scene_sample / full_render entries dated on or after this date;
+# earlier entries verify exactly as before. The cutoff is the day
+# after the decision: the E7 scene_sample in flight on 2026-11-23
+# seals under D13 alone, and every later entry — E7's full_render
+# included — carries the stills record.
+STILLS_REVIEW_CUTOFF = '2026-11-24'
+STILLS_REVIEW_STAGES = ('scene_sample', 'full_render')
+STILLS_REVIEW_RULES = {'scene_sample': 'D14', 'full_render': 'F8'}
+STILLS_REVIEW_ROUTE = 'gemini-web'
+STILLS_PROBE_VERDICTS = ('match', 'mismatch')
 # Machine-checked hard rules per stage (docs/STAGE_RULES.md ids).
-MACHINE_RULES = {'voice': ('V1',), 'scene_sample': ('D13',),
-                 'full_render': ('F7',)}
+MACHINE_RULES = {'voice': ('V1',), 'scene_sample': ('D13', 'D14'),
+                 'full_render': ('F7', 'F8')}
 # Attested hard rules per stage: every other hard rule of the stage.
 # This table mirrors docs/STAGE_RULES.md exactly; the episode-state
 # tests parse the document and fail if the two drift apart.
@@ -649,6 +676,148 @@ def _cold_review_errors(stage, entry, base=None):
     return errors
 
 
+def _stills_review_errors(stage, entry, base=None):
+    """The stills-review gate (owner decision, 2026-11-23).
+
+    A scene_sample / full_render entry dated on or after
+    STILLS_REVIEW_CUTOFF stands only with a structured
+    stills_review record of the assembled stills pack — the cold
+    review that ran BEFORE the video render. Same fail-closed
+    date logic as the cold-review gate: an unparseable entry date
+    cannot prove it predates the gate, so the gate applies.
+    """
+    rule = STILLS_REVIEW_RULES[stage]
+    entry_date = _parse_date(entry.get('date'))
+    if (entry_date is not None
+            and entry_date < _parse_date(STILLS_REVIEW_CUTOFF)):
+        return []
+    review = entry.get('stills_review')
+    if not isinstance(review, dict):
+        return ["stage '" + stage + "' must carry a stills_review record "
+                '{pack_ref, pack_sha256, routes, triage_ref, muted_probe}: '
+                'a cold review of the assembled stills pack is required '
+                'before the video render (docs/STAGE_RULES.md, ' +
+                rule + ')']
+    errors = []
+    pack = review.get('pack_ref')
+    if not isinstance(pack, str) or not pack.strip():
+        errors.append(
+            "stage '" + stage + "' stills_review.pack_ref must reference "
+            'the assembled stills pack file (docs/STAGE_RULES.md, ' +
+            rule + ')')
+    else:
+        resolved = _resolve_triage(base, pack)
+        if resolved is None:
+            errors.append(
+                "stage '" + stage + "' stills_review.pack_ref '" + pack +
+                "' does not resolve to an existing file (looked relative "
+                'to the record directory and the repository root) — the '
+                'pack must be a real recorded file '
+                '(docs/STAGE_RULES.md, ' + rule + ')')
+        elif review.get('pack_sha256') != _digest(resolved.read_bytes()):
+            errors.append(
+                "stage '" + stage + "' stills_review.pack_sha256 does "
+                'not match the pack file at ' + pack + ' — the review '
+                'must be of the exact assembled pack, and a changed '
+                'shot list or still invalidates it '
+                '(docs/STAGE_RULES.md, ' + rule + ')')
+    routes = review.get('routes')
+    if (not isinstance(routes, list)
+            or any(not isinstance(r, str) for r in routes)
+            or STILLS_REVIEW_ROUTE not in routes):
+        errors.append(
+            "stage '" + stage + "' stills_review.routes must list the "
+            'routes that ran and include ' + "'" + STILLS_REVIEW_ROUTE +
+            "' (the Gemini web route is mandatory) "
+            '(docs/STAGE_RULES.md, ' + rule + ')')
+    triage = review.get('triage_ref')
+    if not isinstance(triage, str) or not triage.strip():
+        errors.append(
+            "stage '" + stage + "' stills_review.triage_ref must "
+            'reference the recorded triage of every stills-review '
+            'finding (accepted / rejected-with-evidence) '
+            '(docs/STAGE_RULES.md, ' + rule + ')')
+    else:
+        resolved = _resolve_triage(base, triage)
+        if resolved is None:
+            errors.append(
+                "stage '" + stage + "' stills_review.triage_ref '" +
+                triage + "' does not resolve to an existing file "
+                '(looked relative to the record directory and the '
+                'repository root) — the triage receipt must be a real '
+                'recorded file (docs/STAGE_RULES.md, ' + rule + ')')
+        else:
+            text = resolved.read_text(encoding='utf-8', errors='replace')
+            if not re.search(r'ACCEPTED|REJECTED', text):
+                errors.append(
+                    "stage '" + stage + "' stills_review.triage_ref '" +
+                    triage + "' holds no structured triage (no ACCEPTED "
+                    '/ REJECTED finding verdicts) — the receipt must '
+                    'record the verdict and evidence per finding '
+                    '(docs/STAGE_RULES.md, ' + rule + ')')
+            if 'sealed_on' in entry:
+                digest = _digest(resolved.read_bytes())
+                if review.get('triage_sha256') != digest:
+                    errors.append(
+                        "stage '" + stage + "' stills_review."
+                        'triage_sha256 does not match the triage file '
+                        'at ' + triage + ' — the receipt stored in the '
+                        'record must be the exact triage file '
+                        '(docs/STAGE_RULES.md, ' + rule + ')')
+    probe = review.get('muted_probe')
+    if not isinstance(probe, dict):
+        errors.append(
+            "stage '" + stage + "' stills_review.muted_probe must "
+            'record the muted-viewer probe {questions, results} — one '
+            'reading per key-frame question (docs/STAGE_RULES.md, ' +
+            rule + ')')
+    else:
+        questions = probe.get('questions')
+        results = probe.get('results')
+        if not isinstance(questions, int) or isinstance(questions, bool) \
+                or questions < 0:
+            errors.append(
+                "stage '" + stage + "' stills_review.muted_probe."
+                'questions must be the count of key-frame questions '
+                'in the pack (docs/STAGE_RULES.md, ' + rule + ')')
+        if not isinstance(results, list):
+            errors.append(
+                "stage '" + stage + "' stills_review.muted_probe."
+                'results must list one reading per question '
+                '(docs/STAGE_RULES.md, ' + rule + ')')
+        else:
+            if isinstance(questions, int) \
+                    and not isinstance(questions, bool) \
+                    and len(results) != questions:
+                errors.append(
+                    "stage '" + stage + "' stills_review.muted_probe "
+                    'records ' + str(len(results)) + ' readings for ' +
+                    str(questions) + ' questions — every key-frame '
+                    'question must carry a recorded reading '
+                    '(docs/STAGE_RULES.md, ' + rule + ')')
+            for item in results:
+                if not isinstance(item, dict) \
+                        or not isinstance(item.get('qid'), str) \
+                        or not item.get('qid').strip() \
+                        or item.get('verdict') not in STILLS_PROBE_VERDICTS:
+                    errors.append(
+                        "stage '" + stage + "' stills_review."
+                        'muted_probe has a malformed result entry: ' +
+                        json.dumps(item, ensure_ascii=False,
+                                   sort_keys=True) +
+                        ' (docs/STAGE_RULES.md, ' + rule + ')')
+                elif item['verdict'] == 'mismatch' \
+                        and not (isinstance(item.get('note'), str)
+                                 and item['note'].strip()):
+                    errors.append(
+                        "stage '" + stage + "' stills_review."
+                        "muted_probe result '" + item['qid'] + "' is a "
+                        'mismatch without a triage note — a mismatch '
+                        'is a triage item and must carry its '
+                        'disposition (docs/STAGE_RULES.md, ' + rule + ')')
+    return errors
+
+
 def stage_rule_errors(record, stage, entry=None, base=None,
                       record_path=None):
     """Hard-rule violations of one stage entry (docs/STAGE_RULES.md).
@@ -722,6 +891,8 @@ def stage_rule_errors(record, stage, entry=None, base=None,
                     'and post-repair verification) [K06]')
     if stage in COLD_REVIEW_STAGES:
         errors.extend(_cold_review_errors(stage, entry, base=base))
+    if stage in STILLS_REVIEW_STAGES:
+        errors.extend(_stills_review_errors(stage, entry, base=base))
     full = ATTESTATION_RULES[stage]
     entry_date = _parse_date(entry.get('date'))
     want = [rule for rule in full
@@ -979,7 +1150,7 @@ def verify_previous(path, transition):
 
 def record_stage(path, stage, artifact, recorded_by, on=None,
                  checks=None, attestations=None, cold_review=None,
-                 byte_source=None, evidence=None):
+                 stills_review=None, byte_source=None, evidence=None):
     if stage not in STAGES:
         raise ValueError('Unknown episode stage: ' + str(stage))
     path = Path(path)
@@ -1021,7 +1192,8 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
                 'to its sealed_on (audit 2026-11-22, finding 5)')
     if not rules_bound(record) and (checks is not None
                                     or attestations is not None
-                                    or cold_review is not None):
+                                    or cold_review is not None
+                                    or stills_review is not None):
         # New-format data on a legacy record opts that record into the
         # stage-rules system from this stage on (explicit, recorded here).
         record['stage_rules'] = RULES_MARKER
@@ -1039,6 +1211,8 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
         entry['attestations'] = attestations
     if cold_review is not None:
         entry['cold_review'] = cold_review
+    if stills_review is not None:
+        entry['stills_review'] = stills_review
     if byte_source is not None:
         if not isinstance(byte_source, dict) \
                 or not byte_source.get('repo') \
