@@ -1,4 +1,6 @@
 {
+ "file_sha256": "440ca834a010e712b37bc60f438d5b69f90a4687dfdd52624d190c5153b8387a",
+ "media_file": "e1-samples.mp4",
  "audits": {
   "design_coverage": "PASS — 102/102 locked sentences covered, splits complementary, shot boundaries monotonic (5 clamps ≤0.98 s where ASR spans overlapped)",
   "design_text_hold": "PASS — 140 elements, 0 fails (design-resolved.json; hold = effective shot end − ASR anchor reveal ≥ max(1.2, words/2.5))",

@@ -23,6 +23,54 @@
       "recorded_by": "Agent (E1, owner full autonomy)",
       "sha256": "ac6a0fd22d6e018bed06d84e5ae40447ceac5747c60e52fbbd2a23a674aceb6e"
     },
+    "full_render": {
+      "artifact": "e1-full.mp4",
+      "attestations": [
+        {
+          "rule": "F1",
+          "status": "done"
+        },
+        {
+          "rule": "F2",
+          "status": "done"
+        },
+        {
+          "reason": "Frozen Format render path: the 76-shot episode data file was rendered in 41 frame-range chunks (GitHub Actions matrix, plus a local continuation for the two chunks that failed on a number-card font race), every chunk verified at 1920x1080 with exact frame counts, joined by stream-copy concatenation, and the joined bytes hash- and decode-verified (17,466 frames; SHA-256 a3095c45cfddba82ad804e9b453087f3870d0d3979916ef1fd64057f38f93037). Per-chunk prerelease uploads are the lean route's mechanism and were not used; the frozen route verifies and publishes the joined file as prerelease test-e1-full-candidate-20261122-01.",
+          "rule": "F3",
+          "status": "na"
+        },
+        {
+          "rule": "F4",
+          "status": "done"
+        },
+        {
+          "rule": "F5",
+          "status": "done"
+        },
+        {
+          "rule": "F6",
+          "status": "done"
+        }
+      ],
+      "byte_source": {
+        "asset": "e1-full.mp4",
+        "repo": "mojeroshd/Studio",
+        "tag": "test-e1-full-candidate-20261122-01"
+      },
+      "cold_review": {
+        "file_sha256": "a3095c45cfddba82ad804e9b453087f3870d0d3979916ef1fd64057f38f93037",
+        "routes": [
+          "gemini-web"
+        ],
+        "triage_ref": "docs/ledger/task/e1-1929/cold-review-triage.md",
+        "triage_sha256": "3cb2bf376bdd218195cf24df706405483ceb14f57425e4d5460ded2a4cc78271"
+      },
+      "date": "2026-11-23",
+      "prev_digest": "6c9e48754a89fc61f399ff922d9c04dbb2612f329f18806a9d7e80d78e510f42",
+      "recorded_by": "Agent (E1 delivery chain)",
+      "sealed_on": "2026-11-23",
+      "sha256": "a3095c45cfddba82ad804e9b453087f3870d0d3979916ef1fd64057f38f93037"
+    },
     "scene_sample": {
       "artifact": "scene-sample-record.json",
       "attestations": [
@@ -76,9 +124,24 @@
           "status": "na"
         }
       ],
-      "date": "2026-11-21",
-      "recorded_by": "Agent (E1 samples fix run -03)",
-      "sha256": "48eb09244e8ff40c5f38f897a1c4d06af3fdde2f24260c0e416e5717df423e28"
+      "byte_source": {
+        "asset": "e1-samples.mp4",
+        "repo": "mojeroshd/Studio",
+        "tag": "test-e1-samples-20261120-03"
+      },
+      "cold_review": {
+        "file_sha256": "440ca834a010e712b37bc60f438d5b69f90a4687dfdd52624d190c5153b8387a",
+        "routes": [
+          "gemini-web"
+        ],
+        "triage_ref": "docs/ledger/task/e1-1929/cold-review-triage-samples.md",
+        "triage_sha256": "eca1c6d4af88967497dd1c8a5277df6faccb39ef8cb3aea9fdf6c96faa4dc293"
+      },
+      "date": "2026-11-22",
+      "prev_digest": "e90ad6a8ebe8ca67cf6c897fc7ecfb9a068ee34e83a69bffa2cb254114281075",
+      "recorded_by": "Agent (E1 delivery chain)",
+      "sealed_on": "2026-11-23",
+      "sha256": "143aa20978d8bf8264dea64bb1a9c655eb4901fc1d9fb3dabfc8ef835fbd4efb"
     },
     "text_lock": {
       "artifact": "narration.md",
@@ -172,5 +235,5 @@
       "sha256": "aed252633002c64bb6ed252b6e413b9b811d34fbee16960f186082c3fccbae88"
     }
   },
-  "state_sha256": "ca38234ac481c73a9ad48f476501c9f8006f3eb1e3ef3ae6a526468684e1685c"
+  "state_sha256": "9b66f7cbb00c13c679f3a91bce07449889d13a0ffa170c326e924aed95021a6c"
 }
