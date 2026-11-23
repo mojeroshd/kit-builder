@@ -101,7 +101,46 @@
       "recorded_by": "Agent (E7 text stage)",
       "sealed_on": "2026-11-23",
       "sha256": "ecb0a7a652d196eb296b4748a5f9671082199e93bbc2a179534675b0b6aac509"
+    },
+    "voice": {
+      "artifact": "voice.md",
+      "attestations": [
+        {
+          "rule": "V2",
+          "status": "done"
+        },
+        {
+          "rule": "V3",
+          "status": "done"
+        },
+        {
+          "rule": "V4",
+          "status": "done"
+        },
+        {
+          "rule": "V5",
+          "status": "done"
+        },
+        {
+          "rule": "V6",
+          "status": "done"
+        },
+        {
+          "rule": "V7",
+          "status": "done"
+        }
+      ],
+      "checks": {
+        "repair_log": "voice.md",
+        "repair_requests": 3,
+        "synthesis_requests": 5
+      },
+      "date": "2026-11-23",
+      "prev_digest": "307fc5f54c18f450aa03bdf77cedde0eaf35cfbe5f204727779799f1cf2f3ac6",
+      "recorded_by": "E7 voice production agent",
+      "sealed_on": "2026-11-23",
+      "sha256": "ca9ccf67997631101f04df89699ebfd69a628fa3cd1278640d958bb6e385ef68"
     }
   },
-  "state_sha256": "4adc97482de5da097c4abc5c5dde08577a7894f62d9a541c03585bb195864bfa"
+  "state_sha256": "dac3561d159acdba044b47b439f3ee49209d0a85f4eeabc6097162f5bb712629"
 }
