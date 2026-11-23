@@ -18,6 +18,14 @@ These tests pin the fail-closed behaviour of both:
   driver, garbage render output          -> exit 1, controlled FAIL
   driver, corrupt chunk in --join-only   -> exit 1, controlled FAIL
     (the pre-fix join crashed with a ValueError traceback on int(''))
+  packager, segment without w/h          -> exit 1, declares no w/h
+  packager, index.tsx silent ?? 960      -> exit 1, silent default
+  driver, segment without w/h            -> exit 1, declares no w/h
+  driver, wrong-size render (160x120
+    for a 320x240 segment)               -> exit 1, dimensions FAIL
+    (root-fix build, 2026-11-23: dimensions are verified like
+    frame counts; a missing size used to fall through to the
+    host's silent 960x540 default)
 
 Fixtures are generated in a temp dir (a fake `remotion` shell
 script stands in for the CLI; ffmpeg makes the tiny real mp4s).
@@ -60,11 +68,11 @@ LOCK_WITH_CLI = {
     "name": "fixture", "version": "1.0.0", "lockfileVersion": 3,
     "packages": {
         "": {"name": "fixture", "version": "1.0.0",
-             "dependencies": {"@remotion/cli": "4.0.534"}},
+             "dependencies": {"@remotion/cli": "4.0.546"}},
         "node_modules/@remotion/cli": {
-            "version": "4.0.534",
+            "version": "4.0.546",
             "bin": {"remotion": "remotion-cli.js"}},
-        "node_modules/remotion": {"version": "4.0.534"}}}
+        "node_modules/remotion": {"version": "4.0.546"}}}
 
 LOCK_WITHOUT_CLI = {
     "name": "fixture", "version": "1.0.0", "lockfileVersion": 3,
@@ -85,19 +93,21 @@ def make_mp4(path, size):
 
 
 def make_project(td, *, cli_dep=True, lock="with", asset="a1.jpg",
-                 frames=20):
+                 frames=20, dims=(320, 240)):
     project = td / "project"
     (project / "src").mkdir(parents=True)
     (project / "public" / "img").mkdir(parents=True)
-    data = {"fps": 30, "segments": [{
-        "id": "SegA", "frames": frames,
-        "shots": [{"from": 0, "shot": {"shot_id": "S1",
-                                       "asset": {"file": asset}}}]}]}
+    seg = {"id": "SegA", "frames": frames,
+           "shots": [{"from": 0, "shot": {"shot_id": "S1",
+                                          "asset": {"file": asset}}}]}
+    if dims is not None:
+        seg["w"], seg["h"] = dims
+    data = {"fps": 30, "segments": [seg]}
     (project / "src" / "data.json").write_text(json.dumps(data))
     (project / "src" / "index.tsx").write_text("export {};\n")
     (project / "public" / "img" / "a1.jpg").write_bytes(b"\xff\xd8\xff\xd9")
     (project / "public" / "img" / "grain.png").write_bytes(b"\x89PNG")
-    deps = {"@remotion/cli": "4.0.534", "remotion": "4.0.534"} \
+    deps = {"@remotion/cli": "4.0.546", "remotion": "4.0.546"} \
         if cli_dep else {"react": "19.2.4"}
     (project / "package.json").write_text(json.dumps(
         {"name": "fixture", "private": True, "dependencies": deps}))
@@ -180,6 +190,22 @@ def main() -> int:
                r.returncode != 0 and "not render-ready" in (r.stdout + r.stderr),
                r.stdout + r.stderr)
 
+        nodims = make_project(td / "nodims", dims=None)
+        r = run([str(PACKAGER), "--project", str(nodims),
+                 "--out", str(td / "nodims.zip")])
+        expect("packager rejects a segment without w/h",
+               r.returncode != 0 and "no w/h" in (r.stdout + r.stderr),
+               r.stdout + r.stderr)
+
+        silent = make_project(td / "silent")
+        (silent / "src" / "index.tsx").write_text(
+            "const w = seg.w ?? 960;\nconst h = seg.h ?? 540;\n")
+        r = run([str(PACKAGER), "--project", str(silent),
+                 "--out", str(td / "silent.zip")])
+        expect("packager rejects the silent ?? 960 / ?? 540 default",
+               r.returncode != 0 and "silent" in (r.stdout + r.stderr),
+               r.stdout + r.stderr)
+
         # ---- driver: chunk freshness ----------------------------------
         fresh = td / "fresh.mp4"
         stale = td / "stale.mp4"
@@ -217,6 +243,32 @@ def main() -> int:
         expect("driver turns garbage render output into a controlled FAIL",
                r.returncode != 0 and "Traceback" not in (r.stdout + r.stderr)
                and "probe failed" in (r.stdout + r.stderr),
+               r.stdout + r.stderr)
+
+        # ---- driver: dimension integrity (root-fix build) --------------
+        nodims_project = make_project(td / "drv-nodims", dims=None)
+        r = run([str(DRIVER), "--project", str(nodims_project),
+                 "--out", str(td / "out-nodims"), "--chunk", "SegA:0-9",
+                 "--chunk-out", str(td / "out-nodims.mp4")],
+                env={**os.environ, "FAKE_REMOTION_MODE": "fresh",
+                     "FAKE_FRESH_MP4": str(fresh)})
+        expect("driver rejects a segment without w/h",
+               r.returncode != 0 and "no w/h" in (r.stdout + r.stderr),
+               r.stdout + r.stderr)
+
+        small = td / "small.mp4"
+        make_mp4(small, "160x120")
+        wrong_project = make_project(td / "drv-wrongsize")
+        wrong_out = td / "out-wrongsize"
+        wrong_out.mkdir()
+        r = run([str(DRIVER), "--project", str(wrong_project),
+                 "--out", str(wrong_out), "--chunk", "SegA:0-9",
+                 "--chunk-out", str(wrong_out / "chunk.mp4")],
+                env={**os.environ, "FAKE_REMOTION_MODE": "fresh",
+                     "FAKE_FRESH_MP4": str(small)})
+        expect("driver rejects a wrong-size render (160x120 for 320x240)",
+               r.returncode != 0 and "dimensions" in (r.stdout + r.stderr)
+               and "failing closed" in (r.stdout + r.stderr),
                r.stdout + r.stderr)
 
         # ---- driver: corrupt chunk at the join -------------------------

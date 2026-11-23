@@ -105,6 +105,21 @@ def probe_frames(dest):
     return int(out) if out.isdigit() else None
 
 
+def probe_dims(dest):
+    """(width, height) of dest's video stream, or None when ffprobe
+    fails or its output is unusable (root-fix build, 2026-11-23)."""
+    try:
+        probe = run(["ffprobe", "-v", "error", "-select_streams", "v:0",
+                     "-show_entries", "stream=width,height",
+                     "-of", "csv=p=0", str(dest)])
+    except OSError:
+        return None
+    parts = probe.stdout.strip().split(",")
+    if len(parts) == 2 and all(p.isdigit() for p in parts):
+        return int(parts[0]), int(parts[1])
+    return None
+
+
 def plan_chunks(segments, chunk_frames):
     plan = []
     for seg in segments:
@@ -150,6 +165,18 @@ def main() -> int:
         missing = want - {s["id"] for s in segments}
         if missing:
             raise SystemExit(f"segments not in data.json: {sorted(missing)}")
+    # Fail closed on undeclared dimensions (root-fix build,
+    # 2026-11-23): the host composition used to default a segment
+    # with no w/h to 960x540 silently, so a prep step that dropped
+    # the size produced a quarter-resolution render that passed
+    # every frame-count check. The size is data; missing data fails.
+    for seg in segments:
+        if not (isinstance(seg.get("w"), int) and isinstance(seg.get("h"), int)
+                and seg["w"] > 0 and seg["h"] > 0):
+            raise SystemExit(
+                f"segment {seg.get('id')}: data.json declares no w/h — every "
+                f"segment must carry its render dimensions (root-fix build)")
+    seg_dims = {s["id"]: (s["w"], s["h"]) for s in segments}
     fps = data.get("fps", 30)
     plan = plan_chunks(segments, args.chunk_frames)
     if args.plan:
@@ -227,6 +254,15 @@ def main() -> int:
         if got != item["frames"]:
             raise SystemExit(f"chunk {name}: decoded {got} frames, "
                              f"requested {item['frames']} — failing closed")
+        # Dimensions are verified with the same discipline
+        # (root-fix build): a chunk rendered at the wrong size is
+        # as wrong as a chunk with the wrong frame count.
+        want_dims = seg_dims[item["segment"]]
+        got_dims = probe_dims(dest)
+        if got_dims != want_dims:
+            raise SystemExit(f"chunk {name}: dimensions {got_dims}, segment "
+                             f"declares {want_dims[0]}x{want_dims[1]} "
+                             f"— failing closed")
         print(f"chunk {name}: {got} frames verified in {secs}s")
         return {"name": f"render:{name}", "seconds": secs,
                 "segment": item["segment"], "start": item["start"],
@@ -288,6 +324,11 @@ def main() -> int:
         if got != seg["frames"]:
             raise SystemExit(f"{seg['id']}: joined file has {got} frames, "
                              f"plan says {seg['frames']}")
+        got_dims = probe_dims(dest)
+        if got_dims != (seg["w"], seg["h"]):
+            raise SystemExit(f"{seg['id']}: joined file dimensions {got_dims}, "
+                             f"segment declares {seg['w']}x{seg['h']} "
+                             f"— failing closed (root-fix build)")
         now_phase(record_path, {"name": f"join:{seg['id']}", "seconds": secs,
                                 "frames": got})
         joined[seg["id"]] = dest

@@ -145,12 +145,37 @@ def main() -> int:
                 f"data.json names a non-basename asset: {name!r} — "
                 "asset names must be plain file names inside "
                 "public/img; refusing to package a traversal path")
+    # Segment dimensions are part of the package contract
+    # (root-fix build, 2026-11-23): plan.json carries w/h so the
+    # render side can verify what it produced, and a segment
+    # without declared dimensions is not render-ready — the host
+    # used to default it to 960x540 silently.
+    for s in data["segments"]:
+        if not (isinstance(s.get("w"), int) and isinstance(s.get("h"), int)
+                and s["w"] > 0 and s["h"] > 0):
+            raise SystemExit(
+                f"segment {s.get('id')}: data.json declares no w/h — every "
+                f"segment must carry its render dimensions (root-fix build)")
     plan = {"fps": data.get("fps", 30),
-            "segments": [{"id": s["id"], "frames": s["frames"]}
+            "segments": [{"id": s["id"], "frames": s["frames"],
+                          "w": s["w"], "h": s["h"]}
                          for s in data["segments"]]}
     if args.plan_frames:
         seg_id, _, n = args.plan_frames.partition("=")
         plan["final_gates"] = {"segment": seg_id, "plan_frames": int(n)}
+
+    # The host entry must not carry the silent 960x540 fallback
+    # (root-fix build): a packaged index.tsx that defaults a
+    # missing segment size would render quarter-resolution and
+    # pass frame counts — refuse the package.
+    index_tsx = project / "src" / "index.tsx"
+    if index_tsx.is_file():
+        import re as _re
+        if _re.search(r"\?\?\s*(960|540)\b", index_tsx.read_text()):
+            raise SystemExit(
+                "src/index.tsx carries a silent ?? 960 / ?? 540 segment-size "
+                "default — a segment without w/h must fail closed, not "
+                "render at a fallback size (root-fix build)")
 
     pkg = check_named_input(
         Path(args.package_json) if args.package_json
