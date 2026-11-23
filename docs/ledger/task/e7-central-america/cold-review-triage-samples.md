@@ -685,3 +685,100 @@ edited at the single source (build/make_pool.py), regenerated —
   block renamed fix_round_2, content unchanged).
 - Status: NOT sealed — coordinator cold re-review of the new file
   (Gemini web, D13) comes first.
+
+## Gemini web round 4 (post-fix-round-3 file 19f30f21…) — coordinator triage, 2026-11-23
+
+### ACCEPTED (1, minor) — E7_01 opening framing slices the engraving's printed caption
+
+Gemini: cropped source text along the bottom edge looks sloppy.
+Frame-verified at joined 0.3 s: CONFIRMED — the artifact's own
+printed caption ("…APPEARANCE OF THE 'CENTRAL AMERICA,' CAPT. WM. L.
+HERNDON, U.S.N., COMMANDER, AS SHE LEFT THE PORT OF ASPINWALL, ON
+SEPT. 7TH, 1857, BOUND FOR NEW YORK VIA HAVANA…") runs across the
+bottom of the frame sliced at both edges for the shot's first
+~1.5 s, until the push-in carries it out. The caption is genuine and
+non-contradictory, but an edge-sliced print line in the episode's
+first frame reads as careless framing (the furniture class).
+FIX ROUND 4: reframe E7_01 so the caption line is fully out of
+frame from the start; the printed headline "LOSS OF THE 'CENTRAL
+AMERICA.'" stays. SampleA re-render only.
+
+### REJECTED (this round)
+
+- "Newspaper page reads November 28, 1857": frame-verified FALSE
+  (landed frame 55 s shows the Sept. 26 page's columns; no such
+  masthead is visible; the pool identity — p.614, Harper's Weekly,
+  Sept. 26, 1857, "LOSS OF THE CENTRAL AMERICA", band on THE DEAD
+  AND THE LIVING list lines — is the verified record). A 540p
+  misread, hedged by the reviewer itself. The Sept. 19 narration
+  date vs the Sept. 26 artifact stands adjudicated (round 3).
+- Counter "flashes $0/$1M": intermediate values during a count are
+  the owner's settled counting design (round 1 frames).
+- Music "swells against the voice" at 00:21/00:34: the bed is
+  constant-gain by construction (gentle self-leveler only, ±4 dB);
+  the binding measurement on this file is REL −13.77 dB, PASS.
+- All other points are repeats of items adjudicated in rounds 1–3
+  (crowd backdrop — watch item; $1.2M hold; map dots/segments;
+  Ledger walls; court texture; Buchanan backdrop — watch item;
+  samples-tail ending; flat voice) and are closed by reference.
+
+## FIX ROUND 4 — EXECUTED (producer), 2026-11-23
+
+**New samples SHA-256: `b725a0447909915fe1ad0210eca1ba0712d96c0d96c7b846236d50e61aab9f0e`**
+(supersedes `19f30f21…`), 3,743 frames, 124.77 s. Fresh review
+encode at `e7-samples-review540.mp4` (CRF 28). The round-4 review
+above was on the superseded file and is invalidated by this
+re-render (D13); coordinator re-review of the new file is next.
+
+### The fix — asset crop, no library or props change
+
+E7_01's PhotoCard framing is the library's recorded camera
+(scaleFrom 1.04 → scaleTo 1.20, centre-anchored); `props.focal`
+cannot move the vertical window for this asset (cover fit leaves
+no vertical overflow in the img box), so the fix follows the
+round-1 furniture-crop precedent at the pool level:
+
+- Per-row ink profile of `pool-src-files/ship-ca.jpg` (640×342):
+  headline ink at rows 6–17; the printed caption line's ink at
+  rows 324–329; rows 312–323 blank.
+- Cropped the pool copy at row 318 (640×342 → 640×318): the
+  caption band is removed entirely with margin; the bottom of
+  the image is now sea fading to the paper edge. Headline and
+  ship untouched.
+- Recorded in the pool's single source (`build/make_pool.py`
+  ship-ca identity now documents the crop and quotes the removed
+  caption); `pool.json`/`pool-src.json` regenerated. Shotlist
+  regenerated **byte-identical** (SHA `eaeadfac…` unchanged) —
+  no shot data moved.
+- Re-bake: only ship-ca.jpg re-baked through the series grade
+  (52 assets cached unchanged). SampleA only re-rendered
+  (651 frames verified); the other five segments are
+  byte-identical to round 3. Re-joined through the unchanged
+  audio machinery — mix measurements identical (REL −13.77 dB,
+  −14.66 LUFS, TP −1.36 dBTP). Pre-fix artifacts backed up under
+  `build/fix-round4-backup/`.
+
+### Frame verification (producer, new joined file, fix4-frames/)
+
+- **0.3 s:** headline "LOSS OF THE 'CENTRAL AMERICA.'" complete
+  at the top of the frame; the bottom edge is sea and paper
+  only — no caption line, no sliced print anywhere; the credit
+  plate sits over sea.
+- **1.0 s / 2.0 s:** the title card (SS CENTRAL AMERICA /
+  New York-bound from Panama — September 1857) and the credit
+  are in their recorded positions; the ship is whole (bow and
+  stern in frame) and remains the subject; no new edge
+  artifacts. The headline leaving the top as the push-in
+  proceeds is the pre-existing camera behaviour, unchanged.
+
+### Funnel on the new file
+
+validate_shotlist **PASS** (55 shots, 110 cues exactly once, 53
+unique assets, D6 holds) · check_render **CHECK PASS**
+(appearance audit clean; E7_13 registration drift ≤ 1.4 px,
+on-line fraction 0.79) · final_gates **PASS** (3,743/3,743
+frames, 0 silence, 0 black, −14.66 LUFS, TP −1.36) ·
+small_speaker_check **PASS** (REL −13.77 dB) · word_sync **FAIL
+unchanged** — the same 17 pre-existing violations (E7_46 ×4,
+E7_51 ×12, E7_53 ×1), none in E7_01 · contact sheets
+regenerated.
