@@ -2,8 +2,9 @@
 
 Every load-bearing claim in `narration.md` traces to a source below. Captured
 files live in `sources/` with SHA-256 recorded here; consulted-not-captured
-sources are marked honestly (the independent reviewer should re-verify C07,
-C09, C14 first — see `self-check.md`).
+sources are marked honestly. The independent review (2026-11-23, `review.md`)
+re-verified the consulted-only claims; its confirmations are recorded at the
+foot of this file, and Bowers' account was captured as S11 at the fix round.
 
 ## S1 — NBER, US Business Cycle Expansions and Contractions
 - URL: https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions
@@ -76,9 +77,29 @@ C09, C14 first — see `self-check.md`).
   contemporary consignment reports); Dark Tide Relics' manifest research
   (total $1,219,189.43 for the New York consignment, as published by
   contemporary newspapers).
-- Carries: C09 (destinations), C35 (48-mile railroad), part of C03 (nine
-  shippers incl. Wells, Fargo & Co.; precise manifest total), part of C05
-  (gold forms). Flagged for the independent reviewer to re-verify.
+- Carries: part of C03 (nine shippers incl. Wells, Fargo & Co.; precise
+  manifest total), part of C05 (gold forms), C37 (the manifest's newspaper
+  publication: *Aspinwall Courier*, Sept 4, 1857; *New York Tribune*,
+  September). Flagged for the independent reviewer to re-verify.
+- Superseded in part at the fix round (2026-11-23): the destinations claim
+  (C09) and the 48-mile railroad (C35) are now capture-supported by S11.
+  The Heritage sentence's New York Sub-Treasury leg is NOT in Bowers'
+  captured account (S11 names the United States Assay Office instead), so
+  per the review's Fix 3 the narration no longer speaks it.
+
+## S11 — Q. David Bowers, "California gold from the wreck of the S. S. Central America" (The Numismatist; text via The Free Library) — CAPTURED 2026-11-23
+- URL: https://www.thefreelibrary.com/California+gold+from+the+wreck+of+the+S.+S.+Central+America-a0113538338
+- Capture: `sources/bowers-freelibrary-central-america.txt` — sha256 `6d7c6cf744ee577b7a2e3ee9fdeb87aaa66d7a4c6a4c38a4ee1db63391014430`
+  (the article's introduction, reproduced in full in the capture; it is the
+  part carrying Bowers' account of the wreck's gold — see the scope note in
+  the file).
+- Carries: C09 (from New York the gold went "to banks, the United States
+  Assay Office, and to the Philadelphia Mint, among other destinations,
+  including transshipment to London"; consignors/consignees incl. Wells
+  Fargo & Company), C17 (the rescued were "all of the women and all but one
+  of the children on the ship" — the exception a boy who would not board
+  without his adult brother and was refused), C35 ("the 48-mile-long Panama
+  Railroad").
 
 ## S10 — Market Histories, "The Panic of 1857: The First Crisis to Travel by Telegraph" — CONSULTED, NOT CAPTURED
 - URL: https://www.markethistories.com/en/the-panic-of-1857-the-first-crisis-to-travel-by-telegraph
@@ -91,6 +112,26 @@ C09, C14 first — see `self-check.md`).
 - Also holds dossier-only detail: Ohio Life's ~$5 million owed; the Chemical
   Bank exception (it never suspended); Clearing House loan certificates; the
   Bank of England at 10% and the Bank Charter Act suspension of November 12.
+
+## Independent-review confirmations (2026-11-23, `review.md`)
+
+The reviewer re-verified the packet's S10-only claims against sources
+fetched independently of this packet:
+
+- **C14 (Herald, June 1857) — CONFIRMED.** Van Vleck, *The Panic of 1857*,
+  p. 60, quoted in the New York Fed's *Liberty Street Economics*, "Crisis
+  Chronicles: The Panic of 1857" (2015): the *New York Herald* in June
+  1857 — "What can be the end of all this but another general collapse
+  like that of 1837, only upon a much grander scale?" Also attested in
+  McDougall, *Throes of Democracy*. (Cited here at lock on the reviewer's
+  recommendation; the narration paraphrases, never quotes, the line.)
+- **C07 (reserve pyramid) — CONFIRMED.** The standard scholarly account:
+  Calomiris & Schweikart, *Journal of Economic History* (1991); Bruner;
+  the NY Fed chronicle above.
+- **C11 (Ohio Life = Ohio's largest) — CONFIRMED.** The Elgar
+  *Encyclopedia of Financial Crises* entry calls it "Ohio's largest bank";
+  Market Histories (S10) calls it "the largest financial institution in
+  Ohio".
 
 ## Verbatim-quote verification (X5) — 2026-11-23
 All three narration quotations were machine-checked as exact substrings of
