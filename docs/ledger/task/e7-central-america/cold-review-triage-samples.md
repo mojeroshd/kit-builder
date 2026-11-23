@@ -519,3 +519,169 @@ pool (round-1 Delhi precedent; files stay on disk).
   tex-* + mission). hw-wreck-doc (p.614) and hw-financial-doc
   (p.671) do carry real reads. A wreck-* re-read round is the
   coordinator's call.
+
+## Gemini web round 3 (post-fix-round-2 file 063d6ce2…) — coordinator triage, 2026-11-23
+
+Positives recorded: map route, counter, donut label, closing card,
+hook all praised; round-2 swaps verified on frames by the coordinator
+(E7_37 financial page; E7_12 "SUSPENDED SPECIE PAYMENTS" legible in
+the backing print behind the loans line).
+
+### ACCEPTED (1) — E7_48 jungle backdrop (same loose-atmosphere class as "mission")
+
+Gemini: a one-second tropical riders cut before the settlement chart
+is unexplained. Frame-verified at joined 100.5 s: CONFIRMED — the
+ShareDonut shot opens full-frame on the "jungle-road" engraving
+(horsemen/mule train under palms; the source page's own text is a
+Luzon/Philippines travel tale). The pool audit records the image
+honestly, but as the opening visual of the 1996 settlement split it
+reads as a random foreign cut — the same class fixed at E7_12.
+FIX ROUND 3: swap E7_48's backing to a verified fitting asset
+(settlement/gold/financial subject or neutral texture), SampleE
+re-render only, re-join, funnel, frames.
+
+### REJECTED (this round)
+
+- Opening title announces the loss / "September" vs spoken "August":
+  the Exhibit artifact names the episode's subject (the wreck is the
+  premise, not a spoiler); the dates belong to two different, both
+  correct, events (August consignment list; September sailing/loss).
+- Crowd engraving behind the $1.2M card "disconnected" (repeat):
+  a California mining-crowd of the gold's origin community behind
+  the hero figure; the card carries the line. Noted as a watch item
+  for the full render's F8 stills review.
+- $1.2M card hold; kinetic statements duplicating narration; Ledger
+  text walls; pacing impressions: the locked format (word-by-word
+  typography, D6 holds, the recurring Ledger card) — settled by the
+  owner, not reopened by a sample review.
+- Panama line "cuts across land": the route DOES cross the isthmus
+  overland (the railroad); the reviewer praised the route overall.
+- Highlight box small at 00:51: round-1 measurements stand (readable
+  start, band draws on the spoken item, land-and-hold verified);
+  the review encode is 540p, the full render is 1080p.
+- Two crowd engravings "blur together": different assets, different
+  shots, 40+ s apart; no repeat.
+- "Ghost text" at ~01:34: the samples file's join dissolve between
+  segments D and E (frames 93.2 s and 94.5 s verified clean on both
+  sides). In the episode these shots are not adjacent; no such join
+  exists in the full render.
+- Court label "buried": round-1 fix verified (caption clears the
+  credit by ~121 px; band_none reason recorded; the caption carries
+  the line by design).
+- Buchanan statement backdrop (wreck19-p608 cartoons/ads page):
+  same-issue period texture, plate fully legible (frame 112 s);
+  no competing narrative. Watch item for F8.
+- Quote split across two treatments: the samples deliberately test
+  both QuoteCard variants; in the episode the quote keeps one
+  treatment (watch item for the full render).
+- Music "synth drone": settled recipe, gate-measured REL −13.77 dB
+  PASS on this file; SFX banned by the owner.
+
+## FIX ROUND 3 — EXECUTED 2026-11-23 (E7_48 backdrop swap)
+
+The round-3 triage's single ACCEPTED finding. Method: the local
+archive was exhausted first — every unused candidate was read from
+the image/page itself before any was chosen; the winner needed no
+web fetch, so the photo-access stop rule never triggered.
+
+### The swapped-out asset's true identity
+
+"jungle-road" was recorded as a palm-lined tropical road,
+"atmosphere backing; no text is legible on it". Its source page —
+Harper's Weekly, Oct. 31, 1857, p.697 (src-docs x1031-p9) — carries
+two engravings: "INTERIOR OF A COTTAGE AT MANILLA" and, below it,
+the road scene captioned on the page "MACANDOSO ROAD NEAR
+MANILLA". It is a Luzon/Philippines travel illustration. As the
+full-frame opening of the 1996 settlement chart it read exactly as
+the reviewer said: a random foreign cut.
+
+### Candidates read and rejected (identity from the image)
+
+- wreck-p612 — filename says wreck issue; the page (Sept. 26, 1857,
+  p.612) is the FIFTH EXHIBITION OF THE UNITED STATES AGRICULTURAL
+  SOCIETY at Louisville (fair tent, machinery hall, portrait of
+  Marshall P. Wilder). Not wreck coverage; off-subject.
+- tex-fin-1024d — Oct. 24, 1857, p.681: "A CHART IN RELIEF OF
+  BRITISH INDIA" (the India relief map; same family as round 2's
+  E7_37 failure).
+- tex-1121-p697 — the Delhi procession ("…WITH RAJAH, ELEPHANTS,
+  AND ARMED FOLLOWERS"), removed in round 1.
+- tex-1003-p634 (fiction), tex-1017-p665 (Indian Mutineers),
+  "mission" (Beiteddin, Mount Lebanon) — round-2 removals.
+- Full pages whose engravings are already pooled as crops (Oct. 3
+  "MINING LIFE IN CALIFORNIA" p.632 and FARO/MONTE p.633; Nov. 7
+  "THE ELECTION" p.713) — using the page would repeat assets.
+- The remaining unused Harper's pages (Bible-lands travel notes,
+  Damascus, Hebron) — foreign; the Dickens fiction page (Nov. 7,
+  p.714, "THE LAZY TOUR OF TWO IDLE APPRENTICES") — off-subject.
+
+### The swap
+
+E7_48 (ShareDonut) backing: jungle-road → **court-doc-p5** — page 5
+of the U.S. Court of Appeals, Fourth Circuit opinion in the SS
+Central America salvage litigation (the same opinion as E7_47's
+court-doc, a different page; no asset repeated). Identity read from
+the rendered pool file (200 dpi, same preparation as court-doc):
+filing header printed on the page "Appeal: 14-1950, Doc: 34,
+Filed: 06/22/2015, Pg: 5 of 23"; the body prints that
+Columbus-America located the wreck 160 miles off the coast of
+South Carolina, conducted salvage operations from 1988 until 1991
+"recovering large amounts of gold and other artifacts", and that
+in 1995 the court determined Columbus-America was entitled to a
+salvage award of 90% of the value of the gold and artifacts
+recovered and the insurance companies that had paid claims for
+portions of the lost gold were entitled to the remainder, after
+which the parties "divided the treasure in specie" — the award
+the chart's 8%/92% split descends from. Credit bound to the pool
+record ("U.S. Court of Appeals, Fourth Circuit", the chart's
+source line). props.band_none declared at shot level for the
+document-class backing; validate_shotlist PASS on the first run.
+jungle-road removed from the pool (files stay on disk); pool
+edited at the single source (build/make_pool.py), regenerated —
+53 assets, 55 shots, no repeats, none unused.
+
+### Funnel on the new file
+
+- validate_shotlist: PASS — 55 shots, 110 cues exactly once, 53
+  unique assets, D6 holds.
+- check_render: CHECK PASS — appearance audit clean (manifest +
+  probe); E7_48 centre-content gate @chart-done within limits;
+  E7_13 map registration ≤1.4 px, on-line fraction 0.79.
+- final_gates: PASS — 3743/3743 frames, 0 silence, 0 black,
+  −14.66 LUFS, TP −1.36 dBTP.
+- small_speaker_check: PASS — REL −13.77 dB (approved −13.83 ±1.5);
+  audio chain untouched (mix measurements identical to round 2).
+- word_sync_audit: FAIL, unchanged — the same 17 pre-existing
+  violations in E7_46 (4), E7_51 (12), E7_53 (1); none in E7_48 or
+  any shot this round touched (parked ASR-normalization class).
+- Contact sheets regenerated (3 sheets, 12 sampled shots).
+- SampleE only was re-rendered (342 frames verified); the other
+  five segments are byte-identical to round 2.
+
+### Frame verification (producer, new joined file — fix3-frames/)
+
+- Joined 100.4 s (E7_48 opening): full-frame on the opinion page —
+  "Columbus-America salvage rights in the ship and its cargo…
+  recovering large amounts of gold… entitled to a salvage award
+  of 90% of the value of the gold and artifacts recovered… various
+  insurance companies that had paid claims… entitled to the
+  remainder" legible around the frame. The foreign cut is gone;
+  the shot now opens on the settlement's own record.
+- Joined 101.2 s: chart plate revealed over the page, title "THE
+  1996 SETTLEMENT", Fourth Circuit credit bottom-left; the opinion
+  text ghosts through the frosted plate.
+- Joined 104.5 s (held): donut complete — "100% OF LOCATED GOLD",
+  THE INSURERS 8% / DISCOVERY TEAM 92% — over the page texture,
+  the wreck passage ("the wrecked ship 160 miles off the coast of
+  South Carolina") visible at the top edge.
+
+### New deliverable
+
+- e7-samples.mp4 SHA-256:
+  19f30f21adc07297594e75d0df4d6fadfd5dac19bb3e27d597e9a94cc6a0baf3
+  (supersedes 063d6ce2…; 3,743 frames, 124.77 s, 960×540)
+- Fresh review encode: e7-samples-review540.mp4 (CRF 28).
+- scene-sample-record.json updated (fix_round_3 block; the round-2
+  block renamed fix_round_2, content unchanged).
+- Status: NOT sealed — coordinator cold re-review of the new file
+  (Gemini web, D13) comes first.
