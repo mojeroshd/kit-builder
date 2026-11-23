@@ -782,3 +782,60 @@ small_speaker_check **PASS** (REL −13.77 dB) · word_sync **FAIL
 unchanged** — the same 17 pre-existing violations (E7_46 ×4,
 E7_51 ×12, E7_53 ×1), none in E7_01 · contact sheets
 regenerated.
+
+## Gemini web round 5 (post-fix-round-4 file b725a044…) — coordinator triage, 2026-11-23
+
+No new defect class. The round-4 fix verified in the review itself
+(the sliced-caption complaint is gone). All points are repeats
+adjudicated in rounds 1–4 or settled-format items, closed by
+reference: ship/route muddle (Exhibit design), crowd backdrop
+(watch item), route geometry (frame-verified 41.5 s; the bottom leg
+runs below the coastline at Panama's latitude on this map — the
+reviewer's "across Texas" reading is contradicted by the frame and
+by round 3's praise of the same route), Sept. 19/26 dates (round 4),
+counter intermediates (counting design), "425" (sample-window
+artifact), court texture (by design), word-by-word mid-reveal state
+at 00:22 (the locked typography working as designed), groups-mode
+card builds and D6 holds, flat voice, music bed, missing tick SFX
+(SFX are banned by the owner).
+
+One new factual claim, checked and REJECTED: "the narrator says
+'our manufacturer suspended'". The voice stage's own clip check of
+this exact word survives (clipcheck-p5-manufactures) and the sealed
+master's verified spoken-body record reads "we find our
+manufactures suspended". A mishearing of the 540p encode. The
+"tiny hitch" before "thousands of useful laborers" is the quote's
+own em-dash breath, inside the owner's timing tolerance.
+
+Samples cold review CLOSED on this file, subject to the ChatGPT
+second-route pass on the same file.
+
+## ChatGPT web (second route, final file b725a044…) — coordinator triage, 2026-11-23
+
+ChatGPT reviewed the final file (visual only; it expressly declined
+audio judgment — recorded, no audio claims taken from this route).
+No new defect class: no wrong content, contradiction, misbinding or
+timing error. Its points are the standing format complex, closed by
+reference to the rounds above: text panels heavy/repetitive and
+long holds (the locked format — plates hug the text, D6 holds are
+the owner's rule), small secondary text and document readability
+judged on the 960×540 sample (the deliverable renders at
+1920×1080, every size doubling), the panel "almost empty" at 01:46
+(groups-mode reveal working as designed), closing quote size
+(QuoteCard design; the samples test both variants). One reviewer
+error: it names the chart "THE 1856 SETTLEMENT" — the frame reads
+THE 1996 SETTLEMENT (coordinator frame j-104.5). One design note
+carried forward, not a blocker: MapShot stop labels — the narration
+names each stop as its dot lands, and the F8 muted-viewer probe at
+the full render tests exactly this reading; if it fails there, the
+library gains labels.
+
+SAMPLES COLD REVIEW CLOSED. Disposition of the stage: seal
+scene_sample on file b725a0447909915fe1ad0210eca1ba0712d96c0d96c7b846236d50e61aab9f0e,
+routes gemini-web + chatgpt-web, this file as the triage record.
+Watch items carried to the full render: (1) E7_02 crowd backdrop —
+if the F8 stills reviewer flags it again cold, swap to a sourced
+manifest-page asset; (2) E7_39 Buchanan backdrop (cartoons/ads page)
+— same condition; (3) the Buchanan quote keeps ONE treatment in the
+episode; (4) wreck-* texture family re-read (fix round 2 flag)
+before the stills pack is built.
