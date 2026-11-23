@@ -1892,14 +1892,16 @@ goldens are untouched. Four methods:
 - **Unexpected-text scan** (`tools/unexpected_text_scan.py`):
   multi-pass tesseract OCR of probe stills for non-document
   shots (whole frame 2×, 3×2 tile grid, 4× top/bottom edge
-  strips; grayscale + autocontrast first — the series grade
-  defeats raw OCR, and tesseract options must precede the
-  input file). Flags words absent from the shot's declared
-  texts and the pool asset's audit fields; a triage report,
-  exit 0 with flags, exit 1 when nothing was inspected. On
-  the E7 pre-fix stills it flags the "HOUSEKEEPING." running
-  head (conf 45, edge-strip pass) among true column-edge words
-  of the backing page. Cost ~2–4 min/still on this VM.
+  strips each read under PSM 11 and PSM 6; grayscale +
+  autocontrast first — the series grade defeats raw OCR, and
+  tesseract options must precede the input file). Flags words
+  absent from the shot's declared texts and the pool asset's
+  audit fields; a triage report, exit 0 with flags, exit 1
+  when nothing was inspected. On the E7 pre-fix stills it
+  flags the "HOUSEKEEPING." running head (conf 75, edge-strip
+  PSM 6 pass; PSM 11 garbles the same line to HOUCSEAEEPIANG
+  at conf 30) among true column-edge words of the backing
+  page. Cost ~2–4 min/still on this VM.
   Negative tests: `tools/text_scan_negative_tests.py`.
 - **Stills pack + muted-viewer probe**
   (`tools/build_stills_pack.py`): contact sheets of ALL shots'
