@@ -187,14 +187,37 @@ def main() -> int:
         els = mshot["elements"]
         texts = [e for e in els if e["kind"] in TEXT_KINDS]
         # complexity budgets on the rendered manifest (same caps the
-        # validator enforces on the shot list — defense in depth)
+        # validator enforces on the shot list — defense in depth).
+        # A KineticStatement's per-line plates/texts are ONE statement
+        # for budget purposes (library fix, 2026-11-23): the budgets
+        # cap how many DISTINCT texts compete for the viewer at once,
+        # and the statement's lines were always one text — the old
+        # single element record merely counted it as one. Collapse
+        # the line group to one plate + one text before counting; the
+        # hug / foreign-text / plate-lead gates below still verify
+        # every line element individually.
+        def _collapse(es):
+            out, seen_stmt_plate, seen_stmt_text = [], False, False
+            for e in es:
+                if ":statement-plate" in e["id"]:
+                    if seen_stmt_plate:
+                        continue
+                    seen_stmt_plate = True
+                elif e.get("role") == "statement":
+                    if seen_stmt_text:
+                        continue
+                    seen_stmt_text = True
+                out.append(e)
+            return out
         cx = limits.get("complexity") or {}
         if cx:
-            if len(els) > cx["max_elements_per_shot"]:
-                fails.append(f"{sid}: {len(els)} rendered elements over budget {cx['max_elements_per_shot']}")
-            if len(texts) > cx["max_text_elements_per_shot"]:
-                fails.append(f"{sid}: {len(texts)} rendered text elements over budget {cx['max_text_elements_per_shot']}")
-            focal = [e for e in texts if e["kind"] == "text" and e.get("role") != "kicker"]
+            c_els = _collapse(els)
+            c_texts = [e for e in c_els if e["kind"] in TEXT_KINDS]
+            if len(c_els) > cx["max_elements_per_shot"]:
+                fails.append(f"{sid}: {len(c_els)} rendered elements over budget {cx['max_elements_per_shot']}")
+            if len(c_texts) > cx["max_text_elements_per_shot"]:
+                fails.append(f"{sid}: {len(c_texts)} rendered text elements over budget {cx['max_text_elements_per_shot']}")
+            focal = [e for e in c_texts if e["kind"] == "text" and e.get("role") != "kicker"]
             if len(focal) > cx["max_focal_text_per_shot"]:
                 fails.append(f"{sid}: {len(focal)} rendered focal text elements over budget {cx['max_focal_text_per_shot']}")
         # safe margins: nothing textual within 24px@1080 of an edge;

@@ -279,7 +279,10 @@ const BackdropBg: React.FC<{ file: string; dim?: number }> = ({ file, dim = 0.8 
 // (the -02 B6_C2 credit) even where the boxes did not overlap.
 const CreditEl: React.FC<{ el: El }> = ({ el }) => {
   const frame = useCurrentFrame();
-  fitGuard(el, 0.6);
+  // LetterSpacing at the layout's scale (recorded on the element);
+  // the 0.6 fallback is the pre-fix 1080 value for old manifests.
+  const ls = (el as any).letterSpacing ?? 0.6;
+  fitGuard(el, ls);
   const rule = (el as any).rule as { w: number; h: number; gap: number; padX: number; padY: number } | undefined;
   return (
     <div style={{
@@ -291,7 +294,7 @@ const CreditEl: React.FC<{ el: El }> = ({ el }) => {
     }}>
       {rule ? <div style={{ width: rule.w, height: rule.h, background: GOLD, flexShrink: 0 }} /> : null}
       <div style={{
-        ...FONT_CSS.garamond400, fontSize: el.fontSize, color: MUTED, letterSpacing: 0.6,
+        ...FONT_CSS.garamond400, fontSize: el.fontSize, color: MUTED, letterSpacing: ls,
         whiteSpace: 'nowrap', marginLeft: rule ? rule.gap : 0,
       }}>{el.text}</div>
     </div>
@@ -616,15 +619,22 @@ export const QuoteCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
 
 export const KineticStatement: React.FC<{ shot: ShotData }> = ({ shot }) => {
   const { elements } = useLayout(shot);
-  const plate = elements.find((e) => e.id.endsWith(':statement-plate'));
-  const st = pick(elements, 'text', 'statement');
+  // Per-line plates + per-line text elements (library fix,
+  // 2026-11-23): the layout emits one plate and one text element per
+  // wrapped line, each entering with its own line's first word, so
+  // no plate area ever sits empty ahead of its text.
+  const plates = elements.filter((e) => e.kind === 'plate' && e.id.includes(':statement-plate'));
+  const lineEls = elements
+    .filter((e) => e.kind === 'text' && e.role === 'statement')
+    .sort((a, b) => ((a as any).lineIndex ?? 0) - ((b as any).lineIndex ?? 0));
   const credit = pick(elements, 'credit');
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const groups: { text: string; at: number }[] = shot.props.statement?.groups ?? [];
   const wordList: { text: string; at: number }[] | undefined = shot.props.statement?.words;
-  if (st) fitGuard(st);
-  const words = (st?.text ?? '').split(/\s+/).filter(Boolean);
+  for (const el of lineEls) fitGuard(el);
+  const fullText = shot.props.statement?.text ?? lineEls.map((e) => e.text).join(' ');
+  const words = fullText.split(/\s+/).filter(Boolean);
   const groupOf: number[] = [];
   if (!wordList && groups.length) {
     let gi = 0;
@@ -635,31 +645,7 @@ export const KineticStatement: React.FC<{ shot: ShotData }> = ({ shot }) => {
       if (acc === groups[gi]?.text) { gi = Math.min(gi + 1, groups.length - 1); acc = ''; }
     }
   }
-  // Render the words on the LAYOUT's lines (iteration -03): the -02
-  // renderer let flexbox re-wrap the statement freely, so the lines
-  // on screen could diverge from the manifest's lines whenever the
-  // browser's font metrics differed from the layout engine's. Words
-  // are assigned to lines by token count; each line is one nowrap row.
-  const layoutLines: string[] | undefined = (st as any)?.lines;
-  let lineWords: { text: string; i: number }[][] | null = null;
-  if (layoutLines && layoutLines.length) {
-    const rows: { text: string; i: number }[][] = [];
-    let idx = 0;
-    let ok = true;
-    for (const L of layoutLines) {
-      const n = L.split(/\s+/).filter(Boolean).length;
-      const row: { text: string; i: number }[] = [];
-      for (let k = 0; k < n; k++) {
-        if (idx + k >= words.length) { ok = false; break; }
-        row.push({ text: words[idx + k], i: idx + k });
-      }
-      if (!ok) break;
-      rows.push(row);
-      idx += n;
-    }
-    if (ok && idx === words.length) lineWords = rows;
-  }
-  const wordSpan = (w: string, i: number, lastInLine: boolean) => {
+  const wordSpan = (host: El, w: string, i: number, lastInLine: boolean) => {
     const g = groups.length ? groups[groupOf[i]] : null;
     let at: number;
     if (wordList) {
@@ -673,33 +659,35 @@ export const KineticStatement: React.FC<{ shot: ShotData }> = ({ shot }) => {
       }
       at = Math.round(entry.at * fps);
     } else {
-      at = g ? Math.round(g.at * fps) : st!.frames.from + Math.round((st!.frames.to - st!.frames.from) * (words.length <= 1 ? 0 : i / (words.length - 1)));
+      at = g ? Math.round(g.at * fps) : host.frames.from + Math.round((host.frames.to - host.frames.from) * (words.length <= 1 ? 0 : i / (words.length - 1)));
     }
     const o = interpolate(frame, [at, at + 7], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-    const outO = interpolate(frame, [st!.frames.to - 5, st!.frames.to], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+    const outO = interpolate(frame, [host.frames.to - 5, host.frames.to], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
     return <span key={i} style={{ opacity: o * outO, marginRight: lastInLine ? 0 : '0.32em' }}>{w}</span>;
   };
+  let tokOffset = 0;
+  const lineNodes = lineEls.map((el) => {
+    const toks = (el.text ?? '').split(/\s+/).filter(Boolean);
+    const off = tokOffset;
+    tokOffset += toks.length;
+    return (
+      <div key={el.id} style={{
+        ...box(el),
+        ...FONT_CSS.playfair700, fontSize: el.fontSize, color: INK,
+        lineHeight: `${(el.fontSize ?? 50) * LINE_HEIGHT.playfair700}px`,
+        textShadow: '0 2px 12px rgba(0,0,0,0.8)',
+        textAlign: ((el as any).align ?? 'center') as any,
+        whiteSpace: 'nowrap',
+      }}>
+        {toks.map((w, k) => wordSpan(el, w, off + k, k === toks.length - 1))}
+      </div>
+    );
+  });
   return (
     <AbsoluteFill>
       {shot.asset ? <PhotoBg shot={shot} dim={0.8} /> : <MatteBg />}
-      {plate ? <PlateEl el={plate} radius={8} /> : null}
-      {st ? (
-        <div style={{
-          ...box(st),
-          ...FONT_CSS.playfair700, fontSize: st.fontSize, color: INK,
-          lineHeight: `${(st.fontSize ?? 50) * LINE_HEIGHT.playfair700}px`,
-          textShadow: '0 2px 12px rgba(0,0,0,0.8)',
-          textAlign: ((st as any).align ?? 'center') as any,
-        }}>
-          {lineWords
-            ? lineWords.map((row, ri) => (
-              <div key={ri} style={{ whiteSpace: 'nowrap' }}>
-                {row.map((wd, wi) => wordSpan(wd.text, wd.i, wi === row.length - 1))}
-              </div>
-            ))
-            : words.map((w, i) => wordSpan(w, i, i === words.length - 1))}
-        </div>
-      ) : null}
+      {plates.map((p) => <PlateEl key={p.id} el={p} radius={8} />)}
+      {lineNodes}
       {credit ? <CreditEl el={credit} /> : null}
     </AbsoluteFill>
   );

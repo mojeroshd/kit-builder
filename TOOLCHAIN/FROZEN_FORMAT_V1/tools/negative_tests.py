@@ -636,14 +636,23 @@ def main() -> int:
         if ok:
             man_r = json.loads((td / "manifest.json").read_text())
             ks = man_r["shots"][0]
-            plate = next(e for e in ks["elements"] if e["id"].endswith(":statement-plate"))
-            stmt = next(e for e in ks["elements"] if e["id"].endswith(":statement"))
-            ok = plate["frames"]["from"] == 86 and bool(stmt.get("groupTimes"))
-            detail = f"plate.from={plate['frames']['from']} groupTimes={bool(stmt.get('groupTimes'))}"
+            # Per-line plates (2026-11-23): every line plate enters
+            # with its OWN line's first token (group time), and every
+            # line element records its tokens' reveal times.
+            plates = [e for e in ks["elements"] if ":statement-plate" in e["id"]]
+            stmts = [e for e in ks["elements"] if e.get("role") == "statement"]
+            ok = (bool(plates) and bool(stmts)
+                  and min(p["frames"]["from"] for p in plates) == 86
+                  and all(s.get("wordTimes") for s in stmts)
+                  and all(p["frames"]["from"] == round((s["wordTimes"][0]["at"] - 0.15) * 30)
+                          for p, s in zip(plates, stmts)))
+            detail = (f"plates.from={[p['frames']['from'] for p in plates]} "
+                      f"lines={len(stmts)} wordTimes={[bool(s.get('wordTimes')) for s in stmts]}")
         else:
             detail = out
-        print(f"GOOD groups statement: layout derives the plate window from the first "
-              f"group's onset (plate.from == 86, groupTimes recorded): {ok} ({detail})")
+        print(f"GOOD groups statement: layout derives each line plate's window from "
+              f"its line's first group onset (first plate.from == 86, per-token "
+              f"times recorded): {ok} ({detail})")
         if not ok:
             fails.append(f"groups window derivation wrong: {detail}")
 
@@ -655,10 +664,10 @@ def main() -> int:
         ok = rc == 0
         if ok:
             man_r = json.loads((td / "manifest.json").read_text())
-            plate = next(e for e in man_r["shots"][0]["elements"]
-                         if e["id"].endswith(":statement-plate"))
-            ok = plate["frames"]["from"] == 86
-            detail = f"plate.from={plate['frames']['from']}"
+            plates = [e for e in man_r["shots"][0]["elements"]
+                      if ":statement-plate" in e["id"]]
+            ok = bool(plates) and min(p["frames"]["from"] for p in plates) == 86
+            detail = f"plates.from={[p['frames']['from'] for p in plates]}"
         else:
             detail = out
         print(f"E1-shape groups data (reveal [0.05, 0.9], groups at 3.0/4.0): derived "

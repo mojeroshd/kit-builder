@@ -247,6 +247,14 @@ function creditElement(shot, ctx, elements) {
     text: creditText,
     fontKey: 'garamond400',
     fontSize: round2(size),
+    // The credit's letterSpacing, at THIS render's scale: the
+    // renderer must space the glyphs by exactly the amount this
+    // measure priced in (0.6 px at 1080 scale). Recorded on the
+    // element (library fix, 2026-11-23) — CreditEl used to render a
+    // hardcoded unscaled 0.6 px, so at 960x540 the rendered credit
+    // ran ~11 px wider than its plate and the last letter fell off
+    // the plate's right edge (owner-found on E7_47).
+    letterSpacing: round2(0.6 * s),
     plate: true,
     rule: { w: round2(barW), h: round2(textH), gap: round2(barGap), padX: round2(padX), padY: round2(padY), side: 'left' },
     bbox: { x: round2(safe.x), y: round2(H - H * G.credit_bottom_frac - h), w: round2(w), h: round2(h) },
@@ -385,10 +393,18 @@ function chartScaffold(shot, ctx, elements, credit, allFrames, opts) {
   const chartProp = shot.props[opts.chartProp];
   const win = chartWindow(shot, chartProp, `props.${opts.chartProp}`);
   const plateBox = { x: safe.x, y: safe.y, w: safe.w, h: safe.h };
+  // COMPOSED ENTRANCE (library fix, 2026-11-23; owner-found "background
+  // flash" on E7_48): the photo backing used to sit on screen ALONE
+  // from frame 0 while the plate and chart entered at the data's
+  // reveal start — a brief unexplained image, then the graphic drew
+  // over it. A chart shot's only subject is the chart, so the whole
+  // composition (backing + plate + chart) now enters together at the
+  // shot's first frames; the draw itself still completes at the
+  // data's recorded reveal end (see pushChart's drawFrames clamp).
   elements.push({
     id: `${shot.shot_id}:chart-plate`, shot_id: shot.shot_id, kind: 'plate', plate: true,
     bbox: { x: round2(plateBox.x), y: round2(plateBox.y), w: round2(plateBox.w), h: round2(plateBox.h) },
-    frames: frames(ctx.fps, Math.max(0, win.rs - 0.15), win.out),
+    frames: frames(ctx.fps, 0, win.out),
   });
   let plotTop = plateBox.y + 28 * s;
   if (shot.props.title) {
@@ -455,10 +471,15 @@ function chartScaffold(shot, ctx, elements, credit, allFrames, opts) {
 }
 
 function pushChart(shot, ctx, elements, chartKind, plot, win, geometry) {
+  // Composed entrance (see chartScaffold): the chart element is
+  // present from the shot's first frame and its draw starts within
+  // the 0.3 s allowance; the draw END (win.re) is the data's
+  // recorded completion and does not move.
+  const drawFrom = Math.min(win.rs, 0.15);
   elements.push({
     id: `${shot.shot_id}:chart`, shot_id: shot.shot_id, kind: 'chart', chartKind,
-    bbox: plot, frames: frames(ctx.fps, win.rs, win.out),
-    drawFrames: frames(ctx.fps, win.rs, win.re),
+    bbox: plot, frames: frames(ctx.fps, 0, win.out),
+    drawFrames: frames(ctx.fps, drawFrom, win.re),
     geometry,
   });
 }
@@ -1912,13 +1933,29 @@ export function layoutShot(shot, env) {
       const blockX = zone === 'left' ? safe.x + 28 * s
         : zone === 'right' ? safe.x + safe.w - 28 * s - fit.width
           : (W - fit.width) / 2;
-      const by = (zone === 'lower' ? H * 0.70 : H * 0.46) - fit.height / 2;
-      // Statement plate padding tightened in format v1.7 (pilot
-      // iteration -07, owner-approved plate treatment): the plate
-      // hugs the text lines — 18/12 at 1080 scale, was 28/20.
+      // PER-LINE PLATES (library fix, 2026-11-23; owner-found defect
+      // on the E7 samples): the statement used to carry ONE block
+      // plate at its full final size from the first word — while the
+      // words revealed line by line, the unrevealed lines' plate area
+      // sat empty on screen (the E1 empty-plate class in space: on
+      // E7_38 the plate spanned ~82% of frame width and three lines
+      // tall while only the first line was on screen). The plate is
+      // now one plate PER LINE: each hugs its own line's measured
+      // width (18/12 padding at 1080 scale, the v1.7 hug) and enters
+      // with its own line's first word (0.15 s lead, inside the
+      // plate-lead allowance). Line slots are spread by the plates'
+      // combined vertical padding (2 x 12) so a line's plate never
+      // touches the neighbouring line's text box — the plate-hug and
+      // foreign-text gates keep verifying every line plate against
+      // its own line's text element, unchanged.
+      const nLines = fit.lines.length;
+      const pitch = fit.height / nLines;
+      const spread = nLines > 1 ? 24 * s : 0;
+      const blockH = fit.height + (nLines - 1) * spread;
+      const by = (zone === 'lower' ? H * 0.70 : H * 0.46) - blockH / 2;
       const plateBox = {
         x: round2(blockX - 18 * s), y: round2(by - 12 * s),
-        w: round2(fit.width + 36 * s), h: round2(fit.height + 24 * s),
+        w: round2(fit.width + 36 * s), h: round2(blockH + 24 * s),
       };
       if (credit) {
         const cb = credit.bbox;
@@ -1927,20 +1964,54 @@ export function layoutShot(shot, env) {
           throw new LimitError(`${shot.shot_id}: statement plate (zone ${zone}) intersects the credit zone — pick another zone`);
         }
       }
-      elements.push({
-        id: `${shot.shot_id}:statement-plate`, shot_id: shot.shot_id, kind: 'plate', plate: true,
-        frosted: true,
-        bbox: plateBox,
-        frames: frames(env.fps, Math.max(0, win.rs - 0.15), win.out),
-      });
-      elements.push({
-        id: `${shot.shot_id}:statement`, shot_id: shot.shot_id, kind: 'text', role: 'statement',
-        text: st.text, fontKey: 'playfair700', fontSize: round2(fit.size), plate: true,
-        bbox: { x: round2(blockX), y: round2(by), w: round2(fit.width), h: round2(fit.height) },
-        frames: frames(env.fps, win.rs, win.out),
-        lines: fit.lines, align, zone,
-        ...(wordTimes ? { wordTimes } : {}),
-        ...(groupTimes ? { groupTimes } : {}),
+      // Per-token reveal times (words mode: the token's own time;
+      // groups mode: the containing group's time; static: none).
+      let tokenTimes = null;
+      if (wordTimes) {
+        tokenTimes = wordTimes.map((w) => w.at);
+      } else if (groupTimes) {
+        tokenTimes = [];
+        let gi = 0;
+        let acc = '';
+        for (const tok of st.text.split(/\s+/).filter(Boolean)) {
+          acc = acc ? `${acc} ${tok}` : tok;
+          tokenTimes.push(groupTimes[gi].at);
+          if (acc === groupTimes[gi].text) { gi = Math.min(gi + 1, groupTimes.length - 1); acc = ''; }
+        }
+      }
+      let tokIdx = 0;
+      fit.lines.forEach((lineText, li) => {
+        const nTok = lineText.split(/\s+/).filter(Boolean).length;
+        const lineToks = tokenTimes ? tokenTimes.slice(tokIdx, tokIdx + nTok) : null;
+        const lineStart = lineToks && lineToks.length ? lineToks[0] : win.rs;
+        const lineW = measureText(lineText, 'playfair700', fit.size);
+        const lineX = align === 'center' ? blockX + (fit.width - lineW) / 2 : blockX;
+        const lineY = by + li * (pitch + spread);
+        elements.push({
+          id: `${shot.shot_id}:statement-plate-${li}`, shot_id: shot.shot_id, kind: 'plate', plate: true,
+          frosted: true,
+          bbox: {
+            x: round2(lineX - 18 * s), y: round2(lineY - 12 * s),
+            w: round2(lineW + 36 * s), h: round2(pitch + 24 * s),
+          },
+          frames: frames(env.fps, Math.max(0, lineStart - 0.15), win.out),
+        });
+        elements.push({
+          id: `${shot.shot_id}:statement-${li}`, shot_id: shot.shot_id, kind: 'text', role: 'statement',
+          text: lineText, fontKey: 'playfair700', fontSize: round2(fit.size), plate: true,
+          bbox: { x: round2(lineX), y: round2(lineY), w: round2(lineW), h: round2(pitch) },
+          frames: frames(env.fps, lineStart, win.out),
+          lines: [lineText], align, zone, lineIndex: li,
+          // Per-token reveal times for THIS line's tokens (groups
+          // mode: each token carries its containing group's time) —
+          // the checker's onset logic and probe placement read
+          // wordTimes as the token-time record in both modes.
+          ...(lineToks ? {
+            wordTimes: lineText.split(/\s+/).filter(Boolean)
+              .map((t, k) => ({ text: t, at: lineToks[k] })),
+          } : {}),
+        });
+        tokIdx += nTok;
       });
       break;
     }
