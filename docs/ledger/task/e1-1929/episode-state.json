@@ -23,6 +23,45 @@
       "recorded_by": "Agent (E1, owner full autonomy)",
       "sha256": "ac6a0fd22d6e018bed06d84e5ae40447ceac5747c60e52fbbd2a23a674aceb6e"
     },
+    "final_package": {
+      "artifact": "final-package-record.json",
+      "attestations": [
+        {
+          "rule": "P1",
+          "status": "done"
+        },
+        {
+          "rule": "P2",
+          "status": "done"
+        },
+        {
+          "rule": "P3",
+          "status": "done"
+        },
+        {
+          "rule": "P4",
+          "status": "done"
+        },
+        {
+          "reason": "Gemini API video pass attempted on the delivered file: provider HTTP 503 'high demand' (gemini-3.8-flash), 0 generate requests consumed (episode total remains 3 of 4 used; the last unit is unspent). The attempt and accounting are recorded in final-package-record.json (gemini_qc_video_pass) with the report at runtime continuation/gemini-qc-final.json; pre-publication QC rested on the mechanical gate suite (all PASS on the delivered file) and three Gemini web cold-review rounds. Standing retry when the provider recovers.",
+          "rule": "P5",
+          "status": "na"
+        },
+        {
+          "rule": "P6",
+          "status": "done"
+        },
+        {
+          "rule": "P7",
+          "status": "done"
+        }
+      ],
+      "date": "2026-11-23",
+      "prev_digest": "eaef36d41e94284d268fdebf2a421b1b178d2a355d0d9f4fa3b449e710bc6e08",
+      "recorded_by": "Agent (E1 publication correction)",
+      "sealed_on": "2026-11-23",
+      "sha256": "b8cfea902dafb2f0f90c95b39deca519c3a408772f77200227fbce1be08d23b4"
+    },
     "full_render": {
       "artifact": "e1-full.mp4",
       "attestations": [
@@ -235,5 +274,5 @@
       "sha256": "aed252633002c64bb6ed252b6e413b9b811d34fbee16960f186082c3fccbae88"
     }
   },
-  "state_sha256": "9b66f7cbb00c13c679f3a91bce07449889d13a0ffa170c326e924aed95021a6c"
+  "state_sha256": "f1e65a1c1677ab58baa7ea3ad1364790a9665b840586ecb5ca0e63a22167b261"
 }
