@@ -1,0 +1,56 @@
+{
+  "episode": "e7-central-america",
+  "schema": "timeledger.episode-state.v1",
+  "stage_rules": "stage-rules.v1",
+  "stages": {
+    "comparison": {
+      "artifact": "comparison.md",
+      "attestations": [
+        {
+          "rule": "M1",
+          "status": "done"
+        },
+        {
+          "rule": "M2",
+          "status": "done"
+        },
+        {
+          "rule": "M3",
+          "status": "done"
+        }
+      ],
+      "date": "2026-11-23",
+      "prev_digest": "ce12d42aaf025de4f7ef45e0d1278fd802b13fe3c649dbeadf775bde140d8b70",
+      "recorded_by": "Agent (E7 text stage)",
+      "sealed_on": "2026-11-23",
+      "sha256": "6f554e4c299105f976d8fb7acef4ad613e8a995d5c49f5cb00e0631c7bde6eaf"
+    },
+    "topic": {
+      "artifact": "00_PLAN.md",
+      "attestations": [
+        {
+          "rule": "T1",
+          "status": "done"
+        },
+        {
+          "rule": "T2",
+          "status": "done"
+        },
+        {
+          "rule": "T3",
+          "status": "done"
+        },
+        {
+          "rule": "T4",
+          "status": "done"
+        }
+      ],
+      "date": "2026-11-23",
+      "prev_digest": null,
+      "recorded_by": "Agent (E7 text stage)",
+      "sealed_on": "2026-11-23",
+      "sha256": "ecb0a7a652d196eb296b4748a5f9671082199e93bbc2a179534675b0b6aac509"
+    }
+  },
+  "state_sha256": "fc2ba7cdfb45ec07d8764acb57db07a18a425fafb6217fcd3f43268315dfb96f"
+}
