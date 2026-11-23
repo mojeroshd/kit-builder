@@ -333,3 +333,189 @@ parked ASR-normalization class, out of this round's scope.
 Gemini API QC retried once on the new file: HTTP 503, 0 requests
 consumed (gemini-qc-samples-fixround.json) — recorded route
 failure, not a blocker.
+
+## Gemini web re-review (post-fix file 5f41fa7b…) — coordinator triage, 2026-11-23
+
+The six fixes verified present (map sea route, millions cards, donut
+label, furniture crop, credit/caption clearance, E7_33 land-and-hold).
+One NEW finding is ACCEPTED and blocks the seal:
+
+### ACCEPTED — texture-page identity failure (E7_37, class: pool audit misread)
+
+Gemini: the Ledger banner's background text is "about British India /
+Bengal / Clive / Hastings". Frame-verified by the coordinator at
+joined 75 s: CONFIRMED, worse than reported — the left page's large
+print reads "the British supremacy in India… Clive and Hastings…
+the dominion of Bengal… the East India Company" and the right half
+is a map of INDIA (DELHI legible). The pool audit for this asset
+(tex-fin-1024b family) records "weekly market summary / financial
+columns" — the audit's identity read is factually wrong. This is the
+disclosed binding sub-shape (ii): an audit that itself misread the
+asset; the designed catch (Stage C) missed it; the cold review
+caught it. The Ledger is the format's hero recurring card — strictest
+binding applies.
+Also flagged for re-read: E7_38's backing (tex-1003-p634) is a
+literary/story page (frame at 85 s: fiction dialogue, "SECOND
+SIGHT"), not finance; and E7_12's "mission" engraving, whose audit
+says only "mission-like building, atmosphere" while Gemini read a
+"Mount Lebanon" caption.
+FIX ROUND 2 SCOPE: re-read every tex-* texture asset and "mission"
+at render size for what a viewer can actually read; correct each
+pool identity record to the truth; swap every backing whose visible
+content fights its line (Ledger backings to verified 1857 financial
+pages); re-render the affected windows; funnel; frames.
+
+### REJECTED (this round)
+
+- Ship-name mismatch (repeat): the Exhibit opens on the sunken ship,
+  titled on screen; adjudicated in round 1, stands.
+- Map "stiff segments / no stop labels": frame-verified sea route
+  (41.5 s); straight segments are the template's drawn path; stops
+  are dotted and the narration names them.
+- Sept 19 vs Sept 26 credit: the shown artifact IS the Sept. 26
+  drowned-list page, honestly captioned; the narration's date is the
+  news cycle, not this issue.
+- Court page "Robol mismatch": the document is the case's own
+  opinion (pool audit verified: page 4, Fourth Circuit, Thompson
+  passage on the same page, frame 97 s round 1); band_none reason
+  recorded; the caption carries the line.
+- $4M count "artificial": settled counting design, frame-proven
+  continuous (round 1).
+- Donut centre "100% reads as total": it IS the total being split;
+  label now grammatical.
+- $1.2M card hold / centre bars / pacing impressions: locked format
+  + D6 holds; style impressions.
+- Music "synth drone, no sound design": the bed is a real track at
+  the gate-measured approved ratio (REL −13.77 dB, PASS); SFX are
+  banned by the owner. Voice "flat": settled rule.
+- Ending trail-off: samples-file tail, adjudicated round 1.
+
+## FIX ROUND 2 — EXECUTED 2026-11-23 (texture-page identity)
+
+Method: every tex-* asset (17) plus "mission" re-read at RENDER SIZE
+(960 px wide downscales of the pool files, checked against the full
+source pages in src-docs/). The question for each: what can a viewer
+actually READ or recognize in the rendered frame? Records corrected
+in build/make_pool.py (the pool's single source of truth);
+pool.json/pool-src.json regenerated from it. Four assets failed the
+test and were swapped; the swapped-out assets were removed from the
+pool (round-1 Delhi precedent; files stay on disk).
+
+### Re-read outcomes — kept, record corrected (old claim → truth)
+
+- tex-fin-1024 (E7_03): "Oct. 24 market summary / financial columns"
+  → TRUE in substance: p.687 — market summary + financial/commercial
+  across the left ~40%, the rest ads incl. a large "500,000 GIFTS
+  AND BOOKS" display ad. Record now states the page number and mix.
+- tex-fin-1031 (E7_06): "financial page, Oct. 31" → p.703: market
+  summary + financial/commercial lower-left, rest ads/book notices.
+- tex-poem (E7_07): record VERIFIED accurate as written (p.610:
+  "LOSS OF THE 'CENTRAL AMERICA.'" poem + wreck editorial). The one
+  tex-* record that needed no correction.
+- tex-fin-1010 (E7_20): "financial page (market summary)" → p.655:
+  financial/commercial + market summary in the left column, ads rest.
+- tex-fin-1121 (E7_22): "financial page" → p.751: financial columns
+  at left, ads rest.
+- tex-fin-1107 (E7_23): "financial page" → p.719: financial columns
+  centre, jokes left, ads right incl. a "THE FINANCIAL CRISIS" head.
+- tex-fin-1114 (E7_26): "financial page" → p.735: market summary +
+  financial/commercial lower-centre, verse/jokes ("BACCHUS") above.
+- tex-fin-1114b (E7_14): vague texture claim → p.734 is serialized
+  FICTION (Manila story; heads "MY LAST COMFORT", "THINGS WISE AND
+  OTHERWISE") — NOT a financial page despite the asset name. Nothing
+  readable fights the line; record corrected, asset kept.
+- tex-fin-1121b (E7_42): vague claim → p.750 literary page
+  (Thackeray essay, "RETRENCHING" hard-times verse, stories). Kept.
+- tex-fin-1024c (E7_45): vague claim → p.688 cartoon page:
+  "DREADFUL EFFECTS OF THE FINANCIAL CRISIS", the "PANIC" horse
+  cartoon, "THE FINANCIAL CRISIS" ad — on-theme satire. Kept.
+- tex-fin-1107b (E7_46): vague claim → p.720 cartoon page: "IRISH
+  BEGGAR… 'I niver takes country money'", dry-goods descent,
+  "s-u-s-pend" joke — money satire. Kept.
+- tex-fin-1031b (E7_51): vague claim → p.704 cartoon page:
+  "DREADFUL EFFECTS OF THE CRISIS", savings-bank beggar-sign
+  cartoon, liquidation-sale ads. Kept.
+- tex-1017-p666 (E7_27): vague claim → p.666 literary page (poem
+  "THE RED PETTICOAT AND THE WHITE", Bulwer Lytton chapter,
+  "LECTURE ON CONCHOLOGY"). Nothing readable fights the line. Kept.
+- tex-1010-p642 (E7_50): vague claim → p.642 EDITORIAL page: "THE
+  LESSON OF THE DAY" panic editorial, "OUR CREDIT ABROAD",
+  "UNPUNISHABLE CRIMES" (mentions the Herndon safety rumour). Kept —
+  an upgrade: genuinely crisis editorials.
+
+### Swaps (old asset → truth → replacement)
+
+1. E7_37 (Ledger opener): tex-fin-1024b — record implied a texture
+   page of the Oct. 24 issue; the page (p.680) is "HISTORY OF THE
+   EAST INDIA COMPANY" (Clive, Hastings, Bengal) + a relief map of
+   INDIA with DELHI legible. → tex-fin-1003: Oct. 3, 1857, p.639 —
+   "FINANCIAL AND COMMERCIAL" (Sept. 28, 1857; its print reports
+   the Pennsylvania, Baltimore, Washington and New Jersey banks
+   suspending payment) + "WEEKLY MARKET SUMMARY". Frame-verified:
+   statement over genuine market print, credit Oct. 3, 1857.
+2. E7_38 (Ledger second): tex-1003-p634 — p.634 is fiction ("COLD
+   IN THE HEAD—A CONFESSION", "SECOND SIGHT", a California mining
+   tale). → tex-fin-0926: Sept. 26, 1857, p.623 — "WEEKLY MARKET
+   SUMMARY" (Sept. 21, 1857). Frame-verified, credit Sept. 26, 1857.
+3. E7_12: "mission" — record claimed "a landscape with a fortified
+   mission-like building; no text legible; photograph". TRUTH: the
+   printed caption ON the image reads "BEITEDDIN—IN MOUNT
+   LEBANON—RESIDENCE OF THE DRUSE EMIR" — a Lebanese palace
+   engraving (content_class was also wrong). → tex-1024-p686:
+   Oct. 24, 1857, p.686 — "THE SORROWS OF A MONEYED MAN", a panic
+   tale whose print is a bank run (depositors demanding money;
+   "all the banks… had SUSPENDED SPECIE PAYMENTS"). band_none
+   declared per the document-in-KineticStatement rule (the first
+   validator run this round caught its absence — the gate working).
+   Frame-verified: the statement reveals over the page with the
+   bank-run print legible around it. NOTE on method: the local
+   archive's unused financial pages were exhausted (every verified
+   market page is already pooled — no repeats allowed), and the
+   remaining unused engravings were foreign or off-subject; p.686
+   is period US print whose own subject is the call-loan machinery
+   breaking. No web fetch was needed or attempted.
+4. E7_30 (Childs QuoteCard backing; outside the sample windows):
+   tex-1017-p665 — record claimed a text page of the survivors'
+   issue; p.665 is a full-page SIDEWAYS engraving "ON THE INDIAN
+   MUTINEERS / SIR COLIN CAMPBELL TO THE RESCUE!". → tex-1017-p658:
+   Oct. 17, 1857, p.658 — top-left column a survivor's narrative
+   (brig Mary of Greenock rescue; Grant and Dawson named in print)
+   + "WHO IS TO BLAME?" editorials. Verified on a dedicated
+   render-verify segment (VerifyE, 648 frames): quote over the
+   survivors'-account page, credit Oct. 17, 1857.
+
+### Funnel on the new file
+
+- validate_shotlist: PASS — 55 shots, 110 cues exactly once, 53
+  unique assets, D6 holds (after the band_none declaration above).
+- check_render: CHECK PASS — appearance audit clean; E7_13 map
+  registration ≤1.4 px, on-line fraction 0.79.
+- final_gates: PASS — 3743/3743 frames, 0 silence, 0 black,
+  −14.66 LUFS, TP −1.36 dBTP.
+- small_speaker_check: PASS — REL −13.77 dB (approved −13.83 ±1.5);
+  audio chain untouched this round.
+- word_sync_audit: FAIL, unchanged — the same 17 pre-existing
+  violations in E7_46 (4), E7_51 (12), E7_53 (1); none in any shot
+  this round touched (parked ASR-normalization class).
+- Contact sheets regenerated (3 sheets, 12 sampled shots).
+
+### New deliverable
+
+- e7-samples.mp4 SHA-256:
+  063d6ce2675b6762260502eeee9fc87c2c3bf1ca0c286876ef0c8ebe756c27a1
+  (supersedes 5f41fa7b…; 3,743 frames, 124.77 s, 960×540)
+- Fresh review encode: e7-samples-review540.mp4 (CRF 28).
+- scene-sample-record.json updated (fix_round_2 block; round-1
+  record preserved as fix_round_1).
+- Status: NOT sealed — coordinator cold re-review of the new file
+  (Gemini web, D13) comes first.
+
+### Flagged for the coordinator (out of this round's scope)
+
+- The wreck-* texture family carries the same vague audit pattern
+  ("Printed page of the wreck issue… no specific printed claim is
+  drawn from it") — wreck-p609/p611/p613/p615/p616/p617/p618 and
+  wreck19-p604…p608 were NOT re-read this round (the brief scoped
+  tex-* + mission). hw-wreck-doc (p.614) and hw-financial-doc
+  (p.671) do carry real reads. A wreck-* re-read round is the
+  coordinator's call.
