@@ -38,6 +38,43 @@ Watch this video sample carefully from start to finish, as a first-time viewer w
 > attempted during this build. Treat the text above as the fixed text until the
 > owner changes it explicitly; do not paraphrase, shorten, or "improve" it per run.
 
+## The stills cold prompt (pre-render; stage rules D14/F8)
+
+Before the video render, the probe stills of ALL shots are assembled
+into a pack (`tools/build_stills_pack.py`: contact sheets, one row
+per shot with its spoken line printed under its frames, plus a
+questions file) and reviewed cold. This review is a stage record:
+the scene_sample / full_render entry carries a `stills_review`
+record whose `pack_sha256` must equal the assembled pack's hash
+(episode_state.py fails closed otherwise; adoption scope and the
+full record shape are in docs/STAGE_RULES.md, rules D14/F8).
+
+Use this text verbatim for the stills review, with the pack's
+questions appended after it (question text and shot labels exactly
+as the pack's questions.json prints them):
+
+```
+Look at these contact sheets as a first-time viewer who knows nothing about how they were made. Each row is one shot from a history documentary, with the line spoken over it printed under its frames. Go through every row and tell me everything a normal viewer would notice: anything that looks wrong, confusing, cheap, hard to read, or out of place — and also what works well. Refer to each point by the shot label printed on its row. Be specific and honest; do not be polite.
+
+Then answer the numbered questions below from the pictures alone, exactly as if the sound were off: for each one, write precisely what figure, route, or result you read. If a question's picture is not clear enough to answer, say so — do not guess.
+```
+
+The questions are the muted-viewer probe: one per NumberCard (its
+held final frame), MapShot (its completed route) and chart (its
+completed frame). The coordinator compares each answer with the
+expected reading recorded in questions.json; every mismatch is a
+triage item in the stills_review record, with a note. The route is
+Gemini web (mandatory, as for the video cold review); ChatGPT web
+may add a visual second opinion. The stills review never replaces
+the video cold review — it runs BEFORE the render so the defects
+it catches cost stills, not a render.
+
+> **Provenance of the prompt text:** fixed text from the
+> early-detection layer build (owner-approved proposal,
+> 2026-11-23; docs/DECISIONS.md). It is a separate artifact from
+> the video cold prompt above; do not merge them, and do not
+> paraphrase either per run.
+
 ## The three routes
 
 Run the routes that apply to the sample. Each route is a different viewer with
