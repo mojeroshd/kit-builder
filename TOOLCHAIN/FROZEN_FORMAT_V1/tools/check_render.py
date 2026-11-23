@@ -7,7 +7,12 @@ Two layers, both fail-closed:
      text boxes never overlap another text box while both are visible;
      text sits inside the frame's safe margins; fonts are at or above
      the template minimums; text over a photo carries a plate where the
-     template requires one.
+     template requires one. Early-detection additions (2026-11-23): a
+     plate never covers text it does not back (the E7 caption plate on
+     the credit's glyphs), and every plate carries identifiable
+     content — paired by containment or by element id — whose onset
+     the plate may not precede by more than gates.plate_max_lead_s
+     (the E7 NumberCard empty plate).
   B) Pixel probe (rendered samples): for every element of every sampled
      shot, one frame at a RULE-CHOSEN timestamp is extracted from the
      rendered file and its box region must show real content (variance /
@@ -353,6 +358,7 @@ def main() -> int:
         gates_a = limits.get("gates") or {}
         pad_min = gates_a.get("plate_pad_min_px_at_1080", 8) * s
         pad_max = gates_a.get("plate_pad_max_px_at_1080", 32) * s
+        lead_checked = set()
         for e in els:
             if e["kind"] == "credit" and e.get("rule"):
                 r = e["rule"]
@@ -411,11 +417,80 @@ def main() -> int:
                 return kid["frames"]["from"]
 
             onset = min(_kid_onset(k) for k in kids)
+            lead_checked.add(e["id"])
             if e["frames"]["from"] < onset - lead_frames:
                 fails.append(f"{sid}: plate {e['id']} is visible from frame "
                              f"{e['frames']['from']} but the text it backs lands at "
                              f"frame {onset} — an empty plate ahead of its words "
                              f"(plate-lead gate, root-fix build)")
+        # EARLY-DETECTION additions (owner-approved build, 2026-11-23;
+        # docs/DECISIONS.md): two manifest checks that need no pixels.
+        # (1) PLATE vs FOREIGN TEXT — a plate may cover only the text
+        # it backs. The E7 court DocPage's caption plate sat on the
+        # credit's glyphs while the two text boxes never overlapped
+        # in the manifest, so the text-vs-text check above could not
+        # see it: the covering element was the plate itself.
+        # (2) ORPHAN PLATE + ID-PAIRED LEAD — the hug/lead gates pair
+        # a plate with its text by geometric containment and skip a
+        # plate with no contained text, so a plate whose content the
+        # layout placed outside its box (or that carries nothing at
+        # all) escaped both gates. Pair by element id as well
+        # (X:value-plate backs X:value and X:value-*), fail a plate
+        # with no identifiable content, and apply the same
+        # plate_max_lead_s lead gate to the id-paired content.
+        fps_e = env.get("fps", 30)
+        lead_e = int(round(gates_a.get("plate_max_lead_s", 0.3) * fps_e))
+
+        def _onset_of(kid, _shot=shot, _fps=fps_e):
+            if kid.get("role") == "statement":
+                for key in ("wordTimes", "groupTimes"):
+                    times = kid.get(key)
+                    if times:
+                        return int(round(times[0]["at"] * _fps))
+                st = ((_shot.get("props") or {}).get("statement") or {})
+                for key in ("words", "groups"):
+                    times = st.get(key)
+                    if times:
+                        return int(round(times[0]["at"] * _fps))
+            return kid["frames"]["from"]
+
+        for e in els:
+            if e["kind"] != "plate" or e["id"].endswith(":chart-plate"):
+                continue
+            pb = e["bbox"]
+            for t in texts:
+                if not (e["frames"]["from"] < t["frames"]["to"]
+                        and t["frames"]["from"] < e["frames"]["to"]):
+                    continue
+                ov = overlap(pb, t["bbox"])
+                if ov <= 0.5:
+                    continue
+                tarea = t["bbox"]["w"] * t["bbox"]["h"]
+                if tarea and ov / tarea >= 0.9:
+                    continue  # the plate's own text, sitting inside it
+                fails.append(f"{e['id']}: plate covers foreign text "
+                             f"{t['id']} ({ov:.0f}px^2 while both are "
+                             f"visible) — a plate may back only its own "
+                             f"text (early-detection layer, 2026-11-23)")
+            if e["id"] in lead_checked:
+                continue
+            stem = (e["id"][:-len("-plate")]
+                    if e["id"].endswith("-plate") else e["id"])
+            id_kids = [t for t in texts
+                       if t["id"] == stem or t["id"].startswith(stem + "-")]
+            if not id_kids:
+                fails.append(f"{e['id']}: plate carries no identifiable "
+                             f"content — no text element is contained in "
+                             f"it or paired with it by id "
+                             f"(early-detection layer, 2026-11-23)")
+                continue
+            onset = min(_onset_of(k) for k in id_kids)
+            if e["frames"]["from"] < onset - lead_e:
+                fails.append(f"{sid}: plate {e['id']} is visible from frame "
+                             f"{e['frames']['from']} but the text it backs "
+                             f"lands at frame {onset} — an empty plate "
+                             f"ahead of its words (plate-lead gate, "
+                             f"id-paired; early-detection layer, 2026-11-23)")
         # MAPSHOT GLUE RECORD (format v2.0, flaw F5): a path element
         # must record its points in MAP space and the map element
         # must carry the camera the renderer drives both layers
