@@ -1792,3 +1792,37 @@ on the L382 append (commit da04a05).
   scripts.test_youtube_upload). Both runs had zero failures;
   only the attribution in L382 is wrong. The journal is
   append-only, so the correction lives here.
+
+## 2026-11-23 — Root-fix build: pre-render funnel, template roots, render integrity, Remotion 4.0.546 (library v2.1)
+
+Date: 2026-11-23. Source: owner approval of all six F5 items
+(«هر ۶ مورد تایید», 2026-11-23), on the coordinator's list drawn
+from lesson L382 and the shora #3 synthesis
+(`runtime/repo-review/shora-20261122-prerender-gates.md`).
+
+- The pre-render funnel is adopted as built: Stage A data gates
+  (rendered-string deny-list audit, asset-binding audit,
+  focal/face geometry, manifest plate-lead gate), Stage B
+  rule-chosen probe timestamps, Stage C labelled contact sheets
+  as the blocking review artifact, the full render last as
+  confirmation. Gate-file changes land in separate commits with
+  the five-move summary, per the P1–P6 adoption.
+- Two calibration judgments are recorded with the build: the
+  plate-lead allowance is 0.3 s (the design fade lead is ~0.17 s;
+  E1's two adjudicated sub-second overlaps at 0.59/0.62 s exceed
+  it and would now be data-normalized by construction, since the
+  layout derives the window), and the KineticStatement D6
+  alignment resolves toward words mode (no generic hold in
+  groups mode; the static-first tail rule applies instead).
+- check_render's Remocn-chart recalibration uses E1's
+  adjudicated findings as the calibration set; thresholds that
+  moved are named in docs/FROZEN_FORMAT_V1.md (library v2.1
+  section) with their measured margins.
+- The Remotion bump 4.0.534 → 4.0.546 is adopted as
+  output-neutral (golden-verified 18/18 pixel-identical); the
+  vendored @remotion/layout-utils is the 4.0.546 package.
+- Named gaps accepted: the binding audit cannot catch a pool
+  audit that itself bound a wrong-subject photo to its line
+  (Stage C contact-sheet review is the designed catch); face
+  geometry binds only where the pool records a face box;
+  structured depicts/date pool fields are future work.

@@ -1721,3 +1721,144 @@ same declarations rendered — such a check can only prove the
 renderer obeyed the data, not that the data matches the voice.
 Where a future check can only see declared timings, it must say
 so in its output rather than claim sync.
+
+## Library v2.1 — the root-fix build (2026-11-23)
+
+The post-E1 build that kills the defect classes E1 exposed at
+their shared root (lesson L382's spec; the owner's F5 approval of
+all six items, 2026-11-23; shora #3's pre-render funnel). Library
+version 2.0 → 2.1 (`src/limits.json`). What changed, by layer:
+
+**Stage A — deterministic data gates (fail-closed, pre-render).**
+`tools/validate_shotlist.py` gains three audits.
+(1) *Rendered-string audit*: every string the templates can print
+is walked (the walk is the field allow-list; timing/geometry keys
+are skipped) and scanned against a production-annotation
+deny-list — locked-text notes, TODO/FIXME/TBD markers, lorem
+ipsum, placeholders, HTML entities, internal shot ids, bracketed
+production notes, raw `Category:` strings. This is the class of
+E1's on-screen "· locked text" leak.
+(2) *Asset-binding audit*: for the photo-bearing templates
+(PhotoFull, PhotoCard, DocPage, MapShot, NumberCard,
+KineticStatement, QuoteCard; charts exempt per the v1.4
+atmosphere position), the shot's asset must be the asset the pool
+audited for the shot's narration line — by cue id parsed from the
+pool record's line, else by content-word overlap with the covered
+cues' text — or the shot declares `props.asset_override` with the
+reason. This is the E1 FDR class: the identity audit alone bound
+the photo to a line; nothing checked the shotlist spent it there.
+(3) *Focal / face geometry*: `props.focal` {x, y} ∈ [0, 1] is
+range-checked in the validator and the layout engine; when the
+pool record carries a `face` box, the cover-crop + camera
+geometry must keep the face's centre in frame at both ends of
+the move (analytic, at the 16:9 frame aspect). This is the E1
+Fisher class.
+`tools/check_render.py` section A gains the *plate-lead gate*: a
+plate may not be visible more than `gates.plate_max_lead_s`
+(0.3 s) before the text it backs lands (statement onsets read
+from the manifest's word/group times, else the shotlist's
+statement timings). The visible start is a data fact, so it is
+gated on the manifest — the earliest stage that can express it.
+
+**Template root fixes.** KineticStatement groups mode: the layout
+engine derives the plate window from the first group's onset
+(`win = {rs: groups[0].at, re: lastAt + 0.25, out}`); the episode
+builders' hardcoded reveal window and the layout's `win.rs −
+0.15` fall-through are gone, and `statement.reveal` is inert in
+groups mode. The D6 hold is aligned across modes: groups mode
+carries the words-mode discipline (no generic hold; the
+static-first tail rule instead), so an exact-onset groups window
+validates — the misalignment is what forced E1's B1_C5 residual.
+The manifest now records `groupTimes` on statement elements.
+fitGuard: templates.tsx never measures or caches a text
+measurement before `document.fonts.ready` resolves (a
+delayRender gate in FrozenShot; the module-level fitCache can no
+longer be poisoned process-wide by a fallback-font width — the
+defect that killed two E1 chunks on short strings like "6%").
+PhotoBg takes `object-position` from `props.focal`, so a portrait
+keeps its face in frame by data, not by crop luck. QuoteCard: a
+bare quote renders over a banked backdrop — `assets/quote-
+backdrops/` carries the owner's three lower-ray images;
+`quoteBackdropFor(shot)` picks one deterministically by shot-id
+seed; `tools/sync_library.py` copies the bank into host projects'
+`public/img/` and records its hashes in SYNC.json.
+
+**Stage B — rule-chosen probe timestamps.** check_render's pixel
+probe no longer samples every element at its midpoint: plates
+and texts probe at element start + `gates.probe_start_offset_s`
+(0.35 s — an empty plate is empty exactly at its start), a
+statement probes at its completion, a chart at its complete
+state, band/path keep the midpoint (sections D/I own their
+proofs). Section B tracks per-shot probe outcomes for section C.
+
+**Recalibration (E1's adjudicated findings as the calibration
+set).** Section C (black-screen): a dark midpoint no longer fails
+a text-only shot when every element of the shot passed its
+section B probe in the same run — the designed content provably
+reached the screen (E1's two bare QuoteCards measured 21.5/11.1
+and 21.7/12.2 at midpoint with the quote fully legible). Section
+H (centre-content): chart-template shots are probed once, at the
+chart's complete state, over the chart-plate region, against
+chart floors (`gates.centre_content_chart_mean_max` 8.0 /
+`_std_max` 6.0 — the emptiest legitimate E1 chart plate at
+completion measures 19.6/12.0; an empty frame measures ~0/0).
+The +0.5 s centre probe landed in the charts' designed
+pre-reveal state and the fixed centre box in the empty plot area
+under a drawn line — seven false findings on E1, all
+frame-adjudicated as designed states. Non-chart shots keep the
+v2.0 probes and thresholds.
+
+**Stage C — labelled contact sheets.** `tools/contact_sheets.py
+--cues` prints each shot's covered narration line under its
+frames. The labelled sheet is the blocking pre-render review
+artifact — the designed catch for the binding sub-shape no data
+gate can express (a pool audit that itself bound the wrong
+subject to a line reads correctly in every record and wrong only
+against the spoken sentence printed beside the frame).
+
+**Prep / render integrity.** Every segment declares `w`/`h` in
+data.json: `tools/render_chunks.py` fails closed at load when a
+segment lacks them and verifies every chunk's and each joined
+segment's dimensions (ffprobe) alongside the frame counts;
+`tools/package_render_inputs.py` carries w/h into plan.json,
+fails on an undeclared segment, and refuses a package whose
+`src/index.tsx` carries the silent `?? 960` / `?? 540` fallback.
+(Episode-side, in the E1 runtime: prep_project.py writes w/h, the
+host index.tsx throws on a missing size, and make_pool.py is
+again the pool's single source — the three hand-added pool
+entries are generator inputs and one never-spent candidate was
+removed; the regenerated pool-src.json is content-identical to
+the pool of record.)
+
+**Remotion 4.0.534 → 4.0.546.** The vendored
+`@remotion/layout-utils` is the 4.0.546 package; the pins in
+TOOLCHAIN/RULES (delivery.md, production.md, audio-workflow.md)
+name 4.0.546. Verified output-neutral: the golden harness first
+reproduced the v2.0 registry 18/18 pixel-identical on the old
+stack, the new library then moved only G-QuoteCard (42.870%, the
+designed backdrop), and the bump itself moved nothing (18/18
+pixel-identical before and after). G-QuoteCard is the only
+regenerated golden.
+
+**Proof.** Negative tests: tools/negative_tests.py (groups
+derivation + tail, string audit, binding audit, focal range,
+face geometry, backdrop), tools/gate_negative_tests.py
+(plate-lead manifest, black-screen and chart synthetics),
+tools/render_pipeline_negative_tests.py (missing w/h, silent
+default, wrong-size render) — all pass; the kit suites pass
+(112 + 12). On E1's own data: the binding audit catches the
+proven defect shapes and also names six shipped shots whose
+atmosphere backings diverge from their pool records' lines with
+no recorded override (some editorially fine — under the new gate
+they would need the override recorded, which is the audit's
+purpose: divergences visible and recorded, never silent);
+section A
+fires the plate-lead gate on the shipped manifest's three
+remaining leads (B1_C5's disclosed 0.87 s residual and the two
+adjudicated sub-second overlaps) and is clean on a manifest
+rebuilt by the new layout from the same shotlist. Named gaps,
+accepted with precedent in v2.0's F3 note: the binding audit
+cannot catch a pool audit that itself bound a wrong-subject
+photo to its line (Stage C is the catch), face geometry applies
+only where the pool records a face box, and structured
+depicts/date pool fields do not exist yet in episode pools.
