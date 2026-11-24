@@ -25,6 +25,65 @@
       "sealed_on": "2026-11-24T12:00:00+00:00",
       "sha256": "55bfc47742ecc7a715a9eeb110f65a065edce366e81b7cc538a763c279a48d2d"
     },
+    "text_lock": {
+      "artifact": "narration.md",
+      "attestations": [
+        {
+          "rule": "X1",
+          "status": "done"
+        },
+        {
+          "rule": "X2",
+          "status": "done"
+        },
+        {
+          "rule": "X3",
+          "status": "done"
+        },
+        {
+          "rule": "X4",
+          "status": "done"
+        },
+        {
+          "rule": "X5",
+          "status": "done"
+        },
+        {
+          "rule": "X6",
+          "status": "done"
+        }
+      ],
+      "date": "2026-11-24",
+      "evidence": {
+        "files": {
+          "checkpoint_b_audit": {
+            "artifact": "self-check.md",
+            "sha256": "1fb24e660d392785b00e2e36c761daed98647d254b7575338660518169b2f43b"
+          },
+          "claim_ledger": {
+            "artifact": "claim-ledger.csv",
+            "sha256": "af14ef8fe8f20a63245cb901325f2da855269f73187547767954cae16b4b2285"
+          },
+          "duration_plan": {
+            "artifact": "01_SCRIPT.duration-plan.json",
+            "sha256": "d8d6952cdc10a12544c39e4de3194a9e96927c2c130724a4cffb81ea68c8ab82"
+          },
+          "independent_review": {
+            "artifact": "review.md",
+            "sha256": "f21dfba68c88cb9cee8c9530d29a1876a5754bac68f98e1256c223b16336bf9b"
+          },
+          "narration_map": {
+            "artifact": "narration-map.csv",
+            "sha256": "a560b0ae1769b20c6bce90655036032171d5e495bb2656e3629c021ba1b278ac"
+          }
+        },
+        "reviewer": "Independent reviewer (Agent), 2026-11-24"
+      },
+      "prev_digest": "f5a7fa371e0fc3e4bb8d137898612c8bf8f0fa64e06115f69da173813482aeed",
+      "recorded_by": "Agent (E9 production run)",
+      "sealed_on": "2026-11-24T12:00:00+00:00",
+      "sha256": "62f66f5eebc2be7ce5b265a7a9dd2dd32189f252aee03b4b7ea54748e5d71538"
+    },
     "topic": {
       "artifact": "00_PLAN.md",
       "attestations": [
@@ -52,5 +111,5 @@
       "sha256": "6460b7661a9bf0d54201ea7e36df1718934396fbe5da835c8e4131f0de9fd4d0"
     }
   },
-  "state_sha256": "95ef96f7ba511cd74c5968f64aa00adaacaf2b4f72f434b744a699ee3c079847"
+  "state_sha256": "b2b0ef3e25a4fa70ce760531eba864fcc4c0885111187c9dcb11f0343724981f"
 }
