@@ -26,6 +26,25 @@ How enforcement works:
   row. The E1 (2026-11-21) and E6 (2026-11-22) scene_sample D12 `na`
   entries are grandfathered as the documented old practice (audit
   2026-11-22, item M).
+- From the post-E8 fix build (شورا decision, 2026-11-24;
+  docs/DECISIONS.md), `na` is additionally invalid for X1–X6 and
+  P1–P7 — rules whose subject cannot be inapplicable — on entries
+  dated on or after 2026-11-24: such a rule can only be `done`, or
+  `waived` on a register row. For every other rule, an `na` on an
+  entry dated on or after 2026-11-24 must name a row of the
+  exceptions register in its entry (the register row is the standing
+  justification; a bare reason no longer suffices). Entries dated
+  before 2026-11-24 keep the practice of their date.
+- Rule applicability (effective dates, cutoffs, evidence binding)
+  keys to the stage entry's FIRST seal time — the moment the entry
+  was first recorded, stored immutably; re-recording a stage never
+  moves it. The entry's declared `date` is a data field, checked
+  against the seal: a declared date more than 24 hours earlier than
+  the first seal is refused unless a row of the exceptions register
+  records the backfill. The seal's git commit time cross-checks the
+  claimed seal time. Entries first sealed before 2026-11-24 are
+  grandfathered under the practice of their date (شورا decision,
+  2026-11-24; docs/DECISIONS.md).
 - Records created before 2026-11-20 carry no stage-rules marker and are
   grandfathered: their stages verify on existence and integrity only.
 - Rule ids (T, M, X, V, D, F, P) are local to this file and exist so the
@@ -91,7 +110,7 @@ it unblocks.
 - D3 — Show chains and flows as map flow; never use the two-big-black-boxes chain treatment. [attestation] Source: docs/DECISIONS.md, 2026-11-20 (map-flow standard).
 - D4 — Use only licensed published content (PD, CC0, CC BY or CC BY-SA), period-accurate to about ten years, and never repeat an image within the episode. [attestation] Source: docs/RULES.md [S06].
 - D5 — Credit external archival evidence on screen on its own shot; never display a Source credit for owner-supplied atmosphere art; never use AI images of real people, of real places presented as real, or of documents. [attestation] Source: docs/RULES.md [S23]; docs/RULES.md [S06].
-- D6 — Hold every on-screen text fully revealed for at least its reading time: words ÷ 2.5 per second, with a floor of about 1.2 s. [attestation] Source: docs/DECISIONS.md, 2026-11-20 (text-hold minimum).
+- D6 — Hold every on-screen text fully revealed for at least its reading time: words ÷ 2.5 per second, with a floor of about 1.2 s. [machine] Source: docs/DECISIONS.md, 2026-11-20 (text-hold minimum); tag changed [attestation] → [machine] by the post-E8 fix build (شورا decision, 2026-11-24): the gate reads the hold from the preflight window-gate results bound into the stage record — the hold computation the validator already runs over the sealed shot list.
 - D7 — Highlight exactly the spoken words and lines, on body text only — never chapter titles, running headers or whole-section bands — and set typography over busy backgrounds on a backing plate. [attestation] Source: docs/DECISIONS.md, 2026-11-20 (highlight rule tightened); docs/LESSONS.md, L356.
 - D8 — Give each scene one explanatory job — initial state, meaningful action, readable payoff — with at least three labeled parts attached to the objects they name, understandable with the sound muted. [attestation] Source: docs/RULES.md [S25].
 - D9 — Plant the next episode's question in the final ~20 seconds. [attestation] Source: docs/DECISIONS.md, 2026-11-20 (lever 12).
