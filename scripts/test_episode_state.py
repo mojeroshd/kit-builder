@@ -1336,6 +1336,15 @@ class D6Machine(EpisodeStateFixture):
         self.assertFalse(any('D6' in x for x in self.errors(e)),
                          self.errors(e))
 
+    def test_pre_checklist_entry_needs_no_d6_line(self):
+        # Dated 2026-11-19 — before the stage-rules checklist
+        # itself was adopted (2026-11-20): the D6 attestation
+        # does not bind (RULE_EFFECTIVE_DATES), the shape the
+        # youtube-upload suite's fixtures record.
+        e = self.entry(day='2026-11-19', seal='2026-11-19')
+        self.assertFalse(any('D6' in x for x in self.errors(e)),
+                         self.errors(e))
+
 
 class X5Repair(EpisodeStateFixture):
     """X5 repair (R5-#7/#28): real quotation parsing and a
