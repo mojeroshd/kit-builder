@@ -1,0 +1,68 @@
+name: check-e7-full
+
+# One-off QA workflow (E7 full render, task/e7-full-render): runs the
+# library's check_render.py on the locally joined 1080p segments, because
+# the metered local VM cannot keep a multi-hour checker process alive.
+# The checker itself is the unmodified library tool; this workflow only
+# moves its inputs onto an unmetered runner. Scratch — drop at merge.
+
+on:
+  workflow_dispatch:
+    inputs:
+      segments_tag:
+        description: "prerelease tag holding render-segments-e7-full.zip"
+        required: true
+      segments_sha256:
+        description: "expected SHA-256 of render-segments-e7-full.zip"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+      - name: Download segments package
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SEGMENTS_TAG: ${{ inputs.segments_tag }}
+        run: gh release download "$SEGMENTS_TAG" --pattern 'render-segments-e7-full.zip' --dir dl
+      - name: Verify segments hash
+        env:
+          EXPECTED_SHA256: ${{ inputs.segments_sha256 }}
+        run: |
+          actual="$(sha256sum dl/render-segments-e7-full.zip | cut -d' ' -f1)"
+          if [ "$actual" != "$EXPECTED_SHA256" ]; then
+            echo "::error::segments SHA-256 mismatch: got $actual, expected $EXPECTED_SHA256"
+            exit 1
+          fi
+          echo "segments SHA-256 verified: $actual"
+      - name: Extract segments package
+        run: unzip -q dl/render-segments-e7-full.zip -d check
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install gate dependencies
+        run: pip install --quiet numpy pillow
+      - name: Run check_render on the joined segments
+        run: |
+          sed -i "s|/home/hatch/workspace/studio-work/runtime/e7/frozen/render-full2/|$GITHUB_WORKSPACE/check/|g" check/segments.json
+          set -o pipefail
+          python3 -u TOOLCHAIN/FROZEN_FORMAT_V1/tools/check_render.py \
+            --shotlist check/shotlist.json \
+            --manifest check/manifest-full.json \
+            --segments "$GITHUB_WORKSPACE/check/segments.json" \
+            2>&1 | tee check-render-full.log
+      - name: Upload checker log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: check-render-full-log
+          path: check-render-full.log
+          retention-days: 7
