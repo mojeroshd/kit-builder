@@ -69,6 +69,29 @@ export function wrapText(text, fontKey, fontSize, maxWidth, letterSpacing = 0) {
 
 // Shrink from startSize to minSize until the text wraps within maxLines.
 // Throws LimitError when it cannot fit — a hard-limit failure, by design.
+/* NumberCard count formatting — ONE formatter for the layout
+ * checks below and the renderer (templates.tsx imports these;
+ * library v2.3, 2026-11-24). On v2.2 the renderer formatted a
+ * count with Math.round + toLocaleString and layout's anchored
+ * check did the same, so a card declaring "$64.5M" HELD "$65M"
+ * (E8_09, caught by the E8 cold reviews) and an anchored decimal
+ * card could not be laid out at all. The rule: a count's decimals
+ * are the decimals DECLARED in props.value.text, and the held
+ * final string must reproduce the declared text exactly —
+ * layout fails closed when it cannot (see the NumberCard case). */
+export function countDecimals(numericText) {
+  const d = /\.(\d+)/.exec(numericText);
+  return d ? d[1].length : 0;
+}
+export function formatCountValue(value, decimals) {
+  return value.toLocaleString('en-US', {
+    minimumFractionDigits: decimals, maximumFractionDigits: decimals,
+  });
+}
+export function formatDeclaredCount(prefix, value, suffix, numericText) {
+  return `${prefix}${formatCountValue(value, countDecimals(numericText))}${suffix}`;
+}
+
 export function fitText(text, { fontKey, startSize, minSize, maxWidth, maxLines, letterSpacing = 0 }) {
   const lh = FONT_METRICS[fontKey].line_height;
   for (let size = startSize; size >= minSize; size -= 1) {
@@ -649,12 +672,39 @@ function buildLineChart(shot, ctx, plot, L) {
     labels.push(chartLabel(p.label, pts[i][0] - lw / 2, axisY + 8 * s, lw, 'garamond400', labelSize, CH.muted, 'left'));
   }
   const callouts = [];
+  // Callout placement (library v2.3, 2026-11-24): the renderer
+  // draws each point's marker as an r=5.5 disc and parks the
+  // travelling dot on the FINAL point as an r=10 ring (absolute
+  // px, templates.tsx ChartEl). The v2.2 placement put a callout
+  // box exactly 10*s above its point — at the final point that
+  // is exactly the ring's radius: zero clearance, so E8_35's
+  // "95" sat inside the endpoint ring (caught by the E8 cold
+  // reviews). Placement is now edge-aware: candidates above,
+  // below, then beside the point, each valid only if the box
+  // lies fully inside the plot AND clears the point's disc
+  // (ring r=10 on the last point, marker r=5.5 elsewhere) by
+  // CALLOUT_CLEAR px; no valid candidate fails closed.
+  const CALLOUT_CLEAR = 4;
   for (const i of new Set([0, peakI, ptsIn.length - 1])) {
-    const vw = measureText(ptsIn[i].valueText, 'garamond700', valueSize);
-    let cx = pts[i][0] - vw / 2;
-    cx = Math.max(plot.x, Math.min(plot.x + plot.w - vw, cx));
-    const below = pts[i][1] - valueH - 10 * s < plot.y;
-    callouts.push(chartLabel(ptsIn[i].valueText, cx, below ? pts[i][1] + 12 * s : pts[i][1] - valueH - 10 * s, vw, 'garamond700', valueSize, CH.gold, 'left'));
+    const vt = ptsIn[i].valueText;
+    const vw = measureText(vt, 'garamond700', valueSize);
+    const [px, py] = pts[i];
+    const discR = i === ptsIn.length - 1 ? 10 : 5.5;
+    const gap = discR + CALLOUT_CLEAR;
+    const centeredX = Math.max(plot.x, Math.min(plot.x + plot.w - vw, px - vw / 2));
+    const sideX = i === 0 ? px + gap : px - gap - vw;
+    const candidates = [
+      { x: centeredX, y: py - gap - valueH },   // above
+      { x: centeredX, y: py + gap },            // below
+      { x: sideX, y: py - valueH / 2 },         // beside (outward)
+    ];
+    const inside = (b) => b.x >= plot.x - 0.01 && b.y >= plot.y - 0.01
+      && b.x + vw <= plot.x + plot.w + 0.01 && b.y + valueH <= plot.y + plot.h + 0.01;
+    const pick = candidates.find(inside);
+    if (!pick) {
+      throw new LimitError(`${shot.shot_id}: LineChart callout ${JSON.stringify(vt)} (point ${i}) cannot be placed clear of its marker inside the plot`);
+    }
+    callouts.push(chartLabel(vt, pick.x, pick.y, vw, 'garamond700', valueSize, CH.gold, 'left'));
   }
   let length = 0;
   for (let i = 1; i < pts.length; i++) length += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
@@ -1611,7 +1661,7 @@ export function layoutShot(shot, env) {
         const m = /^(\D*)([\d,]+(?:\.\d+)?)(.*)$/.exec(v.text);
         if (!m) throw new LimitError(`${shot.shot_id}: cannot parse value text ${JSON.stringify(v.text)} for anchors`);
         const lastA = anchors[anchors.length - 1];
-        const formatted = `${m[1]}${Math.round(lastA.value).toLocaleString('en-US')}${m[3]}`;
+        const formatted = formatDeclaredCount(m[1], lastA.value, m[3], m[2]);
         if (formatted !== v.text) {
           throw new LimitError(`${shot.shot_id}: last anchor formats to ${formatted}, not props.value.text ${v.text}`);
         }
@@ -1636,6 +1686,21 @@ export function layoutShot(shot, env) {
         win = textWindow(shot, v, 'value');
         if (v.count && win.re - win.rs < GATE.count_min_window_s - 1e-6) {
           throw new LimitError(`${shot.shot_id}: count window ${round2(win.re - win.rs)}s < ${GATE.count_min_window_s}s minimum (counter flicker rule)`);
+        }
+        if (v.count) {
+          // v2.3: the held string of a free count is the shared
+          // formatter's output at progress 1 — it must reproduce
+          // the declared text exactly, or the card would hold a
+          // number the narration never said (E8_09's declared
+          // "$64.5M" held as "$65M" on v2.2's integer rounding).
+          const fm = /^(\D*)([\d,]+(?:\.\d+)?)(.*)$/.exec(v.text);
+          if (!fm) {
+            throw new LimitError(`${shot.shot_id}: counting value text ${JSON.stringify(v.text)} carries no number to count to`);
+          }
+          const held = formatDeclaredCount(fm[1], parseFloat(fm[2].replace(/,/g, '')), fm[3], fm[2]);
+          if (held !== v.text) {
+            throw new LimitError(`${shot.shot_id}: count would hold ${JSON.stringify(held)}, not props.value.text ${JSON.stringify(v.text)} — declare the value in the exact form the counter prints (grouping and decimals as spoken)`);
+          }
         }
       }
       // Final-value hold (pilot iteration -05, owner ruling on the
@@ -2042,6 +2107,16 @@ export function layoutShot(shot, env) {
       elements.push({
         id: `${shot.shot_id}:kicker`, shot_id: shot.shot_id, kind: 'text', role: 'kicker',
         text: kicker, fontKey: 'garamond700', fontSize: round2(kSize), plate: false,
+        // The letterSpacing layout priced (6*s, inside kW above)
+        // is RECORDED on the element and the renderer reads it
+        // back (library v2.3, 2026-11-24): on v2.2 the renderer
+        // applied a hardcoded 6 px, so at any scale below 1080
+        // the rendered kicker ran wider than this box and
+        // TextEl's overflow:hidden cut the last glyph — E8_66's
+        // "NEXT" held as "NEX" + a tick of the T, caught by the
+        // E8 cold reviews. Same fix shape as the credit's
+        // recorded 0.6*s spacing (2026-11-23, E7_47).
+        letterSpacing: round2(6 * s),
         bbox: { x: round2((W - kW) / 2), y: round2(y), w: round2(kW), h: round2(kH) },
         frames: frames(env.fps, win.rs, win.out),
       });

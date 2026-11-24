@@ -10,7 +10,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   AbsoluteFill, continueRender, delayRender, Easing, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig,
 } from 'remotion';
-import { layoutShot } from './layout.mjs';
+import { layoutShot, formatCountValue, countDecimals } from './layout.mjs';
 import { lerp, springAt, springProgress, springTable } from './camera.mjs';
 import { FONT_CSS, GOLD, GRADE_FILTER, INK, LINE_HEIGHT, MUTED, PLATE_BG, PLATE_BG_FROSTED } from './theme';
 // @remotion/layout-utils is vendored with the library (vendor/@remotion/
@@ -577,9 +577,12 @@ export const MapShot: React.FC<{ shot: ShotData }> = ({ shot }) => {
   );
 };
 
-function formatCount(target: number, progress: number) {
-  const v = Math.round(target * progress);
-  return v.toLocaleString('en-US');
+function formatCount(target: number, progress: number, decimals: number) {
+  // The shared formatter from layout.mjs (library v2.3): the
+  // count keeps the decimals the declared text carries, so the
+  // held string at progress 1 IS the declared text — on v2.2
+  // this rounded to integers and "$64.5M" held as "$65M" (E8_09).
+  return formatCountValue(target * progress, decimals);
 }
 
 export const NumberCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
@@ -617,7 +620,7 @@ export const NumberCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
           }
         }
       }
-      valueText = `${m[1]}${Math.round(val).toLocaleString('en-US')}${m[3]}`;
+      valueText = `${m[1]}${formatCountValue(val, countDecimals(m[2]))}${m[3]}`;
     }
   } else if (value && v?.count) {
     const m = /^(\D*)([\d,]+(?:\.\d+)?)(.*)$/.exec(v.text);
@@ -626,7 +629,7 @@ export const NumberCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
       const prog = interpolate(frame, [value.frames.from, value.frames.from + Math.round((v.reveal[1] - v.reveal[0]) * fps)], [0, 1], {
         easing: easeOut, extrapolateLeft: 'clamp', extrapolateRight: 'clamp',
       });
-      valueText = `${m[1]}${formatCount(target, prog)}${m[3]}`;
+      valueText = `${m[1]}${formatCount(target, prog, countDecimals(m[2]))}${m[3]}`;
     }
   }
   return (
@@ -750,7 +753,7 @@ export const EndCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
   return (
     <AbsoluteFill>
       <MatteBg />
-      {kicker ? <TextEl el={kicker} color={GOLD} align="center" letterSpacing={6} /> : null}
+      {kicker ? <TextEl el={kicker} color={GOLD} align="center" letterSpacing={(kicker as any).letterSpacing ?? 6} /> : null}
       {title ? <TextEl el={title} align="center" /> : null}
       {sub ? <TextEl el={sub} color={MUTED} align="center" /> : null}
     </AbsoluteFill>
