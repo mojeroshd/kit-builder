@@ -129,11 +129,44 @@ def main() -> int:
     ap.add_argument("--out", required=True)
     ap.add_argument("--shotlist")
     ap.add_argument("--manifest")
+    ap.add_argument("--preflight-record", help="still-preflight "
+                    "record (tools/still_preflight.py); REQUIRED "
+                    "when --shotlist is given — a full render may "
+                    "only be packaged from data a preflight bound "
+                    "(stability build, 2026-11-24)")
     ap.add_argument("--package-json")
     ap.add_argument("--package-lock", help="package-lock.json to include "
                     "(default: the project's own, when present)")
     ap.add_argument("--plan-frames", help="SEG=N — final_gates target segment")
     args = ap.parse_args()
+
+    # Still-preflight gate (stability build, 2026-11-24; shora
+    # #4 item 3): packaging a full render from a shotlist
+    # requires the preflight record that binds THAT shotlist's
+    # hash. No record, or a record for different data, fails
+    # closed before anything is packaged.
+    if args.shotlist:
+        if not args.preflight_record:
+            raise SystemExit(
+                "packaging with --shotlist requires "
+                "--preflight-record (tools/still_preflight.py): "
+                "a full render may only start from data a "
+                "still-preflight has validated, laid out, "
+                "geometry-checked and packed — refusing to "
+                "package unpreflighted data")
+        rec_path = Path(args.preflight_record).expanduser()
+        try:
+            record = json.loads(rec_path.read_text())
+        except (OSError, ValueError) as exc:
+            raise SystemExit(f"preflight record unreadable: {exc}")
+        shot_bytes = Path(args.shotlist).expanduser().read_bytes()
+        if record.get("shotlist_sha256") != \
+                hashlib.sha256(shot_bytes).hexdigest():
+            raise SystemExit(
+                "preflight record does not match this shotlist "
+                "(shotlist_sha256 differs) — the preflight ran "
+                "on different data; re-run tools/"
+                "still_preflight.py and package again")
 
     project = Path(args.project).expanduser().resolve()
     data = json.loads((project / "src" / "data.json").read_text())
@@ -258,6 +291,11 @@ def main() -> int:
             z.write(check_named_input(args.manifest, "manifest"),
                     "gates/manifest.json")
             written.append("gates/manifest.json")
+        if args.preflight_record:
+            z.write(check_named_input(args.preflight_record,
+                                      "preflight record"),
+                    "gates/preflight-record.json")
+            written.append("gates/preflight-record.json")
         z.writestr("plan.json", json.dumps(plan, indent=1) + "\n")
         written.append("plan.json")
     with zipfile.ZipFile(out) as z:
