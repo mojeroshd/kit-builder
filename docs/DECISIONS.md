@@ -1877,3 +1877,72 @@ on every axis; it adds checks, never template behavior:
    manifest/shotlist. The stills cold prompt is a new fixed
    artifact in the cold-review skill, distinct from the video
    cold prompt.
+
+## 2026-11-24 — E7 full render lands: Phase 1 library touch, font-measurement fallback finding, packager backdrop gap, stability path (شورا #4)
+
+E7's full_render stage is sealed on the F8-fixed file
+(`793b88bb…`; F7 triage: no accepted defect; F8 bound to the
+rebuilt stills pack `432f53e6…`). Four records land with the
+merge:
+
+1. **Phase 1 library touch (templates.tsx / layout.mjs)** —
+   KineticStatement plates are per-line: each line's plate hugs
+   that line's measured width and grows with the reveal (owner
+   ruling, 2026-11-23: a plate must hug in time and in space).
+   CreditEl letterSpacing (0.6·s) is now recorded by the layout
+   engine and used by the renderer and fitGuard (fixes credits
+   clipped at their plate edge). Chart templates enter composed:
+   backing, plate and element arrive together at frame 0 and the
+   draw starts at min(reveal start, 0.15 s) — the
+   background-flash class (owner, 2026-11-23) is closed at the
+   template level; NumberCards were audited and needed no
+   timing change. All 18 goldens re-rendered: 0.000% pixels
+   changed. This touch ships as part of the current library
+   line (v2.1); from the stability build onward, template
+   changes ship only as batched releases between episodes.
+2. **Font-measurement fallback finding** — the E7_32 fitGuard
+   failure ("153" priced at 224.5 px against a 219 px box) was
+   NOT a font-metrics error: regenerating font-metrics.json
+   from the shipped @fontsource Playfair changed nothing (the
+   woff2 decompresses to the measured TTF; digit advances
+   identical). The failing price matches a 0.5 em-digit fallback
+   serif (Liberation Serif): short strings (≤4 unique glyphs)
+   can be measured against a fallback face when the webfont has
+   not loaded, and the failure is chunk-position-dependent.
+   Hardening (stability build): force the face load before
+   measuring short strings. E7_32 itself renders correctly on
+   the production route (verified, 167/167 frames).
+3. **Packager gap** — package_render_inputs.py packs only
+   data-named images plus grain.png, so the QuoteCard
+   backdrops that sync_library.py copies into public/img
+   (quote-bg-*.jpg) never reach Actions runners; a QuoteCard
+   chunk 404s. Hardening (stability build): pack the synced
+   backdrops. E7's affected chunk was rendered locally with
+   the same tools and verified identically.
+4. **Stability path (شورا #4, owner-approved 2026-11-24)** —
+   recorded in full at runtime/repo-review/
+   shora-20261124-stable-path.md. Adopted: machine-readable
+   contracts (tested envelopes) for all 18 templates, with the
+   validator rejecting out-of-envelope data in seconds and a
+   recorded focal point required for photos; a generated edge
+   grid rendered as stills on every library release; the
+   episode still-preflight (the F8 review) moves BEFORE the
+   full render; geometry checks in the validator; a
+   determinism spot-check at join; template changes only as
+   batched releases between episodes. STABLE = 3 consecutive
+   episodes with zero template escapes, zero mid-episode
+   library changes, and ≥98% first-pass chunk success. E7
+   finishes on the pinned library; the stability build is the
+   next release; E8 starts the qualification count.
+
+**Library hardening list (coordinator-owned, for the stability
+build)**: (a) force the font face load before measuring
+≤4-unique-character strings; (b) packager packs the synced
+QuoteCard backdrops; (c) render_pipeline_negative_tests
+expectation mismatch (the driver fails closed via its
+freshness branch; the test expects the probe branch's
+message); (d) build_stills_pack.py — sheets print real spoken
+lines and time windows (currently empty "SAYS:" / "0.0s-0.0s"),
+questions.json reads ShareDonut title/values as the expected
+reading (currently empty), probes ordered chronologically
+with the held-final frame last.
