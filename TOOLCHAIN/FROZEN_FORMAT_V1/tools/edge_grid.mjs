@@ -124,6 +124,8 @@ add('NumberCard', 'short-153', 'the E7_32 case: a 3-char value with <=4 unique c
 add('NumberCard', 'short-6pct', 'a 2-char value (percent)', (p) => { p.value = { text: '6%', count: true, reveal: [0.4, 2.2], out: 5.8 }; });
 add('NumberCard', 'value-max', 'value at max_chars, counted to the widest formatted number', (p) => { p.value = { text: '999,999,999', count: true, anchors: [{ at: 0.4, value: 0 }, { at: 2.4, value: 999999999 }], reveal: [0.4, 2.4], out: 5.8 }; });
 add('NumberCard', 'count-widths', 'count-up whose intermediate strings span 1..6 digits', (p) => { p.value = { text: '999,999', count: true, anchors: [{ at: 0.4, value: 0 }, { at: 2.4, value: 999999 }], reveal: [0.4, 2.4], out: 5.8 }; });
+add('NumberCard', 'decimal-count', 'the E8_09 case (library v2.3): a free count whose declared text carries a decimal — the held string must equal the declared text', (p) => { p.value = { text: '$64.5M', count: true, reveal: [0.4, 2.2], out: 5.8 }; });
+add('NumberCard', 'decimal-anchored', 'the anchored twin of decimal-count (library v2.3): anchors landing on a decimal the declared text carries', (p) => { p.value = { text: '$64.5M', count: true, anchors: [{ at: 0.4, value: 0 }, { at: 2.4, value: 64.5 }], reveal: [0.4, 2.4], out: 5.8 }; });
 
 // --- prose at the envelope edge ---
 add('QuoteCard', 'base', 'golden base, unmutated', () => {});
@@ -152,6 +154,7 @@ add('BarChart', 'labels-max', 'bar labels at max_chars in W', (p) => { p.chart.b
 add('LineChart', 'base', 'golden base, unmutated', () => {});
 add('LineChart', 'points-min', 'points at min_points', (p) => { p.chart.points = [{ label: '1834', value: 95, valueText: '$95M' }, { label: '1839', value: 135, valueText: '$135M' }]; });
 add('LineChart', 'points-max', 'points at max_points', (p) => { p.chart.points = Array.from({ length: L('LineChart').max_points }, (_, i) => { const v = 90 + ((i * 37) % 60); return { label: `P${i + 1}`, value: v, valueText: `${v}` }; }); });
+add('LineChart', 'extreme-ends', 'extreme first and last points (library v2.3, the E8_35 class): first point is the series max at the plot top-left, last point the series min at the bottom-right — every callout must stay inside the plot and clear of its marker disc / endpoint ring', (p) => { p.chart.points = [{ label: 'JAN', value: 150, valueText: '150' }, { label: 'FEB', value: 90 }, { label: 'MAR', value: 40, valueText: '40' }]; });
 add('WaterfallChart', 'base', 'golden base, unmutated', () => {});
 add('WaterfallChart', 'steps-max', 'steps at max_steps, still closing on the total (short labels: at max columns the slot is the binding width)', (p) => { p.chart.steps = [{ label: 'LOANS', value: -38, valueText: '-$38k' }, { label: 'REDEEMED', value: -27, valueText: '-$27k' }, { label: 'DEPOSITS', value: 19, valueText: '+$19k' }, { label: 'BORROWED', value: 12, valueText: '+$12k' }, { label: 'FEES', value: -6, valueText: '-$6k' }, { label: 'REBATED', value: 6, valueText: '+$6k' }]; });
 add('WaterfallChart', 'labels-max', 'step labels at max_chars in spaced widest glyphs — the column slot is the binding width: expect a clean fail-closed layout rejection', (p) => { p.chart.steps = p.chart.steps.map((s) => ({ ...s, label: wspaced(L('WaterfallChart').label_max_chars) })); }, 1.6, 'reject-clean');
