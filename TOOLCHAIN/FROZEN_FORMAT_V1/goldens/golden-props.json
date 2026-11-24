@@ -1,5 +1,5 @@
 {
- "comment": "Fixed sample props for the golden renders — one shot per template. Any template change regenerates the goldens from THIS file and reports tools/golden_diff.py output. Assets are E6 pilot pool files (public/img names in the host project).",
+ "comment": "Fixed sample props for the golden renders — one shot per template, plus four extra DocPage camera-move goldens (v2.4). ORDER MATTERS: tools/edge_grid.mjs takes the LAST shot per template as its valid base, so the canonical G-DocPage must stay the last DocPage entry in this file. Any template change regenerates the goldens from THIS file and reports tools/golden_diff.py output. Assets are E6 pilot pool files (public/img names in the host project).",
  "env": {
   "fps": 30,
   "height": 1080,
@@ -44,6 +44,170 @@
    },
    "shot_id": "G-PhotoCard",
    "template": "PhotoCard"
+  },
+  {
+   "asset": {
+    "file": "doc-b3c3-statute-sec3.jpg"
+   },
+   "credit": "Laws of the State of Michigan · Public domain",
+   "duration_s": 6,
+   "props": {
+    "band": {
+     "x0": 0.3,
+     "y0": 0.25,
+     "x1": 0.7,
+     "y1": 0.75
+    },
+    "bandWindow": {
+     "out": 5.8,
+     "reveal": [
+      1.2,
+      2.6
+     ]
+    },
+    "docAspect": 0.6324,
+    "camera_move": "pull-out"
+   },
+   "shot_id": "G-DocPage-pull-out",
+   "template": "DocPage"
+  },
+  {
+   "asset": {
+    "file": "doc-b3c3-statute-sec3.jpg"
+   },
+   "credit": "Laws of the State of Michigan · Public domain",
+   "duration_s": 6,
+   "props": {
+    "band": {
+     "x0": 0.1087,
+     "y0": 0.4075,
+     "x1": 0.8913,
+     "y1": 0.5925
+    },
+    "bandWindow": {
+     "out": 5.8,
+     "reveal": [
+      1.2,
+      2.6
+     ]
+    },
+    "caption": {
+     "out": 5.8,
+     "reveal": [
+      0.4,
+      1.0
+     ],
+     "text": "THE ACT OF MARCH 15, 1837"
+    },
+    "docAspect": 0.6324,
+    "focus": {
+     "x0": 0.06,
+     "y0": 0.34,
+     "x1": 0.94,
+     "y1": 0.66
+    },
+    "crop": {
+     "x0": 0.0,
+     "y0": 0.0,
+     "x1": 0.9272,
+     "y1": 0.3647
+    },
+    "camera_move": "pan-h"
+   },
+   "shot_id": "G-DocPage-pan-h",
+   "template": "DocPage"
+  },
+  {
+   "asset": {
+    "file": "doc-b3c3-statute-sec3.jpg"
+   },
+   "credit": "Laws of the State of Michigan · Public domain",
+   "duration_s": 6,
+   "props": {
+    "band": {
+     "x0": 0.2,
+     "y0": 0.1,
+     "x1": 0.8,
+     "y1": 0.9
+    },
+    "bandWindow": {
+     "out": 5.8,
+     "reveal": [
+      1.2,
+      2.6
+     ]
+    },
+    "caption": {
+     "out": 5.8,
+     "reveal": [
+      0.4,
+      1.0
+     ],
+     "text": "THE ACT OF MARCH 15, 1837"
+    },
+    "docAspect": 0.6324,
+    "focus": {
+     "x0": 0.06,
+     "y0": 0.34,
+     "x1": 0.94,
+     "y1": 0.66
+    },
+    "crop": {
+     "x0": 0.0,
+     "y0": 0.0,
+     "x1": 0.9272,
+     "y1": 0.3647
+    },
+    "camera_move": "pan-v"
+   },
+   "shot_id": "G-DocPage-pan-v",
+   "template": "DocPage"
+  },
+  {
+   "asset": {
+    "file": "doc-b3c3-statute-sec3.jpg"
+   },
+   "credit": "Laws of the State of Michigan · Public domain",
+   "duration_s": 6,
+   "props": {
+    "band": {
+     "x0": 0.1087,
+     "y0": 0.4075,
+     "x1": 0.8913,
+     "y1": 0.5925
+    },
+    "bandWindow": {
+     "out": 5.8,
+     "reveal": [
+      1.2,
+      2.6
+     ]
+    },
+    "caption": {
+     "out": 5.8,
+     "reveal": [
+      0.4,
+      1.0
+     ],
+     "text": "THE ACT OF MARCH 15, 1837"
+    },
+    "docAspect": 0.6324,
+    "focus": {
+     "x0": 0.06,
+     "y0": 0.34,
+     "x1": 0.94,
+     "y1": 0.66
+    },
+    "crop": {
+     "x0": 0.0,
+     "y0": 0.0,
+     "x1": 0.9272,
+     "y1": 0.3647
+    },
+    "camera_move": "pan-zoom"
+   },
+   "shot_id": "G-DocPage-pan-zoom",
+   "template": "DocPage"
   },
   {
    "asset": {
