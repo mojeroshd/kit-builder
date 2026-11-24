@@ -1,12 +1,12 @@
 {
  "tool": "still_preflight.py",
  "version": "2.2",
- "created": "2026-11-24T12:15:19.418297+00:00",
- "shotlist_sha256": "6fe518731e6fe7a637c5b57eed8c42820efb5484425c61759c39af83dcc24d8f",
+ "created": "2026-11-24T13:15:02.109124+00:00",
+ "shotlist_sha256": "56b48b5ab0bc3f6750247b9188e6bb220a9253d64fa3f3f5332b9bb6a68c1aa2",
  "pool_sha256": "f26b088e9bac0b021c9cc0cc7b9d67836801ad59f44804a9a886125592f2a577",
  "cues_sha256": "ae4c1f9e687c077a1157d3159d1289b8bf11e7be6712b9a669bf58e6e710b271",
- "manifest_sha256": "1e2bc434f013ccdd4da9e53e57734f0b177eee40f19928f038f1c33b147041e7",
- "pack_sha256": "b33769a958e183686745f25cd1fa38f1dffe52da860220a435ef4fb1ea19e819",
+ "manifest_sha256": "b95075710f097ce3238eff2dcf7638354816b08ab0d8e19c9012dbb023560bd2",
+ "pack_sha256": "6b26b39fc1a547d6480dc49614079c0068f63d231aec8b3e9c3383ded135fba5",
  "pack_dir": "/home/hatch/workspace/studio-work/runtime/e8/frozen/preflight-work/stills-pack",
  "stills_dir": "/home/hatch/workspace/studio-work/runtime/e8/frozen/stills",
  "fps": 30,
@@ -41,7 +41,7 @@
   {
    "shot_id": "E8_04",
    "key_still": "E8_04__final.png",
-   "key_still_sha256": "93726a8ad78e344d826f2dc07cdb8d87e083c36d6aa4df335ff6b7e4f7b8319f",
+   "key_still_sha256": "8b21f4495d8c3434ff892d00e417e31500e161338899f5330cc114eab970ae61",
    "frame_in_shot": 151,
    "fps": 30
   },
@@ -76,7 +76,7 @@
   {
    "shot_id": "E8_09",
    "key_still": "E8_09__final.png",
-   "key_still_sha256": "1d74b0128ace5b2fc003d4a06b95f3269ce0bb3161a943a2452a3b90210b22b8",
+   "key_still_sha256": "20e1d3370ea9e729b683ca278b2c9bb68c78cc55ce06053d02fc3c565f9d8329",
    "frame_in_shot": 291,
    "fps": 30
   },
@@ -111,14 +111,14 @@
   {
    "shot_id": "E8_14",
    "key_still": "E8_14__final.png",
-   "key_still_sha256": "6efa782b91fae514b8273357da753fa08d02be67e99299feb1309c3d7e28d69f",
+   "key_still_sha256": "85061a5b3969ed63f57f67ca274b49e68ac184a898768a245b44a8834f4216ea",
    "frame_in_shot": 419,
    "fps": 30
   },
   {
    "shot_id": "E8_15",
    "key_still": "E8_15__final.png",
-   "key_still_sha256": "5eeb93969ab30446f6eab3fc6dc57351ba7b2f5172d7aad961a42fe79cd96d72",
+   "key_still_sha256": "11ccdd0611b5f57cdd533d7bfe5a0603a8082c2a78f5885a59c907a2ff376d19",
    "frame_in_shot": 185,
    "fps": 30
   },
@@ -258,7 +258,7 @@
   {
    "shot_id": "E8_35",
    "key_still": "E8_35__final.png",
-   "key_still_sha256": "6ab4c584ef7564dff2e53e833a76c3fcce84b0d12ec6388024c01fdc6635b59c",
+   "key_still_sha256": "ad2572353a5705fba5529ac2ebe8b20e75a13666b1992d8faab420f829b7229a",
    "frame_in_shot": 275,
    "fps": 30
   },
@@ -279,7 +279,7 @@
   {
    "shot_id": "E8_38",
    "key_still": "E8_38__final.png",
-   "key_still_sha256": "4a96d0fa7aa3827b155ef39a902225e6d90de4a3ce36b16ecc759ccdfdfc988d",
+   "key_still_sha256": "02bd5c417849d4a345f278910730c7953be87b5945da63ea2ce5ee2d0424b566",
    "frame_in_shot": 311,
    "fps": 30
   },
@@ -342,14 +342,14 @@
   {
    "shot_id": "E8_47",
    "key_still": "E8_47__final.png",
-   "key_still_sha256": "7aae5e923ea6a9a8b6069aa2feab77bd782ac398b71113d7a213e1f080a48391",
+   "key_still_sha256": "6b559dd4a8f111b33c66711ea0d25fa33719a5c3423b08b2e39c615c0a81c738",
    "frame_in_shot": 295,
    "fps": 30
   },
   {
    "shot_id": "E8_48",
    "key_still": "E8_48__final.png",
-   "key_still_sha256": "2b35e9df035101be47a88ea82d14280e0cf36d183450141378ad973f69660906",
+   "key_still_sha256": "2cda9bd26ff52eb5767bebdd6d4da20d251e2652fd8a7eecff4fdc53bcf1e123",
    "frame_in_shot": 167,
    "fps": 30
   },
@@ -475,7 +475,7 @@
   {
    "shot_id": "E8_66",
    "key_still": "E8_66__final.png",
-   "key_still_sha256": "fcc4ab8d2d2cdd79466a100cdb0c50d63b29523e62a6f2ce8a5d57dfa94646d4",
+   "key_still_sha256": "7a8e1b8627cba61f7c2a4c6fdb6069af461017c2b46bb7f12fa3af3c9a228c2e",
    "frame_in_shot": 155,
    "fps": 30
   }

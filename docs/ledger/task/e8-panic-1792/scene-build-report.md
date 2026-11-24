@@ -372,3 +372,98 @@ Verification chain on the adopted state:
   `1e2bc434…`, cues `ae4c1f9e…` unchanged — as bound in
   preflight-record.json; packet copies verified byte-identical
   to the runtime files).
+
+## Fix-round addendum — library v2.3 + cold-review round-1 data fixes (2026-11-24, fifth agent)
+
+Library synced to **v2.3** (kit main `5650a8a`): sync_library
+reported "synced 13 files -> PILOT/src/frozen (kit
+5650a8aeb418)" and the pilot's synced `src/frozen/limits.json`
+reports version **2.3**. The three round-1 ACCEPTED template
+defects (EndCard kicker clip, NumberCard decimal count,
+LineChart callout collision) are fixed in the library itself;
+this round applies the four DATA fixes the stills triage
+accepted, re-renders everything they touch, and re-binds the
+pack and preflight. No stage was sealed; no cold review was
+run (round 2 is the coordinator's).
+
+### The four data changes (shotlist diff vs the decision-round state — exactly these, nothing else; pool byte-identical)
+
+- **E8_04** — `props.statement.text` and the matching
+  `words[]` entry: "Page" → "page" ("This is the story of the
+  crash that page answered. America's first."). Applied through
+  the build machinery: the ASR capitalizes the common noun, so
+  a `"page": "page"` entry was added to DISPLAY_FIX in
+  build_shotlist.py (E8_04 is the only statement in the episode
+  containing the word).
+- **E8_38** — statement text and the `groups[]` entry:
+  "'TOO LONG AND TOO PAINFUL TO REPEAT.'" → "'TOO LONG AND
+  TOO PAINFUL TO DETAIL.'" (spec.py; the locked narration
+  reads "too long and too Painful to detail").
+- **E8_48** — `props.statement.zone`: "center" → "lower"
+  (spec.py KSG zone argument).
+- **E8_14** — `props.statement.zone`: "center" → "lower"
+  (spec.py KSG zone argument).
+
+### Re-renders
+
+- Samples (960×540): SampleB, SampleC, SampleH, SampleI,
+  SampleM re-rendered and re-joined (388 / 627 / 519 / 464 /
+  271 frames verified); the joined samples file was rebuilt
+  by build_audio_e8.py (master −14.71 LUFS, TP −1.6, REL on
+  the final file −13.81 dB).
+- Proxy (960×540, for stills): chunks SegA 0–899 / 900–1799 /
+  1800–2699, SegB 0–899, SegD 0–899 / 900–1799 / 1800–2699,
+  SegE 900–1799, SegF 2700–3174 re-rendered (every chunk
+  frame-verified), segments re-joined (3121 / 3005 / 2974 /
+  3139 / 3089 / 3175 frames verified), and all 198 probe
+  stills re-extracted (none missing).
+
+### Frame verification (held-final stills, `runtime/e8/frozen/stills/E8_XX__final.png`)
+
+- **E8_66** — kicker reads **NEXT** whole, letter-spacing
+  intact, no clipping (library L1 confirmed on episode data).
+- **E8_09** — held value reads **$64.5M**, decimal preserved
+  (library L2 confirmed).
+- **E8_35** — final-point label **95** sits clear of the
+  endpoint ring and is legible; 110 / 126 also clear of their
+  markers (library L3 confirmed).
+- **E8_48** — plate now in the lower zone; Jefferson's eyes
+  are fully clear of it; the credit (bottom-left) is
+  untouched and clear of the plate.
+- **E8_14** — plate now in the lower zone across the torso;
+  Jay's face including the mouth is fully clear; credit
+  untouched.
+- **E8_04** — on-screen text reads "that page answered"
+  (lowercase page).
+- **E8_38** — on-screen text reads "TOO LONG AND TOO
+  PAINFUL TO DETAIL."
+
+### Verification chain on the final state
+
+- validate_shotlist: PASS (66 shots, 85 cues exactly once,
+  60 unique assets, D6 holds). build_manifest: OK (371
+  elements). geometry_check: OK — all under the v2.3 tools.
+- check_render (samples): **CHECK FAIL (1)** — the single
+  failure is the adjudicated line, verbatim: "map visibility
+  E8_52: route reads on only 0.14 of sampled points
+  (< 0.75)". Everything else passes, including E8_03
+  visibility 0.86 and E8_52 registration (drift 1.1 / 1.3 /
+  2.2 px ≤ 24 px). Log: `runtime/e8/frozen/check_render_samples.log`.
+- final_gates on the joined samples: PASS — 6935/6935
+  frames, 0 silence/black events, −14.71 LUFS, TP −1.6.
+- small_speaker_check: PASS — bed:narration REL −13.80 dB
+  (approved −13.83 ± 1.5).
+- still_preflight: PASS (validator, layout, geometry,
+  stills pack), 66 probes bound to the new hashes.
+- Joined samples SHA-256:
+  `e4ad8d2bca8370484d012d285874011fd196a64791ce25be135a37bfc725aa2b`
+- Stills pack SHA-256:
+  `6b26b39fc1a547d6480dc49614079c0068f63d231aec8b3e9c3383ded135fba5`
+  (shotlist `56b48b5a…`, pool `f26b088e…` unchanged,
+  manifest `b9507571…`, cues `ae4c1f9e…` unchanged — as bound
+  in preflight-record.json; packet copies verified
+  byte-identical to the runtime files).
+
+Note: `runtime/e8/frozen/e8-samples-review.mp4` is still the
+round-1 review encode of the previous samples file — round 2
+needs a fresh encode of the new samples file above.

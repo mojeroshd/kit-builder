@@ -516,9 +516,9 @@
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 258.15,
+      "x": 259.4,
       "y": 395.49,
-      "w": 1403.69,
+      "w": 1401.2,
       "h": 101.31
      },
      "frames": {
@@ -531,14 +531,14 @@
      "shot_id": "E8_04",
      "kind": "text",
      "role": "statement",
-     "text": "This is the story of the crash that Page answered.",
+     "text": "This is the story of the crash that page answered.",
      "fontKey": "playfair700",
      "fontSize": 58,
      "plate": true,
      "bbox": {
-      "x": 276.15,
+      "x": 277.4,
       "y": 407.49,
-      "w": 1367.69,
+      "w": 1365.2,
       "h": 77.31
      },
      "frames": {
@@ -546,7 +546,7 @@
       "to": 152
      },
      "lines": [
-      "This is the story of the crash that Page answered."
+      "This is the story of the crash that page answered."
      ],
      "align": "center",
      "zone": "center",
@@ -585,7 +585,7 @@
        "at": 1.567
       },
       {
-       "text": "Page",
+       "text": "page",
        "at": 1.767
       },
       {
@@ -2833,7 +2833,7 @@
      "frosted": true,
      "bbox": {
       "x": 166.74,
-      "y": 395.49,
+      "y": 654.69,
       "w": 1586.51,
       "h": 101.31
      },
@@ -2853,7 +2853,7 @@
      "plate": true,
      "bbox": {
       "x": 184.74,
-      "y": 407.49,
+      "y": 666.69,
       "w": 1550.51,
       "h": 77.31
      },
@@ -2865,7 +2865,7 @@
       "THE SINKING FUND: A STANDING BUYER OF BONDS."
      ],
      "align": "center",
-     "zone": "center",
+     "zone": "lower",
      "lineIndex": 0,
      "wordTimes": [
       {
@@ -2910,7 +2910,7 @@
      "frosted": true,
      "bbox": {
       "x": 322.89,
-      "y": 496.8,
+      "y": 756,
       "w": 1274.22,
       "h": 101.31
      },
@@ -2930,7 +2930,7 @@
      "plate": true,
      "bbox": {
       "x": 340.89,
-      "y": 508.8,
+      "y": 768,
       "w": 1238.22,
       "h": 77.31
      },
@@ -2942,7 +2942,7 @@
       "FIVE COMMISSIONERS HELD THE PURSE."
      ],
      "align": "center",
-     "zone": "center",
+     "zone": "lower",
      "lineIndex": 1,
      "wordTimes": [
       {
@@ -6561,7 +6561,7 @@
        {
         "text": "110",
         "x": 99.36,
-        "y": 525.63,
+        "y": 526.13,
         "w": 46.66,
         "fontKey": "garamond700",
         "size": 28,
@@ -6572,7 +6572,7 @@
        {
         "text": "126",
         "x": 1218.88,
-        "y": 197.67,
+        "y": 198.17,
         "w": 46.66,
         "fontKey": "garamond700",
         "size": 28,
@@ -6583,7 +6583,7 @@
        {
         "text": "95",
         "x": 1789.53,
-        "y": 833.1,
+        "y": 829.1,
         "w": 31.11,
         "fontKey": "garamond700",
         "size": 28,
@@ -7146,9 +7146,9 @@
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 618.01,
+      "x": 624.22,
       "y": 496.8,
-      "w": 683.98,
+      "w": 671.55,
       "h": 101.31
      },
      "frames": {
@@ -7161,14 +7161,14 @@
      "shot_id": "E8_38",
      "kind": "text",
      "role": "statement",
-     "text": "PAINFUL TO REPEAT.'",
+     "text": "PAINFUL TO DETAIL.'",
      "fontKey": "playfair700",
      "fontSize": 58,
      "plate": true,
      "bbox": {
-      "x": 636.01,
+      "x": 642.22,
       "y": 508.8,
-      "w": 647.98,
+      "w": 635.55,
       "h": 77.31
      },
      "frames": {
@@ -7176,7 +7176,7 @@
       "to": 312
      },
      "lines": [
-      "PAINFUL TO REPEAT.'"
+      "PAINFUL TO DETAIL.'"
      ],
      "align": "center",
      "zone": "center",
@@ -7191,7 +7191,7 @@
        "at": 8.473
       },
       {
-       "text": "REPEAT.'",
+       "text": "DETAIL.'",
        "at": 8.473
       }
      ]
@@ -8661,7 +8661,7 @@
      "frosted": true,
      "bbox": {
       "x": 194.76,
-      "y": 395.49,
+      "y": 654.69,
       "w": 1530.49,
       "h": 101.31
      },
@@ -8681,7 +8681,7 @@
      "plate": true,
      "bbox": {
       "x": 212.76,
-      "y": 407.49,
+      "y": 666.69,
       "w": 1494.49,
       "h": 77.31
      },
@@ -8693,7 +8693,7 @@
       "JEFFERSON SIGNED THE REPORT. HE HAD VOTED"
      ],
      "align": "center",
-     "zone": "center",
+     "zone": "lower",
      "lineIndex": 0,
      "wordTimes": [
       {
@@ -8734,7 +8734,7 @@
      "frosted": true,
      "bbox": {
       "x": 538.45,
-      "y": 496.8,
+      "y": 756,
       "w": 843.11,
       "h": 101.31
      },
@@ -8754,7 +8754,7 @@
      "plate": true,
      "bbox": {
       "x": 556.45,
-      "y": 508.8,
+      "y": 768,
       "w": 807.11,
       "h": 77.31
      },
@@ -8766,7 +8766,7 @@
       "AGAINST THE PURCHASES."
      ],
      "align": "center",
-     "zone": "center",
+     "zone": "lower",
      "lineIndex": 1,
      "wordTimes": [
       {
@@ -12091,6 +12091,7 @@
      "fontKey": "garamond700",
      "fontSize": 30,
      "plate": false,
+     "letterSpacing": 6,
      "bbox": {
       "x": 905.99,
       "y": 416.15,

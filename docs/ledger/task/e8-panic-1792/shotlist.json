@@ -142,7 +142,7 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "This is the story of the crash that Page answered. America's first.",
+     "text": "This is the story of the crash that page answered. America's first.",
      "words": [
       {
        "text": "This",
@@ -177,7 +177,7 @@
        "at": 1.567
       },
       {
-       "text": "Page",
+       "text": "page",
        "at": 1.767
       },
       {
@@ -657,7 +657,7 @@
        "at": 6.37
       }
      ],
-     "zone": "center",
+     "zone": "lower",
      "reveal": [
       0.05,
       0.9
@@ -1717,14 +1717,14 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "MACOMB FELL BESIDE HIM. 'TOO LONG AND TOO PAINFUL TO REPEAT.'",
+     "text": "MACOMB FELL BESIDE HIM. 'TOO LONG AND TOO PAINFUL TO DETAIL.'",
      "groups": [
       {
        "text": "MACOMB FELL BESIDE HIM.",
        "at": 0.0
       },
       {
-       "text": "'TOO LONG AND TOO PAINFUL TO REPEAT.'",
+       "text": "'TOO LONG AND TOO PAINFUL TO DETAIL.'",
        "at": 8.473
       }
      ],
@@ -2145,7 +2145,7 @@
        "at": 0.826
       }
      ],
-     "zone": "center",
+     "zone": "lower",
      "reveal": [
       0.05,
       0.9

@@ -1,8 +1,8 @@
 {
  "tool": "build_stills_pack.py",
  "inputs": {
-  "manifest_sha256": "1e2bc434f013ccdd4da9e53e57734f0b177eee40f19928f038f1c33b147041e7",
-  "shotlist_sha256": "6fe518731e6fe7a637c5b57eed8c42820efb5484425c61759c39af83dcc24d8f"
+  "manifest_sha256": "b95075710f097ce3238eff2dcf7638354816b08ab0d8e19c9012dbb023560bd2",
+  "shotlist_sha256": "56b48b5ab0bc3f6750247b9188e6bb220a9253d64fa3f3f5332b9bb6a68c1aa2"
  },
  "shots": 66,
  "shots_detail": [
@@ -741,11 +741,11 @@
   },
   {
    "file": "sheet-01.jpg",
-   "sha256": "2512e965639d452c05bb0f460a9288050448b5cf2a6f635b3349c19457372c6b"
+   "sha256": "c65f44af4f5d37f79e6d0310e070749b4204e7d44005b6fd24270e22ba9d88b6"
   },
   {
    "file": "sheet-02.jpg",
-   "sha256": "cb4824fa0a8a4e94815877a33d2048e99f9c9eee2e8dac0dde19d1c803a3d770"
+   "sha256": "5316cbff278f336ed43681ba557a153b6d93305fa9817b52f45ff6cbfc3d8a31"
   },
   {
    "file": "sheet-03.jpg",
@@ -753,7 +753,7 @@
   },
   {
    "file": "sheet-04.jpg",
-   "sha256": "8aff9677de2e46a772ed667530946d59b50ae5838050f46eca3fec56dfac58e2"
+   "sha256": "af8b3b4f03e4941213324ce195f852cd24636e3003b70916b314d61eb89e89eb"
   },
   {
    "file": "sheet-05.jpg",
@@ -781,11 +781,11 @@
   },
   {
    "file": "sheet-11.jpg",
-   "sha256": "5e20276ce5dee63203e4eee0bd552599dd0aa71413d26cd14ec6ec418b859740"
+   "sha256": "663a115fce3bd025b997b6b2b496f90cab833841e25f8311d0468a171402291f"
   },
   {
    "file": "sheet-12.jpg",
-   "sha256": "d2d5a09e574742b0e15d49b967e34088d957d9516dd450022ee21bb85b42a9e5"
+   "sha256": "f58a849cc9b9be9ddb8954c91539c9534694e816602c9b0b75ea7cdc8b5ed9bc"
   },
   {
    "file": "sheet-13.jpg",
@@ -797,7 +797,7 @@
   },
   {
    "file": "sheet-15.jpg",
-   "sha256": "656ae2acd46aa4d25fb8851e2feec857c9ae0027b33d5fea695862172ed48019"
+   "sha256": "93e57a4073987b6dfa771d338a039a6738421f125ccf1666fa77e7c15513a5f4"
   },
   {
    "file": "sheet-16.jpg",
@@ -821,7 +821,7 @@
   },
   {
    "file": "sheet-21.jpg",
-   "sha256": "3fc9a0dc66d864fc24cb2881cd0bc63de977ee28d85ecc0410df06655dd1a57c"
+   "sha256": "cced72c2a3d67555225dc20ed423d20f4671460f687c6bcd3a0daaa25941c96a"
   }
  ],
  "questions_file": "questions.json",
