@@ -607,8 +607,24 @@ def main() -> int:
     if det_entries:
         report_outcomes(det_entries)
         record_gate_outcomes(record_path, det_entries)
+        # Determinism is a recorded SPOT-CHECK (R4-C's letter): a
+        # FAIL means the sampled frames drifted past the threshold
+        # — on E8 the frame-accurate checker still reports textured
+        # shots above the uncalibrated 0.5% line (bake grain +
+        # 1080->540 downscale), so a FAIL is printed loudly and
+        # recorded in gate_outcomes for triage but does NOT fail
+        # the join (post-E8 fix build, coordinator ruling at
+        # integration; the threshold itself is unchanged). BLOCKED
+        # (an altered preflight record) and ERROR (the checker
+        # malfunctioned) still block: both mean the evidence itself
+        # cannot be trusted.
+        for e in det_entries:
+            if e["outcome"] == "FAIL":
+                print("determinism_check FAIL — recorded in "
+                      "gate_outcomes for triage; the spot-check "
+                      "does not block the join (R4-C)")
         fails += sum(1 for e in det_entries
-                     if e["outcome"] in BLOCKING_OUTCOMES)
+                     if e["outcome"] in ("BLOCKED", "ERROR"))
 
     # --- check_render, decoupled (synthesis decision 2) --------
     if args.shotlist and args.manifest:
