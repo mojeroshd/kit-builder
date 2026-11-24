@@ -1,9 +1,10 @@
 # Episode 8 plan — The Panic of 1792
 
 Run key: `e8-panic-1792` · Text-stage packet, branch `task/e8-1792-text`.
-Status: text packet built 2026-11-24. The topic stage is recorded in
-`episode-state.json`; comparison and text_lock are **not** sealed — the
-coordinator records them after independent review and شورا.
+Status: **TEXT LOCKED 2026-11-24** on the شورا's decision
+(`shora-text-lock.md`), under the owner's standing delegation of 2026-11-23.
+Topic, comparison and text_lock stages are all recorded in
+`episode-state.json`.
 
 ## Topic record
 
@@ -37,19 +38,19 @@ person by person, with unknowns marked unknown.
 2. The Rescue Was Invented in 1792: Hamilton and the First Wall Street Crash
 3. Twenty-Four Brokers Signed One Page: How the Panic of 1792 Built Wall Street
 
-## Section map (locked 8-section format; draft as written)
+## Section map (locked 8-section format; locked text as sealed)
 
 | Beat | Section | Sentences | Words | Share | Target (flex ±5) |
 |---|---|---|---|---|---|
-| B1 | The Exhibit | E8_001–E8_005 | 84 | 5.1% | 6% (1–11) |
-| B2 | The Question | E8_006–E8_008 | 67 | 4.0% | 5% (0–10) |
-| B3 | The Rules | E8_009–E8_018 | 182 | 11.0% | 12% (7–17) |
-| B4 | The Machine | E8_019–E8_034 | 340 | 20.5% | 22% (17–27) |
-| B5 | The Warning | E8_035–E8_041 | 176 | 10.6% | 10% (5–15) |
-| B6 | The Break | E8_042–E8_054 | 309 | 18.6% | 15% (10–20) |
-| B7 | The Ledger | E8_055–E8_070 | 309 | 18.6% | 20% (15–25) |
-| B8 | The Echo | E8_071–E8_079 | 193 | 11.6% | 10% (5–15) |
-| | **Total** | **79 sentences, 11 paragraphs** | **1,660** | 100% | ~1,500 (1,450–1,650) |
+| B1 | The Exhibit | E8_001–E8_005 | 84 | 4.9% | 6% (1–11) |
+| B2 | The Question | E8_006–E8_008 | 67 | 3.9% | 5% (0–10) |
+| B3 | The Rules | E8_009–E8_018 | 183 | 10.6% | 12% (7–17) |
+| B4 | The Machine | E8_019–E8_034 | 358 | 20.8% | 22% (17–27) |
+| B5 | The Warning | E8_035–E8_041 | 191 | 11.1% | 10% (5–15) |
+| B6 | The Break | E8_042–E8_054 | 320 | 18.6% | 15% (10–20) |
+| B7 | The Ledger | E8_055–E8_070 | 327 | 19.0% | 20% (15–25) |
+| B8 | The Echo | E8_071–E8_079 | 195 | 11.3% | 10% (5–15) |
+| | **Total** | **79 sentences, 11 paragraphs** | **1,725** | 100% | ~1,500 target; locked at 1,725 (≈11.5 min at 150 wpm) — the growth over the draft band is the review + شورا clarifications, no padding (X4) |
 
 Every share is inside the ±5-point flex; no section is skipped; **no waiver is
 proposed**. The Ledger names who paid (the public, $243,000 — at a discount),
@@ -61,9 +62,9 @@ away clean (Hamilton; the banks — not one failed).
 
 ## Packet contents
 
-- `narration.md` — the draft narration (79 sentences, every sentence bound in
-  the claim ledger; verbatim quotations verified as exact substrings of the
-  source captures, X5).
+- `narration.md` — the **locked** narration (79 sentences, every sentence
+  bound in the claim ledger; verbatim quotations verified as exact
+  substrings of the source captures, X5 — 17 fragments).
 - `claim-ledger.csv` — 56 claims (C01–C56), 93 claim×sentence binding rows.
 - `source-map.md` — S1–S8, capture hashes, the seven recorded source
   disagreements with the packet's chosen basis, and the considered-and-dropped
@@ -77,11 +78,16 @@ away clean (Hamilton; the banks — not one failed).
   2 blocking, 12 advisory).
 - `review-response.md` — the fix round's disposition of every review
   watch item, applied or not, with reasons.
-- `episode-state.json` — topic stage recorded only (see below).
+- `shora-text-lock.md` — the شورا record: coordinator's proposal, the three
+  external positions (all LOCK WITH SMALL CHANGES), and the synthesis.
+- `shora-response.md` — the شورا fix round: capture evidence for the five
+  verified questions, every adopted item's final wording, re-verification.
+- `episode-state.json` — topic, comparison and text_lock stages recorded
+  (see below).
 
 ## Stage status
 
 - **Topic: recorded** (T1–T4 attested from this packet — see self-check.md).
-- **Comparison: built, not sealed.** The coordinator records it after review.
-- **Text lock: NOT locked.** The narration is a draft for the coordinator's
-  independent story-craft review and شورا, per the standing delegation.
+- **Comparison: recorded** (M1–M3 attested from comparison.md).
+- **Text lock: recorded** (X1–X6 attested; narration LOCKED 2026-11-24 on
+  the شورا's decision, per the standing delegation).
