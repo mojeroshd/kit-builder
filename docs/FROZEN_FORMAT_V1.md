@@ -2008,3 +2008,79 @@ sync, asset drift — never a creative difference (the E7 SegD
 fallback-font class). Tests:
 `tools/preflight_negative_tests.py` (preflight, both
 refusals, determinism match + tamper).
+
+## Library v2.3 — the E8 escape fix round (2026-11-24)
+
+E8's first cold reviews (D13 video + D14 stills on the
+samples, 2026-11-24) caught three template defects that every
+pre-render layer had passed; the coordinator frame-verified
+all three on the delivered stills. Each was the same class —
+layout and the renderer keeping separate copies of one
+rendering fact — in a different costume. Library version
+2.2 → 2.3 (`src/limits.json`, `src/contracts.json`). E8 was
+qualification episode 1 of the stable definition; the escape
+revokes it — the count restarts from the next episode under
+v2.3 (docs/DECISIONS.md, 2026-11-24). All three fixes landed
+behind red-first repros in `tools/v23_negative_tests.py`
+(7 expectations fail on v2.2, all pass on v2.3).
+
+**L1 — letter-spaced fitted text clips (EndCard kicker).**
+Layout priced the kicker's letterSpacing as 6·s into its box;
+the renderer applied a hardcoded 6 px. At 1080 the two agree;
+at the 960×540 sample scale the rendered "NEXT" ran wider
+than its box and `overflow: hidden` cut the T to a tick
+(E8_66). The E7_47 credit had the same bug and was fixed by
+recording the spacing on the element — the kicker site was
+missed then. Fix: layout records `letterSpacing: 6·s` on the
+kicker element and the renderer reads it back, the credit
+shape exactly. Audit of every other spaced fitted element
+(credit 0.6·s recorded ✓; caption, MapShot label, NumberCard
+label, QuoteCard attribution): each renderer's spacing
+derives from the FITTED font size while layout priced the
+NOMINAL size, so renderer ≤ layout — the safe direction; the
+kicker was the only inverted site.
+
+**L2 — NumberCard count formatting loses declared
+precision.** The renderer formatted counts with
+`Math.round` + `toLocaleString`, and layout's anchored-path
+check carried a second copy of the same rounding: a card
+declaring "$64.5M" HELD "$65M" (E8_09), and an anchored
+decimal card could not be laid out at all (layout's own check
+threw "last anchor formats to $65M"). Fix: ONE formatter in
+`src/layout.mjs` (`countDecimals` / `formatCountValue` /
+`formatDeclaredCount`), decimals derived from the declared
+text, imported by the renderer for both the free-count and
+anchored paths and used by layout's anchored check; layout
+additionally fails closed when a free count's held string
+would differ from `props.value.text`, or when a counting
+text carries no number. The invariant — for every counting
+card, the formatted final string equals the declared text —
+is exercised by the golden props, the edge grid (new
+`decimal-count` and `decimal-anchored` cases) and the v2.3
+suite.
+
+**L3 — LineChart point labels collide with markers.** The
+v2.2 placement set a callout exactly 10·s above its point;
+the travelling dot parks on the final point as an r=10 ring
+(the renderer draws absolute px), so the final point's
+clearance was exactly zero and "95" sat inside the ring
+(E8_35). Fix: edge-aware placement in `buildLineChart` —
+candidates above, below, then beside (outward), each valid
+only fully inside the plot and clearing the point's disc
+(ring r=10 on the last point, marker r=5.5 elsewhere) by
+4 px; no valid candidate fails closed. Regular points keep
+their v2.2 positions (needed gap 9.5 < the old 10); the last
+point's callout gains the missing 4 px. New edge-grid case:
+`extreme-ends` (first point the series max, last point the
+series min). Grid: 64 → 67 cases, tier 1 67/67.
+
+**Goldens.** Re-rendered under v2.3: 17/18 pixel-identical
+— including G-EndCard (the recorded spacing equals the old
+constant at the 1080 golden scale) and G-NumberCard (integer
+text formats identically through the shared formatter).
+G-LineChart regenerated: 0.082% of pixels changed (its three
+callouts moved by the placement fix); registry hash updated,
+`kit_commit` records the rendering commit. Suites: all nine
+pre-existing negative suites PASS, the v2.3 suite PASS, edge
+grid tier 1 67/67 + self-test PASS, pre-push set 123 tests
+OK. STAGE_RULES.md and episode_state.py untouched.
