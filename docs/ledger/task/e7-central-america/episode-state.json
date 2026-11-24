@@ -25,6 +25,44 @@
       "sealed_on": "2026-11-23",
       "sha256": "6f554e4c299105f976d8fb7acef4ad613e8a995d5c49f5cb00e0631c7bde6eaf"
     },
+    "final_package": {
+      "artifact": "final-package-record.json",
+      "attestations": [
+        {
+          "rule": "P1",
+          "status": "done"
+        },
+        {
+          "rule": "P2",
+          "status": "done"
+        },
+        {
+          "rule": "P3",
+          "status": "done"
+        },
+        {
+          "rule": "P4",
+          "status": "done"
+        },
+        {
+          "rule": "P5",
+          "status": "done"
+        },
+        {
+          "rule": "P6",
+          "status": "done"
+        },
+        {
+          "rule": "P7",
+          "status": "done"
+        }
+      ],
+      "date": "2026-11-24",
+      "prev_digest": "dd5c4fcee43562e3ac1a502f4385a20fe7146a59d9bf0747d798b651fc376ef5",
+      "recorded_by": "Agent (coordinator)",
+      "sealed_on": "2026-11-24",
+      "sha256": "f3ad7298079386ae9ef10e60b2346740ab3a5061fff58c603343b4be79d8d6ba"
+    },
     "full_render": {
       "artifact": "full-render-record.json",
       "attestations": [
@@ -319,5 +357,5 @@
       "sha256": "ca9ccf67997631101f04df89699ebfd69a628fa3cd1278640d958bb6e385ef68"
     }
   },
-  "state_sha256": "434cbe5be8547b3cb0d69ca4e9fca20e43e8b697b2f011a989fbf118f3bd5e64"
+  "state_sha256": "e8587d33f7ed51db8f8d4045bb7e52310dd2272a15ff93bf148a5666238b9f7c"
 }
