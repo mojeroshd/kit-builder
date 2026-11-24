@@ -1746,6 +1746,78 @@ def _quote_errors(base, entry):
             for q in missing]
 
 
+def _byte_source_errors(base, stage, entry):
+    """Byte-source verification boundary (R5-#5).
+
+    Honest boundary, stated plainly: the gate does NO network
+    I/O. When a byte_source names a LOCAL path (``local_path``
+    or ``path``), or its named release asset is already present
+    beside the record, those bytes are hashed against the
+    entry here. When it names only a remote release whose bytes
+    are not present locally, the entry is reported by status()
+    as 'in-release' and is UNVERIFIED IN THIS RUN — fetching is
+    the caller's job, never the gate's.
+    """
+    src = entry.get('byte_source') if isinstance(entry, dict) else None
+    if not isinstance(src, dict):
+        return []
+    candidates = []
+    for key in ('local_path', 'path'):
+        if isinstance(src.get(key), str):
+            candidates.append(Path(base) / src[key])
+    if isinstance(src.get('asset'), str):
+        candidates.append(Path(base) / src['asset'])
+    errors = []
+    for cand in candidates:
+        if cand.is_file() \
+                and _digest(cand.read_bytes()) != entry.get('sha256'):
+            errors.append(
+                "stage '" + stage + "' byte_source bytes at " +
+                str(cand) + ' do not match the recorded SHA-256 — '
+                'the sealed bytes are not the bytes the source '
+                'names (R5-#5)')
+    return errors
+
+
+def _all_artifacts_errors(record, base):
+    """Recursive re-hash (R4-F): EVERY recorded stage's artifact
+    is re-hashed, not only the stage under check — a tampered
+    early artifact invalidates the chain's later seals. An
+    absent artifact with a recorded byte_source is the
+    in-release case, not an integrity failure; its locally
+    present bytes are still hash-checked (_byte_source_errors).
+    """
+    errors = []
+    stages = record.get('stages', {})
+    if not isinstance(stages, dict):
+        return errors
+    for stage in STAGES:
+        entry = stages.get(stage)
+        if not isinstance(entry, dict):
+            continue
+        errors.extend(_byte_source_errors(base, stage, entry))
+        try:
+            p = _artifact_path(base, entry.get('artifact'))
+        except (ValueError, TypeError):
+            errors.append("stage '" + stage + "' artifact path is "
+                          'invalid: ' + str(entry.get('artifact')))
+            continue
+        if not p.is_file():
+            if not isinstance(entry.get('byte_source'), dict):
+                errors.append(
+                    "stage '" + stage + "' artifact is missing: " +
+                    str(p) + ' — every recorded stage is re-hashed '
+                    'at verify time (R4-F)')
+            continue
+        if _digest(p.read_bytes()) != entry.get('sha256'):
+            errors.append(
+                "stage '" + stage + "' artifact has changed since "
+                'it was recorded (SHA-256 mismatch): ' + str(p) +
+                ' — every recorded stage is re-hashed at verify '
+                'time (R4-F)')
+    return errors
+
+
 def verify_stage(path, stage):
     """Raise ValueError unless `stage` is recorded, intact and rule-clean."""
     if stage not in STAGES:
@@ -1765,6 +1837,7 @@ def verify_stage(path, stage):
             _byte_source_note(entry))
     errors = stage_rule_errors(record, stage, entry, base=base,
                                record_path=path)
+    errors.extend(_all_artifacts_errors(record, base))
     errors.extend(_chain_errors(record))
     errors.extend(_date_errors(record))
     errors.extend(_git_seal_errors(record, path))
@@ -1800,7 +1873,19 @@ def status(path):
         elif not stage_valid(record, base, stage):
             out[stage] = 'STALE'
         elif bound:
-            out[stage] = 'recorded'
+            # Rule-cleanliness (R5-#11): 'recorded' means the
+            # entry is intact AND hard-rule clean; a rule-dirty
+            # entry reports a distinct blocked state naming the
+            # failing rules, never a plain 'recorded'.
+            errs = stage_rule_errors(record, stage, entry,
+                                     base=base, record_path=path)
+            if not errs:
+                out[stage] = 'recorded'
+            else:
+                named = sorted(set(re.findall(
+                    r'\b([A-Z]\d{1,2})\b', ' '.join(errs))))
+                out[stage] = ('blocked: ' + ', '.join(named)
+                              if named else 'blocked')
         else:
             out[stage] = 'legacy-recorded'
     return out
@@ -1857,6 +1942,11 @@ def verify_previous(path, transition):
         raise ValueError(
             "Stage gate: cannot run " + transition + ' - ' +
             '; '.join(seals))
+    integrity = _all_artifacts_errors(record, base)
+    if integrity:
+        raise ValueError(
+            "Stage gate: cannot run " + transition + ' - ' +
+            '; '.join(integrity))
     return prev
 
 
@@ -1876,6 +1966,17 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
     art = _artifact_path(base, artifact)
     if not art.is_file():
         raise ValueError('Stage artifact missing: ' + str(art))
+    if path.exists():
+        # Recording runs the integrity scan over every already
+        # recorded stage (R4-F, record-side): a tampered earlier
+        # artifact blocks new seals over it.
+        integrity = [e for e in _all_artifacts_errors(record, base)
+                     if not e.startswith("stage '" + stage + "'")]
+        if integrity:
+            raise ValueError(
+                "Cannot record stage '" + stage + "': the record's "
+                'earlier stages fail the integrity scan: ' +
+                '; '.join(integrity))
     prev = PREVIOUS.get(stage)
     prev_entry = record.get('stages', {}).get(prev) if prev else None
     if prev:
