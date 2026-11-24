@@ -1370,7 +1370,7 @@ class X5Repair(EpisodeStateFixture):
     def test_real_quotation_in_lowercase_named_corpus_passes(self):
         quote = 'I am now secure from my enemies and I defy the world'
         entry = self.packet(
-            'He wrote: "' + quote + '." The next day came.\n',
+            'He wrote: "' + quote + '". The next day came.\n',
             {'claim-ledger.csv': 'id,text\nC1,"' + quote + '"\n',
              'research-brief.md': 'brief\n'})
         self.assertEqual(E._quote_errors(self.dir, entry), [])
