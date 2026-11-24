@@ -23,6 +23,16 @@ goes red->green this way; hardening (a) — the font-load gate —
 is the browser-layer half of the E7_32 "153" case, whose grid
 form is EG-NumberCard-short-153.
 
+Post-E8 fix build (R6-F10): a case scored expect-reject carries
+data outside a fail condition's bound (a MapShot path point
+outside the unit square + contract margin): tier 1 requires
+the validator to reject it naming the point AND geometry_check
+to reject the real bbox resolved from the points, while the
+layout itself still builds (the data is representable — the
+gates are what reject it). --self-test gains the matching
+mutation: the in-square MapShot case's point is pushed out of
+the square and both layers must reject the mutated case.
+
 Tier 2 (--host): render one still per case through a host
 project (the goldens mechanism: data.json goldens + the
 library synced in), asserting every still exists and is not
@@ -124,6 +134,44 @@ def tier1(work: Path, grid, assets: Path, label="grid"):
         r = run([sys.executable, VALIDATOR, "--shotlist",
                  d / "shotlist.json", "--pool", d / "pool.json",
                  "--cues", d / "cues.json", "--assets-dir", assets])
+        if case.get("expect") == "expect-reject":
+            # Scored expect-reject (post-E8 fix build, R6-F10):
+            # the validator must reject the data naming the
+            # bound it broke, and geometry_check must reject the
+            # real bbox resolved from the points. The layout
+            # still builds — the gates reject, not the engine.
+            out = r.stdout + r.stderr
+            if r.returncode == 0:
+                fails.append("validator: expected a rejection of "
+                             "the out-of-envelope data, validator "
+                             "PASSED")
+            elif "path point" not in out:
+                fails.append("validator: rejected, but not naming "
+                             "the path point: " + out[-400:])
+            r = run(["node", MANIFEST, d / "shotlist.json",
+                     d / "manifest.json"])
+            if r.returncode != 0:
+                fails.append("layout: expect-reject data must "
+                             "still build: "
+                             + (r.stdout + r.stderr)[-400:])
+            r = run(["node", GEOMETRY, d / "shotlist.json",
+                     "--assets-dir", assets])
+            out = r.stdout + r.stderr
+            if r.returncode == 0:
+                fails.append("geometry: expected a rejection of "
+                             "the path's real bbox, geometry "
+                             "PASSED")
+            elif "real bbox" not in out:
+                fails.append("geometry: rejected, but not naming "
+                             "the real bbox: " + out[-400:])
+            if fails:
+                ok = False
+                print(f"[{label}] FAIL {cid} ({case['dimension']})")
+                for f in fails:
+                    print("   ", f.replace("\n", "\n    "))
+            else:
+                npass += 1
+            continue
         if r.returncode != 0:
             fails.append("validator: " + (r.stdout + r.stderr)[-400:])
         r = run(["node", MANIFEST, d / "shotlist.json",
@@ -202,10 +250,12 @@ def tier2(host: Path, grid, work: Path, stills_out: Path):
     goldens = []
     img_dir = proj / "public" / "img"
     img_dir.mkdir(parents=True, exist_ok=True)
-    # reject-clean cases are designed to throw at layout; the
+    # reject-clean cases are designed to throw at layout and
+    # expect-reject cases are designed to fail the gates; the
     # stills tier renders only the cases expected to pass.
     renderable = [c for c in grid["cases"]
-                  if c.get("expect") != "reject-clean"]
+                  if c.get("expect") not in ("reject-clean",
+                                             "expect-reject")]
     for case in renderable:
         shot = {k: v for k, v in case["shot"].items()}
         goldens.append({"id": case["case_id"], "shot": shot})
@@ -249,7 +299,26 @@ def self_test(work: Path, grid, assets: Path):
     red = r.returncode != 0 and "focal" in (r.stdout + r.stderr)
     print(f"[self-test] focal removed -> validator "
           f"{'REJECTS (red)' if red else 'PASSES — SELF-TEST FAIL'}")
-    return red
+    # R6-F10 mutation (post-E8 fix build): push the in-square
+    # MapShot case's last path point out of the unit square;
+    # the validator must reject it naming the point and
+    # geometry_check must reject the real bbox from the points.
+    d2 = work / "cases" / "EG-MapShot-path-in-square"
+    sl2 = json.loads((d2 / "shotlist.json").read_text())
+    sl2["shots"][0]["props"]["path"]["points"][-1] = [1.15, 0.4]
+    bad2 = work / "grid-shotlist-pathout.json"
+    bad2.write_text(json.dumps(sl2, indent=1))
+    r = run([sys.executable, VALIDATOR, "--shotlist", bad2,
+             "--pool", d2 / "pool.json", "--cues",
+             d2 / "cues.json", "--assets-dir", assets])
+    red2 = r.returncode != 0 and "path point" in (r.stdout + r.stderr)
+    print(f"[self-test] path point pushed out of square -> validator "
+          f"{'REJECTS (red)' if red2 else 'PASSES — SELF-TEST FAIL'}")
+    r = run(["node", GEOMETRY, bad2, "--assets-dir", assets])
+    red3 = r.returncode != 0 and "real bbox" in (r.stdout + r.stderr)
+    print(f"[self-test] path point pushed out of square -> geometry "
+          f"{'REJECTS (red)' if red3 else 'PASSES — SELF-TEST FAIL'}")
+    return red and red2 and red3
 
 
 def main() -> int:

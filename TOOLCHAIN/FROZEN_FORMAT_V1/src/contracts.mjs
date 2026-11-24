@@ -88,7 +88,9 @@ export const CONTRACTS = {
     "focal_required": false,
     "required": true
    },
-   "required_props": []
+   "required_props": [],
+   "path_points_margin": 0.0,
+   "path_note": "props.path.points are map-space coordinates in the unit square; the validator rejects any point outside the square extended by path_points_margin, and geometry_check resolves the path element's real bbox from its points against the same bound (post-E8 fix build, R6-F10; survey 2026-11-24: every stored episode point - E1 B8_C2, E7_13/E7_18, E8_03/E8_52, golden G-MapShot - lies inside [0.03,0.938]x[0.175,0.955], so the margin is 0: no stored data needs headroom)"
   },
   "MoneyFlow": {
    "asset": {

@@ -117,6 +117,8 @@ add('DocPage', 'band-wide', 'highlight band hugging the page edges', (p) => { p.
 add('MapShot', 'base', 'golden base, unmutated', () => {});
 add('MapShot', 'label-max', 'label at max_chars in spaced widest glyphs — single-line field, width-bound envelope: expect a clean fail-closed layout rejection', (p) => { p.label.text = wspaced(L('MapShot').label_max_chars); }, 1.6, 'reject-clean');
 add('MapShot', 'label-prose', 'label at max_chars in realistic sentence-case prose (passes)', (p) => { p.label.text = 'Washington and the banks of Michigan in March'; });
+add('MapShot', 'path-in-square', 'path points inside the unit square, one point on the corner edge (passes)', (p) => { p.path = { points: [[0.05, 0.95], [0.5, 0.5], [1.0, 0.0]], reveal: [0, 1], out: 6 }; });
+add('MapShot', 'path-out', 'path point outside the unit square (x=1.15, margin 0) — expect-reject: the validator rejects the point and geometry_check rejects the real bbox resolved from the points (post-E8 fix build, R6-F10)', (p) => { p.path = { points: [[0.2, 0.8], [1.15, 0.4]], reveal: [0, 1], out: 6 }; }, 1.6, 'expect-reject');
 
 // --- numbers: shortest strings and widest counts ---
 add('NumberCard', 'base', 'golden base, unmutated', () => {});
