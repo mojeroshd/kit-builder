@@ -42,6 +42,13 @@ def regenerate() -> None:
     if (SRC / "font-metrics.mjs").read_text() != want:
         (SRC / "font-metrics.mjs").write_text(want)
         print("regenerated font-metrics.mjs from font-metrics.json")
+    contracts = json.loads((SRC / "contracts.json").read_text())
+    want = ("// GENERATED from contracts.json by tools/sync_library.py — do not edit by hand.\n"
+            "export const CONTRACTS = " + json.dumps(contracts, indent=1) + ";\n")
+    target = SRC / "contracts.mjs"
+    if not target.exists() or target.read_text() != want:
+        target.write_text(want)
+        print("regenerated contracts.mjs from contracts.json")
 
 
 def main() -> int:

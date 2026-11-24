@@ -75,6 +75,13 @@ Root-fix build additions (2026-11-23; shora #3 Stage A, lesson L382):
     discipline itself is gated on the manifest by check_render
     section A's plate-lead gate (gates.plate_max_lead_s)
 
+Stability build additions (2026-11-24; shora #4, lesson L385):
+  * TEMPLATE CONTRACTS (src/contracts.json): required shot fields
+    and props per template, a recorded props.focal for every
+    cover-cropped photo backing, and the asset aspect envelope —
+    out-of-envelope data is rejected here, in seconds, naming the
+    template, the field, and the envelope it broke
+
 Usage:
   python3 tools/validate_shotlist.py --shotlist S.json --pool P.json \
       --cues cue-timings.json [--assets-dir DIR] [--limits src/limits.json]
@@ -295,6 +302,92 @@ def check_focal_face(v, shot_id: str, tpl: str, props: dict,
             return
 
 
+# ------------------------------------------------------------------
+# Stability build (2026-11-24; shora #4) — TEMPLATE CONTRACTS.
+# src/contracts.json declares each template's tested input
+# envelope: required shot fields, required props, and the asset
+# envelope (aspect range; a recorded focal point for cover-cropped
+# photo backings). Text/count/font envelopes stay in limits.json —
+# the contract references them, never duplicates them. Data
+# outside the envelope is rejected HERE, in seconds, naming the
+# template, the field, and the envelope it broke — instead of at
+# the full render. The focal requirement is the E7_29 class (a
+# portrait backing with no recorded focal rendered headless for
+# its whole shot); the aspect envelope is the same class in the
+# other dimension (an asset shape no golden or grid case ever
+# exercised). DocPage highlights bind to text spans: the contract
+# states it (contracts.json, DocPage.highlight_binding) and the
+# band geometry + band_none discipline above enforces the
+# machine-checkable part.
+# ------------------------------------------------------------------
+
+def check_contract_fields(v, shot: dict, sid: str, tpl: str,
+                          props: dict, contracts: dict):
+    c = (contracts.get("templates") or {}).get(tpl)
+    if c is None:
+        v.add(f"{sid}: template {tpl} declares no contract in "
+              f"src/contracts.json — an uncontracted template is "
+              f"outside the tested envelope (stability build)")
+        return
+    for f in contracts.get("shot_required_fields", []):
+        if shot.get(f) is None:
+            v.add(f"{sid}: {tpl} contract requires shot field "
+                  f"{f!r} — the tested envelope is complete data, "
+                  f"not defaults (stability build)")
+    for p in c.get("required_props", []):
+        if props.get(p) is None:
+            v.add(f"{sid}: {tpl} contract requires props.{p} — "
+                  f"the layout engine throws on its absence at "
+                  f"render time; the envelope rejects it here "
+                  f"(stability build)")
+    asset_c = c.get("asset") or {}
+    has_asset = bool(shot.get("asset_id")
+                     or (shot.get("asset") or {}).get("file"))
+    if asset_c.get("required") and not has_asset:
+        v.add(f"{sid}: {tpl} contract requires an asset "
+              f"(stability build)")
+    if has_asset and asset_c.get("focal_required") \
+            and props.get("focal") is None:
+        v.add(f"{sid}: {tpl} contract requires a recorded "
+              f"props.focal for its photo backing — a cover crop "
+              f"with no recorded focal point is outside the "
+              f"tested envelope (stability build; the E7_29 "
+              f"headless-portrait class)")
+
+
+def check_contract_aspect(v, sid: str, tpl: str, props: dict,
+                          entry: dict, contracts: dict, assets_dir):
+    c = (contracts.get("templates") or {}).get(tpl) or {}
+    asset_c = c.get("asset") or {}
+    amin, amax = asset_c.get("aspect_min"), asset_c.get("aspect_max")
+    if amin is None or amax is None or not entry:
+        return
+    aspect = None
+    source = None
+    if tpl == "DocPage" \
+            and isinstance(props.get("docAspect"), (int, float)):
+        aspect, source = float(props["docAspect"]), "props.docAspect"
+    elif entry.get("width") and entry.get("height"):
+        aspect = entry["width"] / entry["height"]
+        source = "the pool record's width/height"
+    elif assets_dir:
+        try:
+            from PIL import Image
+            with Image.open(Path(assets_dir)
+                            / entry.get("file", "")) as im:
+                aspect = im.size[0] / im.size[1]
+            source = "the asset file"
+        except Exception:
+            aspect = None  # unmeasurable here — nothing recorded
+            # to check against; the focal/face audits keep their
+            # own fail-closed read of the same file
+    if aspect is not None and not (amin <= aspect <= amax):
+        v.add(f"{sid}: {tpl} asset aspect {aspect:.3f} (from "
+              f"{source}) is outside the contract envelope "
+              f"[{amin}, {amax}] — an asset shape the edge grid "
+              f"never exercised (stability build)")
+
+
 def words(text: str) -> int:
     # a "word" for reading time contains a letter or digit (a standalone
     # dash is punctuation) — same definition as layout.mjs wordCount
@@ -373,17 +466,36 @@ def main() -> int:
     ap.add_argument("--cues", required=True)
     ap.add_argument("--assets-dir")
     ap.add_argument("--limits", default=str(Path(__file__).resolve().parent.parent / "src" / "limits.json"))
+    ap.add_argument("--contracts", default=str(Path(__file__).resolve().parent.parent / "src" / "contracts.json"))
     args = ap.parse_args()
 
     shotlist = json.loads(Path(args.shotlist).read_text())
     pool = json.loads(Path(args.pool).read_text())
     cues_doc = json.loads(Path(args.cues).read_text())
     limits = json.loads(Path(args.limits).read_text())
+    try:
+        contracts = json.loads(Path(args.contracts).read_text())
+    except (OSError, ValueError) as exc:
+        print(f"validate_shotlist: cannot read contracts "
+              f"{args.contracts}: {exc} — failing closed "
+              f"(stability build)")
+        return 1
     lim_t = limits["templates"]
     lim_g = limits["global"]
     cues = {s["id"]: s for s in cues_doc["spans"]}
     shots = shotlist.get("shots", [])
     v = Violations()
+
+    # Stability build: the contract set must cover every template
+    # the format knows — a template added to limits.json without
+    # a contract is an untested envelope by definition.
+    _contract_templates = set((contracts.get("templates") or {}))
+    if set(lim_t) - _contract_templates:
+        v.add(f"contracts: src/contracts.json declares no contract "
+              f"for template(s) "
+              f"{sorted(set(lim_t) - _contract_templates)} — every "
+              f"template in limits.json must carry a tested "
+              f"envelope (stability build)")
 
     ids = [s.get("shot_id") for s in shots]
     if len(ids) != len(set(ids)):
@@ -449,6 +561,9 @@ def main() -> int:
             continue
         dur = s["duration_s"]
         props = s.get("props") or {}
+        # Stability build: the template contract (required
+        # fields / props / focal) is checked for every shot.
+        check_contract_fields(v, s, sid, tpl, props, contracts)
         asset_id = s.get("asset_id")
         if tpl in ASSET_REQUIRED and not asset_id:
             v.add(f"{sid}: {tpl} requires an asset")
@@ -544,6 +659,8 @@ def main() -> int:
                 _cue_ids = _nar.get("cue_ids") or ([_nar["cue_id"]] if _nar.get("cue_id") else [])
                 check_asset_binding(v, sid, tpl, props, entry, _cue_ids, cues)
                 check_focal_face(v, sid, tpl, props, entry, args.assets_dir)
+                check_contract_aspect(v, sid, tpl, props, entry,
+                                      contracts, args.assets_dir)
         # Root-fix build (2026-11-23), Stage A(b): every rendered
         # string is deny-listed before any render.
         check_rendered_strings(v, sid, props)

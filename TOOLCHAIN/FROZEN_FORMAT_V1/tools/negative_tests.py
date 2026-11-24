@@ -146,6 +146,11 @@ def build_shotlist(props_by_template):
     shots = []
     templates = list(GOOD_PROPS)
     for i, tpl in enumerate(templates):
+        props = copy.deepcopy(props_by_template[tpl])
+        # Stability build: the template contracts require a
+        # recorded focal for cover-cropped photo backings —
+        # fixture data is episode data, so it carries one.
+        props.setdefault("focal", {"x": 0.5, "y": 0.5})
         shots.append({
             "shot_id": f"N-{tpl}",
             "template": tpl,
@@ -153,7 +158,7 @@ def build_shotlist(props_by_template):
             "narration": {"cue_id": f"C{i + 1:02d}"},
             "asset_id": f"A{i + 1}",
             "asset": {"file": f"a{i + 1}.jpg"},
-            "props": copy.deepcopy(props_by_template[tpl]),
+            "props": props,
         })
     return {"shots": shots}
 
@@ -236,7 +241,8 @@ def main() -> int:
                  "start": 6.0, "end": 12.0, "duration_s": 6.0,
                  "narration": {"cue_id": "X2"}, "asset_id": "A2",
                  "asset": {"file": "a2.jpg"}, "credit": "Public domain",
-                 "props": {"value": {"text": "$5,000", "count": False, "reveal": [0.0, 0.3],
+                 "props": {"focal": {"x": 0.5, "y": 0.5},
+                           "value": {"text": "$5,000", "count": False, "reveal": [0.0, 0.3],
                                      "out": 5.8,
                                      "anchors": [{"at": 0.0, "value": 0},
                                                  {"at": last_anchor_at, "value": 5000}]},
@@ -457,7 +463,8 @@ def main() -> int:
                  "start": 0.0, "end": 6.0, "duration_s": 6.0,
                  "narration": {"cue_id": "X1"}, "asset_id": "A1",
                  "asset": {"file": "a1.jpg"}, "credit": "Public domain",
-                 "props": {"card": {"title": "A BANKNOTE, SHOWN AS AN ARTIFACT",
+                 "props": {"focal": {"x": 0.5, "y": 0.5},
+                           "card": {"title": "A BANKNOTE, SHOWN AS AN ARTIFACT",
                                     "reveal": [0.3, 0.9], "out": 5.8}}},
             ]}
             if declare:
@@ -623,7 +630,8 @@ def main() -> int:
                                "start": 0.0, "end": 6.0, "duration_s": 6.0,
                                "narration": {"cue_id": "C01"}, "asset_id": "A1",
                                "asset": {"file": "a1.jpg"}, "credit": "Public domain",
-                               "props": {"statement": st}}]}
+                               "props": {"focal": {"x": 0.5, "y": 0.5},
+                                         "statement": st}}]}
 
         good_groups = [{"text": "A LEGEND", "at": 3.0},
                        {"text": "NEEDS A DATE", "at": 4.0}]
@@ -736,7 +744,8 @@ def main() -> int:
             return r.returncode, r.stdout + r.stderr
 
         def binding_shotlist(cue_id, override=None):
-            props = {"card": {"text": "A CARD", "reveal": [0.4, 1.0], "out": 5.8}}
+            props = {"focal": {"x": 0.5, "y": 0.5},
+                     "card": {"text": "A CARD", "reveal": [0.4, 1.0], "out": 5.8}}
             if override:
                 props["asset_override"] = override
             return {"shots": [{"shot_id": "R-BIND", "template": "PhotoCard",
