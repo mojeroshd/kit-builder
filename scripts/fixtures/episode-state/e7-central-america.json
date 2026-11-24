@@ -1,0 +1,361 @@
+{
+  "episode": "e7-central-america",
+  "schema": "timeledger.episode-state.v1",
+  "stage_rules": "stage-rules.v1",
+  "stages": {
+    "comparison": {
+      "artifact": "comparison.md",
+      "attestations": [
+        {
+          "rule": "M1",
+          "status": "done"
+        },
+        {
+          "rule": "M2",
+          "status": "done"
+        },
+        {
+          "rule": "M3",
+          "status": "done"
+        }
+      ],
+      "date": "2026-11-23",
+      "prev_digest": "ce12d42aaf025de4f7ef45e0d1278fd802b13fe3c649dbeadf775bde140d8b70",
+      "recorded_by": "Agent (E7 text stage)",
+      "sealed_on": "2026-11-23",
+      "sha256": "6f554e4c299105f976d8fb7acef4ad613e8a995d5c49f5cb00e0631c7bde6eaf"
+    },
+    "final_package": {
+      "artifact": "final-package-record.json",
+      "attestations": [
+        {
+          "rule": "P1",
+          "status": "done"
+        },
+        {
+          "rule": "P2",
+          "status": "done"
+        },
+        {
+          "rule": "P3",
+          "status": "done"
+        },
+        {
+          "rule": "P4",
+          "status": "done"
+        },
+        {
+          "rule": "P5",
+          "status": "done"
+        },
+        {
+          "rule": "P6",
+          "status": "done"
+        },
+        {
+          "rule": "P7",
+          "status": "done"
+        }
+      ],
+      "date": "2026-11-24",
+      "prev_digest": "dd5c4fcee43562e3ac1a502f4385a20fe7146a59d9bf0747d798b651fc376ef5",
+      "recorded_by": "Agent (coordinator)",
+      "sealed_on": "2026-11-24",
+      "sha256": "f3ad7298079386ae9ef10e60b2346740ab3a5061fff58c603343b4be79d8d6ba"
+    },
+    "full_render": {
+      "artifact": "full-render-record.json",
+      "attestations": [
+        {
+          "rule": "F1",
+          "status": "done"
+        },
+        {
+          "rule": "F2",
+          "status": "done"
+        },
+        {
+          "rule": "F3",
+          "status": "done"
+        },
+        {
+          "rule": "F4",
+          "status": "done"
+        },
+        {
+          "rule": "F5",
+          "status": "done"
+        },
+        {
+          "rule": "F6",
+          "status": "done"
+        }
+      ],
+      "byte_source": {
+        "asset": "e7-full.mp4",
+        "repo": "mojeroshd/Studio",
+        "tag": "test-e7-full-candidate-20261124-01"
+      },
+      "cold_review": {
+        "file_sha256": "793b88bbd75850a72875c7b0bedbdf5ea4bd90a20043966d09690664b7b1a6e9",
+        "routes": [
+          "gemini-web",
+          "chatgpt-web"
+        ],
+        "triage_ref": "docs/ledger/task/e7-central-america/cold-review-triage-full.md",
+        "triage_sha256": "c32c9def32c1d6a1282c775c4279404c302a18ed5f0b140c9f4286f05ce59aa1"
+      },
+      "date": "2026-11-24",
+      "prev_digest": "59ba39c07e39d66b667830b36c63b520d76412983e037f6015c936a9623d6325",
+      "recorded_by": "Agent (coordinator)",
+      "sealed_on": "2026-11-24",
+      "sha256": "657b5122e14e82be498231d4977d68607afcb6884a153ede7ac1471664a4298f",
+      "stills_review": {
+        "muted_probe": {
+          "questions": 10,
+          "results": [
+            {
+              "qid": "Q-E7_02",
+              "verdict": "match"
+            },
+            {
+              "note": "Sheet-scale reading was a mid-count probe frame ('37'); the held final frame at full size reads 425 / OF 578 ABOARD — verified on the 1920x1080 key still; counts roll continuously through spoken anchors by design.",
+              "qid": "Q-E7_04",
+              "verdict": "mismatch"
+            },
+            {
+              "qid": "Q-E7_13",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E7_16",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E7_18",
+              "verdict": "match"
+            },
+            {
+              "note": "Sheet-scale reading was a mid-count probe frame ('28'); the held final frame at full size reads 153 / PEOPLE LIVED — verified on the 1920x1080 key still.",
+              "qid": "Q-E7_32",
+              "verdict": "mismatch"
+            },
+            {
+              "qid": "Q-E7_34",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E7_44",
+              "verdict": "match"
+            },
+            {
+              "note": "questions.json recorded an EMPTY expected for the ShareDonut (pack-tool extraction gap, logged for the library hardening list); the reading — THE 1996 SETTLEMENT, THE INSURERS 8%, DISCOVERY TEAM 92%, centre 100% OF LOCATED GOLD — matches the manifest and was verified at full size.",
+              "qid": "Q-E7_48",
+              "verdict": "mismatch"
+            },
+            {
+              "qid": "Q-E7_49",
+              "verdict": "match"
+            }
+          ]
+        },
+        "pack_ref": "docs/ledger/task/e7-central-america/stills-pack.json",
+        "pack_sha256": "432f53e653556413e2f97292c026db4cf1d260584c2109350fadb50280f6c214",
+        "routes": [
+          "gemini-web"
+        ],
+        "triage_ref": "docs/ledger/task/e7-central-america/stills-triage.md",
+        "triage_sha256": "4e2a1df4efbcb9b1a7369a382f226e057a0f2fe6960042ae74daacfa1c619e56"
+      }
+    },
+    "scene_sample": {
+      "artifact": "scene-sample-record.json",
+      "attestations": [
+        {
+          "rule": "D1",
+          "status": "done"
+        },
+        {
+          "rule": "D2",
+          "status": "done"
+        },
+        {
+          "rule": "D3",
+          "status": "done"
+        },
+        {
+          "rule": "D4",
+          "status": "done"
+        },
+        {
+          "rule": "D5",
+          "status": "done"
+        },
+        {
+          "rule": "D6",
+          "status": "done"
+        },
+        {
+          "rule": "D7",
+          "status": "done"
+        },
+        {
+          "rule": "D8",
+          "status": "done"
+        },
+        {
+          "rule": "D9",
+          "status": "done"
+        },
+        {
+          "rule": "D10",
+          "status": "done"
+        },
+        {
+          "rule": "D11",
+          "status": "done"
+        },
+        {
+          "rule": "D12",
+          "status": "done"
+        }
+      ],
+      "byte_source": {
+        "asset": "e7-samples.mp4",
+        "repo": "mojeroshd/Studio",
+        "tag": "test-e7-samples-20261123-01"
+      },
+      "cold_review": {
+        "file_sha256": "b725a0447909915fe1ad0210eca1ba0712d96c0d96c7b846236d50e61aab9f0e",
+        "routes": [
+          "gemini-web",
+          "chatgpt-web"
+        ],
+        "triage_ref": "docs/ledger/task/e7-central-america/cold-review-triage-samples.md",
+        "triage_sha256": "8b0e43c1fd0b25b7f893c88a17ce9214a1574a7300344c423b0b73f74d92aab4"
+      },
+      "date": "2026-11-23",
+      "prev_digest": "26c2ed66f9c1f6df204b26069b43ecc5c5353e2e0d3be3964471664cdb672eaa",
+      "recorded_by": "Agent (coordinator)",
+      "sealed_on": "2026-11-23",
+      "sha256": "3c731e85a4909c5f8747a41d5717984b986d1195a53435c3dd77fe111b0fdec9"
+    },
+    "text_lock": {
+      "artifact": "narration.md",
+      "attestations": [
+        {
+          "rule": "X1",
+          "status": "done"
+        },
+        {
+          "rule": "X2",
+          "status": "done"
+        },
+        {
+          "rule": "X3",
+          "status": "done"
+        },
+        {
+          "rule": "X4",
+          "status": "done"
+        },
+        {
+          "rule": "X5",
+          "status": "done"
+        },
+        {
+          "rule": "X6",
+          "status": "done"
+        }
+      ],
+      "date": "2026-11-23",
+      "evidence": {
+        "files": {
+          "claim_ledger": {
+            "artifact": "Episode_Claim_Ledger_SS-Central-America_E7.csv",
+            "sha256": "23d803f4460b8fc2e18e734c18bd812666553c7290b19dd9bc14f8787e0b5992"
+          },
+          "independent_review": {
+            "artifact": "review.md",
+            "sha256": "ab77849fd39aa3804b497919c2a756acb0f22c9c77037dd3f8f7b5ed60c69d4a"
+          },
+          "story_craft_sheet": {
+            "artifact": "self-check.md",
+            "sha256": "80ec5632b35835db5955663973224d0e4bd754e5921cb4eeca1c1eeba1d04478"
+          }
+        },
+        "reviewer": "Independent reviewer (Agent), 2026-11-23"
+      },
+      "prev_digest": "55ba5b5fcdc6e7398f7a337f9f28da6e652e5c017edb011656ac9695a4b6b692",
+      "recorded_by": "Agent (E7 text lock) — shora decision 2026-11-23 under owner delegation",
+      "sealed_on": "2026-11-23",
+      "sha256": "2e934c66f4df786806e088fcaaaf714204e38b99f1a4c3454581df66d71008aa"
+    },
+    "topic": {
+      "artifact": "00_PLAN.md",
+      "attestations": [
+        {
+          "rule": "T1",
+          "status": "done"
+        },
+        {
+          "rule": "T2",
+          "status": "done"
+        },
+        {
+          "rule": "T3",
+          "status": "done"
+        },
+        {
+          "rule": "T4",
+          "status": "done"
+        }
+      ],
+      "date": "2026-11-23",
+      "prev_digest": null,
+      "recorded_by": "Agent (E7 text stage)",
+      "sealed_on": "2026-11-23",
+      "sha256": "ecb0a7a652d196eb296b4748a5f9671082199e93bbc2a179534675b0b6aac509"
+    },
+    "voice": {
+      "artifact": "voice.md",
+      "attestations": [
+        {
+          "rule": "V2",
+          "status": "done"
+        },
+        {
+          "rule": "V3",
+          "status": "done"
+        },
+        {
+          "rule": "V4",
+          "status": "done"
+        },
+        {
+          "rule": "V5",
+          "status": "done"
+        },
+        {
+          "rule": "V6",
+          "status": "done"
+        },
+        {
+          "rule": "V7",
+          "status": "done"
+        }
+      ],
+      "checks": {
+        "repair_log": "voice.md",
+        "repair_requests": 3,
+        "synthesis_requests": 5
+      },
+      "date": "2026-11-23",
+      "prev_digest": "307fc5f54c18f450aa03bdf77cedde0eaf35cfbe5f204727779799f1cf2f3ac6",
+      "recorded_by": "E7 voice production agent",
+      "sealed_on": "2026-11-23",
+      "sha256": "ca9ccf67997631101f04df89699ebfd69a628fa3cd1278640d958bb6e385ef68"
+    }
+  },
+  "state_sha256": "e8587d33f7ed51db8f8d4045bb7e52310dd2272a15ff93bf148a5666238b9f7c"
+}

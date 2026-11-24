@@ -1631,5 +1631,225 @@ class EvidenceRoleSchemas(EpisodeStateFixture):
                             for x in errs), errs)
 
 
+class RecursiveRehashAndStatus(EpisodeStateFixture):
+    """R4-F + R5-#11 + R5-#5: verify re-hashes every stage;
+    status reports rule-cleanliness; locally present
+    byte_source bytes are hash-checked."""
+
+    def test_verify_stage_rehashes_earlier_stages(self):
+        self.record_all()
+        E.record_stage(self.state, 'text_lock', 'lock.json', 'test',
+                       '2026-11-19', attestations=attest('text_lock'))
+        (self.dir / 'plan.md').write_bytes(b'tampered')
+        with self.assertRaisesRegex(ValueError, "stage 'topic'"):
+            E.verify_stage(self.state, 'text_lock')
+        with self.assertRaisesRegex(ValueError, "stage 'topic'"):
+            E.verify_previous(self.state, 'voice')
+
+    def test_record_refuses_over_tampered_earlier_artifact(self):
+        self.record_all()
+        (self.dir / 'plan.md').write_bytes(b'tampered')
+        with self.assertRaisesRegex(ValueError, 'integrity scan'):
+            E.record_stage(self.state, 'text_lock', 'lock.json',
+                           'test', '2026-11-19',
+                           attestations=attest('text_lock'))
+
+    def test_status_names_blocked_stage_and_rules(self):
+        self.record_all()
+        record = E.load(self.state)
+        record['stages']['comparison']['attestations'] = []
+        record['state_sha256'] = E._seal(record)
+        self.state.write_bytes(E._encode(record))
+        st = E.status(self.state)
+        self.assertTrue(st['comparison'].startswith('blocked'),
+                        st)
+        self.assertIn('M1', st['comparison'])
+        self.assertEqual(st['topic'], 'recorded')
+
+    def legacy_package_record(self, source_bytes):
+        import hashlib
+        (self.dir / 'source.bin').write_bytes(source_bytes)
+        record = {'schema': E.SCHEMA, 'episode': 'legacy',
+                  'stages': {'final_package': {
+                      'artifact': 'package.zip',
+                      'sha256': hashlib.sha256(
+                          b'package.zip-bytes').hexdigest(),
+                      'date': '2026-11-19', 'recorded_by': 'test',
+                      'byte_source': {
+                          'repo': 'fixture/releases', 'tag': 'v1',
+                          'asset': 'package.zip',
+                          'local_path': 'source.bin'}}}}
+        record['state_sha256'] = E._seal(record)
+        self.state.write_bytes(E._encode(record))
+
+    def test_byte_source_local_bytes_mismatch_blocks(self):
+        self.legacy_package_record(b'not-the-sealed-bytes')
+        with self.assertRaisesRegex(ValueError, 'byte_source bytes'):
+            E.verify_stage(self.state, 'final_package')
+
+    def test_byte_source_local_bytes_match_passes(self):
+        self.legacy_package_record(b'package.zip-bytes')
+        self.assertEqual(E.verify_stage(self.state, 'final_package'),
+                         'final_package')
+
+
+class RealRecordFixtures(unittest.TestCase):
+    """R5-#13: the E7 and E8 records are test fixtures; under
+    the grandfathering rules they verify clean (E8's text_lock
+    included, after the X5 repair)."""
+
+    FIXTURES = {'e7-central-america': 'e7-central-america.json',
+                'e8-panic-1792': 'e8-panic-1792.json'}
+
+    def test_fixtures_match_the_sealed_records(self):
+        import json
+        for packet, fixture in self.FIXTURES.items():
+            real = (ROOT / 'docs/ledger/task' / packet
+                    / 'episode-state.json')
+            copy = (ROOT / 'scripts/fixtures/episode-state'
+                    / fixture)
+            self.assertEqual(json.loads(copy.read_text()),
+                             json.loads(real.read_text()), packet)
+
+    def test_fixture_records_verify_clean(self):
+        for packet in self.FIXTURES:
+            state = (ROOT / 'docs/ledger/task' / packet
+                     / 'episode-state.json')
+            record = E.load(state)
+            with self.subTest(packet=packet):
+                for stage in E.STAGES:
+                    self.assertEqual(
+                        E.stage_rule_errors(
+                            record, stage, base=state.parent,
+                            record_path=state), [], stage)
+                    self.assertEqual(
+                        E.verify_stage(state, stage), stage)
+                self.assertTrue(all(
+                    v == 'recorded'
+                    for v in E.status(state).values()),
+                    E.status(state))
+
+
+class EnforcementDrift(unittest.TestCase):
+    """R6-F1 (test half): the hand-coded enforcement covers
+    EXACTLY the MACHINE_RULES inventory per stage, and the
+    attestation / na inventories match STAGE_RULES.md's text."""
+
+    def test_machine_inventory_matches_stage_rules_doc(self):
+        import re
+        text = (ROOT / 'docs/STAGE_RULES.md').read_text(
+            encoding='utf-8')
+        doc = {}
+        stage = None
+        for line in text.splitlines():
+            head = re.match(r'^## .*\(state stage: (\w+)\)', line)
+            if head:
+                stage = head.group(1)
+                doc[stage] = {'machine': [], 'attestation': []}
+                continue
+            rule = re.match(
+                r'^- ([A-Z]\d+) — .*\[(machine|attestation)\]', line)
+            if rule and stage:
+                doc[stage][rule.group(2)].append(rule.group(1))
+        for st in E.STAGES:
+            with self.subTest(stage=st):
+                self.assertEqual(doc[st]['machine'],
+                                 list(E.MACHINE_RULES.get(st, ())))
+                self.assertEqual(doc[st]['attestation'],
+                                 list(E.ATTESTATION_RULES[st]))
+
+    def test_na_inventories_match_stage_rules_text(self):
+        import re
+        text = re.sub(r'\s+', ' ', (ROOT / 'docs/STAGE_RULES.md')
+                      .read_text(encoding='utf-8'))
+        never = set()
+        for m in re.finditer(
+                r'invalid for ([A-Z])(\d+)–([A-Z])(\d+) and '
+                r'([A-Z])(\d+)–([A-Z])(\d+)', text):
+            for prefix, lo, hi in ((m.group(1), m.group(2),
+                                    m.group(4)),
+                                   (m.group(5), m.group(6),
+                                    m.group(8))):
+                never.update(prefix + str(n)
+                             for n in range(int(lo), int(hi) + 1))
+        self.assertEqual(never, set(E.NA_NEVER_RULES))
+        m = re.search(r"An `na` attestation is invalid for "
+                      r'([A-Z]\d+) and ([A-Z]\d+)', text)
+        self.assertIsNotNone(m)
+        self.assertEqual({m.group(1), m.group(2)},
+                         set(E.NA_FORBIDDEN_RULES))
+
+    def test_every_machine_rule_actually_fires(self):
+        # Behavioural half: for each machine rule, a minimal
+        # violating entry produces an error for that rule's
+        # check. If a rule is inventoried but not enforced (or
+        # enforced but not inventoried), this fails.
+        import hashlib
+        base = Path(tempfile.mkdtemp())
+        (base / 'triage.md').write_text(
+            ColdReviewGate.TRIAGE_TEXT, encoding='utf-8')
+        triage_sha = hashlib.sha256(
+            ColdReviewGate.TRIAGE_TEXT.encode()).hexdigest()
+
+        def entry(stage, name, day, seal, **kw):
+            e = {'artifact': name,
+                 'sha256': hashlib.sha256(
+                     (name + '-bytes').encode()).hexdigest(),
+                 'date': day, 'recorded_by': 'test',
+                 'sealed_on': seal,
+                 'attestations': attest(stage)}
+            e.update(kw)
+            return e
+
+        def errs(stage, e):
+            record = {'schema': E.SCHEMA, 'episode': 'fixture',
+                      'stage_rules': E.RULES_MARKER, 'stages': {}}
+            return E.stage_rule_errors(record, stage, e, base=base)
+
+        fired = {}
+        # V1: voice entry with no counts at all.
+        fired[('voice', 'V1')] = any(
+            'synthesis_requests' in x for x in errs(
+                'voice', entry('voice', 'voice.mp3', '2026-11-21',
+                               '2026-11-21')))
+        # D6: governed scene_sample with no preflight binding.
+        fired[('scene_sample', 'D6')] = any(
+            'D6 is BLOCKED' in x for x in errs(
+                'scene_sample',
+                entry('scene_sample', 'sample.mp4', '2026-11-25',
+                      '2026-11-25T09:00:00+00:00')))
+        # D13: scene_sample after the cold-review cutoff, none.
+        e = entry('scene_sample', 'sample.mp4', '2026-11-22',
+                  '2026-11-22')
+        fired[('scene_sample', 'D13')] = any(
+            'cold_review record' in x for x in errs('scene_sample', e))
+        # D14: stills-bound entry with a valid cold review, none.
+        cold = {'file_sha256': hashlib.sha256(
+                    b'sample.mp4-bytes').hexdigest(),
+                'routes': ['gemini-web'], 'triage_ref': 'triage.md',
+                'triage_sha256': triage_sha}
+        e = entry('scene_sample', 'sample.mp4', '2026-11-24',
+                  '2026-11-24', cold_review=cold)
+        fired[('scene_sample', 'D14')] = any(
+            'stills_review record' in x
+            for x in errs('scene_sample', e))
+        # F7 / F8 on full_render.
+        e = entry('full_render', 'full.mp4', '2026-11-22',
+                  '2026-11-22')
+        fired[('full_render', 'F7')] = any(
+            'cold_review record' in x for x in errs('full_render', e))
+        cold_full = dict(cold, file_sha256=hashlib.sha256(
+            b'full.mp4-bytes').hexdigest())
+        e = entry('full_render', 'full.mp4', '2026-11-24',
+                  '2026-11-24', cold_review=cold_full)
+        fired[('full_render', 'F8')] = any(
+            'stills_review record' in x
+            for x in errs('full_render', e))
+        want = {(stage, rule) for stage, rules
+                in E.MACHINE_RULES.items() for rule in rules}
+        self.assertEqual(set(fired), want)
+        self.assertTrue(all(fired.values()), fired)
+
+
 if __name__ == '__main__':
     unittest.main()
