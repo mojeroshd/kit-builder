@@ -2143,3 +2143,97 @@ by tools/asset_mix_negative_tests.py and the D15Machine suite
 in scripts/test_episode_state.py, including the regression
 pair that carries E8's real mix on a governed entry: it fails
 unwaivered and passes with a register row.
+
+## 2026-11-24 — DocPage camera variety: the push-in-only rule is amended (owner)
+
+Watching E7 and E8, the owner ruled: every newspaper/document
+page whose text appears only zooms in and out; the eye tires;
+several document shots in a row repeat the same move. His
+direction: pans left/right/up/down, or any better idea; fix at
+the root for future episodes. E7 and E8 themselves are NOT
+changed.
+
+This amends the settled 2026-11-21 DocPage rule (push-in only:
+end zoom 1.5–2.0 to the document's centre, starts readable,
+holds at final size for the spoken lines' reading time). The
+push-in keeps all of its rules and stays one option. The
+library now carries five camera moves, declared per shot in
+`props.camera_move` (absent = push-in): push-in, pull-out
+(start framed on the first highlighted region, pull back to
+the readable full view, then hold), pan-h, pan-v, and pan-zoom.
+Every move is motivated by the highlight path: the framing
+follows the region whose lines are being spoken, the opening
+framing is readable, and the final framing holds for the last
+lines' reading time; all moves reuse the land-and-hold window,
+pans refuse a travel under the limits floor
+(`docpage_pan_min_travel_frac`), and a pull-out refuses a full
+view that fails the end floors. Assignment guidance by
+document geometry is recorded in contracts.json and
+docs/FROZEN_FORMAT_V1.md: tall page → pan-v; wide/multi-column
+→ pan-h; one key region → push-in; dense full page → pull-out.
+
+The validator fails two ADJACENT DocPage shots that declare
+the same camera move (an undeclared move is a push-in), so
+back-to-back sameness is unrepresentable; regression pair in
+tools/fixbuild_adjacency_negative_tests.py (3 must-fail,
+3 must-pass). One golden per move type ships with library
+v2.4. Implementation: post-E8 fix build, workstream A2 +
+the coordinator's adjacency commit; شورا record and build
+entry below.
+
+## 2026-11-24 — Corrections to earlier entries (as-run truth)
+
+The audit rounds (4–7, 2026-11-24) found DECISIONS phrasings
+that outrun what the tooling actually does. DECISIONS is
+append-only, so the corrections stand here, not as edits:
+
+- **Test counts (R5-#22/#24/#25 + R7-F6).** Earlier entries
+  cite fixed test counts (112, 130) as if they were constants.
+  They are not: counts move with every added test and are
+  evidence only as-run, with the command and the date. The
+  pre-push pair (scripts.test_episode_state +
+  scripts.test_youtube_upload) ran 123 tests on 2026-11-24
+  before this build and 197 at this build's integration;
+  future entries cite as-run counts or none.
+- **Edge grid tier 2 (R5-#22).** Tier 2 (one rendered still
+  per pass-case) is OPT-IN (`--host`), not part of the
+  standard grid run; entries implying it runs by default are
+  corrected: tier 1 (validator + layout + geometry per case)
+  is the release command.
+- **Muted-probe readings (R5-#24).** The stills pack's
+  expected muted-probe readings are PER-TEMPLATE in status
+  (each template declares what its probe must show), not a
+  single global expectation.
+- **"Failing closed" scope (R5-#25).** Where entries say the
+  F7/F8 media binding "fails closed", the accurate scope is:
+  the gate fails closed on ABSENCE and on HASH MISMATCH of
+  locally present bytes. A cold_review/stills_review media
+  hash whose bytes live only in a Studio release
+  (byte_source: "in-release") has no verification path in
+  the gate — the uploader's binding of the uploaded file to
+  the sealed full_render SHA is the publication boundary
+  that covers those bytes. This build's episode_state now
+  states that boundary in code (byte_source verified only
+  when local/present) instead of implying more.
+- **Focal scope (R6-F14).** The v2.2 entry's focal-scope
+  sentence lists MapShot among the focal-bound templates.
+  That is wrong: MapShot is NOT focal-bound and carries no
+  focal_note — its geometry binds through the recorded path
+  (this build: path points bounded by the contract margin,
+  geometry resolved from the real path bbox). The focal list
+  is PhotoFull, PhotoCard, NumberCard, KineticStatement,
+  QuoteCard-with-asset.
+- **The four v2.2 negative suites (R6-F17), named:** the
+  stability build's "four new negative suites" are
+  tools/contracts_negative_tests.py,
+  tools/geometry_negative_tests.py,
+  tools/edge_grid_negative_tests.py and
+  tools/preflight_negative_tests.py.
+- **Golden registry freshness (R6-F18-pin).** goldens.json's
+  kit_commit is refreshed at every golden regeneration;
+  library v2.4's regeneration (this build) does so.
+- **boxes.dev account naming.** The 2026-11-24 boxes.dev
+  entry names the three Pro accounts by email. Henceforth
+  entries name them by label only — account 1, account 2,
+  account 3 (in the order that entry lists them). History
+  is not rewritten; the convention is forward-looking.
