@@ -2099,3 +2099,47 @@ and the cold reviews re-run, per the D13/F7 rule that a
 re-render invalidates the review). Lesson L388 records
 the class: one source per rendering fact — recorded on
 the element, or shared by import — never two copies.
+
+## 2026-11-24 — Asset-mix gate (D15)
+
+The owner, watching the finished E7/E8, caught what no gate
+measured: the newspaper page had become the episode's default
+wallpaper. Measured on E8's sealed data (shotlist + pool,
+docs/ledger/task/e8-panic-1792/): 45 of 66 shots / 66.5% of
+runtime were text pages (44 of them newspaper), used mostly
+as FLAT BACKING under statements, cards and charts; only 1
+shot was a true DocPage subject treatment; text-page flat
+backing alone was 64.7% of runtime; non-text imagery was
+24.2% (7 portraits, 6 place engravings, 2 maps) and
+graphics-only 9.3%. No layer counted the mix, so a scene plan
+could pass every gate while one asset class wallpapered the
+episode.
+
+Decision: the mix is measured and capped. A new shared
+module, tools/asset_mix.py, computes the mix from shotlist +
+pool data — buckets TEXT_PAGES_SUBJECT, TEXT_PAGES_FLAT,
+PEOPLE, MAPS, OBJECTS_PLACES, GRAPHICS_ONLY, by shot count
+and runtime — and still_preflight.py embeds it in the
+preflight record as the asset_mix section. The cap is a
+machine rule, D15 in docs/STAGE_RULES.md: text-page flat
+backing at or under 40% of runtime for governed
+scene_sample entries (first seal on/after 2026-11-24),
+read by episode_state from the bound preflight record the
+same way D6 reads window_gates.text_hold; a missing binding
+or mix is BLOCKED. A DocPage subject treatment is not flat
+backing and does not count against the cap. The only
+exception is a row of the exceptions register waiving D15
+for that episode — the era-bound story path (a story set
+before photography may legitimately lean on print), validated
+exactly as the existing 'waived' attestation path validates
+its rows.
+
+E8 itself is unchanged: the rule is prospective, E8's seal
+is never re-opened by it, and E8's mix stands as the evidence
+the rule was built from. The classifier reproduces the
+owner's measurement on the sealed data exactly (flat 64.7%,
+total text 66.5%, graphics-only 9.3%, subject 1 shot), pinned
+by tools/asset_mix_negative_tests.py and the D15Machine suite
+in scripts/test_episode_state.py, including the regression
+pair that carries E8's real mix on a governed entry: it fails
+unwaivered and passes with a register row.
