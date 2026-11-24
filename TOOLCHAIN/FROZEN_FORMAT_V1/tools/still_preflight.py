@@ -180,6 +180,10 @@ def main() -> int:
     ap.add_argument("--assets-dir")
     ap.add_argument("--stills-dir")
     ap.add_argument("--asr-words", default=None)
+    ap.add_argument("--adjudications", default=None,
+                    help="voice-stage adjudication record (JSON) for "
+                         "the word-sync layer's spelling variants; "
+                         "its SHA-256 is bound into the record")
     ap.add_argument("--limits", default=str(DEFAULT_LIMITS))
     ap.add_argument("--out")
     ap.add_argument("--work-dir", default=None)
@@ -255,11 +259,31 @@ def main() -> int:
     asr_doc = json.loads(asr_raw)
     asr_words = asr_doc["words"] if isinstance(asr_doc, dict) \
         else asr_doc
+    # Voice-stage adjudication record (v2.5): spelling variants pair
+    # in the word-sync layer ONLY when this record names them; its
+    # hash is bound into the preflight record below, next to the ASR
+    # hash, so the record that was consumed cannot be swapped later.
+    variants = frozenset()
+    adjudications_sha = None
+    if a.adjudications:
+        try:
+            variants, adjudications_sha = wsa.load_adjudications(
+                a.adjudications)
+        except (ValueError, KeyError, TypeError,
+                json.JSONDecodeError) as e:
+            print(f"PREFLIGHT FAIL at word-sync: adjudication record "
+                  f"unusable: {e}")
+            print("no preflight record written — the full render "
+                  "must not start")
+            return 1
+        print(f"preflight: word-sync adjudications bound "
+              f"({len(variants)} variant pair(s), sha256 "
+              f"{adjudications_sha[:12]}…)")
     shotlist_doc = json.loads(shotlist_p.read_bytes())
     violations, stats = wsa.audit(
         shotlist_doc, asr_words,
         gates_l.get("word_sync_early_tolerance_s", 0.05),
-        gates_l.get("word_sync_late_tolerance_s", 0.20))
+        gates_l.get("word_sync_late_tolerance_s", 0.20), variants)
     if violations:
         print(f"PREFLIGHT FAIL at word-sync: {len(violations)} "
               f"violation(s) ({stats['words_mode_shots']} "
@@ -361,6 +385,7 @@ def main() -> int:
         "window_gates": wg["window_gates"],
         "asset_mix": mix,
         "asr_words_sha256": sha256_bytes(asr_raw),
+        "adjudications_sha256": adjudications_sha,
         "stills": stills_provenance(Path(a.stills_dir)),
     }
     seal_record(record)
