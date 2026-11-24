@@ -100,6 +100,9 @@ def make_episode(td: Path):
                             "subline": "Time And Ledger",
                             "reveal": [0.3, 0.9], "out": 5.8}}}]}
     (td / "shotlist.json").write_text(json.dumps(shotlist))
+    # No words-mode shots in this fixture: an empty ASR word
+    # list satisfies the (post-E8) word-sync layer.
+    (td / "asr-words.json").write_text(json.dumps({"words": []}))
     stills = td / "stills"
     stills.mkdir()
     Image.new("RGB", (640, 360), (200, 40, 40)).save(
@@ -128,12 +131,30 @@ def main() -> int:
                  "--cues", td / "cues.json",
                  "--assets-dir", assets,
                  "--stills-dir", stills,
+                 "--asr-words", td / "asr-words.json",
                  "--out", record])
         expect("GOOD preflight writes a record binding every "
                "shot's key still",
                r.returncode == 0 and record.exists()
                and len(json.loads(record.read_text())["probes"]) == 2,
                r.stdout[-400:] + r.stderr[-400:])
+
+        r = run([sys.executable, PREFLIGHT,
+                 "--verify-record", record])
+        expect("GOOD preflight record self-hash verifies "
+               "(R6-F12)",
+               r.returncode == 0 and "self-hash OK" in r.stdout,
+               r.stdout + r.stderr)
+        tampered = td / "tampered-record.json"
+        raw = record.read_text()
+        i = raw.index('"pack_sha256": "') + len('"pack_sha256": "')
+        raw = raw[:i] + ("0" if raw[i] != "0" else "1") + raw[i + 1:]
+        tampered.write_text(raw)
+        r = run([sys.executable, PREFLIGHT,
+                 "--verify-record", tampered])
+        expect("BAD a one-byte-tampered preflight record "
+               "fails self-hash verification",
+               r.returncode == 1, r.stdout + r.stderr)
 
         project = make_project(td)
         out_zip = td / "inputs.zip"
