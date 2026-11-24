@@ -42,18 +42,19 @@ person by person, with unknowns marked unknown.
 | Beat | Section | Sentences | Words | Share | Target (flex ±5) |
 |---|---|---|---|---|---|
 | B1 | The Exhibit | E8_001–E8_005 | 84 | 5.1% | 6% (1–11) |
-| B2 | The Question | E8_006–E8_008 | 67 | 4.1% | 5% (0–10) |
-| B3 | The Rules | E8_009–E8_018 | 182 | 11.1% | 12% (7–17) |
-| B4 | The Machine | E8_019–E8_035 | 341 | 20.7% | 22% (17–27) |
-| B5 | The Warning | E8_036–E8_042 | 171 | 10.4% | 10% (5–15) |
-| B6 | The Break | E8_043–E8_057 | 310 | 18.8% | 15% (10–20) |
-| B7 | The Ledger | E8_058–E8_072 | 299 | 18.2% | 20% (15–25) |
-| B8 | The Echo | E8_073–E8_079 | 193 | 11.7% | 10% (5–15) |
-| | **Total** | **79 sentences, 11 paragraphs** | **1,647** | 100% | ~1,500 (1,450–1,650) |
+| B2 | The Question | E8_006–E8_008 | 67 | 4.0% | 5% (0–10) |
+| B3 | The Rules | E8_009–E8_018 | 182 | 11.0% | 12% (7–17) |
+| B4 | The Machine | E8_019–E8_034 | 340 | 20.5% | 22% (17–27) |
+| B5 | The Warning | E8_035–E8_041 | 176 | 10.6% | 10% (5–15) |
+| B6 | The Break | E8_042–E8_054 | 309 | 18.6% | 15% (10–20) |
+| B7 | The Ledger | E8_055–E8_070 | 309 | 18.6% | 20% (15–25) |
+| B8 | The Echo | E8_071–E8_079 | 193 | 11.6% | 10% (5–15) |
+| | **Total** | **79 sentences, 11 paragraphs** | **1,660** | 100% | ~1,500 (1,450–1,650) |
 
 Every share is inside the ±5-point flex; no section is skipped; **no waiver is
 proposed**. The Ledger names who paid (the public, $243,000 — at a discount),
-who profited (the eighty-plus sellers into the rescue; holders of sixes;
+who profited (the eighty-plus sellers into the rescue; holders of sixes —
+the bonds recovered, though a buyer at the peak was not made whole;
 Hamilton in reputation), who bore the cost (Duer, Macomb, Walter Livingston,
 and the unnamed lenders — their recovery marked **unknown**), and who walked
 away clean (Hamilton; the banks — not one failed).
@@ -72,6 +73,10 @@ away clean (Hamilton; the banks — not one failed).
 - `sources/` — 8 capture files with SHA-256s recorded in the source map.
 - `research-brief.md` — the research summary behind the packet.
 - `self-check.md` — the builder's own gate-by-gate check of this packet.
+- `review.md` — the independent story-craft review (PASS WITH FIXES:
+  2 blocking, 12 advisory).
+- `review-response.md` — the fix round's disposition of every review
+  watch item, applied or not, with reasons.
 - `episode-state.json` — topic stage recorded only (see below).
 
 ## Stage status

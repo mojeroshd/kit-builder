@@ -42,35 +42,44 @@ after independent review and شورا.
 
 ## Text checklist (X1–X6) — state of the draft (lock not sealed)
 
-- **X1:** NOT done here — the independent story-craft review sheet is the
-  coordinator's step before the lock. The draft is structured so the review
-  can cite it: 8 sections in order, section map in 00_PLAN.md.
-- **X2:** pending the X1 review; no FAILs or watch items exist yet to fix or
-  waive. No waiver is proposed by this packet.
+- **X1:** done — the independent story-craft review sheet is `review.md`
+  (PASS WITH FIXES, 2026-11-24: 2 blocking, 12 advisory watch items).
+- **X2:** the review's watch items are dispositioned in
+  `review-response.md` (2026-11-24): both blocking items fixed, the
+  applicable advisories fixed, the rest recorded with reasons for the
+  coordinator/شورا. No waiver is proposed by this packet; the lock itself
+  remains the coordinator's step.
 - **X3:** done for the draft — every narration sentence is bound in
   claim-ledger.csv (93 binding rows; the ledger was generated from the same
   sentence list as narration.md, so the two cannot drift). Declared roundings:
   sixes 125.83 spoken as "nearly a hundred and twenty-six"; the $243,000 total
   (primary report's main-act line: $242,688.31); "roughly seventy-five cents
   on the dollar" (main-act ratio 74.6¢); "nearly a quarter" for the discounts
-  cut ($2.68M → $2.05M = −23.5%); "barely five dozen" for Gordon's 56 names;
-  "eight weeks later" for Mar 23 → May 17 (55 days).
-- **X4:** duration plan: 1,647 words at the channel's ≈150 wpm ≈ 11.0 minutes
-  (at Charon's measured 143–163 wpm, 10.1–11.5 minutes). The script was
-  written to the word target, not stretched or padded to a duration.
+  cut ($2.68M → $2.05M = −23.5%); "not even five dozen" for Gordon's 56 names
+  (56 is under sixty; wording corrected per review Advisory 7); "two point
+  seven / two point two million" for the BUS balance sheet (precise: $2.68M
+  discounts against $2.17M monetary liabilities, C13; recast per review
+  Advisory 3); "eight weeks later" for Mar 23 → May 17 (55 days).
+- **X4:** duration plan: 1,660 words at the channel's ≈150 wpm ≈ 11.1 minutes
+  (at Charon's measured 143–163 wpm, 10.2–11.6 minutes). The script was
+  written to the word target, not stretched or padded to a duration; the
+  review fixes net +13 words (see review-response.md).
 - **X5:** done mechanically — all 15 quoted fragments in the narration were
   verified as exact substrings of their source captures (script run
-  2026-11-24, 15/15 PASS). One wording was corrected during the check: the
-  February 10 quotation is rendered as two fragments around the attribution,
-  exactly as S1 prints it, rather than as one continuous quote.
+  2026-11-24, 15/15 PASS; re-run after the review fixes, 15/15 PASS — the
+  fixes touched no quoted fragment). One wording was corrected during the
+  check: the February 10 quotation is rendered as two fragments around the
+  attribution, exactly as S1 prints it, rather than as one continuous quote.
 - **X6:** done for the draft — eight sections in the locked order; shares
-  5.1 / 4.1 / 11.1 / 20.7 / 10.4 / 18.8 / 18.2 / 11.7 percent, every one inside
+  5.1 / 4.0 / 11.0 / 20.5 / 10.6 / 18.6 / 18.6 / 11.6 percent, every one inside
   the ±5-point flex; no section skipped; no Exceptions-register waiver needed
-  or proposed.
+  or proposed. (Shares recomputed after the review fixes; the plan's section
+  map sentence ranges were also corrected to the ledger's beat assignments —
+  review Watch Item 2.)
 
 ## Counts
 
-Narration: **1,647 words, 79 sentences, 11 paragraphs** (≈11.0 min at
+Narration: **1,660 words, 79 sentences, 11 paragraphs** (≈11.1 min at
 150 wpm). Claims: **56** (C01–C56), 93 claim×sentence binding rows. Sources:
 8 captures. Competitor transcripts: 3.
 
