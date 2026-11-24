@@ -1,0 +1,23 @@
+CAPTURE RECORD
+Source: James Narron and David Skeie, "Crisis Chronicles: Central Bank Crisis Management during Wall Street's First Crash (1792)", Liberty Street Economics, Federal Reserve Bank of New York, May 9, 2014 (updated November 3, 2023).
+Capture: article text as rendered from the Liberty Street Economics page, retrieved 2026-11-24.
+URL: https://libertystreeteconomics.newyorkfed.org/2014/05/crisis-chronicles-central-bank-crisis-management-during-wall-streets-first-crash-1792/
+(Archival PDF of the same post: https://fraser.stlouisfed.org/files/docs/publications/frbnylse/frbny_libertystreet_20140509.pdf)
+
+As we observed in our last post on the Continental Currency Crisis, the finances of the United States remained chaotic through the 1780s as the young government moved to establish its credit. [The post recounts Hamilton's funding program and the call, in his second Report on Public Credit of December 1790, for a national bank headquartered in Philadelphia.]
+
+In this edition of Crisis Chronicles, we describe how Hamilton invented central bank crisis management techniques eight decades before Walter Bagehot described them in Lombard Street.
+
+## The Bank Scrip Bubble of 1791
+
+Congress approved the Bank of the United States in early 1791, and the subscription rights—called "scrips"—to the July 1791 public offering were heavily oversubscribed. [A scrip cost $25 down on a $400 share; the remaining payments were to be made one-quarter in specie and three-quarters in U.S. debt securities. Scrip prices ran up sharply in the summer of 1791 and then broke in August.] So as the securities market fell and credit became constrained, Hamilton used the sinking fund to purchase securities in the open market, and the mini-panic came to an end by September. Hamilton's early use of "open market operations" had effectively stabilized interest rates.
+
+## Panic of 1792—Wall Street's First Crash
+
+In late 1791, a former Treasury Department assistant and later speculator and businessman William Duer conspired to corner U.S. securities. Duer and his co-conspirators borrowed heavily to do so. At the same time, the Bank of the United States opened in December 1791 and began making loans and issuing banknotes. So as Duer borrowed heavily to finance his securities purchases, and as the Bank expanded credit, the price of U.S. Sixes rose from 110 to 125 from early December 1791 to mid-January 1792. But by February 1792, depositors began returning liabilities for gold and silver specie and the Bank slowed its credit expansion, as did other banks, creating another credit crunch.
+
+By early March 1792, U.S. Sixes fell back to nearly 115, but because Duer was long U.S. securities, he was unable to pay his debts. By early March, Duer defaulted. Duer's debt was overwhelming and his default caused a selloff in the securities market. By March, U.S. Sixes fell to 95. But once again, Hamilton moved quickly to calm the markets. By mid-March, in coordination with the Bank of New York, Hamilton began a series of lender-of-last-resort operations in the Treasury market, authorizing open market purchases of securities at a penalty rate of 7 percent, but against all good collateral in the form of Sixes presented. By April, the panic had subsided.
+
+## Eighty Years Before Bagehot and the Seeds of the New York Stock Exchange
+
+The Panic of 1792 appears to have been effectively managed with little or no long-term spillover to the economy. And most importantly, it didn't derail the financial and economic revolution taking place. What's more, key features of Hamilton's market intervention predate Walter Bagehot's famous rules for central bank crisis management by nearly a century. For example, Hamilton instructs Bank of New York to lend on good collateral, in this case U.S. Treasury securities, at a penalty rate of 7 percent on the U.S. Sixes. This action was coordinated with the bond dealers in New York so as not to drain gold and silver specie from the banks. And this coordination ultimately led to a May 1792 meeting of twenty-four broker-dealers under a buttonwood tree on Wall Street, who signed an agreement of cooperation, an act many historians view as the origin of the New York Stock Exchange. [The post closes by noting that the United States did not experience another financial crisis until 1819.]

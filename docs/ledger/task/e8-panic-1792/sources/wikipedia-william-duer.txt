@@ -1,0 +1,16 @@
+CAPTURE RECORD
+Source: Wikipedia, "William Duer (Continental Congressman)" — SEARCH-RESULT EXTRACTS ONLY (the article page itself was not opened in full this session; extracts below are the verbatim snippets returned by web search on 2026-11-24, including the article's internal inconsistency on the death date, which the packet records as an unresolved conflict).
+URL: https://en.wikipedia.org/wiki/William_Duer_(Continental_Congressman)
+Use in this packet: corroboration only — Duer's life dates as commonly stated, the $3,000,000 loss estimate, and the "impoverished many in all classes" line. No narration sentence rests on this source alone for a load-bearing figure; where it is the only source (the $3M alternative estimate), the narration attributes it as "a cooler later estimate" and the claim ledger marks the basis.
+
+Extracts:
+
+"William Duer (March 18, 1743 – May 7, 1799) was a British-born American jurist, developer, and financial speculator from New York City."
+
+"He had earlier served in the Continental Congress and the convention that framed the New York Constitution. In 1778, Duer signed the United States Articles of Confederation and is one of the Founding Fathers of the United States."
+
+"Duer spent most of his life as a financial speculator. In 1792, following his involvement in one of the nation's first financial panics, Duer went bankrupt and was confined to debtors' prison, where he died seven years later."
+
+"Duer went bankrupt as a result of the Panic of 1792, and was held in debtors' prison for the rest of his life. His failure has been cited as a cause of the panic, reportedly the first in New York caused by speculation. The loss was estimated at 3 million dollars and impoverished many in all classes."
+
+CONFLICT INSIDE THE SAME ARTICLE: the infobox gives "Died: May 7, 1799 (aged 56), New York City", while the article body states "Duer died in New York City on April 18, 1799 at age 57." The Political Graveyard gives yet another birth year (1747) and the April 18, 1799 death date. The packet therefore speaks no exact birth year or death day for Duer; it says only that he died in debtors' prison in 1799, seven years after entering it (the seven-year span is consistent across the extracts).
