@@ -2043,3 +2043,59 @@ has no switch command. Boxes are overflow/parallel render
 capacity beside the proven GitHub Actions route, not a
 replacement — GitHub stays the main route. Lesson L386
 records the route at executable granularity.
+
+## 2026-11-24 — Library v2.3: the three E8 cold-review escapes fixed at the root; E8's stability qualification revoked
+
+E8's first cold reviews (D13 video + D14 stills on the
+samples) caught three template defect classes on the
+delivered file, each frame-verified by the coordinator
+against the delivered stills: (L1) the EndCard kicker
+"NEXT" held as "NEX" with the T cut to a tick at the
+960×540 sample scale (E8_66); (L2) a NumberCard declaring
+"$64.5M" held "$65M" (E8_09); (L3) a LineChart final-point
+label "95" sat inside the endpoint ring (E8_35). Every
+pre-render layer (validator, layout, geometry, preflight)
+had passed all three shots. Root cause, one class in three
+costumes: layout and the renderer kept separate copies of
+a rendering fact — the kicker's letterSpacing (layout
+priced 6·s, the renderer applied a hardcoded 6 px; the
+E7_47 credit fix had closed this exact hole for credits
+and missed the kicker), the count formatter (integer-only
+`Math.round` copies in the renderer AND in layout's
+anchored check), and chart callout clearance (a fixed
+10·s offset that never knew the renderer's absolute
+marker/ring radii, leaving exactly zero clearance at the
+final point).
+
+Decision: fix all three in the shared library as v2.3 —
+never as E8 data patches — each behind a red-first repro
+(`tools/v23_negative_tests.py`: 7 expectations fail on
+v2.2, all pass on v2.3). L1: layout records the priced
+letterSpacing on the kicker element, the renderer reads
+it back (the credit precedent); a full audit of spaced
+fitted elements found the kicker was the only site where
+the renderer could exceed what layout priced. L2: one
+shared formatter in `src/layout.mjs`, decimals derived
+from the declared text, used by both renderer count paths
+and layout's anchored check, with layout failing closed
+when a count's held string would differ from the declared
+text. L3: edge-aware callout placement clearing the drawn
+disc (r=10 endpoint ring / r=5.5 markers) by 4 px inside
+the plot, failing closed when nothing fits. The edge grid
+gains the three escaped shapes (decimal-count,
+decimal-anchored, extreme-ends; 64 → 67 cases, tier 1
+67/67). Goldens: 17/18 pixel-identical under v2.3;
+G-LineChart alone regenerated (0.082% of pixels — its
+callouts moved). STAGE_RULES.md and episode_state.py
+untouched; no gate semantics change.
+
+Consequence for the stable tag (شورا #4 definition,
+2026-11-24): an escape revokes the qualification count.
+E8 was qualification episode 1 of 3 under v2.2; it no
+longer counts. The count restarts from the next episode
+produced under v2.3. E8 itself finishes on v2.3 (the
+scene fix round re-renders its samples on the new library
+and the cold reviews re-run, per the D13/F7 rule that a
+re-render invalidates the review). Lesson L388 records
+the class: one source per rendering fact — recorded on
+the element, or shared by import — never two copies.
