@@ -1,0 +1,10481 @@
+{
+ "env": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "shots": [
+  {
+   "shot_id": "E9_01",
+   "template": "PhotoCard",
+   "elements": [
+    {
+     "id": "E9_01:credit",
+     "shot_id": "E9_01",
+     "kind": "credit",
+     "text": "President Nixon delivers the address, August 15, 1971 — White House Photo Office, Nixon Library (WHPO-31A), via Federal Reserve History",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 1596,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 263
+     }
+    },
+    {
+     "id": "E9_01:photo",
+     "shot_id": "E9_01",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 266
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.04,
+      "scaleTo": 1.2,
+      "txFrom": -1.2,
+      "txTo": 1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.21
+     }
+    },
+    {
+     "id": "E9_01:card-plate",
+     "shot_id": "E9_01",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 1229.92,
+      "y": 818.99,
+      "w": 626.72,
+      "h": 148.8
+     },
+     "frames": {
+      "from": 6,
+      "to": 266
+     }
+    },
+    {
+     "id": "E9_01:card-title",
+     "shot_id": "E9_01",
+     "kind": "text",
+     "role": "card-title",
+     "text": "RICHARD NIXON",
+     "fontKey": "playfair700",
+     "fontSize": 47,
+     "plate": true,
+     "bbox": {
+      "x": 1243.92,
+      "y": 845.99,
+      "w": 406.89,
+      "h": 62.65
+     },
+     "frames": {
+      "from": 11,
+      "to": 266
+     }
+    },
+    {
+     "id": "E9_01:card-subline",
+     "shot_id": "E9_01",
+     "kind": "text",
+     "role": "card-subline",
+     "text": "The Oval Office — Sunday night, August 15, 1971",
+     "fontKey": "garamond400i",
+     "fontSize": 30,
+     "plate": true,
+     "bbox": {
+      "x": 1243.92,
+      "y": 914.64,
+      "w": 598.72,
+      "h": 39.15
+     },
+     "frames": {
+      "from": 11,
+      "to": 266
+     }
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_02",
+   "template": "QuoteCard",
+   "elements": [
+    {
+     "id": "E9_02:backdrop",
+     "shot_id": "E9_02",
+     "kind": "backdrop",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 397
+     },
+     "plate": false,
+     "file": "quote-bg-05-low-softglow.jpg"
+    },
+    {
+     "id": "E9_02:quote",
+     "shot_id": "E9_02",
+     "kind": "text",
+     "role": "quote",
+     "text": "I have directed Secretary Connally to suspend temporarily the convertibility of the dollar into gold or other reserve assets.",
+     "fontKey": "garamond400i",
+     "fontSize": 42,
+     "plate": false,
+     "bbox": {
+      "x": 457.77,
+      "y": 427.52,
+      "w": 1004.47,
+      "h": 109.62
+     },
+     "frames": {
+      "from": 9,
+      "to": 397
+     }
+    },
+    {
+     "id": "E9_02:attribution",
+     "shot_id": "E9_02",
+     "kind": "text",
+     "role": "attribution",
+     "text": "PRESIDENT NIXON — AUGUST 15, 1971",
+     "fontKey": "garamond700",
+     "fontSize": 28,
+     "plate": false,
+     "bbox": {
+      "x": 833.63,
+      "y": 551.14,
+      "w": 628.6,
+      "h": 36.54
+     },
+     "frames": {
+      "from": 36,
+      "to": 397
+     }
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_03",
+   "template": "KineticStatement",
+   "elements": [
+    {
+     "id": "E9_03:credit",
+     "shot_id": "E9_03",
+     "kind": "credit",
+     "text": "Address film, August 15, 1971 — Nixon Library / National Archives (via Internet Archive)",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 1040.15,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 72
+     }
+    },
+    {
+     "id": "E9_03:photo",
+     "shot_id": "E9_03",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 75
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.04,
+      "scaleTo": 1.2,
+      "txFrom": -1.2,
+      "txTo": 1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.31
+     }
+    },
+    {
+     "id": "E9_03:statement-plate-0",
+     "shot_id": "E9_03",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 199.45,
+      "y": 446.14,
+      "w": 1521.11,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 0,
+      "to": 75
+     }
+    },
+    {
+     "id": "E9_03:statement-0",
+     "shot_id": "E9_03",
+     "kind": "text",
+     "role": "statement",
+     "text": "The sentence had not been written in the Oval Office.",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 217.45,
+      "y": 458.14,
+      "w": 1485.11,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 0,
+      "to": 75
+     },
+     "lines": [
+      "The sentence had not been written in the Oval Office."
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 0,
+     "wordTimes": [
+      {
+       "text": "The",
+       "at": 0
+      },
+      {
+       "text": "sentence",
+       "at": 0
+      },
+      {
+       "text": "had",
+       "at": 0
+      },
+      {
+       "text": "not",
+       "at": 0
+      },
+      {
+       "text": "been",
+       "at": 0
+      },
+      {
+       "text": "written",
+       "at": 0
+      },
+      {
+       "text": "in",
+       "at": 0
+      },
+      {
+       "text": "the",
+       "at": 0
+      },
+      {
+       "text": "Oval",
+       "at": 0
+      },
+      {
+       "text": "Office.",
+       "at": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_04",
+   "template": "PhotoCard",
+   "elements": [
+    {
+     "id": "E9_04:credit",
+     "shot_id": "E9_04",
+     "kind": "credit",
+     "text": "President Nixon and the economic advisers at Camp David, August 15, 1971 — White House Photo Office, roll WHPO-7020, frame 17A (Nixon Library)",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 1719.82,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 293
+     }
+    },
+    {
+     "id": "E9_04:photo",
+     "shot_id": "E9_04",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 296
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.2,
+      "scaleTo": 1.04,
+      "txFrom": 1.2,
+      "txTo": -1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.45
+     }
+    },
+    {
+     "id": "E9_04:card-plate",
+     "shot_id": "E9_04",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 1348.08,
+      "y": 818.99,
+      "w": 508.56,
+      "h": 148.8
+     },
+     "frames": {
+      "from": 6,
+      "to": 296
+     }
+    },
+    {
+     "id": "E9_04:card-title",
+     "shot_id": "E9_04",
+     "kind": "text",
+     "role": "card-title",
+     "text": "CAMP DAVID",
+     "fontKey": "playfair700",
+     "fontSize": 47,
+     "plate": true,
+     "bbox": {
+      "x": 1362.08,
+      "y": 845.99,
+      "w": 317.62,
+      "h": 62.65
+     },
+     "frames": {
+      "from": 11,
+      "to": 296
+     }
+    },
+    {
+     "id": "E9_04:card-subline",
+     "shot_id": "E9_04",
+     "kind": "text",
+     "role": "card-subline",
+     "text": "Fifteen advisers — in secret, August 1971",
+     "fontKey": "garamond400i",
+     "fontSize": 30,
+     "plate": true,
+     "bbox": {
+      "x": 1362.08,
+      "y": 914.64,
+      "w": 480.56,
+      "h": 39.15
+     },
+     "frames": {
+      "from": 11,
+      "to": 296
+     }
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_05",
+   "template": "KineticStatement",
+   "elements": [
+    {
+     "id": "E9_05:credit",
+     "shot_id": "E9_05",
+     "kind": "credit",
+     "text": "Executive Order 11615, Federal Register, August 17, 1971 (36 FR 15728)",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 844.35,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 340
+     }
+    },
+    {
+     "id": "E9_05:photo",
+     "shot_id": "E9_05",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 343
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.04,
+      "scaleTo": 1.2,
+      "txFrom": -1.2,
+      "txTo": 1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.4
+     }
+    },
+    {
+     "id": "E9_05:statement-plate-0",
+     "shot_id": "E9_05",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 172.9,
+      "y": 362.82,
+      "w": 1574.2,
+      "h": 89.32
+     },
+     "frames": {
+      "from": 0,
+      "to": 343
+     }
+    },
+    {
+     "id": "E9_05:statement-0",
+     "shot_id": "E9_05",
+     "kind": "text",
+     "role": "statement",
+     "text": "So here is the question this story has to answer. If the suspension",
+     "fontKey": "playfair700",
+     "fontSize": 49,
+     "plate": true,
+     "bbox": {
+      "x": 190.9,
+      "y": 374.82,
+      "w": 1538.2,
+      "h": 65.32
+     },
+     "frames": {
+      "from": 0,
+      "to": 343
+     },
+     "lines": [
+      "So here is the question this story has to answer. If the suspension"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 0,
+     "wordTimes": [
+      {
+       "text": "So",
+       "at": 0
+      },
+      {
+       "text": "here",
+       "at": 0.113
+      },
+      {
+       "text": "is",
+       "at": 0.373
+      },
+      {
+       "text": "the",
+       "at": 0.493
+      },
+      {
+       "text": "question",
+       "at": 0.593
+      },
+      {
+       "text": "this",
+       "at": 0.973
+      },
+      {
+       "text": "story",
+       "at": 1.173
+      },
+      {
+       "text": "has",
+       "at": 1.493
+      },
+      {
+       "text": "to",
+       "at": 1.813
+      },
+      {
+       "text": "answer.",
+       "at": 1.953
+      },
+      {
+       "text": "If",
+       "at": 2.953
+      },
+      {
+       "text": "the",
+       "at": 3.073
+      },
+      {
+       "text": "suspension",
+       "at": 3.193
+      }
+     ]
+    },
+    {
+     "id": "E9_05:statement-plate-1",
+     "shot_id": "E9_05",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 168.29,
+      "y": 452.14,
+      "w": 1583.41,
+      "h": 89.32
+     },
+     "frames": {
+      "from": 104,
+      "to": 343
+     }
+    },
+    {
+     "id": "E9_05:statement-1",
+     "shot_id": "E9_05",
+     "kind": "text",
+     "role": "statement",
+     "text": "was temporary, why was it never lifted? What had already broken",
+     "fontKey": "playfair700",
+     "fontSize": 49,
+     "plate": true,
+     "bbox": {
+      "x": 186.29,
+      "y": 464.14,
+      "w": 1547.41,
+      "h": 65.32
+     },
+     "frames": {
+      "from": 109,
+      "to": 343
+     },
+     "lines": [
+      "was temporary, why was it never lifted? What had already broken"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 1,
+     "wordTimes": [
+      {
+       "text": "was",
+       "at": 3.633
+      },
+      {
+       "text": "temporary,",
+       "at": 3.853
+      },
+      {
+       "text": "why",
+       "at": 4.793
+      },
+      {
+       "text": "was",
+       "at": 4.893
+      },
+      {
+       "text": "it",
+       "at": 5.153
+      },
+      {
+       "text": "never",
+       "at": 5.253
+      },
+      {
+       "text": "lifted?",
+       "at": 5.433
+      },
+      {
+       "text": "What",
+       "at": 6.533
+      },
+      {
+       "text": "had",
+       "at": 6.733
+      },
+      {
+       "text": "already",
+       "at": 6.913
+      },
+      {
+       "text": "broken",
+       "at": 7.113
+      }
+     ]
+    },
+    {
+     "id": "E9_05:statement-plate-2",
+     "shot_id": "E9_05",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 241.61,
+      "y": 541.46,
+      "w": 1436.78,
+      "h": 89.32
+     },
+     "frames": {
+      "from": 221,
+      "to": 343
+     }
+    },
+    {
+     "id": "E9_05:statement-2",
+     "shot_id": "E9_05",
+     "kind": "text",
+     "role": "statement",
+     "text": "before that Sunday night that made going back impossible?",
+     "fontKey": "playfair700",
+     "fontSize": 49,
+     "plate": true,
+     "bbox": {
+      "x": 259.61,
+      "y": 553.46,
+      "w": 1400.78,
+      "h": 65.32
+     },
+     "frames": {
+      "from": 225,
+      "to": 343
+     },
+     "lines": [
+      "before that Sunday night that made going back impossible?"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 2,
+     "wordTimes": [
+      {
+       "text": "before",
+       "at": 7.513
+      },
+      {
+       "text": "that",
+       "at": 7.933
+      },
+      {
+       "text": "Sunday",
+       "at": 8.193
+      },
+      {
+       "text": "night",
+       "at": 8.533
+      },
+      {
+       "text": "that",
+       "at": 8.753
+      },
+      {
+       "text": "made",
+       "at": 9.173
+      },
+      {
+       "text": "going",
+       "at": 9.453
+      },
+      {
+       "text": "back",
+       "at": 9.753
+      },
+      {
+       "text": "impossible?",
+       "at": 10.073
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_06",
+   "template": "KineticStatement",
+   "elements": [
+    {
+     "id": "E9_06:credit",
+     "shot_id": "E9_06",
+     "kind": "credit",
+     "text": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 15.1 (FRASER)",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 971.8,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 346
+     }
+    },
+    {
+     "id": "E9_06:photo",
+     "shot_id": "E9_06",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 349
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.2,
+      "scaleTo": 1.04,
+      "txFrom": 1.2,
+      "txTo": -1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.4
+     }
+    },
+    {
+     "id": "E9_06:statement-plate-0",
+     "shot_id": "E9_06",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 156.59,
+      "y": 370.82,
+      "w": 1606.83,
+      "h": 83.98
+     },
+     "frames": {
+      "from": 0,
+      "to": 349
+     }
+    },
+    {
+     "id": "E9_06:statement-0",
+     "shot_id": "E9_06",
+     "kind": "text",
+     "role": "statement",
+     "text": "Whose money was on the table when the promise was made? Who ended",
+     "fontKey": "playfair700",
+     "fontSize": 45,
+     "plate": true,
+     "bbox": {
+      "x": 174.59,
+      "y": 382.82,
+      "w": 1570.83,
+      "h": 59.98
+     },
+     "frames": {
+      "from": 0,
+      "to": 349
+     },
+     "lines": [
+      "Whose money was on the table when the promise was made? Who ended"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 0,
+     "wordTimes": [
+      {
+       "text": "Whose",
+       "at": 0
+      },
+      {
+       "text": "money",
+       "at": 0.16
+      },
+      {
+       "text": "was",
+       "at": 0.44
+      },
+      {
+       "text": "on",
+       "at": 0.62
+      },
+      {
+       "text": "the",
+       "at": 0.72
+      },
+      {
+       "text": "table",
+       "at": 0.84
+      },
+      {
+       "text": "when",
+       "at": 1.1
+      },
+      {
+       "text": "the",
+       "at": 1.28
+      },
+      {
+       "text": "promise",
+       "at": 1.4
+      },
+      {
+       "text": "was",
+       "at": 1.66
+      },
+      {
+       "text": "made?",
+       "at": 1.84
+      },
+      {
+       "text": "Who",
+       "at": 2.68
+      },
+      {
+       "text": "ended",
+       "at": 2.78
+      }
+     ]
+    },
+    {
+     "id": "E9_06:statement-plate-1",
+     "shot_id": "E9_06",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 155.29,
+      "y": 454.81,
+      "w": 1609.42,
+      "h": 83.98
+     },
+     "frames": {
+      "from": 86,
+      "to": 349
+     }
+    },
+    {
+     "id": "E9_06:statement-1",
+     "shot_id": "E9_06",
+     "kind": "text",
+     "role": "statement",
+     "text": "up holding the dollars, and who was left holding the cost? To answer, we",
+     "fontKey": "playfair700",
+     "fontSize": 45,
+     "plate": true,
+     "bbox": {
+      "x": 173.29,
+      "y": 466.81,
+      "w": 1573.42,
+      "h": 59.98
+     },
+     "frames": {
+      "from": 90,
+      "to": 349
+     },
+     "lines": [
+      "up holding the dollars, and who was left holding the cost? To answer, we"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 1,
+     "wordTimes": [
+      {
+       "text": "up",
+       "at": 3
+      },
+      {
+       "text": "holding",
+       "at": 3.18
+      },
+      {
+       "text": "the",
+       "at": 3.38
+      },
+      {
+       "text": "dollars,",
+       "at": 3.54
+      },
+      {
+       "text": "and",
+       "at": 3.8
+      },
+      {
+       "text": "who",
+       "at": 4.32
+      },
+      {
+       "text": "was",
+       "at": 4.5
+      },
+      {
+       "text": "left",
+       "at": 4.7
+      },
+      {
+       "text": "holding",
+       "at": 4.92
+      },
+      {
+       "text": "the",
+       "at": 5.16
+      },
+      {
+       "text": "cost?",
+       "at": 5.32
+      },
+      {
+       "text": "To",
+       "at": 6.46
+      },
+      {
+       "text": "answer,",
+       "at": 6.56
+      },
+      {
+       "text": "we",
+       "at": 7.12
+      }
+     ]
+    },
+    {
+     "id": "E9_06:statement-plate-2",
+     "shot_id": "E9_06",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 167.31,
+      "y": 538.79,
+      "w": 1585.37,
+      "h": 83.98
+     },
+     "frames": {
+      "from": 213,
+      "to": 349
+     }
+    },
+    {
+     "id": "E9_06:statement-2",
+     "shot_id": "E9_06",
+     "kind": "text",
+     "role": "statement",
+     "text": "follow the money, where the dollars went, and what stood behind them.",
+     "fontKey": "playfair700",
+     "fontSize": 45,
+     "plate": true,
+     "bbox": {
+      "x": 185.31,
+      "y": 550.79,
+      "w": 1549.37,
+      "h": 59.98
+     },
+     "frames": {
+      "from": 218,
+      "to": 349
+     },
+     "lines": [
+      "follow the money, where the dollars went, and what stood behind them."
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 2,
+     "wordTimes": [
+      {
+       "text": "follow",
+       "at": 7.26
+      },
+      {
+       "text": "the",
+       "at": 7.54
+      },
+      {
+       "text": "money,",
+       "at": 7.7
+      },
+      {
+       "text": "where",
+       "at": 7.92
+      },
+      {
+       "text": "the",
+       "at": 8.54
+      },
+      {
+       "text": "dollars",
+       "at": 8.72
+      },
+      {
+       "text": "went,",
+       "at": 8.9
+      },
+      {
+       "text": "and",
+       "at": 9.48
+      },
+      {
+       "text": "what",
+       "at": 9.66
+      },
+      {
+       "text": "stood",
+       "at": 9.92
+      },
+      {
+       "text": "behind",
+       "at": 10.1
+      },
+      {
+       "text": "them.",
+       "at": 10.38
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_07",
+   "template": "KineticStatement",
+   "elements": [
+    {
+     "id": "E9_07:credit",
+     "shot_id": "E9_07",
+     "kind": "credit",
+     "text": "Treasury Secretary Henry Morgenthau Jr. opens the Bretton Woods conference, 1944 — U.S. Treasury",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 1142.98,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 354
+     }
+    },
+    {
+     "id": "E9_07:photo",
+     "shot_id": "E9_07",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 357
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.04,
+      "scaleTo": 1.2,
+      "txFrom": -1.2,
+      "txTo": 1.2
+     },
+     "focal": {
+      "x": 0.46,
+      "y": 0.2
+     }
+    },
+    {
+     "id": "E9_07:statement-plate-0",
+     "shot_id": "E9_07",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 153.39,
+      "y": 364.82,
+      "w": 1613.22,
+      "h": 87.98
+     },
+     "frames": {
+      "from": 0,
+      "to": 357
+     }
+    },
+    {
+     "id": "E9_07:statement-0",
+     "shot_id": "E9_07",
+     "kind": "text",
+     "role": "statement",
+     "text": "The promise was written in 1944 at Bretton Woods, New Hampshire.",
+     "fontKey": "playfair700",
+     "fontSize": 48,
+     "plate": true,
+     "bbox": {
+      "x": 171.39,
+      "y": 376.82,
+      "w": 1577.22,
+      "h": 63.98
+     },
+     "frames": {
+      "from": 0,
+      "to": 357
+     },
+     "lines": [
+      "The promise was written in 1944 at Bretton Woods, New Hampshire."
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 0,
+     "wordTimes": [
+      {
+       "text": "The",
+       "at": 0.007
+      },
+      {
+       "text": "promise",
+       "at": 0.027
+      },
+      {
+       "text": "was",
+       "at": 0.327
+      },
+      {
+       "text": "written",
+       "at": 0.547
+      },
+      {
+       "text": "in",
+       "at": 0.747
+      },
+      {
+       "text": "1944",
+       "at": 0.967
+      },
+      {
+       "text": "at",
+       "at": 1.787
+      },
+      {
+       "text": "Bretton",
+       "at": 2.207
+      },
+      {
+       "text": "Woods,",
+       "at": 2.507
+      },
+      {
+       "text": "New",
+       "at": 2.787
+      },
+      {
+       "text": "Hampshire.",
+       "at": 2.847
+      }
+     ]
+    },
+    {
+     "id": "E9_07:statement-plate-1",
+     "shot_id": "E9_07",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 201.04,
+      "y": 452.81,
+      "w": 1517.91,
+      "h": 87.98
+     },
+     "frames": {
+      "from": 91,
+      "to": 357
+     }
+    },
+    {
+     "id": "E9_07:statement-1",
+     "shot_id": "E9_07",
+     "kind": "text",
+     "role": "statement",
+     "text": "44 nations sent 730 delegates. They built two institutions side by",
+     "fontKey": "playfair700",
+     "fontSize": 48,
+     "plate": true,
+     "bbox": {
+      "x": 219.04,
+      "y": 464.81,
+      "w": 1481.91,
+      "h": 63.98
+     },
+     "frames": {
+      "from": 95,
+      "to": 357
+     },
+     "lines": [
+      "44 nations sent 730 delegates. They built two institutions side by"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 1,
+     "wordTimes": [
+      {
+       "text": "44",
+       "at": 3.167
+      },
+      {
+       "text": "nations",
+       "at": 4.107
+      },
+      {
+       "text": "sent",
+       "at": 4.587
+      },
+      {
+       "text": "730",
+       "at": 4.907
+      },
+      {
+       "text": "delegates.",
+       "at": 5.947
+      },
+      {
+       "text": "They",
+       "at": 6.607
+      },
+      {
+       "text": "built",
+       "at": 7.167
+      },
+      {
+       "text": "two",
+       "at": 7.327
+      },
+      {
+       "text": "institutions",
+       "at": 7.507
+      },
+      {
+       "text": "side",
+       "at": 8.087
+      },
+      {
+       "text": "by",
+       "at": 8.387
+      }
+     ]
+    },
+    {
+     "id": "E9_07:statement-plate-2",
+     "shot_id": "E9_07",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 255.63,
+      "y": 540.79,
+      "w": 1408.74,
+      "h": 87.98
+     },
+     "frames": {
+      "from": 250,
+      "to": 357
+     }
+    },
+    {
+     "id": "E9_07:statement-2",
+     "shot_id": "E9_07",
+     "kind": "text",
+     "role": "statement",
+     "text": "side, the International Monetary Fund and Bank, the World",
+     "fontKey": "playfair700",
+     "fontSize": 48,
+     "plate": true,
+     "bbox": {
+      "x": 273.63,
+      "y": 552.79,
+      "w": 1372.74,
+      "h": 63.98
+     },
+     "frames": {
+      "from": 254,
+      "to": 357
+     },
+     "lines": [
+      "side, the International Monetary Fund and Bank, the World"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 2,
+     "wordTimes": [
+      {
+       "text": "side,",
+       "at": 8.467
+      },
+      {
+       "text": "the",
+       "at": 8.927
+      },
+      {
+       "text": "International",
+       "at": 9.387
+      },
+      {
+       "text": "Monetary",
+       "at": 9.807
+      },
+      {
+       "text": "Fund",
+       "at": 10.327
+      },
+      {
+       "text": "and",
+       "at": 10.627
+      },
+      {
+       "text": "Bank,",
+       "at": 10.707
+      },
+      {
+       "text": "the",
+       "at": 10.867
+      },
+      {
+       "text": "World",
+       "at": 11.007
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_08",
+   "template": "DocPage",
+   "elements": [
+    {
+     "id": "E9_08:credit",
+     "shot_id": "E9_08",
+     "kind": "credit",
+     "text": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 14.1 (FRASER)",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 971.8,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 835
+     }
+    },
+    {
+     "id": "E9_08:doc",
+     "shot_id": "E9_08",
+     "kind": "doc",
+     "plate": false,
+     "bbox": {
+      "x": 634.1,
+      "y": 64.8,
+      "w": 651.8,
+      "h": 864
+     },
+     "frames": {
+      "from": 0,
+      "to": 838
+     },
+     "focus": {
+      "x0": 0.2059,
+      "y0": 0.2059,
+      "x1": 0.7941,
+      "y1": 0.7941
+     },
+     "zoom": {
+      "z": 1.83,
+      "cx": 960,
+      "cy": 496.8,
+      "land_s": 2.5
+     },
+     "cam": {
+      "move": "push-in",
+      "from": {
+       "z": 1,
+       "cx": 960,
+       "cy": 496.8
+      },
+      "to": {
+       "z": 1.83,
+       "cx": 960,
+       "cy": 496.8
+      },
+      "land_s": 2.5
+     }
+    },
+    {
+     "id": "E9_08:caption-plate",
+     "shot_id": "E9_08",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 372.72,
+      "y": 916.64,
+      "w": 1174.57,
+      "h": 57.15
+     },
+     "frames": {
+      "from": 661,
+      "to": 838
+     }
+    },
+    {
+     "id": "E9_08:caption",
+     "shot_id": "E9_08",
+     "kind": "text",
+     "role": "caption",
+     "text": "The United States' gold stock, 1949–1970 — the door that stayed shut",
+     "fontKey": "garamond700",
+     "fontSize": 30,
+     "plate": true,
+     "bbox": {
+      "x": 388.72,
+      "y": 925.64,
+      "w": 1142.57,
+      "h": 39.15
+     },
+     "frames": {
+      "from": 665,
+      "to": 838
+     }
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_09",
+   "template": "BarChart",
+   "elements": [
+    {
+     "id": "E9_09:credit",
+     "shot_id": "E9_09",
+     "kind": "credit",
+     "text": "Federal Reserve, Banking and Monetary Statistics 1941–1970 (FRASER)",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 849.36,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 399
+     }
+    },
+    {
+     "id": "E9_09:photo",
+     "shot_id": "E9_09",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 402
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.04,
+      "scaleTo": 1.2,
+      "txFrom": -1.2,
+      "txTo": 1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.6
+     }
+    },
+    {
+     "id": "E9_09:chart-plate",
+     "shot_id": "E9_09",
+     "kind": "plate",
+     "plate": true,
+     "bbox": {
+      "x": 63.36,
+      "y": 47.52,
+      "w": 1793.28,
+      "h": 976.32
+     },
+     "frames": {
+      "from": 0,
+      "to": 402
+     }
+    },
+    {
+     "id": "E9_09:chart-title",
+     "shot_id": "E9_09",
+     "kind": "text",
+     "role": "chart-title",
+     "text": "THE CONDITION — 1949",
+     "fontKey": "playfair700",
+     "fontSize": 40,
+     "plate": true,
+     "bbox": {
+      "x": 715.48,
+      "y": 75.52,
+      "w": 489.05,
+      "h": 53.32
+     },
+     "frames": {
+      "from": 8,
+      "to": 402
+     }
+    },
+    {
+     "id": "E9_09:chart",
+     "shot_id": "E9_09",
+     "kind": "chart",
+     "chartKind": "BarChart",
+     "bbox": {
+      "x": 99.36,
+      "y": 144.84,
+      "w": 1721.28,
+      "h": 824.95
+     },
+     "frames": {
+      "from": 0,
+      "to": 402
+     },
+     "drawFrames": {
+      "from": 1,
+      "to": 27
+     },
+     "geometry": {
+      "rects": [
+       {
+        "x": 117.36,
+        "y": 191.38,
+        "w": 833.64,
+        "h": 736.48,
+        "color": "#c9aa73"
+       },
+       {
+        "x": 969,
+        "y": 721.29,
+        "w": 833.64,
+        "h": 206.57,
+        "color": "#c9aa73"
+       }
+      ],
+      "labels": [
+       {
+        "text": "$24.6B",
+        "x": 491.24,
+        "y": 150.84,
+        "w": 85.88,
+        "fontKey": "garamond700",
+        "size": 28,
+        "color": "#f2ece1",
+        "align": "left",
+        "h": 36.54
+       },
+       {
+        "text": "GOLD",
+        "x": 497.11,
+        "y": 935.86,
+        "w": 74.15,
+        "fontKey": "garamond400",
+        "size": 26,
+        "color": "#b8b0a0",
+        "align": "left",
+        "h": 33.93
+       },
+       {
+        "text": "$6.9B",
+        "x": 1350.66,
+        "y": 680.75,
+        "w": 70.32,
+        "fontKey": "garamond700",
+        "size": 28,
+        "color": "#f2ece1",
+        "align": "left",
+        "h": 36.54
+       },
+       {
+        "text": "CLAIMS",
+        "x": 1335.42,
+        "y": 935.86,
+        "w": 100.79,
+        "fontKey": "garamond400",
+        "size": 26,
+        "color": "#b8b0a0",
+        "align": "left",
+        "h": 33.93
+       }
+      ],
+      "baseline": {
+       "x0": 99.36,
+       "x1": 1820.64,
+       "y": 927.86
+      }
+     }
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_10",
+   "template": "DocPage",
+   "elements": [
+    {
+     "id": "E9_10:credit",
+     "shot_id": "E9_10",
+     "kind": "credit",
+     "text": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 14.2 (FRASER)",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 971.8,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 287
+     }
+    },
+    {
+     "id": "E9_10:doc",
+     "shot_id": "E9_10",
+     "kind": "doc",
+     "plate": false,
+     "bbox": {
+      "x": 638.38,
+      "y": 64.8,
+      "w": 643.25,
+      "h": 864
+     },
+     "frames": {
+      "from": 0,
+      "to": 290
+     },
+     "focus": {
+      "x0": 0.2059,
+      "y0": 0.2059,
+      "x1": 0.7941,
+      "y1": 0.7941
+     },
+     "zoom": {
+      "z": 1.83,
+      "cx": 960,
+      "cy": 496.8,
+      "land_s": 2.5
+     },
+     "cam": {
+      "move": "push-in",
+      "from": {
+       "z": 1,
+       "cx": 960,
+       "cy": 496.8
+      },
+      "to": {
+       "z": 1.83,
+       "cx": 960,
+       "cy": 496.8
+      },
+      "land_s": 2.5
+     }
+    },
+    {
+     "id": "E9_10:caption-plate",
+     "shot_id": "E9_10",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 360.67,
+      "y": 916.64,
+      "w": 1198.67,
+      "h": 57.15
+     },
+     "frames": {
+      "from": 125,
+      "to": 290
+     }
+    },
+    {
+     "id": "E9_10:caption",
+     "shot_id": "E9_10",
+     "kind": "text",
+     "role": "caption",
+     "text": "Gold flows by country, 1969–1970 — Switzerland and France drew gold",
+     "fontKey": "garamond700",
+     "fontSize": 30,
+     "plate": true,
+     "bbox": {
+      "x": 376.67,
+      "y": 925.64,
+      "w": 1166.67,
+      "h": 39.15
+     },
+     "frames": {
+      "from": 130,
+      "to": 290
+     }
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_11",
+   "template": "DocPage",
+   "elements": [
+    {
+     "id": "E9_11:credit",
+     "shot_id": "E9_11",
+     "kind": "credit",
+     "text": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 14.1 (FRASER)",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 971.8,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 228
+     }
+    },
+    {
+     "id": "E9_11:doc",
+     "shot_id": "E9_11",
+     "kind": "doc",
+     "plate": false,
+     "bbox": {
+      "x": 635.74,
+      "y": 64.8,
+      "w": 648.52,
+      "h": 864
+     },
+     "frames": {
+      "from": 0,
+      "to": 231
+     },
+     "focus": {
+      "x0": 0.1,
+      "y0": 0.1,
+      "x1": 0.9,
+      "y1": 0.9
+     },
+     "zoom": {
+      "z": 1.5,
+      "cx": 936.85,
+      "cy": 547.26,
+      "land_s": 2.5
+     },
+     "cam": {
+      "move": "pan-v",
+      "from": {
+       "z": 2,
+       "cx": 929.13,
+       "cy": 848.02
+      },
+      "to": {
+       "z": 2,
+       "cx": 929.13,
+       "cy": 251.34
+      },
+      "land_s": 2.5
+     }
+    },
+    {
+     "id": "E9_11:band",
+     "shot_id": "E9_11",
+     "kind": "band",
+     "plate": false,
+     "bbox": {
+      "x": 715.57,
+      "y": 193.62,
+      "w": 519.72,
+      "h": 596.68
+     },
+     "frames": {
+      "from": 15,
+      "to": 231
+     },
+     "draw": {
+      "from": 0.5,
+      "to": 7.2
+     }
+    },
+    {
+     "id": "E9_11:caption-plate",
+     "shot_id": "E9_11",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 579.7,
+      "y": 916.64,
+      "w": 760.6,
+      "h": 57.15
+     },
+     "frames": {
+      "from": 114,
+      "to": 231
+     }
+    },
+    {
+     "id": "E9_11:caption",
+     "shot_id": "E9_11",
+     "kind": "text",
+     "role": "caption",
+     "text": "The gold stock, month by month, 1963–1970",
+     "fontKey": "garamond700",
+     "fontSize": 30,
+     "plate": true,
+     "bbox": {
+      "x": 595.7,
+      "y": 925.64,
+      "w": 728.6,
+      "h": 39.15
+     },
+     "frames": {
+      "from": 119,
+      "to": 231
+     }
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_12",
+   "template": "SlopeChart",
+   "elements": [
+    {
+     "id": "E9_12:credit",
+     "shot_id": "E9_12",
+     "kind": "credit",
+     "text": "Federal Reserve, Banking and Monetary Statistics 1941–1970 (FRASER)",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 849.36,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 766
+     }
+    },
+    {
+     "id": "E9_12:photo",
+     "shot_id": "E9_12",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 769
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.04,
+      "scaleTo": 1.2,
+      "txFrom": -1.2,
+      "txTo": 1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.3
+     }
+    },
+    {
+     "id": "E9_12:chart-plate",
+     "shot_id": "E9_12",
+     "kind": "plate",
+     "plate": true,
+     "bbox": {
+      "x": 63.36,
+      "y": 47.52,
+      "w": 1793.28,
+      "h": 976.32
+     },
+     "frames": {
+      "from": 0,
+      "to": 769
+     }
+    },
+    {
+     "id": "E9_12:chart-title",
+     "shot_id": "E9_12",
+     "kind": "text",
+     "role": "chart-title",
+     "text": "THE CROSSING — CLAIMS PASS GOLD",
+     "fontKey": "playfair700",
+     "fontSize": 40,
+     "plate": true,
+     "bbox": {
+      "x": 569.11,
+      "y": 75.52,
+      "w": 781.79,
+      "h": 53.32
+     },
+     "frames": {
+      "from": 8,
+      "to": 769
+     }
+    },
+    {
+     "id": "E9_12:chart",
+     "shot_id": "E9_12",
+     "kind": "chart",
+     "chartKind": "SlopeChart",
+     "bbox": {
+      "x": 99.36,
+      "y": 144.84,
+      "w": 1721.28,
+      "h": 824.95
+     },
+     "frames": {
+      "from": 0,
+      "to": 769
+     },
+     "drawFrames": {
+      "from": 1,
+      "to": 28
+     },
+     "geometry": {
+      "lines": [
+       {
+        "x1": 411.13,
+        "y1": 619.93,
+        "x2": 1494.43,
+        "y2": 841.96,
+        "color": "#b0563f",
+        "w": 2.5
+       },
+       {
+        "x1": 411.13,
+        "y1": 911.03,
+        "x2": 1494.43,
+        "y2": 251.53,
+        "color": "#c9aa73",
+        "w": 4.5
+       }
+      ],
+      "labels": [
+       {
+        "text": "GOLD $24.6B",
+        "x": 99.36,
+        "y": 602.96,
+        "w": 295.77,
+        "fontKey": "garamond700",
+        "size": 26,
+        "color": "#f2ece1",
+        "align": "right",
+        "h": 33.93
+       },
+       {
+        "text": "GOLD $11.1B",
+        "x": 1510.43,
+        "y": 824.99,
+        "w": 310.21,
+        "fontKey": "garamond700",
+        "size": 26,
+        "color": "#f2ece1",
+        "align": "left",
+        "h": 33.93
+       },
+       {
+        "text": "DOLLAR CLAIMS $6.9B",
+        "x": 99.36,
+        "y": 894.07,
+        "w": 295.77,
+        "fontKey": "garamond700",
+        "size": 26,
+        "color": "#f2ece1",
+        "align": "right",
+        "h": 33.93
+       },
+       {
+        "text": "DOLLAR CLAIMS $47.0B",
+        "x": 1510.43,
+        "y": 234.56,
+        "w": 310.21,
+        "fontKey": "garamond700",
+        "size": 26,
+        "color": "#f2ece1",
+        "align": "left",
+        "h": 33.93
+       },
+       {
+        "text": "1949",
+        "x": 358.71,
+        "y": 144.84,
+        "w": 52.42,
+        "fontKey": "garamond400",
+        "size": 26,
+        "color": "#b8b0a0",
+        "align": "left",
+        "h": 33.93
+       },
+       {
+        "text": "1970",
+        "x": 1494.43,
+        "y": 144.84,
+        "w": 52.42,
+        "fontKey": "garamond400",
+        "size": 26,
+        "color": "#b8b0a0",
+        "align": "left",
+        "h": 33.93
+       }
+      ],
+      "axis": {
+       "x1": 411.13,
+       "x2": 1494.43,
+       "y0": 194.77,
+       "y1": 967.79
+      }
+     }
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_13",
+   "template": "KineticStatement",
+   "elements": [
+    {
+     "id": "E9_13:credit",
+     "shot_id": "E9_13",
+     "kind": "credit",
+     "text": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 15.1 (FRASER)",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 971.8,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 306
+     }
+    },
+    {
+     "id": "E9_13:photo",
+     "shot_id": "E9_13",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 309
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.2,
+      "scaleTo": 1.04,
+      "txFrom": 1.2,
+      "txTo": -1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.4
+     }
+    },
+    {
+     "id": "E9_13:statement-plate-0",
+     "shot_id": "E9_13",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 192.93,
+      "y": 344.83,
+      "w": 1534.14,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 0,
+      "to": 309
+     }
+    },
+    {
+     "id": "E9_13:statement-0",
+     "shot_id": "E9_13",
+     "kind": "text",
+     "role": "statement",
+     "text": "The defences had already begun. In October 1960, the",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 210.93,
+      "y": 356.83,
+      "w": 1498.14,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 0,
+      "to": 309
+     },
+     "lines": [
+      "The defences had already begun. In October 1960, the"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 0,
+     "wordTimes": [
+      {
+       "text": "The",
+       "at": 0
+      },
+      {
+       "text": "defences",
+       "at": 0.174
+      },
+      {
+       "text": "had",
+       "at": 0.494
+      },
+      {
+       "text": "already",
+       "at": 0.794
+      },
+      {
+       "text": "begun.",
+       "at": 1.114
+      },
+      {
+       "text": "In",
+       "at": 2.294
+      },
+      {
+       "text": "October",
+       "at": 2.334
+      },
+      {
+       "text": "1960,",
+       "at": 2.714
+      },
+      {
+       "text": "the",
+       "at": 3.234
+      }
+     ]
+    },
+    {
+     "id": "E9_13:statement-plate-1",
+     "shot_id": "E9_13",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 156.27,
+      "y": 446.14,
+      "w": 1607.46,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 111,
+      "to": 309
+     }
+    },
+    {
+     "id": "E9_13:statement-1",
+     "shot_id": "E9_13",
+     "kind": "text",
+     "role": "statement",
+     "text": "price of gold in London had spiked to $40 an ounce. The",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 174.27,
+      "y": 458.14,
+      "w": 1571.46,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 115,
+      "to": 309
+     },
+     "lines": [
+      "price of gold in London had spiked to $40 an ounce. The"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 1,
+     "wordTimes": [
+      {
+       "text": "price",
+       "at": 3.834
+      },
+      {
+       "text": "of",
+       "at": 4.054
+      },
+      {
+       "text": "gold",
+       "at": 4.194
+      },
+      {
+       "text": "in",
+       "at": 4.474
+      },
+      {
+       "text": "London",
+       "at": 4.594
+      },
+      {
+       "text": "had",
+       "at": 4.934
+      },
+      {
+       "text": "spiked",
+       "at": 5.174
+      },
+      {
+       "text": "to",
+       "at": 5.474
+      },
+      {
+       "text": "$40",
+       "at": 5.824
+      },
+      {
+       "text": "an",
+       "at": 6.174
+      },
+      {
+       "text": "ounce.",
+       "at": 6.514
+      },
+      {
+       "text": "The",
+       "at": 7.294
+      }
+     ]
+    },
+    {
+     "id": "E9_13:statement-plate-2",
+     "shot_id": "E9_13",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 431.81,
+      "y": 547.46,
+      "w": 1056.38,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 217,
+      "to": 309
+     }
+    },
+    {
+     "id": "E9_13:statement-2",
+     "shot_id": "E9_13",
+     "kind": "text",
+     "role": "statement",
+     "text": "market was testing the official price.",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 449.81,
+      "y": 559.46,
+      "w": 1020.38,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 222,
+      "to": 309
+     },
+     "lines": [
+      "market was testing the official price."
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 2,
+     "wordTimes": [
+      {
+       "text": "market",
+       "at": 7.394
+      },
+      {
+       "text": "was",
+       "at": 7.654
+      },
+      {
+       "text": "testing",
+       "at": 7.894
+      },
+      {
+       "text": "the",
+       "at": 8.334
+      },
+      {
+       "text": "official",
+       "at": 8.494
+      },
+      {
+       "text": "price.",
+       "at": 8.774
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_14",
+   "template": "KineticStatement",
+   "elements": [
+    {
+     "id": "E9_14:credit",
+     "shot_id": "E9_14",
+     "kind": "credit",
+     "text": "Proclamation 4074, Federal Register, August 17, 1971 (36 FR 15724)",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 805.93,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 233
+     }
+    },
+    {
+     "id": "E9_14:photo",
+     "shot_id": "E9_14",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 236
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.04,
+      "scaleTo": 1.2,
+      "txFrom": -1.2,
+      "txTo": 1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.4
+     }
+    },
+    {
+     "id": "E9_14:statement-plate-0",
+     "shot_id": "E9_14",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 174.02,
+      "y": 344.83,
+      "w": 1571.96,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 0,
+      "to": 236
+     }
+    },
+    {
+     "id": "E9_14:statement-0",
+     "shot_id": "E9_14",
+     "kind": "text",
+     "role": "statement",
+     "text": "On November 1, 1961, the United States and its partners",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 192.02,
+      "y": 356.83,
+      "w": 1535.96,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 0,
+      "to": 236
+     },
+     "lines": [
+      "On November 1, 1961, the United States and its partners"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 0,
+     "wordTimes": [
+      {
+       "text": "On",
+       "at": 0
+      },
+      {
+       "text": "November",
+       "at": 0
+      },
+      {
+       "text": "1,",
+       "at": 0
+      },
+      {
+       "text": "1961,",
+       "at": 0
+      },
+      {
+       "text": "the",
+       "at": 2.274
+      },
+      {
+       "text": "United",
+       "at": 2.274
+      },
+      {
+       "text": "States",
+       "at": 2.274
+      },
+      {
+       "text": "and",
+       "at": 2.274
+      },
+      {
+       "text": "its",
+       "at": 2.274
+      },
+      {
+       "text": "partners",
+       "at": 2.274
+      }
+     ]
+    },
+    {
+     "id": "E9_14:statement-plate-1",
+     "shot_id": "E9_14",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 233.89,
+      "y": 446.14,
+      "w": 1452.23,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 64,
+      "to": 236
+     }
+    },
+    {
+     "id": "E9_14:statement-1",
+     "shot_id": "E9_14",
+     "kind": "text",
+     "role": "statement",
+     "text": "formed the London Gold Pool, selling gold into the",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 251.89,
+      "y": 458.14,
+      "w": 1416.23,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 68,
+      "to": 236
+     },
+     "lines": [
+      "formed the London Gold Pool, selling gold into the"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 1,
+     "wordTimes": [
+      {
+       "text": "formed",
+       "at": 2.274
+      },
+      {
+       "text": "the",
+       "at": 2.274
+      },
+      {
+       "text": "London",
+       "at": 2.274
+      },
+      {
+       "text": "Gold",
+       "at": 2.274
+      },
+      {
+       "text": "Pool,",
+       "at": 2.274
+      },
+      {
+       "text": "selling",
+       "at": 5.954
+      },
+      {
+       "text": "gold",
+       "at": 5.954
+      },
+      {
+       "text": "into",
+       "at": 5.954
+      },
+      {
+       "text": "the",
+       "at": 5.954
+      }
+     ]
+    },
+    {
+     "id": "E9_14:statement-plate-2",
+     "shot_id": "E9_14",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 304.01,
+      "y": 547.46,
+      "w": 1311.98,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 174,
+      "to": 236
+     }
+    },
+    {
+     "id": "E9_14:statement-2",
+     "shot_id": "E9_14",
+     "kind": "text",
+     "role": "statement",
+     "text": "market to hold the price at thirty-five dollars.",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 322.01,
+      "y": 559.46,
+      "w": 1275.98,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 179,
+      "to": 236
+     },
+     "lines": [
+      "market to hold the price at thirty-five dollars."
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 2,
+     "wordTimes": [
+      {
+       "text": "market",
+       "at": 5.954
+      },
+      {
+       "text": "to",
+       "at": 7.054
+      },
+      {
+       "text": "hold",
+       "at": 7.054
+      },
+      {
+       "text": "the",
+       "at": 7.054
+      },
+      {
+       "text": "price",
+       "at": 7.054
+      },
+      {
+       "text": "at",
+       "at": 7.054
+      },
+      {
+       "text": "thirty-five",
+       "at": 7.054
+      },
+      {
+       "text": "dollars.",
+       "at": 7.054
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_15",
+   "template": "KineticStatement",
+   "elements": [
+    {
+     "id": "E9_15:credit",
+     "shot_id": "E9_15",
+     "kind": "credit",
+     "text": "Proclamation 4074, Federal Register, August 17, 1971 (36 FR 15725)",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 805.93,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 402
+     }
+    },
+    {
+     "id": "E9_15:photo",
+     "shot_id": "E9_15",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 405
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.2,
+      "scaleTo": 1.04,
+      "txFrom": 1.2,
+      "txTo": -1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.4
+     }
+    },
+    {
+     "id": "E9_15:statement-plate-0",
+     "shot_id": "E9_15",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 226.27,
+      "y": 344.83,
+      "w": 1467.45,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 0,
+      "to": 405
+     }
+    },
+    {
+     "id": "E9_15:statement-0",
+     "shot_id": "E9_15",
+     "kind": "text",
+     "role": "statement",
+     "text": "at $35. The pool held for six years. In March 1968, it",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 244.27,
+      "y": 356.83,
+      "w": 1431.45,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 0,
+      "to": 405
+     },
+     "lines": [
+      "at $35. The pool held for six years. In March 1968, it"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 0,
+     "wordTimes": [
+      {
+       "text": "at",
+       "at": 0.008
+      },
+      {
+       "text": "$35.",
+       "at": 0.508
+      },
+      {
+       "text": "The",
+       "at": 1.788
+      },
+      {
+       "text": "pool",
+       "at": 1.968
+      },
+      {
+       "text": "held",
+       "at": 2.188
+      },
+      {
+       "text": "for",
+       "at": 2.508
+      },
+      {
+       "text": "six",
+       "at": 2.708
+      },
+      {
+       "text": "years.",
+       "at": 3.008
+      },
+      {
+       "text": "In",
+       "at": 4.428
+      },
+      {
+       "text": "March",
+       "at": 4.548
+      },
+      {
+       "text": "1968,",
+       "at": 4.808
+      },
+      {
+       "text": "it",
+       "at": 6.028
+      }
+     ]
+    },
+    {
+     "id": "E9_15:statement-plate-1",
+     "shot_id": "E9_15",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 185.35,
+      "y": 446.14,
+      "w": 1549.3,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 178,
+      "to": 405
+     }
+    },
+    {
+     "id": "E9_15:statement-1",
+     "shot_id": "E9_15",
+     "kind": "text",
+     "role": "statement",
+     "text": "collapsed, and the world was left with two gold prices,",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 203.35,
+      "y": 458.14,
+      "w": 1513.3,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 183,
+      "to": 405
+     },
+     "lines": [
+      "collapsed, and the world was left with two gold prices,"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 1,
+     "wordTimes": [
+      {
+       "text": "collapsed,",
+       "at": 6.088
+      },
+      {
+       "text": "and",
+       "at": 7.188
+      },
+      {
+       "text": "the",
+       "at": 7.248
+      },
+      {
+       "text": "world",
+       "at": 7.348
+      },
+      {
+       "text": "was",
+       "at": 7.628
+      },
+      {
+       "text": "left",
+       "at": 7.868
+      },
+      {
+       "text": "with",
+       "at": 8.128
+      },
+      {
+       "text": "two",
+       "at": 8.348
+      },
+      {
+       "text": "gold",
+       "at": 8.668
+      },
+      {
+       "text": "prices,",
+       "at": 8.948
+      }
+     ]
+    },
+    {
+     "id": "E9_15:statement-plate-2",
+     "shot_id": "E9_15",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 330.35,
+      "y": 547.46,
+      "w": 1259.3,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 296,
+      "to": 405
+     }
+    },
+    {
+     "id": "E9_15:statement-2",
+     "shot_id": "E9_15",
+     "kind": "text",
+     "role": "statement",
+     "text": "one for governments, one for everyone else.",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 348.35,
+      "y": 559.46,
+      "w": 1223.3,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 301,
+      "to": 405
+     },
+     "lines": [
+      "one for governments, one for everyone else."
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 2,
+     "wordTimes": [
+      {
+       "text": "one",
+       "at": 10.028
+      },
+      {
+       "text": "for",
+       "at": 10.128
+      },
+      {
+       "text": "governments,",
+       "at": 10.248
+      },
+      {
+       "text": "one",
+       "at": 11.388
+      },
+      {
+       "text": "for",
+       "at": 11.548
+      },
+      {
+       "text": "everyone",
+       "at": 11.728
+      },
+      {
+       "text": "else.",
+       "at": 11.988
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_16",
+   "template": "NumberCard",
+   "elements": [
+    {
+     "id": "E9_16:credit",
+     "shot_id": "E9_16",
+     "kind": "credit",
+     "text": "A bank vault door — Carol M. Highsmith, Library of Congress",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 734.41,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 387
+     }
+    },
+    {
+     "id": "E9_16:photo",
+     "shot_id": "E9_16",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 390
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.04,
+      "scaleTo": 1.2,
+      "txFrom": -1.2,
+      "txTo": 1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.5
+     }
+    },
+    {
+     "id": "E9_16:value-plate",
+     "shot_id": "E9_16",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 682.9,
+      "y": 361.23,
+      "w": 554.21,
+      "h": 227.95
+     },
+     "frames": {
+      "from": 287,
+      "to": 390
+     }
+    },
+    {
+     "id": "E9_16:value",
+     "shot_id": "E9_16",
+     "kind": "text",
+     "role": "value",
+     "text": "$10.2B",
+     "fontKey": "playfair900",
+     "fontSize": 150,
+     "plate": true,
+     "bbox": {
+      "x": 706.9,
+      "y": 375.23,
+      "w": 506.21,
+      "h": 199.95
+     },
+     "frames": {
+      "from": 291,
+      "to": 390
+     },
+     "anchors": [
+      {
+       "value": 0,
+       "at": 9.708
+      },
+      {
+       "value": 10.2,
+       "at": 11.008
+      }
+     ]
+    },
+    {
+     "id": "E9_16:value-label-plate",
+     "shot_id": "E9_16",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 787.47,
+      "y": 581.17,
+      "w": 345.06,
+      "h": 72.37
+     },
+     "frames": {
+      "from": 287,
+      "to": 390
+     }
+    },
+    {
+     "id": "E9_16:value-label",
+     "shot_id": "E9_16",
+     "kind": "text",
+     "role": "value-label",
+     "text": "the Fed's gold count",
+     "fontKey": "garamond400",
+     "fontSize": 34,
+     "plate": true,
+     "bbox": {
+      "x": 811.47,
+      "y": 595.17,
+      "w": 297.06,
+      "h": 44.37
+     },
+     "frames": {
+      "from": 291,
+      "to": 390
+     }
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_17",
+   "template": "MoneyFlow",
+   "elements": [
+    {
+     "id": "E9_17:credit",
+     "shot_id": "E9_17",
+     "kind": "credit",
+     "text": "Federal Reserve staff count, August 1971 (Ford Library)",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 656.55,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 459
+     }
+    },
+    {
+     "id": "E9_17:photo",
+     "shot_id": "E9_17",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 462
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.2,
+      "scaleTo": 1.04,
+      "txFrom": 1.2,
+      "txTo": -1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.3
+     }
+    },
+    {
+     "id": "E9_17:chart-plate",
+     "shot_id": "E9_17",
+     "kind": "plate",
+     "plate": true,
+     "bbox": {
+      "x": 63.36,
+      "y": 47.52,
+      "w": 1793.28,
+      "h": 976.32
+     },
+     "frames": {
+      "from": 0,
+      "to": 462
+     }
+    },
+    {
+     "id": "E9_17:chart-title",
+     "shot_id": "E9_17",
+     "kind": "text",
+     "role": "chart-title",
+     "text": "THE FEDERAL RESERVE'S OWN COUNT",
+     "fontKey": "playfair700",
+     "fontSize": 40,
+     "plate": true,
+     "bbox": {
+      "x": 560.35,
+      "y": 75.52,
+      "w": 799.3,
+      "h": 53.32
+     },
+     "frames": {
+      "from": 8,
+      "to": 462
+     }
+    },
+    {
+     "id": "E9_17:chart",
+     "shot_id": "E9_17",
+     "kind": "chart",
+     "chartKind": "MoneyFlow",
+     "bbox": {
+      "x": 99.36,
+      "y": 144.84,
+      "w": 1721.28,
+      "h": 824.95
+     },
+     "frames": {
+      "from": 0,
+      "to": 462
+     },
+     "drawFrames": {
+      "from": 1,
+      "to": 28
+     },
+     "geometry": {
+      "nodes": [
+       {
+        "x": 448.49,
+        "y": 194.34,
+        "w": 12,
+        "h": 57.34,
+        "color": "#b8b0a0"
+       },
+       {
+        "x": 448.49,
+        "y": 261.67,
+        "w": 12,
+        "h": 658.62,
+        "color": "#b8b0a0"
+       },
+       {
+        "x": 1482.23,
+        "y": 199.34,
+        "w": 12,
+        "h": 715.96,
+        "color": "#c9aa73"
+       }
+      ],
+      "bands": [
+       {
+        "pts": [
+         [
+          460.49,
+          194.34
+         ],
+         [
+          521.76,
+          194.36
+         ],
+         [
+          578.16,
+          194.44
+         ],
+         [
+          630.12,
+          194.55
+         ],
+         [
+          678.08,
+          194.71
+         ],
+         [
+          722.5,
+          194.9
+         ],
+         [
+          763.82,
+          195.12
+         ],
+         [
+          802.47,
+          195.36
+         ],
+         [
+          838.91,
+          195.63
+         ],
+         [
+          873.58,
+          195.92
+         ],
+         [
+          906.91,
+          196.22
+         ],
+         [
+          939.36,
+          196.53
+         ],
+         [
+          971.36,
+          196.84
+         ],
+         [
+          1003.36,
+          197.15
+         ],
+         [
+          1035.81,
+          197.46
+         ],
+         [
+          1069.14,
+          197.75
+         ],
+         [
+          1103.81,
+          198.04
+         ],
+         [
+          1140.25,
+          198.31
+         ],
+         [
+          1178.9,
+          198.56
+         ],
+         [
+          1220.22,
+          198.78
+         ],
+         [
+          1264.64,
+          198.97
+         ],
+         [
+          1312.61,
+          199.12
+         ],
+         [
+          1364.57,
+          199.24
+         ],
+         [
+          1420.96,
+          199.31
+         ],
+         [
+          1482.23,
+          199.34
+         ],
+         [
+          1482.23,
+          256.67
+         ],
+         [
+          1420.96,
+          256.65
+         ],
+         [
+          1364.57,
+          256.57
+         ],
+         [
+          1312.61,
+          256.46
+         ],
+         [
+          1264.64,
+          256.3
+         ],
+         [
+          1220.22,
+          256.11
+         ],
+         [
+          1178.9,
+          255.89
+         ],
+         [
+          1140.25,
+          255.64
+         ],
+         [
+          1103.81,
+          255.38
+         ],
+         [
+          1069.14,
+          255.09
+         ],
+         [
+          1035.81,
+          254.79
+         ],
+         [
+          1003.36,
+          254.48
+         ],
+         [
+          971.36,
+          254.17
+         ],
+         [
+          939.36,
+          253.86
+         ],
+         [
+          906.91,
+          253.55
+         ],
+         [
+          873.58,
+          253.25
+         ],
+         [
+          838.91,
+          252.97
+         ],
+         [
+          802.47,
+          252.7
+         ],
+         [
+          763.82,
+          252.45
+         ],
+         [
+          722.5,
+          252.23
+         ],
+         [
+          678.08,
+          252.04
+         ],
+         [
+          630.12,
+          251.89
+         ],
+         [
+          578.16,
+          251.77
+         ],
+         [
+          521.76,
+          251.7
+         ],
+         [
+          460.49,
+          251.67
+         ]
+        ],
+        "color": "#5f8a7d"
+       },
+       {
+        "pts": [
+         [
+          460.49,
+          261.67
+         ],
+         [
+          521.76,
+          261.65
+         ],
+         [
+          578.16,
+          261.57
+         ],
+         [
+          630.12,
+          261.46
+         ],
+         [
+          678.08,
+          261.3
+         ],
+         [
+          722.5,
+          261.11
+         ],
+         [
+          763.82,
+          260.89
+         ],
+         [
+          802.47,
+          260.64
+         ],
+         [
+          838.91,
+          260.38
+         ],
+         [
+          873.58,
+          260.09
+         ],
+         [
+          906.91,
+          259.79
+         ],
+         [
+          939.36,
+          259.48
+         ],
+         [
+          971.36,
+          259.17
+         ],
+         [
+          1003.36,
+          258.86
+         ],
+         [
+          1035.81,
+          258.55
+         ],
+         [
+          1069.14,
+          258.25
+         ],
+         [
+          1103.81,
+          257.97
+         ],
+         [
+          1140.25,
+          257.7
+         ],
+         [
+          1178.9,
+          257.45
+         ],
+         [
+          1220.22,
+          257.23
+         ],
+         [
+          1264.64,
+          257.04
+         ],
+         [
+          1312.61,
+          256.89
+         ],
+         [
+          1364.57,
+          256.77
+         ],
+         [
+          1420.96,
+          256.7
+         ],
+         [
+          1482.23,
+          256.67
+         ],
+         [
+          1482.23,
+          915.29
+         ],
+         [
+          1420.96,
+          915.32
+         ],
+         [
+          1364.57,
+          915.39
+         ],
+         [
+          1312.61,
+          915.51
+         ],
+         [
+          1264.64,
+          915.66
+         ],
+         [
+          1220.22,
+          915.85
+         ],
+         [
+          1178.9,
+          916.07
+         ],
+         [
+          1140.25,
+          916.32
+         ],
+         [
+          1103.81,
+          916.59
+         ],
+         [
+          1069.14,
+          916.88
+         ],
+         [
+          1035.81,
+          917.17
+         ],
+         [
+          1003.36,
+          917.48
+         ],
+         [
+          971.36,
+          917.79
+         ],
+         [
+          939.36,
+          918.1
+         ],
+         [
+          906.91,
+          918.41
+         ],
+         [
+          873.58,
+          918.71
+         ],
+         [
+          838.91,
+          919
+         ],
+         [
+          802.47,
+          919.27
+         ],
+         [
+          763.82,
+          919.51
+         ],
+         [
+          722.5,
+          919.73
+         ],
+         [
+          678.08,
+          919.92
+         ],
+         [
+          630.12,
+          920.08
+         ],
+         [
+          578.16,
+          920.19
+         ],
+         [
+          521.76,
+          920.27
+         ],
+         [
+          460.49,
+          920.29
+         ]
+        ],
+        "color": "#7fa398"
+       }
+      ],
+      "labels": [
+       {
+        "text": "COVERED BY SWAPS",
+        "x": 99.36,
+        "y": 206.04,
+        "w": 255.83,
+        "fontKey": "garamond400",
+        "size": 26,
+        "color": "#f2ece1",
+        "align": "right",
+        "h": 33.93
+       },
+       {
+        "text": "$3.0B",
+        "x": 365.19,
+        "y": 206.04,
+        "w": 65.3,
+        "fontKey": "garamond700",
+        "size": 26,
+        "color": "#c9aa73",
+        "align": "left",
+        "h": 33.93
+       },
+       {
+        "text": "UNCOVERED",
+        "x": 99.36,
+        "y": 574.02,
+        "w": 241.39,
+        "fontKey": "garamond400",
+        "size": 26,
+        "color": "#f2ece1",
+        "align": "right",
+        "h": 33.93
+       },
+       {
+        "text": "$34.3B",
+        "x": 350.75,
+        "y": 574.02,
+        "w": 79.74,
+        "fontKey": "garamond700",
+        "size": 26,
+        "color": "#c9aa73",
+        "align": "left",
+        "h": 33.93
+       },
+       {
+        "text": "$37.3B",
+        "x": 1512.23,
+        "y": 493.69,
+        "w": 308.41,
+        "fontKey": "playfair900",
+        "size": 64,
+        "color": "#c9aa73",
+        "align": "left",
+        "h": 85.31
+       },
+       {
+        "text": "NINE CENTRAL BANKS",
+        "x": 1512.23,
+        "y": 587.01,
+        "w": 308.41,
+        "fontKey": "garamond700",
+        "size": 26,
+        "color": "#b8b0a0",
+        "align": "left",
+        "h": 33.93
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_18",
+   "template": "NumberCard",
+   "elements": [
+    {
+     "id": "E9_18:credit",
+     "shot_id": "E9_18",
+     "kind": "credit",
+     "text": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 14.3 (FRASER)",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 971.8,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 147
+     }
+    },
+    {
+     "id": "E9_18:photo",
+     "shot_id": "E9_18",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 150
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.04,
+      "scaleTo": 1.2,
+      "txFrom": -1.2,
+      "txTo": 1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.4
+     }
+    },
+    {
+     "id": "E9_18:value-plate",
+     "shot_id": "E9_18",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 760.23,
+      "y": 361.23,
+      "w": 399.54,
+      "h": 227.95
+     },
+     "frames": {
+      "from": 10,
+      "to": 150
+     }
+    },
+    {
+     "id": "E9_18:value",
+     "shot_id": "E9_18",
+     "kind": "text",
+     "role": "value",
+     "text": "335%",
+     "fontKey": "playfair900",
+     "fontSize": 150,
+     "plate": true,
+     "bbox": {
+      "x": 784.23,
+      "y": 375.23,
+      "w": 351.54,
+      "h": 199.95
+     },
+     "frames": {
+      "from": 15,
+      "to": 150
+     },
+     "anchors": [
+      {
+       "value": 0,
+       "at": 0.488
+      },
+      {
+       "value": 335,
+       "at": 1.788
+      }
+     ]
+    },
+    {
+     "id": "E9_18:value-label-plate",
+     "shot_id": "E9_18",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 748.86,
+      "y": 581.17,
+      "w": 422.28,
+      "h": 72.37
+     },
+     "frames": {
+      "from": 10,
+      "to": 150
+     }
+    },
+    {
+     "id": "E9_18:value-label",
+     "shot_id": "E9_18",
+     "kind": "text",
+     "role": "value-label",
+     "text": "claims per dollar of gold",
+     "fontKey": "garamond400",
+     "fontSize": 34,
+     "plate": true,
+     "bbox": {
+      "x": 772.86,
+      "y": 595.17,
+      "w": 374.28,
+      "h": 44.37
+     },
+     "frames": {
+      "from": 15,
+      "to": 150
+     }
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_19",
+   "template": "NumberCard",
+   "elements": [
+    {
+     "id": "E9_19:credit",
+     "shot_id": "E9_19",
+     "kind": "credit",
+     "text": "The Treasury Building, Washington, D.C., 1976 — U.S. Department of the Treasury",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 972.54,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 309
+     }
+    },
+    {
+     "id": "E9_19:photo",
+     "shot_id": "E9_19",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 312
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.2,
+      "scaleTo": 1.04,
+      "txFrom": 1.2,
+      "txTo": -1.2
+     },
+     "focal": {
+      "x": 0.6,
+      "y": 0.35
+     }
+    },
+    {
+     "id": "E9_19:value-plate",
+     "shot_id": "E9_19",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 602.1,
+      "y": 361.23,
+      "w": 715.8,
+      "h": 227.95
+     },
+     "frames": {
+      "from": 67,
+      "to": 312
+     }
+    },
+    {
+     "id": "E9_19:value",
+     "shot_id": "E9_19",
+     "kind": "text",
+     "role": "value",
+     "text": "$4,500M",
+     "fontKey": "playfair900",
+     "fontSize": 150,
+     "plate": true,
+     "bbox": {
+      "x": 626.1,
+      "y": 375.23,
+      "w": 667.8,
+      "h": 199.95
+     },
+     "frames": {
+      "from": 72,
+      "to": 312
+     },
+     "anchors": [
+      {
+       "value": 0,
+       "at": 2.388
+      },
+      {
+       "value": 4500,
+       "at": 3.688
+      }
+     ]
+    },
+    {
+     "id": "E9_19:value-label-plate",
+     "shot_id": "E9_19",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 493.16,
+      "y": 581.17,
+      "w": 933.68,
+      "h": 72.37
+     },
+     "frames": {
+      "from": 67,
+      "to": 312
+     }
+    },
+    {
+     "id": "E9_19:value-label",
+     "shot_id": "E9_19",
+     "kind": "text",
+     "role": "value-label",
+     "text": "owed in foreign currency — Federal Reserve and Treasury",
+     "fontKey": "garamond400",
+     "fontSize": 34,
+     "plate": true,
+     "bbox": {
+      "x": 517.16,
+      "y": 595.17,
+      "w": 885.68,
+      "h": 44.37
+     },
+     "frames": {
+      "from": 72,
+      "to": 312
+     }
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_20",
+   "template": "KineticStatement",
+   "elements": [
+    {
+     "id": "E9_20:credit",
+     "shot_id": "E9_20",
+     "kind": "credit",
+     "text": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 15.3 (FRASER)",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 971.8,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 424
+     }
+    },
+    {
+     "id": "E9_20:photo",
+     "shot_id": "E9_20",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 427
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.2,
+      "scaleTo": 1.04,
+      "txFrom": 1.2,
+      "txTo": -1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.4
+     }
+    },
+    {
+     "id": "E9_20:statement-plate-0",
+     "shot_id": "E9_20",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 154.5,
+      "y": 354.83,
+      "w": 1611.01,
+      "h": 94.65
+     },
+     "frames": {
+      "from": 0,
+      "to": 427
+     }
+    },
+    {
+     "id": "E9_20:statement-0",
+     "shot_id": "E9_20",
+     "kind": "text",
+     "role": "statement",
+     "text": "Understand what did not happen in August 1971. The vault did",
+     "fontKey": "playfair700",
+     "fontSize": 53,
+     "plate": true,
+     "bbox": {
+      "x": 172.5,
+      "y": 366.83,
+      "w": 1575.01,
+      "h": 70.65
+     },
+     "frames": {
+      "from": 0,
+      "to": 427
+     },
+     "lines": [
+      "Understand what did not happen in August 1971. The vault did"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 0,
+     "wordTimes": [
+      {
+       "text": "Understand",
+       "at": 0.008
+      },
+      {
+       "text": "what",
+       "at": 0.428
+      },
+      {
+       "text": "did",
+       "at": 0.768
+      },
+      {
+       "text": "not",
+       "at": 1.028
+      },
+      {
+       "text": "happen",
+       "at": 1.388
+      },
+      {
+       "text": "in",
+       "at": 1.728
+      },
+      {
+       "text": "August",
+       "at": 2.108
+      },
+      {
+       "text": "1971.",
+       "at": 2.408
+      },
+      {
+       "text": "The",
+       "at": 4.188
+      },
+      {
+       "text": "vault",
+       "at": 4.368
+      },
+      {
+       "text": "did",
+       "at": 4.568
+      }
+     ]
+    },
+    {
+     "id": "E9_20:statement-plate-1",
+     "shot_id": "E9_20",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 200.07,
+      "y": 449.48,
+      "w": 1519.85,
+      "h": 94.65
+     },
+     "frames": {
+      "from": 142,
+      "to": 427
+     }
+    },
+    {
+     "id": "E9_20:statement-1",
+     "shot_id": "E9_20",
+     "kind": "text",
+     "role": "statement",
+     "text": "not empty. The gold was still there. The claims had simply",
+     "fontKey": "playfair700",
+     "fontSize": 53,
+     "plate": true,
+     "bbox": {
+      "x": 218.07,
+      "y": 461.48,
+      "w": 1483.85,
+      "h": 70.65
+     },
+     "frames": {
+      "from": 146,
+      "to": 427
+     },
+     "lines": [
+      "not empty. The gold was still there. The claims had simply"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 1,
+     "wordTimes": [
+      {
+       "text": "not",
+       "at": 4.868
+      },
+      {
+       "text": "empty.",
+       "at": 5.188
+      },
+      {
+       "text": "The",
+       "at": 6.528
+      },
+      {
+       "text": "gold",
+       "at": 6.648
+      },
+      {
+       "text": "was",
+       "at": 6.828
+      },
+      {
+       "text": "still",
+       "at": 6.968
+      },
+      {
+       "text": "there.",
+       "at": 7.128
+      },
+      {
+       "text": "The",
+       "at": 8.368
+      },
+      {
+       "text": "claims",
+       "at": 8.468
+      },
+      {
+       "text": "had",
+       "at": 8.948
+      },
+      {
+       "text": "simply",
+       "at": 9.288
+      }
+     ]
+    },
+    {
+     "id": "E9_20:statement-plate-2",
+     "shot_id": "E9_20",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 197.12,
+      "y": 544.12,
+      "w": 1525.75,
+      "h": 94.65
+     },
+     "frames": {
+      "from": 286,
+      "to": 427
+     }
+    },
+    {
+     "id": "E9_20:statement-2",
+     "shot_id": "E9_20",
+     "kind": "text",
+     "role": "statement",
+     "text": "outgrown it. And that is a different thing, and a worse one.",
+     "fontKey": "playfair700",
+     "fontSize": 53,
+     "plate": true,
+     "bbox": {
+      "x": 215.12,
+      "y": 556.12,
+      "w": 1489.75,
+      "h": 70.65
+     },
+     "frames": {
+      "from": 290,
+      "to": 427
+     },
+     "lines": [
+      "outgrown it. And that is a different thing, and a worse one."
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 2,
+     "wordTimes": [
+      {
+       "text": "outgrown",
+       "at": 9.668
+      },
+      {
+       "text": "it.",
+       "at": 10.128
+      },
+      {
+       "text": "And",
+       "at": 11.248
+      },
+      {
+       "text": "that",
+       "at": 11.388
+      },
+      {
+       "text": "is",
+       "at": 11.488
+      },
+      {
+       "text": "a",
+       "at": 11.608
+      },
+      {
+       "text": "different",
+       "at": 11.708
+      },
+      {
+       "text": "thing,",
+       "at": 11.908
+      },
+      {
+       "text": "and",
+       "at": 12.248
+      },
+      {
+       "text": "a",
+       "at": 13.048
+      },
+      {
+       "text": "worse",
+       "at": 13.148
+      },
+      {
+       "text": "one.",
+       "at": 13.328
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_21",
+   "template": "KineticStatement",
+   "elements": [
+    {
+     "id": "E9_21:credit",
+     "shot_id": "E9_21",
+     "kind": "credit",
+     "text": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 14.1 (FRASER)",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 971.8,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 424
+     }
+    },
+    {
+     "id": "E9_21:photo",
+     "shot_id": "E9_21",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 427
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.04,
+      "scaleTo": 1.2,
+      "txFrom": -1.2,
+      "txTo": 1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.4
+     }
+    },
+    {
+     "id": "E9_21:statement-plate-0",
+     "shot_id": "E9_21",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 176.39,
+      "y": 360.83,
+      "w": 1567.22,
+      "h": 90.65
+     },
+     "frames": {
+      "from": 0,
+      "to": 427
+     }
+    },
+    {
+     "id": "E9_21:statement-0",
+     "shot_id": "E9_21",
+     "kind": "text",
+     "role": "statement",
+     "text": "None of this would have surprised the man who read the design",
+     "fontKey": "playfair700",
+     "fontSize": 50,
+     "plate": true,
+     "bbox": {
+      "x": 194.39,
+      "y": 372.83,
+      "w": 1531.22,
+      "h": 66.65
+     },
+     "frames": {
+      "from": 0,
+      "to": 427
+     },
+     "lines": [
+      "None of this would have surprised the man who read the design"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 0,
+     "wordTimes": [
+      {
+       "text": "None",
+       "at": 0
+      },
+      {
+       "text": "of",
+       "at": 0.115
+      },
+      {
+       "text": "this",
+       "at": 0.275
+      },
+      {
+       "text": "would",
+       "at": 0.495
+      },
+      {
+       "text": "have",
+       "at": 0.755
+      },
+      {
+       "text": "surprised",
+       "at": 0.815
+      },
+      {
+       "text": "the",
+       "at": 1.215
+      },
+      {
+       "text": "man",
+       "at": 1.415
+      },
+      {
+       "text": "who",
+       "at": 1.675
+      },
+      {
+       "text": "read",
+       "at": 1.835
+      },
+      {
+       "text": "the",
+       "at": 2.075
+      },
+      {
+       "text": "design",
+       "at": 2.235
+      }
+     ]
+    },
+    {
+     "id": "E9_21:statement-plate-1",
+     "shot_id": "E9_21",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 160.59,
+      "y": 451.48,
+      "w": 1598.82,
+      "h": 90.65
+     },
+     "frames": {
+      "from": 75,
+      "to": 427
+     }
+    },
+    {
+     "id": "E9_21:statement-1",
+     "shot_id": "E9_21",
+     "kind": "text",
+     "role": "statement",
+     "text": "in 1960. Robert Triffin was an economist, and in 1960 he testified",
+     "fontKey": "playfair700",
+     "fontSize": 50,
+     "plate": true,
+     "bbox": {
+      "x": 178.59,
+      "y": 463.48,
+      "w": 1562.82,
+      "h": 66.65
+     },
+     "frames": {
+      "from": 80,
+      "to": 427
+     },
+     "lines": [
+      "in 1960. Robert Triffin was an economist, and in 1960 he testified"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 1,
+     "wordTimes": [
+      {
+       "text": "in",
+       "at": 2.655
+      },
+      {
+       "text": "1960.",
+       "at": 2.895
+      },
+      {
+       "text": "Robert",
+       "at": 5.115
+      },
+      {
+       "text": "Triffin",
+       "at": 5.415
+      },
+      {
+       "text": "was",
+       "at": 5.775
+      },
+      {
+       "text": "an",
+       "at": 5.995
+      },
+      {
+       "text": "economist,",
+       "at": 6.135
+      },
+      {
+       "text": "and",
+       "at": 7.415
+      },
+      {
+       "text": "in",
+       "at": 7.435
+      },
+      {
+       "text": "1960",
+       "at": 7.515
+      },
+      {
+       "text": "he",
+       "at": 8.195
+      },
+      {
+       "text": "testified",
+       "at": 8.535
+      }
+     ]
+    },
+    {
+     "id": "E9_21:statement-plate-2",
+     "shot_id": "E9_21",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 235.48,
+      "y": 542.13,
+      "w": 1449.04,
+      "h": 90.65
+     },
+     "frames": {
+      "from": 265,
+      "to": 427
+     }
+    },
+    {
+     "id": "E9_21:statement-2",
+     "shot_id": "E9_21",
+     "kind": "text",
+     "role": "statement",
+     "text": "before Congress. His warning was arithmetic, not opinion.",
+     "fontKey": "playfair700",
+     "fontSize": 50,
+     "plate": true,
+     "bbox": {
+      "x": 253.48,
+      "y": 554.13,
+      "w": 1413.04,
+      "h": 66.65
+     },
+     "frames": {
+      "from": 270,
+      "to": 427
+     },
+     "lines": [
+      "before Congress. His warning was arithmetic, not opinion."
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 2,
+     "wordTimes": [
+      {
+       "text": "before",
+       "at": 8.995
+      },
+      {
+       "text": "Congress.",
+       "at": 9.495
+      },
+      {
+       "text": "His",
+       "at": 10.875
+      },
+      {
+       "text": "warning",
+       "at": 10.995
+      },
+      {
+       "text": "was",
+       "at": 11.375
+      },
+      {
+       "text": "arithmetic,",
+       "at": 11.735
+      },
+      {
+       "text": "not",
+       "at": 12.795
+      },
+      {
+       "text": "opinion.",
+       "at": 12.935
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_22",
+   "template": "LineChart",
+   "elements": [
+    {
+     "id": "E9_22:credit",
+     "shot_id": "E9_22",
+     "kind": "credit",
+     "text": "Federal Reserve, Banking and Monetary Statistics 1941–1970 (FRASER)",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 849.36,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 522
+     }
+    },
+    {
+     "id": "E9_22:photo",
+     "shot_id": "E9_22",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 525
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.2,
+      "scaleTo": 1.04,
+      "txFrom": 1.2,
+      "txTo": -1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.45
+     }
+    },
+    {
+     "id": "E9_22:chart-plate",
+     "shot_id": "E9_22",
+     "kind": "plate",
+     "plate": true,
+     "bbox": {
+      "x": 63.36,
+      "y": 47.52,
+      "w": 1793.28,
+      "h": 976.32
+     },
+     "frames": {
+      "from": 0,
+      "to": 525
+     }
+    },
+    {
+     "id": "E9_22:chart-title",
+     "shot_id": "E9_22",
+     "kind": "text",
+     "role": "chart-title",
+     "text": "THE GOLD STOCK SHRINKS — 1951–1962",
+     "fontKey": "playfair700",
+     "fontSize": 40,
+     "plate": true,
+     "bbox": {
+      "x": 552.33,
+      "y": 75.52,
+      "w": 815.35,
+      "h": 53.32
+     },
+     "frames": {
+      "from": 8,
+      "to": 525
+     }
+    },
+    {
+     "id": "E9_22:chart",
+     "shot_id": "E9_22",
+     "kind": "chart",
+     "chartKind": "LineChart",
+     "bbox": {
+      "x": 99.36,
+      "y": 144.84,
+      "w": 1721.28,
+      "h": 824.95
+     },
+     "frames": {
+      "from": 0,
+      "to": 525
+     },
+     "drawFrames": {
+      "from": 1,
+      "to": 28
+     },
+     "geometry": {
+      "line": [
+       [
+        113.36,
+        277.68
+       ],
+       [
+        267.29,
+        244.21
+       ],
+       [
+        421.23,
+        346.75
+       ],
+       [
+        575.16,
+        373.06
+       ],
+       [
+        729.1,
+        376.6
+       ],
+       [
+        883.03,
+        349.66
+       ],
+       [
+        1036.97,
+        279.1
+       ],
+       [
+        1190.9,
+        480.01
+       ],
+       [
+        1344.84,
+        574.95
+       ],
+       [
+        1498.77,
+        725.35
+       ],
+       [
+        1652.71,
+        801.04
+       ],
+       [
+        1806.64,
+        879.64
+       ]
+      ],
+      "length": 1971.79,
+      "labels": [
+       {
+        "text": "1951",
+        "x": 89.17,
+        "y": 938.47,
+        "w": 48.38,
+        "fontKey": "garamond400",
+        "size": 24,
+        "color": "#b8b0a0",
+        "align": "left",
+        "h": 31.32
+       },
+       {
+        "text": "1952",
+        "x": 243.1,
+        "y": 938.47,
+        "w": 48.38,
+        "fontKey": "garamond400",
+        "size": 24,
+        "color": "#b8b0a0",
+        "align": "left",
+        "h": 31.32
+       },
+       {
+        "text": "1953",
+        "x": 397.04,
+        "y": 938.47,
+        "w": 48.38,
+        "fontKey": "garamond400",
+        "size": 24,
+        "color": "#b8b0a0",
+        "align": "left",
+        "h": 31.32
+       },
+       {
+        "text": "1954",
+        "x": 550.97,
+        "y": 938.47,
+        "w": 48.38,
+        "fontKey": "garamond400",
+        "size": 24,
+        "color": "#b8b0a0",
+        "align": "left",
+        "h": 31.32
+       },
+       {
+        "text": "1955",
+        "x": 704.91,
+        "y": 938.47,
+        "w": 48.38,
+        "fontKey": "garamond400",
+        "size": 24,
+        "color": "#b8b0a0",
+        "align": "left",
+        "h": 31.32
+       },
+       {
+        "text": "1956",
+        "x": 858.84,
+        "y": 938.47,
+        "w": 48.38,
+        "fontKey": "garamond400",
+        "size": 24,
+        "color": "#b8b0a0",
+        "align": "left",
+        "h": 31.32
+       },
+       {
+        "text": "1957",
+        "x": 1012.78,
+        "y": 938.47,
+        "w": 48.38,
+        "fontKey": "garamond400",
+        "size": 24,
+        "color": "#b8b0a0",
+        "align": "left",
+        "h": 31.32
+       },
+       {
+        "text": "1958",
+        "x": 1166.71,
+        "y": 938.47,
+        "w": 48.38,
+        "fontKey": "garamond400",
+        "size": 24,
+        "color": "#b8b0a0",
+        "align": "left",
+        "h": 31.32
+       },
+       {
+        "text": "1959",
+        "x": 1320.65,
+        "y": 938.47,
+        "w": 48.38,
+        "fontKey": "garamond400",
+        "size": 24,
+        "color": "#b8b0a0",
+        "align": "left",
+        "h": 31.32
+       },
+       {
+        "text": "1960",
+        "x": 1474.58,
+        "y": 938.47,
+        "w": 48.38,
+        "fontKey": "garamond400",
+        "size": 24,
+        "color": "#b8b0a0",
+        "align": "left",
+        "h": 31.32
+       },
+       {
+        "text": "1961",
+        "x": 1628.52,
+        "y": 938.47,
+        "w": 48.38,
+        "fontKey": "garamond400",
+        "size": 24,
+        "color": "#b8b0a0",
+        "align": "left",
+        "h": 31.32
+       },
+       {
+        "text": "1962",
+        "x": 1782.45,
+        "y": 938.47,
+        "w": 48.38,
+        "fontKey": "garamond400",
+        "size": 24,
+        "color": "#b8b0a0",
+        "align": "left",
+        "h": 31.32
+       }
+      ],
+      "callouts": [
+       {
+        "text": "$22.9B",
+        "x": 99.36,
+        "y": 231.64,
+        "w": 85.88,
+        "fontKey": "garamond700",
+        "size": 28,
+        "color": "#c9aa73",
+        "align": "left",
+        "h": 36.54
+       },
+       {
+        "text": "$23.3B",
+        "x": 224.35,
+        "y": 198.17,
+        "w": 85.88,
+        "fontKey": "garamond700",
+        "size": 28,
+        "color": "#c9aa73",
+        "align": "left",
+        "h": 36.54
+       },
+       {
+        "text": "$16.1B",
+        "x": 1734.76,
+        "y": 829.1,
+        "w": 85.88,
+        "fontKey": "garamond700",
+        "size": 28,
+        "color": "#c9aa73",
+        "align": "left",
+        "h": 36.54
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_23",
+   "template": "KineticStatement",
+   "elements": [
+    {
+     "id": "E9_23:credit",
+     "shot_id": "E9_23",
+     "kind": "credit",
+     "text": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 15.3 (FRASER)",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 971.8,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 140
+     }
+    },
+    {
+     "id": "E9_23:photo",
+     "shot_id": "E9_23",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 143
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.04,
+      "scaleTo": 1.2,
+      "txFrom": -1.2,
+      "txTo": 1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.4
+     }
+    },
+    {
+     "id": "E9_23:statement-plate-0",
+     "shot_id": "E9_23",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 212.75,
+      "y": 395.49,
+      "w": 1494.49,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 0,
+      "to": 143
+     }
+    },
+    {
+     "id": "E9_23:statement-0",
+     "shot_id": "E9_23",
+     "kind": "text",
+     "role": "statement",
+     "text": "He published the argument that same year in a book",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 230.75,
+      "y": 407.49,
+      "w": 1458.49,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 0,
+      "to": 143
+     },
+     "lines": [
+      "He published the argument that same year in a book"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 0,
+     "wordTimes": [
+      {
+       "text": "He",
+       "at": 0.002
+      },
+      {
+       "text": "published",
+       "at": 0.142
+      },
+      {
+       "text": "the",
+       "at": 0.502
+      },
+      {
+       "text": "argument",
+       "at": 0.642
+      },
+      {
+       "text": "that",
+       "at": 0.962
+      },
+      {
+       "text": "same",
+       "at": 1.162
+      },
+      {
+       "text": "year",
+       "at": 1.482
+      },
+      {
+       "text": "in",
+       "at": 1.742
+      },
+      {
+       "text": "a",
+       "at": 1.962
+      },
+      {
+       "text": "book",
+       "at": 2.082
+      }
+     ]
+    },
+    {
+     "id": "E9_23:statement-plate-1",
+     "shot_id": "E9_23",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 503.19,
+      "y": 496.8,
+      "w": 913.63,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 63,
+      "to": 143
+     }
+    },
+    {
+     "id": "E9_23:statement-1",
+     "shot_id": "E9_23",
+     "kind": "text",
+     "role": "statement",
+     "text": "called gold and the dollar crisis",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 521.19,
+      "y": 508.8,
+      "w": 877.63,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 67,
+      "to": 143
+     },
+     "lines": [
+      "called gold and the dollar crisis"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 1,
+     "wordTimes": [
+      {
+       "text": "called",
+       "at": 2.242
+      },
+      {
+       "text": "gold",
+       "at": 2.602
+      },
+      {
+       "text": "and",
+       "at": 3.022
+      },
+      {
+       "text": "the",
+       "at": 3.262
+      },
+      {
+       "text": "dollar",
+       "at": 3.382
+      },
+      {
+       "text": "crisis",
+       "at": 3.642
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_24",
+   "template": "QuoteCard",
+   "elements": [
+    {
+     "id": "E9_24:backdrop",
+     "shot_id": "E9_24",
+     "kind": "backdrop",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 211
+     },
+     "plate": false,
+     "file": "quote-bg-06-low-dust.jpg"
+    },
+    {
+     "id": "E9_24:quote",
+     "shot_id": "E9_24",
+     "kind": "text",
+     "role": "quote",
+     "text": "A fundamental reform of the international monetary system has long been overdue.",
+     "fontKey": "garamond400i",
+     "fontSize": 42,
+     "plate": false,
+     "bbox": {
+      "x": 388.33,
+      "y": 452.79,
+      "w": 1143.34,
+      "h": 109.62
+     },
+     "frames": {
+      "from": 9,
+      "to": 211
+     }
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_25",
+   "template": "KineticStatement",
+   "elements": [
+    {
+     "id": "E9_25:credit",
+     "shot_id": "E9_25",
+     "kind": "credit",
+     "text": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 14.2 (FRASER)",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 971.8,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 202
+     }
+    },
+    {
+     "id": "E9_25:photo",
+     "shot_id": "E9_25",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 205
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.04,
+      "scaleTo": 1.2,
+      "txFrom": -1.2,
+      "txTo": 1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.4
+     }
+    },
+    {
+     "id": "E9_25:statement-plate-0",
+     "shot_id": "E9_25",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 172.83,
+      "y": 395.49,
+      "w": 1574.33,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 0,
+      "to": 205
+     }
+    },
+    {
+     "id": "E9_25:statement-0",
+     "shot_id": "E9_25",
+     "kind": "text",
+     "role": "statement",
+     "text": "Its necessity and urgency are further highlighted today",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 190.83,
+      "y": 407.49,
+      "w": 1538.33,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 0,
+      "to": 205
+     },
+     "lines": [
+      "Its necessity and urgency are further highlighted today"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 0,
+     "wordTimes": [
+      {
+       "text": "Its",
+       "at": 0.002
+      },
+      {
+       "text": "necessity",
+       "at": 0.002
+      },
+      {
+       "text": "and",
+       "at": 0.002
+      },
+      {
+       "text": "urgency",
+       "at": 0.002
+      },
+      {
+       "text": "are",
+       "at": 0.002
+      },
+      {
+       "text": "further",
+       "at": 0.002
+      },
+      {
+       "text": "highlighted",
+       "at": 0.002
+      },
+      {
+       "text": "today",
+       "at": 0.002
+      }
+     ]
+    },
+    {
+     "id": "E9_25:statement-plate-1",
+     "shot_id": "E9_25",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 191.22,
+      "y": 496.8,
+      "w": 1537.55,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 84,
+      "to": 205
+     }
+    },
+    {
+     "id": "E9_25:statement-1",
+     "shot_id": "E9_25",
+     "kind": "text",
+     "role": "statement",
+     "text": "by the imminent threat to the once mighty U.S. dollar.",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 209.22,
+      "y": 508.8,
+      "w": 1501.55,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 89,
+      "to": 205
+     },
+     "lines": [
+      "by the imminent threat to the once mighty U.S. dollar."
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 1,
+     "wordTimes": [
+      {
+       "text": "by",
+       "at": 2.962
+      },
+      {
+       "text": "the",
+       "at": 2.962
+      },
+      {
+       "text": "imminent",
+       "at": 2.962
+      },
+      {
+       "text": "threat",
+       "at": 2.962
+      },
+      {
+       "text": "to",
+       "at": 2.962
+      },
+      {
+       "text": "the",
+       "at": 2.962
+      },
+      {
+       "text": "once",
+       "at": 2.962
+      },
+      {
+       "text": "mighty",
+       "at": 2.962
+      },
+      {
+       "text": "U.S.",
+       "at": 2.962
+      },
+      {
+       "text": "dollar.",
+       "at": 2.962
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_26",
+   "template": "NumberCard",
+   "elements": [
+    {
+     "id": "E9_26:credit",
+     "shot_id": "E9_26",
+     "kind": "credit",
+     "text": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 14.3 (FRASER)",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 971.8,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 258
+     }
+    },
+    {
+     "id": "E9_26:photo",
+     "shot_id": "E9_26",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 261
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.2,
+      "scaleTo": 1.04,
+      "txFrom": 1.2,
+      "txTo": -1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.4
+     }
+    },
+    {
+     "id": "E9_26:value-plate",
+     "shot_id": "E9_26",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 874.26,
+      "y": 361.23,
+      "w": 171.48,
+      "h": 227.95
+     },
+     "frames": {
+      "from": 40,
+      "to": 261
+     }
+    },
+    {
+     "id": "E9_26:value",
+     "shot_id": "E9_26",
+     "kind": "text",
+     "role": "value",
+     "text": "11",
+     "fontKey": "playfair900",
+     "fontSize": 150,
+     "plate": true,
+     "bbox": {
+      "x": 898.26,
+      "y": 375.23,
+      "w": 123.48,
+      "h": 199.95
+     },
+     "frames": {
+      "from": 44,
+      "to": 261
+     },
+     "anchors": [
+      {
+       "value": 0,
+       "at": 1.469
+      },
+      {
+       "value": 11,
+       "at": 2.769
+      }
+     ]
+    },
+    {
+     "id": "E9_26:value-label-plate",
+     "shot_id": "E9_26",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 648.35,
+      "y": 581.17,
+      "w": 623.31,
+      "h": 72.37
+     },
+     "frames": {
+      "from": 40,
+      "to": 261
+     }
+    },
+    {
+     "id": "E9_26:value-label",
+     "shot_id": "E9_26",
+     "kind": "text",
+     "role": "value-label",
+     "text": "years — the warning sat on the record",
+     "fontKey": "garamond400",
+     "fontSize": 34,
+     "plate": true,
+     "bbox": {
+      "x": 672.35,
+      "y": 595.17,
+      "w": 575.31,
+      "h": 44.37
+     },
+     "frames": {
+      "from": 44,
+      "to": 261
+     }
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_27",
+   "template": "KineticStatement",
+   "elements": [
+    {
+     "id": "E9_27:credit",
+     "shot_id": "E9_27",
+     "kind": "credit",
+     "text": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 14.2 (FRASER)",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 971.8,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 235
+     }
+    },
+    {
+     "id": "E9_27:photo",
+     "shot_id": "E9_27",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 238
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.04,
+      "scaleTo": 1.2,
+      "txFrom": -1.2,
+      "txTo": 1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.4
+     }
+    },
+    {
+     "id": "E9_27:statement-plate-0",
+     "shot_id": "E9_27",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 159.34,
+      "y": 395.49,
+      "w": 1601.31,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 0,
+      "to": 238
+     }
+    },
+    {
+     "id": "E9_27:statement-0",
+     "shot_id": "E9_27",
+     "kind": "text",
+     "role": "statement",
+     "text": "The end came in stages, and then all at once. On May 10,",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 177.34,
+      "y": 407.49,
+      "w": 1565.31,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 0,
+      "to": 238
+     },
+     "lines": [
+      "The end came in stages, and then all at once. On May 10,"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 0,
+     "wordTimes": [
+      {
+       "text": "The",
+       "at": 0
+      },
+      {
+       "text": "end",
+       "at": 0.109
+      },
+      {
+       "text": "came",
+       "at": 0.389
+      },
+      {
+       "text": "in",
+       "at": 0.709
+      },
+      {
+       "text": "stages,",
+       "at": 0.849
+      },
+      {
+       "text": "and",
+       "at": 1.249
+      },
+      {
+       "text": "then",
+       "at": 1.969
+      },
+      {
+       "text": "all",
+       "at": 2.129
+      },
+      {
+       "text": "at",
+       "at": 2.369
+      },
+      {
+       "text": "once.",
+       "at": 2.549
+      },
+      {
+       "text": "On",
+       "at": 3.529
+      },
+      {
+       "text": "May",
+       "at": 3.689
+      },
+      {
+       "text": "10,",
+       "at": 3.869
+      }
+     ]
+    },
+    {
+     "id": "E9_27:statement-plate-1",
+     "shot_id": "E9_27",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 389.64,
+      "y": 496.8,
+      "w": 1140.73,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 125,
+      "to": 238
+     }
+    },
+    {
+     "id": "E9_27:statement-1",
+     "shot_id": "E9_27",
+     "kind": "text",
+     "role": "statement",
+     "text": "1971, the Bundesbank let the mark float.",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 407.64,
+      "y": 508.8,
+      "w": 1104.73,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 130,
+      "to": 238
+     },
+     "lines": [
+      "1971, the Bundesbank let the mark float."
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 1,
+     "wordTimes": [
+      {
+       "text": "1971,",
+       "at": 4.329
+      },
+      {
+       "text": "the",
+       "at": 5.709
+      },
+      {
+       "text": "Bundesbank",
+       "at": 5.849
+      },
+      {
+       "text": "let",
+       "at": 6.389
+      },
+      {
+       "text": "the",
+       "at": 6.609
+      },
+      {
+       "text": "mark",
+       "at": 6.809
+      },
+      {
+       "text": "float.",
+       "at": 7.009
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_28",
+   "template": "NumberCard",
+   "elements": [
+    {
+     "id": "E9_28:credit",
+     "shot_id": "E9_28",
+     "kind": "credit",
+     "text": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 15.4 (FRASER)",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 971.8,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 697
+     }
+    },
+    {
+     "id": "E9_28:photo",
+     "shot_id": "E9_28",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 700
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.2,
+      "scaleTo": 1.04,
+      "txFrom": 1.2,
+      "txTo": -1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.4
+     }
+    },
+    {
+     "id": "E9_28:value-plate",
+     "shot_id": "E9_28",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 717,
+      "y": 361.23,
+      "w": 486.01,
+      "h": 227.95
+     },
+     "frames": {
+      "from": 415,
+      "to": 700
+     }
+    },
+    {
+     "id": "E9_28:value",
+     "shot_id": "E9_28",
+     "kind": "text",
+     "role": "value",
+     "text": "$3.0B",
+     "fontKey": "playfair900",
+     "fontSize": 150,
+     "plate": true,
+     "bbox": {
+      "x": 741,
+      "y": 375.23,
+      "w": 438.01,
+      "h": 199.95
+     },
+     "frames": {
+      "from": 419,
+      "to": 700
+     },
+     "anchors": [
+      {
+       "value": 0,
+       "at": 13.975
+      },
+      {
+       "value": 3,
+       "at": 15.275
+      }
+     ]
+    },
+    {
+     "id": "E9_28:value-label-plate",
+     "shot_id": "E9_28",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 805.27,
+      "y": 581.17,
+      "w": 309.47,
+      "h": 72.37
+     },
+     "frames": {
+      "from": 415,
+      "to": 700
+     }
+    },
+    {
+     "id": "E9_28:value-label",
+     "shot_id": "E9_28",
+     "kind": "text",
+     "role": "value-label",
+     "text": "Bank of England",
+     "fontKey": "garamond400",
+     "fontSize": 34,
+     "plate": true,
+     "bbox": {
+      "x": 829.27,
+      "y": 595.17,
+      "w": 261.47,
+      "h": 44.37
+     },
+     "frames": {
+      "from": 419,
+      "to": 700
+     }
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_29",
+   "template": "NumberCard",
+   "elements": [
+    {
+     "id": "E9_29:credit",
+     "shot_id": "E9_29",
+     "kind": "credit",
+     "text": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 14.2 (FRASER)",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 971.8,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 95
+     }
+    },
+    {
+     "id": "E9_29:photo",
+     "shot_id": "E9_29",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 98
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.04,
+      "scaleTo": 1.2,
+      "txFrom": -1.2,
+      "txTo": 1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.4
+     }
+    },
+    {
+     "id": "E9_29:value-plate",
+     "shot_id": "E9_29",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 596.82,
+      "y": 361.23,
+      "w": 726.35,
+      "h": 227.95
+     },
+     "frames": {
+      "from": 20,
+      "to": 98
+     }
+    },
+    {
+     "id": "E9_29:value",
+     "shot_id": "E9_29",
+     "kind": "text",
+     "role": "value",
+     "text": "$2,200M",
+     "fontKey": "playfair900",
+     "fontSize": 150,
+     "plate": true,
+     "bbox": {
+      "x": 620.82,
+      "y": 375.23,
+      "w": 678.35,
+      "h": 199.95
+     },
+     "frames": {
+      "from": 24,
+      "to": 98
+     },
+     "anchors": [
+      {
+       "value": 0,
+       "at": 0.802
+      },
+      {
+       "value": 2200,
+       "at": 2.052
+      }
+     ]
+    },
+    {
+     "id": "E9_29:value-label-plate",
+     "shot_id": "E9_29",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 831.51,
+      "y": 581.17,
+      "w": 256.99,
+      "h": 72.37
+     },
+     "frames": {
+      "from": 20,
+      "to": 98
+     }
+    },
+    {
+     "id": "E9_29:value-label",
+     "shot_id": "E9_29",
+     "kind": "text",
+     "role": "value-label",
+     "text": "the swap lines",
+     "fontKey": "garamond400",
+     "fontSize": 34,
+     "plate": true,
+     "bbox": {
+      "x": 855.51,
+      "y": 595.17,
+      "w": 208.99,
+      "h": 44.37
+     },
+     "frames": {
+      "from": 24,
+      "to": 98
+     }
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_30",
+   "template": "NumberCard",
+   "elements": [
+    {
+     "id": "E9_30:credit",
+     "shot_id": "E9_30",
+     "kind": "credit",
+     "text": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 14.3 (FRASER)",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 971.8,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 118
+     }
+    },
+    {
+     "id": "E9_30:photo",
+     "shot_id": "E9_30",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 121
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.04,
+      "scaleTo": 1.2,
+      "txFrom": -1.2,
+      "txTo": 1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.4
+     }
+    },
+    {
+     "id": "E9_30:value-plate",
+     "shot_id": "E9_30",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 682.03,
+      "y": 361.23,
+      "w": 555.94,
+      "h": 227.95
+     },
+     "frames": {
+      "from": 0,
+      "to": 121
+     }
+    },
+    {
+     "id": "E9_30:value",
+     "shot_id": "E9_30",
+     "kind": "text",
+     "role": "value",
+     "text": "$750M",
+     "fontKey": "playfair900",
+     "fontSize": 150,
+     "plate": true,
+     "bbox": {
+      "x": 706.03,
+      "y": 375.23,
+      "w": 507.94,
+      "h": 199.95
+     },
+     "frames": {
+      "from": 0,
+      "to": 121
+     },
+     "anchors": [
+      {
+       "value": 0,
+       "at": 0.015
+      },
+      {
+       "value": 750,
+       "at": 2.035
+      }
+     ]
+    },
+    {
+     "id": "E9_30:value-label-plate",
+     "shot_id": "E9_30",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 805.27,
+      "y": 581.17,
+      "w": 309.47,
+      "h": 72.37
+     },
+     "frames": {
+      "from": 0,
+      "to": 121
+     }
+    },
+    {
+     "id": "E9_30:value-label",
+     "shot_id": "E9_30",
+     "kind": "text",
+     "role": "value-label",
+     "text": "Bank of England",
+     "fontKey": "garamond400",
+     "fontSize": 34,
+     "plate": true,
+     "bbox": {
+      "x": 829.27,
+      "y": 595.17,
+      "w": 261.47,
+      "h": 44.37
+     },
+     "frames": {
+      "from": 0,
+      "to": 121
+     }
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_31",
+   "template": "KineticStatement",
+   "elements": [
+    {
+     "id": "E9_31:credit",
+     "shot_id": "E9_31",
+     "kind": "credit",
+     "text": "Federal Register, August 17, 1971, Part III (36 FR 15723)",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 683.03,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 342
+     }
+    },
+    {
+     "id": "E9_31:photo",
+     "shot_id": "E9_31",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 345
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.2,
+      "scaleTo": 1.04,
+      "txFrom": 1.2,
+      "txTo": -1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.4
+     }
+    },
+    {
+     "id": "E9_31:statement-plate-0",
+     "shot_id": "E9_31",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 249.14,
+      "y": 344.83,
+      "w": 1421.72,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 0,
+      "to": 345
+     }
+    },
+    {
+     "id": "E9_31:statement-0",
+     "shot_id": "E9_31",
+     "kind": "text",
+     "role": "statement",
+     "text": "It was not enough. The queue behind London was",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 267.14,
+      "y": 356.83,
+      "w": 1385.72,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 0,
+      "to": 345
+     },
+     "lines": [
+      "It was not enough. The queue behind London was"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 0,
+     "wordTimes": [
+      {
+       "text": "It",
+       "at": 0.002
+      },
+      {
+       "text": "was",
+       "at": 0.102
+      },
+      {
+       "text": "not",
+       "at": 0.302
+      },
+      {
+       "text": "enough.",
+       "at": 0.522
+      },
+      {
+       "text": "The",
+       "at": 1.642
+      },
+      {
+       "text": "queue",
+       "at": 1.742
+      },
+      {
+       "text": "behind",
+       "at": 1.922
+      },
+      {
+       "text": "London",
+       "at": 2.182
+      },
+      {
+       "text": "was",
+       "at": 2.542
+      }
+     ]
+    },
+    {
+     "id": "E9_31:statement-plate-1",
+     "shot_id": "E9_31",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 172.1,
+      "y": 446.14,
+      "w": 1575.8,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 82,
+      "to": 345
+     }
+    },
+    {
+     "id": "E9_31:statement-1",
+     "shot_id": "E9_31",
+     "kind": "text",
+     "role": "statement",
+     "text": "longer than the gold. The next day, Friday, August 13th,",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 190.1,
+      "y": 458.14,
+      "w": 1539.8,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 86,
+      "to": 345
+     },
+     "lines": [
+      "longer than the gold. The next day, Friday, August 13th,"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 1,
+     "wordTimes": [
+      {
+       "text": "longer",
+       "at": 2.882
+      },
+      {
+       "text": "than",
+       "at": 3.302
+      },
+      {
+       "text": "the",
+       "at": 3.462
+      },
+      {
+       "text": "gold.",
+       "at": 3.602
+      },
+      {
+       "text": "The",
+       "at": 4.842
+      },
+      {
+       "text": "next",
+       "at": 4.922
+      },
+      {
+       "text": "day,",
+       "at": 5.102
+      },
+      {
+       "text": "Friday,",
+       "at": 6.002
+      },
+      {
+       "text": "August",
+       "at": 6.402
+      },
+      {
+       "text": "13th,",
+       "at": 6.602
+      }
+     ]
+    },
+    {
+     "id": "E9_31:statement-plate-2",
+     "shot_id": "E9_31",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 303.19,
+      "y": 547.46,
+      "w": 1313.62,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 212,
+      "to": 345
+     }
+    },
+    {
+     "id": "E9_31:statement-2",
+     "shot_id": "E9_31",
+     "kind": "text",
+     "role": "statement",
+     "text": "15 advisers gathered at Camp David, in secret.",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 321.19,
+      "y": 559.46,
+      "w": 1277.62,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 217,
+      "to": 345
+     },
+     "lines": [
+      "15 advisers gathered at Camp David, in secret."
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 2,
+     "wordTimes": [
+      {
+       "text": "15",
+       "at": 7.222
+      },
+      {
+       "text": "advisers",
+       "at": 7.982
+      },
+      {
+       "text": "gathered",
+       "at": 8.542
+      },
+      {
+       "text": "at",
+       "at": 8.962
+      },
+      {
+       "text": "Camp",
+       "at": 9.142
+      },
+      {
+       "text": "David,",
+       "at": 9.362
+      },
+      {
+       "text": "in",
+       "at": 10.182
+      },
+      {
+       "text": "secret.",
+       "at": 10.242
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_31b",
+   "template": "KineticStatement",
+   "elements": [
+    {
+     "id": "E9_31b:credit",
+     "shot_id": "E9_31b",
+     "kind": "credit",
+     "text": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 14.3 (FRASER)",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 971.8,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 252
+     }
+    },
+    {
+     "id": "E9_31b:photo",
+     "shot_id": "E9_31b",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 255
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.2,
+      "scaleTo": 1.04,
+      "txFrom": 1.2,
+      "txTo": -1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.4
+     }
+    },
+    {
+     "id": "E9_31b:statement-plate-0",
+     "shot_id": "E9_31b",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 226.43,
+      "y": 344.83,
+      "w": 1467.15,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 0,
+      "to": 255
+     }
+    },
+    {
+     "id": "E9_31b:statement-0",
+     "shot_id": "E9_31b",
+     "kind": "text",
+     "role": "statement",
+     "text": "Treasury Secretary John Connally. Federal Reserve",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 244.43,
+      "y": 356.83,
+      "w": 1431.15,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 0,
+      "to": 255
+     },
+     "lines": [
+      "Treasury Secretary John Connally. Federal Reserve"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 0,
+     "wordTimes": [
+      {
+       "text": "Treasury",
+       "at": 0.002
+      },
+      {
+       "text": "Secretary",
+       "at": 0.262
+      },
+      {
+       "text": "John",
+       "at": 0.722
+      },
+      {
+       "text": "Connally.",
+       "at": 1.062
+      },
+      {
+       "text": "Federal",
+       "at": 2.122
+      },
+      {
+       "text": "Reserve",
+       "at": 2.302
+      }
+     ]
+    },
+    {
+     "id": "E9_31b:statement-plate-1",
+     "shot_id": "E9_31b",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 193.05,
+      "y": 446.14,
+      "w": 1533.9,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 76,
+      "to": 255
+     }
+    },
+    {
+     "id": "E9_31b:statement-1",
+     "shot_id": "E9_31b",
+     "kind": "text",
+     "role": "statement",
+     "text": "Chairman Arthur Burns, Paul Volcker, the Treasury's",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 211.05,
+      "y": 458.14,
+      "w": 1497.9,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 80,
+      "to": 255
+     },
+     "lines": [
+      "Chairman Arthur Burns, Paul Volcker, the Treasury's"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 1,
+     "wordTimes": [
+      {
+       "text": "Chairman",
+       "at": 2.682
+      },
+      {
+       "text": "Arthur",
+       "at": 3.002
+      },
+      {
+       "text": "Burns,",
+       "at": 3.382
+      },
+      {
+       "text": "Paul",
+       "at": 4.442
+      },
+      {
+       "text": "Volcker,",
+       "at": 4.602
+      },
+      {
+       "text": "the",
+       "at": 5.462
+      },
+      {
+       "text": "Treasury's",
+       "at": 5.622
+      }
+     ]
+    },
+    {
+     "id": "E9_31b:statement-plate-2",
+     "shot_id": "E9_31b",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 420.88,
+      "y": 547.46,
+      "w": 1078.24,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 177,
+      "to": 255
+     }
+    },
+    {
+     "id": "E9_31b:statement-2",
+     "shot_id": "E9_31b",
+     "kind": "text",
+     "role": "statement",
+     "text": "Undersecretary for Monetary Affairs,",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 438.88,
+      "y": 559.46,
+      "w": 1042.24,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 181,
+      "to": 255
+     },
+     "lines": [
+      "Undersecretary for Monetary Affairs,"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 2,
+     "wordTimes": [
+      {
+       "text": "Undersecretary",
+       "at": 6.042
+      },
+      {
+       "text": "for",
+       "at": 6.702
+      },
+      {
+       "text": "Monetary",
+       "at": 6.862
+      },
+      {
+       "text": "Affairs,",
+       "at": 7.302
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_32",
+   "template": "KineticStatement",
+   "elements": [
+    {
+     "id": "E9_32:credit",
+     "shot_id": "E9_32",
+     "kind": "credit",
+     "text": "Address film, August 15, 1971 — Nixon Library / National Archives (via Internet Archive)",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 1040.15,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 371
+     }
+    },
+    {
+     "id": "E9_32:photo",
+     "shot_id": "E9_32",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 374
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.04,
+      "scaleTo": 1.2,
+      "txFrom": -1.2,
+      "txTo": 1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.33
+     }
+    },
+    {
+     "id": "E9_32:statement-plate-0",
+     "shot_id": "E9_32",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 166.13,
+      "y": 362.82,
+      "w": 1587.73,
+      "h": 89.32
+     },
+     "frames": {
+      "from": 0,
+      "to": 374
+     }
+    },
+    {
+     "id": "E9_32:statement-0",
+     "shot_id": "E9_32",
+     "kind": "text",
+     "role": "statement",
+     "text": "Notably absent: the Secretary of State, William Rogers, and Henry",
+     "fontKey": "playfair700",
+     "fontSize": 49,
+     "plate": true,
+     "bbox": {
+      "x": 184.13,
+      "y": 374.82,
+      "w": 1551.73,
+      "h": 65.32
+     },
+     "frames": {
+      "from": 0,
+      "to": 374
+     },
+     "lines": [
+      "Notably absent: the Secretary of State, William Rogers, and Henry"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 0,
+     "wordTimes": [
+      {
+       "text": "Notably",
+       "at": 0.002
+      },
+      {
+       "text": "absent:",
+       "at": 0.002
+      },
+      {
+       "text": "the",
+       "at": 0.002
+      },
+      {
+       "text": "Secretary",
+       "at": 0.002
+      },
+      {
+       "text": "of",
+       "at": 0.002
+      },
+      {
+       "text": "State,",
+       "at": 0.002
+      },
+      {
+       "text": "William",
+       "at": 0.002
+      },
+      {
+       "text": "Rogers,",
+       "at": 0.002
+      },
+      {
+       "text": "and",
+       "at": 0.002
+      },
+      {
+       "text": "Henry",
+       "at": 0.002
+      }
+     ]
+    },
+    {
+     "id": "E9_32:statement-plate-1",
+     "shot_id": "E9_32",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 197.88,
+      "y": 452.14,
+      "w": 1524.24,
+      "h": 89.32
+     },
+     "frames": {
+      "from": 0,
+      "to": 374
+     }
+    },
+    {
+     "id": "E9_32:statement-1",
+     "shot_id": "E9_32",
+     "kind": "text",
+     "role": "statement",
+     "text": "Kissinger. For three days, they drafted the package. On Sunday",
+     "fontKey": "playfair700",
+     "fontSize": 49,
+     "plate": true,
+     "bbox": {
+      "x": 215.88,
+      "y": 464.14,
+      "w": 1488.24,
+      "h": 65.32
+     },
+     "frames": {
+      "from": 0,
+      "to": 374
+     },
+     "lines": [
+      "Kissinger. For three days, they drafted the package. On Sunday"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 1,
+     "wordTimes": [
+      {
+       "text": "Kissinger.",
+       "at": 0.002
+      },
+      {
+       "text": "For",
+       "at": 5.022
+      },
+      {
+       "text": "three",
+       "at": 5.022
+      },
+      {
+       "text": "days,",
+       "at": 5.022
+      },
+      {
+       "text": "they",
+       "at": 5.022
+      },
+      {
+       "text": "drafted",
+       "at": 5.022
+      },
+      {
+       "text": "the",
+       "at": 5.022
+      },
+      {
+       "text": "package.",
+       "at": 5.022
+      },
+      {
+       "text": "On",
+       "at": 7.842
+      },
+      {
+       "text": "Sunday",
+       "at": 7.842
+      }
+     ]
+    },
+    {
+     "id": "E9_32:statement-plate-2",
+     "shot_id": "E9_32",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 181.83,
+      "y": 541.46,
+      "w": 1556.35,
+      "h": 89.32
+     },
+     "frames": {
+      "from": 231,
+      "to": 374
+     }
+    },
+    {
+     "id": "E9_32:statement-2",
+     "shot_id": "E9_32",
+     "kind": "text",
+     "role": "statement",
+     "text": "night, Nixon read it to the country. The gold sentence came first.",
+     "fontKey": "playfair700",
+     "fontSize": 49,
+     "plate": true,
+     "bbox": {
+      "x": 199.83,
+      "y": 553.46,
+      "w": 1520.35,
+      "h": 65.32
+     },
+     "frames": {
+      "from": 235,
+      "to": 374
+     },
+     "lines": [
+      "night, Nixon read it to the country. The gold sentence came first."
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 2,
+     "wordTimes": [
+      {
+       "text": "night,",
+       "at": 7.842
+      },
+      {
+       "text": "Nixon",
+       "at": 7.842
+      },
+      {
+       "text": "read",
+       "at": 7.842
+      },
+      {
+       "text": "it",
+       "at": 7.842
+      },
+      {
+       "text": "to",
+       "at": 7.842
+      },
+      {
+       "text": "the",
+       "at": 7.842
+      },
+      {
+       "text": "country.",
+       "at": 7.842
+      },
+      {
+       "text": "The",
+       "at": 11.822
+      },
+      {
+       "text": "gold",
+       "at": 11.822
+      },
+      {
+       "text": "sentence",
+       "at": 11.822
+      },
+      {
+       "text": "came",
+       "at": 11.822
+      },
+      {
+       "text": "first.",
+       "at": 11.822
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_33",
+   "template": "KineticStatement",
+   "elements": [
+    {
+     "id": "E9_33:credit",
+     "shot_id": "E9_33",
+     "kind": "credit",
+     "text": "Executive Order 11615, Federal Register, August 17, 1971 (36 FR 15729)",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 844.35,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 172
+     }
+    },
+    {
+     "id": "E9_33:photo",
+     "shot_id": "E9_33",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 175
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.2,
+      "scaleTo": 1.04,
+      "txFrom": 1.2,
+      "txTo": -1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.4
+     }
+    },
+    {
+     "id": "E9_33:statement-plate-0",
+     "shot_id": "E9_33",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 242.08,
+      "y": 395.49,
+      "w": 1435.85,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 0,
+      "to": 175
+     }
+    },
+    {
+     "id": "E9_33:statement-0",
+     "shot_id": "E9_33",
+     "kind": "text",
+     "role": "statement",
+     "text": "Then an executive order, number 11615, signed the",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 260.08,
+      "y": 407.49,
+      "w": 1399.85,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 0,
+      "to": 175
+     },
+     "lines": [
+      "Then an executive order, number 11615, signed the"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 0,
+     "wordTimes": [
+      {
+       "text": "Then",
+       "at": 0
+      },
+      {
+       "text": "an",
+       "at": 0
+      },
+      {
+       "text": "executive",
+       "at": 0
+      },
+      {
+       "text": "order,",
+       "at": 0
+      },
+      {
+       "text": "number",
+       "at": 0
+      },
+      {
+       "text": "11615,",
+       "at": 0
+      },
+      {
+       "text": "signed",
+       "at": 5.015
+      },
+      {
+       "text": "the",
+       "at": 5.015
+      }
+     ]
+    },
+    {
+     "id": "E9_33:statement-plate-1",
+     "shot_id": "E9_33",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 804.15,
+      "y": 496.8,
+      "w": 311.69,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 146,
+      "to": 175
+     }
+    },
+    {
+     "id": "E9_33:statement-1",
+     "shot_id": "E9_33",
+     "kind": "text",
+     "role": "statement",
+     "text": "same day.",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 822.15,
+      "y": 508.8,
+      "w": 275.69,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 150,
+      "to": 175
+     },
+     "lines": [
+      "same day."
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 1,
+     "wordTimes": [
+      {
+       "text": "same",
+       "at": 5.015
+      },
+      {
+       "text": "day.",
+       "at": 5.015
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_34",
+   "template": "DocPage",
+   "elements": [
+    {
+     "id": "E9_34:credit",
+     "shot_id": "E9_34",
+     "kind": "credit",
+     "text": "Proclamation 4074, Federal Register, August 17, 1971 (36 FR 15726)",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 805.93,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 197
+     }
+    },
+    {
+     "id": "E9_34:doc",
+     "shot_id": "E9_34",
+     "kind": "doc",
+     "plate": false,
+     "bbox": {
+      "x": 644.86,
+      "y": 64.8,
+      "w": 630.29,
+      "h": 864
+     },
+     "frames": {
+      "from": 0,
+      "to": 200
+     },
+     "focus": {
+      "x0": 0.2059,
+      "y0": 0.2059,
+      "x1": 0.7941,
+      "y1": 0.7941
+     },
+     "zoom": {
+      "z": 1.83,
+      "cx": 960,
+      "cy": 496.8,
+      "land_s": 2.27
+     },
+     "cam": {
+      "move": "push-in",
+      "from": {
+       "z": 1,
+       "cx": 960,
+       "cy": 496.8
+      },
+      "to": {
+       "z": 1.83,
+       "cx": 960,
+       "cy": 496.8
+      },
+      "land_s": 2.27
+     }
+    },
+    {
+     "id": "E9_34:caption-plate",
+     "shot_id": "E9_34",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 391.93,
+      "y": 916.64,
+      "w": 1136.14,
+      "h": 57.15
+     },
+     "frames": {
+      "from": 23,
+      "to": 200
+     }
+    },
+    {
+     "id": "E9_34:caption",
+     "shot_id": "E9_34",
+     "kind": "text",
+     "role": "caption",
+     "text": "Proclamation 4074 — a 10 percent duty on imports, from August 16",
+     "fontKey": "garamond700",
+     "fontSize": 30,
+     "plate": true,
+     "bbox": {
+      "x": 407.93,
+      "y": 925.64,
+      "w": 1104.14,
+      "h": 39.15
+     },
+     "frames": {
+      "from": 28,
+      "to": 200
+     }
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_35",
+   "template": "NumberCard",
+   "elements": [
+    {
+     "id": "E9_35:credit",
+     "shot_id": "E9_35",
+     "kind": "credit",
+     "text": "Washington, D.C., from the Washington Monument, 1911 — Library of Congress",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 944.25,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 251
+     }
+    },
+    {
+     "id": "E9_35:photo",
+     "shot_id": "E9_35",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 254
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.2,
+      "scaleTo": 1.04,
+      "txFrom": 1.2,
+      "txTo": -1.2
+     },
+     "focal": {
+      "x": 0.6,
+      "y": 0.5
+     }
+    },
+    {
+     "id": "E9_35:value-plate",
+     "shot_id": "E9_35",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 718.18,
+      "y": 361.23,
+      "w": 483.65,
+      "h": 227.95
+     },
+     "frames": {
+      "from": 90,
+      "to": 254
+     }
+    },
+    {
+     "id": "E9_35:value",
+     "shot_id": "E9_35",
+     "kind": "text",
+     "role": "value",
+     "text": "$143B",
+     "fontKey": "playfair900",
+     "fontSize": 150,
+     "plate": true,
+     "bbox": {
+      "x": 742.18,
+      "y": 375.23,
+      "w": 435.65,
+      "h": 199.95
+     },
+     "frames": {
+      "from": 95,
+      "to": 254
+     },
+     "anchors": [
+      {
+       "value": 0,
+       "at": 3.155
+      },
+      {
+       "value": 143,
+       "at": 4.455
+      }
+     ]
+    },
+    {
+     "id": "E9_35:value-label-plate",
+     "shot_id": "E9_35",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 695.95,
+      "y": 581.17,
+      "w": 528.09,
+      "h": 72.37
+     },
+     "frames": {
+      "from": 90,
+      "to": 254
+     }
+    },
+    {
+     "id": "E9_35:value-label",
+     "shot_id": "E9_35",
+     "kind": "text",
+     "role": "value-label",
+     "text": "foreign aid, Nixon's own figure",
+     "fontKey": "garamond400",
+     "fontSize": 34,
+     "plate": true,
+     "bbox": {
+      "x": 719.95,
+      "y": 595.17,
+      "w": 480.09,
+      "h": 44.37
+     },
+     "frames": {
+      "from": 95,
+      "to": 254
+     }
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_36",
+   "template": "QuoteCard",
+   "elements": [
+    {
+     "id": "E9_36:backdrop",
+     "shot_id": "E9_36",
+     "kind": "backdrop",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 131
+     },
+     "plate": false,
+     "file": "quote-bg-06-low-dust.jpg"
+    },
+    {
+     "id": "E9_36:quote",
+     "shot_id": "E9_36",
+     "kind": "text",
+     "role": "quote",
+     "text": "with one hand tied behind her back.",
+     "fontKey": "garamond400i",
+     "fontSize": 42,
+     "plate": false,
+     "bbox": {
+      "x": 665.5,
+      "y": 480.2,
+      "w": 589,
+      "h": 54.81
+     },
+     "frames": {
+      "from": 9,
+      "to": 131
+     }
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_37",
+   "template": "KineticStatement",
+   "elements": [
+    {
+     "id": "E9_37:credit",
+     "shot_id": "E9_37",
+     "kind": "credit",
+     "text": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 15.3 (FRASER)",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 971.8,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 143
+     }
+    },
+    {
+     "id": "E9_37:photo",
+     "shot_id": "E9_37",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 146
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.2,
+      "scaleTo": 1.04,
+      "txFrom": 1.2,
+      "txTo": -1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.4
+     }
+    },
+    {
+     "id": "E9_37:statement-plate-0",
+     "shot_id": "E9_37",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 178.28,
+      "y": 395.49,
+      "w": 1563.43,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 0,
+      "to": 146
+     }
+    },
+    {
+     "id": "E9_37:statement-0",
+     "shot_id": "E9_37",
+     "kind": "text",
+     "role": "statement",
+     "text": "Now the ledger. Who paid, who profited, and who bore",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 196.28,
+      "y": 407.49,
+      "w": 1527.43,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 0,
+      "to": 146
+     },
+     "lines": [
+      "Now the ledger. Who paid, who profited, and who bore"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 0,
+     "wordTimes": [
+      {
+       "text": "Now",
+       "at": 0.002
+      },
+      {
+       "text": "the",
+       "at": 0.242
+      },
+      {
+       "text": "ledger.",
+       "at": 0.442
+      },
+      {
+       "text": "Who",
+       "at": 1.182
+      },
+      {
+       "text": "paid,",
+       "at": 1.282
+      },
+      {
+       "text": "who",
+       "at": 2.102
+      },
+      {
+       "text": "profited,",
+       "at": 2.222
+      },
+      {
+       "text": "and",
+       "at": 2.742
+      },
+      {
+       "text": "who",
+       "at": 3.302
+      },
+      {
+       "text": "bore",
+       "at": 3.462
+      }
+     ]
+    },
+    {
+     "id": "E9_37:statement-plate-1",
+     "shot_id": "E9_37",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 817.76,
+      "y": 496.8,
+      "w": 284.47,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 104,
+      "to": 146
+     }
+    },
+    {
+     "id": "E9_37:statement-1",
+     "shot_id": "E9_37",
+     "kind": "text",
+     "role": "statement",
+     "text": "the cost?",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 835.76,
+      "y": 508.8,
+      "w": 248.47,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 109,
+      "to": 146
+     },
+     "lines": [
+      "the cost?"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 1,
+     "wordTimes": [
+      {
+       "text": "the",
+       "at": 3.622
+      },
+      {
+       "text": "cost?",
+       "at": 3.782
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_38",
+   "template": "NumberCard",
+   "elements": [
+    {
+     "id": "E9_38:credit",
+     "shot_id": "E9_38",
+     "kind": "credit",
+     "text": "The State, War and Navy Building, Washington, D.C. — Library of Congress",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 901.27,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 422
+     }
+    },
+    {
+     "id": "E9_38:photo",
+     "shot_id": "E9_38",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 425
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.04,
+      "scaleTo": 1.2,
+      "txFrom": -1.2,
+      "txTo": 1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.45
+     }
+    },
+    {
+     "id": "E9_38:value-plate",
+     "shot_id": "E9_38",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 686.52,
+      "y": 361.23,
+      "w": 546.96,
+      "h": 227.95
+     },
+     "frames": {
+      "from": 180,
+      "to": 425
+     }
+    },
+    {
+     "id": "E9_38:value",
+     "shot_id": "E9_38",
+     "kind": "text",
+     "role": "value",
+     "text": "$34.3B",
+     "fontKey": "playfair900",
+     "fontSize": 150,
+     "plate": true,
+     "bbox": {
+      "x": 710.52,
+      "y": 375.23,
+      "w": 498.96,
+      "h": 199.95
+     },
+     "frames": {
+      "from": 184,
+      "to": 425
+     },
+     "anchors": [
+      {
+       "value": 0,
+       "at": 6.135
+      },
+      {
+       "value": 34.3,
+       "at": 7.435
+      }
+     ]
+    },
+    {
+     "id": "E9_38:value-label-plate",
+     "shot_id": "E9_38",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 496.87,
+      "y": 581.17,
+      "w": 926.26,
+      "h": 72.37
+     },
+     "frames": {
+      "from": 180,
+      "to": 425
+     }
+    },
+    {
+     "id": "E9_38:value-label",
+     "shot_id": "E9_38",
+     "kind": "text",
+     "role": "value-label",
+     "text": "of uncovered claims — paper that could be gold on Friday",
+     "fontKey": "garamond400",
+     "fontSize": 34,
+     "plate": true,
+     "bbox": {
+      "x": 520.87,
+      "y": 595.17,
+      "w": 878.26,
+      "h": 44.37
+     },
+     "frames": {
+      "from": 184,
+      "to": 425
+     }
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_39",
+   "template": "NumberCard",
+   "elements": [
+    {
+     "id": "E9_39:credit",
+     "shot_id": "E9_39",
+     "kind": "credit",
+     "text": "The United States Mint, Philadelphia — Library of Congress",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 714.15,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 505
+     }
+    },
+    {
+     "id": "E9_39:photo",
+     "shot_id": "E9_39",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 508
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.2,
+      "scaleTo": 1.04,
+      "txFrom": 1.2,
+      "txTo": -1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.45
+     }
+    },
+    {
+     "id": "E9_39:value-plate",
+     "shot_id": "E9_39",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 682.9,
+      "y": 361.23,
+      "w": 554.21,
+      "h": 227.95
+     },
+     "frames": {
+      "from": 106,
+      "to": 508
+     }
+    },
+    {
+     "id": "E9_39:value",
+     "shot_id": "E9_39",
+     "kind": "text",
+     "role": "value",
+     "text": "$10.2B",
+     "fontKey": "playfair900",
+     "fontSize": 150,
+     "plate": true,
+     "bbox": {
+      "x": 706.9,
+      "y": 375.23,
+      "w": 506.21,
+      "h": 199.95
+     },
+     "frames": {
+      "from": 111,
+      "to": 508
+     },
+     "anchors": [
+      {
+       "value": 0,
+       "at": 3.688
+      },
+      {
+       "value": 10.2,
+       "at": 4.988
+      }
+     ]
+    },
+    {
+     "id": "E9_39:value-label-plate",
+     "shot_id": "E9_39",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 528.7,
+      "y": 581.17,
+      "w": 862.6,
+      "h": 72.37
+     },
+     "frames": {
+      "from": 106,
+      "to": 508
+     }
+    },
+    {
+     "id": "E9_39:value-label",
+     "shot_id": "E9_39",
+     "kind": "text",
+     "role": "value-label",
+     "text": "of gold kept — released from the duty of paying it out",
+     "fontKey": "garamond400",
+     "fontSize": 34,
+     "plate": true,
+     "bbox": {
+      "x": 552.7,
+      "y": 595.17,
+      "w": 814.6,
+      "h": 44.37
+     },
+     "frames": {
+      "from": 111,
+      "to": 508
+     }
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_40",
+   "template": "DocPage",
+   "elements": [
+    {
+     "id": "E9_40:credit",
+     "shot_id": "E9_40",
+     "kind": "credit",
+     "text": "Executive Order 11615, Federal Register, August 17, 1971 (36 FR 15727)",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 844.35,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 875
+     }
+    },
+    {
+     "id": "E9_40:doc",
+     "shot_id": "E9_40",
+     "kind": "doc",
+     "plate": false,
+     "bbox": {
+      "x": 655.32,
+      "y": 86.4,
+      "w": 609.36,
+      "h": 820.8
+     },
+     "frames": {
+      "from": 0,
+      "to": 878
+     },
+     "focus": {
+      "x0": 0.1,
+      "y0": 0.1,
+      "x1": 0.9,
+      "y1": 0.9
+     },
+     "zoom": {
+      "z": 1.5,
+      "cx": 968.77,
+      "cy": 603.47,
+      "land_s": 2.5
+     },
+     "cam": {
+      "move": "pan-v",
+      "from": {
+       "z": 2,
+       "cx": 971.7,
+       "cy": 820.8
+      },
+      "to": {
+       "z": 2,
+       "cx": 971.7,
+       "cy": 303.49
+      },
+      "land_s": 2.5
+     }
+    },
+    {
+     "id": "E9_40:band",
+     "shot_id": "E9_40",
+     "kind": "band",
+     "plate": false,
+     "bbox": {
+      "x": 788.95,
+      "y": 133.35,
+      "w": 330.4,
+      "h": 642.28
+     },
+     "frames": {
+      "from": 15,
+      "to": 878
+     },
+     "draw": {
+      "from": 0.5,
+      "to": 9.8
+     }
+    },
+    {
+     "id": "E9_40:caption-plate",
+     "shot_id": "E9_40",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 350.89,
+      "y": 916.64,
+      "w": 1218.23,
+      "h": 57.15
+     },
+     "frames": {
+      "from": 56,
+      "to": 878
+     }
+    },
+    {
+     "id": "E9_40:caption",
+     "shot_id": "E9_40",
+     "kind": "text",
+     "role": "caption",
+     "text": "Executive Order 11615 — prices, rents, wages, salaries frozen for 90 days",
+     "fontKey": "garamond700",
+     "fontSize": 30,
+     "plate": true,
+     "bbox": {
+      "x": 366.89,
+      "y": 925.64,
+      "w": 1186.23,
+      "h": 39.15
+     },
+     "frames": {
+      "from": 60,
+      "to": 878
+     }
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_41",
+   "template": "KineticStatement",
+   "elements": [
+    {
+     "id": "E9_41:credit",
+     "shot_id": "E9_41",
+     "kind": "credit",
+     "text": "Presidential seal title card, address film, August 15, 1971 — Nixon Library / National Archives (via Internet Archive)",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 1333.39,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 234
+     }
+    },
+    {
+     "id": "E9_41:photo",
+     "shot_id": "E9_41",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 237
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.04,
+      "scaleTo": 1.2,
+      "txFrom": -1.2,
+      "txTo": 1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.5
+     }
+    },
+    {
+     "id": "E9_41:statement-plate-0",
+     "shot_id": "E9_41",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 173.56,
+      "y": 344.83,
+      "w": 1572.87,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 0,
+      "to": 237
+     }
+    },
+    {
+     "id": "E9_41:statement-0",
+     "shot_id": "E9_41",
+     "kind": "text",
+     "role": "statement",
+     "text": "Who walked away clean? The men who window. closed",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 191.56,
+      "y": 356.83,
+      "w": 1536.87,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 0,
+      "to": 237
+     },
+     "lines": [
+      "Who walked away clean? The men who window. closed"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 0,
+     "wordTimes": [
+      {
+       "text": "Who",
+       "at": 0
+      },
+      {
+       "text": "walked",
+       "at": 0.148
+      },
+      {
+       "text": "away",
+       "at": 0.368
+      },
+      {
+       "text": "clean?",
+       "at": 0.508
+      },
+      {
+       "text": "The",
+       "at": 1.508
+      },
+      {
+       "text": "men",
+       "at": 1.628
+      },
+      {
+       "text": "who",
+       "at": 1.808
+      },
+      {
+       "text": "window.",
+       "at": 1.868
+      },
+      {
+       "text": "closed",
+       "at": 1.948
+      }
+     ]
+    },
+    {
+     "id": "E9_41:statement-plate-1",
+     "shot_id": "E9_41",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 186.84,
+      "y": 446.14,
+      "w": 1546.32,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 62,
+      "to": 237
+     }
+    },
+    {
+     "id": "E9_41:statement-1",
+     "shot_id": "E9_41",
+     "kind": "text",
+     "role": "statement",
+     "text": "the Nixon and Connally never had to reopen it, defend",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 204.84,
+      "y": 458.14,
+      "w": 1510.32,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 67,
+      "to": 237
+     },
+     "lines": [
+      "the Nixon and Connally never had to reopen it, defend"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 1,
+     "wordTimes": [
+      {
+       "text": "the",
+       "at": 2.228
+      },
+      {
+       "text": "Nixon",
+       "at": 3.648
+      },
+      {
+       "text": "and",
+       "at": 3.968
+      },
+      {
+       "text": "Connally",
+       "at": 4.308
+      },
+      {
+       "text": "never",
+       "at": 4.408
+      },
+      {
+       "text": "had",
+       "at": 4.928
+      },
+      {
+       "text": "to",
+       "at": 5.068
+      },
+      {
+       "text": "reopen",
+       "at": 5.228
+      },
+      {
+       "text": "it,",
+       "at": 5.528
+      },
+      {
+       "text": "defend",
+       "at": 5.788
+      }
+     ]
+    },
+    {
+     "id": "E9_41:statement-plate-2",
+     "shot_id": "E9_41",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 594.29,
+      "y": 547.46,
+      "w": 731.42,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 180,
+      "to": 237
+     }
+    },
+    {
+     "id": "E9_41:statement-2",
+     "shot_id": "E9_41",
+     "kind": "text",
+     "role": "statement",
+     "text": "it, or hand the gold back.",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 612.29,
+      "y": 559.46,
+      "w": 695.42,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 184,
+      "to": 237
+     },
+     "lines": [
+      "it, or hand the gold back."
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 2,
+     "wordTimes": [
+      {
+       "text": "it,",
+       "at": 6.148
+      },
+      {
+       "text": "or",
+       "at": 6.488
+      },
+      {
+       "text": "hand",
+       "at": 6.708
+      },
+      {
+       "text": "the",
+       "at": 6.868
+      },
+      {
+       "text": "gold",
+       "at": 7.008
+      },
+      {
+       "text": "back.",
+       "at": 7.188
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_42",
+   "template": "KineticStatement",
+   "elements": [
+    {
+     "id": "E9_42:credit",
+     "shot_id": "E9_42",
+     "kind": "credit",
+     "text": "Federal Register, August 17, 1971, Part I (36 FR 15507)",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 662.01,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 357
+     }
+    },
+    {
+     "id": "E9_42:photo",
+     "shot_id": "E9_42",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 360
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.2,
+      "scaleTo": 1.04,
+      "txFrom": 1.2,
+      "txTo": -1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.4
+     }
+    },
+    {
+     "id": "E9_42:statement-plate-0",
+     "shot_id": "E9_42",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 153.39,
+      "y": 366.82,
+      "w": 1613.23,
+      "h": 86.65
+     },
+     "frames": {
+      "from": 0,
+      "to": 360
+     }
+    },
+    {
+     "id": "E9_42:statement-0",
+     "shot_id": "E9_42",
+     "kind": "text",
+     "role": "statement",
+     "text": "The promise had been broken by its issuer, and the loss was posted to",
+     "fontKey": "playfair700",
+     "fontSize": 47,
+     "plate": true,
+     "bbox": {
+      "x": 171.39,
+      "y": 378.82,
+      "w": 1577.23,
+      "h": 62.65
+     },
+     "frames": {
+      "from": 0,
+      "to": 360
+     },
+     "lines": [
+      "The promise had been broken by its issuer, and the loss was posted to"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 0,
+     "wordTimes": [
+      {
+       "text": "The",
+       "at": 0.008
+      },
+      {
+       "text": "promise",
+       "at": 0.448
+      },
+      {
+       "text": "had",
+       "at": 0.788
+      },
+      {
+       "text": "been",
+       "at": 0.908
+      },
+      {
+       "text": "broken",
+       "at": 1.028
+      },
+      {
+       "text": "by",
+       "at": 1.348
+      },
+      {
+       "text": "its",
+       "at": 1.648
+      },
+      {
+       "text": "issuer,",
+       "at": 1.748
+      },
+      {
+       "text": "and",
+       "at": 2.828
+      },
+      {
+       "text": "the",
+       "at": 2.908
+      },
+      {
+       "text": "loss",
+       "at": 3.048
+      },
+      {
+       "text": "was",
+       "at": 3.328
+      },
+      {
+       "text": "posted",
+       "at": 3.628
+      },
+      {
+       "text": "to",
+       "at": 3.868
+      }
+     ]
+    },
+    {
+     "id": "E9_42:statement-plate-1",
+     "shot_id": "E9_42",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 169.38,
+      "y": 453.47,
+      "w": 1581.25,
+      "h": 86.65
+     },
+     "frames": {
+      "from": 117,
+      "to": 360
+     }
+    },
+    {
+     "id": "E9_42:statement-1",
+     "shot_id": "E9_42",
+     "kind": "text",
+     "role": "statement",
+     "text": "the accounts of everyone had who believed it. Four months later, the",
+     "fontKey": "playfair700",
+     "fontSize": 47,
+     "plate": true,
+     "bbox": {
+      "x": 187.38,
+      "y": 465.47,
+      "w": 1545.25,
+      "h": 62.65
+     },
+     "frames": {
+      "from": 121,
+      "to": 360
+     },
+     "lines": [
+      "the accounts of everyone had who believed it. Four months later, the"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 1,
+     "wordTimes": [
+      {
+       "text": "the",
+       "at": 4.048
+      },
+      {
+       "text": "accounts",
+       "at": 4.188
+      },
+      {
+       "text": "of",
+       "at": 4.468
+      },
+      {
+       "text": "everyone",
+       "at": 4.628
+      },
+      {
+       "text": "had",
+       "at": 4.768
+      },
+      {
+       "text": "who",
+       "at": 5.008
+      },
+      {
+       "text": "believed",
+       "at": 5.388
+      },
+      {
+       "text": "it.",
+       "at": 5.708
+      },
+      {
+       "text": "Four",
+       "at": 6.348
+      },
+      {
+       "text": "months",
+       "at": 6.868
+      },
+      {
+       "text": "later,",
+       "at": 7.148
+      },
+      {
+       "text": "the",
+       "at": 7.908
+      }
+     ]
+    },
+    {
+     "id": "E9_42:statement-plate-2",
+     "shot_id": "E9_42",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 176.43,
+      "y": 540.13,
+      "w": 1567.13,
+      "h": 86.65
+     },
+     "frames": {
+      "from": 237,
+      "to": 360
+     }
+    },
+    {
+     "id": "E9_42:statement-2",
+     "shot_id": "E9_42",
+     "kind": "text",
+     "role": "statement",
+     "text": "world's money ministers met at the Smithsonian to save the system.",
+     "fontKey": "playfair700",
+     "fontSize": 47,
+     "plate": true,
+     "bbox": {
+      "x": 194.43,
+      "y": 552.13,
+      "w": 1531.13,
+      "h": 62.65
+     },
+     "frames": {
+      "from": 241,
+      "to": 360
+     },
+     "lines": [
+      "world's money ministers met at the Smithsonian to save the system."
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 2,
+     "wordTimes": [
+      {
+       "text": "world's",
+       "at": 8.048
+      },
+      {
+       "text": "money",
+       "at": 8.348
+      },
+      {
+       "text": "ministers",
+       "at": 8.588
+      },
+      {
+       "text": "met",
+       "at": 9.048
+      },
+      {
+       "text": "at",
+       "at": 9.308
+      },
+      {
+       "text": "the",
+       "at": 9.508
+      },
+      {
+       "text": "Smithsonian",
+       "at": 9.608
+      },
+      {
+       "text": "to",
+       "at": 10.208
+      },
+      {
+       "text": "save",
+       "at": 10.488
+      },
+      {
+       "text": "the",
+       "at": 10.908
+      },
+      {
+       "text": "system.",
+       "at": 11.028
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_43",
+   "template": "NumberCard",
+   "elements": [
+    {
+     "id": "E9_43:credit",
+     "shot_id": "E9_43",
+     "kind": "credit",
+     "text": "The Smithsonian Institution Building in winter — Library of Congress",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 819.61,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 254
+     }
+    },
+    {
+     "id": "E9_43:photo",
+     "shot_id": "E9_43",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 257
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.04,
+      "scaleTo": 1.2,
+      "txFrom": -1.2,
+      "txTo": 1.2
+     },
+     "focal": {
+      "x": 0.45,
+      "y": 0.5
+     }
+    },
+    {
+     "id": "E9_43:value-plate",
+     "shot_id": "E9_43",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 801.5,
+      "y": 361.23,
+      "w": 317.01,
+      "h": 227.95
+     },
+     "frames": {
+      "from": 105,
+      "to": 257
+     }
+    },
+    {
+     "id": "E9_43:value",
+     "shot_id": "E9_43",
+     "kind": "text",
+     "role": "value",
+     "text": "$38",
+     "fontKey": "playfair900",
+     "fontSize": 150,
+     "plate": true,
+     "bbox": {
+      "x": 825.5,
+      "y": 375.23,
+      "w": 269.01,
+      "h": 199.95
+     },
+     "frames": {
+      "from": 109,
+      "to": 257
+     },
+     "anchors": [
+      {
+       "value": 0,
+       "at": 3.648
+      },
+      {
+       "value": 38,
+       "at": 5.148
+      }
+     ]
+    },
+    {
+     "id": "E9_43:value-label-plate",
+     "shot_id": "E9_43",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 677.73,
+      "y": 581.17,
+      "w": 564.54,
+      "h": 72.37
+     },
+     "frames": {
+      "from": 105,
+      "to": 257
+     }
+    },
+    {
+     "id": "E9_43:value-label",
+     "shot_id": "E9_43",
+     "kind": "text",
+     "role": "value-label",
+     "text": "an ounce — a 7.9% cut for holders",
+     "fontKey": "garamond400",
+     "fontSize": 34,
+     "plate": true,
+     "bbox": {
+      "x": 701.73,
+      "y": 595.17,
+      "w": 516.54,
+      "h": 44.37
+     },
+     "frames": {
+      "from": 109,
+      "to": 257
+     }
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_44",
+   "template": "QuoteCard",
+   "elements": [
+    {
+     "id": "E9_44:backdrop",
+     "shot_id": "E9_44",
+     "kind": "backdrop",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 236
+     },
+     "plate": false,
+     "file": "quote-bg-05-low-softglow.jpg"
+    },
+    {
+     "id": "E9_44:quote",
+     "shot_id": "E9_44",
+     "kind": "text",
+     "role": "quote",
+     "text": "the most significant monetary agreement in the history of the world.",
+     "fontKey": "garamond400i",
+     "fontSize": 42,
+     "plate": false,
+     "bbox": {
+      "x": 406.57,
+      "y": 454.92,
+      "w": 1106.87,
+      "h": 54.81
+     },
+     "frames": {
+      "from": 9,
+      "to": 236
+     }
+    },
+    {
+     "id": "E9_44:attribution",
+     "shot_id": "E9_44",
+     "kind": "text",
+     "role": "attribution",
+     "text": "PRESIDENT NIXON — DECEMBER 1971",
+     "fontKey": "garamond700",
+     "fontSize": 28,
+     "plate": false,
+     "bbox": {
+      "x": 894.15,
+      "y": 523.73,
+      "w": 619.28,
+      "h": 36.54
+     },
+     "frames": {
+      "from": 36,
+      "to": 236
+     }
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_45",
+   "template": "KineticStatement",
+   "elements": [
+    {
+     "id": "E9_45:credit",
+     "shot_id": "E9_45",
+     "kind": "credit",
+     "text": "31 U.S.C. § 5117, United States Code (govinfo)",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 553.25,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 493
+     }
+    },
+    {
+     "id": "E9_45:photo",
+     "shot_id": "E9_45",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 496
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.04,
+      "scaleTo": 1.2,
+      "txFrom": -1.2,
+      "txTo": 1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.4
+     }
+    },
+    {
+     "id": "E9_45:statement-plate-0",
+     "shot_id": "E9_45",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 191.31,
+      "y": 358.83,
+      "w": 1537.38,
+      "h": 91.98
+     },
+     "frames": {
+      "from": 0,
+      "to": 496
+     }
+    },
+    {
+     "id": "E9_45:statement-0",
+     "shot_id": "E9_45",
+     "kind": "text",
+     "role": "statement",
+     "text": "It lasted 14 months. In February 1973, the dollar was devalued",
+     "fontKey": "playfair700",
+     "fontSize": 51,
+     "plate": true,
+     "bbox": {
+      "x": 209.31,
+      "y": 370.83,
+      "w": 1501.38,
+      "h": 67.98
+     },
+     "frames": {
+      "from": 0,
+      "to": 496
+     },
+     "lines": [
+      "It lasted 14 months. In February 1973, the dollar was devalued"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 0,
+     "wordTimes": [
+      {
+       "text": "It",
+       "at": 0.014
+      },
+      {
+       "text": "lasted",
+       "at": 0.134
+      },
+      {
+       "text": "14",
+       "at": 0.454
+      },
+      {
+       "text": "months.",
+       "at": 0.814
+      },
+      {
+       "text": "In",
+       "at": 2.174
+      },
+      {
+       "text": "February",
+       "at": 2.254
+      },
+      {
+       "text": "1973,",
+       "at": 2.774
+      },
+      {
+       "text": "the",
+       "at": 3.374
+      },
+      {
+       "text": "dollar",
+       "at": 4.374
+      },
+      {
+       "text": "was",
+       "at": 4.574
+      },
+      {
+       "text": "devalued",
+       "at": 4.754
+      }
+     ]
+    },
+    {
+     "id": "E9_45:statement-plate-1",
+     "shot_id": "E9_45",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 226.87,
+      "y": 450.81,
+      "w": 1466.27,
+      "h": 91.98
+     },
+     "frames": {
+      "from": 150,
+      "to": 496
+     }
+    },
+    {
+     "id": "E9_45:statement-1",
+     "shot_id": "E9_45",
+     "kind": "text",
+     "role": "statement",
+     "text": "time a second to $42.22 an ounce. Within weeks, the major",
+     "fontKey": "playfair700",
+     "fontSize": 51,
+     "plate": true,
+     "bbox": {
+      "x": 244.87,
+      "y": 462.81,
+      "w": 1430.27,
+      "h": 67.98
+     },
+     "frames": {
+      "from": 155,
+      "to": 496
+     },
+     "lines": [
+      "time a second to $42.22 an ounce. Within weeks, the major"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 1,
+     "wordTimes": [
+      {
+       "text": "time",
+       "at": 5.154
+      },
+      {
+       "text": "a",
+       "at": 5.174
+      },
+      {
+       "text": "second",
+       "at": 5.314
+      },
+      {
+       "text": "to",
+       "at": 6.414
+      },
+      {
+       "text": "$42.22",
+       "at": 7.384
+      },
+      {
+       "text": "an",
+       "at": 8.354
+      },
+      {
+       "text": "ounce.",
+       "at": 8.714
+      },
+      {
+       "text": "Within",
+       "at": 10.114
+      },
+      {
+       "text": "weeks,",
+       "at": 10.254
+      },
+      {
+       "text": "the",
+       "at": 11.014
+      },
+      {
+       "text": "major",
+       "at": 11.094
+      }
+     ]
+    },
+    {
+     "id": "E9_45:statement-plate-2",
+     "shot_id": "E9_45",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 167.02,
+      "y": 542.79,
+      "w": 1585.95,
+      "h": 91.98
+     },
+     "frames": {
+      "from": 337,
+      "to": 496
+     }
+    },
+    {
+     "id": "E9_45:statement-2",
+     "shot_id": "E9_45",
+     "kind": "text",
+     "role": "statement",
+     "text": "currencies were floating, and the system built in 1944 was over.",
+     "fontKey": "playfair700",
+     "fontSize": 51,
+     "plate": true,
+     "bbox": {
+      "x": 185.02,
+      "y": 554.79,
+      "w": 1549.95,
+      "h": 67.98
+     },
+     "frames": {
+      "from": 341,
+      "to": 496
+     },
+     "lines": [
+      "currencies were floating, and the system built in 1944 was over."
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 2,
+     "wordTimes": [
+      {
+       "text": "currencies",
+       "at": 11.374
+      },
+      {
+       "text": "were",
+       "at": 11.754
+      },
+      {
+       "text": "floating,",
+       "at": 11.954
+      },
+      {
+       "text": "and",
+       "at": 12.314
+      },
+      {
+       "text": "the",
+       "at": 13.114
+      },
+      {
+       "text": "system",
+       "at": 13.234
+      },
+      {
+       "text": "built",
+       "at": 13.514
+      },
+      {
+       "text": "in",
+       "at": 13.774
+      },
+      {
+       "text": "1944",
+       "at": 13.934
+      },
+      {
+       "text": "was",
+       "at": 14.634
+      },
+      {
+       "text": "over.",
+       "at": 15.014
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_46",
+   "template": "NumberCard",
+   "elements": [
+    {
+     "id": "E9_46:credit",
+     "shot_id": "E9_46",
+     "kind": "credit",
+     "text": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 15.3 (FRASER)",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 971.8,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 242
+     }
+    },
+    {
+     "id": "E9_46:photo",
+     "shot_id": "E9_46",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 245
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.2,
+      "scaleTo": 1.04,
+      "txFrom": 1.2,
+      "txTo": -1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.4
+     }
+    },
+    {
+     "id": "E9_46:value-plate",
+     "shot_id": "E9_46",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 736.45,
+      "y": 361.23,
+      "w": 447.11,
+      "h": 227.95
+     },
+     "frames": {
+      "from": 157,
+      "to": 245
+     }
+    },
+    {
+     "id": "E9_46:value",
+     "shot_id": "E9_46",
+     "kind": "text",
+     "role": "value",
+     "text": "$43.9",
+     "fontKey": "playfair900",
+     "fontSize": 150,
+     "plate": true,
+     "bbox": {
+      "x": 760.45,
+      "y": 375.23,
+      "w": 399.11,
+      "h": 199.95
+     },
+     "frames": {
+      "from": 161,
+      "to": 245
+     },
+     "anchors": [
+      {
+       "value": 0,
+       "at": 5.381
+      },
+      {
+       "value": 43.9,
+       "at": 6.681
+      }
+     ]
+    },
+    {
+     "id": "E9_46:value-label-plate",
+     "shot_id": "E9_46",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 841.22,
+      "y": 581.17,
+      "w": 237.57,
+      "h": 72.37
+     },
+     "frames": {
+      "from": 157,
+      "to": 245
+     }
+    },
+    {
+     "id": "E9_46:value-label",
+     "shot_id": "E9_46",
+     "kind": "text",
+     "role": "value-label",
+     "text": "London gold",
+     "fontKey": "garamond400",
+     "fontSize": 34,
+     "plate": true,
+     "bbox": {
+      "x": 865.22,
+      "y": 595.17,
+      "w": 189.57,
+      "h": 44.37
+     },
+     "frames": {
+      "from": 161,
+      "to": 245
+     }
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_47",
+   "template": "KineticStatement",
+   "elements": [
+    {
+     "id": "E9_47:credit",
+     "shot_id": "E9_47",
+     "kind": "credit",
+     "text": "31 U.S.C. § 5117, United States Code (govinfo)",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 553.25,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 224
+     }
+    },
+    {
+     "id": "E9_47:photo",
+     "shot_id": "E9_47",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 227
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.04,
+      "scaleTo": 1.2,
+      "txFrom": -1.2,
+      "txTo": 1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.4
+     }
+    },
+    {
+     "id": "E9_47:statement-plate-0",
+     "shot_id": "E9_47",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 172.44,
+      "y": 395.49,
+      "w": 1575.13,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 0,
+      "to": 227
+     }
+    },
+    {
+     "id": "E9_47:statement-0",
+     "shot_id": "E9_47",
+     "kind": "text",
+     "role": "statement",
+     "text": "On the last day of 1974, Americans were allowed to own",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 190.44,
+      "y": 407.49,
+      "w": 1539.13,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 0,
+      "to": 227
+     },
+     "lines": [
+      "On the last day of 1974, Americans were allowed to own"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 0,
+     "wordTimes": [
+      {
+       "text": "On",
+       "at": 0.014
+      },
+      {
+       "text": "the",
+       "at": 0.214
+      },
+      {
+       "text": "last",
+       "at": 0.334
+      },
+      {
+       "text": "day",
+       "at": 0.534
+      },
+      {
+       "text": "of",
+       "at": 0.654
+      },
+      {
+       "text": "1974,",
+       "at": 0.734
+      },
+      {
+       "text": "Americans",
+       "at": 2.174
+      },
+      {
+       "text": "were",
+       "at": 2.554
+      },
+      {
+       "text": "allowed",
+       "at": 2.754
+      },
+      {
+       "text": "to",
+       "at": 3.034
+      },
+      {
+       "text": "own",
+       "at": 3.214
+      }
+     ]
+    },
+    {
+     "id": "E9_47:statement-plate-1",
+     "shot_id": "E9_47",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 197.8,
+      "y": 496.8,
+      "w": 1524.4,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 97,
+      "to": 227
+     }
+    },
+    {
+     "id": "E9_47:statement-1",
+     "shot_id": "E9_47",
+     "kind": "text",
+     "role": "statement",
+     "text": "gold again, and the suspension itself was never lifted.",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 215.8,
+      "y": 508.8,
+      "w": 1488.4,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 101,
+      "to": 227
+     },
+     "lines": [
+      "gold again, and the suspension itself was never lifted."
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 1,
+     "wordTimes": [
+      {
+       "text": "gold",
+       "at": 3.374
+      },
+      {
+       "text": "again,",
+       "at": 3.614
+      },
+      {
+       "text": "and",
+       "at": 4.694
+      },
+      {
+       "text": "the",
+       "at": 4.854
+      },
+      {
+       "text": "suspension",
+       "at": 4.974
+      },
+      {
+       "text": "itself",
+       "at": 5.314
+      },
+      {
+       "text": "was",
+       "at": 5.754
+      },
+      {
+       "text": "never",
+       "at": 6.054
+      },
+      {
+       "text": "lifted.",
+       "at": 6.294
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_48",
+   "template": "NumberCard",
+   "elements": [
+    {
+     "id": "E9_48:credit",
+     "shot_id": "E9_48",
+     "kind": "credit",
+     "text": "The Treasury Building, Washington, D.C. — U.S. Department of the Treasury",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 905.01,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 316
+     }
+    },
+    {
+     "id": "E9_48:photo",
+     "shot_id": "E9_48",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 319
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.2,
+      "scaleTo": 1.04,
+      "txFrom": 1.2,
+      "txTo": -1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.45
+     }
+    },
+    {
+     "id": "E9_48:value-plate",
+     "shot_id": "E9_48",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 691.95,
+      "y": 361.23,
+      "w": 536.09,
+      "h": 227.95
+     },
+     "frames": {
+      "from": 70,
+      "to": 319
+     }
+    },
+    {
+     "id": "E9_48:value",
+     "shot_id": "E9_48",
+     "kind": "text",
+     "role": "value",
+     "text": "$42.22",
+     "fontKey": "playfair900",
+     "fontSize": 150,
+     "plate": true,
+     "bbox": {
+      "x": 715.95,
+      "y": 375.23,
+      "w": 488.09,
+      "h": 199.95
+     },
+     "frames": {
+      "from": 74,
+      "to": 319
+     },
+     "anchors": [
+      {
+       "value": 0,
+       "at": 2.467
+      },
+      {
+       "value": 42.22,
+       "at": 3.767
+      }
+     ]
+    },
+    {
+     "id": "E9_48:value-label-plate",
+     "shot_id": "E9_48",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 559.03,
+      "y": 581.17,
+      "w": 801.95,
+      "h": 72.37
+     },
+     "frames": {
+      "from": 70,
+      "to": 319
+     }
+    },
+    {
+     "id": "E9_48:value-label",
+     "shot_id": "E9_48",
+     "kind": "text",
+     "role": "value-label",
+     "text": "an ounce — the statute's price for gold certificates",
+     "fontKey": "garamond400",
+     "fontSize": 34,
+     "plate": true,
+     "bbox": {
+      "x": 583.03,
+      "y": 595.17,
+      "w": 753.95,
+      "h": 44.37
+     },
+     "frames": {
+      "from": 74,
+      "to": 319
+     }
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_49",
+   "template": "KineticStatement",
+   "elements": [
+    {
+     "id": "E9_49:credit",
+     "shot_id": "E9_49",
+     "kind": "credit",
+     "text": "Treasury Secretary John Connally, August 15, 1971 — Nixon Presidential Library (via the Office of the Historian, U.S. Department of State)",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 1574.55,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 144
+     }
+    },
+    {
+     "id": "E9_49:photo",
+     "shot_id": "E9_49",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 147
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.04,
+      "scaleTo": 1.2,
+      "txFrom": -1.2,
+      "txTo": 1.2
+     },
+     "focal": {
+      "x": 0.35,
+      "y": 0.32
+     }
+    },
+    {
+     "id": "E9_49:statement-plate-0",
+     "shot_id": "E9_49",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 208.22,
+      "y": 395.49,
+      "w": 1503.57,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 0,
+      "to": 147
+     }
+    },
+    {
+     "id": "E9_49:statement-0",
+     "shot_id": "E9_49",
+     "kind": "text",
+     "role": "statement",
+     "text": "History puts one more sentence in Connally's mouth",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 226.22,
+      "y": 407.49,
+      "w": 1467.57,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 0,
+      "to": 147
+     },
+     "lines": [
+      "History puts one more sentence in Connally's mouth"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 0,
+     "wordTimes": [
+      {
+       "text": "History",
+       "at": 0
+      },
+      {
+       "text": "puts",
+       "at": 0.014
+      },
+      {
+       "text": "one",
+       "at": 0.454
+      },
+      {
+       "text": "more",
+       "at": 0.734
+      },
+      {
+       "text": "sentence",
+       "at": 0.894
+      },
+      {
+       "text": "in",
+       "at": 1.254
+      },
+      {
+       "text": "Connally's",
+       "at": 1.474
+      },
+      {
+       "text": "mouth",
+       "at": 1.914
+      }
+     ]
+    },
+    {
+     "id": "E9_49:statement-plate-1",
+     "shot_id": "E9_49",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 597.15,
+      "y": 496.8,
+      "w": 725.69,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 83,
+      "to": 147
+     }
+    },
+    {
+     "id": "E9_49:statement-1",
+     "shot_id": "E9_49",
+     "kind": "text",
+     "role": "statement",
+     "text": "From Rome that autumn",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 615.15,
+      "y": 508.8,
+      "w": 689.69,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 87,
+      "to": 147
+     },
+     "lines": [
+      "From Rome that autumn"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 1,
+     "wordTimes": [
+      {
+       "text": "From",
+       "at": 2.914
+      },
+      {
+       "text": "Rome",
+       "at": 3.094
+      },
+      {
+       "text": "that",
+       "at": 3.414
+      },
+      {
+       "text": "autumn",
+       "at": 3.614
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_50",
+   "template": "QuoteCard",
+   "elements": [
+    {
+     "id": "E9_50:backdrop",
+     "shot_id": "E9_50",
+     "kind": "backdrop",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 117
+     },
+     "plate": false,
+     "file": "quote-bg-05-low-softglow.jpg"
+    },
+    {
+     "id": "E9_50:quote",
+     "shot_id": "E9_50",
+     "kind": "text",
+     "role": "quote",
+     "text": "The dollar is our currency, but it's your problem.",
+     "fontKey": "garamond400i",
+     "fontSize": 42,
+     "plate": false,
+     "bbox": {
+      "x": 565.94,
+      "y": 455.58,
+      "w": 788.11,
+      "h": 54.81
+     },
+     "frames": {
+      "from": 0,
+      "to": 117
+     }
+    },
+    {
+     "id": "E9_50:attribution",
+     "shot_id": "E9_50",
+     "kind": "text",
+     "role": "attribution",
+     "text": "ATTRIBUTED TO JOHN CONNALLY — ROME, 1971",
+     "fontKey": "garamond700",
+     "fontSize": 27,
+     "plate": false,
+     "bbox": {
+      "x": 575.52,
+      "y": 524.39,
+      "w": 778.54,
+      "h": 35.24
+     },
+     "frames": {
+      "from": 27,
+      "to": 117
+     }
+    }
+   ]
+  },
+  {
+   "shot_id": "E9_51",
+   "template": "EndCard",
+   "elements": [
+    {
+     "id": "E9_51:matte",
+     "shot_id": "E9_51",
+     "kind": "matte",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 413
+     },
+     "plate": false
+    },
+    {
+     "id": "E9_51:kicker",
+     "shot_id": "E9_51",
+     "kind": "text",
+     "role": "kicker",
+     "text": "NEXT",
+     "fontKey": "garamond700",
+     "fontSize": 30,
+     "plate": false,
+     "letterSpacing": 6,
+     "bbox": {
+      "x": 905.99,
+      "y": 416.15,
+      "w": 108.01,
+      "h": 39.15
+     },
+     "frames": {
+      "from": 2,
+      "to": 413
+     }
+    },
+    {
+     "id": "E9_51:endcard-title",
+     "shot_id": "E9_51",
+     "kind": "text",
+     "role": "endcard-title",
+     "text": "WHAT DID ROOSEVELT DO TO GOLD IN 1933?",
+     "fontKey": "playfair700",
+     "fontSize": 54,
+     "plate": false,
+     "bbox": {
+      "x": 330.57,
+      "y": 471.3,
+      "w": 1258.85,
+      "h": 71.98
+     },
+     "frames": {
+      "from": 2,
+      "to": 413
+     }
+    },
+    {
+     "id": "E9_51:endcard-subline",
+     "shot_id": "E9_51",
+     "kind": "text",
+     "role": "endcard-subline",
+     "text": "The door that closed on citizens in 1933 — and never reopened.",
+     "fontKey": "garamond400i",
+     "fontSize": 32,
+     "plate": false,
+     "bbox": {
+      "x": 568.98,
+      "y": 557.29,
+      "w": 782.04,
+      "h": 41.76
+     },
+     "frames": {
+      "from": 2,
+      "to": 413
+     }
+    }
+   ]
+  }
+ ]
+}

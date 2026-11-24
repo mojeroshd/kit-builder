@@ -1,0 +1,3840 @@
+{
+ "episode": "e9-1971-gold-window",
+ "fps": 30,
+ "master_sha256": "8f7f251e7e66f28c19592300b5f2d30bb64a4a37809c2b1fa8d4e48f7b286d3c",
+ "shots": [
+  {
+   "shot_id": "E9_01",
+   "start": 0.0,
+   "end": 8.866666666666667,
+   "duration_s": 8.867,
+   "narration": {
+    "cue_id": "E9_001"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "RICHARD NIXON",
+     "reveal": [
+      0.35,
+      1.0499999999999998
+     ],
+     "out": 8.867,
+     "subline": "The Oval Office \u2014 Sunday night, August 15, 1971"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.21
+    }
+   },
+   "asset_id": "nixon-address-whpo",
+   "asset": {
+    "file": "nixon-address-whpo.jpg"
+   },
+   "credit": "President Nixon delivers the address, August 15, 1971 \u2014 White House Photo Office, Nixon Library (WHPO-31A), via Federal Reserve History"
+  },
+  {
+   "shot_id": "E9_02",
+   "start": 8.866666666666667,
+   "end": 22.1,
+   "duration_s": 13.233,
+   "narration": {
+    "cue_ids": [
+     "E9_002",
+     "E9_003"
+    ]
+   },
+   "template": "QuoteCard",
+   "props": {
+    "quote": {
+     "text": "I have directed Secretary Connally to suspend temporarily the convertibility of the dollar into gold or other reserve assets.",
+     "reveal": [
+      0.3,
+      1.1
+     ],
+     "out": 13.233
+    },
+    "attribution": {
+     "text": "PRESIDENT NIXON \u2014 AUGUST 15, 1971",
+     "reveal": [
+      1.2,
+      1.8
+     ],
+     "out": 13.233
+    }
+   }
+  },
+  {
+   "shot_id": "E9_03",
+   "start": 22.1,
+   "end": 24.6,
+   "duration_s": 2.5,
+   "narration": {
+    "cue_id": "E9_004"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The sentence had not been written in the Oval Office.",
+     "groups": [
+      {
+       "text": "The sentence had not been written in the Oval Office.",
+       "at": 0.0
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 2.5
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.31
+    }
+   },
+   "asset_id": "nixon-address-wide",
+   "asset": {
+    "file": "nixon-address-wide.jpg"
+   },
+   "credit": "Address film, August 15, 1971 \u2014 Nixon Library / National Archives (via Internet Archive)"
+  },
+  {
+   "shot_id": "E9_04",
+   "start": 24.6,
+   "end": 34.46666666666667,
+   "duration_s": 9.867,
+   "narration": {
+    "cue_ids": [
+     "E9_005",
+     "E9_006"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "CAMP DAVID",
+     "reveal": [
+      0.35,
+      1.0499999999999998
+     ],
+     "out": 9.867,
+     "subline": "Fifteen advisers \u2014 in secret, August 1971"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    }
+   },
+   "asset_id": "camp-david-whpo",
+   "asset": {
+    "file": "camp-david-whpo.jpg"
+   },
+   "credit": "President Nixon and the economic advisers at Camp David, August 15, 1971 \u2014 White House Photo Office, roll WHPO-7020, frame 17A (Nixon Library)"
+  },
+  {
+   "shot_id": "E9_05",
+   "start": 34.46666666666667,
+   "end": 45.9,
+   "duration_s": 11.433,
+   "narration": {
+    "cue_ids": [
+     "E9_007",
+     "E9_008",
+     "E9_009"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "So here is the question this story has to answer. If the suspension was temporary, why was it never lifted? What had already broken before that Sunday night that made going back impossible?",
+     "words": [
+      {
+       "text": "So",
+       "at": 0.0
+      },
+      {
+       "text": "here",
+       "at": 0.113
+      },
+      {
+       "text": "is",
+       "at": 0.373
+      },
+      {
+       "text": "the",
+       "at": 0.493
+      },
+      {
+       "text": "question",
+       "at": 0.593
+      },
+      {
+       "text": "this",
+       "at": 0.973
+      },
+      {
+       "text": "story",
+       "at": 1.173
+      },
+      {
+       "text": "has",
+       "at": 1.493
+      },
+      {
+       "text": "to",
+       "at": 1.813
+      },
+      {
+       "text": "answer.",
+       "at": 1.953
+      },
+      {
+       "text": "If",
+       "at": 2.953
+      },
+      {
+       "text": "the",
+       "at": 3.073
+      },
+      {
+       "text": "suspension",
+       "at": 3.193
+      },
+      {
+       "text": "was",
+       "at": 3.633
+      },
+      {
+       "text": "temporary,",
+       "at": 3.853
+      },
+      {
+       "text": "why",
+       "at": 4.793
+      },
+      {
+       "text": "was",
+       "at": 4.893
+      },
+      {
+       "text": "it",
+       "at": 5.153
+      },
+      {
+       "text": "never",
+       "at": 5.253
+      },
+      {
+       "text": "lifted?",
+       "at": 5.433
+      },
+      {
+       "text": "What",
+       "at": 6.533
+      },
+      {
+       "text": "had",
+       "at": 6.733
+      },
+      {
+       "text": "already",
+       "at": 6.913
+      },
+      {
+       "text": "broken",
+       "at": 7.113
+      },
+      {
+       "text": "before",
+       "at": 7.513
+      },
+      {
+       "text": "that",
+       "at": 7.933
+      },
+      {
+       "text": "Sunday",
+       "at": 8.193
+      },
+      {
+       "text": "night",
+       "at": 8.533
+      },
+      {
+       "text": "that",
+       "at": 8.753
+      },
+      {
+       "text": "made",
+       "at": 9.173
+      },
+      {
+       "text": "going",
+       "at": 9.453
+      },
+      {
+       "text": "back",
+       "at": 9.753
+      },
+      {
+       "text": "impossible?",
+       "at": 10.073
+      }
+     ],
+     "zone": "center",
+     "out": 11.433
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "fr-15728",
+   "asset": {
+    "file": "fr-15728.png"
+   },
+   "credit": "Executive Order 11615, Federal Register, August 17, 1971 (36 FR 15728)"
+  },
+  {
+   "shot_id": "E9_06",
+   "start": 45.9,
+   "end": 57.53333333333333,
+   "duration_s": 11.633,
+   "narration": {
+    "cue_ids": [
+     "E9_010",
+     "E9_011",
+     "E9_012",
+     "E9_013"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Whose money was on the table when the promise was made? Who ended up holding the dollars, and who was left holding the cost? To answer, we follow the money, where the dollars went, and what stood behind them.",
+     "words": [
+      {
+       "text": "Whose",
+       "at": 0.0
+      },
+      {
+       "text": "money",
+       "at": 0.16
+      },
+      {
+       "text": "was",
+       "at": 0.44
+      },
+      {
+       "text": "on",
+       "at": 0.62
+      },
+      {
+       "text": "the",
+       "at": 0.72
+      },
+      {
+       "text": "table",
+       "at": 0.84
+      },
+      {
+       "text": "when",
+       "at": 1.1
+      },
+      {
+       "text": "the",
+       "at": 1.28
+      },
+      {
+       "text": "promise",
+       "at": 1.4
+      },
+      {
+       "text": "was",
+       "at": 1.66
+      },
+      {
+       "text": "made?",
+       "at": 1.84
+      },
+      {
+       "text": "Who",
+       "at": 2.68
+      },
+      {
+       "text": "ended",
+       "at": 2.78
+      },
+      {
+       "text": "up",
+       "at": 3.0
+      },
+      {
+       "text": "holding",
+       "at": 3.18
+      },
+      {
+       "text": "the",
+       "at": 3.38
+      },
+      {
+       "text": "dollars,",
+       "at": 3.54
+      },
+      {
+       "text": "and",
+       "at": 3.8
+      },
+      {
+       "text": "who",
+       "at": 4.32
+      },
+      {
+       "text": "was",
+       "at": 4.5
+      },
+      {
+       "text": "left",
+       "at": 4.7
+      },
+      {
+       "text": "holding",
+       "at": 4.92
+      },
+      {
+       "text": "the",
+       "at": 5.16
+      },
+      {
+       "text": "cost?",
+       "at": 5.32
+      },
+      {
+       "text": "To",
+       "at": 6.46
+      },
+      {
+       "text": "answer,",
+       "at": 6.56
+      },
+      {
+       "text": "we",
+       "at": 7.12
+      },
+      {
+       "text": "follow",
+       "at": 7.26
+      },
+      {
+       "text": "the",
+       "at": 7.54
+      },
+      {
+       "text": "money,",
+       "at": 7.7
+      },
+      {
+       "text": "where",
+       "at": 7.92
+      },
+      {
+       "text": "the",
+       "at": 8.54
+      },
+      {
+       "text": "dollars",
+       "at": 8.72
+      },
+      {
+       "text": "went,",
+       "at": 8.9
+      },
+      {
+       "text": "and",
+       "at": 9.48
+      },
+      {
+       "text": "what",
+       "at": 9.66
+      },
+      {
+       "text": "stood",
+       "at": 9.92
+      },
+      {
+       "text": "behind",
+       "at": 10.1
+      },
+      {
+       "text": "them.",
+       "at": 10.38
+      }
+     ],
+     "zone": "center",
+     "out": 11.633
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "bms-table-claims-b",
+   "asset": {
+    "file": "bms-table-claims-b.png"
+   },
+   "credit": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 15.1 (FRASER)"
+  },
+  {
+   "shot_id": "E9_07",
+   "start": 57.53333333333333,
+   "end": 69.43333333333334,
+   "duration_s": 11.9,
+   "narration": {
+    "cue_ids": [
+     "E9_014",
+     "E9_015",
+     "E9_016"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The promise was written in 1944 at Bretton Woods, New Hampshire. 44 nations sent 730 delegates. They built two institutions side by side, the International Monetary Fund and Bank, the World",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.007
+      },
+      {
+       "text": "promise",
+       "at": 0.027
+      },
+      {
+       "text": "was",
+       "at": 0.327
+      },
+      {
+       "text": "written",
+       "at": 0.547
+      },
+      {
+       "text": "in",
+       "at": 0.747
+      },
+      {
+       "text": "1944",
+       "at": 0.967
+      },
+      {
+       "text": "at",
+       "at": 1.787
+      },
+      {
+       "text": "Bretton",
+       "at": 2.207
+      },
+      {
+       "text": "Woods,",
+       "at": 2.507
+      },
+      {
+       "text": "New",
+       "at": 2.787
+      },
+      {
+       "text": "Hampshire.",
+       "at": 2.847
+      },
+      {
+       "text": "44",
+       "at": 3.167
+      },
+      {
+       "text": "nations",
+       "at": 4.107
+      },
+      {
+       "text": "sent",
+       "at": 4.587
+      },
+      {
+       "text": "730",
+       "at": 4.907
+      },
+      {
+       "text": "delegates.",
+       "at": 5.947
+      },
+      {
+       "text": "They",
+       "at": 6.607
+      },
+      {
+       "text": "built",
+       "at": 7.167
+      },
+      {
+       "text": "two",
+       "at": 7.327
+      },
+      {
+       "text": "institutions",
+       "at": 7.507
+      },
+      {
+       "text": "side",
+       "at": 8.087
+      },
+      {
+       "text": "by",
+       "at": 8.387
+      },
+      {
+       "text": "side,",
+       "at": 8.467
+      },
+      {
+       "text": "the",
+       "at": 8.927
+      },
+      {
+       "text": "International",
+       "at": 9.387
+      },
+      {
+       "text": "Monetary",
+       "at": 9.807
+      },
+      {
+       "text": "Fund",
+       "at": 10.327
+      },
+      {
+       "text": "and",
+       "at": 10.627
+      },
+      {
+       "text": "Bank,",
+       "at": 10.707
+      },
+      {
+       "text": "the",
+       "at": 10.867
+      },
+      {
+       "text": "World",
+       "at": 11.007
+      }
+     ],
+     "zone": "center",
+     "out": 11.9
+    },
+    "focal": {
+     "x": 0.46,
+     "y": 0.2
+    }
+   },
+   "asset_id": "morgenthau-bw",
+   "asset": {
+    "file": "morgenthau-bw.jpg"
+   },
+   "credit": "Treasury Secretary Henry Morgenthau Jr. opens the Bretton Woods conference, 1944 \u2014 U.S. Treasury"
+  },
+  {
+   "shot_id": "E9_08",
+   "start": 69.43333333333334,
+   "end": 97.36666666666666,
+   "duration_s": 27.933,
+   "narration": {
+    "cue_ids": [
+     "E9_017",
+     "E9_018",
+     "E9_019",
+     "E9_020",
+     "E9_021",
+     "E9_022"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "The United States' gold stock, 1949\u20131970 \u2014 the door that stayed shut",
+     "reveal": [
+      22.183,
+      22.983
+     ],
+     "out": 27.933
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.7544,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "bms-table-gold",
+   "asset": {
+    "file": "bms-table-gold.png"
+   },
+   "credit": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 14.1 (FRASER)"
+  },
+  {
+   "shot_id": "E9_09",
+   "start": 97.36666666666666,
+   "end": 110.76666666666667,
+   "duration_s": 13.4,
+   "narration": {
+    "cue_ids": [
+     "E9_023",
+     "E9_024",
+     "E9_025",
+     "E9_026"
+    ]
+   },
+   "template": "BarChart",
+   "props": {
+    "chart": {
+     "bars": [
+      {
+       "label": "GOLD",
+       "value": 24.6,
+       "valueText": "$24.6B"
+      },
+      {
+       "label": "CLAIMS",
+       "value": 6.9,
+       "valueText": "$6.9B"
+      }
+     ],
+     "reveal": [
+      0.04,
+      0.9
+     ],
+     "out": 13.4
+    },
+    "source": "Federal Reserve, Banking and Monetary Statistics 1941\u20131970 (FRASER)",
+    "title": {
+     "text": "THE CONDITION \u2014 1949",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 13.4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.6
+    }
+   },
+   "asset_id": "mount-washington",
+   "asset": {
+    "file": "mount-washington.jpg"
+   }
+  },
+  {
+   "shot_id": "E9_10",
+   "start": 110.76666666666667,
+   "end": 120.43333333333334,
+   "duration_s": 9.667,
+   "narration": {
+    "cue_ids": [
+     "E9_027",
+     "E9_028"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "Gold flows by country, 1969\u20131970 \u2014 Switzerland and France drew gold",
+     "reveal": [
+      4.317,
+      5.117
+     ],
+     "out": 9.667
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.7445,
+    "band_none": "the page is the subject's own record (the gold flows / gold stock table); the spoken sentence names figures the table carries, but the scan's OCR text layer cannot identify the named rows, so no band is honestly derivable from the page's own text lines \u2014 the caption carries the figure and the narration the words"
+   },
+   "asset_id": "bms-gold-flows-6970",
+   "asset": {
+    "file": "bms-gold-flows-6970.png"
+   },
+   "credit": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 14.2 (FRASER)"
+  },
+  {
+   "shot_id": "E9_11",
+   "start": 120.43333333333334,
+   "end": 128.13333333333333,
+   "duration_s": 7.7,
+   "narration": {
+    "cue_id": "E9_029"
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "The gold stock, month by month, 1963\u20131970",
+     "reveal": [
+      3.95,
+      4.75
+     ],
+     "out": 7.7
+    },
+    "camera_move": "pan-v",
+    "band": {
+     "x0": 0.1231,
+     "y0": 0.1491,
+     "x1": 0.9245,
+     "y1": 0.8397
+    },
+    "bandWindow": {
+     "reveal": [
+      0.5,
+      7.2
+     ],
+     "out": 7.7
+    },
+    "focus": {
+     "x0": 0.1,
+     "y0": 0.1,
+     "x1": 0.9,
+     "y1": 0.9
+    },
+    "docAspect": 0.7506
+   },
+   "asset_id": "bms-gold-cont",
+   "asset": {
+    "file": "bms-gold-cont.png"
+   },
+   "credit": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 14.1 (FRASER)"
+  },
+  {
+   "shot_id": "E9_12",
+   "start": 128.13333333333333,
+   "end": 153.76666666666668,
+   "duration_s": 25.633,
+   "narration": {
+    "cue_ids": [
+     "E9_030",
+     "E9_031",
+     "E9_032",
+     "E9_033",
+     "E9_034",
+     "E9_035"
+    ]
+   },
+   "template": "SlopeChart",
+   "props": {
+    "chart": {
+     "lines": [
+      {
+       "label": "GOLD",
+       "before": 24.6,
+       "after": 11.1,
+       "beforeText": "$24.6B",
+       "afterText": "$11.1B"
+      },
+      {
+       "label": "DOLLAR CLAIMS",
+       "before": 6.9,
+       "after": 47.0,
+       "beforeText": "$6.9B",
+       "afterText": "$47.0B"
+      }
+     ],
+     "beforeLabel": "1949",
+     "afterLabel": "1970",
+     "highlight": "DOLLAR CLAIMS",
+     "reveal": [
+      0.04,
+      0.92
+     ],
+     "out": 25.633
+    },
+    "source": "Federal Reserve, Banking and Monetary Statistics 1941\u20131970 (FRASER)",
+    "title": {
+     "text": "THE CROSSING \u2014 CLAIMS PASS GOLD",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 25.633
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.3
+    }
+   },
+   "asset_id": "capitol-full",
+   "asset": {
+    "file": "capitol-full.jpg"
+   }
+  },
+  {
+   "shot_id": "E9_13",
+   "start": 153.76666666666668,
+   "end": 164.06666666666666,
+   "duration_s": 10.3,
+   "narration": {
+    "cue_ids": [
+     "E9_036",
+     "E9_037"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The defences had already begun. In October 1960, the price of gold in London had spiked to $40 an ounce. The market was testing the official price.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "defences",
+       "at": 0.174
+      },
+      {
+       "text": "had",
+       "at": 0.494
+      },
+      {
+       "text": "already",
+       "at": 0.794
+      },
+      {
+       "text": "begun.",
+       "at": 1.114
+      },
+      {
+       "text": "In",
+       "at": 2.294
+      },
+      {
+       "text": "October",
+       "at": 2.334
+      },
+      {
+       "text": "1960,",
+       "at": 2.714
+      },
+      {
+       "text": "the",
+       "at": 3.234
+      },
+      {
+       "text": "price",
+       "at": 3.834
+      },
+      {
+       "text": "of",
+       "at": 4.054
+      },
+      {
+       "text": "gold",
+       "at": 4.194
+      },
+      {
+       "text": "in",
+       "at": 4.474
+      },
+      {
+       "text": "London",
+       "at": 4.594
+      },
+      {
+       "text": "had",
+       "at": 4.934
+      },
+      {
+       "text": "spiked",
+       "at": 5.174
+      },
+      {
+       "text": "to",
+       "at": 5.474
+      },
+      {
+       "text": "$40",
+       "at": 5.824
+      },
+      {
+       "text": "an",
+       "at": 6.174
+      },
+      {
+       "text": "ounce.",
+       "at": 6.514
+      },
+      {
+       "text": "The",
+       "at": 7.294
+      },
+      {
+       "text": "market",
+       "at": 7.394
+      },
+      {
+       "text": "was",
+       "at": 7.654
+      },
+      {
+       "text": "testing",
+       "at": 7.894
+      },
+      {
+       "text": "the",
+       "at": 8.334
+      },
+      {
+       "text": "official",
+       "at": 8.494
+      },
+      {
+       "text": "price.",
+       "at": 8.774
+      }
+     ],
+     "zone": "center",
+     "out": 10.3
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "bms-table-claims-a",
+   "asset": {
+    "file": "bms-table-claims-a.png"
+   },
+   "credit": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 15.1 (FRASER)"
+  },
+  {
+   "shot_id": "E9_14",
+   "start": 164.06666666666666,
+   "end": 171.93333333333334,
+   "duration_s": 7.867,
+   "narration": {
+    "cue_id": "E9_038"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "On November 1, 1961, the United States and its partners formed the London Gold Pool, selling gold into the market to hold the price at thirty-five dollars.",
+     "groups": [
+      {
+       "text": "On November 1, 1961,",
+       "at": 0.0
+      },
+      {
+       "text": "the United States and its partners formed the London Gold Pool,",
+       "at": 2.274
+      },
+      {
+       "text": "selling gold into the market",
+       "at": 5.954
+      },
+      {
+       "text": "to hold the price at thirty-five dollars.",
+       "at": 7.054
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 7.867
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "proc4074",
+   "asset": {
+    "file": "proc4074.png"
+   },
+   "credit": "Proclamation 4074, Federal Register, August 17, 1971 (36 FR 15724)"
+  },
+  {
+   "shot_id": "E9_15",
+   "start": 171.93333333333334,
+   "end": 185.43333333333334,
+   "duration_s": 13.5,
+   "narration": {
+    "cue_ids": [
+     "E9_039",
+     "E9_040"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "at $35. The pool held for six years. In March 1968, it collapsed, and the world was left with two gold prices, one for governments, one for everyone else.",
+     "words": [
+      {
+       "text": "at",
+       "at": 0.008
+      },
+      {
+       "text": "$35.",
+       "at": 0.508
+      },
+      {
+       "text": "The",
+       "at": 1.788
+      },
+      {
+       "text": "pool",
+       "at": 1.968
+      },
+      {
+       "text": "held",
+       "at": 2.188
+      },
+      {
+       "text": "for",
+       "at": 2.508
+      },
+      {
+       "text": "six",
+       "at": 2.708
+      },
+      {
+       "text": "years.",
+       "at": 3.008
+      },
+      {
+       "text": "In",
+       "at": 4.428
+      },
+      {
+       "text": "March",
+       "at": 4.548
+      },
+      {
+       "text": "1968,",
+       "at": 4.808
+      },
+      {
+       "text": "it",
+       "at": 6.028
+      },
+      {
+       "text": "collapsed,",
+       "at": 6.088
+      },
+      {
+       "text": "and",
+       "at": 7.188
+      },
+      {
+       "text": "the",
+       "at": 7.248
+      },
+      {
+       "text": "world",
+       "at": 7.348
+      },
+      {
+       "text": "was",
+       "at": 7.628
+      },
+      {
+       "text": "left",
+       "at": 7.868
+      },
+      {
+       "text": "with",
+       "at": 8.128
+      },
+      {
+       "text": "two",
+       "at": 8.348
+      },
+      {
+       "text": "gold",
+       "at": 8.668
+      },
+      {
+       "text": "prices,",
+       "at": 8.948
+      },
+      {
+       "text": "one",
+       "at": 10.028
+      },
+      {
+       "text": "for",
+       "at": 10.128
+      },
+      {
+       "text": "governments,",
+       "at": 10.248
+      },
+      {
+       "text": "one",
+       "at": 11.388
+      },
+      {
+       "text": "for",
+       "at": 11.548
+      },
+      {
+       "text": "everyone",
+       "at": 11.728
+      },
+      {
+       "text": "else.",
+       "at": 11.988
+      }
+     ],
+     "zone": "center",
+     "out": 13.5
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "fr-subpart",
+   "asset": {
+    "file": "fr-subpart.png"
+   },
+   "credit": "Proclamation 4074, Federal Register, August 17, 1971 (36 FR 15725)"
+  },
+  {
+   "shot_id": "E9_16",
+   "start": 185.43333333333334,
+   "end": 198.43333333333334,
+   "duration_s": 13.0,
+   "narration": {
+    "cue_ids": [
+     "E9_041",
+     "E9_042",
+     "E9_043"
+    ]
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$10.2B",
+     "count": true,
+     "anchors": [
+      {
+       "at": 9.708,
+       "value": 0
+      },
+      {
+       "at": 11.008,
+       "value": 10.2
+      }
+     ],
+     "out": 13.0
+    },
+    "label": {
+     "text": "the Fed's gold count",
+     "reveal": [
+      9.708,
+      10.408
+     ],
+     "out": 13.0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    }
+   },
+   "asset_id": "vault",
+   "asset": {
+    "file": "vault.jpg"
+   },
+   "credit": "A bank vault door \u2014 Carol M. Highsmith, Library of Congress"
+  },
+  {
+   "shot_id": "E9_17",
+   "start": 198.43333333333334,
+   "end": 213.83333333333334,
+   "duration_s": 15.4,
+   "narration": {
+    "cue_ids": [
+     "E9_044",
+     "E9_045",
+     "E9_046"
+    ]
+   },
+   "template": "MoneyFlow",
+   "props": {
+    "flow": {
+     "sources": [
+      {
+       "label": "COVERED BY SWAPS",
+       "value": 2985,
+       "valueText": "$3.0B"
+      },
+      {
+       "label": "UNCOVERED",
+       "value": 34289,
+       "valueText": "$34.3B"
+      }
+     ],
+     "target": {
+      "label": "NINE CENTRAL BANKS",
+      "value": 37274,
+      "valueText": "$37.3B"
+     },
+     "reveal": [
+      0.04,
+      0.92
+     ],
+     "out": 15.4
+    },
+    "source": "Federal Reserve staff count, August 1971 (Ford Library)",
+    "title": {
+     "text": "THE FEDERAL RESERVE'S OWN COUNT",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 15.4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.3
+    }
+   },
+   "asset_id": "fed-dedication",
+   "asset": {
+    "file": "fed-dedication.jpg"
+   }
+  },
+  {
+   "shot_id": "E9_18",
+   "start": 213.83333333333334,
+   "end": 218.83333333333334,
+   "duration_s": 5.0,
+   "narration": {
+    "cue_id": "E9_047"
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "335%",
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.488,
+       "value": 0
+      },
+      {
+       "at": 1.788,
+       "value": 335
+      }
+     ],
+     "out": 5.0
+    },
+    "label": {
+     "text": "claims per dollar of gold",
+     "reveal": [
+      0.488,
+      1.188
+     ],
+     "out": 5.0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "bmsq-0909",
+   "asset": {
+    "file": "bmsq-0909.png"
+   },
+   "credit": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 14.3 (FRASER)"
+  },
+  {
+   "shot_id": "E9_19",
+   "start": 218.83333333333334,
+   "end": 229.23333333333332,
+   "duration_s": 10.4,
+   "narration": {
+    "cue_id": "E9_048"
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$4,500M",
+     "count": true,
+     "anchors": [
+      {
+       "at": 2.388,
+       "value": 0
+      },
+      {
+       "at": 3.688,
+       "value": 4500
+      }
+     ],
+     "out": 10.4
+    },
+    "label": {
+     "text": "owed in foreign currency \u2014 Federal Reserve and Treasury",
+     "reveal": [
+      2.388,
+      3.088
+     ],
+     "out": 10.4
+    },
+    "focal": {
+     "x": 0.6,
+     "y": 0.35
+    }
+   },
+   "asset_id": "treasury-se-1976",
+   "asset": {
+    "file": "treasury-se-1976.jpg"
+   },
+   "credit": "The Treasury Building, Washington, D.C., 1976 \u2014 U.S. Department of the Treasury"
+  },
+  {
+   "shot_id": "E9_20",
+   "start": 229.23333333333332,
+   "end": 243.46666666666667,
+   "duration_s": 14.233,
+   "narration": {
+    "cue_ids": [
+     "E9_049",
+     "E9_050",
+     "E9_051"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Understand what did not happen in August 1971. The vault did not empty. The gold was still there. The claims had simply outgrown it. And that is a different thing, and a worse one.",
+     "words": [
+      {
+       "text": "Understand",
+       "at": 0.008
+      },
+      {
+       "text": "what",
+       "at": 0.428
+      },
+      {
+       "text": "did",
+       "at": 0.768
+      },
+      {
+       "text": "not",
+       "at": 1.028
+      },
+      {
+       "text": "happen",
+       "at": 1.388
+      },
+      {
+       "text": "in",
+       "at": 1.728
+      },
+      {
+       "text": "August",
+       "at": 2.108
+      },
+      {
+       "text": "1971.",
+       "at": 2.408
+      },
+      {
+       "text": "The",
+       "at": 4.188
+      },
+      {
+       "text": "vault",
+       "at": 4.368
+      },
+      {
+       "text": "did",
+       "at": 4.568
+      },
+      {
+       "text": "not",
+       "at": 4.868
+      },
+      {
+       "text": "empty.",
+       "at": 5.188
+      },
+      {
+       "text": "The",
+       "at": 6.528
+      },
+      {
+       "text": "gold",
+       "at": 6.648
+      },
+      {
+       "text": "was",
+       "at": 6.828
+      },
+      {
+       "text": "still",
+       "at": 6.968
+      },
+      {
+       "text": "there.",
+       "at": 7.128
+      },
+      {
+       "text": "The",
+       "at": 8.368
+      },
+      {
+       "text": "claims",
+       "at": 8.468
+      },
+      {
+       "text": "had",
+       "at": 8.948
+      },
+      {
+       "text": "simply",
+       "at": 9.288
+      },
+      {
+       "text": "outgrown",
+       "at": 9.668
+      },
+      {
+       "text": "it.",
+       "at": 10.128
+      },
+      {
+       "text": "And",
+       "at": 11.248
+      },
+      {
+       "text": "that",
+       "at": 11.388
+      },
+      {
+       "text": "is",
+       "at": 11.488
+      },
+      {
+       "text": "a",
+       "at": 11.608
+      },
+      {
+       "text": "different",
+       "at": 11.708
+      },
+      {
+       "text": "thing,",
+       "at": 11.908
+      },
+      {
+       "text": "and",
+       "at": 12.248
+      },
+      {
+       "text": "a",
+       "at": 13.048
+      },
+      {
+       "text": "worse",
+       "at": 13.148
+      },
+      {
+       "text": "one.",
+       "at": 13.328
+      }
+     ],
+     "zone": "center",
+     "out": 14.233
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "bms-short-term",
+   "asset": {
+    "file": "bms-short-term.png"
+   },
+   "credit": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 15.3 (FRASER)"
+  },
+  {
+   "shot_id": "E9_21",
+   "start": 243.46666666666667,
+   "end": 257.7,
+   "duration_s": 14.233,
+   "narration": {
+    "cue_ids": [
+     "E9_052",
+     "E9_053",
+     "E9_054"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "None of this would have surprised the man who read the design in 1960. Robert Triffin was an economist, and in 1960 he testified before Congress. His warning was arithmetic, not opinion.",
+     "words": [
+      {
+       "text": "None",
+       "at": 0.0
+      },
+      {
+       "text": "of",
+       "at": 0.115
+      },
+      {
+       "text": "this",
+       "at": 0.275
+      },
+      {
+       "text": "would",
+       "at": 0.495
+      },
+      {
+       "text": "have",
+       "at": 0.755
+      },
+      {
+       "text": "surprised",
+       "at": 0.815
+      },
+      {
+       "text": "the",
+       "at": 1.215
+      },
+      {
+       "text": "man",
+       "at": 1.415
+      },
+      {
+       "text": "who",
+       "at": 1.675
+      },
+      {
+       "text": "read",
+       "at": 1.835
+      },
+      {
+       "text": "the",
+       "at": 2.075
+      },
+      {
+       "text": "design",
+       "at": 2.235
+      },
+      {
+       "text": "in",
+       "at": 2.655
+      },
+      {
+       "text": "1960.",
+       "at": 2.895
+      },
+      {
+       "text": "Robert",
+       "at": 5.115
+      },
+      {
+       "text": "Triffin",
+       "at": 5.415
+      },
+      {
+       "text": "was",
+       "at": 5.775
+      },
+      {
+       "text": "an",
+       "at": 5.995
+      },
+      {
+       "text": "economist,",
+       "at": 6.135
+      },
+      {
+       "text": "and",
+       "at": 7.415
+      },
+      {
+       "text": "in",
+       "at": 7.435
+      },
+      {
+       "text": "1960",
+       "at": 7.515
+      },
+      {
+       "text": "he",
+       "at": 8.195
+      },
+      {
+       "text": "testified",
+       "at": 8.535
+      },
+      {
+       "text": "before",
+       "at": 8.995
+      },
+      {
+       "text": "Congress.",
+       "at": 9.495
+      },
+      {
+       "text": "His",
+       "at": 10.875
+      },
+      {
+       "text": "warning",
+       "at": 10.995
+      },
+      {
+       "text": "was",
+       "at": 11.375
+      },
+      {
+       "text": "arithmetic,",
+       "at": 11.735
+      },
+      {
+       "text": "not",
+       "at": 12.795
+      },
+      {
+       "text": "opinion.",
+       "at": 12.935
+      }
+     ],
+     "zone": "center",
+     "out": 14.233
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "bms-gold-5162",
+   "asset": {
+    "file": "bms-gold-5162.png"
+   },
+   "credit": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 14.1 (FRASER)"
+  },
+  {
+   "shot_id": "E9_22",
+   "start": 257.7,
+   "end": 275.2,
+   "duration_s": 17.5,
+   "narration": {
+    "cue_ids": [
+     "E9_055",
+     "E9_056",
+     "E9_057"
+    ]
+   },
+   "template": "LineChart",
+   "props": {
+    "chart": {
+     "points": [
+      {
+       "label": "1951",
+       "value": 22873,
+       "valueText": "$22.9B"
+      },
+      {
+       "label": "1952",
+       "value": 23252,
+       "valueText": "$23.3B"
+      },
+      {
+       "label": "1953",
+       "value": 22091,
+       "valueText": "$22.1B"
+      },
+      {
+       "label": "1954",
+       "value": 21793,
+       "valueText": "$21.8B"
+      },
+      {
+       "label": "1955",
+       "value": 21753,
+       "valueText": "$21.8B"
+      },
+      {
+       "label": "1956",
+       "value": 22058,
+       "valueText": "$22.1B"
+      },
+      {
+       "label": "1957",
+       "value": 22857,
+       "valueText": "$22.9B"
+      },
+      {
+       "label": "1958",
+       "value": 20582,
+       "valueText": "$20.6B"
+      },
+      {
+       "label": "1959",
+       "value": 19507,
+       "valueText": "$19.5B"
+      },
+      {
+       "label": "1960",
+       "value": 17804,
+       "valueText": "$17.8B"
+      },
+      {
+       "label": "1961",
+       "value": 16947,
+       "valueText": "$16.9B"
+      },
+      {
+       "label": "1962",
+       "value": 16057,
+       "valueText": "$16.1B"
+      }
+     ],
+     "reveal": [
+      0.04,
+      0.92
+     ],
+     "out": 17.5
+    },
+    "source": "Federal Reserve, Banking and Monetary Statistics 1941\u20131970 (FRASER)",
+    "title": {
+     "text": "THE GOLD STOCK SHRINKS \u2014 1951\u20131962",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 17.5
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    }
+   },
+   "asset_id": "fed-building",
+   "asset": {
+    "file": "fed-building.jpg"
+   }
+  },
+  {
+   "shot_id": "E9_23",
+   "start": 275.2,
+   "end": 279.96666666666664,
+   "duration_s": 4.767,
+   "narration": {
+    "cue_id": "E9_058"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "He published the argument that same year in a book called gold and the dollar crisis",
+     "words": [
+      {
+       "text": "He",
+       "at": 0.002
+      },
+      {
+       "text": "published",
+       "at": 0.142
+      },
+      {
+       "text": "the",
+       "at": 0.502
+      },
+      {
+       "text": "argument",
+       "at": 0.642
+      },
+      {
+       "text": "that",
+       "at": 0.962
+      },
+      {
+       "text": "same",
+       "at": 1.162
+      },
+      {
+       "text": "year",
+       "at": 1.482
+      },
+      {
+       "text": "in",
+       "at": 1.742
+      },
+      {
+       "text": "a",
+       "at": 1.962
+      },
+      {
+       "text": "book",
+       "at": 2.082
+      },
+      {
+       "text": "called",
+       "at": 2.242
+      },
+      {
+       "text": "gold",
+       "at": 2.602
+      },
+      {
+       "text": "and",
+       "at": 3.022
+      },
+      {
+       "text": "the",
+       "at": 3.262
+      },
+      {
+       "text": "dollar",
+       "at": 3.382
+      },
+      {
+       "text": "crisis",
+       "at": 3.642
+      }
+     ],
+     "zone": "center",
+     "out": 4.767
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "bms-short-term-6170",
+   "asset": {
+    "file": "bms-short-term-6170.png"
+   },
+   "credit": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 15.3 (FRASER)"
+  },
+  {
+   "shot_id": "E9_24",
+   "start": 279.96666666666664,
+   "end": 287.0,
+   "duration_s": 7.033,
+   "narration": {
+    "cue_id": "E9_059"
+   },
+   "template": "QuoteCard",
+   "props": {
+    "quote": {
+     "text": "A fundamental reform of the international monetary system has long been overdue.",
+     "reveal": [
+      0.3,
+      1.1
+     ],
+     "out": 7.033
+    }
+   }
+  },
+  {
+   "shot_id": "E9_25",
+   "start": 287.0,
+   "end": 293.8333333333333,
+   "duration_s": 6.833,
+   "narration": {
+    "cue_id": "E9_059"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Its necessity and urgency are further highlighted today by the imminent threat to the once mighty U.S. dollar.",
+     "groups": [
+      {
+       "text": "Its necessity and urgency are further highlighted today",
+       "at": 0.002
+      },
+      {
+       "text": "by the imminent threat to the once mighty U.S. dollar.",
+       "at": 2.962
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 6.833
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "bmsq-0908",
+   "asset": {
+    "file": "bmsq-0908.png"
+   },
+   "credit": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 14.2 (FRASER)"
+  },
+  {
+   "shot_id": "E9_26",
+   "start": 293.8333333333333,
+   "end": 302.53333333333336,
+   "duration_s": 8.7,
+   "narration": {
+    "cue_ids": [
+     "E9_060",
+     "E9_061"
+    ]
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "11",
+     "count": true,
+     "anchors": [
+      {
+       "at": 1.469,
+       "value": 0
+      },
+      {
+       "at": 2.769,
+       "value": 11
+      }
+     ],
+     "out": 8.7
+    },
+    "label": {
+     "text": "years \u2014 the warning sat on the record",
+     "reveal": [
+      1.469,
+      2.169
+     ],
+     "out": 8.7
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "bmsq-0912",
+   "asset": {
+    "file": "bmsq-0912.png"
+   },
+   "credit": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 14.3 (FRASER)"
+  },
+  {
+   "shot_id": "E9_27",
+   "start": 302.53333333333336,
+   "end": 310.46666666666664,
+   "duration_s": 7.933,
+   "narration": {
+    "cue_ids": [
+     "E9_062",
+     "E9_063"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The end came in stages, and then all at once. On May 10, 1971, the Bundesbank let the mark float.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "end",
+       "at": 0.109
+      },
+      {
+       "text": "came",
+       "at": 0.389
+      },
+      {
+       "text": "in",
+       "at": 0.709
+      },
+      {
+       "text": "stages,",
+       "at": 0.849
+      },
+      {
+       "text": "and",
+       "at": 1.249
+      },
+      {
+       "text": "then",
+       "at": 1.969
+      },
+      {
+       "text": "all",
+       "at": 2.129
+      },
+      {
+       "text": "at",
+       "at": 2.369
+      },
+      {
+       "text": "once.",
+       "at": 2.549
+      },
+      {
+       "text": "On",
+       "at": 3.529
+      },
+      {
+       "text": "May",
+       "at": 3.689
+      },
+      {
+       "text": "10,",
+       "at": 3.869
+      },
+      {
+       "text": "1971,",
+       "at": 4.329
+      },
+      {
+       "text": "the",
+       "at": 5.709
+      },
+      {
+       "text": "Bundesbank",
+       "at": 5.849
+      },
+      {
+       "text": "let",
+       "at": 6.389
+      },
+      {
+       "text": "the",
+       "at": 6.609
+      },
+      {
+       "text": "mark",
+       "at": 6.809
+      },
+      {
+       "text": "float.",
+       "at": 7.009
+      }
+     ],
+     "zone": "center",
+     "out": 7.933
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "bms-gold-flows",
+   "asset": {
+    "file": "bms-gold-flows.png"
+   },
+   "credit": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 14.2 (FRASER)"
+  },
+  {
+   "shot_id": "E9_28",
+   "start": 310.46666666666664,
+   "end": 333.8,
+   "duration_s": 23.333,
+   "narration": {
+    "cue_ids": [
+     "E9_064",
+     "E9_065",
+     "E9_066",
+     "E9_067"
+    ]
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$3.0B",
+     "count": true,
+     "anchors": [
+      {
+       "at": 13.975,
+       "value": 0
+      },
+      {
+       "at": 15.275,
+       "value": 3.0
+      }
+     ],
+     "out": 23.333
+    },
+    "label": {
+     "text": "Bank of England",
+     "reveal": [
+      13.975,
+      14.674999999999999
+     ],
+     "out": 23.333
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "bmsq-0941",
+   "asset": {
+    "file": "bmsq-0941.png"
+   },
+   "credit": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 15.4 (FRASER)"
+  },
+  {
+   "shot_id": "E9_29",
+   "start": 333.8,
+   "end": 337.06666666666666,
+   "duration_s": 3.267,
+   "narration": {
+    "cue_id": "E9_068"
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$2,200M",
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.802,
+       "value": 0
+      },
+      {
+       "at": 2.052,
+       "value": 2200
+      }
+     ],
+     "out": 3.267
+    },
+    "label": {
+     "text": "the swap lines",
+     "reveal": [
+      0.802,
+      1.502
+     ],
+     "out": 3.267
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "bmsq-0907",
+   "asset": {
+    "file": "bmsq-0907.png"
+   },
+   "credit": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 14.2 (FRASER)"
+  },
+  {
+   "shot_id": "E9_30",
+   "start": 337.06666666666666,
+   "end": 341.1,
+   "duration_s": 4.033,
+   "narration": {
+    "cue_id": "E9_068"
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$750M",
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.015,
+       "value": 0
+      },
+      {
+       "at": 2.035,
+       "value": 750
+      }
+     ],
+     "out": 4.033
+    },
+    "label": {
+     "text": "Bank of England",
+     "reveal": [
+      0.015,
+      0.715
+     ],
+     "out": 4.033
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "bmsq-0910",
+   "asset": {
+    "file": "bmsq-0910.png"
+   },
+   "credit": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 14.3 (FRASER)"
+  },
+  {
+   "shot_id": "E9_31",
+   "start": 341.1,
+   "end": 352.6,
+   "duration_s": 11.5,
+   "narration": {
+    "cue_ids": [
+     "E9_069",
+     "E9_070"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "It was not enough. The queue behind London was longer than the gold. The next day, Friday, August 13th, 15 advisers gathered at Camp David, in secret.",
+     "words": [
+      {
+       "text": "It",
+       "at": 0.002
+      },
+      {
+       "text": "was",
+       "at": 0.102
+      },
+      {
+       "text": "not",
+       "at": 0.302
+      },
+      {
+       "text": "enough.",
+       "at": 0.522
+      },
+      {
+       "text": "The",
+       "at": 1.642
+      },
+      {
+       "text": "queue",
+       "at": 1.742
+      },
+      {
+       "text": "behind",
+       "at": 1.922
+      },
+      {
+       "text": "London",
+       "at": 2.182
+      },
+      {
+       "text": "was",
+       "at": 2.542
+      },
+      {
+       "text": "longer",
+       "at": 2.882
+      },
+      {
+       "text": "than",
+       "at": 3.302
+      },
+      {
+       "text": "the",
+       "at": 3.462
+      },
+      {
+       "text": "gold.",
+       "at": 3.602
+      },
+      {
+       "text": "The",
+       "at": 4.842
+      },
+      {
+       "text": "next",
+       "at": 4.922
+      },
+      {
+       "text": "day,",
+       "at": 5.102
+      },
+      {
+       "text": "Friday,",
+       "at": 6.002
+      },
+      {
+       "text": "August",
+       "at": 6.402
+      },
+      {
+       "text": "13th,",
+       "at": 6.602
+      },
+      {
+       "text": "15",
+       "at": 7.222
+      },
+      {
+       "text": "advisers",
+       "at": 7.982
+      },
+      {
+       "text": "gathered",
+       "at": 8.542
+      },
+      {
+       "text": "at",
+       "at": 8.962
+      },
+      {
+       "text": "Camp",
+       "at": 9.142
+      },
+      {
+       "text": "David,",
+       "at": 9.362
+      },
+      {
+       "text": "in",
+       "at": 10.182
+      },
+      {
+       "text": "secret.",
+       "at": 10.242
+      }
+     ],
+     "zone": "center",
+     "out": 11.5
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "fr-cover",
+   "asset": {
+    "file": "fr-cover.png"
+   },
+   "credit": "Federal Register, August 17, 1971, Part III (36 FR 15723)"
+  },
+  {
+   "shot_id": "E9_31b",
+   "start": 352.6,
+   "end": 361.1,
+   "duration_s": 8.5,
+   "narration": {
+    "cue_id": "E9_071"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Treasury Secretary John Connally. Federal Reserve Chairman Arthur Burns, Paul Volcker, the Treasury's Undersecretary for Monetary Affairs,",
+     "words": [
+      {
+       "text": "Treasury",
+       "at": 0.002
+      },
+      {
+       "text": "Secretary",
+       "at": 0.262
+      },
+      {
+       "text": "John",
+       "at": 0.722
+      },
+      {
+       "text": "Connally.",
+       "at": 1.062
+      },
+      {
+       "text": "Federal",
+       "at": 2.122
+      },
+      {
+       "text": "Reserve",
+       "at": 2.302
+      },
+      {
+       "text": "Chairman",
+       "at": 2.682
+      },
+      {
+       "text": "Arthur",
+       "at": 3.002
+      },
+      {
+       "text": "Burns,",
+       "at": 3.382
+      },
+      {
+       "text": "Paul",
+       "at": 4.442
+      },
+      {
+       "text": "Volcker,",
+       "at": 4.602
+      },
+      {
+       "text": "the",
+       "at": 5.462
+      },
+      {
+       "text": "Treasury's",
+       "at": 5.622
+      },
+      {
+       "text": "Undersecretary",
+       "at": 6.042
+      },
+      {
+       "text": "for",
+       "at": 6.702
+      },
+      {
+       "text": "Monetary",
+       "at": 6.862
+      },
+      {
+       "text": "Affairs,",
+       "at": 7.302
+      }
+     ],
+     "zone": "center",
+     "out": 8.5
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "bmsq-0911",
+   "asset": {
+    "file": "bmsq-0911.png"
+   },
+   "credit": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 14.3 (FRASER)"
+  },
+  {
+   "shot_id": "E9_32",
+   "start": 361.1,
+   "end": 373.56666666666666,
+   "duration_s": 12.467,
+   "narration": {
+    "cue_ids": [
+     "E9_072",
+     "E9_073",
+     "E9_074",
+     "E9_075"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Notably absent: the Secretary of State, William Rogers, and Henry Kissinger. For three days, they drafted the package. On Sunday night, Nixon read it to the country. The gold sentence came first.",
+     "groups": [
+      {
+       "text": "Notably absent: the Secretary of State, William Rogers, and Henry Kissinger.",
+       "at": 0.002
+      },
+      {
+       "text": "For three days, they drafted the package.",
+       "at": 5.022
+      },
+      {
+       "text": "On Sunday night, Nixon read it to the country.",
+       "at": 7.842
+      },
+      {
+       "text": "The gold sentence came first.",
+       "at": 11.822
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 12.467
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.33
+    }
+   },
+   "asset_id": "nixon-address-close",
+   "asset": {
+    "file": "nixon-address-close.jpg"
+   },
+   "credit": "Address film, August 15, 1971 \u2014 Nixon Library / National Archives (via Internet Archive)"
+  },
+  {
+   "shot_id": "E9_33",
+   "start": 373.56666666666666,
+   "end": 379.4,
+   "duration_s": 5.833,
+   "narration": {
+    "cue_id": "E9_076"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Then an executive order, number 11615, signed the same day.",
+     "groups": [
+      {
+       "text": "Then an executive order, number 11615,",
+       "at": 0.0
+      },
+      {
+       "text": "signed the same day.",
+       "at": 5.015
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 5.833
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "eo-signature",
+   "asset": {
+    "file": "eo-signature.png"
+   },
+   "credit": "Executive Order 11615, Federal Register, August 17, 1971 (36 FR 15729)"
+  },
+  {
+   "shot_id": "E9_34",
+   "start": 379.4,
+   "end": 386.06666666666666,
+   "duration_s": 6.667,
+   "narration": {
+    "cue_id": "E9_077"
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "Proclamation 4074 \u2014 a 10 percent duty on imports, from August 16",
+     "reveal": [
+      0.917,
+      1.717
+     ],
+     "out": 6.667
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.7295,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "fr-15726",
+   "asset": {
+    "file": "fr-15726.png"
+   },
+   "credit": "Proclamation 4074, Federal Register, August 17, 1971 (36 FR 15726)"
+  },
+  {
+   "shot_id": "E9_35",
+   "start": 386.06666666666666,
+   "end": 394.53333333333336,
+   "duration_s": 8.467,
+   "narration": {
+    "cue_id": "E9_078"
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$143B",
+     "count": true,
+     "anchors": [
+      {
+       "at": 3.155,
+       "value": 0
+      },
+      {
+       "at": 4.455,
+       "value": 143
+      }
+     ],
+     "out": 8.467
+    },
+    "label": {
+     "text": "foreign aid, Nixon's own figure",
+     "reveal": [
+      3.155,
+      3.8549999999999995
+     ],
+     "out": 8.467
+    },
+    "focal": {
+     "x": 0.6,
+     "y": 0.5
+    }
+   },
+   "asset_id": "white-house",
+   "asset": {
+    "file": "white-house.jpg"
+   },
+   "credit": "Washington, D.C., from the Washington Monument, 1911 \u2014 Library of Congress"
+  },
+  {
+   "shot_id": "E9_36",
+   "start": 394.53333333333336,
+   "end": 398.9,
+   "duration_s": 4.367,
+   "narration": {
+    "cue_id": "E9_078"
+   },
+   "template": "QuoteCard",
+   "props": {
+    "quote": {
+     "text": "with one hand tied behind her back.",
+     "reveal": [
+      0.3,
+      1.1
+     ],
+     "out": 4.367
+    }
+   }
+  },
+  {
+   "shot_id": "E9_37",
+   "start": 398.9,
+   "end": 403.76666666666665,
+   "duration_s": 4.867,
+   "narration": {
+    "cue_id": "E9_079"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Now the ledger. Who paid, who profited, and who bore the cost?",
+     "words": [
+      {
+       "text": "Now",
+       "at": 0.002
+      },
+      {
+       "text": "the",
+       "at": 0.242
+      },
+      {
+       "text": "ledger.",
+       "at": 0.442
+      },
+      {
+       "text": "Who",
+       "at": 1.182
+      },
+      {
+       "text": "paid,",
+       "at": 1.282
+      },
+      {
+       "text": "who",
+       "at": 2.102
+      },
+      {
+       "text": "profited,",
+       "at": 2.222
+      },
+      {
+       "text": "and",
+       "at": 2.742
+      },
+      {
+       "text": "who",
+       "at": 3.302
+      },
+      {
+       "text": "bore",
+       "at": 3.462
+      },
+      {
+       "text": "the",
+       "at": 3.622
+      },
+      {
+       "text": "cost?",
+       "at": 3.782
+      }
+     ],
+     "zone": "center",
+     "out": 4.867
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "bms-short-term-6670",
+   "asset": {
+    "file": "bms-short-term-6670.png"
+   },
+   "credit": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 15.3 (FRASER)"
+  },
+  {
+   "shot_id": "E9_38",
+   "start": 403.76666666666665,
+   "end": 417.93333333333334,
+   "duration_s": 14.167,
+   "narration": {
+    "cue_ids": [
+     "E9_080",
+     "E9_081"
+    ]
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$34.3B",
+     "count": true,
+     "anchors": [
+      {
+       "at": 6.135,
+       "value": 0
+      },
+      {
+       "at": 7.435,
+       "value": 34.3
+      }
+     ],
+     "out": 14.167
+    },
+    "label": {
+     "text": "of uncovered claims \u2014 paper that could be gold on Friday",
+     "reveal": [
+      6.135,
+      6.835
+     ],
+     "out": 14.167
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    }
+   },
+   "asset_id": "state-dept",
+   "asset": {
+    "file": "state-dept.jpg"
+   },
+   "credit": "The State, War and Navy Building, Washington, D.C. \u2014 Library of Congress"
+  },
+  {
+   "shot_id": "E9_39",
+   "start": 417.93333333333334,
+   "end": 434.8666666666667,
+   "duration_s": 16.933,
+   "narration": {
+    "cue_ids": [
+     "E9_082",
+     "E9_083",
+     "E9_084"
+    ]
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$10.2B",
+     "count": true,
+     "anchors": [
+      {
+       "at": 3.688,
+       "value": 0
+      },
+      {
+       "at": 4.988,
+       "value": 10.2
+      }
+     ],
+     "out": 16.933
+    },
+    "label": {
+     "text": "of gold kept \u2014 released from the duty of paying it out",
+     "reveal": [
+      3.688,
+      4.388
+     ],
+     "out": 16.933
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    }
+   },
+   "asset_id": "mint-philadelphia",
+   "asset": {
+    "file": "mint-philadelphia.jpg"
+   },
+   "credit": "The United States Mint, Philadelphia \u2014 Library of Congress"
+  },
+  {
+   "shot_id": "E9_40",
+   "start": 434.8666666666667,
+   "end": 464.1333333333333,
+   "duration_s": 29.267,
+   "narration": {
+    "cue_ids": [
+     "E9_085",
+     "E9_086",
+     "E9_087",
+     "E9_088",
+     "E9_089"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "Executive Order 11615 \u2014 prices, rents, wages, salaries frozen for 90 days",
+     "reveal": [
+      2.0,
+      3.0
+     ],
+     "out": 29.267
+    },
+    "camera_move": "pan-v",
+    "band": {
+     "x0": 0.2193,
+     "y0": 0.0572,
+     "x1": 0.7615,
+     "y1": 0.8397
+    },
+    "bandWindow": {
+     "reveal": [
+      0.5,
+      9.8
+     ],
+     "out": 29.267
+    },
+    "focus": {
+     "x0": 0.1,
+     "y0": 0.1,
+     "x1": 0.9,
+     "y1": 0.9
+    },
+    "docAspect": 0.7424
+   },
+   "asset_id": "eo11615",
+   "asset": {
+    "file": "eo11615.png"
+   },
+   "credit": "Executive Order 11615, Federal Register, August 17, 1971 (36 FR 15727)"
+  },
+  {
+   "shot_id": "E9_41",
+   "start": 464.1333333333333,
+   "end": 472.03333333333336,
+   "duration_s": 7.9,
+   "narration": {
+    "cue_ids": [
+     "E9_090",
+     "E9_091"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Who walked away clean? The men who window. closed the Nixon and Connally never had to reopen it, defend it, or hand the gold back.",
+     "words": [
+      {
+       "text": "Who",
+       "at": 0.0
+      },
+      {
+       "text": "walked",
+       "at": 0.148
+      },
+      {
+       "text": "away",
+       "at": 0.368
+      },
+      {
+       "text": "clean?",
+       "at": 0.508
+      },
+      {
+       "text": "The",
+       "at": 1.508
+      },
+      {
+       "text": "men",
+       "at": 1.628
+      },
+      {
+       "text": "who",
+       "at": 1.808
+      },
+      {
+       "text": "window.",
+       "at": 1.868
+      },
+      {
+       "text": "closed",
+       "at": 1.948
+      },
+      {
+       "text": "the",
+       "at": 2.228
+      },
+      {
+       "text": "Nixon",
+       "at": 3.648
+      },
+      {
+       "text": "and",
+       "at": 3.968
+      },
+      {
+       "text": "Connally",
+       "at": 4.308
+      },
+      {
+       "text": "never",
+       "at": 4.408
+      },
+      {
+       "text": "had",
+       "at": 4.928
+      },
+      {
+       "text": "to",
+       "at": 5.068
+      },
+      {
+       "text": "reopen",
+       "at": 5.228
+      },
+      {
+       "text": "it,",
+       "at": 5.528
+      },
+      {
+       "text": "defend",
+       "at": 5.788
+      },
+      {
+       "text": "it,",
+       "at": 6.148
+      },
+      {
+       "text": "or",
+       "at": 6.488
+      },
+      {
+       "text": "hand",
+       "at": 6.708
+      },
+      {
+       "text": "the",
+       "at": 6.868
+      },
+      {
+       "text": "gold",
+       "at": 7.008
+      },
+      {
+       "text": "back.",
+       "at": 7.188
+      }
+     ],
+     "zone": "center",
+     "out": 7.9
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    }
+   },
+   "asset_id": "nixon-seal",
+   "asset": {
+    "file": "nixon-seal.jpg"
+   },
+   "credit": "Presidential seal title card, address film, August 15, 1971 \u2014 Nixon Library / National Archives (via Internet Archive)"
+  },
+  {
+   "shot_id": "E9_42",
+   "start": 472.03333333333336,
+   "end": 484.03333333333336,
+   "duration_s": 12.0,
+   "narration": {
+    "cue_ids": [
+     "E9_092",
+     "E9_093"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The promise had been broken by its issuer, and the loss was posted to the accounts of everyone had who believed it. Four months later, the world's money ministers met at the Smithsonian to save the system.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.008
+      },
+      {
+       "text": "promise",
+       "at": 0.448
+      },
+      {
+       "text": "had",
+       "at": 0.788
+      },
+      {
+       "text": "been",
+       "at": 0.908
+      },
+      {
+       "text": "broken",
+       "at": 1.028
+      },
+      {
+       "text": "by",
+       "at": 1.348
+      },
+      {
+       "text": "its",
+       "at": 1.648
+      },
+      {
+       "text": "issuer,",
+       "at": 1.748
+      },
+      {
+       "text": "and",
+       "at": 2.828
+      },
+      {
+       "text": "the",
+       "at": 2.908
+      },
+      {
+       "text": "loss",
+       "at": 3.048
+      },
+      {
+       "text": "was",
+       "at": 3.328
+      },
+      {
+       "text": "posted",
+       "at": 3.628
+      },
+      {
+       "text": "to",
+       "at": 3.868
+      },
+      {
+       "text": "the",
+       "at": 4.048
+      },
+      {
+       "text": "accounts",
+       "at": 4.188
+      },
+      {
+       "text": "of",
+       "at": 4.468
+      },
+      {
+       "text": "everyone",
+       "at": 4.628
+      },
+      {
+       "text": "had",
+       "at": 4.768
+      },
+      {
+       "text": "who",
+       "at": 5.008
+      },
+      {
+       "text": "believed",
+       "at": 5.388
+      },
+      {
+       "text": "it.",
+       "at": 5.708
+      },
+      {
+       "text": "Four",
+       "at": 6.348
+      },
+      {
+       "text": "months",
+       "at": 6.868
+      },
+      {
+       "text": "later,",
+       "at": 7.148
+      },
+      {
+       "text": "the",
+       "at": 7.908
+      },
+      {
+       "text": "world's",
+       "at": 8.048
+      },
+      {
+       "text": "money",
+       "at": 8.348
+      },
+      {
+       "text": "ministers",
+       "at": 8.588
+      },
+      {
+       "text": "met",
+       "at": 9.048
+      },
+      {
+       "text": "at",
+       "at": 9.308
+      },
+      {
+       "text": "the",
+       "at": 9.508
+      },
+      {
+       "text": "Smithsonian",
+       "at": 9.608
+      },
+      {
+       "text": "to",
+       "at": 10.208
+      },
+      {
+       "text": "save",
+       "at": 10.488
+      },
+      {
+       "text": "the",
+       "at": 10.908
+      },
+      {
+       "text": "system.",
+       "at": 11.028
+      }
+     ],
+     "zone": "center",
+     "out": 12.0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "fr-issue-cover",
+   "asset": {
+    "file": "fr-issue-cover.png"
+   },
+   "credit": "Federal Register, August 17, 1971, Part I (36 FR 15507)"
+  },
+  {
+   "shot_id": "E9_43",
+   "start": 484.03333333333336,
+   "end": 492.6,
+   "duration_s": 8.567,
+   "narration": {
+    "cue_ids": [
+     "E9_094",
+     "E9_095"
+    ]
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$38",
+     "count": true,
+     "anchors": [
+      {
+       "at": 3.648,
+       "value": 0
+      },
+      {
+       "at": 5.148,
+       "value": 38
+      }
+     ],
+     "out": 8.567
+    },
+    "label": {
+     "text": "an ounce \u2014 a 7.9% cut for holders",
+     "reveal": [
+      3.648,
+      4.348
+     ],
+     "out": 8.567
+    },
+    "focal": {
+     "x": 0.45,
+     "y": 0.5
+    }
+   },
+   "asset_id": "smithsonian-winter",
+   "asset": {
+    "file": "smithsonian-winter.jpg"
+   },
+   "credit": "The Smithsonian Institution Building in winter \u2014 Library of Congress"
+  },
+  {
+   "shot_id": "E9_44",
+   "start": 492.6,
+   "end": 500.46666666666664,
+   "duration_s": 7.867,
+   "narration": {
+    "cue_id": "E9_096"
+   },
+   "template": "QuoteCard",
+   "props": {
+    "quote": {
+     "text": "the most significant monetary agreement in the history of the world.",
+     "reveal": [
+      0.3,
+      1.1
+     ],
+     "out": 7.867
+    },
+    "attribution": {
+     "text": "PRESIDENT NIXON \u2014 DECEMBER 1971",
+     "reveal": [
+      1.2,
+      1.8
+     ],
+     "out": 7.867
+    }
+   }
+  },
+  {
+   "shot_id": "E9_45",
+   "start": 500.46666666666664,
+   "end": 517.0,
+   "duration_s": 16.533,
+   "narration": {
+    "cue_ids": [
+     "E9_097",
+     "E9_098",
+     "E9_099"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "It lasted 14 months. In February 1973, the dollar was devalued time a second to $42.22 an ounce. Within weeks, the major currencies were floating, and the system built in 1944 was over.",
+     "words": [
+      {
+       "text": "It",
+       "at": 0.014
+      },
+      {
+       "text": "lasted",
+       "at": 0.134
+      },
+      {
+       "text": "14",
+       "at": 0.454
+      },
+      {
+       "text": "months.",
+       "at": 0.814
+      },
+      {
+       "text": "In",
+       "at": 2.174
+      },
+      {
+       "text": "February",
+       "at": 2.254
+      },
+      {
+       "text": "1973,",
+       "at": 2.774
+      },
+      {
+       "text": "the",
+       "at": 3.374
+      },
+      {
+       "text": "dollar",
+       "at": 4.374
+      },
+      {
+       "text": "was",
+       "at": 4.574
+      },
+      {
+       "text": "devalued",
+       "at": 4.754
+      },
+      {
+       "text": "time",
+       "at": 5.154
+      },
+      {
+       "text": "a",
+       "at": 5.174
+      },
+      {
+       "text": "second",
+       "at": 5.314
+      },
+      {
+       "text": "to",
+       "at": 6.414
+      },
+      {
+       "text": "$42.22",
+       "at": 7.384
+      },
+      {
+       "text": "an",
+       "at": 8.354
+      },
+      {
+       "text": "ounce.",
+       "at": 8.714
+      },
+      {
+       "text": "Within",
+       "at": 10.114
+      },
+      {
+       "text": "weeks,",
+       "at": 10.254
+      },
+      {
+       "text": "the",
+       "at": 11.014
+      },
+      {
+       "text": "major",
+       "at": 11.094
+      },
+      {
+       "text": "currencies",
+       "at": 11.374
+      },
+      {
+       "text": "were",
+       "at": 11.754
+      },
+      {
+       "text": "floating,",
+       "at": 11.954
+      },
+      {
+       "text": "and",
+       "at": 12.314
+      },
+      {
+       "text": "the",
+       "at": 13.114
+      },
+      {
+       "text": "system",
+       "at": 13.234
+      },
+      {
+       "text": "built",
+       "at": 13.514
+      },
+      {
+       "text": "in",
+       "at": 13.774
+      },
+      {
+       "text": "1944",
+       "at": 13.934
+      },
+      {
+       "text": "was",
+       "at": 14.634
+      },
+      {
+       "text": "over.",
+       "at": 15.014
+      }
+     ],
+     "zone": "center",
+     "out": 16.533
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "usc5117-2",
+   "asset": {
+    "file": "usc5117-2.png"
+   },
+   "credit": "31 U.S.C. \u00a7 5117, United States Code (govinfo)"
+  },
+  {
+   "shot_id": "E9_46",
+   "start": 517.0,
+   "end": 525.1666666666666,
+   "duration_s": 8.167,
+   "narration": {
+    "cue_id": "E9_100"
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$43.9",
+     "count": true,
+     "anchors": [
+      {
+       "at": 5.381,
+       "value": 0
+      },
+      {
+       "at": 6.681,
+       "value": 43.9
+      }
+     ],
+     "out": 8.167
+    },
+    "label": {
+     "text": "London gold",
+     "reveal": [
+      5.381,
+      6.081
+     ],
+     "out": 8.167
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "bmsq-0939",
+   "asset": {
+    "file": "bmsq-0939.png"
+   },
+   "credit": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 15.3 (FRASER)"
+  },
+  {
+   "shot_id": "E9_47",
+   "start": 525.1666666666666,
+   "end": 532.7333333333333,
+   "duration_s": 7.567,
+   "narration": {
+    "cue_ids": [
+     "E9_101",
+     "E9_102"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "On the last day of 1974, Americans were allowed to own gold again, and the suspension itself was never lifted.",
+     "words": [
+      {
+       "text": "On",
+       "at": 0.014
+      },
+      {
+       "text": "the",
+       "at": 0.214
+      },
+      {
+       "text": "last",
+       "at": 0.334
+      },
+      {
+       "text": "day",
+       "at": 0.534
+      },
+      {
+       "text": "of",
+       "at": 0.654
+      },
+      {
+       "text": "1974,",
+       "at": 0.734
+      },
+      {
+       "text": "Americans",
+       "at": 2.174
+      },
+      {
+       "text": "were",
+       "at": 2.554
+      },
+      {
+       "text": "allowed",
+       "at": 2.754
+      },
+      {
+       "text": "to",
+       "at": 3.034
+      },
+      {
+       "text": "own",
+       "at": 3.214
+      },
+      {
+       "text": "gold",
+       "at": 3.374
+      },
+      {
+       "text": "again,",
+       "at": 3.614
+      },
+      {
+       "text": "and",
+       "at": 4.694
+      },
+      {
+       "text": "the",
+       "at": 4.854
+      },
+      {
+       "text": "suspension",
+       "at": 4.974
+      },
+      {
+       "text": "itself",
+       "at": 5.314
+      },
+      {
+       "text": "was",
+       "at": 5.754
+      },
+      {
+       "text": "never",
+       "at": 6.054
+      },
+      {
+       "text": "lifted.",
+       "at": 6.294
+      }
+     ],
+     "zone": "center",
+     "out": 7.567
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "usc5117-1",
+   "asset": {
+    "file": "usc5117-1.png"
+   },
+   "credit": "31 U.S.C. \u00a7 5117, United States Code (govinfo)"
+  },
+  {
+   "shot_id": "E9_48",
+   "start": 532.7333333333333,
+   "end": 543.3666666666667,
+   "duration_s": 10.633,
+   "narration": {
+    "cue_id": "E9_103"
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$42.22",
+     "count": true,
+     "anchors": [
+      {
+       "at": 2.467,
+       "value": 0
+      },
+      {
+       "at": 3.767,
+       "value": 42.22
+      }
+     ],
+     "out": 10.633
+    },
+    "label": {
+     "text": "an ounce \u2014 the statute's price for gold certificates",
+     "reveal": [
+      2.467,
+      3.167
+     ],
+     "out": 10.633
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    }
+   },
+   "asset_id": "treasury-se-1",
+   "asset": {
+    "file": "treasury-se-1.jpg"
+   },
+   "credit": "The Treasury Building, Washington, D.C. \u2014 U.S. Department of the Treasury"
+  },
+  {
+   "shot_id": "E9_49",
+   "start": 543.3666666666667,
+   "end": 548.2666666666667,
+   "duration_s": 4.9,
+   "narration": {
+    "cue_id": "E9_104"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "History puts one more sentence in Connally's mouth From Rome that autumn",
+     "words": [
+      {
+       "text": "History",
+       "at": 0.0
+      },
+      {
+       "text": "puts",
+       "at": 0.014
+      },
+      {
+       "text": "one",
+       "at": 0.454
+      },
+      {
+       "text": "more",
+       "at": 0.734
+      },
+      {
+       "text": "sentence",
+       "at": 0.894
+      },
+      {
+       "text": "in",
+       "at": 1.254
+      },
+      {
+       "text": "Connally's",
+       "at": 1.474
+      },
+      {
+       "text": "mouth",
+       "at": 1.914
+      },
+      {
+       "text": "From",
+       "at": 2.914
+      },
+      {
+       "text": "Rome",
+       "at": 3.094
+      },
+      {
+       "text": "that",
+       "at": 3.414
+      },
+      {
+       "text": "autumn",
+       "at": 3.614
+      }
+     ],
+     "zone": "center",
+     "out": 4.9
+    },
+    "focal": {
+     "x": 0.35,
+     "y": 0.32
+    }
+   },
+   "asset_id": "connally",
+   "asset": {
+    "file": "connally.jpg"
+   },
+   "credit": "Treasury Secretary John Connally, August 15, 1971 \u2014 Nixon Presidential Library (via the Office of the Historian, U.S. Department of State)"
+  },
+  {
+   "shot_id": "E9_50",
+   "start": 548.2666666666667,
+   "end": 552.1666666666666,
+   "duration_s": 3.9,
+   "narration": {
+    "cue_id": "E9_104"
+   },
+   "template": "QuoteCard",
+   "props": {
+    "quote": {
+     "text": "The dollar is our currency, but it's your problem.",
+     "reveal": [
+      0.0,
+      0.2
+     ],
+     "out": 3.9
+    },
+    "attribution": {
+     "text": "ATTRIBUTED TO JOHN CONNALLY \u2014 ROME, 1971",
+     "reveal": [
+      0.9,
+      1.4
+     ],
+     "out": 3.9
+    }
+   }
+  },
+  {
+   "shot_id": "E9_51",
+   "start": 552.1666666666666,
+   "end": 565.9333333333333,
+   "duration_s": 13.767,
+   "narration": {
+    "cue_ids": [
+     "E9_105",
+     "E9_106",
+     "E9_107",
+     "E9_108"
+    ]
+   },
+   "template": "EndCard",
+   "props": {
+    "card": {
+     "kicker": "NEXT",
+     "title": "WHAT DID ROOSEVELT DO TO GOLD IN 1933?",
+     "subline": "The door that closed on citizens in 1933 \u2014 and never reopened.",
+     "reveal": [
+      0.05,
+      0.16
+     ],
+     "out": 13.767
+    }
+   }
+  }
+ ]
+}

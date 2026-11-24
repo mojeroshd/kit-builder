@@ -1,0 +1,191 @@
+{
+ "questions": [
+  {
+   "qid": "Q-E9_09",
+   "shot_id": "E9_09",
+   "template": "BarChart",
+   "key_still": "E9_09__final.png",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "THE CONDITION — 1949",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E9_12",
+   "shot_id": "E9_12",
+   "template": "SlopeChart",
+   "key_still": "E9_12__final.png",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "THE CROSSING — CLAIMS PASS GOLD",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E9_16",
+   "shot_id": "E9_16",
+   "template": "NumberCard",
+   "key_still": "E9_16__final.png",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$10.2B",
+    "line": "the Fed's gold count"
+   }
+  },
+  {
+   "qid": "Q-E9_17",
+   "shot_id": "E9_17",
+   "template": "MoneyFlow",
+   "key_still": "E9_17__final.png",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "THE FEDERAL RESERVE'S OWN COUNT",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E9_18",
+   "shot_id": "E9_18",
+   "template": "NumberCard",
+   "key_still": "E9_18__final.png",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "335%",
+    "line": "claims per dollar of gold"
+   }
+  },
+  {
+   "qid": "Q-E9_19",
+   "shot_id": "E9_19",
+   "template": "NumberCard",
+   "key_still": "E9_19__final.png",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$4,500M",
+    "line": "owed in foreign currency — Federal Reserve and Treasury"
+   }
+  },
+  {
+   "qid": "Q-E9_22",
+   "shot_id": "E9_22",
+   "template": "LineChart",
+   "key_still": "E9_22__final.png",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "THE GOLD STOCK SHRINKS — 1951–1962",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E9_26",
+   "shot_id": "E9_26",
+   "template": "NumberCard",
+   "key_still": "E9_26__final.png",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "11",
+    "line": "years — the warning sat on the record"
+   }
+  },
+  {
+   "qid": "Q-E9_28",
+   "shot_id": "E9_28",
+   "template": "NumberCard",
+   "key_still": "E9_28__final.png",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$3.0B",
+    "line": "Bank of England"
+   }
+  },
+  {
+   "qid": "Q-E9_29",
+   "shot_id": "E9_29",
+   "template": "NumberCard",
+   "key_still": "E9_29__final.png",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$2,200M",
+    "line": "the swap lines"
+   }
+  },
+  {
+   "qid": "Q-E9_30",
+   "shot_id": "E9_30",
+   "template": "NumberCard",
+   "key_still": "E9_30__final.png",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$750M",
+    "line": "Bank of England"
+   }
+  },
+  {
+   "qid": "Q-E9_35",
+   "shot_id": "E9_35",
+   "template": "NumberCard",
+   "key_still": "E9_35__final.png",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$143B",
+    "line": "foreign aid, Nixon's own figure"
+   }
+  },
+  {
+   "qid": "Q-E9_38",
+   "shot_id": "E9_38",
+   "template": "NumberCard",
+   "key_still": "E9_38__final.png",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$34.3B",
+    "line": "of uncovered claims — paper that could be gold on Friday"
+   }
+  },
+  {
+   "qid": "Q-E9_39",
+   "shot_id": "E9_39",
+   "template": "NumberCard",
+   "key_still": "E9_39__final.png",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$10.2B",
+    "line": "of gold kept — released from the duty of paying it out"
+   }
+  },
+  {
+   "qid": "Q-E9_43",
+   "shot_id": "E9_43",
+   "template": "NumberCard",
+   "key_still": "E9_43__final.png",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$38",
+    "line": "an ounce — a 7.9% cut for holders"
+   }
+  },
+  {
+   "qid": "Q-E9_46",
+   "shot_id": "E9_46",
+   "template": "NumberCard",
+   "key_still": "E9_46__final.png",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$43.9",
+    "line": "London gold"
+   }
+  },
+  {
+   "qid": "Q-E9_48",
+   "shot_id": "E9_48",
+   "template": "NumberCard",
+   "key_still": "E9_48__final.png",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$42.22",
+    "line": "an ounce — the statute's price for gold certificates"
+   }
+  }
+ ]
+}

@@ -1,0 +1,500 @@
+{
+ "assets": {
+  "nixon-address-whpo": {
+   "file": "nixon-address-whpo.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "B&W still of Nixon at the Oval Office desk, reading the address from a paper, US flag behind his right shoulder; 464x434, cropped out of the Fed History essay's black pillar bars.",
+   "narration_line": "On Sunday night, August 15, 1971, President Richard Nixon sat in the Oval Office and read one sentence to the television cameras.",
+   "credit": "President Nixon delivers the address, August 15, 1971 \u2014 White House Photo Office, Nixon Library (WHPO-31A), via Federal Reserve History",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face": {
+    "x0": 0.4,
+    "y0": 0.06,
+    "x1": 0.6,
+    "y1": 0.36
+   }
+  },
+  "nixon-address-wide": {
+   "file": "nixon-address-wide.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Colour film still, t=30s: Nixon at the desk, paper in both hands, US flag left, presidential flag right, microphones; 640x360 (16:9 crop excluding the Spanish-subtitle band).",
+   "narration_line": "The sentence had not been written in the Oval Office.",
+   "credit": "Address film, August 15, 1971 \u2014 Nixon Library / National Archives (via Internet Archive)",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face": {
+    "x0": 0.43,
+    "y0": 0.1,
+    "x1": 0.57,
+    "y1": 0.52
+   }
+  },
+  "nixon-address-close": {
+   "file": "nixon-address-close.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Colour film still, t=558s: Nixon in direct gaze, desk edge, paper in hand, flags behind; 640x360 (16:9 crop excluding the Spanish-subtitle band).",
+   "narration_line": "Notably absent: the Secretary of State, William Rogers, and Henry Kissinger.",
+   "credit": "Address film, August 15, 1971 \u2014 Nixon Library / National Archives (via Internet Archive)",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face": {
+    "x0": 0.38,
+    "y0": 0.04,
+    "x1": 0.62,
+    "y1": 0.62
+   }
+  },
+  "morgenthau-bw": {
+   "file": "morgenthau-bw.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "B&W still of Morgenthau at the lectern, face front, hand raised, audience and banner behind; 706x572, via Wikimedia Commons.",
+   "narration_line": "The promise was written in 1944, at Bretton Woods, New Hampshire.",
+   "credit": "Treasury Secretary Henry Morgenthau Jr. opens the Bretton Woods conference, 1944 \u2014 U.S. Treasury",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face": {
+    "x0": 0.415,
+    "y0": 0.11,
+    "x1": 0.505,
+    "y1": 0.28
+   }
+  },
+  "camp-david-whpo": {
+   "file": "camp-david-whpo.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "B&W contact-sheet crop, 650x450: fifteen men in the Aspen Lodge living room (beamed ceiling, glass coffee table), Nixon seated centre in the white armchair; photographer Byron Schumaker. Contact-sheet resolution \u2014 soft at full screen; a $20 high-resolution negative scan is on order with the owner. Carried as a PhotoCard so the crop holds at card size.",
+   "narration_line": "It had been drafted in secret that weekend at Camp David, where fifteen advisers had gathered on Friday.",
+   "credit": "President Nixon and the economic advisers at Camp David, August 15, 1971 \u2014 White House Photo Office, roll WHPO-7020, frame 17A (Nixon Library)",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face": {
+    "x0": 0.45,
+    "y0": 0.4,
+    "x1": 0.51,
+    "y1": 0.53
+   }
+  },
+  "connally": {
+   "file": "connally.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "B&W portrait, Connally in profile holding his glasses, captioned by history.state.gov as Connally on August 15, 1971; 350x532.",
+   "narration_line": "History puts one more sentence in Connally's mouth, from Rome that autumn: \"The dollar is our currency, but it's your problem.\"",
+   "credit": "Treasury Secretary John Connally, August 15, 1971 \u2014 Nixon Presidential Library (via the Office of the Historian, U.S. Department of State)",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face": {
+    "x0": 0.18,
+    "y0": 0.08,
+    "x1": 0.52,
+    "y1": 0.55
+   }
+  },
+  "nixon-seal": {
+   "file": "nixon-seal.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Colour film frame, t=1s: the gold Seal of the President on black, the broadcast's opening card; 640x360 (16:9 crop of the 640x480 frame, y 60-420, holding the full seal circle).",
+   "narration_line": "Who walked away clean: the men who closed the window.",
+   "credit": "Presidential seal title card, address film, August 15, 1971 \u2014 Nixon Library / National Archives (via Internet Archive)",
+   "content_class": "photograph",
+   "license": "Public domain"
+  },
+  "mount-washington": {
+   "file": "mount-washington.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Colour aerial photograph of the Mount Washington Hotel \u2014 the white hotel with red roofs in a forested valley, Mount Washington behind; Carol M. Highsmith. 4639x3678.",
+   "narration_line": "At the start, the promise was easy to keep.",
+   "credit": "The Mount Washington Hotel, Bretton Woods, New Hampshire \u2014 Carol M. Highsmith, Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain"
+  },
+  "capitol-full": {
+   "file": "capitol-full.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Colour photograph of the United States Capitol dome above trees and flower beds; Carol M. Highsmith. 3044x3637.",
+   "narration_line": "In 1949, the gold behind the tickets stood at twenty-four point six billion dollars: more than twenty thousand tonnes of it.",
+   "credit": "The United States Capitol \u2014 Carol M. Highsmith, Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain"
+  },
+  "fed-dedication": {
+   "file": "fed-dedication.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "B&W photograph, October 20, 1937: President Roosevelt dedicates the new Federal Reserve Board building \u2014 the speaker at a lectern on a balcony draped with the presidential seal banner, American flag behind; Harris & Ewing. 496x640.",
+   "narration_line": "Dollars held by just nine major foreign central banks: thirty-seven point three billion.",
+   "credit": "President Roosevelt dedicates the Federal Reserve Board building, October 20, 1937 \u2014 Harris & Ewing, Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain"
+  },
+  "fed-building": {
+   "file": "fed-building.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "B&W photograph of the Federal Reserve Board building (Marriner S. Eccles Building), Washington, D.C. \u2014 the columned marble facade above a fountain basin. 516x640.",
+   "narration_line": "The world needs dollars to trade and to grow, he argued, so America must keep sending them abroad.",
+   "credit": "The Federal Reserve Board building, Washington, D.C. \u2014 Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain"
+  },
+  "vault": {
+   "file": "vault.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Colour photograph of a bank vault's open circular steel door \u2014 the massive riveted door swung open onto a barred inner gate; Carol M. Highsmith. 640x427.",
+   "narration_line": "Other claims were papered over with swap arrangements between central banks.",
+   "credit": "A bank vault door \u2014 Carol M. Highsmith, Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain"
+  },
+  "treasury-se-1976": {
+   "file": "treasury-se-1976.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Colour photograph, 1976: the Treasury Building's north front \u2014 the columned portico above a balustrade and lawn, the Gallatin statue at the left edge. 612x612.",
+   "narration_line": "Washington owed foreign currency too: about four and a half billion dollars of Federal Reserve and Treasury liabilities, nearly thirty-nine percent of its gold and reserve assets.",
+   "credit": "The Treasury Building, Washington, D.C., 1976 \u2014 U.S. Department of the Treasury",
+   "content_class": "photograph",
+   "license": "Public domain"
+  },
+  "treasury-se-1": {
+   "file": "treasury-se-1.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Colour photograph of the Treasury Building's southeast corner \u2014 the columned east and south wings above 15th Street. 612x612.",
+   "narration_line": "In United States law, gold still carries that era's price: forty-two dollars and twenty-two cents an ounce, the value the statute writes for the Treasury's gold certificates.",
+   "credit": "The Treasury Building, Washington, D.C. \u2014 U.S. Department of the Treasury",
+   "content_class": "photograph",
+   "license": "Public domain"
+  },
+  "white-house": {
+   "file": "white-house.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "B&W aerial photograph, 1911: Washington from the Washington Monument \u2014 the White House grounds and the Ellipse in the foreground, the city beyond. 640x415.",
+   "narration_line": "In the same speech, Nixon reminded the country that America had given a hundred and forty-three billion dollars in foreign aid since the war, and had competed, in his words, \"with one hand tied behind her back.\"",
+   "credit": "Washington, D.C., from the Washington Monument, 1911 \u2014 Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain"
+  },
+  "state-dept": {
+   "file": "state-dept.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "B&W photograph of the State, War and Navy Building (now the Eisenhower Executive Office Building), Washington, D.C. \u2014 the ornate Second Empire pile above its lawn. 640x508.",
+   "narration_line": "Who paid: the foreign governments and central banks that had trusted the window.",
+   "credit": "The State, War and Navy Building, Washington, D.C. \u2014 Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain"
+  },
+  "mint-philadelphia": {
+   "file": "mint-philadelphia.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "B&W photograph of the United States Mint, Philadelphia \u2014 the columned Greek Revival building on a city street. 640x511.",
+   "narration_line": "Who profited: first, the United States Treasury.",
+   "credit": "The United States Mint, Philadelphia \u2014 Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain"
+  },
+  "smithsonian-winter": {
+   "file": "smithsonian-winter.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "B&W photograph of the Smithsonian Institution Building (the Castle) in snow \u2014 the red sandstone towers behind a bare tree and a snow-covered Mall. 533x420.",
+   "narration_line": "The dollar was devalued: the official price of gold rose from thirty-five dollars to thirty-eight.",
+   "credit": "The Smithsonian Institution Building in winter \u2014 Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain"
+  },
+  "bms-table-gold": {
+   "file": "bms-table-gold.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "FRASER BMS Table 14.1 'U.S. Reserve Assets', printed p. 899: 'Gold stock \u2014 Total', end of December, $ millions, 1949-1970 (24,563 down to 11,072). 1536x2036.",
+   "narration_line": "And they tied the world's money to the dollar.",
+   "credit": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 14.1 (FRASER)",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "bms-gold-5162": {
+   "file": "bms-gold-5162.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "BMS Table 14.1 continued, printed p. 900: monthly gold stock 1951-1962, $ millions. 1147x1532.",
+   "narration_line": "None of this would have surprised the man who read the design in 1960.",
+   "credit": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 14.1 (FRASER)",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "bms-gold-cont": {
+   "file": "bms-gold-cont.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "BMS Table 14.1 continued, printed p. 901: monthly gold stock 1963-1970, $ millions. 1159x1544.",
+   "narration_line": "Every one of those dollars was a claim ticket: at the window, it could be swapped for gold at thirty-five dollars an ounce.",
+   "credit": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 14.1 (FRASER)",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "bms-gold-flows": {
+   "file": "bms-gold-flows.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "BMS Table 14.2 'U.S. Net Monetary Gold Transactions', printed p. 903: net gold sales to foreign countries by country, 1957-1968, $ millions. 1152x1532.",
+   "narration_line": "The end came in stages, and then all at once.",
+   "credit": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 14.2 (FRASER)",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "bms-gold-flows-6970": {
+   "file": "bms-gold-flows-6970.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "BMS Table 14.2 continued, printed p. 904: annual net gold transactions by country 1969-1970 (UK -15 in 1970, France -10 in 1969, Switzerland -11 in 1970). 1142x1534.",
+   "narration_line": "Follow one dollar out of the country.",
+   "credit": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 14.2 (FRASER)",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "bms-short-term-6170": {
+   "file": "bms-short-term-6170.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "BMS Table 15.3 continued, printed p. 937: short-term liabilities to foreigners by type, monthly 1961-1965, $ millions. 1539x2050.",
+   "narration_line": "He published the argument that same year, in a book called Gold and the Dollar Crisis.",
+   "credit": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 15.3 (FRASER)",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "bms-short-term-6670": {
+   "file": "bms-short-term-6670.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "BMS Table 15.3 continued, printed p. 938: short-term liabilities to foreigners by type, monthly 1966-1970, $ millions (Total 41,719 in Dec 1970). 1570x2089.",
+   "narration_line": "Now the ledger: who paid, who profited, and who bore the cost.",
+   "credit": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 15.3 (FRASER)",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "bms-table-claims-a": {
+   "file": "bms-table-claims-a.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "BMS Table 15.1 'Liabilities to Foreigners', printed p. 932: 'Total' liabilities to foreign countries, end of December, $ millions, 1949-1966. 1522x2050.",
+   "narration_line": "The defences had already begun.",
+   "credit": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 15.1 (FRASER)",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "bms-table-claims-b": {
+   "file": "bms-table-claims-b.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "BMS Table 15.1 continued, printed p. 933: 'Total' liabilities, 1967-1970 (35,667 to 46,960). 1539x2045.",
+   "narration_line": "Whose money was on the table when the promise was made?",
+   "credit": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 15.1 (FRASER)",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "bms-short-term": {
+   "file": "bms-short-term.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "BMS Table 15.3 'Short-Term Liabilities to Foreigners by Type', printed p. 936: dollars held in U.S. banks, 1942-1960. 1152x1538.",
+   "narration_line": "Understand what did not happen in August 1971: the vault did not empty.",
+   "credit": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 15.3 (FRASER)",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "fr-cover": {
+   "file": "fr-cover.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "FR Part III cover page: 'federal register' masthead, 'Proclamation 4074 \u2014 Imposition of Supplemental Duty' and 'Executive Order 11615 \u2014 Providing for Stabilization of Prices, Rents, Wages, and Salaries'. 1208x1636.",
+   "narration_line": "It was not enough; the queue behind London was longer than the gold.",
+   "credit": "Federal Register, August 17, 1971, Part III (36 FR 15723)",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "fr-issue-cover": {
+   "file": "fr-issue-cover.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "FR issue's Part I cover: 'HIGHLIGHTS OF THIS ISSUE \u2014 DUTY FOR BALANCE OF PAYMENTS \u2014 Presidential proclamation ... 15724 / PRICES, RENTS, WAGES, AND SALARIES \u2014 Presidential Executive Order ... 15727'. 1204x1636.",
+   "narration_line": "The promise had been broken by its issuer, and the loss was posted to the accounts of everyone who had believed it.",
+   "credit": "Federal Register, August 17, 1971, Part I (36 FR 15507)",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "proc4074": {
+   "file": "proc4074.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Proclamation 4074 p. 1: 'Imposition of Supplemental Duty for Balance of Payments Purposes', section A 'a supplemental duty ... 10% ad valorem'. 1600x2180.",
+   "narration_line": "On November 1, 1961, the United States and its partners formed the London Gold Pool, selling gold into the market to hold the price at thirty-five dollars.",
+   "credit": "Proclamation 4074, Federal Register, August 17, 1971 (36 FR 15724)",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "fr-subpart": {
+   "file": "fr-subpart.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Proclamation 4074 p. 2 (36 FR 15725): section B, the supplemental duty's scope and exclusions. 1620x2183.",
+   "narration_line": "The pool held for six years.",
+   "credit": "Proclamation 4074, Federal Register, August 17, 1971 (36 FR 15725)",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "fr-15726": {
+   "file": "fr-15726.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Proclamation 4074 p. 3: the duty table ('10% ad val.') and Nixon's signature, 'effective 12:01 a.m. August 16, 1971'. 1591x2181.",
+   "narration_line": "Then a proclamation: a ten percent duty on imports, starting the next morning.",
+   "credit": "Proclamation 4074, Federal Register, August 17, 1971 (36 FR 15726)",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "eo11615": {
+   "file": "eo11615.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "EO 11615 p. 1: 'Providing for Stabilization of Prices, Rents, Wages, and Salaries', section 1(a) \u2014 the 90-day freeze. 1620x2182.",
+   "narration_line": "Who bore the cost: everyone who worked for an American wage.",
+   "credit": "Executive Order 11615, Federal Register, August 17, 1971 (36 FR 15727)",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "fr-15728": {
+   "file": "fr-15728.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "EO 11615 p. 2: sections 3-5 (Cost of Living Council, agency duties). 1597x2180.",
+   "narration_line": "So here is the question this story has to answer.",
+   "credit": "Executive Order 11615, Federal Register, August 17, 1971 (36 FR 15728)",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "eo-signature": {
+   "file": "eo-signature.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "EO 11615 final page: sections 6-7 and Nixon's signature, dated August 15, 1971. 1227x1637.",
+   "narration_line": "Then an executive order, number 11615, signed the same day.",
+   "credit": "Executive Order 11615, Federal Register, August 17, 1971 (36 FR 15729)",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "usc5117-1": {
+   "file": "usc5117-1.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "31 U.S.C. \u00a7 5117 p. 403: section 5117(b) \u2014 '42 and two-ninths dollars a fine troy ounce' = $42.22. 1700x2200.",
+   "narration_line": "On the last day of 1974, Americans were allowed to own gold again.",
+   "credit": "31 U.S.C. \u00a7 5117, United States Code (govinfo)",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "usc5117-2": {
+   "file": "usc5117-2.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "31 U.S.C. \u00a7 5117 p. 404: the section's continuation (certificates, gold certificates). 1700x2200.",
+   "narration_line": "It lasted fourteen months.",
+   "credit": "31 U.S.C. \u00a7 5117, United States Code (govinfo)",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "bmsq-0907": {
+   "file": "bmsq-0907.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "BMS Table 14.2 continued, printed p. 911: 'U.S. NET MONETARY GOLD TRANSACTIONS WITH FOREIGN COUNTRIES AND INTERNATIONAL ORGANIZATIONS, ANNUALLY, 1945-70; QUARTERLY, 1950-70 \u2014 Continued', annual block. 1147x1534.",
+   "narration_line": "The Federal Reserve drew two point two billion dollars on its swap lines, seven hundred and fifty million of it for the Bank of England.",
+   "credit": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 14.2 (FRASER)",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "bmsq-0908": {
+   "file": "bmsq-0908.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "BMS Table 14.2 footnotes, printed p. 912: the notes to the gold-transactions table. 1150x1544.",
+   "narration_line": "In November 1960, he wrote: \"A fundamental reform of the international monetary system has long been overdue. Its necessity and urgency are further highlighted today by the imminent threat to the once mighty U.S. dollar.\"",
+   "credit": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 14.2 (FRASER)",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "bmsq-0909": {
+   "file": "bmsq-0909.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "BMS Table 14.3 'GOLD RESERVES OF CENTRAL BANKS AND GOVERNMENTS, END OF QUARTER, 1945-70', printed p. 913: the first country block. 1152x1538.",
+   "narration_line": "That is more than three dollars of claims for every one dollar of gold.",
+   "credit": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 14.3 (FRASER)",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "bmsq-0910": {
+   "file": "bmsq-0910.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "BMS Table 14.3 continued, printed p. 914: the second country block. 1140x1540.",
+   "narration_line": "The Federal Reserve drew two point two billion dollars on its swap lines, seven hundred and fifty million of it for the Bank of England.",
+   "credit": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 14.3 (FRASER)",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "bmsq-0911": {
+   "file": "bmsq-0911.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "BMS Table 14.3 continued, printed p. 915: the third country block. 1144x1536.",
+   "narration_line": "Treasury Secretary John Connally. Federal Reserve Chairman Arthur Burns. Paul Volcker, the Treasury's undersecretary for monetary affairs.",
+   "credit": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 14.3 (FRASER)",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "bmsq-0912": {
+   "file": "bmsq-0912.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "BMS Table 14.3 continued, printed p. 916: the fourth country block (Mexico, Morocco, Netherlands, Spain). 1140x1540.",
+   "narration_line": "The warning sat on the record for eleven years.",
+   "credit": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 14.3 (FRASER)",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "bmsq-0939": {
+   "file": "bmsq-0939.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "BMS Table 15.3 'SHORT-TERM LIABILITIES TO FOREIGNERS REPORTED BY BANKS IN THE UNITED STATES, BY TYPE, 1942-70 \u2014 Continued', printed p. 944: the by-type breakdown 1966-70. 1147x1542.",
+   "narration_line": "The market had already voted: in the first days of January 1972, London gold cost nearly forty-four dollars an ounce.",
+   "credit": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 15.3 (FRASER)",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "bmsq-0941": {
+   "file": "bmsq-0941.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "BMS Table 15.4 'SHORT-TERM LIABILITIES TO FOREIGNERS REPORTED BY BANKS IN THE UNITED STATES, BY COUNTRY, END OF MONTH, 1942-70', printed p. 946: UK, France, Germany, Switzerland rows. 1140x1538.",
+   "narration_line": "In July, Switzerland bought fifty million dollars of gold from the United States.",
+   "credit": "Federal Reserve, Banking and Monetary Statistics 1941-1970, Table 15.4 (FRASER)",
+   "content_class": "document",
+   "license": "Public domain"
+  }
+ }
+}

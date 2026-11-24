@@ -1,0 +1,760 @@
+{
+ "spans": [
+  {
+   "id": "E9_001",
+   "para": "B1",
+   "text": "On Sunday night, August 15, 1971, President Richard Nixon sat in the Oval Office and read one sentence to the television cameras.",
+   "span_start": 0.0,
+   "span_end": 8.88
+  },
+  {
+   "id": "E9_002",
+   "para": "B1",
+   "text": "\"I have directed Secretary Connally to suspend temporarily the convertibility of the dollar into gold or other reserve assets.\"",
+   "span_start": 8.88,
+   "span_end": 16.5
+  },
+  {
+   "id": "E9_003",
+   "para": "B1",
+   "text": "With that sentence, a promise the United States had kept for twenty-seven years stopped being kept.",
+   "span_start": 16.5,
+   "span_end": 22.1
+  },
+  {
+   "id": "E9_004",
+   "para": "B1",
+   "text": "The sentence had not been written in the Oval Office.",
+   "span_start": 22.1,
+   "span_end": 24.6
+  },
+  {
+   "id": "E9_005",
+   "para": "B1",
+   "text": "It had been drafted in secret that weekend at Camp David, where fifteen advisers had gathered on Friday.",
+   "span_start": 24.6,
+   "span_end": 30.0
+  },
+  {
+   "id": "E9_006",
+   "para": "B1",
+   "text": "And the whole thing rested on one small word: temporarily.",
+   "span_start": 30.0,
+   "span_end": 34.46
+  },
+  {
+   "id": "E9_007",
+   "para": "B2",
+   "text": "So here is the question this story has to answer.",
+   "span_start": 34.46,
+   "span_end": 37.42
+  },
+  {
+   "id": "E9_008",
+   "para": "B2",
+   "text": "If the suspension was temporary, why was it never lifted?",
+   "span_start": 37.42,
+   "span_end": 41.0
+  },
+  {
+   "id": "E9_009",
+   "para": "B2",
+   "text": "What had already broken, before that Sunday night, that made going back impossible?",
+   "span_start": 41.0,
+   "span_end": 45.9
+  },
+  {
+   "id": "E9_010",
+   "para": "B2",
+   "text": "Whose money was on the table when the promise was made?",
+   "span_start": 45.9,
+   "span_end": 48.58
+  },
+  {
+   "id": "E9_011",
+   "para": "B2",
+   "text": "Who ended up holding the dollars?",
+   "span_start": 48.58,
+   "span_end": 49.7
+  },
+  {
+   "id": "E9_012",
+   "para": "B2",
+   "text": "And who was left holding the cost?",
+   "span_start": 49.7,
+   "span_end": 52.36
+  },
+  {
+   "id": "E9_013",
+   "para": "B2",
+   "text": "To answer, we follow the money: where the dollars went, and what stood behind them.",
+   "span_start": 52.36,
+   "span_end": 57.54
+  },
+  {
+   "id": "E9_014",
+   "para": "B3",
+   "text": "The promise was written in 1944, at Bretton Woods, New Hampshire.",
+   "span_start": 57.54,
+   "span_end": 60.7
+  },
+  {
+   "id": "E9_015",
+   "para": "B3",
+   "text": "Forty-four nations sent seven hundred and thirty delegates.",
+   "span_start": 60.7,
+   "span_end": 64.14
+  },
+  {
+   "id": "E9_016",
+   "para": "B3",
+   "text": "They built two institutions side by side: the International Monetary Fund and the World Bank.",
+   "span_start": 64.14,
+   "span_end": 69.42
+  },
+  {
+   "id": "E9_017",
+   "para": "B3",
+   "text": "And they tied the world's money to the dollar.",
+   "span_start": 69.42,
+   "span_end": 72.201
+  },
+  {
+   "id": "E9_018",
+   "para": "B3",
+   "text": "Other currencies were pegged to the dollar, within a band of one percent.",
+   "span_start": 72.201,
+   "span_end": 74.641
+  },
+  {
+   "id": "E9_019",
+   "para": "B3",
+   "text": "The dollar was pegged to gold, at thirty-five dollars an ounce.",
+   "span_start": 74.641,
+   "span_end": 79.261
+  },
+  {
+   "id": "E9_020",
+   "para": "B3",
+   "text": "A foreign government holding dollars could hand them back to the United States Treasury and receive gold.",
+   "span_start": 79.261,
+   "span_end": 84.001
+  },
+  {
+   "id": "E9_021",
+   "para": "B3",
+   "text": "An American citizen could not; for citizens, the gold door had closed back in 1933.",
+   "span_start": 84.001,
+   "span_end": 89.961
+  },
+  {
+   "id": "E9_022",
+   "para": "B3",
+   "text": "This was not the world's first gold standard; it was a new design, with exactly one door, and only governments could walk through it.",
+   "span_start": 89.961,
+   "span_end": 97.361
+  },
+  {
+   "id": "E9_023",
+   "para": "B3",
+   "text": "At the start, the promise was easy to keep.",
+   "span_start": 97.361,
+   "span_end": 99.561
+  },
+  {
+   "id": "E9_024",
+   "para": "B3",
+   "text": "The United States held roughly three-quarters of all the official gold in the world.",
+   "span_start": 99.561,
+   "span_end": 103.841
+  },
+  {
+   "id": "E9_025",
+   "para": "B3",
+   "text": "The design holds exactly as long as the claims on the gold stay smaller than the gold.",
+   "span_start": 103.841,
+   "span_end": 108.941
+  },
+  {
+   "id": "E9_026",
+   "para": "B3",
+   "text": "That condition is the whole story.",
+   "span_start": 108.941,
+   "span_end": 110.761
+  },
+  {
+   "id": "E9_027",
+   "para": "B4",
+   "text": "Follow one dollar out of the country.",
+   "span_start": 110.761,
+   "span_end": 113.381
+  },
+  {
+   "id": "E9_028",
+   "para": "B4",
+   "text": "Dollars flowed abroad year after year, and they piled up in the vaults of foreign central banks.",
+   "span_start": 113.381,
+   "span_end": 120.421
+  },
+  {
+   "id": "E9_029",
+   "para": "B4",
+   "text": "Every one of those dollars was a claim ticket: at the window, it could be swapped for gold at thirty-five dollars an ounce.",
+   "span_start": 120.421,
+   "span_end": 128.121
+  },
+  {
+   "id": "E9_030",
+   "para": "B4",
+   "text": "In 1949, the gold behind the tickets stood at twenty-four point six billion dollars: more than twenty thousand tonnes of it.",
+   "span_start": 128.121,
+   "span_end": 136.521
+  },
+  {
+   "id": "E9_031",
+   "para": "B4",
+   "text": "Then the two lines began to move.",
+   "span_start": 136.521,
+   "span_end": 139.221
+  },
+  {
+   "id": "E9_032",
+   "para": "B4",
+   "text": "The claims kept growing.",
+   "span_start": 139.221,
+   "span_end": 141.341
+  },
+  {
+   "id": "E9_033",
+   "para": "B4",
+   "text": "The gold did not.",
+   "span_start": 141.341,
+   "span_end": 143.121
+  },
+  {
+   "id": "E9_034",
+   "para": "B4",
+   "text": "By 1961, foreign holdings of dollars were larger than the entire American gold stock.",
+   "span_start": 143.121,
+   "span_end": 149.481
+  },
+  {
+   "id": "E9_035",
+   "para": "B4",
+   "text": "The crossing was quiet, and it was permanent.",
+   "span_start": 149.481,
+   "span_end": 153.761
+  },
+  {
+   "id": "E9_036",
+   "para": "B4",
+   "text": "The defences had already begun.",
+   "span_start": 153.761,
+   "span_end": 156.061
+  },
+  {
+   "id": "E9_037",
+   "para": "B4",
+   "text": "In October 1960, the price of gold in London had spiked to forty dollars an ounce: the market was testing the official price.",
+   "span_start": 156.061,
+   "span_end": 164.061
+  },
+  {
+   "id": "E9_038",
+   "para": "B4",
+   "text": "On November 1, 1961, the United States and its partners formed the London Gold Pool, selling gold into the market to hold the price at thirty-five dollars.",
+   "span_start": 164.061,
+   "span_end": 171.941
+  },
+  {
+   "id": "E9_039",
+   "para": "B4",
+   "text": "The pool held for six years.",
+   "span_start": 171.941,
+   "span_end": 176.361
+  },
+  {
+   "id": "E9_040",
+   "para": "B4",
+   "text": "In March 1968, it collapsed, and the world was left with two gold prices: one for governments, one for everyone else.",
+   "span_start": 176.361,
+   "span_end": 185.441
+  },
+  {
+   "id": "E9_041",
+   "para": "B4",
+   "text": "Other claims were papered over with swap arrangements between central banks.",
+   "span_start": 185.441,
+   "span_end": 189.781
+  },
+  {
+   "id": "E9_042",
+   "para": "B4",
+   "text": "Now read the Federal Reserve's own count, taken in the week the window closed.",
+   "span_start": 189.781,
+   "span_end": 194.641
+  },
+  {
+   "id": "E9_043",
+   "para": "B4",
+   "text": "Gold in the vault: ten point two billion dollars.",
+   "span_start": 194.641,
+   "span_end": 198.441
+  },
+  {
+   "id": "E9_044",
+   "para": "B4",
+   "text": "Dollars held by just nine major foreign central banks: thirty-seven point three billion.",
+   "span_start": 198.441,
+   "span_end": 204.881
+  },
+  {
+   "id": "E9_045",
+   "para": "B4",
+   "text": "Swaps covered just under three billion of that.",
+   "span_start": 204.881,
+   "span_end": 207.961
+  },
+  {
+   "id": "E9_046",
+   "para": "B4",
+   "text": "Uncovered, with nothing behind it but the promise: thirty-four point three billion dollars.",
+   "span_start": 207.961,
+   "span_end": 213.821
+  },
+  {
+   "id": "E9_047",
+   "para": "B4",
+   "text": "That is more than three dollars of claims for every one dollar of gold.",
+   "span_start": 213.821,
+   "span_end": 218.842
+  },
+  {
+   "id": "E9_048",
+   "para": "B4",
+   "text": "Washington owed foreign currency too: about four and a half billion dollars of Federal Reserve and Treasury liabilities, nearly thirty-nine percent of its gold and reserve assets.",
+   "span_start": 218.842,
+   "span_end": 229.242
+  },
+  {
+   "id": "E9_049",
+   "para": "B4",
+   "text": "Understand what did not happen in August 1971: the vault did not empty.",
+   "span_start": 229.242,
+   "span_end": 235.762
+  },
+  {
+   "id": "E9_050",
+   "para": "B4",
+   "text": "The gold was still there.",
+   "span_start": 235.762,
+   "span_end": 237.602
+  },
+  {
+   "id": "E9_051",
+   "para": "B4",
+   "text": "The claims had simply outgrown it, and that is a different thing, and a worse one.",
+   "span_start": 237.602,
+   "span_end": 243.462
+  },
+  {
+   "id": "E9_052",
+   "para": "B5",
+   "text": "None of this would have surprised the man who read the design in 1960.",
+   "span_start": 243.462,
+   "span_end": 248.582
+  },
+  {
+   "id": "E9_053",
+   "para": "B5",
+   "text": "Robert Triffin was an economist, and in 1960 he testified before Congress.",
+   "span_start": 248.582,
+   "span_end": 254.342
+  },
+  {
+   "id": "E9_054",
+   "para": "B5",
+   "text": "His warning was arithmetic, not opinion.",
+   "span_start": 254.342,
+   "span_end": 257.702
+  },
+  {
+   "id": "E9_055",
+   "para": "B5",
+   "text": "The world needs dollars to trade and to grow, he argued, so America must keep sending them abroad.",
+   "span_start": 257.702,
+   "span_end": 263.922
+  },
+  {
+   "id": "E9_056",
+   "para": "B5",
+   "text": "But every dollar sent abroad is a claim on a gold stock that can only shrink.",
+   "span_start": 263.922,
+   "span_end": 268.462
+  },
+  {
+   "id": "E9_057",
+   "para": "B5",
+   "text": "So the system must end one of two ways: starve the world of dollars, or drown the promise in them.",
+   "span_start": 268.462,
+   "span_end": 275.202
+  },
+  {
+   "id": "E9_058",
+   "para": "B5",
+   "text": "He published the argument that same year, in a book called Gold and the Dollar Crisis.",
+   "span_start": 275.202,
+   "span_end": 279.982
+  },
+  {
+   "id": "E9_059",
+   "para": "B5",
+   "text": "In November 1960, he wrote: \"A fundamental reform of the international monetary system has long been overdue. Its necessity and urgency are further highlighted today by the imminent threat to the once mighty U.S. dollar.\"",
+   "span_start": 279.982,
+   "span_end": 293.842
+  },
+  {
+   "id": "E9_060",
+   "para": "B5",
+   "text": "The warning sat on the record for eleven years.",
+   "span_start": 293.842,
+   "span_end": 296.662
+  },
+  {
+   "id": "E9_061",
+   "para": "B5",
+   "text": "The system ran on regardless: on the pool, on the swaps, on confidence.",
+   "span_start": 296.662,
+   "span_end": 302.522
+  },
+  {
+   "id": "E9_062",
+   "para": "B6",
+   "text": "The end came in stages, and then all at once.",
+   "span_start": 302.522,
+   "span_end": 306.062
+  },
+  {
+   "id": "E9_063",
+   "para": "B6",
+   "text": "On May 10, 1971, the Bundesbank let the mark float.",
+   "span_start": 306.062,
+   "span_end": 310.462
+  },
+  {
+   "id": "E9_064",
+   "para": "B6",
+   "text": "In July, Switzerland bought fifty million dollars of gold from the United States.",
+   "span_start": 310.462,
+   "span_end": 315.022
+  },
+  {
+   "id": "E9_065",
+   "para": "B6",
+   "text": "In early August, France converted a hundred and ninety-one million dollars into gold.",
+   "span_start": 315.022,
+   "span_end": 319.962
+  },
+  {
+   "id": "E9_066",
+   "para": "B6",
+   "text": "Then, on Thursday, August 12, the Bank of England asked for cover on about three billion dollars of reserves.",
+   "span_start": 319.962,
+   "span_end": 327.222
+  },
+  {
+   "id": "E9_067",
+   "para": "B6",
+   "text": "Cover, not metal: London wanted a guarantee that its dollars would keep their gold value if the dollar fell.",
+   "span_start": 327.222,
+   "span_end": 333.802
+  },
+  {
+   "id": "E9_068",
+   "para": "B6",
+   "text": "The Federal Reserve drew two point two billion dollars on its swap lines, seven hundred and fifty million of it for the Bank of England.",
+   "span_start": 333.802,
+   "span_end": 341.102
+  },
+  {
+   "id": "E9_069",
+   "para": "B6",
+   "text": "It was not enough; the queue behind London was longer than the gold.",
+   "span_start": 341.102,
+   "span_end": 345.942
+  },
+  {
+   "id": "E9_070",
+   "para": "B6",
+   "text": "The next day, Friday, August 13, fifteen advisers gathered at Camp David, in secret.",
+   "span_start": 345.942,
+   "span_end": 352.602
+  },
+  {
+   "id": "E9_071",
+   "para": "B6",
+   "text": "Treasury Secretary John Connally. Federal Reserve Chairman Arthur Burns. Paul Volcker, the Treasury's undersecretary for monetary affairs.",
+   "span_start": 352.602,
+   "span_end": 361.102
+  },
+  {
+   "id": "E9_072",
+   "para": "B6",
+   "text": "Notably absent: the Secretary of State, William Rogers, and Henry Kissinger.",
+   "span_start": 361.102,
+   "span_end": 366.122
+  },
+  {
+   "id": "E9_073",
+   "para": "B6",
+   "text": "For three days, they drafted the package.",
+   "span_start": 366.122,
+   "span_end": 368.942
+  },
+  {
+   "id": "E9_074",
+   "para": "B6",
+   "text": "On Sunday night, Nixon read it to the country.",
+   "span_start": 368.942,
+   "span_end": 371.782
+  },
+  {
+   "id": "E9_075",
+   "para": "B6",
+   "text": "The gold sentence came first.",
+   "span_start": 371.782,
+   "span_end": 373.562
+  },
+  {
+   "id": "E9_076",
+   "para": "B6",
+   "text": "Then an executive order, number 11615, signed the same day.",
+   "span_start": 373.562,
+   "span_end": 379.402
+  },
+  {
+   "id": "E9_077",
+   "para": "B6",
+   "text": "Then a proclamation: a ten percent duty on imports, starting the next morning.",
+   "span_start": 379.402,
+   "span_end": 386.062
+  },
+  {
+   "id": "E9_078",
+   "para": "B6",
+   "text": "In the same speech, Nixon reminded the country that America had given a hundred and forty-three billion dollars in foreign aid since the war, and had competed, in his words, \"with one hand tied behind her back.\"",
+   "span_start": 386.062,
+   "span_end": 398.902
+  },
+  {
+   "id": "E9_079",
+   "para": "B7",
+   "text": "Now the ledger: who paid, who profited, and who bore the cost.",
+   "span_start": 398.902,
+   "span_end": 403.762
+  },
+  {
+   "id": "E9_080",
+   "para": "B7",
+   "text": "Who paid: the foreign governments and central banks that had trusted the window.",
+   "span_start": 403.762,
+   "span_end": 408.842
+  },
+  {
+   "id": "E9_081",
+   "para": "B7",
+   "text": "At the closing, they held thirty-four point three billion dollars of uncovered claims: paper that could be turned into gold on Friday, and on Monday could not.",
+   "span_start": 408.842,
+   "span_end": 417.922
+  },
+  {
+   "id": "E9_082",
+   "para": "B7",
+   "text": "Who profited: first, the United States Treasury.",
+   "span_start": 417.922,
+   "span_end": 421.042
+  },
+  {
+   "id": "E9_083",
+   "para": "B7",
+   "text": "It kept its gold, ten point two billion dollars of it, and it was released from the duty of handing that gold over, ounce by ounce, at thirty-five dollars an ounce.",
+   "span_start": 421.042,
+   "span_end": 429.621
+  },
+  {
+   "id": "E9_084",
+   "para": "B7",
+   "text": "Every ounce it still holds, it holds because the promise to pay it out was cancelled.",
+   "span_start": 429.621,
+   "span_end": 434.881
+  },
+  {
+   "id": "E9_085",
+   "para": "B7",
+   "text": "Who bore the cost: everyone who worked for an American wage.",
+   "span_start": 434.881,
+   "span_end": 438.681
+  },
+  {
+   "id": "E9_086",
+   "para": "B7",
+   "text": "The order Nixon signed that Sunday froze every wage, price and rent in America for ninety days.",
+   "span_start": 438.681,
+   "span_end": 444.701
+  },
+  {
+   "id": "E9_087",
+   "para": "B7",
+   "text": "And one line of this ledger cannot be filled in.",
+   "span_start": 444.701,
+   "span_end": 448.041
+  },
+  {
+   "id": "E9_088",
+   "para": "B7",
+   "text": "What would it have cost to defend the window to the end: to let the run finish, and pay out the last ounce of gold?",
+   "span_start": 448.041,
+   "span_end": 454.701
+  },
+  {
+   "id": "E9_089",
+   "para": "B7",
+   "text": "Nobody knows. The record does not price it, and so this ledger marks it unknown: not zero, not small, unknown.",
+   "span_start": 454.701,
+   "span_end": 464.121
+  },
+  {
+   "id": "E9_090",
+   "para": "B7",
+   "text": "Who walked away clean: the men who closed the window.",
+   "span_start": 464.121,
+   "span_end": 467.781
+  },
+  {
+   "id": "E9_091",
+   "para": "B7",
+   "text": "Nixon and Connally never had to reopen it, defend it, or hand the gold back.",
+   "span_start": 467.781,
+   "span_end": 472.041
+  },
+  {
+   "id": "E9_092",
+   "para": "B7",
+   "text": "The promise had been broken by its issuer, and the loss was posted to the accounts of everyone who had believed it.",
+   "span_start": 472.041,
+   "span_end": 478.381
+  },
+  {
+   "id": "E9_093",
+   "para": "B8",
+   "text": "Four months later, the world's money ministers met at the Smithsonian to save the system.",
+   "span_start": 478.381,
+   "span_end": 484.021
+  },
+  {
+   "id": "E9_094",
+   "para": "B8",
+   "text": "The dollar was devalued: the official price of gold rose from thirty-five dollars to thirty-eight.",
+   "span_start": 484.021,
+   "span_end": 488.521
+  },
+  {
+   "id": "E9_095",
+   "para": "B8",
+   "text": "For everyone holding dollars, that was a cut of seven point nine percent.",
+   "span_start": 488.521,
+   "span_end": 492.601
+  },
+  {
+   "id": "E9_096",
+   "para": "B8",
+   "text": "Nixon called the result \"the most significant monetary agreement in the history of the world.\"",
+   "span_start": 492.601,
+   "span_end": 500.481
+  },
+  {
+   "id": "E9_097",
+   "para": "B8",
+   "text": "It lasted fourteen months.",
+   "span_start": 500.481,
+   "span_end": 502.641
+  },
+  {
+   "id": "E9_098",
+   "para": "B8",
+   "text": "In February 1973, the dollar was devalued a second time, to forty-two dollars and twenty-two cents an ounce.",
+   "span_start": 502.641,
+   "span_end": 510.581
+  },
+  {
+   "id": "E9_099",
+   "para": "B8",
+   "text": "Within weeks, the major currencies were floating, and the system built in 1944 was over.",
+   "span_start": 510.581,
+   "span_end": 517.001
+  },
+  {
+   "id": "E9_100",
+   "para": "B8",
+   "text": "The market had already voted: in the first days of January 1972, London gold cost nearly forty-four dollars an ounce.",
+   "span_start": 517.001,
+   "span_end": 525.181
+  },
+  {
+   "id": "E9_101",
+   "para": "B8",
+   "text": "On the last day of 1974, Americans were allowed to own gold again.",
+   "span_start": 525.181,
+   "span_end": 529.861
+  },
+  {
+   "id": "E9_102",
+   "para": "B8",
+   "text": "And the suspension itself was never lifted.",
+   "span_start": 529.861,
+   "span_end": 532.741
+  },
+  {
+   "id": "E9_103",
+   "para": "B8",
+   "text": "In United States law, gold still carries that era's price: forty-two dollars and twenty-two cents an ounce, the value the statute writes for the Treasury's gold certificates.",
+   "span_start": 532.741,
+   "span_end": 543.361
+  },
+  {
+   "id": "E9_104",
+   "para": "B8",
+   "text": "History puts one more sentence in Connally's mouth, from Rome that autumn: \"The dollar is our currency, but it's your problem.\"",
+   "span_start": 543.361,
+   "span_end": 552.161
+  },
+  {
+   "id": "E9_105",
+   "para": "B8",
+   "text": "No transcript records him saying it, and this story does not ask you to believe he did.",
+   "span_start": 552.161,
+   "span_end": 556.901
+  },
+  {
+   "id": "E9_106",
+   "para": "B8",
+   "text": "What is on the record is the speech, and the word in the speech.",
+   "span_start": 556.901,
+   "span_end": 561.581
+  },
+  {
+   "id": "E9_107",
+   "para": "B8",
+   "text": "The suspension was announced as temporary.",
+   "span_start": 561.581,
+   "span_end": 564.361
+  },
+  {
+   "id": "E9_108",
+   "para": "B8",
+   "text": "The window is still closed.",
+   "span_start": 564.361,
+   "span_end": 565.92
+  }
+ ]
+}
