@@ -848,12 +848,15 @@ class AuditFixes(EpisodeStateFixture):
                        attestations=attest('voice'))
 
     def test_record_seals_chain_and_sealed_on(self):
-        import datetime
         self.record_through_voice()
         record = E.load(self.state)
-        today = datetime.date.today().isoformat()
         topic = record['stages']['topic']
-        self.assertEqual(topic['sealed_on'], today)
+        # First-seal governance (2026-11-24): the seal is a full
+        # timestamp; a record made with an explicit production
+        # date claims that date (the git cross-check polices the
+        # claim at verify time).
+        self.assertTrue(topic['sealed_on'].startswith('2026-11-19T'),
+                        topic['sealed_on'])
         self.assertIsNone(topic['prev_digest'])
         self.assertEqual(record['stages']['comparison']['prev_digest'],
                          E._entry_digest(topic))
@@ -1033,6 +1036,98 @@ class AuditFixes(EpisodeStateFixture):
         errors = E._evidence_errors(self.dir, 'text_lock', no_evidence)
         self.assertTrue(any('must bind its evidence' in e
                             for e in errors), errors)
+
+
+class DateGovernance(EpisodeStateFixture):
+    """Date governance (شورا decision, 2026-11-24; R5-#12/#29):
+    applicability keys to the FIRST seal; a declared date more
+    than 24 hours earlier than the first seal is refused without
+    a register row; re-recording preserves the first seal;
+    pre-cutoff entries keep the practice of their date."""
+
+    def governed_entry(self, stage='topic', day='2026-11-25',
+                       seal='2026-11-25T09:00:00+00:00', **kw):
+        import hashlib
+        name = 'plan.md'
+        e = {'artifact': name,
+             'sha256': hashlib.sha256(
+                 (name + '-bytes').encode()).hexdigest(),
+             'date': day, 'recorded_by': 'test', 'sealed_on': seal,
+             'attestations': attest(stage)}
+        e.update(kw)
+        return e
+
+    def errors(self, stage, entry):
+        record = {'schema': E.SCHEMA, 'episode': 'fixture',
+                  'stage_rules': E.RULES_MARKER, 'stages': {}}
+        return E.stage_rule_errors(record, stage, entry, base=self.dir)
+
+    def test_rerecord_preserves_first_seal(self):
+        E.record_stage(self.state, 'topic', 'plan.md', 'test',
+                       '2026-11-25', attestations=attest('topic'))
+        first = E.load(self.state)['stages']['topic']['sealed_on']
+        self.assertIn('T', first)
+        E.record_stage(self.state, 'topic', 'plan.md', 'test',
+                       '2026-11-25', attestations=attest('topic'))
+        self.assertEqual(
+            E.load(self.state)['stages']['topic']['sealed_on'], first)
+
+    def test_backfilled_date_refused_for_governed_entry(self):
+        e = self.governed_entry(day='2026-11-20')
+        errs = self.errors('topic', e)
+        self.assertTrue(any('more than 24 hours earlier' in x
+                            for x in errs), errs)
+
+    def test_backfill_with_register_row_passes(self):
+        register = self.dir / 'exceptions-register.json'
+        import json
+        register.write_text(json.dumps({'version': 1, 'exceptions': [
+            register_row('W-BF', rule='BACKFILL',
+                         expires='2027-02-20')]}), encoding='utf-8')
+        old = os.environ.get(E.REGISTER_ENV)
+        os.environ[E.REGISTER_ENV] = str(register)
+        try:
+            e = self.governed_entry(day='2026-11-20',
+                                    backfill_register='W-BF')
+            self.assertFalse(any('more than 24 hours' in x
+                                 for x in self.errors('topic', e)))
+            e2 = self.governed_entry(day='2026-11-20',
+                                     backfill_register='W-NOPE')
+            self.assertTrue(any('does not exist' in x
+                                for x in self.errors('topic', e2)))
+        finally:
+            if old is None:
+                os.environ.pop(E.REGISTER_ENV, None)
+            else:
+                os.environ[E.REGISTER_ENV] = old
+
+    def test_within_24h_of_seal_passes(self):
+        e = self.governed_entry(day='2026-11-24')
+        self.assertFalse(any('more than 24 hours' in x
+                             for x in self.errors('topic', e)))
+
+    def test_pre_cutoff_entry_keeps_declared_date_practice(self):
+        # A legacy date-only seal before the cutoff: applicability
+        # keys to the declared date, and no backfill refusal —
+        # the E1–E8 grandfathering.
+        e = self.governed_entry(day='2026-11-20', seal='2026-11-23')
+        self.assertFalse(any('more than 24 hours' in x
+                             for x in self.errors('topic', e)))
+        self.assertEqual(E._applicability_date(e).isoformat(),
+                         '2026-11-20')
+        self.assertFalse(E._is_governed(e))
+
+    def test_cutoff_day_date_only_seal_is_grandfathered(self):
+        # E8's shape: sealed_on is a bare date at the cutoff.
+        e = self.governed_entry(day='2026-11-24', seal='2026-11-24')
+        self.assertFalse(E._is_governed(e))
+
+    def test_governed_applicability_keys_to_first_seal(self):
+        e = self.governed_entry(day='2026-11-25',
+                                seal='2026-11-26T09:00:00+00:00',
+                                backfill_register='W-BF')
+        self.assertEqual(E._applicability_date(e).isoformat(),
+                         '2026-11-26')
 
 
 if __name__ == '__main__':
