@@ -82,6 +82,24 @@ Stability build additions (2026-11-24; shora #4, lesson L385):
     out-of-envelope data is rejected here, in seconds, naming the
     template, the field, and the envelope it broke
 
+Post-E8 fix build additions (2026-11-24; audit rounds 6-8, shora
+synthesis decisions 5 and 8):
+  * PATH-POINTS BOUNDS (R6-F10 validator half): a MapShot's
+    props.path.points must lie in the unit square extended by the
+    contract-declared margin (contracts.json MapShot
+    path_points_margin; declared 0.0 after the stored-episode
+    survey — every stored point lies inside
+    [0.03, 0.938] x [0.175, 0.955])
+  * FOCAL-FACE PROXIMITY (R4-E half): where the pool records a
+    face box, the shot's props.focal must lie within the box or
+    near it — near = the box expanded by FACE_NEAR_FRAC of its
+    own width/height on each side (extends check_focal_face)
+  * FACE-BOX MANDATE, SCOPED (R4-E half; synthesis decision 5):
+    a photo-subject pool entry (see check_face_record for the
+    precise scope) must carry a face box, or a face_none record
+    BOUND to its identity-audit record — an unverified face_none
+    fails like a missing one
+
 Usage:
   python3 tools/validate_shotlist.py --shotlist S.json --pool P.json \
       --cues cue-timings.json [--assets-dir DIR] [--limits src/limits.json]
@@ -300,6 +318,32 @@ def check_focal_face(v, shot_id: str, tpl: str, props: dict,
                   f"face or choose another asset (focal/face audit, root-fix "
                   f"build; the E1 Fisher class)")
             return
+    # FOCAL-FACE PROXIMITY (post-E8 fix build, R4-E half): the
+    # face-in-frame check above proves the face survives the crop;
+    # it does not prove the crop is ANCHORED on the face. Where a
+    # face is recorded, the shot's focal must lie within the face
+    # box or near it — near = the box expanded by FACE_NEAR_FRAC
+    # of its own width/height on each side. A focal parked on the
+    # hairline or the chest while the recorded face sits elsewhere
+    # is the E8_11 class: the plate/crop geometry follows the
+    # focal, not the face. (A missing focal is the contract's
+    # focal_required check, not this one.)
+    if focal is not None:
+        fw = face["x1"] - face["x0"]
+        fh = face["y1"] - face["y0"]
+        nx0 = face["x0"] - FACE_NEAR_FRAC * fw
+        nx1 = face["x1"] + FACE_NEAR_FRAC * fw
+        ny0 = face["y0"] - FACE_NEAR_FRAC * fh
+        ny1 = face["y1"] + FACE_NEAR_FRAC * fh
+        if not (nx0 <= focal["x"] <= nx1 and ny0 <= focal["y"] <= ny1):
+            v.add(f"{shot_id}: props.focal ({focal['x']:.2f}, "
+                  f"{focal['y']:.2f}) lies outside the recorded face "
+                  f"box ({face['x0']:.2f}, {face['y0']:.2f})-"
+                  f"({face['x1']:.2f}, {face['y1']:.2f}) expanded by "
+                  f"{FACE_NEAR_FRAC:.2f} of its size — the crop is "
+                  f"anchored away from the face the pool audit "
+                  f"recorded (focal-face audit, post-E8 fix build; "
+                  f"the E8_11 class)")
 
 
 # ------------------------------------------------------------------
@@ -320,6 +364,147 @@ def check_focal_face(v, shot_id: str, tpl: str, props: dict,
 # band geometry + band_none discipline above enforces the
 # machine-checkable part.
 # ------------------------------------------------------------------
+
+# ------------------------------------------------------------------
+# Post-E8 fix build (2026-11-24) — path bounds + the scoped
+# face-box mandate (audit R6-F10 / R4-E; shora synthesis
+# decisions 5 and 8).
+#
+# PATH-POINTS: props.path.points are map-space coordinates. The
+# renderer draws the route inside the map layer, so a point
+# outside the unit square is a route drawn off the map — until
+# now no layer rejected it (the layout record carried the path
+# element's bbox as the full frame, so geometry_check's generic
+# in-frame assertion could not see it either; geometry_check now
+# resolves the real bbox from the points). The bound is the
+# contract's: contracts.json MapShot.path_points_margin extends
+# the unit square (0.0 as declared — the pre-build survey found
+# every stored episode point inside
+# [0.03, 0.938] x [0.175, 0.955], so no headroom was needed).
+#
+# FACE-BOX MANDATE, SCOPED: a PHOTO-SUBJECT asset is a pool entry
+# the identity audit classed content_class 'photograph' whose
+# identity_as_read describes a portrait of a person (the audit
+# prose names it a portrait / miniature / bust / head-and-
+# shoulders likeness). Documents, maps and object/building/street
+# photographs are out of scope. An in-scope entry must carry
+# EITHER a valid `face` box OR a `face_none` record — and
+# face_none is VERIFIED, never merely declared: it must bind to
+# the entry's own identity-audit record (identity_audit_ref ==
+# the asset id) and the audit itself must stand (audit_verdict
+# PASS with an identity_as_read text — the audit reads every
+# legible image and face presence is part of that read), with
+# the checker and date recorded (checked_by / checked_on).
+# SEAMS, stated plainly: (1) the mandate fires for assets a shot
+# USES — this validator only ever sees the pool through the
+# shotlist, so an unused pool entry is a pool-audit matter, not
+# this gate's; (2) portrait scope is read from the audit's prose
+# wording, so an audit that describes a portrait without the
+# scope words escapes the mandate (the face data, when present,
+# is still fully checked by check_focal_face).
+# ------------------------------------------------------------------
+
+FACE_NEAR_FRAC = 0.25
+
+_PORTRAIT_WORDS = _re.compile(
+    r"portrait|miniature|bust|head[- ]and[- ]shoulders", _re.I)
+
+
+def _valid_face_box(face) -> bool:
+    return isinstance(face, dict) and all(
+        isinstance(face.get(k), (int, float)) for k in
+        ("x0", "y0", "x1", "y1")) and \
+        0 <= face["x0"] < face["x1"] <= 1 and \
+        0 <= face["y0"] < face["y1"] <= 1
+
+
+def is_photo_subject(entry: dict) -> bool:
+    """The mandate's scope, from the pool schema: a photograph
+    (content_class) the identity audit read as a portrait of a
+    person. See the section comment for the stated seams."""
+    if not entry or entry.get("content_class") != "photograph":
+        return False
+    return bool(_PORTRAIT_WORDS.search(entry.get("identity_as_read") or ""))
+
+
+def check_face_record(v, shot_id: str, asset_id: str, entry: dict):
+    """The scoped face-box mandate for one USED pool entry."""
+    if not is_photo_subject(entry):
+        return
+    face = entry.get("face")
+    if face is not None:
+        if not _valid_face_box(face):
+            v.add(f"{shot_id}: pool entry {asset_id} records a face "
+                  f"box that is not a valid image-relative rect "
+                  f"{face!r} — record {{x0, y0, x1, y1}} inside "
+                  f"[0, 1] (face-box mandate, post-E8 fix build)")
+        return
+    fn = entry.get("face_none")
+    if fn is None:
+        v.add(f"{shot_id}: pool entry {asset_id} is a photo-subject "
+              f"asset (the identity audit read it as a portrait) "
+              f"with neither a face box nor a face_none record — "
+              f"record the face box at pool audit, or a verified "
+              f"face_none bound to the identity audit (face-box "
+              f"mandate, post-E8 fix build; synthesis decision 5)")
+        return
+    problems = []
+    if not isinstance(fn, dict):
+        problems.append("face_none is not a record")
+    else:
+        if fn.get("identity_audit_ref") != asset_id:
+            problems.append(
+                f"identity_audit_ref {fn.get('identity_audit_ref')!r} "
+                f"does not name this asset ({asset_id})")
+        if not (fn.get("checked_by") or "").strip():
+            problems.append("no checked_by (who/what checked the image)")
+        if not (fn.get("checked_on") or "").strip():
+            problems.append("no checked_on (when it was checked)")
+    if entry.get("audit_verdict") != "PASS" \
+            or not (entry.get("identity_as_read") or "").strip():
+        problems.append("the bound identity audit does not stand "
+                        "(audit_verdict is not PASS or identity_as_read "
+                        "is empty) — a face_none can only bind to a "
+                        "completed identity audit of this image")
+    if problems:
+        v.add(f"{shot_id}: pool entry {asset_id} carries an "
+              f"UNVERIFIED face_none record ({'; '.join(problems)}) — "
+              f"a 'no face present' claim is verified against the "
+              f"identity audit at pool audit, never merely declared "
+              f"(face-box mandate, post-E8 fix build)")
+
+
+def check_path_points(v, shot_id: str, props: dict, contracts: dict):
+    """props.path.points inside the unit square extended by the
+    contract-declared margin (R6-F10 validator half)."""
+    path = props.get("path")
+    if path is None:
+        return
+    margin = ((contracts.get("templates") or {}).get("MapShot") or {}) \
+        .get("path_points_margin", 0.0)
+    points = path.get("points") if isinstance(path, dict) else None
+    if not isinstance(points, list) or len(points) < 2:
+        v.add(f"{shot_id}: props.path.points must be a list of at "
+              f"least 2 [x, y] points (path-points audit, post-E8 "
+              f"fix build)")
+        return
+    lo, hi = -margin, 1 + margin
+    for i, p in enumerate(points):
+        if not (isinstance(p, (list, tuple)) and len(p) == 2 and all(
+                isinstance(c, (int, float)) and not isinstance(c, bool)
+                for c in p)):
+            v.add(f"{shot_id}: path point {i} {p!r} is not an "
+                  f"[x, y] pair of numbers (path-points audit, "
+                  f"post-E8 fix build)")
+            continue
+        if not (lo <= p[0] <= hi and lo <= p[1] <= hi):
+            v.add(f"{shot_id}: path point {i} ({p[0]}, {p[1]}) lies "
+                  f"outside the unit square extended by the "
+                  f"contract-declared margin {margin} "
+                  f"(contracts.json MapShot.path_points_margin) — "
+                  f"the route would draw off the map (path-points "
+                  f"audit, post-E8 fix build; R6-F10)")
+
 
 def check_contract_fields(v, shot: dict, sid: str, tpl: str,
                           props: dict, contracts: dict):
@@ -661,6 +846,9 @@ def main() -> int:
                 check_focal_face(v, sid, tpl, props, entry, args.assets_dir)
                 check_contract_aspect(v, sid, tpl, props, entry,
                                       contracts, args.assets_dir)
+                # Post-E8 fix build: the scoped face-box mandate
+                # for photo-subject assets (synthesis decision 5).
+                check_face_record(v, sid, asset_id, entry)
         # Root-fix build (2026-11-23), Stage A(b): every rendered
         # string is deny-listed before any render.
         check_rendered_strings(v, sid, props)
@@ -770,6 +958,9 @@ def main() -> int:
                         v.add(f"{sid}: DocPage band draw ends at {rev[1]:.2f}s after the "
                               f"band leaves at {bout:.2f}s (iteration -06)")
         elif tpl == "MapShot":
+            # Post-E8 fix build (R6-F10): path points are bounded
+            # by the unit square + the contract-declared margin.
+            check_path_points(v, sid, props, contracts)
             label = props.get("label")
             if label:
                 if len(label.get("text", "")) > L["label_max_chars"]:

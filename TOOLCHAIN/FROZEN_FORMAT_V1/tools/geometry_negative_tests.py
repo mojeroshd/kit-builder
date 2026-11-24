@@ -15,6 +15,16 @@ the layout record, without rendering.
        no proof the crop keeps it; the E7_29 class in its
        declared-focal form)
 
+Post-E8 fix build (R6-F10 geometry half):
+  GOOD MapShot path points inside
+       the unit square                -> exit 0
+  BAD  MapShot path point outside
+       the unit square (x = 1.15)     -> geometry exit 1,
+       naming the REAL bbox resolved from the points — the
+       layout record carries the path element's bbox as the
+       full frame, so the generic in-frame assertion alone
+       passes this shot; the points are the evidence
+
 Usage: python3 tools/geometry_negative_tests.py
 Exit 0 when every expectation holds.
 """
@@ -117,6 +127,36 @@ def main() -> int:
         expect("GOOD portrait focal kept in frame passes both "
                "layers", rcv == 0 and rcg == 0,
                outv[-200:] + outg[-200:])
+
+        # ---- R6-F10 geometry half: the path's real bbox ----
+        def map_shotlist(points):
+            return {"shots": [{
+                "shot_id": "T-PATH", "template": "MapShot",
+                "start": 0.0, "end": 6.0, "duration_s": 6.0,
+                "narration": {"cue_id": "C1"}, "asset_id": "A2",
+                "asset": {"file": "wide.jpg"},
+                "props": {"path": {"points": points,
+                                   "reveal": [0, 1], "out": 6.0}}}]}
+
+        p = td / "map-shotlist.json"
+        p.write_text(json.dumps(map_shotlist(
+            [[0.2, 0.8], [0.5, 0.5], [1.0, 0.0]])))
+        rg = run(["node", str(GEOMETRY), str(p),
+                  "--assets-dir", str(assets)])
+        expect("GOOD MapShot path points in the unit square "
+               "pass the geometry check (real bbox in frame)",
+               rg.returncode == 0, rg.stdout[-300:] + rg.stderr[-300:])
+
+        p.write_text(json.dumps(map_shotlist(
+            [[0.2, 0.8], [1.15, 0.4]])))
+        rg = run(["node", str(GEOMETRY), str(p),
+                  "--assets-dir", str(assets)])
+        outg = rg.stdout + rg.stderr
+        expect("BAD MapShot path point outside the unit square: "
+               "the geometry check rejects it, naming the real "
+               "bbox resolved from the points",
+               rg.returncode == 1 and "real bbox" in outg,
+               outg[-300:])
 
     print()
     if fails:
