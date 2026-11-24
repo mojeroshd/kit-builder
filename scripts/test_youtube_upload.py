@@ -1,4 +1,5 @@
 import base64
+import hashlib
 import importlib.util
 import json
 import os
@@ -440,23 +441,162 @@ class BoundaryTests(unittest.TestCase):
                            "2026-11-19", **kw)
         return state, base / "full.mp4"
 
+    # The fixture video built by build_record is b"full.mp4-bytes".
+    VIDEO_SHA256 = hashlib.sha256(b"full.mp4-bytes").hexdigest()
+
+    def valid_package(self, **overrides):
+        """A final-package record satisfying the R4-D semantics:
+        qc_status AND a content-valid QC accounting block AND a
+        deliverable hash bound to the fixture video."""
+        package = {
+            "qc_status": "QC complete on the delivered bytes (fixture).",
+            "gemini_qc_video_pass": {
+                "attempts": ["Full-render attempt 1: HTTP 503, "
+                             "0 requests consumed"],
+                "budget_accounting": "Plan 4 generate requests; used 3; "
+                                     "the video-pass attempts consumed 0.",
+                "note": "Fixture accounting block.",
+            },
+            "deliverable": {"sha256": self.VIDEO_SHA256},
+        }
+        package.update(overrides)
+        return package
+
     def test_state_record_happy_path(self):
         with tempfile.TemporaryDirectory() as tmp:
             state, video = self.build_record(
-                tmp, package={"qc_status": "PASS"})
+                tmp, package=self.valid_package())
             report = up.verify_state_record(state, video)
             self.assertEqual(report["repair_requests"], 3)
 
-    def test_state_record_qc_block_shape_accepted(self):
+    def test_state_record_qc_block_shape_rejected(self):
+        # {"attempts": 4} encoded the OLD semantics (any dict passes);
+        # under R4-D the block's contents are validated and it refuses.
+        with tempfile.TemporaryDirectory() as tmp:
+            package = self.valid_package()
+            package["gemini_qc_video_pass"] = {"attempts": 4}
+            state, video = self.build_record(tmp, package=package)
+            with self.assertRaisesRegex(up.UploadError, "attempts"):
+                up.verify_state_record(state, video)
+
+    def test_qc_block_empty_dict_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            package = self.valid_package()
+            package["gemini_qc_video_pass"] = {}
+            state, video = self.build_record(tmp, package=package)
+            with self.assertRaisesRegex(up.UploadError, "attempts"):
+                up.verify_state_record(state, video)
+
+    def test_qc_block_missing_budget_accounting_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            package = self.valid_package()
+            package["gemini_qc_video_pass"] = {
+                "attempts": ["Full-render attempt 1: HTTP 503"]}
+            state, video = self.build_record(tmp, package=package)
+            with self.assertRaisesRegex(up.UploadError,
+                                        "budget_accounting"):
+                up.verify_state_record(state, video)
+
+    def test_qc_status_without_block_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            package = self.valid_package()
+            del package["gemini_qc_video_pass"]
+            state, video = self.build_record(tmp, package=package)
+            with self.assertRaisesRegex(up.UploadError,
+                                        "no gemini_qc_video_pass"):
+                up.verify_state_record(state, video)
+
+    def test_qc_block_without_qc_status_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            package = self.valid_package()
+            del package["qc_status"]
+            state, video = self.build_record(tmp, package=package)
+            with self.assertRaisesRegex(up.UploadError, "no QC outcome"):
+                up.verify_state_record(state, video)
+
+    def test_qc_block_garbage_verdict_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            package = self.valid_package()
+            package["gemini_qc_video_pass"]["verdict"] = "ALL GOOD"
+            state, video = self.build_record(tmp, package=package)
+            with self.assertRaisesRegex(up.UploadError, "verdict"):
+                up.verify_state_record(state, video)
+
+    def test_qc_block_garbage_status_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            package = self.valid_package()
+            package["gemini_qc_video_pass"]["status"] = "ALL GOOD"
+            state, video = self.build_record(tmp, package=package)
+            with self.assertRaisesRegex(up.UploadError, "status"):
+                up.verify_state_record(state, video)
+
+    def test_qc_block_incomplete_verdict_accepted(self):
+        # E5's real disclosed state: status "error" + an annotated
+        # INCOMPLETE verdict is legitimate, not a hard reject.
+        with tempfile.TemporaryDirectory() as tmp:
+            package = self.valid_package()
+            package["gemini_qc_video_pass"]["status"] = "error"
+            package["gemini_qc_video_pass"]["verdict"] = \
+                "INCOMPLETE — provider-blocked (HTTP 503)"
+            state, video = self.build_record(tmp, package=package)
+            up.verify_state_record(state, video)
+
+    def test_e1_real_record_shape_passes(self):
+        # Fixture built on E1's REAL final-package record: its actual
+        # qc_status prose and its actual block shape
+        # {attempts, budget_accounting, note}, with deliverable.sha256
+        # bound to the fixture video.
+        real = json.loads((Path(__file__).resolve().parents[1]
+                           / "docs/ledger/task/e1-1929"
+                           / "final-package-record.json"
+                           ).read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as tmp:
+            package = {
+                "qc_status": real["qc_status"],
+                "gemini_qc_video_pass": real["gemini_qc_video_pass"],
+                "deliverable": {"sha256": self.VIDEO_SHA256},
+            }
+            state, video = self.build_record(tmp, package=package)
+            up.verify_state_record(state, video)
+
+    def test_deliverable_hash_mismatch_refused(self):
         with tempfile.TemporaryDirectory() as tmp:
             state, video = self.build_record(
-                tmp, package={"gemini_qc_video_pass": {"attempts": 4}})
+                tmp, package=self.valid_package(
+                    deliverable={"sha256": "0" * 64}))
+            with self.assertRaisesRegex(up.UploadError,
+                                        "deliverable hash"):
+                up.verify_state_record(state, video)
+
+    def test_deliverable_hash_absent_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            package = self.valid_package()
+            del package["deliverable"]
+            state, video = self.build_record(tmp, package=package)
+            with self.assertRaisesRegex(up.UploadError,
+                                        "no deliverable"):
+                up.verify_state_record(state, video)
+
+    def test_uploaded_artifact_generation_accepted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            package = self.valid_package()
+            del package["deliverable"]
+            package["uploaded_artifact"] = {"sha256": self.VIDEO_SHA256}
+            state, video = self.build_record(tmp, package=package)
+            up.verify_state_record(state, video)
+
+    def test_video_file_sha256_generation_accepted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            package = self.valid_package()
+            del package["deliverable"]
+            package["video"] = {"file_sha256": self.VIDEO_SHA256}
+            state, video = self.build_record(tmp, package=package)
             up.verify_state_record(state, video)
 
     def test_video_hash_mismatch_refused(self):
         with tempfile.TemporaryDirectory() as tmp:
             state, video = self.build_record(
-                tmp, package={"qc_status": "PASS"})
+                tmp, package=self.valid_package())
             other = Path(tmp) / "other.mp4"
             other.write_bytes(b"different bytes")
             with self.assertRaisesRegex(up.UploadError, "does not match"):
@@ -471,25 +611,40 @@ class BoundaryTests(unittest.TestCase):
     def test_rights_case_review_blocks(self):
         with tempfile.TemporaryDirectory() as tmp:
             state, video = self.build_record(
-                tmp, package={"qc_status": "PASS", "assets": [
+                tmp, package=self.valid_package(assets=[
                     {"name": "photo.jpg",
-                     "rights_status": "case_review_required"}]})
+                     "rights_status": "case_review_required"}]))
             with self.assertRaisesRegex(up.UploadError,
                                         "case_review_required"):
                 up.verify_state_record(state, video)
 
+    def test_asset_without_rights_status_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            state, video = self.build_record(
+                tmp, package=self.valid_package(assets=[
+                    {"name": "photo.jpg"}]))
+            with self.assertRaisesRegex(up.UploadError, "rights_status"):
+                up.verify_state_record(state, video)
+
+    def test_asset_with_ok_rights_passes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            state, video = self.build_record(
+                tmp, package=self.valid_package(assets=[
+                    {"name": "photo.jpg", "rights_status": "PD"}]))
+            up.verify_state_record(state, video)
+
     def test_high_repair_count_needs_note(self):
         with tempfile.TemporaryDirectory() as tmp:
             state, video = self.build_record(
-                tmp, repairs=12, package={"qc_status": "PASS"})
+                tmp, repairs=12, package=self.valid_package())
             with self.assertRaisesRegex(up.UploadError, "repair_note"):
                 up.verify_state_record(state, video)
         with tempfile.TemporaryDirectory() as tmp:
             state, video = self.build_record(
                 tmp, repairs=12,
-                package={"qc_status": "PASS",
-                         "repair_note": "12 whole-piece regenerations, "
-                                        "each logged with proof in voice.md"})
+                package=self.valid_package(
+                    repair_note="12 whole-piece regenerations, "
+                                "each logged with proof in voice.md"))
             up.verify_state_record(state, video)
 
     # -- caption read-back ---------------------------------------------
