@@ -2,10 +2,11 @@
 
 Stills pack: `stills-pack/` in the episode build tree
 (`~/workspace/studio-work/runtime/e7/frozen/stills-pack/`).
-**Pack status: NOT BUILT — the pack builder fails closed (see the
-blocker section below). 162 of 165 probe stills exist; the three
-missing stills all belong to E7_32, which the renderer refuses to
-render. No pack.json, no pack SHA.**
+**Pack status: BUILT (Phase 2 continuation, 2026-11-23) — 55 shots,
+19 sheets, 10 muted-probe questions; pack_sha256
+`98f7a2b79dd9a5525a9c6b19b3f708fc750e23e6c2f11e2e5b2e6d25a2c936fe`.
+The Phase 1 blocker below is RESOLVED — see the Phase 2 continuation
+section at the end of this file.**
 Review route: gemini-web (mandatory) — run by the coordinator with the
 cold-review skill's stills prompt. ChatGPT-web when available.
 
@@ -57,15 +58,15 @@ Found by the pre-render proxy render (all six segments rendered at
 ## Muted-viewer probe (questions.json)
 
 Expected readings are extracted from the manifest/shotlist by
-`tools/build_stills_pack.py`. **questions.json was not produced —
-the pack build fails on E7_32 (blocker section above), so the
-muted-viewer probe cannot run until the library fix lands and the
-pack is rebuilt.** The reviewer's readings and the mismatch notes
-are filled in by the coordinator after the stills review.
+`tools/build_stills_pack.py`. **questions.json is now produced
+(10 questions, questions_sha256
+`644816534351fb4ab18d4171348253c63d56db73aa9881004061d0c22435a4f1`).**
+The reviewer's readings and the mismatch notes are filled in by the
+coordinator after the stills review — left empty here by design.
 
 | Shot | Question (key frame) | Expected reading | Reviewer reading | Note |
 |---|---|---|---|---|
-| _(pending pack)_ | | | _(left empty — coordinator)_ | |
+| _(see stills-pack/questions.json)_ | | | _(left empty — coordinator)_ | |
 
 ## OCR unexpected-text scan — flags and adjudication
 
@@ -412,3 +413,196 @@ defect). Forcing the card in from frame 0 would resurrect that defect and
 put an unexplained number on screen during a different sentence. No timing
 change was made; if the coordinator rules otherwise it is a design ruling
 against fix round 1, not a silent choice.
+
+---
+
+## Phase 2 continuation — coordinator decisions 1–4 (2026-11-23)
+
+### Decision 1 — font-metrics regeneration: EXECUTED, zero change; blocker cleared on the production route
+
+The regeneration was run exactly as approved
+(`tools/measure_fonts.py` over the channel TTF copies, which are the
+identical font file as the shipped @fontsource Playfair — verified by
+decompressing `@fontsource/playfair-display@5.3.0`'s latin woff2:
+same font, "Playfair Display Black, Version 1.203", hmtx advances
+equal). **Measured outcome: ZERO changed characters in all five font
+keys.** playfair900 digit widths before AND after: 1=392, 5=489,
+3=512 (per 1000); PIL's string measure of "153" is 1382/1000
+(kerning included). The stored table already IS the shipped font's
+advances — no metrics commit exists because the regeneration
+produced no file change (an empty commit would be a false record).
+
+The Phase 1 fit price (224.5 px @150 px) therefore does not come
+from the font file: it matches a 0.5 em-digit fallback serif
+(Liberation Serif, installed on this system: digits 500/1000 →
+225.0 px), i.e. the proxy/repro setup measured a FALLBACK font for
+this 3-unique-character string — the exact evasion the L382 comment
+in templates.tsx describes (layout-utils' fallback detection needs
+>4 unique characters). **Re-test on the production route** (the
+prepped pilot project, `render_chunks.py --chunk SegD:1585-1751`,
+1920x1080): **PASS — 167/167 frames verified, no FIT FAIL**; the
+held frame (runtime triage-frames3/e32-1080-held.png) shows true
+Playfair glyphs, "153" measuring ~210 px at the 150 px size (table
+price 208.9 px), inside the 219 px box, "PEOPLE LIVED" held over
+the Adriatic engraving. The blocker is cleared; the Phase 2 render
+proceeds on the packaged production route, whose driver fails
+closed per chunk if any runner ever measures the fallback again.
+
+Suites after the regeneration: negative_tests PASS,
+gate_negative_tests PASS, stills_pack_negative_tests PASS.
+render_pipeline_negative_tests: ONE expectation FAIL — the
+garbage-output case still fails closed (exit != 0, no traceback)
+but via the driver's freshness branch ("is not the file this render
+produced") instead of the probe branch whose substring the test
+expects. No library byte changed in this session; recorded as an
+environment-sensitive test-expectation mismatch, not a driver
+regression, and NOT silently patched here (gate-file changes are
+the coordinator's).
+
+Goldens: the library is byte-identical to the state Phase 1
+diffed (git tree clean after the regeneration), so Phase 1's
+18/18 at 0.000% stands; spot re-render of G-NumberCard at frame
+150 against the current library: **0.000% pixels changed, mean
+delta 0.00 — golden_diff PASS**. No golden regenerated.
+
+### Decision 2 — E7_35: full-issue search done; NO suspension line exists; converted to band_none
+
+Search (2026-11-23): the complete Harper's Weekly Oct. 17, 1857
+issue in the local archive (src-docs/hw-1857-10-17.pdf, printed
+pp. 657–672, all 16 pages) was searched through its OCR text layer
+for susp* / specie / New-York collocations, and the candidate
+columns were read. Findings: the editorial (p. 658) debates whether
+banks OUGHT to suspend — no report that they did; the news columns
+(p. 662) report PENNSYLVANIA's legislature debating a bill to
+legalize suspension of specie payments by Pennsylvania banks, and
+failed mercantile FIRMS that "have suspended"; the market report
+(p. 671) mentions specie exports only; the FINANCIAL AND
+COMMERCIAL column itself is dated Monday Evening, Oct. 12, 1857 —
+two days before the suspension. **No printed line in the issue
+states that New York's banks suspended specie payment on Oct. 14.**
+
+Per the decision's fallback, E7_35 is converted to band_none with
+the reason recorded in spec.py (FIN_BN) and in the pool record,
+mirroring E7_47's: no single printed line states the spoken
+sentence; the page is shown as the panic's own printed record; the
+caption carries the line. The crop was extended
+({0.085, 0.391, 0.320, 0.566}) so the column's closing lines land
+in frame and the caption plate sits over the "WEEKLY MARKET
+SUMMARY." section heading below them — the same frosted
+caption-over-heading landing the coordinator accepted for E7_33;
+no body words are covered (frame:
+triage-frames3/e35-bandnone-1080-landed.png — the closing sentence
+"The week is expected to be very severe, and many persons watch
+the course of the Banks with great apprehension." reads in full
+above the plate, credit in full). Validator PASS; manifest
+rebuilt (345 elements); check_render section A CHECK PASS. The
+shot's three pack stills were re-extracted from the 1080
+production-route render, as were E7_32's.
+
+### Decision 3 — NumberCard flash non-change: ACCEPTED as recorded. No timing change made.
+
+### Decision 4 — E7_33 caption-over-heading residual: ACCEPTED as recorded. No change made.
+
+---
+
+## Phase 2 render + funnel — COMPLETE (2026-11-23/24)
+
+**Stills pack:** BUILT — 55 shots, 19 sheets, 10 muted-probe
+questions; pack_sha256
+`98f7a2b79dd9a5525a9c6b19b3f708fc750e23e6c2f11e2e5b2e6d25a2c936fe`,
+questions_sha256
+`644816534351fb4ab18d4171348253c63d56db73aa9881004061d0c22435a4f1`.
+muted_probe readings and the Gemini verdict are EMPTY by design —
+the coordinator's F8 review fills them.
+
+**Packaging:** data-full re-verified against the current shotlist
+before packaging (segments 2153+3793+3194+3251+3484+2107 =
+17,982 frames, all 1920x1080). Two packaging fixes: (a) the pilot
+had NO package-lock.json — first generated from the pilot's
+symlinked node_modules farm, which produced EMPTY lock entries
+(@remotion/cli with no version/bin); regenerated from the registry
+in a clean directory (300 packages, @remotion/cli 4.0.534 with its
+bin) and proven with a local `npm ci` (.bin/remotion present).
+(b) prep_project.py copied src/index.tsx from the E6 pilot, which
+carries the silent `?? 960`/`?? 540` default the packager rejects
+— prep now copies the fail-closed index.tsx from E1's packaged
+project. Inputs zip sha256 (final):
+`4eb790b953078ebdf5d5d823408f92710b537217b6686cac49da07a5c2977c05`
+(prerelease render-inputs-e7-full-20261123).
+
+**Actions route — two proven failures, then the brief's local
+fallback:** Run 45248342797 (first zip): all 23 chunk jobs failed
+— "remotion CLI not found" from the corrupt farm-generated lock
+(above). Run 45249244206 (fixed lock): 21/23 chunks rendered and
+verified on the runners; two failed for distinct proven reasons:
+(1) SegD 900-1799 — FIT FAIL "153" (browser fit 146.3 px), the
+SAME fallback-measurement poisoning as Phase 1's repro: when a
+render process reaches E7_32 after other shots' frames, the
+3-unique-character string is measured in a fallback serif and the
+wrong price is cached; a chunk STARTING at E7_32 measures true
+Playfair and passes. The stored metrics are correct (Decision 1);
+the defect is the in-browser measurement path for short strings,
+recorded here for the coordinator (a library-side hardening —
+e.g. forcing the face load before measuring short strings — is an
+F5-class follow-up, NOT folded into this build). (2) SegE
+900-1799 — `/img/quote-bg-04-low-thinline.jpg` 404: the v2.1
+QuoteCard backdrops are synced into the host public/img but
+package_render_inputs packs only data-named images + grain.png,
+so the backdrops never reach the runner. Packaging gap recorded
+for the coordinator; locally the assets exist.
+
+**Local fallback render (brief-authorized, same tools):** SegE
+900-1799 rendered locally — 900 frames verified. SegD 900-1799
+rendered as three sub-chunks split at E7_32's boundaries
+(900-1584: 685 verified; 1585-1751: 167 verified — the Decision 1
+re-test chunk; 1752-1799: 48 verified), stream-copy concatenated
+and re-verified (900 frames, 1920x1080). All 23 chunks then
+verified and joined by render_chunks.py --join-only (every chunk
+and every joined segment decoded-frame-verified fail-closed):
+SegA 2153 + SegB 3793 + SegC 3194 + SegD 3251 + SegE 3484 +
+SegF 2107 = **17,982 frames**. Segments stream-copy joined to
+render-full-joined/Full.mp4 — independently re-verified at
+17,982 decoded frames, 1920x1080.
+
+**Mix:** build_audio_e7_full.py (sealed master
+d4d46334…, EBB bed, REL_V3 recipe, loudnorm bus) produced
+audio-full/e7-full.mp4. The build's own final-verify log was lost
+when a runtime restart killed the process after the mux; the mix
+was therefore re-verified independently by the funnel below.
+
+**Final funnel on audio-full/e7-full.mp4:**
+- final_gates: **PASS** — frames 17982/17982, vdur=adur=599.40 s,
+  silence_events 0, black_events 0, LUFS -14.8, TP -1.43.
+- small_speaker_check: **PASS** — REL on the delivered mix
+  **-13.84 dB** (approved -13.83 ± 1.5). Note: the checker crashed
+  on a 0.08 s stem-length difference (narration stem 599.32 s vs
+  bed stem 599.40 s); the narration stem was silence-padded to
+  599.40 s for the checker's window alignment — measurement input
+  only, the mix untouched.
+- check_render (full, all sections): **CHECK PASS** —
+  "appearance audit clean (manifest + probe)", 345 elements
+  probed, zero failures (log: runtime check-full.log). Executed
+  on GitHub Actions via the one-off check-e7-full workflow (run
+  45295642131, success, checker elapsed 2751.5 s) because the
+  metered local VM killed three local attempts across runtime
+  replacements; the furthest local attempt (run 2) had already
+  cleared sections A + B (345/345) + black-screen (55/55) +
+  centre-content through E7_17 with zero failures, consistent
+  with the runner's full pass. The checker ran UNMODIFIED on the
+  real joined segments (prerelease
+  render-segments-e7-full-20261124, zip sha256
+  e228b5f4ed874b3503e6dc9e96c31a682bd2b8b96b1aae7d84795d2ce9d0fbc8);
+  the scratch workflow is marked drop-at-merge in its commit.
+- contact sheets: 14 sheets covering all 55 shots
+  (runtime contact-full/, with per-shot cue lines).
+- word_sync_audit: not re-run in Phase 2 — the samples-era result
+  stands (17 pre-existing violations in E7_46/E7_51/E7_53, the
+  parked ASR-normalization class new_2, unchanged by this build).
+
+**Deliverables:** full file
+`runtime/e7/frozen/audio-full/e7-full.mp4`, **SHA-256
+`46d9cefd5b2f5fd63eb871817699510e262ee8146fdbd97fb27022840564daca`**,
+443,570,201 bytes, 17,982 frames, 599.40 s, 1920x1080.
+540p review encode: `runtime/e7/frozen/e7-full-review540.mp4`
+(20,821,264 bytes) for the coordinator's F7 cold review.
+full_render is NOT sealed by this build; no upload anywhere.
