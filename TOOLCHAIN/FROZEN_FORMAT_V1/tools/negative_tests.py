@@ -840,6 +840,112 @@ def main() -> int:
         if not ok:
             fails.append(f"QuoteCard backdrop missing from manifest: {detail}")
 
+        # ---- post-E8 fix build (2026-11-24), workstream A1:
+        # rendered string = measured string (shora decision 4) +
+        # per-element plates (plate trilogy part 1) ----
+        # BAD (R8-F4 audit PoC): a real card re-anchored through an
+        # absurd intermediate — the renderer would draw
+        # "$999,999,999,999" mid-count in a box measured for
+        # "$1,000,000". Every layer passed this before the fix;
+        # layout must now fail it on the worst-case fit.
+        poc = {"shots": [{"shot_id": "A1-POC", "template": "NumberCard",
+                          "start": 0.0, "end": 12.0, "duration_s": 12.0,
+                          "narration": {"cue_id": "C01"},
+                          "asset": {"file": "a1.jpg"},
+                          "props": {"value": {"text": "$1,000,000", "count": True,
+                                              "anchors": [{"value": 0, "at": 0.5},
+                                                          {"value": 999999999999, "at": 2.2},
+                                                          {"value": 1000000, "at": 8.0}],
+                                              "out": 11.5},
+                                    "label": {"text": "CAPITAL OF THE BANK",
+                                              "reveal": [0.5, 1.2], "out": 11.5}}}]}
+        rc, out = run_manifest(poc)
+        ok = rc == 1 and "worst-case fit" in out
+        print(f"BAD R8-F4 PoC anchors (999,999,999,999 intermediate): layout/manifest exit {rc}, "
+              f"rule named: {'worst-case fit' in out} (want 1 + rule)")
+        if not ok:
+            fails.append(f"R8-F4 PoC not rejected by layout:\n{out}")
+
+        # BAD (R5-#18): a chart valueText the shared formatter
+        # cannot reproduce from its value — bar value 9 declared
+        # as "$999".
+        props_vt = copy.deepcopy(GOOD_PROPS)
+        props_vt["BarChart"]["chart"]["bars"][0]["valueText"] = "$999"
+        rc, out = run_manifest(build_shotlist(props_vt))
+        ok = rc == 1 and "value↔valueText" in out
+        print(f"BAD chart valueText $999 for value 9: layout/manifest exit {rc}, "
+              f"rule named: {'value↔valueText' in out} (want 1 + rule)")
+        if not ok:
+            fails.append(f"value↔valueText mismatch not rejected by layout:\n{out}")
+
+        # GOOD: E8's real anchored cards, verbatim from the sealed
+        # E8 packet (docs/ledger/task/e8-panic-1792 / frozen
+        # shotlist) — 2-anchor cards whose widest drawn string is
+        # the final text. Layout must accept both.
+        def e8_card(shot_id, dur, fname, credit, value, label, extra=None):
+            props = {"value": value, "label": label}
+            if extra:
+                props.update(extra)
+            return {"shot_id": shot_id, "template": "NumberCard",
+                    "start": 0.0, "end": dur, "duration_s": dur,
+                    "narration": {"cue_id": "C01"},
+                    "asset": {"file": fname}, "credit": credit, "props": props}
+
+        e8_cards = {"shots": [
+            e8_card("E8_11", 9.367, "washington.jpg",
+                    "George Washington, by Gilbert Stuart, 1796",
+                    {"text": "$10,000,000", "count": True,
+                     "anchors": [{"at": 2.857, "value": 0}, {"at": 5.937, "value": 10000000}],
+                     "out": 9.367},
+                    {"text": "CAPITAL OF THE BANK OF THE UNITED STATES",
+                     "reveal": [2.857, 3.557], "out": 9.367},
+                    {"focal": {"x": 0.49, "y": 0.39},
+                     "camera": {"scaleFrom": 1.02, "scaleTo": 1.16, "txFrom": -1.2, "txTo": 1.2}}),
+            e8_card("E8_16", 7.2, "gaz-0324-p1.jpg",
+                    "Gazette of the United States — March 24, 1792",
+                    {"text": "$280", "count": True,
+                     "anchors": [{"at": 1.75, "value": 0}, {"at": 4.33, "value": 280}],
+                     "out": 7.2},
+                    {"text": "BID UP FROM $25", "reveal": [1.75, 2.45], "out": 7.2},
+                    {"focal": {"x": 0.5, "y": 0.4}}),
+        ]}
+        rc, out = run_manifest(e8_cards)
+        print(f"GOOD E8 real anchored NumberCards (E8_11, E8_16): layout/manifest exit {rc} (want 0)")
+        if rc != 0:
+            fails.append(f"E8 real anchored cards rejected by layout:\n{out}")
+
+        # GOOD: a staggered NumberCard (the E8_09 shape — label at
+        # 0.3 s, number minutes later in narration terms) must now
+        # carry SEPARATE per-element plates with distinct onsets:
+        # the label plate enters with the label, the value plate
+        # with the value, and neither is the old union slab.
+        staggered = {"shots": [
+            e8_card("A1-STAG", 7.2, "gaz-0324-p1.jpg",
+                    "Gazette of the United States — March 24, 1792",
+                    {"text": "$280", "count": True,
+                     "anchors": [{"at": 1.75, "value": 0}, {"at": 4.33, "value": 280}],
+                     "out": 7.2},
+                    {"text": "BID UP FROM $25", "reveal": [0.3, 1.0], "out": 7.2},
+                    {"focal": {"x": 0.5, "y": 0.4}}),
+        ]}
+        rc, out = run_manifest(staggered)
+        ok = rc == 0
+        detail = out
+        if ok:
+            man_s = json.loads((td / "manifest.json").read_text())
+            els = {e["id"]: e for e in man_s["shots"][0]["elements"]}
+            vp = els.get("A1-STAG:value-plate")
+            lp = els.get("A1-STAG:value-label-plate")
+            ok = (vp is not None and lp is not None
+                  and lp["frames"]["from"] < vp["frames"]["from"]
+                  and 0 <= els["A1-STAG:value"]["frames"]["from"] - vp["frames"]["from"] <= 5
+                  and 0 <= els["A1-STAG:value-label"]["frames"]["from"] - lp["frames"]["from"] <= 5)
+            detail = (f"value-plate from={vp and vp['frames']['from']}, "
+                      f"label-plate from={lp and lp['frames']['from']}")
+        print(f"GOOD staggered NumberCard: per-element plates with distinct onsets: {ok} ({detail})")
+        if not ok:
+            fails.append(f"staggered NumberCard plates wrong: {detail}")
+
     if fails:
         print(f"\nNEGATIVE TESTS FAIL ({len(fails)}):")
         for f in fails:
