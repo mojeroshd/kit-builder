@@ -25,6 +25,111 @@
       "sealed_on": "2026-11-23",
       "sha256": "6f554e4c299105f976d8fb7acef4ad613e8a995d5c49f5cb00e0631c7bde6eaf"
     },
+    "full_render": {
+      "artifact": "full-render-record.json",
+      "attestations": [
+        {
+          "rule": "F1",
+          "status": "done"
+        },
+        {
+          "rule": "F2",
+          "status": "done"
+        },
+        {
+          "rule": "F3",
+          "status": "done"
+        },
+        {
+          "rule": "F4",
+          "status": "done"
+        },
+        {
+          "rule": "F5",
+          "status": "done"
+        },
+        {
+          "rule": "F6",
+          "status": "done"
+        }
+      ],
+      "byte_source": {
+        "asset": "e7-full.mp4",
+        "repo": "mojeroshd/Studio",
+        "tag": "test-e7-full-candidate-20261124-01"
+      },
+      "cold_review": {
+        "file_sha256": "793b88bbd75850a72875c7b0bedbdf5ea4bd90a20043966d09690664b7b1a6e9",
+        "routes": [
+          "gemini-web",
+          "chatgpt-web"
+        ],
+        "triage_ref": "docs/ledger/task/e7-central-america/cold-review-triage-full.md",
+        "triage_sha256": "c32c9def32c1d6a1282c775c4279404c302a18ed5f0b140c9f4286f05ce59aa1"
+      },
+      "date": "2026-11-24",
+      "prev_digest": "59ba39c07e39d66b667830b36c63b520d76412983e037f6015c936a9623d6325",
+      "recorded_by": "Agent (coordinator)",
+      "sealed_on": "2026-11-24",
+      "sha256": "657b5122e14e82be498231d4977d68607afcb6884a153ede7ac1471664a4298f",
+      "stills_review": {
+        "muted_probe": {
+          "questions": 10,
+          "results": [
+            {
+              "qid": "Q-E7_02",
+              "verdict": "match"
+            },
+            {
+              "note": "Sheet-scale reading was a mid-count probe frame ('37'); the held final frame at full size reads 425 / OF 578 ABOARD — verified on the 1920x1080 key still; counts roll continuously through spoken anchors by design.",
+              "qid": "Q-E7_04",
+              "verdict": "mismatch"
+            },
+            {
+              "qid": "Q-E7_13",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E7_16",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E7_18",
+              "verdict": "match"
+            },
+            {
+              "note": "Sheet-scale reading was a mid-count probe frame ('28'); the held final frame at full size reads 153 / PEOPLE LIVED — verified on the 1920x1080 key still.",
+              "qid": "Q-E7_32",
+              "verdict": "mismatch"
+            },
+            {
+              "qid": "Q-E7_34",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E7_44",
+              "verdict": "match"
+            },
+            {
+              "note": "questions.json recorded an EMPTY expected for the ShareDonut (pack-tool extraction gap, logged for the library hardening list); the reading — THE 1996 SETTLEMENT, THE INSURERS 8%, DISCOVERY TEAM 92%, centre 100% OF LOCATED GOLD — matches the manifest and was verified at full size.",
+              "qid": "Q-E7_48",
+              "verdict": "mismatch"
+            },
+            {
+              "qid": "Q-E7_49",
+              "verdict": "match"
+            }
+          ]
+        },
+        "pack_ref": "docs/ledger/task/e7-central-america/stills-pack.json",
+        "pack_sha256": "432f53e653556413e2f97292c026db4cf1d260584c2109350fadb50280f6c214",
+        "routes": [
+          "gemini-web"
+        ],
+        "triage_ref": "docs/ledger/task/e7-central-america/stills-triage.md",
+        "triage_sha256": "4e2a1df4efbcb9b1a7369a382f226e057a0f2fe6960042ae74daacfa1c619e56"
+      }
+    },
     "scene_sample": {
       "artifact": "scene-sample-record.json",
       "attestations": [
@@ -214,5 +319,5 @@
       "sha256": "ca9ccf67997631101f04df89699ebfd69a628fa3cd1278640d958bb6e385ef68"
     }
   },
-  "state_sha256": "150623dc45242fdd9fbbd8545b4dce9fe16ee60422cf11edbec1a2c741068212"
+  "state_sha256": "434cbe5be8547b3cb0d69ca4e9fca20e43e8b697b2f011a989fbf118f3bd5e64"
 }

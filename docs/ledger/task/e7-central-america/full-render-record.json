@@ -155,5 +155,13 @@
   },
   "stills_pack_sha256": "432f53e653556413e2f97292c026db4cf1d260584c2109350fadb50280f6c214",
   "review540": "e7-full-review540.mp4 regenerated from the new full file (960x540, libx264 CRF 30, AAC 96k)"
+ },
+ "deliverable": {
+  "file": "e7-full.mp4",
+  "sha256": "793b88bbd75850a72875c7b0bedbdf5ea4bd90a20043966d09690664b7b1a6e9",
+  "bytes": 442575316,
+  "frames": 17982,
+  "duration_s": 599.4,
+  "note": "F8-fixed build (see f8_fix block); supersedes the Phase 2 file 46d9cefd... Audio stream byte-identical to the Phase 2 file."
  }
 }
