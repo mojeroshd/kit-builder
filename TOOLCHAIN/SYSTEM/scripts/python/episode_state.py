@@ -136,12 +136,39 @@ verify time: every verbatim quotation in the narration must
 appear in the packet's source-side corpus (sources/, transcripts/,
 source-map.md, the claim ledger, the research brief — never the
 review sheet or the comparison, which quote the script itself).
+
+Date governance (شورا decision, 2026-11-24; audit rounds 5–8,
+R5-#12/#29): rule applicability keys to an entry's FIRST seal —
+the moment the entry was first recorded. Entries sealed by the
+current tooling store ``sealed_on`` as a full UTC timestamp at
+first recording; re-recording a stage preserves the original
+value, so a re-seal never moves an entry's governance date. The
+declared ``date`` is a data field checked against the seal: a
+declared date more than 24 hours earlier than the first seal is
+refused at record and verify time unless the entry names an
+exceptions-register row recording the backfill
+(``backfill_register``). Where the record lives in a git
+repository, the claimed seal is cross-checked against the commit
+time that introduced it (pickaxe on the seal string); a
+disagreement over 24 hours fails loudly. Where git is
+unavailable, or the seal never entered git history (an
+uncommitted or exported packet), the cross-check is skipped
+silently — the gate also runs on exported packets with no .git.
+Grandfathering: entries first sealed before the governance
+cutoff (every E1–E8 entry; their seals are date-only, written by
+the pre-governance tooling) keep the practice of their declared
+date — applicability for them is keyed to ``date`` exactly as
+before, so no sealed record changes meaning. The new-governance
+checks (the na restriction, the D6 machine rule, the V1 journal
+binding, the backfill refusal) bind only entries governed by a
+first seal on or after the cutoff under the current tooling.
 """
 import re
 import hashlib
 import json
 import os
-from datetime import date
+import subprocess
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 SCHEMA = 'timeledger.episode-state.v1'
@@ -187,6 +214,41 @@ MACHINE_RULE_EFFECTIVE_DATES = {('voice', 'V1'): '2026-11-21'}
 # examples of the old practice.
 NA_FORBIDDEN_RULES = frozenset({'D6', 'D12'})
 NA_FORBIDDEN_FROM = '2026-11-23'
+# Date governance (شورا decision, 2026-11-24): applicability of
+# the post-E8 rules keys to an entry's FIRST seal. Entries first
+# sealed before this date (all of E1–E8) are grandfathered under
+# the practice of their declared date. A date-only sealed_on at
+# exactly the cutoff is a legacy seal (written by the
+# pre-governance tooling on its last day) and is grandfathered
+# too; a full-timestamp seal at the cutoff is governed.
+GOVERNANCE_CUTOFF = '2026-11-24'
+# A declared date more than this far before the first seal is a
+# backfill and needs a register row (شورا decision, 2026-11-24).
+BACKFILL_TOLERANCE = timedelta(hours=24)
+# The na restriction (شورا decision, 2026-11-24; R5-#6): for
+# governed entries, 'na' is invalid for rules whose subject
+# cannot be inapplicable — X1–X6 and P1–P7, the non-exemptible
+# list whose source of truth is docs/STAGE_RULES.md (the
+# enforcement notes name exactly these ranges; the drift test in
+# scripts/test_episode_state.py parses that text and fails if
+# this inventory drifts from it). For every other attestation
+# rule, a governed 'na' must name an exceptions-register row in
+# the attestation's 'register' field, like a waiver.
+NA_NEVER_RULES = frozenset(
+    {'X1', 'X2', 'X3', 'X4', 'X5', 'X6',
+     'P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7'})
+# D6 machine rule (شورا decision, 2026-11-24; R5-#8): from the
+# governance cutoff, D6 leaves the scene_sample attestation set
+# and is read from the preflight window-gate results bound into
+# the stage record's artifact chain. Pre-cutoff entries keep D6
+# as an attestation (the D12-na grandfather pattern).
+D6_MACHINE_FROM = GOVERNANCE_CUTOFF
+# V1 journal binding (شورا decision, 2026-11-24; R3-(c)/R4-G/
+# R5-#1+#2): governed voice entries bind checks.tts_journal
+# {artifact, sha256} to the TTS adapter's machine-written
+# journal (tts-journal.jsonl) and the gate validates the
+# journal's contents against the recorded counts.
+TTS_JOURNAL_FROM = GOVERNANCE_CUTOFF
 # Text-lock entries dated on or after this date must bind their
 # evidence files (review sheet + claim ledger) by hash.
 EVIDENCE_FROM = '2026-11-23'
@@ -209,7 +271,12 @@ STILLS_REVIEW_RULES = {'scene_sample': 'D14', 'full_render': 'F8'}
 STILLS_REVIEW_ROUTE = 'gemini-web'
 STILLS_PROBE_VERDICTS = ('match', 'mismatch')
 # Machine-checked hard rules per stage (docs/STAGE_RULES.md ids).
-MACHINE_RULES = {'voice': ('V1',), 'scene_sample': ('D13', 'D14'),
+# D6 joined scene_sample's machine set in the post-E8 fix build
+# (شورا decision, 2026-11-24): it binds governed entries only;
+# pre-cutoff entries keep D6 as an attestation (see
+# _d6_machine_errors and the attestation assembly in
+# stage_rule_errors).
+MACHINE_RULES = {'voice': ('V1',), 'scene_sample': ('D6', 'D13', 'D14'),
                  'full_render': ('F7', 'F8')}
 # Attested hard rules per stage: every other hard rule of the stage.
 # This table mirrors docs/STAGE_RULES.md exactly; the episode-state
@@ -219,7 +286,7 @@ ATTESTATION_RULES = {
     'comparison': ('M1', 'M2', 'M3'),
     'text_lock': ('X1', 'X2', 'X3', 'X4', 'X5', 'X6'),
     'voice': ('V2', 'V3', 'V4', 'V5', 'V6', 'V7'),
-    'scene_sample': ('D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'D8',
+    'scene_sample': ('D1', 'D2', 'D3', 'D4', 'D5', 'D7', 'D8',
                      'D9', 'D10', 'D11', 'D12'),
     'full_render': ('F1', 'F2', 'F3', 'F4', 'F5', 'F6'),
     'final_package': ('P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7'),
@@ -228,7 +295,15 @@ ATTESTATION_RULES = {
 # records: a rule listed here binds only stage entries recorded on
 # or after its adoption date (judged on the entry's own date, like
 # waivers). A rule absent here binds every rules-bound entry.
-RULE_EFFECTIVE_DATES = {('text_lock', 'X6'): '2026-11-22'}
+RULE_EFFECTIVE_DATES = {('text_lock', 'X6'): '2026-11-22',
+                        # D6-as-attestation binds only entries
+                        # dated on or after the stage-rules
+                        # checklist's own adoption (2026-11-20):
+                        # an entry dated earlier predates the
+                        # checklist entirely. (For governed
+                        # entries D6 is a machine rule instead —
+                        # see _d6_machine_errors.)
+                        ('scene_sample', 'D6'): '2026-11-20'}
 
 
 def _rule_binds(stage, rule, entry_date):
@@ -425,6 +500,192 @@ def _parse_date(value):
         return None
 
 
+def _first_seal(entry):
+    """An entry's first-seal moment, or None.
+
+    Returns (moment, is_timestamp): ``sealed_on`` written by the
+    current tooling is a full UTC timestamp; legacy seals are
+    date-only and read as midnight at the start of that date.
+    An unparseable seal yields (None, False) — callers fail
+    closed where the seal governs.
+    """
+    raw = entry.get('sealed_on') if isinstance(entry, dict) else None
+    if not isinstance(raw, str) or not raw.strip():
+        return None, False
+    text = raw.strip()
+    try:
+        moment = datetime.fromisoformat(text.replace('Z', '+00:00'))
+    except ValueError:
+        return None, False
+    if moment.tzinfo is None:
+        moment = moment.replace(tzinfo=timezone.utc)
+    return moment, ('T' in text)
+
+
+def _applicability_date(entry):
+    """The date rule applicability keys to for `entry`.
+
+    Governed entries (first seal on/after GOVERNANCE_CUTOFF
+    under the current tooling) key to their first seal;
+    grandfathered entries keep the practice of their declared
+    date, falling back to the seal date when no declared date
+    parses (شورا decision, 2026-11-24).
+    """
+    moment, is_timestamp = _first_seal(entry)
+    if moment is not None and _is_governed(entry):
+        return moment.date()
+    declared = _parse_date(entry.get('date'))
+    if declared is not None:
+        return declared
+    return moment.date() if moment is not None else None
+
+
+def _is_governed(entry):
+    """Whether the post-E8 governance rules bind `entry`.
+
+    True when the entry's first seal is on/after
+    GOVERNANCE_CUTOFF under the current tooling (a full
+    timestamp), or the seal/declared date is after the cutoff.
+    A date-only seal exactly at the cutoff is a legacy seal and
+    is grandfathered; an entry with no parseable seal and no
+    declared date cannot prove it predates governance, so it is
+    governed (fail closed).
+    """
+    moment, is_timestamp = _first_seal(entry)
+    cutoff = _parse_date(GOVERNANCE_CUTOFF)
+    if moment is not None:
+        if moment.date() > cutoff:
+            return True
+        if moment.date() == cutoff:
+            return is_timestamp
+        return False
+    declared = _parse_date(entry.get('date'))
+    if declared is not None:
+        return declared > cutoff
+    return True
+
+
+def _backfill_errors(stage, entry, record_path=None):
+    """The declared-date-vs-first-seal check (governed entries).
+
+    A declared date more than 24 hours earlier than the first
+    seal is a backfill: refused unless the entry names an
+    exceptions-register row recording it in
+    ``backfill_register`` (the row must exist and be unexpired
+    on the seal date). Grandfathered entries are untouched.
+    """
+    if not _is_governed(entry):
+        return []
+    moment, _ts = _first_seal(entry)
+    declared = _parse_date(entry.get('date'))
+    if moment is None or declared is None:
+        return []
+    # The declared date is a day, not an instant: measure from
+    # the END of that day, so a declared date one day before the
+    # seal is always inside the tolerance and two days before is
+    # always a backfill.
+    declared_moment = datetime(declared.year, declared.month,
+                               declared.day, tzinfo=timezone.utc) \
+        + timedelta(hours=24)
+    if moment - declared_moment <= BACKFILL_TOLERANCE:
+        return []
+    wid = entry.get('backfill_register')
+    label = ("stage '" + stage + "' date " + str(entry.get('date')) +
+             ' is more than 24 hours earlier than its first seal ' +
+             str(entry.get('sealed_on')) + ' — a backfilled date is '
+             'refused unless a row of the exceptions register '
+             'records the backfill (شورا decision, 2026-11-24)')
+    if not isinstance(wid, str) or not wid.strip():
+        return [label + "; the entry names no row in "
+                "'backfill_register'"]
+    by_id, errors = _load_register()
+    if errors:
+        return [label + '; the exceptions register is defective: ' +
+                '; '.join(errors)]
+    row = by_id.get(wid)
+    if row is None:
+        return [label + '; register row ' + wid +
+                ' does not exist in the exceptions register']
+    expires = _parse_date(row.get('expires'))
+    if expires is not None and expires < moment.date():
+        return [label + '; register row ' + wid + ' expired ' +
+                str(row.get('expires')) + ', before the first seal']
+    return []
+
+
+_GIT_SEAL_CACHE = {}
+
+
+def _git_seal_errors(record, record_path):
+    """Cross-check claimed first seals against git commit times.
+
+    For each distinct full-timestamp seal in the record, a
+    pickaxe search finds the commit that introduced that exact
+    seal string; a commit time disagreeing with the claim by
+    more than 24 hours fails loudly. Skipped silently (returns
+    []) when git is unavailable, the record is not in a work
+    tree, or the seal never entered git history — the gate also
+    runs on exported packets with no .git, and an uncommitted
+    record has no git clock to check against yet.
+    """
+    if record_path is None:
+        return []
+    key = str(record_path)
+    if key in _GIT_SEAL_CACHE:
+        return list(_GIT_SEAL_CACHE[key])
+    errors = []
+    try:
+        base = Path(record_path).resolve().parent
+        top = subprocess.run(
+            ['git', '-C', str(base), 'rev-parse', '--show-toplevel'],
+            capture_output=True, text=True, timeout=30)
+        if top.returncode != 0:
+            _GIT_SEAL_CACHE[key] = []
+            return []
+        seals = {}
+        stages = record.get('stages', {})
+        if isinstance(stages, dict):
+            for stage, entry in stages.items():
+                if isinstance(entry, dict):
+                    moment, is_ts = _first_seal(entry)
+                    if moment is not None and is_ts:
+                        seals.setdefault(entry['sealed_on'], (stage, moment))
+        for raw, (stage, moment) in sorted(seals.items()):
+            found = subprocess.run(
+                ['git', '-C', str(base), 'log', '--format=%cI', '-S', raw,
+                 '--', key],
+                capture_output=True, text=True, timeout=30)
+            if found.returncode != 0 or not found.stdout.strip():
+                continue
+            stamps = []
+            for line in found.stdout.splitlines():
+                try:
+                    stamps.append(datetime.fromisoformat(
+                        line.strip().replace('Z', '+00:00')))
+                except ValueError:
+                    continue
+            if not stamps:
+                continue
+            # The introducing commit is the OLDEST commit whose
+            # diff contains the seal string.
+            introduced = min(stamps)
+            if introduced.tzinfo is None:
+                introduced = introduced.replace(tzinfo=timezone.utc)
+            if abs(introduced - moment) > BACKFILL_TOLERANCE:
+                errors.append(
+                    "stage '" + stage + "' first seal " + raw +
+                    ' disagrees with the record\'s git history: the '
+                    'commit that introduced it is dated ' +
+                    introduced.isoformat() + ' — the ledger is the '
+                    'clock, and a seal more than 24 hours from its '
+                    'commit time is not a seal (شورا decision, '
+                    '2026-11-24)')
+    except (OSError, subprocess.SubprocessError):
+        errors = []
+    _GIT_SEAL_CACHE[key] = list(errors)
+    return errors
+
+
 def _register_path():
     override = os.environ.get(REGISTER_ENV)
     if override:
@@ -550,7 +811,7 @@ def _waiver_errors(stage, rule, item, entry, record_path=None):
                 wid + ', whose register row names ' + row_path +
                 ', not this record (' + str(relpath) +
                 ') — a waiver stands only on its own record')
-    entry_date = _parse_date(entry.get('date'))
+    entry_date = _applicability_date(entry)
     if entry_date is None:
         out.append("stage '" + stage + "' attestation " + rule + ' claims waiver ' +
                    wid + ' but the stage entry carries no parseable date' +
@@ -600,7 +861,7 @@ def _cold_review_errors(stage, entry, base=None):
     applies (fail closed).
     """
     rule = COLD_REVIEW_RULES[stage]
-    entry_date = _parse_date(entry.get('date'))
+    entry_date = _applicability_date(entry)
     if (entry_date is not None
             and entry_date < _parse_date(COLD_REVIEW_CUTOFF)):
         return []
@@ -687,7 +948,7 @@ def _stills_review_errors(stage, entry, base=None):
     cannot prove it predates the gate, so the gate applies.
     """
     rule = STILLS_REVIEW_RULES[stage]
-    entry_date = _parse_date(entry.get('date'))
+    entry_date = _applicability_date(entry)
     if (entry_date is not None
             and entry_date < _parse_date(STILLS_REVIEW_CUTOFF)):
         return []
@@ -815,6 +1076,231 @@ def _stills_review_errors(stage, entry, base=None):
                         'mismatch without a triage note — a mismatch '
                         'is a triage item and must carry its '
                         'disposition (docs/STAGE_RULES.md, ' + rule + ')')
+    # Pack containment + muted-probe cross-check (R6-F19 and
+    # R4-A/R5-#4): when the pack file and the files committed
+    # beside it are present, the pack's own recorded hashes are
+    # re-verified against them, and the probe's questions are
+    # cross-checked against the pack's own questions — a probe
+    # question or result the pack does not contain fails.
+    if base is not None and isinstance(pack, str) and pack.strip():
+        pack_path = _resolve_triage(base, pack)
+        pack_data = None
+        if pack_path is not None:
+            try:
+                pack_data = json.loads(pack_path.read_text(
+                    encoding='utf-8'))
+            except (OSError, ValueError):
+                pack_data = None
+        if isinstance(pack_data, dict):
+            sheets = pack_data.get('sheets')
+            if isinstance(sheets, list):
+                for sheet in sheets:
+                    if isinstance(sheet, dict) \
+                            and isinstance(sheet.get('file'), str) \
+                            and isinstance(sheet.get('sha256'), str):
+                        cand = pack_path.parent / sheet['file']
+                        if cand.is_file() \
+                                and _digest(cand.read_bytes()) \
+                                != sheet['sha256']:
+                            errors.append(
+                                "stage '" + stage + "' stills pack "
+                                'sheet ' + sheet['file'] +
+                                ' has changed since the pack recorded '
+                                'its SHA-256 (sheets[].sha256 '
+                                'mismatch) — the reviewed pack must '
+                                'be the committed pack '
+                                '(docs/STAGE_RULES.md, ' + rule + ')')
+            qpath = None
+            qfile = pack_data.get('questions_file')
+            if isinstance(qfile, str):
+                cand = pack_path.parent / qfile
+                if cand.is_file():
+                    qpath = cand
+            qsha = pack_data.get('questions_sha256')
+            if qpath is not None and isinstance(qsha, str) \
+                    and _digest(qpath.read_bytes()) != qsha:
+                errors.append(
+                    "stage '" + stage + "' stills pack "
+                    'questions file ' + str(qfile) +
+                    ' has changed since the pack recorded its '
+                    'SHA-256 (questions_sha256 mismatch) '
+                    '(docs/STAGE_RULES.md, ' + rule + ')')
+            qids = None
+            qlist = pack_data.get('questions')
+            if isinstance(qlist, list):
+                qids = [i.get('qid') for i in qlist
+                        if isinstance(i, dict)]
+            elif qpath is not None:
+                try:
+                    qdata = json.loads(qpath.read_text(
+                        encoding='utf-8'))
+                except (OSError, ValueError):
+                    qdata = None
+                if isinstance(qdata, dict) \
+                        and isinstance(qdata.get('questions'), list):
+                    qids = [i.get('qid')
+                            for i in qdata['questions']
+                            if isinstance(i, dict)]
+            if qids is not None and isinstance(probe, dict):
+                pcount = probe.get('questions')
+                if isinstance(pcount, int) \
+                        and not isinstance(pcount, bool) \
+                        and pcount != len(qids):
+                    errors.append(
+                        "stage '" + stage + "' stills_review."
+                        'muted_probe records ' + str(pcount) +
+                        ' questions but the pack itself holds ' +
+                        str(len(qids)) + ' — the probe must cover '
+                        "the pack's own questions "
+                        '(docs/STAGE_RULES.md, ' + rule + ')')
+                presults = probe.get('results')
+                if isinstance(presults, list):
+                    for item in presults:
+                        if isinstance(item, dict) \
+                                and item.get('qid') not in qids:
+                            errors.append(
+                                "stage '" + stage + "' stills_review."
+                                "muted_probe result '" +
+                                str(item.get('qid')) + "' is not a "
+                                'question in the pack — a probe '
+                                'reading must answer a question the '
+                                'pack contains (docs/STAGE_RULES.md, '
+                                + rule + ')')
+    return errors
+
+
+def _na_register_errors(stage, rule, item, entry, record_path=None):
+    """A governed 'na' stands only on a matching register row.
+
+    The attestation names the row in its 'register' field; the
+    row must exist, cover the same rule, and be unexpired on the
+    entry's applicability date — the waiver discipline, applied
+    to 'na' (شورا decision, 2026-11-24; R5-#6).
+    """
+    wid = item.get('register')
+    if not isinstance(wid, str) or not wid.strip():
+        return ["stage '" + stage + "' attestation " + rule +
+                " is 'na' without naming an exceptions register row" +
+                " ('register': <row id>) — from 2026-11-24 a bare "
+                'reason no longer suffices (docs/STAGE_RULES.md)']
+    by_id, errors = _load_register()
+    if errors:
+        return ["stage '" + stage + "' attestation " + rule +
+                " is 'na' on register row " + wid +
+                ' but the exceptions register is defective: ' +
+                '; '.join(errors)]
+    row = by_id.get(wid)
+    if row is None:
+        return ["stage '" + stage + "' attestation " + rule +
+                " is 'na' on register row " + wid +
+                ', which has no row in the exceptions register']
+    out = []
+    if row.get('rule') != rule:
+        out.append("stage '" + stage + "' attestation " + rule +
+                   " is 'na' on register row " + wid +
+                   ', which covers rule ' + str(row.get('rule')) +
+                   ', not ' + rule)
+    entry_date = _applicability_date(entry)
+    expires = _parse_date(row.get('expires'))
+    if entry_date is None or expires is None or expires < entry_date:
+        out.append("stage '" + stage + "' attestation " + rule +
+                   " is 'na' on register row " + wid +
+                   ', which is expired or untestable on the '
+                   "entry's applicability date")
+    return out
+
+
+def _d6_machine_errors(entry, base=None):
+    """D6 as a machine rule (شورا decision, 2026-11-24; R5-#8).
+
+    For governed scene_sample entries the text-hold verdict is
+    read from the preflight window-gate results bound into the
+    stage record's artifact chain: the entry binds the preflight
+    record (``preflight`` {artifact, sha256} on the entry, or a
+    ``preflight_record`` binding inside the scene-sample
+    record's own JSON), and the preflight record carries
+    ``window_gates.text_hold`` {status, min_margin_s,
+    violations}. A missing binding, a missing window_gates
+    section, or a non-PASS verdict is BLOCKED — fail closed.
+    Grandfathered entries return [] here and carry D6 as an
+    attestation instead.
+    """
+    if not _is_governed(entry):
+        return []
+    blocked = ["stage 'scene_sample' D6 is BLOCKED: "]
+    binding = entry.get('preflight')
+    if not isinstance(binding, dict) and base is not None:
+        _media, _file = None, None
+        rel = entry.get('artifact')
+        if isinstance(rel, str) and rel.endswith('.json'):
+            try:
+                data = json.loads(_artifact_path(base, rel).read_text(
+                    encoding='utf-8'))
+            except (OSError, ValueError):
+                data = None
+            if isinstance(data, dict):
+                for key in ('preflight_record', 'preflight'):
+                    if isinstance(data.get(key), dict):
+                        binding = data[key]
+                        break
+    if not isinstance(binding, dict):
+        return [blocked[0] + 'the stage entry binds no preflight '
+                'record, so no window-gate hold verdict exists to '
+                'read — D6 is a machine rule from 2026-11-24 and '
+                'cannot be attested (docs/STAGE_RULES.md, D6)']
+    ref = (binding.get('artifact') or binding.get('file')
+           or binding.get('ref'))
+    want = binding.get('sha256')
+    if not isinstance(ref, str) or not ref.strip() \
+            or not isinstance(want, str):
+        return [blocked[0] + 'the preflight binding must record '
+                '{artifact, sha256} (docs/STAGE_RULES.md, D6)']
+    resolved = _resolve_triage(base, ref) if base is not None else None
+    if resolved is None:
+        return [blocked[0] + "the bound preflight record '" + ref +
+                "' does not resolve to an existing file "
+                '(docs/STAGE_RULES.md, D6)']
+    if _digest(resolved.read_bytes()) != want:
+        return ["stage 'scene_sample' D6: the preflight record at " +
+                ref + ' has changed since it was bound (SHA-256 '
+                'mismatch) (docs/STAGE_RULES.md, D6)']
+    try:
+        preflight = json.loads(resolved.read_text(encoding='utf-8'))
+    except ValueError:
+        return [blocked[0] + 'the preflight record at ' + ref +
+                ' is not readable JSON (docs/STAGE_RULES.md, D6)']
+    gates = preflight.get('window_gates') \
+        if isinstance(preflight, dict) else None
+    if not isinstance(gates, dict) \
+            or not isinstance(gates.get('text_hold'), dict):
+        return [blocked[0] + 'the bound preflight record carries '
+                'no window_gates.text_hold section — the hold '
+                'verdict cannot be read (docs/STAGE_RULES.md, D6)']
+    hold = gates['text_hold']
+    errors = []
+    if hold.get('status') != 'PASS':
+        errors.append(
+            "stage 'scene_sample' D6: the preflight text_hold gate "
+            'reports ' + str(hold.get('status')) +
+            ', not PASS — every on-screen text must hold fully '
+            'revealed for at least its reading time '
+            '(docs/STAGE_RULES.md, D6)')
+    violations = hold.get('violations')
+    if isinstance(violations, list) and violations:
+        errors.append(
+            "stage 'scene_sample' D6: the preflight text_hold gate "
+            'records ' + str(len(violations)) + ' violation(s): ' +
+            '; '.join(str(v) for v in violations[:3]) +
+            ' (docs/STAGE_RULES.md, D6)')
+    margin = hold.get('min_margin_s')
+    if margin is not None and (not isinstance(margin, (int, float))
+                               or isinstance(margin, bool)
+                               or margin < 0):
+        errors.append(
+            "stage 'scene_sample' D6: the preflight text_hold "
+            'min_margin_s is ' + str(margin) +
+            ' — the tightest hold margin cannot be negative '
+            '(docs/STAGE_RULES.md, D6)')
     return errors
 
 
@@ -857,8 +1343,9 @@ def stage_rule_errors(record, stage, entry=None, base=None,
     if not entry:
         return []
     errors = []
+    errors.extend(_backfill_errors(stage, entry, record_path=record_path))
     if stage == 'voice' and _machine_rule_binds(
-            'voice', 'V1', _parse_date(entry.get('date'))):
+            'voice', 'V1', _applicability_date(entry)):
         checks = entry.get('checks')
         if not isinstance(checks, dict):
             checks = {}
@@ -889,12 +1376,25 @@ def stage_rule_errors(record, stage, entry=None, base=None,
                     'checks.repair_log reference to the repair log (the voice '
                     'record file logging each repair with its defect proof '
                     'and post-repair verification) [K06]')
+    if stage == 'voice':
+        errors.extend(_tts_journal_errors(entry, base))
     if stage in COLD_REVIEW_STAGES:
         errors.extend(_cold_review_errors(stage, entry, base=base))
     if stage in STILLS_REVIEW_STAGES:
         errors.extend(_stills_review_errors(stage, entry, base=base))
-    full = ATTESTATION_RULES[stage]
-    entry_date = _parse_date(entry.get('date'))
+    d6_machine = stage == 'scene_sample' and _is_governed(entry)
+    if stage == 'scene_sample':
+        # D6 machine enforcement also runs on the transition
+        # path: _previous_stage_errors calls stage_rule_errors,
+        # so a scene_sample whose hold verdict fails blocks the
+        # full_render record exactly like D13/D14.
+        errors.extend(_d6_machine_errors(entry, base=base))
+    full = list(ATTESTATION_RULES[stage])
+    if stage == 'scene_sample' and not d6_machine:
+        # Grandfathered entries keep D6 in the attestation set,
+        # in its checklist position (after D5).
+        full.insert(5, 'D6')
+    entry_date = _applicability_date(entry)
     want = [rule for rule in full
             if _rule_binds(stage, rule, entry_date)]
     got = entry.get('attestations')
@@ -930,16 +1430,190 @@ def stage_rule_errors(record, stage, entry=None, base=None,
                         'or waived on a register row, never not-applicable '
                         '(docs/STAGE_RULES.md enforcement notes; audit '
                         '2026-11-22)')
+                if _is_governed(entry):
+                    # The na restriction (شورا decision, 2026-11-24).
+                    if rule in NA_NEVER_RULES:
+                        errors.append(
+                            "stage '" + stage + "' attestation " + rule +
+                            " is 'na', but " + rule + "'s subject cannot "
+                            'be inapplicable — it can only be done, or '
+                            'waived on a register row, never '
+                            'not-applicable (docs/STAGE_RULES.md '
+                            'enforcement notes; شورا decision, '
+                            '2026-11-24)')
+                    elif rule not in NA_FORBIDDEN_RULES:
+                        errors.extend(_na_register_errors(
+                            stage, rule, item, entry,
+                            record_path=record_path))
             elif item['status'] == 'waived':
                 errors.extend(_waiver_errors(stage, rule, item, entry,
                                              record_path=record_path))
-        unknown = [rule for rule in seen if rule not in full]
+        if d6_machine and 'D6' in seen:
+            errors.append(
+                "stage 'scene_sample' attestation D6 is not accepted "
+                'on a governed entry: D6 is a machine rule from '
+                '2026-11-24, read from the bound preflight '
+                'window-gate results, not declared '
+                '(docs/STAGE_RULES.md, D6)')
+        unknown = [rule for rule in seen if rule not in full
+                   and not (d6_machine and rule == 'D6')]
         if unknown or len(seen) != len(set(seen)) or \
                 any(rule not in seen for rule in want):
             errors.append(
                 "stage '" + stage + "' attestations must cover exactly " +
                 ', '.join(want) + '; got ' +
                 (', '.join(sorted(seen)) if seen else 'none'))
+    return errors
+
+
+# Evidence-label binding (شورا decision, 2026-11-24; R5-#14,
+# synthesis decision 7): a file bound under a named evidence
+# role must carry that role's content — but ONLY for roles with
+# a content schema. EVIDENCE_ROLE_SCHEMAS is the single named
+# place carrying the schema'd-role list: adding an evidence
+# role to production use REQUIRES an entry here (a schema is
+# the minimal machine-checkable shape of the role's file).
+# Roles not listed here are excluded from content validation
+# explicitly — today every role in use (the three below, from
+# the E7/E8 text_lock records) has a schema, so the exclusion
+# set is empty; a future role without a schema must be named
+# in this comment when it is introduced.
+EVIDENCE_ROLE_SCHEMAS = {
+    # The claim ledger is a CSV whose header names the claim
+    # column (real ledgers: 'claim_id,...,claim,...').
+    'claim_ledger': 'csv-claim-header',
+    # The independent review sheet records per-item verdicts.
+    'independent_review': 'text-with-verdicts',
+    # The story-craft sheet records its eight items PASS/FAIL.
+    'story_craft_sheet': 'text-with-verdicts',
+}
+
+
+def _evidence_content_errors(name, path):
+    """Content-schema validation for one bound evidence file."""
+    kind = EVIDENCE_ROLE_SCHEMAS.get(name)
+    if kind is None:
+        return []
+    try:
+        text = path.read_text(encoding='utf-8', errors='replace')
+    except OSError:
+        return []
+    if kind == 'csv-claim-header':
+        first = text.splitlines()[0].lower() if text.splitlines() else ''
+        if 'claim' not in first:
+            return ["stage 'text_lock' evidence file '" + name +
+                    "' is bound as a claim ledger but its first line "
+                    'is not a CSV header naming a claim column — a '
+                    'file bound under a role must carry that '
+                    "role's content (R5-#14)"]
+    elif kind == 'text-with-verdicts':
+        if not re.search(r'\bPASS\b|\bFAIL\b', text):
+            return ["stage 'text_lock' evidence file '" + name +
+                    "' is bound as a review/sheet role but holds no "
+                    'PASS/FAIL verdicts — a file bound under a role '
+                    'must carry that role\'s content (R5-#14)']
+    return []
+
+
+def _tts_journal_errors(entry, base):
+    """V1 evidence binding (شورا decision, 2026-11-24).
+
+    A governed voice entry binds the TTS adapter's
+    machine-written journal in checks.tts_journal {artifact,
+    sha256} (the _evidence_errors pattern), and the gate
+    validates the journal's CONTENTS against the recorded
+    counts. Journal format (from the voice tooling's real
+    journals, E7/E8): one JSON object per line; a synthesis
+    request is a line with an integer 'part' and a 'take'
+    ('main' for a planned main take, 'r1', 'r2', … for a
+    whole-piece repair regeneration) whose 'status' is 'OK'
+    (the request completed and produced audio); adjudication
+    lines (status ACCEPTED / DEFECTIVE-DISCARDED) are not
+    requests. Completeness: the journal must show a completed
+    main take for every part 1..synthesis_requests — a
+    correctly-hashed but incomplete journal fails — and the
+    completed repair takes must number exactly
+    repair_requests (a recorded 0 means the journal shows 0).
+    """
+    if not _is_governed(entry):
+        return []
+    if base is None:
+        return []
+    checks = entry.get('checks')
+    if not isinstance(checks, dict):
+        checks = {}
+    binding = checks.get('tts_journal')
+    if not isinstance(binding, dict) \
+            or not isinstance(binding.get('artifact'), str) \
+            or not isinstance(binding.get('sha256'), str):
+        return ["stage 'voice' must bind the TTS journal in "
+                'checks.tts_journal ({artifact, sha256}) — the '
+                "counts stand on the adapter's machine-written "
+                'journal, not on declaration (V1; شورا decision, '
+                '2026-11-24)']
+    try:
+        path = _artifact_path(base, binding['artifact'])
+    except ValueError:
+        return ["stage 'voice' tts_journal path escapes the "
+                'record directory: ' + binding['artifact']]
+    if not path.is_file():
+        return ["stage 'voice' tts_journal is missing: " + str(path)]
+    if _digest(path.read_bytes()) != binding['sha256']:
+        return ["stage 'voice' tts_journal has changed since it "
+                'was bound (SHA-256 mismatch): ' + str(path)]
+    main_parts = set()
+    repair_count = 0
+    errors = []
+    for lineno, line in enumerate(
+            path.read_text(encoding='utf-8', errors='replace')
+            .splitlines(), 1):
+        if not line.strip():
+            continue
+        try:
+            row = json.loads(line)
+        except ValueError:
+            errors.append("stage 'voice' tts_journal line " +
+                          str(lineno) + ' is not a JSON object — '
+                          'the journal is machine-written and must '
+                          'parse end to end (V1)')
+            continue
+        if not isinstance(row, dict) \
+                or not isinstance(row.get('part'), int) \
+                or isinstance(row.get('part'), bool) \
+                or not isinstance(row.get('take'), str):
+            errors.append("stage 'voice' tts_journal line " +
+                          str(lineno) + ' is not a synthesis record '
+                          "({'part', 'take', 'status', …}) — the "
+                          'journal format is the one the voice '
+                          'tooling writes (V1)')
+            continue
+        if row.get('status') != 'OK':
+            continue
+        if row['take'] == 'main':
+            main_parts.add(row['part'])
+        else:
+            repair_count += 1
+    if errors:
+        return errors
+    mains = checks.get('synthesis_requests')
+    repairs = checks.get('repair_requests')
+    if isinstance(mains, int) and not isinstance(mains, bool):
+        if main_parts != set(range(1, mains + 1)):
+            errors.append(
+                "stage 'voice' tts_journal covers main takes for "
+                'parts ' + (', '.join(str(p) for p in
+                                       sorted(main_parts)) or 'none') +
+                ' but checks.synthesis_requests claims ' +
+                str(mains) + ' — the journal must cover every '
+                'synthesized piece the counts claim (V1)')
+    if isinstance(repairs, int) and not isinstance(repairs, bool):
+        if repair_count != repairs:
+            errors.append(
+                "stage 'voice' tts_journal shows " +
+                str(repair_count) + ' completed repair take(s) but '
+                'checks.repair_requests records ' + str(repairs) +
+                ' — a recorded count must mean the journal shows '
+                'exactly that many (V1)')
     return errors
 
 
@@ -953,7 +1627,7 @@ def _evidence_errors(base, stage, entry):
     """
     if stage != 'text_lock':
         return []
-    entry_date = _parse_date(entry.get('date'))
+    entry_date = _applicability_date(entry)
     if (entry_date is not None
             and entry_date < _parse_date(EVIDENCE_FROM)):
         return []
@@ -991,7 +1665,36 @@ def _evidence_errors(base, stage, entry):
             errors.append("stage 'text_lock' evidence file '" + name +
                           "' has changed since it was bound (SHA-256 "
                           'mismatch): ' + str(p))
+        else:
+            errors.extend(_evidence_content_errors(name, p))
     return errors
+
+
+def _extract_quotes(text, minimum=12):
+    """Verbatim quotations in `text`, by real quotation parsing.
+
+    Quote marks are paired sequentially (1st with 2nd, 3rd with
+    4th, …) for straight and curly pairs independently, and a
+    quotation is exactly the span between a pair. The old
+    regex (``"([^"]{12,})"``) skipped a too-short quoted term
+    and paired its closing mark with the NEXT term's opening
+    mark, capturing the narration prose between quoted terms
+    ("sixes" … "threes") as a fabricated quotation — the two
+    false X5 errors on E8's sealed record (R5-#7/#28). Spans
+    shorter than `minimum` characters are not quotations for
+    X5's purpose; an unpaired trailing mark is ignored.
+    """
+    spans = []
+    positions = [m.start() for m in re.finditer('"', text)]
+    for i in range(0, len(positions) - 1, 2):
+        spans.append(text[positions[i] + 1:positions[i + 1]])
+    opens = [m.start() for m in re.finditer('\u201c', text)]
+    closes = [m.start() for m in re.finditer('\u201d', text)]
+    for o, c in zip(opens, closes):
+        if c > o:
+            spans.append(text[o + 1:c])
+    return [s for s in spans if len(s) >= minimum
+            and '\n' not in s]
 
 
 def _quote_errors(base, entry):
@@ -1013,7 +1716,7 @@ def _quote_errors(base, entry):
         narration = _artifact_path(base, rel).read_text(encoding='utf-8')
     except (OSError, ValueError):
         return []
-    quotes = re.findall(r'"([^"\n]{12,})"', narration)
+    quotes = _extract_quotes(narration)
     if not quotes:
         return []
     corpus_files = []
@@ -1022,9 +1725,20 @@ def _quote_errors(base, entry):
         if folder.is_dir():
             corpus_files.extend(
                 p for p in sorted(folder.rglob('*')) if p.is_file())
-    for pattern in ('source-map.md', '*Claim_Ledger*', '*Research_Brief*'):
-        corpus_files.extend(
-            p for p in sorted(Path(base).glob(pattern)) if p.is_file())
+    # Case-insensitive name matching (R5-#7/#28): the real packet
+    # files are claim-ledger.csv / research-brief.md, which the
+    # old case-sensitive '*Claim_Ledger*' / '*Research_Brief*'
+    # globs never matched — the ledger and brief silently dropped
+    # out of the corpus.
+    for p in sorted(Path(base).iterdir()):
+        if not p.is_file():
+            continue
+        name = p.name.lower()
+        if name == 'source-map.md' \
+                or ('claim' in name and 'ledger' in name) \
+                or ('research' in name and 'brief' in name):
+            if p not in corpus_files:
+                corpus_files.append(p)
     if not corpus_files:
         return ["stage 'text_lock' narration carries verbatim quotations "
                 'but the packet holds no source-side corpus (sources/, '
@@ -1038,6 +1752,78 @@ def _quote_errors(base, entry):
     return ["stage 'text_lock' quotation is not found verbatim in the "
             'packet source corpus [X5]: "' + q[:80] + '"'
             for q in missing]
+
+
+def _byte_source_errors(base, stage, entry):
+    """Byte-source verification boundary (R5-#5).
+
+    Honest boundary, stated plainly: the gate does NO network
+    I/O. When a byte_source names a LOCAL path (``local_path``
+    or ``path``), or its named release asset is already present
+    beside the record, those bytes are hashed against the
+    entry here. When it names only a remote release whose bytes
+    are not present locally, the entry is reported by status()
+    as 'in-release' and is UNVERIFIED IN THIS RUN — fetching is
+    the caller's job, never the gate's.
+    """
+    src = entry.get('byte_source') if isinstance(entry, dict) else None
+    if not isinstance(src, dict):
+        return []
+    candidates = []
+    for key in ('local_path', 'path'):
+        if isinstance(src.get(key), str):
+            candidates.append(Path(base) / src[key])
+    if isinstance(src.get('asset'), str):
+        candidates.append(Path(base) / src['asset'])
+    errors = []
+    for cand in candidates:
+        if cand.is_file() \
+                and _digest(cand.read_bytes()) != entry.get('sha256'):
+            errors.append(
+                "stage '" + stage + "' byte_source bytes at " +
+                str(cand) + ' do not match the recorded SHA-256 — '
+                'the sealed bytes are not the bytes the source '
+                'names (R5-#5)')
+    return errors
+
+
+def _all_artifacts_errors(record, base):
+    """Recursive re-hash (R4-F): EVERY recorded stage's artifact
+    is re-hashed, not only the stage under check — a tampered
+    early artifact invalidates the chain's later seals. An
+    absent artifact with a recorded byte_source is the
+    in-release case, not an integrity failure; its locally
+    present bytes are still hash-checked (_byte_source_errors).
+    """
+    errors = []
+    stages = record.get('stages', {})
+    if not isinstance(stages, dict):
+        return errors
+    for stage in STAGES:
+        entry = stages.get(stage)
+        if not isinstance(entry, dict):
+            continue
+        errors.extend(_byte_source_errors(base, stage, entry))
+        try:
+            p = _artifact_path(base, entry.get('artifact'))
+        except (ValueError, TypeError):
+            errors.append("stage '" + stage + "' artifact path is "
+                          'invalid: ' + str(entry.get('artifact')))
+            continue
+        if not p.is_file():
+            if not isinstance(entry.get('byte_source'), dict):
+                errors.append(
+                    "stage '" + stage + "' artifact is missing: " +
+                    str(p) + ' — every recorded stage is re-hashed '
+                    'at verify time (R4-F)')
+            continue
+        if _digest(p.read_bytes()) != entry.get('sha256'):
+            errors.append(
+                "stage '" + stage + "' artifact has changed since "
+                'it was recorded (SHA-256 mismatch): ' + str(p) +
+                ' — every recorded stage is re-hashed at verify '
+                'time (R4-F)')
+    return errors
 
 
 def verify_stage(path, stage):
@@ -1059,8 +1845,10 @@ def verify_stage(path, stage):
             _byte_source_note(entry))
     errors = stage_rule_errors(record, stage, entry, base=base,
                                record_path=path)
+    errors.extend(_all_artifacts_errors(record, base))
     errors.extend(_chain_errors(record))
     errors.extend(_date_errors(record))
+    errors.extend(_git_seal_errors(record, path))
     errors.extend(_evidence_errors(base, stage, entry))
     if stage == 'text_lock':
         errors.extend(_quote_errors(base, entry))
@@ -1093,7 +1881,19 @@ def status(path):
         elif not stage_valid(record, base, stage):
             out[stage] = 'STALE'
         elif bound:
-            out[stage] = 'recorded'
+            # Rule-cleanliness (R5-#11): 'recorded' means the
+            # entry is intact AND hard-rule clean; a rule-dirty
+            # entry reports a distinct blocked state naming the
+            # failing rules, never a plain 'recorded'.
+            errs = stage_rule_errors(record, stage, entry,
+                                     base=base, record_path=path)
+            if not errs:
+                out[stage] = 'recorded'
+            else:
+                named = sorted(set(re.findall(
+                    r'\b([A-Z]\d{1,2})\b', ' '.join(errs))))
+                out[stage] = ('blocked: ' + ', '.join(named)
+                              if named else 'blocked')
         else:
             out[stage] = 'legacy-recorded'
     return out
@@ -1145,12 +1945,23 @@ def verify_previous(path, transition):
         raise ValueError(
             "Stage gate: cannot run " + transition + ' - ' +
             '; '.join(dates))
+    seals = _git_seal_errors(record, path)
+    if seals:
+        raise ValueError(
+            "Stage gate: cannot run " + transition + ' - ' +
+            '; '.join(seals))
+    integrity = _all_artifacts_errors(record, base)
+    if integrity:
+        raise ValueError(
+            "Stage gate: cannot run " + transition + ' - ' +
+            '; '.join(integrity))
     return prev
 
 
 def record_stage(path, stage, artifact, recorded_by, on=None,
                  checks=None, attestations=None, cold_review=None,
-                 stills_review=None, byte_source=None, evidence=None):
+                 stills_review=None, byte_source=None, evidence=None,
+                 backfill_register=None, preflight=None):
     if stage not in STAGES:
         raise ValueError('Unknown episode stage: ' + str(stage))
     path = Path(path)
@@ -1163,6 +1974,17 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
     art = _artifact_path(base, artifact)
     if not art.is_file():
         raise ValueError('Stage artifact missing: ' + str(art))
+    if path.exists():
+        # Recording runs the integrity scan over every already
+        # recorded stage (R4-F, record-side): a tampered earlier
+        # artifact blocks new seals over it.
+        integrity = [e for e in _all_artifacts_errors(record, base)
+                     if not e.startswith("stage '" + stage + "'")]
+        if integrity:
+            raise ValueError(
+                "Cannot record stage '" + stage + "': the record's "
+                'earlier stages fail the integrity scan: ' +
+                '; '.join(integrity))
     prev = PREVIOUS.get(stage)
     prev_entry = record.get('stages', {}).get(prev) if prev else None
     if prev:
@@ -1197,14 +2019,47 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
         # New-format data on a legacy record opts that record into the
         # stage-rules system from this stage on (explicit, recorded here).
         record['stage_rules'] = RULES_MARKER
+    # First-seal governance (شورا decision, 2026-11-24): the
+    # first seal is a full UTC timestamp, stored immutably at
+    # first recording; re-recording a stage preserves the
+    # original seal, so applicability never moves on a re-seal.
+    existing_entry = record.get('stages', {}).get(stage)
+    if isinstance(existing_entry, dict) \
+            and isinstance(existing_entry.get('sealed_on'), str) \
+            and existing_entry['sealed_on'].strip():
+        first_seal = existing_entry['sealed_on']
+    elif parsed is not None:
+        # A record made with an explicit production date claims
+        # that date as its seal (midday UTC, so a same-day or
+        # next-morning commit stays inside the 24-hour tolerance).
+        # The claim is not trusted on its own: the git cross-check
+        # at verify time compares it against the commit that
+        # introduced it and fails loudly on disagreement.
+        first_seal = entry_date + 'T12:00:00+00:00'
+    else:
+        first_seal = datetime.now(timezone.utc).isoformat(
+            timespec='seconds')
     entry = {
         'artifact': artifact,
         'sha256': _digest(art.read_bytes()),
         'date': entry_date,
         'recorded_by': recorded_by,
-        'sealed_on': date.today().isoformat(),
+        'sealed_on': first_seal,
         'prev_digest': (_entry_digest(prev_entry)
                         if prev_entry is not None else None)}
+    if preflight is not None:
+        # D6 machine binding: {artifact, sha256} of the preflight
+        # record carrying the window-gate results.
+        pf = _artifact_path(base, preflight)
+        if not pf.is_file():
+            raise ValueError('Preflight record missing: ' + str(pf))
+        entry['preflight'] = {'artifact': preflight,
+                              'sha256': _digest(pf.read_bytes())}
+    if backfill_register is not None:
+        entry['backfill_register'] = backfill_register
+    elif isinstance(existing_entry, dict) \
+            and existing_entry.get('backfill_register'):
+        entry['backfill_register'] = existing_entry['backfill_register']
     if checks is not None:
         entry['checks'] = checks
     if attestations is not None:
