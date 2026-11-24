@@ -375,6 +375,16 @@ def verify_state_record(state_path, video_path):
         # practice (E1/E5/E6) is that a provider-blocked API pass with
         # full accounting plus the other QC routes is a legitimate,
         # disclosed state — the accounting above is the evidence.
+        # FAIL is the opposite case: the QC pass RAN and judged the
+        # video defective. Uploading over a FAIL makes the QC
+        # decorative — the R4-D charge — so it refuses (post-E8 fix
+        # build tightening, coordinator ruling at integration).
+        if token == "FAIL":
+            raise UploadError(
+                "refusing: the gemini_qc_video_pass verdict is FAIL — "
+                "the QC pass ran and judged this video defective; fix "
+                "the defect and re-run QC instead of uploading over "
+                "the verdict (R4-D)")
     if "status" in qc_block:
         block_status = qc_block["status"]
         if block_status not in QC_BLOCK_STATUSES:
