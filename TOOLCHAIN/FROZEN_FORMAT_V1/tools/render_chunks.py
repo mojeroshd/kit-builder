@@ -29,8 +29,23 @@ What this driver does instead:
     probe failure — in a chunk or in the join — is a controlled
     FAIL with a message, never a raw traceback;
   * emits a check_render segments file for the joined segments;
-  * optionally runs the gate suite (check_render, final_gates)
-    against the joined output;
+  * runs the determinism spot-check (determinism_check.py) as
+    part of the join whenever the preflight record and its
+    stills are available to the join, recording its verdict in
+    the run record (R4-C, post-E8 fix build);
+  * runs the gate suite (check_render, final_gates) against the
+    joined output, consuming check_render's machine-readable
+    outcomes (--outcomes-out) when the checker writes them and
+    its exit code as the fallback for older invocations. The
+    join is DECOUPLED from any single gate line (shora
+    synthesis decision 2): the joined segments and segments.json
+    are written before the gates run, every non-PASS outcome is
+    named in the run record's gate_outcomes (check id, section,
+    outcome, in the six-state vocabulary PASS / FAIL /
+    ADJUDICATED / NOT_APPLICABLE / BLOCKED / ERROR), and the
+    driver's exit reflects only BLOCKED / ERROR or
+    unadjudicated FAIL outcomes — one adjudicated line no
+    longer withholds every segment (the E8 join failure mode);
   * writes a run record (JSON) with the wall clock of every phase —
     bundle, each chunk render, each join, the gates — merged with
     the bake phase bake_grade.py --record writes into the same
@@ -48,7 +63,8 @@ Usage:
   python3 tools/render_chunks.py --project DIR --out DIR \
       [--segments SegA,SegB] [--chunk-frames 900] [--jobs N] \
       [--concurrency N] [--record run-record.json] \
-      [--shotlist F --manifest F] [--plan-frames N] [--skip-gates]
+      [--shotlist F --manifest F] [--plan-frames N]
+      [--preflight-record F] [--stills-dir D] [--check-render F]
 """
 import argparse
 import json
@@ -78,6 +94,110 @@ def now_phase(record_path, phase):
 
 def run(cmd, cwd=None):
     return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+
+
+# --- gate outcomes (post-E8 fix build; shora synthesis decision 2)
+# The six-state outcome vocabulary. The join's exit reflects only
+# BLOCKING outcomes; PASS / ADJUDICATED / NOT_APPLICABLE are
+# recorded and printed, never hidden, but never block the segments.
+OUTCOME_VOCABULARY = ("PASS", "FAIL", "ADJUDICATED",
+                      "NOT_APPLICABLE", "BLOCKED", "ERROR")
+BLOCKING_OUTCOMES = {"FAIL", "BLOCKED", "ERROR"}
+_OUTCOME_ALIASES = {"OK": "PASS", "PASSED": "PASS", "FAILED": "FAIL",
+                    "NA": "NOT_APPLICABLE", "N/A": "NOT_APPLICABLE",
+                    "NOT APPLICABLE": "NOT_APPLICABLE"}
+
+
+def normalize_outcome(raw):
+    """One outcome string -> the six-state vocabulary. An
+    unrecognised or empty outcome is a checker-side reporting
+    malfunction, so it normalizes to ERROR, never to a content
+    FAIL and never to PASS."""
+    o = str(raw or "").strip().upper()
+    o = _OUTCOME_ALIASES.get(o, o)
+    return o if o in OUTCOME_VOCABULARY else "ERROR"
+
+
+def record_gate_outcomes(record_path, entries):
+    """Merge gate outcome entries into the run record's top-level
+    gate_outcomes list, keyed by (gate, check_id) so a re-run
+    replaces its own lines instead of duplicating them. The
+    phases list (bake_grade.py / now_phase) is left untouched."""
+    if record_path is None or not entries:
+        return
+    record = {"phases": []}
+    if record_path.exists():
+        record = json.loads(record_path.read_text())
+    keys = {(e.get("gate"), e.get("check_id")) for e in entries}
+    kept = [e for e in record.get("gate_outcomes", [])
+            if (e.get("gate"), e.get("check_id")) not in keys]
+    record["gate_outcomes"] = kept + entries
+    record_path.write_text(json.dumps(record, indent=1) + "\n")
+
+
+def report_outcomes(entries):
+    """Name every non-PASS outcome loudly, in plain sight."""
+    for e in entries:
+        if e["outcome"] != "PASS":
+            print(f"GATE OUTCOME {e['gate']} "
+                  f"[{e.get('section') or '-'}] {e['check_id']}: "
+                  f"{e['outcome']}"
+                  + (f" — {e['detail']}" if e.get("detail") else ""))
+
+
+def parse_outcomes(data):
+    """Tolerant reader for check_render's --outcomes-out JSON:
+    a bare list of outcome objects, or an object carrying the
+    list under outcomes / checks / lines / results. Each entry
+    names its check (check_id / check / id), its section and its
+    outcome (outcome / status / result)."""
+    if isinstance(data, dict):
+        for key in ("outcomes", "checks", "lines", "results"):
+            if isinstance(data.get(key), list):
+                data = data[key]
+                break
+        else:
+            data = [data] if data else []
+    entries = []
+    if not isinstance(data, list):
+        return entries
+    for i, item in enumerate(data):
+        if not isinstance(item, dict):
+            continue
+        entries.append({
+            "gate": "check_render",
+            "check_id": str(item.get("check_id") or item.get("check")
+                            or item.get("id") or f"line-{i + 1}"),
+            "section": str(item.get("section") or ""),
+            "outcome": normalize_outcome(item.get("outcome")
+                                         or item.get("status")
+                                         or item.get("result")),
+            "detail": str(item.get("detail") or item.get("message")
+                          or item.get("line") or ""),
+        })
+    return entries
+
+
+def load_outcomes_file(path):
+    """Parsed outcome entries from a checker's outcomes file, or
+    None when the file is absent or unreadable (the caller then
+    falls back to the checker's exit code)."""
+    try:
+        return parse_outcomes(json.loads(path.read_text()))
+    except (OSError, ValueError):
+        return None
+
+
+def record_self_hash(record):
+    """SHA-256 of a preflight record minus its record_sha256
+    field, in the codebase's _seal pattern (canonical encoding:
+    JSON, sorted keys, indent 2, trailing newline) — the same
+    computation package_render_inputs.py verifies with."""
+    import hashlib
+    body = {k: v for k, v in record.items() if k != "record_sha256"}
+    enc = (json.dumps(body, sort_keys=True, ensure_ascii=False,
+                      indent=2, allow_nan=False) + "\n").encode()
+    return hashlib.sha256(enc).hexdigest()
 
 
 def clear_stale(dest):
@@ -149,9 +269,15 @@ def main() -> int:
     ap.add_argument("--preflight-record", help="still-preflight "
                     "record (tools/still_preflight.py); REQUIRED "
                     "in full mode when --shotlist is given "
-                    "(stability build, 2026-11-24)")
+                    "(stability build, 2026-11-24); at the join "
+                    "it also feeds the determinism spot-check")
+    ap.add_argument("--stills-dir", help="preflight stills dir for "
+                    "the join's determinism spot-check (default: "
+                    "the stills_dir named in the preflight record)")
+    ap.add_argument("--check-render", help="check_render.py to "
+                    "invoke at the gates (default: the vendored "
+                    "one beside this tool)")
     ap.add_argument("--plan-frames", type=int, help="for final_gates on a single joined file")
-    ap.add_argument("--skip-gates", action="store_true")
     ap.add_argument("--plan", action="store_true", help="print the chunk plan JSON and exit")
     ap.add_argument("--chunk", help="SEG:START-END — render only this frame range")
     ap.add_argument("--chunk-out", help="output file for --chunk")
@@ -210,6 +336,15 @@ def main() -> int:
                 "preflight record does not match this shotlist "
                 "(shotlist_sha256 differs) — the preflight ran "
                 "on different data; re-run tools/"
+                "still_preflight.py and render again")
+        # Self-hash (R6-F12): verified when the record carries
+        # one, tolerated when it does not (pre-build records).
+        if "record_sha256" in record and \
+                record["record_sha256"] != record_self_hash(record):
+            raise SystemExit(
+                "preflight record fails its own record_sha256 "
+                "self-hash — the record was altered after the "
+                "preflight wrote it; re-run tools/"
                 "still_preflight.py and render again")
     fps = data.get("fps", 30)
     plan = plan_chunks(segments, args.chunk_frames)
@@ -378,22 +513,164 @@ def main() -> int:
     segfile.write_text(json.dumps(seg_entries, indent=1) + "\n")
     print(f"segments file -> {segfile}")
 
-    if args.skip_gates:
-        return 0
+    # The joined segments and segments.json are already written
+    # at this point, on purpose: the gates below REPORT on them,
+    # they do not gate their existence (join decoupling, shora
+    # synthesis decision 2).
     fails = 0
+
+    # --- determinism spot-check, as part of the join (R4-C) ----
+    det_entries = []
+    if args.preflight_record:
+        rec_path = Path(args.preflight_record).expanduser()
+        try:
+            det_record = json.loads(rec_path.read_text())
+            det_load_error = None
+        except (OSError, ValueError) as exc:
+            det_record, det_load_error = None, str(exc)
+        if det_load_error is not None:
+            det_entries.append({
+                "gate": "determinism_check", "check_id": "record",
+                "section": "", "outcome": "ERROR",
+                "detail": f"preflight record unreadable: "
+                          f"{det_load_error}"})
+        elif "record_sha256" in det_record and \
+                det_record["record_sha256"] != \
+                record_self_hash(det_record):
+            det_entries.append({
+                "gate": "determinism_check", "check_id": "record",
+                "section": "", "outcome": "BLOCKED",
+                "detail": "preflight record fails its own "
+                          "record_sha256 self-hash — refusing "
+                          "to spot-check against an altered record"})
+        else:
+            stills_dir = None
+            if args.stills_dir:
+                stills_dir = Path(args.stills_dir).expanduser()
+            elif det_record.get("stills_dir"):
+                stills_dir = Path(det_record["stills_dir"])
+            if stills_dir is None or not stills_dir.is_dir():
+                det_entries.append({
+                    "gate": "determinism_check",
+                    "check_id": "spot-check", "section": "",
+                    "outcome": "NOT_APPLICABLE",
+                    "detail": "preflight stills are not available "
+                              "to this join (pass --stills-dir); "
+                              "the spot-check did not run"})
+            else:
+                t0 = time.perf_counter()
+                try:
+                    r = run([sys.executable,
+                             str(TOOLS / "determinism_check.py"),
+                             "--segments", str(segfile),
+                             "--preflight-record", str(rec_path),
+                             "--stills-dir", str(stills_dir)])
+                    det_rc = r.returncode
+                    print(r.stdout[-1500:])
+                    if r.stderr:
+                        print(r.stderr[-1500:])
+                except OSError as exc:
+                    det_rc, r = None, None
+                    print(f"determinism_check could not run: {exc}")
+                secs = round(time.perf_counter() - t0, 3)
+                # The tool's own contract: exit 0 = every probe
+                # matches, exit 1 = it ran and found drift (a
+                # content FAIL). Anything else — a crash, a
+                # traceback, an unusable invocation — is a tool
+                # malfunction: ERROR, distinct from FAIL.
+                if det_rc == 0:
+                    det_outcome = "PASS"
+                elif det_rc == 1:
+                    det_outcome = "FAIL"
+                else:
+                    det_outcome = "ERROR"
+                now_phase(record_path, {
+                    "name": "gates:determinism_check",
+                    "seconds": secs, "exit": det_rc,
+                    "outcome": det_outcome})
+                det_entries.append({
+                    "gate": "determinism_check",
+                    "check_id": "spot-check", "section": "",
+                    "outcome": det_outcome,
+                    "detail": "joined frames compared against the "
+                              "preflight key stills"
+                              if det_outcome == "PASS" else
+                              "determinism_check exit "
+                              f"{det_rc} (see output above)"})
+                print(f"determinism_check: {det_outcome}, {secs}s")
+    elif args.shotlist:
+        det_entries.append({
+            "gate": "determinism_check", "check_id": "spot-check",
+            "section": "", "outcome": "NOT_APPLICABLE",
+            "detail": "no --preflight-record supplied to this "
+                      "join; the spot-check did not run"})
+    if det_entries:
+        report_outcomes(det_entries)
+        record_gate_outcomes(record_path, det_entries)
+        fails += sum(1 for e in det_entries
+                     if e["outcome"] in BLOCKING_OUTCOMES)
+
+    # --- check_render, decoupled (synthesis decision 2) --------
     if args.shotlist and args.manifest:
+        checker = Path(args.check_render).expanduser() \
+            if args.check_render else TOOLS / "check_render.py"
+        outcomes_path = out / "check_render-outcomes.json"
+        clear_stale(outcomes_path)
         t0 = time.perf_counter()
-        r = run([sys.executable, str(TOOLS / "check_render.py"),
-                 "--shotlist", args.shotlist, "--manifest", args.manifest,
-                 "--segments", str(segfile)])
+        r = run([sys.executable, str(checker),
+                 "--shotlist", args.shotlist,
+                 "--manifest", args.manifest,
+                 "--segments", str(segfile),
+                 "--outcomes-out", str(outcomes_path)])
+        entries = load_outcomes_file(outcomes_path)
+        if entries is None and r.returncode == 2:
+            # An older checker rejects --outcomes-out outright
+            # (argparse usage error): re-run without it and fall
+            # back to its exit code, the pre-outcomes contract.
+            r = run([sys.executable, str(checker),
+                     "--shotlist", args.shotlist,
+                     "--manifest", args.manifest,
+                     "--segments", str(segfile)])
+            entries = load_outcomes_file(outcomes_path)
         secs = round(time.perf_counter() - t0, 3)
-        now_phase(record_path, {"name": "gates:check_render", "seconds": secs,
+        now_phase(record_path, {"name": "gates:check_render",
+                                "seconds": secs,
                                 "exit": r.returncode})
         print(r.stdout[-1500:])
         if r.returncode != 0:
             print(r.stderr[-1500:])
-            fails += 1
-        print(f"check_render: exit {r.returncode}, {secs}s")
+        if entries is None:
+            # No outcomes file: the exit code is the whole
+            # verdict (older invocations). A code outside 0/1 is
+            # a checker malfunction — ERROR, not a content FAIL.
+            outcome = {0: "PASS", 1: "FAIL"}.get(r.returncode,
+                                                 "ERROR")
+            entries = [{"gate": "check_render",
+                        "check_id": "check_render:overall",
+                        "section": "", "outcome": outcome,
+                        "detail": f"no outcomes file; exit code "
+                                  f"{r.returncode} is the verdict"}]
+            if r.returncode != 0:
+                fails += 1
+        else:
+            if not entries and r.returncode not in (0, 1):
+                entries = [{"gate": "check_render",
+                            "check_id": "check_render:overall",
+                            "section": "", "outcome": "ERROR",
+                            "detail": f"checker wrote no outcomes "
+                                      f"and exited {r.returncode}"}]
+            blocking = [e for e in entries
+                        if e["outcome"] in BLOCKING_OUTCOMES]
+            fails += len(blocking)
+            print(f"check_render outcomes: "
+                  f"{len(entries)} lines, "
+                  f"{len(blocking)} blocking "
+                  f"(exit {r.returncode} superseded by the "
+                  f"outcomes file where they disagree)")
+        report_outcomes(entries)
+        record_gate_outcomes(record_path, entries)
+        print(f"check_render: {secs}s, segments preserved at "
+              f"{segfile} regardless of gate lines")
     if args.plan_frames and len(segments) == 1:
         only = joined[segments[0]["id"]]
         t0 = time.perf_counter()
@@ -406,6 +683,13 @@ def main() -> int:
         if r.returncode != 0:
             print(r.stderr[-1500:])
             fails += 1
+        fg_outcome = {0: "PASS", 1: "FAIL"}.get(r.returncode, "ERROR")
+        fg_entries = [{"gate": "final_gates",
+                       "check_id": "final_gates:overall",
+                       "section": "", "outcome": fg_outcome,
+                       "detail": f"exit code {r.returncode}"}]
+        report_outcomes(fg_entries)
+        record_gate_outcomes(record_path, fg_entries)
         print(f"final_gates: exit {r.returncode}, {secs}s")
     return 1 if fails else 0
 
