@@ -1,0 +1,48 @@
+# Episode 9 hero-chart data — transcribed at the scenes stage, 2026-11-24
+# Source of record: Board of Governors, Banking and Monetary Statistics 1941-1970 (FRASER title 41;
+# file BMS41-70_complete.pdf, https://fraser.stlouisfed.org/docs/publications/bms/1941-1970/BMS41-70_complete.pdf)
+#   gold_usd_m          : Table 14.1 "U.S. Reserve Assets, end of month, 1942-70", annual block, printed p. 899
+#                         (PDF p. 895) — "Gold stock, Total" column, end of December.
+#   claims_total_usd_m  : Table 15.1 "U.S. Liquid and Nonliquid Liabilities to Foreign Official Institutions,
+#                         and Liquid Liabilities to All Other Foreigners, varying dates, 1949-70", printed
+#                         pp. 932-933 (PDF pp. 927-928) — "Total" liabilities to foreign countries, end of December.
+#   claims_official_usd_m: Table 15.1, "Official institutions — Total" column, end of December. Published only
+#                         from 1959; for 1949-1958 the table prints the official short-term liabilities
+#                         reported by banks in the U.S. only, recorded here in claims_official_st_reported_usd_m
+#                         (the official Total column is dotted "not available" for those years).
+# Dual-line Decembers (Table 15.1 footnotes 10/12: coverage changes) — the value recorded is the SECOND
+# printed line (comparable with the following date); first-line values: total 1960: 20994, 1961: 22853,
+# 1963: 26433, 1964: 29313, 1966: 31145, 1967: 35819, 1968: 38687, 1969: 45755, 1970: 47009;
+# official 1960: 11078, 1962: 12948, 1963: 14459, 1964: 15790, 1966: 14841, 1967: 18201, 1968: 17407,
+# 1969: 15975, 1970: 23786.
+# Cross-checks: gold 1949 = 24,563 equals the packet's Z.1 anchor (sources/gold-stock-and-claims-1949-1971.csv);
+# gold 1964-1970 agree with Table 14.3's U.S. column December rows; every Table 15.1 December row used here
+# was verified against its printed components (e.g. 1959: IMF 500 + official 10,120 + commercial banks
+# abroad 4,678 + other foreigners 2,940 + intl. organizations 1,190 = total 19,428).
+# The chart may assert ONLY these transcribed values plus the verified August 1971 anchors:
+# gold 10,229 (Katz, Aug 15 1971 adj.) and uncovered official claims 34,289 / total 37,274 (Katz Table 2,
+# nine major foreign central banks, Aug 19 1971) — a narrower universe than the annual total-claims line,
+# and labelled as the Federal Reserve's own closing count wherever it appears.
+year,gold_usd_m,claims_total_usd_m,claims_official_usd_m,claims_official_st_reported_usd_m
+1949,24563,6937,,2908
+1950,22820,8892,,3620
+1951,22873,8849,,3548
+1952,23252,10431,,4654
+1953,22091,11357,,5667
+1954,21793,12454,,6770
+1955,21753,13524,,6953
+1956,22058,15291,,8045
+1957,22857,15825,,7917
+1958,20582,16845,,8665
+1959,19507,19428,10120,9154
+1960,17804,21027,11088,10212
+1961,16947,22936,11830,10940
+1962,16057,24268,12914,11963
+1963,15596,26394,14425,12467
+1964,15471,29364,15786,13220
+1965,13806,29569,15826,13066
+1966,13235,31020,14896,12539
+1967,12065,35667,18194,14027
+1968,10892,38473,17340,11318
+1969,11859,45914,15998,11077
+1970,11072,46960,23775,19333
