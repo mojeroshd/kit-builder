@@ -1946,3 +1946,62 @@ lines and time windows (currently empty "SAYS:" / "0.0s-0.0s"),
 questions.json reads ShareDonut title/values as the expected
 reading (currently empty), probes ordered chronologically
 with the held-final frame last.
+
+## 2026-11-24 — Stability build lands as library v2.2 (شورا #4 implemented)
+
+The شورا #4 package (DECISIONS 2026-11-24, E7 landing entry,
+item 4) is built and merged. Contents: machine-readable
+contracts for all 18 templates (`src/contracts.json`; the
+validator rejects out-of-envelope episode data in seconds,
+naming template + field + envelope); `tools/geometry_check.mjs`
+(resolved-box checks without rendering — text fit, band/span
+overlap, crop contains the focal at both camera ends); the
+generated edge grid (`tools/run_edge_grid.py`, 64 boundary
+cases from the contracts; tier 1 data/geometry, tier 2 rendered
+stills; `--self-test` proves red→green); the still-preflight
+moved BEFORE the full render (`tools/still_preflight.py`
+writes a hash-bound preflight-record.json; the packager and
+the full-mode render driver refuse data no matching record
+binds); the determinism spot-check at join
+(`tools/determinism_check.py`); and hardening (a)–(d) from the
+E7 landing entry. All 18 goldens pixel-identical under v2.2;
+limits.json changed only in the version string. Lesson L385
+records how to run the v2.2 order. STAGE_RULES.md unchanged —
+no gate change was needed: the stills-review record already
+described a pre-render review; the tooling order now matches
+it. E8 is the first episode under the v2.2 funnel and starts
+the 3-episode stability qualification count.
+
+Three build findings are recorded as decisions:
+
+1. **Focal scope.** `focal_required` binds the photo-subject
+   templates (PhotoFull, PhotoCard, NumberCard,
+   KineticStatement, QuoteCard-with-asset, MapShot). The ten
+   chart templates' assets are dimmed backdrops under the
+   chart panel, not photo subjects; each carries a
+   `focal_note` in contracts.json instead. Extending the
+   requirement to chart backdrops is a one-line-per-template
+   contract change if ever wanted.
+2. **Width-bound fields.** For single-line fields (captions,
+   map labels, card titles), the binding envelope is rendered
+   width, not character count: a widest-glyph string at
+   max_chars cannot fit at the minimum font size. Those grid
+   cases are `expect: "reject-clean"` — the layout rejects
+   them fail-closed with a fit error, never a silent overflow;
+   realistic prose at the same max_chars passes. No limits
+   values changed.
+3. **Motion clips deferred.** شورا item 3's short low-res
+   clips for motion-risky templates were NOT built: the
+   scene_sample stage already renders motion samples of
+   flagged segments before the full render, and the F7 video
+   cold review judges motion on the finished file. The
+   preflight's new work is the stills + record + refusal.
+   Recorded here so the deferral is a decision, not a gap
+   discovered later.
+
+Coordinator verification at merge: the four new negative
+suites and the grid self-test re-run green; the stored
+render.yml needs no change (its gate step calls
+render_chunks.py in --join-only mechanics mode, which the
+refusal deliberately leaves usable; packaging — the gated
+step — happens locally with the preflight record).
