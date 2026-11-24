@@ -52,6 +52,14 @@ These tests pin the fail-closed behaviour of both:
   driver join, check outcomes carry one
     unadjudicated FAIL line              -> exit 1, segments
     STILL preserved, run record names the line
+  driver join, determinism spot-check
+    PASS (real still, real checker)      -> exit 0, PASS recorded
+  driver join, determinism spot-check
+    FAIL (wrong still)                   -> exit 0 (the spot-check
+    is recorded, not blocking — R4-C), FAIL named in gate_outcomes
+  driver join, preflight record altered
+    after its self-hash (determinism
+    BLOCKED)                             -> exit 1, segments preserved
 
 Fixtures are generated in a temp dir (a fake `remotion` shell
 script stands in for the CLI; ffmpeg makes the tiny real mp4s).
@@ -497,6 +505,110 @@ def main() -> int:
                and (outdir / "segments.json").exists()
                and len(named) == 1
                and "FAIL" in r.stdout,
+               r.stdout + r.stderr + f" outcomes={outcomes}")
+
+        # ---- driver join: determinism spot-check accounting --------
+        # Post-E8 fix build, integration amendment: determinism is
+        # a recorded SPOT-CHECK (R4-C's letter). A FAIL is printed
+        # loudly and recorded in gate_outcomes for triage but does
+        # NOT fail the join (the 0.5% threshold is uncalibrated
+        # against bake grain — on E8 the frame-accurate checker
+        # reports textured shots above it). BLOCKED (the preflight
+        # record was altered after its self-hash) still fails the
+        # join: the evidence itself cannot be trusted. These cases
+        # run the REAL determinism_check against a real still.
+        import importlib.util as _ilu
+        sys.path.insert(0, str(HERE))
+        _spec = _ilu.spec_from_file_location(
+            "still_preflight", HERE / "still_preflight.py")
+        _spf = _ilu.module_from_spec(_spec)
+        _spec.loader.exec_module(_spf)
+
+        det_stills = td / "det-stills"
+        det_stills.mkdir()
+        r = subprocess.run(
+            ["ffmpeg", "-y", "-v", "error", "-i", str(fresh),
+             "-vf", "select='eq(n\\,5)'", "-vsync", "0",
+             str(det_stills / "S1__final.png")],
+            capture_output=True, text=True)
+        assert r.returncode == 0, r.stderr
+        bad_stills = td / "det-stills-bad"
+        bad_stills.mkdir()
+        r = subprocess.run(
+            ["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i",
+             "color=c=magenta:size=320x240", "-frames:v", "1",
+             str(bad_stills / "S1__final.png")],
+            capture_output=True, text=True)
+        assert r.returncode == 0, r.stderr
+        det_body = {"probes": [{"shot_id": "S1",
+                                "key_still": "S1__final.png",
+                                "frame_in_shot": 5, "fps": 30}]}
+        det_rec = td / "det-preflight-record.json"
+        det_rec.write_text(json.dumps(_spf.seal_record(det_body)))
+        det_rec_bad = td / "det-preflight-record-tampered.json"
+        tampered = json.loads(det_rec.read_text())
+        tampered["created"] = "altered after the preflight ran"
+        det_rec_bad.write_text(json.dumps(tampered))
+
+        def det_join(name, stills_dir, record):
+            project = make_project(td / f"det-{name}", frames=10)
+            outdir = td / f"out-det-{name}"
+            (outdir / "chunks").mkdir(parents=True)
+            (outdir / "chunks" / "SegA-000000-000009.mp4") \
+                .write_bytes(fresh.read_bytes())
+            shotlist = td / f"det-{name}-shotlist.json"
+            shotlist.write_text(json.dumps({"shots": []}))
+            manifest = td / f"det-{name}-manifest.json"
+            manifest.write_text(json.dumps({"shots": []}))
+            outcomes_f = td / f"det-{name}-outcomes.json"
+            outcomes_f.write_text(json.dumps([]))
+            record_p = outdir / "run-record.json"
+            env = {**os.environ,
+                   "RPN_STUB_OUTCOMES": str(outcomes_f),
+                   "RPN_STUB_EXIT": "0"}
+            r = run([str(DRIVER), "--project", str(project),
+                     "--out", str(outdir), "--join-only",
+                     "--shotlist", str(shotlist),
+                     "--manifest", str(manifest),
+                     "--check-render", str(stub),
+                     "--preflight-record", str(record),
+                     "--stills-dir", str(stills_dir),
+                     "--record", str(record_p)], env=env)
+            rec = json.loads(record_p.read_text()) \
+                if record_p.exists() else {}
+            return r, outdir, rec.get("gate_outcomes", [])
+
+        def det_outcome(outcomes, outcome):
+            return [e for e in outcomes
+                    if e.get("gate") == "determinism_check"
+                    and e.get("check_id") == "spot-check"
+                    and e.get("outcome") == outcome]
+
+        r, outdir, outcomes = det_join("pass", det_stills, det_rec)
+        expect("join determinism PASS: exit 0, PASS recorded",
+               r.returncode == 0
+               and len(det_outcome(outcomes, "PASS")) == 1,
+               r.stdout + r.stderr + f" outcomes={outcomes}")
+
+        r, outdir, outcomes = det_join("fail", bad_stills, det_rec)
+        expect("join determinism FAIL: exit 0 (spot-check recorded, "
+               "not blocking), FAIL in gate_outcomes, segments kept",
+               r.returncode == 0
+               and len(det_outcome(outcomes, "FAIL")) == 1
+               and (outdir / "SegA.mp4").exists()
+               and "does not block the join" in r.stdout,
+               r.stdout + r.stderr + f" outcomes={outcomes}")
+
+        r, outdir, outcomes = det_join("blocked", det_stills,
+                                       det_rec_bad)
+        blocked = [e for e in outcomes
+                   if e.get("gate") == "determinism_check"
+                   and e.get("outcome") == "BLOCKED"]
+        expect("join determinism BLOCKED (altered preflight "
+               "record): exit 1, segments STILL preserved",
+               r.returncode == 1
+               and len(blocked) == 1
+               and (outdir / "SegA.mp4").exists(),
                r.stdout + r.stderr + f" outcomes={outcomes}")
 
     print()
