@@ -25,6 +25,131 @@
       "sealed_on": "2026-11-24",
       "sha256": "4cb8d28b7552dae20f7c9f23606106f3df4f36b79d59f133d855e57b11f9c8b7"
     },
+    "full_render": {
+      "artifact": "full-render-record.json",
+      "attestations": [
+        {
+          "rule": "F1",
+          "status": "done"
+        },
+        {
+          "rule": "F2",
+          "status": "done"
+        },
+        {
+          "rule": "F3",
+          "status": "done"
+        },
+        {
+          "rule": "F4",
+          "status": "done"
+        },
+        {
+          "rule": "F5",
+          "status": "done"
+        },
+        {
+          "rule": "F6",
+          "status": "done"
+        }
+      ],
+      "cold_review": {
+        "file_sha256": "350b017c9a9e75faa0b3b711ef49893e259bf570c59c95511697a30e84798248",
+        "routes": [
+          "gemini-web",
+          "chatgpt-web"
+        ],
+        "triage_ref": "docs/ledger/task/e8-panic-1792/cold-review-triage-full.md",
+        "triage_sha256": "2498dd88106993daa62e90975c26fa8c266c4a8b2f6ffb187245db0d4977a08d"
+      },
+      "date": "2026-11-24",
+      "prev_digest": "29f164483cc97884f413d15ae0c7676402e7d22fdb49e4f4974768236b7eaa2c",
+      "recorded_by": "Agent (E8 full-render seal)",
+      "sealed_on": "2026-11-24",
+      "sha256": "1ec19a3e4a0ed868b3fd09a0ce77527130cfd770c25a8dbdc46288a32596b944",
+      "stills_review": {
+        "muted_probe": {
+          "questions": 17,
+          "results": [
+            {
+              "qid": "Q-E8_03",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E8_09",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E8_11",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E8_12",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E8_16",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E8_18",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E8_22",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E8_26",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E8_32",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E8_35",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E8_36",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E8_43",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E8_46",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E8_47",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E8_52",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E8_54",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E8_58",
+              "verdict": "match"
+            }
+          ]
+        },
+        "pack_ref": "docs/ledger/task/e8-panic-1792/stills-pack-full/pack.json",
+        "pack_sha256": "aa1d713749b734af391caefc52149ccd0291899420549a306ad53014df2f05c1",
+        "routes": [
+          "gemini-web"
+        ],
+        "triage_ref": "docs/ledger/task/e8-panic-1792/stills-triage-full.md",
+        "triage_sha256": "2f2cf8f9c39621c6c833f611424f0173e0961a39ed224ee0d940cd656324274e"
+      }
+    },
     "scene_sample": {
       "artifact": "scene-sample-record.json",
       "attestations": [
@@ -290,5 +415,5 @@
       "sha256": "3e51e73baceb3e9921b270d3f913e5005d61276dec5a00ac7fba6afcb1bead84"
     }
   },
-  "state_sha256": "bf86f1473bcad719ed55fb63b7879b7e9bbb8602e32de0207fc32629d5950ca2"
+  "state_sha256": "6598e64c58cc82863bd3653fd42b474b6d8f2fd09180b127bcebeaa2a43ffdc2"
 }

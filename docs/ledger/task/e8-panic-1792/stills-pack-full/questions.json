@@ -1,0 +1,195 @@
+{
+ "questions": [
+  {
+   "qid": "Q-E8_03",
+   "shot_id": "E8_03",
+   "template": "MapShot",
+   "key_still": "E8_03__final.png",
+   "question": "The map's line has finished drawing. Describe the route it draws: where does it start, where does it end, and does it travel over land or by sea? What does the map's title say?",
+   "expected": {
+    "title": "WALL STREET — THE BROKERS' GROUND",
+    "narration": [
+     "Eight weeks later, twenty-four brokers signed a single page of promises — the paper the New York Stock Exchange counts as its birth certificate."
+    ]
+   }
+  },
+  {
+   "qid": "Q-E8_09",
+   "shot_id": "E8_09",
+   "template": "NumberCard",
+   "key_still": "E8_09__final.png",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$64.5M",
+    "line": "OF WAR DEBT, CONVERTED INTO NEW BONDS"
+   }
+  },
+  {
+   "qid": "Q-E8_11",
+   "shot_id": "E8_11",
+   "template": "NumberCard",
+   "key_still": "E8_11__final.png",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$10,000,000",
+    "line": "CAPITAL OF THE BANK OF THE UNITED STATES"
+   }
+  },
+  {
+   "qid": "Q-E8_12",
+   "shot_id": "E8_12",
+   "template": "MoneyFlow",
+   "key_still": "E8_12__final.png",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "THE GEAR THE CRASH TURNS ON",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E8_16",
+   "shot_id": "E8_16",
+   "template": "NumberCard",
+   "key_still": "E8_16__final.png",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$280",
+    "line": "BID UP FROM $25"
+   }
+  },
+  {
+   "qid": "Q-E8_18",
+   "shot_id": "E8_18",
+   "template": "NumberCard",
+   "key_still": "E8_18__final.png",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$200,000",
+    "line": "SETON BOUGHT IN NEW YORK"
+   }
+  },
+  {
+   "qid": "Q-E8_22",
+   "shot_id": "E8_22",
+   "template": "BarChart",
+   "key_still": "E8_22__final.png",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "THE NATIONAL BANK BY JANUARY 31",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E8_26",
+   "shot_id": "E8_26",
+   "template": "NumberCard",
+   "key_still": "E8_26__final.png",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$203,000",
+    "line": "LENT BY WALTER LIVINGSTON ALONE"
+   }
+  },
+  {
+   "qid": "Q-E8_32",
+   "shot_id": "E8_32",
+   "template": "BarChart",
+   "key_still": "E8_32__final.png",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "THE SPECIE DRAIN — GOLD AND SILVER HELD",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E8_35",
+   "shot_id": "E8_35",
+   "template": "LineChart",
+   "key_still": "E8_35__final.png",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "THE SIXES — PRICE OF $100 FACE",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E8_36",
+   "shot_id": "E8_36",
+   "template": "BarChart",
+   "key_still": "E8_36__final.png",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "WHAT FELL HARDEST — SHARE PRICES",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E8_43",
+   "shot_id": "E8_43",
+   "template": "NumberCard",
+   "key_still": "E8_43__final.png",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$100,000",
+    "line": "FOR SETON'S BUYING"
+   }
+  },
+  {
+   "qid": "Q-E8_46",
+   "shot_id": "E8_46",
+   "template": "NumberCard",
+   "key_still": "E8_46__final.png",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$243,000",
+    "line": "OF TAXPAYERS' MONEY"
+   }
+  },
+  {
+   "qid": "Q-E8_47",
+   "shot_id": "E8_47",
+   "template": "AreaCompare",
+   "key_still": "E8_47__final.png",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "SEVENTY-FIVE CENTS ON THE DOLLAR",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E8_52",
+   "shot_id": "E8_52",
+   "template": "MapShot",
+   "key_still": "E8_52__final.png",
+   "question": "The map's line has finished drawing. Describe the route it draws: where does it start, where does it end, and does it travel over land or by sea? What does the map's title say?",
+   "expected": {
+    "title": "UP THE HUDSON — THE LIVINGSTON ESTATES",
+    "narration": [
+     "Walter Livingston's two hundred and three thousand went into Duer's machine; he ended by announcing his own insolvency, and retreating to his family's estates upstate."
+    ]
+   }
+  },
+  {
+   "qid": "Q-E8_54",
+   "shot_id": "E8_54",
+   "template": "NumberCard",
+   "key_still": "E8_54__final.png",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$5,000,000",
+    "line": "JEFFERSON'S RECKONING OF THE LOSSES"
+   }
+  },
+  {
+   "qid": "Q-E8_58",
+   "shot_id": "E8_58",
+   "template": "NumberCard",
+   "key_still": "E8_58__final.png",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "0",
+    "line": "AMERICAN BANKS FAILED"
+   }
+  }
+ ]
+}
