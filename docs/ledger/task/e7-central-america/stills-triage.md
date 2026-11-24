@@ -606,3 +606,209 @@ was therefore re-verified independently by the funnel below.
 540p review encode: `runtime/e7/frozen/e7-full-review540.mp4`
 (20,821,264 bytes) for the coordinator's F7 cold review.
 full_render is NOT sealed by this build; no upload anywhere.
+
+---
+
+## F8 STILLS COLD REVIEW — coordinator triage (2026-11-24)
+
+Route: Gemini web (chat https://gemini.google.com/app/06fc34834b56ade6),
+signed in as kokojamboooai; the skill's stills cold prompt verbatim +
+the pack's 10 questions appended. Pack reviewed: pack_sha256
+98f7a2b79dd9a5525a9c6b19b3f708fc750e23e6c2f11e2e5b2e6d25a2c936fe
+(19 sheets, 55 shots). Gemini's 10-attachment cap forced the sheets
+into two messages in one chat (00-09, then 10-18); the complete
+second reply covers all 19 sheets and all 10 questions.
+
+### Muted-viewer probe — readings vs expected (all resolved on the
+### full-size key stills, coordinator-verified)
+
+- Q-E7_02: Gemini read "$1.2 MILLION" — MATCH. Sub-line "not clear
+  at this resolution": sheet-scale artifact; the key still reads
+  REGISTERED TREASURE, SHIPPER BY SHIPPER clearly. MATCH.
+- Q-E7_04: Gemini read 425 in early frames and 37 in the last probe,
+  unsure of the final. The key still E7_04__final.png shows 425 /
+  OF 578 ABOARD — MATCH. The 37 is a mid-count probe value (counts
+  roll through anchors by design); sheet probes are not the held
+  final frame.
+- Q-E7_13: Gemini described a southern coastal arc, start/end and
+  title "not clear". Key still: title THE NEW GOLD CAME BY SEA,
+  route complete, endpoint ring on New York, sea route throughout —
+  the reading substantially MATCHES the drawn route; the unclear
+  parts are sheet resolution. MapShot stops carry no printed labels
+  by template design; the narration names each stop as its dot
+  lands (standing design note from the samples ChatGPT round —
+  the probe's route description is correct, so no label change).
+- Q-E7_16: "$20" — MATCH (sub-line sheet-resolution, key still
+  verified in Phase 1 funnel probes).
+- Q-E7_18: title read correctly (MAP showing the line of the
+  PANAMA RAIL-ROAD) — MATCH. Route start/end "not clear" at sheet
+  scale; key still + check_render map registration (drift 9.6px,
+  on-line 0.93) stand. MATCH.
+- Q-E7_32: Gemini read 153 then 28, unsure of the final. Key still
+  E7_32__final.png shows 153 / PEOPLE LIVED in true Playfair —
+  MATCH. The 28 is a mid-count probe value.
+- Q-E7_34: "$4 MILLION" — MATCH.
+- Q-E7_44: "$150 MILLION" — MATCH.
+- Q-E7_48: Gemini read the title only partially ("THE ...
+  SETTLEMENT") and the centre as "100%". Key still
+  E7_48__final.png shows THE 1996 SETTLEMENT, THE INSURERS 8%,
+  DISCOVERY TEAM 92%, centre 100% OF LOCATED GOLD — MATCH against
+  the manifest. NOTE: questions.json's expected for E7_48 was
+  recorded EMPTY (title "", values []) — a pack-tool extraction
+  gap for ShareDonut, logged with the pack fixes below; the
+  comparison above is against the manifest's recorded values.
+- Q-E7_49: "$12.5" — MATCH.
+
+No muted-probe mismatch survives at full size; every mismatch above
+is noted with its resolution as F8 requires.
+
+### Findings triage
+
+ACCEPTED (1):
+- E7_29 backing framing: Gemini flagged an awkward waist-down crop
+  of a man holding a coat. Coordinator frame-verified on the
+  start/mid/final stills and the pool asset (grant.jpg, 919x1484):
+  the asset is the FULL-LENGTH portrait of Alexander Grant, fireman
+  of the Central America (Harper's Weekly, Oct. 17, 1857, Brady
+  photograph), identity audit correct — but the shot's cover-fit +
+  push-in framing shows only the torso/legs for the whole 11.5 s;
+  the portrait's head is never in frame behind a line that names
+  Herndon and the boats Grant survived by. Root cause: no focal
+  recorded for a portrait-orientation backing, so the framing
+  centred mid-body (the pool records no face box for this asset —
+  the disclosed face-geometry gap). FIX: props.focal on the head/
+  upper body for E7_29, segment re-render, pack rebuilt; the
+  fix's stills are coordinator-verified (see the fix addendum).
+
+REJECTED with frame evidence:
+- "Backward/truncating text" on KineticStatement rows, "cards
+  vanish in frame 3", "route gone in frames 2-3", "E7_56 out of
+  sequence": contact-sheet probe artifacts. The pack's three
+  probes per shot are element-boundary frames, not a chronological
+  viewing sequence; statement groups replace by design (the locked
+  word-by-word/group format), number cards exit when their spoken
+  line ends, and rows are packed by shot id while the episode's
+  play order is the manifest's (E7_57 plays inside the Ledger
+  sequence). The video cold reviews of the samples (rounds 1-5)
+  watched the same templates in motion and raised none of this;
+  check_render's appearance audit on the full render is clean.
+- "Sub-lines too small to read" (all NumberCards, E7_55, E7_57):
+  sheet-scale readings; the same lines read clearly on the
+  1920x1080 key stills (verified above) and passed the funnel's
+  readability probes. The full render is 1080p; the sheets are
+  downscaled composites.
+- E7_33 "frame 3 harder to read" / E7_35 "frame 3 pulls back":
+  probe frames at different zoom moments; the landed frames were
+  coordinator-verified in Phase 1 (E7_33 28.6 px/line on the
+  banded paragraph; E7_35's closing sentence readable in full).
+- E7_47 right-edge text exit + lower contrast in frame 3: the two
+  observations recorded in Phase 1 stand as adjudicated (cropped
+  document page; credit verified in full). No new element.
+- E7_01 "label vanishes, strip appears at top": the shot's second
+  designed caption element (the paper's own headline) entering on
+  its spoken line — composed entrance, not a jump cut.
+- E7_51 "frame 3 leaves just 'In'": mid-reveal probe of the
+  word-by-word reveal — the locked typography working as designed
+  (settled, closed 2026-11-22).
+
+Watch items from the samples rounds — closed:
+- E7_02 crowd backdrop: period California miners engraving, the
+  gold's origin community — stands (round-3 adjudication).
+- E7_39 Buchanan backdrop: same-issue cartoons/ads page; the final
+  still shows the per-line plates hugging each spoken line exactly
+  per the owner's plate rule; the Buchanan quote keeps ONE
+  treatment in the episode (E7_39). Closed.
+- E7_47 observations: recorded above. Closed.
+
+### Pack-tool defects found by this review (library hardening list,
+### not episode defects — the review still functioned)
+1. Sheets print "SAYS:" with NO spoken line under any row, and
+   headers print "0.0s-0.0s" — build_stills_pack.py's spoken-line
+   and timing fields come out empty. Fix before the next episode's
+   pack: print each shot's spoken line and real time window.
+2. questions.json records an EMPTY expected for ShareDonut
+   (E7_48) — the extractor does not read chart title/values.
+3. Probe selection picks element-boundary frames that read as a
+   non-chronological sequence; order probes chronologically and
+   prefer the held-final frame for the last probe.
+
+F8 verdict: PASS with the single accepted fix (E7_29 focal). The
+stills_review record for the full_render seal binds the REBUILT
+pack (post-fix) and this triage file.
+
+## F8 FIX ADDENDUM (2026-11-24, fix-round agent)
+
+The accepted fix is applied and the full file rebuilt. Data-level
+only; the library was not touched.
+
+**What changed for E7_29** (episode spec `build/spec.py`; shotlist
+rebuilt through the normal path and re-validated, 55 shots PASS):
+- `props.focal` {x: 0.47, y: 0.053} on the grant.jpg backing (the
+  library's focalFor/PhotoBg object-position mechanism).
+- Statement zone "center" -> "lower" (the library's recorded
+  lower statement zone), so the three statement plates sit at
+  y 604/705/807 of 1080, below the face.
+- `props.camera` {scaleFrom: 1.02, scaleTo: 1.06, txFrom: -1.2,
+  txTo: 1.2} (the library's cameraFor props override).
+
+**Why focal alone could not pass** (measured on rendered frames,
+single-shot iteration): the head's true span on the asset is
+y 0.0495-0.2227 (0.173 of the asset height; on-asset visual
+grounding under-measures the hair/beard fringe). Under cover-fit
+the head occupies ~0.55 of the frame height at the seed camera's
+1.20 end-zoom, so with centred plates it cannot both stay whole
+and clear the first plate. Focal {0.47, 0.13} (the brief's start)
+clipped the hair at the final frame; focal {0.47, 0.06} + lower
+zone still clipped the hair at 1.20. The recorded camera above
+keeps the head at ~0.53 of frame height, whole, with the beard
+clear of the first plate.
+
+**Before / after** (probe stills, start / mid / final):
+- Before: the head was never in frame in any probe; the frame
+  showed torso/legs only for the whole 11.5 s.
+- After (final production stills, 1920x1080, extracted from the
+  rebuilt SegD segment): start - head y 30-540/1000, no plate
+  present; mid - head fully in frame, face clear of the two
+  plates present; final - head y 10-540/1000 (hair ~11 px inside
+  the top edge), first plate top at 558/1000 (beard clearance
+  ~19 px), credit "Harper's Weekly - Oct. 17, 1857 (photograph
+  by Brady)" in full in all three.
+
+**Rebuild**: only the chunks containing E7_29 were re-rendered
+(SegD 0-899 and SegD 900-1584, same local render_chunks route as
+Phase 2's fallback); SegD-000900-001799 rebuilt by stream-copy
+concat with the untouched 1585-1751 and 1752-1799 sub-chunks.
+Every other chunk byte-identical; the re-join verified all six
+segments fail-closed and SegA/B/C/E/F are md5-identical to the
+Phase 2 assembly. Incident: the first SegD 900-1584 render's
+output file was lost to a runtime restart after its verify
+printed; it was re-rendered and re-verified (685 frames) before
+use.
+
+**New deliverable**: `audio-full/e7-full.mp4` SHA-256
+`793b88bbd75850a72875c7b0bedbdf5ea4bd90a20043966d09690664b7b1a6e9`,
+442,575,316 bytes, 17,982 frames, 599.40 s. The previous file is
+preserved at `audio-full/e7-full-prev-46d9cefd.mp4`.
+**Audio identity**: the new file's audio stream (ffmpeg stream
+copy) hashes to
+`11d260afd40ea9109301038d9035e3a47d0d4a39f0a283bb44ae50e7390bb88e`,
+byte-identical to the previous file's audio stream; the mix was
+rebuilt by the unchanged build_audio_e7_full.py from the sealed
+master (its final verify: LUFS -14.8, TP -1.43, REL -13.84 dB).
+**Gates on the new file**: final_gates PASS (17982/17982 frames,
+vdur=adur=599.40, silence 0, black 0, LUFS -14.8, TP -1.43);
+check_render scoped to SegD CHECK PASS (section A manifest math
+on the full manifest incl. the new E7_29 geometry; pixel probes
+for SegD's 8 shots; appearance audit clean); small_speaker PASS
+(REL -13.84 dB, narration stem silence-padded 599.32->599.40 s
+for window alignment, measurement input only - the same
+disposition as Phase 2).
+**Stills pack rebuilt**: 55 shots, 19 sheets, 10 questions; NEW
+pack_sha256
+`432f53e653556413e2f97292c026db4cf1d260584c2109350fadb50280f6c214`
+(supersedes 98f7a2b7...). E7_29's three stills in the pack are
+now 1920x1080 extractions from the rebuilt segment (the other
+shots' stills remain the 960x540 extractions; the pack tool
+thumbnails uniformly). The 540p review encode
+`e7-full-review540.mp4` was regenerated from the new full file.
+

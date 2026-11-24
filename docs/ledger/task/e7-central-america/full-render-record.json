@@ -11,11 +11,13 @@
  "date": "2026-11-23",
  "deliverables": {
   "full_file": "runtime/e7/frozen/audio-full/e7-full.mp4",
-  "full_file_bytes": 443570201,
+  "full_file_bytes": 442575316,
   "full_file_frames": 17982,
-  "full_file_sha256": "46d9cefd5b2f5fd63eb871817699510e262ee8146fdbd97fb27022840564daca",
-  "note": "Phase 2 complete 2026-11-24: full render built (hybrid Actions + local fallback chunks, driver-verified join), mixed from the sealed master, full funnel PASS. NOT sealed — the coordinator seals full_render after the F7/F8 reviews. The 960x540 proxy renders remain in runtime/e7/frozen/render-proxy/.",
-  "review_encode_540p": "runtime/e7/frozen/e7-full-review540.mp4"
+  "full_file_sha256": "793b88bbd75850a72875c7b0bedbdf5ea4bd90a20043966d09690664b7b1a6e9",
+  "note": "Phase 2 complete 2026-11-24: full render built (hybrid Actions + local fallback chunks, driver-verified join), mixed from the sealed master, full funnel PASS. NOT sealed \u2014 the coordinator seals full_render after the F7/F8 reviews. The 960x540 proxy renders remain in runtime/e7/frozen/render-proxy/.",
+  "review_encode_540p": "runtime/e7/frozen/e7-full-review540.mp4",
+  "review540_sha256": "20c8c407bacdb70a1de1bb2667c129520641b362436c92b904fec370b968d4de",
+  "review540_bytes": 27611918
  },
  "episode": "E7 \u2014 The Gold That Never Arrived: The Ship of Gold and the Panic of 1857 (SS Central America, 1857)",
  "format_library": "Frozen Format v2.1 (kit main 119d1e6) + early-detection layer; library NOT edited by this build",
@@ -62,12 +64,12 @@
   "validate_shotlist": "PASS \u2014 55 shots, 110 cues covered exactly once, 53 unique assets, all text within limits, all holds satisfy D6"
  },
  "phase_2": {
-  "actions_runs": "45248342797: all 23 chunks failed (corrupt lock generated from the pilot's symlinked node_modules farm — empty @remotion/cli entry, no bin). 45249244206 (registry-regenerated lock, npm ci proven locally): 21/23 chunks verified on runners; SegD 900-1799 FIT FAIL (fallback measurement of '153', 146.3 px — same poisoning as the Phase 1 repro, chunk-position dependent); SegE 900-1799 quote-bg-04 404 (packager packs only data-named images; v2.1 quote backdrops in public/img are not packed — gap recorded for the coordinator).",
+  "actions_runs": "45248342797: all 23 chunks failed (corrupt lock generated from the pilot's symlinked node_modules farm \u2014 empty @remotion/cli entry, no bin). 45249244206 (registry-regenerated lock, npm ci proven locally): 21/23 chunks verified on runners; SegD 900-1799 FIT FAIL (fallback measurement of '153', 146.3 px \u2014 same poisoning as the Phase 1 repro, chunk-position dependent); SegE 900-1799 quote-bg-04 404 (packager packs only data-named images; v2.1 quote backdrops in public/img are not packed \u2014 gap recorded for the coordinator).",
   "blocker_resolution": "The Phase 1 blocker below is RESOLVED as recorded in stills-triage.md (Phase 2 continuation): the font-metrics regeneration produced zero change (the stored table already equals the shipped font's advances); the 224.5 px price was a fallback-serif measurement of the 3-unique-character string. E7_32 renders clean whenever its chunk starts at the shot; the SegD chunk was split at the shot's boundaries for the full render. Library-side hardening of short-string measurement is an F5-class follow-up for the coordinator, not folded into this build.",
-  "check_render_full": "CHECK PASS on GitHub Actions (one-off check-e7-full workflow, run 45295642131, success; checker elapsed 2751.5 s; log saved at runtime/e7/frozen/check-full.log) — the metered local VM killed three local attempts across runtime replacements; the furthest local attempt had cleared sections A + B (345/345 probes) + black-screen (55/55) + centre-content through E7_17 with zero failures. Checker unmodified, run on the real joined segments (prerelease render-segments-e7-full-20261124).",
+  "check_render_full": "CHECK PASS on GitHub Actions (one-off check-e7-full workflow, run 45295642131, success; checker elapsed 2751.5 s; log saved at runtime/e7/frozen/check-full.log) \u2014 the metered local VM killed three local attempts across runtime replacements; the furthest local attempt had cleared sections A + B (345/345 probes) + black-screen (55/55) + centre-content through E7_17 with zero failures. Checker unmodified, run on the real joined segments (prerelease render-segments-e7-full-20261124).",
   "contact_sheets": "14 sheets, all 55 shots, runtime/e7/frozen/contact-full/",
-  "coordinator_decisions_1_to_4": "Recorded with outcomes in stills-triage.md, section 'Phase 2 continuation — coordinator decisions 1–4 (2026-11-23)': (1) font-metrics regeneration executed, zero change, no metrics commit (an empty commit would be a false record); goldens spot-check G-NumberCard 0.000% (Phase 1's 18/18 stands, library byte-identical); suites PASS except one pre-existing render_pipeline_negative_tests expectation mismatch (driver fails closed via the freshness branch; test expects the probe branch's substring) — not patched, coordinator-owned. (2) E7_35: full Oct. 17, 1857 issue searched (all 16 pages), NO line states the Oct. 14 NY suspension; converted to band_none (spec.py FIN_BN), crop {0.085, 0.391, 0.320, 0.566}, landed frame verified. (3) NumberCard non-change accepted. (4) E7_33 caption residual accepted.",
-  "final_gates": "PASS — frames 17982/17982, vdur=adur=599.40, silence_events 0, black_events 0, LUFS -14.8, TP -1.43",
+  "coordinator_decisions_1_to_4": "Recorded with outcomes in stills-triage.md, section 'Phase 2 continuation \u2014 coordinator decisions 1\u20134 (2026-11-23)': (1) font-metrics regeneration executed, zero change, no metrics commit (an empty commit would be a false record); goldens spot-check G-NumberCard 0.000% (Phase 1's 18/18 stands, library byte-identical); suites PASS except one pre-existing render_pipeline_negative_tests expectation mismatch (driver fails closed via the freshness branch; test expects the probe branch's substring) \u2014 not patched, coordinator-owned. (2) E7_35: full Oct. 17, 1857 issue searched (all 16 pages), NO line states the Oct. 14 NY suspension; converted to band_none (spec.py FIN_BN), crop {0.085, 0.391, 0.320, 0.566}, landed frame verified. (3) NumberCard non-change accepted. (4) E7_33 caption residual accepted.",
+  "final_gates": "PASS \u2014 frames 17982/17982, vdur=adur=599.40, silence_events 0, black_events 0, LUFS -14.8, TP -1.43",
   "join": "render_chunks.py --join-only verified all 23 chunks and all 6 joined segments fail-closed (SegA 2153 + SegB 3793 + SegC 3194 + SegD 3251 + SegE 3484 + SegF 2107 = 17982); segments stream-copy joined to render-full-joined/Full.mp4, independently re-verified 17982 decoded frames at 1920x1080",
   "local_fallback_chunks": "SegE 900-1799 local (900 verified). SegD 900-1799 as three sub-chunks split at E7_32 (900-1584: 685; 1585-1751: 167; 1752-1799: 48), stream-copy concatenated, re-verified 900 frames at 1920x1080",
   "mix": "build_audio_e7_full.py from the sealed master (REL_V3 recipe, loudnorm bus). The build's own final-verify log was lost to a runtime restart after the mux; the mix was re-verified independently by final_gates + small_speaker_check (see below).",
@@ -76,17 +78,18 @@
    "prerelease": "render-inputs-e7-full-20261123 (kit-builder)",
    "segments_prerelease": "render-segments-e7-full-20261124 (kit-builder), zip sha256 e228b5f4ed874b3503e6dc9e96c31a682bd2b8b96b1aae7d84795d2ce9d0fbc8"
   },
-  "small_speaker": "PASS — REL -13.84 dB (approved -13.83 +/- 1.5). Checker needed the narration stem silence-padded 599.32 -> 599.40 s for window alignment (measurement input only).",
+  "small_speaker": "PASS \u2014 REL -13.84 dB (approved -13.83 +/- 1.5). Checker needed the narration stem silence-padded 599.32 -> 599.40 s for window alignment (measurement input only).",
   "stills_pack": {
    "pack_ref": "runtime/e7/frozen/stills-pack/",
-   "pack_sha256": "98f7a2b79dd9a5525a9c6b19b3f708fc750e23e6c2f11e2e5b2e6d25a2c936fe",
+   "pack_sha256": "432f53e653556413e2f97292c026db4cf1d260584c2109350fadb50280f6c214",
    "questions_sha256": "644816534351fb4ab18d4171348253c63d56db73aa9881004061d0c22435a4f1",
-   "muted_probe": "EMPTY by design — the coordinator's F8 review fills the readings and the verdict"
+   "muted_probe": "EMPTY by design \u2014 the coordinator's F8 review fills the readings and the verdict",
+   "note": "Rebuilt after the F8 fix round (E7_29 stills replaced with 1920x1080 extractions from the rebuilt SegD segment); supersedes 98f7a2b7."
   }
  },
  "recorded_by": "Agent (E7 full-render build, task/e7-full-render)",
  "stage": "full_render",
- "status": "PHASE 2 COMPLETE 2026-11-24 — full render built and funnel-verified (check_render CHECK PASS, final_gates PASS, small-speaker PASS REL -13.84 dB); NOT sealed, nothing uploaded — the coordinator runs the F8 stills review + F7 cold review and seals",
+ "status": "PHASE 2 COMPLETE 2026-11-24 \u2014 full render built and funnel-verified (check_render CHECK PASS, final_gates PASS, small-speaker PASS REL -13.84 dB); NOT sealed, nothing uploaded \u2014 the coordinator runs the F8 stills review + F7 cold review and seals",
  "stills_triage_ref": "docs/ledger/task/e7-central-america/stills-triage.md",
  "steering_items": {
   "e7_33_docpage": {
@@ -123,5 +126,34 @@
    "note": "SampleC/D/E re-rendered with the DocPage data fixes + library touch and re-joined with the unchanged audio recipe (REL -13.77 dB, -14.66 LUFS). The sealed samples file is preserved as e7-samples-sealed-b725a044.mp4. Seal implications are the coordinator's."
   },
   "extraction_correction": "The first extraction of the 3 wreck swap pages was off by one PDF page (reads were correct, mapping was wrong); corrected files verified by printed folio, re-baked via prep, SegF proxy chunks re-rendered, stills re-extracted. Details in stills-triage.md."
+ },
+ "f8_fix": {
+  "date": "2026-11-24",
+  "finding": "F8 stills cold review (Gemini web) accepted fix: E7_29 backing framing - grant.jpg portrait's head never in frame (centre-locked cover-fit + seed camera showed torso/legs only).",
+  "change": {
+   "shot": "E7_29",
+   "props_focal": {
+    "x": 0.47,
+    "y": 0.053
+   },
+   "props_camera": {
+    "scaleFrom": 1.02,
+    "scaleTo": 1.06,
+    "txFrom": -1.2,
+    "txTo": 1.2
+   },
+   "statement_zone": "lower (was center)",
+   "why_not_focal_only": "Head spans asset y 0.0495-0.2227 (0.173 of asset height, measured on rendered frames); at the seed camera's 1.20 end-zoom it fills ~0.55 of frame height and cannot stay whole + clear the centred plates. Focal {0.47,0.13} and {0.47,0.06}+lower both clipped the hair at 1.20 (single-shot iteration stills in runtime f8-iter/). The gentler recorded camera + lower zone passes all three probes: final head y 10-540/1000, first plate top 558/1000, credit in full."
+  },
+  "rebuild": "Only SegD chunks 0-899 and 900-1584 re-rendered (local render_chunks route); SegD-000900-001799 rebuilt by stream-copy concat with untouched 1585-1751 + 1752-1799 sub-chunks; join-only re-verified all segments (17,982 total); SegA/B/C/E/F md5-identical to the Phase 2 assembly. One incident: the first 900-1584 render's output file was lost to a runtime restart after verification printed; re-rendered and re-verified (685 frames) before use.",
+  "previous_file_preserved": "audio-full/e7-full-prev-46d9cefd.mp4 (SHA-256 46d9cefd5b2f5fd63eb871817699510e262ee8146fdbd97fb27022840564daca)",
+  "audio_identity": "New file's audio stream SHA-256 11d260afd40ea9109301038d9035e3a47d0d4a39f0a283bb44ae50e7390bb88e - byte-identical to the previous file's audio stream (ffmpeg -map 0:a -c copy). Mix rebuilt by the unchanged build_audio_e7_full.py; its final verify on the new file: LUFS -14.8, TP -1.43, REL -13.84 dB.",
+  "gates_on_new_file": {
+   "final_gates": "PASS - 17982/17982 frames, vdur=adur=599.40, silence 0, black 0, LUFS -14.8, TP -1.43 (final-gates-f8.log)",
+   "check_render": "CHECK PASS scoped to SegD (section A manifest math on the full manifest incl. new E7_29 geometry; pixel probes for SegD's 8 shots; appearance audit clean; check-segd-f8.log). The Phase 2 full check_render PASS was on the previous file's bytes.",
+   "small_speaker": "PASS - REL -13.84 dB (small-speaker-full-f8.json; narration stem silence-padded 599.32->599.40 s for window alignment, measurement input only)"
+  },
+  "stills_pack_sha256": "432f53e653556413e2f97292c026db4cf1d260584c2109350fadb50280f6c214",
+  "review540": "e7-full-review540.mp4 regenerated from the new full file (960x540, libx264 CRF 30, AAC 96k)"
  }
 }
