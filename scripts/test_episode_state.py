@@ -1064,11 +1064,11 @@ class DateGovernance(EpisodeStateFixture):
 
     def test_rerecord_preserves_first_seal(self):
         E.record_stage(self.state, 'topic', 'plan.md', 'test',
-                       '2026-11-25', attestations=attest('topic'))
+                       '2026-11-24', attestations=attest('topic'))
         first = E.load(self.state)['stages']['topic']['sealed_on']
         self.assertIn('T', first)
         E.record_stage(self.state, 'topic', 'plan.md', 'test',
-                       '2026-11-25', attestations=attest('topic'))
+                       '2026-11-24', attestations=attest('topic'))
         self.assertEqual(
             E.load(self.state)['stages']['topic']['sealed_on'], first)
 
