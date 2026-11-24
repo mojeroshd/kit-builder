@@ -1,0 +1,235 @@
+#!/usr/bin/env python3
+"""FROZEN FORMAT — negative tests for the still-preflight and
+the determinism spot-check (stability build, 2026-11-24;
+shora #4 items 3 and 5).
+
+  GOOD preflight on a minimal episode -> record written,
+       probes bound to the key stills
+  BAD  packager with --shotlist but NO record -> refuses
+  BAD  packager with a record for DIFFERENT data -> refuses
+  GOOD packager with the matching record -> packages, and
+       the zip carries gates/preflight-record.json
+  BAD  driver full mode with --shotlist but NO record ->
+       refuses before rendering
+  GOOD determinism: the joined frame matches the key still
+  BAD  determinism: a tampered still is caught
+
+Usage: python3 tools/preflight_negative_tests.py
+Exit 0 when every expectation holds.
+"""
+import json
+import subprocess
+import sys
+import tempfile
+import zipfile
+from pathlib import Path
+
+from PIL import Image
+
+HERE = Path(__file__).resolve().parent
+PREFLIGHT = HERE / "still_preflight.py"
+PACKAGER = HERE / "package_render_inputs.py"
+DRIVER = HERE / "render_chunks.py"
+DETERMINISM = HERE / "determinism_check.py"
+
+LOCK_WITH_CLI = {
+    "name": "fixture", "version": "1.0.0", "lockfileVersion": 3,
+    "packages": {
+        "": {"name": "fixture", "version": "1.0.0",
+             "dependencies": {"@remotion/cli": "4.0.546"}},
+        "node_modules/@remotion/cli": {
+            "version": "4.0.546",
+            "bin": {"remotion": "remotion-cli.js"}},
+        "node_modules/remotion": {"version": "4.0.546"}}}
+
+
+def run(cmd):
+    return subprocess.run([str(c) for c in cmd],
+                          capture_output=True, text=True)
+
+
+def make_project(td: Path) -> Path:
+    project = td / "project"
+    (project / "src").mkdir(parents=True)
+    (project / "public" / "img").mkdir(parents=True)
+    seg = {"id": "SegA", "frames": 360, "w": 1920, "h": 1080,
+           "shots": [{"from": 0, "shot": {"shot_id": "T-PHOTO",
+                                          "asset": {"file": "a1.jpg"}}}]}
+    (project / "src" / "data.json").write_text(json.dumps(
+        {"fps": 30, "segments": [seg]}))
+    (project / "src" / "index.tsx").write_text("export {};\n")
+    (project / "public" / "img" / "a1.jpg").write_bytes(b"\xff\xd8\xff\xd9")
+    (project / "public" / "img" / "grain.png").write_bytes(b"\x89PNG")
+    (project / "package.json").write_text(json.dumps(
+        {"name": "fixture", "private": True,
+         "dependencies": {"@remotion/cli": "4.0.546",
+                          "remotion": "4.0.546"}}))
+    (project / "package-lock.json").write_text(
+        json.dumps(LOCK_WITH_CLI))
+    return project
+
+
+def make_episode(td: Path):
+    assets = td / "assets"
+    assets.mkdir()
+    Image.new("RGB", (1600, 1000), (96, 84, 70)).save(assets / "a1.jpg")
+    cues = {"spans": [
+        {"id": "C1", "span_start": 0.0, "span_end": 6.0,
+         "text": "the bankers met at noon"},
+        {"id": "C2", "span_start": 6.0, "span_end": 12.0,
+         "text": "the ledger closes the story"}]}
+    (td / "cues.json").write_text(json.dumps(cues))
+    pool = {"assets": {"A1": {
+        "file": "a1.jpg", "verdict": "PASS",
+        "license": "Public domain",
+        "narration_line": "the bankers met at noon",
+        "credit": "Public domain"}}}
+    (td / "pool.json").write_text(json.dumps(pool))
+    shotlist = {"shots": [
+        {"shot_id": "T-PHOTO", "template": "PhotoFull",
+         "start": 0.0, "end": 6.0, "duration_s": 6.0,
+         "narration": {"cue_id": "C1"}, "asset_id": "A1",
+         "asset": {"file": "a1.jpg"}, "credit": "Public domain",
+         "props": {"focal": {"x": 0.5, "y": 0.4},
+                   "caption": {"text": "MARCH 1837", "reveal": [1.2, 1.8],
+                               "out": 5.8}}},
+        {"shot_id": "T-END", "template": "EndCard",
+         "start": 6.0, "end": 12.0, "duration_s": 6.0,
+         "narration": {"cue_id": "C2"},
+         "props": {"card": {"title": "THE LEDGER",
+                            "subline": "Time And Ledger",
+                            "reveal": [0.3, 0.9], "out": 5.8}}}]}
+    (td / "shotlist.json").write_text(json.dumps(shotlist))
+    stills = td / "stills"
+    stills.mkdir()
+    Image.new("RGB", (640, 360), (200, 40, 40)).save(
+        stills / "T-PHOTO-final.png")
+    Image.new("RGB", (640, 360), (40, 40, 200)).save(
+        stills / "T-END-final.png")
+    return assets, stills
+
+
+def main() -> int:
+    fails = []
+
+    def expect(name, cond, detail=""):
+        print(f"{'PASS' if cond else 'FAIL'}: {name}"
+              + (f" — {detail}" if detail and not cond else ""))
+        if not cond:
+            fails.append(f"{name}: {detail}")
+
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        assets, stills = make_episode(td)
+        record = td / "preflight-record.json"
+        r = run([sys.executable, PREFLIGHT,
+                 "--shotlist", td / "shotlist.json",
+                 "--pool", td / "pool.json",
+                 "--cues", td / "cues.json",
+                 "--assets-dir", assets,
+                 "--stills-dir", stills,
+                 "--out", record])
+        expect("GOOD preflight writes a record binding every "
+               "shot's key still",
+               r.returncode == 0 and record.exists()
+               and len(json.loads(record.read_text())["probes"]) == 2,
+               r.stdout[-400:] + r.stderr[-400:])
+
+        project = make_project(td)
+        out_zip = td / "inputs.zip"
+        r = run([sys.executable, PACKAGER, "--project", project,
+                 "--out", out_zip,
+                 "--shotlist", td / "shotlist.json"])
+        expect("BAD packager refuses a shotlist with no "
+               "preflight record",
+               r.returncode != 0 and "preflight" in (r.stdout + r.stderr),
+               r.stdout + r.stderr)
+
+        other = td / "other-record.json"
+        other.write_text(json.dumps(
+            {"shotlist_sha256": "0" * 64}))
+        r = run([sys.executable, PACKAGER, "--project", project,
+                 "--out", out_zip,
+                 "--shotlist", td / "shotlist.json",
+                 "--preflight-record", other])
+        expect("BAD packager refuses a record bound to "
+               "different data",
+               r.returncode != 0 and "does not match" in (r.stdout + r.stderr),
+               r.stdout + r.stderr)
+
+        r = run([sys.executable, PACKAGER, "--project", project,
+                 "--out", out_zip,
+                 "--shotlist", td / "shotlist.json",
+                 "--preflight-record", record])
+        names = []
+        if r.returncode == 0 and out_zip.exists():
+            with zipfile.ZipFile(out_zip) as z:
+                names = z.namelist()
+        expect("GOOD packager packages with the matching "
+               "record and ships it in the zip",
+               r.returncode == 0
+               and "gates/preflight-record.json" in names,
+               r.stdout[-400:] + r.stderr[-400:])
+
+        r = run([sys.executable, DRIVER, "--project", project,
+                 "--out", td / "render-out",
+                 "--shotlist", td / "shotlist.json"])
+        expect("BAD driver full mode refuses a shotlist with "
+               "no preflight record",
+               r.returncode != 0 and "preflight" in (r.stdout + r.stderr),
+               (r.stdout + r.stderr)[-400:])
+
+        # ---- determinism -------------------------------------
+        video = td / "seg.mp4"
+        r = run(["ffmpeg", "-loglevel", "error", "-f", "lavfi",
+                 "-i", "color=c=red:s=640x360:r=30:d=4",
+                 "-c:v", "libx264", "-pix_fmt", "yuv420p",
+                 str(video)])
+        if r.returncode != 0:
+            expect("determinism fixture video builds", False,
+                   r.stderr[-300:])
+        else:
+            segments = td / "segments.json"
+            segments.write_text(json.dumps([{
+                "video": str(video), "fps": 30,
+                "shots": [{"shot_id": "T-PHOTO", "start_frame": 0},
+                          {"shot_id": "T-END", "start_frame": 180}]}]))
+            det_record = td / "det-record.json"
+            det_record.write_text(json.dumps({"probes": [
+                {"shot_id": "T-PHOTO", "key_still": "T-PHOTO-final.png",
+                 "frame_in_shot": 90, "fps": 30}]}))
+            # The T-PHOTO key still in `stills` is solid red
+            # (200,40,40) — close to the video's red; rebuild it
+            # as an exact frame extract for a clean match.
+            run(["ffmpeg", "-loglevel", "error", "-ss", "3.0",
+                 "-i", str(video), "-frames:v", "1", "-y",
+                 str(stills / "T-PHOTO-final.png")])
+            r = run([sys.executable, DETERMINISM,
+                     "--segments", segments,
+                     "--preflight-record", det_record,
+                     "--stills-dir", stills])
+            expect("GOOD determinism: joined frame matches the "
+                   "preflight still",
+                   r.returncode == 0, r.stdout[-400:] + r.stderr[-400:])
+            Image.new("RGB", (640, 360), (40, 200, 40)).save(
+                stills / "T-PHOTO-final.png")
+            r = run([sys.executable, DETERMINISM,
+                     "--segments", segments,
+                     "--preflight-record", det_record,
+                     "--stills-dir", stills])
+            expect("BAD determinism: a tampered still is caught",
+                   r.returncode != 0 and "infrastructure" in r.stdout,
+                   r.stdout[-400:] + r.stderr[-400:])
+
+    print()
+    if fails:
+        print(f"PREFLIGHT NEGATIVE TESTS: FAIL ({len(fails)})")
+        for f in fails:
+            print(" -", f)
+        return 1
+    print("PREFLIGHT NEGATIVE TESTS: PASS")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

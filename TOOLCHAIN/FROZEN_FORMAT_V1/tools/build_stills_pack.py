@@ -96,8 +96,29 @@ def wrap(draw, text, fnt, width):
     return lines
 
 
+_LABEL_RANKS = (("start", 0), ("early", 1), ("mid", 2),
+                ("band", 3), ("path", 3), ("draw", 3))
+
+
+def _still_rank(label):
+    """Chronological rank of a probe label (stability build,
+    2026-11-24, hardening (d)): probes print in the order they
+    happen in the shot — start, early, mid, band/path/draw —
+    and the held-final probe (final/hold/end) always LAST, so a
+    sheet reads as the shot's timeline, not as a name sort that
+    put 'final' before 'mid' before 'start'."""
+    low = label.lower()
+    if any(h in low for h in KEY_LABEL_HINTS):
+        return 9
+    for name, rank in _LABEL_RANKS:
+        if name in low:
+            return rank
+    return 4
+
+
 def shot_stills(stills_dir: Path, shot_ids):
-    """shot_id -> [(label, path)] using the probe naming rules."""
+    """shot_id -> [(label, path)] using the probe naming rules,
+    ordered chronologically (held-final last)."""
     by_id = {}
     files = [p for p in sorted(stills_dir.iterdir())
              if p.is_file() and p.suffix.lower() in EXTS]
@@ -111,15 +132,53 @@ def shot_stills(stills_dir: Path, shot_ids):
                 label = stem[len(sid):].lstrip("_- ")
                 by_id.setdefault(sid, []).append((label, p))
     for sid in by_id:
-        by_id[sid].sort(key=lambda lp: (lp[0], lp[1].name))
+        by_id[sid].sort(key=lambda lp: (_still_rank(lp[0]),
+                                        lp[1].name))
     return by_id
 
 
 def key_still(stills):
-    for label, p in stills:
-        if any(h in label.lower() for h in KEY_LABEL_HINTS):
-            return p
+    for hint in KEY_LABEL_HINTS:
+        for label, p in stills:
+            if hint in label.lower():
+                return p
     return stills[-1][1]
+
+
+def cue_texts(cues):
+    """Cue id -> spoken text, in either cue-file dialect
+    (stability build, hardening (d)): the validator dialect
+    {spans: [{id, text}]} and the episode-build dialect
+    {sentences: [{id, text}]}. The pack used to read only
+    'sentences', so packs built from validator-dialect inputs
+    printed an empty SAYS line under every row."""
+    out = {}
+    for s in cues.get("spans", []) or []:
+        if s.get("id"):
+            out[s["id"]] = s.get("text", "")
+    for s in cues.get("sentences", []) or []:
+        if s.get("id"):
+            out.setdefault(s["id"], s.get("text", ""))
+    return out
+
+
+def shot_sentence_ids(shot):
+    nar = shot.get("narration") or {}
+    ids = nar.get("cue_ids") or ([nar["cue_id"]] if nar.get("cue_id")
+                                 else [])
+    return ids or shot.get("narration_sentence_ids", [])
+
+
+def shot_window_s(shot, fps):
+    """(start, end) in seconds, in either shotlist dialect:
+    start/end seconds (validator dialect) or start_frame/
+    end_frame (episode-build dialect). The pack used to read
+    only frames, so validator-dialect packs printed 0.0s-0.0s
+    over every row."""
+    if shot.get("start") is not None and shot.get("end") is not None:
+        return float(shot["start"]), float(shot["end"])
+    return (shot.get("start_frame", 0) / fps,
+            shot.get("end_frame", 0) / fps)
 
 
 def texts_of(manifest_shot):
@@ -129,8 +188,7 @@ def texts_of(manifest_shot):
 
 
 def build_questions(manifest, shotlist, cues, stills_by_shot):
-    sentences = {s["id"]: s.get("text", "")
-                 for s in cues.get("sentences", [])}
+    sentences = cue_texts(cues)
     man = {s["shot_id"]: s for s in manifest.get("shots", [])}
     questions = []
     for shot in shotlist.get("shots", []):
@@ -156,7 +214,7 @@ def build_questions(manifest, shotlist, cues, stills_by_shot):
             title = next((t for i, t in texts.items()
                           if i.endswith(":label")), "")
             lines = [sentences.get(i, "") for i in
-                     shot.get("narration_sentence_ids", [])]
+                     shot_sentence_ids(shot)]
             questions.append({
                 "qid": f"Q-{sid}", "shot_id": sid,
                 "template": template, "key_still": key,
@@ -171,15 +229,39 @@ def build_questions(manifest, shotlist, cues, stills_by_shot):
         elif template in CHART_TEMPLATES:
             title = next((t for i, t in texts.items()
                           if i.endswith(":title")), "")
+            if not title:
+                title = ((shot.get("props") or {}).get("title")
+                         or {}).get("text", "")
             values = [t for i, t in texts.items()
                       if ":seg-" in i or i.endswith(":total")]
+            expected = {"title": title, "values": values}
+            if template == "ShareDonut":
+                # Stability build, hardening (d): the donut's
+                # readings live in its legend + centre total,
+                # whose manifest elements carry neither ':seg-'
+                # nor ':total' ids — the extractor read nothing
+                # and E7's Q-E7_48 expected came out EMPTY. The
+                # shotlist props are the data of record: segment
+                # label + valueText pairs and the centre total.
+                chart = (shot.get("props") or {}).get("chart") or {}
+                segs = chart.get("segments") or []
+                if segs:
+                    expected["values"] = [
+                        f"{sg.get('label', '')} "
+                        f"{sg.get('valueText', '')}".strip()
+                        for sg in segs]
+                total = chart.get("total") or {}
+                if total:
+                    expected["total"] = (
+                        f"{total.get('label', '')} "
+                        f"{total.get('valueText', '')}".strip())
             questions.append({
                 "qid": f"Q-{sid}", "shot_id": sid,
                 "template": template, "key_still": key,
                 "question": (
                     "The chart is complete. What does its title "
                     "say, and what values does it show?"),
-                "expected": {"title": title, "values": values}})
+                "expected": expected})
     return questions
 
 
@@ -249,22 +331,26 @@ def main() -> int:
               + ", ".join(missing))
         return 1
 
-    sentences = {s["id"]: s.get("text", "")
-                 for s in cues.get("sentences", [])}
+    sentences = cue_texts(cues)
     man = {s["shot_id"]: s for s in manifest.get("shots", [])}
     fps = (manifest.get("env") or {}).get("fps", 30)
 
     rows = []
+    shots_detail = []
     for shot in shots:
         sid = shot["shot_id"]
-        start = shot.get("start_frame", 0) / fps
-        end = shot.get("end_frame", 0) / fps
+        start, end = shot_window_s(shot, fps)
         says = " ".join(sentences.get(i, "") for i in
-                        shot.get("narration_sentence_ids", []))
+                        shot_sentence_ids(shot))
         row_h = ROW_TITLE_H + THUMB_H + 6 + STRIP_H + ROW_GAP
         rows.append((sid, shot.get("template", ""),
                      f"{start:.1f}s–{end:.1f}s", row_h,
                      by_shot[sid], says.strip()))
+        shots_detail.append({
+            "shot_id": sid, "template": shot.get("template", ""),
+            "span": f"{start:.1f}s–{end:.1f}s",
+            "says": says.strip(),
+            "stills": [p.name for _label, p in by_shot[sid]]})
 
     out_dir.mkdir(parents=True, exist_ok=True)
     per_sheet = 3
@@ -291,6 +377,7 @@ def main() -> int:
             "manifest_sha256": sha256_bytes(manifest_raw),
             "shotlist_sha256": sha256_bytes(shotlist_raw)},
         "shots": len(rows),
+        "shots_detail": shots_detail,
         "sheets": sheet_records,
         "questions_file": "questions.json",
         "questions_sha256": sha256_bytes(q_bytes),

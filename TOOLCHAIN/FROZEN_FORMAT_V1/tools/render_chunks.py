@@ -146,6 +146,10 @@ def main() -> int:
     ap.add_argument("--record", help="run-record JSON (shared with bake_grade.py --record)")
     ap.add_argument("--shotlist", help="for check_render (with --manifest)")
     ap.add_argument("--manifest", help="for check_render (with --shotlist)")
+    ap.add_argument("--preflight-record", help="still-preflight "
+                    "record (tools/still_preflight.py); REQUIRED "
+                    "in full mode when --shotlist is given "
+                    "(stability build, 2026-11-24)")
     ap.add_argument("--plan-frames", type=int, help="for final_gates on a single joined file")
     ap.add_argument("--skip-gates", action="store_true")
     ap.add_argument("--plan", action="store_true", help="print the chunk plan JSON and exit")
@@ -177,6 +181,36 @@ def main() -> int:
                 f"segment {seg.get('id')}: data.json declares no w/h — every "
                 f"segment must carry its render dimensions (root-fix build)")
     seg_dims = {s["id"]: (s["w"], s["h"]) for s in segments}
+    # Still-preflight gate (stability build, 2026-11-24; shora
+    # #4 item 3): a FULL render (not a single chunk, not a join,
+    # not a plan) that carries a shotlist may only run on data a
+    # still-preflight bound. The mechanics modes stay usable for
+    # repairs and for the library's own fake-remotion tests.
+    if args.shotlist and not (args.chunk or args.join_only
+                              or args.plan):
+        import hashlib
+        if not args.preflight_record:
+            raise SystemExit(
+                "full render with --shotlist requires "
+                "--preflight-record (tools/still_preflight.py): "
+                "the still-preflight must validate, lay out, "
+                "geometry-check and pack this data BEFORE the "
+                "full render — refusing to render "
+                "unpreflighted data")
+        try:
+            record = json.loads(
+                Path(args.preflight_record).expanduser()
+                .read_text())
+        except (OSError, ValueError) as exc:
+            raise SystemExit(f"preflight record unreadable: {exc}")
+        shot_bytes = Path(args.shotlist).expanduser().read_bytes()
+        if record.get("shotlist_sha256") != \
+                hashlib.sha256(shot_bytes).hexdigest():
+            raise SystemExit(
+                "preflight record does not match this shotlist "
+                "(shotlist_sha256 differs) — the preflight ran "
+                "on different data; re-run tools/"
+                "still_preflight.py and render again")
     fps = data.get("fps", 30)
     plan = plan_chunks(segments, args.chunk_frames)
     if args.plan:

@@ -1,0 +1,286 @@
+#!/usr/bin/env python3
+"""FROZEN FORMAT — run the generated edge grid (stability build,
+2026-11-24; shora #4 item 2).
+
+The single command a library release runs:
+
+    python3 tools/run_edge_grid.py [--out DIR]
+                                   [--host DIR --stills-out DIR]
+                                   [--self-test]
+
+Tier 1 (always): generate the grid from the contracts
+(tools/edge_grid.mjs), build synthetic assets at each case's
+aspect, a pool and a cue sheet, then run the three data layers
+per the whole grid shotlist — validate_shotlist.py,
+build_manifest.mjs (layout), tools/geometry_check.mjs. Every
+case must pass all three.
+
+--self-test: the red->green proof. One grid case is mutated
+OUT of its envelope (its focal removed); the validator must
+reject the mutated grid (red) while the unmutated grid passes
+(green). A defect class counts as fixed only when a grid case
+goes red->green this way; hardening (a) — the font-load gate —
+is the browser-layer half of the E7_32 "153" case, whose grid
+form is EG-NumberCard-short-153.
+
+Tier 2 (--host): render one still per case through a host
+project (the goldens mechanism: data.json goldens + the
+library synced in), asserting every still exists and is not
+blank. The host is copied first (node_modules symlinked); the
+caller's project is never modified.
+
+Exit 0 when every tier run passes.
+"""
+import argparse
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+from PIL import Image, ImageStat
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+VALIDATOR = HERE / "validate_shotlist.py"
+MANIFEST = HERE / "build_manifest.mjs"
+GEOMETRY = HERE / "geometry_check.mjs"
+GENERATOR = HERE / "edge_grid.mjs"
+SYNC = HERE / "sync_library.py"
+
+
+def run(cmd, cwd=None):
+    return subprocess.run([str(c) for c in cmd], capture_output=True,
+                          text=True, cwd=cwd)
+
+
+def build_grid(work: Path):
+    grid_path = work / "grid.json"
+    r = run(["node", GENERATOR, "--out", grid_path])
+    if r.returncode != 0:
+        raise SystemExit(f"grid generation failed:\n{r.stdout}{r.stderr}")
+    grid = json.loads(grid_path.read_text())
+    assets = work / "assets"
+    assets.mkdir()
+    shots, pool_assets, spans = [], {}, []
+    t = 0.0
+    for case in grid["cases"]:
+        shot = dict(case["shot"])
+        cid = case["case_id"]
+        fname = shot["asset"]["file"]
+        wpx = 1600
+        hpx = max(40, round(wpx / case["asset_aspect"]))
+        Image.new("RGB", (wpx, hpx), (96, 84, 70)).save(assets / fname)
+        line = f"grid case {cid} narration"
+        dur = float(shot.get("duration_s") or 6.0)
+        shot.update({"start": t, "end": t + dur,
+                     "narration": {"cue_id": f"C-{cid}"},
+                     "asset_id": f"A-{cid}"})
+        shots.append(shot)
+        pool_assets[f"A-{cid}"] = {
+            "file": fname, "verdict": "PASS",
+            "license": "Public domain", "narration_line": line,
+            "credit": shot.get("credit") or "Public domain"}
+        spans.append({"id": f"C-{cid}", "span_start": t,
+                      "span_end": t + dur, "text": line})
+        t += dur
+    shotlist = work / "grid-shotlist.json"
+    shotlist.write_text(json.dumps({"shots": shots}, indent=1))
+    (work / "pool.json").write_text(json.dumps(
+        {"assets": pool_assets}, indent=1))
+    (work / "cues.json").write_text(json.dumps(
+        {"spans": spans}, indent=1))
+    # Per-case single-shot episodes: a grid is not an episode
+    # (it holds three EndCards by design), so each case is
+    # validated as its own minimal episode.
+    cases_dir = work / "cases"
+    for shot in shots:
+        cid = shot["shot_id"]
+        d = cases_dir / cid
+        d.mkdir(parents=True)
+        one = dict(shot)
+        dur = float(shot.get("duration_s") or 6.0)
+        one.update({"start": 0.0, "end": dur,
+                    "narration": {"cue_id": f"C-{cid}"}})
+        (d / "shotlist.json").write_text(json.dumps(
+            {"shots": [one]}, indent=1))
+        (d / "pool.json").write_text(json.dumps(
+            {"assets": {f"A-{cid}": pool_assets[f"A-{cid}"]}},
+            indent=1))
+        (d / "cues.json").write_text(json.dumps({"spans": [{
+            "id": f"C-{cid}", "span_start": 0.0, "span_end": dur,
+            "text": f"grid case {cid} narration"}]}, indent=1))
+    return grid, shotlist, assets
+
+
+def tier1(work: Path, grid, assets: Path, label="grid"):
+    ok = True
+    npass = 0
+    for case in grid["cases"]:
+        cid = case["case_id"]
+        d = work / "cases" / cid
+        fails = []
+        r = run([sys.executable, VALIDATOR, "--shotlist",
+                 d / "shotlist.json", "--pool", d / "pool.json",
+                 "--cues", d / "cues.json", "--assets-dir", assets])
+        if r.returncode != 0:
+            fails.append("validator: " + (r.stdout + r.stderr)[-400:])
+        r = run(["node", MANIFEST, d / "shotlist.json",
+                 d / "manifest.json"])
+        if case.get("expect") == "reject-clean":
+            # The case sits outside the width-bound envelope of
+            # a single-line field: the validator (char limits)
+            # passes it, and the layout must reject it FAIL-
+            # CLOSED with a fit error — the defect this case
+            # guards is a silent overflow, not a rejection.
+            out = r.stdout + r.stderr
+            if r.returncode == 0:
+                fails.append("layout: expected a fail-closed "
+                             "fit rejection, layout PASSED — "
+                             "the field now fits widest-glyph "
+                             "max_chars; promote this case to "
+                             "expect=pass")
+            elif "does not fit" not in out and "fit" not in out:
+                fails.append("layout: rejected, but not with a "
+                             "fit error: " + out[-400:])
+        elif r.returncode != 0:
+            fails.append("layout: " + (r.stdout + r.stderr)[-400:])
+        if case.get("expect") != "reject-clean":
+            r = run(["node", GEOMETRY, d / "shotlist.json",
+                     "--assets-dir", assets])
+            if r.returncode != 0:
+                fails.append("geometry: "
+                             + (r.stdout + r.stderr)[-400:])
+        if fails:
+            ok = False
+            print(f"[{label}] FAIL {cid} ({case['dimension']})")
+            for f in fails:
+                print("   ", f.replace("\n", "\n    "))
+        else:
+            npass += 1
+    print(f"[{label}] {npass}/{len(grid['cases'])} cases pass "
+          f"validator + layout + geometry")
+    return ok
+
+
+RENDER_GRID_MJS = """
+import { bundle } from '@remotion/bundler';
+import { renderStill, getCompositions } from '@remotion/renderer';
+import path from 'node:path';
+import fs from 'node:fs';
+const outDir = process.argv[2];
+fs.mkdirSync(outDir, { recursive: true });
+const serveUrl = await bundle({ entryPoint: path.resolve('src/index.tsx') });
+const comps = await getCompositions(serveUrl);
+const data = JSON.parse(fs.readFileSync('src/data.json', 'utf8'));
+const wanted = new Set(data.goldens.map((g) => g.id));
+for (const comp of comps) {
+  if (!wanted.has(comp.id)) continue;
+  await renderStill({ composition: comp, serveUrl, frame: 150,
+                      output: path.join(outDir, comp.id + '.png') });
+  console.log('rendered', comp.id);
+}
+console.log('DONE');
+"""
+
+
+def tier2(host: Path, grid, work: Path, stills_out: Path):
+    proj = work / "host-copy"
+    ignore = shutil.ignore_patterns("node_modules", "out-*", ".git")
+    shutil.copytree(host, proj, ignore=ignore)
+    nm = host / "node_modules"
+    if not nm.exists():
+        print("[stills] host has no node_modules — cannot render")
+        return False
+    (proj / "node_modules").symlink_to(nm, target_is_directory=True)
+    kit_root = ROOT.parent.parent
+    r = run([sys.executable, SYNC, proj, kit_root])
+    if r.returncode != 0:
+        print("[stills] sync_library failed:\n" + r.stdout + r.stderr)
+        return False
+    goldens = []
+    img_dir = proj / "public" / "img"
+    img_dir.mkdir(parents=True, exist_ok=True)
+    # reject-clean cases are designed to throw at layout; the
+    # stills tier renders only the cases expected to pass.
+    renderable = [c for c in grid["cases"]
+                  if c.get("expect") != "reject-clean"]
+    for case in renderable:
+        shot = {k: v for k, v in case["shot"].items()}
+        goldens.append({"id": case["case_id"], "shot": shot})
+        shutil.copy(work / "assets" / shot["asset"]["file"],
+                    img_dir / shot["asset"]["file"])
+    (proj / "src" / "data.json").write_text(json.dumps(
+        {"fps": 30, "goldens": goldens, "segments": []}, indent=1))
+    (proj / "render-grid.mjs").write_text(RENDER_GRID_MJS)
+    stills_out.mkdir(parents=True, exist_ok=True)
+    r = run(["node", "render-grid.mjs", stills_out], cwd=proj)
+    if r.returncode != 0:
+        print("[stills] render failed:\n" + r.stdout[-1500:]
+              + r.stderr[-1500:])
+        return False
+    ok = True
+    for case in renderable:
+        png = stills_out / f"{case['case_id']}.png"
+        if not png.exists():
+            print(f"[stills] MISSING still for {case['case_id']}")
+            ok = False
+            continue
+        stat = ImageStat.Stat(Image.open(png).convert("L"))
+        if stat.stddev[0] < 2.0:
+            print(f"[stills] BLANK still for {case['case_id']} "
+                  f"(stddev {stat.stddev[0]:.2f})")
+            ok = False
+    print(f"[stills] {len(renderable)} stills: "
+          f"{'PASS' if ok else 'FAIL'}")
+    return ok
+
+
+def self_test(work: Path, grid, assets: Path):
+    d = work / "cases" / "EG-PhotoFull-portrait-focal"
+    shotlist = json.loads((d / "shotlist.json").read_text())
+    shotlist["shots"][0]["props"].pop("focal", None)
+    bad = work / "grid-shotlist-nofocal.json"
+    bad.write_text(json.dumps(shotlist, indent=1))
+    r = run([sys.executable, VALIDATOR, "--shotlist", bad,
+             "--pool", d / "pool.json", "--cues",
+             d / "cues.json", "--assets-dir", assets])
+    red = r.returncode != 0 and "focal" in (r.stdout + r.stderr)
+    print(f"[self-test] focal removed -> validator "
+          f"{'REJECTS (red)' if red else 'PASSES — SELF-TEST FAIL'}")
+    return red
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=None,
+                    help="work directory (default: a temp dir)")
+    ap.add_argument("--host", default=None,
+                    help="host project for the stills tier")
+    ap.add_argument("--stills-out", default=None)
+    ap.add_argument("--self-test", action="store_true")
+    a = ap.parse_args()
+
+    if a.out:
+        work = Path(a.out)
+        work.mkdir(parents=True, exist_ok=True)
+        cleanup = False
+    else:
+        work = Path(tempfile.mkdtemp(prefix="edge-grid-"))
+        cleanup = False  # kept for inspection; printed below
+    grid, shotlist, assets = build_grid(work)
+    print(f"edge grid: {len(grid['cases'])} cases, work dir {work}")
+    ok = tier1(work, grid, assets)
+    if a.self_test:
+        ok = self_test(work, grid, assets) and ok
+    if a.host:
+        stills_out = Path(a.stills_out) if a.stills_out \
+            else work / "stills"
+        ok = tier2(Path(a.host), grid, work, stills_out) and ok
+    print("EDGE GRID:", "PASS" if ok else "FAIL")
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

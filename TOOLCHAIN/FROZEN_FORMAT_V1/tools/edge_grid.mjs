@@ -1,0 +1,179 @@
+#!/usr/bin/env node
+// FROZEN FORMAT — the generated edge grid (stability build,
+// 2026-11-24; shora #4 item 2).
+//
+// Generates boundary cases FROM the machine-readable contracts
+// (src/contracts.json) and limits (src/limits.json), using the
+// golden registry's props as the valid base per template: every
+// case is a golden shot mutated to sit exactly ON an envelope
+// edge — text at max_chars in the widest glyph, counts at min
+// and max, the shortest strings the font layer ever measured
+// (the E7_32 "153" class), counts whose intermediate strings
+// span every width, asset aspects at the envelope edges with
+// focals at the frame's edge, DocPage aspects at both ends and
+// a band hugging the page. A case that fails is either a real
+// template defect or a case outside the envelope the contracts
+// declare — both are findings, never noise.
+//
+// Output: {cases: [{case_id, template, dimension,
+// asset_aspect, shot}]} — the shot is validator-dialect minus
+// start/end/narration/asset_id, which the runner assigns.
+//
+// Usage: node tools/edge_grid.mjs --out grid.json
+import { readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const root = join(here, '..');
+const out = process.argv[process.argv.indexOf('--out') + 1];
+const limits = JSON.parse(readFileSync(join(root, 'src', 'limits.json'), 'utf8'));
+const contracts = JSON.parse(readFileSync(join(root, 'src', 'contracts.json'), 'utf8'));
+const goldens = JSON.parse(readFileSync(join(root, 'goldens', 'golden-props.json'), 'utf8'));
+const baseByTemplate = new Map(goldens.shots.map((s) => [s.template, s]));
+const L = (t) => limits.templates[t];
+const W = (n) => 'W'.repeat(n);
+// Widest-glyph text that can still wrap: words of W separated by
+// spaces, exactly n chars. (One unbroken W-word cannot wrap at
+// all — that tests the word-breaker, not the envelope.)
+const wspaced = (n) => {
+  let s = '';
+  while (s.length < n) s += (s ? ' ' : '') + 'WWWW';
+  return s.slice(0, n).trimEnd();
+};
+// Realistic prose at exactly n chars: ordinary English words
+// (the letter distribution the char limits are calibrated to),
+// cut at a word boundary. The all-wide-glyph variant of the
+// same length is the reject-clean case beside it.
+const WIDE_WORDS = ['THE', 'WASHINGTON', 'TREASURY', 'WARRANT', 'OF', 'MARCH', 'AND', 'THE', 'BANKS', 'OF', 'MICHIGAN', 'PAID', 'IN', 'GOLD'];
+const wprose = (n) => {
+  let s = '';
+  let i = 0;
+  while (s.length < n) {
+    const w = WIDE_WORDS[i++ % WIDE_WORDS.length];
+    if (s.length + w.length + 1 > n) break;
+    s += (s ? ' ' : '') + w;
+  }
+  return s;
+};
+// Sentence-case realistic prose at up to n chars, from a word
+// list, cut at a word boundary.
+const mprose = (n, vocab) => {
+  let s = '';
+  let i = 0;
+  while (s.length < n) {
+    const w = vocab[i++ % vocab.length];
+    if (s.length + w.length + 1 > n) break;
+    s += (s ? ' ' : '') + w;
+  }
+  return s;
+};
+const SENT_WORDS = ['The', 'Washington', 'treasury', 'warrant', 'of', 'March', 'and', 'the', 'banks', 'of', 'Michigan', 'paid', 'in', 'gold', 'coin'];
+const SUBLINE_WORDS = ['the', 'banks', 'of', 'Michigan', 'paid', 'in', 'gold', 'and', 'paper', 'notes', 'when', 'debt', 'came', 'due'];
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const CALM_CAM = { scaleFrom: 1.04, scaleTo: 1.10, txFrom: -1.2, txTo: 1.2 };
+
+const cases = [];
+function add(template, suffix, dimension, mutate, aspect = 1.6, expect = 'pass', dur = 6.0) {
+  const base = baseByTemplate.get(template);
+  if (!base) throw new Error(`no golden base for ${template}`);
+  const shot = clone(base);
+  delete shot.start; delete shot.end; delete shot.narration;
+  delete shot.asset_id;
+  const caseId = `EG-${template}-${suffix}`;
+  shot.shot_id = caseId;
+  shot.duration_s = dur;
+  shot.asset = { file: `eg-${caseId.toLowerCase()}.jpg` };
+  // Grid data is NEW data under the v2.2 contracts: where the
+  // contract requires a focal and the (pre-focal) golden base
+  // carries none, the case carries the neutral default.
+  const ct = contracts.templates[template];
+  if (ct && ct.asset.focal_required && shot.asset
+      && !(shot.props && shot.props.focal)) {
+    shot.props = shot.props || {};
+    shot.props.focal = { x: 0.5, y: 0.4 };
+  }
+  mutate(shot.props, shot);
+  cases.push({ case_id: caseId, template, dimension, asset_aspect: aspect, expect, shot });
+}
+
+// --- text at the envelope edge (widest glyph at max_chars) ---
+add('PhotoFull', 'base', 'golden base, unmutated', () => {});
+add('PhotoFull', 'caption-max', 'caption at max_chars in widest glyphs — single-line field, width-bound envelope: expect a clean fail-closed layout rejection', (p) => { p.caption.text = W(L('PhotoFull').caption_max_chars); }, 1.6, 'reject-clean');
+add('PhotoFull', 'caption-prose', 'caption at max_chars in realistic sentence-case prose (passes)', (p) => { p.caption.text = mprose(L('PhotoFull').caption_max_chars, SENT_WORDS); });
+add('PhotoFull', 'portrait-focal', 'portrait aspect edge (0.5), focal low in frame, calm camera', (p) => { p.focal = { x: 0.5, y: 0.12 }; p.camera = clone(CALM_CAM); }, 0.5);
+add('PhotoFull', 'landscape-focal-edge', 'landscape aspect edge (2.4), focal at the right edge, calm camera', (p) => { p.focal = { x: 0.88, y: 0.5 }; p.camera = clone(CALM_CAM); }, 2.4);
+add('PhotoCard', 'base', 'golden base, unmutated', () => {});
+add('PhotoCard', 'title-max', 'card title at max_chars in spaced widest glyphs — the card width is the binding envelope: expect a clean fail-closed layout rejection', (p) => { p.card.title = wspaced(L('PhotoCard').title_max_chars); p.card.out = 7.8; }, 1.6, 'reject-clean', 8.0);
+add('PhotoCard', 'title-prose', 'card title at max_chars in realistic prose (passes, over its two lines)', (p) => { p.card.title = wprose(L('PhotoCard').title_max_chars); });
+add('PhotoCard', 'subline-max', 'card subline at max_chars in spaced widest glyphs — single-line, width-bound: expect a clean fail-closed layout rejection', (p) => { p.card.subline = wspaced(L('PhotoCard').subline_max_chars); p.card.out = 7.8; }, 1.6, 'reject-clean', 8.0);
+add('PhotoCard', 'subline-prose', 'card subline at max_chars in realistic prose (passes; longer shot for the D6 reading hold)', (p) => { p.card.subline = mprose(L('PhotoCard').subline_max_chars, SUBLINE_WORDS); p.card.out = 7.8; }, 1.6, 'pass', 8.0);
+add('DocPage', 'base', 'golden base, unmutated', () => {});
+add('DocPage', 'caption-max', 'caption at max_chars in spaced widest glyphs — wider than the single-line field can hold at its minimum size: the envelope edge for a single-line field is its WIDTH, so the honest expectation is a clean fail-closed layout rejection, never a silent overflow', (p) => { p.caption.text = wspaced(L('DocPage').caption_max_chars); p.caption.out = 11.8; }, 1.6, 'reject-clean', 12.0);
+add('DocPage', 'caption-prose', 'caption at max_chars in realistic sentence-case prose (passes: the prose envelope the char limit actually describes; the shot is long enough for the D6 reading hold)', (p) => { p.caption.text = mprose(L('DocPage').caption_max_chars, SENT_WORDS); p.caption.out = 11.8; }, 1.6, 'pass', 12.0);
+add('DocPage', 'aspect-min', 'docAspect at the portrait edge of the envelope', (p) => { p.docAspect = 0.4; });
+add('DocPage', 'aspect-max', 'docAspect at the wide edge of the envelope', (p) => { p.docAspect = 3.0; });
+add('DocPage', 'band-wide', 'highlight band hugging the page edges', (p) => { p.band = { x0: 0.05, y0: 0.40, x1: 0.95, y1: 0.52 }; });
+add('MapShot', 'base', 'golden base, unmutated', () => {});
+add('MapShot', 'label-max', 'label at max_chars in spaced widest glyphs — single-line field, width-bound envelope: expect a clean fail-closed layout rejection', (p) => { p.label.text = wspaced(L('MapShot').label_max_chars); }, 1.6, 'reject-clean');
+add('MapShot', 'label-prose', 'label at max_chars in realistic sentence-case prose (passes)', (p) => { p.label.text = 'Washington and the banks of Michigan in March'; });
+
+// --- numbers: shortest strings and widest counts ---
+add('NumberCard', 'base', 'golden base, unmutated', () => {});
+add('NumberCard', 'short-153', 'the E7_32 case: a 3-char value with <=4 unique chars (font-load measurement class)', (p) => { p.value = { text: '153', count: true, reveal: [0.4, 2.2], out: 5.8 }; });
+add('NumberCard', 'short-6pct', 'a 2-char value (percent)', (p) => { p.value = { text: '6%', count: true, reveal: [0.4, 2.2], out: 5.8 }; });
+add('NumberCard', 'value-max', 'value at max_chars, counted to the widest formatted number', (p) => { p.value = { text: '999,999,999', count: true, anchors: [{ at: 0.4, value: 0 }, { at: 2.4, value: 999999999 }], reveal: [0.4, 2.4], out: 5.8 }; });
+add('NumberCard', 'count-widths', 'count-up whose intermediate strings span 1..6 digits', (p) => { p.value = { text: '999,999', count: true, anchors: [{ at: 0.4, value: 0 }, { at: 2.4, value: 999999 }], reveal: [0.4, 2.4], out: 5.8 }; });
+
+// --- prose at the envelope edge ---
+add('QuoteCard', 'base', 'golden base, unmutated', () => {});
+add('QuoteCard', 'quote-max', 'quote text at max_chars in spaced widest glyphs (the shot is long enough for the D6 reading hold of a max-length quote)', (p) => { p.quote.text = wspaced(L('QuoteCard').quote_max_chars); p.quote.out = 17.8; }, 1.6, 'pass', 18.0);
+add('QuoteCard', 'author-max', 'quote author at max_chars in W', (p) => { p.quote.author = W(L('QuoteCard').author_max_chars); });
+add('KineticStatement', 'base', 'golden base, unmutated', () => {});
+add('KineticStatement', 'max-words', 'statement at max_words (40 words of realistic prose, also ~max_chars)', (p) => {
+  const vocab = ['the', 'bank', 'paid', 'gold', 'notes', 'when', 'debt', 'came', 'due', 'and', 'paper', 'money', 'lost', 'value', 'overnight', 'in', 'panic'];
+  const words = Array.from({ length: L('KineticStatement').statement_max_words }, (_, i) => ({ text: vocab[i % vocab.length], at: 0.3 + i * 0.11 }));
+  p.statement = { text: words.map((w) => w.text).join(' '), words, out: 5.8 };
+});
+add('KineticStatement', 'one-word', 'a one-word statement', (p) => { p.statement = { text: 'GOLD.', words: [{ text: 'GOLD.', at: 0.3 }], out: 5.8 }; });
+add('EndCard', 'base', 'golden base, unmutated', () => {});
+add('EndCard', 'title-max', 'card title at max_chars in spaced widest glyphs (wraps over its two lines)', (p) => { p.card.title = wspaced(L('EndCard').title_max_chars); });
+add('EndCard', 'subline-max', 'card subline at max_chars in spaced widest glyphs — single-line field, width-bound envelope: expect a clean fail-closed layout rejection', (p) => { p.card.subline = wspaced(L('EndCard').subline_max_chars); }, 1.6, 'reject-clean');
+add('EndCard', 'subline-prose', 'card subline at max_chars in widest realistic prose (passes)', (p) => { p.card.subline = wprose(L('EndCard').subline_max_chars); });
+
+// --- charts: counts at min and max ---
+add('MoneyFlow', 'base', 'golden base, unmutated', () => {});
+add('MoneyFlow', 'sources-min', 'sources at min_sources', (p) => { p.flow.sources = [{ label: 'LOCAL DEPOSITS', value: 500, valueText: '$500k' }, { label: 'BORROWED COIN', value: 276, valueText: '$276k' }]; });
+add('MoneyFlow', 'sources-max', 'sources at max_sources', (p) => { p.flow.sources = [200, 180, 150, 120, 80, 46].map((v, i) => ({ label: `SOURCE ${i + 1}`, value: v, valueText: `$${v}k` })); });
+add('BarChart', 'base', 'golden base, unmutated', () => {});
+add('BarChart', 'bars-min', 'bars at min_bars', (p) => { p.chart.bars = p.chart.bars.slice(0, 2); p.chart.highlight = '1835'; });
+add('BarChart', 'bars-max', 'bars at max_bars', (p) => { p.chart.bars = [5, 9, 14, 18, 23, 29, 34, 40].map((v, i) => ({ label: `${1834 + i}`, value: v, valueText: `${v}` })); p.chart.highlight = '1841'; });
+add('BarChart', 'labels-max', 'bar labels at max_chars in W', (p) => { p.chart.bars = p.chart.bars.map((b) => ({ ...b, label: W(L('BarChart').label_max_chars) })); p.chart.highlight = p.chart.bars[0].label; });
+add('LineChart', 'base', 'golden base, unmutated', () => {});
+add('LineChart', 'points-min', 'points at min_points', (p) => { p.chart.points = [{ label: '1834', value: 95, valueText: '$95M' }, { label: '1839', value: 135, valueText: '$135M' }]; });
+add('LineChart', 'points-max', 'points at max_points', (p) => { p.chart.points = Array.from({ length: L('LineChart').max_points }, (_, i) => { const v = 90 + ((i * 37) % 60); return { label: `P${i + 1}`, value: v, valueText: `${v}` }; }); });
+add('WaterfallChart', 'base', 'golden base, unmutated', () => {});
+add('WaterfallChart', 'steps-max', 'steps at max_steps, still closing on the total (short labels: at max columns the slot is the binding width)', (p) => { p.chart.steps = [{ label: 'LOANS', value: -38, valueText: '-$38k' }, { label: 'REDEEMED', value: -27, valueText: '-$27k' }, { label: 'DEPOSITS', value: 19, valueText: '+$19k' }, { label: 'BORROWED', value: 12, valueText: '+$12k' }, { label: 'FEES', value: -6, valueText: '-$6k' }, { label: 'REBATED', value: 6, valueText: '+$6k' }]; });
+add('WaterfallChart', 'labels-max', 'step labels at max_chars in spaced widest glyphs — the column slot is the binding width: expect a clean fail-closed layout rejection', (p) => { p.chart.steps = p.chart.steps.map((s) => ({ ...s, label: wspaced(L('WaterfallChart').label_max_chars) })); }, 1.6, 'reject-clean');
+add('SlopeChart', 'base', 'golden base, unmutated', () => {});
+add('SlopeChart', 'lines-min', 'lines at min_lines', (p) => { p.chart.lines = p.chart.lines.slice(0, 2); p.chart.highlight = 'MICHIGAN'; });
+add('SlopeChart', 'lines-max', 'lines at max_lines, values spread so no labels collide', (p) => { p.chart.lines = [5, 23, 41, 59, 77, 95].map((b, i) => ({ label: `LINE ${i + 1}`, before: b, beforeText: `${b}`, after: 95 - b, afterText: `${95 - b}` })); p.chart.highlight = 'LINE 1'; });
+add('AreaCompare', 'base', 'golden base, unmutated', () => {});
+add('AreaCompare', 'ratio-max', 'after/before at max_ratio', (p) => { p.chart.after = { label: 'AUTHORIZED CAPITAL', value: p.chart.before.value * L('AreaCompare').max_ratio, valueText: '$400M' }; });
+add('ShareDonut', 'base', 'golden base, unmutated', () => {});
+add('ShareDonut', 'segments-min', 'segments at min_segments', (p) => { p.chart.segments = [{ label: 'REAL COIN', value: 30, valueText: '30%' }, { label: 'PAPER', value: 70, valueText: '70%' }]; p.chart.highlight = 'PAPER'; });
+add('ShareDonut', 'segments-max', 'segments at max_segments', (p) => { p.chart.segments = [40, 25, 15, 10, 6, 4].map((v, i) => ({ label: `PART ${i + 1}`, value: v, valueText: `${v}%` })); p.chart.highlight = 'PART 1'; });
+add('TimeBreakdown', 'base', 'golden base, unmutated', () => {});
+add('TimeBreakdown', 'segments-min', 'segments at min_segments, both sides summing to their totals', (p) => { p.chart.segments = [{ label: 'SPECIE', before: 60, beforeText: '60%', after: 30, afterText: '30%' }, { label: 'PAPER', before: 40, beforeText: '40%', after: 70, afterText: '70%' }]; });
+add('TimeBreakdown', 'segments-max', 'segments at max_segments, both sides summing to their totals', (p) => { p.chart.segments = [[40, 10], [25, 20], [15, 30], [12, 25], [8, 15]].map(([b, a], i) => ({ label: `PART ${i + 1}`, before: b, beforeText: `${b}%`, after: a, afterText: `${a}%` })); });
+add('UnitGrid', 'base', 'golden base, unmutated', () => {});
+add('UnitGrid', 'highlight-min', 'highlighted at 1', (p) => { p.chart.highlighted = 1; p.chart.countText = '1 OF 100'; });
+add('UnitGrid', 'highlight-max', 'highlighted at total - 1', (p) => { p.chart.highlighted = 99; p.chart.countText = '99 OF 100'; });
+add('TimelineChart', 'base', 'golden base, unmutated', () => {});
+add('TimelineChart', 'events-max', 'events at max_events inside the axis', (p) => { p.chart.events = [['1837-01', '1837-04', 'EVENT ONE'], ['1837-05', '1837-09', 'EVENT TWO'], ['1837-10', '1838-03', 'EVENT THREE'], ['1838-04', '1838-09', 'EVENT FOUR'], ['1838-10', '1839-03', 'EVENT FIVE'], ['1839-04', '1839-10', 'EVENT SIX']].map(([from, to, label]) => ({ from, to, label })); });
+add('TimelineChart', 'milestones-max', 'milestones at max_milestones inside the axis', (p) => { p.chart.milestones = [['1837-03', 'ACT PASSES'], ['1838-01', 'FIRST FAILURE'], ['1838-09', 'SECOND FAILURE'], ['1839-06', 'THE INQUIRY']].map(([at, label]) => ({ at, label })); });
+
+const missing = Object.keys(contracts.templates).filter((t) => !cases.some((c) => c.template === t));
+if (missing.length) throw new Error(`grid does not cover templates: ${missing.join(', ')}`);
+writeFileSync(out, JSON.stringify({ version: contracts.version, cases }, null, 1));
+console.log(`edge grid: ${cases.length} cases covering ${new Set(cases.map((c) => c.template)).size} templates -> ${out}`);
