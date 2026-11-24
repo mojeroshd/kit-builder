@@ -988,7 +988,39 @@ class AuditFixes(EpisodeStateFixture):
         (self.dir / 'lock.json').unlink()
         self.assertEqual(E.status(self.state)['text_lock'],
                          'in-release')
-        with self.assertRaisesRegex(ValueError, 'byte_source'):
+        # In-release is a verifiable state, not a failure: the
+        # artifact is absent but its byte_source names where the
+        # sealed bytes live, and the gate's boundary (R5-#5,
+        # post-E8 fix build) verifies those bytes at the
+        # publication boundary instead of raising here — the
+        # same treatment _all_artifacts_errors gives every
+        # stage. verify_stage therefore passes.
+        E.verify_stage(self.state, 'text_lock')
+
+    def test_absent_artifact_without_byte_source_fails_closed(self):
+        # The in-release boundary is not a hole: an absent
+        # artifact with NO byte_source still fails verify.
+        self.record_all()
+        E.record_stage(self.state, 'text_lock', 'lock.json', 'test',
+                       '2026-11-19', attestations=attest('text_lock'))
+        (self.dir / 'lock.json').unlink()
+        with self.assertRaisesRegex(ValueError, 'missing or '
+                                    'has changed'):
+            E.verify_stage(self.state, 'text_lock')
+
+    def test_changed_artifact_with_byte_source_still_fails(self):
+        # A PRESENT artifact whose bytes changed fails even
+        # when a byte_source is recorded — the boundary covers
+        # absence, never alteration.
+        self.record_all()
+        E.record_stage(self.state, 'text_lock', 'lock.json', 'test',
+                       '2026-11-19', attestations=attest('text_lock'),
+                       byte_source={'repo': 'mojeroshd/Studio',
+                                    'tag': 'test-fixture-01',
+                                    'asset': 'lock.json'})
+        (self.dir / 'lock.json').write_bytes(b'tampered-bytes')
+        with self.assertRaisesRegex(ValueError, 'missing or '
+                                    'has changed'):
             E.verify_stage(self.state, 'text_lock')
 
     def test_triage_receipt_must_resolve_and_match(self):
