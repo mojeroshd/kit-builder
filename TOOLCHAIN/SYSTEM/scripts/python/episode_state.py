@@ -295,7 +295,15 @@ ATTESTATION_RULES = {
 # records: a rule listed here binds only stage entries recorded on
 # or after its adoption date (judged on the entry's own date, like
 # waivers). A rule absent here binds every rules-bound entry.
-RULE_EFFECTIVE_DATES = {('text_lock', 'X6'): '2026-11-22'}
+RULE_EFFECTIVE_DATES = {('text_lock', 'X6'): '2026-11-22',
+                        # D6-as-attestation binds only entries
+                        # dated on or after the stage-rules
+                        # checklist's own adoption (2026-11-20):
+                        # an entry dated earlier predates the
+                        # checklist entirely. (For governed
+                        # entries D6 is a machine rule instead —
+                        # see _d6_machine_errors.)
+                        ('scene_sample', 'D6'): '2026-11-20'}
 
 
 def _rule_binds(stage, rule, entry_date):
