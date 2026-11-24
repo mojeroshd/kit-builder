@@ -182,6 +182,13 @@ jobs:
           echo "render inputs SHA-256 verified: $actual"
       - name: Extract render inputs
         run: unzip -q dl/render-inputs*.zip -d inputs
+      - name: Require the preflight record among the inputs
+        run: |
+          if [ ! -f inputs/gates/preflight-record.json ]; then
+            echo "::error::render inputs carry no gates/preflight-record.json — a full render may only be joined from data a still-preflight bound (R4-B / R5-#26); re-package with tools/package_render_inputs.py --preflight-record"
+            exit 1
+          fi
+          echo "preflight record present: inputs/gates/preflight-record.json"
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
@@ -210,8 +217,8 @@ jobs:
             cp "$d"/*.mp4 out/chunks/
             cp "$d/timing.json" "out/timing-$(basename "$d").json"
           done
-          GATEARGS=""
-          [ -f inputs/gates/shotlist.json ] && GATEARGS="--shotlist inputs/gates/shotlist.json --manifest inputs/gates/manifest.json"
+          GATEARGS="--preflight-record inputs/gates/preflight-record.json"
+          [ -f inputs/gates/shotlist.json ] && GATEARGS="$GATEARGS --shotlist inputs/gates/shotlist.json --manifest inputs/gates/manifest.json"
           PLAN_FRAMES=$(jq -r '.final_gates.plan_frames // empty' inputs/plan.json)
           FINAL_SEG=$(jq -r '.final_gates.segment // empty' inputs/plan.json)
           [ -n "$PLAN_FRAMES" ] && GATEARGS="$GATEARGS --plan-frames $PLAN_FRAMES"
@@ -243,6 +250,12 @@ jobs:
           EOF
           cat out/timings.md >> "$GITHUB_STEP_SUMMARY"
       - name: Upload finished segments
+        # Decoupled from the gate verdict (shora synthesis
+        # decision 2): the segments were produced and are
+        # preserved even when a gate line blocks the run — one
+        # failed or adjudicated line never again withholds
+        # every segment (the E8 join failure mode).
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: rendered-segments
