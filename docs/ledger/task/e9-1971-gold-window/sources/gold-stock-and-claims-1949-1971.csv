@@ -1,0 +1,45 @@
+# Episode 9 hero-chart data — U.S. monetary gold stock vs foreign dollar claims, 1949-1971
+# Prepared: 2026-11-24 (research stage, e9-1971-gold-window)
+#
+# SERIES IDENTIFIED
+#   GOLD (machine-readable): FRED BOGZ1FL893011105Q — Board of Governors Z.1, "All sectors;
+#     monetary gold and SDRs; asset, level", quarterly, millions of dollars.
+#     Composition caveat: SDRs did not exist before 1970, so readings before 1970 are gold
+#     only; readings for 1970-71 include SDR holdings (about $1.1B by Aug 1971, per S11) and
+#     must not be quoted as pure gold. Pure-gold anchor for Aug 1971 is the Katz row below.
+#   GOLD PRICE: FRED GOLDAMGBD228NLBM — LBMA gold price, daily, USD per fine troy ounce.
+#     Verified reading retrieved this session: 1972-01-03 = 43.90.
+#   CLAIMS (primary anchor): Katz memorandum, Board staff, 1971-08-20 (Ford Library,
+#     Burns Papers Box B65) — Table 2, nine major foreign central banks.
+#
+# AUGUST 1971 READINGS BY DEFINITION (the packet's disagreement (b), settled by definition)
+#   Gold stock, Aug 15, 1971, adjusted for transactions in process (Katz):        $10,229M
+#   Uncovered dollar holdings of foreign central banks, Aug 19, 1971 (Katz T2):   $34,289M
+#   Total dollar assets of the same banks, incl. swap-covered, Aug 19 (Katz T2):  $37,274M
+#   Fed + Treasury foreign-currency liabilities, Aug 18, 1971 (Katz T1):           $4,483M
+#   Ratio, uncovered claims / gold stock: 3.35x
+#
+# RETRIEVAL STATUS OF THE FULL ANNUAL RUN (honest record)
+#   Retrieved and verified in this session: the 1949 Z.1 gold reading below and the Katz
+#   anchors. The full annual claims run 1949-1970 was NOT machine-retrieved: FRED's
+#   fredgraph endpoint stopped returning data after repeated probes this session
+#   (rate limit respected, not retried further); the Treasury TIC historical file
+#   (bltype_history.txt) begins only in 1989; the FRASER full text of Banking and
+#   Monetary Statistics 1941-1970 is letter-spaced OCR that defeats text search.
+#   SOURCE OF RECORD for the full run, to be transcribed before the hero chart is drawn
+#   at the scenes stage: FRASER, Banking and Monetary Statistics, 1941-1970, Section 15
+#   (International Finance) tables — annual end-of-year U.S. liquid and other liabilities
+#   to foreign official institutions and liquid liabilities to all other foreigners, to
+#   Dec 1970 — continued by the Annual Statistical Digest 1971-1975, Table 62, for 1971.
+#   FRASER title: https://fraser.stlouisfed.org/title/banking-monetary-statistics-1941-1970-41
+#   No annual claims values are asserted anywhere in the packet until that transcription
+#   exists. The crossing fact itself is sourced: foreign-held dollar claims first
+#   exceeded the gold stock by 1961 (Federal Reserve History, Smithsonian essay, S7).
+#
+date,series_id,series_name,value,unit,definition_note,source
+1949-10-01,BOGZ1FL893011105Q,"All sectors; monetary gold and SDRs; asset, level",24563,USD millions,"Quarterly Z.1 level; SDRs did not exist before 1970, so this reading is monetary gold only",FRED (Board of Governors Z.1) via fredgraph CSV, retrieved 2026-11-24
+1971-08-15,KATZ-1971-GOLD,U.S. gold stock at the closing of the gold window,10229,USD millions,"Adjusted for transactions in process; position as of Aug 15, 1971 (Katz memo, p. 2)",Katz memorandum 1971-08-20 (Ford Library, Burns Papers Box B65)
+1971-08-19,KATZ-1971-CLAIMS-UNCOVERED,Uncovered dollar holdings of major foreign central banks,34289,USD millions,"Nine central banks of Katz Table 2; end-July 1971 central-bank data adjusted for Aug 1-19 purchases; excludes $2,985M covered by Fed swaps",Katz memorandum 1971-08-20, Table 2
+1971-08-19,KATZ-1971-CLAIMS-TOTAL,Total dollar assets of major foreign central banks,37274,USD millions,"Same universe as the uncovered row, before deducting swap cover",Katz memorandum 1971-08-20, Table 2
+1971-08-18,KATZ-1971-FC-LIABILITIES,Federal Reserve and Treasury foreign-currency liabilities,4483,USD millions,"Fed swaps $3,045M + net Treasury $1,438M, by currency of denomination (Katz Table 1)",Katz memorandum 1971-08-20, Table 1
+1972-01-03,GOLDAMGBD228NLBM,LBMA gold price (AM fix),43.90,USD per fine troy ounce,"Daily price series; included to anchor the post-closing price path (refutes an immediate tenfold jump)",FRED (LBMA) via fredgraph CSV, retrieved 2026-11-24

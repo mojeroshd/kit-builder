@@ -1,0 +1,52 @@
+Katz memorandum, Board of Governors staff — "Problems Associated With Foreign-Currency Liabilities of the Federal Reserve and Treasury"
+URL: https://s3.us-east-1.amazonaws.com/NARAprodstorage/lz/presidential-libraries/ford/grf-0001/565628/324660812.pdf
+Captured: 2026-11-24
+Provenance: Arthur F. Burns Papers, Box B65, folder "International Monetary Crisis, 1971 (3)", Gerald R. Ford Presidential Library (digitized folder PDF hosted on NARA storage). The folder PDF runs to many documents; the items below are the Pizer covering note and the Katz memorandum within it. Text below is the PDF's text layer (OCR of the original typescript); obvious OCR garbling has been silently normalised only in spacing — figures and wording are as extracted. Direct curl access to the S3 object returned 403; the document was read through the library's indexed text of the same object.
+
+=== Covering note ===
+BOARD OF GOVERNORS OF THE FEDERAL RESERVE SYSTEM
+Office Correspondence
+Date: August 20, 1971
+To: Board of Governors
+From: Samuel Pizer
+Subject: Memorandum on System foreign-currency liabilities
+STRICTLY CONFIDENTIAL (FR)
+
+"The attached memorandum prepared by Mr. Katz is an attempt to provide guidance on the basic elements of the problems associated with System foreign-currency liabilities outstanding at the time the U.S. Treasury gold window was closed on August 15. This piece is being circulated, although it is still somewhat tentative, since it is expected that the Special Manager will touch on elements of these problems in his report to the FOMC on August 24th."
+
+=== The memorandum ===
+STRICTLY CONFIDENTIAL (FR)
+August 20, 1971
+To: Board of Governors (Thru Mr. Pizer)
+From: Samuel I. Katz
+Subject: Problems Associated With Foreign-Currency Liabilities of the Federal Reserve and Treasury.
+
+"This memorandum is intended to provide basic information on the question of potential dollar-currency losses on the foreign-currency liabilities of the Federal Reserve and Treasury which were outstanding at the time of the closing of the gold window on August 15. It is intended to summarize: a. The foreign-currency assets of U.S. agencies; b. The foreign-currency liabilities of the Federal Reserve and U.S. Treasury currently outstanding; c. An approximation of potential losses in each of the major European currencies; and d. The repayment options open to U.S. agencies."
+
+"The estimates of U.S. foreign-currency liabilities and assets used in this memorandum are approximations of the position as of August 15 (adjusted for transactions initiated but not completed by Sunday evening)."
+
+— p. 2, "Foreign-currency assets of U.S. agencies":
+"When the gold window was closed on August 15, the U.S. gold stock (adjusted for transactions in process) stood at $10,229 million and SDR holdings at $1,097 million. There remained $570 million in the United States gold tranche at the Fund. U.S. agencies also held about $250 million in convertible-currency balances..."
+
+— p. 2, "U.S. agencies: foreign-currency liabilities":
+"The combined foreign-currency commitments of the Federal Reserve and U.S. Treasury at the time the gold window was closed were about $4.5 billion or equivalent to nearly 39% of U.S. holdings of gold, SDRs and convertible currencies: $3.0 billion in Federal Reserve swap liabilities and about $1.4 billion in (net) Treasury foreign-currency liabilities. (See Table 1.) The currencies of denomination of these liabilities are shown in Table 1. Excluded from this table are the $34.3 billion of uncovered dollars held by foreign central banks. (See Table 2.)"
+
+— Table 1 (p. 2a): "Federal Reserve and U.S. Treasury: Foreign-currency liabilities by currency of denomination as of August 18, 1971 (in millions of U.S. dollars equivalent)": Federal Reserve swaps total 3,045 (sterling 750 [incl. $35M in Belgian francs drawn on BIS]; German marks 60; Swiss francs 1,000; Belgian francs 600; BIS (Swiss francs) balance); net Treasury liabilities total 1,438 (marks 448; Swiss francs 832; BIS 158); TOTAL outstanding liabilities 4,483.
+
+— Table 2 (p. 2b, dated August 19, 1971): "Estimated Total Reserves, Dollar Reserves, and Uncovered Dollar Holdings of Major Foreign Central Banks, as of August 19, 1971" (millions of dollars):
+Central bank | Net reserve assets | Dollar assets, total | Covered by F.R. swaps | Uncovered dollar holdings
+Germany 16,483 | 10,253 | — | 10,253
+Italy 6,383 | 2,421 | — | 2,421
+Netherlands 3,452 | 371 | — | 371
+France 6,962 | 3,369 | — | 3,369
+Belgium 3,525 | 830 | 635 | 195
+United Kingdom 5,166 | 4,763 | 750 | 4,013
+Canada 4,954 | 3,338 | — | 3,338
+Japan 11,083 | 9,152 | — | 9,152
+Switzerland 6,691 | 2,867 | 1,600 | 1,267
+TOTAL 64,609 | 37,274 | 2,985 | 34,289
+Footnote 1: "Reserve assets net of official liabilities; based upon central bank data as of the end of July 1971, adjusted for reported exchange market purchases of dollars during August 1–19." UK footnote: including $1.9 billion held with the BIS under a special transaction (OCR reads "$LJ9 billion").
+
+— p. 3 (exposure estimate): "Federal Reserve exposure to dollar losses on outstanding drawings is calculated in Table 1 at some $71 million on the basis of the exchange rates which prevailed at 2:30 p.m. on Wednesday (August 18). ... The loss exposure would be much larger if U.S. agencies assumed liability for any of the uncovered dollar holdings of any foreign central bank. (See Table 2.)"
+
+[End of captured sections — the memorandum continues with the swap revaluation-clause analysis and repayment options, not needed for the episode's figures.]

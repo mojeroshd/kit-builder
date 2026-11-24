@@ -1,0 +1,14 @@
+Connally's "our currency, your problem" — REPORTED remark, no verbatim record (status: REPORTED, never verified-quotation)
+Captured: 2026-11-24
+
+The remark is universally attributed to Treasury Secretary John B. Connally, addressed to European finance ministers at the Group of Ten meeting in Rome in late November 1971 (the G-10 met in Rome Nov 30–Dec 1, 1971, in the run-up to the Smithsonian conference). No transcript or recording of the session records the sentence; it survives through later attribution.
+
+Near-contemporary attribution: Charles A. Coombs, The Arena of International Finance (Wiley, 1976), p. 219: "Somewhat accidentally, perhaps, Connally had become the prime spokesman for the doctrine of benign neglect that now reached its fullest flower in the policy slogan: 'The dollar is our currency but your problem.'" (Coombs was the New York Fed's foreign-exchange manager and a participant in the system Connally was addressing.)
+
+Modern scholarly repetition: Jordà, Schularick & Taylor (RIETI/VoxEU, 2015): "At the G10 Rome meetings in 1971, US Treasury Secretary John Connally declared to the world that 'the dollar is our currency, but it's your problem'."
+
+Press repetition: The Japan News (Yomiuri), May 25, 2024: "This harsh reality was bluntly summed up in 1971 by U.S. Treasury Secretary John Connally, speaking to a group of European finance ministers at a Group of 10 meeting in Rome... Connally said, 'The dollar is our currency, but it's your problem.'"
+
+Caution (Barry Popik's etymological file): a similar construction ("It is their problem, not ours") appears in Prof. Robert Weintraub's congressional testimony of June 21, 1971 — about the balance-of-payments problem generally, not spoken by Connally. The exact wording Connally used, and whether he used it in Rome at all, cannot be verified from a primary record.
+
+LEDGER TREATMENT: evidence_status = REPORTED (disputed-quotation class). Narration may say only that the line "is attributed to Connally" / "as the story is told" — never present it as a documented quotation.

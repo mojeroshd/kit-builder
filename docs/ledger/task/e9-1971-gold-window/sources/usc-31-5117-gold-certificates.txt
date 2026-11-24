@@ -1,0 +1,9 @@
+31 U.S.C. 5117 — Transferring gold and gold certificates (subsection (b): the statutory gold valuation)
+URL: https://uscode.house.gov/us/usc/119-124/t31/s5117/ (official U.S. Code, Office of the Law Revision Counsel; mirror: https://www.law.cornell.edu/uscode/text/31/5117)
+Captured: 2026-11-24
+
+§5117. Transferring gold and gold certificates
+(a) All right, title, and interest, and every claim of the Board of Governors of the Federal Reserve System, a Federal reserve bank, and a Federal reserve agent, in and to gold is transferred to and vests in the United States Government to be held in the Treasury. Payment for the transferred gold is made by crediting equivalent amounts in dollars in accounts established in the Treasury under the 15th paragraph of section 16 of the Federal Reserve Act (12 U.S.C. 467).
+(b) The Secretary shall issue gold certificates against gold transferred under subsection (a) of this section. The Secretary may issue gold certificates against other gold held in the Treasury. The Secretary may prescribe the form and denominations of the certificates. The amount of outstanding certificates may be not more than the value (for the purpose of issuing those certificates, of 42 and two-ninths dollars a fine troy ounce) of the gold held against gold certificates. The Secretary shall hold gold in the Treasury equal to the required dollar amount as security for gold certificates issued after January 29, 1934.
+
+Notes: "42 and two-ninths dollars" = $42.2222... per fine troy ounce — the statutory book value of U.S. gold, unchanged since the 1973 par-value change (Pub. L. 93-110 set the $42.22 par value in 1973; restated Oct. 19, 1976, Pub. L. 94-564, § 8). At this price the Treasury's 261,498,926 fine troy ounces carry a book value of about $11.04 billion (Treasury Fiscal Data, Status Report of U.S. Government Gold Reserve).

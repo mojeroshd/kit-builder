@@ -1,0 +1,21 @@
+The August 1971 trigger — Britain's gold-cover request (Volcker & Gyohten's account, with corroboration)
+URL: https://www.bullionstar.com/blogs/ronan-manly/british-requests-for-3-billion-in-us-treasury-gold-the-trigger-that-closed-the-gold-window/ (Ronan Manly, BullionStar — a secondary compilation quoting the primary memoir and Fed records verbatim; the Volcker quotations below are from Paul A. Volcker & Toyoo Gyohten, Changing Fortunes: The World's Money and the Threat to American Leadership, Times Books, 1992)
+Captured: 2026-11-24
+
+Volcker & Gyohten's own chronology of that week, quoted verbatim:
+"On Thursday, August 12, the Bank of England requests unspecified devaluation cover for its dollar reserves of about $3 billion. The Federal Reserve draws $2.2 billion on its swap lines, including $750 million for the Bank of England."
+
+Volcker, on why the British move ended the game:
+"If the British, who had founded the system with us, and who had fought so hard to defend their own currency, were going to take gold for their dollars, it was clear the game was indeed over."
+
+What the request actually was: devaluation cover (a gold-value guarantee) for about $3 billion of dollar reserves — NOT a demand to ship $3 billion of gold out of Fort Knox. The swap cover actually drawn for the Bank of England was $750 million (compare Katz memo Table 2: United Kingdom dollar assets $4,763M, of which $750M covered by F.R. swaps, $4,013M uncovered).
+
+The competing "August 11" variant: Michael J. Graetz (2016, Columbia Law) dates a British request to August 11 and describes it as a request "that the Treasury remove the $3 billion of gold from the U.S. depository of Fort Knox to the New York Federal Reserve vault"; Wikipedia's gold-window coverage repeats the August 11 framing. No primary document for the Aug 11/Fort Knox version was found; the Aug 12 date rests on the participant memoir's day-by-day chronology (Aug 12, 1971 was a Thursday; Aug 15 was the Sunday announcement).
+
+Corroboration that a British/French conversion move in early August was the trigger:
+- James Barber (Nixon Foundation, 2016): the British ambassador asked that $3 billion be converted to gold as "cover" shortly before Camp David.
+- Daniel Yergin & Joseph Stanislaw, The Commanding Heights (1997): the British request for gold cover in the days before August 15.
+- Michael D. Bordo, NBER Working Paper 23189 (2017): the closing was "triggered by French and British intentions in early August to convert dollars into gold."
+- Charles Coombs, The Arena of International Finance (1976).
+
+Same-week context from the same compilation (Fed records): the Bundesbank let the mark float on May 10, 1971; France converted $191 million into gold in early August 1971 (Federal Reserve Greenbooks, Jul 21 / Aug 18, 1971); Switzerland bought $50 million of gold in July 1971. NOTE: the article also repeats the story of a French warship sent to collect gold — that story is folklore with no documentary basis and is NOT carried into the episode (flagged in 01_COMPARISON.md).
