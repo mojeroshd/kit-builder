@@ -299,3 +299,76 @@ Also added to this packet: `evidence-correction-note.md`,
 disclosing that the sealed text_lock record binds self-check.md
 under the label `story_craft_sheet` while the actual X1 sheet
 is §3 of review.md. No sealed file was edited.
+
+## Decision addendum — E8_52 river siting adopted (2026-11-24, fourth agent, coordinator decision)
+
+The fix round above left E8_52 open: the delivered margin
+siting scored 0.57 on the checker's visibility metric, the
+river siting 0.14, and no honest siting reached the 0.75 gate.
+The coordinator then frame-verified the delivered stills
+personally and found the deciding fact the metric cannot see:
+**the delivered route runs down the map's blank right margin,
+east of the Hudson river printed on the 1796 map itself** —
+geographically wrong ground for a shot titled "UP THE HUDSON".
+The route was decoration beside the river, not a route up it.
+
+DECISION: the river siting is adopted. E8_52's `props.path`
+points are now the Hudson channel siting the fix round
+measured — [[0.739, 0.90], [0.736, 0.82], [0.732, 0.74],
+[0.741, 0.67], [0.744, 0.60]] — set in the build spec and
+regenerated through the build's own machinery; the shotlist
+diff against the fix-round state is exactly this one field
+(pool byte-identical; the E8_24 Macomb swap stands untouched).
+Registration on the river siting is 1.1–2.2 px (limit 24) and
+the route reads clearly to the eye along the printed channel,
+past Livingston and Kinderhook to the coin below Albany —
+verified on the re-rendered stills and on a native 1920×1080
+held-end-state frame (`runtime/e8/frozen/stills/E8_52__final_1080.png`).
+
+CHECKER ADJUDICATION: the check_render map-visibility metric
+is adjudicated unreliable on this asset, and its FAIL is
+recorded as adjudicated, not fixed. Grounds (the fix round's
+ring measurements, reproduced there from a raw frame): the
+graded antique paper sits at R−B ≈ 45–49 in EVERY corridor of
+this map (river, both banks, interior, margin), and the gold
+route centre scatters ±9 around ≈67, so the metric's
+separation window cannot be met honestly anywhere on this
+asset. Decisive proof: the metric ranks the geographically
+wrong margin siting (0.57) above the correct river siting
+(0.14) — on this map it measures paper warmth along the line,
+not whether a viewer can read the route. The format-level
+question the fix round raised (route rendering over
+warm-graded antique maps) stands for the library; at episode
+level the geography-correct, eye-verified siting governs.
+
+Verification chain on the adopted state:
+
+- validate_shotlist: PASS (66 shots, 85 cues exactly once, 60
+  unique assets, D6 holds). build_manifest: OK (371 elements).
+  geometry_check: OK.
+- SampleJ re-rendered only (608 frames verified), samples
+  re-joined; every other sample window untouched.
+- check_render (samples): **CHECK FAIL (1)** — the single
+  failure is the adjudicated line, verbatim: "map visibility
+  E8_52: route reads on only 0.14 of sampled points (< 0.75)
+  — the line is too faint against the map (format v2.0)".
+  Everything else passes, including E8_03 visibility 0.86 and
+  E8_52 registration (drift 1.1 / 1.3 / 2.2 px ≤ 24 px).
+  Log: `runtime/e8/frozen/check_render_samples.log`.
+- final_gates on the joined samples: PASS — 6935/6935 frames,
+  0 silence/black events, −14.71 LUFS, TP −1.6.
+- small_speaker_check: PASS — bed:narration REL −13.80 dB
+  (approved −13.83 ± 1.5).
+- still_preflight: PASS (validator, layout, geometry, stills
+  pack), 66 probes bound to the new hashes; E8_52's three
+  probe stills re-extracted from the re-rendered proxy chunk
+  (the only other still touched, E8_51's final probe, differs
+  at grain level only — max channel diff 18, one pixel > 16).
+- Joined samples SHA-256:
+  `3db1e1bfcf217a2ffe5acedad3e5b39daf885c29abe44c605788e780b162a95c`
+- Stills pack SHA-256:
+  `b33769a958e183686745f25cd1fa38f1dffe52da860220a435ef4fb1ea19e819`
+  (shotlist `6fe51873…`, pool `f26b088e…` unchanged, manifest
+  `1e2bc434…`, cues `ae4c1f9e…` unchanged — as bound in
+  preflight-record.json; packet copies verified byte-identical
+  to the runtime files).
