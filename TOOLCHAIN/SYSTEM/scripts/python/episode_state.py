@@ -1962,7 +1962,23 @@ def verify_stage(path, stage):
             "Stage rules: stage '" + stage + "' is not recorded in the episode "
             'state record (' + str(path) + ').')
     p = _artifact_path(base, entry['artifact'])
-    if not p.is_file() or _digest(p.read_bytes()) != entry['sha256']:
+    if not p.is_file():
+        # Absent artifact: with a recorded byte_source this is
+        # the in-release case, not an integrity failure — the
+        # same boundary _all_artifacts_errors applies (the
+        # sealed bytes live in the named release; the gate has
+        # no network and verifies them at the publication
+        # boundary instead). The stage's rule errors below
+        # still run and may BLOCK on bindings they cannot
+        # resolve. Without a byte_source, an absent artifact
+        # fails closed as before. A PRESENT artifact whose hash
+        # differs always fails (next check).
+        if not isinstance(entry.get('byte_source'), dict):
+            raise ValueError(
+                "Stage rules: the recorded '" + stage + "' artifact is missing or "
+                'has changed since it was recorded: ' + str(p) +
+                _byte_source_note(entry))
+    elif _digest(p.read_bytes()) != entry['sha256']:
         raise ValueError(
             "Stage rules: the recorded '" + stage + "' artifact is missing or "
             'has changed since it was recorded: ' + str(p) +
