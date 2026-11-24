@@ -1,0 +1,56 @@
+{
+  "episode": "e9-1971-gold-window",
+  "schema": "timeledger.episode-state.v1",
+  "stage_rules": "stage-rules.v1",
+  "stages": {
+    "comparison": {
+      "artifact": "01_COMPARISON.md",
+      "attestations": [
+        {
+          "rule": "M1",
+          "status": "done"
+        },
+        {
+          "rule": "M2",
+          "status": "done"
+        },
+        {
+          "rule": "M3",
+          "status": "done"
+        }
+      ],
+      "date": "2026-11-24",
+      "prev_digest": "f34ef229acf963773be6260f72a305fbbd11f9948ba12790e1f9205eea5ad0bf",
+      "recorded_by": "Agent (E9 production run)",
+      "sealed_on": "2026-11-24T12:00:00+00:00",
+      "sha256": "55bfc47742ecc7a715a9eeb110f65a065edce366e81b7cc538a763c279a48d2d"
+    },
+    "topic": {
+      "artifact": "00_PLAN.md",
+      "attestations": [
+        {
+          "rule": "T1",
+          "status": "done"
+        },
+        {
+          "rule": "T2",
+          "status": "done"
+        },
+        {
+          "rule": "T3",
+          "status": "done"
+        },
+        {
+          "rule": "T4",
+          "status": "done"
+        }
+      ],
+      "date": "2026-11-24",
+      "prev_digest": null,
+      "recorded_by": "Agent (E9 production run)",
+      "sealed_on": "2026-11-24T12:00:00+00:00",
+      "sha256": "6460b7661a9bf0d54201ea7e36df1718934396fbe5da835c8e4131f0de9fd4d0"
+    }
+  },
+  "state_sha256": "95ef96f7ba511cd74c5968f64aa00adaacaf2b4f72f434b744a699ee3c079847"
+}
