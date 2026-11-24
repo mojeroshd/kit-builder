@@ -101,7 +101,45 @@
       "recorded_by": "Agent (E8 text stage) — topic re-sealed against the review-corrected plan (section-map fix); topic substance unchanged",
       "sealed_on": "2026-11-24",
       "sha256": "805b1df642156ad1098d6202f87821b34cbce2037e1ee52b0ae4f3141f74ef37"
+    },
+    "voice": {
+      "artifact": "voice.md",
+      "attestations": [
+        {
+          "rule": "V2",
+          "status": "done"
+        },
+        {
+          "rule": "V3",
+          "status": "done"
+        },
+        {
+          "rule": "V4",
+          "status": "done"
+        },
+        {
+          "rule": "V5",
+          "status": "done"
+        },
+        {
+          "rule": "V6",
+          "status": "done"
+        },
+        {
+          "rule": "V7",
+          "status": "done"
+        }
+      ],
+      "checks": {
+        "repair_requests": 0,
+        "synthesis_requests": 5
+      },
+      "date": "2026-11-24",
+      "prev_digest": "af2f8a3a422c28690abc455902774c235cf28a05da5566015ec9bb6fc6581c83",
+      "recorded_by": "E8 voice production agent",
+      "sealed_on": "2026-11-24",
+      "sha256": "3e51e73baceb3e9921b270d3f913e5005d61276dec5a00ac7fba6afcb1bead84"
     }
   },
-  "state_sha256": "92d015d12e8acb25d78183a21d7a9158a8653624b6ce66ad1d90c1f293ae98d6"
+  "state_sha256": "9b24353aaa8aa26485ce9f7c640f69b98920f953ca6ca788556d58385b526c2a"
 }
