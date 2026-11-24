@@ -3,6 +3,79 @@
   "schema": "timeledger.episode-state.v1",
   "stage_rules": "stage-rules.v1",
   "stages": {
+    "comparison": {
+      "artifact": "comparison.md",
+      "attestations": [
+        {
+          "rule": "M1",
+          "status": "done"
+        },
+        {
+          "rule": "M2",
+          "status": "done"
+        },
+        {
+          "rule": "M3",
+          "status": "done"
+        }
+      ],
+      "date": "2026-11-24",
+      "prev_digest": "15374e76bf33dab4d917da9112a7ac105adafae58622c62a11e26541b7a9e0cd",
+      "recorded_by": "Agent (E8 text stage)",
+      "sealed_on": "2026-11-24",
+      "sha256": "4cb8d28b7552dae20f7c9f23606106f3df4f36b79d59f133d855e57b11f9c8b7"
+    },
+    "text_lock": {
+      "artifact": "narration.md",
+      "attestations": [
+        {
+          "rule": "X1",
+          "status": "done"
+        },
+        {
+          "rule": "X2",
+          "status": "done"
+        },
+        {
+          "rule": "X3",
+          "status": "done"
+        },
+        {
+          "rule": "X4",
+          "status": "done"
+        },
+        {
+          "rule": "X5",
+          "status": "done"
+        },
+        {
+          "rule": "X6",
+          "status": "done"
+        }
+      ],
+      "date": "2026-11-24",
+      "evidence": {
+        "files": {
+          "claim_ledger": {
+            "artifact": "claim-ledger.csv",
+            "sha256": "20ab3a9c5cd8038829319c8398ed18e340aafe4183b19582ca99ed12d319582c"
+          },
+          "independent_review": {
+            "artifact": "review.md",
+            "sha256": "069139a1d0f37a8abbf149fab6947ac09c4055071055a6167591d571d80e1dfb"
+          },
+          "story_craft_sheet": {
+            "artifact": "self-check.md",
+            "sha256": "7ef8117fe23bebd38e985512425faebacfc92d896f59157b2dd738f99edf468d"
+          }
+        },
+        "reviewer": "Independent reviewer (Agent), 2026-11-24"
+      },
+      "prev_digest": "d79f2910e89a8ce2e6869a1e51feaea9e379a7f18ba1ee386e0cff459bb927e9",
+      "recorded_by": "Agent (E8 text lock) — shora decision 2026-11-24 under owner delegation",
+      "sealed_on": "2026-11-24",
+      "sha256": "ad6548852360142f3994786be4bdbbadd0ef5d66bde0b4603ed5360e04e0aa2c"
+    },
     "topic": {
       "artifact": "00_PLAN.md",
       "attestations": [
@@ -25,10 +98,10 @@
       ],
       "date": "2026-11-24",
       "prev_digest": null,
-      "recorded_by": "e8-text-agent",
+      "recorded_by": "Agent (E8 text stage) — topic re-sealed against the review-corrected plan (section-map fix); topic substance unchanged",
       "sealed_on": "2026-11-24",
-      "sha256": "36d801a8d32add0197060c79b5de5302f4de441b40dba67a4e6c340aeedbd347"
+      "sha256": "805b1df642156ad1098d6202f87821b34cbce2037e1ee52b0ae4f3141f74ef37"
     }
   },
-  "state_sha256": "c9640d3838af87b0e5693b003682e8a057c7233970f5ccf11030748ea4f04ec9"
+  "state_sha256": "92d015d12e8acb25d78183a21d7a9158a8653624b6ce66ad1d90c1f293ae98d6"
 }
