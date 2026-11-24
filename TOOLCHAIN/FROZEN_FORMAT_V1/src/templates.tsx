@@ -85,14 +85,44 @@ const fitCache = new Map<string, number | null>();
  * poison the cache. */
 let fontsReadyFlag = false;
 
+/* Face-load forcing (stability build, 2026-11-24; hardening (a),
+ * the E7_32 root cause in docs/DECISIONS.md 2026-11-24):
+ * document.fonts.ready resolves when no loads are PENDING — it
+ * does not prove any particular face is loaded. A face nobody has
+ * used yet is simply absent, and a short string measured in that
+ * state is measured against the fallback serif: E7_32's "153"
+ * priced at 224.5px (0.5em-digit fallback) against its 219px box
+ * and FIT FAILed a whole chunk, while a chunk whose earlier shots
+ * had already forced Playfair 900 to load measured the same
+ * string correctly — chunk-position-dependent. So before the
+ * ready flag may be set, every face fitGuard can measure with is
+ * explicitly loaded with a glyph-rich probe string (digits,
+ * currency, punctuation — the short-string glyph set), and
+ * fitGuard below additionally refuses to measure or cache a
+ * string of <= 4 unique characters unless fonts.check proves
+ * the face is loaded for that exact text. */
+const FONT_LOAD_PROBE = 'AgRqWw0923456789%$.,;:!?—–-()\'"%';
+
+function fontSpec(meta: { family: string; weight: number; style?: string }, px = 100) {
+  return `${meta.style ? 'italic ' : ''}${meta.weight} ${px}px "${meta.family}"`;
+}
+
 function useFontsReady() {
   const [handle] = useState(() => delayRender('frozen-format: waiting for document.fonts.ready'));
   useEffect(() => {
     let live = true;
-    document.fonts.ready.then(() => {
+    (async () => {
+      try {
+        await document.fonts.ready;
+        await Promise.all(Object.values(FIT_META).map((meta) =>
+          document.fonts.load(fontSpec(meta), FONT_LOAD_PROBE)));
+      } catch {
+        /* a failed load leaves fitGuard in its skip mode for the
+         * affected face — the deterministic engine stays the gate */
+      }
       fontsReadyFlag = true;
       if (live) continueRender(handle);
-    });
+    })();
     return () => { live = false; };
   }, [handle]);
 }
@@ -102,6 +132,25 @@ function fitGuard(el: El, letterSpacingPx = 0) {
   const meta = FIT_META[el.fontKey];
   if (!meta) return;
   if (!fontsReadyFlag) return; // never measure or cache before fonts are ready
+  /* Short strings (<= 4 unique characters) are the fallback-blind
+   * spot (layout-utils' own fallback detection needs > 4 unique
+   * chars): never measure — and never cache — one unless the
+   * face is proven loaded for this exact text; kick the load off
+   * so a later frame can measure. Stability build hardening (a). */
+  if (new Set(el.text).size <= 4) {
+    let loaded = false;
+    try {
+      loaded = document.fonts.check(fontSpec(meta, el.fontSize), el.text);
+    } catch {
+      loaded = false;
+    }
+    if (!loaded) {
+      try {
+        void document.fonts.load(fontSpec(meta, el.fontSize), el.text);
+      } catch { /* skip this pass */ }
+      return;
+    }
+  }
   const lines = Math.max(1, Math.round(el.bbox.h / (el.fontSize * LINE_HEIGHT[el.fontKey])));
   const key = [el.text, el.fontKey, el.fontSize, Math.round(el.bbox.w), lines, letterSpacingPx].join('|');
   if (!fitCache.has(key)) {
