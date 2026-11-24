@@ -567,8 +567,13 @@ def _backfill_errors(stage, entry, record_path=None):
     declared = _parse_date(entry.get('date'))
     if moment is None or declared is None:
         return []
+    # The declared date is a day, not an instant: measure from
+    # the END of that day, so a declared date one day before the
+    # seal is always inside the tolerance and two days before is
+    # always a backfill.
     declared_moment = datetime(declared.year, declared.month,
-                               declared.day, tzinfo=timezone.utc)
+                               declared.day, tzinfo=timezone.utc) \
+        + timedelta(hours=24)
     if moment - declared_moment <= BACKFILL_TOLERANCE:
         return []
     wid = entry.get('backfill_register')
