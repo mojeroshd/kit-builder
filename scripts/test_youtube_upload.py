@@ -530,6 +530,26 @@ class BoundaryTests(unittest.TestCase):
             with self.assertRaisesRegex(up.UploadError, "status"):
                 up.verify_state_record(state, video)
 
+    def test_qc_block_fail_verdict_refused(self):
+        # A FAIL verdict means the QC pass RAN and judged the video
+        # defective — uploading over it makes the QC decorative.
+        with tempfile.TemporaryDirectory() as tmp:
+            package = self.valid_package()
+            package["gemini_qc_video_pass"]["verdict"] = "FAIL"
+            state, video = self.build_record(tmp, package=package)
+            with self.assertRaisesRegex(up.UploadError, "verdict is FAIL"):
+                up.verify_state_record(state, video)
+
+    def test_qc_block_annotated_fail_verdict_refused(self):
+        # The leading-token match: an annotated FAIL is still FAIL.
+        with tempfile.TemporaryDirectory() as tmp:
+            package = self.valid_package()
+            package["gemini_qc_video_pass"]["verdict"] = \
+                "FAIL — audio defect at 03:12"
+            state, video = self.build_record(tmp, package=package)
+            with self.assertRaisesRegex(up.UploadError, "verdict is FAIL"):
+                up.verify_state_record(state, video)
+
     def test_qc_block_incomplete_verdict_accepted(self):
         # E5's real disclosed state: status "error" + an annotated
         # INCOMPLETE verdict is legitimate, not a hard reject.
