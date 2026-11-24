@@ -96,9 +96,41 @@ Usage:
       [--segments segments.json]   # enables the pixel probe
 segments.json: [{"video": path, "fps": 30, "shots": [{"shot_id": ...,
 "start_frame": int}, ...]}, ...]  (start_frame = shot start inside file)
+
+Outcome model (post-E8 fix build, shora synthesis decision 2): every
+run resolves to one of PASS / FAIL / ADJUDICATED / NOT_APPLICABLE /
+BLOCKED (required evidence missing) / ERROR (the checker itself
+malfunctioned — unreadable input, extraction failure; never reported
+as a content FAIL). --adjudications FILE takes a JSON list of
+pre-registered entries {check_id, artifact_sha256, episode, reason,
+recorded_on}: a failing line whose check_id, artifact hash and
+episode match an entry recorded on or before the run date reports as
+ADJUDICATED — visible in the report, counted separately, never as
+PASS, and it does not fail the run. An entry bound to a different
+artifact does not apply (fail closed, with a loud note). check_id
+format: "<section>:<shot_id>:<metric>", e.g. "I:E8_52:map_visibility"
+or "A:E8_09:plate_lead" — derived from the failure line's own
+section, shot and metric (see derive_check_id). --outcomes-out FILE
+writes the machine-readable outcomes JSON (per-section outcome +
+counts + adjudicated lines with register ids) for the join path.
+Exit code: 0 when no FAIL/BLOCKED/ERROR; 1 otherwise.
+
+Plate-lead convention (post-E8 fix build, addendum part 2): a plate
+fades in over PLATE_FADE_FRAMES (5) frames; an element's lead is
+measured from the plate's FULL-OPACITY frame
+(frames.from + PLATE_FADE_FRAMES) to the element's own onset —
+per element, never to the minimum onset of the plate's elements.
+The onsets are manifest-derived (frames / wordTimes / groupTimes);
+the plate's full-opacity frame is a manifest fact too (the renderer
+draws the recorded 5-frame fade deterministically). Section A's
+pixel probes do not resolve per-element timing, so this gate is
+honestly manifest-derived, not pixel-proven.
 """
 import argparse
+import datetime
+import hashlib
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -127,6 +159,73 @@ CHART_TEMPLATES = {"MoneyFlow", "BarChart", "LineChart", "WaterfallChart",
                    "SlopeChart", "AreaCompare", "ShareDonut", "TimeBreakdown",
                    "UnitGrid", "TimelineChart"}
 
+# Plates fade in over this many frames (the renderer's only plate
+# animation): templates.tsx elOpacity interpolates over
+# [frames.from, frames.from + fadeIn] with fadeIn = 5, so a plate
+# reaches full opacity at frames.from + PLATE_FADE_FRAMES. Plate
+# lead is measured to that full-opacity frame — the same
+# convention tools/window_gates.py applies (post-E8 fix build;
+# see module docstring).
+PLATE_FADE_FRAMES = 5
+
+_SHOT_RE = re.compile(r"\b([A-Za-z]+\d+_\d+|B\d+_C\d+)\b")
+
+
+def _metric_slug(line):
+    words = re.sub(r"[^a-z0-9 ]", " ", line.lower()).split()
+    return "_".join(words[:3]) or "check"
+
+
+def derive_check_id(line):
+    """The failure identity of one failure line:
+    "<section>:<shot_id>:<metric>" — section letter, the shot the
+    line names, and the metric, all taken from the line's own
+    structure (every failure line names its section's subject and
+    metric in its leading phrase)."""
+    m = _SHOT_RE.search(line)
+    shot = m.group(1) if m else "*"
+    low = line.lower()
+    if "map visibility" in low:
+        return f"I:{shot}:map_visibility"
+    if "map registration" in low:
+        return f"I:{shot}:map_registration"
+    if "plate-lead gate" in low:
+        return f"A:{shot}:plate_lead"
+    if "plate padding" in low:
+        return f"A:{shot}:plate_hug"
+    if "no identifiable content" in low:
+        return f"A:{shot}:plate_content"
+    if "plate covers foreign text" in low:
+        return f"A:{shot}:plate_foreign_text"
+    if "black-screen gate" in low:
+        return f"C:{shot}:black_screen"
+    if "highlight proof" in low:
+        return f"D:{shot}:highlight"
+    if "photo motion gate" in low:
+        return f"E:{shot}:photo_motion"
+    if "credit end-state proof" in low:
+        return f"F:{shot}:credit_endstate"
+    if "docpage content floor" in low:
+        return f"G:{shot}:docpage_content_floor"
+    if "centre-content gate" in low:
+        return f"H:{shot}:centre_content"
+    if low.startswith("probe "):
+        return f"B:{shot}:pixel_probe"
+    if low.startswith("manifest shot set"):
+        return "A:*:shot_set"
+    # generic fallback: section A unless the line names a probe, the
+    # metric is the slug of the line's leading phrase after the id.
+    rest = line[m.end():] if m else line
+    return f"A:{shot}:{_metric_slug(rest)}"
+
+
+def sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
 
 def probe_frame(el, fps, gates):
     """The rule-chosen probe timestamp for one element (shot-local
@@ -153,14 +252,29 @@ def overlap(a, b):
 
 
 def main() -> int:
-    _t0 = time.monotonic()
     ap = argparse.ArgumentParser()
     ap.add_argument("--shotlist", required=True)
     ap.add_argument("--manifest", required=True)
     ap.add_argument("--segments")
+    ap.add_argument("--adjudications", help="JSON list of pre-registered adjudication entries")
+    ap.add_argument("--outcomes-out", help="write the machine-readable outcomes JSON here")
+    ap.add_argument("--episode", help="episode id for adjudication matching (default: derived from the first shot id)")
     ap.add_argument("--limits", default=str(Path(__file__).resolve().parent.parent / "src" / "limits.json"))
     args = ap.parse_args()
+    try:
+        return _run(args)
+    except Exception as exc:  # checker malfunction: ERROR, never a content FAIL
+        print(f"CHECK ERROR: the checker itself malfunctioned: {exc!r}")
+        if args.outcomes_out:
+            Path(args.outcomes_out).write_text(json.dumps({
+                "tool": "check_render", "overall": "ERROR", "exit_code": 1,
+                "error": repr(exc), "sections": {}, "adjudicated": [],
+                "failures": [], "notes": []}, indent=1) + "\n")
+        return 1
 
+
+def _run(args) -> int:
+    _t0 = time.monotonic()
     shotlist = json.loads(Path(args.shotlist).read_text())
     manifest = json.loads(Path(args.manifest).read_text())
     limits = json.loads(Path(args.limits).read_text())
@@ -168,10 +282,27 @@ def main() -> int:
     W, H = env["width"], env["height"]
     s = H / 1080.0
     fails = []
+    # BLOCKED pre-check (outcome model, post-E8 fix build): pixel
+    # sections B–I require the segment videos as evidence. A listed
+    # video that does not exist is missing evidence — those sections
+    # report BLOCKED (not FAIL, not a crash), section A still runs.
+    blocked_sections = []
+    segments_given = bool(args.segments)
+    if args.segments:
+        _segs = json.loads(Path(args.segments).read_text())
+        _missing = [sg["video"] for sg in _segs if not Path(sg["video"]).exists()]
+        if _missing:
+            blocked_sections = list("BCDEFGHI")
+            print(f"BLOCKED: segment video(s) missing, pixel sections "
+                  f"B-I cannot run: {_missing}")
+            args.segments = None
+
+    def F(line):
+        fails.append({"line": line, "check_id": derive_check_id(line)})
 
     man_shots = {sh["shot_id"]: sh for sh in manifest["shots"]}
     if set(man_shots) != {s_["shot_id"] for s_ in shotlist["shots"]}:
-        fails.append("manifest shot set != shot list shot set")
+        F("manifest shot set != shot list shot set")
 
     # ---- A) manifest checks ----
     min_font = {}
@@ -214,36 +345,36 @@ def main() -> int:
             c_els = _collapse(els)
             c_texts = [e for e in c_els if e["kind"] in TEXT_KINDS]
             if len(c_els) > cx["max_elements_per_shot"]:
-                fails.append(f"{sid}: {len(c_els)} rendered elements over budget {cx['max_elements_per_shot']}")
+                F(f"{sid}: {len(c_els)} rendered elements over budget {cx['max_elements_per_shot']}")
             if len(c_texts) > cx["max_text_elements_per_shot"]:
-                fails.append(f"{sid}: {len(c_texts)} rendered text elements over budget {cx['max_text_elements_per_shot']}")
+                F(f"{sid}: {len(c_texts)} rendered text elements over budget {cx['max_text_elements_per_shot']}")
             focal = [e for e in c_texts if e["kind"] == "text" and e.get("role") != "kicker"]
             if len(focal) > cx["max_focal_text_per_shot"]:
-                fails.append(f"{sid}: {len(focal)} rendered focal text elements over budget {cx['max_focal_text_per_shot']}")
+                F(f"{sid}: {len(focal)} rendered focal text elements over budget {cx['max_focal_text_per_shot']}")
         # safe margins: nothing textual within 24px@1080 of an edge;
         # credit bottom strip is the one designed exception (>= 40px@1080).
         for e in texts:
             b = e["bbox"]
             if b["x"] < 20 * s or b["y"] < 20 * s or b["x"] + b["w"] > W - 20 * s:
-                fails.append(f"{e['id']}: text escapes side/top safe margin")
+                F(f"{e['id']}: text escapes side/top safe margin")
             bottom_gap = H - (b["y"] + b["h"])
             need = (40 if e["kind"] == "credit" else 44) * s
             if bottom_gap < need:
-                fails.append(f"{e['id']}: text bottom gap {bottom_gap:.0f}px < {need:.0f}px (credit-bar zone)")
+                F(f"{e['id']}: text bottom gap {bottom_gap:.0f}px < {need:.0f}px (credit-bar zone)")
             if e.get("fontSize") and e["fontSize"] < 24 * s:
-                fails.append(f"{e['id']}: font {e['fontSize']}px below absolute floor")
+                F(f"{e['id']}: font {e['fontSize']}px below absolute floor")
         # pairwise overlap among simultaneously visible text elements
         for i, a in enumerate(texts):
             for b in texts[i + 1:]:
                 if a["frames"]["from"] < b["frames"]["to"] and b["frames"]["from"] < a["frames"]["to"]:
                     if overlap(a["bbox"], b["bbox"]) > 0.5:
-                        fails.append(f"{a['id']} overlaps {b['id']} while both visible")
+                        F(f"{a['id']} overlaps {b['id']} while both visible")
         # plate-required roles over photos
         if shot.get("asset_id"):
             for e in texts:
                 if e["kind"] == "text" and e.get("role") in {"caption", "card-title", "card-subline", "label", "quote", "attribution", "statement", "chart-title", "chart-caption"}:
                     if not e.get("plate"):
-                        fails.append(f"{e['id']}: text over photo without a plate")
+                        F(f"{e['id']}: text over photo without a plate")
         # credit-zone reservation (iterations -03/-04; end-state half
         # REPLACED in -06): a DocPage image's BASE box may never enter
         # the credit rect (inflated). The layout engine enforces this
@@ -264,11 +395,11 @@ def main() -> int:
             infl = {"x": cb["x"] - 8 * s, "y": cb["y"] - 8 * s,
                     "w": cb["w"] + 16 * s, "h": cb["h"] + 16 * s}
             if overlap(doc_el["bbox"], infl) > 0:
-                fails.append(f"{sid}: doc base box enters the credit zone")
+                F(f"{sid}: doc base box enters the credit zone")
         if doc_el:
             zoom = doc_el.get("zoom")
             if shot["template"] == "DocPage" and not zoom:
-                fails.append(f"{sid}: DocPage carries no push-in zoom (visible-zoom rule, iteration -05)")
+                F(f"{sid}: DocPage carries no push-in zoom (visible-zoom rule, iteration -05)")
             if zoom:
                 db = doc_el["bbox"]
                 gates = limits.get("gates") or {}
@@ -282,7 +413,7 @@ def main() -> int:
                     # rounding).
                     if (abs(zoom["cx"] - (db["x"] + db["w"] / 2)) > 0.51
                             or abs(zoom["cy"] - (db["y"] + db["h"] / 2)) > 0.51):
-                        fails.append(f"{sid}: doc zoom centre is not the document centre")
+                        F(f"{sid}: doc zoom centre is not the document centre")
                 else:
                     # BANDED LANDING TEST (format v2.0, flaw F1):
                     # reconstruct the band's end rect with the
@@ -307,7 +438,7 @@ def main() -> int:
                     mt = glob_a.get("safe_margin_top_frac", 0.055) * H
                     mb = glob_a.get("safe_margin_bottom_frac", 0.055) * H
                     if ex0 < mx - 2 or ex1 > W - mx + 2 or ey0 < mt - 2 or ey1 > H - mb + 2:
-                        fails.append(
+                        F(
                             f"{sid}: highlight band leaves the frame at the end of the zoom "
                             f"(band end rect x {ex0:.0f}..{ex1:.0f}, y {ey0:.0f}..{ey1:.0f}; "
                             f"safe frame x {mx:.0f}..{W - mx:.0f}, y {mt:.0f}..{H - mb:.0f}) "
@@ -323,7 +454,7 @@ def main() -> int:
                     zmin = gates.get("docpage_band_fit_min_zoom", 1.15)
                 zmax = gates.get("docpage_max_end_zoom", 2.0)
                 if not (zmin - 0.011 <= zoom["z"] <= zmax + 0.011):
-                    fails.append(f"{sid}: doc end zoom {zoom['z']} outside [{zmin}, {zmax}] (visible-zoom rule)")
+                    F(f"{sid}: doc end zoom {zoom['z']} outside [{zmin}, {zmax}] (visible-zoom rule)")
                 # LAND + HOLD + SIZE FLOORS (iteration -06): the
                 # layout records the landing time as zoom.land_s; the
                 # final state must then hold for the D6 reading time
@@ -338,27 +469,27 @@ def main() -> int:
                                cap_words / glob.get("hold_words_per_second", 2.5) if cap_t else 0)
                     land = zoom.get("land_s")
                     if land is None:
-                        fails.append(f"{sid}: DocPage zoom carries no land_s — the push-in would "
+                        F(f"{sid}: DocPage zoom carries no land_s — the push-in would "
                                      f"run the whole shot and leave no reading hold (iteration -06)")
                     elif shot["duration_s"] - land < need - 0.011:
-                        fails.append(f"{sid}: DocPage final state holds "
+                        F(f"{sid}: DocPage final state holds "
                                      f"{shot['duration_s'] - land:.2f}s < required {need:.2f}s (land-and-hold, iteration -06)")
                     sw, sh_ = db["w"] / W * 100, db["h"] / H * 100
                     ew, eh = sw * zoom["z"], sh_ * zoom["z"]
                     if (sw < gates.get("docpage_min_start_width_frac", 0.55) * 100
                             and sh_ < gates.get("docpage_min_start_height_frac", 0.70) * 100):
-                        fails.append(f"{sid}: DocPage starts too small ({sw:.1f}%W / {sh_:.1f}%H) (iteration -06)")
+                        F(f"{sid}: DocPage starts too small ({sw:.1f}%W / {sh_:.1f}%H) (iteration -06)")
                     if (ew < gates.get("docpage_min_end_width_frac", 0.85) * 100
                             and eh < gates.get("docpage_min_end_height_frac", 0.85) * 100):
-                        fails.append(f"{sid}: DocPage end state too small ({ew:.1f}%W / {eh:.1f}%H) (iteration -06)")
+                        F(f"{sid}: DocPage end state too small ({ew:.1f}%W / {eh:.1f}%H) (iteration -06)")
                     band_el = next((e for e in els if e["kind"] == "band"), None)
                     if band_el is not None:
                         draw = band_el.get("draw")
                         if not draw:
-                            fails.append(f"{sid}: DocPage band carries no draw window — the highlight "
+                            F(f"{sid}: DocPage band carries no draw window — the highlight "
                                          f"would appear as a complete rectangle (iteration -06)")
                         elif draw["to"] - draw["from"] < gates.get("docpage_band_min_draw_s", 0.6) - 0.011:
-                            fails.append(f"{sid}: DocPage band draw window "
+                            F(f"{sid}: DocPage band draw window "
                                          f"{draw['to'] - draw['from']:.2f}s below the minimum (iteration -06)")
         # statement token integrity (iteration -03 mirror of the
         # layout/validator rule): one data word per rendered token.
@@ -367,7 +498,7 @@ def main() -> int:
                 tokens = (e.get("text") or "").split()
                 wlist = e["words"]
                 if len(wlist) != len(tokens) or any(w["text"] != t for w, t in zip(wlist, tokens)):
-                    fails.append(f"{e['id']}: statement words do not pair 1:1 with rendered tokens")
+                    F(f"{e['id']}: statement words do not pair 1:1 with rendered tokens")
         # PLATE-HUG GATE (format v2.0, flaw F2): every hug-class
         # plate's padding around the text it carries must sit
         # inside [gates.plate_pad_min_px_at_1080,
@@ -387,7 +518,7 @@ def main() -> int:
                 r = e["rule"]
                 if not (pad_min - 0.6 <= r["padX"] <= pad_max + 0.6
                         and pad_min - 0.6 <= r["padY"] <= pad_max + 0.6):
-                    fails.append(f"{e['id']}: credit plate padding ({r['padX']}/{r['padY']}px) "
+                    F(f"{e['id']}: credit plate padding ({r['padX']}/{r['padY']}px) "
                                  f"outside [{pad_min:.0f}, {pad_max:.0f}]px (plate-hug rule, format v2.0)")
                 continue
             if e["kind"] != "plate" or e["id"].endswith(":chart-plate"):
@@ -407,7 +538,7 @@ def main() -> int:
             pads = (ux0 - pb["x"], (pb["x"] + pb["w"]) - ux1,
                     uy0 - pb["y"], (pb["y"] + pb["h"]) - uy1)
             if min(pads) < pad_min - 0.6 or max(pads) > pad_max + 0.6:
-                fails.append(f"{e['id']}: plate padding L{pads[0]:.0f} "
+                F(f"{e['id']}: plate padding L{pads[0]:.0f} "
                              f"R{pads[1]:.0f} T{pads[2]:.0f} B{pads[3]:.0f}px outside "
                              f"[{pad_min:.0f}, {pad_max:.0f}]px — the plate must hug "
                              f"its text (plate-hug rule, format v2.0)")
@@ -439,13 +570,28 @@ def main() -> int:
                             return int(round(times[0]["at"] * _fps))
                 return kid["frames"]["from"]
 
-            onset = min(_kid_onset(k) for k in kids)
+            # PER-ELEMENT lead (post-E8 fix build, addendum part 2):
+            # the old form paired the plate with the MINIMUM onset
+            # of its elements, so E8_09 passed (0.13 s vs its label)
+            # while leading its number by 3.77 s. Every backed
+            # element is now checked on its own: its onset may not
+            # lag the plate's FULL-OPACITY frame
+            # (frames.from + PLATE_FADE_FRAMES; plates fade over
+            # 5 frames) by more than plate_max_lead_s. Onsets and the
+            # fade are manifest facts; section A's pixel probes
+            # cannot resolve per-element timing, so this gate is
+            # manifest-derived, not pixel-proven (module docstring).
+            full_opacity = e["frames"]["from"] + PLATE_FADE_FRAMES
             lead_checked.add(e["id"])
-            if e["frames"]["from"] < onset - lead_frames:
-                fails.append(f"{sid}: plate {e['id']} is visible from frame "
-                             f"{e['frames']['from']} but the text it backs lands at "
-                             f"frame {onset} — an empty plate ahead of its words "
-                             f"(plate-lead gate, root-fix build)")
+            for kid in kids:
+                onset_k = _kid_onset(kid)
+                if full_opacity < onset_k - lead_frames:
+                    F(f"{sid}: plate {e['id']} reaches full opacity at frame "
+                      f"{full_opacity} but element {kid['id']} it backs lands "
+                      f"at frame {onset_k} — the plate leads this element by "
+                      f"{(onset_k - full_opacity) / fps_a:.2f}s, over "
+                      f"plate_max_lead_s {gates_a.get('plate_max_lead_s', 0.2)} "
+                      f"(plate-lead gate, per-element; post-E8 fix build)")
         # EARLY-DETECTION additions (owner-approved build, 2026-11-23;
         # docs/DECISIONS.md): two manifest checks that need no pixels.
         # (1) PLATE vs FOREIGN TEXT — a plate may cover only the text
@@ -491,7 +637,7 @@ def main() -> int:
                 tarea = t["bbox"]["w"] * t["bbox"]["h"]
                 if tarea and ov / tarea >= 0.9:
                     continue  # the plate's own text, sitting inside it
-                fails.append(f"{e['id']}: plate covers foreign text "
+                F(f"{e['id']}: plate covers foreign text "
                              f"{t['id']} ({ov:.0f}px^2 while both are "
                              f"visible) — a plate may back only its own "
                              f"text (early-detection layer, 2026-11-23)")
@@ -502,18 +648,26 @@ def main() -> int:
             id_kids = [t for t in texts
                        if t["id"] == stem or t["id"].startswith(stem + "-")]
             if not id_kids:
-                fails.append(f"{e['id']}: plate carries no identifiable "
+                F(f"{e['id']}: plate carries no identifiable "
                              f"content — no text element is contained in "
                              f"it or paired with it by id "
                              f"(early-detection layer, 2026-11-23)")
                 continue
-            onset = min(_onset_of(k) for k in id_kids)
-            if e["frames"]["from"] < onset - lead_e:
-                fails.append(f"{sid}: plate {e['id']} is visible from frame "
-                             f"{e['frames']['from']} but the text it backs "
-                             f"lands at frame {onset} — an empty plate "
-                             f"ahead of its words (plate-lead gate, "
-                             f"id-paired; early-detection layer, 2026-11-23)")
+            # PER-ELEMENT lead, id-paired (post-E8 fix build): same
+            # per-element, full-opacity-frame rule as the containment
+            # pairing above — never the minimum onset of the group.
+            full_opacity_e = e["frames"]["from"] + PLATE_FADE_FRAMES
+            for kid in id_kids:
+                onset_k = _onset_of(kid)
+                if full_opacity_e < onset_k - lead_e:
+                    F(f"{sid}: plate {e['id']} reaches full opacity at frame "
+                      f"{full_opacity_e} but element {kid['id']} it backs "
+                      f"lands at frame {onset_k} — the plate leads this "
+                      f"element by {(onset_k - full_opacity_e) / fps_e:.2f}s, "
+                      f"over plate_max_lead_s "
+                      f"{gates_a.get('plate_max_lead_s', 0.3)} "
+                      f"(plate-lead gate, per-element, id-paired; "
+                      f"post-E8 fix build)")
         # MAPSHOT GLUE RECORD (format v2.0, flaw F5): a path element
         # must record its points in MAP space and the map element
         # must carry the camera the renderer drives both layers
@@ -524,11 +678,11 @@ def main() -> int:
             map_el_a = next((e for e in els if e["kind"] == "map"), None)
             if path_el_a is not None:
                 if path_el_a.get("space") != "map" or not path_el_a.get("points"):
-                    fails.append(f"{sid}: route path carries no map-space points — the route "
+                    F(f"{sid}: route path carries no map-space points — the route "
                                  f"must be recorded in the map's coordinate space so it can be "
                                  f"drawn inside the map's transformed layer (format v2.0)")
                 if not (map_el_a or {}).get("camera"):
-                    fails.append(f"{sid}: map element carries no camera record — the route "
+                    F(f"{sid}: map element carries no camera record — the route "
                                  f"and the map must share one recorded camera (format v2.0)")
     print(f"manifest checks: {sum(len(sh['elements']) for sh in manifest['shots'])} elements across {len(man_shots)} shots")
 
@@ -546,7 +700,7 @@ def main() -> int:
                     sid = sh["shot_id"]
                     mshot = man_shots.get(sid)
                     if not mshot:
-                        fails.append(f"probe: {sid} not in manifest")
+                        F(f"probe: {sid} not in manifest")
                         continue
                     probe_ok_by_shot.setdefault(sid, True)
                     for el in mshot["elements"]:
@@ -573,7 +727,7 @@ def main() -> int:
                         probed += 1
                         if not ok:
                             probe_ok_by_shot[sid] = False
-                            fails.append(
+                            F(
                                 f"probe {el['id']} @frame {gframe}: std={std:.1f} mean={mean:.1f} "
                                 f"(needs std>={min_std}" + (f", mean>={min_mean}" if min_mean else "") + ")")
         print(f"pixel probe: {probed} elements probed on rendered files")
@@ -624,7 +778,7 @@ def main() -> int:
                               f"root-fix recalibration)")
                         continue
                     if not has_image and mean < mean_max and std < std_max:
-                        fails.append(
+                        F(
                             f"black-screen gate {sid}: midpoint frame near-black "
                             f"(mean={mean:.1f} < {mean_max}, std={std:.1f} < {std_max}) on a text-only shot")
 
@@ -667,7 +821,7 @@ def main() -> int:
                             print(f"highlight proof: {sid} declared band_none "
                                   f"(document-as-evidence) — proof skipped")
                             continue
-                        fails.append(f"highlight proof {sid}: DocPage shot carries no highlight band")
+                        F(f"highlight proof {sid}: DocPage shot carries no highlight band")
                         continue
                     doc = next((e for e in mshot["elements"] if e["kind"] == "doc"), None)
                     dur_s = srec["duration_s"]
@@ -739,15 +893,15 @@ def main() -> int:
                     rb, rect, gframe = band_rect_at(late_s * fps)
                     x0, x1, y0, y1, ih = rect
                     if x1 - x0 < 8 or y1 - y0 < 4:
-                        fails.append(f"highlight proof {sid}: band is off-frame at frame {gframe}")
+                        F(f"highlight proof {sid}: band is off-frame at frame {gframe}")
                         continue
                     delta = warmth_delta(rb, rect)
                     print(f"highlight proof (late): {sid} @frame {gframe} warmth delta={delta} "
                           f"(needs >= {warm_min})")
                     if delta is None:
-                        fails.append(f"highlight proof {sid}: no surround strips available at frame {gframe}")
+                        F(f"highlight proof {sid}: no surround strips available at frame {gframe}")
                     elif delta < warm_min:
-                        fails.append(
+                        F(
                             f"highlight proof {sid}: band not visible at frame {gframe} "
                             f"(warmth delta {delta:.1f} < {warm_min})")
                     # EARLY probe (iteration -06): part-way through the
@@ -769,7 +923,7 @@ def main() -> int:
                                   f"undrawn-zone warmth delta={udelta} (needs < {warm_min}; "
                                   f"drawn fraction ~{dp:.2f})")
                             if udelta is not None and udelta >= warm_min:
-                                fails.append(
+                                F(
                                     f"highlight proof {sid}: band already present in the "
                                     f"not-yet-drawn zone at frame {gframe2} (warmth delta "
                                     f"{udelta:.1f} >= {warm_min}) — the highlight appears "
@@ -795,14 +949,14 @@ def main() -> int:
                 photo = next((e for e in mshot["elements"] if e["kind"] == "photo"), None)
                 cam = (photo or {}).get("camera")
                 if not cam:
-                    fails.append(f"photo motion gate {sid}: photo element carries no camera path")
+                    F(f"photo motion gate {sid}: photo element carries no camera path")
                     continue
                 path = abs(cam["scaleTo"] - cam["scaleFrom"]) + abs(cam["txTo"] - cam["txFrom"]) / 100.0
                 travel = abs(cam["scaleTo"] - cam["scaleFrom"])
                 print(f"photo motion gate: {sid} path={path:.3f} scale_travel={travel:.3f} "
                       f"(needs path >= {path_min}, travel >= {scale_min})")
                 if path < path_min or travel < scale_min:
-                    fails.append(
+                    F(
                         f"photo motion gate {sid}: camera path {path:.3f} / scale travel {travel:.3f} "
                         f"below the floor ({path_min} / {scale_min}) — the shot reads as frozen")
 
@@ -859,7 +1013,7 @@ def main() -> int:
                           f"mean={mean:.1f} (needs <= {max_mean}) std={std:.1f} "
                           f"(needs >= {min_std}) — page passes beneath the plate")
                     if mean > max_mean or std < min_std:
-                        fails.append(
+                        F(
                             f"credit end-state proof {sid}: credit washed out by the "
                             f"page beneath its plate at frame {gframe} (mean={mean:.1f}, "
                             f"std={std:.1f}) (iteration -06)")
@@ -911,13 +1065,13 @@ def main() -> int:
                     fy1 = int(min(H, zoom["cy"] + db["h"] * zoom["z"] / 2) * ky)
                     region = img[fy0:fy1, fx0:fx1]
                     if region.size == 0:
-                        fails.append(f"docpage content floor {sid}: page end state is off-frame at frame {gframe}")
+                        F(f"docpage content floor {sid}: page end state is off-frame at frame {gframe}")
                         continue
                     ink = float((region < 110).mean())
                     print(f"docpage content floor: {sid} @frame {gframe} ink fraction={ink:.3f} "
                           f"(needs >= {ink_min})")
                     if ink < ink_min:
-                        fails.append(
+                        F(
                             f"docpage content floor {sid}: landed page is near-blank "
                             f"(ink fraction {ink:.3f} < {ink_min}) at frame {gframe} — "
                             f"wrong crop, blank leaf or washed-out scan (format v2.0)")
@@ -992,7 +1146,7 @@ def main() -> int:
                             mean, std = float(reg.mean()), float(reg.std())
                             print(f"centre-content gate: {sid} @chart-done plate mean={mean:.1f} std={std:.1f}")
                             if mean < ch_mean_max and std < ch_std_max:
-                                fails.append(
+                                F(
                                     f"centre-content gate {sid} @chart-done: chart plate is "
                                     f"near-black and flat (mean={mean:.1f} < {ch_mean_max}, "
                                     f"std={std:.1f} < {ch_std_max}) at the chart's complete "
@@ -1013,7 +1167,7 @@ def main() -> int:
                         mean, std = float(c.mean()), float(c.std())
                         print(f"centre-content gate: {sid} @{tag} centre mean={mean:.1f} std={std:.1f}")
                         if mean < c_mean_max and std < c_std_max:
-                            fails.append(
+                            F(
                                 f"centre-content gate {sid} @{tag}: frame centre is near-black "
                                 f"and flat (mean={mean:.1f} < {c_mean_max}, std={std:.1f} < "
                                 f"{c_std_max}) — an empty frame on an image-backed shot "
@@ -1108,7 +1262,7 @@ def main() -> int:
                         gold = (sub[:, :, 0] > 140) & (sub[:, :, 1] > 95) & \
                                (sub[:, :, 2] < 130) & ((sub[:, :, 0] - sub[:, :, 2]) > 55)
                         if gold.sum() < 12:
-                            fails.append(f"map registration {sid}: travelling coin not found near "
+                            F(f"map registration {sid}: travelling coin not found near "
                                          f"its predicted position at frame {gframe}")
                             continue
                         ys, xs = np.nonzero(gold)
@@ -1117,7 +1271,7 @@ def main() -> int:
                         print(f"map registration: {sid} @frame {gframe} drift={drift:.1f}px "
                               f"(needs <= {drift_max:.0f}px at 1080 scale)")
                         if drift > drift_max:
-                            fails.append(f"map registration {sid}: route drifts {drift:.0f}px from "
+                            F(f"map registration {sid}: route drifts {drift:.0f}px from "
                                          f"the map at frame {gframe} — the route is not glued "
                                          f"to the map layer (format v2.0)")
                         last_img, last_local = img, local_i
@@ -1150,17 +1304,128 @@ def main() -> int:
                         frac = on / n
                         print(f"map visibility: {sid} on-line fraction={frac:.2f} (needs >= {vis_min})")
                         if frac < vis_min:
-                            fails.append(f"map visibility {sid}: route reads on only "
+                            F(f"map visibility {sid}: route reads on only "
                                          f"{frac:.2f} of sampled points (< {vis_min}) — the line "
                                          f"is too faint against the map (format v2.0)")
 
-    if fails:
-        print(f"CHECK FAIL ({len(fails)}):")
-        for f in fails:
-            print(f"  - {f}")
+    # ---- outcome resolution (post-E8 fix build, synthesis dec. 2) ----
+    # Artifact binding: with segments, the file under check for a
+    # shot is its segment video; without segments it is the manifest.
+    run_date = datetime.date.today()
+    artifact_by_shot = {}
+    artifact_hashes = {}
+    if segments_given and not blocked_sections:
+        for sg in json.loads(Path(args.segments).read_text()) if args.segments else []:
+            h = sha256_file(sg["video"])
+            artifact_hashes[sg["video"]] = h
+            for sh_ in sg["shots"]:
+                artifact_by_shot[sh_["shot_id"]] = h
+    manifest_hash = sha256_file(args.manifest)
+    episode = args.episode
+    if not episode and shotlist["shots"]:
+        episode = shotlist["shots"][0]["shot_id"].split("_")[0].lower()
+    entries = []
+    if args.adjudications:
+        entries = json.loads(Path(args.adjudications).read_text())
+        if not isinstance(entries, list):
+            raise ValueError("adjudications file must be a JSON list")
+    notes = []
+    adjudicated, unadjudicated = [], []
+    for rec in fails:
+        line, cid = rec["line"], rec["check_id"]
+        mshot_id = cid.split(":")[1]
+        art = artifact_by_shot.get(mshot_id, manifest_hash)
+        cands = [e for e in entries if e.get("check_id") == cid]
+        applied = None
+        for e in cands:
+            if str(e.get("episode", "")).lower() != str(episode).lower():
+                continue
+            if e.get("artifact_sha256") != art:
+                notes.append(
+                    f"ADJUDICATION NOTE: entry for {cid} (recorded_on "
+                    f"{e.get('recorded_on')}) is bound to artifact "
+                    f"{e.get('artifact_sha256')} but the file under check "
+                    f"hashes to {art} — entry NOT applied, line still FAILs")
+                continue
+            try:
+                rec_on = datetime.date.fromisoformat(str(e.get("recorded_on")))
+            except ValueError:
+                notes.append(f"ADJUDICATION NOTE: entry for {cid} carries an "
+                             f"unparseable recorded_on {e.get('recorded_on')!r} — NOT applied")
+                continue
+            if rec_on > run_date:
+                notes.append(f"ADJUDICATION NOTE: entry for {cid} was recorded "
+                             f"{rec_on} AFTER this run ({run_date}) — not "
+                             f"pre-registered, NOT applied")
+                continue
+            applied = e
+            break
+        if applied is not None:
+            rid = applied.get("id") or f"{cid}@{applied.get('recorded_on')}"
+            adjudicated.append({**rec, "register_id": rid,
+                                "reason": applied.get("reason", "")})
+        else:
+            unadjudicated.append(rec)
+    for n in notes:
+        print(n)
+    sections = {}
+    for sec in "ABCDEFGHI":
+        sec_fails = [r for r in unadjudicated if r["check_id"].startswith(sec + ":")]
+        sec_adj = [r for r in adjudicated if r["check_id"].startswith(sec + ":")]
+        if sec in blocked_sections:
+            outcome = "BLOCKED"
+        elif sec != "A" and not segments_given:
+            outcome = "NOT_APPLICABLE"
+        elif sec_fails:
+            outcome = "FAIL"
+        elif sec_adj:
+            outcome = "ADJUDICATED"
+        else:
+            outcome = "PASS"
+        sections[sec] = {"outcome": outcome, "fail": len(sec_fails),
+                         "adjudicated": len(sec_adj)}
+    if unadjudicated:
+        overall = "FAIL"
+    elif blocked_sections:
+        overall = "BLOCKED"
+    elif adjudicated:
+        overall = "ADJUDICATED"
+    else:
+        overall = "PASS"
+    exit_code = 1 if (unadjudicated or blocked_sections) else 0
+    if args.outcomes_out:
+        Path(args.outcomes_out).write_text(json.dumps({
+            "tool": "check_render", "episode": episode,
+            "run_date": run_date.isoformat(), "overall": overall,
+            "exit_code": exit_code,
+            "artifact_sha256": artifact_hashes or {"manifest": manifest_hash},
+            "sections": sections,
+            "adjudicated": [{"check_id": r["check_id"], "line": r["line"],
+                             "register_id": r["register_id"],
+                             "reason": r["reason"]} for r in adjudicated],
+            "failures": [{"check_id": r["check_id"], "line": r["line"]}
+                         for r in unadjudicated],
+            "notes": notes}, indent=1) + "\n")
+    if adjudicated:
+        print(f"CHECK ADJUDICATED ({len(adjudicated)}):")
+        for r in adjudicated:
+            print(f"  - [ADJUDICATED] {r['line']} (register: {r['register_id']})")
+    if unadjudicated:
+        print(f"CHECK FAIL ({len(unadjudicated)}):")
+        for r in unadjudicated:
+            print(f"  - {r['line']}")
         print(f"elapsed: {time.monotonic() - _t0:.1f}s")
         return 1
-    print("CHECK PASS: appearance audit clean (manifest + probe)")
+    if blocked_sections:
+        print(f"CHECK BLOCKED: sections {','.join(blocked_sections)} lacked "
+              f"required evidence (see above)")
+        print(f"elapsed: {time.monotonic() - _t0:.1f}s")
+        return 1
+    if adjudicated:
+        print("CHECK ADJUDICATED: every failing line is covered by a "
+              "pre-registered adjudication (not a PASS)")
+    else:
+        print("CHECK PASS: appearance audit clean (manifest + probe)")
     print(f"elapsed: {time.monotonic() - _t0:.1f}s")
     return 0
 

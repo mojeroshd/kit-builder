@@ -170,6 +170,24 @@ limits are now v1.1:
   rect; with focus, the template pushes in on the band/focus region
   over the shot (baked spring), so the relevant text is legible
   full-screen. An unmarked full page is a validator violation.
+- **DocPage camera variety (post-E8 fix build, owner amendment
+  2026-11-24).** Push-in-only on every document page is monotonous:
+  `props.camera_move` declares one of `push-in` (the default —
+  absent renders identically to before), `pull-out`, `pan-h`,
+  `pan-v`, `pan-zoom`. The layout emits the legacy `zoom` AND a
+  `cam {move, from, to, land_s}` record; every move runs the same
+  land-and-hold window, is motivated by the highlight path (first
+  spoken region readable in the from-framing, last lines held in
+  the to-framing), and throws in layout when unrepresentable on
+  the shot's geometry (pan travel below
+  `gates.docpage_pan_min_travel_frac`, a pull-out whose full view
+  fails the end floors, a pan-zoom whose zoom change is under
+  0.25, …). No two adjacent DocPage shots may share a move type
+  (validator-enforced). Scene-builder assignment guidance: a tall
+  page → `pan-v`; a wide or multi-column page → `pan-h`; one key
+  region → `push-in`; a dense full page → `pull-out`; a spoken
+  path that travels AND closes in → `pan-zoom`. The contract text
+  lives in `src/contracts.json` (DocPage `camera_move`).
 - **Credit-fit rule (validator).** The on-screen credit text is
   content: a credit naming an unrelated modern institution (police,
   sheriff, fire department, FBI, prison, …) fails the shot list. The
@@ -2084,3 +2102,43 @@ callouts moved by the placement fix); registry hash updated,
 pre-existing negative suites PASS, the v2.3 suite PASS, edge
 grid tier 1 67/67 + self-test PASS, pre-push set 123 tests
 OK. STAGE_RULES.md and episode_state.py untouched.
+
+## Library v2.4 — the post-E8 fix build (2026-11-24)
+
+The consolidated audit fix list (audit rounds 4–7), decided by
+شورا and landed whole (docs/DECISIONS.md, post-E8 build entry).
+Library version 2.3 → 2.4 (`src/limits.json`,
+`src/contracts.json`). The library-facing changes:
+
+- **Per-element plates.** NumberCard and QuoteCard emit one
+  plate per element (`:value-plate` / `:value-label-plate`,
+  `:quote-plate` / `:attribution-plate`), each hugging its
+  element and timed to that element's onset with a 0.15 s
+  lead — a plate follows its content in time (the E8_09
+  defect: one union plate waiting 3.77 s for its number).
+- **One formatter + worst-case fit.** The number formatter
+  lives once in `src/format.mjs`, imported by the renderer
+  and by measurement; chart value↔valueText is bound in
+  layout; a count's fit enumerates every drawn frame and
+  fits the widest string against the element's PLATE box.
+- **DocPage camera variety** (owner amendment 2026-11-24):
+  `props.camera_move` ∈ push-in (default; its rules and its
+  rendered path are unchanged) / pull-out / pan-h / pan-v /
+  pan-zoom, each motivated by the highlight path, reusing
+  land-and-hold; pans refuse travel under
+  `docpage_pan_min_travel_frac` (0.12). The validator fails
+  two adjacent DocPage shots declaring the same move.
+- **Asset mix** is computed at preflight (`tools/asset_mix.py`)
+  and gated at the scene stage (rule D15: text-page flat
+  backing ≤ 40% of runtime, register waiver aside).
+
+Goldens: all 18 re-rendered in the 06_FROZEN_PILOT host
+(front-projects/e6-wildcat) — the venue that reproduces the
+registry (the v2.3 library re-renders the v2.3 registry
+pixel-identically there; the runtime remocn-golden-host copy
+does NOT reproduce it and must not be used for regeneration).
+Under v2.4 exactly one golden moves: G-NumberCard 0.816%
+(the plate split). Four new goldens, one per camera move:
+G-DocPage-pull-out, G-DocPage-pan-h, G-DocPage-pan-v,
+G-DocPage-pan-zoom (22 registry files; goldens.json
+kit_commit records the v2.4 bump commit).

@@ -60,12 +60,68 @@ Usage:
   python3 tools/package_render_inputs.py --project DIR --out F.zip \
       [--shotlist F] [--manifest F] [--package-json F] \
       [--plan-frames SEG=N]
+
+Preflight hash set (R4-B / R5-#26, post-E8 fix build): when a
+shotlist is packaged, the preflight record's FULL hash set —
+shotlist / pool / cues / manifest / pack — is compared against
+every corresponding file the caller provides (--shotlist,
+--pool, --cues, --manifest, --pack); any mismatch refuses the
+package. A recorded hash whose file the caller did not provide
+is reported NOT VERIFIED in the output, never silently skipped.
+The record's own self-hash (record_sha256, the _seal pattern) is
+verified when present and tolerated when absent (records written
+before the self-hash landed carry no such field).
 """
 import argparse
 import hashlib
 import json
 import zipfile
 from pathlib import Path
+
+
+def record_self_hash(record):
+    """SHA-256 of a preflight record minus its record_sha256
+    field, in the codebase's _seal pattern (the canonical
+    encoding of TOOLCHAIN/SYSTEM/scripts/python/episode_state.py:
+    JSON, sorted keys, indent 2, trailing newline)."""
+    body = {k: v for k, v in record.items() if k != "record_sha256"}
+    enc = (json.dumps(body, sort_keys=True, ensure_ascii=False,
+                      indent=2, allow_nan=False) + "\n").encode()
+    return hashlib.sha256(enc).hexdigest()
+
+
+def verify_preflight_hashes(record, named):
+    """Compare the preflight record's full hash set against the
+    files being packaged. `named` maps each record hash field to
+    the caller-provided file for it (or None). A provided file
+    whose bytes hash differently from the record refuses the
+    package; a recorded hash with no file provided is reported
+    NOT VERIFIED, loudly. The record's record_sha256 self-hash
+    is verified when present, tolerated when absent."""
+    if "record_sha256" in record:
+        if record["record_sha256"] != record_self_hash(record):
+            raise SystemExit(
+                "preflight record fails its own record_sha256 "
+                "self-hash — the record was altered after the "
+                "preflight wrote it; re-run tools/"
+                "still_preflight.py and package again")
+    else:
+        print("preflight record carries no record_sha256 "
+              "(pre-build record) — self-hash not verified")
+    for field, path in named.items():
+        want = record.get(field)
+        if path is not None:
+            got = hashlib.sha256(
+                Path(path).expanduser().read_bytes()).hexdigest()
+            if want != got:
+                raise SystemExit(
+                    f"preflight record does not match this "
+                    f"{field[:-7]} ({field} differs) — the "
+                    "preflight ran on different data; re-run "
+                    "tools/still_preflight.py and package again")
+        elif want is not None:
+            print(f"preflight hash NOT VERIFIED: {field} — no "
+                  "file provided for it in this packaging run")
 
 
 def check_named_input(path, what):
@@ -129,6 +185,13 @@ def main() -> int:
     ap.add_argument("--out", required=True)
     ap.add_argument("--shotlist")
     ap.add_argument("--manifest")
+    ap.add_argument("--pool", help="asset pool file the preflight "
+                    "bound (pool_sha256 is verified against it)")
+    ap.add_argument("--cues", help="cue sheet the preflight bound "
+                    "(cues_sha256 is verified against it)")
+    ap.add_argument("--pack", help="stills-pack pack.json the "
+                    "preflight bound (pack_sha256 is verified "
+                    "against it)")
     ap.add_argument("--preflight-record", help="still-preflight "
                     "record (tools/still_preflight.py); REQUIRED "
                     "when --shotlist is given — a full render may "
@@ -159,14 +222,16 @@ def main() -> int:
             record = json.loads(rec_path.read_text())
         except (OSError, ValueError) as exc:
             raise SystemExit(f"preflight record unreadable: {exc}")
-        shot_bytes = Path(args.shotlist).expanduser().read_bytes()
-        if record.get("shotlist_sha256") != \
-                hashlib.sha256(shot_bytes).hexdigest():
-            raise SystemExit(
-                "preflight record does not match this shotlist "
-                "(shotlist_sha256 differs) — the preflight ran "
-                "on different data; re-run tools/"
-                "still_preflight.py and package again")
+        # Full hash set (R4-B / R5-#26): every hash the record
+        # carries is compared against the file provided for it —
+        # not only the shotlist hash this gate originally checked.
+        verify_preflight_hashes(record, {
+            "shotlist_sha256": args.shotlist,
+            "pool_sha256": args.pool,
+            "cues_sha256": args.cues,
+            "manifest_sha256": args.manifest,
+            "pack_sha256": args.pack,
+        })
 
     project = Path(args.project).expanduser().resolve()
     data = json.loads((project / "src" / "data.json").read_text())

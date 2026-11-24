@@ -30,6 +30,36 @@ These tests pin the fail-closed behaviour of both:
     (root-fix build, 2026-11-23: dimensions are verified like
     frame counts; a missing size used to fall through to the
     host's silent 960x540 default)
+  packager, preflight full hash set
+    all matching (incl. record_sha256)   -> exit 0, zip written
+    (post-E8 fix build, R4-B / R5-#26: the packager used to
+    compare only the shotlist hash)
+  packager, one hash of the set altered
+    (manifest, then pool)                -> exit 1, names the field
+  packager, record altered after its
+    record_sha256 was written            -> exit 1, self-hash FAIL
+  packager, record with NO record_sha256 -> exit 0 (pre-build
+    records tolerated)
+  driver join, check outcomes carry one
+    ADJUDICATED line, checker exit 1     -> exit 0, segments
+    preserved, run record names the line (the E8 join shape;
+    shora synthesis decision 2 — fixtures drive the driver's
+    outcome consumption through a stub checker at
+    --check-render, the fake-remotion convention applied to
+    the gate: the real checker's outcomes file is a sibling
+    workstream's interface, so the stub writes the outcomes
+    JSON in its place)
+  driver join, check outcomes carry one
+    unadjudicated FAIL line              -> exit 1, segments
+    STILL preserved, run record names the line
+  driver join, determinism spot-check
+    PASS (real still, real checker)      -> exit 0, PASS recorded
+  driver join, determinism spot-check
+    FAIL (wrong still)                   -> exit 0 (the spot-check
+    is recorded, not blocking — R4-C), FAIL named in gate_outcomes
+  driver join, preflight record altered
+    after its self-hash (determinism
+    BLOCKED)                             -> exit 1, segments preserved
 
 Fixtures are generated in a temp dir (a fake `remotion` shell
 script stands in for the CLI; ffmpeg makes the tiny real mp4s).
@@ -77,6 +107,32 @@ LOCK_WITH_CLI = {
             "version": "4.0.546",
             "bin": {"remotion": "remotion-cli.js"}},
         "node_modules/remotion": {"version": "4.0.546"}}}
+
+STUB_CHECKER = """#!/usr/bin/env python3
+import json, os, sys
+from pathlib import Path
+args = sys.argv[1:]
+if "--outcomes-out" in args:
+    outcomes = json.loads(
+        Path(os.environ["RPN_STUB_OUTCOMES"]).read_text())
+    Path(args[args.index("--outcomes-out") + 1]).write_text(
+        json.dumps(outcomes))
+print("stub check_render ran")
+sys.exit(int(os.environ.get("RPN_STUB_EXIT", "1")))
+"""
+
+
+def seal_pattern(record):
+    """The _seal pattern a self-hashed preflight record carries:
+    SHA-256 over the canonical encoding of the record minus its
+    record_sha256 field (JSON, sorted keys, indent 2, trailing
+    newline) — the encoding episode_state.py seals with."""
+    import hashlib
+    body = {k: v for k, v in record.items() if k != "record_sha256"}
+    enc = (json.dumps(body, sort_keys=True, ensure_ascii=False,
+                      indent=2, allow_nan=False) + "\n").encode()
+    return hashlib.sha256(enc).hexdigest()
+
 
 LOCK_WITHOUT_CLI = {
     "name": "fixture", "version": "1.0.0", "lockfileVersion": 3,
@@ -306,13 +362,314 @@ def main() -> int:
         (outdir / "chunks" / "SegA-000000-000009.mp4").write_bytes(
             b"not a video at all")
         r = run([str(DRIVER), "--project", str(project), "--out",
-                 str(outdir), "--join-only", "--skip-gates"])
+                 str(outdir), "--join-only"])
         expect("driver turns a corrupt chunk at the join into a "
                "controlled FAIL",
                r.returncode != 0 and "Traceback" not in (r.stdout + r.stderr)
                and "probe failed" in (r.stdout + r.stderr)
                and "failing closed" in (r.stdout + r.stderr),
                r.stdout + r.stderr)
+
+        # ---- packager: preflight full hash set (R4-B / R5-#26) --------
+        import hashlib as _hl
+        hs_proj = make_project(td / "hashset")
+        hs_files = {}
+        for name, payload in (("shotlist", {"shots": []}),
+                              ("manifest", {"shots": []}),
+                              ("pool", {"assets": {}}),
+                              ("cues", {"spans": []}),
+                              ("pack", {"inputs": {}})):
+            p = td / f"hs-{name}.json"
+            p.write_text(json.dumps(payload))
+            hs_files[name] = p
+        hs_record = {f"{name}_sha256":
+                     _hl.sha256(p.read_bytes()).hexdigest()
+                     for name, p in hs_files.items()}
+        hs_record["record_sha256"] = seal_pattern(hs_record)
+        hs_rec = td / "hs-preflight-record.json"
+        hs_rec.write_text(json.dumps(hs_record))
+
+        def package_hs(rec_path=hs_rec, manifest=hs_files["manifest"],
+                       pool=hs_files["pool"]):
+            return run([str(PACKAGER), "--project", str(hs_proj),
+                        "--out", str(td / "hs.zip"),
+                        "--shotlist", str(hs_files["shotlist"]),
+                        "--manifest", str(manifest),
+                        "--pool", str(pool),
+                        "--cues", str(hs_files["cues"]),
+                        "--pack", str(hs_files["pack"]),
+                        "--preflight-record", str(rec_path)])
+
+        r = package_hs()
+        expect("packager accepts a full preflight hash set that "
+               "matches (incl. record_sha256)",
+               r.returncode == 0 and (td / "hs.zip").exists(),
+               r.stdout + r.stderr)
+
+        bad_manifest = td / "hs-manifest-altered.json"
+        bad_manifest.write_text(json.dumps({"shots": [{"x": 1}]}))
+        r = package_hs(manifest=bad_manifest)
+        expect("packager refuses when the manifest hash of the "
+               "set is altered",
+               r.returncode != 0
+               and "manifest_sha256" in (r.stdout + r.stderr),
+               r.stdout + r.stderr)
+
+        bad_pool = td / "hs-pool-altered.json"
+        bad_pool.write_text(json.dumps({"assets": {"A-1": {}}}))
+        r = package_hs(pool=bad_pool)
+        expect("packager refuses when the pool hash of the set "
+               "is altered",
+               r.returncode != 0
+               and "pool_sha256" in (r.stdout + r.stderr),
+               r.stdout + r.stderr)
+
+        tampered = dict(hs_record)
+        tampered["created"] = "altered after the preflight ran"
+        tampered_rec = td / "hs-preflight-record-tampered.json"
+        tampered_rec.write_text(json.dumps(tampered))
+        r = package_hs(rec_path=tampered_rec)
+        expect("packager refuses a record altered after its "
+               "record_sha256 was written",
+               r.returncode != 0
+               and "record_sha256" in (r.stdout + r.stderr),
+               r.stdout + r.stderr)
+
+        unsealed = {k: v for k, v in hs_record.items()
+                    if k != "record_sha256"}
+        unsealed_rec = td / "hs-preflight-record-unsealed.json"
+        unsealed_rec.write_text(json.dumps(unsealed))
+        r = package_hs(rec_path=unsealed_rec)
+        expect("packager tolerates a pre-build record with no "
+               "record_sha256",
+               r.returncode == 0 and (td / "hs.zip").exists(),
+               r.stdout + r.stderr)
+
+        # ---- driver join: decoupled gate outcomes ---------------------
+        stub = td / "stub_check_render.py"
+        stub.write_text(STUB_CHECKER)
+
+        def join_run(name, outcomes, stub_exit):
+            project = make_project(td / f"join-{name}", frames=10)
+            outdir = td / f"out-join-{name}"
+            (outdir / "chunks").mkdir(parents=True)
+            (outdir / "chunks" / "SegA-000000-000009.mp4") \
+                .write_bytes(fresh.read_bytes())
+            shotlist = td / f"join-{name}-shotlist.json"
+            shotlist.write_text(json.dumps({"shots": []}))
+            manifest = td / f"join-{name}-manifest.json"
+            manifest.write_text(json.dumps({"shots": []}))
+            outcomes_f = td / f"join-{name}-outcomes.json"
+            outcomes_f.write_text(json.dumps(outcomes))
+            record = outdir / "run-record.json"
+            env = {**os.environ,
+                   "RPN_STUB_OUTCOMES": str(outcomes_f),
+                   "RPN_STUB_EXIT": str(stub_exit)}
+            r = run([str(DRIVER), "--project", str(project),
+                     "--out", str(outdir), "--join-only",
+                     "--shotlist", str(shotlist),
+                     "--manifest", str(manifest),
+                     "--check-render", str(stub),
+                     "--record", str(record)], env=env)
+            rec = json.loads(record.read_text()) \
+                if record.exists() else {}
+            return r, outdir, rec.get("gate_outcomes", [])
+
+        r, outdir, outcomes = join_run("adjudicated", [
+            {"check_id": "I.map-visibility.E8_52", "section": "I",
+             "outcome": "ADJUDICATED",
+             "detail": "register row for this episode"}], 1)
+        named = [e for e in outcomes
+                 if e.get("check_id") == "I.map-visibility.E8_52"
+                 and e.get("outcome") == "ADJUDICATED"]
+        expect("join with one ADJUDICATED line: exit 0, segments "
+               "preserved, run record names the line",
+               r.returncode == 0
+               and (outdir / "SegA.mp4").exists()
+               and (outdir / "segments.json").exists()
+               and len(named) == 1
+               and "ADJUDICATED" in r.stdout,
+               r.stdout + r.stderr + f" outcomes={outcomes}")
+
+        r, outdir, outcomes = join_run("fail", [
+            {"check_id": "A.plate-lead.E9_01", "section": "A",
+             "outcome": "FAIL",
+             "detail": "plate precedes its content"}], 1)
+        named = [e for e in outcomes
+                 if e.get("check_id") == "A.plate-lead.E9_01"
+                 and e.get("outcome") == "FAIL"]
+        expect("join with one unadjudicated FAIL line: exit 1, "
+               "segments STILL preserved, run record names it",
+               r.returncode == 1
+               and (outdir / "SegA.mp4").exists()
+               and (outdir / "segments.json").exists()
+               and len(named) == 1
+               and "FAIL" in r.stdout,
+               r.stdout + r.stderr + f" outcomes={outcomes}")
+
+        # ---- driver join: the producer's REAL outcomes shape ----
+        # check_render (post-E8 fix build) writes a summary object
+        # ({sections, adjudicated[], failures[]}), not a bare list.
+        # The driver must expand it faithfully: an adjudicated-only
+        # run completes and names the line; a failure line blocks;
+        # a section-level BLOCKED with no failure lines blocks.
+        def b2_shape(failures=(), adjudicated=(), sections=None):
+            secs = {s: {"outcome": "PASS", "fail": 0,
+                        "adjudicated": 0} for s in "ABCDEFGHI"}
+            if sections:
+                secs.update(sections)
+            return {"tool": "check_render", "episode": "e8",
+                    "overall": "FAIL" if failures else "PASS",
+                    "exit_code": 1 if failures else 0,
+                    "sections": secs,
+                    "adjudicated": list(adjudicated),
+                    "failures": list(failures), "notes": []}
+
+        r, outdir, outcomes = join_run("b2adj", b2_shape(
+            adjudicated=[{
+                "check_id": "I:E8_52:map_visibility",
+                "line": "map visibility E8_52: route reads on "
+                        "only 0.29 of sampled points",
+                "register_id": "I:E8_52:map_visibility@2026-11-24",
+                "reason": "register row"}],
+            sections={"I": {"outcome": "ADJUDICATED", "fail": 0,
+                            "adjudicated": 1}}), 0)
+        named = [e for e in outcomes
+                 if e.get("check_id") == "I:E8_52:map_visibility"
+                 and e.get("outcome") == "ADJUDICATED"]
+        expect("join, producer-shaped outcomes, adjudicated only: "
+               "exit 0, line named ADJUDICATED in the run record",
+               r.returncode == 0 and len(named) == 1
+               and (outdir / "SegA.mp4").exists(),
+               r.stdout + r.stderr + f" outcomes={outcomes}")
+
+        r, outdir, outcomes = join_run("b2fail", b2_shape(
+            failures=[{"check_id": "A:E8_09:plate_lead",
+                       "line": "plate leads this element by 3.60s"}],
+            sections={"A": {"outcome": "FAIL", "fail": 1,
+                            "adjudicated": 0}}), 1)
+        named = [e for e in outcomes
+                 if e.get("check_id") == "A:E8_09:plate_lead"
+                 and e.get("outcome") == "FAIL"]
+        expect("join, producer-shaped outcomes, one FAIL line: "
+               "exit 1, segments preserved, line named",
+               r.returncode == 1 and len(named) == 1
+               and (outdir / "SegA.mp4").exists(),
+               r.stdout + r.stderr + f" outcomes={outcomes}")
+
+        r, outdir, outcomes = join_run("b2blocked", b2_shape(
+            sections={"B": {"outcome": "BLOCKED", "fail": 0,
+                            "adjudicated": 0}}), 1)
+        named = [e for e in outcomes
+                 if e.get("outcome") == "BLOCKED"]
+        expect("join, producer-shaped outcomes, section BLOCKED "
+               "with no failure lines: exit 1",
+               r.returncode == 1 and len(named) == 1,
+               r.stdout + r.stderr + f" outcomes={outcomes}")
+
+        # ---- driver join: determinism spot-check accounting --------
+        # Post-E8 fix build, integration amendment: determinism is
+        # a recorded SPOT-CHECK (R4-C's letter). A FAIL is printed
+        # loudly and recorded in gate_outcomes for triage but does
+        # NOT fail the join (the 0.5% threshold is uncalibrated
+        # against bake grain — on E8 the frame-accurate checker
+        # reports textured shots above it). BLOCKED (the preflight
+        # record was altered after its self-hash) still fails the
+        # join: the evidence itself cannot be trusted. These cases
+        # run the REAL determinism_check against a real still.
+        import importlib.util as _ilu
+        sys.path.insert(0, str(HERE))
+        _spec = _ilu.spec_from_file_location(
+            "still_preflight", HERE / "still_preflight.py")
+        _spf = _ilu.module_from_spec(_spec)
+        _spec.loader.exec_module(_spf)
+
+        det_stills = td / "det-stills"
+        det_stills.mkdir()
+        r = subprocess.run(
+            ["ffmpeg", "-y", "-v", "error", "-i", str(fresh),
+             "-vf", "select='eq(n\\,5)'", "-vsync", "0",
+             str(det_stills / "S1__final.png")],
+            capture_output=True, text=True)
+        assert r.returncode == 0, r.stderr
+        bad_stills = td / "det-stills-bad"
+        bad_stills.mkdir()
+        r = subprocess.run(
+            ["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i",
+             "color=c=magenta:size=320x240", "-frames:v", "1",
+             str(bad_stills / "S1__final.png")],
+            capture_output=True, text=True)
+        assert r.returncode == 0, r.stderr
+        det_body = {"probes": [{"shot_id": "S1",
+                                "key_still": "S1__final.png",
+                                "frame_in_shot": 5, "fps": 30}]}
+        det_rec = td / "det-preflight-record.json"
+        det_rec.write_text(json.dumps(_spf.seal_record(det_body)))
+        det_rec_bad = td / "det-preflight-record-tampered.json"
+        tampered = json.loads(det_rec.read_text())
+        tampered["created"] = "altered after the preflight ran"
+        det_rec_bad.write_text(json.dumps(tampered))
+
+        def det_join(name, stills_dir, record):
+            project = make_project(td / f"det-{name}", frames=10)
+            outdir = td / f"out-det-{name}"
+            (outdir / "chunks").mkdir(parents=True)
+            (outdir / "chunks" / "SegA-000000-000009.mp4") \
+                .write_bytes(fresh.read_bytes())
+            shotlist = td / f"det-{name}-shotlist.json"
+            shotlist.write_text(json.dumps({"shots": []}))
+            manifest = td / f"det-{name}-manifest.json"
+            manifest.write_text(json.dumps({"shots": []}))
+            outcomes_f = td / f"det-{name}-outcomes.json"
+            outcomes_f.write_text(json.dumps([]))
+            record_p = outdir / "run-record.json"
+            env = {**os.environ,
+                   "RPN_STUB_OUTCOMES": str(outcomes_f),
+                   "RPN_STUB_EXIT": "0"}
+            r = run([str(DRIVER), "--project", str(project),
+                     "--out", str(outdir), "--join-only",
+                     "--shotlist", str(shotlist),
+                     "--manifest", str(manifest),
+                     "--check-render", str(stub),
+                     "--preflight-record", str(record),
+                     "--stills-dir", str(stills_dir),
+                     "--record", str(record_p)], env=env)
+            rec = json.loads(record_p.read_text()) \
+                if record_p.exists() else {}
+            return r, outdir, rec.get("gate_outcomes", [])
+
+        def det_outcome(outcomes, outcome):
+            return [e for e in outcomes
+                    if e.get("gate") == "determinism_check"
+                    and e.get("check_id") == "spot-check"
+                    and e.get("outcome") == outcome]
+
+        r, outdir, outcomes = det_join("pass", det_stills, det_rec)
+        expect("join determinism PASS: exit 0, PASS recorded",
+               r.returncode == 0
+               and len(det_outcome(outcomes, "PASS")) == 1,
+               r.stdout + r.stderr + f" outcomes={outcomes}")
+
+        r, outdir, outcomes = det_join("fail", bad_stills, det_rec)
+        expect("join determinism FAIL: exit 0 (spot-check recorded, "
+               "not blocking), FAIL in gate_outcomes, segments kept",
+               r.returncode == 0
+               and len(det_outcome(outcomes, "FAIL")) == 1
+               and (outdir / "SegA.mp4").exists()
+               and "does not block the join" in r.stdout,
+               r.stdout + r.stderr + f" outcomes={outcomes}")
+
+        r, outdir, outcomes = det_join("blocked", det_stills,
+                                       det_rec_bad)
+        blocked = [e for e in outcomes
+                   if e.get("gate") == "determinism_check"
+                   and e.get("outcome") == "BLOCKED"]
+        expect("join determinism BLOCKED (altered preflight "
+               "record): exit 1, segments STILL preserved",
+               r.returncode == 1
+               and len(blocked) == 1
+               and (outdir / "SegA.mp4").exists(),
+               r.stdout + r.stderr + f" outcomes={outcomes}")
 
     print()
     if fails:

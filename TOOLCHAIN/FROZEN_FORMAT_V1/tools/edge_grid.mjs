@@ -117,12 +117,14 @@ add('DocPage', 'band-wide', 'highlight band hugging the page edges', (p) => { p.
 add('MapShot', 'base', 'golden base, unmutated', () => {});
 add('MapShot', 'label-max', 'label at max_chars in spaced widest glyphs — single-line field, width-bound envelope: expect a clean fail-closed layout rejection', (p) => { p.label.text = wspaced(L('MapShot').label_max_chars); }, 1.6, 'reject-clean');
 add('MapShot', 'label-prose', 'label at max_chars in realistic sentence-case prose (passes)', (p) => { p.label.text = 'Washington and the banks of Michigan in March'; });
+add('MapShot', 'path-in-square', 'path points inside the unit square, one point on the corner edge (passes)', (p) => { p.path = { points: [[0.05, 0.95], [0.5, 0.5], [1.0, 0.0]], reveal: [0, 1], out: 6 }; });
+add('MapShot', 'path-out', 'path point outside the unit square (x=1.15, margin 0) — expect-reject: the validator rejects the point and geometry_check rejects the real bbox resolved from the points (post-E8 fix build, R6-F10)', (p) => { p.path = { points: [[0.2, 0.8], [1.15, 0.4]], reveal: [0, 1], out: 6 }; }, 1.6, 'expect-reject');
 
 // --- numbers: shortest strings and widest counts ---
 add('NumberCard', 'base', 'golden base, unmutated', () => {});
 add('NumberCard', 'short-153', 'the E7_32 case: a 3-char value with <=4 unique chars (font-load measurement class)', (p) => { p.value = { text: '153', count: true, reveal: [0.4, 2.2], out: 5.8 }; });
 add('NumberCard', 'short-6pct', 'a 2-char value (percent)', (p) => { p.value = { text: '6%', count: true, reveal: [0.4, 2.2], out: 5.8 }; });
-add('NumberCard', 'value-max', 'value at max_chars, counted to the widest formatted number', (p) => { p.value = { text: '999,999,999', count: true, anchors: [{ at: 0.4, value: 0 }, { at: 2.4, value: 999999999 }], reveal: [0.4, 2.4], out: 5.8 }; });
+add('NumberCard', 'value-max', 'value at max_chars, counted to the widest formatted number — the count passes 104,000,000 (980px) whose plate is 961px wide: spill past the plate is the defect class, so expect a clean fail-closed layout rejection (worst-case fit vs the plate box, post-E8 fix build)', (p) => { p.value = { text: '999,999,999', count: true, anchors: [{ at: 0.4, value: 0 }, { at: 2.4, value: 999999999 }], reveal: [0.4, 2.4], out: 5.8 }; }, 1.6, 'reject-clean');
 add('NumberCard', 'count-widths', 'count-up whose intermediate strings span 1..6 digits', (p) => { p.value = { text: '999,999', count: true, anchors: [{ at: 0.4, value: 0 }, { at: 2.4, value: 999999 }], reveal: [0.4, 2.4], out: 5.8 }; });
 add('NumberCard', 'decimal-count', 'the E8_09 case (library v2.3): a free count whose declared text carries a decimal — the held string must equal the declared text', (p) => { p.value = { text: '$64.5M', count: true, reveal: [0.4, 2.2], out: 5.8 }; });
 add('NumberCard', 'decimal-anchored', 'the anchored twin of decimal-count (library v2.3): anchors landing on a decimal the declared text carries', (p) => { p.value = { text: '$64.5M', count: true, anchors: [{ at: 0.4, value: 0 }, { at: 2.4, value: 64.5 }], reveal: [0.4, 2.4], out: 5.8 }; });

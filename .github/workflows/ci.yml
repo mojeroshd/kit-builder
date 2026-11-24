@@ -13,6 +13,16 @@
 # fetch-depth 0 is required: append_lesson.py verify-history walks
 # the full history from its introduction commit, which a shallow
 # checkout cannot see.
+#
+# Post-E8 fix build additions (R5-#10, R5-#17/#19/#20, shora
+# synthesis decision 10): the ledger polices itself — every
+# rules-bound record under docs/ledger/ is re-checked with
+# episode_state.py check on every push; the unittest suites are
+# a REQUIRED step in their own right (not only via the hook);
+# the edge grid runs at tier 1 minimum (with its red->green
+# self-test) and its log — the golden-run log — is uploaded as
+# an artifact of the run, so the grid's verdict is re-runnable
+# evidence instead of a claim in a commit message.
 
 name: ci
 
@@ -37,3 +47,53 @@ jobs:
         run: sh scripts/hooks/pre-push
       - name: Rules-docs suite
         run: python3 -B TOOLCHAIN/tests/test_rules_docs.py
+      - name: Unit suites (REQUIRED — episode_state, youtube_upload)
+        run: python3 -B -m unittest scripts.test_episode_state scripts.test_youtube_upload
+      - name: Ledger self-check (episode_state check over docs/ledger)
+        run: |
+          find docs/ledger -name episode-state.json | sort > /tmp/ledger-records.txt
+          fails=0; total=0; known=0
+          while IFS= read -r f; do
+            for stage in $(python3 -c 'import json,sys; print(" ".join(json.load(open(sys.argv[1]))["stages"]))' "$f"); do
+              total=$((total+1))
+              if ! python3 -B scripts/episode_state.py check "$f" "$stage"; then
+                echo "::error::ledger check failed: $f stage $stage"
+                fails=$((fails+1))
+                # Known sealed-record defect, named (post-E8 fix
+                # build, 2026-11-24): E5's sealed text_lock entry
+                # records two quotations that are not verbatim in
+                # its packet corpus ("in his papers" — a fragment
+                # of a clause the review itself trimmed as
+                # unmapped — and a truncated Act title). The X5
+                # parser is repaired; this failure is a TRUE
+                # positive on a sealed record, and sealed records
+                # are never rewritten. It is counted and printed
+                # like every failure; it alone does not fail the
+                # step. Any OTHER failure fails the step. This
+                # line leaves only if the owner orders a record
+                # correction.
+                if [ "$f" = "docs/ledger/task/e5-1873/episode-state.json" ] && [ "$stage" = "text_lock" ]; then
+                  known=$((known+1))
+                  echo "::warning::known sealed-record defect (named above): $f stage $stage"
+                fi
+              fi
+            done
+          done < /tmp/ledger-records.txt
+          echo "ledger self-check: $total checks, $fails failures, $known known"
+          [ "$fails" -eq "$known" ]
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install edge-grid dependencies
+        run: pip install --quiet pillow
+      - name: Edge grid (tier 1 + self-test), golden-run log
+        run: |
+          set -o pipefail
+          python3 TOOLCHAIN/FROZEN_FORMAT_V1/tools/run_edge_grid.py --self-test 2>&1 | tee edge-grid.log
+      - name: Upload golden-run log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: golden-run-log
+          path: edge-grid.log
+          retention-days: 30

@@ -183,7 +183,7 @@ export const LIMITS = {
    "value_max_chars": 10
   }
  },
- "version": "2.3",
+ "version": "2.4",
  "gates": {
   "first_reveal_max_offset_s": 0.5,
   "count_min_window_s": 1.2,
@@ -222,7 +222,8 @@ export const LIMITS = {
   "plate_max_lead_s": 0.3,
   "probe_start_offset_s": 0.35,
   "centre_content_chart_mean_max": 8.0,
-  "centre_content_chart_std_max": 6.0
+  "centre_content_chart_std_max": 6.0,
+  "docpage_pan_min_travel_frac": 0.12
  },
  "complexity": {
   "max_elements_per_shot": 7,

@@ -10,7 +10,12 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   AbsoluteFill, continueRender, delayRender, Easing, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig,
 } from 'remotion';
-import { layoutShot, formatCountValue, countDecimals } from './layout.mjs';
+import { layoutShot } from './layout.mjs';
+// The count formatter comes from the ONE authoritative module
+// (src/format.mjs), the same module layout.mjs measures with —
+// rendered string = measured string by construction (post-E8
+// fix build, shora synthesis decision 4).
+import { formatCountValue, countDecimals } from './format.mjs';
 import { lerp, springAt, springProgress, springTable } from './camera.mjs';
 import { FONT_CSS, GOLD, GRADE_FILTER, INK, LINE_HEIGHT, MUTED, PLATE_BG, PLATE_BG_FROSTED } from './theme';
 // @remotion/layout-utils is vendored with the library (vendor/@remotion/
@@ -411,13 +416,28 @@ export const DocPage: React.FC<{ shot: ShotData }> = ({ shot }) => {
   const frame = useCurrentFrame();
   const { width, height, fps } = useVideoConfig();
   const zoom = (doc as any)?.zoom as { z: number; cx: number; cy: number; land_s?: number } | undefined;
+  // CAMERA VARIETY (post-E8 fix build, owner amendment 2026-11-24):
+  // when the layout recorded a cam record (props.camera_move), the
+  // camera interpolates z AND centre from cam.from to cam.to over
+  // [0, cam.land_s] with the same baked spring, then holds — a
+  // straight generalization of the push-in below. For push-in the
+  // cam endpoints ARE the legacy endpoints (from = base view z=1
+  // about the view centre, to = doc.zoom), so a push-in via cam
+  // renders identically to the legacy path; without cam the legacy
+  // path runs unchanged.
+  const cam = (doc as any)?.cam as {
+    move: string;
+    from: { z: number; cx: number; cy: number };
+    to: { z: number; cx: number; cy: number };
+    land_s?: number;
+  } | undefined;
   // LAND AND HOLD (iteration -06): the push-in runs the baked spring
   // over the layout-recorded landing window [0, zoom.land_s], NOT
   // the whole shot — at land_s the spring sits at 1 and the final
   // state holds for its reading time before the shot ends. (Before
   // -06 the spring ran over the full shot duration, so the page
   // reached full size only in the last frames and cut away unread.)
-  const zoomDur = zoom?.land_s ?? shot.duration_s;
+  const zoomDur = cam?.land_s ?? zoom?.land_s ?? shot.duration_s;
   const table = useMemo(() => springTable(zoomDur), [zoomDur]);
   const p = springAt(table, frame / fps, zoomDur);
   const b = shot.props.band;
@@ -450,7 +470,21 @@ export const DocPage: React.FC<{ shot: ShotData }> = ({ shot }) => {
   const crop = (doc as any)?.crop as { x0: number; y0: number; x1: number; y1: number } | undefined;
   // Iteration -05: the zoom target may be the highlight band (no
   // focus prop) — the transform keys on the recorded zoom alone.
-  if (doc && zoom) {
+  if (doc && cam) {
+    // Camera-variety path: from-state replaces the implicit legacy
+    // start (base view, z=1 about the view centre). z and the
+    // landed doc centre both lerp from -> to with progress p.
+    const db = doc.bbox;
+    const ox = db.w / 2;
+    const oy = db.h / 2;
+    const zp = cam.from.z + (cam.to.z - cam.from.z) * p;
+    const cxp = cam.from.cx + (cam.to.cx - cam.from.cx) * p;
+    const cyp = cam.from.cy + (cam.to.cy - cam.from.cy) * p;
+    const tx = cxp - db.x - ox * zp;
+    const ty = cyp - db.y - oy * zp;
+    docOrigin = '0 0';
+    docTransform = `translate(${tx}px, ${ty}px) scale(${zp})`;
+  } else if (doc && zoom) {
     const db = doc.bbox;
     const ox = db.w / 2;
     const oy = db.h / 2;
@@ -578,7 +612,7 @@ export const MapShot: React.FC<{ shot: ShotData }> = ({ shot }) => {
 };
 
 function formatCount(target: number, progress: number, decimals: number) {
-  // The shared formatter from layout.mjs (library v2.3): the
+  // The shared formatter from src/format.mjs (library v2.3): the
   // count keeps the decimals the declared text carries, so the
   // held string at progress 1 IS the declared text — on v2.2
   // this rounded to integers and "$64.5M" held as "$65M" (E8_09).
@@ -587,7 +621,11 @@ function formatCount(target: number, progress: number, decimals: number) {
 
 export const NumberCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
   const { elements } = useLayout(shot);
-  const plate = elements.find((e) => e.id.endsWith(':value-plate'));
+  // Per-element plates (post-E8 fix build): the value and the
+  // label each carry their own plate element, hugging that
+  // element and timed to its onset — render every plate the
+  // layout emitted, never a single union slab.
+  const plates = elements.filter((e) => e.kind === 'plate');
   const value = pick(elements, 'text', 'value');
   const label = pick(elements, 'text', 'value-label');
   const credit = pick(elements, 'credit');
@@ -635,7 +673,7 @@ export const NumberCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
   return (
     <AbsoluteFill>
       <PhotoBg shot={shot} dim={0.72} />
-      {plate ? <PlateEl el={plate} radius={8} /> : null}
+      {plates.map((p) => <PlateEl key={p.id} el={p} radius={8} />)}
       {value ? (
         <div style={{
           ...box(value), ...FONT_CSS.playfair900, fontSize: value.fontSize, color: GOLD,
@@ -651,7 +689,9 @@ export const NumberCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
 
 export const QuoteCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
   const { elements } = useLayout(shot);
-  const plate = elements.find((e) => e.id.endsWith(':quote-plate'));
+  // Per-element plates (post-E8 fix build): quote and attribution
+  // each carry their own plate element — render them all.
+  const plates = elements.filter((e) => e.kind === 'plate');
   const backdrop = elements.find((e) => e.kind === 'backdrop');
   const quote = pick(elements, 'text', 'quote');
   const attr = pick(elements, 'text', 'attribution');
@@ -661,7 +701,7 @@ export const QuoteCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
       {shot.asset ? <PhotoBg shot={shot} dim={0.8} />
         : backdrop?.file ? <BackdropBg file={backdrop.file} dim={0.8} />
         : <MatteBg />}
-      {plate ? <PlateEl el={plate} radius={8} /> : null}
+      {plates.map((p) => <PlateEl key={p.id} el={p} radius={8} />)}
       {quote ? <TextEl el={quote} color={INK} /> : null}
       {attr ? <TextEl el={attr} color={GOLD} align="right" letterSpacing={attr.fontSize ? attr.fontSize * 0.08 : 0} /> : null}
       {credit ? <CreditEl el={credit} /> : null}

@@ -12,3 +12,8 @@ TOOLCHAIN/SYSTEM/config/shared/RUNTIME_INPUT_PINS.json text eol=lf
 TOOLCHAIN/SYSTEM/modules.json text eol=lf
 TOOLCHAIN/tests/role-byte-locks.json text eol=lf
 docs/archive/** text eol=lf
+# The episode ledger (R6-F20, post-E8 fix build): episode-state
+# records bind stage artifacts and evidence by SHA-256 over the
+# recorded bytes; a default Windows checkout must not rewrite
+# the ledger's line endings either.
+docs/ledger/** text eol=lf

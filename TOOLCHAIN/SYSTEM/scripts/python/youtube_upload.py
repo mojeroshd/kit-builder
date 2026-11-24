@@ -69,6 +69,16 @@ REPAIR_NOTE_THRESHOLD = 10
 # fails closed as unreviewed.
 RIGHTS_OK = {"PD", "CC0", "CC BY", "CC BY-SA", "licensed"}
 RIGHTS_BLOCKED = {"case_review_required"}
+# Gemini QC vocabulary (audit rounds 4–8, R4-D): the verdicts
+# gemini_qc.verdict_for() can return, and the per-pass status values
+# gemini_qc writes ("ok" for a completed pass; "error" /
+# "rate_limited" for a failed one — E5's final-package block carries
+# status "error"). A qc block carrying any other verdict/status
+# string is not producer output and refuses the upload. A verdict is
+# matched on its leading token because real records annotate it
+# (E5: "INCOMPLETE — provider-blocked (HTTP 503)").
+QC_VERDICTS = {"PASS", "REVIEW", "FAIL", "INCOMPLETE"}
+QC_BLOCK_STATUSES = {"ok", "error", "rate_limited"}
 YOUTUBE_UPLOAD_SCOPE = "https://www.googleapis.com/auth/youtube.upload"
 YOUTUBE_CAPTIONS_SCOPE = "https://www.googleapis.com/auth/youtube.force-ssl"
 SCOPES = [YOUTUBE_UPLOAD_SCOPE, YOUTUBE_CAPTIONS_SCOPE]
@@ -284,10 +294,12 @@ def verify_state_record(state_path, video_path):
 
     The final_package stage must verify rule-clean; the video
     file's SHA-256 must equal the sealed full_render entry; the
-    final-package record must state QC explicitly (a qc_status
-    string or the gemini_qc_video_pass accounting block), declare
-    no asset whose rights still need case review, and — when the
-    voice repair count is high — carry a repair_note. Returns a
+    final-package record must state QC explicitly — BOTH a
+    qc_status string AND a content-validated gemini_qc_video_pass
+    accounting block (R4-D) — and bind its recorded deliverable
+    hash to that same file; every listed asset must declare an
+    acceptable rights_status; and — when the voice repair count
+    is high — the record must carry a repair_note. Returns a
     report dict including the repair count for the upload report.
     """
     sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -320,28 +332,120 @@ def verify_state_record(state_path, video_path):
         raise UploadError(
             f"refusing: the final-package record is not JSON: {exc}"
         ) from exc
+    # QC presence is AND, with content validation (R4-D, incl. the
+    # round-8 precision): a lone prose qc_status, an empty dict, or a
+    # block whose accounting was never inspected no longer passes.
+    # Both halves must be present and well-formed.
     qc_status = package.get("qc_status")
-    qc_block = package.get("gemini_qc_video_pass")
-    if not (isinstance(qc_status, str) and qc_status.strip()) \
-            and not isinstance(qc_block, dict):
+    if not (isinstance(qc_status, str) and qc_status.strip()):
         raise UploadError(
             "refusing: the final-package record states no QC outcome "
-            "(neither a qc_status nor the gemini_qc_video_pass accounting "
-            "block) — QC presence must be explicit, not assumed")
-    for asset in package.get("assets") or []:
-        if not isinstance(asset, dict) or "rights_status" not in asset:
-            continue
-        status = asset["rights_status"]
-        name = asset.get("name") or asset.get("file") or "<unnamed>"
-        if status in RIGHTS_BLOCKED:
+            "(no non-empty qc_status) — QC presence must be explicit, "
+            "not assumed")
+    qc_block = package.get("gemini_qc_video_pass")
+    if not isinstance(qc_block, dict):
+        raise UploadError(
+            "refusing: the final-package record carries no "
+            "gemini_qc_video_pass accounting block — a prose qc_status "
+            "alone does not establish the QC pass (R4-D)")
+    attempts = qc_block.get("attempts")
+    if not (isinstance(attempts, list) and attempts
+            and all(isinstance(a, str) and a.strip() for a in attempts)):
+        raise UploadError(
+            "refusing: the gemini_qc_video_pass block's attempts must "
+            "be a non-empty list of non-empty strings recording what "
+            "was actually tried (R4-D)")
+    budget_accounting = qc_block.get("budget_accounting")
+    if not (isinstance(budget_accounting, str)
+            and budget_accounting.strip()):
+        raise UploadError(
+            "refusing: the gemini_qc_video_pass block carries no "
+            "budget_accounting — the accounting is the evidence that "
+            "the QC pass was attempted and disclosed (R4-D)")
+    if "verdict" in qc_block:
+        verdict = qc_block["verdict"]
+        token = verdict.strip().split()[0] if isinstance(
+            verdict, str) and verdict.strip() else None
+        if token not in QC_VERDICTS:
             raise UploadError(
-                f"refusing: asset {name} has rights_status "
-                "case_review_required — per-asset rights review must "
-                "clear before release (audit 2026-11-22, item I)")
-        if status not in RIGHTS_OK:
+                f"refusing: the gemini_qc_video_pass block's verdict "
+                f"{verdict!r} is not in the producer vocabulary "
+                f"{sorted(QC_VERDICTS)} (R4-D)")
+        # INCOMPLETE is deliberately NOT a hard reject: the recorded
+        # practice (E1/E5/E6) is that a provider-blocked API pass with
+        # full accounting plus the other QC routes is a legitimate,
+        # disclosed state — the accounting above is the evidence.
+        # FAIL is the opposite case: the QC pass RAN and judged the
+        # video defective. Uploading over a FAIL makes the QC
+        # decorative — the R4-D charge — so it refuses (post-E8 fix
+        # build tightening, coordinator ruling at integration).
+        if token == "FAIL":
             raise UploadError(
-                f"refusing: asset {name} has unreviewed rights_status "
-                f"{status!r} (allowed: {sorted(RIGHTS_OK)})")
+                "refusing: the gemini_qc_video_pass verdict is FAIL — "
+                "the QC pass ran and judged this video defective; fix "
+                "the defect and re-run QC instead of uploading over "
+                "the verdict (R4-D)")
+    if "status" in qc_block:
+        block_status = qc_block["status"]
+        if block_status not in QC_BLOCK_STATUSES:
+            raise UploadError(
+                f"refusing: the gemini_qc_video_pass block's status "
+                f"{block_status!r} is not a value the producer writes "
+                f"{sorted(QC_BLOCK_STATUSES)} (R4-D)")
+    # Deliverable binding: the QC evidence must be about THIS file.
+    # Record generations name the delivered file's hash differently —
+    # deliverable.sha256 (E1/E6), uploaded_artifact.sha256 (E3–E5),
+    # video.file_sha256 (E7/E8) — so accept whichever field the
+    # record's generation uses, and require it to equal `digest`:
+    # the hash of the file being uploaded, already established above
+    # as equal to the sealed full_render entry.
+    deliverable_hash = None
+    for container, key in (("deliverable", "sha256"),
+                           ("uploaded_artifact", "sha256"),
+                           ("video", "file_sha256")):
+        section = package.get(container)
+        if isinstance(section, dict) and section.get(key):
+            deliverable_hash = section[key]
+            break
+    if deliverable_hash is None:
+        raise UploadError(
+            "refusing: the final-package record carries no deliverable "
+            "file hash (deliverable.sha256, uploaded_artifact.sha256 or "
+            "video.file_sha256) binding its QC evidence to a file")
+    if deliverable_hash != digest:
+        raise UploadError(
+            "refusing: the final-package record's deliverable hash "
+            "does not match the video file being uploaded — the QC "
+            "evidence must be about this exact file")
+    # Rights: when the record carries an assets list, EVERY entry
+    # must declare a rights_status (an absent one used to be silently
+    # skipped). When the record carries no assets list at all this
+    # check does not fire: those record generations bind rights at
+    # the pool/scene stage instead.
+    assets = package.get("assets")
+    if isinstance(assets, list):
+        for asset in assets:
+            if isinstance(asset, dict):
+                name = asset.get("name") or asset.get("file") \
+                    or "<unnamed>"
+            else:
+                name = "<unnamed>"
+            if not isinstance(asset, dict) \
+                    or "rights_status" not in asset:
+                raise UploadError(
+                    f"refusing: asset {name} declares no rights_status "
+                    "— every listed asset must state its rights "
+                    "(audit 2026-11-22, item I; R4-D)")
+            status = asset["rights_status"]
+            if status in RIGHTS_BLOCKED:
+                raise UploadError(
+                    f"refusing: asset {name} has rights_status "
+                    "case_review_required — per-asset rights review must "
+                    "clear before release (audit 2026-11-22, item I)")
+            if status not in RIGHTS_OK:
+                raise UploadError(
+                    f"refusing: asset {name} has unreviewed rights_status "
+                    f"{status!r} (allowed: {sorted(RIGHTS_OK)})")
     repairs = stages.get("voice", {}).get("checks", {}).get(
         "repair_requests")
     if isinstance(repairs, int) and repairs >= REPAIR_NOTE_THRESHOLD:

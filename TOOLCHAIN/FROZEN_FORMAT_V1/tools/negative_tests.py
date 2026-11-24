@@ -840,6 +840,212 @@ def main() -> int:
         if not ok:
             fails.append(f"QuoteCard backdrop missing from manifest: {detail}")
 
+        # ---- post-E8 fix build (2026-11-24), workstream A1:
+        # rendered string = measured string (shora decision 4) +
+        # per-element plates (plate trilogy part 1) ----
+        # BAD (R8-F4 audit PoC): a real card re-anchored through an
+        # absurd intermediate — the renderer would draw
+        # "$999,999,999,999" mid-count in a box measured for
+        # "$1,000,000". Every layer passed this before the fix;
+        # layout must now fail it on the worst-case fit.
+        poc = {"shots": [{"shot_id": "A1-POC", "template": "NumberCard",
+                          "start": 0.0, "end": 12.0, "duration_s": 12.0,
+                          "narration": {"cue_id": "C01"},
+                          "asset": {"file": "a1.jpg"},
+                          "props": {"value": {"text": "$1,000,000", "count": True,
+                                              "anchors": [{"value": 0, "at": 0.5},
+                                                          {"value": 999999999999, "at": 2.2},
+                                                          {"value": 1000000, "at": 8.0}],
+                                              "out": 11.5},
+                                    "label": {"text": "CAPITAL OF THE BANK",
+                                              "reveal": [0.5, 1.2], "out": 11.5}}}]}
+        rc, out = run_manifest(poc)
+        ok = rc == 1 and "worst-case fit" in out
+        print(f"BAD R8-F4 PoC anchors (999,999,999,999 intermediate): layout/manifest exit {rc}, "
+              f"rule named: {'worst-case fit' in out} (want 1 + rule)")
+        if not ok:
+            fails.append(f"R8-F4 PoC not rejected by layout:\n{out}")
+
+        # BAD (R5-#18): a chart valueText the shared formatter
+        # cannot reproduce from its value — bar value 9 declared
+        # as "$999".
+        props_vt = copy.deepcopy(GOOD_PROPS)
+        props_vt["BarChart"]["chart"]["bars"][0]["valueText"] = "$999"
+        rc, out = run_manifest(build_shotlist(props_vt))
+        ok = rc == 1 and "value↔valueText" in out
+        print(f"BAD chart valueText $999 for value 9: layout/manifest exit {rc}, "
+              f"rule named: {'value↔valueText' in out} (want 1 + rule)")
+        if not ok:
+            fails.append(f"value↔valueText mismatch not rejected by layout:\n{out}")
+
+        # GOOD: E8's real anchored cards, verbatim from the sealed
+        # E8 packet (docs/ledger/task/e8-panic-1792 / frozen
+        # shotlist) — 2-anchor cards whose widest drawn string is
+        # the final text. Layout must accept both.
+        def e8_card(shot_id, dur, fname, credit, value, label, extra=None):
+            props = {"value": value, "label": label}
+            if extra:
+                props.update(extra)
+            return {"shot_id": shot_id, "template": "NumberCard",
+                    "start": 0.0, "end": dur, "duration_s": dur,
+                    "narration": {"cue_id": "C01"},
+                    "asset": {"file": fname}, "credit": credit, "props": props}
+
+        e8_cards = {"shots": [
+            e8_card("E8_11", 9.367, "washington.jpg",
+                    "George Washington, by Gilbert Stuart, 1796",
+                    {"text": "$10,000,000", "count": True,
+                     "anchors": [{"at": 2.857, "value": 0}, {"at": 5.937, "value": 10000000}],
+                     "out": 9.367},
+                    {"text": "CAPITAL OF THE BANK OF THE UNITED STATES",
+                     "reveal": [2.857, 3.557], "out": 9.367},
+                    {"focal": {"x": 0.49, "y": 0.39},
+                     "camera": {"scaleFrom": 1.02, "scaleTo": 1.16, "txFrom": -1.2, "txTo": 1.2}}),
+            e8_card("E8_16", 7.2, "gaz-0324-p1.jpg",
+                    "Gazette of the United States — March 24, 1792",
+                    {"text": "$280", "count": True,
+                     "anchors": [{"at": 1.75, "value": 0}, {"at": 4.33, "value": 280}],
+                     "out": 7.2},
+                    {"text": "BID UP FROM $25", "reveal": [1.75, 2.45], "out": 7.2},
+                    {"focal": {"x": 0.5, "y": 0.4}}),
+        ]}
+        rc, out = run_manifest(e8_cards)
+        print(f"GOOD E8 real anchored NumberCards (E8_11, E8_16): layout/manifest exit {rc} (want 0)")
+        if rc != 0:
+            fails.append(f"E8 real anchored cards rejected by layout:\n{out}")
+
+        # GOOD: a staggered NumberCard (the E8_09 shape — label at
+        # 0.3 s, number minutes later in narration terms) must now
+        # carry SEPARATE per-element plates with distinct onsets:
+        # the label plate enters with the label, the value plate
+        # with the value, and neither is the old union slab.
+        staggered = {"shots": [
+            e8_card("A1-STAG", 7.2, "gaz-0324-p1.jpg",
+                    "Gazette of the United States — March 24, 1792",
+                    {"text": "$280", "count": True,
+                     "anchors": [{"at": 1.75, "value": 0}, {"at": 4.33, "value": 280}],
+                     "out": 7.2},
+                    {"text": "BID UP FROM $25", "reveal": [0.3, 1.0], "out": 7.2},
+                    {"focal": {"x": 0.5, "y": 0.4}}),
+        ]}
+        rc, out = run_manifest(staggered)
+        ok = rc == 0
+        detail = out
+        if ok:
+            man_s = json.loads((td / "manifest.json").read_text())
+            els = {e["id"]: e for e in man_s["shots"][0]["elements"]}
+            vp = els.get("A1-STAG:value-plate")
+            lp = els.get("A1-STAG:value-label-plate")
+            ok = (vp is not None and lp is not None
+                  and lp["frames"]["from"] < vp["frames"]["from"]
+                  and 0 <= els["A1-STAG:value"]["frames"]["from"] - vp["frames"]["from"] <= 5
+                  and 0 <= els["A1-STAG:value-label"]["frames"]["from"] - lp["frames"]["from"] <= 5)
+            detail = (f"value-plate from={vp and vp['frames']['from']}, "
+                      f"label-plate from={lp and lp['frames']['from']}")
+        print(f"GOOD staggered NumberCard: per-element plates with distinct onsets: {ok} ({detail})")
+        if not ok:
+            fails.append(f"staggered NumberCard plates wrong: {detail}")
+        # ---- post-E8 fix build: DocPage camera variety ----
+        # props.camera_move (owner amendment 2026-11-24): one
+        # synthetic DocPage per move type must lay out and carry
+        # the expected cam record alongside the legacy zoom; a
+        # pan-v on a band too short to travel and a pull-out whose
+        # full view fails the end floors must throw in the layout
+        # engine. (The validator's adjacency rule is a sibling
+        # workstream; these cases bind the layout layer, which is
+        # where representability is decided.)
+        def cam_shotlist(move, aspect, band, focus=None):
+            props = {"docAspect": aspect, "band": band,
+                     "bandWindow": {"reveal": [0.4, 1.6], "out": 5.8}}
+            if focus:
+                props["focus"] = focus
+            if move:
+                props["camera_move"] = move
+            return {"shots": [{"shot_id": "N-CamDoc", "template": "DocPage",
+                               "start": 0.0, "end": 6.0, "duration_s": 6.0,
+                               "narration": {"cue_id": "X1"}, "asset_id": "A1",
+                               "asset": {"file": "a1.jpg"}, "credit": "Public domain",
+                               "props": props}]}
+
+        def run_cam(shotlist):
+            p = td / "shotlist-cam.json"
+            p.write_text(json.dumps(shotlist))
+            r = subprocess.run(
+                ["node", str(HERE / "build_manifest.mjs"), str(p),
+                 str(td / "manifest-cam.json")],
+                capture_output=True, text=True)
+            return r.returncode, r.stdout + r.stderr
+
+        cam_band_tall = {"x0": 0.2, "y0": 0.1, "x1": 0.8, "y1": 0.9}
+        for name, move, aspect, band, focus in (
+            ("push-in (absent = legacy)", None, 0.63,
+             {"x0": 0.15, "y0": 0.3, "x1": 0.85, "y1": 0.7},
+             {"x0": 0.1, "y0": 0.2, "x1": 0.9, "y1": 0.8}),
+            ("push-in (explicit)", "push-in", 0.63,
+             {"x0": 0.15, "y0": 0.3, "x1": 0.85, "y1": 0.7},
+             {"x0": 0.1, "y0": 0.2, "x1": 0.9, "y1": 0.8}),
+            ("pull-out", "pull-out", 0.75,
+             {"x0": 0.3, "y0": 0.25, "x1": 0.7, "y1": 0.75}, None),
+            ("pan-h", "pan-h", 1.9,
+             {"x0": 0.05, "y0": 0.40, "x1": 0.90, "y1": 0.52}, None),
+            ("pan-v", "pan-v", 0.63, cam_band_tall, None),
+            ("pan-zoom", "pan-zoom", 0.63, cam_band_tall, None),
+        ):
+            rc, out = run_cam(cam_shotlist(move, aspect, band, focus))
+            ok = rc == 0
+            detail = (out.strip().splitlines() or [""])[0][:200]
+            if ok:
+                man_cam = json.loads((td / "manifest-cam.json").read_text())
+                doc_cam = next(e for e in man_cam["shots"][0]["elements"]
+                               if e["kind"] == "doc")
+                cam = doc_cam.get("cam") or {}
+                frm, to = cam.get("from") or {}, cam.get("to") or {}
+                want_move = move or "push-in"
+                ok = (cam.get("move") == want_move and "zoom" in doc_cam
+                      and cam.get("land_s") == doc_cam["zoom"].get("land_s")
+                      and 0 < cam.get("land_s", 0) <= 2.5)
+                if want_move == "push-in":
+                    ok = ok and frm.get("z") == 1 \
+                        and to.get("z") == doc_cam["zoom"]["z"] \
+                        and to.get("cx") == doc_cam["zoom"]["cx"] \
+                        and to.get("cy") == doc_cam["zoom"]["cy"]
+                elif want_move == "pull-out":
+                    ok = ok and to.get("z") == 1 \
+                        and 1.5 - 0.011 <= frm.get("z", 0) <= 2.0 + 0.011
+                elif want_move in ("pan-h", "pan-v"):
+                    dim = 1920 if want_move == "pan-h" else 1080
+                    key = "cx" if want_move == "pan-h" else "cy"
+                    travel = abs(to.get(key, 0) - frm.get(key, 0)) / dim
+                    ok = ok and frm.get("z") == to.get("z") and travel >= 0.12 - 1e-9
+                elif want_move == "pan-zoom":
+                    ok = ok and abs(to.get("z", 0) - frm.get("z", 0)) >= 0.25 - 1e-9
+                detail = f"cam={cam}"
+            print(f"GOOD camera_move {name}: layout/manifest exit {rc}, "
+                  f"cam record sane: {ok} ({detail})")
+            if not ok:
+                fails.append(f"camera_move {name}: bad cam record or layout failed: {detail}")
+
+        for name, shotlist, fragment in (
+            ("pan-v on a band too short to travel",
+             cam_shotlist("pan-v", 0.63,
+                          {"x0": 0.2, "y0": 0.45, "x1": 0.8, "y1": 0.55}),
+             "centre travel"),
+            ("pull-out whose full view fails the end floors",
+             cam_shotlist("pull-out", 1.6,
+                          {"x0": 0.05, "y0": 0.3, "x1": 0.95, "y1": 0.7}),
+             "pull-out end state too small"),
+            ("unknown camera_move",
+             cam_shotlist("orbit", 0.63,
+                          {"x0": 0.15, "y0": 0.3, "x1": 0.85, "y1": 0.7}),
+             "is not one of"),
+        ):
+            rc, out = run_cam(shotlist)
+            ok = rc == 1 and fragment in out
+            print(f"BAD {name}: layout/manifest exit {rc}, rule named: "
+                  f"{fragment in out} (want exit 1 + rule)")
+            if not ok:
+                fails.append(f"camera_move {name}: layout did not reject as expected:\n{out}")
+
     if fails:
         print(f"\nNEGATIVE TESTS FAIL ({len(fails)}):")
         for f in fails:

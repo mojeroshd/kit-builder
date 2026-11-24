@@ -24,6 +24,15 @@
 //     end-state rect under the recorded zoom sits inside the
 //     frame's safe margins (the F1 property, proven from the
 //     record instead of from pixels).
+//   * THE PATH'S REAL BBOX (post-E8 fix build, R6-F10 geometry
+//     half): the layout record carries a path element's bbox as
+//     the FULL FRAME regardless of its points, so the generic
+//     in-frame assertion above can never see a route drawn off
+//     the map. For a path element the real bbox is resolved from
+//     its recorded points (map space, mapped through the map
+//     element's bbox) and must sit inside the frame extended by
+//     the contract-declared margin (contracts.json MapShot
+//     path_points_margin, in frame fractions).
 //
 // A layout throw is a geometry failure (exit 1): the layout
 // engine IS the first geometry check. Image dimensions come
@@ -42,6 +51,8 @@ import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const { layoutShotList, measureText } = await import(join(here, '..', 'src', 'layout.mjs'));
 const { LIMITS } = await import(join(here, '..', 'src', 'limits.mjs'));
+const { CONTRACTS } = await import(join(here, '..', 'src', 'contracts.mjs'));
+const PATH_MARGIN = ((CONTRACTS.templates || {}).MapShot || {}).path_points_margin ?? 0;
 const { FONT_METRICS } = await import(join(here, '..', 'src', 'font-metrics.mjs'));
 
 const args = process.argv.slice(2);
@@ -140,6 +151,30 @@ for (const shot of laid) {
       }
     }
   }
+  // Path element: resolve the REAL bbox from its points. The
+  // recorded bbox is the full frame by construction (layout.mjs
+  // MapShot), so it is not evidence about the route; the points
+  // are map-space fractions mapped through the map element's
+  // bbox (the full frame when no map element is recorded).
+  const pathEl = shot.elements.find((e) => e.kind === 'path');
+  if (pathEl && Array.isArray(pathEl.points) && pathEl.points.length) {
+    const mapEl = shot.elements.find((e) => e.kind === 'map');
+    const mb = mapEl ? mapEl.bbox : pathEl.bbox;
+    const xs = pathEl.points.map((p) => p[0]);
+    const ys = pathEl.points.map((p) => p[1]);
+    const real = {
+      x: mb.x + Math.min(...xs) * mb.w,
+      y: mb.y + Math.min(...ys) * mb.h,
+      w: (Math.max(...xs) - Math.min(...xs)) * mb.w,
+      h: (Math.max(...ys) - Math.min(...ys)) * mb.h,
+    };
+    const mx = PATH_MARGIN * W;
+    const my = PATH_MARGIN * H;
+    if (real.x < -mx - 0.6 || real.y < -my - 0.6
+        || real.x + real.w > W + mx + 0.6 || real.y + real.h > H + my + 0.6) {
+      failures.push(`${pathEl.id}: the path's real bbox resolved from its points ${JSON.stringify(real)} leaves the frame (points span x [${Math.min(...xs)}, ${Math.max(...xs)}], y [${Math.min(...ys)}, ${Math.max(...ys)}] in map space; the recorded full-frame bbox is not the route's geometry) — points must lie in the unit square extended by the contract-declared margin ${PATH_MARGIN} (geometry check, post-E8 fix build; R6-F10)`);
+    }
+  }
   // Banded DocPage: the band's end-state rect under the recorded
   // zoom must sit inside the safe margins.
   const doc = shot.elements.find((e) => e.kind === 'doc');
@@ -167,4 +202,4 @@ if (failures.length) {
   for (const f of failures) console.error(`  - ${f}`);
   process.exit(1);
 }
-console.log(`geometry OK: ${laid.length} shots, every resolved box in frame, single-line text fits its box, focals contained, bands land in the safe frame`);
+console.log(`geometry OK: ${laid.length} shots, every resolved box in frame, single-line text fits its box, focals contained, bands land in the safe frame, path real bboxes (from points) in frame`);

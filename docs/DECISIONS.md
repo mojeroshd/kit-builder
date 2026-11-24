@@ -2099,3 +2099,256 @@ and the cold reviews re-run, per the D13/F7 rule that a
 re-render invalidates the review). Lesson L388 records
 the class: one source per rendering fact — recorded on
 the element, or shared by import — never two copies.
+
+## 2026-11-24 — Asset-mix gate (D15)
+
+The owner, watching the finished E7/E8, caught what no gate
+measured: the newspaper page had become the episode's default
+wallpaper. Measured on E8's sealed data (shotlist + pool,
+docs/ledger/task/e8-panic-1792/): 45 of 66 shots / 66.5% of
+runtime were text pages (44 of them newspaper), used mostly
+as FLAT BACKING under statements, cards and charts; only 1
+shot was a true DocPage subject treatment; text-page flat
+backing alone was 64.7% of runtime; non-text imagery was
+24.2% (7 portraits, 6 place engravings, 2 maps) and
+graphics-only 9.3%. No layer counted the mix, so a scene plan
+could pass every gate while one asset class wallpapered the
+episode.
+
+Decision: the mix is measured and capped. A new shared
+module, tools/asset_mix.py, computes the mix from shotlist +
+pool data — buckets TEXT_PAGES_SUBJECT, TEXT_PAGES_FLAT,
+PEOPLE, MAPS, OBJECTS_PLACES, GRAPHICS_ONLY, by shot count
+and runtime — and still_preflight.py embeds it in the
+preflight record as the asset_mix section. The cap is a
+machine rule, D15 in docs/STAGE_RULES.md: text-page flat
+backing at or under 40% of runtime for governed
+scene_sample entries (first seal on/after 2026-11-24),
+read by episode_state from the bound preflight record the
+same way D6 reads window_gates.text_hold; a missing binding
+or mix is BLOCKED. A DocPage subject treatment is not flat
+backing and does not count against the cap. The only
+exception is a row of the exceptions register waiving D15
+for that episode — the era-bound story path (a story set
+before photography may legitimately lean on print), validated
+exactly as the existing 'waived' attestation path validates
+its rows.
+
+E8 itself is unchanged: the rule is prospective, E8's seal
+is never re-opened by it, and E8's mix stands as the evidence
+the rule was built from. The classifier reproduces the
+owner's measurement on the sealed data exactly (flat 64.7%,
+total text 66.5%, graphics-only 9.3%, subject 1 shot), pinned
+by tools/asset_mix_negative_tests.py and the D15Machine suite
+in scripts/test_episode_state.py, including the regression
+pair that carries E8's real mix on a governed entry: it fails
+unwaivered and passes with a register row.
+
+## 2026-11-24 — DocPage camera variety: the push-in-only rule is amended (owner)
+
+Watching E7 and E8, the owner ruled: every newspaper/document
+page whose text appears only zooms in and out; the eye tires;
+several document shots in a row repeat the same move. His
+direction: pans left/right/up/down, or any better idea; fix at
+the root for future episodes. E7 and E8 themselves are NOT
+changed.
+
+This amends the settled 2026-11-21 DocPage rule (push-in only:
+end zoom 1.5–2.0 to the document's centre, starts readable,
+holds at final size for the spoken lines' reading time). The
+push-in keeps all of its rules and stays one option. The
+library now carries five camera moves, declared per shot in
+`props.camera_move` (absent = push-in): push-in, pull-out
+(start framed on the first highlighted region, pull back to
+the readable full view, then hold), pan-h, pan-v, and pan-zoom.
+Every move is motivated by the highlight path: the framing
+follows the region whose lines are being spoken, the opening
+framing is readable, and the final framing holds for the last
+lines' reading time; all moves reuse the land-and-hold window,
+pans refuse a travel under the limits floor
+(`docpage_pan_min_travel_frac`), and a pull-out refuses a full
+view that fails the end floors. Assignment guidance by
+document geometry is recorded in contracts.json and
+docs/FROZEN_FORMAT_V1.md: tall page → pan-v; wide/multi-column
+→ pan-h; one key region → push-in; dense full page → pull-out.
+
+The validator fails two ADJACENT DocPage shots that declare
+the same camera move (an undeclared move is a push-in), so
+back-to-back sameness is unrepresentable; regression pair in
+tools/fixbuild_adjacency_negative_tests.py (3 must-fail,
+3 must-pass). One golden per move type ships with library
+v2.4. Implementation: post-E8 fix build, workstream A2 +
+the coordinator's adjacency commit; شورا record and build
+entry below.
+
+## 2026-11-24 — Corrections to earlier entries (as-run truth)
+
+The audit rounds (4–7, 2026-11-24) found DECISIONS phrasings
+that outrun what the tooling actually does. DECISIONS is
+append-only, so the corrections stand here, not as edits:
+
+- **Test counts (R5-#22/#24/#25 + R7-F6).** Earlier entries
+  cite fixed test counts (112, 130) as if they were constants.
+  They are not: counts move with every added test and are
+  evidence only as-run, with the command and the date. The
+  pre-push pair (scripts.test_episode_state +
+  scripts.test_youtube_upload) ran 123 tests on 2026-11-24
+  before this build and 197 at this build's integration;
+  future entries cite as-run counts or none.
+- **Edge grid tier 2 (R5-#22).** Tier 2 (one rendered still
+  per pass-case) is OPT-IN (`--host`), not part of the
+  standard grid run; entries implying it runs by default are
+  corrected: tier 1 (validator + layout + geometry per case)
+  is the release command.
+- **Muted-probe readings (R5-#24).** The stills pack's
+  expected muted-probe readings are PER-TEMPLATE in status
+  (each template declares what its probe must show), not a
+  single global expectation.
+- **"Failing closed" scope (R5-#25).** Where entries say the
+  F7/F8 media binding "fails closed", the accurate scope is:
+  the gate fails closed on ABSENCE and on HASH MISMATCH of
+  locally present bytes. A cold_review/stills_review media
+  hash whose bytes live only in a Studio release
+  (byte_source: "in-release") has no verification path in
+  the gate — the uploader's binding of the uploaded file to
+  the sealed full_render SHA is the publication boundary
+  that covers those bytes. This build's episode_state now
+  states that boundary in code (byte_source verified only
+  when local/present) instead of implying more.
+- **Focal scope (R6-F14).** The v2.2 entry's focal-scope
+  sentence lists MapShot among the focal-bound templates.
+  That is wrong: MapShot is NOT focal-bound and carries no
+  focal_note — its geometry binds through the recorded path
+  (this build: path points bounded by the contract margin,
+  geometry resolved from the real path bbox). The focal list
+  is PhotoFull, PhotoCard, NumberCard, KineticStatement,
+  QuoteCard-with-asset.
+- **The four v2.2 negative suites (R6-F17), named:** the
+  stability build's "four new negative suites" are
+  tools/contracts_negative_tests.py,
+  tools/geometry_negative_tests.py,
+  tools/edge_grid_negative_tests.py and
+  tools/preflight_negative_tests.py.
+- **Golden registry freshness (R6-F18-pin).** goldens.json's
+  kit_commit is refreshed at every golden regeneration;
+  library v2.4's regeneration (this build) does so.
+- **boxes.dev account naming.** The 2026-11-24 boxes.dev
+  entry names the three Pro accounts by email. Henceforth
+  entries name them by label only — account 1, account 2,
+  account 3 (in the order that entry lists them). History
+  is not rewritten; the convention is forward-looking.
+
+## 2026-11-24 — Post-E8 fix build (library v2.4): the consolidated audit fix list lands whole
+
+Decided by شورا (2026-11-24) on the consolidated list from
+audit rounds 4–7 (33 items: 22 tooling/wiring + 11
+gate-semantics), with the E8 plate-timing root fix added.
+شورا record: runtime/repo-review/shora-20261124-audit-fixes.md
+(coordinator's proposal, the three council answers, the
+binding synthesis of 12 decisions, the plate addendum).
+Council chats: Gemini web
+https://gemini.google.com/app/41402e2026633a98 · ChatGPT web
+https://chatgpt.com/c/6b05c0ac-5b88-83ea-8798-184d6131d268 ·
+Duck.ai (Opus 5.5)
+https://duck.ai/?chatID=58d0a069-0616-4e1a-bb14-9031b357cf7c.
+The build landed whole on branch task/post-e8-fix-build;
+E9's scene stage does not start until this build and its
+acceptance test pass (synthesis decision 1), and the gates
+and templates then freeze for the stability count, which
+starts at E9 under v2.4.
+
+What landed, by synthesis decision: word-sync wired into
+still_preflight as a fail-closed layer with the limits.json
+tolerances, plus the window gates (plate lead per element,
+text hold, band draw, count window, first reveal) as a
+second new layer, stills provenance over the whole pack and
+a record self-hash (decision 1 + plate trilogy part 3);
+determinism_check rebuilt on frame-number extraction with
+edit lists applied and key-frame probing (decision 6b);
+the ADJUDICATED outcome model — six states
+(PASS/FAIL/ADJUDICATED/NOT_APPLICABLE/BLOCKED/ERROR),
+adjudications pre-registered and bound to check id +
+artifact hash + episode, the join decoupled so segments are
+preserved and failures surface in the run record (decision
+2); date governance keyed to the FIRST-seal time with the
+24-hour backfill/register rule and git cross-check,
+grandfathering explicit (decision 3); one shared number
+formatter + worst-case-string fit against the plate box
+(decision 4); the face-box mandate scoped to detectable-face
+photo subjects with a verified face_none at pool audit, and
+focal-within-face geometry (decision 5); rendered=measured
+chart binding (value↔valueText); evidence-label schemas for
+the roles that carry one; D6 re-tagged [machine] and made
+real through the preflight binding; the na restriction with
+its non-exemptible list in STAGE_RULES (X1–X6, P1–P7) and
+register rows for conditional na; V1 bound to the TTS
+journal with completeness validated; the uploader's QC
+semantics (AND + content validation, deliverable binding,
+absent rights_status refuses); path-points bounded by the
+contract margin after a survey of all stored data (315
+points, 0 out-of-square; margin 0.0 declared); the
+architecture option deferred, its drift test a required CI
+check, and the ledger policing itself in CI (decisions
+7–10). The plate trilogy: per-element plates in the
+library, per-element lead in check_render section A and in
+the preflight window gates. Plus the two owner workstreams
+recorded in their own entries above (DocPage camera
+variety; the D15 asset-mix gate).
+
+Coordinator rulings made at integration (each in its commit
+message with the five-move summary where a gate moved):
+the worst-case fit target is the element's PLATE box (spill
+into the plate's own padding is the padding's job; spill
+past the plate is the defect — the edge grid's value-max
+case now expects rejection); a QC verdict of FAIL refuses
+the upload (INCOMPLETE stays non-blocking per recorded
+practice); determinism FAIL at the join is recorded loudly
+in gate_outcomes but does not block (R4-C names it a
+spot-check; the 0.5% threshold is unchanged — on E8 the
+frame-accurate checker still reports textured shots above
+it, bake grain being the measured cause — while BLOCKED
+and ERROR still block); verify_stage honours the same
+byte_source in-release boundary the recursive re-hash
+already applied (absent + byte_source verifies on rules;
+absent without, or present-but-changed, fails); the plate
+full-opacity frame is frames.from + 5 in BOTH plate gates
+(the renderer's interpolation), so both report identical
+leads; the join's outcome parser expands check_render's
+real outcomes shape (the two workstreams' formats were
+reconciled on the consumer side, proven against the real
+E8 outcomes file).
+
+Acceptance test (synthesis decision 6 + addendum), executed
+on E8's real records against the merged build: (a) the new
+face/focal checks fail the pre-fix E8_11 pattern — 6 mandate
+violations on the pre-fix pool, E8_11 named; the sealed
+record passes with the measured face box; (b) the repaired
+determinism checker agrees with the frame-accurate table on
+66/66 E8 shots within 0.001% (clean shots 0.000–0.047%);
+(c) the E8_52 map line, pre-registered in an adjudications
+file bound to the master SHA
+350b017c9a9e75faa0b3b711ef49893e259bf570c59c95511697a30e84798248,
+reports ADJUDICATED (section I) and does not fail the run —
+the run's only FAIL is section A's new E8_09 catch, the
+intended one; (d) E8_09's sealed manifest FAILS the repaired
+preflight plate-lead gate (raw lead 3.767 s; 1 violation of
+111 pairs) while every other E8 plate passes, and all other
+window gates pass. Test counts as-run at integration: the
+pre-push pair 199 tests OK; library negative suites,
+window-gates, preflight, determinism, geometry, asset-mix,
+adjacency (6/6), pipeline (28) and outcome (9/9) suites
+PASS; edge grid 69/69; the CI ledger self-check runs 49
+checks with exactly one failure — E5's sealed text_lock,
+a TRUE X5 positive on a record that is never rewritten,
+named in the CI step itself. One suite does not run in
+this environment: text_scan_negative_tests.py needs a
+tesseract binary that neither this VM nor CI provides
+(pre-existing; the tool is untouched by this build).
+
+Baseline: docs/ledger/stability-baseline-20261124.json
+freezes the versions this build leaves behind — library
+v2.4, the gate and validator commits, the rule inventory,
+and the known exceptions (register rows W1–W3, the E8_52
+adjudication pattern, the E5 named defect). Lessons
+L389–L391 record the plate-timing class, the worst-case
+fit, and the determinism extraction method.

@@ -26,6 +26,25 @@ How enforcement works:
   row. The E1 (2026-11-21) and E6 (2026-11-22) scene_sample D12 `na`
   entries are grandfathered as the documented old practice (audit
   2026-11-22, item M).
+- From the post-E8 fix build (شورا decision, 2026-11-24;
+  docs/DECISIONS.md), `na` is additionally invalid for X1–X6 and
+  P1–P7 — rules whose subject cannot be inapplicable — on entries
+  dated on or after 2026-11-24: such a rule can only be `done`, or
+  `waived` on a register row. For every other rule, an `na` on an
+  entry dated on or after 2026-11-24 must name a row of the
+  exceptions register in its entry (the register row is the standing
+  justification; a bare reason no longer suffices). Entries dated
+  before 2026-11-24 keep the practice of their date.
+- Rule applicability (effective dates, cutoffs, evidence binding)
+  keys to the stage entry's FIRST seal time — the moment the entry
+  was first recorded, stored immutably; re-recording a stage never
+  moves it. The entry's declared `date` is a data field, checked
+  against the seal: a declared date more than 24 hours earlier than
+  the first seal is refused unless a row of the exceptions register
+  records the backfill. The seal's git commit time cross-checks the
+  claimed seal time. Entries first sealed before 2026-11-24 are
+  grandfathered under the practice of their date (شورا decision,
+  2026-11-24; docs/DECISIONS.md).
 - Records created before 2026-11-20 carry no stage-rules marker and are
   grandfathered: their stages verify on existence and integrity only.
 - Rule ids (T, M, X, V, D, F, P) are local to this file and exist so the
@@ -91,7 +110,7 @@ it unblocks.
 - D3 — Show chains and flows as map flow; never use the two-big-black-boxes chain treatment. [attestation] Source: docs/DECISIONS.md, 2026-11-20 (map-flow standard).
 - D4 — Use only licensed published content (PD, CC0, CC BY or CC BY-SA), period-accurate to about ten years, and never repeat an image within the episode. [attestation] Source: docs/RULES.md [S06].
 - D5 — Credit external archival evidence on screen on its own shot; never display a Source credit for owner-supplied atmosphere art; never use AI images of real people, of real places presented as real, or of documents. [attestation] Source: docs/RULES.md [S23]; docs/RULES.md [S06].
-- D6 — Hold every on-screen text fully revealed for at least its reading time: words ÷ 2.5 per second, with a floor of about 1.2 s. [attestation] Source: docs/DECISIONS.md, 2026-11-20 (text-hold minimum).
+- D6 — Hold every on-screen text fully revealed for at least its reading time: words ÷ 2.5 per second, with a floor of about 1.2 s. [machine] Source: docs/DECISIONS.md, 2026-11-20 (text-hold minimum); tag changed [attestation] → [machine] by the post-E8 fix build (شورا decision, 2026-11-24): the gate reads the hold from the preflight window-gate results bound into the stage record — the hold computation the validator already runs over the sealed shot list.
 - D7 — Highlight exactly the spoken words and lines, on body text only — never chapter titles, running headers or whole-section bands — and set typography over busy backgrounds on a backing plate. [attestation] Source: docs/DECISIONS.md, 2026-11-20 (highlight rule tightened); docs/LESSONS.md, L356.
 - D8 — Give each scene one explanatory job — initial state, meaningful action, readable payoff — with at least three labeled parts attached to the objects they name, understandable with the sound muted. [attestation] Source: docs/RULES.md [S25].
 - D9 — Plant the next episode's question in the final ~20 seconds. [attestation] Source: docs/DECISIONS.md, 2026-11-20 (lever 12).
@@ -100,6 +119,7 @@ it unblocks.
 - D12 — Stage the complete episode set once at sample time and run the full stage test set before the samples are reviewed; render three 20-second samples (beginning, middle, end) at 960x540 plus 1080p stills for text readability. [attestation] Source: docs/RUNBOOK.md (sample-time full-set staging); docs/CHANNEL.md (operations).
 - D13 — Deliver the samples to the owner only with a recorded cold review of the exact delivered file: the stage entry carries `cold_review` {`file_sha256` equal to the stage artifact's recorded SHA-256, `routes`, `triage_ref`}; the Gemini web route is mandatory, the ChatGPT web route is required when that route is available, and the coordinator's triage of every finding (accepted / rejected-with-evidence / sample-context) is recorded with the stage record; a re-render invalidates the review. The `triage_ref` must resolve to the real structured triage file, and entries sealed by the current tooling also store its SHA-256 as `triage_sha256` (audit 2026-11-22, item H). Applies to stage entries dated on or after 2026-11-22. [machine] Source: docs/DECISIONS.md, 2026-11-22 (cold-review gate); the cold-review skill.
 - D14 — Render no sample video until the stills are cold-reviewed: the stage entry carries `stills_review` {`pack_ref`, `pack_sha256` equal to the assembled stills pack's SHA-256, `routes`, `triage_ref`, `muted_probe`}; the pack holds contact sheets of every shot's probe stills (tools/build_stills_pack.py), the Gemini web route is mandatory, the muted-viewer probe's expected readings come from the shot list with one recorded reading per key-frame question, and every mismatch is a triage item carrying its disposition in the record; a changed shot list or still invalidates the pack. The `triage_ref` must resolve to the real structured triage file, and entries sealed by the current tooling also store its SHA-256 as `triage_sha256`. Applies to stage entries dated on or after 2026-11-24. [machine] Source: docs/DECISIONS.md, 2026-11-23 (early-detection layer); the cold-review skill.
+- D15 — Keep text-page flat backing at or under 40% of runtime: a pool text page (document) used as backing under any template other than DocPage counts as flat backing, a DocPage subject treatment does not, and the mix is read from the `asset_mix` section of the preflight record bound into the stage record the same way as D6 (a missing binding or mix is BLOCKED); the only exception is a row of the exceptions register waiving D15 for this episode's scene_sample stage. Applies to stage entries first sealed on or after 2026-11-24. [machine] Source: owner ruling, 2026-11-24 (asset-mix gate); docs/DECISIONS.md, 2026-11-24 (asset-mix gate D15).
 
 ## Full render (state stage: full_render)
 
