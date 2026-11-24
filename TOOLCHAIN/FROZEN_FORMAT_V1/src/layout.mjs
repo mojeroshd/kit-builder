@@ -13,6 +13,16 @@
 import { LIMITS } from './limits.mjs';
 import { FONT_METRICS } from './font-metrics.mjs';
 import { CH, arcPath, cubicPoints, monthIndex } from './chart.mjs';
+import {
+  countDecimals, formatCountValue, formatDeclaredCount, parseDeclaredText,
+  valueTextConsistent, anchoredCountValue, cubicBezierEase, FREE_COUNT_EASE,
+} from './format.mjs';
+
+// Re-exported so existing consumers (tools/v23_negative_tests.py)
+// keep importing the formatter from the layout module; the ONE
+// authoritative definition lives in ./format.mjs (post-E8 fix
+// build, shora synthesis decision 4).
+export { countDecimals, formatCountValue, formatDeclaredCount } from './format.mjs';
 
 export class LimitError extends Error {}
 
@@ -69,9 +79,11 @@ export function wrapText(text, fontKey, fontSize, maxWidth, letterSpacing = 0) {
 
 // Shrink from startSize to minSize until the text wraps within maxLines.
 // Throws LimitError when it cannot fit — a hard-limit failure, by design.
-/* NumberCard count formatting — ONE formatter for the layout
- * checks below and the renderer (templates.tsx imports these;
- * library v2.3, 2026-11-24). On v2.2 the renderer formatted a
+/* NumberCard count formatting lives in ./format.mjs — the ONE
+ * authoritative formatter shared by this layout engine and the
+ * renderer (templates.tsx), imported and re-exported above
+ * (post-E8 fix build, 2026-11-24; shora synthesis decision 4).
+ * The v2.3 history it carries: on v2.2 the renderer formatted a
  * count with Math.round + toLocaleString and layout's anchored
  * check did the same, so a card declaring "$64.5M" HELD "$65M"
  * (E8_09, caught by the E8 cold reviews) and an anchored decimal
@@ -79,18 +91,6 @@ export function wrapText(text, fontKey, fontSize, maxWidth, letterSpacing = 0) {
  * are the decimals DECLARED in props.value.text, and the held
  * final string must reproduce the declared text exactly —
  * layout fails closed when it cannot (see the NumberCard case). */
-export function countDecimals(numericText) {
-  const d = /\.(\d+)/.exec(numericText);
-  return d ? d[1].length : 0;
-}
-export function formatCountValue(value, decimals) {
-  return value.toLocaleString('en-US', {
-    minimumFractionDigits: decimals, maximumFractionDigits: decimals,
-  });
-}
-export function formatDeclaredCount(prefix, value, suffix, numericText) {
-  return `${prefix}${formatCountValue(value, countDecimals(numericText))}${suffix}`;
-}
 
 export function fitText(text, { fontKey, startSize, minSize, maxWidth, maxLines, letterSpacing = 0 }) {
   const lh = FONT_METRICS[fontKey].line_height;
@@ -378,6 +378,19 @@ function reqStr(shot, v, max, label) {
   return v;
 }
 
+// value ↔ valueText binding (R5-#18; post-E8 fix build, shora
+// synthesis decision 4): wherever a chart datum declares BOTH a
+// numeric value and a valueText, the shared formatter
+// (src/format.mjs) must be able to reproduce the text from the
+// value — otherwise the string the renderer draws is not the
+// string the geometry was measured from, and the chart can say
+// a number its own data does not hold. Fail closed.
+function assertValueText(shot, value, valueText, label) {
+  if (!valueTextConsistent(value, valueText)) {
+    throw new LimitError(`${shot.shot_id}: ${label} valueText ${JSON.stringify(valueText)} does not render its value ${value} — the shared formatter (src/format.mjs) cannot reproduce the declared text from the value (value↔valueText binding)`);
+  }
+}
+
 // A chart's draw window, held to the same discipline as a text window:
 // the completed chart must rest fully drawn (static-first) and the
 // chart must live at least the D6 floor before it leaves.
@@ -521,12 +534,14 @@ function buildMoneyFlow(shot, ctx, plot, L) {
     if (!(reqNum(shot, x.value, `flow source ${i} value`) > 0)) {
       throw new LimitError(`${shot.shot_id}: flow source ${i} value must be > 0`);
     }
+    assertValueText(shot, x.value, x.valueText, `flow source ${i}`);
     sum += x.value;
   }
   const tgt = flow.target ?? {};
   reqStr(shot, tgt.label, L.target_max_chars, 'flow target label');
   reqStr(shot, tgt.valueText, L.value_max_chars, 'flow target valueText');
   reqNum(shot, tgt.value, 'flow target value');
+  assertValueText(shot, tgt.value, tgt.valueText, 'flow target');
   // TOTALS INVARIANT (diagram-design Sankey grammar): what flows in
   // is what arrives. A declared target that does not equal the sum of
   // its sources is a false chart — unrepresentable, not a warning.
@@ -598,6 +613,7 @@ function buildBarChart(shot, ctx, plot, L) {
     if (!(reqNum(shot, b.value, `bar ${i} value`) >= 0)) {
       throw new LimitError(`${shot.shot_id}: bar ${i} value must be >= 0 (signed bridges are WaterfallChart)`);
     }
+    assertValueText(shot, b.value, b.valueText, `bar ${i}`);
     maxV = Math.max(maxV, b.value);
   }
   if (!(maxV > 0)) throw new LimitError(`${shot.shot_id}: BarChart of all-zero bars says nothing`);
@@ -639,7 +655,10 @@ function buildLineChart(shot, ctx, plot, L) {
   for (const [i, p] of ptsIn.entries()) {
     reqStr(shot, p.label, L.label_max_chars, `point ${i} label`);
     reqNum(shot, p.value, `point ${i} value`);
-    if (p.valueText !== undefined) reqStr(shot, p.valueText, L.value_max_chars, `point ${i} valueText`);
+    if (p.valueText !== undefined) {
+      reqStr(shot, p.valueText, L.value_max_chars, `point ${i} valueText`);
+      assertValueText(shot, p.value, p.valueText, `point ${i}`);
+    }
   }
   const values = ptsIn.map((p) => p.value);
   const minV = Math.min(...values);
@@ -718,6 +737,7 @@ function buildWaterfall(shot, ctx, plot, L) {
   reqStr(shot, start.label, L.label_max_chars, 'waterfall start label');
   reqStr(shot, start.valueText, L.value_max_chars, 'waterfall start valueText');
   reqNum(shot, start.value, 'waterfall start value');
+  assertValueText(shot, start.value, start.valueText, 'waterfall start');
   const steps = c.steps;
   if (!Array.isArray(steps) || steps.length < 1 || steps.length > L.max_steps) {
     throw new LimitError(`${shot.shot_id}: WaterfallChart needs 1..${L.max_steps} steps`);
@@ -726,6 +746,7 @@ function buildWaterfall(shot, ctx, plot, L) {
     reqStr(shot, st.label, L.label_max_chars, `waterfall step ${i} label`);
     reqStr(shot, st.valueText, L.value_max_chars, `waterfall step ${i} valueText`);
     reqNum(shot, st.value, `waterfall step ${i} value`);
+    assertValueText(shot, st.value, st.valueText, `waterfall step ${i}`);
   }
   let end = start.value + steps.reduce((a, st) => a + st.value, 0);
   let total = null;
@@ -733,6 +754,7 @@ function buildWaterfall(shot, ctx, plot, L) {
     reqStr(shot, c.total.label, L.label_max_chars, 'waterfall total label');
     reqStr(shot, c.total.valueText, L.value_max_chars, 'waterfall total valueText');
     reqNum(shot, c.total.value, 'waterfall total value');
+    assertValueText(shot, c.total.value, c.total.valueText, 'waterfall total');
     // BRIDGE INVARIANT: start + steps must land exactly on the
     // declared total — a bridge that does not close is a false chart.
     const tol = L.totals_tolerance_frac * Math.max(1, Math.abs(c.total.value));
@@ -802,6 +824,8 @@ function buildSlope(shot, ctx, plot, L) {
     reqStr(shot, ln.afterText, L.value_max_chars, `slope line ${i} afterText`);
     reqNum(shot, ln.before, `slope line ${i} before`);
     reqNum(shot, ln.after, `slope line ${i} after`);
+    assertValueText(shot, ln.before, ln.beforeText, `slope line ${i} before`);
+    assertValueText(shot, ln.after, ln.afterText, `slope line ${i} after`);
   }
   const hl = c.highlight;
   if (hl !== undefined && !lines.some((ln) => ln.label === hl)) {
@@ -860,6 +884,7 @@ function buildAreaCompare(shot, ctx, plot, L) {
     if (!(reqNum(shot, c[key]?.value, `area ${key} value`) > 0)) {
       throw new LimitError(`${shot.shot_id}: area ${key} value must be > 0`);
     }
+    assertValueText(shot, c[key].value, c[key].valueText, `area ${key}`);
   }
   const ratio = Math.max(c.before.value, c.after.value) / Math.min(c.before.value, c.after.value);
   if (ratio > L.max_ratio) {
@@ -938,12 +963,14 @@ function buildShareDonut(shot, ctx, plot, L) {
     if (!(reqNum(shot, sg.value, `donut segment ${i} value`) > 0)) {
       throw new LimitError(`${shot.shot_id}: donut segment ${i} value must be > 0`);
     }
+    assertValueText(shot, sg.value, sg.valueText, `donut segment ${i}`);
     sum += sg.value;
   }
   const total = c.total ?? {};
   reqStr(shot, total.valueText, L.total_max_chars, 'donut total valueText');
   reqStr(shot, total.label, L.label_max_chars, 'donut total label');
   reqNum(shot, total.value, 'donut total value');
+  assertValueText(shot, total.value, total.valueText, 'donut total');
   // TOTALS INVARIANT: the shares must BE the whole they claim to
   // divide — a donut whose segments sum to 94% of its declared total
   // is a false chart.
@@ -1015,6 +1042,8 @@ function buildTimeBreakdown(shot, ctx, plot, L) {
     reqStr(shot, sg.afterText, L.value_max_chars, `breakdown segment ${i} afterText`);
     if (!(reqNum(shot, sg.before, `breakdown segment ${i} before`) >= 0)) throw new LimitError(`${shot.shot_id}: breakdown segment ${i} before must be >= 0`);
     if (!(reqNum(shot, sg.after, `breakdown segment ${i} after`) >= 0)) throw new LimitError(`${shot.shot_id}: breakdown segment ${i} after must be >= 0`);
+    assertValueText(shot, sg.before, sg.beforeText, `breakdown segment ${i} before`);
+    assertValueText(shot, sg.after, sg.afterText, `breakdown segment ${i} after`);
     sumB += sg.before;
     sumA += sg.after;
   }
