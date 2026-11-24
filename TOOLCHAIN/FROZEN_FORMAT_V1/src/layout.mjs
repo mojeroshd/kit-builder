@@ -1772,6 +1772,13 @@ export function layoutShot(shot, env) {
           maxWidth: safe.w * 0.8, maxLines: 1, letterSpacing: 0.06 * L.label_font_px_at_1080 * s,
         });
       }
+      // Value plate padding (tightened in format v1.7, pilot
+      // iteration -07, owner-approved plate treatment) — declared
+      // here because the worst-case fit gate below measures against
+      // the plate box built from it; the per-element plate block
+      // below uses the same values for the plate bboxes.
+      const padX = 24 * s;
+      const padY = 14 * s;
       // WORST-CASE FIT (R8-F4; post-E8 fix build, shora synthesis
       // decision 4 — Duck's method): the value element and its
       // plate are sized from the DECLARED final text, but the
@@ -1786,7 +1793,14 @@ export function layoutShot(shot, env) {
       // the shared formatter (src/format.mjs, the same functions
       // the renderer draws with) enumerates EVERY string the
       // count can ever render: the widest of them must fit the
-      // value element's box, or layout fails closed.
+      // value element's PLATE box (value box + the plate padding
+      // this layout assigns it), or layout fails closed.
+      // The fit target is the plate, not the value box (coordinator
+      // ruling, post-E8 fix build A1-fix): the R8-F4 defect class
+      // is a rendered string overflowing its PLATE onto the page —
+      // the owner's rule is that text must never be clipped by its
+      // own plate — so spill from the value box into its own plate
+      // padding is the padding doing its job, not a defect.
       if (anchors || v.count) {
         const parsed = parseDeclaredText(v.text);
         if (parsed) {
@@ -1813,8 +1827,13 @@ export function layoutShot(shot, env) {
                 parsed.suffix, parsed.numericText));
             }
           }
-          if (widestW > fit.width + 1e-6) {
-            throw new LimitError(`${shot.shot_id}: widest count string ${JSON.stringify(widest)} (${round2(widestW)}px at ${round2(fit.size)}px) does not fit the value element's ${round2(fit.width)}px box measured for ${JSON.stringify(v.text)} — an intermediate count value would overflow its plate (worst-case fit, R8-F4)`);
+          // The plate this layout assigns the value element: the
+          // value box plus its plate padding (padX, declared above —
+          // the same padding the value plate's bbox below is built
+          // from: fit.width + 2*padX).
+          const valuePlateW = fit.width + 2 * padX;
+          if (widestW > valuePlateW + 1e-6) {
+            throw new LimitError(`${shot.shot_id}: widest count string ${JSON.stringify(widest)} (${round2(widestW)}px at ${round2(fit.size)}px) does not fit the value element's plate (${round2(valuePlateW)}px wide; value box ${round2(fit.width)}px measured for ${JSON.stringify(v.text)} plus its plate padding) — an intermediate count value would overflow its plate (worst-case fit, R8-F4)`);
           }
         }
       }
@@ -1830,10 +1849,8 @@ export function layoutShot(shot, env) {
       // and timed to that element's onset (0.15 s lead, the
       // plate-lead allowance): a staggered value/label is
       // unrepresentable as one early full-size slab.
-      // Value plate padding tightened in format v1.7 (pilot
-      // iteration -07, owner-approved plate treatment).
-      const padX = 24 * s;
-      const padY = 14 * s;
+      // (padX/padY are declared above, before the worst-case fit
+      // gate that measures against the plate box built from them.)
       const labelGap = labelFit ? 20 * s : 0;
       elements.push({
         id: `${shot.shot_id}:value-plate`, shot_id: shot.shot_id, kind: 'plate', plate: true,
