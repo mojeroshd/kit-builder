@@ -118,7 +118,7 @@ Exit code: 0 when no FAIL/BLOCKED/ERROR; 1 otherwise.
 Plate-lead convention (post-E8 fix build, addendum part 2): a plate
 fades in over PLATE_FADE_FRAMES (5) frames; an element's lead is
 measured from the plate's FULL-OPACITY frame
-(frames.from + PLATE_FADE_FRAMES - 1) to the element's own onset —
+(frames.from + PLATE_FADE_FRAMES) to the element's own onset —
 per element, never to the minimum onset of the plate's elements.
 The onsets are manifest-derived (frames / wordTimes / groupTimes);
 the plate's full-opacity frame is a manifest fact too (the renderer
@@ -160,9 +160,12 @@ CHART_TEMPLATES = {"MoneyFlow", "BarChart", "LineChart", "WaterfallChart",
                    "UnitGrid", "TimelineChart"}
 
 # Plates fade in over this many frames (the renderer's only plate
-# animation); a plate is at full opacity at
-# frames.from + PLATE_FADE_FRAMES - 1. Plate lead is measured to
-# that full-opacity frame (post-E8 fix build; see module docstring).
+# animation): templates.tsx elOpacity interpolates over
+# [frames.from, frames.from + fadeIn] with fadeIn = 5, so a plate
+# reaches full opacity at frames.from + PLATE_FADE_FRAMES. Plate
+# lead is measured to that full-opacity frame — the same
+# convention tools/window_gates.py applies (post-E8 fix build;
+# see module docstring).
 PLATE_FADE_FRAMES = 5
 
 _SHOT_RE = re.compile(r"\b([A-Za-z]+\d+_\d+|B\d+_C\d+)\b")
@@ -573,12 +576,12 @@ def _run(args) -> int:
             # while leading its number by 3.77 s. Every backed
             # element is now checked on its own: its onset may not
             # lag the plate's FULL-OPACITY frame
-            # (frames.from + PLATE_FADE_FRAMES - 1; plates fade over
+            # (frames.from + PLATE_FADE_FRAMES; plates fade over
             # 5 frames) by more than plate_max_lead_s. Onsets and the
             # fade are manifest facts; section A's pixel probes
             # cannot resolve per-element timing, so this gate is
             # manifest-derived, not pixel-proven (module docstring).
-            full_opacity = e["frames"]["from"] + PLATE_FADE_FRAMES - 1
+            full_opacity = e["frames"]["from"] + PLATE_FADE_FRAMES
             lead_checked.add(e["id"])
             for kid in kids:
                 onset_k = _kid_onset(kid)
@@ -653,7 +656,7 @@ def _run(args) -> int:
             # PER-ELEMENT lead, id-paired (post-E8 fix build): same
             # per-element, full-opacity-frame rule as the containment
             # pairing above — never the minimum onset of the group.
-            full_opacity_e = e["frames"]["from"] + PLATE_FADE_FRAMES - 1
+            full_opacity_e = e["frames"]["from"] + PLATE_FADE_FRAMES
             for kid in id_kids:
                 onset_k = _onset_of(kid)
                 if full_opacity_e < onset_k - lead_e:
