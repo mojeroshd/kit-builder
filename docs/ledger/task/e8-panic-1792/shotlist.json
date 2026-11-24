@@ -1099,16 +1099,15 @@
      "out": 16.933
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+     "x": 0.47,
+     "y": 0.33
+    }
    },
-   "asset_id": "gaz-0331-p2",
+   "asset_id": "macomb-1748",
    "asset": {
-    "file": "gaz-0331-p2.jpg"
+    "file": "macomb-1748.jpg"
    },
-   "credit": "Gazette of the United States \u2014 March 31, 1792"
+   "credit": "Alexander Macomb \u2014 miniature portrait (Wikimedia Commons)"
   },
   {
    "shot_id": "E8_25",

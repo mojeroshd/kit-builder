@@ -198,6 +198,22 @@
    "credit": "William Duer \u2014 engraving (New York Public Library)",
    "content_class": "photograph"
   },
+  "macomb-1748": {
+   "file": "macomb-1748.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Oval miniature portrait of Alexander Macomb (1748\u20131831), the New York merchant and speculator who partnered with William Duer at the end of 1791: powdered hair, dark coat, white cravat; halftone print reproduction. The Wikimedia Commons record for this file names the sitter 'Alexander Macomb (1748-1831), American merchant and speculator' \u2014 the father. NOT his son Maj. Gen. Alexander Macomb (1782\u20131841), whose uniformed portrait circulates under a similar Commons filename and was rejected at audit. Public domain. Owner-supplied 2026-11-24 after Commons rate-limited the agent (HTTP 429); identity record in runtime/e8/owner-supplied/IDENTITIES.md.",
+   "narration_line": "At the end of 1791 he partnered with Alexander Macomb, one of New York's richest men: Macomb's money, Duer's talents, profits split equally.",
+   "credit": "Alexander Macomb \u2014 miniature portrait (Wikimedia Commons)",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face": {
+    "x0": 0.29,
+    "y0": 0.11,
+    "x1": 0.65,
+    "y1": 0.54
+   }
+  },
   "gaz-0331-p2": {
    "file": "gaz-0331-p2.jpg",
    "verdict": "PASS",

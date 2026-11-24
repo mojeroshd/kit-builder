@@ -1,12 +1,12 @@
 {
  "tool": "still_preflight.py",
  "version": "2.2",
- "created": "2026-11-24T11:15:28.467573+00:00",
- "shotlist_sha256": "9589eeb064973b48fc5ca7b46d9cfb929dbaa4dc2a5395a16a3fb142b2e4abce",
- "pool_sha256": "29b20537463c41e028001fe7ee9e33b483bbbd4bcc320b9e3b59cb81689adeaf",
+ "created": "2026-11-24T11:55:27.693535+00:00",
+ "shotlist_sha256": "af1d4f3a2154e78f2dc62411127c3148721433f19acd1367708d97d9ac51d9ff",
+ "pool_sha256": "f26b088e9bac0b021c9cc0cc7b9d67836801ad59f44804a9a886125592f2a577",
  "cues_sha256": "ae4c1f9e687c077a1157d3159d1289b8bf11e7be6712b9a669bf58e6e710b271",
- "manifest_sha256": "3884b9de0be6d495f32581902a4f8c04f774d43cc4e5fef2e412f471ce4c1006",
- "pack_sha256": "c87f75c73230f1d99d445033f7ade6d3561348a0e84b9d01fb4221a80b66964d",
+ "manifest_sha256": "f28be72fdff89dcdce95212af9a426a218d111550fe983794ca10648a1bac2c9",
+ "pack_sha256": "0979db39b85804357cff364885e65efa88e42fcbcb41f97296b619f64b48e0f2",
  "pack_dir": "/home/hatch/workspace/studio-work/runtime/e8/frozen/preflight-work/stills-pack",
  "stills_dir": "/home/hatch/workspace/studio-work/runtime/e8/frozen/stills",
  "fps": 30,
@@ -160,28 +160,28 @@
   {
    "shot_id": "E8_21",
    "key_still": "E8_21__final.png",
-   "key_still_sha256": "0e9f492f4adcdb3c0866456a3f7124b4acfaea716f5f8315a06a95254395fc45",
+   "key_still_sha256": "0ffa063377ebc735ea092060beaefd5fa0184cfc263583b466fb0a0776a2ce79",
    "frame_in_shot": 176,
    "fps": 30
   },
   {
    "shot_id": "E8_22",
    "key_still": "E8_22__final.png",
-   "key_still_sha256": "5f5e121213e619c9e45faae91db42fb4081a69b6d4738d3ffbb9e65ae8c91a6f",
+   "key_still_sha256": "72f8f3e4f4a999533e640df9b38e1a8c0f3bc2103a1cdfe899658fd542ee1264",
    "frame_in_shot": 220,
    "fps": 30
   },
   {
    "shot_id": "E8_23",
    "key_still": "E8_23__final.png",
-   "key_still_sha256": "ef108871460c348c580c146db6eaf80936c486d825302cf05655aed577502b10",
+   "key_still_sha256": "b04a3457dfafb8e70e7afbc4ffc072285bf158874f96b14a2f8466ed6e2bf568",
    "frame_in_shot": 411,
    "fps": 30
   },
   {
    "shot_id": "E8_24",
    "key_still": "E8_24__final.png",
-   "key_still_sha256": "6404d1aefed73b832b05115cf75e77e431fc36be0667797d7640fd2bc9d5437e",
+   "key_still_sha256": "f7debc991be3c316af8286ef80090ce5e4be47e6ac4fdf5d8a24e284feca7f48",
    "frame_in_shot": 507,
    "fps": 30
   },

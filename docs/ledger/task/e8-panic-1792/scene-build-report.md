@@ -219,3 +219,83 @@ records to carry.
   different crops/prints (the Duer miniature; the Old City Hall
   view) — the identity audit caught both before they could become
   repeat-image defects.
+
+## Fix-round addendum (2026-11-24, third agent)
+
+Two items were worked: the open E8_52 map-visibility defect and
+the owner-supplied Macomb portrait. One landed; one did not, and
+the failure is recorded here as-is. No library file was changed;
+no stage was sealed.
+
+### Macomb portrait — swapped into E8_24 (done)
+
+The partnership shot (cues B5_S4+B5_S5, "HE PARTNERED WITH
+ALEXANDER MACOMB…") rode Gazette texture because no portrait of
+Macomb was obtainable during the build. The owner has since
+supplied the verified portrait of Alexander Macomb (1748–1831),
+the father — not the uniformed general, who is his son (see
+`runtime/e8/owner-supplied/IDENTITIES.md`). Pool entry
+`macomb-1748` was added through the build's own machinery
+(identity read, credit "Alexander Macomb — miniature portrait
+(Wikimedia Commons)", license: public domain, face box recorded,
+focal on the face at 0.47/0.33) and E8_24's backing re-pointed
+to it; template, timing, statement text and zone are identical.
+gaz-0331-p2 is now unused and stays in the pool. The rendered
+framing (cover-filled face behind the statement plate) matches
+the episode's other portrait-backed KineticStatements — the
+Jefferson shot E8_48 (360×506 source) is the direct precedent.
+The coin and banknote files in the same folder were not used:
+no narration line fits them, and they were not forced in.
+
+### E8_52 route visibility — re-siting attempted, NOT fixed
+
+The delivered siting (east strip, x 0.845→0.790) scores 0.57
+against the 0.75 gate. A re-siting onto the Hudson channel
+itself (x 0.739→0.744, located by a darkness scan of the map;
+registration improved to 1.1–2.2 px and the route reads clearly
+to the eye) scored **0.14** — worse, and it was reverted. The
+measurement ground was then mapped before any further attempt:
+the checker's ring values were reproduced exactly from a raw
+frame, and every honest corridor on this map (river, west bank,
+west interior, east strip) rings at a mean warmth of 42–56 —
+the aged paper itself sits at R−B ≈ 45–49 after the series
+grade, the gold centre scatters ±9 around ≈67 with occasional
+dips, and the final sample point is structurally lost to the
+travelling coin at the route's end (E8_03, which passes at
+0.86, loses the same point). The delivered east strip is the
+best honest siting found on this asset; no re-siting within
+the route's geography reaches 0.75 without gaming the metric,
+so the original points stand — the re-rendered SampleJ is
+frame-identical to the delivered build's (framemd5 match).
+This defect is therefore a format-level question (route
+rendering over warm-graded antique maps), not closable at data
+level. It remains open for the coordinator's decision.
+
+### Verification chain on the final state
+
+- validate_shotlist: PASS (66 shots, 85 cues exactly once, 60
+  unique assets, D6 holds; the face-geometry check engaged on
+  the new pool entry and passed).
+- build_manifest: OK (371 elements). geometry_check: OK.
+- check_render (samples): **CHECK FAIL (1)** — map visibility
+  E8_52: 0.57 (< 0.75), as delivered; every other check passes,
+  including E8_03 visibility 0.86 and E8_52 registration
+  (drift 3.8 px ≤ 24 px).
+- final_gates on the joined samples: PASS — 6935/6935 frames,
+  0 silence/black events, −14.71 LUFS, TP −1.35.
+- small_speaker_check: PASS — bed:narration REL −13.80 dB
+  (approved −13.83 ± 1.5).
+- still_preflight: PASS (validator, layout, geometry, stills
+  pack), 66 probes bound to the new hashes.
+- Joined samples SHA-256:
+  `74180ba4a60d84b83f7d34a3a5fbede62bf6f11ef10d8c9d313561e75ab1298a`
+- Stills pack SHA-256:
+  `0979db39b85804357cff364885e65efa88e42fcbcb41f97296b619f64b48e0f2`
+  (shotlist `af1d4f3a…`, pool `f26b088e…`, manifest `f28be72f…`
+  as bound in preflight-record.json; packet copies verified
+  byte-identical to the runtime files).
+
+Also added to this packet: `evidence-correction-note.md`,
+disclosing that the sealed text_lock record binds self-check.md
+under the label `story_craft_sheet` while the actual X1 sheet
+is §3 of review.md. No sealed file was edited.

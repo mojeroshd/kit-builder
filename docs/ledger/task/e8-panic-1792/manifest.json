@@ -4343,7 +4343,7 @@
      "id": "E8_24:credit",
      "shot_id": "E8_24",
      "kind": "credit",
-     "text": "Gazette of the United States — March 31, 1792",
+     "text": "Alexander Macomb — miniature portrait (Wikimedia Commons)",
      "fontKey": "garamond400",
      "fontSize": 26,
      "letterSpacing": 0.6,
@@ -4359,7 +4359,7 @@
      "bbox": {
       "x": 63.36,
       "y": 983.79,
-      "w": 563.3,
+      "w": 776.23,
       "h": 51.93
      },
      "frames": {
@@ -4389,8 +4389,8 @@
       "txTo": 1.2
      },
      "focal": {
-      "x": 0.5,
-      "y": 0.4
+      "x": 0.47,
+      "y": 0.33
      }
     },
     {
