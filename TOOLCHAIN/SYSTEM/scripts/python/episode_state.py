@@ -243,6 +243,14 @@ NA_NEVER_RULES = frozenset(
 # the stage record's artifact chain. Pre-cutoff entries keep D6
 # as an attestation (the D12-na grandfather pattern).
 D6_MACHINE_FROM = GOVERNANCE_CUTOFF
+# D15 machine rule (owner ruling, 2026-11-24; post-E8 fix build
+# W2): from the same governance cutoff, the asset-mix cap —
+# text-page flat backing at or under 40% of runtime — is read
+# from the asset_mix section of the same bound preflight record
+# D6 reads. Pre-cutoff entries are grandfathered: D15 does not
+# apply to them at all (E8's seal is never re-opened by it).
+D15_MACHINE_FROM = GOVERNANCE_CUTOFF
+D15_FLAT_CAP_PCT = 40.0
 # V1 journal binding (شورا decision, 2026-11-24; R3-(c)/R4-G/
 # R5-#1+#2): governed voice entries bind checks.tts_journal
 # {artifact, sha256} to the TTS adapter's machine-written
@@ -275,8 +283,11 @@ STILLS_PROBE_VERDICTS = ('match', 'mismatch')
 # (شورا decision, 2026-11-24): it binds governed entries only;
 # pre-cutoff entries keep D6 as an attestation (see
 # _d6_machine_errors and the attestation assembly in
-# stage_rule_errors).
-MACHINE_RULES = {'voice': ('V1',), 'scene_sample': ('D6', 'D13', 'D14'),
+# stage_rule_errors). D15 joined in the same build (owner
+# ruling, 2026-11-24): governed entries only, no attestation
+# form at any date (see _d15_machine_errors).
+MACHINE_RULES = {'voice': ('V1',),
+                 'scene_sample': ('D6', 'D13', 'D14', 'D15'),
                  'full_render': ('F7', 'F8')}
 # Attested hard rules per stage: every other hard rule of the stage.
 # This table mirrors docs/STAGE_RULES.md exactly; the episode-state
@@ -1210,6 +1221,65 @@ def _na_register_errors(stage, rule, item, entry, record_path=None):
     return out
 
 
+def _bound_preflight(entry, base, rule, no_binding_text):
+    """Resolve the preflight record bound into a scene_sample
+    entry — the binding D6 and D15 both read (the entry's
+    ``preflight`` {artifact, sha256}, or a ``preflight_record``
+    binding inside the scene-sample record's own JSON).
+
+    Returns (preflight, errors): the parsed record and no
+    errors, or None and the rule's BLOCKED errors — a missing
+    binding, an unresolvable or changed file, or unreadable
+    JSON all fail closed, worded for `rule`.
+    """
+    blocked = ["stage 'scene_sample' " + rule + " is BLOCKED: "]
+    binding = entry.get('preflight')
+    if not isinstance(binding, dict) and base is not None:
+        rel = entry.get('artifact')
+        if isinstance(rel, str) and rel.endswith('.json'):
+            try:
+                data = json.loads(_artifact_path(base, rel).read_text(
+                    encoding='utf-8'))
+            except (OSError, ValueError):
+                data = None
+            if isinstance(data, dict):
+                for key in ('preflight_record', 'preflight'):
+                    if isinstance(data.get(key), dict):
+                        binding = data[key]
+                        break
+    if not isinstance(binding, dict):
+        return None, [blocked[0] + no_binding_text]
+    ref = (binding.get('artifact') or binding.get('file')
+           or binding.get('ref'))
+    want = binding.get('sha256')
+    if not isinstance(ref, str) or not ref.strip() \
+            or not isinstance(want, str):
+        return None, [blocked[0] + 'the preflight binding must record '
+                      '{artifact, sha256} (docs/STAGE_RULES.md, '
+                      + rule + ')']
+    resolved = _resolve_triage(base, ref) if base is not None else None
+    if resolved is None:
+        return None, [blocked[0] + "the bound preflight record '" + ref +
+                      "' does not resolve to an existing file "
+                      '(docs/STAGE_RULES.md, ' + rule + ')']
+    if _digest(resolved.read_bytes()) != want:
+        return None, ["stage 'scene_sample' " + rule +
+                      ': the preflight record at ' + ref +
+                      ' has changed since it was bound (SHA-256 '
+                      'mismatch) (docs/STAGE_RULES.md, ' + rule + ')']
+    try:
+        preflight = json.loads(resolved.read_text(encoding='utf-8'))
+    except ValueError:
+        return None, [blocked[0] + 'the preflight record at ' + ref +
+                      ' is not readable JSON (docs/STAGE_RULES.md, '
+                      + rule + ')']
+    if not isinstance(preflight, dict):
+        return None, [blocked[0] + 'the preflight record at ' + ref +
+                      ' is not a JSON record (docs/STAGE_RULES.md, '
+                      + rule + ')']
+    return preflight, []
+
+
 def _d6_machine_errors(entry, base=None):
     """D6 as a machine rule (شورا decision, 2026-11-24; R5-#8).
 
@@ -1227,53 +1297,19 @@ def _d6_machine_errors(entry, base=None):
     """
     if not _is_governed(entry):
         return []
-    blocked = ["stage 'scene_sample' D6 is BLOCKED: "]
-    binding = entry.get('preflight')
-    if not isinstance(binding, dict) and base is not None:
-        _media, _file = None, None
-        rel = entry.get('artifact')
-        if isinstance(rel, str) and rel.endswith('.json'):
-            try:
-                data = json.loads(_artifact_path(base, rel).read_text(
-                    encoding='utf-8'))
-            except (OSError, ValueError):
-                data = None
-            if isinstance(data, dict):
-                for key in ('preflight_record', 'preflight'):
-                    if isinstance(data.get(key), dict):
-                        binding = data[key]
-                        break
-    if not isinstance(binding, dict):
-        return [blocked[0] + 'the stage entry binds no preflight '
-                'record, so no window-gate hold verdict exists to '
-                'read — D6 is a machine rule from 2026-11-24 and '
-                'cannot be attested (docs/STAGE_RULES.md, D6)']
-    ref = (binding.get('artifact') or binding.get('file')
-           or binding.get('ref'))
-    want = binding.get('sha256')
-    if not isinstance(ref, str) or not ref.strip() \
-            or not isinstance(want, str):
-        return [blocked[0] + 'the preflight binding must record '
-                '{artifact, sha256} (docs/STAGE_RULES.md, D6)']
-    resolved = _resolve_triage(base, ref) if base is not None else None
-    if resolved is None:
-        return [blocked[0] + "the bound preflight record '" + ref +
-                "' does not resolve to an existing file "
-                '(docs/STAGE_RULES.md, D6)']
-    if _digest(resolved.read_bytes()) != want:
-        return ["stage 'scene_sample' D6: the preflight record at " +
-                ref + ' has changed since it was bound (SHA-256 '
-                'mismatch) (docs/STAGE_RULES.md, D6)']
-    try:
-        preflight = json.loads(resolved.read_text(encoding='utf-8'))
-    except ValueError:
-        return [blocked[0] + 'the preflight record at ' + ref +
-                ' is not readable JSON (docs/STAGE_RULES.md, D6)']
-    gates = preflight.get('window_gates') \
-        if isinstance(preflight, dict) else None
+    preflight, errors = _bound_preflight(
+        entry, base, 'D6',
+        'the stage entry binds no preflight '
+        'record, so no window-gate hold verdict exists to '
+        'read — D6 is a machine rule from 2026-11-24 and '
+        'cannot be attested (docs/STAGE_RULES.md, D6)')
+    if errors:
+        return errors
+    gates = preflight.get('window_gates')
     if not isinstance(gates, dict) \
             or not isinstance(gates.get('text_hold'), dict):
-        return [blocked[0] + 'the bound preflight record carries '
+        return ["stage 'scene_sample' D6 is BLOCKED: "
+                'the bound preflight record carries '
                 'no window_gates.text_hold section — the hold '
                 'verdict cannot be read (docs/STAGE_RULES.md, D6)']
     hold = gates['text_hold']
@@ -1302,6 +1338,90 @@ def _d6_machine_errors(entry, base=None):
             ' — the tightest hold margin cannot be negative '
             '(docs/STAGE_RULES.md, D6)')
     return errors
+
+
+def _d15_waiver_errors(entry, record_path=None):
+    """Whether a valid register row waives D15 for this entry.
+
+    Returns [] when a waiver stands, else the reasons it does
+    not. A waiver stands the way the 'waived' attestation path
+    validates it (_waiver_errors): the row covers rule D15, is
+    unexpired on the entry's applicability date, carries a named
+    human owner (the register's structural validation refuses
+    an ownerless row), and — on the real register, when the
+    gate knows the record's path — names THIS episode's state
+    record, scoped to the scene_sample stage where the row is
+    stage-scoped. The entry may name its row in ``d15_waiver``
+    (or ``asset_mix_waiver``); otherwise any D15 row in the
+    register is tried — an era-bound story's waiver is a
+    register fact, not an attestation.
+    """
+    named = entry.get('d15_waiver') or entry.get('asset_mix_waiver')
+    if isinstance(named, str) and named.strip():
+        return _waiver_errors('scene_sample', 'D15',
+                              {'waiver': named}, entry,
+                              record_path=record_path)
+    by_id, errors = _load_register()
+    if errors:
+        return ['the exceptions register is defective: '
+                + '; '.join(errors)]
+    candidates = [rid for rid, row in by_id.items()
+                  if row.get('rule') == 'D15']
+    if not candidates:
+        return ['no row of the exceptions register covers D15']
+    reasons = []
+    for rid in sorted(candidates):
+        errs = _waiver_errors('scene_sample', 'D15',
+                              {'waiver': rid}, entry,
+                              record_path=record_path)
+        if not errs:
+            return []
+        reasons.extend(errs)
+    return reasons
+
+
+def _d15_machine_errors(entry, base=None, record_path=None):
+    """D15 as a machine rule (owner ruling, 2026-11-24; W2).
+
+    For governed scene_sample entries the asset mix is read
+    from the preflight record bound the same way as D6 (see
+    _bound_preflight): the record carries ``asset_mix`` with
+    ``text_flat_pct`` — the share of runtime a pool text page
+    spends as flat backing under a non-DocPage template
+    (tools/asset_mix.py). A missing binding or a missing mix
+    is BLOCKED — fail closed. text_flat_pct over the 40% cap
+    fails unless a valid exceptions-register row waives D15
+    for this episode (see _d15_waiver_errors) — the era-bound
+    story path. Grandfathered entries return [] here: D15
+    does not apply to them at all.
+    """
+    if not _is_governed(entry):
+        return []
+    preflight, errors = _bound_preflight(
+        entry, base, 'D15',
+        'the stage entry binds no preflight '
+        'record, so no asset mix exists to read — D15 is a '
+        'machine rule from 2026-11-24 and cannot be attested '
+        '(docs/STAGE_RULES.md, D15)')
+    if errors:
+        return errors
+    mix = preflight.get('asset_mix')
+    flat = mix.get('text_flat_pct') if isinstance(mix, dict) else None
+    if not isinstance(flat, (int, float)) or isinstance(flat, bool):
+        return ["stage 'scene_sample' D15 is BLOCKED: "
+                'the bound preflight record carries no asset_mix '
+                'text_flat_pct — the mix verdict cannot be read '
+                '(docs/STAGE_RULES.md, D15)']
+    if flat <= D15_FLAT_CAP_PCT:
+        return []
+    waiver = _d15_waiver_errors(entry, record_path=record_path)
+    if not waiver:
+        return []
+    return ["stage 'scene_sample' D15: text-page flat backing is "
+            + ('%g' % flat) + '% of runtime in the bound preflight '
+            'asset_mix, over the 40% cap, and no valid '
+            'exceptions-register row waives D15 for this episode: '
+            + '; '.join(waiver) + ' (docs/STAGE_RULES.md, D15)']
 
 
 def stage_rule_errors(record, stage, entry=None, base=None,
@@ -1389,6 +1509,10 @@ def stage_rule_errors(record, stage, entry=None, base=None,
         # so a scene_sample whose hold verdict fails blocks the
         # full_render record exactly like D13/D14.
         errors.extend(_d6_machine_errors(entry, base=base))
+        # D15 machine enforcement runs on the same path, so an
+        # over-cap mix blocks the full_render transition too.
+        errors.extend(_d15_machine_errors(
+            entry, base=base, record_path=record_path))
     full = list(ATTESTATION_RULES[stage])
     if stage == 'scene_sample' and not d6_machine:
         # Grandfathered entries keep D6 in the attestation set,

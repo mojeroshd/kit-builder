@@ -1346,6 +1346,192 @@ class D6Machine(EpisodeStateFixture):
                          self.errors(e))
 
 
+class D15Machine(EpisodeStateFixture):
+    """D15 machine rule (owner ruling, 2026-11-24; W2): governed
+    scene_sample entries read text_flat_pct from the bound
+    preflight record's asset_mix; over 40% fails unless a valid
+    exceptions-register row waives D15; grandfathered entries
+    are untouched by the rule."""
+
+    def setUp(self):
+        super().setUp()
+        (self.dir / 'stills-triage.md').write_text(
+            StillsReviewGate.TRIAGE_TEXT, encoding='utf-8')
+        (self.dir / 'stills-pack.json').write_text(
+            StillsReviewGate.PACK_TEXT, encoding='utf-8')
+        self.register = self.dir / 'exceptions-register.json'
+        self._old_env = os.environ.get(E.REGISTER_ENV)
+        os.environ[E.REGISTER_ENV] = str(self.register)
+        self.addCleanup(self._restore_env)
+        self.write_register([register_row('W-OTHER')])
+
+    def _restore_env(self):
+        if self._old_env is None:
+            os.environ.pop(E.REGISTER_ENV, None)
+        else:
+            os.environ[E.REGISTER_ENV] = self._old_env
+
+    def write_register(self, rows):
+        import json
+        self.register.write_text(
+            json.dumps({'version': 1, 'exceptions': rows}),
+            encoding='utf-8')
+
+    def write_preflight(self, flat='pass'):
+        import hashlib, json
+        data = {'window_gates': {'text_hold': {
+            'status': 'PASS', 'min_margin_s': 0.42,
+            'violations': []}}}
+        if flat == 'none':
+            pass
+        elif flat == 'pass':
+            data['asset_mix'] = {'text_flat_pct': 12.5,
+                                 'text_subject_pct': 4.0,
+                                 'total_seconds': 600.0}
+        else:
+            data['asset_mix'] = {'text_flat_pct': flat,
+                                 'text_subject_pct': 1.8,
+                                 'total_seconds': 616.77}
+        text = json.dumps(data)
+        (self.dir / 'preflight-record.json').write_text(
+            text, encoding='utf-8')
+        return {'artifact': 'preflight-record.json',
+                'sha256': hashlib.sha256(text.encode()).hexdigest()}
+
+    def entry(self, day='2026-11-25',
+              seal='2026-11-25T09:00:00+00:00', **kw):
+        import hashlib
+        atts = [a for a in attest('scene_sample') if a['rule'] != 'D6']
+        if day < '2026-11-24':
+            atts.insert(5, {'rule': 'D6', 'status': 'done'})
+        e = {'artifact': 'sample.mp4',
+             'sha256': hashlib.sha256(b'sample.mp4-bytes').hexdigest(),
+             'date': day, 'recorded_by': 'test', 'sealed_on': seal,
+             'attestations': atts,
+             'cold_review': {
+                 'file_sha256': hashlib.sha256(
+                     b'sample.mp4-bytes').hexdigest(),
+                 'routes': ['gemini-web'],
+                 'triage_ref': 'stills-triage.md',
+                 'triage_sha256': hashlib.sha256(
+                     StillsReviewGate.TRIAGE_TEXT.encode()).hexdigest()},
+             'stills_review': {
+                 'pack_ref': 'stills-pack.json',
+                 'pack_sha256': hashlib.sha256(
+                     StillsReviewGate.PACK_TEXT.encode()).hexdigest(),
+                 'routes': ['gemini-web'],
+                 'triage_ref': 'stills-triage.md',
+                 'triage_sha256': hashlib.sha256(
+                     StillsReviewGate.TRIAGE_TEXT.encode()).hexdigest(),
+                 'muted_probe': {
+                     'questions': 2,
+                     'results': [
+                         {'qid': 'Q-G5', 'verdict': 'match'},
+                         {'qid': 'Q-G4', 'verdict': 'mismatch',
+                          'note': 'triage note'}]}}}
+        e.update(kw)
+        return e
+
+    def errors(self, entry):
+        record = {'schema': E.SCHEMA, 'episode': 'fixture',
+                  'stage_rules': E.RULES_MARKER, 'stages': {}}
+        return E.stage_rule_errors(record, 'scene_sample', entry,
+                                   base=self.dir)
+
+    def test_governed_flat_41_without_waiver_fails(self):
+        e = self.entry(preflight=self.write_preflight(41.0))
+        errs = self.errors(e)
+        self.assertTrue(any('D15:' in x and '41%' in x
+                            for x in errs), errs)
+
+    def test_governed_flat_41_with_valid_register_row_passes(self):
+        self.write_register([
+            register_row('W-D15', rule='D15',
+                         path='fixture scene_sample record')])
+        e = self.entry(preflight=self.write_preflight(41.0))
+        self.assertFalse(any('D15' in x for x in self.errors(e)),
+                         self.errors(e))
+
+    def test_governed_flat_41_with_named_waiver_passes(self):
+        self.write_register([
+            register_row('W-D15', rule='D15',
+                         path='fixture scene_sample record')])
+        e = self.entry(preflight=self.write_preflight(41.0),
+                       d15_waiver='W-D15')
+        self.assertFalse(any('D15' in x for x in self.errors(e)),
+                         self.errors(e))
+
+    def test_governed_flat_41_with_expired_row_fails(self):
+        self.write_register([
+            register_row('W-D15OLD', rule='D15',
+                         path='fixture scene_sample record',
+                         expires='2026-11-01')])
+        e = self.entry(preflight=self.write_preflight(41.0),
+                       d15_waiver='W-D15OLD')
+        errs = self.errors(e)
+        self.assertTrue(any('D15:' in x for x in errs), errs)
+
+    def test_governed_flat_39_passes(self):
+        e = self.entry(preflight=self.write_preflight(39.0))
+        self.assertFalse(any('D15' in x for x in self.errors(e)),
+                         self.errors(e))
+
+    def test_governed_without_preflight_binding_blocked(self):
+        errs = self.errors(self.entry())
+        self.assertTrue(any('D15 is BLOCKED' in x for x in errs),
+                        errs)
+
+    def test_governed_preflight_without_asset_mix_blocked(self):
+        e = self.entry(preflight=self.write_preflight('none'))
+        errs = self.errors(e)
+        self.assertTrue(any('D15 is BLOCKED' in x
+                            and 'asset_mix' in x for x in errs), errs)
+
+    def test_pre_cutoff_flat_90_grandfathered(self):
+        e = self.entry(day='2026-11-23', seal='2026-11-23',
+                       preflight=self.write_preflight(90.0))
+        self.assertFalse(any('D15' in x for x in self.errors(e)),
+                         self.errors(e))
+
+    def test_e8_real_mix_fails_unwaivered_passes_waivered(self):
+        # The regression pair on E8's REAL mix: computed from
+        # the sealed packet shotlist+pool by tools/asset_mix.py
+        # and carried by a GOVERNED synthetic entry (E8's own
+        # sealed record is grandfathered and is not modified).
+        import importlib.util, json
+        spec = importlib.util.spec_from_file_location(
+            'asset_mix', ROOT / 'TOOLCHAIN/FROZEN_FORMAT_V1/tools'
+            / 'asset_mix.py')
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        packet = ROOT / 'docs/ledger/task/e8-panic-1792'
+        mix = mod.compute_mix(
+            json.loads((packet / 'shotlist.json').read_text()),
+            json.loads((packet / 'pool.json').read_text()))['asset_mix']
+        self.assertTrue(61.7 <= mix['text_flat_pct'] <= 67.7,
+                        mix['text_flat_pct'])
+        import hashlib
+        data = {'window_gates': {'text_hold': {
+                    'status': 'PASS', 'min_margin_s': 0.42,
+                    'violations': []}},
+                'asset_mix': mix}
+        text = json.dumps(data)
+        (self.dir / 'preflight-record.json').write_text(
+            text, encoding='utf-8')
+        binding = {'artifact': 'preflight-record.json',
+                   'sha256': hashlib.sha256(
+                       text.encode()).hexdigest()}
+        errs = self.errors(self.entry(preflight=binding))
+        self.assertTrue(any('D15:' in x for x in errs), errs)
+        self.write_register([
+            register_row('W-D15', rule='D15',
+                         path='fixture scene_sample record')])
+        self.assertFalse(
+            any('D15' in x
+                for x in self.errors(self.entry(preflight=binding))),
+            self.errors(self.entry(preflight=binding)))
+
+
 class X5Repair(EpisodeStateFixture):
     """X5 repair (R5-#7/#28): real quotation parsing and a
     case-insensitive corpus. The E8 false positives were
@@ -1824,6 +2010,12 @@ class EnforcementDrift(unittest.TestCase):
         # D6: governed scene_sample with no preflight binding.
         fired[('scene_sample', 'D6')] = any(
             'D6 is BLOCKED' in x for x in errs(
+                'scene_sample',
+                entry('scene_sample', 'sample.mp4', '2026-11-25',
+                      '2026-11-25T09:00:00+00:00')))
+        # D15: the same governed entry, no preflight binding.
+        fired[('scene_sample', 'D15')] = any(
+            'D15 is BLOCKED' in x for x in errs(
                 'scene_sample',
                 entry('scene_sample', 'sample.mp4', '2026-11-25',
                       '2026-11-25T09:00:00+00:00')))
