@@ -738,6 +738,9 @@ def main() -> int:
     # ---- per-shot template / asset / text checks ----
     used_assets = {}
     endcards = 0
+    prev_doc = None  # (shot_id, effective camera move) when the
+    # previous shot in the list was a DocPage — the adjacency rule
+    # below compares against it.
     for idx, s in enumerate(shots):
         sid = s.get("shot_id")
         tpl = s.get("template")
@@ -746,6 +749,23 @@ def main() -> int:
             continue
         dur = s["duration_s"]
         props = s.get("props") or {}
+        # DocPage camera-move adjacency (post-E8 fix build; owner
+        # amendment 2026-11-24): two ADJACENT document shots may
+        # not declare the same camera move — back-to-back sameness
+        # is what tired the eye in E7/E8, where every page only
+        # pushed in. An undeclared camera_move IS a push-in (the
+        # library default), so two undeclared neighbours fail too.
+        # Any non-DocPage shot between two pages breaks adjacency.
+        if tpl == "DocPage":
+            move = props.get("camera_move") or "push-in"
+            if prev_doc is not None and prev_doc[1] == move:
+                v.add(f"{sid}: DocPage camera move '{move}' repeats the adjacent "
+                      f"previous document shot {prev_doc[0]} — consecutive document "
+                      f"shots must vary the camera move (owner amendment 2026-11-24; "
+                      f"docs/DECISIONS.md)")
+            prev_doc = (sid, move)
+        else:
+            prev_doc = None
         # Stability build: the template contract (required
         # fields / props / focal) is checked for every shot.
         check_contract_fields(v, s, sid, tpl, props, contracts)
