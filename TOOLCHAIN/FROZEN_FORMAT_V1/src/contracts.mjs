@@ -227,5 +227,5 @@ export const CONTRACTS = {
    ]
   }
  },
- "version": "2.3"
+ "version": "2.4"
 };
