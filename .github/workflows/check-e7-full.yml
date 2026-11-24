@@ -7,14 +7,16 @@ name: check-e7-full
 # moves its inputs onto an unmetered runner. Scratch — drop at merge.
 
 on:
-  workflow_dispatch:
-    inputs:
-      segments_tag:
-        description: "prerelease tag holding render-segments-e7-full.zip"
-        required: true
-      segments_sha256:
-        description: "expected SHA-256 of render-segments-e7-full.zip"
-        required: true
+  # workflow_dispatch cannot resolve a workflow that exists only on a
+  # non-default branch (API 404), so this one-off fires on push to the
+  # task branch instead; the package coordinates are fixed env values.
+  push:
+    branches: [task/e7-full-render]
+    paths: [".github/workflows/check-e7-full.yml"]
+
+env:
+  SEGMENTS_TAG: render-segments-e7-full-20261124
+  SEGMENTS_SHA256: e228b5f4ed874b3503e6dc9e96c31a682bd2b8b96b1aae7d84795d2ce9d0fbc8
 
 permissions:
   contents: read
@@ -31,11 +33,10 @@ jobs:
       - name: Download segments package
         env:
           GH_TOKEN: ${{ github.token }}
-          SEGMENTS_TAG: ${{ inputs.segments_tag }}
         run: gh release download "$SEGMENTS_TAG" --pattern 'render-segments-e7-full.zip' --dir dl
       - name: Verify segments hash
         env:
-          EXPECTED_SHA256: ${{ inputs.segments_sha256 }}
+          EXPECTED_SHA256: ${{ env.SEGMENTS_SHA256 }}
         run: |
           actual="$(sha256sum dl/render-segments-e7-full.zip | cut -d' ' -f1)"
           if [ "$actual" != "$EXPECTED_SHA256" ]; then
