@@ -1,0 +1,34 @@
+{
+  "episode": "e8-panic-1792",
+  "schema": "timeledger.episode-state.v1",
+  "stage_rules": "stage-rules.v1",
+  "stages": {
+    "topic": {
+      "artifact": "00_PLAN.md",
+      "attestations": [
+        {
+          "rule": "T1",
+          "status": "done"
+        },
+        {
+          "rule": "T2",
+          "status": "done"
+        },
+        {
+          "rule": "T3",
+          "status": "done"
+        },
+        {
+          "rule": "T4",
+          "status": "done"
+        }
+      ],
+      "date": "2026-11-24",
+      "prev_digest": null,
+      "recorded_by": "e8-text-agent",
+      "sealed_on": "2026-11-24",
+      "sha256": "36d801a8d32add0197060c79b5de5302f4de441b40dba67a4e6c340aeedbd347"
+    }
+  },
+  "state_sha256": "c9640d3838af87b0e5693b003682e8a057c7233970f5ccf11030748ea4f04ec9"
+}
