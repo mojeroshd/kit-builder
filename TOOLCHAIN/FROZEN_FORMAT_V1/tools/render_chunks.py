@@ -150,7 +150,50 @@ def parse_outcomes(data):
     a bare list of outcome objects, or an object carrying the
     list under outcomes / checks / lines / results. Each entry
     names its check (check_id / check / id), its section and its
-    outcome (outcome / status / result)."""
+    outcome (outcome / status / result).
+
+    The producer's own shape (check_render post-E8 fix build) is
+    a summary object: {overall, exit_code, sections{A..I:
+    {outcome, fail, adjudicated}}, adjudicated[{check_id, line,
+    register_id, reason}], failures[{check_id, line}], notes[]}.
+    It expands to one entry per failure (FAIL) and per
+    adjudicated line (ADJUDICATED), plus one entry per section
+    whose outcome is BLOCKED or ERROR without a failure line
+    (a missing segment video, a checker malfunction) so the
+    join's blocking logic sees exactly what the checker
+    decided — no more, no less."""
+    if isinstance(data, dict) and isinstance(data.get("sections"), dict) \
+            and (isinstance(data.get("failures"), list)
+                 or isinstance(data.get("adjudicated"), list)):
+        entries = []
+        for item in data.get("failures") or []:
+            if isinstance(item, dict):
+                entries.append(_outcome_entry(item, "FAIL", len(entries)))
+        for item in data.get("adjudicated") or []:
+            if isinstance(item, dict):
+                entries.append(_outcome_entry(
+                    item, "ADJUDICATED", len(entries)))
+        for section, sec in data["sections"].items():
+            if not isinstance(sec, dict):
+                continue
+            outcome = normalize_outcome(sec.get("outcome"))
+            if outcome in ("BLOCKED", "ERROR") and not any(
+                    e["section"] == str(section)
+                    and e["outcome"] == outcome for e in entries):
+                entries.append({
+                    "gate": "check_render",
+                    "check_id": f"{section}:run",
+                    "section": str(section), "outcome": outcome,
+                    "detail": "section outcome reported by "
+                              "check_render (see its output)"})
+        if normalize_outcome(data.get("overall")) == "ERROR" \
+                and not any(e["outcome"] == "ERROR" for e in entries):
+            entries.append({
+                "gate": "check_render", "check_id": "run",
+                "section": "", "outcome": "ERROR",
+                "detail": str(data.get("error")
+                              or "check_render reported ERROR")})
+        return entries
     if isinstance(data, dict):
         for key in ("outcomes", "checks", "lines", "results"):
             if isinstance(data.get(key), list):
@@ -164,18 +207,31 @@ def parse_outcomes(data):
     for i, item in enumerate(data):
         if not isinstance(item, dict):
             continue
-        entries.append({
-            "gate": "check_render",
-            "check_id": str(item.get("check_id") or item.get("check")
-                            or item.get("id") or f"line-{i + 1}"),
-            "section": str(item.get("section") or ""),
-            "outcome": normalize_outcome(item.get("outcome")
-                                         or item.get("status")
-                                         or item.get("result")),
-            "detail": str(item.get("detail") or item.get("message")
-                          or item.get("line") or ""),
-        })
+        entries.append(_outcome_entry(item, None, i))
     return entries
+
+
+def _outcome_entry(item, default_outcome, i):
+    check_id = str(item.get("check_id") or item.get("check")
+                   or item.get("id") or f"line-{i + 1}")
+    section = str(item.get("section") or "")
+    if not section and ":" in check_id:
+        # The producer's check_id is <section>:<shot>:<metric>.
+        section = check_id.split(":", 1)[0]
+    detail = str(item.get("detail") or item.get("message")
+                 or item.get("line") or "")
+    if item.get("register_id"):
+        detail = (detail + f" (register: {item['register_id']})").strip()
+    return {
+        "gate": "check_render",
+        "check_id": check_id,
+        "section": section,
+        "outcome": normalize_outcome(item.get("outcome")
+                                     or item.get("status")
+                                     or item.get("result")
+                                     or default_outcome),
+        "detail": detail,
+    }
 
 
 def load_outcomes_file(path):
