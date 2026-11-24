@@ -2005,3 +2005,41 @@ render.yml needs no change (its gate step calls
 render_chunks.py in --join-only mechanics mode, which the
 refusal deliberately leaves usable; packaging — the gated
 step — happens locally with the preflight record).
+
+## 2026-11-24 — boxes.dev render capacity: manual checkpoint bypass adopted
+
+The channel holds three paid boxes.dev Pro accounts
+(aisoltankhanan@gmail.com, malemanedonya@gmail.com,
+baharkhan88880@gmail.com; 300 box-hours/month each). The
+vendor's automated project setup (`dvb agent-init run`)
+stalls platform-wide at phase `remote_setup_running`, and
+`devboxes create` then fails with `restore_failed` —
+"Verified snapshot is unavailable for the latest project
+snapshot" — reproduced identically on all three accounts;
+a bug report was filed with the vendor on 2026-11-23.
+
+Adopted route: bypass the stalled automation with the
+vendor's own documented manual step. `dvb checkpoint
+<project-alias>` captures the Template box snapshot; after
+a short verification window (~2 minutes — an immediate
+create still fails with the same error), `devboxes create`
+succeeds. All three projects (boxes-render-proj,
+boxes-render-proj2, boxes-render-proj3) were brought up
+this way on 2026-11-24 and their boxes verified (4 vCPU /
+~7 GB RAM / 100 GB disk, Node v22.23.5, ffmpeg 6.1.1,
+libEGL.so.1 present); account 2's box additionally passed
+a full render test on the proven E1 inputs (one 900-frame
+chunk in 59.2 s at concurrency 2; two parallel chunks
+frame-verified 900+900).
+
+Standing rules for box use: files enter a box by chunked
+`dvb exec --stdin` (`dvb cp` does not work from this
+sandbox) with a remote sha256 check before use; renders
+launch detached and are verified by decoded frame count,
+never by a held connection; boxes are slept when idle
+(sleeping is free, files persist). Account switching is
+`dvb logout` plus a fresh `dvb setup` sign-in — the CLI
+has no switch command. Boxes are overflow/parallel render
+capacity beside the proven GitHub Actions route, not a
+replacement — GitHub stays the main route. Lesson L386
+records the route at executable granularity.
