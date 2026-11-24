@@ -5,7 +5,8 @@ Usage:
   episode_state.py record STATE STAGE ARTIFACT --by WHO [--date YYYY-MM-DD]
       [--synthesis-requests N] [--repair-requests N] [--repair-log REF]
       [--attestations FILE] [--cold-review FILE] [--stills-review FILE]
-      [--byte-source FILE] [--evidence FILE]
+      [--byte-source FILE] [--evidence FILE] [--preflight FILE]
+      [--backfill-register ROW]
   episode_state.py verify STATE TRANSITION   (text_lock|voice|full_render|final_package)
   episode_state.py check STATE STAGE         (any stage; hard rules, docs/STAGE_RULES.md)
   episode_state.py status STATE
@@ -40,7 +41,14 @@ muted-viewer probe carrying one reading per key-frame question.
 takes a JSON file {repo, tag, asset} naming where the sealed
 bytes of a git-external artifact live; --evidence takes a JSON
 file {name: packet-relative path, ..., reviewer: NAME} binding a
-text_lock entry's evidence files by hash. Legacy records without
+text_lock entry's evidence files by hash. --preflight takes the
+path of the still-preflight record: the scene_sample entry binds
+it as {artifact, sha256} and the D6/D15 machine rules read the
+window-gate results and the asset mix from it (post-E8 fix
+build). --backfill-register takes the id of an exceptions-
+register row recording a backfilled declared date (declared date
+more than 24 hours before the first seal; شورا decision,
+2026-11-24). Legacy records without
 the stage-rules marker are grandfathered and record as before.
 """
 import argparse
@@ -70,6 +78,8 @@ def main(argv=None):
     r.add_argument('--stills-review')
     r.add_argument('--byte-source')
     r.add_argument('--evidence')
+    r.add_argument('--preflight')
+    r.add_argument('--backfill-register')
     v = sub.add_parser('verify')
     v.add_argument('state')
     v.add_argument('transition', choices=E.TRANSITIONS)
@@ -113,7 +123,9 @@ def main(argv=None):
                                  checks=checks, attestations=attestations,
                                  cold_review=cold_review,
                                  stills_review=stills_review,
-                                 byte_source=byte_source, evidence=evidence)
+                                 byte_source=byte_source, evidence=evidence,
+                                 preflight=a.preflight,
+                                 backfill_register=a.backfill_register)
             print('Recorded stage ' + a.stage + ': ' + rec['stages'][a.stage]['sha256'])
         elif a.cmd == 'verify':
             prev = E.verify_previous(a.state, a.transition)
