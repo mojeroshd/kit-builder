@@ -109,7 +109,50 @@
       "recorded_by": "Agent (E9 production run)",
       "sealed_on": "2026-11-24T12:00:00+00:00",
       "sha256": "6460b7661a9bf0d54201ea7e36df1718934396fbe5da835c8e4131f0de9fd4d0"
+    },
+    "voice": {
+      "artifact": "voice.md",
+      "attestations": [
+        {
+          "rule": "V2",
+          "status": "done"
+        },
+        {
+          "rule": "V3",
+          "status": "done"
+        },
+        {
+          "rule": "V4",
+          "status": "done"
+        },
+        {
+          "rule": "V5",
+          "status": "done"
+        },
+        {
+          "rule": "V6",
+          "status": "done"
+        },
+        {
+          "rule": "V7",
+          "status": "done"
+        }
+      ],
+      "checks": {
+        "repair_log": "voice.md",
+        "repair_requests": 1,
+        "synthesis_requests": 5,
+        "tts_journal": {
+          "artifact": "tts-journal.jsonl",
+          "sha256": "9739ec2256843d2e32227a69d144a831eefb58413bebecece41efb2fce01e788"
+        }
+      },
+      "date": "2026-11-24",
+      "prev_digest": "11b17572df17185cb79248e1ccb42f18c82a2088b928b3ef8abf935850cce5d8",
+      "recorded_by": "Agent (E9 production run)",
+      "sealed_on": "2026-11-24T12:00:00+00:00",
+      "sha256": "a89786fb907b8622a15734bd8ddc60625c2ef972dca2370549ebdd61b715332f"
     }
   },
-  "state_sha256": "b2b0ef3e25a4fa70ce760531eba864fcc4c0885111187c9dcb11f0343724981f"
+  "state_sha256": "2678359c6e120c1709bdcdec79b035b345e8602edd1f95faede43e0c0681d65f"
 }

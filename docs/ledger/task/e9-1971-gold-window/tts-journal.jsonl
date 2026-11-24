@@ -1,0 +1,6 @@
+{"ts": "2026-11-24T19:41:39Z", "part": 1, "take": "main", "key": "A", "status": "OK", "bytes": 5318428, "sha256": "e82cc17588009f409d022457c826f00b85eabce2dad1c8896448f9a2daebdcb4"}
+{"ts": "2026-11-24T19:42:16Z", "part": 2, "take": "main", "key": "A", "status": "OK", "bytes": 6370588, "sha256": "51dabfc8909030ad5ca76de1aa2217cea3a56b6d6e33d9951f32027b7cdd5a15"}
+{"ts": "2026-11-24T19:42:54Z", "part": 3, "take": "main", "key": "A", "status": "OK", "bytes": 7397788, "sha256": "eaf1c14719acf517ee429f2ac9c1d28d529d0533b0ace929a6e141501044dc79"}
+{"ts": "2026-11-24T19:43:17Z", "part": 4, "take": "main", "key": "A", "status": "OK", "bytes": 3836188, "sha256": "6dd75b06750c1ec8d52dad1715a97b29a83f9bf171e9d05954c5818cdca85a43"}
+{"ts": "2026-11-24T19:43:41Z", "part": 5, "take": "main", "key": "A", "status": "OK", "bytes": 4206748, "sha256": "f6d7f497420c9236f64bdc33c436bff85f186970a6644421d624e183a5a78ac5"}
+{"ts": "2026-11-24T19:45:58Z", "part": 3, "take": "repair1", "key": "A", "status": "OK", "bytes": 7470748, "sha256": "c53bd5909a85e53017107586c34dfff0ed7cf5ebca27b5fd11e7a868fddd5186"}
