@@ -136,12 +136,39 @@ verify time: every verbatim quotation in the narration must
 appear in the packet's source-side corpus (sources/, transcripts/,
 source-map.md, the claim ledger, the research brief — never the
 review sheet or the comparison, which quote the script itself).
+
+Date governance (شورا decision, 2026-11-24; audit rounds 5–8,
+R5-#12/#29): rule applicability keys to an entry's FIRST seal —
+the moment the entry was first recorded. Entries sealed by the
+current tooling store ``sealed_on`` as a full UTC timestamp at
+first recording; re-recording a stage preserves the original
+value, so a re-seal never moves an entry's governance date. The
+declared ``date`` is a data field checked against the seal: a
+declared date more than 24 hours earlier than the first seal is
+refused at record and verify time unless the entry names an
+exceptions-register row recording the backfill
+(``backfill_register``). Where the record lives in a git
+repository, the claimed seal is cross-checked against the commit
+time that introduced it (pickaxe on the seal string); a
+disagreement over 24 hours fails loudly. Where git is
+unavailable, or the seal never entered git history (an
+uncommitted or exported packet), the cross-check is skipped
+silently — the gate also runs on exported packets with no .git.
+Grandfathering: entries first sealed before the governance
+cutoff (every E1–E8 entry; their seals are date-only, written by
+the pre-governance tooling) keep the practice of their declared
+date — applicability for them is keyed to ``date`` exactly as
+before, so no sealed record changes meaning. The new-governance
+checks (the na restriction, the D6 machine rule, the V1 journal
+binding, the backfill refusal) bind only entries governed by a
+first seal on or after the cutoff under the current tooling.
 """
 import re
 import hashlib
 import json
 import os
-from datetime import date
+import subprocess
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 SCHEMA = 'timeledger.episode-state.v1'
@@ -187,6 +214,41 @@ MACHINE_RULE_EFFECTIVE_DATES = {('voice', 'V1'): '2026-11-21'}
 # examples of the old practice.
 NA_FORBIDDEN_RULES = frozenset({'D6', 'D12'})
 NA_FORBIDDEN_FROM = '2026-11-23'
+# Date governance (شورا decision, 2026-11-24): applicability of
+# the post-E8 rules keys to an entry's FIRST seal. Entries first
+# sealed before this date (all of E1–E8) are grandfathered under
+# the practice of their declared date. A date-only sealed_on at
+# exactly the cutoff is a legacy seal (written by the
+# pre-governance tooling on its last day) and is grandfathered
+# too; a full-timestamp seal at the cutoff is governed.
+GOVERNANCE_CUTOFF = '2026-11-24'
+# A declared date more than this far before the first seal is a
+# backfill and needs a register row (شورا decision, 2026-11-24).
+BACKFILL_TOLERANCE = timedelta(hours=24)
+# The na restriction (شورا decision, 2026-11-24; R5-#6): for
+# governed entries, 'na' is invalid for rules whose subject
+# cannot be inapplicable — X1–X6 and P1–P7, the non-exemptible
+# list whose source of truth is docs/STAGE_RULES.md (the
+# enforcement notes name exactly these ranges; the drift test in
+# scripts/test_episode_state.py parses that text and fails if
+# this inventory drifts from it). For every other attestation
+# rule, a governed 'na' must name an exceptions-register row in
+# the attestation's 'register' field, like a waiver.
+NA_NEVER_RULES = frozenset(
+    {'X1', 'X2', 'X3', 'X4', 'X5', 'X6',
+     'P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7'})
+# D6 machine rule (شورا decision, 2026-11-24; R5-#8): from the
+# governance cutoff, D6 leaves the scene_sample attestation set
+# and is read from the preflight window-gate results bound into
+# the stage record's artifact chain. Pre-cutoff entries keep D6
+# as an attestation (the D12-na grandfather pattern).
+D6_MACHINE_FROM = GOVERNANCE_CUTOFF
+# V1 journal binding (شورا decision, 2026-11-24; R3-(c)/R4-G/
+# R5-#1+#2): governed voice entries bind checks.tts_journal
+# {artifact, sha256} to the TTS adapter's machine-written
+# journal (tts-journal.jsonl) and the gate validates the
+# journal's contents against the recorded counts.
+TTS_JOURNAL_FROM = GOVERNANCE_CUTOFF
 # Text-lock entries dated on or after this date must bind their
 # evidence files (review sheet + claim ledger) by hash.
 EVIDENCE_FROM = '2026-11-23'
@@ -425,6 +487,187 @@ def _parse_date(value):
         return None
 
 
+def _first_seal(entry):
+    """An entry's first-seal moment, or None.
+
+    Returns (moment, is_timestamp): ``sealed_on`` written by the
+    current tooling is a full UTC timestamp; legacy seals are
+    date-only and read as midnight at the start of that date.
+    An unparseable seal yields (None, False) — callers fail
+    closed where the seal governs.
+    """
+    raw = entry.get('sealed_on') if isinstance(entry, dict) else None
+    if not isinstance(raw, str) or not raw.strip():
+        return None, False
+    text = raw.strip()
+    try:
+        moment = datetime.fromisoformat(text.replace('Z', '+00:00'))
+    except ValueError:
+        return None, False
+    if moment.tzinfo is None:
+        moment = moment.replace(tzinfo=timezone.utc)
+    return moment, ('T' in text)
+
+
+def _applicability_date(entry):
+    """The date rule applicability keys to for `entry`.
+
+    Governed entries (first seal on/after GOVERNANCE_CUTOFF
+    under the current tooling) key to their first seal;
+    grandfathered entries keep the practice of their declared
+    date, falling back to the seal date when no declared date
+    parses (شورا decision, 2026-11-24).
+    """
+    moment, is_timestamp = _first_seal(entry)
+    if moment is not None and _is_governed(entry):
+        return moment.date()
+    declared = _parse_date(entry.get('date'))
+    if declared is not None:
+        return declared
+    return moment.date() if moment is not None else None
+
+
+def _is_governed(entry):
+    """Whether the post-E8 governance rules bind `entry`.
+
+    True when the entry's first seal is on/after
+    GOVERNANCE_CUTOFF under the current tooling (a full
+    timestamp), or the seal/declared date is after the cutoff.
+    A date-only seal exactly at the cutoff is a legacy seal and
+    is grandfathered; an entry with no parseable seal and no
+    declared date cannot prove it predates governance, so it is
+    governed (fail closed).
+    """
+    moment, is_timestamp = _first_seal(entry)
+    cutoff = _parse_date(GOVERNANCE_CUTOFF)
+    if moment is not None:
+        if moment.date() > cutoff:
+            return True
+        if moment.date() == cutoff:
+            return is_timestamp
+        return False
+    declared = _parse_date(entry.get('date'))
+    if declared is not None:
+        return declared > cutoff
+    return True
+
+
+def _backfill_errors(stage, entry, record_path=None):
+    """The declared-date-vs-first-seal check (governed entries).
+
+    A declared date more than 24 hours earlier than the first
+    seal is a backfill: refused unless the entry names an
+    exceptions-register row recording it in
+    ``backfill_register`` (the row must exist and be unexpired
+    on the seal date). Grandfathered entries are untouched.
+    """
+    if not _is_governed(entry):
+        return []
+    moment, _ts = _first_seal(entry)
+    declared = _parse_date(entry.get('date'))
+    if moment is None or declared is None:
+        return []
+    declared_moment = datetime(declared.year, declared.month,
+                               declared.day, tzinfo=timezone.utc)
+    if moment - declared_moment <= BACKFILL_TOLERANCE:
+        return []
+    wid = entry.get('backfill_register')
+    label = ("stage '" + stage + "' date " + str(entry.get('date')) +
+             ' is more than 24 hours earlier than its first seal ' +
+             str(entry.get('sealed_on')) + ' — a backfilled date is '
+             'refused unless a row of the exceptions register '
+             'records the backfill (شورا decision, 2026-11-24)')
+    if not isinstance(wid, str) or not wid.strip():
+        return [label + "; the entry names no row in "
+                "'backfill_register'"]
+    by_id, errors = _load_register()
+    if errors:
+        return [label + '; the exceptions register is defective: ' +
+                '; '.join(errors)]
+    row = by_id.get(wid)
+    if row is None:
+        return [label + '; register row ' + wid +
+                ' does not exist in the exceptions register']
+    expires = _parse_date(row.get('expires'))
+    if expires is not None and expires < moment.date():
+        return [label + '; register row ' + wid + ' expired ' +
+                str(row.get('expires')) + ', before the first seal']
+    return []
+
+
+_GIT_SEAL_CACHE = {}
+
+
+def _git_seal_errors(record, record_path):
+    """Cross-check claimed first seals against git commit times.
+
+    For each distinct full-timestamp seal in the record, a
+    pickaxe search finds the commit that introduced that exact
+    seal string; a commit time disagreeing with the claim by
+    more than 24 hours fails loudly. Skipped silently (returns
+    []) when git is unavailable, the record is not in a work
+    tree, or the seal never entered git history — the gate also
+    runs on exported packets with no .git, and an uncommitted
+    record has no git clock to check against yet.
+    """
+    if record_path is None:
+        return []
+    key = str(record_path)
+    if key in _GIT_SEAL_CACHE:
+        return list(_GIT_SEAL_CACHE[key])
+    errors = []
+    try:
+        base = Path(record_path).resolve().parent
+        top = subprocess.run(
+            ['git', '-C', str(base), 'rev-parse', '--show-toplevel'],
+            capture_output=True, text=True, timeout=30)
+        if top.returncode != 0:
+            _GIT_SEAL_CACHE[key] = []
+            return []
+        seals = {}
+        stages = record.get('stages', {})
+        if isinstance(stages, dict):
+            for stage, entry in stages.items():
+                if isinstance(entry, dict):
+                    moment, is_ts = _first_seal(entry)
+                    if moment is not None and is_ts:
+                        seals.setdefault(entry['sealed_on'], (stage, moment))
+        for raw, (stage, moment) in sorted(seals.items()):
+            found = subprocess.run(
+                ['git', '-C', str(base), 'log', '--format=%cI', '-S', raw,
+                 '--', key],
+                capture_output=True, text=True, timeout=30)
+            if found.returncode != 0 or not found.stdout.strip():
+                continue
+            stamps = []
+            for line in found.stdout.splitlines():
+                try:
+                    stamps.append(datetime.fromisoformat(
+                        line.strip().replace('Z', '+00:00')))
+                except ValueError:
+                    continue
+            if not stamps:
+                continue
+            # The introducing commit is the OLDEST commit whose
+            # diff contains the seal string.
+            introduced = min(stamps)
+            if introduced.tzinfo is None:
+                introduced = introduced.replace(tzinfo=timezone.utc)
+            if abs(introduced - moment) > BACKFILL_TOLERANCE:
+                errors.append(
+                    "stage '" + stage + "' first seal " + raw +
+                    ' disagrees with the record\'s git history: the '
+                    'commit that introduced it is dated ' +
+                    introduced.isoformat() + ' — the ledger is the '
+                    'clock, and a seal more than 24 hours from its '
+                    'commit time is not a seal (شورا decision, '
+                    '2026-11-24)')
+    except (OSError, subprocess.SubprocessError):
+        errors = []
+    _GIT_SEAL_CACHE[key] = list(errors)
+    return errors
+
+
 def _register_path():
     override = os.environ.get(REGISTER_ENV)
     if override:
@@ -550,7 +793,7 @@ def _waiver_errors(stage, rule, item, entry, record_path=None):
                 wid + ', whose register row names ' + row_path +
                 ', not this record (' + str(relpath) +
                 ') — a waiver stands only on its own record')
-    entry_date = _parse_date(entry.get('date'))
+    entry_date = _applicability_date(entry)
     if entry_date is None:
         out.append("stage '" + stage + "' attestation " + rule + ' claims waiver ' +
                    wid + ' but the stage entry carries no parseable date' +
@@ -600,7 +843,7 @@ def _cold_review_errors(stage, entry, base=None):
     applies (fail closed).
     """
     rule = COLD_REVIEW_RULES[stage]
-    entry_date = _parse_date(entry.get('date'))
+    entry_date = _applicability_date(entry)
     if (entry_date is not None
             and entry_date < _parse_date(COLD_REVIEW_CUTOFF)):
         return []
@@ -687,7 +930,7 @@ def _stills_review_errors(stage, entry, base=None):
     cannot prove it predates the gate, so the gate applies.
     """
     rule = STILLS_REVIEW_RULES[stage]
-    entry_date = _parse_date(entry.get('date'))
+    entry_date = _applicability_date(entry)
     if (entry_date is not None
             and entry_date < _parse_date(STILLS_REVIEW_CUTOFF)):
         return []
@@ -857,8 +1100,9 @@ def stage_rule_errors(record, stage, entry=None, base=None,
     if not entry:
         return []
     errors = []
+    errors.extend(_backfill_errors(stage, entry, record_path=record_path))
     if stage == 'voice' and _machine_rule_binds(
-            'voice', 'V1', _parse_date(entry.get('date'))):
+            'voice', 'V1', _applicability_date(entry)):
         checks = entry.get('checks')
         if not isinstance(checks, dict):
             checks = {}
@@ -894,7 +1138,7 @@ def stage_rule_errors(record, stage, entry=None, base=None,
     if stage in STILLS_REVIEW_STAGES:
         errors.extend(_stills_review_errors(stage, entry, base=base))
     full = ATTESTATION_RULES[stage]
-    entry_date = _parse_date(entry.get('date'))
+    entry_date = _applicability_date(entry)
     want = [rule for rule in full
             if _rule_binds(stage, rule, entry_date)]
     got = entry.get('attestations')
@@ -953,7 +1197,7 @@ def _evidence_errors(base, stage, entry):
     """
     if stage != 'text_lock':
         return []
-    entry_date = _parse_date(entry.get('date'))
+    entry_date = _applicability_date(entry)
     if (entry_date is not None
             and entry_date < _parse_date(EVIDENCE_FROM)):
         return []
@@ -1061,6 +1305,7 @@ def verify_stage(path, stage):
                                record_path=path)
     errors.extend(_chain_errors(record))
     errors.extend(_date_errors(record))
+    errors.extend(_git_seal_errors(record, path))
     errors.extend(_evidence_errors(base, stage, entry))
     if stage == 'text_lock':
         errors.extend(_quote_errors(base, entry))
@@ -1145,12 +1390,18 @@ def verify_previous(path, transition):
         raise ValueError(
             "Stage gate: cannot run " + transition + ' - ' +
             '; '.join(dates))
+    seals = _git_seal_errors(record, path)
+    if seals:
+        raise ValueError(
+            "Stage gate: cannot run " + transition + ' - ' +
+            '; '.join(seals))
     return prev
 
 
 def record_stage(path, stage, artifact, recorded_by, on=None,
                  checks=None, attestations=None, cold_review=None,
-                 stills_review=None, byte_source=None, evidence=None):
+                 stills_review=None, byte_source=None, evidence=None,
+                 backfill_register=None):
     if stage not in STAGES:
         raise ValueError('Unknown episode stage: ' + str(stage))
     path = Path(path)
@@ -1197,14 +1448,39 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
         # New-format data on a legacy record opts that record into the
         # stage-rules system from this stage on (explicit, recorded here).
         record['stage_rules'] = RULES_MARKER
+    # First-seal governance (شورا decision, 2026-11-24): the
+    # first seal is a full UTC timestamp, stored immutably at
+    # first recording; re-recording a stage preserves the
+    # original seal, so applicability never moves on a re-seal.
+    existing_entry = record.get('stages', {}).get(stage)
+    if isinstance(existing_entry, dict) \
+            and isinstance(existing_entry.get('sealed_on'), str) \
+            and existing_entry['sealed_on'].strip():
+        first_seal = existing_entry['sealed_on']
+    elif parsed is not None:
+        # A record made with an explicit production date claims
+        # that date as its seal (midday UTC, so a same-day or
+        # next-morning commit stays inside the 24-hour tolerance).
+        # The claim is not trusted on its own: the git cross-check
+        # at verify time compares it against the commit that
+        # introduced it and fails loudly on disagreement.
+        first_seal = entry_date + 'T12:00:00+00:00'
+    else:
+        first_seal = datetime.now(timezone.utc).isoformat(
+            timespec='seconds')
     entry = {
         'artifact': artifact,
         'sha256': _digest(art.read_bytes()),
         'date': entry_date,
         'recorded_by': recorded_by,
-        'sealed_on': date.today().isoformat(),
+        'sealed_on': first_seal,
         'prev_digest': (_entry_digest(prev_entry)
                         if prev_entry is not None else None)}
+    if backfill_register is not None:
+        entry['backfill_register'] = backfill_register
+    elif isinstance(existing_entry, dict) \
+            and existing_entry.get('backfill_register'):
+        entry['backfill_register'] = existing_entry['backfill_register']
     if checks is not None:
         entry['checks'] = checks
     if attestations is not None:
