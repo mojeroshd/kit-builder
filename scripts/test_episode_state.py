@@ -1337,5 +1337,57 @@ class D6Machine(EpisodeStateFixture):
                          self.errors(e))
 
 
+class X5Repair(EpisodeStateFixture):
+    """X5 repair (R5-#7/#28): real quotation parsing and a
+    case-insensitive corpus. The E8 false positives were
+    narration prose captured between short quoted terms."""
+
+    def packet(self, narration, corpus_files):
+        (self.dir / 'narration.md').write_text(narration,
+                                              encoding='utf-8')
+        for name, text in corpus_files.items():
+            (self.dir / name).write_text(text, encoding='utf-8')
+        return {'artifact': 'narration.md'}
+
+    def test_prose_between_quoted_terms_is_not_a_quotation(self):
+        entry = self.packet(
+            'The workhorse issue was the "sixes": bonds paying six '
+            'percent interest. Beside them sat the "threes," at '
+            'three percent, and the "deferreds," which would not '
+            'pay interest until 1801.\n',
+            {'source-map.md': 'no quotations here\n'})
+        self.assertEqual(E._quote_errors(self.dir, entry), [])
+
+    def test_fabricated_quotation_still_fails(self):
+        entry = self.packet(
+            'He wrote: "this sentence was never written by anyone '
+            'in the sources" and moved on.\n',
+            {'source-map.md': 'unrelated source text\n'})
+        errs = E._quote_errors(self.dir, entry)
+        self.assertEqual(len(errs), 1)
+        self.assertIn('never written by anyone', errs[0])
+
+    def test_real_quotation_in_lowercase_named_corpus_passes(self):
+        quote = 'I am now secure from my enemies and I defy the world'
+        entry = self.packet(
+            'He wrote: "' + quote + '." The next day came.\n',
+            {'claim-ledger.csv': 'id,text\nC1,"' + quote + '"\n',
+             'research-brief.md': 'brief\n'})
+        self.assertEqual(E._quote_errors(self.dir, entry), [])
+
+    def test_e8_sealed_text_lock_x5_is_clean(self):
+        # Proof obligation of the repair: E8's sealed record
+        # (read-only) must come back with the known false errors
+        # gone.
+        state = (ROOT / 'docs/ledger/task/e8-panic-1792'
+                 / 'episode-state.json')
+        record = E.load(state)
+        self.assertEqual(
+            E._quote_errors(state.parent,
+                            record['stages']['text_lock']), [])
+        self.assertEqual(E.verify_stage(state, 'text_lock'),
+                         'text_lock')
+
+
 if __name__ == '__main__':
     unittest.main()
