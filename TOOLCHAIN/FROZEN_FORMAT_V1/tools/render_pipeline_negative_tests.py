@@ -7,6 +7,10 @@ trusts; render_chunks.py certifies chunk files by probing them.
 These tests pin the fail-closed behaviour of both:
 
   packager, good project                 -> exit 0, zip + sha256 line
+  packager, QuoteCard backdrop bank in
+    public/img                           -> shipped in the zip
+    (stability build hardening (b): the bank is loaded by name,
+    never named by data.json; E7's QuoteCard chunk 404'd)
   packager, symlink planted in src/      -> exit 1, names the symlink
   packager, traversal asset in data.json -> exit 1, non-basename
   packager, no @remotion/cli declared    -> exit 1, not render-ready
@@ -151,6 +155,19 @@ def main() -> int:
                and "sha256: " in r.stdout,
                r.stdout + r.stderr)
 
+        banked = make_project(td / "banked")
+        (banked / "public" / "img" / "quote-bg-04-low-thinline.jpg") \
+            .write_bytes(b"\xff\xd8\xff\xd9")
+        out = td / "banked.zip"
+        r = run([str(PACKAGER), "--project", str(banked), "--out", str(out)])
+        import zipfile as _zf
+        names = _zf.ZipFile(out).namelist() if out.exists() else []
+        expect("packager ships the synced QuoteCard backdrop bank",
+               r.returncode == 0
+               and "project/public/img/quote-bg-04-low-thinline.jpg"
+               in names,
+               r.stdout + r.stderr + f" entries={names}")
+
         planted = make_project(td / "planted")
         secret = td / "secret.txt"
         secret.write_text("out of scope")
@@ -240,9 +257,20 @@ def main() -> int:
                r.stdout + r.stderr)
 
         r, dest = chunk_run("garbage")
+        # Stability build (2026-11-24, hardening (c)): the garbage
+        # file's mtime can land at/before the render-start stamp on
+        # coarse-grained filesystems, so the driver may fail closed
+        # via its FRESHNESS branch ("is not the file this render
+        # produced") instead of the frame-count PROBE branch. Both
+        # are the driver's controlled fail-closed exits; what this
+        # case pins is that garbage never certifies and never
+        # tracebacks — not which branch fires.
         expect("driver turns garbage render output into a controlled FAIL",
                r.returncode != 0 and "Traceback" not in (r.stdout + r.stderr)
-               and "probe failed" in (r.stdout + r.stderr),
+               and "failing closed" in (r.stdout + r.stderr)
+               and ("probe failed" in (r.stdout + r.stderr)
+                    or "is not the file this render produced"
+                    in (r.stdout + r.stderr)),
                r.stdout + r.stderr)
 
         # ---- driver: dimension integrity (root-fix build) --------------

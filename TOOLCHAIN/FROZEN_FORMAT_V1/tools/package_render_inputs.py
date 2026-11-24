@@ -7,7 +7,13 @@ nothing else:
 
   project/src/**            the host project sources + data.json
   project/public/img/*      ONLY the baked images data.json names
-                            (plus grain.png), never the whole public/
+                            (plus grain.png and the synced QuoteCard
+                            backdrop bank, quote-bg-*.jpg — the
+                            renderer loads those by bank name, not
+                            via data.json, and a package without
+                            them 404s every bare QuoteCard chunk;
+                            stability build, 2026-11-24), never the
+                            whole public/
   project/package.json      the project's own, or --package-json
   project/package-lock.json when the project has one
   gates/shotlist.json       when --shotlist is given
@@ -139,6 +145,20 @@ def main() -> int:
     for g in data.get("goldens", []):
         if g["shot"].get("asset"):
             needed.add(g["shot"]["asset"]["file"])
+    # The QuoteCard backdrop bank (stability build, 2026-11-24,
+    # hardening (b)): sync_library.py copies assets/quote-backdrops/
+    # into public/img, and templates.tsx loads a bare QuoteCard's
+    # backdrop by bank file name — no data.json entry names them,
+    # so the name-driven set above missed them and E7's QuoteCard
+    # chunk 404'd on the runner. Every bank file present in the
+    # project's public/img ships; the symlink / containment /
+    # allowlist discipline below applies to them unchanged.
+    img_dir_pre = project / "public" / "img"
+    if img_dir_pre.is_dir():
+        for p in sorted(img_dir_pre.iterdir()):
+            if p.name.startswith("quote-bg-") \
+                    and p.suffix.lower() in (".jpg", ".jpeg", ".png"):
+                needed.add(p.name)
     for name in sorted(needed):
         if Path(name).name != name or name in ("", ".", ".."):
             raise SystemExit(
