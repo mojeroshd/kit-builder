@@ -1389,5 +1389,247 @@ class X5Repair(EpisodeStateFixture):
                          'text_lock')
 
 
+class TtsJournalBinding(EpisodeStateFixture):
+    """V1 evidence binding (R3-(c)/R4-G/R5-#1+#2): a governed
+    voice entry's counts stand on the TTS journal's contents."""
+
+    JOURNAL = (
+        '{"ts": "2026-11-25T09:00:00Z", "part": 1, "take": "main", '
+        '"status": "OK", "sha256": "a"}\n'
+        '{"ts": "2026-11-25T09:01:00Z", "part": 2, "take": "main", '
+        '"status": "OK", "sha256": "b"}\n'
+        '{"ts": "2026-11-25T09:02:00Z", "part": 2, "take": "main", '
+        '"status": "DEFECTIVE-DISCARDED", "defect": "misread"}\n'
+        '{"ts": "2026-11-25T09:03:00Z", "part": 2, "take": "r1", '
+        '"status": "OK", "sha256": "c"}\n'
+        '{"ts": "2026-11-25T09:04:00Z", "part": 2, "take": "r1", '
+        '"status": "ACCEPTED", "adjudication": "fixed"}\n')
+
+    def setUp(self):
+        super().setUp()
+        (self.dir / 'tts-journal.jsonl').write_text(
+            self.JOURNAL, encoding='utf-8')
+
+    def entry(self, mains=2, repairs=1, journal=True, sha=None):
+        import hashlib
+        checks = {'synthesis_requests': mains,
+                  'repair_requests': repairs,
+                  'repair_log': 'voice.md'}
+        if journal:
+            checks['tts_journal'] = {
+                'artifact': 'tts-journal.jsonl',
+                'sha256': sha or hashlib.sha256(
+                    self.JOURNAL.encode()).hexdigest()}
+        return {'artifact': 'voice.mp3',
+                'sha256': hashlib.sha256(
+                    b'voice.mp3-bytes').hexdigest(),
+                'date': '2026-11-25', 'recorded_by': 'test',
+                'sealed_on': '2026-11-25T09:30:00+00:00',
+                'checks': checks,
+                'attestations': attest('voice')}
+
+    def errors(self, entry):
+        record = {'schema': E.SCHEMA, 'episode': 'fixture',
+                  'stage_rules': E.RULES_MARKER, 'stages': {}}
+        return E.stage_rule_errors(record, 'voice', entry,
+                                   base=self.dir)
+
+    def test_matching_journal_passes(self):
+        self.assertEqual(self.errors(self.entry()), [])
+
+    def test_missing_journal_binding_blocks(self):
+        errs = self.errors(self.entry(journal=False))
+        self.assertTrue(any('tts_journal' in x for x in errs), errs)
+
+    def test_recorded_zero_repairs_but_journal_shows_one_blocks(self):
+        errs = self.errors(self.entry(repairs=0))
+        self.assertTrue(any('repair' in x and 'journal shows 1' in x
+                            for x in errs), errs)
+
+    def test_incomplete_journal_blocks(self):
+        # Claims 3 mains; the journal covers only parts 1-2.
+        errs = self.errors(self.entry(mains=3))
+        self.assertTrue(any('must cover every synthesized piece' in x
+                            for x in errs), errs)
+
+    def test_journal_hash_mismatch_blocks(self):
+        errs = self.errors(self.entry(sha='0' * 64))
+        self.assertTrue(any('changed since it was bound' in x
+                            for x in errs), errs)
+
+    def test_pre_cutoff_voice_needs_no_journal(self):
+        e = self.entry(journal=False)
+        e['date'] = '2026-11-23'
+        e['sealed_on'] = '2026-11-23'
+        self.assertFalse(any('tts_journal' in x
+                             for x in self.errors(e)))
+
+
+class StillsPackContainment(EpisodeStateFixture):
+    """R6-F19 + R4-A: pack-internal hashes re-verified, probe
+    cross-checked against the pack's own questions."""
+
+    PACK = {'sheets': [], 'questions_file': 'questions.json',
+            'questions': 2}
+    QUESTIONS = {'questions': [{'qid': 'Q-A'}, {'qid': 'Q-B'}]}
+
+    def setUp(self):
+        super().setUp()
+        import hashlib, json
+        (self.dir / 'sheet-00.jpg').write_bytes(b'sheet-bytes')
+        self.pack = dict(self.PACK)
+        self.pack['sheets'] = [{
+            'file': 'sheet-00.jpg',
+            'sha256': hashlib.sha256(b'sheet-bytes').hexdigest()}]
+        qtext = json.dumps(self.QUESTIONS)
+        (self.dir / 'questions.json').write_text(qtext,
+                                                 encoding='utf-8')
+        self.pack['questions_sha256'] = hashlib.sha256(
+            qtext.encode()).hexdigest()
+        self.pack_text = json.dumps(self.pack)
+        (self.dir / 'stills-pack.json').write_text(
+            self.pack_text, encoding='utf-8')
+        (self.dir / 'stills-triage.md').write_text(
+            StillsReviewGate.TRIAGE_TEXT, encoding='utf-8')
+
+    def entry(self, probe_results=None, probe_count=2):
+        import hashlib
+        if probe_results is None:
+            probe_results = [{'qid': 'Q-A', 'verdict': 'match'},
+                             {'qid': 'Q-B', 'verdict': 'match'}]
+        return {'artifact': 'sample.mp4',
+                'sha256': hashlib.sha256(
+                    b'sample.mp4-bytes').hexdigest(),
+                'date': '2026-11-23', 'recorded_by': 'test',
+                'sealed_on': '2026-11-23',
+                'attestations': attest('scene_sample'),
+                'cold_review': {
+                    'file_sha256': hashlib.sha256(
+                        b'sample.mp4-bytes').hexdigest(),
+                    'routes': ['gemini-web'],
+                    'triage_ref': 'stills-triage.md',
+                    'triage_sha256': hashlib.sha256(
+                        StillsReviewGate.TRIAGE_TEXT
+                        .encode()).hexdigest()},
+                'stills_review': {
+                    'pack_ref': 'stills-pack.json',
+                    'pack_sha256': hashlib.sha256(
+                        self.pack_text.encode()).hexdigest(),
+                    'routes': ['gemini-web'],
+                    'triage_ref': 'stills-triage.md',
+                    'triage_sha256': hashlib.sha256(
+                        StillsReviewGate.TRIAGE_TEXT
+                        .encode()).hexdigest(),
+                    'muted_probe': {'questions': probe_count,
+                                    'results': probe_results}}}
+
+    def errors(self, entry):
+        record = {'schema': E.SCHEMA, 'episode': 'fixture',
+                  'stage_rules': E.RULES_MARKER, 'stages': {}}
+        return E.stage_rule_errors(record, 'scene_sample', entry,
+                                   base=self.dir)
+
+    def test_valid_pack_and_probe_pass(self):
+        # Dated 2026-11-23: stills gate applies from its own
+        # cutoff only at verify of >= 2026-11-24 entries... the
+        # entry carries the review voluntarily; use the full
+        # render date path instead: errors must be empty apart
+        # from the stills-cutoff exemption — assert containment
+        # specifically by checking a tampered variant below and
+        # the clean variant here via a 2026-11-24 date-only seal
+        # (grandfathered for D6, stills-bound).
+        e = self.entry()
+        e['date'] = '2026-11-24'
+        e['sealed_on'] = '2026-11-24'
+        self.assertEqual(self.errors(e), [])
+
+    def test_probe_result_not_in_pack_blocks(self):
+        e = self.entry(probe_results=[
+            {'qid': 'Q-A', 'verdict': 'match'},
+            {'qid': 'Q-FORGED', 'verdict': 'match'}])
+        e['date'] = '2026-11-24'
+        e['sealed_on'] = '2026-11-24'
+        errs = self.errors(e)
+        self.assertTrue(any('not a question in the pack' in x
+                            for x in errs), errs)
+
+    def test_probe_count_disagreeing_with_pack_blocks(self):
+        e = self.entry(probe_count=3, probe_results=[
+            {'qid': 'Q-A', 'verdict': 'match'},
+            {'qid': 'Q-B', 'verdict': 'match'},
+            {'qid': 'Q-B', 'verdict': 'match'}])
+        e['date'] = '2026-11-24'
+        e['sealed_on'] = '2026-11-24'
+        errs = self.errors(e)
+        self.assertTrue(any("pack itself holds 2" in x for x in errs),
+                        errs)
+
+    def test_tampered_sheet_blocks(self):
+        (self.dir / 'sheet-00.jpg').write_bytes(b'other-bytes')
+        e = self.entry()
+        e['date'] = '2026-11-24'
+        e['sealed_on'] = '2026-11-24'
+        errs = self.errors(e)
+        self.assertTrue(any('sheets[].sha256' in x for x in errs),
+                        errs)
+
+    def test_tampered_questions_file_blocks(self):
+        (self.dir / 'questions.json').write_text(
+            '{"questions": []}', encoding='utf-8')
+        e = self.entry()
+        e['date'] = '2026-11-24'
+        e['sealed_on'] = '2026-11-24'
+        errs = self.errors(e)
+        self.assertTrue(any('questions_sha256' in x for x in errs),
+                        errs)
+
+
+class EvidenceRoleSchemas(EpisodeStateFixture):
+    """R5-#14: a file bound under a schema'd evidence role must
+    carry that role's content."""
+
+    def entry(self, files_content):
+        import hashlib
+        files = {}
+        for name, (rel, text) in files_content.items():
+            (self.dir / rel).write_text(text, encoding='utf-8')
+            files[name] = {'artifact': rel,
+                           'sha256': hashlib.sha256(
+                               text.encode()).hexdigest()}
+        return {'artifact': 'lock.json',
+                'sha256': hashlib.sha256(
+                    b'lock.json-bytes').hexdigest(),
+                'date': '2026-11-23', 'recorded_by': 'test',
+                'attestations': attest('text_lock'),
+                'evidence': {'files': files,
+                             'reviewer': 'Fixture Reviewer'}}
+
+    def test_matching_roles_pass(self):
+        e = self.entry({
+            'claim_ledger': ('ledger.csv',
+                             'claim_id,claim\nC1,text\n'),
+            'independent_review': ('review.md',
+                                   'Item 1: PASS\n')})
+        self.assertEqual(
+            E._evidence_errors(self.dir, 'text_lock', e), [])
+
+    def test_mislabelled_role_blocks(self):
+        # A review-shaped file bound as the claim ledger.
+        e = self.entry({
+            'claim_ledger': ('ledger.csv',
+                             '# Review\nItem 1: PASS\n')})
+        errs = E._evidence_errors(self.dir, 'text_lock', e)
+        self.assertTrue(any('bound as a claim ledger' in x
+                            for x in errs), errs)
+
+    def test_verdictless_review_blocks(self):
+        e = self.entry({
+            'independent_review': ('review.md',
+                                   'looks fine overall\n')})
+        errs = E._evidence_errors(self.dir, 'text_lock', e)
+        self.assertTrue(any('no PASS/FAIL verdicts' in x
+                            for x in errs), errs)
+
+
 if __name__ == '__main__':
     unittest.main()
