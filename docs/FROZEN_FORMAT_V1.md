@@ -1916,3 +1916,95 @@ goldens are untouched. Four methods:
   owner-approved) + episode_state.py `stills_review` — see
   docs/DECISIONS.md, 2026-11-23. The stills cold prompt is a
   new fixed artifact in skills/cold-review/SKILL.md.
+
+## Library v2.2 — the stability build (2026-11-24)
+
+The شورا #4 build (docs/DECISIONS.md, 2026-11-24): the library
+stops accepting untested data. Library version 2.1 → 2.2
+(`src/limits.json`). E7 finished on the pinned v2.1 library;
+v2.2 is the release E8 pins as qualification episode 1 of the
+stable definition (three consecutive episodes with zero
+template escapes, zero mid-episode library changes, ≥98%
+first-pass chunk success). What changed, by layer:
+
+**Contracts** (`src/contracts.json`, generated
+`src/contracts.mjs`): every one of the 18 templates declares
+its tested envelope — required shot fields, required props,
+asset required/aspect range, and whether a recorded
+`props.focal` is required. The validator rejects
+out-of-envelope data in seconds, naming the template, the
+field and the envelope. Text/count/font envelopes stay in
+`limits.json` (one source, referenced, not duplicated).
+Focal is required where the photo is the SUBJECT (PhotoFull,
+PhotoCard, NumberCard, KineticStatement, QuoteCard with its
+own asset, MapShot); chart assets are dimmed backdrops under
+the chart panel and carry a per-template `focal_note` saying
+so. DocPage highlights bind to the page's own text spans (or
+declare `props.band_none`). Tests:
+`tools/contracts_negative_tests.py`.
+
+**Hardening (a)–(d)** (the DECISIONS 2026-11-24 list):
+(a) the browser layer force-loads every fitted face before
+measuring — `document.fonts.ready` never proved a face was
+loaded, and E7_32's "153" was fit-measured against a fallback
+serif; `fitGuard` now refuses to measure a ≤4-unique-char
+string unless the face is proven loaded for that exact text.
+(b) The render-inputs packager ships the banked QuoteCard
+backdrops (`quote-bg-*.jpg`) — data.json never names them and
+E7's QuoteCard chunk 404'd. (c) The pipeline negative test
+accepts either fail-closed branch of the driver (freshness or
+probe). (d) The stills pack reads both cue dialects (the E7
+pack printed empty SAYS lines and "0.0s-0.0s" spans), takes
+ShareDonut expectations from the shot's own props, and orders
+probes chronologically with the held-final probe last.
+
+**Geometry before pixels** (`tools/geometry_check.mjs`): the
+layout record is asserted without rendering — every resolved
+bbox inside the frame, single-line text fitting its measured
+width, the cover crop CONTAINING the focal at both camera
+ends, and a banded DocPage's band landing inside the safe
+frame. The focal assertion closes an escape the validator
+alone passes (a declared focal the camera pushes out of
+frame). Tests: `tools/geometry_negative_tests.py`.
+
+**The generated edge grid** (`tools/edge_grid.mjs`,
+`tools/run_edge_grid.py`): 64 boundary cases generated FROM
+the contracts and limits off the golden bases — text at
+max_chars in widest glyphs and in realistic prose, counts at
+min/max, the E7_32 "153" short-string case, count-ups whose
+intermediate strings span every width, asset aspects at the
+envelope edges with focals at the frame edge, DocPage aspect
+and band edges. The release command runs validator + layout +
+geometry per case (`--self-test` proves red→green) and, with
+`--host`, renders one still per passing case (57 stills at
+the v2.2 build, all non-blank; "153" verified in Playfair
+900). Grid findings recorded in the generator: single-line
+fields are WIDTH-bound — their widest-glyph cases carry
+`expect: "reject-clean"` (a fail-closed layout rejection is
+the correct behaviour; a silent overflow would be the defect)
+beside realistic-prose cases at the same max_chars that pass.
+Tests: `tools/edge_grid_negative_tests.py`.
+
+**Still-preflight before the full render**
+(`tools/still_preflight.py`): validator → layout → geometry
+→ stills pack, bound into a hash-chained
+`preflight-record.json` (shotlist/pool/cues/manifest/pack
+hashes + each shot's key still and its last-frame probe).
+`package_render_inputs.py` (with `--shotlist`) and
+`render_chunks.py` full mode REFUSE data no matching record
+binds; the packager ships the record as
+`gates/preflight-record.json`. Motion-risky low-res clips
+(شورا item 3's second half) are deliberately NOT built: the
+brief's mechanism for this item is the record + refusal, and
+the stills pack's per-shot probes remain the motion-risk
+surface the cold review reads.
+
+**Determinism spot-check at the join**
+(`tools/determinism_check.py`): the joined render's frame at
+each preflight probe timestamp must match the preflight
+still (golden_diff metric, >0.5% of pixels changed = fail).
+A mismatch is an infrastructure bug — font load, library
+sync, asset drift — never a creative difference (the E7 SegD
+fallback-font class). Tests:
+`tools/preflight_negative_tests.py` (preflight, both
+refusals, determinism match + tamper).
