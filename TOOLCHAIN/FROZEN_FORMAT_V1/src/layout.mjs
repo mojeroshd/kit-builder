@@ -1393,10 +1393,30 @@ export function layoutShot(shot, env) {
       // band-less (focus) targets; check_render section A proves
       // the band-in-frame property from this record on pixels.
       const GATE = LIMITS.gates;
+      // CAMERA VARIETY (post-E8 fix build, owner amendment
+      // 2026-11-24): push-in-only on every document page is
+      // monotonous — props.camera_move declares one of push-in |
+      // pull-out | pan-h | pan-v | pan-zoom (absent = push-in, and
+      // legacy shotlists lay out identically). Every move is
+      // motivated by the highlight path and runs the SAME
+      // land-and-hold window computed below (landS); the layout
+      // emits the legacy `zoom` unchanged AND a `cam` record
+      // {move, from, to, land_s} the renderer follows when present.
+      // The no-adjacent-repeat rule is validator-enforced (sibling
+      // workstream); THIS case enforces that a declared move is
+      // representable on this shot's geometry.
+      const CAMERA_MOVES = ['push-in', 'pull-out', 'pan-h', 'pan-v', 'pan-zoom'];
+      const cameraMove = shot.props.camera_move ?? 'push-in';
+      if (!CAMERA_MOVES.includes(cameraMove)) {
+        throw new LimitError(`${shot.shot_id}: DocPage camera_move ${JSON.stringify(shot.props.camera_move)} is not one of ${CAMERA_MOVES.join(' | ')}`);
+      }
       const bandProp = shot.props.band ?? null;
       const target = focus ?? (bandProp
         ? { x0: bandProp.x0, y0: bandProp.y0, x1: bandProp.x1, y1: bandProp.y1 }
         : null);
+      if (!target && cameraMove !== 'push-in') {
+        throw new LimitError(`${shot.shot_id}: DocPage camera_move '${cameraMove}' has no focus or highlight band to motivate it — a camera move follows the spoken lines, so declare props.focus or props.band, or use push-in`);
+      }
       if (target && !bandProp) {
         const tcx = (target.x0 + target.x1) / 2;
         const tcy = (target.y0 + target.y1) / 2;
@@ -1438,7 +1458,7 @@ export function layoutShot(shot, env) {
       // below its floor and the view never shifts.
       const maxW = W * L.doc_max_width_frac;
       const maxH = H * (hasCaption ? 0.8 : L.doc_max_height_frac);
-      let dw = 0, dh = 0, dx = 0, dy = 0, zoom = null;
+      let dw = 0, dh = 0, dx = 0, dy = 0, zoom = null, cam = null;
       let viewScale = 1;
       while (true) {
         dw = maxW * viewScale;
@@ -1528,6 +1548,175 @@ export function layoutShot(shot, env) {
         if (dw * z < GATE.docpage_min_end_width_frac * W && dh * z < GATE.docpage_min_end_height_frac * H) {
           throw new LimitError(`${shot.shot_id}: DocPage end state too small (${round2(dw * z / W * 100)}%W / ${round2(dh * z / H * 100)}%H; floor ${GATE.docpage_min_end_width_frac * 100}%W or ${GATE.docpage_min_end_height_frac * 100}%H)`);
         }
+        // CAMERA VARIETY — the `cam` record (post-E8 fix build).
+        // Geometry helpers in BASE screen coordinates (the doc box
+        // before any camera move): a framing state {z, cx, cy} has
+        // the renderer's exact semantics — (cx, cy) is where the
+        // doc centre LANDS at zoom z, so a doc-space point q lands
+        // at state + z * (q - docCentre). fitZFor is the band-fit
+        // test: the largest z at which a rect, centred on the frame
+        // centre, still sits inside the safe margins.
+        const docCx = dx + dw / 2;
+        const docCy = dy + dh / 2;
+        const smx = W * G.safe_margin_x_frac;
+        const smt = H * G.safe_margin_top_frac;
+        const smb = H * G.safe_margin_bottom_frac;
+        const baseRect = (r) => ({
+          x: dx + r.x0 * dw, y: dy + r.y0 * dh,
+          w: (r.x1 - r.x0) * dw, h: (r.y1 - r.y0) * dh,
+        });
+        const fitZFor = (r) => {
+          const b = baseRect(r);
+          return Math.min((W - 2 * smx) / b.w, (H - smt - smb) / b.h);
+        };
+        const frameCentreOn = (r, zz) => {
+          const b = baseRect(r);
+          let cx = W / 2 - zz * ((b.x + b.w / 2) - docCx);
+          let cy = H / 2 - zz * ((b.y + b.h / 2) - docCy);
+          const ew = dw * zz, eh = dh * zz;
+          if (ew >= W) cx = Math.min(ew / 2, Math.max(W - ew / 2, cx));
+          if (eh >= H) cy = Math.min(eh / 2, Math.max(H - eh / 2, cy));
+          return { cx, cy };
+        };
+        const rectAtState = (st, r) => {
+          const b = baseRect(r);
+          return {
+            x0: st.cx + st.z * (b.x - docCx), x1: st.cx + st.z * (b.x + b.w - docCx),
+            y0: st.cy + st.z * (b.y - docCy), y1: st.cy + st.z * (b.y + b.h - docCy),
+          };
+        };
+        // MOTIVATION INVARIANT, from state: the first spoken
+        // region inside the framing at readable size = the
+        // band-fit test (safe margins) at that state.
+        const fitsSafeAt = (st, r) => {
+          const q = rectAtState(st, r);
+          return q.x0 >= smx - 1 && q.x1 <= W - smx + 1 && q.y0 >= smt - 1 && q.y1 <= H - smb + 1;
+        };
+        // MOTIVATION INVARIANT, to state: the framing CONTAINS
+        // the band's last-lines region (frame bounds; the hold
+        // itself is guaranteed by landS above).
+        const containsAt = (st, r) => {
+          const q = rectAtState(st, r);
+          return q.x0 >= -1 && q.x1 <= W + 1 && q.y0 >= -1 && q.y1 <= H + 1;
+        };
+        const halfFirst = (r, axis) => (axis === 'x'
+          ? { x0: r.x0, y0: r.y0, x1: (r.x0 + r.x1) / 2, y1: r.y1 }
+          : { x0: r.x0, y0: r.y0, x1: r.x1, y1: (r.y0 + r.y1) / 2 });
+        const halfLast = (r, axis) => (axis === 'x'
+          ? { x0: (r.x0 + r.x1) / 2, y0: r.y0, x1: r.x1, y1: r.y1 }
+          : { x0: r.x0, y0: (r.y0 + r.y1) / 2, x1: r.x1, y1: r.y1 });
+        const spokenRegion = bandProp
+          ? { x0: bandProp.x0, y0: bandProp.y0, x1: bandProp.x1, y1: bandProp.y1 }
+          : target;
+        const state = (zz, c) => ({ z: round2(zz), cx: round2(c.cx), cy: round2(c.cy) });
+        if (cameraMove === 'push-in') {
+          // Today's behaviour, byte-for-byte: from the base view
+          // (z=1 about the view centre) to the recorded zoom.
+          cam = {
+            move: cameraMove,
+            from: { z: 1, cx: round2(docCx), cy: round2(docCy) },
+            to: { z: zoom.z, cx: zoom.cx, cy: zoom.cy },
+            land_s: zoom.land_s,
+          };
+        } else if (cameraMove === 'pull-out') {
+          // From a close framing on the FIRST spoken region
+          // (props.focus, else the band's first-lines = top half)
+          // at z in [min_end, max_end] with the band-fit rules
+          // applied to the start framing, out to the full readable
+          // view (z=1). The END state is the base box itself, so
+          // the base box must satisfy the end floors.
+          const firstRegion = focus ?? halfFirst(spokenRegion, 'y');
+          const fb = baseRect(firstRegion);
+          const zFillFirst = Math.min((W * 0.94) / fb.w, (H * 0.86) / fb.h);
+          const zStart = Math.min(
+            Math.min(GATE.docpage_max_end_zoom, Math.max(GATE.docpage_min_end_zoom, zFillFirst)),
+            fitZFor(firstRegion),
+          );
+          if (zStart < GATE.docpage_min_end_zoom - 1e-9) {
+            throw new LimitError(`${shot.shot_id}: DocPage pull-out start framing cannot hold the first spoken region inside the frame at a zoom in [${GATE.docpage_min_end_zoom}, ${GATE.docpage_max_end_zoom}] (band-fit allows ${round2(fitZFor(firstRegion))}) — narrow the first region or choose another move`);
+          }
+          if (dw < GATE.docpage_min_end_width_frac * W && dh < GATE.docpage_min_end_height_frac * H) {
+            throw new LimitError(`${shot.shot_id}: DocPage pull-out end state too small — the full view is ${round2(dw / W * 100)}%W / ${round2(dh / H * 100)}%H and a pull-out ends on it (floor ${GATE.docpage_min_end_width_frac * 100}%W or ${GATE.docpage_min_end_height_frac * 100}%H); the excerpt cannot satisfy both the start framing's readability and the end floors — re-crop or choose another move`);
+          }
+          const from = state(zStart, frameCentreOn(firstRegion, zStart));
+          const to = { z: 1, cx: round2(docCx), cy: round2(docCy) };
+          if (!fitsSafeAt(from, firstRegion)) {
+            throw new LimitError(`${shot.shot_id}: DocPage pull-out from-framing does not contain the first spoken region inside the safe frame — re-crop the excerpt so the first lines sit nearer the page centre`);
+          }
+          if (!containsAt(to, halfLast(spokenRegion, 'y'))) {
+            throw new LimitError(`${shot.shot_id}: DocPage pull-out end framing does not contain the band's last lines — the full view must hold the whole spoken path`);
+          }
+          cam = { move: cameraMove, from, to, land_s: round2(landS) };
+        } else if (cameraMove === 'pan-h' || cameraMove === 'pan-v') {
+          // Constant z travelling along one axis: from the band's
+          // first-lines end to its last-lines end. z is the
+          // band-fit zoom for the band computed the same way as
+          // the push-in target zoom, applied to the END regions
+          // (each end framing must fit its own half of the band —
+          // the whole band is what the camera travels across, so
+          // it is deliberately NOT required to fit at once).
+          const axis = cameraMove === 'pan-h' ? 'x' : 'y';
+          const firstRegion = halfFirst(spokenRegion, axis);
+          const lastRegion = halfLast(spokenRegion, axis);
+          const fb = baseRect(firstRegion);
+          const zFill = Math.min((W * 0.94) / fb.w, (H * 0.86) / fb.h);
+          const zWantPan = Math.min(GATE.docpage_max_end_zoom, Math.max(GATE.docpage_min_end_zoom, zFill));
+          const zPan = Math.min(zWantPan, fitZFor(firstRegion), fitZFor(lastRegion));
+          if (zPan < GATE.docpage_band_fit_min_zoom) {
+            throw new LimitError(`${shot.shot_id}: DocPage ${cameraMove} end regions cannot fit inside the frame at the minimum band-fit zoom ${GATE.docpage_band_fit_min_zoom} — narrow the band to the spoken lines or split the shot`);
+          }
+          const rb = baseRect(spokenRegion);
+          const bandAxisPx = (axis === 'x' ? rb.w : rb.h) * zPan;
+          const frameDim = axis === 'x' ? W : H;
+          const midC = frameCentreOn(spokenRegion, zPan);
+          const fromC = frameCentreOn(firstRegion, zPan);
+          const toC = frameCentreOn(lastRegion, zPan);
+          // The perpendicular centre coordinate is fixed at the
+          // whole band's framing centre; only the pan axis moves.
+          if (axis === 'x') { fromC.cy = midC.cy; toC.cy = midC.cy; } else { fromC.cx = midC.cx; toC.cx = midC.cx; }
+          const travel = axis === 'x' ? Math.abs(toC.cx - fromC.cx) : Math.abs(toC.cy - fromC.cy);
+          if (travel / frameDim < GATE.docpage_pan_min_travel_frac) {
+            throw new LimitError(`${shot.shot_id}: DocPage ${cameraMove} centre travel ${round2(travel / frameDim * 100)}% of the frame is below the ${GATE.docpage_pan_min_travel_frac * 100}% minimum (docpage_pan_min_travel_frac) — a declared pan that cannot travel is unrepresentable: widen the band along the pan axis or choose another move`);
+          }
+          if (bandAxisPx <= frameDim) {
+            throw new LimitError(`${shot.shot_id}: DocPage ${cameraMove} band is not larger than the framed window on the pan axis — there is nothing to pan across; widen the band along the pan axis or choose another move`);
+          }
+          const from = state(zPan, fromC);
+          const to = state(zPan, toC);
+          if (!fitsSafeAt(from, firstRegion) || !fitsSafeAt(to, lastRegion)) {
+            throw new LimitError(`${shot.shot_id}: DocPage ${cameraMove} end framings do not keep the band's first/last lines inside the safe frame — re-crop the excerpt so the spoken lines sit nearer the page centre`);
+          }
+          cam = { move: cameraMove, from, to, land_s: round2(landS) };
+        } else {
+          // pan-zoom: the centre moves first-region -> last-region
+          // (halves along the band's longer screen axis) AND the
+          // zoom changes by >= 0.25. The to state is the existing
+          // push-in landing (the whole spoken region, held); the
+          // from state is band-fit on the first region alone.
+          const rb = baseRect(spokenRegion);
+          const axis = rb.w >= rb.h ? 'x' : 'y';
+          const firstRegion = halfFirst(spokenRegion, axis);
+          const lastRegion = halfLast(spokenRegion, axis);
+          const fb = baseRect(firstRegion);
+          const zFillFirst = Math.min((W * 0.94) / fb.w, (H * 0.86) / fb.h);
+          const zWantFirst = Math.min(GATE.docpage_max_end_zoom, Math.max(GATE.docpage_min_end_zoom, zFillFirst));
+          const zFrom = Math.min(zWantFirst, fitZFor(firstRegion));
+          if (zFrom < GATE.docpage_band_fit_min_zoom || z < GATE.docpage_band_fit_min_zoom) {
+            throw new LimitError(`${shot.shot_id}: DocPage pan-zoom framing cannot fit inside the frame at the minimum band-fit zoom ${GATE.docpage_band_fit_min_zoom} — narrow the band to the spoken lines or split the shot`);
+          }
+          if (Math.abs(zFrom - z) < 0.25 - 1e-9) {
+            throw new LimitError(`${shot.shot_id}: DocPage pan-zoom zoom change ${round2(Math.abs(zFrom - z))} is below the 0.25 minimum (from z=${round2(zFrom)} to z=${round2(z)}) — a pan-zoom must both travel and visibly close in or pull back: narrow the first region or choose pan-${axis === 'x' ? 'h' : 'v'}`);
+          }
+          const from = state(zFrom, frameCentreOn(firstRegion, zFrom));
+          const to = { z: zoom.z, cx: zoom.cx, cy: zoom.cy };
+          if (!fitsSafeAt(from, firstRegion)) {
+            throw new LimitError(`${shot.shot_id}: DocPage pan-zoom from-framing does not contain the first spoken region inside the safe frame — re-crop the excerpt so the first lines sit nearer the page centre`);
+          }
+          if (!containsAt(to, lastRegion)) {
+            throw new LimitError(`${shot.shot_id}: DocPage pan-zoom end framing does not contain the band's last lines — the landing must hold the end of the spoken path`);
+          }
+          cam = { move: cameraMove, from, to, land_s: round2(landS) };
+        }
       }
       const docEl = {
         id: `${shot.shot_id}:doc`, shot_id: shot.shot_id, kind: 'doc', plate: false,
@@ -1535,6 +1724,7 @@ export function layoutShot(shot, env) {
         ...(crop ? { crop } : {}),
         ...(focus ? { focus } : {}),
         ...(zoom ? { zoom } : {}),
+        ...(cam ? { cam } : {}),
       };
       elements.push(docEl);
       if (shot.props.band) {
