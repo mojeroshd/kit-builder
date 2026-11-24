@@ -1068,6 +1068,96 @@ def _stills_review_errors(stage, entry, base=None):
                         'mismatch without a triage note — a mismatch '
                         'is a triage item and must carry its '
                         'disposition (docs/STAGE_RULES.md, ' + rule + ')')
+    # Pack containment + muted-probe cross-check (R6-F19 and
+    # R4-A/R5-#4): when the pack file and the files committed
+    # beside it are present, the pack's own recorded hashes are
+    # re-verified against them, and the probe's questions are
+    # cross-checked against the pack's own questions — a probe
+    # question or result the pack does not contain fails.
+    if base is not None and isinstance(pack, str) and pack.strip():
+        pack_path = _resolve_triage(base, pack)
+        pack_data = None
+        if pack_path is not None:
+            try:
+                pack_data = json.loads(pack_path.read_text(
+                    encoding='utf-8'))
+            except (OSError, ValueError):
+                pack_data = None
+        if isinstance(pack_data, dict):
+            sheets = pack_data.get('sheets')
+            if isinstance(sheets, list):
+                for sheet in sheets:
+                    if isinstance(sheet, dict) \
+                            and isinstance(sheet.get('file'), str) \
+                            and isinstance(sheet.get('sha256'), str):
+                        cand = pack_path.parent / sheet['file']
+                        if cand.is_file() \
+                                and _digest(cand.read_bytes()) \
+                                != sheet['sha256']:
+                            errors.append(
+                                "stage '" + stage + "' stills pack "
+                                'sheet ' + sheet['file'] +
+                                ' has changed since the pack recorded '
+                                'its SHA-256 (sheets[].sha256 '
+                                'mismatch) — the reviewed pack must '
+                                'be the committed pack '
+                                '(docs/STAGE_RULES.md, ' + rule + ')')
+            qpath = None
+            qfile = pack_data.get('questions_file')
+            if isinstance(qfile, str):
+                cand = pack_path.parent / qfile
+                if cand.is_file():
+                    qpath = cand
+            qsha = pack_data.get('questions_sha256')
+            if qpath is not None and isinstance(qsha, str) \
+                    and _digest(qpath.read_bytes()) != qsha:
+                errors.append(
+                    "stage '" + stage + "' stills pack "
+                    'questions file ' + str(qfile) +
+                    ' has changed since the pack recorded its '
+                    'SHA-256 (questions_sha256 mismatch) '
+                    '(docs/STAGE_RULES.md, ' + rule + ')')
+            qids = None
+            qlist = pack_data.get('questions')
+            if isinstance(qlist, list):
+                qids = [i.get('qid') for i in qlist
+                        if isinstance(i, dict)]
+            elif qpath is not None:
+                try:
+                    qdata = json.loads(qpath.read_text(
+                        encoding='utf-8'))
+                except (OSError, ValueError):
+                    qdata = None
+                if isinstance(qdata, dict) \
+                        and isinstance(qdata.get('questions'), list):
+                    qids = [i.get('qid')
+                            for i in qdata['questions']
+                            if isinstance(i, dict)]
+            if qids is not None and isinstance(probe, dict):
+                pcount = probe.get('questions')
+                if isinstance(pcount, int) \
+                        and not isinstance(pcount, bool) \
+                        and pcount != len(qids):
+                    errors.append(
+                        "stage '" + stage + "' stills_review."
+                        'muted_probe records ' + str(pcount) +
+                        ' questions but the pack itself holds ' +
+                        str(len(qids)) + ' — the probe must cover '
+                        "the pack's own questions "
+                        '(docs/STAGE_RULES.md, ' + rule + ')')
+                presults = probe.get('results')
+                if isinstance(presults, list):
+                    for item in presults:
+                        if isinstance(item, dict) \
+                                and item.get('qid') not in qids:
+                            errors.append(
+                                "stage '" + stage + "' stills_review."
+                                "muted_probe result '" +
+                                str(item.get('qid')) + "' is not a "
+                                'question in the pack — a probe '
+                                'reading must answer a question the '
+                                'pack contains (docs/STAGE_RULES.md, '
+                                + rule + ')')
     return errors
 
 
@@ -1278,6 +1368,8 @@ def stage_rule_errors(record, stage, entry=None, base=None,
                     'checks.repair_log reference to the repair log (the voice '
                     'record file logging each repair with its defect proof '
                     'and post-repair verification) [K06]')
+    if stage == 'voice':
+        errors.extend(_tts_journal_errors(entry, base))
     if stage in COLD_REVIEW_STAGES:
         errors.extend(_cold_review_errors(stage, entry, base=base))
     if stage in STILLS_REVIEW_STAGES:
@@ -1366,6 +1458,157 @@ def stage_rule_errors(record, stage, entry=None, base=None,
     return errors
 
 
+# Evidence-label binding (شورا decision, 2026-11-24; R5-#14,
+# synthesis decision 7): a file bound under a named evidence
+# role must carry that role's content — but ONLY for roles with
+# a content schema. EVIDENCE_ROLE_SCHEMAS is the single named
+# place carrying the schema'd-role list: adding an evidence
+# role to production use REQUIRES an entry here (a schema is
+# the minimal machine-checkable shape of the role's file).
+# Roles not listed here are excluded from content validation
+# explicitly — today every role in use (the three below, from
+# the E7/E8 text_lock records) has a schema, so the exclusion
+# set is empty; a future role without a schema must be named
+# in this comment when it is introduced.
+EVIDENCE_ROLE_SCHEMAS = {
+    # The claim ledger is a CSV whose header names the claim
+    # column (real ledgers: 'claim_id,...,claim,...').
+    'claim_ledger': 'csv-claim-header',
+    # The independent review sheet records per-item verdicts.
+    'independent_review': 'text-with-verdicts',
+    # The story-craft sheet records its eight items PASS/FAIL.
+    'story_craft_sheet': 'text-with-verdicts',
+}
+
+
+def _evidence_content_errors(name, path):
+    """Content-schema validation for one bound evidence file."""
+    kind = EVIDENCE_ROLE_SCHEMAS.get(name)
+    if kind is None:
+        return []
+    try:
+        text = path.read_text(encoding='utf-8', errors='replace')
+    except OSError:
+        return []
+    if kind == 'csv-claim-header':
+        first = text.splitlines()[0].lower() if text.splitlines() else ''
+        if 'claim' not in first:
+            return ["stage 'text_lock' evidence file '" + name +
+                    "' is bound as a claim ledger but its first line "
+                    'is not a CSV header naming a claim column — a '
+                    'file bound under a role must carry that '
+                    "role's content (R5-#14)"]
+    elif kind == 'text-with-verdicts':
+        if not re.search(r'\bPASS\b|\bFAIL\b', text):
+            return ["stage 'text_lock' evidence file '" + name +
+                    "' is bound as a review/sheet role but holds no "
+                    'PASS/FAIL verdicts — a file bound under a role '
+                    'must carry that role\'s content (R5-#14)']
+    return []
+
+
+def _tts_journal_errors(entry, base):
+    """V1 evidence binding (شورا decision, 2026-11-24).
+
+    A governed voice entry binds the TTS adapter's
+    machine-written journal in checks.tts_journal {artifact,
+    sha256} (the _evidence_errors pattern), and the gate
+    validates the journal's CONTENTS against the recorded
+    counts. Journal format (from the voice tooling's real
+    journals, E7/E8): one JSON object per line; a synthesis
+    request is a line with an integer 'part' and a 'take'
+    ('main' for a planned main take, 'r1', 'r2', … for a
+    whole-piece repair regeneration) whose 'status' is 'OK'
+    (the request completed and produced audio); adjudication
+    lines (status ACCEPTED / DEFECTIVE-DISCARDED) are not
+    requests. Completeness: the journal must show a completed
+    main take for every part 1..synthesis_requests — a
+    correctly-hashed but incomplete journal fails — and the
+    completed repair takes must number exactly
+    repair_requests (a recorded 0 means the journal shows 0).
+    """
+    if not _is_governed(entry):
+        return []
+    if base is None:
+        return []
+    checks = entry.get('checks')
+    if not isinstance(checks, dict):
+        checks = {}
+    binding = checks.get('tts_journal')
+    if not isinstance(binding, dict) \
+            or not isinstance(binding.get('artifact'), str) \
+            or not isinstance(binding.get('sha256'), str):
+        return ["stage 'voice' must bind the TTS journal in "
+                'checks.tts_journal ({artifact, sha256}) — the '
+                "counts stand on the adapter's machine-written "
+                'journal, not on declaration (V1; شورا decision, '
+                '2026-11-24)']
+    try:
+        path = _artifact_path(base, binding['artifact'])
+    except ValueError:
+        return ["stage 'voice' tts_journal path escapes the "
+                'record directory: ' + binding['artifact']]
+    if not path.is_file():
+        return ["stage 'voice' tts_journal is missing: " + str(path)]
+    if _digest(path.read_bytes()) != binding['sha256']:
+        return ["stage 'voice' tts_journal has changed since it "
+                'was bound (SHA-256 mismatch): ' + str(path)]
+    main_parts = set()
+    repair_count = 0
+    errors = []
+    for lineno, line in enumerate(
+            path.read_text(encoding='utf-8', errors='replace')
+            .splitlines(), 1):
+        if not line.strip():
+            continue
+        try:
+            row = json.loads(line)
+        except ValueError:
+            errors.append("stage 'voice' tts_journal line " +
+                          str(lineno) + ' is not a JSON object — '
+                          'the journal is machine-written and must '
+                          'parse end to end (V1)')
+            continue
+        if not isinstance(row, dict) \
+                or not isinstance(row.get('part'), int) \
+                or isinstance(row.get('part'), bool) \
+                or not isinstance(row.get('take'), str):
+            errors.append("stage 'voice' tts_journal line " +
+                          str(lineno) + ' is not a synthesis record '
+                          "({'part', 'take', 'status', …}) — the "
+                          'journal format is the one the voice '
+                          'tooling writes (V1)')
+            continue
+        if row.get('status') != 'OK':
+            continue
+        if row['take'] == 'main':
+            main_parts.add(row['part'])
+        else:
+            repair_count += 1
+    if errors:
+        return errors
+    mains = checks.get('synthesis_requests')
+    repairs = checks.get('repair_requests')
+    if isinstance(mains, int) and not isinstance(mains, bool):
+        if main_parts != set(range(1, mains + 1)):
+            errors.append(
+                "stage 'voice' tts_journal covers main takes for "
+                'parts ' + (', '.join(str(p) for p in
+                                       sorted(main_parts)) or 'none') +
+                ' but checks.synthesis_requests claims ' +
+                str(mains) + ' — the journal must cover every '
+                'synthesized piece the counts claim (V1)')
+    if isinstance(repairs, int) and not isinstance(repairs, bool):
+        if repair_count != repairs:
+            errors.append(
+                "stage 'voice' tts_journal shows " +
+                str(repair_count) + ' completed repair take(s) but '
+                'checks.repair_requests records ' + str(repairs) +
+                ' — a recorded count must mean the journal shows '
+                'exactly that many (V1)')
+    return errors
+
+
 def _evidence_errors(base, stage, entry):
     """Text-lock evidence binding (audit 2026-11-22, findings 7/14).
 
@@ -1414,6 +1657,8 @@ def _evidence_errors(base, stage, entry):
             errors.append("stage 'text_lock' evidence file '" + name +
                           "' has changed since it was bound (SHA-256 "
                           'mismatch): ' + str(p))
+        else:
+            errors.extend(_evidence_content_errors(name, p))
     return errors
 
 
