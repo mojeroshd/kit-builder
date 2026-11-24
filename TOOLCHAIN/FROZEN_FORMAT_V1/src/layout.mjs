@@ -1650,7 +1650,9 @@ export function layoutShot(shot, env) {
       // Pilot iteration -02 (owner ruling): a NumberCard carries a REAL
       // photo backing like every other shot — the -01 card floated on a
       // near-black matte and read as a black screen, and its empty 3.4 s
-      // lead-in defeated blackdetect. Value + label sit on one plate.
+      // lead-in defeated blackdetect. Value + label each sit on their
+      // own plate (per-element plates, post-E8 fix build — see the
+      // plate block below).
       requireAsset(shot, 'NumberCard');
       elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false, camera: cameraFor(shot), ...(focalFor(shot) ? { focal: focalFor(shot) } : {}) });
       const v = shot.props.value;
@@ -1770,22 +1772,77 @@ export function layoutShot(shot, env) {
           maxWidth: safe.w * 0.8, maxLines: 1, letterSpacing: 0.06 * L.label_font_px_at_1080 * s,
         });
       }
+      // WORST-CASE FIT (R8-F4; post-E8 fix build, shora synthesis
+      // decision 4 — Duck's method): the value element and its
+      // plate are sized from the DECLARED final text, but the
+      // renderer interpolates the count CONTINUOUSLY through its
+      // anchors (smoothstep legs) or its reveal window (bezier
+      // easeOut), so a mid-count string can be wider than the
+      // final one — the audit PoC re-anchored a real card through
+      // 999,999,999,999 and every layer passed while the renderer
+      // would have drawn "$999,999,999,999" in a box measured for
+      // "$1,000,000". The renderer draws only at frame instants,
+      // so enumerating every frame of the count window through
+      // the shared formatter (src/format.mjs, the same functions
+      // the renderer draws with) enumerates EVERY string the
+      // count can ever render: the widest of them must fit the
+      // value element's box, or layout fails closed.
+      if (anchors || v.count) {
+        const parsed = parseDeclaredText(v.text);
+        if (parsed) {
+          let widest = v.text;
+          let widestW = fit.width;
+          const consider = (str) => {
+            const w = measureText(str, 'playfair900', fit.size);
+            if (w > widestW) { widestW = w; widest = str; }
+          };
+          if (anchors) {
+            const f0 = Math.floor(anchors[0].at * env.fps);
+            const f1 = Math.ceil(anchors[anchors.length - 1].at * env.fps);
+            for (let f = f0; f <= f1; f++) {
+              consider(formatDeclaredCount(parsed.prefix,
+                anchoredCountValue(anchors, f / env.fps),
+                parsed.suffix, parsed.numericText));
+            }
+          } else {
+            const target = parseFloat(parsed.numericText.replace(/,/g, ''));
+            const spanF = Math.round((v.reveal[1] - v.reveal[0]) * env.fps);
+            for (let f = 0; f <= spanF; f++) {
+              const prog = cubicBezierEase(spanF <= 0 ? 1 : f / spanF, ...FREE_COUNT_EASE);
+              consider(formatDeclaredCount(parsed.prefix, target * prog,
+                parsed.suffix, parsed.numericText));
+            }
+          }
+          if (widestW > fit.width + 1e-6) {
+            throw new LimitError(`${shot.shot_id}: widest count string ${JSON.stringify(widest)} (${round2(widestW)}px at ${round2(fit.size)}px) does not fit the value element's ${round2(fit.width)}px box measured for ${JSON.stringify(v.text)} — an intermediate count value would overflow its plate (worst-case fit, R8-F4)`);
+          }
+        }
+      }
+      // PER-ELEMENT PLATES (plate trilogy part 1; post-E8 fix
+      // build): a plate's geometry follows its content in time.
+      // This card used to build ONE plate — the union of the value
+      // and label boxes, timed to the earliest element — and the
+      // renderer drew it as a static box, so a staggered
+      // value/label rendered as an empty slab (E8_09: the plate
+      // sat 3.77 s before its number). Following the
+      // KineticStatement per-line precedent, the value and the
+      // label now each get their own plate, hugging that element
+      // and timed to that element's onset (0.15 s lead, the
+      // plate-lead allowance): a staggered value/label is
+      // unrepresentable as one early full-size slab.
       // Value plate padding tightened in format v1.7 (pilot
       // iteration -07, owner-approved plate treatment).
       const padX = 24 * s;
       const padY = 14 * s;
       const labelGap = labelFit ? 20 * s : 0;
-      const blockW = Math.max(fit.width, labelFit ? labelFit.width : 0);
-      const blockH = fit.height + labelGap + (labelFit ? labelFit.height : 0);
-      const plateFrom = Math.min(win.rs, labelWin ? labelWin.rs : win.rs);
       elements.push({
         id: `${shot.shot_id}:value-plate`, shot_id: shot.shot_id, kind: 'plate', plate: true,
         frosted: true,
         bbox: {
-          x: round2((W - blockW) / 2 - padX), y: round2(vy - padY),
-          w: round2(blockW + 2 * padX), h: round2(blockH + 2 * padY),
+          x: round2(vx - padX), y: round2(vy - padY),
+          w: round2(fit.width + 2 * padX), h: round2(fit.height + 2 * padY),
         },
-        frames: frames(env.fps, Math.max(0, plateFrom - 0.15), win.out),
+        frames: frames(env.fps, Math.max(0, win.rs - 0.15), win.out),
       });
       elements.push({
         id: `${shot.shot_id}:value`, shot_id: shot.shot_id, kind: 'text', role: 'value',
@@ -1795,6 +1852,18 @@ export function layoutShot(shot, env) {
         ...(anchors ? { anchors: anchors.map((a) => ({ value: a.value, at: a.at })) } : {}),
       });
       if (labelFit && labelWin) {
+        // The label's own plate (per-element plates, above): it
+        // hugs the label and enters with the label — never with
+        // the value, however far apart the two are staggered.
+        elements.push({
+          id: `${shot.shot_id}:value-label-plate`, shot_id: shot.shot_id, kind: 'plate', plate: true,
+          frosted: true,
+          bbox: {
+            x: round2((W - labelFit.width) / 2 - padX), y: round2(vy + fit.height + labelGap - padY),
+            w: round2(labelFit.width + 2 * padX), h: round2(labelFit.height + 2 * padY),
+          },
+          frames: frames(env.fps, Math.max(0, labelWin.rs - 0.15), labelWin.out),
+        });
         elements.push({
           id: `${shot.shot_id}:value-label`, shot_id: shot.shot_id, kind: 'text', role: 'value-label',
           text: shot.props.label.text, fontKey: 'garamond400', fontSize: round2(labelFit.size), plate: true,
@@ -1828,6 +1897,7 @@ export function layoutShot(shot, env) {
       const blockW = fit.width;
       let attrFit = null;
       let attrH = 0;
+      let attrWin = null;
       if (shot.props.attribution) {
         const a = shot.props.attribution;
         if (a.text.length > L.attribution_max_chars) throw new LimitError(`${shot.shot_id}: attribution over limit`);
@@ -1836,13 +1906,27 @@ export function layoutShot(shot, env) {
           maxWidth: blockW, maxLines: 1, letterSpacing: 0.08 * L.attribution_font_px_at_1080 * s,
         });
         attrH = 14 * s + attrFit.height;
+        // The attribution carries its OWN window when the data
+        // declares one (every E8 QuoteCard does: quote at 0.3 s,
+        // attribution at 1.2 s) — layout used to ignore it and
+        // land the attribution with the quote. An attribution
+        // with no declared window keeps the quote's (the golden
+        // fixture's shape).
+        attrWin = a.reveal ? textWindow(shot, a, 'attribution') : win;
       }
       const totalH = fit.height + attrH;
       const by = H * 0.47 - totalH / 2;
+      // PER-ELEMENT PLATES (plate trilogy part 1; post-E8 fix
+      // build — the NumberCard/KineticStatement principle): the
+      // quote and the attribution each get a plate hugging that
+      // element and timed to that element's onset, instead of one
+      // union plate timed to the quote. Plates still exist only
+      // over a photo asset (a bare QuoteCard rides its banked
+      // backdrop plateless, unchanged).
       if (shot.asset) {
         elements.push({
           id: `${shot.shot_id}:quote-plate`, shot_id: shot.shot_id, kind: 'plate', plate: true,
-          bbox: { x: round2((W - blockW) / 2 - 26 * s), y: round2(by - 22 * s), w: round2(blockW + 52 * s), h: round2(totalH + 44 * s) },
+          bbox: { x: round2((W - blockW) / 2 - 26 * s), y: round2(by - 22 * s), w: round2(blockW + 52 * s), h: round2(fit.height + 44 * s) },
           frames: frames(env.fps, Math.max(0, win.rs - 0.15), win.out),
         });
       }
@@ -1853,11 +1937,18 @@ export function layoutShot(shot, env) {
         frames: frames(env.fps, win.rs, win.out),
       });
       if (attrFit) {
+        if (shot.asset) {
+          elements.push({
+            id: `${shot.shot_id}:attribution-plate`, shot_id: shot.shot_id, kind: 'plate', plate: true,
+            bbox: { x: round2((W + blockW) / 2 - attrFit.width - 26 * s), y: round2(by + fit.height + 14 * s - 22 * s), w: round2(attrFit.width + 52 * s), h: round2(attrFit.height + 44 * s) },
+            frames: frames(env.fps, Math.max(0, attrWin.rs - 0.15), attrWin.out),
+          });
+        }
         elements.push({
           id: `${shot.shot_id}:attribution`, shot_id: shot.shot_id, kind: 'text', role: 'attribution',
           text: shot.props.attribution.text, fontKey: 'garamond700', fontSize: round2(attrFit.size), plate: !!shot.asset,
           bbox: { x: round2((W + blockW) / 2 - attrFit.width), y: round2(by + fit.height + 14 * s), w: round2(attrFit.width), h: round2(attrFit.height) },
-          frames: frames(env.fps, win.rs, win.out),
+          frames: frames(env.fps, attrWin.rs, attrWin.out),
         });
       }
       break;
