@@ -26,6 +26,14 @@ def attest(stage, **overrides):
         item = {'rule': rule, 'status': 'done'}
         item.update(overrides.get(rule, {}))
         out.append(item)
+    if stage == 'scene_sample':
+        # D6 is a machine rule for governed entries (post-E8 fix
+        # build) but stays an attestation for grandfathered ones;
+        # the helper carries the legacy line and governed-entry
+        # fixtures strip it explicitly.
+        item = {'rule': 'D6', 'status': 'done'}
+        item.update(overrides.get('D6', {}))
+        out.insert(5, item)
     return out
 
 
@@ -236,11 +244,15 @@ class StageRules(EpisodeStateFixture):
             E.stage_rule_errors(E.load(self.state), 'text_lock'), [])
 
     def test_na_attestation_needs_a_reason(self):
+        # Pinned pre-governance date: a governed 'na' additionally
+        # needs a register row (NaRestriction tests below).
         bad = attest('topic', T1={'status': 'na'})
         with self.assertRaisesRegex(ValueError, "'na' without a reason"):
-            E.record_stage(self.state, 'topic', 'plan.md', 'test', attestations=bad)
+            E.record_stage(self.state, 'topic', 'plan.md', 'test',
+                           '2026-11-19', attestations=bad)
         good = attest('topic', T1={'status': 'na', 'reason': 'no narration claim'})
-        E.record_stage(self.state, 'topic', 'plan.md', 'test', attestations=good)
+        E.record_stage(self.state, 'topic', 'plan.md', 'test',
+                       '2026-11-19', attestations=good)
 
     def test_voice_record_requires_synthesis_count(self):
         self.record_through_text_lock()
@@ -1128,6 +1140,201 @@ class DateGovernance(EpisodeStateFixture):
                                 backfill_register='W-BF')
         self.assertEqual(E._applicability_date(e).isoformat(),
                          '2026-11-26')
+
+
+class NaRestriction(EpisodeStateFixture):
+    """The na restriction (شورا decision, 2026-11-24; R5-#6):
+    governed entries — na invalid for X1–X6/P1–P7; every other
+    na must name an exceptions-register row."""
+
+    def setUp(self):
+        super().setUp()
+        self.register = self.dir / 'exceptions-register.json'
+        self._old_env = os.environ.get(E.REGISTER_ENV)
+        os.environ[E.REGISTER_ENV] = str(self.register)
+        self.addCleanup(self._restore_env)
+        import json
+        self.register.write_text(json.dumps({'version': 1, 'exceptions': [
+            register_row('W-NA-T', rule='T1'),
+            register_row('W-NA-X', rule='X1')]}), encoding='utf-8')
+
+    def _restore_env(self):
+        if self._old_env is None:
+            os.environ.pop(E.REGISTER_ENV, None)
+        else:
+            os.environ[E.REGISTER_ENV] = self._old_env
+
+    def entry(self, stage, atts, day='2026-11-25',
+              seal='2026-11-25T09:00:00+00:00'):
+        import hashlib
+        name = {'topic': 'plan.md', 'text_lock': 'lock.json',
+                'final_package': 'package.zip'}[stage]
+        return {'artifact': name,
+                'sha256': hashlib.sha256(
+                    (name + '-bytes').encode()).hexdigest(),
+                'date': day, 'recorded_by': 'test', 'sealed_on': seal,
+                'attestations': atts}
+
+    def errors(self, stage, entry):
+        record = {'schema': E.SCHEMA, 'episode': 'fixture',
+                  'stage_rules': E.RULES_MARKER, 'stages': {}}
+        return E.stage_rule_errors(record, stage, entry, base=self.dir)
+
+    def test_na_for_x_rule_invalid_even_with_register_row(self):
+        e = self.entry('text_lock', attest(
+            'text_lock', X1={'status': 'na', 'reason': 'r',
+                             'register': 'W-NA-X'}))
+        errs = self.errors('text_lock', e)
+        self.assertTrue(any("cannot be inapplicable" in x for x in errs),
+                        errs)
+
+    def test_na_for_p_rule_invalid(self):
+        e = self.entry('final_package', attest(
+            'final_package', P3={'status': 'na', 'reason': 'r'}))
+        errs = self.errors('final_package', e)
+        self.assertTrue(any("cannot be inapplicable" in x for x in errs),
+                        errs)
+
+    def test_na_other_rule_without_register_row_blocks(self):
+        e = self.entry('topic', attest(
+            'topic', T1={'status': 'na', 'reason': 'r'}))
+        errs = self.errors('topic', e)
+        self.assertTrue(any('without naming an exceptions register row'
+                            in x for x in errs), errs)
+
+    def test_na_other_rule_with_register_row_passes(self):
+        e = self.entry('topic', attest(
+            'topic', T1={'status': 'na', 'reason': 'r',
+                         'register': 'W-NA-T'}))
+        self.assertEqual(self.errors('topic', e), [])
+
+    def test_na_register_row_for_wrong_rule_blocks(self):
+        e = self.entry('topic', attest(
+            'topic', T1={'status': 'na', 'reason': 'r',
+                         'register': 'W-NA-X'}))
+        errs = self.errors('topic', e)
+        self.assertTrue(any('covers rule X1, not T1' in x for x in errs),
+                        errs)
+
+    def test_pre_cutoff_na_with_bare_reason_still_passes(self):
+        e = self.entry('text_lock', attest(
+            'text_lock', X1={'status': 'na', 'reason': 'r'}),
+            day='2026-11-23', seal='2026-11-23')
+        self.assertFalse(any('inapplicable' in x or 'register row' in x
+                             for x in self.errors('text_lock', e)))
+
+
+class D6Machine(EpisodeStateFixture):
+    """D6 machine rule (شورا decision, 2026-11-24; R5-#8):
+    governed scene_sample entries read the hold verdict from
+    the bound preflight record's window_gates.text_hold;
+    grandfathered entries keep the D6 attestation."""
+
+    def setUp(self):
+        super().setUp()
+        (self.dir / 'stills-triage.md').write_text(
+            StillsReviewGate.TRIAGE_TEXT, encoding='utf-8')
+        (self.dir / 'stills-pack.json').write_text(
+            StillsReviewGate.PACK_TEXT, encoding='utf-8')
+
+    def write_preflight(self, gates_marker='pass'):
+        import hashlib, json
+        if gates_marker == 'pass':
+            data = {'window_gates': {'text_hold': {
+                'status': 'PASS', 'min_margin_s': 0.42,
+                'violations': []}}}
+        elif gates_marker == 'fail':
+            data = {'window_gates': {'text_hold': {
+                'status': 'FAIL', 'min_margin_s': -0.3,
+                'violations': ['E9_01 hold 0.9s < 1.2s']}}}
+        else:
+            data = {'tool': 'still_preflight.py'}
+        text = json.dumps(data)
+        (self.dir / 'preflight-record.json').write_text(
+            text, encoding='utf-8')
+        return {'artifact': 'preflight-record.json',
+                'sha256': hashlib.sha256(text.encode()).hexdigest()}
+
+    def entry(self, day='2026-11-25', seal='2026-11-25T09:00:00+00:00',
+              with_d6_line=False, **kw):
+        import hashlib
+        atts = [a for a in attest('scene_sample') if a['rule'] != 'D6']
+        if with_d6_line:
+            atts.insert(5, {'rule': 'D6', 'status': 'done'})
+        e = {'artifact': 'sample.mp4',
+             'sha256': hashlib.sha256(b'sample.mp4-bytes').hexdigest(),
+             'date': day, 'recorded_by': 'test', 'sealed_on': seal,
+             'attestations': atts,
+             'cold_review': {
+                 'file_sha256': hashlib.sha256(
+                     b'sample.mp4-bytes').hexdigest(),
+                 'routes': ['gemini-web'],
+                 'triage_ref': 'stills-triage.md',
+                 'triage_sha256': hashlib.sha256(
+                     StillsReviewGate.TRIAGE_TEXT.encode()).hexdigest()},
+             'stills_review': {
+                 'pack_ref': 'stills-pack.json',
+                 'pack_sha256': hashlib.sha256(
+                     StillsReviewGate.PACK_TEXT.encode()).hexdigest(),
+                 'routes': ['gemini-web'],
+                 'triage_ref': 'stills-triage.md',
+                 'triage_sha256': hashlib.sha256(
+                     StillsReviewGate.TRIAGE_TEXT.encode()).hexdigest(),
+                 'muted_probe': {
+                     'questions': 2,
+                     'results': [
+                         {'qid': 'Q-G5', 'verdict': 'match'},
+                         {'qid': 'Q-G4', 'verdict': 'mismatch',
+                          'note': 'triage note'}]}}}
+        e.update(kw)
+        return e
+
+    def errors(self, entry):
+        record = {'schema': E.SCHEMA, 'episode': 'fixture',
+                  'stage_rules': E.RULES_MARKER, 'stages': {}}
+        return E.stage_rule_errors(record, 'scene_sample', entry,
+                                   base=self.dir)
+
+    def test_governed_without_preflight_binding_blocked(self):
+        errs = self.errors(self.entry())
+        self.assertTrue(any('D6 is BLOCKED' in x for x in errs), errs)
+
+    def test_governed_preflight_without_window_gates_blocked(self):
+        e = self.entry(preflight=self.write_preflight('none'))
+        errs = self.errors(e)
+        self.assertTrue(any('no window_gates.text_hold' in x
+                            for x in errs), errs)
+
+    def test_governed_preflight_pass_passes(self):
+        e = self.entry(preflight=self.write_preflight('pass'))
+        self.assertFalse(any('D6' in x for x in self.errors(e)),
+                         self.errors(e))
+
+    def test_governed_preflight_fail_blocks(self):
+        e = self.entry(preflight=self.write_preflight('fail'))
+        errs = self.errors(e)
+        self.assertTrue(any('text_hold gate reports FAIL' in x
+                            for x in errs), errs)
+
+    def test_governed_d6_attestation_line_rejected(self):
+        e = self.entry(preflight=self.write_preflight('pass'),
+                       with_d6_line=True)
+        errs = self.errors(e)
+        self.assertTrue(any('attestation D6 is not accepted' in x
+                            for x in errs), errs)
+
+    def test_preflight_hash_mismatch_blocks(self):
+        binding = self.write_preflight('pass')
+        binding['sha256'] = '0' * 64
+        errs = self.errors(self.entry(preflight=binding))
+        self.assertTrue(any('changed since it was bound' in x
+                            for x in errs), errs)
+
+    def test_grandfathered_entry_keeps_d6_attestation(self):
+        e = self.entry(day='2026-11-23', seal='2026-11-23',
+                       with_d6_line=True)
+        self.assertFalse(any('D6' in x for x in self.errors(e)),
+                         self.errors(e))
 
 
 if __name__ == '__main__':
