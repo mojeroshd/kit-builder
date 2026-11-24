@@ -20,6 +20,14 @@ points demand:
                                  hold, band draw, count window,
                                  first reveal; R5-#15/#16 with the
                                  addendum's corrected plate logic)
+    asset_mix.py                (the episode's asset mix from
+                                 shotlist + pool data: text-page
+                                 subject vs flat backing, people,
+                                 maps, objects/places, graphics-
+                                 only; W2, post-E8 fix build — a
+                                 measurement embedded in the
+                                 record, gated by episode_state
+                                 D15, never by this tool)
     build_stills_pack.py        (the cold-review pack)
 
 Layer order rationale: both new layers are pure-data checks on
@@ -46,6 +54,11 @@ still of every shot into the record:
       window_gates: {...}   <- window_gates.compute output,
                                verbatim (the shared contract;
                                tools/window_gates.py)
+      asset_mix: {...}      <- asset_mix.compute_mix output's
+                               mix section, verbatim (the shared
+                               contract; tools/asset_mix.py) —
+                               the D15 gate reads text_flat_pct
+                               from here
       asr_words_sha256      <- the ASR word timings the
                                word-sync layer audited against
       stills: {dir, count, fingerprint, files: [{name,
@@ -89,6 +102,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import asset_mix  # noqa: E402  (the asset-mix contract)
 import build_stills_pack as bsp  # noqa: E402  (key-still rules)
 import window_gates  # noqa: E402  (the window-gates contract)
 import word_sync_audit as wsa  # noqa: E402  (R7-F3 layer logic)
@@ -280,6 +294,16 @@ def main() -> int:
           + ", ".join(f"{n}={g['status']}"
                       for n, g in wg["window_gates"].items()) + ")")
 
+    # --- asset-mix measurement (W2): the shotlist + pool mix,
+    # embedded in the record as a sibling section. A pure
+    # measurement — this tool never fails on it; the 40%
+    # flat-backing cap is the episode-state gate's (D15).
+    pool_doc = json.loads(Path(a.pool).read_bytes())
+    mix = asset_mix.compute_mix(shotlist_doc, pool_doc)["asset_mix"]
+    print(f"preflight: asset-mix measured (text-page flat "
+          f"backing {mix['text_flat_pct']:.1f}% of runtime, "
+          f"subject {mix['text_subject_pct']:.1f}%)")
+
     pack_dir = work / "stills-pack"
     r = run([sys.executable, PACKER, "--manifest", manifest_p,
              "--shotlist", shotlist_p, "--cues", a.cues,
@@ -335,6 +359,7 @@ def main() -> int:
                    "window_gates": "PASS", "stills_pack": "PASS"},
         "probes": probes,
         "window_gates": wg["window_gates"],
+        "asset_mix": mix,
         "asr_words_sha256": sha256_bytes(asr_raw),
         "stills": stills_provenance(Path(a.stills_dir)),
     }
