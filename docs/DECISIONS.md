@@ -2237,3 +2237,118 @@ append-only, so the corrections stand here, not as edits:
   entries name them by label only — account 1, account 2,
   account 3 (in the order that entry lists them). History
   is not rewritten; the convention is forward-looking.
+
+## 2026-11-24 — Post-E8 fix build (library v2.4): the consolidated audit fix list lands whole
+
+Decided by شورا (2026-11-24) on the consolidated list from
+audit rounds 4–7 (33 items: 22 tooling/wiring + 11
+gate-semantics), with the E8 plate-timing root fix added.
+شورا record: runtime/repo-review/shora-20261124-audit-fixes.md
+(coordinator's proposal, the three council answers, the
+binding synthesis of 12 decisions, the plate addendum).
+Council chats: Gemini web
+https://gemini.google.com/app/41402e2026633a98 · ChatGPT web
+https://chatgpt.com/c/6b05c0ac-5b88-83ea-8798-184d6131d268 ·
+Duck.ai (Opus 5.5)
+https://duck.ai/?chatID=58d0a069-0616-4e1a-bb14-9031b357cf7c.
+The build landed whole on branch task/post-e8-fix-build;
+E9's scene stage does not start until this build and its
+acceptance test pass (synthesis decision 1), and the gates
+and templates then freeze for the stability count, which
+starts at E9 under v2.4.
+
+What landed, by synthesis decision: word-sync wired into
+still_preflight as a fail-closed layer with the limits.json
+tolerances, plus the window gates (plate lead per element,
+text hold, band draw, count window, first reveal) as a
+second new layer, stills provenance over the whole pack and
+a record self-hash (decision 1 + plate trilogy part 3);
+determinism_check rebuilt on frame-number extraction with
+edit lists applied and key-frame probing (decision 6b);
+the ADJUDICATED outcome model — six states
+(PASS/FAIL/ADJUDICATED/NOT_APPLICABLE/BLOCKED/ERROR),
+adjudications pre-registered and bound to check id +
+artifact hash + episode, the join decoupled so segments are
+preserved and failures surface in the run record (decision
+2); date governance keyed to the FIRST-seal time with the
+24-hour backfill/register rule and git cross-check,
+grandfathering explicit (decision 3); one shared number
+formatter + worst-case-string fit against the plate box
+(decision 4); the face-box mandate scoped to detectable-face
+photo subjects with a verified face_none at pool audit, and
+focal-within-face geometry (decision 5); rendered=measured
+chart binding (value↔valueText); evidence-label schemas for
+the roles that carry one; D6 re-tagged [machine] and made
+real through the preflight binding; the na restriction with
+its non-exemptible list in STAGE_RULES (X1–X6, P1–P7) and
+register rows for conditional na; V1 bound to the TTS
+journal with completeness validated; the uploader's QC
+semantics (AND + content validation, deliverable binding,
+absent rights_status refuses); path-points bounded by the
+contract margin after a survey of all stored data (315
+points, 0 out-of-square; margin 0.0 declared); the
+architecture option deferred, its drift test a required CI
+check, and the ledger policing itself in CI (decisions
+7–10). The plate trilogy: per-element plates in the
+library, per-element lead in check_render section A and in
+the preflight window gates. Plus the two owner workstreams
+recorded in their own entries above (DocPage camera
+variety; the D15 asset-mix gate).
+
+Coordinator rulings made at integration (each in its commit
+message with the five-move summary where a gate moved):
+the worst-case fit target is the element's PLATE box (spill
+into the plate's own padding is the padding's job; spill
+past the plate is the defect — the edge grid's value-max
+case now expects rejection); a QC verdict of FAIL refuses
+the upload (INCOMPLETE stays non-blocking per recorded
+practice); determinism FAIL at the join is recorded loudly
+in gate_outcomes but does not block (R4-C names it a
+spot-check; the 0.5% threshold is unchanged — on E8 the
+frame-accurate checker still reports textured shots above
+it, bake grain being the measured cause — while BLOCKED
+and ERROR still block); verify_stage honours the same
+byte_source in-release boundary the recursive re-hash
+already applied (absent + byte_source verifies on rules;
+absent without, or present-but-changed, fails); the plate
+full-opacity frame is frames.from + 5 in BOTH plate gates
+(the renderer's interpolation), so both report identical
+leads; the join's outcome parser expands check_render's
+real outcomes shape (the two workstreams' formats were
+reconciled on the consumer side, proven against the real
+E8 outcomes file).
+
+Acceptance test (synthesis decision 6 + addendum), executed
+on E8's real records against the merged build: (a) the new
+face/focal checks fail the pre-fix E8_11 pattern — 6 mandate
+violations on the pre-fix pool, E8_11 named; the sealed
+record passes with the measured face box; (b) the repaired
+determinism checker agrees with the frame-accurate table on
+66/66 E8 shots within 0.001% (clean shots 0.000–0.047%);
+(c) the E8_52 map line, pre-registered in an adjudications
+file bound to the master SHA
+350b017c9a9e75faa0b3b711ef49893e259bf570c59c95511697a30e84798248,
+reports ADJUDICATED (section I) and does not fail the run —
+the run's only FAIL is section A's new E8_09 catch, the
+intended one; (d) E8_09's sealed manifest FAILS the repaired
+preflight plate-lead gate (raw lead 3.767 s; 1 violation of
+111 pairs) while every other E8 plate passes, and all other
+window gates pass. Test counts as-run at integration: the
+pre-push pair 199 tests OK; library negative suites,
+window-gates, preflight, determinism, geometry, asset-mix,
+adjacency (6/6), pipeline (28) and outcome (9/9) suites
+PASS; edge grid 69/69; the CI ledger self-check runs 49
+checks with exactly one failure — E5's sealed text_lock,
+a TRUE X5 positive on a record that is never rewritten,
+named in the CI step itself. One suite does not run in
+this environment: text_scan_negative_tests.py needs a
+tesseract binary that neither this VM nor CI provides
+(pre-existing; the tool is untouched by this build).
+
+Baseline: docs/ledger/stability-baseline-20261124.json
+freezes the versions this build leaves behind — library
+v2.4, the gate and validator commits, the rule inventory,
+and the known exceptions (register rows W1–W3, the E8_52
+adjudication pattern, the E5 named defect). Lessons
+L389–L391 record the plate-timing class, the worst-case
+fit, and the determinism extraction method.
