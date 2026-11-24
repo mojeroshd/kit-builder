@@ -1,0 +1,599 @@
+{
+ "spans": [
+  {
+   "id": "B1_S1",
+   "para": "B1",
+   "text": "On March 22, 1792, William Duer wrote to the man he owed two hundred and three thousand dollars: \"I am now secure from my enemies, and feeling the purity of my heart I defy the world.",
+   "span_start": 0.0,
+   "span_end": 13.06
+  },
+  {
+   "id": "B1_S2",
+   "para": "B1",
+   "text": "The next day, Duer was in debtors' prison.",
+   "span_start": 13.06,
+   "span_end": 15.94
+  },
+  {
+   "id": "B1_S3",
+   "para": "B1",
+   "text": "He would die there.",
+   "span_start": 15.94,
+   "span_end": 17.36
+  },
+  {
+   "id": "B1_S4",
+   "para": "B1",
+   "text": "Eight weeks later, twenty-four brokers signed a single page of promises \u2014 the paper the New York Stock Exchange counts as its birth certificate.",
+   "span_start": 17.36,
+   "span_end": 25.22
+  },
+  {
+   "id": "B1_S5",
+   "para": "B1",
+   "text": "This is the story of the crash that page answered: America's first.",
+   "span_start": 25.22,
+   "span_end": 30.3
+  },
+  {
+   "id": "B2_S1",
+   "para": "B2",
+   "text": "In the spring of 1792, the United States government was not yet three years old; its market for government debt was younger still.",
+   "span_start": 30.3,
+   "span_end": 38.0
+  },
+  {
+   "id": "B2_S2",
+   "para": "B2",
+   "text": "Within weeks, bonds lost a quarter of their value, America's most connected speculator stopped paying, and the Treasury Secretary invented the rescue central banks still use.",
+   "span_start": 38.0,
+   "span_end": 48.34
+  },
+  {
+   "id": "B2_S3",
+   "para": "B2",
+   "text": "So who paid for the first Wall Street crash, who profited, and who was left holding the paper?",
+   "span_start": 48.34,
+   "span_end": 54.66
+  },
+  {
+   "id": "B3_S1",
+   "para": "B3",
+   "text": "To follow the money, start with the machine Hamilton built.",
+   "span_start": 54.66,
+   "span_end": 58.3
+  },
+  {
+   "id": "B3_S2",
+   "para": "B3",
+   "text": "In 1790 and 1791, Hamilton converted the republic's war debts \u2014 sixty-four and a half million of domestic debt \u2014 into new federal bonds.",
+   "span_start": 58.3,
+   "span_end": 68.04
+  },
+  {
+   "id": "B3_S3",
+   "para": "B3",
+   "text": "The workhorse issue was the \"sixes\": bonds paying six percent interest.",
+   "span_start": 68.04,
+   "span_end": 72.657
+  },
+  {
+   "id": "B3_S4",
+   "para": "B3",
+   "text": "Beside them sat the \"threes,\" at three percent, and the \"deferreds,\" which wouldn't pay interest until 1801.",
+   "span_start": 72.657,
+   "span_end": 79.197
+  },
+  {
+   "id": "B3_S5",
+   "para": "B3",
+   "text": "Then, in February 1791, Washington signed the Bank of the United States charter: ten million in capital, twenty-five thousand shares at four hundred dollars each.",
+   "span_start": 79.197,
+   "span_end": 88.557
+  },
+  {
+   "id": "B3_S6",
+   "para": "B3",
+   "text": "Twenty-five dollars down bought a \"scrip\" \u2014 a claim on a share \u2014 the rest in installments over two years.",
+   "span_start": 88.557,
+   "span_end": 96.497
+  },
+  {
+   "id": "B3_S7",
+   "para": "B3",
+   "text": "And here is the gear the crash turns on: three quarters of every installment could be paid not in gold or silver, but in sixes.",
+   "span_start": 96.497,
+   "span_end": 104.017
+  },
+  {
+   "id": "B3_S8",
+   "para": "B3",
+   "text": "Every man who wanted bank shares first had to get his hands on sixes.",
+   "span_start": 104.017,
+   "span_end": 107.357
+  },
+  {
+   "id": "B3_S9",
+   "para": "B3",
+   "text": "Hamilton also built a quieter tool: a sinking fund, to buy back the debt.",
+   "span_start": 107.357,
+   "span_end": 113.057
+  },
+  {
+   "id": "B3_S10",
+   "para": "B3",
+   "text": "It answered to a commission of five \u2014 the Vice President, the Chief Justice, the Secretary of State, the Attorney General, and Hamilton.",
+   "span_start": 113.057,
+   "span_end": 121.357
+  },
+  {
+   "id": "B4_S1",
+   "para": "B4",
+   "text": "The machine got its first test in August 1791, before the bank had even opened.",
+   "span_start": 121.357,
+   "span_end": 127.577
+  },
+  {
+   "id": "B4_S2",
+   "para": "B4",
+   "text": "Scrips \u2014 the twenty-five-dollar claims \u2014 were bid up in New York to two hundred and eighty dollars, reportedly past three hundred in Philadelphia.",
+   "span_start": 127.577,
+   "span_end": 134.757
+  },
+  {
+   "id": "B4_S3",
+   "para": "B4",
+   "text": "Then the bubble popped, and prices began to slide.",
+   "span_start": 134.757,
+   "span_end": 138.637
+  },
+  {
+   "id": "B4_S4",
+   "para": "B4",
+   "text": "Hamilton moved within days: the commissioners authorized three to four hundred thousand dollars of purchases, and Seton, the Bank of New York's cashier, bought two hundred thousand worth in New York.",
+   "span_start": 138.637,
+   "span_end": 148.554
+  },
+  {
+   "id": "B4_S5",
+   "para": "B4",
+   "text": "The slide stopped.",
+   "span_start": 148.554,
+   "span_end": 150.154
+  },
+  {
+   "id": "B4_S6",
+   "para": "B4",
+   "text": "Seton wrote to Hamilton: \"You have the blessings of thousands here.",
+   "span_start": 150.154,
+   "span_end": 154.114
+  },
+  {
+   "id": "B4_S7",
+   "para": "B4",
+   "text": "But the rescue taught a dangerous lesson: when prices fell far enough, Hamilton would buy.",
+   "span_start": 154.114,
+   "span_end": 160.274
+  },
+  {
+   "id": "B5_S1",
+   "para": "B5",
+   "text": "The Bank of the United States opened that December, and lent like a bank that had never seen a crisis \u2014 because it hadn't.",
+   "span_start": 160.274,
+   "span_end": 166.154
+  },
+  {
+   "id": "B5_S2",
+   "para": "B5",
+   "text": "By January 31, it had made two point seven million dollars in loans, against just two point two million in notes and deposits.",
+   "span_start": 166.154,
+   "span_end": 173.534
+  },
+  {
+   "id": "B5_S3",
+   "para": "B5",
+   "text": "Duer was no outsider: signer of the Articles of Confederation, a fortune made supplying the Continental Army, Hamilton's assistant secretary at the Treasury \u2014 until he resigned rather than obey the law against Treasury officials speculating in federal securities.",
+   "span_start": 173.534,
+   "span_end": 187.274
+  },
+  {
+   "id": "B5_S4",
+   "para": "B5",
+   "text": "At the end of 1791 he partnered with Alexander Macomb, one of New York's richest men: Macomb's money, Duer's talents, profits split equally.",
+   "span_start": 187.274,
+   "span_end": 196.214
+  },
+  {
+   "id": "B5_S5",
+   "para": "B5",
+   "text": "Together they issued their own notes and endorsed each other's paper \u2014 credit manufactured from their own signatures \u2014 and borrowed from the national bank besides.",
+   "span_start": 196.214,
+   "span_end": 204.214
+  },
+  {
+   "id": "B5_S6",
+   "para": "B5",
+   "text": "Their plan had two moves: float a rival bank to frighten down the Bank of New York's stock and seize it; then corner the sixes every shareholder needed for his next installment.",
+   "span_start": 204.214,
+   "span_end": 213.67
+  },
+  {
+   "id": "B5_S7",
+   "para": "B5",
+   "text": "And Duer played a deeper game: with partnership money he bet the Bank of New York would be taken over; in his own account, he bet it would not \u2014 so if the takeover failed, the partnership lost and Duer personally profited.",
+   "span_start": 213.67,
+   "span_end": 225.55
+  },
+  {
+   "id": "B5_S8",
+   "para": "B5",
+   "text": "Money poured in: Walter Livingston alone lent him two hundred and three thousand dollars, when not even five dozen New Yorkers were worth half that.",
+   "span_start": 225.55,
+   "span_end": 234.19
+  },
+  {
+   "id": "B5_S9",
+   "para": "B5",
+   "text": "Sixes climbed from a hundred and ten in December to a hundred and twenty-five by mid-January.",
+   "span_start": 234.19,
+   "span_end": 239.95
+  },
+  {
+   "id": "B6_S1",
+   "para": "B6",
+   "text": "Hamilton had feared this months before, during the first panic: \"a bubble connected with my operations\", he had written to Senator Rufus King, \"is of all the enemies I have to fear, in my judgment the most formidable.",
+   "span_start": 239.95,
+   "span_end": 256.19
+  },
+  {
+   "id": "B6_S2",
+   "para": "B6",
+   "text": "On January 18 he wrote to Seton in alarm about the speculators' new bank: its effects could only be \"pernicious\"; it was \"giving a wild air to everything.",
+   "span_start": 256.19,
+   "span_end": 267.39
+  },
+  {
+   "id": "B6_S3",
+   "para": "B6",
+   "text": "On February 10 came the prophecy: \"The superstructure of Credit,\" Hamilton wrote, \"is now too vast for the foundation.",
+   "span_start": 267.39,
+   "span_end": 275.33
+  },
+  {
+   "id": "B6_S4",
+   "para": "B6",
+   "text": "It must be gradually brought within more reasonable dimensions or it will tumble.",
+   "span_start": 275.33,
+   "span_end": 281.227
+  },
+  {
+   "id": "B6_S5",
+   "para": "B6",
+   "text": "Hamilton begged the banks to tighten gradually.",
+   "span_start": 281.227,
+   "span_end": 284.347
+  },
+  {
+   "id": "B6_S6",
+   "para": "B6",
+   "text": "They slammed on the brakes instead.",
+   "span_start": 284.347,
+   "span_end": 286.607
+  },
+  {
+   "id": "B6_S7",
+   "para": "B6",
+   "text": "The national bank's specie \u2014 gold and silver \u2014 drained from seven hundred and six thousand on December 29 to two hundred and forty-four thousand by March 9 \u2014 two-thirds of its gold and silver, gone in ten weeks; its lending was cut by nearly a quarter.",
+   "span_start": 286.607,
+   "span_end": 303.327
+  },
+  {
+   "id": "B6_S8",
+   "para": "B6",
+   "text": "On March 2, Hamilton had already drawn the line: \"there must be a line of separation between honest Men & knaves, between respectable Stockholders and dealers in the funds, and mere unprincipled Gamblers.\"",
+   "span_start": 303.327,
+   "span_end": 317.627
+  },
+  {
+   "id": "B7_S1",
+   "para": "B7",
+   "text": "On March 9, 1792, Duer stopped paying his debts \u2014 and an old lawsuit over his Treasury Board accounts landed at the same moment.",
+   "span_start": 317.627,
+   "span_end": 326.447
+  },
+  {
+   "id": "B7_S2",
+   "para": "B7",
+   "text": "Sixes fell from nearly a hundred and twenty-six on March 5 to ninety-five on March 20 \u2014 a quarter of their value, gone in two weeks.",
+   "span_start": 326.447,
+   "span_end": 335.647
+  },
+  {
+   "id": "B7_S3",
+   "para": "B7",
+   "text": "Bank of the United States shares fell thirty percent; the Society for Establishing Useful Manufactures, forty-five; Bank of New York shares, nearly twenty.",
+   "span_start": 335.647,
+   "span_end": 343.747
+  },
+  {
+   "id": "B7_S4",
+   "para": "B7",
+   "text": "Because the speculators had endorsed each other's notes, one default became everyone's: on the worst day, twenty-five failures were reported in New York.",
+   "span_start": 343.747,
+   "span_end": 354.66
+  },
+  {
+   "id": "B7_S5",
+   "para": "B7",
+   "text": "Macomb failed in early April and followed Duer into debtors' prison.",
+   "span_start": 354.66,
+   "span_end": 359.1
+  },
+  {
+   "id": "B7_S6",
+   "para": "B7",
+   "text": "Duer wrote to Hamilton that the circumstances were \"too long and too Painful to detail.",
+   "span_start": 359.1,
+   "span_end": 365.08
+  },
+  {
+   "id": "B7_S7",
+   "para": "B7",
+   "text": "Hamilton's answer was a lesson, not a lifeline: \"act with fortitude and honor.\"",
+   "span_start": 365.08,
+   "span_end": 370.9
+  },
+  {
+   "id": "B8_S1",
+   "para": "B8",
+   "text": "On March 19, Hamilton began the rescue: the Bank of New York was pressed to lend against pledged government stock \u2014 \"This foundation of Credit,\" Hamilton reminded Seton, \"you are sure is a good one.",
+   "span_start": 370.9,
+   "span_end": 382.96
+  },
+  {
+   "id": "B8_S2",
+   "para": "B8",
+   "text": "That same night, before any board had voted, the Treasurer, Samuel Meredith, was already buying with the little over fifty thousand dollars left from the summer's authorization.",
+   "span_start": 382.96,
+   "span_end": 392.48
+  },
+  {
+   "id": "B8_S3",
+   "para": "B8",
+   "text": "Three days later, in a letter unpublished until 2005, came the full design: the bank would take in up to a million in stock deposits, lend against them at seven percent \u2014 a penalty rate \u2014 and if it got stuck with the collateral, the Treasury would take five hundred thousand off its hands.",
+   "span_start": 392.48,
+   "span_end": 407.98
+  },
+  {
+   "id": "B8_S4",
+   "para": "B8",
+   "text": "On Sunday, March 25, he went further: Seton was authorized to buy for the sinking fund before the commission had formally approved it \u2014 and not to \"declare on whose account you act.",
+   "span_start": 407.98,
+   "span_end": 419.0
+  },
+  {
+   "id": "B8_S5",
+   "para": "B8",
+   "text": "The next day the commission caught up: over Jefferson's lone dissent, it authorized a hundred thousand dollars of purchases.",
+   "span_start": 419.0,
+   "span_end": 426.253
+  },
+  {
+   "id": "B8_S6",
+   "para": "B8",
+   "text": "The buying was spread among upwards of eighty sellers \u2014 and by mid-April, the distress had vanished.",
+   "span_start": 426.253,
+   "span_end": 432.233
+  },
+  {
+   "id": "B9_S1",
+   "para": "B9",
+   "text": "Now the ledger: who paid, who profited, who bore the cost.",
+   "span_start": 432.233,
+   "span_end": 436.993
+  },
+  {
+   "id": "B9_S2",
+   "para": "B9",
+   "text": "The public paid first \u2014 and bought cheap: the sinking fund spent two hundred and forty-three thousand buying the government's own bonds.",
+   "span_start": 436.993,
+   "span_end": 444.293
+  },
+  {
+   "id": "B9_S3",
+   "para": "B9",
+   "text": "Across everything it bought \u2014 sixes near par, the threes and deferreds far below it \u2014 the average came to about seventy-five cents on the dollar of face value, paid in gold and silver.",
+   "span_start": 444.293,
+   "span_end": 454.153
+  },
+  {
+   "id": "B9_S4",
+   "para": "B9",
+   "text": "Jefferson, who had voted against the purchases, signed the commissioners' report accounting for them to Congress.",
+   "span_start": 454.153,
+   "span_end": 459.753
+  },
+  {
+   "id": "B9_S5",
+   "para": "B9",
+   "text": "Who profited?",
+   "span_start": 459.753,
+   "span_end": 460.813
+  },
+  {
+   "id": "B9_S6",
+   "para": "B9",
+   "text": "The dealers who sold into the rescue \u2014 upwards of eighty of them \u2014 got a buyer when no one else would buy.",
+   "span_start": 460.813,
+   "span_end": 466.953
+  },
+  {
+   "id": "B9_S7",
+   "para": "B9",
+   "text": "The fall was arrested; the sixes steadied \u2014 though no one who had bought at the peak was made whole.",
+   "span_start": 466.953,
+   "span_end": 472.393
+  },
+  {
+   "id": "B9_S8",
+   "para": "B9",
+   "text": "Hamilton profited in the only currency he was collecting: his system survived, and so did his design for every rescue since.",
+   "span_start": 472.393,
+   "span_end": 479.033
+  },
+  {
+   "id": "B10_S1",
+   "para": "B10",
+   "text": "Who bore the cost?",
+   "span_start": 479.033,
+   "span_end": 481.093
+  },
+  {
+   "id": "B10_S2",
+   "para": "B10",
+   "text": "Start with the lenders.",
+   "span_start": 481.093,
+   "span_end": 482.793
+  },
+  {
+   "id": "B10_S3",
+   "para": "B10",
+   "text": "Walter Livingston's two hundred and three thousand went into Duer's machine; he ended by announcing his own insolvency, and retreating to his family's estates upstate.",
+   "span_start": 482.793,
+   "span_end": 492.993
+  },
+  {
+   "id": "B10_S4",
+   "para": "B10",
+   "text": "Below the great names, the losses ran through everyone who had lent on the speculators' signatures \u2014 and how much was ever repaid is unknown: Duer died owing it.",
+   "span_start": 492.993,
+   "span_end": 503.065
+  },
+  {
+   "id": "B10_S5",
+   "para": "B10",
+   "text": "Jefferson, who hated the speculators, reckoned their losses at five million dollars \u2014 by his count, the value of all the real estate in New York.",
+   "span_start": 503.065,
+   "span_end": 510.945
+  },
+  {
+   "id": "B10_S6",
+   "para": "B10",
+   "text": "A cooler later estimate put the wreck nearer three million, impoverishing many in all classes.",
+   "span_start": 510.945,
+   "span_end": 517.625
+  },
+  {
+   "id": "B10_S7",
+   "para": "B10",
+   "text": "Duer bore the heaviest cost: everything lost, then his freedom \u2014 debtors' prison in March 1792, dead there in 1799, never out alive.",
+   "span_start": 517.625,
+   "span_end": 527.725
+  },
+  {
+   "id": "B10_S8",
+   "para": "B10",
+   "text": "Who walked away clean?",
+   "span_start": 527.725,
+   "span_end": 529.705
+  },
+  {
+   "id": "B10_S9",
+   "para": "B10",
+   "text": "Hamilton \u2014 who refused even a friend's request for advance word of his plans, and never speculated on his own account.",
+   "span_start": 529.705,
+   "span_end": 536.365
+  },
+  {
+   "id": "B10_S10",
+   "para": "B10",
+   "text": "The banks walked away clean: not one American bank failed.",
+   "span_start": 536.365,
+   "span_end": 540.065
+  },
+  {
+   "id": "B10_S11",
+   "para": "B10",
+   "text": "And the market walked away with a rulebook \u2014 which brings us back to that single page.",
+   "span_start": 540.065,
+   "span_end": 546.245
+  },
+  {
+   "id": "B11_S1",
+   "para": "B11",
+   "text": "There was no recession: the economy grew every year from 1790 to 1796.",
+   "span_start": 546.245,
+   "span_end": 551.745
+  },
+  {
+   "id": "B11_S2",
+   "para": "B11",
+   "text": "No American bank would fail until 1809; no comparable peacetime crisis came until 1819.",
+   "span_start": 551.745,
+   "span_end": 558.725
+  },
+  {
+   "id": "B11_S3",
+   "para": "B11",
+   "text": "Hamilton had written the central banker's playbook \u2014 lend freely, on good collateral, at a penalty rate \u2014 eighty-one years before Bagehot gave it a name.",
+   "span_start": 558.725,
+   "span_end": 568.078
+  },
+  {
+   "id": "B11_S4",
+   "para": "B11",
+   "text": "And he had called it something else \u2014 debt reduction \u2014 because rescuing speculators was the one thing he could not be seen to do.",
+   "span_start": 568.078,
+   "span_end": 575.558
+  },
+  {
+   "id": "B11_S5",
+   "para": "B11",
+   "text": "On May 17, the twenty-four signed: no public stock \"at a less rate than one quarter percent Commission on the Specie value\", and \"preference to each other in our Negotiations.",
+   "span_start": 575.558,
+   "span_end": 586.518
+  },
+  {
+   "id": "B11_S6",
+   "para": "B11",
+   "text": "At least ten of those names appear weeks earlier in Seton's accounts \u2014 men the rescue itself had bought bonds from.",
+   "span_start": 586.518,
+   "span_end": 593.478
+  },
+  {
+   "id": "B11_S7",
+   "para": "B11",
+   "text": "The signing beneath a buttonwood tree is legend; the paper is real, and sits in the New York Stock Exchange's archives still.",
+   "span_start": 593.478,
+   "span_end": 600.218
+  },
+  {
+   "id": "B11_S8",
+   "para": "B11",
+   "text": "The pattern set that spring repeats ever since: the system gets rescued; the speculator does not.",
+   "span_start": 600.218,
+   "span_end": 607.718
+  },
+  {
+   "id": "B11_S9",
+   "para": "B11",
+   "text": "William Duer got a cell.",
+   "span_start": 607.718,
+   "span_end": 609.638
+  },
+  {
+   "id": "B11_S10",
+   "para": "B11",
+   "text": "The market got a rulebook.",
+   "span_start": 609.638,
+   "span_end": 611.558
+  },
+  {
+   "id": "B11_S11",
+   "para": "B11",
+   "text": "And the losses were left with those who had lent to a man whose only collateral was confidence.",
+   "span_start": 611.558,
+   "span_end": 616.76
+  }
+ ]
+}

@@ -1,0 +1,544 @@
+{
+ "assets": {
+  "duer-oval": {
+   "file": "duer-oval.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Halftone print of a miniature portrait in an oval, captioned on the page 'COL. WILLIAM DUER. MINIATURE. OWNER, JAMES G. KING DUER, GREAT GRANDSON, NEW YORK.': a powdered-haired man in a light coat with a high collar. Library of Congress record: Colonel William Duer, 1747\u20131799.",
+   "narration_line": "On March 22, 1792, William Duer wrote to the man he owed two hundred and three thousand dollars: \"I am now secure from my enemies, and feeling the purity of my heart I defy the world.",
+   "credit": "Col. William Duer \u2014 miniature portrait (Library of Congress)",
+   "content_class": "photograph"
+  },
+  "gaz-0310-p1": {
+   "file": "gaz-0310-p1.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed page 362 of the Gazette of the United States (John Fenno, Philadelphia), issue of Saturday, March 10, 1792 \u2014 the masthead and date were read on the issue's first page (p. 361); this page carries the issue's running head and folio. Dense federal-paper columns. Texture under typography; no specific printed claim is drawn from it.",
+   "narration_line": "The next day, Duer was in debtors' prison.",
+   "credit": "Gazette of the United States \u2014 March 10, 1792",
+   "content_class": "document"
+  },
+  "ny-plan-1797": {
+   "file": "ny-plan-1797.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Engraved plan titled on the sheet 'A NEW AND ACCURATE PLAN of the CITY of NEW YORK in the STATE of NEW YORK in NORTH AMERICA', published 1797 (the Taylor plan): lower Manhattan's street grid, wards, East River slips and wharves lettered along the waterfront, Brooklyn at lower right.",
+   "narration_line": "Eight weeks later, twenty-four brokers signed a single page of promises \u2014 the paper the New York Stock Exchange counts as its birth certificate.",
+   "credit": "A New and Accurate Plan of the City of New York \u2014 Taylor, 1797",
+   "content_class": "map"
+  },
+  "wall-st-trinity": {
+   "file": "wall-st-trinity.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Print from a contemporary drawing, captioned on the sheet '...ET AND TRINITY CHURCH, NEW YORK, IN 1789': the Old City Hall (Federal Hall) on Wall Street with its cupola, Trinity Church's spire at left, townspeople and a carriage on the street. Library of Congress copy.",
+   "narration_line": "This is the story of the crash that page answered: America's first.",
+   "credit": "Federal Hall, Wall Street and Trinity Church, New York, in 1789 (Library of Congress)",
+   "content_class": "photograph"
+  },
+  "tontine-loc": {
+   "file": "tontine-loc.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Engraving captioned on the sheet 'THE TONTINE COFFEE HOUSE, WALL & WATER STREETS, ABOUT 1797 \u2014 FROM A PAINTING OWNED BY THE NEW-YORK HISTORICAL SOCIETY': the coffee house corner with sledges, barrels and a crowd in a winter street. Library of Congress copy (Society of Iconophiles print).",
+   "narration_line": "In the spring of 1792, the United States government was not yet three years old; its market for government debt was younger still.",
+   "credit": "The Tontine Coffee House, Wall & Water Streets, about 1797 (Library of Congress)",
+   "content_class": "photograph"
+  },
+  "gaz-0324-p0": {
+   "file": "gaz-0324-p0.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "First page (p. 377) of the Gazette of the United States, issue of Saturday, March 24, 1792: masthead 'Gazette of the United States', 'A NATIONAL PAPER, PUBLISHED WEDNESDAYS AND SATURDAYS BY JOHN FENNO, No. 69, HIGH-STREET, PHILADELPHIA', date line read on the page. Texture under typography; no specific printed claim is drawn from it.",
+   "narration_line": "Within weeks, bonds lost a quarter of their value, America's most connected speculator stopped paying, and the Treasury Secretary invented the rescue central banks still use.",
+   "credit": "Gazette of the United States \u2014 March 24, 1792",
+   "content_class": "document"
+  },
+  "gaz-0225-p0": {
+   "file": "gaz-0225-p0.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "First page (p. 345) of the Gazette of the United States, issue of Saturday, February 25, 1792: masthead and Fenno imprint read on the page; folio 345 printed above the masthead. Texture under typography; no specific printed claim is drawn from it.",
+   "narration_line": "So who paid for the first Wall Street crash, who profited, and who was left holding the paper?",
+   "credit": "Gazette of the United States \u2014 February 25, 1792",
+   "content_class": "document"
+  },
+  "state-house": {
+   "file": "state-house.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Hand-coloured engraving captioned 'STATE-HOUSE' from Birch's Views of Philadelphia (1800): the Pennsylvania State House from Chestnut Street with the street running past. Library of Congress copy.",
+   "narration_line": "To follow the money, start with the machine Hamilton built.",
+   "credit": "State House, Philadelphia \u2014 Birch's Views, 1800 (Library of Congress)",
+   "content_class": "photograph"
+  },
+  "high-street": {
+   "file": "high-street.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Engraving captioned 'HIGH STREET, with the First Presbyterian CHURCH, PHILADELPHIA' from Birch's Views (1800): the market street with the church portico, shoppers and carts. Library of Congress copy.",
+   "narration_line": "In 1790 and 1791, Hamilton converted the republic's war debts \u2014 sixty-four and a half million of domestic debt \u2014 into new federal bonds.",
+   "credit": "High Street, Philadelphia \u2014 Birch's Views, 1800 (Library of Congress)",
+   "content_class": "photograph"
+  },
+  "gaz-0201-p1": {
+   "file": "gaz-0201-p1.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed page 318 of the Gazette of the United States, issue of Wednesday, February 1, 1792 (masthead, imprint and date read on the issue's first page, p. 317). Texture under typography; no specific printed claim is drawn from it.",
+   "narration_line": "The workhorse issue was the \"sixes\": bonds paying six percent interest.",
+   "credit": "Gazette of the United States \u2014 February 1, 1792",
+   "content_class": "document"
+  },
+  "washington": {
+   "file": "washington.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Gilbert Stuart's 1796 'Athenaeum' portrait of George Washington (the unfinished canvas): head and shoulders against a dark ground. Public-domain copy via Wikimedia Commons.",
+   "narration_line": "Then, in February 1791, Washington signed the Bank of the United States charter: ten million in capital, twenty-five thousand shares at four hundred dollars each.",
+   "credit": "George Washington, by Gilbert Stuart, 1796",
+   "content_class": "photograph"
+  },
+  "state-house-back": {
+   "file": "state-house-back.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Engraving 'Back of the State House, Philadelphia' from Birch's Views (designed and published 1800; Library of Congress restrike): the State House yard side with trees and outbuildings.",
+   "narration_line": "Twenty-five dollars down bought a \"scrip\" \u2014 a claim on a share \u2014 the rest in installments over two years.",
+   "credit": "Back of the State House, Philadelphia \u2014 Birch's Views, 1800 (Library of Congress)",
+   "content_class": "photograph"
+  },
+  "gaz-0201-p3": {
+   "file": "gaz-0201-p3.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed page 320 of the Gazette of the United States, issue of Wednesday, February 1, 1792. Texture under typography; no specific printed claim is drawn from it.",
+   "narration_line": "Every man who wanted bank shares first had to get his hands on sixes.",
+   "credit": "Gazette of the United States \u2014 February 1, 1792",
+   "content_class": "document"
+  },
+  "jay": {
+   "file": "jay.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Portrait print of John Jay seated in judicial robes, dated 1796 in the Library of Congress record ('[John Jay, half-length portrait, seated]'). Jay sat on the sinking-fund commission as Chief Justice.",
+   "narration_line": "Hamilton also built a quieter tool: a sinking fund, to buy back the debt.",
+   "credit": "John Jay \u2014 portrait print, 1796 (Library of Congress)",
+   "content_class": "photograph"
+  },
+  "gaz-0310-p2": {
+   "file": "gaz-0310-p2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed page 363 of the Gazette of the United States, issue of Saturday, March 10, 1792. Texture under typography; no specific printed claim is drawn from it.",
+   "narration_line": "The machine got its first test in August 1791, before the bank had even opened.",
+   "credit": "Gazette of the United States \u2014 March 10, 1792",
+   "content_class": "document"
+  },
+  "gaz-0324-p1": {
+   "file": "gaz-0324-p1.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed page 378 of the Gazette of the United States, issue of Saturday, March 24, 1792. Texture under typography; no specific printed claim is drawn from it.",
+   "narration_line": "Scrips \u2014 the twenty-five-dollar claims \u2014 were bid up in New York to two hundred and eighty dollars, reportedly past three hundred in Philadelphia.",
+   "credit": "Gazette of the United States \u2014 March 24, 1792",
+   "content_class": "document"
+  },
+  "gaz-0310-p3": {
+   "file": "gaz-0310-p3.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed page 364 of the Gazette of the United States, issue of Saturday, March 10, 1792. Texture under typography; no specific printed claim is drawn from it.",
+   "narration_line": "Then the bubble popped, and prices began to slide.",
+   "credit": "Gazette of the United States \u2014 March 10, 1792",
+   "content_class": "document"
+  },
+  "gaz-0324-p2": {
+   "file": "gaz-0324-p2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed page 379 of the Gazette of the United States, issue of Saturday, March 24, 1792. Texture under typography; no specific printed claim is drawn from it.",
+   "narration_line": "Hamilton moved within days: the commissioners authorized three to four hundred thousand dollars of purchases, and Seton, the Bank of New York's cashier, bought two hundred thousand worth in New York.",
+   "credit": "Gazette of the United States \u2014 March 24, 1792",
+   "content_class": "document"
+  },
+  "gaz-0324-p3": {
+   "file": "gaz-0324-p3.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed page 380 of the Gazette of the United States, issue of Saturday, March 24, 1792. Texture under typography; no specific printed claim is drawn from it.",
+   "narration_line": "But the rescue taught a dangerous lesson: when prices fell far enough, Hamilton would buy.",
+   "credit": "Gazette of the United States \u2014 March 24, 1792",
+   "content_class": "document"
+  },
+  "bus-philly": {
+   "file": "bus-philly.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Hand-coloured engraving captioned on the sheet 'BANK of the UNITED STATES, in Third Street PHILADELPHIA' from Birch's Views (1800): the bank's columned marble front, horse-drawn carts and workmen in Third Street. Library of Congress copy.",
+   "narration_line": "The Bank of the United States opened that December, and lent like a bank that had never seen a crisis \u2014 because it hadn't.",
+   "credit": "Bank of the United States, in Third Street, Philadelphia \u2014 Birch's Views, 1800 (Library of Congress)",
+   "content_class": "photograph"
+  },
+  "gaz-0331-p0": {
+   "file": "gaz-0331-p0.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "First page (p. 385) of the Gazette of the United States, issue of Saturday, March 31, 1792: masthead and Fenno imprint; the issue prints Treasury funding tables. Texture under the chart; no specific printed claim is drawn from it.",
+   "narration_line": "By January 31, it had made two point seven million dollars in loans, against just two point two million in notes and deposits.",
+   "credit": "Gazette of the United States \u2014 March 31, 1792",
+   "content_class": "document"
+  },
+  "duer": {
+   "file": "duer.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Engraved bust portrait captioned on the plate 'WILLIAM DUER. Member of the Continental Congress' with a facsimile signature 'Wm. Duer' below: a young man in a dark coat and white cravat. New York Public Library copy.",
+   "narration_line": "Duer was no outsider: signer of the Articles of Confederation, a fortune made supplying the Continental Army, Hamilton's assistant secretary at the Treasury \u2014 until he resigned rather than obey the law against Treasury officials speculating in federal securities.",
+   "credit": "William Duer \u2014 engraving (New York Public Library)",
+   "content_class": "photograph"
+  },
+  "gaz-0331-p2": {
+   "file": "gaz-0331-p2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed page 387 of the Gazette of the United States, issue of Saturday, March 31, 1792. Texture under typography; no specific printed claim is drawn from it.",
+   "narration_line": "At the end of 1791 he partnered with Alexander Macomb, one of New York's richest men: Macomb's money, Duer's talents, profits split equally.",
+   "credit": "Gazette of the United States \u2014 March 31, 1792",
+   "content_class": "document"
+  },
+  "gaz-0331-p3": {
+   "file": "gaz-0331-p3.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed page 388 of the Gazette of the United States, issue of Saturday, March 31, 1792. Texture under typography; no specific printed claim is drawn from it.",
+   "narration_line": "Their plan had two moves: float a rival bank to frighten down the Bank of New York's stock and seize it; then corner the sixes every shareholder needed for his next installment.",
+   "credit": "Gazette of the United States \u2014 March 31, 1792",
+   "content_class": "document"
+  },
+  "gaz-0201-p0": {
+   "file": "gaz-0201-p0.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "First page (p. 317) of the Gazette of the United States, issue of Wednesday, February 1, 1792: masthead 'Gazette of the United States', Fenno imprint and the date line 'WEDNESDAY, FEBRUARY 1, 1792' read on the page; '[No. 80, of Vol. III.]'. Texture under the number card; no specific printed claim is drawn from it.",
+   "narration_line": "Money poured in: Walter Livingston alone lent him two hundred and three thousand dollars, when not even five dozen New Yorkers were worth half that.",
+   "credit": "Gazette of the United States \u2014 February 1, 1792",
+   "content_class": "document"
+  },
+  "gaz-0201-p2": {
+   "file": "gaz-0201-p2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed page 319 of the Gazette of the United States, issue of Wednesday, February 1, 1792. Texture under typography; no specific printed claim is drawn from it.",
+   "narration_line": "Sixes climbed from a hundred and ten in December to a hundred and twenty-five by mid-January.",
+   "credit": "Gazette of the United States \u2014 February 1, 1792",
+   "content_class": "document"
+  },
+  "hamilton": {
+   "file": "hamilton.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Full-length portrait of Alexander Hamilton standing at a table in a grey suit, by John Trumbull (the 1792 portrait commission; public-domain copy via Wikimedia Commons / Google Art Project).",
+   "narration_line": "On January 18 he wrote to Seton in alarm about the speculators' new bank: its effects could only be \"pernicious\"; it was \"giving a wild air to everything.",
+   "credit": "Alexander Hamilton, by John Trumbull",
+   "content_class": "photograph"
+  },
+  "gaz-0215-p0": {
+   "file": "gaz-0215-p0.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "First page (p. 333) of the Gazette of the United States, issue of Wednesday, February 15, 1792: masthead and Fenno imprint read on the page. Texture under typography; no specific printed claim is drawn from it.",
+   "narration_line": "It must be gradually brought within more reasonable dimensions or it will tumble.",
+   "credit": "Gazette of the United States \u2014 February 15, 1792",
+   "content_class": "document"
+  },
+  "gaz-0215-p1": {
+   "file": "gaz-0215-p1.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed page 334 of the Gazette of the United States, issue of Wednesday, February 15, 1792. Texture under the chart; no specific printed claim is drawn from it.",
+   "narration_line": "They slammed on the brakes instead.",
+   "credit": "Gazette of the United States \u2014 February 15, 1792",
+   "content_class": "document"
+  },
+  "gaz-0317-p0": {
+   "file": "gaz-0317-p0.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "First page (p. 369) of the Gazette of the United States, issue of Saturday, March 17, 1792: masthead 'Gazette of the United States' and folio 369 read on the page. Texture under typography; no specific printed claim is drawn from it.",
+   "narration_line": "On March 9, 1792, Duer stopped paying his debts \u2014 and an old lawsuit over his Treasury Board accounts landed at the same moment.",
+   "credit": "Gazette of the United States \u2014 March 17, 1792",
+   "content_class": "document"
+  },
+  "gaz-0317-p1": {
+   "file": "gaz-0317-p1.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed page 370 of the Gazette of the United States, issue of Saturday, March 17, 1792. Texture under the chart; no specific printed claim is drawn from it.",
+   "narration_line": "Sixes fell from nearly a hundred and twenty-six on March 5 to ninety-five on March 20 \u2014 a quarter of their value, gone in two weeks.",
+   "credit": "Gazette of the United States \u2014 March 17, 1792",
+   "content_class": "document"
+  },
+  "gaz-0317-p2": {
+   "file": "gaz-0317-p2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed page 371 of the Gazette of the United States, issue of Saturday, March 17, 1792. Texture under the chart; no specific printed claim is drawn from it.",
+   "narration_line": "Bank of the United States shares fell thirty percent; the Society for Establishing Useful Manufactures, forty-five; Bank of New York shares, nearly twenty.",
+   "credit": "Gazette of the United States \u2014 March 17, 1792",
+   "content_class": "document"
+  },
+  "gaz-0317-p3": {
+   "file": "gaz-0317-p3.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed page 372 of the Gazette of the United States, issue of Saturday, March 17, 1792. Texture under typography; no specific printed claim is drawn from it.",
+   "narration_line": "Because the speculators had endorsed each other's notes, one default became everyone's: on the worst day, twenty-five failures were reported in New York.",
+   "credit": "Gazette of the United States \u2014 March 17, 1792",
+   "content_class": "document"
+  },
+  "gaz-0428-p3": {
+   "file": "gaz-0428-p3.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed page 420 of the Gazette of the United States, issue of Saturday, April 28, 1792. Texture under typography; no specific printed claim is drawn from it.",
+   "narration_line": "Macomb failed in early April and followed Duer into debtors' prison.",
+   "credit": "Gazette of the United States \u2014 April 28, 1792",
+   "content_class": "document"
+  },
+  "gaz-0407-p0": {
+   "file": "gaz-0407-p0.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "First page (p. 393) of the Gazette of the United States, issue of Saturday, April 7, 1792: masthead and folio 393 read on the page. Texture under typography; no specific printed claim is drawn from it.",
+   "narration_line": "That same night, before any board had voted, the Treasurer, Samuel Meredith, was already buying with the little over fifty thousand dollars left from the summer's authorization.",
+   "credit": "Gazette of the United States \u2014 April 7, 1792",
+   "content_class": "document"
+  },
+  "gaz-0407-p1": {
+   "file": "gaz-0407-p1.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed page 394 of the Gazette of the United States, issue of Saturday, April 7, 1792. Texture under typography; no specific printed claim is drawn from it.",
+   "narration_line": "On Sunday, March 25, he went further: Seton was authorized to buy for the sinking fund before the commission had formally approved it \u2014 and not to \"declare on whose account you act.",
+   "credit": "Gazette of the United States \u2014 April 7, 1792",
+   "content_class": "document"
+  },
+  "gaz-0407-p2": {
+   "file": "gaz-0407-p2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed page 395 of the Gazette of the United States, issue of Saturday, April 7, 1792. Texture under the number card; no specific printed claim is drawn from it.",
+   "narration_line": "The next day the commission caught up: over Jefferson's lone dissent, it authorized a hundred thousand dollars of purchases.",
+   "credit": "Gazette of the United States \u2014 April 7, 1792",
+   "content_class": "document"
+  },
+  "gaz-0407-p3": {
+   "file": "gaz-0407-p3.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed page 396 of the Gazette of the United States, issue of Saturday, April 7, 1792. Texture under typography; no specific printed claim is drawn from it.",
+   "narration_line": "The buying was spread among upwards of eighty sellers \u2014 and by mid-April, the distress had vanished.",
+   "credit": "Gazette of the United States \u2014 April 7, 1792",
+   "content_class": "document"
+  },
+  "gaz-0414-p0": {
+   "file": "gaz-0414-p0.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "First page (p. 401) of the Gazette of the United States, issue of Saturday, April 14, 1792: masthead and folio 401 read on the page. Texture under typography; no specific printed claim is drawn from it.",
+   "narration_line": "Now the ledger: who paid, who profited, who bore the cost.",
+   "credit": "Gazette of the United States \u2014 April 14, 1792",
+   "content_class": "document"
+  },
+  "nat-gazette": {
+   "file": "nat-gazette.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Front page of the National Gazette (Philadelphia), issue of April 12, 1792: masthead 'National Gazette.' and the imprint 'By P. FRENEAU: Published Mondays and Thursdays' read on the page. Texture under the number card; no specific printed claim is drawn from it.",
+   "narration_line": "The public paid first \u2014 and bought cheap: the sinking fund spent two hundred and forty-three thousand buying the government's own bonds.",
+   "credit": "National Gazette \u2014 April 12, 1792",
+   "content_class": "document"
+  },
+  "gaz-0414-p1": {
+   "file": "gaz-0414-p1.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed page 402 of the Gazette of the United States, issue of Saturday, April 14, 1792. Texture under the chart; no specific printed claim is drawn from it.",
+   "narration_line": "Across everything it bought \u2014 sixes near par, the threes and deferreds far below it \u2014 the average came to about seventy-five cents on the dollar of face value, paid in gold and silver.",
+   "credit": "Gazette of the United States \u2014 April 14, 1792",
+   "content_class": "document"
+  },
+  "jefferson": {
+   "file": "jefferson.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Charles Willson Peale's 1791 portrait of Thomas Jefferson: head and shoulders, powdered hair, dark coat and white cravat. Public-domain copy via Wikimedia Commons.",
+   "narration_line": "Jefferson, who had voted against the purchases, signed the commissioners' report accounting for them to Congress.",
+   "credit": "Thomas Jefferson, by Charles Willson Peale, 1791",
+   "content_class": "photograph"
+  },
+  "gaz-0414-p2": {
+   "file": "gaz-0414-p2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed page 403 of the Gazette of the United States, issue of Saturday, April 14, 1792. Texture under typography; no specific printed claim is drawn from it.",
+   "narration_line": "Who profited?",
+   "credit": "Gazette of the United States \u2014 April 14, 1792",
+   "content_class": "document"
+  },
+  "gaz-0414-p3": {
+   "file": "gaz-0414-p3.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed page 404 of the Gazette of the United States, issue of Saturday, April 14, 1792. Texture under typography; no specific printed claim is drawn from it.",
+   "narration_line": "Hamilton profited in the only currency he was collecting: his system survived, and so did his design for every rescue since.",
+   "credit": "Gazette of the United States \u2014 April 14, 1792",
+   "content_class": "document"
+  },
+  "gaz-0421-p0": {
+   "file": "gaz-0421-p0.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "First page (p. 409) of the Gazette of the United States, issue of Saturday, April 21, 1792: masthead and folio 409 read on the page. Texture under typography; no specific printed claim is drawn from it.",
+   "narration_line": "Who bore the cost?",
+   "credit": "Gazette of the United States \u2014 April 21, 1792",
+   "content_class": "document"
+  },
+  "ny-state-map": {
+   "file": "ny-state-map.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Engraved map titled in its cartouche 'The STATE of NEW YORK, Compiled from the most authentic Information, 1796': the state with the Hudson and Mohawk rivers, Long Island at lower right. Library of Congress copy.",
+   "narration_line": "Walter Livingston's two hundred and three thousand went into Duer's machine; he ended by announcing his own insolvency, and retreating to his family's estates upstate.",
+   "credit": "The State of New York \u2014 1796 (Library of Congress)",
+   "content_class": "map"
+  },
+  "gaz-0421-p1": {
+   "file": "gaz-0421-p1.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed page 410 of the Gazette of the United States, issue of Saturday, April 21, 1792. Texture under typography; no specific printed claim is drawn from it.",
+   "narration_line": "Below the great names, the losses ran through everyone who had lent on the speculators' signatures \u2014 and how much was ever repaid is unknown: Duer died owing it.",
+   "credit": "Gazette of the United States \u2014 April 21, 1792",
+   "content_class": "document"
+  },
+  "gaz-0421-p2": {
+   "file": "gaz-0421-p2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed page 411 of the Gazette of the United States, issue of Saturday, April 21, 1792. Texture under the number card; no specific printed claim is drawn from it.",
+   "narration_line": "Jefferson, who hated the speculators, reckoned their losses at five million dollars \u2014 by his count, the value of all the real estate in New York.",
+   "credit": "Gazette of the United States \u2014 April 21, 1792",
+   "content_class": "document"
+  },
+  "gaz-0421-p3": {
+   "file": "gaz-0421-p3.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed page 412 of the Gazette of the United States, issue of Saturday, April 21, 1792. Texture under typography; no specific printed claim is drawn from it.",
+   "narration_line": "A cooler later estimate put the wreck nearer three million, impoverishing many in all classes.",
+   "credit": "Gazette of the United States \u2014 April 21, 1792",
+   "content_class": "document"
+  },
+  "gaz-0428-p0": {
+   "file": "gaz-0428-p0.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "First page (p. 417) of the Gazette of the United States, issue of Saturday, April 28, 1792: masthead and folio 417 read on the page. Texture under typography; no specific printed claim is drawn from it.",
+   "narration_line": "Duer bore the heaviest cost: everything lost, then his freedom \u2014 debtors' prison in March 1792, dead there in 1799, never out alive.",
+   "credit": "Gazette of the United States \u2014 April 28, 1792",
+   "content_class": "document"
+  },
+  "gaz-0428-p1": {
+   "file": "gaz-0428-p1.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed page 418 of the Gazette of the United States, issue of Saturday, April 28, 1792. Texture under typography; no specific printed claim is drawn from it.",
+   "narration_line": "Who walked away clean?",
+   "credit": "Gazette of the United States \u2014 April 28, 1792",
+   "content_class": "document"
+  },
+  "gaz-0428-p2": {
+   "file": "gaz-0428-p2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed page 419 of the Gazette of the United States, issue of Saturday, April 28, 1792. Texture under the number card; no specific printed claim is drawn from it.",
+   "narration_line": "The banks walked away clean: not one American bank failed.",
+   "credit": "Gazette of the United States \u2014 April 28, 1792",
+   "content_class": "document"
+  },
+  "gaz-0225-p1": {
+   "file": "gaz-0225-p1.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed page 346 of the Gazette of the United States, issue of Saturday, February 25, 1792. Texture under typography; no specific printed claim is drawn from it.",
+   "narration_line": "And the market walked away with a rulebook \u2014 which brings us back to that single page.",
+   "credit": "Gazette of the United States \u2014 February 25, 1792",
+   "content_class": "document"
+  },
+  "gaz-0225-p2": {
+   "file": "gaz-0225-p2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed page 347 of the Gazette of the United States, issue of Saturday, February 25, 1792. Texture under typography; no specific printed claim is drawn from it.",
+   "narration_line": "There was no recession: the economy grew every year from 1790 to 1796.",
+   "credit": "Gazette of the United States \u2014 February 25, 1792",
+   "content_class": "document"
+  },
+  "gaz-0225-p3": {
+   "file": "gaz-0225-p3.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed page 348 of the Gazette of the United States, issue of Saturday, February 25, 1792. Texture under typography; no specific printed claim is drawn from it.",
+   "narration_line": "Hamilton had written the central banker's playbook \u2014 lend freely, on good collateral, at a penalty rate \u2014 eighty-one years before Bagehot gave it a name.",
+   "credit": "Gazette of the United States \u2014 February 25, 1792",
+   "content_class": "document"
+  },
+  "buttonwood-doc": {
+   "file": "buttonwood-doc.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Photograph of the Buttonwood Agreement manuscript as displayed at the New York Stock Exchange (CC BY-SA 4.0 copy via Wikimedia Commons). The manuscript's own opening lines were read on the page: 'We the Subscribers, Brokers for the Purchase and Sale of the Public Stock, do hereby solemnly promise and pledge ourselves to each other, that we will not buy or sell from this day for any person whatsoever, any kind of Public Stock, at a less rate than one quarter per Cent Commission on the Specie value...' \u2014 closing '...we have set our hands this 17th day of May at New York, 1792' over the brokers' signatures. The shot presents a crop excerpt of the manuscript itself; the modern display plaque below it is outside the crop.",
+   "narration_line": "On May 17, the twenty-four signed: no public stock \"at a less rate than one quarter percent Commission on the Specie value\", and \"preference to each other in our Negotiations.",
+   "credit": "The Buttonwood Agreement \u2014 May 17, 1792 (New York Stock Exchange archives)",
+   "content_class": "document"
+  },
+  "gaz-0310-p0": {
+   "file": "gaz-0310-p0.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "First page (p. 361) of the Gazette of the United States, issue of Saturday, March 10, 1792: masthead, Fenno imprint, '[No. 91, of Vol. III.]' and the date line 'SATURDAY, MARCH 10, 1792' read on the page. Texture under typography; no specific printed claim is drawn from it.",
+   "narration_line": "At least ten of those names appear weeks earlier in Seton's accounts \u2014 men the rescue itself had bought bonds from.",
+   "credit": "Gazette of the United States \u2014 March 10, 1792",
+   "content_class": "document"
+  },
+  "gaz-0331-p1": {
+   "file": "gaz-0331-p1.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed page 386 of the Gazette of the United States, issue of Saturday, March 31, 1792. Texture under typography; no specific printed claim is drawn from it.",
+   "narration_line": "The signing beneath a buttonwood tree is legend; the paper is real, and sits in the New York Stock Exchange's archives still.",
+   "credit": "Gazette of the United States \u2014 March 31, 1792",
+   "content_class": "document"
+  },
+  "gaz-0215-p2": {
+   "file": "gaz-0215-p2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed page 335 of the Gazette of the United States, issue of Wednesday, February 15, 1792. Texture under typography; no specific printed claim is drawn from it.",
+   "narration_line": "William Duer got a cell.",
+   "credit": "Gazette of the United States \u2014 February 15, 1792",
+   "content_class": "document"
+  },
+  "gaz-0215-p3": {
+   "file": "gaz-0215-p3.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed page 336 of the Gazette of the United States, issue of Wednesday, February 15, 1792. Texture under typography; no specific printed claim is drawn from it.",
+   "narration_line": "On March 2, Hamilton had already drawn the line: \"there must be a line of separation between honest Men & knaves, between respectable Stockholders and dealers in the funds, and mere unprincipled Gamblers.\"",
+   "credit": "Gazette of the United States \u2014 February 15, 1792",
+   "content_class": "document"
+  }
+ }
+}

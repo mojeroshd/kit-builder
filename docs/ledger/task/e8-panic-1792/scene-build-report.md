@@ -1,0 +1,221 @@
+# E8 scene build report — Panic of 1792 (Frozen Format v2.2)
+
+Built 2026-11-24 on branch `task/e8-1792-scenes` (worktree
+`kit-wt-e8scenes`), following the E7 build pattern. This stage stops
+BEFORE the cold reviews (D13/D14) and the scene_sample seal — the
+coordinator runs those next.
+
+## Counts
+
+- Pool: **60 assets** (all public domain / CC0 / CC BY-SA as noted in
+  each pool record; no watermarked or rights-managed material).
+- Shots: **66** — KineticStatement 33, NumberCard 8, QuoteCard 5,
+  BarChart 4, PhotoCard 2, MapShot 2, MoneyFlow 1, LineChart 1,
+  AreaCompare 1, DocPage 1, EndCard 1.
+- Cues: 85 locked sentences, each covered exactly once.
+
+Template mix note (E7 F7 watch item — E7's middle read repetitive at
+34/55 KineticStatement): E8 spreads the middle across 6 chart shots,
+8 counting cards and 5 quote cards; KineticStatement is 33 of 66 and
+every one rides a different period page or portrait.
+
+## Data gates (all on the delivered shotlist)
+
+- `validate_shotlist.py`: **PASS** — 66 shots, 85 cues covered
+  exactly once, 60 unique assets, all text within limits, all holds
+  satisfy D6.
+- `build_manifest.mjs`: **OK** — 66 shots, 371 elements.
+- `geometry_check.mjs`: **OK** — every resolved box in frame,
+  single-line text fits its box, focals contained at both camera
+  ends, bands land in the safe frame.
+
+No library file was changed. Every fix during the build was
+data-level (shot text, anchors, labels, attributions, focal points).
+
+## Design decisions recorded
+
+- **No ShareDonut.** The sinking-fund report capture in evidence
+  (packet source S7) carries totals only — main act $325,378.62 face
+  bought for $242,688.31 specie; supplementary act $38,714.51 /
+  $25,969.96 — with no per-class composition. A donut would
+  fabricate shares. The ~75¢ blend is carried by an AreaCompare
+  (face $100 vs paid-in-specie $75) whose caption states it spans
+  all three issues.
+- **No TimelineChart.** The March 1792 arc spans 17 days; the
+  template's date granularity is months (its goldens use month
+  spans), so a timeline would misplace every event. The arc is
+  carried by the sixes LineChart, the falls BarChart and the dated
+  NumberCards.
+- **No SlopeChart.** The share falls are spoken as percentages from
+  different bases; indexing all three to 100 made the layout reject
+  the chart (before-labels collide at one point). A BarChart of the
+  spoken percentages (−30% / −45% / −20%) carries the same facts.
+- **One DocPage, band_none by recorded reason.** The Buttonwood
+  manuscript is handwriting — no machine OCR line record exists to
+  bind a band to. The pool audit records the manuscript's own words
+  as read from the page (they match the spoken quote), the shot
+  presents a crop excerpt of the manuscript itself (the modern NYSE
+  display plaque is outside the crop), and the caption carries the
+  date. Every other document-class asset is period newspaper texture
+  under typography or a chart, declared band_none at shot level: no
+  specific printed line of theirs is spoken (the Feb 1 / Mar 10 /
+  Mar 24 / Mar 31 Gazette issue texts were searched — the Gazette of
+  the United States was a Philadelphia paper and carried no Duer
+  coverage to band).
+- **MoneyFlow arithmetic.** Per $400 share: $25 down + $375 of
+  installments; three quarters of every installment payable in sixes
+  = $281.25 → shown $281 "PAID IN SIXES"; cash $25 + $93.75 → shown
+  $119 "PAID IN CASH"; 281 + 119 = 400 ✓.
+
+## Cue derivation — a divergence found and fixed
+
+The first cue pass was built from the claim ledger's sentence
+column. Frame-checking the alignment showed that column was written
+against an earlier draft: it places a March-9 sentence in paragraph
+1 (the locked text places it in paragraph 7) and carries pre-شورا
+wording in paragraph 2. The sealed locked text is `narration.md` —
+the same text the voice stage synthesized (voice/spec.json,
+locked_sha256 ad654885…). Cues were rebuilt from narration.md
+itself: 85 sentences, difflib global alignment to the voice ASR
+(1,513 / 1,725 tokens matched, 87.7% — the residue is Whisper's
+numeral formatting, e.g. "$203,000" as one token), spans tiled
+[0, 616.76] by the E7 convention, with a contiguous token partition
+so every spoken word lands in exactly one cue. Several on-screen
+group lines and anchors were re-pointed to the locked wording in
+the process (e.g. the January 18 letter went to Seton, not Duer;
+the takeover plan's spoken order is frighten-down first, corner
+second). The packet's claim-ledger.csv sentence column should be
+reconciled with narration.md at a later stage — the narration and
+the voice are the sealed pair and agree with each other.
+
+## Asset acquisition
+
+Wikimedia Commons rate-limited this machine mid-run (HTTP 429,
+treated as a hard stop for the rest of the build) after 9 files.
+The balance of the pool was built from the Library of Congress
+(tile.loc.gov renditions) and Internet Archive page scans of the
+Gazette of the United States (11 issues, Feb 1 – Apr 28, 1792;
+mastheads and folios read on the pages: 317, 333, 345, 361, 369,
+377, 385, 393, 401, 409, 417). Every image with legible text was
+identity-read from the image itself and recorded in the pool
+manifest; Gazette inner pages carry their issue's running head and
+folio. Two downloads were REJECTED at audit: a second print of the
+same Old City Hall view already in the pool (one composition, two
+prints — the sepia 1789-captioned copy was kept), and a tighter
+crop of the same Duer miniature (the fuller-caption copy was
+kept). A Tontine Coffee House subscription receipt (May 7, 1792)
+was dropped at design: no narration line fits it without a date
+contradiction.
+
+### Assets that could NOT be obtained (coordinator: escalate per the photo-access rule — never silently substituted)
+
+1. **Alexander Macomb portrait.** Commons holds two public-domain
+   copies ("Alexander Macomb (1748-1831).jpg", 346×414;
+   "AlexanderMacomb.jpg", 1237×1541) but the 429 wall blocked the
+   fetch and the sitter's identity could not be verified from the
+   image itself. The Library of Congress's Macomb prints are his
+   son, General Alexander Macomb of War-of-1812 fame — the wrong
+   man, rejected. Macomb's beats ride Gazette texture instead.
+2. **1792 half disme / period coin images.** Smithsonian CC0 files
+   located on Commons, blocked by the 429 wall. The Met's
+   collection API search endpoint returns HTTP 410 Gone.
+3. **Continental currency note.** Commons files located (e.g. the
+   $55 note, Jan 14 1779), blocked by the 429 wall.
+4. **Bank of New York building, period image.** None found on
+   Commons or at the Library of Congress.
+5. **Debtors' prison (the Provost), period image.** None found on
+   Commons or at the Library of Congress.
+6. **Printed sinking-fund report page.** Only the Founders Online
+   text capture exists in the packet sources; no page image was
+   obtainable, so the report's numbers are carried by the
+   NumberCard and the AreaCompare, not by a document shot.
+7. **Duer's March 22 letter, manuscript image.** Not found.
+8. **Larger Thomas Jefferson portrait** (Rembrandt Peale, 1800,
+   2512×2996 on Commons) — blocked by the 429 wall; the pool uses
+   the smaller Charles Willson Peale 1791 portrait (360×506), which
+   is also the more era-correct likeness.
+
+## Samples
+
+Sample windows (13 segments, 231.2 s at 960×540) cover every
+template used and every risky shot: SampleA E8_01–02 (PhotoCard,
+groups), SampleB E8_03–04 (MapShot, words), SampleC E8_09–10
+(decimal NumberCard), SampleD E8_11–12 ($10M count, MoneyFlow),
+SampleE E8_22–23 (loans BarChart, Duer PhotoCard), SampleF
+E8_28–29 (King QuoteCard), SampleG E8_32 (specie BarChart),
+SampleH E8_35–36 (sixes LineChart, falls BarChart), SampleI
+E8_47–48 (AreaCompare), SampleJ E8_52–53 (Hudson MapShot),
+SampleK E8_58–59 (static-zero NumberCard), SampleL E8_62–63
+(Buttonwood DocPage), SampleM E8_65–66 (epitaph, EndCard).
+
+- Samples file: `runtime/e8/frozen/audio-samples/e8-samples.mp4`
+  — SHA-256: `c8a7f1310528f27381b8072297d785f29e69e1d48b10efca27b4fac3868d721e`
+  (6,935 frames, 231.17 s, 960×540 — exactly the planned windows).
+- check_render on the samples file: **CHECK FAIL (1)** — map
+  visibility E8_52: route reads on only 0.57 of sampled points
+  (< 0.75) — the line is too faint against the map (format v2.0).
+  Everything else passed: both MapShots' registration drift
+  ≤ 5.4 px (limit 24), E8_03 visibility 0.86, all black-screen /
+  centre-content / plate / credit gates clean across the 26
+  sampled shots. Log: `runtime/e8/frozen/check_render_samples.log`.
+  Frame evidence: at the held end state the gold route over the
+  1796 state map reads thin where it crosses the map's busy
+  engraved eastern edge; the travelling coin is glued (drift
+  small), so this is a route-siting/contrast defect, not a
+  registration one. Data-level remedies for the fix round:
+  re-route the path over plainer ground on the same map, or
+  re-site it along a stretch the checker samples cleanly. NOT
+  fixed in this run — recorded here for the coordinator's fix
+  round, which must re-render SampleJ, re-join the samples file
+  and re-run this check before the seal.
+- final_gates / small_speaker on the samples file: final_gates
+  **PASS** — 6935/6935 frames, 0 silence events, 0 black events,
+  −14.71 LUFS, TP −1.6 dBTP (`final-gates-samples.log`).
+  small_speaker **PASS** — bed:narration REL −13.80 dB on the mix
+  (approved −13.83 ± 1.5), band loss −1.61 dB, gap recovery
+  1.0 (`small-speaker-samples.json`; stems joined from the
+  per-sample narr/bed wavs, measured on mix-mastered.wav).
+
+## Stills pack
+
+Built with `tools/build_stills_pack.py` from a full-episode 960×540
+proxy render (all 66 shots, three probes per shot, spoken line
+under each row): `runtime/e8/frozen/stills-pack/` — pack SHA-256:
+`c87f75c73230f1d99d445033f7ade6d3561348a0e84b9d01fb4221a80b66964d`
+(66 shots, 22 sheets, 17 muted-probe questions in questions.json).
+The v2.2 still-preflight record binding these data files
+(`preflight-record.json` in the runtime tree; copies of the pack
+and the record are in this packet as `stills-pack.json` and
+`preflight-record.json`) was run by `tools/still_preflight.py`:
+validator PASS, layout PASS, geometry PASS, stills pack PASS —
+66 probes bound, and the record's shotlist/pool/cues hashes match
+the delivered files byte for byte.
+
+## Finish-up addendum (2026-11-24, second agent)
+
+The first build run ended after the samples render; the items
+above the line were completed in a finish-up run: the samples
+funnel (check_render, final_gates, small_speaker), the
+full-episode 960×540 proxy render (`runtime/e8/frozen/render-proxy/`,
+21 chunks, all joins frame-verified), the 198 probe stills
+(`runtime/e8/frozen/stills/`), the stills pack and the
+still-preflight record. One defect stands open for the fix round:
+the E8_52 map-visibility CHECK FAIL recorded in the Samples
+section. `bands.json` in this packet is an empty map by content,
+not by omission: the shotlist carries zero banded shots (46
+`band_none` declarations; the single DocPage is the Buttonwood
+manuscript, band_none by recorded reason), so there are no band
+records to carry.
+
+## Surprises
+
+- The claim-ledger sentence column diverging from the locked
+  narration (above) — caught only because a group anchor word did
+  not exist in the cue it was supposed to be spoken in.
+- Whisper's word timings glue figures to neighbouring words
+  ("bought $200,000", "debts$645") — several count anchors point at
+  those glued tokens exactly as spoken.
+- Two of the first portrait downloads were the same image in
+  different crops/prints (the Duer miniature; the Old City Hall
+  view) — the identity audit caught both before they could become
+  repeat-image defects.

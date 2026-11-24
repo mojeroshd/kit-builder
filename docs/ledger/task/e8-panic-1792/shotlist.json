@@ -1,0 +1,3113 @@
+{
+ "episode": "e8-panic-1792",
+ "fps": 30,
+ "master_sha256": "1a5e91b4e6fab72cee829f91966915e91b898af0d8d841e4dcbd11a54ca84532",
+ "shots": [
+  {
+   "shot_id": "E8_01",
+   "start": 0.0,
+   "end": 13.066666666666666,
+   "duration_s": 13.067,
+   "narration": {
+    "cue_id": "B1_S1"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "WILLIAM DUER",
+     "reveal": [
+      0.35,
+      1.0499999999999998
+     ],
+     "out": 13.067,
+     "subline": "New York \u2014 March 1792"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.36
+    }
+   },
+   "asset_id": "duer-oval",
+   "asset": {
+    "file": "duer-oval.jpg"
+   },
+   "credit": "Col. William Duer \u2014 miniature portrait (Library of Congress)"
+  },
+  {
+   "shot_id": "E8_02",
+   "start": 13.066666666666666,
+   "end": 17.366666666666667,
+   "duration_s": 4.3,
+   "narration": {
+    "cue_ids": [
+     "B1_S2",
+     "B1_S3"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "THE NEXT DAY, HE WAS IN DEBTORS' PRISON. HE WOULD DIE THERE.",
+     "groups": [
+      {
+       "text": "THE NEXT DAY, HE WAS IN DEBTORS' PRISON.",
+       "at": 0.133
+      },
+      {
+       "text": "HE WOULD DIE THERE.",
+       "at": 3.073
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 4.3
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0310-p1",
+   "asset": {
+    "file": "gaz-0310-p1.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 March 10, 1792"
+  },
+  {
+   "shot_id": "E8_03",
+   "start": 17.366666666666667,
+   "end": 25.233333333333334,
+   "duration_s": 7.867,
+   "narration": {
+    "cue_id": "B1_S4"
+   },
+   "template": "MapShot",
+   "props": {
+    "label": {
+     "text": "WALL STREET \u2014 THE BROKERS' GROUND",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 7.867
+    },
+    "path": {
+     "points": [
+      [
+       0.297,
+       0.615
+      ],
+      [
+       0.331,
+       0.66
+      ],
+      [
+       0.365,
+       0.694
+      ],
+      [
+       0.399,
+       0.728
+      ],
+      [
+       0.433,
+       0.762
+      ]
+     ],
+     "reveal": [
+      0.04,
+      0.9
+     ],
+     "out": 7.867
+    }
+   },
+   "asset_id": "ny-plan-1797",
+   "asset": {
+    "file": "ny-plan-1797.jpg"
+   },
+   "credit": "A New and Accurate Plan of the City of New York \u2014 Taylor, 1797"
+  },
+  {
+   "shot_id": "E8_04",
+   "start": 25.233333333333334,
+   "end": 30.3,
+   "duration_s": 5.067,
+   "narration": {
+    "cue_id": "B1_S5"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "This is the story of the crash that Page answered. America's first.",
+     "words": [
+      {
+       "text": "This",
+       "at": 0.0
+      },
+      {
+       "text": "is",
+       "at": 0.167
+      },
+      {
+       "text": "the",
+       "at": 0.427
+      },
+      {
+       "text": "story",
+       "at": 0.547
+      },
+      {
+       "text": "of",
+       "at": 0.947
+      },
+      {
+       "text": "the",
+       "at": 1.087
+      },
+      {
+       "text": "crash",
+       "at": 1.187
+      },
+      {
+       "text": "that",
+       "at": 1.567
+      },
+      {
+       "text": "Page",
+       "at": 1.767
+      },
+      {
+       "text": "answered.",
+       "at": 2.107
+      },
+      {
+       "text": "America's",
+       "at": 3.147
+      },
+      {
+       "text": "first.",
+       "at": 3.527
+      }
+     ],
+     "zone": "center",
+     "out": 5.067
+    },
+    "focal": {
+     "x": 0.42,
+     "y": 0.4
+    }
+   },
+   "asset_id": "wall-st-trinity",
+   "asset": {
+    "file": "wall-st-trinity.jpg"
+   },
+   "credit": "Federal Hall, Wall Street and Trinity Church, New York, in 1789 (Library of Congress)"
+  },
+  {
+   "shot_id": "E8_05",
+   "start": 30.3,
+   "end": 38.0,
+   "duration_s": 7.7,
+   "narration": {
+    "cue_id": "B2_S1"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "A GOVERNMENT NOT YET THREE YEARS OLD. ITS DEBT MARKET YOUNGER STILL.",
+     "groups": [
+      {
+       "text": "A GOVERNMENT NOT YET THREE YEARS OLD.",
+       "at": 2.36
+      },
+      {
+       "text": "ITS DEBT MARKET YOUNGER STILL.",
+       "at": 6.18
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 7.7
+    },
+    "focal": {
+     "x": 0.52,
+     "y": 0.42
+    }
+   },
+   "asset_id": "tontine-loc",
+   "asset": {
+    "file": "tontine-loc.jpg"
+   },
+   "credit": "The Tontine Coffee House, Wall & Water Streets, about 1797 (Library of Congress)"
+  },
+  {
+   "shot_id": "E8_06",
+   "start": 38.0,
+   "end": 48.333333333333336,
+   "duration_s": 10.333,
+   "narration": {
+    "cue_id": "B2_S2"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "BONDS LOST A QUARTER OF THEIR VALUE. THE SPECULATOR STOPPED PAYING. THE TREASURY INVENTED THE RESCUE.",
+     "groups": [
+      {
+       "text": "BONDS LOST A QUARTER OF THEIR VALUE.",
+       "at": 0.84
+      },
+      {
+       "text": "THE SPECULATOR STOPPED PAYING.",
+       "at": 4.1
+      },
+      {
+       "text": "THE TREASURY INVENTED THE RESCUE.",
+       "at": 7.68
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 10.333
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0324-p0",
+   "asset": {
+    "file": "gaz-0324-p0.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 March 24, 1792"
+  },
+  {
+   "shot_id": "E8_07",
+   "start": 48.333333333333336,
+   "end": 54.666666666666664,
+   "duration_s": 6.333,
+   "narration": {
+    "cue_id": "B2_S3"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "WHO PAID? WHO PROFITED? AND WHO WAS LEFT HOLDING THE LOSS?",
+     "groups": [
+      {
+       "text": "WHO PAID?",
+       "at": 0.207
+      },
+      {
+       "text": "WHO PROFITED?",
+       "at": 2.447
+      },
+      {
+       "text": "AND WHO WAS LEFT HOLDING THE LOSS?",
+       "at": 4.287
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 6.333
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0225-p0",
+   "asset": {
+    "file": "gaz-0225-p0.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 February 25, 1792"
+  },
+  {
+   "shot_id": "E8_08",
+   "start": 54.666666666666664,
+   "end": 58.3,
+   "duration_s": 3.633,
+   "narration": {
+    "cue_id": "B3_S1"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "To follow the money, start with the machine Hamilton built.",
+     "words": [
+      {
+       "text": "To",
+       "at": 0.0
+      },
+      {
+       "text": "follow",
+       "at": 0.173
+      },
+      {
+       "text": "the",
+       "at": 0.453
+      },
+      {
+       "text": "money,",
+       "at": 0.613
+      },
+      {
+       "text": "start",
+       "at": 1.273
+      },
+      {
+       "text": "with",
+       "at": 1.453
+      },
+      {
+       "text": "the",
+       "at": 1.613
+      },
+      {
+       "text": "machine",
+       "at": 1.713
+      },
+      {
+       "text": "Hamilton",
+       "at": 2.033
+      },
+      {
+       "text": "built.",
+       "at": 2.453
+      }
+     ],
+     "zone": "center",
+     "out": 3.633
+    },
+    "focal": {
+     "x": 0.45,
+     "y": 0.42
+    }
+   },
+   "asset_id": "state-house",
+   "asset": {
+    "file": "state-house.jpg"
+   },
+   "credit": "State House, Philadelphia \u2014 Birch's Views, 1800 (Library of Congress)"
+  },
+  {
+   "shot_id": "E8_09",
+   "start": 58.3,
+   "end": 68.03333333333333,
+   "duration_s": 9.733,
+   "narration": {
+    "cue_id": "B3_S2"
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$64.5M",
+     "count": true,
+     "reveal": [
+      3.92,
+      6.0
+     ],
+     "out": 9.733
+    },
+    "label": {
+     "text": "OF WAR DEBT, CONVERTED INTO NEW BONDS",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 9.733
+    },
+    "focal": {
+     "x": 0.55,
+     "y": 0.45
+    }
+   },
+   "asset_id": "high-street",
+   "asset": {
+    "file": "high-street.jpg"
+   },
+   "credit": "High Street, Philadelphia \u2014 Birch's Views, 1800 (Library of Congress)"
+  },
+  {
+   "shot_id": "E8_10",
+   "start": 68.03333333333333,
+   "end": 79.2,
+   "duration_s": 11.167,
+   "narration": {
+    "cue_ids": [
+     "B3_S3",
+     "B3_S4"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "SIXES: 6% BONDS, INTEREST FROM 1791. THREES: 3% BONDS. DEFERREDS: NO INTEREST UNTIL 1801.",
+     "groups": [
+      {
+       "text": "SIXES: 6% BONDS, INTEREST FROM 1791.",
+       "at": 1.247
+      },
+      {
+       "text": "THREES: 3% BONDS.",
+       "at": 5.683
+      },
+      {
+       "text": "DEFERREDS: NO INTEREST UNTIL 1801.",
+       "at": 7.663
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 11.167
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0201-p1",
+   "asset": {
+    "file": "gaz-0201-p1.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 February 1, 1792"
+  },
+  {
+   "shot_id": "E8_11",
+   "start": 79.2,
+   "end": 88.56666666666666,
+   "duration_s": 9.367,
+   "narration": {
+    "cue_id": "B3_S5"
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$10,000,000",
+     "count": true,
+     "anchors": [
+      {
+       "at": 2.857,
+       "value": 0
+      },
+      {
+       "at": 5.937,
+       "value": 10000000
+      }
+     ],
+     "out": 9.367
+    },
+    "label": {
+     "text": "CAPITAL OF THE BANK OF THE UNITED STATES",
+     "reveal": [
+      2.857,
+      3.5570000000000004
+     ],
+     "out": 9.367
+    },
+    "focal": {
+     "x": 0.47,
+     "y": 0.28
+    }
+   },
+   "asset_id": "washington",
+   "asset": {
+    "file": "washington.jpg"
+   },
+   "credit": "George Washington, by Gilbert Stuart, 1796"
+  },
+  {
+   "shot_id": "E8_12",
+   "start": 88.56666666666666,
+   "end": 104.03333333333333,
+   "duration_s": 15.467,
+   "narration": {
+    "cue_ids": [
+     "B3_S6",
+     "B3_S7"
+    ]
+   },
+   "template": "MoneyFlow",
+   "props": {
+    "flow": {
+     "sources": [
+      {
+       "label": "PAID IN SIXES",
+       "value": 281,
+       "valueText": "$281"
+      },
+      {
+       "label": "PAID IN CASH",
+       "value": 119,
+       "valueText": "$119"
+      }
+     ],
+     "target": {
+      "label": "ONE BANK SHARE",
+      "value": 400,
+      "valueText": "$400"
+     },
+     "reveal": [
+      0.04,
+      0.92
+     ],
+     "out": 15.467
+    },
+    "source": "Bank of the United States subscription terms, 1791",
+    "title": {
+     "text": "THE GEAR THE CRASH TURNS ON",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 15.467
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "state-house-back",
+   "asset": {
+    "file": "state-house-back.jpg"
+   }
+  },
+  {
+   "shot_id": "E8_13",
+   "start": 104.03333333333333,
+   "end": 107.36666666666666,
+   "duration_s": 3.333,
+   "narration": {
+    "cue_id": "B3_S8"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "EVERY MAN WHO WANTED BANK SHARES FIRST HAD TO GET HIS HANDS ON SIXES.",
+     "groups": [
+      {
+       "text": "EVERY MAN WHO WANTED BANK SHARES FIRST",
+       "at": 0.523
+      },
+      {
+       "text": "HAD TO GET HIS HANDS ON SIXES.",
+       "at": 1.823
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 3.333
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0201-p3",
+   "asset": {
+    "file": "gaz-0201-p3.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 February 1, 1792"
+  },
+  {
+   "shot_id": "E8_14",
+   "start": 107.36666666666666,
+   "end": 121.36666666666666,
+   "duration_s": 14.0,
+   "narration": {
+    "cue_ids": [
+     "B3_S9",
+     "B3_S10"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "THE SINKING FUND: A STANDING BUYER OF BONDS. FIVE COMMISSIONERS HELD THE PURSE.",
+     "groups": [
+      {
+       "text": "THE SINKING FUND: A STANDING BUYER OF BONDS.",
+       "at": 3.39
+      },
+      {
+       "text": "FIVE COMMISSIONERS HELD THE PURSE.",
+       "at": 6.37
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 14.0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.32
+    }
+   },
+   "asset_id": "jay",
+   "asset": {
+    "file": "jay.jpg"
+   },
+   "credit": "John Jay \u2014 portrait print, 1796 (Library of Congress)"
+  },
+  {
+   "shot_id": "E8_15",
+   "start": 121.36666666666666,
+   "end": 127.56666666666666,
+   "duration_s": 6.2,
+   "narration": {
+    "cue_id": "B4_S1"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "THE FIRST TEST CAME IN AUGUST 1791. BEFORE THE BANK HAD EVEN OPENED.",
+     "groups": [
+      {
+       "text": "THE FIRST TEST CAME IN AUGUST 1791.",
+       "at": 0.91
+      },
+      {
+       "text": "BEFORE THE BANK HAD EVEN OPENED.",
+       "at": 3.97
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 6.2
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0310-p2",
+   "asset": {
+    "file": "gaz-0310-p2.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 March 10, 1792"
+  },
+  {
+   "shot_id": "E8_16",
+   "start": 127.56666666666666,
+   "end": 134.76666666666668,
+   "duration_s": 7.2,
+   "narration": {
+    "cue_id": "B4_S2"
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$280",
+     "count": true,
+     "anchors": [
+      {
+       "at": 1.75,
+       "value": 0
+      },
+      {
+       "at": 4.33,
+       "value": 280
+      }
+     ],
+     "out": 7.2
+    },
+    "label": {
+     "text": "BID UP FROM $25",
+     "reveal": [
+      1.75,
+      2.45
+     ],
+     "out": 7.2
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0324-p1",
+   "asset": {
+    "file": "gaz-0324-p1.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 March 24, 1792"
+  },
+  {
+   "shot_id": "E8_17",
+   "start": 134.76666666666668,
+   "end": 138.63333333333333,
+   "duration_s": 3.867,
+   "narration": {
+    "cue_id": "B4_S3"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Then the bubble popped, and prices began to slide.",
+     "words": [
+      {
+       "text": "Then",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.27
+      },
+      {
+       "text": "bubble",
+       "at": 0.79
+      },
+      {
+       "text": "popped,",
+       "at": 1.01
+      },
+      {
+       "text": "and",
+       "at": 1.41
+      },
+      {
+       "text": "prices",
+       "at": 1.95
+      },
+      {
+       "text": "began",
+       "at": 2.23
+      },
+      {
+       "text": "to",
+       "at": 2.51
+      },
+      {
+       "text": "slide.",
+       "at": 2.69
+      }
+     ],
+     "zone": "center",
+     "out": 3.867
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0310-p3",
+   "asset": {
+    "file": "gaz-0310-p3.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 March 10, 1792"
+  },
+  {
+   "shot_id": "E8_18",
+   "start": 138.63333333333333,
+   "end": 150.16666666666666,
+   "duration_s": 11.533,
+   "narration": {
+    "cue_ids": [
+     "B4_S4",
+     "B4_S5"
+    ]
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$200,000",
+     "count": true,
+     "anchors": [
+      {
+       "at": 6.68,
+       "value": 0
+      },
+      {
+       "at": 8.46,
+       "value": 200000
+      }
+     ],
+     "out": 11.533
+    },
+    "label": {
+     "text": "SETON BOUGHT IN NEW YORK",
+     "reveal": [
+      6.68,
+      7.38
+     ],
+     "out": 11.533
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0324-p2",
+   "asset": {
+    "file": "gaz-0324-p2.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 March 24, 1792"
+  },
+  {
+   "shot_id": "E8_19",
+   "start": 150.16666666666666,
+   "end": 154.1,
+   "duration_s": 3.933,
+   "narration": {
+    "cue_id": "B4_S6"
+   },
+   "template": "QuoteCard",
+   "props": {
+    "quote": {
+     "text": "You have the blessings of thousands here.",
+     "reveal": [
+      0.3,
+      1.1
+     ],
+     "out": 3.933
+    },
+    "attribution": {
+     "text": "WILLIAM SETON \u2014 AUGUST 1791",
+     "reveal": [
+      1.2,
+      1.8
+     ],
+     "out": 3.933
+    }
+   }
+  },
+  {
+   "shot_id": "E8_20",
+   "start": 154.1,
+   "end": 160.26666666666668,
+   "duration_s": 6.167,
+   "narration": {
+    "cue_id": "B4_S7"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "THE RESCUE TAUGHT A DANGEROUS LESSON. WHEN PRICES FELL, HAMILTON WOULD BUY.",
+     "groups": [
+      {
+       "text": "THE RESCUE TAUGHT A DANGEROUS LESSON.",
+       "at": 1.194
+      },
+      {
+       "text": "WHEN PRICES FELL, HAMILTON WOULD BUY.",
+       "at": 2.714
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 6.167
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0324-p3",
+   "asset": {
+    "file": "gaz-0324-p3.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 March 24, 1792"
+  },
+  {
+   "shot_id": "E8_21",
+   "start": 160.26666666666668,
+   "end": 166.16666666666666,
+   "duration_s": 5.9,
+   "narration": {
+    "cue_id": "B5_S1"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "THE NATIONAL BANK OPENED IN DECEMBER 1791. IT LENT FREELY \u2014 MOSTLY TO SPECULATORS.",
+     "groups": [
+      {
+       "text": "THE NATIONAL BANK OPENED IN DECEMBER 1791.",
+       "at": 1.047
+      },
+      {
+       "text": "IT LENT FREELY \u2014 MOSTLY TO SPECULATORS.",
+       "at": 2.407
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 5.9
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "bus-philly",
+   "asset": {
+    "file": "bus-philly.jpg"
+   },
+   "credit": "Bank of the United States, in Third Street, Philadelphia \u2014 Birch's Views, 1800 (Library of Congress)"
+  },
+  {
+   "shot_id": "E8_22",
+   "start": 166.16666666666666,
+   "end": 173.53333333333333,
+   "duration_s": 7.367,
+   "narration": {
+    "cue_id": "B5_S2"
+   },
+   "template": "BarChart",
+   "props": {
+    "chart": {
+     "bars": [
+      {
+       "label": "LOANS MADE",
+       "value": 2.7,
+       "valueText": "$2.7M"
+      },
+      {
+       "label": "NOTES+DEPOSITS",
+       "value": 2.2,
+       "valueText": "$2.2M"
+      }
+     ],
+     "reveal": [
+      0.04,
+      0.9
+     ],
+     "out": 7.367
+    },
+    "source": "Cowen, Sylla & Wright, Business History Review (2009)",
+    "title": {
+     "text": "THE NATIONAL BANK BY JANUARY 31",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 7.367
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0331-p0",
+   "asset": {
+    "file": "gaz-0331-p0.jpg"
+   }
+  },
+  {
+   "shot_id": "E8_23",
+   "start": 173.53333333333333,
+   "end": 187.26666666666668,
+   "duration_s": 13.733,
+   "narration": {
+    "cue_id": "B5_S3"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "WILLIAM DUER",
+     "reveal": [
+      0.35,
+      1.0499999999999998
+     ],
+     "out": 13.733,
+     "subline": "Signer of the Articles of Confederation"
+    },
+    "focal": {
+     "x": 0.52,
+     "y": 0.3
+    }
+   },
+   "asset_id": "duer",
+   "asset": {
+    "file": "duer.jpg"
+   },
+   "credit": "William Duer \u2014 engraving (New York Public Library)"
+  },
+  {
+   "shot_id": "E8_24",
+   "start": 187.26666666666668,
+   "end": 204.2,
+   "duration_s": 16.933,
+   "narration": {
+    "cue_ids": [
+     "B5_S4",
+     "B5_S5"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "HE PARTNERED WITH ALEXANDER MACOMB. THEY ISSUED NOTES AND ENDORSED EACH OTHER. CREDIT BUILT ON SIGNATURES.",
+     "groups": [
+      {
+       "text": "HE PARTNERED WITH ALEXANDER MACOMB.",
+       "at": 1.647
+      },
+      {
+       "text": "THEY ISSUED NOTES AND ENDORSED EACH OTHER.",
+       "at": 10.607
+      },
+      {
+       "text": "CREDIT BUILT ON SIGNATURES.",
+       "at": 13.647
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 16.933
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0331-p2",
+   "asset": {
+    "file": "gaz-0331-p2.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 March 31, 1792"
+  },
+  {
+   "shot_id": "E8_25",
+   "start": 204.2,
+   "end": 225.53333333333333,
+   "duration_s": 21.333,
+   "narration": {
+    "cue_ids": [
+     "B5_S6",
+     "B5_S7"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "MOVE ONE: FRIGHTEN DOWN A RIVAL BANK. MOVE TWO: CORNER THE SIXES. HE BET ON THE TAKEOVER WITH PARTNERSHIP MONEY. AND AGAINST IT WITH HIS OWN.",
+     "groups": [
+      {
+       "text": "MOVE ONE: FRIGHTEN DOWN A RIVAL BANK.",
+       "at": 2.594
+      },
+      {
+       "text": "MOVE TWO: CORNER THE SIXES.",
+       "at": 5.43
+      },
+      {
+       "text": "HE BET ON THE TAKEOVER WITH PARTNERSHIP MONEY.",
+       "at": 12.21
+      },
+      {
+       "text": "AND AGAINST IT WITH HIS OWN.",
+       "at": 15.51
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 21.333
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0331-p3",
+   "asset": {
+    "file": "gaz-0331-p3.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 March 31, 1792"
+  },
+  {
+   "shot_id": "E8_26",
+   "start": 225.53333333333333,
+   "end": 234.2,
+   "duration_s": 8.667,
+   "narration": {
+    "cue_id": "B5_S8"
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$203,000",
+     "count": true,
+     "anchors": [
+      {
+       "at": 2.637,
+       "value": 0
+      },
+      {
+       "at": 4.977,
+       "value": 203000
+      }
+     ],
+     "out": 8.667
+    },
+    "label": {
+     "text": "LENT BY WALTER LIVINGSTON ALONE",
+     "reveal": [
+      2.637,
+      3.3369999999999997
+     ],
+     "out": 8.667
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0201-p0",
+   "asset": {
+    "file": "gaz-0201-p0.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 February 1, 1792"
+  },
+  {
+   "shot_id": "E8_27",
+   "start": 234.2,
+   "end": 239.93333333333334,
+   "duration_s": 5.733,
+   "narration": {
+    "cue_id": "B5_S9"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Sixes climbed from 110 in December to 125 by mid-January.",
+     "words": [
+      {
+       "text": "Sixes",
+       "at": 0.0
+      },
+      {
+       "text": "climbed",
+       "at": 0.33
+      },
+      {
+       "text": "from",
+       "at": 0.71
+      },
+      {
+       "text": "110",
+       "at": 0.95
+      },
+      {
+       "text": "in",
+       "at": 1.67
+      },
+      {
+       "text": "December",
+       "at": 1.85
+      },
+      {
+       "text": "to",
+       "at": 2.27
+      },
+      {
+       "text": "125",
+       "at": 2.89
+      },
+      {
+       "text": "by",
+       "at": 3.65
+      },
+      {
+       "text": "mid-January.",
+       "at": 4.31
+      }
+     ],
+     "zone": "center",
+     "out": 5.733
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0201-p2",
+   "asset": {
+    "file": "gaz-0201-p2.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 February 1, 1792"
+  },
+  {
+   "shot_id": "E8_28",
+   "start": 239.93333333333334,
+   "end": 256.2,
+   "duration_s": 16.267,
+   "narration": {
+    "cue_id": "B6_S1"
+   },
+   "template": "QuoteCard",
+   "props": {
+    "quote": {
+     "text": "A bubble connected with my operations is of all the enemies I have to fear, in my judgment the most formidable.",
+     "reveal": [
+      0.3,
+      1.1
+     ],
+     "out": 16.267
+    },
+    "attribution": {
+     "text": "HAMILTON TO KING \u2014 AUG. 1791",
+     "reveal": [
+      1.2,
+      1.8
+     ],
+     "out": 16.267
+    }
+   }
+  },
+  {
+   "shot_id": "E8_29",
+   "start": 256.2,
+   "end": 267.4,
+   "duration_s": 11.2,
+   "narration": {
+    "cue_id": "B6_S2"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "ON JANUARY 18, HE WROTE TO SETON. 'PERNICIOUS' \u2014 'A WILD AIR TO EVERYTHING'.",
+     "groups": [
+      {
+       "text": "ON JANUARY 18, HE WROTE TO SETON.",
+       "at": 1.45
+      },
+      {
+       "text": "'PERNICIOUS' \u2014 'A WILD AIR TO EVERYTHING'.",
+       "at": 6.07
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 11.2
+    },
+    "focal": {
+     "x": 0.52,
+     "y": 0.1
+    }
+   },
+   "asset_id": "hamilton",
+   "asset": {
+    "file": "hamilton.jpg"
+   },
+   "credit": "Alexander Hamilton, by John Trumbull"
+  },
+  {
+   "shot_id": "E8_30",
+   "start": 267.4,
+   "end": 281.23333333333335,
+   "duration_s": 13.833,
+   "narration": {
+    "cue_ids": [
+     "B6_S3",
+     "B6_S4"
+    ]
+   },
+   "template": "QuoteCard",
+   "props": {
+    "quote": {
+     "text": "The superstructure of Credit is now too vast for the foundation. It must be gradually brought within more reasonable dimensions or it will tumble.",
+     "reveal": [
+      0.3,
+      1.1
+     ],
+     "out": 13.833
+    },
+    "attribution": {
+     "text": "HAMILTON TO SETON \u2014 FEB. 1792",
+     "reveal": [
+      1.2,
+      1.8
+     ],
+     "out": 13.833
+    }
+   }
+  },
+  {
+   "shot_id": "E8_31",
+   "start": 281.23333333333335,
+   "end": 286.6,
+   "duration_s": 5.367,
+   "narration": {
+    "cue_ids": [
+     "B6_S5",
+     "B6_S6"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "HE BEGGED THE BANKS TO TIGHTEN \u2014 GRADUALLY. THEY SLAMMED ON THE BRAKES INSTEAD.",
+     "groups": [
+      {
+       "text": "HE BEGGED THE BANKS TO TIGHTEN \u2014 GRADUALLY.",
+       "at": 0.354
+      },
+      {
+       "text": "THEY SLAMMED ON THE BRAKES INSTEAD.",
+       "at": 3.214
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 5.367
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0215-p0",
+   "asset": {
+    "file": "gaz-0215-p0.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 February 15, 1792"
+  },
+  {
+   "shot_id": "E8_32",
+   "start": 286.6,
+   "end": 303.3333333333333,
+   "duration_s": 16.733,
+   "narration": {
+    "cue_id": "B6_S7"
+   },
+   "template": "BarChart",
+   "props": {
+    "chart": {
+     "bars": [
+      {
+       "label": "DEC 29",
+       "value": 706,
+       "valueText": "$706,000"
+      },
+      {
+       "label": "MAR 9",
+       "value": 244,
+       "valueText": "$244,000"
+      }
+     ],
+     "reveal": [
+      0.04,
+      0.9
+     ],
+     "out": 16.733
+    },
+    "source": "Cowen, Sylla & Wright (2009); Sylla (2007)",
+    "title": {
+     "text": "THE SPECIE DRAIN \u2014 GOLD AND SILVER HELD",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 16.733
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0215-p1",
+   "asset": {
+    "file": "gaz-0215-p1.jpg"
+   }
+  },
+  {
+   "shot_id": "E8_33",
+   "start": 303.3333333333333,
+   "end": 317.6333333333333,
+   "duration_s": 14.3,
+   "narration": {
+    "cue_id": "B6_S8"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "A LINE OF SEPARATION MUST BE DRAWN. BETWEEN HONEST MEN AND GAMBLERS.",
+     "groups": [
+      {
+       "text": "A LINE OF SEPARATION MUST BE DRAWN.",
+       "at": 2.334
+      },
+      {
+       "text": "BETWEEN HONEST MEN AND GAMBLERS.",
+       "at": 12.294
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 14.3
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0215-p3",
+   "asset": {
+    "file": "gaz-0215-p3.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 February 15, 1792"
+  },
+  {
+   "shot_id": "E8_34",
+   "start": 317.6333333333333,
+   "end": 326.43333333333334,
+   "duration_s": 8.8,
+   "narration": {
+    "cue_id": "B7_S1"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "ON MARCH 9, DUER STOPPED PAYING. AN OLD LAWSUIT LANDED THE SAME MOMENT.",
+     "groups": [
+      {
+       "text": "ON MARCH 9, DUER STOPPED PAYING.",
+       "at": 2.334
+      },
+      {
+       "text": "AN OLD LAWSUIT LANDED THE SAME MOMENT.",
+       "at": 4.654
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 8.8
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0317-p0",
+   "asset": {
+    "file": "gaz-0317-p0.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 March 17, 1792"
+  },
+  {
+   "shot_id": "E8_35",
+   "start": 326.43333333333334,
+   "end": 335.6333333333333,
+   "duration_s": 9.2,
+   "narration": {
+    "cue_id": "B7_S2"
+   },
+   "template": "LineChart",
+   "props": {
+    "chart": {
+     "points": [
+      {
+       "label": "DEC",
+       "value": 110,
+       "valueText": "110"
+      },
+      {
+       "label": "MID-JAN",
+       "value": 125,
+       "valueText": "125"
+      },
+      {
+       "label": "MAR 5",
+       "value": 126,
+       "valueText": "126"
+      },
+      {
+       "label": "MAR 20",
+       "value": 95,
+       "valueText": "95"
+      }
+     ],
+     "reveal": [
+      0.04,
+      0.92
+     ],
+     "out": 9.2
+    },
+    "source": "Cowen, Sylla & Wright (2009)",
+    "title": {
+     "text": "THE SIXES \u2014 PRICE OF $100 FACE",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 9.2
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0317-p1",
+   "asset": {
+    "file": "gaz-0317-p1.jpg"
+   }
+  },
+  {
+   "shot_id": "E8_36",
+   "start": 335.6333333333333,
+   "end": 343.73333333333335,
+   "duration_s": 8.1,
+   "narration": {
+    "cue_id": "B7_S3"
+   },
+   "template": "BarChart",
+   "props": {
+    "chart": {
+     "bars": [
+      {
+       "label": "BANK OF U.S.",
+       "value": 30,
+       "valueText": "-30%"
+      },
+      {
+       "label": "MANUFACTURES",
+       "value": 45,
+       "valueText": "-45%"
+      },
+      {
+       "label": "BANK OF N.Y.",
+       "value": 20,
+       "valueText": "-20%"
+      }
+     ],
+     "reveal": [
+      0.04,
+      0.92
+     ],
+     "out": 8.1
+    },
+    "source": "Cowen, Sylla & Wright (2009); Gordon (1999)",
+    "title": {
+     "text": "WHAT FELL HARDEST \u2014 SHARE PRICES",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 8.1
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0317-p2",
+   "asset": {
+    "file": "gaz-0317-p2.jpg"
+   }
+  },
+  {
+   "shot_id": "E8_37",
+   "start": 343.73333333333335,
+   "end": 354.6666666666667,
+   "duration_s": 10.933,
+   "narration": {
+    "cue_id": "B7_S4"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "THE PAPER CHAIN CAME DUE. TWENTY-FIVE FAILURES ON THE WORST DAY.",
+     "groups": [
+      {
+       "text": "THE PAPER CHAIN CAME DUE.",
+       "at": 2.554
+      },
+      {
+       "text": "TWENTY-FIVE FAILURES ON THE WORST DAY.",
+       "at": 8.154
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 10.933
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0317-p3",
+   "asset": {
+    "file": "gaz-0317-p3.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 March 17, 1792"
+  },
+  {
+   "shot_id": "E8_38",
+   "start": 354.6666666666667,
+   "end": 365.06666666666666,
+   "duration_s": 10.4,
+   "narration": {
+    "cue_ids": [
+     "B7_S5",
+     "B7_S6"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "MACOMB FELL BESIDE HIM. 'TOO LONG AND TOO PAINFUL TO REPEAT.'",
+     "groups": [
+      {
+       "text": "MACOMB FELL BESIDE HIM.",
+       "at": 0.0
+      },
+      {
+       "text": "'TOO LONG AND TOO PAINFUL TO REPEAT.'",
+       "at": 8.473
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 10.4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0428-p3",
+   "asset": {
+    "file": "gaz-0428-p3.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 April 28, 1792"
+  },
+  {
+   "shot_id": "E8_39",
+   "start": 365.06666666666666,
+   "end": 370.9,
+   "duration_s": 5.833,
+   "narration": {
+    "cue_id": "B7_S7"
+   },
+   "template": "QuoteCard",
+   "props": {
+    "quote": {
+     "text": "Act with fortitude and honor.",
+     "reveal": [
+      0.3,
+      1.1
+     ],
+     "out": 5.833
+    },
+    "attribution": {
+     "text": "HAMILTON, MAR. 1792",
+     "reveal": [
+      1.2,
+      1.8
+     ],
+     "out": 5.833
+    }
+   }
+  },
+  {
+   "shot_id": "E8_40",
+   "start": 370.9,
+   "end": 382.96666666666664,
+   "duration_s": 12.067,
+   "narration": {
+    "cue_id": "B8_S1"
+   },
+   "template": "QuoteCard",
+   "props": {
+    "quote": {
+     "text": "This foundation of Credit \u2014 you are sure is a good one.",
+     "reveal": [
+      0.3,
+      1.1
+     ],
+     "out": 12.067
+    },
+    "attribution": {
+     "text": "HAMILTON, MAR. 1792",
+     "reveal": [
+      1.2,
+      1.8
+     ],
+     "out": 12.067
+    }
+   }
+  },
+  {
+   "shot_id": "E8_41",
+   "start": 382.96666666666664,
+   "end": 407.96666666666664,
+   "duration_s": 25.0,
+   "narration": {
+    "cue_ids": [
+     "B8_S2",
+     "B8_S3"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "MEREDITH BOUGHT THAT NIGHT. UP TO A MILLION IN STOCK DEPOSITS. LOANS AT SEVEN PERCENT. $500,000 OF TREASURY BACKSTOP.",
+     "groups": [
+      {
+       "text": "MEREDITH BOUGHT THAT NIGHT.",
+       "at": 3.413
+      },
+      {
+       "text": "UP TO A MILLION IN STOCK DEPOSITS.",
+       "at": 15.673
+      },
+      {
+       "text": "LOANS AT SEVEN PERCENT.",
+       "at": 18.053
+      },
+      {
+       "text": "$500,000 OF TREASURY BACKSTOP.",
+       "at": 22.713
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 25.0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0407-p0",
+   "asset": {
+    "file": "gaz-0407-p0.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 April 7, 1792"
+  },
+  {
+   "shot_id": "E8_42",
+   "start": 407.96666666666664,
+   "end": 419.0,
+   "duration_s": 11.033,
+   "narration": {
+    "cue_id": "B8_S4"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "ON SUNDAY, MARCH 25, THE BOARD MET. THE MONEY MOVED ON THE GOVERNMENT'S ACCOUNT.",
+     "groups": [
+      {
+       "text": "ON SUNDAY, MARCH 25, THE BOARD MET.",
+       "at": 0.553
+      },
+      {
+       "text": "THE MONEY MOVED ON THE GOVERNMENT'S ACCOUNT.",
+       "at": 9.733
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 11.033
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0407-p1",
+   "asset": {
+    "file": "gaz-0407-p1.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 April 7, 1792"
+  },
+  {
+   "shot_id": "E8_43",
+   "start": 419.0,
+   "end": 426.26666666666665,
+   "duration_s": 7.267,
+   "narration": {
+    "cue_id": "B8_S5"
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$100,000",
+     "count": true,
+     "anchors": [
+      {
+       "at": 4.293,
+       "value": 0
+      },
+      {
+       "at": 5.833,
+       "value": 100000
+      }
+     ],
+     "out": 7.267
+    },
+    "label": {
+     "text": "FOR SETON'S BUYING",
+     "reveal": [
+      4.293,
+      4.993
+     ],
+     "out": 7.267
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0407-p2",
+   "asset": {
+    "file": "gaz-0407-p2.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 April 7, 1792"
+  },
+  {
+   "shot_id": "E8_44",
+   "start": 426.26666666666665,
+   "end": 432.23333333333335,
+   "duration_s": 5.967,
+   "narration": {
+    "cue_id": "B8_S6"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "EIGHTY SELLERS TOOK THE OFFER AT ONCE. BY MID-APRIL, THE DISTRESS WAS GONE.",
+     "groups": [
+      {
+       "text": "EIGHTY SELLERS TOOK THE OFFER AT ONCE.",
+       "at": 1.906
+      },
+      {
+       "text": "BY MID-APRIL, THE DISTRESS WAS GONE.",
+       "at": 4.266
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 5.967
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0407-p3",
+   "asset": {
+    "file": "gaz-0407-p3.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 April 7, 1792"
+  },
+  {
+   "shot_id": "E8_45",
+   "start": 432.23333333333335,
+   "end": 437.0,
+   "duration_s": 4.767,
+   "narration": {
+    "cue_id": "B9_S1"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "NOW THE LEDGER. WHAT DID THE RESCUE COST?",
+     "groups": [
+      {
+       "text": "NOW THE LEDGER.",
+       "at": 0.559
+      },
+      {
+       "text": "WHAT DID THE RESCUE COST?",
+       "at": 3.479
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 4.767
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0414-p0",
+   "asset": {
+    "file": "gaz-0414-p0.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 April 14, 1792"
+  },
+  {
+   "shot_id": "E8_46",
+   "start": 437.0,
+   "end": 444.3,
+   "duration_s": 7.3,
+   "narration": {
+    "cue_id": "B9_S2"
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$243,000",
+     "count": true,
+     "anchors": [
+      {
+       "at": 3.353,
+       "value": 0
+      },
+      {
+       "at": 5.253,
+       "value": 243000
+      }
+     ],
+     "out": 7.3
+    },
+    "label": {
+     "text": "OF TAXPAYERS' MONEY",
+     "reveal": [
+      3.353,
+      4.053
+     ],
+     "out": 7.3
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "nat-gazette",
+   "asset": {
+    "file": "nat-gazette.jpg"
+   },
+   "credit": "National Gazette \u2014 April 12, 1792"
+  },
+  {
+   "shot_id": "E8_47",
+   "start": 444.3,
+   "end": 454.1666666666667,
+   "duration_s": 9.867,
+   "narration": {
+    "cue_id": "B9_S3"
+   },
+   "template": "AreaCompare",
+   "props": {
+    "chart": {
+     "before": {
+      "label": "FACE VALUE",
+      "value": 100,
+      "valueText": "$100"
+     },
+     "after": {
+      "label": "PAID IN SPECIE",
+      "value": 75,
+      "valueText": "$75"
+     },
+     "reveal": [
+      0.04,
+      0.9
+     ],
+     "out": 9.867
+    },
+    "caption": {
+     "text": "ALL THREE ISSUES",
+     "reveal": [
+      0.55,
+      0.8
+     ],
+     "out": 9.867
+    },
+    "source": "Report of the Commissioners of the Sinking Fund, Nov. 17, 1792",
+    "title": {
+     "text": "SEVENTY-FIVE CENTS ON THE DOLLAR",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 9.867
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0414-p1",
+   "asset": {
+    "file": "gaz-0414-p1.jpg"
+   }
+  },
+  {
+   "shot_id": "E8_48",
+   "start": 454.1666666666667,
+   "end": 459.76666666666665,
+   "duration_s": 5.6,
+   "narration": {
+    "cue_id": "B9_S4"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "JEFFERSON SIGNED THE REPORT. HE HAD VOTED AGAINST THE PURCHASES.",
+     "groups": [
+      {
+       "text": "JEFFERSON SIGNED THE REPORT.",
+       "at": 0.0
+      },
+      {
+       "text": "HE HAD VOTED AGAINST THE PURCHASES.",
+       "at": 0.826
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 5.6
+    },
+    "focal": {
+     "x": 0.44,
+     "y": 0.3
+    }
+   },
+   "asset_id": "jefferson",
+   "asset": {
+    "file": "jefferson.jpg"
+   },
+   "credit": "Thomas Jefferson, by Charles Willson Peale, 1791"
+  },
+  {
+   "shot_id": "E8_49",
+   "start": 459.76666666666665,
+   "end": 472.4,
+   "duration_s": 12.633,
+   "narration": {
+    "cue_ids": [
+     "B9_S5",
+     "B9_S6",
+     "B9_S7"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "WHO PROFITED? THE DEALERS WHO SOLD GOT A BUYER. THE FALL WAS ARRESTED. THE SIXES STEADIED.",
+     "groups": [
+      {
+       "text": "WHO PROFITED?",
+       "at": 0.106
+      },
+      {
+       "text": "THE DEALERS WHO SOLD GOT A BUYER.",
+       "at": 1.386
+      },
+      {
+       "text": "THE FALL WAS ARRESTED.",
+       "at": 7.786
+      },
+      {
+       "text": "THE SIXES STEADIED.",
+       "at": 8.966
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 12.633
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0414-p2",
+   "asset": {
+    "file": "gaz-0414-p2.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 April 14, 1792"
+  },
+  {
+   "shot_id": "E8_50",
+   "start": 472.4,
+   "end": 479.03333333333336,
+   "duration_s": 6.633,
+   "narration": {
+    "cue_id": "B9_S8"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "HAMILTON PROFITED IN THE ONLY CURRENCY HE WAS COLLECTING: HIS SYSTEM SURVIVED, AND SO DID HIS DESIGN FOR EVERY RESCUE SINCE.",
+     "groups": [
+      {
+       "text": "HAMILTON PROFITED IN THE ONLY CURRENCY HE WAS COLLECTING:",
+       "at": 0.313
+      },
+      {
+       "text": "HIS SYSTEM SURVIVED,",
+       "at": 2.833
+      },
+      {
+       "text": "AND SO DID HIS DESIGN FOR EVERY RESCUE SINCE.",
+       "at": 5.113
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 6.633
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0414-p3",
+   "asset": {
+    "file": "gaz-0414-p3.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 April 14, 1792"
+  },
+  {
+   "shot_id": "E8_51",
+   "start": 479.03333333333336,
+   "end": 482.8,
+   "duration_s": 3.767,
+   "narration": {
+    "cue_ids": [
+     "B10_S1",
+     "B10_S2"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "WHO BORE THE COST? START WITH THE LENDERS.",
+     "groups": [
+      {
+       "text": "WHO BORE THE COST?",
+       "at": 0.899
+      },
+      {
+       "text": "START WITH THE LENDERS.",
+       "at": 2.879
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 3.767
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0421-p0",
+   "asset": {
+    "file": "gaz-0421-p0.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 April 21, 1792"
+  },
+  {
+   "shot_id": "E8_52",
+   "start": 482.8,
+   "end": 493.0,
+   "duration_s": 10.2,
+   "narration": {
+    "cue_id": "B10_S3"
+   },
+   "template": "MapShot",
+   "props": {
+    "label": {
+     "text": "UP THE HUDSON \u2014 THE LIVINGSTON ESTATES",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 10.2
+    },
+    "path": {
+     "points": [
+      [
+       0.845,
+       0.9
+      ],
+      [
+       0.83,
+       0.82
+      ],
+      [
+       0.815,
+       0.74
+      ],
+      [
+       0.8,
+       0.67
+      ],
+      [
+       0.79,
+       0.6
+      ]
+     ],
+     "reveal": [
+      0.04,
+      0.9
+     ],
+     "out": 10.2
+    }
+   },
+   "asset_id": "ny-state-map",
+   "asset": {
+    "file": "ny-state-map.jpg"
+   },
+   "credit": "The State of New York \u2014 1796 (Library of Congress)"
+  },
+  {
+   "shot_id": "E8_53",
+   "start": 493.0,
+   "end": 503.06666666666666,
+   "duration_s": 10.067,
+   "narration": {
+    "cue_id": "B10_S4"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "THE LOSSES RAN THROUGH EVERYONE. HOW MUCH WAS REPAID: UNKNOWN.",
+     "groups": [
+      {
+       "text": "THE LOSSES RAN THROUGH EVERYONE.",
+       "at": 1.225
+      },
+      {
+       "text": "HOW MUCH WAS REPAID: UNKNOWN.",
+       "at": 6.365
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 10.067
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0421-p1",
+   "asset": {
+    "file": "gaz-0421-p1.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 April 21, 1792"
+  },
+  {
+   "shot_id": "E8_54",
+   "start": 503.06666666666666,
+   "end": 510.93333333333334,
+   "duration_s": 7.867,
+   "narration": {
+    "cue_id": "B10_S5"
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$5,000,000",
+     "count": true,
+     "anchors": [
+      {
+       "at": 2.299,
+       "value": 0
+      },
+      {
+       "at": 4.119,
+       "value": 5000000
+      }
+     ],
+     "out": 7.867
+    },
+    "label": {
+     "text": "JEFFERSON'S RECKONING OF THE LOSSES",
+     "reveal": [
+      2.299,
+      2.9989999999999997
+     ],
+     "out": 7.867
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0421-p2",
+   "asset": {
+    "file": "gaz-0421-p2.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 April 21, 1792"
+  },
+  {
+   "shot_id": "E8_55",
+   "start": 510.93333333333334,
+   "end": 517.6333333333333,
+   "duration_s": 6.7,
+   "narration": {
+    "cue_id": "B10_S6"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "A cooler, later estimate put the wreck nearer three million, impoverishing many in all classes.",
+     "words": [
+      {
+       "text": "A",
+       "at": 0.012
+      },
+      {
+       "text": "cooler,",
+       "at": 0.532
+      },
+      {
+       "text": "later",
+       "at": 1.232
+      },
+      {
+       "text": "estimate",
+       "at": 1.292
+      },
+      {
+       "text": "put",
+       "at": 1.692
+      },
+      {
+       "text": "the",
+       "at": 1.932
+      },
+      {
+       "text": "wreck",
+       "at": 2.172
+      },
+      {
+       "text": "nearer",
+       "at": 2.292
+      },
+      {
+       "text": "three",
+       "at": 2.672
+      },
+      {
+       "text": "million,",
+       "at": 2.912
+      },
+      {
+       "text": "impoverishing",
+       "at": 3.812
+      },
+      {
+       "text": "many",
+       "at": 4.232
+      },
+      {
+       "text": "in",
+       "at": 4.572
+      },
+      {
+       "text": "all",
+       "at": 4.772
+      },
+      {
+       "text": "classes.",
+       "at": 5.072
+      }
+     ],
+     "zone": "center",
+     "out": 6.7
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0421-p3",
+   "asset": {
+    "file": "gaz-0421-p3.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 April 21, 1792"
+  },
+  {
+   "shot_id": "E8_56",
+   "start": 517.6333333333333,
+   "end": 527.7333333333333,
+   "duration_s": 10.1,
+   "narration": {
+    "cue_id": "B10_S7"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "DUER BORE THE HEAVIEST COST. PRISON FOR THE REST OF HIS LIFE. DEAD THERE IN 1799.",
+     "groups": [
+      {
+       "text": "DUER BORE THE HEAVIEST COST.",
+       "at": 0.632
+      },
+      {
+       "text": "PRISON FOR THE REST OF HIS LIFE.",
+       "at": 4.552
+      },
+      {
+       "text": "DEAD THERE IN 1799.",
+       "at": 6.792
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 10.1
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0428-p0",
+   "asset": {
+    "file": "gaz-0428-p0.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 April 28, 1792"
+  },
+  {
+   "shot_id": "E8_57",
+   "start": 527.7333333333333,
+   "end": 536.3666666666667,
+   "duration_s": 8.633,
+   "narration": {
+    "cue_ids": [
+     "B10_S8",
+     "B10_S9"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "WHO WALKED AWAY CLEAN? HAMILTON \u2014 HE NEVER SPECULATED.",
+     "groups": [
+      {
+       "text": "WHO WALKED AWAY CLEAN?",
+       "at": 0.912
+      },
+      {
+       "text": "HAMILTON \u2014 HE NEVER SPECULATED.",
+       "at": 6.712
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 8.633
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0428-p1",
+   "asset": {
+    "file": "gaz-0428-p1.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 April 28, 1792"
+  },
+  {
+   "shot_id": "E8_58",
+   "start": 536.3666666666667,
+   "end": 540.0666666666667,
+   "duration_s": 3.7,
+   "narration": {
+    "cue_id": "B10_S10"
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "0",
+     "reveal": [
+      0.5,
+      1.7
+     ],
+     "out": 3.7
+    },
+    "label": {
+     "text": "AMERICAN BANKS FAILED",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 3.7
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0428-p2",
+   "asset": {
+    "file": "gaz-0428-p2.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 April 28, 1792"
+  },
+  {
+   "shot_id": "E8_59",
+   "start": 540.0666666666667,
+   "end": 546.2333333333333,
+   "duration_s": 6.167,
+   "narration": {
+    "cue_id": "B10_S11"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "And the market walked away with a rule book, which brings us back to that single page.",
+     "words": [
+      {
+       "text": "And",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.539
+      },
+      {
+       "text": "market",
+       "at": 0.739
+      },
+      {
+       "text": "walked",
+       "at": 1.099
+      },
+      {
+       "text": "away",
+       "at": 1.399
+      },
+      {
+       "text": "with",
+       "at": 1.739
+      },
+      {
+       "text": "a",
+       "at": 2.079
+      },
+      {
+       "text": "rule",
+       "at": 2.239
+      },
+      {
+       "text": "book,",
+       "at": 2.499
+      },
+      {
+       "text": "which",
+       "at": 3.339
+      },
+      {
+       "text": "brings",
+       "at": 3.539
+      },
+      {
+       "text": "us",
+       "at": 3.859
+      },
+      {
+       "text": "back",
+       "at": 4.039
+      },
+      {
+       "text": "to",
+       "at": 4.279
+      },
+      {
+       "text": "that",
+       "at": 4.479
+      },
+      {
+       "text": "single",
+       "at": 4.619
+      },
+      {
+       "text": "page.",
+       "at": 4.959
+      }
+     ],
+     "zone": "center",
+     "out": 6.167
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0225-p1",
+   "asset": {
+    "file": "gaz-0225-p1.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 February 25, 1792"
+  },
+  {
+   "shot_id": "E8_60",
+   "start": 546.2333333333333,
+   "end": 558.7333333333333,
+   "duration_s": 12.5,
+   "narration": {
+    "cue_ids": [
+     "B11_S1",
+     "B11_S2"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "NO RECESSION FOLLOWED. NO BANK FAILED UNTIL 1809.",
+     "groups": [
+      {
+       "text": "NO RECESSION FOLLOWED.",
+       "at": 0.852
+      },
+      {
+       "text": "NO BANK FAILED UNTIL 1809.",
+       "at": 7.092
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 12.5
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0225-p2",
+   "asset": {
+    "file": "gaz-0225-p2.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 February 25, 1792"
+  },
+  {
+   "shot_id": "E8_61",
+   "start": 558.7333333333333,
+   "end": 575.5666666666667,
+   "duration_s": 16.833,
+   "narration": {
+    "cue_ids": [
+     "B11_S3",
+     "B11_S4"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "THE PLAYBOOK EXISTED BEFORE THE TEXTBOOKS. HAMILTON CALLED IT DEBT REDUCTION.",
+     "groups": [
+      {
+       "text": "THE PLAYBOOK EXISTED BEFORE THE TEXTBOOKS.",
+       "at": 2.192
+      },
+      {
+       "text": "HAMILTON CALLED IT DEBT REDUCTION.",
+       "at": 9.845
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 16.833
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0225-p3",
+   "asset": {
+    "file": "gaz-0225-p3.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 February 25, 1792"
+  },
+  {
+   "shot_id": "E8_62",
+   "start": 575.5666666666667,
+   "end": 586.5333333333333,
+   "duration_s": 10.967,
+   "narration": {
+    "cue_id": "B11_S5"
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "THE BUTTONWOOD AGREEMENT \u2014 MAY 17, 1792",
+     "reveal": [
+      7.217,
+      8.017
+     ],
+     "out": 10.967
+    },
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "crop": {
+     "x0": 0.255,
+     "y0": 0.235,
+     "x1": 0.695,
+     "y1": 0.555
+    },
+    "docAspect": 0.7259,
+    "band_none": "manuscript page: the spoken words are the page's own handwritten text, read in the pool audit; handwriting has no machine OCR line record to bind a band to, so no band is claimed \u2014 the caption carries the date and the narration the words"
+   },
+   "asset_id": "buttonwood-doc",
+   "asset": {
+    "file": "buttonwood-doc.jpg"
+   },
+   "credit": "The Buttonwood Agreement \u2014 May 17, 1792 (New York Stock Exchange archives)"
+  },
+  {
+   "shot_id": "E8_63",
+   "start": 586.5333333333333,
+   "end": 593.4666666666667,
+   "duration_s": 6.933,
+   "narration": {
+    "cue_id": "B11_S6"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "At least 10 of those names appear weeks earlier in Seton's accounts. Men the rescue itself had bought bonds from.",
+     "words": [
+      {
+       "text": "At",
+       "at": 0.0
+      },
+      {
+       "text": "least",
+       "at": 0.125
+      },
+      {
+       "text": "10",
+       "at": 0.305
+      },
+      {
+       "text": "of",
+       "at": 0.485
+      },
+      {
+       "text": "those",
+       "at": 0.625
+      },
+      {
+       "text": "names",
+       "at": 0.825
+      },
+      {
+       "text": "appear",
+       "at": 1.045
+      },
+      {
+       "text": "weeks",
+       "at": 1.325
+      },
+      {
+       "text": "earlier",
+       "at": 1.605
+      },
+      {
+       "text": "in",
+       "at": 2.065
+      },
+      {
+       "text": "Seton's",
+       "at": 2.265
+      },
+      {
+       "text": "accounts.",
+       "at": 2.565
+      },
+      {
+       "text": "Men",
+       "at": 3.485
+      },
+      {
+       "text": "the",
+       "at": 3.665
+      },
+      {
+       "text": "rescue",
+       "at": 3.845
+      },
+      {
+       "text": "itself",
+       "at": 4.105
+      },
+      {
+       "text": "had",
+       "at": 4.545
+      },
+      {
+       "text": "bought",
+       "at": 4.745
+      },
+      {
+       "text": "bonds",
+       "at": 5.045
+      },
+      {
+       "text": "from.",
+       "at": 5.405
+      }
+     ],
+     "zone": "center",
+     "out": 6.933
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0310-p0",
+   "asset": {
+    "file": "gaz-0310-p0.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 March 10, 1792"
+  },
+  {
+   "shot_id": "E8_64",
+   "start": 593.4666666666667,
+   "end": 607.7333333333333,
+   "duration_s": 14.267,
+   "narration": {
+    "cue_ids": [
+     "B11_S7",
+     "B11_S8"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "THE TREE IS LEGEND; THE PAPER IS REAL. THE PATTERN REPEATS EVER SINCE. THE SYSTEM GETS RESCUED.",
+     "groups": [
+      {
+       "text": "THE TREE IS LEGEND; THE PAPER IS REAL.",
+       "at": 1.551
+      },
+      {
+       "text": "THE PATTERN REPEATS EVER SINCE.",
+       "at": 6.851
+      },
+      {
+       "text": "THE SYSTEM GETS RESCUED.",
+       "at": 10.471
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 14.267
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0331-p1",
+   "asset": {
+    "file": "gaz-0331-p1.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 March 31, 1792"
+  },
+  {
+   "shot_id": "E8_65",
+   "start": 607.7333333333333,
+   "end": 611.5666666666667,
+   "duration_s": 3.833,
+   "narration": {
+    "cue_ids": [
+     "B11_S9",
+     "B11_S10"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "WILLIAM DUER GOT A CELL. THE MARKET GOT A RULEBOOK.",
+     "groups": [
+      {
+       "text": "WILLIAM DUER GOT A CELL.",
+       "at": 1.065
+      },
+      {
+       "text": "THE MARKET GOT A RULEBOOK.",
+       "at": 2.845
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 3.833
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0215-p2",
+   "asset": {
+    "file": "gaz-0215-p2.jpg"
+   },
+   "credit": "Gazette of the United States \u2014 February 15, 1792"
+  },
+  {
+   "shot_id": "E8_66",
+   "start": 611.5666666666667,
+   "end": 616.7666666666667,
+   "duration_s": 5.2,
+   "narration": {
+    "cue_id": "B11_S11"
+   },
+   "template": "EndCard",
+   "props": {
+    "card": {
+     "kicker": "NEXT",
+     "title": "WHAT HAPPENS WHEN THE NEXT SPECULATOR FALLS?",
+     "subline": "The rescue playbook was written in 1792. It runs ever since.",
+     "reveal": [
+      0.05,
+      0.16
+     ],
+     "out": 5.2
+    }
+   }
+  }
+ ]
+}

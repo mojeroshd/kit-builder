@@ -1,0 +1,483 @@
+{
+ "tool": "still_preflight.py",
+ "version": "2.2",
+ "created": "2026-11-24T11:15:28.467573+00:00",
+ "shotlist_sha256": "9589eeb064973b48fc5ca7b46d9cfb929dbaa4dc2a5395a16a3fb142b2e4abce",
+ "pool_sha256": "29b20537463c41e028001fe7ee9e33b483bbbd4bcc320b9e3b59cb81689adeaf",
+ "cues_sha256": "ae4c1f9e687c077a1157d3159d1289b8bf11e7be6712b9a669bf58e6e710b271",
+ "manifest_sha256": "3884b9de0be6d495f32581902a4f8c04f774d43cc4e5fef2e412f471ce4c1006",
+ "pack_sha256": "c87f75c73230f1d99d445033f7ade6d3561348a0e84b9d01fb4221a80b66964d",
+ "pack_dir": "/home/hatch/workspace/studio-work/runtime/e8/frozen/preflight-work/stills-pack",
+ "stills_dir": "/home/hatch/workspace/studio-work/runtime/e8/frozen/stills",
+ "fps": 30,
+ "layers": {
+  "validator": "PASS",
+  "layout": "PASS",
+  "geometry": "PASS",
+  "stills_pack": "PASS"
+ },
+ "probes": [
+  {
+   "shot_id": "E8_01",
+   "key_still": "E8_01__final.png",
+   "key_still_sha256": "4692d926182517e6fbeec6f9ea9a367a7ae9cfb1a2b70f6ce4ac6d86178eac4a",
+   "frame_in_shot": 391,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_02",
+   "key_still": "E8_02__final.png",
+   "key_still_sha256": "8f92053bbdf54c22e31c8a6d0fbb39a11e93aa57f29002926fa3596df1c371f5",
+   "frame_in_shot": 128,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_03",
+   "key_still": "E8_03__final.png",
+   "key_still_sha256": "b093862cbe8b8b422d5aebbce65af5f865dbbafca98dfafad7fce830e6575e7d",
+   "frame_in_shot": 235,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_04",
+   "key_still": "E8_04__final.png",
+   "key_still_sha256": "93726a8ad78e344d826f2dc07cdb8d87e083c36d6aa4df335ff6b7e4f7b8319f",
+   "frame_in_shot": 151,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_05",
+   "key_still": "E8_05__final.png",
+   "key_still_sha256": "71678c34d90fca8fd6d9ca75834548547ef78a05284b4b4f51cd722eb5b90019",
+   "frame_in_shot": 230,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_06",
+   "key_still": "E8_06__final.png",
+   "key_still_sha256": "a47b73acb571d57075a7a7b663b1184e6522ec3e6ca85cd193ea9dc04b431e44",
+   "frame_in_shot": 309,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_07",
+   "key_still": "E8_07__final.png",
+   "key_still_sha256": "dcf2180a50aa55697e203f0ac89cbbb5312f1760a49b95a88b362a245b147583",
+   "frame_in_shot": 189,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_08",
+   "key_still": "E8_08__final.png",
+   "key_still_sha256": "6f331907245fa51b34e17442efe7db46d994dcfdd1f225687dc316f3054fd22e",
+   "frame_in_shot": 108,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_09",
+   "key_still": "E8_09__final.png",
+   "key_still_sha256": "1d74b0128ace5b2fc003d4a06b95f3269ce0bb3161a943a2452a3b90210b22b8",
+   "frame_in_shot": 291,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_10",
+   "key_still": "E8_10__final.png",
+   "key_still_sha256": "6c3e7abfbd284d7916c04c0637cedbf6c733ba9534702e58acd3973d2ffff781",
+   "frame_in_shot": 334,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_11",
+   "key_still": "E8_11__final.png",
+   "key_still_sha256": "eb8d5caaf348191d5ca7d04e462fc00866abb51a526a521944a7591200c7d77f",
+   "frame_in_shot": 280,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_12",
+   "key_still": "E8_12__final.png",
+   "key_still_sha256": "dfb32b9c13777090bc804d2ee95e7321faaa1343381fb811e53c3d9a5ff9416d",
+   "frame_in_shot": 463,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_13",
+   "key_still": "E8_13__final.png",
+   "key_still_sha256": "288acefbc637731dfe808f2dc0f2c727a500d406f0a5be89d3b61c4ce47d00f0",
+   "frame_in_shot": 99,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_14",
+   "key_still": "E8_14__final.png",
+   "key_still_sha256": "6efa782b91fae514b8273357da753fa08d02be67e99299feb1309c3d7e28d69f",
+   "frame_in_shot": 419,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_15",
+   "key_still": "E8_15__final.png",
+   "key_still_sha256": "5eeb93969ab30446f6eab3fc6dc57351ba7b2f5172d7aad961a42fe79cd96d72",
+   "frame_in_shot": 185,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_16",
+   "key_still": "E8_16__final.png",
+   "key_still_sha256": "8734b4f32036549b0eb468c060596eb34f7a252ec16605812a03d89dd23c4b94",
+   "frame_in_shot": 215,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_17",
+   "key_still": "E8_17__final.png",
+   "key_still_sha256": "3e6b9a48e667c83ef2d017e403c63bcea8484c3da0c048d67d65704afc7c21d4",
+   "frame_in_shot": 115,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_18",
+   "key_still": "E8_18__final.png",
+   "key_still_sha256": "2c013176fd26d78711805815a9884ea74b99ccf02542d2591c7c6551b2bf6a6c",
+   "frame_in_shot": 345,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_19",
+   "key_still": "E8_19__final.png",
+   "key_still_sha256": "7976cfb4628a37420bbf22ec1a140d3b5dbd925e912a944603003cdbb29f41b1",
+   "frame_in_shot": 117,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_20",
+   "key_still": "E8_20__final.png",
+   "key_still_sha256": "dea4c71cb817a5eb264423350d856bbaa430c8d883d50cc1bbc2392ab35c125b",
+   "frame_in_shot": 184,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_21",
+   "key_still": "E8_21__final.png",
+   "key_still_sha256": "0e9f492f4adcdb3c0866456a3f7124b4acfaea716f5f8315a06a95254395fc45",
+   "frame_in_shot": 176,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_22",
+   "key_still": "E8_22__final.png",
+   "key_still_sha256": "5f5e121213e619c9e45faae91db42fb4081a69b6d4738d3ffbb9e65ae8c91a6f",
+   "frame_in_shot": 220,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_23",
+   "key_still": "E8_23__final.png",
+   "key_still_sha256": "ef108871460c348c580c146db6eaf80936c486d825302cf05655aed577502b10",
+   "frame_in_shot": 411,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_24",
+   "key_still": "E8_24__final.png",
+   "key_still_sha256": "6404d1aefed73b832b05115cf75e77e431fc36be0667797d7640fd2bc9d5437e",
+   "frame_in_shot": 507,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_25",
+   "key_still": "E8_25__final.png",
+   "key_still_sha256": "728bb95d9eab8e517cdc81717f64421f4dde0ba474e7cda36496f37ee2b1a3a0",
+   "frame_in_shot": 639,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_26",
+   "key_still": "E8_26__final.png",
+   "key_still_sha256": "9ed89afd7f4f11b7a4ab1cab312a5d7a1d995e693883f8b301ecc141a4e1c42d",
+   "frame_in_shot": 259,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_27",
+   "key_still": "E8_27__final.png",
+   "key_still_sha256": "e1f5863ea05d3d9bb9324240b23adde141b4116f9819aa24de9b815e9b6828c3",
+   "frame_in_shot": 171,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_28",
+   "key_still": "E8_28__final.png",
+   "key_still_sha256": "48697df14fcc6a0e2c871e828e53f7a49697513d5a7806eedefaf0796dd33efd",
+   "frame_in_shot": 487,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_29",
+   "key_still": "E8_29__final.png",
+   "key_still_sha256": "086f183bdd99176cdcbbfd11dcf73cb2f29a00084d83aa809ad8dfcfc01bbf64",
+   "frame_in_shot": 335,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_30",
+   "key_still": "E8_30__final.png",
+   "key_still_sha256": "ef427ec33c0d6b65c621379174c479ef9a57c0673f56849c20253f86c20a1cc6",
+   "frame_in_shot": 414,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_31",
+   "key_still": "E8_31__final.png",
+   "key_still_sha256": "2fb6b6ae83af595e63cc3286a2ae5444e0b4d445c2b5651226551ed994ba18c7",
+   "frame_in_shot": 160,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_32",
+   "key_still": "E8_32__final.png",
+   "key_still_sha256": "a6a8a57bbfd9f98cafe19fa91aadcb7f5a025a790262a8e33f9b98be655d3aae",
+   "frame_in_shot": 501,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_33",
+   "key_still": "E8_33__final.png",
+   "key_still_sha256": "3c0a354fbde1a26706f77bde857ea0b0976cec13f6f9182fb52e3f60798ef6bc",
+   "frame_in_shot": 428,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_34",
+   "key_still": "E8_34__final.png",
+   "key_still_sha256": "1d6ca21907af4625183cec6a7527d57b3323daf9eda66bc559955c51790649f5",
+   "frame_in_shot": 263,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_35",
+   "key_still": "E8_35__final.png",
+   "key_still_sha256": "6ab4c584ef7564dff2e53e833a76c3fcce84b0d12ec6388024c01fdc6635b59c",
+   "frame_in_shot": 275,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_36",
+   "key_still": "E8_36__final.png",
+   "key_still_sha256": "82037ab47c70001b986ffde5a05f4395ed06c6e27d6de8be8a6b4b551ad05423",
+   "frame_in_shot": 242,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_37",
+   "key_still": "E8_37__final.png",
+   "key_still_sha256": "49e3b953ed273dace6577c3e8f98845a06b782ebfdd2e8f1db8d7324cf0dc333",
+   "frame_in_shot": 327,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_38",
+   "key_still": "E8_38__final.png",
+   "key_still_sha256": "4a96d0fa7aa3827b155ef39a902225e6d90de4a3ce36b16ecc759ccdfdfc988d",
+   "frame_in_shot": 311,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_39",
+   "key_still": "E8_39__final.png",
+   "key_still_sha256": "bddd47e55f0b1047237139791a02c597f3df4805195dde817d58694f75ac7567",
+   "frame_in_shot": 174,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_40",
+   "key_still": "E8_40__final.png",
+   "key_still_sha256": "eba04589c0b9d3ae1d4a4a5751ab0a145f02504d4a1ed1ae9c337d372d60523a",
+   "frame_in_shot": 361,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_41",
+   "key_still": "E8_41__final.png",
+   "key_still_sha256": "849a1e51d981c43979b644a41c57ea498ddef2d97b843195c0856e12a805f64e",
+   "frame_in_shot": 749,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_42",
+   "key_still": "E8_42__final.png",
+   "key_still_sha256": "a24f031dc5a25eb42fdce027dcaa19b435fa0f49e2183bb3f5051403dc0b2e11",
+   "frame_in_shot": 330,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_43",
+   "key_still": "E8_43__final.png",
+   "key_still_sha256": "c37f71dea8d7d7abd47713d15fa02a784e866b766662c1d6979696f593210c08",
+   "frame_in_shot": 217,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_44",
+   "key_still": "E8_44__final.png",
+   "key_still_sha256": "e14a6330d0bd9efe867aa36782d8ac64cf6b0b242c51134420215976f7c86309",
+   "frame_in_shot": 178,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_45",
+   "key_still": "E8_45__final.png",
+   "key_still_sha256": "92088231cab43f70ed6c21a9c21a39aab591e4d4699817e170ca23ed73784fa0",
+   "frame_in_shot": 142,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_46",
+   "key_still": "E8_46__final.png",
+   "key_still_sha256": "d1e8122a39730cd08104a6bfab3f9f9228c43492aff21c48e6d70c99c36a3736",
+   "frame_in_shot": 218,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_47",
+   "key_still": "E8_47__final.png",
+   "key_still_sha256": "7aae5e923ea6a9a8b6069aa2feab77bd782ac398b71113d7a213e1f080a48391",
+   "frame_in_shot": 295,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_48",
+   "key_still": "E8_48__final.png",
+   "key_still_sha256": "2b35e9df035101be47a88ea82d14280e0cf36d183450141378ad973f69660906",
+   "frame_in_shot": 167,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_49",
+   "key_still": "E8_49__final.png",
+   "key_still_sha256": "179e18e9407fbd7b3c97a71efb6f7c317a96d56ef9d54ce74f0b90245bf862ac",
+   "frame_in_shot": 378,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_50",
+   "key_still": "E8_50__final.png",
+   "key_still_sha256": "5ecf192b47145cb0f45586686e6059e13c2a5a1ecb6f351faba40f43237f317e",
+   "frame_in_shot": 198,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_51",
+   "key_still": "E8_51__final.png",
+   "key_still_sha256": "a48bf8e84f0d2808862f895a13725d32216cea2f7dd2083d49e26d2a305c6631",
+   "frame_in_shot": 112,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_52",
+   "key_still": "E8_52__final.png",
+   "key_still_sha256": "ce35817e597ebec21c784987f046eaf35a2da4b42a0f7f45a14a031d7ff0c7b8",
+   "frame_in_shot": 305,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_53",
+   "key_still": "E8_53__final.png",
+   "key_still_sha256": "7447a8afcbcea112981644893be049ac9026705076bc8bc352348734bd871833",
+   "frame_in_shot": 301,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_54",
+   "key_still": "E8_54__final.png",
+   "key_still_sha256": "34020a148a3cee9bf9563b8402e5a6ad97a2101f3c64893293d3a9f7b8224b07",
+   "frame_in_shot": 235,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_55",
+   "key_still": "E8_55__final.png",
+   "key_still_sha256": "78582b1e3631b029ad047a088d9f6e85a201b9ced422e619f15f9d5c65c7193f",
+   "frame_in_shot": 200,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_56",
+   "key_still": "E8_56__final.png",
+   "key_still_sha256": "54c37a36a1bdf4f0844263e6a8657d1419228ca1d8b55b7023b145f9cd5935ac",
+   "frame_in_shot": 302,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_57",
+   "key_still": "E8_57__final.png",
+   "key_still_sha256": "4a26b4f5d696208b1545b9021ad131bb6da7785179e82795c887559ad28de793",
+   "frame_in_shot": 258,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_58",
+   "key_still": "E8_58__final.png",
+   "key_still_sha256": "78219e09ccbad0cdba04018506c3f26966ac94e2e17db2ec1aa9b21f2eae0605",
+   "frame_in_shot": 110,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_59",
+   "key_still": "E8_59__final.png",
+   "key_still_sha256": "d4cbbe56163db34271d589de45d8524ee8b9a204518f9a39ae679e5ecd149f86",
+   "frame_in_shot": 184,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_60",
+   "key_still": "E8_60__final.png",
+   "key_still_sha256": "40b2192551285495ab1c0a95602e0ea5df17619ad41c769533c82706d71efc6e",
+   "frame_in_shot": 374,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_61",
+   "key_still": "E8_61__final.png",
+   "key_still_sha256": "d58d4da8d4300a07edf4dcd68312b9d42f495ac809cb7644e814d52b7e72c6e0",
+   "frame_in_shot": 504,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_62",
+   "key_still": "E8_62__final.png",
+   "key_still_sha256": "09323072101762e2be655eb66f5c9b57b78680bd8c947f8bb4e9db82b218c908",
+   "frame_in_shot": 328,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_63",
+   "key_still": "E8_63__final.png",
+   "key_still_sha256": "4e9ca8ab1ebc42ce5faf1d9a5ee4e3867140b3eea7bb2a3d44a64de04209289a",
+   "frame_in_shot": 207,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_64",
+   "key_still": "E8_64__final.png",
+   "key_still_sha256": "548b620f6577b7f0160d64ab02ec1b73fef112f9cc302be57f00b24cc39597f4",
+   "frame_in_shot": 427,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_65",
+   "key_still": "E8_65__final.png",
+   "key_still_sha256": "b53bb4e89b4bafd1ce15d1ac575417925af144415e0ac7f5f70ca5bc50ea4180",
+   "frame_in_shot": 114,
+   "fps": 30
+  },
+  {
+   "shot_id": "E8_66",
+   "key_still": "E8_66__final.png",
+   "key_still_sha256": "fcc4ab8d2d2cdd79466a100cdb0c50d63b29523e62a6f2ce8a5d57dfa94646d4",
+   "frame_in_shot": 155,
+   "fps": 30
+  }
+ ]
+}
