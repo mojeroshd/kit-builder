@@ -1417,6 +1417,33 @@ def _evidence_errors(base, stage, entry):
     return errors
 
 
+def _extract_quotes(text, minimum=12):
+    """Verbatim quotations in `text`, by real quotation parsing.
+
+    Quote marks are paired sequentially (1st with 2nd, 3rd with
+    4th, …) for straight and curly pairs independently, and a
+    quotation is exactly the span between a pair. The old
+    regex (``"([^"]{12,})"``) skipped a too-short quoted term
+    and paired its closing mark with the NEXT term's opening
+    mark, capturing the narration prose between quoted terms
+    ("sixes" … "threes") as a fabricated quotation — the two
+    false X5 errors on E8's sealed record (R5-#7/#28). Spans
+    shorter than `minimum` characters are not quotations for
+    X5's purpose; an unpaired trailing mark is ignored.
+    """
+    spans = []
+    positions = [m.start() for m in re.finditer('"', text)]
+    for i in range(0, len(positions) - 1, 2):
+        spans.append(text[positions[i] + 1:positions[i + 1]])
+    opens = [m.start() for m in re.finditer('\u201c', text)]
+    closes = [m.start() for m in re.finditer('\u201d', text)]
+    for o, c in zip(opens, closes):
+        if c > o:
+            spans.append(text[o + 1:c])
+    return [s for s in spans if len(s) >= minimum
+            and '\n' not in s]
+
+
 def _quote_errors(base, entry):
     """Rule X5's mechanical half: narration quotations vs sources.
 
@@ -1436,7 +1463,7 @@ def _quote_errors(base, entry):
         narration = _artifact_path(base, rel).read_text(encoding='utf-8')
     except (OSError, ValueError):
         return []
-    quotes = re.findall(r'"([^"\n]{12,})"', narration)
+    quotes = _extract_quotes(narration)
     if not quotes:
         return []
     corpus_files = []
@@ -1445,9 +1472,20 @@ def _quote_errors(base, entry):
         if folder.is_dir():
             corpus_files.extend(
                 p for p in sorted(folder.rglob('*')) if p.is_file())
-    for pattern in ('source-map.md', '*Claim_Ledger*', '*Research_Brief*'):
-        corpus_files.extend(
-            p for p in sorted(Path(base).glob(pattern)) if p.is_file())
+    # Case-insensitive name matching (R5-#7/#28): the real packet
+    # files are claim-ledger.csv / research-brief.md, which the
+    # old case-sensitive '*Claim_Ledger*' / '*Research_Brief*'
+    # globs never matched — the ledger and brief silently dropped
+    # out of the corpus.
+    for p in sorted(Path(base).iterdir()):
+        if not p.is_file():
+            continue
+        name = p.name.lower()
+        if name == 'source-map.md' \
+                or ('claim' in name and 'ledger' in name) \
+                or ('research' in name and 'brief' in name):
+            if p not in corpus_files:
+                corpus_files.append(p)
     if not corpus_files:
         return ["stage 'text_lock' narration carries verbatim quotations "
                 'but the packet holds no source-side corpus (sources/, '
