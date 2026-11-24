@@ -416,13 +416,28 @@ export const DocPage: React.FC<{ shot: ShotData }> = ({ shot }) => {
   const frame = useCurrentFrame();
   const { width, height, fps } = useVideoConfig();
   const zoom = (doc as any)?.zoom as { z: number; cx: number; cy: number; land_s?: number } | undefined;
+  // CAMERA VARIETY (post-E8 fix build, owner amendment 2026-11-24):
+  // when the layout recorded a cam record (props.camera_move), the
+  // camera interpolates z AND centre from cam.from to cam.to over
+  // [0, cam.land_s] with the same baked spring, then holds — a
+  // straight generalization of the push-in below. For push-in the
+  // cam endpoints ARE the legacy endpoints (from = base view z=1
+  // about the view centre, to = doc.zoom), so a push-in via cam
+  // renders identically to the legacy path; without cam the legacy
+  // path runs unchanged.
+  const cam = (doc as any)?.cam as {
+    move: string;
+    from: { z: number; cx: number; cy: number };
+    to: { z: number; cx: number; cy: number };
+    land_s?: number;
+  } | undefined;
   // LAND AND HOLD (iteration -06): the push-in runs the baked spring
   // over the layout-recorded landing window [0, zoom.land_s], NOT
   // the whole shot — at land_s the spring sits at 1 and the final
   // state holds for its reading time before the shot ends. (Before
   // -06 the spring ran over the full shot duration, so the page
   // reached full size only in the last frames and cut away unread.)
-  const zoomDur = zoom?.land_s ?? shot.duration_s;
+  const zoomDur = cam?.land_s ?? zoom?.land_s ?? shot.duration_s;
   const table = useMemo(() => springTable(zoomDur), [zoomDur]);
   const p = springAt(table, frame / fps, zoomDur);
   const b = shot.props.band;
@@ -455,7 +470,21 @@ export const DocPage: React.FC<{ shot: ShotData }> = ({ shot }) => {
   const crop = (doc as any)?.crop as { x0: number; y0: number; x1: number; y1: number } | undefined;
   // Iteration -05: the zoom target may be the highlight band (no
   // focus prop) — the transform keys on the recorded zoom alone.
-  if (doc && zoom) {
+  if (doc && cam) {
+    // Camera-variety path: from-state replaces the implicit legacy
+    // start (base view, z=1 about the view centre). z and the
+    // landed doc centre both lerp from -> to with progress p.
+    const db = doc.bbox;
+    const ox = db.w / 2;
+    const oy = db.h / 2;
+    const zp = cam.from.z + (cam.to.z - cam.from.z) * p;
+    const cxp = cam.from.cx + (cam.to.cx - cam.from.cx) * p;
+    const cyp = cam.from.cy + (cam.to.cy - cam.from.cy) * p;
+    const tx = cxp - db.x - ox * zp;
+    const ty = cyp - db.y - oy * zp;
+    docOrigin = '0 0';
+    docTransform = `translate(${tx}px, ${ty}px) scale(${zp})`;
+  } else if (doc && zoom) {
     const db = doc.bbox;
     const ox = db.w / 2;
     const oy = db.h / 2;

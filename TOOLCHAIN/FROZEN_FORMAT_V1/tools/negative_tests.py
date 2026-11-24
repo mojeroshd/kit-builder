@@ -945,6 +945,106 @@ def main() -> int:
         print(f"GOOD staggered NumberCard: per-element plates with distinct onsets: {ok} ({detail})")
         if not ok:
             fails.append(f"staggered NumberCard plates wrong: {detail}")
+        # ---- post-E8 fix build: DocPage camera variety ----
+        # props.camera_move (owner amendment 2026-11-24): one
+        # synthetic DocPage per move type must lay out and carry
+        # the expected cam record alongside the legacy zoom; a
+        # pan-v on a band too short to travel and a pull-out whose
+        # full view fails the end floors must throw in the layout
+        # engine. (The validator's adjacency rule is a sibling
+        # workstream; these cases bind the layout layer, which is
+        # where representability is decided.)
+        def cam_shotlist(move, aspect, band, focus=None):
+            props = {"docAspect": aspect, "band": band,
+                     "bandWindow": {"reveal": [0.4, 1.6], "out": 5.8}}
+            if focus:
+                props["focus"] = focus
+            if move:
+                props["camera_move"] = move
+            return {"shots": [{"shot_id": "N-CamDoc", "template": "DocPage",
+                               "start": 0.0, "end": 6.0, "duration_s": 6.0,
+                               "narration": {"cue_id": "X1"}, "asset_id": "A1",
+                               "asset": {"file": "a1.jpg"}, "credit": "Public domain",
+                               "props": props}]}
+
+        def run_cam(shotlist):
+            p = td / "shotlist-cam.json"
+            p.write_text(json.dumps(shotlist))
+            r = subprocess.run(
+                ["node", str(HERE / "build_manifest.mjs"), str(p),
+                 str(td / "manifest-cam.json")],
+                capture_output=True, text=True)
+            return r.returncode, r.stdout + r.stderr
+
+        cam_band_tall = {"x0": 0.2, "y0": 0.1, "x1": 0.8, "y1": 0.9}
+        for name, move, aspect, band, focus in (
+            ("push-in (absent = legacy)", None, 0.63,
+             {"x0": 0.15, "y0": 0.3, "x1": 0.85, "y1": 0.7},
+             {"x0": 0.1, "y0": 0.2, "x1": 0.9, "y1": 0.8}),
+            ("push-in (explicit)", "push-in", 0.63,
+             {"x0": 0.15, "y0": 0.3, "x1": 0.85, "y1": 0.7},
+             {"x0": 0.1, "y0": 0.2, "x1": 0.9, "y1": 0.8}),
+            ("pull-out", "pull-out", 0.75,
+             {"x0": 0.3, "y0": 0.25, "x1": 0.7, "y1": 0.75}, None),
+            ("pan-h", "pan-h", 1.9,
+             {"x0": 0.05, "y0": 0.40, "x1": 0.90, "y1": 0.52}, None),
+            ("pan-v", "pan-v", 0.63, cam_band_tall, None),
+            ("pan-zoom", "pan-zoom", 0.63, cam_band_tall, None),
+        ):
+            rc, out = run_cam(cam_shotlist(move, aspect, band, focus))
+            ok = rc == 0
+            detail = (out.strip().splitlines() or [""])[0][:200]
+            if ok:
+                man_cam = json.loads((td / "manifest-cam.json").read_text())
+                doc_cam = next(e for e in man_cam["shots"][0]["elements"]
+                               if e["kind"] == "doc")
+                cam = doc_cam.get("cam") or {}
+                frm, to = cam.get("from") or {}, cam.get("to") or {}
+                want_move = move or "push-in"
+                ok = (cam.get("move") == want_move and "zoom" in doc_cam
+                      and cam.get("land_s") == doc_cam["zoom"].get("land_s")
+                      and 0 < cam.get("land_s", 0) <= 2.5)
+                if want_move == "push-in":
+                    ok = ok and frm.get("z") == 1 \
+                        and to.get("z") == doc_cam["zoom"]["z"] \
+                        and to.get("cx") == doc_cam["zoom"]["cx"] \
+                        and to.get("cy") == doc_cam["zoom"]["cy"]
+                elif want_move == "pull-out":
+                    ok = ok and to.get("z") == 1 \
+                        and 1.5 - 0.011 <= frm.get("z", 0) <= 2.0 + 0.011
+                elif want_move in ("pan-h", "pan-v"):
+                    dim = 1920 if want_move == "pan-h" else 1080
+                    key = "cx" if want_move == "pan-h" else "cy"
+                    travel = abs(to.get(key, 0) - frm.get(key, 0)) / dim
+                    ok = ok and frm.get("z") == to.get("z") and travel >= 0.12 - 1e-9
+                elif want_move == "pan-zoom":
+                    ok = ok and abs(to.get("z", 0) - frm.get("z", 0)) >= 0.25 - 1e-9
+                detail = f"cam={cam}"
+            print(f"GOOD camera_move {name}: layout/manifest exit {rc}, "
+                  f"cam record sane: {ok} ({detail})")
+            if not ok:
+                fails.append(f"camera_move {name}: bad cam record or layout failed: {detail}")
+
+        for name, shotlist, fragment in (
+            ("pan-v on a band too short to travel",
+             cam_shotlist("pan-v", 0.63,
+                          {"x0": 0.2, "y0": 0.45, "x1": 0.8, "y1": 0.55}),
+             "centre travel"),
+            ("pull-out whose full view fails the end floors",
+             cam_shotlist("pull-out", 1.6,
+                          {"x0": 0.05, "y0": 0.3, "x1": 0.95, "y1": 0.7}),
+             "pull-out end state too small"),
+            ("unknown camera_move",
+             cam_shotlist("orbit", 0.63,
+                          {"x0": 0.15, "y0": 0.3, "x1": 0.85, "y1": 0.7}),
+             "is not one of"),
+        ):
+            rc, out = run_cam(shotlist)
+            ok = rc == 1 and fragment in out
+            print(f"BAD {name}: layout/manifest exit {rc}, rule named: "
+                  f"{fragment in out} (want exit 1 + rule)")
+            if not ok:
+                fails.append(f"camera_move {name}: layout did not reject as expected:\n{out}")
 
     if fails:
         print(f"\nNEGATIVE TESTS FAIL ({len(fails)}):")

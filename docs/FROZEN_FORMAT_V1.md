@@ -170,6 +170,24 @@ limits are now v1.1:
   rect; with focus, the template pushes in on the band/focus region
   over the shot (baked spring), so the relevant text is legible
   full-screen. An unmarked full page is a validator violation.
+- **DocPage camera variety (post-E8 fix build, owner amendment
+  2026-11-24).** Push-in-only on every document page is monotonous:
+  `props.camera_move` declares one of `push-in` (the default —
+  absent renders identically to before), `pull-out`, `pan-h`,
+  `pan-v`, `pan-zoom`. The layout emits the legacy `zoom` AND a
+  `cam {move, from, to, land_s}` record; every move runs the same
+  land-and-hold window, is motivated by the highlight path (first
+  spoken region readable in the from-framing, last lines held in
+  the to-framing), and throws in layout when unrepresentable on
+  the shot's geometry (pan travel below
+  `gates.docpage_pan_min_travel_frac`, a pull-out whose full view
+  fails the end floors, a pan-zoom whose zoom change is under
+  0.25, …). No two adjacent DocPage shots may share a move type
+  (validator-enforced). Scene-builder assignment guidance: a tall
+  page → `pan-v`; a wide or multi-column page → `pan-h`; one key
+  region → `push-in`; a dense full page → `pull-out`; a spoken
+  path that travels AND closes in → `pan-zoom`. The contract text
+  lives in `src/contracts.json` (DocPage `camera_move`).
 - **Credit-fit rule (validator).** The on-screen credit text is
   content: a credit naming an unrelated modern institution (police,
   sheriff, fire department, FBI, prison, …) fails the shot list. The
