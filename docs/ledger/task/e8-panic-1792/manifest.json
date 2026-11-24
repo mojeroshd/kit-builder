@@ -1861,14 +1861,14 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.04,
-      "scaleTo": 1.2,
+      "scaleFrom": 1.02,
+      "scaleTo": 1.16,
       "txFrom": -1.2,
       "txTo": 1.2
      },
      "focal": {
-      "x": 0.47,
-      "y": 0.28
+      "x": 0.49,
+      "y": 0.39
      }
     },
     {

@@ -467,3 +467,103 @@ run (round 2 is the coordinator's).
 Note: `runtime/e8/frozen/e8-samples-review.mp4` is still the
 round-1 review encode of the previous samples file — round 2
 needs a fresh encode of the new samples file above.
+
+## Fix-round 2 addendum — E8_11 Washington plate over the eyes (2026-11-24, sixth agent)
+
+ONE shot: **E8_11** (NumberCard, count to $10,000,000, label
+"CAPITAL OF THE BANK OF THE UNITED STATES", over the Gilbert
+Stuart portrait of George Washington, pool asset `washington`,
+1920×2514). ChatGPT's round-2 cold review flagged the card's
+dark panel sitting across Washington's eyes and nose on the
+held frame; the coordinator frame-verified it on
+`stills/E8_11__final.png` (only the top of the forehead and
+the mouth/chin showed). Same accepted defect class as the
+round-1 E8_14 / E8_48 fixes (graphic panel over the subject's
+face). No library file was changed; no stage was sealed; no
+cold review was run (round 3 is the coordinator's).
+
+### Levers used (data level only, in the brief's preference order)
+
+The synced v2.3 templates wire `props.camera` into NumberCard
+(its photo element carries `cameraFor(shot)`, and PhotoBg
+renders exactly that path), but the camera is horizontal-only
+— `translate(tx%, 0) scale(s)` — so the vertical reframe is
+carried by the focal, with the camera gentled in support:
+
+- **props.focal** (spec.py FOCAL dict, `washington`):
+  {0.47, 0.28} → **{0.49, 0.39}**. The old point sat on the
+  hairline. The new point is the measured centre of the face:
+  visual grounding on the pool copy puts the eyes' midpoint
+  at (0.487, 0.350), the nose tip at y 0.390, the face
+  spanning y 0.239 (top of head) – 0.463 (chin). The focal
+  stays on the face, as required.
+- **props.camera** (spec.py `e8_11` wrapper, the e8_09
+  build-then-extend pattern): **{scaleFrom: 1.02, scaleTo:
+  1.16, txFrom: −1.2, txTo: 1.2}** replacing the seed default
+  (1.04 → 1.20). Camera path 0.164, above the photo-motion
+  floor (travel ≥ 0.10, path ≥ 0.14).
+
+The shotlist diff against the fix-round-1 state is exactly
+E8_11's `focal` + `camera` fields — value, anchors, label,
+timing, credit and narration untouched; pool byte-identical.
+
+### Re-renders
+
+- Proxy chunk SegA-001800-002699 (900 frames verified) —
+  E8_11 sits in SegA at frame 2376; SegA re-joined (3121
+  frames verified); all 198 probe stills re-extracted.
+- SampleD (E8_11 + E8_12) re-rendered and re-joined (745
+  frames verified); samples re-joined by build_audio_e8.py
+  (master −14.71 LUFS, TP −1.6, REL on the final file
+  −13.81 dB). All 13 sample windows re-joined (stream copy)
+  to restore the full segments index for the checker.
+
+### Frame verification (held-final still, `runtime/e8/frozen/stills/E8_11__final.png`)
+
+- **Before:** panel across the middle of the frame covering
+  the eyes and nose; forehead top and mouth/chin only.
+- **After:** both of Washington's eyes are fully visible
+  above the panel with clear separation from its top edge;
+  the panel now crosses the nose/mouth line (the E8_48
+  disposition: eyes clear, plate low on the face); the
+  hairline is essentially intact; the held value reads
+  **$10,000,000**, the label is unchanged, and the credit
+  "George Washington, by Gilbert Stuart, 1796" is in full.
+  The mid-count still ($6,456,608 mid-roll, by design) shows
+  the eyes already clear. A frame grabbed from the re-rendered
+  SampleD.mp4 at the held moment is byte-identical to the
+  proxy still (sha256 6f284b7c…), so the fix holds on the
+  samples file the reviewers watch.
+
+### Verification chain on the final state
+
+- validate_shotlist: PASS (66 shots, 85 cues exactly once,
+  60 unique assets, D6 holds). build_manifest: OK (371
+  elements). geometry_check: OK (focals contained at both
+  camera ends included) — all under the v2.3 tools.
+- check_render (samples): **CHECK FAIL (1)** — the single
+  failure is the adjudicated line, verbatim: "map visibility
+  E8_52: route reads on only 0.14 of sampled points
+  (< 0.75)". Everything else passes (133 elements probed),
+  including E8_03 visibility and E8_52 registration (drift
+  1.1 / 1.3 / 2.2 px ≤ 24 px). Log:
+  `runtime/e8/frozen/check_render_samples.log`.
+- final_gates on the joined samples: PASS — 6935/6935
+  frames, 0 silence/black events, −14.71 LUFS, TP −1.6.
+- small_speaker_check: PASS — bed:narration REL −13.81 dB
+  (approved −13.83 ± 1.5).
+- still_preflight: PASS (validator, layout, geometry,
+  stills pack), 66 probes bound to the new hashes.
+- Joined samples SHA-256:
+  `703d7e4a0095b09e46c14953c04b82ef6b68427597ad2523605e6aa949f5873a`
+- Stills pack SHA-256:
+  `3390788b4973af7a1afaac25bb0e7870d18c5f7f8e4a98231c89d102939c11aa`
+  (shotlist `ad5ebd96…`, manifest `732d635d…`, pool
+  `f26b088e…` unchanged, cues `ae4c1f9e…` unchanged — as
+  bound in preflight-record.json; packet copies verified
+  byte-identical to the runtime files).
+
+Note: the round-2 review encode
+(`runtime/e8/frozen/e8-samples-review2.mp4`) predates this
+round — round 3 needs a fresh encode of the new samples file
+above.

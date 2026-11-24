@@ -1,12 +1,12 @@
 {
  "tool": "still_preflight.py",
  "version": "2.2",
- "created": "2026-11-24T13:15:02.109124+00:00",
- "shotlist_sha256": "56b48b5ab0bc3f6750247b9188e6bb220a9253d64fa3f3f5332b9bb6a68c1aa2",
+ "created": "2026-11-24T13:39:39.663807+00:00",
+ "shotlist_sha256": "ad5ebd96fa0ec356724accbd4fe4a2e2ef25b2331bf5047101e3bd5b19f2de1f",
  "pool_sha256": "f26b088e9bac0b021c9cc0cc7b9d67836801ad59f44804a9a886125592f2a577",
  "cues_sha256": "ae4c1f9e687c077a1157d3159d1289b8bf11e7be6712b9a669bf58e6e710b271",
- "manifest_sha256": "b95075710f097ce3238eff2dcf7638354816b08ab0d8e19c9012dbb023560bd2",
- "pack_sha256": "6b26b39fc1a547d6480dc49614079c0068f63d231aec8b3e9c3383ded135fba5",
+ "manifest_sha256": "732d635dd70aeed606329cb170cf0685b31f84790860baa0cb81fc1505ca1351",
+ "pack_sha256": "3390788b4973af7a1afaac25bb0e7870d18c5f7f8e4a98231c89d102939c11aa",
  "pack_dir": "/home/hatch/workspace/studio-work/runtime/e8/frozen/preflight-work/stills-pack",
  "stills_dir": "/home/hatch/workspace/studio-work/runtime/e8/frozen/stills",
  "fps": 30,
@@ -83,14 +83,14 @@
   {
    "shot_id": "E8_10",
    "key_still": "E8_10__final.png",
-   "key_still_sha256": "6c3e7abfbd284d7916c04c0637cedbf6c733ba9534702e58acd3973d2ffff781",
+   "key_still_sha256": "616b9d7d7a4a218abdf20983fcc26ca2cd44a29f638fe32db929a4f8530b244a",
    "frame_in_shot": 334,
    "fps": 30
   },
   {
    "shot_id": "E8_11",
    "key_still": "E8_11__final.png",
-   "key_still_sha256": "eb8d5caaf348191d5ca7d04e462fc00866abb51a526a521944a7591200c7d77f",
+   "key_still_sha256": "6f284b7cf8a76ccb482515b92e80c39c025e7594c0fbce866deafcb94aebc781",
    "frame_in_shot": 280,
    "fps": 30
   },
