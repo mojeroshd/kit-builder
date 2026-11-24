@@ -507,6 +507,66 @@ def main() -> int:
                and "FAIL" in r.stdout,
                r.stdout + r.stderr + f" outcomes={outcomes}")
 
+        # ---- driver join: the producer's REAL outcomes shape ----
+        # check_render (post-E8 fix build) writes a summary object
+        # ({sections, adjudicated[], failures[]}), not a bare list.
+        # The driver must expand it faithfully: an adjudicated-only
+        # run completes and names the line; a failure line blocks;
+        # a section-level BLOCKED with no failure lines blocks.
+        def b2_shape(failures=(), adjudicated=(), sections=None):
+            secs = {s: {"outcome": "PASS", "fail": 0,
+                        "adjudicated": 0} for s in "ABCDEFGHI"}
+            if sections:
+                secs.update(sections)
+            return {"tool": "check_render", "episode": "e8",
+                    "overall": "FAIL" if failures else "PASS",
+                    "exit_code": 1 if failures else 0,
+                    "sections": secs,
+                    "adjudicated": list(adjudicated),
+                    "failures": list(failures), "notes": []}
+
+        r, outdir, outcomes = join_run("b2adj", b2_shape(
+            adjudicated=[{
+                "check_id": "I:E8_52:map_visibility",
+                "line": "map visibility E8_52: route reads on "
+                        "only 0.29 of sampled points",
+                "register_id": "I:E8_52:map_visibility@2026-11-24",
+                "reason": "register row"}],
+            sections={"I": {"outcome": "ADJUDICATED", "fail": 0,
+                            "adjudicated": 1}}), 0)
+        named = [e for e in outcomes
+                 if e.get("check_id") == "I:E8_52:map_visibility"
+                 and e.get("outcome") == "ADJUDICATED"]
+        expect("join, producer-shaped outcomes, adjudicated only: "
+               "exit 0, line named ADJUDICATED in the run record",
+               r.returncode == 0 and len(named) == 1
+               and (outdir / "SegA.mp4").exists(),
+               r.stdout + r.stderr + f" outcomes={outcomes}")
+
+        r, outdir, outcomes = join_run("b2fail", b2_shape(
+            failures=[{"check_id": "A:E8_09:plate_lead",
+                       "line": "plate leads this element by 3.60s"}],
+            sections={"A": {"outcome": "FAIL", "fail": 1,
+                            "adjudicated": 0}}), 1)
+        named = [e for e in outcomes
+                 if e.get("check_id") == "A:E8_09:plate_lead"
+                 and e.get("outcome") == "FAIL"]
+        expect("join, producer-shaped outcomes, one FAIL line: "
+               "exit 1, segments preserved, line named",
+               r.returncode == 1 and len(named) == 1
+               and (outdir / "SegA.mp4").exists(),
+               r.stdout + r.stderr + f" outcomes={outcomes}")
+
+        r, outdir, outcomes = join_run("b2blocked", b2_shape(
+            sections={"B": {"outcome": "BLOCKED", "fail": 0,
+                            "adjudicated": 0}}), 1)
+        named = [e for e in outcomes
+                 if e.get("outcome") == "BLOCKED"]
+        expect("join, producer-shaped outcomes, section BLOCKED "
+               "with no failure lines: exit 1",
+               r.returncode == 1 and len(named) == 1,
+               r.stdout + r.stderr + f" outcomes={outcomes}")
+
         # ---- driver join: determinism spot-check accounting --------
         # Post-E8 fix build, integration amendment: determinism is
         # a recorded SPOT-CHECK (R4-C's letter). A FAIL is printed
