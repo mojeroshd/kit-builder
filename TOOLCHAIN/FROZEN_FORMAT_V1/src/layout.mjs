@@ -13,6 +13,16 @@
 import { LIMITS } from './limits.mjs';
 import { FONT_METRICS } from './font-metrics.mjs';
 import { CH, arcPath, cubicPoints, monthIndex } from './chart.mjs';
+import {
+  countDecimals, formatCountValue, formatDeclaredCount, parseDeclaredText,
+  valueTextConsistent, anchoredCountValue, cubicBezierEase, FREE_COUNT_EASE,
+} from './format.mjs';
+
+// Re-exported so existing consumers (tools/v23_negative_tests.py)
+// keep importing the formatter from the layout module; the ONE
+// authoritative definition lives in ./format.mjs (post-E8 fix
+// build, shora synthesis decision 4).
+export { countDecimals, formatCountValue, formatDeclaredCount } from './format.mjs';
 
 export class LimitError extends Error {}
 
@@ -69,9 +79,11 @@ export function wrapText(text, fontKey, fontSize, maxWidth, letterSpacing = 0) {
 
 // Shrink from startSize to minSize until the text wraps within maxLines.
 // Throws LimitError when it cannot fit — a hard-limit failure, by design.
-/* NumberCard count formatting — ONE formatter for the layout
- * checks below and the renderer (templates.tsx imports these;
- * library v2.3, 2026-11-24). On v2.2 the renderer formatted a
+/* NumberCard count formatting lives in ./format.mjs — the ONE
+ * authoritative formatter shared by this layout engine and the
+ * renderer (templates.tsx), imported and re-exported above
+ * (post-E8 fix build, 2026-11-24; shora synthesis decision 4).
+ * The v2.3 history it carries: on v2.2 the renderer formatted a
  * count with Math.round + toLocaleString and layout's anchored
  * check did the same, so a card declaring "$64.5M" HELD "$65M"
  * (E8_09, caught by the E8 cold reviews) and an anchored decimal
@@ -79,18 +91,6 @@ export function wrapText(text, fontKey, fontSize, maxWidth, letterSpacing = 0) {
  * are the decimals DECLARED in props.value.text, and the held
  * final string must reproduce the declared text exactly —
  * layout fails closed when it cannot (see the NumberCard case). */
-export function countDecimals(numericText) {
-  const d = /\.(\d+)/.exec(numericText);
-  return d ? d[1].length : 0;
-}
-export function formatCountValue(value, decimals) {
-  return value.toLocaleString('en-US', {
-    minimumFractionDigits: decimals, maximumFractionDigits: decimals,
-  });
-}
-export function formatDeclaredCount(prefix, value, suffix, numericText) {
-  return `${prefix}${formatCountValue(value, countDecimals(numericText))}${suffix}`;
-}
 
 export function fitText(text, { fontKey, startSize, minSize, maxWidth, maxLines, letterSpacing = 0 }) {
   const lh = FONT_METRICS[fontKey].line_height;
@@ -378,6 +378,19 @@ function reqStr(shot, v, max, label) {
   return v;
 }
 
+// value ↔ valueText binding (R5-#18; post-E8 fix build, shora
+// synthesis decision 4): wherever a chart datum declares BOTH a
+// numeric value and a valueText, the shared formatter
+// (src/format.mjs) must be able to reproduce the text from the
+// value — otherwise the string the renderer draws is not the
+// string the geometry was measured from, and the chart can say
+// a number its own data does not hold. Fail closed.
+function assertValueText(shot, value, valueText, label) {
+  if (!valueTextConsistent(value, valueText)) {
+    throw new LimitError(`${shot.shot_id}: ${label} valueText ${JSON.stringify(valueText)} does not render its value ${value} — the shared formatter (src/format.mjs) cannot reproduce the declared text from the value (value↔valueText binding)`);
+  }
+}
+
 // A chart's draw window, held to the same discipline as a text window:
 // the completed chart must rest fully drawn (static-first) and the
 // chart must live at least the D6 floor before it leaves.
@@ -521,12 +534,14 @@ function buildMoneyFlow(shot, ctx, plot, L) {
     if (!(reqNum(shot, x.value, `flow source ${i} value`) > 0)) {
       throw new LimitError(`${shot.shot_id}: flow source ${i} value must be > 0`);
     }
+    assertValueText(shot, x.value, x.valueText, `flow source ${i}`);
     sum += x.value;
   }
   const tgt = flow.target ?? {};
   reqStr(shot, tgt.label, L.target_max_chars, 'flow target label');
   reqStr(shot, tgt.valueText, L.value_max_chars, 'flow target valueText');
   reqNum(shot, tgt.value, 'flow target value');
+  assertValueText(shot, tgt.value, tgt.valueText, 'flow target');
   // TOTALS INVARIANT (diagram-design Sankey grammar): what flows in
   // is what arrives. A declared target that does not equal the sum of
   // its sources is a false chart — unrepresentable, not a warning.
@@ -598,6 +613,7 @@ function buildBarChart(shot, ctx, plot, L) {
     if (!(reqNum(shot, b.value, `bar ${i} value`) >= 0)) {
       throw new LimitError(`${shot.shot_id}: bar ${i} value must be >= 0 (signed bridges are WaterfallChart)`);
     }
+    assertValueText(shot, b.value, b.valueText, `bar ${i}`);
     maxV = Math.max(maxV, b.value);
   }
   if (!(maxV > 0)) throw new LimitError(`${shot.shot_id}: BarChart of all-zero bars says nothing`);
@@ -639,7 +655,10 @@ function buildLineChart(shot, ctx, plot, L) {
   for (const [i, p] of ptsIn.entries()) {
     reqStr(shot, p.label, L.label_max_chars, `point ${i} label`);
     reqNum(shot, p.value, `point ${i} value`);
-    if (p.valueText !== undefined) reqStr(shot, p.valueText, L.value_max_chars, `point ${i} valueText`);
+    if (p.valueText !== undefined) {
+      reqStr(shot, p.valueText, L.value_max_chars, `point ${i} valueText`);
+      assertValueText(shot, p.value, p.valueText, `point ${i}`);
+    }
   }
   const values = ptsIn.map((p) => p.value);
   const minV = Math.min(...values);
@@ -718,6 +737,7 @@ function buildWaterfall(shot, ctx, plot, L) {
   reqStr(shot, start.label, L.label_max_chars, 'waterfall start label');
   reqStr(shot, start.valueText, L.value_max_chars, 'waterfall start valueText');
   reqNum(shot, start.value, 'waterfall start value');
+  assertValueText(shot, start.value, start.valueText, 'waterfall start');
   const steps = c.steps;
   if (!Array.isArray(steps) || steps.length < 1 || steps.length > L.max_steps) {
     throw new LimitError(`${shot.shot_id}: WaterfallChart needs 1..${L.max_steps} steps`);
@@ -726,6 +746,7 @@ function buildWaterfall(shot, ctx, plot, L) {
     reqStr(shot, st.label, L.label_max_chars, `waterfall step ${i} label`);
     reqStr(shot, st.valueText, L.value_max_chars, `waterfall step ${i} valueText`);
     reqNum(shot, st.value, `waterfall step ${i} value`);
+    assertValueText(shot, st.value, st.valueText, `waterfall step ${i}`);
   }
   let end = start.value + steps.reduce((a, st) => a + st.value, 0);
   let total = null;
@@ -733,6 +754,7 @@ function buildWaterfall(shot, ctx, plot, L) {
     reqStr(shot, c.total.label, L.label_max_chars, 'waterfall total label');
     reqStr(shot, c.total.valueText, L.value_max_chars, 'waterfall total valueText');
     reqNum(shot, c.total.value, 'waterfall total value');
+    assertValueText(shot, c.total.value, c.total.valueText, 'waterfall total');
     // BRIDGE INVARIANT: start + steps must land exactly on the
     // declared total — a bridge that does not close is a false chart.
     const tol = L.totals_tolerance_frac * Math.max(1, Math.abs(c.total.value));
@@ -802,6 +824,8 @@ function buildSlope(shot, ctx, plot, L) {
     reqStr(shot, ln.afterText, L.value_max_chars, `slope line ${i} afterText`);
     reqNum(shot, ln.before, `slope line ${i} before`);
     reqNum(shot, ln.after, `slope line ${i} after`);
+    assertValueText(shot, ln.before, ln.beforeText, `slope line ${i} before`);
+    assertValueText(shot, ln.after, ln.afterText, `slope line ${i} after`);
   }
   const hl = c.highlight;
   if (hl !== undefined && !lines.some((ln) => ln.label === hl)) {
@@ -860,6 +884,7 @@ function buildAreaCompare(shot, ctx, plot, L) {
     if (!(reqNum(shot, c[key]?.value, `area ${key} value`) > 0)) {
       throw new LimitError(`${shot.shot_id}: area ${key} value must be > 0`);
     }
+    assertValueText(shot, c[key].value, c[key].valueText, `area ${key}`);
   }
   const ratio = Math.max(c.before.value, c.after.value) / Math.min(c.before.value, c.after.value);
   if (ratio > L.max_ratio) {
@@ -938,12 +963,14 @@ function buildShareDonut(shot, ctx, plot, L) {
     if (!(reqNum(shot, sg.value, `donut segment ${i} value`) > 0)) {
       throw new LimitError(`${shot.shot_id}: donut segment ${i} value must be > 0`);
     }
+    assertValueText(shot, sg.value, sg.valueText, `donut segment ${i}`);
     sum += sg.value;
   }
   const total = c.total ?? {};
   reqStr(shot, total.valueText, L.total_max_chars, 'donut total valueText');
   reqStr(shot, total.label, L.label_max_chars, 'donut total label');
   reqNum(shot, total.value, 'donut total value');
+  assertValueText(shot, total.value, total.valueText, 'donut total');
   // TOTALS INVARIANT: the shares must BE the whole they claim to
   // divide — a donut whose segments sum to 94% of its declared total
   // is a false chart.
@@ -1015,6 +1042,8 @@ function buildTimeBreakdown(shot, ctx, plot, L) {
     reqStr(shot, sg.afterText, L.value_max_chars, `breakdown segment ${i} afterText`);
     if (!(reqNum(shot, sg.before, `breakdown segment ${i} before`) >= 0)) throw new LimitError(`${shot.shot_id}: breakdown segment ${i} before must be >= 0`);
     if (!(reqNum(shot, sg.after, `breakdown segment ${i} after`) >= 0)) throw new LimitError(`${shot.shot_id}: breakdown segment ${i} after must be >= 0`);
+    assertValueText(shot, sg.before, sg.beforeText, `breakdown segment ${i} before`);
+    assertValueText(shot, sg.after, sg.afterText, `breakdown segment ${i} after`);
     sumB += sg.before;
     sumA += sg.after;
   }
@@ -1621,7 +1650,9 @@ export function layoutShot(shot, env) {
       // Pilot iteration -02 (owner ruling): a NumberCard carries a REAL
       // photo backing like every other shot — the -01 card floated on a
       // near-black matte and read as a black screen, and its empty 3.4 s
-      // lead-in defeated blackdetect. Value + label sit on one plate.
+      // lead-in defeated blackdetect. Value + label each sit on their
+      // own plate (per-element plates, post-E8 fix build — see the
+      // plate block below).
       requireAsset(shot, 'NumberCard');
       elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false, camera: cameraFor(shot), ...(focalFor(shot) ? { focal: focalFor(shot) } : {}) });
       const v = shot.props.value;
@@ -1741,22 +1772,94 @@ export function layoutShot(shot, env) {
           maxWidth: safe.w * 0.8, maxLines: 1, letterSpacing: 0.06 * L.label_font_px_at_1080 * s,
         });
       }
-      // Value plate padding tightened in format v1.7 (pilot
-      // iteration -07, owner-approved plate treatment).
+      // Value plate padding (tightened in format v1.7, pilot
+      // iteration -07, owner-approved plate treatment) — declared
+      // here because the worst-case fit gate below measures against
+      // the plate box built from it; the per-element plate block
+      // below uses the same values for the plate bboxes.
       const padX = 24 * s;
       const padY = 14 * s;
+      // WORST-CASE FIT (R8-F4; post-E8 fix build, shora synthesis
+      // decision 4 — Duck's method): the value element and its
+      // plate are sized from the DECLARED final text, but the
+      // renderer interpolates the count CONTINUOUSLY through its
+      // anchors (smoothstep legs) or its reveal window (bezier
+      // easeOut), so a mid-count string can be wider than the
+      // final one — the audit PoC re-anchored a real card through
+      // 999,999,999,999 and every layer passed while the renderer
+      // would have drawn "$999,999,999,999" in a box measured for
+      // "$1,000,000". The renderer draws only at frame instants,
+      // so enumerating every frame of the count window through
+      // the shared formatter (src/format.mjs, the same functions
+      // the renderer draws with) enumerates EVERY string the
+      // count can ever render: the widest of them must fit the
+      // value element's PLATE box (value box + the plate padding
+      // this layout assigns it), or layout fails closed.
+      // The fit target is the plate, not the value box (coordinator
+      // ruling, post-E8 fix build A1-fix): the R8-F4 defect class
+      // is a rendered string overflowing its PLATE onto the page —
+      // the owner's rule is that text must never be clipped by its
+      // own plate — so spill from the value box into its own plate
+      // padding is the padding doing its job, not a defect.
+      if (anchors || v.count) {
+        const parsed = parseDeclaredText(v.text);
+        if (parsed) {
+          let widest = v.text;
+          let widestW = fit.width;
+          const consider = (str) => {
+            const w = measureText(str, 'playfair900', fit.size);
+            if (w > widestW) { widestW = w; widest = str; }
+          };
+          if (anchors) {
+            const f0 = Math.floor(anchors[0].at * env.fps);
+            const f1 = Math.ceil(anchors[anchors.length - 1].at * env.fps);
+            for (let f = f0; f <= f1; f++) {
+              consider(formatDeclaredCount(parsed.prefix,
+                anchoredCountValue(anchors, f / env.fps),
+                parsed.suffix, parsed.numericText));
+            }
+          } else {
+            const target = parseFloat(parsed.numericText.replace(/,/g, ''));
+            const spanF = Math.round((v.reveal[1] - v.reveal[0]) * env.fps);
+            for (let f = 0; f <= spanF; f++) {
+              const prog = cubicBezierEase(spanF <= 0 ? 1 : f / spanF, ...FREE_COUNT_EASE);
+              consider(formatDeclaredCount(parsed.prefix, target * prog,
+                parsed.suffix, parsed.numericText));
+            }
+          }
+          // The plate this layout assigns the value element: the
+          // value box plus its plate padding (padX, declared above —
+          // the same padding the value plate's bbox below is built
+          // from: fit.width + 2*padX).
+          const valuePlateW = fit.width + 2 * padX;
+          if (widestW > valuePlateW + 1e-6) {
+            throw new LimitError(`${shot.shot_id}: widest count string ${JSON.stringify(widest)} (${round2(widestW)}px at ${round2(fit.size)}px) does not fit the value element's plate (${round2(valuePlateW)}px wide; value box ${round2(fit.width)}px measured for ${JSON.stringify(v.text)} plus its plate padding) — an intermediate count value would overflow its plate (worst-case fit, R8-F4)`);
+          }
+        }
+      }
+      // PER-ELEMENT PLATES (plate trilogy part 1; post-E8 fix
+      // build): a plate's geometry follows its content in time.
+      // This card used to build ONE plate — the union of the value
+      // and label boxes, timed to the earliest element — and the
+      // renderer drew it as a static box, so a staggered
+      // value/label rendered as an empty slab (E8_09: the plate
+      // sat 3.77 s before its number). Following the
+      // KineticStatement per-line precedent, the value and the
+      // label now each get their own plate, hugging that element
+      // and timed to that element's onset (0.15 s lead, the
+      // plate-lead allowance): a staggered value/label is
+      // unrepresentable as one early full-size slab.
+      // (padX/padY are declared above, before the worst-case fit
+      // gate that measures against the plate box built from them.)
       const labelGap = labelFit ? 20 * s : 0;
-      const blockW = Math.max(fit.width, labelFit ? labelFit.width : 0);
-      const blockH = fit.height + labelGap + (labelFit ? labelFit.height : 0);
-      const plateFrom = Math.min(win.rs, labelWin ? labelWin.rs : win.rs);
       elements.push({
         id: `${shot.shot_id}:value-plate`, shot_id: shot.shot_id, kind: 'plate', plate: true,
         frosted: true,
         bbox: {
-          x: round2((W - blockW) / 2 - padX), y: round2(vy - padY),
-          w: round2(blockW + 2 * padX), h: round2(blockH + 2 * padY),
+          x: round2(vx - padX), y: round2(vy - padY),
+          w: round2(fit.width + 2 * padX), h: round2(fit.height + 2 * padY),
         },
-        frames: frames(env.fps, Math.max(0, plateFrom - 0.15), win.out),
+        frames: frames(env.fps, Math.max(0, win.rs - 0.15), win.out),
       });
       elements.push({
         id: `${shot.shot_id}:value`, shot_id: shot.shot_id, kind: 'text', role: 'value',
@@ -1766,6 +1869,18 @@ export function layoutShot(shot, env) {
         ...(anchors ? { anchors: anchors.map((a) => ({ value: a.value, at: a.at })) } : {}),
       });
       if (labelFit && labelWin) {
+        // The label's own plate (per-element plates, above): it
+        // hugs the label and enters with the label — never with
+        // the value, however far apart the two are staggered.
+        elements.push({
+          id: `${shot.shot_id}:value-label-plate`, shot_id: shot.shot_id, kind: 'plate', plate: true,
+          frosted: true,
+          bbox: {
+            x: round2((W - labelFit.width) / 2 - padX), y: round2(vy + fit.height + labelGap - padY),
+            w: round2(labelFit.width + 2 * padX), h: round2(labelFit.height + 2 * padY),
+          },
+          frames: frames(env.fps, Math.max(0, labelWin.rs - 0.15), labelWin.out),
+        });
         elements.push({
           id: `${shot.shot_id}:value-label`, shot_id: shot.shot_id, kind: 'text', role: 'value-label',
           text: shot.props.label.text, fontKey: 'garamond400', fontSize: round2(labelFit.size), plate: true,
@@ -1799,6 +1914,7 @@ export function layoutShot(shot, env) {
       const blockW = fit.width;
       let attrFit = null;
       let attrH = 0;
+      let attrWin = null;
       if (shot.props.attribution) {
         const a = shot.props.attribution;
         if (a.text.length > L.attribution_max_chars) throw new LimitError(`${shot.shot_id}: attribution over limit`);
@@ -1807,13 +1923,27 @@ export function layoutShot(shot, env) {
           maxWidth: blockW, maxLines: 1, letterSpacing: 0.08 * L.attribution_font_px_at_1080 * s,
         });
         attrH = 14 * s + attrFit.height;
+        // The attribution carries its OWN window when the data
+        // declares one (every E8 QuoteCard does: quote at 0.3 s,
+        // attribution at 1.2 s) — layout used to ignore it and
+        // land the attribution with the quote. An attribution
+        // with no declared window keeps the quote's (the golden
+        // fixture's shape).
+        attrWin = a.reveal ? textWindow(shot, a, 'attribution') : win;
       }
       const totalH = fit.height + attrH;
       const by = H * 0.47 - totalH / 2;
+      // PER-ELEMENT PLATES (plate trilogy part 1; post-E8 fix
+      // build — the NumberCard/KineticStatement principle): the
+      // quote and the attribution each get a plate hugging that
+      // element and timed to that element's onset, instead of one
+      // union plate timed to the quote. Plates still exist only
+      // over a photo asset (a bare QuoteCard rides its banked
+      // backdrop plateless, unchanged).
       if (shot.asset) {
         elements.push({
           id: `${shot.shot_id}:quote-plate`, shot_id: shot.shot_id, kind: 'plate', plate: true,
-          bbox: { x: round2((W - blockW) / 2 - 26 * s), y: round2(by - 22 * s), w: round2(blockW + 52 * s), h: round2(totalH + 44 * s) },
+          bbox: { x: round2((W - blockW) / 2 - 26 * s), y: round2(by - 22 * s), w: round2(blockW + 52 * s), h: round2(fit.height + 44 * s) },
           frames: frames(env.fps, Math.max(0, win.rs - 0.15), win.out),
         });
       }
@@ -1824,11 +1954,18 @@ export function layoutShot(shot, env) {
         frames: frames(env.fps, win.rs, win.out),
       });
       if (attrFit) {
+        if (shot.asset) {
+          elements.push({
+            id: `${shot.shot_id}:attribution-plate`, shot_id: shot.shot_id, kind: 'plate', plate: true,
+            bbox: { x: round2((W + blockW) / 2 - attrFit.width - 26 * s), y: round2(by + fit.height + 14 * s - 22 * s), w: round2(attrFit.width + 52 * s), h: round2(attrFit.height + 44 * s) },
+            frames: frames(env.fps, Math.max(0, attrWin.rs - 0.15), attrWin.out),
+          });
+        }
         elements.push({
           id: `${shot.shot_id}:attribution`, shot_id: shot.shot_id, kind: 'text', role: 'attribution',
           text: shot.props.attribution.text, fontKey: 'garamond700', fontSize: round2(attrFit.size), plate: !!shot.asset,
           bbox: { x: round2((W + blockW) / 2 - attrFit.width), y: round2(by + fit.height + 14 * s), w: round2(attrFit.width), h: round2(attrFit.height) },
-          frames: frames(env.fps, win.rs, win.out),
+          frames: frames(env.fps, attrWin.rs, attrWin.out),
         });
       }
       break;
