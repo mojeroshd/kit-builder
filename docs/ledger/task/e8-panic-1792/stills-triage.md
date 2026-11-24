@@ -69,3 +69,87 @@ stills (E8_52 additionally on the 1920×1080 held frame).
 Round 1 verdict: **PASS WITH FIXES** — four data-level items above go to
 the scene fix round (after library v2.3 lands); the pack is rebuilt and
 round 2 runs before the scene_sample seal, appended to this file.
+## Round 2 — pack SHA-256 `6b26b39fc1a547d6480dc49614079c0068f63d231aec8b3e9c3383ded135fba5`
+
+Route: gemini-web (chat https://gemini.google.com/app/8c0d1ec7fff9fc82);
+22 contact sheets in three messages (10 + 10 + 2); stills cold prompt
+verbatim with the pack's 17 questions appended. This pack was rebuilt
+after library v2.3 and scene fix round 1. Coordinator compared every
+answer with questions.json and verified readings on the full-size probe
+stills.
+
+### Muted-probe results (17 questions)
+
+- All 17 — **match**: the 9 amounts were read correctly by the reviewer
+  (including "$64.5M" — the v2.3 decimal fix confirmed by the probe);
+  the sub-lines, chart titles and values, and both map routes/titles
+  were hand-verified by the coordinator against the full-size stills,
+  by the same method as round 1.
+
+### ACCEPTED
+
+1. **E8_11 NumberCard panel covers George Washington's eyes/nose on
+   the held frame.** Coordinator frame-verified on
+   stills/E8_11__final.png (asset `washington.jpg`, 1920×2514, focal
+   {0.47, 0.28}). DATA defect → fixed in scene fix round 2 at data
+   level only: props.focal for the washington asset {0.47, 0.28} →
+   {0.49, 0.39} (the measured centre of the face; the old focal sat on
+   the hairline) plus props.camera {scaleFrom 1.02, scaleTo 1.16,
+   txFrom −1.2, txTo 1.2} on E8_11. No library change. Frame-verified
+   after the change (scene-build-report.md, fix-round 2 addendum).
+
+### REJECTED
+
+- E8_23 two-different-portraits claim: the settled record stands —
+  two different portraits, correctly credited (round-1 disposition).
+- E8_24 and E8_29 plate-over-eyes claims: the eyes are clear on the
+  full-size stills; the E8_24 plate sits over the forehead edge only.
+- E8_35 unlabeled mid-January point: chart design — callouts are for
+  the first, peak and last points only; the mid-January point is a
+  plotted point, not a missing label.
+
+### Disposition
+
+Round 2 verdict: **PASS WITH ONE FIX** — the E8_11 data fix above
+(scene fix round 2). The pack was rebuilt on the fixed shotlist; round
+3 runs on the new pack and is appended below.
+
+## Round 3 — pack SHA-256 `3390788b4973af7a1afaac25bb0e7870d18c5f7f8e4a98231c89d102939c11aa`
+
+Route: gemini-web (chat https://gemini.google.com/app/416cdbee8bb0fe33);
+22 contact sheets in three messages (10 + 10 + 2); stills cold prompt
+verbatim with the pack's 17 questions appended. This pack binds the
+final shotlist after scene fix round 2. Coordinator compared every
+answer with questions.json and verified readings on the full-size probe
+stills.
+
+### Muted-probe results (17 questions)
+
+- All 17 — **match**: 9/9 amounts read correctly by the reviewer;
+  E8_11's sub-line "CAPITAL OF THE BANK OF THE UNITED STATES" was
+  verified by the coordinator on the new held still; all other shots
+  are unchanged since the round-2 verification.
+
+### ACCEPTED
+
+None. The E8_11 fix is confirmed by this route: no face finding
+anywhere in the round, and $10,000,000 with its sub-line reads
+correctly.
+
+### REJECTED
+
+- E8_21 "third line clipped by the plate": the line the reviewer
+  quoted, "AND NO WAY TO TAX IT BACK", does not exist anywhere in the
+  episode's text — shotlist, cues and manifest were searched; the real
+  E8_21 held frame shows two lines fully inside the plate with clean
+  margins, coordinator-verified.
+- E8_46 / E8_54 "periods instead of commas" in the held figures: the
+  held frames show $243,000 and $5,000,000 with commas,
+  coordinator-verified; the reviewer misread mid-count frames at sheet
+  scale.
+
+### Disposition
+
+Round 3 verdict: **PASS** — zero accepted defects on the final pack.
+The scene_sample stage is sealed on this pack with this triage as its
+D14 record.

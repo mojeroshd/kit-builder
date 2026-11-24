@@ -25,6 +25,155 @@
       "sealed_on": "2026-11-24",
       "sha256": "4cb8d28b7552dae20f7c9f23606106f3df4f36b79d59f133d855e57b11f9c8b7"
     },
+    "scene_sample": {
+      "artifact": "scene-sample-record.json",
+      "attestations": [
+        {
+          "rule": "D1",
+          "status": "done"
+        },
+        {
+          "rule": "D2",
+          "status": "done"
+        },
+        {
+          "rule": "D3",
+          "status": "done"
+        },
+        {
+          "rule": "D4",
+          "status": "done"
+        },
+        {
+          "rule": "D5",
+          "status": "done"
+        },
+        {
+          "rule": "D6",
+          "status": "done"
+        },
+        {
+          "rule": "D7",
+          "status": "done"
+        },
+        {
+          "rule": "D8",
+          "status": "done"
+        },
+        {
+          "rule": "D9",
+          "status": "done"
+        },
+        {
+          "rule": "D10",
+          "status": "done"
+        },
+        {
+          "rule": "D11",
+          "status": "done"
+        },
+        {
+          "rule": "D12",
+          "status": "done"
+        }
+      ],
+      "cold_review": {
+        "file_sha256": "703d7e4a0095b09e46c14953c04b82ef6b68427597ad2523605e6aa949f5873a",
+        "routes": [
+          "gemini-web",
+          "chatgpt-web"
+        ],
+        "triage_ref": "docs/ledger/task/e8-panic-1792/cold-review-triage-samples.md",
+        "triage_sha256": "ab376b81e5db6b1720990ab3594023cf14d0ba48e28af70ce7a1011df5c1f076"
+      },
+      "date": "2026-11-24",
+      "prev_digest": "4a061288d67fcbd68f1550250e37093313729a4c9c4954d5ffe4c2696601c057",
+      "recorded_by": "Agent (E8 scene seal)",
+      "sealed_on": "2026-11-24",
+      "sha256": "a973fc841bda6df5079fa567c3b2c9fc9d4cbf90fc4287181245443313ef9155",
+      "stills_review": {
+        "muted_probe": {
+          "questions": 17,
+          "results": [
+            {
+              "qid": "Q-E8_03",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E8_09",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E8_11",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E8_12",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E8_16",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E8_18",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E8_22",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E8_26",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E8_32",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E8_35",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E8_36",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E8_43",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E8_46",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E8_47",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E8_52",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E8_54",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E8_58",
+              "verdict": "match"
+            }
+          ]
+        },
+        "pack_ref": "docs/ledger/task/e8-panic-1792/stills-pack.json",
+        "pack_sha256": "3390788b4973af7a1afaac25bb0e7870d18c5f7f8e4a98231c89d102939c11aa",
+        "routes": [
+          "gemini-web"
+        ],
+        "triage_ref": "docs/ledger/task/e8-panic-1792/stills-triage.md",
+        "triage_sha256": "5333d4a78386968b4a09beb79e6b5f5f7f626d3856e4d02032e4a4b061440bfd"
+      }
+    },
     "text_lock": {
       "artifact": "narration.md",
       "attestations": [
@@ -141,5 +290,5 @@
       "sha256": "3e51e73baceb3e9921b270d3f913e5005d61276dec5a00ac7fba6afcb1bead84"
     }
   },
-  "state_sha256": "9b24353aaa8aa26485ce9f7c640f69b98920f953ca6ca788556d58385b526c2a"
+  "state_sha256": "bf86f1473bcad719ed55fb63b7879b7e9bbb8602e32de0207fc32629d5950ca2"
 }
