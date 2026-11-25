@@ -2403,3 +2403,86 @@ re-bake ADDS glyphs only — every existing value identical).
   check is right, fail-closed stays, NO legacy tolerance
   was added; sealed E8 stands as published. The fuzz suite
   pins the builder's verdict so it cannot loosen silently.
+
+## Library v2.7 — the fidelity + trust build (2026-11-25)
+
+Built from the v2.7 brief (Groups A–H) on base 53d1fa5:
+the E1/E7/E9 word-order class killed at the root, the
+harvest-5 (24) and harvest-6 (11+2) findings closed, the
+owner-caught band-fit class gated, two chart items, the
+Gemini QC slicing + normalization upgrade, and the شورا
+trust model. Library version 2.6 → 2.7 (`src/limits.json`).
+Goldens: NO existing golden moved — G-LineChart and
+G-SlopeChart re-rendered in the pilot host under v2.7 are
+pixel-identical to the registry; one NEW golden registered
+(G-DualLineChart). E9 ships UNCOUNTED on v2.6/v2.7; the
+stability count starts at E10 under v2.7 (see the v2.7
+stability record).
+
+- **Group A — text fidelity.** Statement words are now
+  assembled from the LOCKED narration (narration_assembly.py);
+  ASR supplies timings only, and a scrambled ASR stream is
+  unrepresentable (assembly raises). A2 stamp sanity ships
+  in reduced, evidence-bound scope: the brief's geometry
+  rules proved unimplementable on real Groq output (ends
+  are padded/inverted routinely; the defect pair is
+  geometrically identical to a noise pair) — the check
+  fails end<start and start regressions > 0.10 s, and the
+  subtle class is carried by A1 + A3. A3: a fail-closed
+  fidelity gate in the validator aligns every statement
+  and quote against the locked cue texts in the shot's
+  span (case-sensitive for quoted/title matter; designed
+  re-punctuation is adjudicated data, never a silent
+  exception). A4: proof_narration.py at text_lock (US
+  spelling map + dictionary unknowns + doubled words);
+  on E9's locked text it flags exactly the one recorded
+  instance. A5: timing-correction records are verified
+  against the raw atoms before applying.
+- **Groups B/C — harvests 5+6.** All 24 + 11 items plus
+  the 2 family extensions: the shared D6 word definition
+  across validator/window_gates/layout; groups-mode
+  word-sync coverage; full-consumption and overlap-window
+  pairing; canonical numeric variants; credits D6-checked
+  (RT-06); the publication SRT checked against the spoken
+  span of its own words (C-F3) with the 6.0 wps floor made
+  tolerance-proof (C-F6); BOM, overlap-boundary and
+  chapter-time fixes. Every fixture is a regression test;
+  tools/v27_negative_tests.py pins the corpus verdicts.
+- **Group D — charts + band fit.** D1: SlopeChart endpoint
+  labels stagger on collision (lines keep true endpoints;
+  no-collision output byte-identical). D2: DualLineChart,
+  the dual-series template (golden registered; end names
+  placed around callouts, never blocking them). D4
+  (owner-caught): the band-fit gate — a banded shot's band
+  must fit the asset's measured text block (pool-recorded
+  `text_block`, tools/measure_text_block.py) within a
+  0.02 margin on every side, and stills preflight emits
+  band-edge crops for visual verification. On E9's sealed
+  data it fails exactly E9_11 (four sides) — the defect
+  the scene-stage adjudication had waved through.
+- **Group E — .gitattributes** scoped to real text formats
+  under docs/ledger; binary assets hash-identical (proven:
+  every jpg/zst under docs/ledger hashes to its HEAD blob).
+- **Group F — DECISION: ADOPT** the cue-less final EndCard
+  exemption (see DECISIONS.md, 2026-11-25). Without it a
+  silent EndCard is unrepresentable; mutations (cue-less
+  mid-timeline shot, cue-less EndCard not last) still fail.
+- **Group G — Gemini QC.** File slicing (start/end offsets)
+  for changed-window re-reviews, one request per window
+  against the budget; transcript-diff normalization new_2
+  (contractions, guarded No., typed-number readings
+  resolved jointly, negation/number tripwires) — the E7
+  false-finding shapes now diff clean, the must-catch
+  shapes still fire.
+- **Group H — the trust model** (شورا decision,
+  DECISIONS.md 2026-11-25): frozen required-gate manifest
+  in episode_state; preflight receipts binding executed
+  code + config + git state (still_preflight 2.7); seal-time
+  re-derivation of the window gates for receipt-bearing
+  records; input binding by hash and self-hash verification
+  for all governed records (C-RT04 — the harvest-6 forged
+  records now fail; E9's sealed record still validates);
+  loud overrides that can excuse BLOCKED evidence gaps but
+  never flip a FAIL; a human-readable seal diff on governed
+  scene_sample entries. Suite: scripts/test_trust_model.py
+  (12 cases incl. the production-path tamper case).
