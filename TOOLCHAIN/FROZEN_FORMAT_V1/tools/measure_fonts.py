@@ -1,68 +1,158 @@
 #!/usr/bin/env python3
-"""Measure per-character advance widths for the channel fonts and bake them
-into src/font-metrics.json, consumed by src/layout.mjs (the single layout
-engine used by the templates AND the manifest builder).
+"""Measure per-character advance widths for the channel fonts and bake
+them into src/font-metrics.json, consumed by src/layout.mjs (the
+single layout engine used by the templates AND the manifest builder).
 
-Deterministic text measurement is what lets the layout engine auto-fit text
-and prove box geometry without a browser. Widths are stored per 1000 units
-of font size. A safety factor is applied in layout.mjs, not here.
+Deterministic text measurement is what lets the layout engine
+auto-fit text and prove box geometry without a browser. Widths are
+stored per 1000 units of font size. A safety factor is applied in
+layout.mjs, not here.
 
-Run:  python3 tools/measure_fonts.py <path-to-font-dir>
-The font dir must hold the TTFs used by the channel projects
-(Playfair700.ttf, Playfair900.ttf, EBGaramond700.ttf, EBGaramond400i.ttf —
-copies live in the episode runtime dirs; the canonical webfonts are the
-@fontsource packages the projects import).
+LIBRARY v2.5 ROOT FIX (post-E9 fix build; shora 2026-11-24): through
+v2.4 the garamond400 metrics came from EBGaramond400i.ttf — the
+ITALIC cut — because no regular TTF copy existed in the runtime
+dirs; the browser renders the Fontsource EB Garamond 400 NORMAL
+woff2, which runs wider on real strings, so two E9 NumberCard
+labels were sized into boxes their rendered text overflowed
+(BLOCK-2). From v2.5 the measurement source is the EXACT production
+font files themselves: the @fontsource woff2 subsets the host
+projects import, vendored under assets/fonts/ and pinned by SHA-256
+in src/fonts.json. This tool verifies every file's hash against
+the manifest BEFORE measuring and refuses on any mismatch — the
+measurement is hash-checked, so the metrics can never again drift
+from the font the browser renders. If @fontsource is ever bumped,
+re-vendor the files and re-pin the manifest in the same commit.
+
+Run:  python3 tools/measure_fonts.py [--fonts-dir DIR]
+Defaults measure the vendored assets/fonts against src/fonts.json
+and write src/font-metrics.json (+ regenerate src/font-metrics.mjs
+via the same transform tools/sync_library.py applies).
 """
+import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
 
-from PIL import ImageFont
+from fontTools.ttLib import TTFont
 
-FONTS = {
-    # layout key -> (ttf filename, css family, weight, style)
-    "playfair700": ("Playfair700.ttf", "Playfair Display", 700, "normal"),
-    "playfair900": ("Playfair900.ttf", "Playfair Display", 900, "normal"),
-    # EB Garamond regular has no TTF copy in the runtime dirs; the italic
-    # cut's advance widths are measured and used for both 400 cuts, with the
-    # layout safety factor covering the small regular/italic deltas.
-    "garamond400": ("EBGaramond400i.ttf", "EB Garamond", 400, "normal"),
-    "garamond400i": ("EBGaramond400i.ttf", "EB Garamond", 400, "italic"),
-    "garamond700": ("EBGaramond700.ttf", "EB Garamond", 700, "normal"),
-}
+HERE = Path(__file__).resolve().parent
+LIB = HERE.parent
 
-SIZE = 1000
+# The measured character set — unchanged from the TTF era, so any
+# coverage loss against the production font is visible in the diff.
+CHARS = ([chr(c) for c in range(32, 127)] + list("·—–‘’“”…×§©°")
+         + [chr(c) for c in range(0xA0, 0x100)]
+         + [chr(c) for c in range(0x100, 0x180)]
+         + [chr(c) for c in range(0x370, 0x400)]
+         + [chr(c) for c in range(0x400, 0x500)])
+
+
+def measure_face(font_dir: Path, entries):
+    """Merge one face's subset files into {char: advance per 1000}.
+
+    Subsets of one face are cut from the same source font, so a
+    glyph present in two subsets must carry the same advance; a
+    disagreement means the vendored files are not one font and the
+    measurement refuses rather than picking a winner.
+    """
+    widths = {}
+    ink = {}
+    line_height = None
+    upem = None
+    for e in entries:
+        path = font_dir / e["file"]
+        raw = path.read_bytes()
+        got = hashlib.sha256(raw).hexdigest()
+        if got != e["sha256"]:
+            print(f"HASH MISMATCH: {e['file']} measures {got}, "
+                  f"manifest pins {e['sha256']} — refusing to "
+                  f"measure an unpinned font file", file=sys.stderr)
+            return None, None, None
+        font = TTFont(path)
+        if upem is None:
+            upem = font["head"].unitsPerEm
+            hhea = font["hhea"]
+            line_height = round(
+                (hhea.ascent - hhea.descent) / upem, 4)
+        cmap = font.getBestCmap()
+        hmtx = font["hmtx"]
+        glyf = font["glyf"]
+        for ch in CHARS:
+            cp = ord(ch)
+            if cp not in cmap:
+                continue
+            adv = round(hmtx[cmap[cp]][0] / upem * 1000, 2)
+            if ch in widths and widths[ch] != adv:
+                print(f"ADVANCE CONFLICT: {ch!r} is {widths[ch]} in "
+                      f"one subset of {e['file']}'s face and {adv} "
+                      f"in another — the vendored files are not one "
+                      f"font; refusing", file=sys.stderr)
+                return None, None, None
+            widths[ch] = adv
+            # Glyph ink bounds (xMin/xMax) — the render-level text
+            # completeness check (check_render section J) compares
+            # rendered ink spans against these, so a string of
+            # wide-bearing glyphs ("11") is judged by the width its
+            # ink actually occupies, not its advance.
+            glyph = glyf[cmap[cp]]
+            if glyph.numberOfContours == 0:
+                bounds = [0, 0]
+            else:
+                bounds = [round(glyph.xMin / upem * 1000, 2),
+                          round(glyph.xMax / upem * 1000, 2)]
+            if ch in ink and ink[ch] != bounds:
+                print(f"INK CONFLICT: {ch!r} bounds {ink[ch]} in "
+                      f"one subset of {e['file']}'s face and "
+                      f"{bounds} in another — refusing",
+                      file=sys.stderr)
+                return None, None, None
+            ink[ch] = bounds
+    return widths, ink, line_height
 
 
 def main() -> int:
-    font_dir = Path(sys.argv[1])
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--fonts-dir", default=str(LIB / "assets" / "fonts"))
+    ap.add_argument("--manifest", default=str(LIB / "src" / "fonts.json"))
+    ap.add_argument("--out", default=str(LIB / "src" / "font-metrics.json"))
+    args = ap.parse_args()
+    font_dir = Path(args.fonts_dir)
+    manifest = json.loads(Path(args.manifest).read_text())
     out = {}
-    for key, (fname, family, weight, style) in FONTS.items():
-        path = font_dir / fname
-        if not path.exists():
-            print(f"MISSING FONT: {path}", file=sys.stderr)
+    for key, spec in manifest["fonts"].items():
+        widths, ink, line_height = measure_face(font_dir, spec["files"])
+        if widths is None:
             return 1
-        font = ImageFont.truetype(str(path), SIZE)
-        widths = {}
-        chars = ([chr(c) for c in range(32, 127)] + list("·—–‘’“”…×§©°")
-                 + [chr(c) for c in range(0xA0, 0x100)] + [chr(c) for c in range(0x100, 0x180)]
-                 + [chr(c) for c in range(0x370, 0x400)] + [chr(c) for c in range(0x400, 0x500)])
-        for ch in chars:
-            widths[ch] = round(font.getlength(ch) / SIZE * 1000, 2)
-        ascent, descent = font.getmetrics()
+        missing = [c for c in CHARS if c not in widths]
         out[key] = {
-            "family": family,
-            "weight": weight,
-            "style": style,
-            "source_ttf": fname,
-            "units_per_em": SIZE,
-            "line_height": round((ascent + descent) / SIZE, 4),
-            "widths": widths,
+            "family": spec["family"],
+            "weight": spec["weight"],
+            "style": spec["style"],
+            "source_files": [e["file"] for e in spec["files"]],
+            "source_sha256": [e["sha256"] for e in spec["files"]],
+            "provider": (f"{manifest['provider']} "
+                         f"{manifest['package_versions']}"),
+            "units_per_em": 1000,
+            "line_height": line_height,
+            "widths": {c: widths[c] for c in CHARS if c in widths},
+            "ink": {c: ink[c] for c in CHARS if c in ink},
         }
-        print(f"{key}: line_height={out[key]['line_height']} space={widths[' ']}")
-    dest = Path(__file__).resolve().parent.parent / "src" / "font-metrics.json"
+        print(f"{key}: line_height={line_height} "
+              f"chars={len(out[key]['widths'])} "
+              f"missing={len(missing)}"
+              + (f" ({' '.join(missing[:12])}…)" if missing else ""))
+    dest = Path(args.out)
     dest.write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
     print(f"wrote {dest}")
+    # Regenerate the .mjs twin exactly as tools/sync_library.py does.
+    if dest == LIB / "src" / "font-metrics.json":
+        mjs = ("// GENERATED from font-metrics.json "
+               "(tools/measure_fonts.py) — do not edit by hand.\n"
+               "export const FONT_METRICS = "
+               + json.dumps(out, indent=1, sort_keys=True) + ";\n")
+        (LIB / "src" / "font-metrics.mjs").write_text(mjs)
+        print(f"wrote {LIB / 'src' / 'font-metrics.mjs'}")
     return 0
 
 

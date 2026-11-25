@@ -2352,3 +2352,68 @@ and the known exceptions (register rows W1–W3, the E8_52
 adjudication pattern, the E5 named defect). Lessons
 L389–L391 record the plate-timing class, the worst-case
 fit, and the determinism extraction method.
+
+## 2026-11-24 — Library v2.5: the E9 escape fix build; stability count restarts at E10
+
+Decided by شورا (2026-11-24) after Episode 9's scene build
+hit two v2.4 library defects that blocked the scene_sample
+seal. شورا record:
+runtime/repo-review/shora-20261124-v25-fix.md (coordinator's
+proposal, unanimous council, binding synthesis of 6 points).
+The build landed on branch task/v25-fix in three commits
+(A: auditor, B: measurement, C: render check) plus this
+release record. E9 itself is rebuilt on v2.5 by a separate
+task (synthesis point 5, not part of this build).
+
+What landed:
+
+- **A — word_sync_audit pairing.** One expansion shared by
+  the display and ASR sides (digit tokens pair with spoken
+  forms), glued ASR atoms split on whitespace with evenly
+  divided spans before pairing, spelling variants accepted
+  ONLY via the episode's voice-stage adjudication record
+  (hash-bound at preflight; unrecorded variants still fail),
+  and the CLI accepts list-shaped ASR files. E9's 94
+  false-fails clear with the record and nothing else changes;
+  E1/E6/E7/E8 back-tests are byte-identical, known-bads
+  still caught. tools/word_sync_negative_tests.py (14).
+- **B — text measurement root fix.** The production font
+  files (@fontsource 5.3.0 woff2) are vendored under
+  assets/fonts/, SHA-256-pinned in src/fonts.json, and
+  measured by tools/measure_fonts.py (hash-verified,
+  conflict-refusing) — layout no longer prices the normal
+  EB Garamond face with the italic cut's metrics. fitGuard
+  probes each element with its own glyphs, never caches a
+  failed measurement, deadband 0.5 px; single-line text
+  renders nowrap. Proven in the real host at 1920×1080:
+  both clipped E9 labels and stress labels (69 chars with
+  apostrophes, currency, quotes, dashes) render in full,
+  and a deliberately under-measured metric (×0.8) makes
+  fitGuard kill the render with FIT FAIL on the exact label
+  whose glyphs the old fixed probe lacked. Recorded
+  calibration limit: fitText's deadband absorbs ~1%
+  overflows at label sizes — fitGuard is the gross-error
+  backstop, not the small-overflow catch.
+- **C — check_render section J.** Rendered-ink completeness
+  for single-line text elements, bearing-corrected from the
+  vendored glyphs' ink bounds, fail-closed at
+  gates.text_completeness_min_span_frac (0.88). On E9's
+  original v2.4 renders it fails on exactly the two clipped
+  labels; its first calibration false positive (E9_26's
+  "11", wide-bearing digits) was frame-verified and fixed
+  by the bearing correction, not by loosening the gate.
+- **D — version 2.4 → 2.5** (src/limits.json, this entry,
+  docs/FROZEN_FORMAT_V1.md v2.5 section, goldens registry:
+  20 of 22 re-registered with diffs reported there; the
+  EndCard/QuoteCard controls are byte-identical).
+
+**Stability transition.** The v2.4 stability count closes
+with ZERO counted episodes: E9, its first candidate, was
+blocked by library defects before its scene seal, so no
+episode ever counted under v2.4. Under this build E9
+rebuilds and ships UNCOUNTED, and the stability count
+restarts at E10 under library v2.5, on the same definition
+(3 consecutive episodes, zero template escapes, zero
+mid-episode library changes). Record:
+docs/ledger/stability-baseline-v25-20261124.json; the v2.4
+baseline file stands as history.
