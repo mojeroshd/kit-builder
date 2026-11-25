@@ -5,6 +5,12 @@ fix (shora 2026-11-24, defect A: E9's correct shotlist false-failed
 expanded, glued multi-word ASR atoms never split, voice-stage-
 adjudicated spelling variants rejected).
 
+v2.6 additions (red-team A1/A2, 2026-11-24): numbers >= 10,000
+spell through the full scale recursion (the "$12,500" fixture
+passes; a wrong large number still fails), and the apostrophe is
+significant for token identity ("We'll" != "Well", "it's" !=
+"its", both directions fail; agreeing apostrophes pair).
+
   GOOD  digit display token pairs with the ASR digit atom (1944)
   GOOD  digit display token pairs with spoken word atoms (15/fifteen)
   GOOD  glued ASR atom splits on the build's even rule (to $40)
@@ -154,6 +160,37 @@ case("variant not in record (defences)", True,
      [("The", 0.10, 0.40), ("defenses", 0.40, 0.90),
       ("had", 0.90, 1.20), ("begun", 1.20, 1.60)],
      variants=frozenset({("cancelled", "canceled")}))
+
+# GOOD (v2.6 red-team A1): a >= 10,000 display token expands to
+# its spoken forms — the red team's exact fixture (correct timing
+# false-failed under v2.5 because num_words returned ["12500"]).
+case("large number pairs ($12,500)", False,
+     "Losses reached $12,500 by Friday",
+     [0.50, 0.90, 1.40, 3.20, 3.50],
+     [("Losses", 0.50, 0.90), ("reached", 0.90, 1.20),
+      ("twelve", 1.40, 1.70), ("thousand", 1.70, 2.00),
+      ("five", 2.00, 2.20), ("hundred", 2.20, 2.50),
+      ("by", 3.20, 3.40), ("Friday", 3.50, 3.90)])
+
+# GOOD (v2.6 A1): millions spell through the same recursion.
+case("millions pair ($3,250,000)", False,
+     "the fund held $3,250,000 in gold",
+     [0.10, 0.40, 0.70, 1.00, 2.60, 2.90],
+     [("the", 0.10, 0.40), ("fund", 0.40, 0.70),
+      ("held", 0.70, 1.00), ("three", 1.00, 1.30),
+      ("million", 1.30, 1.60), ("two", 1.60, 1.85),
+      ("hundred", 1.85, 2.10), ("fifty", 2.10, 2.35),
+      ("thousand", 2.35, 2.60), ("in", 2.60, 2.90),
+      ("gold", 2.90, 3.30)])
+
+# BAD (v2.6 A1): a WRONG large number against speech still fails.
+case("wrong large number ($13,500 vs spoken 12,500)", True,
+     "Losses reached $13,500 by Friday",
+     [0.50, 0.90, 1.40, 3.20, 3.50],
+     [("Losses", 0.50, 0.90), ("reached", 0.90, 1.20),
+      ("twelve", 1.40, 1.70), ("thousand", 1.70, 2.00),
+      ("five", 2.00, 2.20), ("hundred", 2.20, 2.50),
+      ("by", 3.20, 3.40), ("Friday", 3.50, 3.90)])
 
 # BAD: token integrity — 2 entries for 3 rendered tokens (-02 class)
 _sl = {"shots": [{"shot_id": "T_02", "template": "KineticStatement",
