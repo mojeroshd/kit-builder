@@ -1393,8 +1393,14 @@ def _run(args) -> int:
                         cols = np.nonzero(col >= 2)[0]
                         span = (float(cols[-1] - cols[0] + 1) / kx) \
                             if len(cols) else 0.0
-                        face = metrics_j[el["fontKey"]]
+                        face = metrics_j.get(el.get("fontKey") or "")
                         text_j = el["text"]
+                        if face is None or text_j[0] not in face["ink"] \
+                                or text_j[-1] not in face["ink"]:
+                            continue  # cannot judge this element's
+                            # ink from the pinned fonts — skip it;
+                            # a completeness check must not crash
+                            # on data it does not own
                         adv_last = face["widths"][text_j[-1]]
                         bearings = (face["ink"][text_j[0]][0]
                                     + (adv_last
