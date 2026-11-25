@@ -192,6 +192,30 @@ case("wrong large number ($13,500 vs spoken 12,500)", True,
       ("five", 2.00, 2.20), ("hundred", 2.20, 2.50),
       ("by", 3.20, 3.40), ("Friday", 3.50, 3.90)])
 
+# GOOD (v2.6 red-team A2): apostrophe agreement pairs — a
+# contraction and a possessive spelled the same on both sides.
+case("apostrophe agreement (We'll / Treasury's)", False,
+     "We'll audit the Treasury's vault",
+     [0.10, 0.50, 0.80, 1.10, 1.60],
+     [("We'll", 0.10, 0.50), ("audit", 0.50, 0.80),
+      ("the", 0.80, 1.10), ("Treasury's", 1.10, 1.60),
+      ("vault", 1.60, 2.00)])
+
+# BAD (v2.6 A2): apostrophe collisions must NOT pair, either
+# direction — a script typo is a token-identity failure.
+case("apostrophe collision (display Well, spoken We'll)", True,
+     "Well lose everything", [0.50, 0.90, 1.30],
+     [("We'll", 0.50, 0.90), ("lose", 0.90, 1.30),
+      ("everything", 1.30, 1.80)])
+case("apostrophe collision (display We'll, spoken Well)", True,
+     "We'll lose everything", [0.50, 0.90, 1.30],
+     [("Well", 0.50, 0.90), ("lose", 0.90, 1.30),
+      ("everything", 1.30, 1.80)])
+case("apostrophe collision (display its, spoken it's)", True,
+     "its value vanished", [0.10, 0.50, 0.90],
+     [("it's", 0.10, 0.50), ("value", 0.50, 0.90),
+      ("vanished", 0.90, 1.40)])
+
 # BAD: token integrity — 2 entries for 3 rendered tokens (-02 class)
 _sl = {"shots": [{"shot_id": "T_02", "template": "KineticStatement",
                   "start": BASE, "end": BASE + 30.0,

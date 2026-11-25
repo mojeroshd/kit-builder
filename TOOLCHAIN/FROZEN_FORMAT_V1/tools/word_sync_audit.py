@@ -119,7 +119,15 @@ def num_words(n: int) -> list[str]:
 
 
 def norm(s: str) -> str:
-    return re.sub(r"[^a-z0-9]", "", s.lower())
+    """Token identity form. v2.6 (red-team A2): the apostrophe is
+    SIGNIFICANT — the v2.5 form stripped it, so "We'll" and "Well"
+    (and "it's"/"its", "they're"/"their") normalised to the same
+    string and a script typo paired clean against different
+    speech. Curly apostrophes fold to straight ones first (a
+    representation difference between the two pipelines, not an
+    identity difference — the L393 symmetry rule)."""
+    s = s.lower().replace("’", "'").replace("‘", "'")
+    return re.sub(r"[^a-z0-9']", "", s)
 
 
 def expand_atom(word: str) -> list[str]:
