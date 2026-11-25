@@ -1340,9 +1340,35 @@ class D6Machine(EpisodeStateFixture):
     def write_preflight(self, gates_marker='pass'):
         import hashlib, json
         if gates_marker == 'pass':
-            data = {'window_gates': {'text_hold': {
-                'status': 'pass', 'min_margin_s': 0.42,
-                'violations': []}}}
+            # v2.7 (C-RT04 + Group H): a passing record must be
+            # verifiable — declared inputs present in the
+            # packet by hash, the full required-gate manifest,
+            # and an intact self-hash. A hand-written record
+            # with only the right shape is refused by design.
+            sl = json.dumps({'shots': []}).encode()
+            mf = json.dumps({'shots': []}).encode()
+            (self.dir / 'shotlist.json').write_bytes(sl)
+            (self.dir / 'manifest.json').write_bytes(mf)
+            section = {'status': 'pass', 'violations': []}
+            data = {
+                'shotlist_sha256':
+                    hashlib.sha256(sl).hexdigest(),
+                'manifest_sha256':
+                    hashlib.sha256(mf).hexdigest(),
+                'window_gates': {
+                    'text_hold': {'status': 'pass',
+                                  'min_margin_s': 0.42,
+                                  'violations': []},
+                    'plate_lead': dict(section),
+                    'first_reveal': dict(section),
+                    'count_window': dict(section)}}
+            body = {k: v for k, v in data.items()
+                    if k != 'record_sha256'}
+            canon = (json.dumps(body, sort_keys=True,
+                                ensure_ascii=False, indent=2,
+                                allow_nan=False) + '\n').encode()
+            data['record_sha256'] = hashlib.sha256(
+                canon).hexdigest()
         elif gates_marker == 'fail':
             data = {'window_gates': {'text_hold': {
                 'status': 'fail', 'min_margin_s': -0.3,

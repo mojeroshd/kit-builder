@@ -168,6 +168,7 @@ import hashlib
 import json
 import os
 import subprocess
+import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -1354,7 +1355,291 @@ def _d6_machine_errors(entry, base=None):
             'min_margin_s is ' + str(margin) +
             ' — the tightest hold margin cannot be negative '
             '(docs/STAGE_RULES.md, D6)')
+    # v2.7 trust model (C-RT04 + Group H): the record must be
+    # tied to real inputs by hash, carry an intact self-hash and
+    # the full required-gate manifest; current (receipt-bearing)
+    # records are additionally verified against the executed
+    # code/config and RE-DERIVED. A hand-written record with the
+    # right shape satisfies none of this.
+    blocked, fails, _notes = _d6_trust_errors(entry, base, preflight)
+    errors.extend(blocked)
+    errors.extend(fails)
     return errors
+
+
+# --- v2.7 Group H: the trust model (شورا decision, 2026-11-25) ---
+# H1/H2: the frozen required-gate manifest lives HERE, in code —
+# the seal learns what is required from this manifest, never
+# from the records it validates. Cheap deterministic gates are
+# RE-DERIVED at seal time and their stored results are not
+# evidence; receipts cover only the layers that cannot be
+# recomputed in-process, and a receipt binds the executed tool
+# files + the resolved gate config + the git state it ran from.
+D6_GATE_MANIFEST = {
+    'required_window_gates': ('text_hold', 'plate_lead',
+                              'first_reveal', 'count_window'),
+    'rederive': ('window_gates',),
+    'receipt_layers': ('validator', 'layout', 'geometry',
+                       'word_sync', 'stills_pack', 'band_fit'),
+    'receipt_tools': ('still_preflight.py', 'window_gates.py',
+                      'validate_shotlist.py', 'word_sync_audit.py',
+                      'build_stills_pack.py', 'measure_text_block.py',
+                      'build_manifest.mjs', 'layout.mjs'),
+}
+
+
+def _frozen_tools_dir():
+    return (Path(__file__).resolve().parents[3]
+            / 'FROZEN_FORMAT_V1' / 'tools')
+
+
+def _frozen_src_dir():
+    return (Path(__file__).resolve().parents[3]
+            / 'FROZEN_FORMAT_V1' / 'src')
+
+
+def _preflight_self_hash_ok(record):
+    """The still_preflight record_sha256 scheme: canonical JSON
+    over the record minus its digest field (the _seal encoding)."""
+    stored = record.get('record_sha256')
+    if not isinstance(stored, str):
+        return False
+    body = {k: v for k, v in record.items() if k != 'record_sha256'}
+    canon = (json.dumps(body, sort_keys=True, ensure_ascii=False,
+                        indent=2, allow_nan=False) + '\n').encode()
+    return _digest(canon) == stored
+
+
+def _find_packet_file_by_hash(base, want_sha):
+    """Locate a packet file by content hash (C-RT04): the seal
+    does not trust the record's filenames, only its hashes."""
+    if base is None or not isinstance(want_sha, str):
+        return None
+    try:
+        candidates = sorted(Path(base).glob('*.json'))
+    except OSError:
+        return None
+    for p in candidates:
+        try:
+            if _digest(p.read_bytes()) == want_sha:
+                return p
+        except OSError:
+            continue
+    return None
+
+
+def _load_overrides(base):
+    """The packet's loud overrides (H6): overrides.json beside
+    the state record, append-only rows created by the
+    episode_state override command. A malformed file yields no
+    overrides — a broken excuse is not an excuse."""
+    if base is None:
+        return []
+    p = Path(base) / 'overrides.json'
+    try:
+        data = json.loads(p.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return []
+    if isinstance(data, dict):
+        data = data.get('overrides')
+    return data if isinstance(data, list) else []
+
+
+def _d6_trust_errors(entry, base, preflight):
+    """C-RT04 + Group H checks over a resolved preflight record.
+
+    Returns (blocked, fails, overridden_notes): missing or
+    unverifiable evidence is BLOCKED; evidence that is present
+    but wrong is a FAIL. A loud override bound to this record's
+    file hash excuses BLOCKED items only — it can never flip a
+    FAIL (شورا hard limit: an override cannot manufacture
+    execution proof or turn a failed mandatory check into a
+    pass). Records written before the receipt era (no receipt)
+    verify at the binding level: input hashes present and found
+    in the packet, self-hash intact, gate sections complete.
+    Current records additionally verify the receipt (tool +
+    config hashes against the files on disk NOW, git tree
+    clean) and RE-DERIVE the window gates from the bound
+    shotlist + manifest: the stored verdicts are not evidence.
+    """
+    blocked, fails = [], []
+    P = "stage 'scene_sample' D6"
+    sl_sha = preflight.get('shotlist_sha256')
+    mf_sha = preflight.get('manifest_sha256')
+    if not isinstance(sl_sha, str) or not isinstance(mf_sha, str):
+        blocked.append(P + ' is BLOCKED: the bound preflight '
+                       'record declares no shotlist_sha256 / '
+                       'manifest_sha256 — its verdicts cannot be '
+                       'tied to any inputs (v2.7 trust model, '
+                       'C-RT04)')
+        sl_file = mf_file = None
+    else:
+        sl_file = _find_packet_file_by_hash(base, sl_sha)
+        mf_file = _find_packet_file_by_hash(base, mf_sha)
+        if sl_file is None or mf_file is None:
+            blocked.append(P + ' is BLOCKED: the preflight '
+                           "record's declared inputs (shotlist "
+                           + str(sl_sha)[:12] + '…, manifest '
+                           + str(mf_sha)[:12] + '…) are not in '
+                           'the packet — the record is untied to '
+                           'this episode (v2.7 trust model, '
+                           'C-RT04)')
+    if not _preflight_self_hash_ok(preflight):
+        fails.append(P + ': the bound preflight record_sha256 '
+                     'does not verify — the record was edited '
+                     'after it was written (v2.7 trust model)')
+    gates = preflight.get('window_gates')
+    if isinstance(gates, dict):
+        for gate in D6_GATE_MANIFEST['required_window_gates']:
+            if not isinstance(gates.get(gate), dict):
+                blocked.append(P + ' is BLOCKED: the bound '
+                               'preflight record carries no '
+                               'window_gates.' + gate + ' section '
+                               '— the required-gate manifest is '
+                               'incomplete (v2.7 trust model, H2)')
+    receipt = preflight.get('receipt')
+    if isinstance(receipt, dict):
+        git = receipt.get('git') if isinstance(
+            receipt.get('git'), dict) else {}
+        if git.get('dirty') is not False:
+            blocked.append(P + ' is BLOCKED: the preflight '
+                           'receipt does not prove a clean '
+                           'working tree (git.dirty is '
+                           + repr(git.get('dirty')) + ') — '
+                           'sealing from a dirty tree is refused '
+                           '(v2.7 trust model, H3)')
+        tools_dir, src_dir = _frozen_tools_dir(), _frozen_src_dir()
+        recorded_tools = receipt.get('tools') \
+            if isinstance(receipt.get('tools'), dict) else {}
+        for name in D6_GATE_MANIFEST['receipt_tools']:
+            p = (tools_dir / name) if (tools_dir / name).is_file() \
+                else (src_dir / name)
+            now = _digest(p.read_bytes()) if p.is_file() else None
+            if recorded_tools.get(name) != now:
+                blocked.append(P + ' is BLOCKED: gate code '
+                               'changed since the preflight ran '
+                               '(' + name + ') — the receipt is '
+                               'stale; re-run the preflight '
+                               '(v2.7 trust model, H3/H4)')
+                break
+        limits_p = src_dir / 'limits.json'
+        if receipt.get('config_sha256') != (
+                _digest(limits_p.read_bytes())
+                if limits_p.is_file() else None):
+            blocked.append(P + ' is BLOCKED: the gate config '
+                           '(limits.json) changed since the '
+                           'preflight ran — the receipt is stale; '
+                           're-run the preflight (v2.7 trust '
+                           'model, H3/H4)')
+        if sl_file is not None and mf_file is not None \
+                and not blocked:
+            # Re-derivation (H4): recompute the window gates
+            # from the bound inputs; the stored sections must
+            # agree on status and on the (gate, shot) violation
+            # identity set. Non-triviality: a pass over zero
+            # shots is not a pass (council reply 1).
+            try:
+                sys.path.insert(0, str(tools_dir))
+                import window_gates as _wg
+                shotlist = json.loads(sl_file.read_text(
+                    encoding='utf-8'))
+                manifest = json.loads(mf_file.read_text(
+                    encoding='utf-8'))
+                limits = json.loads(limits_p.read_text(
+                    encoding='utf-8'))
+                derived = _wg.compute(shotlist, manifest,
+                                      limits)['window_gates']
+            except Exception as exc:  # fail closed, named
+                blocked.append(P + ' is BLOCKED: window-gate '
+                               're-derivation could not run ('
+                               + type(exc).__name__ + ': '
+                               + str(exc)[:120] + ') (v2.7 trust '
+                               'model, H4)')
+                derived = None
+            if derived is not None:
+                if not derived.get('text_hold', {}).get('checked'):
+                    fails.append(P + ': window-gate re-derivation '
+                                 'checked zero texts — a pass '
+                                 'over empty input is not a pass '
+                                 '(v2.7 trust model, H4)')
+                for gate in D6_GATE_MANIFEST[
+                        'required_window_gates']:
+                    rec_sec = gates.get(gate) \
+                        if isinstance(gates, dict) else None
+                    der_sec = derived.get(gate)
+                    if not isinstance(rec_sec, dict) \
+                            or not isinstance(der_sec, dict):
+                        continue
+                    if str(rec_sec.get('status')).upper() \
+                            != str(der_sec.get('status')).upper():
+                        fails.append(
+                            P + ': window_gates.' + gate
+                            + ' re-derivation disagrees with the '
+                            'record (record '
+                            + str(rec_sec.get('status'))
+                            + ', re-derived '
+                            + str(der_sec.get('status'))
+                            + ') — stored verdicts are not '
+                            'evidence (v2.7 trust model, H4)')
+                        continue
+                    rec_ids = sorted(
+                        (gate, str(v.get('shot_id')))
+                        for v in rec_sec.get('violations') or []
+                        if isinstance(v, dict))
+                    der_ids = sorted(
+                        (gate, str(v.get('shot_id')))
+                        for v in der_sec.get('violations') or []
+                        if isinstance(v, dict))
+                    if rec_ids != der_ids:
+                        fails.append(
+                            P + ': window_gates.' + gate
+                            + ' re-derivation finds a different '
+                            'violation set than the record '
+                            'carries (v2.7 trust model, H4)')
+    # H6: loud overrides excuse BLOCKED items bound to this
+    # record's file hash — never FAILs.
+    notes = []
+    if blocked:
+        binding = entry.get('preflight')
+        want = binding.get('sha256') if isinstance(
+            binding, dict) else None
+        for row in _load_overrides(base):
+            if isinstance(row, dict) and row.get('gate') == 'D6' \
+                    and want is not None \
+                    and row.get('preflight_sha256') == want:
+                notes.append('D6 BLOCKED items overridden by '
+                             'loud override (' + str(
+                                 row.get('by')) + ', '
+                             + str(row.get('date')) + '): '
+                             + str(row.get('reason')))
+                blocked = []
+                break
+    return blocked, fails, notes
+
+
+def _seal_diff(entry, base, preflight, overridden_notes):
+    """H4/H8: the human-readable seal summary stored on the
+    entry — gates verified and how, the gate config hash,
+    overrides applied, na answers. Drift is caught when it is
+    visible."""
+    receipt = preflight.get('receipt') \
+        if isinstance(preflight, dict) else None
+    na = [item.get('rule') for item in entry.get('attestations') or []
+          if isinstance(item, dict)
+          and str(item.get('status', '')).lower().startswith('na')]
+    return {
+        'gates_verified': list(
+            D6_GATE_MANIFEST['required_window_gates']),
+        'rederived': list(D6_GATE_MANIFEST['rederive'])
+        if isinstance(receipt, dict) else [],
+        'receipt': ('verified' if isinstance(receipt, dict)
+                    else 'absent (pre-receipt record; binding-level '
+                           'verification)'),
+        'config_sha256': (receipt.get('config_sha256')
+                          if isinstance(receipt, dict) else None),
+        'overrides_applied': list(overridden_notes),
+        'na_rules': na,
+    }
 
 
 def _d15_waiver_errors(entry, record_path=None):
@@ -2259,6 +2544,27 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
             raise ValueError(
                 "Cannot record stage '" + stage + "': hard-rule violations "
                 '(docs/STAGE_RULES.md): ' + '; '.join(errors))
+    if stage == 'scene_sample' and _is_governed(entry):
+        # H4: the seal carries its human-readable diff — what
+        # was verified and how, the config hash, the overrides
+        # bound to this preflight record, the na answers.
+        pf_rec, pf_err = _bound_preflight(
+            entry, base, 'D6', 'no preflight binding')
+        if not pf_err and isinstance(pf_rec, dict):
+            binding = entry.get('preflight')
+            want = binding.get('sha256') if isinstance(
+                binding, dict) else None
+            notes = ['loud override bound to this record ('
+                     + str(row.get('by')) + ', '
+                     + str(row.get('date')) + '): '
+                     + str(row.get('reason'))
+                     for row in _load_overrides(base)
+                     if isinstance(row, dict)
+                     and row.get('gate') == 'D6'
+                     and want is not None
+                     and row.get('preflight_sha256') == want]
+            entry['seal_diff'] = _seal_diff(entry, base, pf_rec,
+                                            notes)
     record.setdefault('stages', {})[stage] = entry
     record['state_sha256'] = _seal(record)
     path.write_bytes(_encode(record))

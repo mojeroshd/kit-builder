@@ -54,6 +54,7 @@ the stage-rules marker are grandfathered and record as before.
 import argparse
 import json
 import sys
+from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]
@@ -88,6 +89,12 @@ def main(argv=None):
     c.add_argument('stage', choices=E.STAGES)
     s = sub.add_parser('status')
     s.add_argument('state')
+    o = sub.add_parser('override')
+    o.add_argument('state')
+    o.add_argument('--gate', default='D6')
+    o.add_argument('--reason', required=True)
+    o.add_argument('--by', required=True)
+    o.add_argument('--date')
     a = parser.parse_args(argv)
     try:
         if a.cmd == 'record':
@@ -135,6 +142,58 @@ def main(argv=None):
             E.verify_stage(a.state, a.stage)
             print('Stage rules OK: ' + a.stage +
                   ' is recorded, intact and hard-rule clean.')
+        elif a.cmd == 'override':
+            # H6 (v2.7 trust model): a hand-written correction
+            # becomes a LOUD override — append-only, bound to
+            # the episode + the exact preflight record hash (an
+            # artifact change invalidates it), listed in the
+            # seal diff. It excuses BLOCKED evidence gaps only;
+            # it can never flip a failed mandatory check.
+            state_path = Path(a.state)
+            record = E.load(state_path)
+            entry = (record.get('stages') or {}).get('scene_sample')
+            binding = entry.get('preflight') if isinstance(
+                entry, dict) else None
+            if not isinstance(binding, dict) \
+                    or not binding.get('sha256'):
+                raise ValueError(
+                    'no scene_sample preflight binding to bind '
+                    'the override to — an override without an '
+                    'artifact hash is not an override')
+            row = {'gate': a.gate,
+                   'preflight_sha256': binding['sha256'],
+                   'episode': record.get('episode'),
+                   'reason': a.reason, 'by': a.by,
+                   'date': a.date or date.today().isoformat()}
+            packet = state_path.parent
+            ov_path = packet / 'overrides.json'
+            rows = []
+            if ov_path.is_file():
+                data = json.loads(ov_path.read_text(
+                    encoding='utf-8'))
+                rows = data.get('overrides') if isinstance(
+                    data, dict) else data
+                if not isinstance(rows, list):
+                    raise ValueError('overrides.json is malformed')
+            rows.append(row)
+            ov_path.write_text(json.dumps(
+                {'overrides': rows}, indent=1) + '\n',
+                encoding='utf-8')
+            # Cross-episode tracking (council reply 3): a
+            # repeated override of the same gate is a pattern —
+            # append to the kit ledger when the packet lives in
+            # a repo that has one (best effort, never blocking).
+            for parent in (packet, *packet.parents):
+                ledger = parent / 'docs' / 'ledger' \
+                    / 'override-ledger.jsonl'
+                if ledger.parent.is_dir():
+                    with ledger.open('a', encoding='utf-8') as fh:
+                        fh.write(json.dumps(row) + '\n')
+                    break
+            print('Override recorded: ' + a.gate + ' bound to '
+                  'preflight ' + binding['sha256'][:12] + '… — '
+                  'it excuses BLOCKED evidence gaps only, never '
+                  'a failed check.')
         else:
             for stage, state in E.status(a.state).items():
                 print(stage + ': ' + state)

@@ -447,9 +447,53 @@ def main() -> int:
         print(f"preflight: band-fit crops PASS ({len(band_fit)} "
               f"banded shot(s), edge strips in the pack)")
 
+    # H3 receipt (v2.7, شورا trust-model decision 2026-11-25):
+    # bind what actually ran — the executed gate files' hashes,
+    # the resolved gate config (limits.json), the git state of
+    # the tree the code ran from. The seal verifies all three;
+    # a dirty tree or a changed gate file makes the receipt
+    # stale and the seal refuses it. The receipt proves
+    # execution, never correctness — the cheap gates are
+    # re-derived at seal time instead (episode_state D6).
+    receipt_tools = {}
+    for name in ("still_preflight.py", "window_gates.py",
+                 "validate_shotlist.py", "word_sync_audit.py",
+                 "build_stills_pack.py", "measure_text_block.py"):
+        p = HERE / name
+        receipt_tools[name] = (sha256_bytes(p.read_bytes())
+                               if p.is_file() else None)
+    for name in ("build_manifest.mjs", "layout.mjs"):
+        p = HERE.parent / "tools" / name if name == "build_manifest.mjs" \
+            else HERE.parent / "src" / name
+        receipt_tools[name] = (sha256_bytes(p.read_bytes())
+                               if p.is_file() else None)
+    git_commit, git_dirty = None, None
+    try:
+        git_commit = subprocess.run(
+            ["git", "-C", str(HERE), "rev-parse", "HEAD"],
+            capture_output=True, text=True, timeout=30,
+        ).stdout.strip() or None
+        porcelain = subprocess.run(
+            ["git", "-C", str(HERE), "status", "--porcelain"],
+            capture_output=True, text=True, timeout=30).stdout
+        git_dirty = bool(porcelain.strip())
+    except (OSError, subprocess.SubprocessError):
+        git_commit, git_dirty = None, None
+    limits_p = HERE.parent / "src" / "limits.json"
+    receipt = {
+        "run_id": hashlib.sha256(
+            (record_created := datetime.now(timezone.utc).isoformat())
+            .encode() + shotlist_raw).hexdigest()[:16],
+        "tools": receipt_tools,
+        "config_sha256": (sha256_bytes(limits_p.read_bytes())
+                          if limits_p.is_file() else None),
+        "git": {"commit": git_commit, "dirty": git_dirty},
+        "exit_status": "complete",
+    }
+
     record = {
         "tool": "still_preflight.py",
-        "version": "2.2",
+        "version": "2.7",
         "created": datetime.now(timezone.utc).isoformat(),
         "shotlist_sha256": sha256_bytes(shotlist_raw),
         "pool_sha256": sha256_bytes(Path(a.pool).read_bytes()),
@@ -470,6 +514,7 @@ def main() -> int:
         "asr_words_sha256": sha256_bytes(asr_raw),
         "adjudications_sha256": adjudications_sha,
         "stills": stills_provenance(Path(a.stills_dir)),
+        "receipt": receipt,
     }
     seal_record(record)
     out_p.parent.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,285 @@
+#!/usr/bin/env python3
+"""v2.7 Group H — trust-model fixture suite (H5).
+
+The suite's minimum per the شورا synthesis: known-good passes,
+known-bad fails, and one tamper case through the REAL
+orchestration path (stage_rule_errors — the function
+record_stage itself calls), not only the checker function.
+Cases:
+
+ 1. harvest-6 forged preflight records (hand-written, right
+    shape) — FAIL: no input hashes tie them to any episode.
+ 2. A legacy (pre-receipt) record properly bound to real
+    packet inputs with an intact self-hash — PASSES at the
+    binding level.
+ 3. A current record (receipt + re-derivation) built from a
+    real window_gates.compute run — PASSES.
+ 4. The same record with a stored verdict flipped AND the
+    self-hash re-sealed — FAILS by re-derivation.
+ 5. A receipt claiming a dirty tree — BLOCKED.
+ 6. A receipt whose tool hashes are stale — BLOCKED.
+ 7. A record whose declared inputs are absent from the packet
+    — BLOCKED; a loud override bound to its hash excuses the
+    BLOCKED items; the same override does NOT excuse a FAIL
+    (broken self-hash).
+ 8. Production path: stage_rule_errors over a governed entry
+    binding the forged record returns the D6 failure.
+
+Run: python3 scripts/test_trust_model.py  (exit 0 = all pass)
+"""
+import hashlib
+import json
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "TOOLCHAIN" / "SYSTEM" / "scripts"
+                       / "python"))
+sys.path.insert(0, str(ROOT / "TOOLCHAIN" / "FROZEN_FORMAT_V1"
+                       / "tools"))
+import episode_state as es  # noqa: E402
+import window_gates as wg  # noqa: E402
+
+FIXTURES = (ROOT / "TOOLCHAIN" / "FROZEN_FORMAT_V1" / "tools"
+            / "redteam_fixtures" / "harvest6" / "rt" / "d6reader")
+LIMITS = json.loads((ROOT / "TOOLCHAIN" / "FROZEN_FORMAT_V1"
+                     / "src" / "limits.json").read_text())
+
+RESULTS = []
+
+
+def case(name, cond, detail=""):
+    RESULTS.append((name, bool(cond), detail))
+    print(("PASS " if cond else "FAIL ") + name
+          + ((" — " + detail) if detail and not cond else ""))
+
+
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def seal(rec):
+    body = {k: v for k, v in rec.items() if k != "record_sha256"}
+    canon = (json.dumps(body, sort_keys=True, ensure_ascii=False,
+                        indent=2, allow_nan=False) + "\n").encode()
+    rec["record_sha256"] = sha(canon)
+    return rec
+
+
+def governed_entry(pf_name, pf_sha):
+    return {"date": "2026-11-25",
+            "sealed_on": "2026-11-25T12:00:00+00:00",
+            "preflight": {"artifact": pf_name, "sha256": pf_sha}}
+
+
+def write_packet(tmp, record, extra_files=None):
+    raw = (json.dumps(record, indent=1) + "\n").encode()
+    (tmp / "preflight.json").write_bytes(raw)
+    for name, data in (extra_files or {}).items():
+        (tmp / name).write_bytes(data)
+    return governed_entry("preflight.json", sha(raw))
+
+
+def tiny_inputs():
+    """A minimal real shotlist + manifest pair whose window
+    gates PASS (one statement shot, generous windows)."""
+    shotlist = {"fps": 30, "shots": [{
+        "shot_id": "T_01", "template": "KineticStatement",
+        "start_s": 0.0, "end_s": 8.0,
+        "props": {"mode": "words", "cues": ["c1"]},
+        "words": [{"text": "Gold", "at": 0.5},
+                  {"text": "held", "at": 1.0},
+                  {"text": "fast", "at": 1.5}],
+    }]}
+    manifest = {"shots": [{
+        "shot_id": "T_01", "template": "KineticStatement",
+        "frames": {"from": 0, "to": 240},
+        "elements": [{
+            "kind": "text", "role": "statement",
+            "id": "t1", "text": "Gold held fast",
+            "wordTimes": [{"w": "Gold", "at": 0.5},
+                          {"w": "held", "at": 1.0},
+                          {"w": "fast", "at": 1.5}],
+            "frames": {"from": 15, "to": 240},
+            "revealStart": 15, "revealEnd": 45, "holdTo": 240,
+            "wordCount": 3,
+            "geometry": {"x": 100, "y": 100, "w": 800, "h": 60,
+                         "fontSize": 40},
+            "window": {"reveal": [0.5, 1.5], "out": 8.0},
+        }],
+    }]}
+    return shotlist, manifest
+
+
+def build_current_record(tmp, dirty=False, stale_tool=False):
+    shotlist, manifest = tiny_inputs()
+    sl_raw = (json.dumps(shotlist, indent=1) + "\n").encode()
+    mf_raw = (json.dumps(manifest, indent=1) + "\n").encode()
+    (tmp / "shotlist.json").write_bytes(sl_raw)
+    (tmp / "manifest.json").write_bytes(mf_raw)
+    gates = wg.compute(shotlist, manifest, LIMITS)["window_gates"]
+    tools_dir = ROOT / "TOOLCHAIN" / "FROZEN_FORMAT_V1" / "tools"
+    src_dir = ROOT / "TOOLCHAIN" / "FROZEN_FORMAT_V1" / "src"
+    tools = {}
+    for name in es.D6_GATE_MANIFEST["receipt_tools"]:
+        p = tools_dir / name
+        if not p.is_file():
+            p = src_dir / name
+        tools[name] = sha(p.read_bytes())
+    if stale_tool:
+        tools["window_gates.py"] = "0" * 64
+    record = {
+        "tool": "still_preflight.py", "version": "2.7",
+        "shotlist_sha256": sha(sl_raw),
+        "manifest_sha256": sha(mf_raw),
+        "window_gates": gates,
+        "receipt": {
+            "run_id": "test-run",
+            "tools": tools,
+            "config_sha256": sha((src_dir / "limits.json")
+                                 .read_bytes()),
+            "git": {"commit": "x", "dirty": dirty},
+            "exit_status": "complete",
+        },
+    }
+    return seal(record)
+
+
+def main():
+    # 1. forged harvest-6 records fail
+    for name in ("pf_forged.json", "pf_allskipped.json",
+                 "pf_control_fail.json"):
+        raw = (FIXTURES / name).read_bytes()
+        entry = governed_entry(name, sha(raw))
+        errs = es._d6_machine_errors(entry, FIXTURES)
+        case("forged record refused: " + name, len(errs) > 0,
+             str(errs)[:160])
+
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        # 3. current record passes (re-derivation agrees)
+        rec = build_current_record(tmp)
+        entry = write_packet(tmp, rec)
+        errs = es._d6_machine_errors(entry, tmp)
+        case("current record passes with re-derivation",
+             errs == [], str(errs)[:200])
+
+        # 4. tampered INPUT under an honest-looking record: the
+        # manifest on disk now derives a text_hold violation
+        # the stored record does not carry (record re-pointed
+        # at the tampered file and re-sealed) — re-derivation
+        # must disagree with the stored verdict.
+        import copy
+        mf_path = tmp / "manifest.json"
+        manifest = json.loads(mf_path.read_text())
+        manifest["shots"][0]["elements"][0]["holdTo"] = 60
+        manifest["shots"][0]["elements"][0]["frames"]["to"] = 60
+        mf_raw2 = (json.dumps(manifest, indent=1) + "\n").encode()
+        mf_path.write_bytes(mf_raw2)
+        rec2 = copy.deepcopy(rec)
+        rec2["manifest_sha256"] = sha(mf_raw2)
+        seal(rec2)
+        entry2 = write_packet(tmp, rec2)
+        errs2 = es._d6_machine_errors(entry2, tmp)
+        case("tampered verdict caught by re-derivation",
+             any("re-derivation disagrees" in e
+                 or "different violation set" in e for e in errs2),
+             str(errs2)[:240])
+
+        # 5. dirty receipt blocked
+        rec3 = build_current_record(tmp, dirty=True)
+        entry3 = write_packet(tmp, rec3)
+        errs3 = es._d6_machine_errors(entry3, tmp)
+        case("dirty-tree receipt BLOCKED",
+             any("dirty" in e for e in errs3), str(errs3)[:160])
+
+        # 6. stale tool hash blocked
+        rec4 = build_current_record(tmp, stale_tool=True)
+        entry4 = write_packet(tmp, rec4)
+        errs4 = es._d6_machine_errors(entry4, tmp)
+        case("stale gate code BLOCKED",
+             any("gate code changed" in e for e in errs4),
+             str(errs4)[:160])
+
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        # 2. legacy record, properly bound, passes at binding
+        # level; 7. missing inputs BLOCKED + override semantics
+        shotlist, manifest = tiny_inputs()
+        sl_raw = (json.dumps(shotlist, indent=1) + "\n").encode()
+        mf_raw = (json.dumps(manifest, indent=1) + "\n").encode()
+        gates = wg.compute(shotlist, manifest,
+                           LIMITS)["window_gates"]
+        legacy = seal({
+            "tool": "still_preflight.py", "version": "2.2",
+            "shotlist_sha256": sha(sl_raw),
+            "manifest_sha256": sha(mf_raw),
+            "window_gates": gates})
+        (tmp / "shotlist.json").write_bytes(sl_raw)
+        (tmp / "manifest.json").write_bytes(mf_raw)
+        entry = write_packet(tmp, legacy)
+        errs = es._d6_machine_errors(entry, tmp)
+        case("legacy bound record passes (binding level)",
+             errs == [], str(errs)[:200])
+
+        # inputs removed -> BLOCKED
+        (tmp / "manifest.json").unlink()
+        errs = es._d6_machine_errors(entry, tmp)
+        case("missing declared input BLOCKED",
+             any("BLOCKED" in e for e in errs), str(errs)[:160])
+        # loud override excuses the BLOCKED gap
+        binding_sha = entry["preflight"]["sha256"]
+        (tmp / "overrides.json").write_text(json.dumps(
+            {"overrides": [{
+                "gate": "D6", "preflight_sha256": binding_sha,
+                "reason": "inputs archived off-packet for this "
+                          "fixture", "by": "test",
+                "date": "2026-11-25"}]}))
+        errs = es._d6_machine_errors(entry, tmp)
+        case("loud override excuses BLOCKED gap", errs == [],
+             str(errs)[:200])
+        # the same override cannot excuse a FAIL (broken
+        # self-hash)
+        raw = (tmp / "preflight.json").read_bytes()
+        bad = json.loads(raw)
+        bad["window_gates"]["text_hold"]["min_margin_s"] = 99.0
+        (tmp / "preflight.json").write_text(
+            json.dumps(bad, indent=1) + "\n")
+        entry_bad = governed_entry(
+            "preflight.json",
+            sha((tmp / "preflight.json").read_bytes()))
+        # rebind the override to the edited record's hash too —
+        # even a perfectly bound override must not flip a FAIL
+        (tmp / "overrides.json").write_text(json.dumps(
+            {"overrides": [{
+                "gate": "D6",
+                "preflight_sha256": entry_bad["preflight"]["sha256"],
+                "reason": "trying to excuse a tamper",
+                "by": "test", "date": "2026-11-25"}]}))
+        errs = es._d6_machine_errors(entry_bad, tmp)
+        case("override cannot excuse a FAIL (self-hash)",
+             any("record_sha256 does not verify" in e
+                 for e in errs), str(errs)[:200])
+
+        # 8. production path: stage_rule_errors (the function
+        # record_stage calls) surfaces the forged-record failure
+        raw = (FIXTURES / "pf_forged.json").read_bytes()
+        (tmp / "forged.json").write_bytes(raw)
+        entry8 = governed_entry("forged.json", sha(raw))
+        entry8["attestations"] = []
+        errs = es.stage_rule_errors(
+            {"stage_rules": es.RULES_MARKER}, "scene_sample",
+            entry8, base=tmp)
+        case("production path (stage_rule_errors) refuses the "
+             "forged record",
+             any("D6" in e for e in errs), str(errs)[:200])
+
+    failed = [n for n, ok, _ in RESULTS if not ok]
+    print(f"\n{len(RESULTS) - len(failed)}/{len(RESULTS)} "
+          "trust-model cases pass")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
