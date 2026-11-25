@@ -38,14 +38,24 @@ CREDIT = "Gazette of the United States · Public domain"
 
 
 def doc_props(move=None):
+    # v2.9 fixture correction (harvest-7 audit-5 B-F3): with a
+    # crop set, layout reads band coordinates in the CROP
+    # VIEW's coordinates (src/layout.mjs, iteration -04 note).
+    # This fixture previously carried the band in full-image
+    # coordinates next to a crop that did not even contain the
+    # text block — it passed only because the v2.7 validator
+    # ignored the crop (the B-F3 defect itself). The crop now
+    # contains the text block and the band is its crop-view
+    # rect: (0.1087, 0.4075)-(0.8913, 0.5925) full-image.
     props = {
         "docAspect": 0.632,
-        "band": {"x0": 0.1087, "y0": 0.4075, "x1": 0.8913, "y1": 0.5925},
+        "band": {"x0": 0.1172, "y0": 0.26875,
+                 "x1": 0.9613, "y1": 0.73125},
         "bandWindow": {"out": 5.8, "reveal": [1.2, 2.6]},
         "caption": {"text": "THE ACT OF MARCH 15, 1837",
                     "reveal": [0.4, 1.0], "out": 5.8},
         "focus": {"x0": 0.06, "y0": 0.34, "x1": 0.94, "y1": 0.66},
-        "crop": {"x0": 0.0, "y0": 0.0, "x1": 0.9272, "y1": 0.3647},
+        "crop": {"x0": 0.0, "y0": 0.30, "x1": 0.9272, "y1": 0.70},
     }
     if move is not None:
         props["camera_move"] = move
@@ -80,8 +90,17 @@ def main() -> int:
         assets.mkdir()
         pool_assets = {}
         for i in (1, 2, 3):
-            Image.new("RGB", (632, 1000), (90, 80, 70)).save(
-                assets / f"page-{i}.jpg")
+            # v2.9: the page carries drawn text lines inside
+            # the text_block — a solid-colour stand-in is not
+            # a measurement of anything (B-F2 ink check).
+            from PIL import ImageDraw
+            img = Image.new("RGB", (632, 1000), (90, 80, 70))
+            dr = ImageDraw.Draw(img)
+            for row in range(6):
+                y = 420 + row * 28
+                dr.line([(80, y), (550, y)], fill=(20, 18, 16),
+                        width=7)
+            img.save(assets / f"page-{i}.jpg")
             pool_assets[f"page-{i}"] = {
                 "file": f"page-{i}.jpg", "verdict": "PASS",
                 "audit_verdict": "PASS",
