@@ -877,10 +877,13 @@ def _strip_num_and(forms):
 def _variants(tok: str):
     """All spoken-form variants of a token: the audit's own
     expansions, the hyphen-split expansion ('forty-four' ->
-    [forty, four]), ordinal forms for digit tokens ('13' also
-    speaks 'thirteenth'), and the money reading of a currency
+    [forty, four]), and the money reading of a currency
     decimal ('$42.22' -> 'forty two dollars and twenty two
-    cents', the form the narration actually speaks)."""
+    cents', the form the narration actually speaks). An
+    ordinal reading belongs only to an ordinal-marked token:
+    '13th' expands to 'thirteenth' inside the audit's own
+    expand_atom, while a bare digit takes cardinal readings
+    only."""
     out = list(_wsa.expand_variants(tok))
     core = tok.strip(_EDGE_MARKS).rstrip(".,;:!?")
     if "-" in core:
@@ -888,16 +891,17 @@ def _variants(tok: str):
         cat = [f for p in parts for f in _wsa.expand_variants(p)[0]]
         if cat not in out:
             out.append(cat)
-    if core.isdigit():
-        # v2.9 (harvest-7 audit-5 A-F1): the ordinal form is
-        # ONE spoken phrase ("one thousand three hundredth");
-        # appending each of its words as a separate one-word
-        # variant let a digit token align with ANY single word
-        # of its own expansion — locked "1300" matched shown
-        # "three", locked "1792" matched "seven" or "second".
-        of = _wsa._ordinal_forms(int(core))
-        if of and of not in out:
-            out.append(of)
+    # v2.9 residual (post-round-2, coordinator battery re-run):
+    # NO ordinal variant for a bare digit. Round 2 (harvest-7
+    # audit-5 A-F1) made the ordinal form ONE spoken phrase
+    # instead of one-word fragments, but a bare digit still
+    # aligned with the ordinal word — locked "the 13 banks"
+    # passed shown "the thirteenth banks". Cardinal and
+    # ordinal are different values (scope item 2: numbers
+    # compare by value), so the equivalence holds only where
+    # the token itself is ordinal-marked ('13th' <->
+    # 'thirteenth', via expand_atom) or both sides carry the
+    # same ordinal word.
     m = _re.match(r"^([$£€])(\d+)\.(\d{2})$", core)
     if m:
         unit = {"$": "dollars", "£": "pounds", "€": "euros"}[m.group(1)]

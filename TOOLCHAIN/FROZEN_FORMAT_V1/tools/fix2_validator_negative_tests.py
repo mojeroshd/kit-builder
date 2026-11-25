@@ -23,8 +23,11 @@ Cases:
                  f5b docAspect "6" (string) FAILS by name.
   item 2 (A-F1)  fidelity numbers compare by value: the
                  a3_battery NUM mismatches fail; value-equal
-                 forms (1300 vs "one thousand three hundred",
-                 13 vs "thirteenth") still pass.
+                 forms (1300 vs "one thousand three hundred")
+                 still pass. Post-round-2 residual: a bare
+                 digit takes cardinal readings only — 13 vs
+                 "thirteenth" FAILS both directions; "13th"
+                 vs "thirteenth" still passes.
   item 3 (F1/A-F2) the chiastic opposite clause fails the
                  anchor check; a quote dropping its sentence's
                  negation fails; the divergence message quotes
@@ -190,6 +193,10 @@ NUM_FAILS = [
     ("On March 22, he wrote.", "On March second, he wrote."),
     ("Twenty banks held the gold.", "21 banks held the gold."),
     ("One hundred bars were moved.", "101 bars were moved."),
+    # post-round-2 residual: cardinal != ordinal — a bare
+    # digit must not align with an ordinal word, either way.
+    ("the 13 banks", "the thirteenth banks"),
+    ("the thirteenth banks", "the 13 banks"),
 ]
 for locked, shown in NUM_FAILS:
     items, _ = fidelity([stmt_shot(shown)], cue(locked))
@@ -199,9 +206,14 @@ for locked, shown in NUM_FAILS:
 NUM_PASSES = [
     ("one thousand three hundred brokers signed",
      "1300 brokers signed"),
-    ("the 13 banks", "the thirteenth banks"),
     ("three hundred men marched", "300 men marched"),
     ("In 1792, it fell.", "In seventeen ninety-two, it fell."),
+    # cardinal readings of a bare digit, and the ordinal
+    # equivalence where the digit itself is ordinal-marked.
+    ("the 13 banks", "the thirteen banks"),
+    ("the thirteen banks", "the 13 banks"),
+    ("the 13th bank", "the thirteenth bank"),
+    ("the thirteenth bank", "the 13th bank"),
 ]
 for locked, shown in NUM_PASSES:
     items, _ = fidelity([stmt_shot(shown)], cue(locked))
