@@ -651,6 +651,24 @@ def pair_shot(shot, asr_words, variants=frozenset()):
                 if onset < de and (atom_end or 0) > ds:
                     pending_unit = (onset, atom_end, u)
                     break
+    # Split-form carry flush (v2.9, harvest-7 audit-3 #7 /
+    # audit-5 D-3): a display token that consumed only the
+    # HEAD of a spoken form ("bank" against "bankers",
+    # "could" against "couldn't") leaves the remainder in
+    # `carry` for the next token — but when the shot ENDS
+    # there is no next token, and the unconsumed remainder
+    # was never reported: the terminal-prefix shape passed.
+    # The leftover scan below cannot see it (the form itself
+    # was consumed). A remainder whose atom ends inside the
+    # shot is speech the display truncated.
+    if carry is not None:
+        _rem, _astart, _aend = carry[0], carry[1], carry[2]
+        if _aend <= shot["end"] + 0.05:
+            problems.append(
+                f"spoken form not fully shown: the display "
+                f"ends mid-word — the remainder {_rem!r} of "
+                f"the form ending at {_aend:.2f}s is never "
+                f"shown (v2.9, harvest-7 audit-3 #7)")
     # Full consumption (harvest-5 F5, harvest-6 RT-02): every
     # spoken form that STARTS inside this shot must have been
     # consumed by a display token. Forms starting within the
@@ -745,9 +763,21 @@ def apply_timing_corrections(asr_words, corrections):
     exactly) and corrected atoms take their start-sorted
     positions — the two operations E9's record documents."""
     words = [dict(w) for w in asr_words]
-    touched = set()
+    # v2.9 (harvest-7 audit-3 #13): validate EVERY correction
+    # against the RAW atoms first, then apply. The v2.7 loop
+    # validated each "old" value against the already-mutated
+    # atom, so a chained second correction (1.0 -> 1.5 ->
+    # 1.9) validated against the first correction's output;
+    # and nothing rejected two corrections for one atom.
+    seen_idx = set()
     for c in corrections:
         i = c["index"]
+        if i in seen_idx:
+            raise ValueError(
+                f"duplicate correction for atom {i} — one atom "
+                f"takes one correction, validated against the "
+                f"raw atom (v2.9, harvest-7 audit-3 #13)")
+        seen_idx.add(i)
         if not (0 <= i < len(words)):
             raise ValueError(f"correction index {i} out of range")
         atom = words[i]
@@ -758,6 +788,10 @@ def apply_timing_corrections(asr_words, corrections):
             raise ValueError(
                 f"correction for atom {i} {c['word']!r} does not "
                 f"match the raw atom {atom!r}")
+    touched = set()
+    for c in corrections:
+        i = c["index"]
+        atom = words[i]
         atom["start"] = c["new_start"]
         if "new_end" in c:
             atom["end"] = c["new_end"]
@@ -799,6 +833,19 @@ def audit(shotlist, asr_words, early_tol, late_tol, variants=frozenset()):
     for p in check_asr_stamps(asr_words):
         violations.append(f"ASR stamps: {p}")
     shots = sorted(shotlist["shots"], key=lambda s: s["start"])
+    # Item 18 pre-scan (v2.9): how many statements of each
+    # mode the DATA holds, counted independently of the
+    # audit branches below (see the liveness guard at the
+    # end of this function).
+    groups_seen = 0
+    words_seen = 0
+    for _s in shots:
+        _st = (_s.get("props") or {}).get("statement") or {}
+        if _s.get("template") == "KineticStatement":
+            if _st.get("groups") and not _st.get("words"):
+                groups_seen += 1
+            if _st.get("words"):
+                words_seen += 1
     for shot in shots:
         st = (shot["props"] or {}).get("statement") or {}
         if shot["template"] == "KineticStatement" and st.get("groups") \
@@ -940,6 +987,29 @@ def audit(shotlist, asr_words, early_tol, late_tol, variants=frozenset()):
                 f"{shot['shot_id']}: last element out at {last_out:.2f}s extends "
                 f"{last_out - first_next:.2f}s past the next shot's first spoken "
                 f"word at {first_next:.2f}s (stale element)")
+    # Checker-liveness guard (v2.9, item 18; audit-5 D-2):
+    # the seen counts come from a pre-scan of the raw data,
+    # independent of the branches above. If a mode's branch
+    # ran for fewer shots than the data holds, the audit
+    # silently checked nothing for the rest — that is a
+    # checker failure, reported as a violation, never a
+    # silent success (the RT-01 groups-mode shape).
+    stats["groups_mode_seen"] = groups_seen
+    stats["words_mode_seen"] = words_seen
+    if groups_seen > stats["groups_mode_shots"]:
+        violations.append(
+            f"word-sync checker failure: {groups_seen} "
+            f"groups-mode statement(s) in the data but only "
+            f"{stats['groups_mode_shots']} audited — a mode "
+            f"that checks nothing must not report success "
+            f"(v2.9, item 18)")
+    if words_seen > stats["words_mode_shots"]:
+        violations.append(
+            f"word-sync checker failure: {words_seen} "
+            f"words-mode statement(s) in the data but only "
+            f"{stats['words_mode_shots']} audited — a mode "
+            f"that checks nothing must not report success "
+            f"(v2.9, item 18)")
     return violations, stats
 
 
