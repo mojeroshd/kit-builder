@@ -1,0 +1,13 @@
+{
+ "assets": {
+  "gaz-0414-p1": {
+   "file": "gaz-0414-p1.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed page 402 of the Gazette of the United States, issue of Saturday, April 14, 1792. Texture under the chart; no specific printed claim is drawn from it.",
+   "narration_line": "Across everything it bought \u2014 sixes near par, the threes and deferreds far below it \u2014 the average came to about seventy-five cents on the dollar of face value, paid in gold and silver.",
+   "credit": "Gazette of the United States \u2014 April 14, 1792",
+   "content_class": "document"
+  }
+ }
+}

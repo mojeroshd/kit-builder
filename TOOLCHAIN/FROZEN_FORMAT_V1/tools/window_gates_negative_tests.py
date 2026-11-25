@@ -81,6 +81,88 @@ def main() -> int:
     manifest = json.loads((src / "manifest.json").read_text())
     limits = json.loads(LIMITS.read_text())
 
+    # ---- text_hold window binding (v2.6 red-team A3) ---------
+    # Two props in one shot carry the SAME text at different
+    # windows; the manifest elements carry no role the props
+    # claim, so identity cannot bind them — each must be judged
+    # against the STRICTEST window. v2.5 bound both to the FIRST
+    # text match (the long window) and PASSed a real D6 violation.
+    def th(props, elements):
+        mshots = [{"shot_id": "SX_01", "elements": elements}]
+        sshots = {"SX_01": {"shot_id": "SX_01", "template": "DocPage",
+                            "duration_s": 6.0, "props": props}}
+        return window_gates.gate_text_hold(mshots, sshots, limits, 30)
+
+    def tel(eid, text, role=None):
+        e = {"id": eid, "kind": "text", "text": text,
+             "frames": {"from": 0, "to": 180}}
+        if role:
+            e["role"] = role
+        return e
+
+    # ---- word definition (v2.6 red-team G5) ------------------
+    # A standalone dash is punctuation, not a word: the label
+    # "WALL STREET — THE BROKERS' GROUND" is 5 documented words
+    # (needs 2.00 s); its 2.20 s hold is valid. v2.5 counted
+    # whitespace tokens (6 -> 2.40 s) and false-FAILed it.
+    expect("G5 word_count uses the documented definition "
+           "(dash/bullet/slash tokens are not words)",
+           window_gates.word_count("WALL STREET — THE BROKERS' GROUND") == 5
+           and window_gates.word_count("a / b — c") == 3
+           and window_gates.word_count("$10.2B and 1,832") == 3,
+           str(window_gates.word_count("WALL STREET — THE BROKERS' GROUND")))
+    dash = th({"label": {"text": "WALL STREET — THE BROKERS' GROUND",
+                         "reveal": [0.0, 1.0], "out": 3.2}},
+              [tel("SX_01:value-label",
+                   "WALL STREET — THE BROKERS' GROUND", "value-label")])
+    expect("G5 dash label with a valid 2.20 s hold PASSes "
+           "text_hold", dash["status"] == "pass",
+           json.dumps(dash)[:300])
+
+    dup = th({"caption_long": {"text": "Panic", "reveal": [0.0, 0.5],
+                               "out": 5.0},
+              "caption_short": {"text": "Panic", "reveal": [0.0, 0.5],
+                                "out": 0.6}},
+             [tel("SX_01:cap-A", "Panic"), tel("SX_01:cap-B", "Panic")])
+    expect("BAD (A3) duplicate-text shot: short-hold element is "
+           "judged against the strictest window -> text_hold FAILs",
+           dup["status"] == "fail" and dup["checked"] == 2
+           and len(dup["violations"]) == 2,
+           json.dumps(dup)[:300])
+
+    ctl = th({"caption_short": {"text": "Panic", "reveal": [0.0, 0.5],
+                                "out": 0.6}},
+             [tel("SX_01:cap-B", "Panic")])
+    expect("BAD (A3) single short caption control still FAILs",
+           ctl["status"] == "fail" and len(ctl["violations"]) == 1,
+           json.dumps(ctl)[:300])
+
+    legit = th({"caption_long": {"text": "Panic", "reveal": [0.0, 0.5],
+                                 "out": 5.0},
+                "caption_short": {"text": "Panic", "reveal": [0.0, 0.5],
+                                  "out": 4.0}},
+               [tel("SX_01:cap-A", "Panic"), tel("SX_01:cap-B", "Panic")])
+    expect("GOOD (A3) duplicate text with both holds sufficient "
+           "PASSes", legit["status"] == "pass" and legit["checked"] == 2,
+           json.dumps(legit)[:300])
+
+    # Identity binding: the same text on props.caption (short,
+    # violating) and props.label (long) — the caption element
+    # binds to its OWN window by role and fails; the value-label
+    # element binds to the label window and passes. Strictest-for-
+    # all would fail both; first-match would pass both.
+    ident = th({"caption": {"text": "1792", "reveal": [0.0, 0.5],
+                            "out": 0.6},
+                "label": {"text": "1792", "reveal": [0.0, 0.5],
+                          "out": 5.0}},
+               [tel("SX_01:caption", "1792", "caption"),
+                tel("SX_01:value-label", "1792", "value-label")])
+    expect("BAD (A3) identity binding: caption element fails on "
+           "its own short window, value-label passes on its own",
+           ident["status"] == "fail" and len(ident["violations"]) == 1
+           and ident["violations"][0]["element"] == "SX_01:caption",
+           json.dumps(ident)[:300])
+
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
 

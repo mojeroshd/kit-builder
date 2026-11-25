@@ -1,0 +1,61 @@
+{
+ "episode": "repro",
+ "fps": 30,
+ "shots": [
+  {
+   "shot_id": "E8_47",
+   "start": 0,
+   "end": 9.867,
+   "duration_s": 9.867,
+   "narration": {
+    "cue_id": "B9_S3"
+   },
+   "template": "AreaCompare",
+   "props": {
+    "chart": {
+     "before": {
+      "label": "FACE VALUE",
+      "value": 100,
+      "valueText": "$100"
+     },
+     "after": {
+      "label": "PAID IN SPECIE",
+      "value": 75,
+      "valueText": "$75"
+     },
+     "reveal": [
+      0.04,
+      0.9
+     ],
+     "out": 9.867
+    },
+    "caption": {
+     "text": "ALL THREE ISSUES",
+     "reveal": [
+      0.55,
+      0.8
+     ],
+     "out": 9.867
+    },
+    "source": "Report of the Commissioners of the Sinking Fund, Nov. 17, 1792",
+    "title": {
+     "text": "SEVENTY-FIVE CENTS ON THE DOLLAR",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 9.867
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0414-p1",
+   "asset": {
+    "file": "gaz-0414-p1.jpg"
+   }
+  }
+ ]
+}

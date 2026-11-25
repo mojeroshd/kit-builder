@@ -36,7 +36,10 @@ Classification: a shot's pool entry resolves via asset_id ->
 pool entry, falling back to the shot's asset.file matched
 against the pool entries' files. A resolved entry's
 content_class decides, with the template breaking the
-document tie (DocPage = subject) and naming maps.
+document tie (DocPage = subject) and naming maps. When a shot
+resolves by asset_id and also records its own asset.file, the
+two files must agree — a mismatch is a hard data failure
+(v2.6, red-team F2), never a silent reclassification.
 
 PEOPLE prose test: the SAME test as workstream F's
 is_photo_subject in tools/validate_shotlist.py — a photograph
@@ -92,10 +95,31 @@ def _pool_assets(pool):
 
 def _resolve(shot, assets, by_file):
     """The shot's pool entry: asset_id first, then the shot's
-    recorded asset.file matched against pool files."""
+    recorded asset.file matched against pool files.
+
+    IDENTITY CHECK (v2.6, red-team F2): when the shot resolves
+    by asset_id AND names its own asset.file, the two must
+    agree. Before v2.6 the entry's file was never compared, so
+    a text-page file wearing a photograph's asset_id classified
+    as OBJECTS_PLACES — the D15 flat-backing cap was defeated
+    by relabelling alone (fixture: text_flat_pct 50.0 -> 0.0).
+    A mismatch is a hard data failure naming the shot, never a
+    silent reclassification."""
     aid = shot.get("asset_id")
     if isinstance(aid, str) and aid in assets:
-        return assets[aid]
+        entry = assets[aid]
+        asset = shot.get("asset")
+        shot_file = asset.get("file") if isinstance(asset, dict) \
+            else None
+        if shot_file is not None and entry.get("file") != shot_file:
+            raise ValueError(
+                f"asset identity mismatch on shot "
+                f"{shot.get('shot_id')}: asset_id {aid!r} resolves "
+                f"to pool file {entry.get('file')!r} but the shot "
+                f"records asset.file {shot_file!r} — the pool "
+                f"entry and the shot disagree about which file "
+                f"the shot shows; refusing to classify")
+        return entry
     asset = shot.get("asset")
     if isinstance(asset, dict):
         entry = by_file.get(asset.get("file"))
@@ -170,7 +194,11 @@ def main() -> int:
     args = ap.parse_args()
     shotlist = json.loads(Path(args.shotlist).read_text(encoding="utf-8"))
     pool = json.loads(Path(args.pool).read_text(encoding="utf-8"))
-    record = compute_mix(shotlist, pool)
+    try:
+        record = compute_mix(shotlist, pool)
+    except ValueError as exc:
+        print(f"asset_mix FAIL: {exc}", file=sys.stderr)
+        return 1
     text = json.dumps(record, indent=1) + "\n"
     if args.out:
         Path(args.out).write_text(text, encoding="utf-8")

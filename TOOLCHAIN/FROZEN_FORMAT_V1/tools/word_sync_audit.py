@@ -88,6 +88,18 @@ TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy",
 
 
 def num_words(n: int) -> list[str]:
+    """Spoken word forms for a non-negative integer, the full
+    realistic narration range (units through billions).
+
+    v2.6 (red-team A1): the v2.5 form returned [str(n)] for
+    n >= 10000, so a correctly-timed display token like "$12,500"
+    expanded to the bogus single form "12500" against ASR's
+    "twelve thousand five hundred" — a false FAIL that also
+    desynced the pairing cursor for every later token in the
+    statement. The recursion is now uniform: each scale
+    (thousand / million / billion) spells its multiplier with
+    the same function, so the expansion matches the spoken forms
+    at any magnitude a money-history narration can reach."""
     if n < 20:
         return [ONES[n]]
     if n < 100:
@@ -97,15 +109,25 @@ def num_words(n: int) -> list[str]:
         h, r = divmod(n, 100)
         out = [ONES[h], "hundred"]
         return out + (num_words(r) if r else [])
-    if n < 10000:
-        th, r = divmod(n, 1000)
-        out = num_words(th) + ["thousand"]
-        return out + (num_words(r) if r else [])
-    return [str(n)]
+    for scale, name in ((10 ** 9, "billion"), (10 ** 6, "million"),
+                        (10 ** 3, "thousand")):
+        if n >= scale:
+            q, r = divmod(n, scale)
+            out = num_words(q) + [name]
+            return out + (num_words(r) if r else [])
+    raise AssertionError(f"num_words: unhandled {n}")
 
 
 def norm(s: str) -> str:
-    return re.sub(r"[^a-z0-9]", "", s.lower())
+    """Token identity form. v2.6 (red-team A2): the apostrophe is
+    SIGNIFICANT — the v2.5 form stripped it, so "We'll" and "Well"
+    (and "it's"/"its", "they're"/"their") normalised to the same
+    string and a script typo paired clean against different
+    speech. Curly apostrophes fold to straight ones first (a
+    representation difference between the two pipelines, not an
+    identity difference — the L393 symmetry rule)."""
+    s = s.lower().replace("’", "'").replace("‘", "'")
+    return re.sub(r"[^a-z0-9']", "", s)
 
 
 def expand_atom(word: str) -> list[str]:

@@ -1,0 +1,13 @@
+{
+ "assets": {
+  "gaz-0331-p0": {
+   "file": "gaz-0331-p0.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "First page (p. 385) of the Gazette of the United States, issue of Saturday, March 31, 1792: masthead and Fenno imprint; the issue prints Treasury funding tables. Texture under the chart; no specific printed claim is drawn from it.",
+   "narration_line": "By January 31, it had made two point seven million dollars in loans, against just two point two million in notes and deposits.",
+   "credit": "Gazette of the United States \u2014 March 31, 1792",
+   "content_class": "document"
+  }
+ }
+}

@@ -163,6 +163,47 @@ def main() -> int:
                wm["text_flat_pct"] > 90.0,
                f"flat={wm['text_flat_pct']}")
 
+        # ---- F2 (v2.6): asset_id must not override the file --
+        # The red team's fixture: a text-page file under a
+        # NumberCard. Control (asset_id = the doc entry): flat
+        # backing 50%. Bypass (asset_id = a PHOTO entry, same
+        # shot file): before v2.6 this classified OBJECTS_PLACES
+        # and text_flat_pct fell to 0.0 — D15 defeated by
+        # relabelling. Now it is a hard data failure.
+        f2_shots = {"shots": [
+            shot(f"D{i}", "NumberCard", 10, "doc-a", "doc-a.jpg")
+            for i in range(5)]
+            + [shot(f"G{i}", "EndCard", 10) for i in range(5)]}
+        cm = asset_mix.compute_mix(f2_shots, pool)["asset_mix"]
+        expect("F2 control: doc file + doc asset_id computes "
+               "text_flat_pct 50.0",
+               cm["text_flat_pct"] == 50.0, json.dumps(cm)[:200])
+        bypass = {"shots": [
+            shot(f"D{i}", "NumberCard", 10, "place-a", "doc-a.jpg")
+            for i in range(5)]
+            + [shot(f"G{i}", "EndCard", 10) for i in range(5)]}
+        err = None
+        try:
+            asset_mix.compute_mix(bypass, pool)
+        except ValueError as exc:
+            err = str(exc)
+        expect("F2 bypass: doc file wearing a photo's asset_id "
+               "is a hard failure naming the shot, never a "
+               "silent OBJECTS_PLACES reclassification",
+               err is not None and "D0" in err
+               and "place-a" in err and "doc-a.jpg" in err,
+               f"err={err}")
+        (td / "f2-shotlist.json").write_text(json.dumps(bypass))
+        (td / "f2-pool.json").write_text(json.dumps(pool))
+        r = run([sys.executable, CLI,
+                 "--shotlist", td / "f2-shotlist.json",
+                 "--pool", td / "f2-pool.json"])
+        expect("F2 bypass: the CLI exits 1 with the mismatch "
+               "on stderr",
+               r.returncode == 1 and "asset identity mismatch"
+               in r.stderr,
+               f"rc={r.returncode} stderr={r.stderr[-200:]}")
+
         # ---- asset.file fallback ------------------------------
         by_file = {"shots": [
             shot("F1", "KineticStatement", 10, file="doc-a.jpg")]}

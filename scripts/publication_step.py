@@ -11,6 +11,24 @@ _TIMESTAMP = re.compile(r'^(\d{2}):(\d{2}):(\d{2}),(\d{3})$')
 # stream must equal the locked narration) are exactly as strict as before.
 TIMING_TOLERANCE_MS = 333
 
+# Reading-speed floor for cues (v2.6, red-team B1): before this,
+# validate_srt checked the word stream and cue overlap but never
+# a cue's duration against its text — an entire episode dumped
+# into one 100 ms cue passed. The floor's shape is the D6 rule
+# (duration >= max(min_hold_s, words / rate)); the RATE is
+# calibrated for captions, not copied from D6's silent-reading
+# 2.5 wps: a caption is read against speech, the narration itself
+# is spoken at ~2.7 wps, and across the delivered E7-E9 corpus
+# (303 cues) the fastest real cue runs 5.36 wps — a literal
+# 2.5 wps floor fails roughly two-thirds of all delivered cues.
+# The ceiling below (6 wps, ~2.2x the fastest delivered cue)
+# binds only degeneracy: cues no viewer could read. The 1.2 s
+# absolute floor IS D6's min_hold_s, and a shortfall under the
+# standing timing tolerance is noted, not failed (owner decision
+# 2026-11-18, same as cue overlap above).
+CAPTION_MAX_WORDS_PER_SECOND = 6.0
+CAPTION_MIN_CUE_MS = 1200
+
 def _timestamp(value):
     match = _TIMESTAMP.fullmatch(value)
     if not match:
@@ -48,8 +66,19 @@ def validate_srt(data, narration, notes=None):
                 notes.append(f'cue {expected}: start is {overlap_ms} ms before the previous cue end; accepted under the {TIMING_TOLERANCE_MS} ms timing tolerance (owner decision 2026-11-18), no correction applied')
         if end <= start:
             raise ValueError('SRT cue end must follow start')
+        cue_words = ' '.join(lines[2:]).split()
+        need_ms = max(CAPTION_MIN_CUE_MS,
+                      len(cue_words) * 1000 / CAPTION_MAX_WORDS_PER_SECOND)
+        shortfall_ms = need_ms - (end - start)
+        if shortfall_ms >= TIMING_TOLERANCE_MS:
+            raise ValueError(
+                f'SRT cue {expected}: reading-speed violation — '
+                f'{len(cue_words)} words in {(end - start) / 1000:.2f}s '
+                f'needs {need_ms / 1000:.2f}s (a cue viewers cannot read)')
+        if shortfall_ms > 0 and notes is not None:
+            notes.append(f'cue {expected}: displays {shortfall_ms:.0f} ms under its reading-time floor; accepted under the {TIMING_TOLERANCE_MS} ms timing tolerance (owner decision 2026-11-18), no correction applied')
         previous_end = end
-        words.extend(' '.join(lines[2:]).split())
+        words.extend(cue_words)
     if words != narration.split():
         raise ValueError('SRT text differs from locked narration')
     return len(blocks)

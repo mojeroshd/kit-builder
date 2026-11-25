@@ -2227,3 +2227,179 @@ controls are BYTE-IDENTICAL: G-EndCard and G-QuoteCard,
 whose faces (Playfair, EB Garamond italic/700) were already
 measured from their true files — the signature that the
 change touches only what the defect touched.
+
+## Library v2.6 — the red-team fix build (2026-11-24)
+
+Six findings from the external red-team program (read-only
+agents attacking the gates with synthetic edge-case data;
+program record runtime/red-team/PROGRAM.md), every one
+independently confirmed against v2.5 by code trace before the
+build (verification log
+runtime/red-team/verify-20261124/verification-log.md). One
+commit per finding; every red-team fixture is now a regression
+test in the repo suites. Library version 2.5 → 2.6
+(`src/limits.json`). NO template, src, asset or golden change:
+the diff is tools/ and scripts/ only, so all 22 goldens stand.
+E9 ships UNCOUNTED on v2.6; the stability count restarts at
+E10 (see the v2.6 stability record).
+
+- **A1 — word_sync_audit number spelling.** `num_words()`
+  returned the raw digit string for n ≥ 10000, so a correctly
+  timed "$12,500" display false-failed and desynced the
+  pairing cursor. Numbers now spell by uniform scale recursion
+  (thousand/million/billion) in every display form the frozen
+  format produces. The "$12,500" fixture passes; a wrong
+  number ("$13,500") still fails.
+- **A2 — apostrophe is token identity.** `norm()` deleted
+  apostrophes, so "We'll" ≡ "Well" and "it's" ≡ "its" paired.
+  Apostrophes (curly folded to straight) are now significant;
+  the adjudicated-variant path is unchanged. Both collision
+  directions fail in the suite.
+- **A3 — window_gates text_hold binds by identity.** Elements
+  matched windows by text string (first match), so a
+  duplicate-text prop bound to a LONGER window and passed.
+  Binding is now by identity (the layout's textWindow call
+  sites record which element each window belongs to); when
+  identity cannot be established the STRICTEST (shortest-hold)
+  matching window judges — never the first. The two-"Panic"
+  fixture fails; a legit duplicate with both holds sufficient
+  passes.
+- **A4 — check_render plate-lead checks the union.**
+  `lead_checked` skipped a plate's id-paired kids once any kid
+  was geometrically contained, so a late element outside the
+  bbox passed check_render while window_gates failed the same
+  files. The lead gate now checks every kid in contained ∪
+  id-paired, with window_gates' pairing rule; the two tools
+  cannot disagree. The 6.5 s fixture fails in both tools;
+  E8_09's sealed manifest still fails on E8_09 alone; E9's
+  manifest passes.
+- **B1 — caption reading-speed floor.** `validate_srt()`
+  checked words and overlap only; a whole episode in one
+  100 ms cue passed. Each cue must now satisfy duration ≥
+  max(1.2 s, words ÷ CAPTION_MAX_WORDS_PER_SECOND), with the
+  repo's 333 ms tolerance convention (shortfall inside it is a
+  note, not a failure). CALIBRATION, recorded honestly: the
+  floor's rate is 6.0 words/s, NOT D6's 2.5 — D6 governs
+  on-screen text the viewer reads while it holds; captions are
+  paced by the narration itself (~2.7 wps), and the delivered
+  corpus (303 cues, E7+E8+E9) runs median 2.73 wps, max 5.36.
+  A 2.5 floor would fail 58/85 E8 cues and 69/108 E9 cues —
+  the brief's own "real episode passes" regression. 6.0 is
+  ≈2.2× the fastest delivered cue: it catches pathological
+  packing (the one-cue fixture) and nothing real. All three
+  delivered SRTs pass the fixed gate.
+- **B2 — adjudication pre-registration is git-PROVEN.** A
+  register fabricated after a FAIL (free-text recorded_on,
+  the FAIL's own hash) turned the run ADJUDICATED —
+  pass-equivalent at the full-render join. An entry now
+  applies only when git history proves it: the register is
+  tracked and clean as run; the entry's introducing commit
+  agrees with recorded_on under the seal convention; and that
+  commit does not postdate the artifact (manifest: the commit
+  introducing its current content, the entry may share it;
+  segment: the hash's first citation in the packet's records
+  outside the register). The red team's fabrication sequence
+  fails closed uncommitted AND committed. E9 verdict:
+  ADJ-E9-D11 and ADJ-E9-D40 VALIDATE (register + scene record
+  committed together, 2026-11-24). Known residual: a
+  fabricator who re-commits the artifact itself together with
+  a fabricated register in one commit is indistinguishable
+  from the legitimate ride-along — and breaks the
+  episode-state hash chain independently (see DECISIONS).
+
+### v2.6 scope additions — harvests 2–4 (same build, 2026-11-24)
+
+Three further red-team reports landed while the build was
+open; all findings were confirmed by execution before fixing
+(verification logs runtime/red-team/verify2/3/4-20261124/)
+and landed as separate commits on the same branch. No
+template or golden change in any of them (the F1 metrics
+re-bake ADDS glyphs only — every existing value identical).
+
+- **F1/F4 — section J fails closed on unmeasurable glyphs.**
+  §J silently skipped any element whose first/last glyph was
+  missing from the face's ink table (™ • † ‡ ′ ″ ‰ − were
+  absent from all five faces), so a clipped line ending in ™
+  passed uncounted. The tables now bake the punctuation the
+  production fonts carry (14 additions per Garamond face, 12
+  per Playfair), and an element is judged only when EVERY
+  glyph of its text has metrics in its face; anything else
+  is an UNJUDGEABLE failure line. Glyphs the fonts genuinely
+  lack (‡ ‰) and Greek in the Playfair faces (zero Greek
+  metrics; Garamond carries them) fail closed by design —
+  the same rule layout's measureText already enforced.
+- **F2 — asset_mix verifies identity.** `_resolve` trusted
+  asset_id over the shot's actual file: a text-page file
+  wearing a photograph's id classified OBJECTS_PLACES and
+  text_flat_pct fell 50.0 → 0.0 (D15 defeated by
+  relabelling). A pool-entry/shot file mismatch is now a
+  hard data failure naming the shot. E9's packet still
+  computes 39.233% (46/46 agree); E8's sealed mix unchanged.
+- **F3 — golden_diff local gate.** The verdict was
+  whole-frame % only; a removed 600×9 highlight bar (0.260%)
+  passed. Candidate local signals were measured against the
+  real v2.4→v2.5 re-registration pairs first: tile %,
+  window density and blur footprint all rank the DESIGNED
+  pairs worse than the bar and cannot separate them. The
+  separating signal is structural — the largest CONNECTED
+  COMPONENT of changed pixels and its solidity: the bar is
+  one solid 5,400 px component (solidity 1.00); designed
+  shifts form hollow edge components (worst 3,833 px at
+  0.62, none above 0.85). The gate fails at ≥ 4,500 px AND
+  ≥ 0.90 solidity; zero of the 22 real pairs trip it.
+- **C4 — waiver scoping never depends on the environment.**
+  `_waiver_errors` skipped ALL record/stage scoping whenever
+  EPISODE_STATE_EXCEPTIONS_REGISTER was set (even to the
+  real register) or no record path was passed: W1 validated
+  for e9 at any stage. Scoping now depends only on the row,
+  the record path and the stage; the override selects which
+  register file is read, never whether scoping runs; a
+  claim checked without a record path fails closed. The
+  fixture registers name their fixture records by their
+  true relative paths (the fix is on the fixture side, as
+  it should be). The companion C3 item (silent
+  _git_seal_errors skips) was NOT changed: its contract
+  returns blocking errors only and the skips are documented
+  design for exported/uncommitted packets; see DECISIONS.
+- **G1/G2 — the validator sees what the builder sees.**
+  The validator PASSed empty/missing required text on six
+  shapes the builder then rejected; check_window now
+  carries textWindow's presence rule under the same labels,
+  the attribution is checked, and the EndCard + PhotoCard
+  sublines are bound to their hold checks (an EndCard
+  subline needing 4.40 s on a 2.80 s hold passed before).
+  In layout, QuoteCard's length read no longer precedes
+  textWindow, so a missing quote text is the NAMED
+  violation, not a JS TypeError.
+- **G3/G4 — formatter binding + counter sanity in the
+  validator.** src/format.mjs's value↔valueText binding is
+  ported to Python and applied by structural walk (a chart
+  declaring 2.7 and drawing "$2.8M" passed before); a
+  counting value whose text carries no number is rejected
+  with the builder's message. Validator output on E8's and
+  E9's full shotlists is byte-identical to v2.5's.
+- **G5 — one word definition.** window_gates counted
+  whitespace tokens (a standalone "—" was a "word"); it now
+  uses the documented token-with-a-letter-or-digit rule,
+  identical to the validator and layout. E9_50's recorded
+  text_hold violation was this bug's artifact; the
+  corrected gate passes E9's packet outright.
+- **G6 — no raw tracebacks.** The validator names missing
+  timing fields in a structural pre-check, guards its text
+  reads by type, and wraps the run so any unexpected
+  data-shape error is one structured "malformed input"
+  violation, exit 1.
+- **G7 — the E8_47 retro-break, root-caused and kept
+  closed.** The sealed E8 shotlist fails the v2.5+ builder
+  at E8_47's chart caption. Archaeology: the
+  credit-avoidance caption zone and the fit check are
+  byte-identical at the v2.2 bump (E8's build era); the
+  ONLY change is the v2.5 metrics correction — E8_47's
+  62-char credit re-measures +31.64 px wider, shrinking the
+  caption zone 276.38 → 213.1 (the error's maxWidth to the
+  pixel), and the caption at its 24 px floor measures
+  217.17. The sealed caption width (249.17) is reproduced
+  exactly by the v2.2-era metrics. The zone is correct, the
+  check is right, fail-closed stays, NO legacy tolerance
+  was added; sealed E8 stands as published. The fuzz suite
+  pins the builder's verdict so it cannot loosen silently.

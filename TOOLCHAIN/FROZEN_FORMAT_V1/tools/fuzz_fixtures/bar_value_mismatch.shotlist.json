@@ -1,0 +1,55 @@
+{
+ "episode": "repro",
+ "fps": 30,
+ "shots": [
+  {
+   "shot_id": "E8_22",
+   "start": 0,
+   "end": 7.367,
+   "duration_s": 7.367,
+   "narration": {
+    "cue_id": "B5_S2"
+   },
+   "template": "BarChart",
+   "props": {
+    "chart": {
+     "bars": [
+      {
+       "label": "LOANS MADE",
+       "value": 2.7,
+       "valueText": "$2.8M"
+      },
+      {
+       "label": "NOTES+DEPOSITS",
+       "value": 2.2,
+       "valueText": "$2.2M"
+      }
+     ],
+     "reveal": [
+      0.04,
+      0.9
+     ],
+     "out": 7.367
+    },
+    "source": "Cowen, Sylla & Wright, Business History Review (2009)",
+    "title": {
+     "text": "THE NATIONAL BANK BY JANUARY 31",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 7.367
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gaz-0331-p0",
+   "asset": {
+    "file": "gaz-0331-p0.jpg"
+   }
+  }
+ ]
+}

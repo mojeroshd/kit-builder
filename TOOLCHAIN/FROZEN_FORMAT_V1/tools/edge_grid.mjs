@@ -142,7 +142,7 @@ add('KineticStatement', 'max-words', 'statement at max_words (40 words of realis
 add('KineticStatement', 'one-word', 'a one-word statement', (p) => { p.statement = { text: 'GOLD.', words: [{ text: 'GOLD.', at: 0.3 }], out: 5.8 }; });
 add('EndCard', 'base', 'golden base, unmutated', () => {});
 add('EndCard', 'title-max', 'card title at max_chars in spaced widest glyphs (wraps over its two lines)', (p) => { p.card.title = wspaced(L('EndCard').title_max_chars); });
-add('EndCard', 'subline-max', 'card subline at max_chars in spaced widest glyphs — single-line field, width-bound envelope: expect a clean fail-closed layout rejection', (p) => { p.card.subline = wspaced(L('EndCard').subline_max_chars); }, 1.6, 'reject-clean');
+add('EndCard', 'subline-max', 'card subline at max_chars in spaced widest glyphs — single-line field, width-bound envelope: expect a clean fail-closed layout rejection (dur 8.0 like the PhotoCard sibling: since v2.6/G2 the validator binds the subline hold too — 5.20s required — so the shot runs long enough to isolate the WIDTH envelope this case tests; re-based 2026-11-24 in the v2.6 build, same treatment as EG-WaterfallChart-steps-max in v2.5)', (p) => { p.card.subline = wspaced(L('EndCard').subline_max_chars); p.card.out = 7.8; }, 1.6, 'reject-clean', 8.0);
 add('EndCard', 'subline-prose', 'card subline at max_chars in widest realistic prose (passes)', (p) => { p.card.subline = wprose(L('EndCard').subline_max_chars); });
 
 // --- charts: counts at min and max ---

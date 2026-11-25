@@ -7,7 +7,7 @@ pub = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(pub)
 
 class SubtitleTests(unittest.TestCase):
-    good = '1\n00:00:00,000 --> 00:00:01,250\nSilver rose\n\n2\n00:00:01,250 --> 00:00:02,000\nthen fell.\n'
+    good = '1\n00:00:00,000 --> 00:00:01,250\nSilver rose\n\n2\n00:00:01,250 --> 00:00:02,500\nthen fell.\n'
     def test_green(self):
         self.assertEqual(2, pub.validate_srt(self.good.encode(), 'Silver rose then fell.'))
     def test_changed_word(self):
@@ -43,6 +43,34 @@ class SubtitleTests(unittest.TestCase):
     def test_invalid_utf8(self):
         with self.assertRaisesRegex(ValueError, 'UTF-8'):
             pub.validate_srt(b'\xff', 'anything')
+    def test_one_cue_episode_dump_rejected(self):
+        # Red-team B1 fixture (v2.6): the whole narration in a
+        # single 100 ms cue passed every pre-fix check.
+        narration = ('This is a test narration with several words in it '
+                     'describing the episode for the viewer to read and '
+                     'understand clearly over time.')
+        bad = '1\n00:00:00,000 --> 00:00:00,100\n' + narration + '\n'
+        with self.assertRaisesRegex(ValueError, 'reading-speed'):
+            pub.validate_srt(bad.encode(), narration)
+    def test_real_episode_shape_passes(self):
+        # Phrase cues at delivered-episode pace (E7-E9 corpus:
+        # median 2.7 wps, fastest cue 5.4 wps, shortest 0.98 s).
+        narration = ('The treasury was empty by March, and the banks '
+                     'that had lent against the old debt were failing '
+                     'in silence.')
+        srt = ('1\n00:00:00,000 --> 00:00:02,200\nThe treasury was empty by March,\n\n'
+               '2\n00:00:02,200 --> 00:00:06,100\nand the banks that had lent against the old debt\n\n'
+               '3\n00:00:06,100 --> 00:00:08,300\nwere failing in silence.\n')
+        self.assertEqual(3, pub.validate_srt(srt.encode(), narration))
+    def test_marginal_shortfall_within_tolerance_noted(self):
+        # 2 words in 1.10 s: 100 ms under the 1.2 s floor — inside
+        # the standing 333 ms timing tolerance, so a note, no fail.
+        notes = []
+        srt = ('1\n00:00:00,000 --> 00:00:01,100\nSilver rose\n\n'
+               '2\n00:00:01,100 --> 00:00:02,350\nthen fell.\n')
+        self.assertEqual(2, pub.validate_srt(srt.encode(), 'Silver rose then fell.', notes))
+        self.assertEqual(1, len(notes))
+        self.assertIn('reading-time floor', notes[0])
 
 class ClaimTests(unittest.TestCase):
     def test_supported(self):

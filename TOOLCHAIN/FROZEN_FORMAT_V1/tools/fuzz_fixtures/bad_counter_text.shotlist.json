@@ -1,0 +1,44 @@
+{
+ "episode": "repro",
+ "fps": 30,
+ "shots": [
+  {
+   "shot_id": "E8_09",
+   "start": 0,
+   "end": 9.733,
+   "duration_s": 9.733,
+   "narration": {
+    "cue_id": "B3_S2"
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "no number",
+     "count": true,
+     "reveal": [
+      3.92,
+      6.0
+     ],
+     "out": 9.733
+    },
+    "label": {
+     "text": "OF WAR DEBT, CONVERTED INTO NEW BONDS",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 9.733
+    },
+    "focal": {
+     "x": 0.55,
+     "y": 0.45
+    }
+   },
+   "asset_id": "high-street",
+   "asset": {
+    "file": "high-street.jpg"
+   },
+   "credit": "High Street, Philadelphia \u2014 Birch's Views, 1800 (Library of Congress)"
+  }
+ ]
+}

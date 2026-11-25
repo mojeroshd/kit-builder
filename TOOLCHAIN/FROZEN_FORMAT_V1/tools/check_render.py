@@ -91,6 +91,15 @@ Two layers, both fail-closed:
      the render-level catch for the clipped-line class: it reads
      the rendered pixels against the source text, so it fires
      whatever the measurement chain believed.
+     FAIL-CLOSED COVERAGE (v2.6, red-team F1/F4): an element is
+     judged only when every glyph of its text has metrics in
+     its face (the ink tables now bake the punctuation the
+     production fonts carry — ™ • † ′ ″ − and kin). An element
+     touching a glyph the pinned fonts do not carry (‡ ‰, or
+     Greek in a Playfair face, whose metrics hold zero Greek
+     glyphs) is UNJUDGEABLE: a failure line, exit 1 — never a
+     silent skip. Before v2.6 such elements vanished from the
+     count and a clipped line ending in ™ passed.
   A additions (format v2.0): the banded-landing test — a banded
      DocPage's band end rect, reconstructed with the renderer's
      exact formula, must sit fully inside the frame's safe
@@ -124,7 +133,15 @@ recorded_on}: a failing line whose check_id, artifact hash and
 episode match an entry recorded on or before the run date reports as
 ADJUDICATED — visible in the report, counted separately, never as
 PASS, and it does not fail the run. An entry bound to a different
-artifact does not apply (fail closed, with a loud note). check_id
+artifact does not apply (fail closed, with a loud note).
+PRE-REGISTRATION IS PROVEN, NOT ASSERTED (v2.6, red-team B2): the
+register must be a git-committed file, clean as run; the entry's
+introducing commit must agree with recorded_on under the seal
+convention; and that commit must not postdate the artifact it
+excuses (for a segment artifact: nor the artifact hash's first
+citation in the packet's own records). A register fabricated after
+a FAIL — uncommitted, or committed afterwards — does not apply,
+however it is dated. See adjudication_proof(). check_id
 format: "<section>:<shot_id>:<metric>", e.g. "I:E8_52:map_visibility"
 or "A:E8_09:plate_lead" — derived from the failure line's own
 section, shot and metric (see derive_check_id). --outcomes-out FILE
@@ -268,6 +285,178 @@ def overlap(a, b):
     x = max(0.0, min(a["x"] + a["w"], b["x"] + b["w"]) - max(a["x"], b["x"]))
     y = max(0.0, min(a["y"] + a["h"], b["y"] + b["h"]) - max(a["y"], b["y"]))
     return x * y
+
+
+# ---- adjudication pre-registration proof (v2.6, red-team B2) ----
+# Before v2.6 an adjudication applied when check_id, episode and
+# artifact hash matched and the entry's free-text recorded_on was
+# not after the run date: a register fabricated AFTER seeing a
+# FAIL — dated "today", bound to the hash the FAIL itself
+# reported — turned the run ADJUDICATED (exit 0), and
+# render_chunks treats ADJUDICATED as non-blocking at the
+# full-render join. Pre-registration is now PROVEN from git
+# history, the repo's own seal pattern (episode_state.py's
+# _git_seal_errors: the ledger is the clock):
+#   1. the register file must be tracked by git and CLEAN against
+#      HEAD exactly as run (an uncommitted or edited register
+#      proves nothing);
+#   2. the entry must appear in the register's git history
+#      (pickaxe on its id, else its artifact hash); the OLDEST
+#      introducing commit is its registration moment, and
+#      recorded_on must agree with that commit under the seal
+#      convention (the recorded day measured from its end, 24 h
+#      tolerance, never before the recorded day's start);
+#   3. the entry's commit must not postdate the artifact it
+#      excuses: for a manifest artifact, the commit that
+#      introduced the manifest's current content (the entry may
+#      share that commit — the register rides with the artifact's
+#      first record, as E9's does — or precede it); for a segment
+#      artifact (a git-external video), the first commit OUTSIDE
+#      the register that cites the artifact's hash in the
+#      register's packet directory (the episode's own records).
+# Any missing link fails closed: the entry does not apply and the
+# line stays FAIL, with a loud note. Known residual, recorded in
+# docs/DECISIONS.md: a fabricator who re-commits the artifact
+# itself together with a fabricated register in ONE commit is
+# indistinguishable from the legitimate ride-along — but doing so
+# rewrites a sealed packet's history, which the episode-state
+# hash chain detects independently.
+
+def _git_out(cwd, *argv):
+    try:
+        r = subprocess.run(["git", "-C", str(cwd), *argv],
+                           capture_output=True, text=True, timeout=120)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return r.stdout if r.returncode == 0 else None
+
+
+def _parse_commit_time(raw):
+    try:
+        t = datetime.datetime.fromisoformat(raw.strip())
+    except ValueError:
+        return None
+    if t.tzinfo is None:
+        t = t.replace(tzinfo=datetime.timezone.utc)
+    return t
+
+
+def _pickaxe_oldest(repo_top, scope_args, marker):
+    """(commit_hash, commit_time) of the OLDEST commit whose diff
+    under scope_args changes the marker's occurrence count."""
+    out = _git_out(repo_top, "log", "--format=%H %cI", "-S", marker,
+                   "--", *scope_args)
+    if not out:
+        return None
+    best = None
+    for line in out.splitlines():
+        parts = line.split(" ", 1)
+        if len(parts) != 2:
+            continue
+        t = _parse_commit_time(parts[1])
+        if t is None:
+            continue
+        if best is None or t < best[1]:
+            best = (parts[0], t)
+    return best
+
+
+def _committed_clean(path):
+    """(repo_top, relpath) when path is tracked and clean against
+    HEAD exactly as it stands, else (None, why)."""
+    top = _git_out(path.parent, "rev-parse", "--show-toplevel")
+    if top is None:
+        return None, "not inside a git work tree"
+    top = Path(top.strip())
+    rel = Path(path).resolve().relative_to(top.resolve()).as_posix()
+    status = _git_out(top, "status", "--porcelain", "--", rel)
+    if status is None:
+        return None, "git status failed"
+    if status.strip():
+        return None, ("the file as run is not the committed file "
+                      "(uncommitted changes or untracked)")
+    return (top, rel), None
+
+
+def adjudication_proof(reg_path, entry, artifact_sha, manifest_path,
+                       segments_given, rec_on):
+    """(ok, why_not) — the git proof of pre-registration for one
+    candidate entry, per the rules above."""
+    committed, why = _committed_clean(Path(reg_path))
+    if committed is None:
+        return False, f"register {why}"
+    top, rel = committed
+    marker = entry.get("id") or entry.get("artifact_sha256")
+    if not marker:
+        return False, "entry carries neither an id nor an artifact hash"
+    found = _pickaxe_oldest(top, [rel], str(marker))
+    if found is None:
+        return False, ("entry is absent from the register's git "
+                       "history (never committed)")
+    entry_hash, entry_time = found
+    # recorded_on agreement, the seal convention: the recorded day
+    # measured from its END on the commit's own clock, 24 h
+    # tolerance, and never more than 24 h before its start.
+    tz = entry_time.tzinfo
+    day_end = (datetime.datetime(rec_on.year, rec_on.month, rec_on.day,
+                                 tzinfo=tz) + datetime.timedelta(hours=24))
+    if entry_time > day_end + datetime.timedelta(hours=24):
+        return False, (f"recorded_on {rec_on} disagrees with the "
+                       f"register's git history: the entry entered "
+                       f"history at {entry_time.isoformat()}, more "
+                       f"than 24 h after the recorded day")
+    if entry_time < day_end - datetime.timedelta(hours=48):
+        return False, (f"recorded_on {rec_on} disagrees with the "
+                       f"register's git history: the entry entered "
+                       f"history at {entry_time.isoformat()}, before "
+                       f"the recorded day")
+    if not segments_given:
+        # The artifact is the manifest file itself.
+        mcommitted, mwhy = _committed_clean(Path(manifest_path))
+        if mcommitted is None:
+            return False, f"artifact (manifest) {mwhy}"
+        mtop, mrel = mcommitted
+        log = _git_out(mtop, "log", "--format=%H %cI", "--", mrel)
+        art = None
+        for line in (log or "").splitlines():
+            parts = line.split(" ", 1)
+            if len(parts) != 2:
+                continue
+            blob = _git_out(mtop, "show", f"{parts[0]}:{mrel}")
+            if blob is None:
+                continue
+            if hashlib.sha256(blob.encode()).hexdigest() != artifact_sha:
+                continue
+            t = _parse_commit_time(parts[1])
+            if t is not None and (art is None or t < art[1]):
+                art = (parts[0], t)
+        if art is None:
+            return False, ("the manifest's current content is absent "
+                           "from its git history (never committed)")
+        if entry_time > art[1] and entry_hash != art[0]:
+            return False, (f"entry was committed at "
+                           f"{entry_time.isoformat()}, after the "
+                           f"artifact it excuses entered history at "
+                           f"{art[1].isoformat()} — not pre-registered")
+        return True, None
+    # Segment artifact: a git-external video; its hash must be
+    # cited by the episode's own records (any file in the
+    # register's packet directory except the register itself) no
+    # later than the entry's own commit.
+    packet_dir = Path(rel).parent.as_posix()
+    scope = [packet_dir if packet_dir != "." else ".",
+             f":(exclude){rel}"]
+    cited = _pickaxe_oldest(top, scope, artifact_sha)
+    if cited is None:
+        return False, ("the segment artifact's hash is cited "
+                       "nowhere in the packet's git history outside "
+                       "the register — pre-registration unprovable")
+    if entry_time > cited[1] and entry_hash != cited[0]:
+        return False, (f"entry was committed at "
+                       f"{entry_time.isoformat()}, after the "
+                       f"artifact's first record at "
+                       f"{cited[1].isoformat()} — not pre-registered")
+    return True, None
 
 
 def main() -> int:
@@ -531,7 +720,6 @@ def _run(args) -> int:
         gates_a = limits.get("gates") or {}
         pad_min = gates_a.get("plate_pad_min_px_at_1080", 8) * s
         pad_max = gates_a.get("plate_pad_max_px_at_1080", 32) * s
-        lead_checked = set()
         for e in els:
             if e["kind"] == "credit" and e.get("rule"):
                 r = e["rule"]
@@ -561,56 +749,11 @@ def _run(args) -> int:
                              f"R{pads[1]:.0f} T{pads[2]:.0f} B{pads[3]:.0f}px outside "
                              f"[{pad_min:.0f}, {pad_max:.0f}]px — the plate must hug "
                              f"its text (plate-hug rule, format v2.0)")
-            # PLATE-LEAD gate (root-fix build, 2026-11-23): a plate
-            # may not sit on screen empty ahead of the text it backs.
-            # The E1 defect class — nine shots whose statement plate
-            # arrived seconds before the first word — escaped the old
-            # section B because its probe sampled the element's
-            # midpoint; the visible start is a data fact, so it is
-            # gated here, at the earliest stage that can express it
-            # (shora #3 Stage A). A statement kid's onset: its own
-            # word/group times in the manifest, else the shotlist's
-            # statement timings (pre-fix manifests record neither
-            # groupTimes nor a derived window — the shotlist is the
-            # record of when the words land).
-            fps_a = env.get("fps", 30)
-            lead_frames = int(round(gates_a.get("plate_max_lead_s", 0.2) * fps_a))
-
-            def _kid_onset(kid, _shot=shot, _fps=fps_a):
-                if kid.get("role") == "statement":
-                    for key in ("wordTimes", "groupTimes"):
-                        times = kid.get(key)
-                        if times:
-                            return int(round(times[0]["at"] * _fps))
-                    st = ((_shot.get("props") or {}).get("statement") or {})
-                    for key in ("words", "groups"):
-                        times = st.get(key)
-                        if times:
-                            return int(round(times[0]["at"] * _fps))
-                return kid["frames"]["from"]
-
-            # PER-ELEMENT lead (post-E8 fix build, addendum part 2):
-            # the old form paired the plate with the MINIMUM onset
-            # of its elements, so E8_09 passed (0.13 s vs its label)
-            # while leading its number by 3.77 s. Every backed
-            # element is now checked on its own: its onset may not
-            # lag the plate's FULL-OPACITY frame
-            # (frames.from + PLATE_FADE_FRAMES; plates fade over
-            # 5 frames) by more than plate_max_lead_s. Onsets and the
-            # fade are manifest facts; section A's pixel probes
-            # cannot resolve per-element timing, so this gate is
-            # manifest-derived, not pixel-proven (module docstring).
-            full_opacity = e["frames"]["from"] + PLATE_FADE_FRAMES
-            lead_checked.add(e["id"])
-            for kid in kids:
-                onset_k = _kid_onset(kid)
-                if full_opacity < onset_k - lead_frames:
-                    F(f"{sid}: plate {e['id']} reaches full opacity at frame "
-                      f"{full_opacity} but element {kid['id']} it backs lands "
-                      f"at frame {onset_k} — the plate leads this element by "
-                      f"{(onset_k - full_opacity) / fps_a:.2f}s, over "
-                      f"plate_max_lead_s {gates_a.get('plate_max_lead_s', 0.2)} "
-                      f"(plate-lead gate, per-element; post-E8 fix build)")
+            # The PLATE-LEAD gate itself runs ONCE, in the unified
+            # pass below (early-detection block): per element over
+            # the union of contained and id-paired kids — the
+            # window_gates pairing, so the two tools cannot
+            # disagree (v2.6 red-team A4).
         # EARLY-DETECTION additions (owner-approved build, 2026-11-23;
         # docs/DECISIONS.md): two manifest checks that need no pixels.
         # (1) PLATE vs FOREIGN TEXT — a plate may cover only the text
@@ -618,14 +761,14 @@ def _run(args) -> int:
         # credit's glyphs while the two text boxes never overlapped
         # in the manifest, so the text-vs-text check above could not
         # see it: the covering element was the plate itself.
-        # (2) ORPHAN PLATE + ID-PAIRED LEAD — the hug/lead gates pair
-        # a plate with its text by geometric containment and skip a
-        # plate with no contained text, so a plate whose content the
+        # (2) ORPHAN PLATE + PLATE-LEAD — a plate whose content the
         # layout placed outside its box (or that carries nothing at
-        # all) escaped both gates. Pair by element id as well
-        # (X:value-plate backs X:value and X:value-*), fail a plate
-        # with no identifiable content, and apply the same
-        # plate_max_lead_s lead gate to the id-paired content.
+        # all) escapes a containment-only pairing. Pair by element
+        # id as well (X:value-plate backs X:value and X:value-*),
+        # fail a plate with no identifiable content, and apply the
+        # plate_max_lead_s lead gate PER ELEMENT to the union of
+        # contained and id-paired content — the one pairing, shared
+        # with tools/window_gates.py (v2.6 red-team A4).
         fps_e = env.get("fps", 30)
         lead_e = int(round(gates_a.get("plate_max_lead_s", 0.3) * fps_e))
 
@@ -660,32 +803,56 @@ def _run(args) -> int:
                              f"{t['id']} ({ov:.0f}px^2 while both are "
                              f"visible) — a plate may back only its own "
                              f"text (early-detection layer, 2026-11-23)")
-            if e["id"] in lead_checked:
-                continue
-            stem = (e["id"][:-len("-plate")]
-                    if e["id"].endswith("-plate") else e["id"])
-            id_kids = [t for t in texts
-                       if t["id"] == stem or t["id"].startswith(stem + "-")]
-            if not id_kids:
+            # PLATE-LEAD, THE ONE PASS (v2.6 red-team A4): the
+            # plate's kids are the UNION of the geometrically
+            # contained text elements and the id-paired ones —
+            # exactly tools/window_gates.py's pairing (the shared
+            # data-level contract), with the stem derived the same
+            # way (first "-plate" removed). The v2.5 form ran the
+            # contained pairing inside the hug loop and SKIPPED
+            # this id-paired pass entirely for any plate that had
+            # a contained kid, so a late id-paired element outside
+            # the bbox passed here while window_gates failed the
+            # same files. Per-element, from the plate's
+            # FULL-OPACITY frame — never the minimum onset of the
+            # group (post-E8 fix build rule, unchanged).
+            stem = (e["id"].replace("-plate", "", 1)
+                    if "-plate" in e["id"] else e["id"])
+            kids = {}
+            for t in els:
+                if t["kind"] != "text":
+                    continue
+                tb = t["bbox"]
+                contained = (
+                    tb["x"] >= pb["x"] - 1 and tb["y"] >= pb["y"] - 1
+                    and tb["x"] + tb["w"] <= pb["x"] + pb["w"] + 1
+                    and tb["y"] + tb["h"] <= pb["y"] + pb["h"] + 1)
+                paired = (t["id"] == stem
+                          or t["id"].startswith(stem + "-"))
+                if contained and paired:
+                    kids[t["id"]] = (t, "contained + id-paired")
+                elif contained:
+                    kids[t["id"]] = (t, "contained")
+                elif paired:
+                    kids[t["id"]] = (t, "id-paired")
+            if not kids:
                 F(f"{e['id']}: plate carries no identifiable "
                              f"content — no text element is contained in "
                              f"it or paired with it by id "
                              f"(early-detection layer, 2026-11-23)")
                 continue
-            # PER-ELEMENT lead, id-paired (post-E8 fix build): same
-            # per-element, full-opacity-frame rule as the containment
-            # pairing above — never the minimum onset of the group.
             full_opacity_e = e["frames"]["from"] + PLATE_FADE_FRAMES
-            for kid in id_kids:
+            for kid, origin in kids.values():
                 onset_k = _onset_of(kid)
                 if full_opacity_e < onset_k - lead_e:
                     F(f"{sid}: plate {e['id']} reaches full opacity at frame "
                       f"{full_opacity_e} but element {kid['id']} it backs "
-                      f"lands at frame {onset_k} — the plate leads this "
+                      f"({origin}) lands at frame {onset_k} — the plate "
+                      f"leads this "
                       f"element by {(onset_k - full_opacity_e) / fps_e:.2f}s, "
                       f"over plate_max_lead_s "
                       f"{gates_a.get('plate_max_lead_s', 0.3)} "
-                      f"(plate-lead gate, per-element, id-paired; "
+                      f"(plate-lead gate, per-element; "
                       f"post-E8 fix build)")
         # MAPSHOT GLUE RECORD (format v2.0, flaw F5): a path element
         # must record its points in MAP space and the map element
@@ -1348,6 +1515,7 @@ def _run(args) -> int:
         metrics_j = json.loads(
             (Path(args.limits).parent / "font-metrics.json").read_text())
         checked_j = 0
+        unjudged_j = 0
         with tempfile.TemporaryDirectory() as td:
             for seg in segments:
                 video = seg["video"]
@@ -1395,12 +1563,54 @@ def _run(args) -> int:
                             if len(cols) else 0.0
                         face = metrics_j.get(el.get("fontKey") or "")
                         text_j = el["text"]
-                        if face is None or text_j[0] not in face["ink"] \
-                                or text_j[-1] not in face["ink"]:
-                            continue  # cannot judge this element's
-                            # ink from the pinned fonts — skip it;
-                            # a completeness check must not crash
-                            # on data it does not own
+                        # Fail closed on unmeasurable text (v2.6,
+                        # red-team F1/F4): before v2.6 an element
+                        # whose first/last glyph was missing from
+                        # the face's ink table was SKIPPED silently
+                        # — a clipped line ending in ™ passed with
+                        # the element never counted. An element is
+                        # judgeable only when its face exists and
+                        # EVERY glyph of its text has metrics
+                        # (widths for all, ink bounds for the ends);
+                        # anything else is UNJUDGEABLE and fails
+                        # the run, naming the glyph. Glyphs the
+                        # production fonts genuinely lack (‡ ‰;
+                        # Greek in the Playfair faces) stay
+                        # unmeasurable by design — layout's
+                        # measureText throws on them too.
+                        unmeasurable = None
+                        if face is None:
+                            unmeasurable = (f"no metrics for font key "
+                                            f"{el.get('fontKey')!r}")
+                        else:
+                            for ch in text_j:
+                                if ch not in face["widths"]:
+                                    unmeasurable = (
+                                        f"glyph {ch!r} "
+                                        f"(U+{ord(ch):04X}) has no "
+                                        f"metrics in face "
+                                        f"{el.get('fontKey')}")
+                                    break
+                            if unmeasurable is None and (
+                                    text_j[0] not in face["ink"]
+                                    or text_j[-1] not in face["ink"]):
+                                edge = text_j[0] \
+                                    if text_j[0] not in face["ink"] \
+                                    else text_j[-1]
+                                unmeasurable = (
+                                    f"edge glyph {edge!r} "
+                                    f"(U+{ord(edge):04X}) has no ink "
+                                    f"bounds in face "
+                                    f"{el.get('fontKey')}")
+                        if unmeasurable is not None:
+                            unjudged_j += 1
+                            F(
+                                f"text completeness {el['id']}: "
+                                f"UNJUDGEABLE — {unmeasurable}; the "
+                                f"element cannot be verified against "
+                                f"the pinned fonts and is failed "
+                                f"closed, never skipped")
+                            continue
                         adv_last = face["widths"][text_j[-1]]
                         bearings = (face["ink"][text_j[0]][0]
                                     + (adv_last
@@ -1417,7 +1627,9 @@ def _run(args) -> int:
                                 f"missing from the render (clipped or "
                                 f"wrapped out of its box)")
         print(f"text completeness: {checked_j} single-line elements "
-              f"checked on rendered files")
+              f"checked on rendered files"
+              + (f"; {unjudged_j} UNJUDGEABLE (failed closed)"
+                 if unjudged_j else ""))
 
     # ---- outcome resolution (post-E8 fix build, synthesis dec. 2) ----
     # Artifact binding: with segments, the file under check for a
@@ -1441,6 +1653,7 @@ def _run(args) -> int:
         if not isinstance(entries, list):
             raise ValueError("adjudications file must be a JSON list")
     notes = []
+    proof_cache = {}
     adjudicated, unadjudicated = [], []
     for rec in fails:
         line, cid = rec["line"], rec["check_id"]
@@ -1468,6 +1681,18 @@ def _run(args) -> int:
                 notes.append(f"ADJUDICATION NOTE: entry for {cid} was recorded "
                              f"{rec_on} AFTER this run ({run_date}) — not "
                              f"pre-registered, NOT applied")
+                continue
+            proof = proof_cache.get(id(e))
+            if proof is None:
+                proof = adjudication_proof(args.adjudications, e, art,
+                                           args.manifest,
+                                           bool(segments_given), rec_on)
+                proof_cache[id(e)] = proof
+            if not proof[0]:
+                notes.append(f"ADJUDICATION NOTE: entry for {cid} "
+                             f"(recorded_on {e.get('recorded_on')}) claims "
+                             f"pre-registration but the git proof fails: "
+                             f"{proof[1]} — NOT applied, line still FAILs")
                 continue
             applied = e
             break
