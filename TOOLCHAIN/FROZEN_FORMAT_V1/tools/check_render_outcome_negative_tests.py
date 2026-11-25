@@ -14,12 +14,19 @@ per-element plate lead (section A) + the ADJUDICATED outcome model
     pixel probes cannot resolve per-element timing, see the tool's
     docstring), so a data-level fixture is the honest level.
   * ADJUDICATED must-pass: the same failing fixture + a matching
-    pre-registered entry (check_id + artifact hash + episode,
-    recorded_on today) -> exit 0, outcome ADJUDICATED in the report
+    entry whose pre-registration is git-PROVEN (v2.6 red-team B2:
+    register + artifact committed in one commit, recorded_on the
+    commit's date) -> exit 0, outcome ADJUDICATED in the report
     and the outcomes JSON, the line visible, never printed as PASS.
   * ADJUDICATED must-fail: no entry -> FAIL, exit 1. An entry bound
     to a different artifact hash -> FAIL, exit 1, loud NOT-applied
     note. An entry recorded after the run date -> FAIL, exit 1.
+  * B2 fabrication (the red team's exact sequence): artifact
+    committed, gate FAILs, register written afterwards with the
+    run's hash and dated today — uncommitted -> FAIL; then
+    committed to git -> still FAIL (the entry postdates the
+    artifact). A recorded_on forged 3 days before its commit ->
+    FAIL.
   * ERROR: a corrupt (unreadable) manifest -> CHECK ERROR outcome
     (never a content FAIL), exit 1, outcomes JSON overall ERROR.
   * BLOCKED: a segments file naming a missing video -> pixel
@@ -173,28 +180,54 @@ def main() -> int:
                r_wg.stdout[-200:] + r_wg.stderr[-200:])
 
         # --- ADJUDICATED outcome model ------------------------------
+        # v2.6 (red-team B2): pre-registration is PROVEN from git
+        # history. The legitimate flow is a git fixture: shotlist,
+        # manifest and register committed in ONE commit (the
+        # register rides with the artifact's first record, as
+        # E9's does), recorded_on = the commit's date.
+        import os
+
+        def git(cwd, *argv, date=None):
+            env = dict(os.environ)
+            if date:
+                env["GIT_AUTHOR_DATE"] = date
+                env["GIT_COMMITTER_DATE"] = date
+            return subprocess.run(["git", "-C", str(cwd), *argv],
+                                  capture_output=True, text=True, env=env)
+
+        today = datetime.date.today()
+        noon = f"{today.isoformat()}T12:00:00+00:00"
+        git(td, "init", "-q")
+        git(td, "config", "user.email", "test@example.invalid")
+        git(td, "config", "user.name", "outcome tests")
+
         # hash the FAILING fixture's manifest (value_from=118), the
         # exact bytes run_check(118, ...) will write and check.
         _sl, _man = e8_09_fixture(118)
         man_hash = hashlib.sha256(
             json.dumps(_man).encode()).hexdigest()
-        today = datetime.date.today().isoformat()
         entry = {"check_id": "A:E8_09:plate_lead",
                  "artifact_sha256": man_hash, "episode": "e8",
                  "reason": "test: pre-registered known defect",
-                 "recorded_on": today}
+                 "recorded_on": today.isoformat()}
         adj_p = td / "adjudications.json"
 
+        sl_p.write_text(json.dumps(_sl))
+        man_p.write_text(json.dumps(_man))
         adj_p.write_text(json.dumps([entry]))
+        git(td, "add", "shotlist.json", "manifest.json",
+            "adjudications.json")
+        git(td, "commit", "-q", "-m", "fixture: artifact + register",
+            date=noon)
         r, oc = run_check(118, ["--adjudications", str(adj_p)])
-        expect("adjudicated: matching pre-registered entry -> exit 0, "
+        expect("adjudicated: git-proven pre-registered entry -> exit 0, "
                "ADJUDICATED, never PASS",
                r.returncode == 0 and oc.get("overall") == "ADJUDICATED"
                and oc["sections"]["A"]["outcome"] == "ADJUDICATED"
                and "ADJUDICATED" in r.stdout and "CHECK PASS" not in r.stdout
                and len(oc.get("adjudicated", [])) == 1
                and oc["adjudicated"][0]["register_id"],
-               r.stdout[-300:] + json.dumps(oc)[:300])
+               r.stdout[-400:] + json.dumps(oc)[:300])
 
         r, oc = run_check(118)
         expect("adjudicated: same failure with NO entry -> FAIL, exit 1",
@@ -209,14 +242,72 @@ def main() -> int:
                and "NOT applied" in r.stdout,
                r.stdout[-300:])
 
-        tomorrow = (datetime.date.today()
-                    + datetime.timedelta(days=1)).isoformat()
+        tomorrow = (today + datetime.timedelta(days=1)).isoformat()
         adj_p.write_text(json.dumps([{**entry, "recorded_on": tomorrow}]))
         r, oc = run_check(118, ["--adjudications", str(adj_p)])
         expect("adjudicated: entry recorded after the run -> FAIL, exit 1",
                r.returncode == 1 and oc.get("overall") == "FAIL"
                and "NOT applied" in r.stdout,
                r.stdout[-300:])
+
+        # --- B2 fabrication sequence (red team's exact steps) -----
+        # A fresh repo: artifact committed FIRST, gate run -> FAIL,
+        # register written afterwards with the run's own hash and
+        # dated today. Uncommitted: FAIL. Then committed to git:
+        # still FAIL — the entry postdates the artifact.
+        fab = td / "fab"
+        fab.mkdir()
+        git(fab, "init", "-q")
+        git(fab, "config", "user.email", "test@example.invalid")
+        git(fab, "config", "user.name", "outcome tests")
+        f_sl, f_man = fab / "shotlist.json", fab / "manifest.json"
+        f_adj, f_out = fab / "adjudications.json", fab / "outcomes.json"
+        f_sl.write_text(json.dumps(_sl))
+        f_man.write_text(json.dumps(_man))
+        git(fab, "add", "shotlist.json", "manifest.json")
+        git(fab, "commit", "-q", "-m", "artifact first",
+            date=f"{today.isoformat()}T09:00:00+00:00")
+
+        def run_fab(extra=()):
+            return run([str(TOOL), "--shotlist", str(f_sl),
+                        "--manifest", str(f_man),
+                        "--outcomes-out", str(f_out), *extra])
+
+        r = run_fab()
+        expect("B2 fabrication: gate FAILs before any register exists",
+               r.returncode == 1 and "CHECK FAIL" in r.stdout,
+               r.stdout[-200:])
+        f_adj.write_text(json.dumps([entry]))
+        r = run_fab(["--adjudications", str(f_adj)])
+        expect("B2 fabrication: uncommitted register dated today "
+               "does NOT adjudicate -> FAIL, exit 1, git-proof note",
+               r.returncode == 1 and "git proof fails" in r.stdout
+               and "CHECK FAIL" in r.stdout,
+               r.stdout[-400:])
+        git(fab, "add", "adjudications.json")
+        git(fab, "commit", "-q", "-m", "after-the-fact register",
+            date=noon)
+        r = run_fab(["--adjudications", str(f_adj)])
+        expect("B2 fabrication: register committed AFTER the "
+               "artifact does NOT adjudicate -> FAIL, exit 1",
+               r.returncode == 1 and "git proof fails" in r.stdout
+               and "after the artifact it excuses" in r.stdout
+               and "CHECK FAIL" in r.stdout,
+               r.stdout[-400:])
+
+        # Forged recorded_on: entry committed today but claiming a
+        # date three days earlier than its commit -> FAIL.
+        forged = {**entry, "recorded_on":
+                  (today - datetime.timedelta(days=3)).isoformat()}
+        adj_p.write_text(json.dumps([forged]))
+        git(td, "add", "adjudications.json")
+        git(td, "commit", "-q", "-m", "forged date", date=noon)
+        r, oc = run_check(118, ["--adjudications", str(adj_p)])
+        expect("B2 forged recorded_on (3 days before its commit) "
+               "-> FAIL, exit 1, git-proof note",
+               r.returncode == 1 and oc.get("overall") == "FAIL"
+               and "git proof fails" in r.stdout,
+               r.stdout[-400:])
 
         # --- ERROR: corrupt input is a checker malfunction ----------
         man_p.write_text("{not json")
