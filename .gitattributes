@@ -16,4 +16,29 @@ docs/archive/** text eol=lf
 # records bind stage artifacts and evidence by SHA-256 over the
 # recorded bytes; a default Windows checkout must not rewrite
 # the ledger's line endings either.
-docs/ledger/** text eol=lf
+#
+# v2.7 (harvest-6 RT-00 incidental / brief Group E): the blanket
+# rule also marked the ledger's BINARY artifacts (stills sheets,
+# compressed packets) as text. Their blob bytes contain CRLF
+# pairs, so the text clean filter would strip bytes on a real
+# `git add` — breaking the very hashes the ledger records
+# (sheet-04.jpg: hash-object with attributes 18e950f… vs HEAD
+# blob 74e6808…) — and every E8 stills path showed as a phantom
+# modification in the main checkout. The text rule is now scoped
+# to the ledger's actual text extensions, and its binary
+# extensions are marked binary. The extension census at fix
+# time: md/json/txt/vtt/csv/srt/jsonl (text) + jpg/zst (binary).
+docs/ledger/**/*.md text eol=lf
+docs/ledger/**/*.json text eol=lf
+docs/ledger/**/*.txt text eol=lf
+docs/ledger/**/*.vtt text eol=lf
+docs/ledger/**/*.csv text eol=lf
+docs/ledger/**/*.srt text eol=lf
+docs/ledger/**/*.jsonl text eol=lf
+docs/ledger/**/*.jpg binary
+docs/ledger/**/*.jpeg binary
+docs/ledger/**/*.png binary
+docs/ledger/**/*.zst binary
+docs/ledger/**/*.mp4 binary
+docs/ledger/**/*.wav binary
+docs/ledger/**/*.mp3 binary
