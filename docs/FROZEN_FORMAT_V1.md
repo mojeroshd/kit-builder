@@ -2699,3 +2699,115 @@ fixture-first; lessons L413–L418.
   PASS (incl. the five new fix2 suites), consolidated
   55/55, episode_state 142 OK, publication 44 OK,
   gemini_qc 35 OK, trust model 27/27.
+
+## Library v2.10 — fix round 3: harvest-8, the face-overlap root fix, and the lab findings (2026-11-25)
+
+Third consolidated fix round on v2.9 (base 5a3457d, branch
+task/v210-fix3): the four coordinator-verified harvest-8
+findings (ML.ai's audit of v2.9), the owner-ordered
+face-overlap root fix, the E6 cross-fade class question,
+and the lab episode's twelve findings (friction
+#245–#256). No limit VALUE changed (only the version
+string); the golden manifests built from
+goldens/golden-props.json are BYTE-IDENTICAL between the
+v2.9 and v2.10 layout engines. The stability transition:
+v2.9's count closed at zero counted episodes; the count
+starts at E10 under v2.10 (see the v2.10 stability
+record). Each fix landed fixture-first.
+
+- **Word-sync (A1, D5, D6, D7).** The terminal-carry
+  remainder check no longer depends on the ASR atom's
+  padded end sitting near the shot end — the flush keys on
+  the atom's START (ML.ai's repro: 'bank' vs atom
+  'bankers' ending 6.2 s in a 6 s shot was silent; ending
+  5.9 it fired). expand_atom gains the spelled-decade
+  family ('1970s' -> 'seventies'; 1900s/2000s special) and
+  the British conjunction variant ('seven hundred and
+  two' — the canonical expansion omitted 'and', so the
+  spoken form could never pair). The full-consumption
+  boundary exemption is measured from the earlier of the
+  shot's cue end and its frame-quantized end (LAB_007's
+  0.003 s miss; the E9 back-test added the cap: a cue
+  shared across a split — E9_49/E9_50 share E9_104 — ends
+  after the first shot, and the uncapped reference
+  flagged the successor's quote as omitted speech; the
+  differential on sealed E9 data is now identical to
+  v2.9, 7 = 7).
+- **Gemini QC diff (A2, A3).** Digit decimals normalize
+  against their spoken form ('3.5' == '3 point 5' — the
+  digit-headed number run now consumes a following
+  'point' + fraction digits, mirroring the word-headed
+  branch), and the 's-contraction family expands (it's ->
+  it is, that's, there's, here's, what's, who's, he's,
+  she's, let's). Possessives do NOT expand ('Nixon's' vs
+  'Nixon is' still flags). test_gemini_qc 35 -> 42.
+- **Validator provenance is loud (A4).** A band-fit check
+  that cannot run — no --assets-dir, no pool, a block
+  with no source_sha256, an unreadable asset — records an
+  INCOMPLETE, printed as its own section ('this run is
+  not a PASS') with a non-zero exit, never a silent skip
+  and never a violation (the E8 canonical count is
+  unaffected: 160, identical to v2.9). Two frozen
+  fixtures that encoded the old skip were corrected to
+  carry real provenance (the L418 pattern).
+- **Face overlap (B, owner-ordered).** New preflight
+  layer: YuNet (vendored, offline) over the placed key
+  stills; a subject face >= 15% covered by the union of a
+  shot's plates fails the preflight. E9_32's frame fails
+  at 27.8%; depictions on objects take the recorded
+  adjudication path; the detector being unavailable fails
+  closed. Design + seal wiring (era-keyed at record stamp
+  >= 2.10): docs/DECISIONS.md, 2026-11-25 fix round 3.
+- **E6 cross-fade class (C): proven impossible.** Successive
+  statement groups accumulate into disjoint plate slots
+  with a common end frame; the exact shapes (the lab's
+  S17/S2 verbatim + a split statement) are pinned by
+  tools/fix3_crossfade_negative_tests.py. No code change.
+- **Quotes at text lock (D1).** STAGE_RULES X7 +
+  the quotes_plan evidence binding + _quote_plan_errors:
+  a planned QuoteCard that is not a contiguous passage
+  of the narration (or drops its sentence's negation)
+  fails at text lock, not at scene stage.
+- **Charts (D2, D4).** DualLineChart: unplaceable series
+  names DEFER to the joint stagger instead of throwing
+  in-loop (the same-value-at-the-minimum chart — the
+  lab's exact failing configuration — now builds at both
+  resolutions, both declaration orders); point markers
+  are placement obstacles everywhere, with a final
+  clearance assertion (the lab's S14 shipped a callout
+  over a marker). Differential sweep (600 random
+  configs): v2.9 built 528 with 131 clearance violations;
+  v2.10 builds 595 with ZERO, gains 71, and loses exactly
+  4 — each proven to ship a marker overlap under v2.9.
+- **Layout at both resolutions (D3).** still_preflight
+  also builds the manifest at 960x540 and binds
+  manifest_540p_sha256; the record format stamps '2.10'.
+- **Measurer (D8, D9).** measure_text_block (TOOL_ID
+  2.10): a same-column continuation across a narrow empty
+  channel rejoins the block (the SEC footnote's x1
+  0.5799 -> 0.7945, pixel-proven 0.7941; the p.118 item
+  0.6697 -> 0.7648 exactly), recorded as
+  extent_corrected; a block sliced by the caller's
+  --region is marked partial (own-edge test) and the
+  validator refuses partial blocks, by flag or by
+  re-derivation from pre-2.10 records.
+- **Pipeline (D10, D11, D12).** episode_state CLI gains
+  --tts-journal (the voice seal's documented path);
+  samples packages carry gates/samples-record.json and
+  the Actions join accepts either record kind; the two
+  first-party ledger CSV writers are LF-only, with a
+  guard suite and a RUNBOOK convention for packet
+  authors.
+- **Back-tests.** E8 canonical validator: 160 violations,
+  identical to v2.9, no incompletes. E9: band-fit lines on
+  injected measured blocks byte-identical to the v2.9
+  record (E9_11 0.057/0.056/0.047/0.110; E9_40
+  0.026/0.104); D6/D15 on E9's sealed entry return [];
+  the word-sync differential on sealed E9 data is
+  identical (7 = 7). End-to-end: the 2.10 preflight
+  completes on the lab's real inputs, all nine layers
+  PASS. Full battery at the bump: all 35 tools negative
+  suites PASS (28 pre-existing + 7 new fix3 suites),
+  consolidated v27 55/55, all 14 scripts suites OK
+  (episode_state 153, gemini_qc 42, trust model 31/31),
+  test_rules_docs 12 OK.

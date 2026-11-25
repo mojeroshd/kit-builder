@@ -193,7 +193,7 @@
       "value_max_chars": 10
     }
   },
-  "version": "2.9",
+  "version": "2.10",
   "gates": {
     "first_reveal_max_offset_s": 0.5,
     "count_min_window_s": 1.2,
