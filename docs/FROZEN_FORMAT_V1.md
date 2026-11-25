@@ -2577,3 +2577,125 @@ fixture-first; lessons L409–L412.
   PASS (incl. the new harvest7 suite), consolidated
   v27_negative_tests 55/55, episode_state 138 OK,
   publication 44 OK, gemini_qc 24 OK, trust model 18/18.
+
+## Library v2.9 — fix round 2: the harvest-7 audits #2–#5 consolidated scope (2026-11-25)
+
+Second post-audit fix round on v2.8 (base e8d1e99, branch
+task/v29-fix2): all 22 items of the consolidated scope
+(runtime/red-team/fix-round-2-scope.md) — every confirmed
+finding from harvest-7 audits #2, #3, #4 and #5, each
+independently reproduced by the coordinator before the
+round opened. No limit VALUE changed (only the version
+string), no template changed; all 23 golden layouts
+byte-identical pre/post (the DualLineChart stagger fix
+included). E9 still ships UNCOUNTED; the v2.8 stability
+count closed at zero and the count starts at E10 under
+v2.9 (see the v2.9 stability record). Each fix landed
+fixture-first; lessons L413–L418.
+
+- **Band fit judges one coordinate space (B-F3, Critical).**
+  With props.crop set, layout reads band coordinates in
+  the crop view's coordinates (its own iteration -04
+  note); the validator compared them against the
+  full-image text_block directly, so the CORRECT band
+  failed and a wrong band passed and rendered as a strip
+  over the text. check_band_fit now converts the band to
+  full-image space via props.crop. The auditors' f3a
+  (correct crop-space band) passes and f3b (full-image
+  band on a cropped page) fails. Margins are capped at
+  half a line pitch when the block records one (B-F1: a
+  0.02-of-page margin is 40 px — wider than a line), the
+  block must cover real ink in the bound asset and its
+  recorded source hash must match it (B-F2), and
+  docAspect is type-checked and compared to the real
+  page (B-F5). measure_text_block: despeckle, scan-frame
+  removal, widow-line re-inclusion, line pitch + source
+  provenance in the output, region-edge ink reported
+  (B-F4/B-F6, audit-3 #10). One repo fixture
+  (fixbuild_adjacency) had itself encoded the old
+  full-image convention next to a crop that did not
+  contain its text block; it is corrected to the layout's
+  convention.
+- **Fidelity compares values and positions (audit-2 F1,
+  audit-3 #5/#6, audit-5 A-F1/A-F4/A-F5).** Number
+  variants are whole readings (1300 ≡ "one thousand
+  three hundred", never fragments); a passage must align
+  at the position its own cues imply; a quote may not
+  drop its sentence's negation; a cue without "text"
+  fails closed; --narration binds every cue's text to
+  the sealed narration in order; divergence messages
+  quote the shot's OWN cue (F10). Word-sync: the
+  split-form carry is flushed at stream end (terminal
+  prefixes no longer pass), timing corrections validate
+  against the raw atoms with duplicates refused, and a
+  liveness guard fails the checker itself when a mode
+  was seen but not audited.
+- **The seal reads what the record claims (audit-3
+  #2/#3/#4, audit-4 F2/F7/F8).** Every required window
+  gate's PASS is enforced (band_draw joins the manifest);
+  receipt-era layers verdicts and exit_status are read;
+  BLOCKED items carry reason keys and a loud override
+  excuses ONLY the keys its row names in "excuses" (a
+  row without excuses excuses nothing); re-derivation
+  runs despite BLOCKED, and agreement compares violation
+  kinds and the text_hold margin, not just shot ids.
+  D15 re-derives the asset mix from the bound shotlist
+  + pool (audit-2 F2/F3); asset_mix.py and
+  narration_assembly.py join the receipt tools. The
+  exceptions-register env override requires a test
+  sentinel, and the seal diff records the register's
+  path + hash, the asset_override shots, and claims
+  re-derivation only when it can actually have run
+  (audit-5 C-F5/C-F6/C-F7: git-seal path resolved
+  absolute, date-only seals cross-checked, triage
+  containment, duplicate JSON keys refused).
+- **QC and proofing stop failing both ways (audit-4
+  F3/F4/F5/F6, audit-5 G1–G3).** gemini_qc: money and
+  decimal tokens parse whole, scale words fold on both
+  sides, can't/won't/shan't expand correctly, currency
+  and ambiguous-reading tripwires added, malformed
+  findings are INCOMPLETE (never a silent PASS), unknown
+  severities are refused, windowed runs report PARTIAL.
+  proof_narration runs on a vendored dictionary (fails
+  closed without one), honours "had had"/"that that",
+  knows the double-l British forms, and is WIRED into
+  the text_lock gate for entries from 2026-11-26
+  (audit-3 #12 — sealed entries are not retro-failed).
+- **Production wiring (audit-4, item 20).** A1's
+  narration-bound assembly is a still_preflight layer:
+  every statement's words/groups are diffed against a
+  fresh assembly in narration order (groups-mode
+  assembly added to narration_assembly), and the
+  band-fit layer content-checks its edge strips instead
+  of PASSing merely-saved files (F9).
+- **Pinning (audit-5 D-2/D-4/D-5, item 18).** The
+  harvest-5 verdict table runs at production tolerances
+  (0.05/0.20); the previously orphan fixture directories
+  (harvest-5 F1–F3/F17–F22/F27, harvest-6 f1/f4/f5/f7,
+  rt/b*, the SRT boundary files) are loaded by
+  tools/fix2_pinning_negative_tests.py at violation-kind
+  level, with six of the auditors' 48 mutations as
+  spot-checks that must lose their pinned verdicts. The
+  asset-binding threshold is absolute 2 shared content
+  words for episode data (the min() relaxation survives
+  only for pools marked synthetic); validate_srt names
+  an extra-words SRT instead of dying with IndexError.
+- **DualLineChart stagger (audit-3 #11).** The
+  name-vs-name stagger is a joint candidate search over
+  both names with the callouts and the sibling as
+  obstacles — a name can no longer land on the other
+  series' final callout (the 53.88 px overlap case), and
+  unplaceable names fail closed like every other name.
+- **Back-tests.** Validator on sealed E9 data: band-fit
+  lines byte-identical to v2.7/v2.8 on identical
+  injections (E9_11 fails at 0.057/0.056/0.047/0.110);
+  E9 D6 + D15 legacy paths clean ([]). Validator on
+  sealed E8 data (canonical command in the v2.9
+  baseline): 160 violations — the v2.7 baseline's "9"
+  does not reproduce; v2.8 gives 158 and the delta is
+  exactly the two designed v2.9 catches (E8_49 binding
+  under the absolute threshold, E8_39 quote negation).
+  Full battery at the bump: all tools negative suites
+  PASS (incl. the five new fix2 suites), consolidated
+  55/55, episode_state 142 OK, publication 44 OK,
+  gemini_qc 35 OK, trust model 27/27.
