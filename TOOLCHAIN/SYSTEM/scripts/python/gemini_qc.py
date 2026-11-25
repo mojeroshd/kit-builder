@@ -291,13 +291,42 @@ def _strip_media_resolution(parts):
     return [{k: v for k, v in part.items() if k != "mediaResolution"} for part in parts]
 
 
-def file_part(fileinfo, media_resolution="MEDIA_RESOLUTION_HIGH", fps=None):
+def file_part(fileinfo, media_resolution="MEDIA_RESOLUTION_HIGH", fps=None,
+              start_s=None, end_s=None):
     part = {"fileData": {"mimeType": fileinfo.get("mimeType", ""), "fileUri": fileinfo["uri"]}}
     if media_resolution:
         part["mediaResolution"] = {"level": media_resolution}
+    meta = {}
     if fps:
-        part["videoMetadata"] = {"fps": fps}
+        meta["fps"] = fps
+    if start_s is not None:
+        # File slicing (v2.7 G1, L402): the API inspects only
+        # this window of the uploaded file — focused re-reviews
+        # send slices, never the whole film again.
+        meta["startOffset"] = f"{start_s}s"
+    if end_s is not None:
+        meta["endOffset"] = f"{end_s}s"
+    if meta:
+        part["videoMetadata"] = meta
     return part
+
+
+def parse_windows(spec):
+    """'12.5-40, 90-120' -> [(12.5, 40.0), (90.0, 120.0)]."""
+    out = []
+    for chunk in (spec or "").split(","):
+        chunk = chunk.strip()
+        if not chunk:
+            continue
+        a, _, b = chunk.partition("-")
+        try:
+            start, end = float(a), float(b)
+        except ValueError:
+            raise QCError(f"bad --windows entry {chunk!r} (want START-END in seconds)")
+        if not (0 <= start < end):
+            raise QCError(f"bad --windows entry {chunk!r} (want 0 <= start < end)")
+        out.append((start, end))
+    return out
 
 
 def inline_image_part(path):
@@ -366,17 +395,202 @@ def _tokens(text):
     return _TOKEN_RE.findall(text.lower().replace("’", "'"))
 
 
+# --- ASR normalization (v2.7 G2 — the parked class new_2, vetted
+# in runtime/external-llm-vetting-new-20261120.md). The E7 shots
+# E7_46/E7_51/E7_53 parked 17 violations on number/currency forms
+# the naive tokenizer could not equate ("2026" heard as "twenty
+# twenty-six", "$8 million" vs "eight million"). The rules below
+# are the vetted subset: R3's guarded abbreviation, R5
+# contractions, R6 typed number tokens with strict readings, and
+# the T1/T2 tripwires. R10's exclusions bind throughout: no
+# homophone merges, no fuzzy name matching — the must-catch
+# classes (wrong word / dropped negation / wrong name / wrong
+# number) stay catchable, and the tripwires cannot be normalized
+# away.
+
+_UNITS = {"zero": 0, "one": 1, "two": 2, "three": 3, "four": 4,
+          "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9,
+          "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13,
+          "fourteen": 14, "fifteen": 15, "sixteen": 16,
+          "seventeen": 17, "eighteen": 18, "nineteen": 19}
+_TENS = {"twenty": 20, "thirty": 30, "forty": 40, "fifty": 50,
+         "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90}
+_SCALES = {"hundred": 100, "thousand": 1000, "million": 1000000,
+           "billion": 1000000000}
+_NEGATIONS = {"not", "no", "never", "none", "nor", "cannot"}
+
+
+def _small(tokens, j):
+    """A sub-100 number word group at j: (value, length)."""
+    n = len(tokens)
+    if j < n and tokens[j] in _TENS:
+        v = _TENS[tokens[j]]
+        if j + 1 < n and tokens[j + 1] in _UNITS \
+                and _UNITS[tokens[j + 1]] < 10:
+            return v + _UNITS[tokens[j + 1]], 2
+        return v, 1
+    if j < n and tokens[j] in _UNITS:
+        return _UNITS[tokens[j]], 1
+    return None, 0
+
+
+def _number_run_all(tokens, i):
+    """All readings of a number phrase at tokens[i], as a set of
+    (value, length). Strict readings (R6): a cardinal parse
+    (digit-headed runs consume following scale words) and, for
+    word runs, a year parse (1100-2099 as two pairs). A phrase
+    whose readings disagree is ambiguous — the caller resolves
+    it against the other side or leaves it as words."""
+    n = len(tokens)
+    out = set()
+    if re.fullmatch(r"\$?\d[\d,]*(?:\.\d+)?", tokens[i]):
+        raw = tokens[i].lstrip("$").replace(",", "")
+        value = float(raw) if "." in raw else int(raw)
+        j = i + 1
+        # Digit-headed scale continuation: "$8 million".
+        while j < n and tokens[j] in _SCALES:
+            value *= _SCALES[tokens[j]]
+            j += 1
+        out.add((value, j - i))
+        return out
+    if tokens[i] not in _UNITS and tokens[i] not in _TENS:
+        return out
+    a, la = _small(tokens, i)
+    if a is not None and 11 <= a <= 99:
+        b, lb = _small(tokens, i + la)
+        if b is not None and 1100 <= a * 100 + b <= 2099:
+            out.add((a * 100 + b, la + lb))
+    total, cur, j, seen = 0, 0, i, False
+    while j < n:
+        t = tokens[j]
+        if t in _UNITS:
+            cur += _UNITS[t]
+            j += 1
+            seen = True
+        elif t in _TENS:
+            cur += _TENS[t]
+            j += 1
+            seen = True
+        elif t == "hundred":
+            cur = (cur or 1) * 100
+            j += 1
+            seen = True
+        elif t in _SCALES:
+            total += (cur or 1) * _SCALES[t]
+            cur = 0
+            j += 1
+            seen = True
+        elif t == "and" and seen and j + 1 < n \
+                and (tokens[j + 1] in _UNITS or tokens[j + 1] in _TENS):
+            j += 1  # 'and' inside a number, after a scale word
+        elif t == "point" and seen and j + 1 < n \
+                and tokens[j + 1] in _UNITS and _UNITS[tokens[j + 1]] < 10:
+            frac, k = "", j + 1
+            while k < n and tokens[k] in _UNITS \
+                    and _UNITS[tokens[k]] < 10:
+                frac += str(_UNITS[tokens[k]])
+                k += 1
+            out.add((float(f"{total + cur}.{frac}"), k - i))
+            return out
+        else:
+            break
+    if seen:
+        out.add((total + cur, j - i))
+    return out
+
+
+def _normalize_tokens(text):
+    """(tokens, ambiguous): contractions expanded (R5), the
+    guarded 'No.' -> 'number' rewrite (R3), and number phrases
+    collapsed to typed NUM tokens (R6). Money runs combine:
+    NUM dollars [and NUM cents] becomes one decimal NUM.
+    Ambiguous runs (cardinal vs year readings) stay as a
+    placeholder plus their reading set, for joint resolution
+    against the other side in diff_transcript."""
+    text = text.lower().replace("’", "'")
+    text = re.sub(r"n't\b", " not", text)
+    text = re.sub(r"'re\b", " are", text)
+    text = re.sub(r"'ve\b", " have", text)
+    text = re.sub(r"'ll\b", " will", text)
+    raw = _TOKEN_RE.findall(text)
+    # R3: 'no' is 'number' only when a digit follows — an
+    # unguarded expansion would delete a negation.
+    raw = ["number" if t == "no" and k + 1 < len(raw)
+           and re.fullmatch(r"\$?\d[\d,]*", raw[k + 1]) else t
+           for k, t in enumerate(raw)]
+    out, ambiguous = [], []
+    i = 0
+    while i < len(raw):
+        readings = _number_run_all(raw, i)
+        if not readings:
+            out.append(raw[i])
+            i += 1
+            continue
+        lengths = {ln for _, ln in readings}
+        length = max(lengths)
+        values = {v for v, ln in readings if ln == length}
+        j = i + length
+        # Money: NUM dollars [and NUM cents] -> one decimal NUM.
+        if len(values) == 1 and j < len(raw) \
+                and raw[j] in ("dollars", "pounds", "euros"):
+            value = next(iter(values))
+            k = j + 1
+            if k + 2 < len(raw) and raw[k] == "and":
+                r2 = _number_run_all(raw, k + 1)
+                r2 = {(v, ln) for v, ln in r2
+                      if k + 1 + ln < len(raw)
+                      and raw[k + 1 + ln] == "cents"}
+                if r2:
+                    cents, ln2 = next(iter(r2))
+                    value = value + cents / 100.0
+                    k = k + 1 + ln2 + 1
+            out.append(f"num<{value:g}>")
+            i = k
+            continue
+        if len(values) == 1:
+            out.append(f"num<{next(iter(values)):g}>")
+        else:
+            ambiguous.append((len(out), values))
+            out.append(f"num<?{len(ambiguous) - 1}>")
+        i = j
+    return out, ambiguous
+
+
 def diff_transcript(script_text, transcript_text):
     """Word-level diff of the locked script vs the model's transcript.
 
-    Returns findings (severity major for dropped/substituted runs of 2+
-    content tokens, minor for single tokens). Number-form and spelling
-    variants surface as minor substitutions by design: this is a flagger
-    feeding review, not a judge — the pipeline's ASR word-match remains
-    the strict gate.
+    Both sides pass through the new_2 normalization first
+    (v2.7 G2), so pure form differences (number words vs
+    digits, year readings, contractions, currency units) no
+    longer surface as substitutions. What remains is content:
+    dropped/added/substituted words, plus the unsuppressible
+    T1/T2 tripwires — a negation-count or number-multiset
+    difference is a major finding even when the diff itself
+    aligns. This is a flagger feeding review, not a judge —
+    the pipeline's ASR word-match remains the strict gate.
     """
-    script_tokens = _tokens(script_text)
-    heard_tokens = _tokens(transcript_text)
+    script_tokens, s_amb = _normalize_tokens(script_text)
+    heard_tokens, h_amb = _normalize_tokens(transcript_text)
+    # Joint resolution of ambiguous number readings (R6's
+    # hunk-level equivalence): a reading survives only when the
+    # other side can mean the same value — as a definite number
+    # or through one of its own ambiguous readings. Exactly one
+    # shared reading pins the token; anything else stays a
+    # placeholder and surfaces in the diff on its own.
+    def _resolve(tokens, amb, other_tokens, other_amb):
+        other_values = {t for t in other_tokens
+                        if t.startswith("num<") and "?" not in t}
+        other_readings = set()
+        for _, vals in other_amb:
+            other_readings |= vals
+        for idx, values in amb:
+            shared = {v for v in values
+                      if f"num<{v:g}>" in other_values
+                      or v in other_readings}
+            if len(shared) == 1:
+                tokens[idx] = f"num<{next(iter(shared)):g}>"
+    _resolve(script_tokens, s_amb, heard_tokens, h_amb)
+    _resolve(heard_tokens, h_amb, script_tokens, s_amb)
     findings = []
     matcher = difflib.SequenceMatcher(a=script_tokens, b=heard_tokens, autojunk=False)
     for tag, i1, i2, j1, j2 in matcher.get_opcodes():
@@ -395,6 +609,31 @@ def diff_transcript(script_text, transcript_text):
         findings.append({
             "type": kind, "severity": severity, "timestamp": "", "location": "audio",
             "description": desc, "evidence": f"script: '{script_span}' | heard: '{heard_span}'",
+        })
+    # Tripwires (new_2 T1/T2): unsuppressible — they run on the
+    # normalized streams and fire even if the diff above aligned
+    # everything, so no normalization rule can hide a dropped
+    # negation or a changed number.
+    from collections import Counter
+    s_neg = Counter(t for t in script_tokens if t in _NEGATIONS)
+    h_neg = Counter(t for t in heard_tokens if t in _NEGATIONS)
+    if s_neg != h_neg:
+        findings.append({
+            "type": "negation_mismatch", "severity": "major", "timestamp": "",
+            "location": "audio",
+            "description": f"Negation counts differ — script {dict(s_neg)} vs heard {dict(h_neg)}; a dropped or added negation changes the claim",
+            "evidence": f"script negations: {dict(s_neg)} | heard: {dict(h_neg)}",
+        })
+    s_num = Counter(t for t in script_tokens
+                    if t.startswith("num<") and "?" not in t)
+    h_num = Counter(t for t in heard_tokens
+                    if t.startswith("num<") and "?" not in t)
+    if s_num != h_num:
+        findings.append({
+            "type": "number_mismatch", "severity": "major", "timestamp": "",
+            "location": "audio",
+            "description": f"Number values differ — script {sorted(s_num)} vs heard {sorted(h_num)}",
+            "evidence": f"script numbers: {sorted(s_num.elements())} | heard: {sorted(h_num.elements())}",
         })
     return findings
 
@@ -418,11 +657,47 @@ def _findings_pass(send, key, model, parts, counter, what):
     return findings, str(result.get("summary", ""))
 
 
-def run_video_pass(send, key, video_fileinfo, model, media_resolution="MEDIA_RESOLUTION_HIGH"):
+def _shift_timestamp(ts, offset_s):
+    """Shift an 'M:SS' / 'MM:SS' / '123s' timestamp by the
+    window offset; anything else is returned unchanged."""
+    m = re.fullmatch(r"(\d+):(\d{2})", ts or "")
+    if m:
+        total = int(m.group(1)) * 60 + int(m.group(2)) + offset_s
+        return f"{int(total // 60)}:{int(total % 60):02d}"
+    m = re.fullmatch(r"(\d+(?:\.\d+)?)s", ts or "")
+    if m:
+        return f"{float(m.group(1)) + offset_s:g}s"
+    return ts
+
+
+def run_video_pass(send, key, video_fileinfo, model, media_resolution="MEDIA_RESOLUTION_HIGH",
+                   window=None):
     counter = [0]
-    parts = [file_part(video_fileinfo, media_resolution=media_resolution, fps=1), {"text": VIDEO_PROMPT}]
-    findings, summary = _findings_pass(send, key, model, parts, counter, "video pass")
+    if window is None:
+        parts = [file_part(video_fileinfo, media_resolution=media_resolution, fps=1),
+                 {"text": VIDEO_PROMPT}]
+        findings, summary = _findings_pass(send, key, model, parts, counter, "video pass")
+        return {"name": "video", "model": model, "status": "ok", "requests": counter[0],
+                "findings": findings, "summary": summary}
+    # Sliced re-review (v2.7 G1): one request per window, the
+    # file part carries the slice offsets, and every finding is
+    # bound to its window (location prefix + shifted timestamp).
+    start_s, end_s = window
+    prompt = (f"You are reviewing ONLY the slice from {start_s}s to {end_s}s "
+              f"of the episode (the file part is sliced to it). Report "
+              f"timestamps within the slice; they are shifted to episode "
+              f"time for you.\n\n" + VIDEO_PROMPT)
+    parts = [file_part(video_fileinfo, media_resolution=media_resolution, fps=1,
+                       start_s=start_s, end_s=end_s),
+             {"text": prompt}]
+    findings, summary = _findings_pass(send, key, model, parts, counter,
+                                       f"video pass slice {start_s}-{end_s}")
+    for f in findings:
+        f["timestamp"] = _shift_timestamp(f.get("timestamp", ""), start_s)
+        f["location"] = f"window {start_s}s-{end_s}s" + (
+            f" · {f['location']}" if f.get("location") else "")
     return {"name": "video", "model": model, "status": "ok", "requests": counter[0],
+            "window": {"start_s": start_s, "end_s": end_s},
             "findings": findings, "summary": summary}
 
 
@@ -492,8 +767,11 @@ def build_plan(args):
     """The exact passes a run would execute. One generate request each."""
     plan = []
     if args.video:
-        plan.append({"name": "video", "model": args.model_video, "requests": 1,
-                     "input": f"Files API upload of {args.video}"})
+        windows = parse_windows(getattr(args, "windows", ""))
+        plan.append({"name": "video", "model": args.model_video,
+                     "requests": len(windows) if windows else 1,
+                     "input": f"Files API upload of {args.video}"
+                              + (f" — sliced re-review over windows {windows}" if windows else "")})
         plan.append({"name": "audio", "model": args.model_routine, "requests": 1,
                      "input": f"narration transcript vs locked script ({args.script})"})
     elif args.audio:
@@ -555,8 +833,16 @@ def run_qc(args, send, key):
     runners = {}
     if "video" in names:
         resolution = None if args.media_resolution == "default" else "MEDIA_RESOLUTION_HIGH"
-        runners["video"] = lambda: run_video_pass(
-            send, key, get_fileinfo(args.video), args.model_video, media_resolution=resolution)
+        windows = parse_windows(getattr(args, "windows", ""))
+        if windows:
+            runners["video"] = lambda: [
+                run_video_pass(send, key, get_fileinfo(args.video),
+                               args.model_video, media_resolution=resolution,
+                               window=w)
+                for w in windows]
+        else:
+            runners["video"] = lambda: run_video_pass(
+                send, key, get_fileinfo(args.video), args.model_video, media_resolution=resolution)
     if "audio" in names:
         audio_source = args.audio or args.video
         runners["audio"] = lambda: run_audio_pass(send, key, get_fileinfo(audio_source), script_text, args.model_routine)
@@ -570,7 +856,8 @@ def run_qc(args, send, key):
     for entry in plan:
         name = entry["name"]
         try:
-            records.append(runners[name]())
+            result = runners[name]()
+            records.extend(result if isinstance(result, list) else [result])
         except RateLimitStop as exc:
             records.append({"name": name, "model": entry["model"], "status": "rate_limited",
                             "requests": 0, "findings": [], "summary": str(exc)})
@@ -617,6 +904,7 @@ def build_parser():
         p.add_argument("--stills", nargs="*", default=[], help="extracted still images for the stills pass (.txt sidecar = context note)")
         p.add_argument("--thumbnails", nargs="*", default=[], help="thumbnail images, batched into the stills pass")
         p.add_argument("--passes", default="", help="comma list to run only some passes: video,audio,stills,text")
+        p.add_argument("--windows", default="", help="video pass only: comma list of START-END second ranges (e.g. '12.5-40,90-120') — a sliced re-review over the changed windows (v2.7 G1); each window is one request against the budget; first full reviews omit it and stay whole-file")
         p.add_argument("--model-video", default=MODEL_QUALITY, help=f"video pass model (default {MODEL_QUALITY})")
         p.add_argument("--media-resolution", choices=["high", "default"], default="high",
                        help="video pass media resolution (default high; 'default' omits the field, "
