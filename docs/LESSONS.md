@@ -410,3 +410,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L404 (scene_sample,toolchain): A highlight band that sliced characters and enclosed blank page shipped through every gate and an adjudication, and was caught only by the owner's viewing of the finished film.
 - L405 (scene_sample,toolchain): An entire statement mode (groups) went unaudited through v2.6 while every report said the word-sync audit passed; real violations sat in the unexamined mode.
 - L406 (toolchain): The validator, the window gates and the layout disagreed about how many words a text has, so hold/fit verdicts depended on which tool judged first.
+- L407 (text_lock,scene_sample,toolchain): The word-order defect class (E1/E7/E9) needed a build-time fidelity gate, but a naive token comparison against the locked narration both over-fires (split cues, display commas) and under-fires (case drift in titles).
