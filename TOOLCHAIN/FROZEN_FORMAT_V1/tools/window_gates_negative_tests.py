@@ -100,6 +100,25 @@ def main() -> int:
             e["role"] = role
         return e
 
+    # ---- word definition (v2.6 red-team G5) ------------------
+    # A standalone dash is punctuation, not a word: the label
+    # "WALL STREET — THE BROKERS' GROUND" is 5 documented words
+    # (needs 2.00 s); its 2.20 s hold is valid. v2.5 counted
+    # whitespace tokens (6 -> 2.40 s) and false-FAILed it.
+    expect("G5 word_count uses the documented definition "
+           "(dash/bullet/slash tokens are not words)",
+           window_gates.word_count("WALL STREET — THE BROKERS' GROUND") == 5
+           and window_gates.word_count("a / b — c") == 3
+           and window_gates.word_count("$10.2B and 1,832") == 3,
+           str(window_gates.word_count("WALL STREET — THE BROKERS' GROUND")))
+    dash = th({"label": {"text": "WALL STREET — THE BROKERS' GROUND",
+                         "reveal": [0.0, 1.0], "out": 3.2}},
+              [tel("SX_01:value-label",
+                   "WALL STREET — THE BROKERS' GROUND", "value-label")])
+    expect("G5 dash label with a valid 2.20 s hold PASSes "
+           "text_hold", dash["status"] == "pass",
+           json.dumps(dash)[:300])
+
     dup = th({"caption_long": {"text": "Panic", "reveal": [0.0, 0.5],
                                "out": 5.0},
               "caption_short": {"text": "Panic", "reveal": [0.0, 0.5],

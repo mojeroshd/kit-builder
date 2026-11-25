@@ -120,7 +120,17 @@ TEXT_KEYS = ("text", "title", "subline", "quote", "attribution",
 
 
 def word_count(text):
-    return len((text or "").split())
+    # The documented definition (docs/FROZEN_FORMAT_V1.md, D6):
+    # a "word" is a token containing a letter or digit — a
+    # standalone dash is punctuation, not a word. Identical to
+    # validate_shotlist.words() and layout.mjs wordCount. Before
+    # v2.6 (red-team G5) this counted whitespace tokens, so a
+    # label like "WALL STREET — THE BROKERS' GROUND" needed
+    # 2.40 s for its documented 2.00 s — a false FAIL that
+    # manufactured violations (E9_50's recorded text_hold
+    # violation was this bug's artifact).
+    return sum(1 for t in (text or "").split()
+               if any(c.isalnum() for c in t))
 
 
 def _walk_props(o, path=()):
