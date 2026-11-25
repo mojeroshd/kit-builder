@@ -269,7 +269,7 @@ def projection(root,c,rows):
  V1 can standardize only a uniquely located sentence; multiple mappings remain
  explicit JSON in original_fields plus the exporter's ordinary shot_ids gap.
  """
- source=csv.DictReader(io.StringIO(safe(root,c['front_ledger']['csv']).read_text()));fields=list(source.fieldnames)+['narration_sentence_id','narration_sentence','narration_mappings_json'];buf=io.StringIO();w=csv.DictWriter(buf,fields);w.writeheader()
+ source=csv.DictReader(io.StringIO(safe(root,c['front_ledger']['csv']).read_text()));fields=list(source.fieldnames)+['narration_sentence_id','narration_sentence','narration_mappings_json'];buf=io.StringIO();w=csv.DictWriter(buf,fields,lineterminator='\n');w.writeheader()
  for q in source:
   mapped=[{'sentence_id':r['sentence_id'],'shot_id':r['shot_id'],'text':r['text']} for r in rows if q['claim_id'] in r['claim_ids']];q.update(narration_sentence_id=';'.join(r['sentence_id'] for r in mapped),narration_sentence='\n'.join(r['text'] for r in mapped),narration_mappings_json=json.dumps(mapped,ensure_ascii=False,sort_keys=True));w.writerow(q)
  return buf.getvalue().encode()
