@@ -531,7 +531,6 @@ def _run(args) -> int:
         gates_a = limits.get("gates") or {}
         pad_min = gates_a.get("plate_pad_min_px_at_1080", 8) * s
         pad_max = gates_a.get("plate_pad_max_px_at_1080", 32) * s
-        lead_checked = set()
         for e in els:
             if e["kind"] == "credit" and e.get("rule"):
                 r = e["rule"]
@@ -561,56 +560,11 @@ def _run(args) -> int:
                              f"R{pads[1]:.0f} T{pads[2]:.0f} B{pads[3]:.0f}px outside "
                              f"[{pad_min:.0f}, {pad_max:.0f}]px — the plate must hug "
                              f"its text (plate-hug rule, format v2.0)")
-            # PLATE-LEAD gate (root-fix build, 2026-11-23): a plate
-            # may not sit on screen empty ahead of the text it backs.
-            # The E1 defect class — nine shots whose statement plate
-            # arrived seconds before the first word — escaped the old
-            # section B because its probe sampled the element's
-            # midpoint; the visible start is a data fact, so it is
-            # gated here, at the earliest stage that can express it
-            # (shora #3 Stage A). A statement kid's onset: its own
-            # word/group times in the manifest, else the shotlist's
-            # statement timings (pre-fix manifests record neither
-            # groupTimes nor a derived window — the shotlist is the
-            # record of when the words land).
-            fps_a = env.get("fps", 30)
-            lead_frames = int(round(gates_a.get("plate_max_lead_s", 0.2) * fps_a))
-
-            def _kid_onset(kid, _shot=shot, _fps=fps_a):
-                if kid.get("role") == "statement":
-                    for key in ("wordTimes", "groupTimes"):
-                        times = kid.get(key)
-                        if times:
-                            return int(round(times[0]["at"] * _fps))
-                    st = ((_shot.get("props") or {}).get("statement") or {})
-                    for key in ("words", "groups"):
-                        times = st.get(key)
-                        if times:
-                            return int(round(times[0]["at"] * _fps))
-                return kid["frames"]["from"]
-
-            # PER-ELEMENT lead (post-E8 fix build, addendum part 2):
-            # the old form paired the plate with the MINIMUM onset
-            # of its elements, so E8_09 passed (0.13 s vs its label)
-            # while leading its number by 3.77 s. Every backed
-            # element is now checked on its own: its onset may not
-            # lag the plate's FULL-OPACITY frame
-            # (frames.from + PLATE_FADE_FRAMES; plates fade over
-            # 5 frames) by more than plate_max_lead_s. Onsets and the
-            # fade are manifest facts; section A's pixel probes
-            # cannot resolve per-element timing, so this gate is
-            # manifest-derived, not pixel-proven (module docstring).
-            full_opacity = e["frames"]["from"] + PLATE_FADE_FRAMES
-            lead_checked.add(e["id"])
-            for kid in kids:
-                onset_k = _kid_onset(kid)
-                if full_opacity < onset_k - lead_frames:
-                    F(f"{sid}: plate {e['id']} reaches full opacity at frame "
-                      f"{full_opacity} but element {kid['id']} it backs lands "
-                      f"at frame {onset_k} — the plate leads this element by "
-                      f"{(onset_k - full_opacity) / fps_a:.2f}s, over "
-                      f"plate_max_lead_s {gates_a.get('plate_max_lead_s', 0.2)} "
-                      f"(plate-lead gate, per-element; post-E8 fix build)")
+            # The PLATE-LEAD gate itself runs ONCE, in the unified
+            # pass below (early-detection block): per element over
+            # the union of contained and id-paired kids — the
+            # window_gates pairing, so the two tools cannot
+            # disagree (v2.6 red-team A4).
         # EARLY-DETECTION additions (owner-approved build, 2026-11-23;
         # docs/DECISIONS.md): two manifest checks that need no pixels.
         # (1) PLATE vs FOREIGN TEXT — a plate may cover only the text
@@ -618,14 +572,14 @@ def _run(args) -> int:
         # credit's glyphs while the two text boxes never overlapped
         # in the manifest, so the text-vs-text check above could not
         # see it: the covering element was the plate itself.
-        # (2) ORPHAN PLATE + ID-PAIRED LEAD — the hug/lead gates pair
-        # a plate with its text by geometric containment and skip a
-        # plate with no contained text, so a plate whose content the
+        # (2) ORPHAN PLATE + PLATE-LEAD — a plate whose content the
         # layout placed outside its box (or that carries nothing at
-        # all) escaped both gates. Pair by element id as well
-        # (X:value-plate backs X:value and X:value-*), fail a plate
-        # with no identifiable content, and apply the same
-        # plate_max_lead_s lead gate to the id-paired content.
+        # all) escapes a containment-only pairing. Pair by element
+        # id as well (X:value-plate backs X:value and X:value-*),
+        # fail a plate with no identifiable content, and apply the
+        # plate_max_lead_s lead gate PER ELEMENT to the union of
+        # contained and id-paired content — the one pairing, shared
+        # with tools/window_gates.py (v2.6 red-team A4).
         fps_e = env.get("fps", 30)
         lead_e = int(round(gates_a.get("plate_max_lead_s", 0.3) * fps_e))
 
@@ -660,23 +614,40 @@ def _run(args) -> int:
                              f"{t['id']} ({ov:.0f}px^2 while both are "
                              f"visible) — a plate may back only its own "
                              f"text (early-detection layer, 2026-11-23)")
-            if e["id"] in lead_checked:
-                continue
-            stem = (e["id"][:-len("-plate")]
-                    if e["id"].endswith("-plate") else e["id"])
-            id_kids = [t for t in texts
-                       if t["id"] == stem or t["id"].startswith(stem + "-")]
-            if not id_kids:
+            # PLATE-LEAD, THE ONE PASS (v2.6 red-team A4): the
+            # plate's kids are the UNION of the geometrically
+            # contained text elements and the id-paired ones —
+            # exactly tools/window_gates.py's pairing (the shared
+            # data-level contract), with the stem derived the same
+            # way (first "-plate" removed). The v2.5 form ran the
+            # contained pairing inside the hug loop and SKIPPED
+            # this id-paired pass entirely for any plate that had
+            # a contained kid, so a late id-paired element outside
+            # the bbox passed here while window_gates failed the
+            # same files. Per-element, from the plate's
+            # FULL-OPACITY frame — never the minimum onset of the
+            # group (post-E8 fix build rule, unchanged).
+            stem = (e["id"].replace("-plate", "", 1)
+                    if "-plate" in e["id"] else e["id"])
+            kids = {}
+            for t in els:
+                if t["kind"] != "text":
+                    continue
+                tb = t["bbox"]
+                if (tb["x"] >= pb["x"] - 1 and tb["y"] >= pb["y"] - 1
+                        and tb["x"] + tb["w"] <= pb["x"] + pb["w"] + 1
+                        and tb["y"] + tb["h"] <= pb["y"] + pb["h"] + 1):
+                    kids[t["id"]] = t
+                if t["id"] == stem or t["id"].startswith(stem + "-"):
+                    kids[t["id"]] = t
+            if not kids:
                 F(f"{e['id']}: plate carries no identifiable "
                              f"content — no text element is contained in "
                              f"it or paired with it by id "
                              f"(early-detection layer, 2026-11-23)")
                 continue
-            # PER-ELEMENT lead, id-paired (post-E8 fix build): same
-            # per-element, full-opacity-frame rule as the containment
-            # pairing above — never the minimum onset of the group.
             full_opacity_e = e["frames"]["from"] + PLATE_FADE_FRAMES
-            for kid in id_kids:
+            for kid in kids.values():
                 onset_k = _onset_of(kid)
                 if full_opacity_e < onset_k - lead_e:
                     F(f"{sid}: plate {e['id']} reaches full opacity at frame "
@@ -685,7 +656,7 @@ def _run(args) -> int:
                       f"element by {(onset_k - full_opacity_e) / fps_e:.2f}s, "
                       f"over plate_max_lead_s "
                       f"{gates_a.get('plate_max_lead_s', 0.3)} "
-                      f"(plate-lead gate, per-element, id-paired; "
+                      f"(plate-lead gate, per-element; "
                       f"post-E8 fix build)")
         # MAPSHOT GLUE RECORD (format v2.0, flaw F5): a path element
         # must record its points in MAP space and the map element

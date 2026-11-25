@@ -119,6 +119,59 @@ def main() -> int:
                r.returncode == 0 and oc.get("overall") == "PASS",
                r.stdout[-300:] + r.stderr[-200:])
 
+        # --- plate-lead: id-paired kid outside the bbox (v2.6 A4) --
+        # Red-team bugC: the plate has a geometrically contained kid
+        # (so the v2.5 hug-loop pairing marked it lead-checked) AND
+        # an id-paired note OUTSIDE the bbox landing 6.5 s late.
+        # v2.5 skipped the id-paired pass and PASSed; window_gates
+        # FAILed the same files. Now check_render must FAIL too.
+        sl_c = {"shots": [{"shot_id": "RT9_03", "template": "NumberCard",
+                           "duration_s": 10.0,
+                           "props": {
+                               "value": {"text": "$5,000", "count": True,
+                                         "reveal": [0.33, 2.33],
+                                         "out": 10.0},
+                               "label": {"text": "LATER NOTE",
+                                         "reveal": [0.3, 1.0],
+                                         "out": 10.0}}}]}
+        man_c = {"env": {"width": 1920, "height": 1080, "fps": 30},
+                 "shots": [{"shot_id": "RT9_03", "elements": [
+                     {"id": "RT9_03:value-plate", "kind": "plate",
+                      "bbox": {"x": 100, "y": 100, "w": 800, "h": 300},
+                      "frames": {"from": 5, "to": 300}},
+                     {"id": "RT9_03:value-inner", "kind": "text",
+                      "role": "value", "plate": True,
+                      "bbox": {"x": 124, "y": 124, "w": 752, "h": 252},
+                      "frames": {"from": 10, "to": 300}},
+                     {"id": "RT9_03:value-note", "kind": "text",
+                      "role": "value-label", "plate": True,
+                      "bbox": {"x": 1400, "y": 900, "w": 300, "h": 60},
+                      "frames": {"from": 200, "to": 300}},
+                 ]}]}
+        sl_p.write_text(json.dumps(sl_c))
+        man_p.write_text(json.dumps(man_c))
+        r = run([str(TOOL), "--shotlist", str(sl_p), "--manifest",
+                 str(man_p), "--outcomes-out", str(out_p)])
+        oc = json.loads(out_p.read_text()) if out_p.exists() else {}
+        expect("plate-lead union pairing (A4): late id-paired kid "
+               "outside the bbox FAILs section A",
+               r.returncode == 1 and oc.get("overall") == "FAIL"
+               and any(f["check_id"] == "A:RT9_03:plate_lead"
+                       and "RT9_03:value-note" in f["line"]
+                       for f in oc.get("failures", [])),
+               r.stdout[-300:] + json.dumps(oc.get("failures"))[:200])
+        wg_p = td / "wg.json"
+        r_wg = run([str(HERE / "window_gates.py"),
+                    "--shotlist", str(sl_p), "--manifest", str(man_p),
+                    "--out", str(wg_p)])
+        wg = json.loads(wg_p.read_text())["window_gates"] \
+            if wg_p.exists() else {}
+        expect("plate-lead union pairing (A4): window_gates agrees "
+               "(plate_lead FAIL) on the same files",
+               r_wg.returncode == 1
+               and (wg.get("plate_lead") or {}).get("status") == "fail",
+               r_wg.stdout[-200:] + r_wg.stderr[-200:])
+
         # --- ADJUDICATED outcome model ------------------------------
         # hash the FAILING fixture's manifest (value_from=118), the
         # exact bytes run_check(118, ...) will write and check.
