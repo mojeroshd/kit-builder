@@ -26,7 +26,8 @@ from __future__ import annotations
 import word_sync_audit as wsa
 
 
-def assemble_words(text, start, end, asr_words, variants=frozenset()):
+def assemble_words(text, start, end, asr_words, variants=frozenset(),
+                   cue_end=None):
     """Build the words[] entries for one statement.
 
     text: the locked narration text for the shot (exactly what
@@ -45,6 +46,11 @@ def assemble_words(text, start, end, asr_words, variants=frozenset()):
              "props": {"statement": {
                  "text": text,
                  "words": [{"text": t, "at": 0.0} for t in tokens]}}}
+    if cue_end is not None:
+        # v2.10 (lab F-SYNC-3): the same cue-end reference the
+        # audit uses, so assembly and audit judge the boundary
+        # exemption against the same edge.
+        dummy["cue_end"] = cue_end
     pairs, problems, _entries = wsa.pair_shot(dummy, asr_words,
                                               variants)
     if problems:
@@ -71,7 +77,7 @@ def assemble_words(text, start, end, asr_words, variants=frozenset()):
 
 
 def assemble_groups(text, groups, start, end, asr_words,
-                    variants=frozenset()):
+                    variants=frozenset(), cue_end=None):
     """Expected per-group reveal times for a groups-mode
     statement (v2.9, item 20): the same pairing the audit runs
     (word_sync_audit's groups path), returning [{text, at}]
@@ -97,6 +103,8 @@ def assemble_groups(text, groups, start, end, asr_words,
              "template": "KineticStatement",
              "props": {"statement": {"text": text,
                                      "words": entries}}}
+    if cue_end is not None:
+        dummy["cue_end"] = cue_end  # v2.10 (lab F-SYNC-3)
     pairs, problems, _entries = wsa.pair_shot(dummy, asr_words,
                                               variants)
     if problems:
@@ -123,7 +131,8 @@ def assemble_groups(text, groups, start, end, asr_words,
     return out
 
 
-def assemble_shotlist(shotlist, asr_words, variants=frozenset()):
+def assemble_shotlist(shotlist, asr_words, variants=frozenset(),
+                      cue_ends=None):
     """Assemble words[] for every words-mode KineticStatement in
     a shotlist dict, and expected group reveals for every
     groups-mode one (v2.9, item 20 — v2.7 skipped groups-mode,
@@ -138,12 +147,14 @@ def assemble_shotlist(shotlist, asr_words, variants=frozenset()):
         if shot.get("template") != "KineticStatement" \
                 or not st.get("text"):
             continue
+        cue_end = wsa._shot_cue_end(shot, cue_ends) \
+            if cue_ends else None
         if st.get("groups") and not st.get("words"):
             out[shot["shot_id"]] = {"groups": assemble_groups(
                 st["text"], st["groups"], shot["start"],
-                shot["end"], asr_words, variants)}
+                shot["end"], asr_words, variants, cue_end=cue_end)}
         elif not st.get("groups"):
             out[shot["shot_id"]] = assemble_words(
                 st["text"], shot["start"], shot["end"],
-                asr_words, variants)
+                asr_words, variants, cue_end=cue_end)
     return out

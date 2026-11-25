@@ -177,6 +177,20 @@ def expand_atom(word: str) -> list[str]:
     m_ord = re.fullmatch(r"(\d+)(st|nd|rd|th)", core.lower())
     if m_ord:
         return _ordinal_forms(int(m_ord.group(1)))
+    # Spelled-out decades (v2.10, lab F-SYNC-1): "1970s" is
+    # spoken "nineteen seventies" — v2.9 returned the digit
+    # string itself, which pairs with nothing a narrator says,
+    # so a locked "nineteen seventies" could never pair with
+    # the ASR's digit atom (and the digit display token could
+    # never pair with spelled ASR atoms).
+    m_dec = re.fullmatch(r"(\d{2})(\d)0s", core.lower())
+    if m_dec:
+        hi, tens = int(m_dec.group(1)), int(m_dec.group(2))
+        if tens == 0:
+            if hi == 20:
+                return ["two", "thousands"]
+            return [norm(w) for w in num_words(hi)] + ["hundreds"]
+        return [norm(w) for w in num_words(hi)] + [_DECADE_WORDS[tens]]
     if norm(word) in _ABBREV:
         return [_ABBREV[norm(word)]]
     m = re.fullmatch(r"(\d[\d,]*)(\.\d+)?(%)?", core)
@@ -191,6 +205,10 @@ def expand_atom(word: str) -> list[str]:
         return forms
     return [norm(word)]
 
+
+_DECADE_WORDS = {1: "tens", 2: "twenties", 3: "thirties",
+                 4: "forties", 5: "fifties", 6: "sixties",
+                 7: "seventies", 8: "eighties", 9: "nineties"}
 
 _ORDINAL_WORD = {
     "one": "first", "two": "second", "three": "third",
@@ -229,6 +247,26 @@ _ABBREV = {
 }
 
 
+_NUMBER_WORDS = (set(ONES) | set(TENS)
+                 | {"hundred", "thousand", "million", "billion"})
+_NUMBER_TAIL_WORDS = set(ONES) | set(TENS)
+
+
+def _conjunction_form(forms):
+    """The British-conjunction variant of a number's spoken
+    form (v2.10, lab F-SYNC-2): 'and' after the last
+    hundred/scale word when a smaller group follows —
+    [seven, hundred, two] -> [seven, hundred, and, two]. The
+    canonical expansion omits the conjunction, so without this
+    variant a locked "seven hundred and two" can never match
+    the folded ASR atom "$702" form-for-form."""
+    out = list(forms)
+    for i in range(len(out) - 2, -1, -1):
+        if out[i] in ("hundred", "thousand", "million", "billion"):
+            return out[:i + 1] + ["and"] + out[i + 1:]
+    return out
+
+
 def expand_variants(word: str) -> list[list[str]]:
     """Every legitimate spoken expansion of a numeric display
     token (v2.7, harvest-6 F-5 / RT-09). The canonical num_words
@@ -257,6 +295,9 @@ def expand_variants(word: str) -> list[list[str]]:
                         + [norm(w) for w in num_words(lo)])
                 if year not in variants:
                     variants.append(year)
+        conj = _conjunction_form(variants[0])
+        if conj != variants[0] and conj not in variants:
+            variants.append(conj)
     return variants
 
 
@@ -571,6 +612,42 @@ def pair_shot(shot, asr_words, variants=frozenset()):
                 a = nt
             return a, on, ae, cont, fr, jj, c
 
+        # British-conjunction ride (v2.10, lab F-SYNC-2): a
+        # display "and" INSIDE a number phrase ("seven hundred
+        # and two") whose ASR side folded the number into one
+        # atom ("$702" -> seven/hundred/two) has no form of its
+        # own to pair with — the conjunction is part of the
+        # number's spoken form, not a separate word (the same
+        # semantics the validator's A3 applies via
+        # _strip_num_and). The token rides the number: it pairs
+        # against the number atom with the slice fraction of the
+        # form that follows it, consuming no form. The ride is
+        # refused unless the phrase is genuinely mid-number —
+        # a paired number word (or numeric token) before, a
+        # number tail word after, and the next ASR form a number
+        # form that is not itself an explicit "and" (an explicit
+        # ASR "and" pairs through the normal path below).
+        if nt == "and" and carry is None and pairs \
+                and not pairs[-1].get("failed") \
+                and pairs[-1]["onset"] is not None and i > 0:
+            _prev_tok = tokens[i - 1]
+            _nxt_tok = next((t for t in tokens[i + 1:]
+                             if norm(t)), None)
+            if (norm(_prev_tok) in _NUMBER_WORDS
+                    or expand_atom(_prev_tok) != [norm(_prev_tok)]) \
+                    and _nxt_tok is not None \
+                    and norm(_nxt_tok) in _NUMBER_TAIL_WORDS \
+                    and cur < len(forms) \
+                    and forms[cur][0] != "and" \
+                    and forms[cur][0] in _NUMBER_WORDS:
+                _f = forms[cur]
+                pairs.append({
+                    "token": tok, "onset": pairs[-1]["onset"],
+                    "continuation": True,
+                    "atom_end": pairs[-1]["atom_end"],
+                    "frac": (_f[3] / _f[4]) if _f[4] else 0.0,
+                    "conjunction": True})
+                continue
         entry_carry = carry
         cur0 = cur
         acc, onset, atom_end, continuation, frac, j, carry = \
@@ -661,9 +738,22 @@ def pair_shot(shot, asr_words, variants=frozenset()):
     # The leftover scan below cannot see it (the form itself
     # was consumed). A remainder whose atom ends inside the
     # shot is speech the display truncated.
+    #
+    # v2.10 (harvest-8 F1): the v2.9 flush keyed on the atom's
+    # END sitting within 0.05 s of the shot end — but Whisper
+    # atom ends are PADDED (the stamp model this module
+    # documents), so the common case, an atom ending past the
+    # shot end, passed silently: ML.ai's repro (shot 0–6 s
+    # showing "The bank", atom bankers 1.0–6.2) reported zero
+    # problems while the 5.9 s end fired. The verdict now keys
+    # on the atom's START: the atom began inside the shot and
+    # its head was consumed by this shot's own pairing, so the
+    # word is this shot's speech however far its padded end
+    # runs. An atom starting at or after the shot end belongs
+    # to the next shot and is not this shot's truncation.
     if carry is not None:
         _rem, _astart, _aend = carry[0], carry[1], carry[2]
-        if _aend <= shot["end"] + 0.05:
+        if _astart < shot["end"]:
             problems.append(
                 f"spoken form not fully shown: the display "
                 f"ends mid-word — the remainder {_rem!r} of "
@@ -676,8 +766,18 @@ def pair_shot(shot, asr_words, variants=frozenset()):
     # words stamped a few frames before the frame cut (E9_52's
     # "The window" inside E9_51's window) — and are not
     # leftovers, mirroring the window's own start edge.
+    #
+    # v2.10 (lab F-SYNC-3): the exemption is measured from the
+    # shot's CUE end when the caller supplies it (shot["cue_end"],
+    # bound by audit() from the cue sheet): the frame-quantized
+    # shot end sits up to a frame after the speech boundary the
+    # exemption exists for, and LAB_007's article — 0.09 s
+    # before its cue boundary — missed the exemption by
+    # 0.003 s against the quantized end. Without a cue end the
+    # shot end remains the reference (pre-v2.10 behaviour).
+    _ref_end = shot.get("cue_end", shot["end"])
     leftover = [f for f, astart, *_ in forms[cur:]
-                if astart < shot["end"] - 0.1]
+                if astart < _ref_end - 0.1]
     if leftover:
         problems.append(
             f"spoken forms not shown on screen: "
@@ -826,13 +926,47 @@ def element_outs(shot):
     return outs
 
 
-def audit(shotlist, asr_words, early_tol, late_tol, variants=frozenset()):
+def cue_end_map(cues_doc):
+    """{cue id: span_end} from a cue sheet ({"spans": [...]}).
+
+    v2.10 (lab F-SYNC-3): the full-consumption boundary
+    exemption in pair_shot is measured from each shot's last
+    cue end when the caller can supply it."""
+    out = {}
+    for s in (cues_doc or {}).get("spans") or []:
+        if s.get("id") is not None and s.get("span_end") is not None:
+            out[s["id"]] = float(s["span_end"])
+    return out
+
+
+def _shot_cue_end(shot, cue_ends):
+    narr = shot.get("narration") or {}
+    ids = list(narr.get("cue_ids") or [])
+    if narr.get("cue_id") is not None:
+        ids.append(narr["cue_id"])
+    ends = [cue_ends[i] for i in ids if i in cue_ends]
+    return max(ends) if ends else None
+
+
+def audit(shotlist, asr_words, early_tol, late_tol,
+          variants=frozenset(), cue_ends=None):
     violations = []
     stats = {"words_mode_shots": 0, "words_checked": 0, "variant_pairs": 0,
              "groups_mode_shots": 0, "groups_checked": 0}
     for p in check_asr_stamps(asr_words):
         violations.append(f"ASR stamps: {p}")
     shots = sorted(shotlist["shots"], key=lambda s: s["start"])
+    if cue_ends:
+        # v2.10 (lab F-SYNC-3): bind each shot's cue end (the
+        # end of its LAST narration cue) for pair_shot's
+        # boundary exemption. Shots whose cues are unknown to
+        # the map keep the frame-quantized reference.
+        bound = []
+        for s in shots:
+            ce = _shot_cue_end(s, cue_ends)
+            bound.append({**s, "cue_end": ce}
+                         if ce is not None else s)
+        shots = bound
     # Item 18 pre-scan (v2.9): how many statements of each
     # mode the DATA holds, counted independently of the
     # audit branches below (see the liveness guard at the
@@ -1028,6 +1162,13 @@ def main() -> int:
                          "(JSON, v2.7 A5): consumed ONLY when the raw "
                          "stream fails the stamp sanity check; every "
                          "recorded old value must match the raw atom")
+    ap.add_argument("--cues", default=None,
+                    help="cue sheet (JSON, {spans: [...]}) the shots' "
+                         "narration cue ids resolve against; when "
+                         "given, the full-consumption boundary "
+                         "exemption is measured from each shot's "
+                         "last cue end instead of the frame-quantized "
+                         "shot end (v2.10, lab F-SYNC-3)")
     args = ap.parse_args()
     limits = json.loads(Path(args.limits).read_text(encoding="utf-8"))
     gates = limits.get("gates") or {}
@@ -1084,7 +1225,23 @@ def main() -> int:
             return 1
         print(f"adjudications: {len(variants)} variant pair(s) from "
               f"{args.adjudications} (sha256 {adj_sha})")
-    violations, stats = audit(shotlist, asr, early, late, variants)
+    cue_ends = None
+    if args.cues:
+        try:
+            cue_ends = cue_end_map(json.loads(
+                Path(args.cues).read_text(encoding="utf-8")))
+        except (OSError, ValueError, TypeError) as e:
+            print(f"FAIL — cue sheet unusable: {e}")
+            return 1
+        if not cue_ends:
+            print(f"FAIL — cue sheet {args.cues} carries no usable "
+                  f"spans; refusing to guess cue ends")
+            return 1
+        print(f"cue ends: {len(cue_ends)} cue(s) from {args.cues}; "
+              f"the full-consumption exemption is measured from "
+              f"each shot's last cue end (v2.10, lab F-SYNC-3)")
+    violations, stats = audit(shotlist, asr, early, late, variants,
+                              cue_ends=cue_ends)
     print(f"word-sync audit: {stats['words_mode_shots']} words-mode shots, "
           f"{stats['words_checked']} words checked "
           f"({stats['variant_pairs']} adjudicated variant pair(s), "

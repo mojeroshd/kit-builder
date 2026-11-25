@@ -326,10 +326,32 @@ def main() -> int:
               f"({len(variants)} variant pair(s), sha256 "
               f"{adjudications_sha[:12]}…)")
     shotlist_doc = json.loads(shotlist_p.read_bytes())
+    # Cue ends for the boundary exemption (v2.10, lab F-SYNC-3):
+    # the cue sheet is a required preflight input, already
+    # hash-bound into the record below; parse it here so the
+    # word-sync layer measures its exemption from each shot's
+    # last cue end rather than the frame-quantized shot end.
+    # An unusable cue sheet fails closed at this layer.
+    try:
+        cue_ends = wsa.cue_end_map(
+            json.loads(Path(a.cues).read_bytes()))
+    except (OSError, ValueError, TypeError) as e:
+        print(f"PREFLIGHT FAIL at word-sync: cue sheet unusable: "
+              f"{e}")
+        print("no preflight record written — the full render "
+              "must not start")
+        return 1
+    if not cue_ends:
+        print("PREFLIGHT FAIL at word-sync: cue sheet carries no "
+              "usable spans; cue ends cannot be resolved")
+        print("no preflight record written — the full render "
+              "must not start")
+        return 1
     violations, stats = wsa.audit(
         shotlist_doc, asr_words,
         gates_l.get("word_sync_early_tolerance_s", 0.05),
-        gates_l.get("word_sync_late_tolerance_s", 0.20), variants)
+        gates_l.get("word_sync_late_tolerance_s", 0.20), variants,
+        cue_ends=cue_ends)
     if violations:
         print(f"PREFLIGHT FAIL at word-sync: {len(violations)} "
               f"violation(s) ({stats['words_mode_shots']} "
@@ -354,7 +376,8 @@ def main() -> int:
     # must agree within a frame.
     try:
         assembled = na.assemble_shotlist(shotlist_doc, asr_words,
-                                         variants)
+                                         variants,
+                                         cue_ends=cue_ends)
     except ValueError as e:
         print(f"PREFLIGHT FAIL at assembly: {e}")
         print("no preflight record written — the full render "
