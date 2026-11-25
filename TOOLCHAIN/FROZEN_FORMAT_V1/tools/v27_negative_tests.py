@@ -69,7 +69,11 @@ for name, want in sorted(H5.items()):
     asr = json.loads((d / "a.json").read_text())
     sl = json.loads((d / "s.json").read_text())
     atoms = asr if isinstance(asr, list) else asr.get("words", [])
-    violations, _stats = wsa.audit(sl, atoms, 0.35, 0.6)
+    # v2.9 (item 18; harvest-7 audit-5 D-5): production
+    # tolerances — v2.7 ran this table at 0.35/0.6, so the
+    # suite certified verdicts the production gate (0.05/0.20,
+    # limits.json) would not produce.
+    violations, _stats = wsa.audit(sl, atoms, 0.05, 0.20)
     case("harvest5 word-sync " + name, len(violations) == want,
          f"got {len(violations)}, want {want}")
 

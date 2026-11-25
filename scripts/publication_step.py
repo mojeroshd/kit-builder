@@ -102,6 +102,16 @@ def validate_srt(data, narration, notes=None, *, duration_ms=None,
             # match just as a shift does.
             first = len(words)
             last = first + len(cue_words) - 1
+            if last >= len(word_times):
+                # v2.9 (item 22; harvest-7 audit-5 lead): an
+                # SRT carrying MORE words than the narration
+                # ran off the end of the timing record with an
+                # uncaught IndexError — name it instead.
+                raise ValueError(
+                    f'SRT cue {expected}: the SRT carries more '
+                    f'words than the narration\'s '
+                    f'{len(word_times)} — captions desynced '
+                    f'from the audio')
             exp_start, exp_end = word_times[first][0], \
                 word_times[last][1]
             if start < exp_start - TIMING_TOLERANCE_MS \
