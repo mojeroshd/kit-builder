@@ -89,6 +89,9 @@ def main() -> int:
                                     "of the United States, 1792.",
                 "narration_line": "the bankers met at noon",
                 "credit": CREDIT, "content_class": "document",
+                # v2.7 D4: the fixture band fits this text block
+                "text_block": {"x0": 0.1087, "y0": 0.4075,
+                               "x1": 0.8913, "y1": 0.5925},
             }
         (td / "pool.json").write_text(json.dumps({"assets": pool_assets}))
 

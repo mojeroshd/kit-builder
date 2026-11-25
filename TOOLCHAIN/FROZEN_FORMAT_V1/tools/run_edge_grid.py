@@ -98,6 +98,11 @@ def build_grid(work: Path):
             "file": fname, "verdict": "PASS",
             "license": "Public domain", "narration_line": line,
             "credit": shot.get("credit") or "Public domain"}
+        # v2.7 D4: a banded case's text block is its own band —
+        # the grid case is a coherent mini-episode.
+        _band = (shot.get("props") or {}).get("band")
+        if _band:
+            pool_assets[f"A-{cid}"]["text_block"] = dict(_band)
         spans.append({"id": f"C-{cid}", "span_start": t,
                       "span_end": t + dur, "text": line})
         t += dur

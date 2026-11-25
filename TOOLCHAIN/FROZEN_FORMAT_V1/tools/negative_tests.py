@@ -175,6 +175,10 @@ def main() -> int:
             pool["assets"][f"A{i + 1}"] = {"file": f"a{i + 1}.jpg", "verdict": "PASS",
                                            "license": "Public domain", "narration_line": "fixture",
                                            "credit": "Public domain"}
+        # v2.7 D4: the DocPage fixtures below ride asset A1 with
+        # the band {0.15, 0.3, 0.85, 0.7} — its text block.
+        pool["assets"]["A1"]["text_block"] = {
+            "x0": 0.15, "y0": 0.3, "x1": 0.85, "y1": 0.7}
         (td / "pool.json").write_text(json.dumps(pool))
         cues = {"spans": [{"id": f"C{i + 1:02d}", "span_start": i * 6.0, "span_end": i * 6.0 + 6.0}
                           for i in range(len(GOOD_PROPS))]}

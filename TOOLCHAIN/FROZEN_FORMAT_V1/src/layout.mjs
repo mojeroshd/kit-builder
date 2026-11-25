@@ -863,25 +863,49 @@ function buildSlope(shot, ctx, plot, L) {
   lo -= span * 0.08;
   hi += span * 0.08;
   const y = (v) => botY - ((v - lo) / (hi - lo)) * (botY - topY);
-  // Label collisions are unrepresentable: endpoints closer than a
-  // label height on either side fail the layout, they do not overlap.
-  for (const side of ['before', 'after']) {
-    const ys = lines.map((ln) => y(ln[side])).sort((a, b) => a - b);
-    for (let i = 1; i < ys.length; i++) {
-      if (ys[i] - ys[i - 1] < lh * 1.05) {
-        throw new LimitError(`${shot.shot_id}: SlopeChart ${side} labels collide — spread the values or drop a line`);
+  // Endpoint labels (v2.7 D1): endpoints closer than a label
+  // height used to fail the layout closed, so a crossing chart
+  // could not show its true endpoints (E9_12 dropped Dec 1959's
+  // near-tie: claims $19.4B vs gold $19.5B). Labels now STAGGER:
+  // on each side, labels keep their endpoints' order and are
+  // relaxed to a minimum separation of one label height,
+  // centred on the cluster's true centroid and clamped to the
+  // plot. The LINES keep their true endpoints — only the label
+  // boxes move, by the smallest amount that separates them.
+  // A side whose labels cannot fit the plot even staggered
+  // still fails closed.
+  const stagger = (vals) => {
+    const order = vals.map((v, i) => [y(v), i]).sort((a, b) => a[0] - b[0]);
+    const pos = order.map(([yy]) => yy);
+    const minSep = lh * 1.05;
+    for (let i = 1; i < pos.length; i++) {
+      if (pos[i] - pos[i - 1] < minSep) pos[i] = pos[i - 1] + minSep;
+    }
+    const over = pos[pos.length - 1] - botY;
+    if (over > 0) {
+      for (let i = 0; i < pos.length; i++) pos[i] -= over;
+      for (let i = pos.length - 2; i >= 0; i--) {
+        if (pos[i + 1] - pos[i] < minSep) pos[i] = pos[i + 1] - minSep;
       }
     }
-  }
+    if (pos[0] < topY) {
+      throw new LimitError(`${shot.shot_id}: SlopeChart labels cannot be staggered inside the plot — drop a line`);
+    }
+    const out = new Array(vals.length);
+    order.forEach(([, i], k) => { out[i] = pos[k]; });
+    return out;
+  };
+  const beforeLabelY = stagger(lines.map((ln) => ln.before));
+  const afterLabelY = stagger(lines.map((ln) => ln.after));
   const geoLines = lines.map((ln) => ({
     x1: round2(x1), y1: round2(y(ln.before)), x2: round2(x2), y2: round2(y(ln.after)),
     color: ln.label === hl ? CH.gold : ln.after > ln.before ? CH.teal : ln.after < ln.before ? CH.rust : CH.muted,
     w: round2((ln.label === hl ? 4.5 : 2.5) * s),
   }));
   const labels = [];
-  for (const ln of lines) {
-    labels.push(chartLabel(leftText(ln), plot.x, y(ln.before) - lh / 2, leftW, 'garamond700', labelSize, CH.ink, 'right'));
-    labels.push(chartLabel(rightText(ln), x2 + 16 * s, y(ln.after) - lh / 2, rightW, 'garamond700', labelSize, CH.ink, 'left'));
+  for (const [i, ln] of lines.entries()) {
+    labels.push(chartLabel(leftText(ln), plot.x, beforeLabelY[i] - lh / 2, leftW, 'garamond700', labelSize, CH.ink, 'right'));
+    labels.push(chartLabel(rightText(ln), x2 + 16 * s, afterLabelY[i] - lh / 2, rightW, 'garamond700', labelSize, CH.ink, 'left'));
   }
   labels.push(chartLabel(c.beforeLabel, x1 - measureText(c.beforeLabel, 'garamond400', labelSize), plot.y, measureText(c.beforeLabel, 'garamond400', labelSize), 'garamond400', labelSize, CH.muted, 'left'));
   labels.push(chartLabel(c.afterLabel, x2, plot.y, measureText(c.afterLabel, 'garamond400', labelSize), 'garamond400', labelSize, CH.muted, 'left'));

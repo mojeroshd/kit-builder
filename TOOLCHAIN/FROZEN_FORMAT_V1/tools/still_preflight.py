@@ -140,6 +140,43 @@ def verify_record(record) -> bool:
     return sha256_bytes(_canonical(record)) == stored
 
 
+def band_edge_crops(still_path, bbox, out_dir, shot_id,
+                    frame_w, frame_h):
+    """v2.7 D4: the band-fit visual proof. Crop a strip around
+    each edge of the manifest band bbox (scaled from manifest
+    frame pixels to the still's pixels), enlarge 2x, and save
+    the four strips where a reviewer can SEE whether the band
+    slices characters or encloses blank page — the check the
+    owner's eye did on E9. Returns [{side, file, sha256}]."""
+    from PIL import Image
+    im = Image.open(still_path)
+    sw, sh = im.size
+    kx, ky = sw / frame_w, sh / frame_h
+    bx, by = bbox["x"] * kx, bbox["y"] * ky
+    bw, bh = bbox["w"] * kx, bbox["h"] * ky
+    half = 24
+    strips = {
+        "left": (bx - half, by - 8, bx + half, by + bh + 8),
+        "right": (bx + bw - half, by - 8, bx + bw + half, by + bh + 8),
+        "top": (bx - 8, by - half, bx + bw + 8, by + half),
+        "bottom": (bx - 8, by + bh - half, bx + bw + 8, by + bh + half),
+    }
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out = []
+    for side, (x0, y0, x1, y1) in strips.items():
+        box = (max(0, int(x0)), max(0, int(y0)),
+               min(sw, int(x1)), min(sh, int(y1)))
+        crop = im.crop(box)
+        crop = crop.resize((crop.width * 2, crop.height * 2),
+                           Image.BILINEAR)
+        f = out_dir / f"{shot_id}_edge-{side}.png"
+        crop.save(f)
+        out.append({"side": side, "file": f.name,
+                    "sha256": sha256_bytes(f.read_bytes())})
+    return out
+
+
 def stills_provenance(stills_dir: Path) -> dict:
     """Provenance for the host-render step (R5-#15 half): every
     still in the dir, bound by hash, plus a dir fingerprint =
@@ -366,6 +403,50 @@ def main() -> int:
             "fps": a.fps,
         })
 
+    # --- band-fit layer (v2.7 D4): for every banded shot, the
+    # edge crops from the still where the band is complete —
+    # the "band" probe when the build recorded one, else the
+    # key still (the band is complete there by construction).
+    # A banded shot with no manifest band or no usable still
+    # fails the preflight: the fit must be visually verified
+    # per episode, not adjudicated from geometry.
+    band_fit = {}
+    band_els = {}
+    for mshot in manifest_doc["shots"]:
+        for el in mshot.get("elements", []):
+            if el.get("kind") == "band":
+                band_els[mshot["shot_id"]] = el
+    env = manifest_doc.get("env") or {}
+    for shot in shotlist["shots"]:
+        sid = shot["shot_id"]
+        if not (shot.get("props") or {}).get("band"):
+            continue
+        el = band_els.get(sid)
+        stills = by_shot.get(sid) or []
+        chosen = next((p for label, p in stills
+                       if label.lower() == "band"), None)
+        if chosen is None and stills:
+            chosen = bsp.key_still(stills)
+        if el is None or chosen is None:
+            print(f"PREFLIGHT FAIL at band-fit: {sid} is banded "
+                  f"but has {'no manifest band element' if el is None else 'no usable still'} "
+                  f"— the band fit cannot be visually verified")
+            print("no preflight record written — the full render "
+                  "must not start")
+            return 1
+        crops = band_edge_crops(
+            chosen, el["bbox"], pack_dir / "band-edges", sid,
+            env.get("width", 1920), env.get("height", 1080))
+        band_fit[sid] = {
+            "still": chosen.name,
+            "still_sha256": sha256_bytes(chosen.read_bytes()),
+            "bbox": el["bbox"],
+            "crops": crops,
+        }
+    if band_fit:
+        print(f"preflight: band-fit crops PASS ({len(band_fit)} "
+              f"banded shot(s), edge strips in the pack)")
+
     record = {
         "tool": "still_preflight.py",
         "version": "2.2",
@@ -380,8 +461,10 @@ def main() -> int:
         "fps": a.fps,
         "layers": {"validator": "PASS", "layout": "PASS",
                    "geometry": "PASS", "word_sync": "PASS",
-                   "window_gates": "PASS", "stills_pack": "PASS"},
+                   "window_gates": "PASS", "stills_pack": "PASS",
+                   "band_fit": "PASS"},
         "probes": probes,
+        "band_fit": band_fit,
         "window_gates": wg["window_gates"],
         "asset_mix": mix,
         "asr_words_sha256": sha256_bytes(asr_raw),

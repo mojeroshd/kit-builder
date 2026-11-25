@@ -1049,6 +1049,55 @@ def check_text_fidelity(v: Violations, shots, cues, extra_adj):
     return stats
 
 
+def check_band_fit(v: Violations, shot_id: str, band: dict,
+                   entry, limits: dict):
+    """v2.7 Group D4 — band fit. The highlight band must fit
+    the asset's measured text block (pool field text_block,
+    measured at pool stage by tools/measure_text_block.py):
+    every band edge must sit within gates.band_fit_margin_frac
+    of the corresponding text-block edge. A band inside the
+    block slices characters; a band outside it encloses blank
+    page. Both shipped in E9 (owner's viewing, 2026-11-25) —
+    the scene-stage adjudication ADJ-E9-D11 had waved the
+    overshoot through as declared geometry; this gate makes
+    the adjudication unnecessary. A banded asset with no
+    measured text_block fails closed."""
+    m = (limits.get("gates") or {}).get("band_fit_margin_frac", 0.01)
+    tb = (entry or {}).get("text_block")
+    if not tb:
+        v.add(f"{shot_id}: banded DocPage asset carries no "
+              f"measured text_block — measure it at pool stage "
+              f"(tools/measure_text_block.py) and record it in "
+              f"the pool (v2.7 D4 band fit)")
+        return
+    if not all(k in tb for k in ("x0", "y0", "x1", "y1")) \
+            or not (0 <= tb["x0"] < tb["x1"] <= 1
+                    and 0 <= tb["y0"] < tb["y1"] <= 1):
+        v.add(f"{shot_id}: pool text_block is malformed {tb!r} "
+              f"(v2.7 D4 band fit)")
+        return
+    sides = [
+        ("left", band["x0"] - tb["x0"], "slices the first "
+         "characters of the lines" if band["x0"] > tb["x0"]
+         else "leaves a blank strip inside the band's left edge"),
+        ("right", tb["x1"] - band["x1"], "slices the last "
+         "characters of the lines" if band["x1"] < tb["x1"]
+         else "leaves a blank strip inside the band's right edge"),
+        ("top", band["y0"] - tb["y0"], "cuts the first line(s)"
+         if band["y0"] > tb["y0"] else
+         "encloses blank page above the first line"),
+        ("bottom", tb["y1"] - band["y1"], "cuts the last line(s)"
+         if band["y1"] < tb["y1"] else
+         "encloses blank page below the last line"),
+    ]
+    for side, diff, effect in sides:
+        if abs(diff) > m:
+            v.add(f"{shot_id}: band fit — the band's {side} edge "
+                  f"is {abs(diff):.3f} of the page away from the "
+                  f"text block's {side} edge (margin "
+                  f"{m:.3f}), which {effect} (v2.7 D4)")
+
+
 def _str_check(v: Violations, shot_id: str, value, max_chars: int, label: str):
     if not isinstance(value, str) or not value.strip():
         v.add(f"{shot_id}: {label} missing text")
@@ -1467,6 +1516,8 @@ def _main_inner() -> int:
             if band:
                 if not (0 <= band["x0"] < band["x1"] <= 1 and 0 <= band["y0"] < band["y1"] <= 1):
                     v.add(f"{sid}: band geometry outside image or degenerate")
+                else:
+                    check_band_fit(v, sid, band, entry, limits)
             focus = props.get("focus")
             if focus:
                 if not (0 <= focus["x0"] < focus["x1"] <= 1 and 0 <= focus["y0"] < focus["y1"] <= 1):
