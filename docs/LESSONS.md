@@ -409,3 +409,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L403 (voice,toolchain): A mandated gate design (ASR stamp sanity by ordering geometry) proved unimplementable on the real data it was meant to police: it would have failed every clean episode while still missing the actual defect pair.
 - L404 (scene_sample,toolchain): A highlight band that sliced characters and enclosed blank page shipped through every gate and an adjudication, and was caught only by the owner's viewing of the finished film.
 - L405 (scene_sample,toolchain): An entire statement mode (groups) went unaudited through v2.6 while every report said the word-sync audit passed; real violations sat in the unexamined mode.
+- L406 (toolchain): The validator, the window gates and the layout disagreed about how many words a text has, so hold/fit verdicts depended on which tool judged first.
