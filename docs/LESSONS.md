@@ -422,3 +422,4 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L416 (toolchain,scene_sample): Measured text blocks silently excluded real lines and included borders/noise, so the band-fit gate judged bands against blocks that were not the text — passing bands that slice lines and failing honest ones.
 - L417 (toolchain): Deleting or neutering whole checks (groups-mode word-sync, the binding threshold, plate-lead, band-draw) left every suite green — the battery certified a library that no longer contained the fixes it claimed.
 - L418 (toolchain,scene_sample): A correct fix appeared to regress a green suite; weakening the fix to re-green it would have reinstated the Critical defect the round existed to close.
+- L419 (toolchain,scene_sample): A fidelity gate that passed a meaning-changing number form (13 banks vs the thirteenth bank) on both directions, with the repo's own negative suite asserting the pass was correct.
