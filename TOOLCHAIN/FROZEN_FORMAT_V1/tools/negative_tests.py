@@ -745,7 +745,7 @@ def main() -> int:
 
         def binding_shotlist(cue_id, override=None):
             props = {"focal": {"x": 0.5, "y": 0.5},
-                     "card": {"text": "A CARD", "reveal": [0.4, 1.0], "out": 5.8}}
+                     "card": {"title": "A CARD", "reveal": [0.4, 1.0], "out": 5.8}}
             if override:
                 props["asset_override"] = override
             return {"shots": [{"shot_id": "R-BIND", "template": "PhotoCard",

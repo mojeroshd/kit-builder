@@ -193,7 +193,8 @@ def main() -> int:
              "bbox": {"x": 96, "y": 66, "w": 128, "h": 38},
              "frames": {"from": 6, "to": 89}},
             {"id": "G2:quote", "kind": "text", "role": "quote", "plate": True,
-             "text": "A QUOTED LINE", "fontSize": 20,
+             "text": "A QUOTED LINE", "fontKey": "garamond400",
+             "fontSize": 15,
              "bbox": {"x": 100, "y": 70, "w": 120, "h": 30},
              "frames": {"from": 6, "to": 89}}]}]}
         good_v = make_video("qgood", {"from": 6, "bbox": (100, 70, 120, 30),
@@ -224,7 +225,8 @@ def main() -> int:
              "bbox": {"x": 60, "y": 50, "w": 200, "h": 80},
              "frames": {"from": 12, "to": 80}},
             {"id": "G3:title", "kind": "text", "role": "title", "plate": False,
-             "text": "A CHART TITLE", "fontSize": 20,
+             "text": "A CHART TITLE", "fontKey": "playfair700",
+             "fontSize": 20,
              "bbox": {"x": 60, "y": 34, "w": 160, "h": 14},
              "frames": {"from": 12, "to": 89}}]}]}
         good_v = make_video("cgood", {"from": 12, "bbox": (44, 34, 232, 112),

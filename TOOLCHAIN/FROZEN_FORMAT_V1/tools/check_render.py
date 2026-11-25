@@ -823,12 +823,18 @@ def _run(args) -> int:
                 if t["kind"] != "text":
                     continue
                 tb = t["bbox"]
-                if (tb["x"] >= pb["x"] - 1 and tb["y"] >= pb["y"] - 1
-                        and tb["x"] + tb["w"] <= pb["x"] + pb["w"] + 1
-                        and tb["y"] + tb["h"] <= pb["y"] + pb["h"] + 1):
-                    kids[t["id"]] = t
-                if t["id"] == stem or t["id"].startswith(stem + "-"):
-                    kids[t["id"]] = t
+                contained = (
+                    tb["x"] >= pb["x"] - 1 and tb["y"] >= pb["y"] - 1
+                    and tb["x"] + tb["w"] <= pb["x"] + pb["w"] + 1
+                    and tb["y"] + tb["h"] <= pb["y"] + pb["h"] + 1)
+                paired = (t["id"] == stem
+                          or t["id"].startswith(stem + "-"))
+                if contained and paired:
+                    kids[t["id"]] = (t, "contained + id-paired")
+                elif contained:
+                    kids[t["id"]] = (t, "contained")
+                elif paired:
+                    kids[t["id"]] = (t, "id-paired")
             if not kids:
                 F(f"{e['id']}: plate carries no identifiable "
                              f"content — no text element is contained in "
@@ -836,12 +842,13 @@ def _run(args) -> int:
                              f"(early-detection layer, 2026-11-23)")
                 continue
             full_opacity_e = e["frames"]["from"] + PLATE_FADE_FRAMES
-            for kid in kids.values():
+            for kid, origin in kids.values():
                 onset_k = _onset_of(kid)
                 if full_opacity_e < onset_k - lead_e:
                     F(f"{sid}: plate {e['id']} reaches full opacity at frame "
                       f"{full_opacity_e} but element {kid['id']} it backs "
-                      f"lands at frame {onset_k} — the plate leads this "
+                      f"({origin}) lands at frame {onset_k} — the plate "
+                      f"leads this "
                       f"element by {(onset_k - full_opacity_e) / fps_e:.2f}s, "
                       f"over plate_max_lead_s "
                       f"{gates_a.get('plate_max_lead_s', 0.3)} "
