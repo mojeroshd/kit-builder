@@ -1,0 +1,306 @@
+{
+ "assets": {
+  "doc-contract-017": {
+   "file": "doc-contract-017.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Report p. 5 (PDF p. 17): margin and guarantee paragraphs; the six broker-dealers named (Bache Halsey, Merrill Lynch, Dean Witter, A.G. Edwards, E.F. Hutton, Paine Webber); footnote 1/ defines silver futures contracts as contracts for the purchase or sale of 5,000 ounces of silver.",
+   "narration_line": "A silver futures contract is a promise: five thousand ounces of silver, delivered at a set price on a set date.",
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "doc-buildup-043": {
+   "file": "doc-buildup-043.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Report p. 32 (PDF p. 43): section '2. Buildup in the Hunt Silver Position'; the paragraph records the position rising from approximately 123 million ounces at July 31, 1979 to 195 million ounces at January 1, 1980, and the price from approximately $9.00 to approximately $35.00 per ounce.",
+   "narration_line": "By New Year's Day, 1980, the position had grown from a hundred and twenty-three million ounces to a hundred and ninety-five million.",
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain",
+   "text_block": {
+    "line_pitch": 0.01523,
+    "line_pitch_x": 0.02005,
+    "lines": 5,
+    "region": [
+     0.09,
+     0.748,
+     0.83,
+     0.815
+    ],
+    "source_sha256": "303f2692e583726a64940c7b8b27d6d94099c6928e66a3c46b8c57933056d86b",
+    "tool": "measure_text_block/2.9",
+    "x0": 0.1278,
+    "x1": 0.8231,
+    "y0": 0.7531,
+    "y1": 0.8146
+   }
+  },
+  "doc-brokers-018": {
+   "file": "doc-brokers-018.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Report p. 6 (PDF p. 18): the six broker-dealers' $3.35 billion apparent value against $1.1 billion equity; the closing paragraph records that the firms' decision makers were 'without current or specific knowledge of the extent of the Hunts' silver trading activities with other firms'.",
+   "narration_line": "Six big brokerages carried pieces of this position, and not one of them knew how big the whole thing was.",
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain",
+   "text_block": {
+    "line_pitch": 0.01527,
+    "line_pitch_x": 0.02012,
+    "lines": 7,
+    "region": [
+     0.09,
+     0.666,
+     0.84,
+     0.7605
+    ],
+    "source_sha256": "9e61ce966da98dbffe88021aa72607d3c4f716f15fb879acbaa594fe85d6e177",
+    "tool": "measure_text_block/2.9",
+    "x0": 0.1059,
+    "x1": 0.798,
+    "y0": 0.6665,
+    "y1": 0.7599
+   }
+  },
+  "doc-liqonly-046": {
+   "file": "doc-liqonly-046.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Report p. 35 (PDF p. 46): 'On Monday, January 21, Comex imposed an \"emergency\" rule limiting silver futures trading to liquidation only. The next morning, CBT followed suit'; the same page records the spot price falling from $29.75 to $10.80 in the fourteen business days through Thursday, March 27.",
+   "narration_line": "On Monday, January twenty-first, the exchange changed the rules. Liquidation only.",
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain",
+   "text_block": {
+    "line_pitch": 0.0155,
+    "line_pitch_x": 0.02046,
+    "lines": 9,
+    "region": [
+     0.09,
+     0.433,
+     0.85,
+     0.575
+    ],
+    "source_sha256": "2f1111a05cc8b6b18b2dbc7e9850d77d5c1f7f2b0d835b13655475ff5672546a",
+    "tool": "measure_text_block/2.9",
+    "x0": 0.1661,
+    "x1": 0.8423,
+    "y0": 0.4448,
+    "y1": 0.5739
+   }
+  },
+  "doc-bache-129": {
+   "file": "doc-bache-129.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Report p. 118: Bache's five public representations, numbered 1-5 ('At no time did Bache fail to meet all capital requirements...' is item 2), followed by the staff's gloss: 'Neither of these documents contains any additional information that would inform Bache Halsey's customers or the public of the precariousness of Bache Group's overall financial situation.' Read for exactly what it prints.",
+   "narration_line": "Their main broker, Bache, told the public this. What Bache did not say: its own public documents gave no hint of how precarious the firm's position had become.",
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "photo-bar-jm500": {
+   "file": "photo-bar-jm500.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "A Johnson Matthey silver bar on a black background, stamped '500 grammes / SILVER BULLION / 999 / LONDON' \u2014 a specimen bar, read for exactly what it prints.",
+   "narration_line": "Whose silver was it? Who ended up with the money? And who was left holding the metal?",
+   "credit": "Wikimedia Commons \u00b7 Public domain",
+   "content_class": "photograph",
+   "license": "Public domain"
+  },
+  "photo-vault": {
+   "file": "photo-vault.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Black-and-white photograph of the New York Fed's gold vault door; 800x534, soft focus \u2014 recorded; a timeless archival frame for the margin-deposit beat, not presented as a 1980 scene.",
+   "narration_line": "You post a deposit, called margin, and the bet is settled in cash every single day.",
+   "credit": "Federal Reserve Bank of New York \u00b7 Public domain",
+   "content_class": "photograph",
+   "license": "Public domain"
+  },
+  "photo-pit": {
+   "file": "photo-pit.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "A modern Chicago trading floor crowd (electronic boards visible) \u2014 a period-imperfect atmosphere backing for the daily variation-margin wires, used because its license is certain; it is not presented as a 1980 photograph. Recorded openly for the D4 attestation.",
+   "narration_line": "If the price rises, the gain is wired into your account that day. If it falls, you wire the loss. No exceptions, no extensions.",
+   "credit": "Wikimedia Commons \u00b7 CC BY 2.0",
+   "content_class": "photograph",
+   "license": "CC BY 2.0"
+  },
+  "photo-bars-scottsdale": {
+   "file": "photo-bars-scottsdale.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "A Scottsdale Silver 100 Troy Ounce bar resting on cast silver bars, stamped 'Scottsdale Silver / 100 Troy Ounce' \u2014 read for exactly what it prints.",
+   "narration_line": "They bought the metal itself, in bars, and they bought futures on top of it, in New York and in Chicago.",
+   "credit": "Wikimedia Commons \u00b7 CC BY-SA 4.0",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0"
+  },
+  "photo-morgan": {
+   "file": "photo-morgan.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Obverse of an 1879-S Morgan silver dollar: Liberty profile, 'E PLURIBUS UNUM / LIBERTY / 1879' \u2014 a specimen of silver as money (not a scene); PNG with transparency, flattens onto the scene's dark field. The Liberty head is registered as the face box so the statement plate keeps off it.",
+   "narration_line": "The door swung one way. They could still sell, but they couldn't buy.",
+   "credit": "Wikimedia Commons \u00b7 Public domain",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face": {
+    "x0": 0.28,
+    "x1": 0.6,
+    "y0": 0.15,
+    "y1": 0.68
+   }
+  },
+  "photo-eccles": {
+   "file": "photo-eccles.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "The Federal Reserve Eccles Building in 1937, black-and-white archival photograph \u2014 the system's house as an archival frame for the Ledger settlement, not presented as a 1980 scene.",
+   "narration_line": "So who was paid, who profited, and who bore the cost? The brokers were kept whole. The position was unwound, not defaulted. The risk moved to the banks. Who profited? Nobody.",
+   "credit": "Library of Congress \u00b7 Public domain",
+   "content_class": "photograph",
+   "license": "Public domain"
+  },
+  "photo-beaufort": {
+   "file": "photo-beaufort.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Aerial photograph of Beaufort Sea ice \u2014 the Arctic Ocean under which the Engelhard settlement's oil licences lay.",
+   "narration_line": "One more debt, seven hundred and two million dollars owed to the Engelhard company, was settled with oil licences under the Arctic Ocean, and silver Engelhard already held. The family kept its oil.",
+   "credit": "NASA \u00b7 Public domain",
+   "content_class": "photograph",
+   "license": "Public domain"
+  },
+  "photo-courthouse": {
+   "file": "photo-courthouse.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "The columns of the Tampa federal courthouse, portrait orientation \u2014 a generic federal-court frame for the liability and bankruptcy beats; not identified on screen as the Hunts' court.",
+   "narration_line": "Eight years later, a federal jury found the brothers liable for conspiring to corner the market. Within months they were in bankruptcy court. Within a year, they were barred from trading commodities at all. The regulators went back and rewrote the rulebook.",
+   "credit": "Wikimedia Commons \u00b7 CC BY 2.0",
+   "content_class": "photograph",
+   "license": "CC BY 2.0",
+   "face_none": {
+    "identity_audit_ref": "photo-courthouse",
+    "checked_by": "lab agent visual audit (image viewed at pool audit)",
+    "checked_on": "2026-11-25"
+   }
+  },
+  "photo-manhattan-night": {
+   "file": "photo-manhattan-night.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "A modern Manhattan night skyline including post-1980 towers \u2014 used only as timeless night atmosphere under the closing reflection (no period claim is made by the Echo's lines); the anachronism is recorded here and in the run notes.",
+   "narration_line": "The question the six days left behind was never about silver. It was about whose money backs a market, and who pays when it fails.",
+   "credit": "Wikimedia Commons \u00b7 CC BY-SA 4.0",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0"
+  },
+  "photo-bullion-bar": {
+   "file": "photo-bullion-bar.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "A plain cast silver bullion bar filling the frame, unmarked (no legible stamps) \u2014 the metal itself as a texture under the position-vs-stocks count.",
+   "narration_line": "One hundred and ninety-five million ounces, against total reported silver stocks in the United States of about three hundred and forty million.",
+   "credit": "Wikimedia Commons \u00b7 CC BY 2.0",
+   "content_class": "photograph",
+   "license": "CC BY 2.0"
+  },
+  "photo-cbot-1885": {
+   "file": "photo-cbot-1885.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "An 1885 engraving of the Chicago Board of Trade building ('BOARD OF TRADE' and 'ERECTED 1885' legible on the facade) \u2014 the futures exchange's historic home as an archival frame for the futures count; an engraving, not a photograph, recorded as read.",
+   "narration_line": "Their futures alone came to 19,350 contracts \u2014 96.8 million ounces.",
+   "credit": "Wikimedia Commons \u00b7 Public domain",
+   "content_class": "photograph",
+   "license": "Public domain"
+  },
+  "photo-morgan-reverse": {
+   "file": "photo-morgan-reverse.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Reverse of a worn Morgan silver dollar (an 1893-S): the eagle, 'UNITED STATES OF AMERICA / In God We Trust / ONE DOLLAR', photographed on wood \u2014 the dollar's other face for the Silver Thursday close.",
+   "narration_line": "The next day was Silver Thursday. Silver closed at ten dollars and eighty cents an ounce.",
+   "credit": "Wikimedia Commons \u00b7 Public domain",
+   "content_class": "photograph",
+   "license": "Public domain"
+  },
+  "photo-bar-jm100": {
+   "file": "photo-bar-jm100.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "A Johnson Matthey 100 oz silver bar, stamped 'JOHNSON MATTHEY / 100 OZ / 999' \u2014 read for exactly what it prints; used as the backing under the spot-vs-futures price chart.",
+   "narration_line": "In January, the price had touched fifty dollars an ounce. By the tenth of March it was under thirty, and falling.",
+   "credit": "Wikimedia Commons \u00b7 CC BY-SA 4.0",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0"
+  },
+  "doc-exhibit-015": {
+   "file": "doc-exhibit-015.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Report p. 3 (Summary of Events): 'For six days late in March 1980 it appeared to government officials, Wall Street and the public at large that a default by a single family on its obligations in the plummeting silver market might seriously disrupt the' \u2014 the sentence completes on p. 4. The band covers the four lines on this page.",
+   "narration_line": "In October 1982, America's securities regulator published what it had found about a single family. The family was the Hunts of Texas. The market was silver \u2014 and for six days, officials feared it might break the financial system.",
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain",
+   "text_block": {
+    "x0": 0.1543,
+    "y0": 0.8535,
+    "x1": 0.8303,
+    "y1": 0.913,
+    "lines": 4,
+    "line_pitch": 0.01533,
+    "line_pitch_x": 0.02018,
+    "source_sha256": "6134c23725ec19a707242f6e60aabdca10fe3146057effd5a1fa676339450224"
+   }
+  },
+  "doc-london-092": {
+   "file": "doc-london-092.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Report p. 81: 'The Hunts told Bache Group representatives they had nine million ounces of unencumbered bullion stored in London and offered three million ounces to Bache Group in lieu of margin, which Bache Group accepted.' The band covers those four lines.",
+   "narration_line": "Out of cash, the brothers offered silver instead. A week later, on the night of March twenty-sixth, at the Drake Hotel in New York, Herbert Hunt told his brokers there was no more cash or collateral.",
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain",
+   "text_block": {
+    "x0": 0.1626,
+    "y0": 0.4479,
+    "x1": 0.8386,
+    "y1": 0.5031,
+    "lines": 4,
+    "line_pitch": 0.01526,
+    "line_pitch_x": 0.02018,
+    "source_sha256": "dae39b60cce0aeba02651b3b46c3b1b9a936ffaf074b88dbbcb506feb02befb5"
+   }
+  },
+  "doc-table-025": {
+   "file": "doc-table-025.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Report p. 13: Table II, 'Summary of Hunt related silver positions and equity at broker-dealers, C.O.B. March 28, 1980' \u2014 Bache 7.5M oz / ($55M) equity at spot; Merrill (IMIC) 30M oz; the page closes: 'The Hunts repaid Bache, Hutton, Edwards and Paine Webber over the following month out of the proceeds of transactions that ultimately refinanced the Hunts' silver debts.' Used flat under the rescue-loan NumberCard (the deliberate D15 flat-backing shot).",
+   "narration_line": "A group of banks lent the family one point one billion dollars, through the family's own oil company, Placid Oil, and the debt was rolled into that loan.",
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "photo-gavel": {
+   "file": "photo-gavel.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "A judge's gavel on its sound block before an open law book; the book's text is blurred beyond reading \u2014 no legible words. Read for exactly what it shows.",
+   "narration_line": "Within a year, they were barred from trading commodities at all. The regulators went back and rewrote the rulebook.",
+   "credit": "Wikimedia Commons \u00b7 CC BY 2.0",
+   "content_class": "photograph",
+   "license": "CC BY 2.0"
+  }
+ }
+}

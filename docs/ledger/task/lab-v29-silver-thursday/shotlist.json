@@ -1,0 +1,1551 @@
+{
+ "episode": "lab-v29-silver-thursday",
+ "fps": 30,
+ "master_sha256": "b1da85c37b7131badfa151dfb50afe70dd109b33de4a5df49738c9c6ef06a728",
+ "shots": [
+  {
+   "shot_id": "S1",
+   "start": 0.0,
+   "end": 17.6,
+   "duration_s": 17.6,
+   "narration": {
+    "cue_ids": [
+     "LAB_001",
+     "LAB_002",
+     "LAB_003"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "band": {
+     "x0": 0.1543,
+     "y0": 0.8535,
+     "x1": 0.8303,
+     "y1": 0.913
+    },
+    "bandWindow": {
+     "reveal": [
+      0.5,
+      17.1
+     ],
+     "out": 17.6
+    },
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.7597
+   },
+   "asset_id": "doc-exhibit-015",
+   "asset": {
+    "file": "doc-exhibit-015.png"
+   },
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "S2",
+   "start": 17.6,
+   "end": 22.933333333333334,
+   "duration_s": 5.333,
+   "narration": {
+    "cue_ids": [
+     "LAB_004",
+     "LAB_005",
+     "LAB_006"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Whose silver was it? Who ended up with the money? And who was left holding the metal?",
+     "words": [
+      {
+       "text": "Whose",
+       "at": 0.0
+      },
+      {
+       "text": "silver",
+       "at": 0.28
+      },
+      {
+       "text": "was",
+       "at": 0.42
+      },
+      {
+       "text": "it?",
+       "at": 0.66
+      },
+      {
+       "text": "Who",
+       "at": 1.58
+      },
+      {
+       "text": "ended",
+       "at": 1.72
+      },
+      {
+       "text": "up",
+       "at": 1.94
+      },
+      {
+       "text": "with",
+       "at": 2.1
+      },
+      {
+       "text": "the",
+       "at": 2.22
+      },
+      {
+       "text": "money?",
+       "at": 2.34
+      },
+      {
+       "text": "And",
+       "at": 3.3
+      },
+      {
+       "text": "who",
+       "at": 3.44
+      },
+      {
+       "text": "was",
+       "at": 3.64
+      },
+      {
+       "text": "left",
+       "at": 3.82
+      },
+      {
+       "text": "holding",
+       "at": 4.1
+      },
+      {
+       "text": "the",
+       "at": 4.52
+      },
+      {
+       "text": "metal?",
+       "at": 4.7
+      }
+     ],
+     "zone": "center",
+     "out": 5.333
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.28
+    }
+   },
+   "asset_id": "photo-bar-jm500",
+   "asset": {
+    "file": "photo-bar-jm500.jpg"
+   },
+   "credit": "Wikimedia Commons \u00b7 Public domain"
+  },
+  {
+   "shot_id": "S3",
+   "start": 22.933333333333334,
+   "end": 29.4,
+   "duration_s": 6.467,
+   "narration": {
+    "cue_id": "LAB_007"
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "SEC STAFF REPORT \u00b7 THE SILVER CRISIS OF 1980",
+     "reveal": [
+      1.917,
+      2.717
+     ],
+     "out": 6.467
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.7556,
+    "band_none": "No band: the spoken definition sits in the report's footnote 1/, whose ragged typewriter lines defeat the v2.9 measure tool's dominant-column selection (lab finding F-MEASURE-1: measured x1=0.5799 against true ink to 0.7941). A band fitted to that block would slice the words 'to silver futures' on screen, so the definition is carried by the caption instead."
+   },
+   "asset_id": "doc-contract-017",
+   "asset": {
+    "file": "doc-contract-017.png"
+   },
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "S4",
+   "start": 29.4,
+   "end": 36.333333333333336,
+   "duration_s": 6.933,
+   "narration": {
+    "cue_ids": [
+     "LAB_008",
+     "LAB_009"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "You never pay the full price up front. You post a deposit, called margin, and the bet is settled in cash every single day.",
+     "words": [
+      {
+       "text": "You",
+       "at": 0.0
+      },
+      {
+       "text": "never",
+       "at": 0.08
+      },
+      {
+       "text": "pay",
+       "at": 0.3
+      },
+      {
+       "text": "the",
+       "at": 0.46
+      },
+      {
+       "text": "full",
+       "at": 0.58
+      },
+      {
+       "text": "price",
+       "at": 0.74
+      },
+      {
+       "text": "up",
+       "at": 0.98
+      },
+      {
+       "text": "front.",
+       "at": 1.18
+      },
+      {
+       "text": "You",
+       "at": 1.74
+      },
+      {
+       "text": "post",
+       "at": 1.8
+      },
+      {
+       "text": "a",
+       "at": 2.0
+      },
+      {
+       "text": "deposit,",
+       "at": 2.1
+      },
+      {
+       "text": "called",
+       "at": 2.64
+      },
+      {
+       "text": "margin,",
+       "at": 2.78
+      },
+      {
+       "text": "and",
+       "at": 3.62
+      },
+      {
+       "text": "the",
+       "at": 3.7
+      },
+      {
+       "text": "bet",
+       "at": 3.82
+      },
+      {
+       "text": "is",
+       "at": 4.12
+      },
+      {
+       "text": "settled",
+       "at": 4.3
+      },
+      {
+       "text": "in",
+       "at": 4.54
+      },
+      {
+       "text": "cash",
+       "at": 4.82
+      },
+      {
+       "text": "every",
+       "at": 5.28
+      },
+      {
+       "text": "single",
+       "at": 5.68
+      },
+      {
+       "text": "day.",
+       "at": 6.06
+      }
+     ],
+     "zone": "center",
+     "out": 6.933
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    }
+   },
+   "asset_id": "photo-vault",
+   "asset": {
+    "file": "photo-vault.jpg"
+   },
+   "credit": "Federal Reserve Bank of New York \u00b7 Public domain"
+  },
+  {
+   "shot_id": "S5",
+   "start": 36.333333333333336,
+   "end": 44.7,
+   "duration_s": 8.367,
+   "narration": {
+    "cue_ids": [
+     "LAB_010",
+     "LAB_011",
+     "LAB_012"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "If the price rises, the gain is wired into your account that day. If it falls, you wire the loss. No exceptions, no extensions.",
+     "words": [
+      {
+       "text": "If",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.087
+      },
+      {
+       "text": "price",
+       "at": 0.207
+      },
+      {
+       "text": "rises,",
+       "at": 0.387
+      },
+      {
+       "text": "the",
+       "at": 1.147
+      },
+      {
+       "text": "gain",
+       "at": 1.267
+      },
+      {
+       "text": "is",
+       "at": 1.487
+      },
+      {
+       "text": "wired",
+       "at": 1.667
+      },
+      {
+       "text": "into",
+       "at": 1.987
+      },
+      {
+       "text": "your",
+       "at": 2.187
+      },
+      {
+       "text": "account",
+       "at": 2.367
+      },
+      {
+       "text": "that",
+       "at": 2.607
+      },
+      {
+       "text": "day.",
+       "at": 2.867
+      },
+      {
+       "text": "If",
+       "at": 3.607
+      },
+      {
+       "text": "it",
+       "at": 3.747
+      },
+      {
+       "text": "falls,",
+       "at": 3.847
+      },
+      {
+       "text": "you",
+       "at": 4.447
+      },
+      {
+       "text": "wire",
+       "at": 4.647
+      },
+      {
+       "text": "the",
+       "at": 4.887
+      },
+      {
+       "text": "loss.",
+       "at": 5.047
+      },
+      {
+       "text": "No",
+       "at": 5.727
+      },
+      {
+       "text": "exceptions,",
+       "at": 5.867
+      },
+      {
+       "text": "no",
+       "at": 6.647
+      },
+      {
+       "text": "extensions.",
+       "at": 6.787
+      }
+     ],
+     "zone": "center",
+     "out": 8.367
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-pit",
+   "asset": {
+    "file": "photo-pit.jpg"
+   },
+   "credit": "Wikimedia Commons \u00b7 CC BY 2.0"
+  },
+  {
+   "shot_id": "S6",
+   "start": 44.7,
+   "end": 55.733333333333334,
+   "duration_s": 11.033,
+   "narration": {
+    "cue_ids": [
+     "LAB_013",
+     "LAB_014"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "BUYING SINCE THE EARLY 1970s",
+     "reveal": [
+      0.35,
+      1.0499999999999998
+     ],
+     "out": 11.033,
+     "subline": "The metal itself, in bars \u2014 and futures on top of it"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.28
+    }
+   },
+   "asset_id": "photo-bars-scottsdale",
+   "asset": {
+    "file": "photo-bars-scottsdale.jpg"
+   },
+   "credit": "Wikimedia Commons \u00b7 CC BY-SA 4.0"
+  },
+  {
+   "shot_id": "S7",
+   "start": 55.733333333333334,
+   "end": 65.03333333333333,
+   "duration_s": 9.3,
+   "narration": {
+    "cue_id": "LAB_015"
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "SEC STAFF REPORT \u00b7 THE BUILDUP, 1979\u201380",
+     "reveal": [
+      5.55,
+      6.35
+     ],
+     "out": 9.3
+    },
+    "camera_move": "pan-h",
+    "crop": {
+     "x0": 0.06,
+     "y0": 0.713,
+     "x1": 0.86,
+     "y1": 0.87
+    },
+    "band": {
+     "x0": 0.0848,
+     "y0": 0.2554,
+     "x1": 0.9539,
+     "y1": 0.6471
+    },
+    "bandWindow": {
+     "reveal": [
+      0.5,
+      8.8
+     ],
+     "out": 9.3
+    },
+    "focus": {
+     "x0": 0.06,
+     "y0": 0.3,
+     "x1": 0.94,
+     "y1": 0.7
+    },
+    "docAspect": 0.7596
+   },
+   "asset_id": "doc-buildup-043",
+   "asset": {
+    "file": "doc-buildup-043.png"
+   },
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "S8",
+   "start": 65.03333333333333,
+   "end": 73.36666666666666,
+   "duration_s": 8.333,
+   "narration": {
+    "cue_id": "LAB_016"
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "340M OZ",
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.0,
+       "value": 195
+      },
+      {
+       "at": 6.007,
+       "value": 340
+      }
+     ],
+     "out": 8.333
+    },
+    "label": {
+     "text": "TOTAL REPORTED U.S. SILVER STOCKS",
+     "reveal": [
+      0.0,
+      0.7
+     ],
+     "out": 8.333
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-bullion-bar",
+   "asset": {
+    "file": "photo-bullion-bar.jpg"
+   },
+   "credit": "Wikimedia Commons \u00b7 CC BY 2.0"
+  },
+  {
+   "shot_id": "S9",
+   "start": 73.36666666666666,
+   "end": 87.23333333333333,
+   "duration_s": 13.867,
+   "narration": {
+    "cue_ids": [
+     "LAB_017",
+     "LAB_018"
+    ]
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "96.8M OZ",
+     "count": true,
+     "anchors": [
+      {
+       "at": 1.253,
+       "value": 0
+      },
+      {
+       "at": 5.293,
+       "value": 96.8
+      }
+     ],
+     "out": 13.867
+    },
+    "label": {
+     "text": "MILLION OUNCES IN FUTURES \u2014 19,350 CONTRACTS",
+     "reveal": [
+      1.253,
+      1.9529999999999998
+     ],
+     "out": 13.867
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-cbot-1885",
+   "asset": {
+    "file": "photo-cbot-1885.jpg"
+   },
+   "credit": "Wikimedia Commons \u00b7 Public domain"
+  },
+  {
+   "shot_id": "S10",
+   "start": 87.23333333333333,
+   "end": 96.03333333333333,
+   "duration_s": 8.8,
+   "narration": {
+    "cue_ids": [
+     "LAB_019",
+     "LAB_020"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "SEC STAFF REPORT \u00b7 WHAT THE BROKERS KNEW",
+     "reveal": [
+      4.65,
+      5.45
+     ],
+     "out": 8.8
+    },
+    "camera_move": "pan-zoom",
+    "band": {
+     "x0": 0.1059,
+     "y0": 0.6665,
+     "x1": 0.798,
+     "y1": 0.7599
+    },
+    "bandWindow": {
+     "reveal": [
+      0.5,
+      8.3
+     ],
+     "out": 8.8
+    },
+    "focus": {
+     "x0": 0.1,
+     "y0": 0.1,
+     "x1": 0.9,
+     "y1": 0.9
+    },
+    "docAspect": 0.759
+   },
+   "asset_id": "doc-brokers-018",
+   "asset": {
+    "file": "doc-brokers-018.png"
+   },
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "S11",
+   "start": 96.03333333333333,
+   "end": 106.9,
+   "duration_s": 10.867,
+   "narration": {
+    "cue_ids": [
+     "LAB_021",
+     "LAB_022"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "SEC STAFF REPORT \u00b7 WHAT BACHE TOLD THE PUBLIC",
+     "reveal": [
+      6.317,
+      7.117
+     ],
+     "out": 10.867
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.7582,
+    "band_none": "No band: item 2 of Bache's representations \u2014 the negation this shot exists to show \u2014 defeats the v2.9 measure tool (lab finding F-MEASURE-1, second instance: returned x1=0.6697 in every region; a per-line ink scan proves the lines run to x=0.7648, so a band fitted to the tool's block would slice 'capital' and 'or the' on screen). The page is shown whole; the statement is carried by the narration and the caption."
+   },
+   "asset_id": "doc-bache-129",
+   "asset": {
+    "file": "doc-bache-129.png"
+   },
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "S12",
+   "start": 106.9,
+   "end": 113.06666666666666,
+   "duration_s": 6.167,
+   "narration": {
+    "cue_ids": [
+     "LAB_023",
+     "LAB_024"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "SEC STAFF REPORT \u00b7 LIQUIDATION ONLY",
+     "reveal": [
+      2.817,
+      3.617
+     ],
+     "out": 6.167
+    },
+    "camera_move": "pan-zoom",
+    "band": {
+     "x0": 0.1661,
+     "y0": 0.4448,
+     "x1": 0.8423,
+     "y1": 0.5739
+    },
+    "bandWindow": {
+     "reveal": [
+      0.5,
+      5.667
+     ],
+     "out": 6.167
+    },
+    "focus": {
+     "x0": 0.1,
+     "y0": 0.1,
+     "x1": 0.9,
+     "y1": 0.9
+    },
+    "docAspect": 0.7574
+   },
+   "asset_id": "doc-liqonly-046",
+   "asset": {
+    "file": "doc-liqonly-046.png"
+   },
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "S13",
+   "start": 113.06666666666666,
+   "end": 117.26666666666667,
+   "duration_s": 4.2,
+   "narration": {
+    "cue_ids": [
+     "LAB_025",
+     "LAB_026"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The door swung one way. They could still sell, but they couldn't buy.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "door",
+       "at": 0.078
+      },
+      {
+       "text": "swung",
+       "at": 0.278
+      },
+      {
+       "text": "one",
+       "at": 0.538
+      },
+      {
+       "text": "way.",
+       "at": 0.738
+      },
+      {
+       "text": "They",
+       "at": 1.538
+      },
+      {
+       "text": "could",
+       "at": 1.618
+      },
+      {
+       "text": "still",
+       "at": 1.718
+      },
+      {
+       "text": "sell,",
+       "at": 1.958
+      },
+      {
+       "text": "but",
+       "at": 2.518
+      },
+      {
+       "text": "they",
+       "at": 2.598
+      },
+      {
+       "text": "couldn't",
+       "at": 2.738
+      },
+      {
+       "text": "buy.",
+       "at": 2.998
+      }
+     ],
+     "zone": "center",
+     "out": 4.2
+    },
+    "focal": {
+     "x": 0.62,
+     "y": 0.5
+    }
+   },
+   "asset_id": "photo-morgan",
+   "asset": {
+    "file": "photo-morgan.png"
+   },
+   "credit": "Wikimedia Commons \u00b7 Public domain"
+  },
+  {
+   "shot_id": "S14",
+   "start": 117.26666666666667,
+   "end": 123.9,
+   "duration_s": 6.633,
+   "narration": {
+    "cue_ids": [
+     "LAB_027",
+     "LAB_028"
+    ]
+   },
+   "template": "DualLineChart",
+   "props": {
+    "chart": {
+     "reveal": [
+      0.4,
+      2.4
+     ],
+     "out": 6.633,
+     "series": [
+      {
+       "name": "SPOT",
+       "points": [
+        {
+         "label": "JAN 17",
+         "value": 50.0,
+         "valueText": "$50.00"
+        },
+        {
+         "label": "JAN 22",
+         "value": 34.0
+        },
+        {
+         "label": "MAR 10",
+         "value": 29.75,
+         "valueText": "$29.75"
+        },
+        {
+         "label": "MAR 25",
+         "value": 20.2
+        },
+        {
+         "label": "MAR 26",
+         "value": 15.8
+        },
+        {
+         "label": "MAR 27",
+         "value": 10.8,
+         "valueText": "$10.80"
+        }
+       ]
+      },
+      {
+       "name": "FUTURES",
+       "points": [
+        {
+         "label": "JAN 17",
+         "value": 44.0,
+         "valueText": "$44.00"
+        },
+        {
+         "label": "JAN 22",
+         "value": 33.5
+        },
+        {
+         "label": "MAR 10",
+         "value": 27.9
+        },
+        {
+         "label": "MAR 25",
+         "value": 18.6
+        },
+        {
+         "label": "MAR 26",
+         "value": 15.1
+        },
+        {
+         "label": "MAR 27",
+         "value": 14.0,
+         "valueText": "$14.00"
+        }
+       ]
+      }
+     ]
+    },
+    "source": "SPOT: SEC STAFF REPORT (1982) \u00b7 FUTURES: ILLUSTRATIVE CONVERGENCE",
+    "title": {
+     "text": "SILVER \u2014 SPOT VS FUTURES, 1980",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 6.633
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.3
+    }
+   },
+   "asset_id": "photo-bar-jm100",
+   "asset": {
+    "file": "photo-bar-jm100.jpg"
+   }
+  },
+  {
+   "shot_id": "S15",
+   "start": 123.9,
+   "end": 135.56666666666666,
+   "duration_s": 11.667,
+   "narration": {
+    "cue_ids": [
+     "LAB_029",
+     "LAB_030"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "SEC STAFF REPORT \u00b7 SILVER IN LIEU OF MARGIN",
+     "reveal": [
+      7.117,
+      7.917
+     ],
+     "out": 11.667
+    },
+    "camera_move": "push-in",
+    "band": {
+     "x0": 0.1626,
+     "y0": 0.4479,
+     "x1": 0.8386,
+     "y1": 0.5031
+    },
+    "bandWindow": {
+     "reveal": [
+      0.5,
+      11.167
+     ],
+     "out": 11.667
+    },
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.7563
+   },
+   "asset_id": "doc-london-092",
+   "asset": {
+    "file": "doc-london-092.png"
+   },
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "S16",
+   "start": 135.56666666666666,
+   "end": 140.93333333333334,
+   "duration_s": 5.367,
+   "narration": {
+    "cue_ids": [
+     "LAB_031",
+     "LAB_032"
+    ]
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$10.80",
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.3,
+       "value": 15.8
+      },
+      {
+       "at": 2.518,
+       "value": 10.8
+      }
+     ],
+     "out": 5.367
+    },
+    "label": {
+     "text": "SILVER \u2014 THE CLOSE, MARCH 27, 1980",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 5.367
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-morgan-reverse",
+   "asset": {
+    "file": "photo-morgan-reverse.jpg"
+   },
+   "credit": "Wikimedia Commons \u00b7 Public domain"
+  },
+  {
+   "shot_id": "S17",
+   "start": 140.93333333333334,
+   "end": 154.33333333333334,
+   "duration_s": 13.4,
+   "narration": {
+    "cue_ids": [
+     "LAB_033",
+     "LAB_034",
+     "LAB_035",
+     "LAB_036",
+     "LAB_037"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "So who was paid, who profited, and who bore the cost? The brokers were kept whole. The position was unwound, not defaulted. The risk moved to the banks. Who profited? Nobody.",
+     "groups": [
+      {
+       "text": "So who was paid, who profited, and who bore the cost?",
+       "at": 0.0
+      },
+      {
+       "text": "The brokers were kept whole.",
+       "at": 4.192
+      },
+      {
+       "text": "The position was unwound, not defaulted.",
+       "at": 5.912
+      },
+      {
+       "text": "The risk moved to the banks.",
+       "at": 8.472
+      },
+      {
+       "text": "Who profited? Nobody.",
+       "at": 10.832
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 13.4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.3
+    }
+   },
+   "asset_id": "photo-eccles",
+   "asset": {
+    "file": "photo-eccles.jpg"
+   },
+   "credit": "Library of Congress \u00b7 Public domain"
+  },
+  {
+   "shot_id": "S18",
+   "start": 154.33333333333334,
+   "end": 162.9,
+   "duration_s": 8.567,
+   "narration": {
+    "cue_id": "LAB_038"
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$1,100M",
+     "count": true,
+     "anchors": [
+      {
+       "at": 1.112,
+       "value": 0
+      },
+      {
+       "at": 2.632,
+       "value": 1100
+      }
+     ],
+     "out": 8.567
+    },
+    "label": {
+     "text": "LENT BY A GROUP OF BANKS \u2014 THROUGH PLACID OIL",
+     "reveal": [
+      1.112,
+      1.812
+     ],
+     "out": 8.567
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "Deliberate D15 flat-backing exercise: the report's Table II page (positions and equity at the broker-dealers, March 28, 1980) backs the rescue-loan NumberCard as a flat document image. The card is the reading target, not the page; the shot's flat share is ~4.3% of the narration against the 40% D15 cap."
+   },
+   "asset_id": "doc-table-025",
+   "asset": {
+    "file": "doc-table-025.png"
+   },
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "S19",
+   "start": 162.9,
+   "end": 174.53333333333333,
+   "duration_s": 11.633,
+   "narration": {
+    "cue_ids": [
+     "LAB_039",
+     "LAB_040"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "SETTLED IN OIL LICENCES AND SILVER",
+     "reveal": [
+      0.35,
+      1.0499999999999998
+     ],
+     "out": 11.633,
+     "subline": "$702 million owed to Engelhard \u2014 paid without cash"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-beaufort",
+   "asset": {
+    "file": "photo-beaufort.jpg"
+   },
+   "credit": "NASA \u00b7 Public domain"
+  },
+  {
+   "shot_id": "S20",
+   "start": 174.53333333333333,
+   "end": 182.46666666666667,
+   "duration_s": 7.933,
+   "narration": {
+    "cue_ids": [
+     "LAB_041",
+     "LAB_042"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Eight years later, a federal jury found the brothers liable for conspiring to corner the market. Within months they were in bankruptcy court.",
+     "words": [
+      {
+       "text": "Eight",
+       "at": 0.012
+      },
+      {
+       "text": "years",
+       "at": 0.152
+      },
+      {
+       "text": "later,",
+       "at": 0.392
+      },
+      {
+       "text": "a",
+       "at": 1.272
+      },
+      {
+       "text": "federal",
+       "at": 1.292
+      },
+      {
+       "text": "jury",
+       "at": 1.632
+      },
+      {
+       "text": "found",
+       "at": 1.972
+      },
+      {
+       "text": "the",
+       "at": 2.272
+      },
+      {
+       "text": "brothers",
+       "at": 2.432
+      },
+      {
+       "text": "liable",
+       "at": 2.652
+      },
+      {
+       "text": "for",
+       "at": 3.072
+      },
+      {
+       "text": "conspiring",
+       "at": 3.332
+      },
+      {
+       "text": "to",
+       "at": 3.892
+      },
+      {
+       "text": "corner",
+       "at": 4.152
+      },
+      {
+       "text": "the",
+       "at": 4.432
+      },
+      {
+       "text": "market.",
+       "at": 4.572
+      },
+      {
+       "text": "Within",
+       "at": 5.712
+      },
+      {
+       "text": "months",
+       "at": 5.832
+      },
+      {
+       "text": "they",
+       "at": 6.192
+      },
+      {
+       "text": "were",
+       "at": 6.352
+      },
+      {
+       "text": "in",
+       "at": 6.472
+      },
+      {
+       "text": "bankruptcy",
+       "at": 6.572
+      },
+      {
+       "text": "court.",
+       "at": 6.992
+      }
+     ],
+     "zone": "center",
+     "out": 7.933
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    }
+   },
+   "asset_id": "photo-courthouse",
+   "asset": {
+    "file": "photo-courthouse.jpg"
+   },
+   "credit": "Wikimedia Commons \u00b7 CC BY 2.0"
+  },
+  {
+   "shot_id": "S21",
+   "start": 182.46666666666667,
+   "end": 189.13333333333333,
+   "duration_s": 6.667,
+   "narration": {
+    "cue_ids": [
+     "LAB_043",
+     "LAB_044"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Within a year, they were barred from trading commodities at all. The regulators went back and rewrote the rulebook.",
+     "words": [
+      {
+       "text": "Within",
+       "at": 0.0
+      },
+      {
+       "text": "a",
+       "at": 0.098
+      },
+      {
+       "text": "year,",
+       "at": 0.258
+      },
+      {
+       "text": "they",
+       "at": 0.778
+      },
+      {
+       "text": "were",
+       "at": 0.838
+      },
+      {
+       "text": "barred",
+       "at": 0.958
+      },
+      {
+       "text": "from",
+       "at": 1.238
+      },
+      {
+       "text": "trading",
+       "at": 1.418
+      },
+      {
+       "text": "commodities",
+       "at": 1.718
+      },
+      {
+       "text": "at",
+       "at": 2.278
+      },
+      {
+       "text": "all.",
+       "at": 2.638
+      },
+      {
+       "text": "The",
+       "at": 3.558
+      },
+      {
+       "text": "regulators",
+       "at": 3.658
+      },
+      {
+       "text": "went",
+       "at": 4.138
+      },
+      {
+       "text": "back",
+       "at": 4.378
+      },
+      {
+       "text": "and",
+       "at": 4.638
+      },
+      {
+       "text": "rewrote",
+       "at": 4.818
+      },
+      {
+       "text": "the",
+       "at": 5.078
+      },
+      {
+       "text": "rulebook.",
+       "at": 5.258
+      }
+     ],
+     "zone": "center",
+     "out": 6.667
+    },
+    "focal": {
+     "x": 0.68,
+     "y": 0.42
+    }
+   },
+   "asset_id": "photo-gavel",
+   "asset": {
+    "file": "photo-gavel.jpg"
+   },
+   "credit": "Wikimedia Commons \u00b7 CC BY 2.0"
+  },
+  {
+   "shot_id": "S22",
+   "start": 189.13333333333333,
+   "end": 197.96666666666667,
+   "duration_s": 8.833,
+   "narration": {
+    "cue_ids": [
+     "LAB_045",
+     "LAB_046"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The question the six days left behind was never about silver. It was about whose money backs a market, and who pays when it fails.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "question",
+       "at": 0.112
+      },
+      {
+       "text": "the",
+       "at": 0.532
+      },
+      {
+       "text": "six",
+       "at": 0.712
+      },
+      {
+       "text": "days",
+       "at": 0.952
+      },
+      {
+       "text": "left",
+       "at": 1.232
+      },
+      {
+       "text": "behind",
+       "at": 1.452
+      },
+      {
+       "text": "was",
+       "at": 1.952
+      },
+      {
+       "text": "never",
+       "at": 2.512
+      },
+      {
+       "text": "about",
+       "at": 2.732
+      },
+      {
+       "text": "silver.",
+       "at": 3.012
+      },
+      {
+       "text": "It",
+       "at": 4.212
+      },
+      {
+       "text": "was",
+       "at": 4.332
+      },
+      {
+       "text": "about",
+       "at": 4.452
+      },
+      {
+       "text": "whose",
+       "at": 4.692
+      },
+      {
+       "text": "money",
+       "at": 4.952
+      },
+      {
+       "text": "backs",
+       "at": 5.352
+      },
+      {
+       "text": "a",
+       "at": 5.632
+      },
+      {
+       "text": "market,",
+       "at": 5.752
+      },
+      {
+       "text": "and",
+       "at": 6.052
+      },
+      {
+       "text": "who",
+       "at": 6.872
+      },
+      {
+       "text": "pays",
+       "at": 7.032
+      },
+      {
+       "text": "when",
+       "at": 7.512
+      },
+      {
+       "text": "it",
+       "at": 7.912
+      },
+      {
+       "text": "fails.",
+       "at": 8.032
+      }
+     ],
+     "zone": "center",
+     "out": 8.833
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.3
+    }
+   },
+   "asset_id": "photo-manhattan-night",
+   "asset": {
+    "file": "photo-manhattan-night.jpg"
+   },
+   "credit": "Wikimedia Commons \u00b7 CC BY-SA 4.0"
+  },
+  {
+   "shot_id": "S23",
+   "start": 197.96666666666667,
+   "end": 202.96666666666667,
+   "duration_s": 5.0,
+   "narration": {
+    "cue_ids": []
+   },
+   "template": "EndCard",
+   "props": {
+    "card": {
+     "kicker": "NEXT",
+     "title": "WHOSE MONEY BACKS A MARKET?",
+     "subline": "The question the six days left behind: who pays?",
+     "reveal": [
+      0.05,
+      0.16
+     ],
+     "out": 5.0
+    }
+   }
+  }
+ ]
+}

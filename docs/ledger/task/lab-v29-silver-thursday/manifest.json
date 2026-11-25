@@ -1,0 +1,4254 @@
+{
+ "env": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "shots": [
+  {
+   "shot_id": "S1",
+   "template": "DocPage",
+   "elements": [
+    {
+     "id": "S1:credit",
+     "shot_id": "S1",
+     "kind": "credit",
+     "text": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) · Public domain",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 801.24,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 525
+     }
+    },
+    {
+     "id": "S1:doc",
+     "shot_id": "S1",
+     "kind": "doc",
+     "plate": false,
+     "bbox": {
+      "x": 643.21,
+      "y": 123.01,
+      "w": 633.57,
+      "h": 833.98
+     },
+     "frames": {
+      "from": 0,
+      "to": 528
+     },
+     "focus": {
+      "x0": 0.2059,
+      "y0": 0.2059,
+      "x1": 0.7941,
+      "y1": 0.7941
+     },
+     "zoom": {
+      "z": 1.89,
+      "cx": 969.24,
+      "cy": 290.47,
+      "land_s": 2.5
+     },
+     "cam": {
+      "move": "push-in",
+      "from": {
+       "z": 1,
+       "cx": 960,
+       "cy": 540
+      },
+      "to": {
+       "z": 1.89,
+       "cx": 969.24,
+       "cy": 290.47
+      },
+      "land_s": 2.5
+     }
+    },
+    {
+     "id": "S1:band",
+     "shot_id": "S1",
+     "kind": "band",
+     "plate": false,
+     "bbox": {
+      "x": 740.97,
+      "y": 834.81,
+      "w": 428.29,
+      "h": 49.62
+     },
+     "frames": {
+      "from": 15,
+      "to": 528
+     },
+     "draw": {
+      "from": 0.5,
+      "to": 17.1
+     }
+    }
+   ]
+  },
+  {
+   "shot_id": "S2",
+   "template": "KineticStatement",
+   "elements": [
+    {
+     "id": "S2:credit",
+     "shot_id": "S2",
+     "kind": "credit",
+     "text": "Wikimedia Commons · Public domain",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 473.48,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 157
+     }
+    },
+    {
+     "id": "S2:photo",
+     "shot_id": "S2",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 160
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.2,
+      "scaleTo": 1.04,
+      "txFrom": 1.2,
+      "txTo": -1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.28
+     }
+    },
+    {
+     "id": "S2:statement-plate-0",
+     "shot_id": "S2",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 210.62,
+      "y": 395.49,
+      "w": 1498.76,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 0,
+      "to": 160
+     }
+    },
+    {
+     "id": "S2:statement-0",
+     "shot_id": "S2",
+     "kind": "text",
+     "role": "statement",
+     "text": "Whose silver was it? Who ended up with the money?",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 228.62,
+      "y": 407.49,
+      "w": 1462.76,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 0,
+      "to": 160
+     },
+     "lines": [
+      "Whose silver was it? Who ended up with the money?"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 0,
+     "wordTimes": [
+      {
+       "text": "Whose",
+       "at": 0
+      },
+      {
+       "text": "silver",
+       "at": 0.28
+      },
+      {
+       "text": "was",
+       "at": 0.42
+      },
+      {
+       "text": "it?",
+       "at": 0.66
+      },
+      {
+       "text": "Who",
+       "at": 1.58
+      },
+      {
+       "text": "ended",
+       "at": 1.72
+      },
+      {
+       "text": "up",
+       "at": 1.94
+      },
+      {
+       "text": "with",
+       "at": 2.1
+      },
+      {
+       "text": "the",
+       "at": 2.22
+      },
+      {
+       "text": "money?",
+       "at": 2.34
+      }
+     ]
+    },
+    {
+     "id": "S2:statement-plate-1",
+     "shot_id": "S2",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 435.04,
+      "y": 496.8,
+      "w": 1049.92,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 95,
+      "to": 160
+     }
+    },
+    {
+     "id": "S2:statement-1",
+     "shot_id": "S2",
+     "kind": "text",
+     "role": "statement",
+     "text": "And who was left holding the metal?",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 453.04,
+      "y": 508.8,
+      "w": 1013.92,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 99,
+      "to": 160
+     },
+     "lines": [
+      "And who was left holding the metal?"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 1,
+     "wordTimes": [
+      {
+       "text": "And",
+       "at": 3.3
+      },
+      {
+       "text": "who",
+       "at": 3.44
+      },
+      {
+       "text": "was",
+       "at": 3.64
+      },
+      {
+       "text": "left",
+       "at": 3.82
+      },
+      {
+       "text": "holding",
+       "at": 4.1
+      },
+      {
+       "text": "the",
+       "at": 4.52
+      },
+      {
+       "text": "metal?",
+       "at": 4.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "shot_id": "S3",
+   "template": "DocPage",
+   "elements": [
+    {
+     "id": "S3:credit",
+     "shot_id": "S3",
+     "kind": "credit",
+     "text": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) · Public domain",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 801.24,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 191
+     }
+    },
+    {
+     "id": "S3:doc",
+     "shot_id": "S3",
+     "kind": "doc",
+     "plate": false,
+     "bbox": {
+      "x": 633.58,
+      "y": 64.8,
+      "w": 652.84,
+      "h": 864
+     },
+     "frames": {
+      "from": 0,
+      "to": 194
+     },
+     "focus": {
+      "x0": 0.2059,
+      "y0": 0.2059,
+      "x1": 0.7941,
+      "y1": 0.7941
+     },
+     "zoom": {
+      "z": 1.83,
+      "cx": 960,
+      "cy": 496.8,
+      "land_s": 2.5
+     },
+     "cam": {
+      "move": "push-in",
+      "from": {
+       "z": 1,
+       "cx": 960,
+       "cy": 496.8
+      },
+      "to": {
+       "z": 1.83,
+       "cx": 960,
+       "cy": 496.8
+      },
+      "land_s": 2.5
+     }
+    },
+    {
+     "id": "S3:caption-plate",
+     "shot_id": "S3",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 510.09,
+      "y": 916.64,
+      "w": 899.83,
+      "h": 57.15
+     },
+     "frames": {
+      "from": 53,
+      "to": 194
+     }
+    },
+    {
+     "id": "S3:caption",
+     "shot_id": "S3",
+     "kind": "text",
+     "role": "caption",
+     "text": "SEC STAFF REPORT · THE SILVER CRISIS OF 1980",
+     "fontKey": "garamond700",
+     "fontSize": 30,
+     "plate": true,
+     "bbox": {
+      "x": 526.09,
+      "y": 925.64,
+      "w": 867.83,
+      "h": 39.15
+     },
+     "frames": {
+      "from": 58,
+      "to": 194
+     }
+    }
+   ]
+  },
+  {
+   "shot_id": "S4",
+   "template": "KineticStatement",
+   "elements": [
+    {
+     "id": "S4:credit",
+     "shot_id": "S4",
+     "kind": "credit",
+     "text": "Federal Reserve Bank of New York · Public domain",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 613.64,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 205
+     }
+    },
+    {
+     "id": "S4:photo",
+     "shot_id": "S4",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 208
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.2,
+      "scaleTo": 1.04,
+      "txFrom": 1.2,
+      "txTo": -1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.45
+     }
+    },
+    {
+     "id": "S4:statement-plate-0",
+     "shot_id": "S4",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 156.36,
+      "y": 344.83,
+      "w": 1607.28,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 0,
+      "to": 208
+     }
+    },
+    {
+     "id": "S4:statement-0",
+     "shot_id": "S4",
+     "kind": "text",
+     "role": "statement",
+     "text": "You never pay the full price up front. You post a deposit,",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 174.36,
+      "y": 356.83,
+      "w": 1571.28,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 0,
+      "to": 208
+     },
+     "lines": [
+      "You never pay the full price up front. You post a deposit,"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 0,
+     "wordTimes": [
+      {
+       "text": "You",
+       "at": 0
+      },
+      {
+       "text": "never",
+       "at": 0.08
+      },
+      {
+       "text": "pay",
+       "at": 0.3
+      },
+      {
+       "text": "the",
+       "at": 0.46
+      },
+      {
+       "text": "full",
+       "at": 0.58
+      },
+      {
+       "text": "price",
+       "at": 0.74
+      },
+      {
+       "text": "up",
+       "at": 0.98
+      },
+      {
+       "text": "front.",
+       "at": 1.18
+      },
+      {
+       "text": "You",
+       "at": 1.74
+      },
+      {
+       "text": "post",
+       "at": 1.8
+      },
+      {
+       "text": "a",
+       "at": 2
+      },
+      {
+       "text": "deposit,",
+       "at": 2.1
+      }
+     ]
+    },
+    {
+     "id": "S4:statement-plate-1",
+     "shot_id": "S4",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 257.21,
+      "y": 446.14,
+      "w": 1405.58,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 75,
+      "to": 208
+     }
+    },
+    {
+     "id": "S4:statement-1",
+     "shot_id": "S4",
+     "kind": "text",
+     "role": "statement",
+     "text": "called margin, and the bet is settled in cash every",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 275.21,
+      "y": 458.14,
+      "w": 1369.58,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 79,
+      "to": 208
+     },
+     "lines": [
+      "called margin, and the bet is settled in cash every"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 1,
+     "wordTimes": [
+      {
+       "text": "called",
+       "at": 2.64
+      },
+      {
+       "text": "margin,",
+       "at": 2.78
+      },
+      {
+       "text": "and",
+       "at": 3.62
+      },
+      {
+       "text": "the",
+       "at": 3.7
+      },
+      {
+       "text": "bet",
+       "at": 3.82
+      },
+      {
+       "text": "is",
+       "at": 4.12
+      },
+      {
+       "text": "settled",
+       "at": 4.3
+      },
+      {
+       "text": "in",
+       "at": 4.54
+      },
+      {
+       "text": "cash",
+       "at": 4.82
+      },
+      {
+       "text": "every",
+       "at": 5.28
+      }
+     ]
+    },
+    {
+     "id": "S4:statement-plate-2",
+     "shot_id": "S4",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 792.89,
+      "y": 547.46,
+      "w": 334.23,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 166,
+      "to": 208
+     }
+    },
+    {
+     "id": "S4:statement-2",
+     "shot_id": "S4",
+     "kind": "text",
+     "role": "statement",
+     "text": "single day.",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 810.89,
+      "y": 559.46,
+      "w": 298.23,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 170,
+      "to": 208
+     },
+     "lines": [
+      "single day."
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 2,
+     "wordTimes": [
+      {
+       "text": "single",
+       "at": 5.68
+      },
+      {
+       "text": "day.",
+       "at": 6.06
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "shot_id": "S5",
+   "template": "KineticStatement",
+   "elements": [
+    {
+     "id": "S5:credit",
+     "shot_id": "S5",
+     "kind": "credit",
+     "text": "Wikimedia Commons · CC BY 2.0",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 431.05,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 248
+     }
+    },
+    {
+     "id": "S5:photo",
+     "shot_id": "S5",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 251
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.04,
+      "scaleTo": 1.2,
+      "txFrom": -1.2,
+      "txTo": 1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.4
+     }
+    },
+    {
+     "id": "S5:statement-plate-0",
+     "shot_id": "S5",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 212.81,
+      "y": 344.83,
+      "w": 1494.37,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 0,
+      "to": 251
+     }
+    },
+    {
+     "id": "S5:statement-0",
+     "shot_id": "S5",
+     "kind": "text",
+     "role": "statement",
+     "text": "If the price rises, the gain is wired into your account",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 230.81,
+      "y": 356.83,
+      "w": 1458.37,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 0,
+      "to": 251
+     },
+     "lines": [
+      "If the price rises, the gain is wired into your account"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 0,
+     "wordTimes": [
+      {
+       "text": "If",
+       "at": 0
+      },
+      {
+       "text": "the",
+       "at": 0.087
+      },
+      {
+       "text": "price",
+       "at": 0.207
+      },
+      {
+       "text": "rises,",
+       "at": 0.387
+      },
+      {
+       "text": "the",
+       "at": 1.147
+      },
+      {
+       "text": "gain",
+       "at": 1.267
+      },
+      {
+       "text": "is",
+       "at": 1.487
+      },
+      {
+       "text": "wired",
+       "at": 1.667
+      },
+      {
+       "text": "into",
+       "at": 1.987
+      },
+      {
+       "text": "your",
+       "at": 2.187
+      },
+      {
+       "text": "account",
+       "at": 2.367
+      }
+     ]
+    },
+    {
+     "id": "S5:statement-plate-1",
+     "shot_id": "S5",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 226.79,
+      "y": 446.14,
+      "w": 1466.42,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 74,
+      "to": 251
+     }
+    },
+    {
+     "id": "S5:statement-1",
+     "shot_id": "S5",
+     "kind": "text",
+     "role": "statement",
+     "text": "that day. If it falls, you wire the loss. No exceptions,",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 244.79,
+      "y": 458.14,
+      "w": 1430.42,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 78,
+      "to": 251
+     },
+     "lines": [
+      "that day. If it falls, you wire the loss. No exceptions,"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 1,
+     "wordTimes": [
+      {
+       "text": "that",
+       "at": 2.607
+      },
+      {
+       "text": "day.",
+       "at": 2.867
+      },
+      {
+       "text": "If",
+       "at": 3.607
+      },
+      {
+       "text": "it",
+       "at": 3.747
+      },
+      {
+       "text": "falls,",
+       "at": 3.847
+      },
+      {
+       "text": "you",
+       "at": 4.447
+      },
+      {
+       "text": "wire",
+       "at": 4.647
+      },
+      {
+       "text": "the",
+       "at": 4.887
+      },
+      {
+       "text": "loss.",
+       "at": 5.047
+      },
+      {
+       "text": "No",
+       "at": 5.727
+      },
+      {
+       "text": "exceptions,",
+       "at": 5.867
+      }
+     ]
+    },
+    {
+     "id": "S5:statement-plate-2",
+     "shot_id": "S5",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 740.73,
+      "y": 547.46,
+      "w": 438.55,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 195,
+      "to": 251
+     }
+    },
+    {
+     "id": "S5:statement-2",
+     "shot_id": "S5",
+     "kind": "text",
+     "role": "statement",
+     "text": "no extensions.",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 758.73,
+      "y": 559.46,
+      "w": 402.55,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 199,
+      "to": 251
+     },
+     "lines": [
+      "no extensions."
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 2,
+     "wordTimes": [
+      {
+       "text": "no",
+       "at": 6.647
+      },
+      {
+       "text": "extensions.",
+       "at": 6.787
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "shot_id": "S6",
+   "template": "PhotoCard",
+   "elements": [
+    {
+     "id": "S6:credit",
+     "shot_id": "S6",
+     "kind": "credit",
+     "text": "Wikimedia Commons · CC BY-SA 4.0",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 472,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 328
+     }
+    },
+    {
+     "id": "S6:photo",
+     "shot_id": "S6",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 331
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.2,
+      "scaleTo": 1.04,
+      "txFrom": 1.2,
+      "txTo": -1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.28
+     }
+    },
+    {
+     "id": "S6:card-plate",
+     "shot_id": "S6",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 1058.93,
+      "y": 875.04,
+      "w": 797.71,
+      "h": 148.8
+     },
+     "frames": {
+      "from": 6,
+      "to": 331
+     }
+    },
+    {
+     "id": "S6:card-title",
+     "shot_id": "S6",
+     "kind": "text",
+     "role": "card-title",
+     "text": "BUYING SINCE THE EARLY 1970s",
+     "fontKey": "playfair700",
+     "fontSize": 47,
+     "plate": true,
+     "bbox": {
+      "x": 1072.93,
+      "y": 902.04,
+      "w": 769.71,
+      "h": 62.65
+     },
+     "frames": {
+      "from": 11,
+      "to": 331
+     }
+    },
+    {
+     "id": "S6:card-subline",
+     "shot_id": "S6",
+     "kind": "text",
+     "role": "card-subline",
+     "text": "The metal itself, in bars — and futures on top of it",
+     "fontKey": "garamond400i",
+     "fontSize": 30,
+     "plate": true,
+     "bbox": {
+      "x": 1072.93,
+      "y": 970.69,
+      "w": 587.41,
+      "h": 39.15
+     },
+     "frames": {
+      "from": 11,
+      "to": 331
+     }
+    }
+   ]
+  },
+  {
+   "shot_id": "S7",
+   "template": "DocPage",
+   "elements": [
+    {
+     "id": "S7:credit",
+     "shot_id": "S7",
+     "kind": "credit",
+     "text": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) · Public domain",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 801.24,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 276
+     }
+    },
+    {
+     "id": "S7:doc",
+     "shot_id": "S7",
+     "kind": "doc",
+     "plate": false,
+     "bbox": {
+      "x": 296.74,
+      "y": 325.44,
+      "w": 1326.53,
+      "h": 342.72
+     },
+     "frames": {
+      "from": 0,
+      "to": 279
+     },
+     "crop": {
+      "x0": 0.06,
+      "y0": 0.713,
+      "x1": 0.86,
+      "y1": 0.87
+     },
+     "focus": {
+      "x0": 0.06,
+      "y0": 0.3,
+      "x1": 0.94,
+      "y1": 0.7
+     },
+     "zoom": {
+      "z": 1.5,
+      "cx": 925.1,
+      "cy": 565.06,
+      "land_s": 2.5
+     },
+     "cam": {
+      "move": "pan-h",
+      "from": {
+       "z": 2,
+       "cx": 1326.53,
+       "cy": 573.42
+      },
+      "to": {
+       "z": 2,
+       "cx": 593.47,
+       "cy": 573.42
+      },
+      "land_s": 2.5
+     }
+    },
+    {
+     "id": "S7:band",
+     "shot_id": "S7",
+     "kind": "band",
+     "plate": false,
+     "bbox": {
+      "x": 409.23,
+      "y": 412.97,
+      "w": 1152.89,
+      "h": 134.24
+     },
+     "frames": {
+      "from": 15,
+      "to": 279
+     },
+     "draw": {
+      "from": 0.5,
+      "to": 8.8
+     }
+    },
+    {
+     "id": "S7:caption-plate",
+     "shot_id": "S7",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 550.63,
+      "y": 916.64,
+      "w": 818.74,
+      "h": 57.15
+     },
+     "frames": {
+      "from": 162,
+      "to": 279
+     }
+    },
+    {
+     "id": "S7:caption",
+     "shot_id": "S7",
+     "kind": "text",
+     "role": "caption",
+     "text": "SEC STAFF REPORT · THE BUILDUP, 1979–80",
+     "fontKey": "garamond700",
+     "fontSize": 30,
+     "plate": true,
+     "bbox": {
+      "x": 566.63,
+      "y": 925.64,
+      "w": 786.74,
+      "h": 39.15
+     },
+     "frames": {
+      "from": 167,
+      "to": 279
+     }
+    }
+   ]
+  },
+  {
+   "shot_id": "S8",
+   "template": "NumberCard",
+   "elements": [
+    {
+     "id": "S8:credit",
+     "shot_id": "S8",
+     "kind": "credit",
+     "text": "Wikimedia Commons · CC BY 2.0",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 431.05,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 247
+     }
+    },
+    {
+     "id": "S8:photo",
+     "shot_id": "S8",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 250
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.2,
+      "scaleTo": 1.04,
+      "txFrom": 1.2,
+      "txTo": -1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.4
+     }
+    },
+    {
+     "id": "S8:value-plate",
+     "shot_id": "S8",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 592.73,
+      "y": 361.23,
+      "w": 734.54,
+      "h": 227.95
+     },
+     "frames": {
+      "from": 0,
+      "to": 250
+     }
+    },
+    {
+     "id": "S8:value",
+     "shot_id": "S8",
+     "kind": "text",
+     "role": "value",
+     "text": "340M OZ",
+     "fontKey": "playfair900",
+     "fontSize": 150,
+     "plate": true,
+     "bbox": {
+      "x": 616.73,
+      "y": 375.23,
+      "w": 686.54,
+      "h": 199.95
+     },
+     "frames": {
+      "from": 0,
+      "to": 250
+     },
+     "anchors": [
+      {
+       "value": 195,
+       "at": 0
+      },
+      {
+       "value": 340,
+       "at": 6.007
+      }
+     ]
+    },
+    {
+     "id": "S8:value-label-plate",
+     "shot_id": "S8",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 576.38,
+      "y": 581.17,
+      "w": 767.25,
+      "h": 72.37
+     },
+     "frames": {
+      "from": 0,
+      "to": 250
+     }
+    },
+    {
+     "id": "S8:value-label",
+     "shot_id": "S8",
+     "kind": "text",
+     "role": "value-label",
+     "text": "TOTAL REPORTED U.S. SILVER STOCKS",
+     "fontKey": "garamond400",
+     "fontSize": 34,
+     "plate": true,
+     "bbox": {
+      "x": 600.38,
+      "y": 595.17,
+      "w": 719.25,
+      "h": 44.37
+     },
+     "frames": {
+      "from": 0,
+      "to": 250
+     }
+    }
+   ]
+  },
+  {
+   "shot_id": "S9",
+   "template": "NumberCard",
+   "elements": [
+    {
+     "id": "S9:credit",
+     "shot_id": "S9",
+     "kind": "credit",
+     "text": "Wikimedia Commons · Public domain",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 473.48,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 413
+     }
+    },
+    {
+     "id": "S9:photo",
+     "shot_id": "S9",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 416
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.04,
+      "scaleTo": 1.2,
+      "txFrom": -1.2,
+      "txTo": 1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.4
+     }
+    },
+    {
+     "id": "S9:value-plate",
+     "shot_id": "S9",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 568.63,
+      "y": 361.23,
+      "w": 782.74,
+      "h": 227.95
+     },
+     "frames": {
+      "from": 33,
+      "to": 416
+     }
+    },
+    {
+     "id": "S9:value",
+     "shot_id": "S9",
+     "kind": "text",
+     "role": "value",
+     "text": "96.8M OZ",
+     "fontKey": "playfair900",
+     "fontSize": 150,
+     "plate": true,
+     "bbox": {
+      "x": 592.63,
+      "y": 375.23,
+      "w": 734.74,
+      "h": 199.95
+     },
+     "frames": {
+      "from": 38,
+      "to": 416
+     },
+     "anchors": [
+      {
+       "value": 0,
+       "at": 1.253
+      },
+      {
+       "value": 96.8,
+       "at": 5.293
+      }
+     ]
+    },
+    {
+     "id": "S9:value-label-plate",
+     "shot_id": "S9",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 446.68,
+      "y": 581.17,
+      "w": 1026.64,
+      "h": 72.37
+     },
+     "frames": {
+      "from": 33,
+      "to": 416
+     }
+    },
+    {
+     "id": "S9:value-label",
+     "shot_id": "S9",
+     "kind": "text",
+     "role": "value-label",
+     "text": "MILLION OUNCES IN FUTURES — 19,350 CONTRACTS",
+     "fontKey": "garamond400",
+     "fontSize": 34,
+     "plate": true,
+     "bbox": {
+      "x": 470.68,
+      "y": 595.17,
+      "w": 978.64,
+      "h": 44.37
+     },
+     "frames": {
+      "from": 38,
+      "to": 416
+     }
+    }
+   ]
+  },
+  {
+   "shot_id": "S10",
+   "template": "DocPage",
+   "elements": [
+    {
+     "id": "S10:credit",
+     "shot_id": "S10",
+     "kind": "credit",
+     "text": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) · Public domain",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 801.24,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 261
+     }
+    },
+    {
+     "id": "S10:doc",
+     "shot_id": "S10",
+     "kind": "doc",
+     "plate": false,
+     "bbox": {
+      "x": 632.11,
+      "y": 64.8,
+      "w": 655.78,
+      "h": 864
+     },
+     "frames": {
+      "from": 0,
+      "to": 264
+     },
+     "focus": {
+      "x0": 0.1,
+      "y0": 0.1,
+      "x1": 0.9,
+      "y1": 0.9
+     },
+     "zoom": {
+      "z": 1.5,
+      "cx": 1007.27,
+      "cy": 432,
+      "land_s": 2.5
+     },
+     "cam": {
+      "move": "pan-zoom",
+      "from": {
+       "z": 2,
+       "cx": 1249.95,
+       "cy": 216
+      },
+      "to": {
+       "z": 1.5,
+       "cx": 1007.27,
+       "cy": 432
+      },
+      "land_s": 2.5
+     }
+    },
+    {
+     "id": "S10:band",
+     "shot_id": "S10",
+     "kind": "band",
+     "plate": false,
+     "bbox": {
+      "x": 701.56,
+      "y": 640.66,
+      "w": 453.86,
+      "h": 80.7
+     },
+     "frames": {
+      "from": 15,
+      "to": 264
+     },
+     "draw": {
+      "from": 0.5,
+      "to": 8.3
+     }
+    },
+    {
+     "id": "S10:caption-plate",
+     "shot_id": "S10",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 503.6,
+      "y": 916.64,
+      "w": 912.8,
+      "h": 57.15
+     },
+     "frames": {
+      "from": 135,
+      "to": 264
+     }
+    },
+    {
+     "id": "S10:caption",
+     "shot_id": "S10",
+     "kind": "text",
+     "role": "caption",
+     "text": "SEC STAFF REPORT · WHAT THE BROKERS KNEW",
+     "fontKey": "garamond700",
+     "fontSize": 30,
+     "plate": true,
+     "bbox": {
+      "x": 519.6,
+      "y": 925.64,
+      "w": 880.8,
+      "h": 39.15
+     },
+     "frames": {
+      "from": 140,
+      "to": 264
+     }
+    }
+   ]
+  },
+  {
+   "shot_id": "S11",
+   "template": "DocPage",
+   "elements": [
+    {
+     "id": "S11:credit",
+     "shot_id": "S11",
+     "kind": "credit",
+     "text": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) · Public domain",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 801.24,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 323
+     }
+    },
+    {
+     "id": "S11:doc",
+     "shot_id": "S11",
+     "kind": "doc",
+     "plate": false,
+     "bbox": {
+      "x": 632.46,
+      "y": 64.8,
+      "w": 655.08,
+      "h": 864
+     },
+     "frames": {
+      "from": 0,
+      "to": 326
+     },
+     "focus": {
+      "x0": 0.2059,
+      "y0": 0.2059,
+      "x1": 0.7941,
+      "y1": 0.7941
+     },
+     "zoom": {
+      "z": 1.83,
+      "cx": 960,
+      "cy": 496.8,
+      "land_s": 2.5
+     },
+     "cam": {
+      "move": "push-in",
+      "from": {
+       "z": 1,
+       "cx": 960,
+       "cy": 496.8
+      },
+      "to": {
+       "z": 1.83,
+       "cx": 960,
+       "cy": 496.8
+      },
+      "land_s": 2.5
+     }
+    },
+    {
+     "id": "S11:caption-plate",
+     "shot_id": "S11",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 460.96,
+      "y": 916.64,
+      "w": 998.07,
+      "h": 57.15
+     },
+     "frames": {
+      "from": 185,
+      "to": 326
+     }
+    },
+    {
+     "id": "S11:caption",
+     "shot_id": "S11",
+     "kind": "text",
+     "role": "caption",
+     "text": "SEC STAFF REPORT · WHAT BACHE TOLD THE PUBLIC",
+     "fontKey": "garamond700",
+     "fontSize": 30,
+     "plate": true,
+     "bbox": {
+      "x": 476.96,
+      "y": 925.64,
+      "w": 966.07,
+      "h": 39.15
+     },
+     "frames": {
+      "from": 190,
+      "to": 326
+     }
+    }
+   ]
+  },
+  {
+   "shot_id": "S12",
+   "template": "DocPage",
+   "elements": [
+    {
+     "id": "S12:credit",
+     "shot_id": "S12",
+     "kind": "credit",
+     "text": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) · Public domain",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 801.24,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 182
+     }
+    },
+    {
+     "id": "S12:doc",
+     "shot_id": "S12",
+     "kind": "doc",
+     "plate": false,
+     "bbox": {
+      "x": 632.8,
+      "y": 64.8,
+      "w": 654.39,
+      "h": 864
+     },
+     "frames": {
+      "from": 0,
+      "to": 185
+     },
+     "focus": {
+      "x0": 0.1,
+      "y0": 0.1,
+      "x1": 0.9,
+      "y1": 0.9
+     },
+     "zoom": {
+      "z": 1.5,
+      "cx": 955.88,
+      "cy": 527.88,
+      "land_s": 2.5
+     },
+     "cam": {
+      "move": "pan-zoom",
+      "from": {
+       "z": 2,
+       "cx": 1175.75,
+       "cy": 523.84
+      },
+      "to": {
+       "z": 1.5,
+       "cx": 955.88,
+       "cy": 527.88
+      },
+      "land_s": 2.5
+     }
+    },
+    {
+     "id": "S12:band",
+     "shot_id": "S12",
+     "kind": "band",
+     "plate": false,
+     "bbox": {
+      "x": 741.5,
+      "y": 449.11,
+      "w": 442.5,
+      "h": 111.54
+     },
+     "frames": {
+      "from": 15,
+      "to": 185
+     },
+     "draw": {
+      "from": 0.5,
+      "to": 5.67
+     }
+    },
+    {
+     "id": "S12:caption-plate",
+     "shot_id": "S12",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 573.59,
+      "y": 916.64,
+      "w": 772.82,
+      "h": 57.15
+     },
+     "frames": {
+      "from": 80,
+      "to": 185
+     }
+    },
+    {
+     "id": "S12:caption",
+     "shot_id": "S12",
+     "kind": "text",
+     "role": "caption",
+     "text": "SEC STAFF REPORT · LIQUIDATION ONLY",
+     "fontKey": "garamond700",
+     "fontSize": 30,
+     "plate": true,
+     "bbox": {
+      "x": 589.59,
+      "y": 925.64,
+      "w": 740.82,
+      "h": 39.15
+     },
+     "frames": {
+      "from": 85,
+      "to": 185
+     }
+    }
+   ]
+  },
+  {
+   "shot_id": "S13",
+   "template": "KineticStatement",
+   "elements": [
+    {
+     "id": "S13:credit",
+     "shot_id": "S13",
+     "kind": "credit",
+     "text": "Wikimedia Commons · Public domain",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 473.48,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 123
+     }
+    },
+    {
+     "id": "S13:photo",
+     "shot_id": "S13",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 126
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.2,
+      "scaleTo": 1.04,
+      "txFrom": 1.2,
+      "txTo": -1.2
+     },
+     "focal": {
+      "x": 0.62,
+      "y": 0.5
+     }
+    },
+    {
+     "id": "S13:statement-plate-0",
+     "shot_id": "S13",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 177.22,
+      "y": 395.49,
+      "w": 1565.56,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 0,
+      "to": 126
+     }
+    },
+    {
+     "id": "S13:statement-0",
+     "shot_id": "S13",
+     "kind": "text",
+     "role": "statement",
+     "text": "The door swung one way. They could still sell, but they",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 195.22,
+      "y": 407.49,
+      "w": 1529.56,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 0,
+      "to": 126
+     },
+     "lines": [
+      "The door swung one way. They could still sell, but they"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 0,
+     "wordTimes": [
+      {
+       "text": "The",
+       "at": 0
+      },
+      {
+       "text": "door",
+       "at": 0.078
+      },
+      {
+       "text": "swung",
+       "at": 0.278
+      },
+      {
+       "text": "one",
+       "at": 0.538
+      },
+      {
+       "text": "way.",
+       "at": 0.738
+      },
+      {
+       "text": "They",
+       "at": 1.538
+      },
+      {
+       "text": "could",
+       "at": 1.618
+      },
+      {
+       "text": "still",
+       "at": 1.718
+      },
+      {
+       "text": "sell,",
+       "at": 1.958
+      },
+      {
+       "text": "but",
+       "at": 2.518
+      },
+      {
+       "text": "they",
+       "at": 2.598
+      }
+     ]
+    },
+    {
+     "id": "S13:statement-plate-1",
+     "shot_id": "S13",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 760.37,
+      "y": 496.8,
+      "w": 399.27,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 78,
+      "to": 126
+     }
+    },
+    {
+     "id": "S13:statement-1",
+     "shot_id": "S13",
+     "kind": "text",
+     "role": "statement",
+     "text": "couldn't buy.",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 778.37,
+      "y": 508.8,
+      "w": 363.27,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 82,
+      "to": 126
+     },
+     "lines": [
+      "couldn't buy."
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 1,
+     "wordTimes": [
+      {
+       "text": "couldn't",
+       "at": 2.738
+      },
+      {
+       "text": "buy.",
+       "at": 2.998
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "shot_id": "S14",
+   "template": "DualLineChart",
+   "elements": [
+    {
+     "id": "S14:credit",
+     "shot_id": "S14",
+     "kind": "credit",
+     "text": "SPOT: SEC STAFF REPORT (1982) · FUTURES: ILLUSTRATIVE CONVERGENCE",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 1043.16,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 196
+     }
+    },
+    {
+     "id": "S14:photo",
+     "shot_id": "S14",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 199
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.04,
+      "scaleTo": 1.2,
+      "txFrom": -1.2,
+      "txTo": 1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.3
+     }
+    },
+    {
+     "id": "S14:chart-plate",
+     "shot_id": "S14",
+     "kind": "plate",
+     "plate": true,
+     "bbox": {
+      "x": 63.36,
+      "y": 47.52,
+      "w": 1793.28,
+      "h": 976.32
+     },
+     "frames": {
+      "from": 0,
+      "to": 199
+     }
+    },
+    {
+     "id": "S14:chart-title",
+     "shot_id": "S14",
+     "kind": "text",
+     "role": "chart-title",
+     "text": "SILVER — SPOT VS FUTURES, 1980",
+     "fontKey": "playfair700",
+     "fontSize": 40,
+     "plate": true,
+     "bbox": {
+      "x": 613,
+      "y": 75.52,
+      "w": 694.01,
+      "h": 53.32
+     },
+     "frames": {
+      "from": 8,
+      "to": 199
+     }
+    },
+    {
+     "id": "S14:chart",
+     "shot_id": "S14",
+     "kind": "chart",
+     "chartKind": "DualLineChart",
+     "bbox": {
+      "x": 99.36,
+      "y": 144.84,
+      "w": 1721.28,
+      "h": 824.95
+     },
+     "frames": {
+      "from": 0,
+      "to": 199
+     },
+     "drawFrames": {
+      "from": 5,
+      "to": 72
+     },
+     "geometry": {
+      "series": [
+       {
+        "line": [
+         [
+          113.36,
+          244.21
+         ],
+         [
+          452.02,
+          503.57
+         ],
+         [
+          790.67,
+          572.46
+         ],
+         [
+          1129.33,
+          727.26
+         ],
+         [
+          1467.98,
+          798.59
+         ],
+         [
+          1806.64,
+          879.64
+         ]
+        ],
+        "length": 1838.82,
+        "color": "#c9aa73",
+        "name": "SPOT"
+       },
+       {
+        "line": [
+         [
+          113.36,
+          341.47
+         ],
+         [
+          452.02,
+          511.67
+         ],
+         [
+          790.67,
+          602.45
+         ],
+         [
+          1129.33,
+          753.2
+         ],
+         [
+          1467.98,
+          809.93
+         ],
+         [
+          1806.64,
+          827.76
+         ]
+        ],
+        "length": 1782.82,
+        "color": "#5f8a7d",
+        "name": "FUTURES"
+       }
+      ],
+      "labels": [
+       {
+        "text": "JAN 17",
+        "x": 75.76,
+        "y": 938.47,
+        "w": 75.2,
+        "fontKey": "garamond400",
+        "size": 24,
+        "color": "#b8b0a0",
+        "align": "left",
+        "h": 31.32
+       },
+       {
+        "text": "JAN 22",
+        "x": 414.42,
+        "y": 938.47,
+        "w": 75.2,
+        "fontKey": "garamond400",
+        "size": 24,
+        "color": "#b8b0a0",
+        "align": "left",
+        "h": 31.32
+       },
+       {
+        "text": "MAR 10",
+        "x": 747,
+        "y": 938.47,
+        "w": 87.34,
+        "fontKey": "garamond400",
+        "size": 24,
+        "color": "#b8b0a0",
+        "align": "left",
+        "h": 31.32
+       },
+       {
+        "text": "MAR 25",
+        "x": 1085.66,
+        "y": 938.47,
+        "w": 87.34,
+        "fontKey": "garamond400",
+        "size": 24,
+        "color": "#b8b0a0",
+        "align": "left",
+        "h": 31.32
+       },
+       {
+        "text": "MAR 26",
+        "x": 1424.31,
+        "y": 938.47,
+        "w": 87.34,
+        "fontKey": "garamond400",
+        "size": 24,
+        "color": "#b8b0a0",
+        "align": "left",
+        "h": 31.32
+       },
+       {
+        "text": "MAR 27",
+        "x": 1762.97,
+        "y": 938.47,
+        "w": 87.34,
+        "fontKey": "garamond400",
+        "size": 24,
+        "color": "#b8b0a0",
+        "align": "left",
+        "h": 31.32
+       }
+      ],
+      "callouts": [
+       {
+        "text": "$50.00",
+        "x": 99.36,
+        "y": 198.17,
+        "w": 83.03,
+        "fontKey": "garamond700",
+        "size": 28,
+        "color": "#c9aa73",
+        "align": "left",
+        "h": 36.54
+       },
+       {
+        "text": "$10.80",
+        "x": 1737.61,
+        "y": 829.1,
+        "w": 83.03,
+        "fontKey": "garamond700",
+        "size": 28,
+        "color": "#c9aa73",
+        "align": "left",
+        "h": 36.54
+       },
+       {
+        "text": "SPOT",
+        "x": 1724.23,
+        "y": 931.11,
+        "w": 64.41,
+        "fontKey": "garamond700",
+        "size": 24,
+        "color": "#c9aa73",
+        "align": "left",
+        "h": 31.32
+       },
+       {
+        "text": "$44.00",
+        "x": 99.36,
+        "y": 295.43,
+        "w": 83.03,
+        "fontKey": "garamond700",
+        "size": 28,
+        "color": "#5f8a7d",
+        "align": "left",
+        "h": 36.54
+       },
+       {
+        "text": "$14.00",
+        "x": 1737.61,
+        "y": 777.22,
+        "w": 83.03,
+        "fontKey": "garamond700",
+        "size": 28,
+        "color": "#5f8a7d",
+        "align": "left",
+        "h": 36.54
+       },
+       {
+        "text": "FUTURES",
+        "x": 1673.73,
+        "y": 890.57,
+        "w": 114.91,
+        "fontKey": "garamond700",
+        "size": 24,
+        "color": "#5f8a7d",
+        "align": "left",
+        "h": 31.32
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "shot_id": "S15",
+   "template": "DocPage",
+   "elements": [
+    {
+     "id": "S15:credit",
+     "shot_id": "S15",
+     "kind": "credit",
+     "text": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) · Public domain",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 801.24,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 347
+     }
+    },
+    {
+     "id": "S15:doc",
+     "shot_id": "S15",
+     "kind": "doc",
+     "plate": false,
+     "bbox": {
+      "x": 633.28,
+      "y": 64.8,
+      "w": 653.44,
+      "h": 864
+     },
+     "frames": {
+      "from": 0,
+      "to": 350
+     },
+     "focus": {
+      "x0": 0.2059,
+      "y0": 0.2059,
+      "x1": 0.7941,
+      "y1": 0.7941
+     },
+     "zoom": {
+      "z": 1.83,
+      "cx": 959.28,
+      "cy": 578.69,
+      "land_s": 2.5
+     },
+     "cam": {
+      "move": "push-in",
+      "from": {
+       "z": 1,
+       "cx": 960,
+       "cy": 496.8
+      },
+      "to": {
+       "z": 1.83,
+       "cx": 959.28,
+       "cy": 578.69
+      },
+      "land_s": 2.5
+     }
+    },
+    {
+     "id": "S15:band",
+     "shot_id": "S15",
+     "kind": "band",
+     "plate": false,
+     "bbox": {
+      "x": 739.53,
+      "y": 451.79,
+      "w": 441.73,
+      "h": 47.69
+     },
+     "frames": {
+      "from": 15,
+      "to": 350
+     },
+     "draw": {
+      "from": 0.5,
+      "to": 11.17
+     }
+    },
+    {
+     "id": "S15:caption-plate",
+     "shot_id": "S15",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 505.99,
+      "y": 916.64,
+      "w": 908.02,
+      "h": 57.15
+     },
+     "frames": {
+      "from": 209,
+      "to": 350
+     }
+    },
+    {
+     "id": "S15:caption",
+     "shot_id": "S15",
+     "kind": "text",
+     "role": "caption",
+     "text": "SEC STAFF REPORT · SILVER IN LIEU OF MARGIN",
+     "fontKey": "garamond700",
+     "fontSize": 30,
+     "plate": true,
+     "bbox": {
+      "x": 521.99,
+      "y": 925.64,
+      "w": 876.02,
+      "h": 39.15
+     },
+     "frames": {
+      "from": 214,
+      "to": 350
+     }
+    }
+   ]
+  },
+  {
+   "shot_id": "S16",
+   "template": "NumberCard",
+   "elements": [
+    {
+     "id": "S16:credit",
+     "shot_id": "S16",
+     "kind": "credit",
+     "text": "Wikimedia Commons · Public domain",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 473.48,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 158
+     }
+    },
+    {
+     "id": "S16:photo",
+     "shot_id": "S16",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 161
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.04,
+      "scaleTo": 1.2,
+      "txFrom": -1.2,
+      "txTo": 1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.4
+     }
+    },
+    {
+     "id": "S16:value-plate",
+     "shot_id": "S16",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 682.43,
+      "y": 361.23,
+      "w": 555.15,
+      "h": 227.95
+     },
+     "frames": {
+      "from": 5,
+      "to": 161
+     }
+    },
+    {
+     "id": "S16:value",
+     "shot_id": "S16",
+     "kind": "text",
+     "role": "value",
+     "text": "$10.80",
+     "fontKey": "playfair900",
+     "fontSize": 150,
+     "plate": true,
+     "bbox": {
+      "x": 706.43,
+      "y": 375.23,
+      "w": 507.15,
+      "h": 199.95
+     },
+     "frames": {
+      "from": 9,
+      "to": 161
+     },
+     "anchors": [
+      {
+       "value": 15.8,
+       "at": 0.3
+      },
+      {
+       "value": 10.8,
+       "at": 2.518
+      }
+     ]
+    },
+    {
+     "id": "S16:value-label-plate",
+     "shot_id": "S16",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 583.21,
+      "y": 581.17,
+      "w": 753.57,
+      "h": 72.37
+     },
+     "frames": {
+      "from": 5,
+      "to": 161
+     }
+    },
+    {
+     "id": "S16:value-label",
+     "shot_id": "S16",
+     "kind": "text",
+     "role": "value-label",
+     "text": "SILVER — THE CLOSE, MARCH 27, 1980",
+     "fontKey": "garamond400",
+     "fontSize": 34,
+     "plate": true,
+     "bbox": {
+      "x": 607.21,
+      "y": 595.17,
+      "w": 705.57,
+      "h": 44.37
+     },
+     "frames": {
+      "from": 9,
+      "to": 161
+     }
+    }
+   ]
+  },
+  {
+   "shot_id": "S17",
+   "template": "KineticStatement",
+   "elements": [
+    {
+     "id": "S17:credit",
+     "shot_id": "S17",
+     "kind": "credit",
+     "text": "Library of Congress · Public domain",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 450.17,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 399
+     }
+    },
+    {
+     "id": "S17:photo",
+     "shot_id": "S17",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 402
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.2,
+      "scaleTo": 1.04,
+      "txFrom": 1.2,
+      "txTo": -1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.3
+     }
+    },
+    {
+     "id": "S17:statement-plate-0",
+     "shot_id": "S17",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 214.68,
+      "y": 358.83,
+      "w": 1490.63,
+      "h": 91.98
+     },
+     "frames": {
+      "from": 0,
+      "to": 402
+     }
+    },
+    {
+     "id": "S17:statement-0",
+     "shot_id": "S17",
+     "kind": "text",
+     "role": "statement",
+     "text": "So who was paid, who profited, and who bore the cost? The",
+     "fontKey": "playfair700",
+     "fontSize": 51,
+     "plate": true,
+     "bbox": {
+      "x": 232.68,
+      "y": 370.83,
+      "w": 1454.63,
+      "h": 67.98
+     },
+     "frames": {
+      "from": 0,
+      "to": 402
+     },
+     "lines": [
+      "So who was paid, who profited, and who bore the cost? The"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 0,
+     "wordTimes": [
+      {
+       "text": "So",
+       "at": 0
+      },
+      {
+       "text": "who",
+       "at": 0
+      },
+      {
+       "text": "was",
+       "at": 0
+      },
+      {
+       "text": "paid,",
+       "at": 0
+      },
+      {
+       "text": "who",
+       "at": 0
+      },
+      {
+       "text": "profited,",
+       "at": 0
+      },
+      {
+       "text": "and",
+       "at": 0
+      },
+      {
+       "text": "who",
+       "at": 0
+      },
+      {
+       "text": "bore",
+       "at": 0
+      },
+      {
+       "text": "the",
+       "at": 0
+      },
+      {
+       "text": "cost?",
+       "at": 0
+      },
+      {
+       "text": "The",
+       "at": 4.192
+      }
+     ]
+    },
+    {
+     "id": "S17:statement-plate-1",
+     "shot_id": "S17",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 235.81,
+      "y": 450.81,
+      "w": 1448.38,
+      "h": 91.98
+     },
+     "frames": {
+      "from": 121,
+      "to": 402
+     }
+    },
+    {
+     "id": "S17:statement-1",
+     "shot_id": "S17",
+     "kind": "text",
+     "role": "statement",
+     "text": "brokers were kept whole. The position was unwound, not",
+     "fontKey": "playfair700",
+     "fontSize": 51,
+     "plate": true,
+     "bbox": {
+      "x": 253.81,
+      "y": 462.81,
+      "w": 1412.38,
+      "h": 67.98
+     },
+     "frames": {
+      "from": 126,
+      "to": 402
+     },
+     "lines": [
+      "brokers were kept whole. The position was unwound, not"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 1,
+     "wordTimes": [
+      {
+       "text": "brokers",
+       "at": 4.192
+      },
+      {
+       "text": "were",
+       "at": 4.192
+      },
+      {
+       "text": "kept",
+       "at": 4.192
+      },
+      {
+       "text": "whole.",
+       "at": 4.192
+      },
+      {
+       "text": "The",
+       "at": 5.912
+      },
+      {
+       "text": "position",
+       "at": 5.912
+      },
+      {
+       "text": "was",
+       "at": 5.912
+      },
+      {
+       "text": "unwound,",
+       "at": 5.912
+      },
+      {
+       "text": "not",
+       "at": 5.912
+      }
+     ]
+    },
+    {
+     "id": "S17:statement-plate-2",
+     "shot_id": "S17",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 164.4,
+      "y": 542.79,
+      "w": 1591.2,
+      "h": 91.98
+     },
+     "frames": {
+      "from": 173,
+      "to": 402
+     }
+    },
+    {
+     "id": "S17:statement-2",
+     "shot_id": "S17",
+     "kind": "text",
+     "role": "statement",
+     "text": "defaulted. The risk moved to the banks. Who profited? Nobody.",
+     "fontKey": "playfair700",
+     "fontSize": 51,
+     "plate": true,
+     "bbox": {
+      "x": 182.4,
+      "y": 554.79,
+      "w": 1555.2,
+      "h": 67.98
+     },
+     "frames": {
+      "from": 177,
+      "to": 402
+     },
+     "lines": [
+      "defaulted. The risk moved to the banks. Who profited? Nobody."
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 2,
+     "wordTimes": [
+      {
+       "text": "defaulted.",
+       "at": 5.912
+      },
+      {
+       "text": "The",
+       "at": 8.472
+      },
+      {
+       "text": "risk",
+       "at": 8.472
+      },
+      {
+       "text": "moved",
+       "at": 8.472
+      },
+      {
+       "text": "to",
+       "at": 8.472
+      },
+      {
+       "text": "the",
+       "at": 8.472
+      },
+      {
+       "text": "banks.",
+       "at": 8.472
+      },
+      {
+       "text": "Who",
+       "at": 10.832
+      },
+      {
+       "text": "profited?",
+       "at": 10.832
+      },
+      {
+       "text": "Nobody.",
+       "at": 10.832
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "shot_id": "S18",
+   "template": "NumberCard",
+   "elements": [
+    {
+     "id": "S18:credit",
+     "shot_id": "S18",
+     "kind": "credit",
+     "text": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) · Public domain",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 801.24,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 254
+     }
+    },
+    {
+     "id": "S18:photo",
+     "shot_id": "S18",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 257
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.04,
+      "scaleTo": 1.2,
+      "txFrom": -1.2,
+      "txTo": 1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.4
+     }
+    },
+    {
+     "id": "S18:value-plate",
+     "shot_id": "S18",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 622.18,
+      "y": 361.23,
+      "w": 675.64,
+      "h": 227.95
+     },
+     "frames": {
+      "from": 29,
+      "to": 257
+     }
+    },
+    {
+     "id": "S18:value",
+     "shot_id": "S18",
+     "kind": "text",
+     "role": "value",
+     "text": "$1,100M",
+     "fontKey": "playfair900",
+     "fontSize": 150,
+     "plate": true,
+     "bbox": {
+      "x": 646.18,
+      "y": 375.23,
+      "w": 627.64,
+      "h": 199.95
+     },
+     "frames": {
+      "from": 33,
+      "to": 257
+     },
+     "anchors": [
+      {
+       "value": 0,
+       "at": 1.112
+      },
+      {
+       "value": 1100,
+       "at": 2.632
+      }
+     ]
+    },
+    {
+     "id": "S18:value-label-plate",
+     "shot_id": "S18",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 429.13,
+      "y": 581.17,
+      "w": 1061.74,
+      "h": 72.37
+     },
+     "frames": {
+      "from": 29,
+      "to": 257
+     }
+    },
+    {
+     "id": "S18:value-label",
+     "shot_id": "S18",
+     "kind": "text",
+     "role": "value-label",
+     "text": "LENT BY A GROUP OF BANKS — THROUGH PLACID OIL",
+     "fontKey": "garamond400",
+     "fontSize": 34,
+     "plate": true,
+     "bbox": {
+      "x": 453.13,
+      "y": 595.17,
+      "w": 1013.74,
+      "h": 44.37
+     },
+     "frames": {
+      "from": 33,
+      "to": 257
+     }
+    }
+   ]
+  },
+  {
+   "shot_id": "S19",
+   "template": "PhotoCard",
+   "elements": [
+    {
+     "id": "S19:credit",
+     "shot_id": "S19",
+     "kind": "credit",
+     "text": "NASA · Public domain",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 305.34,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 346
+     }
+    },
+    {
+     "id": "S19:photo",
+     "shot_id": "S19",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 349
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.2,
+      "scaleTo": 1.04,
+      "txFrom": 1.2,
+      "txTo": -1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.4
+     }
+    },
+    {
+     "id": "S19:card-plate",
+     "shot_id": "S19",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 1181.02,
+      "y": 812.39,
+      "w": 675.62,
+      "h": 211.45
+     },
+     "frames": {
+      "from": 6,
+      "to": 349
+     }
+    },
+    {
+     "id": "S19:card-title",
+     "shot_id": "S19",
+     "kind": "text",
+     "role": "card-title",
+     "text": "SETTLED IN OIL LICENCES AND SILVER",
+     "fontKey": "playfair700",
+     "fontSize": 47,
+     "plate": true,
+     "bbox": {
+      "x": 1195.02,
+      "y": 839.39,
+      "w": 647.62,
+      "h": 125.3
+     },
+     "frames": {
+      "from": 11,
+      "to": 349
+     }
+    },
+    {
+     "id": "S19:card-subline",
+     "shot_id": "S19",
+     "kind": "text",
+     "role": "card-subline",
+     "text": "$702 million owed to Engelhard — paid without cash",
+     "fontKey": "garamond400i",
+     "fontSize": 30,
+     "plate": true,
+     "bbox": {
+      "x": 1195.02,
+      "y": 970.69,
+      "w": 630.22,
+      "h": 39.15
+     },
+     "frames": {
+      "from": 11,
+      "to": 349
+     }
+    }
+   ]
+  },
+  {
+   "shot_id": "S20",
+   "template": "KineticStatement",
+   "elements": [
+    {
+     "id": "S20:credit",
+     "shot_id": "S20",
+     "kind": "credit",
+     "text": "Wikimedia Commons · CC BY 2.0",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 431.05,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 235
+     }
+    },
+    {
+     "id": "S20:photo",
+     "shot_id": "S20",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 238
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.2,
+      "scaleTo": 1.04,
+      "txFrom": 1.2,
+      "txTo": -1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.35
+     }
+    },
+    {
+     "id": "S20:statement-plate-0",
+     "shot_id": "S20",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 154.32,
+      "y": 344.83,
+      "w": 1611.36,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 0,
+      "to": 238
+     }
+    },
+    {
+     "id": "S20:statement-0",
+     "shot_id": "S20",
+     "kind": "text",
+     "role": "statement",
+     "text": "Eight years later, a federal jury found the brothers liable",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 172.32,
+      "y": 356.83,
+      "w": 1575.36,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 0,
+      "to": 238
+     },
+     "lines": [
+      "Eight years later, a federal jury found the brothers liable"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 0,
+     "wordTimes": [
+      {
+       "text": "Eight",
+       "at": 0.012
+      },
+      {
+       "text": "years",
+       "at": 0.152
+      },
+      {
+       "text": "later,",
+       "at": 0.392
+      },
+      {
+       "text": "a",
+       "at": 1.272
+      },
+      {
+       "text": "federal",
+       "at": 1.292
+      },
+      {
+       "text": "jury",
+       "at": 1.632
+      },
+      {
+       "text": "found",
+       "at": 1.972
+      },
+      {
+       "text": "the",
+       "at": 2.272
+      },
+      {
+       "text": "brothers",
+       "at": 2.432
+      },
+      {
+       "text": "liable",
+       "at": 2.652
+      }
+     ]
+    },
+    {
+     "id": "S20:statement-plate-1",
+     "shot_id": "S20",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 217.62,
+      "y": 446.14,
+      "w": 1484.75,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 88,
+      "to": 238
+     }
+    },
+    {
+     "id": "S20:statement-1",
+     "shot_id": "S20",
+     "kind": "text",
+     "role": "statement",
+     "text": "for conspiring to corner the market. Within months",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 235.62,
+      "y": 458.14,
+      "w": 1448.75,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 92,
+      "to": 238
+     },
+     "lines": [
+      "for conspiring to corner the market. Within months"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 1,
+     "wordTimes": [
+      {
+       "text": "for",
+       "at": 3.072
+      },
+      {
+       "text": "conspiring",
+       "at": 3.332
+      },
+      {
+       "text": "to",
+       "at": 3.892
+      },
+      {
+       "text": "corner",
+       "at": 4.152
+      },
+      {
+       "text": "the",
+       "at": 4.432
+      },
+      {
+       "text": "market.",
+       "at": 4.572
+      },
+      {
+       "text": "Within",
+       "at": 5.712
+      },
+      {
+       "text": "months",
+       "at": 5.832
+      }
+     ]
+    },
+    {
+     "id": "S20:statement-plate-2",
+     "shot_id": "S20",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 509.46,
+      "y": 547.46,
+      "w": 901.08,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 181,
+      "to": 238
+     }
+    },
+    {
+     "id": "S20:statement-2",
+     "shot_id": "S20",
+     "kind": "text",
+     "role": "statement",
+     "text": "they were in bankruptcy court.",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 527.46,
+      "y": 559.46,
+      "w": 865.08,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 186,
+      "to": 238
+     },
+     "lines": [
+      "they were in bankruptcy court."
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 2,
+     "wordTimes": [
+      {
+       "text": "they",
+       "at": 6.192
+      },
+      {
+       "text": "were",
+       "at": 6.352
+      },
+      {
+       "text": "in",
+       "at": 6.472
+      },
+      {
+       "text": "bankruptcy",
+       "at": 6.572
+      },
+      {
+       "text": "court.",
+       "at": 6.992
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "shot_id": "S21",
+   "template": "KineticStatement",
+   "elements": [
+    {
+     "id": "S21:credit",
+     "shot_id": "S21",
+     "kind": "credit",
+     "text": "Wikimedia Commons · CC BY 2.0",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 431.05,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 197
+     }
+    },
+    {
+     "id": "S21:photo",
+     "shot_id": "S21",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 200
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.04,
+      "scaleTo": 1.2,
+      "txFrom": -1.2,
+      "txTo": 1.2
+     },
+     "focal": {
+      "x": 0.68,
+      "y": 0.42
+     }
+    },
+    {
+     "id": "S21:statement-plate-0",
+     "shot_id": "S21",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 311.96,
+      "y": 344.83,
+      "w": 1296.08,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 0,
+      "to": 200
+     }
+    },
+    {
+     "id": "S21:statement-0",
+     "shot_id": "S21",
+     "kind": "text",
+     "role": "statement",
+     "text": "Within a year, they were barred from trading",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 329.96,
+      "y": 356.83,
+      "w": 1260.08,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 0,
+      "to": 200
+     },
+     "lines": [
+      "Within a year, they were barred from trading"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 0,
+     "wordTimes": [
+      {
+       "text": "Within",
+       "at": 0
+      },
+      {
+       "text": "a",
+       "at": 0.098
+      },
+      {
+       "text": "year,",
+       "at": 0.258
+      },
+      {
+       "text": "they",
+       "at": 0.778
+      },
+      {
+       "text": "were",
+       "at": 0.838
+      },
+      {
+       "text": "barred",
+       "at": 0.958
+      },
+      {
+       "text": "from",
+       "at": 1.238
+      },
+      {
+       "text": "trading",
+       "at": 1.418
+      }
+     ]
+    },
+    {
+     "id": "S21:statement-plate-1",
+     "shot_id": "S21",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 252.31,
+      "y": 446.14,
+      "w": 1415.39,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 47,
+      "to": 200
+     }
+    },
+    {
+     "id": "S21:statement-1",
+     "shot_id": "S21",
+     "kind": "text",
+     "role": "statement",
+     "text": "commodities at all. The regulators went back and",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 270.31,
+      "y": 458.14,
+      "w": 1379.39,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 52,
+      "to": 200
+     },
+     "lines": [
+      "commodities at all. The regulators went back and"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 1,
+     "wordTimes": [
+      {
+       "text": "commodities",
+       "at": 1.718
+      },
+      {
+       "text": "at",
+       "at": 2.278
+      },
+      {
+       "text": "all.",
+       "at": 2.638
+      },
+      {
+       "text": "The",
+       "at": 3.558
+      },
+      {
+       "text": "regulators",
+       "at": 3.658
+      },
+      {
+       "text": "went",
+       "at": 4.138
+      },
+      {
+       "text": "back",
+       "at": 4.378
+      },
+      {
+       "text": "and",
+       "at": 4.638
+      }
+     ]
+    },
+    {
+     "id": "S21:statement-plate-2",
+     "shot_id": "S21",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 636.43,
+      "y": 547.46,
+      "w": 647.13,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 140,
+      "to": 200
+     }
+    },
+    {
+     "id": "S21:statement-2",
+     "shot_id": "S21",
+     "kind": "text",
+     "role": "statement",
+     "text": "rewrote the rulebook.",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 654.43,
+      "y": 559.46,
+      "w": 611.13,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 145,
+      "to": 200
+     },
+     "lines": [
+      "rewrote the rulebook."
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 2,
+     "wordTimes": [
+      {
+       "text": "rewrote",
+       "at": 4.818
+      },
+      {
+       "text": "the",
+       "at": 5.078
+      },
+      {
+       "text": "rulebook.",
+       "at": 5.258
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "shot_id": "S22",
+   "template": "KineticStatement",
+   "elements": [
+    {
+     "id": "S22:credit",
+     "shot_id": "S22",
+     "kind": "credit",
+     "text": "Wikimedia Commons · CC BY-SA 4.0",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 472,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 262
+     }
+    },
+    {
+     "id": "S22:photo",
+     "shot_id": "S22",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 265
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.2,
+      "scaleTo": 1.04,
+      "txFrom": 1.2,
+      "txTo": -1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.3
+     }
+    },
+    {
+     "id": "S22:statement-plate-0",
+     "shot_id": "S22",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 196.31,
+      "y": 344.83,
+      "w": 1527.38,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 0,
+      "to": 265
+     }
+    },
+    {
+     "id": "S22:statement-0",
+     "shot_id": "S22",
+     "kind": "text",
+     "role": "statement",
+     "text": "The question the six days left behind was never about",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 214.31,
+      "y": 356.83,
+      "w": 1491.38,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 0,
+      "to": 265
+     },
+     "lines": [
+      "The question the six days left behind was never about"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 0,
+     "wordTimes": [
+      {
+       "text": "The",
+       "at": 0
+      },
+      {
+       "text": "question",
+       "at": 0.112
+      },
+      {
+       "text": "the",
+       "at": 0.532
+      },
+      {
+       "text": "six",
+       "at": 0.712
+      },
+      {
+       "text": "days",
+       "at": 0.952
+      },
+      {
+       "text": "left",
+       "at": 1.232
+      },
+      {
+       "text": "behind",
+       "at": 1.452
+      },
+      {
+       "text": "was",
+       "at": 1.952
+      },
+      {
+       "text": "never",
+       "at": 2.512
+      },
+      {
+       "text": "about",
+       "at": 2.732
+      }
+     ]
+    },
+    {
+     "id": "S22:statement-plate-1",
+     "shot_id": "S22",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 193.36,
+      "y": 446.14,
+      "w": 1533.29,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 86,
+      "to": 265
+     }
+    },
+    {
+     "id": "S22:statement-1",
+     "shot_id": "S22",
+     "kind": "text",
+     "role": "statement",
+     "text": "silver. It was about whose money backs a market, and",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 211.36,
+      "y": 458.14,
+      "w": 1497.29,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 90,
+      "to": 265
+     },
+     "lines": [
+      "silver. It was about whose money backs a market, and"
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 1,
+     "wordTimes": [
+      {
+       "text": "silver.",
+       "at": 3.012
+      },
+      {
+       "text": "It",
+       "at": 4.212
+      },
+      {
+       "text": "was",
+       "at": 4.332
+      },
+      {
+       "text": "about",
+       "at": 4.452
+      },
+      {
+       "text": "whose",
+       "at": 4.692
+      },
+      {
+       "text": "money",
+       "at": 4.952
+      },
+      {
+       "text": "backs",
+       "at": 5.352
+      },
+      {
+       "text": "a",
+       "at": 5.632
+      },
+      {
+       "text": "market,",
+       "at": 5.752
+      },
+      {
+       "text": "and",
+       "at": 6.052
+      }
+     ]
+    },
+    {
+     "id": "S22:statement-plate-2",
+     "shot_id": "S22",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 625.35,
+      "y": 547.46,
+      "w": 669.3,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 202,
+      "to": 265
+     }
+    },
+    {
+     "id": "S22:statement-2",
+     "shot_id": "S22",
+     "kind": "text",
+     "role": "statement",
+     "text": "who pays when it fails.",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 643.35,
+      "y": 559.46,
+      "w": 633.3,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 206,
+      "to": 265
+     },
+     "lines": [
+      "who pays when it fails."
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 2,
+     "wordTimes": [
+      {
+       "text": "who",
+       "at": 6.872
+      },
+      {
+       "text": "pays",
+       "at": 7.032
+      },
+      {
+       "text": "when",
+       "at": 7.512
+      },
+      {
+       "text": "it",
+       "at": 7.912
+      },
+      {
+       "text": "fails.",
+       "at": 8.032
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "shot_id": "S23",
+   "template": "EndCard",
+   "elements": [
+    {
+     "id": "S23:matte",
+     "shot_id": "S23",
+     "kind": "matte",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 150
+     },
+     "plate": false
+    },
+    {
+     "id": "S23:kicker",
+     "shot_id": "S23",
+     "kind": "text",
+     "role": "kicker",
+     "text": "NEXT",
+     "fontKey": "garamond700",
+     "fontSize": 30,
+     "plate": false,
+     "letterSpacing": 6,
+     "bbox": {
+      "x": 905.99,
+      "y": 416.15,
+      "w": 108.01,
+      "h": 39.15
+     },
+     "frames": {
+      "from": 2,
+      "to": 150
+     }
+    },
+    {
+     "id": "S23:endcard-title",
+     "shot_id": "S23",
+     "kind": "text",
+     "role": "endcard-title",
+     "text": "WHOSE MONEY BACKS A MARKET?",
+     "fontKey": "playfair700",
+     "fontSize": 54,
+     "plate": false,
+     "bbox": {
+      "x": 471.56,
+      "y": 471.3,
+      "w": 976.88,
+      "h": 71.98
+     },
+     "frames": {
+      "from": 2,
+      "to": 150
+     }
+    },
+    {
+     "id": "S23:endcard-subline",
+     "shot_id": "S23",
+     "kind": "text",
+     "role": "endcard-subline",
+     "text": "The question the six days left behind: who pays?",
+     "fontKey": "garamond400i",
+     "fontSize": 32,
+     "plate": false,
+     "bbox": {
+      "x": 666.86,
+      "y": 557.29,
+      "w": 586.29,
+      "h": 41.76
+     },
+     "frames": {
+      "from": 2,
+      "to": 150
+     }
+    }
+   ]
+  }
+ ]
+}

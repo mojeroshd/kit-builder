@@ -1,0 +1,326 @@
+{
+ "spans": [
+  {
+   "id": "LAB_001",
+   "para": "B1",
+   "text": "In October 1982, America's securities regulator published what it had found about a single family.",
+   "span_start": 0.0,
+   "span_end": 7.82
+  },
+  {
+   "id": "LAB_002",
+   "para": "B1",
+   "text": "The family was the Hunts of Texas.",
+   "span_start": 7.82,
+   "span_end": 10.56
+  },
+  {
+   "id": "LAB_003",
+   "para": "B1",
+   "text": "The market was silver \u2014 and for six days, officials feared it might break the financial system.",
+   "span_start": 10.56,
+   "span_end": 17.6
+  },
+  {
+   "id": "LAB_004",
+   "para": "B2",
+   "text": "Whose silver was it?",
+   "span_start": 17.6,
+   "span_end": 19.18
+  },
+  {
+   "id": "LAB_005",
+   "para": "B2",
+   "text": "Who ended up with the money?",
+   "span_start": 19.18,
+   "span_end": 20.9
+  },
+  {
+   "id": "LAB_006",
+   "para": "B2",
+   "text": "And who was left holding the metal?",
+   "span_start": 20.9,
+   "span_end": 22.92
+  },
+  {
+   "id": "LAB_007",
+   "para": "B3",
+   "text": "A silver futures contract is a promise: five thousand ounces of silver, delivered at a set price on a set date.",
+   "span_start": 22.92,
+   "span_end": 29.4
+  },
+  {
+   "id": "LAB_008",
+   "para": "B3",
+   "text": "You never pay the full price up front.",
+   "span_start": 29.4,
+   "span_end": 31.14
+  },
+  {
+   "id": "LAB_009",
+   "para": "B3",
+   "text": "You post a deposit, called margin, and the bet is settled in cash every single day.",
+   "span_start": 31.14,
+   "span_end": 36.32
+  },
+  {
+   "id": "LAB_010",
+   "para": "B3",
+   "text": "If the price rises, the gain is wired into your account that day.",
+   "span_start": 36.32,
+   "span_end": 39.94
+  },
+  {
+   "id": "LAB_011",
+   "para": "B3",
+   "text": "If it falls, you wire the loss.",
+   "span_start": 39.94,
+   "span_end": 42.06
+  },
+  {
+   "id": "LAB_012",
+   "para": "B3",
+   "text": "No exceptions, no extensions.",
+   "span_start": 42.06,
+   "span_end": 44.7
+  },
+  {
+   "id": "LAB_013",
+   "para": "B4",
+   "text": "The Hunt brothers had been buying silver since the early nineteen seventies, when an ounce cost about two dollars.",
+   "span_start": 44.7,
+   "span_end": 48.96
+  },
+  {
+   "id": "LAB_014",
+   "para": "B4",
+   "text": "They bought the metal itself, in bars, and they bought futures on top of it, in New York and in Chicago.",
+   "span_start": 48.96,
+   "span_end": 55.74
+  },
+  {
+   "id": "LAB_015",
+   "para": "B4",
+   "text": "By New Year's Day, 1980, the position had grown from a hundred and twenty-three million ounces to a hundred and ninety-five million.",
+   "span_start": 55.74,
+   "span_end": 65.02
+  },
+  {
+   "id": "LAB_016",
+   "para": "B4",
+   "text": "One hundred and ninety-five million ounces, against total reported silver stocks in the United States of about three hundred and forty million.",
+   "span_start": 65.02,
+   "span_end": 73.36
+  },
+  {
+   "id": "LAB_017",
+   "para": "B4",
+   "text": "Their futures alone came to 19,350 contracts \u2014 96.8 million ounces.",
+   "span_start": 73.36,
+   "span_end": 79.58
+  },
+  {
+   "id": "LAB_018",
+   "para": "B4",
+   "text": "Every one-dollar rise in the price paid the Hunts about $96.8 million, in cash, the same day.",
+   "span_start": 79.58,
+   "span_end": 87.24
+  },
+  {
+   "id": "LAB_019",
+   "para": "B5",
+   "text": "Here is what nobody could see.",
+   "span_start": 87.24,
+   "span_end": 89.68
+  },
+  {
+   "id": "LAB_020",
+   "para": "B5",
+   "text": "Six big brokerages carried pieces of this position, and not one of them knew how big the whole thing was.",
+   "span_start": 89.68,
+   "span_end": 96.02
+  },
+  {
+   "id": "LAB_021",
+   "para": "B5",
+   "text": "Their main broker, Bache, told the public this.",
+   "span_start": 96.02,
+   "span_end": 99.24
+  },
+  {
+   "id": "LAB_022",
+   "para": "B5",
+   "text": "What Bache did not say: its own public documents gave no hint of how precarious the firm's position had become.",
+   "span_start": 99.24,
+   "span_end": 106.885
+  },
+  {
+   "id": "LAB_023",
+   "para": "B6",
+   "text": "On Monday, January twenty-first, the exchange changed the rules.",
+   "span_start": 106.885,
+   "span_end": 111.185
+  },
+  {
+   "id": "LAB_024",
+   "para": "B6",
+   "text": "Liquidation only.",
+   "span_start": 111.185,
+   "span_end": 113.065
+  },
+  {
+   "id": "LAB_025",
+   "para": "B6",
+   "text": "The door swung one way.",
+   "span_start": 113.065,
+   "span_end": 114.605
+  },
+  {
+   "id": "LAB_026",
+   "para": "B6",
+   "text": "They could still sell, but they couldn't buy.",
+   "span_start": 114.605,
+   "span_end": 117.265
+  },
+  {
+   "id": "LAB_027",
+   "para": "B6",
+   "text": "In January, the price had touched fifty dollars an ounce.",
+   "span_start": 117.265,
+   "span_end": 120.565
+  },
+  {
+   "id": "LAB_028",
+   "para": "B6",
+   "text": "By the tenth of March it was under thirty, and falling.",
+   "span_start": 120.565,
+   "span_end": 123.885
+  },
+  {
+   "id": "LAB_029",
+   "para": "B6",
+   "text": "Out of cash, the brothers offered silver instead.",
+   "span_start": 123.885,
+   "span_end": 127.065
+  },
+  {
+   "id": "LAB_030",
+   "para": "B6",
+   "text": "A week later, on the night of March twenty-sixth, at the Drake Hotel in New York, Herbert Hunt told his brokers there was no more cash or collateral.",
+   "span_start": 127.065,
+   "span_end": 135.565
+  },
+  {
+   "id": "LAB_031",
+   "para": "B6",
+   "text": "The next day was Silver Thursday.",
+   "span_start": 135.565,
+   "span_end": 138.085
+  },
+  {
+   "id": "LAB_032",
+   "para": "B6",
+   "text": "Silver closed at ten dollars and eighty cents an ounce.",
+   "span_start": 138.085,
+   "span_end": 140.925
+  },
+  {
+   "id": "LAB_033",
+   "para": "B7",
+   "text": "So who was paid, who profited, and who bore the cost?",
+   "span_start": 140.925,
+   "span_end": 145.125
+  },
+  {
+   "id": "LAB_034",
+   "para": "B7",
+   "text": "The brokers were kept whole.",
+   "span_start": 145.125,
+   "span_end": 146.845
+  },
+  {
+   "id": "LAB_035",
+   "para": "B7",
+   "text": "The position was unwound, not defaulted.",
+   "span_start": 146.845,
+   "span_end": 149.405
+  },
+  {
+   "id": "LAB_036",
+   "para": "B7",
+   "text": "The risk moved to the banks.",
+   "span_start": 149.405,
+   "span_end": 151.765
+  },
+  {
+   "id": "LAB_037",
+   "para": "B7",
+   "text": "Who profited? Nobody.",
+   "span_start": 151.765,
+   "span_end": 154.325
+  },
+  {
+   "id": "LAB_038",
+   "para": "B7",
+   "text": "A group of banks lent the family one point one billion dollars, through the family's own oil company, Placid Oil, and the debt was rolled into that loan.",
+   "span_start": 154.325,
+   "span_end": 162.885
+  },
+  {
+   "id": "LAB_039",
+   "para": "B7",
+   "text": "One more debt, seven hundred and two million dollars owed to the Engelhard company, was settled with oil licences under the Arctic Ocean, and silver Engelhard already held.",
+   "span_start": 162.885,
+   "span_end": 172.645
+  },
+  {
+   "id": "LAB_040",
+   "para": "B7",
+   "text": "The family kept its oil.",
+   "span_start": 172.645,
+   "span_end": 174.545
+  },
+  {
+   "id": "LAB_041",
+   "para": "B8",
+   "text": "Eight years later, a federal jury found the brothers liable for conspiring to corner the market.",
+   "span_start": 174.545,
+   "span_end": 180.245
+  },
+  {
+   "id": "LAB_042",
+   "para": "B8",
+   "text": "Within months they were in bankruptcy court.",
+   "span_start": 180.245,
+   "span_end": 182.465
+  },
+  {
+   "id": "LAB_043",
+   "para": "B8",
+   "text": "Within a year, they were barred from trading commodities at all.",
+   "span_start": 182.465,
+   "span_end": 186.025
+  },
+  {
+   "id": "LAB_044",
+   "para": "B8",
+   "text": "The regulators went back and rewrote the rulebook.",
+   "span_start": 186.025,
+   "span_end": 189.125
+  },
+  {
+   "id": "LAB_045",
+   "para": "B8",
+   "text": "The question the six days left behind was never about silver.",
+   "span_start": 189.125,
+   "span_end": 193.345
+  },
+  {
+   "id": "LAB_046",
+   "para": "B8",
+   "text": "It was about whose money backs a market, and who pays when it fails.",
+   "span_start": 193.345,
+   "span_end": 197.97
+  }
+ ]
+}

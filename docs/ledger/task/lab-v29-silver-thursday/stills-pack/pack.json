@@ -1,0 +1,300 @@
+{
+ "tool": "build_stills_pack.py",
+ "inputs": {
+  "manifest_sha256": "5176e9344fcfa79610d65cfac8cd03a2d323b7cbc99c3511a9f230ed7f493cf8",
+  "shotlist_sha256": "e51104206ffff9a4a725f49436ed4ed7b80740eada1b8e530e7caf23268cb932"
+ },
+ "shots": 23,
+ "shots_detail": [
+  {
+   "shot_id": "S1",
+   "template": "DocPage",
+   "span": "0.0s\u201317.6s",
+   "says": "In October 1982, America's securities regulator published what it had found about a single family. The family was the Hunts of Texas. The market was silver \u2014 and for six days, officials feared it might break the financial system.",
+   "stills": [
+    "S1__start.png",
+    "S1__mid.png",
+    "S1__final.png"
+   ]
+  },
+  {
+   "shot_id": "S2",
+   "template": "KineticStatement",
+   "span": "17.6s\u201322.9s",
+   "says": "Whose silver was it? Who ended up with the money? And who was left holding the metal?",
+   "stills": [
+    "S2__start.png",
+    "S2__mid.png",
+    "S2__final.png"
+   ]
+  },
+  {
+   "shot_id": "S3",
+   "template": "DocPage",
+   "span": "22.9s\u201329.4s",
+   "says": "A silver futures contract is a promise: five thousand ounces of silver, delivered at a set price on a set date.",
+   "stills": [
+    "S3__start.png",
+    "S3__mid.png",
+    "S3__final.png"
+   ]
+  },
+  {
+   "shot_id": "S4",
+   "template": "KineticStatement",
+   "span": "29.4s\u201336.3s",
+   "says": "You never pay the full price up front. You post a deposit, called margin, and the bet is settled in cash every single day.",
+   "stills": [
+    "S4__start.png",
+    "S4__mid.png",
+    "S4__final.png"
+   ]
+  },
+  {
+   "shot_id": "S5",
+   "template": "KineticStatement",
+   "span": "36.3s\u201344.7s",
+   "says": "If the price rises, the gain is wired into your account that day. If it falls, you wire the loss. No exceptions, no extensions.",
+   "stills": [
+    "S5__start.png",
+    "S5__mid.png",
+    "S5__final.png"
+   ]
+  },
+  {
+   "shot_id": "S6",
+   "template": "PhotoCard",
+   "span": "44.7s\u201355.7s",
+   "says": "The Hunt brothers had been buying silver since the early nineteen seventies, when an ounce cost about two dollars. They bought the metal itself, in bars, and they bought futures on top of it, in New York and in Chicago.",
+   "stills": [
+    "S6__start.png",
+    "S6__mid.png",
+    "S6__final.png"
+   ]
+  },
+  {
+   "shot_id": "S7",
+   "template": "DocPage",
+   "span": "55.7s\u201365.0s",
+   "says": "By New Year's Day, 1980, the position had grown from a hundred and twenty-three million ounces to a hundred and ninety-five million.",
+   "stills": [
+    "S7__start.png",
+    "S7__mid.png",
+    "S7__final.png"
+   ]
+  },
+  {
+   "shot_id": "S8",
+   "template": "NumberCard",
+   "span": "65.0s\u201373.4s",
+   "says": "One hundred and ninety-five million ounces, against total reported silver stocks in the United States of about three hundred and forty million.",
+   "stills": [
+    "S8__start.png",
+    "S8__mid.png",
+    "S8__final.png"
+   ]
+  },
+  {
+   "shot_id": "S9",
+   "template": "NumberCard",
+   "span": "73.4s\u201387.2s",
+   "says": "Their futures alone came to 19,350 contracts \u2014 96.8 million ounces. Every one-dollar rise in the price paid the Hunts about $96.8 million, in cash, the same day.",
+   "stills": [
+    "S9__start.png",
+    "S9__mid.png",
+    "S9__final.png"
+   ]
+  },
+  {
+   "shot_id": "S10",
+   "template": "DocPage",
+   "span": "87.2s\u201396.0s",
+   "says": "Here is what nobody could see. Six big brokerages carried pieces of this position, and not one of them knew how big the whole thing was.",
+   "stills": [
+    "S10__start.png",
+    "S10__mid.png",
+    "S10__final.png"
+   ]
+  },
+  {
+   "shot_id": "S11",
+   "template": "DocPage",
+   "span": "96.0s\u2013106.9s",
+   "says": "Their main broker, Bache, told the public this. What Bache did not say: its own public documents gave no hint of how precarious the firm's position had become.",
+   "stills": [
+    "S11__start.png",
+    "S11__mid.png",
+    "S11__final.png"
+   ]
+  },
+  {
+   "shot_id": "S12",
+   "template": "DocPage",
+   "span": "106.9s\u2013113.1s",
+   "says": "On Monday, January twenty-first, the exchange changed the rules. Liquidation only.",
+   "stills": [
+    "S12__start.png",
+    "S12__mid.png",
+    "S12__final.png"
+   ]
+  },
+  {
+   "shot_id": "S13",
+   "template": "KineticStatement",
+   "span": "113.1s\u2013117.3s",
+   "says": "The door swung one way. They could still sell, but they couldn't buy.",
+   "stills": [
+    "S13__start.png",
+    "S13__mid.png",
+    "S13__final.png"
+   ]
+  },
+  {
+   "shot_id": "S14",
+   "template": "DualLineChart",
+   "span": "117.3s\u2013123.9s",
+   "says": "In January, the price had touched fifty dollars an ounce. By the tenth of March it was under thirty, and falling.",
+   "stills": [
+    "S14__start.png",
+    "S14__mid.png",
+    "S14__final.png"
+   ]
+  },
+  {
+   "shot_id": "S15",
+   "template": "DocPage",
+   "span": "123.9s\u2013135.6s",
+   "says": "Out of cash, the brothers offered silver instead. A week later, on the night of March twenty-sixth, at the Drake Hotel in New York, Herbert Hunt told his brokers there was no more cash or collateral.",
+   "stills": [
+    "S15__start.png",
+    "S15__mid.png",
+    "S15__final.png"
+   ]
+  },
+  {
+   "shot_id": "S16",
+   "template": "NumberCard",
+   "span": "135.6s\u2013140.9s",
+   "says": "The next day was Silver Thursday. Silver closed at ten dollars and eighty cents an ounce.",
+   "stills": [
+    "S16__start.png",
+    "S16__mid.png",
+    "S16__final.png"
+   ]
+  },
+  {
+   "shot_id": "S17",
+   "template": "KineticStatement",
+   "span": "140.9s\u2013154.3s",
+   "says": "So who was paid, who profited, and who bore the cost? The brokers were kept whole. The position was unwound, not defaulted. The risk moved to the banks. Who profited? Nobody.",
+   "stills": [
+    "S17__start.png",
+    "S17__mid.png",
+    "S17__final.png"
+   ]
+  },
+  {
+   "shot_id": "S18",
+   "template": "NumberCard",
+   "span": "154.3s\u2013162.9s",
+   "says": "A group of banks lent the family one point one billion dollars, through the family's own oil company, Placid Oil, and the debt was rolled into that loan.",
+   "stills": [
+    "S18__start.png",
+    "S18__mid.png",
+    "S18__final.png"
+   ]
+  },
+  {
+   "shot_id": "S19",
+   "template": "PhotoCard",
+   "span": "162.9s\u2013174.5s",
+   "says": "One more debt, seven hundred and two million dollars owed to the Engelhard company, was settled with oil licences under the Arctic Ocean, and silver Engelhard already held. The family kept its oil.",
+   "stills": [
+    "S19__start.png",
+    "S19__mid.png",
+    "S19__final.png"
+   ]
+  },
+  {
+   "shot_id": "S20",
+   "template": "KineticStatement",
+   "span": "174.5s\u2013182.5s",
+   "says": "Eight years later, a federal jury found the brothers liable for conspiring to corner the market. Within months they were in bankruptcy court.",
+   "stills": [
+    "S20__start.png",
+    "S20__mid.png",
+    "S20__final.png"
+   ]
+  },
+  {
+   "shot_id": "S21",
+   "template": "KineticStatement",
+   "span": "182.5s\u2013189.1s",
+   "says": "Within a year, they were barred from trading commodities at all. The regulators went back and rewrote the rulebook.",
+   "stills": [
+    "S21__start.png",
+    "S21__mid.png",
+    "S21__final.png"
+   ]
+  },
+  {
+   "shot_id": "S22",
+   "template": "KineticStatement",
+   "span": "189.1s\u2013198.0s",
+   "says": "The question the six days left behind was never about silver. It was about whose money backs a market, and who pays when it fails.",
+   "stills": [
+    "S22__start.png",
+    "S22__mid.png",
+    "S22__final.png"
+   ]
+  },
+  {
+   "shot_id": "S23",
+   "template": "EndCard",
+   "span": "198.0s\u2013203.0s",
+   "says": "",
+   "stills": [
+    "S23__start.png",
+    "S23__mid.png",
+    "S23__final.png"
+   ]
+  }
+ ],
+ "sheets": [
+  {
+   "file": "sheet-00.jpg",
+   "sha256": "d258da57acbdd9e7d005f08b3202f0d7b74dae6f3fa30858115fca8f057d597e"
+  },
+  {
+   "file": "sheet-01.jpg",
+   "sha256": "2188d1b13eb42a07c7db49b67b8218535d397ac8c526177d8b4e8cc8dddf2177"
+  },
+  {
+   "file": "sheet-02.jpg",
+   "sha256": "c1a8dbf6c4ffd200cc217863e99ca3215210f06374b916b22c691a287fa85685"
+  },
+  {
+   "file": "sheet-03.jpg",
+   "sha256": "cb2af2b69f5f0fef046b83e3539095d2359c1685862271203d46308c7d5265d2"
+  },
+  {
+   "file": "sheet-04.jpg",
+   "sha256": "8d77e657e6f0e88d2a18342d6c246b27f752add1c438bf391af51daeed66ab72"
+  },
+  {
+   "file": "sheet-05.jpg",
+   "sha256": "e24edb8b26f08c582e563d840f20a2486583955dfed1315580ee8b26c149c109"
+  },
+  {
+   "file": "sheet-06.jpg",
+   "sha256": "c5312eed56da9692e674415b8140e28597b34df4eec34ee9f16af5818c776264"
+  },
+  {
+   "file": "sheet-07.jpg",
+   "sha256": "2468c2a1b4a002120332f49de9b4ef413a503168fc8da4b78ab08cea8b5fc9e1"
+  }
+ ],
+ "questions_file": "questions.json",
+ "questions_sha256": "545ce47a9e3fc56be68251a5f2e72716bb2df1a233f7416a9ce5a191da6d5db4",
+ "questions": 5
+}

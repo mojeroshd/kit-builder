@@ -1,0 +1,34 @@
+{
+ "muted_probe": {
+  "questions": 5,
+  "results": [
+   {
+    "qid": "Q-S8",
+    "verdict": "match"
+   },
+   {
+    "qid": "Q-S9",
+    "verdict": "match"
+   },
+   {
+    "qid": "Q-S14",
+    "verdict": "match"
+   },
+   {
+    "qid": "Q-S16",
+    "verdict": "match"
+   },
+   {
+    "qid": "Q-S18",
+    "verdict": "match"
+   }
+  ]
+ },
+ "pack_ref": "stills-pack/pack.json",
+ "pack_sha256": "d34427af79553b3fd83902c6b44a429a291239eba95f17aa01ac5c8490b498cb",
+ "routes": [
+  "agent-visual-review"
+ ],
+ "triage_ref": "scene-triage.md",
+ "triage_sha256": "87c807ee578e5ecc4b2124e0b9d178132a0a193ebba6e58e48cf848bf14cd56f"
+}
