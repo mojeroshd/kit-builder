@@ -1,0 +1,44 @@
+{
+ "actions_run": {
+  "chunks": "9/9 rendered first-pass (SegA 1951 + SegB 2116 + SegC 2022 = 6089 frames, 1920x1080)",
+  "conclusion": "success",
+  "id": 45691994909,
+  "join": "Join, verify and gate: CHECK PASS \u2014 appearance audit clean (manifest + probe); check_render outcomes: 0 lines, 0 blocking (1054.037 s, exit 0); segments joined in Actions from the preflight-bound package (the F-PIPE-1 refusal applies only to packages without the record). One recorded non-run: determinism_check spot-check NOT_APPLICABLE \u2014 'preflight stills are not available to this join (pass --stills-dir); the spot-check did not run'."
+ },
+ "date": "2026-11-25",
+ "episode": "lab-v29-silver-thursday",
+ "final_video": {
+  "file": "runtime/lab-v29/full/lab-full.mp4",
+  "sha256": "89ec9a0124a101704674ba90706ef92f787af10e75ebab78b25a802e3e592d50",
+  "duration_s": 202.967,
+  "frames": 6089,
+  "resolution": "1920x1080",
+  "audio_verification": "REL -13.50 dB (approved -13.83, delta 0.33), LUFS -14.77, TP -1.63 dBTP \u2014 measured on the final file by the builder, fail-closed criteria met"
+ },
+ "inputs": {
+  "preflight_record_sha256": "0f43aa300cb7237e06b92b85574ace28db43ec4c1f12fc067457e4f616be0552",
+  "release_tag": "lab-v29-inputs-full",
+  "sha256": "d3f966f3fa3c5d2eb8cb70a0deebb9caad7e4d75043b1fb112c746215e78df9f",
+  "shotlist_sha256": "e51104206ffff9a4a725f49436ed4ed7b80740eada1b8e530e7caf23268cb932"
+ },
+ "seal_status": "NOT SEALED \u2014 full_render's record requires the previous stage sealed; scene_sample is unsealed solely on the mandatory gemini-web cold-review route (F-COLD-1). The refusal will be captured verbatim in the run notes after the audio build completes. The render itself completed through the fully governed route (preflight-bound package, Actions join + check_render + final gates).",
+ "segments": {
+  "SegA": {
+   "frames": 1951,
+   "sha256": "3b192374f843dd110982dba0021995f3c073cd3ee32bb87399961b97ae81bf14"
+  },
+  "SegB": {
+   "frames": 2116,
+   "sha256": "5f9ceb712bf8da04ab0ce0867521ade250e70df845c4f8aec572603c5213cfab"
+  },
+  "SegC": {
+   "frames": 2022,
+   "sha256": "a0b6010b9ca75889a5d15861718635025b28ebf25334a41380ce595778878ab1"
+  }
+ },
+ "stage": "full_render",
+ "observations": [
+  "S14 at 1080p (frame 3690, frame-verified): the SPOT series name in the staggered name stack grazes the MAR 27 axis label in the bottom-right corner (last ~30% of the name overlaps the label). Minor legibility nit; the date sequence is legible from the other five labels and the narration. Accepted for the lab \u2014 recorded for the cold reviewer; a fix would need a layout-side name/label collision rule, not episode data.",
+  "S14 name stack sits below both endpoints in endpoint order (FUTURES above SPOT); series colors on names match their lines, so the mapping reads correctly."
+ ]
+}
