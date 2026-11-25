@@ -23,6 +23,7 @@ Pairs:
 Usage: python3 tools/fixbuild_adjacency_negative_tests.py
 Exit 0 when every expectation holds.
 """
+import hashlib
 import json
 import subprocess
 import sys
@@ -108,9 +109,19 @@ def main() -> int:
                                     "of the United States, 1792.",
                 "narration_line": "the bankers met at noon",
                 "credit": CREDIT, "content_class": "document",
-                # v2.7 D4: the fixture band fits this text block
+                # v2.7 D4: the fixture band fits this text block.
+                # v2.10 (harvest-8 M1): the block records the
+                # page's true source hash — provenance no
+                # longer skips hash-less blocks silently (it
+                # reports INCOMPLETE and the run is not a
+                # PASS), so the fixture carries the provenance
+                # a measured block always has (the L418
+                # fixture-correction pattern).
                 "text_block": {"x0": 0.1087, "y0": 0.4075,
-                               "x1": 0.8913, "y1": 0.5925},
+                               "x1": 0.8913, "y1": 0.5925,
+                               "source_sha256": hashlib.sha256(
+                                   (assets / f"page-{i}.jpg")
+                                   .read_bytes()).hexdigest()},
             }
         (td / "pool.json").write_text(json.dumps({"assets": pool_assets}))
 

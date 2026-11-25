@@ -178,11 +178,27 @@ def main() -> int:
         # v2.7 D4: the DocPage fixtures below ride asset A1 with
         # the band {0.15, 0.3, 0.85, 0.7}. v2.9 (item 7): the
         # recorded text block is a MEASUREMENT-shaped record —
-        # close to the band but not a copy of it (the fake
-        # 4-byte JPEGs cannot be measured or ink-probed, so
-        # provenance/ink verification skips them by design).
+        # close to the band but not a copy of it.
+        # v2.10 (harvest-8 M1): the provenance/ink verification
+        # no longer skips unreadable or hash-less blocks
+        # silently — it reports INCOMPLETE and the run is not
+        # a PASS — so A1's page is a REAL drawn JPEG and the
+        # block records its true source hash (the L418
+        # fixture-correction pattern: the fixture was encoding
+        # the old silent skip; the validator is not weakened).
+        import hashlib
+        from PIL import Image, ImageDraw
+        img = Image.new("RGB", (632, 1000), (90, 80, 70))
+        dr = ImageDraw.Draw(img)
+        for row in range(6):
+            y = 330 + row * 55
+            dr.line([(110, y), (520, y)], fill=(20, 18, 16),
+                    width=7)
+        img.save(assets / "a1.jpg")
         pool["assets"]["A1"]["text_block"] = {
-            "x0": 0.145, "y0": 0.295, "x1": 0.855, "y1": 0.705}
+            "x0": 0.145, "y0": 0.295, "x1": 0.855, "y1": 0.705,
+            "source_sha256": hashlib.sha256(
+                (assets / "a1.jpg").read_bytes()).hexdigest()}
         (td / "pool.json").write_text(json.dumps(pool))
         cues = {"spans": [{"id": f"C{i + 1:02d}", "span_start": i * 6.0, "span_end": i * 6.0 + 6.0}
                           for i in range(len(GOOD_PROPS))]}
