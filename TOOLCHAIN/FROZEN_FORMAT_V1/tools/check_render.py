@@ -91,6 +91,15 @@ Two layers, both fail-closed:
      the render-level catch for the clipped-line class: it reads
      the rendered pixels against the source text, so it fires
      whatever the measurement chain believed.
+     FAIL-CLOSED COVERAGE (v2.6, red-team F1/F4): an element is
+     judged only when every glyph of its text has metrics in
+     its face (the ink tables now bake the punctuation the
+     production fonts carry — ™ • † ′ ″ − and kin). An element
+     touching a glyph the pinned fonts do not carry (‡ ‰, or
+     Greek in a Playfair face, whose metrics hold zero Greek
+     glyphs) is UNJUDGEABLE: a failure line, exit 1 — never a
+     silent skip. Before v2.6 such elements vanished from the
+     count and a clipped line ending in ™ passed.
   A additions (format v2.0): the banded-landing test — a banded
      DocPage's band end rect, reconstructed with the renderer's
      exact formula, must sit fully inside the frame's safe
@@ -1499,6 +1508,7 @@ def _run(args) -> int:
         metrics_j = json.loads(
             (Path(args.limits).parent / "font-metrics.json").read_text())
         checked_j = 0
+        unjudged_j = 0
         with tempfile.TemporaryDirectory() as td:
             for seg in segments:
                 video = seg["video"]
@@ -1546,12 +1556,54 @@ def _run(args) -> int:
                             if len(cols) else 0.0
                         face = metrics_j.get(el.get("fontKey") or "")
                         text_j = el["text"]
-                        if face is None or text_j[0] not in face["ink"] \
-                                or text_j[-1] not in face["ink"]:
-                            continue  # cannot judge this element's
-                            # ink from the pinned fonts — skip it;
-                            # a completeness check must not crash
-                            # on data it does not own
+                        # Fail closed on unmeasurable text (v2.6,
+                        # red-team F1/F4): before v2.6 an element
+                        # whose first/last glyph was missing from
+                        # the face's ink table was SKIPPED silently
+                        # — a clipped line ending in ™ passed with
+                        # the element never counted. An element is
+                        # judgeable only when its face exists and
+                        # EVERY glyph of its text has metrics
+                        # (widths for all, ink bounds for the ends);
+                        # anything else is UNJUDGEABLE and fails
+                        # the run, naming the glyph. Glyphs the
+                        # production fonts genuinely lack (‡ ‰;
+                        # Greek in the Playfair faces) stay
+                        # unmeasurable by design — layout's
+                        # measureText throws on them too.
+                        unmeasurable = None
+                        if face is None:
+                            unmeasurable = (f"no metrics for font key "
+                                            f"{el.get('fontKey')!r}")
+                        else:
+                            for ch in text_j:
+                                if ch not in face["widths"]:
+                                    unmeasurable = (
+                                        f"glyph {ch!r} "
+                                        f"(U+{ord(ch):04X}) has no "
+                                        f"metrics in face "
+                                        f"{el.get('fontKey')}")
+                                    break
+                            if unmeasurable is None and (
+                                    text_j[0] not in face["ink"]
+                                    or text_j[-1] not in face["ink"]):
+                                edge = text_j[0] \
+                                    if text_j[0] not in face["ink"] \
+                                    else text_j[-1]
+                                unmeasurable = (
+                                    f"edge glyph {edge!r} "
+                                    f"(U+{ord(edge):04X}) has no ink "
+                                    f"bounds in face "
+                                    f"{el.get('fontKey')}")
+                        if unmeasurable is not None:
+                            unjudged_j += 1
+                            F(
+                                f"text completeness {el['id']}: "
+                                f"UNJUDGEABLE — {unmeasurable}; the "
+                                f"element cannot be verified against "
+                                f"the pinned fonts and is failed "
+                                f"closed, never skipped")
+                            continue
                         adv_last = face["widths"][text_j[-1]]
                         bearings = (face["ink"][text_j[0]][0]
                                     + (adv_last
@@ -1568,7 +1620,9 @@ def _run(args) -> int:
                                 f"missing from the render (clipped or "
                                 f"wrapped out of its box)")
         print(f"text completeness: {checked_j} single-line elements "
-              f"checked on rendered files")
+              f"checked on rendered files"
+              + (f"; {unjudged_j} UNJUDGEABLE (failed closed)"
+                 if unjudged_j else ""))
 
     # ---- outcome resolution (post-E8 fix build, synthesis dec. 2) ----
     # Artifact binding: with segments, the file under check for a

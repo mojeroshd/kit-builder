@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Negative tests for check_render section J (single-line text
-completeness, library v2.5).
+completeness, library v2.5; fail-closed coverage v2.6).
 
 The fixture is E9_16's REAL shotlist shot + manifest shot (the
 shot whose label "the Fed's gold count" lost its last word in
@@ -65,7 +65,8 @@ def fit_font(text, el):
     return font
 
 
-def draw_frame(text, path):
+def draw_frame(text, path, calib_text=None, value_text=None,
+               value_calib=None):
     from PIL import Image, ImageDraw
     img = Image.new("RGB", (960, 540), (24, 24, 26))
     d = ImageDraw.Draw(img)
@@ -77,19 +78,36 @@ def draw_frame(text, path):
     d.rectangle([vb["x"] / 2 - 12, vb["y"] / 2 - 7,
                  vb["x"] / 2 + vb["w"] / 2 + 12,
                  vb["y"] / 2 + vb["h"] / 2 + 7], fill=(36, 36, 38))
-    d.text((vb["x"] / 2, vb["y"] / 2 + 2), VALUE_EL["text"],
-           fill=(232, 213, 163), font=fit_font(VALUE_EL["text"],
-                                               VALUE_EL))
+    d.text((vb["x"] / 2, vb["y"] / 2 + 2),
+           VALUE_EL["text"] if value_text is None else value_text,
+           fill=(232, 213, 163),
+           font=fit_font(VALUE_EL["text"] if value_calib is None
+                         else value_calib, VALUE_EL))
     d.text((B["x"] / 2, B["y"] / 2 + 2), text, fill=(232, 213, 163),
-           font=fit_font(LABEL, LABEL_EL))
+           font=fit_font(LABEL if calib_text is None else calib_text,
+                         LABEL_EL))
     img.save(path)
 
 
-def run_case(text):
+def run_case(text, manifest_label=None, manifest_value=None,
+             drawn_value=None, calib_label=None, calib_value=None):
+    man = json.loads(json.dumps(MANIFEST_SHOT))
+    if manifest_label is not None:
+        next(e for e in man["elements"]
+             if e["id"].endswith(":value-label"))["text"] = \
+            manifest_label
+    if manifest_value is not None:
+        next(e for e in man["elements"]
+             if e["id"].endswith(":value"))["text"] = manifest_value
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
         frame = td / "frame.png"
-        draw_frame(text, frame)
+        draw_frame(text, frame,
+                   calib_text=(manifest_label if calib_label is None
+                               else calib_label),
+                   value_text=drawn_value,
+                   value_calib=(manifest_value if calib_value is None
+                                else calib_value))
         video = td / "seg.mp4"
         subprocess.run(
             ["ffmpeg", "-y", "-v", "error", "-loop", "1", "-i",
@@ -99,7 +117,7 @@ def run_case(text):
             {"episode": "FIXTURE", "shots": [SHOTLIST_SHOT]}))
         (td / "manifest.json").write_text(json.dumps(
             {"env": {"width": 1920, "height": 1080, "fps": 30},
-             "shots": [MANIFEST_SHOT]}))
+             "shots": [man]}))
         (td / "segments.json").write_text(json.dumps(
             [{"video": str(video),
               "shots": [{"shot_id": "E9_16", "start_frame": 0}]}]))
@@ -136,6 +154,43 @@ def main() -> int:
     expect("clipped label: failure names the element",
            any("E9_16:value-label" in ln for ln in lines),
            f"lines={lines}")
+
+    # --- F1 (v2.6): the ™ cases. Before v2.6 the trailing ™ made
+    # section J skip the element silently (1 checked instead of
+    # 2) and the clipped variant PASSED. ™ is baked into the ink
+    # tables since v2.6, so the element is judged on its span.
+    tm_label = LABEL + "™"
+    outcome, lines = run_case(tm_label, manifest_label=tm_label)
+    expect("F1: full label + trailing ™ is JUDGED and passes",
+           outcome == "PASS", f"J={outcome} lines={lines}")
+    outcome, lines = run_case(PARTIAL + "™", manifest_label=tm_label)
+    expect("F1: clipped label + trailing ™ FAILS section J",
+           outcome == "FAIL"
+           and any("E9_16:value-label" in ln for ln in lines),
+           f"J={outcome} lines={lines}")
+
+    # --- F1/F4 (v2.6): glyphs the production fonts do not carry
+    # at all (‡ in every face; Greek in the Playfair faces) are
+    # UNJUDGEABLE — a failure line, never a silent skip.
+    outcome, lines = run_case(LABEL + "‡",
+                              manifest_label=LABEL + "‡",
+                              calib_label=LABEL)
+    expect("F1: label ending in ‡ (absent from all faces) FAILS "
+           "as UNJUDGEABLE naming U+2021",
+           outcome == "FAIL"
+           and any("UNJUDGEABLE" in ln and "U+2021" in ln
+                   for ln in lines),
+           f"J={outcome} lines={lines}")
+    greek = "χρυσός"
+    outcome, lines = run_case(LABEL, manifest_value=greek,
+                              drawn_value=greek,
+                              calib_value=VALUE_EL["text"])
+    expect("F4: Greek value in a Playfair face (zero Greek "
+           "metrics) FAILS as UNJUDGEABLE",
+           outcome == "FAIL"
+           and any("UNJUDGEABLE" in ln and "playfair900" in ln
+                   for ln in lines),
+           f"J={outcome} lines={lines}")
     print("TEXT COMPLETENESS TESTS: "
           + ("PASS" if fails == 0 else f"{fails} FAILURES"))
     return 1 if fails else 0

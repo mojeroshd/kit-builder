@@ -41,11 +41,21 @@ LIB = HERE.parent
 
 # The measured character set — unchanged from the TTF era, so any
 # coverage loss against the production font is visible in the diff.
+# v2.6 (red-team F1): the general-punctuation block, the trade
+# mark sign and the minus sign join the set — the production
+# fonts carry most of them (™ • † ′ ″ − in all five faces) but
+# they were never baked, so check_render section J could not
+# judge any element touching them and silently skipped it.
+# Glyphs the fonts genuinely lack (‡ ‰ in all five faces, all
+# Greek in the Playfair faces) stay unmeasured ON PURPOSE:
+# consumers must fail closed on them, never skip silently.
 CHARS = ([chr(c) for c in range(32, 127)] + list("·—–‘’“”…×§©°")
          + [chr(c) for c in range(0xA0, 0x100)]
          + [chr(c) for c in range(0x100, 0x180)]
          + [chr(c) for c in range(0x370, 0x400)]
-         + [chr(c) for c in range(0x400, 0x500)])
+         + [chr(c) for c in range(0x400, 0x500)]
+         + [chr(c) for c in range(0x2000, 0x2070)]
+         + ["™", "−"])
 
 
 def measure_face(font_dir: Path, entries):
