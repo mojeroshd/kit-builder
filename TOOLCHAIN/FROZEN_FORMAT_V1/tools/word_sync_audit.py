@@ -118,6 +118,25 @@ def num_words(n: int) -> list[str]:
     raise AssertionError(f"num_words: unhandled {n}")
 
 
+# Cyrillic -> Latin transliteration (v2.7, harvest-5 F10 /
+# harvest-6 RT-08): a non-Latin display token must normalise to a
+# COMPARABLE form, never to '' — the v2.6 norm kept only
+# [a-z0-9'], so "привет" emptied and failed as unspoken while
+# "НЕТ" emptied and silently RODE the previous word (a false
+# PASS in one direction, a false FAIL in the other). With
+# transliteration, "привет" pairs with the ASR's "privet" (the
+# designed spoken case) and an unspoken "НЕТ" is a real token
+# that fails pairing on its own merits.
+_CYRILLIC = {
+    "а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "е": "e",
+    "ё": "e", "ж": "zh", "з": "z", "и": "i", "й": "y", "к": "k",
+    "л": "l", "м": "m", "н": "n", "о": "o", "п": "p", "р": "r",
+    "с": "s", "т": "t", "у": "u", "ф": "f", "х": "h", "ц": "ts",
+    "ч": "ch", "ш": "sh", "щ": "shch", "ъ": "", "ы": "y", "ь": "",
+    "э": "e", "ю": "yu", "я": "ya",
+}
+
+
 def norm(s: str) -> str:
     """Token identity form. v2.6 (red-team A2): the apostrophe is
     SIGNIFICANT — the v2.5 form stripped it, so "We'll" and "Well"
@@ -125,9 +144,20 @@ def norm(s: str) -> str:
     string and a script typo paired clean against different
     speech. Curly apostrophes fold to straight ones first (a
     representation difference between the two pipelines, not an
-    identity difference — the L393 symmetry rule)."""
+    identity difference — the L393 symmetry rule).
+
+    v2.7 (harvest-5 F9/F10, harvest-6 RT-08): Unicode-aware —
+    accented letters fold to their base letter ("café" -> "cafe",
+    the ASR's own form) instead of being stripped ("caf"), and
+    Cyrillic transliterates to Latin; any other script's letters
+    survive as themselves. A token carrying letters therefore
+    never normalises to '' again."""
+    import unicodedata
     s = s.lower().replace("’", "'").replace("‘", "'")
-    return re.sub(r"[^a-z0-9']", "", s)
+    s = "".join(_CYRILLIC.get(c, c) for c in s)
+    s = unicodedata.normalize("NFKD", s)
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    return "".join(c for c in s if c.isalnum() or c == "'")
 
 
 def expand_atom(word: str) -> list[str]:
@@ -144,6 +174,11 @@ def expand_atom(word: str) -> list[str]:
     if core.startswith("$"):
         core = core[1:]
     core = core.rstrip(".,;:!?")
+    m_ord = re.fullmatch(r"(\d+)(st|nd|rd|th)", core.lower())
+    if m_ord:
+        return _ordinal_forms(int(m_ord.group(1)))
+    if norm(word) in _ABBREV:
+        return [_ABBREV[norm(word)]]
     m = re.fullmatch(r"(\d[\d,]*)(\.\d+)?(%)?", core)
     if m and core[0].isdigit():
         n = int(m.group(1).replace(",", ""))
@@ -155,6 +190,74 @@ def expand_atom(word: str) -> list[str]:
             forms.append("percent")
         return forms
     return [norm(word)]
+
+
+_ORDINAL_WORD = {
+    "one": "first", "two": "second", "three": "third",
+    "five": "fifth", "eight": "eighth", "nine": "ninth",
+    "twelve": "twelfth", "twenty": "twentieth",
+    "thirty": "thirtieth", "forty": "fortieth",
+    "fifty": "fiftieth", "sixty": "sixtieth",
+    "seventy": "seventieth", "eighty": "eightieth",
+    "ninety": "ninetieth", "hundred": "hundredth",
+    "thousand": "thousandth", "million": "millionth",
+    "billion": "billionth",
+}
+
+
+def _ordinal_forms(n: int) -> list[str]:
+    words = num_words(n)
+    last = words[-1]
+    words[-1] = _ORDINAL_WORD.get(last, last + "th")
+    return words
+
+
+# Abbreviations expand to the word actually spoken (v2.7,
+# harvest-5 F7): display "Dr." vs speech "doctor" and display
+# "St." vs speech "saint" both failed pairing in v2.6 — the
+# expansion is symmetric, so either side may carry either form.
+# Only unambiguous narration abbreviations are listed.
+_ABBREV = {
+    "dr": "doctor", "st": "saint", "mr": "mister",
+    "mrs": "missus", "ms": "miss", "ave": "avenue",
+    "blvd": "boulevard", "mt": "mount", "gen": "general",
+    "sen": "senator", "rep": "representative",
+    "gov": "governor", "capt": "captain", "lt": "lieutenant",
+    "col": "colonel", "sgt": "sergeant", "rev": "reverend",
+    "hon": "honorable", "jr": "junior", "sr": "senior",
+    "vs": "versus",
+}
+
+
+def expand_variants(word: str) -> list[list[str]]:
+    """Every legitimate spoken expansion of a numeric display
+    token (v2.7, harvest-6 F-5 / RT-09). The canonical num_words
+    form comes first; the hundred-form ("thirteen hundred" for
+    1300) and the year-form ("nineteen twenty-nine" for 1929)
+    follow where they apply. Pairing accepts ANY variant — all
+    are things a narrator actually says — and a failure advances
+    the cursor by the SHORTEST variant, so a genuinely wrong
+    number costs exactly one violation instead of eating the
+    following words (the v2.6 cascade)."""
+    variants = [expand_atom(word)]
+    core = word.strip()
+    if core.startswith("$"):
+        core = core[1:]
+    core = core.rstrip(".,;:!?%")
+    if re.fullmatch(r"\d[\d,]*", core):
+        n = int(core.replace(",", ""))
+        if 1100 <= n <= 9999 and n % 100 == 0:
+            hundred = [norm(w) for w in num_words(n // 100)] + ["hundred"]
+            if hundred not in variants:
+                variants.append(hundred)
+        if 1100 <= n <= 2099:
+            hi, lo = divmod(n, 100)
+            if lo:
+                year = ([norm(w) for w in num_words(hi)]
+                        + [norm(w) for w in num_words(lo)])
+                if year not in variants:
+                    variants.append(year)
+    return variants
 
 
 def asr_form_stream(win_words):
@@ -210,30 +313,76 @@ def load_adjudications(path):
 def pair_shot(shot, asr_words, variants=frozenset()):
     """Pair display tokens with ASR onsets.
 
-    Returns (pairs, problems): pairs = list of dicts per display token
-    {token, onset (episode-abs or None), continuation (bool),
-     atom_end}; problems = list of strings. `variants` is the set of
-    adjudicated (display_norm, asr_norm) spelling pairs from the
-    episode's voice-stage adjudication record (v2.5 class (vi));
-    empty by default — an unrecorded variant never pairs.
+    Returns (pairs, problems, token_entries): pairs = list of dicts
+    per display token {token, onset (episode-abs or None),
+    continuation (bool), atom_end, failed}; problems = list of
+    strings; token_entries = the words[] entries aligned 1:1 with
+    the statement's tokens. `variants` is the set of adjudicated
+    (display_norm, asr_norm) spelling pairs from the episode's
+    voice-stage adjudication record (v2.5 class (vi)); empty by
+    default — an unrecorded variant never pairs.
+
+    v2.7 changes (harvest-5 F5/F8/F10/F13, harvest-6 RT-02/F-5):
+    entry-only punctuation RIDES the previous token by design (it
+    is separated before the integrity check, not counted as a
+    token); the ASR window selects atoms by span OVERLAP and
+    drops the previous shot's tail forms; numeric tokens pair
+    against every legitimate spoken variant; and every spoken
+    form starting inside the shot must be consumed — a leftover
+    is a violation, not silence.
     """
     st = shot["props"]["statement"]
     tokens = st["text"].split()
     entries = st["words"]
     problems = []
-    if len(entries) != len(tokens):
+    token_entries = []
+    riders = []
+    k = 0
+    integrity_ok = True
+    for t in tokens:
+        if k < len(entries) and entries[k]["text"] == t:
+            token_entries.append(entries[k])
+            k += 1
+            continue
+        # Entry-only punctuation between here and the token's own
+        # entry rides the previous token (F10): allowed only when
+        # it carries no letters/digits of its own.
+        while (k < len(entries) and norm(entries[k]["text"]) == ""
+               and entries[k]["text"] != t):
+            riders.append((len(token_entries) - 1, entries[k]))
+            k += 1
+        if k < len(entries) and entries[k]["text"] == t:
+            token_entries.append(entries[k])
+            k += 1
+            continue
+        integrity_ok = False
+        break
+    if integrity_ok:
+        while k < len(entries) and norm(entries[k]["text"]) == "":
+            riders.append((len(token_entries) - 1, entries[k]))
+            k += 1
+        if k != len(entries):
+            integrity_ok = False
+    if not integrity_ok:
         problems.append(
-            f"token integrity: {len(entries)} data entries for {len(tokens)} "
-            f"rendered tokens")
-        return [], problems
-    for i, (e, t) in enumerate(zip(entries, tokens)):
-        if e["text"] != t:
+            f"token integrity: words[] entries do not align with the "
+            f"{len(tokens)} rendered tokens")
+        return [], problems, []
+    for prev_i, r in riders:
+        if prev_i < 0 or abs(r["at"] - token_entries[prev_i]["at"]) > 0.05:
             problems.append(
-                f"token integrity: words[{i}] {e['text']!r} != token {t!r}")
-            return [], problems
+                f"token integrity: entry-only punctuation {r['text']!r} "
+                f"at {r['at']} does not ride the previous word")
     win = [w for w in asr_words
-           if shot["start"] - 0.1 <= w["start"] <= shot["end"] + 0.5]
+           if w["end"] > shot["start"] - 0.1
+           and w["start"] <= shot["end"] + 0.5]
     forms = asr_form_stream(win)
+    # The previous shot's tail: forms whose span ends at or before
+    # this shot starts are not this shot's speech (F13's overlap
+    # window admits them; they are dropped, never paired or
+    # counted as leftovers).
+    while forms and forms[0][2] <= shot["start"]:
+        forms.pop(0)
     pairs = []
     cur = 0
     for i, tok in enumerate(tokens):
@@ -245,26 +394,50 @@ def pair_shot(shot, asr_words, variants=frozenset()):
         expected = expand_atom(tok)
         if expected != [nt]:
             # Numeric/currency display token (v2.5 class (iv)): the
-            # next len(expected) ASR forms must equal the token's own
-            # expansion exactly — form-for-form, so a wrong digit
-            # against speech fails here.
-            window = forms[cur:cur + len(expected)]
-            got = [f for f, *_ in window]
-            if got == expected and window:
+            # next ASR forms must equal one of the token's legitimate
+            # spoken expansions exactly — form-for-form, so a wrong
+            # digit against speech fails here (v2.7: hundred-form
+            # and year-form variants count as legitimate speech).
+            matched = None
+            for variant in expand_variants(tok):
+                # Form-for-form first; then by concatenation —
+                # an ASR atom like "twenty-nine." expands to the
+                # single form "twentynine", the same speech as
+                # the variant's [twenty, nine] (harvest-6 RT-09).
+                window = forms[cur:cur + len(variant)]
+                if window and [f for f, *_ in window] == variant:
+                    matched = (window,)
+                    break
+                target = "".join(variant)
+                acc = ""
+                k = cur
+                while k < len(forms) and len(acc) < len(target):
+                    acc += forms[k][0]
+                    k += 1
+                if acc == target and k > cur:
+                    matched = (forms[cur:k],)
+                    break
+            if matched:
+                (window,) = matched
                 f0 = window[0]
                 pairs.append({"token": tok, "onset": f0[1],
                               "continuation": f0[3] > 0,
                               "atom_end": window[-1][2],
                               "frac": (f0[3] / f0[4]) if f0[4] else 0.0})
-                cur += len(expected)
+                cur += len(window)
             else:
+                window = forms[cur:cur + len(expected)]
+                got = [f for f, *_ in window]
                 problems.append(
                     f"token {i} {tok!r}: no ASR match in window "
                     f"(got {''.join(got)!r})")
                 pairs.append({"token": tok, "onset": None,
                               "continuation": False, "atom_end": None,
-                              "frac": 0.0})
-                cur += max(1, len(window))
+                              "frac": 0.0, "failed": True})
+                # Advance by the SHORTEST legitimate variant: the
+                # spoken number's own length, so the failure cannot
+                # eat the words after it (harvest-6 F-5 cascade).
+                cur += max(1, min(len(v) for v in expand_variants(tok)))
             continue
         acc = ""
         onset = None
@@ -297,14 +470,134 @@ def pair_shot(shot, asr_words, variants=frozenset()):
             problems.append(
                 f"token {i} {tok!r}: no ASR match in window (got {acc!r})")
             pairs.append({"token": tok, "onset": None, "continuation": False,
-                          "atom_end": None, "frac": 0.0})
+                          "atom_end": None, "frac": 0.0, "failed": True})
             cur = j
             continue
         cur = j
         pairs.append({"token": tok, "onset": onset,
                       "continuation": continuation, "atom_end": atom_end,
                       "frac": frac})
-    return pairs, problems
+    # Full consumption (harvest-5 F5, harvest-6 RT-02): every
+    # spoken form that STARTS inside this shot must have been
+    # consumed by a display token. Forms starting at/after the
+    # shot's end belong to the next shot and are not leftovers.
+    leftover = [f for f, astart, *_ in forms[cur:]
+                if astart < shot["end"] - 1e-9]
+    if leftover:
+        problems.append(
+            f"spoken forms not shown on screen: "
+            f"{' '.join(leftover)!r} (speech the statement omits)")
+    return pairs, problems, token_entries
+
+
+STAMP_TOLERANCE_S = 0.10
+
+
+def check_asr_stamps(asr_words):
+    """ASR stamp sanity (v2.7 Group A2).
+
+    Scope, set by the real data: Groq Whisper atom ENDS are
+    padded and routinely overlap or invert against neighbours
+    (E9's sealed stream: a 1.78 s "canceled." whose span contains
+    the next atom whole; glued phrase atoms ending seconds after
+    the words that follow them), so no end-order or overlap rule
+    can run on real data. What the sealed stream DOES guarantee
+    is start order: 1,442 atoms, zero start regressions. This
+    check enforces exactly that invariant, plus per-atom sanity
+    (end >= start): an array whose starts regress by more than
+    the tolerance is not in spoken order — the file is corrupt
+    or rotated and is corrected (A5) or re-acquired, never
+    paired around.
+
+    The subtle E9 class (four starts stamped ~0.5 s early, array
+    locally consistent) is NOT separable from Whisper noise by
+    stamp geometry — the defect pair (had/who: start diff 0.24,
+    end diff 0.14) is geometrically identical to a noise pair in
+    the same sealed file (behind/tied: 0.18 / 0.40). That class
+    is carried by the narration-binding gates instead: A1
+    (assembly takes word ORDER from the locked narration) and
+    A3 (the build-time fidelity gate). Recorded in the v2.7
+    build record as a brief deviation with this evidence.
+    """
+    problems = []
+    prev = None
+    for i, w in enumerate(asr_words):
+        if w["end"] < w["start"] - 1e-9:
+            problems.append(
+                f"atom {i} {w['word']!r}: end {w['end']:.3f} before its "
+                f"own start {w['start']:.3f}")
+        if prev is not None \
+                and w["start"] < prev["start"] - STAMP_TOLERANCE_S:
+            problems.append(
+                f"atom {i} {w['word']!r}: start {w['start']:.3f} "
+                f"regresses {prev['start'] - w['start']:.2f}s behind "
+                f"the previous atom {prev['word']!r} "
+                f"(start {prev['start']:.3f}) — array not in "
+                f"spoken order")
+        prev = w
+    return problems
+
+
+def load_timing_corrections(path, asr_file_sha256):
+    """Load a hash-bound ASR timing-correction record (v2.7 A5).
+
+    The record names the RAW asr file by sha256 and lists, per
+    correction, the atom's index, word, old_start (and old_end
+    when the end moved) and the corrected values. Every claim is
+    verified against the raw atoms before anything is applied —
+    a record that does not match the file it names fails closed.
+    Returns (corrections, record_sha256)."""
+    import hashlib
+    raw = Path(path).read_bytes()
+    doc = json.loads(raw.decode("utf-8"))
+    if doc.get("asr_sha256") != asr_file_sha256:
+        raise ValueError(
+            f"timing-correction record {path}: asr_sha256 "
+            f"{doc.get('asr_sha256')!r} does not match the ASR file "
+            f"it was applied to ({asr_file_sha256})")
+    corrections = doc.get("corrections") or []
+    if not corrections:
+        raise ValueError(
+            f"timing-correction record {path}: no corrections recorded")
+    return corrections, hashlib.sha256(raw).hexdigest()
+
+
+def apply_timing_corrections(asr_words, corrections):
+    """Apply a verified correction record: stamps are set to the
+    recorded values (each old value must match the raw atom
+    exactly) and corrected atoms take their start-sorted
+    positions — the two operations E9's record documents."""
+    words = [dict(w) for w in asr_words]
+    touched = set()
+    for c in corrections:
+        i = c["index"]
+        if not (0 <= i < len(words)):
+            raise ValueError(f"correction index {i} out of range")
+        atom = words[i]
+        if atom["word"] != c["word"] \
+                or abs(atom["start"] - c["old_start"]) > 1e-6 \
+                or ("old_end" in c
+                    and abs(atom["end"] - c["old_end"]) > 1e-6):
+            raise ValueError(
+                f"correction for atom {i} {c['word']!r} does not "
+                f"match the raw atom {atom!r}")
+        atom["start"] = c["new_start"]
+        if "new_end" in c:
+            atom["end"] = c["new_end"]
+        touched.add(i)
+    out = []
+    moved = sorted((words[i] for i in touched),
+                   key=lambda w: w["start"])
+    mi = 0
+    for i, w in enumerate(words):
+        if i in touched:
+            continue
+        while mi < len(moved) and moved[mi]["start"] < w["start"]:
+            out.append(moved[mi])
+            mi += 1
+        out.append(w)
+    out.extend(moved[mi:])
+    return out
 
 
 def element_outs(shot):
@@ -324,24 +617,81 @@ def element_outs(shot):
 
 def audit(shotlist, asr_words, early_tol, late_tol, variants=frozenset()):
     violations = []
-    stats = {"words_mode_shots": 0, "words_checked": 0, "variant_pairs": 0}
+    stats = {"words_mode_shots": 0, "words_checked": 0, "variant_pairs": 0,
+             "groups_mode_shots": 0, "groups_checked": 0}
+    for p in check_asr_stamps(asr_words):
+        violations.append(f"ASR stamps: {p}")
     shots = sorted(shotlist["shots"], key=lambda s: s["start"])
     for shot in shots:
         st = (shot["props"] or {}).get("statement") or {}
-        if shot["template"] == "KineticStatement" and st.get("words"):
-            stats["words_mode_shots"] += 1
+        if shot["template"] == "KineticStatement" and st.get("groups") \
+                and not st.get("words"):
+            # Groups-mode statements (v2.7, harvest-6 RT-01): the
+            # text is bound to speech by the same pairing, and each
+            # GROUP's onset is checked against the spoken onset of
+            # its first token. v2.6 audited words-mode only, so a
+            # groups statement could contradict the narration and
+            # sit seconds early with every gate green.
+            stats["groups_mode_shots"] += 1
             sid = shot["shot_id"]
-            pairs, problems = pair_shot(shot, asr_words, variants)
+            tokens = st["text"].split()
+            entries = []
+            tiling_ok = True
+            pos = 0
+            for g in st["groups"]:
+                for t in g["text"].split():
+                    if pos >= len(tokens) or tokens[pos] != t:
+                        tiling_ok = False
+                    entries.append({"text": t, "at": g["at"]})
+                    pos += 1
+            if not tiling_ok or pos != len(tokens):
+                violations.append(
+                    f"{sid}: groups do not tile the statement text")
+                continue
+            fake = dict(shot)
+            fake["props"] = {"statement": {"text": st["text"],
+                                           "words": entries}}
+            pairs, problems, _te = pair_shot(fake, asr_words, variants)
             stats["variant_pairs"] += sum(
                 1 for p in pairs if p.get("variant"))
             for p in problems:
                 violations.append(f"{sid}: {p}")
-            if problems:
-                continue
-            entries = st["words"]
+            gi = 0
+            for g in st["groups"]:
+                first = pairs[gi] if gi < len(pairs) else None
+                gi += len(g["text"].split())
+                if first is None or first.get("failed") \
+                        or first["onset"] is None:
+                    continue
+                stats["groups_checked"] += 1
+                rel = max(0.0, first["onset"] - shot["start"])
+                at = g["at"]
+                if at < rel - early_tol - 1e-9:
+                    violations.append(
+                        f"{sid}: group {g['text']!r} reveals at {at:.2f}s, "
+                        f"{rel - at:.2f}s BEFORE its spoken onset {rel:.2f}s")
+                elif at > rel + late_tol + 1e-9:
+                    violations.append(
+                        f"{sid}: group {g['text']!r} reveals at {at:.2f}s, "
+                        f"{at - rel:.2f}s AFTER its spoken onset {rel:.2f}s")
+            continue
+        if shot["template"] == "KineticStatement" and st.get("words"):
+            stats["words_mode_shots"] += 1
+            sid = shot["shot_id"]
+            pairs, problems, entries = pair_shot(shot, asr_words, variants)
+            stats["variant_pairs"] += sum(
+                1 for p in pairs if p.get("variant"))
+            for p in problems:
+                violations.append(f"{sid}: {p}")
+            # v2.7 (harvest-5 F8): timing checks run for every
+            # pairable word even when a sibling token failed —
+            # v2.6 skipped the whole shot on any pairing problem,
+            # so one bad token silenced the shot's timing defects.
             prev_at = None
             for i, (pair, e) in enumerate(zip(pairs, entries)):
                 at = e["at"]
+                if pair.get("failed"):
+                    continue
                 if pair["onset"] is None:
                     # unspoken punctuation token: rides the previous word
                     if prev_at is None or abs(at - prev_at) > 0.05:
@@ -350,14 +700,30 @@ def audit(shotlist, asr_words, early_tol, late_tol, variants=frozenset()):
                             f"does not ride the previous word ({prev_at})")
                     continue
                 stats["words_checked"] += 1
-                rel = pair["onset"] - shot["start"]
+                # A word straddling the cut (harvest-5 F13) starts
+                # before this shot exists; its effective onset
+                # here is the shot's own start — it cannot reveal
+                # before the shot does.
+                rel = max(0.0, pair["onset"] - shot["start"])
                 if pair["continuation"]:
-                    lo = pair["onset"] - shot["start"] - early_tol
-                    hi = pair["atom_end"] - shot["start"] + late_tol
-                    if not (lo - 1e-9 <= at <= hi + 1e-9):
+                    # v2.7 (harvest-5 F12): a continuation's reveal
+                    # deadline keys to when its own sub-form STARTS
+                    # being spoken (slice start + late tolerance),
+                    # exactly as a first form's deadline keys to its
+                    # onset — v2.6 keyed it to the atom's END, so a
+                    # reveal 1.15 s into a number spoken at ~0.5 s
+                    # passed. It may reveal as early as its atom's
+                    # onset (the number shown as a unit).
+                    slice_rel = rel + pair["frac"] * (
+                        pair["atom_end"] - pair["onset"])
+                    if not (rel - early_tol - 1e-9 <= at
+                            <= slice_rel + late_tol + 1e-9):
                         violations.append(
-                            f"{sid}: word {i} {pair['token']!r} at {at:.2f}s outside "
-                            f"its ASR atom span [{lo:.2f}, {hi:.2f}]")
+                            f"{sid}: word {i} {pair['token']!r} at {at:.2f}s "
+                            f"outside its continuation window "
+                            f"[{rel - early_tol:.2f}, "
+                            f"{slice_rel + late_tol:.2f}] (atom onset "
+                            f"{rel:.2f}s, sub-form at {slice_rel:.2f}s)")
                 elif at < rel - early_tol - 1e-9:
                     violations.append(
                         f"{sid}: word {i} {pair['token']!r} reveals at {at:.2f}s, "
@@ -377,7 +743,13 @@ def audit(shotlist, asr_words, early_tol, late_tol, variants=frozenset()):
         last_out = shot["start"] + max(outs)
         first_next = None
         for w in asr_words:
-            if w["start"] >= nxt["start"] - 0.05:
+            # v2.7 (harvest-5 F15): the next shot's first spoken
+            # word is chosen by SPAN — a word straddling the cut
+            # (starts just before it, ends inside the next shot)
+            # is that shot's first word; v2.6 required a start at
+            # or after the cut and so let elements outlive it.
+            if w["end"] > nxt["start"] - 0.05 \
+                    and w["start"] >= shot["start"]:
                 first_next = w["start"]
                 break
         if first_next is not None and last_out > first_next + 0.05 + 1e-9:
@@ -398,14 +770,57 @@ def main() -> int:
                          "the spelling variants this episode's voice "
                          "stage adjudicated; variants pair ONLY when "
                          "recorded here (v2.5 class (vi))")
+    ap.add_argument("--timing-corrections", default=None,
+                    help="hash-bound ASR timing-correction record "
+                         "(JSON, v2.7 A5): consumed ONLY when the raw "
+                         "stream fails the stamp sanity check; every "
+                         "recorded old value must match the raw atom")
     args = ap.parse_args()
     limits = json.loads(Path(args.limits).read_text(encoding="utf-8"))
     gates = limits.get("gates") or {}
     early = gates.get("word_sync_early_tolerance_s", 0.05)
     late = gates.get("word_sync_late_tolerance_s", 0.20)
     shotlist = json.loads(Path(args.shotlist).read_text(encoding="utf-8"))
-    asr_doc = json.loads(Path(args.asr).read_text(encoding="utf-8"))
+    import hashlib
+    asr_raw = Path(args.asr).read_bytes()
+    asr_sha = hashlib.sha256(asr_raw).hexdigest()
+    asr_doc = json.loads(asr_raw.decode("utf-8"))
     asr = asr_doc["words"] if isinstance(asr_doc, dict) else asr_doc
+    stamp_problems = check_asr_stamps(asr)
+    if stamp_problems and not args.timing_corrections:
+        print(f"FAIL — ASR stamp sanity: {len(stamp_problems)} "
+              f"problem(s) in {args.asr} (sha256 {asr_sha}); the "
+              f"stream is not in spoken order and will not be "
+              f"paired around:")
+        for p in stamp_problems:
+            print(f"  - {p}")
+        return 1
+    if args.timing_corrections:
+        if not stamp_problems:
+            print("FAIL — a timing-correction record was supplied "
+                  "but the raw ASR stream passes the stamp sanity "
+                  "check; an unneeded record is not consumed")
+            return 1
+        try:
+            corrections, rec_sha = load_timing_corrections(
+                args.timing_corrections, asr_sha)
+            asr = apply_timing_corrections(asr, corrections)
+        except (ValueError, KeyError, TypeError,
+                json.JSONDecodeError) as e:
+            print(f"FAIL — timing-correction record unusable: {e}")
+            return 1
+        remaining = check_asr_stamps(asr)
+        if remaining:
+            print(f"FAIL — ASR stamp sanity still fails after the "
+                  f"recorded corrections ({len(remaining)} "
+                  f"problem(s)):")
+            for p in remaining:
+                print(f"  - {p}")
+            return 1
+        print(f"timing corrections: {len(corrections)} atom(s) from "
+              f"{args.timing_corrections} (sha256 {rec_sha}) applied "
+              f"to ASR sha256 {asr_sha}; corrected stream passes "
+              f"the stamp sanity check")
     variants = frozenset()
     if args.adjudications:
         try:
@@ -420,7 +835,9 @@ def main() -> int:
     print(f"word-sync audit: {stats['words_mode_shots']} words-mode shots, "
           f"{stats['words_checked']} words checked "
           f"({stats['variant_pairs']} adjudicated variant pair(s), "
-          f"tolerances -{early:.2f}/+{late:.2f} s)")
+          f"tolerances -{early:.2f}/+{late:.2f} s); "
+          f"{stats['groups_mode_shots']} groups-mode shots, "
+          f"{stats['groups_checked']} groups checked")
     if violations:
         print(f"FAIL — {len(violations)} violation(s):")
         for v in violations:
