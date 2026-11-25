@@ -1410,6 +1410,47 @@ def _preflight_self_hash_ok(record):
     return _digest(canon) == stored
 
 
+# The first still_preflight writer that stamps a receipt
+# into its record (the 2.7 writer always does). A record
+# stamped by a writer of this era or later is a receipt-era
+# record; see _is_receipt_era.
+_RECEIPT_ERA_VERSION = (2, 7)
+
+
+def _writer_version_tuple(record):
+    """The writer version a preflight record stamps on
+    itself ('version' in the record), as a tuple of ints —
+    None when absent or unparseable."""
+    v = record.get('version')
+    if isinstance(v, (int, float)) and not isinstance(v, bool):
+        v = str(v)
+    if not isinstance(v, str):
+        return None
+    parts = []
+    for piece in v.strip().split('.'):
+        if not piece.isdigit():
+            return None
+        parts.append(int(piece))
+    return tuple(parts) or None
+
+
+def _is_receipt_era(record):
+    """Era discrimination (v2.7 fix round 1, harvest-7 N1
+    residual). The binding-level path exists for genuinely
+    pre-receipt records — everything sealed up to E9 carries
+    a writer version below 2.7 and no receipt. The marker is
+    the record's OWN writer version stamp: the receipt-era
+    writer (>= 2.7) always emits a receipt, so a record
+    stamped >= 2.7 without one had its receipt stripped (or
+    the writer was bypassed) and must not be downgraded to
+    stored-verdict acceptance by re-sealing its self-hash.
+    An absent or unparseable stamp cannot prove the current
+    era and stays on the legacy path — such records still
+    face every binding-level check."""
+    t = _writer_version_tuple(record)
+    return t is not None and t >= _RECEIPT_ERA_VERSION
+
+
 def _find_packet_file_by_hash(base, want_sha):
     """Locate a packet file by content hash (C-RT04): the seal
     does not trust the record's filenames, only its hashes."""
@@ -1454,13 +1495,18 @@ def _d6_trust_errors(entry, base, preflight):
     file hash excuses BLOCKED items only — it can never flip a
     FAIL (شورا hard limit: an override cannot manufacture
     execution proof or turn a failed mandatory check into a
-    pass). Records written before the receipt era (no receipt)
-    verify at the binding level: input hashes present and found
-    in the packet, self-hash intact, gate sections complete.
-    Current records additionally verify the receipt (tool +
-    config hashes against the files on disk NOW, git tree
-    clean) and RE-DERIVE the window gates from the bound
-    shotlist + manifest: the stored verdicts are not evidence.
+    pass). Records written before the receipt era (no receipt,
+    writer version below 2.7 — see _is_receipt_era) verify at
+    the binding level: input hashes present and found in the
+    packet, self-hash intact, gate sections complete. A
+    receipt-era record WITHOUT a receipt is BLOCKED, not
+    downgraded: its own version stamp proves the writer
+    emitted one, so its absence means the receipt was
+    stripped (harvest-7 N1 residual). Current records with a
+    receipt additionally verify it (tool + config hashes
+    against the files on disk NOW, git tree clean) and
+    RE-DERIVE the window gates from the bound shotlist +
+    manifest: the stored verdicts are not evidence.
     """
     blocked, fails = [], []
     P = "stage 'scene_sample' D6"
@@ -1498,6 +1544,17 @@ def _d6_trust_errors(entry, base, preflight):
                                '— the required-gate manifest is '
                                'incomplete (v2.7 trust model, H2)')
     receipt = preflight.get('receipt')
+    if not isinstance(receipt, dict) and _is_receipt_era(preflight):
+        blocked.append(P + ' is BLOCKED: the bound preflight '
+                       'record is stamped with writer version '
+                       + str(preflight.get('version')) + ' — a '
+                       'receipt-era writer, which always emits '
+                       'a receipt — but the record carries '
+                       'none: the receipt was stripped or the '
+                       'writer was bypassed. Binding-level '
+                       'verification is reserved for genuinely '
+                       'pre-receipt records (v2.7 fix round 1, '
+                       'harvest-7 N1)')
     if isinstance(receipt, dict):
         git = receipt.get('git') if isinstance(
             receipt.get('git'), dict) else {}
@@ -1633,6 +1690,9 @@ def _seal_diff(entry, base, preflight, overridden_notes):
         'rederived': list(D6_GATE_MANIFEST['rederive'])
         if isinstance(receipt, dict) else [],
         'receipt': ('verified' if isinstance(receipt, dict)
+                    else 'absent (receipt-era record; binding '
+                           'level refused — see overrides)'
+                    if _is_receipt_era(preflight)
                     else 'absent (pre-receipt record; binding-level '
                            'verification)'),
         'config_sha256': (receipt.get('config_sha256')

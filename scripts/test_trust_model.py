@@ -24,6 +24,16 @@ Cases:
     (broken self-hash).
  8. Production path: stage_rule_errors over a governed entry
     binding the forged record returns the D6 failure.
+ 9. Strip-receipt (harvest-7 N1 residual): a current-era
+    record (writer version 2.7) with its receipt removed and
+    its self-hash re-sealed must come back BLOCKED, not
+    binding-level-accepted — and the BLOCKED gap remains
+    excusable by a loud override (H6). Legacy records
+    (case 2) keep the binding-level path.
+10. Packet lookup by hash (harvest-7 N2): bound inputs in a
+    packet subdirectory, and under a non-.json name, are
+    found by content hash; a same-named file with wrong
+    bytes is still rejected.
 
 Run: python3 scripts/test_trust_model.py  (exit 0 = all pass)
 """
@@ -201,6 +211,32 @@ def main():
         case("stale gate code BLOCKED",
              any("gate code changed" in e for e in errs4),
              str(errs4)[:160])
+
+        # 9. strip-receipt: the current record with its
+        # receipt removed and its self-hash honestly
+        # re-sealed must NOT fall back to binding-level
+        # acceptance — its own writer version (2.7) marks it
+        # as a receipt-era record (harvest-7 N1 residual).
+        rec5 = build_current_record(tmp)
+        del rec5["receipt"]
+        seal(rec5)
+        entry5 = write_packet(tmp, rec5)
+        errs5 = es._d6_machine_errors(entry5, tmp)
+        case("stripped receipt on a current-era record BLOCKED",
+             any("BLOCKED" in e and "receipt" in e
+                 for e in errs5), str(errs5)[:200])
+        # the BLOCKED gap stays overridable (H6)
+        (tmp / "overrides.json").write_text(json.dumps(
+            {"overrides": [{
+                "gate": "D6",
+                "preflight_sha256": entry5["preflight"]["sha256"],
+                "reason": "receipt lost in packet migration; "
+                          "inputs re-verified by hand",
+                "by": "test", "date": "2026-11-25"}]}))
+        errs5b = es._d6_machine_errors(entry5, tmp)
+        case("stripped-receipt BLOCKED excused by loud override",
+             errs5b == [], str(errs5b)[:200])
+        (tmp / "overrides.json").unlink()
 
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
