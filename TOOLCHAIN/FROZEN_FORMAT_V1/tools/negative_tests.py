@@ -176,9 +176,13 @@ def main() -> int:
                                            "license": "Public domain", "narration_line": "fixture",
                                            "credit": "Public domain"}
         # v2.7 D4: the DocPage fixtures below ride asset A1 with
-        # the band {0.15, 0.3, 0.85, 0.7} — its text block.
+        # the band {0.15, 0.3, 0.85, 0.7}. v2.9 (item 7): the
+        # recorded text block is a MEASUREMENT-shaped record —
+        # close to the band but not a copy of it (the fake
+        # 4-byte JPEGs cannot be measured or ink-probed, so
+        # provenance/ink verification skips them by design).
         pool["assets"]["A1"]["text_block"] = {
-            "x0": 0.15, "y0": 0.3, "x1": 0.85, "y1": 0.7}
+            "x0": 0.145, "y0": 0.295, "x1": 0.855, "y1": 0.705}
         (td / "pool.json").write_text(json.dumps(pool))
         cues = {"spans": [{"id": f"C{i + 1:02d}", "span_start": i * 6.0, "span_end": i * 6.0 + 6.0}
                           for i in range(len(GOOD_PROPS))]}

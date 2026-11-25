@@ -1,0 +1,366 @@
+#!/usr/bin/env python3
+"""Negative tests for fix round 2 (library v2.9) — the validator
+and measurer items of the harvest-7 consolidated scope
+(runtime/red-team/fix-round-2-scope.md, Tier 1 + item 19).
+
+Fixtures: tools/redteam_fixtures/harvest7/fix2/ — the auditors'
+own bundle fixtures (audit #5, rt-shotlist-band + rt-harvest),
+copied verbatim, plus measured-block variants built in temp
+dirs by the current measure_text_block.
+
+Cases:
+  item 1 (B-F3)  f3a correct crop-space band PASSES; f3b
+                 full-image band on a cropped page FAILS.
+  item 8 (B-F1)  f1 with the auditors' static pool passes only
+                 as a legacy record (no line data); f1 with a
+                 block measured by the current tool FAILS —
+                 the margin is capped at half a line pitch.
+  item 7 (B-F2)  f2 text_block copied from the band over a
+                 blank region FAILS (the block covers no ink);
+                 a text_block whose recorded source hash does
+                 not match the bound asset FAILS.
+  item 6 (B-F5)  f5a docAspect 2.0 on a 0.75 page FAILS;
+                 f5b docAspect "6" (string) FAILS by name.
+  item 2 (A-F1)  fidelity numbers compare by value: the
+                 a3_battery NUM mismatches fail; value-equal
+                 forms (1300 vs "one thousand three hundred",
+                 13 vs "thirteenth") still pass.
+  item 3 (F1/A-F2) the chiastic opposite clause fails the
+                 anchor check; a quote dropping its sentence's
+                 negation fails; the divergence message quotes
+                 the shot's OWN cue.
+  item 4 (A-F4/A-F5) a cue without "text" is a violation,
+                 never a silent skip; --narration binds the
+                 cue texts to the sealed narration (a
+                 co-mutated cue fails).
+  item 19 (D-4)  F27 binding: one-word and zero-word audited
+                 lines FAIL on episode data; the min()
+                 relaxation survives only for pools marked
+                 synthetic (the edge grid's fixtures).
+  item 8 (B-F4/B-F6/#10) the measurer: a --region ending
+                 exactly at ink reports region_edge_ink; the
+                 widow line is inside the measured block;
+                 speckle no longer widens the block to the
+                 whole page; a scan border is not the block.
+
+Run: python3 tools/fix2_validator_negative_tests.py
+"""
+import copy
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+FIX = HERE / "redteam_fixtures" / "harvest7" / "fix2"
+VALIDATOR = HERE / "validate_shotlist.py"
+sys.path.insert(0, str(HERE))
+import measure_text_block as mtb  # noqa: E402
+import validate_shotlist as vs  # noqa: E402
+
+FAILS = []
+
+
+def expect(name, cond, detail=""):
+    print(("PASS " if cond else "FAIL ") + name
+          + (f" — {detail}" if detail and not cond else ""))
+    if not cond:
+        FAILS.append(name)
+
+
+def run_validate(shotlist, pool, cues, assets=None, extra=()):
+    cmd = [sys.executable, str(VALIDATOR), "--shotlist", str(shotlist),
+           "--pool", str(pool), "--cues", str(cues)]
+    if assets is not None:
+        cmd += ["--assets-dir", str(assets)]
+    cmd += list(extra)
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    return r.returncode, r.stdout + r.stderr
+
+
+def fixture(name):
+    d = FIX / name
+    return d / "s.json", d / "p.json", d / "c.json"
+
+
+ASSETS = FIX / "assets"
+
+# --- item 1: band-fit coordinate space (B-F3) ----------------
+rc, out = run_validate(*fixture("f3a_crop_correct_band"), ASSETS)
+expect("fix2 B-F3 f3a: correct crop-space band passes",
+       rc == 0, out[:300])
+rc, out = run_validate(*fixture("f3b_crop_fullimage_band"), ASSETS)
+expect("fix2 B-F3 f3b: full-image band on cropped page fails",
+       rc == 1 and "band fit" in out, out[:300])
+rc, out = run_validate(*fixture("d_ok"), ASSETS)
+expect("fix2 B-F3 d_ok control still passes", rc == 0, out[:300])
+
+# --- item 8: margin in line units (B-F1) ---------------------
+rc, out = run_validate(*fixture("f1_slice_lines"), ASSETS)
+expect("fix2 B-F1 f1 legacy pool (no line data) unchanged",
+       rc == 0, out[:300])
+measured = mtb.measure(ASSETS / "doc.png")
+with tempfile.TemporaryDirectory() as td:
+    td = Path(td)
+    pool = json.loads((FIX / "f1_slice_lines" / "p.json").read_text())
+    pool["assets"]["A1"]["text_block"] = measured
+    (td / "p.json").write_text(json.dumps(pool))
+    rc, out = run_validate(FIX / "f1_slice_lines" / "s.json",
+                           td / "p.json",
+                           FIX / "f1_slice_lines" / "c.json", ASSETS)
+expect("fix2 B-F1 f1 with measured block: line-cutting band fails",
+       rc == 1 and "band fit" in out, out[:300])
+expect("fix2 B-F1 measured block carries line data",
+       measured.get("lines", 0) >= 2
+       and 0 < measured.get("line_pitch", 0) < 0.05,
+       str(measured))
+
+# --- item 7: text_block provenance + content (B-F2) ----------
+rc, out = run_validate(*fixture("f2_unbound_textblock"), ASSETS)
+expect("fix2 B-F2 f2: block copied over blank page fails (no ink)",
+       rc == 1 and "band fit" in out, out[:300])
+with tempfile.TemporaryDirectory() as td:
+    td = Path(td)
+    # A shot whose band IS the measured block (exact fit), so
+    # only the provenance verdict can differ between the cases.
+    shotlist = json.loads((FIX / "d_ok" / "s.json").read_text())
+    shotlist["shots"][0]["props"]["band"] = {
+        k: measured[k] for k in ("x0", "y0", "x1", "y1")}
+    (td / "s.json").write_text(json.dumps(shotlist))
+    pool = json.loads((FIX / "d_ok" / "p.json").read_text())
+    tb = dict(measured)
+    tb["source_sha256"] = "0" * 64
+    pool["assets"]["A1"]["text_block"] = tb
+    (td / "p.json").write_text(json.dumps(pool))
+    rc, out = run_validate(td / "s.json", td / "p.json",
+                           FIX / "d_ok" / "c.json", ASSETS)
+    expect("fix2 B-F2 provenance hash mismatch fails",
+           rc == 1 and "provenance" in out, out[:300])
+    pool["assets"]["A1"]["text_block"] = measured
+    (td / "p.json").write_text(json.dumps(pool))
+    rc, out = run_validate(td / "s.json", td / "p.json",
+                           FIX / "d_ok" / "c.json", ASSETS)
+    expect("fix2 B-F2 honest measured block with provenance passes",
+           rc == 0, out[:300])
+
+# --- item 6: docAspect verified (B-F5) -----------------------
+rc, out = run_validate(*fixture("f5a_docaspect_2_0"), ASSETS)
+expect("fix2 B-F5 f5a: docAspect 2.0 on a 0.75 page fails",
+       rc == 1 and "docAspect" in out, out[:300])
+rc, out = run_validate(*fixture("f5b_docaspect_str6"), ASSETS)
+expect("fix2 B-F5 f5b: string docAspect fails by name",
+       rc == 1 and "docAspect" in out, out[:300])
+
+# --- items 2/3/4: fidelity -----------------------------------
+def fidelity(shots, cues):
+    v = vs.Violations()
+    stats = vs.check_text_fidelity(v, shots, cues, {})
+    return list(v.items), stats
+
+
+def stmt_shot(text, start=0.0, end=5.0, cue="C1"):
+    return {"shot_id": "S1", "start": start, "end": end,
+            "template": "KineticStatement",
+            "narration": {"cue_id": cue},
+            "props": {"statement": {"text": text}}}
+
+
+def quote_shot(text, start=0.0, end=5.0, cue="C1"):
+    return {"shot_id": "S1", "start": start, "end": end,
+            "template": "QuoteCard",
+            "narration": {"cue_id": cue},
+            "props": {"quote": {"text": text}}}
+
+
+def cue(text, start=0.0, end=5.0, cid="C1"):
+    return {cid: {"id": cid, "text": text,
+                  "span_start": start, "span_end": end}}
+
+
+NUM_FAILS = [
+    ("nearer three million dollars", "nearer 300 million dollars"),
+    ("nearer three million dollars", "nearer 1300 million dollars"),
+    ("twenty brokers signed", "21 brokers signed"),
+    ("one bank failed", "1000 bank failed"),
+    ("Eight weeks later", "800 weeks later"),
+    ("seven brokers signed", "1792 brokers signed"),
+    ("In 1792, it fell.", "In seven, it fell."),
+    ("In 1792, it fell.", "In second, it fell."),
+    ("On March 22, he wrote.", "On March second, he wrote."),
+    ("Twenty banks held the gold.", "21 banks held the gold."),
+    ("One hundred bars were moved.", "101 bars were moved."),
+]
+for locked, shown in NUM_FAILS:
+    items, _ = fidelity([stmt_shot(shown)], cue(locked))
+    expect(f"fix2 A-F1 number by value: {shown!r} vs {locked!r}",
+           len(items) > 0, str(items)[:160])
+
+NUM_PASSES = [
+    ("one thousand three hundred brokers signed",
+     "1300 brokers signed"),
+    ("the 13 banks", "the thirteenth banks"),
+    ("three hundred men marched", "300 men marched"),
+    ("In 1792, it fell.", "In seventeen ninety-two, it fell."),
+]
+for locked, shown in NUM_PASSES:
+    items, _ = fidelity([stmt_shot(shown)], cue(locked))
+    expect(f"fix2 A-F1 value-equal form passes: {shown!r}",
+           items == [], str(items)[:160])
+
+# chiastic cue: the statement shows the opposite clause
+CHIA = ("The city panicked and the banks failed, then the banks "
+        "panicked and the city failed")
+items, _ = fidelity(
+    [stmt_shot("the banks panicked and the city failed",
+               start=0.0, end=5.0)],
+    cue(CHIA, 0.0, 10.0))
+expect("fix2 F1 chiastic opposite clause fails (anchor)",
+       len(items) > 0, str(items)[:160])
+items, _ = fidelity(
+    [stmt_shot("the banks panicked and the city failed",
+               start=5.0, end=10.0)],
+    cue(CHIA, 0.0, 10.0))
+expect("fix2 F1 second clause in its own half passes",
+       items == [], str(items)[:160])
+
+# quote dropping its sentence's negation
+items, _ = fidelity(
+    [quote_shot("one American bank failed.")],
+    cue("The banks walked away clean: not one American bank "
+        "failed."))
+expect("fix2 A-F2 quote dropping negation fails",
+       len(items) > 0, str(items)[:160])
+items, _ = fidelity(
+    [quote_shot("not one American bank failed.")],
+    cue("The banks walked away clean: not one American bank "
+        "failed."))
+expect("fix2 A-F2 quote keeping negation passes",
+       items == [], str(items)[:160])
+
+# divergence message quotes the shot's OWN cue (audit-4 F10):
+# two cues in scope; the shot's own cue is the SECOND one.
+cues2 = {
+    "C0": {"id": "C0", "text": "Zebra words come first here.",
+           "span_start": 0.0, "span_end": 4.0},
+    "C1": {"id": "C1", "text": "The bank held the gold.",
+           "span_start": 4.0, "span_end": 9.0},
+}
+shot = stmt_shot("The bank held the silver.", start=4.0, end=9.0)
+items, _ = fidelity([shot], cues2)
+expect("fix2 F10 divergence message quotes the shot's own cue",
+       len(items) > 0 and "gold" in items[0]
+       and "Zebra" not in items[0], str(items)[:200])
+
+# cue without text in a TEXTFUL cues file (an episode's
+# shape): violation, never a silent skip. (A wholly textless
+# cues file is a synthetic fixture — nothing to check
+# against anywhere; coverage owns its spans.)
+cues3 = {"C1": {"id": "C1", "span_start": 0.0, "span_end": 5.0},
+         "C0": {"id": "C0", "text": "An earlier sentence entirely.",
+                "span_start": 10.0, "span_end": 15.0}}
+items, stats = fidelity([stmt_shot("The bank held the gold.")],
+                        cues3)
+expect("fix2 A-F5 cue without text is a violation",
+       len(items) > 0 and "no 'text'" in items[0], str(items)[:160])
+
+# --narration binding (A-F4): the cue texts must reproduce
+# the sealed narration, in order — a cue co-mutated with the
+# shot (the A3 reference itself moved) fails against it.
+with tempfile.TemporaryDirectory() as td:
+    td = Path(td)
+    sl = {"episode": "rt", "fps": 30, "shots": [{
+        "shot_id": "S1", "start": 0, "end": 6, "duration_s": 6,
+        "narration": {"cue_id": "C1"}, "template": "KineticStatement",
+        "asset_id": "A1", "credit": "Public domain",
+        "props": {"focal": {"x": 0.5, "y": 0.5},
+                  "statement": {
+            "text": "The bank held the gold.",
+            "words": [{"text": t, "at": 0.5 + 0.5 * i}
+                      for i, t in enumerate(
+                          "The bank held the gold.".split())],
+            "out": 5.8}}}]}
+    (td / "s.json").write_text(json.dumps(sl))
+    pool = {"assets": {"A1": {
+        "file": "doc.png", "verdict": "PASS",
+        "license": "Public domain",
+        "narration_line": "The bank held the gold.",
+        "credit": "Public domain"}}}
+    (td / "p.json").write_text(json.dumps(pool))
+    cues = {"spans": [{"id": "C1", "para": "P1",
+                       "text": "The bank held the gold.",
+                       "span_start": 0, "span_end": 6}]}
+    (td / "c.json").write_text(json.dumps(cues))
+    (td / "narr.md").write_text("# Episode\n\nThe bank held "
+                                "the gold.\n")
+    rc, out = run_validate(td / "s.json", td / "p.json",
+                           td / "c.json", ASSETS,
+                           extra=("--narration", str(td / "narr.md")))
+    expect("fix2 A-F4 cues bound to the sealed narration pass",
+           rc == 0, out[:300])
+    cues["spans"][0]["text"] = "The bank held the silver."
+    sl["shots"][0]["props"]["statement"]["text"] = \
+        "The bank held the silver."
+    (td / "c.json").write_text(json.dumps(cues))
+    (td / "s.json").write_text(json.dumps(sl))
+    rc, out = run_validate(td / "s.json", td / "p.json",
+                           td / "c.json", ASSETS,
+                           extra=("--narration", str(td / "narr.md")))
+    expect("fix2 A-F4 co-mutated cue+shot fails vs the narration",
+           rc == 1 and "narration" in out, out[:300])
+
+# --- item 19: F27 binding threshold (D-4) --------------------
+F27 = FIX / "f27relax"
+for pool_name, want_fail in (("p_two_word.json", True),
+                             ("p_one_word.json", True),
+                             ("p_zero_word.json", True)):
+    rc, out = run_validate(F27 / "s2.json", F27 / pool_name,
+                           F27 / "c.json", F27 / "assets")
+    expect(f"fix2 D-4 F27 {pool_name}: binding "
+           f"{'fails' if want_fail else 'passes'}",
+           ("binding threshold" in out) == want_fail, out[:240])
+with tempfile.TemporaryDirectory() as td:
+    td = Path(td)
+    pool = json.loads((F27 / "p_one_word.json").read_text())
+    pool["synthetic"] = True
+    (td / "p.json").write_text(json.dumps(pool))
+    rc, out = run_validate(F27 / "s2.json", td / "p.json",
+                           F27 / "c.json", F27 / "assets")
+expect("fix2 D-4 F27 relaxation survives for synthetic pools",
+       "binding threshold" not in out, out[:240])
+
+# --- item 8: the measurer (B-F4 / B-F6 / audit-3 #10) --------
+reg = mtb.measure(ASSETS / "doc.png",
+                  region=(0.1795, 0.372, 0.6385, 0.4355))
+expect("fix2 B-F4 region ending at ink reports region_edge_ink",
+       bool(reg.get("region_edge_ink")), str(reg))
+clean = mtb.measure(FIX / "mt" / "speck_30000.png")
+expect("fix2 B-F6 heavy speckle does not widen block to full page",
+       clean["x0"] > 0.05 and clean["y0"] > 0.2
+       and clean["y1"] < 0.6 and clean["x1"] >= 0.65,
+       str(clean))
+bord = mtb.measure(FIX / "mt" / "border.png")
+expect("fix2 B-F6 scan border is not the measured block",
+       bord["x1"] - bord["x0"] > 0.3 and bord["x0"] > 0.05,
+       str(bord))
+# widow line: 10 full lines + 1 short final line (audit-3 #10
+# shape, built fresh here so the fixture is self-contained)
+from PIL import Image, ImageDraw  # noqa: E402
+with tempfile.TemporaryDirectory() as td:
+    p = Path(td) / "widow.png"
+    im = Image.new("L", (1000, 1400), 255)
+    dr = ImageDraw.Draw(im)
+    for i in range(10):
+        dr.text((100, 100 + i * 56), "The vault was full of nails "
+                "and the clerks counted them twice over",
+                fill=0)
+    dr.text((100, 100 + 10 * 56), "Signed, W. Duer", fill=0)
+    im.save(p)
+    blk = mtb.measure(p)
+    last_line_bottom = (100 + 10 * 56 + 11) / 1400
+expect("fix2 #10 widow line inside the measured block",
+       blk["y1"] >= last_line_bottom - 0.002, str(blk))
+
+print(f"fix2_validator_negative_tests: "
+      f"{'FAIL ' + str(len(FAILS)) if FAILS else 'PASS'}")
+sys.exit(1 if FAILS else 0)

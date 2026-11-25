@@ -1,0 +1,17 @@
+{
+ "assets": {
+  "A1": {
+   "file": "doc.png",
+   "verdict": "PASS",
+   "license": "Public domain",
+   "narration_line": "The vault was full of nails",
+   "credit": "Public domain",
+   "text_block": {
+    "x0": 0.2,
+    "y0": 0.6,
+    "x1": 0.8,
+    "y1": 0.8
+   }
+  }
+ }
+}

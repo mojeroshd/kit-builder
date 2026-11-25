@@ -1,0 +1,11 @@
+{
+ "spans": [
+  {
+   "id": "C1",
+   "para": "P1",
+   "text": "The vault was full of nails",
+   "span_start": 0,
+   "span_end": 6
+  }
+ ]
+}

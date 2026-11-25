@@ -81,7 +81,39 @@ def build_grid(work: Path):
         fname = shot["asset"]["file"]
         wpx = 1600
         hpx = max(40, round(wpx / case["asset_aspect"]))
-        Image.new("RGB", (wpx, hpx), (96, 84, 70)).save(assets / fname)
+        _img = Image.new("RGB", (wpx, hpx), (96, 84, 70))
+        # v2.9 (item 7): a banded case's page carries drawn
+        # text lines inside the band's full-image footprint,
+        # so the pool's text_block below is a real measurement
+        # (the v2.7 code copied the band into the pool, which
+        # manufactured the provenance band-fit now verifies).
+        _band0 = (shot.get("props") or {}).get("band")
+        if _band0:
+            from PIL import ImageDraw
+            _crop0 = (shot.get("props") or {}).get("crop")
+            if _crop0:
+                _cw = _crop0["x1"] - _crop0["x0"]
+                _ch = _crop0["y1"] - _crop0["y0"]
+                _fp = {"x0": _crop0["x0"] + _band0["x0"] * _cw,
+                       "y0": _crop0["y0"] + _band0["y0"] * _ch,
+                       "x1": _crop0["x0"] + _band0["x1"] * _cw,
+                       "y1": _crop0["y0"] + _band0["y1"] * _ch}
+            else:
+                _fp = _band0
+            _dr = ImageDraw.Draw(_img)
+            _bx0, _by0 = _fp["x0"] * wpx, _fp["y0"] * hpx
+            _bx1, _by1 = _fp["x1"] * wpx, _fp["y1"] * hpx
+            _pitch = (_by1 - _by0) / 3.0
+            for _li in range(3):
+                _ty0 = _by0 + _li * _pitch + 0.15 * _pitch
+                _ty1 = _ty0 + 0.7 * _pitch
+                _x = _bx0
+                while _x < _bx1 - 10:
+                    _seg = min(_x + 80, _bx1)
+                    _dr.rectangle([_x, _ty0, _seg, _ty1],
+                                  fill=(20, 16, 12))
+                    _x = _seg + 10
+        _img.save(assets / fname)
         # v2.7 A3: a statement/quote case's cue text is the
         # case's own on-screen text — the fidelity gate compares
         # the two, and a grid case is a coherent mini-episode.
@@ -98,18 +130,25 @@ def build_grid(work: Path):
             "file": fname, "verdict": "PASS",
             "license": "Public domain", "narration_line": line,
             "credit": shot.get("credit") or "Public domain"}
-        # v2.7 D4: a banded case's text block is its own band —
-        # the grid case is a coherent mini-episode.
+        # v2.9 (item 7): a banded case's text block is
+        # MEASURED from its drawn page by the pool-stage tool
+        # (v2.7 D4 copied the band itself into the pool —
+        # the copy-the-band shape band-fit now rejects).
         _band = (shot.get("props") or {}).get("band")
         if _band:
-            pool_assets[f"A-{cid}"]["text_block"] = dict(_band)
+            import measure_text_block as _mtb
+            pool_assets[f"A-{cid}"]["text_block"] = _mtb.measure(
+                assets / fname)
         spans.append({"id": f"C-{cid}", "span_start": t,
                       "span_end": t + dur, "text": line})
         t += dur
     shotlist = work / "grid-shotlist.json"
     shotlist.write_text(json.dumps({"shots": shots}, indent=1))
+    # v2.9 (item 19): the grid's pools are marked synthetic —
+    # the F27 binding relaxation keys on this marker, never
+    # on line content, and episode pools never carry it.
     (work / "pool.json").write_text(json.dumps(
-        {"assets": pool_assets}, indent=1))
+        {"assets": pool_assets, "synthetic": True}, indent=1))
     (work / "cues.json").write_text(json.dumps(
         {"spans": spans}, indent=1))
     # Per-case single-shot episodes: a grid is not an episode
@@ -127,7 +166,8 @@ def build_grid(work: Path):
         (d / "shotlist.json").write_text(json.dumps(
             {"shots": [one]}, indent=1))
         (d / "pool.json").write_text(json.dumps(
-            {"assets": {f"A-{cid}": pool_assets[f"A-{cid}"]}},
+            {"assets": {f"A-{cid}": pool_assets[f"A-{cid}"]},
+             "synthetic": True},
             indent=1))
         _p = (shot.get("props") or {})
         _line = ((_p.get("statement") or {}).get("text")

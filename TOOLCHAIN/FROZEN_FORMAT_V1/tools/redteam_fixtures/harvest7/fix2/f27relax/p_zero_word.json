@@ -1,0 +1,13 @@
+{
+ "assets": {
+  "test-asset": {
+   "file": "G-KineticStatement.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "A photograph of a vault door",
+   "narration_line": "It was so.",
+   "credit": "Test credit line",
+   "content_class": "photograph"
+  }
+ }
+}

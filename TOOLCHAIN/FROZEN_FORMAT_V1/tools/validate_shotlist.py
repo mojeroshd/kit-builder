@@ -236,7 +236,8 @@ def check_rendered_strings(v, shot_id: str, props: dict):
 
 
 def check_asset_binding(v, shot_id: str, tpl: str, props: dict,
-                        entry: dict, cue_ids: list, cues: dict):
+                        entry: dict, cue_ids: list, cues: dict,
+                        synthetic: bool = False):
     """The shot's asset must be the asset the pool audited for the
     shot's narration line (or carry a recorded override)."""
     if tpl not in BINDING_TEMPLATES or not entry:
@@ -264,15 +265,21 @@ def check_asset_binding(v, shot_id: str, tpl: str, props: dict,
     # weakest real binding (E9_27, exactly 2 shared words) sits
     # exactly at the threshold and still binds.
     shared = _content_words(line_text) & _content_words(cue_texts)
-    # A line with fewer content words than the threshold (the
-    # edge grid's one-word statement "GOLD.") can only ever
-    # share what it has — the threshold is the smaller of the
-    # two lines' content-word counts, capped at
-    # BINDING_MIN_SHARED_WORDS. Long lines still need the full
-    # threshold; the F27 defect shape is unchanged.
-    required = min(BINDING_MIN_SHARED_WORDS,
-                   len(_content_words(line_text)),
-                   len(_content_words(cue_texts)))
+    # v2.9 (harvest-7 audit-5 D-4): the v2.7 min() relaxation
+    # made the threshold vacuous exactly where it matters — a
+    # ONE-content-word audited line bound on its single word
+    # and a ZERO-content-word line bound on nothing at all.
+    # The threshold is now absolute for episode data. The
+    # relaxation survives ONLY for pools marked synthetic —
+    # the edge grid's generated fixtures (its one-word
+    # statement "GOLD." is a rendering case, not an episode
+    # line) — keyed by the pool record, never by line content.
+    if synthetic:
+        required = min(BINDING_MIN_SHARED_WORDS,
+                       len(_content_words(line_text)),
+                       len(_content_words(cue_texts)))
+    else:
+        required = BINDING_MIN_SHARED_WORDS
     if len(shared) >= required:
         return
     v.add(f"{shot_id}: asset was audited for the line {line!r} but this shot's "
@@ -579,7 +586,8 @@ def check_contract_fields(v, shot: dict, sid: str, tpl: str,
 
 
 def check_contract_aspect(v, sid: str, tpl: str, props: dict,
-                          entry: dict, contracts: dict, assets_dir):
+                          entry: dict, contracts: dict, assets_dir,
+                          synthetic: bool = False):
     c = (contracts.get("templates") or {}).get(tpl) or {}
     asset_c = c.get("asset") or {}
     amin, amax = asset_c.get("aspect_min"), asset_c.get("aspect_max")
@@ -587,9 +595,46 @@ def check_contract_aspect(v, sid: str, tpl: str, props: dict,
         return
     aspect = None
     source = None
-    if tpl == "DocPage" \
-            and isinstance(props.get("docAspect"), (int, float)):
-        aspect, source = float(props["docAspect"]), "props.docAspect"
+    if tpl == "DocPage" and "docAspect" in props:
+        da = props["docAspect"]
+        if isinstance(da, bool) \
+                or not isinstance(da, (int, float)):
+            # v2.9 (harvest-7 audit-5 B-F5): a non-numeric
+            # docAspect used to skip this check silently while
+            # the renderer coerced it (the string "6" rendered
+            # a 6.0-aspect page). Name it.
+            v.add(f"{sid}: props.docAspect must be a number, "
+                  f"got {da!r} — a non-numeric value skips the "
+                  f"aspect checks here and is coerced by the "
+                  f"renderer (v2.9, harvest-7 audit-5 B-F5)")
+        else:
+            aspect, source = float(da), "props.docAspect"
+            # The declared aspect must be the asset's REAL
+            # aspect (B-F5): a wrong value passed the envelope
+            # while the page rendered stretched. Synthetic
+            # pools (the edge grid's generated stand-ins, whose
+            # file aspect is arbitrary) are exempt from the
+            # comparison — the envelope check above still runs.
+            real = None
+            if synthetic:
+                real = aspect
+            elif entry.get("width") and entry.get("height"):
+                real = entry["width"] / entry["height"]
+            elif assets_dir:
+                try:
+                    from PIL import Image
+                    with Image.open(Path(assets_dir)
+                                    / entry.get("file", "")) as im:
+                        real = im.size[0] / im.size[1]
+                except Exception:
+                    real = None
+            if real is not None \
+                    and abs(aspect - real) > max(0.01, 0.015 * real):
+                v.add(f"{sid}: props.docAspect {aspect:.3f} does "
+                      f"not match the asset's real aspect "
+                      f"{real:.3f} — the page would render "
+                      f"stretched or squashed (v2.9, harvest-7 "
+                      f"audit-5 B-F5)")
     elif entry.get("width") and entry.get("height"):
         aspect = entry["width"] / entry["height"]
         source = "the pool record's width/height"
@@ -793,6 +838,12 @@ _NUMWORDS = set().union(*(_wsa.num_words(n) for n in range(1000))) | {
     "hundred", "thousand", "million", "billion"}
 _CURRENCY_UNITS = ("dollars", "pounds", "euros", "cents")
 
+# v2.9 (item 3): sentence bounds + negations for the quote
+# negation-coverage check in check_text_fidelity.
+_SENT_END = _re.compile(r"[.!?…]['\"”’)\]]*$")
+_NEGATIONS = {"not", "no", "never", "none", "cannot", "nor",
+              "neither", "nothing", "nowhere", "nobody"}
+
 
 def _strip_num_and(forms):
     """Drop 'and' where it sits between number words — the
@@ -822,9 +873,15 @@ def _variants(tok: str):
         if cat not in out:
             out.append(cat)
     if core.isdigit():
-        for of in _wsa._ordinal_forms(int(core)):
-            if [of] not in out:
-                out.append([of])
+        # v2.9 (harvest-7 audit-5 A-F1): the ordinal form is
+        # ONE spoken phrase ("one thousand three hundredth");
+        # appending each of its words as a separate one-word
+        # variant let a digit token align with ANY single word
+        # of its own expansion — locked "1300" matched shown
+        # "three", locked "1792" matched "seven" or "second".
+        of = _wsa._ordinal_forms(int(core))
+        if of and of not in out:
+            out.append(of)
     m = _re.match(r"^([$£€])(\d+)\.(\d{2})$", core)
     if m:
         unit = {"$": "dollars", "£": "pounds", "€": "euros"}[m.group(1)]
@@ -995,16 +1052,112 @@ def check_text_fidelity(v: Violations, shots, cues, extra_adj):
         span_ids = [cid for cid, c in cues.items()
                     if c["span_start"] < s["end"] + 0.05
                     and c["span_end"] > s["start"] - 0.05]
-        if any("text" not in cues[c] for c in (span_ids or cue_ids)):
-            continue  # cue texts unavailable — same convention as
-            # check_asset_binding; coverage owns the spans
-        locked_text = " ".join(cues[c]["text"]
-                               for c in (span_ids or cue_ids))
-        locked_toks = locked_text.split()
+        scope_ids = span_ids or cue_ids
         props = s.get("props") or {}
+        st = props.get("statement") or {}
+        q = props.get("quote") or {}
+        has_stmt = s.get("template") == "KineticStatement" \
+            and isinstance(st.get("text"), str) and bool(st["text"])
+        has_quote = s.get("template") == "QuoteCard" \
+            and isinstance(q.get("text"), str) and bool(q["text"])
+        if not (has_stmt or has_quote):
+            continue  # nothing rendered from the narration here
+        sid = s["shot_id"]
+        # v2.9 (harvest-7 audits #3 #6 / #5 A-F5): a span cue
+        # without "text" used to disable this check silently
+        # (zero statements counted, no violation). In a cues
+        # file that carries text, a span cue stripped of its
+        # text is a fail-closed violation — the check must
+        # never be disarmable by deleting data. A wholly
+        # textless cues file (synthetic fixtures) has nothing
+        # to check against anywhere and keeps the old
+        # convention — coverage owns its spans.
+        missing = [c for c in scope_ids if "text" not in cues[c]]
+        if missing:
+            if any("text" in c for c in cues.values()):
+                v.add(f"{sid}: text fidelity — cue(s) {missing} in "
+                      f"this shot's span carry no 'text', so the "
+                      f"on-screen text cannot be checked against "
+                      f"the locked narration; removing a cue's text "
+                      f"must never silently disable the check "
+                      f"(v2.9, harvest-7 A-F5)")
+            continue
+        locked_text = " ".join(cues[c]["text"] for c in scope_ids)
+        locked_toks = locked_text.split()
         adj = list(props.get("fidelity_adjudications") or []) \
             + list(extra_adj.get(s["shot_id"]) or [])
-        sid = s["shot_id"]
+        # Anchor data (v2.9, item 3): where the shot's OWN
+        # cues sit inside the joined scope, in token indices,
+        # and the fraction of them the shot's time window
+        # covers. _align_passage alone accepts a run ANYWHERE
+        # in the scope (audit-2 F1: a chiastic cue lets a
+        # statement show the opposite clause).
+        ordered = sorted(scope_ids,
+                         key=lambda c: (cues[c]["span_start"], c))
+        own_start_idx, own_len, _run = 0, 0, 0
+        _seen_own = False
+        for c in ordered:
+            n = len(cues[c]["text"].split())
+            if c in cue_ids:
+                if not _seen_own:
+                    own_start_idx, _seen_own = _run, True
+                own_len += n
+            _run += n
+        own_t0 = min(cues[c]["span_start"] for c in cue_ids)
+        own_t1 = max(cues[c]["span_end"] for c in cue_ids)
+
+        def anchor_check(j0, run_len, label):
+            if not own_len or own_t1 <= own_t0:
+                return
+            fs = min(1.0, max(0.0, (s["start"] - own_t0)
+                              / (own_t1 - own_t0)))
+            fe = min(1.0, max(0.0, (s["end"] - own_t0)
+                              / (own_t1 - own_t0)))
+            exp0 = own_start_idx + fs * own_len
+            exp1 = own_start_idx + fe * own_len
+            slack = max(2, round(0.25 * own_len))
+            if j0 < exp0 - 1 - slack \
+                    or j0 + run_len > exp1 + 1 + slack:
+                v.add(f"{sid}: text fidelity — the {label} "
+                      f"aligns at locked words {j0}.."
+                      f"{j0 + run_len}, but the shot's own cue "
+                      f"occupies words {own_start_idx}.."
+                      f"{own_start_idx + own_len} of the scope "
+                      f"and the shot's window covers about "
+                      f"words {exp0:.0f}..{exp1:.0f} of it; "
+                      f"the text belongs to another part of "
+                      f"the narration (the chiastic-reversal "
+                      f"shape; v2.9, harvest-7 audit-2 F1)")
+
+        def negation_check(j0, span, label):
+            # A quote must not drop its sentence's negation
+            # (v2.9, item 3): expand the aligned run to its
+            # sentence bounds in the locked text; every
+            # negation of that sentence must be inside the
+            # run. (The E8_59 attack shape: the locked
+            # sentence "not one American bank failed." shown
+            # as "one American bank failed.")
+            ss = j0
+            while ss > 0 and not _SENT_END.search(
+                    locked_toks[ss - 1]):
+                ss -= 1
+            se = j0 + span
+            while se < len(locked_toks) and not _SENT_END.search(
+                    locked_toks[se - 1]):
+                se += 1
+            for t in range(ss, se):
+                if j0 <= t < j0 + span:
+                    continue
+                core = locked_toks[t].strip(_EDGE_MARKS) \
+                    .rstrip(".,;:!?").lower()
+                if core in _NEGATIONS or core.endswith("n't"):
+                    v.add(f"{sid}: text fidelity — the {label} "
+                          f"drops the negation "
+                          f"{locked_toks[t]!r} of its locked "
+                          f"sentence; a quotation may not "
+                          f"reverse the sentence's meaning "
+                          f"(v2.9, harvest-7 audit-2 F1 class)")
+                    return
         def report_diffs(shown_toks, sub_l, groups, label):
             excused_at = set()
             for i, stok, ltok, kind in _surface_diffs(
@@ -1023,27 +1176,29 @@ def check_text_fidelity(v: Violations, shots, cues, extra_adj):
                           f"text or record a fidelity "
                           f"adjudication (v2.7 A3)")
 
-        st = props.get("statement") or {}
-        if s.get("template") == "KineticStatement" \
-                and isinstance(st.get("text"), str) and st["text"]:
+        # v2.9 (audit-4 F10): divergence messages quote the
+        # shot's OWN cue, not the joined scope's first cue —
+        # the old message pointed the reader at words the
+        # shot never claimed.
+        own_toks = " ".join(cues[c]["text"] for c in cue_ids).split()
+        if has_stmt:
             stats["statements"] += 1
             shown_toks = st["text"].split()
             found = _align_passage(shown_toks, locked_toks)
             if found is None:
                 v.add(f"{sid}: text fidelity — statement words "
                       f"diverge from the locked narration (shown "
-                      f"{shown_toks[:6]}… vs locked "
-                      f"{locked_toks[:6]}…); on-screen text comes "
+                      f"{shown_toks[:6]}… vs its own cue "
+                      f"{own_toks[:6]}…); on-screen text comes "
                       f"from the locked narration, never from ASR "
                       f"(v2.7 A3)")
             else:
                 j0, groups = found
                 span = max((g[1][-1] for g in groups), default=-1) + 1
+                anchor_check(j0, span, "statement")
                 report_diffs(shown_toks, locked_toks[j0:j0 + span],
                              groups, "statement")
-        q = props.get("quote") or {}
-        if s.get("template") == "QuoteCard" \
-                and isinstance(q.get("text"), str) and q["text"]:
+        if has_quote:
             stats["quotes"] += 1
             shown_toks = q["text"].split()
             found = _align_passage(shown_toks, locked_toks)
@@ -1054,6 +1209,8 @@ def check_text_fidelity(v: Violations, shots, cues, extra_adj):
             else:
                 j0, groups = found
                 span = max((g[1][-1] for g in groups), default=-1) + 1
+                anchor_check(j0, span, "quote")
+                negation_check(j0, span, "quote")
                 report_diffs(shown_toks, locked_toks[j0:j0 + span],
                              groups, "quote")
     return stats
@@ -1082,8 +1239,40 @@ def _geometry_shape_problem(geom):
     return None
 
 
+def _block_has_ink(path, tb):
+    """Whether the text_block rect covers real ink in the
+    asset image (v2.9, item 7): True/False, or None when the
+    image cannot be read here. A block copied from the band
+    over a blank part of the page covers no ink — it is not
+    a measurement of text (audit-5 B-F2)."""
+    try:
+        from PIL import Image
+        with Image.open(path) as im:
+            g = im.convert("L")
+            g.thumbnail((1000, 1000))
+            w, h = g.size
+            hist = g.histogram()
+            paper = max(range(256), key=lambda i: hist[i])
+            thresh = paper - 40
+            px = g.load()
+            x0, y0 = int(tb["x0"] * w), int(tb["y0"] * h)
+            x1 = max(x0 + 1, int(tb["x1"] * w))
+            y1 = max(y0 + 1, int(tb["y1"] * h))
+            ink = 0
+            for y in range(y0, min(y1, h)):
+                for x in range(x0, min(x1, w)):
+                    if px[x, y] < thresh:
+                        ink += 1
+                        if ink >= 10:
+                            return True
+            return False
+    except Exception:
+        return None
+
+
 def check_band_fit(v: Violations, shot_id: str, band: dict,
-                   entry, limits: dict):
+                   entry, limits: dict, crop=None,
+                   assets_dir=None):
     """v2.7 Group D4 — band fit. The highlight band must fit
     the asset's measured text block (pool field text_block,
     measured at pool stage by tools/measure_text_block.py):
@@ -1094,7 +1283,27 @@ def check_band_fit(v: Violations, shot_id: str, band: dict,
     the scene-stage adjudication ADJ-E9-D11 had waved the
     overshoot through as declared geometry; this gate makes
     the adjudication unnecessary. A banded asset with no
-    measured text_block fails closed."""
+    measured text_block fails closed.
+
+    v2.9 (harvest-7 fix round 2):
+      - item 1 (audit-5 B-F3): when the shot crops the page,
+        props.band is in CROP-view coordinates (the layout
+        engine's own convention) while text_block is in
+        full-image coordinates; the band is converted to
+        full-image space before the comparison. The two
+        spaces used to be subtracted directly, so the
+        correct band failed and a wrong band passed.
+      - item 8 (audit-5 B-F1): when the block records line
+        pitch (measure_text_block v2.9), each axis' margin
+        is capped at half a pitch — a page-fraction margin
+        can exceed a whole line (0.02 of a 2000-px page is
+        40 px over 36-px lines), and a band inset by less
+        than the margin used to pass while cutting the
+        first and last lines.
+      - item 7 (audit-5 B-F2): the block is verified against
+        the asset — its recorded measurement provenance
+        (source hash) must match the bound file when present,
+        and the block must cover real ink."""
     m = (limits.get("gates") or {}).get("band_fit_margin_frac", 0.01)
     tb = (entry or {}).get("text_block")
     if not tb:
@@ -1109,26 +1318,67 @@ def check_band_fit(v: Violations, shot_id: str, band: dict,
         v.add(f"{shot_id}: pool text_block is malformed {tb!r} "
               f"(v2.7 D4 band fit)")
         return
+    eff = band
+    if crop:
+        cw = crop["x1"] - crop["x0"]
+        ch = crop["y1"] - crop["y0"]
+        eff = {"x0": crop["x0"] + band["x0"] * cw,
+               "y0": crop["y0"] + band["y0"] * ch,
+               "x1": crop["x0"] + band["x1"] * cw,
+               "y1": crop["y0"] + band["y1"] * ch}
+    mx, my = m, m
+    lp = tb.get("line_pitch")
+    if isinstance(lp, (int, float)) \
+            and not isinstance(lp, bool) and lp > 0:
+        my = min(m, 0.5 * lp)
+    lpx = tb.get("line_pitch_x")
+    if isinstance(lpx, (int, float)) \
+            and not isinstance(lpx, bool) and lpx > 0:
+        mx = min(m, 0.5 * lpx)
+    if assets_dir and (entry or {}).get("file"):
+        fpath = Path(assets_dir) / entry["file"]
+        want = tb.get("source_sha256")
+        if want:
+            try:
+                import hashlib
+                got = hashlib.sha256(
+                    fpath.read_bytes()).hexdigest()
+            except OSError:
+                got = None
+            if got is not None and got != want:
+                v.add(f"{shot_id}: text_block provenance — "
+                      f"the block's recorded measurement "
+                      f"source hash does not match the bound "
+                      f"asset file, so the block was not "
+                      f"measured from this asset (v2.9, "
+                      f"harvest-7 audit-5 B-F2)")
+        has_ink = _block_has_ink(fpath, tb)
+        if has_ink is False:
+            v.add(f"{shot_id}: band fit — the pool text_block "
+                  f"covers no ink in the asset, so it is not "
+                  f"a measurement of the page's text (the "
+                  f"copy-the-band shape; v2.9, harvest-7 "
+                  f"audit-5 B-F2)")
     sides = [
-        ("left", band["x0"] - tb["x0"], "slices the first "
-         "characters of the lines" if band["x0"] > tb["x0"]
+        ("left", eff["x0"] - tb["x0"], mx, "slices the first "
+         "characters of the lines" if eff["x0"] > tb["x0"]
          else "leaves a blank strip inside the band's left edge"),
-        ("right", tb["x1"] - band["x1"], "slices the last "
-         "characters of the lines" if band["x1"] < tb["x1"]
+        ("right", tb["x1"] - eff["x1"], mx, "slices the last "
+         "characters of the lines" if eff["x1"] < tb["x1"]
          else "leaves a blank strip inside the band's right edge"),
-        ("top", band["y0"] - tb["y0"], "cuts the first line(s)"
-         if band["y0"] > tb["y0"] else
+        ("top", eff["y0"] - tb["y0"], my, "cuts the first line(s)"
+         if eff["y0"] > tb["y0"] else
          "encloses blank page above the first line"),
-        ("bottom", tb["y1"] - band["y1"], "cuts the last line(s)"
-         if band["y1"] < tb["y1"] else
+        ("bottom", tb["y1"] - eff["y1"], my, "cuts the last line(s)"
+         if eff["y1"] < tb["y1"] else
          "encloses blank page below the last line"),
     ]
-    for side, diff, effect in sides:
-        if abs(diff) > m:
+    for side, diff, sm, effect in sides:
+        if abs(diff) > sm:
             v.add(f"{shot_id}: band fit — the band's {side} edge "
                   f"is {abs(diff):.3f} of the page away from the "
                   f"text block's {side} edge (margin "
-                  f"{m:.3f}), which {effect} (v2.7 D4)")
+                  f"{sm:.3f}), which {effect} (v2.7 D4)")
 
 
 def _str_check(v: Violations, shot_id: str, value, max_chars: int, label: str):
@@ -1207,6 +1457,11 @@ def _main_inner(v: Violations) -> int:
     ap.add_argument("--pool", required=True)
     ap.add_argument("--cues", required=True)
     ap.add_argument("--assets-dir")
+    ap.add_argument("--narration",
+                    help="the sealed narration text/markdown the "
+                         "cues were authored from; when given, "
+                         "every cue's text must be found in it, "
+                         "in order (v2.9 A-F4)")
     ap.add_argument("--fidelity-adjudications",
                     help="JSON {shot_id: [{index, shown, locked, reason}]} "
                          "of designed text-fidelity differences (v2.7 A3)")
@@ -1228,6 +1483,27 @@ def _main_inner(v: Violations) -> int:
     lim_t = limits["templates"]
     lim_g = limits["global"]
     cues = {s["id"]: s for s in cues_doc["spans"]}
+    # v2.9 (harvest-7 audit-5 A-F4): A3's reference used to be
+    # the cues file itself, so co-mutating a cue and its shot
+    # passed by construction. When the sealed narration is
+    # supplied, every cue's text must reproduce it, in order.
+    if args.narration:
+        narr = " ".join(
+            Path(args.narration).read_text().split())
+        cursor = 0
+        for span in cues_doc["spans"]:
+            t = " ".join((span.get("text") or "").split())
+            if not t:
+                continue
+            i = narr.find(t, cursor)
+            if i < 0:
+                v.add(f"cues: span {span.get('id')} text is not "
+                      f"found, in order, in the sealed narration "
+                      f"— the cues file is not a faithful copy "
+                      f"of the narration it was authored from "
+                      f"(v2.9, harvest-7 audit-5 A-F4)")
+            else:
+                cursor = i + len(t)
     shots = shotlist.get("shots", [])
 
     # Structural pre-check (v2.6, red-team G6): the coverage
@@ -1492,10 +1768,12 @@ def _main_inner(v: Violations) -> int:
                 # asset-binding audit and the focal/face geometry.
                 _nar = s.get("narration") or {}
                 _cue_ids = _nar.get("cue_ids") or ([_nar["cue_id"]] if _nar.get("cue_id") else [])
-                check_asset_binding(v, sid, tpl, props, entry, _cue_ids, cues)
+                check_asset_binding(v, sid, tpl, props, entry, _cue_ids, cues,
+                                    synthetic=pool.get("synthetic") is True)
                 check_focal_face(v, sid, tpl, props, entry, args.assets_dir)
                 check_contract_aspect(v, sid, tpl, props, entry,
-                                      contracts, args.assets_dir)
+                                      contracts, args.assets_dir,
+                                      synthetic=pool.get("synthetic") is True)
                 # Post-E8 fix build: the scoped face-box mandate
                 # for photo-subject assets (synthesis decision 5).
                 check_face_record(v, sid, asset_id, entry)
@@ -1552,6 +1830,21 @@ def _main_inner(v: Violations) -> int:
                 if isinstance(cap.get("text"), str) and len(cap["text"]) > L["caption_max_chars"]:
                     v.add(f"{sid}: doc caption over {L['caption_max_chars']} chars")
                 check_window(v, sid, "caption", cap, dur, lim_g)
+            # The crop is read before the band (v2.9, item 1):
+            # band-fit needs it to convert the band out of
+            # crop-view coordinates.
+            crop = props.get("crop")
+            crop_ok = None
+            if crop:
+                shape = _geometry_shape_problem(crop)
+                if shape:
+                    v.add(f"{sid}: crop geometry malformed — "
+                          f"{shape} (v2.7 fix round 1, "
+                          f"harvest-7 §1)")
+                elif not (0 <= crop["x0"] < crop["x1"] <= 1 and 0 <= crop["y0"] < crop["y1"] <= 1):
+                    v.add(f"{sid}: crop geometry outside image or degenerate")
+                else:
+                    crop_ok = crop
             band = props.get("band")
             if band:
                 shape = _geometry_shape_problem(band)
@@ -1562,7 +1855,9 @@ def _main_inner(v: Violations) -> int:
                 elif not (0 <= band["x0"] < band["x1"] <= 1 and 0 <= band["y0"] < band["y1"] <= 1):
                     v.add(f"{sid}: band geometry outside image or degenerate")
                 else:
-                    check_band_fit(v, sid, band, entry, limits)
+                    check_band_fit(v, sid, band, entry, limits,
+                                   crop=crop_ok,
+                                   assets_dir=args.assets_dir)
             focus = props.get("focus")
             focus_ok = False
             if focus:
@@ -1575,15 +1870,6 @@ def _main_inner(v: Violations) -> int:
                     v.add(f"{sid}: focus geometry outside image or degenerate")
                 else:
                     focus_ok = True
-            crop = props.get("crop")
-            if crop:
-                shape = _geometry_shape_problem(crop)
-                if shape:
-                    v.add(f"{sid}: crop geometry malformed — "
-                          f"{shape} (v2.7 fix round 1, "
-                          f"harvest-7 §1)")
-                elif not (0 <= crop["x0"] < crop["x1"] <= 1 and 0 <= crop["y0"] < crop["y1"] <= 1):
-                    v.add(f"{sid}: crop geometry outside image or degenerate")
             if not band and not focus:
                 v.add(f"{sid}: DocPage needs a highlight band or a push-in focus — "
                       f"an unmarked full page renders too small to read (iteration -02)")
