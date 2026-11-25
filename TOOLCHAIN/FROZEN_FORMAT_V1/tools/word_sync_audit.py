@@ -377,29 +377,96 @@ def pair_shot(shot, asr_words, variants=frozenset()):
            if w["end"] > shot["start"] - 0.1
            and w["start"] <= shot["end"] + 0.5]
     forms = asr_form_stream(win)
-    # The previous shot's tail: forms whose span ends at or before
-    # this shot starts are not this shot's speech (F13's overlap
-    # window admits them; they are dropped, never paired or
-    # counted as leftovers).
-    while forms and forms[0][2] <= shot["start"]:
+    # The previous shot's tail: a leading form that ENDS at or
+    # before this shot starts AND began before the window edge
+    # is the previous shot's speech (F13's overlap window admits
+    # it; it is dropped, never paired or counted as a leftover).
+    # A form beginning inside the window edge may be this shot's
+    # own first word, stamped a few frames before the cut
+    # (E9_52's "The", 0.087 s early) and is kept.
+    while forms and forms[0][2] <= shot["start"] \
+            and forms[0][1] < shot["start"] - 0.1:
         forms.pop(0)
+    # A leading form that starts before the shot and cannot
+    # begin the first spoken token's match is the previous
+    # shot's last word straddling the cut (E9_47's "ounce"
+    # before "On the ...") — dropped. One that CAN begin the
+    # match is this shot's own first word (F13's "vault") and
+    # stays. "Can begin" uses the pairing's own semantics: the
+    # form must be a prefix of the token's identity form (or
+    # the head of a numeric variant's expansion).
+    first_tok = next((t for t in tokens if norm(t)), None)
+    if first_tok is not None:
+        nt0 = norm(first_tok)
+        if expand_atom(first_tok) != [nt0]:
+            heads = {v[0] for v in expand_variants(first_tok) if v}
+            can_start = lambda f: f in heads or any(
+                "".join(v).startswith(f)
+                for v in expand_variants(first_tok))
+        else:
+            can_start = lambda f: nt0.startswith(f)
+        while forms and forms[0][1] < shot["start"] \
+                and not can_start(forms[0][0]):
+            forms.pop(0)
+    # Currency-unit spans (v2.7): Whisper folds the spoken unit
+    # into the symbol — the atom "$35." is spoken "thirty-five
+    # DOLLARS", and its expansion carries no 'dollars' form. A
+    # display 'dollars' token after the amount pairs against
+    # the $ atom itself; a spoken 'dollars' form after a $
+    # amount is the amount's own unit. Spans of $-bearing ASR
+    # parts are collected so either direction is recognised.
+    _UNIT_WORDS = {"$": ("dollar", "dollars"),
+                   "£": ("pound", "pounds"),
+                   "€": ("euro", "euros")}
+    dollar_spans = []
+    for w in win:
+        parts = w["word"].split()
+        if not parts:
+            continue
+        step = (w["end"] - w["start"]) / len(parts)
+        for k, part in enumerate(parts):
+            for sym, units in _UNIT_WORDS.items():
+                if sym in part:
+                    dollar_spans.append(
+                        (w["start"] + k * step,
+                         w["start"] + (k + 1) * step, units))
     pairs = []
     cur = 0
+    carry = None  # remainder of a form split across two tokens
+    pending_unit = None  # (onset, atom_end, unit words)
     for i, tok in enumerate(tokens):
         nt = norm(tok)
         if nt == "":
             pairs.append({"token": tok, "onset": None, "continuation": False,
                           "atom_end": None, "frac": 0.0})
             continue
+        if pending_unit is not None and nt in pending_unit[2]:
+            pairs.append({"token": tok, "onset": pending_unit[0],
+                          "continuation": True,
+                          "atom_end": pending_unit[1], "frac": 1.0,
+                          "unit": True})
+            pending_unit = None
+            continue
+        pending_unit = None
         expected = expand_atom(tok)
-        if expected != [nt]:
+        digits = re.sub(r"\D", "", tok)
+        pure_int = bool(digits) and "." not in tok and "%" not in tok
+        if expected != [nt] or (pure_int and nt == digits):
             # Numeric/currency display token (v2.5 class (iv)): the
             # next ASR forms must equal one of the token's legitimate
             # spoken expansions exactly — form-for-form, so a wrong
             # digit against speech fails here (v2.7: hundred-form
             # and year-form variants count as legitimate speech).
             matched = None
-            for variant in expand_variants(tok):
+            # Digit-string identity: an ASR digit atom ("11-615")
+            # and the display's digit token ("11615") are the
+            # same number written two ways — the digits ARE the
+            # check (a wrong digit differs exactly).
+            if pure_int and cur < len(forms) \
+                    and forms[cur][0] == digits:
+                matched = (forms[cur:cur + 1],)
+            for variant in (expand_variants(tok) if not matched
+                            else []):
                 # Form-for-form first; then by concatenation —
                 # an ASR atom like "twenty-nine." expands to the
                 # single form "twentynine", the same speech as
@@ -425,6 +492,24 @@ def pair_shot(shot, asr_words, variants=frozenset()):
                               "atom_end": window[-1][2],
                               "frac": (f0[3] / f0[4]) if f0[4] else 0.0})
                 cur += len(window)
+                # Currency unit: a following spoken unit form is
+                # this amount's own word; a following display
+                # unit token pairs against this atom.
+                units = None
+                for sym, u in _UNIT_WORDS.items():
+                    if sym in tok:
+                        units = u
+                if units is None:
+                    for ds, de, u in dollar_spans:
+                        if f0[1] < de and window[-1][2] > ds:
+                            units = u
+                            break
+                if units is not None:
+                    if cur < len(forms) \
+                            and forms[cur][0] in units:
+                        cur += 1
+                    else:
+                        pending_unit = (f0[1], window[-1][2], units)
             else:
                 window = forms[cur:cur + len(expected)]
                 got = [f for f, *_ in window]
@@ -439,27 +524,94 @@ def pair_shot(shot, asr_words, variants=frozenset()):
                 # eat the words after it (harvest-6 F-5 cascade).
                 cur += max(1, min(len(v) for v in expand_variants(tok)))
             continue
-        acc = ""
-        onset = None
-        atom_end = None
-        continuation = False
-        frac = 0.0
-        j = cur
-        while j < len(forms) and len(acc) < len(nt):
-            f, astart, aend, sub, n_sub = forms[j]
-            if onset is None:
-                onset = astart
-                continuation = sub > 0
-                frac = (sub / n_sub) if n_sub else 0.0
-            acc += f
-            atom_end = aend
-            j += 1
+        def _accumulate(start, use_carry):
+            """Accumulate forms from `start` toward nt. Returns
+            (acc, onset, atom_end, continuation, frac, end_j,
+            new_carry). Split-form remainders carry in/out."""
+            a = ""
+            on = None
+            ae = None
+            cont = False
+            fr = 0.0
+            c = carry if use_carry else None
+            jj = start
+            last_f = None
+            while len(a) < len(nt):
+                if c is not None:
+                    f, astart, aend, sub, n_sub, cfrac = c
+                    c = None
+                elif jj < len(forms):
+                    f, astart, aend, sub, n_sub = forms[jj]
+                    cfrac = 0.0
+                    jj += 1
+                else:
+                    break
+                if on is None:
+                    on = astart
+                    cont = sub > 0
+                    # A token consuming a split form's remainder
+                    # is spoken where the remainder sits in it.
+                    fr = cfrac if cfrac else \
+                        ((sub / n_sub) if n_sub else 0.0)
+                a += f
+                ae = aend
+                last_f = (f, astart, aend, sub, n_sub)
+            if a != nt and last_f is not None \
+                    and a.startswith(nt) \
+                    and len(a) - len(last_f[0]) < len(nt):
+                # One ASR form spans this token and the next
+                # (the hyphenated atom "once-mighty" against
+                # the display's two tokens "once" "mighty"):
+                # this token consumes the form's head; its
+                # remainder carries over.
+                f, astart, aend, sub, n_sub = last_f
+                head = len(nt) - (len(a) - len(f))
+                c = (f[head:], astart, aend, sub, n_sub,
+                     head / len(f) if f else 0.0)
+                a = nt
+            return a, on, ae, cont, fr, jj, c
+
+        entry_carry = carry
+        cur0 = cur
+        acc, onset, atom_end, continuation, frac, j, carry = \
+            _accumulate(cur, True)
+        if acc != nt:
+            # Resync (v2.7): a local ASR transposition — atoms
+            # whose stamps overlap swapping their stream order
+            # (E9_32's "William" stamped before "of") — costs
+            # ONE violation naming the skipped forms, not the
+            # rest of the shot. The shot still fails; the
+            # pairing re-aligns so later tokens are judged on
+            # their own merits. The correction route is A5.
+            resynced = False
+            for p in range(cur + 1, min(cur + 4, len(forms))):
+                a2, on2, ae2, cont2, fr2, j2, c2 = \
+                    _accumulate(p, False)
+                if a2 == nt:
+                    skipped = [forms[x][0]
+                               for x in range(cur, p)]
+                    problems.append(
+                        f"token {i} {tok!r}: ASR forms out of "
+                        f"order — skipped {' '.join(skipped)!r} "
+                        f"to pair (stamp noise; correct via "
+                        f"the A5 record)")
+                    pairs.append({"token": tok, "onset": on2,
+                                  "continuation": cont2,
+                                  "atom_end": ae2, "frac": fr2,
+                                  "resynced": True})
+                    cur = j2
+                    carry = c2
+                    resynced = True
+                    break
+            if resynced:
+                continue
         if acc != nt:
             # Adjudicated spelling variant (v2.5 class (vi)): the
             # token may pair with the SINGLE next ASR form when the
             # exact pair is in the voice-stage record. Nothing else
             # is tolerated — no fuzzy matching, no allowlist.
-            if cur < len(forms) and (nt, forms[cur][0]) in variants:
+            if entry_carry is None and cur < len(forms) \
+                    and (nt, forms[cur][0]) in variants:
                 f, astart, aend, sub, n_sub = forms[cur]
                 pairs.append({"token": tok, "onset": astart,
                               "continuation": sub > 0, "atom_end": aend,
@@ -471,18 +623,43 @@ def pair_shot(shot, asr_words, variants=frozenset()):
                 f"token {i} {tok!r}: no ASR match in window (got {acc!r})")
             pairs.append({"token": tok, "onset": None, "continuation": False,
                           "atom_end": None, "frac": 0.0, "failed": True})
+            # If the NEXT spoken token matches at the entry
+            # cursor, the forms there are that token's — consume
+            # nothing, so one bad token cannot drag the rest of
+            # the shot out of alignment.
+            nxt_tok = next((t for t in tokens[i + 1:]
+                            if norm(t)), None)
             cur = j
+            if nxt_tok is not None:
+                a3 = ""
+                k3 = cur0
+                nt3 = norm(nxt_tok)
+                while k3 < len(forms) and len(a3) < len(nt3):
+                    a3 += forms[k3][0]
+                    k3 += 1
+                if a3 == nt3:
+                    cur = cur0
+            carry = None
             continue
         cur = j
         pairs.append({"token": tok, "onset": onset,
                       "continuation": continuation, "atom_end": atom_end,
-                      "frac": frac})
+                      "frac": frac,
+                      "split": entry_carry is not None})
+        if onset is not None:
+            for ds, de, u in dollar_spans:
+                if onset < de and (atom_end or 0) > ds:
+                    pending_unit = (onset, atom_end, u)
+                    break
     # Full consumption (harvest-5 F5, harvest-6 RT-02): every
     # spoken form that STARTS inside this shot must have been
-    # consumed by a display token. Forms starting at/after the
-    # shot's end belong to the next shot and are not leftovers.
+    # consumed by a display token. Forms starting within the
+    # last 0.1 s are boundary words — the next shot's first
+    # words stamped a few frames before the frame cut (E9_52's
+    # "The window" inside E9_51's window) — and are not
+    # leftovers, mirroring the window's own start edge.
     leftover = [f for f, astart, *_ in forms[cur:]
-                if astart < shot["end"] - 1e-9]
+                if astart < shot["end"] - 0.1]
     if leftover:
         problems.append(
             f"spoken forms not shown on screen: "
@@ -705,7 +882,7 @@ def audit(shotlist, asr_words, early_tol, late_tol, variants=frozenset()):
                 # here is the shot's own start — it cannot reveal
                 # before the shot does.
                 rel = max(0.0, pair["onset"] - shot["start"])
-                if pair["continuation"]:
+                if pair["continuation"] or pair.get("split"):
                     # v2.7 (harvest-5 F12): a continuation's reveal
                     # deadline keys to when its own sub-form STARTS
                     # being spoken (slice start + late tolerance),
@@ -745,11 +922,17 @@ def audit(shotlist, asr_words, early_tol, late_tol, variants=frozenset()):
         for w in asr_words:
             # v2.7 (harvest-5 F15): the next shot's first spoken
             # word is chosen by SPAN — a word straddling the cut
-            # (starts just before it, ends inside the next shot)
-            # is that shot's first word; v2.6 required a start at
-            # or after the cut and so let elements outlive it.
-            if w["end"] > nxt["start"] - 0.05 \
-                    and w["start"] >= shot["start"]:
+            # (starts before it, ends substantively inside the
+            # next shot) is that shot's first word; v2.6 required
+            # a start at or after the cut and so let elements
+            # outlive it. A word merely ENDING at the cut is the
+            # current shot's last word, not a straddler (E9's
+            # "over." ends 0.0005 s past the E9_45/46 cut).
+            if w["start"] < shot["start"]:
+                continue
+            if w["start"] >= nxt["start"] - 0.05 \
+                    or (w["start"] < nxt["start"]
+                        and (w["start"] + w["end"]) / 2 > nxt["start"]):
                 first_next = w["start"]
                 break
         if first_next is not None and last_out > first_next + 0.05 + 1e-9:
