@@ -863,11 +863,30 @@ function buildDualLineChart(shot, ctx, plot, L) {
     const nameLabel = chartLabel(ser.name, nx, ny, nw, 'garamond700', labelSize, SERIES_COLORS[si], 'left');
     callouts.push(nameLabel);
     nameLabels.push(nameLabel);
-    placed.push({ x: nx, y: ny, w: nw });
+    // The name is NOT added to `placed`: names are placed
+    // around the callouts, never the other way round — a name
+    // in `placed` starved the other series' mid callout of
+    // every candidate in the crossing edge case. The post-loop
+    // pass below shifts names clear of ALL callouts instead.
     let length = 0;
     for (let i = 1; i < pts.length; i++) length += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
     return { line: pts, length: round2(length), color: SERIES_COLORS[si], name: ser.name };
   });
+  // Post-loop: shift each name clear of the OTHER series'
+  // callouts (placed after it in the loop), then stagger.
+  for (const nl of nameLabels) {
+    const hits = (y) => placed.some((q) => nl.x < q.x + q.w + 4 && q.x < nl.x + nl.w + 4
+      && y < q.y + valueH + 4 && q.y < y + valueH + 4);
+    let y = nl.y;
+    for (let tries = 0; tries < 4 && hits(y); tries++) {
+      y += (tries % 2 === 0 ? 1 : -1) * (valueH + 4) * Math.ceil((tries + 1) / 2);
+    }
+    y = Math.max(plot.y, Math.min(plot.y + plot.h - valueH, y));
+    if (hits(y)) {
+      throw new LimitError(`${shot.shot_id}: DualLineChart series name ${JSON.stringify(nl.text)} cannot be placed clear of the callouts`);
+    }
+    nl.y = round2(y);
+  }
   // Name-vs-name stagger: the two end names must not overlap.
   if (Math.abs(nameLabels[0].y - nameLabels[1].y) < valueH + 4) {
     const upper = nameLabels[0].y <= nameLabels[1].y ? nameLabels[0] : nameLabels[1];
