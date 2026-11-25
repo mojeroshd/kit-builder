@@ -1,0 +1,82 @@
+{
+ "episode": "rt",
+ "fps": 30,
+ "shots": [
+  {
+   "shot_id": "S1",
+   "start": 0,
+   "end": 6,
+   "duration_s": 6,
+   "narration": {
+    "cue_id": "C1"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "the bank paid gold",
+     "words": [
+      {
+       "text": "the",
+       "at": 0.5
+      },
+      {
+       "text": "bank",
+       "at": 0.8
+      },
+      {
+       "text": "paid",
+       "at": 1.1
+      },
+      {
+       "text": "gold",
+       "at": 1.4
+      }
+     ],
+     "out": 8.5
+    }
+   },
+   "asset_id": "A1",
+   "asset": {
+    "file": "a.jpg"
+   }
+  },
+  {
+   "shot_id": "S2",
+   "start": 6,
+   "end": 12,
+   "duration_s": 6,
+   "narration": {
+    "cue_id": "C2"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "then the doors shut",
+     "words": [
+      {
+       "text": "then",
+       "at": 0.5
+      },
+      {
+       "text": "the",
+       "at": 0.7
+      },
+      {
+       "text": "doors",
+       "at": 0.9
+      },
+      {
+       "text": "shut",
+       "at": 1.1
+      }
+     ],
+     "out": 11.5
+    }
+   },
+   "asset_id": "A1",
+   "asset": {
+    "file": "a.jpg"
+   }
+  }
+ ]
+}

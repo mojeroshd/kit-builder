@@ -1,0 +1,22 @@
+{
+ "env": {
+  "fps": 30
+ },
+ "shots": [
+  {
+   "shot_id": "S1",
+   "elements": [
+    {
+     "id": "S1:quote",
+     "kind": "text",
+     "role": "quote",
+     "text": "Hello world!",
+     "frames": {
+      "from": 12,
+      "to": 30
+     }
+    }
+   ]
+  }
+ ]
+}

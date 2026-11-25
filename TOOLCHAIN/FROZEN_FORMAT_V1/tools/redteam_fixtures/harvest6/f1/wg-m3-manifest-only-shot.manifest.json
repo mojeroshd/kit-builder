@@ -1,0 +1,113 @@
+{
+ "shots": [
+  {
+   "shot_id": "E8_47",
+   "elements": [
+    {
+     "id": "E8_47:chart-plate",
+     "shot_id": "E8_47",
+     "kind": "plate",
+     "bbox": {
+      "x": 150,
+      "y": 150,
+      "w": 1620,
+      "h": 780
+     },
+     "frames": {
+      "from": 0,
+      "to": 296
+     }
+    },
+    {
+     "id": "E8_47:chart-title",
+     "shot_id": "E8_47",
+     "kind": "text",
+     "role": "chart-title",
+     "text": "SEVENTY-FIVE CENTS ON THE DOLLAR",
+     "bbox": {
+      "x": 200,
+      "y": 200,
+      "w": 900,
+      "h": 70
+     },
+     "frames": {
+      "from": 0,
+      "to": 296
+     }
+    },
+    {
+     "id": "E8_47:chart-caption",
+     "shot_id": "E8_47",
+     "kind": "text",
+     "role": "chart-caption",
+     "text": "ALL THREE ISSUES",
+     "bbox": {
+      "x": 200,
+      "y": 820,
+      "w": 400,
+      "h": 60
+     },
+     "frames": {
+      "from": 0,
+      "to": 296
+     }
+    }
+   ]
+  },
+  {
+   "shot_id": "E8_47b",
+   "template": "AreaCompare",
+   "elements": [
+    {
+     "id": "E8_47b:chart-plate",
+     "shot_id": "E8_47b",
+     "kind": "plate",
+     "bbox": {
+      "x": 150,
+      "y": 150,
+      "w": 1620,
+      "h": 780
+     },
+     "frames": {
+      "from": 0,
+      "to": 20
+     }
+    },
+    {
+     "id": "E8_47b:chart-title",
+     "shot_id": "E8_47b",
+     "kind": "text",
+     "role": "chart-title",
+     "text": "A CARD THAT FLASHES FOR ONE TENTH OF A SECOND",
+     "bbox": {
+      "x": 200,
+      "y": 200,
+      "w": 900,
+      "h": 70
+     },
+     "frames": {
+      "from": 0,
+      "to": 20
+     }
+    },
+    {
+     "id": "E8_47b:chart-caption",
+     "shot_id": "E8_47b",
+     "kind": "text",
+     "role": "chart-caption",
+     "text": "AND VANISHES",
+     "bbox": {
+      "x": 200,
+      "y": 820,
+      "w": 400,
+      "h": 60
+     },
+     "frames": {
+      "from": 0,
+      "to": 20
+     }
+    }
+   ]
+  }
+ ]
+}

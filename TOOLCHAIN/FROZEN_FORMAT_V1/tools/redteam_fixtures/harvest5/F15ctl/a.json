@@ -1,0 +1,19 @@
+{
+ "words": [
+  {
+   "word": "hello",
+   "start": 0.4,
+   "end": 0.7
+  },
+  {
+   "word": "goodbye",
+   "start": 6.1,
+   "end": 6.4
+  },
+  {
+   "word": "later",
+   "start": 6.9,
+   "end": 7.3
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "episode": "repro",
+ "fps": 30,
+ "shots": [
+  {
+   "shot_id": "S1",
+   "start": 0,
+   "end": 6,
+   "duration_s": 6,
+   "narration": {
+    "cue_id": "C1"
+   },
+   "template": "QuoteCard",
+   "props": {
+    "quote": {
+     "text": "The vault was full of nails.",
+     "reveal": [
+      0.4,
+      0.8
+     ],
+     "out": 6.0
+    },
+    "attribution": {
+     "text": "A witness",
+     "reveal": [
+      0.4,
+      0.8
+     ],
+     "out": 6.0
+    }
+   }
+  },
+  {
+   "shot_id": "S2",
+   "start": 6,
+   "end": 12,
+   "duration_s": 6,
+   "narration": {
+    "cue_id": "C2"
+   },
+   "template": "EndCard",
+   "props": {
+    "card": {
+     "kicker": "NEXT",
+     "title": "AND THEN IT RAINED",
+     "subline": "The rain came down.",
+     "reveal": [
+      0.05,
+      0.16
+     ],
+     "out": 5.8
+    }
+   }
+  }
+ ]
+}

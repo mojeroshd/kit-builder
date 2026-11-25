@@ -1,0 +1,28 @@
+{
+ "episode": "repro",
+ "fps": 30,
+ "shots": [
+  {
+   "shot_id": "S1",
+   "start": 0,
+   "end": 6,
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "one thousand",
+     "words": [
+      {
+       "text": "one",
+       "at": 0.0
+      },
+      {
+       "text": "thousand",
+       "at": 1.15
+      }
+     ],
+     "out": 5.8
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "episode": "repro",
+ "fps": 30,
+ "shots": [
+  {
+   "shot_id": "S1",
+   "start": 0,
+   "end": 6,
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "hello",
+     "words": [
+      {
+       "text": "hello",
+       "at": 0.4
+      }
+     ],
+     "out": 6.5
+    }
+   }
+  },
+  {
+   "shot_id": "S2",
+   "start": 6,
+   "end": 12,
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "goodbye later",
+     "words": [
+      {
+       "text": "goodbye",
+       "at": 0.0
+      },
+      {
+       "text": "later",
+       "at": 0.9
+      }
+     ],
+     "out": 5.8
+    }
+   }
+  }
+ ]
+}

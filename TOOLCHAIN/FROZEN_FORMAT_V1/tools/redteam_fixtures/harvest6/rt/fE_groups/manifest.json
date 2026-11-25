@@ -1,0 +1,169 @@
+{
+ "env": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "shots": [
+  {
+   "shot_id": "S1",
+   "template": "KineticStatement",
+   "elements": [
+    {
+     "id": "S1:credit",
+     "shot_id": "S1",
+     "kind": "credit",
+     "text": "Library of Congress",
+     "fontKey": "garamond400",
+     "fontSize": 26,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 33.93,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 63.36,
+      "y": 983.79,
+      "w": 269.82,
+      "h": 51.93
+     },
+     "frames": {
+      "from": 5,
+      "to": 117
+     }
+    },
+    {
+     "id": "S1:photo",
+     "shot_id": "S1",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 120
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.04,
+      "scaleTo": 1.2,
+      "txFrom": -1.2,
+      "txTo": 1.2
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.5
+     }
+    },
+    {
+     "id": "S1:statement-plate-0",
+     "shot_id": "S1",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 659.76,
+      "y": 446.14,
+      "w": 600.48,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 0,
+      "to": 117
+     }
+    },
+    {
+     "id": "S1:statement-0",
+     "shot_id": "S1",
+     "kind": "text",
+     "role": "statement",
+     "text": "THE BANK FAILED.",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 677.76,
+      "y": 458.14,
+      "w": 564.48,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 3,
+      "to": 117
+     },
+     "lines": [
+      "THE BANK FAILED."
+     ],
+     "align": "center",
+     "zone": "center",
+     "lineIndex": 0,
+     "wordTimes": [
+      {
+       "text": "THE",
+       "at": 0.1
+      },
+      {
+       "text": "BANK",
+       "at": 0.1
+      },
+      {
+       "text": "FAILED.",
+       "at": 0.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "shot_id": "S2",
+   "template": "QuoteCard",
+   "elements": [
+    {
+     "id": "S2:backdrop",
+     "shot_id": "S2",
+     "kind": "backdrop",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 120
+     },
+     "plate": false,
+     "file": "quote-bg-05-low-softglow.jpg"
+    },
+    {
+     "id": "S2:quote",
+     "shot_id": "S2",
+     "kind": "text",
+     "role": "quote",
+     "text": "IT IS WRITTEN",
+     "fontKey": "garamond400i",
+     "fontSize": 42,
+     "plate": false,
+     "bbox": {
+      "x": 807.41,
+      "y": 480.2,
+      "w": 305.17,
+      "h": 54.81
+     },
+     "frames": {
+      "from": 3,
+      "to": 117
+     }
+    }
+   ]
+  }
+ ]
+}

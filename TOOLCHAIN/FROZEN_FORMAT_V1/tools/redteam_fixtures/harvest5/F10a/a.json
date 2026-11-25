@@ -1,0 +1,14 @@
+{
+ "words": [
+  {
+   "word": "hello",
+   "start": 0.4,
+   "end": 0.7
+  },
+  {
+   "word": "world",
+   "start": 0.9,
+   "end": 1.2
+  }
+ ]
+}

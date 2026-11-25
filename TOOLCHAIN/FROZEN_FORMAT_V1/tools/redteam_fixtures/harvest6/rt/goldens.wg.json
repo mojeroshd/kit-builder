@@ -1,0 +1,63 @@
+{
+ "window_gates": {
+  "plate_lead": {
+   "status": "fail",
+   "limit_s": 0.3,
+   "checked_pairs": 12,
+   "worst": {
+    "shot_id": "G-NumberCard",
+    "plate": "G-NumberCard:value-plate",
+    "backed": "G-NumberCard:value-label",
+    "lead_s": 1.867,
+    "raw_lead_s": 2.033,
+    "limit_s": 0.3
+   },
+   "violations": [
+    {
+     "shot_id": "G-NumberCard",
+     "plate": "G-NumberCard:value-plate",
+     "backed": "G-NumberCard:value-label",
+     "lead_s": 1.867,
+     "raw_lead_s": 2.033,
+     "limit_s": 0.3,
+     "kind": "plate_lead",
+     "detail": "plate reaches full opacity 1.87s before G-NumberCard:value-label lands (raw lead 2.03s)"
+    }
+   ]
+  },
+  "text_hold": {
+   "status": "pass",
+   "checked": 26,
+   "min_margin_s": 0.2,
+   "skipped": [
+    {
+     "id": "G-QuoteCard:attribution",
+     "reason": "no {reveal, out} window recorded in the shotlist props for this text"
+    },
+    {
+     "id": "G-EndCard:kicker",
+     "reason": "no {reveal, out} window recorded in the shotlist props for this text"
+    }
+   ],
+   "violations": []
+  },
+  "band_draw": {
+   "status": "pass",
+   "checked": 5,
+   "min_draw_s": 1.4,
+   "violations": []
+  },
+  "count_window": {
+   "status": "pass",
+   "checked": 1,
+   "violations": []
+  },
+  "first_reveal": {
+   "status": "pass",
+   "limit_s": 0.5,
+   "checked_shots": 2,
+   "worst_offset_s": 0.4,
+   "violations": []
+  }
+ }
+}

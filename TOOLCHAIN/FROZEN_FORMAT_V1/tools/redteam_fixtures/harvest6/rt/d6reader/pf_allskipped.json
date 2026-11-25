@@ -1,0 +1,1 @@
+{"shotlist_sha256": "0000", "window_gates": {"text_hold": {"status": "pass", "checked": 0, "min_margin_s": null, "skipped": [{"id": "S2:quote", "reason": "no {reveal, out} window recorded in the shotlist props for this text"}], "violations": []}}}

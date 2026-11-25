@@ -1,0 +1,100 @@
+{
+ "window_gates": {
+  "plate_lead": {
+   "status": "pass",
+   "limit_s": 0.3,
+   "checked_pairs": 106,
+   "worst": {
+    "shot_id": "E9_01",
+    "plate": "E9_01:card-plate",
+    "backed": "E9_01:card-title",
+    "lead_s": 0.0,
+    "raw_lead_s": 0.167,
+    "limit_s": 0.3
+   },
+   "violations": []
+  },
+  "text_hold": {
+   "status": "pass",
+   "checked": 59,
+   "min_margin_s": 0.095,
+   "skipped": [
+    {
+     "id": "E9_16:value",
+     "reason": "anchored count \u2014 judged by count_window"
+    },
+    {
+     "id": "E9_18:value",
+     "reason": "anchored count \u2014 judged by count_window"
+    },
+    {
+     "id": "E9_19:value",
+     "reason": "anchored count \u2014 judged by count_window"
+    },
+    {
+     "id": "E9_26:value",
+     "reason": "anchored count \u2014 judged by count_window"
+    },
+    {
+     "id": "E9_28:value",
+     "reason": "anchored count \u2014 judged by count_window"
+    },
+    {
+     "id": "E9_29:value",
+     "reason": "anchored count \u2014 judged by count_window"
+    },
+    {
+     "id": "E9_30:value",
+     "reason": "anchored count \u2014 judged by count_window"
+    },
+    {
+     "id": "E9_35:value",
+     "reason": "anchored count \u2014 judged by count_window"
+    },
+    {
+     "id": "E9_38:value",
+     "reason": "anchored count \u2014 judged by count_window"
+    },
+    {
+     "id": "E9_39:value",
+     "reason": "anchored count \u2014 judged by count_window"
+    },
+    {
+     "id": "E9_43:value",
+     "reason": "anchored count \u2014 judged by count_window"
+    },
+    {
+     "id": "E9_46:value",
+     "reason": "anchored count \u2014 judged by count_window"
+    },
+    {
+     "id": "E9_48:value",
+     "reason": "anchored count \u2014 judged by count_window"
+    },
+    {
+     "id": "E9_51:kicker",
+     "reason": "no {reveal, out} window recorded in the shotlist props for this text"
+    }
+   ],
+   "violations": []
+  },
+  "band_draw": {
+   "status": "pass",
+   "checked": 2,
+   "min_draw_s": 6.7,
+   "violations": []
+  },
+  "count_window": {
+   "status": "pass",
+   "checked": 13,
+   "violations": []
+  },
+  "first_reveal": {
+   "status": "pass",
+   "limit_s": 0.5,
+   "checked_shots": 6,
+   "worst_offset_s": 0.3,
+   "violations": []
+  }
+ }
+}
