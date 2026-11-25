@@ -1,0 +1,111 @@
+{
+  "episode": "lab-v29-silver-thursday",
+  "schema": "timeledger.episode-state.v1",
+  "stage_rules": "stage-rules.v1",
+  "stages": {
+    "comparison": {
+      "artifact": "comparison.md",
+      "attestations": [
+        {
+          "rule": "M1",
+          "status": "done"
+        },
+        {
+          "rule": "M2",
+          "status": "done"
+        },
+        {
+          "rule": "M3",
+          "status": "done"
+        }
+      ],
+      "date": "2026-11-25",
+      "prev_digest": "2b0b056461e5b849f4239f77305bd9e808255466e9770cd81e54f29ec3f3c16a",
+      "recorded_by": "Agent (lab v2.9 build)",
+      "sealed_on": "2026-11-25T12:00:00+00:00",
+      "sha256": "6110d5939b4ca0c4626cf9d4b76f80d55b7b34df548e069e5e7b38d17c4306a7"
+    },
+    "text_lock": {
+      "artifact": "narration.md",
+      "attestations": [
+        {
+          "rule": "X1",
+          "status": "done"
+        },
+        {
+          "rule": "X2",
+          "status": "done"
+        },
+        {
+          "rule": "X3",
+          "status": "done"
+        },
+        {
+          "rule": "X4",
+          "status": "done"
+        },
+        {
+          "rule": "X5",
+          "status": "done"
+        },
+        {
+          "rule": "X6",
+          "status": "done"
+        }
+      ],
+      "date": "2026-11-25",
+      "evidence": {
+        "files": {
+          "claim_ledger": {
+            "artifact": "claim-ledger.csv",
+            "sha256": "027ba9dc5d0a76105d7422d95ece9542a9f54abafa859fcafb70d241b1754925"
+          },
+          "independent_review": {
+            "artifact": "review.md",
+            "sha256": "763b8e75c92bf1ffaddc6a50b5bd3624adc3fa6c99951688d1683ef570849cfe"
+          },
+          "proof_allowlist": {
+            "artifact": "proof-allowlist.txt",
+            "sha256": "f0df343c9774b0521a977ba05187a1bb14211fb070fc09416dd3e17525474f21"
+          },
+          "story_craft_sheet": {
+            "artifact": "self-check.md",
+            "sha256": "a5f6b55ce6be31ba80bdea6a7b26e3243a31f1775b9e2c17c113ff25a3692ca1"
+          }
+        },
+        "reviewer": "Independent re-reviewer (subagent, 2026-11-25); first review by a separate independent reviewer"
+      },
+      "prev_digest": "cbaede6b8e09afdc4c9ad91714fd229638e13ce7a63d602fb7897eb85d17889d",
+      "recorded_by": "Agent (lab v2.9 build)",
+      "sealed_on": "2026-11-25T12:00:00+00:00",
+      "sha256": "5685d1db52db3519f3309f861ebc44e9d47df6bc94c6be9f442727bb824eaf98"
+    },
+    "topic": {
+      "artifact": "research-brief.md",
+      "attestations": [
+        {
+          "rule": "T1",
+          "status": "done"
+        },
+        {
+          "rule": "T2",
+          "status": "done"
+        },
+        {
+          "rule": "T3",
+          "status": "done"
+        },
+        {
+          "rule": "T4",
+          "status": "done"
+        }
+      ],
+      "date": "2026-11-25",
+      "prev_digest": null,
+      "recorded_by": "Agent (lab v2.9 build)",
+      "sealed_on": "2026-11-25T12:00:00+00:00",
+      "sha256": "ce950e314dd01a9023a39cdd074c15a0ee5d3178339adbffefde53eab9ad588c"
+    }
+  },
+  "state_sha256": "9c3bb084139f44e40f549a16c0a2484b9af129c3eaa6e8aa58dc3d7fc132b780"
+}

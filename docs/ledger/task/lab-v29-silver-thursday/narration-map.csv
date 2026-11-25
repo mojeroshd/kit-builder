@@ -1,0 +1,47 @@
+sentence_id,section,beat_id,paragraph_id,sentence,claim_ids,binding,declared_rounding
+LAB_001,The Exhibit,B1,P1,"In October 1982, America's securities regulator published what it had found about a single family.",,FRAMING,
+LAB_002,The Exhibit,B1,P1,The family was the Hunts of Texas.,C02,CLAIM,
+LAB_003,The Exhibit,B1,P1,"The market was silver — and for six days, officials feared it might break the financial system.",C01,CLAIM,
+LAB_004,The Question,B2,P2,Whose silver was it?,,FRAMING,
+LAB_005,The Question,B2,P2,Who ended up with the money?,,FRAMING,
+LAB_006,The Question,B2,P2,And who was left holding the metal?,,FRAMING,
+LAB_007,The Rules,B3,P3,"A silver futures contract is a promise: five thousand ounces of silver, delivered at a set price on a set date.",C03,CLAIM,
+LAB_008,The Rules,B3,P3,You never pay the full price up front.,C04,CLAIM,
+LAB_009,The Rules,B3,P3,"You post a deposit, called margin, and the bet is settled in cash every single day.",C04,CLAIM,
+LAB_010,The Rules,B3,P3,"If the price rises, the gain is wired into your account that day.",C04,CLAIM,
+LAB_011,The Rules,B3,P3,"If it falls, you wire the loss.",C04,CLAIM,
+LAB_012,The Rules,B3,P3,"No exceptions, no extensions.",,FRAMING,
+LAB_013,The Machine,B4,P4,"The Hunt brothers had been buying silver since the early nineteen seventies, when an ounce cost about two dollars.",C05,CLAIM,"about two dollars <- 'about $2 per ounce' (early 1970s, report p. 32); first major bullion buys at $2.80-$3.10 (late 1973, report p. 31)"
+LAB_014,The Machine,B4,P4,"They bought the metal itself, in bars, and they bought futures on top of it, in New York and in Chicago.",C06,CLAIM,
+LAB_015,The Machine,B4,P4,"By New Year's Day, 1980, the position had grown from a hundred and twenty-three million ounces to a hundred and ninety-five million.",C06,CLAIM,a hundred and twenty-three million <- approximately 123 million ounces (report pp. 31-32)
+LAB_016,The Machine,B4,P4,"One hundred and ninety-five million ounces, against total reported silver stocks in the United States of about three hundred and forty million.",C06;C08,CLAIM,"about three hundred and forty million <- 339.6 million ounces (Handy & Harman 1979 review, report p. 4)"
+LAB_017,The Machine,B4,P4,"Their futures alone came to 19,350 contracts — 96.8 million ounces.",C09,CLAIM,"19,350 contracts / 96.8 million ounces <- approximately 19,350 contracts, or approximately 96.8 million ounces (report p. 32)"
+LAB_018,The Machine,B4,P4,"Every one-dollar rise in the price paid the Hunts about $96.8 million, in cash, the same day.",C09,CLAIM,about $96.8 million <- approximately $96.8 million (report p. 32)
+LAB_019,The Warning,B5,P5,Here is what nobody could see.,,FRAMING,
+LAB_020,The Warning,B5,P5,"Six big brokerages carried pieces of this position, and not one of them knew how big the whole thing was.",C10;C26,CLAIM,
+LAB_021,The Warning,B5,P5,"Their main broker, Bache, told the public this.",C11,CLAIM,
+LAB_022,The Warning,B5,P5,What Bache did not say: its own public documents gave no hint of how precarious the firm's position had become.,C12,CLAIM,
+LAB_023,The Break,B6,P6,"On Monday, January twenty-first, the exchange changed the rules.",C13,CLAIM,
+LAB_024,The Break,B6,P6,Liquidation only.,C13,CLAIM,
+LAB_025,The Break,B6,P6,The door swung one way.,,FRAMING,
+LAB_026,The Break,B6,P6,"They could still sell, but they couldn't buy.",,FRAMING,
+LAB_027,The Break,B6,P6,"In January, the price had touched fifty dollars an ounce.",C14,CLAIM,"fifty dollars <- $50.00 historical high, 17 Jan 1980 (report p. 32)"
+LAB_028,The Break,B6,P6,"By the tenth of March it was under thirty, and falling.",C14,CLAIM,under thirty <- $29.75 on 10 Mar 1980 (report p. 35)
+LAB_029,The Break,B6,P6,"Out of cash, the brothers offered silver instead.",C15,CLAIM,
+LAB_030,The Break,B6,P6,"A week later, on the night of March twenty-sixth, at the Drake Hotel in New York, Herbert Hunt told his brokers there was no more cash or collateral.",C16,CLAIM,
+LAB_031,The Break,B6,P6,The next day was Silver Thursday.,C17,CLAIM,
+LAB_032,The Break,B6,P6,Silver closed at ten dollars and eighty cents an ounce.,C17,CLAIM,
+LAB_033,The Ledger,B7,P7,"So who was paid, who profited, and who bore the cost?",,FRAMING,
+LAB_034,The Ledger,B7,P7,The brokers were kept whole.,C18,CLAIM,
+LAB_035,The Ledger,B7,P7,"The position was unwound, not defaulted.",C18,CLAIM,
+LAB_036,The Ledger,B7,P7,The risk moved to the banks.,C18,CLAIM,
+LAB_037,The Ledger,B7,P7,Who profited? Nobody.,C18;C19,CLAIM,
+LAB_038,The Ledger,B7,P7,"A group of banks lent the family one point one billion dollars, through the family's own oil company, Placid Oil, and the debt was rolled into that loan.",C18,CLAIM,
+LAB_039,The Ledger,B7,P7,"One more debt, seven hundred and two million dollars owed to the Engelhard company, was settled with oil licences under the Arctic Ocean, and silver Engelhard already held.",C19,CLAIM,
+LAB_040,The Ledger,B7,P7,The family kept its oil.,C18,CLAIM,
+LAB_041,The Echo,B8,P8,"Eight years later, a federal jury found the brothers liable for conspiring to corner the market.",C20,CLAIM,
+LAB_042,The Echo,B8,P8,Within months they were in bankruptcy court.,C21,CLAIM,
+LAB_043,The Echo,B8,P8,"Within a year, they were barred from trading commodities at all.",C21,CLAIM,
+LAB_044,The Echo,B8,P8,The regulators went back and rewrote the rulebook.,C25,CLAIM,
+LAB_045,The Echo,B8,P8,The question the six days left behind was never about silver.,,FRAMING,
+LAB_046,The Echo,B8,P8,"It was about whose money backs a market, and who pays when it fails.",,FRAMING,
