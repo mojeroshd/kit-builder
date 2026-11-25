@@ -261,6 +261,12 @@ TTS_JOURNAL_FROM = GOVERNANCE_CUTOFF
 # Text-lock entries dated on or after this date must bind their
 # evidence files (review sheet + claim ledger) by hash.
 EVIDENCE_FROM = '2026-11-23'
+# Text-lock entries dated on or after this date are machine-
+# proofed at record/verify (v2.9, item 17): the A4 proof
+# (tools/proof_narration.py) runs on the bound narration.
+# Earlier entries verify exactly as before — sealed
+# narrations were never proofed and are not retro-failed.
+PROOF_FROM = '2026-11-26'
 # The cold-review gate applies to scene_sample / full_render
 # entries dated on or after this date (owner decision, 2026-11-22);
 # earlier entries verify exactly as before.
@@ -2251,6 +2257,63 @@ def _quote_errors(base, entry):
             for q in missing]
 
 
+def _proof_errors(base, entry):
+    """Rule A4's mechanical half (v2.9, item 17; audit-3 #12).
+
+    The text_lock X-rules are attestations, and before v2.9
+    NOTHING in the seal path ever ran the proofing tool —
+    proof_narration.py existed but was invoked by no gate.
+    For entries dated on/after PROOF_FROM, the bound
+    narration is proofed here at record and verify time: US
+    spelling (British map + the vendored dictionary), doubled
+    words, and the grammar-slip classes. The episode's
+    allowlist — proper nouns and terms the proof would flag —
+    is episode data: an evidence file named 'proof_allowlist'
+    in the entry's evidence binding (hash-bound like every
+    evidence file), JSON list or one word per line.
+    """
+    entry_date = _applicability_date(entry)
+    if entry_date is None \
+            or entry_date < _parse_date(PROOF_FROM):
+        return []
+    rel = entry.get('artifact')
+    if not isinstance(rel, str) or not rel.endswith('.md'):
+        return []
+    try:
+        narration = _artifact_path(base, rel).read_text(
+            encoding='utf-8')
+    except (OSError, ValueError):
+        return []
+    allow = set()
+    evidence = entry.get('evidence')
+    files = evidence.get('files') if isinstance(evidence, dict) \
+        else None
+    spec = files.get('proof_allowlist') \
+        if isinstance(files, dict) else None
+    if isinstance(spec, dict) \
+            and isinstance(spec.get('artifact'), str):
+        try:
+            raw = _artifact_path(base, spec['artifact']).read_text(
+                encoding='utf-8')
+            try:
+                allow = {str(x).lower() for x in json.loads(raw)}
+            except ValueError:
+                allow = {ln.strip().lower()
+                         for ln in raw.splitlines() if ln.strip()}
+        except (OSError, ValueError):
+            pass  # the binding itself is _evidence_errors' call
+    import importlib.util
+    tool = Path(__file__).resolve().parents[3] \
+        / 'FROZEN_FORMAT_V1' / 'tools' / 'proof_narration.py'
+    spec_m = importlib.util.spec_from_file_location(
+        'proof_narration', tool)
+    module = importlib.util.module_from_spec(spec_m)
+    spec_m.loader.exec_module(module)
+    violations, _notes = module.proof(narration, allow)
+    return ["stage 'text_lock' narration fails the A4 proof: "
+            + v for v in violations]
+
+
 def _byte_source_errors(base, stage, entry):
     """Byte-source verification boundary (R5-#5).
 
@@ -2365,6 +2428,7 @@ def verify_stage(path, stage):
     errors.extend(_evidence_errors(base, stage, entry))
     if stage == 'text_lock':
         errors.extend(_quote_errors(base, entry))
+        errors.extend(_proof_errors(base, entry))
     if errors:
         raise ValueError(
             "Stage rules: stage '" + stage + "' violates hard rules: " +

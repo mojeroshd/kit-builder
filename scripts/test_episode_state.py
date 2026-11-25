@@ -1719,6 +1719,44 @@ class X5Repair(EpisodeStateFixture):
                          'text_lock')
 
 
+class A4ProofWiring(EpisodeStateFixture):
+    """Item 17 (v2.9; audit-3 #12): the A4 proof runs in the
+    seal path for text_lock entries dated on/after
+    PROOF_FROM; earlier entries verify exactly as before."""
+
+    def packet(self, narration, date='2026-11-27', allow=None):
+        import json as _json
+        (self.dir / 'narration.md').write_text(narration,
+                                              encoding='utf-8')
+        entry = {'artifact': 'narration.md', 'date': date}
+        if allow is not None:
+            (self.dir / 'allow.json').write_text(
+                _json.dumps(allow), encoding='utf-8')
+            entry['evidence'] = {'reviewer': 'test', 'files': {
+                'proof_allowlist': {'artifact': 'allow.json',
+                                    'sha256': 'x'}}}
+        return entry
+
+    def test_typo_fails_a_current_text_lock(self):
+        entry = self.packet('The bank recieved the gold.\n')
+        errs = E._proof_errors(self.dir, entry)
+        self.assertTrue(any('recieved' in e for e in errs), errs)
+
+    def test_clean_narration_passes(self):
+        entry = self.packet('The bank received the gold.\n')
+        self.assertEqual(E._proof_errors(self.dir, entry), [])
+
+    def test_allowlist_carries_proper_nouns(self):
+        entry = self.packet('Duer held the gold.\n',
+                            allow=['duer'])
+        self.assertEqual(E._proof_errors(self.dir, entry), [])
+
+    def test_pre_cutoff_entry_is_not_retro_proofed(self):
+        entry = self.packet('The bank recieved the gold.\n',
+                            date='2026-11-25')
+        self.assertEqual(E._proof_errors(self.dir, entry), [])
+
+
 class TtsJournalBinding(EpisodeStateFixture):
     """V1 evidence binding (R3-(c)/R4-G/R5-#1+#2): a governed
     voice entry's counts stand on the TTS journal's contents."""
