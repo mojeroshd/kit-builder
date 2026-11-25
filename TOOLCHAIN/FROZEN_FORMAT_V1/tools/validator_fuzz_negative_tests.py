@@ -160,6 +160,28 @@ def main() -> int:
            "PASSes the validator",
            r.returncode == 0, (r.stdout + r.stderr)[-300:])
 
+    # ---- G7: the E8_47 retro-break stays fail-closed --------
+    # The unmutated sealed E8 shot cannot rebuild its manifest
+    # under the corrected (v2.5+) metrics: E8_47's long credit
+    # re-measures +31.6 px wider, the credit-avoidance caption
+    # zone shrinks 276 -> 213 px, and the caption no longer
+    # fits at the 24 px floor. Root cause is the metrics
+    # correction itself (the zone formula and the fit check
+    # are byte-identical at the v2.2 bump); the resolution is
+    # to KEEP failing closed — no legacy tolerance. This pins
+    # that verdict so it cannot be loosened silently.
+    with tempfile.TemporaryDirectory() as td:
+        out = Path(td) / "man.json"
+        r = run(["node", BUILDER,
+                 FIX / "width_baseline.shotlist.json", out])
+        expect("G7 width_baseline: builder still FAILs "
+               "fail-closed on E8_47's caption fit (no legacy "
+               "tolerance)",
+               r.returncode != 0
+               and "does not fit" in (r.stdout + r.stderr)
+               and "ALL THREE ISSUES" in (r.stdout + r.stderr),
+               (r.stdout + r.stderr)[-300:])
+
     print("VALIDATOR FUZZ TESTS: "
           + ("PASS" if fails == 0 else f"{fails} FAILURES"))
     return 1 if fails else 0
