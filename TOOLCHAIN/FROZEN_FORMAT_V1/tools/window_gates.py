@@ -62,7 +62,15 @@ Gates (all times shot-relative seconds):
     NumberCard values are judged by count_window, not here.
     Elements with no recorded window are listed as skipped,
     never silently passed. The gate reports the minimum margin
-    over the D6-class elements.
+    over the D6-class elements. WINDOW BINDING (v2.6, red-team
+    A3): an element binds to its window by prop identity (the
+    role/id names layout derives from the prop), never by text
+    string alone; duplicate text on two props binds each element
+    to its own prop's window, and when identity cannot be
+    established the element is judged against the STRICTEST
+    (shortest-hold) matching window — the v2.5 first-text-match
+    binding credited a short-hold element with another prop's
+    long window and passed a real D6 violation.
 
   band_draw — every DocPage highlight band (manifest element
     kind "band", its recorded draw {from, to}; a shotlist
@@ -115,29 +123,92 @@ def word_count(text):
     return len((text or "").split())
 
 
-def _walk_props(o):
+def _walk_props(o, path=()):
     if isinstance(o, dict):
-        yield o
-        for v in o.values():
-            yield from _walk_props(v)
+        yield path, o
+        for k, v in o.items():
+            yield from _walk_props(v, path + (k,))
     elif isinstance(o, list):
         for v in o:
-            yield from _walk_props(v)
+            yield from _walk_props(v, path)
+
+
+def _window_claims(path, key):
+    """The manifest element names (roles / id suffixes) a shotlist
+    prop window may own, derived from where layout builds the
+    element from the prop (src/layout.mjs textWindow call sites):
+    a text-holder prop (props.caption {text,...}) yields the
+    holder's own role, with the chart forms for title/caption and
+    the NumberCard form for label; a container prop (props.card
+    {title, subline, reveal, out}) yields <container>-<key>, plus
+    the bare container for the title (the card/endcard window)."""
+    holder = path[-1] if path else ""
+    if key == "text":
+        claims = {holder}
+        if holder == "title":
+            claims.add("chart-title")
+        elif holder == "caption":
+            claims.add("chart-caption")
+        elif holder == "label":
+            claims.add("value-label")
+        return claims
+    claims = {f"{holder}-{key}"}
+    if key == "title":
+        claims.add(holder)
+    return claims
 
 
 def _prop_windows(shot):
-    """[{texts: [...], reveal: [rs, re], out: s}] from shotlist props."""
+    """[{texts, entries, reveal, out}] from shotlist props.
+
+    entries: [(key, text, claims)] — one per text the window
+    carries, with the element names that text's prop may own
+    (v2.6 red-team A3: gate_text_hold binds manifest elements to
+    windows by this identity, never by text string alone)."""
     out = []
-    for d in _walk_props(shot.get("props") or {}):
+    for path, d in _walk_props(shot.get("props") or {}):
         rev = d.get("reveal")
         if (isinstance(rev, list) and len(rev) == 2
                 and isinstance(d.get("out"), (int, float))):
-            texts = [d[k] for k in TEXT_KEYS
-                     if isinstance(d.get(k), str) and d[k].strip()]
-            if texts:
-                out.append({"texts": texts, "reveal": rev,
+            entries = [(k, d[k], _window_claims(path, k))
+                       for k in TEXT_KEYS
+                       if isinstance(d.get(k), str) and d[k].strip()]
+            if entries:
+                out.append({"texts": [t for _k, t, _c in entries],
+                            "entries": entries, "reveal": rev,
                             "out": float(d["out"])})
     return out
+
+
+def _bind_window(windows, element):
+    """The shotlist window a manifest text element is judged
+    against (v2.6 red-team A3).
+
+    Candidates are the windows carrying the element's text. One
+    candidate binds directly. With several (duplicate text in one
+    shot — a repeated year, figure or short label on two props),
+    the element binds by IDENTITY: the window whose prop claims
+    the element's role / id suffix. When identity cannot be
+    established, the element is judged against the STRICTEST
+    (shortest-hold) candidate — the v2.5 form took the FIRST
+    text match, so a short-hold element was silently credited
+    with a longer window's hold and its D6 violation never
+    evaluated."""
+    text = element.get("text")
+    cands = [w for w in windows if text in w["texts"]]
+    if not cands:
+        return None
+    if len(cands) == 1:
+        return cands[0]
+    names = {element.get("role"),
+             (element.get("id") or "").split(":", 1)[-1]}
+    names.discard(None)
+    claimed = [w for w in cands
+               if any(text == t and claims & names
+                      for _k, t, claims in w["entries"])]
+    if len(claimed) == 1:
+        return claimed[0]
+    return min(cands, key=lambda w: w["out"] - w["reveal"][1])
 
 
 def _shot_duration(shotlist_shot, manifest_shot, fps):
@@ -242,8 +313,7 @@ def gate_text_hold(mshots, sshots, limits, fps):
                 skipped.append({"id": e["id"], "reason":
                                 "anchored count — judged by count_window"})
                 continue
-            win = next((w for w in windows if e.get("text") in w["texts"]),
-                       None)
+            win = _bind_window(windows, e)
             if win is None:
                 skipped.append({"id": e["id"], "reason":
                                 "no {reveal, out} window recorded in the "
