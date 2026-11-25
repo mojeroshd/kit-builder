@@ -579,6 +579,84 @@ def words(text: str) -> int:
     return sum(1 for t in text.split() if any(c.isalnum() for c in t))
 
 
+# ---- value <-> valueText binding (v2.6, red-team G3) ---------
+# A faithful Python port of src/format.mjs's parseDeclaredText /
+# countDecimals / formatCountValue / valueTextConsistent — the
+# builder's binding (layout.mjs assertValueText): wherever a
+# datum declares BOTH a numeric value and a display text, the
+# shared formatter must reproduce the text's numeric core from
+# the value at the text's own decimals and a power-of-1000
+# scale. The validator used to lack the check entirely, so a
+# chart could declare value 2.7 and draw "$2.8M" through a
+# validator PASS. (Port note: Python's format() rounds
+# half-to-even where JS toLocaleString rounds half-up — the
+# two can differ only when the scaled value is an exact .5 at
+# the declared decimals, a shape chart data does not carry;
+# E8/E9's full chart corpora pass this port unchanged.)
+_DECLARED_RE = _re.compile(r"^(\D*)([-\d,]+(?:\.\d+)?)(.*)$",
+                           _re.DOTALL)
+
+
+def parse_declared_text(text):
+    m = _DECLARED_RE.match(str(text))
+    if not m:
+        return None
+    return m.group(1), m.group(2), m.group(3)
+
+
+def _format_count(value: float, decimals: int) -> str:
+    return f"{value:,.{decimals}f}"
+
+
+def value_text_consistent(value, text) -> bool:
+    if not isinstance(value, (int, float)) \
+            or isinstance(value, bool):
+        return False
+    p = parse_declared_text(text)
+    if p is None:
+        return False
+    prefix, numeric, _suffix = p
+    dm = _re.search(r"\.(\d+)", numeric)
+    decimals = len(dm.group(1)) if dm else 0
+    if value < 0 and "-" not in prefix \
+            and not numeric.startswith("-"):
+        return False
+    return any(
+        _format_count(abs(value) * 10 ** e, decimals) == numeric
+        for e in (0, 3, 6, 9, 12, -3, -6, -9, -12))
+
+
+def check_value_text_binding(v, shot_id, props):
+    """Walk the shot's props; every dict carrying a numeric
+    value with a valueText (or a before/after pair with its
+    Text) must satisfy the formatter binding — the same shapes
+    layout.mjs asserts, found by structure rather than by
+    re-enumerating every template's data layout here."""
+    def walk(node, path):
+        if isinstance(node, dict):
+            for num_key, txt_key in (("value", "valueText"),
+                                     ("before", "beforeText"),
+                                     ("after", "afterText")):
+                num, txt = node.get(num_key), node.get(txt_key)
+                if isinstance(num, (int, float)) \
+                        and not isinstance(num, bool) \
+                        and isinstance(txt, str) \
+                        and not value_text_consistent(num, txt):
+                    v.add(
+                        f"{shot_id}: {path}{txt_key} {txt!r} does "
+                        f"not render its value {num} — the shared "
+                        f"formatter (src/format.mjs) cannot "
+                        f"reproduce the declared text from the "
+                        f"value (value↔valueText binding)")
+            for k, val in node.items():
+                walk(val, f"{path}{k}.")
+        elif isinstance(node, list):
+            for i, val in enumerate(node):
+                walk(val, f"{path}[{i}].")
+
+    walk(props, "")
+
+
 class Violations:
     def __init__(self):
         self.items = []
@@ -883,6 +961,9 @@ def main() -> int:
         # Root-fix build (2026-11-23), Stage A(b): every rendered
         # string is deny-listed before any render.
         check_rendered_strings(v, sid, props)
+        # v2.6 (red-team G3): the value<->valueText formatter
+        # binding, checked here as the builder checks it.
+        check_value_text_binding(v, sid, props)
         L = lim_t[tpl]
         cam = props.get("camera")
         if cam:
@@ -1009,13 +1090,26 @@ def main() -> int:
             check_path_points(v, sid, props, contracts)
             label = props.get("label")
             if label:
-                if len(label.get("text", "")) > L["label_max_chars"]:
+                if isinstance(label.get("text"), str) and len(label["text"]) > L["label_max_chars"]:
                     v.add(f"{sid}: map label over {L['label_max_chars']} chars")
                 check_window(v, sid, "label", label, dur, lim_g)
         elif tpl == "NumberCard":
             val = props.get("value") or {}
-            if len(val.get("text", "")) > L["value_max_chars"]:
+            if isinstance(val.get("text"), str) and len(val["text"]) > L["value_max_chars"]:
                 v.add(f"{sid}: value over {L['value_max_chars']} chars")
+            # G1/G4 (v2.6): the builder requires the value's
+            # text (textWindow 'value'), and a counting value's
+            # text must carry a number to count to — a
+            # numberless "no number" passed here and died in
+            # the builder.
+            if not isinstance(val.get("text"), str) \
+                    or not val.get("text", "").strip():
+                v.add(f"{sid}: value missing text")
+            elif (val.get("anchors") or val.get("count")) \
+                    and parse_declared_text(val["text"]) is None:
+                v.add(f"{sid}: counting value text "
+                      f"{val['text']!r} carries no number to "
+                      f"count to")
             gates = limits.get("gates") or {}
             if val.get("steps"):
                 v.add(f"{sid}: value.steps was removed in format v1.2 — stepped values read as a "
