@@ -1331,7 +1331,7 @@ def _d6_machine_errors(entry, base=None):
                 'verdict cannot be read (docs/STAGE_RULES.md, D6)']
     hold = gates['text_hold']
     errors = []
-    if hold.get('status') != 'PASS':
+    if str(hold.get('status')).upper() != 'PASS':
         errors.append(
             "stage 'scene_sample' D6: the preflight text_hold gate "
             'reports ' + str(hold.get('status')) +

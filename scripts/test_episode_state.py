@@ -1341,11 +1341,11 @@ class D6Machine(EpisodeStateFixture):
         import hashlib, json
         if gates_marker == 'pass':
             data = {'window_gates': {'text_hold': {
-                'status': 'PASS', 'min_margin_s': 0.42,
+                'status': 'pass', 'min_margin_s': 0.42,
                 'violations': []}}}
         elif gates_marker == 'fail':
             data = {'window_gates': {'text_hold': {
-                'status': 'FAIL', 'min_margin_s': -0.3,
+                'status': 'fail', 'min_margin_s': -0.3,
                 'violations': ['E9_01 hold 0.9s < 1.2s']}}}
         else:
             data = {'tool': 'still_preflight.py'}
@@ -1413,7 +1413,7 @@ class D6Machine(EpisodeStateFixture):
     def test_governed_preflight_fail_blocks(self):
         e = self.entry(preflight=self.write_preflight('fail'))
         errs = self.errors(e)
-        self.assertTrue(any('text_hold gate reports FAIL' in x
+        self.assertTrue(any('text_hold gate reports fail' in x
                             for x in errs), errs)
 
     def test_governed_d6_attestation_line_rejected(self):
