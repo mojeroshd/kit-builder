@@ -6,6 +6,8 @@ blocked-when-missing / blocked-when-changed / passes-when-valid,
 and the live wiring at Text Lock (script_locks.text_lock) and at
 the final package step (scripts/publication_step.py).
 """
+import hashlib
+import json
 import os
 import subprocess
 import sys
@@ -173,6 +175,62 @@ class VoiceWiring(unittest.TestCase):
     def test_audioflow_run_enforces_voice_gate(self):
         source = (NATIVE / 'audioflow/workflow.py').read_text()
         self.assertIn("enforce_near([project['root']],'voice')", source)
+
+
+class TtsJournalCli(EpisodeStateFixture):
+    """v2.10 (lab F-VOICE-1): the CLI wrapper gains
+    --tts-journal. A governed voice entry must bind
+    checks.tts_journal {artifact, sha256}; before this flag
+    the wrapper could not set it, so the documented CLI
+    path could not seal a voice stage at all (the lab
+    sealed through the core API instead)."""
+
+    def _setup_through_text_lock(self):
+        self.record_all()
+        E.record_stage(self.state, 'text_lock', 'lock.json',
+                       'test', '2026-11-19',
+                       attestations=attest('text_lock'))
+        (self.dir / 'voice.mp3').write_bytes(b'voice-bytes')
+        journal = (self.dir / 'tts-journal.jsonl')
+        journal.write_text(
+            json.dumps({'part': 1, 'take': 'main',
+                        'status': 'OK'}) + '\n'
+            + json.dumps({'part': 2, 'take': 'main',
+                          'status': 'OK'}) + '\n')
+        att = self.dir / 'voice-attestations.json'
+        att.write_text(json.dumps(attest('voice')))
+        return journal, att
+
+    def _run_cli(self, *extra):
+        return subprocess.run(
+            [sys.executable, '-B',
+             str(ROOT / 'scripts/episode_state.py'),
+             'record', str(self.state), 'voice', 'voice.mp3',
+             '--by', 'test', '--date', '2026-11-25',
+             '--synthesis-requests', '2',
+             '--repair-requests', '0', *extra],
+            capture_output=True, text=True, cwd=self.dir)
+
+    def test_cli_binds_tts_journal_and_seals(self):
+        journal, att = self._setup_through_text_lock()
+        r = self._run_cli('--tts-journal', 'tts-journal.jsonl',
+                          '--attestations', str(att))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        entry = E.load(self.state)['stages']['voice']
+        self.assertEqual(
+            entry['checks']['tts_journal'],
+            {'artifact': 'tts-journal.jsonl',
+             'sha256': hashlib.sha256(
+                 journal.read_bytes()).hexdigest()})
+        self.assertEqual(
+            E.stage_rule_errors(E.load(self.state), 'voice'),
+            [])
+
+    def test_cli_without_tts_journal_cannot_seal_voice(self):
+        _journal, att = self._setup_through_text_lock()
+        r = self._run_cli('--attestations', str(att))
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn('tts_journal', r.stderr + r.stdout)
 
 
 class PublicationWiring(EpisodeStateFixture):

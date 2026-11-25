@@ -4,6 +4,7 @@
 Usage:
   episode_state.py record STATE STAGE ARTIFACT --by WHO [--date YYYY-MM-DD]
       [--synthesis-requests N] [--repair-requests N] [--repair-log REF]
+      [--tts-journal FILE]
       [--attestations FILE] [--cold-review FILE] [--stills-review FILE]
       [--byte-source FILE] [--evidence FILE] [--preflight FILE]
       [--backfill-register ROW]
@@ -24,7 +25,14 @@ requires --attestations, a JSON file holding one
 (status "done", or "na" with a "reason", or "waived" with a
 "waiver" naming a row of the exceptions register,
 docs/exceptions-register.json — owner and expiry mandatory
-there). A scene_sample or full_render stage dated on or after
+there). --tts-journal takes the TTS adapter's machine-written
+journal file: the voice entry binds it as checks.tts_journal
+{artifact, sha256} (the path is stored as given and resolved
+relative to the record, like --preflight's binding), and the
+gate validates the journal's contents against the recorded
+counts (V1; the lab's F-VOICE-1: without this flag the
+documented CLI path could not seal a voice stage at all).
+A scene_sample or full_render stage dated on or after
 2026-11-22 additionally requires --cold-review, a JSON file
 holding the entry's cold_review record {file_sha256, routes,
 triage_ref} (owner decision, 2026-11-22; rules D13/F7); the
@@ -52,6 +60,7 @@ more than 24 hours before the first seal; شورا decision,
 the stage-rules marker are grandfathered and record as before.
 """
 import argparse
+import hashlib
 import json
 import sys
 from datetime import date
@@ -74,6 +83,7 @@ def main(argv=None):
     r.add_argument('--synthesis-requests', type=int)
     r.add_argument('--repair-requests', type=int)
     r.add_argument('--repair-log')
+    r.add_argument('--tts-journal')
     r.add_argument('--attestations')
     r.add_argument('--cold-review')
     r.add_argument('--stills-review')
@@ -112,6 +122,11 @@ def main(argv=None):
                 provided['repair_requests'] = a.repair_requests
             if a.repair_log is not None:
                 provided['repair_log'] = a.repair_log
+            if a.tts_journal is not None:
+                provided['tts_journal'] = {
+                    'artifact': a.tts_journal,
+                    'sha256': hashlib.sha256(
+                        Path(a.tts_journal).read_bytes()).hexdigest()}
             checks = provided or None
             attestations = None
             if a.attestations is not None:
