@@ -112,6 +112,9 @@ import json
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import word_sync_audit as _wsa  # v2.7 A3: shared norm/expansion
+
 ASSET_REQUIRED = {"PhotoFull", "PhotoCard", "DocPage", "MapShot", "NumberCard", "KineticStatement",
                   "MoneyFlow", "BarChart", "LineChart", "WaterfallChart", "SlopeChart",
                   "AreaCompare", "ShareDonut", "TimeBreakdown", "UnitGrid", "TimelineChart"}
@@ -724,6 +727,314 @@ def check_chart_window(v: Violations, shot_id: str, chart, duration: float, limi
         v.add(f"{shot_id}: completed chart rests {out - re_:.2f}s < static-first minimum {sf}s")
 
 
+# ------------------------------------------------------------------
+# v2.7 Group A3 — build-time text fidelity gate (owner directive
+# 2026-11-25: spelling/grammar/text-fidelity errors are caught at
+# SHOTLIST BUILD, on data, before a single frame renders — E9's
+# were caught after renders). Every statement (words/groups mode)
+# and every QuoteCard quote is aligned token-by-token against the
+# shot's LOCKED cue texts. Word order and spelling come from the
+# word-sync norm/expansion machinery (shared with the audit);
+# CASE and PUNCTUATION are compared on the surface, because the
+# case-insensitive subsequence audit is exactly the hole E9's
+# drifts escaped through (E9_23's lowercase book title on a
+# QuoteCard; E9_31b's ASR title-cased job description; the
+# dangling commas on E9_07/E9_31b's final tokens). Designed
+# re-punctuation (a narration colon rendered as a full stop) is
+# ADJUDICATED DATA, never a silent exception class: each surface
+# difference must be covered by an adjudication entry naming the
+# token index and both surface forms — in the shot's
+# props.fidelity_adjudications or in the --fidelity-adjudications
+# file (the route back-tests use against sealed data).
+# ------------------------------------------------------------------
+
+_EDGE_MARKS = "\"'“”‘’()[]"
+_SENTENCE_MARKS = ".;:!?"
+
+
+def _surface_core(tok: str) -> str:
+    """The token's letter core: edge marks and terminal
+    punctuation removed, typographic apostrophes folded."""
+    t = tok.strip(_EDGE_MARKS).replace("’", "'")
+    while t and t[-1] in ".,;:!?":
+        t = t[:-1]
+    return t.rstrip(_EDGE_MARKS)
+
+
+def _tail_marks(tok: str) -> str:
+    t = tok.rstrip(_EDGE_MARKS)
+    out = []
+    while t and t[-1] in ".,;:!?":
+        out.append(t[-1])
+        t = t[:-1]
+    return "".join(reversed(out))
+
+
+_NUMWORDS = set().union(*(_wsa.num_words(n) for n in range(1000))) | {
+    "hundred", "thousand", "million", "billion"}
+_CURRENCY_UNITS = ("dollars", "pounds", "euros", "cents")
+
+
+def _strip_num_and(forms):
+    """Drop 'and' where it sits between number words — the
+    narration writes 'seven hundred and thirty' where the
+    digit expansion says 'seven hundred thirty'."""
+    out = []
+    for i, f in enumerate(forms):
+        if f == "and" and out and out[-1] in _NUMWORDS \
+                and i + 1 < len(forms) and forms[i + 1] in _NUMWORDS:
+            continue
+        out.append(f)
+    return out
+
+
+def _variants(tok: str):
+    """All spoken-form variants of a token: the audit's own
+    expansions, the hyphen-split expansion ('forty-four' ->
+    [forty, four]), ordinal forms for digit tokens ('13' also
+    speaks 'thirteenth'), and the money reading of a currency
+    decimal ('$42.22' -> 'forty two dollars and twenty two
+    cents', the form the narration actually speaks)."""
+    out = list(_wsa.expand_variants(tok))
+    core = tok.strip(_EDGE_MARKS).rstrip(".,;:!?")
+    if "-" in core:
+        parts = core.split("-")
+        cat = [f for p in parts for f in _wsa.expand_variants(p)[0]]
+        if cat not in out:
+            out.append(cat)
+    if core.isdigit():
+        for of in _wsa._ordinal_forms(int(core)):
+            if [of] not in out:
+                out.append([of])
+    m = _re.match(r"^([$£€])(\d+)\.(\d{2})$", core)
+    if m:
+        unit = {"$": "dollars", "£": "pounds", "€": "euros"}[m.group(1)]
+        money = (_wsa.num_words(int(m.group(2))) + [unit, "and"]
+                 + _wsa.num_words(int(m.group(3))) + ["cents"])
+        if money not in out:
+            out.append(money)
+    return out
+
+
+def _canon(tok: str):
+    """The canonical spoken form of a token for concatenation:
+    the hyphen-split expansion when hyphenated ('forty-two' ->
+    [forty, two]), else the audit's first variant."""
+    core = tok.strip(_EDGE_MARKS).rstrip(".,;:!?")
+    if "-" in core:
+        return [f for p in core.split("-")
+                for f in _wsa.expand_variants(p)[0]]
+    return _wsa.expand_variants(tok)[0]
+
+
+def _align_tokens(shown_toks, locked_toks):
+    """Align two token lists by spoken-form equality, using
+    word_sync_audit's variant expansion (digits ↔ number words,
+    ordinals, abbreviations, hyphenated numbers). A shown token
+    may correspond to several locked tokens and vice versa when
+    a number is rendered in the other form ('$42.22' ↔ 'forty-
+    two dollars and twenty-two cents'). Returns a list of
+    groups (shown_indices, locked_indices), or None."""
+    s_var = [_variants(t) for t in shown_toks]
+    l_var = [_variants(t) for t in locked_toks]
+    from functools import lru_cache
+
+    @lru_cache(maxsize=None)
+    def rec(i, j):
+        if i == len(shown_toks) and j == len(locked_toks):
+            return ()
+        if i < len(shown_toks) and j < len(locked_toks):
+            for sv in s_var[i]:
+                for lv in l_var[j]:
+                    if sv == lv:
+                        r = rec(i + 1, j + 1)
+                        if r is not None:
+                            return (((i,), (j,)),) + r
+            for k in range(2, 7):
+                if j + k <= len(locked_toks):
+                    cat = [f for t in locked_toks[j:j + k]
+                           for f in _canon(t)]
+                    # Numeric concatenations compare with the
+                    # numeric 'and' stripped, and a currency
+                    # amount may absorb a following unit word
+                    # ('$35' ↔ 'thirty-five dollars').
+                    cats = {tuple(cat), tuple(_strip_num_and(cat))}
+                    if cat and cat[-1] in _CURRENCY_UNITS:
+                        cats.add(tuple(cat[:-1]))
+                    if any(tuple(sv) in cats
+                           or tuple(_strip_num_and(sv)) in cats
+                           for sv in s_var[i]):
+                        r = rec(i + 1, j + k)
+                        if r is not None:
+                            return (((i,), tuple(range(j, j + k))),) + r
+                if i + k <= len(shown_toks):
+                    cat = [f for t in shown_toks[i:i + k]
+                           for f in _canon(t)]
+                    cats = {tuple(cat), tuple(_strip_num_and(cat))}
+                    if cat and cat[-1] in _CURRENCY_UNITS:
+                        cats.add(tuple(cat[:-1]))
+                    if any(tuple(lv) in cats
+                           or tuple(_strip_num_and(lv)) in cats
+                           for lv in l_var[j]):
+                        r = rec(i + k, j + 1)
+                        if r is not None:
+                            return ((tuple(range(i, i + k)), (j,)),) + r
+        return None
+
+    return rec(0, 0)
+
+
+def _align_passage(shown_toks, locked_toks):
+    """Align the shown tokens against a CONTIGUOUS run of the
+    locked tokens (a statement may render part of a cue — split
+    shots — and a quote is a passage by definition). Returns
+    (locked_offset, groups) or None."""
+    for j0 in range(len(locked_toks)):
+        for k in range(max(1, len(shown_toks) - 2),
+                       len(shown_toks) + 7):
+            groups = _align_tokens(shown_toks, locked_toks[j0:j0 + k])
+            if groups is not None:
+                return j0, groups
+    return None
+
+
+def _punct_diff(st: str, lt: str, final: bool):
+    """Whether two aligned tokens' punctuation differs, under
+    the format's display rules: mid-text commas are display
+    style (sealed episodes drop them pervasively) and are not
+    compared; sentence marks (. ; : ! ?) are compared by class;
+    at the final token only the dangling-continuation class
+    fails (a comma/semicolon/colon where the locked text ends
+    the sentence, or a sentence ender where the locked text
+    continues) — the E9_07/E9_31b dangling-comma defect."""
+    sm, lm = _tail_marks(st), _tail_marks(lt)
+    if final:
+        s_cont = sm[-1:] in (",", ";", ":")
+        l_cont = lm[-1:] in (",", ";", ":")
+        s_end = sm[-1:] in (".", "?", "!")
+        l_end = lm[-1:] in (".", "?", "!")
+        return (s_cont and l_end) or (s_end and l_cont)
+    return sm.replace(",", "") != lm.replace(",", "")
+
+
+def _surface_diffs(shown_toks, locked_toks, groups):
+    """Surface (case/punctuation) differences across an
+    alignment. 1:1 groups get the full check; the last tokens
+    of a multi-token group get the punctuation check. Yields
+    (shown_index, shown_tok, locked_tok, kind). A pure
+    capitalization difference on the token right after an
+    adjudicated-style punctuation difference is reported as
+    kind 'case-after-repunctuation' so the caller can excuse
+    it with the same adjudication (the knock-on capitalization
+    of a designed full stop)."""
+    last_i = len(shown_toks) - 1
+    prev_punct = False
+    for s_idx, l_idx in groups:
+        if len(s_idx) == 1 and len(l_idx) == 1:
+            i, j = s_idx[0], l_idx[0]
+            st, lt = shown_toks[i], locked_toks[j]
+            pd = _punct_diff(st, lt, i == last_i)
+            if _wsa.norm(st) == _wsa.norm(lt) \
+                    and _surface_core(st) != _surface_core(lt):
+                kind = "case/spelling"
+                if prev_punct and \
+                        _surface_core(st).lower() == \
+                        _surface_core(lt).lower():
+                    kind = "case-after-repunctuation"
+                yield i, st, lt, kind
+            elif pd:
+                yield i, st, lt, "punctuation"
+            prev_punct = pd
+        else:
+            i, j = s_idx[-1], l_idx[-1]
+            st, lt = shown_toks[i], locked_toks[j]
+            if _wsa.norm(st) == _wsa.norm(lt) \
+                    and _punct_diff(st, lt, i == last_i):
+                yield i, st, lt, "punctuation"
+            prev_punct = False
+
+
+def _adjudicated(adj, index, shown_tok, locked_tok):
+    return any(a.get("index") == index
+               and a.get("shown") == shown_tok
+               and a.get("locked") == locked_tok for a in adj)
+
+
+def check_text_fidelity(v: Violations, shots, cues, extra_adj):
+    """A3: statement/quote text vs the locked narration."""
+    stats = {"statements": 0, "quotes": 0, "adjudicated": 0}
+    for s in shots:
+        nar = s.get("narration") or {}
+        cue_ids = nar.get("cue_ids") or \
+            ([nar["cue_id"]] if nar.get("cue_id") else [])
+        if not cue_ids or any(c not in cues for c in cue_ids):
+            continue  # coverage check owns unknown cues
+        # The locked scope is every cue the shot's SPAN touches:
+        # a split-cue shot legitimately renders the tail of the
+        # previous cue (E9_15 opens with the previous sentence's
+        # last words), which its own cue list does not name.
+        span_ids = [cid for cid, c in cues.items()
+                    if c["span_start"] < s["end"] + 0.05
+                    and c["span_end"] > s["start"] - 0.05]
+        locked_text = " ".join(cues[c]["text"]
+                               for c in (span_ids or cue_ids))
+        locked_toks = locked_text.split()
+        props = s.get("props") or {}
+        adj = list(props.get("fidelity_adjudications") or []) \
+            + list(extra_adj.get(s["shot_id"]) or [])
+        sid = s["shot_id"]
+        def report_diffs(shown_toks, sub_l, groups, label):
+            excused_at = set()
+            for i, stok, ltok, kind in _surface_diffs(
+                    shown_toks, sub_l, groups):
+                if _adjudicated(adj, i, stok, ltok):
+                    stats["adjudicated"] += 1
+                    excused_at.add(i)
+                elif kind == "case-after-repunctuation" \
+                        and (i - 1) in excused_at:
+                    stats["adjudicated"] += 1
+                    excused_at.add(i)
+                else:
+                    v.add(f"{sid}: text fidelity — {label} token "
+                          f"{i} {stok!r} differs from the locked "
+                          f"narration {ltok!r} ({kind}); fix the "
+                          f"text or record a fidelity "
+                          f"adjudication (v2.7 A3)")
+
+        st = props.get("statement") or {}
+        if s.get("template") == "KineticStatement" and st.get("text"):
+            stats["statements"] += 1
+            shown_toks = st["text"].split()
+            found = _align_passage(shown_toks, locked_toks)
+            if found is None:
+                v.add(f"{sid}: text fidelity — statement words "
+                      f"diverge from the locked narration (shown "
+                      f"{shown_toks[:6]}… vs locked "
+                      f"{locked_toks[:6]}…); on-screen text comes "
+                      f"from the locked narration, never from ASR "
+                      f"(v2.7 A3)")
+            else:
+                j0, groups = found
+                span = max((g[1][-1] for g in groups), default=-1) + 1
+                report_diffs(shown_toks, locked_toks[j0:j0 + span],
+                             groups, "statement")
+        q = props.get("quote") or {}
+        if s.get("template") == "QuoteCard" and q.get("text"):
+            stats["quotes"] += 1
+            shown_toks = q["text"].split()
+            found = _align_passage(shown_toks, locked_toks)
+            if found is None:
+                v.add(f"{sid}: text fidelity — quote text is not "
+                      f"a contiguous passage of the locked "
+                      f"narration for its cues (v2.7 A3)")
+            else:
+                j0, groups = found
+                span = max((g[1][-1] for g in groups), default=-1) + 1
+                report_diffs(shown_toks, locked_toks[j0:j0 + span],
+                             groups, "quote")
+    return stats
+
+
 def _str_check(v: Violations, shot_id: str, value, max_chars: int, label: str):
     if not isinstance(value, str) or not value.strip():
         v.add(f"{shot_id}: {label} missing text")
@@ -792,6 +1103,9 @@ def _main_inner() -> int:
     ap.add_argument("--pool", required=True)
     ap.add_argument("--cues", required=True)
     ap.add_argument("--assets-dir")
+    ap.add_argument("--fidelity-adjudications",
+                    help="JSON {shot_id: [{index, shown, locked, reason}]} "
+                         "of designed text-fidelity differences (v2.7 A3)")
     ap.add_argument("--limits", default=str(Path(__file__).resolve().parent.parent / "src" / "limits.json"))
     ap.add_argument("--contracts", default=str(Path(__file__).resolve().parent.parent / "src" / "contracts.json"))
     args = ap.parse_args()
@@ -939,6 +1253,14 @@ def _main_inner() -> int:
         if not tiles:
             v.add(f"narration coverage broken: cue {cue_id} segments {segs} do not tile "
                   f"[{cue['span_start']}, {cue['span_end']}) exactly")
+
+    # ---- v2.7 A3: build-time text fidelity (statements/quotes
+    # vs the locked narration; see check_text_fidelity) ----
+    extra_adj = {}
+    if args.fidelity_adjudications:
+        extra_adj = json.loads(
+            Path(args.fidelity_adjudications).read_text())
+    fidelity_stats = check_text_fidelity(v, shots, cues, extra_adj)
 
     # ---- per-shot template / asset / text checks ----
     used_assets = {}
@@ -1803,6 +2125,9 @@ def _main_inner() -> int:
         return 1
     print(f"VALIDATOR PASS: {len(shots)} shots, {len(cues)} cues covered exactly once, "
           f"{len(used_assets)} unique assets, all text within limits, all holds satisfy D6")
+    print(f"  text fidelity (v2.7 A3): {fidelity_stats['statements']} statements, "
+          f"{fidelity_stats['quotes']} quotes checked against the locked narration; "
+          f"{fidelity_stats['adjudicated']} adjudicated differences")
     return 0
 
 
