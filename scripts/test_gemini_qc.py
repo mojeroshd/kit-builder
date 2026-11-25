@@ -144,6 +144,49 @@ class DiffTests(unittest.TestCase):
         text = "In nineteen seventy-one the window closed."
         self.assertEqual(qc.diff_transcript(text, text), [])
 
+    # v2.10 (harvest-8 F2/F3) — the next false-major shapes on
+    # CORRECT transcripts: a digit decimal heard in its spoken
+    # "point" form, and the subject+'s contraction family.
+    def test_digit_decimal_heard_as_point_is_not_a_false_major(self):
+        script = "Rates rose 3.5 percent."
+        heard = "Rates rose 3 point 5 percent."
+        self.assertEqual(qc.diff_transcript(script, heard), [])
+
+    def test_digit_decimal_multi_digit_fraction(self):
+        script = "The close was 10.80 dollars."
+        heard = "The close was 10 point eight zero dollars."
+        self.assertEqual(qc.diff_transcript(script, heard), [])
+
+    def test_digit_decimal_with_scale_heard_as_point(self):
+        script = "It reached $3.5 million in a week."
+        heard = "It reached 3 point 5 million dollars in a week."
+        self.assertEqual(qc.diff_transcript(script, heard), [])
+
+    def test_wrong_decimal_digit_still_trips_a_major(self):
+        script = "Rates rose 3.5 percent."
+        heard = "Rates rose 3 point 6 percent."
+        findings = qc.diff_transcript(script, heard)
+        self.assertTrue(any(f["type"] == "number_mismatch"
+                            and f["severity"] == "major"
+                            for f in findings))
+
+    def test_subject_s_contractions_are_not_false_majors(self):
+        script = "It's clear that there's a ledger, and what's written holds."
+        heard = "It is clear that there is a ledger, and what is written holds."
+        self.assertEqual(qc.diff_transcript(script, heard), [])
+
+    def test_more_s_contractions_are_not_false_majors(self):
+        script = "He's late, she's ready, and let's begin."
+        heard = "He is late, she is ready, and let us begin."
+        self.assertEqual(qc.diff_transcript(script, heard), [])
+
+    def test_possessive_s_is_not_expanded(self):
+        script = "The order on the desk was Nixon's."
+        heard = "The order on the desk was Nixon is."
+        findings = qc.diff_transcript(script, heard)
+        self.assertTrue(any(f["type"] == "substituted_words"
+                            for f in findings))
+
 
 class ParseTests(unittest.TestCase):
     def test_plain_json(self):

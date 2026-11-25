@@ -480,6 +480,30 @@ def _number_run_all(tokens, i):
         raw = tokens[i].lstrip("$").replace(",", "")
         value = float(raw) if "." in raw else int(raw)
         j = i + 1
+        # v2.10 (harvest-8 F2): the spoken decimal — a digit
+        # token with NO decimal part followed by "point" and a
+        # digit-by-digit fraction ("3 point 5", "10 point
+        # eight zero") is the same number as the script's
+        # "3.5" / "10.80". The word-headed branch below has
+        # always read "point"; the digit-headed branch stopped
+        # at the integer, so a CORRECT transcript diffed as
+        # num<3> + "point" + num<5> against num<3.5> and raised
+        # substituted_words + number_mismatch majors. Fraction
+        # tokens are single digits, as digits or unit words.
+        if "." not in raw and j < n and tokens[j] == "point":
+            frac, k = "", j + 1
+            while k < n:
+                t = tokens[k]
+                if re.fullmatch(r"\d", t):
+                    frac += t
+                elif t in _UNITS and _UNITS[t] < 10:
+                    frac += str(_UNITS[t])
+                else:
+                    break
+                k += 1
+            if frac:
+                value = float(f"{value}.{frac}")
+                j = k
         # Digit-headed scale continuation: "$8 million".
         while j < n and tokens[j] in _SCALES:
             value *= _SCALES[tokens[j]]
@@ -559,6 +583,21 @@ def _normalize_tokens(text):
     text = re.sub(r"\bcan't\b", "cannot", text)
     text = re.sub(r"\bwon't\b", "will not", text)
     text = re.sub(r"\bshan't\b", "shall not", text)
+    # v2.10 (harvest-8 F3): the subject+'s family — the rules
+    # below expand n't/'re/'ve/'ll but left 's untouched, so
+    # "It's" against the script's "It is" raised a
+    # substituted_words major on a correct transcript. The map
+    # is a fixed subject list, applied to the text before
+    # tokenization; possessives ("Nixon's") are NOT in it and
+    # stay single tokens on both sides, so a possessive can
+    # never be normalized into (or out of) an equivalence.
+    for _contr, _exp in (("it's", "it is"), ("that's", "that is"),
+                         ("there's", "there is"),
+                         ("here's", "here is"),
+                         ("what's", "what is"),
+                         ("who's", "who is"), ("he's", "he is"),
+                         ("she's", "she is"), ("let's", "let us")):
+        text = re.sub(rf"\b{_contr}\b", _exp, text)
     text = re.sub(r"n't\b", " not", text)
     text = re.sub(r"'re\b", " are", text)
     text = re.sub(r"'ve\b", " have", text)
