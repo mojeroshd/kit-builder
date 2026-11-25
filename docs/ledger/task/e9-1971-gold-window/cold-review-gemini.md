@@ -151,3 +151,36 @@ near-equality (claims $19.4B vs gold $19.5B) — the frozen SlopeChart
 fails closed on colliding endpoint labels; the staggered-label root
 fix is queued as a tracked item in the v2.7 build scope. Defect 3 is
 FIXED with this residual.
+
+---
+
+## Addendum 2026-11-25 — word-order defect class found in re-review triage (coordinator audit)
+
+During triage of the focused cold re-review, the Gemini route's one
+real catch was on E9_49: the rendered statement read "Connally's
+mouth **F**rom Rome" (capital F, comma dropped) against the locked
+narration "…mouth, from Rome that autumn: …". The coordinator's
+follow-up audit of ALL on-screen statement texts against the locked
+narration found a defect class the re-review itself had not seen
+(the four shots below are in no sample window): in four
+KineticStatements built from ASR word timings, one word is rotated
+to the front of its word group, scrambling the on-screen sentence
+while the spoken narration is correct —
+
+- **E9_07:** "…the International Monetary Fund and **Bank, the
+  World**" for "…and **the World Bank**."
+- **E9_41:** "The men who **window. closed the** Nixon and
+  Connally…" for "The men who **closed the window.** Nixon and
+  Connally…"
+- **E9_42:** "…everyone **had who** believed it…" for "…everyone
+  **who had** believed it…"
+- **E9_45:** "…was devalued **time a second** to $42.22…" for
+  "…was devalued **a second time,** to $42.22…"
+- **E9_49** (lesser facet, same audit): statement text drops the
+  locked narration's comma and capitalises "From" — corrected to
+  the locked text exactly ("mouth, from Rome that autumn:").
+
+Root cause, fix state, the E1–E8 sweep and the open gate question
+are recorded in `scene-wordorder-fix-report.md`. This class is the
+reason a validator check binding statement/quote word ORDER to the
+locked narration is on the v2.7 scope.

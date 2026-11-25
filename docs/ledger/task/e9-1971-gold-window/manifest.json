@@ -1383,7 +1383,7 @@
      "shot_id": "E9_07",
      "kind": "text",
      "role": "statement",
-     "text": "side, the International Monetary Fund and Bank, the World",
+     "text": "side, the International Monetary Fund and the World Bank,",
      "fontKey": "playfair700",
      "fontSize": 48,
      "plate": true,
@@ -1398,7 +1398,7 @@
       "to": 357
      },
      "lines": [
-      "side, the International Monetary Fund and Bank, the World"
+      "side, the International Monetary Fund and the World Bank,"
      ],
      "align": "center",
      "zone": "center",
@@ -1429,16 +1429,16 @@
        "at": 10.627
       },
       {
-       "text": "Bank,",
-       "at": 10.707
-      },
-      {
        "text": "the",
        "at": 10.867
       },
       {
        "text": "World",
        "at": 11.007
+      },
+      {
+       "text": "Bank,",
+       "at": 11.267
       }
      ]
     }
@@ -8528,9 +8528,9 @@
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 173.56,
+      "x": 248.84,
       "y": 344.83,
-      "w": 1572.87,
+      "w": 1422.33,
       "h": 101.31
      },
      "frames": {
@@ -8543,14 +8543,14 @@
      "shot_id": "E9_41",
      "kind": "text",
      "role": "statement",
-     "text": "Who walked away clean? The men who window. closed",
+     "text": "Who walked away clean? The men who closed the",
      "fontKey": "playfair700",
      "fontSize": 58,
      "plate": true,
      "bbox": {
-      "x": 191.56,
+      "x": 266.84,
       "y": 356.83,
-      "w": 1536.87,
+      "w": 1386.33,
       "h": 77.31
      },
      "frames": {
@@ -8558,7 +8558,7 @@
       "to": 237
      },
      "lines": [
-      "Who walked away clean? The men who window. closed"
+      "Who walked away clean? The men who closed the"
      ],
      "align": "center",
      "zone": "center",
@@ -8593,12 +8593,12 @@
        "at": 1.808
       },
       {
-       "text": "window.",
-       "at": 1.868
-      },
-      {
        "text": "closed",
        "at": 1.948
+      },
+      {
+       "text": "the",
+       "at": 2.228
       }
      ]
     },
@@ -8609,13 +8609,13 @@
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 186.84,
+      "x": 215.19,
       "y": 446.14,
-      "w": 1546.32,
+      "w": 1489.62,
       "h": 101.31
      },
      "frames": {
-      "from": 62,
+      "from": 65,
       "to": 237
      }
     },
@@ -8624,30 +8624,30 @@
      "shot_id": "E9_41",
      "kind": "text",
      "role": "statement",
-     "text": "the Nixon and Connally never had to reopen it, defend",
+     "text": "window. Nixon and Connally never had to reopen it,",
      "fontKey": "playfair700",
      "fontSize": 58,
      "plate": true,
      "bbox": {
-      "x": 204.84,
+      "x": 233.19,
       "y": 458.14,
-      "w": 1510.32,
+      "w": 1453.62,
       "h": 77.31
      },
      "frames": {
-      "from": 67,
+      "from": 70,
       "to": 237
      },
      "lines": [
-      "the Nixon and Connally never had to reopen it, defend"
+      "window. Nixon and Connally never had to reopen it,"
      ],
      "align": "center",
      "zone": "center",
      "lineIndex": 1,
      "wordTimes": [
       {
-       "text": "the",
-       "at": 2.228
+       "text": "window.",
+       "at": 2.328
       },
       {
        "text": "Nixon",
@@ -8680,10 +8680,6 @@
       {
        "text": "it,",
        "at": 5.528
-      },
-      {
-       "text": "defend",
-       "at": 5.788
       }
      ]
     },
@@ -8694,13 +8690,13 @@
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 594.29,
+      "x": 490.67,
       "y": 547.46,
-      "w": 731.42,
+      "w": 938.66,
       "h": 101.31
      },
      "frames": {
-      "from": 180,
+      "from": 169,
       "to": 237
      }
     },
@@ -8709,27 +8705,31 @@
      "shot_id": "E9_41",
      "kind": "text",
      "role": "statement",
-     "text": "it, or hand the gold back.",
+     "text": "defend it, or hand the gold back.",
      "fontKey": "playfair700",
      "fontSize": 58,
      "plate": true,
      "bbox": {
-      "x": 612.29,
+      "x": 508.67,
       "y": 559.46,
-      "w": 695.42,
+      "w": 902.66,
       "h": 77.31
      },
      "frames": {
-      "from": 184,
+      "from": 174,
       "to": 237
      },
      "lines": [
-      "it, or hand the gold back."
+      "defend it, or hand the gold back."
      ],
      "align": "center",
      "zone": "center",
      "lineIndex": 2,
      "wordTimes": [
+      {
+       "text": "defend",
+       "at": 5.788
+      },
       {
        "text": "it,",
        "at": 6.148
@@ -8939,7 +8939,7 @@
      "shot_id": "E9_42",
      "kind": "text",
      "role": "statement",
-     "text": "the accounts of everyone had who believed it. Four months later, the",
+     "text": "the accounts of everyone who had believed it. Four months later, the",
      "fontKey": "playfair700",
      "fontSize": 47,
      "plate": true,
@@ -8954,7 +8954,7 @@
       "to": 360
      },
      "lines": [
-      "the accounts of everyone had who believed it. Four months later, the"
+      "the accounts of everyone who had believed it. Four months later, the"
      ],
      "align": "center",
      "zone": "center",
@@ -8977,12 +8977,12 @@
        "at": 4.628
       },
       {
-       "text": "had",
-       "at": 4.768
-      },
-      {
        "text": "who",
        "at": 5.008
+      },
+      {
+       "text": "had",
+       "at": 5.248
       },
       {
        "text": "believed",
@@ -9373,9 +9373,9 @@
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 191.31,
+      "x": 171.2,
       "y": 358.83,
-      "w": 1537.38,
+      "w": 1577.6,
       "h": 91.98
      },
      "frames": {
@@ -9388,14 +9388,14 @@
      "shot_id": "E9_45",
      "kind": "text",
      "role": "statement",
-     "text": "It lasted 14 months. In February 1973, the dollar was devalued",
+     "text": "It lasted 14 months. In February 1973, the dollar was devalued a",
      "fontKey": "playfair700",
      "fontSize": 51,
      "plate": true,
      "bbox": {
-      "x": 209.31,
+      "x": 189.2,
       "y": 370.83,
-      "w": 1501.38,
+      "w": 1541.6,
       "h": 67.98
      },
      "frames": {
@@ -9403,7 +9403,7 @@
       "to": 496
      },
      "lines": [
-      "It lasted 14 months. In February 1973, the dollar was devalued"
+      "It lasted 14 months. In February 1973, the dollar was devalued a"
      ],
      "align": "center",
      "zone": "center",
@@ -9452,6 +9452,10 @@
       {
        "text": "devalued",
        "at": 4.754
+      },
+      {
+       "text": "a",
+       "at": 5.174
       }
      ]
     },
@@ -9462,13 +9466,13 @@
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 226.87,
+      "x": 246.97,
       "y": 450.81,
-      "w": 1466.27,
+      "w": 1426.05,
       "h": 91.98
      },
      "frames": {
-      "from": 150,
+      "from": 155,
       "to": 496
      }
     },
@@ -9477,38 +9481,34 @@
      "shot_id": "E9_45",
      "kind": "text",
      "role": "statement",
-     "text": "time a second to $42.22 an ounce. Within weeks, the major",
+     "text": "second time to $42.22 an ounce. Within weeks, the major",
      "fontKey": "playfair700",
      "fontSize": 51,
      "plate": true,
      "bbox": {
-      "x": 244.87,
+      "x": 264.97,
       "y": 462.81,
-      "w": 1430.27,
+      "w": 1390.05,
       "h": 67.98
      },
      "frames": {
-      "from": 155,
+      "from": 159,
       "to": 496
      },
      "lines": [
-      "time a second to $42.22 an ounce. Within weeks, the major"
+      "second time to $42.22 an ounce. Within weeks, the major"
      ],
      "align": "center",
      "zone": "center",
      "lineIndex": 1,
      "wordTimes": [
       {
-       "text": "time",
-       "at": 5.154
-      },
-      {
-       "text": "a",
-       "at": 5.174
-      },
-      {
        "text": "second",
        "at": 5.314
+      },
+      {
+       "text": "time",
+       "at": 5.654
       },
       {
        "text": "to",
@@ -10289,7 +10289,7 @@
      "bbox": {
       "x": 73.36,
       "y": 446.14,
-      "w": 873.86,
+      "w": 875.75,
       "h": 101.31
      },
      "frames": {
@@ -10302,14 +10302,14 @@
      "shot_id": "E9_49",
      "kind": "text",
      "role": "statement",
-     "text": "Connally's mouth From Rome",
+     "text": "Connally's mouth, from Rome",
      "fontKey": "playfair700",
      "fontSize": 58,
      "plate": true,
      "bbox": {
       "x": 91.36,
       "y": 458.14,
-      "w": 837.86,
+      "w": 839.75,
       "h": 77.31
      },
      "frames": {
@@ -10317,7 +10317,7 @@
       "to": 147
      },
      "lines": [
-      "Connally's mouth From Rome"
+      "Connally's mouth, from Rome"
      ],
      "align": "left",
      "zone": "left",
@@ -10328,11 +10328,11 @@
        "at": 1.474
       },
       {
-       "text": "mouth",
+       "text": "mouth,",
        "at": 1.914
       },
       {
-       "text": "From",
+       "text": "from",
        "at": 2.914
       },
       {
@@ -10350,7 +10350,7 @@
      "bbox": {
       "x": 73.36,
       "y": 547.46,
-      "w": 380.94,
+      "w": 398.6,
       "h": 101.31
      },
      "frames": {
@@ -10363,14 +10363,14 @@
      "shot_id": "E9_49",
      "kind": "text",
      "role": "statement",
-     "text": "that autumn",
+     "text": "that autumn:",
      "fontKey": "playfair700",
      "fontSize": 58,
      "plate": true,
      "bbox": {
       "x": 91.36,
       "y": 559.46,
-      "w": 344.94,
+      "w": 362.6,
       "h": 77.31
      },
      "frames": {
@@ -10378,7 +10378,7 @@
       "to": 147
      },
      "lines": [
-      "that autumn"
+      "that autumn:"
      ],
      "align": "left",
      "zone": "left",
@@ -10389,7 +10389,7 @@
        "at": 3.414
       },
       {
-       "text": "autumn",
+       "text": "autumn:",
        "at": 3.614
       }
      ]

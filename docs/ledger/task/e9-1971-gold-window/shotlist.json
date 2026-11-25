@@ -503,7 +503,7 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "The promise was written in 1944 at Bretton Woods, New Hampshire. 44 nations sent 730 delegates. They built two institutions side by side, the International Monetary Fund and Bank, the World",
+     "text": "The promise was written in 1944 at Bretton Woods, New Hampshire. 44 nations sent 730 delegates. They built two institutions side by side, the International Monetary Fund and the World Bank,",
      "words": [
       {
        "text": "The",
@@ -618,16 +618,16 @@
        "at": 10.627
       },
       {
-       "text": "Bank,",
-       "at": 10.707
-      },
-      {
        "text": "the",
        "at": 10.867
       },
       {
        "text": "World",
        "at": 11.007
+      },
+      {
+       "text": "Bank,",
+       "at": 11.267
       }
      ],
      "zone": "center",
@@ -2975,7 +2975,7 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "Who walked away clean? The men who window. closed the Nixon and Connally never had to reopen it, defend it, or hand the gold back.",
+     "text": "Who walked away clean? The men who closed the window. Nixon and Connally never had to reopen it, defend it, or hand the gold back.",
      "words": [
       {
        "text": "Who",
@@ -3006,16 +3006,16 @@
        "at": 1.808
       },
       {
-       "text": "window.",
-       "at": 1.868
-      },
-      {
        "text": "closed",
        "at": 1.948
       },
       {
        "text": "the",
        "at": 2.228
+      },
+      {
+       "text": "window.",
+       "at": 2.328
       },
       {
        "text": "Nixon",
@@ -3106,7 +3106,7 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "The promise had been broken by its issuer, and the loss was posted to the accounts of everyone had who believed it. Four months later, the world's money ministers met at the Smithsonian to save the system.",
+     "text": "The promise had been broken by its issuer, and the loss was posted to the accounts of everyone who had believed it. Four months later, the world's money ministers met at the Smithsonian to save the system.",
      "words": [
       {
        "text": "The",
@@ -3181,12 +3181,12 @@
        "at": 4.628
       },
       {
-       "text": "had",
-       "at": 4.768
-      },
-      {
        "text": "who",
        "at": 5.008
+      },
+      {
+       "text": "had",
+       "at": 5.248
       },
       {
        "text": "believed",
@@ -3362,7 +3362,7 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "It lasted 14 months. In February 1973, the dollar was devalued time a second to $42.22 an ounce. Within weeks, the major currencies were floating, and the system built in 1944 was over.",
+     "text": "It lasted 14 months. In February 1973, the dollar was devalued a second time to $42.22 an ounce. Within weeks, the major currencies were floating, and the system built in 1944 was over.",
      "words": [
       {
        "text": "It",
@@ -3409,16 +3409,16 @@
        "at": 4.754
       },
       {
-       "text": "time",
-       "at": 5.154
-      },
-      {
        "text": "a",
        "at": 5.174
       },
       {
        "text": "second",
        "at": 5.314
+      },
+      {
+       "text": "time",
+       "at": 5.654
       },
       {
        "text": "to",
@@ -3724,7 +3724,7 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "History puts one more sentence in Connally's mouth From Rome that autumn",
+     "text": "History puts one more sentence in Connally's mouth, from Rome that autumn:",
      "words": [
       {
        "text": "History",
@@ -3755,11 +3755,11 @@
        "at": 1.474
       },
       {
-       "text": "mouth",
+       "text": "mouth,",
        "at": 1.914
       },
       {
-       "text": "From",
+       "text": "from",
        "at": 2.914
       },
       {
@@ -3771,7 +3771,7 @@
        "at": 3.414
       },
       {
-       "text": "autumn",
+       "text": "autumn:",
        "at": 3.614
       }
      ],
