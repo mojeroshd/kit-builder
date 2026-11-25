@@ -137,24 +137,31 @@ function fitGuard(el: El, letterSpacingPx = 0) {
   const meta = FIT_META[el.fontKey];
   if (!meta) return;
   if (!fontsReadyFlag) return; // never measure or cache before fonts are ready
-  /* Short strings (<= 4 unique characters) are the fallback-blind
-   * spot (layout-utils' own fallback detection needs > 4 unique
-   * chars): never measure — and never cache — one unless the
-   * face is proven loaded for this exact text; kick the load off
-   * so a later frame can measure. Stability build hardening (a). */
-  if (new Set(el.text).size <= 4) {
-    let loaded = false;
+  /* Glyph-true load gate (library v2.5, the BLOCK-2 skip path):
+   * a face counts as loaded only for the glyphs THIS element's
+   * text actually uses — the probe is the element's own text.
+   * Through v2.4 the check ran only for strings of <= 4 unique
+   * characters (the fallback-blind spot, hardening (a)) and the
+   * face-load preload used one fixed probe string holding almost
+   * none of a typical label's lowercase glyphs; a long label could
+   * then be measured against a face whose subsets for its glyphs
+   * were not loaded, throw inside layout-utils, and have that
+   * failure CACHED as a permanent skip for the whole chunk — the
+   * two clipped E9 NumberCard labels sailed through. Now every
+   * element is checked against its own glyphs; an unproven face
+   * kicks the load for that exact text and skips THIS pass
+   * without caching anything. */
+  let loaded = false;
+  try {
+    loaded = document.fonts.check(fontSpec(meta, el.fontSize), el.text);
+  } catch {
+    loaded = false;
+  }
+  if (!loaded) {
     try {
-      loaded = document.fonts.check(fontSpec(meta, el.fontSize), el.text);
-    } catch {
-      loaded = false;
-    }
-    if (!loaded) {
-      try {
-        void document.fonts.load(fontSpec(meta, el.fontSize), el.text);
-      } catch { /* skip this pass */ }
-      return;
-    }
+      void document.fonts.load(fontSpec(meta, el.fontSize), el.text);
+    } catch { /* skip this pass */ }
+    return;
   }
   const lines = Math.max(1, Math.round(el.bbox.h / (el.fontSize * LINE_HEIGHT[el.fontKey])));
   const key = [el.text, el.fontKey, el.fontSize, Math.round(el.bbox.w), lines, letterSpacingPx].join('|');
@@ -171,12 +178,13 @@ function fitGuard(el: El, letterSpacingPx = 0) {
         : fitTextOnNLines({ text: el.text, maxLines: lines, maxBoxWidth: el.bbox.w, maxFontSize: el.fontSize + 60, ...common });
       got = r.fontSize;
     } catch {
-      got = null; // font not loaded yet / measurement unavailable: skip this pass
+      got = null; // measurement unavailable this pass: skip WITHOUT
+      // caching — a cached null was a permanent skip (v2.5 fix)
     }
-    fitCache.set(key, got);
+    if (got !== null) fitCache.set(key, got);
   }
   const got = fitCache.get(key);
-  if (got !== null && got !== undefined && got < el.fontSize - 1) {
+  if (got !== null && got !== undefined && got < el.fontSize - 0.5) {
     throw new Error(`FIT FAIL: "${el.text}" placed at ${el.fontSize}px in a ${Math.round(el.bbox.w)}px box, browser fit says ${got.toFixed(1)}px`);
   }
 }
@@ -186,13 +194,22 @@ const TextEl: React.FC<{ el: El; color?: string; align?: string; letterSpacing?:
     const frame = useCurrentFrame();
     if (!el.fontKey || !el.fontSize) return null;
     fitGuard(el, letterSpacing);
+    /* Single-line elements render nowrap (library v2.5, BLOCK-2):
+     * a label laid out for exactly one line must never wrap its
+     * last word onto a second line that overflow:hidden then clips
+     * invisibly — E9's "the Fed's gold count" rendered as "the
+     * Fed's gold". On one line, an over-wide text stays visible as
+     * overflow and fitGuard's single-line measurement (plus the
+     * render-level text check) can catch it; multi-line elements
+     * keep pre-wrap. */
+    const elLines = Math.max(1, Math.round(el.bbox.h / (el.fontSize * LINE_HEIGHT[el.fontKey])));
     return (
       <div style={{
         ...box(el), ...FONT_CSS[el.fontKey], fontSize: el.fontSize, color,
         lineHeight: `${el.fontSize * LINE_HEIGHT[el.fontKey]}px`,
         letterSpacing, textAlign: align as any, opacity: elOpacity(frame, el),
         textShadow: shadow ? '0 2px 10px rgba(0,0,0,0.85)' : undefined,
-        whiteSpace: 'pre-wrap', overflow: 'hidden',
+        whiteSpace: elLines <= 1 ? 'nowrap' : 'pre-wrap', overflow: 'hidden',
       }}>{el.text}</div>
     );
   };
