@@ -478,6 +478,68 @@ def main():
              errs == [], "true_flat=" + str(true_flat)
              + " " + str(errs)[:160])
 
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        # 16. v2.10 (items B + D3): the face era is keyed on
+        # the record's own writer stamp. A complete 2.10
+        # record passes; the same record stripped of its
+        # face bindings is BLOCKED; a FAIL face verdict
+        # fails; a pre-2.10 record needs none of it (the
+        # existing cases above are all stamped 2.7).
+        tools_dir = (ROOT / "TOOLCHAIN" / "FROZEN_FORMAT_V1"
+                     / "tools")
+        face_sha = sha((tools_dir / "face_overlap.py")
+                       .read_bytes())
+
+        def build_210():
+            rec = build_current_record(tmp)
+            rec["version"] = "2.10"
+            rec["layers"]["face_overlap"] = "PASS"
+            rec["face_check"] = {"tool": "face_overlap/2.10",
+                                 "violations": []}
+            rec["manifest_540p_sha256"] = "ab" * 32
+            rec["receipt"]["tools"]["face_overlap.py"] = \
+                face_sha
+            return seal(rec)
+
+        rec = build_210()
+        entry = write_packet(tmp, rec)
+        errs = es._d6_machine_errors(entry, tmp)
+        case("v2.10 record with face layer + 540p binding "
+             "passes", errs == [], str(errs)[:240])
+
+        rec = build_210()
+        del rec["layers"]["face_overlap"]
+        del rec["face_check"]
+        del rec["manifest_540p_sha256"]
+        seal(rec)
+        entry = write_packet(tmp, rec)
+        errs = es._d6_machine_errors(entry, tmp)
+        case("v2.10 record stripped of face bindings is "
+             "BLOCKED",
+             any("face_overlap" in e and "BLOCKED" in e
+                 for e in errs)
+             and any("manifest_540p_sha256" in e
+                     for e in errs), str(errs)[:240])
+
+        rec = build_210()
+        rec["layers"]["face_overlap"] = "FAIL"
+        seal(rec)
+        entry = write_packet(tmp, rec)
+        errs = es._d6_machine_errors(entry, tmp)
+        case("v2.10 FAIL face verdict fails the seal",
+             any("face_overlap" in e and "not PASS" in e
+                 for e in errs), str(errs)[:240])
+
+        rec = build_210()
+        rec["receipt"]["tools"]["face_overlap.py"] = "0" * 64
+        seal(rec)
+        entry = write_packet(tmp, rec)
+        errs = es._d6_machine_errors(entry, tmp)
+        case("v2.10 stale face tool is BLOCKED",
+             any("face_overlap.py" in e and "BLOCKED" in e
+                 for e in errs), str(errs)[:240])
+
     failed = [n for n, ok, _ in RESULTS if not ok]
     print(f"\n{len(RESULTS) - len(failed)}/{len(RESULTS)} "
           "trust-model cases pass")

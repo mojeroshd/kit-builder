@@ -1600,6 +1600,20 @@ def _is_receipt_era(record):
     return t is not None and t >= _RECEIPT_ERA_VERSION
 
 
+# The first still_preflight writer that binds the
+# face-overlap layer and the 540p layout pass (the 2.10
+# writer always emits both). Era-keyed exactly like the
+# receipt era: the requirement applies only to records
+# stamped >= 2.10, so pre-2.10 records (E9's sealed entry
+# included) verify exactly as before.
+_FACE_ERA_VERSION = (2, 10)
+
+
+def _is_face_era(record):
+    t = _writer_version_tuple(record)
+    return t is not None and t >= _FACE_ERA_VERSION
+
+
 def _find_packet_file_by_hash(base, want_sha):
     """Locate a packet file by content hash (C-RT04): the seal
     does not trust the record's filenames, only its hashes.
@@ -1791,6 +1805,61 @@ def _d6_trust_errors(entry, base, preflight):
                             'changed since the preflight ran — '
                             'the receipt is stale; re-run the '
                             'preflight (v2.7 trust model, H3/H4)'))
+        if _is_face_era(preflight):
+            # v2.10 (items B + D3): a >= 2.10 writer always
+            # runs the face-overlap layer and the 540p layout
+            # pass and binds both, so their absence means the
+            # record was stripped or the writer bypassed —
+            # BLOCKED, never downgraded. The face tool's hash
+            # verifies inside this era block, NOT in the flat
+            # receipt_tools manifest: that loop runs for every
+            # receipt-era record and would block pre-2.10
+            # records whose receipts predate the tool.
+            layers = preflight.get('layers')
+            face_verdict = (layers.get('face_overlap')
+                            if isinstance(layers, dict)
+                            else None)
+            if face_verdict is None:
+                blocked.append(('face_layer', P + ' is '
+                                'BLOCKED: the bound preflight '
+                                'record is stamped >= 2.10 but '
+                                'its layers carry no '
+                                'face_overlap verdict — the '
+                                '2.10 writer always emits one '
+                                '(v2.10, item B)'))
+            elif str(face_verdict).upper() != 'PASS':
+                fails.append(P + ': the preflight layer '
+                             'face_overlap reports '
+                             + str(face_verdict) + ', not PASS '
+                             '— layer verdicts are read at '
+                             'seal time (v2.10, item B)')
+            if not isinstance(preflight.get('face_check'),
+                              dict):
+                blocked.append(('face_layer', P + ' is '
+                                'BLOCKED: the bound preflight '
+                                'record is stamped >= 2.10 but '
+                                'carries no face_check section '
+                                '(v2.10, item B)'))
+            if not isinstance(
+                    preflight.get('manifest_540p_sha256'),
+                    str):
+                blocked.append(('layout_540p', P + ' is '
+                                'BLOCKED: the bound preflight '
+                                'record is stamped >= 2.10 but '
+                                'binds no manifest_540p_sha256 '
+                                '— the 540p layout pass is not '
+                                'bound (v2.10, D3)'))
+            face_tool = tools_dir / 'face_overlap.py'
+            face_now = (_digest(face_tool.read_bytes())
+                        if face_tool.is_file() else None)
+            if recorded_tools.get('face_overlap.py') \
+                    != face_now:
+                blocked.append(('stale_tool', P + ' is '
+                                'BLOCKED: gate code changed '
+                                'since the preflight ran '
+                                '(face_overlap.py) — the '
+                                'receipt is stale; re-run the '
+                                'preflight (v2.10, item B)'))
         if sl_file is not None and mf_file is not None:
             # Re-derivation (H4): recompute the window gates
             # from the bound inputs; the stored sections must

@@ -46,6 +46,14 @@ still of every shot into the record:
     preflight-record.json {
       shotlist_sha256, pool_sha256, cues_sha256,
       manifest_sha256, pack_sha256,
+      manifest_540p_sha256,   <- v2.10 (D3): the layout also
+                ran at 960x540; feasibility is resolution-
+                dependent and samples render at 540p
+      face_check: {...}       <- v2.10 (item B): the face-
+                overlap layer's section (tools/
+                face_overlap.py); layers.face_overlap carries
+                its verdict, face_adjudications_sha256 binds
+                the episode's depiction adjudications
       probes: [{shot_id, key_still, key_still_sha256,
                 frame_in_shot}]   <- the shot's LAST frame:
                 the held end state the key still shows, and
@@ -104,6 +112,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import asset_mix  # noqa: E402  (the asset-mix contract)
 import build_stills_pack as bsp  # noqa: E402  (key-still rules)
+import face_overlap as fo  # noqa: E402  (v2.10 item B layer)
 import narration_assembly as na  # noqa: E402  (v2.9 assembly layer)
 import window_gates  # noqa: E402  (the window-gates contract)
 import word_sync_audit as wsa  # noqa: E402  (R7-F3 layer logic)
@@ -227,6 +236,11 @@ def main() -> int:
                     help="voice-stage adjudication record (JSON) for "
                          "the word-sync layer's spelling variants; "
                          "its SHA-256 is bound into the record")
+    ap.add_argument("--face-adjudications", default=None,
+                    help="episode face-adjudication record (JSON "
+                         "rows) for the face-overlap layer's "
+                         "depiction path (v2.10, item B); its "
+                         "SHA-256 is bound into the record")
     ap.add_argument("--limits", default=str(DEFAULT_LIMITS))
     ap.add_argument("--out")
     ap.add_argument("--work-dir", default=None)
@@ -280,6 +294,20 @@ def main() -> int:
     if r.returncode != 0:
         return fail("layout/manifest", r)
     print("preflight: layout PASS")
+
+    # --- 540p layout pass (v2.10, lab F-CHART-2): layout
+    # feasibility is resolution-dependent — label sizes floor
+    # at 22px while the geometry scales — and the render
+    # pipeline works at 540p for samples. The lab's S14
+    # passed 1080p and threw at 540p, discovered by hand.
+    # The manifest gate now runs at both resolutions and the
+    # 540p manifest's hash is bound into the record.
+    manifest540_p = work / "manifest-540p.json"
+    r = run(["node", MANIFEST, shotlist_p, manifest540_p,
+             "960", "540"])
+    if r.returncode != 0:
+        return fail("layout/manifest-540p", r)
+    print("preflight: layout PASS at 960x540 (v2.10, D3)")
 
     r = run(["node", GEOMETRY, shotlist_p,
              "--assets-dir", a.assets_dir])
@@ -576,6 +604,108 @@ def main() -> int:
               f"({len(band_fit)} banded shot(s), edge strips "
               f"content-checked in the pack)")
 
+    # --- face-overlap layer (v2.10, item B): no plate may
+    # cover a photographic human face. The placer measures
+    # emptiness and a grainy B&W face can measure empty —
+    # E9_32 shipped a statement plate across the lower half
+    # of Nixon's face and only the external QC pass caught
+    # it. This layer runs the YuNet detector (tools/
+    # face_overlap.py, vendored model) over the key still of
+    # every photo-backed shot and measures the UNION of the
+    # shot's plate boxes against each subject face.
+    # Depictions on objects take the recorded adjudication
+    # path; a detector that cannot run fails the preflight —
+    # a gate that cannot run never reports a pass.
+    face_rows, face_adjudications_sha = [], None
+    if a.face_adjudications:
+        face_raw = Path(a.face_adjudications).read_bytes()
+        face_adjudications_sha = sha256_bytes(face_raw)
+        face_rows = json.loads(face_raw)
+        if isinstance(face_rows, dict):
+            face_rows = face_rows.get("adjudications") or []
+    face_check = {
+        "tool": fo.TOOL_ID,
+        "detector": "yunet-2023mar",
+        "model_sha256": (sha256_bytes(fo.MODEL_PATH.read_bytes())
+                         if fo.MODEL_PATH.is_file() else None),
+        "score_threshold": fo.SCORE_THRESHOLD,
+        "coverage_limit": fo.COVERAGE_LIMIT,
+        "shots_checked": 0,
+        "subject_faces": 0,
+        "adjudicated": [],
+        "violations": [],
+    }
+    probe_by_shot = {p["shot_id"]: p for p in probes}
+    man_by_shot = {s["shot_id"]: s
+                   for s in manifest_doc["shots"]}
+    for shot in shotlist["shots"]:
+        sid = shot["shot_id"]
+        mshot = man_by_shot.get(sid) or {}
+        els = mshot.get("elements", [])
+        if not any(el.get("kind") == "photo" for el in els):
+            continue
+        probe = probe_by_shot[sid]
+        still = bsp.key_still(by_shot[sid])
+        frame = probe["frame_in_shot"]
+        from PIL import Image
+        with Image.open(still) as im:
+            still_w, still_h = im.size
+        sx = still_w / (env.get("width") or 1920)
+        sy = still_h / (env.get("height") or 1080)
+        occluders = []
+        for el in els:
+            fr = el.get("frames") or {}
+            if not (fr.get("from", 0) <= frame
+                    <= fr.get("to", 0)):
+                continue
+            if el.get("kind") == "plate" or (
+                    el.get("kind") in ("text", "credit")
+                    and el.get("plate")):
+                b = el["bbox"]
+                occluders.append([b["x"] * sx, b["y"] * sy,
+                                  b["w"] * sx, b["h"] * sy])
+        try:
+            out = fo.check_frame(still, still_w, occluders,
+                                 shot_id=sid,
+                                 adjudications=face_rows)
+        except fo.FaceCheckUnavailable as exc:
+            print(f"PREFLIGHT FAIL at face-overlap: {exc} — "
+                  f"the face check cannot run, so the "
+                  f"preflight cannot pass (fail closed, "
+                  f"v2.10 item B)")
+            print("no preflight record written — the full "
+                  "render must not start")
+            return 1
+        face_check["shots_checked"] += 1
+        face_check["subject_faces"] += len(out["faces"])
+        for entry in out["adjudicated"]:
+            face_check["adjudicated"].append(
+                {"shot_id": sid,
+                 "coverage": entry["coverage"],
+                 "note": entry.get("note")})
+        for entry in out["violations"]:
+            face_check["violations"].append(
+                {"shot_id": sid,
+                 "coverage": entry["coverage"],
+                 "face": entry["face"]})
+    if face_check["violations"]:
+        print("PREFLIGHT FAIL at face-overlap:")
+        for v in face_check["violations"]:
+            print(f"  - {v['shot_id']}: plates cover "
+                  f"{v['coverage']:.0%} of a photographic "
+                  f"face (limit {fo.COVERAGE_LIMIT:.0%}) — "
+                  f"move the text or pick another frame; "
+                  f"photographic faces are a hard exclusion "
+                  f"(v2.10, item B)")
+        print("no preflight record written — the full render "
+              "must not start")
+        return 1
+    print(f"preflight: face-overlap PASS "
+          f"({face_check['shots_checked']} photo shot(s), "
+          f"{face_check['subject_faces']} subject face(s), "
+          f"{len(face_check['adjudicated'])} adjudicated "
+          f"depiction(s))")
+
     # H3 receipt (v2.7, شورا trust-model decision 2026-11-25):
     # bind what actually ran — the executed gate files' hashes,
     # the resolved gate config (limits.json), the git state of
@@ -588,7 +718,8 @@ def main() -> int:
     for name in ("still_preflight.py", "window_gates.py",
                  "validate_shotlist.py", "word_sync_audit.py",
                  "build_stills_pack.py", "measure_text_block.py",
-                 "asset_mix.py", "narration_assembly.py"):
+                 "asset_mix.py", "narration_assembly.py",
+                 "face_overlap.py"):
         p = HERE / name
         receipt_tools[name] = (sha256_bytes(p.read_bytes())
                                if p.is_file() else None)
@@ -623,12 +754,14 @@ def main() -> int:
 
     record = {
         "tool": "still_preflight.py",
-        "version": "2.7",
+        "version": "2.10",
         "created": datetime.now(timezone.utc).isoformat(),
         "shotlist_sha256": sha256_bytes(shotlist_raw),
         "pool_sha256": sha256_bytes(Path(a.pool).read_bytes()),
         "cues_sha256": sha256_bytes(Path(a.cues).read_bytes()),
         "manifest_sha256": sha256_bytes(manifest_raw),
+        "manifest_540p_sha256": sha256_bytes(
+            manifest540_p.read_bytes()),
         "pack_sha256": sha256_bytes(pack_raw),
         "pack_dir": str(pack_dir.resolve()),
         "stills_dir": str(Path(a.stills_dir).resolve()),
@@ -637,9 +770,11 @@ def main() -> int:
                    "geometry": "PASS", "word_sync": "PASS",
                    "assembly": "PASS",
                    "window_gates": "PASS", "stills_pack": "PASS",
-                   "band_fit": "PASS"},
+                   "band_fit": "PASS", "face_overlap": "PASS"},
         "probes": probes,
         "band_fit": band_fit,
+        "face_check": face_check,
+        "face_adjudications_sha256": face_adjudications_sha,
         "window_gates": wg["window_gates"],
         "asset_mix": mix,
         "asr_words_sha256": sha256_bytes(asr_raw),
