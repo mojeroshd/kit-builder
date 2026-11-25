@@ -775,7 +775,18 @@ def pair_shot(shot, asr_words, variants=frozenset()):
     # before its cue boundary — missed the exemption by
     # 0.003 s against the quantized end. Without a cue end the
     # shot end remains the reference (pre-v2.10 behaviour).
-    _ref_end = shot.get("cue_end", shot["end"])
+    #
+    # The reference is the EARLIER of the two ends: a cue
+    # SHARED across a split (E9_49/E9_50 share cue E9_104,
+    # whose span ends with the second shot) ends AFTER this
+    # shot, and the next shot's words inside the shared span
+    # are not this shot's leftovers — the shot end governs
+    # there (the E9_52 precedent above). The E9 back-test
+    # caught the uncapped version flagging E9_49's successor
+    # quote ("the dollar is") as omitted speech.
+    _ref_end = shot["end"]
+    if shot.get("cue_end") is not None:
+        _ref_end = min(_ref_end, shot["cue_end"])
     leftover = [f for f, astart, *_ in forms[cur:]
                 if astart < _ref_end - 0.1]
     if leftover:

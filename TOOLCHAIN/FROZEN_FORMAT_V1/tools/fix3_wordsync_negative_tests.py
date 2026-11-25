@@ -175,6 +175,34 @@ lab_shot_cue = shot("silver fell", [1.0, 1.6], start=19.0,
 _, problems, _ = wsa.pair_shot(lab_shot_cue, lab_atoms)
 check("D7 with the cue end the LAB_007 shape is exempt",
       problems == [], str(problems))
+# The split-cue shape (E9 back-test catch): E9_49/E9_50 share
+# cue E9_104, whose span ends at 552.161 — AFTER E9_49's own
+# end (548.2667). The next shot's first word ("The", of the
+# quote E9_50 shows) starts 0.007 s before E9_49's end. The
+# reference is the EARLIER of cue end and shot end, so the
+# shared cue must not extend this shot's responsibility:
+# no leftover violation. (The uncapped cue-end reference
+# flagged "the dollar is" as omitted speech on sealed E9
+# data — a false positive the back-test caught.)
+split_atoms = asr(("history", 543.37, 543.6),
+                  ("puts", 543.7, 544.0),
+                  ("the", 548.26, 548.4),
+                  ("dollar", 548.4, 548.66))
+split_shot = shot("history puts", [0.0, 0.33], start=543.37,
+                  end=548.2667, cue_end=552.161)
+_, problems, _ = wsa.pair_shot(split_shot, split_atoms)
+check("D7 split cue: the next shot's first words inside a "
+      "shared cue are not this shot's leftovers",
+      not any("not shown on screen" in p for p in problems),
+      str(problems))
+mid_atoms = asr(("history", 543.37, 543.6),
+                ("puts", 543.7, 544.0),
+                ("silently", 546.0, 546.4))
+_, problems, _ = wsa.pair_shot(split_shot, mid_atoms)
+check("D7 split cue: a genuinely omitted mid-shot word "
+      "still flags",
+      any("not shown on screen" in p for p in problems),
+      str(problems))
 # audit() threads a cue_ends map (cue id -> span end) onto the
 # shots it audits; the shot names its cues via narration.
 shotlist = {"shots": [dict(lab_shot, narration={"cue_ids": [7]})]}
