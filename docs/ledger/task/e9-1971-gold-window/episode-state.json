@@ -25,6 +25,61 @@
       "sealed_on": "2026-11-24T12:00:00+00:00",
       "sha256": "55bfc47742ecc7a715a9eeb110f65a065edce366e81b7cc538a763c279a48d2d"
     },
+    "final_package": {
+      "artifact": "final-package-record.json",
+      "attestations": [
+        {
+          "rule": "P1",
+          "status": "done"
+        },
+        {
+          "rule": "P2",
+          "status": "done"
+        },
+        {
+          "rule": "P3",
+          "status": "done"
+        },
+        {
+          "rule": "P4",
+          "status": "done"
+        },
+        {
+          "rule": "P5",
+          "status": "done"
+        },
+        {
+          "rule": "P6",
+          "status": "done"
+        },
+        {
+          "rule": "P7",
+          "status": "done"
+        }
+      ],
+      "date": "2026-11-25",
+      "evidence": {
+        "files": {
+          "final_package_report": {
+            "artifact": "final-package-report.md",
+            "sha256": "12b41e11f35b218ba0090240ad12a51b3abacfa07cf14aa077ada26ebfaf5267"
+          },
+          "owner_decision": {
+            "artifact": "owner-decision-20261125.md",
+            "sha256": "c72e2b40cbadc5d636ecab539c1e70033278f9f22c44155fdc48c1c092f58cec"
+          },
+          "part1_report": {
+            "artifact": "final-package-part1-report.md",
+            "sha256": "77ae7ae30e3eeac3efb1aa959b2b3fb29e0e7b7e74904909562593e9e54b5adf"
+          }
+        },
+        "reviewer": "Agent (E9 final_package part 2)"
+      },
+      "prev_digest": "77b3c3fbe0f5429060999290538ac4e308183352a872f15a46d7d1edd3d7f399",
+      "recorded_by": "Agent (E9 final_package part 2)",
+      "sealed_on": "2026-11-25T12:00:00+00:00",
+      "sha256": "3f29f0b8dd32e9014556b7b38eed4e13650577136463a4b2c9c6eec79b282dc3"
+    },
     "full_render": {
       "artifact": "full-render-record.json",
       "attestations": [
@@ -476,5 +531,5 @@
       "sha256": "a89786fb907b8622a15734bd8ddc60625c2ef972dca2370549ebdd61b715332f"
     }
   },
-  "state_sha256": "79b7f6fa75bd967bd34168b53087e3ee9589a7fb2d5d5214a8b520b6ac1d1c97"
+  "state_sha256": "ff3cf2032a95d23256d093d346b0f0e7626702ed31599307cc3ceb1b94b97dde"
 }
