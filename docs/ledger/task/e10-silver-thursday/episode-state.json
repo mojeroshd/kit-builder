@@ -121,7 +121,50 @@
       "recorded_by": "Agent (E10 topic build)",
       "sealed_on": "2026-11-25T12:00:00+00:00",
       "sha256": "989f9d3f3ce0010049379eb7b792c0f1bb7c81796b02c73ba3eb463fd72808ae"
+    },
+    "voice": {
+      "artifact": "voice.md",
+      "attestations": [
+        {
+          "rule": "V2",
+          "status": "done"
+        },
+        {
+          "rule": "V3",
+          "status": "done"
+        },
+        {
+          "rule": "V4",
+          "status": "done"
+        },
+        {
+          "rule": "V5",
+          "status": "done"
+        },
+        {
+          "rule": "V6",
+          "status": "done"
+        },
+        {
+          "rule": "V7",
+          "status": "done"
+        }
+      ],
+      "checks": {
+        "repair_log": "voice.md",
+        "repair_requests": 6,
+        "synthesis_requests": 5,
+        "tts_journal": {
+          "artifact": "tts-journal.jsonl",
+          "sha256": "e20009301e815bcf9f471eedd50cee8876f21d7c9021263864db43d06002d566"
+        }
+      },
+      "date": "2026-11-25",
+      "prev_digest": "252c7e731e778ce345d26da41c28d90be3b7a0755027c4e9b3570f44784e9581",
+      "recorded_by": "E10 voice production agent",
+      "sealed_on": "2026-11-25T12:00:00+00:00",
+      "sha256": "b880cf0452fdf3defda2bce0ac83c9e52b0d78b5b5132a7af9eac1bc31b73f8e"
     }
   },
-  "state_sha256": "2a0206adbed50db78a52df5929d68c88b72da24f26cef1ed21efd82b6bf4536e"
+  "state_sha256": "5f0c652fa10d05db0d0a4a02df121a39aba50810f9497b69f9f3f2fea29b5381"
 }
