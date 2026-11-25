@@ -811,11 +811,32 @@ function buildDualLineChart(shot, ctx, plot, L) {
   const placed = []; // placed callout boxes {x, y, w} — mutual clearance
   const callouts = [];
   const nameLabels = [];
+  const nameDeferred = [false, false];
+  // Every series' points, computed up front (v2.10, D4):
+  // placement must see ALL point markers, not only the
+  // series being placed — v2.9 tested callouts against
+  // previously placed callout boxes only, so a callout could
+  // be placed over the OTHER series' marker (the lab's S14:
+  // the SPOT start dot painted over the FUTURES start
+  // callout "$46.80", hiding its middle digits).
+  const allPts = series.map((ser) => ser.points.map((p, i) => [
+    round2(plot.x + padX + i * stepX),
+    round2(yOf(p.value)),
+  ]));
+  const discs = allPts.flatMap((pts) => pts.map(([cx, cy], i) => ({
+    x: cx, y: cy, r: (i === n - 1 ? 10 : 5.5) * s,
+  })));
+  // Separated = clear by the 4 px convention. Positions are
+  // round2-quantized, so the comparison carries a 0.01
+  // epsilon — a designed exact-4 clearance (a callout above
+  // its own point sits at exactly discR + 4) must not flip
+  // on float dust (347.96000000000004 vs 347.96).
+  const hitsDisc = (x, y, w) => discs.some((d) => !(
+    x + w + 4 <= d.x - d.r + 0.01 || d.x + d.r + 4 <= x + 0.01
+    || y + valueH + 4 <= d.y - d.r + 0.01
+    || d.y + d.r + 4 <= y + 0.01));
   const outSeries = series.map((ser, si) => {
-    const pts = ser.points.map((p, i) => [
-      round2(plot.x + padX + i * stepX),
-      round2(yOf(p.value)),
-    ]);
+    const pts = allPts[si];
     const peakI = ser.points.indexOf(ser.points.reduce((a, b) => (b.value > a.value ? b : a)));
     const CALLOUT_CLEAR = 4;
     for (const i of new Set([0, peakI, n - 1])) {
@@ -834,7 +855,8 @@ function buildDualLineChart(shot, ctx, plot, L) {
       const inside = (b) => b.x >= plot.x - 0.01 && b.y >= plot.y - 0.01
         && b.x + vw <= plot.x + plot.w + 0.01 && b.y + valueH <= plot.y + plot.h + 0.01;
       const clear = (b) => !placed.some((q) => b.x < q.x + q.w + 4 && q.x < b.x + vw + 4
-        && b.y < q.y + valueH + 4 && q.y < b.y + valueH + 4);
+        && b.y < q.y + valueH + 4 && q.y < b.y + valueH + 4)
+        && !hitsDisc(b.x, b.y, vw);
       const pick = candidates.find((b) => inside(b) && clear(b));
       if (!pick) {
         throw new LimitError(`${shot.shot_id}: DualLineChart callout ${JSON.stringify(vt)} (series ${si} point ${i}) cannot be placed clear of its marker and the other callouts inside the plot`);
@@ -852,13 +874,23 @@ function buildDualLineChart(shot, ctx, plot, L) {
     const nx = pts[n - 1][0] - 18 * s - nw;
     let ny = pts[n - 1][1] - valueH / 2;
     const hitsPlaced = (y) => placed.some((q) => nx < q.x + q.w + 4 && q.x < nx + nw + 4
-      && y < q.y + valueH + 4 && q.y < y + valueH + 4);
+      && y < q.y + valueH + 4 && q.y < y + valueH + 4)
+      || hitsDisc(nx, y, nw);
     for (let tries = 0; tries < 4 && hitsPlaced(ny); tries++) {
       ny += (tries % 2 === 0 ? 1 : -1) * (valueH + 4) * Math.ceil((tries + 1) / 2);
     }
     ny = Math.max(plot.y, Math.min(plot.y + plot.h - valueH, ny));
     if (hitsPlaced(ny)) {
-      throw new LimitError(`${shot.shot_id}: DualLineChart series name ${JSON.stringify(ser.name)} cannot be placed clear of the callouts`);
+      // v2.10 (lab F-CHART-1): DEFER, do not throw. When both
+      // series end at the same value at the axis minimum, the
+      // second name must clear BOTH series' final callouts in
+      // the corner and none of the four stepped positions is
+      // clear — v2.9 threw here, before the post-loop joint
+      // stagger (which searches edge/flush positions too)
+      // could run, so the exact same-close chart was
+      // unrepresentable. The joint search below decides; it
+      // still fails closed when no feasible pair exists.
+      nameDeferred[si] = true;
     }
     const nameLabel = chartLabel(ser.name, nx, ny, nw, 'garamond700', labelSize, SERIES_COLORS[si], 'left');
     callouts.push(nameLabel);
@@ -874,18 +906,22 @@ function buildDualLineChart(shot, ctx, plot, L) {
   });
   // Post-loop: shift each name clear of the OTHER series'
   // callouts (placed after it in the loop), then stagger.
-  for (const nl of nameLabels) {
+  for (const [ni, nl] of nameLabels.entries()) {
     const hits = (y) => placed.some((q) => nl.x < q.x + q.w + 4 && q.x < nl.x + nl.w + 4
-      && y < q.y + valueH + 4 && q.y < y + valueH + 4);
+      && y < q.y + valueH + 4 && q.y < y + valueH + 4)
+      || hitsDisc(nl.x, y, nl.w);
     let y = nl.y;
     for (let tries = 0; tries < 4 && hits(y); tries++) {
       y += (tries % 2 === 0 ? 1 : -1) * (valueH + 4) * Math.ceil((tries + 1) / 2);
     }
     y = Math.max(plot.y, Math.min(plot.y + plot.h - valueH, y));
     if (hits(y)) {
-      throw new LimitError(`${shot.shot_id}: DualLineChart series name ${JSON.stringify(nl.text)} cannot be placed clear of the callouts`);
+      // v2.10 (lab F-CHART-1): defer to the joint search
+      // below instead of throwing (see the in-loop note).
+      nameDeferred[ni] = true;
+    } else {
+      nl.y = round2(y);
     }
-    nl.y = round2(y);
   }
   // Name-vs-name stagger: the two end names must not overlap.
   // v2.9 (item 22; harvest-7 audit-3 #11): the v2.7 stagger
@@ -899,10 +935,24 @@ function buildDualLineChart(shot, ctx, plot, L) {
   // sibling's edge; the feasible pair with the least total
   // movement wins, and no feasible pair fails closed like
   // every other unplaceable name.
-  if (Math.abs(nameLabels[0].y - nameLabels[1].y) < valueH + 4) {
+  //
+  // v2.10 (lab F-CHART-1 + F-COLD-1): the search is no longer
+  // gated on the names overlapping each other — it runs
+  // whenever either name was deferred by the stepped
+  // searches above or still touches an obstacle, and its
+  // obstacle set includes the point discs (D4), with
+  // disc-flush candidates. This is the pass that places the
+  // second name in the same-value-at-the-minimum corner.
+  const _nameHits = (nl) => placed.some((q) => nl.x < q.x + q.w + 4 && q.x < nl.x + nl.w + 4
+    && nl.y < q.y + valueH + 4 && q.y < nl.y + valueH + 4)
+    || hitsDisc(nl.x, nl.y, nl.w);
+  if (Math.abs(nameLabels[0].y - nameLabels[1].y) < valueH + 4
+      || nameDeferred[0] || nameDeferred[1]
+      || _nameHits(nameLabels[0]) || _nameHits(nameLabels[1])) {
     const [n0, n1] = nameLabels;
     const clearOf = (nl, y) => !placed.some((q) => nl.x < q.x + q.w + 4 && q.x < nl.x + nl.w + 4
-      && y < q.y + valueH + 4 && q.y < y + valueH + 4);
+      && y < q.y + valueH + 4 && q.y < y + valueH + 4)
+      && !hitsDisc(nl.x, y, nl.w);
     const pairClear = (ya, yb) => !(n0.x < n1.x + n1.w + 4 && n1.x < n0.x + n0.w + 4
       && ya < yb + valueH + 4 && yb < ya + valueH + 4);
     const candsFor = (nl, sib) => {
@@ -912,6 +962,12 @@ function buildDualLineChart(shot, ctx, plot, L) {
         if (nl.x < q.x + q.w + 4 && q.x < nl.x + nl.w + 4) {
           set.add(q.y + valueH + 4);
           set.add(q.y - valueH - 4);
+        }
+      }
+      for (const d of discs) {
+        if (nl.x < d.x + d.r + 4 && d.x - d.r < nl.x + nl.w + 4) {
+          set.add(d.y + d.r + 4);
+          set.add(d.y - d.r - 4 - valueH);
         }
       }
       return [...set].map((c) => round2(Math.max(plot.y, Math.min(plot.y + plot.h - valueH, c))));
@@ -930,6 +986,25 @@ function buildDualLineChart(shot, ctx, plot, L) {
     }
     n0.y = best.ya;
     n1.y = best.yb;
+  }
+  // Final clearance assertion (v2.10, D4): every callout and
+  // name box must clear every point disc and every other
+  // label box under the same 4 px algebra the placement
+  // passes use. The passes above construct clearance; this
+  // assertion is the fail-closed net behind them — a
+  // placement path that ever lets a label onto a marker
+  // fails the build here instead of shipping the overlap
+  // (the lab's S14 shipped exactly that at v2.9).
+  for (const b of callouts) {
+    if (hitsDisc(b.x, b.y, b.w)) {
+      throw new LimitError(`${shot.shot_id}: DualLineChart label ${JSON.stringify(b.text)} ends on a series marker — placement failed its own clearance rule (v2.10, D4)`);
+    }
+    for (const q of callouts) {
+      if (q !== b && b.x < q.x + q.w + 4 && q.x < b.x + b.w + 4
+          && b.y < q.y + valueH + 4 && q.y < b.y + valueH + 4) {
+        throw new LimitError(`${shot.shot_id}: DualLineChart labels ${JSON.stringify(b.text)} and ${JSON.stringify(q.text)} end overlapping — placement failed its own clearance rule (v2.10, D4)`);
+      }
+    }
   }
   return { series: outSeries, labels, callouts };
 }
