@@ -1,7 +1,7 @@
 {
  "tool": "still_preflight.py",
  "version": "2.2",
- "created": "2026-11-25T02:13:19.213882+00:00",
+ "created": "2026-11-25T02:31:17.142928+00:00",
  "shotlist_sha256": "0021c723385722ed8acc74b232f86883768f9c337799f7baa559349cf29cb6ab",
  "pool_sha256": "4a9258820dab6e75a28d949b8e65cc6d5719d281e7d5f0f844feb8df3d420498",
  "cues_sha256": "b164741eab9f33667657dce032f8e141324685e83c29b3ad78a28adcfa01fe94",
@@ -518,7 +518,7 @@
   "total_seconds": 565.934
  },
  "asr_words_sha256": "a43cf0b7b0f45e62b111d7d1c4520d52e4837163a1f4a7f51220f61b6f0e60b9",
- "adjudications_sha256": "8987eb83643b29f10f88e3a0a28c21e987f4e1474c447cd32dd8fbbbe752b100",
+ "adjudications_sha256": "d61352360f991d5b53018388919cf2a233841560c65b363530f914470b6d2d52",
  "stills": {
   "dir": "/home/hatch/workspace/studio-work/runtime/e9/frozen/stills",
   "render_step": "host-render: stills rendered by the host project between the geometry and pack layers, from the manifest this record binds (manifest_sha256)",
@@ -1151,5 +1151,5 @@
    }
   ]
  },
- "record_sha256": "fd1edc7803d6bfbc979ea1a885e918c63bc2285a737fc3ab11f7e1606c0d8294"
+ "record_sha256": "ab13d44b518d63db7b5148af72c1d6508c0efdabf1ecccff6b0ca76151b54609"
 }
