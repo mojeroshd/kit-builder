@@ -38,15 +38,26 @@ def _timestamp(value):
         raise ValueError('bad timestamp: ' + value)
     return ((hours * 60 + minutes) * 60 + seconds) * 1000 + millis
 
-def validate_srt(data, narration, notes=None):
+def validate_srt(data, narration, notes=None, *, duration_ms=None,
+                 word_times=None):
     try:
-        text = data.decode('utf-8')
+        # v2.7 (harvest-5 F23): a UTF-8 BOM is a file signature,
+        # not content — utf-8-sig strips it when present and is
+        # identical to utf-8 when absent. v2.6 rejected BOM'd
+        # SRTs outright ('SRT must be UTF-8' on the index line).
+        text = data.decode('utf-8-sig')
     except UnicodeDecodeError as exc:
         raise ValueError('SRT must be UTF-8') from exc
     text = text.replace('\r\n', '\n')
     if '\r' in text or not text.strip():
         raise ValueError('invalid SRT structure')
     blocks = re.split(r'\n\s*\n', text.strip())
+    if word_times is not None \
+            and len(word_times) != len(narration.split()):
+        raise ValueError(
+            f'timing record carries {len(word_times)} word times '
+            f'for {len(narration.split())} narration words — the '
+            f'timing record does not describe this narration')
     words, previous_end = [], 0
     for expected, block in enumerate(blocks, 1):
         lines = block.split('\n')
@@ -60,21 +71,71 @@ def validate_srt(data, narration, notes=None):
         start, end = map(_timestamp, parts)
         if start < previous_end:
             overlap_ms = previous_end - start
-            if overlap_ms >= TIMING_TOLERANCE_MS:
+            # v2.7 (harvest-5 F24): the owner decision accepts a
+            # discrepancy strictly under one-third of a second —
+            # 333 ms IS under 333.33 ms and passes with the note;
+            # 334 ms fails. v2.6 compared >= 333 and failed the
+            # boundary the decision accepts.
+            if overlap_ms > TIMING_TOLERANCE_MS:
                 raise ValueError('SRT cue overlap or nonmonotonic time')
             if notes is not None:
                 notes.append(f'cue {expected}: start is {overlap_ms} ms before the previous cue end; accepted under the {TIMING_TOLERANCE_MS} ms timing tolerance (owner decision 2026-11-18), no correction applied')
         if end <= start:
             raise ValueError('SRT cue end must follow start')
+        if duration_ms is not None \
+                and end > duration_ms + TIMING_TOLERANCE_MS:
+            # v2.7 (harvest-5 F25): cue times are bounded by the
+            # episode's own duration — v2.6 accepted a cue ending
+            # at 99:59:59,999 for a ten-minute episode.
+            raise ValueError(
+                f'SRT cue {expected}: ends at {end / 1000:.2f}s, '
+                f'past the episode duration {duration_ms / 1000:.2f}s')
         cue_words = ' '.join(lines[2:]).split()
-        need_ms = max(CAPTION_MIN_CUE_MS,
-                      len(cue_words) * 1000 / CAPTION_MAX_WORDS_PER_SECOND)
-        shortfall_ms = need_ms - (end - start)
+        if word_times is not None and cue_words:
+            # v2.7 (harvest-6 F-3/RT-03): cue times are checked
+            # against the handoff's own word timings — v2.6
+            # compared only the word stream, so an SRT shifted
+            # by minutes passed every gate. The cue's words are
+            # the next len(cue_words) narration words; their
+            # spoken span is the cue's expected window. Words
+            # moved between cues (rebalance) break the span
+            # match just as a shift does.
+            first = len(words)
+            last = first + len(cue_words) - 1
+            exp_start, exp_end = word_times[first][0], \
+                word_times[last][1]
+            if start < exp_start - TIMING_TOLERANCE_MS \
+                    or start > exp_start + TIMING_TOLERANCE_MS \
+                    or end < exp_end - TIMING_TOLERANCE_MS \
+                    or end > exp_end + TIMING_TOLERANCE_MS:
+                raise ValueError(
+                    f'SRT cue {expected}: [{start / 1000:.2f}s, '
+                    f'{end / 1000:.2f}s] does not match the '
+                    f'spoken span of its words '
+                    f'[{exp_start / 1000:.2f}s, '
+                    f'{exp_end / 1000:.2f}s] in the timing '
+                    f'record — captions desynced from the audio')
+        # v2.7 (harvest-6 F-6): the reading-speed CEILING (words
+        # per second) is a hard bound — the timing tolerance no
+        # longer discounts it (an 8-word cue in 1.001 s passed
+        # v2.6 at an effective ~8 wps against the documented
+        # 6 wps). The 1.2 s absolute floor keeps the standing
+        # tolerance note, exactly as before.
+        rate_need_ms = len(cue_words) * 1000 / CAPTION_MAX_WORDS_PER_SECOND
+        if (end - start) < rate_need_ms - 1e-9:
+            raise ValueError(
+                f'SRT cue {expected}: reading-speed violation — '
+                f'{len(cue_words)} words in {(end - start) / 1000:.2f}s '
+                f'needs {rate_need_ms / 1000:.2f}s at the '
+                f'{CAPTION_MAX_WORDS_PER_SECOND:.0f} wps ceiling '
+                f'(a cue viewers cannot read)')
+        shortfall_ms = CAPTION_MIN_CUE_MS - (end - start)
         if shortfall_ms >= TIMING_TOLERANCE_MS:
             raise ValueError(
                 f'SRT cue {expected}: reading-speed violation — '
                 f'{len(cue_words)} words in {(end - start) / 1000:.2f}s '
-                f'needs {need_ms / 1000:.2f}s (a cue viewers cannot read)')
+                f'needs {CAPTION_MIN_CUE_MS / 1000:.2f}s (a cue '
+                f'viewers cannot read)')
         if shortfall_ms > 0 and notes is not None:
             notes.append(f'cue {expected}: displays {shortfall_ms:.0f} ms under its reading-time floor; accepted under the {TIMING_TOLERANCE_MS} ms timing tolerance (owner decision 2026-11-18), no correction applied')
         previous_end = end
@@ -144,15 +205,20 @@ def validate_metadata(draft, claims, shots, fps):
     for chapter in chapters:
         if chapter.get('shot_id') not in indexes or not isinstance(chapter.get('title'), str) or not chapter['title'].strip():
             raise ValueError('chapter must name an actual shot and title')
-        starts.append(indexes[chapter['shot_id']] // fps)
+        # v2.7 (harvest-5 F26): chapters are validated on TRUE
+        # times (frame / fps), not floored seconds — v2.6's
+        # flooring let a chapter "start at zero" 0.9 s into the
+        # episode and certified a true 9 s gap as 10 s. The
+        # description clock still displays floored seconds.
+        starts.append(indexes[chapter['shot_id']] / fps)
         check_claims(chapter.get('claim_ids'), claims)
-    if starts[0] != 0 or any(b - a < 10 for a,b in zip(starts, starts[1:])) or shots[-1]['end_frame'] // fps - starts[-1] < 10:
+    if starts[0] != 0 or any(b - a < 10 for a,b in zip(starts, starts[1:])) or shots[-1]['end_frame'] / fps - starts[-1] < 10:
         raise ValueError('chapters must start at zero and each last at least 10 seconds of the handoff')
     if not isinstance(tags, list) or not tags or any(not isinstance(t, str) or not t.strip() or ',' in t for t in tags):
         raise ValueError('invalid tags')
     if sum(len(t) + (2 if ' ' in t else 0) for t in tags) + len(tags) - 1 > 500:
         raise ValueError('tags exceed YouTube 500-character limit')
-    def clock(n): return f'{n//60}:{n%60:02d}'
+    def clock(n): return f'{int(n)//60}:{int(n)%60:02d}'
     desc = '\n\n'.join(x['text'] for x in parts) + '\n\nSources:\n' + '\n'.join(sources) + '\n\nImage credits:\n' + '\n'.join(credits) + '\n\nChapters:\n' + '\n'.join(clock(n) + ' ' + c['title'] for n,c in zip(starts,chapters)) + '\n\nPRIVATE TEST DRAFT: Never published. Rights and final-video and publication approval remain unverified.'
     if len(desc.encode('utf-8')) > 5000 or any(c in desc for c in '<>'):
         raise ValueError('description violates YouTube limits')
@@ -314,12 +380,26 @@ def run():
         shots = json.loads(z.read('timing/shots.json'))['shots']
         fps = json.loads(z.read('timing/timing.json'))['fps']
         script_bytes = z.read('script/locked-script.md')
+        # v2.7 (harvest-5 F25, harvest-6 F-3): the SRT is checked
+        # against the handoff's own timing — the episode duration
+        # bounds every cue, and each cue must match the spoken
+        # span of its words in timing/words.json.
+        try:
+            words_doc = json.loads(z.read('timing/words.json'))
+        except KeyError:
+            raise ValueError('handoff carries no timing/words.json — '
+                             'caption timing cannot be verified')
     if ledger != actual:
         raise ValueError('claim ledger differs from verified handoff')
     claims = {x['claim_id']: x for x in ledger['claims']}
     if len(claims) != len(ledger['claims']): raise ValueError('duplicate claim IDs')
     timing_notes = []
-    n = validate_srt(srt, locked_narration(script_bytes, shots), timing_notes)
+    word_times = [(round(w['start'] * 1000), round(w['end'] * 1000))
+                  for w in words_doc['words']]
+    duration_ms = round(max(x['end_frame'] for x in shots) / fps * 1000)
+    n = validate_srt(srt, locked_narration(script_bytes, shots),
+                     timing_notes, duration_ms=duration_ms,
+                     word_times=word_times)
     desc = validate_metadata(authored, claims, shots, fps)
     image_result = validate_owner_image(args.owner_image) if args.owner_image else None
     out = Path(args.out)

@@ -25,9 +25,19 @@ class SubtitleTests(unittest.TestCase):
         self.assertEqual(2, count)
         self.assertEqual(1, len(notes))
         self.assertIn('332 ms', notes[0])
-    def test_overlap_at_tolerance_rejected(self):
+    def test_overlap_at_tolerance_passes_with_note(self):
+        # v2.7 (harvest-5 F24): 333 ms is strictly under the
+        # one-third second the owner decision (2026-11-18)
+        # accepts — it passes with the note; the old test pinned
+        # the comparison bug (>= 333) the decision contradicts.
+        notes = []
+        count = pub.validate_srt(self.good.replace('00:00:01,250 -->', '00:00:00,917 -->').encode(), 'Silver rose then fell.', notes)
+        self.assertEqual(2, count)
+        self.assertEqual(1, len(notes))
+        self.assertIn('333 ms', notes[0])
+    def test_overlap_one_ms_past_tolerance_rejected(self):
         with self.assertRaisesRegex(ValueError, 'overlap'):
-            pub.validate_srt(self.good.replace('00:00:01,250 -->', '00:00:00,917 -->').encode(), 'Silver rose then fell.')
+            pub.validate_srt(self.good.replace('00:00:01,250 -->', '00:00:00,916 -->').encode(), 'Silver rose then fell.')
     def test_overlap_above_tolerance_rejected(self):
         with self.assertRaisesRegex(ValueError, 'overlap'):
             pub.validate_srt(self.good.replace('00:00:01,250 -->', '00:00:00,850 -->').encode(), 'Silver rose then fell.')
