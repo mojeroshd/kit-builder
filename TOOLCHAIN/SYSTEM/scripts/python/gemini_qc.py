@@ -416,7 +416,12 @@ TEXT_PROMPT_HEAD = (
 # Local transcript diff (deterministic; the model only transcribes)
 # ---------------------------------------------------------------------------
 
-_TOKEN_RE = re.compile(r"[a-z0-9]+(?:['’][a-z]+)?|\$?\d[\d,]*(?:\.\d+)?")
+# v2.9 (harvest-7 audit-4 F3): the money/decimal alternative
+# comes FIRST. With the word alternative first, "22.6" split
+# into "22" + "6" and "1,200" into "1" + "200" — a CORRECT
+# transcript then diffed against the script's intact decimal
+# and produced major substituted+number_mismatch findings.
+_TOKEN_RE = re.compile(r"\$?\d[\d,]*(?:\.\d+)?|[a-z0-9]+(?:['’][a-z]+)?")
 
 
 def _tokens(text):
@@ -518,7 +523,17 @@ def _number_run_all(tokens, i):
                     and _UNITS[tokens[k]] < 10:
                 frac += str(_UNITS[tokens[k]])
                 k += 1
-            out.add((float(f"{total + cur}.{frac}"), k - i))
+            value = float(f"{total + cur}.{frac}")
+            # v2.9 (audit-4 F3): a scale word after the decimal
+            # belongs to the number ("two point four billion"
+            # is 2.4e9) — this branch used to return before
+            # consuming it, so the word form read 2.4 with a
+            # stray "billion" while the script's "$2.4 billion"
+            # folded the scale: a major on a correct transcript.
+            while k < n and tokens[k] in _SCALES:
+                value *= _SCALES[tokens[k]]
+                k += 1
+            out.add((value, k - i))
             return out
         else:
             break
@@ -536,6 +551,14 @@ def _normalize_tokens(text):
     placeholder plus their reading set, for joint resolution
     against the other side in diff_transcript."""
     text = text.lower().replace("’", "'")
+    # v2.9 (harvest-7 audit-4 F4): the irregular contractions
+    # first — the generic n't rule below turns "can't" into
+    # "ca" + "not" and "won't" into "wo" + "not", stems that
+    # match nothing and manufactured major negation_mismatch
+    # findings on correct narration.
+    text = re.sub(r"\bcan't\b", "cannot", text)
+    text = re.sub(r"\bwon't\b", "will not", text)
+    text = re.sub(r"\bshan't\b", "shall not", text)
     text = re.sub(r"n't\b", " not", text)
     text = re.sub(r"'re\b", " are", text)
     text = re.sub(r"'ve\b", " have", text)
@@ -547,6 +570,12 @@ def _normalize_tokens(text):
            and re.fullmatch(r"\$?\d[\d,]*", raw[k + 1]) else t
            for k, t in enumerate(raw)]
     out, ambiguous = [], []
+    # v2.9 (harvest-7 audit-3 #8): currency units are tracked
+    # per side. The money combine below CONSUMES the unit
+    # word into the NUM token, so "five dollars" and "five
+    # pounds" used to normalize identically — a unit swap
+    # was invisible. A leading $ is the dollar unit.
+    units = {}
     i = 0
     while i < len(raw):
         readings = _number_run_all(raw, i)
@@ -558,9 +587,14 @@ def _normalize_tokens(text):
         length = max(lengths)
         values = {v for v, ln in readings if ln == length}
         j = i + length
+        dollar_sign = raw[i].startswith("$")
+        if dollar_sign:
+            units["dollars"] = units.get("dollars", 0) + 1
         # Money: NUM dollars [and NUM cents] -> one decimal NUM.
         if len(values) == 1 and j < len(raw) \
                 and raw[j] in ("dollars", "pounds", "euros"):
+            if not dollar_sign:
+                units[raw[j]] = units.get(raw[j], 0) + 1
             value = next(iter(values))
             k = j + 1
             if k + 2 < len(raw) and raw[k] == "and":
@@ -581,7 +615,7 @@ def _normalize_tokens(text):
             ambiguous.append((len(out), values))
             out.append(f"num<?{len(ambiguous) - 1}>")
         i = j
-    return out, ambiguous
+    return out, ambiguous, units
 
 
 def diff_transcript(script_text, transcript_text):
@@ -597,8 +631,8 @@ def diff_transcript(script_text, transcript_text):
     aligns. This is a flagger feeding review, not a judge —
     the pipeline's ASR word-match remains the strict gate.
     """
-    script_tokens, s_amb = _normalize_tokens(script_text)
-    heard_tokens, h_amb = _normalize_tokens(transcript_text)
+    script_tokens, s_amb, s_units = _normalize_tokens(script_text)
+    heard_tokens, h_amb, h_units = _normalize_tokens(transcript_text)
     # Joint resolution of ambiguous number readings (R6's
     # hunk-level equivalence): a reading survives only when the
     # other side can mean the same value — as a definite number
@@ -663,6 +697,36 @@ def diff_transcript(script_text, transcript_text):
             "description": f"Number values differ — script {sorted(s_num)} vs heard {sorted(h_num)}",
             "evidence": f"script numbers: {sorted(s_num.elements())} | heard: {sorted(h_num.elements())}",
         })
+    # v2.9 (audit-3 #8): the two erasures the definite-number
+    # tripwire cannot see. (a) Currency units: consumed into
+    # the NUM token, so they are compared as their own
+    # multiset — "five dollars" vs "five pounds" differs.
+    # (b) Ambiguous numbers: year-style phrases ("nineteen
+    # seventy-one" vs "nineteen seventy-two") stay unresolved
+    # placeholders on BOTH sides and were excluded above; the
+    # multiset of their reading-set signatures is compared,
+    # so a changed year trips even though neither side ever
+    # resolved to a definite value.
+    if s_units != h_units:
+        findings.append({
+            "type": "currency_mismatch", "severity": "major", "timestamp": "",
+            "location": "audio",
+            "description": f"Currency units differ — script {s_units} vs heard {h_units}; a swapped unit changes the claim",
+            "evidence": f"script units: {s_units} | heard: {h_units}",
+        })
+
+    def _amb_sigs(tokens, amb):
+        return Counter(frozenset(vals) for idx, vals in amb
+                       if tokens[idx].startswith("num<?"))
+    s_sig, h_sig = _amb_sigs(script_tokens, s_amb), \
+        _amb_sigs(heard_tokens, h_amb)
+    if s_sig != h_sig:
+        findings.append({
+            "type": "number_mismatch", "severity": "major", "timestamp": "",
+            "location": "audio",
+            "description": "Ambiguous (year-style) number readings differ between script and narration",
+            "evidence": f"script readings: {[sorted(s) for s in s_sig.elements()]} | heard: {[sorted(s) for s in h_sig.elements()]}",
+        })
     return findings
 
 
@@ -672,11 +736,38 @@ def diff_transcript(script_text, transcript_text):
 
 def _findings_pass(send, key, model, parts, counter, what):
     result, _raw = generate_json(send, key, model, parts, FINDINGS_SCHEMA, counter, what)
+    # v2.9 (harvest-7 audit-5 G1/G2/G3): a reply with no
+    # "findings" key used to default to an empty list — a
+    # PASS manufactured from silence; findings: null crashed
+    # with an uncaught TypeError and no report; and a
+    # severity spelled "critical" or "Major" matched nothing
+    # in verdict_for and passed. All three are now QCError
+    # (the pass records INCOMPLETE, exit 3), and severities
+    # are normalized to the canonical lowercase vocabulary.
+    if not isinstance(result, dict) \
+            or not isinstance(result.get("findings"), list):
+        raise QCError(
+            f"{what}: the model's reply carries no findings "
+            f"list — a reply without findings is a failed "
+            f"pass, not a clean one (v2.9, audit-5 G1/G3)")
     findings = []
-    for item in result.get("findings", []):
+    for item in result["findings"]:
+        if not isinstance(item, dict):
+            raise QCError(
+                f"{what}: a finding is not an object: "
+                f"{item!r} (v2.9, audit-5 G3)")
+        severity = str(item.get("severity", "info")) \
+            .strip().lower()
+        if severity not in ("blocker", "major", "minor", "info"):
+            raise QCError(
+                f"{what}: unknown severity "
+                f"{item.get('severity')!r} — not in the "
+                f"canonical vocabulary (blocker/major/minor/"
+                f"info); refusing to guess its weight "
+                f"(v2.9, audit-5 G2)")
         findings.append({
             "type": str(item.get("type", "other")),
-            "severity": str(item.get("severity", "info")),
+            "severity": severity,
             "timestamp": str(item.get("timestamp", "")),
             "location": str(item.get("location", "")),
             "description": str(item.get("description", "")),
@@ -833,6 +924,12 @@ def verdict_for(pass_records):
         return "FAIL"
     if severities & {"minor", "info"}:
         return "REVIEW"
+    # v2.9 (harvest-7 audit-2 F6): a windowed (sliced) run
+    # used to return a plain PASS, indistinguishable from a
+    # full-film review. A clean windowed run is PARTIAL —
+    # the windows were clean; the film was not reviewed.
+    if any("window" in p for p in pass_records):
+        return "PARTIAL"
     return "PASS"
 
 

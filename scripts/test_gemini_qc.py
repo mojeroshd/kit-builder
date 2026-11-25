@@ -106,6 +106,44 @@ class DiffTests(unittest.TestCase):
         findings = qc.diff_transcript(script, heard)
         self.assertTrue(any(f["type"] == "dropped_words" and f["severity"] == "major" for f in findings))
 
+    # v2.9 (harvest-7 fix round 2, item 16) — the audit-4 F3/F4
+    # false majors on CORRECT transcripts, and the audit-3 #8
+    # erasures.
+    def test_decimal_and_comma_group_are_not_false_majors(self):
+        script = "The rate hit 22.6 percent on 1,200 contracts."
+        heard = "The rate hit twenty-two point six percent on one thousand two hundred contracts."
+        self.assertEqual(qc.diff_transcript(script, heard), [])
+
+    def test_scale_word_after_decimal_is_not_a_false_major(self):
+        script = "The loan was $2.4 billion in total."
+        heard = "The loan was two point four billion dollars in total."
+        self.assertEqual(qc.diff_transcript(script, heard), [])
+
+    def test_irregular_contractions_are_not_false_majors(self):
+        script = "He can't pay and won't pay."
+        heard = "He cannot pay and will not pay."
+        self.assertEqual(qc.diff_transcript(script, heard), [])
+
+    def test_currency_swap_trips_a_major(self):
+        script = "He paid five dollars for the note."
+        heard = "He paid five pounds for the note."
+        findings = qc.diff_transcript(script, heard)
+        self.assertTrue(any(f["type"] == "currency_mismatch"
+                            and f["severity"] == "major"
+                            for f in findings))
+
+    def test_year_style_number_change_trips_a_major(self):
+        script = "In nineteen seventy-one the window closed."
+        heard = "In nineteen seventy-two the window closed."
+        findings = qc.diff_transcript(script, heard)
+        self.assertTrue(any(f["type"] == "number_mismatch"
+                            and f["severity"] == "major"
+                            for f in findings))
+
+    def test_year_style_number_unchanged_is_clean(self):
+        text = "In nineteen seventy-one the window closed."
+        self.assertEqual(qc.diff_transcript(text, text), [])
+
 
 class ParseTests(unittest.TestCase):
     def test_plain_json(self):
@@ -286,6 +324,57 @@ class VerdictTests(unittest.TestCase):
         self.assertEqual(qc.verdict_for([self._rec(severities=["major"])]), "FAIL")
         self.assertEqual(qc.verdict_for([self._rec(status="error")]), "INCOMPLETE")
         self.assertEqual(qc.verdict_for([self._rec(status="rate_limited")]), "INCOMPLETE")
+
+    def test_windowed_clean_run_is_partial_not_pass(self):
+        # v2.9 (audit-2 F6): a sliced run must not read as a
+        # full-film PASS.
+        rec = self._rec()
+        rec["window"] = {"start_s": 0, "end_s": 60}
+        self.assertEqual(qc.verdict_for([rec]), "PARTIAL")
+        self.assertEqual(qc.verdict_for([self._rec(), rec]), "PARTIAL")
+
+
+class FindingsPassTests(unittest.TestCase):
+    """v2.9 (audit-5 G1/G2/G3): the findings pass fails closed."""
+
+    def test_missing_findings_key_is_qcerror(self):
+        orig = qc.generate_json
+        try:
+            qc.generate_json = lambda *a, **kw: ({"summary": "ok"}, "")
+            with self.assertRaises(qc.QCError):
+                qc._findings_pass(None, None, "m", [], [0], "t")
+        finally:
+            qc.generate_json = orig
+
+    def test_null_findings_is_qcerror_not_typeerror(self):
+        orig = qc.generate_json
+        try:
+            qc.generate_json = lambda *a, **kw: ({"findings": None}, "")
+            with self.assertRaises(qc.QCError):
+                qc._findings_pass(None, None, "m", [], [0], "t")
+        finally:
+            qc.generate_json = orig
+
+    def test_unknown_severity_is_qcerror(self):
+        orig = qc.generate_json
+        try:
+            qc.generate_json = lambda *a, **kw: (
+                {"findings": [{"severity": "critical"}]}, "")
+            with self.assertRaises(qc.QCError):
+                qc._findings_pass(None, None, "m", [], [0], "t")
+        finally:
+            qc.generate_json = orig
+
+    def test_capitalized_severity_is_normalized(self):
+        orig = qc.generate_json
+        try:
+            qc.generate_json = lambda *a, **kw: (
+                {"findings": [{"severity": "Major", "type": "x"}]}, "")
+            findings, _summary = qc._findings_pass(
+                None, None, "m", [], [0], "t")
+            self.assertEqual(findings[0]["severity"], "major")
+        finally:
+            qc.generate_json = orig
 
 
 if __name__ == "__main__":

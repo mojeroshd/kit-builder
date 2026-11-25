@@ -77,7 +77,7 @@ RIGHTS_BLOCKED = {"case_review_required"}
 # string is not producer output and refuses the upload. A verdict is
 # matched on its leading token because real records annotate it
 # (E5: "INCOMPLETE — provider-blocked (HTTP 503)").
-QC_VERDICTS = {"PASS", "REVIEW", "FAIL", "INCOMPLETE"}
+QC_VERDICTS = {"PASS", "PARTIAL", "REVIEW", "FAIL", "INCOMPLETE"}
 QC_BLOCK_STATUSES = {"ok", "error", "rate_limited"}
 YOUTUBE_UPLOAD_SCOPE = "https://www.googleapis.com/auth/youtube.upload"
 YOUTUBE_CAPTIONS_SCOPE = "https://www.googleapis.com/auth/youtube.force-ssl"
