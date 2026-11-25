@@ -2502,3 +2502,53 @@ same definition (3 consecutive episodes, zero template
 escapes, zero mid-episode library changes). Record:
 docs/ledger/stability-baseline-v26-20261124.json; the v2.5
 and v2.4 baseline files stand as history.
+
+### Addendum (same day) — v2.6 scope additions: red-team harvests 2–4
+
+Three more reports landed while the build was open (F1–F3,
+C4, G1–G7; verification logs runtime/red-team/verify2/3/
+4-20261124, every item confirmed by execution) and were
+folded into this build as separate commits rather than a
+v2.6.1, because the branch had not merged. The full
+per-finding record is in docs/FROZEN_FORMAT_V1.md's v2.6
+additions section. Decisions worth naming here:
+
+- **C3 not changed, deliberately.** The workflow audit
+  confirmed _git_seal_errors skips silently when a seal is
+  absent from git history. Making the skip "visible" would
+  require a warnings channel the verify API does not have
+  (its contract returns blocking errors), and the skip
+  paths are documented design: the gate also runs on
+  exported packets with no .git and on records not yet
+  committed, where there is no git clock to check against.
+  Bolting prints onto a cached library call would change
+  CLI output the suite asserts. Left as is; the trust-model
+  items around it (attestation provenance, na scoping,
+  cross-episode reuse) go to شورا as a design question
+  before E10, per the audit's own framing — and the
+  cold-review triage schema is NOT tightened (owner
+  ruling, 2026-11-22).
+- **G7 — the E8 retro-break is recorded, not repaired.**
+  Root cause (evidence in the G7 commit): the v2.5 metrics
+  correction itself. The credit-avoidance caption zone and
+  the fit check are byte-identical at the v2.2 bump; under
+  true metrics E8_47's credit re-measures +31.64 px wider
+  and its caption no longer fits the zone it legitimately
+  shrinks. Consequences, stated plainly: **the sealed E8
+  shotlist cannot rebuild its manifest under v2.5+** —
+  one shot of one sealed episode. Sealed E8 stands exactly
+  as published (manifest, video, seals untouched); the
+  builder stays fail-closed for all data, with NO legacy
+  tolerance; any future E8 re-render would first shorten
+  that credit or caption as a data fix under the then-
+  current rules. The v2.5 acceptance's back-test claims
+  were auditor runs and manifest re-measurements, never
+  rebuilds, so no claim is corrected — but from this
+  build on, "back-tested" must name WHICH tool ran.
+- **B1's calibration and F3's thresholds are data, not
+  doctrine.** Both were set by measuring the delivered
+  corpus (303 caption cues; 22 golden pairs) and are
+  recorded with their evidence next to the constants; if
+  legitimate future data outruns them, the constants are
+  revisited with new corpus evidence, never loosened ad
+  hoc for a single episode.

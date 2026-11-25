@@ -2306,3 +2306,100 @@ E10 (see the v2.6 stability record).
   a fabricated register in one commit is indistinguishable
   from the legitimate ride-along — and breaks the
   episode-state hash chain independently (see DECISIONS).
+
+### v2.6 scope additions — harvests 2–4 (same build, 2026-11-24)
+
+Three further red-team reports landed while the build was
+open; all findings were confirmed by execution before fixing
+(verification logs runtime/red-team/verify2/3/4-20261124/)
+and landed as separate commits on the same branch. No
+template or golden change in any of them (the F1 metrics
+re-bake ADDS glyphs only — every existing value identical).
+
+- **F1/F4 — section J fails closed on unmeasurable glyphs.**
+  §J silently skipped any element whose first/last glyph was
+  missing from the face's ink table (™ • † ‡ ′ ″ ‰ − were
+  absent from all five faces), so a clipped line ending in ™
+  passed uncounted. The tables now bake the punctuation the
+  production fonts carry (14 additions per Garamond face, 12
+  per Playfair), and an element is judged only when EVERY
+  glyph of its text has metrics in its face; anything else
+  is an UNJUDGEABLE failure line. Glyphs the fonts genuinely
+  lack (‡ ‰) and Greek in the Playfair faces (zero Greek
+  metrics; Garamond carries them) fail closed by design —
+  the same rule layout's measureText already enforced.
+- **F2 — asset_mix verifies identity.** `_resolve` trusted
+  asset_id over the shot's actual file: a text-page file
+  wearing a photograph's id classified OBJECTS_PLACES and
+  text_flat_pct fell 50.0 → 0.0 (D15 defeated by
+  relabelling). A pool-entry/shot file mismatch is now a
+  hard data failure naming the shot. E9's packet still
+  computes 39.233% (46/46 agree); E8's sealed mix unchanged.
+- **F3 — golden_diff local gate.** The verdict was
+  whole-frame % only; a removed 600×9 highlight bar (0.260%)
+  passed. Candidate local signals were measured against the
+  real v2.4→v2.5 re-registration pairs first: tile %,
+  window density and blur footprint all rank the DESIGNED
+  pairs worse than the bar and cannot separate them. The
+  separating signal is structural — the largest CONNECTED
+  COMPONENT of changed pixels and its solidity: the bar is
+  one solid 5,400 px component (solidity 1.00); designed
+  shifts form hollow edge components (worst 3,833 px at
+  0.62, none above 0.85). The gate fails at ≥ 4,500 px AND
+  ≥ 0.90 solidity; zero of the 22 real pairs trip it.
+- **C4 — waiver scoping never depends on the environment.**
+  `_waiver_errors` skipped ALL record/stage scoping whenever
+  EPISODE_STATE_EXCEPTIONS_REGISTER was set (even to the
+  real register) or no record path was passed: W1 validated
+  for e9 at any stage. Scoping now depends only on the row,
+  the record path and the stage; the override selects which
+  register file is read, never whether scoping runs; a
+  claim checked without a record path fails closed. The
+  fixture registers name their fixture records by their
+  true relative paths (the fix is on the fixture side, as
+  it should be). The companion C3 item (silent
+  _git_seal_errors skips) was NOT changed: its contract
+  returns blocking errors only and the skips are documented
+  design for exported/uncommitted packets; see DECISIONS.
+- **G1/G2 — the validator sees what the builder sees.**
+  The validator PASSed empty/missing required text on six
+  shapes the builder then rejected; check_window now
+  carries textWindow's presence rule under the same labels,
+  the attribution is checked, and the EndCard + PhotoCard
+  sublines are bound to their hold checks (an EndCard
+  subline needing 4.40 s on a 2.80 s hold passed before).
+  In layout, QuoteCard's length read no longer precedes
+  textWindow, so a missing quote text is the NAMED
+  violation, not a JS TypeError.
+- **G3/G4 — formatter binding + counter sanity in the
+  validator.** src/format.mjs's value↔valueText binding is
+  ported to Python and applied by structural walk (a chart
+  declaring 2.7 and drawing "$2.8M" passed before); a
+  counting value whose text carries no number is rejected
+  with the builder's message. Validator output on E8's and
+  E9's full shotlists is byte-identical to v2.5's.
+- **G5 — one word definition.** window_gates counted
+  whitespace tokens (a standalone "—" was a "word"); it now
+  uses the documented token-with-a-letter-or-digit rule,
+  identical to the validator and layout. E9_50's recorded
+  text_hold violation was this bug's artifact; the
+  corrected gate passes E9's packet outright.
+- **G6 — no raw tracebacks.** The validator names missing
+  timing fields in a structural pre-check, guards its text
+  reads by type, and wraps the run so any unexpected
+  data-shape error is one structured "malformed input"
+  violation, exit 1.
+- **G7 — the E8_47 retro-break, root-caused and kept
+  closed.** The sealed E8 shotlist fails the v2.5+ builder
+  at E8_47's chart caption. Archaeology: the
+  credit-avoidance caption zone and the fit check are
+  byte-identical at the v2.2 bump (E8's build era); the
+  ONLY change is the v2.5 metrics correction — E8_47's
+  62-char credit re-measures +31.64 px wider, shrinking the
+  caption zone 276.38 → 213.1 (the error's maxWidth to the
+  pixel), and the caption at its 24 px floor measures
+  217.17. The sealed caption width (249.17) is reproduced
+  exactly by the v2.2-era metrics. The zone is correct, the
+  check is right, fail-closed stays, NO legacy tolerance
+  was added; sealed E8 stands as published. The fuzz suite
+  pins the builder's verdict so it cannot loosen silently.
