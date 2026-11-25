@@ -236,7 +236,7 @@ BACKFILL_TOLERANCE = timedelta(hours=24)
 # rule, a governed 'na' must name an exceptions-register row in
 # the attestation's 'register' field, like a waiver.
 NA_NEVER_RULES = frozenset(
-    {'X1', 'X2', 'X3', 'X4', 'X5', 'X6',
+    {'X1', 'X2', 'X3', 'X4', 'X5', 'X6', 'X7',
      'P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7'})
 # D6 machine rule (شورا decision, 2026-11-24; R5-#8): from the
 # governance cutoff, D6 leaves the scene_sample attestation set
@@ -302,7 +302,7 @@ MACHINE_RULES = {'voice': ('V1',),
 ATTESTATION_RULES = {
     'topic': ('T1', 'T2', 'T3', 'T4'),
     'comparison': ('M1', 'M2', 'M3'),
-    'text_lock': ('X1', 'X2', 'X3', 'X4', 'X5', 'X6'),
+    'text_lock': ('X1', 'X2', 'X3', 'X4', 'X5', 'X6', 'X7'),
     'voice': ('V2', 'V3', 'V4', 'V5', 'V6', 'V7'),
     'scene_sample': ('D1', 'D2', 'D3', 'D4', 'D5', 'D7', 'D8',
                      'D9', 'D10', 'D11', 'D12'),
@@ -314,6 +314,7 @@ ATTESTATION_RULES = {
 # or after its adoption date (judged on the entry's own date, like
 # waivers). A rule absent here binds every rules-bound entry.
 RULE_EFFECTIVE_DATES = {('text_lock', 'X6'): '2026-11-22',
+                        ('text_lock', 'X7'): '2026-11-26',
                         # D6-as-attestation binds only entries
                         # dated on or after the stage-rules
                         # checklist's own adoption (2026-11-20):
@@ -2687,6 +2688,117 @@ def _proof_errors(base, entry):
             + v for v in violations]
 
 
+def _quote_plan_errors(base, entry):
+    """Rule X7's mechanical half (v2.10, lab F-QUOTE-1).
+
+    The fidelity model binds every QuoteCard's text to the
+    locked narration (validator A3) — a verbatim source
+    quote the narration never speaks has no QuoteCard path.
+    In the lab that failure surfaced only at scene stage,
+    AFTER text_lock and voice were sealed, because nothing
+    at text stage asked what the episode planned to quote.
+    X7 is the forcing function: its attestation ('done' —
+    na is never valid for X7) declares the planned quotes,
+    and when the entry's evidence binds a 'quotes_plan'
+    file (a JSON list of {text, source}, hash-bound like
+    every evidence file), this check verifies each planned
+    quotation against the bound narration HERE, at text
+    lock: it must align as a contiguous passage under A3's
+    own alignment (validate_shotlist._align_passage) and
+    must not drop its sentence's negation (A3's coverage
+    rule). A bound-but-malformed plan fails closed. No plan
+    bound -> no machine error: the attestation is what the
+    lab never had to make."""
+    entry_date = _applicability_date(entry)
+    if entry_date is None \
+            or entry_date < _parse_date(PROOF_FROM):
+        return []
+    evidence = entry.get('evidence')
+    files = evidence.get('files') if isinstance(evidence, dict) \
+        else None
+    spec = files.get('quotes_plan') \
+        if isinstance(files, dict) else None
+    if spec is None:
+        return []
+    P = "stage 'text_lock' quotes_plan"
+    if not isinstance(spec, dict) \
+            or not isinstance(spec.get('artifact'), str):
+        return [P + ' evidence is malformed (expected an '
+                '{artifact, sha256} binding) — a declared '
+                'quote plan that cannot be read fails closed '
+                '(v2.10, X7)']
+    try:
+        raw = _artifact_path(base, spec['artifact']).read_text(
+            encoding='utf-8')
+        plan = json.loads(raw)
+    except (OSError, ValueError) as exc:
+        return [P + ' cannot be read or parsed (' + str(exc)
+                + ') — a declared quote plan that cannot be '
+                'checked fails closed (v2.10, X7)']
+    if not isinstance(plan, list) or any(
+            not isinstance(q, dict)
+            or not isinstance(q.get('text'), str)
+            or not q['text'].strip() for q in plan):
+        return [P + ' is malformed (expected a JSON list of '
+                '{text, source} entries with non-empty text) '
+                '(v2.10, X7)']
+    rel = entry.get('artifact')
+    if not isinstance(rel, str) or not rel.endswith('.md'):
+        return []
+    try:
+        narration = _artifact_path(base, rel).read_text(
+            encoding='utf-8')
+    except (OSError, ValueError):
+        return []  # the binding itself is _evidence_errors' call
+    tools_dir = Path(__file__).resolve().parents[3] \
+        / 'FROZEN_FORMAT_V1' / 'tools'
+    sys.path.insert(0, str(tools_dir))
+    import importlib.util
+    spec_m = importlib.util.spec_from_file_location(
+        'validate_shotlist', tools_dir / 'validate_shotlist.py')
+    module = importlib.util.module_from_spec(spec_m)
+    spec_m.loader.exec_module(module)
+    locked_toks = narration.split()
+    errors = []
+    for q in plan:
+        shown_toks = q['text'].split()
+        found = module._align_passage(shown_toks, locked_toks)
+        if found is None:
+            errors.append(
+                P + ': planned quote is not a contiguous '
+                'passage of the locked narration: "'
+                + q['text'][:80] + '" — it cannot become a '
+                'QuoteCard (A3 binds quote text to the '
+                'narration); fix it at text lock, not at '
+                'scene stage (v2.10, lab F-QUOTE-1)')
+            continue
+        j0, groups = found
+        span = max((g[1][-1] for g in groups), default=-1) + 1
+        ss = j0
+        while ss > 0 and not module._SENT_END.search(
+                locked_toks[ss - 1]):
+            ss -= 1
+        se = j0 + span
+        while se < len(locked_toks) and not module._SENT_END \
+                .search(locked_toks[se - 1]):
+            se += 1
+        for t in range(ss, se):
+            if j0 <= t < j0 + span:
+                continue
+            core = locked_toks[t].strip(module._EDGE_MARKS) \
+                .rstrip('.,;:!?').lower()
+            if core in module._NEGATIONS \
+                    or core.endswith("n't"):
+                errors.append(
+                    P + ': planned quote drops the negation '
+                    + repr(locked_toks[t]) + ' of its locked '
+                    'sentence — a quotation may not reverse '
+                    'the sentence\'s meaning (v2.10, X7; A3 '
+                    'negation coverage)')
+                break
+    return errors
+
+
 def _byte_source_errors(base, stage, entry):
     """Byte-source verification boundary (R5-#5).
 
@@ -2802,6 +2914,7 @@ def verify_stage(path, stage):
     if stage == 'text_lock':
         errors.extend(_quote_errors(base, entry))
         errors.extend(_proof_errors(base, entry))
+        errors.extend(_quote_plan_errors(base, entry))
     if errors:
         raise ValueError(
             "Stage rules: stage '" + stage + "' violates hard rules: " +

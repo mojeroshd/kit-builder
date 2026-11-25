@@ -1857,6 +1857,122 @@ class A4ProofWiring(EpisodeStateFixture):
         self.assertEqual(E._proof_errors(self.dir, entry), [])
 
 
+class QuotePlanWiring(EpisodeStateFixture):
+    """v2.10 (lab F-QUOTE-1): X7 + its mechanical half. A
+    planned QuoteCard whose text is not a contiguous passage
+    of the locked narration fails at TEXT LOCK — the lab's
+    designed quotes failed A3 only at scene stage, after
+    text_lock and voice were already sealed."""
+
+    NARRATION = ('The committee wrote the sentence into the '
+                 'report. Not one American bank failed that '
+                 'year. The window stayed shut.\\n')
+
+    def packet(self, plan, date='2026-11-27', raw=None):
+        import json as _json
+        (self.dir / 'narration.md').write_text(self.NARRATION,
+                                              encoding='utf-8')
+        (self.dir / 'quotes-plan.json').write_text(
+            raw if raw is not None else _json.dumps(plan),
+            encoding='utf-8')
+        return {'artifact': 'narration.md', 'date': date,
+                'evidence': {'reviewer': 'test', 'files': {
+                    'quotes_plan': {
+                        'artifact': 'quotes-plan.json',
+                        'sha256': 'x'}}}}
+
+    def test_passage_quote_passes(self):
+        entry = self.packet([{
+            'text': 'Not one American bank failed that year.',
+            'source': 'committee report'}])
+        self.assertEqual(E._quote_plan_errors(self.dir, entry),
+                         [])
+
+    def test_quote_the_narration_never_speaks_fails_here(self):
+        entry = self.packet([{
+            'text': 'The Treasury will reopen the window '
+                    'on Monday.',
+            'source': 'committee report'}])
+        errs = E._quote_plan_errors(self.dir, entry)
+        self.assertTrue(
+            any('not a contiguous passage' in e for e in errs),
+            errs)
+
+    def test_negation_dropping_quote_fails(self):
+        entry = self.packet([{
+            'text': 'one American bank failed',
+            'source': 'committee report'}])
+        errs = E._quote_plan_errors(self.dir, entry)
+        self.assertTrue(
+            any('negation' in e for e in errs), errs)
+
+    def test_malformed_plan_fails_closed(self):
+        entry = self.packet(None, raw='{"not": "a list"}')
+        errs = E._quote_plan_errors(self.dir, entry)
+        self.assertTrue(any('malformed' in e for e in errs),
+                        errs)
+
+    def test_unreadable_plan_fails_closed(self):
+        entry = self.packet(None, raw='not json')
+        errs = E._quote_plan_errors(self.dir, entry)
+        self.assertTrue(any('cannot be read' in e
+                            for e in errs), errs)
+
+    def test_no_plan_bound_no_machine_error(self):
+        entry = {'artifact': 'narration.md',
+                 'date': '2026-11-27'}
+        (self.dir / 'narration.md').write_text(self.NARRATION,
+                                              encoding='utf-8')
+        self.assertEqual(E._quote_plan_errors(self.dir, entry),
+                         [])
+
+    def test_pre_cutoff_entry_is_not_retro_checked(self):
+        entry = self.packet([{
+            'text': 'The Treasury will reopen the window '
+                    'on Monday.',
+            'source': 'committee report'}],
+            date='2026-11-25')
+        self.assertEqual(E._quote_plan_errors(self.dir, entry),
+                         [])
+
+    def _entry(self, atts, date):
+        return {'artifact': 'lock.json', 'sha256': 'x' * 64,
+                'date': date, 'attestations': atts,
+                'recorded_by': 'test'}
+
+    def test_x7_binds_from_its_adoption_date(self):
+        # Unit level (stage_rule_errors on a synthetic entry):
+        # record_stage rightly refuses future dates, and X7's
+        # adoption (2026-11-26) is one — the X6 pattern, judged
+        # on the entry's own date.
+        self.record_all()
+        record = E.load(self.state)
+        att = [i for i in attest('text_lock')
+               if i['rule'] != 'X7']
+        errs = E.stage_rule_errors(
+            record, 'text_lock', self._entry(att, '2026-11-25'),
+            base=self.dir)
+        self.assertFalse(
+            any('must cover exactly' in e for e in errs), errs)
+        errs = E.stage_rule_errors(
+            record, 'text_lock', self._entry(att, '2026-11-26'),
+            base=self.dir)
+        self.assertTrue(
+            any('must cover exactly' in e and 'X7' in e
+                for e in errs), errs)
+
+    def test_x7_na_is_never_valid(self):
+        self.record_all()
+        record = E.load(self.state)
+        att = attest('text_lock', X7={'status': 'na',
+                                      'reason': 'no quotes'})
+        errs = E.stage_rule_errors(
+            record, 'text_lock', self._entry(att, '2026-11-26'),
+            base=self.dir)
+        self.assertTrue(
+            any('X7' in e and "'na'" in e for e in errs), errs)
+
+
 class TtsJournalBinding(EpisodeStateFixture):
     """V1 evidence binding (R3-(c)/R4-G/R5-#1+#2): a governed
     voice entry's counts stand on the TTS journal's contents."""

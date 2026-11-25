@@ -27,7 +27,7 @@ How enforcement works:
   entries are grandfathered as the documented old practice (audit
   2026-11-22, item M).
 - From the post-E8 fix build (شورا decision, 2026-11-24;
-  docs/DECISIONS.md), `na` is additionally invalid for X1–X6 and
+  docs/DECISIONS.md), `na` is additionally invalid for X1–X7 and
   P1–P7 — rules whose subject cannot be inapplicable — on entries
   dated on or after 2026-11-24: such a rule can only be `done`, or
   `waived` on a register row. For every other rule, an `na` on an
@@ -92,6 +92,7 @@ it unblocks.
 - X4 — Bind a duration plan to the actual script; never stretch, pad or speed the narration to hit a duration target. [attestation] Source: TOOLCHAIN/RULES/story_craft.md (adaptive duration, v17).
 - X5 — Verify every verbatim quotation in the narration as an exact substring of its cited source. [attestation] Source: docs/RULES.md [K03] (source quotation for every claim; mechanical form proven in the Episode 6 Stage 1 record).
 - X6 — Follow the locked story format: the narration follows docs/STORY_FORMAT.md — eight sections in order, shares within the flex rule, no section skipped without a row in the Exceptions register. Applies to text locks recorded on or after 2026-11-22. [attestation] Source: docs/STORY_FORMAT.md; docs/DECISIONS.md, 2026-11-22 (story format locked).
+- X7 — Declare every planned QuoteCard in the text_lock evidence as a 'quotes_plan' file (a JSON list of {text, source} entries); every planned quotation must be a contiguous passage of the locked narration, so a quote the narration does not speak fails at text lock, not at scene stage. Applies to text locks recorded on or after 2026-11-26. [attestation] Source: docs/DECISIONS.md, 2026-11-25 (v2.10 fix round; lab F-QUOTE-1).
 
 ## Voice (state stage: voice)
 
