@@ -2552,3 +2552,10 @@ additions section. Decisions worth naming here:
   legitimate future data outruns them, the constants are
   revisited with new corpus evidence, never loosened ad
   hoc for a single episode.
+
+## 2026-11-25 — Cold-review routes: AI Studio fallback authorized; Qwen added for short clips; Kimi dropped (owner)
+
+- **Gemini routes (owner, 2026-11-25):** «مسیر جمینای رو هم از طریق وب و هم از طریق api میتونی انجام بدی. اگر نشد میتونیم از مسیر aistudio اقدام کنیم.» — when the Gemini API route fails on the provider's side (as it has since E9's scene stage: HTTP 503 on all four keys, zero requests consumed), the same Gemini review runs through **Google AI Studio** (aistudio.google.com, same Google account as the web route), recorded in stage records as `gemini-aistudio`, distinct from `gemini-api`. The web route remains the primary hear+see route.
+- **Qwen added as route 4** after live qualification (lesson L401): chat.qwen.ai, model Qwen3.5-Omni-Plus, sound + vision on short clips only — the product's upload path rejects a full episode file (~31 MB failed five times; a 90-second 1.8 MB clip passed). Owner authorized the account on job14s@atomicmail.io and an audio-only submission where video upload fails («اگر فقط فایل صوتی کارمون رو راه میندازه میتونی فقط صدا رو براشون ارسال کنی»).
+- **Kimi dropped (owner, 2026-11-25):** «کیمی رو بی خیال شو» — no email sign-up exists (WeChat QR / phone / SSO only); the owner withdrew the route after an SMS code had been sent to his number but before it was used. No Kimi account was created.
+- **File slicing adopted for focused re-reviews** (lesson L402): Google's 2026-11-23 file-slicing controls (time offsets + content layers in the API and AI Studio) are the standard shape for changed-window re-reviews once wired into `scripts/gemini_qc.py`; first full reviews stay whole-file and cold.
