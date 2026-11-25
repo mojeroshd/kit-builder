@@ -2090,8 +2090,13 @@ export function layoutShot(shot, env) {
       }
       const q = shot.props.quote;
       if (!q) throw new LimitError(`${shot.shot_id}: QuoteCard requires props.quote`);
-      if (q.text.length > L.quote_max_chars) throw new LimitError(`${shot.shot_id}: quote over ${L.quote_max_chars} chars`);
+      // textWindow first (v2.6, red-team G1): it throws the
+      // NAMED "quote missing text" violation; the length read
+      // used to run first, so a missing text died here as an
+      // unhandled "Cannot read properties of undefined" —
+      // a crash, not a violation.
       const win = textWindow(shot, q, 'quote');
+      if (q.text.length > L.quote_max_chars) throw new LimitError(`${shot.shot_id}: quote over ${L.quote_max_chars} chars`);
       // PLATE HUGS THE TEXT (format v2.0, flaw F2): the quote
       // block used to be a fixed block_width_frac slab and the
       // plate inherited the slack. Fit against the cap, then

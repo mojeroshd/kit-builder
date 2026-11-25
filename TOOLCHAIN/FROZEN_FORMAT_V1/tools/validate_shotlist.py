@@ -630,6 +630,17 @@ def check_window(v: Violations, shot_id: str, label: str, prop, duration: float,
     if prop is None:
         return
     text = prop.get("text", "")
+    # Required-text presence (v2.6, red-team G1): every prop
+    # bound here goes through layout's textWindow under the
+    # SAME label, and textWindow throws "<label> missing text"
+    # on an absent, empty or non-string text. The validator
+    # used to check only length and hold, so a PASS here still
+    # died in the manifest builder on exactly that ground. A
+    # validator PASS must mean the builder will not reject the
+    # same data on these grounds.
+    if not isinstance(text, str) or not text.strip():
+        v.add(f"{shot_id}: {label} missing text")
+        text = ""
     reveal = prop.get("reveal") or []
     out = prop.get("out")
     if len(reveal) != 2 or out is None:
@@ -884,24 +895,39 @@ def main() -> int:
         if tpl == "PhotoFull":
             cap = props.get("caption")
             if cap:
-                if len(cap["text"]) > L["caption_max_chars"]:
+                if isinstance(cap.get("text"), str) and len(cap["text"]) > L["caption_max_chars"]:
                     v.add(f"{sid}: caption over {L['caption_max_chars']} chars")
                 check_window(v, sid, "caption", cap, dur, lim_g)
         elif tpl == "PhotoCard":
             card = props.get("card") or {}
-            if len(card.get("title", "")) > L["title_max_chars"]:
+            if isinstance(card.get("title"), str) and len(card["title"]) > L["title_max_chars"]:
                 v.add(f"{sid}: card title over {L['title_max_chars']} chars")
-            if len(card.get("subline", "")) > L["subline_max_chars"]:
+            if isinstance(card.get("subline"), str) and len(card["subline"]) > L["subline_max_chars"]:
                 v.add(f"{sid}: card subline over {L['subline_max_chars']} chars")
             if card.get("anchor", "bottom") not in ("bottom", "top"):
                 v.add(f"{sid}: card.anchor must be 'bottom' or 'top'")
             if card.get("side") not in (None, "left", "right"):
                 v.add(f"{sid}: card.side must be 'left' or 'right'")
             check_window(v, sid, "card", {"text": card.get("title", ""), "reveal": card.get("reveal"), "out": card.get("out")}, dur, lim_g)
+            # G2 (v2.6): the PhotoCard subline rides the card's
+            # window as its own element (layout: card-subline)
+            # and window_gates audits its hold — bind it here
+            # too, with the same absent/empty-is-legal rule as
+            # the EndCard subline.
+            sub = card.get("subline")
+            if sub is not None:
+                if not isinstance(sub, str) \
+                        or (sub != "" and not sub.strip()):
+                    v.add(f"{sid}: card-subline missing text")
+                elif sub.strip():
+                    check_window(v, sid, "card-subline",
+                                 {"text": sub,
+                                  "reveal": card.get("reveal"),
+                                  "out": card.get("out")}, dur, lim_g)
         elif tpl == "DocPage":
             cap = props.get("caption")
             if cap:
-                if len(cap["text"]) > L["caption_max_chars"]:
+                if isinstance(cap.get("text"), str) and len(cap["text"]) > L["caption_max_chars"]:
                     v.add(f"{sid}: doc caption over {L['caption_max_chars']} chars")
                 check_window(v, sid, "caption", cap, dur, lim_g)
             band = props.get("band")
@@ -1050,19 +1076,33 @@ def main() -> int:
                                   f"required {need_hold:.2f}s (final-value hold, iteration -05)")
             lab = props.get("label")
             if lab:
-                if len(lab["text"]) > L["label_max_chars"]:
+                if isinstance(lab.get("text"), str) and len(lab["text"]) > L["label_max_chars"]:
                     v.add(f"{sid}: value label over {L['label_max_chars']} chars")
                 check_window(v, sid, "value-label", lab, dur, lim_g)
         elif tpl == "QuoteCard":
             q = props.get("quote") or {}
-            if len(q.get("text", "")) > L["quote_max_chars"]:
+            if isinstance(q.get("text"), str) \
+                    and len(q["text"]) > L["quote_max_chars"]:
                 v.add(f"{sid}: quote over {L['quote_max_chars']} chars")
             check_window(v, sid, "quote", q, dur, lim_g)
             a = props.get("attribution")
-            if a and len(a.get("text", "")) > L["attribution_max_chars"]:
-                v.add(f"{sid}: attribution over {L['attribution_max_chars']} chars")
+            if a is not None:
+                # G1: the builder requires the attribution's
+                # text (textWindow 'attribution'); an empty one
+                # passed here on length alone.
+                if not isinstance(a.get("text"), str) \
+                        or not a.get("text", "").strip():
+                    v.add(f"{sid}: attribution missing text")
+                elif len(a["text"]) > L["attribution_max_chars"]:
+                    v.add(f"{sid}: attribution over {L['attribution_max_chars']} chars")
         elif tpl == "KineticStatement":
             st = props.get("statement") or {}
+            if not isinstance(st.get("text"), str):
+                # G6: a non-string statement text would crash
+                # the word/length checks below; name it and
+                # check the rest against an empty text.
+                v.add(f"{sid}: statement missing text")
+                st = {**st, "text": ""}
             if st.get("zone", "center") not in ("center", "left", "right", "lower"):
                 v.add(f"{sid}: statement.zone must be center, left, right or lower")
             if words(st.get("text", "")) > L["statement_max_words"]:
@@ -1156,18 +1196,38 @@ def main() -> int:
             if idx != len(shots) - 1:
                 v.add(f"{sid}: EndCard is not the last shot")
             card = props.get("card") or {}
-            if len(card.get("title", "")) > L["title_max_chars"]:
+            if isinstance(card.get("title"), str) \
+                    and len(card["title"]) > L["title_max_chars"]:
                 v.add(f"{sid}: endcard title over {L['title_max_chars']} chars")
-            if len(card.get("subline", "")) > L["subline_max_chars"]:
+            if isinstance(card.get("subline"), str) \
+                    and len(card["subline"]) > L["subline_max_chars"]:
                 v.add(f"{sid}: endcard subline over {L['subline_max_chars']} chars")
             check_window(v, sid, "endcard", {"text": card.get("title", ""), "reveal": card.get("reveal"), "out": card.get("out")}, dur, lim_g)
+            # G2 (v2.6): the subline is a real text element on
+            # the card's window (layout: endcard-subline, same
+            # reveal/out) and window_gates audits its hold —
+            # the validator used to bind only the title, so a
+            # subline needing 4.40 s on a 2.80 s hold PASSED
+            # here and failed at preflight. An absent or empty
+            # subline is legal (the builder skips it); a
+            # whitespace-only or non-string one is not.
+            sub = card.get("subline")
+            if sub is not None:
+                if not isinstance(sub, str) \
+                        or (sub != "" and not sub.strip()):
+                    v.add(f"{sid}: endcard-subline missing text")
+                elif sub.strip():
+                    check_window(v, sid, "endcard-subline",
+                                 {"text": sub,
+                                  "reveal": card.get("reveal"),
+                                  "out": card.get("out")}, dur, lim_g)
         elif tpl in CHART_TEMPLATES:
             # Format v1.4 chart family: mirror of the layout engine's
             # rules, including the totals invariants (a chart whose
             # parts do not sum to its declared whole is a false chart).
             title = props.get("title")
             if title:
-                if len(title.get("text", "")) > L["title_max_chars"]:
+                if isinstance(title.get("text"), str) and len(title["text"]) > L["title_max_chars"]:
                     v.add(f"{sid}: chart title over {L['title_max_chars']} chars")
                 check_window(v, sid, "chart-title", title, dur, lim_g)
             if tpl == "MoneyFlow":
