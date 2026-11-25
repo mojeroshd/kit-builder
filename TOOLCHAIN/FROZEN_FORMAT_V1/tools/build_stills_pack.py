@@ -57,7 +57,7 @@ EXTS = (".png", ".jpg", ".jpeg", ".webp")
 CHART_TEMPLATES = {
     "MoneyFlow", "WaterfallChart", "SlopeChart", "AreaCompare",
     "ShareDonut", "TimeBreakdown", "UnitGrid", "BarChart",
-    "LineChart", "TimelineChart",
+    "LineChart", "DualLineChart", "TimelineChart",
 }
 KEY_LABEL_HINTS = ("final", "hold", "end")
 

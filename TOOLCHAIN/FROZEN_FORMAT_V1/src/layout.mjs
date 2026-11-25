@@ -249,7 +249,7 @@ function baseEnv(env) {
 // is part of the credit element's box so the manifest and the render
 // describe the same pixels.
 // The ten chart templates share one scaffold (see the validator).
-const CHART_TEMPLATES = new Set(['MoneyFlow', 'BarChart', 'LineChart', 'WaterfallChart', 'SlopeChart', 'AreaCompare', 'ShareDonut', 'TimeBreakdown', 'UnitGrid', 'TimelineChart']);
+const CHART_TEMPLATES = new Set(['MoneyFlow', 'BarChart', 'LineChart', 'DualLineChart', 'WaterfallChart', 'SlopeChart', 'AreaCompare', 'ShareDonut', 'TimeBreakdown', 'UnitGrid', 'TimelineChart']);
 
 function creditElement(shot, ctx, elements) {
   // Format v2.0 (flaw F6a): a chart's credit names its DATA SOURCE
@@ -741,6 +741,143 @@ function buildLineChart(shot, ctx, plot, L) {
   let length = 0;
   for (let i = 1; i < pts.length; i++) length += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
   return { line: pts, length: round2(length), labels, callouts };
+}
+
+function buildDualLineChart(shot, ctx, plot, L) {
+  // DualLineChart (v2.7 D2): exactly two series over one shared
+  // label axis, on one shared value scale — the comparison IS
+  // the chart. For two-series stories that are not endpoint
+  // crossings (SlopeChart's job). Each series follows the
+  // LineChart callout discipline (first/peak/last valueText,
+  // edge-aware placement clear of its marker), and callouts
+  // additionally clear every previously placed callout, so the
+  // two series' numbers can never print over each other. Each
+  // series is named at its final point (direct labelling, the
+  // format's legend style).
+  const { s } = ctx;
+  const series = shot.props.chart.series;
+  if (!Array.isArray(series) || series.length !== 2) {
+    throw new LimitError(`${shot.shot_id}: DualLineChart needs exactly 2 series`);
+  }
+  const SERIES_COLORS = [CH.gold, CH.teal];
+  for (const [si, ser] of series.entries()) {
+    reqStr(shot, ser.name, L.label_max_chars, `series ${si} name`);
+    const ptsIn = ser.points;
+    if (!Array.isArray(ptsIn) || ptsIn.length < L.min_points || ptsIn.length > L.max_points) {
+      throw new LimitError(`${shot.shot_id}: DualLineChart series ${si} needs ${L.min_points}..${L.max_points} points`);
+    }
+    for (const [i, p] of ptsIn.entries()) {
+      reqStr(shot, p.label, L.label_max_chars, `series ${si} point ${i} label`);
+      reqNum(shot, p.value, `series ${si} point ${i} value`);
+      if (p.valueText !== undefined) {
+        reqStr(shot, p.valueText, L.value_max_chars, `series ${si} point ${i} valueText`);
+        assertValueText(shot, p.value, p.valueText, `series ${si} point ${i}`);
+      }
+    }
+    const vals = ptsIn.map((p) => p.value);
+    const peakI = vals.indexOf(Math.max(...vals));
+    for (const i of new Set([0, peakI, ptsIn.length - 1])) {
+      if (!ptsIn[i].valueText) {
+        throw new LimitError(`${shot.shot_id}: DualLineChart series ${si} point ${i} (first/peak/last) needs a valueText callout`);
+      }
+    }
+  }
+  const labels0 = series[0].points.map((p) => p.label);
+  if (JSON.stringify(labels0) !== JSON.stringify(series[1].points.map((p) => p.label))) {
+    throw new LimitError(`${shot.shot_id}: DualLineChart series must share one label axis`);
+  }
+  const allVals = series.flatMap((ser) => ser.points.map((p) => p.value));
+  const minV = Math.min(...allVals);
+  const maxV = Math.max(...allVals);
+  if (maxV === minV) throw new LimitError(`${shot.shot_id}: DualLineChart of two flat series says nothing`);
+  const labelSize = L.label_font_px_at_1080 * s;
+  const valueSize = L.value_font_px_at_1080 * s;
+  const labelH = labelSize * FONT_METRICS.garamond400.line_height;
+  const valueH = valueSize * FONT_METRICS.garamond700.line_height;
+  const axisY = plot.y + plot.h - labelH - 8 * s;
+  const topY = plot.y + valueH + 12 * s;
+  const padX = 14 * s;
+  const n = labels0.length;
+  const stepX = (plot.w - 2 * padX) / (n - 1);
+  const lo = minV - (maxV - minV) * 0.08;
+  const hi = maxV + (maxV - minV) * 0.08;
+  const yOf = (v) => axisY - ((v - lo) / (hi - lo)) * (axisY - topY);
+  const labels = [];
+  for (const [i, lab] of labels0.entries()) {
+    const lw = measureText(lab, 'garamond400', labelSize);
+    if (lw > stepX) throw new LimitError(`${shot.shot_id}: point ${i} label does not fit its slot — thin the series`);
+    labels.push(chartLabel(lab, plot.x + padX + i * stepX - lw / 2, axisY + 8 * s, lw, 'garamond400', labelSize, CH.muted, 'left'));
+  }
+  const placed = []; // placed callout boxes {x, y, w} — mutual clearance
+  const callouts = [];
+  const nameLabels = [];
+  const outSeries = series.map((ser, si) => {
+    const pts = ser.points.map((p, i) => [
+      round2(plot.x + padX + i * stepX),
+      round2(yOf(p.value)),
+    ]);
+    const peakI = ser.points.indexOf(ser.points.reduce((a, b) => (b.value > a.value ? b : a)));
+    const CALLOUT_CLEAR = 4;
+    for (const i of new Set([0, peakI, n - 1])) {
+      const vt = ser.points[i].valueText;
+      const vw = measureText(vt, 'garamond700', valueSize);
+      const [px, py] = pts[i];
+      const discR = i === n - 1 ? 10 : 5.5;
+      const gap = discR + CALLOUT_CLEAR;
+      const centeredX = Math.max(plot.x, Math.min(plot.x + plot.w - vw, px - vw / 2));
+      const sideX = i === 0 ? px + gap : px - gap - vw;
+      const candidates = [
+        { x: centeredX, y: py - gap - valueH },
+        { x: centeredX, y: py + gap },
+        { x: sideX, y: py - valueH / 2 },
+      ];
+      const inside = (b) => b.x >= plot.x - 0.01 && b.y >= plot.y - 0.01
+        && b.x + vw <= plot.x + plot.w + 0.01 && b.y + valueH <= plot.y + plot.h + 0.01;
+      const clear = (b) => !placed.some((q) => b.x < q.x + q.w + 4 && q.x < b.x + vw + 4
+        && b.y < q.y + valueH + 4 && q.y < b.y + valueH + 4);
+      const pick = candidates.find((b) => inside(b) && clear(b));
+      if (!pick) {
+        throw new LimitError(`${shot.shot_id}: DualLineChart callout ${JSON.stringify(vt)} (series ${si} point ${i}) cannot be placed clear of its marker and the other callouts inside the plot`);
+      }
+      placed.push({ x: pick.x, y: pick.y, w: vw });
+      callouts.push(chartLabel(vt, pick.x, pick.y, vw, 'garamond700', valueSize, SERIES_COLORS[si], 'left'));
+    }
+    // Series name at the final point: right edge clear of the
+    // endpoint ring (the name ends 18px left of the point),
+    // vertically centred on the point, shifted clear of the
+    // placed callouts when it would touch one. (First render
+    // proof: a name right-aligned TO the point printed over
+    // the ring — 'CLAIM◯' — and into its own callout.)
+    const nw = measureText(ser.name, 'garamond700', labelSize);
+    const nx = pts[n - 1][0] - 18 * s - nw;
+    let ny = pts[n - 1][1] - valueH / 2;
+    const hitsPlaced = (y) => placed.some((q) => nx < q.x + q.w + 4 && q.x < nx + nw + 4
+      && y < q.y + valueH + 4 && q.y < y + valueH + 4);
+    for (let tries = 0; tries < 4 && hitsPlaced(ny); tries++) {
+      ny += (tries % 2 === 0 ? 1 : -1) * (valueH + 4) * Math.ceil((tries + 1) / 2);
+    }
+    ny = Math.max(plot.y, Math.min(plot.y + plot.h - valueH, ny));
+    if (hitsPlaced(ny)) {
+      throw new LimitError(`${shot.shot_id}: DualLineChart series name ${JSON.stringify(ser.name)} cannot be placed clear of the callouts`);
+    }
+    const nameLabel = chartLabel(ser.name, nx, ny, nw, 'garamond700', labelSize, SERIES_COLORS[si], 'left');
+    callouts.push(nameLabel);
+    nameLabels.push(nameLabel);
+    placed.push({ x: nx, y: ny, w: nw });
+    let length = 0;
+    for (let i = 1; i < pts.length; i++) length += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+    return { line: pts, length: round2(length), color: SERIES_COLORS[si], name: ser.name };
+  });
+  // Name-vs-name stagger: the two end names must not overlap.
+  if (Math.abs(nameLabels[0].y - nameLabels[1].y) < valueH + 4) {
+    const upper = nameLabels[0].y <= nameLabels[1].y ? nameLabels[0] : nameLabels[1];
+    const lower = upper === nameLabels[0] ? nameLabels[1] : nameLabels[0];
+    lower.y = round2(Math.min(plot.y + plot.h - valueH, upper.y + valueH + 4));
+    if (lower.y - upper.y < valueH + 4) {
+      upper.y = round2(Math.max(plot.y, lower.y - valueH - 4));
+    }
+  }
+  return { series: outSeries, labels, callouts };
 }
 
 function buildWaterfall(shot, ctx, plot, L) {
@@ -2520,6 +2657,11 @@ export function layoutShot(shot, env) {
     case 'LineChart': {
       const { plot, win } = chartScaffold(shot, ctx, elements, credit, allFrames, { chartProp: 'chart' });
       pushChart(shot, ctx, elements, 'LineChart', plot, win, buildLineChart(shot, ctx, plot, L));
+      break;
+    }
+    case 'DualLineChart': {
+      const { plot, win } = chartScaffold(shot, ctx, elements, credit, allFrames, { chartProp: 'chart' });
+      pushChart(shot, ctx, elements, 'DualLineChart', plot, win, buildDualLineChart(shot, ctx, plot, L));
       break;
     }
     case 'WaterfallChart': {

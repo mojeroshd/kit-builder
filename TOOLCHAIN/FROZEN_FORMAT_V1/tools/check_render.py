@@ -189,7 +189,7 @@ PROBE_RULES = {  # kind -> (min_std, min_mean)
     "matte": (1.5, None),
 }
 
-CHART_TEMPLATES = {"MoneyFlow", "BarChart", "LineChart", "WaterfallChart",
+CHART_TEMPLATES = {"MoneyFlow", "BarChart", "LineChart", "DualLineChart", "WaterfallChart",
                    "SlopeChart", "AreaCompare", "ShareDonut", "TimeBreakdown",
                    "UnitGrid", "TimelineChart"}
 

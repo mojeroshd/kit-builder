@@ -116,7 +116,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import word_sync_audit as _wsa  # v2.7 A3: shared norm/expansion
 
 ASSET_REQUIRED = {"PhotoFull", "PhotoCard", "DocPage", "MapShot", "NumberCard", "KineticStatement",
-                  "MoneyFlow", "BarChart", "LineChart", "WaterfallChart", "SlopeChart",
+                  "MoneyFlow", "BarChart", "LineChart", "DualLineChart", "WaterfallChart", "SlopeChart",
                   "AreaCompare", "ShareDonut", "TimeBreakdown", "UnitGrid", "TimelineChart"}
 ASSET_OPTIONAL = {"QuoteCard", "EndCard"}
 
@@ -127,7 +127,7 @@ ASSET_OPTIONAL = {"QuoteCard", "EndCard"}
 # narration fit binds templates whose photo IS the content
 # (NumberCard/KineticStatement); a chart's content is its data, the
 # photo is atmosphere — the PhotoCard position.
-CHART_TEMPLATES = {"MoneyFlow", "BarChart", "LineChart", "WaterfallChart", "SlopeChart",
+CHART_TEMPLATES = {"MoneyFlow", "BarChart", "LineChart", "DualLineChart", "WaterfallChart", "SlopeChart",
                    "AreaCompare", "ShareDonut", "TimeBreakdown", "UnitGrid", "TimelineChart"}
 
 # Templates whose full-frame backing must be a REAL image (photo or
@@ -1899,6 +1899,34 @@ def _main_inner() -> int:
                             for i in {0, peak, len(pts) - 1}:
                                 if not pts[i].get("valueText"):
                                     v.add(f"{sid}: LineChart point {i} (first/peak/last) needs a valueText callout")
+                elif tpl == "DualLineChart":
+                    series = chart.get("series") or []
+                    if len(series) != 2:
+                        v.add(f"{sid}: DualLineChart needs exactly 2 series")
+                    label_axes = []
+                    for si, ser in enumerate(series):
+                        _str_check(v, sid, ser.get("name"), L["label_max_chars"], f"series {si} name")
+                        pts = ser.get("points") or []
+                        label_axes.append([p.get("label") for p in pts])
+                        if not (L["min_points"] <= len(pts) <= L["max_points"]):
+                            v.add(f"{sid}: DualLineChart series {si} needs {L['min_points']}..{L['max_points']} points")
+                        for i, p in enumerate(pts):
+                            _str_check(v, sid, p.get("label"), L["label_max_chars"], f"series {si} point {i} label")
+                            _num_check(v, sid, p.get("value"), f"series {si} point {i} value")
+                            if p.get("valueText") is not None:
+                                _str_check(v, sid, p.get("valueText"), L["value_max_chars"], f"series {si} point {i} valueText")
+                        vals = [p.get("value") for p in pts if isinstance(p.get("value"), (int, float))]
+                        if len(vals) == len(pts) and vals:
+                            peak = vals.index(max(vals))
+                            for i in {0, peak, len(pts) - 1}:
+                                if not pts[i].get("valueText"):
+                                    v.add(f"{sid}: DualLineChart series {si} point {i} (first/peak/last) needs a valueText callout")
+                    if len(label_axes) == 2 and label_axes[0] != label_axes[1]:
+                        v.add(f"{sid}: DualLineChart series must share one label axis")
+                    all_vals = [p.get("value") for ser in series for p in (ser.get("points") or [])
+                                if isinstance(p.get("value"), (int, float))]
+                    if all_vals and max(all_vals) == min(all_vals):
+                        v.add(f"{sid}: DualLineChart of two flat series says nothing")
                 elif tpl == "WaterfallChart":
                     start = chart.get("start") or {}
                     _str_check(v, sid, start.get("label"), L["label_max_chars"], "waterfall start label")
@@ -2060,7 +2088,7 @@ def _main_inner() -> int:
         is_matte_backing = bool(entry) and (entry.get("license") or "").strip().lower() == "generated in-house"
         has_real_image = bool(asset_id) and not is_matte_backing and tpl in (
             "PhotoFull", "PhotoCard", "DocPage", "MapShot", "NumberCard", "KineticStatement", "QuoteCard",
-            "MoneyFlow", "BarChart", "LineChart", "WaterfallChart", "SlopeChart",
+            "MoneyFlow", "BarChart", "LineChart", "DualLineChart", "WaterfallChart", "SlopeChart",
             "AreaCompare", "ShareDonut", "TimeBreakdown", "UnitGrid", "TimelineChart")
         if not has_real_image:
             firsts = []

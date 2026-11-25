@@ -908,6 +908,90 @@
    },
    "shot_id": "G-TimelineChart",
    "template": "TimelineChart"
+  },
+  {
+   "asset": {
+    "file": "ps-b10c15-counted-coin.jpg"
+   },
+   "duration_s": 6,
+   "props": {
+    "chart": {
+     "out": 5.8,
+     "reveal": [
+      0.4,
+      2.4
+     ],
+     "series": [
+      {
+       "name": "GOLD STOCK",
+       "points": [
+        {
+         "label": "1958",
+         "value": 20.4,
+         "valueText": "$20.4B"
+        },
+        {
+         "label": "1961",
+         "value": 17.8
+        },
+        {
+         "label": "1965",
+         "value": 13.8
+        },
+        {
+         "label": "1968",
+         "value": 10.4,
+         "valueText": "$10.4B"
+        },
+        {
+         "label": "1971",
+         "value": 10.2,
+         "valueText": "$10.2B"
+        }
+       ]
+      },
+      {
+       "name": "CLAIMS",
+       "points": [
+        {
+         "label": "1958",
+         "value": 12.0,
+         "valueText": "$12.0B"
+        },
+        {
+         "label": "1961",
+         "value": 19.5
+        },
+        {
+         "label": "1965",
+         "value": 28.6,
+         "valueText": "$28.6B"
+        },
+        {
+         "label": "1968",
+         "value": 41.0
+        },
+        {
+         "label": "1971",
+         "value": 48.0,
+         "valueText": "$48.0B"
+        }
+       ]
+      }
+     ]
+    },
+    "title": {
+     "out": 5.8,
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "text": "GOLD STOCK VS CLAIMS ON GOLD"
+    },
+    "source": "Time And Ledger · illustrative fixture data"
+   },
+   "shot_id": "G-DualLineChart",
+   "template": "DualLineChart"
   }
  ]
 }

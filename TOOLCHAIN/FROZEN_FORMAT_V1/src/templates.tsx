@@ -905,6 +905,39 @@ const ChartEl: React.FC<{ el: El }> = ({ el }) => {
       );
       break;
     }
+    case 'DualLineChart': {
+      svg = (
+        <g>
+          {(g.series as any[]).map((ser: any, si: number) => {
+            const pts = ser.line as number[][];
+            let dot = pts[pts.length - 1];
+            let walked = 0;
+            const target = u * ser.length;
+            for (let i = 1; i < pts.length; i++) {
+              const seg = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+              if (walked + seg >= target) {
+                const t = seg === 0 ? 0 : (target - walked) / seg;
+                dot = [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * t, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * t];
+                break;
+              }
+              walked += seg;
+            }
+            return (
+              <g key={si}>
+                <polyline points={pts.map((p) => p.join(',')).join(' ')} fill="none" stroke={ser.color} strokeWidth={3.5}
+                  strokeDasharray={ser.length} strokeDashoffset={ser.length * (1 - u)} strokeLinejoin="round" strokeLinecap="round" />
+                {pts.map((p, i) => (
+                  <circle key={i} cx={p[0]} cy={p[1]} r={5.5} fill={ser.color} opacity={u >= i / (pts.length - 1) - 0.02 ? 1 : 0.15} />
+                ))}
+                <circle cx={dot[0]} cy={dot[1]} r={10} fill="none" stroke={ser.color} strokeWidth={2} opacity={0.8} />
+                <circle cx={dot[0]} cy={dot[1]} r={4.5} fill={ser.color} />
+              </g>
+            );
+          })}
+        </g>
+      );
+      break;
+    }
     case 'WaterfallChart': {
       svg = (
         <g>
@@ -1053,6 +1086,7 @@ const ChartShot: React.FC<{ shot: ShotData }> = ({ shot }) => {
 export const MoneyFlow: React.FC<{ shot: ShotData }> = ChartShot;
 export const BarChart: React.FC<{ shot: ShotData }> = ChartShot;
 export const LineChart: React.FC<{ shot: ShotData }> = ChartShot;
+export const DualLineChart: React.FC<{ shot: ShotData }> = ChartShot;
 export const WaterfallChart: React.FC<{ shot: ShotData }> = ChartShot;
 export const SlopeChart: React.FC<{ shot: ShotData }> = ChartShot;
 export const AreaCompare: React.FC<{ shot: ShotData }> = ChartShot;
@@ -1063,7 +1097,7 @@ export const TimelineChart: React.FC<{ shot: ShotData }> = ChartShot;
 
 export const TEMPLATES: Record<string, React.FC<{ shot: ShotData }>> = {
   PhotoFull, PhotoCard, DocPage, MapShot, NumberCard, QuoteCard, KineticStatement, EndCard,
-  MoneyFlow, BarChart, LineChart, WaterfallChart, SlopeChart, AreaCompare,
+  MoneyFlow, BarChart, LineChart, DualLineChart, WaterfallChart, SlopeChart, AreaCompare,
   ShareDonut, TimeBreakdown, UnitGrid, TimelineChart,
 };
 

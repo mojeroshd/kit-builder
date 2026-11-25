@@ -66,6 +66,17 @@
       "value_font_px_at_1080": 28,
       "value_max_chars": 10
     },
+    "DualLineChart": {
+      "label_font_px_at_1080": 24,
+      "label_max_chars": 10,
+      "max_points": 12,
+      "min_points": 2,
+      "title_font_px_at_1080": 40,
+      "title_max_chars": 56,
+      "title_min_font_px_at_1080": 32,
+      "value_font_px_at_1080": 28,
+      "value_max_chars": 10
+    },
     "MapShot": {
       "label_font_px_at_1080": 36,
       "label_max_chars": 48,

@@ -116,6 +116,11 @@
    "shot_id": "G-WaterfallChart",
    "template": "WaterfallChart",
    "sha256": "499bda2a61dc12368341fcda1963421acd106332cf9506541f2b81818c2eb568"
+  },
+  "G-DualLineChart.png": {
+   "shot_id": "G-DualLineChart",
+   "template": "DualLineChart",
+   "sha256": "db80efdb038d6e12ebd4c02d8cff136d0c23253655bbcfc86c6a9a4bdefb155d"
   }
  },
  "kit_commit": "74e1b065562b44ca6b32f10c7eafa809e0efa2bf"
