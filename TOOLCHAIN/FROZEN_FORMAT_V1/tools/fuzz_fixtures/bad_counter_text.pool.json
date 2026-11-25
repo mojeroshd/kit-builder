@@ -1,0 +1,13 @@
+{
+ "assets": {
+  "high-street": {
+   "file": "high-street.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Engraving captioned 'HIGH STREET, with the First Presbyterian CHURCH, PHILADELPHIA' from Birch's Views (1800): the market street with the church portico, shoppers and carts. Library of Congress copy.",
+   "narration_line": "In 1790 and 1791, Hamilton converted the republic's war debts \u2014 sixty-four and a half million of domestic debt \u2014 into new federal bonds.",
+   "credit": "High Street, Philadelphia \u2014 Birch's Views, 1800 (Library of Congress)",
+   "content_class": "photograph"
+  }
+ }
+}

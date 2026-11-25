@@ -1,0 +1,60 @@
+{
+ "episode": "repro",
+ "fps": 30,
+ "shots": [
+  {
+   "shot_id": "E8_03",
+   "start": 0,
+   "end": 7.867,
+   "duration_s": 7.867,
+   "narration": {
+    "cue_id": "B1_S4"
+   },
+   "template": "MapShot",
+   "props": {
+    "label": {
+     "text": "WALL STREET \u2014 THE BROKERS' GROUND",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 3.2
+    },
+    "path": {
+     "points": [
+      [
+       0.297,
+       0.615
+      ],
+      [
+       0.331,
+       0.66
+      ],
+      [
+       0.365,
+       0.694
+      ],
+      [
+       0.399,
+       0.728
+      ],
+      [
+       0.433,
+       0.762
+      ]
+     ],
+     "reveal": [
+      0.04,
+      0.9
+     ],
+     "out": 7.867
+    }
+   },
+   "asset_id": "ny-plan-1797",
+   "asset": {
+    "file": "ny-plan-1797.jpg"
+   },
+   "credit": "A New and Accurate Plan of the City of New York \u2014 Taylor, 1797"
+  }
+ ]
+}

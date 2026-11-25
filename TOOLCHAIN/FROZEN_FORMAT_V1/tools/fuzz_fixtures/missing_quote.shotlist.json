@@ -1,0 +1,33 @@
+{
+ "episode": "repro",
+ "fps": 30,
+ "shots": [
+  {
+   "shot_id": "E8_19",
+   "start": 0,
+   "end": 3.933,
+   "duration_s": 3.933,
+   "narration": {
+    "cue_id": "B4_S6"
+   },
+   "template": "QuoteCard",
+   "props": {
+    "quote": {
+     "reveal": [
+      0.3,
+      1.1
+     ],
+     "out": 3.933
+    },
+    "attribution": {
+     "text": "WILLIAM SETON \u2014 AUGUST 1791",
+     "reveal": [
+      1.2,
+      1.8
+     ],
+     "out": 3.933
+    }
+   }
+  }
+ ]
+}

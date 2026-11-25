@@ -734,6 +734,27 @@ def check_window(v: Violations, shot_id: str, label: str, prop, duration: float,
 
 
 def main() -> int:
+    # No raw tracebacks, ever (v2.6, red-team G6): malformed
+    # input used to abort the validator with a KeyError /
+    # TypeError stack (missing 'start'; quote.text = 42). A
+    # gate that crashes opaquely still fails closed, but the
+    # author learns nothing. Any unexpected data-shape error
+    # is reported as one structured violation instead; the
+    # targeted checks name the common defects precisely (the
+    # structural pre-check in _main_inner, the text presence
+    # checks), and this net covers the rest of the class.
+    try:
+        return _main_inner()
+    except (KeyError, TypeError, AttributeError, ValueError,
+            IndexError) as exc:
+        print("VALIDATOR FAIL (1 violations):")
+        print(f"  - malformed input: {type(exc).__name__}: {exc} "
+              f"— the shotlist data is not well-formed; fix the "
+              f"data, not the validator (v2.6, red-team G6)")
+        return 1
+
+
+def _main_inner() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--shotlist", required=True)
     ap.add_argument("--pool", required=True)
@@ -759,6 +780,33 @@ def main() -> int:
     cues = {s["id"]: s for s in cues_doc["spans"]}
     shots = shotlist.get("shots", [])
     v = Violations()
+
+    # Structural pre-check (v2.6, red-team G6): the coverage
+    # and per-shot loops index the timing keys directly; a
+    # shot missing one (the fuzzer's missing_start) died as a
+    # raw KeyError. Name the defect, exclude the shot, and let
+    # every other check run — its cues then honestly report as
+    # uncovered.
+    if not isinstance(shots, list):
+        v.add("shotlist 'shots' is not a list")
+        shots = []
+    well_formed = []
+    for i, s in enumerate(shots):
+        label = s.get("shot_id") if isinstance(s, dict) else None
+        if not isinstance(label, str):
+            label = f"shots[{i}]"
+        if not isinstance(s, dict):
+            v.add(f"{label}: shot is not an object")
+            continue
+        bad = [k for k in ("start", "end", "duration_s")
+               if not isinstance(s.get(k), (int, float))
+               or isinstance(s.get(k), bool)]
+        if bad:
+            v.add(f"{label}: shot timing field(s) "
+                  f"{', '.join(bad)} missing or not a number")
+            continue
+        well_formed.append(s)
+    shots = well_formed
 
     # Stability build: the contract set must cover every template
     # the format knows — a template added to limits.json without

@@ -1,0 +1,28 @@
+{
+ "episode": "repro",
+ "fps": 30,
+ "shots": [
+  {
+   "shot_id": "E8_66",
+   "start": 0,
+   "end": 5.2,
+   "duration_s": 5.2,
+   "narration": {
+    "cue_id": "B11_S11"
+   },
+   "template": "EndCard",
+   "props": {
+    "card": {
+     "kicker": "NEXT",
+     "title": "WHAT HAPPENS WHEN THE NEXT SPECULATOR FALLS?",
+     "subline": "The rescue playbook was written in 1792. It runs ever since.",
+     "reveal": [
+      0.05,
+      0.16
+     ],
+     "out": 2.96
+    }
+   }
+  }
+ ]
+}
