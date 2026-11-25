@@ -25,6 +25,156 @@
       "sealed_on": "2026-11-24T12:00:00+00:00",
       "sha256": "55bfc47742ecc7a715a9eeb110f65a065edce366e81b7cc538a763c279a48d2d"
     },
+    "scene_sample": {
+      "artifact": "scene-sample-record.json",
+      "attestations": [
+        {
+          "rule": "D1",
+          "status": "done"
+        },
+        {
+          "rule": "D2",
+          "status": "done"
+        },
+        {
+          "rule": "D3",
+          "status": "done"
+        },
+        {
+          "rule": "D4",
+          "status": "done"
+        },
+        {
+          "rule": "D5",
+          "status": "done"
+        },
+        {
+          "rule": "D7",
+          "status": "done"
+        },
+        {
+          "rule": "D8",
+          "status": "done"
+        },
+        {
+          "rule": "D9",
+          "status": "done"
+        },
+        {
+          "rule": "D10",
+          "status": "done"
+        },
+        {
+          "rule": "D11",
+          "status": "done"
+        },
+        {
+          "rule": "D12",
+          "status": "done"
+        }
+      ],
+      "cold_review": {
+        "file_sha256": "9a75eda3d7c5e07cecdc8cb904b0ee10a07fd3e6cb0e05803d459436dd5afb35",
+        "routes": [
+          "gemini-web",
+          "chatgpt-web",
+          "gemini-api-incomplete"
+        ],
+        "triage_ref": "docs/ledger/task/e9-1971-gold-window/cold-review-gemini.md",
+        "triage_sha256": "d47aa1d652639f1c8408558f0af9b2da456b9a84ead689c2032a8703703de354"
+      },
+      "date": "2026-11-25",
+      "preflight": {
+        "artifact": "preflight-record.json",
+        "sha256": "b788fb04a0c72f94e6e18d09851e22f244d694307d706d373c7a7c64e4bfd2da"
+      },
+      "prev_digest": "dd41e324c27b074369f0241b3b5a8d57f4fa12de67f70e54d0b358489b8e4985",
+      "recorded_by": "Agent (E9 production run)",
+      "sealed_on": "2026-11-25T12:00:00+00:00",
+      "sha256": "f5dba3bb8786f9f149e53c6ea8360d97dfe1da250a8b662e76b9c7ac74db40a0",
+      "stills_review": {
+        "muted_probe": {
+          "questions": 17,
+          "results": [
+            {
+              "qid": "Q-E9_09",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E9_12",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E9_16",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E9_17",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E9_18",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E9_19",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E9_22",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E9_26",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E9_28",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E9_29",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E9_30",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E9_35",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E9_38",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E9_39",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E9_43",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E9_46",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E9_48",
+              "verdict": "match"
+            }
+          ]
+        },
+        "pack_ref": "docs/ledger/task/e9-1971-gold-window/stills-pack.json/pack.json",
+        "pack_sha256": "91deb8eee08e3f67d77150cecc641fd0b5f72b76b0c6ae7355618abe266481a5",
+        "routes": [
+          "gemini-web"
+        ],
+        "triage_ref": "scene-sample-record.json",
+        "triage_sha256": "f5dba3bb8786f9f149e53c6ea8360d97dfe1da250a8b662e76b9c7ac74db40a0"
+      }
+    },
     "text_lock": {
       "artifact": "narration.md",
       "attestations": [
@@ -154,5 +304,5 @@
       "sha256": "a89786fb907b8622a15734bd8ddc60625c2ef972dca2370549ebdd61b715332f"
     }
   },
-  "state_sha256": "2678359c6e120c1709bdcdec79b035b345e8602edd1f95faede43e0c0681d65f"
+  "state_sha256": "1fe7ee989b08f844a419c53cef3d37f8dc725779e45515ecfb308d0153407543"
 }
