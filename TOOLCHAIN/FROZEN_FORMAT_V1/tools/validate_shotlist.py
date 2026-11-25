@@ -7,7 +7,9 @@ Checks (docs/FROZEN_FORMAT_V1.md):
   * narration coverage: the shots reference cue ids from the episode's
     ASR cue timings — every cue is covered exactly once; a cue may be
     split across consecutive shots only when they tile its span exactly
-    (the EndCard split); shots tile the timeline with no gaps or overlaps
+    (the EndCard split); shots tile the timeline with no gaps or overlaps.
+    Sole exception (FIX1 amendment, E9, 2026-11-25): the last shot may
+    be a silent EndCard declaring no cues — see the coverage block.
   * complexity budgets (limits.complexity, diagram-design layout-budget
     adapted): per-shot element / text-element / focal-text caps
   * static-first contract: every shot has an instant where all its text
@@ -827,6 +829,16 @@ def _main_inner() -> int:
     # A cue is covered exactly once; consecutive shots sharing a cue_id
     # must tile the cue's span exactly (no overlap, no gap) — that is how
     # the final cue carries its EndCard split.
+    # FIX1 AMENDMENT (E9 post-seal correction, task/e9-topic only,
+    # 2026-11-25): the LAST shot may instead be a SILENT EndCard —
+    # template EndCard, declaring no cues, starting where the final
+    # cue's coverage ends. Every other cue-less shot still fails, and
+    # every cue must still be covered by the narrated shots. Rationale:
+    # the pre-fix coverage rule made a silent end card
+    # unrepresentable, which forced episodes to bind closing narration
+    # onto the EndCard itself (E9 fix batch defect 1). The card's own
+    # checks (last position, single EndCard, D6 window/hold, static
+    # first frame) are unaffected and still apply.
     cue_segments = {}
     group_covered = set()
     prev_end = None
@@ -834,7 +846,9 @@ def _main_inner() -> int:
     for s in shots:
         nar = s.get("narration") or {}
         cue_ids = nar.get("cue_ids") or ([nar["cue_id"]] if nar.get("cue_id") else [])
-        if not cue_ids or any(c not in cues for c in cue_ids):
+        silent_endcard = (not cue_ids and s.get("template") == "EndCard"
+                          and s is shots[-1])
+        if not silent_endcard and (not cue_ids or any(c not in cues for c in cue_ids)):
             v.add(f"{s.get('shot_id')}: unknown cue_id(s) {cue_ids}")
             continue
         if len(cue_ids) > 1:
@@ -847,12 +861,14 @@ def _main_inner() -> int:
                     abs(s["end"] - cues[cue_ids[-1]]["span_end"]) > 0.02:
                 v.add(f"{s['shot_id']}: merged shot does not span its cues exactly")
             group_covered.update(cue_ids)
-        else:
+        elif cue_ids:
             cue = cues[cue_ids[0]]
             if s["start"] < cue["span_start"] - 0.02 or s["end"] > cue["span_end"] + 0.02:
                 v.add(f"{s['shot_id']}: shot [{s['start']}, {s['end']}) lies outside cue span "
                       f"[{cue['span_start']}, {cue['span_end']})")
             cue_segments.setdefault(cue_ids[0], []).append((s["start"], s["end"]))
+        # else: the silent EndCard — no cue logic; the contiguity and
+        # duration checks below still bind it to the narrated timeline.
         if prev_end is not None and abs(s["start"] - prev_end) > 0.02:
             v.add(f"{s['shot_id']}: timeline gap/overlap — starts {s['start']} after previous end {prev_end}")
         prev_end = s["end"]
