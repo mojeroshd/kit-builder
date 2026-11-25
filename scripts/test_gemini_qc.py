@@ -119,6 +119,41 @@ class ParseTests(unittest.TestCase):
             qc.parse_model_json("not json at all")
 
 
+class WindowTests(unittest.TestCase):
+    """Harvest-7 N3/N4 (ML.ai probes, coordinator-verified):
+    parse_windows accepted a trillion-second window and a
+    sub-microsecond window; _shift_timestamp left a bare
+    seconds stamp unshifted."""
+
+    def test_windows_parse_unchanged(self):
+        self.assertEqual(qc.parse_windows("12.5-40, 90-120"),
+                         [(12.5, 40.0), (90.0, 120.0)])
+        self.assertEqual(qc.parse_windows(""), [])
+
+    def test_window_rejects_trillion_second_end(self):
+        with self.assertRaises(qc.QCError):
+            qc.parse_windows("0-1e12")
+
+    def test_window_rejects_non_finite(self):
+        for spec in ("0-inf", "0-1e999", "nan-10"):
+            with self.assertRaises(qc.QCError, msg=spec):
+                qc.parse_windows(spec)
+
+    def test_window_rejects_sub_minimum_span(self):
+        with self.assertRaises(qc.QCError):
+            qc.parse_windows("0-0.0000001")
+        with self.assertRaises(qc.QCError):
+            qc.parse_windows("10-11.9")
+
+    def test_shift_bare_seconds(self):
+        self.assertEqual(qc._shift_timestamp("59", 30), "1:29")
+
+    def test_shift_mm_ss_unchanged(self):
+        self.assertEqual(qc._shift_timestamp("1:23", 30), "1:53")
+        self.assertEqual(qc._shift_timestamp("45s", 30), "75s")
+        self.assertEqual(qc._shift_timestamp("", 30), "")
+
+
 class FilesFlowTests(unittest.TestCase):
     def test_upload_and_wait(self):
         send = FakeSend(upload_routes(lambda *_a: model_reply({"findings": []})))

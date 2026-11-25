@@ -47,6 +47,7 @@ import base64
 import difflib
 import http.client
 import json
+import math
 import re
 import sys
 import time
@@ -311,8 +312,27 @@ def file_part(fileinfo, media_resolution="MEDIA_RESOLUTION_HIGH", fps=None,
     return part
 
 
+# Window sanity bounds (v2.7 fix round 1, harvest-7 N3).
+# A sliced re-review window is a span of one episode: below
+# MIN_WINDOW_SPAN_S there is nothing to review, and no real
+# media runs anywhere near MAX_WINDOW_END_S.
+MIN_WINDOW_SPAN_S = 2.0
+MAX_WINDOW_END_S = 86400.0
+# shortcut: MAX_WINDOW_END_S is a parse-time stand-in for the
+# media's true duration, which neither call site (build_plan,
+# run_qc) knows — the tool never probes the file. Upgrade
+# trigger: when gemini_qc gains a duration probe, reject
+# windows ending beyond the probed duration instead.
+
+
 def parse_windows(spec):
-    """'12.5-40, 90-120' -> [(12.5, 40.0), (90.0, 120.0)]."""
+    """'12.5-40, 90-120' -> [(12.5, 40.0), (90.0, 120.0)].
+
+    Entries are rejected at parse time (QCError) when either
+    bound is non-finite, the span is under MIN_WINDOW_SPAN_S,
+    or the end exceeds MAX_WINDOW_END_S — the ML.ai probes
+    '0-1e12' (a trillion-second window) and '0-0.0000001'
+    (a sub-microsecond window) used to sail through."""
     out = []
     for chunk in (spec or "").split(","):
         chunk = chunk.strip()
@@ -323,8 +343,16 @@ def parse_windows(spec):
             start, end = float(a), float(b)
         except ValueError:
             raise QCError(f"bad --windows entry {chunk!r} (want START-END in seconds)")
+        if not (math.isfinite(start) and math.isfinite(end)):
+            raise QCError(f"bad --windows entry {chunk!r} (bounds must be finite seconds)")
         if not (0 <= start < end):
             raise QCError(f"bad --windows entry {chunk!r} (want 0 <= start < end)")
+        if end - start < MIN_WINDOW_SPAN_S:
+            raise QCError(f"bad --windows entry {chunk!r} (span {end - start:g}s under the "
+                          f"{MIN_WINDOW_SPAN_S:g}s minimum — nothing to review)")
+        if end > MAX_WINDOW_END_S:
+            raise QCError(f"bad --windows entry {chunk!r} (end {end:g}s beyond the "
+                          f"{MAX_WINDOW_END_S:g}s ceiling — no episode is that long)")
         out.append((start, end))
     return out
 
@@ -659,7 +687,10 @@ def _findings_pass(send, key, model, parts, counter, what):
 
 def _shift_timestamp(ts, offset_s):
     """Shift an 'M:SS' / 'MM:SS' / '123s' timestamp by the
-    window offset; anything else is returned unchanged."""
+    window offset; anything else is returned unchanged.
+    A bare number is seconds and shifts too (v2.7 fix round 1,
+    harvest-7 N4): '59' with offset 30 is '1:29' — leaving it
+    unshifted planted the finding at the wrong episode time."""
     m = re.fullmatch(r"(\d+):(\d{2})", ts or "")
     if m:
         total = int(m.group(1)) * 60 + int(m.group(2)) + offset_s
@@ -667,6 +698,10 @@ def _shift_timestamp(ts, offset_s):
     m = re.fullmatch(r"(\d+(?:\.\d+)?)s", ts or "")
     if m:
         return f"{float(m.group(1)) + offset_s:g}s"
+    m = re.fullmatch(r"(\d+(?:\.\d+)?)", ts or "")
+    if m:
+        total = float(m.group(1)) + offset_s
+        return f"{int(total // 60)}:{int(total % 60):02d}"
     return ts
 
 
