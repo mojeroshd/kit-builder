@@ -182,13 +182,16 @@ jobs:
           echo "render inputs SHA-256 verified: $actual"
       - name: Extract render inputs
         run: unzip -q dl/render-inputs*.zip -d inputs
-      - name: Require the preflight record among the inputs
+      - name: Require a gate record among the inputs
         run: |
-          if [ ! -f inputs/gates/preflight-record.json ]; then
-            echo "::error::render inputs carry no gates/preflight-record.json — a full render may only be joined from data a still-preflight bound (R4-B / R5-#26); re-package with tools/package_render_inputs.py --preflight-record"
+          if [ -f inputs/gates/preflight-record.json ]; then
+            echo "preflight record present: inputs/gates/preflight-record.json"
+          elif [ -f inputs/gates/samples-record.json ]; then
+            echo "samples package: inputs/gates/samples-record.json present (v2.10, D11 — a samples package is built before any stills exist and carries its own record kind by design; the join records the determinism spot-check NOT_APPLICABLE without a preflight record)"
+          else
+            echo "::error::render inputs carry neither gates/preflight-record.json nor gates/samples-record.json — a full render may only be joined from data a still-preflight bound (R4-B / R5-#26), and a samples package must carry its own record kind (v2.10, D11); re-package with tools/package_render_inputs.py"
             exit 1
           fi
-          echo "preflight record present: inputs/gates/preflight-record.json"
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
@@ -217,7 +220,8 @@ jobs:
             cp "$d"/*.mp4 out/chunks/
             cp "$d/timing.json" "out/timing-$(basename "$d").json"
           done
-          GATEARGS="--preflight-record inputs/gates/preflight-record.json"
+          GATEARGS=""
+          [ -f inputs/gates/preflight-record.json ] && GATEARGS="--preflight-record inputs/gates/preflight-record.json"
           [ -f inputs/gates/shotlist.json ] && GATEARGS="$GATEARGS --shotlist inputs/gates/shotlist.json --manifest inputs/gates/manifest.json"
           PLAN_FRAMES=$(jq -r '.final_gates.plan_frames // empty' inputs/plan.json)
           FINAL_SEG=$(jq -r '.final_gates.segment // empty' inputs/plan.json)

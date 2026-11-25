@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""fix3_packager_negative_tests.py — v2.10 item D11.
+
+Lab F-PIPE-1: the Actions join refused any package without
+gates/preflight-record.json, including SAMPLES packages —
+but a samples package is built from a proxy shotlist
+before any stills exist, so no preflight record can exist
+for it (E8/E9 silently used local joins instead).
+
+The fix gives samples packages their own record kind:
+package_render_inputs.py --samples writes
+gates/samples-record.json ({kind: "samples-package", +
+hashes}) and the render workflow accepts either record,
+passing --preflight-record only when it is present.
+
+The packager's gate runs BEFORE any project access, so
+these CLI cases use a dummy shotlist + a nonexistent
+project: the gate's answer is distinguishable from the
+later project failure.
+"""
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+PACKAGER = HERE / "package_render_inputs.py"
+
+FAILURES = []
+
+
+def check(name, cond, detail=""):
+    print(("PASS " if cond else "FAIL ") + name
+          + (f" — {detail}" if detail and not cond else ""))
+    if not cond:
+        FAILURES.append(name)
+
+
+def run(args, cwd):
+    return subprocess.run(
+        [sys.executable, str(PACKAGER), *args],
+        capture_output=True, text=True, cwd=cwd)
+
+
+def main():
+    with tempfile.TemporaryDirectory() as tmp:
+        shotlist = Path(tmp) / "shotlist.json"
+        shotlist.write_text('{"shots": []}\n')
+        base = ["--project", str(Path(tmp) / "no-such-project"),
+                "--out", str(Path(tmp) / "out.zip")]
+
+        r = run([*base, "--shotlist", str(shotlist)], tmp)
+        check("shotlist without record and without --samples "
+              "still refuses (full-render gate intact)",
+              r.returncode != 0
+              and "requires --preflight-record"
+              in (r.stdout + r.stderr),
+              (r.stdout + r.stderr)[:200])
+
+        r = run([*base, "--samples"], tmp)
+        check("--samples without --shotlist refuses",
+              r.returncode != 0
+              and "--samples requires --shotlist"
+              in (r.stdout + r.stderr),
+              (r.stdout + r.stderr)[:200])
+
+        r = run([*base, "--shotlist", str(shotlist),
+                 "--samples"], tmp)
+        out = r.stdout + r.stderr
+        check("--samples + shotlist passes the gate (fails "
+              "later, on the missing project — not at the "
+              "gate)",
+              r.returncode != 0
+              and "requires --preflight-record" not in out
+              and "data.json" in out,
+              out[:240])
+
+        # End to end: a minimal render-ready project packages
+        # as samples, and the zip carries the samples record
+        # (never a preflight record).
+        import hashlib
+        import json as _json
+        import zipfile
+        proj = Path(tmp) / "proj"
+        (proj / "src").mkdir(parents=True)
+        (proj / "public" / "img").mkdir(parents=True)
+        (proj / "src" / "data.json").write_text(_json.dumps({
+            "fps": 30, "segments": [{
+                "id": "S1", "frames": 30, "w": 960, "h": 540,
+                "shots": []}]}))
+        (proj / "public" / "img" / "grain.png").write_bytes(
+            b"\x89PNG")
+        (proj / "package.json").write_text(_json.dumps({
+            "dependencies": {"@remotion/cli": "4.0.0"}}))
+        (proj / "package-lock.json").write_text(_json.dumps({
+            "packages": {"node_modules/@remotion/cli": {
+                "bin": {"remotion": "remotion-cli.js"}}}}))
+        out_zip = Path(tmp) / "samples.zip"
+        r = run(["--project", str(proj), "--out", str(out_zip),
+                 "--shotlist", str(shotlist), "--samples"], tmp)
+        check("samples package builds end to end",
+              r.returncode == 0 and out_zip.is_file(),
+              (r.stdout + r.stderr)[:240])
+        if out_zip.is_file():
+            with zipfile.ZipFile(out_zip) as z:
+                names = z.namelist()
+                rec = _json.loads(
+                    z.read("gates/samples-record.json"))
+            check("zip carries gates/samples-record.json and "
+                  "no preflight record",
+                  "gates/samples-record.json" in names
+                  and "gates/preflight-record.json" not in names)
+            check("samples record kind + shotlist hash",
+                  rec.get("kind") == "samples-package"
+                  and rec.get("shotlist_sha256") == hashlib
+                  .sha256(shotlist.read_bytes()).hexdigest(),
+                  str(rec)[:200])
+
+    # The workflow side: both copies of render.yml must
+    # accept the samples record and stay identical.
+    repo = HERE.parents[2]
+    wf_a = (HERE.parent / "workflows" / "render.yml") \
+        .read_text()
+    wf_b = (repo / ".github" / "workflows" / "render.yml") \
+        .read_text()
+    check("render.yml copies identical", wf_a == wf_b)
+    check("render.yml accepts gates/samples-record.json",
+          "gates/samples-record.json" in wf_a)
+    check("render.yml passes --preflight-record only when "
+          "present",
+          '[ -f inputs/gates/preflight-record.json ] && '
+          'GATEARGS="--preflight-record' in wf_a)
+
+    print()
+    if FAILURES:
+        print(f"{len(FAILURES)} FAILING: {FAILURES}")
+        return 1
+    print("ALL PASS")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

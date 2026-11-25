@@ -18,6 +18,27 @@ nothing else:
   project/package-lock.json when the project has one
   gates/shotlist.json       when --shotlist is given
   gates/manifest.json       when --manifest is given
+  gates/preflight-record.json  when --preflight-record is given
+  gates/samples-record.json    when --samples is given (v2.10,
+                            D11): a samples package is built
+                            from a proxy shotlist BEFORE any
+                            stills exist, so no preflight
+                            record can exist for it — the
+                            chicken-and-egg the lab hit
+                            (F-PIPE-1). It carries its own
+                            record kind, {kind:
+                            "samples-package", + the hashes
+                            of whatever was packaged}, under
+                            a different name, so it can never
+                            be mistaken for a preflight
+                            record; the workflow's join
+                            accepts either record and passes
+                            --preflight-record only when the
+                            preflight record is actually
+                            present (render_chunks.py already
+                            records the determinism
+                            spot-check NOT_APPLICABLE without
+                            one).
   plan.json                 segments + frame counts from data.json,
                             plus the final_gates target when
                             --plan-frames names a single segment
@@ -197,6 +218,12 @@ def main() -> int:
                     "when --shotlist is given — a full render may "
                     "only be packaged from data a preflight bound "
                     "(stability build, 2026-11-24)")
+    ap.add_argument("--samples", action="store_true",
+                    help="package a SAMPLES render (v2.10, D11): "
+                         "with --shotlist, no preflight record "
+                         "is required — the package carries "
+                         "gates/samples-record.json instead. "
+                         "Never use for a full render.")
     ap.add_argument("--package-json")
     ap.add_argument("--package-lock", help="package-lock.json to include "
                     "(default: the project's own, when present)")
@@ -208,8 +235,19 @@ def main() -> int:
     # requires the preflight record that binds THAT shotlist's
     # hash. No record, or a record for different data, fails
     # closed before anything is packaged.
+    # v2.10 (D11, lab F-PIPE-1): a SAMPLES package is the one
+    # designed exception — it packages a proxy shotlist before
+    # any stills exist, so no preflight record can exist yet.
+    # It declares itself with --samples and carries its own
+    # record kind (gates/samples-record.json, written below);
+    # the full-render path is unchanged.
+    if args.samples and not args.shotlist:
+        raise SystemExit(
+            "--samples requires --shotlist: a samples package "
+            "is a shotlist package without a preflight record "
+            "(v2.10, D11)")
     if args.shotlist:
-        if not args.preflight_record:
+        if not args.preflight_record and not args.samples:
             raise SystemExit(
                 "packaging with --shotlist requires "
                 "--preflight-record (tools/still_preflight.py): "
@@ -217,21 +255,22 @@ def main() -> int:
                 "still-preflight has validated, laid out, "
                 "geometry-checked and packed — refusing to "
                 "package unpreflighted data")
-        rec_path = Path(args.preflight_record).expanduser()
-        try:
-            record = json.loads(rec_path.read_text())
-        except (OSError, ValueError) as exc:
-            raise SystemExit(f"preflight record unreadable: {exc}")
-        # Full hash set (R4-B / R5-#26): every hash the record
-        # carries is compared against the file provided for it —
-        # not only the shotlist hash this gate originally checked.
-        verify_preflight_hashes(record, {
-            "shotlist_sha256": args.shotlist,
-            "pool_sha256": args.pool,
-            "cues_sha256": args.cues,
-            "manifest_sha256": args.manifest,
-            "pack_sha256": args.pack,
-        })
+        if args.preflight_record:
+            rec_path = Path(args.preflight_record).expanduser()
+            try:
+                record = json.loads(rec_path.read_text())
+            except (OSError, ValueError) as exc:
+                raise SystemExit(f"preflight record unreadable: {exc}")
+            # Full hash set (R4-B / R5-#26): every hash the record
+            # carries is compared against the file provided for it —
+            # not only the shotlist hash this gate originally checked.
+            verify_preflight_hashes(record, {
+                "shotlist_sha256": args.shotlist,
+                "pool_sha256": args.pool,
+                "cues_sha256": args.cues,
+                "manifest_sha256": args.manifest,
+                "pack_sha256": args.pack,
+            })
 
     project = Path(args.project).expanduser().resolve()
     data = json.loads((project / "src" / "data.json").read_text())
@@ -361,6 +400,23 @@ def main() -> int:
                                       "preflight record"),
                     "gates/preflight-record.json")
             written.append("gates/preflight-record.json")
+        if args.samples:
+            def _sha(p):
+                return (hashlib.sha256(Path(p).read_bytes())
+                        .hexdigest() if p else None)
+            samples_rec = {
+                "kind": "samples-package",
+                "tool": "package_render_inputs.py/2.10 (D11)",
+                "shotlist_sha256": _sha(args.shotlist),
+                "pool_sha256": _sha(args.pool),
+                "cues_sha256": _sha(args.cues),
+                "manifest_sha256": _sha(args.manifest),
+                "pack_sha256": _sha(args.pack),
+                "preflight_record": bool(args.preflight_record),
+            }
+            z.writestr("gates/samples-record.json",
+                       json.dumps(samples_rec, indent=1) + "\n")
+            written.append("gates/samples-record.json")
         z.writestr("plan.json", json.dumps(plan, indent=1) + "\n")
         written.append("plan.json")
     with zipfile.ZipFile(out) as z:
