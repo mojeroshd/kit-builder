@@ -136,3 +136,34 @@ bridge), though not the eye or the mouth.
 - Caption-over-static-document pacing: **REJECTED** (settled grounds).
 - Dark grade: **REJECTED** (settled grounds).
 - Sound: **NOT JUDGED** by this route.
+
+---
+
+## Post-fix addendum (2026-11-25, library v2.6, data-only fixes)
+
+Full record: `scene-postfix-v26-report.md`. New samples file sha256
+`1fc761ff3a28a5ed3cb2db4f3a6d42504806e709d48a066648deb1fa0d1be972`.
+Before/after frames: `runtime/e9/postfix-evidence/before|after/`.
+
+- **Point 2 / E9_32 — FIXED (headline defect), residual recorded.**
+  `statement.zone` center → `lower`. New held frames (full-res
+  stills + samples frame 6930): both eyes and brows fully visible
+  for the whole hold — the accepted defect (plate across the eyes)
+  is gone. Residual: the plates (y 622–890) now cross the lower
+  face (nose/mouth/chin). No fully face-clear zone exists for this
+  shot: the source is exactly 16:9 (no crop slack for focal), the
+  face spans ~4%–93% of frame height, and zones left/right fail
+  the statement fit at the font floor (manifest-verified). The
+  coordinator's focused cold re-review judges the new placement.
+- **Point 2 / E9_03 — FIXED in full.** `statement.zone` center →
+  `lower` (plate y 446–547 → 705–807, over the torso). Full-res
+  still + samples frame 726: the whole face, chin included, is
+  clear. No residual.
+- **Point 3 / E9_49 — FIXED (eye/nose/mouth clear), residual
+  recorded.** `statement.zone` center → `left`. New held frames
+  (full-res stills + samples frame 10944): the eye, nose, mouth,
+  chin and cheek are all visible; the two long lines' plates
+  (x 73–1070, y 345–649) still cross the profile's front edge
+  (forehead / top of the nose bridge). Zone `lower` was measured
+  worse (plates across nose tip + mouth); no zone clears the
+  whole face in this framing. For the focused cold re-review.

@@ -82,7 +82,7 @@
        "at": 0.0
       }
      ],
-     "zone": "center",
+     "zone": "lower",
      "reveal": [
       0.05,
       0.9
@@ -1956,6 +1956,14 @@
       1.1
      ],
      "out": 7.033
+    },
+    "attribution": {
+     "text": "ROBERT TRIFFIN \u2014 NOVEMBER 1960",
+     "reveal": [
+      1.2,
+      1.8
+     ],
+     "out": 7.033
     }
    }
   },
@@ -2572,7 +2580,7 @@
        "at": 11.822
       }
      ],
-     "zone": "center",
+     "zone": "lower",
      "reveal": [
       0.05,
       0.9
@@ -3767,7 +3775,7 @@
        "at": 3.614
       }
      ],
-     "zone": "center",
+     "zone": "left",
      "out": 4.9
     },
     "focal": {

@@ -1,12 +1,12 @@
 {
  "tool": "still_preflight.py",
  "version": "2.2",
- "created": "2026-11-25T02:31:17.142928+00:00",
- "shotlist_sha256": "0021c723385722ed8acc74b232f86883768f9c337799f7baa559349cf29cb6ab",
+ "created": "2026-11-25T03:20:45.828836+00:00",
+ "shotlist_sha256": "bf1a4e9e9065b733da88af5d20336c78626698f75b514260990e4ce10f034db4",
  "pool_sha256": "4a9258820dab6e75a28d949b8e65cc6d5719d281e7d5f0f844feb8df3d420498",
  "cues_sha256": "b164741eab9f33667657dce032f8e141324685e83c29b3ad78a28adcfa01fe94",
- "manifest_sha256": "447448e46dd6aa9b51a0bdb33e7a9dff164ebfa0ac81fdb26f5df388fafa3959",
- "pack_sha256": "67d6408fa83744386fa7aa7b3e9d8e139b8cc875e94ecb34f87929f90010c141",
+ "manifest_sha256": "9a261353fda2bb8a24abda888eff641ace16b2df6677576183ec88441dfe77ff",
+ "pack_sha256": "498d05c2b13766b74ad19be99f696de4997bf70e9adf58c99f3d289a417985ae",
  "pack_dir": "/home/hatch/workspace/studio-work/kit-wt-e9topic/docs/ledger/task/e9-1971-gold-window/preflight-work/stills-pack",
  "stills_dir": "/home/hatch/workspace/studio-work/runtime/e9/frozen/stills",
  "fps": 30,
@@ -36,7 +36,7 @@
   {
    "shot_id": "E9_03",
    "key_still": "E9_03__final.png",
-   "key_still_sha256": "6301028a41c70bc0ee7450a99608fe137da9a6a2168b2755eaf2dede27d35273",
+   "key_still_sha256": "2af561cf21d365d1ff411e8120d3669a97383f594f5d1c9dae371893a656fe0e",
    "frame_in_shot": 74,
    "fps": 30
   },
@@ -183,7 +183,7 @@
   {
    "shot_id": "E9_24",
    "key_still": "E9_24__final.png",
-   "key_still_sha256": "bec5c79ba30f073bfe7d1cc05bde3d8016a95cd44503461e6996d3b6db70eb83",
+   "key_still_sha256": "db0e3a7043c42e7ad9ebfe255943263a806b2994b378fa68531aaa9ee6d533a1",
    "frame_in_shot": 210,
    "fps": 30
   },
@@ -239,14 +239,14 @@
   {
    "shot_id": "E9_31b",
    "key_still": "E9_31b__final.png",
-   "key_still_sha256": "556219fa92bdc6c088aa32534fc469fbd1780bd9157d6a6adde8d05f9ac6af36",
+   "key_still_sha256": "f805ecba1bea27e32632f5ee472d4b3c094bf493a4fb45990eb8a7a5bb92e197",
    "frame_in_shot": 254,
    "fps": 30
   },
   {
    "shot_id": "E9_32",
    "key_still": "E9_32__final.png",
-   "key_still_sha256": "4bb67025888ccfed46e8082bb61441b7b7b4ffacd6d7dd0d8cdbdea96875eb63",
+   "key_still_sha256": "79ef7ed643c2c6cacabad6987873b624bf3a993c2e9910ce3950b019e79f941f",
    "frame_in_shot": 373,
    "fps": 30
   },
@@ -358,14 +358,14 @@
   {
    "shot_id": "E9_48",
    "key_still": "E9_48__final.png",
-   "key_still_sha256": "d8fe53bef72cb7b8b14b81ed71ce6aa3e321d577c0eaded7874b203538346ea9",
+   "key_still_sha256": "a7492b921939888ecf33d3dada19ba95319f42cc43829394a063955ec030e6a4",
    "frame_in_shot": 318,
    "fps": 30
   },
   {
    "shot_id": "E9_49",
    "key_still": "E9_49__final.png",
-   "key_still_sha256": "ae83e85086c1d7cc6a83f01cb93765cbc5f54f2674f30fe0a7dc88b2e541e1ba",
+   "key_still_sha256": "6d842a92f3d3f2b23457669cb12d4c45de4e16531a037a979aed8033e91086b2",
    "frame_in_shot": 146,
    "fps": 30
   },
@@ -388,7 +388,7 @@
   "plate_lead": {
    "status": "pass",
    "limit_s": 0.3,
-   "checked_pairs": 105,
+   "checked_pairs": 106,
    "worst": {
     "shot_id": "E9_01",
     "plate": "E9_01:card-plate",
@@ -401,7 +401,7 @@
   },
   "text_hold": {
    "status": "pass",
-   "checked": 58,
+   "checked": 59,
    "min_margin_s": 0.095,
    "skipped": [
     {
@@ -523,7 +523,7 @@
   "dir": "/home/hatch/workspace/studio-work/runtime/e9/frozen/stills",
   "render_step": "host-render: stills rendered by the host project between the geometry and pack layers, from the manifest this record binds (manifest_sha256)",
   "count": 156,
-  "fingerprint": "313ed0e4da2bdf71e2376fb2a5b2ccdd6f4f65235e12ca401307d6832e8a07c1",
+  "fingerprint": "30d4ac4dbce44d7425ad3d0675250d34e4042a757e626c638817280a5eaa0ead",
   "files": [
    {
     "name": "E9_01__final.png",
@@ -551,15 +551,15 @@
    },
    {
     "name": "E9_03__final.png",
-    "sha256": "6301028a41c70bc0ee7450a99608fe137da9a6a2168b2755eaf2dede27d35273"
+    "sha256": "2af561cf21d365d1ff411e8120d3669a97383f594f5d1c9dae371893a656fe0e"
    },
    {
     "name": "E9_03__mid.png",
-    "sha256": "27cce5a8885b295da0fa97e9e14f163fa3ff56c574740584930de643db15c2f4"
+    "sha256": "a978b8d72766e1eeddc40dd9fbddff4280922a2786928de2506f2d9f56212944"
    },
    {
     "name": "E9_03__start.png",
-    "sha256": "9c74bbeb927432e9e0b627250aba1dcacc2f9d163cf277fbe53c983485e4a298"
+    "sha256": "4c310a08e274073f574215efdb62988ca7d13e185298b9828b77335b68a4d58d"
    },
    {
     "name": "E9_04__final.png",
@@ -803,15 +803,15 @@
    },
    {
     "name": "E9_24__final.png",
-    "sha256": "bec5c79ba30f073bfe7d1cc05bde3d8016a95cd44503461e6996d3b6db70eb83"
+    "sha256": "db0e3a7043c42e7ad9ebfe255943263a806b2994b378fa68531aaa9ee6d533a1"
    },
    {
     "name": "E9_24__mid.png",
-    "sha256": "c7c7a2e5e9e9eba09f7ed799c91cbca97ee927549895574e16230f28c146bb4f"
+    "sha256": "d256d4d097a73e1831ac0cf272855300fdcbef0c83b448bbbac71f70dc0f4d94"
    },
    {
     "name": "E9_24__start.png",
-    "sha256": "fe1b60511890e94efb362f35324350be8f1c6a7298c54ff0514a677690bc433d"
+    "sha256": "f556f4b8d341c58865c47ae47691be067f2094085524ceb84e901d7cd60fd658"
    },
    {
     "name": "E9_25__final.png",
@@ -899,7 +899,7 @@
    },
    {
     "name": "E9_31b__final.png",
-    "sha256": "556219fa92bdc6c088aa32534fc469fbd1780bd9157d6a6adde8d05f9ac6af36"
+    "sha256": "f805ecba1bea27e32632f5ee472d4b3c094bf493a4fb45990eb8a7a5bb92e197"
    },
    {
     "name": "E9_31b__mid.png",
@@ -911,15 +911,15 @@
    },
    {
     "name": "E9_32__final.png",
-    "sha256": "4bb67025888ccfed46e8082bb61441b7b7b4ffacd6d7dd0d8cdbdea96875eb63"
+    "sha256": "79ef7ed643c2c6cacabad6987873b624bf3a993c2e9910ce3950b019e79f941f"
    },
    {
     "name": "E9_32__mid.png",
-    "sha256": "5e51c92cd629a6d12267b605e600ff1a6814611d4990cf8ee27402619d621309"
+    "sha256": "57222035dea503771af7e2c7e610145fab4dcc4d5f989189252365a725052bfb"
    },
    {
     "name": "E9_32__start.png",
-    "sha256": "1381a9eff38f0e3e4441b9002e2f9a108ae248167fd514eb4e4c4ca7d15e3358"
+    "sha256": "4553cb9628fb7d397cb1f470784443eda7c7967ec47807fa29934db9e08d57a7"
    },
    {
     "name": "E9_33__final.png",
@@ -1103,7 +1103,7 @@
    },
    {
     "name": "E9_48__final.png",
-    "sha256": "d8fe53bef72cb7b8b14b81ed71ce6aa3e321d577c0eaded7874b203538346ea9"
+    "sha256": "a7492b921939888ecf33d3dada19ba95319f42cc43829394a063955ec030e6a4"
    },
    {
     "name": "E9_48__mid.png",
@@ -1115,15 +1115,15 @@
    },
    {
     "name": "E9_49__final.png",
-    "sha256": "ae83e85086c1d7cc6a83f01cb93765cbc5f54f2674f30fe0a7dc88b2e541e1ba"
+    "sha256": "6d842a92f3d3f2b23457669cb12d4c45de4e16531a037a979aed8033e91086b2"
    },
    {
     "name": "E9_49__mid.png",
-    "sha256": "73dfb03a2e614ed2f7c09b550c42b94664f4b79c89a9686ab92d3d10e0fdccdd"
+    "sha256": "e470b0c06f7dac763e02ab685fb1026a4f55e2a8b34582e5665767dbd7837fdc"
    },
    {
     "name": "E9_49__start.png",
-    "sha256": "f04b0f0dff32cb66152eecd08c63a83f7ad26ae4f67f46e5fa91b90cba588028"
+    "sha256": "b202d8724d81b21d6cb999aa126f1a84e3612dd4f58ec6393f2132cb3d1e785c"
    },
    {
     "name": "E9_50__final.png",
@@ -1151,5 +1151,5 @@
    }
   ]
  },
- "record_sha256": "ab13d44b518d63db7b5148af72c1d6508c0efdabf1ecccff6b0ca76151b54609"
+ "record_sha256": "3a9a8116ff5267bf9561e0434a2f5122e840a0bc8111372963eda80988bc82a9"
 }

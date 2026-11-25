@@ -75,3 +75,33 @@
 | — | Nixon close-up grain | REJECTED (settled) |
 | — | End pacing | REJECTED (settled) |
 | — | Sound | No defect raised |
+
+---
+
+## Post-fix addendum (2026-11-25, library v2.6, data-only fixes)
+
+Full record: `scene-postfix-v26-report.md`. New samples file sha256
+`1fc761ff3a28a5ed3cb2db4f3a6d42504806e709d48a066648deb1fa0d1be972`.
+
+- **Finding 5 (Triffin quote attribution) — FIXED.** E9_24 now
+  carries the attribution element in the same pattern as
+  E9_02/E9_44: **"ROBERT TRIFFIN — NOVEMBER 1960"** (claim C12),
+  reveal [1.2, 1.8], 0.9 s after the quote's reveal start.
+  Frame-verified at full resolution (`stills/E9_24__final.png`):
+  the attribution renders in gold under the quote. E9_25 is
+  unchanged. (E9_24 sits in no sample window; the still is the
+  evidence.)
+- **Finding 2 (crossing chart, E9_12) — NOT FIXED: blocked.** The
+  finding itself stands. The remedy (plot the real yearly series)
+  is not representable in the frozen v2.6 library: SlopeChart
+  draws one straight segment between two columns by construction
+  (layout.mjs `buildSlope`; templates.tsx draws only that
+  geometry), LineChart is single-series and capped at 12 points,
+  and no frozen template draws two multi-point series. This step
+  was data-only, so E9_12's data is unchanged and the shot was
+  not re-rendered. Options recorded in the postfix report:
+  (a) a library build adding a series chart (template escape —
+  شورا), (b) re-aim the slope columns to 1949→1960/61 (changes
+  the endpoints/labels and drops the 1970 $47.0B endpoint),
+  (c) accept the endpoints comparison with the date carried by
+  the narration.

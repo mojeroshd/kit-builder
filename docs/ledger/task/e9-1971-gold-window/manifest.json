@@ -251,7 +251,7 @@
      "frosted": true,
      "bbox": {
       "x": 199.45,
-      "y": 446.14,
+      "y": 705.34,
       "w": 1521.11,
       "h": 101.31
      },
@@ -271,7 +271,7 @@
      "plate": true,
      "bbox": {
       "x": 217.45,
-      "y": 458.14,
+      "y": 717.34,
       "w": 1485.11,
       "h": 77.31
      },
@@ -283,7 +283,7 @@
       "The sentence had not been written in the Oval Office."
      ],
      "align": "center",
-     "zone": "center",
+     "zone": "lower",
      "lineIndex": 0,
      "wordTimes": [
       {
@@ -5406,12 +5406,32 @@
      "plate": false,
      "bbox": {
       "x": 388.33,
-      "y": 452.79,
+      "y": 427.52,
       "w": 1143.34,
       "h": 109.62
      },
      "frames": {
       "from": 9,
+      "to": 211
+     }
+    },
+    {
+     "id": "E9_24:attribution",
+     "shot_id": "E9_24",
+     "kind": "text",
+     "role": "attribution",
+     "text": "ROBERT TRIFFIN — NOVEMBER 1960",
+     "fontKey": "garamond700",
+     "fontSize": 28,
+     "plate": false,
+     "bbox": {
+      "x": 933.91,
+      "y": 551.14,
+      "w": 597.76,
+      "h": 36.54
+     },
+     "frames": {
+      "from": 36,
       "to": 211
      }
     }
@@ -7077,7 +7097,7 @@
      "frosted": true,
      "bbox": {
       "x": 166.13,
-      "y": 362.82,
+      "y": 622.02,
       "w": 1587.73,
       "h": 89.32
      },
@@ -7097,7 +7117,7 @@
      "plate": true,
      "bbox": {
       "x": 184.13,
-      "y": 374.82,
+      "y": 634.02,
       "w": 1551.73,
       "h": 65.32
      },
@@ -7109,7 +7129,7 @@
       "Notably absent: the Secretary of State, William Rogers, and Henry"
      ],
      "align": "center",
-     "zone": "center",
+     "zone": "lower",
      "lineIndex": 0,
      "wordTimes": [
       {
@@ -7162,7 +7182,7 @@
      "frosted": true,
      "bbox": {
       "x": 197.88,
-      "y": 452.14,
+      "y": 711.34,
       "w": 1524.24,
       "h": 89.32
      },
@@ -7182,7 +7202,7 @@
      "plate": true,
      "bbox": {
       "x": 215.88,
-      "y": 464.14,
+      "y": 723.34,
       "w": 1488.24,
       "h": 65.32
      },
@@ -7194,7 +7214,7 @@
       "Kissinger. For three days, they drafted the package. On Sunday"
      ],
      "align": "center",
-     "zone": "center",
+     "zone": "lower",
      "lineIndex": 1,
      "wordTimes": [
       {
@@ -7247,7 +7267,7 @@
      "frosted": true,
      "bbox": {
       "x": 181.83,
-      "y": 541.46,
+      "y": 800.66,
       "w": 1556.35,
       "h": 89.32
      },
@@ -7267,7 +7287,7 @@
      "plate": true,
      "bbox": {
       "x": 199.83,
-      "y": 553.46,
+      "y": 812.66,
       "w": 1520.35,
       "h": 65.32
      },
@@ -7279,7 +7299,7 @@
       "night, Nixon read it to the country. The gold sentence came first."
      ],
      "align": "center",
-     "zone": "center",
+     "zone": "lower",
      "lineIndex": 2,
      "wordTimes": [
       {
@@ -10198,9 +10218,9 @@
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 208.22,
-      "y": 395.49,
-      "w": 1503.57,
+      "x": 73.36,
+      "y": 344.83,
+      "w": 996.27,
       "h": 101.31
      },
      "frames": {
@@ -10213,14 +10233,14 @@
      "shot_id": "E9_49",
      "kind": "text",
      "role": "statement",
-     "text": "History puts one more sentence in Connally's mouth",
+     "text": "History puts one more sentence in",
      "fontKey": "playfair700",
      "fontSize": 58,
      "plate": true,
      "bbox": {
-      "x": 226.22,
-      "y": 407.49,
-      "w": 1467.57,
+      "x": 91.36,
+      "y": 356.83,
+      "w": 960.27,
       "h": 77.31
      },
      "frames": {
@@ -10228,10 +10248,10 @@
       "to": 147
      },
      "lines": [
-      "History puts one more sentence in Connally's mouth"
+      "History puts one more sentence in"
      ],
-     "align": "center",
-     "zone": "center",
+     "align": "left",
+     "zone": "left",
      "lineIndex": 0,
      "wordTimes": [
       {
@@ -10257,14 +10277,6 @@
       {
        "text": "in",
        "at": 1.254
-      },
-      {
-       "text": "Connally's",
-       "at": 1.474
-      },
-      {
-       "text": "mouth",
-       "at": 1.914
       }
      ]
     },
@@ -10275,13 +10287,13 @@
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 597.15,
-      "y": 496.8,
-      "w": 725.69,
+      "x": 73.36,
+      "y": 446.14,
+      "w": 873.86,
       "h": 101.31
      },
      "frames": {
-      "from": 83,
+      "from": 40,
       "to": 147
      }
     },
@@ -10290,27 +10302,35 @@
      "shot_id": "E9_49",
      "kind": "text",
      "role": "statement",
-     "text": "From Rome that autumn",
+     "text": "Connally's mouth From Rome",
      "fontKey": "playfair700",
      "fontSize": 58,
      "plate": true,
      "bbox": {
-      "x": 615.15,
-      "y": 508.8,
-      "w": 689.69,
+      "x": 91.36,
+      "y": 458.14,
+      "w": 837.86,
       "h": 77.31
      },
      "frames": {
-      "from": 87,
+      "from": 44,
       "to": 147
      },
      "lines": [
-      "From Rome that autumn"
+      "Connally's mouth From Rome"
      ],
-     "align": "center",
-     "zone": "center",
+     "align": "left",
+     "zone": "left",
      "lineIndex": 1,
      "wordTimes": [
+      {
+       "text": "Connally's",
+       "at": 1.474
+      },
+      {
+       "text": "mouth",
+       "at": 1.914
+      },
       {
        "text": "From",
        "at": 2.914
@@ -10318,7 +10338,52 @@
       {
        "text": "Rome",
        "at": 3.094
-      },
+      }
+     ]
+    },
+    {
+     "id": "E9_49:statement-plate-2",
+     "shot_id": "E9_49",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 73.36,
+      "y": 547.46,
+      "w": 380.94,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 98,
+      "to": 147
+     }
+    },
+    {
+     "id": "E9_49:statement-2",
+     "shot_id": "E9_49",
+     "kind": "text",
+     "role": "statement",
+     "text": "that autumn",
+     "fontKey": "playfair700",
+     "fontSize": 58,
+     "plate": true,
+     "bbox": {
+      "x": 91.36,
+      "y": 559.46,
+      "w": 344.94,
+      "h": 77.31
+     },
+     "frames": {
+      "from": 102,
+      "to": 147
+     },
+     "lines": [
+      "that autumn"
+     ],
+     "align": "left",
+     "zone": "left",
+     "lineIndex": 2,
+     "wordTimes": [
       {
        "text": "that",
        "at": 3.414
