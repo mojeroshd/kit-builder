@@ -1453,11 +1453,16 @@ def _is_receipt_era(record):
 
 def _find_packet_file_by_hash(base, want_sha):
     """Locate a packet file by content hash (C-RT04): the seal
-    does not trust the record's filenames, only its hashes."""
+    does not trust the record's filenames, only its hashes.
+    The search is recursive and extension-free (v2.7 fix
+    round 1, harvest-7 N2): the flat *.json glob missed bound
+    inputs filed in packet subdirectories — a layout trap,
+    since the hash, never the name or place, is the trust."""
     if base is None or not isinstance(want_sha, str):
         return None
     try:
-        candidates = sorted(Path(base).glob('*.json'))
+        candidates = sorted(p for p in Path(base).rglob('*')
+                            if p.is_file())
     except OSError:
         return None
     for p in candidates:

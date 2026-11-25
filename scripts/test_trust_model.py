@@ -311,6 +311,41 @@ def main():
              "forged record",
              any("D6" in e for e in errs), str(errs)[:200])
 
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        # 10. N2: the hash lookup recurses and is not bound
+        # to flat *.json — trust is the hash, never the name.
+        shotlist, manifest = tiny_inputs()
+        sl_raw = (json.dumps(shotlist, indent=1) + "\n").encode()
+        mf_raw = (json.dumps(manifest, indent=1) + "\n").encode()
+        sub = tmp / "inputs"
+        sub.mkdir()
+        (sub / "shotlist.json").write_bytes(sl_raw)
+        found = es._find_packet_file_by_hash(tmp, sha(sl_raw))
+        case("hash lookup finds inputs in a subdirectory",
+             found == sub / "shotlist.json", str(found))
+        (sub / "manifest.txt").write_bytes(mf_raw)
+        found = es._find_packet_file_by_hash(tmp, sha(mf_raw))
+        case("hash lookup is not restricted to *.json",
+             found == sub / "manifest.txt", str(found))
+        (sub / "decoy.json").write_bytes(b"{}\n")
+        case("hash lookup rejects wrong bytes, any name",
+             es._find_packet_file_by_hash(tmp, sha(b"absent"))
+             is None)
+        # end to end: a legacy record whose inputs live only
+        # in the subdirectory still passes at binding level
+        gates = wg.compute(shotlist, manifest,
+                           LIMITS)["window_gates"]
+        legacy = seal({
+            "tool": "still_preflight.py", "version": "2.2",
+            "shotlist_sha256": sha(sl_raw),
+            "manifest_sha256": sha(mf_raw),
+            "window_gates": gates})
+        entry = write_packet(tmp, legacy)
+        errs = es._d6_machine_errors(entry, tmp)
+        case("legacy record with subdirectory inputs passes",
+             errs == [], str(errs)[:200])
+
     failed = [n for n, ok, _ in RESULTS if not ok]
     print(f"\n{len(RESULTS) - len(failed)}/{len(RESULTS)} "
           "trust-model cases pass")
