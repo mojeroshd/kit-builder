@@ -2227,3 +2227,82 @@ controls are BYTE-IDENTICAL: G-EndCard and G-QuoteCard,
 whose faces (Playfair, EB Garamond italic/700) were already
 measured from their true files — the signature that the
 change touches only what the defect touched.
+
+## Library v2.6 — the red-team fix build (2026-11-24)
+
+Six findings from the external red-team program (read-only
+agents attacking the gates with synthetic edge-case data;
+program record runtime/red-team/PROGRAM.md), every one
+independently confirmed against v2.5 by code trace before the
+build (verification log
+runtime/red-team/verify-20261124/verification-log.md). One
+commit per finding; every red-team fixture is now a regression
+test in the repo suites. Library version 2.5 → 2.6
+(`src/limits.json`). NO template, src, asset or golden change:
+the diff is tools/ and scripts/ only, so all 22 goldens stand.
+E9 ships UNCOUNTED on v2.6; the stability count restarts at
+E10 (see the v2.6 stability record).
+
+- **A1 — word_sync_audit number spelling.** `num_words()`
+  returned the raw digit string for n ≥ 10000, so a correctly
+  timed "$12,500" display false-failed and desynced the
+  pairing cursor. Numbers now spell by uniform scale recursion
+  (thousand/million/billion) in every display form the frozen
+  format produces. The "$12,500" fixture passes; a wrong
+  number ("$13,500") still fails.
+- **A2 — apostrophe is token identity.** `norm()` deleted
+  apostrophes, so "We'll" ≡ "Well" and "it's" ≡ "its" paired.
+  Apostrophes (curly folded to straight) are now significant;
+  the adjudicated-variant path is unchanged. Both collision
+  directions fail in the suite.
+- **A3 — window_gates text_hold binds by identity.** Elements
+  matched windows by text string (first match), so a
+  duplicate-text prop bound to a LONGER window and passed.
+  Binding is now by identity (the layout's textWindow call
+  sites record which element each window belongs to); when
+  identity cannot be established the STRICTEST (shortest-hold)
+  matching window judges — never the first. The two-"Panic"
+  fixture fails; a legit duplicate with both holds sufficient
+  passes.
+- **A4 — check_render plate-lead checks the union.**
+  `lead_checked` skipped a plate's id-paired kids once any kid
+  was geometrically contained, so a late element outside the
+  bbox passed check_render while window_gates failed the same
+  files. The lead gate now checks every kid in contained ∪
+  id-paired, with window_gates' pairing rule; the two tools
+  cannot disagree. The 6.5 s fixture fails in both tools;
+  E8_09's sealed manifest still fails on E8_09 alone; E9's
+  manifest passes.
+- **B1 — caption reading-speed floor.** `validate_srt()`
+  checked words and overlap only; a whole episode in one
+  100 ms cue passed. Each cue must now satisfy duration ≥
+  max(1.2 s, words ÷ CAPTION_MAX_WORDS_PER_SECOND), with the
+  repo's 333 ms tolerance convention (shortfall inside it is a
+  note, not a failure). CALIBRATION, recorded honestly: the
+  floor's rate is 6.0 words/s, NOT D6's 2.5 — D6 governs
+  on-screen text the viewer reads while it holds; captions are
+  paced by the narration itself (~2.7 wps), and the delivered
+  corpus (303 cues, E7+E8+E9) runs median 2.73 wps, max 5.36.
+  A 2.5 floor would fail 58/85 E8 cues and 69/108 E9 cues —
+  the brief's own "real episode passes" regression. 6.0 is
+  ≈2.2× the fastest delivered cue: it catches pathological
+  packing (the one-cue fixture) and nothing real. All three
+  delivered SRTs pass the fixed gate.
+- **B2 — adjudication pre-registration is git-PROVEN.** A
+  register fabricated after a FAIL (free-text recorded_on,
+  the FAIL's own hash) turned the run ADJUDICATED —
+  pass-equivalent at the full-render join. An entry now
+  applies only when git history proves it: the register is
+  tracked and clean as run; the entry's introducing commit
+  agrees with recorded_on under the seal convention; and that
+  commit does not postdate the artifact (manifest: the commit
+  introducing its current content, the entry may share it;
+  segment: the hash's first citation in the packet's records
+  outside the register). The red team's fabrication sequence
+  fails closed uncommitted AND committed. E9 verdict:
+  ADJ-E9-D11 and ADJ-E9-D40 VALIDATE (register + scene record
+  committed together, 2026-11-24). Known residual: a
+  fabricator who re-commits the artifact itself together with
+  a fabricated register in one commit is indistinguishable
+  from the legitimate ride-along — and breaks the
+  episode-state hash chain independently (see DECISIONS).

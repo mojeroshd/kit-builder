@@ -2417,3 +2417,88 @@ restarts at E10 under library v2.5, on the same definition
 mid-episode library changes). Record:
 docs/ledger/stability-baseline-v25-20261124.json; the v2.4
 baseline file stands as history.
+
+## 2026-11-24 — Library v2.6: the red-team fix build; stability count restarts at E10
+
+The external red-team program's first harvest (two reports,
+six findings) was verified finding by finding against v2.5 —
+all six confirmed by independent code trace reproducing the
+reports' outputs line-for-line (verification log:
+runtime/red-team/verify-20261124/verification-log.md) — and
+fixed in one build, one commit per finding, each red-team
+fixture landing as a regression test. No template, src,
+asset or golden change: the build is tools/ and scripts/
+only, and all 22 goldens stand unmoved.
+
+- **A1/A2 — word_sync_audit.** Number spelling covers the
+  full realistic range (the ≥10000 raw-digit return
+  false-failed "$12,500" and desynced the cursor); the
+  apostrophe is significant for token identity ("We'll" no
+  longer pairs with "Well", "it's" with "its"). One E9
+  consequence, recorded for the E9 re-run (NOT fixed in this
+  build — E9's packet is untouched): E9's voice-stage
+  adjudication record stores the Connally possessive pair
+  apostrophe-free ("connallys"/"connollys"); under v2.6 the
+  audit of E9 with its record yields exactly one violation
+  (E9_49, "Connally's" vs ASR "connolly's") where v2.5
+  yielded zero. The record entry must be corrected to name
+  the true pair when E9's gates re-run under v2.6. The code
+  does not grandfather the old spelling.
+- **A3 — window_gates text_hold.** Binding is by element
+  identity (layout textWindow call sites), falling back to
+  the strictest matching window — never the first text
+  match.
+- **A4 — check_render plate-lead.** Per-element lead over
+  the union of contained and id-paired kids, window_gates'
+  pairing rule; the two tools cannot disagree on the same
+  input (proven on the fixture, E8's sealed manifest and
+  E9's manifest).
+- **B1 — caption floor, with a recorded calibration
+  deviation.** validate_srt gains duration ≥ max(1.2 s,
+  words ÷ rate) per cue. The build brief specified D6's
+  2.5 words/s; measured evidence overrules the literal
+  number: the delivered corpus (303 cues across E7/E8/E9)
+  runs at the narration's own pace (median 2.73 wps, max
+  5.36), and 2.5 would fail the majority of two sealed
+  episodes' cues, contradicting the brief's own regression
+  requirement. The rate is 6.0 wps (≈2.2× the fastest
+  delivered cue); the 1.2 s floor is D6's min_hold_s
+  verbatim; the 333 ms tolerance convention applies. The
+  red-team fixture (one 100 ms cue) fails; E7/E8/E9 SRTs
+  all pass. If a future episode's captions legitimately run
+  faster than 6 wps, this constant — not the gate — is
+  what gets revisited, with corpus evidence.
+- **B2 — adjudications are proven, not asserted.** The
+  mechanism reuses the repo's own seal pattern
+  (episode_state._git_seal_errors): register tracked and
+  clean as run; entry's introducing commit agreeing with
+  recorded_on under the seal convention; entry commit not
+  postdating the artifact's own entry into history (same
+  commit allowed — the legitimate ride-along). The red
+  team's fabrication sequence fails closed in both the
+  uncommitted and the committed variant. E9 verdict:
+  ADJ-E9-D11 / ADJ-E9-D40 VALIDATE (register and scene
+  record committed together at 454bace on 2026-11-24, both
+  segment hashes cited by the scene record in that commit)
+  — no grandfathering was needed or applied. KNOWN
+  RESIDUAL, accepted and recorded rather than papered
+  over: a fabricator who re-commits the artifact itself
+  together with a fabricated register in ONE commit is
+  indistinguishable from the legitimate ride-along under
+  this mechanism alone; doing so rewrites a sealed
+  packet's committed history, which the episode-state hash
+  chain (artifact + triage + state bound at seal) detects
+  independently. The check is therefore one layer, not the
+  only layer, and is documented as such.
+
+**Stability transition.** The v2.5 stability count closes
+with ZERO counted episodes: v2.5 landed the same day it was
+built and no episode completed a counted run under it (E9,
+its candidate, rebuilds uncounted). E9 ships UNCOUNTED on
+v2.6 (its gates re-run under v2.6 in the separate E9 task,
+including the A2 record correction above), and the
+stability count restarts at E10 under library v2.6, on the
+same definition (3 consecutive episodes, zero template
+escapes, zero mid-episode library changes). Record:
+docs/ledger/stability-baseline-v26-20261124.json; the v2.5
+and v2.4 baseline files stand as history.
