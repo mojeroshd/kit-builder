@@ -107,9 +107,22 @@ export function fitText(text, { fontKey, startSize, minSize, maxWidth, maxLines,
 }
 
 function wordCount(text) {
-  // A "word" for reading-time purposes is a token containing a letter or
-  // a digit — a standalone dash or bullet is punctuation, not reading.
-  return text.split(/\s+/).filter((t) => /[\p{L}\p{N}]/u.test(t)).length;
+  // THE shared D6 word definition (v2.7; harvest-5 F3/F28, harvest-6
+  // RT-10/RT-12): identical to validate_shotlist.words() and
+  // window_gates.word_count. U+FEFF is a separator; a token with no
+  // letter or digit is punctuation, not a word; slash-joined
+  // compounds price as their readable parts; each part prices by
+  // length — ceil(chars / 12) units, minimum 1 — so long tokens are
+  // not "one word" of reading time.
+  let total = 0;
+  for (const tok of text.replace(/\ufeff/g, " ").split(/\s+/)) {
+    for (const part of tok.split("/")) {
+      if (/[\p{L}\p{N}]/u.test(part)) {
+        total += Math.max(1, Math.ceil(part.length / 12));
+      }
+    }
+  }
+  return total;
 }
 
 // Backdrop camera (pilot iteration -05): the baked-spring move a photo

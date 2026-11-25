@@ -190,13 +190,29 @@ def main() -> int:
                and abs(viols[0]["raw_lead_s"] - 3.77) < 0.01,
                json.dumps(viols)[:400])
         expect("GOOD every other E8 window gate passes on the "
-               "sealed data (text_hold, band_draw, count_window, "
-               "first_reveal)",
+               "sealed data (band_draw, count_window, first_reveal)",
                all((wg.get(n) or {}).get("status") == "pass"
-                   for n in ("text_hold", "band_draw",
-                             "count_window", "first_reveal")),
+                   for n in ("band_draw", "count_window",
+                             "first_reveal")),
                json.dumps({n: (wg.get(n) or {}).get("status")
                            for n in wg})[:300])
+        # v2.7 (harvest-6 RT-06): credits are D6-checked, and
+        # E8's sealed credits predate the rule — text_hold now
+        # FAILs on exactly the four under-held credits and
+        # nothing else. Pinning the named outcome: a new-rule
+        # failure on pre-rule sealed data is a recorded result,
+        # not a silent expectation edit.
+        th = wg.get("text_hold") or {}
+        thv = th.get("violations") or []
+        expect("E8 text_hold fails on exactly its four "
+               "under-held credits (v2.7 credit rule, sealed "
+               "data predates it)",
+               th.get("status") == "fail" and len(thv) == 4
+               and {v["shot_id"] for v in thv}
+               == {"E8_04", "E8_08", "E8_13", "E8_21"}
+               and all("credit" in (v.get("detail") or "")
+                       for v in thv),
+               json.dumps(thv)[:400])
 
         # E8_58 boundary pair, measured directly: raw lead
         # 0.33 s > 0.30 s limit, lead from full opacity 0.17 s.

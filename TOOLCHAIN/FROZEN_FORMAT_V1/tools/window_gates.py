@@ -60,9 +60,13 @@ Gates (all times shot-relative seconds):
     complexity.static_first_min_complete_s after the last word
     (+0.25 s reveal settle, layout's own formula). Anchored
     NumberCard values are judged by count_window, not here.
-    Elements with no recorded window are listed as skipped,
-    never silently passed. The gate reports the minimum margin
-    over the D6-class elements. WINDOW BINDING (v2.6, red-team
+    Elements with no recorded window are VIOLATIONS (v2.7,
+    harvest-5 F18/F19, harvest-6 RT-05/RT-06): "skipped" is
+    reserved for elements another named gate judges (anchored
+    counts), never for elements no gate could judge. Credit
+    elements are D6-checked here against their on-screen span.
+    The gate reports the minimum margin over the D6-class
+    elements. WINDOW BINDING (v2.6, red-team
     A3): an element binds to its window by prop identity (the
     role/id names layout derives from the prop), never by text
     string alone; duplicate text on two props binds each element
@@ -114,23 +118,34 @@ EPS = 1e-6
 REAL_IMAGE_KINDS = {"photo", "doc", "map"}
 # Shotlist prop keys whose string value is a textWindow-class
 # text carried by a {reveal, out} prop dict (layout builds the
-# window from the container for card/endcard props).
+# window from the container for card/endcard props). "kicker"
+# joins the set in v2.7 (harvest-5 F18): the EndCard's fixed
+# kicker rides the card's window in the manifest, and leaving it
+# out of the window's texts made it the one real unbindable —
+# hence unholdchecked — text in E9's sealed data.
 TEXT_KEYS = ("text", "title", "subline", "quote", "attribution",
-             "caption", "label")
+             "caption", "label", "kicker")
 
 
 def word_count(text):
-    # The documented definition (docs/FROZEN_FORMAT_V1.md, D6):
-    # a "word" is a token containing a letter or digit — a
-    # standalone dash is punctuation, not a word. Identical to
-    # validate_shotlist.words() and layout.mjs wordCount. Before
+    # THE shared D6 word definition (v2.7; harvest-5 F3/F28,
+    # harvest-6 RT-10/RT-12): identical to validate_shotlist.words()
+    # and layout.mjs wordCount. U+FEFF is a separator; a token
+    # with no letter or digit is punctuation, not a word;
+    # slash-joined compounds price as their readable parts; each
+    # part prices by length — ceil(chars / 12) units, minimum 1 —
+    # so long tokens are not "one word" of reading time. Before
     # v2.6 (red-team G5) this counted whitespace tokens, so a
     # label like "WALL STREET — THE BROKERS' GROUND" needed
     # 2.40 s for its documented 2.00 s — a false FAIL that
     # manufactured violations (E9_50's recorded text_hold
     # violation was this bug's artifact).
-    return sum(1 for t in (text or "").split()
-               if any(c.isalnum() for c in t))
+    total = 0
+    for tok in (text or "").replace("\ufeff", " ").split():
+        for part in tok.split("/"):
+            if any(c.isalnum() for c in part):
+                total += max(1, -(-len(part) // 12))
+    return total
 
 
 def _walk_props(o, path=()):
@@ -235,6 +250,20 @@ def gate_plate_lead(mshots, limits_gates, fps):
     violations = []
     worst = None
     checked = 0
+    # A text that carries its OWN plate (an element
+    # "<text-id>-plate" exists in the same shot) is backed by
+    # that plate, never by another plate whose id it happens to
+    # share a prefix with (v2.7, harvest-6 RT-07: the golden
+    # NumberCard's value-plate was paired with value-label
+    # although the label has its own plate, and the golden
+    # false-failed plate_lead).
+    own_plate = {}
+    for shot in mshots:
+        plate_ids = {e["id"] for e in shot["elements"]
+                     if e["kind"] == "plate"}
+        for e in shot["elements"]:
+            if e["kind"] == "text" and e["id"] + "-plate" in plate_ids:
+                own_plate[e["id"]] = e["id"] + "-plate"
     for shot in mshots:
         els = shot["elements"]
         texts = [e for e in els if e["kind"] == "text"]
@@ -244,6 +273,8 @@ def gate_plate_lead(mshots, limits_gates, fps):
             pb = plate["bbox"]
             kids = {}
             for t in texts:
+                if own_plate.get(t["id"]) not in (None, plate["id"]):
+                    continue  # backed by its own plate, not this one
                 tb = t["bbox"]
                 if (tb["x"] >= pb["x"] - 1 and tb["y"] >= pb["y"] - 1
                         and tb["x"] + tb["w"] <= pb["x"] + pb["w"] + 1
@@ -252,6 +283,8 @@ def gate_plate_lead(mshots, limits_gates, fps):
             base = plate["id"].replace("-plate", "", 1) \
                 if "-plate" in plate["id"] else plate["id"]
             for t in texts:
+                if own_plate.get(t["id"]) not in (None, plate["id"]):
+                    continue  # backed by its own plate, not this one
                 if t["id"] == base or t["id"].startswith(base + "-"):
                     kids[t["id"]] = t
             if not kids:
@@ -286,6 +319,19 @@ def gate_plate_lead(mshots, limits_gates, fps):
                                        f"opacity {lead:.2f}s before "
                                        f"{t['id']} lands (raw lead "
                                        f"{raw:.2f}s)"})
+                elif lead < -max_lead - EPS:
+                    # Negative lead (v2.7, harvest-5 F17): the
+                    # plate reaches full opacity AFTER its text
+                    # has already landed — the text sat on
+                    # nothing. The gate used to fail only
+                    # lead > max_lead, so a plate 1.167 s late
+                    # recorded no violation.
+                    violations.append({**entry, "kind": "plate_lead",
+                                       "detail": f"plate reaches full "
+                                       f"opacity {-lead:.2f}s after "
+                                       f"{t['id']} lands (raw lead "
+                                       f"{raw:.2f}s) — the text lands "
+                                       f"before its plate exists"})
     return {"status": "fail" if violations else "pass",
             "limit_s": max_lead, "checked_pairs": checked,
             "worst": worst, "violations": violations}
@@ -314,6 +360,29 @@ def gate_text_hold(mshots, sshots, limits, fps):
         dur = _shot_duration(sshot, shot, fps)
         stmt_els = []
         for e in shot["elements"]:
+            if e["kind"] == "credit":
+                # Credits are D6-bearing text too (v2.7, harvest-6
+                # RT-06): this gate used to filter kind != "text"
+                # before any accounting, so a 12-word credit held
+                # 2.33 s appeared in NEITHER the checked nor the
+                # skipped list — contradicting this module's own
+                # "listed as skipped, never silently passed" claim.
+                # A credit's reading window is its on-screen span.
+                checked += 1
+                need = max(min_hold, word_count(e.get("text")) / wps)
+                span = (e["frames"]["to"] - e["frames"]["from"]) / fps
+                note_margin(span - need)
+                if span < need - EPS:
+                    violations.append({
+                        "shot_id": sid, "element": e["id"],
+                        "kind": "credit_hold",
+                        "hold_s": round(span, 3),
+                        "required_s": round(need, 3),
+                        "detail": f"credit is on screen {span:.2f}s, "
+                                  f"needs {need:.2f}s of reading time "
+                                  f"for its {word_count(e.get('text'))} "
+                                  f"words (D6 covers credits too)"})
+                continue
             if e["kind"] != "text":
                 continue
             if e.get("role") == "statement" or e.get("wordTimes"):
@@ -324,10 +393,62 @@ def gate_text_hold(mshots, sshots, limits, fps):
                                 "anchored count — judged by count_window"})
                 continue
             win = _bind_window(windows, e)
+            if win is None and e.get("role") in ("attribution", "kicker"):
+                # Layout's own construction, mirrored: an
+                # attribution with no window of its own rides the
+                # QUOTE's window (layout.mjs: attrWin = a.reveal
+                # ? textWindow(attribution) : win), and the
+                # EndCard's fixed "NEXT" kicker is part of the
+                # CARD's window whether or not the data repeats
+                # it. Those two elements bind to the window they
+                # provably ride; every other unbindable text is
+                # the violation below.
+                want = "quote" if e.get("role") == "attribution" \
+                    else None
+                for w in windows:
+                    claims = {c for _k, _t, cl in w["entries"]
+                              for c in cl}
+                    if want and want in claims:
+                        win = w
+                        break
+                    if not want and claims & {"card", "endcard"}:
+                        win = w
+                        break
             if win is None:
-                skipped.append({"id": e["id"], "reason":
-                                "no {reveal, out} window recorded in the "
-                                "shotlist props for this text"})
+                # An unbindable text is a VIOLATION, not a skip
+                # (v2.7, harvest-5 F18 — the skip-branch family
+                # F18/F19/F20, harvest-6 F-1/RT-05): candidates are
+                # selected by text membership, so a one-character
+                # drift between manifest and shotlist left zero
+                # candidates and the element was silently passed.
+                # Skipped means "judged by another named gate"
+                # (the anchored-count branch above), never "no
+                # gate could judge this".
+                violations.append({
+                    "shot_id": sid, "element": e["id"],
+                    "kind": "text_hold_unbound",
+                    "detail": "no {reveal, out} window recorded in the "
+                              "shotlist props for this text — the "
+                              "element binds to no window, so no gate "
+                              "has measured its hold (skipped is not "
+                              "passed)"})
+                continue
+            # Window sanity before any hold is computed (v2.7,
+            # harvest-6 F-4): an inverted window (reveal [2.0, 1.5])
+            # credited a fictional 8.367 s hold here while
+            # validate_shotlist failed the same data, and an
+            # out past the shot end passed all five window gates.
+            # One window semantics, shared with the validator: the
+            # window must be ordered and inside the shot.
+            rs, re_ = win["reveal"]
+            if not (0 - EPS <= rs <= re_ <= win["out"] <= dur + EPS):
+                violations.append({
+                    "shot_id": sid, "element": e["id"],
+                    "kind": "window_bounds",
+                    "detail": f"window reveal={win['reveal']} "
+                              f"out={win['out']} is inverted or outside "
+                              f"the shot duration {dur:.3f}s — no hold "
+                              f"can be computed from it"})
                 continue
             checked += 1
             need = max(min_hold, word_count(e.get("text")) / wps)
@@ -361,9 +482,17 @@ def gate_text_hold(mshots, sshots, limits, fps):
                                   f"needs {static_min:.2f}s (static-first "
                                   f"tail rule)"})
             else:
-                skipped.append({"id": sid + ":statement", "reason":
-                                "statement element without wordTimes — no "
-                                "reveal record to measure"})
+                # A words/groups-bearing statement element with NO
+                # wordTimes anywhere in the shot has no reveal
+                # record to measure — that is a violation, not a
+                # skip (v2.7, harvest-5 F19).
+                violations.append({
+                    "shot_id": sid, "element": sid + ":statement",
+                    "kind": "statement_no_wordtimes",
+                    "detail": "statement element without wordTimes — "
+                              "no reveal record to measure, so the "
+                              "completed statement's rest is unproven "
+                              "(skipped is not passed)"})
     return {"status": "fail" if violations else "pass",
             "checked": checked,
             "min_margin_s": (round(min_margin, 3)
@@ -392,6 +521,16 @@ def gate_band_draw(mshots, sshots, limits_gates, fps):
             span = float(draw["to"]) - float(draw["from"])
             min_seen = span if min_seen is None else min(min_seen, span)
             out_s = b["frames"]["to"] / fps
+            if float(draw["from"]) < 0 - EPS:
+                # A draw starting before the shot exists (v2.7,
+                # harvest-5 F21): the gate checked span and
+                # draw.to only, so draw {from -1.0, to 0.5} passed.
+                violations.append({
+                    "shot_id": sid, "element": b["id"],
+                    "kind": "band_draw_start",
+                    "draw_from_s": round(float(draw["from"]), 3),
+                    "detail": f"band draw starts at {draw['from']:.2f}s, "
+                              f"before the shot begins"})
             if span < min_draw - EPS:
                 violations.append({
                     "shot_id": sid, "element": b["id"], "kind": "band_draw",
@@ -413,6 +552,14 @@ def gate_band_draw(mshots, sshots, limits_gates, fps):
                 checked += 1
                 span = float(bw["reveal"][1]) - float(bw["reveal"][0])
                 min_seen = span if min_seen is None else min(min_seen, span)
+                if float(bw["reveal"][0]) < 0 - EPS:
+                    violations.append({
+                        "shot_id": sid, "element": sid + ":band",
+                        "kind": "band_draw_start",
+                        "draw_from_s": round(float(bw["reveal"][0]), 3),
+                        "detail": "bandWindow draw starts before the "
+                                  "shot begins (shotlist record; no "
+                                  "manifest band element)"})
                 if span < min_draw - EPS:
                     violations.append({
                         "shot_id": sid, "element": sid + ":band",
@@ -443,6 +590,7 @@ def gate_count_window(mshots, sshots, limits, fps):
     wps = float(g.get("hold_words_per_second", 2.5))
     min_hold = float(g.get("min_hold_s", 1.2))
     violations = []
+    skipped = []
     checked = 0
     for shot in mshots:
         sid = shot["shot_id"]
@@ -470,6 +618,32 @@ def gate_count_window(mshots, sshots, limits, fps):
                 vtext = mel.get("text")
                 vout = mel["frames"]["to"] / fps
         if window is None:
+            # An unanchored count value is a violation, not a
+            # silent pass (v2.7, harvest-5 F20): a shot carrying a
+            # value text (in its props or as a manifest value
+            # element) but no timing record anywhere — no anchors,
+            # no count window, no reveal window — was silently
+            # continued past, so no gate ever measured the count.
+            # A value WITH a reveal window but no anchors/count is
+            # a static display (E8_58's "0"), not a counter: it is
+            # accounted as skipped, with the reason named.
+            mel_any = next((e for e in shot["elements"]
+                            if e.get("role") == "value"), None)
+            if (vtext or mel_any is not None) \
+                    and not isinstance(value.get("reveal"), list):
+                violations.append({
+                    "shot_id": sid, "element": sid + ":value",
+                    "kind": "count_unanchored",
+                    "detail": "count value carries no timing record "
+                              "(no anchors, no count/reveal window) — "
+                              "the count was never measured (skipped "
+                              "is not passed)"})
+            elif vtext or mel_any is not None:
+                skipped.append({
+                    "shot_id": sid, "element": sid + ":value",
+                    "reason": "static value with a reveal window "
+                              "but no count — not a counter, "
+                              "nothing to measure"})
             continue
         checked += 1
         if window < min_win - EPS:
@@ -493,7 +667,8 @@ def gate_count_window(mshots, sshots, limits, fps):
                 "detail": f"final value holds {hold:.2f}s, needs "
                           f"{need:.2f}s of reading time"})
     return {"status": "fail" if violations else "pass",
-            "checked": checked, "violations": violations}
+            "checked": checked, "skipped": skipped,
+            "violations": violations}
 
 
 def gate_first_reveal(mshots, limits_gates, fps):
@@ -505,8 +680,13 @@ def gate_first_reveal(mshots, limits_gates, fps):
         kinds = {e["kind"] for e in shot["elements"]}
         if kinds & REAL_IMAGE_KINDS:
             continue
-        texts = [e for e in shot["elements"]
-                 if e["kind"] in ("text", "credit")]
+        # The gate judges the shot's primary TEXT, not the
+        # earliest element of any kind (v2.7, harvest-5 F22): a
+        # credit sitting at frame 0 used to mask a main text
+        # landing at 2.0 s, because the onset was the MIN over
+        # text AND credit elements. Credits are provenance
+        # furniture, not the shot's first content.
+        texts = [e for e in shot["elements"] if e["kind"] == "text"]
         if not texts:
             continue
         checked += 1

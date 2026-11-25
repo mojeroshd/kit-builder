@@ -7,7 +7,10 @@ Checks (docs/FROZEN_FORMAT_V1.md):
   * narration coverage: the shots reference cue ids from the episode's
     ASR cue timings — every cue is covered exactly once; a cue may be
     split across consecutive shots only when they tile its span exactly
-    (the EndCard split); shots tile the timeline with no gaps or overlaps
+    (the EndCard split); shots tile the timeline with no gaps or overlaps.
+    Sole exception (v2.7 Group F, adopted from the E9 fix-batch
+    amendment bf71f1c): the last shot may be a silent EndCard
+    declaring no cues — see the coverage block.
   * complexity budgets (limits.complexity, diagram-design layout-budget
     adapted): per-shot element / text-element / focal-text caps
   * static-first contract: every shot has an instant where all its text
@@ -194,6 +197,8 @@ BINDING_TEMPLATES = {"PhotoFull", "PhotoCard", "DocPage", "MapShot",
 FOCAL_TEMPLATES = {"PhotoFull", "PhotoCard", "QuoteCard",
                    "KineticStatement", "NumberCard"}
 
+BINDING_MIN_SHARED_WORDS = 2  # v2.7, harvest-5 F27 (see check_asset_binding)
+
 _BINDING_STOPWORDS = {"with", "from", "that", "this", "were", "been",
                       "have", "their", "there", "where", "when", "what",
                       "into", "over", "under", "after", "before", "about",
@@ -247,13 +252,24 @@ def check_asset_binding(v, shot_id: str, tpl: str, props: dict,
     if not cue_texts.strip():
         return  # cue texts unavailable — the id check above is all
         # the data supports (synthetic fixtures carry no text)
-    if _content_words(line_text) & _content_words(cue_texts):
+    # Binding threshold (v2.7, harvest-5 F27): ONE shared content
+    # word ("full" in two unrelated sentences) used to satisfy the
+    # binding — the audit's evidence that this asset belongs to
+    # this line was a single ordinary word. The binding now needs
+    # at least BINDING_MIN_SHARED_WORDS shared content words (or
+    # the cue-id binding above, or a recorded override). E9's
+    # weakest real binding (E9_27, exactly 2 shared words) sits
+    # exactly at the threshold and still binds.
+    shared = _content_words(line_text) & _content_words(cue_texts)
+    if len(shared) >= BINDING_MIN_SHARED_WORDS:
         return
     v.add(f"{shot_id}: asset was audited for the line {line!r} but this shot's "
           f"narration is {cue_texts.strip()[:90]!r} — the pool binding and the "
-          f"shotlist assignment diverge (the E1 FDR class); rebind the asset or "
-          f"record props.asset_override with the reason (asset-binding audit, "
-          f"root-fix build)")
+          f"shotlist assignment diverge (the E1 FDR class): the two lines share "
+          f"{len(shared)} content word(s) {sorted(shared)}, below the "
+          f"{BINDING_MIN_SHARED_WORDS}-word binding threshold (v2.7, "
+          f"harvest-5 F27); rebind the asset or record props.asset_override "
+          f"with the reason (asset-binding audit, root-fix build)")
 
 
 def check_focal_face(v, shot_id: str, tpl: str, props: dict,
@@ -574,9 +590,25 @@ def check_contract_aspect(v, sid: str, tpl: str, props: dict,
 
 
 def words(text: str) -> int:
-    # a "word" for reading time contains a letter or digit (a standalone
-    # dash is punctuation) — same definition as layout.mjs wordCount
-    return sum(1 for t in text.split() if any(c.isalnum() for c in t))
+    # THE shared D6 word definition (v2.7; harvest-5 F3/F28,
+    # harvest-6 RT-10/RT-12): identical in this validator,
+    # window_gates.word_count and layout.mjs wordCount — a
+    # validator PASS must mean the builder computes the same
+    # reading time. Rules: U+FEFF is a separator (JS /\s+/ splits
+    # on it; Python str.split() does not — RT-10); a token with no
+    # letter or digit is punctuation, not a word (a standalone
+    # dash counts 0); slash-joined compounds price as their
+    # readable parts (RT-12); each part prices by LENGTH, not by
+    # token count — ceil(chars / 12) units, minimum 1 — so a
+    # 62-char URL or a 45-char word is not "one word" of reading
+    # time (F3/F28). Ordinary words (<= 12 chars) count 1, exactly
+    # as before.
+    total = 0
+    for tok in (text or "").replace("\ufeff", " ").split():
+        for part in tok.split("/"):
+            if any(c.isalnum() for c in part):
+                total += max(1, -(-len(part) // 12))
+    return total
 
 
 # ---- value <-> valueText binding (v2.6, red-team G3) ---------
@@ -831,10 +863,23 @@ def _main_inner() -> int:
     group_covered = set()
     prev_end = None
     cue_order = list(cues.keys())
+    # v2.7 Group F (adopted from the E9 fix-batch amendment bf71f1c,
+    # task/e9-topic): the LAST shot may instead be a SILENT EndCard —
+    # template EndCard, declaring no cues, starting where the final
+    # cue's coverage ends. Every other cue-less shot still fails, and
+    # every cue must still be covered by the narrated shots. Rationale:
+    # the pre-amendment coverage rule made a silent end card
+    # unrepresentable, which forced episodes to bind closing narration
+    # onto the EndCard itself (E9 fix batch defect 1). The card's own
+    # checks (last position, single EndCard, D6 window/hold, static
+    # first frame) are unaffected and still apply. Decision recorded
+    # in docs/DECISIONS.md (v2.7 Group F: ADOPT).
     for s in shots:
         nar = s.get("narration") or {}
         cue_ids = nar.get("cue_ids") or ([nar["cue_id"]] if nar.get("cue_id") else [])
-        if not cue_ids or any(c not in cues for c in cue_ids):
+        silent_endcard = (not cue_ids and s.get("template") == "EndCard"
+                          and s is shots[-1])
+        if not silent_endcard and (not cue_ids or any(c not in cues for c in cue_ids)):
             v.add(f"{s.get('shot_id')}: unknown cue_id(s) {cue_ids}")
             continue
         if len(cue_ids) > 1:
@@ -846,8 +891,31 @@ def _main_inner() -> int:
             if abs(s["start"] - cues[cue_ids[0]]["span_start"]) > 0.02 or \
                     abs(s["end"] - cues[cue_ids[-1]]["span_end"]) > 0.02:
                 v.add(f"{s['shot_id']}: merged shot does not span its cues exactly")
+            # Per-cue span sanity (v2.7, harvest-5 F1/F2): the outer
+            # span check alone let a zero-length cue (span (6,6)) and
+            # an inverted intermediate cue (9,5) pass inside a merged
+            # shot — the merged branch never looked at the individual
+            # spans it tiles over. Every cue must have a positive
+            # span, and the spans must tile in order (each cue starts
+            # where the previous one ended, within the tiling
+            # tolerance the coverage check uses).
+            for j, cid in enumerate(cue_ids):
+                cspan = cues[cid]
+                if not cspan["span_start"] < cspan["span_end"]:
+                    v.add(f"{s['shot_id']}: merged cue {cid} has a "
+                          f"non-positive span [{cspan['span_start']}, "
+                          f"{cspan['span_end']}) — a merged shot tiles "
+                          f"over real cue spans only (v2.7, harvest-5 F1/F2)")
+                if j:
+                    prev = cues[cue_ids[j - 1]]
+                    if abs(cspan["span_start"] - prev["span_end"]) > 0.02:
+                        v.add(f"{s['shot_id']}: merged cues do not tile "
+                              f"in order — cue {cid} starts "
+                              f"{cspan['span_start']} but cue "
+                              f"{cue_ids[j - 1]} ends {prev['span_end']} "
+                              f"(v2.7, harvest-5 F1/F2)")
             group_covered.update(cue_ids)
-        else:
+        elif cue_ids:
             cue = cues[cue_ids[0]]
             if s["start"] < cue["span_start"] - 0.02 or s["end"] > cue["span_end"] + 0.02:
                 v.add(f"{s['shot_id']}: shot [{s['start']}, {s['end']}) lies outside cue span "
@@ -1237,6 +1305,21 @@ def _main_inner() -> int:
                     v.add(f"{sid}: attribution missing text")
                 elif len(a["text"]) > L["attribution_max_chars"]:
                     v.add(f"{sid}: attribution over {L['attribution_max_chars']} chars")
+                # v2.7 (harvest-6 RT-05): the attribution is a
+                # D6-bearing text in layout (textWindow
+                # 'attribution'), but the validator never ran
+                # check_window on it — a window-less or short-hold
+                # attribution passed here and was skipped by
+                # window_gates, so only layout could fail it. The
+                # attribution is now checked against the window it
+                # actually rides: its own when it declares one,
+                # otherwise the quote's (the layout rides it
+                # there) — a short quote hold fails it here just
+                # as it does in window_gates.
+                if isinstance(a.get("text"), str) and a["text"].strip():
+                    eff = a if ("reveal" in a and "out" in a) \
+                        else {**q, "text": a["text"]}
+                    check_window(v, sid, "attribution", eff, dur, lim_g)
         elif tpl == "KineticStatement":
             st = props.get("statement") or {}
             if not isinstance(st.get("text"), str):
