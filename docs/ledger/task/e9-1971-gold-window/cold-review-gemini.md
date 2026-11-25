@@ -105,3 +105,20 @@ Full record: `scene-postfix-v26-report.md`. New samples file sha256
   the endpoints/labels and drops the 1970 $47.0B endpoint),
   (c) accept the endpoints comparison with the date carried by
   the narration.
+
+## Chart-fix attempt addendum (2026-11-25) — شورا amendment attempted, still NOT FIXED
+
+شورا decided this finding on 2026-11-24 (record:
+`runtime/repo-review/shora-20261124-e9-fixes.md`): option (b) as
+amended by Duck.ai — endpoints **December 1959 → December 1960**
+(gold $19.5B → $17.8B; claims $19.4B → $21.0B). The fix was
+attempted data-only and **blocked at the manifest build**:
+`MANIFEST FAIL: E9_12: SlopeChart before labels collide`. The
+frozen layout refuses endpoints closer than a label height on
+either side; the Dec 1959 values ($19.507B vs $19.428B) land
+≈2.7% of the plot height apart. The attempt was fully reverted —
+shotlist/manifest/samples hashes are unchanged from the postfix
+record above. Full record: `scene-chartfix-v26-report.md`,
+including the drawn-crossing year of every representable
+two-point span (closest: 1957→1960 or 1958→1960, ≈1959.1).
+Defect 3 remains OPEN pending the coordinator's next decision.
