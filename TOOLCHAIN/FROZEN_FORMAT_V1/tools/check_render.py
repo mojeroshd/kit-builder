@@ -74,6 +74,23 @@ Two layers, both fail-closed:
      drifts by the camera travel and fails), and sampled points
      along the drawn route must show the line's warm signature on
      at least gates.map_line_min_on_line_frac of samples.
+  J) Single-line text completeness (library v2.5): for every
+     sampled single-line text element (labels, values, titles,
+     credits — statement lines excluded: their words legitimately
+     reveal over time and word-sync owns them), one frame inside
+     the element's final hold is cropped to its box and the
+     rendered ink's horizontal span is compared with the width
+     the text's ink occupies: the manifest's measured width
+     (bbox.w / width_safety_factor) minus the end glyphs' side
+     bearings from the production fonts' own glyph bounds, so a
+     wide-bearing string ("11") is judged by its ink, not its
+     advance. A line whose last word
+     wrapped onto a clipped second line — E9's "the Fed's gold
+     count" rendering as "the Fed's gold" under v2.4 — shows an
+     ink span far short of the text's width and FAILS. This is
+     the render-level catch for the clipped-line class: it reads
+     the rendered pixels against the source text, so it fires
+     whatever the measurement chain believed.
   A additions (format v2.0): the banded-landing test — a banded
      DocPage's band end rect, reconstructed with the renderer's
      exact formula, must sit fully inside the frame's safe
@@ -207,6 +224,8 @@ def derive_check_id(line):
         return f"F:{shot}:credit_endstate"
     if "docpage content floor" in low:
         return f"G:{shot}:docpage_content_floor"
+    if "text completeness" in low:
+        return f"J:{shot}:text_completeness"
     if "centre-content gate" in low:
         return f"H:{shot}:centre_content"
     if low.startswith("probe "):
@@ -292,9 +311,9 @@ def _run(args) -> int:
         _segs = json.loads(Path(args.segments).read_text())
         _missing = [sg["video"] for sg in _segs if not Path(sg["video"]).exists()]
         if _missing:
-            blocked_sections = list("BCDEFGHI")
+            blocked_sections = list("BCDEFGHIJ")
             print(f"BLOCKED: segment video(s) missing, pixel sections "
-                  f"B-I cannot run: {_missing}")
+                  f"B-J cannot run: {_missing}")
             args.segments = None
 
     def F(line):
@@ -1308,6 +1327,92 @@ def _run(args) -> int:
                                          f"{frac:.2f} of sampled points (< {vis_min}) — the line "
                                          f"is too faint against the map (format v2.0)")
 
+    # ---- J) single-line text completeness (library v2.5) ----
+    # Rendered ink span vs the width the source text measures, for
+    # every sampled single-line text element. The probe sits inside
+    # the element's final hold (a counter's final value rests
+    # there; a label is fully revealed there), clear of both fades.
+    if args.segments:
+        segments = json.loads(Path(args.segments).read_text())
+        gates_j = limits.get("gates") or {}
+        min_frac = gates_j.get("text_completeness_min_span_frac", 0.88)
+        wsf = (limits.get("global") or {}).get(
+            "width_safety_factor", 1.05)
+        # Glyph ink bounds from the hash-pinned production fonts
+        # (src/font-metrics.json, baked by tools/measure_fonts.py):
+        # the expected ink span of a string is its advance width
+        # minus the first glyph's left bearing and the last glyph's
+        # right bearing — a string of wide-bearing glyphs ("11" in
+        # Playfair) inks far less than its advance and must be
+        # judged against its ink, not its advance.
+        metrics_j = json.loads(
+            (Path(args.limits).parent / "font-metrics.json").read_text())
+        checked_j = 0
+        with tempfile.TemporaryDirectory() as td:
+            for seg in segments:
+                video = seg["video"]
+                starts = {sh["shot_id"]: sh["start_frame"]
+                          for sh in seg["shots"]}
+                for sh in seg["shots"]:
+                    sid = sh["shot_id"]
+                    mshot = man_shots.get(sid)
+                    if not mshot:
+                        continue
+                    for el in mshot["elements"]:
+                        if el["kind"] not in TEXT_KINDS:
+                            continue
+                        if el.get("role") == "statement" or \
+                                el.get("wordTimes") or \
+                                el.get("groupTimes"):
+                            continue  # progressive reveals: not J's
+                        fs = el.get("fontSize")
+                        b = el["bbox"]
+                        if not fs or b["h"] > fs * 1.5:
+                            continue  # not a single-line element
+                        fr, to = el["frames"]["from"], el["frames"]["to"]
+                        pf = (fr + to) // 2 if to - fr < 12 \
+                            else max(fr + 5, to - 6)
+                        gframe = starts[sid] + pf
+                        png = Path(td) / f"tc-{sid}-{el['id'].split(':')[-1]}.png"
+                        subprocess.run(
+                            ["ffmpeg", "-y", "-v", "error", "-i", video,
+                             "-vf", f"select=eq(n\\,{gframe})",
+                             "-vsync", "0", "-frames:v", "1", str(png)],
+                            check=True, stdin=subprocess.DEVNULL)
+                        img = np.asarray(Image.open(png).convert("L"),
+                                         dtype=np.float64)
+                        ih, iw = img.shape
+                        kx, ky = iw / W, ih / H
+                        x0, y0 = int(b["x"] * kx), int(b["y"] * ky)
+                        x1 = max(x0 + 2, int((b["x"] + b["w"]) * kx))
+                        y1 = max(y0 + 2, int((b["y"] + b["h"]) * ky))
+                        region = img[y0:y1, x0:x1]
+                        med = float(np.median(region))
+                        ink = np.abs(region - med) > 22.0
+                        col = ink.sum(axis=0)
+                        cols = np.nonzero(col >= 2)[0]
+                        span = (float(cols[-1] - cols[0] + 1) / kx) \
+                            if len(cols) else 0.0
+                        face = metrics_j[el["fontKey"]]
+                        text_j = el["text"]
+                        adv_last = face["widths"][text_j[-1]]
+                        bearings = (face["ink"][text_j[0]][0]
+                                    + (adv_last
+                                       - face["ink"][text_j[-1]][1]))
+                        expected = b["w"] / wsf \
+                            - bearings / 1000.0 * fs
+                        checked_j += 1
+                        if span < min_frac * expected:
+                            F(
+                                f"text completeness {el['id']}: rendered "
+                                f"ink spans {span:.0f}px of the "
+                                f"{expected:.0f}px the text's ink measures "
+                                f"(< {min_frac:.2f}x) — the line's end is "
+                                f"missing from the render (clipped or "
+                                f"wrapped out of its box)")
+        print(f"text completeness: {checked_j} single-line elements "
+              f"checked on rendered files")
+
     # ---- outcome resolution (post-E8 fix build, synthesis dec. 2) ----
     # Artifact binding: with segments, the file under check for a
     # shot is its segment video; without segments it is the manifest.
@@ -1369,7 +1474,7 @@ def _run(args) -> int:
     for n in notes:
         print(n)
     sections = {}
-    for sec in "ABCDEFGHI":
+    for sec in "ABCDEFGHIJ":
         sec_fails = [r for r in unadjudicated if r["check_id"].startswith(sec + ":")]
         sec_adj = [r for r in adjudicated if r["check_id"].startswith(sec + ":")]
         if sec in blocked_sections:

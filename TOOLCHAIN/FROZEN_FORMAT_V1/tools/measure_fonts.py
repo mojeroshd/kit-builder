@@ -57,6 +57,7 @@ def measure_face(font_dir: Path, entries):
     measurement refuses rather than picking a winner.
     """
     widths = {}
+    ink = {}
     line_height = None
     upem = None
     for e in entries:
@@ -67,7 +68,7 @@ def measure_face(font_dir: Path, entries):
             print(f"HASH MISMATCH: {e['file']} measures {got}, "
                   f"manifest pins {e['sha256']} — refusing to "
                   f"measure an unpinned font file", file=sys.stderr)
-            return None, None
+            return None, None, None
         font = TTFont(path)
         if upem is None:
             upem = font["head"].unitsPerEm
@@ -76,6 +77,7 @@ def measure_face(font_dir: Path, entries):
                 (hhea.ascent - hhea.descent) / upem, 4)
         cmap = font.getBestCmap()
         hmtx = font["hmtx"]
+        glyf = font["glyf"]
         for ch in CHARS:
             cp = ord(ch)
             if cp not in cmap:
@@ -86,9 +88,27 @@ def measure_face(font_dir: Path, entries):
                       f"one subset of {e['file']}'s face and {adv} "
                       f"in another — the vendored files are not one "
                       f"font; refusing", file=sys.stderr)
-                return None, None
+                return None, None, None
             widths[ch] = adv
-    return widths, line_height
+            # Glyph ink bounds (xMin/xMax) — the render-level text
+            # completeness check (check_render section J) compares
+            # rendered ink spans against these, so a string of
+            # wide-bearing glyphs ("11") is judged by the width its
+            # ink actually occupies, not its advance.
+            glyph = glyf[cmap[cp]]
+            if glyph.numberOfContours == 0:
+                bounds = [0, 0]
+            else:
+                bounds = [round(glyph.xMin / upem * 1000, 2),
+                          round(glyph.xMax / upem * 1000, 2)]
+            if ch in ink and ink[ch] != bounds:
+                print(f"INK CONFLICT: {ch!r} bounds {ink[ch]} in "
+                      f"one subset of {e['file']}'s face and "
+                      f"{bounds} in another — refusing",
+                      file=sys.stderr)
+                return None, None, None
+            ink[ch] = bounds
+    return widths, ink, line_height
 
 
 def main() -> int:
@@ -101,7 +121,7 @@ def main() -> int:
     manifest = json.loads(Path(args.manifest).read_text())
     out = {}
     for key, spec in manifest["fonts"].items():
-        widths, line_height = measure_face(font_dir, spec["files"])
+        widths, ink, line_height = measure_face(font_dir, spec["files"])
         if widths is None:
             return 1
         missing = [c for c in CHARS if c not in widths]
@@ -116,6 +136,7 @@ def main() -> int:
             "units_per_em": 1000,
             "line_height": line_height,
             "widths": {c: widths[c] for c in CHARS if c in widths},
+            "ink": {c: ink[c] for c in CHARS if c in ink},
         }
         print(f"{key}: line_height={line_height} "
               f"chars={len(out[key]['widths'])} "
