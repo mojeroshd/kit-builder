@@ -46,6 +46,13 @@ def register_row(rid, rule='X2', path='fixture text_lock record',
 
 class EpisodeStateFixture(unittest.TestCase):
     def setUp(self):
+        # v2.9 (C-F7): fixture registers are selected through
+        # EPISODE_STATE_EXCEPTIONS_REGISTER, which the gate
+        # honours only with the test sentinel set — set it for
+        # every fixture test and restore it afterwards.
+        self._old_sentinel = os.environ.get(E.TEST_SENTINEL_ENV)
+        os.environ[E.TEST_SENTINEL_ENV] = '1'
+        self.addCleanup(self._restore_sentinel)
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.dir = Path(self.tmp.name)
@@ -53,6 +60,12 @@ class EpisodeStateFixture(unittest.TestCase):
         for name in ('plan.md', 'comparison.md', 'lock.json', 'voice.mp3',
                      'sample.mp4', 'full.mp4', 'package.zip'):
             (self.dir / name).write_bytes((name + '-bytes').encode())
+
+    def _restore_sentinel(self):
+        if self._old_sentinel is None:
+            os.environ.pop(E.TEST_SENTINEL_ENV, None)
+        else:
+            os.environ[E.TEST_SENTINEL_ENV] = self._old_sentinel
 
     def record_all(self):
         E.record_stage(self.state, 'topic', 'plan.md', 'test', '2026-11-19',
@@ -1361,7 +1374,8 @@ class D6Machine(EpisodeStateFixture):
                                   'violations': []},
                     'plate_lead': dict(section),
                     'first_reveal': dict(section),
-                    'count_window': dict(section)}}
+                    'count_window': dict(section),
+                    'band_draw': dict(section)}}
             body = {k: v for k, v in data.items()
                     if k != 'record_sha256'}
             canon = (json.dumps(body, sort_keys=True,
@@ -1516,16 +1530,33 @@ class D15Machine(EpisodeStateFixture):
         data = {'window_gates': {'text_hold': {
             'status': 'PASS', 'min_margin_s': 0.42,
             'violations': []}}}
-        if flat == 'none':
-            pass
-        elif flat == 'pass':
-            data['asset_mix'] = {'text_flat_pct': 12.5,
-                                 'text_subject_pct': 4.0,
-                                 'total_seconds': 600.0}
-        else:
-            data['asset_mix'] = {'text_flat_pct': flat,
-                                 'text_subject_pct': 1.8,
-                                 'total_seconds': 616.77}
+        if flat == 'pass':
+            flat = 12.5
+        if flat != 'none':
+            # v2.9 (item 12): D15 re-derives the mix from the
+            # bound shotlist + pool, so the fixture binds REAL
+            # inputs whose derived text_flat_pct is exactly the
+            # stored one: a document page under a non-DocPage
+            # template (TEXT_PAGES_FLAT) for `flat` seconds
+            # against a graphics-only statement for the rest.
+            pct = float(flat)
+            sl = json.dumps({'shots': [
+                {'shot_id': 'F1', 'template': 'PhotoCard',
+                 'asset_id': 'doc1', 'duration_s': pct},
+                {'shot_id': 'G1', 'template': 'KineticStatement',
+                 'duration_s': 100.0 - pct}]}).encode()
+            pool = json.dumps({'assets': {'doc1': {
+                'file': 'doc.jpg',
+                'content_class': 'document'}}}).encode()
+            (self.dir / 'shotlist.json').write_bytes(sl)
+            (self.dir / 'pool.json').write_bytes(pool)
+            data['shotlist_sha256'] = hashlib.sha256(
+                sl).hexdigest()
+            data['pool_sha256'] = hashlib.sha256(
+                pool).hexdigest()
+            data['asset_mix'] = {'text_flat_pct': pct,
+                                 'text_subject_pct': 0.0,
+                                 'total_seconds': 100.0}
         text = json.dumps(data)
         (self.dir / 'preflight-record.json').write_text(
             text, encoding='utf-8')
@@ -1646,9 +1677,20 @@ class D15Machine(EpisodeStateFixture):
         self.assertTrue(61.7 <= mix['text_flat_pct'] <= 67.7,
                         mix['text_flat_pct'])
         import hashlib
+        # v2.9 (item 12): the record must bind the inputs the
+        # mix is re-derived from — copy E8's real shotlist +
+        # pool into the fixture packet and name their hashes.
+        sl_b = (packet / 'shotlist.json').read_bytes()
+        pool_b = (packet / 'pool.json').read_bytes()
+        (self.dir / 'shotlist.json').write_bytes(sl_b)
+        (self.dir / 'pool.json').write_bytes(pool_b)
         data = {'window_gates': {'text_hold': {
                     'status': 'PASS', 'min_margin_s': 0.42,
                     'violations': []}},
+                'shotlist_sha256': hashlib.sha256(
+                    sl_b).hexdigest(),
+                'pool_sha256': hashlib.sha256(
+                    pool_b).hexdigest(),
                 'asset_mix': mix}
         text = json.dumps(data)
         (self.dir / 'preflight-record.json').write_text(

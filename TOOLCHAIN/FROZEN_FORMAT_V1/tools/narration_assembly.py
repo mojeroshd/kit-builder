@@ -70,15 +70,79 @@ def assemble_words(text, start, end, asr_words, variants=frozenset()):
     return out
 
 
+def assemble_groups(text, groups, start, end, asr_words,
+                    variants=frozenset()):
+    """Expected per-group reveal times for a groups-mode
+    statement (v2.9, item 20): the same pairing the audit runs
+    (word_sync_audit's groups path), returning [{text, at}]
+    with `at` shot-relative — the spoken onset of the group's
+    first token, clamped like the words path. Raises when the
+    groups do not tile the statement text or pairing fails."""
+    tokens = text.split()
+    entries = []
+    pos = 0
+    for g in groups:
+        for t in g["text"].split():
+            if pos >= len(tokens) or tokens[pos] != t:
+                raise ValueError(
+                    "narration-bound assembly failed: groups do "
+                    "not tile the statement text")
+            entries.append({"text": t, "at": g["at"]})
+            pos += 1
+    if pos != len(tokens):
+        raise ValueError(
+            "narration-bound assembly failed: groups do not "
+            "tile the statement text")
+    dummy = {"shot_id": "assembly", "start": start, "end": end,
+             "template": "KineticStatement",
+             "props": {"statement": {"text": text,
+                                     "words": entries}}}
+    pairs, problems, _entries = wsa.pair_shot(dummy, asr_words,
+                                              variants)
+    if problems:
+        raise ValueError(
+            "narration-bound assembly failed: "
+            + "; ".join(problems))
+    out = []
+    gi = 0
+    prev_onset = None
+    for g in groups:
+        first = pairs[gi] if gi < len(pairs) else None
+        gi += len(g["text"].split())
+        if first is None or first["onset"] is None:
+            if prev_onset is None:
+                raise ValueError(
+                    f"narration-bound assembly failed: leading "
+                    f"group {g['text']!r} has no spoken onset to "
+                    f"ride")
+            at = prev_onset
+        else:
+            at = round(max(0.0, first["onset"] - start), 3)
+            prev_onset = at
+        out.append({"text": g["text"], "at": at})
+    return out
+
+
 def assemble_shotlist(shotlist, asr_words, variants=frozenset()):
     """Assemble words[] for every words-mode KineticStatement in
-    a shotlist dict. Returns {shot_id: [{text, at}]}. Raises on
-    the first shot whose text cannot be bound to the audio."""
+    a shotlist dict, and expected group reveals for every
+    groups-mode one (v2.9, item 20 — v2.7 skipped groups-mode,
+    so the preflight assembly check could not see those shots
+    at all). Returns {shot_id: [{text, at}]} for words-mode
+    and {shot_id: {"groups": [{text, at}]}} for groups-mode.
+    Raises on the first shot whose text cannot be bound to
+    the audio."""
     out = {}
     for shot in shotlist["shots"]:
         st = (shot.get("props") or {}).get("statement") or {}
-        if shot.get("template") == "KineticStatement" \
-                and st.get("text") and not st.get("groups"):
+        if shot.get("template") != "KineticStatement" \
+                or not st.get("text"):
+            continue
+        if st.get("groups") and not st.get("words"):
+            out[shot["shot_id"]] = {"groups": assemble_groups(
+                st["text"], st["groups"], shot["start"],
+                shot["end"], asr_words, variants)}
+        elif not st.get("groups"):
             out[shot["shot_id"]] = assemble_words(
                 st["text"], shot["start"], shot["end"],
                 asr_words, variants)

@@ -648,7 +648,12 @@ def _git_seal_errors(record, record_path):
     """
     if record_path is None:
         return []
-    key = str(record_path)
+    # v2.9 (harvest-7 audit-5 C-F5): the path is resolved to
+    # absolute FIRST — the pickaxe pathspec used the path as
+    # given, so the normal relative CLI call double-prefixed
+    # it (git -C <record dir> ... -- <relative path>) and the
+    # search silently found nothing.
+    key = str(Path(record_path).resolve())
     if key in _GIT_SEAL_CACHE:
         return list(_GIT_SEAL_CACHE[key])
     errors = []
@@ -660,20 +665,50 @@ def _git_seal_errors(record, record_path):
         if top.returncode != 0:
             _GIT_SEAL_CACHE[key] = []
             return []
+        # Does the record file have git history, and is the
+        # working copy clean against it? A CLEAN record whose
+        # claimed seal never entered its history is a
+        # fabricated claim; a dirty one is mid-production and
+        # skips, as before.
+        hist = subprocess.run(
+            ['git', '-C', str(base), 'log', '--format=%cI',
+             '--', key],
+            capture_output=True, text=True, timeout=30)
+        has_history = hist.returncode == 0 \
+            and bool(hist.stdout.strip())
+        stat = subprocess.run(
+            ['git', '-C', str(base), 'status', '--porcelain',
+             '--', key],
+            capture_output=True, text=True, timeout=30)
+        clean = stat.returncode == 0 and not stat.stdout.strip()
         seals = {}
         stages = record.get('stages', {})
         if isinstance(stages, dict):
             for stage, entry in stages.items():
                 if isinstance(entry, dict):
                     moment, is_ts = _first_seal(entry)
-                    if moment is not None and is_ts:
-                        seals.setdefault(entry['sealed_on'], (stage, moment))
-        for raw, (stage, moment) in sorted(seals.items()):
+                    if moment is not None:
+                        # v2.9 (C-F5): date-only seals are
+                        # cross-checked too, at date
+                        # granularity — they used to escape
+                        # governance entirely.
+                        seals.setdefault(entry['sealed_on'],
+                                         (stage, moment, is_ts))
+        for raw, (stage, moment, is_ts) in sorted(seals.items()):
             found = subprocess.run(
                 ['git', '-C', str(base), 'log', '--format=%cI', '-S', raw,
                  '--', key],
                 capture_output=True, text=True, timeout=30)
-            if found.returncode != 0 or not found.stdout.strip():
+            if found.returncode != 0:
+                continue
+            if not found.stdout.strip():
+                if has_history and clean:
+                    errors.append(
+                        "stage '" + stage + "' first seal " + raw +
+                        ' never entered the record\'s git history, '
+                        'though the record file is committed and '
+                        'clean — a seal with no history is a claim, '
+                        'not a seal (v2.9, harvest-7 audit-5 C-F5)')
                 continue
             stamps = []
             for line in found.stdout.splitlines():
@@ -689,6 +724,21 @@ def _git_seal_errors(record, record_path):
             introduced = min(stamps)
             if introduced.tzinfo is None:
                 introduced = introduced.replace(tzinfo=timezone.utc)
+            if not is_ts:
+                # Date-only seal (v2.9, C-F5): compare at date
+                # granularity — more than a day between the
+                # claimed date and the commit that introduced
+                # it is a backdated claim.
+                if abs((introduced.date() - moment.date()).days) > 1:
+                    errors.append(
+                        "stage '" + stage + "' first seal " + raw +
+                        ' disagrees with the record\'s git history: '
+                        'the commit that introduced it is dated ' +
+                        introduced.date().isoformat() + ' — a '
+                        'date-only seal is still a seal, and the '
+                        'ledger is the clock (v2.9, harvest-7 '
+                        'audit-5 C-F5)')
+                continue
             if abs(introduced - moment) > BACKFILL_TOLERANCE:
                 errors.append(
                     "stage '" + stage + "' first seal " + raw +
@@ -704,9 +754,19 @@ def _git_seal_errors(record, record_path):
     return errors
 
 
+TEST_SENTINEL_ENV = 'EPISODE_STATE_TEST_SENTINEL'
+
+
 def _register_path():
+    # v2.9 (harvest-7 audit-5 C-F7): the environment override
+    # silently swapped the waiver register — a foreign
+    # register waived D15 at a flat 77% with no record of
+    # which register was used. The override is honoured ONLY
+    # with the test sentinel also set (the test suites'
+    # fixture registers), and _seal_diff records the register
+    # path + hash that governed each seal.
     override = os.environ.get(REGISTER_ENV)
-    if override:
+    if override and os.environ.get(TEST_SENTINEL_ENV):
         return Path(override)
     return (Path(__file__).resolve().parents[4] / 'docs'
             / 'exceptions-register.json')
@@ -874,14 +934,21 @@ def _resolve_triage(base, triage):
     The reference is read relative to the record's directory
     first, then relative to the repository root (the E6 record
     names its triage by the root-relative ledger path).
-    """
+
+    v2.9 (harvest-7 audit-5 C-F6): the resolved candidate must
+    be CONTAINED in the directory it was resolved against —
+    a reference like ../../outside.md escaped the packet and
+    bound a file outside it (the artifact path for the same
+    record refuses exactly this escape)."""
     if base is not None:
-        candidate = Path(base) / triage
-        if candidate.is_file():
+        root_b = Path(base).resolve()
+        candidate = (root_b / triage).resolve()
+        if candidate.is_file() \
+                and candidate.is_relative_to(root_b):
             return candidate
     root = _register_path().resolve().parents[1]
-    candidate = root / triage
-    if candidate.is_file():
+    candidate = (root / triage).resolve()
+    if candidate.is_file() and candidate.is_relative_to(root):
         return candidate
     return None
 
@@ -1292,7 +1359,13 @@ def _bound_preflight(entry, base, rule, no_binding_text):
                       ' has changed since it was bound (SHA-256 '
                       'mismatch) (docs/STAGE_RULES.md, ' + rule + ')']
     try:
-        preflight = json.loads(resolved.read_text(encoding='utf-8'))
+        # v2.9 (harvest-7 audit-5 C-F6): duplicate keys are
+        # refused — a record whose text shows one verdict and
+        # whose parsed body (last key wins) seals on another
+        # is not a record.
+        preflight = json.loads(
+            resolved.read_text(encoding='utf-8'),
+            object_pairs_hook=_no_dup_keys)
     except ValueError:
         return None, [blocked[0] + 'the preflight record at ' + ref +
                       ' is not readable JSON (docs/STAGE_RULES.md, '
@@ -1302,6 +1375,49 @@ def _bound_preflight(entry, base, rule, no_binding_text):
                       ' is not a JSON record (docs/STAGE_RULES.md, '
                       + rule + ')']
     return preflight, []
+
+
+def _no_dup_keys(pairs):
+    """json object_pairs_hook refusing duplicate keys (v2.9,
+    C-F6): the parsed body must be the record a reader sees."""
+    obj = {}
+    for k, val in pairs:
+        if k in obj:
+            raise ValueError('duplicate key ' + repr(k))
+        obj[k] = val
+    return obj
+
+
+def public_override_notes(record, base=None):
+    """Human-readable lines naming every loud override bound
+    to this record's scene_sample preflight — printed by the
+    check/verify commands so an override is never silent
+    (v2.9, item 10; H6 made overrides append-only and bound,
+    this makes them visible at read time too)."""
+    entry = (record.get('stages') or {}).get('scene_sample') \
+        if isinstance(record, dict) else None
+    if not isinstance(entry, dict):
+        return []
+    binding = entry.get('preflight')
+    want = binding.get('sha256') if isinstance(binding, dict) \
+        else None
+    if want is None:
+        return []
+    lines = []
+    for row in _load_overrides(base):
+        if isinstance(row, dict) and row.get('gate') == 'D6' \
+                and row.get('preflight_sha256') == want:
+            exc = row.get('excuses')
+            scope = ('excuses: ' + ', '.join(str(x) for x in exc)) \
+                if isinstance(exc, list) and exc else \
+                'excuses: NONE — this row excuses no reason key'
+            lines.append('OVERRIDE (loud): gate '
+                         + str(row.get('gate')) + ' by '
+                         + str(row.get('by')) + ' on '
+                         + str(row.get('date')) + ' — '
+                         + str(row.get('reason')) + ' [' + scope
+                         + ']')
+    return lines
 
 
 def _d6_machine_errors(entry, base=None):
@@ -1361,6 +1477,30 @@ def _d6_machine_errors(entry, base=None):
             'min_margin_s is ' + str(margin) +
             ' — the tightest hold margin cannot be negative '
             '(docs/STAGE_RULES.md, D6)')
+    # v2.9 (item 11; harvest-7 audit-3 #3, audit-4 F2): EVERY
+    # required window gate's PASS is enforced here, not
+    # text_hold's alone — first_reveal / plate_lead /
+    # count_window / band_draw verdicts used to be enforced
+    # by nothing (presence + re-derivation agreement only).
+    for gate in D6_GATE_MANIFEST['required_window_gates']:
+        if gate == 'text_hold':
+            continue
+        section = gates.get(gate)
+        if not isinstance(section, dict):
+            continue  # a missing section is BLOCKED by the
+            # trust check below, not silently passed here
+        if str(section.get('status')).upper() != 'PASS':
+            errors.append(
+                "stage 'scene_sample' D6: the preflight "
+                + gate + ' gate reports '
+                + str(section.get('status')) + ', not PASS '
+                '(docs/STAGE_RULES.md, D6)')
+        gv = section.get('violations')
+        if isinstance(gv, list) and gv:
+            errors.append(
+                "stage 'scene_sample' D6: the preflight "
+                + gate + ' gate records ' + str(len(gv))
+                + ' violation(s) (docs/STAGE_RULES.md, D6)')
     # v2.7 trust model (C-RT04 + Group H): the record must be
     # tied to real inputs by hash, carry an intact self-hash and
     # the full required-gate manifest; current (receipt-bearing)
@@ -1383,14 +1523,17 @@ def _d6_machine_errors(entry, base=None):
 # files + the resolved gate config + the git state it ran from.
 D6_GATE_MANIFEST = {
     'required_window_gates': ('text_hold', 'plate_lead',
-                              'first_reveal', 'count_window'),
+                              'first_reveal', 'count_window',
+                              'band_draw'),
     'rederive': ('window_gates',),
     'receipt_layers': ('validator', 'layout', 'geometry',
-                       'word_sync', 'stills_pack', 'band_fit'),
+                       'word_sync', 'assembly', 'stills_pack',
+                       'band_fit'),
     'receipt_tools': ('still_preflight.py', 'window_gates.py',
                       'validate_shotlist.py', 'word_sync_audit.py',
                       'build_stills_pack.py', 'measure_text_block.py',
-                      'build_manifest.mjs', 'layout.mjs'),
+                      'build_manifest.mjs', 'layout.mjs',
+                      'asset_mix.py', 'narration_assembly.py'),
 }
 
 
@@ -1519,28 +1662,35 @@ def _d6_trust_errors(entry, base, preflight):
     RE-DERIVE the window gates from the bound shotlist +
     manifest: the stored verdicts are not evidence.
     """
+    # v2.9 (item 10): BLOCKED items carry a REASON KEY. A loud
+    # override excuses only the keys its row names in
+    # "excuses" — v2.7's wholesale `blocked = []` let one
+    # override for a missing input also excuse a dirty tree
+    # and a stale receipt (audit-3 #4 / audit-4 F7), and a
+    # BLOCKED record skipped re-derivation entirely, so the
+    # would-be FAIL was never computed.
     blocked, fails = [], []
     P = "stage 'scene_sample' D6"
     sl_sha = preflight.get('shotlist_sha256')
     mf_sha = preflight.get('manifest_sha256')
     if not isinstance(sl_sha, str) or not isinstance(mf_sha, str):
-        blocked.append(P + ' is BLOCKED: the bound preflight '
-                       'record declares no shotlist_sha256 / '
-                       'manifest_sha256 — its verdicts cannot be '
-                       'tied to any inputs (v2.7 trust model, '
-                       'C-RT04)')
+        blocked.append(('inputs', P + ' is BLOCKED: the bound '
+                        'preflight record declares no '
+                        'shotlist_sha256 / manifest_sha256 — its '
+                        'verdicts cannot be tied to any inputs '
+                        '(v2.7 trust model, C-RT04)'))
         sl_file = mf_file = None
     else:
         sl_file = _find_packet_file_by_hash(base, sl_sha)
         mf_file = _find_packet_file_by_hash(base, mf_sha)
         if sl_file is None or mf_file is None:
-            blocked.append(P + ' is BLOCKED: the preflight '
-                           "record's declared inputs (shotlist "
-                           + str(sl_sha)[:12] + '…, manifest '
-                           + str(mf_sha)[:12] + '…) are not in '
-                           'the packet — the record is untied to '
-                           'this episode (v2.7 trust model, '
-                           'C-RT04)')
+            blocked.append(('inputs', P + ' is BLOCKED: the '
+                            "preflight record's declared inputs "
+                            '(shotlist ' + str(sl_sha)[:12]
+                            + '…, manifest ' + str(mf_sha)[:12]
+                            + '…) are not in the packet — the '
+                            'record is untied to this episode '
+                            '(v2.7 trust model, C-RT04)'))
     if not _preflight_self_hash_ok(preflight):
         fails.append(P + ': the bound preflight record_sha256 '
                      'does not verify — the record was edited '
@@ -1549,33 +1699,74 @@ def _d6_trust_errors(entry, base, preflight):
     if isinstance(gates, dict):
         for gate in D6_GATE_MANIFEST['required_window_gates']:
             if not isinstance(gates.get(gate), dict):
-                blocked.append(P + ' is BLOCKED: the bound '
-                               'preflight record carries no '
-                               'window_gates.' + gate + ' section '
-                               '— the required-gate manifest is '
-                               'incomplete (v2.7 trust model, H2)')
+                blocked.append(('gate_sections',
+                                P + ' is BLOCKED: the bound '
+                                'preflight record carries no '
+                                'window_gates.' + gate + ' section '
+                                '— the required-gate manifest is '
+                                'incomplete (v2.7 trust model, H2)'))
     receipt = preflight.get('receipt')
     if not isinstance(receipt, dict) and _is_receipt_era(preflight):
-        blocked.append(P + ' is BLOCKED: the bound preflight '
-                       'record is stamped with writer version '
-                       + str(preflight.get('version')) + ' — a '
-                       'receipt-era writer, which always emits '
-                       'a receipt — but the record carries '
-                       'none: the receipt was stripped or the '
-                       'writer was bypassed. Binding-level '
-                       'verification is reserved for genuinely '
-                       'pre-receipt records (v2.7 fix round 1, '
-                       'harvest-7 N1)')
+        blocked.append(('receipt_stripped',
+                        P + ' is BLOCKED: the bound preflight '
+                        'record is stamped with writer version '
+                        + str(preflight.get('version')) + ' — a '
+                        'receipt-era writer, which always emits '
+                        'a receipt — but the record carries '
+                        'none: the receipt was stripped or the '
+                        'writer was bypassed. Binding-level '
+                        'verification is reserved for genuinely '
+                        'pre-receipt records (v2.7 fix round 1, '
+                        'harvest-7 N1)'))
     if isinstance(receipt, dict):
+        # v2.9 (item 11; audit-3 #2): the record's layers
+        # verdicts and the receipt's exit_status used to be
+        # WRITE-ONLY fields — still_preflight records both,
+        # and the seal read neither, so a record claiming
+        # layers FAIL sealed exactly like one claiming PASS.
+        # On the receipt path: a missing layers section or a
+        # non-complete exit_status is BLOCKED (the writer
+        # always emits both); a layer verdict other than PASS
+        # is a FAIL.
+        layers = preflight.get('layers')
+        if not isinstance(layers, dict):
+            blocked.append(('layers', P + ' is BLOCKED: the '
+                            'bound preflight record carries a '
+                            'receipt but no layers section — the '
+                            'writer always emits one (v2.9, '
+                            'harvest-7 audit-3 #2)'))
+        else:
+            for name in D6_GATE_MANIFEST['receipt_layers']:
+                if name not in layers:
+                    blocked.append(('layers', P + ' is BLOCKED: '
+                                    'the bound preflight '
+                                    "record's layers carry no '"
+                                    + name + "' verdict (v2.9, "
+                                    'harvest-7 audit-3 #2)'))
+                    break
+                if str(layers[name]).upper() != 'PASS':
+                    fails.append(P + ': the preflight layer '
+                                 + name + ' reports '
+                                 + str(layers[name]) + ', not '
+                                 'PASS — layer verdicts are read '
+                                 'at seal time (v2.9, harvest-7 '
+                                 'audit-3 #2)')
+        if receipt.get('exit_status') != 'complete':
+            blocked.append(('exit_status', P + ' is BLOCKED: '
+                            'the preflight receipt exit_status '
+                            'is ' + repr(receipt.get('exit_status'))
+                            + ', not "complete" — the run did '
+                            'not finish (v2.9, harvest-7 '
+                            'audit-3 #2)'))
         git = receipt.get('git') if isinstance(
             receipt.get('git'), dict) else {}
         if git.get('dirty') is not False:
-            blocked.append(P + ' is BLOCKED: the preflight '
-                           'receipt does not prove a clean '
-                           'working tree (git.dirty is '
-                           + repr(git.get('dirty')) + ') — '
-                           'sealing from a dirty tree is refused '
-                           '(v2.7 trust model, H3)')
+            blocked.append(('dirty_tree', P + ' is BLOCKED: the '
+                            'preflight receipt does not prove a '
+                            'clean working tree (git.dirty is '
+                            + repr(git.get('dirty')) + ') — '
+                            'sealing from a dirty tree is '
+                            'refused (v2.7 trust model, H3)'))
         tools_dir, src_dir = _frozen_tools_dir(), _frozen_src_dir()
         recorded_tools = receipt.get('tools') \
             if isinstance(receipt.get('tools'), dict) else {}
@@ -1584,23 +1775,23 @@ def _d6_trust_errors(entry, base, preflight):
                 else (src_dir / name)
             now = _digest(p.read_bytes()) if p.is_file() else None
             if recorded_tools.get(name) != now:
-                blocked.append(P + ' is BLOCKED: gate code '
-                               'changed since the preflight ran '
-                               '(' + name + ') — the receipt is '
-                               'stale; re-run the preflight '
-                               '(v2.7 trust model, H3/H4)')
+                blocked.append(('stale_tool', P + ' is BLOCKED: '
+                                'gate code changed since the '
+                                'preflight ran (' + name + ') — '
+                                'the receipt is stale; re-run '
+                                'the preflight (v2.7 trust model, '
+                                'H3/H4)'))
                 break
         limits_p = src_dir / 'limits.json'
         if receipt.get('config_sha256') != (
                 _digest(limits_p.read_bytes())
                 if limits_p.is_file() else None):
-            blocked.append(P + ' is BLOCKED: the gate config '
-                           '(limits.json) changed since the '
-                           'preflight ran — the receipt is stale; '
-                           're-run the preflight (v2.7 trust '
-                           'model, H3/H4)')
-        if sl_file is not None and mf_file is not None \
-                and not blocked:
+            blocked.append(('stale_config', P + ' is BLOCKED: '
+                            'the gate config (limits.json) '
+                            'changed since the preflight ran — '
+                            'the receipt is stale; re-run the '
+                            'preflight (v2.7 trust model, H3/H4)'))
+        if sl_file is not None and mf_file is not None:
             # Re-derivation (H4): recompute the window gates
             # from the bound inputs; the stored sections must
             # agree on status and on the (gate, shot) violation
@@ -1618,11 +1809,12 @@ def _d6_trust_errors(entry, base, preflight):
                 derived = _wg.compute(shotlist, manifest,
                                       limits)['window_gates']
             except Exception as exc:  # fail closed, named
-                blocked.append(P + ' is BLOCKED: window-gate '
-                               're-derivation could not run ('
-                               + type(exc).__name__ + ': '
-                               + str(exc)[:120] + ') (v2.7 trust '
-                               'model, H4)')
+                blocked.append(('rederive_failed',
+                                P + ' is BLOCKED: window-gate '
+                                're-derivation could not run ('
+                                + type(exc).__name__ + ': '
+                                + str(exc)[:120] + ') (v2.7 trust '
+                                'model, H4)'))
                 derived = None
             if derived is not None:
                 if not derived.get('text_hold', {}).get('checked'):
@@ -1650,12 +1842,20 @@ def _d6_trust_errors(entry, base, preflight):
                             + ') — stored verdicts are not '
                             'evidence (v2.7 trust model, H4)')
                         continue
+                    # v2.9 (item 22; audit-4 F8): agreement
+                    # compares the violation KIND as well as
+                    # the shot, and text_hold's min margin —
+                    # v2.7 compared only (gate, shot_id), so a
+                    # record whose violations differed in kind
+                    # or whose margin was invented "agreed".
                     rec_ids = sorted(
-                        (gate, str(v.get('shot_id')))
+                        (gate, str(v.get('shot_id')),
+                         str(v.get('kind')))
                         for v in rec_sec.get('violations') or []
                         if isinstance(v, dict))
                     der_ids = sorted(
-                        (gate, str(v.get('shot_id')))
+                        (gate, str(v.get('shot_id')),
+                         str(v.get('kind')))
                         for v in der_sec.get('violations') or []
                         if isinstance(v, dict))
                     if rec_ids != der_ids:
@@ -1664,24 +1864,48 @@ def _d6_trust_errors(entry, base, preflight):
                             + ' re-derivation finds a different '
                             'violation set than the record '
                             'carries (v2.7 trust model, H4)')
-    # H6: loud overrides excuse BLOCKED items bound to this
-    # record's file hash — never FAILs.
+                    if gate == 'text_hold':
+                        rm = rec_sec.get('min_margin_s')
+                        dm = der_sec.get('min_margin_s')
+                        if isinstance(rm, (int, float)) \
+                                and isinstance(dm, (int, float)) \
+                                and abs(rm - dm) > 0.001:
+                            fails.append(
+                                P + ': window_gates.text_hold '
+                                're-derivation finds min_margin_s '
+                                + str(dm) + ' but the record '
+                                'carries ' + str(rm) + ' — the '
+                                'stored margin is not the '
+                                'computed one (v2.9, harvest-7 '
+                                'audit-4 F8)')
+    # H6 + v2.9 (item 10): loud overrides excuse BLOCKED items
+    # bound to this record's file hash — never FAILs, and
+    # (new) only the reason keys the row names in "excuses".
+    # A row without an "excuses" list excuses NOTHING: the
+    # v2.7 wholesale clearance let a single override erase
+    # every blocked reason at once (audit-4 F7).
     notes = []
     if blocked:
         binding = entry.get('preflight')
         want = binding.get('sha256') if isinstance(
             binding, dict) else None
+        excused = set()
         for row in _load_overrides(base):
             if isinstance(row, dict) and row.get('gate') == 'D6' \
                     and want is not None \
                     and row.get('preflight_sha256') == want:
-                notes.append('D6 BLOCKED items overridden by '
-                             'loud override (' + str(
-                                 row.get('by')) + ', '
-                             + str(row.get('date')) + '): '
-                             + str(row.get('reason')))
-                blocked = []
-                break
+                exc = row.get('excuses')
+                if isinstance(exc, list) and exc:
+                    keys = {str(x) for x in exc}
+                    excused |= keys
+                    notes.append('D6 BLOCKED items ('
+                                 + ', '.join(sorted(keys))
+                                 + ') overridden by loud '
+                                 'override (' + str(row.get('by'))
+                                 + ', ' + str(row.get('date'))
+                                 + '): ' + str(row.get('reason')))
+        blocked = [msg for key, msg in blocked
+                   if key not in excused]
     return blocked, fails, notes
 
 
@@ -1695,11 +1919,44 @@ def _seal_diff(entry, base, preflight, overridden_notes):
     na = [item.get('rule') for item in entry.get('attestations') or []
           if isinstance(item, dict)
           and str(item.get('status', '')).lower().startswith('na')]
+    # v2.9 (item 22; audit-3 #4, audit-4 F8): 'rederived'
+    # claims window_gates only when a re-derivation can
+    # actually have run — a receipt exists AND both bound
+    # input hashes resolve in the packet. The v2.7 diff
+    # claimed it whenever a receipt existed, even when the
+    # re-derivation had been skipped.
+    rederived = []
+    asset_overrides = []
+    if isinstance(preflight, dict):
+        sl_file = _find_packet_file_by_hash(
+            base, preflight.get('shotlist_sha256'))
+        mf_file = _find_packet_file_by_hash(
+            base, preflight.get('manifest_sha256'))
+        if isinstance(receipt, dict) \
+                and sl_file is not None and mf_file is not None:
+            rederived = list(D6_GATE_MANIFEST['rederive'])
+        if sl_file is not None:
+            try:
+                _sl = json.loads(sl_file.read_text(
+                    encoding='utf-8'))
+                asset_overrides = sorted(
+                    s['shot_id'] for s in _sl.get('shots', [])
+                    if isinstance(s, dict)
+                    and ((s.get('props') or {}).get(
+                        'asset_override') or '').strip()
+                    and s.get('shot_id'))
+            except (OSError, ValueError):
+                asset_overrides = []
+    register = _register_path()
     return {
         'gates_verified': list(
             D6_GATE_MANIFEST['required_window_gates']),
-        'rederived': list(D6_GATE_MANIFEST['rederive'])
-        if isinstance(receipt, dict) else [],
+        'rederived': rederived,
+        'asset_overrides': asset_overrides,
+        'exceptions_register': {
+            'path': str(register),
+            'sha256': (_digest(register.read_bytes())
+                       if register.is_file() else None)},
         'receipt': ('verified' if isinstance(receipt, dict)
                     else 'absent (receipt-era record; binding '
                            'level refused — see overrides)'
@@ -1787,6 +2044,53 @@ def _d15_machine_errors(entry, base=None, record_path=None):
                 'the bound preflight record carries no asset_mix '
                 'text_flat_pct — the mix verdict cannot be read '
                 '(docs/STAGE_RULES.md, D15)']
+    # v2.9 (item 12; harvest-7 audit-2 F2/F3): the stored
+    # number used to be read with NO trust binding at all —
+    # a fabricated record (asset_mix 5.0 on a text-flat
+    # episode) passed while D6 blocked the same entry. The
+    # mix is RE-DERIVED from the record's bound shotlist +
+    # pool (resolved by hash in the packet, like D6's
+    # inputs); unresolvable inputs are BLOCKED, a derived
+    # value that disagrees with the stored one is a FAIL,
+    # and the cap is judged on the DERIVED value.
+    sl_sha = preflight.get('shotlist_sha256')
+    pool_sha = preflight.get('pool_sha256')
+    sl_file = _find_packet_file_by_hash(base, sl_sha) \
+        if isinstance(sl_sha, str) else None
+    pool_file = _find_packet_file_by_hash(base, pool_sha) \
+        if isinstance(pool_sha, str) else None
+    if sl_file is None or pool_file is None:
+        return ["stage 'scene_sample' D15 is BLOCKED: "
+                "the bound preflight record's declared inputs "
+                '(shotlist / pool) cannot be resolved in the '
+                'packet by hash — the asset mix cannot be '
+                're-derived (v2.9, harvest-7 audit-2 F2/F3)']
+    try:
+        sys.path.insert(0, str(_frozen_tools_dir()))
+        import asset_mix as _am
+        derived = _am.compute_mix(
+            json.loads(sl_file.read_text(encoding='utf-8')),
+            json.loads(pool_file.read_text(encoding='utf-8')))
+        dflat = (derived.get('asset_mix') or {}).get(
+            'text_flat_pct')
+    except Exception as exc:  # fail closed, named
+        return ["stage 'scene_sample' D15 is BLOCKED: "
+                'asset-mix re-derivation could not run ('
+                + type(exc).__name__ + ': ' + str(exc)[:120]
+                + ') (v2.9, harvest-7 audit-2 F2)']
+    if not isinstance(dflat, (int, float)) \
+            or isinstance(dflat, bool):
+        return ["stage 'scene_sample' D15 is BLOCKED: "
+                'asset-mix re-derivation produced no '
+                'text_flat_pct (v2.9, harvest-7 audit-2 F2)']
+    if abs(float(dflat) - float(flat)) > 0.011:
+        return ["stage 'scene_sample' D15: the bound "
+                'preflight asset_mix text_flat_pct '
+                + str(flat) + ' disagrees with the value '
+                're-derived from the bound shotlist + pool ('
+                + str(dflat) + ') — the stored mix is not '
+                'evidence (v2.9, harvest-7 audit-2 F2)']
+    flat = float(dflat)
     if flat <= D15_FLAT_CAP_PCT:
         return []
     waiver = _d15_waiver_errors(entry, record_path=record_path)

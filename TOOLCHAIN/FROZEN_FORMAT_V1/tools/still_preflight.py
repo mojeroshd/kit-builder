@@ -104,6 +104,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import asset_mix  # noqa: E402  (the asset-mix contract)
 import build_stills_pack as bsp  # noqa: E402  (key-still rules)
+import narration_assembly as na  # noqa: E402  (v2.9 assembly layer)
 import window_gates  # noqa: E402  (the window-gates contract)
 import word_sync_audit as wsa  # noqa: E402  (R7-F3 layer logic)
 
@@ -217,6 +218,11 @@ def main() -> int:
     ap.add_argument("--assets-dir")
     ap.add_argument("--stills-dir")
     ap.add_argument("--asr-words", default=None)
+    ap.add_argument("--narration", default=None,
+                    help="the locked narration text file; when "
+                         "given, the validator binds every cue "
+                         "to it (v2.9, item 4/20 wiring) and "
+                         "its hash is bound into the record")
     ap.add_argument("--adjudications", default=None,
                     help="voice-stage adjudication record (JSON) for "
                          "the word-sync layer's spelling variants; "
@@ -259,9 +265,12 @@ def main() -> int:
               "must not start")
         return 1
 
-    r = run([sys.executable, VALIDATOR, "--shotlist", shotlist_p,
-             "--pool", a.pool, "--cues", a.cues,
-             "--assets-dir", a.assets_dir])
+    vcmd = [sys.executable, VALIDATOR, "--shotlist", shotlist_p,
+            "--pool", a.pool, "--cues", a.cues,
+            "--assets-dir", a.assets_dir]
+    if a.narration:
+        vcmd += ["--narration", a.narration]
+    r = run(vcmd)
     if r.returncode != 0:
         return fail("validator", r)
     print("preflight: validator PASS")
@@ -333,6 +342,78 @@ def main() -> int:
         return 1
     print(f"preflight: word-sync PASS ({stats['words_checked']} "
           f"words in {stats['words_mode_shots']} words-mode shots)")
+
+    # --- assembly layer (v2.9, item 20; harvest-7 audit-4):
+    # A1's narration-bound assembly had NO production consumer
+    # — enforcement rested on the A3 audit alone, which checks
+    # the shotlist against the same ASR it was built from.
+    # Here every statement's words[]/groups[] are compared
+    # against a FRESH assembly from the locked statement text
+    # + the ASR timings: the text sequence must match exactly
+    # (the E9 scramble was a text-order defect) and timings
+    # must agree within a frame.
+    try:
+        assembled = na.assemble_shotlist(shotlist_doc, asr_words,
+                                         variants)
+    except ValueError as e:
+        print(f"PREFLIGHT FAIL at assembly: {e}")
+        print("no preflight record written — the full render "
+              "must not start")
+        return 1
+    asm_diffs = []
+    for shot in shotlist_doc["shots"]:
+        sid = shot["shot_id"]
+        exp = assembled.get(sid)
+        if exp is None:
+            continue
+        st = (shot.get("props") or {}).get("statement") or {}
+        if isinstance(exp, dict):
+            got = st.get("groups") or []
+            want = exp["groups"]
+            if len(got) != len(want):
+                asm_diffs.append(
+                    f"{sid}: {len(got)} group(s) recorded, "
+                    f"assembly expects {len(want)}")
+            for g_got, g_want in zip(got, want):
+                if g_got.get("text") != g_want["text"]:
+                    asm_diffs.append(
+                        f"{sid}: group text {g_got.get('text')!r} "
+                        f"!= assembled {g_want['text']!r}")
+                elif abs(float(g_got.get("at", -9))
+                         - g_want["at"]) > 0.011:
+                    asm_diffs.append(
+                        f"{sid}: group {g_want['text']!r} at "
+                        f"{g_got.get('at')} != assembled "
+                        f"{g_want['at']}")
+        else:
+            got = st.get("words") or []
+            if len(got) != len(exp):
+                asm_diffs.append(
+                    f"{sid}: {len(got)} word(s) recorded, "
+                    f"assembly expects {len(exp)}")
+            for w_got, w_want in zip(got, exp):
+                if w_got.get("text") != w_want["text"]:
+                    asm_diffs.append(
+                        f"{sid}: word {w_got.get('text')!r} != "
+                        f"assembled {w_want['text']!r} "
+                        f"(narration order governs)")
+                elif abs(float(w_got.get("at", -9))
+                         - w_want["at"]) > 0.011:
+                    asm_diffs.append(
+                        f"{sid}: word {w_want['text']!r} at "
+                        f"{w_got.get('at')} != assembled "
+                        f"{w_want['at']}")
+    if asm_diffs:
+        print(f"PREFLIGHT FAIL at assembly: "
+              f"{len(asm_diffs)} difference(s) from the "
+              f"narration-bound assembly:")
+        for d in asm_diffs[:20]:
+            print(f"  - {d}")
+        print("no preflight record written — the full render "
+              "must not start")
+        return 1
+    print(f"preflight: assembly PASS ({len(assembled)} "
+          f"statement(s) re-assembled in narration order)")
 
     # --- window-gates layer (R5-#15/#16, corrected plate
     # logic): the limits.json window gates over the manifest
@@ -437,6 +518,30 @@ def main() -> int:
         crops = band_edge_crops(
             chosen, el["bbox"], pack_dir / "band-edges", sid,
             env.get("width", 1920), env.get("height", 1080))
+        # v2.9 (item 11; harvest-7 audit-4 F9): the strips are
+        # CONTENT-CHECKED, not merely saved — v2.7 wrote the
+        # layer PASS for any crop files that existed, so a
+        # blank or corrupt strip "verified" the fit. A strip
+        # that is missing, unreadable, or a single flat colour
+        # (no band edge, no ink) is not evidence: fail here.
+        for c in crops:
+            f = pack_dir / "band-edges" / c["file"]
+            ok = False
+            try:
+                from PIL import Image, ImageStat
+                with Image.open(f) as im:
+                    ok = ImageStat.Stat(
+                        im.convert("L")).stddev[0] > 1.0
+            except Exception:
+                ok = False
+            if not ok:
+                print(f"PREFLIGHT FAIL at band-fit: {sid} edge "
+                      f"strip {c['file']} carries no readable "
+                      f"content (missing, unreadable or flat) "
+                      f"— a saved file is not evidence of fit")
+                print("no preflight record written — the full "
+                      "render must not start")
+                return 1
         band_fit[sid] = {
             "still": chosen.name,
             "still_sha256": sha256_bytes(chosen.read_bytes()),
@@ -444,8 +549,9 @@ def main() -> int:
             "crops": crops,
         }
     if band_fit:
-        print(f"preflight: band-fit crops PASS ({len(band_fit)} "
-              f"banded shot(s), edge strips in the pack)")
+        print(f"preflight: band-fit crops verified "
+              f"({len(band_fit)} banded shot(s), edge strips "
+              f"content-checked in the pack)")
 
     # H3 receipt (v2.7, شورا trust-model decision 2026-11-25):
     # bind what actually ran — the executed gate files' hashes,
@@ -458,7 +564,8 @@ def main() -> int:
     receipt_tools = {}
     for name in ("still_preflight.py", "window_gates.py",
                  "validate_shotlist.py", "word_sync_audit.py",
-                 "build_stills_pack.py", "measure_text_block.py"):
+                 "build_stills_pack.py", "measure_text_block.py",
+                 "asset_mix.py", "narration_assembly.py"):
         p = HERE / name
         receipt_tools[name] = (sha256_bytes(p.read_bytes())
                                if p.is_file() else None)
@@ -505,6 +612,7 @@ def main() -> int:
         "fps": a.fps,
         "layers": {"validator": "PASS", "layout": "PASS",
                    "geometry": "PASS", "word_sync": "PASS",
+                   "assembly": "PASS",
                    "window_gates": "PASS", "stills_pack": "PASS",
                    "band_fit": "PASS"},
         "probes": probes,
@@ -512,6 +620,9 @@ def main() -> int:
         "window_gates": wg["window_gates"],
         "asset_mix": mix,
         "asr_words_sha256": sha256_bytes(asr_raw),
+        "narration_sha256": (sha256_bytes(
+            Path(a.narration).read_bytes()) if a.narration
+            else None),
         "adjudications_sha256": adjudications_sha,
         "stills": stills_provenance(Path(a.stills_dir)),
         "receipt": receipt,

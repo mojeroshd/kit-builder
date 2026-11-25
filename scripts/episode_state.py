@@ -95,6 +95,13 @@ def main(argv=None):
     o.add_argument('--reason', required=True)
     o.add_argument('--by', required=True)
     o.add_argument('--date')
+    o.add_argument('--excuses',
+                   help='comma-separated BLOCKED reason keys this '
+                        'override excuses (v2.9: inputs, '
+                        'gate_sections, receipt_stripped, '
+                        'dirty_tree, stale_tool, stale_config, '
+                        'layers, exit_status, rederive_failed); '
+                        'a row without excuses excuses nothing')
     a = parser.parse_args(argv)
     try:
         if a.cmd == 'record':
@@ -138,10 +145,16 @@ def main(argv=None):
             prev = E.verify_previous(a.state, a.transition)
             print('Stage gate OK: ' + a.transition + ' may run; previous stage ' +
                   prev + ' is recorded and intact.')
+            for line in E.public_override_notes(
+                    E.load(a.state), Path(a.state).parent):
+                print(line)
         elif a.cmd == 'check':
             E.verify_stage(a.state, a.stage)
             print('Stage rules OK: ' + a.stage +
                   ' is recorded, intact and hard-rule clean.')
+            for line in E.public_override_notes(
+                    E.load(a.state), Path(a.state).parent):
+                print(line)
         elif a.cmd == 'override':
             # H6 (v2.7 trust model): a hand-written correction
             # becomes a LOUD override — append-only, bound to
@@ -165,6 +178,10 @@ def main(argv=None):
                    'episode': record.get('episode'),
                    'reason': a.reason, 'by': a.by,
                    'date': a.date or date.today().isoformat()}
+            if a.excuses:
+                row['excuses'] = [x.strip() for x in
+                                  a.excuses.split(',')
+                                  if x.strip()]
             packet = state_path.parent
             ov_path = packet / 'overrides.json'
             rows = []

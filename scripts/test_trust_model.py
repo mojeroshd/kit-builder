@@ -34,6 +34,20 @@ Cases:
     packet subdirectory, and under a non-.json name, are
     found by content hash; a same-named file with wrong
     bytes is still rejected.
+11. v2.9 per-reason excusal: an override naming the wrong
+    reason key excuses nothing; the right key excuses
+    exactly its reason (audit-3 #4 / audit-4 F7).
+12. v2.9: re-derivation runs despite a BLOCKED receipt —
+    stale receipt + tampered stored margin yields the FAIL
+    as well as the BLOCKED (audit-3 #4).
+13. v2.9: the record's layers verdicts and the receipt's
+    exit_status are read at seal time (audit-3 #2).
+14. v2.9: every required window gate's PASS is enforced,
+    not text_hold's alone (audit-3 #3 / audit-4 F2).
+15. v2.9: D15 re-derives the asset mix from the bound
+    shotlist + pool; a fabricated stored percentage fails,
+    the honest one passes on the derived value
+    (audit-2 F2/F3).
 
 Run: python3 scripts/test_trust_model.py  (exit 0 = all pass)
 """
@@ -144,6 +158,8 @@ def build_current_record(tmp, dirty=False, stale_tool=False):
         "shotlist_sha256": sha(sl_raw),
         "manifest_sha256": sha(mf_raw),
         "window_gates": gates,
+        "layers": {name: "PASS" for name in
+                   es.D6_GATE_MANIFEST["receipt_layers"]},
         "receipt": {
             "run_id": "test-run",
             "tools": tools,
@@ -230,6 +246,7 @@ def main():
             {"overrides": [{
                 "gate": "D6",
                 "preflight_sha256": entry5["preflight"]["sha256"],
+                "excuses": ["receipt_stripped"],
                 "reason": "receipt lost in packet migration; "
                           "inputs re-verified by hand",
                 "by": "test", "date": "2026-11-25"}]}))
@@ -269,6 +286,7 @@ def main():
         (tmp / "overrides.json").write_text(json.dumps(
             {"overrides": [{
                 "gate": "D6", "preflight_sha256": binding_sha,
+                "excuses": ["inputs"],
                 "reason": "inputs archived off-packet for this "
                           "fixture", "by": "test",
                 "date": "2026-11-25"}]}))
@@ -345,6 +363,120 @@ def main():
         errs = es._d6_machine_errors(entry, tmp)
         case("legacy record with subdirectory inputs passes",
              errs == [], str(errs)[:200])
+
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        # 11. v2.9 per-reason excusal (item 10): an override
+        # naming the WRONG reason key excuses nothing; the
+        # right key excuses exactly its reason.
+        rec = build_current_record(tmp, dirty=True)
+        entry = write_packet(tmp, rec)
+        (tmp / "overrides.json").write_text(json.dumps(
+            {"overrides": [{
+                "gate": "D6",
+                "preflight_sha256": entry["preflight"]["sha256"],
+                "excuses": ["inputs"],
+                "reason": "wrong key on purpose",
+                "by": "test", "date": "2026-11-25"}]}))
+        errs = es._d6_machine_errors(entry, tmp)
+        case("override naming the wrong reason excuses nothing",
+             any("dirty" in e for e in errs), str(errs)[:200])
+        (tmp / "overrides.json").write_text(json.dumps(
+            {"overrides": [{
+                "gate": "D6",
+                "preflight_sha256": entry["preflight"]["sha256"],
+                "excuses": ["dirty_tree"],
+                "reason": "the right key",
+                "by": "test", "date": "2026-11-25"}]}))
+        errs = es._d6_machine_errors(entry, tmp)
+        case("override naming its reason excuses exactly it",
+             errs == [], str(errs)[:200])
+        (tmp / "overrides.json").unlink()
+
+        # 12. v2.9: re-derivation runs DESPITE a BLOCKED
+        # receipt (audit-3 #4) — a stale receipt over tampered
+        # stored gates yields the FAIL too, not just BLOCKED.
+        import copy
+        rec = build_current_record(tmp, stale_tool=True)
+        rec["window_gates"]["text_hold"]["min_margin_s"] = 99.0
+        seal(rec)
+        entry = write_packet(tmp, rec)
+        errs = es._d6_machine_errors(entry, tmp)
+        case("re-derivation fires despite BLOCKED (stale + "
+             "tampered margin)",
+             any("gate code changed" in e for e in errs)
+             and any("min_margin_s" in e and "re-derivation" in e
+                     for e in errs), str(errs)[:240])
+
+        # 13. v2.9 layers + exit_status are read (audit-3 #2)
+        rec = build_current_record(tmp)
+        rec["layers"]["geometry"] = "FAIL"
+        seal(rec)
+        entry = write_packet(tmp, rec)
+        errs = es._d6_machine_errors(entry, tmp)
+        case("a FAIL layer verdict fails the seal",
+             any("layer" in e and "geometry" in e for e in errs),
+             str(errs)[:200])
+        rec = build_current_record(tmp)
+        del rec["layers"]
+        seal(rec)
+        entry = write_packet(tmp, rec)
+        errs = es._d6_machine_errors(entry, tmp)
+        case("a receipt record without layers is BLOCKED",
+             any("BLOCKED" in e and "layers" in e for e in errs),
+             str(errs)[:200])
+        rec = build_current_record(tmp)
+        rec["receipt"]["exit_status"] = "partial"
+        seal(rec)
+        entry = write_packet(tmp, rec)
+        errs = es._d6_machine_errors(entry, tmp)
+        case("a non-complete exit_status is BLOCKED",
+             any("BLOCKED" in e and "exit_status" in e
+                 for e in errs), str(errs)[:200])
+
+        # 14. v2.9: every required gate's PASS is enforced
+        # (audit-3 #3) — a stored plate_lead FAIL fails.
+        rec = build_current_record(tmp)
+        rec["window_gates"]["plate_lead"]["status"] = "fail"
+        seal(rec)
+        entry = write_packet(tmp, rec)
+        errs = es._d6_machine_errors(entry, tmp)
+        case("a stored non-text_hold gate FAIL fails the seal",
+             any("plate_lead" in e and "not PASS" in e
+                 for e in errs), str(errs)[:200])
+
+        # 15. v2.9: D15 re-derives the mix (audit-2 F2) — a
+        # fabricated stored percentage is a FAIL; the honest
+        # one is judged on the derived value (here 100% flat,
+        # over the cap, so the cap error — not a binding
+        # error — is what comes back).
+        import asset_mix as am
+        shotlist, _mf = tiny_inputs()
+        shotlist["shots"][0]["duration_s"] = 8.0
+        pool = {}
+        sl_raw = (json.dumps(shotlist, indent=1) + "\n").encode()
+        pool_raw = (json.dumps(pool, indent=1) + "\n").encode()
+        (tmp / "shotlist.json").write_bytes(sl_raw)
+        (tmp / "pool.json").write_bytes(pool_raw)
+        true_flat = am.compute_mix(shotlist, pool)[
+            "asset_mix"]["text_flat_pct"]
+        base_rec = {
+            "tool": "still_preflight.py", "version": "2.2",
+            "shotlist_sha256": sha(sl_raw),
+            "pool_sha256": sha(pool_raw)}
+        rec = dict(base_rec, asset_mix={"text_flat_pct": 5.0})
+        entry = write_packet(tmp, seal(rec))
+        errs = es._d15_machine_errors(entry, tmp)
+        case("fabricated D15 mix caught by re-derivation",
+             any("re-derived" in e for e in errs)
+             and true_flat != 5.0, str(errs)[:200])
+        rec = dict(base_rec,
+                   asset_mix={"text_flat_pct": true_flat})
+        entry = write_packet(tmp, seal(rec))
+        errs = es._d15_machine_errors(entry, tmp)
+        case("honest D15 mix passes on the derived value",
+             errs == [], "true_flat=" + str(true_flat)
+             + " " + str(errs)[:160])
 
     failed = [n for n, ok, _ in RESULTS if not ok]
     print(f"\n{len(RESULTS) - len(failed)}/{len(RESULTS)} "
