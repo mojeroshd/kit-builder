@@ -106,7 +106,7 @@ export function fitText(text, { fontKey, startSize, minSize, maxWidth, maxLines,
   );
 }
 
-function wordCount(text) {
+export function wordCount(text) {
   // THE shared D6 word definition (v2.7; harvest-5 F3/F28, harvest-6
   // RT-10/RT-12): identical to validate_shotlist.words() and
   // window_gates.word_count. U+FEFF is a separator; a token with no

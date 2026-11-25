@@ -107,11 +107,21 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
+import unicodedata
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_LIMITS = HERE.parent / "src" / "limits.json"
+
+# v2.9 (harvest-7 audit-5 D-6): the JS \s set, exactly — the
+# set layout.mjs wordCount splits on. Python's str.split()
+# also splits U+0085 and U+001C–U+001F, which JS does not,
+# so the Python copies tokenized differently from the
+# layout engine they mirror.
+_JS_WS_SPLIT = re.compile(
+    "[\t\n\v\f\r \u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]+")
 
 PLATE_FADE_FRAMES = 5  # templates.tsx elOpacity default fadeIn
 EPS = 1e-6
@@ -140,11 +150,20 @@ def word_count(text):
     # 2.40 s for its documented 2.00 s — a false FAIL that
     # manufactured violations (E9_50's recorded text_hold
     # violation was this bug's artifact).
+    # v2.9 (D-6): tokenize on the JS \s set (not str.split(),
+    # which also splits U+0085 / U+001C-U+001F), test letter/
+    # digit by Unicode category (\p{L}\p{N}), and price length
+    # in UTF-16 code units (JS .length) - the three points
+    # where the Python copies diverged from layout.mjs.
     total = 0
-    for tok in (text or "").replace("\ufeff", " ").split():
+    for tok in _JS_WS_SPLIT.split((text or "").replace(
+            "\ufeff", " ")):
         for part in tok.split("/"):
-            if any(c.isalnum() for c in part):
-                total += max(1, -(-len(part) // 12))
+            if any(unicodedata.category(c)[0] in "LN"
+                   for c in part):
+                units = len(part.encode(
+                    "utf-16-le", "surrogatepass")) // 2
+                total += max(1, -(-units // 12))
     return total
 
 
@@ -450,9 +469,35 @@ def gate_text_hold(mshots, sshots, limits, fps):
                               f"the shot duration {dur:.3f}s — no hold "
                               f"can be computed from it"})
                 continue
+            # Manifest cross-check (v2.9, harvest-7 audit-3
+            # #9): the hold above comes from the SHOTLIST's
+            # prop window alone — a quote element present for
+            # 0.20 s in the manifest passed with a +3.9 s
+            # margin because the rendered element's actual
+            # presence was never compared. The element must
+            # be present across the window it binds to (from
+            # its full-reveal point to the window's out,
+            # within a frame and a half), and the effective
+            # hold is capped by its real presence.
+            m_from = e["frames"]["from"] / fps
+            m_to = e["frames"]["to"] / fps
+            tol = 1.5 / fps
+            if m_from > win["reveal"][1] + tol \
+                    or m_to < win["out"] - tol:
+                violations.append({
+                    "shot_id": sid, "element": e["id"],
+                    "kind": "text_hold_manifest_mismatch",
+                    "detail": f"element is present in the "
+                              f"manifest {m_from:.2f}s..{m_to:.2f}s "
+                              f"but binds to the prop window "
+                              f"reveal={win['reveal']} "
+                              f"out={win['out']} — the rendered "
+                              f"presence does not cover the "
+                              f"window the hold was computed "
+                              f"from (v2.9, harvest-7 audit-3 #9)"})
             checked += 1
             need = max(min_hold, word_count(e.get("text")) / wps)
-            hold = win["out"] - win["reveal"][1]
+            hold = min(win["out"], m_to) - win["reveal"][1]
             note_margin(hold - need)
             if hold < need - EPS:
                 violations.append({
@@ -548,6 +593,26 @@ def gate_band_draw(mshots, sshots, limits_gates, fps):
         if not seen:
             bw = ((sshots.get(sid) or {}).get("props") or {}).get(
                 "bandWindow")
+            if not (isinstance(bw, dict)
+                    and isinstance(bw.get("reveal"), list)) \
+                    and (sshots.get(sid) or {}).get("template") \
+                    == "DocPage" \
+                    and ((sshots.get(sid) or {}).get("props")
+                         or {}).get("band"):
+                # v2.9 (harvest-7 audit-4): the silent skip —
+                # a banded DocPage whose manifest carries no
+                # band element and whose shotlist carries no
+                # bandWindow was judged by nothing at all.
+                violations.append({
+                    "shot_id": sid, "element": sid + ":band",
+                    "kind": "band_draw_missing",
+                    "detail": "the shotlist declares a "
+                              "highlight band but the manifest "
+                              "carries no band element and no "
+                              "bandWindow is recorded — the "
+                              "band's draw was never rendered "
+                              "or never recorded (skipped is "
+                              "not passed)"})
             if isinstance(bw, dict) and isinstance(bw.get("reveal"), list):
                 checked += 1
                 span = float(bw["reveal"][1]) - float(bw["reveal"][0])
@@ -604,7 +669,13 @@ def gate_count_window(mshots, sshots, limits, fps):
         if anchors:
             window = float(anchors[-1]["at"]) - float(anchors[0]["at"])
             end = float(anchors[-1]["at"])
-        elif value.get("count") and isinstance(value.get("reveal"), list):
+        elif value.get("count") is not None \
+                and value.get("count") is not False \
+                and isinstance(value.get("reveal"), list):
+            # v2.9 (harvest-7 audit-4): count == 0 is a real
+            # counter (a count that starts at zero); the old
+            # truthiness test treated it as "no counter" and
+            # the value fell through to the static-value skip.
             window = float(value["reveal"][1]) - float(value["reveal"][0])
             end = float(value["reveal"][1])
         else:
@@ -722,6 +793,29 @@ def compute(shotlist, manifest, limits):
         "count_window": gate_count_window(mshots, sshots, limits, fps),
         "first_reveal": gate_first_reveal(mshots, gates, fps),
     }
+    # Manifest parity (v2.9, harvest-7 audit-5 B-F7): the
+    # gates judge the shots the MANIFEST carries — a shotlist
+    # shot missing from the manifest silently narrowed the
+    # judged set (E8's sealed data minus E8_09 flipped
+    # plate_lead from FAIL to PASS), and an extra manifest
+    # shot is just as unaccounted. A set mismatch fails
+    # EVERY gate, in both directions, so no verdict from a
+    # mismatched pair is ever a clean pass.
+    s_ids = set(sshots)
+    m_ids = {s["shot_id"] for s in mshots}
+    if s_ids != m_ids:
+        for sid in sorted(s_ids ^ m_ids):
+            where = "shotlist" if sid in s_ids else "manifest"
+            detail = (f"shot {sid} is in the {where} but not "
+                      f"the other — the gates judge the "
+                      f"manifest's shot set, so this shot's "
+                      f"windows are unjudged (v2.9, harvest-7 "
+                      f"audit-5 B-F7)")
+            for g in result.values():
+                g["violations"].append({
+                    "shot_id": sid, "kind": "manifest_parity",
+                    "detail": detail})
+                g["status"] = "fail"
     return {"window_gates": result}
 
 

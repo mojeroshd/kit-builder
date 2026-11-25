@@ -168,6 +168,12 @@ CREDIT_DENYLIST = ("police", "sheriff", "fire department", "fire dept",
 #     Fisher class, caught in data instead of after a render.
 # ------------------------------------------------------------------
 import re as _re
+import unicodedata as _unicodedata
+
+# v2.9 (harvest-7 audit-5 D-6): the JS \s set, exactly - the
+# set layout.mjs wordCount splits on (see words()).
+_JS_WS_SPLIT = _re.compile(
+    "[\t\n\v\f\r \u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]+")
 
 STRING_DENY_PATTERNS = [
     (_re.compile(r"locked text", _re.I), "an internal production note ('locked text')"),
@@ -670,11 +676,21 @@ def words(text: str) -> int:
     # 62-char URL or a 45-char word is not "one word" of reading
     # time (F3/F28). Ordinary words (<= 12 chars) count 1, exactly
     # as before.
+    # v2.9 (harvest-7 audit-5 D-6): tokenize on the JS \s set
+    # exactly (str.split() also splits U+0085 / U+001C–U+001F,
+    # which JS does not), test letter/digit by Unicode
+    # category (\p{L}\p{N}), and price length in UTF-16 code
+    # units (JS .length) — the three points where the Python
+    # copies diverged from layout.mjs wordCount.
     total = 0
-    for tok in (text or "").replace("\ufeff", " ").split():
+    for tok in _JS_WS_SPLIT.split((text or "").replace(
+            "\ufeff", " ")):
         for part in tok.split("/"):
-            if any(c.isalnum() for c in part):
-                total += max(1, -(-len(part) // 12))
+            if any(_unicodedata.category(c)[0] in "LN"
+                   for c in part):
+                units = len(part.encode(
+                    "utf-16-le", "surrogatepass")) // 2
+                total += max(1, -(-units // 12))
     return total
 
 
