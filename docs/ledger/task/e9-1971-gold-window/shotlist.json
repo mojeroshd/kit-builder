@@ -842,21 +842,21 @@
      "lines": [
       {
        "label": "GOLD",
-       "before": 24.6,
-       "after": 11.1,
-       "beforeText": "$24.6B",
-       "afterText": "$11.1B"
+       "before": 20.6,
+       "after": 17.8,
+       "beforeText": "$20.6B",
+       "afterText": "$17.8B"
       },
       {
        "label": "DOLLAR CLAIMS",
-       "before": 6.9,
-       "after": 47.0,
-       "beforeText": "$6.9B",
-       "afterText": "$47.0B"
+       "before": 16.8,
+       "after": 21.0,
+       "beforeText": "$16.8B",
+       "afterText": "$21.0B"
       }
      ],
-     "beforeLabel": "1949",
-     "afterLabel": "1970",
+     "beforeLabel": "1958",
+     "afterLabel": "1960",
      "highlight": "DOLLAR CLAIMS",
      "reveal": [
       0.04,

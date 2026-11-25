@@ -122,3 +122,32 @@ record above. Full record: `scene-chartfix-v26-report.md`,
 including the drawn-crossing year of every representable
 two-point span (closest: 1957→1960 or 1958→1960, ≈1959.1).
 Defect 3 remains OPEN pending the coordinator's next decision.
+
+## Chart-fix addendum 2 (2026-11-25) — defect 3 FIXED (شورا round 2)
+
+شورا round 2 (same record, `runtime/repo-review/shora-20261124-e9-fixes.md`)
+decided the representable span closest to the truth: E9_12's endpoints
+are now **December 1958 → December 1960** — GOLD $20.6B → $17.8B,
+DOLLAR CLAIMS $16.8B → $21.0B (hero-chart-data.csv Decembers:
+20582/16845 → 17804/21027, same one-decimal label convention; title
+and series names unchanged). Applied data-only on v2.6: the shotlist
+and manifest diffs prove ONLY E9_12's chart props changed (pool
+byte-identical); only SampleE and the one SegB chunk containing
+E9_12 were re-rendered (every other sample window byte-identical;
+E9_12 is the only shot whose key still changed). The full checker
+set re-ran on the new artifacts — ALL PASS (check_render
+ADJUDICATED (2), exit 0, §J PASS; preflight record rewritten).
+Frame-verified at full 1920×1080: claims start BELOW gold at 1958
+($16.8B vs $20.6B, labels cleanly separated, no collision) and end
+ABOVE gold at 1960 ($21.0B vs $17.8B); the lines cross in the later
+part of the span — drawn crossing ≈1959, inside the true window's
+edge (Dec 1959–Dec 1960) and consistent with cue E9_034's "By 1961".
+New samples sha256 `50eb50a4…`. Full record:
+`scene-chartfix2-v26-report.md`.
+
+**Residual (recorded, accepted by شورا):** the chart shows the
+crossing year correctly but cannot show December 1959's
+near-equality (claims $19.4B vs gold $19.5B) — the frozen SlopeChart
+fails closed on colliding endpoint labels; the staggered-label root
+fix is queued as a tracked item in the v2.7 build scope. Defect 3 is
+FIXED with this residual.
