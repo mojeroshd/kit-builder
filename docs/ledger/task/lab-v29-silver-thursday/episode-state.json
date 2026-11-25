@@ -58,7 +58,7 @@
         "files": {
           "claim_ledger": {
             "artifact": "claim-ledger.csv",
-            "sha256": "027ba9dc5d0a76105d7422d95ece9542a9f54abafa859fcafb70d241b1754925"
+            "sha256": "dcc42da2e0aa0223a59032d75e161c3d1ac9a6e88c66dc8aeeb9587efbaeb492"
           },
           "independent_review": {
             "artifact": "review.md",
@@ -107,5 +107,5 @@
       "sha256": "ce950e314dd01a9023a39cdd074c15a0ee5d3178339adbffefde53eab9ad588c"
     }
   },
-  "state_sha256": "9c3bb084139f44e40f549a16c0a2484b9af129c3eaa6e8aa58dc3d7fc132b780"
+  "state_sha256": "586234f3e7249f0f0bf865f549e7b0cde2687a5e89be41d43b3fd4b40fed4553"
 }
