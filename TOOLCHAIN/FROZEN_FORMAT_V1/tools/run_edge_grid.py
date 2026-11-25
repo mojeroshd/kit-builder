@@ -82,7 +82,13 @@ def build_grid(work: Path):
         wpx = 1600
         hpx = max(40, round(wpx / case["asset_aspect"]))
         Image.new("RGB", (wpx, hpx), (96, 84, 70)).save(assets / fname)
-        line = f"grid case {cid} narration"
+        # v2.7 A3: a statement/quote case's cue text is the
+        # case's own on-screen text — the fidelity gate compares
+        # the two, and a grid case is a coherent mini-episode.
+        _props = shot.get("props") or {}
+        line = ((_props.get("statement") or {}).get("text")
+                or (_props.get("quote") or {}).get("text")
+                or f"grid case {cid} narration")
         dur = float(shot.get("duration_s") or 6.0)
         shot.update({"start": t, "end": t + dur,
                      "narration": {"cue_id": f"C-{cid}"},
@@ -118,9 +124,13 @@ def build_grid(work: Path):
         (d / "pool.json").write_text(json.dumps(
             {"assets": {f"A-{cid}": pool_assets[f"A-{cid}"]}},
             indent=1))
+        _p = (shot.get("props") or {})
+        _line = ((_p.get("statement") or {}).get("text")
+                 or (_p.get("quote") or {}).get("text")
+                 or f"grid case {cid} narration")
         (d / "cues.json").write_text(json.dumps({"spans": [{
             "id": f"C-{cid}", "span_start": 0.0, "span_end": dur,
-            "text": f"grid case {cid} narration"}]}, indent=1))
+            "text": _line}]}, indent=1))
     return grid, shotlist, assets
 
 

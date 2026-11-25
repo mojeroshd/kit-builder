@@ -264,13 +264,22 @@ def check_asset_binding(v, shot_id: str, tpl: str, props: dict,
     # weakest real binding (E9_27, exactly 2 shared words) sits
     # exactly at the threshold and still binds.
     shared = _content_words(line_text) & _content_words(cue_texts)
-    if len(shared) >= BINDING_MIN_SHARED_WORDS:
+    # A line with fewer content words than the threshold (the
+    # edge grid's one-word statement "GOLD.") can only ever
+    # share what it has — the threshold is the smaller of the
+    # two lines' content-word counts, capped at
+    # BINDING_MIN_SHARED_WORDS. Long lines still need the full
+    # threshold; the F27 defect shape is unchanged.
+    required = min(BINDING_MIN_SHARED_WORDS,
+                   len(_content_words(line_text)),
+                   len(_content_words(cue_texts)))
+    if len(shared) >= required:
         return
     v.add(f"{shot_id}: asset was audited for the line {line!r} but this shot's "
           f"narration is {cue_texts.strip()[:90]!r} — the pool binding and the "
           f"shotlist assignment diverge (the E1 FDR class): the two lines share "
           f"{len(shared)} content word(s) {sorted(shared)}, below the "
-          f"{BINDING_MIN_SHARED_WORDS}-word binding threshold (v2.7, "
+          f"{required}-word binding threshold (v2.7, "
           f"harvest-5 F27); rebind the asset or record props.asset_override "
           f"with the reason (asset-binding audit, root-fix build)")
 
@@ -976,6 +985,9 @@ def check_text_fidelity(v: Violations, shots, cues, extra_adj):
         span_ids = [cid for cid, c in cues.items()
                     if c["span_start"] < s["end"] + 0.05
                     and c["span_end"] > s["start"] - 0.05]
+        if any("text" not in cues[c] for c in (span_ids or cue_ids)):
+            continue  # cue texts unavailable — same convention as
+            # check_asset_binding; coverage owns the spans
         locked_text = " ".join(cues[c]["text"]
                                for c in (span_ids or cue_ids))
         locked_toks = locked_text.split()
@@ -1002,7 +1014,8 @@ def check_text_fidelity(v: Violations, shots, cues, extra_adj):
                           f"adjudication (v2.7 A3)")
 
         st = props.get("statement") or {}
-        if s.get("template") == "KineticStatement" and st.get("text"):
+        if s.get("template") == "KineticStatement" \
+                and isinstance(st.get("text"), str) and st["text"]:
             stats["statements"] += 1
             shown_toks = st["text"].split()
             found = _align_passage(shown_toks, locked_toks)
@@ -1019,7 +1032,8 @@ def check_text_fidelity(v: Violations, shots, cues, extra_adj):
                 report_diffs(shown_toks, locked_toks[j0:j0 + span],
                              groups, "statement")
         q = props.get("quote") or {}
-        if s.get("template") == "QuoteCard" and q.get("text"):
+        if s.get("template") == "QuoteCard" \
+                and isinstance(q.get("text"), str) and q["text"]:
             stats["quotes"] += 1
             shown_toks = q["text"].split()
             found = _align_passage(shown_toks, locked_toks)
