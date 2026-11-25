@@ -1,0 +1,9 @@
+{"ts": "2026-11-25T22:43:30Z", "part": 1, "take": "main", "key": "A", "status": "OK", "bytes": 5249308, "sha256": "656727f8bfa35d79f6f7d99aea0bfa755d53341a057d21f93356e2fe0ec5b613"}
+{"ts": "2026-11-25T22:44:01Z", "part": 2, "take": "main", "key": "A", "status": "OK", "bytes": 4938268, "sha256": "cee52311e9f6daad899880308144e6256f39b0837a6d1de1bbd0d6f498954e5b"}
+{"ts": "2026-11-25T22:44:38Z", "part": 3, "take": "main", "key": "A", "status": "OK", "bytes": 8487868, "sha256": "b6ccf16fbaa900620d08b85ff02abb3f2b4082b2c79a22d17de4cc22555082e1"}
+{"ts": "2026-11-25T22:45:11Z", "part": 4, "take": "main", "key": "A", "status": "OK", "bytes": 5428828, "sha256": "1b0779fd3ddd2b82d321c95ed87fac6ab844b25b9b26c3c7643b2bbc9b5ac8e6"}
+{"ts": "2026-11-25T22:45:27Z", "part": 5, "take": "main", "key": "A", "status": "OK", "bytes": 2553628, "sha256": "029d19e4da8c7f2754d299b85891f038314d45b7313a14158b19624f02522fa7"}
+{"ts": "2026-11-25T22:48:58Z", "part": 3, "take": "repair1", "key": "A", "status": "OK", "bytes": 8364028, "sha256": "b7dfa0529269d25435c6ddda94bbf5771ea9134a463e5c798a8abe9c3eabb53d"}
+{"ts": "2026-11-25T22:50:11Z", "part": 3, "take": "repair2", "key": "A", "status": "OK", "bytes": 8399068, "sha256": "ac73f364ccec9e7d7cbc175a6bcd3ad33498b095bc774ec7a2382db29c1c19e4"}
+{"ts": "2026-11-25T22:51:18Z", "part": 3, "take": "repair3", "key": "A", "status": "OK", "bytes": 8689468, "sha256": "6f4fe7479639a0f85f90ab671b5f523f522ae4980da6d2f28941472dfda1451d"}
+{"ts": "2026-11-25T22:52:16Z", "part": 3, "take": "repair4", "key": "A", "status": "OK", "bytes": 8604988, "sha256": "cd51991d1a28effc510c62b8df8dd6ba86d3b4ad0c701401a757eb756aac841d"}

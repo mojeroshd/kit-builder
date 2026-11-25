@@ -97,6 +97,192 @@
 Working files: `~/workspace/studio-work/runtime/e10/voice/`
 (spec.json, tts-journal.jsonl, candidates/, parts/, ASR reports).
 
-## Execution record
+## Execution record (2026-11-25) — STAGE NOT SEALED: one open defect (Bache, Piece 3)
 
-(appended after synthesis; see below)
+All synthesis ran on key A (project API-Gemini.txt): five main
+requests completed with zero refusals, no rotation needed, plus
+four whole-piece repairs of Piece 3 (below). No automatic retries.
+Every request carried the identical flat style; no inline tags
+anywhere. Recorder timestamps UTC; `tts-journal.jsonl` in the
+working folder carries the full log (a byte-identical copy sits in
+this packet).
+
+### Request log
+
+| # | UTC | Piece | Take | Result |
+|---|-----|-------|------|--------|
+| 1 | 22:43:30 | 1 | main | completed — ACCEPTED, 109.20 s, SHA-256 `656727f8…613` |
+| 2 | 22:44:01 | 2 | main | completed — ACCEPTED, 102.72 s, SHA-256 `cee52311…e5b` |
+| 3 | 22:44:38 | 3 | main | completed — REJECTED (proven Bache defect, see repair log), 176.67 s, SHA-256 `b6ccf16f…2e1` |
+| 4 | 22:45:11 | 4 | main | completed — ACCEPTED, 112.94 s, SHA-256 `1b0779fd…c8e6` |
+| 5 | 22:45:27 | 5 | main | completed — ACCEPTED, 53.04 s, SHA-256 `029d19e4…fa7` |
+| 6 | ~22:52 | 3 | repair1 | completed — REJECTED (same defect), 174.09 s, SHA-256 `b7dfa052…3d` |
+| 7 | ~23:02 | 3 | repair2 | completed — ACCEPTED as the provisional master take (least-bad; defect reduced, not cured — see repair log), 174.82 s, SHA-256 `ac73f364…19e4` |
+| 8 | ~23:12 | 3 | repair3 | completed — REJECTED (same defect), 180.87 s, SHA-256 `6f4fe747…5d` |
+| 9 | ~23:22 | 3 | repair4 | completed — REJECTED (uniform but wrong third vowel), 179.11 s, SHA-256 `cd51991d…41d` |
+
+Counts: `synthesis_requests` = **5** (the planned mains);
+`repair_requests` = **4** (all Piece 3, whole-piece, logged below).
+Zero splices.
+
+### Repair log [V1/V6] — Piece 3, the Bache pronunciation (OPEN)
+
+**The bar:** the founder's own stated pronunciation — Jules Bache
+told *The Literary Digest* his name was pronounced **"Baitch", a
+rhyme with "aitch"** (Funk, *What's the Name, Please?*, 1936;
+carried on the Jules Bache reference article) — i.e. /beɪtʃ/, and
+ONE consistent pronunciation across all 12 instances (Piece 2 ×1,
+Piece 3 ×11). Piece 2's main take meets it: its single instance
+measures F1 439 Hz / F2 1881 Hz, inside the voice's own /eɪ/
+reference cluster ("fail" F2 1588, "they" F2 1799).
+
+**Defect (acoustically proven, not ASR disagreement alone):**
+in Piece 3's main take, two independent Groq Whisper passes
+(full-piece and isolated clips) transcribe all 11 instances as
+"Bosch"/"Botch", and formant measurement puts every instance's
+vowel in the /ɒ/ family (F2 896–1148 Hz across two measurement
+methods) — a different word-shape from Piece 2's /beɪʃ/ and from
+the documented "Baitch". This is the "Bosh" hearing the lab's
+cold review reported.
+
+**Repairs:** Piece 3 regenerated whole four times. Outcomes,
+each verified by full-piece ASR + per-instance formants:
+repair1 — /ɒ/ again (11/11). repair2 — SPLIT: all 7 Break (P6)
+instances flipped to the /eɪ/ family (F2 1693–2057, Whisper
+"Beige"/"Baish", trajectory-confirmed) and the first Warning
+(P5) instance with them, but the remaining 3 Warning instances
+("did Bache fail", "Bache's capital", "Bache's own situation")
+stayed /ɒ/ (F2 896–1020, onset-trajectory confirmed).
+repair3 — /ɒ/ again (11/11). repair4 — uniform but a third
+vowel, /æ/ (Whisper "Bash" 11/11), still not "Baitch" and still
+inconsistent with Piece 2.
+
+**State:** five Piece 3 draws produced zero takes with all 11
+instances in the /eɪ/ family; the reading flips per region, not
+per take. Re-rolling is exhausted as a reasonable route.
+repair2 is assembled into the provisional master as the
+least-bad take (8/11 correct-family; the 3 wrong instances are
+the Warning-paragraph possessives/quote cluster). **The voice
+stage is NOT sealed**: sealing would require a V5 attestation
+this record cannot honestly give. Decision needed above this
+stage (text-side pronunciation route under a text-lock
+amendment, or a recorded acceptance of the repair2 state) —
+see the coordinator report. Everything below is complete and
+verified on the provisional master.
+
+### Doubtful loci settled WITHOUT repair (ASR-side) [L358/K22]
+
+Settled by independent clip passes, token-span/duration
+evidence, or the sibling piece passes — full detail in the
+packet's `voice-adjudications.json`:
+- P2 "buying"→"buy" and "accounts"→"account": clip passes agree
+  with the full pass, but the "buying" token span is 0.76 s (the
+  full two syllables) and "accounts sat" is an /s/+/s/ cluster
+  merger — reductions, not omissions.
+- P4 "pledged"→"pledge" (unreleased final /d/ before /s/) and
+  "conspiring to corner" (a 0.22 s reduced function-word token
+  is physically present between the content words).
+- P3 "What the brothers offered" and P5 "metal"×2: clip passes
+  hear both cleanly — full-pass artifacts.
+- Master-pass-only garbles disproven by the piece passes on the
+  exact accepted bytes: "filings in" (master: "filing since"),
+  "firm" (master: "form"), "at fifty" (master: "$50,000,000").
+- Name/initialism spellings: Engelhard→"Engelhardt",
+  Minpeco→"Mimpeko", Comex→"Comax" (once), "E.F."→"Yef"/"Jeff"
+  (initialism renderings; two sibling takes + Piece 2 render the
+  initials cleanly).
+
+### Per-piece verification (accepted takes)
+
+| Piece | Words | Duration | Pace | Strict ASR | Genuine deviations after adjudication |
+|-------|-------|----------|------|-----------|----------------------------------------|
+| 1 main | 328 | 109.20 s | 180 wpm | 97.56% | 0 |
+| 2 main | 309 | 102.72 s | 180 wpm | 78.32% | 0 |
+| 3 repair2 | 472 | 174.82 s | 162 wpm | 89.79% | 0 (except the Bache defect above) |
+| 4 main | 334 | 112.94 s | 177 wpm | 79.70% | 0 |
+| 5 main | 148 | 53.04 s | 167 wpm | 95.95% | 0 |
+
+Sentence count and order match the locked text in every piece
+(87 sentences). The strict percentages are depressed by this
+text's number density (each spoken figure collapses 4–7 locked
+tokens into one ASR token), as in E9.
+
+### Master (provisional — built on Piece 3 repair2)
+
+- Assembly: ffmpeg concat demuxer, stream copy, gap 0 (no
+  processing of any kind). The sum of the five accepted piece
+  durations equals the master duration exactly.
+- **Master:** `~/workspace/studio-work/runtime/e10/voice/narration_master.wav`
+  — WAV PCM 24 kHz mono, **552.72 s**, SHA-256
+  `f5bbd378f993049cc5174c0ac30c7600e6c474907cf16fd80dd1f598d9b30d02`.
+  Implied pace **172.7 wpm** (1,591 words).
+- **Full-master ASR adjudication [V5]:** strict token match
+  86.81% (1,376/1,585 normalized tokens); **zero genuine
+  deviations** after adjudication — all 105 listed items classify
+  as number-form (values exact), alignment-jitter pairs,
+  name/initialism spellings, tokenization merges, the
+  adjudicated reductions above, master-pass garbles disproven by
+  the piece passes, or the Bache class. **K26 [V7]: zero
+  impossible-timestamp words — no exclusions.** Report:
+  `asr-report.json` in the working folder. (The scene stage's
+  word_sync_audit runs against the shotlist when it exists; the
+  voice-stage narration↔master token audit is this diff.)
+- **Figure check BY HAND (digit-for-digit, locked text vs
+  transcript — the QC tool rounds at 6 significant digits):**
+  all eleven load-bearing figures EXACT — 195 million ounces
+  (×2), 19,350 contracts, 96.8 million (ounces; dollars per $1
+  move), $10.80 close (×2), $1.1 billion loan (and the distinct
+  other $1.1 billion), $702 million Engelhard claim, $432 million
+  owed to Engelhard, 28.5 million ounces, $134 million Minpeco
+  judgment, $44.6 million Merrill call, $429 million unrealized
+  losses. Every other figure in the text likewise exact in the
+  piece passes (123M, 340M, $721,000, $142,000, $30,000→$60,000,
+  $100M, $44M, $2.1B, $1.75B, $3.35B, $6.6B, $9.8B, 20M,
+  $2.80/$3.10, 10,000, $9, $35, $50, $5, 9M oz, 3M oz, $10M).
+- **Gemini QC (scripts/gemini_qc.py):** text pass OK — "Checked
+  43 claims. The script is fully supported by the provided
+  sources." Audio pass: first attempt HTTP 503 (provider demand,
+  key B); retry on key A completed — 33 findings, **all
+  adjudicated false** on triage: transcript-style artifacts of
+  the QC route (ounces→"oz" ×9, possessive spellings,
+  initialism tokenization "e f"→"ef" ×2) and the tool's
+  script-side number-parser artifacts (the script's "two dollars
+  eighty" parsed as num<2> num<83> num<10> against the correctly
+  heard $2.80/$3.10; "a hundred and forty-two thousand" split
+  against the correctly heard 142,000; the aggregate number/unit
+  tripwires fed by the same artifacts) — every underlying value
+  verified exact by the two Groq acquisitions and the hand check
+  above. The word-form-decimal family is annotated here as the
+  known false-positive shape per the harvest-9 F3 precedent.
+  Reports: `qc-report.json`, `qc-audio-retry.json` in the
+  working folder.
+- **Join check [V5/L359]** (`join-seam-analysis.json`): join
+  pauses 0.26 / 0.59 / 0.72 / 0.75 s against internal
+  paragraph-boundary pauses measured the same way (0.56 / 0.98 /
+  0.68 s) — natural paragraph pauses, none clipped (gap-0 stream
+  copy of complete takes), none excessive. Level steps at the
+  joins (+1.28 / −0.25 / +2.11 / −0.25 dB, 3 s windows) are
+  small. The 12-word rate step at the P1|P2 join (3.12 → 2.08
+  wps) reflects P1's brisk close against P2's measured opening
+  inside the episode's own internal variation (internal windows
+  span 2.07–3.75 wps); pace alone authorizes no regeneration
+  [V6]. No seam signature; no correction.
+
+### Attestations — NOT RECORDED (stage unsealed, see the Bache repair log)
+
+- V2 (flat style): satisfied in fact — one style string on all
+  nine requests.
+- V3 (route): satisfied in fact — kit Gemini TTS adapter,
+  Charon; Groq Whisper alignment.
+- V4 (plan bound to the Text Lock receipt before synthesis):
+  satisfied in fact — the plan above, hash re-verified at spec
+  build, committed to the packet (9cc41b8) before the first
+  synthesis call.
+- V5 (listening check + join listen-through): the checks are
+  DONE and recorded above, but the stage's acceptance bar —
+  zero genuine deviations — is not met while the Piece 3 Bache
+  defect stands. Attestation withheld.
+- V6 (repairs whole-piece only): satisfied in fact — four
+  repairs, each the whole of Piece 3, each on the acoustically
+  proven defect logged above.
+- V7 (K26): satisfied in fact — zero exclusions occurred.
