@@ -183,7 +183,7 @@ export const LIMITS = {
    "value_max_chars": 10
   }
  },
- "version": "2.4",
+ "version": "2.5",
  "gates": {
   "first_reveal_max_offset_s": 0.5,
   "count_min_window_s": 1.2,
@@ -204,6 +204,7 @@ export const LIMITS = {
   "photo_min_scale_travel": 0.1,
   "highlight_min_warmth_delta": 6.0,
   "blackscreen_mean_max": 26.0,
+  "text_completeness_min_span_frac": 0.88,
   "blackscreen_std_max": 14.0,
   "word_sync_early_tolerance_s": 0.05,
   "word_sync_late_tolerance_s": 0.2,

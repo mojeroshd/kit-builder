@@ -2142,3 +2142,88 @@ Under v2.4 exactly one golden moves: G-NumberCard 0.816%
 G-DocPage-pull-out, G-DocPage-pan-h, G-DocPage-pan-v,
 G-DocPage-pan-zoom (22 registry files; goldens.json
 kit_commit records the v2.4 bump commit).
+
+## Library v2.5 — the E9 escape fix build (2026-11-24)
+
+Two defects escaped v2.4 into Episode 9's scene build and
+blocked its scene_sample seal; شورا (2026-11-24,
+runtime/repo-review/shora-20261124-v25-fix.md) decided one
+consolidated fix build, separate commits per defect. Library
+version 2.4 → 2.5 (`src/limits.json`). E9 ships UNCOUNTED on
+v2.5; the stability count restarts at E10 (see the v2.5
+stability record). The library-facing changes:
+
+- **Word-sync auditor pairing (BLOCK-1).** The auditor
+  false-failed 94 pairings across E9's words-mode shots with
+  zero true violations. One expansion is now shared by both
+  sides: display digit tokens pair with their spoken forms
+  ("1944", "$42.22"); glued multi-word ASR atoms are split on
+  whitespace with the span divided evenly (the episode build's
+  own split rule) before pairing; spelling variants pair ONLY
+  through the episode's voice-stage adjudication record
+  (`--adjudications`, hash-bound into the preflight record) —
+  an unrecorded variant still fails. The CLI now accepts the
+  list-shaped ASR files E7/E8/E9 actually carry (v2.4 crashed
+  on them). Proof: E9's original shotlist audits PASS with the
+  record (444 words, 0 violations) and fails with exactly the
+  4 variant violations without it; back-tests on E1/E6/E7/E8
+  records are unchanged (known-bad E6 -02 still caught,
+  byte-identical). Negative suite:
+  tools/word_sync_negative_tests.py (14).
+- **Text measurement root fix (BLOCK-2).** Layout measured
+  the normal EB Garamond face with the ITALIC cut's metrics
+  and no slack; the browser's wider normal face wrapped each
+  affected label's last word onto a clipped second line
+  (E9_16 "the Fed's gold count", E9_46 "London gold"). The
+  EXACT production font files (@fontsource 5.3.0 woff2 subsets
+  the hosts import) are vendored under `assets/fonts/` and
+  pinned by SHA-256 in `src/fonts.json`;
+  tools/measure_fonts.py measures those files (hash-verified
+  before measuring, subset conflicts refuse) — with the new
+  metrics the two labels measure at exactly their browser
+  widths (300.5 / 190.8 px). The 1.05 width_safety_factor is
+  now a true margin over correct metrics. fitGuard checks
+  every element against its OWN glyphs (the probe is the
+  element's text), never caches a failed measurement, and its
+  throw deadband is 0.5 px. Single-line TextEl renders
+  white-space: nowrap — a one-line label can overflow
+  visibly, never wrap-clip silently. Calibration honesty:
+  fitText's deadband absorbs a ~1% overflow at label sizes
+  (the v2.4 deficit was 1.1%), so fitGuard is the gross-error
+  backstop; the small-overflow class is prevented by the
+  correct metrics, made harmless by nowrap, and detected by
+  section J below.
+- **check_render section J — single-line text completeness.**
+  For every sampled single-line text element (statements
+  excluded), a frame inside the element's final hold is
+  cropped to its box and the rendered ink span is compared
+  with the width the text's ink should occupy — the measured
+  width minus the end glyphs' side bearings from the same
+  vendored fonts (measure_fonts now also bakes glyph ink
+  bounds; a wide-bearing string like Playfair "11" is judged
+  by its ink, not its advance). FAIL below
+  gates.text_completeness_min_span_frac (0.88), check id
+  J:<shot>:text_completeness. On E9's original v2.4 renders
+  it fails on exactly E9_16 and E9_46 and nothing else.
+  Suites: tools/text_fit_negative_tests.py (5),
+  tools/text_completeness_negative_tests.py (3).
+
+Goldens: all 22 re-rendered in the 06_FROZEN_PILOT host
+(front-projects/e6-wildcat) — the venue first re-proved:
+the v2.4 library reproduces the v2.4 registry BYTE-identical
+(22/22) there. Under v2.5, twenty goldens move, every one a
+designed change (garamond400 text re-measured with the true
+font; boxes and plates follow): G-AreaCompare 1.100%,
+G-MoneyFlow 0.856%, G-WaterfallChart 0.565%, G-NumberCard
+0.155%, G-TimeBreakdown 0.138%, G-ShareDonut 0.087%,
+G-SlopeChart 0.069%, G-UnitGrid 0.025%, G-DocPage 0.015%,
+G-DocPage-pan-zoom 0.015%, G-DocPage-pan-v 0.014%,
+G-KineticStatement 0.014%, G-PhotoFull 0.015%,
+G-DocPage-pan-h 0.012%, G-BarChart 0.004%, G-LineChart
+0.004%, G-TimelineChart 0.004%, G-MapShot 0.003%,
+G-PhotoCard 0.003%, and G-DocPage-pull-out byte-moved at
+0.000% of pixels (max delta 3 — caption AA edges). The two
+controls are BYTE-IDENTICAL: G-EndCard and G-QuoteCard,
+whose faces (Playfair, EB Garamond italic/700) were already
+measured from their true files — the signature that the
+change touches only what the defect touched.
