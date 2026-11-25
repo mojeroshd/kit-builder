@@ -778,12 +778,22 @@ def _waiver_errors(stage, rule, item, entry, record_path=None):
     """A 'waived' attestation stands only on a matching register row.
 
     The row must cover the same rule, be unexpired on the entry's
-    own date, and — when the gate knows the record's path and the
-    real register is in use — name THIS record (and this stage,
-    where the row is stage-scoped). A waiver borrowed from another
+    own date, and name THIS record (and this stage, where the
+    row is stage-scoped). A waiver borrowed from another
     episode's row does not stand (audit 2026-11-22, finding 5).
-    Fixture registers (REGISTER_ENV override, used by the test
-    suite) describe fixture records and skip the path match.
+
+    Scoping depends ONLY on the register row, the record path
+    and the stage — never on environment state (v2.6, red-team
+    C4): before v2.6 the whole scoping block was guarded by
+    ``not os.environ.get(REGISTER_ENV)``, so merely having the
+    override set — even pointing at the REAL register —
+    dissolved every row's record and stage scope, and a caller
+    without a record path skipped scoping too. The override
+    still selects WHICH register file is read (the test suite's
+    fixture registers name their fixture records by their true
+    relative paths, so scoping runs identically there); it no
+    longer decides WHETHER scoping runs. A waiver claim checked
+    without a record path fails closed.
     """
     wid = item.get('waiver')
     if not isinstance(wid, str) or not wid.strip():
@@ -805,7 +815,14 @@ def _waiver_errors(stage, rule, item, entry, record_path=None):
         out.append("stage '" + stage + "' attestation " + rule + ' claims waiver ' +
                    wid + ', which covers rule ' + str(row.get('rule')) +
                    ', not ' + rule)
-    if record_path is not None and not os.environ.get(REGISTER_ENV):
+    if record_path is None:
+        out.append(
+            "stage '" + stage + "' attestation " + rule + ' claims waiver ' +
+            wid + ' but the check was invoked without the record\'s '
+            'path, so the waiver\'s record and stage scoping cannot '
+            'be established — a waiver claim without a record path '
+            'fails closed (v2.6, red-team C4)')
+    else:
         relpath = _record_relpath(record_path)
         row_path = str(row.get('path') or '')
         scoped = re.match(r'^(.*?)\s*\((\w+) stage only\)\s*$', row_path)
@@ -1348,10 +1365,12 @@ def _d15_waiver_errors(entry, record_path=None):
     validates it (_waiver_errors): the row covers rule D15, is
     unexpired on the entry's applicability date, carries a named
     human owner (the register's structural validation refuses
-    an ownerless row), and — on the real register, when the
-    gate knows the record's path — names THIS episode's state
-    record, scoped to the scene_sample stage where the row is
-    stage-scoped. The entry may name its row in ``d15_waiver``
+    an ownerless row), and names THIS episode's state record,
+    scoped to the scene_sample stage where the row is
+    stage-scoped (scoping never depends on environment state,
+    and a check invoked without the record's path fails the
+    claim closed — v2.6, red-team C4). The entry may name its
+    row in ``d15_waiver``
     (or ``asset_mix_waiver``); otherwise any D15 row in the
     register is tried — an era-bound story's waiver is a
     register fact, not an attestation.
@@ -1434,7 +1453,11 @@ def stage_rule_errors(record, stage, entry=None, base=None,
     not a rule violation, and also returns []. ``base`` (the
     record's directory) and ``record_path`` let the cold-review
     receipt and the waiver path match run against the real
-    files; direct callers without them skip those two checks.
+    files. A direct caller without ``record_path`` skips the
+    cold-review receipt's file resolution, but a WAIVER claim
+    checked without the record's path fails closed — scoping
+    is part of the claim, not an optional extra (v2.6,
+    red-team C4).
     """
     if not rules_bound(record):
         # Hard legacy definition (owner decision, 2026-11-22):

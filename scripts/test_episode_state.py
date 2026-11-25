@@ -413,10 +413,15 @@ class Waivers(EpisodeStateFixture):
         self._old_env = os.environ.get(E.REGISTER_ENV)
         os.environ[E.REGISTER_ENV] = str(self.register)
         self.addCleanup(self._restore_env)
+        # v2.6 (red-team C4): waiver scoping no longer skips
+        # fixture registers, so fixture rows must name the
+        # fixture record by its true register-relative path —
+        # the same computation the gate itself performs.
+        self.record_rel = self.state.resolve().relative_to(
+            self.register.resolve().parents[1]).as_posix()
         self.write_register([
             register_row('W-OK'),
-            register_row('W-OLD', path='fixture old record',
-                         expires='2026-11-01'),
+            register_row('W-OLD', expires='2026-11-01'),
             register_row('W-WRONGRULE', rule='X3'),
         ])
 
@@ -428,6 +433,7 @@ class Waivers(EpisodeStateFixture):
 
     def write_register(self, rows):
         import json
+        rows = [dict(r, path=self.record_rel) for r in rows]
         self.register.write_text(
             json.dumps({'version': 1, 'exceptions': rows}),
             encoding='utf-8')
@@ -541,7 +547,14 @@ class RealRecordsUnchanged(EpisodeStateFixture):
         state = (ROOT / 'docs/ledger/task/e1-1929/episode-state.json')
         record = E.load(state)
         self.assertEqual(record.get('stage_rules'), E.RULES_MARKER)
-        self.assertEqual(E.stage_rule_errors(record, 'text_lock'), [])
+        # v2.6 fixture adjustment (red-team C4): waiver claims
+        # fail closed without a record path, so the baseline is
+        # read through the production-shaped call — the record's
+        # own path passed, as every verify flow passes it. E1's
+        # W1 citation stands on its own row exactly as before.
+        self.assertEqual(
+            E.stage_rule_errors(record, 'text_lock',
+                                record_path=state), [])
         for transition in ('text_lock', 'voice', 'full_render'):
             self.assertEqual(E.verify_previous(state, transition),
                              E.PREVIOUS[transition])
@@ -558,9 +571,14 @@ class RealRecordsUnchanged(EpisodeStateFixture):
         state = (ROOT / 'docs/ledger/task/e6-wildcat/episode-state.json')
         record = E.load(state)
         self.assertEqual(record.get('stage_rules'), E.RULES_MARKER)
+        # v2.6 fixture adjustment (red-team C4): as in the E1
+        # baseline above — the record's own path is passed, and
+        # E6's W3 citation stands on its own row as before.
         for stage in E.STAGES:
-            self.assertEqual(E.stage_rule_errors(record, stage), [],
-                             stage)
+            self.assertEqual(
+                E.stage_rule_errors(record, stage,
+                                    record_path=state), [],
+                stage)
         for transition in ('text_lock', 'voice', 'scene_sample'):
             self.assertEqual(E.verify_previous(state, transition),
                              E.PREVIOUS[transition])
@@ -944,6 +962,56 @@ class AuditFixes(EpisodeStateFixture):
         # W1 is E1's own row: on E1's path the waiver stands.
         self.assertEqual(
             E.stage_rule_errors(record, 'text_lock', record_path=e1), [])
+
+    def test_waiver_scoping_survives_the_register_env_override(self):
+        # v2.6 (red-team C4): with EPISODE_STATE_EXCEPTIONS_REGISTER
+        # set — even pointing at the REAL register — waiver
+        # scoping used to vanish entirely: W1 (E1's row, text_lock
+        # stage only) validated for any record at any stage.
+        # Scoping must be identical with and without the override.
+        entry = {'artifact': 'narration.md', 'sha256': 'x' * 64,
+                 'date': '2026-11-20', 'recorded_by': 'test',
+                 'attestations': attest(
+                     'text_lock',
+                     X2={'status': 'waived', 'waiver': 'W1'})}
+        record = {'schema': E.SCHEMA, 'episode': 'fixture',
+                  'stage_rules': E.RULES_MARKER,
+                  'stages': {'text_lock': entry}}
+        e1 = ROOT / 'docs/ledger/task/e1-1929/episode-state.json'
+        e9 = (ROOT / 'docs/ledger/task/e9-1971-gold-window'
+              / 'episode-state.json')
+        real_register = ROOT / 'docs/exceptions-register.json'
+        old = os.environ.get(E.REGISTER_ENV)
+        os.environ[E.REGISTER_ENV] = str(real_register)
+        try:
+            # (1) e9 citing W1 at text_lock -> BLOCKED (wrong record)
+            errors = E.stage_rule_errors(record, 'text_lock',
+                                         record_path=e9)
+            self.assertTrue(any('not this record' in e
+                                for e in errors), errors)
+            # (2) W1 claimed at final_package -> BLOCKED (stage
+            # scope), judged at the waiver check itself.
+            errs = E._waiver_errors(
+                'final_package', 'X2', {'waiver': 'W1'},
+                {'date': '2026-11-20'}, record_path=e1)
+            self.assertTrue(any('scoped to the text_lock stage only'
+                                in e for e in errs), errs)
+            # (3) the legitimate citation is unchanged: E1's own
+            # record, text_lock, W1 stands — override or not.
+            self.assertEqual(
+                E.stage_rule_errors(record, 'text_lock',
+                                    record_path=e1), [])
+            # (4) no record path -> the claim fails closed.
+            errs = E._waiver_errors(
+                'text_lock', 'X2', {'waiver': 'W1'},
+                {'date': '2026-11-20'}, record_path=None)
+            self.assertTrue(any('fails closed' in e for e in errs),
+                            errs)
+        finally:
+            if old is None:
+                os.environ.pop(E.REGISTER_ENV, None)
+            else:
+                os.environ[E.REGISTER_ENV] = old
 
     def test_na_forbidden_for_numeric_rules_from_binding_date(self):
         base_entry = {'artifact': 'sample.mp4', 'sha256': 'x' * 64,
@@ -1395,6 +1463,13 @@ class D15Machine(EpisodeStateFixture):
         self._old_env = os.environ.get(E.REGISTER_ENV)
         os.environ[E.REGISTER_ENV] = str(self.register)
         self.addCleanup(self._restore_env)
+        # v2.6 (red-team C4): waiver scoping no longer skips
+        # fixture registers or pathless checks, so the fixture
+        # rows name the fixture record by its true
+        # register-relative path and errors() passes the record
+        # path, exactly as the production verify flow does.
+        self.record_rel = self.state.resolve().relative_to(
+            self.register.resolve().parents[1]).as_posix()
         self.write_register([register_row('W-OTHER')])
 
     def _restore_env(self):
@@ -1405,6 +1480,7 @@ class D15Machine(EpisodeStateFixture):
 
     def write_register(self, rows):
         import json
+        rows = [dict(r, path=self.record_rel) for r in rows]
         self.register.write_text(
             json.dumps({'version': 1, 'exceptions': rows}),
             encoding='utf-8')
@@ -1468,7 +1544,8 @@ class D15Machine(EpisodeStateFixture):
         record = {'schema': E.SCHEMA, 'episode': 'fixture',
                   'stage_rules': E.RULES_MARKER, 'stages': {}}
         return E.stage_rule_errors(record, 'scene_sample', entry,
-                                   base=self.dir)
+                                   base=self.dir,
+                                   record_path=self.state)
 
     def test_governed_flat_41_without_waiver_fails(self):
         e = self.entry(preflight=self.write_preflight(41.0))
