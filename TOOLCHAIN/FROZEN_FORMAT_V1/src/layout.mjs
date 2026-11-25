@@ -888,13 +888,48 @@ function buildDualLineChart(shot, ctx, plot, L) {
     nl.y = round2(y);
   }
   // Name-vs-name stagger: the two end names must not overlap.
+  // v2.9 (item 22; harvest-7 audit-3 #11): the v2.7 stagger
+  // moved the lower name down (or the upper up) WITHOUT
+  // re-checking the callouts — when both series end at the
+  // same value, a name landed exactly on the other series'
+  // final callout (53.88 px overlap, reproduced). The stagger
+  // is now a joint candidate search: each name's x is fixed,
+  // so every position that can be clear is its current spot,
+  // a plot edge, or flush against an obstacle's or the
+  // sibling's edge; the feasible pair with the least total
+  // movement wins, and no feasible pair fails closed like
+  // every other unplaceable name.
   if (Math.abs(nameLabels[0].y - nameLabels[1].y) < valueH + 4) {
-    const upper = nameLabels[0].y <= nameLabels[1].y ? nameLabels[0] : nameLabels[1];
-    const lower = upper === nameLabels[0] ? nameLabels[1] : nameLabels[0];
-    lower.y = round2(Math.min(plot.y + plot.h - valueH, upper.y + valueH + 4));
-    if (lower.y - upper.y < valueH + 4) {
-      upper.y = round2(Math.max(plot.y, lower.y - valueH - 4));
+    const [n0, n1] = nameLabels;
+    const clearOf = (nl, y) => !placed.some((q) => nl.x < q.x + q.w + 4 && q.x < nl.x + nl.w + 4
+      && y < q.y + valueH + 4 && q.y < y + valueH + 4);
+    const pairClear = (ya, yb) => !(n0.x < n1.x + n1.w + 4 && n1.x < n0.x + n0.w + 4
+      && ya < yb + valueH + 4 && yb < ya + valueH + 4);
+    const candsFor = (nl, sib) => {
+      const set = new Set([nl.y, plot.y, plot.y + plot.h - valueH,
+                           sib.y + valueH + 4, sib.y - valueH - 4]);
+      for (const q of placed) {
+        if (nl.x < q.x + q.w + 4 && q.x < nl.x + nl.w + 4) {
+          set.add(q.y + valueH + 4);
+          set.add(q.y - valueH - 4);
+        }
+      }
+      return [...set].map((c) => round2(Math.max(plot.y, Math.min(plot.y + plot.h - valueH, c))));
+    };
+    let best = null;
+    for (const ya of candsFor(n0, n1)) {
+      if (!clearOf(n0, ya)) continue;
+      for (const yb of candsFor(n1, n0)) {
+        if (!clearOf(n1, yb) || !pairClear(ya, yb)) continue;
+        const cost = Math.abs(ya - n0.y) + Math.abs(yb - n1.y);
+        if (!best || cost < best.cost) best = { ya, yb, cost };
+      }
     }
+    if (!best) {
+      throw new LimitError(`${shot.shot_id}: DualLineChart series names cannot be staggered clear of each other and the callouts`);
+    }
+    n0.y = best.ya;
+    n1.y = best.yb;
   }
   return { series: outSeries, labels, callouts };
 }
