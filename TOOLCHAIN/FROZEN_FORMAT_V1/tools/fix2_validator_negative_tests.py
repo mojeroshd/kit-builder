@@ -87,22 +87,54 @@ def fixture(name):
     return d / "s.json", d / "p.json", d / "c.json"
 
 
+def with_provenance(pool_path, tmp):
+    """A temp copy of a fixture pool whose A1 text_block
+    records the true source hash of the bound asset.
+
+    v2.10 (harvest-8 M1): the auditors' bundle pools carry
+    bare-geometry blocks with no source_sha256; under the
+    A4 rule such a run is INCOMPLETE (provenance not
+    verified), never the v2.9 silent PASS these cases were
+    written against. The cases below pin GEOMETRY (crop
+    space, legacy margins), so the block is given its honest
+    provenance and nothing else changes — the validator is
+    not weakened to accommodate the fixture (the L418
+    pattern)."""
+    import hashlib
+    pool = json.loads(Path(pool_path).read_text())
+    pool["assets"]["A1"]["text_block"]["source_sha256"] = \
+        hashlib.sha256((ASSETS / "doc.png").read_bytes()).hexdigest()
+    out = Path(tmp) / "p.json"
+    out.write_text(json.dumps(pool))
+    return out
+
+
 ASSETS = FIX / "assets"
 
 # --- item 1: band-fit coordinate space (B-F3) ----------------
-rc, out = run_validate(*fixture("f3a_crop_correct_band"), ASSETS)
-expect("fix2 B-F3 f3a: correct crop-space band passes",
-       rc == 0, out[:300])
+with tempfile.TemporaryDirectory() as td:
+    s_p, p_p, c_p = fixture("f3a_crop_correct_band")
+    rc, out = run_validate(s_p, with_provenance(p_p, td), c_p,
+                           ASSETS)
+    expect("fix2 B-F3 f3a: correct crop-space band passes",
+           rc == 0, out[:300])
 rc, out = run_validate(*fixture("f3b_crop_fullimage_band"), ASSETS)
 expect("fix2 B-F3 f3b: full-image band on cropped page fails",
        rc == 1 and "band fit" in out, out[:300])
-rc, out = run_validate(*fixture("d_ok"), ASSETS)
-expect("fix2 B-F3 d_ok control still passes", rc == 0, out[:300])
+with tempfile.TemporaryDirectory() as td:
+    s_p, p_p, c_p = fixture("d_ok")
+    rc, out = run_validate(s_p, with_provenance(p_p, td), c_p,
+                           ASSETS)
+    expect("fix2 B-F3 d_ok control still passes", rc == 0,
+           out[:300])
 
 # --- item 8: margin in line units (B-F1) ---------------------
-rc, out = run_validate(*fixture("f1_slice_lines"), ASSETS)
-expect("fix2 B-F1 f1 legacy pool (no line data) unchanged",
-       rc == 0, out[:300])
+with tempfile.TemporaryDirectory() as td:
+    s_p, p_p, c_p = fixture("f1_slice_lines")
+    rc, out = run_validate(s_p, with_provenance(p_p, td), c_p,
+                           ASSETS)
+    expect("fix2 B-F1 f1 legacy pool (no line data) unchanged",
+           rc == 0, out[:300])
 measured = mtb.measure(ASSETS / "doc.png")
 with tempfile.TemporaryDirectory() as td:
     td = Path(td)

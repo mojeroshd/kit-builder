@@ -44,11 +44,25 @@ region is given, ink touching the region's edge is reported
 as "region_edge_ink" with a CLI warning — the region may be
 slicing text (audit-5 B-F4).
 
+v2.10 (lab fix round): an aligned word-space channel can
+split one column into two segments and the continuation
+segment loses the dominant-mass contest, truncating the
+block mid-line (F-MEASURE-1: x1=0.5799 against ink to
+0.7941); a neighbouring segment now rejoins the block when
+the gap is narrower than a plausible gutter and at least
+half the block's lines continue into it, recorded as
+"extent_corrected". And a block whose own edge runs into
+the region edge where ink continues is marked "partial"
+with the sliced edges (F-MEASURE-2) — the validator refuses
+partial blocks, so a sliced measurement can no longer bind
+bands as if it were whole.
+
 Usage: measure_text_block.py IMAGE.png [--region X0,Y0,X1,Y1]
 Prints the JSON text_block on stdout.
 """
 from __future__ import annotations
 
+import bisect
 import hashlib
 import json
 import statistics
@@ -66,7 +80,9 @@ FRAME = 0.0075       # ignored outer frame (scan borders)
 BORDER_FRAC = 0.80   # a row/col >= 80% ink at an edge = border
 BORDER_CAP = 0.06    # border strips excluded up to 6% per side
 WIDOW_PITCHES = 1.6  # a dropped line this close rejoins (v2.9)
-TOOL_ID = "measure_text_block/2.9"
+CHANNEL_MERGE_FRAC = 0.025  # widest blank gap that is still a
+# word-space channel inside one column, not a gutter (v2.10)
+TOOL_ID = "measure_text_block/2.10"
 
 
 def _segments(flags, gap):
@@ -178,7 +194,8 @@ def measure(path, region=None):
     y1 = max(b for _, b in row_segs)
     n_rows = y1 - y0 + 1
     col_flags = [col_ink[x] / n_rows >= COL_FLOOR for x in range(w)]
-    col_segs = [(a, b) for a, b in _segments(col_flags, int(w * GAP_FRAC))
+    all_col_segs = _segments(col_flags, int(w * GAP_FRAC))
+    col_segs = [(a, b) for a, b in all_col_segs
                 if sum(col_ink[a:b + 1]) >= MASS_FLOOR * total]
     if not col_segs:
         raise ValueError("no dominant text columns found")
@@ -224,6 +241,58 @@ def measure(path, region=None):
             [b - a for a, b in zip(starts, starts[1:])])
     else:
         pitch_px = (y1 - y0 + 1) / lines
+    # Same-column merge (v2.10, lab F-MEASURE-1): column
+    # segmentation can split ONE column at an aligned
+    # word-space channel — a narrow blank stripe where the
+    # lines' spaces happen to line up. The continuation
+    # segment then loses the dominant-mass contest and the
+    # block silently ends mid-line: on the SEC report's p.5
+    # footnote this tool returned x1=0.5799 against per-line
+    # ink to 0.7941, and on p.118 item 2, x1=0.6697 against
+    # ink to 0.7648 (both reproduced in the fix round). A
+    # neighbouring segment rejoins the block when BOTH hold:
+    # the gap is narrower than any plausible gutter
+    # (CHANNEL_MERGE_FRAC of the width — wider than the
+    # segment join, far narrower than a text gutter), and at
+    # least half of the block's own fine lines carry ink in
+    # it (the same lines continuing, not another column's
+    # text). The merge is recorded as extent_corrected; a
+    # genuine two-column page keeps the documented
+    # dominant-column behaviour.
+    _pre_merge = (x0, x1)
+    _line_cols = [[0] * w for _ in fine]
+    _starts = [a for a, _ in fine]
+    for (ix, iy) in ink:
+        _li = bisect.bisect_right(_starts, iy - y0) - 1
+        if 0 <= _li < len(fine) and iy - y0 <= fine[_li][1]:
+            _line_cols[_li][ix] += 1
+
+    def _lines_continue(a, b):
+        if not fine:
+            return False
+        hits = sum(1 for lc in _line_cols if any(lc[a:b + 1]))
+        return hits * 2 >= len(fine)
+
+    _changed = True
+    while _changed:
+        _changed = False
+        for (a, b) in all_col_segs:
+            if a >= x0 and b <= x1:
+                continue
+            gap = (a - x1) if a > x1 else (x0 - b)
+            if gap > int(w * CHANNEL_MERGE_FRAC):
+                continue
+            if not _lines_continue(a, b):
+                continue
+            x0, x1 = min(x0, a), max(x1, b)
+            _changed = True
+    extent_corrected = None
+    if (x0, x1) != _pre_merge:
+        extent_corrected = {
+            "from": [round((ox + _pre_merge[0]) / full_w, 4),
+                     round((ox + _pre_merge[1] + 1) / full_w, 4)],
+            "to": [round((ox + x0) / full_w, 4),
+                   round((ox + x1 + 1) / full_w, 4)]}
     out = {"x0": round((ox + x0) / full_w, 4),
            "y0": round((oy + y0) / full_h, 4),
            "x1": round((ox + x1 + 1) / full_w, 4),
@@ -234,6 +303,8 @@ def measure(path, region=None):
            "source_sha256": source_sha256,
            "region": list(region) if region else None,
            "tool": TOOL_ID}
+    if extent_corrected is not None:
+        out["extent_corrected"] = extent_corrected
     if region:
         edges = []
         band = 3
@@ -251,6 +322,30 @@ def measure(path, region=None):
             edges.append("right")
         if edges:
             out["region_edge_ink"] = edges
+            # Partial verdict (v2.10, lab F-MEASURE-2): ink at
+            # a region edge is a warning; the block is PARTIAL
+            # when its OWN edge runs into that region edge —
+            # the region sliced text the block covers, so the
+            # block's edge is the region's, not the text's,
+            # and the block must not bind bands (the validator
+            # refuses it). Ink at an edge the block does not
+            # reach is other text and leaves the block whole.
+            sliced = []
+            if "left" in edges \
+                    and out["x0"] <= region[0] + 0.005:
+                sliced.append("left")
+            if "right" in edges \
+                    and out["x1"] >= region[2] - 0.005:
+                sliced.append("right")
+            if "top" in edges \
+                    and out["y0"] <= region[1] + 0.005:
+                sliced.append("top")
+            if "bottom" in edges \
+                    and out["y1"] >= region[3] - 0.005:
+                sliced.append("bottom")
+            if sliced:
+                out["partial"] = True
+                out["partial_edges"] = sliced
     return out
 
 
@@ -265,4 +360,11 @@ if __name__ == "__main__":
               f"({', '.join(block['region_edge_ink'])}) — the "
               f"region may be slicing text (audit-5 B-F4)",
               file=sys.stderr)
+    if block.get("partial"):
+        print(f"WARNING: the measured block is PARTIAL — "
+              f"the region slices its text on the "
+              f"{', '.join(block['partial_edges'])} edge(s); "
+              f"the block must not bind bands — re-measure "
+              f"with a region that does not cut text "
+              f"(v2.10, lab F-MEASURE-2)", file=sys.stderr)
     print(json.dumps(block))

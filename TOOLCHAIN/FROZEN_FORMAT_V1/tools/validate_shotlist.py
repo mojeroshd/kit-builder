@@ -775,9 +775,18 @@ def check_value_text_binding(v, shot_id, props):
 class Violations:
     def __init__(self):
         self.items = []
+        # v2.10 (harvest-8 M1): checks that could not run at
+        # all. An incomplete is NOT a violation — the data may
+        # be fine — but a run with incompletes is not a PASS:
+        # it exits non-zero and says so under its own heading,
+        # so a skipped check can never again read as a pass.
+        self.incomplete = []
 
     def add(self, msg):
         self.items.append(msg)
+
+    def add_incomplete(self, msg):
+        self.incomplete.append(msg)
 
     def __bool__(self):
         return bool(self.items)
@@ -1290,6 +1299,31 @@ def _block_has_ink(path, tb):
         return None
 
 
+def _block_sliced_edges(tb):
+    """Region edges where the block itself runs into the
+    region boundary while ink continues past it (v2.10, lab
+    F-MEASURE-2) — re-derived from the block's recorded
+    region + region_edge_ink, so a block measured before the
+    measurer recorded "partial" is judged by the same rule.
+    Ink at a region edge the block does not reach belongs to
+    other text, not to a slice of this block."""
+    edges = tb.get("region_edge_ink") or []
+    region = tb.get("region")
+    if not edges or not region or len(region) != 4:
+        return []
+    rx0, ry0, rx1, ry1 = region
+    out = []
+    if "left" in edges and tb["x0"] <= rx0 + 0.005:
+        out.append("left")
+    if "right" in edges and tb["x1"] >= rx1 - 0.005:
+        out.append("right")
+    if "top" in edges and tb["y0"] <= ry0 + 0.005:
+        out.append("top")
+    if "bottom" in edges and tb["y1"] >= ry1 - 0.005:
+        out.append("bottom")
+    return out
+
+
 def check_band_fit(v: Violations, shot_id: str, band: dict,
                    entry, limits: dict, crop=None,
                    assets_dir=None):
@@ -1338,6 +1372,22 @@ def check_band_fit(v: Violations, shot_id: str, band: dict,
         v.add(f"{shot_id}: pool text_block is malformed {tb!r} "
               f"(v2.7 D4 band fit)")
         return
+    # A partial block is not a measurement (v2.10, lab
+    # F-MEASURE-2): the measurer's region sliced text the
+    # block covers, so at least one edge is the region's edge,
+    # not the text's. Refused whether the measurer recorded
+    # "partial" itself (2.10+) or the slice re-derives from a
+    # pre-2.10 block's recorded region + region_edge_ink.
+    sliced = _block_sliced_edges(tb)
+    if tb.get("partial") or sliced:
+        v.add(f"{shot_id}: pool text_block is partial — it "
+              f"was measured with a region that slices its "
+              f"text (edge(s): "
+              f"{', '.join(tb.get('partial_edges') or sliced)}), "
+              f"so its edges are the region's, not the text's; "
+              f"re-measure with a region that does not cut "
+              f"text (v2.10, lab F-MEASURE-2)")
+        return
     eff = band
     if crop:
         cw = crop["x1"] - crop["x0"]
@@ -1355,6 +1405,14 @@ def check_band_fit(v: Violations, shot_id: str, band: dict,
     if isinstance(lpx, (int, float)) \
             and not isinstance(lpx, bool) and lpx > 0:
         mx = min(m, 0.5 * lpx)
+    # Provenance + content (v2.9 item 7). v2.10 (harvest-8
+    # M1): every way this verification can fail to RUN is now
+    # recorded as an INCOMPLETE — at v2.9 a missing
+    # --assets-dir or a block with no recorded source hash
+    # skipped the checks silently and the run still reported
+    # PASS. An incomplete is not a violation (the data may be
+    # fine) but the run is not a pass either; see the
+    # validator's outcome block.
     if assets_dir and (entry or {}).get("file"):
         fpath = Path(assets_dir) / entry["file"]
         want = tb.get("source_sha256")
@@ -1365,13 +1423,27 @@ def check_band_fit(v: Violations, shot_id: str, band: dict,
                     fpath.read_bytes()).hexdigest()
             except OSError:
                 got = None
-            if got is not None and got != want:
+            if got is None:
+                v.add_incomplete(
+                    f"{shot_id}: text_block provenance could "
+                    f"not be verified — the asset file "
+                    f"{entry['file']} could not be read to "
+                    f"compare against the block's recorded "
+                    f"source hash (v2.10, harvest-8 M1)")
+            elif got != want:
                 v.add(f"{shot_id}: text_block provenance — "
                       f"the block's recorded measurement "
                       f"source hash does not match the bound "
                       f"asset file, so the block was not "
                       f"measured from this asset (v2.9, "
                       f"harvest-7 audit-5 B-F2)")
+        else:
+            v.add_incomplete(
+                f"{shot_id}: text_block provenance NOT "
+                f"VERIFIED — the block records no "
+                f"source_sha256, so there is nothing to check "
+                f"the bound asset against (v2.10, "
+                f"harvest-8 M1)")
         has_ink = _block_has_ink(fpath, tb)
         if has_ink is False:
             v.add(f"{shot_id}: band fit — the pool text_block "
@@ -1379,6 +1451,17 @@ def check_band_fit(v: Violations, shot_id: str, band: dict,
                   f"a measurement of the page's text (the "
                   f"copy-the-band shape; v2.9, harvest-7 "
                   f"audit-5 B-F2)")
+        elif has_ink is None:
+            v.add_incomplete(
+                f"{shot_id}: text_block ink coverage could "
+                f"not be read from the asset file "
+                f"{entry['file']} (v2.10, harvest-8 M1)")
+    else:
+        v.add_incomplete(
+            f"{shot_id}: text_block provenance NOT VERIFIED — "
+            f"no --assets-dir (or no pool file for the asset), "
+            f"so the block's source hash and ink coverage "
+            f"were not checked (v2.10, harvest-8 M1)")
     sides = [
         ("left", eff["x0"] - tb["x0"], mx, "slices the first "
          "characters of the lines" if eff["x0"] > tb["x0"]
@@ -1442,6 +1525,17 @@ def check_window(v: Violations, shot_id: str, label: str, prop, duration: float,
         v.add(f"{shot_id}: {label} hold {out - re_:.2f}s < required {need:.2f}s (D6)")
 
 
+def _print_incomplete(v: Violations):
+    """The INCOMPLETE outcome (v2.10, harvest-8 M1): checks
+    that could not run are named under their own heading and
+    the run exits non-zero — a check that did not run can
+    never again read as a pass."""
+    print(f"VALIDATOR INCOMPLETE ({len(v.incomplete)} check(s) "
+          f"did not run — this run is not a PASS):")
+    for item in v.incomplete:
+        print(f"  - {item}")
+
+
 def main() -> int:
     # No raw tracebacks, ever (v2.6, red-team G6): malformed
     # input used to abort the validator with a KeyError /
@@ -1468,6 +1562,8 @@ def main() -> int:
         print(f"VALIDATOR FAIL ({len(v.items)} violations):")
         for item in v.items:
             print(f"  - {item}")
+        if v.incomplete:
+            _print_incomplete(v)
         return 1
 
 
@@ -2580,6 +2676,11 @@ def _main_inner(v: Violations) -> int:
         print(f"VALIDATOR FAIL ({len(v.items)} violations):")
         for item in v.items:
             print(f"  - {item}")
+        if v.incomplete:
+            _print_incomplete(v)
+        return 1
+    if v.incomplete:
+        _print_incomplete(v)
         return 1
     print(f"VALIDATOR PASS: {len(shots)} shots, {len(cues)} cues covered exactly once, "
           f"{len(used_assets)} unique assets, all text within limits, all holds satisfy D6")
