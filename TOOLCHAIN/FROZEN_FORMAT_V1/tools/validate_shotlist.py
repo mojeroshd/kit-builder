@@ -299,6 +299,16 @@ def check_focal_face(v, shot_id: str, tpl: str, props: dict,
     face = entry.get("face")
     if not face:
         return  # no face recorded at audit time — nothing to verify
+    if not _valid_face_box(face):
+        # Same class as the band/focus/crop shape check (v2.7
+        # fix round 1, harvest-7 §1): the centre math below
+        # indexes the box directly, so a malformed box used to
+        # raise into the catch-all and swallow the run.
+        v.add(f"{shot_id}: pool face box is malformed {face!r} "
+              f"— expected numeric x0/y0/x1/y1 with "
+              f"0 <= x0 < x1 <= 1 and 0 <= y0 < y1 <= 1 "
+              f"(focal/face audit)")
+        return
     if not assets_dir:
         v.add(f"{shot_id}: pool records a face box for this asset but no "
               f"--assets-dir was given — the crop geometry cannot be "
@@ -1049,6 +1059,29 @@ def check_text_fidelity(v: Violations, shots, cues, extra_adj):
     return stats
 
 
+def _geometry_shape_problem(geom):
+    """The shape defect of a unit-square geometry dict (band /
+    focus / crop in shot props; text_block / face in pool
+    entries), or None when every key is present and numeric.
+    Bounds are the caller's check, run only on a sound shape.
+
+    v2.7 fix round 1 (harvest-7 §1): these dicts used to be
+    indexed directly at the bounds checks, so one missing or
+    non-numeric key raised KeyError/TypeError into main()'s
+    catch-all, which printed one generic violation and
+    discarded every violation already collected. A malformed
+    geometry is now a NAMED per-shot violation and the run
+    continues."""
+    if not isinstance(geom, dict):
+        return f"not an object (got {type(geom).__name__})"
+    bad = [k for k in ("x0", "y0", "x1", "y1")
+           if not isinstance(geom.get(k), (int, float))
+           or isinstance(geom.get(k), bool)]
+    if bad:
+        return "missing or non-numeric key(s): " + ", ".join(bad)
+    return None
+
+
 def check_band_fit(v: Violations, shot_id: str, band: dict,
                    entry, limits: dict):
     """v2.7 Group D4 — band fit. The highlight band must fit
@@ -1070,7 +1103,7 @@ def check_band_fit(v: Violations, shot_id: str, band: dict,
               f"(tools/measure_text_block.py) and record it in "
               f"the pool (v2.7 D4 band fit)")
         return
-    if not all(k in tb for k in ("x0", "y0", "x1", "y1")) \
+    if _geometry_shape_problem(tb) is not None \
             or not (0 <= tb["x0"] < tb["x1"] <= 1
                     and 0 <= tb["y0"] < tb["y1"] <= 1):
         v.add(f"{shot_id}: pool text_block is malformed {tb!r} "
@@ -1149,18 +1182,26 @@ def main() -> int:
     # targeted checks name the common defects precisely (the
     # structural pre-check in _main_inner, the text presence
     # checks), and this net covers the rest of the class.
+    # v2.7 fix round 1 (harvest-7 §1): the net ADDS its note to
+    # whatever the run already collected — the accumulator is
+    # created here and shared, so violations gathered before
+    # an unexpected error are still reported; the generic line
+    # never substitutes for them.
+    v = Violations()
     try:
-        return _main_inner()
+        return _main_inner(v)
     except (KeyError, TypeError, AttributeError, ValueError,
             IndexError) as exc:
-        print("VALIDATOR FAIL (1 violations):")
-        print(f"  - malformed input: {type(exc).__name__}: {exc} "
+        v.add(f"malformed input: {type(exc).__name__}: {exc} "
               f"— the shotlist data is not well-formed; fix the "
               f"data, not the validator (v2.6, red-team G6)")
+        print(f"VALIDATOR FAIL ({len(v.items)} violations):")
+        for item in v.items:
+            print(f"  - {item}")
         return 1
 
 
-def _main_inner() -> int:
+def _main_inner(v: Violations) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--shotlist", required=True)
     ap.add_argument("--pool", required=True)
@@ -1188,7 +1229,6 @@ def _main_inner() -> int:
     lim_g = limits["global"]
     cues = {s["id"]: s for s in cues_doc["spans"]}
     shots = shotlist.get("shots", [])
-    v = Violations()
 
     # Structural pre-check (v2.6, red-team G6): the coverage
     # and per-shot loops index the timing keys directly; a
@@ -1514,17 +1554,35 @@ def _main_inner() -> int:
                 check_window(v, sid, "caption", cap, dur, lim_g)
             band = props.get("band")
             if band:
-                if not (0 <= band["x0"] < band["x1"] <= 1 and 0 <= band["y0"] < band["y1"] <= 1):
+                shape = _geometry_shape_problem(band)
+                if shape:
+                    v.add(f"{sid}: band geometry malformed — "
+                          f"{shape} (v2.7 fix round 1, "
+                          f"harvest-7 §1)")
+                elif not (0 <= band["x0"] < band["x1"] <= 1 and 0 <= band["y0"] < band["y1"] <= 1):
                     v.add(f"{sid}: band geometry outside image or degenerate")
                 else:
                     check_band_fit(v, sid, band, entry, limits)
             focus = props.get("focus")
+            focus_ok = False
             if focus:
-                if not (0 <= focus["x0"] < focus["x1"] <= 1 and 0 <= focus["y0"] < focus["y1"] <= 1):
+                shape = _geometry_shape_problem(focus)
+                if shape:
+                    v.add(f"{sid}: focus geometry malformed — "
+                          f"{shape} (v2.7 fix round 1, "
+                          f"harvest-7 §1)")
+                elif not (0 <= focus["x0"] < focus["x1"] <= 1 and 0 <= focus["y0"] < focus["y1"] <= 1):
                     v.add(f"{sid}: focus geometry outside image or degenerate")
+                else:
+                    focus_ok = True
             crop = props.get("crop")
             if crop:
-                if not (0 <= crop["x0"] < crop["x1"] <= 1 and 0 <= crop["y0"] < crop["y1"] <= 1):
+                shape = _geometry_shape_problem(crop)
+                if shape:
+                    v.add(f"{sid}: crop geometry malformed — "
+                          f"{shape} (v2.7 fix round 1, "
+                          f"harvest-7 §1)")
+                elif not (0 <= crop["x0"] < crop["x1"] <= 1 and 0 <= crop["y0"] < crop["y1"] <= 1):
                     v.add(f"{sid}: crop geometry outside image or degenerate")
             if not band and not focus:
                 v.add(f"{sid}: DocPage needs a highlight band or a push-in focus — "
@@ -1545,7 +1603,8 @@ def _main_inner() -> int:
             # check_render section A proves it from the record; a
             # centred-band demand here would re-create the defect
             # (8 of E6's 9 bands sat off-centre and were clipped).
-            target = None if band else focus
+            target = None if band else (focus if focus_ok
+                                        else None)
             if target:
                 tol = (limits.get("gates") or {}).get("docpage_target_center_tolerance", 0.06)
                 tcx = (target["x0"] + target["x1"]) / 2
