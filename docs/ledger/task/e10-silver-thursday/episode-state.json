@@ -3,6 +3,28 @@
   "schema": "timeledger.episode-state.v1",
   "stage_rules": "stage-rules.v1",
   "stages": {
+    "comparison": {
+      "artifact": "comparison.md",
+      "attestations": [
+        {
+          "rule": "M1",
+          "status": "done"
+        },
+        {
+          "rule": "M2",
+          "status": "done"
+        },
+        {
+          "rule": "M3",
+          "status": "done"
+        }
+      ],
+      "date": "2026-11-25",
+      "prev_digest": "efbb5f1a628ca520979853fcfc71de001f74d7fdf4352fc0cd2be8c13c1a2918",
+      "recorded_by": "Agent (E10 comparison build)",
+      "sealed_on": "2026-11-25T12:00:00+00:00",
+      "sha256": "45b9333c17c430243cc03376e7eddd72b51af4f2739beb6ffbbc95c06355fc51"
+    },
     "topic": {
       "artifact": "research-brief.md",
       "attestations": [
@@ -30,5 +52,5 @@
       "sha256": "989f9d3f3ce0010049379eb7b792c0f1bb7c81796b02c73ba3eb463fd72808ae"
     }
   },
-  "state_sha256": "1fa3d5f9ebba432e73b05e5651f2b7689ab3636877439bb0b154471db3a7b5c9"
+  "state_sha256": "61411a4b034f6662c9ea3997a21655cb0db445d152b954c9f3bc42784ca039a7"
 }
