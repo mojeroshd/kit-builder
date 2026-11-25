@@ -2486,3 +2486,94 @@ stability record).
   never flip a FAIL; a human-readable seal diff on governed
   scene_sample entries. Suite: scripts/test_trust_model.py
   (12 cases incl. the production-path tamper case).
+
+## Library v2.8 — the harvest-7 fix round (2026-11-25)
+
+Post-audit fix round on v2.7 (base b6a5d54, branch
+task/v27-fix1): the four coordinator-verified harvest-7
+findings — the owner's-pack audit §1 and the ML.ai audit
+N1–N4 (verify logs in runtime/red-team/harvest7-owner-audit/
+and runtime/red-team/harvest7-mlai/). No limit changed, no
+template changed, goldens unmoved (byte-compared). Library
+version 2.7 → 2.8 (`src/limits.json`). E9 still ships
+UNCOUNTED; the stability count starts at E10, now under
+v2.8 (see the v2.8 stability record). Each fix landed
+fixture-first; lessons L409–L412.
+
+- **§1 — the validator must not swallow its own findings.**
+  band/focus/crop (shot props) and text_block/face (pool
+  entries) were indexed directly at their bounds checks, so
+  one missing or non-numeric key raised into main()'s
+  catch-all, which printed ONE generic violation and
+  discarded everything already collected. Geometry is now
+  shape-checked at the point of use
+  (`_geometry_shape_problem`): a bad shape is a NAMED
+  malformed-geometry violation for that shot and the run
+  continues; the catch-all shares the run's accumulator and
+  ADDS its note — accumulated violations are always
+  reported. Fixture: tools/harvest7_negative_tests.py over
+  the coordinator's repro (redteam_fixtures/harvest7/
+  repro1) — 12 cases failed pre-fix, all pass post-fix;
+  the single-shot output is unchanged (exactly 5
+  violations).
+- **N1 residual — era discrimination for the binding
+  level.** The pre-receipt (binding-level) path in
+  episode_state._d6_trust_errors is deliberate for
+  genuinely legacy records, but it was keyed on the
+  ABSENCE of a receipt — so a current record with its
+  receipt stripped and its self-hash re-sealed downgraded
+  silently. Acceptance now discriminates on the record's
+  own writer version stamp (`_is_receipt_era`: >= 2.7 is
+  the receipt era; the receipt-era writer always emits a
+  receipt): a receipt-era record without a receipt is
+  BLOCKED (still excusable by a loud override, H6), never
+  downgraded. Legacy records (E1–E9, writer < 2.7) keep
+  the binding-level path. Decision recorded in
+  DECISIONS.md (2026-11-25, v2.7 fix round 1). The writer
+  stamp versions the record FORMAT and stays "2.7" in
+  v2.8 — the format did not change. Fixture:
+  test_trust_model case 9 (strip-receipt).
+- **N2 — packet lookup by hash is layout-free.**
+  _find_packet_file_by_hash globbed flat *.json only;
+  bound inputs in a packet subdirectory (or under a
+  non-.json name) were reported missing. The search now
+  recurses the packet tree over any extension; trust
+  stays hash-only — a same-named wrong-bytes file is
+  still rejected. Fixture: test_trust_model case 10.
+- **N3 + N4 — Gemini QC parse-time bounds.**
+  parse_windows accepted '0-1e12' (a trillion-second
+  window), '0-0.0000001' and an infinite end. It now
+  rejects non-finite bounds, spans under 2 s, and ends
+  beyond an 86400 s ceiling. Neither call site
+  (build_plan, run_qc) knows the media duration — the
+  tool never probes the file — so the ceiling is a
+  parse-time stand-in, marked with a C44 shortcut
+  comment naming the upgrade trigger (a duration
+  probe). _shift_timestamp treats a bare number as
+  seconds and shifts it ('59' + 30 -> '1:29'); mm:ss
+  behaviour unchanged. Fixtures: test_gemini_qc
+  WindowTests (the ML.ai probe strings verbatim).
+- **Canonical copies, stated once:** the core logic for
+  episode_state and gemini_qc lives in
+  TOOLCHAIN/SYSTEM/scripts/python/; scripts/episode_state.py
+  is the CLI wrapper importing it and scripts/gemini_qc.py
+  is a shim importing its main. All four fixes landed in
+  the canonical copies; there is no second implementation
+  to keep in sync.
+- **Back-tests (tool → records).** validate_shotlist
+  (fixed) → E9 final sealed data (frozen shotlist
+  d997c73b, pool 1f39bdf4, cues b164741e, the build's
+  fidelity-adjudications record): output BYTE-IDENTICAL
+  to the v2.7 validator on the same inputs — the plain
+  run reports the two D4 no-text_block notes (E9_11,
+  E9_40) the post-D4 validator reports; with measured
+  text blocks injected into a pool copy, E9_11 fails
+  band fit on all four sides at 0.057/0.056/0.047/0.110
+  (the build's D4 numbers) under both versions.
+  episode_state D6 → E9's sealed scene_sample entry:
+  clean ([]) under base and fixed code — the legacy
+  binding-level path intact for E9's real pre-receipt
+  record. Full battery: all 23 tools negative suites
+  PASS (incl. the new harvest7 suite), consolidated
+  v27_negative_tests 55/55, episode_state 138 OK,
+  publication 44 OK, gemini_qc 24 OK, trust model 18/18.
