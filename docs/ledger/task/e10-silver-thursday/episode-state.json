@@ -25,6 +25,77 @@
       "sealed_on": "2026-11-25T12:00:00+00:00",
       "sha256": "45b9333c17c430243cc03376e7eddd72b51af4f2739beb6ffbbc95c06355fc51"
     },
+    "text_lock": {
+      "artifact": "narration.md",
+      "attestations": [
+        {
+          "rule": "X1",
+          "status": "done"
+        },
+        {
+          "rule": "X2",
+          "status": "done"
+        },
+        {
+          "rule": "X3",
+          "status": "done"
+        },
+        {
+          "rule": "X4",
+          "status": "done"
+        },
+        {
+          "rule": "X5",
+          "status": "done"
+        },
+        {
+          "rule": "X6",
+          "status": "done"
+        },
+        {
+          "rule": "X7",
+          "status": "done"
+        }
+      ],
+      "date": "2026-11-25",
+      "evidence": {
+        "files": {
+          "claim_ledger": {
+            "artifact": "claim-ledger.csv",
+            "sha256": "648cd5212ff4bc429cd5f05c0d1b42db41c14e3a6d22698e0810558fd6012e29"
+          },
+          "duration_plan": {
+            "artifact": "01_SCRIPT.duration-plan.json",
+            "sha256": "db709e1bb2b61f1593b562f3bc6044823c738f49f431eb40d15f41f1a12a5cc8"
+          },
+          "independent_review": {
+            "artifact": "review.md",
+            "sha256": "f6baa0530f174a24be5b0a8ae625a3f649528d0262e853fca319995c1f028481"
+          },
+          "narration_map": {
+            "artifact": "narration-map.csv",
+            "sha256": "b179e76734880d993b9b4ac18dc318e71b99324d6871db04a643b6e798086ce6"
+          },
+          "proof_allowlist": {
+            "artifact": "proof-allowlist.txt",
+            "sha256": "0dd1f2b26c5bba735d5eba9cdb40dcdae31f540883ece626b539feb605ba1ef6"
+          },
+          "quotes_plan": {
+            "artifact": "quotes-plan.json",
+            "sha256": "703899536179593f46752b52e4b498803dbf89b5cf65c22bf3311d99d1da6451"
+          },
+          "story_craft_sheet": {
+            "artifact": "self-check.md",
+            "sha256": "42571b4f0600281bf79411283390bb5efbc6eeda34999c5a087bcfea4ee6c2d5"
+          }
+        },
+        "reviewer": "Independent reviewer (subagent, 2026-11-25); re-review by a second independent reviewer (subagent, 2026-11-25)"
+      },
+      "prev_digest": "cb9d57aff9c89d1cf6f276d7a10b55cf72ba3d14f7743d67eda38cddf225e047",
+      "recorded_by": "Agent (E10 text lock build)",
+      "sealed_on": "2026-11-25T12:00:00+00:00",
+      "sha256": "55323f1f7cd0672c467ef28f25201a527f3b2ce1c7e2c3567ca6d5644d143cf8"
+    },
     "topic": {
       "artifact": "research-brief.md",
       "attestations": [
@@ -52,5 +123,5 @@
       "sha256": "989f9d3f3ce0010049379eb7b792c0f1bb7c81796b02c73ba3eb463fd72808ae"
     }
   },
-  "state_sha256": "61411a4b034f6662c9ea3997a21655cb0db445d152b954c9f3bc42784ca039a7"
+  "state_sha256": "2a0206adbed50db78a52df5929d68c88b72da24f26cef1ed21efd82b6bf4536e"
 }

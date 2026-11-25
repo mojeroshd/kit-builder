@@ -1,0 +1,101 @@
+{
+  "audience_promise": "Explain how two Texas brothers gathered more silver than the market could absorb, why the collapse took six days in March 1980, and how the account was finally settled: who was repaid, who was paid in oil licenses, who profited on the other side of the trade, and which two figures the record honestly cannot give.",
+  "causal_answer": "A futures position settled in cash every day against margin can be built far beyond any one firm's view: by 1 January 1980 the Hunts and their partners controlled 195 million ounces (19,350 futures contracts, about 96.8 million ounces, so each one-dollar move in the price moved about 96.8 million dollars of cash that day) while no broker, exchange or regulator could see the whole position. Once Comex restricted silver futures to liquidation only on January 21, 1980, the daily wires reversed, margin calls went unmet, and the settlement was a private 1.1 billion dollar bank refinancing through Placid Oil: the brokers were repaid in full, Engelhard was paid in Beaufort Sea petroleum licenses, and the brothers were left with the debt, a 1988 jury verdict against them, bankruptcy filings and a 1989 trading ban.",
+  "editorial_checks": {
+    "compression_loss": "Compressed from the research packet: the six broker-dealers are named as a group with three examples rather than walked firm by firm, the interim 300 million dollar advance of April 7, 1980 is not narrated, Merrill's January 1980 commission month is kept but its smaller daily calls are not, and the report's remedial-rulemaking detail is reduced to the one adopted change. What is lost is institutional texture; what is protected is that every number the causal answer needs - the 195 million ounces, the 19,350 contracts, the 10.80 close, the 1.1 billion loan and its structure - stays on the record.",
+    "redundancy_removed": "Draft repetition was cut so each fact is stated once, with two deliberate exceptions that change meaning rather than repeat: the 1.1 billion dollar loan appears in the Ledger as the settlement and is there explicitly distinguished from the record's other 1.1 billion (account equity at the six firms), because confusing the two is the field's standing error on this story; and the SEC report's opening sentence is quoted in the Exhibit and paraphrased in the Echo, as the report's own verdict on the six days. No generic suspense, no restated background, no padded transitions remain.",
+    "visual_vs_spoken": "Two beats are visual-led by design: the Machine's position chart (the combined position rising to 195 million ounces against about 340 million ounces of total reported United States stocks, with the 19,350-contract cash-flow figure) is drawn while the narration reads the counts it lands on, and the Ledger's three columns are a card the narration fills line by line - both carry budgeted non-overlap holds. Every other fact is spoken-led; no fact exists only on screen, and no spoken number lacks its declared rounding in the claim ledger."
+  },
+  "ending_purpose": "Non-narrated end-card and credits tail after the spoken close; the spoken ending itself is inside Beat 8 and is not double-counted. To be implemented as the episode's standard end card in the render timeline - the plan budgets it, production must build it.",
+  "ending_seconds": 5,
+  "evidence_boundary": "Only claims marked SUPPORTED, SUPPORTED_WITH_NOTE or DERIVED in the episode's 43-claim ledger are narrated as fact, bound sentence-by-sentence in narration-map.csv (87 sentences). C22 (the other 1.1 billion dollars of account equity) is narrated only scoped, with the coincidence named once in the Ledger; C40 (the Hunts' total final loss) and C41 (the banks' earnings on the loan) are narrated as unknown; figures are narrated at the roundings declared in the claim ledger and the narration map.",
+  "limitations": "Pre-audio estimate: word counts are the production parser's exact counts of the bound script, but no E10 audio exists yet, so the pacing band is extrapolated from E7/E8 masters recorded with the same flat voice and pipeline; the actual decoded master governs later under the v17 deviation rule. Holds and the ending are budgeted here, not yet implemented in any timeline. Structural readiness is not editorial approval, semantic quality proof, or production consent.",
+  "pacing": {
+    "basis": "Measured from the channel's two most recent delivered narration masters with the same flat voice and pipeline: E7 (SS Central America) 1,628 spoken words / 599.32 s narration master = 163.0 wpm; E8 (Panic of 1792) 1,685 spoken words / 616.76 s narration master = 163.9 wpm. Word counts by the production parser over the locked narrations; durations are the narration_master_duration_s values in each episode's full-render record. The 155-170 band brackets both measurements with delivery variance. It is evidence about pace, not a target: no time-stretch, no padding, and the voice will be generated exactly as for E7/E8. Inside the 110-170 advisory band, so no deviation reason is required.",
+    "padding": false,
+    "time_stretch": false,
+    "wpm_max": 170,
+    "wpm_min": 155
+  },
+  "policy": "adaptive-understanding.v1",
+  "position": "reference",
+  "runtime_reason": "Reference class, and the class follows the content, not the clock: this is the shortest complete telling of the corner and its settlement. Each of the eight beats answers a question the position itself raises - the report's opening sentence, the question, the instrument's rules, the build-up arithmetic, the ignored warnings, the six days, the ledger, the aftermath - and removing any one leaves the causal answer incomplete. At the channel's measured delivered pace (see pacing basis) the budget midpoint is about 600 s, at the top of the 540-600 s reference band; the channel's delivered E8 master (1,685 spoken words, 616.76 s narration) is the standing precedent for a reference episode of this size. No beat exists to fill time and none was cut to fit the window.",
+  "schema": "ledger.adaptive-duration.v1",
+  "scope_split_decision": "One promise, one episode - no split. The story is a single causal chain (instrument, build-up, blindness, break, settlement, echo) answering one question: how the position was built, why it broke in six days, and who settled the account. The post-1982 tail (the 1988 jury verdict, the bankruptcy filings, the 1989 CFTC settlement) is the Ledger's own completion, not a second promise; splitting it off would orphan the settlement from the arithmetic it settles and leave the opening question unanswered in both parts.",
+  "script_content_sha256": "912647b6a2ad98cc9f408053fa29721efac2544cc3a63fa1ee84309f8494cf23",
+  "sections": [
+    {
+      "beat_id": 1,
+      "hold_purpose": "No non-overlap hold: continuous narration; natural sentence pauses are inside the stated pacing band and are not counted twice.",
+      "loss_if_removed": "No Exhibit and no hook: the viewer never hears the government's own post-mortem open with the fear itself, and the episode's central question - how one family's default could threaten the system - has nothing concrete to attach to.",
+      "new_understanding": "The SEC staff's own report opens by conceding that for six days in March 1980 a single family's default appeared capable of seriously disrupting the U.S. financial system; the family is two Texas brothers and their silver.",
+      "nonoverlap_hold_seconds": 0,
+      "question": "The Exhibit - what exactly did the government's post-mortem say the country had been afraid of for six days in March 1980?",
+      "spoken_words": 97
+    },
+    {
+      "beat_id": 2,
+      "hold_purpose": "No non-overlap hold: continuous narration; natural sentence pauses are inside the stated pacing band and are not counted twice.",
+      "loss_if_removed": "The episode becomes a chronicle without a question; the Ledger near the end would have no questions to answer and the Echo no claim to prove.",
+      "new_understanding": "The episode's one promise is stated as questions: how the position grew past the market, who was truly exposed when it broke, and who was paid, who profited and who held the cost at the end; the story will follow the silver to answer.",
+      "nonoverlap_hold_seconds": 0,
+      "question": "The Question - how did two brothers come to hold more silver than the market could absorb, and who was left holding the cost?",
+      "spoken_words": 82
+    },
+    {
+      "beat_id": 3,
+      "hold_purpose": "No non-overlap hold: continuous narration; natural sentence pauses are inside the stated pacing band and are not counted twice.",
+      "loss_if_removed": "Nothing later can be understood: the build-up, the margin calls and the default are meaningless without the instrument's two mechanics - daily cash settlement against a fractional margin deposit - and the structural fact that nobody's job was to add up one family's holdings across firms.",
+      "new_understanding": "A silver futures contract is 5,000 ounces settled in cash every day against a margin deposit that is only a fraction of its value, so gains are wired to the winner daily on the way up and losses demand cash daily on the way down; and the system's vision is fragmented - each broker sees only its own accounts, and adding up one family's holdings across every firm is nobody's job.",
+      "nonoverlap_hold_seconds": 0,
+      "question": "The Rules - what is a silver futures contract, how do margin and daily settlement make it powerful and dangerous, and who could see the whole position?",
+      "spoken_words": 150
+    },
+    {
+      "beat_id": 4,
+      "hold_purpose": "Hold on the completed position chart (the combined position at 195 million ounces against about 340 million ounces of total reported United States stocks) and the cash-flow figure (19,350 contracts, about 96.8 million ounces, about 96.8 million dollars per one-dollar move), so the viewer can read the three numbers the beat ends on. This reading time is not covered by speech.",
+      "loss_if_removed": "The causal answer disappears: without the build-up arithmetic, the break reads as a sudden panic instead of the mechanical reversal of a daily-settled position, and the episode's correction of the field's smaller holdings figures is lost.",
+      "new_understanding": "The mechanism in figures: buying that began in 1973 at about three dollars, widened in July 1979 through the Bermuda vehicle IMIC, reached about 123 million ounces by July 31, 1979 and 195 million ounces by January 1, 1980 - well over half of all reported United States stocks - worth about 6.6 billion dollars on paper at the end of 1979 and more than 9.8 billion at the top; the futures leg alone made each one-dollar price move worth about 96.8 million dollars of same-day cash, and the carrying firms earned commissions from the flow.",
+      "nonoverlap_hold_seconds": 4,
+      "question": "The Machine - how did the position grow to 195 million ounces, what was it worth on paper, and what did each dollar of price movement mean in daily cash?",
+      "spoken_words": 310
+    },
+    {
+      "beat_id": 5,
+      "hold_purpose": "No non-overlap hold: continuous narration; natural sentence pauses are inside the stated pacing band and are not counted twice.",
+      "loss_if_removed": "The collapse becomes an accident of markets: without the written internal warning at Merrill, the absence of any public disclosure, and Bache's reassurance, the viewer cannot see that the danger was documented inside the firms and invisible outside them - the accident becomes a choice.",
+      "new_understanding": "The signal existed and was written down: Merrill's own credit official warned in writing that a joint default could leave the firm unable to liquidate or hedge, and the relationship was renewed anyway; outside the firms the position's size was never publicly disclosed before March 27, 1980, and the public word from Bache was a reassurance about its own capital that disclosed nothing about its precariousness.",
+      "nonoverlap_hold_seconds": 0,
+      "question": "The Warning - who saw the danger before the break, what did they write down, and what was the public told instead?",
+      "spoken_words": 158
+    },
+    {
+      "beat_id": 6,
+      "hold_purpose": "No non-overlap hold: continuous narration; natural sentence pauses are inside the stated pacing band and are not counted twice.",
+      "loss_if_removed": "There is no break to settle: the dated sequence - position limits, the 50 dollar high, liquidation-only, doubled margins, the unmet calls, the bullion offered in lieu of margin, the Drake Hotel admission - is the evidence that the end was mechanical, and the Ledger would have nothing to settle.",
+      "new_understanding": "The break in dates: Comex position limits (January 7) failed to stop the rise to the 50 dollar high (January 17); liquidation-only trading (January 21) and doubled margins (February 4) reversed the daily wires; Merrill's 44.6 million dollar call to IMIC went unmet in full (March 10-13), Hutton's renewed credit bought days, Bache's 44 million in house calls went unmet without liquidation (March 17), bullion was offered and accepted in lieu of margin, and after the Drake Hotel admission on the night of March 26, silver closed at 10.80 on Thursday, March 27.",
+      "nonoverlap_hold_seconds": 0,
+      "question": "The Break - by what dated steps did the position go from a 50 dollar high to a default in six days in late March 1980?",
+      "spoken_words": 313
+    },
+    {
+      "beat_id": 7,
+      "hold_purpose": "Hold on the completed three-column Ledger card (paid / profited / bore the cost, with the two unknown lines marked unknown), so the viewer can read the settlement figures the beat ends on. This reading time is not covered by speech.",
+      "loss_if_removed": "The episode's promise goes unanswered: the Question asked who got paid, who profited and who held the cost, and only this beat settles it - with the two 1.1 billion dollar figures separated, the brokers repaid, Engelhard paid in licenses, Minpeco repaid in part by the 1988 judgment, and the two unknowns marked unknown.",
+      "new_understanding": "The settlement: the 195 million ounces marked to about 2.1 billion dollars at the close against about 1.75 billion of obligations; the Hunts paid in assets through the 1.1 billion dollar Placid Oil loan from 13 banks (secured, and personally guaranteed); the brokers were repaid in full; Engelhard's 702 million was settled in Beaufort Sea licenses with its pledged silver kept; Minpeco, the Peruvian mineral marketing company that had sued over the corner, recovered a reported 134 million by the 1988 jury verdict against Bunker, Herbert and Lamar Hunt; the Hunts' total loss and the banks' earnings are unknown on this record; no one was charged with a crime, and the reckoning closed with bankruptcy filings in 1988 and the 1989 CFTC fines and trading ban.",
+      "nonoverlap_hold_seconds": 3,
+      "question": "The Ledger - who paid, who profited, and who bore the cost, and which lines of the account can honestly not be filled in?",
+      "spoken_words": 330
+    },
+    {
+      "beat_id": 8,
+      "hold_purpose": "No non-overlap hold: continuous narration; natural sentence pauses are inside the stated pacing band and are not counted twice.",
+      "loss_if_removed": "The story ends without its verdict: the viewer never hears that the rules were adjusted at the margin while the structural blindness - a system-sized position built in the open, seen whole by no one - was the actual failure the evidence supports.",
+      "new_understanding": "The verdict the evidence supports: the SEC staff's recommended margin-accounting fix was adopted, but the deeper failure was visibility, not margin - a position large enough to frighten the government was built in the open market by one family and seen whole by no firm, exchange or regulator, and the bill was settled privately and called a loan.",
+      "nonoverlap_hold_seconds": 0,
+      "question": "The Echo - what actually changed after 1980, and what does the record show the real failure was?",
+      "spoken_words": 148
+    }
+  ],
+  "spoken_sha256": "25c2dc9e01eba04679a287d0951aa0b251f4efa70816188bc2d5553331068667"
+}
