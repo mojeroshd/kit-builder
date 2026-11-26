@@ -1938,7 +1938,8 @@ def _receipt_standing_errors(P, label, row, adj, app_date):
     return errors
 
 
-def _face_item9_errors(entry, base, preflight, entries):
+def _face_item9_errors(entry, base, preflight, entries,
+                       box_key='face'):
     """Whether the item-9 (false-face) adjudications on a
     Class B record STAND (v2.11, Class B, item 9).
 
@@ -1951,26 +1952,44 @@ def _face_item9_errors(entry, base, preflight, entries):
     stand), its outcome must be recorded and match the
     record's copy, the viewed crop must be a file in the
     packet named by hash, and the receipt must stand on the
-    exceptions-register pattern (decider, expiry)."""
+    exceptions-register pattern (decider, expiry).
+
+    The F-1b cross-check shape (box_key='event') is the
+    same discipline on the second binding: the entry
+    carries an `event` box (frame space) instead of a raw
+    `face` box, and traces to a bound false_face row
+    naming that event — the row whose gate-fixed
+    re-detection ran over the event's raw preimage region
+    on its registered carrier, with a viewed crop OF THE
+    STILL as its receipt. One verification path serves
+    both shapes (M2): params_id equality, recorded-outcome
+    equality, crop-in-packet, receipt standing."""
     P = "stage 'scene_sample' D6"
+    shape = 'item-9' if box_key == 'face' \
+        else 'item-9 cross-check'
+    cite = 'item 9' if box_key == 'face' \
+        else 'item 9 / F-1b'
     rows, err = _bound_face_rows(base, preflight)
     if err is not None:
         return [err.replace('an unbound override',
-                            'an unbound item-9 adjudication')]
+                            'an unbound ' + shape
+                            + ' adjudication')]
     sys.path.insert(0, str(_frozen_tools_dir()))
     import face_overlap as _fo
     app_date = _applicability_date(entry) \
         if isinstance(entry, dict) else date.today()
     errors = []
     for adj in entries:
-        label = (P + ': face item-9 adjudication on shot '
+        label = (P + ': face ' + shape + ' adjudication on '
+                 'shot '
                  + str(adj.get('shot_id')
                        if isinstance(adj, dict) else '?'))
         if not isinstance(adj, dict) \
-                or not isinstance(adj.get('face'), dict):
-            errors.append(label + ' carries no face box — '
-                          'an unscoped receipt does not '
-                          'stand (v2.11, Class B, item 9)')
+                or not isinstance(adj.get(box_key), dict):
+            errors.append(label + ' carries no ' + box_key
+                          + ' box — an unscoped receipt does '
+                          'not stand (v2.11, Class B, '
+                          + cite + ')')
             continue
         row = None
         for cand in rows:
@@ -1978,21 +1997,24 @@ def _face_item9_errors(entry, base, preflight, entries):
                     or cand.get('kind') != 'false_face' \
                     or cand.get('shot_id') != adj.get('shot_id'):
                 continue
-            box = cand.get('face')
+            box = cand.get(box_key)
             if not (isinstance(box, (list, tuple))
                     and len(box) == 4):
                 continue
             want = {'x': float(box[0]), 'y': float(box[1]),
                     'w': float(box[2]), 'h': float(box[3])}
-            if _fo._iou(adj['face'], want) \
+            if _fo._iou(adj[box_key], want) \
                     >= _fo.ADJUDICATION_IOU:
                 row = cand
                 break
         if row is None:
             errors.append(label + ' traces to no false_face '
-                          'row in the bound adjudications '
+                          + ('row' if box_key == 'face'
+                             else 'row naming this event')
+                          + ' in the bound adjudications '
                           'file — an unbound override does '
-                          'not stand (v2.11, Class B, item 9)')
+                          'not stand (v2.11, Class B, '
+                          + cite + ')')
             continue
         proof = row.get('redetection')
         if not isinstance(proof, dict) \
@@ -2003,34 +2025,36 @@ def _face_item9_errors(entry, base, preflight, entries):
                           'at the gate-fixed parameters ('
                           + _fo.REDETECTION_PARAMS_ID + ') — '
                           'author-chosen parameters never '
-                          'stand (v2.11, Class B, item 9)')
+                          'stand (v2.11, Class B, ' + cite
+                          + ')')
         elif not isinstance(proof.get('outcome'), str) \
                 or not proof.get('outcome'):
             errors.append(label + ': the re-detection '
                           'proof records no outcome (v2.11, '
-                          'Class B, item 9)')
+                          'Class B, ' + cite + ')')
         elif adj.get('redetection') != proof:
             errors.append(label + ": the record's copy of "
                           'the re-detection proof does not '
                           'match the bound row — a record may '
                           'not re-attribute a proof (v2.11, '
-                          'Class B, item 9)')
+                          'Class B, ' + cite + ')')
         crop_sha = row.get('viewed_crop_sha256')
         if not isinstance(crop_sha, str) or not crop_sha:
             errors.append(label + ': the adjudication row '
                           'carries no viewed-crop receipt '
-                          '(v2.11, Class B, item 9)')
+                          '(v2.11, Class B, ' + cite + ')')
         elif adj.get('viewed_crop_sha256') != crop_sha:
             errors.append(label + ": the record's copy of "
                           'the viewed-crop receipt does not '
                           'match the bound row (v2.11, Class '
-                          'B, item 9)')
+                          'B, ' + cite + ')')
         elif _find_packet_file_by_hash(base, crop_sha) is None:
             errors.append(label + ': the viewed crop bound '
                           'by viewed_crop_sha256 ('
                           + crop_sha[:12] + '…) is not in the '
                           'packet — the receipt cannot be '
-                          'verified (v2.11, Class B, item 9)')
+                          'verified (v2.11, Class B, ' + cite
+                          + ')')
         errors.extend(_receipt_standing_errors(
             P, label, row, adj, app_date))
     return errors
@@ -2101,7 +2125,10 @@ def _face_content_errors(entry, base, preflight):
     never seals as PASS), item-9 adjudications verify
     against the gate-fixed re-detection proof + viewed-crop
     receipt (_face_item9_errors), and manual face additions
-    must trace to bound rows (_face_manual_errors)."""
+    must trace to bound rows (_face_manual_errors).
+    Item-9 entries carrying an `event` box are the F-1b
+    cross-check shape and verify through the same path on
+    that binding (box_key='event')."""
     fc = preflight.get('face_check')
     if not isinstance(fc, dict):
         return []  # a missing section is the era block's BLOCKED
@@ -2143,10 +2170,19 @@ def _face_content_errors(entry, base, preflight):
                 entry, base, preflight, depiction))
         item9 = [a for a in adjudicated
                  if isinstance(a, dict)
-                 and a.get('kind') == 'false_face']
+                 and a.get('kind') == 'false_face'
+                 and not isinstance(a.get('event'), dict)]
         if item9:
             errors.extend(_face_item9_errors(
                 entry, base, preflight, item9))
+        cross = [a for a in adjudicated
+                 if isinstance(a, dict)
+                 and a.get('kind') == 'false_face'
+                 and isinstance(a.get('event'), dict)]
+        if cross:
+            errors.extend(_face_item9_errors(
+                entry, base, preflight, cross,
+                box_key='event'))
         errors.extend(_face_manual_errors(
             entry, base, preflight, fc))
     elif adjudicated:

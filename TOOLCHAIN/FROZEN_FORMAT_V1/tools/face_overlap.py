@@ -62,7 +62,13 @@ the evidence pack BEFORE this build — never back-fitted):
     excused only by an item-9 adjudication carrying the
     gate's own re-detection at the gate-FIXED parameters
     plus a viewed-crop receipt — never an author-written
-    pass row.
+    pass row. The same discipline extends to cross-check
+    events (F-1b): a persistent texture feature of a
+    registered backing that corroborates across probe
+    stills is excused only by a row naming the event whose
+    raw PREIMAGE on that carrier re-detects faceless at
+    the gate-fixed parameters, with a viewed crop of the
+    still itself as the receipt.
   * Fail closed: when cv2 or the model is unavailable the
     check raises FaceCheckUnavailable — a gate that cannot
     run must never report a pass.
@@ -527,6 +533,22 @@ def _map_point(chain_at, pt):
     return (ax * pt[0] + bx, ay * pt[1] + by)
 
 
+def _unmap_box(chain_at, box):
+    """The inverse of _map_box for the (axis-aligned) chain
+    maps: the raw-asset region a frame-space box came from
+    — the event's PREIMAGE on a carrier (F-1b). None when
+    the chain degenerates at this frame."""
+    ax, ay, bx, by = chain_at
+    if ax == 0 or ay == 0:
+        return None
+    xs = [(box["x"] - bx) / ax,
+          (box["x"] + box["w"] - bx) / ax]
+    ys = [(box["y"] - by) / ay,
+          (box["y"] + box["h"] - by) / ay]
+    return {"x": min(xs), "y": min(ys),
+            "w": abs(xs[1] - xs[0]), "h": abs(ys[1] - ys[0])}
+
+
 # --- coverage -------------------------------------------------
 
 def union_coverage(face, occluders):
@@ -619,6 +641,29 @@ def redetection_outcome(image_path, claimed_box):
         if _iou(d, claimed_box) >= ADJUDICATION_IOU:
             return "found"
     return "not_found"
+
+
+def redetection_outcome_region(image_path, region):
+    """The gate's own re-detection at the gate-FIXED
+    parameters (REDETECTION_PARAMS) over a REGION of the
+    raw backing — the cross-check false_face shape (F-1b):
+    the detector runs on the region itself (clipped to the
+    asset), and the outcome is 'found' when it detects any
+    face there, else 'not_found'. Same detector, same
+    threshold, same parameter set as redetection_outcome;
+    only the input window differs — the event's raw
+    preimage region, not the whole backing."""
+    img = _read_image(image_path)
+    h, w = img.shape[:2]
+    x0 = max(0, int(math.floor(region["x"])))
+    y0 = max(0, int(math.floor(region["y"])))
+    x1 = min(w, int(math.ceil(region["x"] + region["w"])))
+    y1 = min(h, int(math.ceil(region["y"] + region["h"])))
+    if x1 - x0 < 4 or y1 - y0 < 4:
+        return "not_found"
+    dets = _detect_on_image(img[y0:y1, x0:x1],
+                            SCORE_THRESHOLD)
+    return "found" if dets else "not_found"
 
 
 # --- input validation -------------------------------------------
@@ -771,6 +816,140 @@ def _cluster_unmatched(unmatched, bound):
     for i, ev in enumerate(unmatched):
         clusters.setdefault(find(i), []).append(ev)
     return list(clusters.values())
+
+
+# --- cross-check adjudication (F-1b) ------------------------------
+#
+# The item-9 discipline extended to cross-check events. A
+# corroborated unmatched event can be a persistent texture
+# feature OF a registered backing (E10_03's vault door: it
+# fires in every probe still and corroborates, yet raw
+# enumeration finds no face on the asset at any scale) —
+# corroboration cannot clear it, and without a path it stays
+# refused forever. A false_face row naming the shot + the
+# still-event box (frame space) excuses it ONLY when the
+# event maps onto a registered carrier and gate-FIXED
+# re-detection over the event's raw PREIMAGE region on that
+# carrier finds no face, plus the standing receipt fields
+# and a viewed-crop receipt (a crop OF THE STILL at the
+# event — a human looked at the actual pixels). An event
+# mapping onto no carrier has no preimage and its row can
+# never stand; a face found in any mapped preimage is a
+# real enumeration miss and the row fails.
+
+def _event_preimages(ev, frame, carriers, frames_total,
+                     duration_s, fps, width, height):
+    """Every (carrier index, raw preimage box) the frame-
+    space event maps onto: the carriers whose recorded
+    frame footprint the event overlaps while the carrier
+    is active at the event's frame. A carrier without a
+    recorded bbox fills the frame. Empty when the event
+    maps onto no carrier — then there is no preimage."""
+    out = []
+    ev_rect = (ev["x"], ev["y"], ev["w"], ev["h"])
+    for ci, carrier in enumerate(carriers):
+        fr = carrier.get("frames") or {}
+        if not (int(fr.get("from", 0)) <= frame
+                <= int(fr.get("to", frames_total - 1))):
+            continue
+        fb = carrier.get("bbox")
+        if isinstance(fb, dict):
+            foot = (float(fb["x"]), float(fb["y"]),
+                    float(fb["w"]), float(fb["h"]))
+        elif isinstance(fb, (list, tuple)) and len(fb) == 4:
+            foot = tuple(float(v) for v in fb)
+        else:
+            foot = (0.0, 0.0, float(width), float(height))
+        if not _rects_overlap(ev_rect, foot):
+            continue
+        at = carrier["chain"].at(frame, frames_total,
+                                 duration_s, fps)
+        pre = _unmap_box(at, ev)
+        if pre is not None:
+            out.append((ci, pre))
+    return out
+
+
+def _cross_check_adjudication(sid, cluster, rep_face,
+                              stills_hit, corroborated, rows,
+                              carriers, frames_total,
+                              duration_s, fps, width, height,
+                              bound):
+    """The adjudicated entry for a corroborated (or
+    single-still-exception) unmatched event when a
+    false_face row naming it STANDS under the F-1b
+    conditions, else None (the violation remains). The
+    gate re-derives the re-detection itself, at the
+    gate-FIXED parameters, over the event's raw preimage
+    on every carrier it maps onto: any 'found' is
+    decisive against the row, and a row whose event maps
+    onto no carrier can never stand."""
+    for row in rows or []:
+        if not isinstance(row, dict) \
+                or row.get("kind") != "false_face" \
+                or row.get("shot_id") != sid:
+            continue
+        ev = row.get("event")
+        if not (isinstance(ev, (list, tuple))
+                and len(ev) == 4):
+            continue
+        proof = row.get("redetection") or {}
+        if proof.get("params_id") != REDETECTION_PARAMS_ID:
+            continue  # author-chosen parameters never stand
+        want = {"x": float(ev[0]), "y": float(ev[1]),
+                "w": float(ev[2]), "h": float(ev[3])}
+        members = [e for e in
+                   sorted(cluster, key=lambda e: -e["score"])
+                   if _events_same(want, e, bound)]
+        if not members:
+            continue
+        found_any = False
+        first_clean = None
+        for member in members:
+            mapped = _event_preimages(
+                member, member["frame"], carriers,
+                frames_total, duration_s, fps, width, height)
+            if not mapped:
+                continue
+            for ci, pre in mapped:
+                if redetection_outcome_region(
+                        carriers[ci]["asset"], pre) \
+                        == "found":
+                    found_any = True
+                    break
+            if found_any:
+                break
+            if first_clean is None:
+                first_clean = (member, mapped[0])
+        if found_any or first_clean is None:
+            continue
+        member, (ci, pre) = first_clean
+        return {
+            "shot_id": sid, "kind": "false_face",
+            "shape": "cross_check",
+            "rule": "unregistered-face",
+            "event": {"x": round(want["x"], 2),
+                      "y": round(want["y"], 2),
+                      "w": round(want["w"], 2),
+                      "h": round(want["h"], 2)},
+            "face": rep_face,
+            "frame": member["frame"],
+            "stills": len(stills_hit),
+            "corroborated": bool(corroborated),
+            "carrier": ci,
+            "preimage": {"x": round(pre["x"], 2),
+                         "y": round(pre["y"], 2),
+                         "w": round(pre["w"], 2),
+                         "h": round(pre["h"], 2)},
+            "note": row.get("note"),
+            "by": row.get("by"),
+            "expires": row.get("expires"),
+            "redetection": {
+                "params_id": REDETECTION_PARAMS_ID,
+                "outcome": "not_found"},
+            "viewed_crop_sha256":
+                row.get("viewed_crop_sha256")}
+    return None
 
 
 # --- the shot gate -----------------------------------------------
@@ -998,8 +1177,9 @@ def check_shot(spec):
             face = {"x": rep["x"], "y": rep["y"],
                     "w": rep["w"], "h": rep["h"],
                     "score": rep["score"]}
+            violation = None
             if len(stills_hit) >= 2:
-                result["violations"].append({
+                violation = {
                     "shot_id": sid, "rule": "unregistered-face",
                     "frame": rep["frame"], "face": face,
                     "stills": len(stills_hit),
@@ -1008,9 +1188,9 @@ def check_shot(spec):
                               "matches no face derived from a "
                               "registered backing asset, "
                               "corroborated in "
-                              f"{len(stills_hit)} probe stills"})
+                              f"{len(stills_hit)} probe stills"}
             elif len(probes) == 1:
-                result["violations"].append({
+                violation = {
                     "shot_id": sid, "rule": "unregistered-face",
                     "frame": rep["frame"], "face": face,
                     "stills": 1, "corroborated": False,
@@ -1020,7 +1200,24 @@ def check_shot(spec):
                               "registered backing asset (the "
                               "shot has ONE probe still — "
                               "uncorroborated, kept firing per "
-                              "the F-1 exception)"})
+                              "the F-1 exception)"}
+            if violation is not None:
+                # F-1b: a false_face row naming this event
+                # may excuse it — the item-9 discipline
+                # extended to cross-check events (carrier
+                # mapping + gate-fixed re-detection over
+                # the raw preimage + viewed-crop receipt).
+                # A stood row converts the violation into
+                # an adjudicated entry, never a silent drop.
+                adj = _cross_check_adjudication(
+                    sid, cluster, face, stills_hit,
+                    len(stills_hit) >= 2, rows, carriers,
+                    frames_total, duration_s, fps, width,
+                    height, bound)
+                if adj is not None:
+                    result["adjudicated"].append(adj)
+                else:
+                    result["violations"].append(violation)
             else:
                 result["cross_check_review"].append({
                     "shot_id": sid, "rule": "unregistered-face",
