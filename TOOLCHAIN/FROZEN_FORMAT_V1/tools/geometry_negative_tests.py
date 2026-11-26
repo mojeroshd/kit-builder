@@ -99,10 +99,20 @@ def main() -> int:
         def run_both(sl):
             p = td / "shotlist.json"
             p.write_text(json.dumps(sl))
+            # v2.11 (CE-2): narration derived from the case's
+            # own cue texts, so the F-31 narration binding
+            # runs without becoming the variable under test.
+            spans = json.loads(
+                (td / "cues.json").read_text()).get("spans", [])
+            narr = td / "narr.txt"
+            narr.write_text("\n".join(
+                s.get("text", "") for s in spans if s.get("text"))
+                + "\n")
             rv = run([sys.executable, str(VALIDATOR),
                       "--shotlist", str(p), "--pool",
                       str(td / "pool.json"), "--cues",
-                      str(td / "cues.json"), "--assets-dir",
+                      str(td / "cues.json"), "--narration",
+                      str(narr), "--assets-dir",
                       str(assets)])
             rg = run(["node", str(GEOMETRY), str(p),
                       "--assets-dir", str(assets)])

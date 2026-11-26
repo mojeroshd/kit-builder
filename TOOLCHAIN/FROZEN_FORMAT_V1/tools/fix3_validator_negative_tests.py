@@ -29,6 +29,7 @@ Run: python3 TOOLCHAIN/FROZEN_FORMAT_V1/tools/\
 fix3_validator_negative_tests.py
 """
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -51,9 +52,23 @@ def expect(name, cond, detail=""):
         FAILS.append(name)
 
 
+def _auto_narration(cues_path):
+    """v2.11 (CE-2): a narration file built from the case's
+    own cue texts, so the validator's narration binding
+    (F-31: no PASS without --narration) runs without
+    becoming the variable under test."""
+    spans = json.loads(Path(cues_path).read_text()).get("spans", [])
+    lines = [s.get("text", "") for s in spans if s.get("text")]
+    fd, name = tempfile.mkstemp(prefix="narr-", suffix=".txt")
+    with os.fdopen(fd, "w") as fh:
+        fh.write("\n".join(lines) + "\n")
+    return name
+
+
 def run_validate(shotlist, pool, cues, assets=None):
     cmd = [sys.executable, str(VALIDATOR), "--shotlist",
-           str(shotlist), "--pool", str(pool), "--cues", str(cues)]
+           str(shotlist), "--pool", str(pool), "--cues", str(cues),
+           "--narration", _auto_narration(cues)]
     if assets is not None:
         cmd += ["--assets-dir", str(assets)]
     r = subprocess.run(cmd, capture_output=True, text=True)

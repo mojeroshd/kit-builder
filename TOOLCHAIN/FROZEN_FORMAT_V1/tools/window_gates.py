@@ -816,7 +816,8 @@ def compute(shotlist, manifest, limits):
             e.get("kind") == "plate"
             and not str(e.get("id", "")).endswith(":chart-plate")
             for e in _elements),
-        "text_hold": any(e.get("kind") == "text" for e in _elements)
+        "text_hold": any(e.get("kind") in ("text", "credit")
+                         for e in _elements)
             or any((s.get("props") or {}).get("statement")
                    for s in sshots.values()),
         "band_draw": any(e.get("kind") == "band" for e in _elements)
@@ -830,7 +831,15 @@ def compute(shotlist, manifest, limits):
             for s in sshots.values())
             or any(e.get("role") == "value" and e.get("anchors")
                    for e in _elements),
-        "first_reveal": bool(mshots),
+        # first_reveal's subject, by the gate's own skip
+        # rules: a shot with NO real-image element (the
+        # image would be its first content) but with text.
+        "first_reveal": any(
+            not ({e.get("kind") for e in s.get("elements", [])}
+                 & REAL_IMAGE_KINDS)
+            and any(e.get("kind") == "text"
+                    for e in s.get("elements", []))
+            for s in mshots),
     }
     for _name, _key in _count_keys.items():
         _g = result[_name]

@@ -79,6 +79,10 @@ def make_episode(td: Path):
         {"id": "C2", "span_start": 6.0, "span_end": 12.0,
          "text": "the ledger closes the story"}]}
     (td / "cues.json").write_text(json.dumps(cues))
+    # v2.11 (CE-4, F-39): the locked narration for the cues
+    # above — still_preflight writes no record without it.
+    (td / "narration.txt").write_text(
+        "the bankers met at noon\nthe ledger closes the story\n")
     pool = {"assets": {"A1": {
         "file": "a1.jpg", "verdict": "PASS",
         "license": "Public domain",
@@ -132,6 +136,7 @@ def main() -> int:
                  "--assets-dir", assets,
                  "--stills-dir", stills,
                  "--asr-words", td / "asr-words.json",
+                 "--narration", td / "narration.txt",
                  "--out", record])
         expect("GOOD preflight writes a record binding every "
                "shot's key still",

@@ -50,6 +50,7 @@ Run: python3 tools/fix2_validator_negative_tests.py
 """
 import copy
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -72,11 +73,27 @@ def expect(name, cond, detail=""):
         FAILS.append(name)
 
 
+def _auto_narration(cues_path):
+    """v2.11 (CE-2): a narration file built from the case's
+    own cue texts, so the validator's narration binding
+    (F-31: no PASS without --narration) runs without
+    becoming the variable under test. Cases that test the
+    binding itself pass their own --narration via extra."""
+    spans = json.loads(Path(cues_path).read_text()).get("spans", [])
+    lines = [s.get("text", "") for s in spans if s.get("text")]
+    fd, name = tempfile.mkstemp(prefix="narr-", suffix=".txt")
+    with os.fdopen(fd, "w") as fh:
+        fh.write("\n".join(lines) + "\n")
+    return name
+
+
 def run_validate(shotlist, pool, cues, assets=None, extra=()):
     cmd = [sys.executable, str(VALIDATOR), "--shotlist", str(shotlist),
            "--pool", str(pool), "--cues", str(cues)]
     if assets is not None:
         cmd += ["--assets-dir", str(assets)]
+    if "--narration" not in extra:
+        cmd += ["--narration", _auto_narration(cues)]
     cmd += list(extra)
     r = subprocess.run(cmd, capture_output=True, text=True)
     return r.returncode, r.stdout + r.stderr
@@ -99,11 +116,19 @@ def with_provenance(pool_path, tmp):
     space, legacy margins), so the block is given its honest
     provenance and nothing else changes — the validator is
     not weakened to accommodate the fixture (the L418
-    pattern)."""
+    pattern).
+
+    v2.11 (CE-3, F-33): the same pattern for the region
+    key — the measurer always records it (null = the
+    whole image was measured; these fixture pages are
+    uncropped), and a block with NO region key is
+    INCOMPLETE under F-33. The temp copy records the
+    honest null."""
     import hashlib
     pool = json.loads(Path(pool_path).read_text())
     pool["assets"]["A1"]["text_block"]["source_sha256"] = \
         hashlib.sha256((ASSETS / "doc.png").read_bytes()).hexdigest()
+    pool["assets"]["A1"]["text_block"]["region"] = None
     out = Path(tmp) / "p.json"
     out.write_text(json.dumps(pool))
     return out

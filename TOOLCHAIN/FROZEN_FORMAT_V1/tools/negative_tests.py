@@ -27,6 +27,26 @@ import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+
+
+def _write_narration(cues_path, pool_path, out_path):
+    """v2.11 (CE-2): the narration file for one case, built
+    from the case's own data — the cue spans' texts in
+    order; where this suite's older sections carry no cue
+    texts at all, the pool's narration_line values (the
+    lines the mini-episode speaks, per its own pool).
+    F-31 earns the validator no PASS without --narration;
+    the binding is not the variable these cases test."""
+    spans = json.loads(Path(cues_path).read_text()).get(
+        "spans", [])
+    lines = [s.get("text", "") for s in spans if s.get("text")]
+    if not lines:
+        pool = json.loads(Path(pool_path).read_text())
+        lines = [e.get("narration_line", "")
+                 for e in (pool.get("assets") or {}).values()
+                 if e.get("narration_line")]
+    Path(out_path).write_text("\n".join(lines) + "\n")
+    return out_path
 LIB = HERE.parent
 
 TITLE = {"text": "A CHART TITLE", "reveal": [0.3, 0.9], "out": 5.8}
@@ -170,8 +190,16 @@ def main() -> int:
         assets = td / "assets"
         assets.mkdir()
         pool = {"assets": {}}
+        # v2.11 (CE-2/F-35): real JPEGs, not 4-byte stubs —
+        # the contract-aspect check opens the asset file;
+        # at v2.10 its open failure was swallowed silently
+        # (the F-35 hole), so the stubs passed unmeasured.
+        # A real 100x100 image sits inside every template's
+        # aspect envelope (0.35..3.4).
+        from PIL import Image as _Image
         for i in range(len(GOOD_PROPS)):
-            (assets / f"a{i + 1}.jpg").write_bytes(b"\xff\xd8\xff\xd9")
+            _Image.new("RGB", (100, 100), (90, 80, 70)).save(
+                assets / f"a{i + 1}.jpg")
             pool["assets"][f"A{i + 1}"] = {"file": f"a{i + 1}.jpg", "verdict": "PASS",
                                            "license": "Public domain", "narration_line": "fixture",
                                            "credit": "Public domain"}
@@ -197,6 +225,10 @@ def main() -> int:
         img.save(assets / "a1.jpg")
         pool["assets"]["A1"]["text_block"] = {
             "x0": 0.145, "y0": 0.295, "x1": 0.855, "y1": 0.705,
+            # v2.11 (CE-3, F-33): the measurer always records
+            # the region key; null = the whole image was
+            # measured (this drawn page is uncropped).
+            "region": None,
             "source_sha256": hashlib.sha256(
                 (assets / "a1.jpg").read_bytes()).hexdigest()}
         (td / "pool.json").write_text(json.dumps(pool))
@@ -210,7 +242,11 @@ def main() -> int:
             r = subprocess.run(
                 [sys.executable, str(HERE / "validate_shotlist.py"),
                  "--shotlist", str(p), "--pool", str(td / "pool.json"),
-                 "--cues", str(td / "cues.json"), "--assets-dir", str(assets)],
+                 "--cues", str(td / "cues.json"),
+                 "--narration", str(_write_narration(
+                     td / "cues.json", td / "pool.json",
+                     td / "narr.json")),
+                 "--assets-dir", str(assets)],
                 capture_output=True, text=True)
             return r.returncode, r.stdout + r.stderr
 
@@ -279,7 +315,11 @@ def main() -> int:
             r = subprocess.run(
                 [sys.executable, str(HERE / "validate_shotlist.py"),
                  "--shotlist", str(p), "--pool", str(td / "pool.json"),
-                 "--cues", str(td / "cues2.json"), "--assets-dir", str(assets)],
+                 "--cues", str(td / "cues2.json"),
+                 "--narration", str(_write_narration(
+                     td / "cues2.json", td / "pool.json",
+                     td / "narr2.json")),
+                 "--assets-dir", str(assets)],
                 capture_output=True, text=True)
             return r.returncode, r.stdout + r.stderr
 
@@ -377,7 +417,11 @@ def main() -> int:
             rv = subprocess.run(
                 [sys.executable, str(HERE / "validate_shotlist.py"),
                  "--shotlist", str(p), "--pool", str(td / "pool.json"),
-                 "--cues", str(td / "cues3.json"), "--assets-dir", str(assets)],
+                 "--cues", str(td / "cues3.json"),
+                 "--narration", str(_write_narration(
+                     td / "cues3.json", td / "pool.json",
+                     td / "narr3.json")),
+                 "--assets-dir", str(assets)],
                 capture_output=True, text=True)
             rm = subprocess.run(
                 ["node", str(HERE / "build_manifest.mjs"), str(p), str(td / "manifest3.json")],
@@ -448,7 +492,11 @@ def main() -> int:
             r = subprocess.run(
                 [sys.executable, str(HERE / "validate_shotlist.py"),
                  "--shotlist", str(p), "--pool", str(td / "poolx.json"),
-                 "--cues", str(td / "cues2.json"), "--assets-dir", str(assets)],
+                 "--cues", str(td / "cues2.json"),
+                 "--narration", str(_write_narration(
+                     td / "cues2.json", td / "poolx.json",
+                     td / "narrx.json")),
+                 "--assets-dir", str(assets)],
                 capture_output=True, text=True)
             return r.returncode, r.stdout + r.stderr
 
@@ -504,7 +552,11 @@ def main() -> int:
             r = subprocess.run(
                 [sys.executable, str(HERE / "validate_shotlist.py"),
                  "--shotlist", str(p), "--pool", str(td / "poolx.json"),
-                 "--cues", str(td / "cuesx.json"), "--assets-dir", str(assets)],
+                 "--cues", str(td / "cuesx.json"),
+                 "--narration", str(_write_narration(
+                     td / "cuesx.json", td / "poolx.json",
+                     td / "narrx2.json")),
+                 "--assets-dir", str(assets)],
                 capture_output=True, text=True)
             return r.returncode, r.stdout + r.stderr
 
@@ -642,7 +694,11 @@ def main() -> int:
             r = subprocess.run(
                 [sys.executable, str(HERE / "validate_shotlist.py"),
                  "--shotlist", str(p), "--pool", str(td / "pool.json"),
-                 "--cues", str(td / "cues_r.json"), "--assets-dir", str(assets)],
+                 "--cues", str(td / "cues_r.json"),
+                 "--narration", str(_write_narration(
+                     td / "cues_r.json", td / "pool.json",
+                     td / "narr_r.json")),
+                 "--assets-dir", str(assets)],
                 capture_output=True, text=True)
             return r.returncode, r.stdout + r.stderr
 
@@ -748,7 +804,10 @@ def main() -> int:
             "A9": {"file": "a9.jpg", "verdict": "PASS", "license": "Public domain",
                    "narration_line": "X9 — the bankers met at noon",
                    "credit": "Public domain"}}}
-        (assets / "a9.jpg").write_bytes(b"\xff\xd8\xff\xd9")
+        # v2.11 (CE-2/F-35): a real JPEG, not the 4-byte
+        # stub — the contract-aspect check opens the file.
+        Image.new("RGB", (100, 100), (90, 80, 70)).save(
+            assets / "a9.jpg")
         (td / "pool3.json").write_text(json.dumps(pool3))
         (td / "cues_x.json").write_text(json.dumps({"spans": [
             {"id": "X9", "span_start": 0.0, "span_end": 6.0,
@@ -763,7 +822,11 @@ def main() -> int:
             r = subprocess.run(
                 [sys.executable, str(HERE / "validate_shotlist.py"),
                  "--shotlist", str(p), "--pool", str(td / "pool3.json"),
-                 "--cues", str(td / cues_name), "--assets-dir", str(assets)],
+                 "--cues", str(td / cues_name),
+                 "--narration", str(_write_narration(
+                     td / cues_name, td / "pool3.json",
+                     td / "narr_y.json")),
+                 "--assets-dir", str(assets)],
                 capture_output=True, text=True)
             return r.returncode, r.stdout + r.stderr
 

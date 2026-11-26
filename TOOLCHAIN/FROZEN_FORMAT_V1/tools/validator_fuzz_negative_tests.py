@@ -26,6 +26,7 @@ bundle (runtime/red-team/verify4-20261124).
      produce structured violations — exit 1, no traceback.
 """
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -44,10 +45,22 @@ def run(cmd):
 
 
 def validate(name):
+    # v2.11 (CE-2): the narration is derived from the
+    # fixture's own cue texts, so the validator's narration
+    # binding (F-31: no PASS without --narration) runs
+    # without becoming the variable under test — the fuzz
+    # variable stays the mutation each fixture carries.
+    cues = FIX / f"{name}.cues.json"
+    spans = json.loads(cues.read_text()).get("spans", [])
+    lines = [s.get("text", "") for s in spans if s.get("text")]
+    fd, narr = tempfile.mkstemp(prefix="narr-", suffix=".txt")
+    with os.fdopen(fd, "w") as fh:
+        fh.write("\n".join(lines) + "\n")
     return run([sys.executable, VALIDATOR,
                 "--shotlist", FIX / f"{name}.shotlist.json",
                 "--pool", FIX / f"{name}.pool.json",
-                "--cues", FIX / f"{name}.cues.json"])
+                "--cues", cues,
+                "--narration", narr])
 
 
 def main() -> int:

@@ -79,10 +79,15 @@ def main() -> int:
                 json.dumps({"shots": [shot]}))
             (td / "pool.json").write_text(
                 json.dumps({"assets": {"A1": entry}}))
+            # v2.11 (CE-2): narration matching the cue, so
+            # the F-31 narration binding runs without
+            # becoming the variable under test.
+            (td / "narr.txt").write_text(CUE_TEXT + "\n")
             r = run([sys.executable, str(VALIDATOR),
                      "--shotlist", str(td / "shotlist.json"),
                      "--pool", str(td / "pool.json"),
                      "--cues", str(td / "cues.json"),
+                     "--narration", str(td / "narr.txt"),
                      "--assets-dir", str(assets)])
             return r.returncode, r.stdout + r.stderr
 

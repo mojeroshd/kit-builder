@@ -69,6 +69,7 @@ def main() -> int:
         r = run([sys.executable, HERE / "validate_shotlist.py",
                  "--shotlist", d / "shotlist.json",
                  "--pool", bad_pool, "--cues", d / "cues.json",
+                 "--narration", d / "narration.txt",
                  "--assets-dir", td / "grid" / "assets"])
         expect("RED: an out-of-envelope aspect is rejected",
                r.returncode != 0 and "aspect" in (r.stdout + r.stderr),
@@ -83,6 +84,7 @@ def main() -> int:
         r = run([sys.executable, HERE / "validate_shotlist.py",
                  "--shotlist", bad,
                  "--pool", d / "pool.json", "--cues", d / "cues.json",
+                 "--narration", d / "narration.txt",
                  "--assets-dir", td / "grid" / "assets"])
         expect("RED: a removed focal is rejected",
                r.returncode != 0 and "focal" in (r.stdout + r.stderr),

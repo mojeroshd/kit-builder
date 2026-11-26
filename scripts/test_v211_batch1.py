@@ -381,6 +381,33 @@ class WindowGatesMigration(unittest.TestCase):
                              f"{name}: {g}")
         self.assertFalse(window_gates.all_pass(rec))
 
+    def test_first_reveal_subject_excludes_image_shots(self):
+        # first_reveal's subject, by the gate's own skip
+        # rule, is a shot with NO real-image element but
+        # with text: an image shot's first content is the
+        # image. A manifest whose only shot is a photo shot
+        # carrying a caption therefore derives
+        # NOT_APPLICABLE for first_reveal (the E8_55 shape:
+        # a statement over a text page) — not INCOMPLETE,
+        # and never the v2.10 vacuous "pass".
+        import window_gates
+        manifest = {"env": {"fps": 30}, "shots": [{
+            "shot_id": "S1", "template": "PhotoFull",
+            "elements": [
+                {"id": "S1:img", "kind": "photo",
+                 "frames": {"from": 0, "to": 180}},
+                {"id": "S1:cap", "kind": "text",
+                 "text": "MARCH 1837",
+                 "frames": {"from": 36, "to": 180}}]}]}
+        shotlist = {"shots": [{
+            "shot_id": "S1", "template": "PhotoFull",
+            "start": 0.0, "end": 6.0, "duration_s": 6.0}]}
+        rec = window_gates.compute(shotlist, manifest,
+                                   self._limits())
+        self.assertEqual(
+            rec["window_gates"]["first_reveal"]["status"],
+            "not_applicable", rec["window_gates"]["first_reveal"])
+
     def test_subject_present_but_unmeasured_is_incomplete(self):
         # text_hold's subject exists (a text element) but the
         # element is an anchored count, which text_hold

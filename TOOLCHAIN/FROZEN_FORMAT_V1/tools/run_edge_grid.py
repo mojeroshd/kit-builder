@@ -176,6 +176,12 @@ def build_grid(work: Path):
         (d / "cues.json").write_bytes(json.dumps({"spans": [{
             "id": f"C-{cid}", "span_start": 0.0, "span_end": dur,
             "text": _line}]}, indent=1).encode("utf-8"))
+        # v2.11 (Class M1, F-31): the case's narration file —
+        # the validator earns no PASS without --narration,
+        # and a grid case is a coherent mini-episode whose
+        # sealed narration is its own cue text.
+        (d / "narration.txt").write_bytes(
+            (_line + "\n").encode("utf-8"))
     return grid, shotlist, assets
 
 
@@ -188,7 +194,9 @@ def tier1(work: Path, grid, assets: Path, label="grid"):
         fails = []
         r = run([sys.executable, VALIDATOR, "--shotlist",
                  d / "shotlist.json", "--pool", d / "pool.json",
-                 "--cues", d / "cues.json", "--assets-dir", assets])
+                 "--cues", d / "cues.json",
+                 "--narration", d / "narration.txt",
+                 "--assets-dir", assets])
         if case.get("expect") == "expect-reject":
             # Scored expect-reject (post-E8 fix build, R6-F10):
             # the validator must reject the data naming the
@@ -350,7 +358,8 @@ def self_test(work: Path, grid, assets: Path):
     bad.write_bytes((json.dumps(shotlist, indent=1)).encode("utf-8"))
     r = run([sys.executable, VALIDATOR, "--shotlist", bad,
              "--pool", d / "pool.json", "--cues",
-             d / "cues.json", "--assets-dir", assets])
+             d / "cues.json", "--narration", d / "narration.txt",
+             "--assets-dir", assets])
     red = r.returncode != 0 and "focal" in (r.stdout + r.stderr)
     print(f"[self-test] focal removed -> validator "
           f"{'REJECTS (red)' if red else 'PASSES — SELF-TEST FAIL'}")
@@ -365,7 +374,8 @@ def self_test(work: Path, grid, assets: Path):
     bad2.write_bytes((json.dumps(sl2, indent=1)).encode("utf-8"))
     r = run([sys.executable, VALIDATOR, "--shotlist", bad2,
              "--pool", d2 / "pool.json", "--cues",
-             d2 / "cues.json", "--assets-dir", assets])
+             d2 / "cues.json", "--narration", d2 / "narration.txt",
+             "--assets-dir", assets])
     red2 = r.returncode != 0 and "path point" in (r.stdout + r.stderr)
     print(f"[self-test] path point pushed out of square -> validator "
           f"{'REJECTS (red)' if red2 else 'PASSES — SELF-TEST FAIL'}")

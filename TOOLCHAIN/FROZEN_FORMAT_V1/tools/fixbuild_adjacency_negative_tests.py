@@ -119,6 +119,12 @@ def main() -> int:
                 # fixture-correction pattern).
                 "text_block": {"x0": 0.1087, "y0": 0.4075,
                                "x1": 0.8913, "y1": 0.5925,
+                               # v2.11 (CE-3, F-33): the
+                               # measurer always records the
+                               # region key; null = the whole
+                               # page was measured (these
+                               # fixture pages are uncropped).
+                               "region": None,
                                "source_sha256": hashlib.sha256(
                                    (assets / f"page-{i}.jpg")
                                    .read_bytes()).hexdigest()},
@@ -130,6 +136,11 @@ def main() -> int:
                 {"id": f"C{i}", "span_start": 6.0 * (i - 1),
                  "span_end": 6.0 * i, "text": "the bankers met at noon"}
                 for i in range(1, len(shots) + 1)]}))
+            # v2.11 (CE-2): narration matching the cues, so
+            # the F-31 narration binding runs without
+            # becoming the variable under test.
+            (td / "narr.txt").write_text(
+                "the bankers met at noon\n" * len(shots))
             (td / "shotlist.json").write_text(json.dumps(
                 {"episode": "ADJ-TEST", "fps": 30, "shots": shots}))
             r = subprocess.run(
@@ -137,6 +148,7 @@ def main() -> int:
                  "--shotlist", str(td / "shotlist.json"),
                  "--pool", str(td / "pool.json"),
                  "--cues", str(td / "cues.json"),
+                 "--narration", str(td / "narr.txt"),
                  "--assets-dir", str(assets)],
                 capture_output=True, text=True)
             return r.returncode, (r.stdout or "") + (r.stderr or "")

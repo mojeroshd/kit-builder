@@ -87,9 +87,19 @@ def main() -> int:
             pp = td / "pool.json"
             ps.write_text(json.dumps({"shots": shots}))
             pp.write_text(json.dumps(pool))
+            # v2.11 (CE-2): narration derived from the case's
+            # own cue texts, so the F-31 narration binding
+            # runs without becoming the variable under test.
+            spans = json.loads(
+                (td / "cues.json").read_text()).get("spans", [])
+            narr = td / "narr.txt"
+            narr.write_text("\n".join(
+                s.get("text", "") for s in spans if s.get("text"))
+                + "\n")
             r = subprocess.run(
                 [sys.executable, str(VALIDATOR), "--shotlist", str(ps),
                  "--pool", str(pp), "--cues", str(td / "cues.json"),
+                 "--narration", str(narr),
                  "--assets-dir", str(assets)],
                 capture_output=True, text=True)
             return r.returncode, r.stdout + r.stderr

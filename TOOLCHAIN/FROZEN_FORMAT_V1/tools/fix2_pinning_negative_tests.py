@@ -147,7 +147,14 @@ sl = json.loads((f1 / "wg-base.shotlist.json").read_text())
 mf = json.loads((f1 / "wg-base.manifest.json").read_text())
 out = wg.compute(sl, mf, LIMITS)["window_gates"]
 expect("pin h6 f1 base passes",
-       all(s["status"] == "pass" for s in out.values()),
+       # v2.11 (CE-6, F-42): the base fixture carries
+       # subjects only for text_hold + first_reveal; the
+       # other gates' verdict is the derived NOT_APPLICABLE,
+       # not the v2.10 vacuous "pass" over zero checked.
+       all(s["status"] in ("pass", "not_applicable")
+           for s in out.values())
+       and out["text_hold"]["status"] == "pass"
+       and out["first_reveal"]["status"] == "pass",
        str({g: s["status"] for g, s in out.items()}))
 for tag in ("wg-m3-manifest-only-shot.manifest.json",
             "wg-only47b.manifest.json"):
@@ -227,7 +234,13 @@ expect("pin h6 f7 E8 plate_lead fails (1), other gates pass",
        out["plate_lead"]["status"] == "fail"
        and len(out["plate_lead"].get("violations", [])) == 1
        and all(out[g]["status"] == "pass" for g in
-               ("band_draw", "count_window", "first_reveal")),
+               ("count_window", "first_reveal"))
+       # v2.11 (CE-6, F-42): E8's sealed data has no band
+       # subjects (zero kind="band" elements, zero
+       # bandWindow props), so band_draw derives
+       # NOT_APPLICABLE instead of the vacuous "pass".
+       and out["band_draw"]["status"] in ("pass",
+                                          "not_applicable"),
        str({g: s["status"] for g, s in out.items()}))
 
 # --- G. harvest-6 SRT fixtures -------------------------------

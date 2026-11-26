@@ -247,6 +247,10 @@ def main() -> int:
                      "--assets-dir", RUNTIME_E8 / "pool-src-files",
                      "--stills-dir", stills,
                      "--asr-words", td / "asr55.json",
+                     # v2.11 (CE-4, F-39): the sealed E8
+                     # narration from the repo packet — no
+                     # record is written without it.
+                     "--narration", PACKET_E8 / "narration.md",
                      "--out", rec_p])
             record = json.loads(rec_p.read_text()) \
                 if rec_p.exists() else {}

@@ -192,8 +192,15 @@ def main() -> int:
         expect("GOOD every other E8 window gate passes on the "
                "sealed data (band_draw, count_window, first_reveal)",
                all((wg.get(n) or {}).get("status") == "pass"
-                   for n in ("band_draw", "count_window",
-                             "first_reveal")),
+                   for n in ("count_window", "first_reveal"))
+               # v2.11 (CE-6, F-42): E8's sealed data carries
+               # no band subjects at all (zero kind="band"
+               # manifest elements, zero bandWindow props —
+               # counted in the packet), so band_draw's
+               # verdict is the derived NOT_APPLICABLE, not
+               # the v2.10 vacuous "pass" over zero checked.
+               and (wg.get("band_draw") or {}).get("status")
+               in ("pass", "not_applicable"),
                json.dumps({n: (wg.get(n) or {}).get("status")
                            for n in wg})[:300])
         # v2.7 (harvest-6 RT-06): credits are D6-checked, and
@@ -298,6 +305,11 @@ def main() -> int:
                          RUNTIME_E8 / "pool-src-files",
                          "--stills-dir", stills,
                          "--asr-words", td / "asr55.json",
+                         # v2.11 (CE-4, F-39): the sealed E8
+                         # narration from the repo packet —
+                         # no record is written without it.
+                         "--narration",
+                         PACKET_E8 / "narration.md",
                          "--out", rec_p])
                 return r, rec_p
 
@@ -373,6 +385,11 @@ def main() -> int:
                      "--cues", td / "cues55.json",
                      "--assets-dir", RUNTIME_E8 / "pool-src-files",
                      "--stills-dir", stills,
+                     # v2.11 (CE-4): narration supplied so the
+                     # run reaches the layer under test — the
+                     # missing --asr-words, not F-39, is this
+                     # case's variable.
+                     "--narration", PACKET_E8 / "narration.md",
                      "--out", td / "record-noasr.json"])
             expect("BAD still_preflight without --asr-words "
                    "fails closed at the word-sync layer",
