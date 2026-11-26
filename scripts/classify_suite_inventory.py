@@ -129,7 +129,7 @@ def main():
     result={'schema':'kit.test-inventory-suite-bounded.v1','criterion':'One pass: missing suite-wide required import or setup asset plus references in static v3.1 and EP2 import graphs. No missing runtime recipe/lock search, no execution or provider calls. No inference from one method to an entire suite.',
             'limitations':['Static graph can miss dynamic or generated-code references; unresolved is not deletion approval.','Setup path expressions and delegated fixture calls are listed as expressions, not resolved values.','The specifically prohibited pinned runtime recipe and lock were not searched.'],
             'evidence':known, 'suite_counts':{n:sc[n] for n in ('DEAD','ALIVE-BROKEN','UNRESOLVED')}, 'identity_counts':{n:ic[n] for n in ('DEAD','ALIVE-BROKEN','UNRESOLVED')},'suites':suites}
-    OUT.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+    OUT.write_bytes((json.dumps(result,ensure_ascii=False,indent=2)+'\n').encode("utf-8"))
     print('Suite counts:',json.dumps(result['suite_counts'])); print('Identity counts:',json.dumps(result['identity_counts']))
     for x in suites:
         if x['class']!='UNRESOLVED':print(x['class'],x['suite'],x.get('missing_required'))

@@ -96,8 +96,8 @@ def runbook_errors(text):
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv == ['--write']:
-        AGENTS.write_text(rewrite_agents(AGENTS.read_text(
-            encoding='utf-8')), encoding='utf-8')
+        AGENTS.write_bytes(rewrite_agents(AGENTS.read_text(
+            encoding='utf-8')).encode('utf-8'))
         print('AGENTS.md gate lesson lists regenerated from '
               'stage_preflight.LESSONS')
         argv = ['--check']

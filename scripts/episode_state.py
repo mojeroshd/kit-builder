@@ -208,9 +208,12 @@ def main(argv=None):
                 if not isinstance(rows, list):
                     raise ValueError('overrides.json is malformed')
             rows.append(row)
-            ov_path.write_text(json.dumps(
-                {'overrides': rows}, indent=1) + '\n',
-                encoding='utf-8')
+            # K2a (W-12): overrides.json is read back by the
+            # seal — write its canonical bytes, never a text
+            # stream that could translate them.
+            ov_path.write_bytes((json.dumps(
+                {'overrides': rows}, indent=1) + '\n'
+                ).encode('utf-8'))
             # Cross-episode tracking (council reply 3): a
             # repeated override of the same gate is a pattern —
             # append to the kit ledger when the packet lives in
@@ -219,7 +222,10 @@ def main(argv=None):
                 ledger = parent / 'docs' / 'ledger' \
                     / 'override-ledger.jsonl'
                 if ledger.parent.is_dir():
-                    with ledger.open('a', encoding='utf-8') as fh:
+                    # K2a (W-13): newline='' — the ledger's
+                    # bytes are appended exactly as encoded.
+                    with ledger.open('a', encoding='utf-8',
+                                     newline='') as fh:
                         fh.write(json.dumps(row) + '\n')
                     break
             print('Override recorded: ' + a.gate + ' bound to '

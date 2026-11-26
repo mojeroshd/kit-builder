@@ -100,7 +100,16 @@ def check_draft(root, c, review_ready=False):
     ref = c.get('front_draft')
     if not ref:
         if review_ready: fail('No draft available for review')
-        print('No draft yet: draft checks pending; rerun this preflight before owner review.')
+        # v2.11 (Class M1, F-47): this print is a DIAGNOSTIC
+        # ONLY — the draft checks did not run. It says so
+        # loudly and names what was skipped; at v2.10 the
+        # quiet "checks pending" line let a diagnostic pass
+        # be misread as a checked pass.
+        print('DIAGNOSTIC-ONLY — draft checks SKIPPED (draft '
+              'bindings, authored-plan structure, spoken-number '
+              'forms): no draft yet; rerun this preflight '
+              'before owner review. This output is not a gate '
+              'result.')
         return
     folder = root / ref['directory']
     if not folder.resolve().is_relative_to(root.resolve()): fail('Draft escapes project')

@@ -32,6 +32,16 @@ SCAN_DIRS = [
 WRITER_RE = re.compile(r"csv\.(?:DictWriter|writer)\s*\(")
 
 
+def excluded_path(rel) -> bool:
+    """Vendored trees are out of the packet-CSV scan. Item
+    40b (v2.11, K2a): the match runs on the path's POSIX form
+    — at v2.10 it matched str(rel), which on Windows renders
+    backslashes, so "research/TOOLS" never matched and the
+    exclusion silently never fired there."""
+    posix = rel.as_posix()
+    return "research/TOOLS" in posix or "/vendor/" in posix
+
+
 def writer_sites():
     sites = []
     for d in SCAN_DIRS:
@@ -39,8 +49,7 @@ def writer_sites():
             continue
         for p in sorted(d.rglob("*.py")):
             rel = p.relative_to(ROOT)
-            if "research/TOOLS" in str(rel) or "/vendor/" in \
-                    str(rel):
+            if excluded_path(rel):
                 continue
             if p.name.startswith("test_") or \
                     p.name.endswith("_tests.py") or \

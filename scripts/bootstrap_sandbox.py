@@ -222,7 +222,7 @@ def install_dependencies(root, kit, studio):
             print('npm audit: warnings reported; see npm audit without upgrading locked packages')
         command([str(node / 'node_modules/.bin/remotion'), 'browser', 'ensure'], cwd=node, env=env)
         verify_dependencies(python, node / 'node_modules', req)
-        (target / '.bootstrap-spec.json').write_text(json.dumps(spec, sort_keys=True, indent=2)+'\n')
+        (target / '.bootstrap-spec.json').write_bytes((json.dumps(spec, sort_keys=True, indent=2)+'\n').encode("utf-8"))
     python = target / 'python'
     node_modules = target / 'studio-node/node_modules'
     require(python.is_dir(), 'Installed Python dependencies missing')
@@ -234,7 +234,7 @@ def write_once(path, content):
     if path.exists():
         require(path.read_text() == content, 'Existing bootstrap activation differs; preserve it and use a fresh workspace')
     else:
-        path.write_text(content)
+        path.write_bytes((content).encode("utf-8"))
 
 
 def bootstrap(workspace, token_file=None, repositories=None, author_name=NAME, author_email=EMAIL):

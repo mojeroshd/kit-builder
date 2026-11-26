@@ -422,10 +422,10 @@ def run():
         for i,a in enumerate(authored['angles'], 1):
             lines += [f'## {i}. {a["angle"]}' + (' — recommended' if i == authored['recommendation'] else ''), '', '**Title:** ' + a['title'], '', '**Nano Banana prompt:** ' + a['prompt'], '', '**Optional thumbnail text:** ' + (a.get('thumbnail_text') or '(none)'), '', '**Primary supported claim:** ' + a['claim_ids'][0] + '; **all supported claim IDs:** ' + ', '.join(a['claim_ids']), '']
         lines += ['## Description', '', desc, '', '## Tags', '', ', '.join(authored['tags']), '', '## Pinned-comment question', '', authored['pinned_question']['text'], '', 'Structural claim-ID checks do not prove editorial truth, image-title complementarity, visual quality, rights, video acceptance or public approval.', '']
-        (temp/'draft.md').write_text('\n'.join(lines), encoding='utf-8')
+        (temp/'draft.md').write_bytes(('\n'.join(lines)).encode("utf-8"))
         (temp/'captions.srt').write_bytes(srt)
         manifest = {'status':'PRIVATE_FIXTURE' if args.fixture else 'PRIVATE_DRAFT', 'handoff_sha256':h(handoff), 'ledger_sha256':h(read_regular(args.ledger)), 'authored_json_sha256':h(read_regular(args.authored_json)), 'subtitle_path':'captions.srt', 'subtitle_sha256':h(srt), 'studio_release':args.studio_release, 'studio_asset_path':name, 'studio_checksums_path':Path(args.studio_checksums).name, 'studio_checksums_sha256':h(sums), 'subtitle_cues':n, 'timing_tolerance_notes':timing_notes, 'handoff_status':checked['status'], 'source_provenance':'fixture' if args.fixture else 'caller-supplied; independently verify release and checksums', 'not_approved_for_publication':True, 'owner_image_check': image_result}
-        (temp/'manifest.json').write_text(json.dumps(manifest, indent=2, ensure_ascii=False)+'\n',encoding='utf-8')
+        (temp/'manifest.json').write_bytes((json.dumps(manifest, indent=2, ensure_ascii=False)+'\n').encode("utf-8"))
         os.rename(temp, out)
     except Exception:
         shutil.rmtree(temp)

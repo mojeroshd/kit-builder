@@ -30,6 +30,6 @@ def main():
     result = json.loads(out.getvalue())
     if result.get('status') != 'PASS': raise ValueError('Frozen EP2 rebuild did not pass')
     p = ROOT/'scripts/fixtures/test-inventory-02/frozen-ep2-trace.json'
-    p.write_text(json.dumps({'scope':'Functions actually observed in one existing offline EP2 acceptance rebuild; absence is not proof of non-use', 'rebuild_status':result['status'], 'calls':[{'path':a,'function':b} for a,b in sorted(seen)]},indent=2)+'\n')
+    p.write_bytes((json.dumps({'scope':'Functions actually observed in one existing offline EP2 acceptance rebuild; absence is not proof of non-use', 'rebuild_status':result['status'], 'calls':[{'path':a,'function':b} for a,b in sorted(seen)]},indent=2)+'\n').encode("utf-8"))
     print('Offline EP2 rebuild PASS; unique repository function identities:',len(seen))
 if __name__ == '__main__': main()

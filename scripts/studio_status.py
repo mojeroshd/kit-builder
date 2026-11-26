@@ -47,7 +47,7 @@ def main(argv=None):
             raise ValueError('Project has no authoritative script to bind visual coverage to')
     studio_status.record_step(record, args.step, args.evidence, args.sha256, draft_sha)
     tmp = path.with_suffix('.json.tmp')
-    tmp.write_text(json.dumps(record, indent=2, sort_keys=True) + '\n')
+    tmp.write_bytes((json.dumps(record, indent=2, sort_keys=True) + '\n').encode("utf-8"))
     tmp.replace(path)
     print('recorded ' + args.step + ' for ' + run_key)
     return 0
