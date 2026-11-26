@@ -34,6 +34,31 @@ export const CH = {
 
 export const r2 = (x) => Math.round(x * 100) / 100;
 
+// Marker geometry (v2.11 Batch 7, Class H item 32): the ONE
+// definition of how far a chart point's paint reaches, in
+// frame px at EVERY resolution — the renderer paints SVG in
+// frame coordinates, so these radii never scale with the
+// layout scale s. Consumed by templates.tsx (the paint) and
+// layout.mjs (placement obstacles + the registered painted
+// bounds). A second copy anywhere makes the Batch 7 C-5
+// fixture fail by construction.
+export const MARKER_GEOMETRY = {
+  pointDiscR: 5.5,       // plain point disc (r)
+  endpointRingR: 10,     // endpoint ring (r, stroke centreline)
+  endpointRingStroke: 2, // endpoint ring stroke width
+  endpointDotR: 4.5,     // endpoint centre dot (r)
+  slopeDotR: 5,          // SlopeChart endpoint dot (r)
+};
+
+// Painted reach of a line-chart point: endpoints wear the
+// ring (outer edge = ring r + half its stroke), plain
+// points the disc.
+export function markerReach(endpoint) {
+  return endpoint
+    ? MARKER_GEOMETRY.endpointRingR + MARKER_GEOMETRY.endpointRingStroke / 2
+    : MARKER_GEOMETRY.pointDiscR;
+}
+
 // Sample a cubic bezier into n+1 points (deterministic).
 export function cubicPoints(p0, p1, p2, p3, n = 24) {
   const pts = [];

@@ -11,6 +11,7 @@ import {
   AbsoluteFill, continueRender, delayRender, Easing, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig,
 } from 'remotion';
 import { layoutShot } from './layout.mjs';
+import { MARKER_GEOMETRY } from './chart.mjs';
 // The count formatter comes from the ONE authoritative module
 // (src/format.mjs), the same module layout.mjs measures with —
 // rendered string = measured string by construction (post-E8
@@ -897,10 +898,10 @@ const ChartEl: React.FC<{ el: El }> = ({ el }) => {
           <polyline points={pts.map((p) => p.join(',')).join(' ')} fill="none" stroke={GOLD} strokeWidth={3.5}
             strokeDasharray={g.length} strokeDashoffset={g.length * (1 - u)} strokeLinejoin="round" strokeLinecap="round" />
           {pts.map((p, i) => (
-            <circle key={i} cx={p[0]} cy={p[1]} r={5.5} fill={GOLD} opacity={u >= i / (pts.length - 1) - 0.02 ? 1 : 0.15} />
+            <circle key={i} cx={p[0]} cy={p[1]} r={MARKER_GEOMETRY.pointDiscR} fill={GOLD} opacity={u >= i / (pts.length - 1) - 0.02 ? 1 : 0.15} />
           ))}
-          <circle cx={dot[0]} cy={dot[1]} r={10} fill="none" stroke={GOLD} strokeWidth={2} opacity={0.8} />
-          <circle cx={dot[0]} cy={dot[1]} r={4.5} fill={GOLD} />
+          <circle cx={dot[0]} cy={dot[1]} r={MARKER_GEOMETRY.endpointRingR} fill="none" stroke={GOLD} strokeWidth={MARKER_GEOMETRY.endpointRingStroke} opacity={0.8} />
+          <circle cx={dot[0]} cy={dot[1]} r={MARKER_GEOMETRY.endpointDotR} fill={GOLD} />
         </g>
       );
       break;
@@ -927,10 +928,10 @@ const ChartEl: React.FC<{ el: El }> = ({ el }) => {
                 <polyline points={pts.map((p) => p.join(',')).join(' ')} fill="none" stroke={ser.color} strokeWidth={3.5}
                   strokeDasharray={ser.length} strokeDashoffset={ser.length * (1 - u)} strokeLinejoin="round" strokeLinecap="round" />
                 {pts.map((p, i) => (
-                  <circle key={i} cx={p[0]} cy={p[1]} r={5.5} fill={ser.color} opacity={u >= i / (pts.length - 1) - 0.02 ? 1 : 0.15} />
+                  <circle key={i} cx={p[0]} cy={p[1]} r={MARKER_GEOMETRY.pointDiscR} fill={ser.color} opacity={u >= i / (pts.length - 1) - 0.02 ? 1 : 0.15} />
                 ))}
-                <circle cx={dot[0]} cy={dot[1]} r={10} fill="none" stroke={ser.color} strokeWidth={2} opacity={0.8} />
-                <circle cx={dot[0]} cy={dot[1]} r={4.5} fill={ser.color} />
+                <circle cx={dot[0]} cy={dot[1]} r={MARKER_GEOMETRY.endpointRingR} fill="none" stroke={ser.color} strokeWidth={MARKER_GEOMETRY.endpointRingStroke} opacity={0.8} />
+                <circle cx={dot[0]} cy={dot[1]} r={MARKER_GEOMETRY.endpointDotR} fill={ser.color} />
               </g>
             );
           })}
@@ -964,8 +965,8 @@ const ChartEl: React.FC<{ el: El }> = ({ el }) => {
               <g key={i}>
                 <line x1={ln.x1} y1={ln.y1} x2={ln.x2} y2={ln.y2} stroke={ln.color} strokeWidth={ln.w}
                   strokeDasharray={len} strokeDashoffset={len * (1 - u)} strokeLinecap="round" />
-                <circle cx={ln.x1} cy={ln.y1} r={5} fill={ln.color} opacity={u > 0.05 ? 1 : 0} />
-                <circle cx={ln.x2} cy={ln.y2} r={5} fill={ln.color} opacity={u > 0.9 ? 1 : 0} />
+                <circle cx={ln.x1} cy={ln.y1} r={MARKER_GEOMETRY.slopeDotR} fill={ln.color} opacity={u > 0.05 ? 1 : 0} />
+                <circle cx={ln.x2} cy={ln.y2} r={MARKER_GEOMETRY.slopeDotR} fill={ln.color} opacity={u > 0.9 ? 1 : 0} />
               </g>
             );
           })}

@@ -353,7 +353,11 @@ CHART_REG_KINDS = ["chart-label", "chart-callout",
                    "chart-donut-segment", "chart-cell",
                    "chart-square", "chart-legend-chip",
                    "chart-tick", "chart-milestone"]
-NAMED_RESIDUALS = {"chart-marker", "chart-donut-segment"}
+# v2.11 Batch 7 (E-2 exit re-run): chart-marker CLOSED —
+# the shared MARKER_GEOMETRY definition (chart.mjs) makes
+# line-chart markers registrable, so they register exactly
+# and the residual is gone. chart-donut-segment stays.
+NAMED_RESIDUALS = {"chart-donut-segment"}
 
 _TITLE = {"text": "A CHART TITLE", "reveal": [0.3, 0.9],
           "out": 5.8}

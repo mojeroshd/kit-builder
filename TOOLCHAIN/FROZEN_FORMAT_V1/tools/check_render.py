@@ -204,6 +204,25 @@ PLATE_FADE_FRAMES = 5
 
 _SHOT_RE = re.compile(r"\b([A-Za-z]+\d+_\d+|B\d+_C\d+)\b")
 
+_PIXEL_ORACLE = None
+
+
+def _pixel_oracle():
+    """Batch 5's pixel oracle, loaded by sibling path (the
+    validator/word-sync precedent: the tools are standalone
+    scripts, not a package). Section D measures through it —
+    it is the only band measurement left in this checker
+    (v2.11 Batch 7, Class H)."""
+    global _PIXEL_ORACLE
+    if _PIXEL_ORACLE is None:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            "pixel_oracle", Path(__file__).with_name("pixel_oracle.py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        _PIXEL_ORACLE = mod
+    return _PIXEL_ORACLE
+
 
 def _metric_slug(line):
     words = re.sub(r"[^a-z0-9 ]", " ", line.lower()).split()
@@ -1077,114 +1096,104 @@ def _run(args) -> int:
                             continue
                         F(f"highlight proof {sid}: DocPage shot carries no highlight band")
                         continue
-                    doc = next((e for e in mshot["elements"] if e["kind"] == "doc"), None)
-                    dur_s = srec["duration_s"]
-                    zoom = (doc or {}).get("zoom")
-                    # the zoom's clock is the LANDING window (iteration
-                    # -06); legacy manifests ran it over the whole shot.
-                    land_s = (zoom or {}).get("land_s") or dur_s
+                    # v2.11 Batch 7 (Class H, H-1/H-4): the band
+                    # is measured on PIXELS ONLY, through Batch
+                    # 5's oracle. The analytic camera
+                    # reconstruction that used to stand here —
+                    # a spring-eased rect rebuilt from the
+                    # manifest's camera record — is DELETED: it
+                    # measured the record, not the render, and
+                    # on E10_37 it read a phantom rect (the
+                    # painted band sat somewhere else entirely:
+                    # pan moves, banded landings), diluting the
+                    # warmth below the gate and demanding the
+                    # band be repainted brighter instead of
+                    # seeing it. The oracle needs no camera
+                    # record at all: the band fades out over
+                    # its final five frames (the renderer's
+                    # elOpacity), so the frame at frames.to - 5
+                    # (opacity 1.0) differenced against a frame
+                    # where the band is effectively gone
+                    # (frames.to + 1, or frames.to - 1 at
+                    # opacity 0.2 when the shot ends first)
+                    # isolates exactly the painted band,
+                    # wherever the camera put it.
+                    oracle = _pixel_oracle()
                     draw = band.get("draw")
+                    band_from = band["frames"]["from"]
+                    band_to = band["frames"]["to"]
 
-                    def band_rect_at(local_frame):
-                        """Extract the frame and return (rb image, band screen rect)."""
+                    def extract(local_frame):
                         gframe = starts[sid] + int(round(local_frame))
                         png = Path(td) / f"hl-{sid}-{int(round(local_frame))}.png"
-                        subprocess.run(
+                        proc = subprocess.run(
                             ["ffmpeg", "-y", "-v", "error", "-i", seg["video"], "-vf",
                              f"select=eq(n\\,{gframe})", "-vsync", "0", "-frames:v", "1", str(png)],
-                            check=True, stdin=subprocess.DEVNULL)
-                        img = np.asarray(Image.open(png).convert("RGB"), dtype=np.float64)
-                        ih, iw = img.shape[:2]
-                        kx, ky = iw / W, ih / H
-                        cx = zoom["cx"] if zoom else doc["bbox"]["x"] + doc["bbox"]["w"] / 2
-                        cy = zoom["cy"] if zoom else doc["bbox"]["y"] + doc["bbox"]["h"] / 2
-                        z_end = zoom["z"] if zoom else 1.05
-                        p = spring_progress((local_frame / fps) / land_s) if land_s > 0 else 1.0
-                        zp = 1.0 + (z_end - 1.0) * p
-                        b = band["bbox"]
-                        # Renderer-exact reconstruction (format
-                        # v2.0): screen(p) = C(p) + zp*(p - F),
-                        # where F is the doc's base centre and C(p)
-                        # interpolates F -> (zoom.cx, zoom.cy) with
-                        # the same spring progress. The pre-v2.0
-                        # formula scaled about (cx, cy) directly,
-                        # which agreed with the renderer only while
-                        # the landing WAS the doc centre — for a
-                        # banded landing (F1) it would have measured
-                        # the wrong rect.
-                        fx0 = doc["bbox"]["x"] + doc["bbox"]["w"] / 2
-                        fy0 = doc["bbox"]["y"] + doc["bbox"]["h"] / 2
-                        ccx = fx0 + (cx - fx0) * p
-                        ccy = fy0 + (cy - fy0) * p
-                        sx0 = (ccx + (b["x"] - fx0) * zp) * kx
-                        sx1 = (ccx + (b["x"] + b["w"] - fx0) * zp) * kx
-                        sy0 = (ccy + (b["y"] - fy0) * zp) * ky
-                        sy1 = (ccy + (b["y"] + b["h"] - fy0) * zp) * ky
-                        rect = (max(0, int(sx0)), min(iw, int(sx1)),
-                                max(0, int(sy0)), min(ih, int(sy1)), ih)
-                        return img[:, :, 0] - img[:, :, 2], rect, gframe
-
-                    def warmth_delta(rb, rect):
-                        x0, x1, y0, y1, ih = rect
-                        inside = float(rb[y0:y1, x0:x1].mean())
-                        strip = max(4, int((y1 - y0) * 0.35))
-                        parts = []
-                        if y0 - strip >= 0:
-                            parts.append(float(rb[y0 - strip:y0, x0:x1].mean()))
-                        if y1 + strip <= ih:
-                            parts.append(float(rb[y1:y1 + strip, x0:x1].mean()))
-                        if not parts:
+                            check=False, stdin=subprocess.DEVNULL)
+                        if proc.returncode != 0 or not png.exists() or png.stat().st_size == 0:
                             return None
-                        return inside - sum(parts) / len(parts)
+                        return png
 
-                    # LATE probe: after the draw completes, the FULL
-                    # band rect must be warm (the -05 assertion,
-                    # retimed to the draw window + landing clock).
-                    if draw:
-                        late_s = min(band["frames"]["to"] / fps - 0.1, draw["to"] + 0.25)
-                    else:
-                        late_s = (band["frames"]["from"] + 0.7 * (band["frames"]["to"] - band["frames"]["from"])) / fps
-                    rb, rect, gframe = band_rect_at(late_s * fps)
-                    x0, x1, y0, y1, ih = rect
-                    if x1 - x0 < 8 or y1 - y0 < 4:
-                        F(f"highlight proof {sid}: band is off-frame at frame {gframe}")
+                    full_local = band_to - 5
+                    if full_local < band_from:
+                        F(f"highlight proof {sid}: band window too short for a fade-pair measurement (oracle)")
                         continue
-                    delta = warmth_delta(rb, rect)
-                    print(f"highlight proof (late): {sid} @frame {gframe} warmth delta={delta} "
-                          f"(needs >= {warm_min})")
-                    if delta is None:
-                        F(f"highlight proof {sid}: no surround strips available at frame {gframe}")
-                    elif delta < warm_min:
-                        F(
-                            f"highlight proof {sid}: band not visible at frame {gframe} "
-                            f"(warmth delta {delta:.1f} < {warm_min})")
-                    # EARLY probe (iteration -06): part-way through the
-                    # draw, the not-yet-drawn right end of the rect must
-                    # still be COLD — a band that appears all at once as
-                    # a complete rectangle fails here.
+                    full_png = extract(full_local)
+                    ref_png = extract(band_to + 1)
+                    if ref_png is None:
+                        ref_png = extract(band_to - 1)
+                    if full_png is None or ref_png is None:
+                        F(f"highlight proof {sid}: band frames unreadable for the oracle measurement")
+                        continue
+                    m = oracle.measure_band(str(full_png), str(ref_png))
+                    if m["status"] != "PASS":
+                        F(f"highlight proof {sid}: band measurement incomplete (oracle: {m['reason']})")
+                        continue
+                    bx, by, bw, bh = m["bounds"]
+                    delta = m["delta"]
+                    print(f"highlight proof (oracle): {sid} @frame {starts[sid] + full_local} "
+                          f"bounds=({bx},{by},{bw}x{bh}) warmth delta={delta:.1f} (needs >= {warm_min})")
+                    if delta < warm_min:
+                        F(f"highlight proof {sid}: band not visible at frame {starts[sid] + full_local} "
+                          f"(oracle delta {delta:.1f} < {warm_min})")
+                        continue
+                    # Draw-on proof over the MEASURED bounds:
+                    # part-way through the draw window, the
+                    # not-yet-drawn right end of the band must
+                    # still be cold and the drawn left part
+                    # warm — a band that pops in as a complete
+                    # rectangle fails here. The zones are
+                    # fractions of the pixel-measured bounds;
+                    # the draw fraction is the band's own
+                    # spring (its animation, not the camera's).
                     if draw and draw["to"] - draw["from"] >= 1.0:
                         span = draw["to"] - draw["from"]
-                        early_s = draw["from"] + 0.3 * span
+                        early_local = int(round((draw["from"] + 0.3 * span) * fps))
+                        early_png = extract(early_local)
+                        if early_png is None:
+                            F(f"highlight proof {sid}: draw frame unreadable for the oracle proof")
+                            continue
+                        eimg = Image.open(early_png)
                         dp = spring_progress(0.3)
-                        rb2, rect2, gframe2 = band_rect_at(early_s * fps)
-                        ex0, ex1, ey0, ey1, eih = rect2
-                        # undrawn zone: the rect's right end beyond the
-                        # sweep edge (dp of the width), with margin.
-                        ux0 = ex0 + int((ex1 - ex0) * min(0.92, dp + 0.18))
-                        if ex1 - ux0 >= 6 and ey1 - ey0 >= 4:
-                            udelta = warmth_delta(rb2, (ux0, ex1, ey0, ey1, eih))
-                            print(f"highlight proof (early/draw): {sid} @frame {gframe2} "
-                                  f"undrawn-zone warmth delta={udelta} (needs < {warm_min}; "
-                                  f"drawn fraction ~{dp:.2f})")
-                            if udelta is not None and udelta >= warm_min:
-                                F(
-                                    f"highlight proof {sid}: band already present in the "
-                                    f"not-yet-drawn zone at frame {gframe2} (warmth delta "
-                                    f"{udelta:.1f} >= {warm_min}) — the highlight appears "
-                                    f"all at once instead of drawing on (iteration -06)")
-                        else:
-                            print(f"highlight proof (early/draw): {sid} undrawn zone too "
-                                  f"small to measure at frame {gframe2} — skipped")
+                        drawn = (bx, by, max(2, int(bw * dp * 0.85)), bh)
+                        ux = bx + int(bw * min(0.92, dp + 0.18))
+                        undrawn = (ux, by, max(2, bx + bw - ux), bh)
+                        udelta = oracle.warmth(eimg, undrawn)
+                        ddelta = oracle.warmth(eimg, drawn)
+                        print(f"highlight proof (oracle early): {sid} @frame {starts[sid] + early_local} "
+                              f"undrawn-zone delta={udelta:.1f} (needs < {warm_min}), "
+                              f"drawn-zone delta={ddelta:.1f} (needs >= {warm_min})")
+                        if udelta >= warm_min:
+                            F(f"highlight proof {sid}: band already present in the "
+                              f"not-yet-drawn zone at frame {starts[sid] + early_local} "
+                              f"(oracle undrawn delta {udelta:.1f} >= {warm_min}) — the highlight "
+                              f"appears all at once instead of drawing on")
+                            continue
+                        if ddelta < warm_min:
+                            F(f"highlight proof {sid}: band not yet drawn at its draw "
+                              f"window at frame {starts[sid] + early_local} "
+                              f"(oracle drawn delta {ddelta:.1f} < {warm_min})")
+                            continue
 
     # ---- E) photo motion floor (iteration -05) ----
     if args.segments:

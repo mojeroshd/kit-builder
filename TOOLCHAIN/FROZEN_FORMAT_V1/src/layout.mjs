@@ -12,7 +12,7 @@
 
 import { LIMITS } from './limits.mjs';
 import { FONT_METRICS } from './font-metrics.mjs';
-import { CH, arcPath, cubicPoints, monthIndex } from './chart.mjs';
+import { CH, MARKER_GEOMETRY, arcPath, cubicPoints, markerReach, monthIndex } from './chart.mjs';
 import {
   countDecimals, formatCountValue, formatDeclaredCount, parseDeclaredText,
   valueTextConsistent, anchoredCountValue, cubicBezierEase, FREE_COUNT_EASE,
@@ -575,7 +575,12 @@ const REGISTRATION_STROKE_PAD_PX = 2; // widest chart stroke
 // every resolution, so the pad is not scaled. Overstating an
 // obstacle by <= 0.25 px is the safe direction for clearance
 // (H's convention is 4 px).
-const REGISTRATION_MARKER_RESIDUAL = 'geometry carries marker centres only (inside the line point arrays); the painted radius is a renderer constant (disc r=5.5, endpoint ring reach 11) that disagrees with layout\'s scaled placement radius ((10|5.5)*s) at s != 1 — item 32. Registering either number would certify a bound known wrong at one resolution. H\'s shared marker definition (Batch 7) makes markers registrable; the E-2 coverage test re-runs at Batch 7\'s exit to close this residual.';
+// (The Batch 5 chart-marker residual closed at v2.11 Batch 7:
+// marker geometry is now ONE shared definition — chart.mjs
+// MARKER_GEOMETRY — consumed by the renderer and by layout,
+// so line-chart points register their painted bounds exactly
+// below. The E-2 coverage re-run at Batch 7's exit records
+// the closure.)
 const REGISTRATION_DONUT_RESIDUAL = 'geometry carries donut segments only as SVG path strings plus the centre; sector raster bounds are not derivable from the record without re-deriving the arc — a second geometry implementation, the shape this round exists to delete.';
 const ELEMENT_REGISTRATION_ROLES = {
   photo: 'face-carrier', doc: 'face-carrier',
@@ -602,7 +607,7 @@ function regExtent(pts, pad) {
   };
 }
 
-function chartRegistration(shot, chartEl) {
+export function chartRegistration(shot, chartEl) {
   const g = chartEl.geometry;
   const records = [];
   const residuals = [];
@@ -640,12 +645,30 @@ function chartRegistration(shot, chartEl) {
     }
     case 'LineChart': {
       add('chart-line', 'series', regExtent(g.line, pad), 'padded-extent');
-      residuals.push({ kind: 'chart-marker', reason: REGISTRATION_MARKER_RESIDUAL });
+      // Markers register their PAINTED bounds (v2.11 Batch 7,
+      // item 32): centre ± the shared reach — the ringed final
+      // point reaches 11 px, plain points 5.5 px, at every
+      // resolution, because the renderer paints in frame px.
+      g.line.forEach(([cx, cy], i) => {
+        const reach = markerReach(i === g.line.length - 1);
+        add('chart-marker', 'marker', {
+          x: round2(cx - reach), y: round2(cy - reach),
+          w: round2(2 * reach), h: round2(2 * reach),
+        }, 'exact');
+      });
       break;
     }
     case 'DualLineChart': {
-      for (const ser of g.series) add('chart-line', 'series', regExtent(ser.line, pad), 'padded-extent');
-      residuals.push({ kind: 'chart-marker', reason: REGISTRATION_MARKER_RESIDUAL });
+      for (const ser of g.series) {
+        add('chart-line', 'series', regExtent(ser.line, pad), 'padded-extent');
+        ser.line.forEach(([cx, cy], i) => {
+          const reach = markerReach(i === ser.line.length - 1);
+          add('chart-marker', 'marker', {
+            x: round2(cx - reach), y: round2(cy - reach),
+            w: round2(2 * reach), h: round2(2 * reach),
+          }, 'exact');
+        });
+      }
       break;
     }
     case 'WaterfallChart': {
@@ -658,6 +681,15 @@ function chartRegistration(shot, chartEl) {
     }
     case 'SlopeChart': {
       for (const ln of g.lines) add('chart-line', 'series', regExtent([[ln.x1, ln.y1], [ln.x2, ln.y2]], pad), 'padded-extent');
+      for (const ln of g.lines) {
+        for (const [cx, cy] of [[ln.x1, ln.y1], [ln.x2, ln.y2]]) {
+          const reach = MARKER_GEOMETRY.slopeDotR;
+          add('chart-marker', 'marker', {
+            x: round2(cx - reach), y: round2(cy - reach),
+            w: round2(2 * reach), h: round2(2 * reach),
+          }, 'exact');
+        }
+      }
       for (const xv of [g.axis.x1, g.axis.x2]) {
         add('chart-axis', 'axis', {
           x: round2(xv - pad), y: g.axis.y0, w: 2 * pad,
@@ -717,12 +749,15 @@ function chartRegistration(shot, chartEl) {
       break;
     }
     default:
-      break;
+      // Fail closed (v2.11 Batch 7, H-5): a chart kind with
+      // no registration case is a drawable the draw path
+      // cannot account for — never a silent empty record.
+      throw new LimitError(`${shot.shot_id}: chart kind ${chartEl.chartKind} has no registration — every chart kind must register its internal drawables or name a residual`);
   }
   return { records, residuals };
 }
 
-function registrationFor(shot, elements) {
+export function registrationFor(shot, elements) {
   const records = [];
   const residuals = [];
   const doc = elements.find((e) => e.kind === 'doc');
@@ -730,6 +765,13 @@ function registrationFor(shot, elements) {
     const role = el.kind === 'text'
       ? (el.role ?? 'text')
       : ELEMENT_REGISTRATION_ROLES[el.kind];
+    if (!role) {
+      // Fail closed (v2.11 Batch 7, H-5): an element kind
+      // with no registered role is a drawable the draw path
+      // cannot account for — under the DEFAULT configuration
+      // the build refuses it, never registers it role-less.
+      throw new LimitError(`${shot.shot_id}: element ${el.id} kind ${el.kind} has no registered role — a drawable without registration fails the build`);
+    }
     const rec = {
       id: el.id, shot_id: shot.shot_id, kind: el.kind, role,
       space: 'frame', bbox: el.bbox, frames: el.frames,
@@ -744,10 +786,128 @@ function registrationFor(shot, elements) {
     if (el.kind === 'chart') {
       const cr = chartRegistration(shot, el);
       records.push(...cr.records);
-      residuals.push(...cr.residuals);
+      for (const r of cr.residuals) residuals.push({ ...r, elementId: el.id });
     }
   }
   return { registration: records, registration_residuals: residuals };
+}
+
+// Registration completeness (v2.11 Batch 7, H-5): the
+// scene graph must account for EVERY drawable the layout
+// produced — each element registered exactly once, every
+// record carrying a role, every chart element yielding
+// internal records or a named residual, no orphan records.
+// Asserted by layoutShot on every build, by default.
+export function assertRegistrationComplete(shotId, elements, registration, residuals) {
+  const byId = new Map();
+  for (const r of registration) {
+    if (!r.role) {
+      throw new LimitError(`${shotId}: registration record ${r.id} carries no role — registration is incomplete`);
+    }
+    byId.set(r.id, (byId.get(r.id) ?? 0) + 1);
+  }
+  const elementIds = new Set(elements.map((e) => e.id));
+  for (const el of elements) {
+    if (byId.get(el.id) !== 1) {
+      throw new LimitError(`${shotId}: element ${el.id} is registered ${byId.get(el.id) ?? 0} times — every drawable must be registered exactly once`);
+    }
+  }
+  for (const r of registration) {
+    if (!elementIds.has(r.id)
+        && ![...elementIds].some((id) => r.id.startsWith(id + ':'))) {
+      throw new LimitError(`${shotId}: registration record ${r.id} belongs to no element of the shot — orphan record`);
+    }
+  }
+  for (const el of elements) {
+    if (el.kind !== 'chart') continue;
+    const internal = registration.some((r) => r.id.startsWith(el.id + ':'));
+    const named = (residuals ?? []).some((r) => r.elementId === el.id);
+    if (!internal && !named) {
+      throw new LimitError(`${shotId}: chart element ${el.id} registered no internal drawables and named no residual — registration is incomplete`);
+    }
+  }
+}
+
+// Registration clearance (v2.11 Batch 7, H-2): foreground
+// drawables must not paint over each other unless a LEGAL
+// relation — decided by the registered semantic roles —
+// covers the overlap. Surfaces and hosts (photo, doc,
+// plate, chart, band...) are the ground other drawables
+// legitimately sit on and are not parties; hairline and
+// extent records (axis, line, connector, flow band, tick)
+// are not shapes and are not parties; marker-on-marker is
+// ordinary paint where dense points merge. Everything
+// else that overlaps in space AND time fails the build.
+const CLEARANCE_PARTIES = new Set([
+  'chart-label', 'chart-callout', 'chart-marker', 'chart-bar',
+  'chart-node', 'chart-cell', 'chart-square',
+  'chart-legend-chip', 'chart-milestone', 'text', 'credit',
+]);
+const CLEARANCE_DUST = 0.01;
+// A TimelineChart milestone is a diamond whose registered
+// box is its bounding square (half-diagonal 9.9 px); a
+// label may touch the diamond's corner triangles — box
+// overlap whose shallower depth stays within the
+// half-diagonal never reaches the painted diamond.
+const MILESTONE_CORNER_DEPTH = 9.9;
+
+function clearanceOverlap(a, b) {
+  const dx = Math.min(a.bbox.x + a.bbox.w, b.bbox.x + b.bbox.w)
+    - Math.max(a.bbox.x, b.bbox.x);
+  const dy = Math.min(a.bbox.y + a.bbox.h, b.bbox.y + b.bbox.h)
+    - Math.max(a.bbox.y, b.bbox.y);
+  return dx > CLEARANCE_DUST && dy > CLEARANCE_DUST ? { dx, dy } : null;
+}
+
+function clearanceLegal(a, b, od) {
+  const kinds = new Set([a.kind, b.kind]);
+  // L1: an event label is printed ON its bar by design.
+  if (kinds.has('chart-label') && kinds.has('chart-bar')) {
+    const lab = a.kind === 'chart-label' ? a : b;
+    if (lab.role === 'event-label') return true;
+  }
+  // L2: a label fully contained in a host shape is that
+  // shape's own caption (bar/cell/node/square values).
+  if (kinds.has('chart-label')) {
+    const lab = a.kind === 'chart-label' ? a : b;
+    const host = lab === a ? b : a;
+    if (['chart-node', 'chart-bar', 'chart-cell', 'chart-square'].includes(host.kind)
+        && lab.bbox.x >= host.bbox.x - CLEARANCE_DUST
+        && lab.bbox.y >= host.bbox.y - CLEARANCE_DUST
+        && lab.bbox.x + lab.bbox.w <= host.bbox.x + host.bbox.w + CLEARANCE_DUST
+        && lab.bbox.y + lab.bbox.h <= host.bbox.y + host.bbox.h + CLEARANCE_DUST) {
+      return true;
+    }
+  }
+  // L3: milestone diamond corner contact (see above).
+  if (kinds.has('chart-milestone') && kinds.has('chart-label')
+      && Math.min(od.dx, od.dy) <= MILESTONE_CORNER_DEPTH + CLEARANCE_DUST) {
+    return true;
+  }
+  return false;
+}
+
+export function assertRegistrationClearance(shotId, registration) {
+  const parties = registration.filter(
+    (r) => r.space === 'frame' && CLEARANCE_PARTIES.has(r.kind));
+  for (let i = 0; i < parties.length; i++) {
+    for (let j = i + 1; j < parties.length; j++) {
+      const a = parties[i];
+      const b = parties[j];
+      if (a.kind === 'chart-marker' && b.kind === 'chart-marker') continue;
+      if (a.frames && b.frames
+          && (a.frames.to <= b.frames.from
+              || b.frames.to <= a.frames.from)) continue;
+      const od = clearanceOverlap(a, b);
+      if (!od) continue;
+      if (clearanceLegal(a, b, od)) continue;
+      throw new LimitError(
+        `${shotId}: registration clearance — ${a.kind}/${a.role} (${a.id}) `
+        + `overlaps ${b.kind}/${b.role} (${b.id}) by `
+        + `${round2(od.dx)}x${round2(od.dy)} px with no legal relation `
+        + `(v2.11, H-2)`);
+    }
+  }
 }
 
 function buildMoneyFlow(shot, ctx, plot, L) {
@@ -933,12 +1093,32 @@ function buildLineChart(shot, ctx, plot, L) {
   // lies fully inside the plot AND clears the point's disc
   // (ring r=10 on the last point, marker r=5.5 elsewhere) by
   // CALLOUT_CLEAR px; no valid candidate fails closed.
+  //
+  // v2.11 Batch 7 (item 32 + H-2): the disc radii are the
+  // SHARED painted radii (chart.mjs MARKER_GEOMETRY — the
+  // ring's painted reach is 11 px: r=10 plus half its 2 px
+  // stroke; the old 10 understated it, and the radii no
+  // longer scale with s because the paint does not), and
+  // every candidate is additionally tested against ALL
+  // points' discs and the axis labels — the two obstacle
+  // classes the v2.3 algebra could not see.
   const CALLOUT_CLEAR = 4;
+  const discs = pts.map(([cx, cy], j) => ({
+    x: cx, y: cy, r: markerReach(j === pts.length - 1),
+  }));
+  const hitsDisc = (x, y, w) => discs.some((d) => !(
+    x + w + CALLOUT_CLEAR <= d.x - d.r + 0.01 || d.x + d.r + CALLOUT_CLEAR <= x + 0.01
+    || y + valueH + CALLOUT_CLEAR <= d.y - d.r + 0.01
+    || d.y + d.r + CALLOUT_CLEAR <= y + 0.01));
+  const hitsAxis = (x, y, w) => labels.some((lab) => !(
+    x + w + CALLOUT_CLEAR <= lab.x + 0.01 || lab.x + lab.w + CALLOUT_CLEAR <= x + 0.01
+    || y + valueH + CALLOUT_CLEAR <= lab.y + 0.01
+    || lab.y + lab.h + CALLOUT_CLEAR <= y + 0.01));
   for (const i of new Set([0, peakI, ptsIn.length - 1])) {
     const vt = ptsIn[i].valueText;
     const vw = measureText(vt, 'garamond700', valueSize);
     const [px, py] = pts[i];
-    const discR = i === ptsIn.length - 1 ? 10 : 5.5;
+    const discR = markerReach(i === ptsIn.length - 1);
     const gap = discR + CALLOUT_CLEAR;
     const centeredX = Math.max(plot.x, Math.min(plot.x + plot.w - vw, px - vw / 2));
     const sideX = i === 0 ? px + gap : px - gap - vw;
@@ -949,7 +1129,8 @@ function buildLineChart(shot, ctx, plot, L) {
     ];
     const inside = (b) => b.x >= plot.x - 0.01 && b.y >= plot.y - 0.01
       && b.x + vw <= plot.x + plot.w + 0.01 && b.y + valueH <= plot.y + plot.h + 0.01;
-    const pick = candidates.find(inside);
+    const pick = candidates.find((b) => inside(b)
+      && !hitsDisc(b.x, b.y, vw) && !hitsAxis(b.x, b.y, vw));
     if (!pick) {
       throw new LimitError(`${shot.shot_id}: LineChart callout ${JSON.stringify(vt)} (point ${i}) cannot be placed clear of its marker inside the plot`);
     }
@@ -1025,10 +1206,8 @@ function buildDualLineChart(shot, ctx, plot, L) {
     if (lw > stepX) throw new LimitError(`${shot.shot_id}: point ${i} label does not fit its slot — thin the series`);
     labels.push(chartLabel(lab, plot.x + padX + i * stepX - lw / 2, axisY + 8 * s, lw, 'garamond400', labelSize, CH.muted, 'left', 'axis-label'));
   }
-  const placed = []; // placed callout boxes {x, y, w} — mutual clearance
-  const callouts = [];
-  const nameLabels = [];
-  const nameDeferred = [false, false];
+  // (Placement state lived here until v2.11 Batch 7: the
+  // joint re-search below owns it now — see items/assign.)
   // Every series' points, computed up front (v2.10, D4):
   // placement must see ALL point markers, not only the
   // series being placed — v2.9 tested callouts against
@@ -1041,7 +1220,7 @@ function buildDualLineChart(shot, ctx, plot, L) {
     round2(yOf(p.value)),
   ]));
   const discs = allPts.flatMap((pts) => pts.map(([cx, cy], i) => ({
-    x: cx, y: cy, r: (i === n - 1 ? 10 : 5.5) * s,
+    x: cx, y: cy, r: markerReach(i === n - 1),
   })));
   // Separated = clear by the 4 px convention. Positions are
   // round2-quantized, so the comparison carries a 0.01
@@ -1052,174 +1231,240 @@ function buildDualLineChart(shot, ctx, plot, L) {
     x + w + 4 <= d.x - d.r + 0.01 || d.x + d.r + 4 <= x + 0.01
     || y + valueH + 4 <= d.y - d.r + 0.01
     || d.y + d.r + 4 <= y + 0.01));
-  const outSeries = series.map((ser, si) => {
+  // JOINT RE-SEARCH (v2.11 Batch 7, singleton 31): names
+  // and callouts are placed by ONE search over all items,
+  // replacing the sequential name-stagger-then-callouts
+  // passes (and the v2.10 name-only stagger) whose verdict
+  // depended on declaration order and on resolution: the
+  // crash/recover repro threw at 1920x1080 in forward
+  // order, built at 960x540, and built in reverse order.
+  // Items are assigned in a CANONICAL order derived from
+  // the data (anchor x, anchor y, text) — never from
+  // series declaration order — and candidates in a
+  // canonical preference order (least movement from the
+  // item's canonical position, then y, then x), so the
+  // same data produces the SAME assignment in any order.
+  // Obstacles: every point disc at the SHARED painted
+  // radii (chart.mjs MARKER_GEOMETRY — item 32: the
+  // endpoint ring reaches 11 px, plain discs 5.5 px,
+  // unscaled, because the paint is unscaled), every axis
+  // label, and every already-assigned item, all under the
+  // 4 px convention (+0.01 dust epsilon). No complete
+  // assignment fails closed.
+  const CALLOUT_CLEAR = 4;
+  const calloutItems = [];
+  const nameItems = [];
+  series.forEach((ser, si) => {
     const pts = allPts[si];
     const peakI = ser.points.indexOf(ser.points.reduce((a, b) => (b.value > a.value ? b : a)));
-    const CALLOUT_CLEAR = 4;
     for (const i of new Set([0, peakI, n - 1])) {
       const vt = ser.points[i].valueText;
       const vw = measureText(vt, 'garamond700', valueSize);
       const [px, py] = pts[i];
-      const discR = i === n - 1 ? 10 : 5.5;
-      const gap = discR + CALLOUT_CLEAR;
+      const gap = markerReach(i === n - 1) + CALLOUT_CLEAR;
       const centeredX = Math.max(plot.x, Math.min(plot.x + plot.w - vw, px - vw / 2));
       const sideX = i === 0 ? px + gap : px - gap - vw;
-      const candidates = [
-        { x: centeredX, y: py - gap - valueH },
-        { x: centeredX, y: py + gap },
-        { x: sideX, y: py - valueH / 2 },
-      ];
-      const inside = (b) => b.x >= plot.x - 0.01 && b.y >= plot.y - 0.01
-        && b.x + vw <= plot.x + plot.w + 0.01 && b.y + valueH <= plot.y + plot.h + 0.01;
-      const clear = (b) => !placed.some((q) => b.x < q.x + q.w + 4 && q.x < b.x + vw + 4
-        && b.y < q.y + valueH + 4 && q.y < b.y + valueH + 4)
-        && !hitsDisc(b.x, b.y, vw);
-      const pick = candidates.find((b) => inside(b) && clear(b));
-      if (!pick) {
-        throw new LimitError(`${shot.shot_id}: DualLineChart callout ${JSON.stringify(vt)} (series ${si} point ${i}) cannot be placed clear of its marker and the other callouts inside the plot`);
-      }
-      placed.push({ x: pick.x, y: pick.y, w: vw });
-      callouts.push(chartLabel(vt, pick.x, pick.y, vw, 'garamond700', valueSize, SERIES_COLORS[si], 'left', 'callout'));
+      calloutItems.push({
+        kind: 'callout', si, i, text: vt, w: vw, h: valueH,
+        anchorX: px, anchorY: py, cx: centeredX, sideX, py, gap,
+        canonX: centeredX, canonY: py - gap - valueH,
+      });
     }
-    // Series name at the final point: right edge clear of the
-    // endpoint ring (the name ends 18px left of the point),
-    // vertically centred on the point, shifted clear of the
-    // placed callouts when it would touch one. (First render
-    // proof: a name right-aligned TO the point printed over
-    // the ring — 'CLAIM◯' — and into its own callout.)
     const nw = measureText(ser.name, 'garamond700', labelSize);
     const nx = pts[n - 1][0] - 18 * s - nw;
-    let ny = pts[n - 1][1] - valueH / 2;
-    const hitsPlaced = (y) => placed.some((q) => nx < q.x + q.w + 4 && q.x < nx + nw + 4
-      && y < q.y + valueH + 4 && q.y < y + valueH + 4)
-      || hitsDisc(nx, y, nw);
-    for (let tries = 0; tries < 4 && hitsPlaced(ny); tries++) {
-      ny += (tries % 2 === 0 ? 1 : -1) * (valueH + 4) * Math.ceil((tries + 1) / 2);
+    nameItems.push({
+      kind: 'name', si, i: n - 1, text: ser.name, w: nw, h: valueH,
+      anchorX: pts[n - 1][0], anchorY: pts[n - 1][1],
+      fixedX: nx, canonX: nx, canonY: pts[n - 1][1] - valueH / 2,
+    });
+  });
+  const canonicalOrder = (a, b) => a.anchorX - b.anchorX
+    || a.anchorY - b.anchorY
+    || (a.text < b.text ? -1 : a.text > b.text ? 1 : 0);
+  calloutItems.sort(canonicalOrder);
+  nameItems.sort(canonicalOrder);
+  const separated = (x, y, w, h, q) => (
+    x + w + CALLOUT_CLEAR <= q.x + 0.01 || q.x + q.w + CALLOUT_CLEAR <= x + 0.01
+    || y + h + CALLOUT_CLEAR <= q.y + 0.01 || q.y + q.h + CALLOUT_CLEAR <= y + 0.01);
+  const hitsAxis = (x, y, w, h) => labels.some((lab) => !separated(x, y, w, h, lab));
+  const insidePlot = (x, y, w, h) => x >= plot.x - 0.01 && y >= plot.y - 0.01
+    && x + w <= plot.x + plot.w + 0.01 && y + h <= plot.y + plot.h + 0.01;
+  const xOverlapSpan = (x, w, ox, ow) => x < ox + ow + CALLOUT_CLEAR
+    && ox < x + w + CALLOUT_CLEAR;
+  // Callout candidates (the brief's set): the three
+  // canonical positions, plus flush above/below every
+  // x-overlapping disc and axis label at the canonical x.
+  // Callouts stay anchored to their point — a callout that
+  // could wander the whole column would make genuinely
+  // cornered data unrefusable, and a value number belongs
+  // next to its point anyway.
+  function candidatesFor(item) {
+    const set = new Map();
+    const add = (x, y) => {
+      const rx = round2(x);
+      const ry = round2(y);
+      set.set(`${rx},${ry}`, { x: rx, y: ry });
+    };
+    add(item.cx, item.py - item.gap - item.h);       // above
+    add(item.cx, item.py + item.gap);                // below
+    add(item.sideX, item.py - item.h / 2);           // beside
+    for (const d of discs) {
+      if (xOverlapSpan(item.cx, item.w, d.x - d.r, 2 * d.r)) {
+        add(item.cx, d.y - d.r - CALLOUT_CLEAR - item.h);
+        add(item.cx, d.y + d.r + CALLOUT_CLEAR);
+      }
     }
-    ny = Math.max(plot.y, Math.min(plot.y + plot.h - valueH, ny));
-    if (hitsPlaced(ny)) {
-      // v2.10 (lab F-CHART-1): DEFER, do not throw. When both
-      // series end at the same value at the axis minimum, the
-      // second name must clear BOTH series' final callouts in
-      // the corner and none of the four stepped positions is
-      // clear — v2.9 threw here, before the post-loop joint
-      // stagger (which searches edge/flush positions too)
-      // could run, so the exact same-close chart was
-      // unrepresentable. The joint search below decides; it
-      // still fails closed when no feasible pair exists.
-      nameDeferred[si] = true;
+    for (const lab of labels) {
+      if (xOverlapSpan(item.cx, item.w, lab.x, lab.w)) {
+        add(item.cx, lab.y - CALLOUT_CLEAR - item.h);
+        add(item.cx, lab.y + lab.h + CALLOUT_CLEAR);
+      }
     }
-    const nameLabel = chartLabel(ser.name, nx, ny, nw, 'garamond700', labelSize, SERIES_COLORS[si], 'left', 'series-name');
-    callouts.push(nameLabel);
-    nameLabels.push(nameLabel);
-    // The name is NOT added to `placed`: names are placed
-    // around the callouts, never the other way round — a name
-    // in `placed` starved the other series' mid callout of
-    // every candidate in the crossing edge case. The post-loop
-    // pass below shifts names clear of ALL callouts instead.
+    return [...set.values()].sort((a, b) =>
+      (Math.abs(a.x - item.canonX) + Math.abs(a.y - item.canonY))
+        - (Math.abs(b.x - item.canonX) + Math.abs(b.y - item.canonY))
+      || a.y - b.y || a.x - b.x);
+  }
+  const assigned = new Map();
+  const placedBoxes = [];
+  let searchSteps = 0;
+  const SEARCH_BUDGET = 500000;
+  function assign(k) {
+    if (k === calloutItems.length) return true;
+    const item = calloutItems[k];
+    for (const c of candidatesFor(item)) {
+      if (++searchSteps > SEARCH_BUDGET) return false;
+      if (!insidePlot(c.x, c.y, item.w, item.h)) continue;
+      if (hitsDisc(c.x, c.y, item.w)) continue;
+      if (hitsAxis(c.x, c.y, item.w, item.h)) continue;
+      if (placedBoxes.some((q) => !separated(c.x, c.y, item.w, item.h, q))) continue;
+      assigned.set(item, c);
+      placedBoxes.push({ x: c.x, y: c.y, w: item.w, h: item.h });
+      if (assign(k + 1)) return true;
+      assigned.delete(item);
+      placedBoxes.pop();
+    }
+    return false;
+  }
+  if (!assign(0)) {
+    throw new LimitError(`${shot.shot_id}: DualLineChart names and callouts cannot be placed jointly clear of the markers, axis labels and each other inside the plot`);
+  }
+  // Name pair search: each name's x is fixed (the existing
+  // rule: right edge 18*s left of the final point), so the
+  // pair is a search over STATIC candidate y's per name —
+  // the centred y, the plot edges, and flush above/below
+  // every x-overlapping disc, axis label and callout
+  // CANDIDATE position. (Flush positions around already
+  // PLACED names are deliberately NOT candidates: each
+  // placed name would mint a new escape slot above itself,
+  // and the corner case this search exists to decide —
+  // both series ending together at the axis floor — could
+  // never refuse. Verified empirically: with dynamic
+  // flushes, 14k+ hunted datasets produced no refusal.)
+  // Feasibility is tested against the placed callouts,
+  // the discs, the axis labels and the sibling's y; the
+  // feasible pair with the least total movement wins
+  // (canonical tie-break), so the verdict and the
+  // geometry are declaration-order free.
+  const calloutCandidateBoxes = calloutItems.flatMap((it) =>
+    candidatesFor(it).map((c) => ({ x: c.x, y: c.y, w: it.w, h: it.h })));
+  function nameCandidates(nm) {
+    const set = new Set();
+    const add = (y) => set.add(round2(Math.max(plot.y,
+      Math.min(plot.y + plot.h - nm.h, y))));
+    add(nm.canonY);
+    add(plot.y);
+    add(plot.y + plot.h - nm.h);
+    for (const d of discs) {
+      if (xOverlapSpan(nm.fixedX, nm.w, d.x - d.r, 2 * d.r)) {
+        add(d.y - d.r - CALLOUT_CLEAR - nm.h);
+        add(d.y + d.r + CALLOUT_CLEAR);
+      }
+    }
+    for (const lab of labels) {
+      if (xOverlapSpan(nm.fixedX, nm.w, lab.x, lab.w)) {
+        add(lab.y - CALLOUT_CLEAR - nm.h);
+        add(lab.y + lab.h + CALLOUT_CLEAR);
+      }
+    }
+    for (const cb of calloutCandidateBoxes) {
+      if (xOverlapSpan(nm.fixedX, nm.w, cb.x, cb.w)) {
+        add(cb.y - CALLOUT_CLEAR - nm.h);
+        add(cb.y + cb.h + CALLOUT_CLEAR);
+      }
+    }
+    return [...set].sort((a, b) =>
+      Math.abs(a - nm.canonY) - Math.abs(b - nm.canonY) || a - b);
+  }
+  function nameFeasible(nm, y, other) {
+    if (!insidePlot(nm.fixedX, y, nm.w, nm.h)) return false;
+    if (hitsDisc(nm.fixedX, y, nm.w)) return false;
+    if (hitsAxis(nm.fixedX, y, nm.w, nm.h)) return false;
+    if (placedBoxes.some((q) => !separated(nm.fixedX, y, nm.w, nm.h, q))) return false;
+    if (other && !separated(nm.fixedX, y, nm.w, nm.h,
+        { x: other.nm.fixedX, y: other.y, w: other.nm.w, h: other.nm.h })) return false;
+    return true;
+  }
+  const [nmA, nmB] = nameItems;
+  let bestPair = null;
+  for (const ya of nameCandidates(nmA)) {
+    if (!nameFeasible(nmA, ya, null)) continue;
+    for (const yb of nameCandidates(nmB)) {
+      if (!nameFeasible(nmB, yb, { nm: nmA, y: ya })) continue;
+      const cost = Math.abs(ya - nmA.canonY) + Math.abs(yb - nmB.canonY);
+      if (!bestPair || cost < bestPair.cost - 1e-9
+          || (Math.abs(cost - bestPair.cost) <= 1e-9
+              && (ya < bestPair.ya || (ya === bestPair.ya && yb < bestPair.yb)))) {
+        bestPair = { ya, yb, cost };
+      }
+    }
+  }
+  if (!bestPair) {
+    throw new LimitError(`${shot.shot_id}: DualLineChart series names cannot be placed jointly clear of the callouts, markers and axis labels inside the plot`);
+  }
+  assigned.set(nmA, { x: nmA.fixedX, y: bestPair.ya });
+  assigned.set(nmB, { x: nmB.fixedX, y: bestPair.yb });
+  const callouts = [];
+  const outSeries = series.map((ser, si) => {
+    const pts = allPts[si];
+    const mine = [...calloutItems, ...nameItems].filter((it) => it.si === si)
+      .sort((a, b) => (a.kind === b.kind ? a.i - b.i : a.kind === 'callout' ? -1 : 1));
+    for (const it of mine) {
+      const c = assigned.get(it);
+      callouts.push(chartLabel(it.text, c.x, c.y, it.w,
+        'garamond700', it.kind === 'name' ? labelSize : valueSize,
+        SERIES_COLORS[si], 'left',
+        it.kind === 'name' ? 'series-name' : 'callout'));
+    }
     let length = 0;
     for (let i = 1; i < pts.length; i++) length += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
     return { line: pts, length: round2(length), color: SERIES_COLORS[si], name: ser.name };
   });
-  // Post-loop: shift each name clear of the OTHER series'
-  // callouts (placed after it in the loop), then stagger.
-  for (const [ni, nl] of nameLabels.entries()) {
-    const hits = (y) => placed.some((q) => nl.x < q.x + q.w + 4 && q.x < nl.x + nl.w + 4
-      && y < q.y + valueH + 4 && q.y < y + valueH + 4)
-      || hitsDisc(nl.x, y, nl.w);
-    let y = nl.y;
-    for (let tries = 0; tries < 4 && hits(y); tries++) {
-      y += (tries % 2 === 0 ? 1 : -1) * (valueH + 4) * Math.ceil((tries + 1) / 2);
-    }
-    y = Math.max(plot.y, Math.min(plot.y + plot.h - valueH, y));
-    if (hits(y)) {
-      // v2.10 (lab F-CHART-1): defer to the joint search
-      // below instead of throwing (see the in-loop note).
-      nameDeferred[ni] = true;
-    } else {
-      nl.y = round2(y);
-    }
-  }
-  // Name-vs-name stagger: the two end names must not overlap.
-  // v2.9 (item 22; harvest-7 audit-3 #11): the v2.7 stagger
-  // moved the lower name down (or the upper up) WITHOUT
-  // re-checking the callouts — when both series end at the
-  // same value, a name landed exactly on the other series'
-  // final callout (53.88 px overlap, reproduced). The stagger
-  // is now a joint candidate search: each name's x is fixed,
-  // so every position that can be clear is its current spot,
-  // a plot edge, or flush against an obstacle's or the
-  // sibling's edge; the feasible pair with the least total
-  // movement wins, and no feasible pair fails closed like
-  // every other unplaceable name.
-  //
-  // v2.10 (lab F-CHART-1 + F-COLD-1): the search is no longer
-  // gated on the names overlapping each other — it runs
-  // whenever either name was deferred by the stepped
-  // searches above or still touches an obstacle, and its
-  // obstacle set includes the point discs (D4), with
-  // disc-flush candidates. This is the pass that places the
-  // second name in the same-value-at-the-minimum corner.
-  const _nameHits = (nl) => placed.some((q) => nl.x < q.x + q.w + 4 && q.x < nl.x + nl.w + 4
-    && nl.y < q.y + valueH + 4 && q.y < nl.y + valueH + 4)
-    || hitsDisc(nl.x, nl.y, nl.w);
-  if (Math.abs(nameLabels[0].y - nameLabels[1].y) < valueH + 4
-      || nameDeferred[0] || nameDeferred[1]
-      || _nameHits(nameLabels[0]) || _nameHits(nameLabels[1])) {
-    const [n0, n1] = nameLabels;
-    const clearOf = (nl, y) => !placed.some((q) => nl.x < q.x + q.w + 4 && q.x < nl.x + nl.w + 4
-      && y < q.y + valueH + 4 && q.y < y + valueH + 4)
-      && !hitsDisc(nl.x, y, nl.w);
-    const pairClear = (ya, yb) => !(n0.x < n1.x + n1.w + 4 && n1.x < n0.x + n0.w + 4
-      && ya < yb + valueH + 4 && yb < ya + valueH + 4);
-    const candsFor = (nl, sib) => {
-      const set = new Set([nl.y, plot.y, plot.y + plot.h - valueH,
-                           sib.y + valueH + 4, sib.y - valueH - 4]);
-      for (const q of placed) {
-        if (nl.x < q.x + q.w + 4 && q.x < nl.x + nl.w + 4) {
-          set.add(q.y + valueH + 4);
-          set.add(q.y - valueH - 4);
-        }
-      }
-      for (const d of discs) {
-        if (nl.x < d.x + d.r + 4 && d.x - d.r < nl.x + nl.w + 4) {
-          set.add(d.y + d.r + 4);
-          set.add(d.y - d.r - 4 - valueH);
-        }
-      }
-      return [...set].map((c) => round2(Math.max(plot.y, Math.min(plot.y + plot.h - valueH, c))));
-    };
-    let best = null;
-    for (const ya of candsFor(n0, n1)) {
-      if (!clearOf(n0, ya)) continue;
-      for (const yb of candsFor(n1, n0)) {
-        if (!clearOf(n1, yb) || !pairClear(ya, yb)) continue;
-        const cost = Math.abs(ya - n0.y) + Math.abs(yb - n1.y);
-        if (!best || cost < best.cost) best = { ya, yb, cost };
-      }
-    }
-    if (!best) {
-      throw new LimitError(`${shot.shot_id}: DualLineChart series names cannot be staggered clear of each other and the callouts`);
-    }
-    n0.y = best.ya;
-    n1.y = best.yb;
-  }
-  // Final clearance assertion (v2.10, D4): every callout and
-  // name box must clear every point disc and every other
-  // label box under the same 4 px algebra the placement
-  // passes use. The passes above construct clearance; this
-  // assertion is the fail-closed net behind them — a
-  // placement path that ever lets a label onto a marker
+  // Final clearance assertion (v2.10, D4; extended v2.11
+  // Batch 7): every callout and name box must clear every
+  // point disc, every other label box, and every axis
+  // label under the same 4 px algebra the search uses.
+  // The search constructs clearance; this assertion is
+  // the fail-closed net behind it — a placement path that
+  // ever lets a label onto a marker or an axis label
   // fails the build here instead of shipping the overlap
   // (the lab's S14 shipped exactly that at v2.9).
+  // The net uses the placement algebra verbatim — the
+  // same separated() predicate with its 0.01 dust epsilon
+  // (a designed exact-4 clearance must not flip on float
+  // dust: 460.22 + 36.54 + 4 = 500.75999... < 500.76).
   for (const b of callouts) {
     if (hitsDisc(b.x, b.y, b.w)) {
       throw new LimitError(`${shot.shot_id}: DualLineChart label ${JSON.stringify(b.text)} ends on a series marker — placement failed its own clearance rule (v2.10, D4)`);
     }
     for (const q of callouts) {
-      if (q !== b && b.x < q.x + q.w + 4 && q.x < b.x + b.w + 4
-          && b.y < q.y + valueH + 4 && q.y < b.y + valueH + 4) {
+      if (q !== b && !separated(b.x, b.y, b.w, b.h, q)) {
         throw new LimitError(`${shot.shot_id}: DualLineChart labels ${JSON.stringify(b.text)} and ${JSON.stringify(q.text)} end overlapping — placement failed its own clearance rule (v2.10, D4)`);
+      }
+    }
+    for (const lab of labels) {
+      if (!separated(b.x, b.y, b.w, b.h, lab)) {
+        throw new LimitError(`${shot.shot_id}: DualLineChart label ${JSON.stringify(b.text)} ends over axis label ${JSON.stringify(lab.text)} — placement failed its own clearance rule (v2.11, H-2)`);
       }
     }
   }
@@ -3049,6 +3294,13 @@ export function layoutShot(shot, env) {
       throw new LimitError(`${shot.shot_id}: unhandled template ${shot.template}`);
   }
   const { registration, registration_residuals } = registrationFor(shot, elements);
+  // v2.11 Batch 7 (H-2/H-5): the registration is asserted
+  // complete and clear on EVERY build, under the default
+  // configuration — a drawable without registration, or
+  // two foreground drawables painted over each other with
+  // no legal role relation, fail the build here.
+  assertRegistrationComplete(shot.shot_id, elements, registration, registration_residuals);
+  assertRegistrationClearance(shot.shot_id, registration);
   return { shot_id: shot.shot_id, template: shot.template, elements, registration, registration_residuals };
 }
 
