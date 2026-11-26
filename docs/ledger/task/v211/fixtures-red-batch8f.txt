@@ -1,0 +1,20 @@
+RED RUN — scripts/test_v211_batch8f.py against the pre-fix tree (HEAD 1bd6bac), 2026-11-26
+20 tests: FAILED (failures=7, errors=7). The 7 assertion failures are the defect fixtures
+(item 23 tail, item 25 cue-end truncation, item 26 both carry shapes, independence,
+stale-early, unscanned-after-cue-end); the 7 errors are the seal-binding class
+(episode_state._alignment_binding_errors does not exist yet). 6 guards pass pre-fix.
+
+ERROR: test_edited_artifact_refused (__main__.AlignmentSealBinding.test_edited_artifact_refused)
+ERROR: test_missing_binding_refused_after_adoption (__main__.AlignmentSealBinding.test_missing_binding_refused_after_adoption)
+ERROR: test_missing_binding_tolerated_before_adoption (__main__.AlignmentSealBinding.test_missing_binding_tolerated_before_adoption)
+ERROR: test_narration_linkage_refused (__main__.AlignmentSealBinding.test_narration_linkage_refused)
+ERROR: test_tampered_artifact_file_refused (__main__.AlignmentSealBinding.test_tampered_artifact_file_refused)
+ERROR: test_valid_binding_stands (__main__.AlignmentSealBinding.test_valid_binding_stands)
+ERROR: test_wrong_file_hash_refused (__main__.AlignmentSealBinding.test_wrong_file_hash_refused)
+FAIL: test_atom_starting_after_shot_end_is_decided (__main__.CarryFlushUnconditional.test_atom_starting_after_shot_end_is_decided)
+FAIL: test_atom_starting_exactly_at_shot_end_is_decided (__main__.CarryFlushUnconditional.test_atom_starting_exactly_at_shot_end_is_decided)
+FAIL: test_cue_end_inside_the_shot_never_truncates (__main__.D7CapRescoped.test_cue_end_inside_the_shot_never_truncates)
+FAIL: test_independence_cue_and_atoms_corrupted_together (__main__.AlignmentAuthority.test_independence_cue_and_atoms_corrupted_together)
+FAIL: test_stale_early_cue_fails (__main__.AlignmentAuthority.test_stale_early_cue_fails)
+FAIL: test_sub_atom_tail_before_the_cut_is_a_finding (__main__.BoundaryExemptionDeleted.test_sub_atom_tail_before_the_cut_is_a_finding)
+FAIL: test_unscanned_words_after_cue_end_fail (__main__.AlignmentAuthority.test_unscanned_words_after_cue_end_fail)

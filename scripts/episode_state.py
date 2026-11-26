@@ -4,7 +4,7 @@
 Usage:
   episode_state.py record STATE STAGE ARTIFACT --by WHO [--date YYYY-MM-DD]
       [--synthesis-requests N] [--repair-requests N] [--repair-log REF]
-      [--tts-journal FILE]
+      [--tts-journal FILE] [--narration-alignment FILE]
       [--attestations FILE] [--cold-review FILE] [--stills-review FILE]
       [--byte-source FILE] [--evidence FILE] [--preflight FILE]
       [--backfill-register ROW]
@@ -32,6 +32,15 @@ relative to the record, like --preflight's binding), and the
 gate validates the journal's contents against the recorded
 counts (V1; the lab's F-VOICE-1: without this flag the
 documented CLI path could not seal a voice stage at all).
+--narration-alignment takes the sealed narration alignment
+artifact (narration-alignment/1, built by
+narration_alignment.py from the locked narration and the
+ASR stream): the voice entry binds it as
+checks.narration_alignment {artifact, sha256}, and the gate
+verifies the artifact's internal consistency and its
+narration linkage against the record's text_lock binding
+(v2.11, Class F; required for governed voice entries dated
+on or after 2026-11-26).
 A scene_sample or full_render stage dated on or after
 2026-11-22 additionally requires --cold-review, a JSON file
 holding the entry's cold_review record {file_sha256, routes,
@@ -84,6 +93,7 @@ def main(argv=None):
     r.add_argument('--repair-requests', type=int)
     r.add_argument('--repair-log')
     r.add_argument('--tts-journal')
+    r.add_argument('--narration-alignment')
     r.add_argument('--attestations')
     r.add_argument('--cold-review')
     r.add_argument('--stills-review')
@@ -127,6 +137,12 @@ def main(argv=None):
                     'artifact': a.tts_journal,
                     'sha256': hashlib.sha256(
                         Path(a.tts_journal).read_bytes()).hexdigest()}
+            if a.narration_alignment is not None:
+                provided['narration_alignment'] = {
+                    'artifact': a.narration_alignment,
+                    'sha256': hashlib.sha256(
+                        Path(a.narration_alignment)
+                        .read_bytes()).hexdigest()}
             checks = provided or None
             attestations = None
             if a.attestations is not None:

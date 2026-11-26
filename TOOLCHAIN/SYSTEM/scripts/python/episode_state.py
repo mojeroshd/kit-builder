@@ -3079,6 +3079,8 @@ def stage_rule_errors(record, stage, entry=None, base=None,
                     'and post-repair verification) [K06]')
     if stage == 'voice':
         errors.extend(_tts_journal_errors(entry, base))
+        errors.extend(_alignment_binding_errors(record, entry,
+                                                base))
     if stage in COLD_REVIEW_STAGES:
         errors.extend(_cold_review_errors(stage, entry, base=base))
     if stage in STILLS_REVIEW_STAGES:
@@ -3372,6 +3374,144 @@ def _tts_journal_errors(entry, base):
                 ' — a recorded count must mean the journal shows '
                 'exactly that many (V1)')
     return errors
+
+
+_ALIGNMENT_TOOL = None
+
+
+def _alignment_tool():
+    """The sealed narration alignment tool (v2.11, Class M3):
+    loaded by file location from the frozen tools dir and
+    cached — the _check_runner pattern. episode_state
+    consumes the ONE module's artifact_problems; the
+    artifact's internal-consistency contract (schema,
+    self-hash, counts) is never copied here."""
+    global _ALIGNMENT_TOOL
+    if _ALIGNMENT_TOOL is None:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            'narration_alignment',
+            _frozen_tools_dir() / 'narration_alignment.py')
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        _ALIGNMENT_TOOL = mod
+    return _ALIGNMENT_TOOL
+
+
+# The Class F adoption date (a policy cutoff of the
+# COLD_REVIEW_CUTOFF kind — a fact about when the pipeline
+# began requiring the binding, not a release date): governed
+# voice entries whose applicability date falls on or after
+# it must bind the sealed narration alignment.
+ALIGNMENT_FROM = '2026-11-26'
+
+
+def _alignment_binding_errors(record, entry, base):
+    """Sealed-alignment binding (v2.11, Class F, Batch 8).
+
+    Batch 5 built the sealed narration alignment artifact
+    (narration-alignment/1: the locked narration aligned to
+    the ASR stream, hash-chained to both) and its docstring
+    named this binding as the Batch 8-F integration point:
+    word_sync's cross-validation is only as strong as the
+    seal standing behind the artifact it consumes. A
+    governed voice entry binds the artifact in
+    checks.narration_alignment ({artifact, sha256}) — the
+    _evidence_errors pattern, like the V1 TTS journal — and
+    the gate verifies:
+      - the bound file's bytes hash to the recorded sha256;
+      - the artifact is internally consistent (its own
+        alignment_sha256 and counts, via the ONE alignment
+        module's artifact_problems);
+      - its narration_sha256 equals the digest of the
+        record's text_lock narration, RECOMPUTED from the
+        bound narration bytes (Batch 2's doctrine — the
+        recorded text_lock sha256 is never trusted as the
+        comparison value).
+    The artifact's asr_sha256 linkage is enforced at
+    consumption: word_sync refuses an audited stream whose
+    hash differs from the alignment's.
+
+    Applicability: the binding is REQUIRED for governed
+    voice entries whose applicability date is on or after
+    ALIGNMENT_FROM (an unparseable applicability date fails
+    closed, the _rule_binds pattern). Earlier governed
+    entries (E8–E10) sealed before the pipeline required
+    the artifact and are not retro-failed; a binding that
+    IS present is verified at any date. Non-governed
+    entries are untouched.
+    """
+    if not _is_governed(entry):
+        return []
+    checks = entry.get('checks')
+    if not isinstance(checks, dict):
+        checks = {}
+    binding = checks.get('narration_alignment')
+    bound = isinstance(binding, dict) \
+        and isinstance(binding.get('artifact'), str) \
+        and isinstance(binding.get('sha256'), str)
+    app = _applicability_date(entry)
+    required = app is None \
+        or app >= _parse_date(ALIGNMENT_FROM)
+    if not bound:
+        if not required:
+            return []
+        return ["stage 'voice' must bind the sealed narration "
+                'alignment in checks.narration_alignment '
+                '({artifact, sha256}) — word_sync '
+                'cross-validates against the alignment, so '
+                'the seal stands behind the exact artifact '
+                'it consumes (v2.11, Class F)']
+    if base is None:
+        # v2.11 (Class M1 pattern): the binding cannot be
+        # resolved without the record's directory — the
+        # check could not run.
+        return [_check_runner().incomplete_marker(
+            "stage 'voice' narration-alignment binding check "
+            'could not run: no record directory was supplied '
+            'to resolve the binding against (v2.11, '
+            'Class F)')]
+    try:
+        path = _artifact_path(base, binding['artifact'])
+    except ValueError:
+        return ["stage 'voice' narration_alignment path "
+                'escapes the record directory: '
+                + binding['artifact']]
+    if not path.is_file():
+        return ["stage 'voice' narration_alignment is "
+                'missing: ' + str(path)]
+    raw = path.read_bytes()
+    if _digest(raw) != binding['sha256']:
+        return ["stage 'voice' narration_alignment has "
+                'changed since it was bound (SHA-256 '
+                'mismatch): ' + str(path)]
+    try:
+        art = json.loads(raw.decode('utf-8'))
+    except ValueError:
+        return ["stage 'voice' narration_alignment is not "
+                'readable JSON: ' + str(path)]
+    problems = _alignment_tool().artifact_problems(art)
+    if problems:
+        return ["stage 'voice' narration_alignment is not "
+                'an internally consistent '
+                'narration-alignment/1 record: '
+                + '; '.join(problems)]
+    locked = _locked_narration_sha(record, base)
+    if locked is None:
+        return [_check_runner().incomplete_marker(
+            "stage 'voice' narration-alignment narration "
+            'linkage could not be checked: the record\'s '
+            'text_lock narration bytes are unavailable to '
+            'recompute their digest (v2.11, Class F)')]
+    if art.get('narration_sha256') != locked:
+        return ["stage 'voice' narration_alignment binds "
+                'narration sha256 '
+                + str(art.get('narration_sha256'))
+                + ' but the record\'s text_lock narration '
+                'recomputes to ' + locked + ' — the alignment '
+                'was sealed against another narration cut '
+                '(v2.11, Class F)']
+    return []
 
 
 def _evidence_errors(base, stage, entry):

@@ -523,6 +523,16 @@ class PackagerClosure(unittest.TestCase):
 
 class WordSyncTerminalCarry(unittest.TestCase):
     def test_carry_atom_starting_after_shot_end_is_incomplete(self):
+        # CE-8F-1 (v2.11, Batch 8F): this fixture was Batch
+        # 1's F-36 disposition — the boundary-atom carry
+        # recorded INCOMPLETE. Adjudication §14 + brief row 9
+        # (Class F, item 26) supersede it: the carry flush is
+        # UNCONDITIONAL at shot end, so the shape is decided
+        # as a problem, not routed to the incomplete channel
+        # (where the 3-value pair_shot contract dropped it).
+        # The M1 channel itself is untouched; this one
+        # outcome changed hands. Re-shaped in Batch 8F with
+        # the shape and stamps unchanged.
         import word_sync_audit as wsa
         shot = {"shot_id": "S1", "start": 0.0, "end": 6.0,
                 "template": "KineticStatement",
@@ -532,16 +542,19 @@ class WordSyncTerminalCarry(unittest.TestCase):
                               {"text": "bank", "at": 1.0}]}}}
         asr = [{"word": "The", "start": 0.1, "end": 0.4},
                {"word": "bankers", "start": 6.2, "end": 7.0}]
-        # The hole at baseline: no problem is reported — the
-        # atom starts after the shot end, so the v2.10 flush
-        # treats the word as the next shot's, while this shot's
-        # display token consumed its head.
+        # The hole at Batch 1's baseline: no problem was
+        # reported — the atom starts after the shot end, so
+        # the v2.10 flush treated the word as the next
+        # shot's, while this shot's display token consumed
+        # its head. Post-F the flush decides it.
         _, problems, _ = wsa.pair_shot(shot, asr)
-        self.assertEqual(problems, [])
+        self.assertTrue(
+            any("not fully shown" in p for p in problems),
+            problems)
         violations, stats = wsa.audit(
             {"shots": [shot]}, asr, 0.05, 0.20)
-        self.assertTrue(stats.get("incomplete"),
-                        f"stats carry no incomplete: {stats}")
+        self.assertTrue(violations)
+        self.assertEqual(stats.get("incomplete"), [])
 
 
 class RenderChunksOutcomes(unittest.TestCase):

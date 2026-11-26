@@ -145,89 +145,276 @@ def _alignment_tool():
     return _ALIGNMENT_TOOL
 
 
-def _alignment_cross_check(paired_stream, alignment,
-                           late_tol):
-    """v2.11 (Class M3, item c): cross-validate the audit's
-    own pairings against the SEALED narration alignment —
-    the reference the cue builder cannot rewrite. The
-    paired display tokens are grouped into canonical tokens
-    by the alignment tool's replay (the ONE normalizer is
-    the only grammar); the episode's statement token stream
-    must match the sealed narration token stream IN ORDER,
-    and each matched token's paired onset must agree with
-    the sealed onset. A stale cue validated by agreement
-    with its own atoms fails here even when every pairing
-    above passed.
+def _scan_cross_shot_accounting(violations, shots,
+                                scan_notes):
+    """v2.11 (Class F): cross-shot accounting for the
+    full-consumption scan. pair_shot's scan is deliberately
+    per-shot and unconditional — the boundary exemption is
+    deleted, so a form starting inside a shot and consumed
+    by nothing IS charged there. At the EPISODE level,
+    though, a charged form has three possible owners,
+    decided by where its MIDPOINT falls (the module's
+    straddle doctrine, the same rule the cross-shot
+    staleness check and the alignment coverage use):
+      - midpoint inside THIS shot's span: this shot's
+        omission — the charge stands;
+      - midpoint inside a NON-statement shot's span:
+        document/photo/chart shots carry narration without
+        displaying words, so the form is carried speech
+        word_sync never demanded of any display — the
+        charge is withdrawn;
+      - midpoint inside ANOTHER statement shot's span: the
+        charge stands UNLESS that shot's pairing actually
+        consumed the form (the E9_52 shape — the next
+        shot's first word, stamped a hair before the cut):
+        the word IS shown on screen, one shot later.
+    A sub-atom tail (item 23) is consumed by no shot, and
+    its charge stands wherever it lands; a word omitted
+    deep inside a shot is in its own midpoint span and
+    stands. The E10 corpus is the evidence for the two
+    withdrawals: 14 boundary forms, 8 consumed by the next
+    statement shot, 6 carried by the following
+    document/chart shot — and no genuine omission among
+    them. Fully rescued shots lose the violation;
+    partially rescued shots keep one naming only the
+    unrescued forms."""
+    if not scan_notes:
+        return violations
+    paired_ids = {n["sid"] for n in scan_notes}
+    consumed = {n["sid"]: n["consumed"] for n in scan_notes}
 
-    The match is an onset-guided monotone assignment (a
-    small DP), NOT a text-only sequence match: narration
-    repeats phrases, and a text-only matcher aligns a
-    repeated statement block to its FIRST occurrence,
-    manufacturing onset disagreements on genuine data (the
-    E10 corpus run: 'to' paired at 79.11s matched to the
-    sealed 52.48s occurrence). Costs: skipping a narration
-    token is cheap (statements excerpt the narration);
-    matching equal tokens is free when the onsets agree
-    and expensive when they do not; skipping a statement
-    token is the most expensive (it is the violation)."""
+    def owner_of(mid):
+        for s in shots:
+            if s["start"] <= mid < s["end"]:
+                return s
+        return None
+
+    drop = set()
+    replace = {}
+    for note in scan_notes:
+        forms = note["leftover_forms"]
+        if not forms:
+            continue
+        sid = note["sid"]
+        kept = []
+        for f, astart, aend in forms:
+            mid = (astart + aend) / 2
+            owner = owner_of(mid)
+            if owner is None or owner.get("shot_id") == sid:
+                kept.append(f)
+                continue
+            oid = owner.get("shot_id")
+            if oid not in paired_ids:
+                continue  # carried by a non-statement shot
+            if any(abs(astart - c) < 1e-6
+                   for c in consumed.get(oid, ())):
+                continue  # shown by the owning shot
+            kept.append(f)
+        if len(kept) == len(forms):
+            continue
+        msg = (f"{sid}: spoken forms not shown on screen: "
+               f"{' '.join(f for f, *_ in forms)!r} "
+               f"(speech the statement omits)")
+        for idx, v in enumerate(violations):
+            if v == msg:
+                if kept:
+                    replace[idx] = (
+                        f"{sid}: spoken forms not shown on "
+                        f"screen: {' '.join(kept)!r} "
+                        f"(speech the statement omits)")
+                else:
+                    drop.add(idx)
+                break
+    return [replace.get(i, v)
+            for i, v in enumerate(violations) if i not in drop]
+
+
+def _alignment_cross_check(paired_by_shot, alignment,
+                           late_tol, early_tol):
+    """v2.11 (Class M3, item c; Class F, item 25):
+    cross-validate the audit's own pairings against the
+    SEALED narration alignment — the reference the cue
+    builder cannot rewrite. The paired display tokens are
+    grouped into canonical tokens by the alignment tool's
+    replay (the ONE normalizer is the only grammar).
+
+    Batch 5's form matched the episode's whole paired
+    stream against the sealed stream with a DP that
+    skipped narration tokens at cost 1 and reported
+    nothing for them — necessary there, because statements
+    excerpt the narration, but it left the common-mode
+    hole item 25 names: a word the cue AND its Whisper
+    atoms omitted together was skipped in silence, so the
+    check consumed the very atoms it was built from.
+
+    Class F closes it by changing the domain, not the
+    matcher: the validation runs PER SHOT over the WHOLE
+    shot's coverage (addendum-sol #2). For every audited
+    statement shot, the sealed tokens whose onsets fall
+    inside the shot's span are its coverage, and the
+    shot's paired canonical tokens must account for ALL
+    of them, in order, with agreeing onsets:
+      - a sealed coverage token with no paired counterpart
+        is omitted speech — it fails however perfectly the
+        cue and the atoms agree with each other (the
+        independence fixture; the stale-EARLY cue, whose
+        sealed coverage runs past the statement's end);
+      - a paired token with no sealed counterpart inside
+        the shot, or whose paired onset disagrees with the
+        sealed onset, is a stale cue in the other direction
+        (stale-LATE) or a wrong narration cut.
+    Sealed tokens outside every audited shot's span —
+    speech carried by document/quote shots — are not
+    word_sync's coverage and are skipped by construction;
+    the per-shot domain is what makes the accounting
+    exact. The matcher stays an onset-guided monotone DP
+    (narration repeats phrases; a text-only matcher aligns
+    a repeated block to its first occurrence and
+    manufactures onset disagreements — the E10 corpus
+    run's 'to' at 79.11s vs the sealed 52.48s).
+
+    Coverage ownership is by the token's MIDPOINT, the
+    module's own straddle doctrine (the cross-shot
+    staleness check picks the next shot's first word the
+    same way, harvest-5 F15): a word stamped a few
+    hundredths before a frame-quantized cut but ending
+    substantively inside the next shot IS the next shot's
+    word, and a word merely ending at the cut is the
+    current shot's last word. The E10 corpus run is the
+    evidence: onset ownership flags 8 boundary tokens in
+    5 shots (a sentence's first word stamped 0.01 s before
+    its shot's start; the next sentence's first word
+    0.007 s before this shot's end), every one owned
+    cleanly by midpoint — except one: E10_46's "One" is a
+    0.02 s point stamp whose midpoint lands 0.0008 s
+    before its shot's start. So each shot's matchable set
+    is its core (midpoints inside the span) PLUS a fringe
+    of early_tol beyond each edge — the audit's own
+    frame-slop tolerance, the same allowance the pairing's
+    start edge runs on. Fringe membership only lets a
+    shot's pairing account for its own straddling words;
+    an omission is charged solely to a token's CORE owner,
+    and even then it is withdrawn when an adjacent audited
+    shot's display actually paired the token (the word is
+    on screen; the boundary, not the display, was
+    ambiguous). A token omitted deep inside a shot — the
+    independence shape — has no such rescue."""
     na = _alignment_tool()
-    spans = na.canonical_spans([t for t, _ in paired_stream])
-    stream = [(tok, paired_stream[i0][1])
-              for tok, i0, _i1 in spans]
     a_tokens = alignment["tokens"]
-    a_stream = [t["token"] for t in a_tokens]
-    n, m = len(stream), len(a_stream)
-    SKIP_A, BAD_ONSET, SKIP_S = 1, 50, 100
-    INF = float("inf")
 
-    def match_cost(i, j):
-        if stream[i][0] != a_stream[j]:
-            return INF
-        onset, sealed = stream[i][1], a_tokens[j].get("onset")
-        if onset is None or sealed is None:
-            return 0
-        return 0 if abs(onset - sealed) <= late_tol + 1e-9 \
-            else BAD_ONSET
+    def midpoint(t):
+        return (t["onset"] + t["end"]) / 2
 
-    dp = [[0] * (m + 1) for _ in range(n + 1)]
-    for j in range(1, m + 1):
-        dp[0][j] = j * SKIP_A
-    for i in range(1, n + 1):
-        dp[i][0] = i * SKIP_S
+    # First pass: match every shot against its demanded set
+    # (core + fringe), recording which sealed tokens (by
+    # global index) each shot accounted for.
+    per_shot = []
+    for shot, paired in paired_by_shot:
+        spans = na.canonical_spans([t for t, _ in paired])
+        stream = [(tok, paired[i0][1])
+                  for tok, i0, _i1 in spans]
+        core = [gi for gi, t in enumerate(a_tokens)
+                if t.get("onset") is not None
+                and shot["start"] <= midpoint(t) < shot["end"]]
+        fringe = [gi for gi, t in enumerate(a_tokens)
+                  if t.get("onset") is not None
+                  and (shot["start"] - early_tol <= midpoint(t)
+                       < shot["start"]
+                       or shot["end"] <= midpoint(t)
+                       < shot["end"] + early_tol)]
+        demanded = sorted(core + fringe)
+        sealed = [a_tokens[gi] for gi in demanded]
+        s_stream = [t["token"] for t in sealed]
+        n, m = len(stream), len(s_stream)
+        SKIP_A, BAD_ONSET, SKIP_S = 1, 50, 100
+        INF = float("inf")
+
+        def match_cost(i, j):
+            if stream[i][0] != s_stream[j]:
+                return INF
+            onset, sealed_onset = stream[i][1], \
+                sealed[j].get("onset")
+            if onset is None or sealed_onset is None:
+                return 0
+            return 0 if abs(onset - sealed_onset) \
+                <= late_tol + 1e-9 else BAD_ONSET
+
+        dp = [[0] * (m + 1) for _ in range(n + 1)]
         for j in range(1, m + 1):
-            dp[i][j] = min(
-                dp[i][j - 1] + SKIP_A,
-                dp[i - 1][j] + SKIP_S,
-                dp[i - 1][j - 1] + match_cost(i - 1, j - 1))
-    matched = {}
-    bad_onset = set()
-    i, j = n, m
-    while i > 0:
-        if j > 0 and dp[i][j] == dp[i - 1][j - 1] + match_cost(
-                i - 1, j - 1):
-            matched[i - 1] = j - 1
-            if match_cost(i - 1, j - 1) == BAD_ONSET:
-                bad_onset.add(i - 1)
-            i, j = i - 1, j - 1
-        elif j > 0 and dp[i][j] == dp[i][j - 1] + SKIP_A:
-            j -= 1
-        else:
-            i -= 1
+            dp[0][j] = j * SKIP_A
+        for i in range(1, n + 1):
+            dp[i][0] = i * SKIP_S
+            for j in range(1, m + 1):
+                dp[i][j] = min(
+                    dp[i][j - 1] + SKIP_A,
+                    dp[i - 1][j] + SKIP_S,
+                    dp[i - 1][j - 1] + match_cost(i - 1, j - 1))
+        matched = {}
+        bad_onset = set()
+        i, j = n, m
+        while i > 0 or j > 0:
+            if i > 0 and j > 0 \
+                    and match_cost(i - 1, j - 1) != INF \
+                    and dp[i][j] == dp[i - 1][j - 1] \
+                    + match_cost(i - 1, j - 1):
+                matched[i - 1] = j - 1
+                if match_cost(i - 1, j - 1) == BAD_ONSET:
+                    bad_onset.add(i - 1)
+                i, j = i - 1, j - 1
+            elif j > 0 and dp[i][j] == dp[i][j - 1] + SKIP_A:
+                j -= 1
+            elif i > 0:
+                i -= 1
+            else:
+                j -= 1
+        per_shot.append({
+            "shot": shot, "stream": stream, "demanded": demanded,
+            "sealed": sealed, "core": set(core),
+            "matched": matched, "bad_onset": bad_onset,
+            "accounted": {demanded[jj] for jj in matched.values()},
+        })
+    # Second pass: report, with the adjacent-shot rescue for
+    # core omissions.
     problems = []
-    for i, (tok, onset) in enumerate(stream):
-        j = matched.get(i)
-        if j is None:
+    for k, rec in enumerate(per_shot):
+        shot = rec["shot"]
+        sid = shot.get("shot_id", "?")
+        neighbours = set()
+        if k > 0:
+            neighbours |= per_shot[k - 1]["accounted"]
+        if k + 1 < len(per_shot):
+            neighbours |= per_shot[k + 1]["accounted"]
+        matched_local = set(rec["matched"].values())
+        for jj, gi in enumerate(rec["demanded"]):
+            if jj in matched_local or gi not in rec["core"]:
+                continue
+            if gi in neighbours:
+                continue
+            t = rec["sealed"][jj]
             problems.append(
-                f"sealed alignment: statement token {i} "
-                f"{tok!r} does not match the sealed narration "
-                f"alignment's token stream in order (stale "
-                f"shotlist or wrong narration cut)")
-        elif i in bad_onset:
-            problems.append(
-                f"sealed alignment: token {tok!r} paired at "
-                f"onset {onset:.2f}s disagrees with the "
-                f"sealed narration alignment's onset "
-                f"{a_tokens[j].get('onset'):.2f}s")
+                f"{sid}: sealed alignment: narration "
+                f"word {t['token']!r} spoken at "
+                f"{t['onset']:.2f}s inside this shot is "
+                f"not shown — a cue or atom stream "
+                f"omitting it proves nothing against "
+                f"the sealed alignment (v2.11, Class F, "
+                f"item 25)")
+        for i, (tok, onset) in enumerate(rec["stream"]):
+            jj = rec["matched"].get(i)
+            if jj is None:
+                problems.append(
+                    f"{sid}: sealed alignment: statement "
+                    f"token {i} {tok!r} does not match the "
+                    f"sealed narration alignment's coverage "
+                    f"of this shot (stale shotlist or wrong "
+                    f"narration cut)")
+            elif i in rec["bad_onset"]:
+                problems.append(
+                    f"{sid}: sealed alignment: token "
+                    f"{tok!r} paired at onset {onset:.2f}s "
+                    f"disagrees with the sealed narration "
+                    f"alignment's onset "
+                    f"{rec['sealed'][jj].get('onset'):.2f}s")
     return problems
 
 ONES = nn.ONES_WORDS
@@ -447,14 +634,23 @@ def load_adjudications(path):
 
 def pair_shot(shot, asr_words, variants=frozenset()):
     """The 3-value pairing (the established caller contract).
-    The terminal-carry incompletes pair_shot_full reports are
-    dropped here; audit() uses the full form."""
+    The incompletes pair_shot_full reports are dropped here;
+    audit() uses the full form. (v2.11, Class F: the
+    terminal carry no longer routes to the incomplete
+    channel — the flush is unconditional, a problem — so
+    nothing a caller must see is dropped any more.)"""
     pairs, problems, entries, _incomplete = pair_shot_full(
         shot, asr_words, variants)
     return pairs, problems, entries
 
 
 def pair_shot_full(shot, asr_words, variants=frozenset()):
+    pairs, problems, entries, incomplete, _lf = \
+        _pair_shot_full_impl(shot, asr_words, variants)
+    return pairs, problems, entries, incomplete
+
+
+def _pair_shot_full_impl(shot, asr_words, variants=frozenset()):
     """Pair display tokens with ASR onsets.
 
     Returns (pairs, problems, token_entries): pairs = list of dicts
@@ -474,6 +670,14 @@ def pair_shot_full(shot, asr_words, variants=frozenset()):
     against every legitimate spoken variant; and every spoken
     form starting inside the shot must be consumed — a leftover
     is a violation, not silence.
+
+    The impl additionally returns the leftover forms as
+    (form, start, end) tuples: audit() runs a cross-shot
+    accounting pass over them (a form another shot's
+    display consumed, or one carried by a non-statement
+    shot's span, is not this shot's omission — see
+    _scan_cross_shot_accounting). pair_shot_full keeps the
+    established 4-value contract for every other caller.
     """
     st = shot["props"]["statement"]
     tokens = st["text"].split()
@@ -512,7 +716,7 @@ def pair_shot_full(shot, asr_words, variants=frozenset()):
         problems.append(
             f"token integrity: words[] entries do not align with the "
             f"{len(tokens)} rendered tokens")
-        return [], problems, [], incomplete
+        return [], problems, [], incomplete, []
     for prev_i, r in riders:
         if prev_i < 0 or abs(r["at"] - token_entries[prev_i]["at"]) > 0.05:
             problems.append(
@@ -882,70 +1086,80 @@ def pair_shot_full(shot, asr_words, variants=frozenset()):
     # documents), so the common case, an atom ending past the
     # shot end, passed silently: ML.ai's repro (shot 0–6 s
     # showing "The bank", atom bankers 1.0–6.2) reported zero
-    # problems while the 5.9 s end fired. The verdict now keys
-    # on the atom's START: the atom began inside the shot and
-    # its head was consumed by this shot's own pairing, so the
-    # word is this shot's speech however far its padded end
-    # runs. An atom starting at or after the shot end belongs
-    # to the next shot and is not this shot's truncation.
+    # problems while the 5.9 s end fired. The v2.10 verdict
+    # keyed on the atom's START: the atom began inside the
+    # shot and its head was consumed by this shot's own
+    # pairing, so the word is this shot's speech however far
+    # its padded end runs.
+    #
+    # v2.11 (Class F, item 26; adjudication §14): the flush
+    # is now UNCONDITIONAL. The v2.10 start-key still left
+    # one silent shape (stream6 F4): an atom starting exactly
+    # AT the shot end (6.0–6.49 against shot_end 6.0) never
+    # flushed — with both start and end >= shot_end, no
+    # `< shot_end` test can ever fire (reply-9's arithmetic,
+    # accepted in §14). Batch 1's interim disposition routed
+    # that shape to the INCOMPLETE channel (Class M1, F-36),
+    # where the 3-value pair_shot contract drops it from
+    # every caller's view; §14 supersedes it (CE-8F-1): this
+    # shot's display consumed the form's head and the
+    # remainder is shown by no shot, wherever the atom
+    # starts — a pending carry at shot end is a FINDING.
     if carry is not None:
         _rem, _astart, _aend = carry[0], carry[1], carry[2]
-        if _astart < shot["end"]:
-            problems.append(
-                f"spoken form not fully shown: the display "
-                f"ends mid-word — the remainder {_rem!r} of "
-                f"the form ending at {_aend:.2f}s is never "
-                f"shown (v2.9, harvest-7 audit-3 #7)")
-        else:
-            # v2.11 (Class M1, F-36): the atom starts at or
-            # after the shot end, so the v2.10 rule assigns
-            # the word to the next shot — yet THIS shot's
-            # display token consumed the form's head, leaving
-            # a remainder no shot fully shows. Whether the
-            # display truncated the word is UNDERIVABLE from
-            # the stamps: INCOMPLETE, not silence.
-            incomplete.append(
-                f"terminal split-form carry {_rem!r}: the "
-                f"form's atom starts at {_astart:.2f}s, at or "
-                f"after the shot end {shot['end']:.2f}s, but "
-                f"this shot's display consumed its head — "
-                f"truncation cannot be derived (v2.11, "
-                f"Class M1, F-36)")
+        problems.append(
+            f"spoken form not fully shown: the display "
+            f"ends mid-word — the remainder {_rem!r} of "
+            f"the form ending at {_aend:.2f}s is never "
+            f"shown (v2.9, harvest-7 audit-3 #7; v2.11 "
+            f"Class F, item 26: the flush is unconditional)")
     # Full consumption (harvest-5 F5, harvest-6 RT-02): every
     # spoken form that STARTS inside this shot must have been
-    # consumed by a display token. Forms starting within the
-    # last 0.1 s are boundary words — the next shot's first
-    # words stamped a few frames before the frame cut (E9_52's
-    # "The window" inside E9_51's window) — and are not
-    # leftovers, mirroring the window's own start edge.
+    # consumed by a display token.
     #
-    # v2.10 (lab F-SYNC-3): the exemption is measured from the
-    # shot's CUE end when the caller supplies it (shot["cue_end"],
-    # bound by audit() from the cue sheet): the frame-quantized
-    # shot end sits up to a frame after the speech boundary the
-    # exemption exists for, and LAB_007's article — 0.09 s
-    # before its cue boundary — missed the exemption by
-    # 0.003 s against the quantized end. Without a cue end the
-    # shot end remains the reference (pre-v2.10 behaviour).
-    #
-    # The reference is the EARLIER of the two ends: a cue
-    # SHARED across a split (E9_49/E9_50 share cue E9_104,
-    # whose span ends with the second shot) ends AFTER this
-    # shot, and the next shot's words inside the shared span
-    # are not this shot's leftovers — the shot end governs
-    # there (the E9_52 precedent above). The E9 back-test
-    # caught the uncapped version flagging E9_49's successor
-    # quote ("the dollar is") as omitted speech.
-    _ref_end = shot["end"]
-    if shot.get("cue_end") is not None:
-        _ref_end = min(_ref_end, shot["cue_end"])
-    leftover = [f for f, astart, *_ in forms[cur:]
-                if astart < _ref_end - 0.1]
+    # v2.11 (Class F, items 23/25; adjudication §14): the
+    # boundary exemption is DELETED, not refined, and the
+    # D7 cap is rescoped to the shared cue's own atoms.
+    # Two exemptions used to scope this scan, both written
+    # for one narrow situation and both applied shot-wide:
+    # (i) forms starting within the last 0.1 s of the
+    # reference end were "boundary words" and never
+    # leftovers — but a sub-atom tail is exactly such a
+    # form: Hark F13's "bank"+"ers", the tail atom starting
+    # 0.08 s before the cut, rode it to a silent pass. Five
+    # red-team voices established that no refined exemption
+    # (proximity, continuation FORM) closes the shape —
+    # "ers" IS a continuation form — so the exemption is
+    # gone: words match whole atoms or they are findings,
+    # and true ASR noise at a boundary is a triage judgment,
+    # not a silent pass (the class map's named residual).
+    # (ii) The scan's reference end was min(cue_end,
+    # shot_end) (v2.10, lab F-SYNC-3's D7 rule), so a cue
+    # end inside the shot truncated the WHOLE scan: cue_end
+    # 3.0 silenced four omitted words at 3.5–5.2 s
+    # (stream4 F2 / stream6 F5). The scan now runs to the
+    # SHOT END unconditionally — a cue end earlier than the
+    # shot end caps nothing. What survives of D7 is its
+    # shared-cue scope: for a cue SHARED across a split
+    # (E9_49/E9_50 share cue E9_104, whose span ends with
+    # the second shot), the cue's own atoms starting at or
+    # after this shot's end are the next shot's portion and
+    # were never this shot's leftovers — the shot end is
+    # the cap for them, and the cue end extends nothing.
+    # The cue sheet's authority over the scan is deleted
+    # with the cap: shot["cue_end"] is no longer read here
+    # (cue authority is replaced by the sealed-alignment
+    # cross-validation in audit()).
+    leftover_forms = [(f, astart, aend)
+                      for f, astart, aend, *_ in forms[cur:]
+                      if astart < shot["end"]]
+    leftover = [f for f, *_ in leftover_forms]
     if leftover:
         problems.append(
             f"spoken forms not shown on screen: "
             f"{' '.join(leftover)!r} (speech the statement omits)")
-    return pairs, problems, token_entries, incomplete
+    return pairs, problems, token_entries, incomplete, \
+        leftover_forms
 
 
 STAMP_TOLERANCE_S = 0.10
@@ -1124,14 +1338,21 @@ def audit(shotlist, asr_words, early_tol, late_tol,
     for p in check_asr_stamps(asr_words):
         violations.append(f"ASR stamps: {p}")
     shots = sorted(shotlist["shots"], key=lambda s: s["start"])
-    # v2.11 (Class M3): every successful pairing, in shot
-    # order, for the sealed-alignment cross-validation.
-    paired_stream = []
+    # v2.11 (Class M3; Class F): every successful pairing,
+    # grouped by shot, for the sealed-alignment
+    # cross-validation over each shot's whole coverage.
+    paired_by_shot = []
+    # v2.11 (Class F): per-shot scan notes for the
+    # cross-shot leftover accounting pass.
+    scan_notes = []
     if cue_ends:
-        # v2.10 (lab F-SYNC-3): bind each shot's cue end (the
-        # end of its LAST narration cue) for pair_shot's
-        # boundary exemption. Shots whose cues are unknown to
-        # the map keep the frame-quantized reference.
+        # v2.10 (lab F-SYNC-3) bound each shot's cue end for
+        # pair_shot's boundary exemption; v2.11 (Class F)
+        # deleted that exemption and the cue sheet's
+        # authority over the scan with it — the binding is
+        # kept (callers pass the sheet; the bound value is
+        # part of the shot record other layers read), but
+        # word_sync's scan no longer consumes it.
         bound = []
         for s in shots:
             ce = _shot_cue_end(s, cue_ends)
@@ -1180,11 +1401,16 @@ def audit(shotlist, asr_words, early_tol, late_tol,
             fake = dict(shot)
             fake["props"] = {"statement": {"text": st["text"],
                                            "words": entries}}
-            pairs, problems, _te, _inc = pair_shot_full(
-                fake, asr_words, variants)
-            paired_stream.extend(
-                (p["token"], p["onset"]) for p in pairs
-                if not p.get("failed"))
+            pairs, problems, _te, _inc, _lf = \
+                _pair_shot_full_impl(fake, asr_words, variants)
+            paired_by_shot.append(
+                (shot, [(p["token"], p["onset"]) for p in pairs
+                        if not p.get("failed")]))
+            scan_notes.append({
+                "sid": shot["shot_id"], "leftover_forms": _lf,
+                "consumed": {p["onset"] for p in pairs
+                             if p["onset"] is not None
+                             and not p.get("failed")}})
             stats["variant_pairs"] += sum(
                 1 for p in pairs if p.get("variant"))
             for p in problems:
@@ -1213,11 +1439,16 @@ def audit(shotlist, asr_words, early_tol, late_tol,
         if shot["template"] == "KineticStatement" and st.get("words"):
             stats["words_mode_shots"] += 1
             sid = shot["shot_id"]
-            pairs, problems, entries, _inc = pair_shot_full(
-                shot, asr_words, variants)
-            paired_stream.extend(
-                (p["token"], p["onset"]) for p in pairs
-                if not p.get("failed"))
+            pairs, problems, entries, _inc, _lf = \
+                _pair_shot_full_impl(shot, asr_words, variants)
+            paired_by_shot.append(
+                (shot, [(p["token"], p["onset"]) for p in pairs
+                        if not p.get("failed")]))
+            scan_notes.append({
+                "sid": sid, "leftover_forms": _lf,
+                "consumed": {p["onset"] for p in pairs
+                             if p["onset"] is not None
+                             and not p.get("failed")}})
             stats["variant_pairs"] += sum(
                 1 for p in pairs if p.get("variant"))
             for p in problems:
@@ -1327,13 +1558,19 @@ def audit(shotlist, asr_words, early_tol, late_tol,
             f"{stats['words_mode_shots']} audited — a mode "
             f"that checks nothing must not report success "
             f"(v2.9, item 18)")
+    # v2.11 (Class F): the cross-shot accounting pass over
+    # the scan's leftover charges (midpoint ownership;
+    # consumption and carried-speech withdrawals).
+    violations = _scan_cross_shot_accounting(
+        violations, shots, scan_notes)
     if alignment is not None:
-        # v2.11 (Class M3, item c): the sealed-alignment
-        # cross-validation — its own gate in the brief's
-        # gate split; violations name the sealed alignment
-        # as their source.
-        xa = _alignment_cross_check(paired_stream, alignment,
-                                    late_tol)
+        # v2.11 (Class M3, item c; Class F, item 25): the
+        # sealed-alignment cross-validation, per shot over
+        # the whole shot's coverage — its own gate in the
+        # brief's gate split; violations name the sealed
+        # alignment as their source.
+        xa = _alignment_cross_check(paired_by_shot, alignment,
+                                    late_tol, early_tol)
         stats["alignment_violations"] = len(xa)
         violations.extend(xa)
     return violations, stats
@@ -1356,11 +1593,15 @@ def main() -> int:
                          "recorded old value must match the raw atom")
     ap.add_argument("--cues", default=None,
                     help="cue sheet (JSON, {spans: [...]}) the shots' "
-                         "narration cue ids resolve against; when "
-                         "given, the full-consumption boundary "
-                         "exemption is measured from each shot's "
-                         "last cue end instead of the frame-quantized "
-                         "shot end (v2.10, lab F-SYNC-3)")
+                         "narration cue ids resolve against. v2.10 "
+                         "(lab F-SYNC-3) measured the full-consumption "
+                         "boundary exemption from each shot's last "
+                         "cue end; v2.11 (Class F) deleted that "
+                         "exemption and the cue sheet's authority "
+                         "over the scan — the sheet is still parsed "
+                         "and fail-closed here because other layers "
+                         "bind it, but word_sync's scan runs to the "
+                         "shot end unconditionally")
     ap.add_argument("--alignment", default=None,
                     help="sealed narration alignment record "
                          "(narration-alignment/1, v2.11 Class M3): "
