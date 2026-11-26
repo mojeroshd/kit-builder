@@ -1317,29 +1317,58 @@ def _block_has_ink(path, tb):
         return None
 
 
+_MEASURER = None
+_MEASURER_FAILED = False
+
+
+def _measurer():
+    """The shared ink measurer (v2.11, Class G): loaded by
+    file location and cached — every consumer resolves the
+    ONE measure_text_block.py file (the Batch 3 loader
+    pattern). When this module has been copied away from
+    its home, the sibling file is absent and the ONE module
+    resolves through the import system instead — never a
+    second copy. Returns None when the measurer cannot be
+    loaded at all."""
+    global _MEASURER, _MEASURER_FAILED
+    if _MEASURER is None and not _MEASURER_FAILED:
+        sibling = Path(__file__).resolve().parent \
+            / "measure_text_block.py"
+        try:
+            if sibling.is_file():
+                import importlib.util
+                spec = importlib.util.spec_from_file_location(
+                    "measure_text_block", sibling)
+                mod = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(mod)
+                _MEASURER = mod
+            else:
+                import measure_text_block
+                _MEASURER = measure_text_block
+        except Exception:
+            _MEASURER_FAILED = True
+    return _MEASURER
+
+
 def _block_sliced_edges(tb):
-    """Region edges where the block itself runs into the
-    region boundary while ink continues past it (v2.10, lab
-    F-MEASURE-2) — re-derived from the block's recorded
-    region + region_edge_ink, so a block measured before the
-    measurer recorded "partial" is judged by the same rule.
-    Ink at a region edge the block does not reach belongs to
-    other text, not to a slice of this block."""
-    edges = tb.get("region_edge_ink") or []
-    region = tb.get("region")
-    if not edges or not region or len(region) != 4:
-        return []
-    rx0, ry0, rx1, ry1 = region
-    out = []
-    if "left" in edges and tb["x0"] <= rx0 + 0.005:
-        out.append("left")
-    if "right" in edges and tb["x1"] >= rx1 - 0.005:
-        out.append("right")
-    if "top" in edges and tb["y0"] <= ry0 + 0.005:
-        out.append("top")
-    if "bottom" in edges and tb["y1"] >= ry1 - 0.005:
-        out.append("bottom")
-    return out
+    """Region edges where the block was sliced (v2.10, lab
+    F-MEASURE-2). v2.11 (Class G, item 29): the derivation
+    lives in ONE place — the measurer module — and this
+    adapter consumes the block's recorded evidence through
+    it. The validator's own second derivation (a private
+    tolerance constant the measurer's FRAME arithmetic made
+    unreachable for wide regions) is deleted: it ignored a
+    recorded partial verdict whenever the block carried no
+    edge-ink entry. Raises when the measurer cannot be
+    loaded, so the caller records INCOMPLETE instead of
+    silently treating the block as unsliced."""
+    mod = _measurer()
+    if mod is None:
+        raise RuntimeError(
+            "the shared measurer (tools/measure_text_block.py) "
+            "could not be loaded, so the block's sliced-edge "
+            "status cannot be derived (v2.11, Class G)")
+    return mod.sliced_edges(tb)
 
 
 def check_band_fit(v: Violations, shot_id: str, band: dict,
@@ -1400,13 +1429,38 @@ def check_band_fit(v: Violations, shot_id: str, band: dict,
             f"{shot_id}: text_block records no 'region' key, "
             f"so its sliced-edge (partial) status cannot be "
             f"derived (v2.11, Class M1, F-33)")
+    elif tb.get("region") is None:
+        # v2.11 (Class G, G3): since 2.11 the measurer
+        # records the whole image as [0.0, 0.0, 1.0, 1.0]; a
+        # NULL region is a pre-2.11 whole-image record whose
+        # frame-edge status was never derived — the image
+        # frame itself may slice the text and nothing in the
+        # record says either way. INCOMPLETE, not an assumed
+        # "unsliced" (the region-less half of item 29).
+        v.add_incomplete(
+            f"{shot_id}: text_block records a null 'region' "
+            f"(a pre-2.11 whole-image measurement), so its "
+            f"sliced-edge (partial) status cannot be derived "
+            f"— re-measure with the current measurer, which "
+            f"records [0.0, 0.0, 1.0, 1.0] (v2.11, Class G)")
     # A partial block is not a measurement (v2.10, lab
     # F-MEASURE-2): the measurer's region sliced text the
     # block covers, so at least one edge is the region's edge,
     # not the text's. Refused whether the measurer recorded
     # "partial" itself (2.10+) or the slice re-derives from a
     # pre-2.10 block's recorded region + region_edge_ink.
-    sliced = _block_sliced_edges(tb)
+    try:
+        sliced = _block_sliced_edges(tb)
+    except Exception:
+        # v2.11 (Class G): the sliced-edge derivation lives
+        # in the measurer module; when it cannot run, the
+        # verdict is INCOMPLETE — never a silent "unsliced".
+        v.add_incomplete(
+            f"{shot_id}: text_block sliced-edge status could "
+            f"not be derived — the shared measurer "
+            f"(tools/measure_text_block.py) could not be "
+            f"loaded (v2.11, Class G)")
+        sliced = []
     if tb.get("partial") or sliced:
         v.add(f"{shot_id}: pool text_block is partial — it "
               f"was measured with a region that slices its "

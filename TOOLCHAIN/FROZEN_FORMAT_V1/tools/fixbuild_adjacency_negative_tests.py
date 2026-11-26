@@ -121,10 +121,12 @@ def main() -> int:
                                "x1": 0.8913, "y1": 0.5925,
                                # v2.11 (CE-3, F-33): the
                                # measurer always records the
-                               # region key; null = the whole
-                               # page was measured (these
-                               # fixture pages are uncropped).
-                               "region": None,
+                               # region key. v2.11 Batch 4
+                               # (CE-B4-2): the 2.11 measurer
+                               # records the whole page as
+                               # [0.0, 0.0, 1.0, 1.0]; a null
+                               # region now records INCOMPLETE.
+                               "region": [0.0, 0.0, 1.0, 1.0],
                                "source_sha256": hashlib.sha256(
                                    (assets / f"page-{i}.jpg")
                                    .read_bytes()).hexdigest()},

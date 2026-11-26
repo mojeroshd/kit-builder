@@ -119,16 +119,20 @@ def with_provenance(pool_path, tmp):
     pattern).
 
     v2.11 (CE-3, F-33): the same pattern for the region
-    key — the measurer always records it (null = the
-    whole image was measured; these fixture pages are
-    uncropped), and a block with NO region key is
-    INCOMPLETE under F-33. The temp copy records the
-    honest null."""
+    key — the measurer always records it, and a block with
+    NO region key is INCOMPLETE under F-33. v2.11 Batch 4
+    (CE-B4-2, Class G): the 2.11 measurer records the whole
+    image as [0.0, 0.0, 1.0, 1.0] (a null region is a
+    pre-2.11 record whose frame-edge status was never
+    derived and now records INCOMPLETE); these fixture
+    pages are uncropped, so the temp copy records the
+    current whole-image shape."""
     import hashlib
     pool = json.loads(Path(pool_path).read_text())
     pool["assets"]["A1"]["text_block"]["source_sha256"] = \
         hashlib.sha256((ASSETS / "doc.png").read_bytes()).hexdigest()
-    pool["assets"]["A1"]["text_block"]["region"] = None
+    pool["assets"]["A1"]["text_block"]["region"] = \
+        [0.0, 0.0, 1.0, 1.0]
     out = Path(tmp) / "p.json"
     out.write_text(json.dumps(pool))
     return out

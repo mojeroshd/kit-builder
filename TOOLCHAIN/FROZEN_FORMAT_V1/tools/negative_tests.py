@@ -226,9 +226,11 @@ def main() -> int:
         pool["assets"]["A1"]["text_block"] = {
             "x0": 0.145, "y0": 0.295, "x1": 0.855, "y1": 0.705,
             # v2.11 (CE-3, F-33): the measurer always records
-            # the region key; null = the whole image was
-            # measured (this drawn page is uncropped).
-            "region": None,
+            # the region key. v2.11 Batch 4 (CE-B4-2): the
+            # 2.11 measurer records the whole image as
+            # [0.0, 0.0, 1.0, 1.0]; a null region now records
+            # INCOMPLETE (this drawn page is uncropped).
+            "region": [0.0, 0.0, 1.0, 1.0],
             "source_sha256": hashlib.sha256(
                 (assets / "a1.jpg").read_bytes()).hexdigest()}
         (td / "pool.json").write_text(json.dumps(pool))
