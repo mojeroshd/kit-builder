@@ -1321,11 +1321,6 @@
        "label": "JAN 1980",
        "value": 35.0,
        "valueText": "$35.00"
-      },
-      {
-       "label": "JAN 17",
-       "value": 50.0,
-       "valueText": "$50.00"
       }
      ],
      "reveal": [
@@ -2439,7 +2434,7 @@
    "template": "PhotoCard",
    "props": {
     "card": {
-     "title": "BEAUFORT, SOUTH CAROLINA",
+     "title": "NEW YORK STOCK EXCHANGE",
      "reveal": [
       0.35,
       1.0499999999999998
@@ -2448,14 +2443,14 @@
     },
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.45
     }
    },
-   "asset_id": "photo-beaufort",
+   "asset_id": "photo-nyse-facade",
    "asset": {
-    "file": "photo-beaufort.jpg"
+    "file": "photo-nyse-facade.jpg"
    },
-   "credit": "NASA \u00b7 Public domain"
+   "credit": "Ryan Schwark \u00b7 Wikimedia Commons (CC0)"
   },
   {
    "shot_id": "E10_34",

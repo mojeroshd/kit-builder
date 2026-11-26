@@ -669,6 +669,16 @@
    "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain",
    "content_class": "document",
    "license": "Public domain"
+  },
+  "photo-nyse-facade": {
+   "file": "photo-nyse-facade.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "The New York Stock Exchange building (18 Broad Street, New York): a close view of the marble pediment sculpture group above gold facade lettering reading '...STOCK EXCHANGE'. No people, no company banner, no other legible text; the printed words name the exchange itself, which supports the line \u2014 E.F. Hutton was a New York brokerage extending credit inside that market. Photograph by Ryan Schwark (2024), Wikimedia Commons 'NYSE facade.jpg', CC0 1.0.",
+   "narration_line": "On March 14, E.F. Hutton renewed a credit line canceled two months earlier and lent the brothers another hundred million dollars.",
+   "credit": "Ryan Schwark \u00b7 Wikimedia Commons (CC0)",
+   "content_class": "photograph",
+   "license": "CC0 1.0"
   }
  }
 }
