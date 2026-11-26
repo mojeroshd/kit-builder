@@ -1,0 +1,18 @@
+v2.11 Batch 6 — F-1 fix: GREEN RUN
+Gate: face_overlap/2.11 cross-check corroboration (F-1).
+
+== scripts/test_v211_batch6.py (py3.13 + kitdeps313)
+----------------------------------------------------------------------
+Ran 27 tests in 14.274s
+
+OK
+
+== fix3_face_negative_tests.py (py3.13 + kitdeps313)
+PASS E9_32 kind=photo row does not excuse it
+PASS E9_01 face enumerated on the raw backing
+PASS E9_01 no violation
+PASS E9_41 detector fires on the depictions
+PASS E9_41 adjudicated depictions pass
+PASS missing model fails closed (unavailable, not a pass)
+
+ALL PASS

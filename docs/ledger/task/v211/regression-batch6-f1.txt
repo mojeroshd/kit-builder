@@ -1,0 +1,24 @@
+v2.11 Batch 6 — F-1 fix: REGRESSION (default python3 unless noted)
+== test_v211_batch1
+
+OK (skipped=1)
+== test_v211_batch2
+
+OK
+== test_v211_batch3
+
+OK
+== test_v211_batch5
+
+OK (skipped=1)
+== test_episode_state
+
+OK
+== test_v211_batch4
+BATCH4 FIXTURES: ALL PASS
+== test_trust_model
+31/31 trust-model cases pass
+== test_v211_batch6 (py3.13)
+Ran 27 tests in 14.726s
+
+OK

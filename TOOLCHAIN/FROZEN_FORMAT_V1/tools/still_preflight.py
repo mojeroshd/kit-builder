@@ -227,15 +227,23 @@ OCCLUDER_KINDS = ("plate", "band", "matte", "map", "credit")
 
 
 def run_face_layer(shotlist, manifest_doc, assets_dir,
-                   key_stills, adjudication_rows, env, fps):
+                   probe_stills, adjudication_rows, env, fps):
     """The face layer (v2.11, Class B): every shot's faces
     are enumerated on the RAW backing asset and judged on
     geometry derived from the transform chain — never on
-    the composited still (the still is only cross-checked
-    for unregistered faces). Returns the face_check record
-    section, carrying its derived `status` in the shared
-    runner vocabulary. Raises fo.FaceDataError on malformed
-    input rows (a named validation error)."""
+    the composited still (the stills are only cross-checked
+    for unregistered faces, with the F-1 corroboration rule:
+    an unmatched still face must appear in >= 2 of the
+    shot's probe stills to refuse). `probe_stills` maps a
+    shot id to up to 3 (path, frame) probes — first,
+    key/last, mid when present; a bare (path, frame) pair
+    is accepted as a one-probe list. Returns the face_check
+    record section, carrying its derived `status` in the
+    shared runner vocabulary. Raises fo.FaceDataError on
+    malformed input rows (a named validation error)."""
+    probe_stills = {
+        sid: ([v] if isinstance(v, tuple) else list(v))[:3]
+        for sid, v in (probe_stills or {}).items()}
     width = env.get("width") or 1920
     height = env.get("height") or 1080
     man_by_shot = {s["shot_id"]: s
@@ -264,6 +272,7 @@ def run_face_layer(shotlist, manifest_doc, assets_dir,
         "violations": [],
         "review_faces": [],
         "glance_faces": [],
+        "cross_check_review": [],
         "status": "PASS",
     }
     for shot in shotlist["shots"]:
@@ -307,7 +316,7 @@ def run_face_layer(shotlist, manifest_doc, assets_dir,
                 "shot_id": sid, "state": "INCOMPLETE",
                 "faces": [], "violations": [],
                 "adjudicated": [], "review_band": [],
-                "glance": [],
+                "glance": [], "cross_check_review": [],
                 "incomplete_reasons": [
                     {"reason": "no_raw_backing",
                      "asset": missing[0]}]})
@@ -318,7 +327,7 @@ def run_face_layer(shotlist, manifest_doc, assets_dir,
                     "shot_id": sid, "state": "INCOMPLETE",
                     "faces": [], "violations": [],
                     "adjudicated": [], "review_band": [],
-                    "glance": [],
+                    "glance": [], "cross_check_review": [],
                     "incomplete_reasons": [
                         {"reason": "asset_without_carrier",
                          "asset": shot_asset}]})
@@ -327,7 +336,8 @@ def run_face_layer(shotlist, manifest_doc, assets_dir,
                     "shot_id": sid, "state": "NO_CARRIER",
                     "faces": [], "violations": [],
                     "adjudicated": [], "review_band": [],
-                    "glance": [], "incomplete_reasons": []})
+                    "glance": [], "cross_check_review": [],
+                    "incomplete_reasons": []})
             continue
         # --- occluders: the Batch 5 registration graph when
         # present, unioned with the element records (same
@@ -387,14 +397,14 @@ def run_face_layer(shotlist, manifest_doc, assets_dir,
                 "occluders": list(occ_by_id.values()),
                 "manual_faces": manual,
                 "adjudications": adjudication_rows,
-                "key_still": key_stills.get(sid)}
+                "probe_stills": probe_stills.get(sid) or []}
         try:
             out = fo.check_shot(spec)
         except fo.FaceCheckUnavailable as exc:
             out = {"shot_id": sid, "state": "INCOMPLETE",
                    "faces": [], "violations": [],
                    "adjudicated": [], "review_band": [],
-                   "glance": [],
+                   "glance": [], "cross_check_review": [],
                    "incomplete_reasons": [
                        {"reason": "detector_unavailable",
                         "detail": str(exc)}]}
@@ -414,6 +424,8 @@ def run_face_layer(shotlist, manifest_doc, assets_dir,
                 {"shot_id": sid, "kind": "review_band",
                  "face": rb["raw"]})
         face_check["glance_faces"].extend(out["glance"])
+        face_check["cross_check_review"].extend(
+            out.get("cross_check_review") or [])
     if face_check["violations"]:
         face_check["status"] = "FAIL"
     elif any(s["state"] == "INCOMPLETE"
@@ -887,19 +899,36 @@ def main() -> int:
     # enumerated on the RAW backing assets and judged on
     # geometry derived from the transform chain (tools/
     # face_overlap.py, run_face_layer above). The composited
-    # key still is only cross-checked for faces no registered
-    # asset carries. A detector that cannot run makes the
-    # layer INCOMPLETE (exit 3, the M1 vocabulary) — a gate
-    # that cannot run never reports a pass.
-    key_stills = {}
+    # stills are only cross-checked for faces no registered
+    # asset carries, under the F-1 corroboration rule: the
+    # cross-check probes up to 3 of the shot's stills —
+    # first (the start probe, +0.4 s in, the extractor's
+    # convention), mid (half the shot) when a third still
+    # exists, and the key still (the held final, at the
+    # probe record's frame). A detector that cannot run
+    # makes the layer INCOMPLETE (exit 3, the M1
+    # vocabulary) — a gate that cannot run never reports
+    # a pass.
+    probe_stills = {}
     for p_ in probes:
-        key_stills[p_["shot_id"]] = (
-            bsp.key_still(by_shot[p_["shot_id"]]),
-            p_["frame_in_shot"])
+        sid_ = p_["shot_id"]
+        stills = by_shot[sid_]
+        frames_total = p_["frame_in_shot"] + 1
+        chosen = {}
+        if stills:
+            chosen[stills[0][1]] = min(
+                int(round(0.4 * a.fps)), frames_total - 1)
+        chosen[bsp.key_still(stills)] = p_["frame_in_shot"]
+        if len(stills) >= 3:
+            mid_path = stills[len(stills) // 2][1]
+            if mid_path not in chosen:
+                chosen[mid_path] = frames_total // 2
+        probe_stills[sid_] = sorted(
+            chosen.items(), key=lambda kv: kv[1])
     try:
         face_check = run_face_layer(
             shotlist, manifest_doc, Path(a.assets_dir),
-            key_stills, face_rows, env, a.fps)
+            probe_stills, face_rows, env, a.fps)
     except fo.FaceDataError as exc:
         print(f"PREFLIGHT FAIL at face-overlap: {exc} — a "
               f"named validation error in the face layer's "

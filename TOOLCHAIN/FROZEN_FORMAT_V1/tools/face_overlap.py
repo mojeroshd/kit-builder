@@ -654,6 +654,125 @@ def _validate_occluder(raw, idx):
             "chain": raw.get("chain")}
 
 
+# --- composite cross-check helpers --------------------------------
+#
+# The §7.1 matching shapes, shared by the derived-face match
+# and the F-1 cross-still corroboration: within a still,
+# detections cluster at overlap >= 40% of the smaller box;
+# an event matches a box by centre distance (<= the
+# transform bound + 25% of the event width) or by the
+# truncation shape (top edge within the bound, horizontal
+# overlap >= 50% of the event width, bottom inside the box
+# dilated by the bound).
+
+def _overlap_frac(a, b):
+    ix = max(0.0, min(a["x"] + a["w"], b["x"] + b["w"])
+             - max(a["x"], b["x"]))
+    iy = max(0.0, min(a["y"] + a["h"], b["y"] + b["h"])
+             - max(a["y"], b["y"]))
+    return ix * iy / max(min(a["w"] * a["h"],
+                             b["w"] * b["h"]), 1e-9)
+
+
+def _still_events(still_path, width, height):
+    """One probe still's detection events, in frame
+    coordinates: YuNet detections at/above the floor,
+    clustered (§7.1) and represented by each cluster's
+    highest-score box."""
+    dets = detect_faces(still_path)
+    from PIL import Image
+    with Image.open(still_path) as im:
+        sw, sh = im.size
+    sx, sy = sw / width, sh / height
+    events = []
+    for d in sorted(dets, key=lambda d: -d["score"]):
+        if d["w"] < FACE_FLOOR_FRAC * sw:
+            continue
+        box = {"x": d["x"] / sx, "y": d["y"] / sy,
+               "w": d["w"] / sx, "h": d["h"] / sy,
+               "score": d["score"]}
+        if any(_overlap_frac(ev, box) >= 0.40
+               for ev in events):
+            continue
+        events.append(box)
+    return events
+
+
+def _centre_match(a, b, bound, ref_w):
+    return ((a["x"] + a["w"] / 2 - b["x"] - b["w"] / 2) ** 2
+            + (a["y"] + a["h"] / 2 - b["y"]
+               - b["h"] / 2) ** 2) ** 0.5 \
+        <= bound + 0.25 * ref_w
+
+
+def _trunc_match(ev, box, bound):
+    """The truncation shape: the still detector cuts the
+    box height by 25-38% with the top edge roughly
+    preserved, so an event matches a fuller box when its
+    top edge is within the bound, its horizontal overlap
+    is >= 50% of its width, and its bottom stays inside
+    the box dilated by the bound."""
+    hov = max(0.0, min(box["x"] + box["w"], ev["x"] + ev["w"])
+              - max(box["x"], ev["x"]))
+    return abs(ev["y"] - box["y"]) <= bound \
+        and hov >= 0.5 * ev["w"] \
+        and ev["y"] + ev["h"] <= box["y"] + box["h"] + bound
+
+
+def _event_matched(ev, face_chains, frame, frames_total,
+                   duration_s, fps, bound):
+    """Does the still event match any face derived from a
+    registered backing, at this still's frame?"""
+    for raw_face, chain in face_chains:
+        at = chain.at(frame, frames_total, duration_s, fps)
+        at_box = _map_box(at, raw_face)
+        if _centre_match(ev, at_box, bound, ev["w"]) \
+                or _trunc_match(ev, at_box, bound):
+            return True
+    return False
+
+
+def _events_same(a, b, bound):
+    """Cross-still identity of two unmatched events (the
+    §7.1 shapes, symmetric): the clustering overlap, the
+    centre shape on the narrower width, or the truncation
+    shape in either direction."""
+    if _overlap_frac(a, b) >= 0.40:
+        return True
+    if _centre_match(a, b, bound, min(a["w"], b["w"])):
+        return True
+    return _trunc_match(a, b, bound) \
+        or _trunc_match(b, a, bound)
+
+
+def _cluster_unmatched(unmatched, bound):
+    """Group unmatched events across probe stills into
+    same-event clusters (union-find). Only events from
+    DIFFERENT stills are unioned directly — within one
+    still the §7.1 clustering already decided which
+    detections are one event."""
+    parent = list(range(len(unmatched)))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    for i in range(len(unmatched)):
+        for j in range(i + 1, len(unmatched)):
+            if unmatched[i]["still"] == unmatched[j]["still"]:
+                continue
+            if _events_same(unmatched[i], unmatched[j], bound):
+                ri, rj = find(i), find(j)
+                if ri != rj:
+                    parent[ri] = rj
+    clusters = {}
+    for i, ev in enumerate(unmatched):
+        clusters.setdefault(find(i), []).append(ev)
+    return list(clusters.values())
+
+
 # --- the shot gate -----------------------------------------------
 
 def check_shot(spec):
@@ -663,13 +782,15 @@ def check_shot(spec):
     height}, carriers: [{asset, chain, kind, bbox, frames}],
     occluders: [{bbox, frames, space, chain}], manual_faces:
     [{carrier, face, row}], adjudications: [rows],
-    key_still: (path, frame) | None}
+    probe_stills: [(path, frame)] — up to 3 of the shot's
+    stills (first, key/last, mid when present)}
 
     Returns the shot's record: state (PASS / FAIL /
     INCOMPLETE / NO_FACES / NO_CARRIER), faces with their
     derivation, violations (each naming the rule that
     fired), adjudicated entries, review-band and glance
-    records, and incomplete reasons."""
+    records, cross-check review records, and incomplete
+    reasons."""
     sid = spec["shot_id"]
     env = spec["env"]
     width, height = env["width"], env["height"]
@@ -685,6 +806,7 @@ def check_shot(spec):
     result = {"shot_id": sid, "state": "NO_CARRIER",
               "faces": [], "violations": [], "adjudicated": [],
               "review_band": [], "glance": [],
+              "cross_check_review": [],
               "incomplete_reasons": []}
     if not carriers:
         return result
@@ -831,80 +953,85 @@ def check_shot(spec):
                     {"reason": rec["incomplete"], "carrier": ci,
                      "face": _raw_out(face)})
 
-    # composite cross-check (addendum-sol #6): a face on the
-    # key still that matches NO derived face fails the build.
-    # The still-side detector is noisy in a measured way
-    # (evidence pack §4): on composites it returns the same
-    # face in overlapping duplicate boxes and truncates the
-    # box height by 25-38% (top edge roughly preserved).
-    # Detections are therefore clustered first (overlap >=
-    # 40% of the smaller box = one event, represented by
-    # its highest-score box), and an event matches a derived
-    # face by centre distance OR by the truncation shape:
-    # top edge within the transform bound, horizontal
-    # overlap >= 50% of the event width, bottom inside the
-    # derived box (dilated by the bound).
-    ks = spec.get("key_still")
-    if ks:
-        still_path, ks_frame = ks
-        dets = detect_faces(still_path)
-        from PIL import Image
-        with Image.open(still_path) as im:
-            sw, sh = im.size
-        sx, sy = sw / width, sh / height
-        events = []
-        for d in sorted(dets, key=lambda d: -d["score"]):
-            if d["w"] < FACE_FLOOR_FRAC * sw:
-                continue
-            box = {"x": d["x"] / sx, "y": d["y"] / sy,
-                   "w": d["w"] / sx, "h": d["h"] / sy,
-                   "score": d["score"]}
-            dup = False
-            for ev in events:
-                ix = max(0.0, min(ev["x"] + ev["w"],
-                                  box["x"] + box["w"])
-                         - max(ev["x"], box["x"]))
-                iy = max(0.0, min(ev["y"] + ev["h"],
-                                  box["y"] + box["h"])
-                         - max(ev["y"], box["y"]))
-                if ix * iy >= 0.40 * min(ev["w"] * ev["h"],
-                                         box["w"] * box["h"]):
-                    dup = True
-                    break
-            if not dup:
-                events.append(box)
-        for d in events:
-            dcx = d["x"] + d["w"] / 2
-            dcy = d["y"] + d["h"] / 2
-            matched = False
-            for raw_face, chain in face_chains:
-                at = chain.at(ks_frame, frames_total,
-                              duration_s, fps)
-                at_box = _map_box(at, raw_face)
-                ccx = at_box["x"] + at_box["w"] / 2
-                ccy = at_box["y"] + at_box["h"] / 2
-                if ((dcx - ccx) ** 2 + (dcy - ccy) ** 2) ** 0.5 \
-                        <= bound + 0.25 * d["w"]:
-                    matched = True
-                    break
-                hov = max(0.0,
-                          min(at_box["x"] + at_box["w"],
-                              d["x"] + d["w"])
-                          - max(at_box["x"], d["x"]))
-                if abs(d["y"] - at_box["y"]) <= bound \
-                        and hov >= 0.5 * d["w"] \
-                        and d["y"] + d["h"] \
-                        <= at_box["y"] + at_box["h"] + bound:
-                    matched = True
-                    break
-            if not matched:
+    # composite cross-check (addendum-sol #6): a face on a
+    # composited still that matches NO derived face is an
+    # unregistered face. The still-side detector is noisy in
+    # a measured way (evidence pack §4): on composites it
+    # returns the same face in overlapping duplicate boxes
+    # and truncates the box height by 25-38% (top edge
+    # roughly preserved). Detections are therefore clustered
+    # first (overlap >= 40% of the smaller box = one event,
+    # represented by its highest-score box), and an event
+    # matches a derived face by centre distance OR by the
+    # truncation shape: top edge within the transform bound,
+    # horizontal overlap >= 50% of the event width, bottom
+    # inside the derived box (dilated by the bound).
+    #
+    # F-1 corroboration (coordinator fix, 2026-11-26): an
+    # unmatched event fires `unregistered-face` only when
+    # the SAME event — matched across stills by those same
+    # clustering/truncation shapes — appears in >= 2
+    # distinct probe stills of the shot. A real unregistered
+    # face persists across the shot's frames; a still-side
+    # adjudication row would be circular (the same detector
+    # verifying itself), so corroboration across independent
+    # frames is the root fix. An unmatched event seen in
+    # exactly ONE of >= 2 stills becomes a recorded
+    # cross-check REVIEW record (visible, not silent, not a
+    # violation). Exception: a shot with exactly ONE probe
+    # still keeps the old behaviour (fires on 1) and the
+    # violation is marked uncorroborated-single-still.
+    probes = [(p, int(f))
+              for p, f in (spec.get("probe_stills") or [])]
+    if probes:
+        unmatched = []
+        for si, (still_path, s_frame) in enumerate(probes):
+            for ev in _still_events(still_path, width, height):
+                if not _event_matched(
+                        ev, face_chains, s_frame, frames_total,
+                        duration_s, fps, bound):
+                    unmatched.append({**ev, "frame": s_frame,
+                                      "still": si})
+        for cluster in _cluster_unmatched(unmatched, bound):
+            stills_hit = sorted({e["still"] for e in cluster})
+            rep = max(cluster, key=lambda e: e["score"])
+            face = {"x": rep["x"], "y": rep["y"],
+                    "w": rep["w"], "h": rep["h"],
+                    "score": rep["score"]}
+            if len(stills_hit) >= 2:
                 result["violations"].append({
                     "shot_id": sid, "rule": "unregistered-face",
-                    "frame": ks_frame,
-                    "face": d,
+                    "frame": rep["frame"], "face": face,
+                    "stills": len(stills_hit),
+                    "corroborated": True,
+                    "detail": "a face on the composited stills "
+                              "matches no face derived from a "
+                              "registered backing asset, "
+                              "corroborated in "
+                              f"{len(stills_hit)} probe stills"})
+            elif len(probes) == 1:
+                result["violations"].append({
+                    "shot_id": sid, "rule": "unregistered-face",
+                    "frame": rep["frame"], "face": face,
+                    "stills": 1, "corroborated": False,
+                    "uncorroborated_single_still": True,
                     "detail": "a face on the composited still "
                               "matches no face derived from a "
-                              "registered backing asset"})
+                              "registered backing asset (the "
+                              "shot has ONE probe still — "
+                              "uncorroborated, kept firing per "
+                              "the F-1 exception)"})
+            else:
+                result["cross_check_review"].append({
+                    "shot_id": sid, "rule": "unregistered-face",
+                    "frame": rep["frame"], "face": face,
+                    "stills": 1, "corroborated": False,
+                    "detail": "a face on ONE probe still "
+                              "matches no face derived from a "
+                              "registered backing asset and is "
+                              "corroborated in no other still "
+                              "— recorded for review (F-1), "
+                              "not a violation"})
 
     if result["violations"]:
         result["state"] = "FAIL"

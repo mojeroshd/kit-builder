@@ -88,7 +88,7 @@ def shot_spec(sid, asset, focal, frames, duration_s, rows=None):
             "occluders": occluders,
             "manual_faces": [],
             "adjudications": rows or [],
-            "key_still": None}
+            "probe_stills": []}
 
 
 def main():
