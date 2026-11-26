@@ -1,0 +1,5 @@
+=== RED run (addendum): final fixture file vs baseline 3303ae5 ===
+The WindowGatesMigration pair and one call shape were reworked after the F-42 applicability refinement; re-run here so every fixture in the final file carries a baseline receipt.
+Ran 33 tests in 4.782s
+
+FAILED (failures=14, errors=14, skipped=1)

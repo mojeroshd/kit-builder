@@ -1,0 +1,10 @@
+=== GREEN run, batch-1 fixture suite, branch code ===
+interpreter: python3.12 (system) — cv2 control skipped (env)
+Ran 33 tests in 3.300s
+
+OK (skipped=1)
+
+interpreter: python3.13 + kitdeps313 — no skips
+Ran 33 tests in 6.071s
+
+OK

@@ -14,6 +14,7 @@ face-capable interpreter — python3.13 + kitdeps313 — and
 skips without cv2.)
 """
 import hashlib
+import importlib.util
 import io
 import json
 import subprocess
@@ -346,7 +347,7 @@ class StillPreflightMigration(unittest.TestCase):
             self.assertFalse(record.exists())
 
     @unittest.skipUnless(
-        __import__("importlib").util.find_spec("cv2"),
+        importlib.util.find_spec("cv2"),
         "face layer needs cv2 (python3.13 + kitdeps313)")
     def test_full_control_with_narration_writes_record(self):
         with tempfile.TemporaryDirectory() as td:
@@ -361,17 +362,51 @@ class StillPreflightMigration(unittest.TestCase):
 
 
 class WindowGatesMigration(unittest.TestCase):
-    def test_zero_checked_gates_are_incomplete(self):
-        import window_gates
-        limits = json.loads(
+    def _limits(self):
+        return json.loads(
             (ROOT / "TOOLCHAIN" / "FROZEN_FORMAT_V1" / "src"
              / "limits.json").read_text())
+
+    def test_empty_input_no_gate_passes(self):
+        # Empty input: no gate's subject exists, so every
+        # gate is derived NOT_APPLICABLE — and none of them
+        # reads "pass" (the v2.10 hole: zero-checked gates
+        # reported pass).
+        import window_gates
         rec = window_gates.compute(
             {"shots": []}, {"shots": [], "env": {"fps": 30}},
-            limits)
+            self._limits())
         for name, g in rec["window_gates"].items():
-            self.assertEqual(g["status"], "incomplete",
+            self.assertEqual(g["status"], "not_applicable",
                              f"{name}: {g}")
+        self.assertFalse(window_gates.all_pass(rec))
+
+    def test_subject_present_but_unmeasured_is_incomplete(self):
+        # text_hold's subject exists (a text element) but the
+        # element is an anchored count, which text_hold
+        # defers to count_window and so measures nothing
+        # itself: its verdict is INCOMPLETE, not pass and
+        # not N/A. (A plate with no text, by contrast, is a
+        # violation — orphan_plate — not this shape.)
+        import window_gates
+        manifest = {"env": {"fps": 30}, "shots": [{
+            "shot_id": "S1", "template": "NumberCard",
+            "elements": [{
+                "id": "S1:value", "kind": "text",
+                "role": "value", "text": "42",
+                "anchors": [{"at": 0.5}, {"at": 1.5}],
+                "frames": {"from": 0, "to": 180}}]}]}
+        shotlist = {"shots": [{
+            "shot_id": "S1", "template": "NumberCard",
+            "start": 0.0, "end": 6.0, "duration_s": 6.0,
+            "props": {"value": {"text": "42",
+                                "anchors": [{"at": 0.5},
+                                            {"at": 1.5}]}}}]}
+        rec = window_gates.compute(shotlist, manifest,
+                                   self._limits())
+        self.assertEqual(
+            rec["window_gates"]["text_hold"]["status"],
+            "incomplete", rec["window_gates"]["text_hold"])
         self.assertFalse(window_gates.all_pass(rec))
 
 
@@ -680,7 +715,7 @@ class CheckRenderOutcomesHelper(unittest.TestCase):
     def test_section_that_did_not_run_is_incomplete(self):
         import check_render as crmod
         sections, overall, exit_code = crmod.resolve_outcomes(
-            [], [], [], blocked_sections=[],
+            [], [], blocked_sections=[],
             segments_given=True,
             sections_run=set("ABCDEFHIJ"))  # G never ran
         self.assertEqual(sections["G"]["outcome"], "INCOMPLETE")
