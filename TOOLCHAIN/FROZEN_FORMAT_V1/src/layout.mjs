@@ -423,11 +423,20 @@ function chartWindow(shot, chart, label) {
   return { rs, re, out };
 }
 
-function chartLabel(text, x, y, w, fontKey, size, color, align = 'left') {
+function chartLabel(text, x, y, w, fontKey, size, color, align = 'left', role = null) {
+  // v2.11 Batch 5 (M3-b): every label/callout record carries
+  // its ROLE, assigned by the builder at the push site (the
+  // only place that knows whether a label is an axis label,
+  // a value, a series name...). The registration extractor
+  // and H's clearance rules key on it — a geometry consumer
+  // must never have to guess a label's job from its text or
+  // position (item 30's blind spot was exactly that guess,
+  // made by omission).
   return {
     text, x: round2(x), y: round2(y), w: round2(w), fontKey,
     size: round2(size), color, align,
     h: round2(size * FONT_METRICS[fontKey].line_height),
+    ...(role ? { role } : {}),
   };
 }
 
@@ -533,6 +542,214 @@ function pushChart(shot, ctx, elements, chartKind, plot, win, geometry) {
   });
 }
 
+// ----------------------------------------------------------------
+// v2.11 Batch 5 (M3-b) — scoped registration of painted bounds.
+//
+// Every manifest shot now carries a `registration`: one record
+// per drawable the draw path emits, with the bounds it paints,
+// in frame coordinates at the manifest's env resolution — plus
+// `registration_residuals`, the drawables honestly NOT
+// registered, each with its reason. Scoped to the kinds Batch
+// 0's inventory fixed (B's occluders/carriers, H's chart
+// drawables, bands); the pixel oracle is the general backstop
+// for everything else. Before this, the only bounds a checker
+// could consume were the elements list (whole-chart granularity)
+// and geometry records whose consumers had to guess which
+// records were obstacles — the guess that omitted axis labels
+// wholesale in the D4 sweep shape (item 30).
+//
+// Spaces: 'frame' = the bbox is frame-space. 'doc-camera' =
+// the bbox lives in the doc element's base frame space and
+// reaches the screen only through that element's cam/zoom
+// (the band; `via` names the doc element). Basis: 'exact' =
+// the record IS the painted box (labels, rects, nodes, cells,
+// and the renderer-formula records — legend chips, ticks,
+// milestones, whose painted bounds the renderer's own
+// placement formulas determine); 'padded-extent' = a stroked
+// shape registered as its geometry extent expanded by
+// REGISTRATION_STROKE_PAD_PX; 'element' = an element record
+// registered from the elements list itself.
+const REGISTRATION_STROKE_PAD_PX = 2; // widest chart stroke
+// is the line polyline at 3.5 (half 1.75) + anti-alias
+// allowance; the renderer's stroke widths are fixed px at
+// every resolution, so the pad is not scaled. Overstating an
+// obstacle by <= 0.25 px is the safe direction for clearance
+// (H's convention is 4 px).
+const REGISTRATION_MARKER_RESIDUAL = 'geometry carries marker centres only (inside the line point arrays); the painted radius is a renderer constant (disc r=5.5, endpoint ring reach 11) that disagrees with layout\'s scaled placement radius ((10|5.5)*s) at s != 1 — item 32. Registering either number would certify a bound known wrong at one resolution. H\'s shared marker definition (Batch 7) makes markers registrable; the E-2 coverage test re-runs at Batch 7\'s exit to close this residual.';
+const REGISTRATION_DONUT_RESIDUAL = 'geometry carries donut segments only as SVG path strings plus the centre; sector raster bounds are not derivable from the record without re-deriving the arc — a second geometry implementation, the shape this round exists to delete.';
+const ELEMENT_REGISTRATION_ROLES = {
+  photo: 'face-carrier', doc: 'face-carrier',
+  backdrop: 'face-carrier', plate: 'occluder',
+  band: 'occluder', matte: 'occluder', map: 'occluder',
+  credit: 'occluder', chart: 'chart-host', path: 'route',
+};
+
+function regBox(o) {
+  return { x: o.x, y: o.y, w: o.w, h: o.h };
+}
+
+function regExtent(pts, pad) {
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const [px, py] of pts) {
+    if (px < x0) x0 = px;
+    if (py < y0) y0 = py;
+    if (px > x1) x1 = px;
+    if (py > y1) y1 = py;
+  }
+  return {
+    x: round2(x0 - pad), y: round2(y0 - pad),
+    w: round2(x1 - x0 + 2 * pad), h: round2(y1 - y0 + 2 * pad),
+  };
+}
+
+function chartRegistration(shot, chartEl) {
+  const g = chartEl.geometry;
+  const records = [];
+  const residuals = [];
+  const counters = {};
+  const pad = REGISTRATION_STROKE_PAD_PX;
+  const add = (kind, role, bbox, basis) => {
+    const n = (counters[kind] = (counters[kind] ?? 0) + 1);
+    records.push({
+      id: `${chartEl.id}:${kind}:${n}`, shot_id: shot.shot_id,
+      kind, role, space: 'frame', bbox,
+      frames: chartEl.frames, basis,
+    });
+  };
+  const labelRecords = (list, kind, fallbackRole) => {
+    for (const lab of list ?? []) {
+      add(kind, lab.role ?? fallbackRole, regBox(lab), 'exact');
+    }
+  };
+  labelRecords(g.labels, 'chart-label', 'label');
+  labelRecords(g.callouts, 'chart-callout', 'callout');
+  const axisH = (x0, x1, y) => add('chart-axis', 'axis', {
+    x: round2(x0), y: round2(y - pad),
+    w: round2(x1 - x0), h: 2 * pad,
+  }, 'padded-extent');
+  switch (chartEl.chartKind) {
+    case 'MoneyFlow': {
+      for (const nd of g.nodes) add('chart-node', 'node', regBox(nd), 'exact');
+      for (const bd of g.bands) add('chart-flow-band', 'flow', regExtent(bd.pts, pad), 'padded-extent');
+      break;
+    }
+    case 'BarChart': {
+      for (const r of g.rects) add('chart-bar', 'bar', regBox(r), 'exact');
+      axisH(g.baseline.x0, g.baseline.x1, g.baseline.y);
+      break;
+    }
+    case 'LineChart': {
+      add('chart-line', 'series', regExtent(g.line, pad), 'padded-extent');
+      residuals.push({ kind: 'chart-marker', reason: REGISTRATION_MARKER_RESIDUAL });
+      break;
+    }
+    case 'DualLineChart': {
+      for (const ser of g.series) add('chart-line', 'series', regExtent(ser.line, pad), 'padded-extent');
+      residuals.push({ kind: 'chart-marker', reason: REGISTRATION_MARKER_RESIDUAL });
+      break;
+    }
+    case 'WaterfallChart': {
+      for (const r of g.rects) add('chart-bar', 'bar', regBox(r), 'exact');
+      for (const c of g.connectors) add('chart-connector', 'connector', regExtent([[c.x0, c.y0], [c.x1, c.y1]], pad), 'padded-extent');
+      const x0 = Math.min(...g.rects.map((r) => r.x));
+      const x1 = Math.max(...g.rects.map((r) => r.x + r.w));
+      axisH(x0, x1, g.zeroY);
+      break;
+    }
+    case 'SlopeChart': {
+      for (const ln of g.lines) add('chart-line', 'series', regExtent([[ln.x1, ln.y1], [ln.x2, ln.y2]], pad), 'padded-extent');
+      for (const xv of [g.axis.x1, g.axis.x2]) {
+        add('chart-axis', 'axis', {
+          x: round2(xv - pad), y: g.axis.y0, w: 2 * pad,
+          h: round2(g.axis.y1 - g.axis.y0),
+        }, 'padded-extent');
+      }
+      break;
+    }
+    case 'AreaCompare': {
+      for (const sq of g.squares) add('chart-square', 'square', regBox(sq), 'exact');
+      const x0 = Math.min(...g.squares.map((r) => r.x));
+      const x1 = Math.max(...g.squares.map((r) => r.x + r.w));
+      axisH(x0, x1, g.baseline);
+      break;
+    }
+    case 'ShareDonut': {
+      for (const r of g.legendRows) {
+        add('chart-legend-chip', 'legend', {
+          x: r.x, y: round2(r.y - r.chip / 2),
+          w: r.chip, h: r.chip,
+        }, 'exact');
+      }
+      residuals.push({ kind: 'chart-donut-segment', reason: REGISTRATION_DONUT_RESIDUAL });
+      break;
+    }
+    case 'TimeBreakdown': {
+      for (const row of g.rows) {
+        for (const r of row.rects) add('chart-bar', 'bar', regBox(r), 'exact');
+      }
+      for (const r of g.legendRows) {
+        add('chart-legend-chip', 'legend', {
+          x: r.x, y: round2(r.y - r.chip / 2),
+          w: r.chip, h: r.chip,
+        }, 'exact');
+      }
+      break;
+    }
+    case 'UnitGrid': {
+      for (const c of g.cells) add('chart-cell', 'cell', regBox(c), 'exact');
+      break;
+    }
+    case 'TimelineChart': {
+      axisH(g.axis.x0, g.axis.x1, g.axis.y);
+      for (const t of g.ticks) {
+        add('chart-tick', 'tick', {
+          x: round2(t.x - 1), y: round2(g.axis.y - 6),
+          w: 2, h: 12,
+        }, 'exact');
+      }
+      for (const m of g.milestones) {
+        add('chart-milestone', 'milestone', {
+          x: round2(m.x - 9.9), y: round2(m.y - 9.9),
+          w: 19.8, h: 19.8,
+        }, 'exact');
+      }
+      for (const b of g.bars) add('chart-bar', 'bar', regBox(b), 'exact');
+      break;
+    }
+    default:
+      break;
+  }
+  return { records, residuals };
+}
+
+function registrationFor(shot, elements) {
+  const records = [];
+  const residuals = [];
+  const doc = elements.find((e) => e.kind === 'doc');
+  for (const el of elements) {
+    const role = el.kind === 'text'
+      ? (el.role ?? 'text')
+      : ELEMENT_REGISTRATION_ROLES[el.kind];
+    const rec = {
+      id: el.id, shot_id: shot.shot_id, kind: el.kind, role,
+      space: 'frame', bbox: el.bbox, frames: el.frames,
+      basis: 'element',
+    };
+    if (el.plate) rec.plate = true;
+    if (el.kind === 'band' && doc) {
+      rec.space = 'doc-camera';
+      rec.via = doc.id;
+    }
+    records.push(rec);
+    if (el.kind === 'chart') {
+      const cr = chartRegistration(shot, el);
+      records.push(...cr.records);
+      residuals.push(...cr.residuals);
+    }
+  }
+  return { registration: records, registration_residuals: residuals };
+}
+
 function buildMoneyFlow(shot, ctx, plot, L) {
   const { s } = ctx;
   const flow = shot.props.flow;
@@ -598,8 +815,8 @@ function buildMoneyFlow(shot, ctx, plot, L) {
     nodes.push({ x: round2(bandX0 - barW), y: round2(sy), w: round2(barW), h: round2(h), color: CH.muted });
     const midY = sy + h / 2 - lh / 2;
     const vw = measureText(x.valueText, 'garamond700', labelSize);
-    labels.push(chartLabel(x.label, plot.x, midY, leftW - vw - 10 * s, 'garamond400', labelSize, CH.ink, 'right'));
-    labels.push(chartLabel(x.valueText, plot.x + leftW - vw, midY, vw, 'garamond700', labelSize, CH.gold, 'left'));
+    labels.push(chartLabel(x.label, plot.x, midY, leftW - vw - 10 * s, 'garamond400', labelSize, CH.ink, 'right', 'node-label'));
+    labels.push(chartLabel(x.valueText, plot.x + leftW - vw, midY, vw, 'garamond700', labelSize, CH.gold, 'left', 'value-label'));
     sy += h + gap;
     ty += h;
   }
@@ -608,8 +825,8 @@ function buildMoneyFlow(shot, ctx, plot, L) {
   const tgtLabelH = labelSize * FONT_METRICS.garamond700.line_height;
   const blockH = totalH + 8 * s + tgtLabelH;
   const by = plot.y + plot.h / 2 - blockH / 2;
-  labels.push(chartLabel(tgt.valueText, bandX1 + barW + 18 * s, by, rightW, 'playfair900', totalSize, CH.gold, 'left'));
-  labels.push(chartLabel(tgt.label, bandX1 + barW + 18 * s, by + totalH + 8 * s, rightW, 'garamond700', labelSize, CH.muted, 'left'));
+  labels.push(chartLabel(tgt.valueText, bandX1 + barW + 18 * s, by, rightW, 'playfair900', totalSize, CH.gold, 'left', 'value-label'));
+  labels.push(chartLabel(tgt.label, bandX1 + barW + 18 * s, by + totalH + 8 * s, rightW, 'garamond700', labelSize, CH.muted, 'left', 'node-label'));
   return { nodes, bands, labels };
 }
 
@@ -651,10 +868,10 @@ function buildBarChart(shot, ctx, plot, L) {
     rects.push({ x: round2(x), y: round2(baseY - h), w: round2(barW), h: round2(h), color: b.label === hl ? CH.teal : CH.gold });
     const vw = measureText(b.valueText, 'garamond700', valueSize);
     if (vw > barW + gap) throw new LimitError(`${shot.shot_id}: bar ${i} valueText does not fit its slot`);
-    labels.push(chartLabel(b.valueText, x + barW / 2 - vw / 2, baseY - h - valueH - 4 * s, vw, 'garamond700', valueSize, CH.ink, 'left'));
+    labels.push(chartLabel(b.valueText, x + barW / 2 - vw / 2, baseY - h - valueH - 4 * s, vw, 'garamond700', valueSize, CH.ink, 'left', 'value-label'));
     const lw = measureText(b.label, 'garamond400', labelSize);
     if (lw > barW + gap) throw new LimitError(`${shot.shot_id}: bar ${i} label does not fit its slot`);
-    labels.push(chartLabel(b.label, x + barW / 2 - lw / 2, baseY + 8 * s, lw, 'garamond400', labelSize, CH.muted, 'left'));
+    labels.push(chartLabel(b.label, x + barW / 2 - lw / 2, baseY + 8 * s, lw, 'garamond400', labelSize, CH.muted, 'left', 'axis-label'));
   }
   return { rects, labels, baseline: { x0: round2(plot.x), x1: round2(plot.x + plot.w), y: round2(baseY) } };
 }
@@ -701,7 +918,7 @@ function buildLineChart(shot, ctx, plot, L) {
   for (const [i, p] of ptsIn.entries()) {
     const lw = measureText(p.label, 'garamond400', labelSize);
     if (lw > stepX) throw new LimitError(`${shot.shot_id}: point ${i} label does not fit its slot — thin the series`);
-    labels.push(chartLabel(p.label, pts[i][0] - lw / 2, axisY + 8 * s, lw, 'garamond400', labelSize, CH.muted, 'left'));
+    labels.push(chartLabel(p.label, pts[i][0] - lw / 2, axisY + 8 * s, lw, 'garamond400', labelSize, CH.muted, 'left', 'axis-label'));
   }
   const callouts = [];
   // Callout placement (library v2.3, 2026-11-24): the renderer
@@ -736,7 +953,7 @@ function buildLineChart(shot, ctx, plot, L) {
     if (!pick) {
       throw new LimitError(`${shot.shot_id}: LineChart callout ${JSON.stringify(vt)} (point ${i}) cannot be placed clear of its marker inside the plot`);
     }
-    callouts.push(chartLabel(vt, pick.x, pick.y, vw, 'garamond700', valueSize, CH.gold, 'left'));
+    callouts.push(chartLabel(vt, pick.x, pick.y, vw, 'garamond700', valueSize, CH.gold, 'left', 'callout'));
   }
   let length = 0;
   for (let i = 1; i < pts.length; i++) length += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
@@ -806,7 +1023,7 @@ function buildDualLineChart(shot, ctx, plot, L) {
   for (const [i, lab] of labels0.entries()) {
     const lw = measureText(lab, 'garamond400', labelSize);
     if (lw > stepX) throw new LimitError(`${shot.shot_id}: point ${i} label does not fit its slot — thin the series`);
-    labels.push(chartLabel(lab, plot.x + padX + i * stepX - lw / 2, axisY + 8 * s, lw, 'garamond400', labelSize, CH.muted, 'left'));
+    labels.push(chartLabel(lab, plot.x + padX + i * stepX - lw / 2, axisY + 8 * s, lw, 'garamond400', labelSize, CH.muted, 'left', 'axis-label'));
   }
   const placed = []; // placed callout boxes {x, y, w} — mutual clearance
   const callouts = [];
@@ -862,7 +1079,7 @@ function buildDualLineChart(shot, ctx, plot, L) {
         throw new LimitError(`${shot.shot_id}: DualLineChart callout ${JSON.stringify(vt)} (series ${si} point ${i}) cannot be placed clear of its marker and the other callouts inside the plot`);
       }
       placed.push({ x: pick.x, y: pick.y, w: vw });
-      callouts.push(chartLabel(vt, pick.x, pick.y, vw, 'garamond700', valueSize, SERIES_COLORS[si], 'left'));
+      callouts.push(chartLabel(vt, pick.x, pick.y, vw, 'garamond700', valueSize, SERIES_COLORS[si], 'left', 'callout'));
     }
     // Series name at the final point: right edge clear of the
     // endpoint ring (the name ends 18px left of the point),
@@ -892,7 +1109,7 @@ function buildDualLineChart(shot, ctx, plot, L) {
       // still fails closed when no feasible pair exists.
       nameDeferred[si] = true;
     }
-    const nameLabel = chartLabel(ser.name, nx, ny, nw, 'garamond700', labelSize, SERIES_COLORS[si], 'left');
+    const nameLabel = chartLabel(ser.name, nx, ny, nw, 'garamond700', labelSize, SERIES_COLORS[si], 'left', 'series-name');
     callouts.push(nameLabel);
     nameLabels.push(nameLabel);
     // The name is NOT added to `placed`: names are placed
@@ -1080,10 +1297,10 @@ function buildWaterfall(shot, ctx, plot, L) {
     }
     const vw = measureText(col.valueText, 'garamond700', valueSize);
     if (vw > colW + gap) throw new LimitError(`${shot.shot_id}: waterfall column ${i} valueText does not fit its slot`);
-    labels.push(chartLabel(col.valueText, x + colW / 2 - vw / 2, yTop - valueH - 4 * s, vw, 'garamond700', valueSize, CH.ink, 'left'));
+    labels.push(chartLabel(col.valueText, x + colW / 2 - vw / 2, yTop - valueH - 4 * s, vw, 'garamond700', valueSize, CH.ink, 'left', 'value-label'));
     const lw = measureText(col.label, 'garamond400', labelSize);
     if (lw > colW + gap) throw new LimitError(`${shot.shot_id}: waterfall column ${i} label does not fit its slot`);
-    labels.push(chartLabel(col.label, x + colW / 2 - lw / 2, baseBottom + 8 * s, lw, 'garamond400', labelSize, CH.muted, 'left'));
+    labels.push(chartLabel(col.label, x + colW / 2 - lw / 2, baseBottom + 8 * s, lw, 'garamond400', labelSize, CH.muted, 'left', 'axis-label'));
   }
   return { rects, connectors, labels, zeroY: round2(y(0)) };
 }
@@ -1170,11 +1387,11 @@ function buildSlope(shot, ctx, plot, L) {
   }));
   const labels = [];
   for (const [i, ln] of lines.entries()) {
-    labels.push(chartLabel(leftText(ln), plot.x, beforeLabelY[i] - lh / 2, leftW, 'garamond700', labelSize, CH.ink, 'right'));
-    labels.push(chartLabel(rightText(ln), x2 + 16 * s, afterLabelY[i] - lh / 2, rightW, 'garamond700', labelSize, CH.ink, 'left'));
+    labels.push(chartLabel(leftText(ln), plot.x, beforeLabelY[i] - lh / 2, leftW, 'garamond700', labelSize, CH.ink, 'right', 'value-label'));
+    labels.push(chartLabel(rightText(ln), x2 + 16 * s, afterLabelY[i] - lh / 2, rightW, 'garamond700', labelSize, CH.ink, 'left', 'value-label'));
   }
-  labels.push(chartLabel(c.beforeLabel, x1 - measureText(c.beforeLabel, 'garamond400', labelSize), plot.y, measureText(c.beforeLabel, 'garamond400', labelSize), 'garamond400', labelSize, CH.muted, 'left'));
-  labels.push(chartLabel(c.afterLabel, x2, plot.y, measureText(c.afterLabel, 'garamond400', labelSize), 'garamond400', labelSize, CH.muted, 'left'));
+  labels.push(chartLabel(c.beforeLabel, x1 - measureText(c.beforeLabel, 'garamond400', labelSize), plot.y, measureText(c.beforeLabel, 'garamond400', labelSize), 'garamond400', labelSize, CH.muted, 'left', 'axis-label'));
+  labels.push(chartLabel(c.afterLabel, x2, plot.y, measureText(c.afterLabel, 'garamond400', labelSize), 'garamond400', labelSize, CH.muted, 'left', 'axis-label'));
   return { lines: geoLines, labels, axis: { x1: round2(x1), x2: round2(x2), y0: round2(topY - 4 * s), y1: round2(botY + 4 * s) } };
 }
 
@@ -1233,7 +1450,7 @@ function buildAreaCompare(shot, ctx, plot, L) {
         throw new LimitError(`${shot.shot_id}: AreaCompare label ${JSON.stringify(it.d.label)} escapes the plot`);
       }
       labels.push(chartLabel(key === 'garamond700' ? it.d.label : it.d.valueText,
-        lx, baseline + dy, w, key, size, key === 'garamond700' ? CH.ink : CH.gold, 'left'));
+        lx, baseline + dy, w, key, size, key === 'garamond700' ? CH.ink : CH.gold, 'left', key === 'garamond700' ? 'node-label' : 'value-label'));
     }
     x += it.side + gap;
   }
@@ -1310,17 +1527,17 @@ function buildShareDonut(shot, ctx, plot, L) {
   const totalH = totalSize * FONT_METRICS.playfair900.line_height;
   const capH = labelSize * FONT_METRICS.garamond400.line_height;
   const innerW = R * 0.62 * 2 * 0.92;
-  labels.push(chartLabel(total.valueText, cx - innerW / 2, cy - totalH - 2 * s, innerW, 'playfair900', totalSize, CH.gold, 'center'));
-  labels.push(chartLabel(total.label, cx - innerW / 2, cy + 4 * s, innerW, 'garamond400', labelSize, CH.muted, 'center'));
+  labels.push(chartLabel(total.valueText, cx - innerW / 2, cy - totalH - 2 * s, innerW, 'playfair900', totalSize, CH.gold, 'center', 'center-label'));
+  labels.push(chartLabel(total.label, cx - innerW / 2, cy + 4 * s, innerW, 'garamond400', labelSize, CH.muted, 'center', 'center-label'));
   const lx = cx + R + 30 * s;
   const rowH = legend.lh + 10 * s;
   let ly = cy - (rowH * segs.length) / 2;
   const legendRows = [];
   for (const [i, sg] of segs.entries()) {
     legendRows.push({ x: round2(lx), y: round2(ly + legend.lh / 2 - 7 * s), chip: round2(14 * s), color: CH.segCycle[i % CH.segCycle.length] });
-    labels.push(chartLabel(sg.label, lx + 24 * s, ly, measureText(sg.label, 'garamond400', labelSize), 'garamond400', labelSize, CH.ink, 'left'));
+    labels.push(chartLabel(sg.label, lx + 24 * s, ly, measureText(sg.label, 'garamond400', labelSize), 'garamond400', labelSize, CH.ink, 'left', 'legend-label'));
     const vw = measureText(sg.valueText, 'garamond700', labelSize);
-    labels.push(chartLabel(sg.valueText, lx + 24 * s + measureText(sg.label, 'garamond400', labelSize) + 12 * s, ly, vw, 'garamond700', labelSize, CH.gold, 'left'));
+    labels.push(chartLabel(sg.valueText, lx + 24 * s + measureText(sg.label, 'garamond400', labelSize) + 12 * s, ly, vw, 'garamond700', labelSize, CH.gold, 'left', 'legend-label'));
     ly += rowH;
   }
   return { paths, labels, legendRows, center: { x: round2(cx), y: round2(cy) } };
@@ -1383,7 +1600,7 @@ function buildTimeBreakdown(shot, ctx, plot, L) {
   }
   const labels = [];
   for (const row of rows) {
-    labels.push(chartLabel(row.head, plot.x, row.y + barH / 2 - lh / 2, headW, 'garamond700', labelSize, CH.ink, 'right'));
+    labels.push(chartLabel(row.head, plot.x, row.y + barH / 2 - lh / 2, headW, 'garamond700', labelSize, CH.ink, 'right', 'axis-label'));
   }
   const legendItems = segs.map((sg) => ({ label: sg.label, valueText: `${sg.beforeText} » ${sg.afterText}`, color: '' }));
   const legend = donutLegend(shot, plot, legendItems, labelSize, s);
@@ -1393,9 +1610,9 @@ function buildTimeBreakdown(shot, ctx, plot, L) {
   for (const [i, sg] of segs.entries()) {
     if (ly + legend.lh > plot.y + plot.h) throw new LimitError(`${shot.shot_id}: TimeBreakdown legend overflows the plot`);
     legendRows.push({ x: round2(plot.x), y: round2(ly + legend.lh / 2 - 7 * s), chip: round2(14 * s), color: CH.segCycle[i % CH.segCycle.length] });
-    labels.push(chartLabel(sg.label, plot.x + 24 * s, ly, measureText(sg.label, 'garamond400', labelSize), 'garamond400', labelSize, CH.ink, 'left'));
+    labels.push(chartLabel(sg.label, plot.x + 24 * s, ly, measureText(sg.label, 'garamond400', labelSize), 'garamond400', labelSize, CH.ink, 'left', 'legend-label'));
     const vt = `${sg.beforeText} » ${sg.afterText}`;
-    labels.push(chartLabel(vt, plot.x + 24 * s + measureText(sg.label, 'garamond400', labelSize) + 12 * s, ly, measureText(vt, 'garamond700', labelSize), 'garamond700', labelSize, CH.gold, 'left'));
+    labels.push(chartLabel(vt, plot.x + 24 * s + measureText(sg.label, 'garamond400', labelSize) + 12 * s, ly, measureText(vt, 'garamond700', labelSize), 'garamond700', labelSize, CH.gold, 'left', 'legend-label'));
     ly += legend.lh + 10 * s;
   }
   return { rows: rows.map((r) => ({ rects: r.rects })), labels, legendRows };
@@ -1434,7 +1651,7 @@ function buildUnitGrid(shot, ctx, plot, L) {
   const countW = measureText(c.countText, 'playfair900', countSize);
   const rx = gx + side + 42 * s;
   if (rx + countW > plot.x + plot.w) throw new LimitError(`${shot.shot_id}: UnitGrid count readout does not fit beside the grid`);
-  const labels = [chartLabel(c.countText, rx, plot.y + plot.h / 2 - countH / 2, countW, 'playfair900', countSize, CH.gold, 'left')];
+  const labels = [chartLabel(c.countText, rx, plot.y + plot.h / 2 - countH / 2, countW, 'playfair900', countSize, CH.gold, 'left', 'value-label')];
   return { cells, labels };
 }
 
@@ -1482,13 +1699,13 @@ function buildTimeline(shot, ctx, plot, L) {
     }
     prevRight = cx + w / 2;
     mileGeo.push({ x: round2(cx), y: round2(axisY) });
-    labels.push(chartLabel(m.label, cx - w / 2, plot.y, w, 'garamond700', labelSize, CH.gold, 'left'));
+    labels.push(chartLabel(m.label, cx - w / 2, plot.y, w, 'garamond700', labelSize, CH.gold, 'left', 'milestone-label'));
   }
   // Year ticks under the axis line.
   const ticks = [];
   for (let yr = Math.ceil(a0 / 12) * 12; yr <= a1; yr += 12) {
     ticks.push({ x: round2(x(yr)), text: String(yr / 12) });
-    labels.push(chartLabel(String(yr / 12), x(yr) - 24 * s, axisY + 6 * s, 48 * s, 'garamond400', 20 * s, CH.muted, 'center'));
+    labels.push(chartLabel(String(yr / 12), x(yr) - 24 * s, axisY + 6 * s, 48 * s, 'garamond400', 20 * s, CH.muted, 'center', 'axis-label'));
   }
   const rowTop = axisY + 34 * s;
   const rowH = (plot.y + plot.h - rowTop) / events.length;
@@ -1505,7 +1722,7 @@ function buildTimeline(shot, ctx, plot, L) {
     if (!inside && lx + lw > plot.x + plot.w) {
       throw new LimitError(`${shot.shot_id}: timeline event ${i} label fits neither inside nor beside its bar`);
     }
-    labels.push(chartLabel(ev.label, lx, by + barH / 2 - lh / 2, lw, 'garamond400', labelSize, CH.ink, 'left'));
+    labels.push(chartLabel(ev.label, lx, by + barH / 2 - lh / 2, lw, 'garamond400', labelSize, CH.ink, 'left', 'event-label'));
   }
   return { axis: { x0: round2(plot.x), x1: round2(plot.x + plot.w), y: round2(axisY) }, ticks, milestones: mileGeo, bars, labels };
 }
@@ -2831,7 +3048,8 @@ export function layoutShot(shot, env) {
     default:
       throw new LimitError(`${shot.shot_id}: unhandled template ${shot.template}`);
   }
-  return { shot_id: shot.shot_id, template: shot.template, elements };
+  const { registration, registration_residuals } = registrationFor(shot, elements);
+  return { shot_id: shot.shot_id, template: shot.template, elements, registration, registration_residuals };
 }
 
 export function layoutShotList(shotlist, env) {

@@ -121,6 +121,115 @@ def _normalizer():
 
 nn = _normalizer()
 
+_ALIGNMENT_TOOL = None
+
+
+def _alignment_tool():
+    """The sealed narration alignment tool (v2.11, Class
+    M3): loaded by file location and cached, like the
+    normalizer — consumed only when --alignment is given,
+    so the default audit path never depends on it."""
+    global _ALIGNMENT_TOOL
+    if _ALIGNMENT_TOOL is None:
+        sibling = HERE / "narration_alignment.py"
+        if sibling.is_file():
+            import importlib.util
+            spec = importlib.util.spec_from_file_location(
+                "narration_alignment", sibling)
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            _ALIGNMENT_TOOL = mod
+        else:
+            import narration_alignment
+            _ALIGNMENT_TOOL = narration_alignment
+    return _ALIGNMENT_TOOL
+
+
+def _alignment_cross_check(paired_stream, alignment,
+                           late_tol):
+    """v2.11 (Class M3, item c): cross-validate the audit's
+    own pairings against the SEALED narration alignment —
+    the reference the cue builder cannot rewrite. The
+    paired display tokens are grouped into canonical tokens
+    by the alignment tool's replay (the ONE normalizer is
+    the only grammar); the episode's statement token stream
+    must match the sealed narration token stream IN ORDER,
+    and each matched token's paired onset must agree with
+    the sealed onset. A stale cue validated by agreement
+    with its own atoms fails here even when every pairing
+    above passed.
+
+    The match is an onset-guided monotone assignment (a
+    small DP), NOT a text-only sequence match: narration
+    repeats phrases, and a text-only matcher aligns a
+    repeated statement block to its FIRST occurrence,
+    manufacturing onset disagreements on genuine data (the
+    E10 corpus run: 'to' paired at 79.11s matched to the
+    sealed 52.48s occurrence). Costs: skipping a narration
+    token is cheap (statements excerpt the narration);
+    matching equal tokens is free when the onsets agree
+    and expensive when they do not; skipping a statement
+    token is the most expensive (it is the violation)."""
+    na = _alignment_tool()
+    spans = na.canonical_spans([t for t, _ in paired_stream])
+    stream = [(tok, paired_stream[i0][1])
+              for tok, i0, _i1 in spans]
+    a_tokens = alignment["tokens"]
+    a_stream = [t["token"] for t in a_tokens]
+    n, m = len(stream), len(a_stream)
+    SKIP_A, BAD_ONSET, SKIP_S = 1, 50, 100
+    INF = float("inf")
+
+    def match_cost(i, j):
+        if stream[i][0] != a_stream[j]:
+            return INF
+        onset, sealed = stream[i][1], a_tokens[j].get("onset")
+        if onset is None or sealed is None:
+            return 0
+        return 0 if abs(onset - sealed) <= late_tol + 1e-9 \
+            else BAD_ONSET
+
+    dp = [[0] * (m + 1) for _ in range(n + 1)]
+    for j in range(1, m + 1):
+        dp[0][j] = j * SKIP_A
+    for i in range(1, n + 1):
+        dp[i][0] = i * SKIP_S
+        for j in range(1, m + 1):
+            dp[i][j] = min(
+                dp[i][j - 1] + SKIP_A,
+                dp[i - 1][j] + SKIP_S,
+                dp[i - 1][j - 1] + match_cost(i - 1, j - 1))
+    matched = {}
+    bad_onset = set()
+    i, j = n, m
+    while i > 0:
+        if j > 0 and dp[i][j] == dp[i - 1][j - 1] + match_cost(
+                i - 1, j - 1):
+            matched[i - 1] = j - 1
+            if match_cost(i - 1, j - 1) == BAD_ONSET:
+                bad_onset.add(i - 1)
+            i, j = i - 1, j - 1
+        elif j > 0 and dp[i][j] == dp[i][j - 1] + SKIP_A:
+            j -= 1
+        else:
+            i -= 1
+    problems = []
+    for i, (tok, onset) in enumerate(stream):
+        j = matched.get(i)
+        if j is None:
+            problems.append(
+                f"sealed alignment: statement token {i} "
+                f"{tok!r} does not match the sealed narration "
+                f"alignment's token stream in order (stale "
+                f"shotlist or wrong narration cut)")
+        elif i in bad_onset:
+            problems.append(
+                f"sealed alignment: token {tok!r} paired at "
+                f"onset {onset:.2f}s disagrees with the "
+                f"sealed narration alignment's onset "
+                f"{a_tokens[j].get('onset'):.2f}s")
+    return problems
+
 ONES = nn.ONES_WORDS
 TENS = nn.TENS_WORDS
 _NUMBER_WORDS = nn.NUMBER_WORDS
@@ -1003,7 +1112,7 @@ def _shot_cue_end(shot, cue_ends):
 
 
 def audit(shotlist, asr_words, early_tol, late_tol,
-          variants=frozenset(), cue_ends=None):
+          variants=frozenset(), cue_ends=None, alignment=None):
     violations = []
     stats = {"words_mode_shots": 0, "words_checked": 0, "variant_pairs": 0,
              "groups_mode_shots": 0, "groups_checked": 0,
@@ -1015,6 +1124,9 @@ def audit(shotlist, asr_words, early_tol, late_tol,
     for p in check_asr_stamps(asr_words):
         violations.append(f"ASR stamps: {p}")
     shots = sorted(shotlist["shots"], key=lambda s: s["start"])
+    # v2.11 (Class M3): every successful pairing, in shot
+    # order, for the sealed-alignment cross-validation.
+    paired_stream = []
     if cue_ends:
         # v2.10 (lab F-SYNC-3): bind each shot's cue end (the
         # end of its LAST narration cue) for pair_shot's
@@ -1070,6 +1182,9 @@ def audit(shotlist, asr_words, early_tol, late_tol,
                                            "words": entries}}
             pairs, problems, _te, _inc = pair_shot_full(
                 fake, asr_words, variants)
+            paired_stream.extend(
+                (p["token"], p["onset"]) for p in pairs
+                if not p.get("failed"))
             stats["variant_pairs"] += sum(
                 1 for p in pairs if p.get("variant"))
             for p in problems:
@@ -1100,6 +1215,9 @@ def audit(shotlist, asr_words, early_tol, late_tol,
             sid = shot["shot_id"]
             pairs, problems, entries, _inc = pair_shot_full(
                 shot, asr_words, variants)
+            paired_stream.extend(
+                (p["token"], p["onset"]) for p in pairs
+                if not p.get("failed"))
             stats["variant_pairs"] += sum(
                 1 for p in pairs if p.get("variant"))
             for p in problems:
@@ -1209,6 +1327,15 @@ def audit(shotlist, asr_words, early_tol, late_tol,
             f"{stats['words_mode_shots']} audited — a mode "
             f"that checks nothing must not report success "
             f"(v2.9, item 18)")
+    if alignment is not None:
+        # v2.11 (Class M3, item c): the sealed-alignment
+        # cross-validation — its own gate in the brief's
+        # gate split; violations name the sealed alignment
+        # as their source.
+        xa = _alignment_cross_check(paired_stream, alignment,
+                                    late_tol)
+        stats["alignment_violations"] = len(xa)
+        violations.extend(xa)
     return violations, stats
 
 
@@ -1234,6 +1361,14 @@ def main() -> int:
                          "exemption is measured from each shot's "
                          "last cue end instead of the frame-quantized "
                          "shot end (v2.10, lab F-SYNC-3)")
+    ap.add_argument("--alignment", default=None,
+                    help="sealed narration alignment record "
+                         "(narration-alignment/1, v2.11 Class M3): "
+                         "the audit cross-validates its pairings "
+                         "against the alignment sealed at the voice "
+                         "stage from the locked narration and this "
+                         "ASR stream; the audited stream must be "
+                         "the very stream the alignment binds")
     args = ap.parse_args()
     limits = json.loads(Path(args.limits).read_text(encoding="utf-8"))
     gates = limits.get("gates") or {}
@@ -1305,8 +1440,35 @@ def main() -> int:
         print(f"cue ends: {len(cue_ends)} cue(s) from {args.cues}; "
               f"the full-consumption exemption is measured from "
               f"each shot's last cue end (v2.10, lab F-SYNC-3)")
+    alignment = None
+    if args.alignment:
+        try:
+            alignment = json.loads(Path(args.alignment).read_text(
+                encoding="utf-8"))
+        except (OSError, ValueError) as e:
+            print(f"FAIL — sealed alignment record unusable: {e}")
+            return 1
+        na = _alignment_tool()
+        problems = na.artifact_problems(alignment)
+        if problems:
+            print("FAIL — sealed alignment record unusable: "
+                  + "; ".join(problems))
+            return 1
+        if alignment.get("asr_sha256") != asr_sha:
+            print(f"FAIL — the audited ASR stream (sha256 "
+                  f"{asr_sha}) is not the stream the sealed "
+                  f"narration alignment binds (sha256 "
+                  f"{alignment.get('asr_sha256')}); a cue "
+                  f"validated by agreement with its own atoms "
+                  f"proves nothing against the sealed alignment")
+            return 1
+        print(f"sealed alignment: {args.alignment} binds "
+              f"narration sha256 "
+              f"{alignment.get('narration_sha256')} to this "
+              f"ASR stream; pairings cross-validated against it")
     violations, stats = audit(shotlist, asr, early, late, variants,
-                              cue_ends=cue_ends)
+                              cue_ends=cue_ends,
+                              alignment=alignment)
     print(f"word-sync audit: {stats['words_mode_shots']} words-mode shots, "
           f"{stats['words_checked']} words checked "
           f"({stats['variant_pairs']} adjudicated variant pair(s), "
