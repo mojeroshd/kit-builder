@@ -1,0 +1,46 @@
+=== RED run, batch-3 fixture suite, pre-fix code (baseline e2b7ee1, pristine worktree) ===
+interpreter: python3.12 (system)
+
+test_1000s_generates_thousands (__main__.GeminiGrammar.test_1000s_generates_thousands) ... FAIL
+test_decades_fold (__main__.GeminiGrammar.test_decades_fold) ... FAIL
+test_decimal_folding_control (__main__.GeminiGrammar.test_decimal_folding_control) ... ok
+test_item17_no_g_rounding (__main__.GeminiGrammar.test_item17_no_g_rounding) ... FAIL
+test_item18_point_decimals_fold (__main__.GeminiGrammar.test_item18_point_decimals_fold) ... FAIL
+test_item19_leading_point (__main__.GeminiGrammar.test_item19_leading_point) ... FAIL
+test_item20_list_sum_both_directions (__main__.GeminiGrammar.test_item20_list_sum_both_directions) ... FAIL
+test_item20_positive_intra_number_and (__main__.GeminiGrammar.test_item20_positive_intra_number_and) ... ok
+test_item21_s_has_and_question_forms (__main__.GeminiGrammar.test_item21_s_has_and_question_forms) ... FAIL
+test_item21_s_swap_never_silent_control (__main__.GeminiGrammar.test_item21_s_swap_never_silent_control) ... ok
+test_item21_undecidable_s_is_a_minor (__main__.GeminiGrammar.test_item21_undecidable_s_is_a_minor) ... FAIL
+test_residuals_never_silent_control (__main__.GeminiGrammar.test_residuals_never_silent_control) ... ok
+test_1000s_keeps_of_as_its_own_token (__main__.NormalizerDirect.test_1000s_keeps_of_as_its_own_token) ... ERROR
+test_and_rule (__main__.NormalizerDirect.test_and_rule) ... ERROR
+test_possessive_s_guard (__main__.NormalizerDirect.test_possessive_s_guard) ... ERROR
+test_round_trip_decimals_grid (__main__.NormalizerDirect.test_round_trip_decimals_grid) ... ERROR
+test_round_trip_ints (__main__.NormalizerDirect.test_round_trip_ints) ... ERROR
+test_words_generator_spot_values (__main__.NormalizerDirect.test_words_generator_spot_values) ... ERROR
+test_cross_tool_parity (__main__.ParityAndIdentity.test_cross_tool_parity) ... ERROR
+test_import_identity (__main__.ParityAndIdentity.test_import_identity) ... ERROR
+test_no_second_table_copy (__main__.ParityAndIdentity.test_no_second_table_copy) ... ERROR
+test_item22_between_without_and_fails (__main__.WordSyncGrammar.test_item22_between_without_and_fails) ... FAIL
+test_item22_folded_atom_ride_control (__main__.WordSyncGrammar.test_item22_folded_atom_ride_control) ... ok
+test_item22_one_and_two_fails (__main__.WordSyncGrammar.test_item22_one_and_two_fails) ... FAIL
+test_item22_spoken_and_pairs_control (__main__.WordSyncGrammar.test_item22_spoken_and_pairs_control) ... ok
+test_item24_1000s_pairs_and_keeps_of (__main__.WordSyncGrammar.test_item24_1000s_pairs_and_keeps_of) ... FAIL
+test_item24_bare_decade_display (__main__.WordSyncGrammar.test_item24_bare_decade_display) ... FAIL
+test_item24_decade_pairs_with_bare_spoken_form (__main__.WordSyncGrammar.test_item24_decade_pairs_with_bare_spoken_form) ... FAIL
+test_s_pairs_by_context (__main__.WordSyncGrammar.test_s_pairs_by_context) ... FAIL
+test_s_swap_fails_control (__main__.WordSyncGrammar.test_s_swap_fails_control) ... ok
+test_s_unexpanded_atom_control (__main__.WordSyncGrammar.test_s_unexpanded_atom_control) ... ok
+
+Ran 31 tests in 0.013s
+
+FAILED (failures=14, errors=9)
+
+Reading: 14 FAIL = the target defect shapes failing for their
+target reasons (items 17, 18, 19, 20-list, 21, decades,
+1000s, 22 x2, 24 x3, 's pairing). 9 ERROR = the shared
+normalizer module does not exist at baseline (the build
+target itself). 8 ok = pass-by-design controls (decimal
+folding, intra-number 'and', is/has swap guards, residual
+forms, folded-atom ride, spoken-'and' pairing, 's identity).
