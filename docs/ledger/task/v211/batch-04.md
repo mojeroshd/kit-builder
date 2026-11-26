@@ -1,7 +1,12 @@
 # v2.11 Batch 4 — G: shared ink measurement + the owned ingest completeness check
 
-Status: IN PROGRESS (baseline + design + CE list + RED run
-recorded; implementation next).
+Status: COMPLETE — fixtures 27/27 green, full sweep identical
+to baseline (modulo the new suite and one environmental
+flip, §8), corpus sweep clean (§8), goldens untouched.
+Commits: dec4a60 (ledger/design), 32877d2 (fixtures + red
+receipt), 94c9b37 (implementation), dd36935 (speckle fix +
+green receipt), plus the close-out commit carrying §7–§9,
+the timing records and lessons-pending-batch4.json.
 Branch `task/v211-build`, batch-start HEAD **a765244** (Batch 3
 merge). Spec: BUILD-BRIEF-v3 §1 row 10 + control plan G1/G2/G3 +
 adjudication §15 (item 27 "same disease, two faces"; item 28
@@ -320,3 +325,182 @@ measurement records partial=None and its DocPage packet PASSES
 the old validator end-to-end — the OQ-8 hole, reproduced**.
 The G-i sub-cases are skipped on old code (the check does not
 exist; the existence case carries the red).
+
+## 7. Implementation (94c9b37, dd36935)
+
+As designed in §3, with these landings worth recording:
+
+- **Union-find adjacency defect (caught in-batch, root
+  fix)**: the first smoke run merged every text line into
+  one component — `_components` merged the current row's
+  runs against the previous INK row's runs without checking
+  `y == prev_y + 1`, so lines sharing x-overlap fused across
+  their whitespace gaps. Every downstream derivation (word
+  scale, rows, runs) inherited the blob: bar pages refused
+  or mismeasured. Fixed in the labeler (frontier resets on
+  any row gap); lesson recorded in
+  lessons-pending-batch4.json.
+- **Heavy-speckle regression (fix2 B-F6, caught by the
+  shipped suites, root fix)**: deleting the projection mass
+  floor also deleted the speckle defence — at 30,000 specks
+  ~8% survive the v2.9 any-neighbour rule as touching
+  clusters, and row-run chaining bridged text rows through
+  speckle rows (block widened to x0=0.0107, lines=70). The
+  fix is in the ONE shared extraction, not a re-added
+  floor: a pixel needs ≥2 ink neighbours, peeled twice
+  (support rule — random clusters cannot sustain it, real
+  strokes can). fix2 B-F6 passes; the batch fixtures and
+  fix3 suites stay green. Lesson recorded.
+- **Word formation**: the gutter test's scale is the median
+  gap between WORDS, words formed by joining components
+  across gaps ≤ 0.35 × the median component height. On real
+  scans the raw component gaps are letter gaps; the design
+  analysis is in lessons-pending-batch4.json.
+- **line_pitch_x deliberate non-change**: the 2.10 record
+  carries the row pitch expressed in x units (a proxy the
+  band-fit cap consumes). Row 10 does not indict it and
+  changing it would move band-fit margins beyond this
+  batch's scope; semantics preserved verbatim.
+- Named residuals (accepted, recorded): (a) a page with no
+  multi-word row gives no word-gap evidence — persistent
+  channels there are treated as gutters (columns by
+  construction); (b) the figure threshold keys on the
+  median component height — a halftone-dense region can
+  shift that median (no shipped page does); (c)
+  completeness judges the frame-interior ink — the same
+  ink the measurer judges; ink in the frame strip is the
+  partial derivation's evidence, not completeness's;
+  (d) a drop cap taller than 2.5 × the median component
+  height is figure-class (excluded from the extent, still
+  boxed for completeness).
+
+## 8. Green run, corpus sweep, CE reconciliation
+
+- **Fixtures: 27/27 ALL PASS** (receipt:
+  `fixtures-green-batch4.txt`). Refusals inside the suite:
+  exactly the one named shape (G-h grid, library + CLI);
+  zero refusals on every must-build page and doc.png.
+- **Full sweep** (`run_suites.sh green`, 59 runs incl. the
+  new suite): identical to baseline except (1)
+  test_v211_batch4 rc=0 (new) and (2) text_scan rc=1→0 —
+  the baseline red was a transient OCR failure during that
+  sweep (tesseract 5.3.4 is installed at /usr/bin/tesseract;
+  the suite passes standalone and in the green sweep; no
+  Batch 4 file touches it). v27's sole failure is the same
+  pre-existing edge_grid harness case in both sweeps.
+- **Corpus sweep** (shipped pools E8/E9/E10/lab;
+  `runtime/v211-batch4-work/corpus_sweep.py`, outputs
+  corpus-sweep-2.txt + region-drift.txt): 12 text_blocks.
+  Guard verdicts UNCHANGED on every recorded block:
+  6 clear→clear, 6 INCOMPLETE→INCOMPLETE (region key absent
+  — pre-F-33 frozen records). Re-measurement: 12/12 assets
+  located and measured, **refusals 0**. The 3 unique
+  region-scoped blocks (doc-buildup-043, doc-brokers-018,
+  doc-liqonly-046) re-measure with extent drift ≤ 0.0112.
+  All three ALSO measure partial=True — and the 2.10
+  measurer, run on the same regions from a765244, agrees
+  (partial on all three; the shipped records are 2.9-era
+  and predate the field). The tight authored regions hug
+  their passages inside the frame strip; the verdict is
+  the gate working, and pool-stage regions need padding
+  (lesson recorded). The 6 region-less blocks are passage
+  records whose regions were never recorded; whole-page
+  re-measurement is a different measurement (drift listed
+  in the sweep output, not comparable) — what binds for
+  them is: no refusals, no errors, verdicts unchanged.
+  One whole-page re-measurement (doc-london-092-crop, a
+  cropped derivative) marks partial on its own top edge —
+  the crop's text does run to the crop's edge; nobody
+  binds a whole-crop measurement as a pool block.
+- **CE reconciliation**: CE-B4-1 — fix3_measurer ALL PASS,
+  expectations unmoved (D8 split + extent_corrected; D8
+  control dominant-only; D9 shapes hold). CE-B4-2 — the
+  three suite sites updated to [0.0,0.0,1.0,1.0] with
+  comments; fix2_validator PASS, adjacency PASS,
+  negative_tests rc=0 in the sweep. CE-B4-3 — records gain
+  line_boxes (+ furniture_px when > 0); TOOL_ID is
+  measure_text_block/2.11. CE-B4-4 — doc.png whole-page:
+  region [0.0,0.0,1.0,1.0], no edge ink, no partial; x1
+  moves 0.658 → 0.6613 (the component extent is the true
+  ink edge; the projection's COL_FLOOR trimmed sparse
+  columns) — fix3_validator ALL PASS on the new MEASURED.
+  CE-B4-5 — edge_grid/run_edge_grid consumers: all scripts
+  suites identical to baseline; the v27 battery's sole red
+  is the pre-existing harness case in both sweeps.
+- **Goldens**: `git diff a765244 --name-only` contains no
+  golden path (diff = the two scope tools, three suite
+  reconciliations, this ledger + receipts, the fixture
+  suite, timing records, lessons-pending).
+- **Timing**: measurer wall on doc.png — old 0.70 s, new
+  0.77 s; measure + completeness 1.25 s. Run records:
+  timing/batch4-*.json.
+
+## 9. Two-stage self-review
+
+### 9.1 Spec compliance (pass 1)
+
+Row 10, item by item: extents/line membership from
+connected components grouped by line row ✓ (§3.1, G-a..G-e);
+persistent-channel test for cross-channel merges, with
+CHANNEL_MERGE_FRAC and the majority rule DELETED as
+mechanisms (grep: the names survive only in the
+docstring's history note; no GAP_FRAC/WIDOW constant
+remains either) ✓; partial derived
+in ONE place — sliced_edges lives in the measurer, the
+validator's copy is a loader adapter, the second constant
+is gone from both files (V-6 structural + the fixtures) ✓;
+region-less block records INCOMPLETE (validator null-region
+branch; V-5) and the measurer always records a region
+(G-j) ✓; furniture excluded before extent derivation
+(G-e) ✓; ingest completeness built + tested here (G-i,
+function + CLI, both directions smoke-tested) ✓.
+Must-build pair measures TRUE ink (G-a 0.7417, G-b 0.8895)
+✓; must-refuse confined to the named grid (G-h; refusal
+count across suite + corpus = that shape only) ✓; the
+45 px and 0.20 in gutters measure the dominant column,
+never merged (G-c1 0.706, G-c2 0.576) ✓; the sliver
+measures true (G-d: region = whole-page extent, 11 lines)
+✓; sliced region marks partial (G-f), the 1–6 px slice
+marks partial (G-g) AND is caught end-to-end (E-4 packet
+FAILs on the new validator, PASSed on the old) ✓; the F1
+record FAILS the guard (V-1) ✓; partial-without-edge-ink
+FAILS (V-2 unit + fix3 D9 end-to-end) ✓. ERRATA E-4 ✓ —
+OQ-8 closes the strict way. Acceptance discipline: baseline
+first ✓, CE list pre-registered ✓ (§4, reconciled §8),
+red receipts batch-scoped ✓, clean-corpus run ✓, goldens
+byte-identical ✓, lessons append-ready (not appended) ✓.
+Scope: no file outside the brief's list was modified
+(diff name list, §8) — Batch 5's files untouched.
+
+### 9.2 Quality (pass 2)
+
+- The derivation reads as one story: extraction → components
+  → rows/runs → words → channels → candidates → extent,
+  with every constant named for the job it does; the two
+  deleted mechanisms are named in the docstring with the
+  items that indicted them.
+- Failure modes are loud in the house patterns: refusal is
+  a typed exception + CLI exit 3; completeness raises when
+  it cannot run; the validator records INCOMPLETE when the
+  measurer cannot be loaded — no silent pass was added
+  anywhere (the adapter's except path was re-read after
+  landing: it records the incomplete and continues with
+  sliced=[] ONLY because a recorded partial still fails
+  through tb.get("partial") and every other band-fit check
+  still runs).
+- Weak spots I am recording rather than hiding: (1) the
+  figure threshold and the no-word-evidence fallback are
+  judgment calls with named residuals (§7) — the corpus
+  does not exercise them; the pre-merge red-team pass is
+  the right place to attack them. (2) check_ingest_
+  completeness scans boxes linearly per pixel (0.48 s on
+  doc.png) — fine at pool scale, worth a y-bucket if Class
+  I runs it per-frame. (3) The corpus's region-less blocks
+  cannot be extent-compared (their regions were never
+  recorded) — the sweep binds verdicts + refusals only,
+  and says so.
+- The speckle strengthening touches the shared extraction
+  both deliverables use; it was forced by a shipped
+  fixture, root-fixed in the extraction, and re-verified
+  against every fixture that consumes measured ink
+  (fix2/fix3 suites + batch fixtures + corpus).
