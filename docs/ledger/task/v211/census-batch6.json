@@ -420,5 +420,25 @@
     }
    }
   }
+ },
+ "post_f1b_rerun": {
+  "census": "post-F-1b re-run (coordinator adjudication F-1b, 2026-11-26): NEW gate only, \u00a78 method, inputs identical to the F-1 re-run (driver: runtime/tmp-census-f1b/census_f1b.py; per-packet reports report-f1b-<EP>.json there). Part 1: NO adjudication rows \u2014 every packet's verdicts (refused / incomplete / rules / cross-check review records / review+glance counts) compared against the F-1 re-run reports. Part 2: the E10 packet re-run with a SYNTHETIC valid cross-check false_face row for E10_03 passed to the face layer in the census harness \u2014 the frozen packet is NOT edited.",
+  "named_shots": {
+   "E10_03": "ADJUDICABLE (the F-1 residual, closed by F-1b). With the synthetic valid row \u2014 event = the recorded violation box [1297.0, -24.4, 435.4, 404.5] (frame 156, the mid probe still), viewed crop cut from that still at the event (sha256 64e0555f1de72aae\u2026), redetection {gate-fixed/1, not_found}, by coordinator, expires 2027-01-01 \u2014 the shot PASSES as adjudicated: state NO_FACES with ONE adjudicated entry {kind false_face, shape cross_check, rule unregistered-face, carrier 0, preimage [514.8, 61.88, 154.99 x 144.01] on photo-vault.jpg, redetection gate-fixed/1 not_found, stills=3, corroborated=true}. E10's refusal set with the row: [E10_06, E10_10, E10_24] \u2014 E10_03 leaves it, and every other E10 verdict (refused / incomplete / rules / cross-check review) is unchanged."
+  },
+  "packets": {
+   "E10": {
+    "delta_vs_f1_rerun": "NONE \u2014 refused, incomplete, rules, cross_check_review, review_faces, glance_faces and shot counts identical to the F-1 re-run report (report-f1-<EP>.json) under the F-1b gate with no adjudication rows"
+   },
+   "E8": {
+    "delta_vs_f1_rerun": "NONE \u2014 refused, incomplete, rules, cross_check_review, review_faces, glance_faces and shot counts identical to the F-1 re-run report (report-f1-<EP>.json) under the F-1b gate with no adjudication rows"
+   },
+   "E9": {
+    "delta_vs_f1_rerun": "NONE \u2014 refused, incomplete, rules, cross_check_review, review_faces, glance_faces and shot counts identical to the F-1 re-run report (report-f1-<EP>.json) under the F-1b gate with no adjudication rows"
+   },
+   "LAB": {
+    "delta_vs_f1_rerun": "NONE \u2014 refused, incomplete, rules, cross_check_review, review_faces, glance_faces and shot counts identical to the F-1 re-run report (report-f1-<EP>.json) under the F-1b gate with no adjudication rows"
+   }
+  }
  }
 }

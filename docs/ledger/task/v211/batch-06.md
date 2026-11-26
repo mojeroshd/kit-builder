@@ -280,6 +280,44 @@ naming a crop image in the packet by hash) and the standing
 receipt fields (`by`, `expires`). Author-chosen parameters
 never stand. NEW kind `manual_face` as in §4.2.
 
+F-1b (coordinator-adjudicated after the census — §8):
+`false_face` gains a SECOND binding shape, for cross-check
+events. A row names the shot + the still-event box in
+FRAME space (`event: [x, y, w, h]`, no `face` key) and
+stands only when ALL of these hold: (1) the named event
+matches a member of a corroborated (or single-still-
+exception) unmatched cluster under the §7.1 identity
+shapes, the event MAPS ONTO a registered carrier (its
+frame box overlaps the carrier's recorded footprint while
+the carrier is active at the event's frame), and
+gate-FIXED re-detection over the event's raw PREIMAGE
+region on that carrier — the inverse transform of the
+event box through the carrier's chain, re-detected with
+the gate's own detector at the fixed parameters
+(`redetection_outcome_region`) — finds no face; an event
+mapping onto NO carrier has no preimage and its row can
+never stand, and a face found in ANY mapped preimage is
+decisive against the row (a real enumeration miss);
+(2) the row carries a viewed-crop receipt
+(`viewed_crop_sha256`) naming a crop OF THE STILL at the
+event, in the packet by hash; (3) the standing receipt
+fields (`by`, `expires`) verify exactly as item-9 rows
+do. The gate re-derives the re-detection itself (it never
+trusts the row's recorded outcome; the seal binds the
+record's copy to the row's, as for item 9). A stood row
+converts the event's violation into an adjudicated entry
+on the shot record (`kind: false_face`,
+`shape: cross_check`, with the event box, the cluster's
+representative box, the carrier and preimage recorded) —
+visible forever, never a silent drop. Events with no row,
+or a row failing any condition, remain violations. The
+seal verifies these entries through the SAME
+`_face_item9_errors` path on the event binding
+(`box_key='event'` — one adjudication discipline, M2):
+bound-row trace by shot + IoU on the event box, params_id
+equality, recorded-outcome equality, crop hash found in
+the packet, receipt standing.
+
 ### 4.5 Seal (episode_state)
 
 For a new-basis record (`face_check.tool ==
@@ -652,6 +690,71 @@ expected-delta against Batch 2's ledger):
     adjudicated (e.g. a raw-location negative test for
     events that sit on a registered carrier), and this fix
     does not invent one.
+  - F-1b OUTCOME — the residual is CLOSED
+    (coordinator-adjudicated F-1b, built and receipted
+    here; construction in §4.4). The coordinator adopted
+    exactly the shape the residual named — a raw-location
+    negative test for events that sit on a registered
+    carrier — as the second `false_face` binding: the
+    item-9 discipline extended to cross-check events (no
+    new detector logic; the gate's fixed detector over
+    the event's raw preimage region, the gate's transform
+    chains inverted, the seal's one verification path on
+    the event binding). Fixtures (receipts
+    `fixtures-red-batch6-f1b.txt` /
+    `fixtures-green-batch6-f1b.txt` /
+    `regression-batch6-f1b.txt`): B-19 must-build (the
+    E10_03 shape in miniature — corroborated event on a
+    faceless registered carrier + a valid row → the shot
+    passes WITH the adjudicated entry recorded); B-19a
+    must-refuse (row without the re-detection proof, and
+    with author-chosen parameters → the violation stands);
+    B-19b must-refuse (event mapping onto no registered
+    carrier → no preimage, the row can never stand);
+    B-19c must-refuse (the event's preimage DOES contain
+    a face — a probe-verified dedupe-shadow plant: face B
+    pasted on the raw canvas, face A pasted over it,
+    enumeration surfaces only A, B's event matches
+    nothing, preimage re-detection finds B at 0.917 → the
+    row fails); B-19s seal trio (a valid cross-check
+    entry stands at seal; no proof and author-chosen
+    parameters are refused at seal). RED against 18df887,
+    unconditional: the two must-build halves fail (the
+    gate row is inert; the seal traces only by `face`);
+    the must-refuse halves pass pre-fix because rows are
+    inert — the status-quo vacuity, stated as plainly as
+    B-09's was in §7. GREEN after the fix: batch-6 suite
+    34/34; regression all green (batch1/2/3/5 OK, batch4
+    ALL PASS, test_episode_state OK, test_trust_model
+    31/31, fix3 ALL PASS). One fixture-side correction
+    during the build: B-19's first green run failed an
+    exact-equality assertion on the entry's event box —
+    the gate records boxes at 2 dp (its standing
+    `_raw_out` convention) and the seal traces by IoU;
+    the assertion now compares within that rounding, no
+    gate behaviour changed. Census re-run (§8 method,
+    receipt `census-batch6.json` → `post_f1b_rerun`;
+    driver runtime/tmp-census-f1b/census_f1b.py): part 1,
+    no rows — ALL FOUR packets' verdicts are IDENTICAL to
+    the F-1 re-run (refused / incomplete / rules /
+    cross-check review / review+glance counts); the F-1b
+    code changes no verdict on its own. Part 2 — E10_03
+    shown ADJUDICABLE: the full E10 packet re-run in the
+    census harness with a synthetic valid row (event =
+    the recorded violation box [1297.0, −24.4, 435.4,
+    404.5] at frame 156; viewed crop cut from the mid
+    probe still at the event, sha256 64e0555f…; the
+    frozen packet NOT edited) passes the shot as
+    adjudicated — state NO_FACES with one adjudicated
+    entry (carrier 0; preimage [514.8, 61.88, 154.99 ×
+    144.01] on photo-vault.jpg; re-detection gate-fixed/1
+    not_found; stills=3, corroborated) — E10's refusal
+    set with the row is {E10_06, E10_10, E10_24} and
+    every other E10 verdict is unchanged. A production
+    E10_03 row remains a production act (a human views
+    the crop and signs); F-1b builds the path, the census
+    proves it — nothing here adjudicates the shipped
+    episode retroactively.
 - INCOMPLETE triage: E9 11 shots = 5 × `no_raw_backing`,
   ALL quote backdrops (`quote-bg-*.jpg`, generated
   graphics that live only inside render bundles, never in
@@ -771,9 +874,13 @@ cross-check clustering/truncation matching, §7.1) are both
 probe-evidence-driven, fixture-covered (B-11, B-08c), and
 recorded here rather than silently absorbed. Known limits
 carried forward, all named above: F-1 FIXED by the
-coordinator's corroboration rule (§7.2, §8) with ONE
-residual left open — E10_03's vault-door phantom is a
-persistent backing feature and still corroborates; F-2
+coordinator's corroboration rule (§7.2, §8), and its one
+residual — E10_03's vault-door phantom, a persistent
+backing feature that still corroborates — CLOSED by the
+coordinator's F-1b adjudication (the cross-check
+false_face shape, §4.4, §8: the shot is adjudicable on a
+valid row; no production row has been authored for the
+shipped episode); F-2
 (quote backdrops outside the preflight asset set —
 coordinator disposition recorded in §8: no code, episode-
 pipeline follow-up for E11); F-3 (detector box-convention
