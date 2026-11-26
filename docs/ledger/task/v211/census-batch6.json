@@ -1,0 +1,224 @@
+{
+ "census": "v2.11 Batch 6 exit census (OQ-12 ruling): new gate vs old gate at 15% and at 20%, face-layer level, identical inputs, no adjudication rows on either side",
+ "method_note": "Full-preflight runs are impossible on the frozen packets (their shotlists predate the current validator; every gate incl. HEAD refuses them identically). Face layers driven directly: old = HEAD still_preflight face block replicated line-for-line (check_frame on key still, probe frame = last frame); new = run_face_layer on the packet's raw assets. E8's manifest cannot be rebuilt under the current library (Batch 5 caveat), so E8's new-gate run consumes the frozen shipped manifest; old-gate E8 runs use the same frozen manifest.",
+ "packets": {
+  "E10": {
+   "new": {
+    "glance_faces": 23,
+    "incomplete": [
+     "E10_02",
+     "E10_27",
+     "E10_36"
+    ],
+    "layer": "FAIL",
+    "refused": [
+     "E10_03",
+     "E10_06",
+     "E10_10",
+     "E10_24"
+    ],
+    "review_faces": 285,
+    "rules": {
+     "E10_03": [
+      "unregistered-face"
+     ],
+     "E10_06": [
+      "landmark-eye"
+     ],
+     "E10_10": [
+      "area",
+      "landmark-eye"
+     ],
+     "E10_24": [
+      "area",
+      "landmark-eye"
+     ]
+    },
+    "shots": 61
+   },
+   "no_still_shots": [],
+   "old15": {
+    "refused": [],
+    "shots_checked": 44,
+    "subject_faces": 1
+   },
+   "old20": {
+    "refused": [],
+    "shots_checked": 44,
+    "subject_faces": 1
+   }
+  },
+  "E8": {
+   "new": {
+    "glance_faces": 2,
+    "incomplete": [
+     "E8_08",
+     "E8_09",
+     "E8_19",
+     "E8_28",
+     "E8_30",
+     "E8_39",
+     "E8_40"
+    ],
+    "layer": "FAIL",
+    "manifest": "frozen shipped manifest (rebuild impossible under current library \u2014 Batch 5 caveat)",
+    "refused": [
+     "E8_11",
+     "E8_21",
+     "E8_24",
+     "E8_29",
+     "E8_48"
+    ],
+    "review_faces": 95,
+    "rules": {
+     "E8_11": [
+      "area"
+     ],
+     "E8_21": [
+      "area",
+      "landmark-eye"
+     ],
+     "E8_24": [
+      "area",
+      "landmark-eye",
+      "unregistered-face"
+     ],
+     "E8_29": [
+      "area",
+      "landmark-eye"
+     ],
+     "E8_48": [
+      "area"
+     ]
+    },
+    "shots": 66
+   },
+   "old15": {
+    "refused": [
+     "E8_11",
+     "E8_24",
+     "E8_48"
+    ],
+    "shots_checked": 57,
+    "subject_faces": 6
+   },
+   "old20": {
+    "refused": [
+     "E8_11",
+     "E8_24"
+    ],
+    "shots_checked": 57,
+    "subject_faces": 6
+   }
+  },
+  "E9": {
+   "new": {
+    "glance_faces": 12,
+    "incomplete": [
+     "E9_02",
+     "E9_16",
+     "E9_24",
+     "E9_35",
+     "E9_36",
+     "E9_38",
+     "E9_39",
+     "E9_43",
+     "E9_44",
+     "E9_48",
+     "E9_50"
+    ],
+    "layer": "FAIL",
+    "refused": [
+     "E9_07",
+     "E9_17",
+     "E9_19",
+     "E9_32",
+     "E9_41",
+     "E9_49"
+    ],
+    "review_faces": 104,
+    "rules": {
+     "E9_07": [
+      "area",
+      "landmark-eye"
+     ],
+     "E9_17": [
+      "area",
+      "landmark-eye"
+     ],
+     "E9_19": [
+      "unregistered-face"
+     ],
+     "E9_32": [
+      "area"
+     ],
+     "E9_41": [
+      "area",
+      "landmark-eye",
+      "unregistered-face"
+     ],
+     "E9_49": [
+      "landmark-eye"
+     ]
+    },
+    "shots": 54
+   },
+   "no_still_shots": [
+    "E9_52",
+    "E9_53"
+   ],
+   "old15": {
+    "refused": [
+     "E9_32",
+     "E9_41"
+    ],
+    "shots_checked": 42,
+    "subject_faces": 10
+   },
+   "old20": {
+    "refused": [
+     "E9_32",
+     "E9_41"
+    ],
+    "shots_checked": 42,
+    "subject_faces": 10
+   }
+  },
+  "LAB": {
+   "new": {
+    "glance_faces": 13,
+    "incomplete": [],
+    "layer": "FAIL",
+    "refused": [
+     "S13",
+     "S2",
+     "S5"
+    ],
+    "review_faces": 123,
+    "rules": {
+     "S13": [
+      "landmark-eye"
+     ],
+     "S2": [
+      "landmark-eye"
+     ],
+     "S5": [
+      "unregistered-face"
+     ]
+    },
+    "shots": 23
+   },
+   "no_still_shots": [],
+   "old15": {
+    "refused": [],
+    "shots_checked": 15,
+    "subject_faces": 0
+   },
+   "old20": {
+    "refused": [],
+    "shots_checked": 15,
+    "subject_faces": 0
+   }
+  }
+ }
+}
