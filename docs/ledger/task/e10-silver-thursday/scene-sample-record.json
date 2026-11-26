@@ -61,7 +61,7 @@
  "pool_sha256": "6b1a857c5b5ff7addbe9f1ff8ad2769a5086022e7a4eb81e1901e2860bed1c18",
  "preflight_record": {
   "artifact": "preflight-record.json",
-  "record_sha256": "30dba523dfe313a04523fd2459544b38b21cfce98f5ba893603210623adf6016"
+  "record_sha256": "b218f0488abf14dfee6e67a21a6cd9dd58138527606e447ad49cdf523a4cdd77"
  },
  "recorded_by": "Coordinator (Agent)",
  "shotlist_sha256": "9a817aebbd02a965d2a6fd003282313e267458e7d8c1e85e5754893ad8adf3cc",

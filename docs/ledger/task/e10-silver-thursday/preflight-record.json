@@ -1,7 +1,7 @@
 {
  "tool": "still_preflight.py",
  "version": "2.10",
- "created": "2026-11-26T10:39:41.045872+00:00",
+ "created": "2026-11-26T11:19:19.151067+00:00",
  "shotlist_sha256": "9a817aebbd02a965d2a6fd003282313e267458e7d8c1e85e5754893ad8adf3cc",
  "pool_sha256": "6b1a857c5b5ff7addbe9f1ff8ad2769a5086022e7a4eb81e1901e2860bed1c18",
  "cues_sha256": "b17c0b5e52591b5f7cdfac5b19e0928f82cbdd5cf33db472784a7bc778e8b64e",
@@ -1475,7 +1475,7 @@
   ]
  },
  "receipt": {
-  "run_id": "fbfce4d4c7f01797",
+  "run_id": "5f39ad32c6400273",
   "tools": {
    "still_preflight.py": "7aec07694909a7129c3526a0e61631b7268c616029eaa7d25d5791d205103007",
    "window_gates.py": "22924e3e53f1e564a5783a894d108da783e6abd6e32920deb654fe817fb836ba",
@@ -1491,10 +1491,10 @@
   },
   "config_sha256": "2993d2320f06a096c39d802da80c37b9cde4d319de24c7aa9bb923c18956cd05",
   "git": {
-   "commit": "23011ee67b568eee21a1811f1f074cf797b966ed",
-   "dirty": true
+   "commit": "940544e9e20b2a3b5b42adffa024df7bf6bf3e53",
+   "dirty": false
   },
   "exit_status": "complete"
  },
- "record_sha256": "30dba523dfe313a04523fd2459544b38b21cfce98f5ba893603210623adf6016"
+ "record_sha256": "b218f0488abf14dfee6e67a21a6cd9dd58138527606e447ad49cdf523a4cdd77"
 }
