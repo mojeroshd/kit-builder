@@ -312,12 +312,24 @@ Full set at a765244 (52 suites; logs in
 ### 2.2 Corpus — pre-recorded expected verdicts
 
 - Registration corpus: manifests built by the draw path
-  from the shipped shotlists — E8 (packet in
-  docs/ledger/task/e8-panic-1792/), E9/E10 (runtime
-  shotlists), LAB (runtime/lab-v29). Expected: every shot
-  registers; every drawable kind present is registered or
-  in the named residual set {chart-marker,
-  chart-donut-segment}; no other residual appears.
+  from shipped shotlists — E10 (packet shotlist; its
+  manifest under THIS library contains every §4.1 element
+  kind: credit, doc, backdrop, text, photo, plate, map,
+  path, band, chart, matte — verified at survey) and LAB
+  (runtime/lab-v29/frozen/shotlist.json; DualLineChart +
+  5 banded DocPages), plus a synthetic shotlist exercising
+  all 11 chart kinds (canonical props from
+  negative_tests.py GOOD_PROPS + fix3_chart's S14) and
+  PhotoFull. Expected: every shot registers; every
+  drawable kind present is registered or in the named
+  residual set {chart-marker, chart-donut-segment}; no
+  other residual appears. CORRECTION to the survey plan:
+  E8's packet shotlist does NOT rebuild under this
+  library (a caption fit LimitError under the current
+  font metrics — it was built with its own vendored
+  library at production time; reproduced on pristine
+  a765244, pre-change, so not this batch's doing); E8 is
+  dropped from the build corpus and E10+LAB carry it.
 - Oracle corpus (E10_37 anchor): frame 5351 of the E10
   master (`runtime/e10/full-render/e10-full.mp4`, the
   diagnosis's probe frame, segment B start 5166 + local
