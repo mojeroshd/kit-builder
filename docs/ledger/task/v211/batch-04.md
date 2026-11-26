@@ -1,7 +1,7 @@
 # v2.11 Batch 4 — G: shared ink measurement + the owned ingest completeness check
 
-Status: IN PROGRESS (baseline + design + CE list recorded;
-fixtures not yet authored).
+Status: IN PROGRESS (baseline + design + CE list + RED run
+recorded; implementation next).
 Branch `task/v211-build`, batch-start HEAD **a765244** (Batch 3
 merge). Spec: BUILD-BRIEF-v3 §1 row 10 + control plan G1/G2/G3 +
 adjudication §15 (item 27 "same disease, two faces"; item 28
@@ -293,3 +293,30 @@ OQ-8). OLD code → validator PASS (the hole); NEW code → FAIL
 with the partial violation. Positive twin: region starting in
 the whitespace left of the text (whole block inside) → PASS
 on new code. The must-build/must-refuse pair for E-4.
+
+## 6. RED run (against a765244, before the fix)
+
+Receipt: `fixtures-red-batch4.txt` beside this ledger
+(verbatim). A pristine-worktree run was attempted first and
+hit a disk quota creating the checkout; the run was executed
+in this worktree pre-fix, whose scope files are byte-identical
+to a765244 (`git diff a765244 -- TOOLCHAIN/ scripts/` empty;
+only this ledger and the fixture file are added) — the
+coordinator can re-verify from the receipt header.
+
+Result: **19 FAIL / 4 PASS**. The 4 passes are the controls,
+green on old code by design (G-d whole-page, V-4, V-5
+region-absent control, E-4 positive twin). Every defect case
+fails with the predicted values: G-a x1=0.4058, G-b x1=0.5505,
+G-c1 x1=0.8435 (merged), G-c2 x1=0.9925 (merged), G-d region
+measure = 1 line / y1=0.1758 (the sliver), G-e extent = the
+frame's box on all four sides (0.1, 0.8505, 0.1269, 0.2927),
+G-f/G-g partial=None (G-g with `region_edge_ink=['left']` —
+item 29 verbatim), G-h confident first-column block + CLI
+exit 0, G-j region=None, G-i no completeness check, V-1/V-2/
+V-3 sliced=[], V-6 the 0.005 constant present in both files,
+V-5 region:null → VALIDATOR PASS, and **E-4: the 3 px-sliced
+measurement records partial=None and its DocPage packet PASSES
+the old validator end-to-end — the OQ-8 hole, reproduced**.
+The G-i sub-cases are skipped on old code (the check does not
+exist; the existence case carries the red).
