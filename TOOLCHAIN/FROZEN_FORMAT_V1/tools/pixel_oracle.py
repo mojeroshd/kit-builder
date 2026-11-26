@@ -74,8 +74,8 @@ ORACLE_CHANNEL_EPS = 3
 # threshold) — the oracle reports `visible` against it; the
 # gate value itself stays a limits concern for H.
 HIGHLIGHT_MIN_WARMTH_DELTA = 6.0
-INK_MAX_SUM = 90  # R+G+B below this counts as glyph ink on
-# a light page (page bg sums to ~689; ink to ~119)
+INK_MAX_SUM = 300  # R+G+B below this counts as glyph ink
+# on a light page (page bg sums to ~689; ink to ~119)
 
 
 def _arr(img):
@@ -105,16 +105,31 @@ def diff_mask(img_a, img_b):
 
 
 def mask_bounds(mask):
-    ys, xs = np.nonzero(mask)
-    if len(xs) == 0:
+    """Bounds of the DENSE region of a diff mask: a row or
+    column qualifies when its changed-pixel count reaches
+    half the peak row/column count. A raw tight bbox is not
+    usable on real renders — on the E10_37 fade pair the
+    band's own diff is ~99% dense inside the rect, but a
+    residual camera-settle halo (a few thousand sparse edge
+    pixels on the text lines neighbouring the band) inflates
+    the tight bbox by ~15 px on three sides. The density
+    rule keeps the planted ladder exact (a solid planted
+    element is its own peak) and rejects the halo."""
+    if not mask.any():
         return None
-    return (int(xs.min()), int(ys.min()),
-            int(xs.max()) - int(xs.min()) + 1,
-            int(ys.max()) - int(ys.min()) + 1)
+    rows = mask.sum(axis=1)
+    cols = mask.sum(axis=0)
+    r_ok = np.nonzero(rows >= max(4, 0.5 * rows.max()))[0]
+    c_ok = np.nonzero(cols >= max(4, 0.5 * cols.max()))[0]
+    if len(r_ok) == 0 or len(c_ok) == 0:
+        return None
+    return (int(c_ok[0]), int(r_ok[0]),
+            int(c_ok[-1]) - int(c_ok[0]) + 1,
+            int(r_ok[-1]) - int(r_ok[0]) + 1)
 
 
 def painted_bounds(img_with, img_without):
-    """The tight bbox of what the with-frame ADDS over the
+    """The bbox of what the with-frame ADDS over the
     without-frame, from the differential alone."""
     bounds = mask_bounds(diff_mask(img_with, img_without))
     if bounds is None:

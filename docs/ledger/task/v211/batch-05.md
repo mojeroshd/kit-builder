@@ -330,17 +330,26 @@ Full set at a765244 (52 suites; logs in
   library at production time; reproduced on pristine
   a765244, pre-change, so not this batch's doing); E8 is
   dropped from the build corpus and E10+LAB carry it.
-- Oracle corpus (E10_37 anchor): frame 5351 of the E10
-  master (`runtime/e10/full-render/e10-full.mp4`, the
-  diagnosis's probe frame, segment B start 5166 + local
-  185). Expected from the diagnosis's INDEPENDENT
-  measurements: oracle warmth at the TRUE rect (cam record:
-  x 0–1586, y 332–608) = 13.7 ± PIXEL_ORACLE_DELTA_
-  TOLERANCE; at the CHECKER rect (zoom record: x 66–1853,
-  y 436–643) = 4.2 ± tolerance (the phantom — below the
-  6.0 gate, i.e. the old proof's failure reproduced by the
-  oracle's own measurement at the wrong rect, and refuted
-  at the true one).
+- Oracle corpus (E10_37 anchor): frame 5351 of the
+  PRE-FIX segment file
+  (`runtime/e10/scenes/render-fix2/joined/SegB.mp4` — the
+  diagnosis's own measurement setup: segment-local shot
+  start 5166 + local probe 185; the shipped master cannot
+  carry this anchor because the episode-side fix changed
+  the shot's camera before the full render). Baseline
+  reproduction, measured with the fixture's independent
+  warmth copy before the oracle existed: TRUE rect (cam
+  record x 0–1586, y 332–608) = **13.66** (diagnosis:
+  13.7); CHECKER rect (zoom record x 66–1853, y 436–643)
+  = **4.14** (diagnosis: 4.14; the join reported 4.2).
+  Expected: the oracle reproduces both within
+  PIXEL_ORACLE_DELTA_TOLERANCE, and its fade-pair
+  differential (5351 vs 5353) recovers the true rect's
+  bounds within PIXEL_ORACLE_TOLERANCE_PX. (An earlier
+  draft of this entry named the shipped master at frame
+  5351 — that frame is a different shot there; the
+  segment file is the correct source. Corrected during
+  the build, before the green run.)
 - Alignment corpus (E10): build the alignment from E10's
   locked narration + `runtime/e10/scenes/asr-corrected.json`;
   expected: narration_sha256 equals the E10 episode-state

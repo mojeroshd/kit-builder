@@ -277,29 +277,43 @@ class OracleD4BlindSpot(unittest.TestCase):
         self.assertGreaterEqual(po.clearance(co_b, lb_b), 4)
 
 
+E10_SEGB_PREFIX = (STUDIO / "runtime" / "e10" / "scenes"
+                   / "render-fix2" / "joined" / "SegB.mp4")
+
+
 class OracleE1037Anchor(unittest.TestCase):
-    """O-4: the E10_37 corpus anchor — oracle warmth at the
-    TRUE rect (from the doc's cam record) reproduces the
+    """O-4: the E10_37 corpus anchor. The diagnosis's own
+    measurement setup: the pre-fix (pan-h) SegB segment,
+    frame 5351 = the checker's late probe (segment-local
+    shot start 5166 + local 185). Oracle warmth at the TRUE
+    rect (the doc's cam record) must reproduce the
     diagnosis's independent 13.7; at the checker's phantom
-    rect it reproduces 4.2 (below the 6.0 gate)."""
+    rect, its 4.14 (the join reported 4.2 — below the 6.0
+    gate). Bounds come from the fade-pair differential
+    (frame 5351 at band opacity 0.6 vs 5353 at 0.2, camera
+    landed; cropped to the band's region so the credit's
+    exit at local 185 cannot pollute the diff)."""
 
     def test_e10_37(self):
-        if not E10_MASTER.exists():
-            self.skipTest(f"E10 master absent: {E10_MASTER}")
+        if not E10_SEGB_PREFIX.exists():
+            self.skipTest(f"pre-fix SegB absent: "
+                          f"{E10_SEGB_PREFIX}")
         if shutil.which("ffmpeg") is None:
             self.skipTest("ffmpeg absent")
         po = oracle()
         with tempfile.TemporaryDirectory() as td:
-            frame = Path(td) / "f.png"
+            pat = str(Path(td) / "f%02d.png")
             r = subprocess.run(
                 ["ffmpeg", "-y", "-v", "error", "-i",
-                 str(E10_MASTER), "-vf",
-                 "select=eq(n\\,5351)", "-frames:v", "1",
-                 str(frame)], capture_output=True, text=True)
+                 str(E10_SEGB_PREFIX), "-vf",
+                 "select=eq(n\\,5351)+eq(n\\,5353)",
+                 "-vsync", "0", pat],
+                capture_output=True, text=True)
             self.assertEqual(r.returncode, 0, r.stderr)
-            img = Image.open(frame).convert("RGB")
-        true_delta = po.warmth(img, (0, 332, 1586, 276))
-        phantom_delta = po.warmth(img, (66, 436, 1787, 207))
+            f1 = Image.open(Path(td) / "f01.png").convert("RGB")
+            f2 = Image.open(Path(td) / "f02.png").convert("RGB")
+        true_delta = po.warmth(f1, (0, 332, 1586, 276))
+        phantom_delta = po.warmth(f1, (66, 436, 1787, 207))
         self.assertLessEqual(
             abs(true_delta - 13.7),
             po.PIXEL_ORACLE_DELTA_TOLERANCE,
@@ -310,6 +324,19 @@ class OracleE1037Anchor(unittest.TestCase):
             f"phantom-rect delta {phantom_delta}")
         self.assertLess(phantom_delta, 6.0)
         self.assertGreaterEqual(true_delta, 6.0)
+        crop1 = f1.crop((0, 300, 1920, 750))
+        crop2 = f2.crop((0, 300, 1920, 750))
+        m = po.measure_band(crop1, crop2)
+        self.assertEqual(m["status"], "PASS", m)
+        self.assertTrue(
+            rects_close(m["bounds"], (0, 32, 1586, 276),
+                        po.PIXEL_ORACLE_TOLERANCE_PX),
+            f"differential bounds {m['bounds']}")
+        self.assertLessEqual(
+            abs(m["delta"] - 13.7),
+            po.PIXEL_ORACLE_DELTA_TOLERANCE,
+            f"differential delta {m['delta']}")
+        self.assertTrue(m["visible"])
 
 
 # ----------------------------------------------------------------
