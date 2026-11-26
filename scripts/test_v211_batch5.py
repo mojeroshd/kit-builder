@@ -769,7 +769,7 @@ STATEMENT_WORDS = [("The", 0.00), ("bank", 0.22),
 
 
 def _write_case(td, atoms=ATOMS, words=STATEMENT_WORDS,
-                narration=NARRATION, shot_end=3.6):
+                narration=NARRATION, shot_end=2.64):
     td = Path(td)
     narr = td / "narration.txt"
     narr.write_text(narration + "\n")
@@ -906,12 +906,14 @@ class AlignmentCrossValidation(unittest.TestCase):
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
     def test_joint_corruption_caught(self):
+        # The corruption shifts the whole tail of the stream
+        # (from "dollars" on) together with the statement's
+        # reveal times for those words — atoms and cues stay
+        # in perfect mutual agreement, in spoken order.
         shift = 0.8
-        atoms2 = [(w, s + (shift if w in ("dollars", "in",
-                                          "coin") else 0),
-                   e + (shift if w in ("dollars", "in",
-                                        "coin") else 0))
-                  for w, s, e in ATOMS]
+        atoms2 = [(w, s + (shift if i >= 7 else 0),
+                   e + (shift if i >= 7 else 0))
+                  for i, (w, s, e) in enumerate(ATOMS)]
         words2 = [(t, a + (shift if t in ("dollars", "in",
                                           "coin") else 0))
                   for t, a in STATEMENT_WORDS]
@@ -923,7 +925,7 @@ class AlignmentCrossValidation(unittest.TestCase):
             sub.mkdir()
             _, asr2, sl2 = _write_case(sub, atoms=atoms2,
                                        words=words2,
-                                       shot_end=4.4)
+                                       shot_end=3.45)
             # Common-mode control: atoms and cues corrupted
             # together still agree with each other.
             r = _ws(sl2, asr2)
