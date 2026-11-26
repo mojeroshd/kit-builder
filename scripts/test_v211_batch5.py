@@ -187,17 +187,23 @@ class OracleSelfCertifiedBand(unittest.TestCase):
     (warmth at the record's rect) passes; the oracle fails
     it. The correctly placed band passes the oracle."""
 
-    def _frames(self, band_rect):
+    def _frames(self, shift=0):
         page, ink = make_page(1600, 900, [100, 130, 160])
+        spoken = ink[:2]
+        ux = min(r[0] for r in spoken) - 5
+        uy = min(r[1] for r in spoken) - 5
+        ux1 = max(r[0] + r[2] for r in spoken) + 5
+        uy1 = max(r[1] + r[3] for r in spoken) + 5
+        record_rect = (ux, uy, ux1 - ux, uy1 - uy)
+        painted = (record_rect[0], record_rect[1] + shift,
+                   record_rect[2], record_rect[3])
         with_img = page.copy()
-        paint_band(with_img, band_rect, doc_h=900)
-        return page, with_img, ink
+        paint_band(with_img, painted, doc_h=900)
+        return page, with_img, ink, record_rect
 
     def test_shifted_band_caught(self):
         po = oracle()
-        record_rect = (40, 95, 1520, 52)     # the certified rect
-        painted_rect = (40, 103, 1520, 52)   # painted 8px lower
-        page, with_img, ink = self._frames(painted_rect)
+        page, with_img, ink, record_rect = self._frames(shift=8)
         # Legacy-shape control: warmth at the RECORD rect is
         # still over the gate — the old proof passes this.
         self.assertGreaterEqual(direct_warmth(with_img,
@@ -211,7 +217,7 @@ class OracleSelfCertifiedBand(unittest.TestCase):
 
     def test_correct_band_passes(self):
         po = oracle()
-        page, with_img, ink = self._frames((40, 95, 1520, 52))
+        page, with_img, ink, _ = self._frames(shift=0)
         verdict = po.band_verdict(with_img, page,
                                   ink_lines=ink[:2], margin=5)
         self.assertEqual(verdict["status"], "PASS", verdict)

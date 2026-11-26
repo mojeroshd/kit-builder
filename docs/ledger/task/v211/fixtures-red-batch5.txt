@@ -257,3 +257,47 @@ AssertionError: 'registration' not found in {'shot_id': 'E10_01', 'template': 'D
 Ran 19 tests in 1.986s
 
 FAILED (failures=8, errors=11)
+
+ADDENDUM — O-2 reworked after the red run (band rect now derived from the measured ink union + margin, so the correct-band control can pass the bounds check at all); re-run RED against pre-fix code (pixel_oracle.py held aside; library otherwise pristine):
+command: python3 -B scripts/test_v211_batch5.py OracleSelfCertifiedBand
+test_correct_band_passes (__main__.OracleSelfCertifiedBand.test_correct_band_passes) ... ERROR
+test_shifted_band_caught (__main__.OracleSelfCertifiedBand.test_shifted_band_caught) ... ERROR
+
+======================================================================
+ERROR: test_correct_band_passes (__main__.OracleSelfCertifiedBand.test_correct_band_passes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/studio-work/kit-wt-v211-b5/scripts/test_v211_batch5.py", line 219, in test_correct_band_passes
+    po = oracle()
+         ^^^^^^^^
+  File "/home/hatch/workspace/studio-work/kit-wt-v211-b5/scripts/test_v211_batch5.py", line 53, in oracle
+    return _load("pixel_oracle")
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/studio-work/kit-wt-v211-b5/scripts/test_v211_batch5.py", line 48, in _load
+    spec.loader.exec_module(mod)
+  File "<frozen importlib._bootstrap_external>", line 991, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1128, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1186, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '/home/hatch/workspace/studio-work/kit-wt-v211-b5/TOOLCHAIN/FROZEN_FORMAT_V1/tools/pixel_oracle.py'
+
+======================================================================
+ERROR: test_shifted_band_caught (__main__.OracleSelfCertifiedBand.test_shifted_band_caught)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/studio-work/kit-wt-v211-b5/scripts/test_v211_batch5.py", line 205, in test_shifted_band_caught
+    po = oracle()
+         ^^^^^^^^
+  File "/home/hatch/workspace/studio-work/kit-wt-v211-b5/scripts/test_v211_batch5.py", line 53, in oracle
+    return _load("pixel_oracle")
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/studio-work/kit-wt-v211-b5/scripts/test_v211_batch5.py", line 48, in _load
+    spec.loader.exec_module(mod)
+  File "<frozen importlib._bootstrap_external>", line 991, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1128, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1186, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '/home/hatch/workspace/studio-work/kit-wt-v211-b5/TOOLCHAIN/FROZEN_FORMAT_V1/tools/pixel_oracle.py'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.002s
+
+FAILED (errors=2)
