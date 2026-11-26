@@ -711,3 +711,51 @@ adoption by runtime generator copies → Batch 9 promotion
 coverage → coordinator's call for a future batch (E10's fire
 adjudicated a false-positive shape, §1.1); lessons append →
 coordinator after branch convergence (L428/L429 taken).
+
+## 9. Coordinator two-stage review (2026-11-26)
+
+Stage 1 — spec compliance. Frozen order honoured end to end:
+migration disposition (zero sealed records rewritten;
+derivation at verify time) recorded BEFORE any deletion;
+DATE before A1's stamp deletion; M2 last as the vehicle.
+DATE: `_git_seal_errors` deleted with both call sites; the
+receipt chain is trusted for order + hash-linkage only;
+PROOF_FROM and X7 derive from the release table to
+2026-11-25, closing the hand-typed one-day gap that exempted
+release-day locks; all row-5 fixtures present. A1: era from
+record content; narration digest recomputed at both seals;
+depiction receipts stand/fall on the hash-bound row (named
+decider, scope, unexpired) with the derived face status
+stored in the seal summary and never rendered as plain
+PASS; samples kind derived at packager, both workflow
+copies, and the join; governed full_render binding derived
+three ways — E10's resolves from its artifact with no
+sealed-record edit. M2: ONE registry feeding record /
+transition / verify, the hand-assembled lists deleted, the
+propagation probe firing in all three paths, the fabricated
+quote refusing at record AND transition, the equal-count
+pool swap refusing. Red discipline intact (24 + 5 + 6,
+addendum re-runs for both reworks). Coordinator re-ran the
+batch fixture suite (35/35 OK) and test_episode_state
+(153/153 OK); the branch diff carries zero golden files
+and Batch 1's receipts are untouched. Corpus: 27/27 shared
+verdict cells identical to baseline. PASS.
+
+Stage 2 — quality. The Δ2 misprediction is the batch's real
+process failure and it is handled the right way: caught by
+the batch's own full-output sweep, corrected in the ledger
+with evidence, adjudicated (applicability change only; the
+shipped sentence-level rule unchanged; E10 sealed and
+published under v2.10 — nothing re-opens), and converted
+into a recorded lesson (delta ledgers are written from full
+untruncated error sets). The two landing corrections are
+both cases of shipped evidence vetoing an overreach — the
+invented empty-package refusal (no brief basis) and the
+trio's legacy overreach (caught by the shipped e5-1873
+suite) — and both fixes sit at the right layer. Coordinator
+ruling on the deferred A3 clause-level negation refinement:
+post-round backlog; it does not enter any frozen batch's
+scope, and E10's shipped record is unaffected.
+
+Verdict: Batch 2 ACCEPTED. Batch 3 (already accepted)
+merges into this branch next; Batches 4 and 5 follow.
