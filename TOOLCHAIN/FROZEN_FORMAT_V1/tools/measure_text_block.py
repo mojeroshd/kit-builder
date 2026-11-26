@@ -136,17 +136,28 @@ def _extract_ink(im):
         for x in range(w):
             if px[x, y] < thresh:
                 raw.add((x, y))
-    # Speckle removal (v2.9, B-F6): a pixel with no ink
-    # neighbour is a scan speck, not text.
-    ink = set()
-    for (x, y) in raw:
-        for dx in (-1, 0, 1):
-            for dy in (-1, 0, 1):
-                if (dx or dy) and (x + dx, y + dy) in raw:
-                    ink.add((x, y))
-                    break
-            else:
-                continue
+    # Speckle removal (v2.9, B-F6; strengthened v2.11): a
+    # pixel with fewer than TWO ink neighbours is scan
+    # noise, peeled twice. The v2.9 rule (any neighbour)
+    # let ~8% of a heavy speckle field survive as touching
+    # pairs/triples — enough for the component machinery to
+    # bridge text rows through speckle rows and widen the
+    # block to the speckle field. A real stroke pixel sits
+    # in a stroke: along-stroke it has at least two
+    # neighbours; a random cluster cannot sustain two
+    # neighbours per pixel through two peels.
+    ink = raw
+    for _peel in range(2):
+        support = {}
+        for (x, y) in ink:
+            n = 0
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    if (dx or dy) and (x + dx, y + dy) in ink:
+                        n += 1
+            support[(x, y)] = n
+        ink = {p for p in ink if support[p] >= 2}
+        if not ink:
             break
     col_ink = [0] * w
     row_ink = [0] * h

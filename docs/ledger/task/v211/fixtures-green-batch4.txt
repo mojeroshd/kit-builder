@@ -1,0 +1,32 @@
+GREEN RUN — v2.11 Batch 4 fixtures after the fix (HEAD 94c9b37 + speckle-support strengthening, see ledger §7).
+command: python3 -u -B scripts/test_v211_batch4.py
+PASS G-a double-space page measures TRUE ink (x1>=0.72)
+PASS G-b minority long lines measure TRUE ink (x1>=0.85)
+PASS G-c1 45px gutter: dominant or refusal, never merged
+PASS G-c2 0.20in gutter: dominant or refusal, never merged
+PASS G-d whole-page control measures all 11 lines
+PASS G-d enclosing region: true extent or refusal, never the sliver
+PASS G-e furniture excluded: extent is the text bbox
+PASS G-f sliced block at region [0.05,0.1,0.85,0.9] marks partial (left)
+PASS G-g 3px slice at the region edge marks partial
+PASS G-h aligned 3-column grid REFUSES (named residual)
+PASS G-h CLI refusal exits 3 with REFUSED
+PASS G-j region-less measurement records [0,0,1,1]
+PASS G-i completeness check exists (owned deliverable)
+PASS G-i fully covered page passes completeness
+PASS G-i ink outside every line box FAILS
+PASS G-i line added after measuring FAILS
+PASS G-i real page (doc.png) passes completeness
+PASS V-1 region_edge_ink ['left'] at x0=0.0075 FAILS the guard (item 29)
+PASS V-2 partial=True with NO edge-ink entry still marks sliced
+PASS V-3 recorded partial_edges beat geometry
+PASS V-4 control: edge ink the block does not reach is not a slice
+PASS V-6 M2 deletion-proof: no 0.005 second constant in either file's partial derivation
+PASS V-5 region:null block records INCOMPLETE (was silent PASS)
+PASS V-5 control: region key absent is INCOMPLETE
+PASS E-4 sliced measurement records partial (left)
+PASS E-4 DocPage packet with the 3px-sliced block FAILS the validator (partial)
+PASS E-4 positive twin: whole block inside the region PASSES
+
+BATCH4 FIXTURES: ALL PASS
+exit: 0
