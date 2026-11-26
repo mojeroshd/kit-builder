@@ -428,240 +428,60 @@ def _tokens(text):
     return _TOKEN_RE.findall(text.lower().replace("’", "'"))
 
 
-# --- ASR normalization (v2.7 G2 — the parked class new_2, vetted
-# in runtime/external-llm-vetting-new-20261120.md). The E7 shots
-# E7_46/E7_51/E7_53 parked 17 violations on number/currency forms
-# the naive tokenizer could not equate ("2026" heard as "twenty
-# twenty-six", "$8 million" vs "eight million"). The rules below
-# are the vetted subset: R3's guarded abbreviation, R5
-# contractions, R6 typed number tokens with strict readings, and
-# the T1/T2 tripwires. R10's exclusions bind throughout: no
-# homophone merges, no fuzzy name matching — the must-catch
-# classes (wrong word / dropped negation / wrong name / wrong
-# number) stay catchable, and the tripwires cannot be normalized
-# away.
+# --- ASR normalization (v2.11, Class N): the number grammar,
+# the equivalence table and the consumption order live in the
+# ONE shared normalizer (TOOLCHAIN/FROZEN_FORMAT_V1/tools/
+# number_normalizer.py), consumed by this tool and by
+# word_sync_audit. The v2.7 G2 private copy that stood here
+# (its own _UNITS/_TENS/_SCALES tables, _number_run_all's
+# float values formatted with `:g`, list-summing runs, the
+# fixed 's->is subject list) is DELETED — items 17-21 are its
+# defect record. What remains local is the diff machinery
+# (joint ambiguity resolution, the T1/T2 tripwires), which is
+# gemini_qc's own verdict logic, not grammar.
 
-_UNITS = {"zero": 0, "one": 1, "two": 2, "three": 3, "four": 4,
-          "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9,
-          "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13,
-          "fourteen": 14, "fifteen": 15, "sixteen": 16,
-          "seventeen": 17, "eighteen": 18, "nineteen": 19}
-_TENS = {"twenty": 20, "thirty": 30, "forty": 40, "fifty": 50,
-         "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90}
-_SCALES = {"hundred": 100, "thousand": 1000, "million": 1000000,
-           "billion": 1000000000}
 _NEGATIONS = {"not", "no", "never", "none", "nor", "cannot"}
 
-
-def _small(tokens, j):
-    """A sub-100 number word group at j: (value, length)."""
-    n = len(tokens)
-    if j < n and tokens[j] in _TENS:
-        v = _TENS[tokens[j]]
-        if j + 1 < n and tokens[j + 1] in _UNITS \
-                and _UNITS[tokens[j + 1]] < 10:
-            return v + _UNITS[tokens[j + 1]], 2
-        return v, 1
-    if j < n and tokens[j] in _UNITS:
-        return _UNITS[tokens[j]], 1
-    return None, 0
+_NORMALIZER = None
 
 
-def _number_run_all(tokens, i):
-    """All readings of a number phrase at tokens[i], as a set of
-    (value, length). Strict readings (R6): a cardinal parse
-    (digit-headed runs consume following scale words) and, for
-    word runs, a year parse (1100-2099 as two pairs). A phrase
-    whose readings disagree is ambiguous — the caller resolves
-    it against the other side or leaves it as words."""
-    n = len(tokens)
-    out = set()
-    if re.fullmatch(r"\$?\d[\d,]*(?:\.\d+)?", tokens[i]):
-        raw = tokens[i].lstrip("$").replace(",", "")
-        value = float(raw) if "." in raw else int(raw)
-        j = i + 1
-        # v2.10 (harvest-8 F2): the spoken decimal — a digit
-        # token with NO decimal part followed by "point" and a
-        # digit-by-digit fraction ("3 point 5", "10 point
-        # eight zero") is the same number as the script's
-        # "3.5" / "10.80". The word-headed branch below has
-        # always read "point"; the digit-headed branch stopped
-        # at the integer, so a CORRECT transcript diffed as
-        # num<3> + "point" + num<5> against num<3.5> and raised
-        # substituted_words + number_mismatch majors. Fraction
-        # tokens are single digits, as digits or unit words.
-        if "." not in raw and j < n and tokens[j] == "point":
-            frac, k = "", j + 1
-            while k < n:
-                t = tokens[k]
-                if re.fullmatch(r"\d", t):
-                    frac += t
-                elif t in _UNITS and _UNITS[t] < 10:
-                    frac += str(_UNITS[t])
-                else:
-                    break
-                k += 1
-            if frac:
-                value = float(f"{value}.{frac}")
-                j = k
-        # Digit-headed scale continuation: "$8 million".
-        while j < n and tokens[j] in _SCALES:
-            value *= _SCALES[tokens[j]]
-            j += 1
-        out.add((value, j - i))
-        return out
-    if tokens[i] not in _UNITS and tokens[i] not in _TENS:
-        return out
-    a, la = _small(tokens, i)
-    if a is not None and 11 <= a <= 99:
-        b, lb = _small(tokens, i + la)
-        if b is not None and 1100 <= a * 100 + b <= 2099:
-            out.add((a * 100 + b, la + lb))
-    total, cur, j, seen = 0, 0, i, False
-    while j < n:
-        t = tokens[j]
-        if t in _UNITS:
-            cur += _UNITS[t]
-            j += 1
-            seen = True
-        elif t in _TENS:
-            cur += _TENS[t]
-            j += 1
-            seen = True
-        elif t == "hundred":
-            cur = (cur or 1) * 100
-            j += 1
-            seen = True
-        elif t in _SCALES:
-            total += (cur or 1) * _SCALES[t]
-            cur = 0
-            j += 1
-            seen = True
-        elif t == "and" and seen and j + 1 < n \
-                and (tokens[j + 1] in _UNITS or tokens[j + 1] in _TENS):
-            j += 1  # 'and' inside a number, after a scale word
-        elif t == "point" and seen and j + 1 < n \
-                and tokens[j + 1] in _UNITS and _UNITS[tokens[j + 1]] < 10:
-            frac, k = "", j + 1
-            while k < n and tokens[k] in _UNITS \
-                    and _UNITS[tokens[k]] < 10:
-                frac += str(_UNITS[tokens[k]])
-                k += 1
-            value = float(f"{total + cur}.{frac}")
-            # v2.9 (audit-4 F3): a scale word after the decimal
-            # belongs to the number ("two point four billion"
-            # is 2.4e9) — this branch used to return before
-            # consuming it, so the word form read 2.4 with a
-            # stray "billion" while the script's "$2.4 billion"
-            # folded the scale: a major on a correct transcript.
-            while k < n and tokens[k] in _SCALES:
-                value *= _SCALES[tokens[k]]
-                k += 1
-            out.add((value, k - i))
-            return out
-        else:
-            break
-    if seen:
-        out.add((total + cur, j - i))
-    return out
+def _normalizer():
+    """The shared number normalizer (v2.11, Class N): ONE
+    grammar + table + consumption order for gemini_qc and
+    word_sync. Loaded by file location through the same
+    frozen-tools path pattern as the seal core's check
+    runner, and cached: every consumer resolves the ONE
+    number_normalizer.py file."""
+    global _NORMALIZER
+    if _NORMALIZER is None:
+        import importlib.util
+        path = (Path(__file__).resolve().parents[3]
+                / "FROZEN_FORMAT_V1" / "tools"
+                / "number_normalizer.py")
+        spec = importlib.util.spec_from_file_location(
+            "number_normalizer", path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        _NORMALIZER = mod
+    return _NORMALIZER
 
 
 def _normalize_tokens(text):
-    """(tokens, ambiguous): contractions expanded (R5), the
-    guarded 'No.' -> 'number' rewrite (R3), and number phrases
-    collapsed to typed NUM tokens (R6). Money runs combine:
-    NUM dollars [and NUM cents] becomes one decimal NUM.
-    Ambiguous runs (cardinal vs year readings) stay as a
-    placeholder plus their reading set, for joint resolution
-    against the other side in diff_transcript."""
-    text = text.lower().replace("’", "'")
-    # v2.9 (harvest-7 audit-4 F4): the irregular contractions
-    # first — the generic n't rule below turns "can't" into
-    # "ca" + "not" and "won't" into "wo" + "not", stems that
-    # match nothing and manufactured major negation_mismatch
-    # findings on correct narration.
-    text = re.sub(r"\bcan't\b", "cannot", text)
-    text = re.sub(r"\bwon't\b", "will not", text)
-    text = re.sub(r"\bshan't\b", "shall not", text)
-    # v2.10 (harvest-8 F3): the subject+'s family — the rules
-    # below expand n't/'re/'ve/'ll but left 's untouched, so
-    # "It's" against the script's "It is" raised a
-    # substituted_words major on a correct transcript. The map
-    # is a fixed subject list, applied to the text before
-    # tokenization; possessives ("Nixon's") are NOT in it and
-    # stay single tokens on both sides, so a possessive can
-    # never be normalized into (or out of) an equivalence.
-    for _contr, _exp in (("it's", "it is"), ("that's", "that is"),
-                         ("there's", "there is"),
-                         ("here's", "here is"),
-                         ("what's", "what is"),
-                         ("who's", "who is"), ("he's", "he is"),
-                         ("she's", "she is"), ("let's", "let us")):
-        text = re.sub(rf"\b{_contr}\b", _exp, text)
-    text = re.sub(r"n't\b", " not", text)
-    text = re.sub(r"'re\b", " are", text)
-    text = re.sub(r"'ve\b", " have", text)
-    text = re.sub(r"'ll\b", " will", text)
-    raw = _TOKEN_RE.findall(text)
-    # R3: 'no' is 'number' only when a digit follows — an
-    # unguarded expansion would delete a negation.
-    raw = ["number" if t == "no" and k + 1 < len(raw)
-           and re.fullmatch(r"\$?\d[\d,]*", raw[k + 1]) else t
-           for k, t in enumerate(raw)]
-    out, ambiguous = [], []
-    # v2.9 (harvest-7 audit-3 #8): currency units are tracked
-    # per side. The money combine below CONSUMES the unit
-    # word into the NUM token, so "five dollars" and "five
-    # pounds" used to normalize identically — a unit swap
-    # was invisible. A leading $ is the dollar unit.
-    units = {}
-    i = 0
-    while i < len(raw):
-        readings = _number_run_all(raw, i)
-        if not readings:
-            out.append(raw[i])
-            i += 1
-            continue
-        lengths = {ln for _, ln in readings}
-        length = max(lengths)
-        values = {v for v, ln in readings if ln == length}
-        j = i + length
-        dollar_sign = raw[i].startswith("$")
-        if dollar_sign:
-            units["dollars"] = units.get("dollars", 0) + 1
-        # Money: NUM dollars [and NUM cents] -> one decimal NUM.
-        if len(values) == 1 and j < len(raw) \
-                and raw[j] in ("dollars", "pounds", "euros"):
-            if not dollar_sign:
-                units[raw[j]] = units.get(raw[j], 0) + 1
-            value = next(iter(values))
-            k = j + 1
-            if k + 2 < len(raw) and raw[k] == "and":
-                r2 = _number_run_all(raw, k + 1)
-                r2 = {(v, ln) for v, ln in r2
-                      if k + 1 + ln < len(raw)
-                      and raw[k + 1 + ln] == "cents"}
-                if r2:
-                    cents, ln2 = next(iter(r2))
-                    value = value + cents / 100.0
-                    k = k + 1 + ln2 + 1
-            out.append(f"num<{value:g}>")
-            i = k
-            continue
-        if len(values) == 1:
-            out.append(f"num<{next(iter(values)):g}>")
-        else:
-            ambiguous.append((len(out), values))
-            out.append(f"num<?{len(ambiguous) - 1}>")
-        i = j
-    return out, ambiguous, units
+    """(tokens, ambiguous, units) — the shared normalizer's
+    canonicalization, in this tool's established return shape.
+    Ambiguous entries are (index, frozenset of canonical token
+    strings); the minors channel rides diff_transcript's own
+    call to the normalizer."""
+    res = _normalizer().canonical_tokens(text)
+    return res.tokens, res.ambiguous, res.units
 
 
 def diff_transcript(script_text, transcript_text):
     """Word-level diff of the locked script vs the model's transcript.
 
-    Both sides pass through the new_2 normalization first
-    (v2.7 G2), so pure form differences (number words vs
+    Both sides pass through the shared normalizer first
+    (v2.7 G2's rules, rebuilt as the ONE grammar in v2.11
+    Class N), so pure form differences (number words vs
     digits, year readings, contractions, currency units) no
     longer surface as substitutions. What remains is content:
     dropped/added/substituted words, plus the unsuppressible
@@ -670,26 +490,31 @@ def diff_transcript(script_text, transcript_text):
     aligns. This is a flagger feeding review, not a judge —
     the pipeline's ASR word-match remains the strict gate.
     """
-    script_tokens, s_amb, s_units = _normalize_tokens(script_text)
-    heard_tokens, h_amb, h_units = _normalize_tokens(transcript_text)
-    # Joint resolution of ambiguous number readings (R6's
-    # hunk-level equivalence): a reading survives only when the
-    # other side can mean the same value — as a definite number
-    # or through one of its own ambiguous readings. Exactly one
+    s_res = _normalizer().canonical_tokens(script_text)
+    h_res = _normalizer().canonical_tokens(transcript_text)
+    script_tokens, s_amb, s_units = \
+        s_res.tokens, s_res.ambiguous, s_res.units
+    heard_tokens, h_amb, h_units = \
+        h_res.tokens, h_res.ambiguous, h_res.units
+    # Joint resolution of ambiguous readings (R6's hunk-level
+    # equivalence): a reading survives only when the other
+    # side can mean the same thing — as a definite token or
+    # through one of its own ambiguous readings. Exactly one
     # shared reading pins the token; anything else stays a
     # placeholder and surfaces in the diff on its own.
+    # Readings are canonical token strings (num<...> /
+    # dec<...>) under the shared normalizer (v2.11, Class N).
     def _resolve(tokens, amb, other_tokens, other_amb):
         other_values = {t for t in other_tokens
-                        if t.startswith("num<") and "?" not in t}
+                        if (t.startswith("num<")
+                            or t.startswith("dec<")) and "?" not in t}
         other_readings = set()
         for _, vals in other_amb:
             other_readings |= vals
         for idx, values in amb:
-            shared = {v for v in values
-                      if f"num<{v:g}>" in other_values
-                      or v in other_readings}
+            shared = set(values) & (other_values | other_readings)
             if len(shared) == 1:
-                tokens[idx] = f"num<{next(iter(shared)):g}>"
+                tokens[idx] = next(iter(shared))
     _resolve(script_tokens, s_amb, heard_tokens, h_amb)
     _resolve(heard_tokens, h_amb, script_tokens, s_amb)
     findings = []
@@ -726,9 +551,11 @@ def diff_transcript(script_text, transcript_text):
             "evidence": f"script negations: {dict(s_neg)} | heard: {dict(h_neg)}",
         })
     s_num = Counter(t for t in script_tokens
-                    if t.startswith("num<") and "?" not in t)
+                    if (t.startswith("num<") or t.startswith("dec<"))
+                    and "?" not in t)
     h_num = Counter(t for t in heard_tokens
-                    if t.startswith("num<") and "?" not in t)
+                    if (t.startswith("num<") or t.startswith("dec<"))
+                    and "?" not in t)
     if s_num != h_num:
         findings.append({
             "type": "number_mismatch", "severity": "major", "timestamp": "",
@@ -765,6 +592,25 @@ def diff_transcript(script_text, transcript_text):
             "location": "audio",
             "description": "Ambiguous (year-style) number readings differ between script and narration",
             "evidence": f"script readings: {[sorted(s) for s in s_sig.elements()]} | heard: {[sorted(s) for s in h_sig.elements()]}",
+        })
+    # v2.11 (Class N, item 21): an undecidable 's — the
+    # following word cannot decide is vs has — is a minor
+    # finding for triage, never a silent pass and never an
+    # admitted-both expansion (which would let a real is/has
+    # swap through). One finding per distinct form, however
+    # many sides carry it.
+    minor_forms = {}
+    for _, form, _reason in s_res.minors:
+        minor_forms.setdefault(form, set()).add("script")
+    for _, form, _reason in h_res.minors:
+        minor_forms.setdefault(form, set()).add("heard")
+    for form in sorted(minor_forms):
+        sides = "/".join(sorted(minor_forms[form]))
+        findings.append({
+            "type": "ambiguous_form", "severity": "minor",
+            "timestamp": "", "location": "audio",
+            "description": f"Undecidable contraction '{form}' ({sides}) left unexpanded — its following word cannot decide 'is' from 'has'; triage against the sealed narration",
+            "evidence": f"form: '{form}' | sides: {sides}",
         })
     return findings
 

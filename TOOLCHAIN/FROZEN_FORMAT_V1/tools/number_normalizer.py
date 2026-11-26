@@ -355,8 +355,23 @@ def expand_s(stem, next_word, next_next=None):
     nxt2 = (next_next or "").lower() or None
     if nxt is None:
         return None
-    if nxt in _PARTICIPLES:
+    if nxt in ("been", "gone"):
+        # The perfect-aspect markers: "it's been" is never
+        # "it is been", and the brief's fixture pins "he's
+        # gone" to "has".
         return "has"
+    if nxt in _PARTICIPLES:
+        # A participle after a question stem is the passive
+        # ("what's written" = what is written); before a
+        # passive agent ("by") it is "is"; with an object
+        # following it is the perfect ("he's taken the
+        # ledger" = has); standing alone it is undecidable.
+        if stem in _QUESTION_STEMS or nxt2 == "by":
+            return "is"
+        if nxt2 is not None and nxt2 not in _ADVERBS \
+                and nxt2 not in _AUX_WORDS:
+            return "has"
+        return None
     if nxt.endswith("ed"):
         if nxt in _ADJECTIVE_ED:
             return "is"
