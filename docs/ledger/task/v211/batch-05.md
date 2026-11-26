@@ -441,3 +441,222 @@ Alignment (c):
 - A-5 E10 corpus (§2.2): alignment builds from E10's real
   inputs; narration_sha256 == the sealed record's value;
   word_sync --alignment verdict == the plain audit's.
+
+## 5. Tolerance constants — derivation (adjudication-2 item O)
+
+Recorded in `pixel_oracle.py`'s module docstring (the
+constants live with their derivation):
+
+- **PIXEL_ORACLE_TOLERANCE_PX = 2** (bounds agreement).
+  Planted ladder (O-1): bands planted at known rects across
+  opacities 1.0..0.18 are recovered from the differential
+  with bounds error ≤ 1 px (the border is painted inside
+  the rect, border-box, so the diff's dense bbox is the
+  rect ± the anti-aliased edge pixel). 2 carries the
+  ladder with margin and stays far below the smallest
+  defect the oracle must separate (item 35's slicing shift
+  is 8 px in the fixture; half a line pitch is ~15 px at
+  1080p; the E10_37-class rect error is hundreds of px).
+- **PIXEL_ORACLE_DELTA_TOLERANCE = 1.5** (warmth-delta
+  agreement). Across the ladder the oracle's delta tracks
+  the direct measurement at the planted rect within ~0.4;
+  1.5 separates the E10_37 anchors (phantom 4.14 vs the
+  6.0 gate — gap 1.86; true 13.66 vs the gate — gap 7.66)
+  and the corpus anchor reproduces both diagnosis numbers
+  within 0.06.
+- **ORACLE_CHANNEL_EPS = 3** (per-channel change
+  threshold). The weakest true edge on the ladder is the
+  fade-0.18 border (max-channel delta ~6); eps sits below
+  it with 2× margin and above the flat-area re-encode
+  noise floor (~1–2) of production H.264 frames.
+
+## 6. As-built notes and post-mortems
+
+- **Density-projected bounds (post-mortem 1).** The first
+  O-4 green attempt failed: the fade-pair differential's
+  tight bbox overstated the band by ~15 px on three sides.
+  Evidence: 440,876 changed pixels, only 5,176 outside the
+  band rect, hugging its perimeter — a residual
+  camera-settle halo on the neighbouring text lines (the
+  pre-fix shot's pan spring tail), while the band's own
+  diff is ~99% dense inside the rect. Root fix in the
+  oracle, not the fixture: `mask_bounds` takes the DENSE
+  region (row/column qualifies at ≥ ½ the peak count).
+  The ladder stays exact under the rule (a solid planted
+  element is its own peak). Lesson recorded
+  (lessons-pending-batch5.json #1).
+- **Onset-guided cross-validation (post-mortem 2).** The
+  first A-5 run produced exactly 2 violations, both
+  repeated-token mis-matches ('to' 79.11s vs sealed
+  52.48s; 'the' 505.81s vs 492.27s): difflib aligned a
+  repeated statement block to its first occurrence in the
+  narration stream. Root fix in the checker, not the
+  data: `_alignment_cross_check` now runs an onset-guided
+  monotone DP assignment (skip-reference cheap,
+  onset-agreeing match free, onset-disagreeing match
+  expensive, skip-statement most expensive). A-3/A-3b
+  still fail as required; A-5 passes. Lesson recorded
+  (#2). difflib remains in the alignment PRODUCER, where
+  both streams are complete (not excerpts).
+- **Anchor provenance (post-mortem 3).** The O-4 anchor
+  as first drafted (shipped master, frame 5351) measured
+  a different shot: frame numbers are artifact-relative,
+  and the episode-side camera fix re-framed E10_37 before
+  the full render. The anchor now names the diagnosis's
+  own artifact (pre-fix SegB segment) and reproduces its
+  numbers exactly (13.66 / 4.14 vs 13.7 / 4.14). Also:
+  `-ss` timestamp seeking landed one frame late in the
+  fade (both deltas scaled ~0.7); frame-exact `select`
+  extraction is required. Lesson recorded (#3). The
+  shipped master's E10_37 (new landed rect) measures
+  15.26 by the same metric — consistent with the family,
+  recorded here as corroboration, not as the anchor.
+- **Registration as-built vs §1.3.** As designed, with
+  three refinements: (i) element records carry
+  `basis: 'element'` (the basis vocabulary gained a third
+  value beside 'exact'/'padded-extent'); (ii) the role
+  vocabulary gained 'event-label' (Timeline event labels);
+  (iii) REGISTRATION_STROKE_PAD_PX landed at 2 (the §1.3
+  draft said 2.5; the derivation — widest stroke 3.5,
+  half 1.75 + AA allowance, safe direction for clearance —
+  supports 2, and the smaller overstatement is the more
+  honest bound). CE-1 verified on the full E10 corpus:
+  baseline vs new manifest elements are identical once the
+  added `role` fields are stripped (zero geometry drift);
+  E10 gains 379 registration records and exactly 2
+  residuals (its two LineCharts' markers).
+- **Downstream, named not built (per the brief):**
+  check_render section D's replacement is H's (Batch 7),
+  consuming pixel_oracle (the warmth metric's formula is
+  rehomed in the oracle; section D's copy dies there);
+  item 30's independent-signal proof lands in H, item
+  36's in J; the 600-configuration sweep suite is K2b's
+  (Batch 9) — this batch ships the oracle, a sweep-shaped
+  D4 fixture (O-3, both scales), and names K2b as the
+  consumer. The E-2 coverage test (R-1) re-runs at Batch
+  7's exit, where the chart-marker residual must close
+  via H's shared marker definition. Binding the alignment
+  artifact's own hash into episode_state is Batch 8-F's
+  integration point; F cannot be accepted until gate (c)
+  below passes — it does.
+
+## 7. Results
+
+- Fixtures: RED 19/19 red on pre-fix code for the
+  expected reasons only (receipt fixtures-red-batch5.txt
+  + addendum); GREEN **19/19 pass** in 87.5 s (receipt
+  fixtures-green-batch5.txt).
+- Corpus: registration coverage over E10 (all §4.1 kinds;
+  379 records, 2 marker residuals) + LAB + synthetic
+  all-chart shotlist at 1080p and 540p (R-1); oracle
+  E10_37 anchor reproduced (O-4); alignment E10 verdict
+  == plain audit's baseline PASS, narration hash == the
+  seal's bound value (A-5).
+- Suites vs baseline: full set re-run (logs in
+  `runtime/v211-batch5-work/final/`). scripts/test_*.py:
+  **19/19 green** under py3.12 (the 18 baseline suites +
+  the new batch-5 suite). Negative suites: under py3.12
+  the non-zero set is {asset_mix, fix3_face, preflight,
+  v27, window_gates} — the baseline's interpreter-gap
+  five; under 3.13+kitdeps313 asset_mix, fix3_face,
+  preflight and window_gates all PASS and v27 reads
+  **54/55** with the sole failure the pre-existing
+  edge_grid harness case — identical to baseline.
+  text_scan now PASSES under both interpreters:
+  tesseract is present in the environment now (absent
+  when the baseline was recorded) — an environment
+  change, not an effect of this branch (the branch diff
+  contains nothing OCR-related). Canonical closeout:
+  **52/53 suites green under their proper interpreter,
+  zero regressions** — every baseline-green suite is
+  green; the only remaining red is v27's pre-existing
+  edge_grid case.
+- Goldens: `git diff --name-only a765244..HEAD` contains
+  ZERO golden files; the full changed-file list is the 4
+  code files of this batch's scope + ledger + receipts +
+  the fixture suite + timing records + lessons-pending.
+
+## 8. Two-stage self-review
+
+### 8.1 Stage 1 — spec compliance
+
+- (a) Oracle + named constants with derivations: DONE
+  (pixel_oracle.py; §5). Row-4 fixtures: self-certified
+  band CAUGHT (O-2 — legacy control passes, oracle fails
+  on slicing + bounds); D4 blind-spot shape CAUGHT (O-3 —
+  legacy replica passes, oracle clearance fails, both
+  scales). Verification no longer consumes the builder's
+  derivation: bounds and verdicts come from differentials
+  and ink measured in the frames.
+- (b) Scoped registration: DONE (layout.mjs
+  registrationFor/chartRegistration, default-on in every
+  manifest; chartLabel roles at all 29 push sites).
+  ERRATA E-2 coverage test: DONE (R-1) — every Batch 0
+  kind registered XOR named-residual over the corpus at
+  both resolutions; residual set exactly {chart-marker,
+  chart-donut-segment}, each with its reason recorded in
+  every affected shot's registration_residuals.
+- (c) Sealed alignment: DONE (narration_alignment.py;
+  consumes Batch 2's seal binding — verify checks the
+  artifact's narration_sha256 against the episode seal's
+  text_lock sha256; E10's real record passes). word_sync
+  cross-validation: stale cue agreeing with its own atoms
+  FAILS (A-3 hash gate; A-3b token-stream layer with the
+  hash gate satisfied). NOT built, as the brief orders:
+  section D replacement (H), item 30/36 proofs (H/J),
+  the 600-config sweep (K2b), episode_state binding of
+  the artifact hash (F).
+- Discipline: inventory + baseline + CE list recorded
+  before code (§§1–3, commits 127f1db/6b4ffbd); red
+  before green with batch-scoped receipts; reworked
+  fixtures re-run red (O-2 addendum); clean corpus with
+  pre-recorded verdicts (§2.2, as corrected in §6);
+  goldens untouched (§7); lessons append-ready only
+  (lessons-pending-batch5.json — append_lesson.py NOT
+  run); no edits to validate_shotlist.py (Batch 4's
+  surface), episode_state.py's check set (Batch 2's), or
+  check_render.py (H's).
+
+### 8.2 Stage 2 — quality
+
+- The oracle's API is the minimum H/I need (measure,
+  bounds, clearance, slicing, band verdict) with the
+  status vocabulary and exit codes of the M1 runner; the
+  density rule is inside mask_bounds, the one place every
+  bounds consumer shares, not re-implemented per caller.
+- Registration is computed in the draw path from the same
+  records the renderer paints (geometry + renderer
+  formulas for chips/ticks/milestones) — no second
+  geometry implementation anywhere; where derivation
+  would have required one (donut sectors), the batch
+  names a residual instead of building it.
+- The alignment producer calls the ONE normalizer for
+  every grammar decision; span recovery is replay
+  bookkeeping asserted equal to canonical_tokens on both
+  sides at every build, so a recovery bug refuses the
+  seal instead of sealing a wrong artifact.
+- Residual risks, honestly: (i) canonical_spans replay is
+  O(words²) canonicalizations — an episode build takes
+  ~20 s (measured in A-5); acceptable at the voice stage,
+  worth a faster span path only if it ever gates
+  interactively. (ii) The cross-validation DP is
+  O(S×A) ≈ 1.2M cells on E10 (~2 s inside a ~25 s audit);
+  fine. (iii) pixel_oracle's ink threshold is tuned to
+  light pages (documents); dark-plate chart frames use
+  the differential entry points, not ink slicing — H
+  should keep that split. (iv) E8's shotlist not
+  rebuilding under this library (pre-existing, §2.2)
+  means the registration corpus leans on E10+LAB for
+  shipped data; the synthetic corpus covers the chart
+  kinds neither ships.
+
+### 8.3 Gate verdicts (recorded SEPARATELY, per the brief's gate split)
+
+- **Gate (a)+(b) — oracle + registration: PASS.**
+  Fixtures O-1..O-4, R-1..R-3 green; corpus verdicts as
+  pre-recorded; suites at baseline (see §7 closeout).
+- **Gate (c) — sealed narration alignment: PASS.**
+  Fixtures A-1..A-5 green, including the joint-corruption
+  refusal and the E10 corpus against the real seal.
+  Batch 8-F's acceptance precondition on this gate is
+  satisfied.
