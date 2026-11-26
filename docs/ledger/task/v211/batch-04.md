@@ -504,3 +504,47 @@ Scope: no file outside the brief's list was modified
   fixture, root-fixed in the extraction, and re-verified
   against every fixture that consumes measured ink
   (fix2/fix3 suites + batch fixtures + corpus).
+
+## 10. Coordinator review (two-stage, 2026-11-26)
+
+**Stage 1 — spec compliance: PASS.** Every row-10 item is
+present as specified: component-based extents with the
+persistent-channel (gutter) test; `CHANNEL_MERGE_FRAC` and
+`_lines_continue` deleted as mechanisms (coordinator grep:
+the names survive only in the docstring history note); the
+0.005 second constant gone from BOTH files (coordinator
+grep, zero hits); partial derived in ONE place
+(`sliced_edges` in the measurer; the validator's copy is a
+loader adapter); region-less AND region-null both record
+INCOMPLETE; furniture stripped before components; ingest
+completeness built, owned, and tested here. ERRATA E-4
+verified end-to-end by the coordinator's own fixture run:
+the 3 px-sliced packet FAILs the new validator and the
+positive twin PASSes. Must-build pair measures true ink
+(G-a 0.7417, G-b 0.8895); refusal confined to the one named
+grid shape across suite + corpus. Diff scope = the two
+scope tools + 3 pre-registered CE-B4-2 reconciliations +
+records; no golden path in the diff (coordinator-verified);
+Batch 5's files untouched.
+
+**Stage 2 — quality: PASS.** Coordinator re-ran, on the
+merged branch tip 859c0e9: `test_v211_batch4.py` — ALL PASS
+(27/27, exit 0); `fix3_measurer_negative_tests` ALL PASS;
+`fix3_validator_negative_tests` ALL PASS;
+`fix2_validator_negative_tests` PASS. The adapter's
+load-failure path was re-read in the diff: it records
+INCOMPLETE and continues with sliced=[] ONLY because a
+recorded `partial` still fails via `tb.get("partial")` —
+no silent pass. The two in-batch defects (labeler
+adjacency, speckle defence) were caught by the batch's own
+fixtures/shipped suites and root-fixed in the shared code,
+with lessons recorded — the discipline the brief requires.
+The red run's in-worktree execution (quota-blocked pristine
+checkout) is honestly receipted with the byte-identity
+evidence; accepted. Named residuals in §7 and the §9.2
+attack surface (figure threshold, no-word-evidence gutter
+fallback, completeness frame-interior scope) carry to the
+pre-merge bounded red-team pass, as the agent flagged.
+
+**Verdict: Batch 4 ACCEPTED.** Lessons stay append-ready in
+lessons-pending-batch4.json (rebind path, as Batches 1–3).
