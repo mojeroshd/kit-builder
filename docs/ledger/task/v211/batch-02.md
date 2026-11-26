@@ -157,6 +157,32 @@ of §0.2. "Error set" deltas name components, not full strings.
   (era derived to 2026-11-25) and PASS (measured: proof clean,
   X7 attested, plan bound and valid). Error set unchanged (F-18
   only). Verdict stays FAIL.
+  **CORRECTION (close-out, 2026-11-26 — the prediction above was
+  wrong in one component; post-mortem per house rule):** the
+  proof does run clean and X7 is attested, but the quote-plan
+  check does NOT pass — it gains one component: "planned quote
+  drops the negation 'not' of its locked sentence". Evidence:
+  the full untruncated `check` output at close-out (sweep lines
+  truncate at 220 chars, which is why the baseline error set was
+  never fully inventoried — the root cause of the misprediction:
+  Δ2 was written from component-level spot measurements, not a
+  full error-set diff). Adjudication: the fire is the shipped
+  v2.10 sentence-level A3/X7 negation-coverage rule applied to
+  the in-text quote 'administrative problems' — its locked
+  sentence is "…because of "administrative problems," it could
+  not meet the call within twenty-four hours", where 'not'
+  belongs to the main clause (the non-payment) and the quote is
+  the stated reason in a subordinate phrase; quoting it reverses
+  nothing. The batch changed only the rule's APPLICABILITY
+  (X7 binds from its release day 2026-11-25 — E10's seal day —
+  exactly the brief's release-day requirement), not the rule.
+  Disposition: NOT a regression — verdict stays FAIL as
+  pre-declared, the component is the designed consequence of
+  DATE landing, and E10 itself is sealed and published under
+  v2.10 (nothing re-opens). The rule's clause-blindness is a
+  candidate refinement for a future batch (coordinator's call);
+  it is NOT fixed here — changing A3's coverage rule is outside
+  Batch 2's scope and would move other verdicts.
 - **Δ3 — E9 text_lock:** sealed 2026-11-24, before the v2.9
   release — proof/X7 stay unbound under the derived dates.
   Error set unchanged. Verdict stays FAIL (F-18 only).
@@ -588,3 +614,100 @@ Red run next, against e2b7ee1, receipts verbatim in
   unrecorded removal, naming the asset. Results: M2Fixtures
   6/6; full batch suite 35/35; all 16 scripts suites exit 0
   (logs in `runtime/v211-batch2-work/m2/`).
+
+## 8. Close-out (2026-11-26)
+
+### 8.1 Fixtures
+- Red (pre-registered, commit 0f1b436): 24 assertion failures +
+  5 red-by-absence errors + 6 designed controls passing —
+  `fixtures-red-batch2.txt`. Two reworks re-run red against
+  pre-A1 code — `fixtures-red-batch2-addendum.txt`.
+- Green (HEAD 5d0ef7c): **35/35 OK** —
+  `fixtures-green-batch2.txt`.
+
+### 8.2 Suites vs baseline
+- scripts suites: all 16 exit 0 (baseline: all green).
+- FROZEN under 3.12 (logs `runtime/v211-batch2-work/final312/`):
+  28 exit 0; the six exit-1 suites are exactly baseline's
+  interpreter/env set — asset_mix / preflight / window_gates
+  (still_preflight subprocess needs the face interpreter),
+  fix3_face (ENVIRONMENT GAP line), text_scan (tesseract
+  absent), v27 53/55 — with failure signatures identical in
+  kind to the baseline logs.
+- FROZEN under 3.13+kitdeps313 (`final313/`): asset_mix,
+  fix3_face, preflight, window_gates PASS; v27 **54/55**, sole
+  failure the same pre-existing edge_grid harness case as
+  baseline. Net: no suite moved in either direction.
+
+### 8.3 Goldens
+`git diff e2b7ee1..HEAD --name-only` lists 14 files (plus this
+close-out's records); no golden file appears — byte-identical
+by the diff-name-list method, as at baseline.
+
+### 8.4 Corpus (mirror method, §0.2)
+Final sweep (`runtime/v211-batch2-work/corpus-verdicts-final.txt`):
+all **27 shared verdict cells identical to baseline**; E1/E7
+all OK. Error-set deltas against §1.1, verified on full
+untruncated output: Δ1 exact (LAB gains X7 attestation + F-28,
+verdict FAIL); Δ2 corrected (E10 gains the X7 negation
+component — adjudicated designed consequence, see §1.1);
+Δ3 exact (E9 F-18 only); Δ4 exact (stale_tool, this batch
+edited still_preflight.py again); Δ5 exact (E10 full_render
+OK, binding derived from the artifact's inputs hash);
+Δ6/Δ7 exact. No unlisted verdict change; the one unlisted
+error-set component is adjudicated and recorded, not silent.
+
+### 8.5 Two-stage review (house rule: spec pass, then quality pass)
+
+**Stage 1 — spec compliance.** Frozen order honoured:
+migration disposition BEFORE any deletion (receipt backfill
+rewrites zero sealed records; derivation at verify time is
+the instrument); DATE before A1's stamp deletion; M2 last.
+DATE: every row-5 fixture present (D-1 history-rewritten,
+D-2 epoch/.git-removed identical verdicts, D-3 forged date,
+D-4 pre-v2.9 control, D-5 release-day lock, D-5b table
+derivation, D-6 chain order); git deleted as a verdict input
+with both call sites; the chain is trusted for order +
+hash-linkage only. A1: narration re-derived at both seals
+(A-2); depiction receipts stand/fall on the hash-bound row
+with decider + expiry (A-3) and the derived face status is
+stored in the seal summary; samples kind derived at
+packager, workflow and join (A-5/A-6/A-7); the governed
+full_render binding derived three ways (A-4); era from
+content (A-1); the `version` self-stamp deleted from the
+writer. A1d: Batch 1's closure landing re-proved by the A-7
+control, per §3.6 — no rework claimed. M2: one registry,
+three call sites, hand-assembled lists deleted (M-1 probe
+propagation; M-2 fabricated quote refuses at record AND
+transition; M-3 proof at record); pool membership contract
+with the equal-count swap refusing (M-4). ERRATA-1: no item
+touches Batch 2 (verified at baseline). Records discipline:
+batch-scoped receipt names per the coordinator's correction
+(the generic names were never written by this batch —
+verified by empty diff at the time); lessons written to
+`lessons-pending-batch2.json`, append_lesson.py NOT run.
+
+**Stage 2 — quality.** Derivation boundaries are stated
+where they are subtle and are enforced by fixtures:
+`record_sha256` alone is not an era signal (a binding-level
+record must not become receipt-era by carrying a self-hash);
+the empty-package derivation reads by what a shape can
+smuggle, after a shipped suite vetoed the invented refusal;
+the trio's `rules_bound` gate sits in the adapters, not at
+call sites, so no future path can re-introduce the legacy
+overreach. Known limits, recorded rather than hidden:
+`_packet_file_by_self_hash` scans packet files ≤ 8 MiB
+(bounded; gate records are small by construction); the
+samples derivation at the join re-reads the project data
+(it is a join-time cost, paid once); `status()` remains a
+display surface on stage_rule_errors alone (design note in
+code). The Δ2 misprediction is the batch's real process
+failure: the delta ledger was written from spot measurements
+against truncated sweep output — the correction and the
+full-error-set rule are recorded in §1.1 and in the pending
+lessons. Deferrals (recorded, not dropped): pool_src
+adoption by runtime generator copies → Batch 9 promotion
+(K2a precedent); clause-level refinement of A3's negation
+coverage → coordinator's call for a future batch (E10's fire
+adjudicated a false-positive shape, §1.1); lessons append →
+coordinator after branch convergence (L428/L429 taken).
