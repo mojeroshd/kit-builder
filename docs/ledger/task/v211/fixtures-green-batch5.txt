@@ -1,0 +1,28 @@
+GREEN RUN — v2.11 Batch 5 fixtures after the build (branch task/v211-batch5)
+command: python3 -B scripts/test_v211_batch5.py
+exit: 0
+
+test_round_trip (__main__.AlignmentBuildVerify.test_round_trip) ... ok
+test_tamper_refusals (__main__.AlignmentBuildVerify.test_tamper_refusals) ... ok
+test_genuine_passes_with_alignment (__main__.AlignmentCrossValidation.test_genuine_passes_with_alignment) ... ok
+test_joint_corruption_caught (__main__.AlignmentCrossValidation.test_joint_corruption_caught) ... ok
+test_wrong_narration_alignment_caught (__main__.AlignmentCrossValidation.test_wrong_narration_alignment_caught) ... ok
+test_e10 (__main__.AlignmentE10Corpus.test_e10) ... ok
+test_d4_shape_caught_both_scales (__main__.OracleD4BlindSpot.test_d4_shape_caught_both_scales) ... ok
+test_separated_pair_passes (__main__.OracleD4BlindSpot.test_separated_pair_passes) ... ok
+test_e10_37 (__main__.OracleE1037Anchor.test_e10_37) ... ok
+test_constants_are_the_derived_ones (__main__.OracleLadder.test_constants_are_the_derived_ones) ... ok
+test_ladder (__main__.OracleLadder.test_ladder) ... ok
+test_correct_band_passes (__main__.OracleSelfCertifiedBand.test_correct_band_passes) ... ok
+test_shifted_band_caught (__main__.OracleSelfCertifiedBand.test_shifted_band_caught) ... ok
+test_axis_label_role (__main__.RegistrationCorrectness.test_axis_label_role) ... ok
+test_band_space_and_via (__main__.RegistrationCorrectness.test_band_space_and_via) ... ok
+test_callout_bounds_equal_geometry (__main__.RegistrationCorrectness.test_callout_bounds_equal_geometry) ... ok
+test_legend_chip_renderer_formula (__main__.RegistrationCorrectness.test_legend_chip_renderer_formula) ... ok
+test_coverage (__main__.RegistrationCoverage.test_coverage) ... ok
+test_cli_default (__main__.RegistrationDefaultOn.test_cli_default) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 87.529s
+
+OK
