@@ -1877,8 +1877,13 @@ class A4ProofWiring(EpisodeStateFixture):
         self.assertEqual(E._proof_errors(self.dir, entry), [])
 
     def test_pre_cutoff_entry_is_not_retro_proofed(self):
+        # v2.11 (Class DATE, CE-B2-2): PROOF_FROM derives from
+        # the v2.9 release date, 2026-11-25 — a pre-release
+        # entry is now 2026-11-24 (the fixture previously used
+        # the release day itself, which the hand-typed
+        # '2026-11-26' cutoff had left unbound).
         entry = self.packet('The bank recieved the gold.\n',
-                            date='2026-11-25')
+                            date='2026-11-24')
         self.assertEqual(E._proof_errors(self.dir, entry), [])
 
 
@@ -1957,11 +1962,14 @@ class QuotePlanWiring(EpisodeStateFixture):
                         errs)
 
     def test_pre_cutoff_entry_is_not_retro_checked(self):
+        # v2.11 (Class DATE, CE-B2-2): the quote-plan era keys
+        # to the same derived PROOF_FROM (2026-11-25), so the
+        # pre-era fixture date moves to 2026-11-24.
         entry = self.packet([{
             'text': 'The Treasury will reopen the window '
                     'on Monday.',
             'source': 'committee report'}],
-            date='2026-11-25')
+            date='2026-11-24')
         self.assertEqual(E._quote_plan_errors(self.dir, entry),
                          [])
 
@@ -1973,19 +1981,23 @@ class QuotePlanWiring(EpisodeStateFixture):
     def test_x7_binds_from_its_adoption_date(self):
         # Unit level (stage_rule_errors on a synthetic entry):
         # record_stage rightly refuses future dates, and X7's
-        # adoption (2026-11-26) is one — the X6 pattern, judged
-        # on the entry's own date.
+        # adoption is one — the X6 pattern, judged on the
+        # entry's own date. v2.11 (Class DATE, CE-B2-2): the
+        # adoption date DERIVES from the v2.10 release date,
+        # 2026-11-25 (the hand-typed '2026-11-26' left the
+        # release day unbound), so the boundary pair is now
+        # 2026-11-24 (unbound) / 2026-11-25 (bound).
         self.record_all()
         record = E.load(self.state)
         att = [i for i in attest('text_lock')
                if i['rule'] != 'X7']
         errs = E.stage_rule_errors(
-            record, 'text_lock', self._entry(att, '2026-11-25'),
+            record, 'text_lock', self._entry(att, '2026-11-24'),
             base=self.dir)
         self.assertFalse(
             any('must cover exactly' in e for e in errs), errs)
         errs = E.stage_rule_errors(
-            record, 'text_lock', self._entry(att, '2026-11-26'),
+            record, 'text_lock', self._entry(att, '2026-11-25'),
             base=self.dir)
         self.assertTrue(
             any('must cover exactly' in e and 'X7' in e

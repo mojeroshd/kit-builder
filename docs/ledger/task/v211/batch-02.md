@@ -207,11 +207,12 @@ of §0.2. "Error set" deltas name components, not full strings.
   (36ff31d), 2.5 → 2026-11-25 (74e1b06), 2.6 → 2026-11-25
   (6627553), 2.7 → 2026-11-25 (2148128), 2.8 → 2026-11-25
   (6ce6714), 2.9 → 2026-11-25 (01c29d2), 2.10 → 2026-11-25
-  (a8f0e47). Checks carry introduced-in versions: proof (A4) and
-  X7 were introduced in **2.9**; `PROOF_FROM` and
-  `RULE_EFFECTIVE_DATES['X7']` DERIVE as
-  `release_date('2.9')` = **2026-11-25** (item 15: the hand-typed
-  '2026-11-26' was the one-day gap). The remaining hand-typed
+  (a8f0e47). Checks carry introduced-in versions: the proof (A4)
+  was introduced in **2.9** and X7 in **2.10** (its own
+  docstring: "v2.10, lab F-QUOTE-1"); `PROOF_FROM` DERIVES as
+  `release_date('2.9')` and `RULE_EFFECTIVE_DATES['X7']` as
+  `release_date('2.10')` — both **2026-11-25** (item 15: the
+  hand-typed '2026-11-26' was the one-day gap). The remaining hand-typed
   cutoffs (GOVERNANCE_CUTOFF, LEGACY_CUTOFF, COLD_REVIEW_CUTOFF,
   STILLS_REVIEW_CUTOFF, EVIDENCE_FROM, BACKFILL_FROM,
   NA_FORBIDDEN_FROM) are شورا DECISION dates — policy facts, not
@@ -471,3 +472,31 @@ one unrecorded removal refuses.
 
 Red run next, against e2b7ee1, receipts verbatim in
 `fixtures-red-batch2.txt`.
+
+## 7. Landing log
+
+- **Fixtures + red receipt** (commit 0f1b436): 35 tests; red run
+  = 24 assertion failures + 5 red-by-absence errors + 6 designed
+  controls passing. Two fixture-authoring bugs were fixed before
+  the official red run (sys.path shadowing of the native module;
+  record_stage's evidence argument shape) — code under test
+  untouched; provenance recorded in the receipt header.
+- **DATE landed**: `LIBRARY_RELEASES` + `release_date()`;
+  PROOF_FROM derives from 2.9, X7's effective date from 2.10
+  (both 2026-11-25); `_git_seal_errors` DELETED (with its cache
+  and both call sites) and replaced by `_receipt_chain_errors`
+  (order + the existing hash-linkage; git is not a verdict
+  input in any clone shape); record_stage's first-seal comment
+  and the module docstring updated to match. Fixture-side
+  precision fixes after the first green attempt: D-1/D-2
+  records moved to 2026-11-22 (EVIDENCE_FROM is 2026-11-23, one
+  day earlier than the design assumed — the entries sat inside
+  the evidence era); X7 assertions key on the coverage error
+  ('must cover exactly'), not the bare substring (Batch 1's
+  F-28 INCOMPLETE text also names X7). CE-B2-2 executed:
+  exactly the 3 pre-registered flips in test_episode_state.py
+  (A4ProofWiring pre-cutoff, QuotePlanWiring pre-cutoff,
+  QuotePlanWiring X7 boundary pair) — fixture dates moved to
+  the derived boundary with the reason recorded inline.
+  Results: DateFixtures 7/7; test_episode_state 153/153;
+  test_trust_model 31/31.

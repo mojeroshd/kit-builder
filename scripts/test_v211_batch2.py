@@ -204,8 +204,11 @@ class DateFixtures(Fixture):
             capture_output=True, text=True, env=env, timeout=60)
 
     def _dated_record(self):
-        tl = self.entry('narration.md', '2026-11-23',
-                        '2026-11-23T12:00:00+00:00',
+        # Sealed 2026-11-22 — before EVIDENCE_FROM (2026-11-23),
+        # so no evidence binding is owed; the git shapes below
+        # are the variable under test, nothing else.
+        tl = self.entry('narration.md', '2026-11-22',
+                        '2026-11-22T12:00:00+00:00',
                         attest('text_lock', exclude=('X7',)))
         return self.build_record(self.base_entries(tl))
 
@@ -275,6 +278,7 @@ class DateFixtures(Fixture):
         errs = self.verrors('text_lock')
         self.assertIn('A4 proof', errs)
         self.assertIn('organised', errs)
+        self.assertIn('must cover exactly', errs)
         self.assertIn('X7', errs)
 
     def test_d4_pre_v29_record_keeps_its_eras_rules(self):
@@ -297,6 +301,7 @@ class DateFixtures(Fixture):
         self.build_record(self.base_entries(tl))
         errs = self.verrors('text_lock')
         self.assertIn('A4 proof', errs)
+        self.assertIn('must cover exactly', errs)
         self.assertIn('X7', errs)
         # The clean twin on the same day passes both checks.
         tl = self._proof_era_entry(
@@ -305,7 +310,7 @@ class DateFixtures(Fixture):
         self.build_record(self.base_entries(tl))
         errs = self.verrors('text_lock')
         self.assertNotIn('A4 proof', errs)
-        self.assertNotIn('X7', errs)
+        self.assertNotIn('must cover exactly', errs)
 
     def test_d5b_release_dates_derive_from_the_table(self):
         self.assertEqual(E.PROOF_FROM, '2026-11-25')

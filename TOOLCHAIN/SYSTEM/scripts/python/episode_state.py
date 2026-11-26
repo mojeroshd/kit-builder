@@ -147,13 +147,12 @@ declared ``date`` is a data field checked against the seal: a
 declared date more than 24 hours earlier than the first seal is
 refused at record and verify time unless the entry names an
 exceptions-register row recording the backfill
-(``backfill_register``). Where the record lives in a git
-repository, the claimed seal is cross-checked against the commit
-time that introduced it (pickaxe on the seal string); a
-disagreement over 24 hours fails loudly. Where git is
-unavailable, or the seal never entered git history (an
-uncommitted or exported packet), the cross-check is skipped
-silently — the gate also runs on exported packets with no .git.
+(``backfill_register``). The receipt chain itself is checked
+for ORDER (first seals non-decreasing along the stage chain)
+and hash-linkage. Git commit dates are NOT a verdict input
+(v2.11, Class DATE — the C-F5 git cross-check is deleted): a
+packet's verdict is the same in a fresh import, an
+epoch-timestamp clone and a .git-removed export.
 Grandfathering: entries first sealed before the governance
 cutoff (every E1–E8 entry; their seals are date-only, written by
 the pre-governance tooling) keep the practice of their declared
@@ -261,12 +260,46 @@ TTS_JOURNAL_FROM = GOVERNANCE_CUTOFF
 # Text-lock entries dated on or after this date must bind their
 # evidence files (review sheet + claim ledger) by hash.
 EVIDENCE_FROM = '2026-11-23'
+# Library release dates (v2.11, Class DATE): the facts about
+# the library that era derivation keys on, recorded here in the
+# seal tool — each date is the day that version's version-bump /
+# release-record commit landed in this repository's history
+# (2.4: 36ff31d; 2.5: 74e1b06; 2.6: 6627553; 2.7: 2148128;
+# 2.8: 6ce6714; 2.9: 01c29d2; 2.10: a8f0e47). A check's era is
+# the release that INTRODUCED it (its entry in the per-check
+# wiring below), never a hand-typed date beside the check: the
+# hand-typed proofing/X7 date '2026-11-26' sat one day after
+# the v2.9 release that shipped both, and every lock sealed on
+# the release day fell through the gap (harvest-9 item 15).
+# The شورا DECISION cutoffs elsewhere in this file
+# (GOVERNANCE_CUTOFF, LEGACY_CUTOFF, the review cutoffs,
+# EVIDENCE_FROM, NA_FORBIDDEN_FROM) are policy facts, not
+# release dates, and deliberately stay out of this table.
+LIBRARY_RELEASES = {
+    '2.4': '2026-11-24',
+    '2.5': '2026-11-25',
+    '2.6': '2026-11-25',
+    '2.7': '2026-11-25',
+    '2.8': '2026-11-25',
+    '2.9': '2026-11-25',
+    '2.10': '2026-11-25',
+}
+
+
+def release_date(version):
+    """The recorded release date of a library version."""
+    return LIBRARY_RELEASES[version]
+
+
 # Text-lock entries dated on or after this date are machine-
 # proofed at record/verify (v2.9, item 17): the A4 proof
 # (tools/proof_narration.py) runs on the bound narration.
 # Earlier entries verify exactly as before — sealed
 # narrations were never proofed and are not retro-failed.
-PROOF_FROM = '2026-11-26'
+# v2.11 (Class DATE): the proof was introduced in library
+# 2.9, so the cutoff DERIVES from that release's date — a
+# lock sealed on the release day binds the proof.
+PROOF_FROM = release_date('2.9')
 # The cold-review gate applies to scene_sample / full_render
 # entries dated on or after this date (owner decision, 2026-11-22);
 # earlier entries verify exactly as before.
@@ -314,7 +347,16 @@ ATTESTATION_RULES = {
 # or after its adoption date (judged on the entry's own date, like
 # waivers). A rule absent here binds every rules-bound entry.
 RULE_EFFECTIVE_DATES = {('text_lock', 'X6'): '2026-11-22',
-                        ('text_lock', 'X7'): '2026-11-26',
+                        # v2.11 (Class DATE): X7 was introduced
+                        # in library 2.10 (lab F-QUOTE-1); its
+                        # effective date DERIVES from that
+                        # release's date, replacing the hand-typed
+                        # '2026-11-26' that left the release day
+                        # itself unbound (item 15). (2.9 and 2.10
+                        # share a release date; the derivation
+                        # still names the release that shipped
+                        # the rule.)
+                        ('text_lock', 'X7'): release_date('2.10'),
                         # D6-as-attestation binds only entries
                         # dated on or after the stage-rules
                         # checklist's own adoption (2026-11-20):
@@ -647,132 +689,57 @@ def _backfill_errors(stage, entry, record_path=None):
     return []
 
 
-_GIT_SEAL_CACHE = {}
+def _receipt_chain_errors(record):
+    """Receipt-chain order consistency (v2.11, Class DATE).
 
+    This replaces the deleted C-F5 git cross-check. Git commit
+    dates were a verdict input until this batch: a packet
+    imported into a fresh repository (every commit younger
+    than the seals it carries — the history-rewritten shape)
+    failed seals that were honestly made, and an exported
+    packet's verdict depended on the clone it sat in. Git is
+    not a clock the seal answers to. C-F5's question — was
+    this seal backfilled? — is asked of the receipt chain
+    instead: the chain is trusted for ORDER and hash-linkage
+    ONLY (hash-linkage is _chain_errors), never for
+    timestamps as wall-clock truth.
 
-def _git_seal_errors(record, record_path):
-    """Cross-check claimed first seals against git commit times.
-
-    For each distinct full-timestamp seal in the record, a
-    pickaxe search finds the commit that introduced that exact
-    seal string; a commit time disagreeing with the claim by
-    more than 24 hours fails loudly. Skipped silently (returns
-    []) when git is unavailable, the record is not in a work
-    tree, or the seal never entered git history — the gate also
-    runs on exported packets with no .git, and an uncommitted
-    record has no git clock to check against yet.
+    The order check: first seals must be non-decreasing along
+    the stage order among chain-bound entries (entries
+    carrying ``sealed_on``), compared at the granularity the
+    seals carry — a date-only seal compares as its date, a
+    timestamp as its instant. A later stage sealed before an
+    earlier one is a chain the writer could not have produced.
     """
-    if record_path is None:
-        return []
-    # v2.9 (harvest-7 audit-5 C-F5): the path is resolved to
-    # absolute FIRST — the pickaxe pathspec used the path as
-    # given, so the normal relative CLI call double-prefixed
-    # it (git -C <record dir> ... -- <relative path>) and the
-    # search silently found nothing.
-    key = str(Path(record_path).resolve())
-    if key in _GIT_SEAL_CACHE:
-        return list(_GIT_SEAL_CACHE[key])
     errors = []
-    try:
-        base = Path(record_path).resolve().parent
-        top = subprocess.run(
-            ['git', '-C', str(base), 'rev-parse', '--show-toplevel'],
-            capture_output=True, text=True, timeout=30)
-        if top.returncode != 0:
-            _GIT_SEAL_CACHE[key] = []
-            return []
-        # Does the record file have git history, and is the
-        # working copy clean against it? A CLEAN record whose
-        # claimed seal never entered its history is a
-        # fabricated claim; a dirty one is mid-production and
-        # skips, as before.
-        hist = subprocess.run(
-            ['git', '-C', str(base), 'log', '--format=%cI',
-             '--', key],
-            capture_output=True, text=True, timeout=30)
-        has_history = hist.returncode == 0 \
-            and bool(hist.stdout.strip())
-        stat = subprocess.run(
-            ['git', '-C', str(base), 'status', '--porcelain',
-             '--', key],
-            capture_output=True, text=True, timeout=30)
-        clean = stat.returncode == 0 and not stat.stdout.strip()
-        seals = {}
-        stages = record.get('stages', {})
-        if isinstance(stages, dict):
-            for stage, entry in stages.items():
-                if isinstance(entry, dict):
-                    moment, is_ts = _first_seal(entry)
-                    if moment is not None:
-                        # v2.9 (C-F5): date-only seals are
-                        # cross-checked too, at date
-                        # granularity — they used to escape
-                        # governance entirely.
-                        seals.setdefault(entry['sealed_on'],
-                                         (stage, moment, is_ts))
-        for raw, (stage, moment, is_ts) in sorted(seals.items()):
-            found = subprocess.run(
-                ['git', '-C', str(base), 'log', '--format=%cI', '-S', raw,
-                 '--', key],
-                capture_output=True, text=True, timeout=30)
-            if found.returncode != 0:
-                continue
-            if not found.stdout.strip():
-                if has_history and clean:
-                    errors.append(
-                        "stage '" + stage + "' first seal " + raw +
-                        ' never entered the record\'s git history, '
-                        'though the record file is committed and '
-                        'clean — a seal with no history is a claim, '
-                        'not a seal (v2.9, harvest-7 audit-5 C-F5)')
-                continue
-            stamps = []
-            for line in found.stdout.splitlines():
-                try:
-                    stamps.append(datetime.fromisoformat(
-                        line.strip().replace('Z', '+00:00')))
-                except ValueError:
-                    continue
-            if not stamps:
-                continue
-            # The introducing commit is the OLDEST commit whose
-            # diff contains the seal string.
-            introduced = min(stamps)
-            if introduced.tzinfo is None:
-                introduced = introduced.replace(tzinfo=timezone.utc)
-            if not is_ts:
-                # Date-only seal (v2.9, C-F5): compare at date
-                # granularity — more than a day between the
-                # claimed date and the commit that introduced
-                # it is a backdated claim.
-                if abs((introduced.date() - moment.date()).days) > 1:
-                    errors.append(
-                        "stage '" + stage + "' first seal " + raw +
-                        ' disagrees with the record\'s git history: '
-                        'the commit that introduced it is dated ' +
-                        introduced.date().isoformat() + ' — a '
-                        'date-only seal is still a seal, and the '
-                        'ledger is the clock (v2.9, harvest-7 '
-                        'audit-5 C-F5)')
-                continue
-            if abs(introduced - moment) > BACKFILL_TOLERANCE:
+    stages = record.get('stages', {})
+    if not isinstance(stages, dict):
+        return errors
+    prev_stage, prev_moment, prev_ts = None, None, False
+    for stage in STAGES:
+        entry = stages.get(stage)
+        if not isinstance(entry, dict) or 'sealed_on' not in entry:
+            continue
+        moment, is_ts = _first_seal(entry)
+        if moment is None:
+            continue
+        if prev_moment is not None:
+            if prev_ts and is_ts:
+                out_of_order = moment < prev_moment
+            else:
+                out_of_order = moment.date() < prev_moment.date()
+            if out_of_order:
                 errors.append(
-                    "stage '" + stage + "' first seal " + raw +
-                    ' disagrees with the record\'s git history: the '
-                    'commit that introduced it is dated ' +
-                    introduced.isoformat() + ' — the ledger is the '
-                    'clock, and a seal more than 24 hours from its '
-                    'commit time is not a seal (شورا decision, '
-                    '2026-11-24)')
-    except (OSError, subprocess.SubprocessError) as exc:
-        # v2.11 (Class M1, F-07): a subprocess failure mid-check
-        # used to DISCARD every error accumulated so far and
-        # return a clean []. The accumulated errors stand, and
-        # the unfinished check reports INCOMPLETE.
-        errors = errors + [_check_runner().incomplete_marker(
-            'git seal cross-check could not complete: '
-            + str(exc) + ' (v2.11, Class M1, F-07)')]
-    _GIT_SEAL_CACHE[key] = list(errors)
+                    "stage '" + stage + "' breaks the receipt "
+                    'chain order: its first seal '
+                    + str(entry.get('sealed_on')) + ' precedes '
+                    "stage '" + prev_stage + "' first seal "
+                    + str(stages[prev_stage].get('sealed_on'))
+                    + ' — first seals are non-decreasing along '
+                    'the stage chain; the chain is trusted for '
+                    'order and hash-linkage only, never for '
+                    'timestamps (v2.11, Class DATE)')
+        prev_stage, prev_moment, prev_ts = stage, moment, is_ts
     return errors
 
 
@@ -3116,7 +3083,7 @@ def verify_stage(path, stage):
     errors.extend(_all_artifacts_errors(record, base))
     errors.extend(_chain_errors(record))
     errors.extend(_date_errors(record))
-    errors.extend(_git_seal_errors(record, path))
+    errors.extend(_receipt_chain_errors(record))
     errors.extend(_evidence_errors(base, stage, entry))
     if stage == 'text_lock':
         errors.extend(_quote_errors(base, entry))
@@ -3215,7 +3182,7 @@ def verify_previous(path, transition):
         raise ValueError(
             "Stage gate: cannot run " + transition + ' - ' +
             '; '.join(dates))
-    seals = _git_seal_errors(record, path)
+    seals = _receipt_chain_errors(record)
     if seals:
         raise ValueError(
             "Stage gate: cannot run " + transition + ' - ' +
@@ -3302,9 +3269,10 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
         # A record made with an explicit production date claims
         # that date as its seal (midday UTC, so a same-day or
         # next-morning commit stays inside the 24-hour tolerance).
-        # The claim is not trusted on its own: the git cross-check
-        # at verify time compares it against the commit that
-        # introduced it and fails loudly on disagreement.
+        # The claim is policed by the seal discipline itself —
+        # the backfill tolerance against the declared date and
+        # the receipt chain's order at verify time (v2.11,
+        # Class DATE: git commit dates are not a verdict input).
         first_seal = entry_date + 'T12:00:00+00:00'
     else:
         first_seal = datetime.now(timezone.utc).isoformat(
