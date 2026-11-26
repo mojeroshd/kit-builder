@@ -894,6 +894,277 @@ class GateFixtures(unittest.TestCase):
                         "a plate over a manually added face "
                         "must fail")
 
+    # -- F-1b: cross-check false_face adjudications ------------
+    # The F-1 corroboration fix left one residual (§8): a
+    # persistent texture feature OF a registered backing
+    # (E10_03's vault door) corroborates in every probe still,
+    # so corroboration cannot clear it, yet raw enumeration
+    # finds no face on the asset at any scale. The F-1b
+    # adjudication extends the item-9 discipline to cross-
+    # check events: a false_face row naming the shot + the
+    # still-event box (frame space) stands only when the
+    # event maps onto a registered carrier, gate-FIXED
+    # re-detection over the event's raw preimage region on
+    # that carrier finds no face, and the row carries the
+    # viewed-crop receipt (a crop OF THE STILL at the event)
+    # + the standing receipt fields.
+
+    def _b19_plant(self, sid):
+        """The E10_03 shape in miniature: a face visible only
+        on the composited probe stills (pasted into two of
+        them, so it corroborates), over a registered carrier
+        whose raw asset is faceless (white-house). Returns
+        (fc_without_rows, probes, manifest, shotlist); the
+        caller reads the violation's event box from the
+        first run and authors the row, as production would."""
+        from PIL import Image
+        asset = self.copy_asset("white-house.jpg")
+        crop, _cbox = face_crop(POOL / "nixon-address-close.jpg")
+        big = crop.resize((crop.width * 3, crop.height * 3))
+        probes = []
+        for name, frame, dx in (("mid", 60, 0),
+                                ("final", 119, 8)):
+            still = Image.new("RGB", (1920, 1080), (18, 16, 13))
+            still.paste(big, (300 + dx, 200))
+            p = self.tmp / f"{sid}__{name}.png"
+            still.save(p)
+            probes.append((p, frame))
+        cam = {"scaleFrom": 1.0, "scaleTo": 1.0,
+               "txFrom": 0.0, "txTo": 0.0}
+        man = photo_manifest(sid, 120, cam,
+                             {"x": 0.5, "y": 0.5}, [])
+        sl = shotlist(sid, asset.name, 4.0)
+        fc = run_layer(sl, man, self.assets,
+                       probe_stills={sid: probes})
+        return fc, probes, man, sl
+
+    def _cross_row(self, sid, violation, probes, **over):
+        """Author a cross-check false_face row naming the
+        violation's event box, with the gate-fixed
+        re-detection proof and a viewed-crop receipt — the
+        crop is cut from the probe still the event was
+        reported on, at the event box, and hashed."""
+        from PIL import Image
+        face = violation["face"]
+        still = next(p for p, f in probes
+                     if f == violation["frame"])
+        im = Image.open(still).convert("RGB")
+        x0 = max(0, int(face["x"]))
+        y0 = max(0, int(face["y"]))
+        x1 = min(im.width, int(face["x"] + face["w"] + 0.5))
+        y1 = min(im.height, int(face["y"] + face["h"] + 0.5))
+        crop_path = self.tmp / f"{sid}__viewed-crop.png"
+        im.crop((x0, y0, x1, y1)).save(crop_path)
+        row = {"shot_id": sid, "kind": "false_face",
+               "event": [face["x"], face["y"],
+                         face["w"], face["h"]],
+               "note": "a persistent texture feature of the "
+                       "registered backing, not a person",
+               "by": "coordinator", "expires": "2027-01-01",
+               "redetection": {"params_id": "gate-fixed/1",
+                               "outcome": "not_found"},
+               "viewed_crop_sha256":
+                   sha(crop_path.read_bytes())}
+        row.update(over)
+        return row
+
+    @needs_pool
+    def test_b19_cross_check_false_face_stands(self):
+        """F-1b must-build (the E10_03 shape): a persistent
+        corroborated still event on a registered carrier,
+        faceless raw preimage, valid row -> the shot passes
+        WITH the adjudicated entry recorded, never a silent
+        drop."""
+        fc, probes, man, sl = self._b19_plant("T_19")
+        unreg = [v for v in fc["violations"]
+                 if v["rule"] == "unregistered-face"]
+        self.assertTrue(unreg,
+                        "plant check: without a row the "
+                        "corroborated unmatched event must "
+                        "refuse (the F-1 behaviour)")
+        row = self._cross_row("T_19", unreg[0], probes)
+        fc2 = run_layer(sl, man, self.assets,
+                        probe_stills={"T_19": probes},
+                        rows=[row])
+        self.assertEqual(fc2["violations"], [],
+                         "a stood cross-check row converts "
+                         "the violation — the shot must pass: "
+                         + json.dumps(fc2["violations"])[:300])
+        self.assertEqual(fc2["status"], "PASS")
+        adj = [a for a in fc2["adjudicated"]
+               if a.get("kind") == "false_face"
+               and a.get("shape") == "cross_check"]
+        self.assertEqual(len(adj), 1,
+                         "the stood row must be recorded as "
+                         "an adjudicated entry on the shot "
+                         "record (visible forever)")
+        self.assertEqual(adj[0]["redetection"],
+                         {"params_id": "gate-fixed/1",
+                          "outcome": "not_found"})
+        self.assertAlmostEqual(adj[0]["event"]["x"],
+                               row["event"][0], delta=0.01,
+                               msg="the entry records the "
+                                   "row's named event (the "
+                                   "gate's 2-dp box rounding; "
+                                   "the seal traces by IoU)")
+        shot = fc2["shots"][0]
+        self.assertTrue(any(
+            a.get("shape") == "cross_check"
+            for a in shot["adjudicated"]),
+            "the adjudicated entry must ride on the shot "
+            "record itself")
+
+    @needs_pool
+    def test_b19a_cross_row_without_proof_refused(self):
+        """F-1b must-refuse A (gate side): the same event
+        with a row carrying NO re-detection proof, or
+        author-chosen parameters, never stands — the
+        violation remains."""
+        fc, probes, man, sl = self._b19_plant("T_19A")
+        unreg = [v for v in fc["violations"]
+                 if v["rule"] == "unregistered-face"]
+        self.assertTrue(unreg, "plant check")
+        row = self._cross_row("T_19A", unreg[0], probes)
+        del row["redetection"]
+        fc2 = run_layer(sl, man, self.assets,
+                        probe_stills={"T_19A": probes},
+                        rows=[row])
+        self.assertTrue(any(
+            v["rule"] == "unregistered-face"
+            for v in fc2["violations"]),
+            "a row without the gate-fixed re-detection "
+            "proof must not stand")
+        self.assertFalse(any(
+            a.get("shape") == "cross_check"
+            for a in fc2["adjudicated"]))
+        row2 = self._cross_row(
+            "T_19A", unreg[0], probes,
+            redetection={"params_id": "author-chosen/1",
+                         "outcome": "not_found"})
+        fc3 = run_layer(sl, man, self.assets,
+                        probe_stills={"T_19A": probes},
+                        rows=[row2])
+        self.assertTrue(any(
+            v["rule"] == "unregistered-face"
+            for v in fc3["violations"]),
+            "author-chosen re-detection parameters must "
+            "never stand")
+        self.assertFalse(any(
+            a.get("shape") == "cross_check"
+            for a in fc3["adjudicated"]))
+
+    @needs_pool
+    def test_b19b_cross_row_without_carrier_refused(self):
+        """F-1b must-refuse B: an event that maps onto NO
+        registered carrier has no raw preimage, so its row
+        can never stand — the violation remains. (The
+        carrier element's recorded frame box covers only
+        the frame's top-left; the event sits outside it.)"""
+        from PIL import Image
+        asset = self.copy_asset("white-house.jpg")
+        crop, _cbox = face_crop(POOL / "nixon-address-close.jpg")
+        big = crop.resize((crop.width * 2, crop.height * 2))
+        probes = []
+        for name, frame in (("mid", 60), ("final", 119)):
+            still = Image.new("RGB", (1920, 1080), (18, 16, 13))
+            still.paste(big, (1000, 150))
+            p = self.tmp / f"T_19B__{name}.png"
+            still.save(p)
+            probes.append((p, frame))
+        cam = {"scaleFrom": 1.0, "scaleTo": 1.0,
+               "txFrom": 0.0, "txTo": 0.0}
+        els = [{"id": "T_19B:photo", "shot_id": "T_19B",
+                "kind": "photo",
+                "bbox": {"x": 0, "y": 0, "w": 400, "h": 300},
+                "frames": {"from": 0, "to": 119},
+                "plate": False, "camera": cam,
+                "focal": {"x": 0.5, "y": 0.5}}]
+        man = {"env": dict(ENV),
+               "shots": [{"shot_id": "T_19B", "elements": els}]}
+        sl = shotlist("T_19B", asset.name, 4.0)
+        fc = run_layer(sl, man, self.assets,
+                       probe_stills={"T_19B": probes})
+        unreg = [v for v in fc["violations"]
+                 if v["rule"] == "unregistered-face"]
+        self.assertTrue(unreg,
+                        "plant check: the event outside "
+                        "every carrier must refuse without "
+                        "a row")
+        row = self._cross_row("T_19B", unreg[0], probes)
+        fc2 = run_layer(sl, man, self.assets,
+                        probe_stills={"T_19B": probes},
+                        rows=[row])
+        self.assertTrue(any(
+            v["rule"] == "unregistered-face"
+            for v in fc2["violations"]),
+            "an event mapping onto no registered carrier "
+            "has no preimage — its row can never stand")
+        self.assertFalse(any(
+            a.get("shape") == "cross_check"
+            for a in fc2["adjudicated"]))
+
+    @needs_pool
+    def test_b19c_cross_row_preimage_face_refused(self):
+        """F-1b must-refuse C: the event's raw preimage DOES
+        contain a face — a real enumeration miss. Plant
+        (probe-verified): face B pasted on the raw canvas,
+        face A pasted OVER it; enumeration surfaces only A
+        (B is its dedupe/NMS shadow), B's derived position
+        matches nothing (centre distance and the truncation
+        shape both fail against A's derived box), so B's
+        still event is unmatched — but gate-fixed
+        re-detection over B's preimage region finds B, so
+        the row fails and the violation stands."""
+        from PIL import Image
+        f = native_face(POOL / "nixon-address-close.jpg")
+        src = Image.open(
+            POOL / "nixon-address-close.jpg").convert("RGB")
+        face_im = src.crop((int(f["x"]), int(f["y"]),
+                            int(f["x"] + f["w"]),
+                            int(f["y"] + f["h"])))
+        canvas = Image.open(
+            POOL / "white-house.jpg").convert("RGB").resize(
+                (1600, 1200))
+        canvas.paste(face_im.resize((170, 196)), (710, 460))
+        canvas.paste(face_im.resize((240, 276)), (600, 400))
+        asset = self.assets / "shadow.jpg"
+        canvas.save(asset, quality=92)
+        probes = []
+        for name, frame in (("mid", 60), ("final", 119)):
+            still = Image.new("RGB", (1920, 1080), (18, 16, 13))
+            # B's derived position: cover scale 1.2, centre
+            # focal -> (710*1.2, 460*1.2 - 180), size x1.2
+            still.paste(face_im.resize((204, 235)), (852, 372))
+            p = self.tmp / f"T_19C__{name}.png"
+            still.save(p)
+            probes.append((p, frame))
+        cam = {"scaleFrom": 1.0, "scaleTo": 1.0,
+               "txFrom": 0.0, "txTo": 0.0}
+        man = photo_manifest("T_19C", 120, cam,
+                             {"x": 0.5, "y": 0.5}, [])
+        sl = shotlist("T_19C", "shadow.jpg", 4.0)
+        fc = run_layer(sl, man, self.assets,
+                       probe_stills={"T_19C": probes})
+        unreg = [v for v in fc["violations"]
+                 if v["rule"] == "unregistered-face"]
+        self.assertTrue(unreg,
+                        "plant check: B's still event must "
+                        "be unmatched and corroborated: "
+                        + json.dumps(fc["violations"])[:300])
+        row = self._cross_row("T_19C", unreg[0], probes)
+        fc2 = run_layer(sl, man, self.assets,
+                        probe_stills={"T_19C": probes},
+                        rows=[row])
+        self.assertTrue(any(
+            v["rule"] == "unregistered-face"
+            for v in fc2["violations"]),
+            "a face in the event's raw preimage is a real "
+            "enumeration miss — the row must fail and the "
+            "violation stand")
+        self.assertFalse(any(
+            a.get("shape") == "cross_check"
+            for a in fc2["adjudicated"]))
+
 
 class SealFixtures(unittest.TestCase):
     """B-09 / B-17 seal side: item-9 adjudications stand only
@@ -990,6 +1261,78 @@ class SealFixtures(unittest.TestCase):
         self.assertTrue(any("face" in x.lower() for x in errs),
                         "a viewed-crop receipt naming no packet "
                         "file must not stand")
+
+    def _cross_entry_row(self, **over):
+        crop_sha = sha(b"crop-bytes")
+        e = {"shot_id": "T_01", "kind": "false_face",
+             "shape": "cross_check",
+             "rule": "unregistered-face",
+             "event": {"x": 300, "y": 200, "w": 150, "h": 170},
+             "face": {"x": 300, "y": 200, "w": 150, "h": 170,
+                      "score": 0.7},
+             "note": "vault-door texture, not a person",
+             "by": "coordinator", "expires": "2027-01-01",
+             "redetection": {"params_id": "gate-fixed/1",
+                             "outcome": "not_found"},
+             "viewed_crop_sha256": crop_sha}
+        e.update(over)
+        row = {"shot_id": "T_01", "kind": "false_face",
+               "event": [300, 200, 150, 170],
+               "note": e["note"], "by": "coordinator",
+               "expires": "2027-01-01",
+               "redetection": dict(e["redetection"]),
+               "viewed_crop_sha256": crop_sha}
+        if "redetection" in over:
+            row["redetection"] = over["redetection"]
+        if "viewed_crop_sha256" in over:
+            row["viewed_crop_sha256"] = \
+                over["viewed_crop_sha256"]
+        return e, row
+
+    def test_b19s_cross_check_adjudication_accepted(self):
+        """F-1b seal side, must-build: a cross-check
+        false_face entry tracing to a bound row carrying
+        the gate-fixed re-detection proof + a viewed-crop
+        receipt (of the still, in the packet by hash) +
+        standing receipt fields STANDS at seal, with the
+        same rigour as an item-9 row."""
+        if E is None:
+            self.skipTest("episode_state harness unavailable")
+        e, row = self._cross_entry_row()
+        errs = self._record(e, row)
+        self.assertFalse(any("face" in x.lower() for x in errs),
+                         "a valid cross-check adjudication "
+                         "must stand at seal: "
+                         + str(errs)[:300])
+
+    def test_b19s_cross_check_missing_proof_refused(self):
+        """F-1b seal side, must-refuse A: the bound row
+        carries no re-detection proof — the seal refuses
+        it."""
+        if E is None:
+            self.skipTest("episode_state harness unavailable")
+        e, row = self._cross_entry_row()
+        del e["redetection"]
+        del row["redetection"]
+        errs = self._record(e, row)
+        self.assertTrue(any("face" in x.lower() for x in errs),
+                        "no re-detection proof -> the "
+                        "cross-check adjudication must not "
+                        "stand at seal")
+
+    def test_b19s_cross_check_author_params_refused(self):
+        """F-1b seal side: author-chosen re-detection
+        parameters are rejected, exactly as for item-9
+        rows."""
+        if E is None:
+            self.skipTest("episode_state harness unavailable")
+        bad = {"params_id": "author-chosen/1",
+               "outcome": "not_found"}
+        e, row = self._cross_entry_row(redetection=bad)
+        errs = self._record(e, row)
+        self.assertTrue(any("face" in x.lower() for x in errs),
+                        "author-chosen re-detection "
+                        "parameters must be rejected at seal")
 
     def test_b17b_manual_entry_without_bound_row_refused(self):
         if E is None:
