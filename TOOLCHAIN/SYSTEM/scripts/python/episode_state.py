@@ -1861,6 +1861,231 @@ def _face_receipt_errors(entry, base, preflight, adjudicated):
     return errors
 
 
+def _bound_face_rows(base, preflight):
+    """The adjudication rows bound by the preflight record's
+    face_adjudications_sha256: (rows, None) or (None, error).
+    The seal does not trust the record's filenames, only its
+    hashes (the _face_receipt_errors pattern, shared by the
+    Class B verifiers below)."""
+    P = "stage 'scene_sample' D6"
+    want = preflight.get('face_adjudications_sha256')
+    if not isinstance(want, str) or not want:
+        return None, (P + ': the record binds no '
+                      'face_adjudications_sha256 — an unbound '
+                      'override does not stand (v2.11, Class '
+                      'A1, item 3)')
+    path = _find_packet_file_by_hash(base, want)
+    if path is None:
+        return None, (P + ': the adjudications file bound '
+                      'by face_adjudications_sha256 ('
+                      + want[:12] + '…) is not in the packet '
+                      '— an unbound override does not stand '
+                      '(v2.11, Class A1, item 3)')
+    try:
+        rows = json.loads(path.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return None, (P + ': the bound adjudications file '
+                      'at ' + str(path) + ' cannot be read')
+    if isinstance(rows, dict):
+        rows = rows.get('adjudications')
+    if not isinstance(rows, list):
+        return None, (P + ': the bound adjudications file '
+                      'at ' + str(path) + ' is not a list of '
+                      'rows')
+    return rows, None
+
+
+def _receipt_standing_errors(P, label, row, adj, app_date):
+    """The exceptions-register standing checks shared by
+    every face receipt kind (Class A1's pattern): the row
+    names a decider and an unexpired expiry, and the
+    record's copy carries the same decider and expiry — a
+    record may not quietly re-date or re-attribute a
+    receipt."""
+    errors = []
+    by = row.get('by')
+    if not isinstance(by, str) or not by.strip():
+        errors.append(label + ': the adjudication row '
+                      'names no decider (`by`) — an unsigned '
+                      'override does not stand (v2.11, Class '
+                      'A1, item 3)')
+    elif adj.get('by') != by:
+        errors.append(label + ": the record's copy of the "
+                      'receipt names decider '
+                      + repr(adj.get('by')) + ' but the '
+                      'bound row names ' + repr(by)
+                      + ' (v2.11, Class A1, item 3)')
+    expires = _parse_date(row.get('expires'))
+    if expires is None:
+        errors.append(label + ': the adjudication row '
+                      'carries no parseable `expires` — a '
+                      'receipt without an expiry does not '
+                      'stand (v2.11, Class A1, item 3)')
+    elif app_date is not None and expires < app_date:
+        errors.append(label + ': the adjudication row '
+                      'expired ' + str(row.get('expires'))
+                      + ', before this entry\'s applicability '
+                      'date ' + app_date.isoformat() + ' — an '
+                      'expired receipt does not stand '
+                      '(v2.11, Class A1, item 3)')
+    if adj.get('expires') != row.get('expires'):
+        errors.append(label + ": the record's copy of the "
+                      'receipt carries expiry '
+                      + repr(adj.get('expires')) + ' but the '
+                      'bound row carries '
+                      + repr(row.get('expires'))
+                      + ' (v2.11, Class A1, item 3)')
+    return errors
+
+
+def _face_item9_errors(entry, base, preflight, entries):
+    """Whether the item-9 (false-face) adjudications on a
+    Class B record STAND (v2.11, Class B, item 9).
+
+    A false-face row excuses a claimed face (a poster, a
+    statue, a pattern — the E10_24 phantom shape) only with
+    the gate's OWN re-detection proof at the gate-FIXED
+    parameters plus a viewed-crop receipt: the row's
+    redetection must name face_overlap's
+    REDETECTION_PARAMS_ID (author-chosen parameters never
+    stand), its outcome must be recorded and match the
+    record's copy, the viewed crop must be a file in the
+    packet named by hash, and the receipt must stand on the
+    exceptions-register pattern (decider, expiry)."""
+    P = "stage 'scene_sample' D6"
+    rows, err = _bound_face_rows(base, preflight)
+    if err is not None:
+        return [err.replace('an unbound override',
+                            'an unbound item-9 adjudication')]
+    sys.path.insert(0, str(_frozen_tools_dir()))
+    import face_overlap as _fo
+    app_date = _applicability_date(entry) \
+        if isinstance(entry, dict) else date.today()
+    errors = []
+    for adj in entries:
+        label = (P + ': face item-9 adjudication on shot '
+                 + str(adj.get('shot_id')
+                       if isinstance(adj, dict) else '?'))
+        if not isinstance(adj, dict) \
+                or not isinstance(adj.get('face'), dict):
+            errors.append(label + ' carries no face box — '
+                          'an unscoped receipt does not '
+                          'stand (v2.11, Class B, item 9)')
+            continue
+        row = None
+        for cand in rows:
+            if not isinstance(cand, dict) \
+                    or cand.get('kind') != 'false_face' \
+                    or cand.get('shot_id') != adj.get('shot_id'):
+                continue
+            box = cand.get('face')
+            if not (isinstance(box, (list, tuple))
+                    and len(box) == 4):
+                continue
+            want = {'x': float(box[0]), 'y': float(box[1]),
+                    'w': float(box[2]), 'h': float(box[3])}
+            if _fo._iou(adj['face'], want) \
+                    >= _fo.ADJUDICATION_IOU:
+                row = cand
+                break
+        if row is None:
+            errors.append(label + ' traces to no false_face '
+                          'row in the bound adjudications '
+                          'file — an unbound override does '
+                          'not stand (v2.11, Class B, item 9)')
+            continue
+        proof = row.get('redetection')
+        if not isinstance(proof, dict) \
+                or proof.get('params_id') \
+                != _fo.REDETECTION_PARAMS_ID:
+            errors.append(label + ': the adjudication '
+                          'row carries no re-detection proof '
+                          'at the gate-fixed parameters ('
+                          + _fo.REDETECTION_PARAMS_ID + ') — '
+                          'author-chosen parameters never '
+                          'stand (v2.11, Class B, item 9)')
+        elif not isinstance(proof.get('outcome'), str) \
+                or not proof.get('outcome'):
+            errors.append(label + ': the re-detection '
+                          'proof records no outcome (v2.11, '
+                          'Class B, item 9)')
+        elif adj.get('redetection') != proof:
+            errors.append(label + ": the record's copy of "
+                          'the re-detection proof does not '
+                          'match the bound row — a record may '
+                          'not re-attribute a proof (v2.11, '
+                          'Class B, item 9)')
+        crop_sha = row.get('viewed_crop_sha256')
+        if not isinstance(crop_sha, str) or not crop_sha:
+            errors.append(label + ': the adjudication row '
+                          'carries no viewed-crop receipt '
+                          '(v2.11, Class B, item 9)')
+        elif adj.get('viewed_crop_sha256') != crop_sha:
+            errors.append(label + ": the record's copy of "
+                          'the viewed-crop receipt does not '
+                          'match the bound row (v2.11, Class '
+                          'B, item 9)')
+        elif _find_packet_file_by_hash(base, crop_sha) is None:
+            errors.append(label + ': the viewed crop bound '
+                          'by viewed_crop_sha256 ('
+                          + crop_sha[:12] + '…) is not in the '
+                          'packet — the receipt cannot be '
+                          'verified (v2.11, Class B, item 9)')
+        errors.extend(_receipt_standing_errors(
+            P, label, row, adj, app_date))
+    return errors
+
+
+def _face_manual_errors(entry, base, preflight, fc):
+    """Manual face additions recorded on a Class B record
+    must trace to manual_face rows in the bound
+    adjudications file (shot + raw box): detector silence
+    is data, but an addition is a receipt — an untraceable
+    addition does not stand."""
+    P = "stage 'scene_sample' D6"
+    manual = []
+    for shot in fc.get('shots') or []:
+        if not isinstance(shot, dict):
+            continue
+        for face in shot.get('faces') or []:
+            if isinstance(face, dict) \
+                    and face.get('source') == 'manual':
+                manual.append((shot.get('shot_id'),
+                               face.get('raw') or {}))
+    if not manual:
+        return []
+    rows, err = _bound_face_rows(base, preflight)
+    if err is not None:
+        return [P + ': the preflight face_check records '
+                + str(len(manual)) + ' manual face '
+                'addition(s) but ' + err.split(': ', 1)[-1]]
+    errors = []
+    for sid, raw in manual:
+        found = False
+        for row in rows:
+            if not isinstance(row, dict) \
+                    or row.get('kind') != 'manual_face' \
+                    or row.get('shot_id') != sid:
+                continue
+            box = row.get('face')
+            if not (isinstance(box, (list, tuple))
+                    and len(box) == 4):
+                continue
+            if all(abs(float(box[i]) - float(raw.get(k, -1)))
+                   <= 1.0
+                   for i, k in enumerate(('x', 'y', 'w', 'h'))):
+                found = True
+                break
+        if not found:
+            errors.append(
+                P + ': a manual face addition on shot '
+                + str(sid) + ' traces to no manual_face row '
+                'in the bound adjudications file — an '
+                'unrecorded addition does not stand '
+                '(v2.11, Class B)')
+    return errors
+
+
 def _face_content_errors(entry, base, preflight):
     """The face verdict DERIVED from face_check content
     (v2.11, Class A1, item 3). Until this batch the seal read
@@ -1870,7 +2095,13 @@ def _face_content_errors(entry, base, preflight):
     and seal (the PASS-with-recorded-violation shape). The
     derivation: recorded violations FAIL, whatever the layer
     claims; adjudicated depictions stand only as receipts
-    (_face_receipt_errors)."""
+    (_face_receipt_errors). On a Class B record (tool
+    face_overlap/2.11) the derivation extends: a shot state
+    recorded INCOMPLETE refuses (a cannot-run face state
+    never seals as PASS), item-9 adjudications verify
+    against the gate-fixed re-detection proof + viewed-crop
+    receipt (_face_item9_errors), and manual face additions
+    must trace to bound rows (_face_manual_errors)."""
     fc = preflight.get('face_check')
     if not isinstance(fc, dict):
         return []  # a missing section is the era block's BLOCKED
@@ -1887,7 +2118,38 @@ def _face_content_errors(entry, base, preflight):
             'stored layer verdict claims (v2.11, Class A1, '
             'item 3)')
     adjudicated = fc.get('adjudicated')
-    if isinstance(adjudicated, list) and adjudicated:
+    if not isinstance(adjudicated, list):
+        adjudicated = []
+    if fc.get('tool') == 'face_overlap/2.11':
+        for shot in fc.get('shots') or []:
+            if isinstance(shot, dict) \
+                    and shot.get('state') == 'INCOMPLETE':
+                errors.append(
+                    P + ': the preflight face_check records '
+                    'shot ' + str(shot.get('shot_id'))
+                    + ' INCOMPLETE ('
+                    + ', '.join(
+                        str(r.get('reason'))
+                        for r in shot.get(
+                            'incomplete_reasons') or [])
+                    + ') — an incomplete face state refuses '
+                    'the seal (v2.11, Class B; M1 status '
+                    'model)')
+        depiction = [a for a in adjudicated
+                     if not isinstance(a, dict)
+                     or a.get('kind') in (None, 'depiction')]
+        if depiction:
+            errors.extend(_face_receipt_errors(
+                entry, base, preflight, depiction))
+        item9 = [a for a in adjudicated
+                 if isinstance(a, dict)
+                 and a.get('kind') == 'false_face']
+        if item9:
+            errors.extend(_face_item9_errors(
+                entry, base, preflight, item9))
+        errors.extend(_face_manual_errors(
+            entry, base, preflight, fc))
+    elif adjudicated:
         errors.extend(_face_receipt_errors(
             entry, base, preflight, adjudicated))
     return errors

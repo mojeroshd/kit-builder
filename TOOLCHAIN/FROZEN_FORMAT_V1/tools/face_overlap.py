@@ -1,57 +1,130 @@
 #!/usr/bin/env python3
-"""face_overlap.py — the face-overlap gate (v2.10, item B).
+"""face_overlap.py — the face gate (v2.11, Class B rebuild).
 
-No text plate / statement / card placed on a photo backing
-may cover a human face. The placer measures "emptiness"; a
-face — especially a grainy black-and-white one — can measure
-empty, and until v2.10 no gate knew what a face was. The
-catch that proved it: E9_32, a statement plate across the
-lower half of Nixon's face, found by the Gemini API QC
-stills pass after every gate had passed (owner ruling
-2026-11-25: E9 ships as-is; the CLASS dies here).
+No text plate / statement / card placed over a photographic
+backing may cover a human face. The v2.10 gate detected on
+the COMPOSITE key still and measured coverage against the
+detected box at one probe frame; the OQ-12 evidence pack
+measured that basis as broken: a frosted band over both eyes
+at 8.27% of the box passes it (the area row cannot express
+an eye rule), planted coverage dilutes on the detected box
+(20% true reads 13.6–18.2%, so the 15% limit really trips
+at ~20–30%), marginal faces fail SILENT (occlusion pushes
+them under the score line and the gate reports no face at
+all), and on E9_32 the composite detector returns a box
+truncated by the very plate being judged (height −25…−38%,
+score 0.52–0.61 vs 0.90 on the raw backing).
 
-Detector: YuNet (OpenCV Zoo, face_detection_yunet_2023mar,
-Apache-2.0), vendored at ../assets/ — it runs locally and
-offline, and it detects the grainy B&W faces the Haar
-cascades miss entirely (probe record in the v2.10 fix-round
-notes: Haar found nothing on E9_32; YuNet finds the face at
-0.64). The check runs at stills/preflight time over the
-actual placed frames (the probe key stills), in
-still_preflight.py's face_overlap layer.
+The rebuilt gate (values: OQ-12 RULING, decided by شورا from
+the evidence pack BEFORE this build — never back-fitted):
 
-Rules:
-  * A SUBJECT face is a detection at score >= 0.5 whose box
-    is at least 5% of the frame width (smaller detections
-    are crowd texture, out of scope for this gate).
-  * A subject face is VIOLATED when the UNION of the shot's
-    occluder boxes (plates, and plate-carrying text/credit
-    elements, at the probe frame) covers >= 15% of its box.
-    One plate edge clipping a loose detector box is not the
-    defect class; a plate across a face is (E9_32: ~34%).
-  * Depictions on objects — coin portraits, statues,
-    engravings, the presidential seal — are NOT hard fails:
-    a detection covered by a recorded adjudication row
-    (episode-level JSON, hash-bound into the preflight
-    record) is reported as adjudicated, never silently
-    passed. Photographic human faces have no adjudication
-    path: the row must declare kind "depiction".
+  * ENUMERATION runs ONLY on the raw backing asset, at
+    multiple scales (native, 0.5×, 0.25×, an on-screen-scale
+    tiled pass when the shot magnifies its raw, 2× for small
+    natives), unioned and deduped. Frame-side detection is
+    never the enumerator. A face is a raw detection at
+    score >= 0.5; scores in [0.3, 0.5) are a REVIEW BAND —
+    recorded, never silently dropped; scores in [0.5, 0.7)
+    are faces carrying a REVIEW flag (marginal — landmark
+    accuracy there is unproven). Zero faces is an explicit
+    logged state. Manual additions are recorded rows.
+  * GEOMETRY is DERIVED from the transform chain starting
+    from the raw backing (ERRATA E-3) — cover-fit × focal ×
+    the baked-spring camera for photos/maps, crop → view ×
+    the spring cam/zoom for documents — as a general 2D
+    affine map per frame; the derived box is the tightest
+    axis-aligned box around the mapped raw box (no
+    composite-detector slack enters the area denominator).
+  * A face is PROTECTED iff its derived on-screen width
+    reaches >= 2% of frame width (the maximum over the
+    shot, per frame along the camera path). Faces at
+    1.5–2% are GLANCE records: logged, not protected.
+  * LANDMARK rule: covering EITHER EYE is a violation at
+    any area. Each eye is a disk of radius 10% of the
+    derived face width; occluders are dilated by the shot's
+    transform-error bound before the test. Landmark
+    validity fails closed: an unreliable eye landmark
+    (profile geometry) falls back to the EYE BAND (the
+    strip at 0.34–0.37 of the derived box height); only
+    when neither can be evaluated is the face INCOMPLETE.
+  * AREA rule: the UNION of all occluders covering >= 15%
+    of the derived true box is a violation. When the frame
+    edge crops a face, the denominator is the VISIBLE
+    portion; the floor still reads the full derived width;
+    the frame crop itself is not occlusion.
+  * Every backing asset is enumerated, including faces
+    printed inside document scans. No raw backing (or a
+    backing on which floor-sized faces cannot be resolved)
+    is INCOMPLETE — never a pass, never "no face".
+  * Depictions on objects (coin portraits, statues,
+    engravings) take the recorded adjudication path, as
+    before. A FALSE FACE (poster, statue, pattern) is
+    excused only by an item-9 adjudication carrying the
+    gate's own re-detection at the gate-FIXED parameters
+    plus a viewed-crop receipt — never an author-written
+    pass row.
   * Fail closed: when cv2 or the model is unavailable the
     check raises FaceCheckUnavailable — a gate that cannot
-    run must never report a pass (the v2.9 proof-dictionary
-    precedent).
+    run must never report a pass.
 """
 import json
+import math
 import sys
 from pathlib import Path
 
-TOOL_ID = "face_overlap/2.10"
+TOOL_ID = "face_overlap/2.11"
 MODEL_NAME = "face_detection_yunet_2023mar.onnx"
 MODEL_PATH = (Path(__file__).resolve().parent.parent
               / "assets" / MODEL_NAME)
-SCORE_THRESHOLD = 0.5
-SUBJECT_MIN_WIDTH_FRAC = 0.05
-COVERAGE_LIMIT = 0.15
+
+# --- the OQ-12 ratified values (inputs, not tunables) ------
+SCORE_THRESHOLD = 0.5        # a face, on the raw backing
+REVIEW_BAND_MIN = 0.3        # [0.3, 0.5): recorded, not faces
+MARGINAL_REVIEW_MAX = 0.7    # [0.5, 0.7): faces, REVIEW flag
+FACE_FLOOR_FRAC = 0.02       # protected at >= 2% of frame width
+GLANCE_FLOOR_FRAC = 0.015    # 1.5–2%: glance records
+COVERAGE_LIMIT = 0.15        # area rule, on the derived true box
+EYE_DISK_RADIUS_FRAC = 0.10  # of the derived face width
+# The shot's transform-error bound (evidence pack §4: the
+# derived centre lands within 3–24 px of the measured one on
+# the clean shipped shot) — occluders are dilated by this
+# before the landmark test, so derivation slack cannot flip
+# a verdict. Stated at 1920 frame width, scaled linearly.
+TRANSFORM_ERROR_BOUND_PX = 24.0
+TRANSFORM_ERROR_REF_WIDTH = 1920.0
+# Eye-band fallback strip (pack §3: frontal eyes sit at
+# 0.34–0.37 of box height).
+EYE_BAND_FRac = (0.34, 0.37)
+# Landmark reliability: frontal faces measure inter-eye
+# distance 0.45–0.47 of box width; the shipped profile
+# measures 0.136 with its landmarks clustered on one side.
+# Below this fraction the landmarks are treated as
+# unreliable and the eye band decides (measured, pack §3 +
+# the batch-6 landmark probe).
+EYE_RELIABILITY_MIN_INTEREYE_FRAC = 0.25
+EYE_PLAUSIBLE_HEIGHT = (0.15, 0.55)
+# The pack's raw-side supplement: native faces are detected
+# down to ~11 px wide on shipped crowd photos. A shot whose
+# floor-equivalent native width falls below this cannot
+# certify "no face" when nothing is resolved.
+NATIVE_DETECT_MIN_PX = 11.0
 ADJUDICATION_IOU = 0.3
+
+# The gate-FIXED re-detection parameter set (item 9): an
+# adjudication's re-detection proof stands only when it
+# names exactly this set — the gate's own enumeration
+# parameters on the raw backing at native resolution.
+REDETECTION_PARAMS_ID = "gate-fixed/1"
+REDETECTION_PARAMS = {
+    "params_id": REDETECTION_PARAMS_ID,
+    "detector": "yunet-2023mar",
+    "score_threshold": SCORE_THRESHOLD,
+    "nms_threshold": 0.3,
+    "top_k": 5000,
+    "input": "raw-backing-native",
+}
+
+ENUMERATION_SCORE_FLOOR = REVIEW_BAND_MIN  # detector creation
 
 
 class FaceCheckUnavailable(Exception):
@@ -59,11 +132,20 @@ class FaceCheckUnavailable(Exception):
     caller must fail closed, never treat this as a pass."""
 
 
-_detector = None
+class FaceDataError(Exception):
+    """A named validation error in the gate's input data
+    (e.g. a malformed occluder row). The caller reports it
+    as a validation failure — never a traceback, never a
+    pass."""
 
 
-def _get_detector(width, height):
-    global _detector
+# --- detector ------------------------------------------------
+
+_detectors = {}
+
+
+def _get_detector(width, height, score_threshold):
+    key = score_threshold
     try:
         import cv2
     except ImportError as exc:
@@ -75,52 +157,384 @@ def _get_detector(width, height):
             f"the YuNet model is missing from the toolchain "
             f"assets ({MODEL_PATH}) — the face check cannot "
             f"run")
-    if _detector is None:
+    det = _detectors.get(key)
+    if det is None:
         try:
-            _detector = cv2.FaceDetectorYN.create(
+            det = cv2.FaceDetectorYN.create(
                 str(MODEL_PATH), "", (width, height),
-                score_threshold=SCORE_THRESHOLD,
+                score_threshold=score_threshold,
                 nms_threshold=0.3, top_k=5000)
         except Exception as exc:  # cv2.error on a bad model
             raise FaceCheckUnavailable(
                 f"the YuNet model failed to load: {exc}"
             ) from exc
-    _detector.setInputSize((width, height))
-    return _detector
+        _detectors[key] = det
+    det.setInputSize((width, height))
+    return det
 
 
-def detect_faces(image_path):
-    """All detections at score >= SCORE_THRESHOLD, as
-    [{x, y, w, h, score}] in image pixels."""
+def _read_image(image_path):
     try:
         import cv2
     except ImportError as exc:
         raise FaceCheckUnavailable(
             "opencv (cv2) is not importable — the face check "
-            "cannot run; install opencv-python-headless") from exc
+            "cannot run") from exc
     img = cv2.imread(str(image_path))
     if img is None:
         raise FaceCheckUnavailable(
-            f"cannot read still {image_path} for face "
+            f"cannot read image {image_path} for face "
             f"detection")
+    return img
+
+
+def _detect_on_image(img, score_threshold):
+    """All detections at the given threshold on an in-memory
+    image: [{x, y, w, h, score, landmarks}] in image pixels.
+    Landmarks are YuNet's five points (right eye, left eye,
+    nose, right mouth, left mouth)."""
     h, w = img.shape[:2]
-    det = _get_detector(w, h)
+    det = _get_detector(w, h, score_threshold)
     _, faces = det.detect(img)
     out = []
     if faces is not None:
         for row in faces:
+            lm = [(float(row[4 + 2 * i]), float(row[5 + 2 * i]))
+                  for i in range(5)]
             out.append({
                 "x": float(row[0]), "y": float(row[1]),
                 "w": float(row[2]), "h": float(row[3]),
-                "score": float(row[14]),
+                "score": float(row[14]), "landmarks": lm,
             })
     return out
 
 
+def detect_faces(image_path):
+    """All detections at score >= SCORE_THRESHOLD on one
+    image, as [{x, y, w, h, score, landmarks}] in image
+    pixels. (The composite cross-check and the seal's
+    matcher consume this; enumeration is enumerate_backing.)
+    """
+    img = _read_image(image_path)
+    return _detect_on_image(img, SCORE_THRESHOLD)
+
+
+# --- classification ------------------------------------------
+
+def _iou(a, b):
+    ax0, ay0 = a["x"], a["y"]
+    ax1, ay1 = ax0 + a["w"], ay0 + a["h"]
+    bx0, by0 = b["x"], b["y"]
+    bx1, by1 = bx0 + b["w"], by0 + b["h"]
+    ix = max(0.0, min(ax1, bx1) - max(ax0, bx0))
+    iy = max(0.0, min(ay1, by1) - max(ay0, by0))
+    inter = ix * iy
+    if inter <= 0:
+        return 0.0
+    union = a["w"] * a["h"] + b["w"] * b["h"] - inter
+    return inter / union if union > 0 else 0.0
+
+
+def eye_path(face):
+    """How this face's eyes may be judged: 'landmarks' when
+    the YuNet eye landmarks are geometrically reliable,
+    'band' when they are not (profile geometry, missing or
+    implausible points — the eye-band strip decides), and
+    'none' when neither can be evaluated (a degenerate box).
+    Reliability is measured, not assumed: frontal faces
+    carry inter-eye distance ~0.45 of box width with eyes at
+    0.34–0.37 of box height; the shipped profile carries
+    0.136 with clustered, lower landmarks."""
+    w, h = face.get("w") or 0, face.get("h") or 0
+    if w <= 0 or h <= 0:
+        return "none"
+    lm = face.get("landmarks")
+    if not lm or len(lm) < 2:
+        return "band"
+    (rx, ry), (lx, ly) = lm[0], lm[1]
+    for ex, ey in ((rx, ry), (lx, ly)):
+        if not (math.isfinite(ex) and math.isfinite(ey)):
+            return "band"
+        if not (face["x"] <= ex <= face["x"] + w):
+            return "band"
+        rel_y = (ey - face["y"]) / h
+        if not (EYE_PLAUSIBLE_HEIGHT[0] <= rel_y
+                <= EYE_PLAUSIBLE_HEIGHT[1]):
+            return "band"
+    ied = abs(lx - rx) / w
+    return ("landmarks" if ied
+            >= EYE_RELIABILITY_MIN_INTEREYE_FRAC else "band")
+
+
+def classify_detections(dets):
+    """Classify scored raw detections (any scale, already
+    mapped to raw coordinates): dedupe by IoU >= 0.3 keeping
+    the highest score, then split into faces (>= 0.5, with
+    the marginal REVIEW flag and the eye path) and the
+    review band ([0.3, 0.5) — recorded, never faces, never
+    silently dropped). Pure function of the detections."""
+    ordered = sorted(dets, key=lambda d: -d["score"])
+    kept = []
+    for d in ordered:
+        if any(_iou(d, k) >= ADJUDICATION_IOU for k in kept):
+            continue
+        kept.append(d)
+    faces, review_band = [], []
+    for d in kept:
+        if d["score"] >= SCORE_THRESHOLD:
+            face = dict(d)
+            face["review"] = d["score"] < MARGINAL_REVIEW_MAX
+            face["eye_path"] = eye_path(face)
+            face["source"] = "detector"
+            faces.append(face)
+        elif d["score"] >= REVIEW_BAND_MIN:
+            review_band.append(dict(d))
+    return {"faces": faces, "review_band": review_band}
+
+
+# --- multi-scale enumeration ---------------------------------
+
+def _scaled(img, factor):
+    import cv2
+    h, w = img.shape[:2]
+    return cv2.resize(img, (max(1, round(w * factor)),
+                            max(1, round(h * factor))))
+
+
+def _remap(dets, factor, off_x=0.0, off_y=0.0):
+    out = []
+    for d in dets:
+        nd = {"x": d["x"] / factor + off_x,
+              "y": d["y"] / factor + off_y,
+              "w": d["w"] / factor, "h": d["h"] / factor,
+              "score": d["score"],
+              "landmarks": [(x / factor + off_x,
+                             y / factor + off_y)
+                            for (x, y) in d["landmarks"]]}
+        out.append(nd)
+    return out
+
+
+def enumerate_backing(image_path, max_magnification=1.0):
+    """Enumerate faces on the RAW backing asset, at multiple
+    scales, unioned: native; 0.5× and 0.25× downscales (the
+    measured profile dead band dies here — the planted
+    profile invisible at native and in native tiles is found
+    at 0.552/0.651 by the downscale passes); an on-screen-
+    scale tiled pass when the shot magnifies its raw (every
+    face also evaluated at its effective on-screen scale);
+    2× for small natives. Returns {faces, review_band,
+    passes} with every face's raw box, score, landmarks,
+    REVIEW flag and eye path. Raises FaceCheckUnavailable
+    when the detector cannot run."""
+    img = _read_image(image_path)
+    h, w = img.shape[:2]
+    dets, passes = [], []
+
+    def run(name, image, factor, off=(0.0, 0.0)):
+        found = _detect_on_image(image, ENUMERATION_SCORE_FLOOR)
+        passes.append({"pass": name, "detections": len(found)})
+        dets.extend(_remap(found, factor, off[0], off[1]))
+
+    run("native", img, 1.0)
+    run("downscale-0.5", _scaled(img, 0.5), 0.5)
+    run("downscale-0.25", _scaled(img, 0.25), 0.25)
+    if max_magnification > 1.05:
+        import cv2
+        big = _scaled(img, max_magnification)
+        bh, bw = big.shape[:2]
+        tile_w, tile_h = 1920, 1080
+        step_x, step_y = 1440, 810  # 25% overlap
+        count = 0
+        ty = 0
+        while True:
+            tx = 0
+            while True:
+                tile = big[ty:ty + tile_h, tx:tx + tile_w]
+                if tile.size:
+                    found = _detect_on_image(
+                        tile, ENUMERATION_SCORE_FLOOR)
+                    count += len(found)
+                    dets.extend(_remap(
+                        found, max_magnification,
+                        tx / max_magnification,
+                        ty / max_magnification))
+                if tx + tile_w >= bw:
+                    break
+                tx += step_x
+            if ty + tile_h >= bh:
+                break
+            ty += step_y
+        passes.append({"pass": "onscreen-tiles",
+                       "detections": count})
+    if w < 960:
+        run("upscale-2x", _scaled(img, 2.0), 2.0)
+    out = classify_detections(dets)
+    out["passes"] = passes
+    return out
+
+
+# --- transform chains (E-3: derived, never asserted) ---------
+# A chain maps raw asset pixels to frame pixels per frame as
+# an affine map (ax, ay, bx, by): screen = (ax*qx + bx,
+# ay*qy + by). The formulas mirror the renderer exactly
+# (templates.tsx PhotoBg / DocPage + camera.mjs's baked
+# spring); the batch-6 B-16 fixture proves the agreement
+# against the real rendered E9 stills.
+
+_SPRING_OMEGA = 6.0
+_SPRING_RAW_END = 1 - (1 + _SPRING_OMEGA) * math.exp(-_SPRING_OMEGA)
+
+
+def spring_progress(u):
+    """camera.mjs springProgress: the normalized critically
+    damped step response, 0 at u=0 and exactly 1 at u=1."""
+    c = min(1.0, max(0.0, u))
+    return (1 - (1 + _SPRING_OMEGA * c)
+            * math.exp(-_SPRING_OMEGA * c)) / _SPRING_RAW_END
+
+
+def _lerp(a, b, p):
+    return a + (b - a) * p
+
+
+class _Chain:
+    def __init__(self, kind, params, at_fn, max_scale):
+        self.kind = kind
+        self.params = params
+        self._at_fn = at_fn
+        self._max_scale = max_scale
+
+    def at(self, frame, frames_total, duration_s, fps):
+        return self._at_fn(frame, frames_total, duration_s, fps)
+
+    def max_scale(self):
+        return self._max_scale
+
+
+def photo_chain(iw, ih, focal, camera, width, height):
+    """The PhotoBg / MapShot chain: cover-fit with
+    object-position = focal, then translate(tx%, 0)
+    scale(s) about the frame centre, s/tx spring-lerped
+    over the shot's duration."""
+    cs = max(width / iw, height / ih)
+    fx, fy = (focal or {}).get("x", 0.5), (focal or {}).get("y", 0.5)
+    off_x = (width - iw * cs) * fx
+    off_y = (height - ih * cs) * fy
+    cam = camera or {"scaleFrom": 1.0, "scaleTo": 1.0,
+                     "txFrom": 0.0, "txTo": 0.0}
+
+    def at(frame, frames_total, duration_s, fps):
+        u = (frame / fps) / duration_s if duration_s > 0 else 1.0
+        p = spring_progress(u)
+        s = _lerp(cam["scaleFrom"], cam["scaleTo"], p)
+        tx = _lerp(cam["txFrom"], cam["txTo"], p) / 100 * width
+        a = cs * s
+        bx = width / 2 + tx + s * (off_x - width / 2)
+        by = height / 2 + s * (off_y - height / 2)
+        return (a, a, bx, by)
+
+    return _Chain("photo",
+                  {"cover_scale": cs, "focal": [fx, fy],
+                   "camera": dict(cam)},
+                  at, cs * max(cam["scaleFrom"], cam["scaleTo"]))
+
+
+def backdrop_chain(iw, ih, width, height):
+    """The QuoteCard backdrop chain: cover-fit, static (no
+    camera — the backdrop is atmosphere, not evidence)."""
+    cs = max(width / iw, height / ih)
+    off_x = (width - iw * cs) * 0.5
+    off_y = (height - ih * cs) * 0.5
+
+    def at(frame, frames_total, duration_s, fps):
+        return (cs, cs, off_x, off_y)
+
+    return _Chain("backdrop", {"cover_scale": cs}, at, cs)
+
+
+def doc_chain(pw, ph, doc_el, width, height):
+    """The DocPage chain: the recorded crop exactly fills
+    the doc view (objectFit fill — the axes scale
+    independently), then the camera P_screen = C(t) +
+    z(t)·(P − O) about the doc view's centre O, with z/C
+    spring-lerped over [0, land_s] (cam record), or the
+    legacy zoom (z: 1→zoom.z, C: O→zoom centre), or the
+    plain 1+0.05p drift when neither is recorded."""
+    db = doc_el["bbox"]
+    crop = doc_el.get("crop") or {"x0": 0.0, "y0": 0.0,
+                                  "x1": 1.0, "y1": 1.0}
+    kx = db["w"] / ((crop["x1"] - crop["x0"]) * pw)
+    ky = db["h"] / ((crop["y1"] - crop["y0"]) * ph)
+    mx = db["x"] - crop["x0"] * pw * kx
+    my = db["y"] - crop["y0"] * ph * ky
+    ox, oy = db["x"] + db["w"] / 2, db["y"] + db["h"] / 2
+    cam = doc_el.get("cam")
+    zoom = doc_el.get("zoom")
+    if cam:
+        land_s = cam.get("land_s")
+        z_max = max(cam["from"]["z"], cam["to"]["z"])
+    elif zoom:
+        land_s = zoom.get("land_s")
+        z_max = max(1.0, zoom["z"])
+    else:
+        land_s, z_max = None, 1.05
+
+    def at(frame, frames_total, duration_s, fps):
+        t = frame / fps
+        if cam or zoom:
+            win = land_s if land_s else duration_s
+            p = spring_progress(t / win) if win > 0 else 1.0
+            if cam:
+                z = _lerp(cam["from"]["z"], cam["to"]["z"], p)
+                cx = _lerp(cam["from"]["cx"], cam["to"]["cx"], p)
+                cy = _lerp(cam["from"]["cy"], cam["to"]["cy"], p)
+            else:
+                z = _lerp(1.0, zoom["z"], p)
+                cx = _lerp(ox, zoom["cx"], p)
+                cy = _lerp(oy, zoom["cy"], p)
+        else:
+            p = spring_progress(t / duration_s) \
+                if duration_s > 0 else 1.0
+            z, cx, cy = 1 + 0.05 * p, ox, oy
+        # screen = C + z*(base(q) - O), base(q) = (kx*qx+mx,
+        # ky*qy+my)
+        return (z * kx, z * ky,
+                cx + z * (mx - ox), cy + z * (my - oy))
+
+    return _Chain("doc",
+                  {"view_scale": [kx, ky],
+                   "crop": dict(crop),
+                   "cam": cam, "zoom": zoom},
+                  at, kx * z_max)
+
+
+def _map_box(chain_at, box):
+    """The tightest axis-aligned box around the affine-mapped
+    raw box (its four corners mapped)."""
+    ax, ay, bx, by = chain_at
+    xs, ys = [], []
+    for qx in (box["x"], box["x"] + box["w"]):
+        for qy in (box["y"], box["y"] + box["h"]):
+            xs.append(ax * qx + bx)
+            ys.append(ay * qy + by)
+    return {"x": min(xs), "y": min(ys),
+            "w": max(xs) - min(xs), "h": max(ys) - min(ys)}
+
+
+def _map_point(chain_at, pt):
+    ax, ay, bx, by = chain_at
+    return (ax * pt[0] + bx, ay * pt[1] + by)
+
+
+# --- coverage -------------------------------------------------
+
 def union_coverage(face, occluders):
     """The fraction of the face box covered by the UNION of
     the occluder boxes ([x, y, w, h] each), exact by
-    coordinate compression."""
+    coordinate compression. (Unchanged from v2.10 — the
+    exact-union primitive the area rule consumes, now fed
+    the derived visible box instead of a detected box.)"""
     fx0, fy0 = face["x"], face["y"]
     fx1, fy1 = fx0 + face["w"], fy0 + face["h"]
     if fx1 <= fx0 or fy1 <= fy0:
@@ -149,19 +563,24 @@ def union_coverage(face, occluders):
     return covered / ((fx1 - fx0) * (fy1 - fy0))
 
 
-def _iou(a, b):
-    ax0, ay0 = a["x"], a["y"]
-    ax1, ay1 = ax0 + a["w"], ay0 + a["h"]
-    bx0, by0 = b["x"], b["y"]
-    bx1, by1 = bx0 + b["w"], by0 + b["h"]
-    ix = max(0.0, min(ax1, bx1) - max(ax0, bx0))
-    iy = max(0.0, min(ay1, by1) - max(ay0, by0))
-    inter = ix * iy
-    if inter <= 0:
-        return 0.0
-    union = a["w"] * a["h"] + b["w"] * b["h"] - inter
-    return inter / union if union > 0 else 0.0
+def _dilate(rect, d):
+    x, y, w, h = rect
+    return (x - d, y - d, w + 2 * d, h + 2 * d)
 
+
+def _disk_hits_rect(cx, cy, r, rect):
+    x, y, w, h = rect
+    nx = min(max(cx, x), x + w)
+    ny = min(max(cy, y), y + h)
+    return (cx - nx) ** 2 + (cy - ny) ** 2 <= r * r
+
+
+def _rects_overlap(a, b):
+    return (a[0] < b[0] + b[2] and a[0] + a[2] > b[0]
+            and a[1] < b[1] + b[3] and a[1] + a[3] > b[1])
+
+
+# --- adjudications ---------------------------------------------
 
 def adjudication_for(rows, shot_id, face):
     """The adjudication row covering this detection, or None.
@@ -188,69 +607,449 @@ def adjudication_for(rows, shot_id, face):
     return None
 
 
-def check_frame(image_path, frame_width, occluders,
-                shot_id=None, adjudications=None):
-    """Check one placed frame. Returns
-    {faces: [...subject faces with coverage...],
-     violations: [...], adjudicated: [...]}.
-    Raises FaceCheckUnavailable when the detector cannot
-    run — fail closed."""
-    faces = detect_faces(image_path)
-    results, violations, adjudicated = [], [], []
-    for face in faces:
-        if face["w"] < SUBJECT_MIN_WIDTH_FRAC * frame_width:
-            continue  # crowd texture, out of scope
-        cov = union_coverage(face, occluders)
-        entry = {"face": face, "coverage": round(cov, 4)}
-        results.append(entry)
-        if cov >= COVERAGE_LIMIT:
-            row = adjudication_for(adjudications, shot_id,
-                                   face)
-            if row is not None:
-                # v2.11 (Class A1, item 3): the adjudicated
-                # entry carries the receipt's decider and
-                # expiry from the row, so the seal can verify
-                # the receipt STANDS (named decider, scope,
-                # unexpired) instead of trusting the copy.
-                adjudicated.append({**entry,
-                                    "note": row.get("note"),
-                                    "by": row.get("by"),
-                                    "expires": row.get("expires")})
+def redetection_outcome(image_path, claimed_box):
+    """The gate's own re-detection at the gate-FIXED
+    parameters (REDETECTION_PARAMS) on the raw backing:
+    'found' when a detection at the fixed threshold overlaps
+    the claimed box, else 'not_found'. An item-9 adjudication
+    stands only on a 'not_found' outcome it did not choose
+    the parameters for."""
+    dets = detect_faces(image_path)
+    for d in dets:
+        if _iou(d, claimed_box) >= ADJUDICATION_IOU:
+            return "found"
+    return "not_found"
+
+
+# --- input validation -------------------------------------------
+
+def _validate_occluder(raw, idx):
+    """One occluder row -> a normalized record, or a named
+    FaceDataError. A malformed row is a validation error,
+    never a traceback (brief row 6)."""
+    label = f"occluder {idx}"
+    if not isinstance(raw, dict):
+        raise FaceDataError(
+            f"{label}: an occluder row must be an object "
+            f"carrying a bbox, got {type(raw).__name__}")
+    bbox = raw.get("bbox")
+    if isinstance(bbox, dict):
+        vals = [bbox.get(k) for k in ("x", "y", "w", "h")]
+    elif isinstance(bbox, (list, tuple)):
+        vals = list(bbox)
+    else:
+        vals = []
+    if len(vals) != 4 or any(
+            not isinstance(v, (int, float))
+            or not math.isfinite(v) for v in vals):
+        raise FaceDataError(
+            f"{label}: the occluder bbox must be 4 finite "
+            f"numbers [x, y, w, h], got {bbox!r}")
+    frames = raw.get("frames") or {}
+    return {"id": raw.get("id", label),
+            "bbox": [float(v) for v in vals],
+            "from": int(frames.get("from", 0)),
+            "to": int(frames.get("to", 0)),
+            "space": raw.get("space", "frame"),
+            "chain": raw.get("chain")}
+
+
+# --- the shot gate -----------------------------------------------
+
+def check_shot(spec):
+    """Evaluate one shot on the raw-backing basis.
+
+    spec: {shot_id, frames, duration_s, fps, env {width,
+    height}, carriers: [{asset, chain, kind, bbox, frames}],
+    occluders: [{bbox, frames, space, chain}], manual_faces:
+    [{carrier, face, row}], adjudications: [rows],
+    key_still: (path, frame) | None}
+
+    Returns the shot's record: state (PASS / FAIL /
+    INCOMPLETE / NO_FACES / NO_CARRIER), faces with their
+    derivation, violations (each naming the rule that
+    fired), adjudicated entries, review-band and glance
+    records, and incomplete reasons."""
+    sid = spec["shot_id"]
+    env = spec["env"]
+    width, height = env["width"], env["height"]
+    frames_total = int(spec["frames"])
+    duration_s = float(spec.get("duration_s") or 0)
+    fps = spec.get("fps") or 30
+    occluders = [_validate_occluder(o, i) for i, o in
+                 enumerate(spec.get("occluders") or [])]
+    carriers = spec.get("carriers") or []
+    rows = spec.get("adjudications") or []
+    bound = TRANSFORM_ERROR_BOUND_PX * width \
+        / TRANSFORM_ERROR_REF_WIDTH
+    result = {"shot_id": sid, "state": "NO_CARRIER",
+              "faces": [], "violations": [], "adjudicated": [],
+              "review_band": [], "glance": [],
+              "incomplete_reasons": []}
+    if not carriers:
+        return result
+
+    # Layered carriers occlude each other: a carrier element
+    # drawn over the one being checked is an occluder with
+    # its recorded frame-space box.
+    def occluders_for(carrier_idx, frame):
+        active = []
+        for occ in occluders:
+            if not (occ["from"] <= frame <= occ["to"]):
+                continue
+            if occ["space"] == "doc-camera":
+                if occ["chain"] is None:
+                    raise FaceDataError(
+                        f"occluder {occ['id']}: doc-camera "
+                        f"space without the doc chain to "
+                        f"derive through")
+                at = occ["chain"].at(frame, frames_total,
+                                     duration_s, fps)
+                b = _map_box(at, {"x": occ["bbox"][0],
+                                  "y": occ["bbox"][1],
+                                  "w": occ["bbox"][2],
+                                  "h": occ["bbox"][3]})
+                active.append((b["x"], b["y"], b["w"], b["h"]))
             else:
-                violations.append(entry)
-    return {"faces": results, "violations": violations,
-            "adjudicated": adjudicated}
+                active.append(tuple(occ["bbox"]))
+        for j, other in enumerate(carriers):
+            if j == carrier_idx or not other.get("bbox"):
+                continue
+            fr = other.get("frames") or {}
+            if fr.get("from", 0) <= frame <= fr.get("to", 0):
+                b = other["bbox"]
+                active.append((b["x"], b["y"], b["w"], b["h"]))
+        return active
+
+    any_faces = False
+    face_chains = []  # (raw face, chain) for the cross-check
+    for ci, carrier in enumerate(carriers):
+        asset = carrier["asset"]
+        chain = carrier["chain"]
+        # Item-9 adjudications are adjudicated FIRST, against
+        # their claimed box, by the gate's own re-detection
+        # at the gate-FIXED parameters on this carrier's raw
+        # backing: a row stands only when re-detection finds
+        # no face at the claimed box. A stood row then
+        # excuses an enumerated face at that box (it was a
+        # poster / statue / pattern, not a person).
+        stood_ff = []
+        for row in rows:
+            if row.get("kind") != "false_face":
+                continue
+            box = row.get("face")
+            if not (isinstance(box, (list, tuple))
+                    and len(box) == 4):
+                continue
+            proof = row.get("redetection") or {}
+            if proof.get("params_id") != REDETECTION_PARAMS_ID:
+                continue  # author-chosen parameters never stand
+            claimed = {"x": float(box[0]), "y": float(box[1]),
+                       "w": float(box[2]), "h": float(box[3])}
+            if redetection_outcome(asset, claimed) \
+                    == "not_found":
+                stood_ff.append((row, claimed))
+        enum = enumerate_backing(asset, chain.max_scale())
+        for rb in enum["review_band"]:
+            result["review_band"].append(
+                {"carrier": ci, "raw": _raw_out(rb)})
+        faces = list(enum["faces"])
+        for mf in spec.get("manual_faces") or []:
+            if mf.get("carrier", 0) != ci:
+                continue
+            box = mf["face"]
+            faces.append({"x": float(box[0]), "y": float(box[1]),
+                          "w": float(box[2]), "h": float(box[3]),
+                          "score": None, "landmarks": None,
+                          "review": False, "eye_path": "band",
+                          "source": "manual",
+                          "row": mf.get("row")})
+        if not faces:
+            # Resolution limit: floor-sized faces below the
+            # measured native detectability floor cannot be
+            # certified absent on this backing at this
+            # magnification — fail closed (ruling §2).
+            floor_native = FACE_FLOOR_FRAC * width \
+                / max(chain.max_scale(), 1e-9)
+            if floor_native < NATIVE_DETECT_MIN_PX:
+                result["incomplete_reasons"].append(
+                    {"reason": "resolution_limited",
+                     "carrier": ci,
+                     "floor_native_px": round(floor_native, 2)})
+            continue
+        any_faces = True
+        for face in faces:
+            face_chains.append((face, chain))
+            rec = _evaluate_face(
+                face, ci, carrier, chain, spec, occluders_for,
+                bound, width, height, frames_total, duration_s,
+                fps)
+            # adjudication paths, on the RAW box
+            dep = adjudication_for(rows, sid, face)
+            ff_row = None
+            for row, claimed in stood_ff:
+                if _iou(face, claimed) >= ADJUDICATION_IOU:
+                    ff_row = row
+                    break
+            if ff_row is not None \
+                    and face["source"] == "detector":
+                rec["violations"] = []
+                result["adjudicated"].append({
+                    "shot_id": sid, "kind": "false_face",
+                    "face": _raw_out(face),
+                    "coverage": rec.get("max_coverage"),
+                    "note": ff_row.get("note"),
+                    "by": ff_row.get("by"),
+                    "expires": ff_row.get("expires"),
+                    "redetection": {
+                        "params_id": REDETECTION_PARAMS_ID,
+                        "outcome": "not_found"},
+                    "viewed_crop_sha256":
+                        ff_row.get("viewed_crop_sha256")})
+                result["faces"].append(rec)
+                continue
+            if dep is not None and rec["violations"]:
+                for v in rec["violations"]:
+                    result["adjudicated"].append({
+                        "shot_id": sid, "kind": "depiction",
+                        "face": _raw_out(face),
+                        "coverage": v.get("coverage"),
+                        "rule": v["rule"],
+                        "note": dep.get("note"),
+                        "by": dep.get("by"),
+                        "expires": dep.get("expires")})
+                rec["violations"] = []
+            result["faces"].append(rec)
+            for v in rec["violations"]:
+                result["violations"].append(
+                    {"shot_id": sid, **v})
+            if rec.get("glance"):
+                result["glance"].append(
+                    {"shot_id": sid, **rec["glance"]})
+            if rec.get("incomplete"):
+                result["incomplete_reasons"].append(
+                    {"reason": rec["incomplete"], "carrier": ci,
+                     "face": _raw_out(face)})
+
+    # composite cross-check (addendum-sol #6): a face on the
+    # key still that matches NO derived face fails the build.
+    # The still-side detector is noisy in a measured way
+    # (evidence pack §4): on composites it returns the same
+    # face in overlapping duplicate boxes and truncates the
+    # box height by 25-38% (top edge roughly preserved).
+    # Detections are therefore clustered first (overlap >=
+    # 40% of the smaller box = one event, represented by
+    # its highest-score box), and an event matches a derived
+    # face by centre distance OR by the truncation shape:
+    # top edge within the transform bound, horizontal
+    # overlap >= 50% of the event width, bottom inside the
+    # derived box (dilated by the bound).
+    ks = spec.get("key_still")
+    if ks:
+        still_path, ks_frame = ks
+        dets = detect_faces(still_path)
+        from PIL import Image
+        with Image.open(still_path) as im:
+            sw, sh = im.size
+        sx, sy = sw / width, sh / height
+        events = []
+        for d in sorted(dets, key=lambda d: -d["score"]):
+            if d["w"] < FACE_FLOOR_FRAC * sw:
+                continue
+            box = {"x": d["x"] / sx, "y": d["y"] / sy,
+                   "w": d["w"] / sx, "h": d["h"] / sy,
+                   "score": d["score"]}
+            dup = False
+            for ev in events:
+                ix = max(0.0, min(ev["x"] + ev["w"],
+                                  box["x"] + box["w"])
+                         - max(ev["x"], box["x"]))
+                iy = max(0.0, min(ev["y"] + ev["h"],
+                                  box["y"] + box["h"])
+                         - max(ev["y"], box["y"]))
+                if ix * iy >= 0.40 * min(ev["w"] * ev["h"],
+                                         box["w"] * box["h"]):
+                    dup = True
+                    break
+            if not dup:
+                events.append(box)
+        for d in events:
+            dcx = d["x"] + d["w"] / 2
+            dcy = d["y"] + d["h"] / 2
+            matched = False
+            for raw_face, chain in face_chains:
+                at = chain.at(ks_frame, frames_total,
+                              duration_s, fps)
+                at_box = _map_box(at, raw_face)
+                ccx = at_box["x"] + at_box["w"] / 2
+                ccy = at_box["y"] + at_box["h"] / 2
+                if ((dcx - ccx) ** 2 + (dcy - ccy) ** 2) ** 0.5 \
+                        <= bound + 0.25 * d["w"]:
+                    matched = True
+                    break
+                hov = max(0.0,
+                          min(at_box["x"] + at_box["w"],
+                              d["x"] + d["w"])
+                          - max(at_box["x"], d["x"]))
+                if abs(d["y"] - at_box["y"]) <= bound \
+                        and hov >= 0.5 * d["w"] \
+                        and d["y"] + d["h"] \
+                        <= at_box["y"] + at_box["h"] + bound:
+                    matched = True
+                    break
+            if not matched:
+                result["violations"].append({
+                    "shot_id": sid, "rule": "unregistered-face",
+                    "frame": ks_frame,
+                    "face": d,
+                    "detail": "a face on the composited still "
+                              "matches no face derived from a "
+                              "registered backing asset"})
+
+    if result["violations"]:
+        result["state"] = "FAIL"
+    elif result["incomplete_reasons"]:
+        result["state"] = "INCOMPLETE"
+    elif not any_faces and not result["faces"]:
+        result["state"] = "NO_FACES"
+    else:
+        result["state"] = "PASS"
+    return result
+
+
+def _raw_out(face):
+    return {"x": round(face["x"], 2), "y": round(face["y"], 2),
+            "w": round(face["w"], 2), "h": round(face["h"], 2),
+            "score": (round(face["score"], 4)
+                      if face.get("score") is not None else None)}
+
+
+def _evaluate_face(face, ci, carrier, chain, spec,
+                   occluders_for, bound, width, height,
+                   frames_total, duration_s, fps):
+    """Per-frame derivation + verdicts for one enumerated
+    face. The worst frame decides."""
+    rec = {"carrier": ci, "source": face["source"],
+           "raw": _raw_out(face),
+           "review": bool(face.get("review")),
+           "eye_path": face.get("eye_path") or eye_path(face),
+           "derivation": {"chain": chain.kind,
+                          **{k: v for k, v in chain.params.items()
+                             if k in ("cover_scale", "focal",
+                                      "view_scale", "crop")}},
+           "protected": False, "violations": [],
+           "derived_at": {}}
+    if "cover_scale" in chain.params:
+        rec["derivation"]["cover_scale"] = \
+            chain.params["cover_scale"]
+    max_w, max_frame = 0.0, None
+    worst_area, worst_area_frame = 0.0, None
+    eye_hit = None
+    derived_at = {}
+    for frame in range(frames_total):
+        at = chain.at(frame, frames_total, duration_s, fps)
+        box = _map_box(at, face)
+        if frame in (0, frames_total - 1) or frame % 30 == 0:
+            derived_at[str(frame)] = {
+                k: round(v, 2) for k, v in box.items()}
+        if box["w"] > max_w:
+            max_w, max_frame = box["w"], frame
+        if not rec["protected"] and box["w"] \
+                >= FACE_FLOOR_FRAC * width:
+            rec["protected"] = True
+    rec["max_width_px"] = round(max_w, 2)
+    rec["max_width_frac"] = round(max_w / width, 5)
+    rec["max_width_frame"] = max_frame
+    if not rec["protected"]:
+        if max_w >= GLANCE_FLOOR_FRAC * width:
+            rec["glance"] = {"max_width_px": rec["max_width_px"],
+                             "max_width_frac":
+                                 rec["max_width_frac"]}
+        return rec
+    if rec["eye_path"] == "none":
+        rec["incomplete"] = "landmarks_unmeasurable"
+        return rec
+    for frame in range(frames_total):
+        at = chain.at(frame, frames_total, duration_s, fps)
+        box = _map_box(at, face)
+        vis = {"x": max(box["x"], 0.0), "y": max(box["y"], 0.0),
+               "w": min(box["x"] + box["w"], width)
+               - max(box["x"], 0.0),
+               "h": min(box["y"] + box["h"], height)
+               - max(box["y"], 0.0)}
+        if vis["w"] <= 0 or vis["h"] <= 0:
+            continue  # fully off-frame: nothing can cover it
+        occ = occluders_for(ci, frame)
+        if not occ:
+            continue
+        cov = union_coverage(vis, occ)
+        if cov > worst_area:
+            worst_area, worst_area_frame = cov, frame
+        if eye_hit is None:
+            if rec["eye_path"] == "landmarks":
+                r = EYE_DISK_RADIUS_FRAC * box["w"]
+                for lm_idx in (0, 1):
+                    pt = _map_point(at,
+                                    face["landmarks"][lm_idx])
+                    if any(_disk_hits_rect(pt[0], pt[1], r,
+                                           _dilate(o, bound))
+                           for o in occ):
+                        eye_hit = {"frame": frame,
+                                   "eye": lm_idx}
+                        break
+            else:  # eye-band fallback
+                strip = (box["x"],
+                         box["y"] + EYE_BAND_FRac[0] * box["h"],
+                         box["w"],
+                         (EYE_BAND_FRac[1] - EYE_BAND_FRac[0])
+                         * box["h"])
+                if any(_rects_overlap(strip, _dilate(o, bound))
+                       for o in occ):
+                    eye_hit = {"frame": frame, "eye": "band"}
+    rec["max_coverage"] = round(worst_area, 4)
+    if eye_hit is not None:
+        rec["violations"].append(
+            {"rule": "landmark-eye", "frame": eye_hit["frame"],
+             "eye": eye_hit["eye"],
+             "face": _raw_out(face),
+             "detail": "an occluder covers an eye (disk / "
+                       "eye-band test, occluders dilated by "
+                       "the transform-error bound)"})
+    if worst_area >= COVERAGE_LIMIT:
+        rec["violations"].append(
+            {"rule": "area", "frame": worst_area_frame,
+             "coverage": round(worst_area, 4),
+             "face": _raw_out(face),
+             "detail": "the union of occluders covers "
+                       ">= 15% of the derived true box "
+                       "(visible portion when frame-cropped)"})
+    rec["derived_at"] = derived_at
+    return rec
 
 
 def main(argv):
     import argparse
     ap = argparse.ArgumentParser(
-        description="Face-overlap check for one placed "
-                    "frame (the still_preflight layer calls "
-                    "check_frame directly; this CLI is the "
-                    "standalone probe).")
-    ap.add_argument("still")
-    ap.add_argument("--occluders", required=True,
-                    help="JSON file: [[x, y, w, h], ...] in "
-                         "still pixels")
-    ap.add_argument("--shot-id")
-    ap.add_argument("--adjudications",
-                    help="JSON file: adjudication rows")
+        description="Face gate probe: enumerate faces on one "
+                    "raw backing asset (the still_preflight "
+                    "layer runs the full shot gate).")
+    ap.add_argument("asset")
+    ap.add_argument("--magnification", type=float, default=1.0)
     a = ap.parse_args(argv)
-    occluders = json.loads(Path(a.occluders).read_text())
-    rows = (json.loads(Path(a.adjudications).read_text())
-            if a.adjudications else None)
-    from PIL import Image
-    with Image.open(a.still) as im:
-        width = im.size[0]
     try:
-        out = check_frame(a.still, width, occluders,
-                          shot_id=a.shot_id, adjudications=rows)
+        out = enumerate_backing(a.asset, a.magnification)
     except FaceCheckUnavailable as exc:
         print(f"FACE CHECK UNAVAILABLE: {exc}")
-        return 2
-    print(json.dumps(out, indent=1))
-    return 3 if out["violations"] else 0
+        return 3
+    print(json.dumps(
+        {"faces": [{**_raw_out(f),
+                    "review": f["review"],
+                    "eye_path": f["eye_path"]}
+                   for f in out["faces"]],
+         "review_band": [_raw_out(d)
+                         for d in out["review_band"]],
+         "passes": out["passes"]}, indent=1))
+    return 0
 
 
 if __name__ == "__main__":

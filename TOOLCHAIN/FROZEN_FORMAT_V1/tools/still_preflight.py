@@ -49,11 +49,13 @@ still of every shot into the record:
       manifest_540p_sha256,   <- v2.10 (D3): the layout also
                 ran at 960x540; feasibility is resolution-
                 dependent and samples render at 540p
-      face_check: {...}       <- v2.10 (item B): the face-
-                overlap layer's section (tools/
-                face_overlap.py); layers.face_overlap carries
-                its verdict, face_adjudications_sha256 binds
-                the episode's depiction adjudications
+      face_check: {...}       <- v2.11 (Class B): the face
+                gate's section (tools/face_overlap.py) —
+                faces enumerated on the raw backings, judged
+                on derived geometry; layers.face_overlap
+                carries its verdict, face_adjudications_
+                sha256 binds the episode's face adjudications
+                (depiction / false_face / manual_face rows)
       probes: [{shot_id, key_still, key_still_sha256,
                 frame_in_shot}]   <- the shot's LAST frame:
                 the held end state the key still shows, and
@@ -218,6 +220,206 @@ def stills_provenance(stills_dir: Path) -> dict:
 def run(cmd):
     return subprocess.run([str(c) for c in cmd],
                           capture_output=True, text=True)
+
+
+CARRIER_KINDS = ("photo", "doc", "map", "backdrop")
+OCCLUDER_KINDS = ("plate", "band", "matte", "map", "credit")
+
+
+def run_face_layer(shotlist, manifest_doc, assets_dir,
+                   key_stills, adjudication_rows, env, fps):
+    """The face layer (v2.11, Class B): every shot's faces
+    are enumerated on the RAW backing asset and judged on
+    geometry derived from the transform chain — never on
+    the composited still (the still is only cross-checked
+    for unregistered faces). Returns the face_check record
+    section, carrying its derived `status` in the shared
+    runner vocabulary. Raises fo.FaceDataError on malformed
+    input rows (a named validation error)."""
+    width = env.get("width") or 1920
+    height = env.get("height") or 1080
+    man_by_shot = {s["shot_id"]: s
+                   for s in manifest_doc.get("shots", [])}
+    face_check = {
+        "tool": fo.TOOL_ID,
+        "detector": "yunet-2023mar",
+        "model_sha256": (sha256_bytes(fo.MODEL_PATH.read_bytes())
+                         if fo.MODEL_PATH.is_file() else None),
+        "basis": {
+            "floor_frac": fo.FACE_FLOOR_FRAC,
+            "glance_frac": fo.GLANCE_FLOOR_FRAC,
+            "coverage_limit": fo.COVERAGE_LIMIT,
+            "score_threshold": fo.SCORE_THRESHOLD,
+            "review_band": [fo.REVIEW_BAND_MIN,
+                            fo.SCORE_THRESHOLD],
+            "marginal_review_max": fo.MARGINAL_REVIEW_MAX,
+            "eye_disk_radius_frac": fo.EYE_DISK_RADIUS_FRAC,
+            "transform_error_bound_px":
+                fo.TRANSFORM_ERROR_BOUND_PX,
+        },
+        "shots": [],
+        "shots_checked": 0,
+        "subject_faces": 0,
+        "adjudicated": [],
+        "violations": [],
+        "review_faces": [],
+        "glance_faces": [],
+        "status": "PASS",
+    }
+    for shot in shotlist["shots"]:
+        sid = shot["shot_id"]
+        mshot = man_by_shot.get(sid) or {}
+        els = mshot.get("elements", [])
+        el_by_id = {el.get("id"): el for el in els}
+        shot_asset = (shot.get("asset") or {}).get("file")
+        # --- carriers + chains
+        carriers, chains_by_elid, missing = [], {}, []
+        for el in els:
+            kind = el.get("kind")
+            if kind not in CARRIER_KINDS:
+                continue
+            if kind == "backdrop":
+                file = el.get("file") or (
+                    el.get("asset") or {}).get("file")
+            else:
+                file = shot_asset
+            path = Path(assets_dir) / file if file else None
+            if path is None or not path.is_file():
+                missing.append(file)
+                continue
+            from PIL import Image
+            with Image.open(path) as im:
+                iw, ih = im.size
+            if kind == "doc":
+                chain = fo.doc_chain(iw, ih, el, width, height)
+            elif kind == "backdrop":
+                chain = fo.backdrop_chain(iw, ih, width, height)
+            else:
+                chain = fo.photo_chain(iw, ih, el.get("focal"),
+                                       el.get("camera"),
+                                       width, height)
+            chains_by_elid[el.get("id")] = chain
+            carriers.append({"asset": str(path), "chain": chain,
+                             "kind": kind, "bbox": el.get("bbox"),
+                             "frames": el.get("frames") or {}})
+        if missing:
+            face_check["shots"].append({
+                "shot_id": sid, "state": "INCOMPLETE",
+                "faces": [], "violations": [],
+                "adjudicated": [], "review_band": [],
+                "glance": [],
+                "incomplete_reasons": [
+                    {"reason": "no_raw_backing",
+                     "asset": missing[0]}]})
+            continue
+        if not carriers:
+            if shot_asset:
+                face_check["shots"].append({
+                    "shot_id": sid, "state": "INCOMPLETE",
+                    "faces": [], "violations": [],
+                    "adjudicated": [], "review_band": [],
+                    "glance": [],
+                    "incomplete_reasons": [
+                        {"reason": "asset_without_carrier",
+                         "asset": shot_asset}]})
+            else:
+                face_check["shots"].append({
+                    "shot_id": sid, "state": "NO_CARRIER",
+                    "faces": [], "violations": [],
+                    "adjudicated": [], "review_band": [],
+                    "glance": [], "incomplete_reasons": []})
+            continue
+        # --- occluders: the Batch 5 registration graph when
+        # present, unioned with the element records (same
+        # kind->role mapping), deduped by element id. A
+        # carrier element never occludes itself.
+        carrier_elids = {el.get("id") for el in els
+                         if el.get("kind") in CARRIER_KINDS}
+        occ_by_id = {}
+
+        def add_occ(oid, bbox, frames, space, chain):
+            if oid in carrier_elids:
+                return
+            occ_by_id[oid or f"occ-{len(occ_by_id)}"] = {
+                "id": oid, "bbox": bbox, "frames": frames,
+                "space": space, "chain": chain}
+
+        doc_chain = next((c["chain"] for c in carriers
+                          if c["kind"] == "doc"), None)
+        for rec in mshot.get("registration") or []:
+            if not (rec.get("role") == "occluder"
+                    or rec.get("plate")):
+                continue
+            chain = None
+            if rec.get("space") == "doc-camera":
+                via = el_by_id.get(rec.get("via")) or {}
+                chain = chains_by_elid.get(via.get("id")) \
+                    or doc_chain
+            add_occ(rec.get("id"), rec.get("bbox"),
+                    rec.get("frames") or {},
+                    rec.get("space", "frame"), chain)
+        for el in els:
+            kind = el.get("kind")
+            if kind in OCCLUDER_KINDS or (
+                    kind == "text" and el.get("plate")):
+                space = "frame"
+                chain = None
+                if kind == "band":
+                    space = "doc-camera"
+                    chain = doc_chain
+                add_occ(el.get("id"), el.get("bbox"),
+                        el.get("frames") or {}, space, chain)
+        frames_total = max(
+            [int((c["frames"].get("to") or 0)) + 1
+             for c in carriers]
+            + [int(round((shot.get("duration_s") or 0) * fps))])
+        manual = [{"carrier": 0, "face": r["face"], "row": r}
+                  for r in adjudication_rows
+                  if r.get("kind") == "manual_face"
+                  and r.get("shot_id") == sid
+                  and isinstance(r.get("face"), (list, tuple))
+                  and len(r["face"]) == 4]
+        spec = {"shot_id": sid, "frames": frames_total,
+                "duration_s": shot.get("duration_s") or 0,
+                "fps": fps,
+                "env": {"width": width, "height": height},
+                "carriers": carriers,
+                "occluders": list(occ_by_id.values()),
+                "manual_faces": manual,
+                "adjudications": adjudication_rows,
+                "key_still": key_stills.get(sid)}
+        try:
+            out = fo.check_shot(spec)
+        except fo.FaceCheckUnavailable as exc:
+            out = {"shot_id": sid, "state": "INCOMPLETE",
+                   "faces": [], "violations": [],
+                   "adjudicated": [], "review_band": [],
+                   "glance": [],
+                   "incomplete_reasons": [
+                       {"reason": "detector_unavailable",
+                        "detail": str(exc)}]}
+        face_check["shots"].append(out)
+        face_check["shots_checked"] += 1
+        face_check["subject_faces"] += sum(
+            1 for f in out["faces"] if f.get("protected"))
+        face_check["violations"].extend(out["violations"])
+        face_check["adjudicated"].extend(out["adjudicated"])
+        for f in out["faces"]:
+            if f.get("review"):
+                face_check["review_faces"].append(
+                    {"shot_id": sid, "kind": "marginal",
+                     "face": f["raw"]})
+        for rb in out["review_band"]:
+            face_check["review_faces"].append(
+                {"shot_id": sid, "kind": "review_band",
+                 "face": rb["raw"]})
+        face_check["glance_faces"].extend(out["glance"])
+    if face_check["violations"]:
+        face_check["status"] = "FAIL"
+    elif any(s["state"] == "INCOMPLETE"
+             for s in face_check["shots"]):
+        face_check["status"] = "INCOMPLETE"
+    return face_check
 
 
 def main() -> int:
@@ -681,115 +883,57 @@ def main() -> int:
               f"({len(band_fit)} banded shot(s), edge strips "
               f"content-checked in the pack)")
 
-    # --- face-overlap layer (v2.10, item B): no plate may
-    # cover a photographic human face. The placer measures
-    # emptiness and a grainy B&W face can measure empty —
-    # E9_32 shipped a statement plate across the lower half
-    # of Nixon's face and only the external QC pass caught
-    # it. This layer runs the YuNet detector (tools/
-    # face_overlap.py, vendored model) over the key still of
-    # every photo-backed shot and measures the UNION of the
-    # shot's plate boxes against each subject face.
-    # Depictions on objects take the recorded adjudication
-    # path; a detector that cannot run fails the preflight —
-    # a gate that cannot run never reports a pass.
-    face_rows, face_adjudications_sha = [], None
-    if a.face_adjudications:
-        face_raw = Path(a.face_adjudications).read_bytes()
-        face_adjudications_sha = sha256_bytes(face_raw)
-        face_rows = json.loads(face_raw)
-        if isinstance(face_rows, dict):
-            face_rows = face_rows.get("adjudications") or []
-    face_check = {
-        "tool": fo.TOOL_ID,
-        "detector": "yunet-2023mar",
-        "model_sha256": (sha256_bytes(fo.MODEL_PATH.read_bytes())
-                         if fo.MODEL_PATH.is_file() else None),
-        "score_threshold": fo.SCORE_THRESHOLD,
-        "coverage_limit": fo.COVERAGE_LIMIT,
-        "shots_checked": 0,
-        "subject_faces": 0,
-        "adjudicated": [],
-        "violations": [],
-    }
-    probe_by_shot = {p["shot_id"]: p for p in probes}
-    man_by_shot = {s["shot_id"]: s
-                   for s in manifest_doc["shots"]}
-    for shot in shotlist["shots"]:
-        sid = shot["shot_id"]
-        mshot = man_by_shot.get(sid) or {}
-        els = mshot.get("elements", [])
-        if not any(el.get("kind") == "photo" for el in els):
-            continue
-        probe = probe_by_shot[sid]
-        still = bsp.key_still(by_shot[sid])
-        frame = probe["frame_in_shot"]
-        from PIL import Image
-        with Image.open(still) as im:
-            still_w, still_h = im.size
-        sx = still_w / (env.get("width") or 1920)
-        sy = still_h / (env.get("height") or 1080)
-        occluders = []
-        for el in els:
-            fr = el.get("frames") or {}
-            if not (fr.get("from", 0) <= frame
-                    <= fr.get("to", 0)):
-                continue
-            if el.get("kind") == "plate" or (
-                    el.get("kind") in ("text", "credit")
-                    and el.get("plate")):
-                b = el["bbox"]
-                occluders.append([b["x"] * sx, b["y"] * sy,
-                                  b["w"] * sx, b["h"] * sy])
-        try:
-            out = fo.check_frame(still, still_w, occluders,
-                                 shot_id=sid,
-                                 adjudications=face_rows)
-        except fo.FaceCheckUnavailable as exc:
-            print(f"PREFLIGHT FAIL at face-overlap: {exc} — "
-                  f"the face check cannot run, so the "
-                  f"preflight cannot pass (fail closed, "
-                  f"v2.10 item B)")
-            print("no preflight record written — the full "
-                  "render must not start")
-            return 1
-        face_check["shots_checked"] += 1
-        face_check["subject_faces"] += len(out["faces"])
-        for entry in out["adjudicated"]:
-            # v2.11 (Class A1, item 3): the record's copy of
-            # the receipt carries the face box (its scope),
-            # the decider and the expiry, so the seal can
-            # trace the entry to the bound adjudication row
-            # and verify the receipt stands.
-            face_check["adjudicated"].append(
-                {"shot_id": sid,
-                 "face": entry["face"],
-                 "coverage": entry["coverage"],
-                 "note": entry.get("note"),
-                 "by": entry.get("by"),
-                 "expires": entry.get("expires")})
-        for entry in out["violations"]:
-            face_check["violations"].append(
-                {"shot_id": sid,
-                 "coverage": entry["coverage"],
-                 "face": entry["face"]})
-    if face_check["violations"]:
-        print("PREFLIGHT FAIL at face-overlap:")
-        for v in face_check["violations"]:
-            print(f"  - {v['shot_id']}: plates cover "
-                  f"{v['coverage']:.0%} of a photographic "
-                  f"face (limit {fo.COVERAGE_LIMIT:.0%}) — "
-                  f"move the text or pick another frame; "
-                  f"photographic faces are a hard exclusion "
-                  f"(v2.10, item B)")
+    # --- face-overlap layer (v2.11, Class B): faces are
+    # enumerated on the RAW backing assets and judged on
+    # geometry derived from the transform chain (tools/
+    # face_overlap.py, run_face_layer above). The composited
+    # key still is only cross-checked for faces no registered
+    # asset carries. A detector that cannot run makes the
+    # layer INCOMPLETE (exit 3, the M1 vocabulary) — a gate
+    # that cannot run never reports a pass.
+    key_stills = {}
+    for p_ in probes:
+        key_stills[p_["shot_id"]] = (
+            bsp.key_still(by_shot[p_["shot_id"]]),
+            p_["frame_in_shot"])
+    try:
+        face_check = run_face_layer(
+            shotlist, manifest_doc, Path(a.assets_dir),
+            key_stills, face_rows, env, a.fps)
+    except fo.FaceDataError as exc:
+        print(f"PREFLIGHT FAIL at face-overlap: {exc} — a "
+              f"named validation error in the face layer's "
+              f"input data (v2.11, Class B)")
         print("no preflight record written — the full render "
               "must not start")
         return 1
+    if face_check["status"] == "FAIL":
+        print("PREFLIGHT FAIL at face-overlap:")
+        for v in face_check["violations"]:
+            print(f"  - {v['shot_id']}: rule {v['rule']} at "
+                  f"frame {v.get('frame')} — "
+                  f"{v.get('detail', '')} (v2.11, Class B; "
+                  f"OQ-12 ruling)")
+        print("no preflight record written — the full render "
+              "must not start")
+        return 1
+    if face_check["status"] == "INCOMPLETE":
+        print("PREFLIGHT INCOMPLETE at face-overlap:")
+        for s in face_check["shots"]:
+            for r in s.get("incomplete_reasons", []):
+                print(f"  - {s['shot_id']}: {r['reason']} "
+                      f"(v2.11, Class B — the face state "
+                      f"cannot be certified, never a pass)")
+        print("no preflight record written — the full render "
+              "must not start")
+        return cr.EXIT_INCOMPLETE
     print(f"preflight: face-overlap PASS "
-          f"({face_check['shots_checked']} photo shot(s), "
-          f"{face_check['subject_faces']} subject face(s), "
-          f"{len(face_check['adjudicated'])} adjudicated "
-          f"depiction(s))")
+          f"({face_check['shots_checked']} backed shot(s), "
+          f"{face_check['subject_faces']} protected face(s), "
+          f"{len(face_check['adjudicated'])} adjudicated, "
+          f"{len(face_check['review_faces'])} review "
+          f"record(s), {len(face_check['glance_faces'])} "
+          f"glance record(s))")
 
     # H3 receipt (v2.7, شورا trust-model decision 2026-11-25):
     # bind what actually ran — the executed gate files' hashes,
