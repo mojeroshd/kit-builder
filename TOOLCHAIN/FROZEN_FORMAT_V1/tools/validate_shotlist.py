@@ -634,6 +634,15 @@ def check_contract_aspect(v, sid: str, tpl: str, props: dict,
                         real = im.size[0] / im.size[1]
                 except Exception:
                     real = None
+                    # v2.11 (Class M1, F-35): the declared-vs-
+                    # real aspect comparison could not run —
+                    # INCOMPLETE, not a silent skip.
+                    v.add_incomplete(
+                        f"{sid}: docAspect could not be "
+                        f"compared against the asset's real "
+                        f"aspect — the asset file "
+                        f"{entry.get('file', '')!r} could not "
+                        f"be opened (v2.11, Class M1, F-35)")
             if real is not None \
                     and abs(aspect - real) > max(0.01, 0.015 * real):
                 v.add(f"{sid}: props.docAspect {aspect:.3f} does "
@@ -655,6 +664,15 @@ def check_contract_aspect(v, sid: str, tpl: str, props: dict,
             aspect = None  # unmeasurable here — nothing recorded
             # to check against; the focal/face audits keep their
             # own fail-closed read of the same file
+            # v2.11 (Class M1, F-35): that other read does not
+            # rescue THIS check — the contract-aspect envelope
+            # did not run for this shot, and the run says so.
+            v.add_incomplete(
+                f"{sid}: contract aspect could not be "
+                f"measured — the asset file "
+                f"{entry.get('file', '')!r} could not be "
+                f"opened, so the envelope check did not run "
+                f"(v2.11, Class M1, F-35)")
     if aspect is not None and not (amin <= aspect <= amax):
         v.add(f"{sid}: {tpl} asset aspect {aspect:.3f} (from "
               f"{source}) is outside the contract envelope "
@@ -1372,6 +1390,16 @@ def check_band_fit(v: Violations, shot_id: str, band: dict,
         v.add(f"{shot_id}: pool text_block is malformed {tb!r} "
               f"(v2.7 D4 band fit)")
         return
+    if "region" not in tb:
+        # v2.11 (Class M1, F-33): the measurer always records
+        # a region key (null for a whole-image measurement).
+        # A block with NO region key was not produced by the
+        # measurer, so its sliced-edge status cannot be
+        # derived — INCOMPLETE, not an assumed "unsliced".
+        v.add_incomplete(
+            f"{shot_id}: text_block records no 'region' key, "
+            f"so its sliced-edge (partial) status cannot be "
+            f"derived (v2.11, Class M1, F-33)")
     # A partial block is not a measurement (v2.10, lab
     # F-MEASURE-2): the measurer's region sliced text the
     # block covers, so at least one edge is the region's edge,
@@ -1620,7 +1648,26 @@ def _main_inner(v: Violations) -> int:
                       f"(v2.9, harvest-7 audit-5 A-F4)")
             else:
                 cursor = i + len(t)
+    else:
+        # v2.11 (Class M1, F-31): without --narration the A-F4
+        # cue-binding check cannot run. At v2.10 the run still
+        # reported PASS — and its PASS line claimed the text
+        # had been checked against the locked narration. The
+        # check that did not run is now an INCOMPLETE: the run
+        # exits non-zero and never prints PASS.
+        v.add_incomplete(
+            "narration fidelity (A-F4) did not run: "
+            "--narration was not supplied, so the cues are "
+            "unverified against the sealed narration "
+            "(v2.11, Class M1, F-31)")
     shots = shotlist.get("shots", [])
+    if not shots:
+        # v2.11 (Class M1, F-32): an empty shotlist gives every
+        # per-shot check nothing to measure — INCOMPLETE,
+        # never a vacuous pass.
+        v.add_incomplete(
+            "the shotlist carries no shots — no per-shot "
+            "check measured anything (v2.11, Class M1, F-32)")
 
     # Structural pre-check (v2.6, red-team G6): the coverage
     # and per-shot loops index the timing keys directly; a

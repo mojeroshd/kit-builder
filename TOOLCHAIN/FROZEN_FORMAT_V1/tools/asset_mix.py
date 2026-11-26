@@ -201,7 +201,7 @@ def main() -> int:
         return 1
     text = json.dumps(record, indent=1) + "\n"
     if args.out:
-        Path(args.out).write_text(text, encoding="utf-8")
+        Path(args.out).write_bytes((text).encode("utf-8"))
     else:
         sys.stdout.write(text)
     mix = record["asset_mix"]

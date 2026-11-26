@@ -89,7 +89,10 @@ def now_phase(record_path, phase):
     record["phases"] = [p for p in record.get("phases", [])
                          if p.get("name") != phase["name"]]
     record["phases"].append(phase)
-    record_path.write_text(json.dumps(record, indent=1) + "\n")
+    # K2a (W-11): the run record is hash-bound downstream —
+    # write its canonical bytes, never a text stream.
+    record_path.write_bytes(
+        (json.dumps(record, indent=1) + "\n").encode("utf-8"))
 
 
 def run(cmd, cwd=None):
@@ -101,8 +104,9 @@ def run(cmd, cwd=None):
 # BLOCKING outcomes; PASS / ADJUDICATED / NOT_APPLICABLE are
 # recorded and printed, never hidden, but never block the segments.
 OUTCOME_VOCABULARY = ("PASS", "FAIL", "ADJUDICATED",
-                      "NOT_APPLICABLE", "BLOCKED", "ERROR")
-BLOCKING_OUTCOMES = {"FAIL", "BLOCKED", "ERROR"}
+                      "NOT_APPLICABLE", "BLOCKED", "ERROR",
+                      "INCOMPLETE")
+BLOCKING_OUTCOMES = {"FAIL", "BLOCKED", "ERROR", "INCOMPLETE"}
 _OUTCOME_ALIASES = {"OK": "PASS", "PASSED": "PASS", "FAILED": "FAIL",
                     "NA": "NOT_APPLICABLE", "N/A": "NOT_APPLICABLE",
                     "NOT APPLICABLE": "NOT_APPLICABLE"}
@@ -132,7 +136,8 @@ def record_gate_outcomes(record_path, entries):
     kept = [e for e in record.get("gate_outcomes", [])
             if (e.get("gate"), e.get("check_id")) not in keys]
     record["gate_outcomes"] = kept + entries
-    record_path.write_text(json.dumps(record, indent=1) + "\n")
+    record_path.write_bytes(
+        (json.dumps(record, indent=1) + "\n").encode("utf-8"))
 
 
 def report_outcomes(entries):
@@ -234,14 +239,26 @@ def _outcome_entry(item, default_outcome, i):
     }
 
 
+class OutcomesUnreadable(Exception):
+    """The outcomes file EXISTS but cannot be read or parsed
+    (v2.11, Class M1, F-46) — distinct from absent, which is
+    the older-checker shape and keeps the exit-code fallback."""
+
+
 def load_outcomes_file(path):
-    """Parsed outcome entries from a checker's outcomes file, or
-    None when the file is absent or unreadable (the caller then
-    falls back to the checker's exit code)."""
+    """Parsed outcome entries from a checker's outcomes file,
+    or None when the file is absent (the caller then falls
+    back to the checker's exit code). A file that is present
+    but unreadable raises OutcomesUnreadable: at v2.10 the
+    two were conflated, so a corrupted outcomes file silently
+    downgraded the gate's evidence to an exit code."""
+    if not Path(path).exists():
+        return None
     try:
         return parse_outcomes(json.loads(path.read_text()))
-    except (OSError, ValueError):
-        return None
+    except (OSError, ValueError) as exc:
+        raise OutcomesUnreadable(
+            f"{path}: {exc}") from exc
 
 
 def record_self_hash(record):
@@ -533,7 +550,10 @@ def main() -> int:
             dest.write_bytes(files[0].read_bytes())
         else:
             listfile = out / f".concat-{seg['id']}.txt"
-            listfile.write_text("".join(f"file '{f}'\n" for f in files))
+            # K2a (W-14): ffmpeg reads the list's bytes as-is;
+            # write them exactly, on every OS.
+            listfile.write_bytes(
+                "".join(f"file '{f}'\n" for f in files).encode("utf-8"))
             r = run(["ffmpeg", "-y", "-f", "concat", "-safe", "0",
                      "-i", str(listfile), "-c", "copy", str(dest)])
             listfile.unlink()
@@ -566,7 +586,10 @@ def main() -> int:
                  for s in seg["shots"]]
         seg_entries.append({"video": str(joined[seg["id"]]), "fps": fps,
                             "shots": shots})
-    segfile.write_text(json.dumps(seg_entries, indent=1) + "\n")
+    # K2a (W-14): segments.json is consumed by hash-bound
+    # gates downstream — canonical bytes only.
+    segfile.write_bytes(
+        (json.dumps(seg_entries, indent=1) + "\n").encode("utf-8"))
     print(f"segments file -> {segfile}")
 
     # The joined segments and segments.json are already written
@@ -694,8 +717,14 @@ def main() -> int:
                  "--manifest", args.manifest,
                  "--segments", str(segfile),
                  "--outcomes-out", str(outcomes_path)])
-        entries = load_outcomes_file(outcomes_path)
-        if entries is None and r.returncode == 2:
+        outcomes_unreadable = None
+        try:
+            entries = load_outcomes_file(outcomes_path)
+        except OutcomesUnreadable as exc:
+            entries = None
+            outcomes_unreadable = str(exc)
+        if entries is None and outcomes_unreadable is None \
+                and r.returncode == 2:
             # An older checker rejects --outcomes-out outright
             # (argparse usage error): re-run without it and fall
             # back to its exit code, the pre-outcomes contract.
@@ -703,7 +732,11 @@ def main() -> int:
                      "--shotlist", args.shotlist,
                      "--manifest", args.manifest,
                      "--segments", str(segfile)])
-            entries = load_outcomes_file(outcomes_path)
+            try:
+                entries = load_outcomes_file(outcomes_path)
+            except OutcomesUnreadable as exc:
+                entries = None
+                outcomes_unreadable = str(exc)
         secs = round(time.perf_counter() - t0, 3)
         now_phase(record_path, {"name": "gates:check_render",
                                 "seconds": secs,
@@ -711,7 +744,24 @@ def main() -> int:
         print(r.stdout[-1500:])
         if r.returncode != 0:
             print(r.stderr[-1500:])
-        if entries is None:
+        if outcomes_unreadable is not None:
+            # v2.11 (Class M1, F-46): the outcomes file exists
+            # but could not be read — the gate's evidence is
+            # downgraded, and the record says so as an
+            # INCOMPLETE outcome instead of silently falling
+            # back to the exit code.
+            entries = [{"gate": "check_render",
+                        "check_id": "check_render:overall",
+                        "section": "", "outcome": "INCOMPLETE",
+                        "detail": "checker outcomes file "
+                                  "unreadable ("
+                                  + outcomes_unreadable
+                                  + ") — the outcomes evidence "
+                                  "could not be read, so the "
+                                  "gate did not complete "
+                                  "(v2.11, Class M1, F-46)"}]
+            fails += 1
+        elif entries is None:
             # No outcomes file: the exit code is the whole
             # verdict (older invocations). A code outside 0/1 is
             # a checker malfunction — ERROR, not a content FAIL.

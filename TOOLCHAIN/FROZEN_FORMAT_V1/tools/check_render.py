@@ -322,10 +322,11 @@ def overlap(a, b):
 # rewrites a sealed packet's history, which the episode-state
 # hash chain detects independently.
 
-def _git_out(cwd, *argv):
+def _git_out(cwd, *argv, binary=False):
     try:
         r = subprocess.run(["git", "-C", str(cwd), *argv],
-                           capture_output=True, text=True, timeout=120)
+                           capture_output=True, text=not binary,
+                           timeout=120)
     except (OSError, subprocess.SubprocessError):
         return None
     return r.stdout if r.returncode == 0 else None
@@ -422,10 +423,17 @@ def adjudication_proof(reg_path, entry, artifact_sha, manifest_path,
             parts = line.split(" ", 1)
             if len(parts) != 2:
                 continue
-            blob = _git_out(mtop, "show", f"{parts[0]}:{mrel}")
+            # K2a (W-09): the blob is hashed — capture it as
+            # bytes and hash the blob itself. At v2.10 the
+            # text-mode capture decoded the blob and
+            # re-encoded it, so a blob whose bytes are not
+            # clean UTF-8 (or carry CRLF) hashed to a digest
+            # of different bytes than git holds.
+            blob = _git_out(mtop, "show", f"{parts[0]}:{mrel}",
+                            binary=True)
             if blob is None:
                 continue
-            if hashlib.sha256(blob.encode()).hexdigest() != artifact_sha:
+            if hashlib.sha256(blob).hexdigest() != artifact_sha:
                 continue
             t = _parse_commit_time(parts[1])
             if t is not None and (art is None or t < art[1]):
@@ -474,11 +482,61 @@ def main() -> int:
     except Exception as exc:  # checker malfunction: ERROR, never a content FAIL
         print(f"CHECK ERROR: the checker itself malfunctioned: {exc!r}")
         if args.outcomes_out:
-            Path(args.outcomes_out).write_text(json.dumps({
+            # K2a (W-16): outcomes files are read back by
+            # hash-bound consumers — canonical bytes only.
+            Path(args.outcomes_out).write_bytes(json.dumps({
                 "tool": "check_render", "overall": "ERROR", "exit_code": 1,
                 "error": repr(exc), "sections": {}, "adjudicated": [],
-                "failures": [], "notes": []}, indent=1) + "\n")
+                "failures": [], "notes": []}, indent=1).encode("utf-8")
+                + b"\n")
         return 1
+
+
+def resolve_outcomes(adjudicated, unadjudicated, *,
+                     blocked_sections, segments_given,
+                     sections_run):
+    """Per-section outcomes + overall + exit code (v2.11,
+    Class M1, F-43). A section that did not run — segments
+    were given, it is not BLOCKED, and its block never marked
+    itself in sections_run — is INCOMPLETE, never the PASS a
+    zero-record section used to read as. NOT_APPLICABLE
+    remains what it was: derived from the invocation (no
+    segments), never declared by a section."""
+    sections = {}
+    for sec in "ABCDEFGHIJ":
+        sec_fails = [r for r in unadjudicated
+                     if r["check_id"].startswith(sec + ":")]
+        sec_adj = [r for r in adjudicated
+                   if r["check_id"].startswith(sec + ":")]
+        if sec in blocked_sections:
+            outcome = "BLOCKED"
+        elif sec != "A" and not segments_given:
+            outcome = "NOT_APPLICABLE"
+        elif sec not in sections_run:
+            outcome = "INCOMPLETE"
+        elif sec_fails:
+            outcome = "FAIL"
+        elif sec_adj:
+            outcome = "ADJUDICATED"
+        else:
+            outcome = "PASS"
+        sections[sec] = {"outcome": outcome,
+                         "fail": len(sec_fails),
+                         "adjudicated": len(sec_adj)}
+    if unadjudicated:
+        overall = "FAIL"
+    elif blocked_sections:
+        overall = "BLOCKED"
+    elif any(s["outcome"] == "INCOMPLETE"
+             for s in sections.values()):
+        overall = "INCOMPLETE"
+    elif adjudicated:
+        overall = "ADJUDICATED"
+    else:
+        overall = "PASS"
+    exit_code = 1 if (unadjudicated or blocked_sections
+                      or overall == "INCOMPLETE") else 0
+    return sections, overall, exit_code
 
 
 def _run(args) -> int:
@@ -490,6 +548,13 @@ def _run(args) -> int:
     W, H = env["width"], env["height"]
     s = H / 1080.0
     fails = []
+    # v2.11 (Class M1, F-43): section A runs unconditionally;
+    # each B–J block marks itself in sections_run as it
+    # starts. The outcome builder reads a section that never
+    # ran as INCOMPLETE — at v2.10 sections recorded only
+    # FAILs, so a section that produced no records (because
+    # it never ran) read as PASS.
+    sections_run = {"A"}
     # BLOCKED pre-check (outcome model, post-E8 fix build): pixel
     # sections B–I require the segment videos as evidence. A listed
     # video that does not exist is missing evidence — those sections
@@ -876,6 +941,7 @@ def _run(args) -> int:
     probed = 0
     probe_ok_by_shot = {}
     if args.segments:
+        sections_run.add("B")
         segments = json.loads(Path(args.segments).read_text())
         gates_b = limits.get("gates") or {}
         with tempfile.TemporaryDirectory() as td:
@@ -920,6 +986,7 @@ def _run(args) -> int:
 
     # ---- C) black-screen gate (per-shot midpoint, text-only shots) ----
     if args.segments:
+        sections_run.add("C")
         segments = json.loads(Path(args.segments).read_text())
         gates = limits.get("gates") or {}
         mean_max = gates.get("blackscreen_mean_max", 26.0)
@@ -970,6 +1037,7 @@ def _run(args) -> int:
 
     # ---- D) highlight proof (iteration -05; draw-on proof -06) ----
     if args.segments:
+        sections_run.add("D")
         import math
 
         def spring_progress(u):
@@ -1120,6 +1188,7 @@ def _run(args) -> int:
 
     # ---- E) photo motion floor (iteration -05) ----
     if args.segments:
+        sections_run.add("E")
         segments = json.loads(Path(args.segments).read_text())
         gates = limits.get("gates") or {}
         path_min = gates.get("photo_min_camera_path", 0.14)
@@ -1148,6 +1217,7 @@ def _run(args) -> int:
 
     # ---- F) credit legibility at the DocPage end state (-06) ----
     if args.segments:
+        sections_run.add("F")
         segments = json.loads(Path(args.segments).read_text())
         gates = limits.get("gates") or {}
         max_mean = gates.get("credit_endstate_max_mean_luma", 70.0)
@@ -1214,6 +1284,7 @@ def _run(args) -> int:
     # pages measure 0.10–0.28 at the land frame; a blank region
     # measures < 0.01).
     if args.segments:
+        sections_run.add("G")
         segments = json.loads(Path(args.segments).read_text())
         gates = limits.get("gates") or {}
         ink_min = gates.get("docpage_min_ink_frac", 0.02)
@@ -1293,6 +1364,7 @@ def _run(args) -> int:
     # against floors of 8 / 6 — a genuinely empty frame still
     # measures ~0 / ~0 and fails.
     if args.segments:
+        sections_run.add("H")
         segments = json.loads(Path(args.segments).read_text())
         gates = limits.get("gates") or {}
         c_mean_max = gates.get("centre_content_mean_max", gates.get("blackscreen_mean_max", 26.0))
@@ -1369,6 +1441,7 @@ def _run(args) -> int:
     # the drawn route, sample points must show the line's warm
     # signature against their local surround.
     if args.segments:
+        sections_run.add("I")
         import math
 
         def spring_progress_i(u):
@@ -1500,6 +1573,7 @@ def _run(args) -> int:
     # the element's final hold (a counter's final value rests
     # there; a label is fully revealed there), clear of both fades.
     if args.segments:
+        sections_run.add("J")
         segments = json.loads(Path(args.segments).read_text())
         gates_j = limits.get("gates") or {}
         min_frac = gates_j.get("text_completeness_min_span_frac", 0.88)
@@ -1704,33 +1778,13 @@ def _run(args) -> int:
             unadjudicated.append(rec)
     for n in notes:
         print(n)
-    sections = {}
-    for sec in "ABCDEFGHIJ":
-        sec_fails = [r for r in unadjudicated if r["check_id"].startswith(sec + ":")]
-        sec_adj = [r for r in adjudicated if r["check_id"].startswith(sec + ":")]
-        if sec in blocked_sections:
-            outcome = "BLOCKED"
-        elif sec != "A" and not segments_given:
-            outcome = "NOT_APPLICABLE"
-        elif sec_fails:
-            outcome = "FAIL"
-        elif sec_adj:
-            outcome = "ADJUDICATED"
-        else:
-            outcome = "PASS"
-        sections[sec] = {"outcome": outcome, "fail": len(sec_fails),
-                         "adjudicated": len(sec_adj)}
-    if unadjudicated:
-        overall = "FAIL"
-    elif blocked_sections:
-        overall = "BLOCKED"
-    elif adjudicated:
-        overall = "ADJUDICATED"
-    else:
-        overall = "PASS"
-    exit_code = 1 if (unadjudicated or blocked_sections) else 0
+    sections, overall, exit_code = resolve_outcomes(
+        adjudicated, unadjudicated,
+        blocked_sections=blocked_sections,
+        segments_given=segments_given,
+        sections_run=sections_run)
     if args.outcomes_out:
-        Path(args.outcomes_out).write_text(json.dumps({
+        Path(args.outcomes_out).write_bytes(json.dumps({
             "tool": "check_render", "episode": episode,
             "run_date": run_date.isoformat(), "overall": overall,
             "exit_code": exit_code,
@@ -1741,7 +1795,7 @@ def _run(args) -> int:
                              "reason": r["reason"]} for r in adjudicated],
             "failures": [{"check_id": r["check_id"], "line": r["line"]}
                          for r in unadjudicated],
-            "notes": notes}, indent=1) + "\n")
+            "notes": notes}, indent=1).encode("utf-8") + b"\n")
     if adjudicated:
         print(f"CHECK ADJUDICATED ({len(adjudicated)}):")
         for r in adjudicated:
@@ -1755,6 +1809,17 @@ def _run(args) -> int:
     if blocked_sections:
         print(f"CHECK BLOCKED: sections {','.join(blocked_sections)} lacked "
               f"required evidence (see above)")
+        print(f"elapsed: {time.monotonic() - _t0:.1f}s")
+        return 1
+    if overall == "INCOMPLETE":
+        # v2.11 (Class M1, F-43): a section did not run — the
+        # run is INCOMPLETE, and the printed verdict agrees
+        # with the outcomes file.
+        _inc = [sec for sec, s in sections.items()
+                if s["outcome"] == "INCOMPLETE"]
+        print(f"CHECK INCOMPLETE: section(s) {','.join(_inc)} "
+              f"did not run — a section that never ran is not "
+              f"a pass (v2.11, Class M1, F-43)")
         print(f"elapsed: {time.monotonic() - _t0:.1f}s")
         return 1
     if adjudicated:

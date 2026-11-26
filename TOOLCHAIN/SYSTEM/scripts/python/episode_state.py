@@ -1499,7 +1499,13 @@ def _d6_machine_errors(entry, base=None):
                 'verdict cannot be read (docs/STAGE_RULES.md, D6)']
     hold = gates['text_hold']
     errors = []
-    if str(hold.get('status')).upper() != 'PASS':
+    # v2.11 (Class M1, F-42): NOT_APPLICABLE is a verdict the
+    # runner derives from the stage data (the gate's subject
+    # is absent from the episode) — the seal accepts it
+    # exactly like PASS. INCOMPLETE (subject present, nothing
+    # measured) refuses, like any non-PASS.
+    if str(hold.get('status')).upper() not in (
+            'PASS', 'NOT_APPLICABLE'):
         errors.append(
             "stage 'scene_sample' D6: the preflight text_hold gate "
             'reports ' + str(hold.get('status')) +
@@ -1534,7 +1540,8 @@ def _d6_machine_errors(entry, base=None):
         if not isinstance(section, dict):
             continue  # a missing section is BLOCKED by the
             # trust check below, not silently passed here
-        if str(section.get('status')).upper() != 'PASS':
+        if str(section.get('status')).upper() not in (
+                'PASS', 'NOT_APPLICABLE'):
             errors.append(
                 "stage 'scene_sample' D6: the preflight "
                 + gate + ' gate reports '
@@ -1981,6 +1988,27 @@ def _d6_trust_errors(entry, base, preflight):
                     der_sec = derived.get(gate)
                     if not isinstance(rec_sec, dict) \
                             or not isinstance(der_sec, dict):
+                        continue
+                    _count_key = {
+                        'plate_lead': 'checked_pairs',
+                        'text_hold': 'checked',
+                        'band_draw': 'checked',
+                        'count_window': 'checked',
+                        'first_reveal': 'checked_shots'}.get(gate)
+                    if str(der_sec.get('status')).upper() \
+                            == 'NOT_APPLICABLE' \
+                            and str(rec_sec.get('status')).upper() \
+                            == 'PASS' \
+                            and _count_key \
+                            and not rec_sec.get(_count_key):
+                        # v2.11 (Class M1, F-42): a pre-v2.11
+                        # record calls a subject-less gate
+                        # PASS; the re-derivation calls it
+                        # NOT_APPLICABLE. The record's own
+                        # zero count proves both measured
+                        # nothing because there was nothing
+                        # to measure — the vocabulary changed,
+                        # not the facts. Agreement.
                         continue
                     if str(der_sec.get('status')).upper() \
                             == 'INCOMPLETE' \

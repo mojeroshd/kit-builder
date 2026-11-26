@@ -352,6 +352,15 @@ def load_adjudications(path):
 
 
 def pair_shot(shot, asr_words, variants=frozenset()):
+    """The 3-value pairing (the established caller contract).
+    The terminal-carry incompletes pair_shot_full reports are
+    dropped here; audit() uses the full form."""
+    pairs, problems, entries, _incomplete = pair_shot_full(
+        shot, asr_words, variants)
+    return pairs, problems, entries
+
+
+def pair_shot_full(shot, asr_words, variants=frozenset()):
     """Pair display tokens with ASR onsets.
 
     Returns (pairs, problems, token_entries): pairs = list of dicts
@@ -376,6 +385,7 @@ def pair_shot(shot, asr_words, variants=frozenset()):
     tokens = st["text"].split()
     entries = st["words"]
     problems = []
+    incomplete = []
     token_entries = []
     riders = []
     k = 0
@@ -408,7 +418,7 @@ def pair_shot(shot, asr_words, variants=frozenset()):
         problems.append(
             f"token integrity: words[] entries do not align with the "
             f"{len(tokens)} rendered tokens")
-        return [], problems, []
+        return [], problems, [], incomplete
     for prev_i, r in riders:
         if prev_i < 0 or abs(r["at"] - token_entries[prev_i]["at"]) > 0.05:
             problems.append(
@@ -759,6 +769,21 @@ def pair_shot(shot, asr_words, variants=frozenset()):
                 f"ends mid-word — the remainder {_rem!r} of "
                 f"the form ending at {_aend:.2f}s is never "
                 f"shown (v2.9, harvest-7 audit-3 #7)")
+        else:
+            # v2.11 (Class M1, F-36): the atom starts at or
+            # after the shot end, so the v2.10 rule assigns
+            # the word to the next shot — yet THIS shot's
+            # display token consumed the form's head, leaving
+            # a remainder no shot fully shows. Whether the
+            # display truncated the word is UNDERIVABLE from
+            # the stamps: INCOMPLETE, not silence.
+            incomplete.append(
+                f"terminal split-form carry {_rem!r}: the "
+                f"form's atom starts at {_astart:.2f}s, at or "
+                f"after the shot end {shot['end']:.2f}s, but "
+                f"this shot's display consumed its head — "
+                f"truncation cannot be derived (v2.11, "
+                f"Class M1, F-36)")
     # Full consumption (harvest-5 F5, harvest-6 RT-02): every
     # spoken form that STARTS inside this shot must have been
     # consumed by a display token. Forms starting within the
@@ -793,7 +818,7 @@ def pair_shot(shot, asr_words, variants=frozenset()):
         problems.append(
             f"spoken forms not shown on screen: "
             f"{' '.join(leftover)!r} (speech the statement omits)")
-    return pairs, problems, token_entries
+    return pairs, problems, token_entries, incomplete
 
 
 STAMP_TOLERANCE_S = 0.10
@@ -963,7 +988,12 @@ def audit(shotlist, asr_words, early_tol, late_tol,
           variants=frozenset(), cue_ends=None):
     violations = []
     stats = {"words_mode_shots": 0, "words_checked": 0, "variant_pairs": 0,
-             "groups_mode_shots": 0, "groups_checked": 0}
+             "groups_mode_shots": 0, "groups_checked": 0,
+             # v2.11 (Class M1, F-36): pairing outcomes that
+             # could not be derived (terminal split-form
+             # carries) — consumers must treat a non-empty
+             # list as INCOMPLETE, never as a pass.
+             "incomplete": []}
     for p in check_asr_stamps(asr_words):
         violations.append(f"ASR stamps: {p}")
     shots = sorted(shotlist["shots"], key=lambda s: s["start"])
@@ -1020,11 +1050,14 @@ def audit(shotlist, asr_words, early_tol, late_tol,
             fake = dict(shot)
             fake["props"] = {"statement": {"text": st["text"],
                                            "words": entries}}
-            pairs, problems, _te = pair_shot(fake, asr_words, variants)
+            pairs, problems, _te, _inc = pair_shot_full(
+                fake, asr_words, variants)
             stats["variant_pairs"] += sum(
                 1 for p in pairs if p.get("variant"))
             for p in problems:
                 violations.append(f"{sid}: {p}")
+            for p in _inc:
+                stats["incomplete"].append(f"{sid}: {p}")
             gi = 0
             for g in st["groups"]:
                 first = pairs[gi] if gi < len(pairs) else None
@@ -1047,11 +1080,14 @@ def audit(shotlist, asr_words, early_tol, late_tol,
         if shot["template"] == "KineticStatement" and st.get("words"):
             stats["words_mode_shots"] += 1
             sid = shot["shot_id"]
-            pairs, problems, entries = pair_shot(shot, asr_words, variants)
+            pairs, problems, entries, _inc = pair_shot_full(
+                shot, asr_words, variants)
             stats["variant_pairs"] += sum(
                 1 for p in pairs if p.get("variant"))
             for p in problems:
                 violations.append(f"{sid}: {p}")
+            for p in _inc:
+                stats["incomplete"].append(f"{sid}: {p}")
             # v2.7 (harvest-5 F8): timing checks run for every
             # pairable word even when a sibling token failed —
             # v2.6 skipped the whole shot on any pairing problem,
@@ -1264,6 +1300,15 @@ def main() -> int:
         for v in violations:
             print(f"  - {v}")
         return 1
+    if stats["incomplete"]:
+        # v2.11 (Class M1, F-36): pairings that could not be
+        # derived — the audit is INCOMPLETE, exit 3, never a
+        # PASS over an underivable pairing.
+        print(f"INCOMPLETE — {len(stats['incomplete'])} "
+              f"pairing(s) could not be derived:")
+        for v in stats["incomplete"]:
+            print(f"  - {v}")
+        return 3
     print("PASS — every word reveals at its spoken onset; no stale elements")
     return 0
 

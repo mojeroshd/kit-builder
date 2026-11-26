@@ -112,6 +112,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import asset_mix  # noqa: E402  (the asset-mix contract)
 import build_stills_pack as bsp  # noqa: E402  (key-still rules)
+import check_runner as cr  # noqa: E402  (v2.11 status model)
 import face_overlap as fo  # noqa: E402  (v2.10 item B layer)
 import narration_assembly as na  # noqa: E402  (v2.9 assembly layer)
 import window_gates  # noqa: E402  (the window-gates contract)
@@ -267,6 +268,36 @@ def main() -> int:
                  + ", ".join("--" + m.replace("_", "-")
                              for m in missing))
 
+    # v2.11 (Class M1, F-38/F-39): two cannot-run shapes are
+    # named BEFORE any layer runs, in the runner's vocabulary
+    # — a zero-shot packet gives every layer nothing to
+    # measure, and without --narration the validator's
+    # narration binding (and this record's narration hash)
+    # cannot run at all. Both are PREFLIGHT INCOMPLETE,
+    # exit 3, no record — never a PASS-shaped record over
+    # empty input, and never a validator FAIL for a check
+    # that was never the data's fault.
+    if a.narration is None:
+        print("PREFLIGHT INCOMPLETE: --narration was not "
+              "supplied, so the narration-binding check cannot "
+              "run and no narration hash can be bound into "
+              "the record (v2.11, Class M1, F-39)")
+        print("no preflight record written — the full render "
+              "must not start")
+        return cr.EXIT_INCOMPLETE
+    try:
+        _early_shots = json.loads(
+            Path(a.shotlist).read_bytes()).get("shots")
+    except (OSError, ValueError):
+        _early_shots = None  # the layers below fail closed
+    if isinstance(_early_shots, list) and not _early_shots:
+        print("PREFLIGHT INCOMPLETE: the shotlist carries no "
+              "shots — every layer would measure nothing "
+              "(v2.11, Class M1, F-38)")
+        print("no preflight record written — the full render "
+              "must not start")
+        return cr.EXIT_INCOMPLETE
+
     shotlist_p = Path(a.shotlist)
     out_p = Path(a.out)
     work = Path(a.work_dir) if a.work_dir else out_p.parent / "preflight-work"
@@ -286,6 +317,17 @@ def main() -> int:
         vcmd += ["--narration", a.narration]
     r = run(vcmd)
     if r.returncode != 0:
+        # v2.11 (Class M1): a validator run that is INCOMPLETE
+        # only (checks that could not run, no violations)
+        # propagates as PREFLIGHT INCOMPLETE, exit 3 — the
+        # data did not fail; the check did not run.
+        if "VALIDATOR INCOMPLETE" in r.stdout \
+                and "VALIDATOR FAIL" not in r.stdout:
+            print("PREFLIGHT INCOMPLETE at validator:")
+            print((r.stdout + r.stderr)[-2000:])
+            print("no preflight record written — the full "
+                  "render must not start")
+            return cr.EXIT_INCOMPLETE
         return fail("validator", r)
     print("preflight: validator PASS")
 
@@ -390,6 +432,17 @@ def main() -> int:
         print("no preflight record written — the full render "
               "must not start")
         return 1
+    if stats.get("incomplete"):
+        # v2.11 (Class M1, F-36): pairings the audit could
+        # not derive — the layer is INCOMPLETE, not a PASS.
+        print(f"PREFLIGHT INCOMPLETE at word-sync: "
+              f"{len(stats['incomplete'])} pairing(s) could "
+              f"not be derived:")
+        for v in stats["incomplete"][:20]:
+            print(f"  - {v}")
+        print("no preflight record written — the full render "
+              "must not start")
+        return cr.EXIT_INCOMPLETE
     print(f"preflight: word-sync PASS ({stats['words_checked']} "
           f"words in {stats['words_mode_shots']} words-mode shots)")
 
@@ -472,8 +525,23 @@ def main() -> int:
     # the preflight; the full section lands in the record.
     manifest_doc = json.loads(manifest_p.read_bytes())
     wg = window_gates.compute(shotlist_doc, manifest_doc, limits)
+    # v2.11 (Class M1, F-42): an INCOMPLETE gate (it measured
+    # nothing) is not a gate FAIL — the preflight is
+    # INCOMPLETE, exit 3, distinct from bad data.
+    wg_incomplete = [n for n, g in wg["window_gates"].items()
+                     if g["status"] == "incomplete"]
+    if wg_incomplete and not any(
+            g["status"] == "fail"
+            for g in wg["window_gates"].values()):
+        print(f"PREFLIGHT INCOMPLETE at window-gates: "
+              f"{', '.join(wg_incomplete)} measured nothing "
+              f"(v2.11, Class M1, F-42)")
+        print("no preflight record written — the full render "
+              "must not start")
+        return cr.EXIT_INCOMPLETE
     wg_fails = [n for n, g in wg["window_gates"].items()
-                if g["status"] != "pass"]
+                if g["status"] not in ("pass", "incomplete",
+                                       "not_applicable")]
     if wg_fails:
         print(f"PREFLIGHT FAIL at window-gates: "
               f"{', '.join(wg_fails)}:")
@@ -501,6 +569,15 @@ def main() -> int:
     r = run([sys.executable, PACKER, "--manifest", manifest_p,
              "--shotlist", shotlist_p, "--cues", a.cues,
              "--stills-dir", a.stills_dir, "--out", pack_dir])
+    if r.returncode == cr.EXIT_INCOMPLETE:
+        # v2.11 (Class M1, F-45): the pack builder's INCOMPLETE
+        # (a still it could not open) propagates as INCOMPLETE,
+        # not as a data FAIL.
+        print("PREFLIGHT INCOMPLETE at stills pack:")
+        print((r.stdout + r.stderr)[-2000:])
+        print("no preflight record written — the full render "
+              "must not start")
+        return cr.EXIT_INCOMPLETE
     if r.returncode != 0:
         return fail("stills pack", r)
     print("preflight: stills pack PASS")
@@ -754,7 +831,7 @@ def main() -> int:
 
     record = {
         "tool": "still_preflight.py",
-        "version": "2.10",
+        "version": "2.11",
         "created": datetime.now(timezone.utc).isoformat(),
         "shotlist_sha256": sha256_bytes(shotlist_raw),
         "pool_sha256": sha256_bytes(Path(a.pool).read_bytes()),
@@ -787,7 +864,11 @@ def main() -> int:
     }
     seal_record(record)
     out_p.parent.mkdir(parents=True, exist_ok=True)
-    out_p.write_text(json.dumps(record, indent=1) + "\n")
+    # K2a (W-01): the record is hash-bound (record_sha256 over
+    # its canonical encoding) — write the exact bytes, never
+    # a text stream that could translate them.
+    out_p.write_bytes(
+        (json.dumps(record, indent=1) + "\n").encode("utf-8"))
     print(f"preflight record -> {out_p} "
           f"({len(probes)} probes bound; shotlist "
           f"{record['shotlist_sha256'][:12]}…)")

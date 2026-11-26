@@ -66,6 +66,12 @@ from pathlib import Path
 
 from PIL import Image, ImageOps
 
+
+class OcrUnavailable(Exception):
+    """An OCR pass could not run (v2.11, Class M1, F-44):
+    the scan of that still is INCOMPLETE, never a clean
+    zero-words read."""
+
 WORD_RE = re.compile(r"[A-Za-z][A-Za-z'’\-]*[A-Za-z]|[A-Za-z]")
 
 
@@ -92,12 +98,21 @@ def ocr_words(img, region=None, scale=1.0, frame=None, psm=11):
     import tempfile
     with tempfile.NamedTemporaryFile(suffix=".png", delete=True) as tf:
         img.save(tf.name)
-        r = subprocess.run(["tesseract", "--psm", str(psm), tf.name,
-                            "-", "tsv"],
-                           capture_output=True, text=True)
+        try:
+            r = subprocess.run(["tesseract", "--psm", str(psm),
+                                tf.name, "-", "tsv"],
+                               capture_output=True, text=True)
+        except OSError as exc:
+            # v2.11 (Class M1, F-44): tesseract cannot even
+            # start — the pass did not run. That is not "no
+            # words found"; it is an unavailable check.
+            raise OcrUnavailable(
+                f"tesseract could not run: {exc}") from exc
     words = {}
     if r.returncode != 0:
-        return words
+        raise OcrUnavailable(
+            f"tesseract exited {r.returncode}: "
+            f"{(r.stderr or '')[:200]}")
     for row in csv.DictReader(io.StringIO(r.stdout), delimiter="\t",
                               quoting=csv.QUOTE_NONE):
         text = (row.get("text") or "").strip()
@@ -232,6 +247,7 @@ def main() -> int:
     man = {sh["shot_id"]: sh for sh in manifest["shots"]}
     report = {"shots": {}, "flags": []}
     scanned = 0
+    incomplete = []
     for sid, paths in sorted(stills.items()):
         mshot = man.get(sid)
         shot = shotlist.get(sid)
@@ -250,9 +266,17 @@ def main() -> int:
         for field in ("identity_as_read", "credit", "narration_line"):
             expected |= tokens(asset.get(field))
         found = {}
-        for p in paths:
-            for w, c in scan_still(p).items():
-                found[w] = max(c, found.get(w, -1))
+        try:
+            for p in paths:
+                for w, c in scan_still(p).items():
+                    found[w] = max(c, found.get(w, -1))
+        except OcrUnavailable as exc:
+            # v2.11 (Class M1, F-44): this shot's scan did
+            # not run — recorded as scan-incomplete, and the
+            # run exits INCOMPLETE below.
+            report["shots"][sid] = {"scan_incomplete": str(exc)}
+            incomplete.append(sid)
+            continue
         scanned += 1
         flags = []
         for w, c in sorted(found.items()):
@@ -271,6 +295,19 @@ def main() -> int:
                                     "stills": [str(p) for p in paths]})
         report["shots"][sid] = {"words_read": len(found),
                                 "flags": flags}
+    if incomplete:
+        # v2.11 (Class M1, F-44): at least one shot's scan
+        # did not run — the scan is INCOMPLETE (exit 3),
+        # however the scanned shots read.
+        print(f"SCAN INCOMPLETE: OCR could not run for "
+              f"{len(incomplete)} shot(s): "
+              f"{', '.join(incomplete)} — an unscanned shot "
+              f"is not a clean shot")
+        if args.out:
+            Path(args.out).write_bytes(
+                json.dumps(report, indent=1).encode("utf-8"))
+            print(f"wrote {args.out}")
+        return 3
     if scanned == 0:
         print("SCAN EMPTY: every mapped shot was skipped or unknown — "
               "an empty scan is not a clean scan")
@@ -280,7 +317,9 @@ def main() -> int:
     for f in report["flags"]:
         print(f"  FLAG {f['shot_id']}: {f['word']} (conf {f['conf']})")
     if args.out:
-        Path(args.out).write_text(json.dumps(report, indent=1))
+        # K2a (W-24): binary write of the canonical encoding.
+        Path(args.out).write_bytes(
+            json.dumps(report, indent=1).encode("utf-8"))
         print(f"wrote {args.out}")
     return 0
 

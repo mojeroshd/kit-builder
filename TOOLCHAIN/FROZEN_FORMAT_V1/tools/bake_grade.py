@@ -89,7 +89,7 @@ def append_phase(record_path: Path, phase: dict) -> None:
     record["phases"] = [p for p in record.get("phases", [])
                          if p.get("name") != phase["name"]]
     record["phases"].append(phase)
-    record_path.write_text(json.dumps(record, indent=1) + "\n")
+    record_path.write_bytes((json.dumps(record, indent=1) + "\n").encode("utf-8"))
 
 
 def stats(arr):
@@ -196,10 +196,10 @@ def main():
               "| black", row["before"]["lum_p0.5"], "->", row["after"]["lum_p0.5"],
               "| white", row["before"]["lum_p99.5"], "->", row["after"]["lum_p99.5"],
               f"| {secs}s")
-    manifest_path.write_text(json.dumps(manifest, indent=1) + "\n")
+    manifest_path.write_bytes((json.dumps(manifest, indent=1) + "\n").encode("utf-8"))
     total = round(time.perf_counter() - t_all, 3)
     if args.stats:
-        Path(args.stats).write_text(json.dumps(rows, indent=1) + "\n")
+        Path(args.stats).write_bytes((json.dumps(rows, indent=1) + "\n").encode("utf-8"))
     print(f"baked {n_baked} assets, {n_cached} cached, {total}s total")
     if args.record:
         append_phase(Path(args.record),

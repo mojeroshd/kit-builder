@@ -224,7 +224,7 @@ def main() -> int:
     print(json.dumps(report, indent=1))
     print(f"SMALL-SPEAKER CHECK [{args.label}]: {'PASS' if ok else 'FAIL'}")
     if args.json_out:
-        Path(args.json_out).write_text(json.dumps(report, indent=1), encoding="utf-8")
+        Path(args.json_out).write_bytes((json.dumps(report, indent=1)).encode("utf-8"))
     return 0 if ok else 1
 
 

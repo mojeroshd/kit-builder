@@ -43,6 +43,10 @@ from PIL import Image, ImageDraw, ImageFont
 SHEET_W = 1920
 MARGIN = 24
 HEADER_H = 64
+
+# Stills draw_sheet could not open (v2.11, Class M1, F-45);
+# main() turns a non-empty list into an INCOMPLETE exit.
+_UNOPENABLE = []
 ROW_TITLE_H = 34
 THUMB_W = 440
 THUMB_H = 248
@@ -283,6 +287,12 @@ def draw_sheet(rows, out_path, header):
             try:
                 im = Image.open(p).convert("RGB")
             except Exception:
+                # v2.11 (Class M1, F-45): a still that cannot
+                # be opened used to vanish from the sheet
+                # silently — the pack then bound a review of
+                # fewer frames than the episode has. Record
+                # it; main() reports the build INCOMPLETE.
+                _UNOPENABLE.append(str(p))
                 continue
             im.thumbnail((THUMB_W, THUMB_H))
             img.paste(im, (x, ty))
@@ -389,6 +399,14 @@ def main() -> int:
           f"{len(sheet_records)} sheets, {len(questions)} muted-"
           f"probe questions; pack_sha256 "
           f"{sha256_bytes(pack_bytes)}")
+    if _UNOPENABLE:
+        # v2.11 (Class M1, F-45): the pack was written, but it
+        # does not show every still — the build is INCOMPLETE
+        # (exit 3) and no consumer may treat it as complete.
+        print(f"INCOMPLETE: {len(_UNOPENABLE)} still(s) could "
+              f"not be opened and are missing from the "
+              f"sheets: {', '.join(_UNOPENABLE)}")
+        return 3
     return 0
 
 

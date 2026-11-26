@@ -793,6 +793,50 @@ def compute(shotlist, manifest, limits):
         "count_window": gate_count_window(mshots, sshots, limits, fps),
         "first_reveal": gate_first_reveal(mshots, gates, fps),
     }
+    # v2.11 (Class M1, F-42): a gate whose measured set is
+    # empty did not earn "pass". What it earns depends on
+    # the stage data (the status model's one rule):
+    #   * its SUBJECT exists in the data but nothing was
+    #     measured -> INCOMPLETE (the check did not run);
+    #   * its subject is absent from the data entirely (an
+    #     episode with no bands has no band windows to judge)
+    #     -> NOT_APPLICABLE, derived here from the data,
+    #     never declared by the gate.
+    # (The manifest-parity block below still overrides any
+    # status to "fail": a mismatched pair is bad data, not
+    # an unrun check.)
+    _count_keys = {"plate_lead": "checked_pairs",
+                   "text_hold": "checked",
+                   "band_draw": "checked",
+                   "count_window": "checked",
+                   "first_reveal": "checked_shots"}
+    _elements = [e for s in mshots for e in s.get("elements", [])]
+    _subjects = {
+        "plate_lead": any(
+            e.get("kind") == "plate"
+            and not str(e.get("id", "")).endswith(":chart-plate")
+            for e in _elements),
+        "text_hold": any(e.get("kind") == "text" for e in _elements)
+            or any((s.get("props") or {}).get("statement")
+                   for s in sshots.values()),
+        "band_draw": any(e.get("kind") == "band" for e in _elements)
+            or any((s.get("props") or {}).get("bandWindow")
+                   or (s.get("props") or {}).get("band")
+                   for s in sshots.values()),
+        "count_window": any(
+            ((s.get("props") or {}).get("value") or {}).get("anchors")
+            or ((s.get("props") or {}).get("value") or {}).get(
+                "count") is not None
+            for s in sshots.values())
+            or any(e.get("role") == "value" and e.get("anchors")
+                   for e in _elements),
+        "first_reveal": bool(mshots),
+    }
+    for _name, _key in _count_keys.items():
+        _g = result[_name]
+        if _g["status"] == "pass" and not _g.get(_key):
+            _g["status"] = ("incomplete" if _subjects[_name]
+                            else "not_applicable")
     # Manifest parity (v2.9, harvest-7 audit-5 B-F7): the
     # gates judge the shots the MANIFEST carries — a shotlist
     # shot missing from the manifest silently narrowed the
@@ -837,7 +881,10 @@ def main() -> int:
     record = compute(shotlist, manifest, limits)
     text = json.dumps(record, indent=1) + "\n"
     if args.out:
-        Path(args.out).write_text(text, encoding="utf-8")
+        # K2a (W-15): the record's bytes are its canonical
+        # encoding on every OS — binary write, never a text
+        # stream that could translate newlines.
+        Path(args.out).write_bytes(text.encode("utf-8"))
     else:
         sys.stdout.write(text)
     for name, g in record["window_gates"].items():
@@ -847,7 +894,19 @@ def main() -> int:
         for v in g["violations"]:
             print(f"  - {v.get('shot_id')}: {v.get('detail')}",
                   file=sys.stderr)
-    return 0 if all_pass(record) else 1
+    # v2.11 status model: FAIL exits 1; a run whose only
+    # non-pass gates are INCOMPLETE exits 3 — and a run in
+    # which NO gate measured anything (empty input: every
+    # gate not_applicable) is INCOMPLETE as a whole, never
+    # a vacuous exit 0.
+    statuses = [g["status"] for g in record["window_gates"].values()]
+    if "fail" in statuses:
+        return 1
+    if "incomplete" in statuses:
+        return 3
+    if all(s == "not_applicable" for s in statuses):
+        return 3
+    return 0
 
 
 if __name__ == "__main__":

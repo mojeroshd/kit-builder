@@ -153,7 +153,7 @@ def main() -> int:
               f"missing={len(missing)}"
               + (f" ({' '.join(missing[:12])}…)" if missing else ""))
     dest = Path(args.out)
-    dest.write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
+    dest.write_bytes((json.dumps(out, indent=1, sort_keys=True) + "\n").encode("utf-8"))
     print(f"wrote {dest}")
     # Regenerate the .mjs twin exactly as tools/sync_library.py does.
     if dest == LIB / "src" / "font-metrics.json":
@@ -161,7 +161,7 @@ def main() -> int:
                "(tools/measure_fonts.py) — do not edit by hand.\n"
                "export const FONT_METRICS = "
                + json.dumps(out, indent=1, sort_keys=True) + ";\n")
-        (LIB / "src" / "font-metrics.mjs").write_text(mjs)
+        (LIB / "src" / "font-metrics.mjs").write_bytes((mjs).encode("utf-8"))
         print(f"wrote {LIB / 'src' / 'font-metrics.mjs'}")
     return 0
 

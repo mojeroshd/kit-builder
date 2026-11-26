@@ -143,14 +143,14 @@ def build_grid(work: Path):
                       "span_end": t + dur, "text": line})
         t += dur
     shotlist = work / "grid-shotlist.json"
-    shotlist.write_text(json.dumps({"shots": shots}, indent=1))
+    shotlist.write_bytes((json.dumps({"shots": shots}, indent=1)).encode("utf-8"))
     # v2.9 (item 19): the grid's pools are marked synthetic —
     # the F27 binding relaxation keys on this marker, never
     # on line content, and episode pools never carry it.
-    (work / "pool.json").write_text(json.dumps(
-        {"assets": pool_assets, "synthetic": True}, indent=1))
-    (work / "cues.json").write_text(json.dumps(
-        {"spans": spans}, indent=1))
+    (work / "pool.json").write_bytes(json.dumps(
+        {"assets": pool_assets, "synthetic": True}, indent=1).encode("utf-8"))
+    (work / "cues.json").write_bytes(json.dumps(
+        {"spans": spans}, indent=1).encode("utf-8"))
     # Per-case single-shot episodes: a grid is not an episode
     # (it holds three EndCards by design), so each case is
     # validated as its own minimal episode.
@@ -163,19 +163,19 @@ def build_grid(work: Path):
         dur = float(shot.get("duration_s") or 6.0)
         one.update({"start": 0.0, "end": dur,
                     "narration": {"cue_id": f"C-{cid}"}})
-        (d / "shotlist.json").write_text(json.dumps(
-            {"shots": [one]}, indent=1))
-        (d / "pool.json").write_text(json.dumps(
+        (d / "shotlist.json").write_bytes(json.dumps(
+            {"shots": [one]}, indent=1).encode("utf-8"))
+        (d / "pool.json").write_bytes(json.dumps(
             {"assets": {f"A-{cid}": pool_assets[f"A-{cid}"]},
              "synthetic": True},
-            indent=1))
+            indent=1).encode("utf-8"))
         _p = (shot.get("props") or {})
         _line = ((_p.get("statement") or {}).get("text")
                  or (_p.get("quote") or {}).get("text")
                  or f"grid case {cid} narration")
-        (d / "cues.json").write_text(json.dumps({"spans": [{
+        (d / "cues.json").write_bytes(json.dumps({"spans": [{
             "id": f"C-{cid}", "span_start": 0.0, "span_end": dur,
-            "text": _line}]}, indent=1))
+            "text": _line}]}, indent=1).encode("utf-8"))
     return grid, shotlist, assets
 
 
@@ -316,9 +316,9 @@ def tier2(host: Path, grid, work: Path, stills_out: Path):
         goldens.append({"id": case["case_id"], "shot": shot})
         shutil.copy(work / "assets" / shot["asset"]["file"],
                     img_dir / shot["asset"]["file"])
-    (proj / "src" / "data.json").write_text(json.dumps(
-        {"fps": 30, "goldens": goldens, "segments": []}, indent=1))
-    (proj / "render-grid.mjs").write_text(RENDER_GRID_MJS)
+    (proj / "src" / "data.json").write_bytes(json.dumps(
+        {"fps": 30, "goldens": goldens, "segments": []}, indent=1).encode("utf-8"))
+    (proj / "render-grid.mjs").write_bytes((RENDER_GRID_MJS).encode("utf-8"))
     stills_out.mkdir(parents=True, exist_ok=True)
     r = run(["node", "render-grid.mjs", stills_out], cwd=proj)
     if r.returncode != 0:
@@ -347,7 +347,7 @@ def self_test(work: Path, grid, assets: Path):
     shotlist = json.loads((d / "shotlist.json").read_text())
     shotlist["shots"][0]["props"].pop("focal", None)
     bad = work / "grid-shotlist-nofocal.json"
-    bad.write_text(json.dumps(shotlist, indent=1))
+    bad.write_bytes((json.dumps(shotlist, indent=1)).encode("utf-8"))
     r = run([sys.executable, VALIDATOR, "--shotlist", bad,
              "--pool", d / "pool.json", "--cues",
              d / "cues.json", "--assets-dir", assets])
@@ -362,7 +362,7 @@ def self_test(work: Path, grid, assets: Path):
     sl2 = json.loads((d2 / "shotlist.json").read_text())
     sl2["shots"][0]["props"]["path"]["points"][-1] = [1.15, 0.4]
     bad2 = work / "grid-shotlist-pathout.json"
-    bad2.write_text(json.dumps(sl2, indent=1))
+    bad2.write_bytes((json.dumps(sl2, indent=1)).encode("utf-8"))
     r = run([sys.executable, VALIDATOR, "--shotlist", bad2,
              "--pool", d2 / "pool.json", "--cues",
              d2 / "cues.json", "--assets-dir", assets])

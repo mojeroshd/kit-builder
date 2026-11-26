@@ -156,6 +156,57 @@ def check_named_input(path, what):
     return p
 
 
+class IncompleteError(Exception):
+    """Render-readiness is UNDERIVABLE from the lock (v2.11,
+    Class M1, F-41): the lock's dependency closure does not
+    resolve, so whether `npm ci` can install the project
+    cannot be proven from the lock's own data. Distinct from
+    the SystemExit refusals — the project is not proven
+    unready; the check could not complete."""
+
+
+def _resolve_lock_entry(packages, name, parent_path):
+    """npm's resolution: the entry for `name` as seen from
+    `parent_path` — the nearest node_modules ancestor wins,
+    the root install is the fallback."""
+    path = parent_path
+    while True:
+        cand = (f"{path}/node_modules/{name}" if path
+                else f"node_modules/{name}")
+        if cand in packages:
+            return cand
+        if not path:
+            return None
+        path = path.rsplit("/node_modules/", 1)[0] \
+            if "/node_modules/" in path else ""
+
+
+def _lock_closure_missing(packages, root_deps):
+    """Walk the dependency closure from the root's declared
+    dependencies over the lock's own entries. Returns the
+    list of (requirer, name) pairs that resolve to no entry.
+    Optional dependencies are exempt (npm legitimately
+    omits uninstalled optional entries)."""
+    missing = []
+    seen = set()
+    queue = [("", name) for name in root_deps]
+    while queue:
+        parent, name = queue.pop()
+        entry_path = _resolve_lock_entry(packages, name, parent)
+        if entry_path is None:
+            missing.append((parent or "<root>", name))
+            continue
+        if entry_path in seen:
+            continue
+        seen.add(entry_path)
+        entry = packages.get(entry_path) or {}
+        optional = set(entry.get("optionalDependencies") or {})
+        for dep in (entry.get("dependencies") or {}):
+            if dep not in optional:
+                queue.append((entry_path, dep))
+    return missing
+
+
 def check_render_ready(pkg_path, lock_path):
     """Fail unless the packaged project can actually render: its
     package.json declares @remotion/cli and the packaged lock's
@@ -198,6 +249,24 @@ def check_render_ready(pkg_path, lock_path):
             "installs no package providing the `remotion` bin "
             "(@remotion/cli) — regenerate the lock from the project's "
             "package.json")
+    # v2.11 (Class M1, F-41): presence is not readiness. A
+    # lock can carry every presence answer (>= 7 entries, a
+    # bin provider) while its dependency closure does not
+    # resolve — `npm ci` then fails on the render box, after
+    # the package shipped. Derive completeness from the
+    # lock's own data: walk the closure from the declared
+    # dependencies; anything unresolvable makes readiness
+    # UNDERIVABLE — INCOMPLETE, not a packaged zip.
+    if isinstance(lock.get("packages"), dict):
+        missing = _lock_closure_missing(lock["packages"], deps)
+        if missing:
+            raise IncompleteError(
+                "render-readiness cannot be derived: the "
+                "lock's dependency closure does not resolve — "
+                + ", ".join(f"{name} (required by {parent})"
+                            for parent, name in missing)
+                + " — regenerate the lock from the project's "
+                "package.json")
 
 
 def main() -> int:
@@ -345,7 +414,11 @@ def main() -> int:
                          "— refusing to package a linked file")
     if lock_given.is_file():
         lock = lock_given
-    check_render_ready(pkg, lock)
+    try:
+        check_render_ready(pkg, lock)
+    except IncompleteError as exc:
+        print(f"INCOMPLETE: {exc}")
+        return 3
 
     out = Path(args.out).expanduser().resolve()
     written = []

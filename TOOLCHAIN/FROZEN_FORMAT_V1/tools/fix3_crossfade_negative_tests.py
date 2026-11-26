@@ -44,8 +44,15 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 BUILD = HERE / "build_manifest.mjs"
-LAB = Path("/home/hatch/workspace/studio-work/runtime/"
-           "lab-v29/frozen/shotlist.json")
+# Item 41 (v2.11, K2a): the lab packet lives in the runtime
+# tree BESIDE whichever checkout this file runs from — derive
+# it from the repo root (HERE is TOOLCHAIN/FROZEN_FORMAT_V1/
+# tools; parents[2] is the repo root and parents[3] the
+# studio-work tree that holds runtime/). The v2.10 file
+# hardcoded one machine's absolute path, so the suite
+# silently tested nothing anywhere else.
+LAB = (HERE.parents[3] / "runtime" / "lab-v29"
+       / "frozen" / "shotlist.json")
 
 FAILURES = []
 
