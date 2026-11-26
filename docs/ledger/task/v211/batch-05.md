@@ -660,3 +660,47 @@ constants live with their derivation):
   refusal and the E10 corpus against the real seal.
   Batch 8-F's acceptance precondition on this gate is
   satisfied.
+
+## 9. Coordinator review (two-stage, 2026-11-26)
+
+**Stage 1 — spec compliance: PASS, both gates.** (a) The
+oracle consumes rendered pixels only; the three tolerance
+constants exist as named constants with derivations
+(coordinator grep: PIXEL_ORACLE_TOLERANCE_PX=2,
+PIXEL_ORACLE_DELTA_TOLERANCE=1.5, ORACLE_CHANNEL_EPS=3 —
+the §1.4 draft's eps=8 was superseded by the §5 ladder
+derivation, recorded, not silent). (b) Registration is
+default-on in the draw path; the residual set in code is
+exactly {chart-marker, chart-donut-segment} (coordinator
+grep of layout.mjs), each with its reason; ERRATA E-2's
+coverage test (R-1) is built and re-runnable at Batch 7's
+exit. (c) The alignment artifact binds Batch 2's sealed
+narration hash and Batch 3's ONE normalizer; the gate
+split is honoured — verdicts recorded separately, and
+Batch 8-F's precondition on gate (c) is met. NOT built,
+as ordered: section D replacement (H/Batch 7), item 30/36
+proofs, the 600-config sweep (K2b/Batch 9). Diff =
+exactly the 4 in-scope code files + records; zero goldens
+(coordinator-verified). The two brief corrections (E8
+corpus, O-4 anchor re-base) are evidence-backed,
+reproduced on pristine a765244, and recorded in §2.2/§6 —
+accepted; the shipped-master corroboration (15.26) is
+correctly NOT used as the anchor.
+
+**Stage 2 — quality: PASS.** Coordinator re-ran
+`test_v211_batch5.py` on the branch tip: 19/19 OK. After
+merging into task/v211-build (b1c1d3b, no conflicts — the
+two batches touched disjoint files), the coordinator
+re-ran on the MERGED tree: batch1 OK, batch2 OK, batch3
+OK, batch4 ALL PASS, batch5 OK, test_episode_state OK.
+The three post-mortems (density-projected bounds,
+onset-guided cross-validation, anchor provenance) are
+root fixes in the shared code with lessons recorded, not
+fixture patches. Residual risks in §8.2 (alignment build
+~20 s, oracle ink threshold tuned to light pages) are
+honestly named and land on the right consumers (H keeps
+the differential/ink split).
+
+**Verdict: Batch 5 ACCEPTED — gate (a)+(b) PASS, gate
+(c) PASS.** Lessons stay append-ready in
+lessons-pending-batch5.json (rebind path, as Batches 1–4).
