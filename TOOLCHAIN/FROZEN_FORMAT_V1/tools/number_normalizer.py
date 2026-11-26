@@ -267,6 +267,11 @@ def _ns_value(word):
     return int(m.group(1).replace(",", ""))
 
 
+def ns_value(word):
+    """Public: the integer of an Ns token, or None."""
+    return _ns_value(word)
+
+
 def _decade_start(value):
     """The decade a value names: a 2-digit form is a 1900s
     decade ("'70s" -> 1970); longer forms floor to their own
@@ -279,21 +284,52 @@ def _decade_start(value):
 def decade_word_forms(decade_start):
     """Spoken forms of a decade: the century-pair form
     ("nineteen seventies") and the bare form ("seventies" —
-    '1970s' spoken "the seventies" is clean, item 24)."""
-    century, tens = divmod(int(decade_start), 100)
+    '1970s' spoken "the seventies" is clean, item 24). The
+    round-century decades have their own shapes: the 1000s
+    are "ten hundreds", the 2000s "two thousands"."""
+    decade_start = int(decade_start)
+    if decade_start == 2000:
+        return [["two", "thousands"]]
+    century, tens = divmod(decade_start, 100)
+    if tens == 0:
+        return [words_for_int(century) + ["hundreds"]]
     word = DECADE_WORDS[tens // 10]
     return [words_for_int(century) + [word], [word]]
 
 
-def ns_variants(word):
-    """Every legitimate spoken expansion of an Ns display
-    token: the quantity's forms, the plural-scale form where
-    the value is a round scale ("1000s" generates
-    "thousands"), and the decade forms."""
+def decade_canonical(word):
+    """The canonical spoken form of an Ns token AS a decade:
+    "1970s" -> ["nineteen", "seventies"], "'70s" ->
+    ["seventies"], "1000s" -> ["ten", "hundreds"]."""
     value = _ns_value(word)
     if value is None:
         return None
-    variants = spoken_variants_for_int(value)
+    if value < 100:
+        tens = (value % 100) // 10
+        if tens in DECADE_WORDS:
+            return [DECADE_WORDS[tens]]
+        return None
+    return decade_word_forms(_decade_start(value))[0]
+
+
+def ns_variants(word):
+    """Every legitimate spoken expansion of an Ns display
+    token: the decade's canonical form first (a decade token
+    is spoken as its decade), then the quantity's forms, the
+    plural-scale form where the value is a round scale
+    ("1000s" generates "thousands"), and the remaining
+    decade forms."""
+    value = _ns_value(word)
+    if value is None:
+        return None
+    variants = []
+    canonical = decade_canonical(word)
+    if canonical is not None:
+        variants.append(canonical)
+    quantity = value if value >= 100 else _decade_start(value)
+    for form in spoken_variants_for_int(quantity):
+        if form not in variants:
+            variants.append(form)
     plural = {100: "hundreds", 1000: "thousands",
               1000000: "millions", 1000000000: "billions"}
     if value in plural and [plural[value]] not in variants:

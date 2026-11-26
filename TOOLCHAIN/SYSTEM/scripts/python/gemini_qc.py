@@ -458,10 +458,17 @@ def _normalizer():
         path = (Path(__file__).resolve().parents[3]
                 / "FROZEN_FORMAT_V1" / "tools"
                 / "number_normalizer.py")
-        spec = importlib.util.spec_from_file_location(
-            "number_normalizer", path)
-        mod = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(mod)
+        if path.is_file():
+            spec = importlib.util.spec_from_file_location(
+                "number_normalizer", path)
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+        else:
+            # Copied away from the repo tree (a mutation
+            # harness execs a copy from a temp dir): resolve
+            # the ONE module through the import system.
+            import number_normalizer
+            mod = number_normalizer
         _NORMALIZER = mod
     return _NORMALIZER
 

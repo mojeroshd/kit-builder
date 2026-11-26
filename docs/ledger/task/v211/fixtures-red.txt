@@ -1,46 +1,44 @@
-=== RED run, batch-3 fixture suite, pre-fix code (baseline e2b7ee1, pristine worktree) ===
-interpreter: python3.12 (system)
+RED RUN — fixtures against pre-fix code (baseline 3303ae5, pristine worktree kit-wt-v211-base)
+Command: python3 scripts/test_v211_batch1.py (python 3.12.3)
+Date: 2026-11-26
 
-test_1000s_generates_thousands (__main__.GeminiGrammar.test_1000s_generates_thousands) ... FAIL
-test_decades_fold (__main__.GeminiGrammar.test_decades_fold) ... FAIL
-test_decimal_folding_control (__main__.GeminiGrammar.test_decimal_folding_control) ... ok
-test_item17_no_g_rounding (__main__.GeminiGrammar.test_item17_no_g_rounding) ... FAIL
-test_item18_point_decimals_fold (__main__.GeminiGrammar.test_item18_point_decimals_fold) ... FAIL
-test_item19_leading_point (__main__.GeminiGrammar.test_item19_leading_point) ... FAIL
-test_item20_list_sum_both_directions (__main__.GeminiGrammar.test_item20_list_sum_both_directions) ... FAIL
-test_item20_positive_intra_number_and (__main__.GeminiGrammar.test_item20_positive_intra_number_and) ... ok
-test_item21_s_has_and_question_forms (__main__.GeminiGrammar.test_item21_s_has_and_question_forms) ... FAIL
-test_item21_s_swap_never_silent_control (__main__.GeminiGrammar.test_item21_s_swap_never_silent_control) ... ok
-test_item21_undecidable_s_is_a_minor (__main__.GeminiGrammar.test_item21_undecidable_s_is_a_minor) ... FAIL
-test_residuals_never_silent_control (__main__.GeminiGrammar.test_residuals_never_silent_control) ... ok
-test_1000s_keeps_of_as_its_own_token (__main__.NormalizerDirect.test_1000s_keeps_of_as_its_own_token) ... ERROR
-test_and_rule (__main__.NormalizerDirect.test_and_rule) ... ERROR
-test_possessive_s_guard (__main__.NormalizerDirect.test_possessive_s_guard) ... ERROR
-test_round_trip_decimals_grid (__main__.NormalizerDirect.test_round_trip_decimals_grid) ... ERROR
-test_round_trip_ints (__main__.NormalizerDirect.test_round_trip_ints) ... ERROR
-test_words_generator_spot_values (__main__.NormalizerDirect.test_words_generator_spot_values) ... ERROR
-test_cross_tool_parity (__main__.ParityAndIdentity.test_cross_tool_parity) ... ERROR
-test_import_identity (__main__.ParityAndIdentity.test_import_identity) ... ERROR
-test_no_second_table_copy (__main__.ParityAndIdentity.test_no_second_table_copy) ... ERROR
-test_item22_between_without_and_fails (__main__.WordSyncGrammar.test_item22_between_without_and_fails) ... FAIL
-test_item22_folded_atom_ride_control (__main__.WordSyncGrammar.test_item22_folded_atom_ride_control) ... ok
-test_item22_one_and_two_fails (__main__.WordSyncGrammar.test_item22_one_and_two_fails) ... FAIL
-test_item22_spoken_and_pairs_control (__main__.WordSyncGrammar.test_item22_spoken_and_pairs_control) ... ok
-test_item24_1000s_pairs_and_keeps_of (__main__.WordSyncGrammar.test_item24_1000s_pairs_and_keeps_of) ... FAIL
-test_item24_bare_decade_display (__main__.WordSyncGrammar.test_item24_bare_decade_display) ... FAIL
-test_item24_decade_pairs_with_bare_spoken_form (__main__.WordSyncGrammar.test_item24_decade_pairs_with_bare_spoken_form) ... FAIL
-test_s_pairs_by_context (__main__.WordSyncGrammar.test_s_pairs_by_context) ... FAIL
-test_s_swap_fails_control (__main__.WordSyncGrammar.test_s_swap_fails_control) ... ok
-test_s_unexpanded_atom_control (__main__.WordSyncGrammar.test_s_unexpanded_atom_control) ... ok
+test_forced_crlf_breaks_naive_stream_not_contract (__main__.ByteIdentity.test_forced_crlf_breaks_naive_stream_not_contract) ... ok
+test_git_show_digest_uses_blob_bytes (__main__.ByteIdentity.test_git_show_digest_uses_blob_bytes) ... ERROR
+test_migrated_writers_have_no_text_mode_record_writes (__main__.ByteIdentity.test_migrated_writers_have_no_text_mode_record_writes) ... FAIL
+test_section_that_did_not_run_is_incomplete (__main__.CheckRenderOutcomesHelper.test_section_that_did_not_run_is_incomplete) ... ERROR
+test_exactly_one_runner_and_consumers_share_it (__main__.ImportIdentity.test_exactly_one_runner_and_consumers_share_it) ... FAIL
+test_complete_closure_control_packages (__main__.PackagerClosure.test_complete_closure_control_packages) ... ok
+test_seven_package_stub_with_broken_closure (__main__.PackagerClosure.test_seven_package_stub_with_broken_closure) ... FAIL
+test_item40b_backslash_exclusion (__main__.PathSemantics.test_item40b_backslash_exclusion) ... ERROR
+test_item41_lab_path_derived_from_repo (__main__.PathSemantics.test_item41_lab_path_derived_from_repo) ... FAIL
+test_boxes_default_actions_needs_exception (__main__.QuotaGuard.test_boxes_default_actions_needs_exception) ... ERROR
+test_race_two_reserves_one_wins (__main__.QuotaGuard.test_race_two_reserves_one_wins) ... ERROR
+test_unreadable_outcomes_is_distinguished (__main__.RenderChunksOutcomes.test_unreadable_outcomes_is_distinguished) ... ERROR
+test_cannot_run_is_incomplete (__main__.RunnerStatusModel.test_cannot_run_is_incomplete) ... ERROR
+test_data_derived_na_music_only (__main__.RunnerStatusModel.test_data_derived_na_music_only) ... ERROR
+test_data_derived_na_no_photo_packet (__main__.RunnerStatusModel.test_data_derived_na_no_photo_packet) ... ERROR
+test_declared_na_is_refused (__main__.RunnerStatusModel.test_declared_na_is_refused) ... ERROR
+test_errors_are_fail_and_items_pass (__main__.RunnerStatusModel.test_errors_are_fail_and_items_pass) ... ERROR
+test_meta_new_check_shape (__main__.RunnerStatusModel.test_meta_new_check_shape) ... ERROR
+test_presence_shape_zero_items_incomplete (__main__.RunnerStatusModel.test_presence_shape_zero_items_incomplete) ... ERROR
+test_seal_marker_roundtrip (__main__.RunnerStatusModel.test_seal_marker_roundtrip) ... ERROR
+test_no_draft_prints_loud_skipped_notice (__main__.StagePreflightDiagnostic.test_no_draft_prints_loud_skipped_notice) ... FAIL
+test_full_control_with_narration_writes_record (__main__.StillPreflightMigration.test_full_control_with_narration_writes_record) ... skipped 'face layer needs cv2 (python3.13 + kitdeps313)'
+test_without_narration_is_incomplete_exit3 (__main__.StillPreflightMigration.test_without_narration_is_incomplete_exit3) ... FAIL
+test_zero_shots_is_incomplete_exit3 (__main__.StillPreflightMigration.test_zero_shots_is_incomplete_exit3) ... FAIL
+test_unopenable_still_is_incomplete (__main__.StillsPackMissingStill.test_unopenable_still_is_incomplete) ... FAIL
+test_region_bearing_block_control_passes (__main__.ValidatorMigration.test_region_bearing_block_control_passes) ... ok
+test_regionless_block_is_incomplete (__main__.ValidatorMigration.test_regionless_block_is_incomplete) ... FAIL
+test_with_narration_control_passes (__main__.ValidatorMigration.test_with_narration_control_passes) ... ok
+test_without_narration_is_incomplete (__main__.ValidatorMigration.test_without_narration_is_incomplete) ... FAIL
+test_zero_shots_is_incomplete (__main__.ValidatorMigration.test_zero_shots_is_incomplete) ... FAIL
+test_zero_checked_gates_are_incomplete (__main__.WindowGatesMigration.test_zero_checked_gates_are_incomplete) ... FAIL
+test_carry_atom_starting_after_shot_end_is_incomplete (__main__.WordSyncTerminalCarry.test_carry_atom_starting_after_shot_end_is_incomplete) ... FAIL
 
-Ran 31 tests in 0.013s
 
-FAILED (failures=14, errors=9)
+FAILED (failures=13, errors=14, skipped=1)
 
-Reading: 14 FAIL = the target defect shapes failing for their
-target reasons (items 17, 18, 19, 20-list, 21, decades,
-1000s, 22 x2, 24 x3, 's pairing). 9 ERROR = the shared
-normalizer module does not exist at baseline (the build
-target itself). 8 ok = pass-by-design controls (decimal
-folding, intra-number 'and', is/has swap guards, residual
-forms, folded-atom ride, spoken-'and' pairing, 's identity).
+Passing on baseline BY DESIGN (controls + the CRLF mechanism demonstration):
+ - test_forced_crlf_breaks_naive_stream_not_contract (mechanism proof; site migration is asserted by test_migrated_writers_*, red above)
+ - test_complete_closure_control_packages / test_region_bearing_block_control_passes / test_with_narration_control_passes (controls)
+Skipped: test_full_control_with_narration_writes_record (cv2 absent under 3.12; runs under 3.13+kitdeps313)

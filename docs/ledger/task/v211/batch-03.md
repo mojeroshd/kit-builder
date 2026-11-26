@@ -267,4 +267,124 @@ way (a sequence never equates to a sum under this grammar).
 
 ## Fixtures and red/green receipts
 
-(appended as the batch lands)
+RED (against pre-fix e2b7ee1, pristine worktree
+kit-wt-v211-b3-base): 31 tests — 14 FAIL for the target
+reasons, 9 ERROR (number_normalizer module missing), 8
+pass-by-design controls. Receipt:
+`fixtures-red-batch3.txt` beside this ledger; raw log in
+`~/workspace/studio-work/runtime/v211-batch3-work/`.
+
+GREEN (branch code, final): 31 tests OK in 9.281 s
+(py3.12). Receipt: `fixtures-green-batch3.txt`.
+
+NOTE — receipt filename collision (records defect, fixed
+in this batch's final commit): the brief names the
+receipts `fixtures-red.txt` / `fixtures-green.txt`, but
+Batch 1 already owns those exact paths for its own
+receipts. This batch's first receipt commit overwrote
+Batch 1's `fixtures-red.txt`; the file is restored
+byte-identical from e2b7ee1 in the final commit and the
+batch-3 receipts live at the batch-scoped names above.
+Later batches should use batch-scoped receipt names from
+the start.
+
+## What landed
+
+- `TOOLCHAIN/FROZEN_FORMAT_V1/tools/number_normalizer.py`
+  (new): the ONE grammar — tables (units/tens/scales/
+  plural scales/decade words/ordinals/abbreviations as
+  data), the value→words generators, `parse_number_run`
+  (exact Decimal canonical tokens, decade tokens,
+  point-fractions read as digit sequences, "and" only
+  after hundred/scale, bare consecutive units stay a
+  sequence), the 's context rule, the Ns variant set,
+  and `canonical_tokens` with the declared consumption
+  order. Placement follows the Batch 1 precedent (shared
+  modules live in the frozen tools dir; consumers load by
+  file location, episode_state/check_runner pattern).
+- `gemini_qc.py`: the private grammar (old lines 431–659)
+  DELETED; `_normalize_tokens`/`diff_transcript` delegate
+  to the normalizer; undecidable 's surfaces as a minor
+  finding of type "ambiguous_form"; the number tripwire
+  counts `num<` and `dec<` definite tokens. `_TOKEN_RE`
+  kept (still used by the audio pass for token counting).
+- `word_sync_audit.py`: ONES/TENS, `_DECADE_WORDS`,
+  `_ORDINAL_WORD`, `_ABBREV`, `_conjunction_form` DELETED;
+  `num_words`, `expand_atom`, `expand_variants` delegate;
+  `expand_atom`/`expand_variants` take following-token
+  context (display side: next tokens; ASR side: next atom
+  parts via `asr_form_stream`); the conjunction ride now
+  requires `nn.and_joins_number` on the accumulated
+  phrase (item 22); `canonical_sequence` exposes the
+  shared canonical stream.
+- `scripts/test_v211_batch3.py`: the 31-fixture suite
+  (value/word cases, 's cases, decade cases, cross-tool
+  parity + consumption order, import-identity, the
+  no-second-copy structural test, the round-trip property
+  over 0..999,999 + a decimals grid, residual findings).
+
+## Post-mortems
+
+1. **'s participle refinement (found by the pinned
+   gemini_qc suite during wiring).** First-cut context
+   rule read "what's written" as "has". Evidence:
+   test_gemini_qc's `test_subject_s_contractions_are_not_
+   false_majors`. Root cause: the rule keyed only on the
+   immediately following word (a participle ⇒ has), but
+   after a question stem a participle is passive ("what's
+   written" = is). Fix in the normalizer: been/gone ⇒
+   has; other participles ⇒ question stem or a following
+   "by" ⇒ is, an object following ⇒ has, standing alone
+   ⇒ undecidable. Suite green after the fix; no fixture
+   was weakened.
+2. **Mutation-copy loader (found by fix2_pinning).**
+   First green attempt of fix2_pinning failed:
+   FileNotFoundError for `number_normalizer.py` under a
+   /tmp dir. Root cause: the pinning suite's mutation
+   harness execs a mutated COPY of word_sync_audit.py
+   from a temp dir; the sibling-file loader assumed
+   co-location. Fix: both consumers' `_normalizer()`
+   loaders fall back to resolving the ONE module through
+   the import system when the sibling/repo path is
+   absent — never a second copy. Pinning green after.
+3. **Receipt overwrite** — see the collision note above;
+   root cause was following the brief's receipt filenames
+   without checking that Batch 1 already owned them.
+
+## Suite results vs baseline
+
+Full table in `fixtures-green-batch3.txt`. Summary:
+every baseline suite reproduces its baseline verdict
+exactly — test_gemini_qc 42 OK; test_v211_batch1 34 OK
+(skipped=1); fix2/fix3 wordsync PASS; fix2/fix3
+validator PASS; fix2_pinning all pass; v27 54/55 with
+the same sole pre-existing edge_grid harness failure.
+No red was triaged as a regression; the two deviations
+encountered are post-mortems 1–2 above, both fixed in
+the consumers/normalizer, not in the suites.
+
+## Goldens
+
+`git diff e2b7ee1..HEAD --name-only` + working tree:
+number_normalizer.py, word_sync_audit.py, gemini_qc.py,
+batch-03.md, fixtures-red-batch3.txt,
+fixtures-green-batch3.txt, test_v211_batch3.py (and the
+fixtures-red.txt restoration, byte-identical to
+e2b7ee1). Zero golden files.
+
+## Deferrals / open
+
+- OQ-5 acceptance of the list/sum fixtures: PENDING
+  (coordinator ruling), as pre-registered above.
+- Lessons: append-ready entries in
+  `lessons-pending-batch3.json`; NOT appended here
+  (lesson-ID collision across branches — the coordinator
+  appends after convergence, same as Batch 1).
+- Residuals by design (brief §3 P-5): "three quarters"
+  and "three dollars twenty-five" produce findings,
+  never silent folds. Design residual: "twenty
+  twenty-five" resolves to the year reading under
+  max-length consumption (vetted R6 design; the class
+  map names it a triage residual).
+- ERRATA-1: checked — nothing touches Batch 3; nothing
+  to honour.

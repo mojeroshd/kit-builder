@@ -80,42 +80,69 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 DEFAULT_LIMITS = HERE.parent / "src" / "limits.json"
 
-ONES = ["zero", "one", "two", "three", "four", "five", "six", "seven",
-        "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen",
-        "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"]
-TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy",
-        "eighty", "ninety"]
+# The ONE number grammar (v2.11, Class N): the tables, the
+# value->words generator, the decade/ordinal forms and the
+# conjunction rule live in number_normalizer.py, shared with
+# gemini_qc. The private copies that stood here (the ONES/TENS
+# tables, num_words' body, _DECADE_WORDS, _ORDINAL_WORD,
+# _ABBREV, _conjunction_form) are DELETED — items 21/22/24
+# are their defect record. What remains are delegating
+# aliases under the established public names
+# (validate_shotlist and narration_assembly consume num_words
+# and expand_variants from this module).
+
+_NORMALIZER = None
+
+
+def _normalizer():
+    """The shared number normalizer (v2.11, Class N): loaded
+    by file location and cached — every consumer resolves
+    the ONE number_normalizer.py file. When this module has
+    been copied away from its home (the pinning suite's
+    mutation harness execs a mutated copy from a temp dir),
+    the sibling file is absent and the ONE module resolves
+    through the import system instead — never a second
+    copy."""
+    global _NORMALIZER
+    if _NORMALIZER is None:
+        sibling = HERE / "number_normalizer.py"
+        if sibling.is_file():
+            import importlib.util
+            spec = importlib.util.spec_from_file_location(
+                "number_normalizer", sibling)
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            _NORMALIZER = mod
+        else:
+            import number_normalizer
+            _NORMALIZER = number_normalizer
+    return _NORMALIZER
+
+
+nn = _normalizer()
+
+ONES = nn.ONES_WORDS
+TENS = nn.TENS_WORDS
+_NUMBER_WORDS = nn.NUMBER_WORDS
+_NUMBER_TAIL_WORDS = nn.NUMBER_TAIL_WORDS
 
 
 def num_words(n: int) -> list[str]:
-    """Spoken word forms for a non-negative integer, the full
-    realistic narration range (units through billions).
+    """Spoken word forms for a non-negative integer — the
+    shared normalizer's generator (v2.11, Class N), kept
+    under its established name: validate_shotlist builds
+    its number-word set from this function, and the v2.6
+    uniform-recursion fix (a display "$12,500" expands to
+    the full spoken form at any magnitude) lives in the
+    generator itself."""
+    return nn.words_for_int(n)
 
-    v2.6 (red-team A1): the v2.5 form returned [str(n)] for
-    n >= 10000, so a correctly-timed display token like "$12,500"
-    expanded to the bogus single form "12500" against ASR's
-    "twelve thousand five hundred" — a false FAIL that also
-    desynced the pairing cursor for every later token in the
-    statement. The recursion is now uniform: each scale
-    (thousand / million / billion) spells its multiplier with
-    the same function, so the expansion matches the spoken forms
-    at any magnitude a money-history narration can reach."""
-    if n < 20:
-        return [ONES[n]]
-    if n < 100:
-        t, r = divmod(n, 10)
-        return [TENS[t]] + ([ONES[r]] if r else [])
-    if n < 1000:
-        h, r = divmod(n, 100)
-        out = [ONES[h], "hundred"]
-        return out + (num_words(r) if r else [])
-    for scale, name in ((10 ** 9, "billion"), (10 ** 6, "million"),
-                        (10 ** 3, "thousand")):
-        if n >= scale:
-            q, r = divmod(n, scale)
-            out = num_words(q) + [name]
-            return out + (num_words(r) if r else [])
-    raise AssertionError(f"num_words: unhandled {n}")
+
+def canonical_sequence(text):
+    """The shared normalizer's canonical token stream for a
+    text — the same stream gemini_qc diffs against (the
+    cross-tool parity surface, Class N)."""
+    return nn.canonical_tokens(text)
 
 
 # Cyrillic -> Latin transliteration (v2.7, harvest-5 F10 /
@@ -160,7 +187,8 @@ def norm(s: str) -> str:
     return "".join(c for c in s if c.isalnum() or c == "'")
 
 
-def expand_atom(word: str) -> list[str]:
+def expand_atom(word: str, nxt: str = None,
+                nxt2: str = None) -> list[str]:
     """Atom or display token -> spoken word forms (normalized).
 
     ONE expansion shared by the ASR side and the display side
@@ -169,135 +197,82 @@ def expand_atom(word: str) -> list[str]:
     `$42.22`, `42.22` and the ASR atom `$42.22` all expand alike;
     the decimal part expands as `point` + digit words, so a wrong
     decimal digit against speech still differs and fails.
-    """
+
+    v2.11 (Class N): the forms come from the shared
+    normalizer — decades (incl. the bare '70s/'60s forms and
+    "1000s", item 24), ordinals, and contractions, whose 's
+    expands by following-word context (nxt / nxt2 — the next
+    display token, or the next ASR atom part; item 21). An
+    undecidable 's returns the identity form: it pairs by
+    identity only, never by both readings."""
     core = word.strip()
     if core.startswith("$"):
         core = core[1:]
     core = core.rstrip(".,;:!?")
-    m_ord = re.fullmatch(r"(\d+)(st|nd|rd|th)", core.lower())
+    lowered = core.lower()
+    m_ord = re.fullmatch(r"(\d+)(st|nd|rd|th)", lowered)
     if m_ord:
-        return _ordinal_forms(int(m_ord.group(1)))
-    # Spelled-out decades (v2.10, lab F-SYNC-1): "1970s" is
-    # spoken "nineteen seventies" — v2.9 returned the digit
-    # string itself, which pairs with nothing a narrator says,
-    # so a locked "nineteen seventies" could never pair with
-    # the ASR's digit atom (and the digit display token could
-    # never pair with spelled ASR atoms).
-    m_dec = re.fullmatch(r"(\d{2})(\d)0s", core.lower())
-    if m_dec:
-        hi, tens = int(m_dec.group(1)), int(m_dec.group(2))
-        if tens == 0:
-            if hi == 20:
-                return ["two", "thousands"]
-            return [norm(w) for w in num_words(hi)] + ["hundreds"]
-        return [norm(w) for w in num_words(hi)] + [_DECADE_WORDS[tens]]
-    if norm(word) in _ABBREV:
-        return [_ABBREV[norm(word)]]
+        return nn.ordinal_forms(int(m_ord.group(1)))
+    if nn.ns_value(lowered) is not None:
+        return [norm(w) for w in nn.ns_variants(lowered)[0]]
+    if "'" in lowered:
+        forms = nn.contraction_forms(lowered, nxt, nxt2)
+        if forms is not None:
+            return [norm(w) for w in forms]
+        return [norm(word)]
+    if norm(word) in nn.ABBREV:
+        return [nn.ABBREV[norm(word)]]
     m = re.fullmatch(r"(\d[\d,]*)(\.\d+)?(%)?", core)
     if m and core[0].isdigit():
-        n = int(m.group(1).replace(",", ""))
-        forms = [norm(w) for w in num_words(n)]
-        if m.group(2):
-            forms.append("point")
-            forms += [ONES[int(d)] for d in m.group(2)[1:]]
+        from decimal import Decimal
+        value = Decimal(core.rstrip("%").replace(",", ""))
+        forms = [norm(w) for w in nn.words_for_decimal(value)]
         if m.group(3):
             forms.append("percent")
         return forms
     return [norm(word)]
 
 
-_DECADE_WORDS = {1: "tens", 2: "twenties", 3: "thirties",
-                 4: "forties", 5: "fifties", 6: "sixties",
-                 7: "seventies", 8: "eighties", 9: "nineties"}
-
-_ORDINAL_WORD = {
-    "one": "first", "two": "second", "three": "third",
-    "five": "fifth", "eight": "eighth", "nine": "ninth",
-    "twelve": "twelfth", "twenty": "twentieth",
-    "thirty": "thirtieth", "forty": "fortieth",
-    "fifty": "fiftieth", "sixty": "sixtieth",
-    "seventy": "seventieth", "eighty": "eightieth",
-    "ninety": "ninetieth", "hundred": "hundredth",
-    "thousand": "thousandth", "million": "millionth",
-    "billion": "billionth",
-}
-
-
-def _ordinal_forms(n: int) -> list[str]:
-    words = num_words(n)
-    last = words[-1]
-    words[-1] = _ORDINAL_WORD.get(last, last + "th")
-    return words
-
-
-# Abbreviations expand to the word actually spoken (v2.7,
-# harvest-5 F7): display "Dr." vs speech "doctor" and display
-# "St." vs speech "saint" both failed pairing in v2.6 — the
-# expansion is symmetric, so either side may carry either form.
-# Only unambiguous narration abbreviations are listed.
-_ABBREV = {
-    "dr": "doctor", "st": "saint", "mr": "mister",
-    "mrs": "missus", "ms": "miss", "ave": "avenue",
-    "blvd": "boulevard", "mt": "mount", "gen": "general",
-    "sen": "senator", "rep": "representative",
-    "gov": "governor", "capt": "captain", "lt": "lieutenant",
-    "col": "colonel", "sgt": "sergeant", "rev": "reverend",
-    "hon": "honorable", "jr": "junior", "sr": "senior",
-    "vs": "versus",
-}
-
-
-_NUMBER_WORDS = (set(ONES) | set(TENS)
-                 | {"hundred", "thousand", "million", "billion"})
-_NUMBER_TAIL_WORDS = set(ONES) | set(TENS)
-
-
-def _conjunction_form(forms):
-    """The British-conjunction variant of a number's spoken
-    form (v2.10, lab F-SYNC-2): 'and' after the last
-    hundred/scale word when a smaller group follows —
-    [seven, hundred, two] -> [seven, hundred, and, two]. The
-    canonical expansion omits the conjunction, so without this
-    variant a locked "seven hundred and two" can never match
-    the folded ASR atom "$702" form-for-form."""
-    out = list(forms)
-    for i in range(len(out) - 2, -1, -1):
-        if out[i] in ("hundred", "thousand", "million", "billion"):
-            return out[:i + 1] + ["and"] + out[i + 1:]
-    return out
-
-
-def expand_variants(word: str) -> list[list[str]]:
-    """Every legitimate spoken expansion of a numeric display
-    token (v2.7, harvest-6 F-5 / RT-09). The canonical num_words
-    form comes first; the hundred-form ("thirteen hundred" for
-    1300) and the year-form ("nineteen twenty-nine" for 1929)
-    follow where they apply. Pairing accepts ANY variant — all
-    are things a narrator actually says — and a failure advances
-    the cursor by the SHORTEST variant, so a genuinely wrong
+def expand_variants(word: str, nxt: str = None,
+                    nxt2: str = None) -> list[list[str]]:
+    """Every legitimate spoken expansion of a display token
+    (v2.7, harvest-6 F-5 / RT-09). The canonical form comes
+    first; the hundred-form, year-form and conjunction form
+    follow where they apply — all generated by the shared
+    normalizer (v2.11, Class N), including the decade and
+    plural forms of Ns tokens ("1000s" generates "thousands"
+    as well as the decade forms) and the identity form of a
+    contraction (an ASR atom may carry the contraction
+    itself). Pairing accepts ANY variant — all are things a
+    narrator actually says — and a failure advances the
+    cursor by the SHORTEST variant, so a genuinely wrong
     number costs exactly one violation instead of eating the
     following words (the v2.6 cascade)."""
-    variants = [expand_atom(word)]
+    variants = [expand_atom(word, nxt, nxt2)]
     core = word.strip()
     if core.startswith("$"):
         core = core[1:]
     core = core.rstrip(".,;:!?%")
+    lowered = core.lower()
+    ns = nn.ns_variants(lowered)
+    if ns is not None:
+        for form in ns:
+            form = [norm(w) for w in form]
+            if form not in variants:
+                variants.append(form)
+        return variants
+    if "'" in lowered \
+            and nn.contraction_forms(lowered, nxt, nxt2) is not None:
+        identity = [norm(word)]
+        if identity not in variants:
+            variants.append(identity)
+        return variants
     if re.fullmatch(r"\d[\d,]*", core):
         n = int(core.replace(",", ""))
-        if 1100 <= n <= 9999 and n % 100 == 0:
-            hundred = [norm(w) for w in num_words(n // 100)] + ["hundred"]
-            if hundred not in variants:
-                variants.append(hundred)
-        if 1100 <= n <= 2099:
-            hi, lo = divmod(n, 100)
-            if lo:
-                year = ([norm(w) for w in num_words(hi)]
-                        + [norm(w) for w in num_words(lo)])
-                if year not in variants:
-                    variants.append(year)
-        conj = _conjunction_form(variants[0])
-        if conj != variants[0] and conj not in variants:
-            variants.append(conj)
+        for form in nn.spoken_variants_for_int(n):
+            form = [norm(w) for w in form]
+            if form not in variants:
+                variants.append(form)
     return variants
 
 
@@ -311,18 +286,28 @@ def asr_form_stream(win_words):
     display `at` derived from that split lands on the same slice the
     auditor reconstructs (v2.5 class (v)).
     """
-    forms = []
+    parts_all = []
     for w in win_words:
         parts = w["word"].split()
         if not parts:
             continue
         step = (w["end"] - w["start"]) / len(parts)
         for k, part in enumerate(parts):
-            p_start = w["start"] + k * step
-            p_end = w["start"] + (k + 1) * step
-            fs = expand_atom(part)
-            for j, f in enumerate(fs):
-                forms.append((f, p_start, p_end, j, len(fs)))
+            parts_all.append((part, w["start"] + k * step,
+                              w["start"] + (k + 1) * step))
+    forms = []
+    for idx, (part, p_start, p_end) in enumerate(parts_all):
+        # v2.11 (Class N): each part expands with the NEXT
+        # parts as its following-word context — the shared
+        # normalizer's 's rule decides from them, exactly as
+        # the display side decides from the next tokens.
+        nxt = parts_all[idx + 1][0] if idx + 1 < len(parts_all) \
+            else None
+        nxt2 = parts_all[idx + 2][0] if idx + 2 < len(parts_all) \
+            else None
+        fs = expand_atom(part, nxt, nxt2)
+        for j, f in enumerate(fs):
+            forms.append((f, p_start, p_end, j, len(fs)))
     return forms
 
 
@@ -446,14 +431,21 @@ def pair_shot_full(shot, asr_words, variants=frozenset()):
     # stays. "Can begin" uses the pairing's own semantics: the
     # form must be a prefix of the token's identity form (or
     # the head of a numeric variant's expansion).
-    first_tok = next((t for t in tokens if norm(t)), None)
+    first_idx = next((ix for ix, t in enumerate(tokens) if norm(t)),
+                     None)
+    first_tok = tokens[first_idx] if first_idx is not None else None
     if first_tok is not None:
         nt0 = norm(first_tok)
-        if expand_atom(first_tok) != [nt0]:
-            heads = {v[0] for v in expand_variants(first_tok) if v}
+        fc1 = tokens[first_idx + 1] if first_idx + 1 < len(tokens) \
+            else None
+        fc2 = tokens[first_idx + 2] if first_idx + 2 < len(tokens) \
+            else None
+        if expand_atom(first_tok, fc1, fc2) != [nt0]:
+            heads = {v[0] for v in expand_variants(first_tok, fc1, fc2)
+                     if v}
             can_start = lambda f: f in heads or any(
                 "".join(v).startswith(f)
-                for v in expand_variants(first_tok))
+                for v in expand_variants(first_tok, fc1, fc2))
         else:
             can_start = lambda f: nt0.startswith(f)
         while forms and forms[0][1] < shot["start"] \
@@ -499,7 +491,9 @@ def pair_shot_full(shot, asr_words, variants=frozenset()):
             pending_unit = None
             continue
         pending_unit = None
-        expected = expand_atom(tok)
+        _nxt_raw = tokens[i + 1] if i + 1 < len(tokens) else None
+        _nxt2_raw = tokens[i + 2] if i + 2 < len(tokens) else None
+        expected = expand_atom(tok, _nxt_raw, _nxt2_raw)
         digits = re.sub(r"\D", "", tok)
         pure_int = bool(digits) and "." not in tok and "%" not in tok
         if expected != [nt] or (pure_int and nt == digits):
@@ -516,8 +510,8 @@ def pair_shot_full(shot, asr_words, variants=frozenset()):
             if pure_int and cur < len(forms) \
                     and forms[cur][0] == digits:
                 matched = (forms[cur:cur + 1],)
-            for variant in (expand_variants(tok) if not matched
-                            else []):
+            for variant in (expand_variants(tok, _nxt_raw, _nxt2_raw)
+                            if not matched else []):
                 # Form-for-form first; then by concatenation —
                 # an ASR atom like "twenty-nine." expands to the
                 # single form "twentynine", the same speech as
@@ -573,7 +567,8 @@ def pair_shot_full(shot, asr_words, variants=frozenset()):
                 # Advance by the SHORTEST legitimate variant: the
                 # spoken number's own length, so the failure cannot
                 # eat the words after it (harvest-6 F-5 cascade).
-                cur += max(1, min(len(v) for v in expand_variants(tok)))
+                cur += max(1, min(len(v) for v in expand_variants(
+                    tok, _nxt_raw, _nxt2_raw)))
             continue
         def _accumulate(start, use_carry):
             """Accumulate forms from `start` toward nt. Returns
@@ -637,14 +632,37 @@ def pair_shot_full(shot, asr_words, variants=frozenset()):
         # number tail word after, and the next ASR form a number
         # form that is not itself an explicit "and" (an explicit
         # ASR "and" pairs through the normal path below).
+        #
+        # v2.11 (Class N, item 22): the v2.10 guard accepted ANY
+        # number word before the "and", so a display "one and
+        # two" (a LIST) rode clean against ASR "one two" — the
+        # conjunction was never checked. The ride now requires
+        # the shared normalizer's rule (and_joins_number): the
+        # phrase accumulated before the "and" must contain a
+        # hundred or a scale word — "two hundred and fifty"
+        # rides, "one and two" fails pairing.
         if nt == "and" and carry is None and pairs \
                 and not pairs[-1].get("failed") \
                 and pairs[-1]["onset"] is not None and i > 0:
-            _prev_tok = tokens[i - 1]
             _nxt_tok = next((t for t in tokens[i + 1:]
                              if norm(t)), None)
-            if (norm(_prev_tok) in _NUMBER_WORDS
-                    or expand_atom(_prev_tok) != [norm(_prev_tok)]) \
+            # The phrase accumulated before the "and", as
+            # spoken forms: walk back over number words; a
+            # digit/decade token at the phrase's head
+            # contributes its canonical spoken forms.
+            _phrase = []
+            _j = i - 1
+            while _j >= 0 and norm(tokens[_j]) in _NUMBER_WORDS:
+                _phrase.append(norm(tokens[_j]))
+                _j -= 1
+            if _j >= 0:
+                _head = expand_atom(
+                    tokens[_j],
+                    tokens[_j + 1] if _j + 1 < len(tokens) else None)
+                if _head != [norm(tokens[_j])] \
+                        and any(c.isdigit() for c in tokens[_j]):
+                    _phrase.extend(_head)
+            if nn.and_joins_number(_phrase) \
                     and _nxt_tok is not None \
                     and norm(_nxt_tok) in _NUMBER_TAIL_WORDS \
                     and cur < len(forms) \
