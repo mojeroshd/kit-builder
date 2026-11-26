@@ -1,13 +1,13 @@
 {
  "tool": "still_preflight.py",
  "version": "2.10",
- "created": "2026-11-26T05:27:15.168372+00:00",
- "shotlist_sha256": "bf004c4ac474315cf7753a97de77c14adda31d4bdc7dad95c0c8fa902cc955ad",
+ "created": "2026-11-26T10:39:41.045872+00:00",
+ "shotlist_sha256": "9a817aebbd02a965d2a6fd003282313e267458e7d8c1e85e5754893ad8adf3cc",
  "pool_sha256": "6b1a857c5b5ff7addbe9f1ff8ad2769a5086022e7a4eb81e1901e2860bed1c18",
  "cues_sha256": "b17c0b5e52591b5f7cdfac5b19e0928f82cbdd5cf33db472784a7bc778e8b64e",
- "manifest_sha256": "0700c671ada0e862d55a62f705cfc69200d413d069a10ac99d2273f8f6c008e4",
- "manifest_540p_sha256": "afb6d221bcc1a796e84f64bc2b679957e21543159242a3419ce1def0cc83cafd",
- "pack_sha256": "21c031a886e2dd53cf64ce13c073ff708c21ed6cf84a13fdb6094548a5969936",
+ "manifest_sha256": "9ea69521c7baa2bf029682cbac631ae2f632ad61c5c01c6f472d93b49bc8a5e6",
+ "manifest_540p_sha256": "6056fe3c7080662c7d696ad43d9a09b5c4ef8aa0d24aef83d24ec72d7940c1e8",
+ "pack_sha256": "e86d3249afbcb40de95c3c3a5db533d47b30f41f7bbad67a0a13f6c567c6c767",
  "pack_dir": "/home/hatch/workspace/studio-work/runtime/e10/scenes/preflight-work/stills-pack",
  "stills_dir": "/home/hatch/workspace/studio-work/runtime/e10/scenes/stills",
  "fps": 30,
@@ -278,7 +278,7 @@
   {
    "shot_id": "E10_37",
    "key_still": "E10_37__final.png",
-   "key_still_sha256": "e1cfb46d666f72ea9f1fa4b878ee9f8421c56de58159f0b7e9ceafdf6505f476",
+   "key_still_sha256": "fe89e6d4b08df83c586bfae3f01783767b3567c5f87607eeed16ed8a7e76a1a0",
    "frame_in_shot": 187,
    "fps": 30
   },
@@ -582,7 +582,7 @@
   },
   "E10_37": {
    "still": "E10_37__final.png",
-   "still_sha256": "e1cfb46d666f72ea9f1fa4b878ee9f8421c56de58159f0b7e9ceafdf6505f476",
+   "still_sha256": "fe89e6d4b08df83c586bfae3f01783767b3567c5f87607eeed16ed8a7e76a1a0",
    "bbox": {
     "x": 375.59,
     "y": 428.26,
@@ -593,22 +593,22 @@
     {
      "side": "left",
      "file": "E10_37_edge-left.png",
-     "sha256": "9ab85d46b155a980afd7d5c8cf180e704c8abf6a59b9f63fb67cbda0c5d0b9be"
+     "sha256": "130e5db5434037b04684dbc019c83bc50f1f657c503c9095f7db794887c25b73"
     },
     {
      "side": "right",
      "file": "E10_37_edge-right.png",
-     "sha256": "78c3898cf795864e190b9f54ea648fce34c6f846530302589b808c701a4eb6c7"
+     "sha256": "cc2a44090ea4465606fc28b33be4784430425244a1cebb8c6094b5e16434144e"
     },
     {
      "side": "top",
      "file": "E10_37_edge-top.png",
-     "sha256": "fdf850ec6e3b2a8df66d9ea1e0cc245c92c2e08d2cae46a7d264197f97348849"
+     "sha256": "158281fde0d9f286fbae456fecf66cd09f2aacb5429337fd69af8535766715a9"
     },
     {
      "side": "bottom",
      "file": "E10_37_edge-bottom.png",
-     "sha256": "d26e3b4e479b0c30f35ad8cc59f00c823a7e3e3b28a9c259f56737c5b97b4e57"
+     "sha256": "12c99ece98d506a86d71dbc5c65f470137b7fe9ed1619a42f89bd1e01ec9d666"
     }
    ]
   }
@@ -738,7 +738,7 @@
   "dir": "/home/hatch/workspace/studio-work/runtime/e10/scenes/stills",
   "render_step": "host-render: stills rendered by the host project between the geometry and pack layers, from the manifest this record binds (manifest_sha256)",
   "count": 183,
-  "fingerprint": "3336d4ac9b5d78ca9a8e20e523fc361330a7a4b1047e79d39ea6256d08c1e090",
+  "fingerprint": "f57780d26ca7f733a97e937fc23255287654d513cb5cfb8c5d478c7179f3e89a",
   "files": [
    {
     "name": "E10_01__final.png",
@@ -1174,15 +1174,15 @@
    },
    {
     "name": "E10_37__final.png",
-    "sha256": "e1cfb46d666f72ea9f1fa4b878ee9f8421c56de58159f0b7e9ceafdf6505f476"
+    "sha256": "fe89e6d4b08df83c586bfae3f01783767b3567c5f87607eeed16ed8a7e76a1a0"
    },
    {
     "name": "E10_37__mid.png",
-    "sha256": "8ecb3cfae854e0eb7f5c24a2529d54a08d8f4c8b28231dd79bd7ef91f8d71cdc"
+    "sha256": "e570e9aa1c623a847b570dd3b3753366e16c939cac9761c8f732eab316f5a5c6"
    },
    {
     "name": "E10_37__start.png",
-    "sha256": "08a4e0d9ea0e3d016b4896f0d15ee7db786698058aac798564282cddede8e827"
+    "sha256": "921697726171f8defc6f7efd76a073e5701abc51a4338f2b48c75590df508175"
    },
    {
     "name": "E10_38__final.png",
@@ -1194,7 +1194,7 @@
    },
    {
     "name": "E10_38__start.png",
-    "sha256": "3214c9a1c6e8fa0db90af6907c0df3a2fd16cd4f72a3e4db544406ced743b57c"
+    "sha256": "5e98f34040edcd658e2953583595c0aebc2631e2ac4128b5d761685fbc65392e"
    },
    {
     "name": "E10_39__final.png",
@@ -1475,7 +1475,7 @@
   ]
  },
  "receipt": {
-  "run_id": "f4b4b6bc9483c7cb",
+  "run_id": "fbfce4d4c7f01797",
   "tools": {
    "still_preflight.py": "7aec07694909a7129c3526a0e61631b7268c616029eaa7d25d5791d205103007",
    "window_gates.py": "22924e3e53f1e564a5783a894d108da783e6abd6e32920deb654fe817fb836ba",
@@ -1491,10 +1491,10 @@
   },
   "config_sha256": "2993d2320f06a096c39d802da80c37b9cde4d319de24c7aa9bb923c18956cd05",
   "git": {
-   "commit": "b37396f8ec9172bba7eb37d9b315f845944e5de3",
+   "commit": "23011ee67b568eee21a1811f1f074cf797b966ed",
    "dirty": true
   },
   "exit_status": "complete"
  },
- "record_sha256": "da696928be2a4c51c2d71b3233aa69885879a164a98d29e6aaa002272ea917f1"
+ "record_sha256": "30dba523dfe313a04523fd2459544b38b21cfce98f5ba893603210623adf6016"
 }

@@ -2661,7 +2661,7 @@
    },
    "template": "DocPage",
    "props": {
-    "camera_move": "pan-h",
+    "camera_move": "pan-zoom",
     "band": {
      "x0": 0.1226,
      "y0": 0.2992,
