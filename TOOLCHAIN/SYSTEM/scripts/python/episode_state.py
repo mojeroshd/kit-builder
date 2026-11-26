@@ -3205,7 +3205,10 @@ def _proof_errors(base, entry):
     NOTHING in the seal path ever ran the proofing tool —
     proof_narration.py existed but was invoked by no gate.
     For entries dated on/after PROOF_FROM, the bound
-    narration is proofed here at record and verify time: US
+    narration is proofed here at record and verify time
+    (v2.11, Class M2: the claim became true when this check
+    joined the ONE shared check set — before that,
+    record_stage never called it): US
     spelling (British map + the vendored dictionary), doubled
     words, and the grammar-slip classes. The episode's
     allowlist — proper nouns and terms the proof would flag —
@@ -3390,6 +3393,100 @@ def _quote_plan_errors(base, entry):
     return errors
 
 
+# ------------------------------------------------------------------
+# The ONE shared per-stage check set (v2.11, Class M2, item 10).
+#
+# Until this batch the three verdict paths assembled their own
+# lists: verify_stage ran the stage rules + evidence + the
+# text_lock trio, record_stage ran only the stage rules +
+# evidence (a fabricated-quote packet RECORDED clean and failed
+# only later, at verify), and the transition path
+# (_previous_stage_errors) ran only the stage rules. A check
+# added to one path silently did not exist on the others.
+#
+# STAGE_CHECKS is the single registry: every adapter takes
+# (record, stage, entry, base, record_path) and returns error
+# strings. record_stage, _previous_stage_errors and
+# verify_stage ALL call stage_check_errors — there is no second
+# assembly left to bypass. The verify-only whole-record checks
+# (_all_artifacts_errors, _chain_errors, _date_errors,
+# _receipt_chain_errors) stay verify-side: they are properties
+# of the whole record, not of one stage entry. status() stays
+# on stage_rule_errors alone — it is a display surface, not a
+# verdict path.
+# ------------------------------------------------------------------
+
+def _stage_check_rules(record, stage, entry, base,
+                       record_path=None):
+    return stage_rule_errors(record, stage, entry, base=base,
+                             record_path=record_path)
+
+
+def _stage_check_evidence(record, stage, entry, base,
+                          record_path=None):
+    return _evidence_errors(base, stage, entry)
+
+
+def _stage_check_quotes(record, stage, entry, base,
+                        record_path=None):
+    if stage != 'text_lock' or not rules_bound(record):
+        # Legacy records (no stage_rules marker) are
+        # rules-vacuous by the system's own doctrine — the
+        # trio never adjudicated them, and the shared set
+        # must not start doing so on the transition path
+        # (the shipped e3/e4/e5 packets are the standing
+        # proof: their quotations predate the corpus rule).
+        return []
+    return _quote_errors(base, entry)
+
+
+def _stage_check_proof(record, stage, entry, base,
+                       record_path=None):
+    if stage != 'text_lock' or not rules_bound(record):
+        # Legacy records (no stage_rules marker) are
+        # rules-vacuous by the system's own doctrine — the
+        # trio never adjudicated them, and the shared set
+        # must not start doing so on the transition path
+        # (the shipped e3/e4/e5 packets are the standing
+        # proof: their quotations predate the corpus rule).
+        return []
+    return _proof_errors(base, entry)
+
+
+def _stage_check_quote_plan(record, stage, entry, base,
+                            record_path=None):
+    if stage != 'text_lock' or not rules_bound(record):
+        # Legacy records (no stage_rules marker) are
+        # rules-vacuous by the system's own doctrine — the
+        # trio never adjudicated them, and the shared set
+        # must not start doing so on the transition path
+        # (the shipped e3/e4/e5 packets are the standing
+        # proof: their quotations predate the corpus rule).
+        return []
+    return _quote_plan_errors(base, entry)
+
+
+STAGE_CHECKS = (
+    _stage_check_rules,
+    _stage_check_evidence,
+    _stage_check_quotes,
+    _stage_check_proof,
+    _stage_check_quote_plan,
+)
+
+
+def stage_check_errors(record, stage, entry, base=None,
+                       record_path=None):
+    """The shared complete per-stage check set — the ONLY
+    assembly the record, transition and verify paths run
+    (v2.11, Class M2, item 10)."""
+    errors = []
+    for check in STAGE_CHECKS:
+        errors.extend(check(record, stage, entry, base,
+                            record_path))
+    return errors
+
+
 def _byte_source_errors(base, stage, entry):
     """Byte-source verification boundary (R5-#5).
 
@@ -3495,17 +3592,12 @@ def verify_stage(path, stage):
             "Stage rules: the recorded '" + stage + "' artifact is missing or "
             'has changed since it was recorded: ' + str(p) +
             _byte_source_note(entry))
-    errors = stage_rule_errors(record, stage, entry, base=base,
-                               record_path=path)
+    errors = stage_check_errors(record, stage, entry, base=base,
+                                record_path=path)
     errors.extend(_all_artifacts_errors(record, base))
     errors.extend(_chain_errors(record))
     errors.extend(_date_errors(record))
     errors.extend(_receipt_chain_errors(record))
-    errors.extend(_evidence_errors(base, stage, entry))
-    if stage == 'text_lock':
-        errors.extend(_quote_errors(base, entry))
-        errors.extend(_proof_errors(base, entry))
-        errors.extend(_quote_plan_errors(base, entry))
     if errors:
         raise ValueError(
             "Stage rules: stage '" + stage + "' violates hard rules: " +
@@ -3559,7 +3651,10 @@ def _previous_stage_errors(record, base, prev, record_path=None):
     record_stage and verify_previous both call this, so what
     recording accepted is exactly what the transition gate later
     demands: the previous entry exists, its artifact is present
-    and hash-intact, and the entry is rule-clean.
+    and hash-intact, and the entry passes the ONE shared check
+    set (v2.11, Class M2, item 10: stage_check_errors — the same
+    set record and verify run, so a fabricated quote now fails
+    at the transition exactly as at verify).
     """
     entry = record.get('stages', {}).get(prev)
     if not entry:
@@ -3571,8 +3666,8 @@ def _previous_stage_errors(record, base, prev, record_path=None):
     if _digest(p.read_bytes()) != entry['sha256']:
         return ["the recorded '" + prev + "' artifact has changed since "
                 'it was recorded (SHA-256 mismatch): ' + str(p)]
-    return stage_rule_errors(record, prev, entry, base=base,
-                             record_path=record_path)
+    return stage_check_errors(record, prev, entry, base=base,
+                              record_path=record_path)
 
 
 def verify_previous(path, transition):
@@ -3744,9 +3839,8 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
         entry['evidence'] = {'files': files,
                              'reviewer': evidence.get('reviewer')}
     if rules_bound(record):
-        errors = stage_rule_errors(record, stage, entry, base=base,
-                                   record_path=path)
-        errors.extend(_evidence_errors(base, stage, entry))
+        errors = stage_check_errors(record, stage, entry,
+                                    base=base, record_path=path)
         if errors:
             raise ValueError(
                 "Cannot record stage '" + stage + "': hard-rule violations "

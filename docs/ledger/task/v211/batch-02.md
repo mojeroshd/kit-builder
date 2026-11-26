@@ -565,3 +565,26 @@ Red run next, against e2b7ee1, receipts verbatim in
   render_pipeline / determinism / gate /
   check_render_outcome / harvest7 PASS (logs in
   `runtime/v211-batch2-work/a1/`).
+- **M2 landed**: `STAGE_CHECKS` registry + `stage_check_errors`
+  in episode_state.py — the ONE per-stage check set (stage
+  rules, evidence, and the text_lock trio behind uniform
+  adapters). record_stage, `_previous_stage_errors` and
+  verify_stage all call it; the three hand-assembled lists are
+  DELETED (verify keeps only its whole-record checks after
+  it). `_proof_errors`' "at record and verify time" docstring
+  claim is now true and annotated so. One landing correction,
+  proven by a shipped suite: the trio adapters fire only on
+  rules-bound records — the trio has no legacy gate of its
+  own, and the first cut made the transition path adjudicate
+  the shipped legacy e5-1873 packet's quotations (X5), which
+  no path had ever demanded of a rules-vacuous record;
+  `test_real_legacy_episode_records_still_verify` caught it.
+  The gate keys on `rules_bound(record)` — the same condition
+  record_stage itself uses to run any checks. Pool:
+  `TOOLCHAIN/SYSTEM/scripts/python/pool_src.py` —
+  `membership_errors(current, proposed, deletions=())`:
+  additions free; each removal must be named by a COMPLETE
+  deletion entry {asset_id, by, date, reason}; one error per
+  unrecorded removal, naming the asset. Results: M2Fixtures
+  6/6; full batch suite 35/35; all 16 scripts suites exit 0
+  (logs in `runtime/v211-batch2-work/m2/`).
