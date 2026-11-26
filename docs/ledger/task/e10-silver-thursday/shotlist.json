@@ -562,10 +562,10 @@
    "props": {
     "camera_move": "pan-zoom",
     "band": {
-     "x0": 0.1765,
-     "y0": 0.8198,
-     "x1": 0.7945,
-     "y1": 0.8916
+     "x0": 0.1301,
+     "y0": 0.8149,
+     "x1": 0.8043,
+     "y1": 0.8962
     },
     "bandWindow": {
      "reveal": [
@@ -896,10 +896,10 @@
      "out": 9.033
     },
     "band": {
-     "x0": 0.1059,
-     "y0": 0.6665,
-     "x1": 0.798,
-     "y1": 0.7599
+     "x0": 0.0959,
+     "y0": 0.6627,
+     "x1": 0.8088,
+     "y1": 0.7563
     },
     "bandWindow": {
      "reveal": [
@@ -1158,10 +1158,10 @@
      "out": 14.4
     },
     "band": {
-     "x0": 0.1278,
-     "y0": 0.7531,
-     "x1": 0.8231,
-     "y1": 0.8146
+     "x0": 0.1178,
+     "y0": 0.7482,
+     "x1": 0.8465,
+     "y1": 0.8128
     },
     "bandWindow": {
      "reveal": [
@@ -2089,10 +2089,10 @@
      "out": 30.267
     },
     "band": {
-     "x0": 0.1661,
-     "y0": 0.4448,
-     "x1": 0.8423,
-     "y1": 0.5739
+     "x0": 0.1554,
+     "y0": 0.4398,
+     "x1": 0.8764,
+     "y1": 0.5823
     },
     "bandWindow": {
      "reveal": [
@@ -2305,15 +2305,15 @@
      "out": 5.8
     },
     "focal": {
-     "x": 0.68,
-     "y": 0.42
+     "x": 0.5,
+     "y": 0.45
     }
    },
-   "asset_id": "photo-gavel",
+   "asset_id": "photo-nyse-floor-1978",
    "asset": {
-    "file": "photo-gavel.jpg"
+    "file": "photo-nyse-floor-1978.jpg"
    },
-   "credit": "Wikimedia Commons \u00b7 CC BY 2.0"
+   "credit": "Bernard Gotfryd \u00b7 Library of Congress (public domain)"
   },
   {
    "shot_id": "E10_32",
@@ -2663,10 +2663,10 @@
    "props": {
     "camera_move": "pan-h",
     "band": {
-     "x0": 0.1335,
-     "y0": 0.4632,
-     "x1": 0.8806,
-     "y1": 0.6879
+     "x0": 0.1226,
+     "y0": 0.2992,
+     "x1": 0.8922,
+     "y1": 0.5464
     },
     "bandWindow": {
      "reveal": [

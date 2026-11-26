@@ -10,12 +10,15 @@
    "content_class": "document",
    "license": "Public domain",
    "text_block": {
-    "lines": 4,
+    "line_pitch": 0.01547,
+    "line_pitch_x": 0.02047,
+    "lines": 5,
+    "region": null,
     "source_sha256": "bc6ec3d5d35cf8a0a76d028493f06a326a1b73a4776574d1997df9b0be1524f0",
-    "tool": "measure_text_block/2.10 (e10 build)",
-    "x0": 0.1765,
+    "tool": "measure_text_block/2.10 (fix round 2 re-measure: per-line ink extents of exactly the passage's printed lines, identified against the locked narration; speckle-filtered ink at paper-40; scan-border columns excluded where present)",
+    "x0": 0.1399,
     "x1": 0.7945,
-    "y0": 0.8198,
+    "y0": 0.8195,
     "y1": 0.8916
    }
   },
@@ -31,19 +34,14 @@
    "text_block": {
     "line_pitch": 0.01523,
     "line_pitch_x": 0.02005,
-    "lines": 5,
-    "region": [
-     0.09,
-     0.748,
-     0.83,
-     0.815
-    ],
+    "lines": 4,
+    "region": null,
     "source_sha256": "303f2692e583726a64940c7b8b27d6d94099c6928e66a3c46b8c57933056d86b",
-    "tool": "measure_text_block/2.9",
-    "x0": 0.1278,
-    "x1": 0.8231,
-    "y0": 0.7531,
-    "y1": 0.8146
+    "tool": "measure_text_block/2.10 (fix round 2 re-measure: per-line ink extents of exactly the passage's printed lines, identified against the locked narration; speckle-filtered ink at paper-40; scan-border columns excluded where present)",
+    "x0": 0.1274,
+    "x1": 0.8369,
+    "y0": 0.7528,
+    "y1": 0.8113
    }
   },
   "doc-brokers-018": {
@@ -56,21 +54,16 @@
    "content_class": "document",
    "license": "Public domain",
    "text_block": {
-    "line_pitch": 0.01527,
-    "line_pitch_x": 0.02012,
-    "lines": 7,
-    "region": [
-     0.09,
-     0.666,
-     0.84,
-     0.7605
-    ],
+    "line_pitch": 0.01512,
+    "line_pitch_x": 0.01992,
+    "lines": 6,
+    "region": null,
     "source_sha256": "9e61ce966da98dbffe88021aa72607d3c4f716f15fb879acbaa594fe85d6e177",
-    "tool": "measure_text_block/2.9",
-    "x0": 0.1059,
-    "x1": 0.798,
-    "y0": 0.6665,
-    "y1": 0.7599
+    "tool": "measure_text_block/2.10 (fix round 2 re-measure: per-line ink extents of exactly the passage's printed lines, identified against the locked narration; speckle-filtered ink at paper-40; scan-border columns excluded where present)",
+    "x0": 0.1055,
+    "x1": 0.7992,
+    "y0": 0.6659,
+    "y1": 0.7554
    }
   },
   "doc-liqonly-046": {
@@ -83,21 +76,16 @@
    "content_class": "document",
    "license": "Public domain",
    "text_block": {
-    "line_pitch": 0.0155,
-    "line_pitch_x": 0.02046,
+    "line_pitch": 0.01565,
+    "line_pitch_x": 0.02066,
     "lines": 9,
-    "region": [
-     0.09,
-     0.433,
-     0.85,
-     0.575
-    ],
+    "region": null,
     "source_sha256": "2f1111a05cc8b6b18b2dbc7e9850d77d5c1f7f2b0d835b13655475ff5672546a",
-    "tool": "measure_text_block/2.9",
-    "x0": 0.1661,
-    "x1": 0.8423,
-    "y0": 0.4448,
-    "y1": 0.5739
+    "tool": "measure_text_block/2.10 (fix round 2 re-measure: per-line ink extents of exactly the passage's printed lines, identified against the locked narration; speckle-filtered ink at paper-40; scan-border columns excluded where present)",
+    "x0": 0.1653,
+    "x1": 0.8665,
+    "y0": 0.4445,
+    "y1": 0.582
    }
   },
   "doc-bache-129": {
@@ -541,13 +529,16 @@
    "content_class": "document",
    "license": "Public domain",
    "text_block": {
+    "line_pitch": 0.06284,
+    "line_pitch_x": 0.02258,
     "lines": 4,
+    "region": null,
     "source_sha256": "548a8d6515605342ca18e1a1678824111ef56c92594a44fff5ee1a8c344b8453",
-    "tool": "measure_text_block/2.10 (e10 build; sentence lines sliced from the full-crop measure by its own line pitch)",
+    "tool": "measure_text_block/2.10 (fix round 2 re-measure: per-line ink extents of exactly the quoted sentence's printed lines, identified against the locked narration; speckle-filtered ink at paper-40. The original block had been pitch-sliced from a wrong anchor and covered the lines FOLLOWING the quote; corrected to the quote's own lines)",
     "x0": 0.1335,
-    "x1": 0.8806,
-    "y0": 0.4632,
-    "y1": 0.6879
+    "x1": 0.8813,
+    "y0": 0.3034,
+    "y1": 0.5422
    }
   },
   "photo-cbot-building": {
@@ -679,6 +670,16 @@
    "credit": "Ryan Schwark \u00b7 Wikimedia Commons (CC0)",
    "content_class": "photograph",
    "license": "CC0 1.0"
+  },
+  "photo-nyse-floor-1978": {
+   "file": "photo-nyse-floor-1978.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "The New York Stock Exchange trading floor seen from above (1978): banks of CRT quote monitors ring the trading posts and a crowd of traders and clerks in period dress fills the paper-littered floor. No legible words \u2014 the quote screens are too small to read and the only numeral is a post number '11'. Every face is a small crowd face; no face is prominent. Photograph by Bernard Gotfryd (1978), Library of Congress item 2020738134 (LC-DIG-gtfy-08593), public domain ('no known restrictions'). Filed from the photographer's transparency scan with the black film border cropped out on all four sides (crop verified corner by corner at full resolution). Identity supports the line: Merrill Lynch was an NYSE member firm, and its margin call to the Hunts' Bermuda company lands on this floor.",
+   "narration_line": "On March 10, Merrill Lynch called their Bermuda company for forty-four point six million dollars.",
+   "credit": "Bernard Gotfryd \u00b7 Library of Congress (public domain)",
+   "content_class": "photograph",
+   "license": "Public domain"
   }
  }
 }
