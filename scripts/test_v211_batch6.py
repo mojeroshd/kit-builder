@@ -143,11 +143,19 @@ def shotlist(sid, asset_file, duration_s, template="PhotoFull"):
                        "asset": {"file": asset_file}}]}
 
 
-def run_layer(sl, man, assets_dir, key_stills=None, rows=None):
+def run_layer(sl, man, assets_dir, key_stills=None, rows=None,
+              probe_stills=None):
     assert sp is not None, "still_preflight not importable"
+    if probe_stills is not None:
+        probes = probe_stills
+    else:
+        # legacy call shape: one key still per shot = a
+        # one-probe list (the F-1 single-still exception
+        # preserves its behaviour)
+        probes = {sid: [v] for sid, v in
+                  (key_stills or {}).items()}
     return sp.run_face_layer(sl, man, Path(assets_dir),
-                             key_stills or {}, rows or [],
-                             dict(ENV), FPS)
+                             probes, rows or [], dict(ENV), FPS)
 
 
 class GateFixtures(unittest.TestCase):
@@ -448,25 +456,124 @@ class GateFixtures(unittest.TestCase):
     # -- unregistered face on the composite -------------------
     @needs_pool
     def test_b08_face_on_composite_only_fails(self):
+        """F-1 fixture change (recorded 2026-11-26): the
+        batch's original plant put the unregistered face in
+        ONE still; under the coordinator's F-1 fix a
+        single-still unmatched detection is a review record,
+        not a refusal (B-08d), so the must-refuse plant now
+        puts the face in TWO probe stills (mid + final,
+        pasted 8 px apart — inside the cross-still matching
+        tolerance). Corroborated across independent frames
+        it still refuses: a real unregistered face persists
+        across the shot's frames."""
         from PIL import Image
         asset = self.copy_asset("white-house.jpg")
         crop, _cbox = face_crop(POOL / "nixon-address-close.jpg")
-        still = Image.new("RGB", (1920, 1080), (18, 16, 13))
         big = crop.resize((crop.width * 3, crop.height * 3))
-        still.paste(big, (300, 200))
-        still_path = self.tmp / "T_08__final.png"
-        still.save(still_path)
+        probes = []
+        for name, frame, dx in (("mid", 60, 0),
+                                ("final", 119, 8)):
+            still = Image.new("RGB", (1920, 1080), (18, 16, 13))
+            still.paste(big, (300 + dx, 200))
+            p = self.tmp / f"T_08__{name}.png"
+            still.save(p)
+            probes.append((p, frame))
         cam = {"scaleFrom": 1.0, "scaleTo": 1.0,
                "txFrom": 0.0, "txTo": 0.0}
         man = photo_manifest("T_08", 120, cam,
                              {"x": 0.5, "y": 0.5}, [])
         fc = run_layer(shotlist("T_08", asset.name, 4.0), man,
                        self.assets,
-                       key_stills={"T_08": (still_path, 119)})
-        self.assertTrue(any(v["rule"] == "unregistered-face"
-                            for v in fc["violations"]),
+                       probe_stills={"T_08": probes})
+        unreg = [v for v in fc["violations"]
+                 if v["rule"] == "unregistered-face"]
+        self.assertTrue(unreg,
                         "a face on the composite but on no "
-                        "registered asset must fail the build")
+                        "registered asset, corroborated in "
+                        ">= 2 probe stills, must fail the build")
+        self.assertTrue(all(v.get("corroborated")
+                            for v in unreg),
+                        "the refusal must record its "
+                        "corroboration across stills")
+        self.assertFalse(any(
+            v.get("uncorroborated_single_still")
+            for v in unreg))
+
+    @needs_pool
+    def test_b08d_single_still_phantom_is_review(self):
+        """F-1 must-build pair to B-08: the same phantom in
+        exactly ONE of two probe stills does NOT refuse —
+        it becomes a recorded cross-check REVIEW record in
+        the face_check output (visible, not silent, not a
+        violation). This is the E9_19 / E10_03 / LAB S5
+        shape from the census: a still-side detector
+        artifact with no corroboration."""
+        from PIL import Image
+        asset = self.copy_asset("white-house.jpg")
+        crop, _cbox = face_crop(POOL / "nixon-address-close.jpg")
+        big = crop.resize((crop.width * 3, crop.height * 3))
+        mid = Image.new("RGB", (1920, 1080), (18, 16, 13))
+        mid_path = self.tmp / "T_08D__mid.png"
+        mid.save(mid_path)
+        fin = Image.new("RGB", (1920, 1080), (18, 16, 13))
+        fin.paste(big, (300, 200))
+        fin_path = self.tmp / "T_08D__final.png"
+        fin.save(fin_path)
+        cam = {"scaleFrom": 1.0, "scaleTo": 1.0,
+               "txFrom": 0.0, "txTo": 0.0}
+        man = photo_manifest("T_08D", 120, cam,
+                             {"x": 0.5, "y": 0.5}, [])
+        fc = run_layer(shotlist("T_08D", asset.name, 4.0), man,
+                       self.assets,
+                       probe_stills={"T_08D": [(mid_path, 60),
+                                               (fin_path, 119)]})
+        self.assertFalse(any(v["rule"] == "unregistered-face"
+                             for v in fc["violations"]),
+                         "an unmatched detection in ONE of "
+                         ">= 2 stills must not refuse")
+        self.assertEqual(fc["violations"], [])
+        shot = next(s for s in fc["shots"]
+                    if s["shot_id"] == "T_08D")
+        self.assertEqual(len(shot["cross_check_review"]), 1,
+                         "the single-still phantom must be a "
+                         "recorded review record, not silent")
+        self.assertTrue(any(
+            r.get("shot_id") == "T_08D"
+            for r in fc["cross_check_review"]),
+            "the review record must surface in the "
+            "face_check aggregate")
+
+    @needs_pool
+    def test_b08s_single_probe_still_exception(self):
+        """F-1 exception: a shot with exactly ONE probe
+        still available keeps the old behaviour — an
+        unmatched detection fires on 1 — and the violation
+        is marked uncorroborated-single-still."""
+        from PIL import Image
+        asset = self.copy_asset("white-house.jpg")
+        crop, _cbox = face_crop(POOL / "nixon-address-close.jpg")
+        still = Image.new("RGB", (1920, 1080), (18, 16, 13))
+        big = crop.resize((crop.width * 3, crop.height * 3))
+        still.paste(big, (300, 200))
+        still_path = self.tmp / "T_08S__final.png"
+        still.save(still_path)
+        cam = {"scaleFrom": 1.0, "scaleTo": 1.0,
+               "txFrom": 0.0, "txTo": 0.0}
+        man = photo_manifest("T_08S", 120, cam,
+                             {"x": 0.5, "y": 0.5}, [])
+        fc = run_layer(shotlist("T_08S", asset.name, 4.0), man,
+                       self.assets,
+                       key_stills={"T_08S": (still_path, 119)})
+        unreg = [v for v in fc["violations"]
+                 if v["rule"] == "unregistered-face"]
+        self.assertTrue(unreg,
+                        "a one-still shot keeps the old "
+                        "behaviour: the unmatched face fires")
+        self.assertTrue(all(
+            v.get("uncorroborated_single_still")
+            for v in unreg),
+            "the violation must be marked "
+            "uncorroborated-single-still")
 
     @needs_pool
     def test_b08c_truncated_still_detections_explained(self):
