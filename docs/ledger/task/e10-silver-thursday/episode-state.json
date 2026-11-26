@@ -25,6 +25,200 @@
       "sealed_on": "2026-11-25T12:00:00+00:00",
       "sha256": "45b9333c17c430243cc03376e7eddd72b51af4f2739beb6ffbbc95c06355fc51"
     },
+    "scene_sample": {
+      "artifact": "scene-sample-record.json",
+      "attestations": [
+        {
+          "rule": "D1",
+          "status": "done"
+        },
+        {
+          "rule": "D2",
+          "status": "done"
+        },
+        {
+          "rule": "D3",
+          "status": "done"
+        },
+        {
+          "rule": "D4",
+          "status": "done"
+        },
+        {
+          "rule": "D5",
+          "status": "done"
+        },
+        {
+          "rule": "D7",
+          "status": "done"
+        },
+        {
+          "rule": "D8",
+          "status": "done"
+        },
+        {
+          "rule": "D9",
+          "status": "done"
+        },
+        {
+          "rule": "D10",
+          "status": "done"
+        },
+        {
+          "rule": "D11",
+          "status": "done"
+        },
+        {
+          "rule": "D12",
+          "status": "done"
+        }
+      ],
+      "byte_source": {
+        "asset": "e10-sample.mp4",
+        "repo": "mojeroshd/kit-builder",
+        "tag": "e10-samples-fix3-20261126"
+      },
+      "cold_review": {
+        "file_sha256": "196be1e0015f0f9af9dbcea854ae2a622c4a8e3c0c4a0df364b718b1bc7063be",
+        "routes": [
+          "gemini-web"
+        ],
+        "triage_ref": "docs/ledger/task/e10-silver-thursday/cold-review-video-triage.md",
+        "triage_sha256": "e3bb04997294314f3196e21a71450fa9c7a599f31c8d000e9b50644984548123"
+      },
+      "date": "2026-11-26",
+      "evidence": {
+        "files": {
+          "fix_round_1": {
+            "artifact": "scene-sample-fix-round-1.md",
+            "sha256": "cfe2fdda70d6630231b45441460ffd0e0dfcb005d5b9d63ef487568f570ebedf"
+          },
+          "fix_round_2": {
+            "artifact": "scene-sample-fix-round-2.md",
+            "sha256": "6adc33bf4901bfd419b229464e1a664dab5b65cd78106999e421fe648a51c0ae"
+          },
+          "fix_round_3": {
+            "artifact": "scene-sample-fix-round-3.md",
+            "sha256": "50d8efb2bec0ca3cbbfe8dd5340e11588850fe8a7027b960ca915b429b685df6"
+          },
+          "pool": {
+            "artifact": "pool.json",
+            "sha256": "6b1a857c5b5ff7addbe9f1ff8ad2769a5086022e7a4eb81e1901e2860bed1c18"
+          },
+          "preflight_record": {
+            "artifact": "preflight-record.json",
+            "sha256": "8d52311ab70aca8ac0460ee77e9900396b6447510e40f075919062352f19eb64"
+          },
+          "scene_sample_report": {
+            "artifact": "scene-sample-report.md",
+            "sha256": "57f5909b1cfe7764a010cd29eee614d69f32d0eb5bf52f1b1f76e26151aa2f1a"
+          },
+          "shotlist": {
+            "artifact": "shotlist.json",
+            "sha256": "9a817aebbd02a965d2a6fd003282313e267458e7d8c1e85e5754893ad8adf3cc"
+          },
+          "stills_triage": {
+            "artifact": "cold-review-stills-triage.md",
+            "sha256": "f6f81f2e7440e43c7890df2569656bedb7c36d96ea3715992b17adb2e55f33b2"
+          },
+          "video_triage": {
+            "artifact": "cold-review-video-triage.md",
+            "sha256": "e3bb04997294314f3196e21a71450fa9c7a599f31c8d000e9b50644984548123"
+          }
+        },
+        "reviewer": "Coordinator (Agent) — two-stage review of all three fix rounds, own frame verification of the shipped file, triage of all cold-review passes"
+      },
+      "preflight": {
+        "artifact": "preflight-record.json",
+        "sha256": "8d52311ab70aca8ac0460ee77e9900396b6447510e40f075919062352f19eb64"
+      },
+      "prev_digest": "20eafc15dc99f0fb5fdbd2e46c8e9e9250052f40d2464943a6755bce0460e2ff",
+      "recorded_by": "Coordinator (Agent)",
+      "seal_diff": {
+        "asset_overrides": [],
+        "config_sha256": "2993d2320f06a096c39d802da80c37b9cde4d319de24c7aa9bb923c18956cd05",
+        "exceptions_register": {
+          "path": "/home/hatch/workspace/studio-work/kit-wt-e10topic/docs/exceptions-register.json",
+          "sha256": "fedbcc2a1ce74c7646cc01132dc56bc743f5209017f4d3f84de99bccc7df0a10"
+        },
+        "gates_verified": [
+          "text_hold",
+          "plate_lead",
+          "first_reveal",
+          "count_window",
+          "band_draw"
+        ],
+        "na_rules": [],
+        "overrides_applied": [],
+        "receipt": "verified",
+        "rederived": [
+          "window_gates"
+        ]
+      },
+      "sealed_on": "2026-11-26T12:00:00+00:00",
+      "sha256": "9b787174bdfdff71160153970cd2a591fd7800d38a6c7ec61edd75118aab09d2",
+      "stills_review": {
+        "muted_probe": {
+          "questions": 11,
+          "results": [
+            {
+              "qid": "Q-E10_07",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E10_10",
+              "verdict": "match"
+            },
+            {
+              "note": "Reviewer misread at sheet scale: read the second area as 145.0M; the card shows 195M OZ / 144.6M OZ (shotlist props, full-res frame verified by the coordinator). No defect.",
+              "qid": "Q-E10_16",
+              "verdict": "mismatch"
+            },
+            {
+              "note": "Legibility non-answer at sheet scale ('not clear enough'); the chart is legible at full resolution and was verified on the shipped file. This pass exposed the real third-point defect, fixed in round 1; the fixed chart carries exactly JUL 1979 $9.00 and JAN 1980 $35.00, confirmed cold in the round-1 focused re-review.",
+              "qid": "Q-E10_18",
+              "verdict": "mismatch"
+            },
+            {
+              "qid": "Q-E10_19",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E10_21",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E10_35",
+              "verdict": "match"
+            },
+            {
+              "note": "Legibility non-answer at sheet scale ('not clear enough'); all four values (JAN 17 $50.00, JAN 22 $34.00, MAR 10 $40.55, MAR 27 $10.80) verified at full resolution on the shipped file. No defect.",
+              "qid": "Q-E10_40",
+              "verdict": "mismatch"
+            },
+            {
+              "qid": "Q-E10_43",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E10_44",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E10_45",
+              "verdict": "match"
+            }
+          ]
+        },
+        "pack_ref": "docs/ledger/task/e10-silver-thursday/stills-pack/pack.json",
+        "pack_sha256": "fe6a33c534093069eb2396eafa6f49ec8999c3c115ca98856e8f679d5bdd2bc1",
+        "routes": [
+          "gemini-web"
+        ],
+        "triage_ref": "docs/ledger/task/e10-silver-thursday/cold-review-stills-triage.md",
+        "triage_sha256": "f6f81f2e7440e43c7890df2569656bedb7c36d96ea3715992b17adb2e55f33b2"
+      }
+    },
     "text_lock": {
       "artifact": "narration.md",
       "attestations": [
@@ -166,5 +360,5 @@
       "sha256": "b880cf0452fdf3defda2bce0ac83c9e52b0d78b5b5132a7af9eac1bc31b73f8e"
     }
   },
-  "state_sha256": "5f0c652fa10d05db0d0a4a02df121a39aba50810f9497b69f9f3f2fea29b5381"
+  "state_sha256": "e9ca8232aebefdb8a3f2d4e90211338f74b4deb725f890fbfc54b2d0c4c101e6"
 }
