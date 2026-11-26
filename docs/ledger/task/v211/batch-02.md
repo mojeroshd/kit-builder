@@ -12,9 +12,16 @@ coordinator-accepted). Run logs:
 Method (Batch 1's, kept): baseline first, recorded before any code
 change; CE list pre-registered before touching the seal code; every
 fixture run RED against the batch-start HEAD with the receipt
-recorded verbatim (`fixtures-red.txt` beside this ledger), reworked
+recorded verbatim (`fixtures-red-batch2.txt` beside this ledger —
+batch-scoped names per the coordinator's correction of 2026-11-26:
+the brief's generic `fixtures-red.txt` / `fixtures-green.txt` in
+this directory are Batch 1's receipts; Batch 3 overwrote one by
+following the generic names and had to restore it byte-identical.
+This batch had written NEITHER generic file when the correction
+arrived — verified by an empty `git diff e2b7ee1` over both paths —
+so no restore was needed here), reworked
 fixtures re-run red (addendum receipt); green run recorded the same
-way (`fixtures-green.txt`); clean-corpus rule — changed gates run
+way (`fixtures-green-batch2.txt`); clean-corpus rule — changed gates run
 against the shipped packets with pre-recorded expected verdicts
 (baseline + the pre-written expected-delta ledger below); goldens
 byte-identical, verified by diff name list at batch end.
@@ -172,12 +179,20 @@ of §0.2. "Error set" deltas name components, not full strings.
   existing hash-linkage. The chain is trusted for order and
   hash-linkage ONLY, never for timestamps as wall-clock truth.
 - **Applicability from the first seal, never the declared date:**
-  `_applicability_date` returns the entry's FIRST SEAL
-  (sealed_at's date) for governed entries; the declared `date`
-  field stops feeding era membership (it remains the backfill
-  bookkeeping `_date_errors` polices for tolerance, and the
-  display date). A forged declared date inside the tolerance
-  moves no verdict (fixture D-3).
+  verified in the code before designing — `_applicability_date`
+  already returns the FIRST SEAL's date for governed entries,
+  and attestation coverage (`stage_rule_errors`) and the era
+  gates already judge on it; `_is_governed` is likewise
+  seal-keyed. The declared `date` remains only as backfill
+  bookkeeping (the 24h tolerance `_backfill_errors` polices)
+  and the display date. So the live forged-date escape is the
+  misaligned CUTOFF, not the applicability key: a governed entry
+  sealed 2026-11-25 with its declared date forged back to
+  2026-11-24 (inside the tolerance) sits outside the proofing
+  era today only because PROOF_FROM is hand-typed 2026-11-26.
+  Deriving the cutoff from the release date (§2, third bullet)
+  closes it — the forged declared date then moves no verdict
+  (fixture D-3).
 - **Release table:** `LIBRARY_RELEASES` in episode_state.py —
   version → release date, each evidenced by its version-bump /
   release-record commit in this repo's history: 2.4 → 2026-11-24
@@ -211,9 +226,24 @@ rewritten to derive from the record's content:
   receipt.tools, OR the record carries `manifest_540p_sha256`,
   OR `layers` carries `face_overlap`, OR a `face_check` section
   is present;
-- **receipt era** iff a receipt is present, OR `record_sha256`
-  is present, OR the record is face-era;
+- **receipt era** iff a `receipt` dict is present, OR the
+  `narration_sha256` KEY is present (v2.7+ writers emit the
+  field; E9's v2.2 records do not carry the key at all —
+  measured), OR `layers` ⊇ D6_GATE_MANIFEST['receipt_layers']
+  (the 7-layer set incl. assembly + band_fit; E9's 6-layer set
+  does not cover it — measured), OR the record is face-era;
 - else **pre-receipt** (binding-level checks only, as today).
+  `record_sha256` alone does NOT mark the receipt era (the
+  self-hash predates the receipt; the D6Machine suite's passing
+  fixture carries one and must stay binding-level). One
+  recorded semantic shift: the trust suite's strip-receipt case
+  keyed era membership on the retained stamp; under content
+  derivation the same case keeps its layers set, which carries
+  the era — the stamp was the self-stamp being deleted, and a
+  record stripped of EVERY content signal is indistinguishable
+  from a genuine pre-receipt record under any content rule
+  (the stamp was equally forgeable; the receipt's tool hashes
+  and the self-hash remain the tamper evidence).
 
 `still_preflight.py` stops stamping `version` into new records
 (the field is deleted as an input everywhere; old records keep
@@ -228,10 +258,20 @@ implied), LAB's derives receipt-era, E10's face-era — matching
 Wherever a preflight record is bound at seal time (the D6
 machine checks), the seal RECOMPUTES the narration digest from
 the text_lock entry's bound artifact bytes and requires equality
-with the preflight record's `narration_sha256`. Receipt-era
-records with a null/absent narration_sha256 refuse; pre-receipt
-records are exempt by content era (E9's shape stays sealable).
-A forged or stale hash refuses (fixture A-2).
+with the preflight record's `narration_sha256`. The check lives
+in stage_rule_errors' governed-D6 block (the one path that has
+the episode record; the trust suite's direct _d6_machine_errors
+calls are unit-level and unaffected). Semantics, on the v2.7
+trust model: a present hash that MISMATCHES is a re-derivation
+contradiction → FAIL (not excusable); a receipt/face-era record
+with the field absent or null → BLOCKED (reason key
+`narration_unbound`, excusable by the same loud hash-bound
+override file as the other D6 reasons); pre-receipt records are
+exempt by content era (E9's shape stays sealable). Measured on
+the corpus before designing: E10's and LAB's stamped values
+MATCH their locked narrations' digests — the corpus stays clean
+under this check. Fixture A-2 covers mismatch, absence and the
+matching twin.
 
 ### 3.3 Depiction receipts stand or fall (item 3; adjudication-2 A)
 
@@ -348,11 +388,14 @@ deferral, the K2a runtime-write-sites precedent).
 
 ## 5. Changed-expectations (CE) list — pre-registered
 
-- **CE-B2-1:** test_episode_state.py's C-F5 / git-seal tests
-  (TestGitSealErrors): the git check is DELETED by DATE; the
-  history-rewritten shape must now PASS, and the order question
-  moves to the receipt chain. Tests updated to the new contract
-  with the reason recorded here — not silently dropped.
+- **CE-B2-1:** the C-F5 / git-seal check is DELETED by DATE.
+  Amended at fixture-writing time (evidence: grep over
+  scripts/test_*.py and the FROZEN negative suites): NO
+  committed test pins `_git_seal_errors` — the harvest C-F5
+  tests were audit-side probes, never committed. The deletion
+  is therefore suite-neutral; the new contract (history-rewritten
+  shape passes; order judged on the receipt chain) is pinned by
+  this batch's own fixtures D-1/D-2/D-6 instead.
 - **CE-B2-2:** fixtures in test_episode_state.py / v27 battery
   sealed 2026-11-25..26 near the proof/X7 boundary: under the
   derived 2026-11-25 dates, a lock sealed 2026-11-25 is now
@@ -419,4 +462,4 @@ the six; the same swap with recorded deletion entries stands;
 one unrecorded removal refuses.
 
 Red run next, against e2b7ee1, receipts verbatim in
-`fixtures-red.txt`.
+`fixtures-red-batch2.txt`.
