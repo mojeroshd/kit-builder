@@ -388,3 +388,59 @@ e2b7ee1). Zero golden files.
   map names it a triage residual).
 - ERRATA-1: checked — nothing touches Batch 3; nothing
   to honour.
+
+## Two-stage review
+
+Coordinator review, 2026-11-26.
+
+Stage 1 — spec compliance (BUILD-BRIEF-v3 row 8 / Batch 3):
+- Inventory survey recorded before any code change; the
+  Batch 0 claims about both private grammars verified by
+  reading, and the third surface (validate_shotlist)
+  recorded as transitive rather than silently migrated.
+  PASS.
+- ONE shared normalizer built; both private grammars
+  DELETED (gemini_qc's grammar block; word_sync's tables
+  and conjunction form) — deletion, not bypass. The
+  import-identity and no-second-copy structural fixtures
+  pin it. PASS.
+- Every row-8 fixture family is present in the 31-fixture
+  suite: value/word cases, 's context cases, decade and
+  Ns cases, cross-tool parity + consumption order, the
+  M2 deletion-proof, the round-trip property over
+  0..999,999 + decimals grid, residuals as findings.
+  Coordinator re-ran the suite: 31/31 OK. PASS.
+- Red discipline: 14 target FAILs + 9 module-missing
+  ERRORs + 8 pass-by-design controls against pristine
+  e2b7ee1, receipts recorded. PASS.
+- Clean corpus: every baseline suite reproduces its
+  baseline verdict exactly (gemini_qc 42 OK; batch-1
+  suite 34 OK; wordsync/validator/pinning PASS; v27
+  54/55, same sole pre-existing failure). PASS.
+- Goldens: coordinator-verified — zero golden files in
+  `git diff e2b7ee1..HEAD`; the diff is exactly the 10
+  in-scope files. No Batch 2 surface touched. PASS.
+- OQ-5 handled as the brief requires: fixtures built and
+  run, acceptance recorded PENDING-OQ-5, and the grammar
+  never equates a sequence with a sum in the shipped
+  tools. PASS.
+- Lessons deferred unappended (lesson-ID collision) —
+  accepted, same ruling as Batch 1.
+
+Stage 2 — quality:
+- Post-mortem 1 (the 's participle refinement) is the
+  pinned suite catching a real grammar error; the fix
+  landed in the normalizer and no fixture was weakened.
+- Post-mortem 2 (mutation-copy loader): the import-system
+  fallback resolves the ONE module — the import-identity
+  fixture asserts the same file path, so the fallback
+  cannot quietly become a second copy. Accepted.
+- The receipt-name collision (post-mortem 3) was
+  self-caught and repaired byte-identical; the
+  coordinator verified Batch 1's receipts are absent
+  from this branch's diff. The recommendation is ADOPTED
+  as a standing rule: every later batch uses batch-scoped
+  receipt names from the start.
+
+Verdict: Batch 3 ACCEPTED. Merge into task/v211-build
+is held until Batch 2 lands, per the batch plan.
