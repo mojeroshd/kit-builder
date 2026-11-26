@@ -855,16 +855,34 @@ class M2Fixtures(Fixture):
         (src / 'doc.txt').write_text(
             'A committee report about silver markets and the '
             'events of that spring.\n', encoding='utf-8')
+        # v2.11 (Class C, CE-7C-1/2): X5 anchors on the
+        # plan's DECLARED passages — punctuation-pairing
+        # discovery is deleted — so the packet declares its
+        # quotation in a bound quotes_plan, and the entry
+        # moves to the adoption day where X7 binds. The M2
+        # property under test is unchanged: a fabricated
+        # quote fails at RECORD and at TRANSITION, not only
+        # at verify, because all three paths run ONE set.
+        import json as _json
+        (self.dir / 'quotes-plan.json').write_text(
+            _json.dumps([{'text': 'we hold all the silver '
+                                   'in the world',
+                          'source': 'hearing transcript'}]),
+            encoding='utf-8')
+
+    def _quote_evidence(self):
+        ev = self.record_evidence()
+        ev['quotes_plan'] = 'quotes-plan.json'
+        return ev
 
     def test_m2_fabricated_quote_refuses_at_record(self):
         self._quote_packet(self.QUOTE_NARRATION)
         self._record_base()
         with self.assertRaises(ValueError) as ctx:
             E.record_stage(self.state, 'text_lock', 'narration.md',
-                           'test', '2026-11-24',
-                           attestations=attest(
-                               'text_lock', exclude=('X7',)),
-                           evidence=self.record_evidence())
+                           'test', '2026-11-25',
+                           attestations=attest('text_lock'),
+                           evidence=self._quote_evidence())
         self.assertIn('not found verbatim', str(ctx.exception))
 
     def test_m2_true_quote_records(self):
@@ -874,19 +892,23 @@ class M2Fixtures(Fixture):
             'from the hearing transcript.\n', encoding='utf-8')
         self._record_base()
         E.record_stage(self.state, 'text_lock', 'narration.md',
-                       'test', '2026-11-24',
-                       attestations=attest('text_lock',
-                                            exclude=('X7',)),
-                       evidence=self.record_evidence())
+                       'test', '2026-11-25',
+                       attestations=attest('text_lock'),
+                       evidence=self._quote_evidence())
         rec = E.load(self.state)
         self.assertIn('text_lock', rec['stages'])
 
     def test_m2_fabricated_quote_fails_at_transition(self):
         self._quote_packet(self.QUOTE_NARRATION)
-        tl = self.entry('narration.md', '2026-11-24',
-                        '2026-11-24T12:00:00+00:00',
-                        attest('text_lock', exclude=('X7',)),
-                        evidence=self.evidence())
+        ev = self.evidence()
+        ev['files']['quotes_plan'] = {
+            'artifact': 'quotes-plan.json',
+            'sha256': sha((self.dir / 'quotes-plan.json')
+                          .read_bytes())}
+        tl = self.entry('narration.md', '2026-11-25',
+                        '2026-11-25T12:00:00+00:00',
+                        attest('text_lock'),
+                        evidence=ev)
         self.build_record(self.base_entries(tl))
         with self.assertRaises(ValueError) as ctx:
             E.verify_previous(self.state, 'voice')

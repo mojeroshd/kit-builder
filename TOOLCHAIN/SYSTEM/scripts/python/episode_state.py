@@ -3199,6 +3199,13 @@ EVIDENCE_ROLE_SCHEMAS = {
     'independent_review': 'text-with-verdicts',
     # The story-craft sheet records its eight items PASS/FAIL.
     'story_craft_sheet': 'text-with-verdicts',
+    # The quotes plan is a JSON list of {text, source}
+    # entries. Registered in v2.11 Class C: the role became
+    # required text_lock data, and this registry's own rule
+    # (above) requires a schema entry for a role in
+    # production use — without one, every honest plan
+    # binding recorded the F-18 INCOMPLETE.
+    'quotes_plan': 'json-quote-plan',
 }
 
 
@@ -3228,7 +3235,21 @@ def _evidence_content_errors(name, path):
             'could not be read at ' + str(path) + ', so its '
             'content could not be checked (v2.11, Class M1, '
             'F-19)')]
-    if kind == 'csv-claim-header':
+    if kind == 'json-quote-plan':
+        try:
+            plan = json.loads(text)
+        except ValueError:
+            plan = None
+        if not isinstance(plan, list) or any(
+                not isinstance(q, dict)
+                or not isinstance(q.get('text'), str)
+                or not q['text'].strip() for q in plan):
+            return ["stage 'text_lock' evidence file '" + name +
+                    "' is bound as a quotes plan but is not a JSON "
+                    'list of {text, source} entries with non-empty '
+                    'text — a file bound under a role must carry '
+                    "that role's content (R5-#14)"]
+    elif kind == 'csv-claim-header':
         first = text.splitlines()[0].lower() if text.splitlines() else ''
         if 'claim' not in first:
             return ["stage 'text_lock' evidence file '" + name +
@@ -3406,60 +3427,113 @@ def _evidence_errors(base, stage, entry):
     return errors
 
 
-def _extract_quotes(text, minimum=12):
-    """Verbatim quotations in `text`, by real quotation parsing.
+def _fold_quote_marks(s):
+    """Typographic quote marks folded to their straight
+    forms (v2.11, Class C): a declared passage and its
+    occurrence may legitimately differ in mark style —
+    curly in the source document, straight in the plan —
+    and the difference is typography, not wording."""
+    return (s.replace('\u201c', '"').replace('\u201d', '"')
+             .replace('\u2018', "'").replace('\u2019', "'"))
 
-    Quote marks are paired sequentially (1st with 2nd, 3rd with
-    4th, …) for straight and curly pairs independently, and a
-    quotation is exactly the span between a pair. The old
-    regex (``"([^"]{12,})"``) skipped a too-short quoted term
-    and paired its closing mark with the NEXT term's opening
-    mark, capturing the narration prose between quoted terms
-    ("sixes" … "threes") as a fabricated quotation — the two
-    false X5 errors on E8's sealed record (R5-#7/#28). Spans
-    shorter than `minimum` characters are not quotations for
-    X5's purpose; an unpaired trailing mark is ignored.
-    """
-    spans = []
-    positions = [m.start() for m in re.finditer('"', text)]
-    for i in range(0, len(positions) - 1, 2):
-        spans.append(text[positions[i] + 1:positions[i + 1]])
-    opens = [m.start() for m in re.finditer('\u201c', text)]
-    closes = [m.start() for m in re.finditer('\u201d', text)]
-    for o, c in zip(opens, closes):
-        if c > o:
-            spans.append(text[o + 1:c])
-    return [s for s in spans if len(s) >= minimum
-            and '\n' not in s]
+
+def _x7_binds(entry):
+    """Whether the X7 quote-plan regime binds `entry`
+    (v2.11, Class C, item 13).
+
+    Until this batch the machine half of X7 keyed on
+    PROOF_FROM — the PROOFING era, a different rule's
+    release — and a dateless entry escaped entirely. The
+    attestation-date trigger is deleted: applicability is
+    X7's OWN rule binding under the DATE machinery
+    (`_rule_binds` on the applicability date), so the
+    adoption day binds, a governed entry's forged declared
+    date does not escape (applicability follows the first
+    seal), an absent or unparseable date binds (fail
+    closed), and a pre-adoption entry — which carries no
+    X7 attestation — keeps its era exactly as the sealed
+    corpus does."""
+    return _rule_binds('text_lock', 'X7',
+                       _applicability_date(entry))
+
+
+def _declared_quote_plan(base, entry):
+    """The entry's declared quote plan: (plan, errors).
+
+    `plan` is the validated list of {text, source} entries
+    the author declared, or None when no usable plan
+    exists; `errors` is then the plan verdict of its
+    owning check (X7): an INCOMPLETE marker when no plan
+    is bound (required text_lock data absent — Batch 1,
+    F-28), a failure line when a bound plan cannot be read
+    or is malformed (a declared plan that cannot be
+    checked fails closed, v2.10 X7). Consumers other than
+    X7 use the plan only; the errors are recorded once,
+    by `_quote_plan_errors`."""
+    evidence = entry.get('evidence')
+    files = evidence.get('files') if isinstance(evidence, dict) \
+        else None
+    spec = files.get('quotes_plan') \
+        if isinstance(files, dict) else None
+    P = "stage 'text_lock' quotes_plan"
+    if spec is None:
+        return None, [_check_runner().incomplete_marker(
+            "stage 'text_lock' quotes_plan check could not "
+            'run: the entry binds no quotes_plan evidence, so '
+            'the declared planned quotes are unverified by '
+            'the machine half of X7 (v2.11, Class M1, F-28)')]
+    if not isinstance(spec, dict) \
+            or not isinstance(spec.get('artifact'), str):
+        return None, [P + ' evidence is malformed (expected an '
+                      '{artifact, sha256} binding) — a declared '
+                      'quote plan that cannot be read fails closed '
+                      '(v2.10, X7)']
+    try:
+        raw = _artifact_path(base, spec['artifact']).read_text(
+            encoding='utf-8')
+        plan = json.loads(raw)
+    except (OSError, ValueError) as exc:
+        return None, [P + ' cannot be read or parsed (' + str(exc)
+                      + ') — a declared quote plan that cannot be '
+                      'checked fails closed (v2.10, X7)']
+    if not isinstance(plan, list) or any(
+            not isinstance(q, dict)
+            or not isinstance(q.get('text'), str)
+            or not q['text'].strip() for q in plan):
+        return None, [P + ' is malformed (expected a JSON list of '
+                      '{text, source} entries with non-empty text) '
+                      '(v2.10, X7)']
+    return plan, []
 
 
 def _quote_errors(base, entry):
-    """Rule X5's mechanical half: narration quotations vs sources.
+    """Rule X5's mechanical half: declared quotations vs
+    sources (v2.11, Class C, items 13–14).
 
-    Every verbatim quotation (double-quoted, at least 12
-    characters) in the locked narration must appear in the
-    packet's source-side corpus: files under sources/ or
+    The quotations of a text lock are exactly the passages
+    its quotes_plan DECLARES. Until this batch the check
+    discovered quotations in the narration by pairing
+    punctuation (`_extract_quotes`, deleted): the pairing
+    promoted un-declared prose to quotations (the inch
+    marks of `5'11"` and `6" pipe` paired with each other
+    and fabricated a quotation out of the prose between
+    them), escaped on mixed curly/straight marks, and
+    dropped every span crossing a newline. Now each
+    declared passage must appear verbatim in the packet's
+    source-side corpus: files under sources/ or
     transcripts/, source-map.md, the claim ledger and the
-    research brief. The review sheet and the comparison are
-    deliberately NOT corpus — they quote the script itself, so a
-    match there would prove nothing. Comparison is
-    whitespace-normalised and case-insensitive.
-    """
-    rel = entry.get('artifact')
-    if not isinstance(rel, str) or not rel.endswith('.md'):
+    research brief. The review sheet and the comparison
+    are deliberately NOT corpus — they quote the script
+    itself, so a match there would prove nothing.
+    Comparison is whitespace-normalised, mark-folded and
+    case-insensitive. Entries the X7 regime does not bind
+    carry no declared passages; a bound plan's own
+    verdicts (absent, malformed, unreadable) are recorded
+    by `_quote_plan_errors`, never duplicated here."""
+    if not _x7_binds(entry):
         return []
-    try:
-        narration = _artifact_path(base, rel).read_text(encoding='utf-8')
-    except (OSError, ValueError):
-        # v2.11 (Class M1, F-23): the bound narration cannot be
-        # read, so the quotation check could not run —
-        # INCOMPLETE, not a silent pass.
-        return [_check_runner().incomplete_marker(
-            "stage 'text_lock' quotation check could not run: "
-            'the bound narration at ' + rel + ' could not be '
-            'read (v2.11, Class M1, F-23)')]
-    quotes = _extract_quotes(narration)
-    if not quotes:
+    plan, _plan_errors = _declared_quote_plan(base, entry)
+    if not plan:
         return []
     corpus_files = []
     for sub in ('sources', 'transcripts'):
@@ -3482,18 +3556,21 @@ def _quote_errors(base, entry):
             if p not in corpus_files:
                 corpus_files.append(p)
     if not corpus_files:
-        return ["stage 'text_lock' narration carries verbatim quotations "
-                'but the packet holds no source-side corpus (sources/, '
-                'transcripts/, source-map.md, claim ledger, research '
-                'brief) to verify them against [X5]']
-    norm = lambda s: re.sub(r'\s+', ' ', s).strip().lower()
+        return ["stage 'text_lock' quotes_plan declares verbatim "
+                'quotations but the packet holds no source-side '
+                'corpus (sources/, transcripts/, source-map.md, '
+                'claim ledger, research brief) to verify them '
+                'against [X5]']
+    norm = lambda s: re.sub(r'\s+', ' ',
+                            _fold_quote_marks(s)).strip().lower()
     corpus = norm('\n'.join(
         p.read_text(encoding='utf-8', errors='ignore')
         for p in corpus_files))
-    missing = [q for q in quotes if norm(q) not in corpus]
-    return ["stage 'text_lock' quotation is not found verbatim in the "
-            'packet source corpus [X5]: "' + q[:80] + '"'
-            for q in missing]
+    missing = [q['text'] for q in plan
+               if norm(q['text']) not in corpus]
+    return ["stage 'text_lock' declared quotation is not found "
+            'verbatim in the packet source corpus [X5]: "'
+            + q[:80] + '"' for q in missing]
 
 
 def _proof_errors(base, entry):
@@ -3519,8 +3596,13 @@ def _proof_errors(base, entry):
             or entry_date < _parse_date(PROOF_FROM):
         return []
     rel = entry.get('artifact')
-    if not isinstance(rel, str) or not rel.endswith('.md'):
+    if not isinstance(rel, str):
         return []
+    # v2.11 (Class C): the narration is the entry's
+    # seal-bound artifact, identified by the binding — the
+    # filename-suffix test that let a narration not ending
+    # in .md escape the proof is deleted, here and in the
+    # quote checks alike.
     try:
         narration = _artifact_path(base, rel).read_text(
             encoding='utf-8')
@@ -3573,61 +3655,35 @@ def _quote_plan_errors(base, entry):
     at text stage asked what the episode planned to quote.
     X7 is the forcing function: its attestation ('done' —
     na is never valid for X7) declares the planned quotes,
-    and when the entry's evidence binds a 'quotes_plan'
-    file (a JSON list of {text, source}, hash-bound like
-    every evidence file), this check verifies each planned
+    and the entry's evidence binds a 'quotes_plan' file (a
+    JSON list of {text, source}, hash-bound like every
+    evidence file); this check verifies each planned
     quotation against the bound narration HERE, at text
     lock: it must align as a contiguous passage under A3's
     own alignment (validate_shotlist._align_passage) and
     must not drop its sentence's negation (A3's coverage
-    rule). A bound-but-malformed plan fails closed. No plan
-    bound -> no machine error: the attestation is what the
-    lab never had to make."""
-    entry_date = _applicability_date(entry)
-    if entry_date is None \
-            or entry_date < _parse_date(PROOF_FROM):
+    rule).
+
+    v2.11 (Class C, item 13): the plan binding is required
+    text_lock data, with no attestation-date trigger and
+    no opt-in — the check runs whenever X7 binds the entry
+    (`_x7_binds`; before this batch it borrowed the
+    proofing era's date and let a dateless entry escape).
+    An unbound plan records INCOMPLETE (Batch 1, F-28); a
+    bound-but-malformed plan fails closed. The narration
+    is the entry's seal-bound artifact, identified by the
+    binding: the filename-suffix path that let a narration
+    not ending in .md escape is deleted, and byte_source
+    is no substitute for the bound narration — an absent
+    one records INCOMPLETE (F-26)."""
+    if not _x7_binds(entry):
         return []
-    evidence = entry.get('evidence')
-    files = evidence.get('files') if isinstance(evidence, dict) \
-        else None
-    spec = files.get('quotes_plan') \
-        if isinstance(files, dict) else None
-    if spec is None:
-        # v2.11 (Class M1, F-28): inside the governed era the
-        # X7 attestation declares the planned quotes, and with
-        # no plan bound the machine half has nothing to verify
-        # it against — the check did not run. INCOMPLETE, not
-        # a silent pass. (Pre-era entries are untouched: the
-        # era gate above already returned for them.)
-        return [_check_runner().incomplete_marker(
-            "stage 'text_lock' quotes_plan check could not "
-            'run: the entry binds no quotes_plan evidence, so '
-            'the declared planned quotes are unverified by '
-            'the machine half of X7 (v2.11, Class M1, F-28)')]
+    plan, errors = _declared_quote_plan(base, entry)
+    if plan is None:
+        return errors
     P = "stage 'text_lock' quotes_plan"
-    if not isinstance(spec, dict) \
-            or not isinstance(spec.get('artifact'), str):
-        return [P + ' evidence is malformed (expected an '
-                '{artifact, sha256} binding) — a declared '
-                'quote plan that cannot be read fails closed '
-                '(v2.10, X7)']
-    try:
-        raw = _artifact_path(base, spec['artifact']).read_text(
-            encoding='utf-8')
-        plan = json.loads(raw)
-    except (OSError, ValueError) as exc:
-        return [P + ' cannot be read or parsed (' + str(exc)
-                + ') — a declared quote plan that cannot be '
-                'checked fails closed (v2.10, X7)']
-    if not isinstance(plan, list) or any(
-            not isinstance(q, dict)
-            or not isinstance(q.get('text'), str)
-            or not q['text'].strip() for q in plan):
-        return [P + ' is malformed (expected a JSON list of '
-                '{text, source} entries with non-empty text) '
-                '(v2.10, X7)']
     rel = entry.get('artifact')
-    if not isinstance(rel, str) or not rel.endswith('.md'):
+    if not isinstance(rel, str):
         return []
     try:
         narration = _artifact_path(base, rel).read_text(

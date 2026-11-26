@@ -1,0 +1,79 @@
+RED RUN — fixtures vs pre-fix code (be19bf8), 2026-11-26T21:25:16Z
+command: python3 -B scripts/test_v211_batch7c.py
+test_c4_absent_md_narration_with_byte_source (__main__.ByteSourceNoSubstitute.test_c4_absent_md_narration_with_byte_source) ... ok
+test_c4_absent_txt_narration_with_byte_source (__main__.ByteSourceNoSubstitute.test_c4_absent_txt_narration_with_byte_source) ... FAIL
+test_c5_mixed_marks_and_newline_span_verify (__main__.DeclaredPassagesVerbatim.test_c5_mixed_marks_and_newline_span_verify) ... ok
+test_c5_mutated_mixed_mark_passage_fails_x7 (__main__.DeclaredPassagesVerbatim.test_c5_mutated_mixed_mark_passage_fails_x7) ... ok
+test_c5_newline_spanning_passage_missing_from_corpus_fails (__main__.DeclaredPassagesVerbatim.test_c5_newline_spanning_passage_missing_from_corpus_fails) ... FAIL
+test_c2_missing_narration_is_incomplete (__main__.MissingInputsIncomplete.test_c2_missing_narration_is_incomplete) ... ok
+test_c2_null_spec_is_incomplete (__main__.MissingInputsIncomplete.test_c2_null_spec_is_incomplete) ... ok
+test_c6_undeclared_text_is_not_a_quote (__main__.NoPromotion.test_c6_undeclared_text_is_not_a_quote) ... FAIL
+test_c1_bound_empty_plan_is_a_valid_declaration (__main__.QuotePlanRequiredData.test_c1_bound_empty_plan_is_a_valid_declaration) ... ok
+test_c1_control_pre_adoption_entry_keeps_its_era (__main__.QuotePlanRequiredData.test_c1_control_pre_adoption_entry_keeps_its_era) ... ok
+test_c1_dateless_entry_binds (__main__.QuotePlanRequiredData.test_c1_dateless_entry_binds) ... FAIL
+test_c1_forged_declared_date_does_not_escape (__main__.QuotePlanRequiredData.test_c1_forged_declared_date_does_not_escape) ... ok
+test_c1_unbound_plan_refuses_record_at_any_binding_date (__main__.QuotePlanRequiredData.test_c1_unbound_plan_refuses_record_at_any_binding_date) ... ok
+test_c3_txt_narration_clean_twin_passes_both_halves (__main__.SuffixEscapeDeleted.test_c3_txt_narration_clean_twin_passes_both_halves) ... ok
+test_c3_txt_narration_declared_quote_checked_vs_corpus (__main__.SuffixEscapeDeleted.test_c3_txt_narration_declared_quote_checked_vs_corpus) ... FAIL
+test_c3_txt_narration_plan_verified_vs_narration (__main__.SuffixEscapeDeleted.test_c3_txt_narration_plan_verified_vs_narration) ... FAIL
+
+======================================================================
+FAIL: test_c4_absent_txt_narration_with_byte_source (__main__.ByteSourceNoSubstitute.test_c4_absent_txt_narration_with_byte_source)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/studio-work/kit-wt-v211-b7c/scripts/test_v211_batch7c.py", line 273, in test_c4_absent_txt_narration_with_byte_source
+    self.assertEqual(len(errs), 1, errs)
+AssertionError: 0 != 1 : []
+
+======================================================================
+FAIL: test_c5_newline_spanning_passage_missing_from_corpus_fails (__main__.DeclaredPassagesVerbatim.test_c5_newline_spanning_passage_missing_from_corpus_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/studio-work/kit-wt-v211-b7c/scripts/test_v211_batch7c.py", line 323, in test_c5_newline_spanning_passage_missing_from_corpus_fails
+    self.assertEqual(len(errs), 1, errs)
+AssertionError: 0 != 1 : []
+
+======================================================================
+FAIL: test_c6_undeclared_text_is_not_a_quote (__main__.NoPromotion.test_c6_undeclared_text_is_not_a_quote)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/studio-work/kit-wt-v211-b7c/scripts/test_v211_batch7c.py", line 361, in test_c6_undeclared_text_is_not_a_quote
+    self.assertEqual(E._quote_errors(self.dir, e), [])
+AssertionError: Lists differ: ['stage \'text_lock\' quotation is not fou[66 chars] 6"'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'stage \'text_lock\' quotation is not found verbatim in the packet source corpus [X5]: " tall and carried a 6"'
+
++ []
+- ["stage 'text_lock' quotation is not found verbatim in the packet source "
+-  'corpus [X5]: " tall and carried a 6"']
+
+======================================================================
+FAIL: test_c1_dateless_entry_binds (__main__.QuotePlanRequiredData.test_c1_dateless_entry_binds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/studio-work/kit-wt-v211-b7c/scripts/test_v211_batch7c.py", line 159, in test_c1_dateless_entry_binds
+    self.assertEqual(len(errs), 1, errs)
+AssertionError: 0 != 1 : []
+
+======================================================================
+FAIL: test_c3_txt_narration_declared_quote_checked_vs_corpus (__main__.SuffixEscapeDeleted.test_c3_txt_narration_declared_quote_checked_vs_corpus)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/studio-work/kit-wt-v211-b7c/scripts/test_v211_batch7c.py", line 238, in test_c3_txt_narration_declared_quote_checked_vs_corpus
+    self.assertEqual(len(errs), 1, errs)
+AssertionError: 0 != 1 : []
+
+======================================================================
+FAIL: test_c3_txt_narration_plan_verified_vs_narration (__main__.SuffixEscapeDeleted.test_c3_txt_narration_plan_verified_vs_narration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/studio-work/kit-wt-v211-b7c/scripts/test_v211_batch7c.py", line 254, in test_c3_txt_narration_plan_verified_vs_narration
+    self.assertTrue(
+AssertionError: False is not true : []
+
+----------------------------------------------------------------------
+Ran 16 tests in 1.273s
+
+FAILED (failures=6)

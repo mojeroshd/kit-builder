@@ -1795,7 +1795,15 @@ class D15Machine(EpisodeStateFixture):
 class X5Repair(EpisodeStateFixture):
     """X5 repair (R5-#7/#28): real quotation parsing and a
     case-insensitive corpus. The E8 false positives were
-    narration prose captured between short quoted terms."""
+    narration prose captured between short quoted terms.
+
+    v2.11 (Class C, CE-7C-3/4): X5 no longer discovers
+    quotations by pairing punctuation — the quotations of
+    a text lock are the passages its quotes_plan declares.
+    The two fixtures below were re-shaped to declare their
+    quotation in a bound plan; their assertions (a
+    fabricated declared quotation fails, a real one in a
+    lowercase-named corpus passes) are unchanged."""
 
     def packet(self, narration, corpus_files):
         (self.dir / 'narration.md').write_text(narration,
@@ -1803,6 +1811,18 @@ class X5Repair(EpisodeStateFixture):
         for name, text in corpus_files.items():
             (self.dir / name).write_text(text, encoding='utf-8')
         return {'artifact': 'narration.md'}
+
+    def declared(self, plan_texts):
+        import json as _json
+        (self.dir / 'quotes-plan.json').write_text(
+            _json.dumps([{'text': t, 'source': 'fixture'}
+                         for t in plan_texts]),
+            encoding='utf-8')
+        return {'artifact': 'narration.md', 'date': '2026-11-27',
+                'evidence': {'reviewer': 'test', 'files': {
+                    'quotes_plan': {
+                        'artifact': 'quotes-plan.json',
+                        'sha256': 'x'}}}}
 
     def test_prose_between_quoted_terms_is_not_a_quotation(self):
         entry = self.packet(
@@ -1814,20 +1834,24 @@ class X5Repair(EpisodeStateFixture):
         self.assertEqual(E._quote_errors(self.dir, entry), [])
 
     def test_fabricated_quotation_still_fails(self):
-        entry = self.packet(
+        self.packet(
             'He wrote: "this sentence was never written by anyone '
             'in the sources" and moved on.\n',
             {'source-map.md': 'unrelated source text\n'})
+        entry = self.declared(
+            ['this sentence was never written by anyone '
+             'in the sources'])
         errs = E._quote_errors(self.dir, entry)
         self.assertEqual(len(errs), 1)
         self.assertIn('never written by anyone', errs[0])
 
     def test_real_quotation_in_lowercase_named_corpus_passes(self):
         quote = 'I am now secure from my enemies and I defy the world'
-        entry = self.packet(
+        self.packet(
             'He wrote: "' + quote + '". The next day came.\n',
             {'claim-ledger.csv': 'id,text\nC1,"' + quote + '"\n',
              'research-brief.md': 'brief\n'})
+        entry = self.declared([quote])
         self.assertEqual(E._quote_errors(self.dir, entry), [])
 
     def test_e8_sealed_text_lock_x5_is_clean(self):

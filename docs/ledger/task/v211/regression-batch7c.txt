@@ -1,0 +1,26 @@
+REGRESSION — batches 1-6 + test_episode_state + batch7c, 2026-11-26T21:32:09Z
+== test_episode_state (default python3)
+
+OK
+== test_v211_batch1 (default python3)
+
+OK (skipped=1)
+== test_v211_batch2 (default python3)
+
+OK
+== test_v211_batch3 (default python3)
+
+OK
+== test_v211_batch4 (default python3)
+
+BATCH4 FIXTURES: ALL PASS
+== test_v211_batch5 (default python3)
+
+OK (skipped=1)
+== test_v211_batch7c (default python3)
+
+OK
+== test_v211_batch6 (py3.13 + kitdeps313)
+Ran 34 tests in 24.216s
+
+OK
