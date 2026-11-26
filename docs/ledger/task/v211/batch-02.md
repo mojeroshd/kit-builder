@@ -1,0 +1,422 @@
+# v2.11 Batch 2 — DATE + A1 + M2 (the seal complex): build ledger
+
+Spec: `runtime/v211-triage/BUILD-BRIEF-v3.md` (frozen) §1 row 1 (A1),
+row 3 (M2), row 5 (DATE); §2 status model; the Batch 2 section; §5
+review gates; the acceptance preamble. ERRATA-1 checked: **no Batch 2
+items** (E-1..E-6 touch Batches 9, 5/7, 6, 4, 12, 13) — nothing to
+honour here. Batch order inside the batch is frozen: migration →
+DATE → A1 → M2. Start HEAD: `e2b7ee1` (Batch 1 landed and
+coordinator-accepted). Run logs:
+`~/workspace/studio-work/runtime/v211-batch2-work/` (never /tmp).
+
+Method (Batch 1's, kept): baseline first, recorded before any code
+change; CE list pre-registered before touching the seal code; every
+fixture run RED against the batch-start HEAD with the receipt
+recorded verbatim (`fixtures-red.txt` beside this ledger), reworked
+fixtures re-run red (addendum receipt); green run recorded the same
+way (`fixtures-green.txt`); clean-corpus rule — changed gates run
+against the shipped packets with pre-recorded expected verdicts
+(baseline + the pre-written expected-delta ledger below); goldens
+byte-identical, verified by diff name list at batch end.
+
+Interpreters (Batch 1's record): default `python3` = 3.12.3 (no
+cv2); face-capable = `runtime/python313/bin/python3.13` +
+`PYTHONPATH=runtime/kitdeps313`. No pytest — test files run
+directly.
+
+## 0. Baseline (recorded BEFORE any code change; HEAD e2b7ee1)
+
+### 0.1 Suites
+
+- All 15 `scripts/test_*.py` suites: exit 0 (logs in
+  `runtime/v211-batch2-work/baseline/suites/`), including
+  test_episode_state, test_trust_model, test_v211_batch1,
+  test_stage_preflight.
+- FROZEN negative suites under py3.12: fix3_packager 9 PASS / 0
+  FAIL; render_pipeline 28 PASS / 0 FAIL; negative_tests PASS
+  (full run in `baseline/suites312/`, in progress at ledger
+  writing; the two known environment reds — text_scan (tesseract
+  binary absent) and v27 (54/55, the pre-existing edge_grid
+  harness case) — are Batch 1's recorded pre-existing reds, NOT
+  this batch's to fix).
+
+### 0.2 Corpus verdicts (clean-corpus baseline)
+
+Method: packets E9/E10/LAB mirrored at their true repo-relative
+ledger paths inside this worktree (untracked scratch, removed
+after each sweep) so root-relative triage refs resolve against
+this worktree's register; E1/E7/E8 read in place. Sweep script +
+full output: `runtime/v211-batch2-work/baseline/corpus-verdicts*.txt`
+(`check` per recorded stage, code = e2b7ee1).
+
+| packet | topic | comparison | text_lock | voice | scene_sample | full_render | final_package |
+|---|---|---|---|---|---|---|---|
+| E1 | OK | OK | OK | OK | OK | OK | OK |
+| E7 | OK | OK | OK | OK | OK | OK | OK |
+| E8 | OK | OK | OK | OK | OK | OK | OK |
+| E9 | OK | OK | **FAIL** (a) | OK | OK | OK | OK |
+| E10 | OK | OK | **FAIL** (a) | OK | **FAIL** (b) | OK | **FAIL** (c) |
+| LAB | OK | OK | **FAIL** (a) | OK | **FAIL** (b) | OK | missing (by design) |
+
+(a) Batch 1's F-18: an evidence file bound under a role with no
+registered content schema ('checkpoint_b_audit' E9, 'duration_plan'
+E10, 'proof_allowlist' LAB) → INCOMPLETE. Pre-existing under
+e2b7ee1; not this batch's scope; the verdict must not change.
+(b) stale_tool: the preflight receipt binds still_preflight.py's
+hash; Batch 1 changed the tool, so the receipt is stale.
+Pre-existing under e2b7ee1.
+(c) E10's final_package waivers W4/W5 name rows that live in the
+e10topic branch's exceptions register, absent on this branch —
+a branch-divergence fact (converges at merge, the same
+convergence Batch 1's lessons deferral waits on); verdict must
+not change on this branch.
+
+Corpus content facts the designs key on (measured, not assumed):
+
+- E2 has no episode-state.json (pre-system). E3/E4/E5: markerless,
+  no seals (legacy). E1/E6/E7/E8: date-only seals ('2026-11-24'
+  for E8 — grandfathered). E9/E10/LAB: full-timestamp seals,
+  governed. E9 text_lock sealed 2026-11-24T12:00Z; E9 scene_sample
+  binds `preflight-record.json`, full_render binds
+  `preflight-record-fix1.json` (both on the entry). LAB
+  full_render binds its preflight on the entry.
+- Bound preflight records by CONTENT: E9's are stamped '2.2' with
+  no receipt, no layers.face_overlap, no face_check,
+  narration_sha256 null → pre-receipt era under content
+  derivation. LAB's is stamped '2.7' WITH a receipt and a
+  narration_sha256, no face_check section → receipt era, not
+  face era. E10's scene_sample record is stamped '2.10' with
+  receipt, layers.face_overlap=PASS, face_check
+  {adjudicated: [], violations: []}, narration_sha256 present →
+  face era, clean.
+- **E10's full_render entry carries `preflight = null`**, but its
+  bound artifact `full-render-record.json` names
+  `inputs.preflight_record_sha256` = the preflight record's
+  `record_sha256` self-hash, and its join command used
+  `--preflight-record inputs/gates/preflight-record.json`. The
+  binding is derivable from artifact content; no sealed-record
+  edit is needed (see §1).
+- E10 text_lock (sealed 2026-11-25): X7 attested ✓, quotes_plan
+  bound ✓, narration proofs CLEAN under proof_narration (measured:
+  `([], [])`). LAB text_lock (sealed 2026-11-25): X7 NOT attested
+  (6 attestations), NO quotes_plan bound, narration proofs CLEAN
+  (measured). E9 text_lock (sealed 2026-11-24): X7 not attested,
+  no quotes_plan — pre-v2.9, stays unbound.
+
+## 1. Migration (frozen step 1 — before any field deletion)
+
+**Disposition: the receipt backfill honestly rewrites ZERO sealed
+records.** The backfill instrument is derivation at verify time,
+not mutation of sealed files:
+
+1. *Depiction receipts:* no corpus packet carries one — E10's
+   face_check.adjudicated is empty; E9/LAB are pre-face-era by
+   content. There is nothing to backfill; A1's standing-receipt
+   derivation (§3.3) governs any future record that carries one.
+2. *E10's full_render preflight binding:* derivable from the
+   bound artifact's `inputs.preflight_record_sha256` (§3.4) —
+   the verify path resolves it; the sealed entry's
+   `preflight = null` is left exactly as sealed.
+3. *Era membership of every corpus record:* derivable from
+   content (§3.1) and from first-seal applicability (§2) — no
+   record needs a stamp added, corrected or removed.
+
+Any corpus change NOT in the expected-delta ledger below, at
+batch end, is a regression.
+
+### 1.1 Expected-delta ledger (pre-written, before any code change)
+
+Verdicts are stage-level PASS/FAIL under `check`, mirror method
+of §0.2. "Error set" deltas name components, not full strings.
+
+- **Δ1 — LAB text_lock:** error set GAINS two components when
+  PROOF_FROM and X7's effective date derive to the v2.9 release
+  date 2026-11-25 (§2): the X7 attestation error (the lab's lock,
+  sealed on the release day, does not attest a check its own
+  release introduced — the brief's release-day fixture made
+  corpus-real) and the F-28 quotes_plan INCOMPLETE (no plan
+  bound, now inside the governed era). The proof itself runs and
+  passes (measured clean). Verdict stays FAIL (already FAIL on
+  F-18).
+- **Δ2 — E10 text_lock:** the proof and quote-plan checks now RUN
+  (era derived to 2026-11-25) and PASS (measured: proof clean,
+  X7 attested, plan bound and valid). Error set unchanged (F-18
+  only). Verdict stays FAIL.
+- **Δ3 — E9 text_lock:** sealed 2026-11-24, before the v2.9
+  release — proof/X7 stay unbound under the derived dates.
+  Error set unchanged. Verdict stays FAIL (F-18 only).
+- **Δ4 — E10 + LAB scene_sample:** verdict stays FAIL
+  (stale_tool). This batch edits still_preflight.py (§3.1), so
+  the receipts remain stale; the failing component is unchanged
+  in kind.
+- **Δ5 — E10 full_render:** the preflight binding is now DERIVED
+  (§3.4) and resolves via the artifact's
+  `inputs.preflight_record_sha256` to the scene_sample preflight
+  record (derived kind: full). Verdict stays OK.
+- **Δ6 — E1/E7/E8:** no verdict or error-set change anywhere.
+- **Δ7 — E9 scene_sample/full_render, LAB full_render, E10
+  voice/topic/comparison:** no change (content-era exemptions;
+  the new full_render binding requirement applies to governed
+  entries — E9's and LAB's full_render entries bind their
+  preflight on the entry already; E10's derives per Δ5).
+
+## 2. DATE design (frozen step 2)
+
+- **Delete `_git_seal_errors`** (the C-F5 git check): git commit
+  dates stop being an input to any verdict, in every clone shape.
+  C-F5's question — "was this seal backfilled?" — is asked of the
+  receipt chain instead: new `_receipt_chain_errors` checks the
+  chain's ORDER consistency (first-seal timestamps non-decreasing
+  along the STAGES order among chain-bound entries, compared at
+  the granularity the seals carry) on top of `_chain_errors`'
+  existing hash-linkage. The chain is trusted for order and
+  hash-linkage ONLY, never for timestamps as wall-clock truth.
+- **Applicability from the first seal, never the declared date:**
+  `_applicability_date` returns the entry's FIRST SEAL
+  (sealed_at's date) for governed entries; the declared `date`
+  field stops feeding era membership (it remains the backfill
+  bookkeeping `_date_errors` polices for tolerance, and the
+  display date). A forged declared date inside the tolerance
+  moves no verdict (fixture D-3).
+- **Release table:** `LIBRARY_RELEASES` in episode_state.py —
+  version → release date, each evidenced by its version-bump /
+  release-record commit in this repo's history: 2.4 → 2026-11-24
+  (36ff31d), 2.5 → 2026-11-25 (74e1b06), 2.6 → 2026-11-25
+  (6627553), 2.7 → 2026-11-25 (2148128), 2.8 → 2026-11-25
+  (6ce6714), 2.9 → 2026-11-25 (01c29d2), 2.10 → 2026-11-25
+  (a8f0e47). Checks carry introduced-in versions: proof (A4) and
+  X7 were introduced in **2.9**; `PROOF_FROM` and
+  `RULE_EFFECTIVE_DATES['X7']` DERIVE as
+  `release_date('2.9')` = **2026-11-25** (item 15: the hand-typed
+  '2026-11-26' was the one-day gap). The remaining hand-typed
+  cutoffs (GOVERNANCE_CUTOFF, LEGACY_CUTOFF, COLD_REVIEW_CUTOFF,
+  STILLS_REVIEW_CUTOFF, EVIDENCE_FROM, BACKFILL_FROM,
+  NA_FORBIDDEN_FROM) are شورا DECISION dates — policy facts, not
+  release dates — and stay; the distinction is recorded here so
+  a future reader does not "fix" them into the table.
+- Era derivation consumes the table + the sealed chain; a
+  v2.8-era record (first seal before the 2.9 release) evaluates
+  under v2.8 rules on a fresh import (fixture D-4); a lock sealed
+  on the release day binds the release's checks (fixture D-5).
+
+## 3. A1 design (frozen step 3)
+
+### 3.1 Preflight eras from CONTENT, not the `version` self-stamp
+
+`_writer_version_tuple` / `_is_receipt_era` / `_is_face_era`
+(currently stamp-based: receipt ≥ (2,7), face ≥ (2,10)) are
+rewritten to derive from the record's content:
+
+- **face era** iff the receipt binds `face_overlap.py` in
+  receipt.tools, OR the record carries `manifest_540p_sha256`,
+  OR `layers` carries `face_overlap`, OR a `face_check` section
+  is present;
+- **receipt era** iff a receipt is present, OR `record_sha256`
+  is present, OR the record is face-era;
+- else **pre-receipt** (binding-level checks only, as today).
+
+`still_preflight.py` stops stamping `version` into new records
+(the field is deleted as an input everywhere; old records keep
+their stamped field, unread). Restamp fixtures ('2.9' string,
+numeric 2.10) must move no verdict (fixture A-1). Corpus effect:
+E9's records derive pre-receipt (exempt, as their '2.2' stamp
+implied), LAB's derives receipt-era, E10's face-era — matching
+§0.2's measured content facts.
+
+### 3.2 narration_sha256 recomputed at seal time (control row A1b)
+
+Wherever a preflight record is bound at seal time (the D6
+machine checks), the seal RECOMPUTES the narration digest from
+the text_lock entry's bound artifact bytes and requires equality
+with the preflight record's `narration_sha256`. Receipt-era
+records with a null/absent narration_sha256 refuse; pre-receipt
+records are exempt by content era (E9's shape stays sealable).
+A forged or stale hash refuses (fixture A-2).
+
+### 3.3 Depiction receipts stand or fall (item 3; adjudication-2 A)
+
+The face verdict is DERIVED from `face_check` content in the
+seal: `violations` non-empty → FAIL (this also kills the
+PASS-with-recorded-violation shape: today the face-era block
+reads only `layers.face_overlap`, so a record can carry a
+violation in face_check and still pass — the ML.ai F-12 shape).
+`adjudicated` non-empty → every receipt must STAND, on the
+exceptions-register pattern: the preflight record's
+`face_adjudications_sha256` is non-null; the adjudications file
+resolves in the packet BY THAT HASH; every adjudicated entry
+traces to a row of kind `depiction` naming a decider (`by`), a
+scope (shot + face box) and an `expires` date unexpired on the
+entry's applicability date. Standing receipts → the derived face
+status is **ADJUDICATED** (the run-record vocabulary already
+carries it), surfaced in `_seal_diff` and `status()` — never a
+plain PASS — and the stage seals on the governed receipt path.
+A non-standing receipt FAILS. Plumbing: `face_overlap.py`'s
+adjudicated entries and still_preflight's copy into
+`face_check.adjudicated` must carry `by`/`expires` from the
+adjudication row (today only shot_id/coverage/note are copied).
+
+### 3.4 full_render preflight binding (item 12)
+
+For GOVERNED full_render entries the seal resolves the preflight
+binding in order: (1) the entry's `preflight` {artifact, sha256};
+(2) the full-render artifact's `inputs.preflight_record_sha256`
+→ the packet file whose `record_sha256` self-hash equals it;
+(3) an artifact-internal `preflight_record`/`preflight` dict
+(the `_bound_preflight` fallback pattern). Missing or unbound →
+refuse; file-hash mismatch → refuse; the bound record's DERIVED
+kind (§3.5) must not be samples. E10's shape resolves via (2)
+(§1.1 Δ5); E9's and LAB's via (1).
+
+### 3.5 Samples kind derived from the plan envelope (item 12)
+
+ONE derivation, in `package_render_inputs.py`: the plan envelope
+is the shot_id set of the project's `src/data.json`
+(`segments[].shots[].shot.shot_id` — the path render_chunks.py
+itself reads). pkg ⊊ plan → **SAMPLES**; pkg == plan with
+full-res segments (≥1920×1080) → **FULL**; pkg == plan with
+proxy-res segments (≤960×540) → **INCOMPLETE** (addendum-sol #5:
+full-shot-count at proxy resolution is not "samples"); pkg ⊄
+plan or empty → **INCOMPLETE**. The packager's `--samples`
+derives: FULL → refuse (SystemExit); INCOMPLETE → exit 3 (the
+F-41 IncompleteError pattern). The samples-record records the
+derivation evidence; downstream never trusts its declared kind.
+The workflow gate step (BOTH render.yml copies, kept
+byte-identical) replaces the presence-only "Require a gate
+record" test with `package_render_inputs.py --verify-inputs
+inputs`, re-deriving from the extracted package: a preflight
+record must self-hash and shotlist-hash match (full); a samples
+record must re-derive SAMPLES and hash-match. The join
+(render_chunks via `--samples-record`) re-verifies the
+derivation before recording determinism NOT_APPLICABLE.
+
+### 3.6 Lock completeness (control row A1d)
+
+Batch 1 already landed the closure walk (F-41:
+`_lock_closure_missing` + IncompleteError, exit 3; presence
+failures stay exit 1). This batch only re-proves the 7-package
+stub refusal as a pass-by-design control (fixture A-7) — no
+rework.
+
+## 4. M2 design (frozen step 4)
+
+### 4.1 One shared check set (item 10; stream3 F01)
+
+Today the three paths diverge: `verify_stage` runs
+stage_rule_errors + _all_artifacts_errors + _chain_errors +
+_date_errors + _git_seal_errors + _evidence_errors + the
+text_lock trio (`_quote_errors` / `_proof_errors` /
+`_quote_plan_errors`); `record_stage` runs for the NEW entry
+only stage_rule_errors + _evidence_errors (a fabricated-quote
+packet RECORDS fine today — measured shape, fixture M-2);
+`_previous_stage_errors` (transitions) runs only
+stage_rule_errors for the previous stage. `_proof_errors`'
+docstring even claims "at record and verify time" — the code
+never did it at record time.
+
+Fix: ONE `stage_check_errors(record, stage, entry, base,
+record_path)` = stage_rule_errors + _evidence_errors + the
+text_lock trio, backed by a module-level `STAGE_CHECKS` registry
+(a tuple of adapter callables with uniform signatures). All
+three paths call it; the hand-assembled per-path lists are
+DELETED. The verify-only whole-record checks
+(_all_artifacts_errors, _chain_errors, _date_errors, the new
+_receipt_chain_errors) stay verify-side — they are properties of
+the whole record, not of one stage entry; the registry carries
+the per-stage set the brief names ("record / transition / verify
+call ONE shared complete check set" for the stage's checks).
+`status()` stays on stage_rule_errors alone — it is a display
+surface, not a verdict path (recorded design note; no fixture).
+Propagation proof: a probe check appended to the registry fires
+in record, transition and verify (fixture M-1).
+
+### 4.2 Pool membership (item 38)
+
+`gen_pool_src.py` / `pool-src.json` do not exist in this repo
+(Batch 0 §8.1: per-episode runtime copies only — E10's generator
+is a hand-written script that assembles membership with no
+preservation check). This batch builds the library home: a
+`pool_src` module in `TOOLCHAIN/SYSTEM/scripts/python/`
+implementing the membership contract over pool documents of the
+shipped shape (`{"assets": [{asset_id, ...}]}`): a regeneration
+proposal is checked against the current pool — additions are
+free; a removal stands only if the asset id is named in a
+recorded deletion entry {asset_id, by, date, reason}; anything
+else refuses, naming the unrecorded removals. The equal-count
+swap (drop 6, add 6) refuses (fixture M-4). Runtime generator
+copies adopt the module at Batch 9 promotion (recorded
+deferral, the K2a runtime-write-sites precedent).
+
+## 5. Changed-expectations (CE) list — pre-registered
+
+- **CE-B2-1:** test_episode_state.py's C-F5 / git-seal tests
+  (TestGitSealErrors): the git check is DELETED by DATE; the
+  history-rewritten shape must now PASS, and the order question
+  moves to the receipt chain. Tests updated to the new contract
+  with the reason recorded here — not silently dropped.
+- **CE-B2-2:** fixtures in test_episode_state.py / v27 battery
+  sealed 2026-11-25..26 near the proof/X7 boundary: under the
+  derived 2026-11-25 dates, a lock sealed 2026-11-25 is now
+  proof- and X7-bound. Any existing fixture whose expectation
+  flips for THIS reason is updated (date moved or attestation
+  added) and listed in the batch-end CE reconciliation.
+- **CE-B2-3:** test_trust_model.py / preflight suites keyed on
+  the `version` stamp for era membership: re-keyed on content
+  (§3.1). The stamp's presence in NEW still_preflight records
+  ends; suites asserting the stamped field in fresh records are
+  updated if found (grep at baseline found none in
+  preflight_negative_tests).
+- **CE-B2-4:** the v27 battery inherits CE-B2-1/2/3 through its
+  episode-state / trust / preflight members.
+- **CE-B2-5:** fix3_packager / render_pipeline suites: the
+  packager gains the §3.5 derivation refusals; a suite case that
+  packages a full-coverage set under `--samples` expecting
+  success would flip to refusal — grep at baseline shows the
+  samples cases use partial sets; any flip found is reconciled
+  here at batch end.
+
+## 6. Fixture plan (scripts/test_v211_batch2.py)
+
+DATE: D-1 history-rewritten clone (governed packet, seals
+2026-11-22/23, all git commits 2026-11-25) — no C-F5 fire, era
+verdicts identical to the no-git copy. D-2 epoch-timestamp clone
+and `.git`-removed clone — identical verdicts. D-3 forged
+declared date inside the backfill tolerance — proof/X7
+applicability follows the FIRST SEAL: dirty variant fails, clean
+twin passes. D-4 v2.8-era record (sealed 2026-11-24, British
+spelling, no X7) passes on fresh import (control). D-5
+release-day lock (sealed 2026-11-25) binds proof: dirty fails,
+clean twin passes. D-6 receipt-chain order: voice sealed before
+text_lock refuses; in-order twin passes.
+
+A1: A-1 restamp invariance on the E8-shaped samples binding
+('2.10' / '2.9' / numeric 2.10 / stamp deleted → identical
+verdicts). A-2 narration_sha256: forged/stale hash refuses;
+null hash on a receipt-era record refuses; matching hash
+passes. A-3 depiction receipts: violation-in-face_check with
+layers PASS refuses; standing adjudication (hash-bound file,
+rows with by/scope/expires) seals with derived status
+ADJUDICATED; row missing `by` refuses; expired row refuses.
+A-4 full_render binding: governed entry with no binding
+anywhere refuses; E10-shaped artifact-inputs binding resolves
+and passes; samples-record binding refuses; hash mismatch
+refuses. A-5 packager derivation: subset+`--samples` packages;
+full-plan full-res + `--samples` refuses; full-plan proxy-res +
+`--samples` exits 3 (INCOMPLETE); `--verify-inputs` refuses a
+samples-claiming package whose segments cover the full plan at
+full res. A-6 workflow: both render.yml copies carry the
+`--verify-inputs` gate step, no presence-only gate test, and
+stay byte-identical. A-7 lock-completeness control: the
+7-package stub refuses with exit 3 (Batch 1 behaviour,
+re-proved).
+
+M2: M-1 propagation: a probe check appended to STAGE_CHECKS
+fires in record, transition and verify. M-2 fabricated-quote
+packet: record REFUSES; a pre-recorded copy FAILS the transition
+check; corpus-true twin records fine. M-3 proof at record: a
+proof-era entry with a British spelling refuses at record.
+M-4 pool: additions-only stands; drop-6/add-6 refuses naming
+the six; the same swap with recorded deletion entries stands;
+one unrecorded removal refuses.
+
+Red run next, against e2b7ee1, receipts verbatim in
+`fixtures-red.txt`.
