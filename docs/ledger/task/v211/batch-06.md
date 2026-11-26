@@ -248,13 +248,24 @@ raises the named `FaceDataError` — a validation error,
 never a traceback (brief row 6).
 
 Composite cross-check (addendum-sol #6, brief row 6): the
-preflight layer also detects on the shot's key still; a
+preflight layer also detects on the shot's probe stills; a
 composite detection ≥ 2% of frame width matching NO derived
 face at that frame (centre beyond the transform bound +
-25% of its width) is a violation, rule `unregistered-face`
-— a face on the composite but on no registered asset fails
-the build. Frame-side detection is a cross-check only,
-never the enumerator (ruling §2).
+25% of its width) is an unmatched event. As built, a single
+still's unmatched event was itself a violation, rule
+`unregistered-face`. F-1 FIX (coordinator-adjudicated,
+applied after the census — §7.2): an unmatched event fires
+`unregistered-face` only when the same event, matched
+across stills by the §7.1 clustering/truncation shapes,
+appears in ≥ 2 distinct probe stills (up to 3 per shot:
+first, key/last, mid when present); an event seen in
+exactly one of ≥ 2 stills becomes a recorded cross-check
+REVIEW record in the face_check output (visible, not
+silent, not a violation); a shot with exactly ONE probe
+still keeps the old behaviour (fires on 1) with the
+violation marked `uncorroborated-single-still`. Frame-side
+detection is a cross-check only, never the enumerator
+(ruling §2).
 
 Adjudications (the episode face record, hash-bound as
 before): `depiction` rows stand as in Batch 2 (photographic
@@ -443,6 +454,71 @@ derived box dilated by the bound). After the refinement,
 E9_32's cross-check records are clean (its refusal stands
 on the area rule alone).
 
+### 7.2 F-1 fix (coordinator-adjudicated, applied after the census)
+
+The coordinator adjudicated F-1 (§8) as a CORROBORATION
+rule and it is implemented exactly as specified: an
+unmatched still detection fires `unregistered-face` only
+when the same event — matched across stills by the §7.1
+clustering/truncation shapes — appears in ≥ 2 distinct
+probe stills of the shot (probes: up to 3 of the shot's
+stills — first, key/last, mid when present). A
+single-still unmatched detection becomes a recorded REVIEW
+record in the face_check output (visible, not silent, not
+a violation). Exception: a shot with exactly ONE probe
+still keeps the old behaviour (fires on 1) and the record
+is marked `uncorroborated-single-still`. Rationale
+(coordinator's, for the record): a real unregistered face
+persists across the shot's frames; a still-side
+adjudication row would be circular (the same detector
+verifying itself), so corroboration across independent
+frames is the root fix.
+
+Construction: `check_shot`'s spec key `key_still` is
+retired for `probe_stills` [(path, frame)] (fix3's spec
+builder updated with it — no legacy path kept, CE-3
+discipline). The §7.1 shapes are factored into shared
+helpers (`_still_events`, `_event_matched`,
+`_events_same`, `_cluster_unmatched`): per-still events
+and the derived-face match are byte-for-byte the §7.1
+predicates; unmatched events then cluster ACROSS stills
+(union-find over different-still pairs, using the same
+overlap/centre/truncation shapes), and a cluster's
+distinct-still count decides violation vs review record.
+`run_face_layer` normalizes each shot's probes (a bare
+(path, frame) pair = a one-probe list; cap 3), aggregates
+`cross_check_review` into the face_check section, and the
+CLI builds the probes from the shot's ordered stills
+(first at +0.4 s — the extractor's start-probe convention
+— mid at half the shot when a third distinct still
+exists, key at the probe record's frame). The seal needed
+no change: it derives from violations and shot states, so
+review records are inert to it and corroborated
+violations still refuse it.
+
+Fixtures (receipts `fixtures-red-batch6-f1.txt` /
+`fixtures-green-batch6-f1.txt` /
+`regression-batch6-f1.txt`): B-08's plant was adjusted to
+TWO stills (the face pasted into mid + final probes, 8 px
+apart) with its own recorded red→green — against 3335976
+the adjusted B-08 FAILS (no corroborated refusal exists
+to find) and the two new fixtures ERROR (the corroboration
+API does not exist yet): red = 1 failure + 2 errors,
+unconditional. New B-08d (must-build pair): the phantom in
+exactly 1 of 2 stills does NOT refuse and IS recorded —
+one `cross_check_review` record on the shot and in the
+aggregate, zero violations. New B-08s (exception): a
+one-probe shot's unmatched face still refuses, marked
+`uncorroborated_single_still`. GREEN after the fix:
+27/27 in `scripts/test_v211_batch6.py` (B-01…B-17b,
+B-08/B-08c/B-08d/B-08s, B-12b), `fix3_face_negative_tests`
+ALL PASS on the new spec key, `test_episode_state` 153
+OK; regression — batch1 OK (skipped=1), batch2 OK,
+batch3 OK, batch4 ALL PASS, batch5 OK (skipped=1),
+test_trust_model 31/31. The census re-run under the fixed
+gate is reported in §8 (receipt: `census-batch6.json`,
+`post_f1_rerun`).
+
 ## 8. Census (B-18) — new gate vs old gate at 15% and at 20%
 
 Receipt: `census-batch6.json`. Method, stated plainly: the
@@ -524,6 +600,58 @@ expected-delta against Batch 2's ledger):
   the still. Until then a production shot in this state
   fails the build and a human must change the shot or the
   registration — never silently pass it.
+- F-1 OUTCOME — FIXED (coordinator-adjudicated; built and
+  receipted in §7.2; census re-run receipt
+  `census-batch6.json` → `post_f1_rerun`). The coordinator
+  adopted the ≥2-probe-stills corroboration option above.
+  Re-run deltas vs the recorded NEW column, per packet —
+  E8: NO verdict change (E8_24's unmatched event
+  corroborates in 2 stills and remains a violation; its
+  refusal also stands on area + landmark-eye). E9:
+  refused −{E9_19}, incomplete +{E9_19} (below). E10: NO
+  verdict change — E10_03 STAYS (residual, next bullet).
+  LAB: refused −{S5}. No other census verdict changed in
+  any packet.
+  - E9_19 LEAVES the refusal set: its architecture
+    phantom appears in ONE probe still (final, frame 311,
+    score 0.523) and is now a single `cross_check_review`
+    record. The shot lands INCOMPLETE on a PRE-EXISTING
+    `resolution_limited` reason (floor_native_px 10.2 on
+    the wide Treasury backing) that the FAIL state had
+    masked — the fix unmasks it; it creates no new
+    incompleteness.
+  - LAB S5 LEAVES the refusal set: its crowd artifact
+    appears in ONE probe still (frame 250, score 0.584),
+    now a single review record; the shot passes. (Two
+    further LAB shots, S6/S16, gained review records —
+    records, not verdicts.)
+  - E9_41 (explicit, as required): its refusal is
+    UNCHANGED (area + landmark-eye), and its cross-check
+    lands BOTH ways, per event. ONE unmatched event
+    corroborates in 2 stills and REMAINS an
+    `unregistered-face` violation (frame 118, stills=2,
+    corroborated) — the record §8 originally logged as
+    "verdict-neutral noise" is in fact a persistent
+    unmatched face, and the corroboration rule keeps it
+    firing. TWO further unmatched events appear in one
+    still each and are demoted to review records.
+  - RESIDUAL (open, coordinator's call — NOT cured by
+    this fix): E10_03 stays refused. Its vault-door
+    phantom fires in ALL THREE probe stills (scores
+    0.60 / 0.70 / 0.70) and its box tracks the shot's
+    camera move (x 1182 → 1297 → 1348), so the events
+    corroborate (stills=3) under the specified matching.
+    The mechanism cannot distinguish it from a real
+    persistent face, because the artifact is a persistent
+    feature OF the registered backing, not a transient
+    still-side phantom — the class the corroboration rule
+    was aimed at. The raw enumeration (the gate's trusted
+    path) finds no face on that asset at any scale, so the
+    batch's assessment stands (door circle, not a person);
+    but curing it needs a rule the coordinator has not
+    adjudicated (e.g. a raw-location negative test for
+    events that sit on a registered carrier), and this fix
+    does not invent one.
 - INCOMPLETE triage: E9 11 shots = 5 × `no_raw_backing`,
   ALL quote backdrops (`quote-bg-*.jpg`, generated
   graphics that live only inside render bundles, never in
@@ -537,14 +665,23 @@ expected-delta against Batch 2's ledger):
   backdrops must enter the preflight asset set (or be
   adjudicated as generated graphics) — as packets are
   constituted today, quote shots cannot certify.
+  COORDINATOR DISPOSITION F-2 (2026-11-26, recorded
+  verbatim in substance): no code. The gate is right and
+  the packets are incomplete; generated quote backdrops
+  enter the preflight asset set as generated carriers with
+  a generator receipt in the EPISODE pipeline (a named
+  follow-up for E11); the pre-merge replay labels those
+  INCOMPLETEs expected-delta.
   `resolution_limited` is the ruling's fail-closed working
   as written; its production cost is a human look at those
   carriers (buildings — a person certifies no faces, or
   adds manual_face rows), measured here at ~11% of E9's
-  shots. E9_41 also carries one residual
-  `unregistered-face` record alongside its area/landmark
-  refusal (a still detection between the derived print
-  faces) — verdict-neutral noise, recorded for the record.
+  shots. E9_41 also carries residual `unregistered-face`
+  records alongside its area/landmark refusal — under the
+  F-1 re-run (§8, F-1 outcome) one of its unmatched events
+  corroborates in 2 stills and remains a violation, and
+  two more are demoted to review records; the refusal is
+  unchanged.
 - Review/glance volume (records, not verdicts): E9 104
   marginal REVIEW faces + 12 glance; E8 95 + 2; the
   marginal band is doing heavy surfacing on crowd and
@@ -595,6 +732,14 @@ slack is reduced to the detector's own convention but not
 eliminated — and the decision belongs to the coordinator
 with this evidence, per addendum 4.
 
+COORDINATOR DISPOSITION F-3 (2026-11-26, recorded
+verbatim in substance): no code, 15% stands. The council
+fixed the value from an evidence pack measured under this
+same detector box convention; typical slack is ×1.024
+area (a true 15% reads ≈14.6%) and ×1.25 is an unobserved
+bound — changing the number on a bound would be
+back-fitting. F-3 stands as a known bounded residual.
+
 ## 10. Two-stage self-review
 
 Spec compliance (against brief row 6 + ruling + addenda):
@@ -625,10 +770,14 @@ during the batch (downscale enumeration passes, §6;
 cross-check clustering/truncation matching, §7.1) are both
 probe-evidence-driven, fixture-covered (B-11, B-08c), and
 recorded here rather than silently absorbed. Known limits
-carried forward, all named above: F-1 (cross-check
-false positives, 3 corpus shots, no adjudication path —
-coordinator's call), F-2 (quote backdrops outside the
-preflight asset set), F-3 (detector box-convention slack,
-bounded, coordinator's call), the mouth/nose known gap
-(ruling §3, logged, untouched), and the resolution_limited
-review cost (~11% of E9's shots).
+carried forward, all named above: F-1 FIXED by the
+coordinator's corroboration rule (§7.2, §8) with ONE
+residual left open — E10_03's vault-door phantom is a
+persistent backing feature and still corroborates; F-2
+(quote backdrops outside the preflight asset set —
+coordinator disposition recorded in §8: no code, episode-
+pipeline follow-up for E11); F-3 (detector box-convention
+slack, bounded — coordinator disposition recorded in §9:
+no code, 15% stands, known bounded residual), the
+mouth/nose known gap (ruling §3, logged, untouched), and
+the resolution_limited review cost (~11% of E9's shots).

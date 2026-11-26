@@ -220,5 +220,205 @@
     "subject_faces": 0
    }
   }
+ },
+ "post_f1_rerun": {
+  "census": "post-F-1 re-run (coordinator fix, 2026-11-26): NEW gate only, \u00a78 method, cross-check probed on up to 3 stills per shot (first/mid/key) as the fixed CLI builds them; old-gate numbers not re-run (check_frame deleted in Batch 6)",
+  "named_shots": {
+   "E10_03": "STAYS in the refusal set \u2014 RESIDUAL, see batch-06.md \u00a78 F-1 outcome. The vault-door phantom fires in ALL 3 probe stills (scores 0.60/0.70/0.70), its box tracking the shot's camera move, so the events corroborate (stills=3, corroborated=true). The specified mechanism cannot cure it: the artifact is a persistent feature of the backing, not a transient still-side phantom. Coordinator adjudication required; NOT cured by inventing a rule in this fix.",
+   "E8_24": "Refusal UNCHANGED (area + landmark-eye). Its unmatched event corroborates in 2 stills and remains an unregistered-face violation; no review records.",
+   "E9_19": "LEAVES the refusal set. Its architecture phantom (443x578, score 0.523) appears in ONE probe still (final, frame 311) -> one cross_check_review record. The shot lands INCOMPLETE on a PRE-EXISTING resolution_limited reason (floor_native_px 10.2 on the wide Treasury backing) that the FAIL state previously masked \u2014 the fix created no new incompleteness.",
+   "E9_41": "Refusal UNCHANGED (area + landmark-eye). Its cross-check lands BOTH ways per event: one unmatched event corroborates in 2 stills and REMAINS an unregistered-face violation (frame 118, stills=2, corroborated=true); two further unmatched events appear in one still each and are demoted to cross_check_review records.",
+   "LAB S5": "LEAVES the refusal set. Its crowd artifact appears in ONE probe still (frame 250, score 0.584) -> one cross_check_review record; the shot now passes."
+  },
+  "packets": {
+   "E10": {
+    "cross_check_review_shots": [
+     "E10_06"
+    ],
+    "delta_vs_recorded": {
+     "incomplete_gained": [],
+     "incomplete_left": [],
+     "refused_gained": [],
+     "refused_left": [],
+     "rules_changed": {}
+    },
+    "incomplete": [
+     "E10_02",
+     "E10_27",
+     "E10_36"
+    ],
+    "refused": [
+     "E10_03",
+     "E10_06",
+     "E10_10",
+     "E10_24"
+    ],
+    "rules": {
+     "E10_03": [
+      "unregistered-face"
+     ],
+     "E10_06": [
+      "landmark-eye"
+     ],
+     "E10_10": [
+      "area",
+      "landmark-eye"
+     ],
+     "E10_24": [
+      "area",
+      "landmark-eye"
+     ]
+    }
+   },
+   "E8": {
+    "cross_check_review_shots": [],
+    "delta_vs_recorded": {
+     "incomplete_gained": [],
+     "incomplete_left": [],
+     "refused_gained": [],
+     "refused_left": [],
+     "rules_changed": {}
+    },
+    "incomplete": [
+     "E8_08",
+     "E8_09",
+     "E8_19",
+     "E8_28",
+     "E8_30",
+     "E8_39",
+     "E8_40"
+    ],
+    "refused": [
+     "E8_11",
+     "E8_21",
+     "E8_24",
+     "E8_29",
+     "E8_48"
+    ],
+    "rules": {
+     "E8_11": [
+      "area"
+     ],
+     "E8_21": [
+      "area",
+      "landmark-eye"
+     ],
+     "E8_24": [
+      "area",
+      "landmark-eye",
+      "unregistered-face"
+     ],
+     "E8_29": [
+      "area",
+      "landmark-eye"
+     ],
+     "E8_48": [
+      "area"
+     ]
+    }
+   },
+   "E9": {
+    "cross_check_review_shots": [
+     "E9_19",
+     "E9_41"
+    ],
+    "delta_vs_recorded": {
+     "incomplete_gained": [
+      "E9_19"
+     ],
+     "incomplete_left": [],
+     "refused_gained": [],
+     "refused_left": [
+      "E9_19"
+     ],
+     "rules_changed": {
+      "E9_19": {
+       "now": null,
+       "was": [
+        "unregistered-face"
+       ]
+      }
+     }
+    },
+    "incomplete": [
+     "E9_02",
+     "E9_16",
+     "E9_19",
+     "E9_24",
+     "E9_35",
+     "E9_36",
+     "E9_38",
+     "E9_39",
+     "E9_43",
+     "E9_44",
+     "E9_48",
+     "E9_50"
+    ],
+    "refused": [
+     "E9_07",
+     "E9_17",
+     "E9_32",
+     "E9_41",
+     "E9_49"
+    ],
+    "rules": {
+     "E9_07": [
+      "area",
+      "landmark-eye"
+     ],
+     "E9_17": [
+      "area",
+      "landmark-eye"
+     ],
+     "E9_32": [
+      "area"
+     ],
+     "E9_41": [
+      "area",
+      "landmark-eye",
+      "unregistered-face"
+     ],
+     "E9_49": [
+      "landmark-eye"
+     ]
+    }
+   },
+   "LAB": {
+    "cross_check_review_shots": [
+     "S16",
+     "S5",
+     "S6"
+    ],
+    "delta_vs_recorded": {
+     "incomplete_gained": [],
+     "incomplete_left": [],
+     "refused_gained": [],
+     "refused_left": [
+      "S5"
+     ],
+     "rules_changed": {
+      "S5": {
+       "now": null,
+       "was": [
+        "unregistered-face"
+       ]
+      }
+     }
+    },
+    "incomplete": [],
+    "refused": [
+     "S13",
+     "S2"
+    ],
+    "rules": {
+     "S13": [
+      "landmark-eye"
+     ],
+     "S2": [
+      "landmark-eye"
+     ]
+    }
+   }
+  }
  }
 }
