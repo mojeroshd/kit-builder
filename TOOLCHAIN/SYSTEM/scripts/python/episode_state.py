@@ -598,7 +598,22 @@ def _backfill_errors(stage, entry, record_path=None):
     moment, _ts = _first_seal(entry)
     declared = _parse_date(entry.get('date'))
     if moment is None or declared is None:
-        return []
+        # v2.11 (Class M1, F-04): a governed entry whose dates
+        # cannot be parsed gives the backfill check nothing to
+        # run on — that is INCOMPLETE, not a pass. (An
+        # unparseable date elsewhere already fails closed; here
+        # the check itself must say so.)
+        cr = _check_runner()
+        if declared is None:
+            return [cr.incomplete_marker(
+                "stage '" + stage + "' declared date "
+                + repr(entry.get('date')) + ' is unparseable, '
+                'so the backfill check could not run '
+                '(v2.11, Class M1, F-04)')]
+        return [cr.incomplete_marker(
+            "stage '" + stage + "' carries no first-seal "
+            'timestamp, so the backfill check could not run '
+            '(v2.11, Class M1, F-04)')]
     # The declared date is a day, not an instant: measure from
     # the END of that day, so a declared date one day before the
     # seal is always inside the tolerance and two days before is
@@ -749,8 +764,14 @@ def _git_seal_errors(record, record_path):
                     'clock, and a seal more than 24 hours from its '
                     'commit time is not a seal (شورا decision, '
                     '2026-11-24)')
-    except (OSError, subprocess.SubprocessError):
-        errors = []
+    except (OSError, subprocess.SubprocessError) as exc:
+        # v2.11 (Class M1, F-07): a subprocess failure mid-check
+        # used to DISCARD every error accumulated so far and
+        # return a clean []. The accumulated errors stand, and
+        # the unfinished check reports INCOMPLETE.
+        errors = errors + [_check_runner().incomplete_marker(
+            'git seal cross-check could not complete: '
+            + str(exc) + ' (v2.11, Class M1, F-07)')]
     _GIT_SEAL_CACHE[key] = list(errors)
     return errors
 
@@ -1194,6 +1215,17 @@ def _stills_review_errors(stage, entry, base=None):
                     encoding='utf-8'))
             except (OSError, ValueError):
                 pack_data = None
+            if pack_data is None:
+                # v2.11 (Class M1, F-10): the pack file is
+                # present (and hash-bound above) but cannot be
+                # parsed, so the sheet/questions cross-checks
+                # below cannot run — INCOMPLETE, not a silent
+                # skip.
+                errors.append(_check_runner().incomplete_marker(
+                    "stage '" + stage + "' stills pack at " + pack
+                    + ' is not parseable JSON, so the pack '
+                    'cross-checks could not run (v2.11, Class '
+                    'M1, F-10)'))
         if isinstance(pack_data, dict):
             sheets = pack_data.get('sheets')
             if isinstance(sheets, list):
@@ -1239,6 +1271,18 @@ def _stills_review_errors(stage, entry, base=None):
                         encoding='utf-8'))
                 except (OSError, ValueError):
                     qdata = None
+                if qdata is None:
+                    # v2.11 (Class M1, F-11): the pack's
+                    # questions file is present but unreadable,
+                    # so the muted-probe cross-check cannot
+                    # run — INCOMPLETE, not a silent skip.
+                    errors.append(
+                        _check_runner().incomplete_marker(
+                            "stage '" + stage + "' stills pack "
+                            'questions file ' + str(qfile)
+                            + ' is not parseable JSON, so the '
+                            'muted-probe cross-check could not '
+                            'run (v2.11, Class M1, F-11)'))
                 if isinstance(qdata, dict) \
                         and isinstance(qdata.get('questions'), list):
                     qids = [i.get('qid')
@@ -1543,6 +1587,30 @@ def _frozen_tools_dir():
             / 'FROZEN_FORMAT_V1' / 'tools')
 
 
+_CHECK_RUNNER = None
+
+
+def _check_runner():
+    """The shared check runner (v2.11, Class M1): the status
+    model every checker in the format speaks — a check that
+    cannot run or measured nothing is INCOMPLETE, never a
+    silent pass. Loaded lazily through the same frozen-tools
+    path pattern as the other cross-tree imports, and cached:
+    every consumer in the repo resolves the ONE runner file.
+    Its INCOMPLETE marker helpers ride this core's plain
+    error-string lists: the seal refuses a list carrying a
+    marker exactly as it refuses a list carrying errors."""
+    global _CHECK_RUNNER
+    if _CHECK_RUNNER is None:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            'check_runner', _frozen_tools_dir() / 'check_runner.py')
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        _CHECK_RUNNER = mod
+    return _CHECK_RUNNER
+
+
 def _frozen_src_dir():
     return (Path(__file__).resolve().parents[3]
             / 'FROZEN_FORMAT_V1' / 'src')
@@ -1638,21 +1706,35 @@ def _find_packet_file_by_hash(base, want_sha):
     return None
 
 
+def _load_overrides_checked(base):
+    """(rows, malformed): an ABSENT overrides.json legitimately
+    means no overrides. A PRESENT but unreadable or malformed
+    one means the override check could not run (v2.11, Class
+    M1, F-14) — the verdict path must hear about it instead of
+    silently proceeding with an empty set."""
+    if base is None:
+        return [], False
+    p = Path(base) / 'overrides.json'
+    if not p.is_file():
+        return [], False
+    try:
+        data = json.loads(p.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return [], True
+    if isinstance(data, dict):
+        data = data.get('overrides')
+    if not isinstance(data, list):
+        return [], True
+    return data, False
+
+
 def _load_overrides(base):
     """The packet's loud overrides (H6): overrides.json beside
     the state record, append-only rows created by the
     episode_state override command. A malformed file yields no
     overrides — a broken excuse is not an excuse."""
-    if base is None:
-        return []
-    p = Path(base) / 'overrides.json'
-    try:
-        data = json.loads(p.read_text(encoding='utf-8'))
-    except (OSError, ValueError):
-        return []
-    if isinstance(data, dict):
-        data = data.get('overrides')
-    return data if isinstance(data, list) else []
+    rows, _malformed = _load_overrides_checked(base)
+    return rows
 
 
 def _d6_trust_errors(entry, base, preflight):
@@ -1900,6 +1982,28 @@ def _d6_trust_errors(entry, base, preflight):
                     if not isinstance(rec_sec, dict) \
                             or not isinstance(der_sec, dict):
                         continue
+                    if str(der_sec.get('status')).upper() \
+                            == 'INCOMPLETE' \
+                            and str(rec_sec.get('status')).upper() \
+                            == 'PASS':
+                        # v2.11 (Class M1, F-42): the gate
+                        # measured nothing on the bound inputs,
+                        # so under the status model its verdict
+                        # is INCOMPLETE; a pre-v2.11 record
+                        # calls that PASS. Agreement cannot be
+                        # re-derived — refuse as INCOMPLETE,
+                        # not as a data FAIL.
+                        fails.append(
+                            _check_runner().incomplete_marker(
+                                P + ': window_gates.' + gate
+                                + ' re-derivation is INCOMPLETE '
+                                '(the gate measured nothing on '
+                                'the bound inputs) while the '
+                                'record claims PASS — agreement '
+                                'cannot be re-derived under the '
+                                'v2.11 status model (Class M1, '
+                                'F-42)'))
+                        continue
                     if str(rec_sec.get('status')).upper() \
                             != str(der_sec.get('status')).upper():
                         fails.append(
@@ -1960,7 +2064,14 @@ def _d6_trust_errors(entry, base, preflight):
         want = binding.get('sha256') if isinstance(
             binding, dict) else None
         excused = set()
-        for row in _load_overrides(base):
+        _ov_rows, _ov_malformed = _load_overrides_checked(base)
+        if _ov_malformed:
+            fails.append(_check_runner().incomplete_marker(
+                P + ': the packet overrides.json is present but '
+                'unreadable or malformed, so the loud-override '
+                'excusal check could not run (v2.11, Class M1, '
+                'F-14)'))
+        for row in _ov_rows:
             if isinstance(row, dict) and row.get('gate') == 'D6' \
                     and want is not None \
                     and row.get('preflight_sha256') == want:
@@ -1997,6 +2108,7 @@ def _seal_diff(entry, base, preflight, overridden_notes):
     # re-derivation had been skipped.
     rederived = []
     asset_overrides = []
+    diff_incomplete = []
     if isinstance(preflight, dict):
         sl_file = _find_packet_file_by_hash(
             base, preflight.get('shotlist_sha256'))
@@ -2016,7 +2128,20 @@ def _seal_diff(entry, base, preflight, overridden_notes):
                         'asset_override') or '').strip()
                     and s.get('shot_id'))
             except (OSError, ValueError):
+                # v2.11 (Class M1, F-16): the bound shotlist
+                # cannot be read, so the summary's
+                # asset-override list is UNDERIVED — say so
+                # in the stored summary instead of silently
+                # claiming none. (The D6 trust check re-reads
+                # the same inputs independently and BLOCKs
+                # when they do not resolve.)
                 asset_overrides = []
+                diff_incomplete.append(
+                    _check_runner().incomplete_marker(
+                        'seal summary: the bound shotlist '
+                        'could not be read, so its '
+                        'asset_override list could not be '
+                        'derived (v2.11, Class M1, F-16)'))
     register = _register_path()
     return {
         'gates_verified': list(
@@ -2037,6 +2162,7 @@ def _seal_diff(entry, base, preflight, overridden_notes):
                           if isinstance(receipt, dict) else None),
         'overrides_applied': list(overridden_notes),
         'na_rules': na,
+        'incomplete': diff_incomplete,
     }
 
 
@@ -2370,11 +2496,28 @@ def _evidence_content_errors(name, path):
     """Content-schema validation for one bound evidence file."""
     kind = EVIDENCE_ROLE_SCHEMAS.get(name)
     if kind is None:
-        return []
+        # v2.11 (Class M1, F-18): a bound evidence role with no
+        # registered content schema means the content check
+        # cannot run for this file — INCOMPLETE, not a silent
+        # pass. (Roles are registered in EVIDENCE_ROLE_SCHEMAS;
+        # an unknown role is a gap in the gate, not in the
+        # episode.)
+        return [_check_runner().incomplete_marker(
+            "stage 'text_lock' evidence file '" + name + "' is "
+            'bound under a role with no registered content '
+            'schema, so its content could not be checked '
+            '(v2.11, Class M1, F-18)')]
     try:
         text = path.read_text(encoding='utf-8', errors='replace')
     except OSError:
-        return []
+        # v2.11 (Class M1, F-19): the evidence file exists in
+        # the binding but cannot be read here, so its content
+        # check could not run — INCOMPLETE.
+        return [_check_runner().incomplete_marker(
+            "stage 'text_lock' evidence file '" + name + "' "
+            'could not be read at ' + str(path) + ', so its '
+            'content could not be checked (v2.11, Class M1, '
+            'F-19)')]
     if kind == 'csv-claim-header':
         first = text.splitlines()[0].lower() if text.splitlines() else ''
         if 'claim' not in first:
@@ -2415,7 +2558,13 @@ def _tts_journal_errors(entry, base):
     if not _is_governed(entry):
         return []
     if base is None:
-        return []
+        # v2.11 (Class M1, F-21): a governed voice entry's
+        # journal binding cannot be resolved without the
+        # record's directory — the check could not run.
+        return [_check_runner().incomplete_marker(
+            "stage 'voice' TTS journal check could not run: "
+            'no record directory was supplied to resolve the '
+            'binding against (v2.11, Class M1, F-21)')]
     checks = entry.get('checks')
     if not isinstance(checks, dict):
         checks = {}
@@ -2592,7 +2741,13 @@ def _quote_errors(base, entry):
     try:
         narration = _artifact_path(base, rel).read_text(encoding='utf-8')
     except (OSError, ValueError):
-        return []
+        # v2.11 (Class M1, F-23): the bound narration cannot be
+        # read, so the quotation check could not run —
+        # INCOMPLETE, not a silent pass.
+        return [_check_runner().incomplete_marker(
+            "stage 'text_lock' quotation check could not run: "
+            'the bound narration at ' + rel + ' could not be '
+            'read (v2.11, Class M1, F-23)')]
     quotes = _extract_quotes(narration)
     if not quotes:
         return []
@@ -2657,7 +2812,13 @@ def _proof_errors(base, entry):
         narration = _artifact_path(base, rel).read_text(
             encoding='utf-8')
     except (OSError, ValueError):
-        return []
+        # v2.11 (Class M1, F-29): inside the proofing era, an
+        # unreadable narration means the proof could not run —
+        # INCOMPLETE, not a silent pass.
+        return [_check_runner().incomplete_marker(
+            "stage 'text_lock' proofing check could not run: "
+            'the bound narration at ' + rel + ' could not be '
+            'read (v2.11, Class M1, F-29)')]
     allow = set()
     evidence = entry.get('evidence')
     files = evidence.get('files') if isinstance(evidence, dict) \
@@ -2719,7 +2880,17 @@ def _quote_plan_errors(base, entry):
     spec = files.get('quotes_plan') \
         if isinstance(files, dict) else None
     if spec is None:
-        return []
+        # v2.11 (Class M1, F-28): inside the governed era the
+        # X7 attestation declares the planned quotes, and with
+        # no plan bound the machine half has nothing to verify
+        # it against — the check did not run. INCOMPLETE, not
+        # a silent pass. (Pre-era entries are untouched: the
+        # era gate above already returned for them.)
+        return [_check_runner().incomplete_marker(
+            "stage 'text_lock' quotes_plan check could not "
+            'run: the entry binds no quotes_plan evidence, so '
+            'the declared planned quotes are unverified by '
+            'the machine half of X7 (v2.11, Class M1, F-28)')]
     P = "stage 'text_lock' quotes_plan"
     if not isinstance(spec, dict) \
             or not isinstance(spec.get('artifact'), str):
@@ -2749,7 +2920,15 @@ def _quote_plan_errors(base, entry):
         narration = _artifact_path(base, rel).read_text(
             encoding='utf-8')
     except (OSError, ValueError):
-        return []  # the binding itself is _evidence_errors' call
+        # v2.11 (Class M1, F-26): the plan is bound but the
+        # narration it must be checked against cannot be read
+        # — the comparison could not run. INCOMPLETE (the
+        # binding's own integrity remains _evidence_errors'
+        # call, as before).
+        return [_check_runner().incomplete_marker(
+            P + ' check could not run: the bound narration at '
+            + rel + ' could not be read (v2.11, Class M1, '
+            'F-26)')]
     tools_dir = Path(__file__).resolve().parents[3] \
         / 'FROZEN_FORMAT_V1' / 'tools'
     sys.path.insert(0, str(tools_dir))

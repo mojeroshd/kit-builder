@@ -222,8 +222,16 @@ class TtsJournalCli(EpisodeStateFixture):
             {'artifact': 'tts-journal.jsonl',
              'sha256': hashlib.sha256(
                  journal.read_bytes()).hexdigest()})
+        # v2.11 (Class M1, F-21): without the record's
+        # directory the TTS-journal check cannot run and says
+        # so; with it, the CLI-sealed entry verifies clean.
+        errs = E.stage_rule_errors(E.load(self.state), 'voice')
+        self.assertTrue(
+            any(e.startswith('INCOMPLETE: ') for e in errs),
+            errs)
         self.assertEqual(
-            E.stage_rule_errors(E.load(self.state), 'voice'),
+            E.stage_rule_errors(E.load(self.state), 'voice',
+                                base=self.dir),
             [])
 
     def test_cli_without_tts_journal_cannot_seal_voice(self):
@@ -1191,14 +1199,20 @@ class AuditFixes(EpisodeStateFixture):
                            cold_review=missing)
 
     def test_text_lock_evidence_binding(self):
-        (self.dir / 'review.md').write_text('review sheet\n')
+        # Evidence keys are ROLE names (the production shape,
+        # per EVIDENCE_ROLE_SCHEMAS); the artifact field names
+        # the file. v2.11: the role-keyed shape also exercises
+        # the content schemas the filename-keyed shape never
+        # reached.
+        (self.dir / 'review.md').write_text('review sheet\nPASS\n')
         (self.dir / 'ledger.csv').write_text('claim,status\nC01,SUPPORTED\n')
         self.record_all()
         import hashlib
-        files = {name: {'artifact': name,
+        files = {role: {'artifact': name,
                         'sha256': hashlib.sha256(
                             (self.dir / name).read_bytes()).hexdigest()}
-                 for name in ('review.md', 'ledger.csv')}
+                 for role, name in (('independent_review', 'review.md'),
+                                    ('claim_ledger', 'ledger.csv'))}
         entry = {'artifact': 'lock.json',
                  'sha256': hashlib.sha256(
                      b'lock.json-bytes').hexdigest(),
@@ -1218,6 +1232,17 @@ class AuditFixes(EpisodeStateFixture):
         del no_evidence['evidence']
         errors = E._evidence_errors(self.dir, 'text_lock', no_evidence)
         self.assertTrue(any('must bind its evidence' in e
+                            for e in errors), errors)
+        # v2.11 (Class M1, F-18): a role with no registered
+        # content schema is INCOMPLETE, not silently unchecked.
+        (self.dir / 'ledger.csv').write_text(
+            'claim,status\nC01,SUPPORTED\n')
+        mystery = dict(entry)
+        mystery['evidence'] = {'files': {
+            'unregistered_role': files['claim_ledger']},
+            'reviewer': 'Fixture Reviewer'}
+        errors = E._evidence_errors(self.dir, 'text_lock', mystery)
+        self.assertTrue(any(e.startswith('INCOMPLETE: ')
                             for e in errors), errors)
 
 
@@ -1918,13 +1943,18 @@ class QuotePlanWiring(EpisodeStateFixture):
         self.assertTrue(any('cannot be read' in e
                             for e in errs), errs)
 
-    def test_no_plan_bound_no_machine_error(self):
+    def test_no_plan_bound_is_incomplete(self):
+        # v2.11 (Class M1, F-28): inside the governed era, no
+        # bound plan means the machine half of X7 did not run
+        # — INCOMPLETE, not the v2.10 silent no-error.
         entry = {'artifact': 'narration.md',
                  'date': '2026-11-27'}
         (self.dir / 'narration.md').write_text(self.NARRATION,
                                               encoding='utf-8')
-        self.assertEqual(E._quote_plan_errors(self.dir, entry),
-                         [])
+        errs = E._quote_plan_errors(self.dir, entry)
+        self.assertEqual(len(errs), 1, errs)
+        self.assertTrue(errs[0].startswith('INCOMPLETE: '),
+                        errs)
 
     def test_pre_cutoff_entry_is_not_retro_checked(self):
         entry = self.packet([{
