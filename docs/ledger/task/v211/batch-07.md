@@ -864,3 +864,40 @@ slightly conservative vs the painted labelH — the
 safe direction; (c) section A/F still read the
 camera record for non-band questions (§6) — flagged
 for the coordinator, untouched here.
+
+## Coordinator review — ACCEPTED (2026-11-26)
+
+Two-stage review, per AGENTS.md. Stage 1 (spec compliance):
+brief rows 11 (H) and 16 (Singleton 31) against the built
+fixtures — complete. Section D's analytic reconstruction is
+deleted (structural proof D-1); clearance runs by default
+over painted bounds with semantic roles; marker geometry is
+one shared definition and Batch 5's chart-marker residual is
+CLOSED (chart-donut-segment remains a named R3 residual);
+31's joint re-search builds the frozen repro identically in
+both declaration orders at both resolutions and refuses the
+planted unplaceable family identically at both. The E-2 exit
+re-run is green with the residual set reduced to
+{chart-donut-segment}.
+Stage 2 (quality): the C-2 split is ACCEPTED as adjudicated
+in §2.6 — the lab S14 data is placeable by the very search
+row 16 mandates, so a refusal demand would have contradicted
+the must-build discipline; C-2a proves the overlap can no
+longer ship, C-2b proves genuine unplaceability refuses.
+The static-candidate choice for names is likewise accepted:
+the dynamic alternative was hunted over ~14,000 datasets and
+made refusal unreachable — recorded evidence, not taste.
+Coordinator's own runs on the merged tree (1a2f1b1):
+test_v211_batch7 OK; test_v211_batch7c OK;
+test_episode_state OK; trust model 31/31; batch 6 suite OK
+under py3.13 (the ledger's environment note was a wrong
+interpreter path on the builder's side — runtime/python313
+exists and passes; no regression).
+Noted, not blocking: check_render sections A and F still
+read the camera record analytically. Neither is a band
+measurement and row 11 names section D only; both are
+recorded here as an attack surface for the pre-merge
+red-team pass.
+ACCEPTED (with the parallel C half, reviewed in
+batch-07c.md). Batch 8 (I + F) is next; its exit re-runs
+Batch 6's DocPage-band fixture B-07.

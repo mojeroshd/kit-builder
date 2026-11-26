@@ -283,3 +283,29 @@ any H+31 file; no GitHub Actions dispatched; nothing
 pushed. The H half's E-2 coverage re-run at Batch 7 exit
 is unaffected by this half (no drawable or registration
 surface touched).
+
+## Coordinator review — ACCEPTED (2026-11-26)
+
+Two-stage review, per AGENTS.md. Stage 1 (spec compliance):
+brief row 7 (C) complete — the attestation-date trigger is
+deleted and X7 binds on its own rule binding (dateless
+entries bind fail-closed); the narration is identified by
+its seal binding in the quote and proof checks alike (the
+.md suffix path is gone); _extract_quotes discovery is
+DELETED and X5 anchors on the plan's declared passages,
+verified verbatim with mark folding. The quotes_plan
+evidence role is registered — without it the now-required
+binding would itself record INCOMPLETE.
+Stage 2 (quality): the trigger adjudication is the batch's
+core judgement and it is measured, not argued — both
+alternative readings were prototyped and killed by evidence
+(era-fixture repeal; 29 patch-attributable reds), and the
+adopted reading produces zero suite reds and exactly one
+registered corpus delta (ΔC-1: E10's quotes_plan F-18
+component closed by the new schema; verdict unchanged).
+Coordinator's own runs: batch7c suite OK and episode_state
+OK in the b7c worktree at 982e478, and again on the merged
+tree (1a2f1b1) together with batch7, trust model 31/31 and
+batch 6 under py3.13.
+ACCEPTED as Batch 7's parallel half. The b7c worktree is
+retired after this merge.
