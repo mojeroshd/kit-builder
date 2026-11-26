@@ -1,0 +1,674 @@
+{
+ "assets": {
+  "doc-contract-017": {
+   "file": "doc-contract-017.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Report p. 5 (PDF p. 17): margin and guarantee paragraphs; the six broker-dealers named (Bache Halsey, Merrill Lynch, Dean Witter, A.G. Edwards, E.F. Hutton, Paine Webber); footnote 1/ defines silver futures contracts as contracts for the purchase or sale of 5,000 ounces of silver.",
+   "narration_line": "Start with the instrument. A silver futures contract is a promise about five thousand ounces of silver, at a price agreed today, for delivery on a set date. The contract is settled in cash, every day: if the price rises, the winner is wired his gains that day; if it falls, the loser wires the same amount back, that day.",
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain",
+   "text_block": {
+    "lines": 4,
+    "source_sha256": "bc6ec3d5d35cf8a0a76d028493f06a326a1b73a4776574d1997df9b0be1524f0",
+    "tool": "measure_text_block/2.10 (e10 build)",
+    "x0": 0.1765,
+    "x1": 0.7945,
+    "y0": 0.8198,
+    "y1": 0.8916
+   }
+  },
+  "doc-buildup-043": {
+   "file": "doc-buildup-043.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Report p. 32 (PDF p. 43): section '2. Buildup in the Hunt Silver Position'; the paragraph records the position rising from approximately 123 million ounces at July 31, 1979 to 195 million ounces at January 1, 1980, and the price from approximately $9.00 to approximately $35.00 per ounce.",
+   "narration_line": "In July 1979 they widened the machine: a Bermuda company formed with two Saudi investors, the International Metals Investment Company, its voting rights split evenly between the Hunts and their partners, planning on the order of ten thousand futures contracts through Merrill Lynch alone. Now count what the machine held. On July 31, 1979, the combined position stood at about one hundred and twenty-three million ounces. By January 1, 1980, it was one hundred and ninety-five million ounces: bullion and futures. Set that against the country: all the silver reported in the United States came to about three hundred and forty million ounces.",
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain",
+   "text_block": {
+    "line_pitch": 0.01523,
+    "line_pitch_x": 0.02005,
+    "lines": 5,
+    "region": [
+     0.09,
+     0.748,
+     0.83,
+     0.815
+    ],
+    "source_sha256": "303f2692e583726a64940c7b8b27d6d94099c6928e66a3c46b8c57933056d86b",
+    "tool": "measure_text_block/2.9",
+    "x0": 0.1278,
+    "x1": 0.8231,
+    "y0": 0.7531,
+    "y1": 0.8146
+   }
+  },
+  "doc-brokers-018": {
+   "file": "doc-brokers-018.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Report p. 6 (PDF p. 18): the six broker-dealers' $3.35 billion apparent value against $1.1 billion equity; the closing paragraph records that the firms' decision makers were 'without current or specific knowledge of the extent of the Hunts' silver trading activities with other firms'.",
+   "narration_line": "And one more rule matters. Your broker sees your account, and only your account. Adding up one family's holdings across every firm in the country is nobody's job.",
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain",
+   "text_block": {
+    "line_pitch": 0.01527,
+    "line_pitch_x": 0.02012,
+    "lines": 7,
+    "region": [
+     0.09,
+     0.666,
+     0.84,
+     0.7605
+    ],
+    "source_sha256": "9e61ce966da98dbffe88021aa72607d3c4f716f15fb879acbaa594fe85d6e177",
+    "tool": "measure_text_block/2.9",
+    "x0": 0.1059,
+    "x1": 0.798,
+    "y0": 0.6665,
+    "y1": 0.7599
+   }
+  },
+  "doc-liqonly-046": {
+   "file": "doc-liqonly-046.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Report p. 35 (PDF p. 46): 'On Monday, January 21, Comex imposed an \"emergency\" rule limiting silver futures trading to liquidation only. The next morning, CBT followed suit'; the same page records the spot price falling from $29.75 to $10.80 in the fourteen business days through Thursday, March 27.",
+   "narration_line": "The break came in stages, and then all at once. On January 7, 1980, the Comex board imposed position limits aimed at accounts of the Hunts' size. The price climbed anyway, to a high of fifty dollars an ounce on January 17. Four days later, on January 21, Comex changed the game: silver futures could now be traded for liquidation only. The Hunts could sell, or hold and pay \u2014 nothing more. The next morning, the Chicago Board of Trade followed.",
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain",
+   "text_block": {
+    "line_pitch": 0.0155,
+    "line_pitch_x": 0.02046,
+    "lines": 9,
+    "region": [
+     0.09,
+     0.433,
+     0.85,
+     0.575
+    ],
+    "source_sha256": "2f1111a05cc8b6b18b2dbc7e9850d77d5c1f7f2b0d835b13655475ff5672546a",
+    "tool": "measure_text_block/2.9",
+    "x0": 0.1661,
+    "x1": 0.8423,
+    "y0": 0.4448,
+    "y1": 0.5739
+   }
+  },
+  "doc-bache-129": {
+   "file": "doc-bache-129.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Report p. 118: Bache's five public representations, numbered 1-5 ('At no time did Bache fail to meet all capital requirements...' is item 2), followed by the staff's gloss: 'Neither of these documents contains any additional information that would inform Bache Halsey's customers or the public of the precariousness of Bache Group's overall financial situation.' Read for exactly what it prints.",
+   "narration_line": "A position large enough to frighten the government had been built in the open market by a single family, and no broker who carried it had ever seen the whole of it.",
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "photo-bar-jm500": {
+   "file": "photo-bar-jm500.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "A Johnson Matthey silver bar on a black background, stamped '500 grammes / SILVER BULLION / 999 / LONDON' \u2014 a specimen bar, read for exactly what it prints.",
+   "narration_line": "Who got paid when it ended, who profited, and who was left holding the cost?",
+   "credit": "Wikimedia Commons \u00b7 Public domain",
+   "content_class": "photograph",
+   "license": "Public domain"
+  },
+  "photo-vault": {
+   "file": "photo-vault.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Black-and-white photograph of the New York Fed's gold vault door; 800x534, soft focus \u2014 recorded; a timeless archival frame for the margin-deposit beat, not presented as a 1980 scene.",
+   "narration_line": "One family. Not a bank, not a fund: two brothers from Texas, and their silver. This is the story of those six days, and of the account settled when they ended.",
+   "credit": "Federal Reserve Bank of New York \u00b7 Public domain",
+   "content_class": "photograph",
+   "license": "Public domain"
+  },
+  "photo-pit": {
+   "file": "photo-pit.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "A modern Chicago trading floor crowd (electronic boards visible) \u2014 a period-imperfect atmosphere backing for the daily variation-margin wires, used because its license is certain; it is not presented as a 1980 photograph. Recorded openly for the D4 attestation.",
+   "narration_line": "When the price broke, who was actually exposed: the men who owed, or the firms that had carried them?",
+   "credit": "Wikimedia Commons \u00b7 CC BY 2.0",
+   "content_class": "photograph",
+   "license": "CC BY 2.0"
+  },
+  "photo-bars-scottsdale": {
+   "file": "photo-bars-scottsdale.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "A Scottsdale Silver 100 Troy Ounce bar resting on cast silver bars, stamped 'Scottsdale Silver / 100 Troy Ounce' \u2014 read for exactly what it prints.",
+   "narration_line": "So here is the question this story has to answer. How did two brothers come to hold more silver than the market could absorb?",
+   "credit": "Wikimedia Commons \u00b7 CC BY-SA 4.0",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0"
+  },
+  "photo-morgan": {
+   "file": "photo-morgan.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Obverse of an 1879-S Morgan silver dollar: Liberty profile, 'E PLURIBUS UNUM / LIBERTY / 1879' \u2014 a specimen of silver as money (not a scene); PNG with transparency, flattens onto the scene's dark field. The Liberty head is registered as the face box so the statement plate keeps off it.",
+   "narration_line": "With a small deposit you control five thousand ounces. While the price rises, the daily wires pay you.",
+   "credit": "Wikimedia Commons \u00b7 Public domain",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face": {
+    "x0": 0.28,
+    "x1": 0.6,
+    "y0": 0.15,
+    "y1": 0.68
+   }
+  },
+  "photo-eccles": {
+   "file": "photo-eccles.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "The Federal Reserve Eccles Building in 1937, black-and-white archival photograph \u2014 the system's house as an archival frame for the Ledger settlement, not presented as a 1980 scene.",
+   "narration_line": "In 1988 a federal jury found Bunker, Herbert and Lamar Hunt liable for conspiring to corner the market, and Minpeco's judgment was reported at one hundred and thirty-four million dollars. Two lines cannot be filled in: what the Hunts lost in total \u2014 the record does not settle it \u2014 and what the thirteen banks earned on their loan. Both are unknown.",
+   "credit": "Library of Congress \u00b7 Public domain",
+   "content_class": "photograph",
+   "license": "Public domain"
+  },
+  "photo-beaufort": {
+   "file": "photo-beaufort.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Aerial photograph of Beaufort Sea ice \u2014 the Arctic Ocean under which the Engelhard settlement's oil licences lay.",
+   "narration_line": "On March 14, E.F. Hutton renewed a credit line canceled two months earlier and lent the brothers another hundred million dollars. It bought days, nothing more: by that Friday, the Hunts' contracts at Bache alone showed unrealized losses of four hundred and twenty-nine million dollars.",
+   "credit": "NASA \u00b7 Public domain",
+   "content_class": "photograph",
+   "license": "Public domain"
+  },
+  "photo-courthouse": {
+   "file": "photo-courthouse.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "The columns of the Tampa federal courthouse, portrait orientation \u2014 a generic federal-court frame for the liability and bankruptcy beats; not identified on screen as the Hunts' court.",
+   "narration_line": "In 1988 a federal jury found Bunker, Herbert and Lamar Hunt liable for conspiring to corner the market, and Minpeco's judgment was reported at one hundred and thirty-four million dollars.",
+   "credit": "Wikimedia Commons \u00b7 CC BY 2.0",
+   "content_class": "photograph",
+   "license": "CC BY 2.0",
+   "face_none": {
+    "checked_by": "lab agent visual audit (image viewed at pool audit)",
+    "checked_on": "2026-11-25",
+    "identity_audit_ref": "photo-courthouse"
+   }
+  },
+  "photo-manhattan-night": {
+   "file": "photo-manhattan-night.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "A modern Manhattan night skyline including post-1980 towers \u2014 used only as timeless night atmosphere under the closing reflection (no period claim is made by the Echo's lines); the anachronism is recorded here and in the run notes.",
+   "narration_line": "Two brothers and their partners controlled more than half of it. The price followed the buying, climbing across the same months from about nine dollars an ounce to about thirty-five. On paper, the position was worth about six point six billion dollars at the end of 1979, and more than nine point eight billion at the January top.",
+   "credit": "Wikimedia Commons \u00b7 CC BY-SA 4.0",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0"
+  },
+  "photo-bullion-bar": {
+   "file": "photo-bullion-bar.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "A plain cast silver bullion bar filling the frame, unmarked (no legible stamps) \u2014 the metal itself as a texture under the position-vs-stocks count.",
+   "narration_line": "The contract is settled in cash, every day: if the price rises, the winner is wired his gains that day; if it falls, the loser wires the same amount back, that day. To open the position you post margin: a deposit worth a fraction of the contract's value. Margin is what makes the machine powerful, and what makes it dangerous.",
+   "credit": "Wikimedia Commons \u00b7 CC BY 2.0",
+   "content_class": "photograph",
+   "license": "CC BY 2.0"
+  },
+  "photo-cbot-1885": {
+   "file": "photo-cbot-1885.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "An 1885 engraving of the Chicago Board of Trade building ('BOARD OF TRADE' and 'ERECTED 1885' legible on the facade) \u2014 the futures exchange's historic home as an archival frame for the futures count; an engraving, not a photograph, recorded as read.",
+   "narration_line": "For six days, it appeared that one family's default might seriously disrupt the financial system of the United States. It did not. The default was refinanced in private, by thirteen banks, against the family's oil.",
+   "credit": "Wikimedia Commons \u00b7 Public domain",
+   "content_class": "photograph",
+   "license": "Public domain"
+  },
+  "photo-morgan-reverse": {
+   "file": "photo-morgan-reverse.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Reverse of a worn Morgan silver dollar (an 1893-S): the eagle, 'UNITED STATES OF AMERICA / In God We Trust / ONE DOLLAR', photographed on wood \u2014 the dollar's other face for the Silver Thursday close.",
+   "narration_line": "For six days, it appeared that one family's default might seriously disrupt the financial system of the United States.",
+   "credit": "Wikimedia Commons \u00b7 Public domain",
+   "content_class": "photograph",
+   "license": "Public domain"
+  },
+  "doc-exhibit-015": {
+   "file": "doc-exhibit-015.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Report p. 3 (Summary of Events): 'For six days late in March 1980 it appeared to government officials, Wall Street and the public at large that a default by a single family on its obligations in the plummeting silver market might seriously disrupt the' \u2014 the sentence completes on p. 4. The band covers the four lines on this page.",
+   "narration_line": "In October 1982, the staff of the Securities and Exchange Commission published its report on the silver crisis, and opened with the fear itself: \"For six days late in March 1980 it appeared to government officials, Wall Street and the public at large that a default by a single family on its obligations in the plummeting silver market might seriously disrupt the U.S. financial system.\"",
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain",
+   "text_block": {
+    "line_pitch": 0.01533,
+    "line_pitch_x": 0.02018,
+    "lines": 4,
+    "source_sha256": "6134c23725ec19a707242f6e60aabdca10fe3146057effd5a1fa676339450224",
+    "x0": 0.1543,
+    "x1": 0.8303,
+    "y0": 0.8535,
+    "y1": 0.913
+   }
+  },
+  "doc-london-092": {
+   "file": "doc-london-092.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Report p. 81: 'The Hunts told Bache Group representatives they had nine million ounces of unencumbered bullion stored in London and offered three million ounces to Bache Group in lieu of margin, which Bache Group accepted.' The band covers those four lines.",
+   "narration_line": "Who walked away clean: no one was charged with a crime.",
+   "credit": "SEC Staff Report (1982) \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain",
+   "text_block": {
+    "line_pitch": 0.01526,
+    "line_pitch_x": 0.02018,
+    "lines": 4,
+    "source_sha256": "dae39b60cce0aeba02651b3b46c3b1b9a936ffaf074b88dbbcb506feb02befb5",
+    "x0": 0.1626,
+    "x1": 0.8386,
+    "y0": 0.4479,
+    "y1": 0.5031
+   }
+  },
+  "doc-table-025": {
+   "file": "doc-table-025.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Report p. 13: Table II, 'Summary of Hunt related silver positions and equity at broker-dealers, C.O.B. March 28, 1980' \u2014 Bache 7.5M oz / ($55M) equity at spot; Merrill (IMIC) 30M oz; the page closes: 'The Hunts repaid Bache, Hutton, Edwards and Paine Webber over the following month out of the proceeds of transactions that ultimately refinanced the Hunts' silver debts.' Used flat under the rescue-loan NumberCard (the deliberate D15 flat-backing shot).",
+   "narration_line": "Of the position, nineteen thousand three hundred and fifty futures contracts sat on the exchanges, about ninety-six point eight million ounces.",
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "photo-gavel": {
+   "file": "photo-gavel.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "A judge's gavel on its sound block before an open law book; the book's text is blurred beyond reading \u2014 no legible words. Read for exactly what it shows.",
+   "narration_line": "On March 10, Merrill Lynch called their Bermuda company for forty-four point six million dollars.",
+   "credit": "Wikimedia Commons \u00b7 CC BY 2.0",
+   "content_class": "photograph",
+   "license": "CC BY 2.0"
+  },
+  "doc-lurie-149": {
+   "file": "doc-lurie-149.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Report p. 149 (Merrill Lynch chapter): the narrative of the June 27, 1979 memorandum by Michael Lurie and John Conheeney \u2014 'financial documentation was important because... we must be able to relate the position limit and the exposure in proportion to the account's financial structure'; the committee took no action and no financial documentation was obtained from the Hunts.",
+   "narration_line": "The warnings existed. They were written down, and filed away. Inside Merrill Lynch, a credit official named Michael Lurie warned the firm's executive committee in writing: given the size of the combined positions, a joint default could leave Merrill unable to liquidate the contracts or hedge them, in markets experiencing \"violent and dramatic price movements\". The relationship was renewed anyway.",
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "doc-placid-054": {
+   "file": "doc-placid-054.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Report p. 43: the Placid Oil refinancing \u2014 'To fund its repayment of the Hunt brothers' obligations, Placid borrowed $1.1 billion from a consortium of 13 banks'; the Beaufort Sea licenses conveyed to Engelhard in settlement of the Hunt/Phibro EFP transaction; 'By May 31... Placid had paid the Hunt brothers' silver debts and the crisis had passed.'",
+   "narration_line": "Who paid: the Hunts paid, in assets. The family refinanced through Placid Oil: one point one billion dollars from thirteen banks, secured by oil and gas properties, refineries and pipelines, and guaranteed by the brothers personally. Who was made whole: the brokers, repaid out of the refinancing. Engelhard was paid differently: its seven hundred and two million dollar claim was settled with petroleum licenses in the Beaufort Sea, and it kept its pledged silver.",
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "doc-recommend-027": {
+   "file": "doc-recommend-027.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Report p. 15: 'III. SUMMARY OF PRINCIPAL FINDINGS \u2014 A. Excessive Exposure in Particular Customers' Accounts'; the staff recommends the Commission consider establishing a limitation on the extent of broker-dealers' exposure to any one customer or group of related customers.",
+   "narration_line": "What changed? The SEC staff closed their report recommending new rules so no position could gather in the dark again; Comex adopted the margin-accounting change they proposed.",
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "doc-equity-006": {
+   "file": "doc-equity-006.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Report p. 6: the six broker-dealers' Hunt accounts \u2014 positions with an apparent value of $3.35 billion at December 31, 1979 against equity of only $1.1 billion; the equity as a 'cushion' against an $11-per-ounce decline; the closing paragraph records the firms were 'without current or specific knowledge of the extent' of the Hunts' trading with other firms.",
+   "narration_line": "On paper, the position was worth about six point six billion dollars at the end of 1979, and more than nine point eight billion at the January top. But paper is not the machine's fuel; cash is.",
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "doc-obligations-009": {
+   "file": "doc-obligations-009.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Report p. 9: the default \u2014 the $432 million installment due March 31 toward the purchase of 28.5 million ounces of silver from Engelhard Minerals & Chemicals; the Hunts' overall silver-related obligations, exclusive of margin calls, were approximately $1.75 billion; section '1. Cash Drain on Brokers'.",
+   "narration_line": "Now the ledger: who paid, who profited, and who bore the cost.",
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "doc-bunker-024": {
+   "file": "doc-bunker-024.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Report p. 24: 'A. Individuals \u2014 1. Nelson Bunker Hunt (\"Bunker Hunt\" or \"Bunker\"), 56'; his personal holdings of approximately $2.9 billion against debts of approximately $679.3 million; footnote 9 values his Beaufort Sea interest at $510 million for the bank against approximately $1.14 billion attributed for the Placid loan.",
+   "narration_line": "Two brothers and their partners controlled more than half of it.",
+   "credit": "SEC Staff Report (1982) \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "doc-numbers-033": {
+   "file": "doc-numbers-033.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Report p. 33: the Hunt position's value rising 'from approximately $1.1 billion to $6.8 billion', reaching more than $9.8 billion at the $50.00 high of January 17, 1980; 19,350 contracts, or approximately 96.8 million ounces, at January 1, 1980; each $1 increase in the price produced approximately $96.8 million of cash flow.",
+   "narration_line": "Set that against the country: all the silver reported in the United States came to about three hundred and forty million ounces. Two brothers and their partners controlled more than half of it.",
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "doc-bachepeak-106": {
+   "file": "doc-bachepeak-106.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Report p. 106: 'At the peak, Bache used $1.1 billion in collateral to support $600 million in loans'; Bache's borrowings remained abnormally high until the end of April 1980; section 'VI. AFTER THE CRISIS' and the audit committee report.",
+   "narration_line": "It bought days, nothing more: by that Friday, the Hunts' contracts at Bache alone showed unrealized losses of four hundred and twenty-nine million dollars. On March 17, Bache issued forty-four million dollars in house margin calls; the Hunts did not meet them, and Bache did not liquidate.",
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "doc-arnold-145": {
+   "file": "doc-arnold-145.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Report p. 145: Merrill Lynch's Arnold at the Hunt offices in Dallas on March 7, 1980; Herbert Hunt's audited 1978 financial statement; Arnold remained unaware of the $434 million installment on the Engelhard transaction coming due on March 31.",
+   "narration_line": "But the deeper failure was not in the margin rules. A position large enough to frighten the government had been built in the open market by a single family, and no broker who carried it had ever seen the whole of it.",
+   "credit": "SEC Staff Report (1982) \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "doc-default-040": {
+   "file": "doc-default-040.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Report p. 40: 'IV. THE SILVER CRISIS \u2014 A. The Hunts' Default': on March 13 IMIC told Merrill Lynch it was unable to meet the $44 million margin call on its 3808-contract position; on March 17 the Hunts told Bache they were unable to satisfy a margin call; on March 26 they told Bache, Merrill and ACLI they were stopping margin payments.",
+   "narration_line": "It bought days, nothing more: by that Friday, the Hunts' contracts at Bache alone showed unrealized losses of four hundred and twenty-nine million dollars.",
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "doc-silverthursday-079": {
+   "file": "doc-silverthursday-079.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Report p. 79: on March 26 and 27 the spot price of silver fell from $20.20 to $10.80 at the March 27 close; Bache Halsey had paid approximately $156 million to clearinghouses without receiving any cash from the Hunts; the unsecured debit balance in the Hunt accounts was $122 million.",
+   "narration_line": "The next day, Thursday, March 27, silver fell another five dollars and closed at ten dollars and eighty cents.",
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "doc-buildup-124": {
+   "file": "doc-buildup-124.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Report p. 124: 'III. THE BUILDUP IN SILVER \u2014 JULY 1979 THROUGH JANUARY 1980'; Merrill Lynch, like Bache Group, permitted the Hunts to increase the size of their silver positions; the combined position aggregated 40.7 million ounces with an apparent value of $1.4 billion at December 31.",
+   "narration_line": "Through the decade they kept buying. In July 1979 they widened the machine: a Bermuda company formed with two Saudi investors, the International Metals Investment Company, its voting rights split evenly between the Hunts and their partners, planning on the order of ten thousand futures contracts through Merrill Lynch alone.",
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "doc-disclosure-017": {
+   "file": "doc-disclosure-017.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Report p. 17: recommendations \u2014 'E. Public Disclosure: Before March 27, 1980, there was no public disclosure of the existence or magnitude of the Hunt silver positions'; sections on separately capitalized commodity subsidiaries and NYSE surveillance.",
+   "narration_line": "Outside the firms there was nothing to see: before March 27, 1980, the position's size had never been publicly disclosed \u2014 not by the brothers, not by the brokers, not by the exchanges.",
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "doc-balance-061": {
+   "file": "doc-balance-061.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Report p. 61: Bache's inquiries into the Hunts' finances; the footnote balance-sheet table at December 31, 1978 \u2014 'Investment in Silver Bullion (at cost)' $112.9 million (Bunker) and $100.1 million (Herbert); total assets $315.8 million and $156.8 million.",
+   "narration_line": "Against it stood obligations of about one point seven five billion dollars, not counting the margin calls \u2014 four hundred and thirty-two million dollars of it owed to Engelhard, on twenty-eight point five million ounces. Who paid: the Hunts paid, in assets.",
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "doc-loan-071": {
+   "file": "doc-loan-071.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Report p. 71: the terms of Bache's loans to the Hunts \u2014 the loan would be no greater than 60% of the market value of the silver collateral (footnote 55); the recommended increase for 750 additional silver certificates ($82 million).",
+   "narration_line": "While it falls, the wires run the other way, in cash, every day, with no appeal. And one more rule matters.",
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "doc-placidwire-097": {
+   "file": "doc-placidwire-097.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Report p. 97: 'On Sunday, March 30, Jacobs urgently telephoned Herbert Hunt and informed him of the problem, saying that Bache Group needed funds immediately. The next day, Placid wired $17 million to Bache Group for the Hunts' accounts'; section '2. The Banking Problem'.",
+   "narration_line": "The reckoning was civil and regulatory: bankruptcy filings in September 1988, then, in December 1989, a settlement with the Commodity Futures Trading Commission: ten million dollars each in fines, and a trading ban. What changed?",
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "doc-wire-154": {
+   "file": "doc-wire-154.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Report p. 154: Arnold returned to New York on March 26 carrying a wire authorizing Sharps Pixley to transfer five million ounces of silver bullion to Merrill's account and a copy of a wire ordering $45 million deposited from Dresdner Bank; Merrill never received the $45 million but retained the five million ounces of bullion.",
+   "narration_line": "The loan settled the account; the other figure measures the cushion beneath it.",
+   "credit": "SEC Staff Report (1982) \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "doc-release-111": {
+   "file": "doc-release-111.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Report p. 111: '3. The March 31 Releases' \u2014 the text of Bache Group's March 31 press release ('Bache Group Inc. said today the capital position of its broker subsidiary, Bache Halsey Stuart Shields Incorporated, remains in complete compliance with the rules of all regulatory agencies despite a potential loss of $10 million'); the previously undisclosed $10 million and $23 million deficits in the Hunt accounts.",
+   "narration_line": "Every word concerned Bache's capital. As the SEC staff later noted, it said nothing about how precarious Bache's own situation had become. The break came in stages, and then all at once.",
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "doc-management-137": {
+   "file": "doc-management-137.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Report p. 137: '4. Information Available to Management Concerning the Silver Market' (Merrill Lynch); footnote 130 quotes the June 27, 1979 Lurie/Conheeney memorandum; footnote 131 records that Merrill Lynch did not contact other broker-dealers to ascertain whether they were also extending credit to the Hunts.",
+   "narration_line": "The accounts sat at six registered broker-dealers, among them Bache, Merrill Lynch and E.F. Hutton. The firms were not bystanders: Merrill Lynch alone took in about seven hundred and twenty-one thousand dollars of commissions from the Hunts in 1979, and more than a hundred and forty-two thousand in January 1980.",
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "doc-crisis-084": {
+   "file": "doc-crisis-084.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Report p. 84: 'C. Financial Implications of the Crisis \u2014 1. Status of Hunt Accounts During the Crisis': the Huddlestons' unsecured debit balance in their 750,000-ounce London forward position increased from $19.6 million on March 25 to $21.2 million on March 26; the declining value of the silver collateral rendered the Bache Metals loans undercollateralized.",
+   "narration_line": "Of the position, nineteen thousand three hundred and fifty futures contracts sat on the exchanges, about ninety-six point eight million ounces. For every dollar the price moved, roughly ninety-six point eight million dollars of cash changed hands that day: up to the Hunts, down out of them.",
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "doc-metals-049": {
+   "file": "doc-metals-049.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Report p. 49: 'C. The Metal Company and Bache London \u2014 1. Bache Metals': Bache Metals is the subsidiary through which Bache Group financed customer spot commodity positions received in delivery on futures contracts and made loans secured by warehouse receipts; its existence was directly attributable to Bache Group's desire to lend to the Hunts against silver collateral.",
+   "narration_line": "That night, at the Drake Hotel, Herbert Hunt told Merrill, Bache and ACLI the Hunts had no more cash or collateral to post.",
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "doc-marginrelief-093": {
+   "file": "doc-marginrelief-093.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Report p. 93: Comex reduced original margin requirements from $60,000 to $40,000 per contract, '[freeing] up approximately $80 million in original margin deposits for Bache Halsey'; footnote 92 quotes the CFTC study on the segregation provisions of the Commodity Exchange Act.",
+   "narration_line": "One warning about a number: this loan is not the record's other one point one billion \u2014 the equity in the Hunts' accounts at the six firms at the end of 1979, against silver then valued at three point three five billion.",
+   "credit": "SEC Staff Report (1982) \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "doc-disclosure-109": {
+   "file": "doc-disclosure-109.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Report p. 109: 'VII. DISCLOSURE OF EVENTS \u2014 Prior to the silver crisis, Bache Group did not disclose or acknowledge... the existence or magnitude of the Hunts' physical or future silver positions with Bache Halsey'; 'A. Crisis Period Press Announcements \u2014 1. The March 27 Announcement'.",
+   "narration_line": "On March 26, Tiffany and Company ran a full-page New York Times advertisement, headed \"Unconscionable\", condemning the hoarding's effect on businesses and consumers that used silver. That night, at the Drake Hotel, Herbert Hunt told Merrill, Bache and ACLI the Hunts had no more cash or collateral to post.",
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "doc-london-092-crop": {
+   "file": "doc-london-092-crop.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Crop of report p. 92 (PDF p. 92), the Bache London passage: the sentence recording that the Hunts told Bache Group representatives they had nine million ounces of unencumbered bullion stored in London and offered three million ounces to Bache Group in lieu of margin, which Bache Group accepted. Cropped from doc-london-092 because the sentence cannot be isolated by a band on the full page (the white gap above it is inside the band-fit tolerance).",
+   "narration_line": "What the brothers offered instead was metal: \"The Hunts told Bache Group representatives they had nine million ounces of unencumbered bullion stored in London and offered three million ounces to Bache Group in lieu of margin, which Bache Group accepted.\" On March 26, Tiffany and Company ran a full-page New York Times advertisement, headed \"Unconscionable\", condemning the hoarding's effect on businesses and consumers that used silver.",
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain",
+   "text_block": {
+    "lines": 4,
+    "source_sha256": "548a8d6515605342ca18e1a1678824111ef56c92594a44fff5ee1a8c344b8453",
+    "tool": "measure_text_block/2.10 (e10 build; sentence lines sliced from the full-crop measure by its own line pitch)",
+    "x0": 0.1335,
+    "x1": 0.8806,
+    "y0": 0.4632,
+    "y1": 0.6879
+   }
+  },
+  "photo-cbot-building": {
+   "file": "photo-cbot-building.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "The Chicago Board of Trade Building photographed down LaSalle Street: the clock and the carved words 'CHICAGO BOARD OF TRADE' over the entrance, the statue of Ceres on the pyramid roof.",
+   "narration_line": "Three days later the company answered that, because of \"administrative problems,\" it could not meet the call within twenty-four hours. On March 14, E.F. Hutton renewed a credit line canceled two months earlier and lent the brothers another hundred million dollars.",
+   "credit": "Chicago Board of Trade Building \u00b7 Wikimedia Commons (CC BY-SA 3.0)",
+   "content_class": "photograph",
+   "license": "CC BY-SA 3.0"
+  },
+  "photo-peru-mine": {
+   "file": "photo-peru-mine.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "The open-pit mine at Cerro de Pasco, Peru: terraced benches cut into the hillside below the town.",
+   "narration_line": "Who profited: Minpeco, a Peruvian mineral marketing company, had sued the brothers over the corner.",
+   "credit": "Cerro de Pasco mine, Peru \u00b7 Wikimedia Commons (CC BY-SA 3.0)",
+   "content_class": "photograph",
+   "license": "CC BY-SA 3.0"
+  },
+  "photo-texas-oilfield": {
+   "file": "photo-texas-oilfield.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Sepia postcard captioned in handwriting 'Oil Field Scene, East Texas': a forest of wooden oil derricks, storage tanks and a steam plant.",
+   "narration_line": "Follow one ounce of silver. The brothers started early: in late 1973, Nelson Bunker Hunt made his first major purchase, an estimated twenty million ounces, at between two dollars eighty and three dollars ten an ounce.",
+   "credit": "East Texas oil field \u00b7 Library of Congress",
+   "content_class": "photograph",
+   "license": "No restrictions"
+  },
+  "photo-us-map": {
+   "file": "photo-us-map.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "'UNITED STATES GENERAL REFERENCE' \u2014 the general reference map of the United States from The National Atlas of the United States of America (1970), with Alaska and Hawaii insets.",
+   "narration_line": "Who got paid when it ended, who profited, and who was left holding the cost? To answer, we follow the silver: where it gathered, what it was worth on paper, and what it fetched when the bill came due.",
+   "credit": "The National Atlas of the United States, 1970 \u00b7 Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain"
+  },
+  "photo-nymex": {
+   "file": "photo-nymex.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "The New York Mercantile Exchange building (One North End Avenue), a modern stone-clad tower photographed against a clear sky.",
+   "narration_line": "The next morning, the Chicago Board of Trade followed. On February 4, Comex doubled the margin on positions of their size, from thirty thousand to sixty thousand dollars a contract. On March 10, Merrill Lynch called their Bermuda company for forty-four point six million dollars.",
+   "credit": "New York Mercantile Exchange \u00b7 Wikimedia Commons (CC BY-SA 4.0)",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0"
+  },
+  "photo-pumpjack": {
+   "file": "photo-pumpjack.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "An oil pumpjack \u2014 its horsehead lettered 'OILWELL' \u2014 standing on a concrete pad in a flat green Texas field under a pale sky.",
+   "narration_line": "But paper is not the machine's fuel; cash is.",
+   "credit": "Library of Congress \u00b7 Public domain",
+   "content_class": "photograph",
+   "license": "Public domain"
+  },
+  "photo-times-square-1973": {
+   "file": "photo-times-square-1973.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Times Square at night in 1973 (Documerica): neon signs for SONY, Canadian Club and Coca-Cola, and movie marquees for 'Jeremiah Johnson' and 'Shamus'. Period New York atmosphere; the signage is advertising, not story content.",
+   "narration_line": "The firms were not bystanders: Merrill Lynch alone took in about seven hundred and twenty-one thousand dollars of commissions from the Hunts in 1979, and more than a hundred and forty-two thousand in January 1980.",
+   "credit": "Documerica (EPA) \u00b7 National Archives",
+   "content_class": "photograph",
+   "license": "No restrictions"
+  },
+  "doc-settlementchart-008": {
+   "file": "doc-settlementchart-008.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Report p. 8: the report's own chart, 'SETTLEMENT PRICES, COMEX SILVER \u2014 JANUARY 21 THROUGH APRIL 3, 1980', plotting the spot month and the nearest back month in dollars per ounce, falling to about $11 at March 27.",
+   "narration_line": "At the Thursday close of ten dollars and eighty cents, the one hundred and ninety-five million ounces that had been worth more than nine point eight billion dollars at fifty marked to about two point one billion.",
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "doc-collateral-105": {
+   "file": "doc-collateral-105.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Report p. 105: Bache Halsey's collateral scramble \u2014 Herr: 'I was forced to use every bit of collateral that Bache had \u2014 the collateral mainly being... customer marginable securities \u2014 to borrow every dollar I could get my hands on to meet our day to day cash flows.'",
+   "narration_line": "One warning about a number: this loan is not the record's other one point one billion \u2014 the equity in the Hunts' accounts at the six firms at the end of 1979, against silver then valued at three point three five billion.",
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "doc-credit-016": {
+   "file": "doc-credit-016.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Report p. 16: recommendations \u2014 'C. Inadequate Credit Information': broker-dealers permitted the Hunts to establish and maintain large, concentrated positions based on a general belief concerning the extent of the Hunts' resources, but without detailed or current information.",
+   "narration_line": "A position large enough to frighten the government had been built in the open market by a single family, and no broker who carried it had ever seen the whole of it. The only public word spoken while it slid was a reassurance about capital requirements. Merrill Lynch kept its commissions. The metal went back to being metal.",
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "photo-prudhoe-1971": {
+   "file": "photo-prudhoe-1971.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Aerial photograph of the Prudhoe Bay oil field on Alaska's Arctic coast, 1971: the airstrip and camp on the tundra beside the Beaufort Sea shore. Identity read by viewing this build.",
+   "narration_line": "Engelhard was paid differently: its seven hundred and two million dollar claim was settled with petroleum licenses in the Beaufort Sea, and it kept its pledged silver.",
+   "credit": "Prudhoe Bay oil field, Alaska, 1971 \u00b7 U.S. Fish & Wildlife Service \u00b7 Public domain",
+   "content_class": "photograph",
+   "license": "Public domain"
+  },
+  "doc-title-002": {
+   "file": "doc-title-002.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "The report's title page: 'THE SILVER CRISIS OF 1980' over the seal of the U.S. Securities and Exchange Commission. Identity read by viewing this build.",
+   "narration_line": "And the report that told the country what happened still opens with the sentence this story opened with.",
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain"
+  }
+ }
+}

@@ -1,0 +1,4958 @@
+{
+ "episode": "e10-silver-thursday",
+ "fps": 30,
+ "master_sha256": "b9b341de1b017ff7740ed92e78f4376aa3dc0bc5b0e2c1ec25659b27cc826189",
+ "shots": [
+  {
+   "shot_id": "E10_01",
+   "start": 0.0,
+   "end": 8.966666666666667,
+   "duration_s": 8.967,
+   "narration": {
+    "cue_id": "E10_001"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.7597,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-exhibit-015",
+   "asset": {
+    "file": "doc-exhibit-015.png"
+   },
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E10_02",
+   "start": 8.966666666666667,
+   "end": 24.466666666666665,
+   "duration_s": 15.5,
+   "narration": {
+    "cue_id": "E10_001"
+   },
+   "template": "QuoteCard",
+   "props": {
+    "quote": {
+     "text": "that a default by a single family on its obligations in the plummeting silver market might seriously disrupt the U.S. financial system.",
+     "reveal": [
+      0.3,
+      1.1
+     ],
+     "out": 15.5
+    },
+    "attribution": {
+     "text": "SEC STAFF REPORT \u00b7 OCTOBER 1982",
+     "reveal": [
+      1.2,
+      1.8
+     ],
+     "out": 15.5
+    }
+   }
+  },
+  {
+   "shot_id": "E10_03",
+   "start": 24.466666666666665,
+   "end": 34.86666666666667,
+   "duration_s": 10.4,
+   "narration": {
+    "cue_ids": [
+     "E10_002",
+     "E10_003",
+     "E10_004"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "One family. Not a bank, not a fund: two brothers from Texas, and their silver. This is the story of those six days, and of the account settled when they ended.",
+     "words": [
+      {
+       "text": "One",
+       "at": 0.0
+      },
+      {
+       "text": "family.",
+       "at": 0.153
+      },
+      {
+       "text": "Not",
+       "at": 1.313
+      },
+      {
+       "text": "a",
+       "at": 1.433
+      },
+      {
+       "text": "bank,",
+       "at": 1.553
+      },
+      {
+       "text": "not",
+       "at": 2.333
+      },
+      {
+       "text": "a",
+       "at": 2.473
+      },
+      {
+       "text": "fund:",
+       "at": 2.613
+      },
+      {
+       "text": "two",
+       "at": 3.233
+      },
+      {
+       "text": "brothers",
+       "at": 3.393
+      },
+      {
+       "text": "from",
+       "at": 3.753
+      },
+      {
+       "text": "Texas,",
+       "at": 3.953
+      },
+      {
+       "text": "and",
+       "at": 4.353
+      },
+      {
+       "text": "their",
+       "at": 4.593
+      },
+      {
+       "text": "silver.",
+       "at": 4.733
+      },
+      {
+       "text": "This",
+       "at": 5.913
+      },
+      {
+       "text": "is",
+       "at": 6.073
+      },
+      {
+       "text": "the",
+       "at": 6.213
+      },
+      {
+       "text": "story",
+       "at": 6.393
+      },
+      {
+       "text": "of",
+       "at": 6.633
+      },
+      {
+       "text": "those",
+       "at": 6.773
+      },
+      {
+       "text": "six",
+       "at": 6.933
+      },
+      {
+       "text": "days,",
+       "at": 7.153
+      },
+      {
+       "text": "and",
+       "at": 7.453
+      },
+      {
+       "text": "of",
+       "at": 7.853
+      },
+      {
+       "text": "the",
+       "at": 7.953
+      },
+      {
+       "text": "account",
+       "at": 8.113
+      },
+      {
+       "text": "settled",
+       "at": 8.373
+      },
+      {
+       "text": "when",
+       "at": 8.753
+      },
+      {
+       "text": "they",
+       "at": 9.013
+      },
+      {
+       "text": "ended.",
+       "at": 9.133
+      }
+     ],
+     "zone": "center",
+     "out": 10.4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    }
+   },
+   "asset_id": "photo-vault",
+   "asset": {
+    "file": "photo-vault.jpg"
+   },
+   "credit": "Federal Reserve Bank of New York \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E10_04",
+   "start": 34.86666666666667,
+   "end": 42.0,
+   "duration_s": 7.133,
+   "narration": {
+    "cue_ids": [
+     "E10_005",
+     "E10_006"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "So here is the question this story has to answer. How did two brothers come to hold more silver than the market could absorb?",
+     "words": [
+      {
+       "text": "So",
+       "at": 0.0
+      },
+      {
+       "text": "here",
+       "at": 0.153
+      },
+      {
+       "text": "is",
+       "at": 0.413
+      },
+      {
+       "text": "the",
+       "at": 0.533
+      },
+      {
+       "text": "question",
+       "at": 0.633
+      },
+      {
+       "text": "this",
+       "at": 1.073
+      },
+      {
+       "text": "story",
+       "at": 1.233
+      },
+      {
+       "text": "has",
+       "at": 1.533
+      },
+      {
+       "text": "to",
+       "at": 1.733
+      },
+      {
+       "text": "answer.",
+       "at": 1.853
+      },
+      {
+       "text": "How",
+       "at": 3.133
+      },
+      {
+       "text": "did",
+       "at": 3.253
+      },
+      {
+       "text": "two",
+       "at": 3.433
+      },
+      {
+       "text": "brothers",
+       "at": 3.613
+      },
+      {
+       "text": "come",
+       "at": 3.953
+      },
+      {
+       "text": "to",
+       "at": 4.273
+      },
+      {
+       "text": "hold",
+       "at": 4.433
+      },
+      {
+       "text": "more",
+       "at": 4.613
+      },
+      {
+       "text": "silver",
+       "at": 4.893
+      },
+      {
+       "text": "than",
+       "at": 5.293
+      },
+      {
+       "text": "the",
+       "at": 5.493
+      },
+      {
+       "text": "market",
+       "at": 5.613
+      },
+      {
+       "text": "could",
+       "at": 5.873
+      },
+      {
+       "text": "absorb?",
+       "at": 6.053
+      }
+     ],
+     "zone": "center",
+     "out": 7.133
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.28
+    }
+   },
+   "asset_id": "photo-bars-scottsdale",
+   "asset": {
+    "file": "photo-bars-scottsdale.jpg"
+   },
+   "credit": "Wikimedia Commons \u00b7 CC BY-SA 4.0"
+  },
+  {
+   "shot_id": "E10_05",
+   "start": 42.0,
+   "end": 47.766666666666666,
+   "duration_s": 5.767,
+   "narration": {
+    "cue_id": "E10_007"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "When the price broke, who was actually exposed: the men who owed, or the firms that had carried them?",
+     "words": [
+      {
+       "text": "When",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.14
+      },
+      {
+       "text": "price",
+       "at": 0.26
+      },
+      {
+       "text": "broke,",
+       "at": 0.48
+      },
+      {
+       "text": "who",
+       "at": 1.22
+      },
+      {
+       "text": "was",
+       "at": 1.24
+      },
+      {
+       "text": "actually",
+       "at": 1.4
+      },
+      {
+       "text": "exposed:",
+       "at": 1.84
+      },
+      {
+       "text": "the",
+       "at": 2.74
+      },
+      {
+       "text": "men",
+       "at": 2.84
+      },
+      {
+       "text": "who",
+       "at": 2.96
+      },
+      {
+       "text": "owed,",
+       "at": 3.1
+      },
+      {
+       "text": "or",
+       "at": 3.4
+      },
+      {
+       "text": "the",
+       "at": 3.74
+      },
+      {
+       "text": "firms",
+       "at": 3.88
+      },
+      {
+       "text": "that",
+       "at": 4.18
+      },
+      {
+       "text": "had",
+       "at": 4.32
+      },
+      {
+       "text": "carried",
+       "at": 4.46
+      },
+      {
+       "text": "them?",
+       "at": 4.68
+      }
+     ],
+     "zone": "center",
+     "out": 5.767
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-pit",
+   "asset": {
+    "file": "photo-pit.jpg"
+   },
+   "credit": "Wikimedia Commons \u00b7 CC BY 2.0"
+  },
+  {
+   "shot_id": "E10_06",
+   "start": 47.766666666666666,
+   "end": 52.46666666666667,
+   "duration_s": 4.7,
+   "narration": {
+    "cue_id": "E10_008"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Who got paid when it ended, who profited, and who was left holding the cost?",
+     "groups": [
+      {
+       "text": "Who got paid when it ended,",
+       "at": 0.0
+      },
+      {
+       "text": "who profited,",
+       "at": 1.433
+      },
+      {
+       "text": "and who was left holding the cost?",
+       "at": 2.033
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 4.7
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.28
+    }
+   },
+   "asset_id": "photo-bar-jm500",
+   "asset": {
+    "file": "photo-bar-jm500.jpg"
+   },
+   "credit": "Wikimedia Commons \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E10_07",
+   "start": 52.46666666666667,
+   "end": 60.333333333333336,
+   "duration_s": 7.867,
+   "narration": {
+    "cue_id": "E10_009"
+   },
+   "template": "MapShot",
+   "props": {
+    "label": {
+     "text": "FOLLOW THE SILVER \u2014 TO TEXAS",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 7.867
+    },
+    "path": {
+     "points": [
+      [
+       0.865,
+       0.345
+      ],
+      [
+       0.74,
+       0.44
+      ],
+      [
+       0.615,
+       0.565
+      ],
+      [
+       0.53,
+       0.655
+      ],
+      [
+       0.478,
+       0.715
+      ]
+     ],
+     "reveal": [
+      0.04,
+      0.9
+     ],
+     "out": 7.867
+    },
+    "focal": {
+     "x": 0.52,
+     "y": 0.45
+    }
+   },
+   "asset_id": "photo-us-map",
+   "asset": {
+    "file": "photo-us-map.jpg"
+   },
+   "credit": "The National Atlas of the United States, 1970 \u00b7 Library of Congress"
+  },
+  {
+   "shot_id": "E10_08",
+   "start": 60.333333333333336,
+   "end": 79.1,
+   "duration_s": 18.767,
+   "narration": {
+    "cue_ids": [
+     "E10_010",
+     "E10_011",
+     "E10_012"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pan-zoom",
+    "band": {
+     "x0": 0.1765,
+     "y0": 0.8198,
+     "x1": 0.7945,
+     "y1": 0.8916
+    },
+    "bandWindow": {
+     "reveal": [
+      0.4,
+      18.367
+     ],
+     "out": 18.767
+    },
+    "focus": {
+     "x0": 0.1,
+     "y0": 0.1,
+     "x1": 0.9,
+     "y1": 0.9
+    },
+    "docAspect": 0.7556
+   },
+   "asset_id": "doc-contract-017",
+   "asset": {
+    "file": "doc-contract-017.png"
+   },
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E10_09",
+   "start": 79.1,
+   "end": 88.53333333333333,
+   "duration_s": 9.433,
+   "narration": {
+    "cue_ids": [
+     "E10_013",
+     "E10_014"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "To open the position you post margin: a deposit worth a fraction of the contract's value. Margin is what makes the machine powerful, and what makes it dangerous.",
+     "words": [
+      {
+       "text": "To",
+       "at": 0.015
+      },
+      {
+       "text": "open",
+       "at": 0.115
+      },
+      {
+       "text": "the",
+       "at": 0.355
+      },
+      {
+       "text": "position",
+       "at": 0.495
+      },
+      {
+       "text": "you",
+       "at": 1.015
+      },
+      {
+       "text": "post",
+       "at": 1.115
+      },
+      {
+       "text": "margin:",
+       "at": 1.315
+      },
+      {
+       "text": "a",
+       "at": 2.115
+      },
+      {
+       "text": "deposit",
+       "at": 2.195
+      },
+      {
+       "text": "worth",
+       "at": 2.635
+      },
+      {
+       "text": "a",
+       "at": 2.875
+      },
+      {
+       "text": "fraction",
+       "at": 2.975
+      },
+      {
+       "text": "of",
+       "at": 3.335
+      },
+      {
+       "text": "the",
+       "at": 3.415
+      },
+      {
+       "text": "contract's",
+       "at": 3.635
+      },
+      {
+       "text": "value.",
+       "at": 4.035
+      },
+      {
+       "text": "Margin",
+       "at": 5.355
+      },
+      {
+       "text": "is",
+       "at": 5.595
+      },
+      {
+       "text": "what",
+       "at": 5.775
+      },
+      {
+       "text": "makes",
+       "at": 5.915
+      },
+      {
+       "text": "the",
+       "at": 6.135
+      },
+      {
+       "text": "machine",
+       "at": 6.315
+      },
+      {
+       "text": "powerful,",
+       "at": 6.535
+      },
+      {
+       "text": "and",
+       "at": 7.095
+      },
+      {
+       "text": "what",
+       "at": 7.835
+      },
+      {
+       "text": "makes",
+       "at": 7.975
+      },
+      {
+       "text": "it",
+       "at": 8.195
+      },
+      {
+       "text": "dangerous.",
+       "at": 8.295
+      }
+     ],
+     "zone": "center",
+     "out": 9.433
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-bullion-bar",
+   "asset": {
+    "file": "photo-bullion-bar.jpg"
+   },
+   "credit": "Wikimedia Commons \u00b7 CC BY 2.0"
+  },
+  {
+   "shot_id": "E10_10",
+   "start": 88.53333333333333,
+   "end": 94.4,
+   "duration_s": 5.867,
+   "narration": {
+    "cue_ids": [
+     "E10_015",
+     "E10_016"
+    ]
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "5,000 OZ",
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.002,
+       "value": 0
+      },
+      {
+       "at": 2.161,
+       "value": 5000
+      }
+     ],
+     "out": 5.867
+    },
+    "label": {
+     "text": "OUNCES OF SILVER",
+     "reveal": [
+      0.002,
+      0.702
+     ],
+     "out": 5.867
+    },
+    "kicker": "ONE FUTURES CONTRACT",
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-morgan",
+   "asset": {
+    "file": "photo-morgan.png"
+   },
+   "credit": "Wikimedia Commons \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E10_11",
+   "start": 94.4,
+   "end": 100.26666666666667,
+   "duration_s": 5.867,
+   "narration": {
+    "cue_id": "E10_017"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "While it falls, the wires run the other way, in cash, every day, with no appeal.",
+     "words": [
+      {
+       "text": "While",
+       "at": 0.0
+      },
+      {
+       "text": "it",
+       "at": 0.095
+      },
+      {
+       "text": "falls,",
+       "at": 0.235
+      },
+      {
+       "text": "the",
+       "at": 0.935
+      },
+      {
+       "text": "wires",
+       "at": 1.015
+      },
+      {
+       "text": "run",
+       "at": 1.295
+      },
+      {
+       "text": "the",
+       "at": 1.475
+      },
+      {
+       "text": "other",
+       "at": 1.615
+      },
+      {
+       "text": "way,",
+       "at": 1.755
+      },
+      {
+       "text": "in",
+       "at": 2.395
+      },
+      {
+       "text": "cash,",
+       "at": 2.515
+      },
+      {
+       "text": "every",
+       "at": 3.435
+      },
+      {
+       "text": "day,",
+       "at": 3.575
+      },
+      {
+       "text": "with",
+       "at": 3.835
+      },
+      {
+       "text": "no",
+       "at": 4.155
+      },
+      {
+       "text": "appeal.",
+       "at": 4.335
+      }
+     ],
+     "zone": "center",
+     "out": 5.867
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-loan-071",
+   "asset": {
+    "file": "doc-loan-071.png"
+   },
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E10_12",
+   "start": 100.26666666666667,
+   "end": 109.3,
+   "duration_s": 9.033,
+   "narration": {
+    "cue_ids": [
+     "E10_018",
+     "E10_019",
+     "E10_020"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "caption": {
+     "text": "SEC STAFF REPORT \u00b7 WHAT THE BROKERS KNEW",
+     "reveal": [
+      4.883,
+      5.683
+     ],
+     "out": 9.033
+    },
+    "band": {
+     "x0": 0.1059,
+     "y0": 0.6665,
+     "x1": 0.798,
+     "y1": 0.7599
+    },
+    "bandWindow": {
+     "reveal": [
+      4.688,
+      8.733
+     ],
+     "out": 9.033
+    },
+    "focus": {
+     "x0": 0.1,
+     "y0": 0.1,
+     "x1": 0.9,
+     "y1": 0.9
+    },
+    "docAspect": 0.759
+   },
+   "asset_id": "doc-brokers-018",
+   "asset": {
+    "file": "doc-brokers-018.png"
+   },
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E10_13",
+   "start": 109.3,
+   "end": 122.43333333333334,
+   "duration_s": 13.133,
+   "narration": {
+    "cue_ids": [
+     "E10_021",
+     "E10_022"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Follow one ounce of silver. The brothers started early: in late 1973, Nelson Bunker Hunt made his first major purchase, an estimated twenty million ounces, at between two dollars eighty and three dollars ten an ounce.",
+     "words": [
+      {
+       "text": "Follow",
+       "at": 0.0
+      },
+      {
+       "text": "one",
+       "at": 0.295
+      },
+      {
+       "text": "ounce",
+       "at": 0.675
+      },
+      {
+       "text": "of",
+       "at": 1.035
+      },
+      {
+       "text": "silver.",
+       "at": 1.175
+      },
+      {
+       "text": "The",
+       "at": 2.455
+      },
+      {
+       "text": "brothers",
+       "at": 2.595
+      },
+      {
+       "text": "started",
+       "at": 2.815
+      },
+      {
+       "text": "early:",
+       "at": 3.155
+      },
+      {
+       "text": "in",
+       "at": 4.195
+      },
+      {
+       "text": "late",
+       "at": 4.315
+      },
+      {
+       "text": "1973,",
+       "at": 4.475
+      },
+      {
+       "text": "Nelson",
+       "at": 5.715
+      },
+      {
+       "text": "Bunker",
+       "at": 6.075
+      },
+      {
+       "text": "Hunt",
+       "at": 6.475
+      },
+      {
+       "text": "made",
+       "at": 6.675
+      },
+      {
+       "text": "his",
+       "at": 6.935
+      },
+      {
+       "text": "first",
+       "at": 7.035
+      },
+      {
+       "text": "major",
+       "at": 7.315
+      },
+      {
+       "text": "purchase,",
+       "at": 7.615
+      },
+      {
+       "text": "an",
+       "at": 8.555
+      },
+      {
+       "text": "estimated",
+       "at": 8.635
+      },
+      {
+       "text": "twenty",
+       "at": 9.055
+      },
+      {
+       "text": "million",
+       "at": 9.355
+      },
+      {
+       "text": "ounces,",
+       "at": 9.695
+      },
+      {
+       "text": "at",
+       "at": 10.055
+      },
+      {
+       "text": "between",
+       "at": 10.215
+      },
+      {
+       "text": "two",
+       "at": 10.745
+      },
+      {
+       "text": "dollars",
+       "at": 11.275
+      },
+      {
+       "text": "eighty",
+       "at": 11.275
+      },
+      {
+       "text": "and",
+       "at": 11.275
+      },
+      {
+       "text": "three",
+       "at": 11.705
+      },
+      {
+       "text": "dollars",
+       "at": 12.135
+      },
+      {
+       "text": "ten",
+       "at": 12.135
+      },
+      {
+       "text": "an",
+       "at": 12.135
+      },
+      {
+       "text": "ounce.",
+       "at": 12.295
+      }
+     ],
+     "zone": "center",
+     "out": 13.133
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    }
+   },
+   "asset_id": "photo-texas-oilfield",
+   "asset": {
+    "file": "photo-texas-oilfield.jpg"
+   },
+   "credit": "East Texas oil field \u00b7 Library of Congress"
+  },
+  {
+   "shot_id": "E10_14",
+   "start": 122.43333333333334,
+   "end": 138.9,
+   "duration_s": 16.467,
+   "narration": {
+    "cue_ids": [
+     "E10_023",
+     "E10_024"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "caption": {
+     "text": "THE BUILDUP IN SILVER \u2014 JULY 1979 TO JANUARY 1980",
+     "reveal": [
+      11.517,
+      12.317
+     ],
+     "out": 16.337
+    },
+    "focus": {
+     "x0": 0.1,
+     "y0": 0.1,
+     "x1": 0.9,
+     "y1": 0.9
+    },
+    "docAspect": 0.7562,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-buildup-124",
+   "asset": {
+    "file": "doc-buildup-124.png"
+   },
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E10_15",
+   "start": 138.9,
+   "end": 153.3,
+   "duration_s": 14.4,
+   "narration": {
+    "cue_ids": [
+     "E10_025",
+     "E10_026",
+     "E10_027"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pan-zoom",
+    "caption": {
+     "text": "SEC STAFF REPORT \u00b7 THE BUILDUP",
+     "reveal": [
+      11.05,
+      11.85
+     ],
+     "out": 14.4
+    },
+    "band": {
+     "x0": 0.1278,
+     "y0": 0.7531,
+     "x1": 0.8231,
+     "y1": 0.8146
+    },
+    "bandWindow": {
+     "reveal": [
+      3.009,
+      14.1
+     ],
+     "out": 14.4
+    },
+    "focus": {
+     "x0": 0.1,
+     "y0": 0.1,
+     "x1": 0.9,
+     "y1": 0.9
+    },
+    "docAspect": 0.7596
+   },
+   "asset_id": "doc-buildup-043",
+   "asset": {
+    "file": "doc-buildup-043.png"
+   },
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E10_16",
+   "start": 153.3,
+   "end": 159.9,
+   "duration_s": 6.6,
+   "narration": {
+    "cue_id": "E10_028"
+   },
+   "template": "AreaCompare",
+   "props": {
+    "chart": {
+     "before": {
+      "label": "THE HUNT POSITION",
+      "value": 195,
+      "valueText": "195M OZ"
+     },
+     "after": {
+      "label": "OTHER U.S. STOCKS",
+      "value": 144.6,
+      "valueText": "144.6M OZ"
+     },
+     "reveal": [
+      0.04,
+      0.9
+     ],
+     "out": 6.6
+    },
+    "source": "SEC STAFF REPORT (1982)",
+    "title": {
+     "text": "MORE THAN HALF OF AMERICA'S REPORTED SILVER",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 6.6
+    },
+    "band_none": "the report page backs the episode's own typography as texture; no specific printed line of it is spoken in this shot"
+   },
+   "asset_id": "doc-numbers-033",
+   "asset": {
+    "file": "doc-numbers-033.png"
+   }
+  },
+  {
+   "shot_id": "E10_17",
+   "start": 159.9,
+   "end": 163.03333333333333,
+   "duration_s": 3.133,
+   "narration": {
+    "cue_id": "E10_029"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Two brothers and their partners controlled more than half of it.",
+     "words": [
+      {
+       "text": "Two",
+       "at": 0.0
+      },
+      {
+       "text": "brothers",
+       "at": 0.149
+      },
+      {
+       "text": "and",
+       "at": 0.489
+      },
+      {
+       "text": "their",
+       "at": 0.729
+      },
+      {
+       "text": "partners",
+       "at": 0.829
+      },
+      {
+       "text": "controlled",
+       "at": 1.149
+      },
+      {
+       "text": "more",
+       "at": 1.529
+      },
+      {
+       "text": "than",
+       "at": 1.769
+      },
+      {
+       "text": "half",
+       "at": 1.929
+      },
+      {
+       "text": "of",
+       "at": 2.209
+      },
+      {
+       "text": "it.",
+       "at": 2.349
+      }
+     ],
+     "zone": "center",
+     "out": 3.133
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-bunker-024",
+   "asset": {
+    "file": "doc-bunker-024.png"
+   },
+   "credit": "SEC Staff Report (1982) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E10_18",
+   "start": 163.03333333333333,
+   "end": 168.73333333333332,
+   "duration_s": 5.7,
+   "narration": {
+    "cue_id": "E10_030"
+   },
+   "template": "LineChart",
+   "props": {
+    "chart": {
+     "points": [
+      {
+       "label": "JUL 1979",
+       "value": 9.0,
+       "valueText": "$9.00"
+      },
+      {
+       "label": "JAN 1980",
+       "value": 35.0,
+       "valueText": "$35.00"
+      },
+      {
+       "label": "JAN 17",
+       "value": 50.0,
+       "valueText": "$50.00"
+      }
+     ],
+     "reveal": [
+      0.04,
+      0.9
+     ],
+     "out": 5.7
+    },
+    "source": "SEC STAFF REPORT (1982)",
+    "title": {
+     "text": "SILVER \u2014 THE CLIMB",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 5.7
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.3
+    }
+   },
+   "asset_id": "photo-manhattan-night",
+   "asset": {
+    "file": "photo-manhattan-night.jpg"
+   }
+  },
+  {
+   "shot_id": "E10_19",
+   "start": 168.73333333333332,
+   "end": 176.4,
+   "duration_s": 7.667,
+   "narration": {
+    "cue_id": "E10_031"
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$6.6B",
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.0,
+       "value": 0
+      },
+      {
+       "at": 3.196,
+       "value": 6.6
+      }
+     ],
+     "out": 7.667
+    },
+    "label": {
+     "text": "THE POSITION, ON PAPER",
+     "reveal": [
+      0.0,
+      0.7
+     ],
+     "out": 7.667
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-equity-006",
+   "asset": {
+    "file": "doc-equity-006.png"
+   },
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E10_20",
+   "start": 176.4,
+   "end": 180.46666666666667,
+   "duration_s": 4.067,
+   "narration": {
+    "cue_id": "E10_032"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "But paper is not the machine's fuel; cash is.",
+     "words": [
+      {
+       "text": "But",
+       "at": 0.0
+      },
+      {
+       "text": "paper",
+       "at": 0.689
+      },
+      {
+       "text": "is",
+       "at": 1.009
+      },
+      {
+       "text": "not",
+       "at": 1.209
+      },
+      {
+       "text": "the",
+       "at": 1.369
+      },
+      {
+       "text": "machine's",
+       "at": 1.529
+      },
+      {
+       "text": "fuel;",
+       "at": 1.829
+      },
+      {
+       "text": "cash",
+       "at": 2.729
+      },
+      {
+       "text": "is.",
+       "at": 3.009
+      }
+     ],
+     "zone": "center",
+     "out": 4.067
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    }
+   },
+   "asset_id": "photo-pumpjack",
+   "asset": {
+    "file": "photo-pumpjack.jpg"
+   },
+   "credit": "Library of Congress \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E10_21",
+   "start": 180.46666666666667,
+   "end": 187.63333333333333,
+   "duration_s": 7.167,
+   "narration": {
+    "cue_id": "E10_033"
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "19,350",
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.943,
+       "value": 0
+      },
+      {
+       "at": 3.363,
+       "value": 19350
+      }
+     ],
+     "out": 7.167
+    },
+    "label": {
+     "text": "FUTURES CONTRACTS IN THE POSITION",
+     "reveal": [
+      0.943,
+      1.6429999999999998
+     ],
+     "out": 7.167
+    },
+    "kicker": "JANUARY 1, 1980",
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-table-025",
+   "asset": {
+    "file": "doc-table-025.png"
+   },
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E10_22",
+   "start": 187.63333333333333,
+   "end": 195.53333333333333,
+   "duration_s": 7.9,
+   "narration": {
+    "cue_id": "E10_034"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "For every dollar the price moved, roughly ninety-six point eight million dollars of cash changed hands that day: up to the Hunts, down out of them.",
+     "words": [
+      {
+       "text": "For",
+       "at": 0.016
+      },
+      {
+       "text": "every",
+       "at": 0.116
+      },
+      {
+       "text": "dollar",
+       "at": 0.436
+      },
+      {
+       "text": "the",
+       "at": 0.696
+      },
+      {
+       "text": "price",
+       "at": 0.836
+      },
+      {
+       "text": "moved,",
+       "at": 1.036
+      },
+      {
+       "text": "roughly",
+       "at": 1.796
+      },
+      {
+       "text": "ninety-six",
+       "at": 2.296
+      },
+      {
+       "text": "point",
+       "at": 2.296
+      },
+      {
+       "text": "eight",
+       "at": 2.296
+      },
+      {
+       "text": "million",
+       "at": 2.796
+      },
+      {
+       "text": "dollars",
+       "at": 3.156
+      },
+      {
+       "text": "of",
+       "at": 3.156
+      },
+      {
+       "text": "cash",
+       "at": 3.596
+      },
+      {
+       "text": "changed",
+       "at": 3.916
+      },
+      {
+       "text": "hands",
+       "at": 4.336
+      },
+      {
+       "text": "that",
+       "at": 4.676
+      },
+      {
+       "text": "day:",
+       "at": 4.876
+      },
+      {
+       "text": "up",
+       "at": 5.676
+      },
+      {
+       "text": "to",
+       "at": 5.816
+      },
+      {
+       "text": "the",
+       "at": 5.976
+      },
+      {
+       "text": "Hunts,",
+       "at": 6.116
+      },
+      {
+       "text": "down",
+       "at": 6.456
+      },
+      {
+       "text": "out",
+       "at": 6.916
+      },
+      {
+       "text": "of",
+       "at": 7.076
+      },
+      {
+       "text": "them.",
+       "at": 7.196
+      }
+     ],
+     "zone": "center",
+     "out": 7.9
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-crisis-084",
+   "asset": {
+    "file": "doc-crisis-084.png"
+   },
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E10_23",
+   "start": 195.53333333333333,
+   "end": 201.0,
+   "duration_s": 5.467,
+   "narration": {
+    "cue_id": "E10_035"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "caption": {
+     "text": "SEC STAFF REPORT \u00b7 THE SIX BROKER-DEALERS",
+     "reveal": [
+      1.717,
+      2.517
+     ],
+     "out": 5.467
+    },
+    "focus": {
+     "x0": 0.1,
+     "y0": 0.1,
+     "x1": 0.9,
+     "y1": 0.9
+    },
+    "docAspect": 0.764,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-management-137",
+   "asset": {
+    "file": "doc-management-137.png"
+   },
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E10_24",
+   "start": 201.0,
+   "end": 212.03333333333333,
+   "duration_s": 11.033,
+   "narration": {
+    "cue_id": "E10_036"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The firms were not bystanders: Merrill Lynch alone took in about seven hundred and twenty-one thousand dollars of commissions from the Hunts in 1979, and more than a hundred and forty-two thousand in January 1980.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "firms",
+       "at": 0.349
+      },
+      {
+       "text": "were",
+       "at": 0.649
+      },
+      {
+       "text": "not",
+       "at": 0.849
+      },
+      {
+       "text": "bystanders:",
+       "at": 0.989
+      },
+      {
+       "text": "Merrill",
+       "at": 2.129
+      },
+      {
+       "text": "Lynch",
+       "at": 2.329
+      },
+      {
+       "text": "alone",
+       "at": 2.529
+      },
+      {
+       "text": "took",
+       "at": 2.629
+      },
+      {
+       "text": "in",
+       "at": 3.069
+      },
+      {
+       "text": "about",
+       "at": 3.169
+      },
+      {
+       "text": "seven",
+       "at": 4.129
+      },
+      {
+       "text": "hundred",
+       "at": 4.129
+      },
+      {
+       "text": "and",
+       "at": 5.089
+      },
+      {
+       "text": "twenty-one",
+       "at": 5.089
+      },
+      {
+       "text": "thousand",
+       "at": 5.089
+      },
+      {
+       "text": "dollars",
+       "at": 5.089
+      },
+      {
+       "text": "of",
+       "at": 5.089
+      },
+      {
+       "text": "commissions",
+       "at": 5.449
+      },
+      {
+       "text": "from",
+       "at": 5.809
+      },
+      {
+       "text": "the",
+       "at": 6.049
+      },
+      {
+       "text": "Hunts",
+       "at": 6.209
+      },
+      {
+       "text": "in",
+       "at": 6.369
+      },
+      {
+       "text": "1979,",
+       "at": 6.509
+      },
+      {
+       "text": "and",
+       "at": 7.189
+      },
+      {
+       "text": "more",
+       "at": 7.869
+      },
+      {
+       "text": "than",
+       "at": 7.989
+      },
+      {
+       "text": "a",
+       "at": 8.649
+      },
+      {
+       "text": "hundred",
+       "at": 8.649
+      },
+      {
+       "text": "and",
+       "at": 9.309
+      },
+      {
+       "text": "forty-two",
+       "at": 9.309
+      },
+      {
+       "text": "thousand",
+       "at": 9.309
+      },
+      {
+       "text": "in",
+       "at": 9.309
+      },
+      {
+       "text": "January",
+       "at": 9.549
+      },
+      {
+       "text": "1980.",
+       "at": 10.287
+      }
+     ],
+     "zone": "center",
+     "out": 11.033
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.15
+    }
+   },
+   "asset_id": "photo-times-square-1973",
+   "asset": {
+    "file": "photo-times-square-1973.jpg"
+   },
+   "credit": "Documerica (EPA) \u00b7 National Archives"
+  },
+  {
+   "shot_id": "E10_25",
+   "start": 212.03333333333333,
+   "end": 236.6,
+   "duration_s": 24.567,
+   "narration": {
+    "cue_ids": [
+     "E10_037",
+     "E10_038",
+     "E10_039",
+     "E10_040"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pan-v",
+    "caption": {
+     "text": "MERRILL LYNCH \u00b7 INTERNAL MEMORANDUM \u00b7 JUNE 27, 1979",
+     "reveal": [
+      20.017,
+      20.817
+     ],
+     "out": 24.567
+    },
+    "focus": {
+     "x0": 0.1,
+     "y0": 0.1,
+     "x1": 0.9,
+     "y1": 0.9
+    },
+    "docAspect": 0.7578,
+    "band_none": "No band: the spoken sentence (the June 27, 1979 memorandum's conclusion) cannot be isolated on this page by the v2.10 measure \u2014 every region enclosing the block measures partial (no white row below the block within its x-range; this build's measurement pass). The page is shown whole; the narration and the caption carry the sentence."
+   },
+   "asset_id": "doc-lurie-149",
+   "asset": {
+    "file": "doc-lurie-149.png"
+   },
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E10_26",
+   "start": 236.6,
+   "end": 248.53333333333333,
+   "duration_s": 11.933,
+   "narration": {
+    "cue_id": "E10_041"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "caption": {
+     "text": "SEC STAFF REPORT \u00b7 PUBLIC DISCLOSURE",
+     "reveal": [
+      8.583,
+      9.383
+     ],
+     "out": 11.933
+    },
+    "focus": {
+     "x0": 0.1,
+     "y0": 0.1,
+     "x1": 0.9,
+     "y1": 0.9
+    },
+    "docAspect": 0.7543,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-disclosure-017",
+   "asset": {
+    "file": "doc-disclosure-017.png"
+   },
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E10_27",
+   "start": 248.53333333333333,
+   "end": 263.0,
+   "duration_s": 14.467,
+   "narration": {
+    "cue_ids": [
+     "E10_042",
+     "E10_043"
+    ]
+   },
+   "template": "QuoteCard",
+   "props": {
+    "quote": {
+     "text": "At no time did Bache fail to meet all capital requirements of the New York Stock Exchange or the Securities and Exchange Commission.",
+     "reveal": [
+      0.3,
+      1.1
+     ],
+     "out": 14.467
+    },
+    "attribution": {
+     "text": "BACHE HALSEY STUART SHIELDS \u00b7 PUBLIC STATEMENT",
+     "reveal": [
+      1.2,
+      1.8
+     ],
+     "out": 14.467
+    }
+   }
+  },
+  {
+   "shot_id": "E10_28",
+   "start": 263.0,
+   "end": 272.1,
+   "duration_s": 9.1,
+   "narration": {
+    "cue_ids": [
+     "E10_044",
+     "E10_045"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Every word concerned Bache's capital. As the SEC staff later noted, it said nothing about how precarious Bache's own situation had become.",
+     "words": [
+      {
+       "text": "Every",
+       "at": 0.004
+      },
+      {
+       "text": "word",
+       "at": 0.524
+      },
+      {
+       "text": "concerned",
+       "at": 0.864
+      },
+      {
+       "text": "Bache's",
+       "at": 1.264
+      },
+      {
+       "text": "capital.",
+       "at": 1.644
+      },
+      {
+       "text": "As",
+       "at": 2.404
+      },
+      {
+       "text": "the",
+       "at": 2.944
+      },
+      {
+       "text": "SEC",
+       "at": 3.104
+      },
+      {
+       "text": "staff",
+       "at": 3.344
+      },
+      {
+       "text": "later",
+       "at": 3.684
+      },
+      {
+       "text": "noted,",
+       "at": 3.944
+      },
+      {
+       "text": "it",
+       "at": 4.624
+      },
+      {
+       "text": "said",
+       "at": 4.744
+      },
+      {
+       "text": "nothing",
+       "at": 4.964
+      },
+      {
+       "text": "about",
+       "at": 5.364
+      },
+      {
+       "text": "how",
+       "at": 5.664
+      },
+      {
+       "text": "precarious",
+       "at": 5.844
+      },
+      {
+       "text": "Bache's",
+       "at": 6.484
+      },
+      {
+       "text": "own",
+       "at": 6.924
+      },
+      {
+       "text": "situation",
+       "at": 7.084
+      },
+      {
+       "text": "had",
+       "at": 7.124
+      },
+      {
+       "text": "become.",
+       "at": 7.764
+      }
+     ],
+     "zone": "center",
+     "out": 9.1
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-release-111",
+   "asset": {
+    "file": "doc-release-111.png"
+   },
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E10_29",
+   "start": 272.1,
+   "end": 302.3666666666667,
+   "duration_s": 30.267,
+   "narration": {
+    "cue_ids": [
+     "E10_046",
+     "E10_047",
+     "E10_048",
+     "E10_049",
+     "E10_050",
+     "E10_051"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "caption": {
+     "text": "SEC STAFF REPORT \u00b7 LIQUIDATION ONLY",
+     "reveal": [
+      26.917,
+      27.717
+     ],
+     "out": 30.267
+    },
+    "band": {
+     "x0": 0.1661,
+     "y0": 0.4448,
+     "x1": 0.8423,
+     "y1": 0.5739
+    },
+    "bandWindow": {
+     "reveal": [
+      15.178,
+      23.098
+     ],
+     "out": 30.267
+    },
+    "focus": {
+     "x0": 0.1,
+     "y0": 0.1,
+     "x1": 0.9,
+     "y1": 0.9
+    },
+    "docAspect": 0.7574
+   },
+   "asset_id": "doc-liqonly-046",
+   "asset": {
+    "file": "doc-liqonly-046.png"
+   },
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E10_30",
+   "start": 302.3666666666667,
+   "end": 310.3333333333333,
+   "duration_s": 7.967,
+   "narration": {
+    "cue_id": "E10_052"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "On February 4, Comex doubled the margin on positions of their size, from thirty thousand to sixty thousand dollars a contract.",
+     "words": [
+      {
+       "text": "On",
+       "at": 0.012
+      },
+      {
+       "text": "February",
+       "at": 0.132
+      },
+      {
+       "text": "4,",
+       "at": 0.472
+      },
+      {
+       "text": "Comex",
+       "at": 1.312
+      },
+      {
+       "text": "doubled",
+       "at": 1.692
+      },
+      {
+       "text": "the",
+       "at": 2.052
+      },
+      {
+       "text": "margin",
+       "at": 2.232
+      },
+      {
+       "text": "on",
+       "at": 2.552
+      },
+      {
+       "text": "positions",
+       "at": 2.732
+      },
+      {
+       "text": "of",
+       "at": 3.092
+      },
+      {
+       "text": "their",
+       "at": 3.272
+      },
+      {
+       "text": "size,",
+       "at": 3.412
+      },
+      {
+       "text": "from",
+       "at": 3.412
+      },
+      {
+       "text": "thirty",
+       "at": 4.212
+      },
+      {
+       "text": "thousand",
+       "at": 4.212
+      },
+      {
+       "text": "to",
+       "at": 5.132
+      },
+      {
+       "text": "sixty",
+       "at": 5.682
+      },
+      {
+       "text": "thousand",
+       "at": 5.682
+      },
+      {
+       "text": "dollars",
+       "at": 6.232
+      },
+      {
+       "text": "a",
+       "at": 6.232
+      },
+      {
+       "text": "contract.",
+       "at": 6.532
+      }
+     ],
+     "zone": "center",
+     "out": 7.967
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    }
+   },
+   "asset_id": "photo-nymex",
+   "asset": {
+    "file": "photo-nymex.jpg"
+   },
+   "credit": "New York Mercantile Exchange \u00b7 Wikimedia Commons (CC BY-SA 4.0)"
+  },
+  {
+   "shot_id": "E10_31",
+   "start": 310.3333333333333,
+   "end": 316.1333333333333,
+   "duration_s": 5.8,
+   "narration": {
+    "cue_id": "E10_053"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "On March 10, Merrill Lynch called their Bermuda company for forty-four point six million dollars.",
+     "words": [
+      {
+       "text": "On",
+       "at": 0.0
+      },
+      {
+       "text": "March",
+       "at": 0.105
+      },
+      {
+       "text": "10,",
+       "at": 0.265
+      },
+      {
+       "text": "Merrill",
+       "at": 0.985
+      },
+      {
+       "text": "Lynch",
+       "at": 1.245
+      },
+      {
+       "text": "called",
+       "at": 1.425
+      },
+      {
+       "text": "their",
+       "at": 1.705
+      },
+      {
+       "text": "Bermuda",
+       "at": 1.865
+      },
+      {
+       "text": "company",
+       "at": 2.245
+      },
+      {
+       "text": "for",
+       "at": 2.565
+      },
+      {
+       "text": "forty-four",
+       "at": 3.325
+      },
+      {
+       "text": "point",
+       "at": 3.325
+      },
+      {
+       "text": "six",
+       "at": 3.325
+      },
+      {
+       "text": "million",
+       "at": 4.085
+      },
+      {
+       "text": "dollars.",
+       "at": 4.985
+      }
+     ],
+     "zone": "center",
+     "out": 5.8
+    },
+    "focal": {
+     "x": 0.68,
+     "y": 0.42
+    }
+   },
+   "asset_id": "photo-gavel",
+   "asset": {
+    "file": "photo-gavel.jpg"
+   },
+   "credit": "Wikimedia Commons \u00b7 CC BY 2.0"
+  },
+  {
+   "shot_id": "E10_32",
+   "start": 316.1333333333333,
+   "end": 323.3333333333333,
+   "duration_s": 7.2,
+   "narration": {
+    "cue_id": "E10_054"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Three days later the company answered that, because of \"administrative problems,\" it could not meet the call within twenty-four hours.",
+     "words": [
+      {
+       "text": "Three",
+       "at": 0.005
+      },
+      {
+       "text": "days",
+       "at": 0.165
+      },
+      {
+       "text": "later",
+       "at": 0.365
+      },
+      {
+       "text": "the",
+       "at": 1.005
+      },
+      {
+       "text": "company",
+       "at": 1.045
+      },
+      {
+       "text": "answered",
+       "at": 1.285
+      },
+      {
+       "text": "that,",
+       "at": 1.605
+      },
+      {
+       "text": "because",
+       "at": 1.845
+      },
+      {
+       "text": "of",
+       "at": 2.145
+      },
+      {
+       "text": "\"administrative",
+       "at": 2.465
+      },
+      {
+       "text": "problems,\"",
+       "at": 3.145
+      },
+      {
+       "text": "it",
+       "at": 4.325
+      },
+      {
+       "text": "could",
+       "at": 4.445
+      },
+      {
+       "text": "not",
+       "at": 4.605
+      },
+      {
+       "text": "meet",
+       "at": 4.765
+      },
+      {
+       "text": "the",
+       "at": 4.965
+      },
+      {
+       "text": "call",
+       "at": 5.105
+      },
+      {
+       "text": "within",
+       "at": 5.345
+      },
+      {
+       "text": "twenty-four",
+       "at": 5.585
+      },
+      {
+       "text": "hours.",
+       "at": 5.945
+      }
+     ],
+     "zone": "center",
+     "out": 7.2
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-cbot-building",
+   "asset": {
+    "file": "photo-cbot-building.jpg"
+   },
+   "credit": "Chicago Board of Trade Building \u00b7 Wikimedia Commons (CC BY-SA 3.0)"
+  },
+  {
+   "shot_id": "E10_33",
+   "start": 323.3333333333333,
+   "end": 330.3333333333333,
+   "duration_s": 7.0,
+   "narration": {
+    "cue_id": "E10_055"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "BEAUFORT, SOUTH CAROLINA",
+     "reveal": [
+      0.35,
+      1.0499999999999998
+     ],
+     "out": 7.0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-beaufort",
+   "asset": {
+    "file": "photo-beaufort.jpg"
+   },
+   "credit": "NASA \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E10_34",
+   "start": 330.3333333333333,
+   "end": 341.3666666666667,
+   "duration_s": 11.033,
+   "narration": {
+    "cue_id": "E10_056"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "It bought days, nothing more: by that Friday, the Hunts' contracts at Bache alone showed unrealized losses of four hundred and twenty-nine million dollars.",
+     "words": [
+      {
+       "text": "It",
+       "at": 0.0
+      },
+      {
+       "text": "bought",
+       "at": 0.165
+      },
+      {
+       "text": "days,",
+       "at": 0.445
+      },
+      {
+       "text": "nothing",
+       "at": 1.385
+      },
+      {
+       "text": "more:",
+       "at": 1.605
+      },
+      {
+       "text": "by",
+       "at": 3.065
+      },
+      {
+       "text": "that",
+       "at": 3.145
+      },
+      {
+       "text": "Friday,",
+       "at": 3.325
+      },
+      {
+       "text": "the",
+       "at": 3.885
+      },
+      {
+       "text": "Hunts'",
+       "at": 4.045
+      },
+      {
+       "text": "contracts",
+       "at": 4.325
+      },
+      {
+       "text": "at",
+       "at": 4.805
+      },
+      {
+       "text": "Bache",
+       "at": 5.105
+      },
+      {
+       "text": "alone",
+       "at": 5.325
+      },
+      {
+       "text": "showed",
+       "at": 5.805
+      },
+      {
+       "text": "unrealized",
+       "at": 6.365
+      },
+      {
+       "text": "losses",
+       "at": 7.085
+      },
+      {
+       "text": "of",
+       "at": 7.405
+      },
+      {
+       "text": "four",
+       "at": 8.155
+      },
+      {
+       "text": "hundred",
+       "at": 8.155
+      },
+      {
+       "text": "and",
+       "at": 8.905
+      },
+      {
+       "text": "twenty-nine",
+       "at": 8.905
+      },
+      {
+       "text": "million",
+       "at": 8.905
+      },
+      {
+       "text": "dollars.",
+       "at": 10.065
+      }
+     ],
+     "zone": "center",
+     "out": 11.033
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-default-040",
+   "asset": {
+    "file": "doc-default-040.png"
+   },
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E10_35",
+   "start": 341.3666666666667,
+   "end": 349.9,
+   "duration_s": 8.533,
+   "narration": {
+    "cue_id": "E10_057"
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$44M",
+     "count": true,
+     "anchors": [
+      {
+       "at": 1.992,
+       "value": 0
+      },
+      {
+       "at": 4.632,
+       "value": 44
+      }
+     ],
+     "out": 8.533
+    },
+    "label": {
+     "text": "IN HOUSE MARGIN CALLS \u2014 BACHE",
+     "reveal": [
+      1.992,
+      2.692
+     ],
+     "out": 8.533
+    },
+    "kicker": "MARCH 17, 1980",
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-bachepeak-106",
+   "asset": {
+    "file": "doc-bachepeak-106.png"
+   },
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E10_36",
+   "start": 349.9,
+   "end": 359.8333333333333,
+   "duration_s": 9.933,
+   "narration": {
+    "cue_id": "E10_058"
+   },
+   "template": "QuoteCard",
+   "props": {
+    "quote": {
+     "text": "The Hunts told Bache Group representatives they had nine million ounces of unencumbered bullion stored in London",
+     "reveal": [
+      0.3,
+      1.1
+     ],
+     "out": 9.933
+    },
+    "attribution": {
+     "text": "SEC STAFF REPORT \u00b7 THE LONDON BULLION OFFER",
+     "reveal": [
+      1.2,
+      1.8
+     ],
+     "out": 9.933
+    }
+   }
+  },
+  {
+   "shot_id": "E10_37",
+   "start": 359.8333333333333,
+   "end": 366.1,
+   "duration_s": 6.267,
+   "narration": {
+    "cue_id": "E10_058"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pan-h",
+    "band": {
+     "x0": 0.1335,
+     "y0": 0.4632,
+     "x1": 0.8806,
+     "y1": 0.6879
+    },
+    "bandWindow": {
+     "reveal": [
+      0.3,
+      5.967
+     ],
+     "out": 6.267
+    },
+    "focus": {
+     "x0": 0.0454,
+     "y0": 0.0454,
+     "x1": 0.9546,
+     "y1": 0.9546
+    },
+    "docAspect": 2.7828
+   },
+   "asset_id": "doc-london-092-crop",
+   "asset": {
+    "file": "doc-london-092-crop.png"
+   },
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E10_38",
+   "start": 366.1,
+   "end": 377.6,
+   "duration_s": 11.5,
+   "narration": {
+    "cue_id": "E10_059"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "On March 26, Tiffany and Company ran a full-page New York Times advertisement, headed \"Unconscionable\", condemning the hoarding's effect on businesses and consumers that used silver.",
+     "words": [
+      {
+       "text": "On",
+       "at": 0.0
+      },
+      {
+       "text": "March",
+       "at": 0.104
+      },
+      {
+       "text": "26,",
+       "at": 0.304
+      },
+      {
+       "text": "Tiffany",
+       "at": 1.164
+      },
+      {
+       "text": "and",
+       "at": 1.454
+      },
+      {
+       "text": "Company",
+       "at": 1.744
+      },
+      {
+       "text": "ran",
+       "at": 1.904
+      },
+      {
+       "text": "a",
+       "at": 2.124
+      },
+      {
+       "text": "full-page",
+       "at": 2.324
+      },
+      {
+       "text": "New",
+       "at": 2.904
+      },
+      {
+       "text": "York",
+       "at": 3.064
+      },
+      {
+       "text": "Times",
+       "at": 3.264
+      },
+      {
+       "text": "advertisement,",
+       "at": 3.584
+      },
+      {
+       "text": "headed",
+       "at": 4.224
+      },
+      {
+       "text": "\"Unconscionable\",",
+       "at": 4.784
+      },
+      {
+       "text": "condemning",
+       "at": 6.744
+      },
+      {
+       "text": "the",
+       "at": 7.004
+      },
+      {
+       "text": "hoarding's",
+       "at": 7.244
+      },
+      {
+       "text": "effect",
+       "at": 7.684
+      },
+      {
+       "text": "on",
+       "at": 7.844
+      },
+      {
+       "text": "businesses",
+       "at": 8.084
+      },
+      {
+       "text": "and",
+       "at": 8.444
+      },
+      {
+       "text": "consumers",
+       "at": 8.764
+      },
+      {
+       "text": "that",
+       "at": 9.204
+      },
+      {
+       "text": "used",
+       "at": 9.444
+      },
+      {
+       "text": "silver.",
+       "at": 9.764
+      }
+     ],
+     "zone": "center",
+     "out": 11.5
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-disclosure-109",
+   "asset": {
+    "file": "doc-disclosure-109.png"
+   },
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E10_39",
+   "start": 377.6,
+   "end": 385.3666666666667,
+   "duration_s": 7.767,
+   "narration": {
+    "cue_id": "E10_060"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "That night, at the Drake Hotel, Herbert Hunt told Merrill, Bache and ACLI the Hunts had no more cash or collateral to post.",
+     "words": [
+      {
+       "text": "That",
+       "at": 0.0
+      },
+      {
+       "text": "night,",
+       "at": 0.144
+      },
+      {
+       "text": "at",
+       "at": 0.384
+      },
+      {
+       "text": "the",
+       "at": 0.644
+      },
+      {
+       "text": "Drake",
+       "at": 0.784
+      },
+      {
+       "text": "Hotel,",
+       "at": 0.944
+      },
+      {
+       "text": "Herbert",
+       "at": 1.984
+      },
+      {
+       "text": "Hunt",
+       "at": 2.224
+      },
+      {
+       "text": "told",
+       "at": 2.424
+      },
+      {
+       "text": "Merrill,",
+       "at": 2.684
+      },
+      {
+       "text": "Bache",
+       "at": 3.204
+      },
+      {
+       "text": "and",
+       "at": 3.504
+      },
+      {
+       "text": "ACLI",
+       "at": 3.624
+      },
+      {
+       "text": "the",
+       "at": 4.304
+      },
+      {
+       "text": "Hunts",
+       "at": 4.524
+      },
+      {
+       "text": "had",
+       "at": 4.744
+      },
+      {
+       "text": "no",
+       "at": 4.904
+      },
+      {
+       "text": "more",
+       "at": 5.144
+      },
+      {
+       "text": "cash",
+       "at": 5.324
+      },
+      {
+       "text": "or",
+       "at": 5.604
+      },
+      {
+       "text": "collateral",
+       "at": 5.804
+      },
+      {
+       "text": "to",
+       "at": 6.124
+      },
+      {
+       "text": "post.",
+       "at": 6.284
+      }
+     ],
+     "zone": "center",
+     "out": 7.767
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-metals-049",
+   "asset": {
+    "file": "doc-metals-049.png"
+   },
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E10_40",
+   "start": 385.3666666666667,
+   "end": 391.46666666666664,
+   "duration_s": 6.1,
+   "narration": {
+    "cue_id": "E10_061"
+   },
+   "template": "LineChart",
+   "props": {
+    "chart": {
+     "points": [
+      {
+       "label": "JAN 17",
+       "value": 50.0,
+       "valueText": "$50.00"
+      },
+      {
+       "label": "JAN 22",
+       "value": 34.0,
+       "valueText": "$34.00"
+      },
+      {
+       "label": "MAR 10",
+       "value": 40.55,
+       "valueText": "$40.55"
+      },
+      {
+       "label": "MAR 27",
+       "value": 10.8,
+       "valueText": "$10.80"
+      }
+     ],
+     "reveal": [
+      0.04,
+      0.9
+     ],
+     "out": 6.1
+    },
+    "source": "SEC STAFF REPORT (1982)",
+    "title": {
+     "text": "SILVER \u2014 FROM THE HIGH TO SILVER THURSDAY",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 6.1
+    },
+    "band_none": "the report page backs the episode's own typography as texture; no specific printed line of it is spoken in this shot"
+   },
+   "asset_id": "doc-silverthursday-079",
+   "asset": {
+    "file": "doc-silverthursday-079.png"
+   }
+  },
+  {
+   "shot_id": "E10_41",
+   "start": 391.46666666666664,
+   "end": 396.6333333333333,
+   "duration_s": 5.167,
+   "narration": {
+    "cue_id": "E10_062"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Now the ledger: who paid, who profited, and who bore the cost.",
+     "words": [
+      {
+       "text": "Now",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.137
+      },
+      {
+       "text": "ledger:",
+       "at": 0.297
+      },
+      {
+       "text": "who",
+       "at": 1.357
+      },
+      {
+       "text": "paid,",
+       "at": 1.477
+      },
+      {
+       "text": "who",
+       "at": 2.297
+      },
+      {
+       "text": "profited,",
+       "at": 2.477
+      },
+      {
+       "text": "and",
+       "at": 3.497
+      },
+      {
+       "text": "who",
+       "at": 3.757
+      },
+      {
+       "text": "bore",
+       "at": 3.877
+      },
+      {
+       "text": "the",
+       "at": 4.037
+      },
+      {
+       "text": "cost.",
+       "at": 4.177
+      }
+     ],
+     "zone": "center",
+     "out": 5.167
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-obligations-009",
+   "asset": {
+    "file": "doc-obligations-009.png"
+   },
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E10_42",
+   "start": 396.6333333333333,
+   "end": 407.6666666666667,
+   "duration_s": 11.033,
+   "narration": {
+    "cue_id": "E10_063"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "At the Thursday close of ten dollars and eighty cents, the one hundred and ninety-five million ounces that had been worth more than nine point eight billion dollars at fifty marked to about two point one billion.",
+     "words": [
+      {
+       "text": "At",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.05
+      },
+      {
+       "text": "Thursday",
+       "at": 0.21
+      },
+      {
+       "text": "close",
+       "at": 0.55
+      },
+      {
+       "text": "of",
+       "at": 0.89
+      },
+      {
+       "text": "ten",
+       "at": 1.66
+      },
+      {
+       "text": "dollars",
+       "at": 2.43
+      },
+      {
+       "text": "and",
+       "at": 2.43
+      },
+      {
+       "text": "eighty",
+       "at": 2.43
+      },
+      {
+       "text": "cents,",
+       "at": 2.43
+      },
+      {
+       "text": "the",
+       "at": 2.43
+      },
+      {
+       "text": "one",
+       "at": 2.55
+      },
+      {
+       "text": "hundred",
+       "at": 2.55
+      },
+      {
+       "text": "and",
+       "at": 3.25
+      },
+      {
+       "text": "ninety-five",
+       "at": 3.25
+      },
+      {
+       "text": "million",
+       "at": 3.25
+      },
+      {
+       "text": "ounces",
+       "at": 3.85
+      },
+      {
+       "text": "that",
+       "at": 4.17
+      },
+      {
+       "text": "had",
+       "at": 4.49
+      },
+      {
+       "text": "been",
+       "at": 4.65
+      },
+      {
+       "text": "worth",
+       "at": 4.79
+      },
+      {
+       "text": "more",
+       "at": 5.07
+      },
+      {
+       "text": "than",
+       "at": 5.29
+      },
+      {
+       "text": "nine",
+       "at": 5.72
+      },
+      {
+       "text": "point",
+       "at": 5.72
+      },
+      {
+       "text": "eight",
+       "at": 5.72
+      },
+      {
+       "text": "billion",
+       "at": 6.15
+      },
+      {
+       "text": "dollars",
+       "at": 6.45
+      },
+      {
+       "text": "at",
+       "at": 6.45
+      },
+      {
+       "text": "fifty",
+       "at": 7.03
+      },
+      {
+       "text": "marked",
+       "at": 7.55
+      },
+      {
+       "text": "to",
+       "at": 8.53
+      },
+      {
+       "text": "about",
+       "at": 8.81
+      },
+      {
+       "text": "two",
+       "at": 9.24
+      },
+      {
+       "text": "point",
+       "at": 9.24
+      },
+      {
+       "text": "one",
+       "at": 9.24
+      },
+      {
+       "text": "billion.",
+       "at": 9.67
+      }
+     ],
+     "zone": "center",
+     "out": 11.033
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-settlementchart-008",
+   "asset": {
+    "file": "doc-settlementchart-008.png"
+   },
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E10_43",
+   "start": 407.6666666666667,
+   "end": 418.9,
+   "duration_s": 11.233,
+   "narration": {
+    "cue_id": "E10_064"
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$1,750M",
+     "count": true,
+     "anchors": [
+      {
+       "at": 2.237,
+       "value": 0
+      },
+      {
+       "at": 3.557,
+       "value": 1750
+      }
+     ],
+     "out": 11.233
+    },
+    "label": {
+     "text": "IN OBLIGATIONS AGAINST THE POSITION",
+     "reveal": [
+      2.237,
+      2.9370000000000003
+     ],
+     "out": 11.233
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-balance-061",
+   "asset": {
+    "file": "doc-balance-061.png"
+   },
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E10_44",
+   "start": 418.9,
+   "end": 438.7,
+   "duration_s": 19.8,
+   "narration": {
+    "cue_ids": [
+     "E10_065",
+     "E10_066",
+     "E10_067"
+    ]
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$1,100M",
+     "count": true,
+     "anchors": [
+      {
+       "at": 3.449,
+       "value": 0
+      },
+      {
+       "at": 6.969,
+       "value": 1100
+      }
+     ],
+     "out": 19.8
+    },
+    "label": {
+     "text": "BORROWED BY PLACID OIL \u2014 FROM THIRTEEN BANKS",
+     "reveal": [
+      3.449,
+      4.149
+     ],
+     "out": 19.8
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-placid-054",
+   "asset": {
+    "file": "doc-placid-054.png"
+   },
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E10_45",
+   "start": 438.7,
+   "end": 447.3,
+   "duration_s": 8.6,
+   "narration": {
+    "cue_id": "E10_068"
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$702M",
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.0,
+       "value": 0
+      },
+      {
+       "at": 2.769,
+       "value": 702
+      }
+     ],
+     "out": 8.6
+    },
+    "label": {
+     "text": "OWED TO ENGELHARD \u2014 SETTLED WITHOUT CASH",
+     "reveal": [
+      0.0,
+      0.7
+     ],
+     "out": 8.6
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-prudhoe-1971",
+   "asset": {
+    "file": "photo-prudhoe-1971.jpg"
+   },
+   "credit": "Prudhoe Bay oil field, Alaska, 1971 \u00b7 U.S. Fish & Wildlife Service \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E10_46",
+   "start": 447.3,
+   "end": 451.6333333333333,
+   "duration_s": 4.333,
+   "narration": {
+    "cue_id": "E10_069"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "One warning about a number: this loan is not the record's other one point one billion \u2014",
+     "words": [
+      {
+       "text": "One",
+       "at": 0.0
+      },
+      {
+       "text": "warning",
+       "at": 0.009
+      },
+      {
+       "text": "about",
+       "at": 0.269
+      },
+      {
+       "text": "a",
+       "at": 0.449
+      },
+      {
+       "text": "number:",
+       "at": 0.609
+      },
+      {
+       "text": "this",
+       "at": 1.489
+      },
+      {
+       "text": "loan",
+       "at": 1.589
+      },
+      {
+       "text": "is",
+       "at": 1.829
+      },
+      {
+       "text": "not",
+       "at": 1.989
+      },
+      {
+       "text": "the",
+       "at": 2.169
+      },
+      {
+       "text": "record's",
+       "at": 2.389
+      },
+      {
+       "text": "other",
+       "at": 2.689
+      },
+      {
+       "text": "one",
+       "at": 3.149
+      },
+      {
+       "text": "point",
+       "at": 3.149
+      },
+      {
+       "text": "one",
+       "at": 3.149
+      },
+      {
+       "text": "billion",
+       "at": 3.269
+      },
+      {
+       "text": "\u2014",
+       "at": 3.269
+      }
+     ],
+     "zone": "center",
+     "out": 4.333
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-marginrelief-093",
+   "asset": {
+    "file": "doc-marginrelief-093.png"
+   },
+   "credit": "SEC Staff Report (1982) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E10_47",
+   "start": 451.6333333333333,
+   "end": 458.8,
+   "duration_s": 7.167,
+   "narration": {
+    "cue_id": "E10_069"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "the equity in the Hunts' accounts at the six firms at the end of 1979, against silver then valued at three point three five billion.",
+     "words": [
+      {
+       "text": "the",
+       "at": 0.016
+      },
+      {
+       "text": "equity",
+       "at": 0.396
+      },
+      {
+       "text": "in",
+       "at": 0.776
+      },
+      {
+       "text": "the",
+       "at": 0.976
+      },
+      {
+       "text": "Hunts'",
+       "at": 1.076
+      },
+      {
+       "text": "accounts",
+       "at": 1.236
+      },
+      {
+       "text": "at",
+       "at": 1.576
+      },
+      {
+       "text": "the",
+       "at": 1.796
+      },
+      {
+       "text": "six",
+       "at": 1.916
+      },
+      {
+       "text": "firms",
+       "at": 2.096
+      },
+      {
+       "text": "at",
+       "at": 2.436
+      },
+      {
+       "text": "the",
+       "at": 2.596
+      },
+      {
+       "text": "end",
+       "at": 2.676
+      },
+      {
+       "text": "of",
+       "at": 2.756
+      },
+      {
+       "text": "1979,",
+       "at": 2.876
+      },
+      {
+       "text": "against",
+       "at": 4.036
+      },
+      {
+       "text": "silver",
+       "at": 4.316
+      },
+      {
+       "text": "then",
+       "at": 4.616
+      },
+      {
+       "text": "valued",
+       "at": 4.636
+      },
+      {
+       "text": "at",
+       "at": 5.296
+      },
+      {
+       "text": "three",
+       "at": 5.766
+      },
+      {
+       "text": "point",
+       "at": 5.766
+      },
+      {
+       "text": "three",
+       "at": 5.766
+      },
+      {
+       "text": "five",
+       "at": 5.766
+      },
+      {
+       "text": "billion.",
+       "at": 6.236
+      }
+     ],
+     "zone": "center",
+     "out": 7.167
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-collateral-105",
+   "asset": {
+    "file": "doc-collateral-105.png"
+   },
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E10_48",
+   "start": 458.8,
+   "end": 463.1666666666667,
+   "duration_s": 4.367,
+   "narration": {
+    "cue_id": "E10_070"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The loan settled the account; the other figure measures the cushion beneath it.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.009
+      },
+      {
+       "text": "loan",
+       "at": 0.249
+      },
+      {
+       "text": "settled",
+       "at": 0.529
+      },
+      {
+       "text": "the",
+       "at": 0.809
+      },
+      {
+       "text": "account;",
+       "at": 0.969
+      },
+      {
+       "text": "the",
+       "at": 1.729
+      },
+      {
+       "text": "other",
+       "at": 1.869
+      },
+      {
+       "text": "figure",
+       "at": 2.049
+      },
+      {
+       "text": "measures",
+       "at": 2.309
+      },
+      {
+       "text": "the",
+       "at": 2.569
+      },
+      {
+       "text": "cushion",
+       "at": 2.749
+      },
+      {
+       "text": "beneath",
+       "at": 2.949
+      },
+      {
+       "text": "it.",
+       "at": 3.329
+      }
+     ],
+     "zone": "center",
+     "out": 4.367
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-wire-154",
+   "asset": {
+    "file": "doc-wire-154.png"
+   },
+   "credit": "SEC Staff Report (1982) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E10_49",
+   "start": 463.1666666666667,
+   "end": 468.76666666666665,
+   "duration_s": 5.6,
+   "narration": {
+    "cue_id": "E10_071"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Who profited: Minpeco, a Peruvian mineral marketing company, had sued the brothers over the corner.",
+     "words": [
+      {
+       "text": "Who",
+       "at": 0.003
+      },
+      {
+       "text": "profited:",
+       "at": 0.103
+      },
+      {
+       "text": "Minpeco,",
+       "at": 1.343
+      },
+      {
+       "text": "a",
+       "at": 2.063
+      },
+      {
+       "text": "Peruvian",
+       "at": 2.463
+      },
+      {
+       "text": "mineral",
+       "at": 2.843
+      },
+      {
+       "text": "marketing",
+       "at": 3.083
+      },
+      {
+       "text": "company,",
+       "at": 3.423
+      },
+      {
+       "text": "had",
+       "at": 3.903
+      },
+      {
+       "text": "sued",
+       "at": 4.023
+      },
+      {
+       "text": "the",
+       "at": 4.283
+      },
+      {
+       "text": "brothers",
+       "at": 4.423
+      },
+      {
+       "text": "over",
+       "at": 4.643
+      },
+      {
+       "text": "the",
+       "at": 4.923
+      },
+      {
+       "text": "corner.",
+       "at": 5.023
+      }
+     ],
+     "zone": "center",
+     "out": 5.6
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.55
+    }
+   },
+   "asset_id": "photo-peru-mine",
+   "asset": {
+    "file": "photo-peru-mine.jpg"
+   },
+   "credit": "Cerro de Pasco mine, Peru \u00b7 Wikimedia Commons (CC BY-SA 3.0)"
+  },
+  {
+   "shot_id": "E10_50",
+   "start": 468.76666666666665,
+   "end": 479.6333333333333,
+   "duration_s": 10.867,
+   "narration": {
+    "cue_id": "E10_072"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "In 1988 a federal jury found Bunker, Herbert and Lamar Hunt liable for conspiring to corner the market, and Minpeco's judgment was reported at one hundred and thirty-four million dollars.",
+     "words": [
+      {
+       "text": "In",
+       "at": 0.003
+      },
+      {
+       "text": "1988",
+       "at": 0.383
+      },
+      {
+       "text": "a",
+       "at": 1.203
+      },
+      {
+       "text": "federal",
+       "at": 1.543
+      },
+      {
+       "text": "jury",
+       "at": 1.763
+      },
+      {
+       "text": "found",
+       "at": 2.023
+      },
+      {
+       "text": "Bunker,",
+       "at": 2.283
+      },
+      {
+       "text": "Herbert",
+       "at": 2.883
+      },
+      {
+       "text": "and",
+       "at": 3.283
+      },
+      {
+       "text": "Lamar",
+       "at": 3.603
+      },
+      {
+       "text": "Hunt",
+       "at": 3.863
+      },
+      {
+       "text": "liable",
+       "at": 4.123
+      },
+      {
+       "text": "for",
+       "at": 4.443
+      },
+      {
+       "text": "conspiring",
+       "at": 4.703
+      },
+      {
+       "text": "to",
+       "at": 5.243
+      },
+      {
+       "text": "corner",
+       "at": 5.423
+      },
+      {
+       "text": "the",
+       "at": 5.763
+      },
+      {
+       "text": "market,",
+       "at": 5.863
+      },
+      {
+       "text": "and",
+       "at": 6.623
+      },
+      {
+       "text": "Minpeco's",
+       "at": 6.703
+      },
+      {
+       "text": "judgment",
+       "at": 7.103
+      },
+      {
+       "text": "was",
+       "at": 7.403
+      },
+      {
+       "text": "reported",
+       "at": 7.863
+      },
+      {
+       "text": "at",
+       "at": 8.203
+      },
+      {
+       "text": "one",
+       "at": 8.763
+      },
+      {
+       "text": "hundred",
+       "at": 8.763
+      },
+      {
+       "text": "and",
+       "at": 9.323
+      },
+      {
+       "text": "thirty-four",
+       "at": 9.323
+      },
+      {
+       "text": "million",
+       "at": 9.323
+      },
+      {
+       "text": "dollars.",
+       "at": 10.083
+      }
+     ],
+     "zone": "center",
+     "out": 10.867
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    }
+   },
+   "asset_id": "photo-courthouse",
+   "asset": {
+    "file": "photo-courthouse.jpg"
+   },
+   "credit": "Wikimedia Commons \u00b7 CC BY 2.0"
+  },
+  {
+   "shot_id": "E10_51",
+   "start": 479.6333333333333,
+   "end": 489.03333333333336,
+   "duration_s": 9.4,
+   "narration": {
+    "cue_ids": [
+     "E10_073",
+     "E10_074"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Two lines cannot be filled in: what the Hunts lost in total \u2014 the record does not settle it \u2014 and what the thirteen banks earned on their loan. Both are unknown.",
+     "words": [
+      {
+       "text": "Two",
+       "at": 0.016
+      },
+      {
+       "text": "lines",
+       "at": 0.196
+      },
+      {
+       "text": "cannot",
+       "at": 0.536
+      },
+      {
+       "text": "be",
+       "at": 0.776
+      },
+      {
+       "text": "filled",
+       "at": 0.956
+      },
+      {
+       "text": "in:",
+       "at": 1.136
+      },
+      {
+       "text": "what",
+       "at": 1.336
+      },
+      {
+       "text": "the",
+       "at": 2.036
+      },
+      {
+       "text": "Hunts",
+       "at": 2.196
+      },
+      {
+       "text": "lost",
+       "at": 2.356
+      },
+      {
+       "text": "in",
+       "at": 2.636
+      },
+      {
+       "text": "total",
+       "at": 2.796
+      },
+      {
+       "text": "\u2014",
+       "at": 2.796
+      },
+      {
+       "text": "the",
+       "at": 3.036
+      },
+      {
+       "text": "record",
+       "at": 3.736
+      },
+      {
+       "text": "does",
+       "at": 4.016
+      },
+      {
+       "text": "not",
+       "at": 4.196
+      },
+      {
+       "text": "settle",
+       "at": 4.336
+      },
+      {
+       "text": "it",
+       "at": 4.576
+      },
+      {
+       "text": "\u2014",
+       "at": 4.576
+      },
+      {
+       "text": "and",
+       "at": 5.336
+      },
+      {
+       "text": "what",
+       "at": 5.476
+      },
+      {
+       "text": "the",
+       "at": 5.596
+      },
+      {
+       "text": "thirteen",
+       "at": 5.716
+      },
+      {
+       "text": "banks",
+       "at": 6.076
+      },
+      {
+       "text": "earned",
+       "at": 6.356
+      },
+      {
+       "text": "on",
+       "at": 6.676
+      },
+      {
+       "text": "their",
+       "at": 6.816
+      },
+      {
+       "text": "loan.",
+       "at": 6.956
+      },
+      {
+       "text": "Both",
+       "at": 7.956
+      },
+      {
+       "text": "are",
+       "at": 8.076
+      },
+      {
+       "text": "unknown.",
+       "at": 8.236
+      }
+     ],
+     "zone": "center",
+     "out": 9.4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.3
+    }
+   },
+   "asset_id": "photo-eccles",
+   "asset": {
+    "file": "photo-eccles.jpg"
+   },
+   "credit": "Library of Congress \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E10_52",
+   "start": 489.03333333333336,
+   "end": 492.26666666666665,
+   "duration_s": 3.233,
+   "narration": {
+    "cue_id": "E10_075"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Who walked away clean: no one was charged with a crime.",
+     "words": [
+      {
+       "text": "Who",
+       "at": 0.002
+      },
+      {
+       "text": "walked",
+       "at": 0.081
+      },
+      {
+       "text": "away",
+       "at": 0.301
+      },
+      {
+       "text": "clean:",
+       "at": 0.501
+      },
+      {
+       "text": "no",
+       "at": 1.641
+      },
+      {
+       "text": "one",
+       "at": 1.901
+      },
+      {
+       "text": "was",
+       "at": 2.021
+      },
+      {
+       "text": "charged",
+       "at": 2.201
+      },
+      {
+       "text": "with",
+       "at": 2.381
+      },
+      {
+       "text": "a",
+       "at": 2.541
+      },
+      {
+       "text": "crime.",
+       "at": 2.621
+      }
+     ],
+     "zone": "center",
+     "out": 3.233
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-london-092",
+   "asset": {
+    "file": "doc-london-092.png"
+   },
+   "credit": "SEC Staff Report (1982) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E10_53",
+   "start": 492.26666666666665,
+   "end": 505.8,
+   "duration_s": 13.533,
+   "narration": {
+    "cue_ids": [
+     "E10_076",
+     "E10_077"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "caption": {
+     "text": "SEC STAFF REPORT \u00b7 THE BANKING PROBLEM",
+     "reveal": [
+      9.783,
+      10.583
+     ],
+     "out": 13.533
+    },
+    "focus": {
+     "x0": 0.1,
+     "y0": 0.1,
+     "x1": 0.9,
+     "y1": 0.9
+    },
+    "docAspect": 0.7558,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-placidwire-097",
+   "asset": {
+    "file": "doc-placidwire-097.png"
+   },
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E10_54",
+   "start": 505.8,
+   "end": 515.7,
+   "duration_s": 9.9,
+   "narration": {
+    "cue_id": "E10_078"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The SEC staff closed their report recommending new rules so no position could gather in the dark again; Comex adopted the margin-accounting change they proposed.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.015
+      },
+      {
+       "text": "SEC",
+       "at": 0.175
+      },
+      {
+       "text": "staff",
+       "at": 0.635
+      },
+      {
+       "text": "closed",
+       "at": 0.855
+      },
+      {
+       "text": "their",
+       "at": 1.495
+      },
+      {
+       "text": "report",
+       "at": 1.655
+      },
+      {
+       "text": "recommending",
+       "at": 2.095
+      },
+      {
+       "text": "new",
+       "at": 2.655
+      },
+      {
+       "text": "rules",
+       "at": 2.995
+      },
+      {
+       "text": "so",
+       "at": 3.435
+      },
+      {
+       "text": "no",
+       "at": 3.635
+      },
+      {
+       "text": "position",
+       "at": 3.935
+      },
+      {
+       "text": "could",
+       "at": 4.395
+      },
+      {
+       "text": "gather",
+       "at": 4.555
+      },
+      {
+       "text": "in",
+       "at": 4.855
+      },
+      {
+       "text": "the",
+       "at": 4.995
+      },
+      {
+       "text": "dark",
+       "at": 5.115
+      },
+      {
+       "text": "again;",
+       "at": 5.295
+      },
+      {
+       "text": "Comex",
+       "at": 6.315
+      },
+      {
+       "text": "adopted",
+       "at": 6.635
+      },
+      {
+       "text": "the",
+       "at": 7.055
+      },
+      {
+       "text": "margin-accounting",
+       "at": 7.235
+      },
+      {
+       "text": "change",
+       "at": 7.895
+      },
+      {
+       "text": "they",
+       "at": 8.275
+      },
+      {
+       "text": "proposed.",
+       "at": 8.395
+      }
+     ],
+     "zone": "center",
+     "out": 9.9
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-recommend-027",
+   "asset": {
+    "file": "doc-recommend-027.png"
+   },
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E10_55",
+   "start": 515.7,
+   "end": 519.0666666666667,
+   "duration_s": 3.367,
+   "narration": {
+    "cue_id": "E10_079"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "But the deeper failure was not in the margin rules.",
+     "words": [
+      {
+       "text": "But",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.095
+      },
+      {
+       "text": "deeper",
+       "at": 0.215
+      },
+      {
+       "text": "failure",
+       "at": 0.515
+      },
+      {
+       "text": "was",
+       "at": 0.935
+      },
+      {
+       "text": "not",
+       "at": 1.435
+      },
+      {
+       "text": "in",
+       "at": 1.735
+      },
+      {
+       "text": "the",
+       "at": 1.955
+      },
+      {
+       "text": "margin",
+       "at": 2.055
+      },
+      {
+       "text": "rules.",
+       "at": 2.355
+      }
+     ],
+     "zone": "center",
+     "out": 3.367
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-arnold-145",
+   "asset": {
+    "file": "doc-arnold-145.png"
+   },
+   "credit": "SEC Staff Report (1982) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E10_56",
+   "start": 519.0666666666667,
+   "end": 528.9,
+   "duration_s": 9.833,
+   "narration": {
+    "cue_id": "E10_080"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "A position large enough to frighten the government had been built in the open market by a single family, and no broker who carried it had ever seen the whole of it.",
+     "words": [
+      {
+       "text": "A",
+       "at": 0.0
+      },
+      {
+       "text": "position",
+       "at": 0.068
+      },
+      {
+       "text": "large",
+       "at": 0.408
+      },
+      {
+       "text": "enough",
+       "at": 0.708
+      },
+      {
+       "text": "to",
+       "at": 0.968
+      },
+      {
+       "text": "frighten",
+       "at": 1.168
+      },
+      {
+       "text": "the",
+       "at": 1.508
+      },
+      {
+       "text": "government",
+       "at": 1.628
+      },
+      {
+       "text": "had",
+       "at": 1.948
+      },
+      {
+       "text": "been",
+       "at": 2.308
+      },
+      {
+       "text": "built",
+       "at": 2.408
+      },
+      {
+       "text": "in",
+       "at": 2.708
+      },
+      {
+       "text": "the",
+       "at": 2.868
+      },
+      {
+       "text": "open",
+       "at": 2.988
+      },
+      {
+       "text": "market",
+       "at": 3.288
+      },
+      {
+       "text": "by",
+       "at": 3.708
+      },
+      {
+       "text": "a",
+       "at": 4.108
+      },
+      {
+       "text": "single",
+       "at": 4.228
+      },
+      {
+       "text": "family,",
+       "at": 4.708
+      },
+      {
+       "text": "and",
+       "at": 5.928
+      },
+      {
+       "text": "no",
+       "at": 6.068
+      },
+      {
+       "text": "broker",
+       "at": 6.268
+      },
+      {
+       "text": "who",
+       "at": 6.588
+      },
+      {
+       "text": "carried",
+       "at": 6.768
+      },
+      {
+       "text": "it",
+       "at": 7.108
+      },
+      {
+       "text": "had",
+       "at": 7.348
+      },
+      {
+       "text": "ever",
+       "at": 7.628
+      },
+      {
+       "text": "seen",
+       "at": 7.948
+      },
+      {
+       "text": "the",
+       "at": 8.248
+      },
+      {
+       "text": "whole",
+       "at": 8.428
+      },
+      {
+       "text": "of",
+       "at": 8.608
+      },
+      {
+       "text": "it.",
+       "at": 8.828
+      }
+     ],
+     "zone": "center",
+     "out": 9.833
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-bache-129",
+   "asset": {
+    "file": "doc-bache-129.png"
+   },
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E10_57",
+   "start": 528.9,
+   "end": 538.2333333333333,
+   "duration_s": 9.333,
+   "narration": {
+    "cue_ids": [
+     "E10_081",
+     "E10_082",
+     "E10_083"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The only public word spoken while it slid was a reassurance about capital requirements. Merrill Lynch kept its commissions. The metal went back to being metal.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.015
+      },
+      {
+       "text": "only",
+       "at": 0.095
+      },
+      {
+       "text": "public",
+       "at": 0.375
+      },
+      {
+       "text": "word",
+       "at": 0.775
+      },
+      {
+       "text": "spoken",
+       "at": 0.995
+      },
+      {
+       "text": "while",
+       "at": 1.455
+      },
+      {
+       "text": "it",
+       "at": 1.735
+      },
+      {
+       "text": "slid",
+       "at": 1.855
+      },
+      {
+       "text": "was",
+       "at": 2.235
+      },
+      {
+       "text": "a",
+       "at": 2.655
+      },
+      {
+       "text": "reassurance",
+       "at": 2.815
+      },
+      {
+       "text": "about",
+       "at": 3.355
+      },
+      {
+       "text": "capital",
+       "at": 3.695
+      },
+      {
+       "text": "requirements.",
+       "at": 4.075
+      },
+      {
+       "text": "Merrill",
+       "at": 5.555
+      },
+      {
+       "text": "Lynch",
+       "at": 5.775
+      },
+      {
+       "text": "kept",
+       "at": 5.975
+      },
+      {
+       "text": "its",
+       "at": 6.215
+      },
+      {
+       "text": "commissions.",
+       "at": 6.395
+      },
+      {
+       "text": "The",
+       "at": 7.335
+      },
+      {
+       "text": "metal",
+       "at": 7.415
+      },
+      {
+       "text": "went",
+       "at": 7.615
+      },
+      {
+       "text": "back",
+       "at": 7.835
+      },
+      {
+       "text": "to",
+       "at": 8.095
+      },
+      {
+       "text": "being",
+       "at": 8.235
+      },
+      {
+       "text": "metal.",
+       "at": 8.395
+      }
+     ],
+     "zone": "center",
+     "out": 9.333
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-credit-016",
+   "asset": {
+    "file": "doc-credit-016.png"
+   },
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E10_58",
+   "start": 538.2333333333333,
+   "end": 543.7,
+   "duration_s": 5.467,
+   "narration": {
+    "cue_id": "E10_084"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "caption": {
+     "text": "SEC STAFF REPORT \u00b7 OCTOBER 1982",
+     "reveal": [
+      2.117,
+      2.917
+     ],
+     "out": 5.467
+    },
+    "focus": {
+     "x0": 0.1,
+     "y0": 0.1,
+     "x1": 0.9,
+     "y1": 0.9
+    },
+    "docAspect": 0.7578,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-title-002",
+   "asset": {
+    "file": "doc-title-002.png"
+   },
+   "credit": "SEC Staff Report, 'The Silver Crisis of 1980' (1982) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E10_59",
+   "start": 543.7,
+   "end": 550.7,
+   "duration_s": 7.0,
+   "narration": {
+    "cue_id": "E10_085"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "For six days, it appeared that one family's default might seriously disrupt the financial system of the United States.",
+     "words": [
+      {
+       "text": "For",
+       "at": 0.0
+      },
+      {
+       "text": "six",
+       "at": 0.075
+      },
+      {
+       "text": "days,",
+       "at": 0.415
+      },
+      {
+       "text": "it",
+       "at": 0.855
+      },
+      {
+       "text": "appeared",
+       "at": 1.215
+      },
+      {
+       "text": "that",
+       "at": 1.535
+      },
+      {
+       "text": "one",
+       "at": 1.775
+      },
+      {
+       "text": "family's",
+       "at": 2.075
+      },
+      {
+       "text": "default",
+       "at": 2.575
+      },
+      {
+       "text": "might",
+       "at": 2.815
+      },
+      {
+       "text": "seriously",
+       "at": 3.335
+      },
+      {
+       "text": "disrupt",
+       "at": 3.935
+      },
+      {
+       "text": "the",
+       "at": 4.475
+      },
+      {
+       "text": "financial",
+       "at": 4.595
+      },
+      {
+       "text": "system",
+       "at": 5.015
+      },
+      {
+       "text": "of",
+       "at": 5.375
+      },
+      {
+       "text": "the",
+       "at": 5.515
+      },
+      {
+       "text": "United",
+       "at": 5.595
+      },
+      {
+       "text": "States.",
+       "at": 5.855
+      }
+     ],
+     "zone": "center",
+     "out": 7.0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-morgan-reverse",
+   "asset": {
+    "file": "photo-morgan-reverse.jpg"
+   },
+   "credit": "Wikimedia Commons \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E10_60",
+   "start": 550.7,
+   "end": 557.4333333333333,
+   "duration_s": 6.733,
+   "narration": {
+    "cue_ids": [
+     "E10_086",
+     "E10_087"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "It did not. The default was refinanced in private, by thirteen banks, against the family's oil.",
+     "words": [
+      {
+       "text": "It",
+       "at": 0.015
+      },
+      {
+       "text": "did",
+       "at": 0.155
+      },
+      {
+       "text": "not.",
+       "at": 0.335
+      },
+      {
+       "text": "The",
+       "at": 1.355
+      },
+      {
+       "text": "default",
+       "at": 1.435
+      },
+      {
+       "text": "was",
+       "at": 1.755
+      },
+      {
+       "text": "refinanced",
+       "at": 2.135
+      },
+      {
+       "text": "in",
+       "at": 2.775
+      },
+      {
+       "text": "private,",
+       "at": 2.955
+      },
+      {
+       "text": "by",
+       "at": 3.395
+      },
+      {
+       "text": "thirteen",
+       "at": 3.795
+      },
+      {
+       "text": "banks,",
+       "at": 4.315
+      },
+      {
+       "text": "against",
+       "at": 4.775
+      },
+      {
+       "text": "the",
+       "at": 5.295
+      },
+      {
+       "text": "family's",
+       "at": 5.495
+      },
+      {
+       "text": "oil.",
+       "at": 6.055
+      }
+     ],
+     "zone": "center",
+     "out": 6.733
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-cbot-1885",
+   "asset": {
+    "file": "photo-cbot-1885.jpg"
+   },
+   "credit": "Wikimedia Commons \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E10_61",
+   "start": 557.4333333333333,
+   "end": 562.4333333333333,
+   "duration_s": 5.0,
+   "narration": {
+    "cue_ids": []
+   },
+   "template": "EndCard",
+   "props": {
+    "card": {
+     "kicker": "NEXT",
+     "title": "THE LOAN THAT SAVED THE GOLD",
+     "subline": "February 1895: a syndicate, a president, and an empty Treasury.",
+     "reveal": [
+      0.05,
+      0.16
+     ],
+     "out": 5.0
+    }
+   }
+  }
+ ]
+}
