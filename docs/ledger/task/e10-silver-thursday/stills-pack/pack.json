@@ -1,0 +1,770 @@
+{
+ "tool": "build_stills_pack.py",
+ "inputs": {
+  "manifest_sha256": "9ea69521c7baa2bf029682cbac631ae2f632ad61c5c01c6f472d93b49bc8a5e6",
+  "shotlist_sha256": "9a817aebbd02a965d2a6fd003282313e267458e7d8c1e85e5754893ad8adf3cc"
+ },
+ "shots": 61,
+ "shots_detail": [
+  {
+   "shot_id": "E10_01",
+   "template": "DocPage",
+   "span": "0.0s\u20139.0s",
+   "says": "In October 1982, the staff of the Securities and Exchange Commission published its report on the silver crisis, and opened with the fear itself: \"For six days late in March 1980 it appeared to government officials, Wall Street and the public at large that a default by a single family on its obligations in the plummeting silver market might seriously disrupt the U.S. financial system.\"",
+   "stills": [
+    "E10_01__start.png",
+    "E10_01__mid.png",
+    "E10_01__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_02",
+   "template": "QuoteCard",
+   "span": "9.0s\u201324.5s",
+   "says": "In October 1982, the staff of the Securities and Exchange Commission published its report on the silver crisis, and opened with the fear itself: \"For six days late in March 1980 it appeared to government officials, Wall Street and the public at large that a default by a single family on its obligations in the plummeting silver market might seriously disrupt the U.S. financial system.\"",
+   "stills": [
+    "E10_02__start.png",
+    "E10_02__mid.png",
+    "E10_02__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_03",
+   "template": "KineticStatement",
+   "span": "24.5s\u201334.9s",
+   "says": "One family. Not a bank, not a fund: two brothers from Texas, and their silver. This is the story of those six days, and of the account settled when they ended.",
+   "stills": [
+    "E10_03__start.png",
+    "E10_03__mid.png",
+    "E10_03__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_04",
+   "template": "KineticStatement",
+   "span": "34.9s\u201342.0s",
+   "says": "So here is the question this story has to answer. How did two brothers come to hold more silver than the market could absorb?",
+   "stills": [
+    "E10_04__start.png",
+    "E10_04__mid.png",
+    "E10_04__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_05",
+   "template": "KineticStatement",
+   "span": "42.0s\u201347.8s",
+   "says": "When the price broke, who was actually exposed: the men who owed, or the firms that had carried them?",
+   "stills": [
+    "E10_05__start.png",
+    "E10_05__mid.png",
+    "E10_05__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_06",
+   "template": "KineticStatement",
+   "span": "47.8s\u201352.5s",
+   "says": "Who got paid when it ended, who profited, and who was left holding the cost?",
+   "stills": [
+    "E10_06__start.png",
+    "E10_06__mid.png",
+    "E10_06__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_07",
+   "template": "MapShot",
+   "span": "52.5s\u201360.3s",
+   "says": "To answer, we follow the silver: where it gathered, what it was worth on paper, and what it fetched when the bill came due.",
+   "stills": [
+    "E10_07__start.png",
+    "E10_07__mid.png",
+    "E10_07__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_08",
+   "template": "DocPage",
+   "span": "60.3s\u201379.1s",
+   "says": "Start with the instrument. A silver futures contract is a promise about five thousand ounces of silver, at a price agreed today, for delivery on a set date. The contract is settled in cash, every day: if the price rises, the winner is wired his gains that day; if it falls, the loser wires the same amount back, that day.",
+   "stills": [
+    "E10_08__start.png",
+    "E10_08__mid.png",
+    "E10_08__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_09",
+   "template": "KineticStatement",
+   "span": "79.1s\u201388.5s",
+   "says": "To open the position you post margin: a deposit worth a fraction of the contract's value. Margin is what makes the machine powerful, and what makes it dangerous.",
+   "stills": [
+    "E10_09__start.png",
+    "E10_09__mid.png",
+    "E10_09__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_10",
+   "template": "NumberCard",
+   "span": "88.5s\u201394.4s",
+   "says": "With a small deposit you control five thousand ounces. While the price rises, the daily wires pay you.",
+   "stills": [
+    "E10_10__start.png",
+    "E10_10__mid.png",
+    "E10_10__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_11",
+   "template": "KineticStatement",
+   "span": "94.4s\u2013100.3s",
+   "says": "While it falls, the wires run the other way, in cash, every day, with no appeal.",
+   "stills": [
+    "E10_11__start.png",
+    "E10_11__mid.png",
+    "E10_11__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_12",
+   "template": "DocPage",
+   "span": "100.3s\u2013109.3s",
+   "says": "And one more rule matters. Your broker sees your account, and only your account. Adding up one family's holdings across every firm in the country is nobody's job.",
+   "stills": [
+    "E10_12__start.png",
+    "E10_12__mid.png",
+    "E10_12__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_13",
+   "template": "KineticStatement",
+   "span": "109.3s\u2013122.4s",
+   "says": "Follow one ounce of silver. The brothers started early: in late 1973, Nelson Bunker Hunt made his first major purchase, an estimated twenty million ounces, at between two dollars eighty and three dollars ten an ounce.",
+   "stills": [
+    "E10_13__start.png",
+    "E10_13__mid.png",
+    "E10_13__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_14",
+   "template": "DocPage",
+   "span": "122.4s\u2013138.9s",
+   "says": "Through the decade they kept buying. In July 1979 they widened the machine: a Bermuda company formed with two Saudi investors, the International Metals Investment Company, its voting rights split evenly between the Hunts and their partners, planning on the order of ten thousand futures contracts through Merrill Lynch alone.",
+   "stills": [
+    "E10_14__start.png",
+    "E10_14__mid.png",
+    "E10_14__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_15",
+   "template": "DocPage",
+   "span": "138.9s\u2013153.3s",
+   "says": "Now count what the machine held. On July 31, 1979, the combined position stood at about one hundred and twenty-three million ounces. By January 1, 1980, it was one hundred and ninety-five million ounces: bullion and futures.",
+   "stills": [
+    "E10_15__start.png",
+    "E10_15__mid.png",
+    "E10_15__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_16",
+   "template": "AreaCompare",
+   "span": "153.3s\u2013159.9s",
+   "says": "Set that against the country: all the silver reported in the United States came to about three hundred and forty million ounces.",
+   "stills": [
+    "E10_16__start.png",
+    "E10_16__mid.png",
+    "E10_16__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_17",
+   "template": "KineticStatement",
+   "span": "159.9s\u2013163.0s",
+   "says": "Two brothers and their partners controlled more than half of it.",
+   "stills": [
+    "E10_17__start.png",
+    "E10_17__mid.png",
+    "E10_17__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_18",
+   "template": "LineChart",
+   "span": "163.0s\u2013168.7s",
+   "says": "The price followed the buying, climbing across the same months from about nine dollars an ounce to about thirty-five.",
+   "stills": [
+    "E10_18__start.png",
+    "E10_18__mid.png",
+    "E10_18__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_19",
+   "template": "NumberCard",
+   "span": "168.7s\u2013176.4s",
+   "says": "On paper, the position was worth about six point six billion dollars at the end of 1979, and more than nine point eight billion at the January top.",
+   "stills": [
+    "E10_19__start.png",
+    "E10_19__mid.png",
+    "E10_19__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_20",
+   "template": "KineticStatement",
+   "span": "176.4s\u2013180.5s",
+   "says": "But paper is not the machine's fuel; cash is.",
+   "stills": [
+    "E10_20__start.png",
+    "E10_20__mid.png",
+    "E10_20__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_21",
+   "template": "NumberCard",
+   "span": "180.5s\u2013187.6s",
+   "says": "Of the position, nineteen thousand three hundred and fifty futures contracts sat on the exchanges, about ninety-six point eight million ounces.",
+   "stills": [
+    "E10_21__start.png",
+    "E10_21__mid.png",
+    "E10_21__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_22",
+   "template": "KineticStatement",
+   "span": "187.6s\u2013195.5s",
+   "says": "For every dollar the price moved, roughly ninety-six point eight million dollars of cash changed hands that day: up to the Hunts, down out of them.",
+   "stills": [
+    "E10_22__start.png",
+    "E10_22__mid.png",
+    "E10_22__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_23",
+   "template": "DocPage",
+   "span": "195.5s\u2013201.0s",
+   "says": "The accounts sat at six registered broker-dealers, among them Bache, Merrill Lynch and E.F. Hutton.",
+   "stills": [
+    "E10_23__start.png",
+    "E10_23__mid.png",
+    "E10_23__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_24",
+   "template": "KineticStatement",
+   "span": "201.0s\u2013212.0s",
+   "says": "The firms were not bystanders: Merrill Lynch alone took in about seven hundred and twenty-one thousand dollars of commissions from the Hunts in 1979, and more than a hundred and forty-two thousand in January 1980.",
+   "stills": [
+    "E10_24__start.png",
+    "E10_24__mid.png",
+    "E10_24__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_25",
+   "template": "DocPage",
+   "span": "212.0s\u2013236.6s",
+   "says": "The warnings existed. They were written down, and filed away. Inside Merrill Lynch, a credit official named Michael Lurie warned the firm's executive committee in writing: given the size of the combined positions, a joint default could leave Merrill unable to liquidate the contracts or hedge them, in markets experiencing \"violent and dramatic price movements\". The relationship was renewed anyway.",
+   "stills": [
+    "E10_25__start.png",
+    "E10_25__mid.png",
+    "E10_25__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_26",
+   "template": "DocPage",
+   "span": "236.6s\u2013248.5s",
+   "says": "Outside the firms there was nothing to see: before March 27, 1980, the position's size had never been publicly disclosed \u2014 not by the brothers, not by the brokers, not by the exchanges.",
+   "stills": [
+    "E10_26__start.png",
+    "E10_26__mid.png",
+    "E10_26__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_27",
+   "template": "QuoteCard",
+   "span": "248.5s\u2013263.0s",
+   "says": "What the public got instead was reassurance. Bache, the firm carrying some of the largest Hunt accounts, issued a public statement: \"At no time did Bache fail to meet all capital requirements of the New York Stock Exchange or the Securities and Exchange Commission.\"",
+   "stills": [
+    "E10_27__start.png",
+    "E10_27__mid.png",
+    "E10_27__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_28",
+   "template": "KineticStatement",
+   "span": "263.0s\u2013272.1s",
+   "says": "Every word concerned Bache's capital. As the SEC staff later noted, it said nothing about how precarious Bache's own situation had become.",
+   "stills": [
+    "E10_28__start.png",
+    "E10_28__mid.png",
+    "E10_28__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_29",
+   "template": "DocPage",
+   "span": "272.1s\u2013302.4s",
+   "says": "The break came in stages, and then all at once. On January 7, 1980, the Comex board imposed position limits aimed at accounts of the Hunts' size. The price climbed anyway, to a high of fifty dollars an ounce on January 17. Four days later, on January 21, Comex changed the game: silver futures could now be traded for liquidation only. The Hunts could sell, or hold and pay \u2014 nothing more. The next morning, the Chicago Board of Trade followed.",
+   "stills": [
+    "E10_29__start.png",
+    "E10_29__mid.png",
+    "E10_29__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_30",
+   "template": "KineticStatement",
+   "span": "302.4s\u2013310.3s",
+   "says": "On February 4, Comex doubled the margin on positions of their size, from thirty thousand to sixty thousand dollars a contract.",
+   "stills": [
+    "E10_30__start.png",
+    "E10_30__mid.png",
+    "E10_30__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_31",
+   "template": "KineticStatement",
+   "span": "310.3s\u2013316.1s",
+   "says": "On March 10, Merrill Lynch called their Bermuda company for forty-four point six million dollars.",
+   "stills": [
+    "E10_31__start.png",
+    "E10_31__mid.png",
+    "E10_31__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_32",
+   "template": "KineticStatement",
+   "span": "316.1s\u2013323.3s",
+   "says": "Three days later the company answered that, because of \"administrative problems,\" it could not meet the call within twenty-four hours.",
+   "stills": [
+    "E10_32__start.png",
+    "E10_32__mid.png",
+    "E10_32__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_33",
+   "template": "PhotoCard",
+   "span": "323.3s\u2013330.3s",
+   "says": "On March 14, E.F. Hutton renewed a credit line canceled two months earlier and lent the brothers another hundred million dollars.",
+   "stills": [
+    "E10_33__start.png",
+    "E10_33__mid.png",
+    "E10_33__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_34",
+   "template": "KineticStatement",
+   "span": "330.3s\u2013341.4s",
+   "says": "It bought days, nothing more: by that Friday, the Hunts' contracts at Bache alone showed unrealized losses of four hundred and twenty-nine million dollars.",
+   "stills": [
+    "E10_34__start.png",
+    "E10_34__mid.png",
+    "E10_34__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_35",
+   "template": "NumberCard",
+   "span": "341.4s\u2013349.9s",
+   "says": "On March 17, Bache issued forty-four million dollars in house margin calls; the Hunts did not meet them, and Bache did not liquidate.",
+   "stills": [
+    "E10_35__start.png",
+    "E10_35__mid.png",
+    "E10_35__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_36",
+   "template": "QuoteCard",
+   "span": "349.9s\u2013359.8s",
+   "says": "What the brothers offered instead was metal: \"The Hunts told Bache Group representatives they had nine million ounces of unencumbered bullion stored in London and offered three million ounces to Bache Group in lieu of margin, which Bache Group accepted.\"",
+   "stills": [
+    "E10_36__start.png",
+    "E10_36__mid.png",
+    "E10_36__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_37",
+   "template": "DocPage",
+   "span": "359.8s\u2013366.1s",
+   "says": "What the brothers offered instead was metal: \"The Hunts told Bache Group representatives they had nine million ounces of unencumbered bullion stored in London and offered three million ounces to Bache Group in lieu of margin, which Bache Group accepted.\"",
+   "stills": [
+    "E10_37__start.png",
+    "E10_37__mid.png",
+    "E10_37__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_38",
+   "template": "KineticStatement",
+   "span": "366.1s\u2013377.6s",
+   "says": "On March 26, Tiffany and Company ran a full-page New York Times advertisement, headed \"Unconscionable\", condemning the hoarding's effect on businesses and consumers that used silver.",
+   "stills": [
+    "E10_38__start.png",
+    "E10_38__mid.png",
+    "E10_38__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_39",
+   "template": "KineticStatement",
+   "span": "377.6s\u2013385.4s",
+   "says": "That night, at the Drake Hotel, Herbert Hunt told Merrill, Bache and ACLI the Hunts had no more cash or collateral to post.",
+   "stills": [
+    "E10_39__start.png",
+    "E10_39__mid.png",
+    "E10_39__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_40",
+   "template": "LineChart",
+   "span": "385.4s\u2013391.5s",
+   "says": "The next day, Thursday, March 27, silver fell another five dollars and closed at ten dollars and eighty cents.",
+   "stills": [
+    "E10_40__start.png",
+    "E10_40__mid.png",
+    "E10_40__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_41",
+   "template": "KineticStatement",
+   "span": "391.5s\u2013396.6s",
+   "says": "Now the ledger: who paid, who profited, and who bore the cost.",
+   "stills": [
+    "E10_41__start.png",
+    "E10_41__mid.png",
+    "E10_41__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_42",
+   "template": "KineticStatement",
+   "span": "396.6s\u2013407.7s",
+   "says": "At the Thursday close of ten dollars and eighty cents, the one hundred and ninety-five million ounces that had been worth more than nine point eight billion dollars at fifty marked to about two point one billion.",
+   "stills": [
+    "E10_42__start.png",
+    "E10_42__mid.png",
+    "E10_42__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_43",
+   "template": "NumberCard",
+   "span": "407.7s\u2013418.9s",
+   "says": "Against it stood obligations of about one point seven five billion dollars, not counting the margin calls \u2014 four hundred and thirty-two million dollars of it owed to Engelhard, on twenty-eight point five million ounces.",
+   "stills": [
+    "E10_43__start.png",
+    "E10_43__mid.png",
+    "E10_43__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_44",
+   "template": "NumberCard",
+   "span": "418.9s\u2013438.7s",
+   "says": "Who paid: the Hunts paid, in assets. The family refinanced through Placid Oil: one point one billion dollars from thirteen banks, secured by oil and gas properties, refineries and pipelines, and guaranteed by the brothers personally. Who was made whole: the brokers, repaid out of the refinancing.",
+   "stills": [
+    "E10_44__start.png",
+    "E10_44__mid.png",
+    "E10_44__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_45",
+   "template": "NumberCard",
+   "span": "438.7s\u2013447.3s",
+   "says": "Engelhard was paid differently: its seven hundred and two million dollar claim was settled with petroleum licenses in the Beaufort Sea, and it kept its pledged silver.",
+   "stills": [
+    "E10_45__start.png",
+    "E10_45__mid.png",
+    "E10_45__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_46",
+   "template": "KineticStatement",
+   "span": "447.3s\u2013451.6s",
+   "says": "One warning about a number: this loan is not the record's other one point one billion \u2014 the equity in the Hunts' accounts at the six firms at the end of 1979, against silver then valued at three point three five billion.",
+   "stills": [
+    "E10_46__start.png",
+    "E10_46__mid.png",
+    "E10_46__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_47",
+   "template": "KineticStatement",
+   "span": "451.6s\u2013458.8s",
+   "says": "One warning about a number: this loan is not the record's other one point one billion \u2014 the equity in the Hunts' accounts at the six firms at the end of 1979, against silver then valued at three point three five billion.",
+   "stills": [
+    "E10_47__start.png",
+    "E10_47__mid.png",
+    "E10_47__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_48",
+   "template": "KineticStatement",
+   "span": "458.8s\u2013463.2s",
+   "says": "The loan settled the account; the other figure measures the cushion beneath it.",
+   "stills": [
+    "E10_48__start.png",
+    "E10_48__mid.png",
+    "E10_48__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_49",
+   "template": "KineticStatement",
+   "span": "463.2s\u2013468.8s",
+   "says": "Who profited: Minpeco, a Peruvian mineral marketing company, had sued the brothers over the corner.",
+   "stills": [
+    "E10_49__start.png",
+    "E10_49__mid.png",
+    "E10_49__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_50",
+   "template": "KineticStatement",
+   "span": "468.8s\u2013479.6s",
+   "says": "In 1988 a federal jury found Bunker, Herbert and Lamar Hunt liable for conspiring to corner the market, and Minpeco's judgment was reported at one hundred and thirty-four million dollars.",
+   "stills": [
+    "E10_50__start.png",
+    "E10_50__mid.png",
+    "E10_50__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_51",
+   "template": "KineticStatement",
+   "span": "479.6s\u2013489.0s",
+   "says": "Two lines cannot be filled in: what the Hunts lost in total \u2014 the record does not settle it \u2014 and what the thirteen banks earned on their loan. Both are unknown.",
+   "stills": [
+    "E10_51__start.png",
+    "E10_51__mid.png",
+    "E10_51__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_52",
+   "template": "KineticStatement",
+   "span": "489.0s\u2013492.3s",
+   "says": "Who walked away clean: no one was charged with a crime.",
+   "stills": [
+    "E10_52__start.png",
+    "E10_52__mid.png",
+    "E10_52__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_53",
+   "template": "DocPage",
+   "span": "492.3s\u2013505.8s",
+   "says": "The reckoning was civil and regulatory: bankruptcy filings in September 1988, then, in December 1989, a settlement with the Commodity Futures Trading Commission: ten million dollars each in fines, and a trading ban. What changed?",
+   "stills": [
+    "E10_53__start.png",
+    "E10_53__mid.png",
+    "E10_53__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_54",
+   "template": "KineticStatement",
+   "span": "505.8s\u2013515.7s",
+   "says": "The SEC staff closed their report recommending new rules so no position could gather in the dark again; Comex adopted the margin-accounting change they proposed.",
+   "stills": [
+    "E10_54__start.png",
+    "E10_54__mid.png",
+    "E10_54__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_55",
+   "template": "KineticStatement",
+   "span": "515.7s\u2013519.1s",
+   "says": "But the deeper failure was not in the margin rules.",
+   "stills": [
+    "E10_55__start.png",
+    "E10_55__mid.png",
+    "E10_55__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_56",
+   "template": "KineticStatement",
+   "span": "519.1s\u2013528.9s",
+   "says": "A position large enough to frighten the government had been built in the open market by a single family, and no broker who carried it had ever seen the whole of it.",
+   "stills": [
+    "E10_56__start.png",
+    "E10_56__mid.png",
+    "E10_56__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_57",
+   "template": "KineticStatement",
+   "span": "528.9s\u2013538.2s",
+   "says": "The only public word spoken while it slid was a reassurance about capital requirements. Merrill Lynch kept its commissions. The metal went back to being metal.",
+   "stills": [
+    "E10_57__start.png",
+    "E10_57__mid.png",
+    "E10_57__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_58",
+   "template": "DocPage",
+   "span": "538.2s\u2013543.7s",
+   "says": "And the report that told the country what happened still opens with the sentence this story opened with.",
+   "stills": [
+    "E10_58__start.png",
+    "E10_58__mid.png",
+    "E10_58__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_59",
+   "template": "KineticStatement",
+   "span": "543.7s\u2013550.7s",
+   "says": "For six days, it appeared that one family's default might seriously disrupt the financial system of the United States.",
+   "stills": [
+    "E10_59__start.png",
+    "E10_59__mid.png",
+    "E10_59__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_60",
+   "template": "KineticStatement",
+   "span": "550.7s\u2013557.4s",
+   "says": "It did not. The default was refinanced in private, by thirteen banks, against the family's oil.",
+   "stills": [
+    "E10_60__start.png",
+    "E10_60__mid.png",
+    "E10_60__final.png"
+   ]
+  },
+  {
+   "shot_id": "E10_61",
+   "template": "EndCard",
+   "span": "557.4s\u2013562.4s",
+   "says": "",
+   "stills": [
+    "E10_61__start.png",
+    "E10_61__mid.png",
+    "E10_61__final.png"
+   ]
+  }
+ ],
+ "sheets": [
+  {
+   "file": "sheet-00.jpg",
+   "sha256": "0bf6009b3327ac78e3cf8404a36051c45220e2e6dd0a1c789cdee13ce49bebc7"
+  },
+  {
+   "file": "sheet-01.jpg",
+   "sha256": "b5dab0b0a21d7a609f03475a051e5d02ce858ba1682c2250aaf3491d7b0eaeae"
+  },
+  {
+   "file": "sheet-02.jpg",
+   "sha256": "4fa9766c97cc33ee33b19318e3b27083a548ed305b69660b49016d8d6e7b44c3"
+  },
+  {
+   "file": "sheet-03.jpg",
+   "sha256": "2fa2a7e72b52c9b22a41219942f4dd0feb00ead3018bc5a7c457401a73a31a66"
+  },
+  {
+   "file": "sheet-04.jpg",
+   "sha256": "056fb81e7b559bcaae53dc02f8e0dc8314df44129146405bdd4482d1da4375dc"
+  },
+  {
+   "file": "sheet-05.jpg",
+   "sha256": "75765931b841c042dbb70ac45613f3a19ddb1c08354c59556e3b01a858f4b3ae"
+  },
+  {
+   "file": "sheet-06.jpg",
+   "sha256": "50b5b5d21afc50be973a74d35a19ea0ff64495e9c3700201deecb27f67ec156d"
+  },
+  {
+   "file": "sheet-07.jpg",
+   "sha256": "094a0788e55346347a8e679029aedf70db35f725cda9f066a9795b85a1daa871"
+  },
+  {
+   "file": "sheet-08.jpg",
+   "sha256": "b3e02f5adf7056fb7f154ff58343334f6b8c24c975b8a1daa6e3c7183f5709c0"
+  },
+  {
+   "file": "sheet-09.jpg",
+   "sha256": "3ea82b14e63f15a17792d4072dbf09d7f1d9aa91787bc25291ba975f7c2499a6"
+  },
+  {
+   "file": "sheet-10.jpg",
+   "sha256": "1657f095dc3d881f58dd1f0007462b51ecd59fbffd89c5095cb4924267cba726"
+  },
+  {
+   "file": "sheet-11.jpg",
+   "sha256": "6eac0e213a8fedc7f7b0dd0105b0442b69991704ffdbeb70e9a70bd1449d087e"
+  },
+  {
+   "file": "sheet-12.jpg",
+   "sha256": "ef2f000a5b38f81ac0ce245c3cf0f7ca50be066ce6864dbb86dd904389e93781"
+  },
+  {
+   "file": "sheet-13.jpg",
+   "sha256": "f6cb9136cd5fe981bb98fc49a53640c9cb9b559f2d18e3a150fcaa195cb36b5d"
+  },
+  {
+   "file": "sheet-14.jpg",
+   "sha256": "cb061b97ee1a5d5ef7c5dc648d47ee0e31b59173af59709accc5919ca000bc3d"
+  },
+  {
+   "file": "sheet-15.jpg",
+   "sha256": "5d56c304cf08501b00d0881f0b1037ddae2371c9325a8ea31c8252e3c42dda5f"
+  },
+  {
+   "file": "sheet-16.jpg",
+   "sha256": "5252693ce32470c5cdc170d42277819dd1bda1e4755524ac77d70d1d273a5670"
+  },
+  {
+   "file": "sheet-17.jpg",
+   "sha256": "7e42a1179a25cd03e9645d36364a40f01a4daed49978086ccaa19731c7b01460"
+  },
+  {
+   "file": "sheet-18.jpg",
+   "sha256": "3906b61f45d452c2c947b4e333a0b1d2664e0f4d3ebf90406ce8fce2e7967029"
+  },
+  {
+   "file": "sheet-19.jpg",
+   "sha256": "70788422c2fd9d323441a11376617bc572694c72f6faf7bcc83b4e5d4961f6a1"
+  },
+  {
+   "file": "sheet-20.jpg",
+   "sha256": "6ff6187acba9034efc62ea91e09d8abe26e1a777f91cec37340449713c251b52"
+  }
+ ],
+ "questions_file": "questions.json",
+ "questions_sha256": "68ff330f3defce81f73361d1633b3ea014880a6e9b0ef81e1a6f9616a5a11e53",
+ "questions": 11
+}

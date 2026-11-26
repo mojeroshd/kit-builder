@@ -1,0 +1,77 @@
+{
+ "asset_mix": {
+  "GRAPHICS_ONLY": {
+   "pct": 7.983,
+   "seconds": 44.9,
+   "shots": 4
+  },
+  "MAPS": {
+   "pct": 1.399,
+   "seconds": 7.867,
+   "shots": 1
+  },
+  "OBJECTS_PLACES": {
+   "pct": 25.342,
+   "seconds": 142.533,
+   "shots": 19
+  },
+  "PEOPLE": {
+   "pct": 1.932,
+   "seconds": 10.867,
+   "shots": 1
+  },
+  "TEXT_PAGES_FLAT": {
+   "pct": 33.983,
+   "seconds": 191.133,
+   "shots": 24
+  },
+  "TEXT_PAGES_SUBJECT": {
+   "pct": 29.361,
+   "seconds": 165.135,
+   "shots": 12
+  },
+  "cap_pct": 40,
+  "status": "PASS \u2014 text-page FLAT BACKING 33.983% of runtime (191.1 s of 562.4 s), under the 40% cap. Measured by still_preflight on the fix-round-3 build; bound in the preflight record.",
+  "total_seconds": 562.435
+ },
+ "date": "2026-11-26",
+ "deliverable": {
+  "asset": "e10-sample.mp4",
+  "audio_note": "Audio stream carried bit-identically through all three fix rounds (MD5 unchanged from round 1); -14.88 LUFS, TP -1.57, REL -13.61 dB vs the approved -13.83 \u00b1 1.0 \u2014 PASS, measured on the round-1 shipped file.",
+  "audio_stream_md5": "916456f6",
+  "bytes": 497806925,
+  "frames": 16873,
+  "prerelease": "e10-samples-fix3-20261126",
+  "seconds": 562.433,
+  "sha256": "196be1e0015f0f9af9dbcea854ae2a622c4a8e3c0c4a0df364b718b1bc7063be"
+ },
+ "episode": "e10-silver-thursday",
+ "format_library": "Frozen Format v2.10 (kit main 3303ae5); shotlist is JSON data, template IDs only; 61 shots, 57 unique assets, each used exactly once",
+ "manifest_540p_sha256": "6056fe3c7080662c7d696ad43d9a09b5c4ef8aa0d24aef83d24ec72d7940c1e8",
+ "manifest_sha256": "9ea69521c7baa2bf029682cbac631ae2f632ad61c5c01c6f472d93b49bc8a5e6",
+ "narration_sha256": "55323f1f7cd0672c467ef28f25201a527f3b2ce1c7e2c3567ca6d5644d143cf8",
+ "notes": [
+  "Fix round 1 (scene-sample-fix-round-1.md, commit b37396f): E10_18 chart drops its third point (JAN 17 $50 \u2014 the spoken line ends at ~$35; the peak belongs to E10_40); E10_33 backing replaced (arbitrary Beaufort SC satellite image \u2192 NYSE facade, CC0).",
+  "Fix round 2 (scene-sample-fix-round-2.md, commit 23011ee): E10_31 backing replaced (judge's gavel \u2192 1978 NYSE trading floor, Bernard Gotfryd / Library of Congress, public domain); highlight bands re-measured from true ink on all 5 banded DocPage shots so the full text sits inside the band with a margin on every side (owner ruling 2026-11-25) \u2014 E10_37's shipped band had been on the wrong lines entirely and now sits on the quote's own four lines.",
+  "Fix round 3 (scene-sample-fix-round-3.md, commit dc47c92): E10_37 camera_move pan-h \u2192 pan-zoom. Root cause (diagnosis: runtime/e10/scenes/e37-highlight-proof-diagnosis.md): check_render section D reconstructs the band's screen rect from the legacy doc.zoom record and never reads doc.cam; E10_37 was the only banded shot whose move made cam.to \u2260 zoom, so the join's highlight proof sampled the wrong rectangle and failed twice (deltas 3.8 and 4.2 vs threshold 6.0) while the band itself measured 13.7\u201323.4 on the true rect. With pan-zoom, cam.to == zoom by construction (asserted from the rebuilt manifest: z 1.5, cx 942.81, cy 604.44 both). The band was NOT changed. Root fix queued for v2.11: section D must reconstruct from doc.cam when present, with pan-h/pan-v negative fixtures.",
+  "Cold reviews (all Gemini web, verbatim prompts): stills \u2014 full pack pass + focused re-reviews after each fix round (triaged in cold-review-stills-triage.md; muted probe 11 questions: 8 match, Q-E10_16 reviewer misread 145.0 vs actual 144.6, Q-E10_18 + Q-E10_40 legibility non-answers at sheet scale with values verified at full resolution \u2014 no defect); video \u2014 full-film pass on the round-1 file plus focused passes over every window changed since (triaged in cold-review-video-triage.md). No accepted finding remains open. The fix-round-3 focused video pass ran on the standard Auto mode per the owner's 2026-11-26 Neon token rule.",
+  "Coordinator overlays carried for the known v2.10 blind spots (harvest 9): quotes verified contiguous in the locked narration and bound in quotes_plan; verify_stage run on all prior seals (all pass); face triage on raw backings at native resolution; preflight narration_sha256 confirmed non-null; the full render is packaged on the normal preflight path, never --samples.",
+  "E10 is stability-count episode #1 under library v2.10. Per the owner's 2026-11-25 delivery ruling, E10 is EXEMPT from the YouTube-first rule (applies from E11): its full sample stays on GitHub as delivered here."
+ ],
+ "pool_sha256": "6b1a857c5b5ff7addbe9f1ff8ad2769a5086022e7a4eb81e1901e2860bed1c18",
+ "preflight_record": {
+  "artifact": "preflight-record.json",
+  "record_sha256": "30dba523dfe313a04523fd2459544b38b21cfce98f5ba893603210623adf6016"
+ },
+ "recorded_by": "Coordinator (Agent)",
+ "shotlist_sha256": "9a817aebbd02a965d2a6fd003282313e267458e7d8c1e85e5754893ad8adf3cc",
+ "stage": "scene_sample",
+ "verification": {
+  "actions_samples_join": "CANCELLED BY OWNER ORDER \u2014 Actions run 45804458467 was cancelled on 2026-11-26 after GitHub reported 90% of the account's monthly Actions minutes used (1,801/2,000; overage would bill, and the owner has no credit card). Rendering moves to Boxes.dev on the owner's instruction. The highlight-proof question this run would have answered is settled by the validated local reimplementation of the checker's metric (diagnosis file: it reproduces the join's reported 4.2 as 4.14 on the wrong rect and measures 13.7\u201323.4 on the true rect, which the round-3 fix makes the checker's rect by construction, asserted from the manifest). The literal check_render verdict runs on the box full render of the same shotlist/manifest and gates final_package; nothing publishes without it.",
+  "face_overlay_coordinator": "DONE \u2014 YuNet on every raw backing at native resolution (runtime/e10/scenes/face-overlay/): no subject face covered on any shot; E10_24's shipped-gate hit was a YuNet phantom on the composite (raw backing detects no face), fixed by a focal shift, no adjudication row written; fix-round-2 supplement for the E10_31 backing likewise clear",
+  "qc_final_master": "DONE \u2014 one gemini_qc audio pass on the FINAL sealed voice master (runtime/e10/voice/qc-final-master-addendum.md); tool verdict FAIL (58 findings) triaged item-by-item against ground truth: all 12 majors false positives (negation count includes the file's non-spoken header; every large figure digit-exact; residuals are the known QC parser shapes). Triage accepted by the coordinator; the voice stage's disclosed QC gap is closed.",
+  "still_preflight": "PASS \u2014 ALL LAYERS incl. band-fit (5 banded shots) and face-overlap (44 photo shots, 1 subject face, 0 violations); record_sha256 30dba523\u2026; narration_sha256 non-null and equal to the text_lock seal hash (Hark F6 overlay discharged)",
+  "validate_shotlist": "PASS on the fix-round-3 build \u2014 61 shots, 87 cues covered exactly once, 57 unique assets, text fidelity 33 statements + 3 quotes against the locked narration, 0 adjudicated differences",
+  "word_sync": "PASS \u2014 703 words, 32 words-mode shots (derived corrected ASR; derivation log at runtime/e10/scenes/asr-corrected-log.json; the sealed voice file was never edited)"
+ }
+}

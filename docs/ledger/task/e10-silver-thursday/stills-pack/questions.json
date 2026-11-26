@@ -1,0 +1,135 @@
+{
+ "questions": [
+  {
+   "qid": "Q-E10_07",
+   "shot_id": "E10_07",
+   "template": "MapShot",
+   "key_still": "E10_07__final.png",
+   "question": "The map's line has finished drawing. Describe the route it draws: where does it start, where does it end, and does it travel over land or by sea? What does the map's title say?",
+   "expected": {
+    "title": "FOLLOW THE SILVER — TO TEXAS",
+    "narration": [
+     "To answer, we follow the silver: where it gathered, what it was worth on paper, and what it fetched when the bill came due."
+    ]
+   }
+  },
+  {
+   "qid": "Q-E10_10",
+   "shot_id": "E10_10",
+   "template": "NumberCard",
+   "key_still": "E10_10__final.png",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "5,000 OZ",
+    "line": "OUNCES OF SILVER"
+   }
+  },
+  {
+   "qid": "Q-E10_16",
+   "shot_id": "E10_16",
+   "template": "AreaCompare",
+   "key_still": "E10_16__final.png",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "MORE THAN HALF OF AMERICA'S REPORTED SILVER",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E10_18",
+   "shot_id": "E10_18",
+   "template": "LineChart",
+   "key_still": "E10_18__final.png",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "SILVER — THE CLIMB",
+    "values": [
+     "JUL 1979 $9.00",
+     "JAN 1980 $35.00"
+    ]
+   }
+  },
+  {
+   "qid": "Q-E10_19",
+   "shot_id": "E10_19",
+   "template": "NumberCard",
+   "key_still": "E10_19__final.png",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$6.6B",
+    "line": "THE POSITION, ON PAPER"
+   }
+  },
+  {
+   "qid": "Q-E10_21",
+   "shot_id": "E10_21",
+   "template": "NumberCard",
+   "key_still": "E10_21__final.png",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "19,350",
+    "line": "FUTURES CONTRACTS IN THE POSITION"
+   }
+  },
+  {
+   "qid": "Q-E10_35",
+   "shot_id": "E10_35",
+   "template": "NumberCard",
+   "key_still": "E10_35__final.png",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$44M",
+    "line": "IN HOUSE MARGIN CALLS — BACHE"
+   }
+  },
+  {
+   "qid": "Q-E10_40",
+   "shot_id": "E10_40",
+   "template": "LineChart",
+   "key_still": "E10_40__final.png",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "SILVER — FROM THE HIGH TO SILVER THURSDAY",
+    "values": [
+     "JAN 17 $50.00",
+     "JAN 22 $34.00",
+     "MAR 10 $40.55",
+     "MAR 27 $10.80"
+    ]
+   }
+  },
+  {
+   "qid": "Q-E10_43",
+   "shot_id": "E10_43",
+   "template": "NumberCard",
+   "key_still": "E10_43__final.png",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$1,750M",
+    "line": "IN OBLIGATIONS AGAINST THE POSITION"
+   }
+  },
+  {
+   "qid": "Q-E10_44",
+   "shot_id": "E10_44",
+   "template": "NumberCard",
+   "key_still": "E10_44__final.png",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$1,100M",
+    "line": "BORROWED BY PLACID OIL — FROM THIRTEEN BANKS"
+   }
+  },
+  {
+   "qid": "Q-E10_45",
+   "shot_id": "E10_45",
+   "template": "NumberCard",
+   "key_still": "E10_45__final.png",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$702M",
+    "line": "OWED TO ENGELHARD — SETTLED WITHOUT CASH"
+   }
+  }
+ ]
+}
