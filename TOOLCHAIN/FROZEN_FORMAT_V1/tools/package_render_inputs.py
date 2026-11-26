@@ -156,6 +156,163 @@ def check_named_input(path, what):
     return p
 
 
+def derive_package_kind(pkg_ids, pkg_res, plan_ids):
+    """The package kind, DERIVED from the plan envelope
+    (v2.11, Class A1, item 12). The plan is the full shotlist
+    the episode locked; the package is what data.json will
+    actually render (its shot ids + segment resolutions):
+
+    - a proper subset of the plan -> SAMPLES (including,
+      vacuously, an empty package: it renders nothing and
+      can smuggle nothing past the gate);
+    - the full plan at full resolution (>= 1920x1080 on
+      every segment) -> FULL;
+    - anything else -> INCOMPLETE: the full shot count at
+      proxy resolution is not "samples" (addendum-sol #5),
+      and a package naming shots outside the plan is not
+      derivable.
+
+    Degenerate edge: an empty plan with an empty package
+    derives SAMPLES (the shipped fix3_packager stub shape —
+    nothing is packaged, nothing is hidden); an empty plan
+    with a non-empty package is INCOMPLETE, since those
+    shots stand outside any plan.
+
+    Until this batch the kind was SELF-DECLARED: the
+    --samples flag wrote "samples-package" into the record
+    and every downstream consumer trusted the declaration,
+    so a full render packaged as "samples" skipped the
+    preflight gate at the workflow and at the join."""
+    pkg, plan = set(pkg_ids), set(plan_ids)
+    if not plan:
+        return 'SAMPLES' if not pkg else 'INCOMPLETE'
+    if not pkg <= plan:
+        return 'INCOMPLETE'
+    if pkg < plan:
+        return 'SAMPLES'
+    if pkg_res and all(w >= 1920 and h >= 1080
+                       for (w, h) in pkg_res):
+        return 'FULL'
+    return 'INCOMPLETE'
+
+
+def _data_envelope(data):
+    """(shot_ids, {(w, h)}) of a project data.json document."""
+    ids, res = [], set()
+    for seg in data.get('segments', []):
+        if isinstance(seg.get('w'), int) \
+                and isinstance(seg.get('h'), int):
+            res.add((seg['w'], seg['h']))
+        for s in seg.get('shots', []):
+            shot = s.get('shot') if isinstance(s, dict) else None
+            if isinstance(shot, dict) \
+                    and isinstance(shot.get('shot_id'), str):
+                ids.append(shot['shot_id'])
+    return ids, res
+
+
+def _record_self_hash_ok(record):
+    """The preflight record self-hash canon (the same
+    encoding the seal verifies): sha256 of the record minus
+    its record_sha256 field, canonical JSON + newline."""
+    stored = record.get('record_sha256')
+    if not isinstance(stored, str):
+        return False
+    body = {k: v for k, v in record.items()
+            if k != 'record_sha256'}
+    canon = (json.dumps(body, sort_keys=True, ensure_ascii=False,
+                        indent=2, allow_nan=False) + '\n').encode()
+    return hashlib.sha256(canon).hexdigest() == stored
+
+
+def verify_inputs(inputs):
+    """--verify-inputs: re-derive a packaged inputs tree's
+    gate record (v2.11, Class A1, item 12). The workflow's
+    gate step runs this on the extracted package instead of
+    testing that a record file merely EXISTS: a preflight
+    record must verify its self-hash and bind the packaged
+    shotlist, and the package must derive FULL against it; a
+    samples record must bind the packaged shotlist and the
+    package must re-derive SAMPLES against the plan envelope.
+    Returns 0 when the gate record derives, 1 on refusal."""
+    inputs = Path(inputs)
+    data_p = inputs / 'project' / 'src' / 'data.json'
+    try:
+        data = json.loads(data_p.read_text())
+    except (OSError, ValueError) as exc:
+        print(f'inputs verification: cannot read {data_p}: {exc}')
+        return 1
+    pkg_ids, pkg_res = _data_envelope(data)
+    gates = inputs / 'gates'
+    sl_p = gates / 'shotlist.json'
+    pf_p = gates / 'preflight-record.json'
+    sr_p = gates / 'samples-record.json'
+    if pf_p.is_file():
+        try:
+            rec = json.loads(pf_p.read_text())
+        except ValueError:
+            print('inputs verification: the preflight record '
+                  'is not readable JSON — refusing')
+            return 1
+        if not _record_self_hash_ok(rec):
+            print('inputs verification: the preflight record '
+                  'fails its own record_sha256 self-hash — '
+                  'refusing')
+            return 1
+        if not sl_p.is_file() or rec.get('shotlist_sha256') \
+                != hashlib.sha256(sl_p.read_bytes()).hexdigest():
+            print('inputs verification: the preflight record '
+                  'does not bind the packaged shotlist by '
+                  'hash — refusing')
+            return 1
+        plan_ids = [s['shot_id'] for s in
+                    json.loads(sl_p.read_text())['shots']]
+        kind = derive_package_kind(pkg_ids, pkg_res, plan_ids)
+        if kind != 'FULL':
+            print('inputs verification: a package gated by a '
+                  'preflight record must derive FULL against '
+                  'the bound shotlist; it derives ' + kind
+                  + ' — refusing')
+            return 1
+        print('inputs verification: preflight record verified '
+              '(self-hash + shotlist binding; package derives '
+              'FULL)')
+        return 0
+    if sr_p.is_file():
+        try:
+            rec = json.loads(sr_p.read_text())
+        except ValueError:
+            print('inputs verification: the samples record '
+                  'is not readable JSON — refusing')
+            return 1
+        if rec.get('kind') != 'samples-package':
+            print('inputs verification: the samples record '
+                  'does not carry the samples-package kind — '
+                  'refusing')
+            return 1
+        if not sl_p.is_file() or rec.get('shotlist_sha256') \
+                != hashlib.sha256(sl_p.read_bytes()).hexdigest():
+            print('inputs verification: the samples record '
+                  'does not bind the packaged shotlist by '
+                  'hash — refusing')
+            return 1
+        plan_ids = [s['shot_id'] for s in
+                    json.loads(sl_p.read_text())['shots']]
+        kind = derive_package_kind(pkg_ids, pkg_res, plan_ids)
+        if kind != 'SAMPLES':
+            print('inputs verification: the package claims '
+                  'samples but derives ' + kind + ' against '
+                  'the plan envelope — refusing')
+            return 1
+        print('inputs verification: samples record verified '
+              '(shotlist binding; package derives SAMPLES)')
+        return 0
+    print('inputs verification: the package carries neither '
+          'gates/preflight-record.json nor '
+          'gates/samples-record.json — refusing')
+    return 1
+
+
 class IncompleteError(Exception):
     """Render-readiness is UNDERIVABLE from the lock (v2.11,
     Class M1, F-41): the lock's dependency closure does not
@@ -271,8 +428,13 @@ def check_render_ready(pkg_path, lock_path):
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--project", required=True)
-    ap.add_argument("--out", required=True)
+    ap.add_argument("--project")
+    ap.add_argument("--out")
+    ap.add_argument("--verify-inputs",
+                    help="verify an extracted inputs tree's gate "
+                         "record by re-derivation and exit "
+                         "(v2.11, Class A1, item 12); takes the "
+                         "inputs directory, no packaging")
     ap.add_argument("--shotlist")
     ap.add_argument("--manifest")
     ap.add_argument("--pool", help="asset pool file the preflight "
@@ -298,6 +460,11 @@ def main() -> int:
                     "(default: the project's own, when present)")
     ap.add_argument("--plan-frames", help="SEG=N — final_gates target segment")
     args = ap.parse_args()
+    if args.verify_inputs:
+        return verify_inputs(args.verify_inputs)
+    if not args.project or not args.out:
+        ap.error("--project and --out are required when "
+                 "packaging (or pass --verify-inputs INPUTS)")
 
     # Still-preflight gate (stability build, 2026-11-24; shora
     # #4 item 3): packaging a full render from a shotlist
@@ -382,6 +549,47 @@ def main() -> int:
             raise SystemExit(
                 f"segment {s.get('id')}: data.json declares no w/h — every "
                 f"segment must carry its render dimensions (root-fix build)")
+    # v2.11 (Class A1, item 12): a samples package's kind is
+    # DERIVED from the plan envelope before anything is
+    # packaged — the full shotlist (--shotlist, the plan)
+    # against what data.json will actually render. A package
+    # of the full plan at full resolution labelled "samples"
+    # is a full render evading the preflight gate and refuses
+    # here; the full shot count at proxy resolution is
+    # INCOMPLETE, not samples (addendum-sol #5). The samples
+    # record written below carries the derivation as evidence;
+    # downstream re-derives and never trusts the declaration.
+    samples_derived = None
+    if args.samples:
+        try:
+            plan_doc = json.loads(Path(args.shotlist).read_text())
+            plan_ids = [s['shot_id'] for s in plan_doc['shots']]
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            print('INCOMPLETE: the samples kind cannot be '
+                  'derived — the plan shotlist at '
+                  + str(args.shotlist) + ' cannot be read ('
+                  + str(exc) + ') (v2.11, Class A1, item 12)')
+            return 3
+        pkg_ids, pkg_res = _data_envelope(data)
+        samples_derived = derive_package_kind(
+            pkg_ids, pkg_res, plan_ids)
+        if samples_derived == 'FULL':
+            raise SystemExit(
+                'refusing to package a full render as '
+                '"samples": the package covers the full '
+                'shotlist (' + str(len(plan_ids)) + ' shots) '
+                'at full resolution — package it on the '
+                'preflight path (--preflight-record), not '
+                '--samples (v2.11, Class A1, item 12)')
+        if samples_derived != 'SAMPLES':
+            print('INCOMPLETE: the samples kind cannot be '
+                  'derived as SAMPLES — the package derives '
+                  + samples_derived + ' against the plan '
+                  'envelope (a full shot count at proxy '
+                  'resolution is INCOMPLETE, not samples; '
+                  'addendum-sol #5) (v2.11, Class A1, item 12)')
+            return 3
+
     plan = {"fps": data.get("fps", 30),
             "segments": [{"id": s["id"], "frames": s["frames"],
                           "w": s["w"], "h": s["h"]}
@@ -480,6 +688,11 @@ def main() -> int:
             samples_rec = {
                 "kind": "samples-package",
                 "tool": "package_render_inputs.py/2.10 (D11)",
+                # v2.11 (Class A1, item 12): the derivation
+                # evidence — recorded for the reader, never
+                # trusted downstream (the workflow and the
+                # join re-derive the kind themselves).
+                "derived_kind": samples_derived,
                 "shotlist_sha256": _sha(args.shotlist),
                 "pool_sha256": _sha(args.pool),
                 "cues_sha256": _sha(args.cues),

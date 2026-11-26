@@ -500,3 +500,68 @@ Red run next, against e2b7ee1, receipts verbatim in
   the derived boundary with the reason recorded inline.
   Results: DateFixtures 7/7; test_episode_state 153/153;
   test_trust_model 31/31.
+- **A1 landed**: era derivation rewritten on content
+  (`_is_receipt_era` / `_is_face_era` read the receipt, the
+  narration field, the layer set, the receipt's tool
+  bindings, the 540p binding and the face_check section;
+  `record_sha256` alone is NOT an era signal — the trust
+  suite's binding-level fixture depends on it);
+  `_writer_version_tuple` and the era version constants
+  DELETED; still_preflight no longer writes the `version`
+  self-stamp. Narration re-derivation wired at scene_sample
+  (via `_d6_machine_errors(..., narration_sha256=...)`) and
+  at full_render (via the new resolver): receipt-era +
+  unbound → BLOCKED (`narration_unbound`, excusable through
+  the D6 overrides register like its sibling keys); mismatch
+  → FAIL. Depiction receipts: `_face_content_errors` derives
+  the face verdict from face_check CONTENT (a recorded
+  violation under a declared PASS now FAILs), and each
+  adjudicated entry must trace to the hash-bound
+  adjudication row with matching decider + expiry, the
+  decider named and the expiry unexpired at the entry's
+  applicability date; `_derived_face_status` returns
+  PASS / ADJUDICATED / FAIL and `_seal_diff` stores it as
+  `face_status` for face-era records. Plumbing:
+  face_overlap's adjudicated entries and still_preflight's
+  record copy now carry the row's `by` / `expires` (and the
+  face box as the receipt's scope). full_render binding:
+  `_full_render_preflight_errors` resolves entry binding →
+  artifact-internal binding → the artifact's
+  `inputs.preflight_record_sha256` self-hash scan (E10's
+  shipped shape — Δ5 holds with no sealed-record edit);
+  samples-kind bound at full_render refuses; underivable
+  kind is INCOMPLETE. Packager: `derive_package_kind` +
+  `--verify-inputs` (self-hash + shotlist binding + kind
+  re-derivation) in package_render_inputs.py; --samples
+  derives BEFORE packaging (FULL refuses, non-SAMPLES is
+  INCOMPLETE/exit 3) and the samples record carries
+  `derived_kind` as evidence; both render.yml copies run
+  --verify-inputs instead of the presence test and pass
+  --samples-record to the join; render_chunks re-derives
+  the samples kind before recording the determinism
+  NOT_APPLICABLE (a failed derivation records ERROR and
+  blocks). CE-B2-3 executed: the trust suite's two stale
+  era comments reworded to the content derivation,
+  assertions unchanged. Fixture reworks at landing (each
+  re-run RED against pre-A1 code — addendum receipt
+  `fixtures-red-batch2-addendum.txt`, 2 errors on the absent
+  APIs): (1) A-3 gained the `_seal_diff` face_status
+  assertion; (2) A-5's empty-package expectation — the
+  first design's empty→INCOMPLETE rule had no brief basis
+  (the brief's must-refuse pairs are the two masquerade
+  shapes) and collided with the shipped fix3_packager stub
+  (empty dummy shotlist + zero-shot project): the
+  derivation now reads empty package = vacuous SAMPLES,
+  empty plan + empty package = SAMPLES, empty plan +
+  non-empty package = INCOMPLETE; the masquerade shapes
+  are unchanged and still refused. A-3 assertion-text fix:
+  the receipt refusals speak of the adjudication row, not
+  "face" — assertions key on 'adjudicat'. Results:
+  A1EraFixtures + A1FaceFixtures + A1FullRenderBinding
+  12/12; A1PackagerKind 10/10; test_trust_model 31/31;
+  test_episode_state 153/153; test_v211_batch1 OK;
+  FROZEN under 3.13: preflight / fix3_face / asset_mix /
+  window_gates PASS; under 3.12: fix3_packager ALL PASS,
+  render_pipeline / determinism / gate /
+  check_render_outcome / harvest7 PASS (logs in
+  `runtime/v211-batch2-work/a1/`).

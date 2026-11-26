@@ -480,7 +480,7 @@ class A1FaceFixtures(Fixture):
             rec['face_adjudications_sha256'] = None
         tm.seal(rec)
         entry = tm.write_packet(self.dir, rec)
-        return E._d6_machine_errors(entry, self.dir), rec
+        return E._d6_machine_errors(entry, self.dir), rec, entry
 
     def _adjudicated_entry(self, **over):
         e = {'shot_id': 'T_01', 'face': dict(self.FACE),
@@ -493,7 +493,7 @@ class A1FaceFixtures(Fixture):
         fc = {'tool': 'face_overlap/2.10', 'violations': [
             {'shot_id': 'T_01', 'coverage': 0.5,
              'face': dict(self.FACE)}], 'adjudicated': []}
-        errs, _ = self._face_record(fc, None)
+        errs, _, _e = self._face_record(fc, None)
         self.assertTrue(
             any('face' in e.lower() for e in errs),
             'a recorded violation under a PASS layer must '
@@ -502,19 +502,23 @@ class A1FaceFixtures(Fixture):
     def test_a3_standing_receipt_derives_adjudicated(self):
         fc = {'tool': 'face_overlap/2.10', 'violations': [],
               'adjudicated': [self._adjudicated_entry()]}
-        errs, rec = self._face_record(fc, [dict(self.ROW)])
+        errs, rec, entry = self._face_record(fc, [dict(self.ROW)])
         self.assertFalse(
             any('face' in e.lower() and 'FAIL' in e
                 for e in errs), str(errs)[:240])
         status = E._derived_face_status(rec, self.dir)
         self.assertEqual(status, 'ADJUDICATED')
+        # The seal's stored summary carries the derived
+        # status — a visible non-PASS, never folded into PASS.
+        diff = E._seal_diff(entry, self.dir, rec, [])
+        self.assertEqual(diff.get('face_status'), 'ADJUDICATED')
 
     def test_a3_unsigned_receipt_falls(self):
         row = {k: v for k, v in self.ROW.items() if k != 'by'}
         fc = {'tool': 'face_overlap/2.10', 'violations': [],
               'adjudicated': [self._adjudicated_entry()]}
-        errs, _ = self._face_record(fc, [row])
-        self.assertTrue(any('face' in e.lower() for e in errs),
+        errs, _, _e = self._face_record(fc, [row])
+        self.assertTrue(any('adjudicat' in e.lower() for e in errs),
                         str(errs)[:240])
 
     def test_a3_expired_receipt_falls(self):
@@ -522,15 +526,15 @@ class A1FaceFixtures(Fixture):
         fc = {'tool': 'face_overlap/2.10', 'violations': [],
               'adjudicated': [self._adjudicated_entry(
                   expires='2026-11-01')]}
-        errs, _ = self._face_record(fc, [row])
-        self.assertTrue(any('face' in e.lower() for e in errs),
+        errs, _, _e = self._face_record(fc, [row])
+        self.assertTrue(any('adjudicat' in e.lower() for e in errs),
                         str(errs)[:240])
 
     def test_a3_unbound_receipt_falls(self):
         fc = {'tool': 'face_overlap/2.10', 'violations': [],
               'adjudicated': [self._adjudicated_entry()]}
-        errs, _ = self._face_record(fc, None)
-        self.assertTrue(any('face' in e.lower() for e in errs),
+        errs, _, _e = self._face_record(fc, None)
+        self.assertTrue(any('adjudicat' in e.lower() for e in errs),
                         str(errs)[:240])
 
 
@@ -630,7 +634,18 @@ class A1PackagerKind(unittest.TestCase):
         self.assertEqual(derive(self.PLAN + ['SX'],
                                 {(1920, 1080)}, self.PLAN),
                          'INCOMPLETE')
+        # An empty package is vacuously a subset — it
+        # renders nothing and can smuggle nothing; an empty
+        # plan under a non-empty package is underivable.
+        # (Reworked at the A1 landing: the first red run's
+        # empty-package INCOMPLETE expectation had no brief
+        # basis and collided with the shipped fix3_packager
+        # stub shape — see the batch ledger.)
         self.assertEqual(derive([], {(960, 540)}, self.PLAN),
+                         'SAMPLES')
+        self.assertEqual(derive([], {(960, 540)}, []),
+                         'SAMPLES')
+        self.assertEqual(derive(self.PLAN, {(1920, 1080)}, []),
                          'INCOMPLETE')
 
     def test_a5_e8_full_packet_derives_full(self):

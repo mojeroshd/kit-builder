@@ -207,8 +207,15 @@ def check_frame(image_path, frame_width, occluders,
             row = adjudication_for(adjudications, shot_id,
                                    face)
             if row is not None:
+                # v2.11 (Class A1, item 3): the adjudicated
+                # entry carries the receipt's decider and
+                # expiry from the row, so the seal can verify
+                # the receipt STANDS (named decider, scope,
+                # unexpired) instead of trusting the copy.
                 adjudicated.append({**entry,
-                                    "note": row.get("note")})
+                                    "note": row.get("note"),
+                                    "by": row.get("by"),
+                                    "expires": row.get("expires")})
             else:
                 violations.append(entry)
     return {"faces": results, "violations": violations,

@@ -231,8 +231,12 @@ def main():
         # 9. strip-receipt: the current record with its
         # receipt removed and its self-hash honestly
         # re-sealed must NOT fall back to binding-level
-        # acceptance — its own writer version (2.7) marks it
-        # as a receipt-era record (harvest-7 N1 residual).
+        # acceptance — its retained receipt-era CONTENT (the
+        # full layer set) marks it as a receipt-era record
+        # (harvest-7 N1 residual; v2.11 Batch 2, CE-B2-3: era
+        # membership derives from content — the writer
+        # version self-stamp this case originally keyed on
+        # is deleted as a verdict input).
         rec5 = build_current_record(tmp)
         del rec5["receipt"]
         seal(rec5)
@@ -481,11 +485,17 @@ def main():
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
         # 16. v2.10 (items B + D3): the face era is keyed on
-        # the record's own writer stamp. A complete 2.10
-        # record passes; the same record stripped of its
-        # face bindings is BLOCKED; a FAIL face verdict
-        # fails; a pre-2.10 record needs none of it (the
-        # existing cases above are all stamped 2.7).
+        # the record's content (v2.11 Batch 2, CE-B2-3:
+        # originally the writer stamp; the derivation now
+        # reads the receipt's tool bindings, the 540p
+        # binding, the layer set and the face_check section —
+        # this case's stripped variant keeps the receipt's
+        # face_overlap.py binding, so it stays face-era and
+        # BLOCKED). A complete face-era record passes; the
+        # same record stripped of its face bindings is
+        # BLOCKED; a FAIL face verdict fails; a pre-face-era
+        # record needs none of it (the existing cases above
+        # carry no face-era content).
         tools_dir = (ROOT / "TOOLCHAIN" / "FROZEN_FORMAT_V1"
                      / "tools")
         face_sha = sha((tools_dir / "face_overlap.py")

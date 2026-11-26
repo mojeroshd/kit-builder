@@ -339,6 +339,13 @@ def main() -> int:
     ap.add_argument("--record", help="run-record JSON (shared with bake_grade.py --record)")
     ap.add_argument("--shotlist", help="for check_render (with --manifest)")
     ap.add_argument("--manifest", help="for check_render (with --shotlist)")
+    ap.add_argument("--samples-record", help="samples-package "
+                    "record (package_render_inputs --samples); "
+                    "when supplied without --preflight-record, "
+                    "the join re-derives the samples kind from "
+                    "the project + shotlist before recording "
+                    "the determinism spot-check NOT_APPLICABLE "
+                    "(v2.11, Class A1, item 12)")
     ap.add_argument("--preflight-record", help="still-preflight "
                     "record (tools/still_preflight.py); REQUIRED "
                     "in full mode when --shotlist is given "
@@ -677,6 +684,65 @@ def main() -> int:
                               "determinism_check exit "
                               f"{det_rc} (see output above)"})
                 print(f"determinism_check: {det_outcome}, {secs}s")
+    elif args.samples_record:
+        # v2.11 (Class A1, item 12): a samples join records
+        # the determinism spot-check NOT_APPLICABLE — but only
+        # after the samples kind RE-DERIVES from the packaged
+        # project against the bound shotlist. The record's
+        # declared kind is not trusted: a full packet labelled
+        # samples is an ERROR here, not an N/A.
+        sr_detail, sr_outcome = None, "NOT_APPLICABLE"
+        try:
+            import hashlib
+            sr = json.loads(Path(args.samples_record)
+                            .expanduser().read_text())
+            sl_bytes = Path(args.shotlist).expanduser() \
+                .read_bytes() if args.shotlist else b""
+            if not args.shotlist or sr.get("shotlist_sha256") \
+                    != hashlib.sha256(sl_bytes).hexdigest():
+                sr_outcome = "ERROR"
+                sr_detail = ("the samples record does not "
+                             "bind the join's shotlist by "
+                             "hash — the samples derivation "
+                             "cannot run")
+            else:
+                import importlib.util as _ilu
+                _spec = _ilu.spec_from_file_location(
+                    "package_render_inputs",
+                    TOOLS / "package_render_inputs.py")
+                _pri = _ilu.module_from_spec(_spec)
+                _spec.loader.exec_module(_pri)
+                _data = json.loads(
+                    (Path(args.project) / "src" / "data.json")
+                    .read_text())
+                _pkg_ids, _pkg_res = _pri._data_envelope(_data)
+                _plan_ids = [s["shot_id"] for s in
+                             json.loads(sl_bytes)["shots"]]
+                _kind = _pri.derive_package_kind(
+                    _pkg_ids, _pkg_res, _plan_ids)
+                if _kind != "SAMPLES":
+                    sr_outcome = "ERROR"
+                    sr_detail = ("the package claims samples "
+                                 "but derives " + _kind
+                                 + " against the plan envelope "
+                                 "— refusing the NOT_APPLICABLE "
+                                 "determinism record")
+                else:
+                    sr_detail = ("samples kind re-derived "
+                                 "against the plan envelope "
+                                 "(package_render_inputs "
+                                 "derivation); no preflight "
+                                 "record exists for a samples "
+                                 "join, so the spot-check did "
+                                 "not run")
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            sr_outcome = "ERROR"
+            sr_detail = ("the samples derivation could not "
+                         "run: " + str(exc)[:160])
+        det_entries.append({
+            "gate": "determinism_check", "check_id": "spot-check",
+            "section": "", "outcome": sr_outcome,
+            "detail": sr_detail})
     elif args.shotlist:
         det_entries.append({
             "gate": "determinism_check", "check_id": "spot-check",

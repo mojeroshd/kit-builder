@@ -756,10 +756,18 @@ def main() -> int:
         face_check["shots_checked"] += 1
         face_check["subject_faces"] += len(out["faces"])
         for entry in out["adjudicated"]:
+            # v2.11 (Class A1, item 3): the record's copy of
+            # the receipt carries the face box (its scope),
+            # the decider and the expiry, so the seal can
+            # trace the entry to the bound adjudication row
+            # and verify the receipt stands.
             face_check["adjudicated"].append(
                 {"shot_id": sid,
+                 "face": entry["face"],
                  "coverage": entry["coverage"],
-                 "note": entry.get("note")})
+                 "note": entry.get("note"),
+                 "by": entry.get("by"),
+                 "expires": entry.get("expires")})
         for entry in out["violations"]:
             face_check["violations"].append(
                 {"shot_id": sid,
@@ -831,7 +839,12 @@ def main() -> int:
 
     record = {
         "tool": "still_preflight.py",
-        "version": "2.11",
+        # v2.11 (Class A1): no `version` self-stamp. The seal
+        # derives the record's era from its CONTENT (receipt,
+        # narration field, layer set, face bindings); a stamp
+        # the record writes about itself was a verdict input
+        # that restamping could move without touching any
+        # guarded verdict, so the field is deleted.
         "created": datetime.now(timezone.utc).isoformat(),
         "shotlist_sha256": sha256_bytes(shotlist_raw),
         "pool_sha256": sha256_bytes(Path(a.pool).read_bytes()),

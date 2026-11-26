@@ -182,16 +182,16 @@ jobs:
           echo "render inputs SHA-256 verified: $actual"
       - name: Extract render inputs
         run: unzip -q dl/render-inputs*.zip -d inputs
-      - name: Require a gate record among the inputs
-        run: |
-          if [ -f inputs/gates/preflight-record.json ]; then
-            echo "preflight record present: inputs/gates/preflight-record.json"
-          elif [ -f inputs/gates/samples-record.json ]; then
-            echo "samples package: inputs/gates/samples-record.json present (v2.10, D11 — a samples package is built before any stills exist and carries its own record kind by design; the join records the determinism spot-check NOT_APPLICABLE without a preflight record)"
-          else
-            echo "::error::render inputs carry neither gates/preflight-record.json nor gates/samples-record.json — a full render may only be joined from data a still-preflight bound (R4-B / R5-#26), and a samples package must carry its own record kind (v2.10, D11); re-package with tools/package_render_inputs.py"
-            exit 1
-          fi
+      - name: Verify the gate record derives from the package
+        # v2.11 (Class A1, item 12): presence is not a gate.
+        # The packager re-derives the record's claim from the
+        # extracted package itself — a preflight record must
+        # verify its self-hash and bind the packaged shotlist
+        # with the package deriving FULL; a samples record
+        # must bind the shotlist with the package re-deriving
+        # SAMPLES against the plan envelope. A full packet
+        # labelled "samples" refuses here.
+        run: python3 TOOLCHAIN/FROZEN_FORMAT_V1/tools/package_render_inputs.py --verify-inputs inputs
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
@@ -222,6 +222,7 @@ jobs:
           done
           GATEARGS=""
           [ -f inputs/gates/preflight-record.json ] && GATEARGS="--preflight-record inputs/gates/preflight-record.json"
+          [ -f inputs/gates/samples-record.json ] && GATEARGS="$GATEARGS --samples-record inputs/gates/samples-record.json"
           [ -f inputs/gates/shotlist.json ] && GATEARGS="$GATEARGS --shotlist inputs/gates/shotlist.json --manifest inputs/gates/manifest.json"
           PLAN_FRAMES=$(jq -r '.final_gates.plan_frames // empty' inputs/plan.json)
           FINAL_SEG=$(jq -r '.final_gates.segment // empty' inputs/plan.json)

@@ -1432,7 +1432,7 @@ def public_override_notes(record, base=None):
     return lines
 
 
-def _d6_machine_errors(entry, base=None):
+def _d6_machine_errors(entry, base=None, narration_sha256=None):
     """D6 as a machine rule (شورا decision, 2026-11-24; R5-#8).
 
     For governed scene_sample entries the text-hold verdict is
@@ -1526,7 +1526,8 @@ def _d6_machine_errors(entry, base=None):
     # records are additionally verified against the executed
     # code/config and RE-DERIVED. A hand-written record with the
     # right shape satisfies none of this.
-    blocked, fails, _notes = _d6_trust_errors(entry, base, preflight)
+    blocked, fails, _notes = _d6_trust_errors(
+        entry, base, preflight, narration_sha256=narration_sha256)
     errors.extend(blocked)
     errors.extend(fails)
     return errors
@@ -1602,59 +1603,65 @@ def _preflight_self_hash_ok(record):
     return _digest(canon) == stored
 
 
-# The first still_preflight writer that stamps a receipt
-# into its record (the 2.7 writer always does). A record
-# stamped by a writer of this era or later is a receipt-era
-# record; see _is_receipt_era.
-_RECEIPT_ERA_VERSION = (2, 7)
-
-
-def _writer_version_tuple(record):
-    """The writer version a preflight record stamps on
-    itself ('version' in the record), as a tuple of ints —
-    None when absent or unparseable."""
-    v = record.get('version')
-    if isinstance(v, (int, float)) and not isinstance(v, bool):
-        v = str(v)
-    if not isinstance(v, str):
-        return None
-    parts = []
-    for piece in v.strip().split('.'):
-        if not piece.isdigit():
-            return None
-        parts.append(int(piece))
-    return tuple(parts) or None
+def _is_face_era(record):
+    """Face-era membership, derived from the record's CONTENT
+    (v2.11, Class A1). A record is face-era when its content
+    carries the face layer's traces: the receipt binds
+    face_overlap.py, or the record binds a 540p manifest, or
+    its layers carry a face_overlap verdict, or it carries a
+    face_check section. Until this batch the era keyed on the
+    record's `version` SELF-STAMP — restamping the record
+    (a '2.9' string, or a JSON number 2.10 read back as 2.1)
+    moved it across the boundary without touching a single
+    verdict the era guards. The stamp is deleted as an input
+    (still_preflight no longer writes it); the content is
+    what the writer actually did, and it is what the seal
+    now reads."""
+    if not isinstance(record, dict):
+        return False
+    receipt = record.get('receipt')
+    tools = receipt.get('tools') if isinstance(receipt, dict) \
+        else None
+    if isinstance(tools, dict) and 'face_overlap.py' in tools:
+        return True
+    if isinstance(record.get('manifest_540p_sha256'), str):
+        return True
+    layers = record.get('layers')
+    if isinstance(layers, dict) and 'face_overlap' in layers:
+        return True
+    if isinstance(record.get('face_check'), dict):
+        return True
+    return False
 
 
 def _is_receipt_era(record):
     """Era discrimination (v2.7 fix round 1, harvest-7 N1
-    residual). The binding-level path exists for genuinely
-    pre-receipt records — everything sealed up to E9 carries
-    a writer version below 2.7 and no receipt. The marker is
-    the record's OWN writer version stamp: the receipt-era
-    writer (>= 2.7) always emits a receipt, so a record
-    stamped >= 2.7 without one had its receipt stripped (or
-    the writer was bypassed) and must not be downgraded to
-    stored-verdict acceptance by re-sealing its self-hash.
-    An absent or unparseable stamp cannot prove the current
-    era and stays on the legacy path — such records still
-    face every binding-level check."""
-    t = _writer_version_tuple(record)
-    return t is not None and t >= _RECEIPT_ERA_VERSION
-
-
-# The first still_preflight writer that binds the
-# face-overlap layer and the 540p layout pass (the 2.10
-# writer always emits both). Era-keyed exactly like the
-# receipt era: the requirement applies only to records
-# stamped >= 2.10, so pre-2.10 records (E9's sealed entry
-# included) verify exactly as before.
-_FACE_ERA_VERSION = (2, 10)
-
-
-def _is_face_era(record):
-    t = _writer_version_tuple(record)
-    return t is not None and t >= _FACE_ERA_VERSION
+    residual; v2.11, Class A1: derived from content, not the
+    deleted self-stamp). The binding-level path exists for
+    genuinely pre-receipt records — everything sealed up to
+    E9 carries no receipt and none of the receipt-era content
+    below. A record is receipt-era when it carries a receipt,
+    or the narration_sha256 field the receipt-era writers
+    emit (E9's v2.2 records do not carry the key at all), or
+    the full receipt-era layer set (validator..band_fit —
+    E9's six-layer set does not cover it), or it is face-era.
+    A record carrying receipt-era content WITHOUT its
+    receipt had the receipt stripped (or the writer was
+    bypassed) and must not be downgraded to stored-verdict
+    acceptance by re-sealing its self-hash. A record with no
+    receipt-era content stays on the legacy path — such
+    records still face every binding-level check."""
+    if not isinstance(record, dict):
+        return False
+    if isinstance(record.get('receipt'), dict):
+        return True
+    if 'narration_sha256' in record:
+        return True
+    layers = record.get('layers')
+    if isinstance(layers, dict) and set(
+            D6_GATE_MANIFEST['receipt_layers']) <= set(layers):
+        return True
+    return _is_face_era(record)
 
 
 def _find_packet_file_by_hash(base, want_sha):
@@ -1711,7 +1718,204 @@ def _load_overrides(base):
     return rows
 
 
-def _d6_trust_errors(entry, base, preflight):
+def _narration_verdict(preflight, expected_sha):
+    """The narration-binding verdict for a bound preflight
+    record (v2.11, Class A1, control row A1b / item 11
+    seal-side): 'exempt' (pre-receipt era, or the caller could
+    not compute the locked narration's digest), 'ok',
+    'unbound' (a receipt-era record whose narration_sha256 is
+    absent or null — the field its own writer always emits),
+    or 'mismatch' (the stamped hash is not the locked
+    narration's digest — the samples were gated on a different
+    narration than the one that was locked)."""
+    if not _is_receipt_era(preflight):
+        return 'exempt'
+    if expected_sha is None:
+        return 'exempt'
+    stamped = preflight.get('narration_sha256')
+    if not isinstance(stamped, str) or not stamped:
+        return 'unbound'
+    return 'ok' if stamped == expected_sha else 'mismatch'
+
+
+def _locked_narration_sha(record, base):
+    """The digest of the record's locked narration bytes, or
+    None when it cannot be computed here (no text_lock entry,
+    or its artifact is unavailable — the artifact's own
+    integrity is other checks' business)."""
+    if not isinstance(record, dict) or base is None:
+        return None
+    tl = record.get('stages', {}).get('text_lock')
+    if not isinstance(tl, dict):
+        return None
+    rel = tl.get('artifact')
+    if not isinstance(rel, str):
+        return None
+    try:
+        return _digest(_artifact_path(base, rel).read_bytes())
+    except (OSError, ValueError):
+        return None
+
+
+def _face_receipt_errors(entry, base, preflight, adjudicated):
+    """Whether the depiction receipts on a face-era record
+    STAND (v2.11, Class A1, item 3; adjudication-2 item A).
+
+    A receipt stands on the exceptions-register pattern: it
+    names its decider, it is scoped (shot + face box), it
+    carries an expiry, and the decision record is bound by
+    hash. The preflight record's face_adjudications_sha256
+    must name a file in the packet; every adjudicated entry
+    in the record must trace to a row of that file (shot +
+    box, via face_overlap's own matcher); the row must name
+    a decider (`by`) and an `expires` date unexpired on the
+    entry's applicability date; and the record's own copy of
+    the receipt must carry the same decider and expiry — a
+    record may not quietly re-date or re-attribute a receipt.
+    Any failure is a FAIL: an unsigned or unbound override
+    does not stand."""
+    P = "stage 'scene_sample' D6"
+    want = preflight.get('face_adjudications_sha256')
+    if not isinstance(want, str) or not want:
+        return [P + ': the preflight face_check carries '
+                'adjudicated depiction(s) but the record binds '
+                'no face_adjudications_sha256 — an unbound '
+                'override does not stand (v2.11, Class A1, '
+                'item 3)']
+    path = _find_packet_file_by_hash(base, want)
+    if path is None:
+        return [P + ': the adjudications file bound by '
+                'face_adjudications_sha256 ('
+                + want[:12] + '…) is not in the packet — an '
+                'unbound override does not stand (v2.11, '
+                'Class A1, item 3)']
+    try:
+        rows = json.loads(path.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return [P + ': the bound adjudications file at '
+                + str(path) + ' cannot be read — the receipts '
+                'cannot be verified (v2.11, Class A1, item 3)']
+    if isinstance(rows, dict):
+        rows = rows.get('adjudications')
+    if not isinstance(rows, list):
+        return [P + ': the bound adjudications file at '
+                + str(path) + ' is not a list of rows — the '
+                'receipts cannot be verified (v2.11, Class '
+                'A1, item 3)']
+    sys.path.insert(0, str(_frozen_tools_dir()))
+    import face_overlap as _fo
+    app_date = _applicability_date(entry) \
+        if isinstance(entry, dict) else date.today()
+    errors = []
+    for adj in adjudicated:
+        label = (P + ': adjudicated depiction on shot '
+                 + str(adj.get('shot_id')
+                       if isinstance(adj, dict) else '?'))
+        if not isinstance(adj, dict) \
+                or not isinstance(adj.get('face'), dict):
+            errors.append(label + ' carries no face box — '
+                          'an unscoped receipt does not stand '
+                          '(v2.11, Class A1, item 3)')
+            continue
+        row = _fo.adjudication_for(rows, adj.get('shot_id'),
+                                   adj['face'])
+        if row is None:
+            errors.append(label + ' traces to no depiction '
+                          'row in the bound adjudications '
+                          'file — an unbound override does '
+                          'not stand (v2.11, Class A1, item 3)')
+            continue
+        by = row.get('by')
+        if not isinstance(by, str) or not by.strip():
+            errors.append(label + ': the adjudication row '
+                          'names no decider (`by`) — an '
+                          'unsigned override does not stand '
+                          '(v2.11, Class A1, item 3)')
+        elif adj.get('by') != by:
+            errors.append(label + ": the record's copy of "
+                          'the receipt names decider '
+                          + repr(adj.get('by')) + ' but the '
+                          'bound row names ' + repr(by)
+                          + ' (v2.11, Class A1, item 3)')
+        expires = _parse_date(row.get('expires'))
+        if expires is None:
+            errors.append(label + ': the adjudication row '
+                          'carries no parseable `expires` — '
+                          'a receipt without an expiry does '
+                          'not stand (v2.11, Class A1, item 3)')
+        elif app_date is not None and expires < app_date:
+            errors.append(label + ': the adjudication row '
+                          'expired ' + str(row.get('expires'))
+                          + ', before this entry\'s '
+                          'applicability date '
+                          + app_date.isoformat() + ' — an '
+                          'expired receipt does not stand '
+                          '(v2.11, Class A1, item 3)')
+        if adj.get('expires') != row.get('expires'):
+            errors.append(label + ": the record's copy of "
+                          'the receipt carries expiry '
+                          + repr(adj.get('expires')) + ' but '
+                          'the bound row carries '
+                          + repr(row.get('expires'))
+                          + ' (v2.11, Class A1, item 3)')
+    return errors
+
+
+def _face_content_errors(entry, base, preflight):
+    """The face verdict DERIVED from face_check content
+    (v2.11, Class A1, item 3). Until this batch the seal read
+    only the stored layers.face_overlap verdict for the face
+    layer, so a record could carry a photographic-face
+    violation in face_check.violations under a PASS layer
+    and seal (the PASS-with-recorded-violation shape). The
+    derivation: recorded violations FAIL, whatever the layer
+    claims; adjudicated depictions stand only as receipts
+    (_face_receipt_errors)."""
+    fc = preflight.get('face_check')
+    if not isinstance(fc, dict):
+        return []  # a missing section is the era block's BLOCKED
+    P = "stage 'scene_sample' D6"
+    errors = []
+    violations = fc.get('violations')
+    if isinstance(violations, list) and violations:
+        errors.append(
+            P + ': the preflight face_check records '
+            + str(len(violations)) + ' unadjudicated face '
+            'violation(s) — the face verdict is derived from '
+            'the face_check content at seal time, and a '
+            'recorded violation fails the seal whatever the '
+            'stored layer verdict claims (v2.11, Class A1, '
+            'item 3)')
+    adjudicated = fc.get('adjudicated')
+    if isinstance(adjudicated, list) and adjudicated:
+        errors.extend(_face_receipt_errors(
+            entry, base, preflight, adjudicated))
+    return errors
+
+
+def _derived_face_status(preflight, base, entry=None):
+    """The seal's derived face status for a preflight record:
+    'PASS', 'ADJUDICATED' (violations excused by standing
+    depiction receipts — a visible non-PASS status, never a
+    plain PASS), 'FAIL', or None when the record is not
+    face-era or carries no face_check to derive from. This
+    is the status value the brief's depiction fixture
+    asserts on; _seal_diff stores it on the entry."""
+    if not _is_face_era(preflight):
+        return None
+    fc = preflight.get('face_check')
+    if not isinstance(fc, dict):
+        return None
+    if _face_content_errors(entry, base, preflight):
+        return 'FAIL'
+    adjudicated = fc.get('adjudicated')
+    if isinstance(adjudicated, list) and adjudicated:
+        return 'ADJUDICATED'
+    return 'PASS'
+
+
+def _d6_trust_errors(entry, base, preflight,
+                     narration_sha256=None):
     """C-RT04 + Group H checks over a resolved preflight record.
 
     Returns (blocked, fails, overridden_notes): missing or
@@ -1780,15 +1984,18 @@ def _d6_trust_errors(entry, base, preflight):
     if not isinstance(receipt, dict) and _is_receipt_era(preflight):
         blocked.append(('receipt_stripped',
                         P + ' is BLOCKED: the bound preflight '
-                        'record is stamped with writer version '
-                        + str(preflight.get('version')) + ' — a '
-                        'receipt-era writer, which always emits '
-                        'a receipt — but the record carries '
-                        'none: the receipt was stripped or the '
-                        'writer was bypassed. Binding-level '
+                        'record carries receipt-era content '
+                        '(the receipt-era layer set, a '
+                        'narration_sha256 field, or face-era '
+                        'bindings — the signals _is_receipt_era '
+                        'derives the era from) but no receipt: '
+                        'the receipt was stripped or the writer '
+                        'was bypassed. Binding-level '
                         'verification is reserved for genuinely '
                         'pre-receipt records (v2.7 fix round 1, '
-                        'harvest-7 N1)'))
+                        'harvest-7 N1; v2.11, Class A1: era from '
+                        'content, not the deleted version '
+                        'self-stamp)'))
     if isinstance(receipt, dict):
         # v2.9 (item 11; audit-3 #2): the record's layers
         # verdicts and the receipt's exit_status used to be
@@ -1863,15 +2070,17 @@ def _d6_trust_errors(entry, base, preflight):
                             'the receipt is stale; re-run the '
                             'preflight (v2.7 trust model, H3/H4)'))
         if _is_face_era(preflight):
-            # v2.10 (items B + D3): a >= 2.10 writer always
+            # v2.10 (items B + D3): a face-era writer always
             # runs the face-overlap layer and the 540p layout
             # pass and binds both, so their absence means the
             # record was stripped or the writer bypassed —
             # BLOCKED, never downgraded. The face tool's hash
             # verifies inside this era block, NOT in the flat
             # receipt_tools manifest: that loop runs for every
-            # receipt-era record and would block pre-2.10
+            # receipt-era record and would block pre-face-era
             # records whose receipts predate the tool.
+            # (v2.11, Class A1: the era itself now derives
+            # from the record's content — _is_face_era.)
             layers = preflight.get('layers')
             face_verdict = (layers.get('face_overlap')
                             if isinstance(layers, dict)
@@ -1879,11 +2088,11 @@ def _d6_trust_errors(entry, base, preflight):
             if face_verdict is None:
                 blocked.append(('face_layer', P + ' is '
                                 'BLOCKED: the bound preflight '
-                                'record is stamped >= 2.10 but '
-                                'its layers carry no '
-                                'face_overlap verdict — the '
-                                '2.10 writer always emits one '
-                                '(v2.10, item B)'))
+                                'record is face-era (by its '
+                                'content) but its layers carry '
+                                'no face_overlap verdict — the '
+                                'face-era writer always emits '
+                                'one (v2.10, item B)'))
             elif str(face_verdict).upper() != 'PASS':
                 fails.append(P + ': the preflight layer '
                              'face_overlap reports '
@@ -1894,18 +2103,20 @@ def _d6_trust_errors(entry, base, preflight):
                               dict):
                 blocked.append(('face_layer', P + ' is '
                                 'BLOCKED: the bound preflight '
-                                'record is stamped >= 2.10 but '
-                                'carries no face_check section '
+                                'record is face-era (by its '
+                                'content) but carries no '
+                                'face_check section '
                                 '(v2.10, item B)'))
             if not isinstance(
                     preflight.get('manifest_540p_sha256'),
                     str):
                 blocked.append(('layout_540p', P + ' is '
                                 'BLOCKED: the bound preflight '
-                                'record is stamped >= 2.10 but '
-                                'binds no manifest_540p_sha256 '
-                                '— the 540p layout pass is not '
-                                'bound (v2.10, D3)'))
+                                'record is face-era (by its '
+                                'content) but binds no '
+                                'manifest_540p_sha256 — the '
+                                '540p layout pass is not bound '
+                                '(v2.10, D3)'))
             face_tool = tools_dir / 'face_overlap.py'
             face_now = (_digest(face_tool.read_bytes())
                         if face_tool.is_file() else None)
@@ -2047,6 +2258,41 @@ def _d6_trust_errors(entry, base, preflight):
                                 'stored margin is not the '
                                 'computed one (v2.9, harvest-7 '
                                 'audit-4 F8)')
+    # v2.11 (Class A1, control row A1b): the narration the
+    # samples were gated on is re-derived at seal time — the
+    # preflight record's narration_sha256 is recomputed from
+    # the locked narration (the caller supplies its digest).
+    # A mismatch is a re-derivation contradiction (FAIL); a
+    # receipt-era record with no narration binding is BLOCKED
+    # (reason key narration_unbound, excusable like the other
+    # BLOCKED reasons). Pre-receipt records are exempt by
+    # content era.
+    verdict = _narration_verdict(preflight, narration_sha256)
+    if verdict == 'unbound':
+        blocked.append(('narration_unbound',
+                        P + ' is BLOCKED: the bound preflight '
+                        'record is receipt-era (by its content) '
+                        'but carries no narration_sha256 — the '
+                        'narration its samples were gated on '
+                        'is unbound (v2.11, Class A1, item 11)'))
+    elif verdict == 'mismatch':
+        fails.append(P + ': the preflight record\'s '
+                     'narration_sha256 ('
+                     + str(preflight.get('narration_sha256'))[:12]
+                     + '…) does not match the locked narration '
+                     'recomputed at seal time ('
+                     + str(narration_sha256)[:12] + '…) — the '
+                     'samples were gated on a different '
+                     'narration than the one that was locked '
+                     '(v2.11, Class A1, item 11)')
+    # v2.11 (Class A1, item 3): the face verdict is derived
+    # from the face_check content — recorded violations FAIL
+    # under any stored layer verdict, and adjudicated
+    # depictions stand only as hash-bound receipts naming a
+    # decider, a scope and an expiry.
+    if _is_face_era(preflight):
+        fails.extend(_face_content_errors(entry, base,
+                                          preflight))
     # H6 + v2.9 (item 10): loud overrides excuse BLOCKED items
     # bound to this record's file hash — never FAILs, and
     # (new) only the reason keys the row names in "excuses".
@@ -2158,6 +2404,15 @@ def _seal_diff(entry, base, preflight, overridden_notes):
         'overrides_applied': list(overridden_notes),
         'na_rules': na,
         'incomplete': diff_incomplete,
+        # v2.11 (Class A1, item 3): the DERIVED face status —
+        # present only for face-era records. ADJUDICATED is a
+        # visible non-PASS status: the depiction receipts
+        # stood, and the summary says so instead of folding
+        # them into a plain PASS.
+        'face_status': (_derived_face_status(
+            preflight, base, entry)
+            if isinstance(preflight, dict)
+            and _is_face_era(preflight) else None),
     }
 
 
@@ -2294,6 +2549,160 @@ def _d15_machine_errors(entry, base=None, record_path=None):
             + '; '.join(waiver) + ' (docs/STAGE_RULES.md, D15)']
 
 
+def _preflight_kind(preflight):
+    """The DERIVED kind of a bound gate record (v2.11, Class
+    A1, item 12): 'samples' for a samples-package record,
+    'full' for a record carrying the preflight structure, and
+    'unknown' for anything else. The declared kind is never
+    trusted on its own — a samples record is recognised by
+    its samples-package kind field, a preflight record by
+    the structure only still_preflight writes."""
+    if not isinstance(preflight, dict):
+        return 'unknown'
+    if preflight.get('kind') == 'samples-package':
+        return 'samples'
+    if isinstance(preflight.get('window_gates'), dict) \
+            or isinstance(preflight.get('shotlist_sha256'), str):
+        return 'full'
+    return 'unknown'
+
+
+def _packet_file_by_self_hash(base, want):
+    """The packet file whose parsed record_sha256 equals
+    `want` (the preflight record's self-hash), or None. The
+    search is by content, never by name (the C-RT04 pattern);
+    files too large to be a gate record are skipped."""
+    if base is None or not isinstance(want, str):
+        return None
+    try:
+        candidates = sorted(p for p in Path(base).rglob('*')
+                            if p.is_file())
+    except OSError:
+        return None
+    for p in candidates:
+        try:
+            if p.stat().st_size > 8 * 1024 * 1024:
+                continue
+            data = json.loads(p.read_text(encoding='utf-8'),
+                              object_pairs_hook=_no_dup_keys)
+        except (OSError, ValueError):
+            continue
+        if isinstance(data, dict) \
+                and data.get('record_sha256') == want:
+            return data
+    return None
+
+
+def _full_render_preflight_errors(record, entry, base):
+    """The governed full_render preflight binding, DERIVED
+    (v2.11, Class A1, item 12). Until this batch nothing at
+    the full_render seal required a preflight binding at
+    all — E10's sealed entry carries `preflight = null` and
+    verified clean. The binding now resolves, in order:
+    (1) the entry's `preflight` {artifact, sha256};
+    (2) an artifact-internal `preflight_record` / `preflight`
+    binding (the _bound_preflight fallback pattern);
+    (3) the artifact's `inputs.preflight_record_sha256` —
+    the packet file carrying that record self-hash (E10's
+    shipped shape: its full-render record names the
+    preflight record's self-hash, so the binding derives
+    with no sealed-record edit). Missing or unresolvable →
+    refuse; a bound record whose DERIVED kind is samples →
+    refuse; the narration re-derivation (A1b) runs on the
+    resolved record exactly as at scene_sample."""
+    if not _is_governed(entry) or base is None:
+        return []
+    P = "stage 'full_render'"
+    artifact_data = None
+    rel = entry.get('artifact')
+    if isinstance(rel, str):
+        try:
+            artifact_data = json.loads(
+                _artifact_path(base, rel).read_text(
+                    encoding='utf-8'))
+        except (OSError, ValueError):
+            artifact_data = None
+    binding = entry.get('preflight')
+    if not isinstance(binding, dict) \
+            and isinstance(artifact_data, dict):
+        for key in ('preflight_record', 'preflight'):
+            if isinstance(artifact_data.get(key), dict):
+                binding = artifact_data[key]
+                break
+    preflight = None
+    if isinstance(binding, dict):
+        ref = (binding.get('artifact') or binding.get('file')
+               or binding.get('ref'))
+        want = binding.get('sha256')
+        resolved = _resolve_triage(base, ref) \
+            if isinstance(ref, str) else None
+        if resolved is None or not isinstance(want, str):
+            return [P + ': the bound preflight record does '
+                    'not resolve to an existing packet file '
+                    'with a recorded hash (v2.11, Class A1, '
+                    'item 12)']
+        if _digest(resolved.read_bytes()) != want:
+            return [P + ': the preflight record at ' + ref
+                    + ' has changed since it was bound '
+                    '(SHA-256 mismatch) (v2.11, Class A1, '
+                    'item 12)']
+        try:
+            preflight = json.loads(
+                resolved.read_text(encoding='utf-8'),
+                object_pairs_hook=_no_dup_keys)
+        except ValueError:
+            return [P + ': the bound preflight record at '
+                    + ref + ' is not readable JSON (v2.11, '
+                    'Class A1, item 12)']
+    elif isinstance(artifact_data, dict):
+        inputs = artifact_data.get('inputs')
+        named = inputs.get('preflight_record_sha256') \
+            if isinstance(inputs, dict) else None
+        if isinstance(named, str):
+            preflight = _packet_file_by_self_hash(base, named)
+            if preflight is None:
+                return [P + ': the full-render artifact names '
+                        'preflight_record_sha256 '
+                        + named[:12] + '… but no packet file '
+                        'carries that record self-hash — the '
+                        'binding does not derive (v2.11, '
+                        'Class A1, item 12)']
+    if preflight is None:
+        return [P + ' is BLOCKED: a governed full_render '
+                'entry must bind its preflight record '
+                'derivably — on the entry, inside the '
+                'artifact, or by the artifact\'s '
+                'inputs.preflight_record_sha256 — and none '
+                'of the three derivations resolves (v2.11, '
+                'Class A1, item 12)']
+    kind = _preflight_kind(preflight)
+    if kind == 'samples':
+        return [P + ': the bound gate record derives as a '
+                'samples record — a samples-kind record '
+                'bound at a full_render seal is refused '
+                '(v2.11, Class A1, item 12)']
+    if kind != 'full':
+        return [_check_runner().incomplete_marker(
+            P + ': the bound gate record\'s kind could not '
+            'be derived — it carries neither the preflight '
+            'structure nor a samples kind (v2.11, Class A1, '
+            'item 12)')]
+    verdict = _narration_verdict(
+        preflight, _locked_narration_sha(record, base))
+    if verdict == 'unbound':
+        return [P + ' is BLOCKED: the bound preflight '
+                'record is receipt-era (by its content) but '
+                'carries no narration_sha256 — the narration '
+                'its samples were gated on is unbound '
+                '(v2.11, Class A1, item 11)']
+    if verdict == 'mismatch':
+        return [P + ': the preflight record\'s '
+                'narration_sha256 does not match the locked '
+                'narration recomputed at seal time '
+                '(v2.11, Class A1, item 11)']
+    return []
+
+
 def stage_rule_errors(record, stage, entry=None, base=None,
                       record_path=None):
     """Hard-rule violations of one stage entry (docs/STAGE_RULES.md).
@@ -2382,11 +2791,19 @@ def stage_rule_errors(record, stage, entry=None, base=None,
         # path: _previous_stage_errors calls stage_rule_errors,
         # so a scene_sample whose hold verdict fails blocks the
         # full_render record exactly like D13/D14.
-        errors.extend(_d6_machine_errors(entry, base=base))
+        errors.extend(_d6_machine_errors(
+            entry, base=base,
+            narration_sha256=_locked_narration_sha(record, base)))
         # D15 machine enforcement runs on the same path, so an
         # over-cap mix blocks the full_render transition too.
         errors.extend(_d15_machine_errors(
             entry, base=base, record_path=record_path))
+    if stage == 'full_render':
+        # v2.11 (Class A1, item 12): the governed full_render
+        # preflight binding is derived, never merely declared
+        # — see _full_render_preflight_errors.
+        errors.extend(_full_render_preflight_errors(
+            record, entry, base))
     full = list(ATTESTATION_RULES[stage])
     if stage == 'scene_sample' and not d6_machine:
         # Grandfathered entries keep D6 in the attestation set,
