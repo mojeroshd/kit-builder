@@ -1,0 +1,305 @@
+v2.11 Batch 2 fixture suite — RED RUN against the batch-start code (HEAD e2b7ee1 + ledger commits 08d120c/9c457ea; no production code changed). Command: python3 -B scripts/test_v211_batch2.py. Result: 35 tests, 24 failures + 5 errors, 6 designed controls passing (D-4 era control, A-4 must-build controls x2, A-5 verify-refuses via absent flag, A-7 Batch 1 control, M-2 true-quote control). The 5 errors are red-by-absence of the new APIs (_derived_face_status, derive_package_kind x2, samples-record derived_kind field, pool_src module). Two earlier runs (red-run-1/2 in runtime/v211-batch2-work/) carried fixture-authoring bugs only — a sys.path shadowing of the native episode_state module and record_stage's evidence argument shape — fixed in the suite before this run; the code under test was untouched. Verbatim output follows.
+
+test_a1_restamp_moves_no_verdict (__main__.A1EraFixtures.test_a1_restamp_moves_no_verdict) ... FAIL
+test_a2_narration_sha_recomputed_at_seal (__main__.A1EraFixtures.test_a2_narration_sha_recomputed_at_seal) ... FAIL
+test_a3_expired_receipt_falls (__main__.A1FaceFixtures.test_a3_expired_receipt_falls) ... FAIL
+test_a3_standing_receipt_derives_adjudicated (__main__.A1FaceFixtures.test_a3_standing_receipt_derives_adjudicated) ... ERROR
+test_a3_unbound_receipt_falls (__main__.A1FaceFixtures.test_a3_unbound_receipt_falls) ... FAIL
+test_a3_unsigned_receipt_falls (__main__.A1FaceFixtures.test_a3_unsigned_receipt_falls) ... FAIL
+test_a3_violation_under_pass_layer_fails (__main__.A1FaceFixtures.test_a3_violation_under_pass_layer_fails) ... FAIL
+test_a4_artifact_inputs_binding_resolves (__main__.A1FullRenderBinding.test_a4_artifact_inputs_binding_resolves) ... ok
+test_a4_entry_bound_preflight_passes (__main__.A1FullRenderBinding.test_a4_entry_bound_preflight_passes) ... ok
+test_a4_samples_kind_binding_refuses (__main__.A1FullRenderBinding.test_a4_samples_kind_binding_refuses) ... FAIL
+test_a4_unbound_full_render_refuses (__main__.A1FullRenderBinding.test_a4_unbound_full_render_refuses) ... FAIL
+test_a4_unknown_preflight_hash_refuses (__main__.A1FullRenderBinding.test_a4_unknown_preflight_hash_refuses) ... FAIL
+test_a5_derivation_unit (__main__.A1PackagerKind.test_a5_derivation_unit) ... ERROR
+test_a5_e8_full_packet_derives_full (__main__.A1PackagerKind.test_a5_e8_full_packet_derives_full) ... ERROR
+test_a5_full_count_at_proxy_is_incomplete (__main__.A1PackagerKind.test_a5_full_count_at_proxy_is_incomplete) ... FAIL
+test_a5_full_packet_labelled_samples_refuses (__main__.A1PackagerKind.test_a5_full_packet_labelled_samples_refuses) ... FAIL
+test_a5_subset_samples_packages (__main__.A1PackagerKind.test_a5_subset_samples_packages) ... ERROR
+test_a5_verify_inputs_accepts_preflight_full (__main__.A1PackagerKind.test_a5_verify_inputs_accepts_preflight_full) ... FAIL
+test_a5_verify_inputs_accepts_true_samples (__main__.A1PackagerKind.test_a5_verify_inputs_accepts_true_samples) ... FAIL
+test_a5_verify_inputs_refuses_mislabelled_full (__main__.A1PackagerKind.test_a5_verify_inputs_refuses_mislabelled_full) ... ok
+test_a6_workflow_gate_step (__main__.A1PackagerKind.test_a6_workflow_gate_step) ... FAIL
+test_a7_seven_package_stub_refuses (__main__.A1PackagerKind.test_a7_seven_package_stub_refuses) ... ok
+test_d1_history_rewritten_clone_passes (__main__.DateFixtures.test_d1_history_rewritten_clone_passes) ... FAIL
+test_d2_epoch_and_removed_git_clones_identical (__main__.DateFixtures.test_d2_epoch_and_removed_git_clones_identical) ... FAIL
+test_d3_forged_declared_date_moves_no_verdict (__main__.DateFixtures.test_d3_forged_declared_date_moves_no_verdict) ... FAIL
+test_d4_pre_v29_record_keeps_its_eras_rules (__main__.DateFixtures.test_d4_pre_v29_record_keeps_its_eras_rules) ... ok
+test_d5_release_day_lock_binds_the_releases_checks (__main__.DateFixtures.test_d5_release_day_lock_binds_the_releases_checks) ... FAIL
+test_d5b_release_dates_derive_from_the_table (__main__.DateFixtures.test_d5b_release_dates_derive_from_the_table) ... FAIL
+test_d6_receipt_chain_order_refuses (__main__.DateFixtures.test_d6_receipt_chain_order_refuses) ... FAIL
+test_m1_probe_check_propagates_to_all_three_paths (__main__.M2Fixtures.test_m1_probe_check_propagates_to_all_three_paths) ... FAIL
+test_m2_fabricated_quote_fails_at_transition (__main__.M2Fixtures.test_m2_fabricated_quote_fails_at_transition) ... FAIL
+test_m2_fabricated_quote_refuses_at_record (__main__.M2Fixtures.test_m2_fabricated_quote_refuses_at_record) ... FAIL
+test_m2_true_quote_records (__main__.M2Fixtures.test_m2_true_quote_records) ... ok
+test_m3_proof_refuses_at_record (__main__.M2Fixtures.test_m3_proof_refuses_at_record) ... FAIL
+test_m4_pool_membership (__main__.M2Fixtures.test_m4_pool_membership) ... ERROR
+
+======================================================================
+ERROR: test_a3_standing_receipt_derives_adjudicated (__main__.A1FaceFixtures.test_a3_standing_receipt_derives_adjudicated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/studio-work/kit-wt-v211/scripts/test_v211_batch2.py", line 504, in test_a3_standing_receipt_derives_adjudicated
+    status = E._derived_face_status(rec, self.dir)
+             ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'episode_state' has no attribute '_derived_face_status'
+
+======================================================================
+ERROR: test_a5_derivation_unit (__main__.A1PackagerKind.test_a5_derivation_unit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/studio-work/kit-wt-v211/scripts/test_v211_batch2.py", line 618, in test_a5_derivation_unit
+    derive = pri.derive_package_kind
+             ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'package_render_inputs' has no attribute 'derive_package_kind'
+
+======================================================================
+ERROR: test_a5_e8_full_packet_derives_full (__main__.A1PackagerKind.test_a5_e8_full_packet_derives_full)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/studio-work/kit-wt-v211/scripts/test_v211_batch2.py", line 638, in test_a5_e8_full_packet_derives_full
+    self.assertEqual(pri.derive_package_kind(
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'package_render_inputs' has no attribute 'derive_package_kind'
+
+======================================================================
+ERROR: test_a5_subset_samples_packages (__main__.A1PackagerKind.test_a5_subset_samples_packages)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/studio-work/kit-wt-v211/scripts/test_v211_batch2.py", line 703, in test_a5_subset_samples_packages
+    self.assertEqual(rec['derived_kind'], 'SAMPLES')
+                     ~~~^^^^^^^^^^^^^^^^
+KeyError: 'derived_kind'
+
+======================================================================
+ERROR: test_m4_pool_membership (__main__.M2Fixtures.test_m4_pool_membership)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/studio-work/kit-wt-v211/scripts/test_v211_batch2.py", line 923, in test_m4_pool_membership
+    import pool_src
+ModuleNotFoundError: No module named 'pool_src'
+
+======================================================================
+FAIL: test_a1_restamp_moves_no_verdict (__main__.A1EraFixtures.test_a1_restamp_moves_no_verdict)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/studio-work/kit-wt-v211/scripts/test_v211_batch2.py", line 370, in test_a1_restamp_moves_no_verdict
+    self.assertEqual(errs, first,
+AssertionError: Lists differ: ["sta[159 chars]/H4)"] != ["sta[159 chars]/H4)", "stage 'scene_sample' D6 is BLOCKED: th[598 chars] B)"]
+
+Second list contains 4 additional elements.
+First extra element 1:
+"stage 'scene_sample' D6 is BLOCKED: the bound preflight record is stamped >= 2.10 but its layers carry no face_overlap verdict — the 2.10 writer always emits one (v2.10, item B)"
+
+Diff is 962 characters long. Set self.maxDiff to None to see it. : stamped 2.9 moved the verdict
+
+======================================================================
+FAIL: test_a2_narration_sha_recomputed_at_seal (__main__.A1EraFixtures.test_a2_narration_sha_recomputed_at_seal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/studio-work/kit-wt-v211/scripts/test_v211_batch2.py", line 435, in test_a2_narration_sha_recomputed_at_seal
+    self.assertTrue(
+AssertionError: False is not true : a forged narration hash must refuse: ["stage 'scene_sample' D15 is BLOCKED: the bound preflight record carries no asset_mix text_flat_pct — the mix verdict cannot be read (docs/STAGE_RULES.md, D15)"]
+
+======================================================================
+FAIL: test_a3_expired_receipt_falls (__main__.A1FaceFixtures.test_a3_expired_receipt_falls)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/studio-work/kit-wt-v211/scripts/test_v211_batch2.py", line 521, in test_a3_expired_receipt_falls
+    self.assertTrue(any('face' in e.lower() for e in errs),
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_a3_unbound_receipt_falls (__main__.A1FaceFixtures.test_a3_unbound_receipt_falls)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/studio-work/kit-wt-v211/scripts/test_v211_batch2.py", line 528, in test_a3_unbound_receipt_falls
+    self.assertTrue(any('face' in e.lower() for e in errs),
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_a3_unsigned_receipt_falls (__main__.A1FaceFixtures.test_a3_unsigned_receipt_falls)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/studio-work/kit-wt-v211/scripts/test_v211_batch2.py", line 512, in test_a3_unsigned_receipt_falls
+    self.assertTrue(any('face' in e.lower() for e in errs),
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_a3_violation_under_pass_layer_fails (__main__.A1FaceFixtures.test_a3_violation_under_pass_layer_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/studio-work/kit-wt-v211/scripts/test_v211_batch2.py", line 492, in test_a3_violation_under_pass_layer_fails
+    self.assertTrue(
+AssertionError: False is not true : a recorded violation under a PASS layer must FAIL the seal: []
+
+======================================================================
+FAIL: test_a4_samples_kind_binding_refuses (__main__.A1FullRenderBinding.test_a4_samples_kind_binding_refuses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/studio-work/kit-wt-v211/scripts/test_v211_batch2.py", line 599, in test_a4_samples_kind_binding_refuses
+    self.assertTrue(any('samples' in e for e in errs),
+AssertionError: False is not true : ["stage 'full_render' must carry a stills_review record {pack_ref, pack_sha256, routes, triage_ref, muted_probe}: a cold review of the assembled stills pack is required before the video render (docs/STAGE_RULES.md, F8)"]
+
+======================================================================
+FAIL: test_a4_unbound_full_render_refuses (__main__.A1FullRenderBinding.test_a4_unbound_full_render_refuses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/studio-work/kit-wt-v211/scripts/test_v211_batch2.py", line 570, in test_a4_unbound_full_render_refuses
+    self.assertTrue(any('preflight' in e for e in errs),
+AssertionError: False is not true : ["stage 'full_render' must carry a stills_review record {pack_ref, pack_sha256, routes, triage_ref, muted_probe}: a cold review of the assembled stills pack is required before the video render (docs/STAGE_RULES.md, F8)"]
+
+======================================================================
+FAIL: test_a4_unknown_preflight_hash_refuses (__main__.A1FullRenderBinding.test_a4_unknown_preflight_hash_refuses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/studio-work/kit-wt-v211/scripts/test_v211_batch2.py", line 588, in test_a4_unknown_preflight_hash_refuses
+    self.assertTrue(any('preflight' in e for e in errs),
+AssertionError: False is not true : ["stage 'full_render' must carry a stills_review record {pack_ref, pack_sha256, routes, triage_ref, muted_probe}: a cold review of the assembled stills pack is required before the video render (docs/STAGE_RULES.md, F8)"]
+
+======================================================================
+FAIL: test_a5_full_count_at_proxy_is_incomplete (__main__.A1PackagerKind.test_a5_full_count_at_proxy_is_incomplete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/studio-work/kit-wt-v211/scripts/test_v211_batch2.py", line 720, in test_a5_full_count_at_proxy_is_incomplete
+    self.assertEqual(r.returncode, 3,
+AssertionError: 0 != 3 : packaged 7 project files + plan.json (SegA) -> /tmp/tmpfct7k94t/inputs.zip (0.0 MB)
+sha256: 6acbbed2ca2fb45750a12f0841c9430244d7cd1e648d2d3c6fd67dfc2bdb8741 (pass as the render workflow's inputs_sha256 dispatch input)
+
+
+======================================================================
+FAIL: test_a5_full_packet_labelled_samples_refuses (__main__.A1PackagerKind.test_a5_full_packet_labelled_samples_refuses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/studio-work/kit-wt-v211/scripts/test_v211_batch2.py", line 710, in test_a5_full_packet_labelled_samples_refuses
+    self.assertNotEqual(r.returncode, 0,
+AssertionError: 0 == 0 : a full packet labelled samples must refuse at packaging
+
+======================================================================
+FAIL: test_a5_verify_inputs_accepts_preflight_full (__main__.A1PackagerKind.test_a5_verify_inputs_accepts_preflight_full)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/studio-work/kit-wt-v211/scripts/test_v211_batch2.py", line 778, in test_a5_verify_inputs_accepts_preflight_full
+    self.assertEqual(r.returncode, 0,
+AssertionError: 2 != 0 : EFLIGHT_RECORD]
+                                [--samples] [--package-json PACKAGE_JSON]
+                                [--package-lock PACKAGE_LOCK]
+                                [--plan-frames PLAN_FRAMES]
+package_render_inputs.py: error: the following arguments are required: --project, --out
+
+
+======================================================================
+FAIL: test_a5_verify_inputs_accepts_true_samples (__main__.A1PackagerKind.test_a5_verify_inputs_accepts_true_samples)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/studio-work/kit-wt-v211/scripts/test_v211_batch2.py", line 770, in test_a5_verify_inputs_accepts_true_samples
+    self.assertEqual(r.returncode, 0,
+AssertionError: 2 != 0 : EFLIGHT_RECORD]
+                                [--samples] [--package-json PACKAGE_JSON]
+                                [--package-lock PACKAGE_LOCK]
+                                [--plan-frames PLAN_FRAMES]
+package_render_inputs.py: error: the following arguments are required: --project, --out
+
+
+======================================================================
+FAIL: test_a6_workflow_gate_step (__main__.A1PackagerKind.test_a6_workflow_gate_step)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/studio-work/kit-wt-v211/scripts/test_v211_batch2.py", line 788, in test_a6_workflow_gate_step
+    self.assertIn(b'--verify-inputs', a)
+AssertionError: b'--verify-inputs' not found in b'# FROZEN FORMAT \xe2\x80\x94 chunked episode render on GitHub Actions.\n#\n# INSTALL: this file takes effect only at .github/workflows/render.yml\n# in the kit repo. It is versioned HERE because the repo\'s stored\n# fine-grained PAT has no Workflows permission \xe2\x80\x94 on 2026-11-22 a push\n# adding any .github/workflows file was rejected server-side\n# ("refusing to allow a Personal Access Token to create or update\n# workflow ... without `workflow` scope"), and the account\'s SSH key\n# is not registered for git either. Install it once, either by\n# granting the token the Workflows permission and pushing it to\n# .github/workflows/render.yml, or by pasting this file into\n# .github/workflows/render.yml in the GitHub web UI. After install,\n# dispatch it from any ref (the workflow definition is read from the\n# ref being dispatched; keep this copy and the installed copy equal).\n#\n# ROUTE: the render inputs (tools/package_render_inputs.py output)\n# ride a prerelease of THIS repo, so every download below uses the\n# job\'s built-in GITHUB_TOKEN \xe2\x80\x94 no other credential exists in this\n# workflow. The render uses no API keys; QC stays a gate, upload\n# stays local.\n#\n# INTEGRITY (audit round 2, item 10): the dispatcher passes the\n# inputs zip\'s SHA-256 as the inputs_sha256 input (the packager\n# prints it), and every job verifies the downloaded zip against it\n# BEFORE extraction, failing closed on mismatch. The remaining\n# dispatch-ref trust is a recorded, accepted residual risk\n# (docs/DECISIONS.md, 2026-11-22).\n#\n# SHAPE: plan (chunk matrix from the package\'s data.json) ->\n# render (one matrix job per frame-range chunk, each rendering via\n# tools/render_chunks.py --chunk against its own bundle) ->\n# join (stream-copy join, frame-count verification, check_render /\n# final_gates, finished segments + merged run record as artifacts,\n# timings in the run summary).\n\nname: render\n\non:\n  workflow_dispatch:\n    inputs:\n      inputs_tag:\n        description: "Prerelease tag in this repo holding render-inputs.zip"\n        required: true\n        type: string\n      inputs_sha256:\n        description: "Expected SHA-256 of the inputs zip (printed by package_render_inputs.py); verified before extraction"\n        required: true\n        type: string\n      chunk_frames:\n        description: "Frames per chunk (bounds each job well under the 6h cap)"\n        required: false\n        default: "900"\n        type: string\n      segments:\n        description: "Comma-separated segment ids (empty = all)"\n        required: false\n        default: ""\n        type: string\n\npermissions:\n  contents: read\n\njobs:\n  plan:\n    runs-on: ubuntu-latest\n    outputs:\n      matrix: ${{ steps.plan.outputs.matrix }}\n    steps:\n      - uses: actions/checkout@v4\n      - name: Download render inputs\n        env:\n          GH_TOKEN: ${{ github.token }}\n          INPUTS_TAG: ${{ inputs.inputs_tag }}\n        run: gh release download "$INPUTS_TAG" --pattern \'render-inputs*.zip\' --dir dl\n      - name: Verify inputs hash\n        env:\n          EXPECTED_SHA256: ${{ inputs.inputs_sha256 }}\n        run: |\n          actual="$(sha256sum dl/render-inputs*.zip | cut -d\' \' -f1)"\n          if [ "$actual" != "$EXPECTED_SHA256" ]; then\n            echo "::error::render inputs SHA-256 mismatch: got $actual, expected $EXPECTED_SHA256 \xe2\x80\x94 refusing to extract"\n            exit 1\n          fi\n          echo "render inputs SHA-256 verified: $actual"\n      - name: Compute the chunk matrix\n        id: plan\n        env:\n          CHUNK_FRAMES: ${{ inputs.chunk_frames }}\n          SEGMENTS: ${{ inputs.segments }}\n        run: |\n          unzip -q dl/render-inputs*.zip -d inputs\n          SEGARG=""; [ -n "$SEGMENTS" ] && SEGARG="--segments $SEGMENTS"\n          python3 TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py \\\n            --project inputs/project --out plan-out $SEGARG \\\n            --chunk-frames "$CHUNK_FRAMES" --plan > plan.json\n          echo "matrix=$(jq -c \'{include: [.chunks[] | {segment, start, end}]}\' plan.json)" >> "$GITHUB_OUTPUT"\n          jq -c . plan.json\n\n  render:\n    needs: plan\n    runs-on: ubuntu-latest\n    strategy:\n      fail-fast: false\n      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}\n    steps:\n      - uses: actions/checkout@v4\n      - name: Install ffmpeg\n        run: |\n          sudo apt-get update -qq\n          sudo apt-get install -y -qq ffmpeg\n      - name: Download render inputs\n        env:\n          GH_TOKEN: ${{ github.token }}\n          INPUTS_TAG: ${{ inputs.inputs_tag }}\n        run: gh release download "$INPUTS_TAG" --pattern \'render-inputs*.zip\' --dir dl\n      - name: Verify inputs hash\n        env:\n          EXPECTED_SHA256: ${{ inputs.inputs_sha256 }}\n        run: |\n          actual="$(sha256sum dl/render-inputs*.zip | cut -d\' \' -f1)"\n          if [ "$actual" != "$EXPECTED_SHA256" ]; then\n            echo "::error::render inputs SHA-256 mismatch: got $actual, expected $EXPECTED_SHA256 \xe2\x80\x94 refusing to extract"\n            exit 1\n          fi\n          echo "render inputs SHA-256 verified: $actual"\n      - name: Extract render inputs\n        run: unzip -q dl/render-inputs*.zip -d inputs\n      - uses: actions/setup-node@v4\n        with:\n          node-version: "24"\n          cache: npm\n          cache-dependency-path: inputs/project/package-lock.json\n      - name: Install project dependencies\n        working-directory: inputs/project\n        run: npm ci --no-audit --no-fund\n      - name: Render this chunk\n        env:\n          SEGMENT: ${{ matrix.segment }}\n          START: ${{ matrix.start }}\n          END: ${{ matrix.end }}\n        run: |\n          mkdir -p out\n          PADDED="$(printf \'%s-%06d-%06d\' "$SEGMENT" "$START" "$END")"\n          echo "PADDED=$PADDED" >> "$GITHUB_ENV"\n          python3 TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py \\\n            --project inputs/project --out out \\\n            --chunk "$SEGMENT:$START-$END" \\\n            --chunk-out "out/$PADDED.mp4" \\\n            --record out/timing.json\n      - name: Upload chunk\n        uses: actions/upload-artifact@v4\n        with:\n          name: chunk-${{ matrix.segment }}-${{ matrix.start }}-${{ matrix.end }}\n          path: |\n            out/${{ env.PADDED }}.mp4\n            out/timing.json\n          retention-days: 7\n\n  join:\n    needs: render\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - name: Install ffmpeg\n        run: |\n          sudo apt-get update -qq\n          sudo apt-get install -y -qq ffmpeg\n      - name: Download render inputs\n        env:\n          GH_TOKEN: ${{ github.token }}\n          INPUTS_TAG: ${{ inputs.inputs_tag }}\n        run: gh release download "$INPUTS_TAG" --pattern \'render-inputs*.zip\' --dir dl\n      - name: Verify inputs hash\n        env:\n          EXPECTED_SHA256: ${{ inputs.inputs_sha256 }}\n        run: |\n          actual="$(sha256sum dl/render-inputs*.zip | cut -d\' \' -f1)"\n          if [ "$actual" != "$EXPECTED_SHA256" ]; then\n            echo "::error::render inputs SHA-256 mismatch: got $actual, expected $EXPECTED_SHA256 \xe2\x80\x94 refusing to extract"\n            exit 1\n          fi\n          echo "render inputs SHA-256 verified: $actual"\n      - name: Extract render inputs\n        run: unzip -q dl/render-inputs*.zip -d inputs\n      - name: Require a gate record among the inputs\n        run: |\n          if [ -f inputs/gates/preflight-record.json ]; then\n            echo "preflight record present: inputs/gates/preflight-record.json"\n          elif [ -f inputs/gates/samples-record.json ]; then\n            echo "samples package: inputs/gates/samples-record.json present (v2.10, D11 \xe2\x80\x94 a samples package is built before any stills exist and carries its own record kind by design; the join records the determinism spot-check NOT_APPLICABLE without a preflight record)"\n          else\n            echo "::error::render inputs carry neither gates/preflight-record.json nor gates/samples-record.json \xe2\x80\x94 a full render may only be joined from data a still-preflight bound (R4-B / R5-#26), and a samples package must carry its own record kind (v2.10, D11); re-package with tools/package_render_inputs.py"\n            exit 1\n          fi\n      - uses: actions/setup-node@v4\n        with:\n          node-version: "24"\n          cache: npm\n          cache-dependency-path: inputs/project/package-lock.json\n      - name: Install project dependencies\n        working-directory: inputs/project\n        run: npm ci --no-audit --no-fund\n      - uses: actions/setup-python@v5\n        with:\n          python-version: "3.12"\n      - name: Install gate dependencies\n        run: pip install --quiet numpy pillow\n      - name: Download all chunks\n        uses: actions/download-artifact@v4\n        with:\n          pattern: chunk-*\n          path: artifacts\n      - name: Join, verify and gate\n        env:\n          CHUNK_FRAMES: ${{ inputs.chunk_frames }}\n          SEGMENTS: ${{ inputs.segments }}\n        run: |\n          mkdir -p out/chunks\n          for d in artifacts/chunk-*; do\n            cp "$d"/*.mp4 out/chunks/\n            cp "$d/timing.json" "out/timing-$(basename "$d").json"\n          done\n          GATEARGS=""\n          [ -f inputs/gates/preflight-record.json ] && GATEARGS="--preflight-record inputs/gates/preflight-record.json"\n          [ -f inputs/gates/shotlist.json ] && GATEARGS="$GATEARGS --shotlist inputs/gates/shotlist.json --manifest inputs/gates/manifest.json"\n          PLAN_FRAMES=$(jq -r \'.final_gates.plan_frames // empty\' inputs/plan.json)\n          FINAL_SEG=$(jq -r \'.final_gates.segment // empty\' inputs/plan.json)\n          [ -n "$PLAN_FRAMES" ] && GATEARGS="$GATEARGS --plan-frames $PLAN_FRAMES"\n          SEGARG=""; [ -n "$SEGMENTS" ] && SEGARG="--segments $SEGMENTS"\n          python3 TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py \\\n            --project inputs/project --out out $SEGARG \\\n            --chunk-frames "$CHUNK_FRAMES" --join-only \\\n            --record out/run-record.json $GATEARGS\n      - name: Merge timings into the run record and summary\n        if: always()\n        run: |\n          python3 - <<\'EOF\'\n          import glob, json, os\n          phases = []\n          for f in sorted(glob.glob("out/timing-*.json")):\n              phases += json.load(open(f)).get("phases", [])\n          rec_path = "out/run-record.json"\n          rec = json.load(open(rec_path)) if os.path.exists(rec_path) else {"phases": []}\n          rec["phases"] = phases + rec.get("phases", [])\n          json.dump(rec, open(rec_path, "w"), indent=1)\n          lines = ["## Render timings", "", "| phase | seconds |", "|---|---:|"]\n          total = 0.0\n          for p in rec["phases"]:\n              lines.append(f"| {p[\'name\']} | {p[\'seconds\']} |")\n              total += p.get("seconds", 0)\n          lines.append(f"| **sum of phases** | **{round(total, 1)}** |")\n          open("out/timings.md", "w").write("\\n".join(lines) + "\\n")\n          print("\\n".join(lines))\n          EOF\n          cat out/timings.md >> "$GITHUB_STEP_SUMMARY"\n      - name: Upload finished segments\n        # Decoupled from the gate verdict (shora synthesis\n        # decision 2): the segments were produced and are\n        # preserved even when a gate line blocks the run \xe2\x80\x94 one\n        # failed or adjudicated line never again withholds\n        # every segment (the E8 join failure mode).\n        if: always()\n        uses: actions/upload-artifact@v4\n        with:\n          name: rendered-segments\n          path: |\n            out/*.mp4\n            out/segments.json\n            out/run-record.json\n            out/timings.md\n          retention-days: 7\n'
+
+======================================================================
+FAIL: test_d1_history_rewritten_clone_passes (__main__.DateFixtures.test_d1_history_rewritten_clone_passes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/studio-work/kit-wt-v211/scripts/test_v211_batch2.py", line 218, in test_d1_history_rewritten_clone_passes
+    self.assertEqual(self.verrors('text_lock'), '')
+AssertionError: "Stage rules: stage 'text_lock' violates [190 chars]-22)" != ''
+- Stage rules: stage 'text_lock' violates hard rules: stage 'text_lock' must bind its evidence in 'evidence' ({files: {name: {artifact, sha256}}, reviewer}) — the independent review sheet and the claim ledger, by hash (audit 2026-11-22)
+
+
+======================================================================
+FAIL: test_d2_epoch_and_removed_git_clones_identical (__main__.DateFixtures.test_d2_epoch_and_removed_git_clones_identical)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/studio-work/kit-wt-v211/scripts/test_v211_batch2.py", line 251, in test_d2_epoch_and_removed_git_clones_identical
+    self.assertEqual(verdicts['nogit'], '')
+AssertionError: "Stage rules: stage 'text_lock' violates [190 chars]-22)" != ''
+- Stage rules: stage 'text_lock' violates hard rules: stage 'text_lock' must bind its evidence in 'evidence' ({files: {name: {artifact, sha256}}, reviewer}) — the independent review sheet and the claim ledger, by hash (audit 2026-11-22)
+
+
+======================================================================
+FAIL: test_d3_forged_declared_date_moves_no_verdict (__main__.DateFixtures.test_d3_forged_declared_date_moves_no_verdict)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/studio-work/kit-wt-v211/scripts/test_v211_batch2.py", line 276, in test_d3_forged_declared_date_moves_no_verdict
+    self.assertIn('A4 proof', errs)
+AssertionError: 'A4 proof' not found in ''
+
+======================================================================
+FAIL: test_d5_release_day_lock_binds_the_releases_checks (__main__.DateFixtures.test_d5_release_day_lock_binds_the_releases_checks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/studio-work/kit-wt-v211/scripts/test_v211_batch2.py", line 299, in test_d5_release_day_lock_binds_the_releases_checks
+    self.assertIn('A4 proof', errs)
+AssertionError: 'A4 proof' not found in ''
+
+======================================================================
+FAIL: test_d5b_release_dates_derive_from_the_table (__main__.DateFixtures.test_d5b_release_dates_derive_from_the_table)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/studio-work/kit-wt-v211/scripts/test_v211_batch2.py", line 311, in test_d5b_release_dates_derive_from_the_table
+    self.assertEqual(E.PROOF_FROM, '2026-11-25')
+AssertionError: '2026-11-26' != '2026-11-25'
+- 2026-11-26
+?          ^
++ 2026-11-25
+?          ^
+
+
+======================================================================
+FAIL: test_d6_receipt_chain_order_refuses (__main__.DateFixtures.test_d6_receipt_chain_order_refuses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/studio-work/kit-wt-v211/scripts/test_v211_batch2.py", line 332, in test_d6_receipt_chain_order_refuses
+    self.assertIn('order', errs.lower())
+AssertionError: 'order' not found in ''
+
+======================================================================
+FAIL: test_m1_probe_check_propagates_to_all_three_paths (__main__.M2Fixtures.test_m1_probe_check_propagates_to_all_three_paths)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/studio-work/kit-wt-v211/scripts/test_v211_batch2.py", line 889, in test_m1_probe_check_propagates_to_all_three_paths
+    self.assertTrue(hasattr(E, 'STAGE_CHECKS'),
+AssertionError: False is not true : the shared check-set registry must exist
+
+======================================================================
+FAIL: test_m2_fabricated_quote_fails_at_transition (__main__.M2Fixtures.test_m2_fabricated_quote_fails_at_transition)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/studio-work/kit-wt-v211/scripts/test_v211_batch2.py", line 871, in test_m2_fabricated_quote_fails_at_transition
+    with self.assertRaises(ValueError) as ctx:
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_m2_fabricated_quote_refuses_at_record (__main__.M2Fixtures.test_m2_fabricated_quote_refuses_at_record)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/studio-work/kit-wt-v211/scripts/test_v211_batch2.py", line 842, in test_m2_fabricated_quote_refuses_at_record
+    with self.assertRaises(ValueError) as ctx:
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_m3_proof_refuses_at_record (__main__.M2Fixtures.test_m3_proof_refuses_at_record)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/studio-work/kit-wt-v211/scripts/test_v211_batch2.py", line 880, in test_m3_proof_refuses_at_record
+    with self.assertRaises(ValueError) as ctx:
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 35 tests in 1.187s
+
+FAILED (failures=24, errors=5)

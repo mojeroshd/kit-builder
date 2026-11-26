@@ -39,13 +39,21 @@ directly.
   `runtime/v211-batch2-work/baseline/suites/`), including
   test_episode_state, test_trust_model, test_v211_batch1,
   test_stage_preflight.
-- FROZEN negative suites under py3.12: fix3_packager 9 PASS / 0
-  FAIL; render_pipeline 28 PASS / 0 FAIL; negative_tests PASS
-  (full run in `baseline/suites312/`, in progress at ledger
-  writing; the two known environment reds — text_scan (tesseract
-  binary absent) and v27 (54/55, the pre-existing edge_grid
-  harness case) — are Batch 1's recorded pre-existing reds, NOT
-  this batch's to fix).
+- FROZEN negative suites (34, logs in `baseline/suites312/` +
+  `baseline/suites313/`): under py3.12, 28 green; text_scan FAIL
+  (tesseract binary absent — known env gap); fix3_face reports
+  its ENVIRONMENT GAP line (cv2/YuNet unavailable under 3.12);
+  asset_mix / window_gates / preflight fail under 3.12 only
+  because their still_preflight subprocess needs the face
+  interpreter — under the 3.13+kitdeps313 combo all four PASS,
+  as does fix3_face. v27 under 3.13: **54/55**, sole failure the
+  pre-existing edge_grid harness case (under 3.12 it reads
+  53/55, the two extra "failures" being the window_gates and
+  preflight battery members hitting the same interpreter gap).
+  fix3_packager 9 PASS / 0 FAIL; render_pipeline 28 PASS / 0
+  FAIL under 3.12. Net baseline: everything green except
+  text_scan (env) and the v27 edge_grid case — Batch 1's two
+  recorded pre-existing reds, NOT this batch's to fix.
 
 ### 0.2 Corpus verdicts (clean-corpus baseline)
 
