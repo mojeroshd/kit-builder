@@ -888,3 +888,56 @@ slack, bounded — coordinator disposition recorded in §9:
 no code, 15% stands, known bounded residual), the
 mouth/nose known gap (ruling §3, logged, untouched), and
 the resolution_limited review cost (~11% of E9's shots).
+
+## 11. Coordinator review — ACCEPTED (2026-11-26)
+
+Two-stage review, per AGENTS.md. Stage 1 (spec compliance):
+brief row 6 + ERRATA E-3 + OQ12-RULING + addenda 1–4, item
+by item against §10's mapping — complete, nothing extra
+beyond the two recorded construction refinements (downscale
+enumeration passes; cross-check clustering/truncation
+matching), both probe-evidenced and fixture-covered.
+Stage 2 (quality): one module owns every rule; the old
+composite entry `check_frame` is deleted, not deprecated;
+the old-basis seal path is byte-untouched; every refinement
+landed with a fixture, not as narrative.
+
+Coordinator's own runs at final HEAD 7d5ccc6:
+test_v211_batch6 34/34 OK; fix3_face_negative_tests ALL
+PASS; test_episode_state OK. (Earlier in the review cycle,
+at 3335976: 25/25 + fix3 + batch5 OK.)
+
+Findings dispositioned inside the batch, before acceptance:
+- F-1 FIXED by corroboration (≥2 probe stills; single-still
+  events become review records; the one-still exception
+  fires marked). Census after: E9_19 and LAB S5 leave the
+  refusal set; E9_41's refusal unchanged (one of its events
+  corroborates and remains a violation); no other verdict
+  moved.
+- F-1b CLOSES the E10_03 residual by adjudication design,
+  not by a new detector rule: a cross-check event can be
+  excused only by a `false_face` row standing on gate-fixed
+  re-detection over the event's raw preimage + a viewed-crop
+  receipt + standing `by`/`expires`, verified at the seal
+  with item-9 rigour. Nothing was adjudicated retroactively
+  for the shipped E10 — the path is built and proven; using
+  it on a shipped episode remains a production act.
+- F-2 no code (gate right, packets incomplete; quote
+  backdrops enter the asset set in the episode pipeline —
+  E11 follow-up; replay labels expected-delta).
+- F-3 no code; 15% stands as a known bounded residual
+  (measured typical slack ×1.024 area; the ×1.25 bound is
+  unobserved — changing a ratified value on a bound would
+  be back-fitting).
+
+Census headline, for the record: the new gate refuses
+E9_32 (37.3% true coverage) and E10_24 (42.9% + eye) —
+shipped defects the old gate passed, E10_24's pass having
+rested on the item-9 phantom adjudication the new seal
+refuses — and loses NO refusal the old gate made at 15%.
+Shipped episodes are not re-opened by census verdicts.
+
+ACCEPTED. Batch 7 (H + 31, with C in parallel) is next;
+its exit re-runs Batch 5's E-2 registration coverage test,
+and Batch 8's exit re-runs this batch's DocPage-band
+fixture (B-07) after I replaces the band representation.
