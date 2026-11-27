@@ -41,6 +41,58 @@ deviation here.
 | 0.1b | Baseline-rest (batch15, batch15_h, batch2–9, youtube_upload, negative suites, py313 set) on the PRISTINE worktree kit-wt-v211-b16base | 7d907f9 | RUNNING |
 | 0.2 | Corpus grid PRE (corpus_replay on a fresh copy of 7d907f9) | 7d907f9 | PENDING |
 | P.1 | test_v211_batch16 section P (30 fixtures) | working tree (Class P edits) | ALL PASS |
+| F.1 | test_v211_batch16 section F (13 fixtures) + exhibit re-runs (inv 21 FAIL / redphase 39 FAIL / patch PASS — pinned counts preserved) | 6312ee0 | ALL PASS |
+| T.1 | test_v211_batch16 sections P+F+T (64 fixtures) | working tree (Class T edits) | ALL PASS (run b16-run11) |
+| T.2 | Hark addendum fixture B16-T9 (600 s, 230 s substituted between the old windows) + honest 600 s control | working tree | RUNNING (run b16-run13) |
+
+### Addendum (2026-11-27 ~18:36 EST, Hark re-attack of the 7d907f9 pack)
+
+Hark's third pass (8 broken / 17 held, converging with the
+synthesis on every overlap) adds four in-scope sharpenings,
+folded into the classes named: (1) Class F — the counter-
+phase DITHER construction (3 Hz red↔black, checkerboard
+blocks at 12 px and 60 px inverting per phase) and its
+sharper point: at the checker's 160×90 decode the 12 px
+variant is byte-identical across phases, so the fix must
+raise the DECODE RESOLUTION, not only the accounting —
+flash first, it is the safety gate; (2) Class T — Hark's
+exact 600 s / 230 s substitution pinned as fixture B16-T9;
+(3) Class R — lineage becomes a dispatch-time record
+written by the dispatch runner (authoritative), with
+artifact-hash inference demoted to backstop (design
+decision D-B16-R1, §2); (4) Class S — the forged-stamp
+class is named in full (any self-written version/era
+claim, incl. Hark's executed "2.6" shape) and gains his
+cheap cross-check: a governed entry cannot have been
+written by a pre-2.7 writer. Hark's LOW item (the spec
+loader accepting media as list/string/null and extra
+keys) is already closed by Class P's schema loader
+(§6, fixtures B16-P5/P8) — it attacked the pre-Batch-16
+tree.
+
+### PM-B16-2 — the ctts re-time: three measured failures before the mechanism landed
+
+Class T's assembly re-time (B1) took four attempts, each
+killed by measurement, recorded here so no future builder
+re-walks them: (1) setts timestamp subtraction zeroed
+the start but dropped a frame and corrupted the track
+duration (avg_frame_rate 1800/59); (2) -output_ts_offset
+and -itsoffset are nullified outright by -use_editlist 0
+on the same command, and without it the mov muxer writes
+a REAL presentation edit list (media_time 1024) which
+then steers the final mux and inflates the baked audio's
+first packet (the PM-B15-6 failure); (3) shifting the
+audio by -itsoffset at the mux folded the offset into
+the first audio packet's duration (0.088 s) instead of
+its pts; (4) the first ctts surgery subtracted the
+minimum OFFSET — wrong quantity: the presentation start
+is min(DTS + offset) over samples. The landed mechanism:
+box surgery subtracting min(DTS+offset) from every ctts
+entry, the box rewritten as version 1 (signed offsets —
+the run structure, hence the box size, cannot change),
+verified on the real assembly (starts 0/0, packet
+timestamps byte-identical in shape to the source
+segment's, head frame hash unchanged).
 
 ### PM-B16-1 — baseline discipline slip (2026-11-27, builder)
 

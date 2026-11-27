@@ -1559,6 +1559,163 @@ def mux_command(video_in, audio_in, dest):
             "-movflags", "+faststart", str(dest)]
 
 
+def _retime_video_start_zero(path):
+    """Re-time the delivered file's video presentation
+    start to zero, in place (v2.11 Batch 16, re-check
+    B1). A sample's presentation time is its DTS
+    (cumulative stts) plus its ctts composition
+    offset; the stream's start_time is the MINIMUM
+    of that sum over samples (measured on this
+    assembly's own output: 1024 at timescale 15360
+    = the 66.7 ms B1 offset — the concat+strip
+    normalised the segments' negative DTS to zero
+    and the encoder delay landed in the offsets).
+    Subtracting that minimum from every composition
+    offset moves the presentation start to exactly
+    zero. Decode times, packet bytes, box sizes and
+    the presentation span are untouched. Offsets
+    that go negative are why ctts has a version 1:
+    the box is rewritten as version 1 (signed
+    offsets — the standard form for this), with the
+    run-length structure unchanged (subtracting a
+    constant preserves which offsets are equal, so
+    the box size cannot change). Returns
+    (ok, detail); a ctts/stts whose entries do not
+    cover the same sample count, or an unknown box
+    version, fails closed."""
+    import struct as _struct
+    data = Path(path).read_bytes()
+
+    def boxes(start, end):
+        pos = start
+        while pos + 8 <= end:
+            size, typ = _struct.unpack(
+                ">I4s", data[pos:pos + 8])
+            hdr = 8
+            if size == 1:
+                size = _struct.unpack(
+                    ">Q", data[pos + 8:pos + 16])[0]
+                hdr = 16
+            elif size == 0:
+                size = end - pos
+            yield typ, pos, size, hdr
+            pos += size
+
+    def find(start, end, want_path):
+        for typ, pos, size, hdr in boxes(start, end):
+            if typ == want_path[0]:
+                if len(want_path) == 1:
+                    return pos, size, hdr
+                inner = pos + hdr + (
+                    4 if typ == b"meta" else 0)
+                got = find(inner, pos + size,
+                           want_path[1:])
+                if got is not None:
+                    return got
+        return None
+
+    moov = find(0, len(data), [b"moov"])
+    if moov is None:
+        return False, "no moov box"
+    video_trak = None
+    for typ, pos, size, hdr in boxes(moov[0] + moov[2],
+                                     moov[0] + moov[1]):
+        if typ != b"trak":
+            continue
+        hdlr = find(pos + hdr, pos + size,
+                    [b"mdia", b"hdlr"])
+        if hdlr is None:
+            continue
+        hbody = hdlr[0] + hdlr[2]
+        if data[hbody + 8:hbody + 12] == b"vide":
+            video_trak = (pos, size, hdr)
+            break
+    if video_trak is None:
+        return False, "no video track"
+    tpos, tsize, thdr = video_trak
+    stts = find(tpos + thdr, tpos + tsize,
+                [b"mdia", b"minf", b"stbl", b"stts"])
+    ctts = find(tpos + thdr, tpos + tsize,
+                [b"mdia", b"minf", b"stbl", b"ctts"])
+    if stts is None:
+        return False, "the video track carries no stts"
+    if ctts is None:
+        return True, ("the video track carries no "
+                      "ctts — its presentation already "
+                      "starts at its decode start")
+
+    def entries_of(box, signed):
+        pos, size, hdr = box
+        body = pos + hdr
+        version = data[body]
+        count = _struct.unpack(
+            ">I", data[body + 4:body + 8])[0]
+        out = []
+        off = body + 8
+        for _ in range(count):
+            c, v = _struct.unpack(
+                ">Ii" if signed else ">II",
+                data[off:off + 8])
+            out.append((c, v))
+            off += 8
+        if off != pos + size:
+            raise ValueError("entries do not fill "
+                             "the box")
+        return version, out
+
+    try:
+        _, stts_entries = entries_of(stts, False)
+        ctts_version, ctts_entries = entries_of(
+            ctts, ctts_signed := (data[ctts[0]
+                                       + ctts[2]] == 1))
+    except (ValueError, _struct.error) as exc:
+        return False, f"timing box parse failed: {exc}"
+    if ctts_version not in (0, 1):
+        return False, (f"ctts version {ctts_version} "
+                       "— refusing to rewrite a box "
+                       "version this writer does not "
+                       "know")
+    dts = []
+    acc = 0
+    for c, delta in stts_entries:
+        for _ in range(c):
+            dts.append(acc)
+            acc += delta
+    offsets = []
+    for c, o in ctts_entries:
+        offsets.extend([o] * c)
+    if len(offsets) != len(dts):
+        return False, (f"ctts covers {len(offsets)} "
+                       f"samples, stts {len(dts)} — "
+                       "refusing a partial rewrite")
+    shift = min(d + o for d, o in zip(dts, offsets))
+    if shift == 0:
+        return True, ("the video presentation "
+                      "already starts at zero")
+    if shift < 0:
+        return False, (f"the video presentation "
+                       f"starts at {shift} (before "
+                       "the decode start) — refusing")
+    pos, size, hdr = ctts
+    patched = bytearray(data[pos:pos + size])
+    patched[hdr] = 1  # ctts version 1: signed offsets
+    off = hdr + 8
+    for c, o in ctts_entries:
+        _struct.pack_into(">I", patched, off, c)
+        _struct.pack_into(">i", patched, off + 4,
+                          o - shift)
+        off += 8
+    with open(path, "r+b") as fh:
+        fh.seek(pos)
+        fh.write(bytes(patched))
+    return True, (f"video presentation start re-timed "
+                  f"to zero (shift {shift} in media "
+                  f"timescale units subtracted from "
+                  f"every ctts offset over "
+                  f"{len(dts)} samples; ctts now "
+                  "version 1)")
+
+
 def _decode_audio_pcm(src, dest_wav):
     """Decode src's audio to 48 kHz mono s16 WAV honouring
     its edit list (the presented timeline). Returns the
@@ -1600,6 +1757,15 @@ def _adts_drop_first_frame(adts_path, out_path):
     return len(frames) - 1
 
 
+# The bake's cut/pad tolerance: 0.15 s at 48 kHz. An
+# honest master's edit-list decode lands within a
+# couple of AAC frames of the plan; 0.328 s of
+# missing audio (re-check D4's measurement) is not
+# residue, it is a short master. Mechanism constant
+# of the bake, like the priming-frame drop below.
+BAKE_TOLERANCE_SAMPLES = 7200
+
+
 def bake_master_audio(audio_master, want_samples, work):
     """The R-B13-1 bake: decode the master honouring its
     edit list (the presented timeline — the head trim
@@ -1618,6 +1784,28 @@ def bake_master_audio(audio_master, want_samples, work):
     with wave.open(str(pcm), "rb") as w:
         frames = w.readframes(w.getnframes())
     if n != want_samples:
+        # Batch 16 (re-check D4): the cut/pad is a
+        # TOLERANCE mechanism, not a repair — it exists
+        # for the sub-frame residue of an honest
+        # master's edit-list decode (an AAC master's
+        # priming/GAPLESS residue is <= ~2 frames).
+        # A master presenting materially MORE or LESS
+        # audio than the plan (measured: 0.328 s short
+        # on a 12 s plan) is a broken input: padding it
+        # with silence — or cutting real narration —
+        # and reporting PASS ships a film whose sound
+        # does not cover its pictures. Refuse.
+        delta = n - want_samples
+        if abs(delta) > BAKE_TOLERANCE_SAMPLES:
+            return None, (
+                f"the audio master presents {n} samples "
+                f"against the plan's {want_samples} — "
+                f"{abs(delta) / 48000.0:.3f}s "
+                f"{'short' if delta < 0 else 'over'}; "
+                "beyond the bake tolerance "
+                f"({BAKE_TOLERANCE_SAMPLES / 48000.0:.2f}s"
+                "), refusing to cut or pad real audio "
+                "into place")
         if n > want_samples:
             frames = frames[:want_samples * 2]
         else:
@@ -1720,6 +1908,32 @@ def assemble_final(out, segments, joined, audio_master,
                                     time.perf_counter() - t0, 3),
                                 "outcome": "FAIL"})
         return entries
+    # --- Batch 16 (re-check B1): the delivered file's
+    # video presentation start is re-timed to zero by
+    # BOX SURGERY after the mux (see
+    # _retime_video_start_zero, called on the muxed
+    # file below): the offset lives entirely in the
+    # video track's ctts composition offsets (the
+    # concat+strip normalised the segments' negative
+    # DTS to zero and pushed the encoder delay into
+    # them — measured: min ctts offset 1024 at
+    # timescale 15360 = the 66.7 ms B1 start).
+    # Every ffmpeg-level re-time was measured and
+    # rejected at build time (batch-16 ledger §6):
+    # -output_ts_offset / -itsoffset are nullified
+    # by -use_editlist 0 and, without it, make the
+    # muxer write a real presentation edit list
+    # (media_time 1024) that then steers the final
+    # mux and inflates the baked audio's first
+    # packet; setts zeroes the start but corrupts
+    # the track duration field; shifting the audio
+    # by -itsoffset folds the offset into the first
+    # audio packet's duration (the PM-B15-6 failure
+    # in a new costume). The surgery changes no
+    # sizes, no packet bytes, no decode timing —
+    # only composition offsets — and the container
+    # assertions below verify its result on the
+    # file itself.
     head_src = head_frame_hashes(seg_files[0], 1)
     head_new = head_frame_hashes(video_only, 1)
     if head_new is None or head_src is None \
@@ -1760,6 +1974,20 @@ def assemble_final(out, segments, joined, audio_master,
                                     time.perf_counter() - t0, 3),
                                 "outcome": "FAIL"})
         return entries
+    # Batch 16 (B1): re-time the delivered video's
+    # presentation start to zero (ctts surgery — see
+    # _retime_video_start_zero). The container
+    # assertions below verify the result on the file.
+    rt_ok, rt_detail = _retime_video_start_zero(dest)
+    if not rt_ok:
+        entry("mux", "FAIL",
+              f"video start re-time failed: {rt_detail}")
+        now_phase(record_path, {"name": "assembly",
+                                "seconds": round(
+                                    time.perf_counter()
+                                    - t0, 3),
+                                "outcome": "FAIL"})
+        return entries
     final_pcm = out / ".assembly-final.wav"
     got_samples = _decode_audio_pcm(dest, final_pcm)
     final_pcm.unlink(missing_ok=True)
@@ -1792,13 +2020,40 @@ def assemble_final(out, segments, joined, audio_master,
                 "an elst box survives in the delivered file")
     except (OSError, ValueError) as exc:
         container_problems.append(f"box walk failed: {exc}")
+    # Batch 16 (B1): the delivered file's streams must
+    # START together — the re-time above is asserted
+    # here, on the file itself, not trusted.
+    try:
+        sp = run(["ffprobe", "-v", "error", "-show_entries",
+                  "stream=codec_type,start_time", "-of",
+                  "json", str(dest)])
+        sdata = json.loads(sp.stdout or "{}")
+        starts = {s.get("codec_type"):
+                  float(s.get("start_time"))
+                  for s in sdata.get("streams", [])
+                  if s.get("start_time") is not None}
+        if "video" not in starts or "audio" not in starts:
+            container_problems.append(
+                "a stream start_time is unreported on "
+                "the delivered file")
+        elif abs(starts["video"]) > 0.001 \
+                or abs(starts["audio"]) > 0.001:
+            container_problems.append(
+                f"stream start times on the delivered "
+                f"file are video {starts['video']:.4f}s / "
+                f"audio {starts['audio']:.4f}s — the "
+                "assembly must emit a zero start offset")
+    except (ValueError, TypeError) as exc:
+        container_problems.append(
+            f"start-time probe failed: {exc}")
     if container_problems:
         entry("container", "FAIL", "; ".join(container_problems))
     else:
         entry("container", "PASS",
               f"final container carries {total_frames} video "
               f"packets over {len(segments)} segments, moov "
-              f"before mdat, no edit list in any track")
+              f"before mdat, no edit list in any track; "
+              f"{rt_detail}")
     now_phase(record_path, {"name": "assembly", "outer": True,
                             "seconds": round(
                                 time.perf_counter() - t0, 3),

@@ -183,7 +183,12 @@ def box_walk(path):
                 raise ValueError(
                     f"{e} (at file offset {pos})") from e
             order.append(typ)
-            if typ == "moov":
+            if typ == "moov" and moov is None:
+                # the FIRST moov is the one readers
+                # honour and the legs parse; a later
+                # moov is counted in `order` (and
+                # refused by the media leg, Batch 16
+                # B2) but never parsed.
                 if size - hdr > MOOV_READ_CAP:
                     raise ValueError(
                         f"moov is {size - hdr} bytes — too "
@@ -195,86 +200,113 @@ def box_walk(path):
     return order, moov
 
 
-def _decode_pcm(path):
-    """The file's audio decoded to 48 kHz mono s16 PCM
-    (ffmpeg honours the container's edit list on decode,
-    so this is the TIMELINE the listener hears), or None
-    when undecodable."""
+def _decode_pcm(path, presentation=False):
+    """The file's audio decoded to 48 kHz mono s16 PCM,
+    or None when undecodable. Two timelines exist and
+    Batch 16 measures BOTH (re-check E2):
+
+    * the plain decode (presentation=False) is the
+      sample sequence itself — ffmpeg concatenates the
+      decoded samples; container timing (stts) does
+      not move anything in it;
+    * the presentation decode (presentation=True,
+      aresample async) is the CONTAINER timeline —
+      gaps the packet timestamps declare are padded
+      with silence, so content sits where a player
+      honouring the container clock puts it.
+
+    A file whose two timelines disagree has timing
+    the samples do not carry — exactly the stts
+    construction (first frame declared 125 ms
+    longer; every later sound 125 ms late on the
+    container clock, invisible to sample comparison).
+    """
     import numpy as np
-    r = subprocess.run(
-        ["ffmpeg", "-v", "error", "-i", str(path),
-         "-map", "0:a:0", "-ac", "1", "-ar", "48000",
-         "-f", "s16le", "-"], capture_output=True)
+    cmd = ["ffmpeg", "-v", "error", "-i", str(path),
+           "-map", "0:a:0", "-ac", "1", "-ar", "48000"]
+    if presentation:
+        cmd += ["-af", "aresample=async=1:first_pts=0"]
+    cmd += ["-f", "s16le", "-"]
+    r = subprocess.run(cmd, capture_output=True)
     if r.returncode != 0 or not r.stdout:
         return None
     return np.frombuffer(r.stdout, dtype=np.int16) \
         .astype(np.float32)
 
 
-def sync_offset_check(final_path, master_path, bound_s):
-    """The post-join sync-OFFSET proof (v2.11 Batch 15,
-    Batch 14 §7.6's binding acceptance condition for
-    R-B13-1): cross-correlate the final file's audio
-    against the audio master it was assembled from, in
-    three windows across the file, and measure the
-    timeline PLACEMENT offset. av_parity compares only
-    durations — an assembly that shifted the audio by
-    the head-trim amount passes parity while every word
-    lands 125 ms late; this leg measures the placement
-    itself, against the spec's av_parity bound. Returns
-    (fails, detail).
-
-    Estimator (fixed after the first fixture run,
-    PM-B15-2; window geometry completed by PM-B15-7):
-    each window is taken from the FINAL,
-    searched in the master over ±1 s, and scored by
-    LOCAL-ENERGY-NORMALISED correlation. The first
-    estimator (unnormalised, windows anchored on the
-    longer file, tail window running off the final's
-    end) read −0.4615 s on a bake whose true offset was
-    0 — pink noise's broad autocorrelation plus a
-    window the two files did not share. Among peaks
-    within 0.002 of the best normalised score, the one
-    nearest zero offset wins: periodic content aliases
-    at its period, and the placement question is which
-    strong alignment sits nearest zero."""
+def _measure_window_lags(a, b, sr, search, bound_s):
+    """The Batch 15 estimator (local-energy-normalised
+    correlation, near-peak nearest-zero tie-break —
+    PM-B15-2/PM-B15-7) over a FULL TILING of windows
+    (v2.11 Batch 16, re-check C1): 5 s windows, hop
+    5 s, covering the whole shorter file — the Batch
+    15 form sampled three windows (5%, 50%, 90%) and
+    silently skipped any it could not measure, so a
+    shift confined to an unsampled or unmeasurable
+    stretch passed. Here every window is accounted:
+    a window silent in BOTH files is consistent
+    silence (skipped, and counted); a window active
+    on one side and silent on the other FAILS (audio
+    where the master has none, or master audio the
+    final dropped); a window active on both sides
+    that yields no trustworthy alignment FAILS
+    closed. Returns (lags, fails, n_skipped_silent)
+    with lags as (window_start_s, lag_samples)."""
     import numpy as np
-    sr = 48000
-    a = _decode_pcm(final_path)
-    b = _decode_pcm(master_path)
-    if a is None or b is None:
-        return (["sync_offset: audio unmeasurable on "
-                 "the final file or the audio master; "
-                 "failing closed"], "")
-    a = a.astype(np.float64)
-    b = b.astype(np.float64)
     shorter = min(len(a), len(b))
-    search = 1 * sr
-    win = min(5 * sr, shorter)
-    if shorter > search and win > shorter - search:
-        # PM-B15-7: a window spanning the whole shorter
-        # file leaves no search neighbourhood — the
-        # search segment can never be longer than the
-        # window, so every window is skipped and a
-        # measurable pair reports "no measurable
-        # window". Cap the window so ±search of context
-        # exists; production-length files are unaffected
-        # (the 5 s cap dominates there).
-        win = shorter - search
+    win_nominal = 5 * sr
+    starts = list(range(0, shorter, win_nominal))
+    spans = []
+    for s in starts:
+        spans.append((s, min(s + win_nominal, shorter)))
+    if len(spans) >= 2 and spans[-1][1] - spans[-1][0] \
+            < sr // 2:
+        # a < 0.5 s tail window cannot carry a
+        # measurement; fold it into the previous
+        # window so the tiling still covers it.
+        spans[-2] = (spans[-2][0], spans[-1][1])
+        spans.pop()
     bound = bound_s * sr
     lags = []
-    for frac in (0.05, 0.5, 0.9):
-        centre = int(shorter * frac)
-        w0 = min(max(0, centre - win // 2), len(a) - win)
-        aseg = a[w0:w0 + win]
-        if len(aseg) < sr // 2:
+    fails = []
+    skipped_silent = 0
+    for (w0, w1) in spans:
+        aseg = a[w0:w1]
+        b_nom = b[w0:min(w1, len(b))]
+        rms_a = float(np.sqrt((aseg ** 2).mean())) \
+            if len(aseg) else 0.0
+        rms_b = float(np.sqrt((b_nom ** 2).mean())) \
+            if len(b_nom) else 0.0
+        if rms_a < 30.0 and rms_b < 30.0:
+            skipped_silent += 1
             continue
-        if float(np.sqrt((aseg ** 2).mean())) < 30.0:
-            continue  # a silent window proves nothing
+        if rms_b < 30.0:
+            fails.append(
+                f"sync_offset: window at {w0 / sr:.1f}s "
+                "has audio in the final file where the "
+                "audio master is silent")
+            continue
+        if rms_a < 30.0:
+            fails.append(
+                f"sync_offset: window at {w0 / sr:.1f}s "
+                "is silent in the final file where the "
+                "audio master has audio (dropped or "
+                "muted audio)")
+            continue
+        win = len(aseg)
+        if shorter > search and win > shorter - search:
+            # PM-B15-7 geometry: cap so ±search of
+            # context exists (short files only).
+            win = shorter - search
+            aseg = a[w0:w0 + win]
         b_lo = max(0, w0 - search)
         b_hi = min(len(b), w0 + win + search)
         bseg = b[b_lo:b_hi]
         if len(bseg) <= len(aseg):
+            fails.append(
+                f"sync_offset: window at {w0 / sr:.1f}s "
+                "cannot be measured (no search "
+                "neighbourhood); failing closed")
             continue
         n = 1 << int(np.ceil(np.log2(
             len(aseg) + len(bseg))))
@@ -284,46 +316,125 @@ def sync_offset_check(final_path, master_path, bound_s):
         valid = corr[:len(bseg) - len(aseg) + 1]
         cs = np.concatenate(
             [[0.0], np.cumsum(bseg ** 2)])
-        starts = np.arange(len(valid))
-        energy = cs[starts + len(aseg)] - cs[starts]
+        starts_idx = np.arange(len(valid))
+        energy = cs[starts_idx + len(aseg)] \
+            - cs[starts_idx]
         ea = float((aseg ** 2).sum())
         if ea <= 0:
+            fails.append(
+                f"sync_offset: window at {w0 / sr:.1f}s "
+                "carries no energy; failing closed")
             continue
         norm = valid / np.sqrt(
             np.maximum(energy, 1e-9) * ea)
         peak = float(norm.max())
         if peak < 0.5:
-            continue  # no trustworthy alignment here
+            fails.append(
+                f"sync_offset: window at {w0 / sr:.1f}s "
+                "yields no trustworthy alignment "
+                f"(peak {peak:.2f}); failing closed")
+            continue
         near = np.flatnonzero(norm >= peak - 0.002)
-        k = int(min(near, key=lambda i: abs((b_lo + int(i)) - w0)))
-        lags.append((b_lo + k) - w0)
-    if not lags:
+        k = int(min(near, key=lambda i: abs(
+            (b_lo + int(i)) - w0)))
+        lags.append((w0 / sr, (b_lo + k) - w0))
+    return lags, fails, skipped_silent
+
+
+def sync_offset_check(final_path, master_path, bound_s):
+    """The post-join sync-OFFSET proof: cross-correlate
+    the final file's audio against the audio master it
+    was assembled from and measure the timeline
+    PLACEMENT offset. av_parity compares only
+    durations — an assembly that shifted the audio by
+    the head-trim amount passes parity while every
+    word lands 125 ms late; this leg measures the
+    placement itself, against the spec's av_parity
+    bound. Returns (fails, detail).
+
+    Batch 16 form (re-check C1 + E2): the windows
+    TILE the file (see _measure_window_lags — no
+    sampled thirds, no silent skips), and the final
+    is measured on BOTH its timelines: the plain
+    decoded samples and the presentation decode
+    (container timestamps honoured). The two must
+    agree window by window — a stts construction
+    that leaves the sample sequence untouched but
+    moves every sound on the container clock is
+    invisible to either decode alone and is exactly
+    the disagreement between them."""
+    import numpy as np
+    sr = 48000
+    a = _decode_pcm(final_path)
+    ap = _decode_pcm(final_path, presentation=True)
+    b = _decode_pcm(master_path)
+    if a is None or ap is None or b is None:
+        return (["sync_offset: audio unmeasurable on "
+                 "the final file or the audio master; "
+                 "failing closed"], "")
+    a = a.astype(np.float64)
+    ap = ap.astype(np.float64)
+    b = b.astype(np.float64)
+    search = 1 * sr
+    lags, fails, skipped = _measure_window_lags(
+        a, b, sr, search, bound_s)
+    plags, pfails, _ = _measure_window_lags(
+        ap, b, sr, search, bound_s)
+    fails = list(fails) + list(pfails)
+    if not lags and not fails:
         return (["sync_offset: no measurable audio "
                  "window in the final file or the "
                  "master; failing closed"], "")
-    worst = max(abs(x) for x in lags)
-    spread = max(lags) - min(lags)
-    detail = ("sync_offset: window offsets "
-              + ", ".join(f"{x / sr:+.4f}s" for x in lags)
-              + f"; max |offset| {worst / sr:.4f}s "
-              f"(bound {bound_s:.3f}s)")
-    fails = []
-    if worst > bound:
-        fails.append(
-            f"sync_offset: the final file's audio sits "
-            f"{worst / sr:.4f}s off the audio master's "
-            f"timeline (bound {bound_s:.3f}s) — the "
-            "assembly misplaced the audio (e.g. the head "
-            "trim applied twice or not at all)")
-    if spread > bound:
-        fails.append(
-            f"sync_offset: window offsets disagree by "
-            f"{spread / sr:.4f}s — the audio is not one "
-            "rigid timeline against the master")
+    bound = bound_s * sr
+    detail_parts = []
+    for label, ll in (("decoded", lags),
+                      ("presentation", plags)):
+        if ll:
+            detail_parts.append(
+                f"{label} window offsets "
+                + ", ".join(f"{x / sr:+.4f}s"
+                            for _, x in ll))
+    detail = ("sync_offset: " + "; ".join(detail_parts)
+              + f" (bound {bound_s:.3f}s; "
+              f"{skipped} silent window(s) consistent "
+              "with the master)")
+    for label, ll in (("decoded", lags),
+                      ("presentation", plags)):
+        if not ll:
+            continue
+        worst = max(abs(x) for _, x in ll)
+        spread = max(x for _, x in ll) \
+            - min(x for _, x in ll)
+        if worst > bound:
+            fails.append(
+                f"sync_offset: the final file's audio "
+                f"({label} timeline) sits "
+                f"{worst / sr:.4f}s off the audio "
+                f"master's timeline (bound "
+                f"{bound_s:.3f}s) — the assembly "
+                "misplaced the audio (e.g. the head "
+                "trim applied twice or not at all)")
+        if spread > bound:
+            fails.append(
+                f"sync_offset: {label} window offsets "
+                f"disagree by {spread / sr:.4f}s — the "
+                "audio is not one rigid timeline "
+                "against the master")
+    pmap = {w: x for w, x in plags}
+    for w, x in lags:
+        if w in pmap and abs(pmap[w] - x) > bound:
+            fails.append(
+                f"sync_offset: window at {w:.1f}s sits "
+                f"at {x / sr:+.4f}s in the decoded "
+                f"samples but {pmap[w] / sr:+.4f}s on "
+                "the container timeline — the file "
+                "carries timing (stts / edit list) "
+                "the samples do not, and a player "
+                "honouring it plays the audio late")
     return fails, detail
 
 
-def media_check(f, mspec):
+def media_check(f, mspec, parity_max):
     """Returns (fails, measurements dict)."""
     fails = []
     meas = {}
@@ -332,7 +443,7 @@ def media_check(f, mspec):
                  "pix_fmt,width,height,avg_frame_rate,"
                  "sample_aspect_ratio,"
                  "color_primaries,color_transfer,color_space,"
-                 "field_order,"
+                 "field_order,start_time,"
                  "sample_rate,channels,bit_rate,duration",
                  "-of", "json", f])
     pdata = _probe_json(probe, fails, "media probe")
@@ -356,6 +467,21 @@ def media_check(f, mspec):
             f"media: {len(auds)} audio streams — the "
             "deliverable carries exactly one (extra audio "
             "stream(s) present)")
+    # Batch 16 (re-check B5): the stream contract is
+    # EXACTLY one video + one audio — a stream of any
+    # other type (subtitle, data, a second programme's
+    # leftovers) rides unjudged by every other leg, so
+    # its presence fails by name.
+    others = [s.get("codec_type") for s in streams
+              if s.get("codec_type") not in ("video",
+                                             "audio")]
+    if others:
+        fails.append(
+            f"media: {len(others)} stream(s) of other "
+            f"types ({', '.join(str(o) for o in others)})"
+            " — the deliverable carries exactly one "
+            "video and one audio stream and nothing "
+            "else")
     # H8(5) (Batch 15): sample aspect ratio is part of
     # the deliverable contract — the spec's pixels are
     # square. A DECLARED non-1:1 SAR fails by name. An
@@ -384,6 +510,19 @@ def media_check(f, mspec):
     meas["boxes"] = ",".join(order[:6])
     if not order or order[0] != "ftyp":
         fails.append("media: first box is not ftyp")
+    # Batch 16 (re-check B2): the faststart and
+    # edit-list legs read the FIRST moov; a file with
+    # two moov boxes carries a second, unjudged box
+    # tree (the construction: an empty first moov
+    # before mdat passes faststart while the real
+    # tree rides after the media data). One moov is
+    # the contract.
+    if order.count("moov") > 1:
+        fails.append(
+            f"media: {order.count('moov')} top-level "
+            "moov boxes — the deliverable carries "
+            "exactly one (every leg reads the first; "
+            "the rest are unjudged bytes)")
     if mspec["faststart"]:
         if "moov" not in order or "mdat" not in order or \
                 order.index("moov") > order.index("mdat"):
@@ -486,7 +625,102 @@ def media_check(f, mspec):
                 f"{meas['audio_bitrate_kbps']} kbps below "
                 f"floor "
                 f"{mspec['audio_bitrate_floor_kbps']} kbps")
+    # Batch 16 (re-check B1): the START-offset leg.
+    # av_parity compares durations only; a file whose
+    # video stream starts 66.7 ms after its audio (an
+    # encoder delay the muxer wrote as a stream start
+    # offset) passes parity while every frame is
+    # judged against sound that started earlier. The
+    # two streams' declared start times must agree
+    # within the same parity bound.
+    if vs is not None and as_ is not None:
+        try:
+            v_start = float(vs.get("start_time"))
+            a_start = float(as_.get("start_time"))
+        except (TypeError, ValueError):
+            fails.append(
+                "media: a stream start_time is "
+                "unreported — the start offset is "
+                "unmeasured, failing closed")
+        else:
+            meas["video_start_time"] = v_start
+            meas["audio_start_time"] = a_start
+            if abs(v_start - a_start) > parity_max:
+                fails.append(
+                    f"media: stream start offset "
+                    f"|{v_start:.4f} - {a_start:.4f}| = "
+                    f"{abs(v_start - a_start):.4f}s > "
+                    f"parity bound {parity_max:.3f}s — "
+                    "the video and audio timelines do "
+                    "not start together")
+    # Batch 16 (شورا Q6): the HRD leg. When the SPS
+    # VUI signals HRD parameters, the signalled VCL
+    # bit rate and CPB size must sit inside the
+    # spec's pins (video_maxrate_kbps /
+    # video_bufsize_max_kbit). x264 only signals HRD
+    # when the encode asks (nal-hrd) — the toolchain
+    # pin does (render_chunks), so a toolchain file
+    # always carries the values; for a file without
+    # them the leg records their absence instead of
+    # inventing numbers (named residual R-B16-Q6:
+    # presence cannot be required of files encoded
+    # outside the pin without refusing every legacy
+    # honest encode).
+    hrd = _sps_hrd(f)
+    if hrd is not None:
+        br_bps, cpb_bits = hrd
+        meas["hrd_bit_rate_bps"] = br_bps
+        meas["hrd_cpb_bits"] = cpb_bits
+        if br_bps > int(mspec["video_maxrate_kbps"]) * 1000:
+            fails.append(
+                f"media: SPS HRD bit rate {br_bps} bit/s "
+                f"exceeds the spec pin "
+                f"{mspec['video_maxrate_kbps']} kbps "
+                "(VCL rate above the L4.0 delivery "
+                "ceiling the encode pin declares)")
+        if cpb_bits > int(
+                mspec["video_bufsize_max_kbit"]) * 1000:
+            fails.append(
+                f"media: SPS HRD CPB size {cpb_bits} "
+                f"bits exceeds the spec pin "
+                f"{mspec['video_bufsize_max_kbit']} kbit")
+    else:
+        meas["hrd_bit_rate_bps"] = None
     return fails, meas
+
+
+def _sps_hrd(f):
+    """The first SPS's signalled HRD (bit_rate_bps,
+    cpb_bits) via ffmpeg's trace_headers bitstream
+    filter, or None when the stream signals no HRD
+    parameters (or the trace cannot be read). The
+    SPS syntax scales: bit_rate = (value_minus1 + 1)
+    << (6 + bit_rate_scale); cpb_size =
+    (value_minus1 + 1) << (4 + cpb_size_scale)."""
+    r = run(["ffmpeg", "-v", "info", "-i", str(f),
+             "-map", "0:v:0", "-c", "copy", "-bsf:v",
+             "trace_headers", "-frames:v", "1",
+             "-f", "null", "-"])
+    txt = r.stderr or ""
+    if "hrd_parameters_present_flag" not in txt:
+        return None
+    present = [int(x) for x in re.findall(
+        r"(?:nal|vcl)_hrd_parameters_present_flag\s+"
+        r"\d+ = (\d+)", txt)]
+    if not present or not any(present):
+        return None
+
+    def field(name):
+        m = re.search(name + r"\s+\S+ = (\d+)", txt)
+        return int(m.group(1)) if m else None
+    brs = field("bit_rate_scale")
+    brv = field(r"bit_rate_value_minus1\[0\]")
+    cps = field("cpb_size_scale")
+    cpv = field(r"cpb_size_value_minus1\[0\]")
+    if None in (brs, brv, cps, cpv):
+        return None
+    return ((brv + 1) << (6 + brs),
+            (cpv + 1) << (4 + cps))
 
 
 def main() -> int:
@@ -549,7 +783,9 @@ def main() -> int:
         # still judges a stream-less file — a crafted
         # box size must refuse here, not pass unseen
         # behind the probe's early return.
-        _mf, _ = media_check(f, spec["media"])
+        _mf, _ = media_check(
+            f, spec["media"],
+            float(spec["av_parity"]["max_abs_s"]))
         checks["media"].extend(_mf)
         print(f"file={f} frames=?/{args.plan_frames}")
         print("checks: " + " ".join(
@@ -677,7 +913,8 @@ def main() -> int:
                     f"true peak {tp} dBTP above {tp_max}")
     phase("loudnorm")
 
-    mfails, mmeas = media_check(f, spec["media"])
+    mfails, mmeas = media_check(
+        f, spec["media"], parity_max)
     checks["media"].extend(mfails)
     phase("media")
 
