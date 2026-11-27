@@ -7,10 +7,6 @@
   "fail_event_s": 1.0,
   "pix_th": 0.1
  },
- "captions": {
-  "acceptance_max_offset_s": 0.5,
-  "construction_max_offset_s": 0.1
- },
  "comment": "tal deliverable spec v1 \u2014 the ONE machine home of every verdict value the check family asserts against rendered or delivered output (v2.11 Batch 13, W5). Written form: docs/DELIVERABLE-SPEC.md. Values land per OQ11-RULING and OQ-9/OQ-10 (owner-decisions.md). Construction values stay in src/limits.json. Changing a value here is a spec change: final_gates, check_render and every migrated consumer read THIS file \u2014 there is no second copy.",
  "determinism": {
   "channel_delta": 8,
@@ -45,6 +41,7 @@
   "color_transfer": "bt709",
   "edit_list_allowed": false,
   "faststart": true,
+  "field_order": "progressive",
   "fps": 30,
   "height": 1080,
   "level": 40,

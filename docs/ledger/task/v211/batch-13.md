@@ -1581,6 +1581,10 @@ its population).
   the media check binds future builds. Forward
   work for the packaging/join path, to be
   scheduled with the E11 first-use adoptions.
+  **Batch 14 addendum (2026-11-27):** the fix
+  is not accepted without a post-join
+  sync-OFFSET proof in the packaging gate set
+  — see batch-14.md §7.
 - **R-B13-2 — small_speaker_check has no
   stem-length guard.** The step-3 end-to-end
   run with mismatched synthetic stems

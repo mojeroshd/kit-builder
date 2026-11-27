@@ -2064,10 +2064,25 @@ def main() -> int:
             print(r.stderr[-1500:])
             fails += 1
         fg_outcome = {0: "PASS", 1: "FAIL"}.get(r.returncode, "ERROR")
+        # Batch 14 (F-4.2): bind the recorded gate run to
+        # the exact spec final_gates judged against — it
+        # prints spec_sha256=<hex> of its loaded spec; a
+        # run that does not report one is recorded as
+        # such, loudly, never silently unbound.
+        _fg_out = r.stdout or ""
+        _hpos = _fg_out.find("spec_sha256=")
+        fg_spec = (_fg_out[_hpos + 12:_hpos + 76]
+                   if _hpos >= 0 else None)
+        fg_detail = f"exit code {r.returncode}"
+        if fg_spec:
+            fg_detail += f"; spec_sha256={fg_spec}"
+        else:
+            fg_detail += ("; spec_sha256 NOT REPORTED by "
+                          "the gate run")
         fg_entries = [{"gate": "final_gates",
                        "check_id": "final_gates:overall",
                        "section": "", "outcome": fg_outcome,
-                       "detail": f"exit code {r.returncode}"}]
+                       "detail": fg_detail}]
         report_outcomes(fg_entries)
         record_gate_outcomes(record_path, fg_entries)
         print(f"final_gates: exit {r.returncode}, {secs}s")

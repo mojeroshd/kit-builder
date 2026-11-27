@@ -73,13 +73,16 @@ ORACLE_CHANNEL_EPS = 3
 # threshold). v2.11 Batch 13 (W5): the value's ONE home
 # is the deliverable spec — this module's old constant
 # copy is deleted; the oracle reads the spec (fail
-# closed) via _highlight_min_warmth_delta().
-def _highlight_min_warmth_delta():
+# closed) via _highlight_min_warmth_delta(). Batch 14:
+# the read takes the caller's spec when one is given
+# (the PM-B13-4 class — a default-path-only read made
+# a caller's --spec invisible to the standalone CLI).
+def _highlight_min_warmth_delta(spec_path=None):
     import json as _json
-    doc = _json.loads((Path(__file__).resolve()
-                       .parent.parent / "src"
-                       / "deliverable-spec.json")
-                      .read_text(encoding="utf-8"))
+    path = (Path(spec_path) if spec_path is not None
+            else Path(__file__).resolve().parent.parent
+            / "src" / "deliverable-spec.json")
+    doc = _json.loads(path.read_text(encoding="utf-8"))
     if doc.get("schema") != "tal-deliverable-spec":
         raise ValueError("deliverable-spec.json is not a "
                          "tal-deliverable-spec file")
@@ -169,7 +172,7 @@ def warmth(img, rect):
     return float(inside - surround)
 
 
-def measure_band(img_with, img_without):
+def measure_band(img_with, img_without, spec_path=None):
     """Bounds from the differential; warmth delta measured
     inside THOSE bounds on the with-frame."""
     pb = painted_bounds(img_with, img_without)
@@ -180,7 +183,8 @@ def measure_band(img_with, img_without):
     delta = warmth(img_with, pb["bounds"])
     return {"status": "PASS", "bounds": pb["bounds"],
             "delta": delta,
-            "visible": delta >= _highlight_min_warmth_delta()}
+            "visible": delta >= _highlight_min_warmth_delta(
+                spec_path)}
 
 
 def ink_mask(img):
@@ -230,14 +234,15 @@ def clearance(bounds_a, bounds_b):
 
 
 def band_verdict(img_with, img_without, ink_lines=None,
-                 margin=5):
+                 margin=5, spec_path=None):
     """The oracle's band proof. FAILS when the painted band
     is not visible at the gate, when it slices the spoken
     lines' glyph ink, or when its painted bounds disagree
     with the bounds the spoken lines require (their ink
     union expanded by `margin`) by more than
     PIXEL_ORACLE_TOLERANCE_PX."""
-    m = measure_band(img_with, img_without)
+    m = measure_band(img_with, img_without,
+                     spec_path=spec_path)
     if m["status"] != "PASS":
         return {"status": "INCOMPLETE", "problems": [],
                 "reason": m["reason"], "bounds": None,
@@ -246,7 +251,8 @@ def band_verdict(img_with, img_without, ink_lines=None,
     if not m["visible"]:
         problems.append(
             f"band not visible: warmth delta {m['delta']:.2f} "
-            f"below the {HIGHLIGHT_MIN_WARMTH_DELTA} gate")
+            f"below the {_highlight_min_warmth_delta(spec_path)} "
+            f"gate")
     if slicing(img_without, m["bounds"]):
         problems.append(
             "band slices glyph ink at its boundary "
@@ -277,6 +283,10 @@ def main(argv=None):
     p = sub.add_parser("band")
     p.add_argument("with_img")
     p.add_argument("without_img")
+    p.add_argument("--spec", default=None,
+                   help="deliverable spec to read the "
+                        "warmth gate from (default: the "
+                        "sibling src/deliverable-spec.json)")
     p = sub.add_parser("bounds")
     p.add_argument("with_img")
     p.add_argument("without_img")
@@ -287,7 +297,8 @@ def main(argv=None):
     p.add_argument("bw"); p.add_argument("bh")
     args = ap.parse_args(argv)
     if args.cmd == "band":
-        m = measure_band(args.with_img, args.without_img)
+        m = measure_band(args.with_img, args.without_img,
+                         spec_path=args.spec)
         if m["status"] != "PASS":
             print(f"INCOMPLETE — {m['reason']}")
             return 3

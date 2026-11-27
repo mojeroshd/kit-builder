@@ -24,7 +24,8 @@ PASS criteria (ALL must hold):
     bed RMS over narration-inactive 50 ms windows minus pooled
     narration RMS over active windows (active = narration window
     >= -50 dBFS) — must sit within gates.music_ratio_tolerance_db
-    of gates.music_approved_gap_rel_db in src/limits.json. That
+    of gates.music_approved_gap_rel_db in the deliverable spec
+    (src/deliverable-spec.json, read via --spec). That
     constant is the relationship the owner APPROVED by ear on
     music test v3 (real EBB track; measured on the test's
     decomposed components). The -03 level thresholds were reasoned
@@ -108,6 +109,12 @@ def main() -> int:
                                   "criterion is measured on it (see the ratio section)")
     ap.add_argument("--label", default="mix")
     ap.add_argument("--json-out")
+    ap.add_argument("--spec", default=str(
+        Path(__file__).resolve().parent.parent / "src"
+        / "deliverable-spec.json"),
+        help="deliverable spec carrying the music pair "
+             "(default: the sibling spec, as the rest of "
+             "the check family)")
     args = ap.parse_args()
 
     with tempfile.TemporaryDirectory() as td:
@@ -177,13 +184,23 @@ def main() -> int:
     # --- approved ratio (iteration -04) ---
     # v2.11 Batch 13 (W5): the music pair lives in the ONE
     # deliverable spec now (OQ-10: tolerance 1.0 dB).
-    _spec = json.loads((Path(__file__).resolve().parent.parent / "src" / "deliverable-spec.json")
-                       .read_text(encoding="utf-8"))
-    if _spec.get("schema") != "tal-deliverable-spec":
-        raise ValueError("deliverable-spec.json is not a "
-                         "tal-deliverable-spec file")
-    approved_rel = float(_spec["music"]["approved_gap_rel_db"])
-    ratio_tol = float(_spec["music"]["ratio_tolerance_db"])
+    # Batch 14: read from --spec like the sibling tools;
+    # a spec that cannot be loaded fails the check
+    # closed, it never falls back silently.
+    try:
+        _spec = json.loads(Path(args.spec)
+                           .read_text(encoding="utf-8"))
+        if _spec.get("schema") != "tal-deliverable-spec":
+            raise ValueError("not a tal-deliverable-spec "
+                             "file")
+        approved_rel = float(_spec["music"]
+                             ["approved_gap_rel_db"])
+        ratio_tol = float(_spec["music"]
+                          ["ratio_tolerance_db"])
+    except Exception as e:
+        print(f"SMALL-SPEAKER CHECK [{args.label}]: FAIL "
+              f"— spec load failed ({e}); failing closed")
+        return 1
     narr_w_raw = win_rms_db(narr_mono)
     bed_w_raw = win_rms_db(bed_mono)
     act_raw = narr_w_raw >= -50.0

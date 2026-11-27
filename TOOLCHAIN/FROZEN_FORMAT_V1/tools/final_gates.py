@@ -15,7 +15,8 @@ carries no verdict literals:
                  (OQ-9) and true peak at/under the spec ceiling
                  (OQ-11 item 2)
   * media:       the OQ-11 item 1 contract — codec/profile/
-                 level/pix_fmt/geometry/fps/BT.709 trio, the
+                 level/pix_fmt/field order (progressive,
+                 Batch 14)/geometry/fps/BT.709 trio, the
                  whole-file average video bitrate floor, the
                  audio contract, faststart, no edit lists
   * flash:       the OQ-11 item 5 operational check
@@ -25,6 +26,7 @@ Usage: python3 tools/final_gates.py <file.mp4> --plan-frames N
        [--spec deliverable-spec.json]
 """
 import argparse
+import hashlib
 import json
 import re
 import struct
@@ -69,6 +71,28 @@ def load_spec(path):
                   "media", "flash"):
         if group not in doc:
             raise ValueError(f"spec missing group {group}")
+    # Batch 14 (Hark H8): the media group is hard-read
+    # like every value in it — a deleted key must fail
+    # the LOAD, never silently drop its leg (a deleted
+    # media.faststart let a moov-at-end master pass:
+    # the container legs read the group with .get()
+    # defaults). The key set is exactly the set
+    # media_check consumes.
+    media_keys = ("codec", "profile", "level", "pix_fmt",
+                  "field_order", "width", "height",
+                  "color_primaries", "color_transfer",
+                  "color_space", "fps",
+                  "video_bitrate_floor_kbps", "audio_codec",
+                  "audio_profile", "audio_sample_rate",
+                  "audio_channels",
+                  "audio_bitrate_floor_kbps", "faststart",
+                  "edit_list_allowed")
+    missing = [k for k in media_keys
+               if k not in doc["media"]]
+    if missing:
+        raise ValueError(
+            f"spec media group missing key(s): "
+            f"{', '.join(missing)}")
     return doc
 
 
@@ -113,6 +137,7 @@ def media_check(f, mspec):
                  "stream=codec_type,codec_name,profile,level,"
                  "pix_fmt,width,height,avg_frame_rate,"
                  "color_primaries,color_transfer,color_space,"
+                 "field_order,"
                  "sample_rate,channels,bit_rate,duration",
                  "-of", "json", f])
     pdata = _probe_json(probe, fails, "media probe")
@@ -133,6 +158,8 @@ def media_check(f, mspec):
     chk("profile", vs.get("profile"), mspec["profile"])
     chk("level", vs.get("level"), mspec["level"])
     chk("pix_fmt", vs.get("pix_fmt"), mspec["pix_fmt"])
+    chk("field_order", vs.get("field_order"),
+        mspec["field_order"])
     chk("width", vs.get("width"), mspec["width"])
     chk("height", vs.get("height"), mspec["height"])
     chk("color_primaries", vs.get("color_primaries"),
@@ -214,12 +241,12 @@ def media_check(f, mspec):
     meas["boxes"] = ",".join(order[:6])
     if not order or order[0] != "ftyp":
         fails.append("media: first box is not ftyp")
-    if mspec.get("faststart"):
+    if mspec["faststart"]:
         if "moov" not in order or "mdat" not in order or \
                 order.index("moov") > order.index("mdat"):
             fails.append("media: moov not before mdat "
                          "(faststart required)")
-    if not mspec.get("edit_list_allowed", False):
+    if not mspec["edit_list_allowed"]:
         if moov is not None and b"elst" in moov:
             fails.append("media: edit list (elst) present "
                          "in moov")
@@ -242,6 +269,12 @@ def main() -> int:
         print("FINAL GATES FAIL (1):")
         print(f"  - spec load: {e}")
         return 1
+    # Batch 14 (F-4.2): the run names the exact spec
+    # it judged against, so any --spec override is
+    # loud in the recorded gate output.
+    spec_sha = hashlib.sha256(
+        Path(args.spec).read_bytes()).hexdigest()
+    print(f"spec_sha256={spec_sha}")
     checks = {cid: [] for cid in CHECK_IDS}
     phases = {}
     _mark = time.monotonic()

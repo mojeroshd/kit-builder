@@ -923,7 +923,8 @@ def main() -> int:
     # the layout layer just built. Any failing gate fails
     # the preflight; the full section lands in the record.
     manifest_doc = json.loads(manifest_p.read_bytes())
-    wg = window_gates.compute(shotlist_doc, manifest_doc, limits)
+    wg = window_gates.compute(shotlist_doc, manifest_doc, limits,
+                              spec=_spec_ws)
     # v2.11 (Class M1, F-42): an INCOMPLETE gate (it measured
     # nothing) is not a gate FAIL — the preflight is
     # INCOMPLETE, exit 3, distinct from bad data.

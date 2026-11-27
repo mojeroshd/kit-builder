@@ -20,11 +20,16 @@ directories, searched for *.json) and:
     roll-up — never silently skipped, never silently
     parsed.
   * DETECTS CONTRADICTIONS (E-6): two records with
-    the same (task_id, attempt) but different
-    outcomes, or the same run_id with different
-    content, fail validation, naming both records.
-    Identical duplicates validate (the same record
-    filed twice is one record).
+    the same (task_id, attempt) under DIFFERENT
+    run_ids, or the same run_id with different
+    content, fail validation, naming both records —
+    a (task, attempt) pair carries exactly one
+    record, so a second run claiming it contradicts
+    the first whatever its outcome says (Batch 14;
+    before, only differing OUTCOMES contradicted,
+    and a same-outcome re-run silently inflated
+    total_attempts). Identical duplicates validate
+    (the same record filed twice is one record).
   * COMPUTES the metrics — definitions (E-6):
     a record's STAGE is the component of its task_id
     after the final "/" for kind=stage records;
@@ -33,11 +38,21 @@ directories, searched for *.json) and:
     tasks whose attempt-1 outcome is PASS / tasks
     with an attempt-1 record (reruns count as
     attempts OF their task; total attempts are
-    reported beside the yield). An ESCAPED DEFECT
-    is a task whose attempt-1 outcome is PASS and
-    which carries a later record with rerun_cause
-    "defect". ESCAPED-DEFECT RATE (per episode) =
-    such tasks / tasks with an attempt-1 record,
+    reported beside the yield). A task with records
+    but NO attempt-1 record makes the population
+    partial: the roll-up reports INCOMPLETE (exit
+    3) naming the task and computes no metrics —
+    metrics are never silently computed over the
+    tasks that happen to carry an attempt-1
+    (Batch 14). An ESCAPED DEFECT is a task that
+    carries an attempt with outcome PASS followed
+    by a LATER attempt with rerun_cause "defect"
+    (Batch 14 redefinition; before, only an
+    attempt-1 PASS counted, so a task that failed
+    attempt 1, passed attempt 2 and was then
+    re-run for a defect escaped the metric).
+    ESCAPED-DEFECT RATE (per episode) = such
+    tasks / tasks with an attempt-1 record,
     grouped by the task_id's episode component
     (before the "/"); kinds whose task_ids carry no
     episode component group under their kind.
@@ -46,8 +61,8 @@ Report: JSON, schema "tal-rollup/1", naming its
 population (every record file + run_id). Printed
 summary on stdout. Exits 0 (valid, metrics
 computed), 1 (validation failure / contradiction),
-3 (no records found — INCOMPLETE, check_runner's
-vocabulary).
+3 (no records found, or a task with no attempt-1
+record — INCOMPLETE, check_runner's vocabulary).
 
 Usage: python3 tools/run_rollup.py PATH... [--out R.json]
 """
@@ -184,7 +199,7 @@ def main():
     rejected = []
     records = []          # (file, rec) valid + unique
     seen_content = {}     # run_id -> (file, canon bytes)
-    by_task_attempt = {}  # (task_id, attempt) -> (file, outcome)
+    by_task_attempt = {}  # (task_id, attempt) -> (file, outcome, run_id)
     contradictions = []
     for f in files:
         try:
@@ -213,16 +228,25 @@ def main():
         seen_content[rec["run_id"]] = (f.name, canon)
         key = (rec["task_id"], rec["attempt"])
         prior_ta = by_task_attempt.get(key)
-        if prior_ta is not None \
-                and prior_ta[1] != rec["outcome"]:
-            contradictions.append(
-                f"task {rec['task_id']} attempt "
-                f"{rec['attempt']}: outcome "
-                f"{prior_ta[1]} in {prior_ta[0]} vs "
-                f"{rec['outcome']} in {f.name}")
+        if prior_ta is not None:
+            if prior_ta[2] != rec["run_id"]:
+                contradictions.append(
+                    f"task {rec['task_id']} attempt "
+                    f"{rec['attempt']}: two records "
+                    f"under different run_ids "
+                    f"({prior_ta[0]} and {f.name}) — a "
+                    f"(task, attempt) pair carries "
+                    f"exactly one record")
+            elif prior_ta[1] != rec["outcome"]:
+                contradictions.append(
+                    f"task {rec['task_id']} attempt "
+                    f"{rec['attempt']}: outcome "
+                    f"{prior_ta[1]} in {prior_ta[0]} vs "
+                    f"{rec['outcome']} in {f.name}")
         else:
             by_task_attempt[key] = (f.name,
-                                    rec["outcome"])
+                                    rec["outcome"],
+                                    rec["run_id"])
         records.append((f, rec))
     if rejected or contradictions:
         for r in rejected:
@@ -234,6 +258,26 @@ def main():
               f"rejection(s), {len(contradictions)} "
               f"contradiction(s)")
         return 1
+    # population completeness (Batch 14): a task
+    # with records but no attempt-1 record is a
+    # partial population — INCOMPLETE, no metrics.
+    _all_tasks = {}
+    for _, rec in records:
+        _all_tasks.setdefault(rec["task_id"],
+                              []).append(rec)
+    incomplete = [(tid, len(recs))
+                  for tid, recs in sorted(
+                      _all_tasks.items())
+                  if not any(r["attempt"] == 1
+                             for r in recs)]
+    if incomplete:
+        for tid, n in incomplete:
+            print(f"roll-up INCOMPLETE: task {tid} "
+                  f"has {n} record(s) but no "
+                  f"attempt-1 record")
+        print("roll-up: INCOMPLETE — partial "
+              "population; no metrics computed")
+        return 3
     # metrics (definitions in the module docstring)
     tasks = {}
     for _, rec in records:
@@ -257,10 +301,13 @@ def main():
             episode_of(first),
             {"tasks": 0, "escaped_defects": 0})
         ep["tasks"] += 1
-        if first["outcome"] == "PASS" and any(
-                r["attempt"] > 1
-                and r.get("rerun_cause") == "defect"
-                for r in recs):
+        ordered = sorted(recs,
+                         key=lambda r: r["attempt"])
+        if any(r["outcome"] == "PASS" and any(
+                s["attempt"] > r["attempt"]
+                and s.get("rerun_cause") == "defect"
+                for s in ordered)
+                for r in ordered):
             ep["escaped_defects"] += 1
     for st in stages.values():
         st["first_pass_yield"] = (

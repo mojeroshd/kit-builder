@@ -50,7 +50,7 @@ or suite trust lost, no direct viewer impact.
 Stages: topic · comparison · text_lock · voice · scene_sample
 (picture lock) · full_render · final_package.
 
-## The plan (43 rows, as built)
+## The plan (44 rows, as built)
 
 | # | Failure mode | Severity | Earliest stage | Owning gate / check (as built) | As-built disposition | Planted-defect fixture |
 |---|---|---|---|---|---|---|
@@ -97,6 +97,7 @@ Stages: topic · comparison · text_lock · voice · scene_sample
 | R2 | Genuinely ambiguous spoken numbers survive any grammar: "twenty twenty-five" (year vs quantity); punctuation-free ASR sequences | correctness | voice (QC triage) | QC number findings read against the sealed transcript in triage (existing practice, named here); the punctuation-free-sequence treatment remains an OPEN decision, recorded in CLASS-MAP-v2 §6 | detect — RESIDUAL, stands | The harvest-9 number repro set stays in the grammar's property fixtures; a triage decision on an ambiguous form is recorded, not silent |
 | R3 | A drawable that escapes scene-graph registration — or a kind the renderer cannot supply rasterized bounds for — is invisible to clearance and occlusion checks (residual of H/B) | viewer-visible | scene_sample (layout) | Registration automatic in the draw path is the closing construction, not yet built; until then, pan-h/pan-v negative fixtures + the committed chart sweep are the standing checks | detect — RESIDUAL, stands | A test drawable drawn without registration must fail the build once registration is automatic; before that, the sweep totals are the evidence |
 | R4 | Genuinely ambiguous pages (forms, tables with aligned rows) defeat ink-structure measurement (residual of G) | viewer-visible | scene_sample (ingest) | Low-confidence measurement fails the build to a human; the ingest completeness check (every ink pixel inside some measured line box) is the standing check — it detects under-coverage only, stated honestly | detect — RESIDUAL, stands | The aligned-columns page either measures correctly or fails to a human — never silently "correct" an extent |
+| T1 | On-screen text that no manifest declares and no pool record carries (stray rendered text: production notes, wrong strings, leaked internals reaching the frame) | viewer-visible | scene_sample (preflight triage) | `unexpected_text_scan.py` — OCR of non-document-shot stills, compared against the manifest-declared text and the pool records' text | detect — TRIAGE INSTRUMENT, not a gate (Batch 14): it asserts no deliverable-spec value — there is no spec row for it, and its mapping names this row, not a spec section; it blocks nothing by itself; findings feed human triage | A still carrying undeclared text is flagged; a still whose text is all declared/recorded scans clean |
 
 ## Metrics that watch this plan
 
@@ -107,11 +108,27 @@ files, with the E-6 definitions: a task is one task_id;
 first-pass yield counts TASKS whose attempt-1 outcome is
 PASS over tasks with an attempt-1 record (reruns are
 attempts of their task, reported beside the yield); an
-escaped defect is an attempt-1 PASS with a later
-`rerun_cause = "defect"` record. Contradictory records
-(same task+attempt, different outcomes; same run_id,
-different content) fail the roll-up's validation, naming
-both records — they are never silently merged. Success
+escaped defect is a task carrying a PASS at ANY attempt
+followed by a later attempt with `rerun_cause =
+"defect"` (Batch 14 redefinition — the attempt-1-only
+form let a fail→pass→defect-rerun task escape the
+metric). A task with records but no attempt-1 record
+makes the population partial: the roll-up reports
+INCOMPLETE (exit 3) naming the task and computes no
+metrics (Batch 14). Contradictory records (same
+task+attempt under different run_ids — whatever the
+outcomes say; same run_id, different content) fail the
+roll-up's validation, naming both records — they are
+never silently merged. KNOWN LIMIT (Batch 14, recorded,
+not code-fixable): `rerun_cause` is a vocabulary, not a
+proof — a defect rerun mislabelled with an in-vocabulary
+cause ("superseded", "operator") is invisible to the
+metric. The cause is written mechanically by the Batch
+12 dispatch runner at dispatch time; a mislabelled
+cause is a process violation the metric cannot see, and
+no roll-up code can close it — the defence is the
+runner's mechanical writing plus audit of the records
+themselves. Success
 for the round = escapes fall and no "eliminated" class
 recurs — never queue size. Checker-share of audit
 findings above ~1/3 in two consecutive audits is the
@@ -141,7 +158,7 @@ rows are keyed by mechanism (`runner:`, `qc:`, `suite:`,
   "seal:proof": ["C2"],
   "seal:quote_plan": ["C1"],
   "check_render:A": ["spec:DELIVERABLE-SPEC.md — text placement / plate hug"],
-  "check_render:B": ["spec:DELIVERABLE-SPEC.md — pixel probe of rendered shots"],
+  "check_render:B": ["spec:deliverable-spec.json render_checks — pixel probe of rendered shots"],
   "check_render:C": ["spec:DELIVERABLE-SPEC.md — per-shot black screen / plate lead"],
   "check_render:D": ["H3", "I1", "M3"],
   "check_render:E": ["spec:DELIVERABLE-SPEC.md — frozen/still photo motion"],
@@ -166,7 +183,7 @@ rows are keyed by mechanism (`runner:`, `qc:`, `suite:`,
   "tool:small_speaker_check": ["spec:DELIVERABLE-SPEC.md — music bed level"],
   "tool:pixel_oracle": ["M3", "H1", "H3", "I1", "R3"],
   "tool:window_gates": ["spec:DELIVERABLE-SPEC.md — plate lead / first reveal"],
-  "tool:text_scan": ["spec:DELIVERABLE-SPEC.md — on-screen text fidelity"],
+  "tool:text_scan": ["T1"],
   "tool:youtube_upload_captions": ["S43"],
   "runner:status-model": ["M1"],
   "qc:gemini_qc": ["N1", "N2", "N3", "N4", "R2"],

@@ -4,9 +4,17 @@
 sheet is the human statement of every property the final
 film must carry. The MACHINE values live in exactly one
 file — `TOOLCHAIN/FROZEN_FORMAT_V1/src/deliverable-spec.json`
-(schema `tal-deliverable-spec`) — and every gate that
-asserts a deliverable property reads them from there
-(`--spec`, defaulting to that path). Changing a value in
+(schema `tal-deliverable-spec`): it is the single machine
+home of every value asserted against the DELIVERED file,
+and every gate that asserts such a value reads it from
+there (`--spec`, defaulting to that path). Construction
+contracts — how the file is PRODUCED, above all the
+encode pin in `render_chunks.py` (the codec invocation,
+preset and maxrate/VBV) — live with the producer and are
+recorded in this written sheet (the Video codec and Rate
+control rows); they are not spec values, and no spec
+mutation moves them (narrowed Batch 14, red-team F-1.2
+boundary). Changing a value in
 that one file changes both `final_gates.py`'s and
 `check_render.py`'s verdicts; no gate carries a second
 copy (Batch 13 fixture B13-1/B13-2/B13-3 prove it).
@@ -30,6 +38,15 @@ were delivered under the values of their day (E10's
 master, for example, averages 6.87 Mbps against the
 8,000 kbps floor below) and are NOT re-opened; every
 value here binds forward from Batch 13.
+
+**Batch 14 amendments (2026-11-27, red-team fix batch):**
+the flash row's region form (values unchanged); the
+captions group removed from the machine spec (its values
+live in this written sheet only — the JSON group had no
+consumer); the intro's one-spec claim narrowed to the
+delivered file, with construction contracts recorded as
+the producer's; the media contract gains progressive
+(field_order) as an asserted machine value.
 
 ## Container / file
 
@@ -62,7 +79,7 @@ value here binds forward from Batch 13.
 | Single-line text completeness | A single-line element's rendered ink span ≥ 0.88 of its expected width in its final hold | `check_render.py` section J |
 | Text placement | No two text boxes overlap while both are visible; text sits inside the safe margins | `check_render.py` section A (margins are shared construction geometry in limits.json `global`, read by layout and checker alike) |
 | Plate hug / lead | Hug-class plate padding within 8–32 px at 1080; a plate may lead its first word by at most 0.3 s | `check_render.py` sections A/C; `window_gates.py` plate_lead |
-| Flash safety (photosensitive) | ITU-R BT.1702-3 Guideline 1, adopted BY REFERENCE (OQ-11 item 5): a flash = a pair of opposing transitions ≥ 10% relative luminance (operationalised as ≥ 25.5/255 mean-luma delta — the WCAG 2.3.1 operationalisation; the luma proxy approximates relative luminance, both recorded) over an area > ¼ of the screen (area leg: > 25% of pixels crossing in the same direction), OR a saturated-red transition (mean R/(R+G+B) ≥ 0.8 on one side, below on the other, same area leg). A violation = more than 3 flashes in any 1 s window (4+), EXEMPTING flashes whose consecutive leading edges are ≥ 334 ms apart. Both legs run in ONE decoded-frame pass. Guideline 2 (regular patterns) is OUT OF GATE by the ruling | `final_gates.py` flash check via `flash_check.py` — BOTH legs implemented (Batch 13, debt (c)(4) discharged; no gap). Shipped evidence: E9/E10 masters measure max 1 flash per 1 s window, all at scene cuts |
+| Flash safety (photosensitive) | ITU-R BT.1702-3 Guideline 1, adopted BY REFERENCE (OQ-11 item 5): a flash = a pair of opposing transitions ≥ 10% relative luminance (operationalised as ≥ 25.5/255 delta on the LINEARISED luma proxy — L = (Y′/255)^2.2 × 255, the space the guideline defines the flash in; the luma proxy approximates relative luminance, both recorded) with the darker state below 0.80 of range (**dark_mean_max 204**, in the same linearised space), over an area > ¼ of the screen — evaluated over REGIONS (a 16×9 tile grid at the checker's decode carries the region tests — darker state, red ratio — while the AREA is counted in pixels: the pixels swinging ≥ the delta in one direction inside the qualifying tiles must cover ≥ 25% of the frame, the boundary firing), OR a saturated-red transition (a tile's mean R/(R+G+B) crosses 0.8, same area leg, with a material red-channel swing ≥ the delta in the crossing direction — a ratio crossing on near-black emission is not a red flash). A violation = more than 3 flashes in any 1 s window (4+), EXEMPTING only a flash that stands ≥ 334 ms from BOTH its neighbouring flashes (the exemption belongs to an isolated flash, not to a gap inside a burst — Batch 14, Hark H6). Both legs run in ONE decoded-frame pass. Guideline 2 (regular patterns) is OUT OF GATE by the ruling | `final_gates.py` flash check via `flash_check.py` — BOTH legs implemented (Batch 13, debt (c)(4) discharged). REGION form since Batch 14: the Batch 13 whole-frame area-mean form was executed-proven blind to counter-phase and region strobes and falsely refused near-black flicker (red-team F-2.1…F-2.4); every ratified VALUE is unchanged. Shipped evidence: E9/E10 masters measure max 1 flash per 1 s window, all at scene cuts (re-measured under the region form, Batch 14) |
 | Minimum legibility size | Minimum cap height **24 px at 1080p** for on-screen text classes, measured from font metrics (capHeight ÷ unitsPerEm × px size) — the owner's eye is the authority (demo B). Text inside DocPage scans is NOT bound. Below-floor classes are a post-merge DESIGN fix list, not a gate: credits 17.0 px, quote attributions 18.3 px, plate captions 19.7 px, chart labels 23.6 px. Shipped episodes are NOT re-rendered for this | written spec only (OQ-11 item 6); enforcement is the post-merge design fix, named here so it is not lost |
 
 ## Audio
@@ -82,8 +99,8 @@ value here binds forward from Batch 13.
 |---|---|---|
 | Presence + verification | Captions (en) attached at publication and verified by READ-BACK: track list + cue-text comparison against the source SRT (captions.insert can report success with no track) | `youtube_upload.py` |
 | Cue text fidelity | Served cue texts equal the source SRT's cue texts (whitespace-normalised, in order) | `youtube_upload.py` |
-| Cue timing — construction bound | Each cue's start within ±100 ms of the sealed build alignment; each cue covers its sentence's last matched atom; cues never overlap (OQ-11 item 4a) | build/seal path (Batch 4 alignment) |
-| Cue timing — acceptance bound | Each cue's start within ±0.5 s of the spoken word over the FINAL MASTER's audio, measured by an alignment independent of the build alignment (OQ-11 item 4b). **Citation, corrected at spec-writing time (Batch 13 debt (c)(3), primary sources read 2026-11-27):** the ±0.5 s figure traces to the DCMP Captioning Key's presentation-rate "borrowing" allowance of 15 frames before/after the audio (15 frames at 30 fps = 500 ms) — the Key states synchronisation itself only qualitatively ("approximately the same time as the audio"). The BBC Subtitle Guidelines v1.2.3 (June 2024) contain NO ±0.5 s figure: §5.2 allows anticipation/hangover up to 1.5 s and §5.4 forbids appearance more than 2 s after speech. Our bound therefore STANDS on the شورا ratification and the measurement below, and is STRICTER than the BBC's tolerances — it is not sourced from the BBC | Discharged on E10's master (Batch 13 debt (c)(2)): independent Groq whisper-large-v3 alignment over the final master mix aligns all 87 cues (78/87 within ±0.5 s on raw stamps; the 9 outliers re-measure inside the bound under focused-window ASR, and Whisper's own pass-to-pass stamp noise over the music bed measures ≳ ±0.5 s, up to ~1.1 s on one word); an ASR-free FFT cross-correlation of the narration stem against the master mix measures lag 0.0000–0.0003 s at 11 points across the timeline, and cue starts equal the sealed span starts to ≤ 0.3 ms — all 87 cues PASS the acceptance bound |
+| Cue timing — construction bound | Each cue's start within ±100 ms of the sealed build alignment; each cue covers its sentence's last matched atom; cues never overlap (OQ-11 item 4a) | By DERIVATION, not a standing gate: the cues ARE the sealed alignment's spans — `episode_build.build_cue_spans` builds each cue from its sentence's sealed span, so the construction bound holds structurally (there is no second timing source to drift); spot-verified by `word_sync_audit.py` against the sealed alignment. The value lives in this written sheet only — the machine spec carries no captions group (removed Batch 14, red-team F-1.1: the JSON group had no consumer) |
+| Cue timing — acceptance bound | Each cue's start within ±0.5 s of the spoken word over the FINAL MASTER's audio, measured by an alignment independent of the build alignment (OQ-11 item 4b). **Citation, corrected at spec-writing time (Batch 13 debt (c)(3), primary sources read 2026-11-27):** the ±0.5 s figure traces to the DCMP Captioning Key's presentation-rate "borrowing" allowance of 15 frames before/after the audio (15 frames at 30 fps = 500 ms) — the Key states synchronisation itself only qualitatively ("approximately the same time as the audio"). The BBC Subtitle Guidelines v1.2.3 (June 2024) contain NO ±0.5 s figure: §5.2 allows anticipation/hangover up to 1.5 s and §5.4 forbids appearance more than 2 s after speech. Our bound therefore STANDS on the شورا ratification and the measurement below, and is STRICTER than the BBC's tolerances — it is not sourced from the BBC | Discharged on E10's master (Batch 13 debt (c)(2); this cell's wording corrected Batch 14, red-team F-5.2 — no re-measurement inside the bound is claimed): independent Groq whisper-large-v3 alignment over the final master mix aligns all 87 cues; 78/87 fall within ±0.5 s on the raw stamps. The 9 outliers are NOT resolved by that instrument: its focused-window re-measurement of them spanned −1.12..+0.54 s, and its pass-to-pass stamp jitter over the music bed reaches ~1.1 s, so the instrument cannot place them inside or outside the bound. The discharge rests on the chain instead: cue starts in the served SRT equal the sealed build span starts to ≤ 0.3 ms (exact); the span starts come from the build alignment over the clean narration text; and an ASR-free FFT cross-correlation of the narration stem against the master mix measures lag 0.0000–0.0003 s at 11 points across the timeline, excluding a systematic shift — the cues sit where the sealed alignment put them, and that alignment is anchored to the master |
 
 ## Content invariants (final layout / rendered frames)
 
