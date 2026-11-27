@@ -824,3 +824,56 @@ not recoverable, and none is claimed.
   the other lessons-pending files and NOT
   appended — rebind after branch convergence,
   per the standing deferral.
+
+## 9. Coordinator two-stage review — ACCEPTED (2026-11-27)
+
+Stage 1 — spec compliance (brief row 19 + the dispatch brief).
+Every deliverable is present and proven end-to-end through the real
+CLI: (1) total instrumentation — the record's `attribution` block
+sums outer spans only (PM-B11-4), and the E10-film replay attributes
+145.201 of 145.222 s (unattributed 0.01% against the 2% bound);
+E10's own ≈3,827 s split is recorded honestly as unrecoverable
+(§1.4) — the remainder lived inside calls the old record did not
+time, and acceptance rests on the instrumented structure, as the
+brief allowed. (2) Per-chunk verification moved into the chunk jobs:
+`chunk-evidence/1` records are written in every mode, and the join
+consumes them and refuses without them (B11-4, both halves).
+(3) Stream-copy concatenation is now PROVEN against the media
+contract (packet identity under the corrected keyframe model,
+PM-B11-1; contract preservation, B11-6) — the copy itself already
+existed; the proof is the deliverable. Colour tags are recorded,
+not asserted, grounded in the shipped master's measured tags
+(§3.1); encode pinning is explicitly Batch 13/W5 scope (§8), which
+matches the OQ-11 ruling's landing map. (4) Post-join checks are
+global only; the whole-segment decode probe is deleted (CE-B11-1).
+(5) The audio master is never re-encoded by the join:
+`--audio-master` assembles by `-c copy` only and proves master
+identity by streamhash; the monkeypatched re-encode plant fails
+exactly there (B11-3). All three brief plants behave as specified.
+No wall-clock speedup was targeted or claimed. Discipline: red run
+recorded first (10 failures, right reasons, one control PASS), CEs
+pre-registered, post-mortems written before the retries they
+governed, lessons pending and not appended.
+
+Stage 2 — quality. The batch's real substance is PM-B11-1: the
+packet-identity model survived three measured corrections and the
+final exemption is narrow — keyframe packets only, one uniform
+per-stream size delta, keyframe-flag agreement at every position,
+decoded-frame cover at the head and at every seam — so a silent
+re-encode has no path through it. PM-B11-3 is the right judgment
+call: a stream average is never asserted at the producer, so the
+glitch class stays representable and the timeline is proven once,
+at the join. PM-B11-5 (the two byte-identical render.yml copies)
+was caught by the sweep, not by the batch's own fixtures, and is
+recorded so the next workflow edit checks both copies first.
+Residuals are named and correctly homed (§8).
+
+Coordinator verification (own runs on e6b71d2): batch11 suite ALL
+PASS (11/11); batch2 suite OK (the A-6 pinned-copy gate green);
+render_pipeline_negative_tests PASS on the new driver;
+test_episode_state OK. The builder's sweep reconciliation (68 runs,
+zero movers beyond the new suite) is consistent with these runs.
+
+The scratch RED/build worktrees under runtime/v211-batch11-work/
+are removed at this acceptance (the receipts and the replay vehicle
+stay on disk as files). Batch 11 is ACCEPTED.
