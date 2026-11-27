@@ -2676,3 +2676,38 @@ lessons file. Verification was read from final
 receipt lines and exit codes throughout; the one
 suite killed mid-run (the first final sweep) was
 resumed, not re-claimed.
+
+## 10. Coordinator acceptance (two-stage review, 2026-11-27)
+
+ACCEPTED. Stage 1 (spec compliance): items A–G,
+H1–H9, H10–H13 all present and fixtured; the
+continuation's account of the takeover state
+(H12+H13 unimplemented, §§7–9 unwritten) matches
+the disk state the coordinator inspected at the
+first builder's silent stop. Stage 2 (quality):
+the three continuation fixes are root-level (mux
+timeline, estimator window geometry, containment
+semantics), and every regression-suite migration
+the coordinator spot-checked in the diff carries
+its measured adjudication (PM-B15-9d restamp
+partition probed before rewrite; PM-B15-10a credit
+geometry — controls made honestly clean under the
+STRICTER shared margin; PM-B15-11b code fixed, not
+fixtured around; PM-B15-12b movement exactly as
+CE-B15-H10 pre-registered). flash_check's only
+change is the shared spec loader; verdicts
+identical to Batch 14 (§7.4).
+
+Coordinator's own fresh runs on eea31a9
+(2026-11-27, this review): test_v211_batch15
+ALL PASS rc=0; test_v211_batch15_h ALL PASS rc=0;
+test_episode_state 154 tests OK rc=0. Corpus grid
+zero-diff and the adjudicated sweep stand as
+recorded in §7.2/§7.3.
+
+Standing residuals carried forward, unchanged:
+R-B15-1 (targeted re-check + the referred شورا
+questions, post-merge), R-B15-4 (lessons append at
+branch convergence). The batch is accepted for
+push; merge waits on the targeted re-check per
+the programme plan.
