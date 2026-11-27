@@ -37,6 +37,21 @@ What this driver does instead:
     order + the audio master) by stream copy only — the join
     never encodes the audio master — and proves the master's
     identity in the final file by audio packet streamhash;
+  * carries verified chunks forward by INPUT HASH (v2.11,
+    W2 — Batch 12): every chunk's evidence record names the
+    hash of its enumerated build-graph inputs (the segment's
+    data slice, templates, fonts, limits, assets, encoder
+    set); a chunk whose bound evidence verifies AND whose
+    recorded input hash equals the current one is not
+    re-rendered — its evidence is accepted by hash. Any
+    mismatch (inputs changed, evidence missing or stale,
+    chunk bytes altered) falls through to a fresh render;
+  * with --clean-compare, runs the trimmed pre-publish
+    comparison (W2): when due on its schedule (the first 3
+    publishes after the round / after a cache-code change),
+    one clean full build is compared against the incremental
+    output frame for frame — a mismatch blocks and is
+    recorded as a cache bug;
   * times EVERY phase of the invocation and records an
     attribution block in the run record: wall, attributed sum,
     and the unattributed remainder (the E10 join spent ~46% of
@@ -78,6 +93,10 @@ Modes (the GitHub Actions workflow drives the same tool):
   --chunk SEG:A-B      bundle + render exactly that frame range of
                        SEG to --chunk-out FILE (one matrix job)
   --join-only          join the chunks already in --out, then gates
+  --clean-compare      the W2 pre-publish comparison: if due on
+                       its trimmed schedule, build clean into
+                       --out/.clean-build and compare its frames
+                       against the incremental --out segments
 
 Usage:
   python3 tools/render_chunks.py --project DIR --out DIR \
@@ -91,6 +110,7 @@ import argparse
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -514,11 +534,20 @@ CONTRACT_PROFILE = "High"
 CONTRACT_PIX_FMT = "yuv420p"
 
 
-def write_chunk_evidence(dest, item, dims, fps, decoded_frames):
+def write_chunk_evidence(dest, item, dims, fps, decoded_frames,
+                         inputs_sha256=None, input_hash=None):
     """Measure chunk file `dest` and write its evidence record
     + packet-hash list beside it. Raises SystemExit (the chunk
     job fails, no evidence) when the chunk violates the
-    structural media contract or cannot be measured."""
+    structural media contract or cannot be measured.
+
+    W2 (Batch 12): when the caller supplies the chunk's input
+    enumeration, the record also carries `inputs_sha256` (the
+    named category hashes) and `input_hash` (their single
+    digest) under the record's self-hash — the binding the
+    carry-forward check (§ chunk_inputs) verifies against.
+    Records written without them (pre-W2 records, module-level
+    re-issues) stay join-valid; they are never cache-valid."""
     dest = Path(dest)
     stream = probe_stream(dest)
     if stream is None:
@@ -583,6 +612,9 @@ def write_chunk_evidence(dest, item, dims, fps, decoded_frames):
         "packet_hashes_sha256": hashlib.sha256(hashes_bytes).hexdigest(),
         "packet_count": len(hashes),
     }
+    if inputs_sha256 is not None:
+        record["inputs_sha256"] = inputs_sha256
+        record["input_hash"] = input_hash
     record["record_sha256"] = record_self_hash(record)
     Path(str(dest) + ".evidence.json").write_bytes(
         (json.dumps(record, indent=1) + "\n").encode("utf-8"))
@@ -653,6 +685,297 @@ def load_chunk_evidence(chunk_path, item):
                       f"{record.get('packet_count')} — the join "
                       f"refuses")
     return (record, hashes), None
+
+
+# --- chunk input enumeration + carry-forward (v2.11, W2 —
+# Batch 12) ---------------------------------------------------
+# Dependency-aware invalidation. A chunk render's inputs are
+# enumerated from the build graph (Batch 12 ledger §3.1):
+# the segment's data slice, the template tree, the font
+# files + pin manifest, the limits, the public asset tree
+# and the encoder (dependency) set. The enumeration is
+# recorded in the run record's `build_graph` block — every
+# file, with its SHA-256 — so it is auditable data, not a
+# code comment. A chunk's evidence (§ above) carries the
+# category hashes (`inputs_sha256`, the W4 schema's named
+# input-hash object) and their single digest (`input_hash`).
+# A later invocation carries the chunk forward — no render —
+# when the evidence verifies under load_chunk_evidence AND
+# its recorded input hash equals the hash recomputed from
+# the files NOW. The current hash is never read from the
+# record, so stale evidence (inputs changed, hash not
+# updated) is caught by construction.
+
+INPUT_CATEGORIES = ("data", "templates", "fonts", "limits",
+                    "assets", "encoder")
+FONT_EXTS = {".woff2", ".woff", ".ttf", ".otf"}
+# The clean-vs-incremental comparison's trimmed schedule
+# (brief row 20): it runs on the first N publishes after
+# the round and after any cache-code change — not on
+# every publish. Its cost is one extra clean full build
+# per covered publish.
+CLEAN_COMPARE_PUBLISHES = 3
+
+
+def _canonical_sha(obj):
+    enc = (json.dumps(obj, sort_keys=True, ensure_ascii=False,
+                      indent=2, allow_nan=False) + "\n").encode()
+    return hashlib.sha256(enc).hexdigest()
+
+
+def _hash_file_set(project, paths):
+    """{project-relative POSIX path: sha256} for `paths`,
+    sorted by path — one category's enumeration map."""
+    out = {}
+    for p in sorted(paths):
+        out[p.relative_to(project).as_posix()] = sha256_file(p)
+    return out
+
+
+def _category(files_map):
+    return {"files": files_map,
+            "sha256": _canonical_sha(files_map)}
+
+
+def enumerate_inputs(project):
+    """The global input categories of a chunk render,
+    enumerated from the host project (Batch 12 ledger
+    §3.1). Missing trees hash as EMPTY maps — recorded,
+    never absent. An existing file that cannot be read
+    fails the invocation closed: an input that cannot be
+    hashed cannot be invalidated against, so it cannot be
+    rendered under a hash either."""
+    project = Path(project)
+    src = project / "src"
+    frozen = src / "frozen"
+
+    def walk(base, pred):
+        if not base.is_dir():
+            return []
+        return [p for p in base.rglob("*")
+                if p.is_file() and pred(p)]
+
+    try:
+        carved = {"limits.json", "limits.mjs", "fonts.json"}
+        template_files = walk(
+            src, lambda p: p.name != "data.json"
+            and not (p.parent == frozen and p.name in carved))
+        font_files = walk(
+            project / "node_modules" / "@fontsource",
+            lambda p: p.suffix.lower() in FONT_EXTS)
+        font_files += walk(
+            project / "public",
+            lambda p: p.suffix.lower() in FONT_EXTS)
+        fonts_map = _hash_file_set(project, font_files)
+        manifest = frozen / "fonts.json"
+        if manifest.is_file():
+            fonts_map["src/frozen/fonts.json"] = \
+                sha256_file(manifest)
+            fonts_map = dict(sorted(fonts_map.items()))
+        limit_files = [p for p in (frozen / "limits.json",
+                                   frozen / "limits.mjs")
+                       if p.is_file()]
+        asset_files = walk(
+            project / "public",
+            lambda p: p.suffix.lower() not in FONT_EXTS)
+        encoder_files = [p for p in (project / "package.json",
+                                     project / "package-lock.json")
+                         if p.is_file()]
+        return {
+            "templates": _category(
+                _hash_file_set(project, template_files)),
+            "fonts": _category(fonts_map),
+            "limits": _category(
+                _hash_file_set(project, limit_files)),
+            "assets": _category(
+                _hash_file_set(project, asset_files)),
+            "encoder": _category(
+                _hash_file_set(project, encoder_files)),
+        }
+    except OSError as exc:
+        raise SystemExit(
+            f"chunk input enumeration failed: {exc} — an "
+            f"input that cannot be hashed cannot be "
+            f"invalidated against; failing closed")
+
+
+def chunk_inputs(categories, data, segment_id):
+    """One chunk's input set: the global categories plus
+    the per-segment data slice ({segment record, fps}).
+    Returns (inputs_sha256, input_hash)."""
+    seg = next((s for s in data["segments"]
+                if s["id"] == segment_id), None)
+    if seg is None:
+        raise SystemExit(
+            f"segment {segment_id} not in data.json — its "
+            f"inputs cannot be enumerated")
+    inputs = {name: categories[name]["sha256"]
+              for name in ("templates", "fonts", "limits",
+                           "assets", "encoder")}
+    inputs["data"] = _canonical_sha(
+        {"segment": seg, "fps": data.get("fps", 30)})
+    inputs = {k: inputs[k] for k in INPUT_CATEGORIES}
+    return inputs, _canonical_sha(inputs)
+
+
+def record_build_graph(record_path, categories):
+    """Merge the invocation's build-graph enumeration into
+    the run record's top-level `build_graph` block (the
+    phases list and gate outcomes are left untouched)."""
+    if record_path is None:
+        return
+    record = {"phases": []}
+    if record_path.exists():
+        record = json.loads(record_path.read_text())
+    record["build_graph"] = {"categories": categories}
+    record_path.write_bytes(
+        (json.dumps(record, indent=1) + "\n").encode("utf-8"))
+
+
+def clean_compare(project, out, segments, chunk_frames,
+                  segments_arg, record_path, state_path, force):
+    """The W2 clean-vs-incremental comparison (Batch 12
+    ledger §3.3). When DUE on the trimmed schedule, one
+    clean full build (a subprocess full-mode run into
+    <out>/.clean-build — empty at start, so no chunk can
+    carry) is compared against the incremental segments in
+    `out`, DECODED frame for frame. A mismatch blocks
+    (exit 1) and is recorded as a cache bug; the scratch
+    build is kept for triage. A match advances the
+    schedule and the scratch build is removed. A mismatch
+    does NOT advance the schedule: the comparison stays
+    due until a clean comparison passes under the current
+    cache code. Returns the invocation's exit code."""
+    entries = []
+
+    def entry(check, outcome, detail, **extra):
+        e = {"gate": "clean_compare", "check_id": check,
+             "section": "", "outcome": outcome,
+             "detail": detail}
+        e.update(extra)
+        entries.append(e)
+
+    driver = Path(__file__).resolve()
+    cache_code = sha256_file(driver)
+    state = {"cache_code_sha256": None,
+             "comparisons_since_change": 0, "history": []}
+    if state_path.exists():
+        try:
+            state = json.loads(state_path.read_text())
+        except (OSError, ValueError) as exc:
+            entry("schedule", "ERROR",
+                  f"compare state unreadable: {exc}")
+            record_gate_outcomes(record_path, entries)
+            return 1
+    count = int(state.get("comparisons_since_change") or 0)
+    code_changed = state.get("cache_code_sha256") != cache_code
+    due = bool(force) or code_changed \
+        or count < CLEAN_COMPARE_PUBLISHES
+    if not due:
+        entry("schedule", "NOT_APPLICABLE",
+              f"clean comparison not due: {count} comparison(s) "
+              f"recorded under the current cache code "
+              f"(trimmed schedule: the first "
+              f"{CLEAN_COMPARE_PUBLISHES} publishes after the "
+              f"round / after a cache-code change)")
+        record_gate_outcomes(record_path, entries)
+        print("clean comparison: not due on the trimmed "
+              "schedule — no build run")
+        return 0
+    why = ("forced by --force" if force else
+           "the cache code changed since the last recorded "
+           "comparison" if code_changed else
+           f"comparison {count + 1} of the first "
+           f"{CLEAN_COMPARE_PUBLISHES} on the trimmed schedule")
+    entry("schedule", "PASS",
+          f"clean comparison due ({why}); its cost is one "
+          f"extra clean full build")
+    scratch = out / ".clean-build"
+    if scratch.exists():
+        shutil.rmtree(scratch)
+    scratch.mkdir(parents=True)
+    cmd = [sys.executable, str(driver),
+           "--project", str(project), "--out", str(scratch),
+           "--chunk-frames", str(chunk_frames),
+           "--record", str(scratch / "run-record.json")]
+    if segments_arg:
+        cmd += ["--segments", segments_arg]
+    r = run(cmd)
+    if r.returncode != 0:
+        print(r.stdout[-1500:])
+        print(r.stderr[-1500:])
+        entry("clean-build", "FAIL",
+              "the clean full build failed — the comparison "
+              "did not run (a build failure, not a cache "
+              "verdict); the schedule is not advanced")
+        record_gate_outcomes(record_path, entries)
+        return 1
+    mismatch = False
+    digests = {}
+    for seg in segments:
+        sid = seg["id"]
+        inc_path = out / f"{sid}.mp4"
+        clean_path = scratch / f"{sid}.mp4"
+        inc = _framemd5_decoded(inc_path) \
+            if inc_path.exists() else None
+        clean = _framemd5_decoded(clean_path) \
+            if clean_path.exists() else None
+        if inc is None or clean is None:
+            entry(f"frames:{sid}", "FAIL",
+                  "the segment is missing or undecodable in "
+                  "one of the builds — the comparison cannot "
+                  "run for it")
+            mismatch = True
+            continue
+        digests[sid] = {"incremental": _canonical_sha(inc),
+                        "clean": _canonical_sha(clean)}
+        if inc == clean:
+            entry(f"frames:{sid}", "PASS",
+                  f"{len(inc)} decoded frames bit-identical "
+                  f"between the incremental and clean builds")
+        else:
+            first = next(
+                (i for i, (a, b) in enumerate(zip(inc, clean))
+                 if a != b), min(len(inc), len(clean)))
+            entry(f"frames:{sid}", "FAIL",
+                  f"frame {first} differs between the "
+                  f"incremental and clean builds ({len(inc)} "
+                  f"vs {len(clean)} frames) — the incremental "
+                  f"output is not what a clean build produces",
+                  first_diff_frame=first)
+            mismatch = True
+    record_gate_outcomes(record_path, entries)
+    stamp = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    state.setdefault("history", [])
+    if mismatch:
+        state["history"].append({
+            "at": stamp, "result": "MISMATCH — CACHE BUG",
+            "detail": "the incremental build disagrees with "
+                      "a clean build; publish is blocked, "
+                      "the schedule is NOT advanced, and the "
+                      "clean build is kept for triage at "
+                      + str(scratch),
+            "frame_digests": digests})
+        state_path.parent.mkdir(parents=True, exist_ok=True)
+        state_path.write_bytes(
+            (json.dumps(state, indent=1) + "\n").encode("utf-8"))
+        print("clean comparison: MISMATCH — cache bug; "
+              "publish blocked")
+        return 1
+    state["cache_code_sha256"] = cache_code
+    state["comparisons_since_change"] = count + 1
+    state["history"].append({
+        "at": stamp, "result": "MATCH",
+        "detail": f"comparison {count + 1} under cache code "
+                  f"{cache_code[:12]}…",
+        "frame_digests": digests})
+    state_path.parent.mkdir(parents=True, exist_ok=True)
+    state_path.write_bytes(
+        (json.dumps(state, indent=1) + "\n").encode("utf-8"))
+    shutil.rmtree(scratch)
+    print("clean comparison: the incremental build equals "
+          "the clean build, frame for frame")
+    return 0
 
 
 def stream_copy_concat(files, dest, listfile):
@@ -1016,6 +1339,20 @@ def main() -> int:
     ap.add_argument("--chunk", help="SEG:START-END — render only this frame range")
     ap.add_argument("--chunk-out", help="output file for --chunk")
     ap.add_argument("--join-only", action="store_true")
+    ap.add_argument("--clean-compare", action="store_true",
+                    help="W2 pre-publish comparison: when due "
+                    "on its trimmed schedule, run one clean "
+                    "full build into --out/.clean-build and "
+                    "compare its frames against the "
+                    "incremental segments in --out")
+    ap.add_argument("--compare-state", help="clean-compare "
+                    "schedule state file (default: "
+                    "<out>/clean-compare-state.json; pass a "
+                    "persistent path across publishes)")
+    ap.add_argument("--force", action="store_true",
+                    help="with --clean-compare: run the "
+                    "comparison even when the schedule says "
+                    "not due (operator override, recorded)")
     args = ap.parse_args()
 
     project = Path(args.project).expanduser().resolve()
@@ -1085,12 +1422,42 @@ def main() -> int:
             "--audio-master assembles the final film after the "
             "segment join; it does not apply to --chunk or "
             "--plan modes")
+    if args.clean_compare and (args.chunk or args.plan
+                               or args.join_only):
+        raise SystemExit(
+            "--clean-compare is a standalone pre-publish "
+            "mode; it does not combine with --chunk, --plan "
+            "or --join-only")
     fps = data.get("fps", 30)
     plan = plan_chunks(segments, args.chunk_frames)
+    # v2.11, W2 (Batch 12): enumerate the build graph once
+    # per invocation and bind every plan item to its input
+    # hash. The join derives nothing from inputs, so
+    # --join-only skips the enumeration; --clean-compare's
+    # clean build enumerates for itself in its subprocess.
+    categories = None
+    if not args.join_only and not args.clean_compare:
+        categories = enumerate_inputs(project)
+        seg_inputs = {s["id"]: chunk_inputs(categories, data,
+                                            s["id"])
+                      for s in segments}
+        for item in plan:
+            item["inputs_sha256"], item["input_hash"] = \
+                seg_inputs[item["segment"]]
     if args.plan:
-        print(json.dumps({"fps": fps, "chunk_frames": args.chunk_frames,
-                          "chunks": plan}, indent=1))
+        printed = [{k: v for k, v in item.items()
+                    if k != "inputs_sha256"} for item in plan]
+        print(json.dumps({"fps": fps,
+                          "chunk_frames": args.chunk_frames,
+                          "chunks": printed}, indent=1))
         return 0
+    if args.clean_compare:
+        state_path = Path(args.compare_state).expanduser() \
+            .resolve() if args.compare_state else \
+            out / "clean-compare-state.json"
+        return clean_compare(project, out, segments,
+                             args.chunk_frames, args.segments,
+                             record_path, state_path, args.force)
 
     cores = os.cpu_count() or 2
     jobs = args.jobs or max(1, cores // 2)
@@ -1124,12 +1491,52 @@ def main() -> int:
         print(f"bundle: {secs}s -> {bundle_dir}")
         return str(bundle_dir)
 
-    def render_one(item, serve_url):
-        name = chunk_name(item["segment"], item["start"], item["end"])
+    def chunk_dest(item):
         # Absolute: remotion runs with cwd=project, so a relative
         # --chunk-out would land inside the project tree.
-        dest = (Path(args.chunk_out).resolve() if args.chunk_out
-                else chunks_dir / name)
+        return (Path(args.chunk_out).resolve() if args.chunk_out
+                else chunks_dir / chunk_name(
+                    item["segment"], item["start"], item["end"]))
+
+    def carry_ok(item, dest):
+        """The verified evidence record when the chunk at
+        `dest` may be carried forward under W2, else None:
+        the chunk file exists, its bound evidence verifies
+        under the join's own loader (self-hash, plan item,
+        chunk-file SHA-256, packet list) AND the record's
+        input hash equals the chunk's CURRENT input hash —
+        recomputed from the files, never read from the
+        record, so stale evidence is caught by
+        construction."""
+        if item.get("input_hash") is None \
+                or not Path(dest).is_file():
+            return None
+        loaded, refusal = load_chunk_evidence(dest, item)
+        if refusal is not None:
+            return None
+        if loaded[0].get("input_hash") != item["input_hash"]:
+            return None
+        return loaded[0]
+
+    def render_one(item, serve_url):
+        name = chunk_name(item["segment"], item["start"], item["end"])
+        dest = chunk_dest(item)
+        # v2.11, W2 (Batch 12): a chunk whose inputs are
+        # unchanged is NOT re-rendered — its evidence is
+        # accepted by hash. The freshness rule's property
+        # is preserved: the file is certified by its bound
+        # evidence + the current input hash, never by
+        # presence or mtime. Anything else falls through
+        # to the unlink + fresh render below.
+        if carry_ok(item, dest) is not None:
+            print(f"chunk {name}: inputs unchanged "
+                  f"(input hash {item['input_hash'][:12]}…) — "
+                  f"carried forward on its chunk evidence, "
+                  f"not re-rendered (v2.11, W2)")
+            return {"name": f"render:{name}", "seconds": 0.0,
+                    "segment": item["segment"],
+                    "start": item["start"], "end": item["end"],
+                    "frames": item["frames"], "carried": True}
         # Freshness (audit round 2, item 9): a reused out dir must
         # never let a previous run's file pass this run's probe.
         stale = clear_stale(dest)
@@ -1175,27 +1582,49 @@ def main() -> int:
         # v2.11, W1: the verified chunk emits its bound
         # evidence record; the join consumes it instead of
         # re-deriving this chunk's properties from the joined
-        # file.
-        write_chunk_evidence(dest, item, got_dims, fps, got)
+        # file. W2: the record also binds the chunk's input
+        # enumeration, so a later invocation can carry the
+        # chunk forward by hash.
+        write_chunk_evidence(dest, item, got_dims, fps, got,
+                             inputs_sha256=item.get(
+                                 "inputs_sha256"),
+                             input_hash=item.get("input_hash"))
         print(f"chunk {name}: {got} frames verified in {secs}s")
         return {"name": f"render:{name}", "seconds": secs,
                 "segment": item["segment"], "start": item["start"],
                 "end": item["end"], "frames": item["frames"],
-                "stale_cleared": stale}
+                "stale_cleared": stale, "carried": False}
 
     if args.chunk:
         seg_id, rng = args.chunk.split(":", 1)
         start, end = (int(x) for x in rng.split("-", 1))
         if not args.chunk_out:
             raise SystemExit("--chunk requires --chunk-out")
-        serve = bundle()
-        phase = render_one({"segment": seg_id, "start": start, "end": end,
-                            "frames": end - start + 1}, serve)
+        item = {"segment": seg_id, "start": start, "end": end,
+                "frames": end - start + 1}
+        item["inputs_sha256"], item["input_hash"] = \
+            chunk_inputs(categories, data, seg_id)
+        record_build_graph(record_path, categories)
+        # The bundle is lazy under W2: a carried chunk needs
+        # no bundle at all.
+        serve = bundle() if carry_ok(item, chunk_dest(item)) \
+            is None else None
+        phase = render_one(item, serve)
         now_phase(record_path, phase)
         return 0
 
     if not args.join_only:
-        serve = bundle()
+        record_build_graph(record_path, categories)
+        # Lazy bundle (W2): the bundle runs only when at
+        # least one chunk actually renders; a fully carried
+        # invocation bundles nothing.
+        needs_render = [it for it in plan
+                        if carry_ok(it, chunk_dest(it)) is None]
+        serve = bundle() if needs_render else None
+        if not needs_render:
+            print("all chunks carried forward on their "
+                  "evidence (inputs unchanged) — no bundle, "
+                  "no renders (v2.11, W2)")
         t0 = time.perf_counter()
         with ThreadPoolExecutor(max_workers=jobs) as pool:
             phases = list(pool.map(lambda it: render_one(it, serve), plan))

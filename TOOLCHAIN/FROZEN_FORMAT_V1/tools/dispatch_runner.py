@@ -1,0 +1,362 @@
+#!/usr/bin/env python3
+"""FROZEN FORMAT — the synchronous dispatch runner
+(v2.11, W3-lite — Batch 12).
+
+The de-scoped W3 (BUILD-BRIEF-v3 row 21): the
+event-driven dispatch engine was CUT. What ships is
+this: a synchronous, timeout-guarded runner that
+executes the REGISTERED review/audit/fix steps for
+one artifact, sequentially, when invoked. No event
+listener, no automatic firing, no parallelism —
+steps run in registered order and the runner stops
+at the first step that does not commit a PASS.
+
+Contract:
+
+  * Hash binding. The job is bound to the artifact's
+    SHA-256, taken before the first step. After EVERY
+    step the artifact is re-hashed (the pre-commit
+    hash check): if the hash moved — the artifact
+    was superseded mid-run — the step's result is
+    DISCARDED (recorded with `discarded: true`,
+    never committed), the job records BLOCKED, later
+    steps do not run, exit 2. A successor attempt
+    names the event with `--rerun-cause superseded`
+    (the W4 schema's vocabulary for exactly this).
+  * Timeouts. Every step carries a timeout — a
+    registration invariant, not a default: a step
+    without `timeout_s` is refused before anything
+    runs. A step runs in its own process group; on
+    timeout the WHOLE group is killed (SIGTERM,
+    then SIGKILL), so no child the step spawned
+    leaks. A timed-out step records INCOMPLETE and
+    the runner exits 3.
+  * Quota. A step carrying `estimate_minutes` is a
+    DISPATCH and consumes Singleton 42's reservation
+    store (`quota_guard.py`, Batch 1 — consumed,
+    never re-implemented): `decide_route` (boxes by
+    default; Actions only when `--allow-actions`
+    asks for it by name), `reserve` before the run,
+    `commit` on a committed PASS (actual = measured
+    wall, rounded up to whole minutes), `release`
+    on failure / timeout / discard. No pool fits →
+    the step never runs, outcome BLOCKED, exit 2.
+    An estimate without `--quota-store` is refused
+    at registration — dispatch without the guard
+    re-opens 42 (addendum-sol #7).
+  * Outcomes are the shared vocabulary
+    (check_runner's PASS / FAIL / INCOMPLETE and
+    the run record's BLOCKED — imported, never
+    copied). Exit codes: 0 = every step committed
+    PASS; 1 = a committed step FAILed; 3 =
+    INCOMPLETE (timeout); 2 = BLOCKED (superseded
+    artifact, quota refusal) or a registration
+    refusal (which writes NO record — a malformed
+    registration is a caller error, not a run).
+
+The run record is a Batch 0 W4 `tal-run-record`
+(schema version 1), self-hashed with the codebase
+_seal pattern, so Batch 13's W4 roll-up can
+consume it. Steps are data (a JSON registry:
+{name, command: [argv...], timeout_s,
+estimate_minutes?}) — registering a step never
+means editing this module.
+
+Usage:
+  python3 tools/dispatch_runner.py --artifact FILE \
+      --steps STEPS.json --record RECORD.json \
+      [--quota-store PATH] [--allow-actions] \
+      [--attempt N] [--rerun-cause CAUSE] \
+      [--task-id ID]
+"""
+import argparse
+import hashlib
+import json
+import math
+import os
+import signal
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import check_runner
+import quota_guard
+from render_chunks import record_self_hash, sha256_file
+
+EXIT_BLOCKED = 2
+BLOCKED = "BLOCKED"  # render_chunks.OUTCOME_VOCABULARY
+RERUN_CAUSES = ("defect", "superseded", "timeout", "crash",
+                "environment", "operator")
+
+
+def _stamp(dt):
+    return dt.astimezone(timezone.utc).isoformat(
+        timespec="milliseconds").replace("+00:00", "Z")
+
+
+def _canonical(obj):
+    return (json.dumps(obj, sort_keys=True,
+                       ensure_ascii=False, indent=2,
+                       allow_nan=False) + "\n").encode("utf-8")
+
+
+def _refuse(msg):
+    print(f"dispatch_runner: registration refused: {msg}",
+          file=sys.stderr)
+    return EXIT_BLOCKED
+
+
+def load_steps(path):
+    """The validated step registry, or (None, refusal).
+    Validation is total and happens before the artifact
+    is touched: a malformed registry is a caller error,
+    not a run."""
+    try:
+        steps = json.loads(Path(path).read_text())
+    except (OSError, ValueError) as exc:
+        return None, f"steps file unreadable: {exc}"
+    if not isinstance(steps, list) or not steps:
+        return None, "steps file must be a non-empty JSON list"
+    for i, step in enumerate(steps):
+        if not isinstance(step, dict):
+            return None, f"step {i} is not an object"
+        if not isinstance(step.get("name"), str) \
+                or not step["name"]:
+            return None, f"step {i} has no name"
+        cmd = step.get("command")
+        if not isinstance(cmd, list) or not cmd \
+                or not all(isinstance(c, str) for c in cmd):
+            return None, (f"step {step['name']}: command "
+                          f"must be a non-empty argv list")
+        timeout = step.get("timeout_s")
+        if not isinstance(timeout, (int, float)) \
+                or isinstance(timeout, bool) or timeout <= 0:
+            return None, (f"step {step['name']}: every step "
+                          f"carries a timeout — timeout_s "
+                          f"must be a positive number "
+                          f"(registration invariant, W3-lite)")
+        est = step.get("estimate_minutes")
+        if est is not None and (not isinstance(est, int)
+                                or isinstance(est, bool)
+                                or est < 0):
+            return None, (f"step {step['name']}: "
+                          f"estimate_minutes must be a "
+                          f"non-negative integer")
+    return steps, None
+
+
+def run_step(command, timeout_s):
+    """Run one step in its own process group. Returns
+    (exit_code | None, timed_out, wall_s). On timeout
+    the whole group is killed — SIGTERM, a short
+    grace, then SIGKILL — so no child the step
+    spawned leaks past the runner."""
+    t0 = time.perf_counter()
+    proc = subprocess.Popen(command, start_new_session=True,
+                            stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE, text=True)
+    try:
+        out, err = proc.communicate(timeout=timeout_s)
+        timed_out = False
+    except subprocess.TimeoutExpired:
+        timed_out = True
+        try:
+            os.killpg(proc.pid, signal.SIGTERM)
+        except (ProcessLookupError, PermissionError):
+            pass
+        try:
+            out, err = proc.communicate(timeout=2)
+        except subprocess.TimeoutExpired:
+            try:
+                os.killpg(proc.pid, signal.SIGKILL)
+            except (ProcessLookupError, PermissionError):
+                pass
+            out, err = proc.communicate()
+    wall = round(time.perf_counter() - t0, 3)
+    if out:
+        print(out[-4000:], end="" if out.endswith("\n")
+              else "\n")
+    if err:
+        print(err[-4000:], file=sys.stderr,
+              end="" if err.endswith("\n") else "\n")
+    return (None if timed_out else proc.returncode), \
+        timed_out, wall
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--artifact", required=True,
+                    help="the artifact every job is bound to "
+                    "by SHA-256")
+    ap.add_argument("--steps", required=True,
+                    help="the step registry (JSON list)")
+    ap.add_argument("--record", required=True,
+                    help="where the tal-run-record is written")
+    ap.add_argument("--quota-store",
+                    help="Singleton 42's reservation store "
+                    "(quota_guard.QuotaStore); REQUIRED when "
+                    "any step carries estimate_minutes")
+    ap.add_argument("--allow-actions", action="store_true",
+                    help="ask the quota guard for the "
+                    "Actions pool by name (boxes stay the "
+                    "default route)")
+    ap.add_argument("--attempt", type=int, default=1)
+    ap.add_argument("--rerun-cause",
+                    help="required when --attempt > 1; one "
+                    "of the W4 vocabulary: "
+                    + "/".join(RERUN_CAUSES))
+    ap.add_argument("--task-id",
+                    help="default: <steps stem>:<artifact "
+                    "name>")
+    args = ap.parse_args()
+
+    artifact = Path(args.artifact).expanduser()
+    if not artifact.is_file():
+        return _refuse(f"artifact {artifact} does not exist")
+    steps, refusal = load_steps(args.steps)
+    if refusal is not None:
+        return _refuse(refusal)
+    if args.attempt < 1:
+        return _refuse("--attempt must be >= 1")
+    if args.attempt > 1 \
+            and args.rerun_cause not in RERUN_CAUSES:
+        return _refuse("attempt > 1 requires --rerun-cause "
+                       "from the W4 vocabulary ("
+                       + "/".join(RERUN_CAUSES) + ")")
+    if any(s.get("estimate_minutes") is not None
+           for s in steps) and not args.quota_store:
+        return _refuse(
+            "a step carries estimate_minutes but no "
+            "--quota-store was given — dispatch without "
+            "Singleton 42's guard re-opens 42 "
+            "(addendum-sol #7)")
+    store = quota_guard.QuotaStore(args.quota_store) \
+        if args.quota_store else None
+
+    bound = sha256_file(artifact)
+    started = datetime.now(timezone.utc)
+    phases = []
+    job_outcome = check_runner.PASS
+    exit_code = 0
+    route_used = "local"
+    detail = ""
+    for step in steps:
+        name = step["name"]
+        est = step.get("estimate_minutes")
+        phase = {"name": name, "ran": False,
+                 "discarded": False, "pool": None,
+                 "timeout_s": step["timeout_s"],
+                 "estimate_minutes": est}
+        pool = None
+        if est is not None:
+            pool = store.decide_route(
+                est, allow_actions=args.allow_actions)
+            if pool is None or not store.reserve(pool, est):
+                phase["outcome"] = BLOCKED
+                phase["detail"] = (
+                    f"no pool can carry the {est}-minute "
+                    f"estimate (boxes are the default route; "
+                    f"Actions "
+                    f"{'requested' if args.allow_actions else 'not requested'}"
+                    f") — the dispatch is refused by the "
+                    f"quota guard and the step does not run")
+                phases.append(phase)
+                job_outcome = BLOCKED
+                exit_code = EXIT_BLOCKED
+                detail = phase["detail"]
+                break
+            phase["pool"] = pool
+            route_used = pool
+        phase["started_at"] = _stamp(
+            datetime.now(timezone.utc))
+        rc, timed_out, wall = run_step(step["command"],
+                                       step["timeout_s"])
+        phase["finished_at"] = _stamp(
+            datetime.now(timezone.utc))
+        phase["wall_s"] = wall
+        phase["ran"] = True
+        phase["exit"] = rc
+        # The pre-commit hash check: the step's result is
+        # committed only if the artifact is still the
+        # artifact the job was bound to.
+        superseded = sha256_file(artifact) != bound
+        if pool is not None:
+            if timed_out or superseded or rc != 0:
+                store.release(pool, est)
+            else:
+                store.commit(pool, est,
+                             max(1, math.ceil(wall / 60)))
+        if timed_out:
+            phase["outcome"] = check_runner.INCOMPLETE
+            phase["detail"] = (
+                f"step overran its {step['timeout_s']}s "
+                f"timeout and was killed with its whole "
+                f"process group; no result is committed")
+            phases.append(phase)
+            job_outcome = check_runner.INCOMPLETE
+            exit_code = check_runner.EXIT_INCOMPLETE
+            detail = phase["detail"]
+            break
+        phase["outcome"] = check_runner.PASS if rc == 0 \
+            else check_runner.FAIL
+        if superseded:
+            phase["discarded"] = True
+            phase["detail"] = (
+                "the artifact's SHA-256 moved during this "
+                "step — the artifact was superseded "
+                "mid-run; this result is DISCARDED, never "
+                "committed (pre-commit hash check), and "
+                "later steps do not run")
+            phases.append(phase)
+            job_outcome = BLOCKED
+            exit_code = EXIT_BLOCKED
+            detail = phase["detail"]
+            break
+        phases.append(phase)
+        if rc != 0:
+            job_outcome = check_runner.FAIL
+            exit_code = check_runner.EXIT_FAIL
+            detail = f"step {name} exited {rc}"
+            break
+    finished = datetime.now(timezone.utc)
+    record = {
+        "schema": "tal-run-record",
+        "schema_version": 1,
+        "task_id": args.task_id
+        or f"{Path(args.steps).stem}:{artifact.name}",
+        "kind": "dispatch",
+        "artifact_sha256": bound,
+        "inputs_sha256": {
+            "steps_file": sha256_file(args.steps)},
+        "attempt": args.attempt,
+        "rerun_cause": args.rerun_cause
+        if args.attempt > 1 else None,
+        "ready_at": _stamp(started),
+        "started_at": _stamp(started),
+        "finished_at": _stamp(finished),
+        "wall_s": round(
+            (finished - started).total_seconds(), 3),
+        "outcome": job_outcome,
+        "detail": detail,
+        "phases": phases,
+        "host": {"route": route_used, "box": None,
+                 "workflow_run": None},
+    }
+    record["run_id"] = hashlib.sha256(_canonical({
+        "task_id": record["task_id"],
+        "artifact_sha256": bound,
+        "started_at": record["started_at"]})).hexdigest()
+    record["record_sha256"] = record_self_hash(record)
+    rec_path = Path(args.record).expanduser()
+    rec_path.parent.mkdir(parents=True, exist_ok=True)
+    rec_path.write_bytes(_canonical(record))
+    print(f"dispatch_runner: {job_outcome} — "
+          f"{len(phases)} step(s) recorded at {rec_path}")
+    return exit_code
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
