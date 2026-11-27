@@ -755,6 +755,37 @@ def main() -> int:
         print(f"preflight: word-sync adjudications bound "
               f"({len(variants)} variant pair(s), sha256 "
               f"{adjudications_sha[:12]}…)")
+    # Face-adjudication record (v2.11, Class B): the rows the
+    # face layer's adjudication paths stand on; the file's
+    # SHA-256 is bound into the preflight record below, next
+    # to the word-sync hash, so the consumed rows cannot be
+    # swapped later. Absent flag = no rows (the layer then
+    # adjudicates nothing). Coordinator fix at Batch 8
+    # acceptance (PM-B8-4): Batch 6 wired the layer's call
+    # but never loaded this record, so main() named two
+    # undefined variables (face_rows, face_adjudications_sha)
+    # and every CLI run died at the face layer.
+    face_rows = []
+    face_adjudications_sha = None
+    if a.face_adjudications:
+        try:
+            face_raw = Path(a.face_adjudications).read_bytes()
+            face_rows = json.loads(face_raw)
+            if not isinstance(face_rows, list):
+                raise ValueError(
+                    "face adjudications must be a JSON list "
+                    "of rows")
+        except (OSError, ValueError, TypeError,
+                json.JSONDecodeError) as e:
+            print(f"PREFLIGHT FAIL at face-overlap: face "
+                  f"adjudication record unusable: {e}")
+            print("no preflight record written — the full "
+                  "render must not start")
+            return 1
+        face_adjudications_sha = sha256_bytes(face_raw)
+        print(f"preflight: face adjudications bound "
+              f"({len(face_rows)} row(s), sha256 "
+              f"{face_adjudications_sha[:12]}…)")
     shotlist_doc = json.loads(shotlist_p.read_bytes())
     # Cue ends for the boundary exemption (v2.10, lab F-SYNC-3):
     # the cue sheet is a required preflight input, already
