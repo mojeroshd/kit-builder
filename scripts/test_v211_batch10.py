@@ -1,0 +1,326 @@
+"""v2.11 Batch 10 — Singleton 43: the upload/visibility split.
+
+Fixtures B10-1..B10-7 (batch-10.md §5). Both commands are driven
+end-to-end through main() argv against a fake transport patched at
+the module's http_request seam (resumable_upload's injectable http
+is wired to the same fake). NO real YouTube calls, NO real uploads.
+
+- B10-1 viewing upload succeeds with no approval anywhere; the
+  insert body is private and carries no publishAt; the upload
+  record states viewing != approval.
+- B10-2 no flag combination produces a public upload: --approved,
+  --publish-at, --state, --privacy on `upload` all die at argparse
+  with zero transport calls.
+- B10-3 an unapproved visibility change is REFUSED (unverifiable
+  state record; missing --state) with zero videos.update calls.
+- B10-4 a hash-mismatched approval record is REFUSED, zero updates.
+- B10-5 an approved visibility change is PERMITTED: exactly one
+  videos.update whose body sets privacyStatus public (asserted on
+  the request body); the record binds the sealed hashes.
+- B10-6 the scheduled form: publishAt rides the update body with
+  privacyStatus private; a wrong-time publishAt is refused.
+- B10-7 a tampered insert body carrying publishAt is refused
+  before any request.
+"""
+import contextlib
+import hashlib
+import importlib.util
+import io
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parents[1]
+SYSTEM_PY = ROOT / "TOOLCHAIN" / "SYSTEM" / "scripts" / "python"
+
+spec = importlib.util.spec_from_file_location(
+    "youtube_upload", SYSTEM_PY / "youtube_upload.py")
+up = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(up)
+
+sys.path.insert(0, str(SYSTEM_PY))
+import episode_state as E  # noqa: E402
+
+PACKAGE = """# Episode — Publication Package
+
+## 1. Title options
+
+1. **★ Recommended — "The Only Time America Paid Off Its Entire National Debt"**
+   Angle: the impossible zero.
+2. **"America Had a $17.9 Million Surplus. Then the Banks Broke."**
+   Angle: the surplus.
+
+---
+
+## 2. Thumbnail concepts
+
+### Thumbnail 1
+- **On-image text:** `DEBT: ZERO`
+
+---
+
+## 3. Video description (ready to paste)
+
+In January 1835 the United States paid off its interest-bearing national debt.
+
+**Chapters**
+0:00 The day America paid off its debt
+
+**Suggested tags:** Panic of 1837 · national debt · Andrew Jackson
+
+---
+
+## 4. Package notes
+"""
+
+SESSION_URL = "https://upload.example/session"
+VIDEO_BYTES = b"full.mp4-bytes"
+VIDEO_SHA256 = hashlib.sha256(VIDEO_BYTES).hexdigest()
+
+
+class FakeTransport:
+    """The module's http_request seam, faked. Records every call;
+    serves the channel/slot GETs, the resumable session and the
+    videos.update call. Any other URL is a fixture failure."""
+
+    def __init__(self):
+        self.calls = []
+        self.insert_body = None
+        self.update_calls = []
+
+    def __call__(self, method, url, headers=None, body=None):
+        self.calls.append((method, url))
+        if "/channels?part=id" in url:
+            payload = {"items": [{"id": up.EXPECTED_CHANNEL_ID}]}
+        elif "/channels?part=contentDetails" in url:
+            payload = {"items": [{"contentDetails": {
+                "relatedPlaylists": {"uploads": "PL1"}}}]}
+        elif "/playlistItems" in url:
+            payload = {"items": []}
+        elif "/videos?part=status" in url and method == "GET":
+            payload = {"items": []}
+        elif url.startswith(up.UPLOAD_BASE + "/videos?uploadType=resumable"):
+            self.insert_body = json.loads(body)
+            return 200, {"location": SESSION_URL}, b""
+        elif url == SESSION_URL and method == "PUT":
+            return 200, {}, json.dumps({"id": "VID43"}).encode()
+        elif url == up.API_BASE + "/videos?part=status" and method == "PUT":
+            self.update_calls.append(json.loads(body))
+            return 200, {}, json.dumps({"id": "VID43"}).encode()
+        else:  # pragma: no cover - unexpected call
+            raise AssertionError("unexpected URL: " + url)
+        return 200, {}, json.dumps(payload).encode()
+
+
+def run_cli(argv, transport):
+    """Drive up.main(argv) end-to-end with the transport faked.
+    Returns (rc, stdout); rc is a SystemExit instance when argparse
+    refuses the invocation."""
+    real_upload = up.resumable_upload
+
+    def upload_wrapper(token, body, path, http=None):
+        return real_upload(token, body, path, http=http or transport)
+
+    out = io.StringIO()
+    with mock.patch.object(up, "access_token", return_value="tok"), \
+            mock.patch.object(up, "http_request", transport), \
+            mock.patch.object(up, "resumable_upload", upload_wrapper):
+        with contextlib.redirect_stdout(out), \
+                contextlib.redirect_stderr(io.StringIO()):
+            try:
+                rc = up.main(argv)
+            except SystemExit as exc:
+                rc = exc
+    return rc, out.getvalue()
+
+
+def record_line(stdout, kind):
+    for line in stdout.splitlines():
+        if line.startswith(kind + " "):
+            return json.loads(line[len(kind) + 1:])
+    raise AssertionError(f"no {kind} line in output:\n{stdout}")
+
+
+def valid_package(**overrides):
+    package = {
+        "qc_status": "QC complete on the delivered bytes (fixture).",
+        "gemini_qc_video_pass": {
+            "attempts": ["Full-render attempt 1: HTTP 503, "
+                         "0 requests consumed"],
+            "budget_accounting": "Plan 4 generate requests; used 3; "
+                                 "the video-pass attempts consumed 0.",
+            "note": "Fixture accounting block.",
+        },
+        "deliverable": {"sha256": VIDEO_SHA256},
+    }
+    package.update(overrides)
+    return package
+
+
+def build_state(base):
+    """A fully sealed episode-state record over synthetic stage
+    files (the existing suite's proven builder shape). The video
+    artifact's bytes are VIDEO_BYTES, so its sealed full_render
+    hash is VIDEO_SHA256."""
+    base = Path(base)
+    base.mkdir(parents=True, exist_ok=True)
+    files = {"topic": "plan.md", "comparison": "comparison.md",
+             "text_lock": "lock.json", "voice": "voice.md",
+             "scene_sample": "sample.mp4", "full_render": "full.mp4",
+             "final_package": "package.json"}
+    for name in files.values():
+        (base / name).write_bytes((name + "-bytes").encode())
+    (base / "package.json").write_text(json.dumps(valid_package()))
+    state = base / "episode-state.json"
+    for stage in E.STAGES:
+        kw = {"attestations": [{"rule": r, "status": "done"}
+                               for r in E.ATTESTATION_RULES[stage]]}
+        if stage == "voice":
+            kw["checks"] = {"synthesis_requests": 2,
+                            "repair_requests": 3,
+                            "repair_log": "voice.md"}
+        E.record_stage(state, stage, files[stage], "test",
+                       "2026-11-19", **kw)
+    return state, base / "full.mp4"
+
+
+class Batch10Fixtures(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        base = Path(self.tmp.name)
+        self.package = base / "package.md"
+        self.package.write_text(PACKAGE, encoding="utf-8")
+        self.client = base / "client.json"
+        self.client.write_text(json.dumps({"installed": {
+            "client_id": "cid", "client_secret": "sec"}}))
+        self.video = base / "video.mp4"
+        self.video.write_bytes(b"x" * 10)
+        self.transport = FakeTransport()
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def upload_argv(self, *extra):
+        return ["upload", "--package", str(self.package),
+                "--video", str(self.video),
+                "--client", str(self.client),
+                "--token", str(Path(self.tmp.name) / "token.json"),
+                *extra]
+
+    def visibility_argv(self, state, video, *extra):
+        return ["set-visibility", "--video-id", "VID43",
+                "--state", str(state), "--video", str(video),
+                "--client", str(self.client),
+                "--token", str(Path(self.tmp.name) / "token.json"),
+                *extra]
+
+    # B10-1 ------------------------------------------------------
+    def test_b10_1_viewing_upload_without_approval(self):
+        rc, out = run_cli(self.upload_argv(), self.transport)
+        self.assertEqual(rc, 0)
+        body = self.transport.insert_body
+        self.assertIsNotNone(body)
+        self.assertEqual(body["status"]["privacyStatus"], "private")
+        self.assertNotIn("publishAt", body["status"])
+        record = record_line(out, "UPLOAD_RECORD")
+        self.assertEqual(record["purpose"], "viewing")
+        self.assertIs(record["approved"], False)
+        self.assertEqual(record["video_id"], "VID43")
+        self.assertEqual(record["privacyStatus"], "private")
+
+    # B10-2 ------------------------------------------------------
+    def test_b10_2_no_flag_combination_uploads_public(self):
+        for extra in (["--approved"], ["--state", "x.json"],
+                      ["--publish-at", "2026-11-30T21:00:00Z"],
+                      ["--privacy", "public"]):
+            transport = FakeTransport()
+            rc, _ = run_cli(self.upload_argv(*extra), transport)
+            self.assertIsInstance(rc, SystemExit, extra)
+            self.assertEqual(rc.code, 2, extra)
+            self.assertEqual(transport.calls, [], extra)
+
+    # B10-3 ------------------------------------------------------
+    def test_b10_3_unapproved_visibility_change_refused(self):
+        missing = Path(self.tmp.name) / "no-such-state.json"
+        rc, _ = run_cli(
+            self.visibility_argv(missing, self.video, "--publish"),
+            self.transport)
+        self.assertEqual(rc, 2)
+        self.assertEqual(self.transport.update_calls, [])
+        # --state itself is a required argument, not a flag value
+        rc, _ = run_cli(
+            ["set-visibility", "--video-id", "VID43",
+             "--video", str(self.video), "--publish"],
+            FakeTransport())
+        self.assertIsInstance(rc, SystemExit)
+        self.assertEqual(rc.code, 2)
+
+    # B10-4 ------------------------------------------------------
+    def test_b10_4_hash_mismatched_approval_refused(self):
+        state, _sealed_video = build_state(
+            Path(self.tmp.name) / "ep")
+        other = Path(self.tmp.name) / "other.mp4"
+        other.write_bytes(b"not the sealed render")
+        rc, _ = run_cli(
+            self.visibility_argv(state, other, "--publish"),
+            self.transport)
+        self.assertEqual(rc, 2)
+        self.assertEqual(self.transport.update_calls, [])
+
+    # B10-5 ------------------------------------------------------
+    def test_b10_5_approved_visibility_change_permitted(self):
+        state, video = build_state(Path(self.tmp.name) / "ep")
+        rc, out = run_cli(
+            self.visibility_argv(state, video, "--publish"),
+            self.transport)
+        self.assertEqual(rc, 0)
+        self.assertEqual(len(self.transport.update_calls), 1)
+        sent = self.transport.update_calls[0]
+        self.assertEqual(sent["id"], "VID43")
+        self.assertEqual(sent["status"]["privacyStatus"], "public")
+        self.assertNotIn("publishAt", sent["status"])
+        record = record_line(out, "VISIBILITY_RECORD")
+        sealed = json.loads(Path(state).read_text(encoding="utf-8"))
+        self.assertEqual(record["final_package_sha256"],
+                         sealed["stages"]["final_package"]["sha256"])
+        self.assertEqual(record["video_sha256"], VIDEO_SHA256)
+
+    # B10-6 ------------------------------------------------------
+    def test_b10_6_scheduled_visibility_change(self):
+        state, video = build_state(Path(self.tmp.name) / "ep")
+        rc, _ = run_cli(
+            self.visibility_argv(state, video, "--publish-at",
+                                 "2026-11-30T21:00:00Z"),
+            self.transport)
+        self.assertEqual(rc, 0)
+        self.assertEqual(len(self.transport.update_calls), 1)
+        status = self.transport.update_calls[0]["status"]
+        self.assertEqual(status["privacyStatus"], "private")
+        self.assertEqual(status["publishAt"], "2026-11-30T21:00:00Z")
+        # a publishAt off the daily slot refuses before any update
+        transport = FakeTransport()
+        rc, _ = run_cli(
+            self.visibility_argv(state, video, "--publish-at",
+                                 "2026-11-30T20:00:00Z"),
+            transport)
+        self.assertEqual(rc, 2)
+        self.assertEqual(transport.update_calls, [])
+
+    # B10-7 ------------------------------------------------------
+    def test_b10_7_insert_body_with_publish_at_refused(self):
+        body = up.build_video_body(up.parse_publication_package(PACKAGE))
+        body["status"]["publishAt"] = "2026-11-30T21:00:00Z"
+
+        def forbidden(*a, **k):  # pragma: no cover - must never run
+            raise AssertionError("http called despite the guard")
+
+        with self.assertRaisesRegex(up.UploadError, "publishAt"):
+            up.resumable_upload("token", body, self.video,
+                                http=forbidden)
+
+
+if __name__ == "__main__":
+    unittest.main()

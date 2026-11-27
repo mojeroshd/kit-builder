@@ -1,24 +1,41 @@
 #!/usr/bin/env python3
-"""Upload an owner-approved episode from a private GitHub release to the
-owner's YouTube channel as a PRIVATE draft (owner decision, 2026-11-19).
+"""Upload an episode to the owner's YouTube channel as a PRIVATE draft
+and, separately, change a video's visibility under Gate-5 approval
+(owner decisions, 2026-11-19 and 2026-11-25; v2.11 item 43).
 
-Hard rules baked into this module:
-- privacyStatus is always "private". There is no CLI option, environment
-  variable or metadata field that can change it; build_video_body() refuses
-  to emit anything else and upload() re-checks before the first request.
-  An optional publishAt (owner scheduling rule, 2026-11-19) may schedule
-  when YouTube flips the video to public, but the uploaded body still says
-  "private" — the tool never uploads a video directly as public.
+The two acts are separate commands with separate gates, because they
+can do different things:
+
+- `upload` is the VIEWING upload (owner delivery rule, 2026-11-25):
+  the full video goes to YouTube private FIRST, for the owner's
+  viewing, before any approval exists — approval comes from
+  watching. It therefore takes no approval input at all: there is no
+  --approved, no --state and no --publish-at on this command.
+  privacyStatus is forced "private" IN the insert call: there is no
+  CLI option, environment variable or metadata field that can change
+  it, build_video_body() emits nothing else (and carries no
+  publishAt — a scheduled flip is a visibility change, not an
+  upload parameter), and resumable_upload() re-checks the body
+  before the first request. The command emits an upload record
+  stating on its face that viewing is not approval.
+- `set-visibility` is the ONLY visibility change the tool can make
+  (publish now, or schedule via publishAt), and Gate-5 approval
+  gates only this act. The approval is not a flag: --state must
+  name the episode's state record, whose final_package stage must
+  verify (the seal re-derives the record's hash), whose sealed
+  full_render hash must equal the video file's, and whose
+  final-package record must state QC explicitly — the approval
+  binds the sealed final_package record's hash and the exact file.
+  A requested publishAt must also satisfy the daily-slot rule
+  (16:00 America/New_York, one episode per New York date, checked
+  against the channel's scheduled videos). Every verification
+  completes before the single videos.update call.
+
+- Both commands first verify the token is bound to Time And Ledger
+  (channels.list) — a boundary check (audit 2026-11-22, finding 1),
+  not an approval.
 - No YouTube request is made without OAuth credentials that the owner created
   in his own Google Cloud project and approved in a one-time consent flow.
-- The upload command verifies its boundary before uploading (audit
-  2026-11-22, finding 1): --approved alone is not sufficient. The token
-  must be bound to Time And Ledger (channels.list), a requested publishAt
-  must satisfy the daily-slot rule (16:00 America/New_York, one episode
-  per New York date, checked against the channel's scheduled videos),
-  and --state must name the episode's state record, whose final_package
-  stage must verify, whose sealed full_render hash must equal the video
-  file's, and whose final-package record must state QC explicitly.
   Attached captions are verified by read-back (track list + cue-text
   comparison), because captions.insert can report success with no
   track serving.
@@ -189,15 +206,20 @@ def validate_publish_at(value):
 
 
 # --------------------------------------------------------------------------
-# Boundary verification (audit 2026-11-22, finding 1 + items I/J)
+# Boundary verification (audit 2026-11-22, finding 1 + items I/J;
+# v2.11 item 43)
 #
-# --approved used to be the ONLY check before an upload. The upload
-# boundary now verifies, in order: the token's channel binding, the
-# daily-slot rule, and the episode state record (final_package
-# stage rule-clean, the video file hash-equal to the sealed
-# full_render entry, an explicit QC statement in the final-package
-# record, per-asset rights status, repair-count visibility).
-# Every failure is an UploadError raised before the upload starts.
+# --approved used to be the ONLY check before an upload; the audit
+# boundary then verified, in order: the token's channel binding, the
+# daily-slot rule, and the episode state record. Since item 43 those
+# verifications gate the VISIBILITY CHANGE (cmd_set_visibility),
+# not the viewing upload: the state record (final_package stage
+# rule-clean, the video file hash-equal to the sealed full_render
+# entry, an explicit QC statement in the final-package record,
+# per-asset rights status, repair-count visibility) is the Gate-5
+# approval record, and it is verified — with the channel binding
+# and the slot rule — before the single videos.update call.
+# Every failure is an UploadError raised before any mutating call.
 # --------------------------------------------------------------------------
 
 def _api_get(token, path, http):
@@ -457,18 +479,19 @@ def verify_state_record(state_path, video_path):
                 "final-package record carries no repair_note explaining "
                 "them (audit 2026-11-22, item J — visibility, not a cap)")
     return {"video_sha256": digest,
+            "final_package_sha256": stages.get(
+                "final_package", {}).get("sha256"),
             "repair_requests": repairs,
             "qc_status": qc_status if isinstance(qc_status, str) else
             "gemini_qc_video_pass accounting present"}
 
 
-def build_video_body(metadata, category_id=DEFAULT_CATEGORY_ID, publish_at=None):
-    """The exact JSON body for videos.insert. Privacy is not a parameter.
-    publish_at optionally schedules publication (status.publishAt); the
-    body's privacyStatus stays "private" either way."""
+def build_video_body(metadata, category_id=DEFAULT_CATEGORY_ID):
+    """The exact JSON body for videos.insert. Privacy is not a parameter,
+    and neither is scheduling: the body's status carries no publishAt —
+    a scheduled flip to public is a visibility change and lives only in
+    the set-visibility call (v2.11 item 43)."""
     status = {"privacyStatus": PRIVACY_STATUS, "selfDeclaredMadeForKids": False}
-    if publish_at is not None:
-        status["publishAt"] = validate_publish_at(publish_at)
     body = {
         "snippet": {
             "title": metadata["title"],
@@ -490,9 +513,15 @@ def build_video_body(metadata, category_id=DEFAULT_CATEGORY_ID, publish_at=None)
 
 
 def assert_private(body):
-    status = body.get("status", {}).get("privacyStatus")
-    if status != PRIVACY_STATUS:
-        raise UploadError(f"refusing to upload: privacyStatus is {status!r}, only 'private' is allowed")
+    status = body.get("status", {})
+    if status.get("privacyStatus") != PRIVACY_STATUS:
+        raise UploadError(f"refusing to upload: privacyStatus is {status.get('privacyStatus')!r}, only 'private' is allowed")
+    if "publishAt" in status:
+        raise UploadError(
+            "refusing to upload: the insert body carries publishAt — a "
+            "scheduled visibility change smuggled into the upload call; "
+            "visibility changes live only in the set-visibility call "
+            "(v2.11 item 43)")
 
 
 # --------------------------------------------------------------------------
@@ -815,6 +844,48 @@ def resumable_upload(token, video_body, video_path, http=http_request):
                       "videos.list/Studio before retrying (duplicate-draft guard)")
 
 
+def update_video_status(token, video_id, *, privacy_status=None,
+                        publish_at=None, http=None):
+    """The ONE visibility-change call (videos.update, status part only).
+
+    Exactly two shapes can be emitted, and both are Gate-5 acts:
+    publish now (privacy_status="public") or schedule (publish_at,
+    which keeps privacyStatus "private" and lets YouTube flip at
+    that instant). Any other target — including setting "private"
+    or "unlisted" directly — refuses before any request, as does
+    asking for both shapes at once. Returns the exact request body
+    sent ({"id", "status"}) so callers record what was sent, not a
+    reconstruction. Callers must complete the Gate-5 verification
+    (channel binding, the sealed state record, the slot rule)
+    before calling this; cmd_set_visibility is that composition."""
+    http = http or http_request
+    if privacy_status is not None and publish_at is not None:
+        raise UploadError(
+            "refusing: pass either privacy_status or publish_at, not "
+            "both — one visibility change per call")
+    if publish_at is not None:
+        status = {"privacyStatus": PRIVACY_STATUS,
+                  "publishAt": validate_publish_at(publish_at),
+                  "selfDeclaredMadeForKids": False}
+    elif privacy_status == "public":
+        status = {"privacyStatus": "public",
+                  "selfDeclaredMadeForKids": False}
+    else:
+        raise UploadError(
+            f"refusing: visibility target {privacy_status!r} is not a "
+            "Gate-5 change this tool can make — the only targets are "
+            "publishing (privacy_status='public') or scheduling "
+            "(publish_at)")
+    body = {"id": video_id, "status": status}
+    code, _, data = http("PUT", API_BASE + "/videos?part=status", {
+        "Authorization": f"Bearer {token}",
+        "Content-Type": "application/json; charset=UTF-8",
+    }, json.dumps(body).encode())
+    if code != 200:
+        raise UploadError(f"videos.update failed: HTTP {code}")
+    return body
+
+
 def set_thumbnail(token, video_id, image_path, http=http_request):
     image_path = Path(image_path)
     mime = "image/png" if image_path.suffix.lower() == ".png" else "image/jpeg"
@@ -968,38 +1039,26 @@ def cmd_auth_exchange(args):
 
 
 def cmd_upload(args):
-    if not args.approved:
-        raise UploadError("refusing: --approved is required (the owner's Gate 5 acceptance for this episode)")
-    if not args.state:
-        raise UploadError(
-            "refusing: --state is required with --approved — the upload "
-            "boundary verifies the episode state record, the channel "
-            "binding and the daily slot, not the flag alone "
-            "(audit 2026-11-22, finding 1)")
+    """The viewing upload (owner delivery rule, 2026-11-25): the full
+    video goes to YouTube PRIVATE for the owner's viewing BEFORE any
+    approval exists, so this command takes no approval input at all.
+    The only boundary check is the channel binding (the token must
+    belong to Time And Ledger — a safety invariant about where the
+    video lands, not an approval). The emitted record states on its
+    face that viewing is not Gate-5 approval; visibility changes
+    live in cmd_set_visibility."""
     metadata = parse_publication_package(Path(args.package).read_text(encoding="utf-8"), args.title)
-    body = build_video_body(metadata, args.category_id, publish_at=args.publish_at)
+    body = build_video_body(metadata, args.category_id)
     client = load_client(args.client)
     token = access_token(client, args.token)
     verify_channel(token)
     print(f"channel verified: Time And Ledger ({EXPECTED_CHANNEL_ID})")
-    if args.publish_at:
-        validate_publish_slot(args.publish_at,
-                               _scheduled_publish_ats(token, http_request))
-        print(f"slot verified: {args.publish_at} is the free 16:00 "
-              "America/New_York slot for its date")
-    report = verify_state_record(args.state, args.video)
-    print(f"state record verified: final_package rule-clean; video "
-          f"SHA-256 matches the sealed full_render entry")
-    print(f"voice repair generations on record: "
-          f"{report['repair_requests']} (visibility, item J)")
     video_id = resumable_upload(token, body, args.video)
     print(f"video id: {video_id}")
     print(f"Studio: https://studio.youtube.com/video/{video_id}/edit")
-    if args.publish_at:
-        print(f"privacy: private until the scheduled publication at {args.publish_at} (UTC); "
-              "YouTube flips it to public then. The owner can unschedule or publish earlier in Studio.")
-    else:
-        print("privacy: private (draft). The owner publishes from Studio.")
+    print("privacy: private (viewing draft). Viewing is not approval; "
+          "the video stays private until a Gate-5 set-visibility "
+          "change or a Studio action by the owner.")
     if args.captions:
         insert_captions(token, video_id, args.captions)
         cues = verify_captions(token, video_id, args.captions)
@@ -1008,11 +1067,76 @@ def cmd_upload(args):
     if args.thumbnail:
         set_thumbnail(token, video_id, args.thumbnail)
         print("thumbnail attached.")
+    record = {
+        "kind": "youtube_upload_record",
+        "purpose": "viewing",
+        "approved": False,
+        "note": "Viewing upload: private by construction. Viewing is "
+                "not Gate-5 approval — publication requires the "
+                "set-visibility command, whose approval is the "
+                "episode's sealed final_package record bound to "
+                "this file's SHA-256.",
+        "video_id": video_id,
+        "video_sha256": _sha256_file(args.video),
+        "privacyStatus": PRIVACY_STATUS,
+    }
+    print("UPLOAD_RECORD " + json.dumps(record, ensure_ascii=False))
+    if args.record_out:
+        out = Path(args.record_out)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(record, indent=2, ensure_ascii=False)
+                       + "\n", encoding="utf-8")
+        print(f"upload record written: {out}")
+    return 0
+
+
+def cmd_set_visibility(args):
+    """The Gate-5 visibility change — the only one the tool can make.
+    Approval is not a flag: --state names the episode's state record
+    and verify_state_record re-derives the approval from the seal
+    (final_package stage rule-clean; the video file's SHA-256 equal
+    to the sealed full_render entry; QC stated explicitly). Every
+    verification — channel binding, the state record, and for a
+    scheduled change the daily-slot rule — completes BEFORE the
+    single videos.update call (update_video_status)."""
+    client = load_client(args.client)
+    token = access_token(client, args.token)
+    verify_channel(token)
+    print(f"channel verified: Time And Ledger ({EXPECTED_CHANNEL_ID})")
+    report = verify_state_record(args.state, args.video)
+    print(f"approval verified: the sealed final_package record "
+          f"(sha256 {report['final_package_sha256']}) binds this "
+          f"file (SHA-256 matches the sealed full_render entry)")
+    print(f"voice repair generations on record: "
+          f"{report['repair_requests']} (visibility, item J)")
+    if args.publish_at:
+        validate_publish_slot(args.publish_at,
+                              _scheduled_publish_ats(token, http_request))
+        print(f"slot verified: {args.publish_at} is the free 16:00 "
+              "America/New_York slot for its date")
+        sent = update_video_status(token, args.video_id,
+                                   publish_at=args.publish_at)
+        print(f"scheduled: the video stays private until "
+              f"{args.publish_at} (UTC); YouTube flips it to public "
+              "then.")
+    else:
+        sent = update_video_status(token, args.video_id,
+                                   privacy_status="public")
+        print("published: the video is now public.")
+    status_sent = sent["status"]
+    record = {
+        "kind": "youtube_visibility_record",
+        "video_id": args.video_id,
+        "video_sha256": report["video_sha256"],
+        "final_package_sha256": report["final_package_sha256"],
+        "status": status_sent,
+    }
+    print("VISIBILITY_RECORD " + json.dumps(record, ensure_ascii=False))
     return 0
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Upload an approved episode to YouTube as a PRIVATE draft.")
+    parser = argparse.ArgumentParser(description="Upload an episode to YouTube as a PRIVATE viewing draft (no approval — viewing comes first), and change a video's visibility under Gate-5 approval (set-visibility, bound to the sealed final_package record).")
     sub = parser.add_subparsers(dest="command", required=True)
 
     p = sub.add_parser("parse", help="parse a publication package and print metadata (offline)")
@@ -1049,22 +1173,39 @@ def main(argv=None):
     p.add_argument("--redirect-uri", default=DEFAULT_REDIRECT_URI)
     p.set_defaults(fn=cmd_auth_exchange)
 
-    p = sub.add_parser("upload", help="upload the video as a PRIVATE draft (requires --approved)")
+    p = sub.add_parser("upload", help="the VIEWING upload: upload the video as a PRIVATE draft for the "
+                                      "owner's viewing — no approval exists yet and none is taken; "
+                                      "privacy is forced private in the call and there is no "
+                                      "visibility or scheduling option on this command")
     p.add_argument("--package", required=True)
     p.add_argument("--video", required=True)
     p.add_argument("--captions")
     p.add_argument("--thumbnail")
     p.add_argument("--title", type=int)
     p.add_argument("--category-id", default=DEFAULT_CATEGORY_ID)
-    p.add_argument("--publish-at", help="schedule publication: ISO 8601 UTC, e.g. 2026-11-19T21:00:00Z "
-                                        "(the body stays private; YouTube flips it at that time)")
     p.add_argument("--client", default=str(DEFAULT_CLIENT_FILE))
     p.add_argument("--token", default=str(DEFAULT_TOKEN_FILE))
-    p.add_argument("--state", help="the episode's episode-state.json — required with "
-                                   "--approved; the upload verifies the sealed record, "
-                                   "the channel binding and the daily slot before uploading")
-    p.add_argument("--approved", action="store_true", help="assert the owner's acceptance for this episode")
+    p.add_argument("--record-out", help="also write the upload record (viewing != approval) as JSON here")
     p.set_defaults(fn=cmd_upload)
+
+    p = sub.add_parser("set-visibility", help="the Gate-5 visibility change (publish now, or schedule "
+                                              "with --publish-at): approval is the episode's sealed "
+                                              "final_package record, verified against --state and "
+                                              "the exact --video file before the single update call")
+    p.add_argument("--video-id", required=True, help="the uploaded video's YouTube id")
+    p.add_argument("--video", required=True, help="the uploaded file; its SHA-256 must equal the "
+                                                  "state record's sealed full_render entry")
+    p.add_argument("--state", required=True, help="the episode's episode-state.json — the Gate-5 "
+                                                  "approval record; its final_package stage must "
+                                                  "verify against the seal")
+    p.add_argument("--client", default=str(DEFAULT_CLIENT_FILE))
+    p.add_argument("--token", default=str(DEFAULT_TOKEN_FILE))
+    group = p.add_mutually_exclusive_group(required=True)
+    group.add_argument("--publish", action="store_true", help="publish now (privacyStatus -> public)")
+    group.add_argument("--publish-at", help="schedule publication: ISO 8601 UTC, e.g. "
+                                            "2026-11-19T21:00:00Z (must satisfy the daily-slot rule; "
+                                            "the video stays private until YouTube flips it)")
+    p.set_defaults(fn=cmd_set_visibility)
 
     args = parser.parse_args(argv)
     try:

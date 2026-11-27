@@ -121,8 +121,11 @@ class PrivacyGuardTests(unittest.TestCase):
 
 
 class PublishAtTests(unittest.TestCase):
-    """Optional scheduling (owner rule, 2026-11-19): status.publishAt may be
-    set, but the body must stay private — YouTube does the flipping."""
+    """Scheduling after the v2.11 Batch 10 split (CE-B10-1): publishAt is
+    a visibility change, so it never rides the insert body — there is no
+    parameter for it there. It is validated and carried only by the
+    visibility-change call (videos.update), where the body still says
+    private and YouTube does the flipping (owner rule, 2026-11-19)."""
 
     def setUp(self):
         self.meta = up.parse_publication_package(PACKAGE)
@@ -131,34 +134,35 @@ class PublishAtTests(unittest.TestCase):
         body = up.build_video_body(self.meta)
         self.assertNotIn("publishAt", body["status"])
 
-    def test_publish_at_scheduled_and_still_private(self):
-        body = up.build_video_body(self.meta, publish_at="2026-11-19T21:00:00Z")
-        self.assertEqual(body["status"]["publishAt"], "2026-11-19T21:00:00Z")
-        self.assertEqual(body["status"]["privacyStatus"], "private")
+    def test_insert_body_has_no_publish_at_parameter(self):
+        with self.assertRaises(TypeError):
+            up.build_video_body(self.meta, publish_at="2026-11-19T21:00:00Z")
 
     def test_malformed_publish_at_refused(self):
+        def forbidden(*a, **k):  # pragma: no cover - must never run
+            raise AssertionError("http called despite the refusal")
+
         for bad in ("2026-11-19 21:00:00", "19/11/2026", "2026-13-40T99:99:99Z",
                     "2026-11-19T21:00:00+01:00", ""):
             with self.assertRaisesRegex(up.UploadError, "publishAt"):
-                up.build_video_body(self.meta, publish_at=bad)
+                up.update_video_status("token", "VID9", publish_at=bad,
+                                       http=forbidden)
 
-    def test_publish_at_reaches_insert_body(self):
+    def test_publish_at_reaches_update_body(self):
         sent = {}
 
         def fake_http(method, url, headers=None, body=None):
-            if url.endswith("part=snippet,status"):
-                sent.update(json.loads(body))
-                return 200, {"location": "https://upload.example/session"}, b""
-            if (headers or {}).get("Content-Range", "").startswith("bytes */"):
-                return 308, {}, b""
+            sent["method"] = method
+            sent["url"] = url
+            sent.update(json.loads(body))
             return 200, {}, json.dumps({"id": "VID9"}).encode()
 
-        with tempfile.TemporaryDirectory() as tmp:
-            video = Path(tmp) / "v.mp4"
-            video.write_bytes(b"x" * 4)
-            body = up.build_video_body(self.meta, publish_at="2026-11-19T21:00:00Z")
-            video_id = up.resumable_upload("token", body, video, http=fake_http)
-        self.assertEqual(video_id, "VID9")
+        up.update_video_status("token", "VID9",
+                               publish_at="2026-11-19T21:00:00Z",
+                               http=fake_http)
+        self.assertEqual(sent["method"], "PUT")
+        self.assertIn("/videos?part=status", sent["url"])
+        self.assertEqual(sent["id"], "VID9")
         self.assertEqual(sent["status"]["publishAt"], "2026-11-19T21:00:00Z")
         self.assertEqual(sent["status"]["privacyStatus"], "private")
 
@@ -694,18 +698,21 @@ class BoundaryTests(unittest.TestCase):
 
 
 class UploadOrderingTests(unittest.TestCase):
-    """cmd_upload must finish every verification before the upload
-    itself starts (audit round 2, item 7b): the individual verify
-    functions are unit-tested above, but the composition — channel
-    binding, then the state record, and only then the resumable
-    upload session — was not pinned anywhere. A verification
-    failure must mean the upload callable was never invoked."""
+    """cmd_upload's composition after the v2.11 Batch 10 split
+    (CE-B10-2): the viewing upload is channel binding, then the
+    resumable upload — there is NO state verification and NO
+    approval on this path (approval gates only the visibility
+    change). The args namespace carries exactly the new fields, so
+    a read of a removed field (approved / state / publish_at)
+    errors instead of passing silently. A channel failure must
+    mean the upload callable was never invoked."""
 
     def run_upload(self, fail_at=None):
         """Drive cmd_upload with recording doubles; returns
         (calls, error) where error is None on success."""
         import contextlib
         import io
+        import types
         calls = []
 
         def recorder(name, result=None):
@@ -722,12 +729,12 @@ class UploadOrderingTests(unittest.TestCase):
             package.write_text(PACKAGE, encoding="utf-8")
             video = Path(tmp) / "v.mp4"
             video.write_bytes(b"x" * 10)
-            args = mock.Mock(approved=True, state="state.json",
-                             package=str(package), video=str(video),
-                             captions=None, thumbnail=None, title=None,
-                             category_id=up.DEFAULT_CATEGORY_ID,
-                             publish_at=None, client="client.json",
-                             token="token.json")
+            args = types.SimpleNamespace(
+                package=str(package), video=str(video),
+                captions=None, thumbnail=None, title=None,
+                category_id=up.DEFAULT_CATEGORY_ID,
+                client="client.json", token="token.json",
+                record_out=None)
             with mock.patch.object(up, "load_client", return_value={}), \
                     mock.patch.object(up, "access_token",
                                       return_value="tok"), \
@@ -735,9 +742,7 @@ class UploadOrderingTests(unittest.TestCase):
                                       side_effect=recorder("verify_channel")), \
                     mock.patch.object(
                         up, "verify_state_record",
-                        side_effect=recorder(
-                            "verify_state_record",
-                            {"repair_requests": 3})), \
+                        side_effect=recorder("verify_state_record")), \
                     mock.patch.object(
                         up, "resumable_upload",
                         side_effect=recorder("resumable_upload", "VID")):
@@ -748,22 +753,90 @@ class UploadOrderingTests(unittest.TestCase):
                         error = exc
         return calls, error
 
-    def test_state_verification_failure_means_no_upload(self):
-        calls, error = self.run_upload(fail_at="verify_state_record")
-        self.assertIsNotNone(error)
-        self.assertEqual(calls, ["verify_channel", "verify_state_record"])
-        self.assertNotIn("resumable_upload", calls)
-
-    def test_channel_failure_stops_before_state_and_upload(self):
+    def test_channel_failure_stops_before_upload(self):
         calls, error = self.run_upload(fail_at="verify_channel")
         self.assertIsNotNone(error)
         self.assertEqual(calls, ["verify_channel"])
 
-    def test_happy_path_order_is_channel_state_upload(self):
+    def test_happy_path_order_is_channel_then_upload(self):
         calls, error = self.run_upload()
         self.assertIsNone(error)
+        self.assertEqual(calls, ["verify_channel", "resumable_upload"])
+        self.assertNotIn("verify_state_record", calls)
+
+
+class VisibilityOrderingTests(unittest.TestCase):
+    """cmd_set_visibility must finish every verification before the
+    update call itself (the verification-before-mutation property,
+    relocated by CE-B10-2): channel binding, then the hash-bound
+    state record, then — and only then — videos.update. A
+    verification failure must mean the update callable was never
+    invoked."""
+
+    def run_visibility(self, fail_at=None):
+        import contextlib
+        import io
+        import types
+        calls = []
+
+        def recorder(name, result=None):
+            def _fn(*a, **k):
+                calls.append(name)
+                if fail_at == name:
+                    raise up.UploadError("refused at " + name)
+                return result
+            return _fn
+
+        error = None
+        with tempfile.TemporaryDirectory() as tmp:
+            video = Path(tmp) / "v.mp4"
+            video.write_bytes(b"x" * 10)
+            args = types.SimpleNamespace(
+                video_id="VID", video=str(video), state="state.json",
+                publish=True, publish_at=None,
+                client="client.json", token="token.json")
+            with mock.patch.object(up, "load_client", return_value={}), \
+                    mock.patch.object(up, "access_token",
+                                      return_value="tok"), \
+                    mock.patch.object(up, "verify_channel",
+                                      side_effect=recorder("verify_channel")), \
+                    mock.patch.object(
+                        up, "verify_state_record",
+                        side_effect=recorder(
+                            "verify_state_record",
+                            {"repair_requests": 3, "video_sha256": "a" * 64,
+                             "qc_status": "ok",
+                             "final_package_sha256": "b" * 64})), \
+                    mock.patch.object(
+                        up, "update_video_status",
+                        side_effect=recorder(
+                            "update_video_status",
+                            {"id": "VID", "status": {
+                                "privacyStatus": "public",
+                                "selfDeclaredMadeForKids": False}})):
+                with contextlib.redirect_stdout(io.StringIO()):
+                    try:
+                        up.cmd_set_visibility(args)
+                    except up.UploadError as exc:
+                        error = exc
+        return calls, error
+
+    def test_state_verification_failure_means_no_update(self):
+        calls, error = self.run_visibility(fail_at="verify_state_record")
+        self.assertIsNotNone(error)
+        self.assertEqual(calls, ["verify_channel", "verify_state_record"])
+        self.assertNotIn("update_video_status", calls)
+
+    def test_channel_failure_stops_before_state_and_update(self):
+        calls, error = self.run_visibility(fail_at="verify_channel")
+        self.assertIsNotNone(error)
+        self.assertEqual(calls, ["verify_channel"])
+
+    def test_happy_path_order_is_channel_state_update(self):
+        calls, error = self.run_visibility()
+        self.assertIsNone(error)
         self.assertEqual(calls, ["verify_channel", "verify_state_record",
-                                 "resumable_upload"])
+                                 "update_video_status"])
 
 
 if __name__ == "__main__":
