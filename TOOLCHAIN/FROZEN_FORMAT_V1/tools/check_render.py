@@ -175,19 +175,15 @@ import numpy as np
 from PIL import Image
 
 TEXT_KINDS = {"text", "credit"}
-PROBE_RULES = {  # kind -> (min_std, min_mean)
-    "text": (5.0, None),
-    "plate": (5.0, None),
-    "band": (5.0, None),
-    "path": (5.0, None),
-    "chart": (5.0, None),
-    "credit": (5.0, None),
-    "photo": (8.0, 14.0),
-    "doc": (8.0, 14.0),
-    "map": (8.0, 14.0),
-    "backdrop": (8.0, 14.0),
-    "matte": (1.5, None),
-}
+# The section-B probe criteria live ONLY in the
+# deliverable spec's probe_rules group (Batch 15 H8(4)
+# moved them there; v2.11 Batch 16, Class P, deleted the
+# module-level PROBE_RULES copy this file used to fall
+# back to — the mutation sweep proved a spec missing the
+# group, or one kind of it, was silently judged by the
+# code copy forever after. The shared loader now
+# requires the group and every kind, so a spec reaching
+# this file always carries the full rule set.)
 
 CHART_TEMPLATES = {"MoneyFlow", "BarChart", "LineChart", "DualLineChart", "WaterfallChart",
                    "SlopeChart", "AreaCompare", "ShareDonut", "TimeBreakdown",
@@ -601,14 +597,12 @@ def _run(args) -> int:
     _spec_doc = deliverable_spec.load_spec(args.spec)
     spec_rc = _spec_doc.get("render_checks") or {}
     # H8(4): the section-B probe criteria are verdict
-    # values — they live in the spec's probe_rules group;
-    # the module-level PROBE_RULES literal is only the
-    # fallback for a spec that predates the group.
-    _probe_spec = _spec_doc.get("probe_rules")
-    probe_rules = ({k: (v[0], v[1]) for k, v in
-                    _probe_spec.items()}
-                   if isinstance(_probe_spec, dict)
-                   else PROBE_RULES)
+    # values — they live in the spec's probe_rules group.
+    # Batch 16 (Class P): the shared loader requires the
+    # group and every kind, so this read is direct; there
+    # is no code copy to fall back to.
+    probe_rules = {k: (v[0], v[1]) for k, v in
+                   _spec_doc["probe_rules"].items()}
     _required_rc = ("blackscreen_mean_max", "blackscreen_std_max",
                     "highlight_min_warmth_delta",
                     "photo_min_camera_path",
@@ -1071,7 +1065,17 @@ def _run(args) -> int:
                         x1, y1 = max(x0 + 2, int((b["x"] + b["w"]) * kx)), max(y0 + 2, int((b["y"] + b["h"]) * ky))
                         region = img[y0:y1, x0:x1]
                         std, mean = float(region.std()), float(region.mean())
-                        min_std, min_mean = probe_rules.get(el["kind"], (5.0, None))
+                        if el["kind"] not in probe_rules:
+                            raise ValueError(
+                                f"manifest element kind "
+                                f"{el['kind']!r} has no "
+                                "probe rule in the "
+                                "deliverable spec — the "
+                                "spec governs every probed "
+                                "kind (v2.11 Batch 16, "
+                                "Class P)")
+                        min_std, min_mean = probe_rules[
+                            el["kind"]]
                         ok = std >= min_std and (min_mean is None or mean >= min_mean)
                         probed += 1
                         if not ok:

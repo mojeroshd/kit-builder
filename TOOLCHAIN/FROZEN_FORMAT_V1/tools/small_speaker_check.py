@@ -227,20 +227,20 @@ def main() -> int:
     ratio_ok = bool(rel_binding == rel_binding and abs(rel_binding - approved_rel) <= ratio_tol)
 
     # H8(4) (Batch 15): the secondary criteria are verdict
-    # values — they live in the spec's small_speaker group
-    # (defaults here are the shipped values, for a spec
-    # that predates the group).
-    _ss = {}
-    try:
-        import deliverable_spec as _ds
-        _ss = _ds.load_spec(args.spec).get(
-            "small_speaker") or {}
-    except Exception:
-        _ss = {}
-    bl_min = float(_ss.get("band_loss_min_db", -6.0))
-    mono_min = float(_ss.get("mono_sum_loss_min_db", -3.0))
-    corr_min = float(_ss.get("lr_correlation_min", 0.3))
-    rec_min = float(_ss.get("recovery_frac_min", 0.90))
+    # values — they live in the spec's small_speaker group.
+    # Batch 16 (Class P): the code defaults and the
+    # try/except that swallowed a failed load are DELETED
+    # (the mutation sweep proved a spec missing the group
+    # was silently judged by the code copy). The spec was
+    # already loaded above for the music group — a load
+    # failure there fails the run closed — and the shared
+    # loader requires the small_speaker group and every
+    # key, so these reads are direct.
+    _ss = _spec["small_speaker"]
+    bl_min = float(_ss["band_loss_min_db"])
+    mono_min = float(_ss["mono_sum_loss_min_db"])
+    corr_min = float(_ss["lr_correlation_min"])
+    rec_min = float(_ss["recovery_frac_min"])
     checks = {
         f"band_loss_db >= {bl_min:g}": round(band_loss, 2),
         f"mono_sum_loss_db >= {mono_min:g}": round(mono_loss, 2),

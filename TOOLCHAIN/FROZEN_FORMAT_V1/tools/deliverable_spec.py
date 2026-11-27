@@ -12,6 +12,25 @@ carrying a NaN threshold or a doubled key loaded
 everywhere and gates compared against nonsense or a
 shadowed value (Hark, Batch 15 item G).
 
+Batch 16 (Class P) closes the rest of the class: the
+re-check proved the loader's walk inspected only float
+instances, so STRING-typed values ("nan", "inf", "false")
+loaded and consumers float()ed or truthiness-tested
+them into inert gates (verify-a A4 — the real flash
+check flipped FAIL to ok on `luma_delta = "nan"`), and
+no TYPE, RANGE or CROSS-FIELD validation existed at all
+(verify-e E7: detect_min_s above the fail threshold
+silenced the black/silence legs; `faststart: 0` disarmed
+the moov leg; `integrated_max_lufs: true` coerced to a
+1.0 ceiling; `version: true` loaded; `media: []` loaded;
+flash min_separation_ms=0 / area_frac=1.01 passed a
+strobe). Three spec groups also had CODE fallbacks that
+silently outlived the spec (probe_rules group/kind,
+small_speaker group — mutation-sweep class (d)); those
+fallbacks are deleted in the consumers, and this loader
+now requires EVERY group and EVERY consumer-read key,
+so absence is a load error everywhere, never a default.
+
 This loader is the single door. It refuses, at LOAD:
 
   * duplicate keys at any depth (object_pairs_hook);
@@ -19,14 +38,25 @@ This loader is the single door. It refuses, at LOAD:
     and any non-finite number anywhere in the document
     (a full walk — 1e999 never reaches parse_constant);
   * a wrong or missing schema marker;
-  * a missing core group (av_parity, silence, black,
-    loudness, media, flash);
-  * a media group missing any key media_check consumes
-    (the Batch 14 H8 hard-read, now shared: a deleted key
-    fails the LOAD, never silently drops its leg).
+  * a version that is not exactly the integer 1 (a bool
+    or a float is not the version — type-strict);
+  * an unknown top-level key (the schema is closed;
+    the version field governs its evolution);
+  * a missing group — ALL groups consumers read
+    (av_parity, silence, black, loudness, media, flash,
+    music, small_speaker, word_sync, first_reveal,
+    determinism, render_checks, probe_rules);
+  * a group that is not an object, a missing key, an
+    unknown key, or a value of the wrong TYPE (a bool
+    is not a number; a string is never a number);
+  * a value outside its RANGE, and cross-field
+    inversions (a detector minimum above the fail
+    threshold it feeds; a loudness band whose min is
+    not below its max; plate pad min above max; a
+    bitrate ceiling below its floor).
 
-Consumers keep their own group reads beyond this core;
-a spec that passes here can still be incomplete for a
+Consumers keep their own reads beyond this schema; a
+spec that passes here can still be incomplete for a
 particular consumer, which keeps failing closed on its
 own reads exactly as before.
 """
@@ -37,14 +67,55 @@ from pathlib import Path
 CORE_GROUPS = ("av_parity", "silence", "black",
                "loudness", "media", "flash")
 
+ALL_GROUPS = CORE_GROUPS + (
+    "music", "small_speaker", "word_sync",
+    "first_reveal", "determinism", "render_checks",
+    "probe_rules")
+
 MEDIA_KEYS = ("codec", "profile", "level", "pix_fmt",
               "field_order", "width", "height",
               "color_primaries", "color_transfer",
               "color_space", "fps",
-              "video_bitrate_floor_kbps", "audio_codec",
+              "video_bitrate_floor_kbps",
+              "video_maxrate_kbps",
+              "video_bufsize_max_kbit",
+              "audio_codec",
               "audio_profile", "audio_sample_rate",
               "audio_channels", "audio_bitrate_floor_kbps",
               "faststart", "edit_list_allowed")
+
+# The element kinds check_render's section B probes; the
+# probe_rules group must carry a rule for every one (a
+# missing kind was the sweep's sharpest class-(d) hole:
+# the probe fell back to a generic permissive default).
+PROBE_KINDS = ("text", "plate", "band", "path", "chart",
+               "credit", "photo", "doc", "map", "backdrop",
+               "matte")
+
+# The flash decode classes pinned by the re-check شورا
+# (Duck Q1): the decode follows the file's own tags —
+# BT.709 content is BT.1886 / limited-range referred —
+# and the spec records which decode governs the
+# deliverable class. One class is pinned today; a second
+# content class lands here as a new enum value, never as
+# a code branch chosen at runtime.
+FLASH_DECODES = ("bt1886_limited",)
+
+RENDER_CHECK_KEYS = (
+    "blackscreen_mean_max", "blackscreen_std_max",
+    "centre_content_chart_mean_max",
+    "centre_content_chart_std_max",
+    "centre_content_mean_max", "centre_content_std_max",
+    "credit_endstate_max_mean_luma",
+    "credit_endstate_min_std", "docpage_min_ink_frac",
+    "highlight_min_warmth_delta",
+    "map_line_min_on_line_frac",
+    "map_line_min_warmth_delta",
+    "map_registration_max_drift_px_at_1080",
+    "photo_min_camera_path", "photo_min_scale_travel",
+    "plate_max_lead_s", "plate_pad_max_px_at_1080",
+    "plate_pad_min_px_at_1080",
+    "text_completeness_min_span_frac")
 
 
 def _no_dup_keys(pairs):
@@ -79,7 +150,261 @@ def _check_finite(node, where="spec"):
             _check_finite(value, f"{where}[{i}]")
 
 
+def _is_num(v):
+    return isinstance(v, (int, float)) \
+        and not isinstance(v, bool) and math.isfinite(v)
+
+
+def _is_int(v):
+    return isinstance(v, int) and not isinstance(v, bool)
+
+
+class _Group:
+    """Per-key validation for one spec group. Each entry
+    is (kind, lo, hi) with kind in {"num", "int", "str",
+    "bool"}; lo/hi are inclusive bounds for num/int
+    (None = unbounded on that side). Every listed key is
+    required; an unlisted key is refused."""
+
+    def __init__(self, name, keys):
+        self.name = name
+        self.keys = keys
+
+    def validate(self, doc):
+        g = doc.get(self.name)
+        if not isinstance(g, dict):
+            raise ValueError(
+                f"spec group {self.name} is missing or is "
+                f"not an object ({type(g).__name__}) — "
+                "every group is required and object-shaped")
+        for key in g:
+            if key not in self.keys:
+                raise ValueError(
+                    f"spec group {self.name} carries the "
+                    f"unknown key {key!r} — the schema is "
+                    "closed; an unlisted key is a typo or "
+                    "a value no gate reads")
+        for key, (kind, lo, hi) in self.keys.items():
+            if key not in g:
+                raise ValueError(
+                    f"spec group {self.name} missing key "
+                    f"{key!r} — a deleted key must fail "
+                    "the load, never silently drop its leg")
+            v = g[key]
+            where = f"{self.name}.{key}"
+            if kind == "num":
+                if not _is_num(v):
+                    raise ValueError(
+                        f"spec value {where} must be a "
+                        f"number, got {v!r} — a string or "
+                        "bool is never a number")
+            elif kind == "int":
+                if not _is_int(v):
+                    raise ValueError(
+                        f"spec value {where} must be an "
+                        f"integer, got {v!r}")
+            elif kind == "str":
+                if not isinstance(v, str) or not v:
+                    raise ValueError(
+                        f"spec value {where} must be a "
+                        f"non-empty string, got {v!r}")
+                continue
+            elif kind == "bool":
+                if not isinstance(v, bool):
+                    raise ValueError(
+                        f"spec value {where} must be a "
+                        f"boolean, got {v!r} — 0/1 and "
+                        "\"true\"/\"false\" strings are not "
+                        "booleans")
+                continue
+            if lo is not None and v < lo:
+                raise ValueError(
+                    f"spec value {where} = {v!r} is below "
+                    f"its range floor {lo!r}")
+            if hi is not None and v > hi:
+                raise ValueError(
+                    f"spec value {where} = {v!r} is above "
+                    f"its range ceiling {hi!r}")
+        return g
+
+
+_GROUPS = [
+    _Group("av_parity", {
+        "max_abs_s": ("num", 0.000001, 10.0)}),
+    _Group("silence", {
+        "detect_min_s": ("num", 0.000001, 60.0),
+        "fail_run_s": ("num", 0.000001, 3600.0),
+        "noise_db": ("num", -120.0, -0.000001)}),
+    _Group("black", {
+        "detect_min_s": ("num", 0.000001, 60.0),
+        "fail_event_s": ("num", 0.000001, 3600.0),
+        "pix_th": ("num", 0.000001, 1.0)}),
+    _Group("loudness", {
+        "integrated_min_lufs": ("num", -70.0, 0.0),
+        "integrated_max_lufs": ("num", -70.0, 0.0),
+        "true_peak_max_dbtp": ("num", -30.0, 0.0)}),
+    _Group("media", {
+        "codec": ("str", None, None),
+        "profile": ("str", None, None),
+        "level": ("int", 1, None),
+        "pix_fmt": ("str", None, None),
+        "field_order": ("str", None, None),
+        "width": ("int", 1, None),
+        "height": ("int", 1, None),
+        "color_primaries": ("str", None, None),
+        "color_transfer": ("str", None, None),
+        "color_space": ("str", None, None),
+        "fps": ("num", 0.000001, 1000.0),
+        "video_bitrate_floor_kbps": ("int", 1, None),
+        # Q6 (re-check شورا): High@L4.0 caps the VCL at
+        # 25 Mbit/s and the CPB at 31.25 Mbit — the
+        # bufsize range ceiling IS the level's CPB cap,
+        # a fact of the standard, not a house value.
+        "video_maxrate_kbps": ("int", 1, 25000),
+        "video_bufsize_max_kbit": ("int", 1, 31250),
+        "audio_codec": ("str", None, None),
+        "audio_profile": ("str", None, None),
+        "audio_sample_rate": ("int", 1, None),
+        "audio_channels": ("int", 1, None),
+        "audio_bitrate_floor_kbps": ("int", 1, None),
+        "faststart": ("bool", None, None),
+        "edit_list_allowed": ("bool", None, None)}),
+    _Group("flash", {
+        "luma_delta": ("num", 0.000001, 255.0),
+        "dark_mean_max": ("num", 0.000001, 255.0),
+        "area_frac": ("num", 0.000001, 1.0),
+        "red_ratio": ("num", 0.000001, 1.0),
+        "max_flashes_in_window": ("int", 0, 100),
+        # A separation of 0 exempts EVERY flash (every
+        # gap is >= 0 from both neighbours) — the gate
+        # would count nothing; the floor is structural.
+        "min_separation_ms": ("num", 0.000001, 10000.0),
+        "window_s": ("num", 0.000001, 60.0),
+        "decode": ("str", None, None)}),
+    _Group("music", {
+        "approved_gap_rel_db": ("num", -60.0, 0.0),
+        "ratio_tolerance_db": ("num", 0.000001, 20.0)}),
+    _Group("small_speaker", {
+        "band_loss_min_db": ("num", -60.0, 0.0),
+        "mono_sum_loss_min_db": ("num", -60.0, 0.0),
+        "lr_correlation_min": ("num", 0.0, 1.0),
+        "recovery_frac_min": ("num", 0.0, 1.0)}),
+    _Group("word_sync", {
+        "early_tolerance_s": ("num", 0.0, 5.0),
+        "late_tolerance_s": ("num", 0.0, 5.0)}),
+    _Group("first_reveal", {
+        "max_offset_s": ("num", 0.000001, 60.0)}),
+    _Group("determinism", {
+        "channel_delta": ("int", 1, 255),
+        "diff_threshold_pct": ("num", 0.000001, 100.0)}),
+]
+
+_RENDER_CHECK_RANGES = {
+    "docpage_min_ink_frac": (0.000001, 1.0),
+    "map_line_min_on_line_frac": (0.000001, 1.0),
+    "text_completeness_min_span_frac": (0.000001, 1.0),
+    "plate_max_lead_s": (0.000001, 60.0),
+}
+_GROUPS.append(_Group("render_checks", {
+    k: ("num",) + _RENDER_CHECK_RANGES.get(k, (0.0, None))
+    for k in RENDER_CHECK_KEYS}))
+
+
+def _validate_probe_rules(doc):
+    g = doc.get("probe_rules")
+    if not isinstance(g, dict):
+        raise ValueError(
+            "spec group probe_rules is missing or is not "
+            "an object — every group is required")
+    for kind in g:
+        if kind not in PROBE_KINDS:
+            raise ValueError(
+                f"spec group probe_rules carries the "
+                f"unknown kind {kind!r}")
+    for kind in PROBE_KINDS:
+        if kind not in g:
+            raise ValueError(
+                f"spec group probe_rules missing kind "
+                f"{kind!r} — a deleted kind must fail "
+                "the load, never fall back to a code "
+                "default")
+        rule = g[kind]
+        if not isinstance(rule, (list, tuple)) \
+                or len(rule) != 2:
+            raise ValueError(
+                f"spec probe_rules.{kind} must be a "
+                f"[min_std, min_mean] pair, got {rule!r}")
+        std, mean = rule
+        if not _is_num(std) or std <= 0:
+            raise ValueError(
+                f"spec probe_rules.{kind} min_std must "
+                f"be a positive number, got {std!r}")
+        if mean is not None and not _is_num(mean):
+            raise ValueError(
+                f"spec probe_rules.{kind} min_mean must "
+                f"be a number or null, got {mean!r}")
+
+
+def _validate_flash_decode(doc):
+    v = doc["flash"].get("decode")
+    if v not in FLASH_DECODES:
+        raise ValueError(
+            f"spec flash.decode must name the pinned "
+            f"decode class {FLASH_DECODES}, got {v!r} — "
+            "the decode is recorded in the spec (re-check "
+            "شورا Q1), never chosen by the checker")
+
+
+def _cross_field(doc):
+    sil, blk = doc["silence"], doc["black"]
+    if sil["detect_min_s"] > sil["fail_run_s"]:
+        raise ValueError(
+            "spec silence.detect_min_s "
+            f"({sil['detect_min_s']}) exceeds "
+            f"fail_run_s ({sil['fail_run_s']}) — the "
+            "detector could never report a run the fail "
+            "threshold judges; the leg would be inert")
+    if blk["detect_min_s"] > blk["fail_event_s"]:
+        raise ValueError(
+            "spec black.detect_min_s "
+            f"({blk['detect_min_s']}) exceeds "
+            f"fail_event_s ({blk['fail_event_s']}) — "
+            "the detector could never report an event "
+            "the fail threshold judges; the leg would "
+            "be inert")
+    loud = doc["loudness"]
+    if not loud["integrated_min_lufs"] \
+            < loud["integrated_max_lufs"]:
+        raise ValueError(
+            "spec loudness band is inverted or empty: "
+            f"integrated_min_lufs "
+            f"({loud['integrated_min_lufs']}) must be "
+            f"below integrated_max_lufs "
+            f"({loud['integrated_max_lufs']})")
+    media = doc["media"]
+    if media["video_maxrate_kbps"] \
+            < media["video_bitrate_floor_kbps"]:
+        raise ValueError(
+            "spec media.video_maxrate_kbps "
+            f"({media['video_maxrate_kbps']}) is below "
+            f"video_bitrate_floor_kbps "
+            f"({media['video_bitrate_floor_kbps']}) — "
+            "no encode could satisfy both")
+    rc = doc["render_checks"]
+    if rc["plate_pad_min_px_at_1080"] \
+            > rc["plate_pad_max_px_at_1080"]:
+        raise ValueError(
+            "spec render_checks plate pad band is "
+            "inverted: plate_pad_min_px_at_1080 "
+            f"({rc['plate_pad_min_px_at_1080']}) exceeds "
+            f"plate_pad_max_px_at_1080 "
+            f"({rc['plate_pad_max_px_at_1080']})")
+
+
 EXPECTED_SPEC_VERSION = 1
+
+_TOP_LEVEL = frozenset(
+    {"schema", "version", "comment"} | set(ALL_GROUPS))
 
 
 def load_spec(path):
@@ -97,20 +422,28 @@ def load_spec(path):
     # H8(2) (Batch 15): the schema VERSION is asserted,
     # not merely present — a spec written for another
     # schema version must fail to load in every consumer,
-    # not parse as if it were this one.
-    if doc.get("version") != EXPECTED_SPEC_VERSION:
+    # not parse as if it were this one. Batch 16 (Class
+    # P): the assertion is TYPE-STRICT — `true` satisfies
+    # `== 1` in Python and loaded (verify-e E7); a bool
+    # or a float is not the version.
+    version = doc.get("version")
+    if not _is_int(version) \
+            or version != EXPECTED_SPEC_VERSION:
         raise ValueError(
-            f"spec version {doc.get('version')!r} != "
-            f"expected {EXPECTED_SPEC_VERSION}")
+            f"spec version {version!r} != expected "
+            f"{EXPECTED_SPEC_VERSION} (an integer)")
     _check_finite(doc)
-    for group in CORE_GROUPS:
-        if group not in doc:
-            raise ValueError(f"spec missing group {group}")
-    media = doc.get("media")
-    if isinstance(media, dict):
-        missing = [k for k in MEDIA_KEYS if k not in media]
-        if missing:
+    for key in doc:
+        if key not in _TOP_LEVEL:
             raise ValueError(
-                "spec media group missing key(s): "
-                + ", ".join(missing))
+                f"spec carries the unknown top-level key "
+                f"{key!r} — the schema is closed")
+    if "comment" in doc \
+            and not isinstance(doc["comment"], str):
+        raise ValueError("spec comment must be a string")
+    for group in _GROUPS:
+        group.validate(doc)
+    _validate_probe_rules(doc)
+    _validate_flash_decode(doc)
+    _cross_field(doc)
     return doc

@@ -18,6 +18,7 @@
   "flash": {
     "area_frac": 0.25,
     "dark_mean_max": 204,
+    "decode": "bt1886_limited",
     "luma_delta": 25.5,
     "max_flashes_in_window": 3,
     "min_separation_ms": 334,
@@ -48,11 +49,59 @@
     "pix_fmt": "yuv420p",
     "profile": "High",
     "video_bitrate_floor_kbps": 8000,
+    "video_bufsize_max_kbit": 31250,
+    "video_maxrate_kbps": 25000,
     "width": 1920
   },
   "music": {
     "approved_gap_rel_db": -13.83,
     "ratio_tolerance_db": 1.0
+  },
+  "probe_rules": {
+    "backdrop": [
+      8.0,
+      14.0
+    ],
+    "band": [
+      5.0,
+      null
+    ],
+    "chart": [
+      5.0,
+      null
+    ],
+    "credit": [
+      5.0,
+      null
+    ],
+    "doc": [
+      8.0,
+      14.0
+    ],
+    "map": [
+      8.0,
+      14.0
+    ],
+    "matte": [
+      1.5,
+      null
+    ],
+    "path": [
+      5.0,
+      null
+    ],
+    "photo": [
+      8.0,
+      14.0
+    ],
+    "plate": [
+      5.0,
+      null
+    ],
+    "text": [
+      5.0,
+      null
+    ]
   },
   "render_checks": {
     "blackscreen_mean_max": 26.0,
@@ -81,61 +130,15 @@
     "fail_run_s": 5.0,
     "noise_db": -50
   },
+  "small_speaker": {
+    "band_loss_min_db": -6.0,
+    "lr_correlation_min": 0.3,
+    "mono_sum_loss_min_db": -3.0,
+    "recovery_frac_min": 0.9
+  },
   "version": 1,
   "word_sync": {
     "early_tolerance_s": 0.05,
     "late_tolerance_s": 0.2
-  },
-  "probe_rules": {
-    "text": [
-      5.0,
-      null
-    ],
-    "plate": [
-      5.0,
-      null
-    ],
-    "band": [
-      5.0,
-      null
-    ],
-    "path": [
-      5.0,
-      null
-    ],
-    "chart": [
-      5.0,
-      null
-    ],
-    "credit": [
-      5.0,
-      null
-    ],
-    "photo": [
-      8.0,
-      14.0
-    ],
-    "doc": [
-      8.0,
-      14.0
-    ],
-    "map": [
-      8.0,
-      14.0
-    ],
-    "backdrop": [
-      8.0,
-      14.0
-    ],
-    "matte": [
-      1.5,
-      null
-    ]
-  },
-  "small_speaker": {
-    "band_loss_min_db": -6.0,
-    "mono_sum_loss_min_db": -3.0,
-    "lr_correlation_min": 0.3,
-    "recovery_frac_min": 0.9
   }
 }
