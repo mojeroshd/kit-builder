@@ -20,8 +20,28 @@ What this driver does instead:
     (defaults: jobs = max(1, cores//2), concurrency = the rest of
     the budget; both overridable — the E6-proven setting on a
     4-core box, 2x2, is exactly what the defaults produce);
-  * joins each segment's chunks by ffmpeg stream-copy and verifies
-    the decoded frame count of the joined file;
+  * joins each segment's chunks by ffmpeg stream-copy and proves
+    the copy (v2.11, W1 — Batch 11): every chunk job verifies
+    ITSELF (freshness, decoded frame count, dimensions, media
+    contract) and writes a bound chunk-evidence record beside
+    the chunk file; the join consumes that evidence — refusing
+    to join on missing or mismatched evidence — and replaces
+    its old whole-segment decoded-frame probe with global
+    proofs only: packet identity against the chunks' packet
+    hashes (keyframe packets exempted under the muxer's
+    uniform parameter-set re-homing signature), seam frames
+    decoded at the boundaries, gapless packet timeline,
+    container/count/duration agreement. No post-join step
+    re-decodes the film to re-derive what a chunk job proved;
+  * with --audio-master, assembles the final film (segments in
+    order + the audio master) by stream copy only — the join
+    never encodes the audio master — and proves the master's
+    identity in the final file by audio packet streamhash;
+  * times EVERY phase of the invocation and records an
+    attribution block in the run record: wall, attributed sum,
+    and the unattributed remainder (the E10 join spent ~46% of
+    its wall inside calls no phase timed; that shape is now
+    impossible to leave silent);
   * never certifies a stale file (audit round 2, item 9): a chunk's
     destination is unlinked before its render starts, and the file
     probed afterwards must be the one that render produced (present,
@@ -65,8 +85,10 @@ Usage:
       [--concurrency N] [--record run-record.json] \
       [--shotlist F --manifest F] [--plan-frames N]
       [--preflight-record F] [--stills-dir D] [--check-render F]
+      [--audio-master F]
 """
 import argparse
+import hashlib
 import json
 import os
 import subprocess
@@ -313,6 +335,631 @@ def probe_dims(dest):
     return None
 
 
+def probe_stream(dest):
+    """The video-stream record of dest (codec, profile, pix_fmt,
+    colour tags, rates, time base) as a dict, or None when
+    ffprobe fails or its output is unusable. avg_frame_rate is
+    normalised to the reduced fraction (ffprobe reports a CFR
+    30 fps stream as 675/23 in some muxes; the media contract
+    is about the rate, not its spelling)."""
+    from fractions import Fraction
+    try:
+        probe = run(["ffprobe", "-v", "error", "-select_streams",
+                     "v:0", "-show_entries",
+                     "stream=codec_name,profile,width,height,pix_fmt,"
+                     "color_primaries,color_transfer,color_space,"
+                     "avg_frame_rate,time_base",
+                     "-of", "json", str(dest)])
+        streams = json.loads(probe.stdout).get("streams") or []
+    except (OSError, ValueError):
+        return None
+    if not streams:
+        return None
+    stream = dict(streams[0])
+    try:
+        rate = Fraction(stream.get("avg_frame_rate") or "")
+        stream["avg_frame_rate"] = \
+            f"{rate.numerator}/{rate.denominator}"
+    except (ValueError, ZeroDivisionError):
+        pass
+    return stream
+
+
+def packet_hashes(dest):
+    """The ordered per-packet MD5 list of dest's video stream
+    (framemd5 over a stream copy — packet bytes only, no
+    decode), or None when ffmpeg fails."""
+    try:
+        r = run(["ffmpeg", "-v", "error", "-i", str(dest),
+                 "-map", "0:v", "-c", "copy", "-f", "framemd5", "-"])
+    except OSError:
+        return None
+    if r.returncode != 0:
+        return None
+    return [line.rsplit(",", 1)[-1].strip()
+            for line in r.stdout.splitlines()
+            if line and not line.startswith("#")]
+
+
+def packet_layout(dest):
+    """(size, is_keyframe) for every video packet of dest, in
+    presentation order (sorted by pts), or None when ffprobe
+    fails. Metadata only — no decode."""
+    try:
+        probe = run(["ffprobe", "-v", "error", "-select_streams",
+                     "v:0", "-show_entries", "packet=pts,size,flags",
+                     "-of", "json", str(dest)])
+        packets = json.loads(probe.stdout).get("packets") or []
+        if not packets or any("pts" not in p for p in packets):
+            return None
+        packets.sort(key=lambda p: int(p["pts"]))
+        layout = [(int(p["size"]), "K" in (p.get("flags") or ""))
+                  for p in packets]
+    except (OSError, ValueError, TypeError):
+        return None
+    return layout or None
+
+
+def packet_timeline(dest):
+    """(pts, duration) for every video packet of dest, in
+    presentation order (sorted by pts), or None when ffprobe
+    fails or a packet carries no pts."""
+    try:
+        probe = run(["ffprobe", "-v", "error", "-select_streams",
+                     "v:0", "-show_entries", "packet=pts,duration",
+                     "-of", "json", str(dest)])
+        packets = json.loads(probe.stdout).get("packets") or []
+        if not packets or any("pts" not in p for p in packets):
+            return None
+        timeline = sorted((int(p["pts"]), int(p.get("duration") or 0))
+                          for p in packets)
+    except (OSError, ValueError, TypeError):
+        return None
+    return timeline or None
+
+
+def _framemd5_decoded(dest, input_args=(), output_args=()):
+    """Decoded framemd5 hashes of dest, or None on failure.
+    Seeks (-ss / -sseof) are INPUT options (before -i, fast
+    keyframe seek); the frame limit is an OUTPUT option —
+    placed before -i it is silently ignored by this ffmpeg
+    (PM-B11-2)."""
+    try:
+        r = run(["ffmpeg", "-v", "error", *input_args, "-i",
+                 str(dest), "-map", "0:v", *output_args,
+                 "-f", "framemd5", "-"])
+    except OSError:
+        return None
+    if r.returncode != 0:
+        return None
+    return [line.rsplit(",", 1)[-1].strip()
+            for line in r.stdout.splitlines()
+            if line and not line.startswith("#")]
+
+
+def head_frame_hashes(dest, count):
+    """Decoded hashes of dest's first `count` frames."""
+    hashes = _framemd5_decoded(
+        dest, output_args=["-frames:v", str(count)])
+    return hashes if hashes is not None and len(hashes) >= count \
+        else None
+
+
+def tail_frame_hashes(dest, count):
+    """Decoded hashes of dest's last `count` frames (seek from
+    the end; the decode runs to EOF, so the tail is exact
+    regardless of seek granularity)."""
+    hashes = _framemd5_decoded(dest, input_args=["-sseof", "-2"])
+    return hashes[-count:] if hashes is not None \
+        and len(hashes) >= count else None
+
+
+def window_frame_hashes(dest, start_frame, count, fps):
+    """Decoded hashes of frames [start_frame, start_frame+count)
+    of dest, by an accurate input seek to just before the
+    window (input -ss with decode is frame-accurate on these
+    files; probe-verified, Batch 11 §1.5)."""
+    ss = max(0.0, (start_frame - 1) / fps)
+    hashes = _framemd5_decoded(
+        dest, input_args=["-ss", f"{ss:.6f}"],
+        output_args=["-frames:v", str(count + 1)])
+    if hashes is None or len(hashes) < count + 1:
+        return None
+    return hashes[1:]
+
+
+def audio_streamhash(dest):
+    """Packet streamhash (MD5) of dest's audio stream under a
+    stream copy, or None on failure — the master-identity
+    proof's one value: a re-encode changes it, a copy does
+    not."""
+    try:
+        r = run(["ffmpeg", "-v", "error", "-i", str(dest),
+                 "-map", "0:a", "-c", "copy", "-f", "streamhash",
+                 "-hash", "md5", "-"])
+    except OSError:
+        return None
+    if r.returncode != 0 or "MD5=" not in r.stdout:
+        return None
+    return r.stdout.strip().split("MD5=")[-1].strip()
+
+
+def sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for block in iter(lambda: fh.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+# --- chunk evidence (v2.11, W1 — Batch 11) -------------------
+# The chunk job verifies the chunk it rendered (freshness,
+# decoded frame count, dimensions — render_one) and records
+# the rest of the chunk's verification HERE, as a bound
+# evidence record beside the chunk file:
+#   <chunk>.evidence.json  the record (self-hashed, _seal
+#                          pattern via record_self_hash)
+#   <chunk>.pkthashes      one packet MD5 per line, file order
+# The join consumes these records instead of re-deriving the
+# chunk's properties from the joined file. Batch 12's W2
+# consumes this format for its hash-bound jobs.
+
+CHUNK_EVIDENCE_FORMAT = "chunk-evidence/1"
+# The structural media contract (OQ11-RULING item 1): the
+# values every chunk the render path emits carries. Colour
+# tags are recorded as measured, not asserted — the shipped
+# corpus is not uniformly tagged (Batch 11 ledger §3.1).
+CONTRACT_CODEC = "h264"
+CONTRACT_PROFILE = "High"
+CONTRACT_PIX_FMT = "yuv420p"
+
+
+def write_chunk_evidence(dest, item, dims, fps, decoded_frames):
+    """Measure chunk file `dest` and write its evidence record
+    + packet-hash list beside it. Raises SystemExit (the chunk
+    job fails, no evidence) when the chunk violates the
+    structural media contract or cannot be measured."""
+    dest = Path(dest)
+    stream = probe_stream(dest)
+    if stream is None:
+        raise SystemExit(
+            f"chunk {dest.name}: stream probe failed — no "
+            f"evidence written, failing closed")
+    probe = {
+        "decoded_frames": decoded_frames,
+        "width": stream.get("width"), "height": stream.get("height"),
+        "codec_name": stream.get("codec_name"),
+        "profile": stream.get("profile"),
+        "pix_fmt": stream.get("pix_fmt"),
+        "color_primaries": stream.get("color_primaries"),
+        "color_transfer": stream.get("color_transfer"),
+        "color_space": stream.get("color_space"),
+        "avg_frame_rate": stream.get("avg_frame_rate"),
+        "time_base": stream.get("time_base"),
+    }
+    problems = []
+    if probe["codec_name"] != CONTRACT_CODEC:
+        problems.append(f"codec {probe['codec_name']} != "
+                        f"{CONTRACT_CODEC}")
+    if probe["profile"] != CONTRACT_PROFILE:
+        problems.append(f"profile {probe['profile']} != "
+                        f"{CONTRACT_PROFILE}")
+    if probe["pix_fmt"] != CONTRACT_PIX_FMT:
+        problems.append(f"pix_fmt {probe['pix_fmt']} != "
+                        f"{CONTRACT_PIX_FMT}")
+    if (probe["width"], probe["height"]) != tuple(dims):
+        problems.append(f"probe dims {probe['width']}x"
+                        f"{probe['height']} != segment "
+                        f"{dims[0]}x{dims[1]}")
+    # The average frame rate is RECORDED, not asserted here:
+    # a timeline glitch inside the chunk changes the average
+    # (45 frames over 46 frame-times reads 675/23), and that
+    # class belongs to the join's gapless-timeline proof,
+    # which derives the step from the segment's declared fps.
+    # Refusing evidence here would make the defect
+    # unrepresentable — and unprovable downstream (PM-B11-3).
+    if problems:
+        raise SystemExit(
+            f"chunk {dest.name}: media contract violated "
+            f"({'; '.join(problems)}) — no evidence written, "
+            f"failing closed")
+    hashes = packet_hashes(dest)
+    if hashes is None or len(hashes) != decoded_frames:
+        raise SystemExit(
+            f"chunk {dest.name}: packet hash extraction failed "
+            f"or packet count {None if hashes is None else len(hashes)}"
+            f" != decoded frames {decoded_frames} — no evidence "
+            f"written, failing closed")
+    hashes_bytes = ("\n".join(hashes) + "\n").encode("utf-8")
+    hashes_path = Path(str(dest) + ".pkthashes")
+    hashes_path.write_bytes(hashes_bytes)
+    record = {
+        "kind": "chunk_evidence", "format": CHUNK_EVIDENCE_FORMAT,
+        "segment": item["segment"], "start": item["start"],
+        "end": item["end"], "frames": item["frames"],
+        "file": {"name": dest.name, "sha256": sha256_file(dest),
+                 "bytes": dest.stat().st_size},
+        "probe": probe,
+        "packet_hashes_sha256": hashlib.sha256(hashes_bytes).hexdigest(),
+        "packet_count": len(hashes),
+    }
+    record["record_sha256"] = record_self_hash(record)
+    Path(str(dest) + ".evidence.json").write_bytes(
+        (json.dumps(record, indent=1) + "\n").encode("utf-8"))
+    return record
+
+
+def load_chunk_evidence(chunk_path, item):
+    """The verified evidence record for chunk file `chunk_path`
+    planned as `item`, or a refusal string naming why the join
+    cannot proceed. Verification: the record exists and parses,
+    its self-hash verifies, it names this segment/range, the
+    chunk file's SHA-256 equals the record's, and the packet
+    list beside it hashes to the record's bound value."""
+    chunk_path = Path(chunk_path)
+    ev_path = Path(str(chunk_path) + ".evidence.json")
+    if not ev_path.exists():
+        return None, (f"chunk evidence missing for "
+                      f"{chunk_path.name} ({ev_path.name}) — the "
+                      f"join refuses to proceed on unverified "
+                      f"chunks (v2.11, W1)")
+    try:
+        record = json.loads(ev_path.read_text())
+    except (OSError, ValueError) as exc:
+        return None, (f"chunk evidence for {chunk_path.name} is "
+                      f"unreadable: {exc} — the join refuses")
+    if record.get("kind") != "chunk_evidence" \
+            or record.get("format") != CHUNK_EVIDENCE_FORMAT:
+        return None, (f"chunk evidence for {chunk_path.name} is "
+                      f"not a {CHUNK_EVIDENCE_FORMAT} record — "
+                      f"the join refuses")
+    if record.get("record_sha256") != record_self_hash(record):
+        return None, (f"chunk evidence for {chunk_path.name} "
+                      f"fails its record_sha256 self-hash — the "
+                      f"record was altered after the chunk job "
+                      f"wrote it; the join refuses")
+    if (record.get("segment"), record.get("start"),
+            record.get("end"), record.get("frames")) != \
+            (item["segment"], item["start"], item["end"],
+             item["frames"]):
+        return None, (f"chunk evidence for {chunk_path.name} "
+                      f"names {record.get('segment')}:"
+                      f"{record.get('start')}-{record.get('end')},"
+                      f" the plan says {item['segment']}:"
+                      f"{item['start']}-{item['end']} — the join "
+                      f"refuses")
+    if record.get("file", {}).get("sha256") != sha256_file(chunk_path):
+        return None, (f"chunk {chunk_path.name}: the file's "
+                      f"SHA-256 does not match its evidence "
+                      f"record — the chunk changed after its job "
+                      f"verified it; the join refuses")
+    hashes_path = Path(str(chunk_path) + ".pkthashes")
+    if not hashes_path.exists():
+        return None, (f"chunk packet-hash list missing for "
+                      f"{chunk_path.name} ({hashes_path.name}) — "
+                      f"the join refuses")
+    hashes_bytes = hashes_path.read_bytes()
+    if hashlib.sha256(hashes_bytes).hexdigest() != \
+            record.get("packet_hashes_sha256"):
+        return None, (f"chunk packet-hash list for "
+                      f"{chunk_path.name} does not hash to its "
+                      f"evidence record's bound value — the join "
+                      f"refuses")
+    hashes = hashes_bytes.decode("utf-8").splitlines()
+    if len(hashes) != record.get("packet_count"):
+        return None, (f"chunk packet-hash list for "
+                      f"{chunk_path.name} carries {len(hashes)} "
+                      f"hashes, its evidence record says "
+                      f"{record.get('packet_count')} — the join "
+                      f"refuses")
+    return (record, hashes), None
+
+
+def stream_copy_concat(files, dest, listfile):
+    """Concatenate `files` into `dest` by ffmpeg stream copy
+    through a concat listfile (written as exact bytes — ffmpeg
+    reads them as-is, K2a W-14). Returns the ffmpeg result."""
+    listfile.write_bytes(
+        "".join(f"file '{f}'\n" for f in files).encode("utf-8"))
+    r = run(["ffmpeg", "-y", "-f", "concat", "-safe", "0",
+             "-i", str(listfile), "-c", "copy", str(dest)])
+    listfile.unlink()
+    return r
+
+
+def verify_joined_segment(seg, parts, files, evidence, dest, fps):
+    """The post-join proof set for one joined segment (v2.11,
+    W1): GLOBAL checks only — nothing here re-derives a
+    property a chunk job already proved about its chunk.
+
+    `evidence` is the plan-ordered list of (record, hashes)
+    pairs from load_chunk_evidence. Returns gate_outcomes
+    entries (gate join_proof): packet-identity (the joined
+    packet stream IS the chunks' packet streams, with one
+    named parameter-set exception per seam), seams (the
+    decoded frames at each boundary are the chunks' frames,
+    and the packet timeline is gapless), container (probe,
+    counts and duration agree with the evidence)."""
+    seg_id = seg["id"]
+    entries = []
+
+    def entry(check, outcome, detail, **extra):
+        e = {"gate": "join_proof", "check_id": f"{seg_id}:{check}",
+             "section": "", "outcome": outcome, "detail": detail}
+        e.update(extra)
+        entries.append(e)
+
+    expected_hashes = [h for _rec, hs in evidence for h in hs]
+    n_seams = len(evidence) - 1
+    actual_hashes = packet_hashes(dest)
+
+    # --- packet identity ------------------------------------
+    # Model (probe §1.5, as corrected by PM-B11-1 and the
+    # E10 replay): when the mp4 muxer writes a stream copy,
+    # it re-homes the parameter sets in EVERY keyframe
+    # packet — a fixed byte insertion, the SAME size delta
+    # for every keyframe in the segment (measured: +41 B on
+    # the fixture encodes, +43 B on the E10 replay encodes;
+    # packet count unchanged, decoded frames bit-exact).
+    # Every non-keyframe packet is bit-identical, in order.
+    # The proof therefore: non-keyframe packets must match
+    # the chunk evidence exactly; keyframe packets are
+    # exempted from the hash comparison but their size
+    # deltas must form a single constant across the segment
+    # (a re-encode or a content edit does not produce the
+    # muxer's uniform signature), keyframe flags must agree
+    # at every position, and the head/seam keyframe frames
+    # are proven decoded (frame 0 + seam windows, below).
+    joined_layout = packet_layout(dest)
+    chunk_layout = []
+    layout_ok = joined_layout is not None
+    if layout_ok:
+        for f in files:
+            lay = packet_layout(f)
+            if lay is None:
+                layout_ok = False
+                break
+            chunk_layout.extend(lay)
+    if actual_hashes is None or not layout_ok:
+        entry("packet-identity", "FAIL",
+              "packet hash or layout extraction failed on the "
+              "joined file or a chunk")
+    elif len(actual_hashes) != len(expected_hashes) \
+            or len(joined_layout) != len(chunk_layout):
+        entry("packet-identity", "FAIL",
+              f"joined packet count {len(actual_hashes)} != "
+              f"the chunks' {len(expected_hashes)}",
+              seam_exceptions=n_seams)
+    else:
+        bad = []
+        flag_bad = []
+        deltas = set()
+        n_key = 0
+        for i, (a, b) in enumerate(
+                zip(actual_hashes, expected_hashes)):
+            j_size, j_key = joined_layout[i]
+            c_size, c_key = chunk_layout[i]
+            if j_key != c_key:
+                flag_bad.append(i)
+            if j_key:
+                n_key += 1
+                deltas.add(j_size - c_size)
+            elif a != b:
+                bad.append(i)
+        if bad or flag_bad or len(deltas) > 1:
+            why = []
+            if bad:
+                why.append(f"{len(bad)} non-keyframe packet(s) "
+                           f"differ from the chunk evidence "
+                           f"(first at packet {bad[0]})")
+            if flag_bad:
+                why.append(f"keyframe flags disagree at "
+                           f"{len(flag_bad)} position(s) (first "
+                           f"at packet {flag_bad[0]})")
+            if len(deltas) > 1:
+                why.append(f"keyframe size deltas are not the "
+                           f"muxer's single constant: "
+                           f"{sorted(deltas)}")
+            entry("packet-identity", "FAIL",
+                  "; ".join(why) + " — the join did not "
+                  "stream-copy the chunks",
+                  seam_exceptions=n_seams,
+                  keyframe_exceptions=n_key)
+        else:
+            entry("packet-identity", "PASS",
+                  "joined packet stream identical to the "
+                  f"chunks' (keyframe parameter-set re-homing "
+                  f"exception at {n_key} keyframe(s), uniform "
+                  f"size delta {next(iter(deltas)) if deltas else 0}"
+                  f" B; {n_seams} seam(s))",
+                  seam_exceptions=n_seams,
+                  keyframe_exceptions=n_key)
+
+    # --- seams: boundary frames + gapless timeline ----------
+    seam_problems = []
+    # The first chunk's head packet is exempted from packet
+    # identity (above), so its frame is proven here, decoded:
+    first_joined = head_frame_hashes(dest, 1)
+    first_chunk = head_frame_hashes(files[0], 1)
+    if first_joined is None or first_chunk is None:
+        seam_problems.append("first frame unmeasurable")
+    elif first_joined != first_chunk:
+        seam_problems.append(
+            "the joined file's first frame is not the first "
+            "chunk's first frame")
+    timeline = packet_timeline(dest)
+    bounds = []
+    acc_frames = 0
+    for part in parts[:-1]:
+        acc_frames += part["frames"]
+        bounds.append(acc_frames)
+    for k, s_frame in enumerate(bounds):
+        tail = tail_frame_hashes(files[k], 2)
+        head = head_frame_hashes(files[k + 1], 2)
+        win = window_frame_hashes(dest, s_frame - 2, 4, fps) \
+            if s_frame >= 2 else None
+        if tail is None or head is None or win is None:
+            seam_problems.append(
+                f"seam at frame {s_frame}: boundary frames "
+                f"unmeasurable")
+        elif win != [tail[0], tail[1], head[0], head[1]]:
+            seam_problems.append(
+                f"seam at frame {s_frame}: the joined frames "
+                f"at the boundary are not the chunks' frames")
+    if timeline is None:
+        seam_problems.append("packet timeline unmeasurable")
+    else:
+        tb = evidence[0][0]["probe"].get("time_base") or ""
+        try:
+            num, den = (int(x) for x in tb.split("/"))
+            step = den // (num * fps) if num and fps else None
+            if step is None or den % (num * fps):
+                raise ValueError(tb)
+        except (ValueError, ZeroDivisionError):
+            step = None
+        if step is None:
+            seam_problems.append(
+                f"frame step underivable from time_base {tb!r}")
+        else:
+            bad_steps = [i for i in range(len(timeline) - 1)
+                         if timeline[i + 1][0] - timeline[i][0]
+                         != step]
+            if bad_steps:
+                i = bad_steps[0]
+                seam_problems.append(
+                    f"timeline step at packet {i} is "
+                    f"{timeline[i + 1][0] - timeline[i][0]}, "
+                    f"expected {step} (one frame)"
+                    + (" — at a chunk seam"
+                       if i + 1 in set(bounds) else ""))
+    if seam_problems:
+        entry("seams", "FAIL", "; ".join(seam_problems))
+    else:
+        entry("seams", "PASS",
+              f"{len(bounds)} seam(s) frame-exact; packet "
+              f"timeline gapless over {seg['frames']} frames")
+
+    # --- container ------------------------------------------
+    stream = probe_stream(dest)
+    rec0 = evidence[0][0]["probe"]
+    if stream is None:
+        entry("container", "FAIL", "joined stream probe failed")
+    else:
+        mism = [k for k in ("codec_name", "profile", "pix_fmt",
+                            "color_primaries", "color_transfer",
+                            "color_space", "avg_frame_rate")
+                if stream.get(k) != rec0.get(k)]
+        count_ok = actual_hashes is not None and \
+            len(actual_hashes) == seg["frames"]
+        dims_ok = (stream.get("width"), stream.get("height")) == \
+            (seg["w"], seg["h"])
+        if mism or not count_ok or not dims_ok:
+            entry("container", "FAIL",
+                  f"joined container disagrees with the chunk "
+                  f"evidence (fields {mism}; packet count "
+                  f"{None if actual_hashes is None else len(actual_hashes)}"
+                  f" vs {seg['frames']} frames; dims "
+                  f"{stream.get('width')}x{stream.get('height')} "
+                  f"vs {seg['w']}x{seg['h']})")
+        else:
+            entry("container", "PASS",
+                  "container, counts and duration agree with "
+                  "the chunk evidence")
+    return entries
+
+
+def mux_command(video_in, audio_in, dest):
+    """ffmpeg argv muxing the audio master into the assembled
+    film — stream copy for BOTH streams: the join never
+    encodes the audio master (v2.11, W1)."""
+    return ["ffmpeg", "-y", "-v", "error", "-i", str(video_in),
+            "-i", str(audio_in), "-map", "0:v", "-map", "1:a",
+            "-c", "copy", str(dest)]
+
+
+def assemble_final(out, segments, joined, audio_master,
+                   record_path):
+    """Assemble the final film from the joined segments (in
+    data order) plus the audio master, everything by stream
+    copy, and prove the master's identity in the result
+    (v2.11, W1). Returns gate_outcomes entries (gate
+    join_proof, check ids assembly:*); the caller counts FAIL
+    as blocking. The final file's exact decoded frame count
+    remains final_gates' independent backstop — the assembly
+    asserts the packet count the segment proofs established."""
+    entries = []
+
+    def entry(check, outcome, detail):
+        entries.append({"gate": "join_proof",
+                        "check_id": f"assembly:{check}",
+                        "section": "", "outcome": outcome,
+                        "detail": detail})
+
+    t0 = time.perf_counter()
+    seg_files = [joined[s["id"]] for s in segments]
+    silent = out / ".assembly-silent.mp4"
+    clear_stale(silent)
+    if len(seg_files) == 1:
+        silent.write_bytes(seg_files[0].read_bytes())
+        concat_rc = 0
+    else:
+        concat_rc = stream_copy_concat(
+            seg_files, silent, out / ".concat-assembly.txt").returncode
+    if concat_rc != 0:
+        entry("mux", "FAIL", "segment concatenation failed")
+        now_phase(record_path, {"name": "assembly",
+                                "seconds": round(
+                                    time.perf_counter() - t0, 3),
+                                "outcome": "FAIL"})
+        return entries
+    dest = out / "final.mp4"
+    clear_stale(dest)
+    r = run(mux_command(silent, audio_master, dest))
+    silent.unlink()
+    if r.returncode != 0 or not dest.exists():
+        print(r.stderr[-1500:] if r.stderr else "")
+        entry("mux", "FAIL", "audio master mux failed")
+        now_phase(record_path, {"name": "assembly",
+                                "seconds": round(
+                                    time.perf_counter() - t0, 3),
+                                "outcome": "FAIL"})
+        return entries
+    want = audio_streamhash(audio_master)
+    got = audio_streamhash(dest)
+    if want is None or got is None:
+        entry("master-identity", "FAIL",
+              "audio streamhash unmeasurable on the master or "
+              "the final file")
+    elif got != want:
+        entry("master-identity", "FAIL",
+              f"the final file's audio streamhash {got[:12]}… "
+              f"!= the audio master's {want[:12]}… — the "
+              f"master was re-encoded or replaced in the join")
+    else:
+        entry("master-identity", "PASS",
+              "the final file's audio packets are the audio "
+              "master's, bit for bit (stream copy proven)")
+    total_frames = sum(s["frames"] for s in segments)
+    vhashes = packet_hashes(dest)
+    if vhashes is None or len(vhashes) != total_frames:
+        entry("container", "FAIL",
+              f"final video packet count "
+              f"{None if vhashes is None else len(vhashes)} != "
+              f"{total_frames} planned frames")
+    else:
+        entry("container", "PASS",
+              f"final container carries {total_frames} video "
+              f"packets over {len(segments)} segments")
+    now_phase(record_path, {"name": "assembly", "outer": True,
+                            "seconds": round(
+                                time.perf_counter() - t0, 3),
+                            "outcome": "FAIL" if any(
+                                e["outcome"] == "FAIL"
+                                for e in entries) else "PASS"})
+    print(f"assembly: final film -> {dest}")
+    return entries
+
+
 def plan_chunks(segments, chunk_frames):
     plan = []
     for seg in segments:
@@ -329,6 +976,7 @@ def chunk_name(seg_id, start, end):
 
 
 def main() -> int:
+    wall_start = time.perf_counter()
     ap = argparse.ArgumentParser()
     ap.add_argument("--project", required=True, help="host Remotion project dir")
     ap.add_argument("--out", required=True, help="output dir (chunks/, joined segments)")
@@ -357,6 +1005,12 @@ def main() -> int:
     ap.add_argument("--check-render", help="check_render.py to "
                     "invoke at the gates (default: the vendored "
                     "one beside this tool)")
+    ap.add_argument("--audio-master", help="audio master file: "
+                    "after the segment join, assemble the final "
+                    "film (the joined segments in data order + "
+                    "this master) by stream copy into "
+                    "out/final.mp4 and prove the master's "
+                    "identity in it (v2.11, W1)")
     ap.add_argument("--plan-frames", type=int, help="for final_gates on a single joined file")
     ap.add_argument("--plan", action="store_true", help="print the chunk plan JSON and exit")
     ap.add_argument("--chunk", help="SEG:START-END — render only this frame range")
@@ -426,6 +1080,11 @@ def main() -> int:
                 "self-hash — the record was altered after the "
                 "preflight wrote it; re-run tools/"
                 "still_preflight.py and render again")
+    if args.audio_master and (args.chunk or args.plan):
+        raise SystemExit(
+            "--audio-master assembles the final film after the "
+            "segment join; it does not apply to --chunk or "
+            "--plan modes")
     fps = data.get("fps", 30)
     plan = plan_chunks(segments, args.chunk_frames)
     if args.plan:
@@ -460,7 +1119,8 @@ def main() -> int:
         if r.returncode != 0:
             print(r.stdout[-2000:], r.stderr[-2000:])
             raise SystemExit("remotion bundle failed")
-        now_phase(record_path, {"name": "bundle", "seconds": secs})
+        now_phase(record_path, {"name": "bundle", "seconds": secs,
+                                "outer": True})
         print(f"bundle: {secs}s -> {bundle_dir}")
         return str(bundle_dir)
 
@@ -512,6 +1172,11 @@ def main() -> int:
             raise SystemExit(f"chunk {name}: dimensions {got_dims}, segment "
                              f"declares {want_dims[0]}x{want_dims[1]} "
                              f"— failing closed")
+        # v2.11, W1: the verified chunk emits its bound
+        # evidence record; the join consumes it instead of
+        # re-deriving this chunk's properties from the joined
+        # file.
+        write_chunk_evidence(dest, item, got_dims, fps, got)
         print(f"chunk {name}: {got} frames verified in {secs}s")
         return {"name": f"render:{name}", "seconds": secs,
                 "segment": item["segment"], "start": item["start"],
@@ -538,53 +1203,75 @@ def main() -> int:
         for phase in phases:
             now_phase(record_path, phase)
         now_phase(record_path, {"name": "render-wall", "seconds": wall,
-                                "chunks": len(phases)})
+                                "outer": True, "chunks": len(phases)})
         print(f"all chunks rendered: wall {wall}s")
 
-    # Join each segment's chunks by stream copy; verify frame counts.
+    # Join each segment's chunks by stream copy. v2.11, W1:
+    # the join first consumes every chunk's bound evidence
+    # record — a missing or mismatched record refuses the join
+    # before any segment is written — then proves the copy
+    # with the global proof set (verify_joined_segment). The
+    # old whole-segment decoded-frame probe is DELETED
+    # (CE-B11-1): what a chunk job proved about its chunk is
+    # never re-derived by decoding the joined file.
     joined = {}
+    proof_entries = []
     for seg in segments:
+        seg_wall_t0 = time.perf_counter()
         parts = [c for c in plan if c["segment"] == seg["id"]]
         files = [chunks_dir / chunk_name(c["segment"], c["start"], c["end"])
                  for c in parts]
         missing = [str(f) for f in files if not f.exists()]
         if missing:
             raise SystemExit(f"missing chunk files for {seg['id']}: {missing}")
+        evidence = []
+        for item, f in zip(parts, files):
+            loaded, refusal = load_chunk_evidence(f, item)
+            if refusal is not None:
+                raise SystemExit(refusal)
+            evidence.append(loaded)
         dest = out / f"{seg['id']}.mp4"
         clear_stale(dest)
         t0 = time.perf_counter()
         if len(files) == 1:
             dest.write_bytes(files[0].read_bytes())
         else:
-            listfile = out / f".concat-{seg['id']}.txt"
-            # K2a (W-14): ffmpeg reads the list's bytes as-is;
-            # write them exactly, on every OS.
-            listfile.write_bytes(
-                "".join(f"file '{f}'\n" for f in files).encode("utf-8"))
-            r = run(["ffmpeg", "-y", "-f", "concat", "-safe", "0",
-                     "-i", str(listfile), "-c", "copy", str(dest)])
-            listfile.unlink()
+            r = stream_copy_concat(files, dest,
+                                   out / f".concat-{seg['id']}.txt")
             if r.returncode != 0:
                 print(r.stderr[-2000:])
                 raise SystemExit(f"ffmpeg concat failed for {seg['id']}")
+        proof_t0 = time.perf_counter()
+        entries = verify_joined_segment(seg, parts, files, evidence,
+                                        dest, fps)
+        proof_entries.extend(entries)
+        for e in entries:
+            if e["outcome"] == "FAIL":
+                print(f"join proof FAIL {e['check_id']}: {e['detail']}")
         secs = round(time.perf_counter() - t0, 3)
-        got = probe_frames(dest)
-        if got is None:
-            raise SystemExit(
-                f"{seg['id']}: frame-count probe failed on the joined "
-                f"file {dest} — failing closed")
-        if got != seg["frames"]:
-            raise SystemExit(f"{seg['id']}: joined file has {got} frames, "
-                             f"plan says {seg['frames']}")
-        got_dims = probe_dims(dest)
-        if got_dims != (seg["w"], seg["h"]):
-            raise SystemExit(f"{seg['id']}: joined file dimensions {got_dims}, "
-                             f"segment declares {seg['w']}x{seg['h']} "
-                             f"— failing closed (root-fix build)")
-        now_phase(record_path, {"name": f"join:{seg['id']}", "seconds": secs,
-                                "frames": got})
+        now_phase(record_path, {"name": f"join:{seg['id']}",
+                                "seconds": secs,
+                                "frames": seg["frames"]})
+        now_phase(record_path, {
+            "name": f"join-proof:{seg['id']}",
+            "seconds": round(time.perf_counter() - proof_t0, 3),
+            "checks": len(entries)})
         joined[seg["id"]] = dest
-        print(f"join {seg['id']}: {got} frames verified, {secs}s -> {dest}")
+        print(f"join {seg['id']}: {seg['frames']} frames, proofs "
+              f"recorded, {secs}s -> {dest}")
+        # The attribution sum counts phase SECONDS; the join
+        # phases above nest (join:X contains join-proof:X) and
+        # now_phase() itself costs real time on a long record
+        # (it re-reads and re-writes the whole record per
+        # phase), so the record also carries this segment's
+        # OUTER span — measured once, never nested, and free
+        # of the record writes (the span ends before its own
+        # write). The attribution uses outer spans only
+        # (PM-B11-4).
+        seg_span = round(time.perf_counter() - seg_wall_t0, 3)
+        now_phase(record_path, {"name": f"join-span:{seg['id']}",
+                                "seconds": seg_span,
+                                "outer": True})
 
     segfile = out / "segments.json"
     seg_entries = []
@@ -604,6 +1291,27 @@ def main() -> int:
     # they do not gate their existence (join decoupling, shora
     # synthesis decision 2).
     fails = 0
+
+    # --- join proofs (v2.11, W1) ------------------------------
+    # The evidence consumption and the global proof set ran
+    # inside the join loop above; their outcomes join the
+    # record here, beside the other gate sections, and a FAIL
+    # blocks the invocation exactly like a blocking gate.
+    record_gate_outcomes(record_path, proof_entries)
+    fails += sum(1 for e in proof_entries
+                 if e["outcome"] == "FAIL")
+
+    # --- final assembly from the audio master (v2.11, W1) ---
+    if args.audio_master:
+        master = Path(args.audio_master).expanduser()
+        if not master.exists():
+            raise SystemExit(f"--audio-master {master} does not "
+                             f"exist")
+        asm_entries = assemble_final(out, segments, joined,
+                                     master, record_path)
+        record_gate_outcomes(record_path, asm_entries)
+        fails += sum(1 for e in asm_entries
+                     if e["outcome"] == "FAIL")
 
     # --- determinism spot-check, as part of the join (R4-C) ----
     det_entries = []
@@ -672,7 +1380,7 @@ def main() -> int:
                     det_outcome = "ERROR"
                 now_phase(record_path, {
                     "name": "gates:determinism_check",
-                    "seconds": secs, "exit": det_rc,
+                    "seconds": secs, "exit": det_rc, "outer": True,
                     "outcome": det_outcome})
                 det_entries.append({
                     "gate": "determinism_check",
@@ -805,7 +1513,7 @@ def main() -> int:
                 outcomes_unreadable = str(exc)
         secs = round(time.perf_counter() - t0, 3)
         now_phase(record_path, {"name": "gates:check_render",
-                                "seconds": secs,
+                                "seconds": secs, "outer": True,
                                 "exit": r.returncode})
         print(r.stdout[-1500:])
         if r.returncode != 0:
@@ -866,7 +1574,7 @@ def main() -> int:
                  "--plan-frames", str(args.plan_frames)])
         secs = round(time.perf_counter() - t0, 3)
         now_phase(record_path, {"name": "gates:final_gates", "seconds": secs,
-                                "exit": r.returncode})
+                                "outer": True, "exit": r.returncode})
         print(r.stdout[-1500:])
         if r.returncode != 0:
             print(r.stderr[-1500:])
@@ -879,6 +1587,35 @@ def main() -> int:
         report_outcomes(fg_entries)
         record_gate_outcomes(record_path, fg_entries)
         print(f"final_gates: exit {r.returncode}, {secs}s")
+    # --- invocation attribution (v2.11, W1) -------------------
+    # The record states the invocation's wall and how much of
+    # it the phases cover. The E10 join spent ~46% of its wall
+    # inside calls no phase timed (the joined-segment probes
+    # ran outside their phase's seconds); the remainder is a
+    # named field now, never a silent gap. The sum counts
+    # only OUTER spans (phases marked "outer", plus flat
+    # phases): nested phases (join:X contains join-proof:X;
+    # render-wall contains the render:* phases) are detail,
+    # never summed — summing them double-counts (PM-B11-4,
+    # caught by the E10 replay's first attribution: -71%).
+    if record_path is not None:
+        wall = round(time.perf_counter() - wall_start, 3)
+        now_phase(record_path, {"name": "join-wall",
+                                "seconds": wall, "outer": True})
+        record = json.loads(record_path.read_text())
+        attributed = round(sum(
+            p.get("seconds", 0) for p in record.get("phases", [])
+            if p.get("name") != "join-wall" and p.get("outer")),
+            3)
+        record["attribution"] = {
+            "wall_seconds": wall,
+            "attributed_seconds": attributed,
+            "unattributed_seconds": round(wall - attributed, 3),
+            "unattributed_fraction": round(
+                (wall - attributed) / wall, 4) if wall else 0.0,
+        }
+        record_path.write_bytes(
+            (json.dumps(record, indent=1) + "\n").encode("utf-8"))
     return 1 if fails else 0
 
 

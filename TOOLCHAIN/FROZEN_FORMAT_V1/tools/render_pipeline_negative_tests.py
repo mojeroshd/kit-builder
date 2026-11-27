@@ -21,7 +21,10 @@ These tests pin the fail-closed behaviour of both:
     (the pre-fix driver probed the stale file and certified it)
   driver, garbage render output          -> exit 1, controlled FAIL
   driver, corrupt chunk in --join-only   -> exit 1, controlled FAIL
-    (the pre-fix join crashed with a ValueError traceback on int(''))
+    (the pre-fix join crashed with a ValueError traceback on int('');
+    v2.11, W1: the refusal now surfaces at chunk-evidence
+    verification — the join consumes the chunk jobs' bound
+    evidence records and refuses chunks that carry none)
   packager, segment without w/h          -> exit 1, declares no w/h
   packager, index.tsx silent ?? 960      -> exit 1, silent default
   driver, segment without w/h            -> exit 1, declares no w/h
@@ -364,10 +367,15 @@ def main() -> int:
         r = run([str(DRIVER), "--project", str(project), "--out",
                  str(outdir), "--join-only"])
         expect("driver turns a corrupt chunk at the join into a "
-               "controlled FAIL",
+               "controlled FAIL (v2.11, W1 / CE-B11-3: the "
+               "refusal now surfaces at chunk-evidence "
+               "verification — a chunk carrying no bound "
+               "evidence record is refused before any probe "
+               "runs; the controlled-failure property is "
+               "unchanged)",
                r.returncode != 0 and "Traceback" not in (r.stdout + r.stderr)
-               and "probe failed" in (r.stdout + r.stderr)
-               and "failing closed" in (r.stdout + r.stderr),
+               and "evidence" in (r.stdout + r.stderr)
+               and "refuses" in (r.stdout + r.stderr),
                r.stdout + r.stderr)
 
         # ---- packager: preflight full hash set (R4-B / R5-#26) --------
@@ -453,8 +461,24 @@ def main() -> int:
             project = make_project(td / f"join-{name}", frames=10)
             outdir = td / f"out-join-{name}"
             (outdir / "chunks").mkdir(parents=True)
-            (outdir / "chunks" / "SegA-000000-000009.mp4") \
-                .write_bytes(fresh.read_bytes())
+            # v2.11, W1 (CE-B11-3): the join consumes bound
+            # chunk evidence, so the fixture chunk is produced
+            # by the driver's own --chunk mode (rendered via the
+            # fake remotion; the chunk job writes the evidence
+            # record beside the chunk), not planted as bare
+            # bytes — bare bytes are what the join now refuses.
+            chunk_file = outdir / "chunks" / "SegA-000000-000009.mp4"
+            r_chunk = run([str(DRIVER), "--project", str(project),
+                           "--out", str(outdir), "--chunk",
+                           "SegA:0-9", "--chunk-out",
+                           str(chunk_file)],
+                          env={**os.environ,
+                               "FAKE_REMOTION_MODE": "fresh",
+                               "FAKE_FRESH_MP4": str(fresh)})
+            if r_chunk.returncode != 0:
+                raise RuntimeError(
+                    "fixture chunk production failed: "
+                    + r_chunk.stdout + r_chunk.stderr)
             shotlist = td / f"join-{name}-shotlist.json"
             shotlist.write_text(json.dumps({"shots": []}))
             manifest = td / f"join-{name}-manifest.json"
@@ -614,8 +638,20 @@ def main() -> int:
             project = make_project(td / f"det-{name}", frames=10)
             outdir = td / f"out-det-{name}"
             (outdir / "chunks").mkdir(parents=True)
-            (outdir / "chunks" / "SegA-000000-000009.mp4") \
-                .write_bytes(fresh.read_bytes())
+            # v2.11, W1 (CE-B11-3): chunk produced by the
+            # driver's own --chunk mode, as in join_run above.
+            chunk_file = outdir / "chunks" / "SegA-000000-000009.mp4"
+            r_chunk = run([str(DRIVER), "--project", str(project),
+                           "--out", str(outdir), "--chunk",
+                           "SegA:0-9", "--chunk-out",
+                           str(chunk_file)],
+                          env={**os.environ,
+                               "FAKE_REMOTION_MODE": "fresh",
+                               "FAKE_FRESH_MP4": str(fresh)})
+            if r_chunk.returncode != 0:
+                raise RuntimeError(
+                    "fixture chunk production failed: "
+                    + r_chunk.stdout + r_chunk.stderr)
             shotlist = td / f"det-{name}-shotlist.json"
             shotlist.write_text(json.dumps({"shots": []}))
             manifest = td / f"det-{name}-manifest.json"

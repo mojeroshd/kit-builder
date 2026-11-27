@@ -153,6 +153,8 @@ jobs:
           name: chunk-${{ matrix.segment }}-${{ matrix.start }}-${{ matrix.end }}
           path: |
             out/${{ env.PADDED }}.mp4
+            out/${{ env.PADDED }}.mp4.evidence.json
+            out/${{ env.PADDED }}.mp4.pkthashes
             out/timing.json
           retention-days: 7
 
@@ -218,6 +220,7 @@ jobs:
           mkdir -p out/chunks
           for d in artifacts/chunk-*; do
             cp "$d"/*.mp4 out/chunks/
+            cp "$d"/*.mp4.evidence.json "$d"/*.mp4.pkthashes out/chunks/
             cp "$d/timing.json" "out/timing-$(basename "$d").json"
           done
           GATEARGS=""
