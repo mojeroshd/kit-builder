@@ -941,3 +941,17 @@ ACCEPTED. Batch 7 (H + 31, with C in parallel) is next;
 its exit re-runs Batch 5's E-2 registration coverage test,
 and Batch 8's exit re-runs this batch's DocPage-band
 fixture (B-07) after I replaces the band representation.
+
+## Addendum (coordinator, 2026-11-26, at Batch 8 acceptance)
+
+PM-B8-4 closed: this batch wired the face layer's call
+into still_preflight main() but never loaded the
+--face-adjudications record (face_rows /
+face_adjudications_sha undefined in main()); every CLI
+run died at the face layer and the frozen preflight /
+asset_mix / window_gates suites were red from this
+batch until the coordinator fix a6a556f (Batch 8
+acceptance). The layer itself (run_face_layer) was and
+is correct — the fixtures drive it directly, which is
+why the gap survived this batch's green runs. Full
+record: batch-08.md §8.

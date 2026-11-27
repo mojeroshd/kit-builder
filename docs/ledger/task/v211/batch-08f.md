@@ -307,3 +307,53 @@ derivation / ingest / scene-build code (Class I's
 parallel half), narration_assembly, still_preflight,
 check_render, the face gate, any Batch 9 file. No push;
 no GitHub Actions dispatched.
+
+## 8. Coordinator two-stage review — ACCEPTED PROVISIONALLY (2026-11-26)
+
+**Stage 1 — spec compliance (brief v3 row 9; ERRATA-1
+E-1).** Item 23: the boundary exemption is DELETED —
+the −0.1 s grace and the cue-end reference are gone;
+the leftover scan runs to the shot end. Item 25: cue
+authority is replaced by per-shot cross-validation
+against the sealed alignment over the whole shot; the
+independence fixture (cue + atoms corrupted together,
+sealed alignment intact) FAILS, and stale-EARLY and
+stale-LATE both FAIL. Item 26: the carry flush is
+UNCONDITIONAL (the 6.0–6.49 atom against shot_end 6.0
+is decided as a problem, not dropped). Seal binding:
+voice entries bind checks.narration_alignment =
+{artifact, sha256}, verified through the ONE alignment
+module; ALIGNMENT_FROM = '2026-11-26', fail-closed;
+E8–E10 not retro-failed. Fixtures present verbatim in
+shape; the RED run was unconditional (20 tests, 7
+failures + 7 errors — exactly the defect fixtures and
+the unbuilt binding). Changed expectations registered:
+CE-8F-1, CE-8F-2, nothing else moved. Scope held:
+still_preflight untouched; its sealed-alignment wiring
+is named in §5 as the E11 pipeline follow-up, not
+built here.
+
+**Stage 2 — quality.** §3's corpus completion is the
+honest hard part and it is done right: the naive
+deletion charged 14 boundary forms on the sealed E10
+corpus; midpoint ownership plus cross-shot accounting
+charges only the true defects, and the accounting
+fixtures pin all four directions (consumption rescue,
+carriage rescue, the item-23 tail NOT rescued, partial
+rescue keeps the unrescued form). Batch 5's A-5 keeps
+its original assertion and is met by the completion,
+not by re-shaping. The one vacuous-pre-fix fixture
+(the registry wiring guard) is declared as such in
+§4 — that candour is the standard.
+
+**Coordinator verification (my own runs, merged tree
+46bfb35).** Batch 8F suite 24/24 OK via the single
+invocation `python3 scripts/test_v211_batch8f.py` —
+the E-1 re-run contract. episode_state 153/153 OK;
+trust model 31/31; batch6 34/34 (py3.13); batch7
+16/16; batch7c 18/18.
+
+**Verdict: ACCEPTED PROVISIONALLY.** Final acceptance
+lands at Batch 9's exit, when this suite re-runs
+against the final (Class J) cue builders per
+ERRATA-1 E-1 — the closing condition named in §5.

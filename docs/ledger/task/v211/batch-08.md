@@ -708,3 +708,76 @@ coordinator / pre-merge replay (Class B/F surface).
 lessons, append-ready; append_lesson.py NOT run —
 the coordinator appends after convergence, per the
 round's standing arrangement).
+
+## 8. Coordinator two-stage review — ACCEPTED (2026-11-26)
+
+**Stage 1 — spec compliance (brief v3 row 12, verbatim).**
+Passage-only naming (`props.passage = {lines}`); the
+authorable `props.band`/`props.bandWindow` and the
+band-from-`text_block` path are DELETED in layout,
+validator and templates — the paint now reads the
+manifest element, so paint and record are the same by
+construction. `derive_band()` sits in
+`measure_text_block.py` on G's shared ink routine;
+`measure()` is unmodified and its golden records are
+byte-identical before/after. Per-line bands = segment
+ink + fixed margin (0.5 × pitch), capped at neighbour
+midpoints against all nearby ink; unconstructable →
+BandIncomplete → INCOMPLETE. Camera and timing derive
+from the bands; band-boundary contact sheets land in
+the stills pack with recorded hashes. Fixtures I-1…I-9
+all present; the RED run was recorded unconditionally
+against 1bd6bac; CE-B8-1…CE-B8-8 pre-registered
+(CE-B8-8 added at close, with its raster evidence
+attached). Exit check: Batch 6's B-07 re-runs green
+UNCHANGED. Nothing beyond the row was built (no OCR,
+no new presentation path). One design-to-build delta,
+recorded in §6: BAND_MIN_MARGIN_PX is 2 as built (the
+pixel oracle's own tolerance), not the 3 of the §3.2
+draft — the minimum margin is the checker's resolution;
+accepted.
+
+**Stage 2 — quality.** The post-mortems are root-cause
+level: PM-B8-1 (gutter-hood is a page property, not a
+row property), PM-B8-3 (the builder caught its own
+fixture testing the wrong oracle axis and corrected
+it), PM-B8-7 (the LAB S7 re-crop is the authoring act
+the layout error itself names — verified solo at 1080p
+before the full re-run; the rule was not relaxed).
+The §7 sweep reconciliation accounts for every mover
+with a CE or a PM; no silent expectation drift.
+
+**Coordinator verification (my own runs).** Batch 8
+suite 18/18 OK on the I tree (b24822e) and again 18/18
+OK on the merged tree (46bfb35). Batch 6 suite 34/34
+OK under py3.13 + kitdeps313 on both trees (the B-07
+exit check). Merged-tree regression: batch8f 24/24,
+episode_state 153/153, trust model 31/31, batch7
+16/16, batch7c 18/18 — all OK, all mine.
+
+**PM-B8-4 — coordinator fix (commit a6a556f), CLOSED.**
+Verified at the merged tree: `still_preflight.py`
+main() passed `face_rows` to run_face_layer and bound
+`face_adjudications_sha` into the record, but neither
+name was ever assigned — Batch 6 wired the face-layer
+call into main() and never loaded the
+`--face-adjudications` record its own CLI already
+parsed. Every CLI run on this branch died at the face
+layer; the frozen preflight / asset_mix / window_gates
+negative suites were red at every HEAD since Batch 6.
+It escaped my Batch 6 acceptance because the batch6
+fixtures drive run_face_layer directly and I did not
+re-run the frozen preflight suites at that acceptance —
+my gap, recorded. The fix loads the record fail-closed
+(bare JSON list of rows; the file's sha256 bound into
+the record), mirroring the word-sync adjudications
+pattern beside it. Proof, my own runs under py3.13 +
+kitdeps313: preflight, asset_mix and window_gates
+negative suites flip red → PASS; under py3.12 the GOOD
+case now reaches the honest detector_unavailable
+INCOMPLETE (exit 3) instead of crashing. A pointer
+addendum is appended to batch-06.md.
+
+**Verdict: Batch 8 (Class I) ACCEPTED.** The Class F
+half's review is in batch-08f.md §8 (accepted
+provisionally, per ERRATA-1 E-1).
