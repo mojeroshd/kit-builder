@@ -983,3 +983,77 @@ above.
    class is policed by the §3.3 re-arm: any
    change to render_chunks.py's bytes resets
    the clean-compare schedule.
+
+## 9. Coordinator two-stage review — ACCEPTED (2026-11-27)
+
+Stage 1 — spec compliance (brief rows 20/21, §2 Batch 12,
+ERRATA E-5). W2 is built as specified: the build graph is
+enumerated into six categories with the full {path: sha256}
+maps recorded in the run record's `build_graph` block (the
+enumeration is auditable data, not commentary); chunk evidence
+gains `inputs_sha256` + `input_hash` under its self-hash with
+the format string unchanged (CE-B12-1), so pre-W2 records stay
+join-valid and never cache-valid; the carry check recomputes
+the current input hash from the files, so stale evidence is
+caught by construction (B12-6, all three plants); the bundle
+is lazy; `--plan` carries the hash; no workflow file was
+touched, with the reason recorded (CE-B12-4). The
+clean-vs-incremental comparison runs the brief's trimmed
+schedule with one amendment recorded in §3.3 before the batch
+closed — a mismatch does not advance the schedule, so a cache
+bug cannot age out — and compares DECODED frames (the Batch
+11 re-homing lesson applied); the planted 1-frame defect is
+caught at exactly `first_diff_frame == 10`. W3-lite is the
+synchronous runner on the reuse ladder (check_runner
+vocabulary imported, quota_guard consumed as-is, the _seal
+pattern imported not copied): the artifact hash is re-checked
+after every step and a moved hash discards the step's result
+with the job BLOCKED; timeouts are a registration invariant
+and kill the whole process group (the heartbeat grandchild is
+proven dead); quota settles reserve→commit on committed PASS
+with measured actuals and releases otherwise; an unguarded
+estimate is refused at registration with no record written.
+Records are W4 `tal-run-record` v1 — Batch 13's roll-up input,
+as designed. ERRATA E-5 is CLOSED: `chart.mjs`, two hops from
+the chunk, fires invalidation with category isolation proven
+and the file named in the enumeration. Discipline: RED
+recorded first (18 failures, right reasons, control PASS),
+CEs pre-registered, fixtures end-to-end through the real
+CLIs, lessons pending and not appended.
+
+Stage 2 — quality. PM-B12-1 is the batch's blemish, handled
+the right way: the baseline sweep raced the build on one
+tree, and the composite baseline's validity rests on a claim
+the coordinator verified directly — `git diff e6b71d2..
+f047c57` touches only batch-11.md — plus 20 directly measured
+pristine lines; the lesson (sweep to completion before the
+first edit, or sweep a pristine checkout) is recorded in the
+pending lessons. PM-B12-2 (a service restart killed the post
+sweep; resumed by a harness mirror over the remaining runs)
+is documented the same way. The two rc flips are adjudicated
+from primary evidence and both confirmed independently by the
+coordinator: batch2 was green in the coordinator's own Batch
+11 acceptance run (its Batch 11 sweep red was the unsynced
+Studio checkout's render.yml, an environment artefact), and
+text_scan passes on the coordinator's own run now (its OCR
+dependency executes; tesseract is present). Judgment calls
+accepted: the driver's own code is deliberately not a chunk
+input, policed instead by the clean-compare re-arm on any
+byte change to render_chunks.py (§3.1, residual 5); the
+system ffmpeg is excluded from the encoder category (it only
+copies/probes, and Batch 11's proofs verify the copy);
+per-shot asset attribution is deferred as a brief-level call
+(residual 2). Residuals are named and correctly homed
+(Actions-route cache-less by construction; `--clean-compare`
+Gate-5 adoption and the production dispatch registry are E11
+first-use follow-ups).
+
+Coordinator verification (own runs on 7a2d3d4): batch12 suite
+ALL PASS (19/19); batch11 suite ALL PASS; test_episode_state
+OK; render_pipeline_negative_tests PASS;
+text_scan_negative_tests PASS.
+
+The scratch RED/build worktrees under
+runtime/v211-batch12-work/ are removed at this acceptance
+(receipts and harness files stay on disk). Batch 12 is
+ACCEPTED.
