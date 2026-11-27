@@ -1598,3 +1598,93 @@ its population).
   only) is a stated design rule (§1.3/§3.4),
   not a gap: the population grows as real
   episode runs produce records.
+
+## 9. Coordinator two-stage review — ACCEPTED (2026-11-27)
+
+Stage 1 — spec compliance. Everything the frozen
+brief assigns to Batch 13 is present and proven:
+W4 (run_rollup.py: Batch 0 §6.1 validation, E-6
+contradiction detection, E-6 metric definitions;
+the round-end run over this batch's own real
+records, yield 0.750 / escape rate 0.250, §7.7);
+W5 (the one deliverable spec in its two bindings —
+docs/DELIVERABLE-SPEC.md + src/deliverable-
+spec.json; 27 keys out of limits.json; shadow
+defaults deleted; fail-closed loading); W6
+(docs/CONTROL-PLAN.md, 43 rows as-built + the
+gate→row mapping, B13-10-verified); the encode
+pin in the render argv with the chunk contract
+extended to the bt709 trio (CE-B13-2) and the
+real-render pin proof PASS (§7.5); the PM-B9-3
+decoupling of the five suites with the fresh
+sibling-less copy proof PASS, paired identical
+(§7.6); and the four OQ-11 debts discharged
+(§7.4). RED was recorded unconditionally
+(11 PASS / 45 FAIL at pristine bc28145, the set
+discriminating); every retry is preceded by its
+post-mortem (PM-B13-1, -3, -4, -5) and the first
+builder's silent stop is recorded as PM-B13-2
+with the state recovered from disk. The
+continuation's final report corrected its own
+mid-run "ALL PASS" claim before the coordinator
+relied on it — the recorded sequence (run 2 =
+63/68, run 3 = 68/68) is the true one.
+
+Stage 2 — quality. The one implementation defect
+of the batch, PM-B13-4 (determinism_check's spec
+migration declared but not wired — the tool
+crashed on every invocation), was caught by the
+batch's own nets (the post sweep + the standing
+end-to-end CLI rule), fixed minimally in the
+house pattern, and closed with a sibling audit
+of all nine migrated consumers; no verdict was
+ever wrong (the unwired values coincided with
+the spec's). Every other mover is fixture- or
+harness-side under a pre-registered CE remedy
+(PM-B13-3's setparams family, PM-B13-5's
+old-home readers) — the gates refused
+non-conforming inputs in each case, which is
+the must-refuse direction exercising itself.
+Amendment 2 (safe margins reclassified as shared
+construction geometry) is accepted: the consumer
+map proves layout computes from them, and the
+no-second-copy rule still binds — the stale
+shadow defaults were deleted and the reads are
+hard. §2's "61 suite lines" prose undercount is
+corrected in §7.2 (the files hold 69; the red
+signature was exact). The (c)(2) discharge is
+accepted exactly as stated — 78/87 within
+±0.5 s on raw stamps, the pass resting on the
+instrument calibration and the ASR-free
+cross-correlation, never on a claim that was
+not measured. Residuals R-B13-1 (join container
+conformance — forward work, correctly analysed
+as not-a-flag-flip) and R-B13-2 (stem-length
+guard) are named and correctly homed with the
+E11 first-use adoptions.
+
+Coordinator verification (own runs on 8628e9b):
+batch13 suite BATCH13 FIXTURES PASS (rc=0);
+test_episode_state OK; batch11 suite ALL PASS;
+batch12 suite ALL PASS. The machine spec was
+read directly: loudness −15.5..−14.5 LUFS with
+true peak −1.0 dBTP, A/V parity 0.050 s, music
+−13.83 ± 1.0 dB, the media contract (h264 /
+High / level 40 / yuv420p / 1080p30 / bt709
+trio / 8,000 kbps floor / AAC-LC 48 kHz mono
+≥192 / faststart / no edit list), the flash
+group and the two-layer caption bounds are
+exactly the ratified OQ-9/OQ-10/OQ-11 values.
+lessons-pending-batch13.json carries 5 entries
+under the standing deferral (append after
+branch convergence).
+
+Batch 13 is ACCEPTED. The v2.11 build is
+complete — Batches 0–13 all accepted. Remaining
+before the merge: the pre-merge replay of the
+E1–E10 corpus from a fresh sibling-less
+checkout (this batch's decoupling is what
+makes the full sweep runnable there), the
+bounded red-team pass (one full + one targeted
+re-check), and the lessons append via the
+rebind path after convergence.
