@@ -379,3 +379,10 @@ Both suites pass unchanged against the final cue
 builders. **E-1 is CLOSED: Class F's acceptance is
 FINAL** (superseding §8's provisional verdict).
 Recorded in batch-09.md §7 as well.
+
+**Coordinator confirmation (2026-11-26):** I re-ran
+`python3 scripts/test_v211_batch8f.py` myself on the
+final tree (Batch 9 HEAD 40bad4a): 24 tests, OK; and
+`test_v211_batch5.py`: 19 OK (skipped=1). Class F is
+accepted FINAL by the coordinator; §8's provisional
+verdict is superseded.

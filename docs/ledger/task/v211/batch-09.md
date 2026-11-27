@@ -779,3 +779,64 @@ FINAL.**
 ready; append_lesson.py NOT run — the coordinator
 appends after convergence, per the round's standing
 arrangement).
+
+## 9. Coordinator two-stage review — ACCEPTED (2026-11-26)
+
+**Stage 1 — spec compliance.** Row 13 (J): the
+builders have one library home (`episode_build.py`);
+boundaries derive from the first matched atom of the
+next sentence; the no-match fallback fails closed to
+INCOMPLETE — no midpoint, zero-width tile, or dragged
+boundary exists in the module; the guard computes
+over the full shotlist/pool documents (branch-local
+list deleted as a mechanism); Batch 0's probe is the
+committed J-1 fixture, verbatim. Row 14 (K1): one
+`write_csv()`/`csv_io.py`; the raw-import ban is
+AST-exact; the v1 static-analyzer build was NOT built
+(the brief's cut honored); the variable-indirection
+plant is caught by the output-bytes assertion, as
+specified. Row 15b (K2b): the 600-config sweep is a
+committed standing suite through the pixel oracle;
+missing inputs record INCOMPLETE (exit 3), never a
+green skip; `classify_skip` blocks any non-register
+skip. Adoptions are claimed exactly as far as they
+reach: pool_src consumed on the generator path
+(AD-1), K2a Table A sites W-04..W-08 + W-21 adopted
+by construction in the promoted builders; W-22 is
+named NOT adopted, with its reason — not silently
+absorbed. E-1 executed at exit (§7, batch-08f.md §9).
+The J fixtures drive the shipped CLIs end-to-end
+(J-1 runs `scripts/make_cues.py`), satisfying the
+end-to-end acceptance rule adopted at Batch 8.
+
+**Stage 2 — quality (coordinator's own runs on
+40bad4a).** `test_v211_batch9.py` 35/35;
+`test_v211_batch8f.py` 24/24 OK;
+`test_v211_batch5.py` 19 OK (skipped=1, the standing
+skip); `test_fix3_packet_csv.py` 5 OK;
+`test_chart_sweep.py` PASS — 600 configs, 0 throws,
+0 clearance violations, 24 oracle cross-checks in
+agreement, planted D4 caught as exactly 1 violation.
+Baseline→post diff is exactly the two new suites;
+the six py3.12 standing-red lines reproduce.
+
+**Adjudication — PM-B9-3 (sibling-path couplings).**
+The five suites' `ROOT.parent` couplings are
+control-proven pre-existing at 3a73057 and honestly
+named; Batch 9's own suites carry none. K2b's
+fresh-import criterion binds the ROUND's release
+(the merge), not this batch's acceptance, so Batch 9
+stands accepted — and the fix is assigned as a named
+item in Batch 13's scope: an explicit corpus/deps
+root (env override, standing location as default) for
+batch1/batch5/batch6/batch7/fix3_crossfade, after
+which the pre-merge replay runs the FULL sweep from
+a fresh sibling-less checkout and the criterion is
+tested for the whole tree. The TimeBreakdown
+stacked-bar dust (§8) goes to the bounded red-team
+round as recorded (an H-2 constant question), not
+chased here.
+
+**Verdict: ACCEPTED.** Class F's acceptance is
+FINAL with E-1 closed (batch-08f.md §9 + the
+coordinator confirmation appended there).
