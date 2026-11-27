@@ -411,6 +411,65 @@ def _solo_patch(i):
     return f
 
 
+def _dither_stimuli(td):
+    """Hark's dither constructions: red<->black
+    checkerboards (12 px / 60 px cells) inverting
+    per phase, plus the full-field waveform, at
+    5 Hz (decisive rate) and 3 Hz (Hark's rate)."""
+    import numpy as np
+    W_, H_, N = 1920, 1080, 120
+
+    def encode(frame_fn, dest):
+        if dest.exists():
+            return dest
+        cmd = ["ffmpeg", "-y", "-v", "error", "-f",
+               "rawvideo", "-pix_fmt", "rgb24", "-s",
+               f"{W_}x{H_}", "-r", "30", "-i", "-",
+               "-c:v", "libx264", "-preset", "veryfast",
+               "-crf", "6", "-pix_fmt", "yuv420p",
+               str(dest)]
+        p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+        for i in range(N):
+            p.stdin.write(frame_fn(i).astype(np.uint8)
+                          .tobytes())
+        p.stdin.close()
+        assert p.wait() == 0, dest
+        return dest
+
+    yy, xx = np.mgrid[0:H_, 0:W_]
+    RED = np.array([255, 0, 0], dtype=np.float64)
+
+    def make(cell, half_period):
+        def fn(i):
+            f = np.zeros((H_, W_, 3))
+            if cell is None:
+                if (i // half_period) % 2 == 0:
+                    f[:] = RED
+                return f
+            pat = (((xx // cell) + (yy // cell)) % 2
+                   ).astype(bool)
+            on = pat if (i // half_period) % 2 == 0 \
+                else ~pat
+            f[on] = RED
+            return f
+        return fn
+
+    return {
+        "full5": encode(make(None, 3),
+                        td / "f-dfull5.mp4"),
+        "d60_5": encode(make(60, 3),
+                        td / "f-d60-5.mp4"),
+        "d12_5": encode(make(12, 3),
+                        td / "f-d12-5.mp4"),
+        "full3": encode(make(None, 5),
+                        td / "f-dfull3.mp4"),
+        "d60_3": encode(make(60, 5),
+                        td / "f-d60-3.mp4"),
+        "d12_3": encode(make(12, 5),
+                        td / "f-d12-3.mp4"),
+    }
+
+
 def section_f(td):
     fc = load_module("flash_check_b16",
                      TOOLS / "flash_check.py")
@@ -439,6 +498,41 @@ def section_f(td):
            ok(stim["patch20solo"]))
     expect("B16-F5v slow 2 s fade PASSes (the ramp "
            "leg does not eat fades)", ok(stim["fade"]))
+
+    # ---- Hark re-attack (addendum item 1): the
+    # counter-phase DITHER. A red<->black strobe,
+    # checkerboard-dithered at 12 px and 60 px
+    # blocks that invert each phase: every tile
+    # mean is invariant, and at the old 160x90
+    # averaging decode the 12 px variant decoded
+    # byte-identical across phases (transitions=0,
+    # PASS, while the full-field waveform was
+    # judged). The decode now SAMPLES at 960x540
+    # (nearest neighbour — no averaging anywhere
+    # in the chain), so both dithers must FAIL
+    # exactly like a strobe.
+    dstim = _dither_stimuli(td)
+    expect("B16-F8 full-field red strobe at 5 Hz "
+           "FAILs (dither control)",
+           not ok(dstim["full5"]))
+    expect("B16-F8a dither 60 px at 5 Hz FAILs",
+           not ok(dstim["d60_5"]))
+    expect("B16-F8b dither 12 px at 5 Hz FAILs "
+           "(the decode-resolution construction)",
+           not ok(dstim["d12_5"]))
+    expect("B16-F8c dither 12 px at Hark's 3 Hz "
+           "FAILs (it must not pass at any rate "
+           "where its pixels flash)",
+           not ok(dstim["d12_3"]))
+    expect("B16-F8d dither 60 px at Hark's 3 Hz "
+           "FAILs", not ok(dstim["d60_3"]))
+    expect("B16-F8e full-field at exactly 3 Hz "
+           "PASSes — the guideline's own boundary "
+           "(<= 3 flashes in any second is "
+           "permitted; the counter-phase dithers "
+           "fail above it because their edges pair "
+           "at every flip, the conservative "
+           "direction)", ok(dstim["full3"]))
 
     # The pinned exhibits (Batch 14's own stimuli,
     # verdicts AND counts pinned there): the decode

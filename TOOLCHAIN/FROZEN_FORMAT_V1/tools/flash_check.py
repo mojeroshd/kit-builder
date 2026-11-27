@@ -89,12 +89,25 @@ anywhere (a 30000/1001 file's 10-frame gap is
 333667 us and does NOT reach a 334000 us
 separation).
 
-ONE decoded-frame pass at 160x90 RGB serves both
-legs. Every verdict value comes from the
-deliverable spec's flash group — no literals
-here (the tile grid and the 1/3 qualification
-fraction are this checker's sampling geometry,
-like the 160x90 decode itself).
+ONE decoded-frame pass at 960x540 RGB serves
+both legs. THE DECODE SAMPLES, IT DOES NOT
+AVERAGE (Batch 16, Hark re-attack): the scale
+uses nearest-neighbour sampling at 960x540, so
+every decoded pixel is a verbatim source pixel.
+The pre-fix decode (160x90, bilinear) averaged
+~144 source pixels into each decoded one — a
+12 px checkerboard dither inverted per phase
+decoded BYTE-IDENTICAL across phases, and even
+the 60 px dither's pixels arrived pre-diluted
+below the area fraction: the averaging step the
+class forbids had survived inside the decode
+itself. At 960x540 sampled, a 12 px cell is 6
+verbatim pixels and swings at full amplitude.
+Every verdict value comes from the deliverable
+spec's flash group — no literals here (the tile
+grid and the 1/3 qualification fraction are
+this checker's sampling geometry, like the
+decode itself).
 
 Usage: python3 tools/flash_check.py <file.mp4>
        [--spec deliverable-spec.json]
@@ -107,10 +120,10 @@ from pathlib import Path
 
 import numpy as np
 
-W, H = 160, 90
+W, H = 960, 540
 FRAME_BYTES = W * H * 3
-# the region grid: 16x9 tiles of 10x10 decoded
-# pixels over the 160x90 decode.
+# the region grid: 16x9 tiles of 60x60 sampled
+# pixels over the 960x540 decode.
 GRID_C, GRID_R = 16, 9
 TILE_W, TILE_H = W // GRID_C, H // GRID_R
 LUMA_W = np.array([0.299, 0.587, 0.114])
@@ -275,8 +288,8 @@ def check_flash(path, fspec, fps=30.0):
     pts_us = _frame_pts_us(path)
 
     cmd = ["ffmpeg", "-v", "error", "-i", str(path),
-           "-vf", f"scale={W}:{H}", "-pix_fmt",
-           "rgb24", "-f", "rawvideo", "-"]
+           "-vf", f"scale={W}:{H}:flags=neighbor",
+           "-pix_fmt", "rgb24", "-f", "rawvideo", "-"]
     proc = subprocess.Popen(cmd,
                             stdout=subprocess.PIPE,
                             stderr=subprocess.PIPE)
