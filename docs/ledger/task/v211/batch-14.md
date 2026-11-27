@@ -1120,3 +1120,62 @@ to this section.)
   replay packet; a from-scratch production
   join at E11 will exercise the same path
   with current data.
+
+## 10. Coordinator acceptance (2026-11-27)
+
+Two-stage review of ccd8fdd, by the coordinator.
+
+**Stage 1 — spec compliance.** The diff is
+exactly the brief's surface: 13 files (the six
+tools, the spec JSON, DELIVERABLE-SPEC.md,
+CONTROL-PLAN.md, the batch-13 pointer line,
+this ledger, the new suite) — nothing outside
+scope. Every brief item A–F and all three §5A
+addenda are built, each with its RED receipt
+(fixtures-red-batch14.txt: 24 FAIL / 9 PASS,
+the passes all controls; red-probes-hark.txt
+for the addenda). The CE list was
+pre-registered (§4) and every CE outcome is
+recorded (§7.2). The three build
+post-mortems are recorded with root causes,
+including PM-B14-2 — a crashed first GREEN
+run initially misread as complete; the
+builder caught it from the receipt, not from
+a green count, which is the discipline the
+post-mortem exists to teach.
+
+**Stage 2 — quality (coordinator's own runs
+on ccd8fdd).** test_v211_batch14.py:
+BATCH14 FIXTURES PASS, rc=0.
+test_v211_batch13.py: BATCH13 FIXTURES PASS,
+rc=0. test_episode_state.py: OK, rc=0. The
+spec JSON was read directly: the captions
+group is gone, media.field_order is
+"progressive", the flash group carries
+exactly the ratified values (0.25 / 204 /
+25.5 / 3 / 334 / 0.8 / 1.0), and the file's
+SHA-256 (efa17942…) equals the hash the §7.3
+join record binds. DELIVERABLE-SPEC.md: the
+false re-measurement sentence is absent, the
+78/87 figure and the discharge chain are
+present, dark_mean_max 204 is named with the
+region rule and the §5A counting rule. The
+one judgment call — applying the unchanged
+flash values in the linearised space the
+adopted standard defines — is accepted as
+built: the fixture contract is unsatisfiable
+in gamma space (the dark-grey conforming
+pulse cannot both move Δ30 and not be a
+flash), the value 204 is untouched, and the
+single verdict that turns on the space
+(CE-B14-2) stays pinned by name for the
+re-check council to reverse. The H6 counting
+rule (the exemption belongs to an isolated
+flash) is the standard's own reading and is
+accepted.
+
+**Verdict: ACCEPTED.** Batch 15 (the Hark
+remainder, §5A's named list) follows on this
+commit; the merge still waits for Batch 15,
+the targeted re-check and the lessons
+append.
