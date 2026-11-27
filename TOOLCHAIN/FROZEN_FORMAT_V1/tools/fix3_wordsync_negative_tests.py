@@ -24,6 +24,17 @@ missed the exemption by 0.003 s. pair_shot now measures from
 shot["cue_end"] when the caller supplies it (audit() takes a
 cue_ends map; still_preflight and the CLI pass the cue sheet).
 
+v2.11 (Class F, items 23/25; adjudication §14): the boundary
+exemption D7 tuned is DELETED and the cue end's authority over
+the scan with it — the scan runs to the shot end
+unconditionally, and boundary shapes like LAB_007's article
+and the split cue's next-shot word are now FINDINGS for
+triage, not silent exemptions (a sub-atom tail near the cut
+rode the same exemption to a full pass: Hark F13). The four
+D7 exemption expectations below are re-shaped accordingly
+(CE-8F-2): the shapes, stamps and cue bindings are unchanged;
+what changed is the verdict the brief now requires.
+
 Run: python3 TOOLCHAIN/FROZEN_FORMAT_V1/tools/\
 fix3_wordsync_negative_tests.py
 """
@@ -157,7 +168,9 @@ check("D6 expand_variants('$702') carries the 'and' form",
       in wsa.expand_variants("$702"),
       str(wsa.expand_variants("$702")))
 
-# --- D7: the exemption reference is the cue end ----------------
+# --- D7/F: the exemption reference was the cue end (v2.10);
+# v2.11 Class F deleted the exemption — the scan runs to the
+# shot end and the shapes below are findings (CE-8F-2) --------
 # LAB_007's shape: shot end (frame-quantized) 22.9333, cue end
 # 22.92; the next sentence's article starts at 22.83 — 0.09 s
 # before the cue boundary, 0.1033 s before the shot end.
@@ -173,8 +186,10 @@ check("D7 without a cue end the LAB_007 shape still flags "
 lab_shot_cue = shot("silver fell", [1.0, 1.6], start=19.0,
                     end=22.9333, cue_end=22.92)
 _, problems, _ = wsa.pair_shot(lab_shot_cue, lab_atoms)
-check("D7 with the cue end the LAB_007 shape is exempt",
-      problems == [], str(problems))
+check("F (CE-8F-2) with the cue end the LAB_007 shape is a "
+      "finding — the exemption is deleted (v2.11, Class F)",
+      any("not shown on screen" in p for p in problems),
+      str(problems))
 # The split-cue shape (E9 back-test catch): E9_49/E9_50 share
 # cue E9_104, whose span ends at 552.161 — AFTER E9_49's own
 # end (548.2667). The next shot's first word ("The", of the
@@ -191,9 +206,10 @@ split_atoms = asr(("history", 543.37, 543.6),
 split_shot = shot("history puts", [0.0, 0.33], start=543.37,
                   end=548.2667, cue_end=552.161)
 _, problems, _ = wsa.pair_shot(split_shot, split_atoms)
-check("D7 split cue: the next shot's first words inside a "
-      "shared cue are not this shot's leftovers",
-      not any("not shown on screen" in p for p in problems),
+check("F (CE-8F-2) split cue: the next shot's first word "
+      "starting before the cut is a finding for triage, "
+      "not a silent exemption (v2.11, Class F)",
+      any("not shown on screen" in p for p in problems),
       str(problems))
 mid_atoms = asr(("history", 543.37, 543.6),
                 ("puts", 543.7, 544.0),
@@ -208,8 +224,11 @@ check("D7 split cue: a genuinely omitted mid-shot word "
 shotlist = {"shots": [dict(lab_shot, narration={"cue_ids": [7]})]}
 violations, _stats = wsa.audit(shotlist, lab_atoms, 0.05, 0.20,
                                cue_ends={7: 22.92})
-check("D7 audit(cue_ends=...) exempts via the shot's last cue",
-      violations == [], str(violations))
+check("F (CE-8F-2) audit(cue_ends=...) no longer exempts "
+      "via the shot's last cue — the scan runs to the shot "
+      "end (v2.11, Class F)",
+      any("not shown on screen" in v for v in violations),
+      str(violations))
 violations, _stats = wsa.audit(shotlist, lab_atoms, 0.05, 0.20)
 check("D7 audit() without cue ends keeps the strict reference",
       any("not shown on screen" in v for v in violations),
@@ -218,8 +237,10 @@ check("D7 audit() without cue ends keeps the strict reference",
 shotlist1 = {"shots": [dict(lab_shot, narration={"cue_id": 7})]}
 violations, _stats = wsa.audit(shotlist1, lab_atoms, 0.05, 0.20,
                                cue_ends={7: 22.92})
-check("D7 singular cue_id resolves the cue end too",
-      violations == [], str(violations))
+check("F (CE-8F-2) singular cue_id no longer exempts either "
+      "— cue authority over the scan is deleted",
+      any("not shown on screen" in v for v in violations),
+      str(violations))
 
 print()
 if FAILS:
