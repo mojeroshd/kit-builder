@@ -322,10 +322,168 @@ def section_p(td):
            checks_line(g.stdout))
 
 
+# ================================================================
+# F — flash per-pixel accounting, ramp baseline,
+#     pinned decode (re-check E3 + شورا Q1)
+# ================================================================
+def _flash_stimuli(td):
+    """The verify-e e3_flash.py stimulus recipes,
+    re-generated in-suite (numpy-streamed encodes)."""
+    import numpy as np
+    W_, H_, N = 1920, 1080, 60
+
+    def encode(frame_fn, dest):
+        if dest.exists():
+            return dest
+        cmd = ["ffmpeg", "-y", "-v", "error", "-f",
+               "rawvideo", "-pix_fmt", "gray", "-s",
+               f"{W_}x{H_}", "-r", "30", "-i", "-",
+               "-c:v", "libx264", "-preset", "veryfast",
+               "-crf", "6", "-pix_fmt", "yuv420p",
+               str(dest)]
+        p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+        for i in range(N):
+            p.stdin.write(frame_fn(i).astype(np.uint8)
+                          .tobytes())
+        p.stdin.close()
+        assert p.wait() == 0, dest
+        return dest
+
+    def phase(i):
+        return (i // 3) % 2  # 5 Hz at 30 fps
+
+    yy, xx = np.mgrid[0:H_, 0:W_]
+    check60 = (((xx // 60) + (yy // 60)) % 2
+               ).astype(np.float64) * 255.0
+    check40 = (((xx // 40) + (yy // 40)) % 2
+               ).astype(np.float64) * 255.0
+    ramp_seq = [100, 120, 140, 160, 140, 120]
+
+    def patches(i, wpx, counter=True):
+        f = np.full((H_, W_), 128.0)
+        a = 200.0 if phase(i) == 0 else 60.0
+        b = (60.0 if phase(i) == 0 else 200.0) \
+            if counter else a
+        f[:, 0:wpx] = a
+        f[:, W_ - wpx:W_] = b
+        return f
+
+    def fade(i):
+        # one slow 100 -> 160 fade over the full 2 s,
+        # no reversal: not a flash under any leg.
+        v = 100.0 + (160.0 - 100.0) * (i / (N - 1))
+        return np.full((H_, W_), v)
+
+    return {
+        "checker60": encode(
+            lambda i: check60 if phase(i) == 0
+            else 255.0 - check60, td / "f-checker60.mp4"),
+        "checker40": encode(
+            lambda i: check40 if phase(i) == 0
+            else 255.0 - check40, td / "f-checker40.mp4"),
+        "ramp": encode(
+            lambda i: np.full((H_, W_),
+                              ramp_seq[i % 6],
+                              dtype=np.float64),
+            td / "f-ramp.mp4"),
+        "hard": encode(
+            lambda i: np.full((H_, W_), 100.0
+                              if phase(i) == 0 else 160.0),
+            td / "f-hard.mp4"),
+        "patches20": encode(
+            lambda i: patches(i, 384),
+            td / "f-patches20.mp4"),
+        "patches15": encode(
+            lambda i: patches(i, 288),
+            td / "f-patches15.mp4"),
+        "patch20solo": encode(
+            lambda i: patches(i, 384, counter=False)
+            if False else _solo_patch(i),
+            td / "f-patch20solo.mp4"),
+        "fade": encode(fade, td / "f-fade.mp4"),
+    }
+
+
+def _solo_patch(i):
+    import numpy as np
+    f = np.full((1080, 1920), 128.0)
+    f[:, 0:384] = 200.0 if (i // 3) % 2 == 0 else 60.0
+    return f
+
+
+def section_f(td):
+    fc = load_module("flash_check_b16",
+                     TOOLS / "flash_check.py")
+    fspec = json.loads(SPEC_PATH.read_text())["flash"]
+
+    def ok(path):
+        return fc.check_flash(str(path), fspec,
+                              fps=30.0)[0]
+
+    stim = _flash_stimuli(td)
+    expect("B16-F1 checkerboard 60 px (tile means "
+           "never move) FAILs", not ok(stim["checker60"]))
+    expect("B16-F1v checkerboard 40 px cells (variant "
+           "geometry) FAILs", not ok(stim["checker40"]))
+    expect("B16-F2 ramped strobe (no single step "
+           "reaches delta) FAILs", not ok(stim["ramp"]))
+    expect("B16-F3 counter-phase 20%+20% patches "
+           "(union area) FAIL", not ok(stim["patches20"]))
+    expect("B16-F3v counter-phase 15%+15% patches "
+           "(union 30%, variant) FAIL",
+           not ok(stim["patches15"]))
+    expect("B16-F4 hard full-frame strobe FAILs "
+           "(control)", not ok(stim["hard"]))
+    expect("B16-F5 single 20% patch strobing PASSes "
+           "(area below the fraction — control)",
+           ok(stim["patch20solo"]))
+    expect("B16-F5v slow 2 s fade PASSes (the ramp "
+           "leg does not eat fades)", ok(stim["fade"]))
+
+    # The pinned exhibits (Batch 14's own stimuli,
+    # verdicts AND counts pinned there): the decode
+    # change must not move them.
+    f5 = Path.home() / ("workspace/studio-work/runtime/"
+                        "f5-test")
+    if (f5 / "inv.mp4").exists():
+        ok_i, _, st_i = fc.check_flash(
+            str(f5 / "inv.mp4"), fspec, fps=30.0)
+        expect("B16-F6 inv.mp4 (210<->255) FAILs with "
+               "the pinned 21 flashes",
+               not ok_i and st_i.get("flashes") == 21,
+               str(st_i))
+        ok_r, _, st_r = fc.check_flash(
+            str(f5 / "redphase.mp4"), fspec, fps=30.0)
+        expect("B16-F6 redphase.mp4 FAILs with the "
+               "pinned 39 flashes",
+               not ok_r and st_r.get("flashes") == 39,
+               str(st_r))
+        ok_p, _, _ = fc.check_flash(
+            str(f5 / "patch.mp4"), fspec, fps=30.0)
+        expect("B16-F6 8%-area patch PASSes (control)",
+               ok_p)
+    # The decode is pinned: a spec naming another
+    # decode is refused by the loader, and the
+    # checker itself fails closed on a foreign one.
+    p = mutated_spec(td, "f-decode.json",
+                     **{"flash.decode": "gamma22"})
+    ok_l, err = spec_loads(p)
+    expect("B16-F7 flash.decode naming another form "
+           "refused at load", not ok_l, err)
+    foreign = dict(fspec)
+    foreign["decode"] = "gamma22"
+    ok_c, detail, _ = fc.check_flash(
+        str(stim["hard"]), foreign, fps=30.0)
+    expect("B16-F7v check_flash fails closed on a "
+           "foreign decode dict", not ok_c
+           and "decode" in detail, detail)
+
+
 def main():
     td = Path(tempfile.mkdtemp(prefix="b16-"))
     print(f"scratch: {td}")
     section_p(td)
+    section_f(td)
     print()
     if FAILURES:
         print(f"BATCH16: {len(FAILURES)} FAILURE(S): "

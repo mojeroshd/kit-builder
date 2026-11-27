@@ -1,100 +1,100 @@
 #!/usr/bin/env python3
-"""FROZEN FORMAT v1 — the photosensitive-flash check
-(OQ11-RULING item 5; v2.11 Batch 13, W5; region form
-v2.11 Batch 14, red-team fix A).
+"""flash_check — Guideline-1 flash leg of the
+deliverable gate (v2.11 Batch 14 region form;
+Batch 16 per-pixel accounting).
 
-BT.1702-3 Guideline 1, adopted BY REFERENCE in the
-deliverable spec, operationalised as the ruling
-states — evaluated over REGIONS of the decoded
-frame (a 16x9 grid of 10x10-pixel tiles at the
-160x90 decode), never over the whole-frame mean:
+WHAT IT JUDGES (deliverable spec, flash group;
+owner decision record OQ-11 — Guideline 1 only):
 
-  * a GENERAL FLASH transition: a tile's mean
-    relative-luminance proxy changes by >= the
-    spec delta (10% of range) between consecutive
-    frames, with the tile's darker-state mean
-    below the spec ceiling (0.80 of range). The
-    proxy is the BT.601 luma Y' linearised,
-    L = (Y'/255)^2.2 x 255 — the space the adopted
-    guideline defines the flash in ("a change of
-    >= 10% of maximum luminance", "the darker
-    image below 0.80 relative luminance"); the
-    spec sheet records that the luma proxy
-    approximates relative luminance. A frame-level
-    transition fires when the pixels swinging
-    >= the delta in one direction inside the
-    qualifying tiles cover at least the spec
-    area fraction (1/4) of the frame — tiles
-    carry the region TESTS (darker state, ratio),
-    pixels carry the AREA, so the leg keeps its
-    pixel semantics (whole-tile coverage failed
-    a 20%-area strobe at 25% tile coverage,
-    PM-B14-3).
-  * a RED transition: a tile's red ratio
-    R/(R+G+B) — computed from the tile's channel
-    MEANS — crosses the spec line (0.8) between
-    frames AND the tile's mean red channel swings
-    by >= the delta in the crossing direction.
-    The swing is the material-emission guard: a
-    ratio can cross on a near-black denominator
-    (e.g. (10,1,1) <-> (10,2,2)) with no red light
-    emitted at all; such a flicker is not a
-    saturated-red flash under the guideline.
-    Frame-level coverage as the luma leg.
-  * a FLASH is a pair of opposing transitions in
-    one leg; flashes from both legs count together
-    (edges within two frame periods merge — one
-    excursion, one flash).
-  * a VIOLATION is more than the spec's max
-    flashes (3) within the spec window (1 s),
-    counting only NON-EXEMPT flashes: a flash is
-    exempt only when it stands >= the spec
-    separation (334 ms) from BOTH its predecessor
-    and its successor in the edge list (a missing
-    neighbour counts as infinitely far). The
-    Batch 13 run form — a run of max+1 flashes
-    with ALL consecutive gaps < the separation —
-    let dense bursts pass whenever a single gap
-    inside the window reached the separation
-    (triplets of one-frame flashes every 17
-    frames: 6 flashes in 0.77 s, PASS — Hark H6,
-    reproduced); the exemption belongs to a
-    flash, not to a gap inside a burst.
-  * Coverage compares >= the area fraction: the
-    tile grid quantises area to 1/144 of the
-    frame, so the ruling's "> 1/4" is honoured
-    to within one tile quantum and the boundary
-    itself fires — the conservative direction
-    for a safety gate (a 26%-area strobing inset
-    quantises to exactly 36/144 flashing tiles
-    once its boundary tile is excluded by the
-    darker-state test; a strict > missed it).
+A flash is a pair of opposing luminance (or
+saturated-red) transitions where the change is
+>= luma_delta (25.5 of 255 linear), the darker
+state is < dark_mean_max (204), and the changed
+area is >= area_frac (1/4) of the frame. More
+than max_flashes_in_window (3) flashes inside
+window_s (1 s) fails — counting only flashes
+that stand < min_separation_ms (334 ms) from a
+neighbour: a flash is EXEMPT only when it stands
+>= the separation from BOTH neighbours (an
+isolated flash, or a burst at <= 3/s, is within
+the guideline; a burst is not laundered by one
+wide gap inside it — Batch 13's H6 form).
 
-Why regions (Batch 14, executed red-team
-evidence): the Batch 13 area-mean form required
-the WHOLE-FRAME mean to move before any leg was
-consulted, so counter-phase halves (each half
-strobing at full contrast, means cancelling)
-passed with zero transitions, a 60%-area
-saturated-red strobe could not move the
-frame-mean ratio to the 0.8 line, bright
-surrounds diluted or masked real strobes, and
-near-black flicker was inflated by the
-gamma-space delta into false refusals. Tiles
-answer the grain concern that motivated the
-area-mean form (batch-13 §3.3) by aggregation at
-two levels: the 1080p->160x90 downscale averages
-~144 source pixels per decoded pixel, and each
-tile mean aggregates 100 decoded pixels — random
-grain moves a tile mean by a few units, never
-the delta, and a frame-level event needs > 1/4
-of the frame's tiles moving together.
+HISTORY OF THE ACCOUNTING (each form fell to an
+executed construction; the ledger tells the
+story):
+
+  * Whole-frame means (to Batch 13): counter-
+    phase halves cancelled; bright surrounds
+    diluted real strobes.
+  * Tile-MEAN qualification (Batch 14): a tile
+    qualified on its mean's swing, so content
+    whose mean never moves — a 0/255 checker-
+    board at 60 px cells (every tile holds equal
+    black and white in both phases), split
+    patches strobing in counter-phase (the union
+    area rule never saw either direction reach
+    the fraction alone), and ramped strobes
+    (no single frame step reaches the delta) —
+    passed with zero transitions (re-check E3,
+    all reproduced).
+  * Batch 16: NO averaging step decides whether
+    a pixel counts. Each decoded pixel is tested
+    on its own swing (with its own darker state)
+    in two legs:
+      - the PAIR leg: adjacent-frame swing
+        >= delta;
+      - the RAMP leg: swing >= delta from the
+        pixel's trailing-window baseline (the
+        running min/max over the separation
+        window) — a transition is a change of
+        state, not a single frame's step; a slow
+        fade never accumulates delta inside the
+        window and never fires, a strobe ramp
+        crossing delta inside it always does.
+    A tile QUALIFIES for a direction when >= 1/3
+    of its pixels swing that way (checkerboard
+    cells qualify at 1/2; the fraction is this
+    checker's sampling geometry, like the grid
+    itself) — qualification decides WHERE pixels
+    count, never WHETHER a pixel swung. The
+    event area is the UNION of the up-going and
+    down-going qualifying pixel sets (counter-
+    phase patches sum); a direction's transition
+    is emitted when its own area reaches the
+    fraction, or when the union does and the
+    direction holds >= 1/3 of the union (the
+    counter-phase case, with dust suppressed).
+
+THE DECODE (شورا Q1, pinned): the files this
+checker judges are BT.709 limited-range, and the
+spec's flash group now names the decode —
+flash.decode = "bt1886_limited": linear light
+L = clamp((Y' - 16)/219, 0, 1) ** 2.4, in
+0..255 space. The ruling's worked exhibits pin
+the form (a 210<->255 full-frame strobe: darker
+state 0.748, delta 0.252 — fires; a pair whose
+linear delta is 0.089 does not). A spec naming
+any other decode is refused: the decode is a
+property of the deliverable format, not a
+per-spec negotiation. The gamma-2.2 form this
+checker used before Batch 16 is gone.
+
+TIMING IS EXACT: frame timestamps come from the
+file's own packet timestamps (presentation
+order, microseconds). The separation exemption
+and the counting window compare integer
+microseconds — no float frame-period arithmetic
+anywhere (a 30000/1001 file's 10-frame gap is
+333667 us and does NOT reach a 334000 us
+separation).
 
 ONE decoded-frame pass at 160x90 RGB serves both
-legs. Every value comes from the deliverable
-spec's flash group — no literals here (the tile
-grid is this checker's sampling geometry, like
-the 160x90 decode itself).
+legs. Every verdict value comes from the
+deliverable spec's flash group — no literals
+here (the tile grid and the 1/3 qualification
+fraction are this checker's sampling geometry,
+like the 160x90 decode itself).
 
 Usage: python3 tools/flash_check.py <file.mp4>
        [--spec deliverable-spec.json]
@@ -102,7 +102,6 @@ Exit 0 = no violation; 1 = violation or the file
 could not be measured (fail closed).
 """
 import argparse
-import json
 import subprocess
 from pathlib import Path
 
@@ -115,106 +114,175 @@ FRAME_BYTES = W * H * 3
 GRID_C, GRID_R = 16, 9
 TILE_W, TILE_H = W // GRID_C, H // GRID_R
 LUMA_W = np.array([0.299, 0.587, 0.114])
+# tile qualification: >= 1/3 of a tile's pixels
+# swinging in a direction qualifies the tile for
+# that direction (checker geometry constant).
+TILE_FRAC = 1.0 / 3.0
+PINNED_DECODE = "bt1886_limited"
 
 
 def load_flash_spec(spec_path):
     import sys
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    sys.path.insert(0, str(Path(__file__).resolve()
+                           .parent))
     import deliverable_spec
     doc = deliverable_spec.load_spec(spec_path)
     return doc["flash"]
 
 
-def tile_stats(frame):
-    """Per-tile aggregates + full-resolution fields
-    for one decoded frame: (tile mean linearised
-    luma in 0..255 space, tile mean red channel,
-    tile red ratio from the tile's channel means —
-    shapes (GRID_R, GRID_C) — and the full-frame
-    linearised luma and red channel, (H, W))."""
+def _decode(v255):
+    """BT.1886 limited-range decode of a 0..255
+    gamma value to 0..255 linear light."""
+    return (np.clip((v255 - 16.0) / 219.0, 0.0, 1.0)
+            ** 2.4) * 255.0
+
+
+def frame_fields(frame):
+    """Per-pixel fields for one decoded frame:
+    (linear luma, linear red channel, gamma red
+    ratio) — each (H, W) float64."""
     f = frame.astype(np.float64)
     y = f @ LUMA_W
-    lin = (y / 255.0) ** 2.2 * 255.0
-    lt = lin.reshape(GRID_R, TILE_H, GRID_C, TILE_W
-                     ).mean(axis=(1, 3))
-    rgbt = f.reshape(GRID_R, TILE_H, GRID_C, TILE_W, 3
-                     ).mean(axis=(1, 3))
-    r = rgbt[:, :, 0]
-    s = rgbt.sum(axis=2)
-    ratio = np.where(s > 0, r / np.maximum(s, 1e-9), 0.0)
-    return lt, r, ratio, lin, f[:, :, 0]
+    lum = _decode(y)
+    rlin = _decode(f[:, :, 0])
+    s = f.sum(axis=2)
+    ratio = np.where(s > 0, f[:, :, 0]
+                     / np.maximum(s, 1e-9), 0.0)
+    return lum, rlin, ratio
 
 
-def _tile_frac(pix_mask):
-    """Per-tile fraction of True in a full-frame
-    boolean mask. Shape (GRID_R, GRID_C)."""
-    return pix_mask.reshape(GRID_R, TILE_H, GRID_C,
+def _tile_qualifies(pix_mask):
+    """Boolean (GRID_R, GRID_C): tiles where
+    >= TILE_FRAC of the tile's pixels are True."""
+    frac = pix_mask.reshape(GRID_R, TILE_H, GRID_C,
                             TILE_W).mean(axis=(1, 3))
+    return frac >= TILE_FRAC
 
 
-def pair_transitions(prev, cur, delta, dark_max,
-                     area_frac, red_line):
-    """Frame-level transitions for one frame pair:
-    a list of (leg, direction) whose coverage
-    reaches the area fraction. A tile QUALIFIES
-    for a leg+direction on its own aggregates
-    (the region tests); the coverage is the
-    fraction of the frame's PIXELS that swing
-    >= the delta in that direction inside
-    qualifying tiles — the ruling's area leg is
-    a pixel fraction, and whole-tile coverage
-    quantised it coarsely enough to fail a
-    20%-area strobe whose boundary tiles tipped
-    the tile count to 25% (PM-B14-3)."""
-    pl, pr_chan, pr_ratio, pl_f, pr_f = prev
-    cl, cr_chan, cr_ratio, cl_f, cr_f = cur
+def _expand(tile_mask):
+    """(GRID_R, GRID_C) bool -> (H, W) bool."""
+    return np.repeat(np.repeat(tile_mask, TILE_H,
+                               axis=0), TILE_W, axis=1)
+
+
+def _events(prev, cur, trail_min, trail_max, delta,
+            dark_max, area_frac, red_line):
+    """Transitions for one frame, as a list of
+    (leg, direction). trail_* are the trailing
+    window's per-pixel luma min/max (None = the
+    window is empty; pair leg only)."""
+    pl, prl, prat = prev
+    cl, crl, crat = cur
     out = []
+    total = float(H * W)
+
+    def emit(leg, up_mask, dn_mask):
+        """Area-test a pair of directional pixel
+        masks (tile-qualified) and append the
+        transitions that fire."""
+        qu = _expand(_tile_qualifies(up_mask))
+        qd = _expand(_tile_qualifies(dn_mask))
+        up = up_mask & qu
+        dn = dn_mask & qd
+        a_up = float(up.sum()) / total
+        a_dn = float(dn.sum()) / total
+        union = a_up + a_dn
+        if union < area_frac:
+            return
+        for direction, a in ((1, a_up), (-1, a_dn)):
+            if a >= area_frac or (
+                    a >= union / 3.0
+                    and a >= 1.0 / (GRID_R * GRID_C)):
+                out.append((leg, direction))
+
+    # ---- luma: pair leg + ramp leg in one mask
+    # (a pixel swinging >= delta from the previous
+    # frame OR from its trailing baseline counts
+    # once; a same-direction duplicate is inert
+    # in the pairing stream).
     d = cl - pl
     darker = np.minimum(pl, cl)
-    lum = (np.abs(d) >= delta) & (darker < dark_max)
-    d_f = cl_f - pl_f
-    for direction in (1, -1):
-        qual = lum & (d * direction > 0)
-        cov = float(np.where(
-            qual, _tile_frac(d_f * direction >= delta),
-            0.0).sum() / (GRID_R * GRID_C))
-        if cov >= area_frac:
-            out.append(("luma", direction))
-    swing = cr_chan - pr_chan
-    swing_f = cr_f - pr_f
-    crosses = ((1, (pr_ratio < red_line)
-                & (cr_ratio >= red_line)),
-               (-1, (pr_ratio >= red_line)
-                & (cr_ratio < red_line)))
-    for direction, cross in crosses:
-        qual = cross & (swing * direction >= delta)
-        cov = float(np.where(
-            qual,
-            _tile_frac(swing_f * direction >= delta),
-            0.0).sum() / (GRID_R * GRID_C))
-        if cov >= area_frac:
-            out.append(("red", direction))
+    up = (d >= delta) & (darker < dark_max)
+    dn = (-d >= delta) & (darker < dark_max)
+    if trail_min is not None:
+        up |= (cl - trail_min >= delta) \
+            & (trail_min < dark_max)
+        dn |= (trail_max - cl >= delta) \
+            & (cl < dark_max)
+    emit("luma", up, dn)
+
+    # ---- saturated-red leg: the red channel
+    # swings >= delta while the pixel's own red
+    # dominance crosses the line.
+    swing = crl - prl
+    cross_up = (prat < red_line) & (crat >= red_line)
+    cross_dn = (prat >= red_line) & (crat < red_line)
+    emit("red",
+         cross_up & (swing >= delta),
+         cross_dn & (-swing >= delta))
     return out
+
+
+def _frame_pts_us(path):
+    """Presentation timestamps (microseconds, ints)
+    for the video stream's frames, via packet pts
+    sorted into presentation order; None when the
+    probe cannot supply them."""
+    try:
+        r = subprocess.run(
+            ["ffprobe", "-v", "error",
+             "-select_streams", "v:0", "-show_entries",
+             "packet=pts_time", "-of", "csv=p=0",
+             str(path)],
+            capture_output=True, text=True, timeout=600)
+        vals = sorted(float(x) for x in
+                      r.stdout.split() if x.strip())
+        if len(vals) < 2:
+            return None
+        return [int(round(v * 1_000_000)) for v in vals]
+    except Exception:
+        return None
 
 
 def check_flash(path, fspec, fps=30.0):
     """Run the check. Returns (ok, detail, stats).
     ok=False with detail set when a violation is
-    found OR the measurement failed (fail closed)."""
+    found OR the measurement failed (fail closed).
+    """
+    decode = fspec.get("decode")
+    if decode != PINNED_DECODE:
+        return False, (f"flash: spec decode "
+                       f"{decode!r} is not the pinned "
+                       f"{PINNED_DECODE!r}; the decode "
+                       "is a property of the format, "
+                       "failing closed"), {}
     delta = float(fspec["luma_delta"])
     dark_max = float(fspec["dark_mean_max"])
     area_frac = float(fspec["area_frac"])
     red_line = float(fspec["red_ratio"])
     max_in_window = int(fspec["max_flashes_in_window"])
-    sep_s = float(fspec["min_separation_ms"]) / 1000.0
-    window_s = float(fspec["window_s"])
+    sep_us = int(round(float(
+        fspec["min_separation_ms"]) * 1000.0))
+    window_us = int(round(float(fspec["window_s"])
+                          * 1_000_000.0))
+    # trailing-baseline window: the separation
+    # window in frames, from the caller's fps
+    # (a frame COUNT only — every timing verdict
+    # below uses the probed microsecond stamps).
+    trail_n = max(1, int(round(
+        float(fspec["min_separation_ms"]) / 1000.0
+        * float(fps))))
+    pts_us = _frame_pts_us(path)
+
     cmd = ["ffmpeg", "-v", "error", "-i", str(path),
-           "-vf", f"scale={W}:{H}", "-pix_fmt", "rgb24",
-           "-f", "rawvideo", "-"]
-    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE,
+           "-vf", f"scale={W}:{H}", "-pix_fmt",
+           "rgb24", "-f", "rawvideo", "-"]
+    proc = subprocess.Popen(cmd,
+                            stdout=subprocess.PIPE,
                             stderr=subprocess.PIPE)
-    transitions = []          # (time_s, leg, direction)
+    transitions = []          # (frame_idx, leg, dir)
     prev = None
+    trail = []                # last trail_n luma maps
     idx = -1
     try:
         while True:
@@ -224,49 +292,79 @@ def check_flash(path, fspec, fps=30.0):
             idx += 1
             cur = np.frombuffer(buf, dtype=np.uint8
                                 ).reshape(H, W, 3)
-            cur_stats = tile_stats(cur)
+            fields = frame_fields(cur)
             if prev is not None:
-                t = idx / fps
-                for leg, direction in pair_transitions(
-                        prev, cur_stats, delta, dark_max,
-                        area_frac, red_line):
-                    transitions.append((t, leg, direction))
-            prev = cur_stats
+                tmin = (np.min(np.stack(trail), axis=0)
+                        if trail else None)
+                tmax = (np.max(np.stack(trail), axis=0)
+                        if trail else None)
+                for leg, direction in _events(
+                        prev, fields, tmin, tmax, delta,
+                        dark_max, area_frac, red_line):
+                    transitions.append(
+                        (idx, leg, direction))
+            trail.append(fields[0])
+            if len(trail) > trail_n:
+                trail.pop(0)
+            prev = fields
     finally:
         proc.stdout.close()
         proc.wait()
+    n_frames = idx + 1
     if idx < 1:
         return False, ("flash: no frames decoded; "
-                       "measurement unavailable, failing "
-                       "closed"), {}
+                       "measurement unavailable, "
+                       "failing closed"), {}
     if proc.returncode != 0:
         return False, ("flash: ffmpeg decode failed; "
-                       "measurement unavailable, failing "
-                       "closed"), {}
+                       "measurement unavailable, "
+                       "failing closed"), {}
+
+    if pts_us is not None and len(pts_us) >= n_frames \
+            and n_frames > 1:
+        stamps = pts_us[:n_frames]
+
+        def t_of(i):
+            return stamps[i]
+    else:
+        # CFR fallback on the caller's rate: exact
+        # rational frame maths (the synthesis's
+        # integer rule), never float seconds.
+        from fractions import Fraction
+        rate = Fraction(float(fps)).limit_denominator(
+            100000)
+        per_us = Fraction(1_000_000, 1) / rate
+
+        def t_of(i):
+            return int(per_us * i)
     # pair opposing transitions per leg into flashes
-    edges = []
+    edges = []                # frame indices
     pending = {}
-    for t, leg, direction in transitions:
+    for fi, leg, direction in transitions:
         p = pending.get(leg)
         if p is None:
-            pending[leg] = (t, direction)
+            pending[leg] = (fi, direction)
         elif direction != p[1]:
             edges.append(p[0])
             pending[leg] = None
-        # same direction again: keep the earliest edge
+        # same direction again: keep the earliest
     edges.sort()
+    edge_us = [t_of(e) for e in edges]
     # merge edges closer than two frame periods (one
     # excursion seen by both legs counts once)
+    if n_frames > 1:
+        med_period = (t_of(n_frames - 1) - t_of(0)) \
+            / max(1, n_frames - 1)
+    else:
+        med_period = 0.0
     merged = []
-    for e in edges:
-        if merged and e - merged[-1] < 2.0 / fps:
+    for e in edge_us:
+        if merged and e - merged[-1] < 2 * med_period:
             continue
         merged.append(e)
     # violation (counting rule in the docstring):
     # a flash is exempt only when it stands
-    # >= sep_s from BOTH neighbours; a violation
-    # is any window holding > max_in_window
-    # non-exempt flashes.
+    # >= sep from BOTH neighbours (integer us).
     n = len(merged)
     counted = []
     for i, e in enumerate(merged):
@@ -274,28 +372,32 @@ def check_flash(path, fspec, fps=30.0):
             else float("inf")
         next_gap = merged[i + 1] - e if i + 1 < n \
             else float("inf")
-        if not (prev_gap >= sep_s and next_gap >= sep_s):
+        if not (prev_gap >= sep_us
+                and next_gap >= sep_us):
             counted.append(e)
     violation = None
     need = max_in_window + 1
     for i, e in enumerate(counted):
         run_edges = [x for x in counted[i:]
-                     if x - e < window_s]
+                     if x - e < window_us]
         if len(run_edges) >= need:
             violation = run_edges[:need]
             break
-    stats = {"frames": idx + 1,
+    stats = {"frames": n_frames,
              "transitions": len(transitions),
              "flashes": len(merged),
-             "flash_edges_s": [round(e, 3) for e in merged]}
+             "flash_edges_s": [round(e / 1e6, 3)
+                               for e in merged]}
     if violation is not None:
         return False, (
             f"flash: {need} non-exempt flashes within "
-            f"{violation[-1] - violation[0]:.3f}s "
-            f"(edges {[round(e, 3) for e in violation]}; "
-            f"> {max_in_window} in {window_s}s counting "
-            f"only flashes < {sep_s * 1000:.0f} ms from "
-            f"a neighbour)"), stats
+            f"{(violation[-1] - violation[0]) / 1e6:.3f}s "
+            f"(edges "
+            f"{[round(e / 1e6, 3) for e in violation]}; "
+            f"> {max_in_window} in "
+            f"{window_us / 1e6:g}s counting only "
+            f"flashes < {sep_us / 1000:g} ms from a "
+            "neighbour)"), stats
     return True, "", stats
 
 
