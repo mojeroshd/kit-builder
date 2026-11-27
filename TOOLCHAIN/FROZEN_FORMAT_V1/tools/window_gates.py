@@ -591,56 +591,26 @@ def gate_band_draw(mshots, sshots, limits_gates, fps):
                     "detail": f"band draw ends at {draw['to']:.2f}s, after "
                               f"the band leaves at {out_s:.2f}s"})
         if not seen:
-            bw = ((sshots.get(sid) or {}).get("props") or {}).get(
-                "bandWindow")
-            if not (isinstance(bw, dict)
-                    and isinstance(bw.get("reveal"), list)) \
-                    and (sshots.get(sid) or {}).get("template") \
+            # v2.11 (Class I): the shotlist fallback is gone
+            # with its input — props.bandWindow is deleted and
+            # the draw window derives in layout, so the
+            # manifest band element is the ONLY band timing
+            # record. What remains is the v2.9 silent-skip
+            # guard, re-keyed on the passage naming: a banded
+            # DocPage (props.passage) whose manifest carries
+            # no band element was judged by nothing at all.
+            if (sshots.get(sid) or {}).get("template") \
                     == "DocPage" \
                     and ((sshots.get(sid) or {}).get("props")
-                         or {}).get("band"):
-                # v2.9 (harvest-7 audit-4): the silent skip —
-                # a banded DocPage whose manifest carries no
-                # band element and whose shotlist carries no
-                # bandWindow was judged by nothing at all.
+                         or {}).get("passage"):
                 violations.append({
                     "shot_id": sid, "element": sid + ":band",
                     "kind": "band_draw_missing",
-                    "detail": "the shotlist declares a "
-                              "highlight band but the manifest "
-                              "carries no band element and no "
-                              "bandWindow is recorded — the "
-                              "band's draw was never rendered "
-                              "or never recorded (skipped is "
-                              "not passed)"})
-            if isinstance(bw, dict) and isinstance(bw.get("reveal"), list):
-                checked += 1
-                span = float(bw["reveal"][1]) - float(bw["reveal"][0])
-                min_seen = span if min_seen is None else min(min_seen, span)
-                if float(bw["reveal"][0]) < 0 - EPS:
-                    violations.append({
-                        "shot_id": sid, "element": sid + ":band",
-                        "kind": "band_draw_start",
-                        "draw_from_s": round(float(bw["reveal"][0]), 3),
-                        "detail": "bandWindow draw starts before the "
-                                  "shot begins (shotlist record; no "
-                                  "manifest band element)"})
-                if span < min_draw - EPS:
-                    violations.append({
-                        "shot_id": sid, "element": sid + ":band",
-                        "kind": "band_draw", "draw_s": round(span, 3),
-                        "required_s": min_draw,
-                        "detail": f"bandWindow draw {span:.2f}s below the "
-                                  f"{min_draw:.2f}s minimum (shotlist "
-                                  f"record; no manifest band element)"})
-                if float(bw["reveal"][1]) > float(bw["out"]) + EPS:
-                    violations.append({
-                        "shot_id": sid, "element": sid + ":band",
-                        "kind": "band_draw_end",
-                        "draw_end_s": round(float(bw["reveal"][1]), 3),
-                        "out_s": round(float(bw["out"]), 3),
-                        "detail": "bandWindow draw ends after the band "
-                                  "leaves (shotlist record)"})
+                    "detail": "the shotlist names a highlight "
+                              "passage but the manifest carries "
+                              "no band element — the band's draw "
+                              "was never rendered or never "
+                              "recorded (skipped is not passed)"})
     return {"status": "fail" if violations else "pass",
             "checked": checked,
             "min_draw_s": (round(min_seen, 3)

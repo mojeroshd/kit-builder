@@ -140,71 +140,126 @@ def with_provenance(pool_path, tmp):
 
 ASSETS = FIX / "assets"
 
+# v2.11 Batch 8 (CE-B8-1): the band cases below convert
+# to the Class I regime — the pool block becomes the
+# current whole-page measurement of the bound page and
+# the shot names its passage (recovered from the
+# fixture's original block against the measured
+# inventory) with the derived record attached. The
+# properties under test (crop space, provenance,
+# line-cutting) are re-planted in their Class I shapes
+# at each case.
+MEASURED = mtb.measure(ASSETS / "doc.png")
+
+
+def class_i_packet(fixture_name, tmp, tb=None,
+                   shift_record=None):
+    """(shotlist, pool, cues) paths for a banded fixture
+    converted to Class I: pool A1 block = tb (default the
+    honest measurement); the shot's band/bandWindow are
+    deleted, its passage recovered from the fixture's
+    ORIGINAL block, its record derived (optionally
+    shifted, for the line-cutting plant)."""
+    tmp = Path(tmp)
+    s_p, p_p, c_p = fixture(fixture_name)
+    orig = json.loads(p_p.read_text())["assets"]["A1"][
+        "text_block"]
+    pool = json.loads(p_p.read_text())
+    pool["assets"]["A1"]["text_block"] = (
+        tb if tb is not None else MEASURED)
+    (tmp / "p.json").write_text(json.dumps(pool))
+    shotlist = json.loads(s_p.read_text())
+    props = shotlist["shots"][0]["props"]
+    rows = [i for i, b in enumerate(MEASURED["line_boxes"])
+            if min(b[3], orig["y1"]) - max(b[1], orig["y0"])
+            >= 0.4 * (b[3] - b[1])]
+    props.pop("band", None)
+    props.pop("bandWindow", None)
+    props["passage"] = {"lines": [rows[0], rows[-1]]}
+    rec = mtb.derive_band(ASSETS / "doc.png", MEASURED,
+                          {"lines": [rows[0], rows[-1]]},
+                          view=props.get("crop"))
+    if shift_record:
+        rec = json.loads(json.dumps(rec))
+        for ln in rec["lines"]:
+            ln[1] += shift_record
+            ln[3] += shift_record
+        rec["rect"][1] += shift_record
+        rec["rect"][3] += shift_record
+    props["band_derived"] = rec
+    (tmp / "s.json").write_text(json.dumps(shotlist))
+    return tmp / "s.json", tmp / "p.json", c_p
+
+
 # --- item 1: band-fit coordinate space (B-F3) ----------------
+# Class I shape: a correct passage on a cropped page
+# passes (the derivation runs in the crop's view); an
+# authored band rectangle — in ANY coordinate space —
+# is rejected as a deleted key.
 with tempfile.TemporaryDirectory() as td:
-    s_p, p_p, c_p = fixture("f3a_crop_correct_band")
-    rc, out = run_validate(s_p, with_provenance(p_p, td), c_p,
-                           ASSETS)
-    expect("fix2 B-F3 f3a: correct crop-space band passes",
-           rc == 0, out[:300])
+    rc, out = run_validate(*class_i_packet(
+        "f3a_crop_correct_band", td), ASSETS)
+    expect("fix2 B-F3 f3a: correct passage on cropped "
+           "page passes (CE-B8-1)", rc == 0, out[:300])
 rc, out = run_validate(*fixture("f3b_crop_fullimage_band"), ASSETS)
-expect("fix2 B-F3 f3b: full-image band on cropped page fails",
-       rc == 1 and "band fit" in out, out[:300])
+expect("fix2 B-F3 f3b: authored band on cropped page "
+       "rejected (CE-B8-1)",
+       rc == 1 and "props.band is deleted" in out, out[:300])
 with tempfile.TemporaryDirectory() as td:
-    s_p, p_p, c_p = fixture("d_ok")
-    rc, out = run_validate(s_p, with_provenance(p_p, td), c_p,
+    rc, out = run_validate(*class_i_packet("d_ok", td),
                            ASSETS)
     expect("fix2 B-F3 d_ok control still passes", rc == 0,
            out[:300])
 
 # --- item 8: margin in line units (B-F1) ---------------------
+# Class I shapes (CE-B8-1): a legacy pool's authored band
+# is refused outright (the deleted key — pool line data
+# no longer decides anything); a derived record shifted
+# to cut the passage's lines fails re-derivation.
 with tempfile.TemporaryDirectory() as td:
     s_p, p_p, c_p = fixture("f1_slice_lines")
     rc, out = run_validate(s_p, with_provenance(p_p, td), c_p,
                            ASSETS)
-    expect("fix2 B-F1 f1 legacy pool (no line data) unchanged",
-           rc == 0, out[:300])
-measured = mtb.measure(ASSETS / "doc.png")
+    expect("fix2 B-F1 f1 legacy authored band refused "
+           "(CE-B8-1)",
+           rc == 1 and "props.band is deleted" in out,
+           out[:300])
+measured = MEASURED
 with tempfile.TemporaryDirectory() as td:
-    td = Path(td)
-    pool = json.loads((FIX / "f1_slice_lines" / "p.json").read_text())
-    pool["assets"]["A1"]["text_block"] = measured
-    (td / "p.json").write_text(json.dumps(pool))
-    rc, out = run_validate(FIX / "f1_slice_lines" / "s.json",
-                           td / "p.json",
-                           FIX / "f1_slice_lines" / "c.json", ASSETS)
-expect("fix2 B-F1 f1 with measured block: line-cutting band fails",
-       rc == 1 and "band fit" in out, out[:300])
+    rc, out = run_validate(*class_i_packet(
+        "f1_slice_lines", td,
+        shift_record=MEASURED["line_pitch"] / 2), ASSETS)
+expect("fix2 B-F1 f1 derived record shifted to cut lines "
+       "fails (CE-B8-1)",
+       rc == 1 and "props.band_derived does not match "
+       "the derivation" in out, out[:300])
 expect("fix2 B-F1 measured block carries line data",
        measured.get("lines", 0) >= 2
        and 0 < measured.get("line_pitch", 0) < 0.05,
        str(measured))
 
 # --- item 7: text_block provenance + content (B-F2) ----------
+# Class I shapes (CE-B8-1): the f2 plant (an authored
+# rectangle over an inkless region, grounded on a bare
+# copied block) is refused as an authored band — under
+# Class I an inkless region has no lines to name, so the
+# failure moved to authoring, by design. The provenance
+# pair converts: only the pool block's recorded hash
+# differs between the two runs.
 rc, out = run_validate(*fixture("f2_unbound_textblock"), ASSETS)
-expect("fix2 B-F2 f2: block copied over blank page fails (no ink)",
-       rc == 1 and "band fit" in out, out[:300])
+expect("fix2 B-F2 f2: authored band over blank region "
+       "refused (CE-B8-1)",
+       rc == 1 and "props.band is deleted" in out, out[:300])
 with tempfile.TemporaryDirectory() as td:
-    td = Path(td)
-    # A shot whose band IS the measured block (exact fit), so
-    # only the provenance verdict can differ between the cases.
-    shotlist = json.loads((FIX / "d_ok" / "s.json").read_text())
-    shotlist["shots"][0]["props"]["band"] = {
-        k: measured[k] for k in ("x0", "y0", "x1", "y1")}
-    (td / "s.json").write_text(json.dumps(shotlist))
-    pool = json.loads((FIX / "d_ok" / "p.json").read_text())
-    tb = dict(measured)
+    tb = dict(MEASURED)
     tb["source_sha256"] = "0" * 64
-    pool["assets"]["A1"]["text_block"] = tb
-    (td / "p.json").write_text(json.dumps(pool))
-    rc, out = run_validate(td / "s.json", td / "p.json",
-                           FIX / "d_ok" / "c.json", ASSETS)
+    rc, out = run_validate(*class_i_packet("d_ok", td,
+                                           tb=tb), ASSETS)
     expect("fix2 B-F2 provenance hash mismatch fails",
            rc == 1 and "provenance" in out, out[:300])
-    pool["assets"]["A1"]["text_block"] = measured
-    (td / "p.json").write_text(json.dumps(pool))
-    rc, out = run_validate(td / "s.json", td / "p.json",
-                           FIX / "d_ok" / "c.json", ASSETS)
+with tempfile.TemporaryDirectory() as td:
+    rc, out = run_validate(*class_i_packet("d_ok", td),
+                           ASSETS)
     expect("fix2 B-F2 honest measured block with provenance passes",
            rc == 0, out[:300])
 

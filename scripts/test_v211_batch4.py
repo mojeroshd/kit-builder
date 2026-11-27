@@ -358,8 +358,30 @@ with tempfile.TemporaryDirectory() as td:
     def variant(tb):
         shotlist = json.loads((FIX2 / "d_ok" / "s.json")
                               .read_text())
-        shotlist["shots"][0]["props"]["band"] = {
-            k: tb[k] for k in ("x0", "y0", "x1", "y1")}
+        # v2.11 Batch 8 (CE-B8-1): the packet's banded shot
+        # converts to the Class I regime — passage recovered
+        # from the packet's original block against the
+        # measured inventory; the derived record is recorded
+        # when the variant block can ground a derivation
+        # (region/null/sliced variants cannot, and the
+        # validator's verdict on them is what V-5/E-4 test).
+        _orig = json.loads((FIX2 / "d_ok" / "p.json")
+                           .read_text())["assets"]["A1"][
+                               "text_block"]
+        _rows = [i for i, b in
+                 enumerate(measured_doc["line_boxes"])
+                 if min(b[3], _orig["y1"])
+                 - max(b[1], _orig["y0"])
+                 >= 0.4 * (b[3] - b[1])]
+        _props = shotlist["shots"][0]["props"]
+        _props.pop("band", None)
+        _props.pop("bandWindow", None)
+        _props["passage"] = {"lines": [_rows[0], _rows[-1]]}
+        try:
+            _props["band_derived"] = mtb.derive_band(
+                DOC, tb, {"lines": [_rows[0], _rows[-1]]})
+        except Exception:
+            _props.pop("band_derived", None)
         sp = tmp / "s.json"
         sp.write_text(json.dumps(shotlist))
         pool = json.loads((FIX2 / "d_ok" / "p.json").read_text())
@@ -397,21 +419,28 @@ with tempfile.TemporaryDirectory() as td:
     if st == "ok":
         rc, out = run_validate(*variant(tb_sliced),
                                FIX2 / "assets")
+        # v2.11 Batch 8 (CE-B8-2): the outcome class changes
+        # FAIL -> INCOMPLETE — Class I deletes region
+        # grounding, so a sliced REGION block no longer
+        # grounds a band at all and the packet is refused
+        # as underivable. Still caught end-to-end, never a
+        # PASS: the property E-4 was planted for.
         expect("E-4 DocPage packet with the 3px-sliced block "
-               "FAILS the validator (partial)",
-               rc == 1 and "partial" in out
-               and "VALIDATOR FAIL" in out, out[:300])
-    region_whole = (x0t - 0.01, y0t - 0.01, 0.97, y1t + 0.01)
-    st, tb_whole = measure_or_refused(DOC, region_whole)
-    if st == "ok":
-        rc, out = run_validate(*variant(tb_whole),
-                               FIX2 / "assets")
-        expect("E-4 positive twin: whole block inside the "
-               "region PASSES",
-               rc == 0 and "VALIDATOR PASS" in out, out[:300])
-    else:
-        expect("E-4 positive twin: whole block inside the "
-               "region PASSES", False, f"{st} {tb_whole}")
+               "is refused by the validator (INCOMPLETE, "
+               "CE-B8-2)",
+               rc == 1 and "INCOMPLETE" in out
+               and "VALIDATOR PASS" not in out, out[:300])
+    # v2.11 Batch 8 (CE-B8-2): the positive twin is
+    # re-planted in the Class I regime — a region block
+    # wholly containing the text still cannot ground a
+    # derivation (region grounding is deleted); the twin
+    # that PASSES is the whole-page measurement of the
+    # same page with its derived record.
+    rc, out = run_validate(*variant(measured_doc),
+                           FIX2 / "assets")
+    expect("E-4 positive twin: whole-page block with its "
+           "derived record PASSES (CE-B8-2)",
+           rc == 0 and "VALIDATOR PASS" in out, out[:300])
 
 print()
 if FAILS:

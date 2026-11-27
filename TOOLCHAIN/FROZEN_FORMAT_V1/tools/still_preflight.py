@@ -190,6 +190,152 @@ def band_edge_crops(still_path, bbox, out_dir, shot_id,
     return out
 
 
+BAND_SHEET_EDGE = (220, 30, 30)  # the contact sheet's
+# boundary colour (v2.11, Class I): a saturated red no
+# document page or gold band carries, so a boundary pixel
+# on the sheet is unambiguously the DRAWN boundary.
+
+
+def band_boundary_sheet(still_path, band_el, out_dir,
+                        shot_id, frame_w, frame_h):
+    """The band-boundary contact sheet (v2.11, Class I):
+    the still cropped to the band's union bbox (with
+    margin), enlarged 2x, with every derived per-line
+    segment's boundary drawn over the still at its
+    recorded position and the shot labelled — the
+    reviewer's one-glance proof that each line's band
+    hugs its ink and slices nothing. A band whose recorded
+    boundaries sit off the ink (a shifted element) SHOWS
+    the defect on the sheet: the drawn boundaries cut the
+    glyphs. Returns {"file", "sha256"}."""
+    from PIL import Image, ImageDraw
+    im = Image.open(still_path).convert("RGB")
+    sw, sh = im.size
+    kx, ky = sw / frame_w, sh / frame_h
+    bb = band_el["bbox"]
+    bx, by = bb["x"] * kx, bb["y"] * ky
+    bw, bh = bb["w"] * kx, bb["h"] * ky
+    half = 24
+    cx0 = max(0, int(bx - half))
+    cy0 = max(0, int(by - half))
+    cx1 = min(sw, int(bx + bw + half))
+    cy1 = min(sh, int(by + bh + half))
+    crop = im.crop((cx0, cy0, cx1, cy1))
+    crop = crop.resize((crop.width * 2, crop.height * 2),
+                       Image.BILINEAR)
+    label_h = 28
+    sheet = Image.new("RGB", (crop.width,
+                              crop.height + label_h),
+                      (16, 16, 16))
+    sheet.paste(crop, (0, label_h))
+    dr = ImageDraw.Draw(sheet)
+    dr.text((8, 8), f"{shot_id} — BAND BOUNDARY (DERIVED)",
+            fill=(240, 240, 240))
+    for seg in band_el.get("lines") or []:
+        x0 = (seg["x"] * kx - cx0) * 2
+        y0 = label_h + (seg["y"] * ky - cy0) * 2
+        x1 = (seg["x"] + seg["w"]) * kx
+        y1 = (seg["y"] + seg["h"]) * ky
+        dr.rectangle([x0, y0, (x1 - cx0) * 2,
+                      label_h + (y1 - cy0) * 2],
+                     outline=BAND_SHEET_EDGE, width=3)
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    f = out_dir / f"{shot_id}_sheet.png"
+    sheet.save(f)
+    return {"file": f.name,
+            "sha256": sha256_bytes(f.read_bytes())}
+
+
+def run_band_layer(shotlist, manifest_doc, pack_dir,
+                   by_shot, env):
+    """The band-fit layer (v2.7 D4; factored out v2.11
+    Class I on the run_face_layer pattern): for every
+    banded shot — props.passage names the band now; the
+    authorable rectangle is deleted — the edge crops AND
+    the band-boundary contact sheet from the still where
+    the band is complete (the "band" probe when the build
+    recorded one, else the key still). A banded shot with
+    no manifest band element, no usable still, or a band
+    element carrying no derived segments fails the layer:
+    the fit must be visually verified per episode, not
+    adjudicated from geometry. Returns (band_fit, fail) —
+    fail is the failure message or None."""
+    band_fit = {}
+    band_els = {}
+    for mshot in manifest_doc["shots"]:
+        for el in mshot.get("elements", []):
+            if el.get("kind") == "band":
+                band_els[mshot["shot_id"]] = el
+    for shot in shotlist["shots"]:
+        sid = shot["shot_id"]
+        if not (shot.get("props") or {}).get("passage"):
+            continue
+        el = band_els.get(sid)
+        stills = by_shot.get(sid) or []
+        chosen = next((p for label, p in stills
+                       if label.lower() == "band"), None)
+        if chosen is None and stills:
+            chosen = bsp.key_still(stills)
+        if el is None or chosen is None:
+            return band_fit, (
+                f"{sid} is banded but has "
+                f"{'no manifest band element' if el is None else 'no usable still'} "
+                f"— the band fit cannot be visually verified")
+        if not el.get("lines"):
+            return band_fit, (
+                f"{sid}: the manifest band element carries "
+                f"no derived per-line segments — the band "
+                f"boundary cannot be shown (v2.11, Class I)")
+        crops = band_edge_crops(
+            chosen, el["bbox"], pack_dir / "band-edges", sid,
+            env.get("width", 1920), env.get("height", 1080))
+        # v2.9 (item 11; harvest-7 audit-4 F9): the strips
+        # are CONTENT-CHECKED, not merely saved — a blank
+        # or corrupt strip is not evidence of fit.
+        for c in crops:
+            f = pack_dir / "band-edges" / c["file"]
+            ok = False
+            try:
+                from PIL import Image, ImageStat
+                with Image.open(f) as im:
+                    ok = ImageStat.Stat(
+                        im.convert("L")).stddev[0] > 1.0
+            except Exception:
+                ok = False
+            if not ok:
+                return band_fit, (
+                    f"{sid} edge strip {c['file']} carries "
+                    f"no readable content (missing, "
+                    f"unreadable or flat) — a saved file is "
+                    f"not evidence of fit")
+        sheet = band_boundary_sheet(
+            chosen, el, pack_dir / "band-edges", sid,
+            env.get("width", 1920), env.get("height", 1080))
+        sf = pack_dir / "band-edges" / sheet["file"]
+        ok = False
+        try:
+            from PIL import Image, ImageStat
+            with Image.open(sf) as im:
+                ok = ImageStat.Stat(
+                    im.convert("L")).stddev[0] > 1.0
+        except Exception:
+            ok = False
+        if not ok:
+            return band_fit, (
+                f"{sid} boundary sheet {sheet['file']} "
+                f"carries no readable content — a saved "
+                f"file is not evidence of fit")
+        band_fit[sid] = {
+            "still": chosen.name,
+            "still_sha256": sha256_bytes(chosen.read_bytes()),
+            "bbox": el["bbox"],
+            "crops": crops,
+            "sheet": sheet,
+        }
+    return band_fit, None
+
+
 def stills_provenance(stills_dir: Path) -> dict:
     """Provenance for the host-render step (R5-#15 half): every
     still in the dir, bound by hash, plus a dir fingerprint =
@@ -826,70 +972,17 @@ def main() -> int:
             "fps": a.fps,
         })
 
-    # --- band-fit layer (v2.7 D4): for every banded shot, the
-    # edge crops from the still where the band is complete —
-    # the "band" probe when the build recorded one, else the
-    # key still (the band is complete there by construction).
-    # A banded shot with no manifest band or no usable still
-    # fails the preflight: the fit must be visually verified
-    # per episode, not adjudicated from geometry.
-    band_fit = {}
-    band_els = {}
-    for mshot in manifest_doc["shots"]:
-        for el in mshot.get("elements", []):
-            if el.get("kind") == "band":
-                band_els[mshot["shot_id"]] = el
+    # --- band-fit layer (v2.7 D4; v2.11 Class I: factored
+    # into run_band_layer — banded keyed on props.passage,
+    # boundary contact sheets in the pack) ---
     env = manifest_doc.get("env") or {}
-    for shot in shotlist["shots"]:
-        sid = shot["shot_id"]
-        if not (shot.get("props") or {}).get("band"):
-            continue
-        el = band_els.get(sid)
-        stills = by_shot.get(sid) or []
-        chosen = next((p for label, p in stills
-                       if label.lower() == "band"), None)
-        if chosen is None and stills:
-            chosen = bsp.key_still(stills)
-        if el is None or chosen is None:
-            print(f"PREFLIGHT FAIL at band-fit: {sid} is banded "
-                  f"but has {'no manifest band element' if el is None else 'no usable still'} "
-                  f"— the band fit cannot be visually verified")
-            print("no preflight record written — the full render "
-                  "must not start")
-            return 1
-        crops = band_edge_crops(
-            chosen, el["bbox"], pack_dir / "band-edges", sid,
-            env.get("width", 1920), env.get("height", 1080))
-        # v2.9 (item 11; harvest-7 audit-4 F9): the strips are
-        # CONTENT-CHECKED, not merely saved — v2.7 wrote the
-        # layer PASS for any crop files that existed, so a
-        # blank or corrupt strip "verified" the fit. A strip
-        # that is missing, unreadable, or a single flat colour
-        # (no band edge, no ink) is not evidence: fail here.
-        for c in crops:
-            f = pack_dir / "band-edges" / c["file"]
-            ok = False
-            try:
-                from PIL import Image, ImageStat
-                with Image.open(f) as im:
-                    ok = ImageStat.Stat(
-                        im.convert("L")).stddev[0] > 1.0
-            except Exception:
-                ok = False
-            if not ok:
-                print(f"PREFLIGHT FAIL at band-fit: {sid} edge "
-                      f"strip {c['file']} carries no readable "
-                      f"content (missing, unreadable or flat) "
-                      f"— a saved file is not evidence of fit")
-                print("no preflight record written — the full "
-                      "render must not start")
-                return 1
-        band_fit[sid] = {
-            "still": chosen.name,
-            "still_sha256": sha256_bytes(chosen.read_bytes()),
-            "bbox": el["bbox"],
-            "crops": crops,
-        }
+    band_fit, band_fail = run_band_layer(
+        shotlist, manifest_doc, pack_dir, by_shot, env)
+    if band_fail is not None:
+        print(f"PREFLIGHT FAIL at band-fit: {band_fail}")
+        print("no preflight record written — the full render "
+              "must not start")
+        return 1
     if band_fit:
         print(f"preflight: band-fit crops verified "
               f"({len(band_fit)} banded shot(s), edge strips "

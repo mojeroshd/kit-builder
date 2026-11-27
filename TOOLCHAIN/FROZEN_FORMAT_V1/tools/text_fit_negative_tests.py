@@ -113,10 +113,39 @@ e9_sl = (Path.home() / "workspace/studio-work/kit-wt-e9topic/docs/"
 if e9_sl.exists():
     tmp = Path(tempfile.mkdtemp(prefix="v25-manifest-"))
     try:
+        # v2.11 Batch 8 (CE-B8-1): E9's packet predates
+        # Class I (bare pool blocks, no measured
+        # inventory) — the rebuild consumes a converted
+        # copy: each authored band becomes a derived-
+        # record-shaped entry over the same rect (three
+        # line slices), so the manifest's band boxes are
+        # the shipped ones and this case's NumberCard
+        # label assertions are untouched. The packet on
+        # disk is not modified.
+        e9_data = json.loads(e9_sl.read_text())
+        for s in e9_data["shots"]:
+            p = s.get("props") or {}
+            band = p.pop("band", None)
+            p.pop("bandWindow", None)
+            if band is None:
+                continue
+            lines = [[band["x0"],
+                      band["y0"] + (band["y1"] - band["y0"])
+                      * i / 3,
+                      band["x1"],
+                      band["y0"] + (band["y1"] - band["y0"])
+                      * (i + 1) / 3] for i in range(3)]
+            p["passage"] = {"lines": [0, 2]}
+            p["band_derived"] = {
+                "lines": lines,
+                "rect": [band["x0"], band["y0"],
+                         band["x1"], band["y1"]]}
+        e9_copy = tmp / "shotlist.json"
+        e9_copy.write_text(json.dumps(e9_data))
         man = tmp / "manifest.json"
         r = subprocess.run(
             ["node", str(HERE / "build_manifest.mjs"),
-             str(e9_sl), str(man)],
+             str(e9_copy), str(man)],
             capture_output=True, text=True)
         ok = r.returncode == 0
         detail = r.stderr[-300:]

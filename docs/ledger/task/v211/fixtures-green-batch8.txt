@@ -1,0 +1,27 @@
+test_i9_sheet_generated_and_recorded (__main__.ContactSheets.test_i9_sheet_generated_and_recorded) ... ok
+test_i9_shifted_sheet_shows_the_defect (__main__.ContactSheets.test_i9_shifted_sheet_shows_the_defect) ... ok
+test_e10_37_anchors_to_the_spoken_lines (__main__.CorpusMustBuild.test_e10_37_anchors_to_the_spoken_lines) ... ok
+test_five_shots_yield_bands (__main__.CorpusMustBuild.test_five_shots_yield_bands) ... ok
+test_no_segment_covers_a_foreign_line (__main__.CorpusMustBuild.test_no_segment_covers_a_foreign_line) ... ok
+test_segments_contain_their_lines_ink (__main__.CorpusMustBuild.test_segments_contain_their_lines_ink) ... ok
+test_union_passes_the_perimeter_check (__main__.CorpusMustBuild.test_union_passes_the_perimeter_check) ... ok
+test_i3_unconstructable_and_figure (__main__.DerivationSynthetic.test_i3_unconstructable_and_figure) ... ok
+test_i5_derived_band_passes_oracle_shifted_fails (__main__.DerivationSynthetic.test_i5_derived_band_passes_oracle_shifted_fails) ... ok
+test_i6_gutter_cap_and_ambiguity (__main__.DerivationSynthetic.test_i6_gutter_cap_and_ambiguity) ... /home/hatch/workspace/studio-work/kit-wt-v211/scripts/test_v211_batch8.py:511: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpfmw28atm/gutter.png'>
+  w, _ = Image.open(page).size
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_i8_non_destructive (__main__.DerivationSynthetic.test_i8_non_destructive) ... ok
+test_i4_layout_refuses_authored_band (__main__.LayoutDerivation.test_i4_layout_refuses_authored_band) ... ok
+test_i7_camera_and_timing_derive (__main__.LayoutDerivation.test_i7_camera_and_timing_derive) ... ok
+test_converted_packet_passes (__main__.ValidatorRefusals.test_converted_packet_passes) ... ok
+test_i3_region_inventory_records_incomplete (__main__.ValidatorRefusals.test_i3_region_inventory_records_incomplete) ... ok
+test_i4_authored_rectangle_rejected (__main__.ValidatorRefusals.test_i4_authored_rectangle_rejected) ... ok
+test_i4_shifted_derived_record_rejected (__main__.ValidatorRefusals.test_i4_shifted_derived_record_rejected) ... ok
+test_i6_widened_record_rejected (__main__.ValidatorRefusals.test_i6_widened_record_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 307.592s
+
+OK
+batch8 rc=0

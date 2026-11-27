@@ -105,8 +105,18 @@ def build_grid(work: Path):
             _bx1, _by1 = _fp["x1"] * wpx, _fp["y1"] * hpx
             _pitch = (_by1 - _by0) / 3.0
             for _li in range(3):
-                _ty0 = _by0 + _li * _pitch + 0.15 * _pitch
-                _ty1 = _ty0 + 0.7 * _pitch
+                # v2.11 (Class I, CE-B8-4): integer
+                # raster-safe proportions (0.2 offset,
+                # 0.6 height) — the float 0.15/0.7 recipe
+                # rasterized the band-wide case's lines
+                # 2-3 px apart, a page no band can be
+                # derived on (half-gap < the oracle's
+                # 2 px tolerance); the case data is
+                # unchanged, only the synthetic ink's
+                # leading is drawn at integer pixels.
+                _ty0 = round(_by0 + _li * _pitch
+                             + 0.2 * _pitch)
+                _ty1 = _ty0 + max(2, round(0.6 * _pitch))
                 _x = _bx0
                 while _x < _bx1 - 10:
                     _seg = min(_x + 80, _bx1)
@@ -137,8 +147,39 @@ def build_grid(work: Path):
         _band = (shot.get("props") or {}).get("band")
         if _band:
             import measure_text_block as _mtb
-            pool_assets[f"A-{cid}"]["text_block"] = _mtb.measure(
-                assets / fname)
+            _tb = _mtb.measure(assets / fname)
+            pool_assets[f"A-{cid}"]["text_block"] = _tb
+            # v2.11 (Class I, CE-B8-4): the case's shot
+            # converts to the derived regime — the passage
+            # is the inventory rows the drawn band
+            # footprint covers (the three lines drawn
+            # inside it above; a whole-inventory passage
+            # was tried first and refuses: the page's
+            # other drawn lines sit tighter than the
+            # minimum margin allows); the band derives
+            # from those lines' measured ink and the
+            # authored rectangle/window are deleted from
+            # the case data.
+            _lbs = _tb["line_boxes"]
+            _med_h = sorted(b[3] - b[1] for b in _lbs)[
+                len(_lbs) // 2]
+            _rows = [i for i, b in enumerate(_lbs)
+                     if min(b[3], _fp["y1"])
+                     - max(b[1], _fp["y0"])
+                     >= 0.4 * (b[3] - b[1])
+                     and (b[3] - b[1]) >= 0.25 * _med_h]
+            _crop = (shot.get("props") or {}).get("crop")
+            _view = [_crop["x0"], _crop["y0"], _crop["x1"],
+                     _crop["y1"]] if _crop else None
+            _rec = _mtb.derive_band(
+                assets / fname, _tb,
+                {"lines": [_rows[0], _rows[-1]]},
+                view=_view)
+            shot["props"].pop("band", None)
+            shot["props"].pop("bandWindow", None)
+            shot["props"]["passage"] = {
+                "lines": _rec["passage"]}
+            shot["props"]["band_derived"] = _rec
         spans.append({"id": f"C-{cid}", "span_start": t,
                       "span_end": t + dur, "text": line})
         t += dur

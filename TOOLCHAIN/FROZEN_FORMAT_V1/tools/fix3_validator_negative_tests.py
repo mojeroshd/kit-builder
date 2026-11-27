@@ -79,13 +79,35 @@ MEASURED = mtb.measure(ASSETS / "doc.png")
 
 
 def variant(tmp, tb, band_from_tb=True):
-    """d_ok with its pool text_block replaced by tb; the band
-    is the block itself, so only the provenance/partial
-    verdict can differ between cases."""
+    """d_ok with its pool text_block replaced by tb.
+
+    v2.11 Batch 8 (CE-B8-1): the shot converts to the
+    Class I regime — when band_from_tb, the passage is
+    recovered from the packet's original block against
+    the measured inventory and the derived record is
+    recorded when tb can ground a derivation, so only
+    the provenance/partial verdict differs between
+    cases, as before."""
     shotlist = json.loads((FIX / "d_ok" / "s.json").read_text())
     if band_from_tb:
-        shotlist["shots"][0]["props"]["band"] = {
-            k: tb[k] for k in ("x0", "y0", "x1", "y1")}
+        _orig = json.loads((FIX / "d_ok" / "p.json")
+                           .read_text())["assets"]["A1"][
+                               "text_block"]
+        _rows = [i for i, b in
+                 enumerate(MEASURED["line_boxes"])
+                 if min(b[3], _orig["y1"])
+                 - max(b[1], _orig["y0"])
+                 >= 0.4 * (b[3] - b[1])]
+        _props = shotlist["shots"][0]["props"]
+        _props.pop("band", None)
+        _props.pop("bandWindow", None)
+        _props["passage"] = {"lines": [_rows[0], _rows[-1]]}
+        try:
+            _props["band_derived"] = mtb.derive_band(
+                ASSETS / "doc.png", tb,
+                {"lines": [_rows[0], _rows[-1]]})
+        except Exception:
+            _props.pop("band_derived", None)
     sp = tmp / "s.json"
     sp.write_text(json.dumps(shotlist))
     pool = json.loads((FIX / "d_ok" / "p.json").read_text())
@@ -140,25 +162,38 @@ with tempfile.TemporaryDirectory() as td:
            rc == 1 and "provenance" in out
            and "VALIDATOR FAIL" in out, out[:400])
 
-    # D9: a partial block is refused as a violation.
+    # D9: a partial block is refused. v2.11 Batch 8
+    # (CE-B8-1): the refusal now lands as INCOMPLETE —
+    # the planted partial evidence contradicts a fresh
+    # measurement, so the derivation cannot be grounded
+    # (M1), where the deleted band-fit check compared
+    # the block directly and failed it as a violation.
+    # The property stands: refused, never a PASS.
     tb = dict(MEASURED)
     tb["partial"] = True
     tb["partial_edges"] = ["right"]
     rc, out = run_validate(*variant(tmp, tb), ASSETS)
-    expect("D9 partial block refused",
+    expect("D9 partial block refused (INCOMPLETE, CE-B8-1)",
            rc == 1 and "partial" in out
-           and "VALIDATOR FAIL" in out, out[:400])
+           and "INCOMPLETE" in out
+           and "VALIDATOR PASS" not in out, out[:400])
 
     # D9 legacy shape: region_edge_ink recorded by a pre-2.10
-    # measurer, the block running into that region edge — the
-    # slice re-derives from the recorded region: refused.
+    # measurer, the block running into that region edge.
+    # v2.11 Batch 8 (CE-B8-1/CE-B8-2): region grounding is
+    # DELETED — a sub-page region block cannot ground a
+    # band derivation at all, so the refusal lands as
+    # INCOMPLETE (the Batch 4 E-4 outcome class), never a
+    # PASS. The property stands: refused.
     tb = dict(MEASURED)
     tb["region"] = [0.0, 0.0, MEASURED["x1"], 1.0]
     tb["region_edge_ink"] = ["right"]
     rc, out = run_validate(*variant(tmp, tb), ASSETS)
-    expect("D9 legacy region-sliced block refused",
-           rc == 1 and "partial" in out
-           and "VALIDATOR FAIL" in out, out[:400])
+    expect("D9 legacy region-sliced block refused "
+           "(INCOMPLETE, CE-B8-1)",
+           rc == 1 and "INCOMPLETE" in out
+           and "whole-page" in out
+           and "VALIDATOR PASS" not in out, out[:400])
 
     # D9 control: region_edge_ink on an edge the block does
     # NOT reach (ink of another column at the region edge) is

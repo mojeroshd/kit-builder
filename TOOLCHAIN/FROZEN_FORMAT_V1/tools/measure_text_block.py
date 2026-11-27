@@ -78,8 +78,34 @@ the page's ink is not a measurement of that page. It
 detects under-coverage only; an over-broad box passes it
 (the control plan's named residual).
 
+v2.11 (Class I — the highlight band derives from measured
+ink): derive_band(path, block, passage, view=None) is the
+band derivation, built on the SAME extraction/components/
+rows as measure(). The data names only the passage —
+{"lines": [first, last]}, indices into the whole-page
+line-box inventory above, plus the shot's crop as `view`
+when the framing is what disambiguates a multi-column
+page. Per named line, the band segment is that line's
+segment ink (the row split at gutter-scale gaps, the
+segment chosen by x-continuity across the passage) plus a
+FIXED margin — BAND_MARGIN_PITCH_FRAC x the page's line
+pitch — capped at the neighbour midpoint against ALL
+nearby ink. A band that cannot be constructed (the naming
+cannot be grounded, a passage line is a figure, the
+midpoint cap would leave less than BAND_MIN_MARGIN_PX,
+neighbour ink interleaves the line's band) raises
+BandIncomplete: the gate records INCOMPLETE (M1's
+vocabulary) and the author chooses a presentation from
+the existing approved set — never a shrunken margin, never
+a new code path. The derivation never writes to the image
+or the block (non-destructive, fixture-proven in
+scripts/test_v211_batch8.py).
+
 Usage: measure_text_block.py IMAGE.png [--region X0,Y0,X1,Y1]
        measure_text_block.py IMAGE.png --completeness BLOCK.json
+       measure_text_block.py IMAGE.png --passage FIRST,LAST
+           [--view X0,Y0,X1,Y1]   (prints the band_derived
+           record, or INCOMPLETE + exit 1)
 Prints the JSON text_block on stdout.
 """
 from __future__ import annotations
@@ -108,7 +134,27 @@ FIGURE_HEIGHT_SCALE = 2.5  # a component taller than this x
 # the median component height is figure-class
 RUN_GAP_PITCHES = 2.2  # rows further apart than this x the
 # median pitch start a new run
+BAND_MARGIN_PITCH_FRAC = 0.5  # the derived band's fixed
+# margin, as a fraction of the page's line pitch (v2.11,
+# Class I) — capped at the neighbour midpoint, never
+# shrunk to fit: a side whose cap leaves less than
+# BAND_MIN_MARGIN_PX is unconstructable
+BAND_MIN_MARGIN_PX = 2  # px; a band edge closer than this
+# to ink cannot be told from the ink by the perimeter
+# check (the Batch 5 oracle's own tolerance), so it is
+# not a safe margin
 TOOL_ID = "measure_text_block/2.11"
+
+
+class BandIncomplete(Exception):
+    """The band cannot be derived from the page's measured
+    ink (v2.11, Class I): the naming cannot be grounded in
+    the recorded inventory, or no band exists that contains
+    the passage's ink with the fixed margin capped at the
+    neighbour midpoints. The consuming gate records
+    INCOMPLETE (M1's vocabulary — no new status); the
+    author then chooses a presentation from the existing
+    approved set at authoring time."""
 
 
 class MeasureRefused(ValueError):
@@ -589,6 +635,406 @@ def measure(path, region=None):
     return out
 
 
+def _page_inventory(im):
+    """The whole-page line inventory with its row mapping,
+    from the SAME extraction/components/rows measure()
+    uses: entries in measure()'s recorded line_boxes order
+    (every run's rows, then figures, sorted by (y0, x0) on
+    the rounded fractions), each {"box": (x0, y0, x1, y1)
+    in full-image PIXELS (x1/y1 exclusive), "frac": the
+    recorded line box, "kind": "row"|"figure", "row": the
+    row dict or None}. Plus the page's word-gap scale over
+    ALL rows (the segment-splitting scale) and (w, h)."""
+    ink, _strip, _furn, w, h = _extract_ink(im)
+    if not ink:
+        raise BandIncomplete("no ink found — the page "
+                             "cannot ground a derivation")
+    comps = _components(ink)
+    if not comps:
+        raise BandIncomplete("no ink found — the page "
+                             "cannot ground a derivation")
+    med_h = statistics.median(c["y1"] - c["y0"] + 1
+                              for c in comps)
+    figures = [c for c in comps
+               if c["y1"] - c["y0"] + 1
+               > FIGURE_HEIGHT_SCALE * med_h]
+    fig_ids = {id(c) for c in figures}
+    text_comps = [c for c in comps if id(c) not in fig_ids]
+    if not text_comps:
+        raise BandIncomplete("no text ink found — only "
+                             "figures; no passage can be "
+                             "named on this page")
+    rows = _rows_of(text_comps, max(1, int(0.25 * med_h)))
+    if not rows:
+        raise BandIncomplete("no text rows found")
+    if len(rows) >= 2:
+        starts = [r["y0"] for r in rows]
+        pitch = statistics.median(
+            b - a for a, b in zip(starts, starts[1:]))
+    else:
+        pitch = rows[0]["y1"] - rows[0]["y0"] + 1
+    runs, cur = [], [rows[0]]
+    for r in rows[1:]:
+        if r["y0"] - cur[-1]["y0"] <= RUN_GAP_PITCHES * pitch:
+            cur.append(r)
+        else:
+            runs.append(cur)
+            cur = [r]
+    runs.append(cur)
+    entries = []
+    for run in runs:
+        for r in run:
+            x0 = min(c["x0"] for c in r["comps"])
+            x1 = max(c["x1"] for c in r["comps"])
+            entries.append({
+                "box": (x0, r["y0"], x1 + 1, r["y1"] + 1),
+                "frac": [round(x0 / w, 4),
+                         round(r["y0"] / h, 4),
+                         round((x1 + 1) / w, 4),
+                         round((r["y1"] + 1) / h, 4)],
+                "kind": "row", "row": r})
+    for c in figures:
+        entries.append({
+            "box": (c["x0"], c["y0"], c["x1"] + 1,
+                    c["y1"] + 1),
+            "frac": [round(c["x0"] / w, 4),
+                     round(c["y0"] / h, 4),
+                     round((c["x1"] + 1) / w, 4),
+                     round((c["y1"] + 1) / h, 4)],
+            "kind": "figure", "row": None})
+    entries.sort(key=lambda e: (e["frac"][1], e["frac"][0]))
+    # The word-gap scale over ALL rows (measure() computes
+    # its own over the block rows for the block record; the
+    # segment split is a per-row operation and takes the
+    # page-wide rhythm).
+    join = WORD_JOIN_FRAC * med_h
+    word_gaps = []
+    for r in rows:
+        ivs = sorted((c["x0"], c["x1"]) for c in r["comps"])
+        merged = [list(ivs[0])]
+        for a, b in ivs[1:]:
+            if a - merged[-1][1] - 1 <= join:
+                merged[-1][1] = max(merged[-1][1], b)
+            else:
+                merged.append([a, b])
+        word_gaps.extend(merged[i + 1][0] - merged[i][1] - 1
+                         for i in range(len(merged) - 1))
+    word_scale = statistics.median(word_gaps) if word_gaps \
+        else None
+    # Persistent gutters over ALL rows (measure()'s channel
+    # derivation, page-wide): x-channels blank in every row,
+    # wider than CHANNEL_GAP_SCALE x the word-gap scale.
+    union = []
+    for r in rows:
+        for c in r["comps"]:
+            union.append((c["x0"], c["x1"]))
+    union.sort()
+    segs = [list(union[0])]
+    for a, b in union[1:]:
+        if a <= segs[-1][1] + 1:
+            segs[-1][1] = max(segs[-1][1], b)
+        else:
+            segs.append([a, b])
+    channels = [(segs[i][1] + 1, segs[i + 1][0] - 1)
+                for i in range(len(segs) - 1)]
+    if word_scale is None:
+        gutters = [c for c in channels]
+    else:
+        gutters = [c for c in channels
+                   if c[1] - c[0] + 1
+                   > CHANNEL_GAP_SCALE * word_scale]
+    return entries, gutters, med_h, w, h
+
+
+def _row_segments(row, gutters):
+    """A row's ink segments: its components split at the
+    page's PERSISTENT gutters (channels blank in every
+    row — measure()'s own channel derivation). A wide gap
+    inside one line only (a right-aligned number, a
+    justified space) is NOT a gutter: the line stays one
+    segment and the band contains all its ink. Boxes in
+    pixels, x1/y1 exclusive, sorted by x0."""
+    comps = sorted(row["comps"], key=lambda c: c["x0"])
+    groups = {}
+    for c in comps:
+        span = sum(1 for (g0, _g1) in gutters if _g1 < c["x0"])
+        groups.setdefault(span, []).append(c)
+    return [(min(c["x0"] for c in s), min(c["y0"] for c in s),
+             max(c["x1"] for c in s) + 1,
+             max(c["y1"] for c in s) + 1)
+            for _k, s in sorted(groups.items())]
+
+
+def derive_band(path, block, passage, view=None):
+    """Derive the highlight band for a named passage
+    (v2.11, Class I — see the module docstring). `block`
+    is the asset's pool text_block: it must be a WHOLE-PAGE
+    measurement by this tool whose recorded inventory a
+    fresh measurement reproduces exactly — the naming is
+    grounded in that inventory or not at all. `passage`
+    is {"lines": [first, last]} (inventory indices);
+    `view` is the shot's crop [x0, y0, x1, y1] in
+    full-image fractions when the framing disambiguates
+    the passage's segment chain, else None.
+
+    Returns the derived record {"tool", "source_sha256",
+    "passage", "view", "lines", "rect"} — per-line segment
+    boxes and their union, in full-image fractions at the
+    measurer's 4-dp rounding. Deterministic: the same
+    page + inventory + naming derive the same record, so
+    a gate re-derives and compares exactly. Raises
+    BandIncomplete when no band can be constructed.
+    Never writes to the image or the block."""
+    if not isinstance(block, dict) \
+            or block.get("tool") != TOOL_ID:
+        raise BandIncomplete(
+            "the pool text_block is not a measurement by "
+            f"{TOOL_ID} — it cannot ground a derivation")
+    if [float(v) for v in (block.get("region")
+                           or [])] != [0.0, 0.0, 1.0, 1.0]:
+        raise BandIncomplete(
+            "the pool text_block is not a whole-page "
+            "measurement — a region inventory cannot "
+            "ground a derivation; re-measure the whole "
+            "page (v2.11, Class I)")
+    if not block.get("line_boxes"):
+        raise BandIncomplete(
+            "the pool text_block records no line inventory "
+            "— it cannot ground a derivation")
+    try:
+        fresh = measure(path)
+    except MeasureRefused as e:
+        raise BandIncomplete(
+            f"the page's own measurement refuses: {e}")
+    except ValueError as e:
+        raise BandIncomplete(
+            f"the page cannot be measured: {e}")
+    if fresh["source_sha256"] != block.get("source_sha256"):
+        raise BandIncomplete(
+            "the pool text_block's recorded source hash "
+            "does not match the bound page — the naming "
+            "cannot be grounded")
+    if fresh["line_boxes"] != [list(b) for b in
+                               block["line_boxes"]]:
+        raise BandIncomplete(
+            "the recorded line inventory does not match a "
+            "fresh measurement of the page — the naming "
+            "cannot be grounded")
+    for _k in ("x0", "y0", "x1", "y1", "lines",
+               "line_pitch", "line_pitch_x"):
+        if block.get(_k) != fresh.get(_k):
+            raise BandIncomplete(
+                f"the recorded block's {_k} does not match "
+                f"a fresh measurement of the page — the "
+                f"record must be the measurer's own output, "
+                f"not an edited copy")
+    # region_edge_ink is deliberately NOT compared: it is
+    # legacy region bookkeeping, not a derivation input,
+    # and the fix3 D9 control case plants a non-slicing
+    # value that must not refuse the packet. Slice
+    # evidence is the fresh partial record compared here
+    # plus the validator's own _block_sliced_edges.
+    if bool(block.get("partial")) != bool(fresh.get(
+            "partial")) \
+            or (block.get("partial_edges") or []) != (
+                fresh.get("partial_edges") or []):
+        raise BandIncomplete(
+            "the recorded block's partial evidence does "
+            "not match a fresh measurement of the page — "
+            "the naming cannot be grounded")
+    lines_idx = (passage or {}).get("lines") \
+        if isinstance(passage, dict) else None
+    if not isinstance(lines_idx, (list, tuple)) \
+            or len(lines_idx) != 2 \
+            or not all(isinstance(v, int)
+                       and not isinstance(v, bool)
+                       for v in lines_idx):
+        raise BandIncomplete(
+            "the passage naming is malformed — it must be "
+            "{'lines': [first, last]} with inventory "
+            "indices (v2.11, Class I)")
+    first, last = int(lines_idx[0]), int(lines_idx[1])
+    im = Image.open(path).convert("L")
+    entries, gutters, med_h, w, h = _page_inventory(im)
+    if [e["frac"] for e in entries] != fresh["line_boxes"]:
+        raise BandIncomplete(
+            "the page's line inventory could not be "
+            "rebuilt consistently — the naming cannot be "
+            "grounded")
+    if first < 0 or last < first or last >= len(entries):
+        raise BandIncomplete(
+            f"the passage span [{first}, {last}] names no "
+            f"lines of this page's {len(entries)}-line "
+            f"inventory")
+    span = entries[first:last + 1]
+    for e in span:
+        if e["kind"] != "row":
+            raise BandIncomplete(
+                "the passage names a figure-class line — "
+                "a highlight band covers printed lines; "
+                "choose a presentation from the approved "
+                "set (v2.11, Class I)")
+    # Partial evidence: a passage line whose ink the
+    # measurement frame may slice cannot be certified.
+    if fresh.get("partial"):
+        fx, fy = int(w * FRAME), int(h * FRAME)
+        edges = set(fresh.get("partial_edges") or [])
+        for e in span:
+            x0, y0, x1, y1 = e["box"]
+            if ("top" in edges and y0 <= fy) \
+                    or ("bottom" in edges and y1 >= h - fy) \
+                    or ("left" in edges and x0 <= fx) \
+                    or ("right" in edges and x1 >= w - fx):
+                raise BandIncomplete(
+                    "a passage line's ink touches the "
+                    "measurement frame on a sliced edge — "
+                    "its full ink cannot be certified "
+                    "(v2.11, Class I)")
+    seg_lists = [_row_segments(e["row"], gutters)
+                 for e in span]
+    # Segment chains: one segment per passage row, each
+    # x-overlapping the previous — a column of the page.
+    chains = [[s] for s in seg_lists[0]]
+    for segs in seg_lists[1:]:
+        nxt = []
+        for ch in chains:
+            last_box = ch[-1]
+            cands = [s for s in segs
+                     if min(s[2], last_box[2])
+                     - max(s[0], last_box[0]) > 0]
+            if not cands:
+                continue
+            best = max(cands, key=lambda s: (
+                min(s[2], last_box[2])
+                - max(s[0], last_box[0]), -s[0]))
+            nxt.append(ch + [best])
+        chains = nxt
+        if not chains:
+            break
+    chains = [c for c in chains if len(c) == len(span)]
+    seen = set()
+    uniq = []
+    for c in chains:
+        key = tuple(c)
+        if key not in seen:
+            seen.add(key)
+            uniq.append(c)
+    chains = uniq
+    view_rec = None
+    if view is not None:
+        if isinstance(view, dict):
+            # the shotlist crop shape {x0, y0, x1, y1}
+            view = [view.get("x0"), view.get("y0"),
+                    view.get("x1"), view.get("y1")]
+        try:
+            view_rec = [float(v) for v in view]
+            vx0, vy0 = view_rec[0] * w, view_rec[1] * h
+            vx1, vy1 = view_rec[2] * w, view_rec[3] * h
+        except (TypeError, ValueError, IndexError):
+            raise BandIncomplete(
+                "the view (shot crop) is malformed — the "
+                "passage's segment chain cannot be chosen")
+        chains = [c for c in chains
+                  if min(max(s[2] for s in c), vx1)
+                  - max(min(s[0] for s in c), vx0) > 0
+                  and min(max(s[3] for s in c), vy1)
+                  - max(min(s[1] for s in c), vy0) > 0]
+    if len(chains) != 1:
+        raise BandIncomplete(
+            f"the passage's segment chain is not uniquely "
+            f"determined ({len(chains)} candidate(s)) — "
+            f"the naming plus framing must pick exactly "
+            f"one column of the page (v2.11, Class I)")
+    chosen = chains[0]
+    pitch_px = float(block["line_pitch"]) * h
+    margin_m = BAND_MARGIN_PITCH_FRAC * pitch_px
+    out_lines = []
+    for k, seg in enumerate(chosen):
+        entry = span[k]
+        row_segs = seg_lists[k]
+        sx0, sy0, sx1, sy1 = seg
+        # Horizontal caps: the same row's other segments.
+        lefts = [s for s in row_segs if s[2] <= sx0]
+        rights = [s for s in row_segs if s[0] >= sx1]
+        if lefts:
+            gap = sx0 - max(s[2] for s in lefts)
+            m = min(margin_m, gap / 2)
+            if m < BAND_MIN_MARGIN_PX:
+                raise BandIncomplete(
+                    "the gutter beside a passage line "
+                    "leaves no safe margin — the band is "
+                    "unconstructable (v2.11, Class I)")
+            ex0 = sx0 - m
+        else:
+            ex0 = max(0.0, sx0 - margin_m)
+        if rights:
+            gap = min(s[0] for s in rights) - sx1
+            m = min(margin_m, gap / 2)
+            if m < BAND_MIN_MARGIN_PX:
+                raise BandIncomplete(
+                    "the gutter beside a passage line "
+                    "leaves no safe margin — the band is "
+                    "unconstructable (v2.11, Class I)")
+            ex1 = sx1 + m
+        else:
+            ex1 = min(float(w), sx1 + margin_m)
+        # Vertical caps: ALL nearby ink — every inventory
+        # entry whose box x-meets the expanded segment.
+        above, below = [], []
+        for e in entries:
+            if e is entry:
+                continue
+            bx0, by0, bx1, by1 = e["box"]
+            if min(bx1, ex1) - max(bx0, ex0) <= 0:
+                continue
+            if by1 <= sy0:
+                above.append(e)
+            elif by0 >= sy1:
+                below.append(e)
+            else:
+                raise BandIncomplete(
+                    "neighbour ink interleaves a passage "
+                    "line's band — no horizontal band "
+                    "contains the line without the "
+                    "neighbour (v2.11, Class I)")
+        if above:
+            gap = sy0 - max(e["box"][3] for e in above)
+            m = min(margin_m, gap / 2)
+            if m < BAND_MIN_MARGIN_PX:
+                raise BandIncomplete(
+                    "the lines above a passage line leave "
+                    "no safe margin — the band is "
+                    "unconstructable (v2.11, Class I)")
+            ey0 = sy0 - m
+        else:
+            ey0 = max(0.0, sy0 - margin_m)
+        if below:
+            gap = min(e["box"][1] for e in below) - sy1
+            m = min(margin_m, gap / 2)
+            if m < BAND_MIN_MARGIN_PX:
+                raise BandIncomplete(
+                    "the lines below a passage line leave "
+                    "no safe margin — the band is "
+                    "unconstructable (v2.11, Class I)")
+            ey1 = sy1 + m
+        else:
+            ey1 = min(float(h), sy1 + margin_m)
+        out_lines.append([round(ex0 / w, 4),
+                          round(ey0 / h, 4),
+                          round(ex1 / w, 4),
+                          round(ey1 / h, 4)])
+    rect = [min(s[0] for s in out_lines),
+            min(s[1] for s in out_lines),
+            max(s[2] for s in out_lines),
+            max(s[3] for s in out_lines)]
+    return {"tool": TOOL_ID,
+            "source_sha256": fresh["source_sha256"],
+            "passage": [first, last],
+            "view": view_rec,
+            "lines": out_lines,
+            "rect": rect}
+
+
 def check_ingest_completeness(path, block):
     """The ingest completeness check (v2.11, Class G — the
     owned deliverable consumed by Class I): every ink pixel
@@ -651,7 +1097,8 @@ if __name__ == "__main__":
     for _a in sys.argv[1:]:
         if _skip:
             _skip = False
-        elif _a in ("--region", "--completeness"):
+        elif _a in ("--region", "--completeness",
+                    "--passage", "--view"):
             _skip = True
         elif not _a.startswith("--"):
             args.append(_a)
@@ -659,6 +1106,27 @@ if __name__ == "__main__":
     if "--region" in sys.argv:
         i = sys.argv.index("--region")
         region = tuple(float(x) for x in sys.argv[i + 1].split(","))
+    if "--passage" in sys.argv:
+        i = sys.argv.index("--passage")
+        _fl = [int(x) for x in sys.argv[i + 1].split(",")]
+        _view = None
+        if "--view" in sys.argv:
+            j = sys.argv.index("--view")
+            _view = [float(x)
+                     for x in sys.argv[j + 1].split(",")]
+        try:
+            _block = measure(Path(args[0]))
+        except MeasureRefused as e:
+            print(f"REFUSED: {e}")
+            sys.exit(3)
+        try:
+            _rec = derive_band(Path(args[0]), _block,
+                               {"lines": _fl}, view=_view)
+        except BandIncomplete as e:
+            print(f"INCOMPLETE: {e}")
+            sys.exit(1)
+        print(json.dumps(_rec))
+        sys.exit(0)
     if "--completeness" in sys.argv:
         i = sys.argv.index("--completeness")
         rec = json.loads(Path(sys.argv[i + 1]).read_text())

@@ -173,10 +173,34 @@ def validator_packet(tmp, tb_mut=None, shots_mut=None):
     cues = json.loads((FIX2 / "d_ok" / "c.json").read_text())
     if tb_mut is not None:
         tb = dict(pool["assets"]["A1"]["text_block"])
+        orig_block = dict(tb)
         tb_mut(tb)
         pool["assets"]["A1"]["text_block"] = tb
-        shotlist["shots"][0]["props"]["band"] = {
-            k: tb[k] for k in ("x0", "y0", "x1", "y1")}
+        # v2.11 Batch 8 (CE-B8-1): the packet's banded shot
+        # converts to the Class I regime — the passage is
+        # recovered from the packet's original block against
+        # the measured inventory, and the derived record is
+        # recorded when the (mutated) block can ground a
+        # derivation. A block that cannot ground one (the
+        # region-less/null variants) leaves the shot with a
+        # passage and no record, and the validator's verdict
+        # on it is the INCOMPLETE under test.
+        import measure_text_block as _mtb
+        _full = _mtb.measure(FIX2 / "assets" / "doc.png")
+        _rows = [i for i, b in enumerate(_full["line_boxes"])
+                 if min(b[3], orig_block["y1"])
+                 - max(b[1], orig_block["y0"])
+                 >= 0.4 * (b[3] - b[1])]
+        _props = shotlist["shots"][0]["props"]
+        _props.pop("band", None)
+        _props.pop("bandWindow", None)
+        _props["passage"] = {"lines": [_rows[0], _rows[-1]]}
+        try:
+            _props["band_derived"] = _mtb.derive_band(
+                FIX2 / "assets" / "doc.png", tb,
+                {"lines": [_rows[0], _rows[-1]]})
+        except Exception:
+            _props.pop("band_derived", None)
     if shots_mut is not None:
         shots_mut(shotlist)
     sp, pp, cp = tmp / "s.json", tmp / "p.json", tmp / "c.json"

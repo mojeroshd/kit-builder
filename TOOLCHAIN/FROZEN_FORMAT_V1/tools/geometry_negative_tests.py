@@ -71,7 +71,43 @@ def main() -> int:
             if f and not (assets / f).exists():
                 Image.new("RGB", (1600, 1000), (90, 80, 70)).save(
                     assets / f)
-        r = run(["node", str(GEOMETRY), str(GOLDENS),
+        # v2.11 Batch 8 (CE-B8-1): the goldens file is
+        # pinned and keeps its authored bands; the geometry
+        # run consumes a converted COPY — each band (in
+        # crop-view coordinates, per B-F3) is mapped back
+        # to full-image fractions and sliced into three
+        # line rects as the derived record layout consumes,
+        # so the resolved band boxes are exactly the
+        # golden ones. Provenance is the validator's axis,
+        # not this layer's (the suite's own premise).
+        for g in golden["shots"]:
+            p = g.get("props") or {}
+            band = p.pop("band", None)
+            p.pop("bandWindow", None)
+            if band is None:
+                continue
+            crop = p.get("crop")
+            if crop:
+                fx0 = crop["x0"] + band["x0"] * (
+                    crop["x1"] - crop["x0"])
+                fy0 = crop["y0"] + band["y0"] * (
+                    crop["y1"] - crop["y0"])
+                fx1 = crop["x0"] + band["x1"] * (
+                    crop["x1"] - crop["x0"])
+                fy1 = crop["y0"] + band["y1"] * (
+                    crop["y1"] - crop["y0"])
+            else:
+                fx0, fy0 = band["x0"], band["y0"]
+                fx1, fy1 = band["x1"], band["y1"]
+            lines = [[fx0, fy0 + (fy1 - fy0) * i / 3,
+                      fx1, fy0 + (fy1 - fy0) * (i + 1) / 3]
+                     for i in range(3)]
+            p["passage"] = {"lines": [0, 2]}
+            p["band_derived"] = {
+                "lines": lines, "rect": [fx0, fy0, fx1, fy1]}
+        golden_path = td / "golden-converted.json"
+        golden_path.write_text(json.dumps(golden))
+        r = run(["node", str(GEOMETRY), str(golden_path),
                  "--assets-dir", str(assets)])
         expect("GOOD golden props pass the geometry check",
                r.returncode == 0, r.stdout[-300:] + r.stderr[-300:])

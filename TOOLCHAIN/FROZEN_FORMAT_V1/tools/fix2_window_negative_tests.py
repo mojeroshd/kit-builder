@@ -121,8 +121,10 @@ expect("fix2 #9 quote present across its window passes",
 # --- item 22: band_draw missing + count == 0 ------------------
 DSHOT = {"shot_id": "D1", "start": 0, "end": 8,
          "duration_s": 8, "template": "DocPage",
-         "props": {"band": {"x0": 0.1, "y0": 0.3,
-                            "x1": 0.9, "y1": 0.5}}}
+         # v2.11 Batch 8 (CE-B8-3): bandedness is keyed on
+         # props.passage — the authored band rectangle is
+         # deleted (Class I).
+         "props": {"passage": {"lines": [0, 2]}}}
 DMF = {"env": {"fps": 30}, "shots": [
     {"shot_id": "D1", "elements": []}]}
 rec = wg.compute({"shots": [DSHOT]}, DMF, LIMITS)["window_gates"]

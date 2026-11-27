@@ -38,21 +38,18 @@ VALIDATOR = HERE / "validate_shotlist.py"
 CREDIT = "Gazette of the United States · Public domain"
 
 
+# v2.11 Batch 8 (CE-B8-1): the band surface converts to
+# Class I — main() measures the drawn page and derives
+# the band for the passage the old authored band covered
+# (full-image (0.1087, 0.4075)-(0.8913, 0.5925)); the
+# derived props live here and doc_props merges them.
+_DERIVED = {}
+
+
 def doc_props(move=None):
-    # v2.9 fixture correction (harvest-7 audit-5 B-F3): with a
-    # crop set, layout reads band coordinates in the CROP
-    # VIEW's coordinates (src/layout.mjs, iteration -04 note).
-    # This fixture previously carried the band in full-image
-    # coordinates next to a crop that did not even contain the
-    # text block — it passed only because the v2.7 validator
-    # ignored the crop (the B-F3 defect itself). The crop now
-    # contains the text block and the band is its crop-view
-    # rect: (0.1087, 0.4075)-(0.8913, 0.5925) full-image.
     props = {
         "docAspect": 0.632,
-        "band": {"x0": 0.1172, "y0": 0.26875,
-                 "x1": 0.9613, "y1": 0.73125},
-        "bandWindow": {"out": 5.8, "reveal": [1.2, 2.6]},
+        **_DERIVED,
         "caption": {"text": "THE ACT OF MARCH 15, 1837",
                     "reveal": [0.4, 1.0], "out": 5.8},
         "focus": {"x0": 0.06, "y0": 0.34, "x1": 0.94, "y1": 0.66},
@@ -99,9 +96,40 @@ def main() -> int:
             dr = ImageDraw.Draw(img)
             for row in range(6):
                 y = 420 + row * 28
-                dr.line([(80, y), (550, y)], fill=(20, 18, 16),
-                        width=7)
+                # v2.11 Batch 8 (CE-B8-1): word-bar
+                # segments, not single strokes — a solid
+                # 470 px stroke is furniture to the shared
+                # measurer and the page would measure as
+                # inkless; the bars are the text the band
+                # derivation grounds on.
+                x = 80
+                while x < 550:
+                    seg = min(x + 70, 550)
+                    dr.rectangle([x, y, seg, y + 7],
+                                 fill=(20, 18, 16))
+                    x = seg + 10
             img.save(assets / f"page-{i}.jpg")
+            # v2.11 Batch 8 (CE-B8-1): the pool block is
+            # the page's real measurement (the L418
+            # fixture-correction pattern, completed): the
+            # hand-shaped block cannot ground a derivation.
+            import measure_text_block as _mtb
+            _tb = _mtb.measure(assets / f"page-{i}.jpg")
+            if i == 1:
+                _rows = [j for j, b in
+                         enumerate(_tb["line_boxes"])
+                         if min(b[3], 0.5925)
+                         - max(b[1], 0.4075)
+                         >= 0.4 * (b[3] - b[1])]
+                _span = [_rows[0], _rows[-1]]
+                _rec = _mtb.derive_band(
+                    assets / "page-1.jpg", _tb,
+                    {"lines": _span},
+                    view={"x0": 0.0, "y0": 0.30,
+                          "x1": 0.9272, "y1": 0.70})
+                _DERIVED.update({
+                    "passage": {"lines": _span},
+                    "band_derived": _rec})
             pool_assets[f"page-{i}"] = {
                 "file": f"page-{i}.jpg", "verdict": "PASS",
                 "audit_verdict": "PASS",
@@ -109,27 +137,7 @@ def main() -> int:
                                     "of the United States, 1792.",
                 "narration_line": "the bankers met at noon",
                 "credit": CREDIT, "content_class": "document",
-                # v2.7 D4: the fixture band fits this text block.
-                # v2.10 (harvest-8 M1): the block records the
-                # page's true source hash — provenance no
-                # longer skips hash-less blocks silently (it
-                # reports INCOMPLETE and the run is not a
-                # PASS), so the fixture carries the provenance
-                # a measured block always has (the L418
-                # fixture-correction pattern).
-                "text_block": {"x0": 0.1087, "y0": 0.4075,
-                               "x1": 0.8913, "y1": 0.5925,
-                               # v2.11 (CE-3, F-33): the
-                               # measurer always records the
-                               # region key. v2.11 Batch 4
-                               # (CE-B4-2): the 2.11 measurer
-                               # records the whole page as
-                               # [0.0, 0.0, 1.0, 1.0]; a null
-                               # region now records INCOMPLETE.
-                               "region": [0.0, 0.0, 1.0, 1.0],
-                               "source_sha256": hashlib.sha256(
-                                   (assets / f"page-{i}.jpg")
-                                   .read_bytes()).hexdigest()},
+                "text_block": _tb,
             }
         (td / "pool.json").write_text(json.dumps({"assets": pool_assets}))
 

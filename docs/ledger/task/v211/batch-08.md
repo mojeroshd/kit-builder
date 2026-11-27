@@ -106,8 +106,36 @@ Full sweep via `runtime/v211-batch8-work/run_suites.sh
 baseline` (every `scripts/test_*.py` + every FROZEN
 `*_negative_tests.py`/`negative_tests.py` under py3.12,
 plus the interpreter-sensitive set under py3.13+kitdeps313).
-Result: PENDING — filled in when the sweep lands, before
-the implementation commit.
+Result (summary + per-suite logs in
+`runtime/v211-batch8-work/baseline/`):
+
+- Every `scripts/test_*.py` green EXCEPT
+  test_v211_batch6 rc=1 under py3.12 — the known
+  interpreter gap (py3.13 run rc=0).
+- Pre-existing frozen-suite reds at 1bd6bac, all with
+  signatures this batch must reproduce EXACTLY (not
+  chase, not worsen):
+  - asset_mix / preflight / window_gates negative tests
+    (both interpreters) and the v27 frozen battery's
+    window_gates + preflight sub-batteries — ALL rooted
+    in ONE defect at HEAD: `still_preflight.py` main()
+    calls run_face_layer with a `face_rows` name that is
+    never assigned anywhere in the file (verified:
+    `git show HEAD:...still_preflight.py | grep -c
+    face_rows` = 1, the use only). A Batch 6 leftover in
+    the face layer's main() wiring — outside this
+    batch's scope (Class B/F surfaces); reported here
+    for the coordinator and the pre-merge replay.
+  - text_scan_negative_tests rc=1 — OCR could not run
+    in this environment (pre-existing).
+- measure() golden records for the five E10 pages +
+  fix2 doc.png (whole-page and two region measures)
+  captured pre-change in
+  `runtime/v211-batch8-work/golden-before.json`; the
+  post-change capture is byte-identical (this batch does
+  not modify measure()'s code path at all — derive_band
+  reuses its private machinery and asserts its inventory
+  against a fresh measure() record).
 
 Goldens at baseline: `git status` clean at 1bd6bac.
 
@@ -345,6 +373,19 @@ here with evidence before the batch closes.
   is expected to re-run green UNCHANGED at the exit
   check; if the run shows otherwise, the fixture is
   migrated here with the reason recorded.
+- **CE-B8-8 (edge-grid drawn ink, added at close with
+  evidence)**: run_edge_grid's drawn band lines switch
+  from the float recipe (0.15 offset, 0.7 height) to
+  integer raster-safe proportions (0.2 offset, 0.6
+  height). Evidence: the band-wide case's footprint
+  pitch is 14.6 px; the float recipe rasterizes its
+  lines 2–3 px apart — a page no band can be derived
+  on (half-gap below the oracle's 2 px tolerance), so
+  the grid's tier-1 self-check could not go green
+  under Class I for reasons unrelated to any case's
+  data. Case data (band rect, crop, aspect) is
+  unchanged; only the synthetic ink's leading is drawn
+  at integer pixels.
 
 ## 5. Fixture plan (`scripts/test_v211_batch8.py`)
 
@@ -422,3 +463,248 @@ I-7's manifest builds (node build_manifest.mjs).
 **Exit check**: Batch 6's B-07 (scripts/test_v211_batch6.py,
 py3.13 + kitdeps313) re-runs at this batch's exit; the
 result is recorded in §7.
+
+## 6. Implementation (as built)
+
+- **measure_text_block.py** — `derive_band(path, block,
+  passage, view=None)` added beside `measure()` (which
+  is NOT modified; golden measure records captured
+  before/after are byte-identical). It re-runs the
+  shared routine's private machinery via two new
+  helpers: `_page_inventory` (every inventory entry —
+  text rows and figure boxes — in measure()'s order)
+  and `_row_segments` (a row's components split at the
+  page's PERSISTENT gutters: x-channels blank in every
+  row, wider than CHANNEL_GAP_SCALE × the page word-gap
+  scale — measure()'s own channel derivation, applied
+  page-wide). Per passage line, the segment is chosen
+  by x-continuity chains across the span (the shot's
+  crop `view`, when present, filters chains; exactly
+  one surviving chain or BandIncomplete). Each line's
+  band = segment ink + fixed margin
+  (BAND_MARGIN_PITCH_FRAC = 0.5 × page pitch), capped
+  at the midpoint to ALL nearby ink (vertical: nearest
+  x-overlapping inventory entry; horizontal: nearest
+  same-row segment — same-row segments are all the ink
+  that y-overlaps the line's band, so the cap population
+  is complete). Any side's capped margin <
+  BAND_MIN_MARGIN_PX = 2 (the oracle's own tolerance)
+  → BandIncomplete; a figure entry in the passage, a
+  sliced-edge line (fresh partial evidence), neighbour
+  ink interleaving the segment's y-band, or any
+  recorded-vs-fresh measurement mismatch (line_boxes,
+  source hash, box, pitch, partial evidence) →
+  BandIncomplete. Record: {tool, source_sha256,
+  passage, view, lines (per-line 4dp fraction rects),
+  rect (union)}. CLI: `--passage F,L [--view …]`,
+  INCOMPLETE + exit 1 on BandIncomplete.
+- **layout.mjs** — `derivedBandRects(shot, crop)` maps
+  the record into view coordinates. `props.band` /
+  `props.bandWindow` present → LimitError; a banded
+  shot (props.passage) with a missing/malformed record
+  → LimitError. The band element gains `lines`
+  (per-segment doc base-frame px), keeps union
+  bbox/frames; frames = frames(fps, 0, duration_s);
+  draw = {from: 0, to: landS}; landS below
+  gates.docpage_band_min_draw_s → LimitError.
+  templates.tsx paints per-line segment divs from the
+  band ELEMENT (union-bbox container, draw clip sweep);
+  `shot.props.band` is no longer read anywhere in src.
+- **validate_shotlist.py** — `check_band_fit` DELETED,
+  replaced by `check_band_derived`: deleted-key
+  violations for props.band/bandWindow; passage shape;
+  pool block not a whole-page current measurement →
+  INCOMPLETE; sliced-edge passage contact (via the
+  KEPT `_block_sliced_edges`) → INCOMPLETE; provenance
+  (recorded source hash ≠ bound file hash) → VIOLATION
+  (the old check's A4 property, preserved); Batch 4's
+  ingest completeness (cannot run → INCOMPLETE,
+  uncovered ink → VIOLATION); re-derivation equality
+  (BandIncomplete → INCOMPLETE; record ≠ re-derived →
+  VIOLATION; derivable-but-unrecorded → VIOLATION).
+  `gates.band_fit_margin_frac` removed from limits.json
+  + limits.mjs (its only consumer was the deleted
+  check). contracts.json + contracts.mjs
+  `highlight_binding` text updated to the Class I
+  mechanism (1-line diff each).
+- **window_gates.py** — gate_band_draw's shotlist
+  fallback branch DELETED; band_draw_missing re-keyed
+  on props.passage (CE-B8-3).
+- **still_preflight.py** — the band layer is factored
+  into `run_band_layer(...)`; banded keyed on
+  props.passage; a band element without `lines` fails
+  the layer; new `band_boundary_sheet()` writes
+  `band-edges/<sid>_sheet.png` (union bbox + 24 px,
+  2×, label bar, each segment outline in (220,30,30)
+  width 3), content-checked (stddev > 1.0) and recorded
+  in band_fit[sid]["sheet"] {file, sha256} (CE-B8-5).
+- **run_edge_grid.py** — build_grid converts banded
+  golden cases after measuring the drawn page: band/
+  bandWindow popped, passage = whole inventory,
+  band_derived = derive_band result (CE-B8-4).
+
+### Post-mortems (failures met while building, root-caused before retry)
+
+- **PM-B8-1 (row split too eager)**: the first segment
+  rule split a row at any gap > 2.5 × word scale.
+  E10_08's line 38 failed containment: a one-row wide
+  gap is not a column gutter. Root cause: gutter-hood
+  is a PAGE property (blank in every row), not a row
+  property. Fix: segments split only at persistent
+  gutters (above). The same evidence showed line 38's
+  inventory box is inflated by a 3 px speck across the
+  gutter at 0.843–0.936 (the row's text ends at 0.7585);
+  the fixture's containment is therefore measured
+  against the row's component ink inside the segment's
+  gutter span, computed from the shared routine's
+  component inventory — never from the derivation's own
+  segment selection.
+- **PM-B8-2 (cramped plant absorbed)**: the first
+  unconstructable plant (2 px gap, 30 px bars) did not
+  refuse — the shared routine's row grouping
+  (join gap = 0.25 × median component height) absorbs
+  a 2–3 px gap into ONE row at that scale, so the
+  passage spanned ordinary rows. The plant was rebuilt
+  at the scale where the rows stay distinct (8 px bars,
+  3 px gap, join gap 2 px) and the refusal is the
+  margin cap (half-gap 1.5 px < 2 px). The figure plant
+  was likewise rebuilt: a solid rectangle is stripped
+  as furniture before classification; the plant is now
+  a thick X (one connected component, no furniture
+  run), which the inventory classifies as a figure.
+- **PM-B8-3 (I-5 oracle axis)**: the first I-5 draft
+  called band_verdict with a caller margin of 5 px —
+  that tests the oracle's bounds-agreement axis
+  (Batch 5's own fixture axis), not the derived band.
+  The derived margin is the midpoint cap itself; I-5
+  asserts the oracle's slicing() + band_verdict WITHOUT
+  a caller margin (the axis check_render section D
+  consumes), shifted 6 px → FAIL.
+- **PM-B8-4 (baseline red, NOT this batch)**: at
+  1bd6bac, still_preflight.py main() passes an
+  undefined name `face_rows` to run_face_layer
+  (verified at HEAD: the name occurs once — the use).
+  This is the single root of the baseline reds in
+  asset_mix / preflight / window_gates negative tests
+  (both interpreters) and the v27 battery's
+  window_gates/preflight sub-batteries. It is a Batch 6
+  leftover on the Class B/F surface — OUT OF SCOPE for
+  Batch 8-I; recorded here for the coordinator and the
+  pre-merge replay. This batch's sweep must reproduce
+  that signature EXACTLY, neither better nor worse.
+- **PM-B8-5 (equality set too wide)**: derive_band's
+  recorded-vs-fresh equality initially compared
+  region_edge_ink too. The fix3 D9 control case (a
+  whole-page block with region_edge_ink planted for an
+  edge the block does not reach — standing expectation:
+  PASS, "not a slice") refused INCOMPLETE.
+  region_edge_ink is legacy region bookkeeping, not a
+  derivation input; it is excluded from the equality
+  set with the reason recorded in the code. Slice
+  protection is unchanged: the partial/partial_edges
+  comparison stays, and the validator separately
+  applies _block_sliced_edges to the passage. The
+  companion D9 legacy region case is re-planted as
+  INCOMPLETE under CE-B8-1/CE-B8-2 (a sub-page region
+  block cannot ground a derivation at all).
+- **PM-B8-6 (view shape contract)**: derive_band's
+  view parsing accepted only a sequence; shotlist
+  crops are dicts ({x0, y0, x1, y1}), so a dict view
+  raised "the view is malformed". The defect hid
+  because every corpus derivation exercised at the
+  time had crop=None (the validator converts the crop
+  to a list before calling). derive_band now
+  normalizes a dict view at entry; fix2's f3a case
+  (cropped packet) exercises the dict path end to end.
+- **PM-B8-7 (LAB S7 framing)**: Batch 5's converted
+  LAB corpus failed on one shot: S7 (pan-h). Its
+  derived band IS the passage's ink (view x
+  0.07–0.984) where the authored band was narrower
+  than the ink, so the pan-h end framings no longer
+  keep the first/last lines inside the safe frame.
+  The correction is the authoring act the layout
+  error itself names — re-crop the excerpt so the
+  spoken lines sit nearer the centre — recorded in
+  the conversion as LAB_RECROPS (same vertical
+  window, x widened 0.06–0.86 → 0.0–0.97; verified
+  solo at 1080p before the full re-run). The rule
+  was not relaxed and the passage was not narrowed.
+
+## 7. Results
+
+**Batch 8 fixtures** (`scripts/test_v211_batch8.py`,
+18 tests): RED run recorded before implementation
+(`fixtures-red-batch8.txt` — every fixture failing
+against 1bd6bac); GREEN run on the final tree:
+**OK, rc=0** (`fixtures-green-batch8.txt`, refreshed
+after the last measurer edits — PM-B8-5/PM-B8-6 — so
+the receipt covers the committed code). Every row-12
+fixture lands: I-1 five E10 shots derive contained
+bands; I-2 E10_37 anchors to the spoken lines; I-3
+unconstructable + figure passages record INCOMPLETE;
+I-4 authored band/bandWindow rejected by validator
+and layout, shifted record refused by re-derivation;
+I-5 the 6 px shift fails the oracle's perimeter
+check; I-6 gutter over-coverage refused (midpoint cap
++ ingest completeness); I-7 camera/timing derive
+(draw == the layout-computed land_s; a changed
+landing changes the draw; no authored values); I-8
+derivation non-destructive (file hash + measure()
+record identical around it); I-9 boundary contact
+sheets generated into the pack with recorded hashes,
+and the shifted band's sheet shows the defect the
+oracle records.
+
+**Golden stability**: measure() is unmodified (the
+diff adds derive_band and its helpers after it);
+golden measure records captured before/after are
+byte-identical (runtime/v211-batch8-work/
+golden-before.json == golden-after.json).
+
+**Exit check (brief, Batch 8)**: Batch 6's B-07
+(`test_b07_docpage_band_over_printed_portrait_fails`)
+re-ran at this batch's exit under the runtime
+py3.13 + kitdeps313: scripts/test_v211_batch6.py,
+34 tests, **OK, rc=0** — B-07 green UNCHANGED, as
+CE-B8-7 predicted (it hand-builds the manifest band
+element, whose core shape this batch preserves).
+
+**Sweep reconciliation** (full sweep baseline at
+1bd6bac vs post-change; every mover accounted for):
+
+| suite | baseline | final | disposition |
+|---|---|---|---|
+| test_v211_batch8 | — (new) | rc=0 | this batch |
+| test_v211_batch1 / batch4 | rc=0 | rc=0 | migrated (CE-B8-1/CE-B8-2); re-run green on the final tree |
+| test_v211_batch5 | rc=0 | rc=0 | corpus conversion in memory (CE-B8-1) + LAB_RECROPS (PM-B8-7); 19 tests OK (skipped=1, as baseline) |
+| test_v211_batch7 | rc=0 | rc=0 | its only failure was the E-2 re-run of Batch 5's coverage — same root, fixed with Batch 5 |
+| fix2_validator | rc=0 | PASS | band cases converted; B-F1/F2/F3 re-planted in Class I shapes (CE-B8-1) |
+| fix3_validator | rc=0 | ALL PASS | variant() converted; D9 partial + legacy region re-planted INCOMPLETE (CE-B8-1/2); D9 non-adjacent control restored by PM-B8-5 |
+| fix2_window | rc=0 | PASS | bandedness re-keyed on props.passage (CE-B8-3) |
+| window_gates (py3.12 + py313) | rc=1 | rc=1 | UNCHANGED red: the PM-B8-4 face_rows signature, byte-identical modulo tmp paths |
+| fixbuild_adjacency | rc=0 | PASS | page redrawn as word bars; measured block; derived props (CE-B8-1) |
+| geometry | rc=0 | PASS | converted copy of the goldens (goldens file untouched, pins intact) |
+| harvest7 | rc=0 | PASS (0 failing) | named-band assertions re-planted to the deleted-key refusal (CE-B8-1) |
+| text_fit | rc=0 | PASS (5/5) | E9 packet converted on a copy; packet on disk untouched |
+| edge_grid | rc=0 | PASS | CE-B8-4 conversion + CE-B8-8 drawn-ink proportions |
+| negative_tests | rc=0 | PASS | A1 page/pool converted; -05/-06, wide-band and all six camera-move cases green on derived bands |
+| v27 battery | rc=1 | rc=1 | signature IDENTICAL to baseline: only the window_gates + preflight sub-batteries fail (PM-B8-4 root) |
+| asset_mix / preflight (both interpreters), fix3_face (py3.12), test_v211_batch6 (py3.12) | rc=1 | rc=1 | UNCHANGED reds: PM-B8-4 face_rows signature / known interpreter gap, exactly as baseline |
+| text_scan | rc=1 | rc=0 | IMPROVEMENT, not this batch: the baseline run's OCR could not run in this VM ("OCR could not run for 1 shot(s)"); the post run's OCR works and all 5 cases pass. No text_scan code was touched. |
+| all other suites | — | — | rc unchanged from baseline |
+
+**Named residuals** (per row 12): measurement
+quality is carried by G (merged inventory rows —
+e.g. E10_37's row 4 ≈ 3 printed lines — bound the
+derivation's granularity to the inventory line);
+wrong-passage selection is watched by ingest
+completeness + the band-boundary contact sheets.
+F-2 (quote backdrops as preflight assets) remains
+the E11 pipeline follow-up recorded at Batch 6.
+The PM-B8-4 face_rows defect remains open for the
+coordinator / pre-merge replay (Class B/F surface).
+
+**Lessons**: `lessons-pending-batch8.json` (5
+lessons, append-ready; append_lesson.py NOT run —
+the coordinator appends after convergence, per the
+round's standing arrangement).

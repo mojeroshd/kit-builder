@@ -53,6 +53,86 @@ def oracle():
     return _load("pixel_oracle")
 
 
+E10_ASSETS = STUDIO / "runtime" / "e10" / "scenes" / "assets"
+LAB_DIR = STUDIO / "runtime" / "lab-v29" / "frozen"
+LAB_ASSETS = LAB_DIR / "pool-src-files"
+_MEASURE_CACHE = {}
+
+# LAB S7 (pan-h): the shipped crop ends at x1 0.86 while
+# the passage's last line's ink reaches 0.847 of the page
+# — under the authored band (narrower than the ink) the
+# end framings held, but the derived band IS the ink
+# (view x 0.07-0.984) and the pan-h end framings no
+# longer keep the first/last lines inside the safe
+# frame. The Class I authoring answer is the one the
+# layout error itself names — re-crop the excerpt so
+# the spoken lines sit nearer the centre: same vertical
+# window, wider horizontal frame (verified: the shot
+# then builds at 1080p and 540p).
+LAB_RECROPS = {"S7": {"x0": 0.0, "y0": 0.713,
+                      "x1": 0.97, "y1": 0.87}}
+
+
+def convert_corpus_bands(shotlist, pool, assets_dir):
+    """v2.11 Batch 8 (CE-B8-1): convert a corpus packet's
+    banded DocPages to the Class I regime in memory — the
+    authored band/bandWindow are deleted; the passage is
+    recovered from the pool block (E10) or, where the pool
+    carries no block (LAB), from the band's full-image
+    footprint through the shot's crop; the record is
+    derived from the page's measured ink. Batch 5's
+    asserted properties (registration space/via/bbox) are
+    unaffected: the band element still exists, derived
+    from the same lines the authored band covered."""
+    mtb = _load("measure_text_block")
+    for shot in shotlist["shots"]:
+        props = shot.get("props") or {}
+        if "band" not in props and "bandWindow" not in props:
+            continue
+        band = props.pop("band", None)
+        props.pop("bandWindow", None)
+        asset = pool["assets"][shot["asset_id"]]
+        page = assets_dir / asset["file"]
+        if page not in _MEASURE_CACHE:
+            _MEASURE_CACHE[page] = mtb.measure(page)
+        block = _MEASURE_CACHE[page]
+        tb = asset.get("text_block") or {}
+        if "x0" in tb:
+            rect = tb
+        else:
+            crop = props.get("crop")
+            if crop:
+                rect = {
+                    "x0": crop["x0"] + band["x0"]
+                    * (crop["x1"] - crop["x0"]),
+                    "y0": crop["y0"] + band["y0"]
+                    * (crop["y1"] - crop["y0"]),
+                    "x1": crop["x0"] + band["x1"]
+                    * (crop["x1"] - crop["x0"]),
+                    "y1": crop["y0"] + band["y1"]
+                    * (crop["y1"] - crop["y0"])}
+            else:
+                rect = band
+        lbs = block["line_boxes"]
+        med_h = sorted(b[3] - b[1] for b in lbs)[len(lbs) // 2]
+        rows = [i for i, b in enumerate(lbs)
+                if min(b[3], rect["y1"]) - max(b[1], rect["y0"])
+                >= 0.4 * (b[3] - b[1])
+                and (b[3] - b[1]) >= 0.25 * med_h]
+        span = [rows[0], rows[-1]]
+        props["passage"] = {"lines": span}
+        # the recrop (LAB_RECROPS) applies AFTER the span
+        # recovery — the authored band was framed by the
+        # ORIGINAL crop — and BEFORE the derivation, whose
+        # view is the crop the shot will present.
+        if shot["shot_id"] in LAB_RECROPS:
+            props["crop"] = dict(LAB_RECROPS[shot["shot_id"]])
+        props["band_derived"] = mtb.derive_band(
+            page, block, {"lines": span},
+            view=props.get("crop"))
+    return shotlist
+
+
 # ----------------------------------------------------------------
 # Synthetic frame painting (the templates' own paint values)
 # ----------------------------------------------------------------
@@ -582,6 +662,16 @@ def corpus_manifests(td):
                        ("lab", LAB_SHOTLIST)):
         if path.exists():
             mans[name] = json.loads(path.read_text())
+    if "e10" in mans:
+        convert_corpus_bands(
+            mans["e10"],
+            json.loads((E10_PACKET / "pool.json").read_text()),
+            E10_ASSETS)
+    if "lab" in mans:
+        convert_corpus_bands(
+            mans["lab"],
+            json.loads((LAB_DIR / "pool.json").read_text()),
+            LAB_ASSETS)
     out = {}
     for name, sl in mans.items():
         for (w, h) in ((1920, 1080), (960, 540)):
@@ -658,8 +748,12 @@ class RegistrationCorrectness(unittest.TestCase):
     def test_band_space_and_via(self):
         with tempfile.TemporaryDirectory() as td:
             man = build_manifest(
-                json.loads((E10_PACKET / "shotlist.json")
-                           .read_text()), 1920, 1080, td)
+                convert_corpus_bands(
+                    json.loads((E10_PACKET / "shotlist.json")
+                               .read_text()),
+                    json.loads((E10_PACKET / "pool.json")
+                               .read_text()),
+                    E10_ASSETS), 1920, 1080, td)
         found = 0
         for shot in man["shots"]:
             bands = [e for e in shot["elements"]
@@ -739,8 +833,11 @@ class RegistrationDefaultOn(unittest.TestCase):
     def test_cli_default(self):
         import os
         env = {"PATH": os.environ.get("PATH", "")}
-        e10 = json.loads((E10_PACKET / "shotlist.json")
-                         .read_text())
+        e10 = convert_corpus_bands(
+            json.loads((E10_PACKET / "shotlist.json")
+                       .read_text()),
+            json.loads((E10_PACKET / "pool.json").read_text()),
+            E10_ASSETS)
         one = {"shots": [next(
             s for s in e10["shots"]
             if s["template"] == "DocPage")]}

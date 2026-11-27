@@ -1286,37 +1286,6 @@ def _geometry_shape_problem(geom):
     return None
 
 
-def _block_has_ink(path, tb):
-    """Whether the text_block rect covers real ink in the
-    asset image (v2.9, item 7): True/False, or None when the
-    image cannot be read here. A block copied from the band
-    over a blank part of the page covers no ink — it is not
-    a measurement of text (audit-5 B-F2)."""
-    try:
-        from PIL import Image
-        with Image.open(path) as im:
-            g = im.convert("L")
-            g.thumbnail((1000, 1000))
-            w, h = g.size
-            hist = g.histogram()
-            paper = max(range(256), key=lambda i: hist[i])
-            thresh = paper - 40
-            px = g.load()
-            x0, y0 = int(tb["x0"] * w), int(tb["y0"] * h)
-            x1 = max(x0 + 1, int(tb["x1"] * w))
-            y1 = max(y0 + 1, int(tb["y1"] * h))
-            ink = 0
-            for y in range(y0, min(y1, h)):
-                for x in range(x0, min(x1, w)):
-                    if px[x, y] < thresh:
-                        ink += 1
-                        if ink >= 10:
-                            return True
-            return False
-    except Exception:
-        return None
-
-
 _MEASURER = None
 _MEASURER_FAILED = False
 
@@ -1371,199 +1340,225 @@ def _block_sliced_edges(tb):
     return mod.sliced_edges(tb)
 
 
-def check_band_fit(v: Violations, shot_id: str, band: dict,
-                   entry, limits: dict, crop=None,
-                   assets_dir=None):
-    """v2.7 Group D4 — band fit. The highlight band must fit
-    the asset's measured text block (pool field text_block,
-    measured at pool stage by tools/measure_text_block.py):
-    every band edge must sit within gates.band_fit_margin_frac
-    of the corresponding text-block edge. A band inside the
-    block slices characters; a band outside it encloses blank
-    page. Both shipped in E9 (owner's viewing, 2026-11-25) —
-    the scene-stage adjudication ADJ-E9-D11 had waved the
-    overshoot through as declared geometry; this gate makes
-    the adjudication unnecessary. A banded asset with no
-    measured text_block fails closed.
+def check_band_derived(v: Violations, shot_id: str,
+                       passage, derived, entry, crop=None,
+                       assets_dir=None):
+    """v2.11 (Class I, item 35) — the band is DERIVED, never
+    authored. Replaces check_band_fit (deleted with the
+    band-from-text_block path it policed: builder and
+    checker drinking from the same well).
 
-    v2.9 (harvest-7 fix round 2):
-      - item 1 (audit-5 B-F3): when the shot crops the page,
-        props.band is in CROP-view coordinates (the layout
-        engine's own convention) while text_block is in
-        full-image coordinates; the band is converted to
-        full-image space before the comparison. The two
-        spaces used to be subtracted directly, so the
-        correct band failed and a wrong band passed.
-      - item 8 (audit-5 B-F1): when the block records line
-        pitch (measure_text_block v2.9), each axis' margin
-        is capped at half a pitch — a page-fraction margin
-        can exceed a whole line (0.02 of a 2000-px page is
-        40 px over 36-px lines), and a band inset by less
-        than the margin used to pass while cutting the
-        first and last lines.
-      - item 7 (audit-5 B-F2): the block is verified against
-        the asset — its recorded measurement provenance
-        (source hash) must match the bound file when present,
-        and the block must cover real ink."""
-    m = (limits.get("gates") or {}).get("band_fit_margin_frac", 0.01)
+    The data names only the passage: props.passage =
+    {"lines": [first, last]}, indices into the asset's
+    whole-page line inventory (the pool text_block's
+    line_boxes, measured by tools/measure_text_block.py).
+    The episode build records the derivation in
+    props.band_derived. This check re-derives the band
+    from the bound page through the measurer's ONE
+    derivation (derive_band) and refuses any record that
+    does not match it exactly — a hand-written, shifted or
+    gutter-widened record does not stand. The pool
+    inventory itself must be a whole-page measurement by
+    the current measurer and must pass the Class G ingest
+    completeness check, or the naming cannot be grounded.
+
+    Outcomes follow M1: a check that cannot run (no
+    assets, an inventory that cannot ground a derivation,
+    a passage the page cannot construct) records
+    INCOMPLETE; a record that contradicts the derivation
+    is a violation."""
+    mod = _measurer()
+    lines_idx = passage.get("lines") \
+        if isinstance(passage, dict) else None
+    if not isinstance(lines_idx, (list, tuple)) \
+            or len(lines_idx) != 2 \
+            or not all(isinstance(x, int)
+                       and not isinstance(x, bool)
+                       for x in lines_idx) \
+            or lines_idx[0] < 0 \
+            or lines_idx[1] < lines_idx[0]:
+        v.add(f"{shot_id}: props.passage is malformed "
+              f"{passage!r} — the passage naming must be "
+              f"{{'lines': [first, last]}} with inventory "
+              f"indices (v2.11, Class I)")
+        return
+    first, last = int(lines_idx[0]), int(lines_idx[1])
     tb = (entry or {}).get("text_block")
     if not tb:
         v.add(f"{shot_id}: banded DocPage asset carries no "
-              f"measured text_block — measure it at pool stage "
-              f"(tools/measure_text_block.py) and record it in "
-              f"the pool (v2.7 D4 band fit)")
+              f"measured text_block — measure the whole page "
+              f"at pool stage (tools/measure_text_block.py) "
+              f"and record it in the pool (v2.11, Class I)")
         return
-    if _geometry_shape_problem(tb) is not None \
-            or not (0 <= tb["x0"] < tb["x1"] <= 1
-                    and 0 <= tb["y0"] < tb["y1"] <= 1):
-        v.add(f"{shot_id}: pool text_block is malformed {tb!r} "
-              f"(v2.7 D4 band fit)")
+    if mod is None:
+        v.add_incomplete(
+            f"{shot_id}: the band derivation could not run "
+            f"— the shared measurer "
+            f"(tools/measure_text_block.py) could not be "
+            f"loaded (v2.11, Class I)")
         return
-    if "region" not in tb:
-        # v2.11 (Class M1, F-33): the measurer always records
-        # a region key (null for a whole-image measurement).
-        # A block with NO region key was not produced by the
-        # measurer, so its sliced-edge status cannot be
-        # derived — INCOMPLETE, not an assumed "unsliced".
+    region = tb.get("region")
+    if tb.get("tool") != mod.TOOL_ID \
+            or not tb.get("line_boxes") \
+            or not isinstance(region, (list, tuple)) \
+            or [float(x) for x in region] != [0.0, 0.0, 1.0, 1.0]:
         v.add_incomplete(
-            f"{shot_id}: text_block records no 'region' key, "
-            f"so its sliced-edge (partial) status cannot be "
-            f"derived (v2.11, Class M1, F-33)")
-    elif tb.get("region") is None:
-        # v2.11 (Class G, G3): since 2.11 the measurer
-        # records the whole image as [0.0, 0.0, 1.0, 1.0]; a
-        # NULL region is a pre-2.11 whole-image record whose
-        # frame-edge status was never derived — the image
-        # frame itself may slice the text and nothing in the
-        # record says either way. INCOMPLETE, not an assumed
-        # "unsliced" (the region-less half of item 29).
-        v.add_incomplete(
-            f"{shot_id}: text_block records a null 'region' "
-            f"(a pre-2.11 whole-image measurement), so its "
-            f"sliced-edge (partial) status cannot be derived "
-            f"— re-measure with the current measurer, which "
-            f"records [0.0, 0.0, 1.0, 1.0] (v2.11, Class G)")
-    # A partial block is not a measurement (v2.10, lab
-    # F-MEASURE-2): the measurer's region sliced text the
-    # block covers, so at least one edge is the region's edge,
-    # not the text's. Refused whether the measurer recorded
-    # "partial" itself (2.10+) or the slice re-derives from a
-    # pre-2.10 block's recorded region + region_edge_ink.
+            f"{shot_id}: the pool text_block cannot ground "
+            f"a band derivation — it is not a whole-page "
+            f"measurement by the current measurer (tool "
+            f"{tb.get('tool')!r}, region {region!r}); "
+            f"re-measure the whole page with "
+            f"tools/measure_text_block.py (v2.11, Class I)")
+        return
+    if last >= len(tb["line_boxes"]):
+        v.add(f"{shot_id}: props.passage names lines "
+              f"[{first}, {last}] but the pool inventory "
+              f"records {len(tb['line_boxes'])} lines — the "
+              f"naming names no lines of this page "
+              f"(v2.11, Class I)")
+        return
+    # The recorded block's sliced-edge status, from the ONE
+    # derivation (Class G's adapter): a passage line the
+    # measurement frame slices cannot be certified.
     try:
         sliced = _block_sliced_edges(tb)
     except Exception:
-        # v2.11 (Class G): the sliced-edge derivation lives
-        # in the measurer module; when it cannot run, the
-        # verdict is INCOMPLETE — never a silent "unsliced".
         v.add_incomplete(
-            f"{shot_id}: text_block sliced-edge status could "
-            f"not be derived — the shared measurer "
-            f"(tools/measure_text_block.py) could not be "
-            f"loaded (v2.11, Class G)")
+            f"{shot_id}: text_block sliced-edge status "
+            f"could not be derived — the shared measurer "
+            f"could not be loaded (v2.11, Class G)")
         sliced = []
-    if tb.get("partial") or sliced:
-        v.add(f"{shot_id}: pool text_block is partial — it "
-              f"was measured with a region that slices its "
-              f"text (edge(s): "
-              f"{', '.join(tb.get('partial_edges') or sliced)}), "
-              f"so its edges are the region's, not the text's; "
-              f"re-measure with a region that does not cut "
-              f"text (v2.10, lab F-MEASURE-2)")
-        return
-    eff = band
-    if crop:
-        cw = crop["x1"] - crop["x0"]
-        ch = crop["y1"] - crop["y0"]
-        eff = {"x0": crop["x0"] + band["x0"] * cw,
-               "y0": crop["y0"] + band["y0"] * ch,
-               "x1": crop["x0"] + band["x1"] * cw,
-               "y1": crop["y0"] + band["y1"] * ch}
-    mx, my = m, m
-    lp = tb.get("line_pitch")
-    if isinstance(lp, (int, float)) \
-            and not isinstance(lp, bool) and lp > 0:
-        my = min(m, 0.5 * lp)
-    lpx = tb.get("line_pitch_x")
-    if isinstance(lpx, (int, float)) \
-            and not isinstance(lpx, bool) and lpx > 0:
-        mx = min(m, 0.5 * lpx)
-    # Provenance + content (v2.9 item 7). v2.10 (harvest-8
-    # M1): every way this verification can fail to RUN is now
-    # recorded as an INCOMPLETE — at v2.9 a missing
-    # --assets-dir or a block with no recorded source hash
-    # skipped the checks silently and the run still reported
-    # PASS. An incomplete is not a violation (the data may be
-    # fine) but the run is not a pass either; see the
-    # validator's outcome block.
-    if assets_dir and (entry or {}).get("file"):
-        fpath = Path(assets_dir) / entry["file"]
-        want = tb.get("source_sha256")
-        if want:
-            try:
-                import hashlib
-                got = hashlib.sha256(
-                    fpath.read_bytes()).hexdigest()
-            except OSError:
-                got = None
-            if got is None:
+    if sliced:
+        frame = mod.FRAME
+        for i in range(first, last + 1):
+            bx = tb["line_boxes"][i]
+            if ("top" in sliced and bx[1] <= frame) \
+                    or ("bottom" in sliced
+                        and bx[3] >= 1.0 - frame) \
+                    or ("left" in sliced and bx[0] <= frame) \
+                    or ("right" in sliced
+                        and bx[2] >= 1.0 - frame):
                 v.add_incomplete(
-                    f"{shot_id}: text_block provenance could "
-                    f"not be verified — the asset file "
-                    f"{entry['file']} could not be read to "
-                    f"compare against the block's recorded "
-                    f"source hash (v2.10, harvest-8 M1)")
-            elif got != want:
-                v.add(f"{shot_id}: text_block provenance — "
-                      f"the block's recorded measurement "
-                      f"source hash does not match the bound "
-                      f"asset file, so the block was not "
-                      f"measured from this asset (v2.9, "
-                      f"harvest-7 audit-5 B-F2)")
-        else:
-            v.add_incomplete(
-                f"{shot_id}: text_block provenance NOT "
-                f"VERIFIED — the block records no "
-                f"source_sha256, so there is nothing to check "
-                f"the bound asset against (v2.10, "
-                f"harvest-8 M1)")
-        has_ink = _block_has_ink(fpath, tb)
-        if has_ink is False:
-            v.add(f"{shot_id}: band fit — the pool text_block "
-                  f"covers no ink in the asset, so it is not "
-                  f"a measurement of the page's text (the "
-                  f"copy-the-band shape; v2.9, harvest-7 "
-                  f"audit-5 B-F2)")
-        elif has_ink is None:
-            v.add_incomplete(
-                f"{shot_id}: text_block ink coverage could "
-                f"not be read from the asset file "
-                f"{entry['file']} (v2.10, harvest-8 M1)")
-    else:
+                    f"{shot_id}: passage line {i} touches "
+                    f"the measurement frame on a sliced "
+                    f"edge ({', '.join(sliced)}) — its "
+                    f"full ink cannot be certified "
+                    f"(v2.11, Class I)")
+                return
+    # The recorded derivation: shape first (a malformed
+    # record is authored data, refused as such).
+    record_ok = isinstance(derived, dict)
+    if record_ok:
+        dl = derived.get("lines")
+        dr = derived.get("rect")
+        record_ok = (
+            derived.get("tool") == mod.TOOL_ID
+            and isinstance(derived.get("source_sha256"), str)
+            and derived.get("passage") == [first, last]
+            and isinstance(dl, list) and len(dl) == last - first + 1
+            and all(isinstance(r, list) and len(r) == 4
+                    and all(isinstance(x, (int, float))
+                            and not isinstance(x, bool)
+                            for x in r) for r in dl)
+            and isinstance(dr, list) and len(dr) == 4
+            and dr == [min(r[0] for r in dl),
+                       min(r[1] for r in dl),
+                       max(r[2] for r in dl),
+                       max(r[3] for r in dl)])
+    if derived is not None and not record_ok:
+        v.add(f"{shot_id}: props.band_derived is malformed "
+              f"or inconsistent — the record is produced by "
+              f"tools/measure_text_block.py --passage, not "
+              f"written or adjusted by hand (v2.11, Class I)")
+        return
+    if not assets_dir or not (entry or {}).get("file"):
         v.add_incomplete(
-            f"{shot_id}: text_block provenance NOT VERIFIED — "
-            f"no --assets-dir (or no pool file for the asset), "
-            f"so the block's source hash and ink coverage "
-            f"were not checked (v2.10, harvest-8 M1)")
-    sides = [
-        ("left", eff["x0"] - tb["x0"], mx, "slices the first "
-         "characters of the lines" if eff["x0"] > tb["x0"]
-         else "leaves a blank strip inside the band's left edge"),
-        ("right", tb["x1"] - eff["x1"], mx, "slices the last "
-         "characters of the lines" if eff["x1"] < tb["x1"]
-         else "leaves a blank strip inside the band's right edge"),
-        ("top", eff["y0"] - tb["y0"], my, "cuts the first line(s)"
-         if eff["y0"] > tb["y0"] else
-         "encloses blank page above the first line"),
-        ("bottom", tb["y1"] - eff["y1"], my, "cuts the last line(s)"
-         if eff["y1"] < tb["y1"] else
-         "encloses blank page below the last line"),
-    ]
-    for side, diff, sm, effect in sides:
-        if abs(diff) > sm:
-            v.add(f"{shot_id}: band fit — the band's {side} edge "
-                  f"is {abs(diff):.3f} of the page away from the "
-                  f"text block's {side} edge (margin "
-                  f"{sm:.3f}), which {effect} (v2.7 D4)")
+            f"{shot_id}: band derivation NOT VERIFIED — no "
+            f"--assets-dir (or no pool file for the asset), "
+            f"so the recorded band was not re-derived from "
+            f"the bound page (v2.11, Class I; M1 pattern)")
+        return
+    fpath = Path(assets_dir) / entry["file"]
+    if not fpath.is_file():
+        v.add_incomplete(
+            f"{shot_id}: band derivation NOT VERIFIED — "
+            f"the asset file {entry['file']} could not be "
+            f"read to re-derive the band (v2.11, Class I)")
+        return
+    # Provenance (kept from the deleted band-fit check,
+    # v2.9 item 7): a block whose recorded source hash
+    # names a DIFFERENT file is a false record — a
+    # violation, not missing evidence.
+    want_hash = tb.get("source_sha256")
+    if want_hash:
+        try:
+            import hashlib
+            got_hash = hashlib.sha256(
+                fpath.read_bytes()).hexdigest()
+        except OSError:
+            got_hash = None
+        if got_hash is None:
+            v.add_incomplete(
+                f"{shot_id}: text_block provenance could "
+                f"not be verified — the asset file "
+                f"{entry['file']} could not be read to "
+                f"compare against the block's recorded "
+                f"source hash (v2.11, Class I)")
+            return
+        if got_hash != want_hash:
+            v.add(f"{shot_id}: text_block provenance — "
+                  f"the block's recorded measurement "
+                  f"source hash does not match the bound "
+                  f"asset file, so the block was not "
+                  f"measured from this asset (v2.9, "
+                  f"harvest-7 audit-5 B-F2)")
+            return
+    # Ingest completeness (Class G's check, consumed here):
+    # the recorded inventory must account for the page's
+    # ink, or the naming is grounded in a partial fiction.
+    try:
+        ok, uncovered, sample = \
+            mod.check_ingest_completeness(fpath, tb)
+    except ValueError as e:
+        v.add_incomplete(
+            f"{shot_id}: ingest completeness could not "
+            f"run — {e} (v2.11, Class G)")
+        return
+    if not ok:
+        v.add(f"{shot_id}: the pool line inventory "
+              f"under-covers the bound page — {uncovered} "
+              f"ink pixel(s) lie outside every recorded "
+              f"line box (first at {sample}), so the "
+              f"inventory is not this page's measurement "
+              f"and the passage naming is ungrounded "
+              f"(v2.11, Class G completeness, consumed by "
+              f"Class I)")
+        return
+    view = [crop["x0"], crop["y0"], crop["x1"], crop["y1"]] \
+        if crop else None
+    try:
+        want = mod.derive_band(fpath, tb,
+                               {"lines": [first, last]},
+                               view=view)
+    except mod.BandIncomplete as e:
+        v.add_incomplete(
+            f"{shot_id}: the band for the named passage "
+            f"cannot be derived from the bound page — {e} "
+            f"(v2.11, Class I)")
+        return
+    if derived is None:
+        v.add(f"{shot_id}: banded DocPage carries no "
+              f"props.band_derived record — the band is "
+              f"derived by tools/measure_text_block.py "
+              f"--passage at episode build and recorded; "
+              f"it is never authored (v2.11, Class I)")
+        return
+    if derived != want:
+        v.add(f"{shot_id}: props.band_derived does not "
+              f"match the derivation from the bound page — "
+              f"the band derives from the page's measured "
+              f"ink (passage, inventory, crop) and is never "
+              f"authored or adjusted (v2.11, Class I)")
 
 
 def _str_check(v: Violations, shot_id: str, value, max_chars: int, label: str):
@@ -2047,9 +2042,10 @@ def _main_inner(v: Violations) -> int:
                 if isinstance(cap.get("text"), str) and len(cap["text"]) > L["caption_max_chars"]:
                     v.add(f"{sid}: doc caption over {L['caption_max_chars']} chars")
                 check_window(v, sid, "caption", cap, dur, lim_g)
-            # The crop is read before the band (v2.9, item 1):
-            # band-fit needs it to convert the band out of
-            # crop-view coordinates.
+            # The crop is read before the band (v2.9, item 1;
+            # v2.11 Class I): the band derivation's view is
+            # the crop — the framing that disambiguates the
+            # passage's segment chain on a multi-column page.
             crop = props.get("crop")
             crop_ok = None
             if crop:
@@ -2062,19 +2058,32 @@ def _main_inner(v: Violations) -> int:
                     v.add(f"{sid}: crop geometry outside image or degenerate")
                 else:
                     crop_ok = crop
-            band = props.get("band")
+            # v2.11 (Class I): the authorable band rectangle
+            # and its authored draw window are DELETED data —
+            # carrying either is refused, never ignored. The
+            # band itself derives from the named passage
+            # (check_band_derived re-derives and compares).
+            if "band" in props:
+                v.add(f"{sid}: props.band is deleted "
+                      f"(v2.11, Class I) — the band derives "
+                      f"from the passage's measured ink: name "
+                      f"the passage in props.passage and "
+                      f"record the derivation in "
+                      f"props.band_derived")
+            if "bandWindow" in props:
+                v.add(f"{sid}: props.bandWindow is deleted "
+                      f"(v2.11, Class I) — the band's draw "
+                      f"window derives from the camera "
+                      f"landing and is judged on the manifest "
+                      f"(window_gates, check_render)")
+            passage = props.get("passage")
+            band = passage is not None
             if band:
-                shape = _geometry_shape_problem(band)
-                if shape:
-                    v.add(f"{sid}: band geometry malformed — "
-                          f"{shape} (v2.7 fix round 1, "
-                          f"harvest-7 §1)")
-                elif not (0 <= band["x0"] < band["x1"] <= 1 and 0 <= band["y0"] < band["y1"] <= 1):
-                    v.add(f"{sid}: band geometry outside image or degenerate")
-                else:
-                    check_band_fit(v, sid, band, entry, limits,
-                                   crop=crop_ok,
-                                   assets_dir=args.assets_dir)
+                check_band_derived(
+                    v, sid, passage,
+                    props.get("band_derived"), entry,
+                    crop=crop_ok,
+                    assets_dir=args.assets_dir)
             focus = props.get("focus")
             focus_ok = False
             if focus:
@@ -2088,7 +2097,7 @@ def _main_inner(v: Violations) -> int:
                 else:
                     focus_ok = True
             if not band and not focus:
-                v.add(f"{sid}: DocPage needs a highlight band or a push-in focus — "
+                v.add(f"{sid}: DocPage needs a highlight band (props.passage) or a push-in focus — "
                       f"an unmarked full page renders too small to read (iteration -02)")
             if not band and not props.get("band_none"):
                 v.add(f"{sid}: DocPage without a highlight band must declare "
@@ -2132,23 +2141,12 @@ def _main_inner(v: Violations) -> int:
                 v.add(f"{sid}: DocPage shot too short for a visible push-in + reading hold: "
                       f"{dur:.2f}s shot, hold {need_hold:.2f}s leaves a "
                       f"{dur - need_hold:.2f}s zoom window < {min_win}s minimum (iteration -06)")
-            # Band draw-on mirror (iteration -06): bandWindow.reveal
-            # is the draw window; too short a span is a rectangle
-            # appearing all at once, and the draw must finish before
-            # the band leaves.
-            if band:
-                bw = props.get("bandWindow") or {}
-                rev = bw.get("reveal")
-                if rev and len(rev) == 2:
-                    min_draw = gates.get("docpage_band_min_draw_s", 0.6)
-                    if rev[1] - rev[0] < min_draw - 1e-6:
-                        v.add(f"{sid}: DocPage band draw window {rev[1] - rev[0]:.2f}s < "
-                              f"{min_draw}s minimum — the highlight must draw on, "
-                              f"not appear (iteration -06)")
-                    bout = bw.get("out")
-                    if bout is not None and rev[1] > bout + 1e-6:
-                        v.add(f"{sid}: DocPage band draw ends at {rev[1]:.2f}s after the "
-                              f"band leaves at {bout:.2f}s (iteration -06)")
+            # Band draw-on (iteration -06; derivation v2.11
+            # Class I): the draw window is no longer authored
+            # data to mirror — it derives from the camera
+            # landing in layout and is judged on the manifest
+            # by window_gates' band gate and check_render
+            # section D, as before.
         elif tpl == "MapShot":
             # Post-E8 fix build (R6-F10): path points are bounded
             # by the unit square + the contract-declared margin.

@@ -82,9 +82,12 @@ def main() -> int:
     for text in S1_VIOLATIONS:
         expect(f"harvest7 both: S1 violation kept ({text[:44]}…)",
                text in out, out[:300])
+    # v2.11 Batch 8 (CE-B8-1): the authored band is a
+    # deleted key — S2's malformed band dict is refused
+    # by name as an authored band, never a KeyError.
     expect("harvest7 both: named band violation for S2-DocPage",
            any("S2-DocPage" in line and "band" in line
-               and "malformed" in line and "y1" in line
+               and "deleted" in line
                for line in out.splitlines()), out[:300])
     expect("harvest7 both: not the single generic line",
            "VALIDATOR FAIL (1 violations)" not in out
@@ -109,7 +112,7 @@ def main() -> int:
            f"exit {r.returncode}")
     expect("harvest7 s2: named band violation",
            any("S2-DocPage" in line and "band" in line
-               and "malformed" in line and "y1" in line
+               and "deleted" in line
                for line in out.splitlines()), out[:300])
     expect("harvest7 s2: no generic KeyError line",
            "malformed input: KeyError" not in out, out[:300])
@@ -119,7 +122,8 @@ def main() -> int:
     base_sl = json.loads((FIX / "shotlist-s2.json").read_text())
     base_pool = json.loads(pool.read_text())
 
-    def mutated(name, edit_sl=None, edit_pool=None):
+    def mutated(name, edit_sl=None, edit_pool=None,
+                fragment="malformed"):
         sl = copy.deepcopy(base_sl)
         pl = copy.deepcopy(base_pool)
         if edit_sl:
@@ -138,13 +142,17 @@ def main() -> int:
                r.returncode == 1
                and "malformed input: KeyError" not in out
                and "Traceback" not in out
-               and any("S2-DocPage" in line and "malformed" in line
+               and any("S2-DocPage" in line and fragment in line
                        for line in out.splitlines()),
                out[:300])
 
     def fix_band(shot):
-        shot["props"]["band"] = {"x0": 0.15, "y0": 0.3,
-                                 "x1": 0.85, "y1": 0.6}
+        # v2.11 Batch 8 (CE-B8-1): the Class I "fix" for
+        # an authored band is its deletion — the shot
+        # becomes a focus-only DocPage and the mutation
+        # under test is the only defect left.
+        shot["props"].pop("band", None)
+        shot["props"].pop("bandWindow", None)
 
     mutated("focus-missing-key",
             lambda s: (fix_band(s), s["props"].__setitem__(
@@ -154,12 +162,15 @@ def main() -> int:
                 "crop", {"x0": "0.1", "y0": 0.1,
                          "x1": 0.9, "y1": 0.9})))
     mutated("band-not-an-object",
-            lambda s: s["props"].__setitem__("band", [0.15, 0.3]))
+            lambda s: s["props"].__setitem__("band", [0.15, 0.3]),
+            fragment="deleted")
     mutated("text_block-non-numeric",
-            lambda s: fix_band(s),
+            lambda s: (fix_band(s), s["props"].__setitem__(
+                "passage", {"lines": [0, 1]})),
             lambda pl: pl["assets"]["A1"].__setitem__(
                 "text_block", {"x0": "0.1", "y0": 0.1,
-                               "x1": 0.9, "y1": 0.9}))
+                               "x1": 0.9, "y1": 0.9}),
+            fragment="text_block")
 
     print(f"harvest7_negative_tests: "
           f"{'FAIL' if fails else 'PASS'} ({fails} failing)")

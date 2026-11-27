@@ -222,6 +222,54 @@ function textWindow(shot, prop, label) {
 
 const round2 = (x) => Math.round(x * 100) / 100;
 
+// The derived band (v2.11, Class I): props.passage names
+// the passage (line indices into the asset's whole-page
+// measured inventory); props.band_derived is the record
+// tools/measure_text_block.py derived from that page's ink
+// (full-image fractions). Returns {rect, lines} in VIEW
+// coordinates (through the shot's crop), or null when the
+// shot names no passage. A banded shot whose record is
+// missing or malformed fails the build — the band is
+// derived by the tool and verified by the validator's
+// re-derivation, never authored, so layout consumes the
+// record or refuses.
+function derivedBandRects(shot, crop) {
+  const p = shot.props;
+  if (p.passage === undefined || p.passage === null) return null;
+  const rec = p.band_derived;
+  if (!rec || !Array.isArray(rec.lines) || rec.lines.length === 0
+      || !Array.isArray(rec.rect) || rec.rect.length !== 4) {
+    throw new LimitError(`${shot.shot_id}: banded DocPage (props.passage) carries no usable props.band_derived record — the band is derived by tools/measure_text_block.py --passage from the page's measured ink, never authored (v2.11, Class I)`);
+  }
+  const toView = (r) => {
+    if (!Array.isArray(r) || r.length !== 4
+        || !r.every((v) => typeof v === 'number' && Number.isFinite(v))) {
+      throw new LimitError(`${shot.shot_id}: props.band_derived carries a malformed rect — the record is produced by tools/measure_text_block.py, not written by hand (v2.11, Class I)`);
+    }
+    const [x0, y0, x1, y1] = r;
+    if (!crop) return { x0, y0, x1, y1 };
+    return {
+      x0: (x0 - crop.x0) / (crop.x1 - crop.x0),
+      y0: (y0 - crop.y0) / (crop.y1 - crop.y0),
+      x1: (x1 - crop.x0) / (crop.x1 - crop.x0),
+      y1: (y1 - crop.y0) / (crop.y1 - crop.y0),
+    };
+  };
+  const rect = toView(rec.rect);
+  const lines = rec.lines.map(toView);
+  for (const r of [rect, ...lines]) {
+    for (const k of ['x0', 'y0', 'x1', 'y1']) {
+      if (!(r[k] >= -1e-9 && r[k] <= 1 + 1e-9)) {
+        throw new LimitError(`${shot.shot_id}: derived band ${k}=${round2(r[k])} falls outside the presented view — the passage lies outside the shot's crop; re-crop the excerpt or name the passage the view presents (v2.11, Class I)`);
+      }
+    }
+    if (!(r.x1 > r.x0 && r.y1 > r.y0)) {
+      throw new LimitError(`${shot.shot_id}: degenerate derived band rect (v2.11, Class I)`);
+    }
+  }
+  return { rect, lines };
+}
+
 function frames(fps, rs, out) {
   return { from: Math.round(rs * fps), to: Math.round(out * fps) };
 }
@@ -2204,12 +2252,25 @@ export function layoutShot(shot, env) {
       if (!CAMERA_MOVES.includes(cameraMove)) {
         throw new LimitError(`${shot.shot_id}: DocPage camera_move ${JSON.stringify(shot.props.camera_move)} is not one of ${CAMERA_MOVES.join(' | ')}`);
       }
-      const bandProp = shot.props.band ?? null;
+      // v2.11 (Class I): the authorable band rectangle and
+      // its authored draw window are DELETED — carrying
+      // either key fails the build rather than being
+      // silently ignored. The band itself comes from
+      // props.band_derived (see derivedBandRects above).
+      if (shot.props.band !== undefined) {
+        throw new LimitError(`${shot.shot_id}: props.band is deleted (v2.11, Class I) — the band derives from the passage's measured ink: name the passage in props.passage and record the derivation in props.band_derived`);
+      }
+      if (shot.props.bandWindow !== undefined) {
+        throw new LimitError(`${shot.shot_id}: props.bandWindow is deleted (v2.11, Class I) — the band's draw window derives from the camera landing`);
+      }
+      const derivedBand = derivedBandRects(shot, crop);
+      const bandProp = derivedBand ? derivedBand.rect : null;
+      const bandLines = derivedBand ? derivedBand.lines : null;
       const target = focus ?? (bandProp
         ? { x0: bandProp.x0, y0: bandProp.y0, x1: bandProp.x1, y1: bandProp.y1 }
         : null);
       if (!target && cameraMove !== 'push-in') {
-        throw new LimitError(`${shot.shot_id}: DocPage camera_move '${cameraMove}' has no focus or highlight band to motivate it — a camera move follows the spoken lines, so declare props.focus or props.band, or use push-in`);
+        throw new LimitError(`${shot.shot_id}: DocPage camera_move '${cameraMove}' has no focus or highlight band to motivate it — a camera move follows the spoken lines, so declare props.focus or props.passage, or use push-in`);
       }
       if (target && !bandProp) {
         const tcx = (target.x0 + target.x1) / 2;
@@ -2521,37 +2582,34 @@ export function layoutShot(shot, env) {
         ...(cam ? { cam } : {}),
       };
       elements.push(docEl);
-      if (shot.props.band) {
-        const b = shot.props.band;
-        for (const k of ['x0', 'y0', 'x1', 'y1']) {
-          if (!(b[k] >= 0 && b[k] <= 1)) throw new LimitError(`${shot.shot_id}: band ${k} out of [0,1]`);
-        }
-        if (!(b.x1 > b.x0 && b.y1 > b.y0)) throw new LimitError(`${shot.shot_id}: degenerate band`);
-        const bw = shot.props.bandWindow ?? { reveal: [0, 1.2], out: shot.duration_s };
-        // BAND DRAW-ON (pilot iteration -06, owner verdict on the
-        // -05 samples): the band used to fade in as a complete
-        // rectangle; in the pre-pilot videos the highlight was
-        // DRAWN as a strip across the text, and that was better.
-        // The band now draws on left-to-right over its window —
-        // bandWindow.reveal IS the draw window, recorded on the
-        // element as draw {from, to}; the renderer clips the band
-        // by the baked spring's progress over that window. A draw
-        // shorter than gates.docpage_band_min_draw_s is a rectangle
-        // appearing all at once by another name — unrepresentable.
-        if (!(bw.reveal[1] - bw.reveal[0] >= GATE.docpage_band_min_draw_s)) {
-          throw new LimitError(`${shot.shot_id}: DocPage band draw window ${round2(bw.reveal[1] - bw.reveal[0])}s < ${GATE.docpage_band_min_draw_s}s minimum — the highlight must draw on, not appear (bandWindow.reveal)`);
-        }
-        if (bw.reveal[1] > bw.out + 1e-6) {
-          throw new LimitError(`${shot.shot_id}: DocPage band draw ends at ${round2(bw.reveal[1])}s after the band leaves at ${round2(bw.out)}s`);
+      if (bandProp) {
+        // BAND DRAW-ON (pilot iteration -06, kept; timing
+        // derivation v2.11 Class I): the band draws on
+        // left-to-right over its window, recorded on the
+        // element as draw {from, to}; the renderer clips the
+        // band by the baked spring's progress over that
+        // window. The window itself now DERIVES from the
+        // camera: the highlight draws on over the landing
+        // [0, landS] — the move is the highlight path — and
+        // holds to the shot end; no authored window remains.
+        // A landing shorter than gates.docpage_band_min_draw_s
+        // is a rectangle appearing all at once by another
+        // name — unrepresentable as a banded shot.
+        if (!(landS >= GATE.docpage_band_min_draw_s)) {
+          throw new LimitError(`${shot.shot_id}: DocPage derived band draw window ${round2(landS)}s (the camera landing) < ${GATE.docpage_band_min_draw_s}s minimum — the highlight must draw on, not appear; lengthen the shot or present the passage another approved way (v2.11, Class I)`);
         }
         elements.push({
           id: `${shot.shot_id}:band`, shot_id: shot.shot_id, kind: 'band', plate: false,
           bbox: {
-            x: round2(dx + b.x0 * dw), y: round2(dy + b.y0 * dh),
-            w: round2((b.x1 - b.x0) * dw), h: round2((b.y1 - b.y0) * dh),
+            x: round2(dx + bandProp.x0 * dw), y: round2(dy + bandProp.y0 * dh),
+            w: round2((bandProp.x1 - bandProp.x0) * dw), h: round2((bandProp.y1 - bandProp.y0) * dh),
           },
-          frames: frames(env.fps, bw.reveal[0], bw.out),
-          draw: { from: round2(bw.reveal[0]), to: round2(bw.reveal[1]) },
+          lines: bandLines.map((r) => ({
+            x: round2(dx + r.x0 * dw), y: round2(dy + r.y0 * dh),
+            w: round2((r.x1 - r.x0) * dw), h: round2((r.y1 - r.y0) * dh),
+          })),
+          frames: frames(env.fps, 0, shot.duration_s),
+          draw: { from: 0, to: round2(landS) },
         });
       }
       if (hasCaption) captionPlate(shot, ctx, elements, shot.props.caption, 'caption', L);

@@ -214,26 +214,55 @@ def main() -> int:
         # block records its true source hash (the L418
         # fixture-correction pattern: the fixture was encoding
         # the old silent skip; the validator is not weakened).
-        import hashlib
+        # v2.11 Batch 8 (CE-B8-1): completed to Class I — the
+        # block is the page's real measurement and every
+        # banded fixture below names its passage via
+        # _derived_for (the band rect survives only as the
+        # span-recovery input, never in a shotlist).
         from PIL import Image, ImageDraw
         img = Image.new("RGB", (632, 1000), (90, 80, 70))
         dr = ImageDraw.Draw(img)
         for row in range(6):
             y = 330 + row * 55
-            dr.line([(110, y), (520, y)], fill=(20, 18, 16),
-                    width=7)
+            # v2.11 Batch 8 (CE-B8-1): word-bar segments —
+            # a solid 410 px stroke is furniture to the
+            # shared measurer; the bars are the ink the
+            # band derivation grounds on.
+            x = 110
+            while x < 520:
+                seg = min(x + 70, 520)
+                dr.rectangle([x, y, seg, y + 7],
+                             fill=(20, 18, 16))
+                x = seg + 10
         img.save(assets / "a1.jpg")
-        pool["assets"]["A1"]["text_block"] = {
-            "x0": 0.145, "y0": 0.295, "x1": 0.855, "y1": 0.705,
-            # v2.11 (CE-3, F-33): the measurer always records
-            # the region key. v2.11 Batch 4 (CE-B4-2): the
-            # 2.11 measurer records the whole image as
-            # [0.0, 0.0, 1.0, 1.0]; a null region now records
-            # INCOMPLETE (this drawn page is uncropped).
-            "region": [0.0, 0.0, 1.0, 1.0],
-            "source_sha256": hashlib.sha256(
-                (assets / "a1.jpg").read_bytes()).hexdigest()}
+        # v2.11 Batch 8 (CE-B8-1): the pool block is the
+        # page's real whole-page measurement — the
+        # hand-shaped block cannot ground a derivation.
+        import measure_text_block as _mtb
+        _a1_block = _mtb.measure(assets / "a1.jpg")
+        pool["assets"]["A1"]["text_block"] = _a1_block
         (td / "pool.json").write_text(json.dumps(pool))
+
+        def _derived_for(band_rect, block=None, page=None):
+            """Class I band props naming the passage the
+            authored band_rect covered (rows >= 40% inside
+            its y-range), with the derived record, against
+            A1's page unless block/page say otherwise.
+            Deep-copied per call — cases mutate their
+            shotlists."""
+            block = block if block is not None else _a1_block
+            page = page if page is not None \
+                else assets / "a1.jpg"
+            lbs = block["line_boxes"]
+            rows = [i for i, b in enumerate(lbs)
+                    if min(b[3], band_rect["y1"])
+                    - max(b[1], band_rect["y0"])
+                    >= 0.4 * (b[3] - b[1])]
+            rec = _mtb.derive_band(
+                page, block, {"lines": [rows[0], rows[-1]]})
+            return json.loads(json.dumps({
+                "passage": {"lines": [rows[0], rows[-1]]},
+                "band_derived": rec}))
         cues = {"spans": [{"id": f"C{i + 1:02d}", "span_start": i * 6.0, "span_end": i * 6.0 + 6.0}
                           for i in range(len(GOOD_PROPS))]}
         (td / "cues.json").write_text(json.dumps(cues))
@@ -297,8 +326,8 @@ def main() -> int:
                  "narration": {"cue_id": "X1"}, "asset_id": "A1",
                  "asset": {"file": "a1.jpg"}, "credit": "Public domain",
                  "props": {"docAspect": 0.63, "focus": doc_focus,
-                           "band": {"x0": 0.15, "y0": 0.3, "x1": 0.85, "y1": 0.7},
-                           "bandWindow": {"reveal": [0.4, 1.6], "out": 5.8}}},
+                           **_derived_for({"x0": 0.15, "y0": 0.3,
+                                           "x1": 0.85, "y1": 0.7})}},
                 {"shot_id": "N-NumberCard", "template": "NumberCard",
                  "start": 6.0, "end": 12.0, "duration_s": 6.0,
                  "narration": {"cue_id": "X2"}, "asset_id": "A2",
@@ -357,8 +386,8 @@ def main() -> int:
         # that fires). A banded off-centre shot is the F1 POSITIVE
         # case below: it must now PASS, landing on its band.
         offcentre = extra_shotlist({"x0": 0.0, "y0": 0.2, "x1": 0.6, "y1": 0.8}, 3.0)
-        del offcentre["shots"][0]["props"]["band"]
-        del offcentre["shots"][0]["props"]["bandWindow"]
+        del offcentre["shots"][0]["props"]["passage"]
+        del offcentre["shots"][0]["props"]["band_derived"]
         offcentre["shots"][0]["props"]["band_none"] = "fixture: focus-only excerpt, no band"
         for name, shotlist, fragment in (
             ("DocPage off-centre zoom target (focus-only)",
@@ -409,8 +438,8 @@ def main() -> int:
                            "caption": {"text": "FOUR WORD CAPTION HERE",
                                        "reveal": [0.1, 0.3], "out": 2.0},
                            "focus": {"x0": 0.1, "y0": 0.2, "x1": 0.9, "y1": 0.8},
-                           "band": {"x0": 0.15, "y0": 0.3, "x1": 0.85, "y1": 0.7},
-                           "bandWindow": {"reveal": [0.3, 1.5], "out": 2.0}}},
+                           **_derived_for({"x0": 0.15, "y0": 0.3,
+                                           "x1": 0.85, "y1": 0.7})}},
             ]}
 
         def run_both3(shotlist):
@@ -441,19 +470,25 @@ def main() -> int:
         if not ok:
             fails.append(f"DocPage too-short: layout engine did not throw as expected:\n{outm}")
 
+        # v2.11 Batch 8 (CE-B8-1/CE-B8-6): the authored
+        # bandWindow is deleted — the draw window derives
+        # from the camera landing, so a too-fast authored
+        # window is now refused as a deleted key by both
+        # layers (the property survives: an authored draw
+        # window never reaches the render).
         fast = extra_shotlist({"x0": 0.1, "y0": 0.2, "x1": 0.9, "y1": 0.8}, 3.0)
         fast["shots"][0]["props"]["bandWindow"] = {"reveal": [0.4, 0.7], "out": 5.8}
         rc, out = run_validator2(fast)
-        frag = "band draw window"
+        frag = "bandWindow is deleted"
         ok = rc == 1 and frag in out
-        print(f"BAD DocPage band draw too fast: validator exit {rc}, rule named: {frag in out} (want exit 1 + rule)")
+        print(f"BAD DocPage authored bandWindow: validator exit {rc}, rule named: {frag in out} (want exit 1 + rule)")
         if not ok:
-            fails.append(f"DocPage band draw: validator did not reject as expected:\n{out}")
+            fails.append(f"DocPage bandWindow: validator did not reject as expected:\n{out}")
         rc, out = run_manifest2(fast)
         ok = rc == 1 and frag in out
-        print(f"BAD DocPage band draw too fast: layout/manifest exit {rc}, rule named: {frag in out} (want 1 + rule)")
+        print(f"BAD DocPage authored bandWindow: layout/manifest exit {rc}, rule named: {frag in out} (want 1 + rule)")
         if not ok:
-            fails.append(f"DocPage band draw: layout engine did not throw as expected:\n{out}")
+            fails.append(f"DocPage bandWindow: layout engine did not throw as expected:\n{out}")
 
         # ---- format v2.0 rules ----
         # (a) chart data-source credits: missing source is rejected
@@ -582,8 +617,8 @@ def main() -> int:
              "narration": {"cue_id": "X1"}, "asset_id": "A1",
              "asset": {"file": "a1.jpg"}, "credit": "Public domain",
              "props": {"docAspect": 1.9,
-                       "band": {"x0": 0.05, "y0": 0.40, "x1": 0.90, "y1": 0.52},
-                       "bandWindow": {"reveal": [0.4, 1.6], "out": 5.8}}},
+                       **_derived_for({"x0": 0.05, "y0": 0.40,
+                                       "x1": 0.90, "y1": 0.52})}},
         ]}
         p = td / "shotlistw.json"
         p.write_text(json.dumps(wide))
@@ -1043,9 +1078,36 @@ def main() -> int:
         # engine. (The validator's adjacency rule is a sibling
         # workstream; these cases bind the layout layer, which is
         # where representability is decided.)
-        def cam_shotlist(move, aspect, band, focus=None):
-            props = {"docAspect": aspect, "band": band,
-                     "bandWindow": {"reveal": [0.4, 1.6], "out": 5.8}}
+        # v2.11 Batch 8 (CE-B8-1): the tall-band cam cases
+        # (pan-v, pan-zoom) ride a TALL page — A1's ink
+        # spans only y 0.33-0.61, so no A1 passage is tall
+        # enough to pan across once the band is the ink
+        # itself; the tall page's ink spans y 0.09-0.85.
+        _tall_img = Image.new("RGB", (632, 1000), (90, 80, 70))
+        _tall_dr = ImageDraw.Draw(_tall_img)
+        for _row in range(15):
+            _y = 90 + _row * 54
+            _x = 110
+            while _x < 520:
+                _seg = min(_x + 70, 520)
+                _tall_dr.rectangle([_x, _y, _seg, _y + 7],
+                                   fill=(20, 18, 16))
+                _x = _seg + 10
+        _tall_img.save(assets / "a1tall.jpg")
+        _tall_block = _mtb.measure(assets / "a1tall.jpg")
+
+        def cam_shotlist(move, aspect, band, focus=None,
+                         tall=False):
+            if tall:
+                props = {"docAspect": aspect,
+                         **_derived_for(
+                             band, block=_tall_block,
+                             page=assets / "a1tall.jpg")}
+                asset_file = "a1tall.jpg"
+            else:
+                props = {"docAspect": aspect,
+                         **_derived_for(band)}
+                asset_file = "a1.jpg"
             if focus:
                 props["focus"] = focus
             if move:
@@ -1053,7 +1115,7 @@ def main() -> int:
             return {"shots": [{"shot_id": "N-CamDoc", "template": "DocPage",
                                "start": 0.0, "end": 6.0, "duration_s": 6.0,
                                "narration": {"cue_id": "X1"}, "asset_id": "A1",
-                               "asset": {"file": "a1.jpg"}, "credit": "Public domain",
+                               "asset": {"file": asset_file}, "credit": "Public domain",
                                "props": props}]}
 
         def run_cam(shotlist):
@@ -1080,7 +1142,9 @@ def main() -> int:
             ("pan-v", "pan-v", 0.63, cam_band_tall, None),
             ("pan-zoom", "pan-zoom", 0.63, cam_band_tall, None),
         ):
-            rc, out = run_cam(cam_shotlist(move, aspect, band, focus))
+            rc, out = run_cam(cam_shotlist(
+                move, aspect, band, focus,
+                tall=(band == cam_band_tall)))
             ok = rc == 0
             detail = (out.strip().splitlines() or [""])[0][:200]
             if ok:

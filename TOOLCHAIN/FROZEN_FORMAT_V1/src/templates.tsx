@@ -458,12 +458,15 @@ export const DocPage: React.FC<{ shot: ShotData }> = ({ shot }) => {
   const zoomDur = cam?.land_s ?? zoom?.land_s ?? shot.duration_s;
   const table = useMemo(() => springTable(zoomDur), [zoomDur]);
   const p = springAt(table, frame / fps, zoomDur);
-  const b = shot.props.band;
-  // BAND DRAW-ON (iteration -06): the highlight is DRAWN across the
-  // spoken lines left-to-right over its recorded window (the band
-  // element's draw {from, to}), following the same baked spring —
-  // a clip sweep, never a complete rectangle fading in. The band
-  // rides inside the doc div, so the draw tracks the zoom.
+  // BAND DRAW-ON (iteration -06; source record v2.11 Class I):
+  // the highlight is DRAWN across the spoken lines left-to-right
+  // over its recorded window (the band element's draw {from, to}),
+  // following the same baked spring — a clip sweep, never a
+  // complete rectangle fading in. The band rides inside the doc
+  // div, so the draw tracks the zoom. It paints from the band
+  // ELEMENT (its per-line segments, derived from the page's
+  // measured ink by layout) — never from shot props: the paint
+  // and the manifest are the same record by construction.
   const draw = (band as any)?.draw as { from: number; to: number } | undefined;
   const drawDur = draw ? Math.max(0.1, draw.to - draw.from) : 0;
   const drawTable = useMemo(
@@ -534,16 +537,29 @@ export const DocPage: React.FC<{ shot: ShotData }> = ({ shot }) => {
           } : {
             width: '100%', height: '100%', objectFit: 'fill', filter: GRADE_FILTER,
           }} />
-          {band && b ? (
+          {band && doc ? (
             <div style={{
               position: 'absolute',
-              left: `${b.x0 * 100}%`, top: `${b.y0 * 100}%`,
-              width: `${(b.x1 - b.x0) * 100}%`, height: `${(b.y1 - b.y0) * 100}%`,
-              background: 'rgba(201,170,115,0.30)',
-              border: `${Math.max(2, doc.bbox.h * 0.004)}px solid rgba(201,170,115,0.95)`,
-              boxSizing: 'border-box', opacity: elOpacity(frame, band, 8, 5),
+              left: `${((band.bbox.x - doc.bbox.x) / doc.bbox.w) * 100}%`,
+              top: `${((band.bbox.y - doc.bbox.y) / doc.bbox.h) * 100}%`,
+              width: `${(band.bbox.w / doc.bbox.w) * 100}%`,
+              height: `${(band.bbox.h / doc.bbox.h) * 100}%`,
+              opacity: elOpacity(frame, band, 8, 5),
               clipPath: draw ? `inset(0 ${(1 - drawP) * 100}% 0 0)` : undefined,
-            }} />
+            }}>
+              {((band as any).lines as Array<{ x: number; y: number; w: number; h: number }>).map((seg, i) => (
+                <div key={i} style={{
+                  position: 'absolute',
+                  left: `${((seg.x - band.bbox.x) / band.bbox.w) * 100}%`,
+                  top: `${((seg.y - band.bbox.y) / band.bbox.h) * 100}%`,
+                  width: `${(seg.w / band.bbox.w) * 100}%`,
+                  height: `${(seg.h / band.bbox.h) * 100}%`,
+                  background: 'rgba(201,170,115,0.30)',
+                  border: `${Math.max(2, doc.bbox.h * 0.004)}px solid rgba(201,170,115,0.95)`,
+                  boxSizing: 'border-box',
+                }} />
+              ))}
+            </div>
           ) : null}
         </div>
       ) : null}
