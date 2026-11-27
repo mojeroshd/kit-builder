@@ -265,6 +265,12 @@ def verify_inputs(inputs):
                   'does not bind the packaged shotlist by '
                   'hash — refusing')
             return 1
+        if rec.get('data_sha256') and rec['data_sha256'] \
+                != hashlib.sha256(data_p.read_bytes()).hexdigest():
+            print('inputs verification: the preflight record '
+                  'does not bind the packaged data.json by '
+                  'hash — refusing')
+            return 1
         plan_ids = [s['shot_id'] for s in
                     json.loads(sl_p.read_text())['shots']]
         kind = derive_package_kind(pkg_ids, pkg_res, plan_ids)
@@ -296,8 +302,28 @@ def verify_inputs(inputs):
                   'does not bind the packaged shotlist by '
                   'hash — refusing')
             return 1
-        plan_ids = [s['shot_id'] for s in
-                    json.loads(sl_p.read_text())['shots']]
+        # v2.11 Batch 15 (H12): the plan comes from the
+        # record's bound id lists (anchored to the
+        # packaged manifest where one is packaged), not
+        # from the packaged shotlist file alone — a
+        # padded shotlist in the package cannot shrink
+        # the envelope here either.
+        man_p = gates / 'manifest.json'
+        if man_p.is_file():
+            man_ids = [s['shot_id'] for s in
+                       json.loads(man_p.read_text())['shots']]
+            if rec.get('plan_shot_ids') and \
+                    rec['plan_shot_ids'] != man_ids:
+                print('inputs verification: the samples '
+                      'record plan ids disagree with the '
+                      'packaged manifest — refusing')
+                return 1
+            plan_ids = man_ids
+        elif rec.get('plan_shot_ids'):
+            plan_ids = rec['plan_shot_ids']
+        else:
+            plan_ids = [s['shot_id'] for s in
+                        json.loads(sl_p.read_text())['shots']]
         kind = derive_package_kind(pkg_ids, pkg_res, plan_ids)
         if kind != 'SAMPLES':
             print('inputs verification: the package claims '
@@ -458,7 +484,7 @@ def main() -> int:
     ap.add_argument("--package-json")
     ap.add_argument("--package-lock", help="package-lock.json to include "
                     "(default: the project's own, when present)")
-    ap.add_argument("--plan-frames", help="SEG=N — final_gates target segment")
+    ap.add_argument("--plan-frames", help="SEG=N — legacy segment label; N is the frame count final_gates asserts (on the Batch 15 assembly path, the FINAL film's total frames)")
     args = ap.parse_args()
     if args.verify_inputs:
         return verify_inputs(args.verify_inputs)
@@ -571,6 +597,39 @@ def main() -> int:
                   + str(exc) + ') (v2.11, Class A1, item 12)')
             return 3
         pkg_ids, pkg_res = _data_envelope(data)
+        # v2.11 Batch 15 (H12): the plan envelope binds
+        # the RENDERED plan — the manifest the render
+        # pipeline consumes — not only the author-
+        # packaged shotlist. When a manifest is bound,
+        # its shot ids ARE the plan, and a shotlist that
+        # disagrees with it refuses the package (the
+        # pad-the-shotlist repro: padding the shotlist
+        # alone used to shrink the plan envelope until a
+        # full package derived SAMPLES).
+        if args.manifest:
+            try:
+                man_doc = json.loads(
+                    Path(args.manifest).read_text())
+                man_ids = [s['shot_id']
+                           for s in man_doc['shots']]
+            except (OSError, ValueError, KeyError,
+                    TypeError) as exc:
+                print('INCOMPLETE: the samples kind cannot '
+                      'be derived — the manifest at '
+                      + str(args.manifest) + ' cannot be '
+                      'read (' + str(exc) + ')')
+                return 3
+            if man_ids != plan_ids:
+                raise SystemExit(
+                    'refusing to package samples: the '
+                    'shotlist plan (' + str(len(plan_ids))
+                    + ' shots) disagrees with the bound '
+                    'manifest plan (' + str(len(man_ids))
+                    + ' shots) — the plan envelope binds '
+                    'the rendered manifest, not the '
+                    'author-packaged shotlist (v2.11 '
+                    'Batch 15, H12)')
+            plan_ids = man_ids
         samples_derived = derive_package_kind(
             pkg_ids, pkg_res, plan_ids)
         if samples_derived == 'FULL':
@@ -693,6 +752,16 @@ def main() -> int:
                 # trusted downstream (the workflow and the
                 # join re-derive the kind themselves).
                 "derived_kind": samples_derived,
+                # v2.11 Batch 15 (H12 + §H F1): the plan
+                # and package shot-id lists the derivation
+                # ran on, and the packaged data.json's
+                # hash — downstream binds the plan from
+                # THIS record, not from a handed-in file.
+                "plan_shot_ids": plan_ids,
+                "pkg_shot_ids": pkg_ids,
+                "data_sha256": hashlib.sha256(
+                    (project / "src" / "data.json")
+                    .read_bytes()).hexdigest(),
                 "shotlist_sha256": _sha(args.shotlist),
                 "pool_sha256": _sha(args.pool),
                 "cues_sha256": _sha(args.cues),

@@ -224,6 +224,32 @@ def _pixel_oracle():
     return _PIXEL_ORACLE
 
 
+def _eff_zoom(el):
+    """The camera the RENDERER follows (Batch 15, H17/§H
+    F8-extension): templates.tsx prefers doc.cam — when a
+    cam record is present its `to` state and land_s ARE
+    the end state, and the legacy zoom record is only the
+    fallback. Sections A, F and G assert against this one
+    effective value, so the gate and the renderer can no
+    longer disagree about where the page lands."""
+    if not isinstance(el, dict):
+        return None
+    zoom = el.get("zoom")
+    cam = el.get("cam")
+    if isinstance(cam, dict) \
+            and isinstance(cam.get("to"), dict):
+        to = cam["to"]
+        eff = {"z": to.get("z"), "cx": to.get("cx"),
+               "cy": to.get("cy"),
+               "land_s": cam.get("land_s")}
+        if eff["land_s"] is None and isinstance(zoom, dict):
+            eff["land_s"] = zoom.get("land_s")
+        if all(isinstance(eff[k], (int, float))
+               for k in ("z", "cx", "cy")):
+            return eff
+    return zoom
+
+
 def _metric_slug(line):
     words = re.sub(r"[^a-z0-9 ]", " ", line.lower()).split()
     return "_".join(words[:3]) or "check"
@@ -570,11 +596,19 @@ def _run(args) -> int:
     # shadow copies are deleted; a spec that cannot load or
     # lacks a required key fails the run closed (CHECK ERROR
     # via main's handler), never a silent default.
-    _spec_doc = json.loads(Path(args.spec).read_text())
-    if _spec_doc.get("schema") != "tal-deliverable-spec":
-        raise ValueError(f"{args.spec} is not a "
-                         f"tal-deliverable-spec file")
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import deliverable_spec
+    _spec_doc = deliverable_spec.load_spec(args.spec)
     spec_rc = _spec_doc.get("render_checks") or {}
+    # H8(4): the section-B probe criteria are verdict
+    # values — they live in the spec's probe_rules group;
+    # the module-level PROBE_RULES literal is only the
+    # fallback for a spec that predates the group.
+    _probe_spec = _spec_doc.get("probe_rules")
+    probe_rules = ({k: (v[0], v[1]) for k, v in
+                    _probe_spec.items()}
+                   if isinstance(_probe_spec, dict)
+                   else PROBE_RULES)
     _required_rc = ("blackscreen_mean_max", "blackscreen_std_max",
                     "highlight_min_warmth_delta",
                     "photo_min_camera_path",
@@ -677,16 +711,26 @@ def _run(args) -> int:
             focal = [e for e in c_texts if e["kind"] == "text" and e.get("role") != "kicker"]
             if len(focal) > cx["max_focal_text_per_shot"]:
                 F(f"{sid}: {len(focal)} rendered focal text elements over budget {cx['max_focal_text_per_shot']}")
-        # safe margins: nothing textual within 24px@1080 of an edge;
-        # credit bottom strip is the one designed exception (>= 40px@1080).
+        # safe margins (§H F9): the shared geometry from
+        # limits.json `global` — the same values the doc
+        # branch below applies to the band. The old
+        # literals (20/44/40 px) were WEAKER than the
+        # shared values, so text could pass here while
+        # violating the library's own margins; the credit
+        # bottom exception is not preserved as a weaker
+        # literal (the credit-zone reservation is the
+        # separate rect test below).
+        _glob_t = limits.get("global") or {}
+        _mx_t = _glob_t.get("safe_margin_x_frac", 0.033) * W
+        _mt_t = _glob_t.get("safe_margin_top_frac", 0.044) * H
+        _mb_t = _glob_t.get("safe_margin_bottom_frac", 0.052) * H
         for e in texts:
             b = e["bbox"]
-            if b["x"] < 20 * s or b["y"] < 20 * s or b["x"] + b["w"] > W - 20 * s:
+            if b["x"] < _mx_t or b["y"] < _mt_t or b["x"] + b["w"] > W - _mx_t:
                 F(f"{e['id']}: text escapes side/top safe margin")
             bottom_gap = H - (b["y"] + b["h"])
-            need = (40 if e["kind"] == "credit" else 44) * s
-            if bottom_gap < need:
-                F(f"{e['id']}: text bottom gap {bottom_gap:.0f}px < {need:.0f}px (credit-bar zone)")
+            if bottom_gap < _mb_t:
+                F(f"{e['id']}: text bottom gap {bottom_gap:.0f}px < {_mb_t:.0f}px (credit-bar zone)")
             if e.get("fontSize") and e["fontSize"] < 24 * s:
                 F(f"{e['id']}: font {e['fontSize']}px below absolute floor")
         # pairwise overlap among simultaneously visible text elements
@@ -723,7 +767,7 @@ def _run(args) -> int:
             if overlap(doc_el["bbox"], infl) > 0:
                 F(f"{sid}: doc base box enters the credit zone")
         if doc_el:
-            zoom = doc_el.get("zoom")
+            zoom = _eff_zoom(doc_el)
             if shot["template"] == "DocPage" and not zoom:
                 F(f"{sid}: DocPage carries no push-in zoom (visible-zoom rule, iteration -05)")
             if zoom:
@@ -1027,7 +1071,7 @@ def _run(args) -> int:
                         x1, y1 = max(x0 + 2, int((b["x"] + b["w"]) * kx)), max(y0 + 2, int((b["y"] + b["h"]) * ky))
                         region = img[y0:y1, x0:x1]
                         std, mean = float(region.std()), float(region.mean())
-                        min_std, min_mean = PROBE_RULES.get(el["kind"], (5.0, None))
+                        min_std, min_mean = probe_rules.get(el["kind"], (5.0, None))
                         ok = std >= min_std and (min_mean is None or mean >= min_mean)
                         probed += 1
                         if not ok:
@@ -1191,6 +1235,103 @@ def _run(args) -> int:
                         F(f"highlight proof {sid}: band not visible at frame {starts[sid] + full_local} "
                           f"(oracle delta {delta:.1f} < {warm_min})")
                         continue
+                    # §H (F11): containment, asserted on
+                    # pixels — the painted band must
+                    # CONTAIN the spoken lines' ink bounds
+                    # (measured on the band-free reference
+                    # frame, inside the doc's view) expanded
+                    # by the oracle margin. band_verdict
+                    # existed since Batch 5 with no
+                    # production consumer; this is its
+                    # consumer. Unmeasurable ink is an
+                    # INCOMPLETE proof, never a silent pass.
+                    doc_d = next((e for e in mshot["elements"]
+                                  if e["kind"] == "doc"), None)
+                    ink_lines = None
+                    if doc_d is not None:
+                        try:
+                            _rimg = Image.open(ref_png)
+                            _mask = oracle.ink_mask(_rimg)
+                            _kx = _mask.shape[1] / W
+                            _ky = _mask.shape[0] / H
+                            _db = doc_d["bbox"]
+                            _x0 = int(_db["x"] * _kx)
+                            _y0 = int(_db["y"] * _ky)
+                            _x1 = int((_db["x"] + _db["w"])
+                                      * _kx)
+                            _y1 = int((_db["y"] + _db["h"])
+                                      * _ky)
+                            _sub = _mask[_y0:_y1, _x0:_x1]
+                            _rows = np.nonzero(
+                                _sub.any(axis=1))[0]
+                            if len(_rows):
+                                ink_lines = []
+                                _g0 = _prev = int(_rows[0])
+                                for _r in _rows[1:]:
+                                    _r = int(_r)
+                                    if _r - _prev > 3:
+                                        _g = _sub[_g0:_prev + 1]
+                                        _cols = np.nonzero(
+                                            _g.any(axis=0))[0]
+                                        ink_lines.append(
+                                            (_x0 + int(_cols[0]),
+                                             _y0 + _g0,
+                                             int(_cols[-1]
+                                                 - _cols[0] + 1),
+                                             _prev - _g0 + 1))
+                                        _g0 = _r
+                                    _prev = _r
+                                _g = _sub[_g0:_prev + 1]
+                                _cols = np.nonzero(
+                                    _g.any(axis=0))[0]
+                                ink_lines.append(
+                                    (_x0 + int(_cols[0]),
+                                     _y0 + _g0,
+                                     int(_cols[-1]
+                                         - _cols[0] + 1),
+                                     _prev - _g0 + 1))
+                        except Exception:
+                            ink_lines = None
+                    if not ink_lines:
+                        F(f"highlight proof {sid}: spoken-line "
+                          f"ink unmeasurable on the reference "
+                          f"frame — containment proof "
+                          f"INCOMPLETE (oracle)")
+                        continue
+                    # PM-B15-11 adjudication: the spoken
+                    # lines are the ink lines the painted
+                    # band intersects — a band highlights a
+                    # passage, not the whole page, so the
+                    # containment set is the lines it
+                    # touches; each touched line must be
+                    # contained in full, and a band that
+                    # touches no line highlights nothing.
+                    _marked = [r for r in ink_lines
+                               if r[1] < by + bh
+                               and by < r[1] + r[3]]
+                    if not _marked:
+                        F(f"highlight proof {sid}: the "
+                          f"painted band at {(bx, by, bw, bh)} "
+                          f"covers no ink line on the "
+                          f"reference frame — containment "
+                          f"FAIL (oracle)")
+                        continue
+                    _page_x = None
+                    if doc_d is not None:
+                        _dbb = doc_d["bbox"]
+                        _page_x = (_dbb["x"],
+                                   _dbb["x"] + _dbb["w"])
+                    _bv = oracle.band_verdict(
+                        str(full_png), str(ref_png),
+                        ink_lines=_marked, margin=5,
+                        spec_path=args.spec,
+                        page_x_range=_page_x)
+                    if _bv["status"] != "PASS":
+                        F(f"highlight proof {sid}: band "
+                          f"containment {_bv['status']} "
+                          f"(oracle: "
+                          f"{'; '.join(_bv['problems']) or _bv.get('reason')})")
+                        continue
                     # Draw-on proof over the MEASURED bounds:
                     # part-way through the draw window, the
                     # not-yet-drawn right end of the band must
@@ -1278,7 +1419,7 @@ def _run(args) -> int:
                         continue
                     doc = next((e for e in mshot["elements"] if e["kind"] == "doc"), None)
                     cred = next((e for e in mshot["elements"] if e["kind"] == "credit"), None)
-                    zoom = (doc or {}).get("zoom")
+                    zoom = _eff_zoom(doc)
                     if not doc or not cred or not zoom:
                         continue
                     cb = cred["bbox"]
@@ -1343,7 +1484,7 @@ def _run(args) -> int:
                     if not mshot or not srec or srec["template"] != "DocPage":
                         continue
                     doc = next((e for e in mshot["elements"] if e["kind"] == "doc"), None)
-                    zoom = (doc or {}).get("zoom")
+                    zoom = _eff_zoom(doc)
                     if not doc or not zoom:
                         continue
                     dur_frames = round(srec["duration_s"] * fps)
@@ -1356,6 +1497,7 @@ def _run(args) -> int:
                          f"select=eq(n\\,{gframe})", "-vsync", "0", "-frames:v", "1", str(png)],
                         check=True, stdin=subprocess.DEVNULL)
                     img = np.asarray(Image.open(png).convert("L"), dtype=np.float64)
+                    rgb = np.asarray(Image.open(png).convert("RGB"), dtype=np.int16)
                     ih, iw = img.shape
                     kx, ky = iw / W, ih / H
                     db = doc["bbox"]
@@ -1367,7 +1509,21 @@ def _run(args) -> int:
                     if region.size == 0:
                         F(f"docpage content floor {sid}: page end state is off-frame at frame {gframe}")
                         continue
-                    ink = float((region < 110).mean())
+                    # H18: the matte/plate colour (#0e0d0b)
+                    # is NOT ink — pixels within Chebyshev
+                    # distance 8 of it leave both the ink
+                    # count and the measured area, so a
+                    # blank page floating on the matte can
+                    # no longer read as content (the 0.528
+                    # repro: the matte surround WAS the
+                    # "ink").
+                    region_rgb = rgb[fy0:fy1, fx0:fx1]
+                    matte = np.abs(region_rgb
+                                   - np.array([14, 13, 11])
+                                   ).max(axis=2) <= 8
+                    denom = int((~matte).sum())
+                    ink = float(((region < 110) & ~matte).sum()
+                                / denom) if denom else 0.0
                     print(f"docpage content floor: {sid} @frame {gframe} ink fraction={ink:.3f} "
                           f"(needs >= {ink_min})")
                     if ink < ink_min:

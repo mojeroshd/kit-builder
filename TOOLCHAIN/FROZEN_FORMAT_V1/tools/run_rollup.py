@@ -157,7 +157,16 @@ def validate(rec):
                 f"than {WALL_TOLERANCE_S}s")
     except (ValueError, TypeError) as e:
         reasons.append(f"stamps unparseable: {e}")
-    if rec.get("record_sha256"):
+    # §H (F7.1): the writer always writes a real
+    # self-hash — a missing/null/empty one is a FAILED
+    # record, never an unverifiable one that skips the
+    # check (nulling the hash and flipping the outcome
+    # used to launder a FAIL into the population).
+    if not rec.get("record_sha256"):
+        reasons.append("record_sha256 missing or empty "
+                       "— a failed record, not an "
+                       "unverifiable one")
+    else:
         try:
             if record_self_hash(rec) \
                     != rec["record_sha256"]:
@@ -169,8 +178,20 @@ def validate(rec):
     return reasons
 
 
+def _norm_task(task_id):
+    """Task identity for grouping (Batch 15, D): case
+    and whitespace variants of a task_id are ONE task —
+    they must not split the population or dodge a
+    contradiction. The literal id is kept for display."""
+    return " ".join(str(task_id).split()).casefold()
+
+
 def stage_of(rec):
-    if rec["kind"] == "stage" and "/" in rec["task_id"]:
+    # §H (F7.3): an episode/stage-shaped task_id files
+    # under its stage regardless of the record's kind —
+    # relabelling the kind must not move a task off its
+    # stage line.
+    if "/" in rec["task_id"]:
         return rec["task_id"].rsplit("/", 1)[1]
     return rec["kind"]
 
@@ -190,7 +211,15 @@ def main():
     for p in args.paths:
         p = Path(p)
         if p.is_dir():
-            files += sorted(p.glob("*.json"))
+            # H22: discovery is RECURSIVE (the runner's
+            # own nested layout included) and the suffix
+            # match is case-insensitive — a record one
+            # directory down used to be silently absent
+            # from the population.
+            files += sorted(
+                f for f in p.rglob("*")
+                if f.is_file()
+                and f.suffix.lower() == ".json")
         elif p.is_file():
             files.append(p)
     if not files:
@@ -205,13 +234,13 @@ def main():
         try:
             rec = json.loads(f.read_text())
         except Exception as e:
-            rejected.append({"file": f.name,
+            rejected.append({"file": str(f),
                              "reason": f"unparseable: {e}"})
             continue
         reasons = validate(rec)
         if reasons:
             for r in reasons:
-                rejected.append({"file": f.name,
+                rejected.append({"file": str(f),
                                  "reason": r})
             continue
         canon = json.dumps(rec, sort_keys=True).encode()
@@ -221,12 +250,12 @@ def main():
                 contradictions.append(
                     f"run_id {rec['run_id'][:12]}… "
                     f"carries different content in "
-                    f"{prior[0]} and {f.name}")
+                    f"{prior[0]} and {f}")
             # identical duplicate: one record, filed
             # twice — validates, counted once.
             continue
-        seen_content[rec["run_id"]] = (f.name, canon)
-        key = (rec["task_id"], rec["attempt"])
+        seen_content[rec["run_id"]] = (str(f), canon)
+        key = (_norm_task(rec["task_id"]), rec["attempt"])
         prior_ta = by_task_attempt.get(key)
         if prior_ta is not None:
             if prior_ta[2] != rec["run_id"]:
@@ -234,7 +263,7 @@ def main():
                     f"task {rec['task_id']} attempt "
                     f"{rec['attempt']}: two records "
                     f"under different run_ids "
-                    f"({prior_ta[0]} and {f.name}) — a "
+                    f"({prior_ta[0]} and {f}) — a "
                     f"(task, attempt) pair carries "
                     f"exactly one record")
             elif prior_ta[1] != rec["outcome"]:
@@ -242,9 +271,9 @@ def main():
                     f"task {rec['task_id']} attempt "
                     f"{rec['attempt']}: outcome "
                     f"{prior_ta[1]} in {prior_ta[0]} vs "
-                    f"{rec['outcome']} in {f.name}")
+                    f"{rec['outcome']} in {f}")
         else:
-            by_task_attempt[key] = (f.name,
+            by_task_attempt[key] = (str(f),
                                     rec["outcome"],
                                     rec["run_id"])
         records.append((f, rec))
@@ -263,7 +292,7 @@ def main():
     # partial population — INCOMPLETE, no metrics.
     _all_tasks = {}
     for _, rec in records:
-        _all_tasks.setdefault(rec["task_id"],
+        _all_tasks.setdefault(_norm_task(rec["task_id"]),
                               []).append(rec)
     incomplete = [(tid, len(recs))
                   for tid, recs in sorted(
@@ -281,7 +310,8 @@ def main():
     # metrics (definitions in the module docstring)
     tasks = {}
     for _, rec in records:
-        tasks.setdefault(rec["task_id"], []).append(rec)
+        tasks.setdefault(_norm_task(rec["task_id"]),
+                         []).append(rec)
     stages = {}
     episodes = {}
     for task_id, recs in tasks.items():
@@ -309,6 +339,56 @@ def main():
                 for s in ordered)
                 for r in ordered):
             ep["escaped_defects"] += 1
+    # Lineage escapes (§H-2, report-3 F9b): a defect
+    # rerun RENAMED to a fresh task_id used to escape
+    # attribution — escapes counted within one task_id
+    # string, and the renamed task's fabricated
+    # attempt-1 hid the original task's escape. The
+    # mechanical link is artifact_sha256 (a REQUIRED
+    # field for every record kind). This block is
+    # ADDITIVE: the within-task rule above is untouched;
+    # a lineage (tasks sharing an attempt-1 artifact)
+    # with a PASS in one task and a defect-cause record
+    # bound to the lineage artifact in ANOTHER task —
+    # and no within-task escape already counted for any
+    # member — adds exactly one escape, under the
+    # episode of the PASS-holding task.
+    _own_escaped = set()
+    for _tid, _recs in tasks.items():
+        _ordered = sorted(_recs, key=lambda r: r["attempt"])
+        if any(r["outcome"] == "PASS" and any(
+                s["attempt"] > r["attempt"]
+                and s.get("rerun_cause") == "defect"
+                for s in _ordered) for r in _ordered):
+            _own_escaped.add(_tid)
+    _lineage_of = {}
+    for _tid, _recs in tasks.items():
+        _f = next((r for r in _recs if r["attempt"] == 1),
+                  None)
+        if _f is not None:
+            _lineage_of[_tid] = _f["artifact_sha256"]
+    _by_art = {}
+    for _tid, _art in _lineage_of.items():
+        _by_art.setdefault(_art, []).append(_tid)
+    for _art, _members in _by_art.items():
+        if len(_members) < 2:
+            continue
+        if any(m in _own_escaped for m in _members):
+            continue
+        _passes = [(t2, r) for t2 in _members
+                   for r in tasks[t2]
+                   if r["outcome"] == "PASS"]
+        _defects = [(t2, r) for t2 in _members
+                    for r in tasks[t2]
+                    if r.get("rerun_cause") == "defect"
+                    and r["artifact_sha256"] == _art]
+        if any(dt != pt for (pt, _pr) in _passes
+               for (dt, _dr) in _defects):
+            _anchor = _passes[0][0]
+            _first = next(r for r in tasks[_anchor]
+                          if r["attempt"] == 1)
+            episodes[episode_of(_first)][
+                "escaped_defects"] += 1
     for st in stages.values():
         st["first_pass_yield"] = (
             st["first_pass_tasks"] / st["tasks"]

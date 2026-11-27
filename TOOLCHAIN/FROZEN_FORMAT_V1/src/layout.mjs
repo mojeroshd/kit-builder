@@ -1883,9 +1883,19 @@ function buildTimeBreakdown(shot, ctx, plot, L) {
   for (const [ri, key] of ['before', 'after'].entries()) {
     const tot = key === 'before' ? c.beforeTotal : c.afterTotal;
     let x = barX;
+    let prevRect = null;
     const rects = segs.map((sg, i) => {
       const w = (sg[key] / tot) * barW;
-      const r = { x: round2(x), y: round2(ri === 0 ? y1 : y2), w: round2(w), h: round2(barH), color: CH.segCycle[i % CH.segCycle.length] };
+      // §H (A2 + Hark's dust medium): neighbours share ONE
+      // edge exactly — each rect's x derives from the
+      // previous rect's ROUNDED x + w, never from rounding
+      // the accumulated x and the width independently
+      // (the independent rounding left sub-0.01px gaps and
+      // overlaps that the dust guard then threw on for
+      // valid splits: 24 of 4,851 in Hark's measurement).
+      const rx = prevRect ? round2(prevRect.x + prevRect.w) : round2(x);
+      const r = { x: rx, y: round2(ri === 0 ? y1 : y2), w: round2(w), h: round2(barH), color: CH.segCycle[i % CH.segCycle.length] };
+      prevRect = r;
       x += w;
       return r;
     });

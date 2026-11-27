@@ -370,10 +370,33 @@ class A1EraFixtures(Fixture):
                     for e in errs),
                 label + ': the stale receipt must BLOCK under '
                 'every stamp: ' + str(errs)[:200])
-        first = seen['stamped 2.10']
-        for label, errs in seen.items():
-            self.assertEqual(errs, first,
-                             label + ' moved the verdict')
+        # v2.11 Batch 15 (§3.2 face floor): the stamp is
+        # decisive in exactly ONE place by design — a
+        # receipt-era record with no face-era content is
+        # excused only when its writer predates the face
+        # era (stamp < 2.10); at/above 2.10, or with no
+        # stamp at all, the missing face content FAILs.
+        # Measured partition (probe, 2026-11-27): {2.10,
+        # deleted} carry that one extra error, {2.9, 2.1}
+        # do not, and the stale-receipt BLOCK above is
+        # identical under every stamp — the A-1 subject.
+        # The face error's own text names the stamp it
+        # judged, so the lists are compared with that
+        # mention normalised.
+        import re as _re
+
+        def norm(errs):
+            return [_re.sub(r"version [^)]*\)", 'version X)',
+                            e) for e in errs]
+        self.assertEqual(norm(seen['stamped 2.10']),
+                         norm(seen['stamp deleted']))
+        self.assertEqual(norm(seen['stamped 2.9']),
+                         norm(seen['numeric 2.1']))
+        self.assertEqual(len(seen['stamped 2.10']),
+                         len(seen['stamped 2.9']) + 1)
+        extra = [e for e in seen['stamped 2.10']
+                 if 'face-era content' in e]
+        self.assertEqual(len(extra), 1, str(seen))
 
     TRIAGE_TEXT = ('# Stills-review triage (fixture)\n\n'
                    '- E7_13 route reads as overland — ACCEPTED: '
@@ -840,12 +863,40 @@ class M2Fixtures(Fixture):
     QUOTE_NARRATION = ('The chairman said "we hold all the '
                        'silver in the world" that spring.\n')
 
+    def setUp(self):
+        super().setUp()
+        # v2.11 Batch 15 migration (CE-B15-B1): the seal is
+        # the real clock, so this class's historical declared
+        # dates (2026-11-22/25) are backfills and must name a
+        # register row. The fixture register is the real one
+        # plus one BACKFILL row, in this class's tmp dir.
+        reg = json.loads((ROOT / 'docs/exceptions-register.json')
+                         .read_text(encoding='utf-8'))
+        reg['exceptions'].append({
+            'id': 'W-BF', 'rule': 'BACKFILL', 'owner': 'Nikita',
+            'reason': 'fixture backfill row (Batch 15 migration)',
+            'path': 'fixture backfill record',
+            'expires': '2999-01-01'})
+        reg_path = self.dir / 'exceptions-register.json'
+        reg_path.write_text(json.dumps(reg), encoding='utf-8')
+        self._old_register_env = os.environ.get(E.REGISTER_ENV)
+        os.environ[E.REGISTER_ENV] = str(reg_path)
+        self.addCleanup(self._restore_register_env)
+
+    def _restore_register_env(self):
+        if self._old_register_env is None:
+            os.environ.pop(E.REGISTER_ENV, None)
+        else:
+            os.environ[E.REGISTER_ENV] = self._old_register_env
+
     def _record_base(self):
         E.record_stage(self.state, 'topic', 'plan.md', 'test',
-                       '2026-11-22', attestations=attest('topic'))
+                       '2026-11-22', attestations=attest('topic'),
+                       backfill_register='W-BF')
         E.record_stage(self.state, 'comparison', 'comparison.md',
                        'test', '2026-11-22',
-                       attestations=attest('comparison'))
+                       attestations=attest('comparison'),
+                       backfill_register='W-BF')
 
     def _quote_packet(self, narration):
         (self.dir / 'narration.md').write_text(narration,
@@ -882,7 +933,8 @@ class M2Fixtures(Fixture):
             E.record_stage(self.state, 'text_lock', 'narration.md',
                            'test', '2026-11-25',
                            attestations=attest('text_lock'),
-                           evidence=self._quote_evidence())
+                           evidence=self._quote_evidence(),
+                           backfill_register='W-BF')
         self.assertIn('not found verbatim', str(ctx.exception))
 
     def test_m2_true_quote_records(self):
@@ -894,7 +946,8 @@ class M2Fixtures(Fixture):
         E.record_stage(self.state, 'text_lock', 'narration.md',
                        'test', '2026-11-25',
                        attestations=attest('text_lock'),
-                       evidence=self._quote_evidence())
+                       evidence=self._quote_evidence(),
+                       backfill_register='W-BF')
         rec = E.load(self.state)
         self.assertIn('text_lock', rec['stages'])
 
@@ -924,7 +977,8 @@ class M2Fixtures(Fixture):
                            'test', '2026-11-25',
                            attestations=attest(
                                'text_lock', exclude=('X7',)),
-                           evidence=self.record_evidence())
+                           evidence=self.record_evidence(),
+                           backfill_register='W-BF')
         self.assertIn('A4 proof', str(ctx.exception))
 
     def test_m1_probe_check_propagates_to_all_three_paths(self):
@@ -946,7 +1000,8 @@ class M2Fixtures(Fixture):
                     'test', '2026-11-24',
                     attestations=attest('text_lock',
                                         exclude=('X7',)),
-                    evidence=self.record_evidence())
+                    evidence=self.record_evidence(),
+                    backfill_register='W-BF')
             self.assertIn(marker, str(ctx.exception))
             # transition + verify paths over a recorded entry
             tl = self.entry('narration.md', '2026-11-24',

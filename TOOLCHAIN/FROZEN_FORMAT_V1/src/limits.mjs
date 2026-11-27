@@ -280,12 +280,6 @@ export const LIMITS = {
   "seed": 20261122
  },
  "ratchets": {
-  "_note": "Ratchets (owner decision, 2026-11-22; docs/DECISIONS.md): a recorded baseline a metric may not silently drift from. The recorded value changes ONLY through a gate-file commit under the STAGE_RULES gate-file rule (a commit that touches nothing else, its message carrying the five-move summary). START scope is the music REL ratio only: ASR genuine-deviation counts and golden-diff percentages are deliberately NOT ratcheted yet \u2014 their tolerances must come from measured spread across runs, and ASR counts must be normalized per minute first (deferred follow-up, docs/DECISIONS.md, 2026-11-22).",
-  "music_rel_db": {
-   "metric": "bed-to-narration pooled RMS ratio in dB (pooled bed RMS over narration-inactive 50 ms windows minus pooled narration RMS over active windows), measured on the delivered mix by tools/small_speaker_check.py --mix",
-   "recorded_value_db": -13.83,
-   "tolerance_db": 1.5,
-   "source": "the owner's ear calibration: music test v3 approved 2026-11-21; the same values are enforced on the pilot branch as gates.music_approved_gap_rel_db / gates.music_ratio_tolerance_db"
-  }
+  "_note": "Ratchets (owner decision, 2026-11-22; docs/DECISIONS.md): a recorded baseline a metric may not silently drift from. The recorded value changes ONLY through a gate-file commit under the STAGE_RULES gate-file rule (a commit that touches nothing else, its message carrying the five-move summary). START scope is the music REL ratio only: ASR genuine-deviation counts and golden-diff percentages are deliberately NOT ratcheted yet \u2014 their tolerances must come from measured spread across runs, and ASR counts must be normalized per minute first (deferred follow-up, docs/DECISIONS.md, 2026-11-22). v2.11 Batch 15: the music_rel_db ratchet copy is REMOVED \u2014 its tolerance (1.5 dB) disagreed with the deliverable spec's enforced pair (approved \u221213.83 dB \u00b1 1.0, OQ-10) and no code read the ratchet. The spec (src/deliverable-spec.json, group `music`) is the one home; the recorded baseline value \u221213.83 dB lives there as approved_gap_rel_db."
  }
 };

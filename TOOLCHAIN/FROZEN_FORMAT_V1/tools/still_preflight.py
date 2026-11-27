@@ -443,9 +443,9 @@ def run_face_layer(shotlist, manifest_doc, assets_dir,
             if path is None or not path.is_file():
                 missing.append(file)
                 continue
-            from PIL import Image
+            from PIL import Image, ImageOps
             with Image.open(path) as im:
-                iw, ih = im.size
+                iw, ih = ImageOps.exif_transpose(im).size
             if kind == "doc":
                 chain = fo.doc_chain(iw, ih, el, width, height)
             elif kind == "backdrop":
@@ -608,6 +608,13 @@ def main() -> int:
     ap.add_argument("--out")
     ap.add_argument("--work-dir", default=None)
     ap.add_argument("--fps", type=int, default=30)
+    ap.add_argument("--data", default=None,
+                    help="the project data.json the render "
+                         "will consume; when given, its "
+                         "SHA-256 is bound into the record "
+                         "(data_sha256) and the render gate "
+                         "refuses a project whose data.json "
+                         "differs (v2.11 Batch 15, §H F1)")
     ap.add_argument("--verify-record", default=None)
     a = ap.parse_args()
 
@@ -734,10 +741,10 @@ def main() -> int:
     limits = json.loads(Path(a.limits).read_text())
     # v2.11 Batch 13 (W5): word-sync tolerances from the
     # ONE deliverable spec; hard reads, fail closed.
-    _spec_ws = json.loads(Path(a.spec).read_text())
-    if _spec_ws.get("schema") != "tal-deliverable-spec":
-        raise ValueError(f"{a.spec} is not a "
-                         f"tal-deliverable-spec file")
+    sys.path.insert(0, str(Path(__file__).resolve()
+                           .parent))
+    import deliverable_spec
+    _spec_ws = deliverable_spec.load_spec(a.spec)
     gates_l = limits.get("gates") or {}
     asr_raw = Path(a.asr_words).read_bytes()
     asr_doc = json.loads(asr_raw)
@@ -1153,6 +1160,8 @@ def main() -> int:
         # guarded verdict, so the field is deleted.
         "created": datetime.now(timezone.utc).isoformat(),
         "shotlist_sha256": sha256_bytes(shotlist_raw),
+        "data_sha256": (sha256_bytes(
+            Path(a.data).read_bytes()) if a.data else None),
         "pool_sha256": sha256_bytes(Path(a.pool).read_bytes()),
         "cues_sha256": sha256_bytes(Path(a.cues).read_bytes()),
         "manifest_sha256": sha256_bytes(manifest_raw),

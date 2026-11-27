@@ -82,10 +82,10 @@ def _highlight_min_warmth_delta(spec_path=None):
     path = (Path(spec_path) if spec_path is not None
             else Path(__file__).resolve().parent.parent
             / "src" / "deliverable-spec.json")
-    doc = _json.loads(path.read_text(encoding="utf-8"))
-    if doc.get("schema") != "tal-deliverable-spec":
-        raise ValueError("deliverable-spec.json is not a "
-                         "tal-deliverable-spec file")
+    sys.path.insert(0, str(Path(__file__).resolve()
+                           .parent))
+    import deliverable_spec
+    doc = deliverable_spec.load_spec(path)
     return float(doc["render_checks"]
                  ["highlight_min_warmth_delta"])
 INK_MAX_SUM = 300  # R+G+B below this counts as glyph ink
@@ -193,14 +193,27 @@ def ink_mask(img):
     return arr.sum(axis=2) < INK_MAX_SUM
 
 
-def slicing(img_without, bounds):
+def slicing(img_without, bounds, x_range=None):
     """True when glyph ink straddles the bounds' top or
     bottom boundary — ink immediately outside AND inside
     the boundary rows (the band cuts through letters;
-    item 35's perimeter shape)."""
+    item 35's perimeter shape).
+
+    x_range (v2.11 Batch 15, PM-B15-11): the page
+    region's (x0, x1) in frame coordinates. Glyph ink
+    lives on the page; a band that extends past the
+    page onto a dark surround would otherwise read the
+    surround itself as ink straddling every boundary.
+    When given, the test is confined to the page's
+    columns."""
     ink = ink_mask(img_without)
     x, y, w, h = _rect(bounds)
     x1 = min(ink.shape[1], x + w)
+    if x_range is not None:
+        x = max(x, int(x_range[0]))
+        x1 = min(x1, int(x_range[1]))
+        if x1 <= x:
+            return False
 
     def straddles(row_out, row_in):
         if row_out < 0 or row_in >= ink.shape[0]:
@@ -234,13 +247,16 @@ def clearance(bounds_a, bounds_b):
 
 
 def band_verdict(img_with, img_without, ink_lines=None,
-                 margin=5, spec_path=None):
+                 margin=5, spec_path=None, page_x_range=None):
     """The oracle's band proof. FAILS when the painted band
     is not visible at the gate, when it slices the spoken
-    lines' glyph ink, or when its painted bounds disagree
-    with the bounds the spoken lines require (their ink
-    union expanded by `margin`) by more than
-    PIXEL_ORACLE_TOLERANCE_PX."""
+    lines' glyph ink, or when its painted bounds do not
+    CONTAIN the spoken lines' ink bounds expanded by
+    `margin` (v2.11 Batch 15, §H F11: containment, not
+    bounds-agreement — the derived band's own margin is
+    pitch-relative, so agreement within a fixed pixel
+    tolerance false-fails honest bands; a band that
+    under-covers the ink it highlights is the defect)."""
     m = measure_band(img_with, img_without,
                      spec_path=spec_path)
     if m["status"] != "PASS":
@@ -253,7 +269,8 @@ def band_verdict(img_with, img_without, ink_lines=None,
             f"band not visible: warmth delta {m['delta']:.2f} "
             f"below the {_highlight_min_warmth_delta(spec_path)} "
             f"gate")
-    if slicing(img_without, m["bounds"]):
+    if slicing(img_without, m["bounds"],
+               x_range=page_x_range):
         problems.append(
             "band slices glyph ink at its boundary "
             f"(painted bounds {m['bounds']})")
@@ -262,15 +279,15 @@ def band_verdict(img_with, img_without, ink_lines=None,
         uy = min(r[1] for r in ink_lines) - margin
         ux1 = max(r[0] + r[2] for r in ink_lines) + margin
         uy1 = max(r[1] + r[3] for r in ink_lines) + margin
-        expected = (ux, uy, ux1 - ux, uy1 - uy)
-        dev = max(abs(m["bounds"][i] - expected[i])
-                  for i in range(4))
-        if dev > PIXEL_ORACLE_TOLERANCE_PX:
+        bx, by, bw, bh = m["bounds"]
+        if ux < bx or uy < by or ux1 > bx + bw \
+                or uy1 > by + bh:
             problems.append(
-                f"painted bounds {m['bounds']} disagree with "
-                f"the spoken lines' expected bounds "
-                f"{expected} by {dev}px "
-                f"(tolerance {PIXEL_ORACLE_TOLERANCE_PX})")
+                f"painted bounds {m['bounds']} do not "
+                f"contain the spoken lines' ink bounds "
+                f"({ux}, {uy}, {ux1 - ux}x{uy1 - uy}) "
+                f"expanded by the {margin}px margin — the "
+                f"band under-covers the text it highlights")
     return {"status": "FAIL" if problems else "PASS",
             "problems": problems, "bounds": m["bounds"],
             "delta": m["delta"]}

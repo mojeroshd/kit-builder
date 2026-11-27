@@ -68,6 +68,29 @@ class Batch7CFixture(unittest.TestCase):
         (self.dir / 'review.md').write_text(
             'Independent review: PASS on all claims.\n',
             encoding='utf-8')
+        # v2.11 Batch 15 migration (CE-B15-B1): the seal is
+        # the real clock, so this suite's historical
+        # declared dates are backfills and must name a
+        # register row. The fixture register is the real
+        # one plus one BACKFILL row, in this test's tmp dir.
+        reg = json.loads((ROOT / 'docs/exceptions-register.json')
+                         .read_text(encoding='utf-8'))
+        reg['exceptions'].append({
+            'id': 'W-BF', 'rule': 'BACKFILL', 'owner': 'Nikita',
+            'reason': 'fixture backfill row (Batch 15 migration)',
+            'path': 'fixture backfill record',
+            'expires': '2999-01-01'})
+        reg_path = self.dir / 'exceptions-register.json'
+        reg_path.write_text(json.dumps(reg), encoding='utf-8')
+        self._old_register_env = os.environ.get(E.REGISTER_ENV)
+        os.environ[E.REGISTER_ENV] = str(reg_path)
+        self.addCleanup(self._restore_register_env)
+
+    def _restore_register_env(self):
+        if self._old_register_env is None:
+            os.environ.pop(E.REGISTER_ENV, None)
+        else:
+            os.environ[E.REGISTER_ENV] = self._old_register_env
 
     def _restore_sentinel(self):
         if self._old_sentinel is None:
@@ -110,9 +133,11 @@ class Batch7CFixture(unittest.TestCase):
 
     def record_base(self, day='2026-11-19'):
         E.record_stage(self.state, 'topic', 'plan.md', 'test',
-                       day, attestations=attest('topic'))
+                       day, attestations=attest('topic'),
+                       backfill_register='W-BF')
         E.record_stage(self.state, 'comparison', 'comparison.md',
-                       'test', day, attestations=attest('comparison'))
+                       'test', day, attestations=attest('comparison'),
+                       backfill_register='W-BF')
 
     def record_evidence(self, with_plan=False):
         ev = {'claim_ledger': 'claim-ledger.csv',
@@ -145,7 +170,8 @@ class QuotePlanRequiredData(Batch7CFixture):
                         self.state, 'text_lock', 'narration.md',
                         'test', day,
                         attestations=attest('text_lock'),
-                        evidence=self.record_evidence())
+                        evidence=self.record_evidence(),
+                        backfill_register='W-BF')
                 self.assertIn('quotes_plan', str(ctx.exception))
                 self.state.unlink()
 

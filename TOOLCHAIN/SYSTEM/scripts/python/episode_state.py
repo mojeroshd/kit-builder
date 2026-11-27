@@ -283,6 +283,7 @@ LIBRARY_RELEASES = {
     '2.8': '2026-11-25',
     '2.9': '2026-11-25',
     '2.10': '2026-11-25',
+    '2.11': '2026-11-28',
 }
 
 
@@ -300,6 +301,13 @@ def release_date(version):
 # 2.9, so the cutoff DERIVES from that release's date — a
 # lock sealed on the release day binds the proof.
 PROOF_FROM = release_date('2.9')
+# Full_render entries first sealed on/after the v2.11
+# release bind a final_gates PASS verdict for the exact
+# deliverable hash (Batch 15, item A / R-B13-1): the
+# deliverable gate's verdict travels with the seal, the
+# same PROOF_FROM pattern — the cutoff derives from the
+# release that shipped the rule, never a hand-typed date.
+FINAL_GATES_FROM = release_date('2.11')
 # The cold-review gate applies to scene_sample / full_render
 # entries dated on or after this date (owner decision, 2026-11-22);
 # earlier entries verify exactly as before.
@@ -1664,6 +1672,38 @@ def _is_receipt_era(record):
     return _is_face_era(record)
 
 
+def _version_tuple(value):
+    """A writer version stamp as a (major, minor) tuple,
+    or None. Parsed by components — '2.10' as a float is
+    2.1, which is exactly the restamp trap Batch 2 closed;
+    the tuple keeps 2.10 above 2.9."""
+    if isinstance(value, (int, float)) \
+            and not isinstance(value, bool):
+        value = repr(value)
+    if not isinstance(value, str):
+        return None
+    parts = value.strip().split('.')
+    try:
+        nums = [int(x) for x in parts[:2]]
+    except ValueError:
+        return None
+    if len(nums) == 1:
+        nums.append(0)
+    return tuple(nums)
+
+
+def _pre_receipt_evidenced(record):
+    """Positive evidence a record was written BEFORE the
+    receipt era: a writer version stamp below 2.7 (E9's
+    v2.2 records carry exactly that). Absence of evidence
+    is not evidence — the current writer stamps no version
+    and always emits receipt-era content, so an era-less
+    record on a governed entry proves nothing."""
+    vt = _version_tuple(record.get('version')) \
+        if isinstance(record, dict) else None
+    return vt is not None and vt < (2, 7)
+
+
 def _find_packet_file_by_hash(base, want_sha):
     """Locate a packet file by content hash (C-RT04): the seal
     does not trust the record's filenames, only its hashes.
@@ -2426,136 +2466,183 @@ def _d6_trust_errors(entry, base, preflight,
                                 '(face_overlap.py) — the '
                                 'receipt is stale; re-run the '
                                 'preflight (v2.10, item B)'))
-        if sl_file is not None and mf_file is not None:
-            # Re-derivation (H4): recompute the window gates
-            # from the bound inputs; the stored sections must
-            # agree on status and on the (gate, shot) violation
-            # identity set. Non-triviality: a pass over zero
-            # shots is not a pass (council reply 1).
-            try:
-                sys.path.insert(0, str(tools_dir))
-                import window_gates as _wg
-                shotlist = json.loads(sl_file.read_text(
-                    encoding='utf-8'))
-                manifest = json.loads(mf_file.read_text(
-                    encoding='utf-8'))
-                limits = json.loads(limits_p.read_text(
-                    encoding='utf-8'))
-                derived = _wg.compute(shotlist, manifest,
-                                      limits)['window_gates']
-            except Exception as exc:  # fail closed, named
-                blocked.append(('rederive_failed',
-                                P + ' is BLOCKED: window-gate '
-                                're-derivation could not run ('
-                                + type(exc).__name__ + ': '
-                                + str(exc)[:120] + ') (v2.7 trust '
-                                'model, H4)'))
-                derived = None
-            if derived is not None:
-                if not derived.get('text_hold', {}).get('checked'):
-                    fails.append(P + ': window-gate re-derivation '
-                                 'checked zero texts — a pass '
-                                 'over empty input is not a pass '
-                                 '(v2.7 trust model, H4)')
-                for gate in D6_GATE_MANIFEST[
-                        'required_window_gates']:
-                    rec_sec = gates.get(gate) \
-                        if isinstance(gates, dict) else None
-                    der_sec = derived.get(gate)
-                    if not isinstance(rec_sec, dict) \
-                            or not isinstance(der_sec, dict):
-                        continue
-                    _count_key = {
-                        'plate_lead': 'checked_pairs',
-                        'text_hold': 'checked',
-                        'band_draw': 'checked',
-                        'count_window': 'checked',
-                        'first_reveal': 'checked_shots'}.get(gate)
-                    if str(der_sec.get('status')).upper() \
-                            == 'NOT_APPLICABLE' \
-                            and str(rec_sec.get('status')).upper() \
-                            == 'PASS' \
-                            and _count_key \
-                            and not rec_sec.get(_count_key):
-                        # v2.11 (Class M1, F-42): a pre-v2.11
-                        # record calls a subject-less gate
-                        # PASS; the re-derivation calls it
-                        # NOT_APPLICABLE. The record's own
-                        # zero count proves both measured
-                        # nothing because there was nothing
-                        # to measure — the vocabulary changed,
-                        # not the facts. Agreement.
-                        continue
-                    if str(der_sec.get('status')).upper() \
-                            == 'INCOMPLETE' \
-                            and str(rec_sec.get('status')).upper() \
-                            == 'PASS':
-                        # v2.11 (Class M1, F-42): the gate
-                        # measured nothing on the bound inputs,
-                        # so under the status model its verdict
-                        # is INCOMPLETE; a pre-v2.11 record
-                        # calls that PASS. Agreement cannot be
-                        # re-derived — refuse as INCOMPLETE,
-                        # not as a data FAIL.
-                        fails.append(
-                            _check_runner().incomplete_marker(
-                                P + ': window_gates.' + gate
-                                + ' re-derivation is INCOMPLETE '
-                                '(the gate measured nothing on '
-                                'the bound inputs) while the '
-                                'record claims PASS — agreement '
-                                'cannot be re-derived under the '
-                                'v2.11 status model (Class M1, '
-                                'F-42)'))
-                        continue
-                    if str(rec_sec.get('status')).upper() \
-                            != str(der_sec.get('status')).upper():
-                        fails.append(
+    # C3 (Batch 15): window-gate RE-DERIVATION runs
+    # whenever the record is receipt-era and its inputs
+    # are bound — receipt or no receipt. It used to sit
+    # inside the receipt-dict branch, so stripping the
+    # receipt silently skipped the one check that
+    # recomputes the verdicts; a stripped receipt is now
+    # both a BLOCKED by rule (above) AND still faced
+    # with the re-derived verdicts, which land in
+    # `fails` — outside every override's reach by
+    # construction (the override application below
+    # excuses BLOCKED keys only).
+    if _is_receipt_era(preflight) and sl_file is not None \
+            and mf_file is not None:
+        tools_dir, src_dir = _frozen_tools_dir(), \
+            _frozen_src_dir()
+        limits_p = src_dir / 'limits.json'
+        gates = preflight.get('window_gates')
+        # Re-derivation (H4): recompute the window gates
+        # from the bound inputs; the stored sections must
+        # agree on status and on the (gate, shot) violation
+        # identity set. Non-triviality: a pass over zero
+        # shots is not a pass (council reply 1).
+        try:
+            sys.path.insert(0, str(tools_dir))
+            import window_gates as _wg
+            shotlist = json.loads(sl_file.read_text(
+                encoding='utf-8'))
+            manifest = json.loads(mf_file.read_text(
+                encoding='utf-8'))
+            limits = json.loads(limits_p.read_text(
+                encoding='utf-8'))
+            derived = _wg.compute(shotlist, manifest,
+                                  limits)['window_gates']
+        except Exception as exc:  # fail closed, named
+            blocked.append(('rederive_failed',
+                            P + ' is BLOCKED: window-gate '
+                            're-derivation could not run ('
+                            + type(exc).__name__ + ': '
+                            + str(exc)[:120] + ') (v2.7 trust '
+                            'model, H4)'))
+            derived = None
+        if derived is not None:
+            if not derived.get('text_hold', {}).get('checked'):
+                fails.append(P + ': window-gate re-derivation '
+                             'checked zero texts — a pass '
+                             'over empty input is not a pass '
+                             '(v2.7 trust model, H4)')
+            for gate in D6_GATE_MANIFEST[
+                    'required_window_gates']:
+                rec_sec = gates.get(gate) \
+                    if isinstance(gates, dict) else None
+                der_sec = derived.get(gate)
+                if not isinstance(rec_sec, dict) \
+                        or not isinstance(der_sec, dict):
+                    continue
+                _count_key = {
+                    'plate_lead': 'checked_pairs',
+                    'text_hold': 'checked',
+                    'band_draw': 'checked',
+                    'count_window': 'checked',
+                    'first_reveal': 'checked_shots'}.get(gate)
+                if str(der_sec.get('status')).upper() \
+                        == 'NOT_APPLICABLE' \
+                        and str(rec_sec.get('status')).upper() \
+                        == 'PASS' \
+                        and _count_key \
+                        and not rec_sec.get(_count_key):
+                    # v2.11 (Class M1, F-42): a pre-v2.11
+                    # record calls a subject-less gate
+                    # PASS; the re-derivation calls it
+                    # NOT_APPLICABLE. The record's own
+                    # zero count proves both measured
+                    # nothing because there was nothing
+                    # to measure — the vocabulary changed,
+                    # not the facts. Agreement.
+                    continue
+                if str(der_sec.get('status')).upper() \
+                        == 'INCOMPLETE' \
+                        and str(rec_sec.get('status')).upper() \
+                        == 'PASS':
+                    # v2.11 (Class M1, F-42): the gate
+                    # measured nothing on the bound inputs,
+                    # so under the status model its verdict
+                    # is INCOMPLETE; a pre-v2.11 record
+                    # calls that PASS. Agreement cannot be
+                    # re-derived — refuse as INCOMPLETE,
+                    # not as a data FAIL.
+                    fails.append(
+                        _check_runner().incomplete_marker(
                             P + ': window_gates.' + gate
-                            + ' re-derivation disagrees with the '
-                            'record (record '
-                            + str(rec_sec.get('status'))
-                            + ', re-derived '
-                            + str(der_sec.get('status'))
-                            + ') — stored verdicts are not '
-                            'evidence (v2.7 trust model, H4)')
-                        continue
-                    # v2.9 (item 22; audit-4 F8): agreement
-                    # compares the violation KIND as well as
-                    # the shot, and text_hold's min margin —
-                    # v2.7 compared only (gate, shot_id), so a
-                    # record whose violations differed in kind
-                    # or whose margin was invented "agreed".
-                    rec_ids = sorted(
-                        (gate, str(v.get('shot_id')),
-                         str(v.get('kind')))
-                        for v in rec_sec.get('violations') or []
-                        if isinstance(v, dict))
-                    der_ids = sorted(
-                        (gate, str(v.get('shot_id')),
-                         str(v.get('kind')))
-                        for v in der_sec.get('violations') or []
-                        if isinstance(v, dict))
-                    if rec_ids != der_ids:
+                            + ' re-derivation is INCOMPLETE '
+                            '(the gate measured nothing on '
+                            'the bound inputs) while the '
+                            'record claims PASS — agreement '
+                            'cannot be re-derived under the '
+                            'v2.11 status model (Class M1, '
+                            'F-42)'))
+                    continue
+                if str(rec_sec.get('status')).upper() \
+                        != str(der_sec.get('status')).upper():
+                    fails.append(
+                        P + ': window_gates.' + gate
+                        + ' re-derivation disagrees with the '
+                        'record (record '
+                        + str(rec_sec.get('status'))
+                        + ', re-derived '
+                        + str(der_sec.get('status'))
+                        + ') — stored verdicts are not '
+                        'evidence (v2.7 trust model, H4)')
+                    continue
+                # v2.9 (item 22; audit-4 F8): agreement
+                # compares the violation KIND as well as
+                # the shot, and text_hold's min margin —
+                # v2.7 compared only (gate, shot_id), so a
+                # record whose violations differed in kind
+                # or whose margin was invented "agreed".
+                rec_ids = sorted(
+                    (gate, str(v.get('shot_id')),
+                     str(v.get('kind')))
+                    for v in rec_sec.get('violations') or []
+                    if isinstance(v, dict))
+                der_ids = sorted(
+                    (gate, str(v.get('shot_id')),
+                     str(v.get('kind')))
+                    for v in der_sec.get('violations') or []
+                    if isinstance(v, dict))
+                if rec_ids != der_ids:
+                    fails.append(
+                        P + ': window_gates.' + gate
+                        + ' re-derivation finds a different '
+                        'violation set than the record '
+                        'carries (v2.7 trust model, H4)')
+                if gate == 'text_hold':
+                    rm = rec_sec.get('min_margin_s')
+                    dm = der_sec.get('min_margin_s')
+                    if isinstance(rm, (int, float)) \
+                            and isinstance(dm, (int, float)) \
+                            and abs(rm - dm) > 0.001:
                         fails.append(
-                            P + ': window_gates.' + gate
-                            + ' re-derivation finds a different '
-                            'violation set than the record '
-                            'carries (v2.7 trust model, H4)')
-                    if gate == 'text_hold':
-                        rm = rec_sec.get('min_margin_s')
-                        dm = der_sec.get('min_margin_s')
-                        if isinstance(rm, (int, float)) \
-                                and isinstance(dm, (int, float)) \
-                                and abs(rm - dm) > 0.001:
-                            fails.append(
-                                P + ': window_gates.text_hold '
-                                're-derivation finds min_margin_s '
-                                + str(dm) + ' but the record '
-                                'carries ' + str(rm) + ' — the '
-                                'stored margin is not the '
-                                'computed one (v2.9, harvest-7 '
-                                'audit-4 F8)')
+                            P + ': window_gates.text_hold '
+                            're-derivation finds min_margin_s '
+                            + str(dm) + ' but the record '
+                            'carries ' + str(rm) + ' — the '
+                            'stored margin is not the '
+                            'computed one (v2.9, harvest-7 '
+                            'audit-4 F8)')
+
+    # Era floors (Batch 15, C3/H13): on a GOVERNED entry,
+    # era is a fact about the entry's governance, not a
+    # claim the bound record makes about itself. Both
+    # floors land in `fails` — structurally outside the
+    # override's reach.
+    if _is_governed(entry):
+        if not _is_receipt_era(preflight) \
+                and not _pre_receipt_evidenced(preflight):
+            fails.append(
+                P + ': the bound preflight record proves '
+                'no era in either direction — no receipt-era '
+                'content, and no positive pre-receipt '
+                'evidence (a writer version stamp below '
+                '2.7) either. On a governed entry an '
+                'era-less record is a FAIL, never a silent '
+                'binding-level pass (v2.11 Batch 15, C3)')
+        if _is_receipt_era(preflight) \
+                and not _is_face_era(preflight):
+            _vt = _version_tuple(preflight.get('version'))
+            if _vt is None or _vt >= (2, 10):
+                fails.append(
+                    P + ': the bound preflight record is '
+                    'receipt-era but carries no face-era '
+                    'content, while its writer is a '
+                    'face-era writer (version '
+                    + repr(preflight.get('version'))
+                    + ') — the face fields were stripped '
+                    'or the writer was bypassed; a face '
+                    'FAIL cannot be edited into silence '
+                    '(v2.11 Batch 15, H13)')
     # v2.11 (Class A1, control row A1b): the narration the
     # samples were gated on is re-derived at seal time — the
     # preflight record's narration_sha256 is recomputed from
@@ -2857,7 +2944,20 @@ def _preflight_kind(preflight):
     the structure only still_preflight writes."""
     if not isinstance(preflight, dict):
         return 'unknown'
-    if preflight.get('kind') == 'samples-package':
+    # H11 (Batch 15): the samples kind derives from the
+    # record's verified STRUCTURE — the packager's
+    # derived_kind witness or its five-hash envelope —
+    # never from the declared `kind` field alone: a
+    # samples record with `kind` deleted still derives
+    # 'samples' and is refused at a full_render seal.
+    if preflight.get('kind') == 'samples-package' \
+            or preflight.get('derived_kind') == 'SAMPLES':
+        return 'samples'
+    _env = ('shotlist_sha256', 'pool_sha256', 'cues_sha256',
+            'manifest_sha256', 'pack_sha256')
+    if sum(1 for k in _env
+           if isinstance(preflight.get(k), str)) >= 4 \
+            and 'preflight_record' in preflight:
         return 'samples'
     if isinstance(preflight.get('window_gates'), dict) \
             or isinstance(preflight.get('shotlist_sha256'), str):
@@ -2886,7 +2986,12 @@ def _packet_file_by_self_hash(base, want):
         except (OSError, ValueError):
             continue
         if isinstance(data, dict) \
-                and data.get('record_sha256') == want:
+                and data.get('record_sha256') == want \
+                and _preflight_self_hash_ok(data):
+            # H11 (Batch 15): the declared self-hash is
+            # RECOMPUTED — a packet file whose content was
+            # edited under its recorded record_sha256 is
+            # not a match, however it is labelled.
             return data
     return None
 
@@ -3001,6 +3106,96 @@ def _full_render_preflight_errors(record, entry, base):
     return []
 
 
+def _markerless_governed(record, entry=None):
+    """H10: a record without the stage-rules marker is
+    governed-era when any of its stage entries is dated
+    on/after GOVERNANCE_CUTOFF — the record's own date
+    evidence, not the marker, decides. The shipped
+    markerless records (E3/E4/E5) all predate the cutoff
+    and keep their recorded behaviour."""
+    entries = record.get('stages', {})
+    if not isinstance(entries, dict):
+        return False
+    cutoff = _parse_date(GOVERNANCE_CUTOFF)
+    values = list(entries.values())
+    if isinstance(entry, dict):
+        values.append(entry)
+    for e in values:
+        if not isinstance(e, dict):
+            continue
+        d = _parse_date(e.get('date'))
+        if d is not None and cutoff is not None \
+                and d >= cutoff:
+            return True
+    return False
+
+
+def _final_gates_binding_errors(entry, base):
+    """Batch 15 (item A): the final_gates verdict binding
+    for full_render entries first sealed on/after
+    FINAL_GATES_FROM (the v2.11 release). The bound
+    full-render record must carry a final_gates section
+    whose verdict is PASS and whose file_sha256 equals
+    the deliverable hash the same record names. Earlier
+    entries (E10's shape, sealed 2026-11-26) carry no
+    verdict and are untouched."""
+    if not isinstance(entry, dict) or base is None:
+        return []
+    sealed = entry.get('sealed_on')
+    seal_date = None
+    if isinstance(sealed, str) and sealed.strip():
+        try:
+            seal_date = datetime.fromisoformat(
+                sealed.replace('Z', '+00:00')).date()
+        except ValueError:
+            seal_date = _parse_date(sealed[:10])
+    if seal_date is None:
+        seal_date = _parse_date(entry.get('date'))
+    if seal_date is None \
+            or seal_date < _parse_date(FINAL_GATES_FROM):
+        return []
+    P = "stage 'full_render'"
+    rel = entry.get('artifact')
+    doc = None
+    if isinstance(rel, str):
+        try:
+            doc = json.loads(_artifact_path(
+                base, rel).read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            doc = None
+    if not isinstance(doc, dict):
+        return [P + ': the bound full-render record is '
+                'not readable, so no final_gates verdict '
+                'can bind to it (v2.11 Batch 15, item A)']
+    deliverable = doc.get('deliverable')
+    want = deliverable.get('sha256') \
+        if isinstance(deliverable, dict) else None
+    if not isinstance(want, str):
+        box = doc.get('box_master')
+        want = box.get('sha256') \
+            if isinstance(box, dict) else None
+    fg = doc.get('final_gates')
+    if not isinstance(fg, dict):
+        return [P + ': the bound full-render record '
+                'carries no final_gates verdict — a '
+                'v2.11-era full_render seal binds the '
+                'deliverable gate\'s PASS for the exact '
+                'final.mp4 hash (v2.11 Batch 15, item A; '
+                'R-B13-1)']
+    if fg.get('verdict') != 'PASS':
+        return [P + ': the bound final_gates verdict is '
+                + repr(fg.get('verdict')) + ', not PASS — '
+                'the deliverable gate\'s verdict travels '
+                'with the seal (v2.11 Batch 15, item A)']
+    if fg.get('file_sha256') != want:
+        return [P + ': the bound final_gates PASS is for '
+                'a different file hash than the '
+                'deliverable this record names — the '
+                'verdict must bind the exact final.mp4 '
+                '(v2.11 Batch 15, item A)']
+    return []
+
+
 def stage_rule_errors(record, stage, entry=None, base=None,
                       record_path=None):
     """Hard-rule violations of one stage entry (docs/STAGE_RULES.md).
@@ -3017,13 +3212,20 @@ def stage_rule_errors(record, stage, entry=None, base=None,
     is part of the claim, not an optional extra (v2.6,
     red-team C4).
     """
-    if not rules_bound(record):
+    if not rules_bound(record) \
+            and not _markerless_governed(record, entry):
         # Hard legacy definition (owner decision, 2026-11-22):
         # grandfathering covers records created before LEGACY_CUTOFF.
         # A markerless record may present a waiver at all only when
         # every stage entry predates the cutoff; a newer record
         # cannot claim legacy to dodge the exceptions register.
         # Records that present no waiver verify exactly as before.
+        # H10 (Batch 15): marker ABSENCE is not itself the
+        # exemption — a markerless record whose own entry
+        # dates reach the governance era (GOVERNANCE_CUTOFF)
+        # was created under the current library and is
+        # judged by current rules below; only genuinely
+        # pre-governance markerless records take this exit.
         entries = record.get('stages', {})
         if isinstance(entries, dict) and any(
                 _uses_waiver(e) for e in entries.values()):
@@ -3098,12 +3300,28 @@ def stage_rule_errors(record, stage, entry=None, base=None,
         # over-cap mix blocks the full_render transition too.
         errors.extend(_d15_machine_errors(
             entry, base=base, record_path=record_path))
+    if stage == 'text_lock' and base is not None:
+        # X5's mechanical half runs here (Batch 15: it used
+        # to run only via the transition trio's separate
+        # _stage_check_quotes, so a direct stage_rule_errors
+        # adjudication — the seal's own surface — never saw
+        # it). _quote_errors gates itself on the X7 era.
+        errors.extend(_quote_errors(base, entry))
     if stage == 'full_render':
         # v2.11 (Class A1, item 12): the governed full_render
         # preflight binding is derived, never merely declared
         # — see _full_render_preflight_errors.
         errors.extend(_full_render_preflight_errors(
             record, entry, base))
+        # Batch 15 (item A, R-B13-1): entries first sealed
+        # under the v2.11 library also bind the
+        # deliverable gate's verdict for the exact
+        # deliverable hash — a final file without a
+        # final_gates PASS for its own hash cannot seal
+        # as full_render (and so cannot be made visible:
+        # set-visibility verifies this same entry).
+        errors.extend(_final_gates_binding_errors(
+            entry, base))
     full = list(ATTESTATION_RULES[stage])
     if stage == 'scene_sample' and not d6_machine:
         # Grandfathered entries keep D6 in the attestation set,
@@ -3661,10 +3879,13 @@ def _quote_errors(base, entry):
     dropped every span crossing a newline. Now each
     declared passage must appear verbatim in the packet's
     source-side corpus: files under sources/ or
-    transcripts/, source-map.md, the claim ledger and the
-    research brief. The review sheet and the comparison
-    are deliberately NOT corpus — they quote the script
-    itself, so a match there would prove nothing.
+    transcripts/, source-map.md and the research brief.
+    The review sheet and the comparison are deliberately
+    NOT corpus — they quote the script itself, so a match
+    there would prove nothing. The episode's own claim
+    ledger is NOT corpus either (Batch 15, H14): the
+    ledger restates the script's claims, so a fabricated
+    quotation repeated only there proved itself.
     Comparison is whitespace-normalised, mark-folded and
     case-insensitive. Entries the X7 regime does not bind
     carry no declared passages; a bound plan's own
@@ -3682,16 +3903,15 @@ def _quote_errors(base, entry):
             corpus_files.extend(
                 p for p in sorted(folder.rglob('*')) if p.is_file())
     # Case-insensitive name matching (R5-#7/#28): the real packet
-    # files are claim-ledger.csv / research-brief.md, which the
-    # old case-sensitive '*Claim_Ledger*' / '*Research_Brief*'
-    # globs never matched — the ledger and brief silently dropped
-    # out of the corpus.
+    # file is research-brief.md, which the old case-sensitive
+    # '*Research_Brief*' glob never matched — the brief silently
+    # dropped out of the corpus. The claim ledger is excluded
+    # by rule (H14, above), not by a matching accident.
     for p in sorted(Path(base).iterdir()):
         if not p.is_file():
             continue
         name = p.name.lower()
         if name == 'source-map.md' \
-                or ('claim' in name and 'ledger' in name) \
                 or ('research' in name and 'brief' in name):
             if p not in corpus_files:
                 corpus_files.append(p)
@@ -3699,7 +3919,7 @@ def _quote_errors(base, entry):
         return ["stage 'text_lock' quotes_plan declares verbatim "
                 'quotations but the packet holds no source-side '
                 'corpus (sources/, transcripts/, source-map.md, '
-                'claim ledger, research brief) to verify them '
+                'research brief) to verify them '
                 'against [X5]']
     norm = lambda s: re.sub(r'\s+', ' ',
                             _fold_quote_marks(s)).strip().lower()
@@ -3931,7 +4151,10 @@ def _stage_check_quotes(record, stage, entry, base,
         # (the shipped e3/e4/e5 packets are the standing
         # proof: their quotations predate the corpus rule).
         return []
-    return _quote_errors(base, entry)
+    # Batch 15: X5 runs inside stage_rule_errors now (one
+    # home) — returning it here too would report every
+    # violation twice on the transition path.
+    return []
 
 
 def _stage_check_proof(record, stage, entry, base,
@@ -4271,16 +4494,16 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
             and isinstance(existing_entry.get('sealed_on'), str) \
             and existing_entry['sealed_on'].strip():
         first_seal = existing_entry['sealed_on']
-    elif parsed is not None:
-        # A record made with an explicit production date claims
-        # that date as its seal (midday UTC, so a same-day or
-        # next-morning commit stays inside the 24-hour tolerance).
-        # The claim is policed by the seal discipline itself —
-        # the backfill tolerance against the declared date and
-        # the receipt chain's order at verify time (v2.11,
-        # Class DATE: git commit dates are not a verdict input).
-        first_seal = entry_date + 'T12:00:00+00:00'
     else:
+        # C2 (Batch 15): a NEW entry's first seal is the
+        # REAL clock, always. The caller's --date is the
+        # declared production date (kept in `date`, checked
+        # monotone + not-future above) — it is NOT the seal:
+        # a caller-chosen seal let a dirty lock sealed "at"
+        # 2026-11-24 claim a pre-governance era its content
+        # never had. Era derives from the first seal's
+        # recorded content (the receipt chain), and the
+        # seal itself is now a fact, not a claim.
         first_seal = datetime.now(timezone.utc).isoformat(
             timespec='seconds')
     entry = {

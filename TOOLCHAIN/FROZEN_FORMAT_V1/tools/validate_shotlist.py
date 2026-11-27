@@ -1669,10 +1669,12 @@ def _main_inner(v: Violations) -> int:
     limits = json.loads(Path(args.limits).read_text())
     # v2.11 Batch 13 (W5): the first-reveal offset lives in
     # the ONE deliverable spec; hard read, fail closed.
-    _spec = json.loads(Path(args.spec).read_text())
-    if _spec.get("schema") != "tal-deliverable-spec":
-        raise ValueError(f"{args.spec} is not a "
-                         f"tal-deliverable-spec file")
+    # Batch 15 (H8(2)): through the SHARED loader — values
+    # validated (duplicate keys, non-finite numbers) and
+    # the schema version asserted, like every consumer.
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import deliverable_spec
+    _spec = deliverable_spec.load_spec(args.spec)
     first_reveal_max_off = _spec["first_reveal"]["max_offset_s"]
     try:
         contracts = json.loads(Path(args.contracts).read_text())

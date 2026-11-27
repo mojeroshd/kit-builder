@@ -362,6 +362,48 @@ class BoundaryTests(unittest.TestCase):
     items I/J): channel binding, the daily slot, the state record,
     rights status, repair visibility, caption read-back."""
 
+    def setUp(self):
+        # v2.11 Batch 15 migration (CE-B15-B1): the seal is
+        # the real clock, so build_record's historical
+        # declared dates are backfills naming a register
+        # row, and its records are governed (see
+        # build_record). The fixture register is the real
+        # one plus one BACKFILL row, in a class-lifetime
+        # tmp dir; the register override is honoured only
+        # under the test sentinel.
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]
+                               / "TOOLCHAIN/SYSTEM/scripts/python"))
+        import episode_state as E
+        self._old_sentinel = os.environ.get(E.TEST_SENTINEL_ENV)
+        os.environ[E.TEST_SENTINEL_ENV] = "1"
+        self.addCleanup(self._restore_env)
+        self._reg_tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._reg_tmp.cleanup)
+        reg = json.loads((Path(__file__).resolve().parents[1]
+                          / "docs/exceptions-register.json")
+                         .read_text(encoding="utf-8"))
+        reg["exceptions"].append({
+            "id": "W-BF", "rule": "BACKFILL", "owner": "Nikita",
+            "reason": "fixture backfill row (Batch 15 migration)",
+            "path": "fixture backfill record",
+            "expires": "2999-01-01"})
+        reg_path = Path(self._reg_tmp.name) \
+            / "exceptions-register.json"
+        reg_path.write_text(json.dumps(reg), encoding="utf-8")
+        self._old_register_env = os.environ.get(E.REGISTER_ENV)
+        os.environ[E.REGISTER_ENV] = str(reg_path)
+
+    def _restore_env(self):
+        import episode_state as E
+        if self._old_sentinel is None:
+            os.environ.pop(E.TEST_SENTINEL_ENV, None)
+        else:
+            os.environ[E.TEST_SENTINEL_ENV] = self._old_sentinel
+        if self._old_register_env is None:
+            os.environ.pop(E.REGISTER_ENV, None)
+        else:
+            os.environ[E.REGISTER_ENV] = self._old_register_env
+
     def fake_api(self, channel_id=None, publish_ats=(), track_kind="standard",
                  served_cues=("One.", "Two.")):
         channel_id = up.EXPECTED_CHANNEL_ID if channel_id is None else channel_id
@@ -434,13 +476,116 @@ class BoundaryTests(unittest.TestCase):
             (base / name).write_bytes((name + "-bytes").encode())
         if package is not None:
             (base / "package.json").write_text(json.dumps(package))
+        # v2.11 Batch 15 migration (CE-B15-B1): the records
+        # below are GOVERNED (real-clock seal), so the
+        # builder carries the governed chain's kit — the
+        # same one test_v211_batch10's build_state uses:
+        # clean-prose lock artifact, role-checked text_lock
+        # evidence, a real TTS journal + sealed narration
+        # alignment for voice, cold/stills/preflight
+        # records for the render stages. The declared date
+        # stays 2026-11-19, named as a backfill (W-BF).
+        def _sha(p):
+            return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+        (base / "lock.json").write_bytes(
+            b"The bank organized the silver pool. "
+            b"The window stayed shut.\n")
+        (base / "claim-ledger.csv").write_text(
+            "id,claim\nC1,The bank organized the silver pool.\n")
+        (base / "review.md").write_text(
+            "Independent review\n\n"
+            "C1 — PASS: matches the ledger.\nOVERALL: PASS\n")
+        (base / "quotes-plan.json").write_text("[]\n")
+        evidence = {"claim_ledger": "claim-ledger.csv",
+                    "independent_review": "review.md",
+                    "quotes_plan": "quotes-plan.json",
+                    "reviewer": "test"}
+        takes = [(1, "main"), (2, "main")] + [
+            ((i % 2) + 1, f"r{i + 1}") for i in range(repairs)]
+        (base / "tts-journal.jsonl").write_text("".join(
+            json.dumps({"seq": i, "status": "OK", "part": part,
+                        "take": take, "text_sha256": "x"}) + "\n"
+            for i, (part, take) in enumerate(takes, start=1)))
+        na_spec = importlib.util.spec_from_file_location(
+            "narration_alignment",
+            Path(__file__).resolve().parents[1] / "TOOLCHAIN"
+            / "FROZEN_FORMAT_V1" / "tools"
+            / "narration_alignment.py")
+        na = importlib.util.module_from_spec(na_spec)
+        na_spec.loader.exec_module(na)
+        lock_bytes = (base / "lock.json").read_bytes()
+        words = lock_bytes.decode().replace(".", " ").split()
+        asr = json.dumps({"words": [
+            {"word": w, "start": i * 0.4, "end": i * 0.4 + 0.35}
+            for i, w in enumerate(words)]}).encode()
+        (base / "alignment.json").write_text(json.dumps(na.seal(
+            na.build_alignment(lock_bytes, asr))))
+        voice_checks = {
+            "synthesis_requests": 2, "repair_requests": repairs,
+            "repair_log": "voice.md",
+            "tts_journal": {"artifact": "tts-journal.jsonl",
+                            "sha256": _sha(base
+                                           / "tts-journal.jsonl")},
+            "narration_alignment": {
+                "artifact": "alignment.json",
+                "sha256": _sha(base / "alignment.json")}}
+        (base / "shotlist.json").write_text('{"shots": []}\n')
+        (base / "manifest.json").write_text("{}\n")
+        (base / "pool.json").write_text("{}\n")
+        _sec = {"status": "pass", "violations": []}
+        preflight = {
+            "version": "2.2",
+            "shotlist_sha256": _sha(base / "shotlist.json"),
+            "manifest_sha256": _sha(base / "manifest.json"),
+            "pool_sha256": _sha(base / "pool.json"),
+            "window_gates": {
+                "text_hold": {"status": "pass",
+                              "min_margin_s": 0.42,
+                              "violations": []},
+                "plate_lead": dict(_sec),
+                "first_reveal": dict(_sec),
+                "count_window": dict(_sec),
+                "band_draw": dict(_sec)},
+            "asset_mix": {"text_flat_pct": 0.0}}
+        preflight["record_sha256"] = hashlib.sha256(
+            (json.dumps(preflight, sort_keys=True, indent=2)
+             + "\n").encode()).hexdigest()
+        (base / "preflight-record.json").write_text(
+            json.dumps(preflight, indent=2) + "\n")
+        (base / "triage.md").write_text(
+            "Triage\n\n- Finding one — ACCEPTED: fixed in "
+            "the stills.\n")
+        (base / "stills-pack.json").write_text("{}\n")
+
+        def review(artifact_name):
+            return {"file_sha256": _sha(base / artifact_name),
+                    "routes": ["gemini-web"],
+                    "triage_ref": "triage.md",
+                    "triage_sha256": _sha(base / "triage.md")}
+
+        def stills():
+            return {"pack_ref": "stills-pack.json",
+                    "pack_sha256": _sha(base / "stills-pack.json"),
+                    "routes": ["gemini-web"],
+                    "triage_ref": "triage.md",
+                    "triage_sha256": _sha(base / "triage.md"),
+                    "muted_probe": {"questions": 2, "results": [
+                        {"qid": "Q-G5", "verdict": "match"},
+                        {"qid": "Q-G4", "verdict": "mismatch",
+                         "note": "triage note"}]}}
         state = base / "episode-state.json"
         for stage in E.STAGES:
-            kw = {"attestations": attest(stage)}
+            kw = {"attestations": attest(stage),
+                  "backfill_register": "W-BF"}
+            if stage == "text_lock":
+                kw["evidence"] = evidence
             if stage == "voice":
-                kw["checks"] = {"synthesis_requests": 2,
-                                "repair_requests": repairs,
-                                "repair_log": "voice.md"}
+                kw["checks"] = voice_checks
+            if stage in ("scene_sample", "full_render"):
+                kw["cold_review"] = review(files[stage])
+                kw["stills_review"] = stills()
+                kw["preflight"] = "preflight-record.json"
             E.record_stage(state, stage, files[stage], "test",
                            "2026-11-19", **kw)
         return state, base / "full.mp4"

@@ -54,7 +54,14 @@ def run(args):
 
 def e8_09_fixture(value_from):
     """The E8_09 NumberCard geometry/timing, verbatim from E8's
-    sealed manifest, with the value's onset parameterised."""
+    sealed manifest, with the value's onset parameterised.
+    One deviation, v2.11 Batch 15 (CE-B15-H6): the credit is
+    raised (y 983.79 -> 970) so its bottom gap clears the
+    shared limits.json bottom margin (56.2 px at 1080p) —
+    under H6 the credit tests against the shared margin
+    like every other text, and the sealed 44 px gap would
+    add a credit_text_bottom failure to every case here,
+    none of which is about the credit."""
     shotlist = {"shots": [{"shot_id": "E8_09", "template": "NumberCard",
                            "duration_s": 9.733,
                            "props": {"value": "$64.5M", "label": "L",
@@ -62,7 +69,7 @@ def e8_09_fixture(value_from):
     manifest = {"env": {"width": 1920, "height": 1080, "fps": 30},
                 "shots": [{"shot_id": "E8_09", "elements": [
                     {"id": "E8_09:credit", "kind": "credit",
-                     "bbox": {"x": 63.36, "y": 983.79, "w": 813, "h": 51.93},
+                     "bbox": {"x": 63.36, "y": 970, "w": 813, "h": 51.93},
                      "frames": {"from": 5, "to": 289}},
                     {"id": "E8_09:photo", "kind": "photo",
                      "bbox": {"x": 0, "y": 0, "w": 1920, "h": 1080},

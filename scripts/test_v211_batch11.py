@@ -300,13 +300,21 @@ def main() -> int:
         phases_named = all(p.get("name") for p in rec5.get("phases", []))
         outer = {p["name"] for p in rec5.get("phases", [])
                  if p.get("outer")}
+        # v2.11 Batch 15 migration (CE-B15-A1/A2): the
+        # assembly's exit is now governed by the closing
+        # final_gates:final gate, and this fixture's toy
+        # sine master legitimately fails it (its bake is
+        # under the audio bitrate floor) — the run's rc is
+        # the gate's verdict, not the attribution's. The
+        # attribution subject is unchanged, and the outer
+        # spans now include the closing gate's own span.
         expect("B11-5 attribution: <=2% of wall unattributed, "
                "every phase named, outer spans marked",
-               r5.returncode == 0 and bool(attr)
+               bool(attr)
                and attr.get("unattributed_fraction", 1) <= 0.02
                and phases_named and bool(rec5.get("phases"))
                and {"join-span:SegA", "join-span:SegB", "assembly",
-                    "join-wall"} <= outer,
+                    "join-wall", "gates:final_gates"} <= outer,
                f"rc={r5.returncode} attribution={attr} "
                f"outer={sorted(outer)}")
 
@@ -348,11 +356,23 @@ def main() -> int:
                 "2*DURATION,DURATION)'", str(glitched)])
             glitched.replace(victim)
             mod = load_driver_module()
+            # v2.11 Batch 15 migration (CE-B15-C1): the
+            # re-issued record must bind the chunk's inputs
+            # exactly as the chunk job's own write does —
+            # an unbound re-issue is refused by the join
+            # before the seam proof ever runs.
+            data = json.loads(
+                (project / "src" / "data.json").read_text())
+            categories = mod.enumerate_inputs(project)
+            inputs_sha256, input_hash = mod.chunk_inputs(
+                categories, data, "SegA")
             mod.write_chunk_evidence(
                 victim, {"segment": "SegA", "start": 0,
                          "end": CHUNK_FRAMES - 1,
                          "frames": CHUNK_FRAMES},
-                (320, 240), 30, CHUNK_FRAMES)
+                (320, 240), 30, CHUNK_FRAMES,
+                inputs_sha256=inputs_sha256,
+                input_hash=input_hash)
             plant_err = ""
         except BaseException as exc:  # red tree: no evidence
             # writer; a contract refusal is also BaseException
@@ -402,21 +422,66 @@ def main() -> int:
                f"{r4b.stderr[-300:]}")
 
         # ---------- B11-3: audio master identity ----------
+        # v2.11 Batch 15 migration (CE-B15-A1): assembly no
+        # longer stream-copies the master — the audio is
+        # ONE AAC re-encode (the bake), so packet identity
+        # with the master is retired as the proof. The
+        # honest-assembly control now proves: the assembly
+        # gates PASS (bake + container), the assembly's
+        # placement leg of final_gates (sync_offset,
+        # repeated independently here against the master)
+        # PASSes, and the frame count is exact. The master
+        # is pink noise, not a sine: a sine bakes under the
+        # spec's 192 kbps audio floor and the control could
+        # never pass the container gate it asserts.
         master = td / "master.m4a"
-        ff(["-f", "lavfi", "-i", "sine=frequency=440:duration=6",
-            "-ar", "48000", "-ac", "1", "-c:a", "aac", "-b:a", "192k",
+        ff(["-f", "lavfi", "-i",
+            "anoisesrc=color=pink:r=48000:a=0.5", "-t", "6",
+            "-ac", "2", "-c:a", "aac", "-b:a", "256k",
             str(master)])
         out3 = td / "out3"
         chunk_jobs(td, project, src, out3)
         r3 = join_run(project, out3, "--audio-master", str(master))
         final = out3 / "final.mp4"
-        ctrl_ok = (r3.returncode == 0 and final.exists()
-                   and audio_streamhash(final) == audio_streamhash(master)
+        rec3c = {}
+        if (out3 / "run-record.json").exists():
+            rec3c = json.loads(
+                (out3 / "run-record.json").read_text())
+        oc3c = {(e.get("gate"), e.get("check_id")): e
+                for e in rec3c.get("gate_outcomes", [])}
+        g3 = None
+        if final.exists():
+            g3 = run([str(TOOLS / "final_gates.py"), str(final),
+                      "--plan-frames", str(CHUNK_FRAMES * 4),
+                      "--audio-master", str(master)])
+        checks3 = next((l for l in (g3.stdout.splitlines()
+                                    if g3 else [])
+                        if l.startswith("checks:")), "")
+        # The closing final_gates:final verdict is NOT part
+        # of this control: it also judges deliverable legs
+        # this fixture's toy media cannot pass (testsrc
+        # chunk video is ~60 kbps against the 8000 kbps
+        # floor; the noise master is not loudness-calibrated
+        # — measured, both FAIL). The assembly's own legs
+        # are bake + container, and the assembly-relevant
+        # final_gates leg is sync_offset, asserted on the
+        # independent re-run.
+        ctrl_ok = (final.exists()
+                   and oc3c.get(("join_proof", "assembly:bake"),
+                                {}).get("outcome") == "PASS"
+                   and oc3c.get(("join_proof",
+                                 "assembly:container"), {})
+                   .get("outcome") == "PASS"
+                   and g3 is not None
+                   and "sync_offset=PASS" in checks3
                    and decoded_frames(final) == CHUNK_FRAMES * 4)
-        expect("B11-3 honest assembly: audio master copied, "
-               "identity proven (control)",
+        expect("B11-3 honest assembly: bake + container PASS, "
+               "sync_offset PASS on the independent run (control)",
                ctrl_ok,
-               f"rc={r3.returncode} {r3.stdout[-300:]} {r3.stderr[-300:]}")
+               f"rc={r3.returncode} outcomes="
+               f"{ {k: v.get('outcome') for k, v in oc3c.items()} } "
+               f"checks={checks3} "
+               f"{r3.stdout[-300:]} {r3.stderr[-300:]}")
         # Sabotage: the mux command re-encodes the audio.
         out3b = td / "out3b"
         chunk_jobs(td, project, src, out3b)
@@ -454,12 +519,21 @@ def main() -> int:
                 if (out3b / "run-record.json").exists() else {}
             oc3 = {(e.get("gate"), e.get("check_id")): e
                    for e in rec3.get("gate_outcomes", [])}
-            ident3 = oc3.get(("join_proof", "assembly:master-identity"),
-                             {})
+            # v2.11 Batch 15 migration (CE-B15-A1): the
+            # master-identity proof is retired with the
+            # stream copy it policed. A sabotaged mux that
+            # re-encodes at 96 kbps is now caught by the
+            # assembly container gate — the spec's audio
+            # bitrate floor is exactly the property the
+            # sabotage violates.
+            cont3 = oc3.get(("join_proof", "assembly:container"),
+                            {})
+            oc3s = {str(k): v.get("outcome")
+                    for k, v in oc3.items()}
             expect("B11-3 silent audio re-encode detected",
-                   rc3 != 0 and ident3.get("outcome") in ("FAIL",
-                                                          "BLOCKED"),
-                   f"rc={rc3} identity={ident3}")
+                   rc3 != 0 and cont3.get("outcome") in ("FAIL",
+                                                         "BLOCKED"),
+                   f"rc={rc3} container={cont3} outcomes={oc3s}")
 
     print(f"\n{'ALL PASS' if not fails else 'FAILURES: ' + str(len(fails))}")
     for f in fails:

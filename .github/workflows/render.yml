@@ -228,8 +228,8 @@ jobs:
           [ -f inputs/gates/samples-record.json ] && GATEARGS="$GATEARGS --samples-record inputs/gates/samples-record.json"
           [ -f inputs/gates/shotlist.json ] && GATEARGS="$GATEARGS --shotlist inputs/gates/shotlist.json --manifest inputs/gates/manifest.json"
           PLAN_FRAMES=$(jq -r '.final_gates.plan_frames // empty' inputs/plan.json)
-          FINAL_SEG=$(jq -r '.final_gates.segment // empty' inputs/plan.json)
           [ -n "$PLAN_FRAMES" ] && GATEARGS="$GATEARGS --plan-frames $PLAN_FRAMES"
+          [ -f inputs/gates/audio-master.m4a ] && GATEARGS="$GATEARGS --audio-master inputs/gates/audio-master.m4a"
           SEGARG=""; [ -n "$SEGMENTS" ] && SEGARG="--segments $SEGMENTS"
           python3 TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py \
             --project inputs/project --out out $SEGARG \
@@ -257,19 +257,60 @@ jobs:
           print("\n".join(lines))
           EOF
           cat out/timings.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Verify the final film's gate verdict
+        # v2.11 Batch 15 (item A; Hark C1): the publish path
+        # consumes the deliverable gate's verdict. When the
+        # join assembled out/final.mp4, the run record must
+        # carry a final_gates:final PASS bound to THAT
+        # file's SHA-256 — a FAIL, or a missing verdict,
+        # fails the job here, before any upload of the film.
+        run: |
+          python3 - <<'EOF'
+          import hashlib, json, os, sys
+          film = "out/final.mp4"
+          if not os.path.exists(film):
+              print("no final.mp4 in this run — nothing to verdict")
+              sys.exit(0)
+          sha = hashlib.sha256(open(film, "rb").read()).hexdigest()
+          rec = json.load(open("out/run-record.json"))
+          verdicts = [e for e in rec.get("gate_outcomes", [])
+                      if e.get("check_id") == "final_gates:final"]
+          ok = any(e.get("outcome") == "PASS"
+                   and sha in (e.get("detail") or "")
+                   for e in verdicts)
+          if not ok:
+              print(f"final_gates verdict for final.mp4 ({sha}) "
+                    f"is missing or not PASS: {verdicts}")
+              sys.exit(1)
+          print(f"final_gates:final PASS bound to {sha}")
+          EOF
       - name: Upload finished segments
         # Decoupled from the gate verdict (shora synthesis
         # decision 2): the segments were produced and are
         # preserved even when a gate line blocks the run — one
         # failed or adjudicated line never again withholds
-        # every segment (the E8 join failure mode).
+        # every segment (the E8 join failure mode). The
+        # assembled film is NOT part of this always() upload
+        # (v2.11 Batch 15): it uploads only through the
+        # verdict-gated step below.
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: rendered-segments
           path: |
             out/*.mp4
+            !out/final.mp4
             out/segments.json
             out/run-record.json
             out/timings.md
+          retention-days: 7
+      - name: Upload final film
+        # No unconditional run — this step runs only when every
+        # prior step succeeded, including the verdict step
+        # above. A film whose gate verdict failed (or was
+        # never recorded) is never uploaded past the gate.
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-film
+          path: out/final.mp4
           retention-days: 7

@@ -111,7 +111,13 @@ def bake(src_path, dst_path, cls, recipe):
     white = np.array(spec.get("endpoints", recipe["endpoints"])["white"], dtype=np.float64)
     retain = spec["retain"]
     sigma = spec["grain_sigma"]
-    im = Image.open(src_path).convert("RGB")
+    # v2.11 Batch 15 (Hark H15): bake the DISPLAYED
+    # orientation — a rotated-stored file bakes to the
+    # upright geometry, and the output carries no
+    # orientation tag (the pixels are the orientation).
+    from PIL import ImageOps
+    im = ImageOps.exif_transpose(
+        Image.open(src_path)).convert("RGB")
     # uint8 master (a 268 MP scan is 0.8 GB as uint8 but 6.4 GB as
     # float64 — never materialize the whole image as float).
     au = np.asarray(im)

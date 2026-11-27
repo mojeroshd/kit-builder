@@ -24,6 +24,7 @@ is wired to the same fake). NO real YouTube calls, NO real uploads.
 """
 import contextlib
 import hashlib
+from datetime import datetime, timezone
 import importlib.util
 import io
 import json
@@ -160,6 +161,10 @@ def valid_package(**overrides):
     return package
 
 
+def _sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
 def build_state(base):
     """A fully sealed episode-state record over synthetic stage
     files (the existing suite's proven builder shape). The video
@@ -174,16 +179,119 @@ def build_state(base):
     for name in files.values():
         (base / name).write_bytes((name + "-bytes").encode())
     (base / "package.json").write_text(json.dumps(valid_package()))
+    # v2.11 Batch 15 migration (CE-B15-B1): the seal is the
+    # real clock, so every record this builder makes is
+    # GOVERNED and the era rules bind it in full — the
+    # builder therefore carries the same evidence kit the
+    # episode-state suite's governed chain uses: a clean-
+    # prose lock artifact (the A4 proof reads the artifact
+    # itself), role-checked text_lock evidence, a real
+    # TTS journal + narration alignment for voice, and
+    # cold/stills/preflight records for the render stages.
+    (base / "lock.json").write_bytes(
+        b"The bank organized the silver pool. "
+        b"The window stayed shut.\n")
+    (base / "claim-ledger.csv").write_text(
+        "id,claim\nC1,The bank organized the silver pool.\n")
+    (base / "review.md").write_text(
+        "Independent review\n\n"
+        "C1 — PASS: matches the ledger.\nOVERALL: PASS\n")
+    (base / "quotes-plan.json").write_text("[]\n")
+    evidence = {"claim_ledger": "claim-ledger.csv",
+                "independent_review": "review.md",
+                "quotes_plan": "quotes-plan.json",
+                "reviewer": "fixture-reviewer"}
+    journal = "".join(
+        json.dumps({"seq": i, "status": "OK", "part": part,
+                    "take": take, "text_sha256": "x"}) + "\n"
+        for i, (part, take) in enumerate(
+            [(1, "main"), (2, "main"), (1, "r1"), (1, "r2"),
+             (2, "r3")], start=1))
+    (base / "tts-journal.jsonl").write_text(journal)
+    na_spec = importlib.util.spec_from_file_location(
+        "narration_alignment",
+        ROOT / "TOOLCHAIN" / "FROZEN_FORMAT_V1" / "tools"
+        / "narration_alignment.py")
+    na = importlib.util.module_from_spec(na_spec)
+    na_spec.loader.exec_module(na)
+    lock_bytes = (base / "lock.json").read_bytes()
+    words = lock_bytes.decode().replace(".", " ").split()
+    asr = json.dumps({"words": [
+        {"word": w, "start": i * 0.4, "end": i * 0.4 + 0.35}
+        for i, w in enumerate(words)]}).encode()
+    (base / "alignment.json").write_text(json.dumps(na.seal(
+        na.build_alignment(lock_bytes, asr))))
+    voice_checks = {
+        "synthesis_requests": 2, "repair_requests": 3,
+        "repair_log": "voice.md",
+        "tts_journal": {"artifact": "tts-journal.jsonl",
+                        "sha256": _sha(base / "tts-journal.jsonl")},
+        "narration_alignment": {
+            "artifact": "alignment.json",
+            "sha256": _sha(base / "alignment.json")}}
+    (base / "shotlist.json").write_text('{"shots": []}\n')
+    (base / "manifest.json").write_text("{}\n")
+    (base / "pool.json").write_text("{}\n")
+    _sec = {"status": "pass", "violations": []}
+    preflight = {
+        "version": "2.2",
+        "shotlist_sha256": _sha(base / "shotlist.json"),
+        "manifest_sha256": _sha(base / "manifest.json"),
+        "pool_sha256": _sha(base / "pool.json"),
+        "window_gates": {
+            "text_hold": {"status": "pass", "min_margin_s": 0.42,
+                          "violations": []},
+            "plate_lead": dict(_sec),
+            "first_reveal": dict(_sec),
+            "count_window": dict(_sec),
+            "band_draw": dict(_sec)},
+        "asset_mix": {"text_flat_pct": 0.0}}
+    preflight["record_sha256"] = hashlib.sha256(
+        (json.dumps(preflight, sort_keys=True, indent=2) + "\n")
+        .encode()).hexdigest()
+    (base / "preflight-record.json").write_text(
+        json.dumps(preflight, indent=2) + "\n")
+    (base / "triage.md").write_text(
+        "Triage\n\n- Finding one — ACCEPTED: fixed in the "
+        "stills.\n")
+    (base / "stills-pack.json").write_text("{}\n")
+
+    def review(artifact_name):
+        return {"file_sha256": _sha(base / artifact_name),
+                "routes": ["gemini-web"],
+                "triage_ref": "triage.md",
+                "triage_sha256": _sha(base / "triage.md")}
+
+    def stills():
+        return {"pack_ref": "stills-pack.json",
+                "pack_sha256": _sha(base / "stills-pack.json"),
+                "routes": ["gemini-web"],
+                "triage_ref": "triage.md",
+                "triage_sha256": _sha(base / "triage.md"),
+                "muted_probe": {"questions": 2, "results": [
+                    {"qid": "Q-G5", "verdict": "match"},
+                    {"qid": "Q-G4", "verdict": "mismatch",
+                     "note": "triage note"}]}}
     state = base / "episode-state.json"
     for stage in E.STAGES:
         kw = {"attestations": [{"rule": r, "status": "done"}
                                for r in E.ATTESTATION_RULES[stage]]}
+        if stage == "text_lock":
+            kw["evidence"] = evidence
         if stage == "voice":
-            kw["checks"] = {"synthesis_requests": 2,
-                            "repair_requests": 3,
-                            "repair_log": "voice.md"}
+            kw["checks"] = voice_checks
+        if stage in ("scene_sample", "full_render"):
+            kw["cold_review"] = review(files[stage])
+            kw["stills_review"] = stills()
+            kw["preflight"] = "preflight-record.json"
+        # v2.11 Batch 15 migration (CE-B15-B1): the seal
+        # is the real clock now, so a fixed historical
+        # declared date is a refused backfill; the
+        # fixture's subject is a normally sealed episode,
+        # so it declares the current date.
         E.record_stage(state, stage, files[stage], "test",
-                       "2026-11-19", **kw)
+                       datetime.now(timezone.utc).date()
+                       .isoformat(), **kw)
     return state, base / "full.mp4"
 
 

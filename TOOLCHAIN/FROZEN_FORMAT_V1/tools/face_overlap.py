@@ -274,27 +274,63 @@ def eye_path(face):
 
 def classify_detections(dets):
     """Classify scored raw detections (any scale, already
-    mapped to raw coordinates): dedupe by IoU >= 0.3 keeping
-    the highest score, then split into faces (>= 0.5, with
+    mapped to raw coordinates): cluster by IoU >= 0.3,
+    derive ONE record per cluster from the cluster's
+    UNION geometry, then split into faces (>= 0.5, with
     the marginal REVIEW flag and the eye path) and the
-    review band ([0.3, 0.5) — recorded, never faces, never
-    silently dropped). Pure function of the detections."""
+    review band ([0.3, 0.5) — recorded, never faces,
+    never silently dropped). Pure function of the
+    detections.
+
+    Union, not winner-take-all (v2.11 Batch 15, §H-2
+    H10): the pre-fix dedupe kept the highest score and
+    DISCARDED the rest, so a truncated high-score box
+    (400x200 @ 0.90 over the true 400x400 @ 0.60) shrank
+    the measured face — an occluder over the true box's
+    bottom quarter measured 0% coverage where the full
+    box gives 25%. OQ-12's enumeration is a UNION
+    across scales; the cluster's geometry is the union
+    of its members, its score the maximum, its
+    landmarks the highest-scoring member's (landmarks
+    are absolute raw coordinates — valid under the
+    union box). Clusters merge until no cross-pair
+    reaches the IoU rule; genuinely distinct faces
+    never share a pair and stay distinct."""
     ordered = sorted(dets, key=lambda d: -d["score"])
-    kept = []
-    for d in ordered:
-        if any(_iou(d, k) >= ADJUDICATION_IOU for k in kept):
-            continue
-        kept.append(d)
+    clusters = [[d] for d in ordered]
+    merged = True
+    while merged:
+        merged = False
+        for i in range(len(clusters)):
+            if merged:
+                break
+            for j in range(i + 1, len(clusters)):
+                if any(_iou(a, b) >= ADJUDICATION_IOU
+                       for a in clusters[i]
+                       for b in clusters[j]):
+                    clusters[i] = clusters[i] + clusters[j]
+                    del clusters[j]
+                    merged = True
+                    break
     faces, review_band = [], []
-    for d in kept:
-        if d["score"] >= SCORE_THRESHOLD:
-            face = dict(d)
-            face["review"] = d["score"] < MARGINAL_REVIEW_MAX
+    for members in clusters:
+        best = max(members, key=lambda d: d["score"])
+        x0 = min(d["x"] for d in members)
+        y0 = min(d["y"] for d in members)
+        x1 = max(d["x"] + d["w"] for d in members)
+        y1 = max(d["y"] + d["h"] for d in members)
+        rec = dict(best)
+        rec.update({"x": x0, "y": y0, "w": x1 - x0,
+                    "h": y1 - y0, "score": best["score"]})
+        if best["score"] >= SCORE_THRESHOLD:
+            face = dict(rec)
+            face["review"] = best["score"] \
+                < MARGINAL_REVIEW_MAX
             face["eye_path"] = eye_path(face)
             face["source"] = "detector"
             faces.append(face)
-        elif d["score"] >= REVIEW_BAND_MIN:
-            review_band.append(dict(d))
+        elif best["score"] >= REVIEW_BAND_MIN:
+            review_band.append(rec)
     return {"faces": faces, "review_band": review_band}
 
 
@@ -405,14 +441,30 @@ def _lerp(a, b, p):
 
 
 class _Chain:
-    def __init__(self, kind, params, at_fn, max_scale):
+    def __init__(self, kind, params, at_fn, max_scale,
+                 cam_at_fn=None):
         self.kind = kind
         self.params = params
         self._at_fn = at_fn
         self._max_scale = max_scale
+        self._cam_at_fn = cam_at_fn
 
     def at(self, frame, frames_total, duration_s, fps):
         return self._at_fn(frame, frames_total, duration_s, fps)
+
+    def cam_at(self, frame, frames_total, duration_s, fps):
+        """The camera-only map (screen = C + z·(b − O))
+        for content already living in the element's base
+        (view) space — a DocPage's highlight band rides
+        INSIDE the doc div in view coordinates
+        (templates.tsx), so its occluder bbox must be
+        mapped by the camera alone, NOT by the full
+        raw→screen chain (v2.11 Batch 15, §H F4). None
+        for chains with no camera stage."""
+        if self._cam_at_fn is None:
+            return None
+        return self._cam_at_fn(frame, frames_total,
+                               duration_s, fps)
 
     def max_scale(self):
         return self._max_scale
@@ -486,7 +538,7 @@ def doc_chain(pw, ph, doc_el, width, height):
     else:
         land_s, z_max = None, 1.05
 
-    def at(frame, frames_total, duration_s, fps):
+    def _cam(frame, frames_total, duration_s, fps):
         t = frame / fps
         if cam or zoom:
             win = land_s if land_s else duration_s
@@ -503,16 +555,28 @@ def doc_chain(pw, ph, doc_el, width, height):
             p = spring_progress(t / duration_s) \
                 if duration_s > 0 else 1.0
             z, cx, cy = 1 + 0.05 * p, ox, oy
+        return z, cx, cy
+
+    def at(frame, frames_total, duration_s, fps):
+        z, cx, cy = _cam(frame, frames_total, duration_s,
+                         fps)
         # screen = C + z*(base(q) - O), base(q) = (kx*qx+mx,
         # ky*qy+my)
         return (z * kx, z * ky,
                 cx + z * (mx - ox), cy + z * (my - oy))
 
+    def cam_at(frame, frames_total, duration_s, fps):
+        # screen = C + z*(b - O) for a box b already in
+        # the view's base coordinates (the band's space).
+        z, cx, cy = _cam(frame, frames_total, duration_s,
+                         fps)
+        return (z, z, cx - z * ox, cy - z * oy)
+
     return _Chain("doc",
                   {"view_scale": [kx, ky],
                    "crop": dict(crop),
                    "cam": cam, "zoom": zoom},
-                  at, kx * z_max)
+                  at, kx * z_max, cam_at_fn=cam_at)
 
 
 def _map_box(chain_at, box):
@@ -1004,8 +1068,22 @@ def check_shot(spec):
                         f"occluder {occ['id']}: doc-camera "
                         f"space without the doc chain to "
                         f"derive through")
-                at = occ["chain"].at(frame, frames_total,
-                                     duration_s, fps)
+                # §H (F4): the bbox lives in the doc
+                # view's BASE coordinates (the band rides
+                # inside the doc div — templates.tsx); the
+                # map is the doc element's CAMERA alone
+                # (C + z·(b − O)), never the full
+                # raw→screen chain, which double-applies
+                # the crop fit and maps the band off the
+                # face it paints over (gate coverage 0.00
+                # vs true 1.00 on the report's geometry).
+                at = occ["chain"].cam_at(
+                    frame, frames_total, duration_s, fps)
+                if at is None:
+                    raise FaceDataError(
+                        f"occluder {occ['id']}: doc-camera "
+                        f"space on a chain with no camera "
+                        f"map to derive through")
                 b = _map_box(at, {"x": occ["bbox"][0],
                                   "y": occ["bbox"][1],
                                   "w": occ["bbox"][2],
@@ -1065,19 +1143,43 @@ def check_shot(spec):
                           "review": False, "eye_path": "band",
                           "source": "manual",
                           "row": mf.get("row")})
+        floor_native = FACE_FLOOR_FRAC * width \
+            / max(chain.max_scale(), 1e-9)
         if not faces:
             # Resolution limit: floor-sized faces below the
             # measured native detectability floor cannot be
             # certified absent on this backing at this
             # magnification — fail closed (ruling §2).
-            floor_native = FACE_FLOOR_FRAC * width \
-                / max(chain.max_scale(), 1e-9)
             if floor_native < NATIVE_DETECT_MIN_PX:
                 result["incomplete_reasons"].append(
                     {"reason": "resolution_limited",
                      "carrier": ci,
                      "floor_native_px": round(floor_native, 2)})
             continue
+        if floor_native < NATIVE_DETECT_MIN_PX:
+            # Per-face resolution limit (Batch 15, E
+            # medium): other faces being found does not
+            # certify a SUB-RESOLUTION face under an
+            # occluder on this carrier — a face at the
+            # floor would present below the detectability
+            # floor here, and the occluder is exactly
+            # where it would hide. INCOMPLETE, recorded.
+            _cb = carrier.get("bbox") or {}
+            if isinstance(_cb, (list, tuple)):
+                _cb = {"x": _cb[0], "y": _cb[1],
+                       "w": _cb[2], "h": _cb[3]}
+            if _cb.get("w") and _cb.get("h"):
+                _rect = (float(_cb["x"]), float(_cb["y"]),
+                         float(_cb["w"]), float(_cb["h"]))
+                for _fr in range(frames_total):
+                    if any(_rects_overlap(_rect, o)
+                           for o in occluders_for(ci, _fr)):
+                        result["incomplete_reasons"].append(
+                            {"reason": "resolution_limited",
+                             "carrier": ci,
+                             "floor_native_px":
+                                 round(floor_native, 2)})
+                        break
         any_faces = True
         for face in faces:
             face_chains.append((face, chain))
@@ -1293,16 +1395,35 @@ def _evaluate_face(face, ci, carrier, chain, spec,
     if rec["eye_path"] == "none":
         rec["incomplete"] = "landmarks_unmeasurable"
         return rec
+    # H16: the visible portion is the derived box
+    # clipped to the FRAME and to the carrier's own view
+    # (a DocPage's overflow:hidden crop): the part of the
+    # face outside the view is not presented, so it is
+    # not part of the coverage denominator — in either
+    # direction (a plate over only the off-view part
+    # covers nothing that is shown).
+    _cb = carrier.get("bbox") or {}
+    if isinstance(_cb, (list, tuple)):
+        _cb = {"x": _cb[0], "y": _cb[1], "w": _cb[2],
+               "h": _cb[3]}
+    view = None
+    if _cb.get("w") and _cb.get("h"):
+        view = (float(_cb["x"]), float(_cb["y"]),
+                float(_cb["x"]) + float(_cb["w"]),
+                float(_cb["y"]) + float(_cb["h"]))
     for frame in range(frames_total):
         at = chain.at(frame, frames_total, duration_s, fps)
         box = _map_box(at, face)
-        vis = {"x": max(box["x"], 0.0), "y": max(box["y"], 0.0),
-               "w": min(box["x"] + box["w"], width)
-               - max(box["x"], 0.0),
-               "h": min(box["y"] + box["h"], height)
-               - max(box["y"], 0.0)}
+        vx0, vy0 = max(box["x"], 0.0), max(box["y"], 0.0)
+        vx1 = min(box["x"] + box["w"], width)
+        vy1 = min(box["y"] + box["h"], height)
+        if view is not None:
+            vx0, vy0 = max(vx0, view[0]), max(vy0, view[1])
+            vx1, vy1 = min(vx1, view[2]), min(vy1, view[3])
+        vis = {"x": vx0, "y": vy0, "w": vx1 - vx0,
+               "h": vy1 - vy0}
         if vis["w"] <= 0 or vis["h"] <= 0:
-            continue  # fully off-frame: nothing can cover it
+            continue  # fully off-frame/off-view: not shown
         occ = occluders_for(ci, frame)
         if not occ:
             continue
@@ -1315,6 +1436,11 @@ def _evaluate_face(face, ci, carrier, chain, spec,
                 for lm_idx in (0, 1):
                     pt = _map_point(at,
                                     face["landmarks"][lm_idx])
+                    if not (vis["x"] - r <= pt[0]
+                            <= vis["x"] + vis["w"] + r
+                            and vis["y"] - r <= pt[1]
+                            <= vis["y"] + vis["h"] + r):
+                        continue  # the eye is not presented
                     if any(_disk_hits_rect(pt[0], pt[1], r,
                                            _dilate(o, bound))
                            for o in occ):

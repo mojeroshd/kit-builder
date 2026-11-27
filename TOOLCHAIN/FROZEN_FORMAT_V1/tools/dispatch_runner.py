@@ -203,7 +203,11 @@ def main() -> int:
                     help="ask the quota guard for the "
                     "Actions pool by name (boxes stay the "
                     "default route)")
-    ap.add_argument("--attempt", type=int, default=1)
+    ap.add_argument("--attempt", type=int, default=None,
+                    help="default: derived — 1 when no prior "
+                         "record for the task exists beside "
+                         "the record path, else max + 1 "
+                         "(v2.11 Batch 15, H21)")
     ap.add_argument("--rerun-cause",
                     help="required when --attempt > 1; one "
                     "of the W4 vocabulary: "
@@ -219,13 +223,22 @@ def main() -> int:
     steps, refusal = load_steps(args.steps)
     if refusal is not None:
         return _refuse(refusal)
-    if args.attempt < 1:
+    if args.attempt is not None and args.attempt < 1:
         return _refuse("--attempt must be >= 1")
-    if args.attempt > 1 \
+    if args.attempt is not None and args.attempt > 1 \
             and args.rerun_cause not in RERUN_CAUSES:
         return _refuse("attempt > 1 requires --rerun-cause "
                        "from the W4 vocabulary ("
                        + "/".join(RERUN_CAUSES) + ")")
+    # Task identity (Batch 15, D): a task_id that is empty
+    # or carries padding is refused at validation — the
+    # roll-up normalises identity for grouping, and a
+    # padded id would split one task into two spellings.
+    task_id = args.task_id \
+        or f"{Path(args.steps).stem}:{Path(args.artifact).name}"
+    if not task_id.strip() or task_id != task_id.strip():
+        return _refuse("--task-id must be non-empty and "
+                       "carry no leading/trailing whitespace")
     if any(s.get("estimate_minutes") is not None
            for s in steps) and not args.quota_store:
         return _refuse(
@@ -237,7 +250,101 @@ def main() -> int:
         if args.quota_store else None
 
     bound = sha256_file(artifact)
+    # H21: derive the attempt from the sibling records
+    # beside the record path — a rerun that omits the
+    # attempt NEVER silently mints a second attempt-1.
+    # The cause derives only from evidence (the artifact
+    # moved -> "superseded"); anything else refuses and
+    # names the missing declaration.
+    def _norm(tid):
+        return " ".join(str(tid).split()).casefold()
+
+    siblings = []
+    rec_dir = Path(args.record).expanduser().parent
+    if rec_dir.is_dir():
+        for f in sorted(rec_dir.glob("*.json")):
+            try:
+                other = json.loads(f.read_text())
+            except (OSError, ValueError):
+                continue
+            if isinstance(other, dict) \
+                    and other.get("schema") == "tal-run-record" \
+                    and _norm(other.get("task_id", "")) \
+                    == _norm(task_id):
+                siblings.append(other)
+    max_attempt = max((int(s.get("attempt") or 0)
+                       for s in siblings), default=0)
+    if args.attempt is None:
+        if not siblings:
+            attempt, cause = 1, None
+        else:
+            attempt = max_attempt + 1
+            cause = args.rerun_cause
+            if cause is None:
+                latest = max(siblings,
+                             key=lambda s: int(
+                                 s.get("attempt") or 0))
+                if latest.get("artifact_sha256") != bound:
+                    cause = "superseded"
+                else:
+                    return _refuse(
+                        "prior records for this task exist "
+                        f"(max attempt {max_attempt}) and "
+                        "the artifact is unchanged — a rerun "
+                        "must declare --rerun-cause from the "
+                        "W4 vocabulary ("
+                        + "/".join(RERUN_CAUSES) + "); the "
+                        "runner never mints a second "
+                        "attempt-1 by silence (v2.11 "
+                        "Batch 15, H21)")
+    else:
+        attempt = args.attempt
+        cause = args.rerun_cause if attempt > 1 else None
+        if siblings and attempt <= max_attempt:
+            return _refuse(
+                f"--attempt {attempt} but prior records "
+                f"for this task already reach attempt "
+                f"{max_attempt} — a duplicate attempt "
+                "number is a contradiction, not a rerun "
+                "(v2.11 Batch 15, H21)")
     started = datetime.now(timezone.utc)
+    # H20: the started record — written BEFORE the step
+    # loop, with the run's final run_id, outcome
+    # INCOMPLETE; the outcome write at the end replaces
+    # it. A runner killed mid-loop leaves this record,
+    # and the roll-up counts the task.
+    rec_path = Path(args.record).expanduser()
+    rec_path.parent.mkdir(parents=True, exist_ok=True)
+    started_record = {
+        "schema": "tal-run-record",
+        "schema_version": 1,
+        "task_id": task_id,
+        "kind": "dispatch",
+        "artifact_sha256": bound,
+        "inputs_sha256": {
+            "steps_file": sha256_file(args.steps)},
+        "attempt": attempt,
+        "rerun_cause": cause,
+        "ready_at": _stamp(started),
+        "started_at": _stamp(started),
+        "finished_at": _stamp(started),
+        "wall_s": 0,
+        "outcome": check_runner.INCOMPLETE,
+        "detail": "started — the outcome has not been "
+                  "recorded yet (a kill mid-loop leaves "
+                  "this record; v2.11 Batch 15, H20)",
+        "phases": [],
+        "host": {"route": "local", "box": None,
+                 "workflow_run": None},
+    }
+    started_record["run_id"] = hashlib.sha256(_canonical({
+        "task_id": task_id,
+        "artifact_sha256": bound,
+        "started_at": started_record["started_at"]})
+    ).hexdigest()
+    started_record["record_sha256"] = \
+        record_self_hash(started_record)
+    rec_path.write_bytes(_canonical(started_record))
     phases = []
     job_outcome = check_runner.PASS
     exit_code = 0
@@ -325,15 +432,13 @@ def main() -> int:
     record = {
         "schema": "tal-run-record",
         "schema_version": 1,
-        "task_id": args.task_id
-        or f"{Path(args.steps).stem}:{artifact.name}",
+        "task_id": task_id,
         "kind": "dispatch",
         "artifact_sha256": bound,
         "inputs_sha256": {
             "steps_file": sha256_file(args.steps)},
-        "attempt": args.attempt,
-        "rerun_cause": args.rerun_cause
-        if args.attempt > 1 else None,
+        "attempt": attempt,
+        "rerun_cause": cause,
         "ready_at": _stamp(started),
         "started_at": _stamp(started),
         "finished_at": _stamp(finished),
@@ -350,8 +455,6 @@ def main() -> int:
         "artifact_sha256": bound,
         "started_at": record["started_at"]})).hexdigest()
     record["record_sha256"] = record_self_hash(record)
-    rec_path = Path(args.record).expanduser()
-    rec_path.parent.mkdir(parents=True, exist_ok=True)
     rec_path.write_bytes(_canonical(record))
     print(f"dispatch_runner: {job_outcome} — "
           f"{len(phases)} step(s) recorded at {rec_path}")

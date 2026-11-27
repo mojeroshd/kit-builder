@@ -431,7 +431,15 @@ class GateFixtures(unittest.TestCase):
     def test_b06b_glance_band_logged_not_protected(self):
         from PIL import Image
         crop, cbox = face_crop(POOL / "nixon-address-close.jpg")
-        scale = 30.0 / cbox[2]
+        # v2.11 Batch 15 (CE-B15-H10): the gate derives
+        # the UNION box across detection scales, which is
+        # wider than the truncated crop box this fixture
+        # was sized from (measured: derived max_frac
+        # 0.023 at the old scale — over the 2% protection
+        # floor). The paste is rescaled so the union-
+        # derived max returns to the glance band's design
+        # point (~1.875%).
+        scale = 24.5 / cbox[2]
         small = crop.resize((int(crop.width * scale),
                              int(crop.height * scale)))
         page = Image.new("RGB", (480, 360), (232, 228, 218))
@@ -758,12 +766,20 @@ class GateFixtures(unittest.TestCase):
     @needs_pool
     def test_b14_union_of_occluders(self):
         asset = self.copy_asset("nixon-address-close.jpg")
-        f = native_face(asset)
-        cs = 3.0
-        der = {"x": f["x"] * cs, "y": f["y"] * cs,
-               "w": f["w"] * cs, "h": f["h"] * cs}
         cam = {"scaleFrom": 1.0, "scaleTo": 1.0,
                "txFrom": 0.0, "txTo": 0.0}
+        # v2.11 Batch 15 (CE-B15-H10): the gate derives
+        # the UNION box across detection scales, so the
+        # naive native x3 box this fixture planted over
+        # no longer matches the derived face. The subject
+        # is the coverage arithmetic, not the derivation
+        # (pinned elsewhere): read the gate's own derived
+        # box from an unoccluded run and plant over it.
+        bare = photo_manifest("T_14", 120, cam,
+                              {"x": 0.5, "y": 0.5}, [])
+        fc0 = run_layer(shotlist("T_14", asset.name, 4.0),
+                        bare, self.assets)
+        der = fc0["shots"][0]["faces"][0]["derived_at"]["0"]
         top = plate("T_14", {"x": der["x"], "y": der["y"],
                              "w": der["w"], "h": der["h"] * 0.10},
                     {"from": 0, "to": 119})

@@ -11,6 +11,20 @@ _TIMESTAMP = re.compile(r'^(\d{2}):(\d{2}):(\d{2}),(\d{3})$')
 # stream must equal the locked narration) are exactly as strict as before.
 TIMING_TOLERANCE_MS = 333
 
+# Batch 15 (H8(1)): the cue-vs-alignment assertion is a
+# CONSTRUCTION check, not an acceptance measurement — it
+# asserts each cue against the sealed build alignment at
+# the ratified ±100 ms construction bound (OQ-11). It has
+# its own constant: TIMING_TOLERANCE_MS above remains the
+# owner's 2026-11-18 decision for overlap / duration /
+# reading-floor notes, and the ±0.5 s acceptance layer
+# over the final master stays a separate measurement
+# (Batch 14 §7.3), not this gate. One contract with the
+# builder: episode_build.make_cues writes each cue at
+# its sentence's spoken bounds (cue_start/cue_end), so a
+# conforming SRT sits at offset ~0 from the alignment.
+CONSTRUCTION_TOLERANCE_MS = 100
+
 # Reading-speed floor for cues (v2.6, red-team B1): before this,
 # validate_srt checked the word stream and cue overlap but never
 # a cue's duration against its text — an entire episode dumped
@@ -114,17 +128,19 @@ def validate_srt(data, narration, notes=None, *, duration_ms=None,
                     f'from the audio')
             exp_start, exp_end = word_times[first][0], \
                 word_times[last][1]
-            if start < exp_start - TIMING_TOLERANCE_MS \
-                    or start > exp_start + TIMING_TOLERANCE_MS \
-                    or end < exp_end - TIMING_TOLERANCE_MS \
-                    or end > exp_end + TIMING_TOLERANCE_MS:
+            if start < exp_start - CONSTRUCTION_TOLERANCE_MS \
+                    or start > exp_start + CONSTRUCTION_TOLERANCE_MS \
+                    or end < exp_end - CONSTRUCTION_TOLERANCE_MS \
+                    or end > exp_end + CONSTRUCTION_TOLERANCE_MS:
                 raise ValueError(
                     f'SRT cue {expected}: [{start / 1000:.2f}s, '
                     f'{end / 1000:.2f}s] does not match the '
                     f'spoken span of its words '
                     f'[{exp_start / 1000:.2f}s, '
                     f'{exp_end / 1000:.2f}s] in the timing '
-                    f'record — captions desynced from the audio')
+                    f'record within the ±100 ms construction '
+                    f'bound (OQ-11) — captions desynced from '
+                    f'the audio')
         # v2.7 (harvest-6 F-6): the reading-speed CEILING (words
         # per second) is a hard bound — the timing tolerance no
         # longer discounts it (an 8-word cue in 1.001 s passed

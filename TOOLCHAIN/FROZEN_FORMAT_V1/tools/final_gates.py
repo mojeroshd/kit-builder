@@ -38,6 +38,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 DEFAULT_SPEC = HERE.parent / "src" / "deliverable-spec.json"
 
+sys.path.insert(0, str(HERE))
+import deliverable_spec  # noqa: E402
+
 CHECK_IDS = ("frame_count", "av_parity", "silence", "black",
              "loudness", "media", "flash")
 
@@ -64,69 +67,260 @@ def _probe_json(result, fails, label):
 
 
 def load_spec(path):
-    doc = json.loads(Path(path).read_text())
-    if doc.get("schema") != "tal-deliverable-spec":
-        raise ValueError("not a tal-deliverable-spec file")
-    for group in ("av_parity", "silence", "black", "loudness",
-                  "media", "flash"):
-        if group not in doc:
-            raise ValueError(f"spec missing group {group}")
-    # Batch 14 (Hark H8): the media group is hard-read
-    # like every value in it — a deleted key must fail
-    # the LOAD, never silently drop its leg (a deleted
-    # media.faststart let a moov-at-end master pass:
-    # the container legs read the group with .get()
-    # defaults). The key set is exactly the set
-    # media_check consumes.
-    media_keys = ("codec", "profile", "level", "pix_fmt",
-                  "field_order", "width", "height",
-                  "color_primaries", "color_transfer",
-                  "color_space", "fps",
-                  "video_bitrate_floor_kbps", "audio_codec",
-                  "audio_profile", "audio_sample_rate",
-                  "audio_channels",
-                  "audio_bitrate_floor_kbps", "faststart",
-                  "edit_list_allowed")
-    missing = [k for k in media_keys
-               if k not in doc["media"]]
-    if missing:
+    """The spec, via the ONE shared loader
+    (tools/deliverable_spec.py, v2.11 Batch 15): values
+    are validated (no NaN/Infinity leaves, no duplicate
+    keys), the core groups are present, and the media
+    key set is hard-read (Batch 14, Hark H8 — a deleted
+    key fails the LOAD, never silently drops its leg)."""
+    return deliverable_spec.load_spec(path)
+
+
+def _box_header(data, pos, container_end):
+    """One box header at `pos`: (type, size, header_len).
+    Only the 16 header bytes of `data` at `pos` are read;
+    `container_end` is the absolute end of the containing
+    region (a byte length for in-memory data, the file
+    size for the top-level walk). Box sizes are
+    validated BY RULE (v2.11 Batch 15, Hark G): a size
+    in 2..7 is not a sentinel and not a box — the
+    pre-fix walk seeked BACKWARD on it and chewed the
+    file as garbage (measured: 3.35M phantom boxes over
+    a 16 MiB crafted tail); a size smaller than its own
+    header, a largesize below 16, or a box running past
+    its container all fail the walk closed."""
+    if pos + 8 > container_end:
         raise ValueError(
-            f"spec media group missing key(s): "
-            f"{', '.join(missing)}")
-    return doc
+            f"box header at {pos} overruns its container "
+            f"(ends {container_end})")
+    size, typ = struct.unpack(">I4s", data[pos:pos + 8])
+    typ = typ.decode("latin1")
+    if size == 1:
+        if pos + 16 > container_end:
+            raise ValueError(
+                f"largesize box at {pos} overruns its "
+                "container")
+        size = struct.unpack(">Q", data[pos + 8:pos + 16])[0]
+        hdr = 16
+        if size < 16:
+            raise ValueError(
+                f"box at {pos} declares largesize {size} "
+                "(< 16) — not a box")
+    elif size == 0:
+        size = container_end - pos
+        hdr = 8
+    else:
+        hdr = 8
+        if size < 8:
+            raise ValueError(
+                f"box at {pos} declares size {size} "
+                "(2..7 is neither a sentinel nor a box) "
+                "— refusing the size by rule")
+    if size < hdr or pos + size > container_end:
+        raise ValueError(
+            f"box {typ!r} at {pos} declares size {size} "
+            f"outside its container (ends {container_end})")
+    return typ, size, hdr
+
+
+_CONTAINER_BOXES = {"moov", "trak", "edts", "mdia",
+                    "minf", "stbl", "udta", "meta"}
+
+
+def _find_box(data, start, end, target, depth=0):
+    """Whether a box of type `target` exists as a BOX
+    (a header at a box boundary) anywhere in the box
+    tree data[start:end] — the parsed replacement for
+    the pre-fix substring scan, which a title containing
+    'elst' tripped and a 64 MiB scan cap blinded
+    (v2.11 Batch 15, Hark G). Container boxes are
+    descended into; `meta` carries 4 bytes of
+    version/flags before its children."""
+    if depth > 8:
+        raise ValueError("box tree deeper than 8 levels")
+    pos = start
+    while pos < end:
+        typ, size, hdr = _box_header(data, pos, end)
+        body = pos + hdr
+        if typ == target:
+            return True
+        if typ in _CONTAINER_BOXES:
+            inner = body + 4 if typ == "meta" else body
+            if _find_box(data, inner, pos + size,
+                         target, depth + 1):
+                return True
+        pos += size
+    return False
+
+
+MOOV_READ_CAP = 512 * 1024 * 1024
 
 
 def box_walk(path):
-    """Top-level MP4 box walk (headers only). Returns
-    (order, moov_bytes or None): the box types in order and
-    the moov payload (capped) for the edit-list scan."""
+    """Top-level MP4 box walk. Returns (order,
+    moov_bytes or None): the box types in order and the
+    FULL moov payload for the parsed edit-list check —
+    no scan cap (the pre-fix 64 MiB cap let a real elst
+    beyond it pass unseen); a moov beyond the read cap
+    fails closed instead of being prefix-scanned."""
     order = []
     moov = None
+    size_total = Path(path).stat().st_size
     with open(path, "rb") as fh:
-        size_total = Path(path).stat().st_size
-        while fh.tell() < size_total:
-            head = fh.read(8)
+        pos = 0
+        while pos < size_total:
+            fh.seek(pos)
+            head = fh.read(16)
             if len(head) < 8:
                 break
-            size, typ = struct.unpack(">I4s", head)
-            typ = typ.decode("latin1")
-            if size == 1:
-                size = struct.unpack(
-                    ">Q", fh.read(8))[0]
-                hdr = 16
-            elif size == 0:
-                size = size_total - fh.tell() + 8
-                hdr = 8
-            else:
-                hdr = 8
+            # the header is validated against the
+            # remaining file as its container (sizes are
+            # relative to the box start).
+            try:
+                typ, size, hdr = _box_header(
+                    head, 0, size_total - pos)
+            except ValueError as e:
+                raise ValueError(
+                    f"{e} (at file offset {pos})") from e
             order.append(typ)
             if typ == "moov":
-                take = min(size - hdr, 64 * 1024 * 1024)
-                moov = fh.read(take)
-                fh.seek(size - hdr - take, 1)
-            else:
-                fh.seek(size - hdr, 1)
+                if size - hdr > MOOV_READ_CAP:
+                    raise ValueError(
+                        f"moov is {size - hdr} bytes — too "
+                        "large to verify; failing closed "
+                        "rather than scanning a prefix")
+                fh.seek(pos + hdr)
+                moov = fh.read(size - hdr)
+            pos += size
     return order, moov
+
+
+def _decode_pcm(path):
+    """The file's audio decoded to 48 kHz mono s16 PCM
+    (ffmpeg honours the container's edit list on decode,
+    so this is the TIMELINE the listener hears), or None
+    when undecodable."""
+    import numpy as np
+    r = subprocess.run(
+        ["ffmpeg", "-v", "error", "-i", str(path),
+         "-map", "0:a:0", "-ac", "1", "-ar", "48000",
+         "-f", "s16le", "-"], capture_output=True)
+    if r.returncode != 0 or not r.stdout:
+        return None
+    return np.frombuffer(r.stdout, dtype=np.int16) \
+        .astype(np.float32)
+
+
+def sync_offset_check(final_path, master_path, bound_s):
+    """The post-join sync-OFFSET proof (v2.11 Batch 15,
+    Batch 14 §7.6's binding acceptance condition for
+    R-B13-1): cross-correlate the final file's audio
+    against the audio master it was assembled from, in
+    three windows across the file, and measure the
+    timeline PLACEMENT offset. av_parity compares only
+    durations — an assembly that shifted the audio by
+    the head-trim amount passes parity while every word
+    lands 125 ms late; this leg measures the placement
+    itself, against the spec's av_parity bound. Returns
+    (fails, detail).
+
+    Estimator (fixed after the first fixture run,
+    PM-B15-2; window geometry completed by PM-B15-7):
+    each window is taken from the FINAL,
+    searched in the master over ±1 s, and scored by
+    LOCAL-ENERGY-NORMALISED correlation. The first
+    estimator (unnormalised, windows anchored on the
+    longer file, tail window running off the final's
+    end) read −0.4615 s on a bake whose true offset was
+    0 — pink noise's broad autocorrelation plus a
+    window the two files did not share. Among peaks
+    within 0.002 of the best normalised score, the one
+    nearest zero offset wins: periodic content aliases
+    at its period, and the placement question is which
+    strong alignment sits nearest zero."""
+    import numpy as np
+    sr = 48000
+    a = _decode_pcm(final_path)
+    b = _decode_pcm(master_path)
+    if a is None or b is None:
+        return (["sync_offset: audio unmeasurable on "
+                 "the final file or the audio master; "
+                 "failing closed"], "")
+    a = a.astype(np.float64)
+    b = b.astype(np.float64)
+    shorter = min(len(a), len(b))
+    search = 1 * sr
+    win = min(5 * sr, shorter)
+    if shorter > search and win > shorter - search:
+        # PM-B15-7: a window spanning the whole shorter
+        # file leaves no search neighbourhood — the
+        # search segment can never be longer than the
+        # window, so every window is skipped and a
+        # measurable pair reports "no measurable
+        # window". Cap the window so ±search of context
+        # exists; production-length files are unaffected
+        # (the 5 s cap dominates there).
+        win = shorter - search
+    bound = bound_s * sr
+    lags = []
+    for frac in (0.05, 0.5, 0.9):
+        centre = int(shorter * frac)
+        w0 = min(max(0, centre - win // 2), len(a) - win)
+        aseg = a[w0:w0 + win]
+        if len(aseg) < sr // 2:
+            continue
+        if float(np.sqrt((aseg ** 2).mean())) < 30.0:
+            continue  # a silent window proves nothing
+        b_lo = max(0, w0 - search)
+        b_hi = min(len(b), w0 + win + search)
+        bseg = b[b_lo:b_hi]
+        if len(bseg) <= len(aseg):
+            continue
+        n = 1 << int(np.ceil(np.log2(
+            len(aseg) + len(bseg))))
+        corr = np.fft.irfft(
+            np.fft.rfft(bseg, n)
+            * np.conj(np.fft.rfft(aseg, n)), n)
+        valid = corr[:len(bseg) - len(aseg) + 1]
+        cs = np.concatenate(
+            [[0.0], np.cumsum(bseg ** 2)])
+        starts = np.arange(len(valid))
+        energy = cs[starts + len(aseg)] - cs[starts]
+        ea = float((aseg ** 2).sum())
+        if ea <= 0:
+            continue
+        norm = valid / np.sqrt(
+            np.maximum(energy, 1e-9) * ea)
+        peak = float(norm.max())
+        if peak < 0.5:
+            continue  # no trustworthy alignment here
+        near = np.flatnonzero(norm >= peak - 0.002)
+        k = int(min(near, key=lambda i: abs((b_lo + int(i)) - w0)))
+        lags.append((b_lo + k) - w0)
+    if not lags:
+        return (["sync_offset: no measurable audio "
+                 "window in the final file or the "
+                 "master; failing closed"], "")
+    worst = max(abs(x) for x in lags)
+    spread = max(lags) - min(lags)
+    detail = ("sync_offset: window offsets "
+              + ", ".join(f"{x / sr:+.4f}s" for x in lags)
+              + f"; max |offset| {worst / sr:.4f}s "
+              f"(bound {bound_s:.3f}s)")
+    fails = []
+    if worst > bound:
+        fails.append(
+            f"sync_offset: the final file's audio sits "
+            f"{worst / sr:.4f}s off the audio master's "
+            f"timeline (bound {bound_s:.3f}s) — the "
+            "assembly misplaced the audio (e.g. the head "
+            "trim applied twice or not at all)")
+    if spread > bound:
+        fails.append(
+            f"sync_offset: window offsets disagree by "
+            f"{spread / sr:.4f}s — the audio is not one "
+            "rigid timeline against the master")
+    return fails, detail
 
 
 def media_check(f, mspec):
@@ -136,16 +330,78 @@ def media_check(f, mspec):
     probe = run(["ffprobe", "-v", "error", "-show_entries",
                  "stream=codec_type,codec_name,profile,level,"
                  "pix_fmt,width,height,avg_frame_rate,"
+                 "sample_aspect_ratio,"
                  "color_primaries,color_transfer,color_space,"
                  "field_order,"
                  "sample_rate,channels,bit_rate,duration",
                  "-of", "json", f])
     pdata = _probe_json(probe, fails, "media probe")
     streams = (pdata or {}).get("streams") or []
-    vs = next((s for s in streams
-               if s.get("codec_type") == "video"), None)
-    as_ = next((s for s in streams
-                if s.get("codec_type") == "audio"), None)
+    # v2.11 Batch 15 (Hark G): exactly one video + one
+    # audio stream is the deliverable contract — the
+    # pre-fix first-of-type selection let an extra stream
+    # ride along unmeasured and unjudged.
+    vids = [s for s in streams
+            if s.get("codec_type") == "video"]
+    auds = [s for s in streams
+            if s.get("codec_type") == "audio"]
+    meas["streams"] = len(streams)
+    if len(vids) > 1:
+        fails.append(
+            f"media: {len(vids)} video streams — the "
+            "deliverable carries exactly one (extra video "
+            "stream(s) present)")
+    if len(auds) > 1:
+        fails.append(
+            f"media: {len(auds)} audio streams — the "
+            "deliverable carries exactly one (extra audio "
+            "stream(s) present)")
+    # H8(5) (Batch 15): sample aspect ratio is part of
+    # the deliverable contract — the spec's pixels are
+    # square. A DECLARED non-1:1 SAR fails by name. An
+    # undeclared one (ffprobe omits the field on plain
+    # encodes; "0:1"/"N/A") is square by definition in
+    # MP4 playback and is recorded, not failed — the
+    # leg's target is an anamorphic deliverable, and
+    # E10's shipped master declares 1:1 explicitly.
+    if vids:
+        sar = vids[0].get("sample_aspect_ratio")
+        meas["sample_aspect_ratio"] = sar
+        if sar not in (None, "", "0:1", "N/A", "1:1"):
+            fails.append(
+                f"media: sample_aspect_ratio {sar!r} — "
+                "the deliverable is square-pixel (1:1)")
+    # container: ftyp first, faststart (moov before
+    # mdat), no edit lists — computed FIRST, before any
+    # stream-shape return below, so the box walk judges
+    # every file by rule, stream-less files included.
+    try:
+        order, moov = box_walk(f)
+    except (OSError, ValueError, struct.error) as e:
+        fails.append(f"media: box walk failed ({e}); "
+                     f"failing closed")
+        order, moov = [], None
+    meas["boxes"] = ",".join(order[:6])
+    if not order or order[0] != "ftyp":
+        fails.append("media: first box is not ftyp")
+    if mspec["faststart"]:
+        if "moov" not in order or "mdat" not in order or \
+                order.index("moov") > order.index("mdat"):
+            fails.append("media: moov not before mdat "
+                         "(faststart required)")
+    if moov is not None and not mspec["edit_list_allowed"]:
+        # the edit-list leg PARSES the box tree (an
+        # 'elst' box inside a trak's edts) — a title
+        # whose text contains 'elst' is not an edit list.
+        try:
+            if _find_box(moov, 0, len(moov), "elst"):
+                fails.append("media: edit list (elst) "
+                             "present in moov")
+        except ValueError as e:
+            fails.append(f"media: box walk failed ({e}); "
+                         f"failing closed")
+    vs = vids[0] if vids else None
+    as_ = auds[0] if auds else None
     if vs is None:
         fails.append("media: no video stream")
         return fails, meas
@@ -230,26 +486,6 @@ def media_check(f, mspec):
                 f"{meas['audio_bitrate_kbps']} kbps below "
                 f"floor "
                 f"{mspec['audio_bitrate_floor_kbps']} kbps")
-    # container: ftyp first, faststart (moov before
-    # mdat), no edit lists.
-    try:
-        order, moov = box_walk(f)
-    except OSError as e:
-        fails.append(f"media: box walk failed ({e}); "
-                     f"failing closed")
-        order, moov = [], None
-    meas["boxes"] = ",".join(order[:6])
-    if not order or order[0] != "ftyp":
-        fails.append("media: first box is not ftyp")
-    if mspec["faststart"]:
-        if "moov" not in order or "mdat" not in order or \
-                order.index("moov") > order.index("mdat"):
-            fails.append("media: moov not before mdat "
-                         "(faststart required)")
-    if not mspec["edit_list_allowed"]:
-        if moov is not None and b"elst" in moov:
-            fails.append("media: edit list (elst) present "
-                         "in moov")
     return fails, meas
 
 
@@ -258,6 +494,12 @@ def main() -> int:
     ap.add_argument("file")
     ap.add_argument("--plan-frames", type=int, required=True)
     ap.add_argument("--spec", default=str(DEFAULT_SPEC))
+    ap.add_argument("--audio-master",
+                    help="the audio master the final file "
+                         "was assembled from; enables the "
+                         "sync_offset leg (the post-join "
+                         "timeline-placement proof, Batch "
+                         "14 §7.6)")
     args = ap.parse_args()
     f = args.file
     try:
@@ -275,7 +517,10 @@ def main() -> int:
     spec_sha = hashlib.sha256(
         Path(args.spec).read_bytes()).hexdigest()
     print(f"spec_sha256={spec_sha}")
-    checks = {cid: [] for cid in CHECK_IDS}
+    check_ids = list(CHECK_IDS)
+    if args.audio_master:
+        check_ids.append("sync_offset")
+    checks = {cid: [] for cid in check_ids}
     phases = {}
     _mark = time.monotonic()
 
@@ -300,13 +545,19 @@ def main() -> int:
         if not checks["frame_count"]:
             checks["frame_count"].append(
                 "video probe: no video stream found")
+        # The media leg (incl. the box walk BY RULE)
+        # still judges a stream-less file — a crafted
+        # box size must refuse here, not pass unseen
+        # behind the probe's early return.
+        _mf, _ = media_check(f, spec["media"])
+        checks["media"].extend(_mf)
         print(f"file={f} frames=?/{args.plan_frames}")
         print("checks: " + " ".join(
             f"{c}=FAIL" if checks[c] else f"{c}=PASS"
-            for c in CHECK_IDS))
+            for c in check_ids))
         print(f"FINAL GATES FAIL "
               f"({sum(len(v) for v in checks.values())}):")
-        for cid in CHECK_IDS:
+        for cid in check_ids:
             for x in checks[cid]:
                 print(f"  - {x}")
         phase("probe")
@@ -430,6 +681,14 @@ def main() -> int:
     checks["media"].extend(mfails)
     phase("media")
 
+    if args.audio_master:
+        sfails, sdetail = sync_offset_check(
+            f, args.audio_master, parity_max)
+        checks["sync_offset"].extend(sfails)
+        if sdetail:
+            print(sdetail)
+        phase("sync_offset")
+
     sys.path.insert(0, str(HERE))
     import flash_check
     fps = mmeas.get("fps") or float(spec["media"]["fps"])
@@ -448,9 +707,9 @@ def main() -> int:
           f"flashes={fstats.get('flashes')}")
     print("checks: " + " ".join(
         f"{c}=FAIL" if checks[c] else f"{c}=PASS"
-        for c in CHECK_IDS))
+        for c in check_ids))
     print(timing_line())
-    fails = [x for cid in CHECK_IDS for x in checks[cid]]
+    fails = [x for cid in check_ids for x in checks[cid]]
     if fails:
         print(f"FINAL GATES FAIL ({len(fails)}):")
         for x in fails:

@@ -128,6 +128,27 @@ def build_cue_spans(sentences, words, total_end):
                    "reason": "no matched atom"}
                   for si in range(len(sentences))
                   if ranges[si] is None]
+    # Batch 15 (item G): the SPOKEN bounds — the cue's
+    # own first/last matched atoms. A sentence whose
+    # spoken bounds are degenerate (its last matched
+    # atom ends at or before its first starts — corrupt
+    # ASR stamps) emits NO span and is INCOMPLETE: a
+    # zero-length or negative cue is never written.
+    spoken = {}
+    for si in range(len(sentences)):
+        if ranges[si] is None:
+            continue
+        cs = round(words[ranges[si][0]]["start"], 3)
+        ce = round(words[ranges[si][1]]["end"], 3)
+        if ce <= cs:
+            incomplete.append(
+                {"id": sentences[si]["id"],
+                 "reason": "degenerate spoken bounds: "
+                           f"first matched atom starts at "
+                           f"{cs} but the last ends at {ce}"})
+            ranges[si] = None
+        else:
+            spoken[si] = (cs, ce)
     emitted = [si for si in range(len(sentences))
                if ranges[si] is not None]
 
@@ -141,6 +162,13 @@ def build_cue_spans(sentences, words, total_end):
         span = dict(sentences[si])
         span["span_start"] = round(words[a_lo]["start"], 3)
         span["span_end"] = round(words[a_hi]["end"], 3)
+        # The cue times ride BESIDE the tiling spans
+        # (Batch 9's contract is untouched): the SRT is
+        # written from these, so cue 1 starts when its
+        # sentence is actually spoken (not forced to
+        # 0.0) and no cue holds through a long silence
+        # past its own last spoken word.
+        span["cue_start"], span["cue_end"] = spoken[si]
         spans.append(span)
     for p, q in zip(spans, spans[1:]):
         p["span_end"] = q["span_start"]
@@ -294,8 +322,13 @@ def make_cues_main(argv=None):
     if result["incomplete"]:
         cues["incomplete"] = result["incomplete"]
     write_bytes_json(out / "cues.json", cues)
-    srt = [f"{i}\n{_ts(sp['span_start'])} --> "
-           f"{_ts(sp['span_end'])}\n{sp['text']}\n"
+    # The SRT carries the CUE (spoken) bounds, not the
+    # tiling spans — one contract with
+    # publication_step.validate_srt, which asserts each
+    # cue against the sealed alignment's spoken span at
+    # the ±100 ms construction bound (OQ-11).
+    srt = [f"{i}\n{_ts(sp['cue_start'])} --> "
+           f"{_ts(sp['cue_end'])}\n{sp['text']}\n"
            for i, sp in enumerate(result["spans"], 1)]
     write_bytes_text(out / "captions.srt", "\n".join(srt))
     print(f"make_cues: {len(result['spans'])} span(s), "

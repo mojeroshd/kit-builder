@@ -188,11 +188,10 @@ def main() -> int:
     # a spec that cannot be loaded fails the check
     # closed, it never falls back silently.
     try:
-        _spec = json.loads(Path(args.spec)
-                           .read_text(encoding="utf-8"))
-        if _spec.get("schema") != "tal-deliverable-spec":
-            raise ValueError("not a tal-deliverable-spec "
-                             "file")
+        sys.path.insert(0, str(Path(__file__).resolve()
+                               .parent))
+        import deliverable_spec
+        _spec = deliverable_spec.load_spec(args.spec)
         approved_rel = float(_spec["music"]
                              ["approved_gap_rel_db"])
         ratio_tol = float(_spec["music"]
@@ -227,16 +226,31 @@ def main() -> int:
     rel_binding = rel_mix if rel_mix is not None else rel_raw
     ratio_ok = bool(rel_binding == rel_binding and abs(rel_binding - approved_rel) <= ratio_tol)
 
+    # H8(4) (Batch 15): the secondary criteria are verdict
+    # values — they live in the spec's small_speaker group
+    # (defaults here are the shipped values, for a spec
+    # that predates the group).
+    _ss = {}
+    try:
+        import deliverable_spec as _ds
+        _ss = _ds.load_spec(args.spec).get(
+            "small_speaker") or {}
+    except Exception:
+        _ss = {}
+    bl_min = float(_ss.get("band_loss_min_db", -6.0))
+    mono_min = float(_ss.get("mono_sum_loss_min_db", -3.0))
+    corr_min = float(_ss.get("lr_correlation_min", 0.3))
+    rec_min = float(_ss.get("recovery_frac_min", 0.90))
     checks = {
-        "band_loss_db >= -6": round(band_loss, 2),
-        "mono_sum_loss_db >= -3": round(mono_loss, 2),
-        "lr_correlation > 0.3": round(corr, 3),
+        f"band_loss_db >= {bl_min:g}": round(band_loss, 2),
+        f"mono_sum_loss_db >= {mono_min:g}": round(mono_loss, 2),
+        f"lr_correlation > {corr_min:g}": round(corr, 3),
         "gaps_>=0.7s": len(gap_stats),
         f"approved_ratio rel (approved {approved_rel} +/- {ratio_tol})": round(rel_binding, 2),
-        "frac_gaps_recovery <= 300 ms >= 0.90": round(frac_recovered, 3),
+        f"frac_gaps_recovery <= 300 ms >= {rec_min:g}": round(frac_recovered, 3),
     }
-    ok = bool(band_loss >= -6.0 and mono_loss >= -3.0 and corr > 0.3
-              and ratio_ok and frac_recovered >= 0.90 and len(gap_stats) > 0)
+    ok = bool(band_loss >= bl_min and mono_loss >= mono_min and corr > corr_min
+              and ratio_ok and frac_recovered >= rec_min and len(gap_stats) > 0)
     report = {"label": args.label, "pass": ok, "checks": checks,
               "narration_level_db_sim": round(narr_level, 2),
               "approved_ratio_rel_db_raw": round(rel_raw, 2),

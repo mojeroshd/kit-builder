@@ -162,10 +162,9 @@ def main() -> int:
     # the ONE deliverable spec; --threshold-pct overrides
     # explicitly, otherwise the spec value binds. Fail
     # closed on an unloadable spec.
-    _spec = json.loads(Path(a.spec).read_text())
-    if _spec.get("schema") != "tal-deliverable-spec":
-        raise ValueError(f"{a.spec} is not a "
-                         f"tal-deliverable-spec file")
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import deliverable_spec
+    _spec = deliverable_spec.load_spec(a.spec)
     det_delta = _spec["determinism"]["channel_delta"]
     if a.threshold_pct is None:
         a.threshold_pct = float(

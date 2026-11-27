@@ -121,11 +121,10 @@ def _load_spec(path):
     """The ONE deliverable spec (v2.11 Batch 13, W5):
     plate_max_lead_s and first_reveal live there now.
     Fail closed — no built-in defaults."""
-    doc = json.loads(Path(path).read_text(encoding="utf-8"))
-    if doc.get("schema") != "tal-deliverable-spec":
-        raise ValueError(f"{path} is not a "
-                         f"tal-deliverable-spec file")
-    return doc
+    sys.path.insert(0, str(Path(__file__).resolve()
+                           .parent))
+    import deliverable_spec
+    return deliverable_spec.load_spec(path)
 
 # v2.9 (harvest-7 audit-5 D-6): the JS \s set, exactly — the
 # set layout.mjs wordCount splits on. Python's str.split()

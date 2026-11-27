@@ -256,7 +256,13 @@ def main() -> int:
                 {"id": "G4:credit", "kind": "credit", "plate": True,
                  "text": "U.S. Court of Appeals, Fourth Circuit",
                  "fontSize": 13, "rule": credit_rule,
-                 "bbox": {"x": 31.7, "y": 491.9, "w": credit_w, "h": 26},
+                 # v2.11 Batch 15 (CE-B15-H6): raised from
+                 # y 491.9 (bottom gap 22 px) to clear the
+                 # shared bottom margin at this scale
+                 # (28.1 px); the caption plates below still
+                 # overlap the credit's row, so the
+                 # plate-covers cases are unaffected.
+                 "bbox": {"x": 31.7, "y": 484, "w": credit_w, "h": 26},
                  "frames": {"from": 5, "to": 172}},
                 {"id": "G4:doc", "kind": "doc", "plate": False,
                  "bbox": {"x": 313.1, "y": 32.4, "w": 333.8, "h": 432},
@@ -310,7 +316,12 @@ def main() -> int:
                 {"id": "G5:credit", "kind": "credit", "plate": True,
                  "text": "Harper's Weekly — Oct. 3, 1857", "fontSize": 13,
                  "rule": credit_rule,
-                 "bbox": {"x": 31.68, "y": 491.9, "w": 200.77, "h": 25.97},
+                 # v2.11 Batch 15 (CE-B15-H6): raised from
+                 # y 491.9 (bottom gap 22 px) to clear the
+                 # shared bottom margin at this scale
+                 # (28.1 px) — the corrected-timings control
+                 # below must be section-A clean.
+                 "bbox": {"x": 31.68, "y": 484, "w": 200.77, "h": 25.97},
                  "frames": {"from": 5, "to": 519}},
                 {"id": "G5:value-plate", "kind": "plate", "plate": True,
                  "frosted": True,

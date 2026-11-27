@@ -85,8 +85,18 @@ def spring(u):
     return (1 - (1 + 6 * u) * math.exp(-6 * u)) / (1 - 7 * math.exp(-6))
 
 
-def make_page(w, h, region=None):
-    """A document page: warm paper with glyph-like ink rows."""
+def make_page(w, h, region=None, band=None):
+    """A document page: warm paper with glyph-like ink rows.
+
+    v2.11 Batch 15 (PM-B15-11): the band's passage is
+    drawn as whole ink lines inside the band (inset
+    clear of the containment margin), and grid rows the
+    band would graze are skipped — as on a real page,
+    where the band is derived FROM whole lines' ink,
+    padded. Rows outside the span keep the full doc
+    width. Without this the texture rows run wider than
+    the band they pass under and the H7 containment leg
+    can never pass on a multi-line page."""
     from PIL import Image, ImageDraw
     img = Image.new('RGB', (w, h), (14, 13, 11))
     d = ImageDraw.Draw(img)
@@ -95,6 +105,15 @@ def make_page(w, h, region=None):
     y = y0 + 26
     rng = 7
     while y < y1 - 20:
+        if band is not None:
+            bx, by, bw, bh = band
+            if y + 7 > by and y < by + bh:
+                # A grid row the band would graze is not
+                # drawn: the band's passage is drawn below
+                # as whole lines inside the band.
+                y += 24
+                rng += 3
+                continue
         x = x0 + 30
         while x < x1 - 60:
             seg = 40 + ((x * 31 + y * 17 + rng) % 90)
@@ -102,6 +121,23 @@ def make_page(w, h, region=None):
             x += seg + 16
         y += 24
         rng += 3
+    if band is not None:
+        # The band's passage: whole ink lines inside the
+        # band, inset 14 px vertically (clear of the
+        # containment margin + mask quantisation) and
+        # 8 px horizontally.
+        bx, by, bw, bh = band
+        ry = by + 14
+        while ry + 7 <= by + bh - 14:
+            x = max(x0 + 30, bx + 8)
+            hi = min(x1 - 30, bx + bw - 8)
+            while x < hi - 30:
+                seg = 40 + ((x * 31 + ry * 17 + rng) % 90)
+                d.rectangle([x, ry, min(x + seg, hi), ry + 7],
+                            fill=INK)
+                x += seg + 16
+            ry += 24
+            rng += 3
     return img
 
 
@@ -300,7 +336,7 @@ def build_d_case(workdir, name, band_rect, doc_bbox, band_bbox, zoom,
     page = make_page(1920, 1080, region=(
         int(doc_bbox['x']), int(doc_bbox['y']),
         int(doc_bbox['x'] + doc_bbox['w']),
-        int(doc_bbox['y'] + doc_bbox['h'])))
+        int(doc_bbox['y'] + doc_bbox['h'])), band=band_rect)
     for f in range(D_NFRAMES):
         img = page.copy()
         if D_BAND_FRAMES['from'] <= f < D_BAND_FRAMES['to']:

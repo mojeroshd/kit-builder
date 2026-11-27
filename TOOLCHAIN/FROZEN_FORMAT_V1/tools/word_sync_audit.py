@@ -1616,10 +1616,10 @@ def main() -> int:
     limits = json.loads(Path(args.limits).read_text(encoding="utf-8"))
     # v2.11 Batch 13 (W5): the word-sync tolerances live in
     # the ONE deliverable spec; hard reads, fail closed.
-    _spec = json.loads(Path(args.spec).read_text(encoding="utf-8"))
-    if _spec.get("schema") != "tal-deliverable-spec":
-        raise ValueError(f"{args.spec} is not a "
-                         f"tal-deliverable-spec file")
+    sys.path.insert(0, str(Path(__file__).resolve()
+                           .parent))
+    import deliverable_spec
+    _spec = deliverable_spec.load_spec(args.spec)
     early = _spec["word_sync"]["early_tolerance_s"]
     late = _spec["word_sync"]["late_tolerance_s"]
     shotlist = json.loads(Path(args.shotlist).read_text(encoding="utf-8"))

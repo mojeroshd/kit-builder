@@ -118,9 +118,10 @@ LUMA_W = np.array([0.299, 0.587, 0.114])
 
 
 def load_flash_spec(spec_path):
-    doc = json.loads(Path(spec_path).read_text())
-    if doc.get("schema") != "tal-deliverable-spec":
-        raise ValueError("not a tal-deliverable-spec file")
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import deliverable_spec
+    doc = deliverable_spec.load_spec(spec_path)
     return doc["flash"]
 
 
