@@ -1659,6 +1659,7 @@ def _main_inner(v: Violations) -> int:
                     help="JSON {shot_id: [{index, shown, locked, reason}]} "
                          "of designed text-fidelity differences (v2.7 A3)")
     ap.add_argument("--limits", default=str(Path(__file__).resolve().parent.parent / "src" / "limits.json"))
+    ap.add_argument("--spec", default=str(Path(__file__).resolve().parent.parent / "src" / "deliverable-spec.json"))
     ap.add_argument("--contracts", default=str(Path(__file__).resolve().parent.parent / "src" / "contracts.json"))
     args = ap.parse_args()
 
@@ -1666,6 +1667,13 @@ def _main_inner(v: Violations) -> int:
     pool = json.loads(Path(args.pool).read_text())
     cues_doc = json.loads(Path(args.cues).read_text())
     limits = json.loads(Path(args.limits).read_text())
+    # v2.11 Batch 13 (W5): the first-reveal offset lives in
+    # the ONE deliverable spec; hard read, fail closed.
+    _spec = json.loads(Path(args.spec).read_text())
+    if _spec.get("schema") != "tal-deliverable-spec":
+        raise ValueError(f"{args.spec} is not a "
+                         f"tal-deliverable-spec file")
+    first_reveal_max_off = _spec["first_reveal"]["max_offset_s"]
     try:
         contracts = json.loads(Path(args.contracts).read_text())
     except (OSError, ValueError) as exc:
@@ -2671,7 +2679,7 @@ def _main_inner(v: Violations) -> int:
                 firsts.append(min(g["at"] for g in st["groups"]))
             elif st.get("reveal"):
                 firsts.append(st["reveal"][0])
-            max_off = gates.get("first_reveal_max_offset_s", 0.5)
+            max_off = first_reveal_max_off
             if not firsts:
                 v.add(f"{sid}: no real-image backing and no text element — empty shot")
             elif min(firsts) > max_off + 1e-6:

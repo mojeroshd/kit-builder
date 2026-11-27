@@ -125,6 +125,7 @@ MANIFEST = HERE / "build_manifest.mjs"
 GEOMETRY = HERE / "geometry_check.mjs"
 PACKER = HERE / "build_stills_pack.py"
 DEFAULT_LIMITS = HERE.parent / "src" / "limits.json"
+DEFAULT_SPEC = HERE.parent / "src" / "deliverable-spec.json"
 
 
 def sha256_bytes(b: bytes) -> str:
@@ -603,6 +604,7 @@ def main() -> int:
                          "depiction path (v2.10, item B); its "
                          "SHA-256 is bound into the record")
     ap.add_argument("--limits", default=str(DEFAULT_LIMITS))
+    ap.add_argument("--spec", default=str(DEFAULT_SPEC))
     ap.add_argument("--out")
     ap.add_argument("--work-dir", default=None)
     ap.add_argument("--fps", type=int, default=30)
@@ -730,6 +732,12 @@ def main() -> int:
               "must not start")
         return 1
     limits = json.loads(Path(a.limits).read_text())
+    # v2.11 Batch 13 (W5): word-sync tolerances from the
+    # ONE deliverable spec; hard reads, fail closed.
+    _spec_ws = json.loads(Path(a.spec).read_text())
+    if _spec_ws.get("schema") != "tal-deliverable-spec":
+        raise ValueError(f"{a.spec} is not a "
+                         f"tal-deliverable-spec file")
     gates_l = limits.get("gates") or {}
     asr_raw = Path(a.asr_words).read_bytes()
     asr_doc = json.loads(asr_raw)
@@ -810,8 +818,8 @@ def main() -> int:
         return 1
     violations, stats = wsa.audit(
         shotlist_doc, asr_words,
-        gates_l.get("word_sync_early_tolerance_s", 0.05),
-        gates_l.get("word_sync_late_tolerance_s", 0.20), variants,
+        _spec_ws["word_sync"]["early_tolerance_s"],
+        _spec_ws["word_sync"]["late_tolerance_s"], variants,
         cue_ends=cue_ends)
     if violations:
         print(f"PREFLIGHT FAIL at word-sync: {len(violations)} "

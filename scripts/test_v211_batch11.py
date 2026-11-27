@@ -112,11 +112,17 @@ def audio_streamhash(path):
 
 
 def make_chunk_file(path, offset_s):
+    # PM-B13-3: the colour trio is set with setparams —
+    # from a lavfi input the -color_* output options
+    # lose for primaries/transfer (they probe None),
+    # and the chunk-evidence contract (CE-B13-2)
+    # asserts the trio.
     ff(["-f", "lavfi", "-i", "testsrc=size=320x240:rate=30",
         "-ss", str(offset_s), "-frames:v", str(CHUNK_FRAMES),
+        "-vf", "setparams=color_primaries=bt709:"
+               "color_trc=bt709:colorspace=bt709",
         "-c:v", "libx264", "-profile:v", "high", "-pix_fmt", "yuv420p",
-        "-color_primaries", "bt709", "-color_trc", "bt709",
-        "-colorspace", "bt709", "-video_track_timescale", "15360",
+        "-video_track_timescale", "15360",
         str(path)])
 
 
@@ -160,10 +166,12 @@ def make_chunks_src(td):
                 # exemption is exercised by the fixture, not
                 # only by the E10 replay (PM-B11-1).
                 multi = td / "multi-kf.mp4"
-                ff(["-i", str(dest), "-c:v", "libx264",
+                ff(["-i", str(dest),
+                    "-vf", "setparams=color_primaries=bt709:"
+                           "color_trc=bt709:colorspace=bt709",
+                    "-c:v", "libx264",
                     "-profile:v", "high", "-pix_fmt", "yuv420p",
-                    "-g", "15", "-color_primaries", "bt709",
-                    "-color_trc", "bt709", "-colorspace", "bt709",
+                    "-g", "15",
                     "-video_track_timescale", "15360", str(multi)])
                 multi.replace(dest)
             off += 10

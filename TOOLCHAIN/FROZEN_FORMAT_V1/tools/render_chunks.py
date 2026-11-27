@@ -525,13 +525,56 @@ def sha256_file(path):
 # consumes this format for its hash-bound jobs.
 
 CHUNK_EVIDENCE_FORMAT = "chunk-evidence/1"
+
+# The pinned encode (v2.11 Batch 13, item (b); OQ11-RULING
+# item 1's library half): the render path no longer
+# inherits the renderer's defaults. Encoder libx264 via
+# Remotion's h264 codec; rate control VBR — target
+# 8,000 kbps, maxrate 25M inside H.264 High@L4.0's
+# 25,000 kbps MaxBR, VBV buffer 25M; pixel format
+# yuv420p; colour space bt709 (the pinned trio the
+# chunk contract asserts); the x264 preset is Remotion's
+# own default, NAMED so the behaviour is written in the
+# library, not inherited silently.
+ENCODE_CODEC = "h264"
+ENCODE_VIDEO_BITRATE = "8M"
+ENCODE_MAX_RATE = "25M"
+ENCODE_BUFFER_SIZE = "25M"
+ENCODE_PIXEL_FORMAT = "yuv420p"
+ENCODE_COLOR_SPACE = "bt709"
+ENCODE_X264_PRESET = "medium"
+
+
+def render_command(remotion, serve_url, item, dest,
+                   concurrency):
+    """The full render argv for one chunk, with the
+    pinned encode applied. Extracted (Batch 13) so the
+    pin is assertable without a browser render."""
+    return [str(remotion), "render", serve_url,
+            item["segment"], str(dest),
+            f"--frames={item['start']}-{item['end']}",
+            f"--concurrency={concurrency}",
+            "--codec", ENCODE_CODEC,
+            "--video-bitrate", ENCODE_VIDEO_BITRATE,
+            "--max-rate", ENCODE_MAX_RATE,
+            "--buffer-size", ENCODE_BUFFER_SIZE,
+            "--pixel-format", ENCODE_PIXEL_FORMAT,
+            "--color-space", ENCODE_COLOR_SPACE,
+            "--x264-preset", ENCODE_X264_PRESET]
 # The structural media contract (OQ11-RULING item 1): the
-# values every chunk the render path emits carries. Colour
-# tags are recorded as measured, not asserted — the shipped
-# corpus is not uniformly tagged (Batch 11 ledger §3.1).
+# values every chunk the render path emits carries. (The
+# colour trio was recorded-not-asserted until Batch 13
+# pinned the encode; see the CE-B13-2 note below.)
 CONTRACT_CODEC = "h264"
 CONTRACT_PROFILE = "High"
 CONTRACT_PIX_FMT = "yuv420p"
+# v2.11 Batch 13 (CE-B13-2): the pinned colour trio is
+# ASSERTED, no longer only recorded — a pre-pin chunk
+# (srgb transfer, unknown matrix) cannot verify, and
+# therefore cannot CARRY under W2.
+CONTRACT_COLOR_PRIMARIES = "bt709"
+CONTRACT_COLOR_TRANSFER = "bt709"
+CONTRACT_COLOR_SPACE = "bt709"
 
 
 def write_chunk_evidence(dest, item, dims, fps, decoded_frames,
@@ -576,6 +619,18 @@ def write_chunk_evidence(dest, item, dims, fps, decoded_frames,
     if probe["pix_fmt"] != CONTRACT_PIX_FMT:
         problems.append(f"pix_fmt {probe['pix_fmt']} != "
                         f"{CONTRACT_PIX_FMT}")
+    if probe["color_primaries"] != CONTRACT_COLOR_PRIMARIES:
+        problems.append(
+            f"color_primaries {probe['color_primaries']} "
+            f"!= {CONTRACT_COLOR_PRIMARIES}")
+    if probe["color_transfer"] != CONTRACT_COLOR_TRANSFER:
+        problems.append(
+            f"color_transfer {probe['color_transfer']} "
+            f"!= {CONTRACT_COLOR_TRANSFER}")
+    if probe["color_space"] != CONTRACT_COLOR_SPACE:
+        problems.append(
+            f"color_space {probe['color_space']} != "
+            f"{CONTRACT_COLOR_SPACE}")
     if (probe["width"], probe["height"]) != tuple(dims):
         problems.append(f"probe dims {probe['width']}x"
                         f"{probe['height']} != segment "
@@ -1545,9 +1600,9 @@ def main() -> int:
                   f"at {dest}")
         start_ns = time.time_ns()
         t0 = time.perf_counter()
-        r = run([str(remotion), "render", serve_url, item["segment"], str(dest),
-                 f"--frames={item['start']}-{item['end']}",
-                 f"--concurrency={concurrency}"], cwd=project)
+        r = run(render_command(remotion, serve_url, item,
+                               dest, concurrency),
+                cwd=project)
         secs = round(time.perf_counter() - t0, 3)
         if r.returncode != 0:
             print(r.stdout[-2000:], r.stderr[-2000:])

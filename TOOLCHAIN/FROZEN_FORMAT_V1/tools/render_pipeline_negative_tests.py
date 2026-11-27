@@ -146,9 +146,22 @@ LOCK_WITHOUT_CLI = {
 
 
 def make_mp4(path, size):
+    # v2.11 Batch 13 (CE-B13-2): fixture chunks tag the
+    # pinned bt709 trio — the chunk-evidence contract
+    # asserts it now, so contract-shaped fixtures must
+    # carry it (the asserted property is preserved and
+    # strengthened, not weakened).
+    # PM-B13-3 addendum: the trio is set with setparams —
+    # the -color_* output options lose to the lavfi
+    # input's unknown metadata for primaries/transfer
+    # (they probe None); the earlier version of this
+    # comment claimed the tagging the options did not
+    # perform.
     r = subprocess.run(
         ["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i",
          f"testsrc=size={size}:rate=30", "-frames:v", "10",
+         "-vf", "setparams=color_primaries=bt709:"
+                "color_trc=bt709:colorspace=bt709",
          "-c:v", "libx264", "-pix_fmt", "yuv420p", str(path)],
         capture_output=True, text=True)
     if r.returncode != 0:

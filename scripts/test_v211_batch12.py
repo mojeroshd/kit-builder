@@ -130,11 +130,17 @@ def chunk_name(seg, start, end):
 
 
 def make_chunk_file(path, offset_s):
+    # PM-B13-3: setparams, not -color_* output options —
+    # from a lavfi input the options lose for
+    # primaries/transfer (they probe None), and the
+    # chunk-evidence contract (CE-B13-2) asserts the
+    # trio.
     ff(["-f", "lavfi", "-i", "testsrc=size=320x240:rate=30",
         "-ss", str(offset_s), "-frames:v", str(CHUNK_FRAMES),
+        "-vf", "setparams=color_primaries=bt709:"
+               "color_trc=bt709:colorspace=bt709",
         "-c:v", "libx264", "-profile:v", "high",
-        "-pix_fmt", "yuv420p", "-color_primaries", "bt709",
-        "-color_trc", "bt709", "-colorspace", "bt709",
+        "-pix_fmt", "yuv420p",
         "-video_track_timescale", "15360", str(path)])
 
 

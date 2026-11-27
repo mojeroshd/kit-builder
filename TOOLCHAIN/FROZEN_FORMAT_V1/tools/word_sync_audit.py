@@ -79,6 +79,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_LIMITS = HERE.parent / "src" / "limits.json"
+DEFAULT_SPEC = HERE.parent / "src" / "deliverable-spec.json"
 
 # The ONE number grammar (v2.11, Class N): the tables, the
 # value->words generator, the decade/ordinal forms and the
@@ -1581,6 +1582,7 @@ def main() -> int:
     ap.add_argument("shotlist")
     ap.add_argument("--asr", required=True)
     ap.add_argument("--limits", default=str(DEFAULT_LIMITS))
+    ap.add_argument("--spec", default=str(DEFAULT_SPEC))
     ap.add_argument("--adjudications", default=None,
                     help="voice-stage adjudication record (JSON) naming "
                          "the spelling variants this episode's voice "
@@ -1612,9 +1614,14 @@ def main() -> int:
                          "the very stream the alignment binds")
     args = ap.parse_args()
     limits = json.loads(Path(args.limits).read_text(encoding="utf-8"))
-    gates = limits.get("gates") or {}
-    early = gates.get("word_sync_early_tolerance_s", 0.05)
-    late = gates.get("word_sync_late_tolerance_s", 0.20)
+    # v2.11 Batch 13 (W5): the word-sync tolerances live in
+    # the ONE deliverable spec; hard reads, fail closed.
+    _spec = json.loads(Path(args.spec).read_text(encoding="utf-8"))
+    if _spec.get("schema") != "tal-deliverable-spec":
+        raise ValueError(f"{args.spec} is not a "
+                         f"tal-deliverable-spec file")
+    early = _spec["word_sync"]["early_tolerance_s"]
+    late = _spec["word_sync"]["late_tolerance_s"]
     shotlist = json.loads(Path(args.shotlist).read_text(encoding="utf-8"))
     import hashlib
     asr_raw = Path(args.asr).read_bytes()

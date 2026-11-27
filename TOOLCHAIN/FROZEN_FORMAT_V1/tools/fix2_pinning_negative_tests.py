@@ -357,7 +357,10 @@ with tempfile.TemporaryDirectory() as td:
             str(FX5 / "F27" / "p.json"), "--cues",
             str(FX5 / "F27" / "c.json"), "--assets-dir",
             str(FX5 / "F27" / "assets"), "--limits",
-            str(HERE.parent / "src" / "limits.json")]
+            str(HERE.parent / "src" / "limits.json"),
+            "--spec",
+            str(HERE.parent / "src"
+                / "deliverable-spec.json")]
     old_argv = sys.argv
     sys.argv = argv
     buf = io.StringIO()
@@ -381,7 +384,10 @@ with tempfile.TemporaryDirectory() as td:
             str(FX5 / "F1" / "s.json"), "--pool",
             str(FX5 / "F1" / "p.json"), "--cues",
             str(FX5 / "F1" / "c.json"), "--limits",
-            str(HERE.parent / "src" / "limits.json")]
+            str(HERE.parent / "src" / "limits.json"),
+            "--spec",
+            str(HERE.parent / "src"
+                / "deliverable-spec.json")]
     old_argv = sys.argv
     sys.argv = argv
     buf = io.StringIO()
@@ -398,10 +404,17 @@ expect("mutation F1/F2 loses the merged-cue verdict",
        "merged cue" not in out, out[:200])
 
 # F17: negative-lead branch disabled -> plate_lead passes.
+# PM-B13-5 addendum: the mutated window_gates copies are
+# staged in /tmp, so compute()'s fail-closed default spec
+# load cannot resolve there; the harness passes the
+# shipped spec explicitly, as production callers do.
+SPEC_DOC = json.loads(
+    (HERE.parent / "src" / "deliverable-spec.json")
+    .read_text())
 mut = load_mutated(*MUTS["h5_F17_negative_lead"])
 k = mut.compute(json.loads((FX5 / "F17" / "s.json").read_text()),
                 json.loads((FX5 / "F17" / "m.json").read_text()),
-                LIMITS)["window_gates"]
+                LIMITS, SPEC_DOC)["window_gates"]
 expect("mutation F17 loses the plate_lead verdict",
        "plate_lead" not in [v.get("kind") for v in
                             k["plate_lead"].get("violations", [])],
@@ -411,7 +424,7 @@ expect("mutation F17 loses the plate_lead verdict",
 mut = load_mutated(*MUTS["h5_F21_band_draw_start"])
 k = mut.compute(json.loads((FX5 / "F21" / "s.json").read_text()),
                 json.loads((FX5 / "F21" / "m.json").read_text()),
-                LIMITS)["window_gates"]
+                LIMITS, SPEC_DOC)["window_gates"]
 expect("mutation F21 loses the band_draw_start verdict",
        "band_draw_start" not in [v.get("kind") for v in
                                  k["band_draw"].get("violations",

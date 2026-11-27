@@ -69,11 +69,22 @@ from PIL import Image
 PIXEL_ORACLE_TOLERANCE_PX = 2
 PIXEL_ORACLE_DELTA_TOLERANCE = 1.5
 ORACLE_CHANNEL_EPS = 3
-# The highlight proof's visibility gate, rehomed from
-# limits.json's highlight_min_warmth_delta (section D's
-# threshold) — the oracle reports `visible` against it; the
-# gate value itself stays a limits concern for H.
-HIGHLIGHT_MIN_WARMTH_DELTA = 6.0
+# The highlight proof's visibility gate (section D's
+# threshold). v2.11 Batch 13 (W5): the value's ONE home
+# is the deliverable spec — this module's old constant
+# copy is deleted; the oracle reads the spec (fail
+# closed) via _highlight_min_warmth_delta().
+def _highlight_min_warmth_delta():
+    import json as _json
+    doc = _json.loads((Path(__file__).resolve()
+                       .parent.parent / "src"
+                       / "deliverable-spec.json")
+                      .read_text(encoding="utf-8"))
+    if doc.get("schema") != "tal-deliverable-spec":
+        raise ValueError("deliverable-spec.json is not a "
+                         "tal-deliverable-spec file")
+    return float(doc["render_checks"]
+                 ["highlight_min_warmth_delta"])
 INK_MAX_SUM = 300  # R+G+B below this counts as glyph ink
 # on a light page (page bg sums to ~689; ink to ~119)
 
@@ -169,7 +180,7 @@ def measure_band(img_with, img_without):
     delta = warmth(img_with, pb["bounds"])
     return {"status": "PASS", "bounds": pb["bounds"],
             "delta": delta,
-            "visible": delta >= HIGHLIGHT_MIN_WARMTH_DELTA}
+            "visible": delta >= _highlight_min_warmth_delta()}
 
 
 def ink_mask(img):

@@ -114,6 +114,18 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_LIMITS = HERE.parent / "src" / "limits.json"
+DEFAULT_SPEC = HERE.parent / "src" / "deliverable-spec.json"
+
+
+def _load_spec(path):
+    """The ONE deliverable spec (v2.11 Batch 13, W5):
+    plate_max_lead_s and first_reveal live there now.
+    Fail closed — no built-in defaults."""
+    doc = json.loads(Path(path).read_text(encoding="utf-8"))
+    if doc.get("schema") != "tal-deliverable-spec":
+        raise ValueError(f"{path} is not a "
+                         f"tal-deliverable-spec file")
+    return doc
 
 # v2.9 (harvest-7 audit-5 D-6): the JS \s set, exactly — the
 # set layout.mjs wordCount splits on. Python's str.split()
@@ -264,8 +276,8 @@ def _shot_duration(shotlist_shot, manifest_shot, fps):
     return (max(frames) + 1) / fps if frames else 0.0
 
 
-def gate_plate_lead(mshots, limits_gates, fps):
-    max_lead = float(limits_gates.get("plate_max_lead_s", 0.3))
+def gate_plate_lead(mshots, max_lead, fps):
+    max_lead = float(max_lead)
     violations = []
     worst = None
     checked = 0
@@ -712,8 +724,8 @@ def gate_count_window(mshots, sshots, limits, fps):
             "violations": violations}
 
 
-def gate_first_reveal(mshots, limits_gates, fps):
-    max_off = float(limits_gates.get("first_reveal_max_offset_s", 0.5))
+def gate_first_reveal(mshots, max_off, fps):
+    max_off = float(max_off)
     violations = []
     checked = 0
     worst = None
@@ -750,18 +762,24 @@ def gate_first_reveal(mshots, limits_gates, fps):
             "violations": violations}
 
 
-def compute(shotlist, manifest, limits):
+def compute(shotlist, manifest, limits, spec=None):
     """The window-gates record: {"window_gates": {name: {...}}}."""
+    if spec is None:
+        spec = _load_spec(DEFAULT_SPEC)
     fps = float((manifest.get("env") or {}).get("fps") or 30)
     gates = limits.get("gates") or {}
     sshots = {s["shot_id"]: s for s in shotlist.get("shots", [])}
     mshots = manifest.get("shots", [])
     result = {
-        "plate_lead": gate_plate_lead(mshots, gates, fps),
+        "plate_lead": gate_plate_lead(
+            mshots, spec["render_checks"]["plate_max_lead_s"],
+            fps),
         "text_hold": gate_text_hold(mshots, sshots, limits, fps),
         "band_draw": gate_band_draw(mshots, sshots, gates, fps),
         "count_window": gate_count_window(mshots, sshots, limits, fps),
-        "first_reveal": gate_first_reveal(mshots, gates, fps),
+        "first_reveal": gate_first_reveal(
+            mshots, spec["first_reveal"]["max_offset_s"],
+            fps),
     }
     # v2.11 (Class M1, F-42): a gate whose measured set is
     # empty did not earn "pass". What it earns depends on
@@ -852,12 +870,14 @@ def main() -> int:
     ap.add_argument("--shotlist", required=True)
     ap.add_argument("--manifest", required=True)
     ap.add_argument("--limits", default=str(DEFAULT_LIMITS))
+    ap.add_argument("--spec", default=str(DEFAULT_SPEC))
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
     shotlist = json.loads(Path(args.shotlist).read_text(encoding="utf-8"))
     manifest = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
     limits = json.loads(Path(args.limits).read_text(encoding="utf-8"))
-    record = compute(shotlist, manifest, limits)
+    record = compute(shotlist, manifest, limits,
+                     spec=_load_spec(args.spec))
     text = json.dumps(record, indent=1) + "\n"
     if args.out:
         # K2a (W-15): the record's bytes are its canonical

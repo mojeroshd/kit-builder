@@ -17,6 +17,7 @@ import hashlib
 import importlib.util
 import io
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -24,6 +25,17 @@ import unittest
 from pathlib import Path, PurePosixPath, PureWindowsPath
 
 ROOT = Path(__file__).resolve().parents[1]
+# Corpus/deps root (v2.11 Batch 13, PM-B9-3): the
+# corpus and lab/deps trees live in the studio-work
+# tree, NOT beside whichever checkout runs this file.
+# TAL_CORPUS_ROOT overrides; the standing location is
+# the default. (The ROOT.parent derivations are
+# deleted — they silently bound the suite to one
+# machine's sibling layout.)
+CORPUS_ROOT = (Path(os.environ["TAL_CORPUS_ROOT"])
+               if os.environ.get("TAL_CORPUS_ROOT")
+               else Path.home() / "workspace"
+               / "studio-work")
 TOOLS = ROOT / "TOOLCHAIN" / "FROZEN_FORMAT_V1" / "tools"
 sys.path.insert(0, str(TOOLS))
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -710,7 +722,7 @@ class PathSemantics(unittest.TestCase):
         import importlib
         mod = importlib.import_module(
             "fix3_crossfade_negative_tests")
-        expected = (ROOT.parent / "runtime" / "lab-v29"
+        expected = (CORPUS_ROOT / "runtime" / "lab-v29"
                     / "frozen" / "shotlist.json")
         self.assertEqual(mod.LAB, expected)
         self.assertTrue(mod.LAB.is_file())

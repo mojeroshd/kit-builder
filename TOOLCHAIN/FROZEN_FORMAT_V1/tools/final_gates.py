@@ -1,23 +1,43 @@
 #!/usr/bin/env python3
 """FROZEN FORMAT v1 — final-file backstop gates (fail-closed, no
-adjudication). Run on the FINAL encoded file before any delivery:
+adjudication). Run on the FINAL encoded file before any delivery.
+Every enforced value comes from the ONE deliverable spec
+(src/deliverable-spec.json, v2.11 Batch 13 W5) — this file
+carries no verdict literals:
 
-  * decoded video frame count == planned frame count (exact)
-  * audio stream duration == video stream duration (±0.5 s)   [L365]
-  * silencedetect: no silence run >= 5 s anywhere             [L365]
-  * blackdetect: ANY black event >= 1.0 s is a FAIL — detector output
-    is never explained away (owner ruling after E6 -02)
-  * integrated loudness reported; FAIL outside -15.5..-12.5 LUFS
-    for a -14 LUFS target; true peak FAIL above -0.9 dBTP
+  * frame_count: decoded video frame count == planned (exact)
+  * av_parity:   audio vs video duration within the spec bound
+  * silence:     no silence run >= the spec run length
+  * black:       ANY black event >= the spec length is a FAIL —
+                 detector output is never explained away
+                 (owner ruling after E6 -02)
+  * loudness:    integrated loudness inside the spec band
+                 (OQ-9) and true peak at/under the spec ceiling
+                 (OQ-11 item 2)
+  * media:       the OQ-11 item 1 contract — codec/profile/
+                 level/pix_fmt/geometry/fps/BT.709 trio, the
+                 whole-file average video bitrate floor, the
+                 audio contract, faststart, no edit lists
+  * flash:       the OQ-11 item 5 operational check
+                 (tools/flash_check.py, both legs)
 
 Usage: python3 tools/final_gates.py <file.mp4> --plan-frames N
+       [--spec deliverable-spec.json]
 """
 import argparse
 import json
 import re
+import struct
 import subprocess
 import sys
 import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+DEFAULT_SPEC = HERE.parent / "src" / "deliverable-spec.json"
+
+CHECK_IDS = ("frame_count", "av_parity", "silence", "black",
+             "loudness", "media", "flash")
 
 
 def run(cmd):
@@ -25,33 +45,204 @@ def run(cmd):
 
 
 def _probe_json(result, fails, label):
-    """Parse an ffprobe JSON result, failing closed on any defect.
-
-    A detector that could not measure must never certify absence
-    (audit 2026-11-22, finding 9): a nonzero exit, unparseable
-    output or an empty stream list is a FAIL, not a pass.
-    """
+    """Parse an ffprobe JSON result, failing closed on any
+    defect (audit 2026-11-22, finding 9): a detector that
+    could not measure must never certify absence."""
     if result.returncode != 0:
-        fails.append(f"{label}: ffprobe exited {result.returncode}; "
-                     "measurement unavailable, failing closed")
+        fails.append(f"{label}: ffprobe exited "
+                     f"{result.returncode}; measurement "
+                     f"unavailable, failing closed")
         return None
     try:
         return json.loads(result.stdout)
     except ValueError:
         fails.append(f"{label}: ffprobe output unparseable; "
-                     "measurement unavailable, failing closed")
+                     f"measurement unavailable, failing closed")
         return None
+
+
+def load_spec(path):
+    doc = json.loads(Path(path).read_text())
+    if doc.get("schema") != "tal-deliverable-spec":
+        raise ValueError("not a tal-deliverable-spec file")
+    for group in ("av_parity", "silence", "black", "loudness",
+                  "media", "flash"):
+        if group not in doc:
+            raise ValueError(f"spec missing group {group}")
+    return doc
+
+
+def box_walk(path):
+    """Top-level MP4 box walk (headers only). Returns
+    (order, moov_bytes or None): the box types in order and
+    the moov payload (capped) for the edit-list scan."""
+    order = []
+    moov = None
+    with open(path, "rb") as fh:
+        size_total = Path(path).stat().st_size
+        while fh.tell() < size_total:
+            head = fh.read(8)
+            if len(head) < 8:
+                break
+            size, typ = struct.unpack(">I4s", head)
+            typ = typ.decode("latin1")
+            if size == 1:
+                size = struct.unpack(
+                    ">Q", fh.read(8))[0]
+                hdr = 16
+            elif size == 0:
+                size = size_total - fh.tell() + 8
+                hdr = 8
+            else:
+                hdr = 8
+            order.append(typ)
+            if typ == "moov":
+                take = min(size - hdr, 64 * 1024 * 1024)
+                moov = fh.read(take)
+                fh.seek(size - hdr - take, 1)
+            else:
+                fh.seek(size - hdr, 1)
+    return order, moov
+
+
+def media_check(f, mspec):
+    """Returns (fails, measurements dict)."""
+    fails = []
+    meas = {}
+    probe = run(["ffprobe", "-v", "error", "-show_entries",
+                 "stream=codec_type,codec_name,profile,level,"
+                 "pix_fmt,width,height,avg_frame_rate,"
+                 "color_primaries,color_transfer,color_space,"
+                 "sample_rate,channels,bit_rate,duration",
+                 "-of", "json", f])
+    pdata = _probe_json(probe, fails, "media probe")
+    streams = (pdata or {}).get("streams") or []
+    vs = next((s for s in streams
+               if s.get("codec_type") == "video"), None)
+    as_ = next((s for s in streams
+                if s.get("codec_type") == "audio"), None)
+    if vs is None:
+        fails.append("media: no video stream")
+        return fails, meas
+    def chk(name, got, want):
+        meas[name] = got
+        if got != want:
+            fails.append(f"media: {name} {got!r} != "
+                         f"spec {want!r}")
+    chk("codec", vs.get("codec_name"), mspec["codec"])
+    chk("profile", vs.get("profile"), mspec["profile"])
+    chk("level", vs.get("level"), mspec["level"])
+    chk("pix_fmt", vs.get("pix_fmt"), mspec["pix_fmt"])
+    chk("width", vs.get("width"), mspec["width"])
+    chk("height", vs.get("height"), mspec["height"])
+    chk("color_primaries", vs.get("color_primaries"),
+        mspec["color_primaries"])
+    chk("color_transfer", vs.get("color_transfer"),
+        mspec["color_transfer"])
+    chk("color_space", vs.get("color_space"),
+        mspec["color_space"])
+    afr = vs.get("avg_frame_rate") or "0/1"
+    try:
+        num, den = afr.split("/")
+        fps = float(num) / float(den)
+    except (ValueError, ZeroDivisionError):
+        fps = 0.0
+    meas["fps"] = round(fps, 3)
+    if abs(fps - float(mspec["fps"])) > 0.01:
+        fails.append(f"media: fps {fps:.3f} != spec "
+                     f"{mspec['fps']}")
+    # whole-file average video bitrate: sum of video
+    # packet bytes over the video stream duration.
+    pk = run(["ffprobe", "-v", "error", "-select_streams",
+              "v:0", "-show_entries", "packet=size",
+              "-of", "csv=p=0", f])
+    if pk.returncode != 0:
+        fails.append("media: packet probe failed; bitrate "
+                     "unmeasured, failing closed")
+        vdur = 0.0
+    else:
+        total = sum(int(x) for x in pk.stdout.split()
+                    if x.isdigit())
+        vdur = float(vs.get("duration") or 0.0)
+        avg = (total * 8 / vdur / 1000.0) if vdur else 0.0
+        meas["video_bitrate_kbps"] = round(avg, 1)
+        if avg < float(mspec["video_bitrate_floor_kbps"]):
+            fails.append(
+                f"media: average video bitrate "
+                f"{avg:.0f} kbps below floor "
+                f"{mspec['video_bitrate_floor_kbps']} kbps")
+    if as_ is None:
+        fails.append("media: no audio stream")
+    else:
+        chk("audio_codec", as_.get("codec_name"),
+            mspec["audio_codec"])
+        chk("audio_profile", as_.get("profile"),
+            mspec["audio_profile"])
+        chk("audio_sample_rate",
+            int(as_.get("sample_rate") or 0),
+            mspec["audio_sample_rate"])
+        chk("channels", as_.get("channels"),
+            mspec["audio_channels"])
+        abr = as_.get("bit_rate")
+        if abr is None:
+            pk = run(["ffprobe", "-v", "error",
+                      "-select_streams", "a:0",
+                      "-show_entries", "packet=size",
+                      "-of", "csv=p=0", f])
+            if pk.returncode == 0 and as_.get("duration"):
+                total = sum(int(x) for x in pk.stdout.split()
+                            if x.isdigit())
+                abr = int(total * 8
+                          / float(as_["duration"]))
+        meas["audio_bitrate_kbps"] = (
+            round(int(abr) / 1000.0, 1) if abr else None)
+        if not abr or int(abr) < int(
+                mspec["audio_bitrate_floor_kbps"]) * 1000:
+            fails.append(
+                f"media: audio bitrate "
+                f"{meas['audio_bitrate_kbps']} kbps below "
+                f"floor "
+                f"{mspec['audio_bitrate_floor_kbps']} kbps")
+    # container: ftyp first, faststart (moov before
+    # mdat), no edit lists.
+    try:
+        order, moov = box_walk(f)
+    except OSError as e:
+        fails.append(f"media: box walk failed ({e}); "
+                     f"failing closed")
+        order, moov = [], None
+    meas["boxes"] = ",".join(order[:6])
+    if not order or order[0] != "ftyp":
+        fails.append("media: first box is not ftyp")
+    if mspec.get("faststart"):
+        if "moov" not in order or "mdat" not in order or \
+                order.index("moov") > order.index("mdat"):
+            fails.append("media: moov not before mdat "
+                         "(faststart required)")
+    if not mspec.get("edit_list_allowed", False):
+        if moov is not None and b"elst" in moov:
+            fails.append("media: edit list (elst) present "
+                         "in moov")
+    return fails, meas
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("file")
     ap.add_argument("--plan-frames", type=int, required=True)
+    ap.add_argument("--spec", default=str(DEFAULT_SPEC))
     args = ap.parse_args()
     f = args.file
-    fails = []
-    # Phase timing (audit 2026-11-22, group F): QC wall-clock is
-    # logged per phase so the slow part is measured, not guessed.
+    try:
+        spec = load_spec(args.spec)
+    except Exception as e:
+        print(f"file={f} frames=?/{args.plan_frames}")
+        print(f"spec: cannot load deliverable spec "
+              f"({e}); failing closed")
+        print("FINAL GATES FAIL (1):")
+        print(f"  - spec load: {e}")
+        return 1
+    checks = {cid: [] for cid in CHECK_IDS}
     phases = {}
     _mark = time.monotonic()
 
@@ -65,17 +256,26 @@ def main() -> int:
         return "timing: " + " ".join(
             f"{k}={v:.1f}s" for k, v in phases.items())
 
-    probe = run(["ffprobe", "-v", "error", "-count_frames", "-select_streams", "v:0",
-                 "-show_entries", "stream=nb_read_frames,duration", "-of", "json", f])
-    pdata = _probe_json(probe, fails, "video probe")
+    probe = run(["ffprobe", "-v", "error", "-count_frames",
+                 "-select_streams", "v:0", "-show_entries",
+                 "stream=nb_read_frames,duration",
+                 "-of", "json", f])
+    pdata = _probe_json(probe, checks["frame_count"],
+                        "video probe")
     vstream = (pdata or {}).get("streams") or []
     if not vstream:
-        if not fails:
-            fails.append("video probe: no video stream found")
+        if not checks["frame_count"]:
+            checks["frame_count"].append(
+                "video probe: no video stream found")
         print(f"file={f} frames=?/{args.plan_frames}")
-        print(f"FINAL GATES FAIL ({len(fails)}):")
-        for x in fails:
-            print(f"  - {x}")
+        print("checks: " + " ".join(
+            f"{c}=FAIL" if checks[c] else f"{c}=PASS"
+            for c in CHECK_IDS))
+        print(f"FINAL GATES FAIL "
+              f"({sum(len(v) for v in checks.values())}):")
+        for cid in CHECK_IDS:
+            for x in checks[cid]:
+                print(f"  - {x}")
         phase("probe")
         print(timing_line())
         return 1
@@ -83,71 +283,141 @@ def main() -> int:
     frames = int(vstream["nb_read_frames"])
     vdur = float(vstream["duration"])
     if frames != args.plan_frames:
-        fails.append(f"frame count {frames} != plan {args.plan_frames}")
-    aprobe = run(["ffprobe", "-v", "error", "-select_streams", "a:0",
-                  "-show_entries", "stream=duration", "-of", "json", f])
-    adata = _probe_json(aprobe, fails, "audio probe")
+        checks["frame_count"].append(
+            f"frame_count {frames} != plan "
+            f"{args.plan_frames}")
+    aprobe = run(["ffprobe", "-v", "error",
+                  "-select_streams", "a:0", "-show_entries",
+                  "stream=duration", "-of", "json", f])
+    adata = _probe_json(aprobe, checks["av_parity"],
+                        "audio probe")
     astream = (adata or {}).get("streams") or []
     if not astream:
-        fails.append("no audio stream")
+        checks["av_parity"].append("no audio stream")
         adur = 0.0
     else:
         adur = float(astream[0]["duration"])
-    if abs(adur - vdur) > 0.5:
-        fails.append(f"audio/video duration parity {abs(adur - vdur):.3f}s > 0.5s (a={adur:.2f} v={vdur:.2f})")
+    parity_max = float(spec["av_parity"]["max_abs_s"])
+    if abs(adur - vdur) > parity_max:
+        checks["av_parity"].append(
+            f"audio/video duration parity "
+            f"{abs(adur - vdur):.3f}s > {parity_max}s "
+            f"(a={adur:.2f} v={vdur:.2f})")
     phase("probe")
 
-    sil = run(["ffmpeg", "-v", "info", "-i", f, "-af", "silencedetect=noise=-50dB:d=4.9", "-f", "null", "-"])
+    ss = spec["silence"]
+    sil = run(["ffmpeg", "-v", "info", "-i", f, "-af",
+               f"silencedetect=noise={ss['noise_db']}dB"
+               f":d={ss['detect_min_s']}",
+               "-f", "null", "-"])
     if sil.returncode != 0:
-        fails.append(f"silencedetect: ffmpeg exited {sil.returncode}; "
-                     "silence unmeasured, failing closed")
+        checks["silence"].append(
+            f"silencedetect: ffmpeg exited "
+            f"{sil.returncode}; silence unmeasured, "
+            f"failing closed")
         sil_events = []
     else:
-        sil_events = re.findall(r"silence_duration: ([0-9.]+)", sil.stderr)
-    bad_sil = [float(x) for x in sil_events if float(x) >= 5.0]
+        sil_events = re.findall(
+            r"silence_duration: ([0-9.]+)", sil.stderr)
+    bad_sil = [float(x) for x in sil_events
+               if float(x) >= float(ss["fail_run_s"])]
     if bad_sil:
-        fails.append(f"silence runs >= 5 s: {bad_sil}")
+        checks["silence"].append(
+            f"silence runs >= {ss['fail_run_s']} s: "
+            f"{bad_sil}")
     phase("silence")
 
-    blk = run(["ffmpeg", "-v", "info", "-i", f, "-vf", "blackdetect=d=0.9:pix_th=0.10", "-an", "-f", "null", "-"])
+    bs = spec["black"]
+    blk = run(["ffmpeg", "-v", "info", "-i", f, "-vf",
+               f"blackdetect=d={bs['detect_min_s']}"
+               f":pix_th={bs['pix_th']}",
+               "-an", "-f", "null", "-"])
     if blk.returncode != 0:
-        fails.append(f"blackdetect: ffmpeg exited {blk.returncode}; "
-                     "black frames unmeasured, failing closed")
+        checks["black"].append(
+            f"blackdetect: ffmpeg exited {blk.returncode}; "
+            f"black frames unmeasured, failing closed")
         blk_events = []
     else:
-        blk_events = re.findall(r"black_start:([0-9.]+) black_end:([0-9.]+)", blk.stderr)
-    bad_blk = [(a, b) for a, b in blk_events if float(b) - float(a) >= 1.0]
+        blk_events = re.findall(
+            r"black_start:([0-9.]+) black_end:([0-9.]+)",
+            blk.stderr)
+    bad_blk = [(a, b) for a, b in blk_events
+               if float(b) - float(a)
+               >= float(bs["fail_event_s"])]
     if bad_blk:
-        fails.append(f"black events >= 1.0 s: {bad_blk}")
+        checks["black"].append(
+            f"black events >= {bs['fail_event_s']} s: "
+            f"{bad_blk}")
     phase("black")
 
-    loud = run(["ffmpeg", "-v", "info", "-i", f, "-af", "loudnorm=print_format=json", "-f", "null", "-"])
+    loud = run(["ffmpeg", "-v", "info", "-i", f, "-af",
+                "loudnorm=print_format=json",
+                "-f", "null", "-"])
     m = None
     if loud.returncode != 0:
-        fails.append(f"loudnorm: ffmpeg exited {loud.returncode}; "
-                     "loudness unmeasured, failing closed")
+        checks["loudness"].append(
+            f"loudnorm: ffmpeg exited {loud.returncode}; "
+            f"loudness unmeasured, failing closed")
     else:
-        m = re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", loud.stderr, re.S)
+        m = re.search(r"\{[^{}]*\"input_i\"[^{}]*\}",
+                      loud.stderr, re.S)
         if not m:
-            fails.append("loudnorm: no measurement JSON in ffmpeg output; "
-                         "loudness unmeasured, failing closed")
+            checks["loudness"].append(
+                "loudnorm: no measurement JSON in ffmpeg "
+                "output; loudness unmeasured, failing "
+                "closed")
     lufs = tp = None
     if m:
         lj = json.loads(m.group(0))
-        lufs, tp = float(lj["input_i"]), float(lj["input_tp"])
+        lufs, tp = float(lj["input_i"]), \
+            float(lj["input_tp"])
         import math
-        if not (math.isfinite(lufs) and math.isfinite(tp)):
-            fails.append(f"loudnorm: non-finite measurement (LUFS={lufs}, TP={tp}); failing closed")
+        if not (math.isfinite(lufs)
+                and math.isfinite(tp)):
+            checks["loudness"].append(
+                f"loudnorm: non-finite measurement "
+                f"(LUFS={lufs}, TP={tp}); failing closed")
         else:
-            if not (-15.5 <= lufs <= -12.5):
-                fails.append(f"integrated loudness {lufs} LUFS outside -15.5..-12.5")
-            if tp > -0.9:
-                fails.append(f"true peak {tp} dBTP above -0.9")
-
+            lo = float(spec["loudness"]
+                       ["integrated_min_lufs"])
+            hi = float(spec["loudness"]
+                       ["integrated_max_lufs"])
+            if not (lo <= lufs <= hi):
+                checks["loudness"].append(
+                    f"integrated loudness {lufs} LUFS "
+                    f"outside {lo}..{hi}")
+            tp_max = float(spec["loudness"]
+                           ["true_peak_max_dbtp"])
+            if tp > tp_max:
+                checks["loudness"].append(
+                    f"true peak {tp} dBTP above {tp_max}")
     phase("loudnorm")
-    print(f"file={f} frames={frames}/{args.plan_frames} vdur={vdur:.2f} adur={adur:.2f} "
-          f"silence_events={len(sil_events)} black_events={len(blk_events)} LUFS={lufs} TP={tp}")
+
+    mfails, mmeas = media_check(f, spec["media"])
+    checks["media"].extend(mfails)
+    phase("media")
+
+    sys.path.insert(0, str(HERE))
+    import flash_check
+    fps = mmeas.get("fps") or float(spec["media"]["fps"])
+    ok, detail, fstats = flash_check.check_flash(
+        f, spec["flash"], fps=fps)
+    if not ok:
+        checks["flash"].append(detail)
+    phase("flash")
+
+    print(f"file={f} frames={frames}/{args.plan_frames} "
+          f"vdur={vdur:.2f} adur={adur:.2f} "
+          f"silence_events={len(sil_events)} "
+          f"black_events={len(blk_events)} LUFS={lufs} "
+          f"TP={tp} "
+          f"vbitrate={mmeas.get('video_bitrate_kbps')}kbps "
+          f"flashes={fstats.get('flashes')}")
+    print("checks: " + " ".join(
+        f"{c}=FAIL" if checks[c] else f"{c}=PASS"
+        for c in CHECK_IDS))
     print(timing_line())
+    fails = [x for cid in CHECK_IDS for x in checks[cid]]
     if fails:
         print(f"FINAL GATES FAIL ({len(fails)}):")
         for x in fails:

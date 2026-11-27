@@ -1,0 +1,96 @@
+# DELIVERABLE SPEC — the ONE spec for the final film
+
+**Status: SHIPPED with v2.11 Batch 13 (2026-11-27).** This
+sheet is the human statement of every property the final
+film must carry. The MACHINE values live in exactly one
+file — `TOOLCHAIN/FROZEN_FORMAT_V1/src/deliverable-spec.json`
+(schema `tal-deliverable-spec`) — and every gate that
+asserts a deliverable property reads them from there
+(`--spec`, defaulting to that path). Changing a value in
+that one file changes both `final_gates.py`'s and
+`check_render.py`'s verdicts; no gate carries a second
+copy (Batch 13 fixture B13-1/B13-2/B13-3 prove it).
+Construction values — how shots are BUILT, not what the
+delivered film must measure — stay in
+`TOOLCHAIN/FROZEN_FORMAT_V1/src/limits.json` (the docpage
+zoom family, counter windows, hold times, the shared
+safe-margin geometry the layout engine and the checkers
+both compute from, and `probe_start_offset_s`, a
+checker-internal sampling parameter). A value belongs to
+THIS spec iff a check asserts it against rendered or
+delivered output.
+
+Values were ratified by شورا in OQ-9, OQ-10, OQ-11
+(`OQ11-RULING.md`) and OQ-12 (`OQ12-RULING.md`); the
+pre-ruling draft of this sheet (in the v211 triage
+directory) recorded 5 MISSING properties and 2 CONFLICTS —
+all seven are resolved below, each marked with its
+ruling. **Shipped masters are grandfathered**: E1–E10
+were delivered under the values of their day (E10's
+master, for example, averages 6.87 Mbps against the
+8,000 kbps floor below) and are NOT re-opened; every
+value here binds forward from Batch 13.
+
+## Container / file
+
+| Property | Target | Enforcement |
+|---|---|---|
+| Container | MP4, faststart (moov before mdat), no edit lists | `final_gates.py` media check (box walk) |
+| Video resolution / rate | 1920×1080, 30 fps, progressive | media check (ffprobe) |
+| Frame count | Decoded frame count == planned frame count, exact | `final_gates.py` frame_count (`--plan-frames`) |
+| Video codec | H.264, High profile, Level 4.0, yuv420p, BT.709 tagged (primaries/transfer/matrix) | media check; the encode is PINNED in the library (`render_chunks.py` render_command: libx264 via Remotion `--codec h264`, `--pixel-format yuv420p`, `--color-space bt709`, `--x264-preset medium`) |
+| Rate control | VBR: target 8,000 kbps, maxrate 25,000 kbps (inside High@L4.0 MaxBR), VBV 25M. Gate floor: whole-file AVERAGE video bitrate ≥ 8,000 kbps, probe-verified | pin in `render_chunks.py`; floor in media check |
+| GOP structure | **Deliberate non-value** (OQ-11 item 1): not specified, not gated; recorded so the absence is a decision, not an oversight | — |
+| Duration (absolute) | **Dormant** (OQ-11 item 3): duration is a derived display (frames ÷ fps). IF a duration check is ever built, its tolerance is ±1 frame (±33 ms) — written here so a future builder does not invent one | — |
+| A/V parity | \|audio − video duration\| ≤ 50 ms | `final_gates.py` av_parity. Basis, measured 2026-11-27 (Batch 13 debt (c)(1)): the shipped pipeline's constant mux shortfall is −0.333 ms (−16 samples @48 kHz) on E9 and E10; E8 measures −6.667 ms (−320 samples), same sign and family, 7.5× inside the bound — the value stands |
+| Determinism vs preflight | A pixel counts as changed at max channel delta > 8; a probe fails when > 0.5% of its pixels changed | `determinism_check.py` (values from the spec's `determinism` group; `--threshold-pct` overrides explicitly) |
+
+## Video
+
+| Property | Target | Enforcement |
+|---|---|---|
+| Black events | ANY black event ≥ 1.0 s FAILS (blackdetect d=0.9, pix_th=0.10); detector output is never explained away | `final_gates.py` black |
+| Per-shot black screen | A shot with no real-image element whose midpoint frame is near-black AND flat FAILS: mean luma < 26.0 and stddev < 14.0 (0–255) | `check_render.py` section C (spec `render_checks`) |
+| Centre content | Same midpoint statistic over the centre region: mean < 26 / std < 14 FAILS; chart plates use their own floors (mean < 8.0 / std < 6.0) | `check_render.py` section H |
+| Frozen / still shots (photos) | Sampled PhotoFull/PhotoCard shots carry a camera path ≥ 0.14 with scale travel ≥ 0.10 | `check_render.py` section E |
+| Highlight proof | For every banded DocPage shot: after the draw completes, the band's rect is warmer than its surround by mean R−B delta ≥ 6.0, and the undrawn part is still cold early in the draw (two-sided proof) | `check_render.py` section D; the same 6.0 is `pixel_oracle.py`'s band measurement — both read the spec |
+| Highlight containment | The band contains its spoken lines' full ink with margin on every side and cuts no glyph of any nearby line (owner ruling 2026-11-25) | construction (Batch 8 ink-derived bands) + section D |
+| Face coverage (OQ-12 basis) | Faces are derived from the RAW backing (YuNet ≥ 0.5, multi-scale, union across scales; 0.3–0.5 is a recorded review band, never silent). A face whose maximum derived on-screen width over the shot is < 2% of frame width is not a subject (1.5–2% is the logged glance band). Covering EITHER EYE is a violation at any area (eye = disk of radius 10% of derived width; occluders dilated by the 24 px transform-error bound at 1920; landmark validity fails closed, with the profile visible-eye + eye-band fallback before INCOMPLETE). Covered area ≥ 15% of the derived TRUE box is a violation (union of occluders from the first frame above zero opacity; frame-cropped faces use the visible portion as denominator; the worst frame decides). Every backing asset counts, document scans included; no raw backing → INCOMPLETE (fail-closed); faces < 11 px native are `resolution_limited` INCOMPLETE. Mouth/nose are NOT protected — a logged known gap | `face_overlap.py` (+ `still_preflight.py` face layer). Written here only: these values live in face_overlap's constants and this sheet, never in the machine spec, because no second gate asserts them |
+| Credit legibility at end state | Inside the credit box at the final hold: mean luma ≤ 70.0 and stddev ≥ 5.0 | `check_render.py` section F |
+| DocPage content floor | At the landed frame, the visible page region's ink fraction ≥ 0.02 | `check_render.py` section G |
+| Map registration | A MapShot's drawn line registers within 24 px at 1080 of its data path; ≥ 0.75 of sampled line points on-line; warmth delta ≥ 25 | `check_render.py` section I |
+| Single-line text completeness | A single-line element's rendered ink span ≥ 0.88 of its expected width in its final hold | `check_render.py` section J |
+| Text placement | No two text boxes overlap while both are visible; text sits inside the safe margins | `check_render.py` section A (margins are shared construction geometry in limits.json `global`, read by layout and checker alike) |
+| Plate hug / lead | Hug-class plate padding within 8–32 px at 1080; a plate may lead its first word by at most 0.3 s | `check_render.py` sections A/C; `window_gates.py` plate_lead |
+| Flash safety (photosensitive) | ITU-R BT.1702-3 Guideline 1, adopted BY REFERENCE (OQ-11 item 5): a flash = a pair of opposing transitions ≥ 10% relative luminance (operationalised as ≥ 25.5/255 mean-luma delta — the WCAG 2.3.1 operationalisation; the luma proxy approximates relative luminance, both recorded) over an area > ¼ of the screen (area leg: > 25% of pixels crossing in the same direction), OR a saturated-red transition (mean R/(R+G+B) ≥ 0.8 on one side, below on the other, same area leg). A violation = more than 3 flashes in any 1 s window (4+), EXEMPTING flashes whose consecutive leading edges are ≥ 334 ms apart. Both legs run in ONE decoded-frame pass. Guideline 2 (regular patterns) is OUT OF GATE by the ruling | `final_gates.py` flash check via `flash_check.py` — BOTH legs implemented (Batch 13, debt (c)(4) discharged; no gap). Shipped evidence: E9/E10 masters measure max 1 flash per 1 s window, all at scene cuts |
+| Minimum legibility size | Minimum cap height **24 px at 1080p** for on-screen text classes, measured from font metrics (capHeight ÷ unitsPerEm × px size) — the owner's eye is the authority (demo B). Text inside DocPage scans is NOT bound. Below-floor classes are a post-merge DESIGN fix list, not a gate: credits 17.0 px, quote attributions 18.3 px, plate captions 19.7 px, chart labels 23.6 px. Shipped episodes are NOT re-rendered for this | written spec only (OQ-11 item 6); enforcement is the post-merge design fix, named here so it is not lost |
+
+## Audio
+
+| Property | Target | Enforcement |
+|---|---|---|
+| Integrated loudness | Target −14.5 LUFS; FAIL outside −15.5..−14.5 (OQ-9: never louder than the owner heard and approved). The draft's −15.5..−12.5 code band and the E10 record's "−14.5 ± 0.5" are both superseded by the ruling | `final_gates.py` loudness |
+| True peak | FAIL above −1.0 dBTP, measured on the final encoded master (OQ-11 item 2; ±0.3 dB is meter accuracy and is never added) | `final_gates.py` loudness |
+| Silence | No silence run ≥ 5 s anywhere (silencedetect noise=−50 dB, d=4.9) | `final_gates.py` silence |
+| Audio stream | AAC-LC, 48 kHz, mono, ≥ 192 kbps (OQ-11 item 1: mono is the ONE deviation from stereo guidance, owner-approved by ear; 192 kbps is deliberate headroom, not a measured transparency threshold) | media check |
+| Music bed level | Bed-to-narration ratio −13.83 dB ± 1.0 dB (OQ-10 resolves the draft's tolerance conflict: 1.0, not limits.json's old 1.5), constant gain, real track, no follower | `small_speaker_check.py` on mix stems (spec `music` group) |
+| Join audio handling | The join never re-encodes the audio master track; the master travels as one continuous track, muxed once | W1 join construction (Batch 11) |
+
+## Captions
+
+| Property | Target | Enforcement |
+|---|---|---|
+| Presence + verification | Captions (en) attached at publication and verified by READ-BACK: track list + cue-text comparison against the source SRT (captions.insert can report success with no track) | `youtube_upload.py` |
+| Cue text fidelity | Served cue texts equal the source SRT's cue texts (whitespace-normalised, in order) | `youtube_upload.py` |
+| Cue timing — construction bound | Each cue's start within ±100 ms of the sealed build alignment; each cue covers its sentence's last matched atom; cues never overlap (OQ-11 item 4a) | build/seal path (Batch 4 alignment) |
+| Cue timing — acceptance bound | Each cue's start within ±0.5 s of the spoken word over the FINAL MASTER's audio, measured by an alignment independent of the build alignment (OQ-11 item 4b). **Citation, corrected at spec-writing time (Batch 13 debt (c)(3), primary sources read 2026-11-27):** the ±0.5 s figure traces to the DCMP Captioning Key's presentation-rate "borrowing" allowance of 15 frames before/after the audio (15 frames at 30 fps = 500 ms) — the Key states synchronisation itself only qualitatively ("approximately the same time as the audio"). The BBC Subtitle Guidelines v1.2.3 (June 2024) contain NO ±0.5 s figure: §5.2 allows anticipation/hangover up to 1.5 s and §5.4 forbids appearance more than 2 s after speech. Our bound therefore STANDS on the شورا ratification and the measurement below, and is STRICTER than the BBC's tolerances — it is not sourced from the BBC | Discharged on E10's master (Batch 13 debt (c)(2)): independent Groq whisper-large-v3 alignment over the final master mix aligns all 87 cues (78/87 within ±0.5 s on raw stamps; the 9 outliers re-measure inside the bound under focused-window ASR, and Whisper's own pass-to-pass stamp noise over the music bed measures ≳ ±0.5 s, up to ~1.1 s on one word); an ASR-free FFT cross-correlation of the narration stem against the master mix measures lag 0.0000–0.0003 s at 11 points across the timeline, and cue starts equal the sealed span starts to ≤ 0.3 ms — all 87 cues PASS the acceptance bound |
+
+## Content invariants (final layout / rendered frames)
+
+| Property | Target | Enforcement |
+|---|---|---|
+| Word-reveal sync | A word may reveal at most 0.05 s early / 0.20 s late against its ASR spoken onset | `word_sync_audit.py`; `still_preflight.py` (spec `word_sync` group) |
+| First reveal | A shot with no real-image element shows its first text within 0.5 s of its start | `validate_shotlist.py`; `window_gates.py` first_reveal (spec `first_reveal` group) |
+| Counter behaviour | Multi-value cards count CONTINUOUSLY through their anchors (stepped swaps are unrepresentable); a count's final value holds fully visible for its reading time | construction in limits.json (`count_min_window_s`) + layout/validator |
+| Minimum hold | Text holds at least 1.2 s; reading time at 2.5 words/second | construction in limits.json `global` |
+| Universal invariants | No overlay edge cuts any glyph; everything inside the frame after camera moves; no two text elements overlap; face coverage on photographic assets; minimum contrast/size — asserted over the final layout/rendered frames, independent of the builder's computation | the gates above, per `docs/CONTROL-PLAN.md` |

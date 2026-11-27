@@ -46,7 +46,17 @@ CHECK_RENDER = os.path.join(TOOLS, 'check_render.py')
 LIMITS = os.path.join(SRC, 'limits.json')
 BUILD_MANIFEST = os.path.join(TOOLS, 'build_manifest.mjs')
 ORACLE_PATH = os.path.join(TOOLS, 'pixel_oracle.py')
-RUNTIME = os.path.join(os.path.dirname(ROOT), 'runtime')
+# Corpus/deps root (v2.11 Batch 13, PM-B9-3): the
+# runtime tree lives in the studio-work tree, NOT
+# beside whichever checkout runs this file.
+# TAL_CORPUS_ROOT overrides; the standing location
+# is the default. (The dirname(ROOT) derivation is
+# deleted — it silently bound the suite to one
+# machine's sibling layout.)
+CORPUS_ROOT = (os.environ.get('TAL_CORPUS_ROOT')
+               or os.path.join(os.path.expanduser('~'),
+                               'workspace', 'studio-work'))
+RUNTIME = os.path.join(CORPUS_ROOT, 'runtime')
 
 sys.path.insert(0, TOOLS)
 

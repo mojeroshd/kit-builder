@@ -257,18 +257,23 @@ def main() -> int:
                 "start": shot55["start"] + w["at"],
                 "end": shot55["start"] + w["at"] + 0.2}
                for w in words]
-        gates = limits["gates"]
+        # PM-B13-5: the word-sync tolerance pair migrated
+        # to the ONE deliverable spec (W5); the suite's
+        # expectation source follows the keys.
+        spec_doc = json.loads(
+            (HERE.parent / "src"
+             / "deliverable-spec.json").read_text())
+        ws_early = spec_doc["word_sync"]["early_tolerance_s"]
+        ws_late = spec_doc["word_sync"]["late_tolerance_s"]
         v0, _ = wsa.audit({"shots": [shot55]}, asr,
-                          gates["word_sync_early_tolerance_s"],
-                          gates["word_sync_late_tolerance_s"])
+                          ws_early, ws_late)
         expect("GOOD word_sync_audit passes E8_55 unshifted",
                v0 == [], "; ".join(v0[:3]))
         shifted = copy.deepcopy(shot55)
         for w in shifted["props"]["statement"]["words"]:
             w["at"] = round(w["at"] + 2.0, 3)
         v2, _ = wsa.audit({"shots": [shifted]}, asr,
-                          gates["word_sync_early_tolerance_s"],
-                          gates["word_sync_late_tolerance_s"])
+                          ws_early, ws_late)
         expect("BAD word_sync_audit FAILS E8_55 shifted +2.0 s "
                "(every word 2.00 s after its spoken onset)",
                len(v2) == len(words)

@@ -175,10 +175,15 @@ def main() -> int:
     frac_recovered = (sum(1 for x in recs if x <= 0.300) / len(gap_stats)) if gap_stats else 0.0
 
     # --- approved ratio (iteration -04) ---
-    limits = json.loads((Path(__file__).resolve().parent.parent / "src" / "limits.json")
-                        .read_text(encoding="utf-8"))
-    approved_rel = float(limits["gates"]["music_approved_gap_rel_db"])
-    ratio_tol = float(limits["gates"]["music_ratio_tolerance_db"])
+    # v2.11 Batch 13 (W5): the music pair lives in the ONE
+    # deliverable spec now (OQ-10: tolerance 1.0 dB).
+    _spec = json.loads((Path(__file__).resolve().parent.parent / "src" / "deliverable-spec.json")
+                       .read_text(encoding="utf-8"))
+    if _spec.get("schema") != "tal-deliverable-spec":
+        raise ValueError("deliverable-spec.json is not a "
+                         "tal-deliverable-spec file")
+    approved_rel = float(_spec["music"]["approved_gap_rel_db"])
+    ratio_tol = float(_spec["music"]["ratio_tolerance_db"])
     narr_w_raw = win_rms_db(narr_mono)
     bed_w_raw = win_rms_db(bed_mono)
     act_raw = narr_w_raw >= -50.0

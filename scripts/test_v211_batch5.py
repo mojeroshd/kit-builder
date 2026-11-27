@@ -17,6 +17,7 @@ skip loudly when the runtime masters/packets are absent.
 import hashlib
 import importlib.util
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -29,7 +30,18 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 TOOLS = ROOT / "TOOLCHAIN" / "FROZEN_FORMAT_V1" / "tools"
-STUDIO = ROOT.parent
+# Corpus/deps root (v2.11 Batch 13, PM-B9-3): the
+# corpus and lab/deps trees live in the studio-work
+# tree, NOT beside whichever checkout runs this file.
+# TAL_CORPUS_ROOT overrides; the standing location is
+# the default. (The ROOT.parent derivations are
+# deleted — they silently bound the suite to one
+# machine's sibling layout.)
+CORPUS_ROOT = (Path(os.environ["TAL_CORPUS_ROOT"])
+               if os.environ.get("TAL_CORPUS_ROOT")
+               else Path.home() / "workspace"
+               / "studio-work")
+STUDIO = CORPUS_ROOT
 MANIFEST_CLI = TOOLS / "build_manifest.mjs"
 WORD_SYNC = TOOLS / "word_sync_audit.py"
 E10_MASTER = STUDIO / "runtime" / "e10" / "full-render" / "e10-full.mp4"

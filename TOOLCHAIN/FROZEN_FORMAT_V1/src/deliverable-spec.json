@@ -1,0 +1,92 @@
+{
+ "av_parity": {
+  "max_abs_s": 0.05
+ },
+ "black": {
+  "detect_min_s": 0.9,
+  "fail_event_s": 1.0,
+  "pix_th": 0.1
+ },
+ "captions": {
+  "acceptance_max_offset_s": 0.5,
+  "construction_max_offset_s": 0.1
+ },
+ "comment": "tal deliverable spec v1 \u2014 the ONE machine home of every verdict value the check family asserts against rendered or delivered output (v2.11 Batch 13, W5). Written form: docs/DELIVERABLE-SPEC.md. Values land per OQ11-RULING and OQ-9/OQ-10 (owner-decisions.md). Construction values stay in src/limits.json. Changing a value here is a spec change: final_gates, check_render and every migrated consumer read THIS file \u2014 there is no second copy.",
+ "determinism": {
+  "channel_delta": 8,
+  "diff_threshold_pct": 0.5
+ },
+ "first_reveal": {
+  "max_offset_s": 0.5
+ },
+ "flash": {
+  "area_frac": 0.25,
+  "dark_mean_max": 204,
+  "luma_delta": 25.5,
+  "max_flashes_in_window": 3,
+  "min_separation_ms": 334,
+  "red_ratio": 0.8,
+  "window_s": 1.0
+ },
+ "loudness": {
+  "integrated_max_lufs": -14.5,
+  "integrated_min_lufs": -15.5,
+  "true_peak_max_dbtp": -1.0
+ },
+ "media": {
+  "audio_bitrate_floor_kbps": 192,
+  "audio_channels": 1,
+  "audio_codec": "aac",
+  "audio_profile": "LC",
+  "audio_sample_rate": 48000,
+  "codec": "h264",
+  "color_primaries": "bt709",
+  "color_space": "bt709",
+  "color_transfer": "bt709",
+  "edit_list_allowed": false,
+  "faststart": true,
+  "fps": 30,
+  "height": 1080,
+  "level": 40,
+  "pix_fmt": "yuv420p",
+  "profile": "High",
+  "video_bitrate_floor_kbps": 8000,
+  "width": 1920
+ },
+ "music": {
+  "approved_gap_rel_db": -13.83,
+  "ratio_tolerance_db": 1.0
+ },
+ "render_checks": {
+  "blackscreen_mean_max": 26.0,
+  "blackscreen_std_max": 14.0,
+  "centre_content_chart_mean_max": 8.0,
+  "centre_content_chart_std_max": 6.0,
+  "centre_content_mean_max": 26,
+  "centre_content_std_max": 14,
+  "credit_endstate_max_mean_luma": 70.0,
+  "credit_endstate_min_std": 5.0,
+  "docpage_min_ink_frac": 0.02,
+  "highlight_min_warmth_delta": 6.0,
+  "map_line_min_on_line_frac": 0.75,
+  "map_line_min_warmth_delta": 25,
+  "map_registration_max_drift_px_at_1080": 24,
+  "photo_min_camera_path": 0.14,
+  "photo_min_scale_travel": 0.1,
+  "plate_max_lead_s": 0.3,
+  "plate_pad_max_px_at_1080": 32,
+  "plate_pad_min_px_at_1080": 8,
+  "text_completeness_min_span_frac": 0.88
+ },
+ "schema": "tal-deliverable-spec",
+ "silence": {
+  "detect_min_s": 4.9,
+  "fail_run_s": 5.0,
+  "noise_db": -50
+ },
+ "version": 1,
+ "word_sync": {
+  "early_tolerance_s": 0.05,
+  "late_tolerance_s": 0.2
+ }
+}

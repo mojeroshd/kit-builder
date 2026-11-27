@@ -125,7 +125,7 @@ def extract_frames(video: Path, frame_numbers, out_dir: Path):
     return dict(zip(wanted, got))
 
 
-def changed_pct(a_path: Path, b_path: Path):
+def changed_pct(a_path: Path, b_path: Path, channel_delta=8):
     ia = Image.open(a_path).convert("RGB")
     ib = Image.open(b_path).convert("RGB")
     if ia.size != ib.size:
@@ -133,7 +133,7 @@ def changed_pct(a_path: Path, b_path: Path):
     da = np.asarray(ia).astype(np.int16)
     db = np.asarray(ib).astype(np.int16)
     delta = np.abs(da - db).max(axis=2)
-    return float((delta > 8).mean() * 100), None
+    return float((delta > channel_delta).mean() * 100), None
 
 
 def main() -> int:
@@ -141,7 +141,14 @@ def main() -> int:
     ap.add_argument("--segments", required=True)
     ap.add_argument("--preflight-record", required=True)
     ap.add_argument("--stills-dir", required=True)
-    ap.add_argument("--threshold-pct", type=float, default=0.5)
+    ap.add_argument("--threshold-pct", type=float, default=None,
+                    help="override for the spec's "
+                         "diff_threshold_pct (default: the "
+                         "deliverable spec binds)")
+    ap.add_argument("--spec",
+                    default=str(Path(__file__).resolve()
+                                .parent.parent / "src"
+                                / "deliverable-spec.json"))
     ap.add_argument("--key-offset-frames", type=int, default=None,
                     help="frames before the shot's last frame at "
                          "which the key still sits (default: "
@@ -151,6 +158,18 @@ def main() -> int:
                          "the shot end, in seconds (default 0.4: "
                          "dur - 13 frames at 30 fps)")
     a = ap.parse_args()
+    # v2.11 Batch 13 (W5): the determinism pair lives in
+    # the ONE deliverable spec; --threshold-pct overrides
+    # explicitly, otherwise the spec value binds. Fail
+    # closed on an unloadable spec.
+    _spec = json.loads(Path(a.spec).read_text())
+    if _spec.get("schema") != "tal-deliverable-spec":
+        raise ValueError(f"{a.spec} is not a "
+                         f"tal-deliverable-spec file")
+    det_delta = _spec["determinism"]["channel_delta"]
+    if a.threshold_pct is None:
+        a.threshold_pct = float(
+            _spec["determinism"]["diff_threshold_pct"])
 
     segments = json.loads(Path(a.segments).read_text())
     record = json.loads(Path(a.preflight_record).read_text())
@@ -219,7 +238,8 @@ def main() -> int:
                         f"{sid}: could not extract frame "
                         f"{abs_frame} from {video}")
                     continue
-                pct, err = changed_pct(frame_png, still)
+                pct, err = changed_pct(frame_png, still,
+                                       det_delta)
                 checked += 1
                 if err:
                     fails.append(f"{sid}: {err}")

@@ -495,6 +495,7 @@ def main() -> int:
     ap.add_argument("--outcomes-out", help="write the machine-readable outcomes JSON here")
     ap.add_argument("--episode", help="episode id for adjudication matching (default: derived from the first shot id)")
     ap.add_argument("--limits", default=str(Path(__file__).resolve().parent.parent / "src" / "limits.json"))
+    ap.add_argument("--spec", default=str(Path(__file__).resolve().parent.parent / "src" / "deliverable-spec.json"))
     args = ap.parse_args()
     try:
         return _run(args)
@@ -563,6 +564,39 @@ def _run(args) -> int:
     shotlist = json.loads(Path(args.shotlist).read_text())
     manifest = json.loads(Path(args.manifest).read_text())
     limits = json.loads(Path(args.limits).read_text())
+    # v2.11 Batch 13 (W5): every verdict value this checker
+    # asserts against rendered output lives in the ONE
+    # deliverable spec — the migrated .get(key, DEFAULT)
+    # shadow copies are deleted; a spec that cannot load or
+    # lacks a required key fails the run closed (CHECK ERROR
+    # via main's handler), never a silent default.
+    _spec_doc = json.loads(Path(args.spec).read_text())
+    if _spec_doc.get("schema") != "tal-deliverable-spec":
+        raise ValueError(f"{args.spec} is not a "
+                         f"tal-deliverable-spec file")
+    spec_rc = _spec_doc.get("render_checks") or {}
+    _required_rc = ("blackscreen_mean_max", "blackscreen_std_max",
+                    "highlight_min_warmth_delta",
+                    "photo_min_camera_path",
+                    "photo_min_scale_travel",
+                    "credit_endstate_max_mean_luma",
+                    "credit_endstate_min_std",
+                    "docpage_min_ink_frac",
+                    "text_completeness_min_span_frac",
+                    "plate_pad_min_px_at_1080",
+                    "plate_pad_max_px_at_1080",
+                    "plate_max_lead_s",
+                    "centre_content_mean_max",
+                    "centre_content_std_max",
+                    "centre_content_chart_mean_max",
+                    "centre_content_chart_std_max",
+                    "map_registration_max_drift_px_at_1080",
+                    "map_line_min_on_line_frac",
+                    "map_line_min_warmth_delta")
+    _missing_rc = [k for k in _required_rc if k not in spec_rc]
+    if _missing_rc:
+        raise ValueError(f"deliverable spec render_checks "
+                         f"missing keys: {_missing_rc}")
     env = manifest["env"]
     W, H = env["width"], env["height"]
     s = H / 1080.0
@@ -726,9 +760,9 @@ def _run(args) -> int:
                     ey0 = zoom["cy"] + zz * (bb["y"] - fy)
                     ey1 = zoom["cy"] + zz * (bb["y"] + bb["h"] - fy)
                     glob_a = limits.get("global") or {}
-                    mx = glob_a.get("safe_margin_x_frac", 0.05) * W
-                    mt = glob_a.get("safe_margin_top_frac", 0.055) * H
-                    mb = glob_a.get("safe_margin_bottom_frac", 0.055) * H
+                    mx = glob_a["safe_margin_x_frac"] * W
+                    mt = glob_a["safe_margin_top_frac"] * H
+                    mb = glob_a["safe_margin_bottom_frac"] * H
                     if ex0 < mx - 2 or ex1 > W - mx + 2 or ey0 < mt - 2 or ey1 > H - mb + 2:
                         F(
                             f"{sid}: highlight band leaves the frame at the end of the zoom "
@@ -802,8 +836,8 @@ def _run(args) -> int:
         # and its caption are the content), not a text plate — the
         # distinction is recorded in docs/FROZEN_FORMAT_V1.md.
         gates_a = limits.get("gates") or {}
-        pad_min = gates_a.get("plate_pad_min_px_at_1080", 8) * s
-        pad_max = gates_a.get("plate_pad_max_px_at_1080", 32) * s
+        pad_min = spec_rc["plate_pad_min_px_at_1080"] * s
+        pad_max = spec_rc["plate_pad_max_px_at_1080"] * s
         for e in els:
             if e["kind"] == "credit" and e.get("rule"):
                 r = e["rule"]
@@ -854,7 +888,7 @@ def _run(args) -> int:
         # contained and id-paired content — the one pairing, shared
         # with tools/window_gates.py (v2.6 red-team A4).
         fps_e = env.get("fps", 30)
-        lead_e = int(round(gates_a.get("plate_max_lead_s", 0.3) * fps_e))
+        lead_e = int(round(spec_rc["plate_max_lead_s"] * fps_e))
 
         def _onset_of(kid, _shot=shot, _fps=fps_e):
             if kid.get("role") == "statement":
@@ -935,7 +969,7 @@ def _run(args) -> int:
                       f"leads this "
                       f"element by {(onset_k - full_opacity_e) / fps_e:.2f}s, "
                       f"over plate_max_lead_s "
-                      f"{gates_a.get('plate_max_lead_s', 0.3)} "
+                      f"{spec_rc['plate_max_lead_s']} "
                       f"(plate-lead gate, per-element; "
                       f"post-E8 fix build)")
         # MAPSHOT GLUE RECORD (format v2.0, flaw F5): a path element
@@ -1008,8 +1042,8 @@ def _run(args) -> int:
         sections_run.add("C")
         segments = json.loads(Path(args.segments).read_text())
         gates = limits.get("gates") or {}
-        mean_max = gates.get("blackscreen_mean_max", 26.0)
-        std_max = gates.get("blackscreen_std_max", 14.0)
+        mean_max = spec_rc["blackscreen_mean_max"]
+        std_max = spec_rc["blackscreen_std_max"]
         shotlist_by_id = {s_["shot_id"]: s_ for s_ in shotlist["shots"]}
         with tempfile.TemporaryDirectory() as td:
             for seg in segments:
@@ -1066,7 +1100,7 @@ def _run(args) -> int:
 
         segments = json.loads(Path(args.segments).read_text())
         gates = limits.get("gates") or {}
-        warm_min = gates.get("highlight_min_warmth_delta", 6.0)
+        warm_min = spec_rc["highlight_min_warmth_delta"]
         shotlist_by_id = {s_["shot_id"]: s_ for s_ in shotlist["shots"]}
         with tempfile.TemporaryDirectory() as td:
             for seg in segments:
@@ -1200,8 +1234,8 @@ def _run(args) -> int:
         sections_run.add("E")
         segments = json.loads(Path(args.segments).read_text())
         gates = limits.get("gates") or {}
-        path_min = gates.get("photo_min_camera_path", 0.14)
-        scale_min = gates.get("photo_min_scale_travel", 0.10)
+        path_min = spec_rc["photo_min_camera_path"]
+        scale_min = spec_rc["photo_min_scale_travel"]
         shotlist_by_id = {s_["shot_id"]: s_ for s_ in shotlist["shots"]}
         for seg in segments:
             for sh in seg["shots"]:
@@ -1229,8 +1263,8 @@ def _run(args) -> int:
         sections_run.add("F")
         segments = json.loads(Path(args.segments).read_text())
         gates = limits.get("gates") or {}
-        max_mean = gates.get("credit_endstate_max_mean_luma", 70.0)
-        min_std = gates.get("credit_endstate_min_std", 5.0)
+        max_mean = spec_rc["credit_endstate_max_mean_luma"]
+        min_std = spec_rc["credit_endstate_min_std"]
         shotlist_by_id = {s_["shot_id"]: s_ for s_ in shotlist["shots"]}
         with tempfile.TemporaryDirectory() as td:
             for seg in segments:
@@ -1296,7 +1330,7 @@ def _run(args) -> int:
         sections_run.add("G")
         segments = json.loads(Path(args.segments).read_text())
         gates = limits.get("gates") or {}
-        ink_min = gates.get("docpage_min_ink_frac", 0.02)
+        ink_min = spec_rc["docpage_min_ink_frac"]
         shotlist_by_id = {s_["shot_id"]: s_ for s_ in shotlist["shots"]}
         with tempfile.TemporaryDirectory() as td:
             for seg in segments:
@@ -1376,10 +1410,10 @@ def _run(args) -> int:
         sections_run.add("H")
         segments = json.loads(Path(args.segments).read_text())
         gates = limits.get("gates") or {}
-        c_mean_max = gates.get("centre_content_mean_max", gates.get("blackscreen_mean_max", 26.0))
-        c_std_max = gates.get("centre_content_std_max", gates.get("blackscreen_std_max", 14.0))
-        ch_mean_max = gates.get("centre_content_chart_mean_max", 8.0)
-        ch_std_max = gates.get("centre_content_chart_std_max", 6.0)
+        c_mean_max = spec_rc["centre_content_mean_max"]
+        c_std_max = spec_rc["centre_content_std_max"]
+        ch_mean_max = spec_rc["centre_content_chart_mean_max"]
+        ch_std_max = spec_rc["centre_content_chart_std_max"]
         shotlist_by_id = {s_["shot_id"]: s_ for s_ in shotlist["shots"]}
         with tempfile.TemporaryDirectory() as td:
             for seg in segments:
@@ -1460,9 +1494,9 @@ def _run(args) -> int:
 
         segments = json.loads(Path(args.segments).read_text())
         gates = limits.get("gates") or {}
-        drift_max = gates.get("map_registration_max_drift_px_at_1080", 24) * s
-        vis_min = gates.get("map_line_min_on_line_frac", 0.75)
-        warm_min_i = gates.get("map_line_min_warmth_delta", 25.0)
+        drift_max = spec_rc["map_registration_max_drift_px_at_1080"] * s
+        vis_min = spec_rc["map_line_min_on_line_frac"]
+        warm_min_i = spec_rc["map_line_min_warmth_delta"]
         shotlist_by_id = {s_["shot_id"]: s_ for s_ in shotlist["shots"]}
         with tempfile.TemporaryDirectory() as td:
             for seg in segments:
@@ -1585,7 +1619,7 @@ def _run(args) -> int:
         sections_run.add("J")
         segments = json.loads(Path(args.segments).read_text())
         gates_j = limits.get("gates") or {}
-        min_frac = gates_j.get("text_completeness_min_span_frac", 0.88)
+        min_frac = spec_rc["text_completeness_min_span_frac"]
         wsf = (limits.get("global") or {}).get(
             "width_safety_factor", 1.05)
         # Glyph ink bounds from the hash-pinned production fonts
