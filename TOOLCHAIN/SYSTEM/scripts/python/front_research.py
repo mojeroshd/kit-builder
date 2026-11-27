@@ -2,7 +2,8 @@
 No thresholds changed. Planning is offline; execution is topic- or discovery-plan-bound.
 """
 from front_common import *
-import csv,io,sys,subprocess,sqlite3,zipfile,importlib,contextlib,importlib.metadata as metadata
+import io,sys,subprocess,sqlite3,zipfile,importlib,contextlib,importlib.metadata as metadata
+import csv_io
 TOOL='TOOLS/youtube-outlier-research-v1.10.1/'
 DEPS={'typer':'typer','langdetect':'langdetect','requests':'requests','PyYAML':'yaml','python-dotenv':'dotenv'}
 def dependencies():
@@ -43,7 +44,7 @@ def bind(root,pack):
  c=project(root);result=B.inspect_pack(pack,expected_run_key=c['run_key'],require_native=True,project_root=root)
  raw=Path(pack).read_bytes()
  with zipfile.ZipFile(pack) as z:
-  names=[n for n in z.namelist() if n.startswith('Episode_Claim_Ledger_') and n.endswith('.csv')];require(len(names)==1,'One original ledger required');old={r['claim_id']:r for r in csv.DictReader(io.StringIO(z.read(names[0]).decode('utf-8-sig')))}
+  names=[n for n in z.namelist() if n.startswith('Episode_Claim_Ledger_') and n.endswith('.csv')];require(len(names)==1,'One original ledger required');old={r['claim_id']:r for r in csv_io.dict_reader(io.StringIO(z.read(names[0]).decode('utf-8-sig')))}
  for q in ledger(root,c)['claims']:
   require(q['claim_id'] in old,'New claim absent from verified research pack: '+q['claim_id']);a=old[q['claim_id']]
   require(q['text']==a['claim'] and B.evidence_status(q['evidence_status'])==B.evidence_status(a['evidence_status']) and q['limitations']==a.get('limitations',''),'Research claim wording/status/limitation mismatch: '+q['claim_id'])

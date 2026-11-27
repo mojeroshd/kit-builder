@@ -56,7 +56,6 @@ Exit: 0 = scan ran (flags are data, printed and optionally
 written); 1 = the scan inspected nothing or an input is broken.
 """
 import argparse
-import csv
 import io
 import json
 import re
@@ -65,6 +64,15 @@ import sys
 from pathlib import Path
 
 from PIL import Image, ImageOps
+
+# v2.11 (K1): csv_io (TOOLCHAIN/SYSTEM/scripts/python) is
+# the ONE csv import in the first-party tree; this tool
+# reads tesseract TSV through it. Loaded by file location
+# — the number_normalizer pattern, reversed tree
+# direction (Batch 9 ledger §1.5).
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]
+                       / "SYSTEM" / "scripts" / "python"))
+import csv_io  # noqa: E402
 
 
 class OcrUnavailable(Exception):
@@ -113,8 +121,9 @@ def ocr_words(img, region=None, scale=1.0, frame=None, psm=11):
         raise OcrUnavailable(
             f"tesseract exited {r.returncode}: "
             f"{(r.stderr or '')[:200]}")
-    for row in csv.DictReader(io.StringIO(r.stdout), delimiter="\t",
-                              quoting=csv.QUOTE_NONE):
+    for row in csv_io.dict_reader(io.StringIO(r.stdout),
+                                  delimiter="\t",
+                                  quoting=csv_io.QUOTE_NONE):
         text = (row.get("text") or "").strip()
         try:
             conf = float(row.get("conf") or -1)

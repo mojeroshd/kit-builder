@@ -357,3 +357,25 @@ trust model 31/31; batch6 34/34 (py3.13); batch7
 lands at Batch 9's exit, when this suite re-runs
 against the final (Class J) cue builders per
 ERRATA-1 E-1 — the closing condition named in §5.
+
+## 9. E-1 closing note — Batch 9 exit (2026-11-26)
+
+ERRATA-1 E-1 executed at Batch 9's exit, on Batch 9's
+final tree (the tree whose cue builders are the
+promoted Class J library builders,
+`TOOLCHAIN/SYSTEM/scripts/python/episode_build.py`):
+
+- `python3 scripts/test_v211_batch8f.py` — **24 tests,
+  OK** (the single-invocation re-run contract named in
+  §8; also rc=0 inside Batch 9's full post sweep and
+  baseline sweep alike).
+- `python3 scripts/test_v211_batch5.py` — **19 tests,
+  OK (skipped=1**, the suite's standing skip, present
+  identically at Batch 9's baseline) — the Batch 5
+  re-run this ledger's §5 named as part of the closing
+  condition.
+
+Both suites pass unchanged against the final cue
+builders. **E-1 is CLOSED: Class F's acceptance is
+FINAL** (superseding §8's provisional verdict).
+Recorded in batch-09.md §7 as well.

@@ -3,7 +3,8 @@ No timing writes, no invented values, no acoustic verification, no review findin
 """
 from pathlib import Path
 from decimal import Decimal
-import csv,hashlib,html,json,re
+import hashlib,html,json,re
+import csv_io
 from quantity_identity import numbers,occurrences
 from audioflow.spoken import compare_tokens
 
@@ -14,7 +15,7 @@ class QuantityCueBlocked(ValueError):
 def add(project,host,products,plan,prepared,timing,words,tokens):
  candidates=sorted(Path(project).glob('*Claim_Ledger*_R3.csv'))
  if len(candidates)!=1:raise ValueError('One explicit R3 claim ledger required for automatic missing quantity cues')
- ledger=candidates[0];raw=ledger.read_bytes();rows=list(csv.DictReader(raw.decode('utf-8-sig').splitlines()));ledger_sha=hashlib.sha256(raw).hexdigest();generated=[]
+ ledger=candidates[0];raw=ledger.read_bytes();rows=list(csv_io.dict_reader(raw.decode('utf-8-sig').splitlines()));ledger_sha=hashlib.sha256(raw).hexdigest();generated=[]
  by={x['shot_id']:x for x in timing['spans']};fps=timing['fps']
  for key,row in plan['windows'].items():
   covered={c['span_id']:set() for c in row['quantity_cues']}

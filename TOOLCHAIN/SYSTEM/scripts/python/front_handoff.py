@@ -6,7 +6,7 @@ Publish an immutable directory containing one deterministic ZIP and checksums.
 from __future__ import annotations
 
 import argparse
-import csv
+import csv_io
 import hashlib
 import io
 import json
@@ -112,7 +112,7 @@ def norm(text):
 
 def unpack_ledger(raw, gaps):
     text = raw.decode('utf-8-sig')
-    reader = csv.DictReader(io.StringIO(text))
+    reader = csv_io.dict_reader(io.StringIO(text))
     fields = reader.fieldnames or []
     require(len(set(fields)) == len(fields), 'Duplicate CSV column')
     require({'claim_id', 'claim'}.issubset(fields), 'Ledger needs claim_id and claim columns')

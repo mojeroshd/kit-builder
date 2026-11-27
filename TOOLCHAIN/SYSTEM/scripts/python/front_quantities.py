@@ -1,7 +1,8 @@
 """Structured quantities at ledger creation. Extraction is REVIEW ONLY, never approval."""
 from decimal import Decimal,InvalidOperation,localcontext
 from pathlib import Path
-import csv,io,re
+import io,re
+import csv_io
 from front_common import *
 NUMBER_WORDS='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand million billion trillion first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth twentieth thirtieth fortieth fiftieth sixtieth seventieth eightieth ninetieth hundredth thousandth'.split()
 WORDS=re.compile(r'\b(?:'+'|'.join(NUMBER_WORDS)+r')\b',re.I)
@@ -145,7 +146,7 @@ def create_ledger(root,spec):
    require(bool(claim['source']['refs']),'SUPPORTED claim requires source refs: '+claim['claim_id'])
    locator=claim['source']['locator'];marker='exact quote: '
    require(marker in locator and bool(locator.split(marker,1)[1].strip()),'SUPPORTED claim requires nonempty exact quote: '+claim['claim_id'])
- buf=io.StringIO();fields=['claim_id','run_key','claim','source_refs','source_urls','source_locator','evidence_status','limitations','quantities_json','quantities_v2_json'];writer=csv.DictWriter(buf,fields,lineterminator='\n');writer.writeheader()
+ buf=io.StringIO();fields=['claim_id','run_key','claim','source_refs','source_urls','source_locator','evidence_status','limitations','quantities_json','quantities_v2_json'];writer=csv_io.write_csv(buf,fields)
  for row in d['claims']:
   qs=[{'kind':'percentage' if q['type']=='percentage' else q['type'] if q['type'] in ('amount','date','year','count') else 'other','value':q['value'],'unit':q['currency'] or q['unit'],'literal':q['source_literal']} for q in row['quantities']]
   writer.writerow({'claim_id':row['claim_id'],'run_key':c['run_key'],'claim':row['text'],'source_refs':';'.join(row['source']['refs']),'source_urls':';'.join(row['source']['urls']),'source_locator':row['source']['locator'],'evidence_status':row['evidence_status'],'limitations':row['limitations'],'quantities_json':json.dumps(qs),'quantities_v2_json':json.dumps(row['quantities'])})
@@ -153,7 +154,7 @@ def create_ledger(root,spec):
  c['front_ledger']={'file':'FRONT/'+name+'/claims.json','sha256':sha(raw),'csv':'FRONT/'+name+'/claims.csv'};atomic(Path(root)/'PROJECT.json',encode(c));return finish_stage(root,'research',{'action':action,'ledger':c['front_ledger']})
 def review_legacy(path,out):
  raw=Path(path).read_bytes();rows=[]
- for c in csv.DictReader(io.StringIO(raw.decode('utf-8-sig'))):
+ for c in csv_io.dict_reader(io.StringIO(raw.decode('utf-8-sig'))):
   for q in candidates(c['claim'],word_review=True):
    following=c['claim'][q['end']:];unit=re.match(r'\s+(United States dollars|US dollars|dollars|years|months|days|percent|matches|countries)\b',following,re.I)
    if unit:q['unit']=unit.group(1)

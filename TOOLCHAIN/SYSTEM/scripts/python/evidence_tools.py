@@ -1,6 +1,6 @@
 """Optional offline evidence utilities. No network, model calls, approvals or score changes."""
 import argparse
-import csv
+import csv_io
 import hashlib
 import io
 import json
@@ -187,8 +187,8 @@ def diagnostics(data):
 
 
 def review_summary(text):
-    rows = list(csv.DictReader(io.StringIO(text)))
-    reader = csv.DictReader(io.StringIO(text))
+    rows = list(csv_io.dict_reader(io.StringIO(text)))
+    reader = csv_io.dict_reader(io.StringIO(text))
     if not {'review_status', 'video_id', 'query'} <= set(reader.fieldnames or []):
         raise ValueError('review_status, video_id and query are required')
     approved = [r for r in rows if r['review_status'].strip().lower() == 'approved' and
@@ -215,7 +215,7 @@ def review_summary(text):
 
 def calibration_pack(text, per_reason=2):
     """Deterministic stored-data examples, not a new collector/scorer or approval."""
-    reader = csv.DictReader(io.StringIO(text))
+    reader = csv_io.dict_reader(io.StringIO(text))
     fields = reader.fieldnames or []  # reads header only, before any row dictionary
     if len(fields) != len(set(fields)):
         raise ValueError('Duplicate CSV headers are ambiguous; no judgments interpreted')

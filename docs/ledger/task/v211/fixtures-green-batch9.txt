@@ -1,0 +1,56 @@
+=== GREEN RUN — Batch 9 tree ===
+--- python3 scripts/test_v211_batch9.py
+PASS J-1 incomplete names S3 only
+PASS J-1 S3 emits no span
+PASS J-1 S4 starts on its first matched atom (6.8)
+PASS J-1 S1 tiles from 0.0, S2 window covers the gap honestly
+PASS J-1 S5 (shot-final, matched) ends at TOTAL_END
+PASS J-1 no midpoint anywhere (no span starts at the S3 midpoint 5.5)
+PASS J-1 CLI exits INCOMPLETE (3) on the probe
+PASS J-1 CLI cues.json records the incomplete
+PASS J-1 CLI spans agree with the library call
+PASS J-2 shot-final unmatched records INCOMPLETE
+PASS J-2 preceding span NOT dragged to TOTAL_END
+PASS J-3 all-matched: no incomplete, tiles [0, TOTAL_END]
+PASS J-4 doubled NON-credit asset caught by the guard itself
+PASS J-5 unused pool asset caught by the guard itself
+PASS J-6 clean pair flags nothing
+PASS J-7 independent count agrees (J-4/5)
+PASS J-7 independent count agrees (J-6)
+PASS K1-1 indirection plant emits CRLF bytes
+PASS K1-1 csv_io stream form is LF-only
+PASS K1-2 ban over the real tree is clean
+PASS K1-2 planted raw import makes the ban fail
+PASS K1-2 clean plant passes the ban
+PASS K1-3 migrated construction byte-identical
+PASS K1-3 migrated SYSTEM modules import clean
+PASS K1-3 FROZEN TSV reader imports clean (csv_io by file location)
+PASS K2b-2 missing inputs record INCOMPLETE (exit 3), never a pass
+PASS K2b-4 skip without a register entry BLOCKS
+PASS K2b-4 entry without a decider BLOCKS
+PASS K2b-4 expired entry BLOCKS
+PASS K2b-4 named decider + unexpired expiry STANDS
+PASS AD-1 unrecorded removal REFUSES (exit 1, nothing written)
+PASS AD-1 recorded removal applies, bytes are the byte-writer shape
+PASS AD-2 promoted artifacts CRLF-free
+PASS AD-2 promoted artifacts deterministic
+PASS AD-2 simulated platform translation digests differently (byte writer is load-bearing)
+BATCH9: 35/35 checks passed
+rc=0
+--- python3 scripts/test_fix3_packet_csv.py
+test_no_raw_csv_import_outside_the_helper (__main__.CsvBan.test_no_raw_csv_import_outside_the_helper) ... ok
+test_the_helper_itself_imports_csv (__main__.CsvBan.test_the_helper_itself_imports_csv) ... ok
+test_variable_indirection_plant_is_caught (__main__.CsvOutputBytes.test_variable_indirection_plant_is_caught) ... ok
+test_write_csv_path_emits_lf_only (__main__.CsvOutputBytes.test_write_csv_path_emits_lf_only) ... ok
+test_write_csv_stream_emits_lf_only (__main__.CsvOutputBytes.test_write_csv_stream_emits_lf_only) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.788s
+
+OK
+rc=0
+--- python3 scripts/test_chart_sweep.py
+chart sweep: 600 configs, 0 throws, 0 clearance violations, oracle cross-checks 24, planted D4 violations 1
+CHART_SWEEP_TOTALS {"configs": 600, "throws": 0, "clearance": 0}
+CHART SWEEP: PASS
+rc=0

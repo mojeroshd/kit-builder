@@ -1,7 +1,7 @@
 """Offline research-to-story consistency checks. No truth, review or production certification.
 Uses existing EpisodePack, Research Brief, Claim Ledger and Decision Log; no tracker.
 """
-import csv
+import csv_io
 import hashlib
 import io
 import json
@@ -155,7 +155,7 @@ def validate_selection(value):
 
 
 def csv_rows(raw, required, label):
-    reader = csv.DictReader(io.StringIO(raw.decode('utf-8-sig')), strict=True)
+    reader = csv_io.dict_reader(io.StringIO(raw.decode('utf-8-sig')), strict=True)
     fields = reader.fieldnames
     need(fields is not None and required <= set(fields) and len(fields) == len(set(fields)), label + ' missing/duplicate columns')
     rows = list(reader)
@@ -240,7 +240,7 @@ def validate_decision(d):
 def validate_story(record, ledger_raw, files, draft=False):
     need(record.get('schema') == SCHEMA and (text(record.get('run_key')) or (draft and record.get('run_key') is None)), 'Research story schema/identity required')
     run_key = record['run_key']
-    reader = csv.DictReader(io.StringIO(ledger_raw.decode('utf-8-sig')))
+    reader = csv_io.dict_reader(io.StringIO(ledger_raw.decode('utf-8-sig')))
     required = {'claim_id', 'run_key', 'source_refs', 'evidence_status', 'scope_basis', 'limitations', 'contradictions'}
     need(reader.fieldnames is not None and required <= set(reader.fieldnames), 'Claim Ledger missing bridge columns: ' + ', '.join(sorted(required)))
     need(len(reader.fieldnames) == len(set(reader.fieldnames)), 'Duplicate Claim Ledger columns')
@@ -664,7 +664,7 @@ def inspect_payload(files, expected_run_key=None, require_native=True,project_ro
     need(record.get('run_key') == run_key, 'Research story Run Key drift')
     need(record.get('claim_ledger') == selected['ledger'], 'Use the same canonical Claim Ledger')
     result = validate_story(record, files[selected['ledger']], files)
-    claims = {row['claim_id']: row for row in csv.DictReader(io.StringIO(files[selected['ledger']].decode('utf-8-sig')))}
+    claims = {row['claim_id']: row for row in csv_io.dict_reader(io.StringIO(files[selected['ledger']].decode('utf-8-sig')))}
     proof = refs(selection['proof_claim_refs'], claims, 'selection proof claims')
     need(all(claims[c]['evidence_status'] == 'SUPPORTED' for c in proof), 'Selection payoff cannot rely on unresolved or contradicted claims')
     payoff_claims = {c for question in record['questions'] for c in question['claim_refs']}

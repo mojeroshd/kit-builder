@@ -1,0 +1,38 @@
+=== RED RUN — pristine 3a73057 + Batch 9 test files only ===
+--- python3 scripts/test_v211_batch9.py
+Traceback (most recent call last):
+  File "/tmp/kit-b9-red/scripts/test_v211_batch9.py", line 64, in <module>
+    import csv_io  # noqa: E402
+    ^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'csv_io'
+rc=1
+--- python3 scripts/test_fix3_packet_csv.py
+Traceback (most recent call last):
+  File "/tmp/kit-b9-red/scripts/test_fix3_packet_csv.py", line 53, in <module>
+    import csv_io  # noqa: E402
+    ^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'csv_io'
+rc=1
+--- python3 scripts/test_chart_sweep.py (pristine tree, suite file copied in)
+chart sweep: 600 configs, 600 throws, 0 clearance violations, oracle cross-checks 0, planted D4 violations 1
+CHART_SWEEP_TOTALS {"configs": 600, "throws": 600, "clearance": 0}
+FAIL: SW-AreaCompare-00@1920: SW-AreaCompare-00: AreaCompare requires an asset
+FAIL: SW-AreaCompare-00@960: SW-AreaCompare-00: AreaCompare requires an asset
+FAIL: SW-AreaCompare-01@1920: SW-AreaCompare-01: AreaCompare requires an asset
+FAIL: SW-AreaCompare-01@960: SW-AreaCompare-01: AreaCompare requires an asset
+FAIL: SW-AreaCompare-02@1920: SW-AreaCompare-02: AreaCompare requires an asset
+FAIL: SW-AreaCompare-02@960: SW-AreaCompare-02: AreaCompare requires an asset
+FAIL: SW-AreaCompare-03@1920: SW-AreaCompare-03: AreaCompare requires an asset
+FAIL: SW-AreaCompare-03@960: SW-AreaCompare-03: AreaCompare requires an asset
+FAIL: SW-AreaCompare-04@1920: SW-AreaCompare-04: AreaCompare requires an asset
+FAIL: SW-AreaCompare-04@960: SW-AreaCompare-04: AreaCompare requires an asset
+FAIL: SW-AreaCompare-05@1920: SW-AreaCompare-05: AreaCompare requires an asset
+FAIL: SW-AreaCompare-05@960: SW-AreaCompare-05: AreaCompare requires an asset
+FAIL: SW-AreaCompare-06@1920: SW-AreaCompare-06: AreaCompare requires an asset
+FAIL: SW-AreaCompare-06@960: SW-AreaCompare-06: AreaCompare requires an asset
+FAIL: SW-AreaCompare-07@1920: SW-AreaCompare-07: AreaCompare requires an asset
+FAIL: SW-AreaCompare-07@960: SW-AreaCompare-07: AreaCompare requires an asset
+FAIL: SW-AreaCompare-08@1920: SW-AreaCompare-08: AreaCompare requires an asset
+FAIL: SW-AreaCompare-08@960: SW-AreaCompare-08: AreaCompare requires an asset
+FAIL: SW-AreaCompare-09@1920: SW-AreaCompare-09: AreaCompare requires an asset
+FAIL: SW-AreaCompare-09@960: SW-AreaCompare-09: AreaCompare requires an asset
