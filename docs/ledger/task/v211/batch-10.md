@@ -537,3 +537,57 @@ which includes the E8–E10 packet fixtures.
 (append-ready; append_lesson.py NOT run — the
 coordinator appends after convergence, per the
 round's standing arrangement).
+
+## 9. Coordinator two-stage review — ACCEPTED (2026-11-26)
+
+**Stage 1 — spec compliance.** Row 18 / item 43
+closes by construction, as the class map required:
+the upload call carries no visibility parameter
+(the `publish_at` parameter is deleted, not
+deprecated; `assert_private` refuses a publishAt-
+carrying body before any request), and the
+visibility change is a separate call gated by the
+sealed record, not a flag. The inventory's
+correction of the commissioning brief's framing
+stands and is the honest one: privacy was already
+forced in the insert body; the live defects were
+the caller-asserted `--approved` gate on the
+upload, `publishAt` riding the insert, and the
+absence of any visibility-change call — the three
+together forced E10's viewing upload through a
+side driver. The Gate-5 pair is proven in both
+directions (B10-3/B10-4 refuse with zero update
+calls; B10-5 permits exactly one, body asserted).
+The approval verification is Batch 2's
+`verify_state_record` reused unchanged (reuse
+ladder rung 2); its report gains only the
+final_package sha the visibility record names.
+All fixtures run end-to-end through `main()` argv
+against a fake transport — no real YouTube call
+was made. The §3.3 conflict (runtime copies vs
+row 18's "merged in, then retired") was resolved
+as the commissioning brief itself directed — the
+frozen brief wins — and the retirement is a
+tombstone with the original's sha256 recorded;
+no episode artifact, state record, or sealed
+file was touched.
+
+**Stage 2 — quality (coordinator's own runs on
+bd64437).** `test_v211_batch10.py` 7/7 OK;
+`test_youtube_upload.py` 64/64 OK. Baseline→post
+sweep diff is exactly the new suite's line; the
+six py3.12 standing-red lines reproduce; the
+py3.13 set stays green. PM-B10-1 (the /tmp
+capacity failure of the first RED vehicle) is
+recorded with its root cause before the retry —
+the round's post-mortem discipline held.
+
+**Coordinator act on §8's open item:** the dated
+superseding entry for the 2026-11-19 one-act
+upload decision is appended to docs/DECISIONS.md
+in this acceptance commit. The remaining §8 item
+(first production `set-visibility` run at E11's
+Gate 5) is a named production follow-up, not a
+build gap.
+
+**Verdict: ACCEPTED.**
