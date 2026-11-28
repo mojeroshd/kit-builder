@@ -2368,17 +2368,42 @@ def section_u(td):
 
     d = td / "u"
     d.mkdir()
+    # v2.11 Batch 17 migration (B17-3): the video is
+    # a REAL file (verify_caption_binding now probes
+    # its duration for validate_srt's duration bound)
+    # and the alignment is the REAL sealed
+    # narration-alignment/1 artifact, minted by the
+    # real tool and bound in the state record — the
+    # pre-B17-3 self-declared {narration, word_times}
+    # shape is the U-2 forgery and now refuses.
     video = d / "video.mp4"
-    video.write_bytes(b"video-bytes")
+    subprocess.run(
+        ["ffmpeg", "-y", "-v", "error", "-f", "lavfi",
+         "-i", "testsrc=duration=3:size=320x240:rate=30",
+         "-f", "lavfi", "-i",
+         "sine=frequency=440:duration=3",
+         "-c:v", "libx264", "-pix_fmt", "yuv420p",
+         "-c:a", "aac", "-shortest", str(video)],
+        check=True, capture_output=True)
     video_sha = sha(video.read_bytes())
     narration = "Alpha bravo charlie. Delta echo foxtrot."
-    # word_times (ms): two cues, each word 300 ms.
+    # atoms: two cues, each word 300 ms.
     words = narration.split()
-    wt = []
-    t0 = 0
-    for i, w in enumerate(words):
-        wt.append([t0, t0 + 300])
-        t0 += 300
+    atoms = [{"word": w, "start": i * 0.3,
+              "end": i * 0.3 + 0.3}
+             for i, w in enumerate(words)]
+    (d / "narration.txt").write_text(narration)
+    _na_spec = iu.spec_from_file_location(
+        "narration_alignment_b16u",
+        TOOLS / "narration_alignment.py")
+    na = iu.module_from_spec(_na_spec)
+    _na_spec.loader.exec_module(na)
+    align = d / "alignment.json"
+    align.write_text(json.dumps(na.seal(
+        na.build_alignment(
+            narration.encode(),
+            json.dumps({"words": atoms}).encode()))))
+    align_sha = sha(align.read_bytes())
     srt = ("1\n00:00:00,000 --> 00:00:00,900\n"
            "Alpha bravo charlie.\n\n"
            "2\n00:00:00,900 --> 00:00:01,800\n"
@@ -2386,9 +2411,6 @@ def section_u(td):
     srt_path = d / "captions.srt"
     srt_path.write_text(srt)
     srt_sha = sha(srt.encode())
-    align = d / "alignment.json"
-    align.write_text(json.dumps(
-        {"narration": narration, "word_times": wt}))
     package = d / "final-package-record.json"
     package.write_text(json.dumps({
         "qc_status": "QC complete",
@@ -2399,6 +2421,12 @@ def section_u(td):
         "captions": {"file_sha256": srt_sha}}))
     state = {"schema": E.SCHEMA, "episode": "u-fixture",
              "stages": {
+                 "text_lock": {
+                     "artifact": "narration.txt",
+                     "sha256": sha(narration.encode())},
+                 "voice": {"checks": {
+                     "narration_alignment": {
+                         "sha256": align_sha}}},
                  "full_render": {"sha256": video_sha},
                  "final_package": {
                      "artifact":
@@ -2550,6 +2578,7 @@ def section_u(td):
     vargs = _t2.SimpleNamespace(
         state=str(state_path), video=str(video),
         video_id="VID1", captions=str(bad),
+        alignment=str(align),
         upload_record=str(d / "upload-record.json"),
         client="c", token="t", publish_at=None,
         record_out=None)

@@ -42,6 +42,12 @@ CONSTRUCTION_TOLERANCE_MS = 100
 # 2026-11-18, same as cue overlap above).
 CAPTION_MAX_WORDS_PER_SECOND = 6.0
 CAPTION_MIN_CUE_MS = 1200
+# v2.11 Batch 17 (B17-3, U-4): when a cue's end is
+# extended toward its reading floor (see validate_srt),
+# it must still stop this far short of the next cue's
+# spoken start — captions hold over silence, never over
+# the next sentence's first word.
+CAPTION_MIN_GAP_MS = 80
 
 def _timestamp(value):
     match = _TIMESTAMP.fullmatch(value)
@@ -128,10 +134,41 @@ def validate_srt(data, narration, notes=None, *, duration_ms=None,
                     f'from the audio')
             exp_start, exp_end = word_times[first][0], \
                 word_times[last][1]
+            # v2.11 Batch 17 (B17-3, U-4): the end's
+            # construction bound relaxes for a cue whose
+            # spoken span is shorter than its reading
+            # floor. The old pair of bounds was jointly
+            # unsatisfiable there: the end had to sit
+            # within ±100 ms of the spoken end AND the
+            # cue had to run at least max(867 ms
+            # effective, words x 1000/6) — for a span
+            # under ~668 ms ZERO cues could pass. The
+            # end may now extend toward the floor,
+            # clamped CAPTION_MIN_GAP_MS before the next
+            # cue's spoken start (the builder merges
+            # back-to-back short cues and extends the
+            # rest — episode_build.build_cue_spans); the
+            # reading-floor checks below judge the
+            # EXTENDED duration, so a cue that merely
+            # claims the extension without the duration
+            # still fails.
+            _rate_need_ms = len(cue_words) * 1000 \
+                / CAPTION_MAX_WORDS_PER_SECOND
+            _floor_ms = max(CAPTION_MIN_CUE_MS,
+                            _rate_need_ms)
+            end_max = exp_end + CONSTRUCTION_TOLERANCE_MS
+            if last + 1 < len(word_times):
+                end_max = max(end_max, min(
+                    start + _floor_ms,
+                    word_times[last + 1][0]
+                    - CAPTION_MIN_GAP_MS))
+            else:
+                end_max = max(end_max,
+                              start + _floor_ms)
             if start < exp_start - CONSTRUCTION_TOLERANCE_MS \
                     or start > exp_start + CONSTRUCTION_TOLERANCE_MS \
                     or end < exp_end - CONSTRUCTION_TOLERANCE_MS \
-                    or end > exp_end + CONSTRUCTION_TOLERANCE_MS:
+                    or end > end_max:
                 raise ValueError(
                     f'SRT cue {expected}: [{start / 1000:.2f}s, '
                     f'{end / 1000:.2f}s] does not match the '

@@ -23,7 +23,8 @@ can do different things:
   gates only this act. The approval is not a flag: --state must
   name the episode's state record, whose final_package stage must
   verify (the seal re-derives the record's hash), whose sealed
-  full_render hash must equal the video file's, and whose
+  full_render entry must resolve (through the render-record
+  document it binds) to the video file's hash, and whose
   final-package record must state QC explicitly — the approval
   binds the sealed final_package record's hash and the exact file.
   A requested publishAt must also satisfy the daily-slot rule
@@ -54,6 +55,7 @@ import http.client
 import json
 import os
 import re
+import subprocess
 import sys
 import urllib.error
 import urllib.parse
@@ -311,11 +313,96 @@ def _sha256_file(path):
     return digest.hexdigest()
 
 
+def _collect_hash_spellings(doc, spellings):
+    """Every PRESENT value among the (container, key)
+    spellings a record generation uses for one hash.
+    v2.11 Batch 17 (B17-3): the first-non-empty rule
+    used to let two conflicting spellings coexist —
+    the reader took the first and never saw the
+    contradiction. Callers refuse when the collected
+    set holds more than one distinct value."""
+    values = set()
+    for container, key in spellings:
+        section = doc.get(container) \
+            if isinstance(doc, dict) else None
+        if isinstance(section, dict) \
+                and isinstance(section.get(key), str) \
+                and section[key].strip():
+            values.add(section[key])
+    return values
+
+
+DELIVERABLE_SPELLINGS = (("deliverable", "sha256"),
+                         ("uploaded_artifact", "sha256"),
+                         ("video", "file_sha256"))
+
+
+def sealed_deliverable_sha256(state_path, record):
+    """THE deliverable-hash resolver (v2.11 Batch 17,
+    B17-3, U-1; INV-2 — the one indirection every
+    consumer uses): the sealed full_render entry binds
+    its artifact DOCUMENT (the full-render record),
+    never the MP4 — the MP4's hash lives INSIDE that
+    document. (The pre-fix compare hashed the MP4
+    against the entry and so refused every honestly
+    sealed E7/E8/E10-era episode.) Resolves the
+    document, collects its deliverable-hash spellings
+    (conflicts refuse), and returns the one digest.
+    A document carrying no spelling falls back to the
+    entry itself only when the entry already equals
+    the document's own hash chain — i.e. never: with
+    no spelling the resolver refuses (INV-1)."""
+    state_path = Path(state_path)
+    base = state_path.parent
+    entry = record.get("stages", {}).get(
+        "full_render", {})
+    artifact_rel = entry.get("artifact", "")
+    doc_path = base / artifact_rel
+    if not artifact_rel or not doc_path.is_file():
+        raise UploadError(
+            "refusing: the sealed full_render entry "
+            f"names no readable render record "
+            f"({doc_path}) — the deliverable hash "
+            f"cannot be resolved")
+    if _sha256_file(doc_path) != entry.get("sha256"):
+        raise UploadError(
+            "refusing: the full-render record's bytes "
+            "do not hash to the sealed full_render "
+            "entry — the seal does not cover this "
+            "document")
+    try:
+        doc = json.loads(doc_path.read_text(
+            encoding="utf-8"))
+    except ValueError as exc:
+        raise UploadError(
+            f"refusing: the full-render record is not "
+            f"JSON: {exc}") from exc
+    values = _collect_hash_spellings(
+        doc, DELIVERABLE_SPELLINGS)
+    if len(values) > 1:
+        raise UploadError(
+            "refusing: the full-render record carries "
+            f"conflicting deliverable hashes "
+            f"({sorted(values)}) — ambiguous bindings "
+            f"refuse, never resolve to the first")
+    if not values:
+        raise UploadError(
+            "refusing: the full-render record carries "
+            "no deliverable file hash (deliverable."
+            "sha256, uploaded_artifact.sha256 or "
+            "video.file_sha256) — the deliverable "
+            "cannot be bound")
+    return values.pop()
+
+
 def verify_state_record(state_path, video_path):
     """Bind the upload to the episode's sealed state record.
 
     The final_package stage must verify rule-clean; the video
-    file's SHA-256 must equal the sealed full_render entry; the
+    file's SHA-256 must equal the deliverable hash the sealed
+    full_render entry resolves to (sealed_deliverable_sha256 —
+    the entry binds the render-record document, whose
+    deliverable hash names the MP4); the
     final-package record must state QC explicitly — BOTH a
     qc_status string AND a content-validated gemini_qc_video_pass
     accounting block (R4-D) — and bind its recorded deliverable
@@ -335,13 +422,14 @@ def verify_state_record(state_path, video_path):
             f"refusing: the episode state record does not verify: {exc}"
         ) from exc
     stages = record.get("stages", {})
-    full_render = stages.get("full_render", {})
     digest = _sha256_file(video_path)
-    if digest != full_render.get("sha256"):
+    sealed_digest = sealed_deliverable_sha256(
+        state_path, record)
+    if digest != sealed_digest:
         raise UploadError(
             "refusing: the video file's SHA-256 does not match the "
-            "state record's sealed full_render entry — the upload must "
-            "be the exact sealed render")
+            "deliverable hash the sealed full_render entry resolves "
+            "to — the upload must be the exact sealed render")
     base = state_path.parent
     artifact_rel = stages.get("final_package", {}).get("artifact", "")
     artifact_path = base / artifact_rel
@@ -417,18 +505,21 @@ def verify_state_record(state_path, video_path):
     # Deliverable binding: the QC evidence must be about THIS file.
     # Record generations name the delivered file's hash differently —
     # deliverable.sha256 (E1/E6), uploaded_artifact.sha256 (E3–E5),
-    # video.file_sha256 (E7/E8) — so accept whichever field the
-    # record's generation uses, and require it to equal `digest`:
-    # the hash of the file being uploaded, already established above
-    # as equal to the sealed full_render entry.
-    deliverable_hash = None
-    for container, key in (("deliverable", "sha256"),
-                           ("uploaded_artifact", "sha256"),
-                           ("video", "file_sha256")):
-        section = package.get(container)
-        if isinstance(section, dict) and section.get(key):
-            deliverable_hash = section[key]
-            break
+    # video.file_sha256 (E7/E8). v2.11 Batch 17 (B17-3): ALL present
+    # spellings are collected — two conflicting spellings refuse
+    # (the first-non-empty rule hid the contradiction); the one
+    # value must equal `digest`, the hash of the file being
+    # uploaded, already established above as the sealed
+    # deliverable.
+    _values = _collect_hash_spellings(
+        package, DELIVERABLE_SPELLINGS)
+    if len(_values) > 1:
+        raise UploadError(
+            "refusing: the final-package record carries "
+            f"conflicting deliverable hashes "
+            f"({sorted(_values)}) — ambiguous bindings "
+            f"refuse, never resolve to the first")
+    deliverable_hash = _values.pop() if _values else None
     if deliverable_hash is None:
         raise UploadError(
             "refusing: the final-package record carries no deliverable "
@@ -909,7 +1000,15 @@ def build_caption_multipart(video_id, srt_bytes, language="en", name="English", 
 
 
 def insert_captions(token, video_id, srt_path, http=http_request, **kwargs):
-    boundary, body = build_caption_multipart(video_id, Path(srt_path).read_bytes(), **kwargs)
+    # v2.11 Batch 17 (B17-3, caption TOCTOU): the caller
+    # passes the BYTES verify_caption_binding checked
+    # and captured (bytes/bytearray) — the path form
+    # remains for standalone use, but the publish path
+    # never re-reads the file after its check.
+    srt_bytes = bytes(srt_path) if isinstance(
+        srt_path, (bytes, bytearray)) \
+        else Path(srt_path).read_bytes()
+    boundary, body = build_caption_multipart(video_id, srt_bytes, **kwargs)
     status, _, data = http("POST", UPLOAD_BASE + "/captions?part=snippet&uploadType=multipart", {
         "Authorization": f"Bearer {token}",
         "Content-Type": f"multipart/related; boundary={boundary}",
@@ -957,7 +1056,12 @@ def verify_captions(token, video_id, srt_path, http=None):
     if status != 200:
         raise UploadError(f"caption read-back download failed: HTTP {status}")
     served = _srt_cues(data)
-    local = _srt_cues(Path(srt_path).read_bytes())
+    # The comparison runs against the CHECKED bytes
+    # when the caller passes them (B17-3, TOCTOU) —
+    # never a path re-read after verification.
+    local = _srt_cues(bytes(srt_path)) if isinstance(
+        srt_path, (bytes, bytearray)) \
+        else _srt_cues(Path(srt_path).read_bytes())
     if served != local:
         first = next((i for i, pair in enumerate(zip(served, local))
                       if pair[0] != pair[1]), min(len(served), len(local)))
@@ -1068,7 +1172,11 @@ def _bound_caption_sha(package):
     binds, under any of the spellings the record
     generations use (E1: captions.file_sha256; E3/E4:
     upload.captions.sha256). None when the record binds
-    no caption hash at all."""
+    no caption hash at all. v2.11 Batch 17 (B17-3):
+    ALL present spellings are collected — conflicting
+    spellings refuse (the first-match rule hid the
+    contradiction)."""
+    values = set()
     for keys in (("captions", "file_sha256"),
                  ("captions", "sha256"),
                  ("upload", "captions", "sha256"),
@@ -1079,44 +1187,147 @@ def _bound_caption_sha(package):
             node = node.get(k) if isinstance(node, dict) \
                 else None
         if isinstance(node, str) and node.strip():
-            return node
-    return None
+            values.add(node)
+    if len(values) > 1:
+        raise UploadError(
+            "refusing: the final-package record carries "
+            f"conflicting caption hashes "
+            f"({sorted(values)}) — ambiguous bindings "
+            f"refuse, never resolve to the first")
+    return values.pop() if values else None
 
 
-def _load_alignment(path):
-    """The sealed narration alignment: {"narration": str,
-    "word_times": [[start_ms, end_ms], ...]} — one pair
-    per narration word, the voice stage's timing record
-    validate_srt checks cue spans against."""
+def _load_alignment(path, state_path=None):
+    """The SEALED narration alignment (v2.11 Batch 17,
+    B17-3, U-2): the file must BE the narration-
+    alignment/1 artifact the sealed voice entry binds
+    (stages.voice.checks.narration_alignment.sha256) —
+    a self-consistent but unsealed {narration,
+    word_times} file used to pass verify_caption_
+    binding outright (the forged-alignment shape).
+    The narration text comes from the sealed
+    text_lock artifact, never from the alignment
+    file's own declaration; the artifact's
+    narration_sha256 must chain to that artifact's
+    bytes; word_times derive per word from the
+    artifact's tokens (each word takes its token's
+    onset/end; an unmatched token's words collapse
+    to the previous word's end — they were not
+    heard, so they own no span). Returns (narration,
+    word_times, file_sha256). Without a state record
+    (state_path=None) the legacy self-declared shape
+    is read for offline inspection only — the
+    publish paths always pass the state."""
+    path = Path(path)
     try:
-        doc = json.loads(Path(path).read_text(
-            encoding="utf-8"))
+        raw = path.read_bytes()
+        doc = json.loads(raw.decode("utf-8"))
     except (OSError, ValueError) as exc:
         raise UploadError(
             f"refusing: the narration alignment cannot "
             f"be read: {exc}") from exc
-    narration = doc.get("narration") \
-        if isinstance(doc, dict) else None
-    word_times = doc.get("word_times") \
-        if isinstance(doc, dict) else None
-    if not (isinstance(narration, str)
-            and narration.strip()):
+    file_sha = hashlib.sha256(raw).hexdigest()
+    if state_path is None:
+        narration = doc.get("narration") \
+            if isinstance(doc, dict) else None
+        word_times = doc.get("word_times") \
+            if isinstance(doc, dict) else None
+        if not (isinstance(narration, str)
+                and narration.strip()):
+            raise UploadError(
+                "refusing: the narration alignment "
+                "carries no narration text")
+        if not (isinstance(word_times, list)
+                and word_times
+                and all(isinstance(p, (list, tuple))
+                        and len(p) == 2
+                        and all(isinstance(v, (int, float))
+                                for v in p)
+                        for p in word_times)):
+            raise UploadError(
+                "refusing: the narration alignment's "
+                "word_times must be a non-empty list "
+                "of [start_ms, end_ms] pairs")
+        return narration, [(int(p[0]), int(p[1]))
+                           for p in word_times], file_sha
+    sys.path.insert(0, str(Path(__file__).resolve()
+                           .parent))
+    import episode_state as state_mod
+    state_path = Path(state_path)
+    record = state_mod.load(state_path)
+    stages = record.get("stages", {})
+    binding = (stages.get("voice", {}).get("checks")
+               or {}).get("narration_alignment")
+    if not (isinstance(binding, dict)
+            and isinstance(binding.get("sha256"), str)
+            and binding["sha256"]):
         raise UploadError(
-            "refusing: the narration alignment carries "
-            "no narration text")
-    if not (isinstance(word_times, list)
-            and word_times
-            and all(isinstance(p, (list, tuple))
-                    and len(p) == 2
-                    and all(isinstance(v, (int, float))
-                            for v in p)
-                    for p in word_times)):
+            "refusing: the sealed voice entry binds no "
+            "narration alignment (checks.narration_"
+            "alignment) — captions cannot be verified "
+            "against an alignment the seal does not "
+            "stand behind (B17-3, U-2)")
+    if file_sha != binding["sha256"]:
         raise UploadError(
-            "refusing: the narration alignment's "
-            "word_times must be a non-empty list of "
-            "[start_ms, end_ms] pairs")
-    return narration, [(int(p[0]), int(p[1]))
-                       for p in word_times]
+            "refusing: the alignment file's SHA-256 "
+            "does not equal the hash the sealed voice "
+            "entry binds — the alignment being checked "
+            "against is not the sealed one (U-2)")
+    if not isinstance(doc, dict) \
+            or doc.get("schema") != "narration-alignment/1":
+        raise UploadError(
+            "refusing: the alignment artifact is not a "
+            "narration-alignment/1 document")
+    base = state_path.parent
+    tl_rel = stages.get("text_lock", {}).get(
+        "artifact", "")
+    tl_path = base / tl_rel
+    if not tl_rel or not tl_path.is_file():
+        raise UploadError(
+            "refusing: the sealed text_lock entry "
+            "names no readable narration artifact")
+    narration_bytes = tl_path.read_bytes()
+    if doc.get("narration_sha256") != hashlib.sha256(
+            narration_bytes).hexdigest():
+        raise UploadError(
+            "refusing: the alignment's narration_"
+            "sha256 does not chain to the sealed "
+            "text_lock narration's bytes (U-2)")
+    narration = narration_bytes.decode("utf-8")
+    tokens = doc.get("tokens")
+    if not isinstance(tokens, list) or not tokens:
+        raise UploadError(
+            "refusing: the alignment artifact carries "
+            "no tokens")
+    word_times = []
+    prev_end = None
+    for tok in tokens:
+        words = tok.get("words") \
+            if isinstance(tok, dict) else None
+        if not isinstance(words, list):
+            raise UploadError(
+                "refusing: an alignment token carries "
+                "no word list")
+        onset, end = tok.get("onset"), tok.get("end")
+        for _w in words:
+            if isinstance(onset, (int, float)) \
+                    and isinstance(end, (int, float)):
+                pair = (int(round(onset * 1000)),
+                        int(round(end * 1000)))
+                word_times.append(pair)
+                prev_end = pair[1]
+            else:
+                anchor = prev_end if prev_end \
+                    is not None else 0
+                word_times.append((anchor, anchor))
+    if len(word_times) != len(narration.split()):
+        raise UploadError(
+            f"refusing: the sealed alignment carries "
+            f"{len(word_times)} word times for "
+            f"{len(narration.split())} narration words "
+            f"— the timing record does not describe "
+            f"the sealed narration")
+    return narration, word_times, file_sha
 
 
 def _validate_srt():
@@ -1139,20 +1350,45 @@ def _validate_srt():
     return mod.validate_srt
 
 
+def _video_duration_ms(video_path):
+    """The video's duration in ms, ffprobe-measured —
+    validate_srt's duration bound is only real when a
+    duration is actually passed (U-2: it never was)."""
+    r = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries",
+         "format=duration", "-of", "json",
+         str(video_path)], capture_output=True,
+        text=True)
+    try:
+        seconds = float(json.loads(r.stdout)[
+            "format"]["duration"])
+    except (ValueError, KeyError, TypeError) as exc:
+        raise UploadError(
+            f"refusing: the video's duration cannot "
+            f"be probed for caption validation: {exc}"
+        ) from exc
+    return int(round(seconds * 1000))
+
+
 def verify_caption_binding(state_path, video_path,
                            captions_path, alignment_path):
-    """Class U (v2.11 Batch 16): captions may ride an
-    upload ONLY when (1) the episode's sealed
-    final_package record verifies against this video
-    (verify_state_record), (2) the caption file's
-    SHA-256 equals the hash bound in that sealed
-    record, and (3) the SRT passes validate_srt at the
-    ratified ±100 ms construction bound against the
-    sealed narration alignment (word_times). Before
-    this, cmd_upload attached ANY --captions file: no
-    validation, no hash binding — verify_captions only
-    compared YouTube's served track against the same
-    local file (storage integrity, not correctness)."""
+    """Class U (v2.11 Batch 16) + Batch 17 (B17-3):
+    captions may ride an upload ONLY when (1) the
+    episode's sealed final_package record verifies
+    against this video (verify_state_record, through
+    the shared deliverable-hash resolver), (2) the
+    caption file's SHA-256 equals the hash bound in
+    that sealed record, and (3) the SRT passes
+    validate_srt at the ratified ±100 ms construction
+    bound against the SEALED narration alignment —
+    the artifact the voice entry binds, its narration
+    chained to text_lock — with the video's real
+    duration bound applied. The caption BYTES are
+    captured here, once, and returned: the upload
+    inserts and read-back-verifies exactly these
+    bytes (caption TOCTOU: a file swapped after this
+    check used to reach YouTube under an honest
+    record hash)."""
     report = verify_state_record(state_path, video_path)
     package = _final_package_doc(state_path)
     bound = _bound_caption_sha(package)
@@ -1163,19 +1399,22 @@ def verify_caption_binding(state_path, video_path,
             "/ upload.captions.sha256) — captions that "
             "the seal does not bind cannot be uploaded "
             "as the episode's captions")
-    cap_sha = _sha256_file(captions_path)
+    srt_bytes = Path(captions_path).read_bytes()
+    cap_sha = hashlib.sha256(srt_bytes).hexdigest()
     if cap_sha != bound:
         raise UploadError(
             "refusing: the caption file's SHA-256 does "
             "not match the hash bound in the sealed "
             "final_package record — the captions being "
             "uploaded are not the sealed captions")
-    narration, word_times = _load_alignment(alignment_path)
+    narration, word_times, alignment_sha = \
+        _load_alignment(alignment_path, state_path)
     validate_srt = _validate_srt()
     notes = []
     try:
-        validate_srt(Path(captions_path).read_bytes(),
-                     narration, notes,
+        validate_srt(srt_bytes, narration, notes,
+                     duration_ms=_video_duration_ms(
+                         video_path),
                      word_times=word_times)
     except ValueError as exc:
         raise UploadError(
@@ -1183,7 +1422,8 @@ def verify_caption_binding(state_path, video_path,
             f"against the sealed narration alignment: "
             f"{exc}") from exc
     return {"captions_sha256": cap_sha,
-            "alignment_sha256": _sha256_file(alignment_path),
+            "alignment_sha256": alignment_sha,
+            "srt_bytes": srt_bytes,
             "final_package_sha256":
                 report["final_package_sha256"]}
 
@@ -1232,10 +1472,16 @@ def cmd_upload(args):
           "the video stays private until a Gate-5 set-visibility "
           "change or a Studio action by the owner.")
     if args.captions:
-        insert_captions(token, video_id, args.captions)
-        cues = verify_captions(token, video_id, args.captions)
+        # B17-3 (caption TOCTOU): insert and read back
+        # EXACTLY the bytes verify_caption_binding
+        # checked and captured above — the file is
+        # never re-read after its check.
+        insert_captions(token, video_id,
+                        caption_binding["srt_bytes"])
+        cues = verify_captions(token, video_id,
+                               caption_binding["srt_bytes"])
         print(f"captions attached (en) and verified by read-back "
-              f"({cues} cues match the local SRT).")
+              f"({cues} cues match the checked caption bytes).")
     if args.thumbnail:
         set_thumbnail(token, video_id, args.thumbnail)
         print("thumbnail attached.")
@@ -1277,54 +1523,89 @@ def cmd_set_visibility(args):
     Approval is not a flag: --state names the episode's state record
     and verify_state_record re-derives the approval from the seal
     (final_package stage rule-clean; the video file's SHA-256 equal
-    to the sealed full_render entry; QC stated explicitly). Every
-    verification — channel binding, the state record, and for a
-    scheduled change the daily-slot rule — completes BEFORE the
-    single videos.update call (update_video_status)."""
+    to the deliverable hash the sealed full_render entry resolves
+    to; QC stated explicitly). ORDER (v2.11 Batch 17, B17-3): the
+    seal, the upload record's identity (its video_id must be
+    --video-id and its video hash the sealed deliverable) and —
+    whenever captions are bound — the full caption binding all
+    verify BEFORE any token or channel call; the caption read-back
+    against the serving track runs before the single
+    videos.update call (update_video_status)."""
+    report = verify_state_record(args.state, args.video)
+    print(f"approval verified: the sealed final_package record "
+          f"(sha256 {report['final_package_sha256']}) binds this "
+          f"file (SHA-256 matches the sealed deliverable)")
+    try:
+        up_rec = json.loads(Path(
+            args.upload_record).read_text(
+                encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise UploadError(
+            f"refusing: the upload record cannot be "
+            f"read: {exc}") from exc
+    if up_rec.get("video_id") != args.video_id:
+        raise UploadError(
+            "refusing: the upload record's video_id "
+            f"({up_rec.get('video_id')!r}) is not the "
+            f"--video-id being published "
+            f"({args.video_id!r}) — the record belongs "
+            f"to a different upload (B17-3)")
+    if up_rec.get("video_sha256") != report["video_sha256"]:
+        raise UploadError(
+            "refusing: the upload record's video hash "
+            "does not equal the sealed deliverable "
+            "hash — the record does not describe this "
+            "file (B17-3)")
+    bound = _bound_caption_sha(
+        _final_package_doc(args.state))
+    captions_bound = bound is not None \
+        or up_rec.get("captions_sha256") is not None
+    caption_binding = None
+    if captions_bound:
+        # Class U + B17-3: caption verification is
+        # UNCONDITIONAL once captions are bound —
+        # omitting --captions used to skip it entirely
+        # while the video carried captions nobody
+        # re-checked. The full binding re-runs (hash
+        # vs the sealed record, validate_srt against
+        # the sealed alignment), the checked hash must
+        # also equal the upload record's, and the
+        # serving track is read back below.
+        if not getattr(args, "captions", None) \
+                or not getattr(args, "alignment", None):
+            raise UploadError(
+                "refusing: captions are bound for this "
+                "episode (the sealed final_package "
+                "record and/or the upload record carry "
+                "a caption hash) — set-visibility "
+                "requires --captions and --alignment "
+                "so they are re-verified before any "
+                "visibility change (B17-3)")
+        caption_binding = verify_caption_binding(
+            args.state, args.video, args.captions,
+            args.alignment)
+        if up_rec.get("captions_sha256") is not None \
+                and up_rec["captions_sha256"] != \
+                caption_binding["captions_sha256"]:
+            raise UploadError(
+                "refusing: the checked captions' "
+                "SHA-256 does not match the upload "
+                "record's captions_sha256 — the "
+                "captions on the video are not the "
+                "ones being verified")
+        print("captions re-verified against the "
+              "sealed record and the sealed alignment "
+              "(validate_srt, ±100 ms bound).")
     client = load_client(args.client)
     token = access_token(client, args.token)
     verify_channel(token)
     print(f"channel verified: Time And Ledger ({EXPECTED_CHANNEL_ID})")
-    report = verify_state_record(args.state, args.video)
-    print(f"approval verified: the sealed final_package record "
-          f"(sha256 {report['final_package_sha256']}) binds this "
-          f"file (SHA-256 matches the sealed full_render entry)")
-    if getattr(args, "captions", None):
-        # Class U: a visibility change re-verifies the
-        # captions — the file's hash must equal BOTH
-        # the upload record's captions_sha256 and the
-        # hash bound in the sealed final_package record
-        # (re-derived here, not trusted from the record).
-        if not getattr(args, "upload_record", None):
-            raise UploadError(
-                "refusing: --captions at set-visibility "
-                "requires --upload-record (the upload "
-                "record carrying captions_sha256)")
-        try:
-            up_rec = json.loads(Path(
-                args.upload_record).read_text(
-                    encoding="utf-8"))
-        except (OSError, ValueError) as exc:
-            raise UploadError(
-                f"refusing: the upload record cannot be "
-                f"read: {exc}") from exc
-        cap_sha = _sha256_file(args.captions)
-        if up_rec.get("captions_sha256") != cap_sha:
-            raise UploadError(
-                "refusing: the caption file's SHA-256 "
-                "does not match the upload record's "
-                "captions_sha256 — the captions on the "
-                "video are not the ones being verified")
-        bound = _bound_caption_sha(
-            _final_package_doc(args.state))
-        if bound is None or bound != cap_sha:
-            raise UploadError(
-                "refusing: the caption file's SHA-256 "
-                "does not match the hash bound in the "
-                "sealed final_package record")
-        print("captions re-verified: hash matches the "
-              "upload record and the sealed "
-              "final_package record.")
+    if caption_binding is not None:
+        cues = verify_captions(
+            token, args.video_id,
+            caption_binding["srt_bytes"])
+        print(f"caption read-back verified ({cues} "
+              f"cues serving match the checked bytes).")
     print(f"voice repair generations on record: "
           f"{report['repair_requests']} (visibility, item J)")
     if args.publish_at:
@@ -1402,7 +1683,8 @@ def main(argv=None):
                                     "--captions: captions upload only as the sealed "
                                     "final_package record binds them (Batch 16, Class U)")
     p.add_argument("--alignment", help="the sealed narration alignment JSON "
-                                       "({narration, word_times}) — required with --captions")
+                                       "(narration-alignment/1, hash-bound by the sealed voice "
+                                       "entry) — required with --captions")
     p.add_argument("--thumbnail")
     p.add_argument("--title", type=int)
     p.add_argument("--category-id", default=DEFAULT_CATEGORY_ID)
@@ -1418,10 +1700,14 @@ def main(argv=None):
     p.add_argument("--video-id", required=True, help="the uploaded video's YouTube id")
     p.add_argument("--video", required=True, help="the uploaded file; its SHA-256 must equal the "
                                                   "state record's sealed full_render entry")
-    p.add_argument("--captions", help="the captions file attached at upload; with "
-                                      "--upload-record its hash is re-verified against the "
-                                      "upload record and the sealed record (Batch 16, Class U)")
-    p.add_argument("--upload-record", help="the youtube_upload_record JSON written at upload")
+    p.add_argument("--captions", help="the captions file attached at upload; REQUIRED whenever "
+                                      "captions are bound (sealed record or upload record) — "
+                                      "re-verified in full before any visibility change (B17-3)")
+    p.add_argument("--alignment", help="the sealed narration alignment JSON "
+                                       "(narration-alignment/1) — required with --captions")
+    p.add_argument("--upload-record", required=True,
+                   help="the youtube_upload_record JSON written at upload — always required: "
+                        "its video_id and video hash must match this publication (B17-3)")
     p.add_argument("--state", required=True, help="the episode's episode-state.json — the Gate-5 "
                                                   "approval record; its final_package stage must "
                                                   "verify against the seal")

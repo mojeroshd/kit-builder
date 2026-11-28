@@ -1092,21 +1092,73 @@ result if it lands after Segment C opens.]
   the fixture passes (recorded under B17-7).
 
 ### B17-3 Publish path
-- [ ] verify_state_record uses the shared deliverable-hash resolver
+- [x] verify_state_record uses the shared deliverable-hash resolver
       (INV-2) — render-record document, never the MP4 (U-1).
-- [ ] Alignment bound by hash to the sealed voice entry; narration to
+- [x] Alignment bound by hash to the sealed voice entry; narration to
       text_lock; validate_srt receives duration_ms (U-2).
-- [ ] set-visibility: upload-record + video_id + video_sha256 checks
+- [x] set-visibility: upload-record + video_id + video_sha256 checks
       UNCONDITIONAL; caption binding read from the sealed final_package
       (no caller flag); track ID + language verified against the upload
       record locally. NO raw byte-hash serving compare; canonicalized
       cue assertion runs as a post-publish check (reported, unsealed).
-- [ ] Short cues derived from the alignment where provided; floor
+- [x] Short cues derived from the alignment where provided; floor
       extension clamps at next_start − min_gap (U-4 + rapid-cue
       collision).
-- [ ] Fixtures: E10's real sealed state (honest PASS); forged U-2
+- [x] Fixtures: E10's real sealed state (honest PASS); forged U-2
       alignment; back-to-back short cues.
 - Exit: honest E10 state verifies; forgeries refuse.
+  BUILD RESULTS (2026-11-28): suite section B17C-3 (16/16).
+  sealed_deliverable_sha256 is the one resolver (INV-2):
+  the entry's document is hash-chained to the entry, its
+  deliverable spellings are COLLECTED (deliverable /
+  uploaded_artifact / video.file_sha256 — in the render
+  record and in the final-package record alike), conflicts
+  refuse, absence refuses. Against E10's REAL sealed record
+  the resolver returns 196be1e0… — the published file —
+  where the pre-fix compare refused every honest episode
+  of that generation (B17C-3.1; verify_state_record's full
+  run over E10 stops earlier at the stage-rules register
+  boundary recorded in Segment A — a grandfathering
+  matter, not U-1). _load_alignment now takes the state:
+  the file must be the narration-alignment/1 artifact the
+  sealed voice entry binds, its narration_sha256 chained
+  to the text_lock artifact's bytes, the narration text
+  read from that artifact, word_times derived per word
+  from the artifact's tokens (unmatched words collapse
+  to the previous word's end); validate_srt receives the
+  video's ffprobe duration. Caption TOCTOU closed:
+  verify_caption_binding captures the SRT BYTES once and
+  returns them; cmd_upload inserts and read-back-verifies
+  exactly those bytes; insert_captions/verify_captions
+  accept bytes (path form kept for standalone use).
+  set-visibility ordering: seal → upload-record identity
+  (video_id == --video-id, video_sha256 == the sealed
+  deliverable; --upload-record now argparse-required) →
+  unconditional caption re-verification when bound
+  (sealed record OR upload record) → token/channel →
+  caption read-back → slot check → the single update.
+  DEVIATIONS from the checklist line, recorded: (i) the
+  upload record of this generation carries NO caption
+  track id, so track selection stays language/kind-based
+  in verify_captions (the record-side identity checks
+  that DO exist — video_id, video hash, caption hash —
+  are all enforced); (ii) the canonicalised cue assertion
+  (verify_captions compares cue TEXTS, never raw bytes —
+  as designed) runs BEFORE the update as a refusal, not
+  as a post-publish report: stricter than the design
+  line, in the direction of the owner's check-then-show
+  rule. U-4 landed on both sides of the one contract:
+  publication_step.validate_srt relaxes the END
+  construction bound toward the reading floor (clamped
+  CAPTION_MIN_GAP_MS = 80 before the next spoken start;
+  the start bound stays ±100 ms; the floor checks judge
+  the extended duration), and episode_build.
+  build_cue_spans merges back-to-back short spans
+  (merged_ids recorded; word stream preserved) and
+  extends the rest toward the floor — B17C-3.8/3.8b/3.8c
+  pin the 500 ms span, the start bound and the
+  builder↔validator end-to-end. batch16 section_u
+  migrated per pre-declaration (11).
 
 ### B17-4 Spec schema
 - [ ] Safety/compliance constants LEAVE the spec (photosensitivity,
