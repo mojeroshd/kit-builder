@@ -454,3 +454,7 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L448 (library-checks): A face-coverage gate's composite cross-check reported 'face on the still matches no registered asset' for a face that was registered and correctly derived, twice on the same shot.
 - L449 (library-checks): A coverage gate read ~14-18% for an occluder a human viewer saw covering half a face, nearly passing a 15% limit; after the rebuild, the question remained whether the new denominator was exact or merely better.
 - L450 (library-checks): The rebuilt face gate refused or could not certify 30 shots across the four shipped packets that the old gate had passed, including one episode's item-9 adjudication shot.
+- L451 (library-checks): A highlight band that is plainly visible in the render fails its visibility gate, and the prescribed fix (raise the band's opacity) treats a checker geometry error as a paint defect.
+- L452 (library-checks): A fail-closed placement that never fails: every planted unplaceable configuration builds, and the must-refuse fixture cannot be satisfied by any data the hunt can find.
+- L453 (library-checks): A chart that is legal at 1080p overlaps at 540p (or refuses at 540p while placing at 1080p), with no data change — the defect appears only when both resolutions are exercised.
+- L454 (library-checks): A fail-closed net refuses output that its own placement pass constructed as legal, on a gap that measures exactly at the clearance convention.
