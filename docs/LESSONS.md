@@ -470,3 +470,6 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L464 (library-checks): A cue and its ASR atoms corrupted together (both omitting the same words) passed the sealed-alignment cross-validation that existed to catch exactly that corruption.
 - L465 (library-checks): Deleting the boundary exemption per adjudication turned the genuine E10 corpus red with 14 boundary charges, none of them a real omission.
 - L466 (library-checks): The new per-shot coverage check charged genuine E10 shots for boundary words their neighbours displayed, and missed charging the shot that actually displayed a point-stamped first word.
+- L467 (toolchain/library (CSV emission, K1)): A spelling scan cannot guard a value: enforce at the one construction and assert on output bytes
+- L468 (scenes/cues (Class J promotion)): A missing alignment is INCOMPLETE, never a guessed span: the cue fallback class is deleted, not patched
+- L469 (toolchain/library (chart sweep, K2b)): An uncommitted suite is not evidence, and a skip is a governed record or it blocks
