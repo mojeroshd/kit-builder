@@ -1117,7 +1117,12 @@ def main() -> int:
                  "validate_shotlist.py", "word_sync_audit.py",
                  "build_stills_pack.py", "measure_text_block.py",
                  "asset_mix.py", "narration_assembly.py",
-                 "face_overlap.py"):
+                 "face_overlap.py",
+                 # Batch 16 (H9): the spec loader joins the
+                 # receipt — the seal compares it ONLY when
+                 # the receipt carries it, so pre-H9
+                 # receipts are not blocked for lacking it.
+                 "deliverable_spec.py"):
         p = HERE / name
         receipt_tools[name] = (sha256_bytes(p.read_bytes())
                                if p.is_file() else None)
@@ -1139,6 +1144,7 @@ def main() -> int:
     except (OSError, subprocess.SubprocessError):
         git_commit, git_dirty = None, None
     limits_p = HERE.parent / "src" / "limits.json"
+    spec_p = HERE.parent / "src" / "deliverable-spec.json"
     receipt = {
         "run_id": hashlib.sha256(
             (record_created := datetime.now(timezone.utc).isoformat())
@@ -1146,6 +1152,13 @@ def main() -> int:
         "tools": receipt_tools,
         "config_sha256": (sha256_bytes(limits_p.read_bytes())
                           if limits_p.is_file() else None),
+        # Batch 16 (H9): the deliverable spec's hash joins
+        # the receipt — the same binding the chunk
+        # evidence carries at join, so every gate in the
+        # chain names ONE spec. The seal compares it only
+        # when present (pre-H9 receipts carry no field).
+        "spec_sha256": (sha256_bytes(spec_p.read_bytes())
+                        if spec_p.is_file() else None),
         "git": {"commit": git_commit, "dirty": git_dirty},
         "exit_status": "complete",
     }

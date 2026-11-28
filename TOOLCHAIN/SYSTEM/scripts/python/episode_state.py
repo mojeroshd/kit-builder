@@ -644,7 +644,22 @@ def _backfill_errors(stage, entry, record_path=None):
     on the seal date). Grandfathered entries are untouched.
     """
     if not _is_governed(entry):
-        return []
+        # Batch 16 (Class S, verify-d D3): _is_governed
+        # grandfathers a DATE-ONLY first seal exactly at
+        # the cutoff because E7/E8's honest seals carry
+        # that shape — but the same shape with a declared
+        # date years earlier is a backfill the cutoff-day
+        # grandfathering was never meant to cover. The
+        # comparison costs the honest entries nothing
+        # (their declared dates match their seals), so it
+        # runs for the date-only at-cutoff shape too. (The
+        # governance flag itself is NOT flipped: E7/E8's
+        # entries must not re-open.)
+        moment0, is_ts0 = _first_seal(entry)
+        cutoff = _parse_date(GOVERNANCE_CUTOFF)
+        if not (moment0 is not None and not is_ts0
+                and moment0.date() == cutoff):
+            return []
     moment, _ts = _first_seal(entry)
     declared = _parse_date(entry.get('date'))
     if moment is None or declared is None:
@@ -1692,16 +1707,64 @@ def _version_tuple(value):
     return tuple(nums)
 
 
+# The v2.2 writer's characteristic shape (measured on
+# E9's genuine bound record, preflight-record-fix1.json):
+# the full key inventory its writer always emits and its
+# exact six-layer set. A pre-receipt claim must carry the
+# era's whole shape, not just its stamp.
+_V22_CHARACTERISTIC_KEYS = frozenset({
+    'adjudications_sha256', 'asr_words_sha256', 'asset_mix',
+    'created', 'cues_sha256', 'fps', 'layers',
+    'manifest_sha256', 'pack_dir', 'pack_sha256',
+    'pool_sha256', 'probes', 'record_sha256',
+    'shotlist_sha256', 'stills', 'stills_dir', 'tool',
+    'version', 'window_gates'})
+_V22_LAYERS = frozenset({
+    'geometry', 'layout', 'stills_pack', 'validator',
+    'window_gates', 'word_sync'})
+
+
 def _pre_receipt_evidenced(record):
     """Positive evidence a record was written BEFORE the
-    receipt era: a writer version stamp below 2.7 (E9's
-    v2.2 records carry exactly that). Absence of evidence
-    is not evidence — the current writer stamps no version
-    and always emits receipt-era content, so an era-less
-    record on a governed entry proves nothing."""
-    vt = _version_tuple(record.get('version')) \
-        if isinstance(record, dict) else None
-    return vt is not None and vt < (2, 7)
+    receipt era. Absence of evidence is not evidence —
+    the current writer stamps no version and always
+    emits receipt-era content, so an era-less record on
+    a governed entry proves nothing.
+
+    Batch 16 (Class S, verify-a A2 + Hark re-attack):
+    a bare version stamp below 2.7 is a CLAIM the record
+    makes about itself, and a 7-key record carrying
+    stamp "2.2" (or Hark's "2.6") with its content
+    stripped sailed through both era floors on it. A
+    stamp is evidence only when the record carries the
+    pre-receipt writer's full characteristic shape:
+    its complete key inventory, its exact layer set,
+    its tool name, and NO receipt-era content (the era
+    tests are contradictory otherwise). This is also
+    Hark's cross-check in its workable form: on a
+    governed entry, a pre-2.7 writer claim must be
+    proven by the era's complete shape — E9's genuine
+    v2.2 record carries it and stays evidenced; a
+    self-written stamp alone never is. (A record
+    forged to the FULL shape, self-hash recomputed, is
+    the named unkeyed-hash residual, §8 of the batch
+    ledger.)"""
+    if not isinstance(record, dict):
+        return False
+    vt = _version_tuple(record.get('version'))
+    if vt is None or vt >= (2, 7):
+        return False
+    if _is_receipt_era(record):
+        return False
+    if record.get('tool') != 'still_preflight.py':
+        return False
+    if not _V22_CHARACTERISTIC_KEYS <= set(record):
+        return False
+    layers = record.get('layers')
+    if not isinstance(layers, dict) \
+            or set(layers) != _V22_LAYERS:
+        return False
+    return True
 
 
 def _find_packet_file_by_hash(base, want_sha):
@@ -2407,6 +2470,38 @@ def _d6_trust_errors(entry, base, preflight,
                             'changed since the preflight ran — '
                             'the receipt is stale; re-run the '
                             'preflight (v2.7 trust model, H3/H4)'))
+        # Batch 16 (H9): the receipt now also binds the
+        # DELIVERABLE SPEC (its hash and the spec loader's
+        # own hash), the same value the chunk evidence
+        # binds at join — one spec across every gate.
+        # Present-only comparison: receipts written before
+        # this binding existed carry neither field and are
+        # not blocked for lacking them (the flat
+        # receipt_tools loop above is deliberately NOT
+        # extended — it would block every old receipt).
+        spec_p = src_dir / 'deliverable-spec.json'
+        if receipt.get('spec_sha256') is not None \
+                and receipt.get('spec_sha256') != (
+                    _digest(spec_p.read_bytes())
+                    if spec_p.is_file() else None):
+            blocked.append(('stale_spec', P + ' is BLOCKED: '
+                            'the deliverable spec changed '
+                            'since the preflight ran — the '
+                            'receipt is stale; re-run the '
+                            'preflight (v2.11 Batch 16, H9)'))
+        if 'deliverable_spec.py' in recorded_tools:
+            ds_p = tools_dir / 'deliverable_spec.py'
+            ds_now = (_digest(ds_p.read_bytes())
+                      if ds_p.is_file() else None)
+            if recorded_tools.get('deliverable_spec.py') \
+                    != ds_now:
+                blocked.append(('stale_tool', P + ' is '
+                                'BLOCKED: gate code changed '
+                                'since the preflight ran '
+                                '(deliverable_spec.py) — '
+                                'the receipt is stale; '
+                                're-run the preflight '
+                                '(v2.11 Batch 16, H9)'))
         if _is_face_era(preflight):
             # v2.10 (items B + D3): a face-era writer always
             # runs the face-overlap layer and the 540p layout
@@ -2711,8 +2806,33 @@ def _d6_trust_errors(entry, base, preflight,
                                  'override (' + str(row.get('by'))
                                  + ', ' + str(row.get('date'))
                                  + '): ' + str(row.get('reason')))
+        # Batch 16 (Class S, verify-c C3(ii)): an
+        # override excuses only excuses — some BLOCKED
+        # keys are not excuses but missing SUBSTANCE:
+        # unbound inputs, missing gate sections, a
+        # missing layers section, an unbound narration,
+        # stripped face/layout bindings, a failed
+        # re-derivation. Excusing those never created
+        # the missing thing; it only silenced the
+        # report (the Batch 15 construction flipped a
+        # scene_sample FAIL to PASS with overrides
+        # naming exactly these keys). They are
+        # NON-EXCUSABLE: an override row naming one is
+        # inert for it. Staleness keys (stale_tool,
+        # stale_config, dirty_tree, exit_status,
+        # receipt_stripped) stay excusable — they are
+        # the override's legitimate domain (a named
+        # human accepting a named staleness), and the
+        # Batch 15 B3 boundary stands: excusing
+        # receipt_stripped never touches the re-derived
+        # FAILs, which live in `fails`.
+        NON_EXCUSABLE = {'inputs', 'gate_sections',
+                         'layers', 'narration_unbound',
+                         'face_layer', 'layout_540p',
+                         'rederive_failed'}
         blocked = [msg for key, msg in blocked
-                   if key not in excused]
+                   if key in NON_EXCUSABLE
+                   or key not in excused]
     return blocked, fails, notes
 
 
@@ -3131,14 +3251,34 @@ def _markerless_governed(record, entry=None):
 
 
 def _final_gates_binding_errors(entry, base):
-    """Batch 15 (item A): the final_gates verdict binding
-    for full_render entries first sealed on/after
-    FINAL_GATES_FROM (the v2.11 release). The bound
-    full-render record must carry a final_gates section
-    whose verdict is PASS and whose file_sha256 equals
-    the deliverable hash the same record names. Earlier
-    entries (E10's shape, sealed 2026-11-26) carry no
-    verdict and are untouched."""
+    """The final_gates verdict binding for full_render
+    entries (Batch 15, item A; Batch 16, Class S:
+    verify-a A3, verify-c C10, verify-d D1).
+
+    Batch 15 read the verdict from a TYPED final_gates
+    section inside the full-render record itself
+    ({verdict: PASS, file_sha256}) — a claim the record
+    made about a gate that may never have run, gated
+    by a seal date the same file's author could
+    backdate. Both freedoms are removed:
+
+    * The verdict is read ONLY from the machine run
+      record (render_chunks' record, gate_outcomes
+      entry final_gates:final) that the full-render
+      record binds by {artifact, sha256}. That entry
+      carries the gate's outcome as a structured
+      field, the file hash the gate itself printed,
+      and the spec hash — the seal compares fields,
+      never prose. A typed final_gates section in the
+      record binds NOTHING by itself.
+    * Applicability is the seal date on/after
+      FINAL_GATES_FROM OR the record's own era
+      content (a final_gates section, a run_record
+      binding, or a format_library naming v2.11+):
+      a backdated seal cannot shed a binding its own
+      content claims. Earlier entries with no era
+      content (E10's shape, sealed 2026-11-26,
+      format_library v2.10) are untouched."""
     if not isinstance(entry, dict) or base is None:
         return []
     sealed = entry.get('sealed_on')
@@ -3151,9 +3291,6 @@ def _final_gates_binding_errors(entry, base):
             seal_date = _parse_date(sealed[:10])
     if seal_date is None:
         seal_date = _parse_date(entry.get('date'))
-    if seal_date is None \
-            or seal_date < _parse_date(FINAL_GATES_FROM):
-        return []
     P = "stage 'full_render'"
     rel = entry.get('artifact')
     doc = None
@@ -3164,9 +3301,26 @@ def _final_gates_binding_errors(entry, base):
         except (OSError, ValueError):
             doc = None
     if not isinstance(doc, dict):
-        return [P + ': the bound full-render record is '
-                'not readable, so no final_gates verdict '
-                'can bind to it (v2.11 Batch 15, item A)']
+        if seal_date is not None and seal_date >= \
+                _parse_date(FINAL_GATES_FROM):
+            return [P + ': the bound full-render record '
+                    'is not readable, so no final_gates '
+                    'verdict can bind to it (v2.11 '
+                    'Batch 15, item A)']
+        return []
+    era_content = ('final_gates' in doc
+                   or 'run_record' in doc)
+    if not era_content:
+        lib = doc.get('format_library')
+        if isinstance(lib, str):
+            m = re.search(r'v(\d+)\.(\d+)', lib)
+            if m and (int(m.group(1)), int(m.group(2))) \
+                    >= (2, 11):
+                era_content = True
+    if not era_content and (seal_date is None
+                            or seal_date < _parse_date(
+                                FINAL_GATES_FROM)):
+        return []
     deliverable = doc.get('deliverable')
     want = deliverable.get('sha256') \
         if isinstance(deliverable, dict) else None
@@ -3174,25 +3328,69 @@ def _final_gates_binding_errors(entry, base):
         box = doc.get('box_master')
         want = box.get('sha256') \
             if isinstance(box, dict) else None
-    fg = doc.get('final_gates')
-    if not isinstance(fg, dict):
+    if not isinstance(want, str):
         return [P + ': the bound full-render record '
-                'carries no final_gates verdict — a '
-                'v2.11-era full_render seal binds the '
-                'deliverable gate\'s PASS for the exact '
-                'final.mp4 hash (v2.11 Batch 15, item A; '
-                'R-B13-1)']
-    if fg.get('verdict') != 'PASS':
-        return [P + ': the bound final_gates verdict is '
-                + repr(fg.get('verdict')) + ', not PASS — '
-                'the deliverable gate\'s verdict travels '
-                'with the seal (v2.11 Batch 15, item A)']
+                'names no deliverable hash (deliverable '
+                'or box_master), so no final_gates '
+                'verdict can bind to it (v2.11 Batch 16, '
+                'Class S)']
+    binding = doc.get('run_record')
+    if not isinstance(binding, dict) \
+            or not isinstance(binding.get('artifact'), str) \
+            or not isinstance(binding.get('sha256'), str):
+        return [P + ': the bound full-render record '
+                'binds no machine run record '
+                '(run_record: {artifact, sha256}) — the '
+                'final_gates verdict is read from the '
+                'run record render_chunks wrote, never '
+                'from a verdict typed into this record '
+                '(v2.11 Batch 16, Class S, A3/C10/D1)']
+    run_doc = None
+    try:
+        run_path = _artifact_path(base,
+                                  binding['artifact'])
+        run_raw = run_path.read_bytes()
+        if _digest(run_raw) == binding['sha256']:
+            run_doc = json.loads(run_raw)
+    except (OSError, ValueError):
+        run_doc = None
+    if not isinstance(run_doc, dict):
+        return [P + ': the bound run record ('
+                + binding['artifact'] + ') is missing, '
+                'unreadable, or does not hash to the '
+                'bound sha256 — the final_gates verdict '
+                'cannot bind (v2.11 Batch 16, Class S)']
+    matches = [e for e in run_doc.get('gate_outcomes', [])
+               if isinstance(e, dict)
+               and e.get('gate') == 'final_gates'
+               and e.get('check_id') == 'final_gates:final']
+    if len(matches) != 1:
+        return [P + ': the bound run record carries '
+                + str(len(matches)) + ' final_gates:final '
+                'outcome entries, not exactly one — the '
+                'verdict cannot bind (v2.11 Batch 16, '
+                'Class S)']
+    fg = matches[0]
+    if fg.get('outcome') != 'PASS':
+        return [P + ': the run record\'s final_gates '
+                'outcome is ' + repr(fg.get('outcome'))
+                + ', not PASS — the deliverable gate\'s '
+                'verdict travels with the seal (v2.11 '
+                'Batch 15, item A)']
     if fg.get('file_sha256') != want:
-        return [P + ': the bound final_gates PASS is for '
-                'a different file hash than the '
-                'deliverable this record names — the '
-                'verdict must bind the exact final.mp4 '
-                '(v2.11 Batch 15, item A)']
+        return [P + ': the run record\'s final_gates '
+                'PASS is for file hash '
+                + str(fg.get('file_sha256'))[:12] + '…, '
+                'not the deliverable this record names ('
+                + want[:12] + '…) — the verdict must bind '
+                'the exact final.mp4 (v2.11 Batch 16, '
+                'Class S)']
+    if not isinstance(fg.get('spec_sha256'), str) \
+            or not fg.get('spec_sha256'):
+        return [P + ': the run record\'s final_gates '
+                'entry binds no spec_sha256 — the gate '
+                'run must name the spec it judged '
+                'against (v2.11 Batch 16, Class S)']
     return []
 
 
@@ -4433,6 +4631,40 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
     path = Path(path)
     base = path.parent
     if path.exists():
+        # Batch 16 (Class S, A1): the planted-seal refusal
+        # runs on the RAW entry before load() — a planted
+        # file's chain digest is invalid by construction,
+        # so load() would report only a generic alteration
+        # and the plant would never be named. An entry for
+        # THIS stage carrying a sealed_on without the
+        # complete prior-seal shape (artifact + sha256 +
+        # prev_digest + recorded_by — verified present on
+        # every shipped episode's entries) is refused here,
+        # by name; everything else falls through to load().
+        try:
+            _raw = json.loads(path.read_bytes().decode('utf-8'))
+        except Exception:
+            _raw = None
+        _raw_entry = (_raw.get('stages', {}).get(stage)
+                      if isinstance(_raw, dict) else None)
+        if isinstance(_raw_entry, dict) \
+                and isinstance(_raw_entry.get('sealed_on'), str) \
+                and _raw_entry['sealed_on'].strip() \
+                and not (
+                    isinstance(_raw_entry.get('artifact'), str)
+                    and isinstance(_raw_entry.get('sha256'), str)
+                    and 'prev_digest' in _raw_entry
+                    and isinstance(_raw_entry.get('recorded_by'),
+                                   str)):
+            raise ValueError(
+                "Cannot record stage '" + stage + "': the "
+                'existing entry carries a sealed_on ('
+                + _raw_entry['sealed_on'] + ') but is not a '
+                'complete prior seal (it lacks the '
+                'artifact/sha256/prev_digest/recorded_by '
+                'shape a real seal carries) — a planted '
+                'first seal is refused, not preserved '
+                '(v2.11 Batch 16, Class S, A1)')
         record = load(path)
     else:
         record = {'schema': SCHEMA, 'episode': base.name, 'stages': {},
@@ -4493,6 +4725,32 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
     if isinstance(existing_entry, dict) \
             and isinstance(existing_entry.get('sealed_on'), str) \
             and existing_entry['sealed_on'].strip():
+        # Batch 16 (Class S, verify-a A1): a first seal is
+        # preserved only when the existing entry IS a
+        # structurally complete prior seal (artifact +
+        # sha256 + prev_digest + recorded_by — the shape
+        # record_stage itself writes). An entry carrying
+        # a bare sealed_on (a planted placeholder: a date
+        # and some checks, no artifact binding) is not a
+        # seal to preserve — recording over it would
+        # launder the planted date into the new entry's
+        # governance era. Refuse, loudly.
+        complete_seal = (
+            isinstance(existing_entry.get('artifact'), str)
+            and isinstance(existing_entry.get('sha256'), str)
+            and 'prev_digest' in existing_entry
+            and isinstance(existing_entry.get('recorded_by'),
+                           str))
+        if not complete_seal:
+            raise ValueError(
+                "Cannot record stage '" + stage + "': the "
+                'existing entry carries a sealed_on ('
+                + existing_entry['sealed_on'] + ') but is '
+                'not a complete prior seal (it lacks the '
+                'artifact/sha256/prev_digest/recorded_by '
+                'shape a real seal carries) — a planted '
+                'first seal is refused, not preserved '
+                '(v2.11 Batch 16, Class S, A1)')
         first_seal = existing_entry['sealed_on']
     else:
         # C2 (Batch 15): a NEW entry's first seal is the
