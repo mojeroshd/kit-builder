@@ -595,6 +595,14 @@ def _run(args) -> int:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import deliverable_spec
     _spec_doc = deliverable_spec.load_spec(args.spec)
+    # Batch 16 (Class A, C2): the run names the spec it
+    # judged against (the final_gates discipline) — the
+    # driver forwards --spec and cross-checks this line
+    # against the spec it bound.
+    import hashlib as _hl
+    _spec_sha = _hl.sha256(
+        Path(args.spec).read_bytes()).hexdigest()
+    print(f"spec_sha256={_spec_sha}")
     spec_rc = _spec_doc.get("render_checks") or {}
     # H8(4): the section-B probe criteria are verdict
     # values — they live in the spec's probe_rules group.
@@ -718,13 +726,26 @@ def _run(args) -> int:
         _mx_t = _glob_t.get("safe_margin_x_frac", 0.033) * W
         _mt_t = _glob_t.get("safe_margin_top_frac", 0.044) * H
         _mb_t = _glob_t.get("safe_margin_bottom_frac", 0.052) * H
+        # Batch 16 (Class G, report #4): the credit's
+        # bottom gap is judged against the LAYOUT'S OWN
+        # constant (global.credit_bottom_frac — the gap
+        # the layout itself places, 44 px at 1080p), not
+        # the general bottom margin (56 px): the shared
+        # margin judged the credit by a value its own
+        # builder never used, and every honest credited
+        # shot failed.
+        _credit_gap_t = _glob_t.get(
+            "credit_bottom_frac", 0.041) * H
         for e in texts:
             b = e["bbox"]
             if b["x"] < _mx_t or b["y"] < _mt_t or b["x"] + b["w"] > W - _mx_t:
                 F(f"{e['id']}: text escapes side/top safe margin")
             bottom_gap = H - (b["y"] + b["h"])
-            if bottom_gap < _mb_t:
-                F(f"{e['id']}: text bottom gap {bottom_gap:.0f}px < {_mb_t:.0f}px (credit-bar zone)")
+            _mb_e = _credit_gap_t if e["kind"] == "credit" \
+                else _mb_t
+            _mb_tol = 0.6 if e["kind"] == "credit" else 0.0
+            if bottom_gap < _mb_e - _mb_tol:
+                F(f"{e['id']}: text bottom gap {bottom_gap:.0f}px < {_mb_e:.0f}px (credit-bar zone)")
             if e.get("fontSize") and e["fontSize"] < 24 * s:
                 F(f"{e['id']}: font {e['fontSize']}px below absolute floor")
         # pairwise overlap among simultaneously visible text elements
@@ -789,24 +810,105 @@ def _run(args) -> int:
                     # for 8 of 9 banded shots (76–98% of the band
                     # visible); the -04 centre test it replaces could
                     # not see the defect at all.
+                    #
+                    # Batch 16 (Class G, report #4): the test is
+                    # MOVE-AWARE, mirroring the layout's own rules
+                    # (src/contracts.mjs camera_move): a PAN's band
+                    # is deliberately NOT required to fit at once —
+                    # the layout fits each end framing to its own
+                    # HALF of the band inside the safe frame, so
+                    # the checker judges the first half at the
+                    # from-state and the last half at the to-state;
+                    # a PULL-OUT ends on the full view, whose band
+                    # is judged against the FRAME (the layout's
+                    # containsAt), not the safe margins. Judging
+                    # every move by the push-in rule false-failed
+                    # honest pans and pull-outs.
                     bb = band_el_a["bbox"]
                     fx = db["x"] + db["w"] / 2
                     fy = db["y"] + db["h"] / 2
-                    zz = zoom["z"]
-                    ex0 = zoom["cx"] + zz * (bb["x"] - fx)
-                    ex1 = zoom["cx"] + zz * (bb["x"] + bb["w"] - fx)
-                    ey0 = zoom["cy"] + zz * (bb["y"] - fy)
-                    ey1 = zoom["cy"] + zz * (bb["y"] + bb["h"] - fy)
                     glob_a = limits.get("global") or {}
                     mx = glob_a["safe_margin_x_frac"] * W
                     mt = glob_a["safe_margin_top_frac"] * H
                     mb = glob_a["safe_margin_bottom_frac"] * H
-                    if ex0 < mx - 2 or ex1 > W - mx + 2 or ey0 < mt - 2 or ey1 > H - mb + 2:
+                    _cam_a = doc_el.get("cam") \
+                        if isinstance(doc_el.get("cam"), dict) \
+                        else None
+                    _move_a = (_cam_a or {}).get("move") \
+                        or "push-in"
+
+                    def _band_rect_at(state, rect):
+                        zz = state["z"]
+                        return (
+                            state["cx"] + zz * (rect["x"] - fx),
+                            state["cx"] + zz * (rect["x"]
+                                                 + rect["w"] - fx),
+                            state["cy"] + zz * (rect["y"] - fy),
+                            state["cy"] + zz * (rect["y"]
+                                                 + rect["h"] - fy))
+
+                    def _band_fail(what, rect_scr, bounds):
                         F(
-                            f"{sid}: highlight band leaves the frame at the end of the zoom "
-                            f"(band end rect x {ex0:.0f}..{ex1:.0f}, y {ey0:.0f}..{ey1:.0f}; "
-                            f"safe frame x {mx:.0f}..{W - mx:.0f}, y {mt:.0f}..{H - mb:.0f}) "
+                            f"{sid}: highlight band leaves the "
+                            f"frame at the end of the zoom "
+                            f"({what} rect x {rect_scr[0]:.0f}.."
+                            f"{rect_scr[1]:.0f}, y "
+                            f"{rect_scr[2]:.0f}..{rect_scr[3]:.0f}; "
+                            f"allowed x {bounds[0]:.0f}.."
+                            f"{bounds[1]:.0f}, y {bounds[2]:.0f}.."
+                            f"{bounds[3]:.0f}) "
                             f"(band-in-frame rule, format v2.0)")
+
+                    if _move_a in ("pan-h", "pan-v") \
+                            and _cam_a is not None \
+                            and isinstance(
+                                _cam_a.get("from"), dict):
+                        _axis = "x" if _move_a == "pan-h" \
+                            else "y"
+                        _half = dict(bb)
+                        _first = dict(bb)
+                        if _axis == "x":
+                            _half["x"] = bb["x"] + bb["w"] / 2
+                            _half["w"] = bb["w"] / 2
+                            _first["w"] = bb["w"] / 2
+                        else:
+                            _half["y"] = bb["y"] + bb["h"] / 2
+                            _half["h"] = bb["h"] / 2
+                            _first["h"] = bb["h"] / 2
+                        _safe = (mx, W - mx, mt, H - mb)
+                        _r_to = _band_rect_at(zoom, _half)
+                        if _r_to[0] < _safe[0] - 2 \
+                                or _r_to[1] > _safe[1] + 2 \
+                                or _r_to[2] < _safe[2] - 2 \
+                                or _r_to[3] > _safe[3] + 2:
+                            _band_fail("band last-half end",
+                                       _r_to, _safe)
+                        _r_from = _band_rect_at(
+                            _cam_a["from"], _first)
+                        if _r_from[0] < _safe[0] - 2 \
+                                or _r_from[1] > _safe[1] + 2 \
+                                or _r_from[2] < _safe[2] - 2 \
+                                or _r_from[3] > _safe[3] + 2:
+                            _band_fail("band first-half start",
+                                       _r_from, _safe)
+                    elif _move_a == "pull-out":
+                        _r_full = _band_rect_at(zoom, bb)
+                        _frame = (0, W, 0, H)
+                        if _r_full[0] < _frame[0] - 2 \
+                                or _r_full[1] > _frame[1] + 2 \
+                                or _r_full[2] < _frame[2] - 2 \
+                                or _r_full[3] > _frame[3] + 2:
+                            _band_fail("band end", _r_full,
+                                       _frame)
+                    else:
+                        _r_full = _band_rect_at(zoom, bb)
+                        _safe = (mx, W - mx, mt, H - mb)
+                        if _r_full[0] < _safe[0] - 2 \
+                                or _r_full[1] > _safe[1] + 2 \
+                                or _r_full[2] < _safe[2] - 2 \
+                                or _r_full[3] > _safe[3] + 2:
+                            _band_fail("band end", _r_full,
+                                       _safe)
                 # LAYOUT TEST (iteration -05): the end zoom must sit
                 # inside the visible band — the -04 samples shipped
                 # z = 1.00–1.10 and the pages read as static. Format
@@ -817,7 +919,54 @@ def _run(args) -> int:
                 if band_el_a is not None:
                     zmin = gates.get("docpage_band_fit_min_zoom", 1.15)
                 zmax = gates.get("docpage_max_end_zoom", 2.0)
-                if not (zmin - 0.011 <= zoom["z"] <= zmax + 0.011):
+                # Batch 16 (Class G, report #4): the end-zoom
+                # range is the PUSH-IN's rule. The layout's
+                # other moves have their own end states
+                # (contracts.mjs camera_move): a pull-out
+                # ENDS at z = 1 by construction, a pan holds
+                # a constant band-fit z, a pan-zoom's ends
+                # sit in the band-fit range with a >= 0.25
+                # change. Judging them by [1.15, 2.0]
+                # false-failed every honest pull-out.
+                _cam_z = doc_el.get("cam") \
+                    if isinstance(doc_el.get("cam"), dict) \
+                    else None
+                _move_z = (_cam_z or {}).get("move") \
+                    or "push-in"
+                _from_z = ((_cam_z or {}).get("from") or {}) \
+                    .get("z")
+                if _move_z == "pull-out":
+                    if abs(zoom["z"] - 1.0) > 0.011:
+                        F(f"{sid}: pull-out end zoom "
+                          f"{zoom['z']} is not the full "
+                          f"view (z = 1) (visible-zoom rule)")
+                elif _move_z in ("pan-h", "pan-v"):
+                    if not (zmin - 0.011 <= zoom["z"]
+                            <= zmax + 0.011):
+                        F(f"{sid}: pan end zoom {zoom['z']} "
+                          f"outside [{zmin}, {zmax}] "
+                          f"(visible-zoom rule)")
+                    elif _from_z is not None \
+                            and abs(zoom["z"] - _from_z) \
+                            > 0.011:
+                        F(f"{sid}: pan zoom changes "
+                          f"({_from_z} -> {zoom['z']}) — a "
+                          f"pan holds a constant z "
+                          f"(visible-zoom rule)")
+                elif _move_z == "pan-zoom":
+                    if not (zmin - 0.011 <= zoom["z"]
+                            <= zmax + 0.011):
+                        F(f"{sid}: pan-zoom end zoom "
+                          f"{zoom['z']} outside [{zmin}, "
+                          f"{zmax}] (visible-zoom rule)")
+                    elif _from_z is not None \
+                            and abs(zoom["z"] - _from_z) \
+                            < 0.25 - 0.011:
+                        F(f"{sid}: pan-zoom zoom change "
+                          f"{abs(zoom['z'] - _from_z):.2f} "
+                          f"below the 0.25 minimum "
+                          f"(visible-zoom rule)")
+                elif not (zmin - 0.011 <= zoom["z"] <= zmax + 0.011):
                     F(f"{sid}: doc end zoom {zoom['z']} outside [{zmin}, {zmax}] (visible-zoom rule)")
                 # LAND + HOLD + SIZE FLOORS (iteration -06): the
                 # layout records the landing time as zoom.land_s; the
@@ -1160,8 +1309,9 @@ def _run(args) -> int:
                     srec = shotlist_by_id.get(sid)
                     if not mshot or not srec or srec["template"] != "DocPage":
                         continue
-                    band = next((e for e in mshot["elements"] if e["kind"] == "band"), None)
-                    if not band:
+                    bands = [e for e in mshot["elements"]
+                             if e["kind"] == "band"]
+                    if not bands:
                         # A DocPage may legitimately carry NO band:
                         # a document shown as evidence while the
                         # narration names it but quotes no line (a
@@ -1178,201 +1328,296 @@ def _run(args) -> int:
                             continue
                         F(f"highlight proof {sid}: DocPage shot carries no highlight band")
                         continue
-                    # v2.11 Batch 7 (Class H, H-1/H-4): the band
-                    # is measured on PIXELS ONLY, through Batch
-                    # 5's oracle. The analytic camera
-                    # reconstruction that used to stand here —
-                    # a spring-eased rect rebuilt from the
-                    # manifest's camera record — is DELETED: it
-                    # measured the record, not the render, and
-                    # on E10_37 it read a phantom rect (the
-                    # painted band sat somewhere else entirely:
-                    # pan moves, banded landings), diluting the
-                    # warmth below the gate and demanding the
-                    # band be repainted brighter instead of
-                    # seeing it. The oracle needs no camera
-                    # record at all: the band fades out over
-                    # its final five frames (the renderer's
-                    # elOpacity), so the frame at frames.to - 5
-                    # (opacity 1.0) differenced against a frame
-                    # where the band is effectively gone
-                    # (frames.to + 1, or frames.to - 1 at
-                    # opacity 0.2 when the shot ends first)
-                    # isolates exactly the painted band,
-                    # wherever the camera put it.
-                    oracle = _pixel_oracle()
-                    draw = band.get("draw")
-                    band_from = band["frames"]["from"]
-                    band_to = band["frames"]["to"]
+                    # Batch 16 (Class G): EVERY band
+                    # element is proven, not only the
+                    # first — the single-band pick this
+                    # replaces left later bands unproven.
+                    for band in bands:
+                        # v2.11 Batch 7 (Class H, H-1/H-4): the band
+                        # is measured on PIXELS ONLY, through Batch
+                        # 5's oracle. The analytic camera
+                        # reconstruction that used to stand here —
+                        # a spring-eased rect rebuilt from the
+                        # manifest's camera record — is DELETED: it
+                        # measured the record, not the render, and
+                        # on E10_37 it read a phantom rect (the
+                        # painted band sat somewhere else entirely:
+                        # pan moves, banded landings), diluting the
+                        # warmth below the gate and demanding the
+                        # band be repainted brighter instead of
+                        # seeing it. The oracle needs no camera
+                        # record at all: the band fades out over
+                        # its final five frames (the renderer's
+                        # elOpacity), so the frame at frames.to - 5
+                        # (opacity 1.0) differenced against a frame
+                        # where the band is effectively gone
+                        # (frames.to + 1, or frames.to - 1 at
+                        # opacity 0.2 when the shot ends first)
+                        # isolates exactly the painted band,
+                        # wherever the camera put it.
+                        oracle = _pixel_oracle()
+                        draw = band.get("draw")
+                        band_from = band["frames"]["from"]
+                        band_to = band["frames"]["to"]
 
-                    def extract(local_frame):
-                        gframe = starts[sid] + int(round(local_frame))
-                        png = Path(td) / f"hl-{sid}-{int(round(local_frame))}.png"
-                        proc = subprocess.run(
-                            ["ffmpeg", "-y", "-v", "error", "-i", seg["video"], "-vf",
-                             f"select=eq(n\\,{gframe})", "-vsync", "0", "-frames:v", "1", str(png)],
-                            check=False, stdin=subprocess.DEVNULL)
-                        if proc.returncode != 0 or not png.exists() or png.stat().st_size == 0:
-                            return None
-                        return png
+                        def extract(local_frame):
+                            gframe = starts[sid] + int(round(local_frame))
+                            png = Path(td) / f"hl-{sid}-{int(round(local_frame))}.png"
+                            proc = subprocess.run(
+                                ["ffmpeg", "-y", "-v", "error", "-i", seg["video"], "-vf",
+                                 f"select=eq(n\\,{gframe})", "-vsync", "0", "-frames:v", "1", str(png)],
+                                check=False, stdin=subprocess.DEVNULL)
+                            if proc.returncode != 0 or not png.exists() or png.stat().st_size == 0:
+                                return None
+                            return png
 
-                    full_local = band_to - 5
-                    if full_local < band_from:
-                        F(f"highlight proof {sid}: band window too short for a fade-pair measurement (oracle)")
-                        continue
-                    full_png = extract(full_local)
-                    ref_png = extract(band_to + 1)
-                    if ref_png is None:
-                        ref_png = extract(band_to - 1)
-                    if full_png is None or ref_png is None:
-                        F(f"highlight proof {sid}: band frames unreadable for the oracle measurement")
-                        continue
-                    m = oracle.measure_band(str(full_png), str(ref_png))
-                    if m["status"] != "PASS":
-                        F(f"highlight proof {sid}: band measurement incomplete (oracle: {m['reason']})")
-                        continue
-                    bx, by, bw, bh = m["bounds"]
-                    delta = m["delta"]
-                    print(f"highlight proof (oracle): {sid} @frame {starts[sid] + full_local} "
-                          f"bounds=({bx},{by},{bw}x{bh}) warmth delta={delta:.1f} (needs >= {warm_min})")
-                    if delta < warm_min:
-                        F(f"highlight proof {sid}: band not visible at frame {starts[sid] + full_local} "
-                          f"(oracle delta {delta:.1f} < {warm_min})")
-                        continue
-                    # §H (F11): containment, asserted on
-                    # pixels — the painted band must
-                    # CONTAIN the spoken lines' ink bounds
-                    # (measured on the band-free reference
-                    # frame, inside the doc's view) expanded
-                    # by the oracle margin. band_verdict
-                    # existed since Batch 5 with no
-                    # production consumer; this is its
-                    # consumer. Unmeasurable ink is an
-                    # INCOMPLETE proof, never a silent pass.
-                    doc_d = next((e for e in mshot["elements"]
-                                  if e["kind"] == "doc"), None)
-                    ink_lines = None
-                    if doc_d is not None:
-                        try:
-                            _rimg = Image.open(ref_png)
-                            _mask = oracle.ink_mask(_rimg)
-                            _kx = _mask.shape[1] / W
-                            _ky = _mask.shape[0] / H
-                            _db = doc_d["bbox"]
-                            _x0 = int(_db["x"] * _kx)
-                            _y0 = int(_db["y"] * _ky)
-                            _x1 = int((_db["x"] + _db["w"])
-                                      * _kx)
-                            _y1 = int((_db["y"] + _db["h"])
-                                      * _ky)
-                            _sub = _mask[_y0:_y1, _x0:_x1]
-                            _rows = np.nonzero(
-                                _sub.any(axis=1))[0]
-                            if len(_rows):
-                                ink_lines = []
-                                _g0 = _prev = int(_rows[0])
-                                for _r in _rows[1:]:
-                                    _r = int(_r)
-                                    if _r - _prev > 3:
-                                        _g = _sub[_g0:_prev + 1]
-                                        _cols = np.nonzero(
-                                            _g.any(axis=0))[0]
-                                        ink_lines.append(
-                                            (_x0 + int(_cols[0]),
-                                             _y0 + _g0,
-                                             int(_cols[-1]
-                                                 - _cols[0] + 1),
-                                             _prev - _g0 + 1))
-                                        _g0 = _r
-                                    _prev = _r
-                                _g = _sub[_g0:_prev + 1]
-                                _cols = np.nonzero(
-                                    _g.any(axis=0))[0]
-                                ink_lines.append(
-                                    (_x0 + int(_cols[0]),
-                                     _y0 + _g0,
-                                     int(_cols[-1]
-                                         - _cols[0] + 1),
-                                     _prev - _g0 + 1))
-                        except Exception:
-                            ink_lines = None
-                    if not ink_lines:
-                        F(f"highlight proof {sid}: spoken-line "
-                          f"ink unmeasurable on the reference "
-                          f"frame — containment proof "
-                          f"INCOMPLETE (oracle)")
-                        continue
-                    # PM-B15-11 adjudication: the spoken
-                    # lines are the ink lines the painted
-                    # band intersects — a band highlights a
-                    # passage, not the whole page, so the
-                    # containment set is the lines it
-                    # touches; each touched line must be
-                    # contained in full, and a band that
-                    # touches no line highlights nothing.
-                    _marked = [r for r in ink_lines
-                               if r[1] < by + bh
-                               and by < r[1] + r[3]]
-                    if not _marked:
-                        F(f"highlight proof {sid}: the "
-                          f"painted band at {(bx, by, bw, bh)} "
-                          f"covers no ink line on the "
-                          f"reference frame — containment "
-                          f"FAIL (oracle)")
-                        continue
-                    _page_x = None
-                    if doc_d is not None:
-                        _dbb = doc_d["bbox"]
-                        _page_x = (_dbb["x"],
-                                   _dbb["x"] + _dbb["w"])
-                    _bv = oracle.band_verdict(
-                        str(full_png), str(ref_png),
-                        ink_lines=_marked, margin=5,
-                        spec_path=args.spec,
-                        page_x_range=_page_x)
-                    if _bv["status"] != "PASS":
-                        F(f"highlight proof {sid}: band "
-                          f"containment {_bv['status']} "
-                          f"(oracle: "
-                          f"{'; '.join(_bv['problems']) or _bv.get('reason')})")
-                        continue
-                    # Draw-on proof over the MEASURED bounds:
-                    # part-way through the draw window, the
-                    # not-yet-drawn right end of the band must
-                    # still be cold and the drawn left part
-                    # warm — a band that pops in as a complete
-                    # rectangle fails here. The zones are
-                    # fractions of the pixel-measured bounds;
-                    # the draw fraction is the band's own
-                    # spring (its animation, not the camera's).
-                    if draw and draw["to"] - draw["from"] >= 1.0:
-                        span = draw["to"] - draw["from"]
-                        early_local = int(round((draw["from"] + 0.3 * span) * fps))
-                        early_png = extract(early_local)
-                        if early_png is None:
-                            F(f"highlight proof {sid}: draw frame unreadable for the oracle proof")
+                        full_local = band_to - 5
+                        if full_local < band_from:
+                            F(f"highlight proof {sid}: band window too short for a fade-pair measurement (oracle)")
                             continue
-                        eimg = Image.open(early_png)
-                        dp = spring_progress(0.3)
-                        drawn = (bx, by, max(2, int(bw * dp * 0.85)), bh)
-                        ux = bx + int(bw * min(0.92, dp + 0.18))
-                        undrawn = (ux, by, max(2, bx + bw - ux), bh)
-                        udelta = oracle.warmth(eimg, undrawn)
-                        ddelta = oracle.warmth(eimg, drawn)
-                        print(f"highlight proof (oracle early): {sid} @frame {starts[sid] + early_local} "
-                              f"undrawn-zone delta={udelta:.1f} (needs < {warm_min}), "
-                              f"drawn-zone delta={ddelta:.1f} (needs >= {warm_min})")
-                        if udelta >= warm_min:
-                            F(f"highlight proof {sid}: band already present in the "
-                              f"not-yet-drawn zone at frame {starts[sid] + early_local} "
-                              f"(oracle undrawn delta {udelta:.1f} >= {warm_min}) — the highlight "
-                              f"appears all at once instead of drawing on")
+                        full_png = extract(full_local)
+                        ref_png = extract(band_to + 1)
+                        if ref_png is None:
+                            ref_png = extract(band_to - 1)
+                        if full_png is None or ref_png is None:
+                            F(f"highlight proof {sid}: band frames unreadable for the oracle measurement")
                             continue
-                        if ddelta < warm_min:
-                            F(f"highlight proof {sid}: band not yet drawn at its draw "
-                              f"window at frame {starts[sid] + early_local} "
-                              f"(oracle drawn delta {ddelta:.1f} < {warm_min})")
+                        m = oracle.measure_band(str(full_png), str(ref_png))
+                        if m["status"] != "PASS":
+                            F(f"highlight proof {sid}: band measurement incomplete (oracle: {m['reason']})")
                             continue
+                        bx, by, bw, bh = m["bounds"]
+                        delta = m["delta"]
+                        print(f"highlight proof (oracle): {sid} @frame {starts[sid] + full_local} "
+                              f"bounds=({bx},{by},{bw}x{bh}) warmth delta={delta:.1f} (needs >= {warm_min})")
+                        if delta < warm_min:
+                            F(f"highlight proof {sid}: band not visible at frame {starts[sid] + full_local} "
+                              f"(oracle delta {delta:.1f} < {warm_min})")
+                            continue
+                        # §H (F11): containment, asserted on
+                        # pixels — the painted band must
+                        # CONTAIN the spoken lines' ink bounds
+                        # (measured on the band-free reference
+                        # frame, inside the doc's view) expanded
+                        # by the oracle margin. band_verdict
+                        # existed since Batch 5 with no
+                        # production consumer; this is its
+                        # consumer. Unmeasurable ink is an
+                        # INCOMPLETE proof, never a silent pass.
+                        doc_d = next((e for e in mshot["elements"]
+                                      if e["kind"] == "doc"), None)
+                        ink_lines = None
+                        if doc_d is not None:
+                            try:
+                                _rimg = Image.open(ref_png)
+                                _mask = oracle.ink_mask(_rimg)
+                                _kx = _mask.shape[1] / W
+                                _ky = _mask.shape[0] / H
+                                _db = doc_d["bbox"]
+                                _x0 = int(_db["x"] * _kx)
+                                _y0 = int(_db["y"] * _ky)
+                                _x1 = int((_db["x"] + _db["w"])
+                                          * _kx)
+                                _y1 = int((_db["y"] + _db["h"])
+                                          * _ky)
+                                _sub = _mask[_y0:_y1, _x0:_x1]
+                                _rows = np.nonzero(
+                                    _sub.any(axis=1))[0]
+                                if len(_rows):
+                                    ink_lines = []
+                                    _g0 = _prev = int(_rows[0])
+                                    for _r in _rows[1:]:
+                                        _r = int(_r)
+                                        if _r - _prev > 3:
+                                            _g = _sub[_g0:_prev + 1]
+                                            _cols = np.nonzero(
+                                                _g.any(axis=0))[0]
+                                            ink_lines.append(
+                                                (_x0 + int(_cols[0]),
+                                                 _y0 + _g0,
+                                                 int(_cols[-1]
+                                                     - _cols[0] + 1),
+                                                 _prev - _g0 + 1))
+                                            _g0 = _r
+                                        _prev = _r
+                                    _g = _sub[_g0:_prev + 1]
+                                    _cols = np.nonzero(
+                                        _g.any(axis=0))[0]
+                                    ink_lines.append(
+                                        (_x0 + int(_cols[0]),
+                                         _y0 + _g0,
+                                         int(_cols[-1]
+                                             - _cols[0] + 1),
+                                         _prev - _g0 + 1))
+                            except Exception:
+                                ink_lines = None
+                        if not ink_lines:
+                            F(f"highlight proof {sid}: spoken-line "
+                              f"ink unmeasurable on the reference "
+                              f"frame — containment proof "
+                              f"INCOMPLETE (oracle)")
+                            continue
+                        # Batch 16 (Class G, report #4): the
+                        # spoken lines come from the RECORD —
+                        # the band element's own `lines` (the
+                        # lines the layout derived the band
+                        # from), mapped through the effective
+                        # end camera. The PM-B15-11 rule this
+                        # replaces defined "spoken" as
+                        # "whatever the band touches", which
+                        # is blind in both directions: a band
+                        # over ONE of six spoken lines, or
+                        # over two UNSPOKEN lines, raised no
+                        # FAIL (the E10_37 class). Now: every
+                        # spoken line must carry ink and be
+                        # contained; every ink line the
+                        # painted band touches must be a
+                        # spoken line, and contained too.
+                        _spoken = band.get("lines") or []
+                        _zoom_d = _eff_zoom(doc_d) \
+                            if doc_d is not None else None
+                        if _spoken and _zoom_d:
+                            _dbb2 = doc_d["bbox"]
+                            _fx2 = _dbb2["x"] + _dbb2["w"] / 2
+                            _fy2 = _dbb2["y"] + _dbb2["h"] / 2
+                            _zz2 = _zoom_d["z"]
+
+                            def _map_spoken(r):
+                                ex0 = _zoom_d["cx"] + _zz2 * (
+                                    r["x"] - _fx2)
+                                ex1 = _zoom_d["cx"] + _zz2 * (
+                                    r["x"] + r["w"] - _fx2)
+                                ey0 = _zoom_d["cy"] + _zz2 * (
+                                    r["y"] - _fy2)
+                                ey1 = _zoom_d["cy"] + _zz2 * (
+                                    r["y"] + r["h"] - _fy2)
+                                return (ex0 * _kx, ey0 * _ky,
+                                        (ex1 - ex0) * _kx,
+                                        (ey1 - ey0) * _ky)
+
+                            def _intersects(a, b, pad=0):
+                                return (a[0] - pad < b[0] + b[2]
+                                        and b[0] - pad
+                                        < a[0] + a[2]
+                                        and a[1] - pad
+                                        < b[1] + b[3]
+                                        and b[1] - pad
+                                        < a[1] + a[3])
+
+                            _spoken_px = [_map_spoken(r)
+                                          for r in _spoken]
+                            _spoken_ink = []
+                            _unmarked = 0
+                            for _sp in _spoken_px:
+                                _hit = [r for r in ink_lines
+                                        if _intersects(
+                                            r, _sp, pad=5)]
+                                if _hit:
+                                    for _h in _hit:
+                                        if _h not in _spoken_ink:
+                                            _spoken_ink.append(_h)
+                                else:
+                                    _unmarked += 1
+                            if _unmarked:
+                                F(f"highlight proof {sid}: "
+                                  f"{_unmarked} spoken line(s) "
+                                  f"from the record carry no "
+                                  f"ink on the reference frame "
+                                  f"— the band cannot be "
+                                  f"marking the spoken passage "
+                                  f"(oracle)")
+                                continue
+                            _touched = [r for r in ink_lines
+                                        if _intersects(
+                                            r, (bx, by, bw, bh))]
+                            _stray = [r for r in _touched
+                                      if r not in _spoken_ink]
+                            if _stray:
+                                F(f"highlight proof {sid}: "
+                                  f"the painted band covers "
+                                  f"{len(_stray)} ink line(s) "
+                                  f"that are NOT among the "
+                                  f"record's spoken lines — "
+                                  f"containment FAIL (oracle)")
+                                continue
+                            _marked = list(_spoken_ink)
+                            for _t in _touched:
+                                if _t not in _marked:
+                                    _marked.append(_t)
+                        else:
+                            # Legacy shape (no recorded lines
+                            # or no camera record): the
+                            # PM-B15-11 touched-set semantics
+                            # are all that can be derived.
+                            _marked = [r for r in ink_lines
+                                       if r[1] < by + bh
+                                       and by < r[1] + r[3]]
+                        if not _marked:
+                            F(f"highlight proof {sid}: the "
+                              f"painted band at {(bx, by, bw, bh)} "
+                              f"covers no ink line on the "
+                              f"reference frame — containment "
+                              f"FAIL (oracle)")
+                            continue
+                        _page_x = None
+                        if doc_d is not None:
+                            _dbb = doc_d["bbox"]
+                            _page_x = (_dbb["x"],
+                                       _dbb["x"] + _dbb["w"])
+                        _bv = oracle.band_verdict(
+                            str(full_png), str(ref_png),
+                            ink_lines=_marked, margin=5,
+                            spec_path=args.spec,
+                            page_x_range=_page_x)
+                        if _bv["status"] != "PASS":
+                            F(f"highlight proof {sid}: band "
+                              f"containment {_bv['status']} "
+                              f"(oracle: "
+                              f"{'; '.join(_bv['problems']) or _bv.get('reason')})")
+                            continue
+                        # Draw-on proof over the MEASURED bounds:
+                        # part-way through the draw window, the
+                        # not-yet-drawn right end of the band must
+                        # still be cold and the drawn left part
+                        # warm — a band that pops in as a complete
+                        # rectangle fails here. The zones are
+                        # fractions of the pixel-measured bounds;
+                        # the draw fraction is the band's own
+                        # spring (its animation, not the camera's).
+                        # Batch 16 (Class G, C8): the proof
+                        # applies at EVERY duration Section A
+                        # permits — the >= 1.0 s condition
+                        # this replaces left a dead zone
+                        # ([0.589, 1.0) s) in which a band
+                        # could pop in whole, unproven.
+                        if draw and draw["to"] - draw["from"] > 0:
+                            span = draw["to"] - draw["from"]
+                            early_local = int(round((draw["from"] + 0.3 * span) * fps))
+                            early_png = extract(early_local)
+                            if early_png is None:
+                                F(f"highlight proof {sid}: draw frame unreadable for the oracle proof")
+                                continue
+                            eimg = Image.open(early_png)
+                            dp = spring_progress(0.3)
+                            drawn = (bx, by, max(2, int(bw * dp * 0.85)), bh)
+                            ux = bx + int(bw * min(0.92, dp + 0.18))
+                            undrawn = (ux, by, max(2, bx + bw - ux), bh)
+                            udelta = oracle.warmth(eimg, undrawn)
+                            ddelta = oracle.warmth(eimg, drawn)
+                            print(f"highlight proof (oracle early): {sid} @frame {starts[sid] + early_local} "
+                                  f"undrawn-zone delta={udelta:.1f} (needs < {warm_min}), "
+                                  f"drawn-zone delta={ddelta:.1f} (needs >= {warm_min})")
+                            if udelta >= warm_min:
+                                F(f"highlight proof {sid}: band already present in the "
+                                  f"not-yet-drawn zone at frame {starts[sid] + early_local} "
+                                  f"(oracle undrawn delta {udelta:.1f} >= {warm_min}) — the highlight "
+                                  f"appears all at once instead of drawing on")
+                                continue
+                            if ddelta < warm_min:
+                                F(f"highlight proof {sid}: band not yet drawn at its draw "
+                                  f"window at frame {starts[sid] + early_local} "
+                                  f"(oracle drawn delta {ddelta:.1f} < {warm_min})")
+                                continue
 
     # ---- E) photo motion floor (iteration -05) ----
     if args.segments:

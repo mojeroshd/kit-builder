@@ -320,7 +320,25 @@ def verify_inputs(inputs):
                 return 1
             plan_ids = man_ids
         elif rec.get('plan_shot_ids'):
-            plan_ids = rec['plan_shot_ids']
+            # Batch 16 (Class A): with no manifest
+            # packaged, the plan is DERIVED from the
+            # hash-bound shotlist — the record's own
+            # list is a cross-check, never the source:
+            # a padded plan_shot_ids (ids the bound
+            # shotlist does not carry) used to shrink
+            # the envelope until a full package derived
+            # SAMPLES. The honest writer always records
+            # exactly the shotlist's ids (or the
+            # manifest's, asserted equal at write).
+            sl_ids = [s['shot_id'] for s in
+                      json.loads(sl_p.read_text())['shots']]
+            if rec['plan_shot_ids'] != sl_ids:
+                print('inputs verification: the samples '
+                      'record plan ids disagree with the '
+                      'shotlist it binds by hash — '
+                      'refusing')
+                return 1
+            plan_ids = sl_ids
         else:
             plan_ids = [s['shot_id'] for s in
                         json.loads(sl_p.read_text())['shots']]

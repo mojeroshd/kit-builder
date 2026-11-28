@@ -179,6 +179,57 @@ def _get_detector(width, height, score_threshold):
     return det
 
 
+_XMP_ORIENTATION_RE = None  # compiled lazily (re is stdlib)
+
+
+def _xmp_orientation(image_path):
+    """The XMP tiff:Orientation of a file, or None. The
+    fallback half of the ONE transpose authority (Batch 16,
+    E6 partial): some writers record orientation ONLY in
+    the XMP packet, and the bake honours it — a reader
+    that looks only at EXIF judges a differently-oriented
+    image than the one that was presented."""
+    global _XMP_ORIENTATION_RE
+    if _XMP_ORIENTATION_RE is None:
+        import re
+        _XMP_ORIENTATION_RE = re.compile(
+            rb'tiff:Orientation\s*=\s*"([1-8])"')
+    try:
+        data = Path(image_path).read_bytes()
+    except OSError:
+        return None
+    m = _XMP_ORIENTATION_RE.search(data)
+    return int(m.group(1)) if m else None
+
+
+def _apply_orientation(im, image_path):
+    """Transpose a PIL image by its recorded orientation:
+    EXIF first (ImageOps.exif_transpose — the authority
+    bake_grade and still_preflight already use), XMP
+    tiff:Orientation as the fallback when EXIF carries
+    none. Mirrors PIL's own orientation map."""
+    from PIL import Image, ImageOps
+    try:
+        exif_orientation = im.getexif().get(274)
+    except Exception:
+        exif_orientation = None
+    if exif_orientation:
+        return ImageOps.exif_transpose(im)
+    xmp = _xmp_orientation(image_path)
+    if not xmp or xmp == 1:
+        return im
+    method = {
+        2: Image.Transpose.FLIP_LEFT_RIGHT,
+        3: Image.Transpose.ROTATE_180,
+        4: Image.Transpose.FLIP_TOP_BOTTOM,
+        5: Image.Transpose.TRANSPOSE,
+        6: Image.Transpose.ROTATE_270,
+        7: Image.Transpose.TRANSVERSE,
+        8: Image.Transpose.ROTATE_90,
+    }.get(xmp)
+    return im.transpose(method) if method is not None else im
+
+
 def _read_image(image_path):
     try:
         import cv2
@@ -186,7 +237,22 @@ def _read_image(image_path):
         raise FaceCheckUnavailable(
             "opencv (cv2) is not importable — the face check "
             "cannot run") from exc
-    img = cv2.imread(str(image_path))
+    # Batch 16 (E6 partial): detection reads the image AS
+    # PRESENTED — orientation applied through the one
+    # transpose authority (EXIF, XMP fallback) before the
+    # detector sees a pixel. cv2.imread applies neither,
+    # so the read goes through PIL and converts to the
+    # BGR layout the detector stack expects.
+    try:
+        from PIL import Image
+        with Image.open(str(image_path)) as im:
+            im = _apply_orientation(im, image_path)
+            rgb = im.convert("RGB")
+            import numpy as np
+            img = cv2.cvtColor(np.asarray(rgb),
+                               cv2.COLOR_RGB2BGR)
+    except Exception:
+        img = cv2.imread(str(image_path))
     if img is None:
         raise FaceCheckUnavailable(
             f"cannot read image {image_path} for face "
@@ -274,63 +340,89 @@ def eye_path(face):
 
 def classify_detections(dets):
     """Classify scored raw detections (any scale, already
-    mapped to raw coordinates): cluster by IoU >= 0.3,
-    derive ONE record per cluster from the cluster's
-    UNION geometry, then split into faces (>= 0.5, with
+    mapped to raw coordinates) into faces (>= 0.5, with
     the marginal REVIEW flag and the eye path) and the
     review band ([0.3, 0.5) — recorded, never faces,
     never silently dropped). Pure function of the
     detections.
 
-    Union, not winner-take-all (v2.11 Batch 15, §H-2
-    H10): the pre-fix dedupe kept the highest score and
-    DISCARDED the rest, so a truncated high-score box
-    (400x200 @ 0.90 over the true 400x400 @ 0.60) shrank
-    the measured face — an occluder over the true box's
-    bottom quarter measured 0% coverage where the full
-    box gives 25%. OQ-12's enumeration is a UNION
-    across scales; the cluster's geometry is the union
-    of its members, its score the maximum, its
-    landmarks the highest-scoring member's (landmarks
-    are absolute raw coordinates — valid under the
-    union box). Clusters merge until no cross-pair
-    reaches the IoU rule; genuinely distinct faces
-    never share a pair and stay distinct."""
+    SEED-ANCHORED clustering (v2.11 Batch 16, Class G —
+    verify-b B3, report #4 N5/N6): the Batch 15 rule
+    merged clusters TRANSITIVELY (any cross-pair IoU
+    >= 0.3, repeated to fixpoint) and judged the full
+    UNION box, so a chain of weak detections stretched
+    the measured face far past the scored detection —
+    a 20% plate read 0.1333 against the dilated union,
+    and a false_face row matched on the union's junk
+    extension excused a real 0.94 face. The measured
+    box is now THE SCORED DETECTION'S box, extended
+    only by detections of the SAME face under a stated
+    rule: faces are seeded by detections >= 0.5 in
+    score order; a detection joins a face only via
+    IoU >= 0.3 WITH THE SEED BOX (never with another
+    member — no chaining), joins AT MOST ONE face
+    (the highest-scoring seed that claims it), and
+    EXTENDS the box only when its centre lies inside
+    the seed box expanded by 25% (12.5% per side).
+    Landmarks are the seed's, always — never another
+    member's. The H10 pair still unions under this
+    rule (the truncated 400x200 @ 0.90 seed plus the
+    full 400x400 @ 0.60 whose centre sits inside the
+    expanded seed gives the true 400x400), while a
+    forehead detection whose centre sits outside the
+    expanded seed cannot stretch the box it merely
+    overlaps. Review-band detections cluster by the
+    same seed rule among themselves."""
     ordered = sorted(dets, key=lambda d: -d["score"])
-    clusters = [[d] for d in ordered]
-    merged = True
-    while merged:
-        merged = False
-        for i in range(len(clusters)):
-            if merged:
-                break
-            for j in range(i + 1, len(clusters)):
-                if any(_iou(a, b) >= ADJUDICATION_IOU
-                       for a in clusters[i]
-                       for b in clusters[j]):
-                    clusters[i] = clusters[i] + clusters[j]
-                    del clusters[j]
-                    merged = True
-                    break
-    faces, review_band = [], []
-    for members in clusters:
-        best = max(members, key=lambda d: d["score"])
+    claimed = [False] * len(ordered)
+
+    def _extend(seed, members):
+        ex0 = seed["x"] - 0.125 * seed["w"]
+        ey0 = seed["y"] - 0.125 * seed["h"]
+        ex1 = seed["x"] + 1.125 * seed["w"]
+        ey1 = seed["y"] + 1.125 * seed["h"]
+        for j, d in enumerate(ordered):
+            if claimed[j] or d is seed:
+                continue
+            if _iou(d, seed) < ADJUDICATION_IOU:
+                continue
+            claimed[j] = True  # joins at most one face
+            cx = d["x"] + d["w"] / 2
+            cy = d["y"] + d["h"] / 2
+            if ex0 <= cx <= ex1 and ey0 <= cy <= ey1:
+                members.append(d)
+
+    def _union(seed, members):
         x0 = min(d["x"] for d in members)
         y0 = min(d["y"] for d in members)
         x1 = max(d["x"] + d["w"] for d in members)
         y1 = max(d["y"] + d["h"] for d in members)
-        rec = dict(best)
+        rec = dict(seed)
         rec.update({"x": x0, "y": y0, "w": x1 - x0,
-                    "h": y1 - y0, "score": best["score"]})
-        if best["score"] >= SCORE_THRESHOLD:
-            face = dict(rec)
-            face["review"] = best["score"] \
-                < MARGINAL_REVIEW_MAX
-            face["eye_path"] = eye_path(face)
-            face["source"] = "detector"
-            faces.append(face)
-        elif best["score"] >= REVIEW_BAND_MIN:
-            review_band.append(rec)
+                    "h": y1 - y0, "score": seed["score"]})
+        return rec
+
+    faces, review_band = [], []
+    for i, seed in enumerate(ordered):
+        if claimed[i] or seed["score"] < SCORE_THRESHOLD:
+            continue
+        claimed[i] = True
+        members = [seed]
+        _extend(seed, members)
+        face = _union(seed, members)
+        face["review"] = seed["score"] < MARGINAL_REVIEW_MAX
+        face["eye_path"] = eye_path(face)
+        face["source"] = "detector"
+        faces.append(face)
+    for i, seed in enumerate(ordered):
+        if claimed[i] or not (REVIEW_BAND_MIN
+                              <= seed["score"]
+                              < SCORE_THRESHOLD):
+            continue
+        claimed[i] = True
+        members = [seed]
+        _extend(seed, members)
+        review_band.append(_union(seed, members))
     return {"faces": faces, "review_band": review_band}
 
 
@@ -357,19 +449,15 @@ def _remap(dets, factor, off_x=0.0, off_y=0.0):
     return out
 
 
-def enumerate_backing(image_path, max_magnification=1.0):
-    """Enumerate faces on the RAW backing asset, at multiple
-    scales, unioned: native; 0.5× and 0.25× downscales (the
-    measured profile dead band dies here — the planted
-    profile invisible at native and in native tiles is found
-    at 0.552/0.651 by the downscale passes); an on-screen-
-    scale tiled pass when the shot magnifies its raw (every
-    face also evaluated at its effective on-screen scale);
-    2× for small natives. Returns {faces, review_band,
-    passes} with every face's raw box, score, landmarks,
-    REVIEW flag and eye path. Raises FaceCheckUnavailable
-    when the detector cannot run."""
-    img = _read_image(image_path)
+def _enumerate_dets(img, max_magnification=1.0):
+    """The multi-scale detection core (Batch 16, Class G,
+    C9): every scale enumerate_backing searches, as raw
+    detections mapped to image coordinates + the pass
+    list. Redetection consumes THIS core — before the
+    split, redetection ran the detector once at native
+    scale, so a face enumeration found at 0.5x or 2x
+    could be 'not_found' by the very check meant to
+    confirm it."""
     h, w = img.shape[:2]
     dets, passes = [], []
 
@@ -411,6 +499,23 @@ def enumerate_backing(image_path, max_magnification=1.0):
                        "detections": count})
     if w < 960:
         run("upscale-2x", _scaled(img, 2.0), 2.0)
+    return dets, passes
+
+
+def enumerate_backing(image_path, max_magnification=1.0):
+    """Enumerate faces on the RAW backing asset, at multiple
+    scales, unioned: native; 0.5× and 0.25× downscales (the
+    measured profile dead band dies here — the planted
+    profile invisible at native and in native tiles is found
+    at 0.552/0.651 by the downscale passes); an on-screen-
+    scale tiled pass when the shot magnifies its raw (every
+    face also evaluated at its effective on-screen scale);
+    2× for small natives. Returns {faces, review_band,
+    passes} with every face's raw box, score, landmarks,
+    REVIEW flag and eye path. Raises FaceCheckUnavailable
+    when the detector cannot run."""
+    img = _read_image(image_path)
+    dets, passes = _enumerate_dets(img, max_magnification)
     out = classify_detections(dets)
     out["passes"] = passes
     return out
@@ -700,8 +805,15 @@ def redetection_outcome(image_path, claimed_box):
     the claimed box, else 'not_found'. An item-9 adjudication
     stands only on a 'not_found' outcome it did not choose
     the parameters for."""
-    dets = detect_faces(image_path)
-    for d in dets:
+    # Batch 16 (Class G, C9): the outcome is computed
+    # from the SAME multi-scale search enumeration
+    # uses — a face found only at 0.5x or 2x is 'found'
+    # here too; the single native-scale pass this
+    # replaced could contradict the enumeration it was
+    # meant to confirm.
+    img = _read_image(image_path)
+    dets, _passes = _enumerate_dets(img, 1.0)
+    for d in classify_detections(dets)["faces"]:
         if _iou(d, claimed_box) >= ADJUDICATION_IOU:
             return "found"
     return "not_found"
@@ -725,9 +837,13 @@ def redetection_outcome_region(image_path, region):
     y1 = min(h, int(math.ceil(region["y"] + region["h"])))
     if x1 - x0 < 4 or y1 - y0 < 4:
         return "not_found"
-    dets = _detect_on_image(img[y0:y1, x0:x1],
-                            SCORE_THRESHOLD)
-    return "found" if dets else "not_found"
+    # Batch 16 (Class G, C9): same multi-scale core as
+    # enumeration, run on the region — a face small in
+    # its region is searched at 2x here too, not only
+    # at the region's native scale.
+    dets, _passes = _enumerate_dets(img[y0:y1, x0:x1], 1.0)
+    faces = classify_detections(dets)["faces"]
+    return "found" if faces else "not_found"
 
 
 # --- input validation -------------------------------------------
@@ -1418,8 +1534,30 @@ def _evaluate_face(face, ci, carrier, chain, spec,
         vx1 = min(box["x"] + box["w"], width)
         vy1 = min(box["y"] + box["h"], height)
         if view is not None:
-            vx0, vy0 = max(vx0, view[0]), max(vy0, view[1])
-            vx1, vy1 = min(vx1, view[2]), min(vy1, view[3])
+            # Batch 16 (Class G, E1/N7): the view clip
+            # passes through the SAME camera transform
+            # as the face — the carrier's base box lives
+            # in view coordinates, and under a DocPage
+            # camera the view's screen footprint moves
+            # and scales with it. Clipping to the STATIC
+            # base box judged coverage against a window
+            # the viewer never saw (measured: gate PASS
+            # at true coverage 0.8146). Chains without a
+            # camera stage (photo/backdrop) keep the
+            # static clip.
+            vrect = view
+            cam = chain.cam_at(frame, frames_total,
+                               duration_s, fps)
+            if cam is not None:
+                vb = _map_box(cam, {
+                    "x": view[0], "y": view[1],
+                    "w": view[2] - view[0],
+                    "h": view[3] - view[1]})
+                vrect = (vb["x"], vb["y"],
+                         vb["x"] + vb["w"],
+                         vb["y"] + vb["h"])
+            vx0, vy0 = max(vx0, vrect[0]), max(vy0, vrect[1])
+            vx1, vy1 = min(vx1, vrect[2]), min(vy1, vrect[3])
         vis = {"x": vx0, "y": vy0, "w": vx1 - vx0,
                "h": vy1 - vy0}
         if vis["w"] <= 0 or vis["h"] <= 0:

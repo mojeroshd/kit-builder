@@ -187,10 +187,26 @@ def measure_band(img_with, img_without, spec_path=None):
                 spec_path)}
 
 
+INK_DROP_SUM = 120  # 3 channels x INK_DROP's 40 levels
+
+
 def ink_mask(img):
-    """Dark glyph ink on a light page."""
+    """Glyph ink, page-relative and TWO-SIDED (v2.11
+    Batch 16, Class G — the Xingchi light-ink shape):
+    ink is a pixel deviating from the page's own
+    background (the median channel-sum) by more than
+    the shared drop, in EITHER direction. The old
+    absolute dark-only rule (sum < 300) found NO ink
+    on a dark page with light type — the derivation
+    reported no lines and every downstream judgement
+    (band containment included) went vacuous. The
+    drop matches measure_text_block's INK_DROP so
+    derivation and containment share ONE ink
+    definition."""
     arr = _arr(img)
-    return arr.sum(axis=2) < INK_MAX_SUM
+    sums = arr.sum(axis=2)
+    bg = int(np.median(sums))
+    return np.abs(sums - bg) > INK_DROP_SUM
 
 
 def slicing(img_without, bounds, x_range=None):

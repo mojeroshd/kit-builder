@@ -176,11 +176,18 @@ def _extract_ink(im):
     hist = im.histogram()
     paper = max(range(256), key=lambda i: hist[i])
     thresh = paper - INK_DROP
+    # Batch 16 (Class G, light-ink): the extraction is
+    # two-sided — ink deviates from the paper tone by
+    # INK_DROP in EITHER direction. The one-sided rule
+    # found "no ink" on a dark page with light type and
+    # the derivation went vacuous (the same definition
+    # pixel_oracle.ink_mask now shares).
+    thresh_hi = paper + INK_DROP
     fx, fy = int(w * FRAME), int(h * FRAME)
     raw = set()
     for y in range(h):
         for x in range(w):
-            if px[x, y] < thresh:
+            if px[x, y] < thresh or px[x, y] > thresh_hi:
                 raw.add((x, y))
     # Speckle removal (v2.9, B-F6; strengthened v2.11): a
     # pixel with fewer than TWO ink neighbours is scan
