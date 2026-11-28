@@ -475,3 +475,6 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L469 (toolchain/library (chart sweep, K2b)): An uncommitted suite is not evidence, and a skip is a governed record or it blocks
 - L470 (publication (Gate 5, item 43)): Approval belongs on the act that can do the harm — a gate on the wrong act manufactures its own bypass
 - L471 (publication (Gate 5, item 43)): A call that must never produce an effect carries no parameter for it — absence, not a default, is the construction
+- L472 (library-render): A stream-copy identity model built on a decode-ordered comparison predicted packet splits that do not exist and missed the actual per-chunk head-packet rewrite; the first GREEN run failed packet-identity on one segment and not the other (the segments whose chunks happened to align).
+- L473 (library-render): A 2.3-hour join whose record explains barely half its wall, and a join that re-decodes finished segments to re-prove what the chunk jobs had already proven minutes earlier.
+- L474 (library-render): A planted in-chunk timeline glitch could not be evidenced by the driver's own evidence writer (contract refusal), and honest chunks with an unreduced rate spelling were refused at the chunk job.
