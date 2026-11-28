@@ -467,3 +467,6 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L461 (library-tools): A must-refuse fixture derives successfully — the refusal branch exists but the plant never reaches it, and the failure looks like a derivation bug.
 - L462 (library-tools): A long-standing control case flips to INCOMPLETE after a new equality check lands, although the planted field cannot affect the derived result.
 - L463 (library-tests): A representation change fans out into a dozen frozen suites whose failures say nothing about the new mechanism — only that their fixture data predates it.
+- L464 (library-checks): A cue and its ASR atoms corrupted together (both omitting the same words) passed the sealed-alignment cross-validation that existed to catch exactly that corruption.
+- L465 (library-checks): Deleting the boundary exemption per adjudication turned the genuine E10 corpus red with 14 boundary charges, none of them a real omission.
+- L466 (library-checks): The new per-shot coverage check charged genuine E10 shots for boundary words their neighbours displayed, and missed charging the shot that actually displayed a point-stamped first word.
