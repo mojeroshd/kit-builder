@@ -141,19 +141,92 @@ coordinator two-stage acceptance per segment.
   scoped live row applies.
 
 ### B17-11 Authority + era pinning (NEW group)
-- [ ] DuckA-F13: H13 face floor applies UNCONDITIONALLY; no
+- [x] DuckA-F13: H13 face floor applies UNCONDITIONALLY; no
       self-declared version string selects a regime (version read from
       the sealed schema, never the payload).
-- [ ] Era/regime selection NEVER derives from wall-clock or git commit
+      LANDED: the `_vt` stamp condition is deleted from the
+      floor in _d6_trust_errors; the stamp is reported in the
+      message, never consulted (suite B17-A11-1/1b).
+      Pre-declared verdict change: test_v211_batch2.py A1's
+      stamp partition (the Batch 15 §3.2 decisiveness) is
+      rewritten — the face FAIL now fires under every stamp;
+      its fixture strips face content explicitly because the
+      trust-model builder now models the current writer.
+      Fixture migration: test_trust_model.build_current_record
+      carries the current writer's shape (no version stamp;
+      face-era content, as build_210 added it).
+- [x] Era/regime selection NEVER derives from wall-clock or git commit
       dates (S-6/DuckA-F6, CP-2). Legacy treatment = closed episode-id
       allowlist (E1..E10) in code; new episodes always current regime.
-- [ ] CP-1: markerless governed records receive the FULL current check
+      LANDED in the verify record's own fix shapes, with the
+      allowlist form NOT adopted (Segment A build,
+      2026-11-28): (i) S-6 — _is_governed now governs a
+      full-timestamp first seal dated before the cutoff (the
+      timestamp format postdates the cutoff; every shipped
+      pre-cutoff seal E1–E8 is date-only, so such a seal is
+      self-contradictory and can only be clock-minted);
+      date-only seals keep the shipped grandfathering,
+      including the Batch 16 D3 at-cutoff carve-out. The
+      episode-id allowlist was not adopted: the record's
+      episode string is itself self-declared metadata (the
+      class this group exists to kill), E9/E10's records
+      live outside this repo so a path binding is
+      unverifiable here, and the timestamp leg is equivalent
+      on every record_stage-constructible case (record_stage
+      cannot mint a date-only seal). (ii) CP-2 —
+      check_render's adjudication proof orders by commit
+      ANCESTRY only (merge-base --is-ancestor; ancestry-first
+      pickaxe); every commit-time comparison and the
+      recorded_on agreement leg are deleted, and the
+      negative-tests case that asserted the time leg is
+      migrated to the ancestry pair. Pre-declared fixture
+      migration: test_v211_batch2.py D1/D2's "old record"
+      seals are date-only now (the era's true format — the
+      timestamp shape they used is the S-6 shape itself);
+      their git-date assertions are unchanged. Same class,
+      found in regression: test_v211_batch15.py B15-B2's
+      "genuinely pre-governance" control entry carried a
+      full-timestamp seal dated 2026-11-22 — the S-6 shape
+      again; migrated to the date-only form, assertion
+      unchanged (governed case still era-FAILs, control
+      passes; verified by direct construction and in the
+      full suite run).
+- [x] CP-1: markerless governed records receive the FULL current check
       set (A4 proof + X7 plan); the X7 2026-11-24 date hole closes.
-- [ ] CP-3: gate→row mapping completed (final_gates:sync_offset,
+      LANDED: _stage_check_proof / _stage_check_quote_plan
+      gate on rules_bound OR _markerless_governed (the
+      predicate stage_rule_errors already used); _x7_binds
+      binds every governed entry unconditionally, the
+      release-date path remaining for grandfathered entries
+      (suite B17-A11-3/3c/3d). Pre-declared verdict change:
+      test_v211_batch2.py D4 — its governed cutoff-day entry
+      was the CP-1 hole enshrined as a control; X7 now binds
+      it (assertIn), while the A4 proof assertion stands
+      (the proof's own PROOF_FROM gate is unchanged).
+- [x] CP-3: gate→row mapping completed (final_gates:sync_offset,
       render_chunks rows exist and are exercised).
-- [ ] S-4: still_preflight executes ONLY the ResolvedSpec (INV-2) and
+      LANDED: both keys added to docs/CONTROL-PLAN.md's
+      mapping (sync_offset under its spec disposition —
+      DELIVERABLE-SPEC.md "join audio handling";
+      render_chunks under rows A1c + K2a, both evidenced in
+      its code). B13-10's mapping check passes on the final
+      tree; full mechanical drift-checking of the mapping
+      remains Segment D (B17-10), as designed.
+- [x] S-4: still_preflight executes ONLY the ResolvedSpec (INV-2) and
       stamps the hash of what it actually executed.
-- [ ] Fixtures: "2.9"-stamp record; backdated-clock episode;
+      LANDED in its S-4 substance: still_preflight reads the
+      --limits / --spec bytes ONCE from the paths it
+      executes, loads the spec from those bytes
+      (load_spec_bytes, the P-3 pattern), and stamps the
+      receipt's config_sha256 / spec_sha256 from the same
+      bytes — executed == stamped by construction; a
+      custom-path run's receipt now refuses at the seal as
+      stale against the shipped files, loudly (suite
+      B17-A11-6). The per-episode ResolvedSpec object
+      itself is B17-3's authority (Segment C); the seal
+      side compares against the shipped spec until then
+      (see B17-1's note).
+- [x] Fixtures: "2.9"-stamp record; backdated-clock episode;
       markerless text_lock; custom --spec/--limits attempt.
 - Exit: all four shapes judged under the current regime.
 

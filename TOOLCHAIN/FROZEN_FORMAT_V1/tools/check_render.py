@@ -135,13 +135,15 @@ ADJUDICATED — visible in the report, counted separately, never as
 PASS, and it does not fail the run. An entry bound to a different
 artifact does not apply (fail closed, with a loud note).
 PRE-REGISTRATION IS PROVEN, NOT ASSERTED (v2.6, red-team B2): the
-register must be a git-committed file, clean as run; the entry's
-introducing commit must agree with recorded_on under the seal
-convention; and that commit must not postdate the artifact it
-excuses (for a segment artifact: nor the artifact hash's first
-citation in the packet's own records). A register fabricated after
-a FAIL — uncommitted, or committed afterwards — does not apply,
-however it is dated. See adjudication_proof(). check_id
+register must be a git-committed file, clean as run; and the
+entry's introducing commit must be an ancestor-or-equal of the
+artifact's first appearance (for a segment artifact: of the
+artifact hash's first citation in the packet's own records).
+Ordering is by commit ancestry only — neither wall-clock nor
+git commit dates are proof inputs (v2.11 Batch 17, CP-2). A
+register fabricated after a FAIL — uncommitted, or committed
+afterwards — does not apply, however it is dated. See
+adjudication_proof(). check_id
 format: "<section>:<shot_id>:<metric>", e.g. "I:E8_52:map_visibility"
 or "A:E8_09:plate_lead" — derived from the failure line's own
 section, shot and metric (see derive_check_id). --outcomes-out FILE
@@ -335,26 +337,33 @@ def overlap(a, b):
 # FAIL — dated "today", bound to the hash the FAIL itself
 # reported — turned the run ADJUDICATED (exit 0), and
 # render_chunks treats ADJUDICATED as non-blocking at the
-# full-render join. Pre-registration is now PROVEN from git
-# history, the repo's own seal pattern (episode_state.py's
-# _git_seal_errors: the ledger is the clock):
+# full-render join. Pre-registration is PROVEN from git history:
 #   1. the register file must be tracked by git and CLEAN against
 #      HEAD exactly as run (an uncommitted or edited register
 #      proves nothing);
 #   2. the entry must appear in the register's git history
-#      (pickaxe on its id, else its artifact hash); the OLDEST
-#      introducing commit is its registration moment, and
-#      recorded_on must agree with that commit under the seal
-#      convention (the recorded day measured from its end, 24 h
-#      tolerance, never before the recorded day's start);
-#   3. the entry's commit must not postdate the artifact it
-#      excuses: for a manifest artifact, the commit that
-#      introduced the manifest's current content (the entry may
-#      share that commit — the register rides with the artifact's
-#      first record, as E9's does — or precede it); for a segment
-#      artifact (a git-external video), the first commit OUTSIDE
-#      the register that cites the artifact's hash in the
-#      register's packet directory (the episode's own records).
+#      (pickaxe on its id, else its artifact hash); its
+#      registration commit is the pickaxe candidate that is an
+#      ancestor of every other candidate — its first appearance
+#      in the history's own order;
+#   3. the entry's commit must be an ancestor-or-equal of the
+#      artifact's first appearance: for a manifest artifact, the
+#      first commit holding the manifest's current content (the
+#      entry may share that commit — the register rides with the
+#      artifact's first record, as E9's does — or precede it);
+#      for a segment artifact (a git-external video), the first
+#      commit OUTSIDE the register that cites the artifact's
+#      hash in the register's packet directory (the episode's
+#      own records).
+# v2.11 Batch 17 (CP-2): ordering is by commit ANCESTRY only.
+# The v2.6 proof also compared commit TIMES (recorded_on
+# agreement; entry-time vs artifact-time) — CONTROL-PLAN row
+# DATE rules that neither wall-clock nor git commit dates are
+# verdict inputs (a history-rewritten packet's verdict must
+# not depend on the clone's clock), so every time comparison
+# is deleted; recorded_on is no longer a proof input at all
+# (the caller's own recorded_on-vs-run-date sanity check in
+# main() is a separate, caller-side rule and stays).
 # Any missing link fails closed: the entry does not apply and the
 # line stays FAIL, with a loud note. Known residual, recorded in
 # docs/DECISIONS.md: a fabricator who re-commits the artifact
@@ -373,34 +382,48 @@ def _git_out(cwd, *argv, binary=False):
     return r.stdout if r.returncode == 0 else None
 
 
-def _parse_commit_time(raw):
+def _is_ancestor(repo_top, anc, desc):
+    """True when commit `anc` is an ancestor-or-equal of `desc`
+    (git merge-base --is-ancestor; a commit is its own
+    ancestor). Ordering by ancestry only — commit dates are
+    never consulted (v2.11 Batch 17, CP-2)."""
+    if anc == desc:
+        return True
     try:
-        t = datetime.datetime.fromisoformat(raw.strip())
-    except ValueError:
-        return None
-    if t.tzinfo is None:
-        t = t.replace(tzinfo=datetime.timezone.utc)
-    return t
+        r = subprocess.run(
+            ["git", "-C", str(repo_top), "merge-base",
+             "--is-ancestor", anc, desc],
+            capture_output=True, timeout=120)
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return r.returncode == 0
 
 
-def _pickaxe_oldest(repo_top, scope_args, marker):
-    """(commit_hash, commit_time) of the OLDEST commit whose diff
-    under scope_args changes the marker's occurrence count."""
-    out = _git_out(repo_top, "log", "--format=%H %cI", "-S", marker,
+def _ancestry_first(repo_top, commits):
+    """The candidate that is an ancestor of every other
+    candidate — the first appearance in the history's own
+    order — or None when the candidates diverge (no unique
+    first: a rewritten history fails closed)."""
+    uniq = list(dict.fromkeys(commits))
+    for cand in uniq:
+        if all(_is_ancestor(repo_top, cand, other)
+               for other in uniq):
+            return cand
+    return None
+
+
+def _pickaxe_first(repo_top, scope_args, marker):
+    """The registration commit for `marker`: among the commits
+    whose diff under scope_args changes the marker's occurrence
+    count, the ancestry-first one (see _ancestry_first)."""
+    out = _git_out(repo_top, "log", "--format=%H", "-S", marker,
                    "--", *scope_args)
     if not out:
         return None
-    best = None
-    for line in out.splitlines():
-        parts = line.split(" ", 1)
-        if len(parts) != 2:
-            continue
-        t = _parse_commit_time(parts[1])
-        if t is None:
-            continue
-        if best is None or t < best[1]:
-            best = (parts[0], t)
-    return best
+    commits = [ln.strip() for ln in out.splitlines() if ln.strip()]
+    if not commits:
+        return None
+    return _ancestry_first(repo_top, commits)
 
 
 def _committed_clean(path):
@@ -423,7 +446,9 @@ def _committed_clean(path):
 def adjudication_proof(reg_path, entry, artifact_sha, manifest_path,
                        segments_given, rec_on):
     """(ok, why_not) — the git proof of pre-registration for one
-    candidate entry, per the rules above."""
+    candidate entry, per the rules above. `rec_on` is accepted
+    for signature compatibility and deliberately NOT consulted:
+    recorded_on is not a proof input (v2.11 Batch 17, CP-2)."""
     committed, why = _committed_clean(Path(reg_path))
     if committed is None:
         return False, f"register {why}"
@@ -431,38 +456,22 @@ def adjudication_proof(reg_path, entry, artifact_sha, manifest_path,
     marker = entry.get("id") or entry.get("artifact_sha256")
     if not marker:
         return False, "entry carries neither an id nor an artifact hash"
-    found = _pickaxe_oldest(top, [rel], str(marker))
-    if found is None:
+    entry_commit = _pickaxe_first(top, [rel], str(marker))
+    if entry_commit is None:
         return False, ("entry is absent from the register's git "
-                       "history (never committed)")
-    entry_hash, entry_time = found
-    # recorded_on agreement, the seal convention: the recorded day
-    # measured from its END on the commit's own clock, 24 h
-    # tolerance, and never more than 24 h before its start.
-    tz = entry_time.tzinfo
-    day_end = (datetime.datetime(rec_on.year, rec_on.month, rec_on.day,
-                                 tzinfo=tz) + datetime.timedelta(hours=24))
-    if entry_time > day_end + datetime.timedelta(hours=24):
-        return False, (f"recorded_on {rec_on} disagrees with the "
-                       f"register's git history: the entry entered "
-                       f"history at {entry_time.isoformat()}, more "
-                       f"than 24 h after the recorded day")
-    if entry_time < day_end - datetime.timedelta(hours=48):
-        return False, (f"recorded_on {rec_on} disagrees with the "
-                       f"register's git history: the entry entered "
-                       f"history at {entry_time.isoformat()}, before "
-                       f"the recorded day")
+                       "history (never committed), or its "
+                       "introducing commits diverge")
     if not segments_given:
         # The artifact is the manifest file itself.
         mcommitted, mwhy = _committed_clean(Path(manifest_path))
         if mcommitted is None:
             return False, f"artifact (manifest) {mwhy}"
         mtop, mrel = mcommitted
-        log = _git_out(mtop, "log", "--format=%H %cI", "--", mrel)
-        art = None
+        log = _git_out(mtop, "log", "--format=%H", "--", mrel)
+        matching = []
         for line in (log or "").splitlines():
-            parts = line.split(" ", 1)
-            if len(parts) != 2:
+            cand = line.strip()
+            if not cand:
                 continue
             # K2a (W-09): the blob is hashed — capture it as
             # bytes and hash the blob itself. At v2.10 the
@@ -470,41 +479,40 @@ def adjudication_proof(reg_path, entry, artifact_sha, manifest_path,
             # re-encoded it, so a blob whose bytes are not
             # clean UTF-8 (or carry CRLF) hashed to a digest
             # of different bytes than git holds.
-            blob = _git_out(mtop, "show", f"{parts[0]}:{mrel}",
+            blob = _git_out(mtop, "show", f"{cand}:{mrel}",
                             binary=True)
             if blob is None:
                 continue
-            if hashlib.sha256(blob).hexdigest() != artifact_sha:
-                continue
-            t = _parse_commit_time(parts[1])
-            if t is not None and (art is None or t < art[1]):
-                art = (parts[0], t)
-        if art is None:
+            if hashlib.sha256(blob).hexdigest() == artifact_sha:
+                matching.append(cand)
+        if not matching:
             return False, ("the manifest's current content is absent "
                            "from its git history (never committed)")
-        if entry_time > art[1] and entry_hash != art[0]:
-            return False, (f"entry was committed at "
-                           f"{entry_time.isoformat()}, after the "
-                           f"artifact it excuses entered history at "
-                           f"{art[1].isoformat()} — not pre-registered")
+        art_commit = _ancestry_first(mtop, matching)
+        if art_commit is None:
+            return False, ("the manifest's git history diverges "
+                           "— its first appearance is unprovable")
+        if not _is_ancestor(top, entry_commit, art_commit):
+            return False, ("entry was committed after the "
+                           "artifact it excuses entered history "
+                           "(commit ancestry) — not pre-registered")
         return True, None
     # Segment artifact: a git-external video; its hash must be
     # cited by the episode's own records (any file in the
-    # register's packet directory except the register itself) no
-    # later than the entry's own commit.
+    # register's packet directory except the register itself) in
+    # a commit the entry's commit precedes or equals.
     packet_dir = Path(rel).parent.as_posix()
     scope = [packet_dir if packet_dir != "." else ".",
              f":(exclude){rel}"]
-    cited = _pickaxe_oldest(top, scope, artifact_sha)
-    if cited is None:
+    cited_commit = _pickaxe_first(top, scope, artifact_sha)
+    if cited_commit is None:
         return False, ("the segment artifact's hash is cited "
                        "nowhere in the packet's git history outside "
                        "the register — pre-registration unprovable")
-    if entry_time > cited[1] and entry_hash != cited[0]:
-        return False, (f"entry was committed at "
-                       f"{entry_time.isoformat()}, after the "
-                       f"artifact's first record at "
-                       f"{cited[1].isoformat()} — not pre-registered")
+    if not _is_ancestor(top, entry_commit, cited_commit):
+        return False, ("entry was committed after the "
+                       "artifact's first record (commit "
+                       "ancestry) — not pre-registered")
     return True, None
 
 

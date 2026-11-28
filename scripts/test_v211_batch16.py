@@ -218,9 +218,16 @@ def section_s(td):
         "adjudications_sha256": "a" * 64,
         "asr_words_sha256": "b" * 64,
         "asset_mix": {}, "cues_sha256": "c" * 64,
+        # Batch 17 (B17-11; Hark S-F10): probes is a
+        # LIST and stills a DICT in E9's measured
+        # record — this fixture had the two container
+        # types swapped, invisible while the era test
+        # read key presence only; the value-shape test
+        # exposes it. Types now match the measured
+        # record; assertions unchanged.
         "fps": 30, "pack_dir": "pack", "pack_sha256":
-        "d" * 64, "pool_sha256": "e" * 64, "probes": {},
-        "stills": [], "stills_dir": "stills",
+        "d" * 64, "pool_sha256": "e" * 64, "probes": [],
+        "stills": {}, "stills_dir": "stills",
         "layers": {n: "PASS" for n in (
             "geometry", "layout", "stills_pack",
             "validator", "window_gates", "word_sync")},
@@ -2966,6 +2973,14 @@ def section_q(td):
             "own entry",
             "Grandfathered entries keep D6 in the "
             "attestation set",
+            # Batch 17 (B17-11): two doc lines naming
+            # the SAME retained date-only disposition
+            # (no new exemption — the S-6 leg REMOVES
+            # the timestamp form of it).
+            "Date-only pre-cutoff seals stay "
+            "grandfathered",
+            "only for grandfathered entries, whose "
+            "era the sealed",
         ),
     }
     offenders = []

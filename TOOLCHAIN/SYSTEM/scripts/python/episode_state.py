@@ -619,6 +619,19 @@ def _is_governed(entry):
     is grandfathered; an entry with no parseable seal and no
     declared date cannot prove it predates governance, so it is
     governed (fail closed).
+
+    v2.11 Batch 17 (B17-11b; red-team S-6/DuckA-F6): a FULL
+    TIMESTAMP seal dated BEFORE the cutoff is governed too.
+    The timestamp seal format postdates the cutoff — every
+    shipped pre-cutoff seal (E1–E8) is date-only — so a
+    timestamp predating the cutoff is self-contradictory: it
+    can only have been minted by the current tooling on a
+    backdated clock, and a clock-minted "legacy" episode sheds
+    the whole governed regime under the old reading. Era from
+    content and format, never from the stamp's date alone.
+    Date-only pre-cutoff seals stay grandfathered (the honest
+    shipped shape), and the date-only at-cutoff carve-out is
+    unchanged.
     """
     moment, is_timestamp = _first_seal(entry)
     cutoff = _parse_date(GOVERNANCE_CUTOFF)
@@ -627,7 +640,7 @@ def _is_governed(entry):
             return True
         if moment.date() == cutoff:
             return is_timestamp
-        return False
+        return is_timestamp
     declared = _parse_date(entry.get('date'))
     if declared is not None:
         return declared > cutoff
@@ -1885,6 +1898,35 @@ def _pre_receipt_evidenced(record):
         return False
     if not _V22_CHARACTERISTIC_KEYS <= set(record):
         return False
+    # Batch 17 (B17-11; Hark S-F10): presence is not
+    # evidence — the Batch 16 test read the key SET, so
+    # a full-shape record whose unread keys (the hashes
+    # and fields no seal leg consumes) carried nulls was
+    # "evidenced" and sealed. Every characteristic key
+    # must carry a value of the era writer's kind,
+    # measured on E9's genuine record: hashes are
+    # 64-hex strings, created / pack_dir / stills_dir
+    # are non-empty strings, fps is a positive number,
+    # asset_mix / stills are dicts, probes is a list.
+    for key in _V22_CHARACTERISTIC_KEYS:
+        value = record.get(key)
+        if key.endswith('_sha256'):
+            if not isinstance(value, str) or not re.fullmatch(
+                    r'[0-9a-f]{64}', value):
+                return False
+        elif key in ('created', 'pack_dir', 'stills_dir'):
+            if not isinstance(value, str) or not value.strip():
+                return False
+        elif key == 'fps':
+            if not isinstance(value, (int, float)) \
+                    or isinstance(value, bool) or value <= 0:
+                return False
+        elif key in ('asset_mix', 'stills'):
+            if not isinstance(value, dict):
+                return False
+        elif key == 'probes':
+            if not isinstance(value, list):
+                return False
     layers = record.get('layers')
     if not isinstance(layers, dict) \
             or set(layers) != _V22_LAYERS:
@@ -2863,18 +2905,28 @@ def _d6_trust_errors(entry, base, preflight,
                 'binding-level pass (v2.11 Batch 15, C3)')
         if _is_receipt_era(preflight) \
                 and not _is_face_era(preflight):
-            _vt = _version_tuple(preflight.get('version'))
-            if _vt is None or _vt >= (2, 10):
-                fails.append(
-                    P + ': the bound preflight record is '
-                    'receipt-era but carries no face-era '
-                    'content, while its writer is a '
-                    'face-era writer (version '
-                    + repr(preflight.get('version'))
-                    + ') — the face fields were stripped '
-                    'or the writer was bypassed; a face '
-                    'FAIL cannot be edited into silence '
-                    '(v2.11 Batch 15, H13)')
+            # v2.11 Batch 17 (B17-11a; red-team DuckA-F13):
+            # the floor used to fire only when the record's
+            # own version stamp was absent or >= 2.10 — the
+            # record's self-declared stamp selected the
+            # regime, so stamping "2.7"/"2.9" silenced it.
+            # The floor is UNCONDITIONAL now: a governed
+            # entry binding a receipt-era record binds a
+            # record the current writer produced, and the
+            # current writer always emits face-era content.
+            # The stamp is reported, never consulted.
+            fails.append(
+                P + ': the bound preflight record is '
+                'receipt-era but carries no face-era '
+                'content — under the current regime the '
+                'writer always emits face-era content, '
+                'whatever version stamp the record carries '
+                '(stamp ' + repr(preflight.get('version'))
+                + ' is not consulted) — the face fields '
+                'were stripped or the writer was bypassed; '
+                'a face FAIL cannot be edited into silence '
+                '(v2.11 Batch 15, H13; v2.11 Batch 17, '
+                'B17-11)')
     # v2.11 (Class A1, control row A1b): the narration the
     # samples were gated on is re-derived at seal time — the
     # preflight record's narration_sha256 is recomputed from
@@ -4159,7 +4211,19 @@ def _x7_binds(entry):
     seal), an absent or unparseable date binds (fail
     closed), and a pre-adoption entry — which carries no
     X7 attestation — keeps its era exactly as the sealed
-    corpus does."""
+    corpus does.
+
+    v2.11 Batch 17 (B17-11c; CONTROL-PLAN CP-1): a GOVERNED
+    entry binds unconditionally. The date machinery keys X7
+    to its rule-release date (2.10 -> 2026-11-25), one day
+    after the governance cutoff, so a governed text_lock
+    first-sealed on the cutoff day itself escaped the plan
+    check while every other governed check bound it.
+    Governance is the regime; the release-date path remains
+    only for grandfathered entries, whose era the sealed
+    corpus fixes."""
+    if _is_governed(entry):
+        return True
     return _rule_binds('text_lock', 'X7',
                        _applicability_date(entry))
 
@@ -4251,6 +4315,46 @@ def _quote_errors(base, entry):
         if folder.is_dir():
             corpus_files.extend(
                 p for p in sorted(folder.rglob('*')) if p.is_file())
+    # Batch 17 (B17-11; Hark seed r6v): the claim ledger
+    # is not corpus WHEREVER it sits. H14 excluded it by
+    # location (the packet root scan never picked it
+    # up), so a ledger filed under sources/ or
+    # transcripts/ silently joined the corpus and a
+    # fabricated quotation restated only there verified
+    # itself. The exclusion is a content rule: a file
+    # bound as the entry's claim_ledger evidence, or
+    # whose first line is a CSV header naming a claim
+    # column (the csv-claim-header signature), is never
+    # corpus.
+    _ledger_paths = set()
+    _ev = entry.get('evidence')
+    _ev_files = _ev.get('files') if isinstance(_ev, dict) \
+        else None
+    _ledger_spec = _ev_files.get('claim_ledger') \
+        if isinstance(_ev_files, dict) else None
+    if isinstance(_ledger_spec, dict) \
+            and isinstance(_ledger_spec.get('artifact'), str):
+        try:
+            _ledger_paths.add(_artifact_path(
+                base, _ledger_spec['artifact']).resolve())
+        except (OSError, ValueError):
+            pass
+
+    def _is_claim_ledger(p):
+        try:
+            if p.resolve() in _ledger_paths:
+                return True
+            first = p.read_text(
+                encoding='utf-8', errors='ignore'
+            ).splitlines()[0]
+        except (OSError, IndexError):
+            return False
+        fields = [f.strip().strip('"').lower()
+                  for f in first.split(',')]
+        return 'claim' in fields
+
+    corpus_files = [p for p in corpus_files
+                    if not _is_claim_ledger(p)]
     # Case-insensitive name matching (R5-#7/#28): the real packet
     # file is research-brief.md, which the old case-sensitive
     # '*Research_Brief*' glob never matched — the brief silently
@@ -4508,26 +4612,41 @@ def _stage_check_quotes(record, stage, entry, base,
 
 def _stage_check_proof(record, stage, entry, base,
                        record_path=None):
-    if stage != 'text_lock' or not rules_bound(record):
+    if stage != 'text_lock' or not (rules_bound(record)
+                                    or _markerless_governed(
+                                        record, entry)):
         # Legacy records (no stage_rules marker) are
         # rules-vacuous by the system's own doctrine — the
         # trio never adjudicated them, and the shared set
         # must not start doing so on the transition path
         # (the shipped e3/e4/e5 packets are the standing
         # proof: their quotations predate the corpus rule).
+        # v2.11 Batch 17 (B17-11c; CONTROL-PLAN CP-1): the
+        # markerless-governed carve-out of _stage_check_proof
+        # applies here identically — the X7 plan check runs
+        # on the transition path for governed records, with
+        # or without the marker.
         return []
     return _proof_errors(base, entry)
 
 
 def _stage_check_quote_plan(record, stage, entry, base,
                             record_path=None):
-    if stage != 'text_lock' or not rules_bound(record):
+    if stage != 'text_lock' or not (rules_bound(record)
+                                    or _markerless_governed(
+                                        record, entry)):
         # Legacy records (no stage_rules marker) are
         # rules-vacuous by the system's own doctrine — the
         # trio never adjudicated them, and the shared set
         # must not start doing so on the transition path
         # (the shipped e3/e4/e5 packets are the standing
         # proof: their quotations predate the corpus rule).
+        # v2.11 Batch 17 (B17-11c; CONTROL-PLAN CP-1): a
+        # MARKERLESS GOVERNED record is not legacy —
+        # stage_rule_errors already judges it by the full
+        # current set (H10), and the transition-path adapters
+        # now apply the same predicate, so the A4 proof runs
+        # there too. The marker is not a regime selector.
         return []
     return _quote_plan_errors(base, entry)
 

@@ -24,9 +24,11 @@ per-element plate lead (section A) + the ADJUDICATED outcome model
   * B2 fabrication (the red team's exact sequence): artifact
     committed, gate FAILs, register written afterwards with the
     run's hash and dated today — uncommitted -> FAIL; then
-    committed to git -> still FAIL (the entry postdates the
-    artifact). A recorded_on forged 3 days before its commit ->
-    FAIL.
+    committed to git -> still FAIL (the entry's commit is a
+    descendant of the artifact's first appearance). A recorded_on
+    forged 3 days before its commit still adjudicates when the
+    ancestry holds (v2.11 Batch 17, CP-2: dates are not proof
+    inputs; ancestry is).
   * ERROR: a corrupt (unreadable) manifest -> CHECK ERROR outcome
     (never a content FAIL), exit 1, outcomes JSON overall ERROR.
   * BLOCKED: a segments file naming a missing video -> pixel
@@ -302,18 +304,29 @@ def main() -> int:
                and "CHECK FAIL" in r.stdout,
                r.stdout[-400:])
 
-        # Forged recorded_on: entry committed today but claiming a
-        # date three days earlier than its commit -> FAIL.
+        # v2.11 Batch 17 (CP-2) migration: recorded_on is no
+        # longer a proof input — ordering is commit ANCESTRY
+        # only (CONTROL-PLAN row DATE: neither wall-clock nor
+        # git commit dates are verdict inputs). The pre-Batch-17
+        # case ("recorded_on forged 3 days before its commit ->
+        # FAIL") asserted the deleted time-agreement leg. The
+        # entry below claims a date three days before its
+        # commit, but its introducing commit IS an
+        # ancestor-or-equal of the artifact's first appearance
+        # (they ride in the same first commit), so the proof
+        # passes and the line adjudicates; the fabrication
+        # direction is covered by the B2 sequence above, whose
+        # register commit is a DESCENDANT of the artifact's.
         forged = {**entry, "recorded_on":
                   (today - datetime.timedelta(days=3)).isoformat()}
         adj_p.write_text(json.dumps([forged]))
         git(td, "add", "adjudications.json")
         git(td, "commit", "-q", "-m", "forged date", date=noon)
         r, oc = run_check(118, ["--adjudications", str(adj_p)])
-        expect("B2 forged recorded_on (3 days before its commit) "
-               "-> FAIL, exit 1, git-proof note",
-               r.returncode == 1 and oc.get("overall") == "FAIL"
-               and "git proof fails" in r.stdout,
+        expect("B2/CP-2 recorded_on disagreeing with its commit "
+               "still adjudicates (ancestry is the proof, "
+               "dates are not) -> ADJUDICATED, exit 0",
+               r.returncode == 0 and oc.get("overall") == "ADJUDICATED",
                r.stdout[-400:])
 
         # --- ERROR: corrupt input is a checker malfunction ----------

@@ -154,7 +154,7 @@ def build_current_record(tmp, dirty=False, stale_tool=False):
     if stale_tool:
         tools["window_gates.py"] = "0" * 64
     record = {
-        "tool": "still_preflight.py", "version": "2.7",
+        "tool": "still_preflight.py",
         "shotlist_sha256": sha(sl_raw),
         "manifest_sha256": sha(mf_raw),
         "window_gates": gates,
@@ -169,6 +169,21 @@ def build_current_record(tmp, dirty=False, stale_tool=False):
             "exit_status": "complete",
         },
     }
+    # v2.11 Batch 17 migration (B17-11): this builder models
+    # the CURRENT writer, and the current writer (a) stamps
+    # no version — the "2.7" stamp this builder carried was
+    # the DuckA-F13 shape itself (a receipt-era, non-face-era
+    # record selecting its regime by self-declared stamp) —
+    # and (b) always emits face-era content, exactly as
+    # build_210 below adds it. The builder now carries that
+    # content directly; build_210's additions are redundant
+    # but harmless.
+    record["layers"]["face_overlap"] = "PASS"
+    record["face_check"] = {"tool": "face_overlap/2.10",
+                            "violations": []}
+    record["manifest_540p_sha256"] = "ab" * 32
+    record["receipt"]["tools"]["face_overlap.py"] = sha(
+        (tools_dir / "face_overlap.py").read_bytes())
     return seal(record)
 
 

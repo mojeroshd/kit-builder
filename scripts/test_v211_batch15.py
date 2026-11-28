@@ -1080,8 +1080,16 @@ def b15_b(td):
            len(errs) > 0
            and any("era" in e.lower() for e in errs),
            str(errs)[:240])
+    # Batch 17 (B17-11b; S-6): the genuinely
+    # pre-governance seal form is DATE-ONLY — every
+    # shipped pre-cutoff seal (E1–E8) is date-only,
+    # and a full-timestamp seal predating the
+    # governance cutoff is the S-6 clock-minted shape
+    # itself, which _is_governed now governs. The
+    # control's entry takes the era's true form; the
+    # assertion is unchanged.
     legacy_entry = {"date": "2026-11-22",
-                    "sealed_on": "2026-11-22T12:00:00+00:00",
+                    "sealed_on": "2026-11-22",
                     "preflight": entry["preflight"]}
     errs = E._d6_machine_errors(legacy_entry, pkt)
     expect("B15-B2 control: the same stripped record "

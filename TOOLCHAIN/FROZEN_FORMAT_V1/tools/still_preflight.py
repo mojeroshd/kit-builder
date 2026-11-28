@@ -738,13 +738,27 @@ def main() -> int:
         print("no preflight record written — the full render "
               "must not start")
         return 1
-    limits = json.loads(Path(a.limits).read_text())
+    # v2.11 Batch 17 (B17-11e; red-team S-4): the limits and
+    # spec bytes are read ONCE, here, from the paths this run
+    # actually executes (--limits / --spec), and the receipt
+    # below stamps the hashes of THESE bytes. Before this
+    # fix the run executed whatever the flags named but
+    # stamped the shipped files' hashes, so a custom-path
+    # run sealed as if it had run the shipped config.
+    # Executed == stamped, by construction (INV-2: the
+    # seal's stale-config/stale-spec comparisons now judge
+    # the bytes the run consumed; a custom-path run's receipt
+    # no longer matches the shipped files and the seal
+    # refuses it as stale, loudly).
+    limits_raw = Path(a.limits).read_bytes()
+    limits = json.loads(limits_raw)
     # v2.11 Batch 13 (W5): word-sync tolerances from the
     # ONE deliverable spec; hard reads, fail closed.
     sys.path.insert(0, str(Path(__file__).resolve()
                            .parent))
     import deliverable_spec
-    _spec_ws = deliverable_spec.load_spec(a.spec)
+    spec_raw = Path(a.spec).read_bytes()
+    _spec_ws = deliverable_spec.load_spec_bytes(spec_raw)
     gates_l = limits.get("gates") or {}
     asr_raw = Path(a.asr_words).read_bytes()
     asr_doc = json.loads(asr_raw)
@@ -1143,22 +1157,22 @@ def main() -> int:
         git_dirty = bool(porcelain.strip())
     except (OSError, subprocess.SubprocessError):
         git_commit, git_dirty = None, None
-    limits_p = HERE.parent / "src" / "limits.json"
-    spec_p = HERE.parent / "src" / "deliverable-spec.json"
     receipt = {
         "run_id": hashlib.sha256(
             (record_created := datetime.now(timezone.utc).isoformat())
             .encode() + shotlist_raw).hexdigest()[:16],
         "tools": receipt_tools,
-        "config_sha256": (sha256_bytes(limits_p.read_bytes())
-                          if limits_p.is_file() else None),
+        # v2.11 Batch 17 (B17-11e; S-4): these hashes are of
+        # the bytes this run EXECUTED (read once at the
+        # word-sync layer from --limits / --spec), not of the
+        # shipped files — executed == stamped by construction.
+        "config_sha256": sha256_bytes(limits_raw),
         # Batch 16 (H9): the deliverable spec's hash joins
         # the receipt — the same binding the chunk
         # evidence carries at join, so every gate in the
         # chain names ONE spec. The seal compares it only
         # when present (pre-H9 receipts carry no field).
-        "spec_sha256": (sha256_bytes(spec_p.read_bytes())
-                        if spec_p.is_file() else None),
+        "spec_sha256": sha256_bytes(spec_raw),
         "git": {"commit": git_commit, "dirty": git_dirty},
         "exit_status": "complete",
     }
