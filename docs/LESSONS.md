@@ -462,3 +462,8 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L456 (library-checks): Deleting quote discovery turned Batch 2's record/transition fabricated-quote refusals into clean records, although the M2 property (one check set, three paths) was not itself being changed.
 - L457 (library-checks): The one shipped packet that binds a quotes_plan (E10) carries a permanent INCOMPLETE component for that binding, and any new text lock binding the now-required plan would refuse to seal on the evidence layer.
 - L458 (library-checks): Row 7's 'required unconditionally / at ANY attestation date' admitted three implementations whose effects ranged from zero reds to 29 suite reds plus four retro-failed sealed episodes.
+- L459 (library-tools): A derived highlight band silently drops the tail of a spoken line (a right-aligned amount after a wide space) while every other check passes.
+- L460 (library-tools): A correct derivation fails its containment fixture on exactly the messiest real page, inviting a 'fix' that widens bands across gutters toward the speck.
+- L461 (library-tools): A must-refuse fixture derives successfully — the refusal branch exists but the plant never reaches it, and the failure looks like a derivation bug.
+- L462 (library-tools): A long-standing control case flips to INCOMPLETE after a new equality check lands, although the planted field cannot affect the derived result.
+- L463 (library-tests): A representation change fans out into a dozen frozen suites whose failures say nothing about the new mechanism — only that their fixture data predates it.
