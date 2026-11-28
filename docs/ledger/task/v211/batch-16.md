@@ -1464,14 +1464,16 @@ See §0 for the run matrix. The headline results:
   extension deviates from OQ-12's literal UNION
   wording (§5, Class G). Recorded for the owner's
   ratification at merge; the synthesis direction
-  governs until then.
+  governs until then. Owner ratified 2026-11-28;
+  see DECISIONS.md.
 - R-B16-G2: Batch 7's D1 grep assertions
   (no "zoom" in Section D) stand unmet by design
   (§5 addendum): Section D maps the record's own
   spoken-line rects through the camera record
   while the band itself is oracle-measured. For
   the owner's ratification at merge alongside
-  R-B16-G1.
+  R-B16-G1. Owner ratified 2026-11-28; see
+  DECISIONS.md.
 - R-B16-F1: the E9/E10 masters' flash FAILs
   under the new checker (§6) are shipped-episode
   verdicts; per the standing rule they do not
