@@ -42,11 +42,15 @@ tools/render_chunks.py.
 import argparse
 import hashlib
 import json
+import sys
 import time
 from pathlib import Path
 
 import numpy as np
 from PIL import Image
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import seal_key  # noqa: E402
 
 # The pool holds trusted archival scans, several over 100 MP
 # (a 268 MP map stopped the first full-episode bake). The safety
@@ -89,6 +93,10 @@ def append_phase(record_path: Path, phase: dict) -> None:
     record["phases"] = [p for p in record.get("phases", [])
                          if p.get("name") != phase["name"]]
     record["phases"].append(phase)
+    # v2.11 Batch 17 (B17-1e): the shared run record is
+    # HMAC-signed at every write (see render_chunks'
+    # _write_run_record and tools/seal_key.py).
+    seal_key.sign_record(record)
     record_path.write_bytes((json.dumps(record, indent=1) + "\n").encode("utf-8"))
 
 

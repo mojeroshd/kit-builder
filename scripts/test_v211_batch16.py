@@ -477,18 +477,52 @@ def section_s(td):
            E._final_gates_binding_errors(
                fg_entry("2026-11-29T00:00:00+00:00"),
                pkt) != [])
-    run_ok = {"gate_outcomes": [{
-        "gate": "final_gates",
-        "check_id": "final_gates:final",
-        "outcome": "PASS", "file_sha256": want,
-        "spec_sha256": "s" * 64}]}
-    pkt = fg_packet("s-ok", {"deliverable":
-                             {"sha256": want}}, run_ok)
-    expect("B16-S5z the honest machine-bound PASS "
-           "seals clean",
-           E._final_gates_binding_errors(
-               fg_entry("2026-11-29T00:00:00+00:00"),
-               pkt) == [])
+    # Batch 17 (B17-1): the honest record is minted by
+    # the REAL recorder (INV-3) — render_chunks'
+    # record_gate_outcomes, HMAC-signing with this
+    # suite's OWN throwaway key — naming the in-force
+    # spec's real hash and a deliverable file present
+    # in the packet. The Batch 16 hand-typed run_ok
+    # (spec_sha256 "s"*64, no deliverable file in the
+    # packet, unsigned) is exactly Hark's S-F1 attack
+    # shape; under Batch 17 it refuses like one, so it
+    # can no longer pose as the honest control.
+    _rc_spec = importlib.util.spec_from_file_location(
+        "render_chunks_b16", TOOLS / "render_chunks.py")
+    _rc = importlib.util.module_from_spec(_rc_spec)
+    _rc_spec.loader.exec_module(_rc)
+    pkt = td / "s-ok"; pkt.mkdir()
+    (pkt / "final.mp4").write_bytes(b"film")
+    _key_file = td / "throwaway-seal-key.txt"
+    _key_file.write_text("batch16-throwaway-key\n",
+                         encoding="utf-8")
+    _old_env = os.environ.get("TAL_SEAL_HMAC_KEY_FILE")
+    os.environ["TAL_SEAL_HMAC_KEY_FILE"] = str(_key_file)
+    try:
+        _rc.record_gate_outcomes(
+            pkt / "run-record.json", [{
+                "gate": "final_gates",
+                "check_id": "final_gates:final",
+                "section": "",
+                "outcome": "PASS", "file_sha256": want,
+                "spec_sha256": E._in_force_spec_sha256()}])
+        _run_raw = (pkt / "run-record.json").read_bytes()
+        (pkt / "full-render-record.json").write_text(
+            json.dumps({"deliverable": {"sha256": want},
+                        "run_record": {
+                            "artifact": "run-record.json",
+                            "sha256": sha(_run_raw)}}),
+            encoding="utf-8")
+        expect("B16-S5z the honest machine-bound PASS "
+               "seals clean",
+               E._final_gates_binding_errors(
+                   fg_entry("2026-11-29T00:00:00+00:00"),
+                   pkt) == [])
+    finally:
+        if _old_env is None:
+            os.environ.pop("TAL_SEAL_HMAC_KEY_FILE", None)
+        else:
+            os.environ["TAL_SEAL_HMAC_KEY_FILE"] = _old_env
     pkt = fg_packet("s-e10", {
         "format_library": "Frozen Format v2.10 "
                           "(kit main 3303ae5)",

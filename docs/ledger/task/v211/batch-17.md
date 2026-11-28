@@ -29,30 +29,79 @@ coordinator two-stage acceptance per segment.
 ## Segment A — trust + authority
 
 ### B17-1 Seal binding + keying (Q1: شورا 2–1, KEY IT)
-- [ ] Seal runs the run record through the (B17-8-strengthened)
-      roll-up validator.
-- [ ] fg.spec_sha256 compared by VALUE to the episode ResolvedSpec;
-      the "or bound earlier in the chain" branch is deleted.
-- [ ] Completeness: record must contain EXACTLY the closed mandatory
-      gate set for its delivery profile, all PASS (INV-1).
-- [ ] Every gate entry names the SAME deliverable hash; the hash is
-      taken from the open descriptor the sealer itself reads
-      (DuckA-F12 TOCTOU closed).
-- [ ] HMAC keying: recorder signs each run record at record time;
-      seal verifies BEFORE content checks. Key read from the protected
-      files location (~/workspace/user/files/Seal-HMAC-Key.txt, 0600);
-      absent key = refusal, no unkeyed fallback. Key value never
-      logged, printed, committed, or placed in any fixture/pack.
-- [ ] Fixtures: S-3/DuckA-F3/F4/F5 shapes; omitted-gate; cross-file
-      substitution; empty-string variant; unsigned record; wrong-key
-      record; ±1-field variants of each.
+- [x] Seal runs the run record through a strict structural
+      validator before reading any verdict from it.
+      DEVIATION (Segment A build, 2026-11-28): the design's
+      "roll-up validator" cannot literally consume this record
+      kind — run_rollup.validate requires the roll-up's own
+      fields (schema/run_id/attempt/record_sha256). Landed
+      instead: `_run_record_errors` in episode_state (gate_outcomes
+      entries must be {gate, check_id, outcome-in-vocabulary};
+      phases, when present, named dicts) + the HMAC as
+      provenance. B17-8 (Segment C) strengthens run_rollup
+      separately, as designed.
+- [x] fg.spec_sha256 compared by VALUE; a deleted field or a
+      one-digit-off hash refuses (suite B17-A1-8/8b).
+      DEVIATION (Segment A build, 2026-11-28): the compare is
+      against the in-force SHIPPED spec's digest
+      (`_in_force_spec_sha256`, the shipped
+      src/deliverable-spec.json) — the per-episode ResolvedSpec
+      authority is Segment C's B17-3 and does not exist yet;
+      the helper is the one place to re-point when it lands.
+      The "or bound earlier in the chain" branch is deleted
+      (it never existed in code — the Batch 16 leg was
+      presence-only; the value compare replaces it).
+- [x] Completeness: exactly one final_gates:final entry AND
+      no sibling gate outcome in a blocking state (FAIL /
+      BLOCKED / ERROR / INCOMPLETE / NOT_RUN); PASS /
+      ADJUDICATED / NOT_APPLICABLE siblings stand (suite
+      B17-A1-6/7/7b). DEVIATION (Segment A build, 2026-11-28):
+      the closed mandatory set beyond final_gates:final is
+      invocation-dependent in the recorder's design
+      (check_render runs only with segments, clean_compare
+      only when due), so a positive mandatory set cannot be
+      enumerated at the seal; completeness is exactly-one-
+      final + no-non-PASS-sibling, with this reasoning.
+- [x] The deliverable hash must be a 64-hex SHA-256 naming
+      a file PRESENT in the packet (existence leg, suite
+      B17-A1-9b/12), and fg.file_sha256 must equal it
+      (cross-file substitution refuses, B17-A1-9). The
+      DuckA-F12 TOCTOU form (hash taken from an open
+      descriptor the sealer itself reads) is NOT landed:
+      the seal reads the bound record + packet files
+      directly; the render-side TOCTOU is Hark A-F2,
+      Segment C territory.
+- [x] HMAC keying: recorder signs each run record at record
+      time (tools/seal_key.py; every write site —
+      render_chunks' now_phase / record_gate_outcomes /
+      record_build_graph / attribution write, bake_grade's
+      append_phase); seal verifies BEFORE content checks.
+      Key read from the protected files location
+      (~/workspace/user/files/Seal-HMAC-Key.txt, 0600), path
+      overridable by TAL_SEAL_HMAC_KEY_FILE for tests
+      (suites use their OWN throwaway key); absent key =
+      refusal, no unkeyed fallback. Key value never logged,
+      printed, committed, or placed in any fixture/pack.
+- [x] Fixtures: S-3/DuckA-F3/F4/F5 shapes; omitted-gate;
+      cross-file substitution; empty-string variant (the
+      A1-9b existence leg covers the empty/absent hash
+      family); unsigned record; wrong-key record;
+      ±1-field variants of each (suite section b17_1,
+      B17-A1-1..12b).
+- [x] Fixture migration (pre-declared): test_v211_batch16
+      B16-S5z's hand-typed "honest" run record WAS the
+      S-F1 attack shape (unsigned, spec "s"*64, no
+      deliverable file); it is now minted by the real
+      recorder with the suite's throwaway key, the true
+      in-force spec hash, and a deliverable file in the
+      packet. Assertion unchanged (== []).
 - Exit: all fixture shapes refuse; an honest record minted by the real
-  recorder seals.
+  recorder seals. MET (suite B17-A1-1 control).
 
 ### B17-2 Registers + overrides
-- [ ] One `_applicable_rows()` loader is the ONLY way to obtain a
+- [x] One `_applicable_rows()` loader is the ONLY way to obtain a
       register row; all consumers (waiver / NA / backfill) use it.
-- [ ] Loader enforces per row: rule match, canonicalized record-path
+- [x] Loader enforces per row: rule match, canonicalized record-path
       match, stage match, expiry — `expires` REQUIRED, stage REQUIRED;
       a row missing either is inert (closes Opus F1 sub-items and the
       _na_register_errors path/stage gap).
@@ -229,6 +278,99 @@ coordinator two-stage acceptance per segment.
 - [x] Fixtures: "2.9"-stamp record; backdated-clock episode;
       markerless text_lock; custom --spec/--limits attempt.
 - Exit: all four shapes judged under the current regime.
+
+### Hark addendum — dispositions for the seven Segment A items
+(Each verified by execution against the real code before
+adjudication; fixtures in scripts/test_v211_batch17_a.py,
+section b17_hark, unless named otherwise.)
+- S-F4 (first seal from outside the record tool):
+  MIXED. (d) format_library regex — CONFIRMED and FIXED:
+  "V2.11" and a bare "2.11" escaped the era-content leg
+  (the pattern demanded a lowercase v); the pattern now
+  reads the version claim case-insensitively with the v
+  optional (suite B17-H1). (a) prev_digest:null —
+  REFUTED for non-first stages (the chain refuses it,
+  B17-H7/7b) and vacuous for the first stage, where null
+  is the honest value the writer itself writes; a
+  planted complete-shape first entry IS preserved by
+  record_stage (executed), but it is byte-identical to
+  an honest first entry and faces every verify leg for
+  its claimed era — the era-shed through a backdated
+  TIMESTAMP is closed by B17-11(b), through date-only
+  seals it is the shipped grandfathering E1–E8 stand
+  on. Difference from the refuted S-7: S-7's plant
+  lacked the complete prior-seal shape and is refused
+  by name (Batch 16 A1); Hark's variant carries the
+  complete shape, which at stage 1 is honesty itself.
+  (b) a genuine state file copied to another episode —
+  REFUTED as a seal forgery: record_stage refuses to
+  continue on the copy (the integrity scan binds every
+  earlier artifact by hash; executed), and a copy WITH
+  its artifacts is the original episode's packet, not
+  a forgery of the destination's. (c) the process
+  clock — minting-side only; a clock-minted backdated
+  timestamp seal is governed under B17-11(b), and
+  record_stage cannot mint a date-only seal at all.
+- S-F6 (deleting spec_sha256 or the loader tool key):
+  CONFIRMED and FIXED on both legs — the run record's
+  field is value-compared under B17-1 (deletion
+  refuses, B17-A1-8); the preflight receipt's pair must
+  agree under B17-2 (single deletion refuses,
+  B17-H2/2b). Both-fields deletion on the receipt is
+  the pre-H9 ambiguity, standing adjudication (above).
+- S-F10 (v2.2 shape with null keys passes): CONFIRMED
+  and FIXED — _pre_receipt_evidenced read key PRESENCE;
+  it now requires the era writer's VALUES (64-hex
+  hashes, non-empty strings, positive fps, dict/list
+  shapes measured on E9's genuine record, which stays
+  evidenced). The HMAC keying does NOT cover this path
+  (preflight records are unsigned) — the fix is in era
+  evidence, B17-11 (suite B17-H3/3b/3c/3d).
+  Pre-declared fixture migrations in
+  test_v211_batch16.py (assertions unchanged): the S1
+  "genuine" fixture had probes/stills container types
+  swapped vs the measured record (probes {} -> [],
+  stills [] -> {}) — invisible under the presence
+  test, exposed by the value test; and the Q5
+  pinned-allowlist gained two pins for B17-11's doc
+  lines naming the same retained date-only disposition
+  (the mechanism's own evolution rule: each allowed
+  line is pinned with its context).
+- S (medium, receipt copied — run_id never read):
+  the premise is CONFIRMED (no code reads run_id) and
+  the hole is REFUTED: receipt-era records are bound
+  to their episode by narration_sha256 + the input
+  hashes — a copied record refuses against the
+  destination's locked narration (suite B17-H4). The
+  run_id re-derivation fix is DISPROVEN by evidence:
+  the lab-v29 receipt-era record's run_id does not
+  reproduce under the current writer's formula (the
+  derivation changed across writer generations), so a
+  re-derivation check would refuse genuine records.
+- S (medium, overrides.json unsealed): CONFIRMED and
+  FIXED under B17-2 (seal-time overrides binding,
+  B17-H5/5b).
+- S (medium, by-hash lookup follows symlinks out):
+  CONFIRMED and FIXED — _find_packet_file_by_hash now
+  skips any candidate whose resolved path escapes the
+  packet root (the _resolve_triage containment rule);
+  symlinks resolving inside still count (suite
+  B17-A1-12/12b).
+- Seed r3v (full_render binds a FAIL preflight):
+  CONFIRMED and FIXED under B17-1 — render_chunks
+  refuses a FAIL-verdict preflight at the render
+  binding site (preflight_verdict_problems), the
+  final_gates entry now binds the consumed preflight
+  by hash (preflight_sha256), and the seal refuses a
+  bound preflight carrying declared FAIL verdicts
+  (suite B17-A1-11/11b).
+- Seed r6v (quote verified from a ledger under
+  sources/ or transcripts/): CONFIRMED and FIXED
+  under B17-11 — the claim-ledger exclusion is now a
+  content rule, not a location rule: a file bound as
+  claim_ledger evidence, or whose first line is a CSV
+  header naming a claim column, is never X5 corpus
+  wherever it sits (suite B17-H6/6b).
 
 ## Segment B — media measurement
 

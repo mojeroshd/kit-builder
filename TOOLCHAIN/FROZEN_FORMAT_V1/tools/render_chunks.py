@@ -121,6 +121,7 @@ TOOLS = Path(__file__).resolve().parent
 
 sys.path.insert(0, str(TOOLS))
 import deliverable_spec  # noqa: E402
+import seal_key  # noqa: E402
 
 DEFAULT_SPEC_PATH = TOOLS.parent / "src" / "deliverable-spec.json"
 
@@ -167,6 +168,23 @@ def _current_spec_sha256(spec):
         return None
 
 
+def _write_run_record(record_path, record):
+    """Write the shared run record: HMAC-signed, then the
+    canonical bytes (v2.11 Batch 17, B17-1e; شورا Q1).
+
+    Every write of this record goes through here (and
+    bake_grade's append_phase, which signs the same way),
+    so a record on disk always carries the signature of
+    its last writer. seal_key.sign_record never raises on
+    a keyless box — it writes unsigned with a loud warning,
+    and the seal refuses unsigned records."""
+    seal_key.sign_record(record)
+    # K2a (W-11): the run record is hash-bound downstream —
+    # write its canonical bytes, never a text stream.
+    record_path.write_bytes(
+        (json.dumps(record, indent=1) + "\n").encode("utf-8"))
+
+
 def now_phase(record_path, phase):
     """Append/replace one phase in the shared run record (the same
     format bake_grade.py --record writes)."""
@@ -178,10 +196,7 @@ def now_phase(record_path, phase):
     record["phases"] = [p for p in record.get("phases", [])
                          if p.get("name") != phase["name"]]
     record["phases"].append(phase)
-    # K2a (W-11): the run record is hash-bound downstream —
-    # write its canonical bytes, never a text stream.
-    record_path.write_bytes(
-        (json.dumps(record, indent=1) + "\n").encode("utf-8"))
+    _write_run_record(record_path, record)
 
 
 def run(cmd, cwd=None):
@@ -232,8 +247,7 @@ def record_gate_outcomes(record_path, entries):
     kept = [e for e in record.get("gate_outcomes", [])
             if (e.get("gate"), e.get("check_id")) not in keys]
     record["gate_outcomes"] = kept + entries
-    record_path.write_bytes(
-        (json.dumps(record, indent=1) + "\n").encode("utf-8"))
+    _write_run_record(record_path, record)
 
 
 def report_outcomes(entries):
@@ -367,6 +381,37 @@ def record_self_hash(record):
     enc = (json.dumps(body, sort_keys=True, ensure_ascii=False,
                       indent=2, allow_nan=False) + "\n").encode()
     return hashlib.sha256(enc).hexdigest()
+
+
+def preflight_verdict_problems(record):
+    """The FAIL verdicts a preflight record declares about
+    itself: a layer reporting FAIL, a window-gate section
+    reporting pass=false, or a receipt whose exit_status is
+    not 'complete'. The identity bindings (shotlist /
+    manifest / data hashes, self-hash) never read these —
+    a record carrying any of them must not feed a render
+    (v2.11 Batch 17, B17-1; Hark seed r3v)."""
+    problems = []
+    layers = record.get("layers")
+    if isinstance(layers, dict):
+        for name, verdict in layers.items():
+            if verdict == "FAIL":
+                problems.append(f"layer {name} reports FAIL")
+    gates = record.get("window_gates")
+    if isinstance(gates, dict):
+        for name, section in gates.items():
+            if isinstance(section, dict) \
+                    and section.get("pass") is False:
+                problems.append(
+                    f"window gate {name} reports pass=false")
+    receipt = record.get("receipt")
+    if isinstance(receipt, dict):
+        status = receipt.get("exit_status")
+        if status is not None and status != "complete":
+            problems.append(
+                f"receipt exit_status is {status!r}, "
+                "not 'complete'")
+    return problems
 
 
 def clear_stale(dest):
@@ -1239,8 +1284,7 @@ def record_build_graph(record_path, categories):
     if record_path.exists():
         record = json.loads(record_path.read_text())
     record["build_graph"] = {"categories": categories}
-    record_path.write_bytes(
-        (json.dumps(record, indent=1) + "\n").encode("utf-8"))
+    _write_run_record(record_path, record)
 
 
 def clean_compare(project, out, segments, chunk_frames,
@@ -2503,6 +2547,23 @@ def main() -> int:
                     "self-hash — the record was altered after the "
                     "preflight wrote it; re-run tools/"
                     "still_preflight.py and render again")
+            # v2.11 Batch 17 (B17-1; Hark seed r3v): the
+            # bindings above prove this is the record that
+            # ran on this data — they never read its
+            # VERDICT. A preflight whose own layers, window
+            # gates or receipt exit status report failure
+            # is refused here, at the render that would
+            # consume it, instead of flowing into a PASS
+            # final_gates entry downstream.
+            _pf_problems = preflight_verdict_problems(record)
+            if _pf_problems:
+                raise SystemExit(
+                    "preflight record reports failure and "
+                    "cannot feed a render: "
+                    + "; ".join(_pf_problems)
+                    + "; fix the preflight findings and "
+                    "re-run tools/still_preflight.py "
+                    "(v2.11 Batch 17, B17-1; Hark seed r3v)")
     if args.audio_master and (args.chunk or args.plan):
         raise SystemExit(
             "--audio-master assembles the final film after the "
@@ -3182,6 +3243,18 @@ def main() -> int:
         fg_entry = {"gate": "final_gates",
                     "check_id": "final_gates:final",
                     "section": ""}
+        # v2.11 Batch 17 (B17-1; Hark seed r3v): the
+        # verdict entry names the preflight record this
+        # render consumed, by hash, so the seal can judge
+        # that record's own verdicts instead of trusting
+        # that the scene_sample stage saw the same one.
+        if args.preflight_record:
+            try:
+                fg_entry["preflight_sha256"] = hashlib.sha256(
+                    Path(args.preflight_record).expanduser()
+                    .read_bytes()).hexdigest()
+            except OSError:
+                pass
         if args.plan_frames is not None \
                 and args.plan_frames != full_total:
             fg_entry.update(
@@ -3329,8 +3402,7 @@ def main() -> int:
             "unattributed_fraction": round(
                 (wall - attributed) / wall, 4) if wall else 0.0,
         }
-        record_path.write_bytes(
-            (json.dumps(record, indent=1) + "\n").encode("utf-8"))
+        _write_run_record(record_path, record)
     return 1 if fails else 0
 
 
