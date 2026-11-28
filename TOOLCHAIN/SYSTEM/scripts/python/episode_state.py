@@ -642,6 +642,13 @@ def _backfill_errors(stage, entry, record_path=None):
     exceptions-register row recording it in
     ``backfill_register`` (the row must exist and be unexpired
     on the seal date). Grandfathered entries are untouched.
+
+    v2.11 Batch 17 (B17-2a): the row's applicability — rule,
+    record path, stage scope, expiry — is judged by the one
+    authority, _applicable_rows; the backfill check previously
+    verified existence and expiry only, so one eternal
+    cross-episode row excused any backfill (red-team Opus
+    F1/F2, executed).
     """
     if not _is_governed(entry):
         # Batch 16 (Class S, verify-d D3): _is_governed
@@ -697,16 +704,34 @@ def _backfill_errors(stage, entry, record_path=None):
     if not isinstance(wid, str) or not wid.strip():
         return [label + "; the entry names no row in "
                 "'backfill_register'"]
-    by_id, errors = _load_register()
+    row, problems, errors = _applicable_rows(
+        wid, 'BACKFILL', record_path, stage, moment.date())
     if errors:
         return [label + '; the exceptions register is defective: ' +
                 '; '.join(errors)]
-    row = by_id.get(wid)
     if row is None:
         return [label + '; register row ' + wid +
                 ' does not exist in the exceptions register']
-    expires = _parse_date(row.get('expires'))
-    if expires is not None and expires < moment.date():
+    if 'rule' in problems:
+        return [label + '; register row ' + wid + ' covers rule ' +
+                str(row.get('rule')) + ', not BACKFILL']
+    if 'no_record_path' in problems:
+        return [label + '; register row ' + wid + ' cannot be '
+                "verified without the record's path — a backfill "
+                'claim checked without a record path fails '
+                'closed (v2.11 Batch 17, B17-2)']
+    row_path, row_stage = _row_path_stage(row.get('path'))
+    if 'stage' in problems:
+        return [label + '; register row ' + wid + ' is scoped '
+                'to the ' + str(row_stage) + ' stage only, not ' +
+                stage + ' (v2.11 Batch 17, B17-2)']
+    if 'path' in problems:
+        return [label + '; register row ' + wid + ' names ' +
+                row_path + ', not this record (' +
+                str(_record_relpath(record_path)) +
+                ') — a register row excuses only the record it '
+                'names (v2.11 Batch 17, B17-2)']
+    if 'expiry' in problems:
         return [label + '; register row ' + wid + ' expired ' +
                 str(row.get('expires')) + ', before the first seal']
     return []
@@ -853,6 +878,80 @@ def _record_relpath(record_path):
         return None
 
 
+def _row_path_stage(raw):
+    """Split a register row's path field into (path, stage).
+
+    The path may carry a trailing "(<stage> stage only)"
+    suffix — the register's own stage-scoping syntax. Returns
+    (path, None) when the row names no stage.
+    """
+    text = raw if isinstance(raw, str) else ''
+    scoped = re.match(r'^(.*?)\s*\((\w+) stage only\)\s*$', text)
+    if scoped:
+        return scoped.group(1), scoped.group(2)
+    return text, None
+
+
+def _applicable_rows(row_id, rule, record_path, stage, on_date):
+    """Whether a named register row applies — THE authority.
+
+    v2.11 Batch 17 (B17-2a; red-team Opus F1/F2, Gemini S-5):
+    register applicability used to be three near-copies — the
+    waiver checked rule, record path, stage scope and expiry;
+    the 'na' check verified rule and expiry only; the backfill
+    check verified existence and expiry only — so one eternal,
+    cross-episode, cross-rule row excused a backfill in the
+    executed construction. Every consumer now asks here
+    (INV-2: one authority per quantity), and a row applies
+    only when ALL of these hold:
+
+    - the row exists (the register itself structurally
+      requires a parseable ``expires`` on every row — no
+      expiry, no waiver — so an eternal row cannot be
+      minted through the register's own validation);
+    - its rule equals the claimed rule;
+    - its path (minus an optional "(<stage> stage only)"
+      suffix) equals the record's register-relative path;
+    - when the row names a stage, it equals this stage;
+    - ``on_date`` is on or before the row's expiry.
+
+    Scoping runs identically under the test override (v2.6,
+    red-team C4): a claim checked without a record path fails
+    closed. Returns (row, problems, register_errors): ``row``
+    is the register dict or None; ``problems`` is a list of
+    neutral kinds from {'missing', 'rule', 'no_record_path',
+    'path', 'stage', 'no_date', 'expiry'} — consumers render
+    their own messages from the kinds, so each consumer's
+    wording (and its suite) is unchanged; ``register_errors``
+    carries _load_register's structural errors verbatim.
+    """
+    by_id, errors = _load_register()
+    if errors:
+        return None, ['register'], errors
+    row = by_id.get(row_id)
+    if row is None:
+        return None, ['missing'], []
+    problems = []
+    if row.get('rule') != rule:
+        problems.append('rule')
+    if record_path is None:
+        problems.append('no_record_path')
+    else:
+        relpath = _record_relpath(record_path)
+        row_path, row_stage = _row_path_stage(row.get('path'))
+        if relpath is None or row_path != relpath:
+            problems.append('path')
+        if row_stage is not None and row_stage != stage:
+            problems.append('stage')
+    if on_date is None:
+        problems.append('no_date')
+    else:
+        expires = _parse_date(row.get('expires'))
+        if expires is None or expires < on_date:
+            problems.append('expiry')
+    return row, problems, []
+
+
 def _waiver_errors(stage, rule, item, entry, record_path=None):
     """A 'waived' attestation stands only on a matching register row.
 
@@ -879,22 +978,25 @@ def _waiver_errors(stage, rule, item, entry, record_path=None):
         return ["stage '" + stage + "' attestation " + rule +
                 " is 'waived' without naming an exceptions register row" +
                 " ('waiver': <row id>)"]
-    by_id, errors = _load_register()
+    # v2.11 Batch 17 (B17-2a): applicability is judged by the
+    # one authority, _applicable_rows; this consumer only
+    # renders its own messages from the problem kinds.
+    row, problems, errors = _applicable_rows(
+        wid, rule, record_path, stage, _applicability_date(entry))
     if errors:
         return ["stage '" + stage + "' attestation " + rule + ' claims waiver ' +
                 wid + ' but the exceptions register is defective: ' +
                 '; '.join(errors)]
-    row = by_id.get(wid)
     if row is None:
         return ["stage '" + stage + "' attestation " + rule + ' claims waiver ' +
                 wid + ', which has no row in the exceptions register' +
                 ' (docs/exceptions-register.json)']
     out = []
-    if row.get('rule') != rule:
+    if 'rule' in problems:
         out.append("stage '" + stage + "' attestation " + rule + ' claims waiver ' +
                    wid + ', which covers rule ' + str(row.get('rule')) +
                    ', not ' + rule)
-    if record_path is None:
+    if 'no_record_path' in problems:
         out.append(
             "stage '" + stage + "' attestation " + rule + ' claims waiver ' +
             wid + ' but the check was invoked without the record\'s '
@@ -903,27 +1005,23 @@ def _waiver_errors(stage, rule, item, entry, record_path=None):
             'fails closed (v2.6, red-team C4)')
     else:
         relpath = _record_relpath(record_path)
-        row_path = str(row.get('path') or '')
-        scoped = re.match(r'^(.*?)\s*\((\w+) stage only\)\s*$', row_path)
-        if scoped:
-            row_path = scoped.group(1)
-            if scoped.group(2) != stage:
-                out.append(
-                    "stage '" + stage + "' attestation " + rule +
-                    ' claims waiver ' + wid + ', which is scoped to the ' +
-                    scoped.group(2) + ' stage only, not ' + stage)
-        if relpath is None or row_path != relpath:
+        row_path, row_stage = _row_path_stage(row.get('path'))
+        if 'stage' in problems:
+            out.append(
+                "stage '" + stage + "' attestation " + rule +
+                ' claims waiver ' + wid + ', which is scoped to the ' +
+                str(row_stage) + ' stage only, not ' + stage)
+        if 'path' in problems:
             out.append(
                 "stage '" + stage + "' attestation " + rule + ' claims waiver ' +
                 wid + ', whose register row names ' + row_path +
                 ', not this record (' + str(relpath) +
                 ') — a waiver stands only on its own record')
-    entry_date = _applicability_date(entry)
-    if entry_date is None:
+    if 'no_date' in problems:
         out.append("stage '" + stage + "' attestation " + rule + ' claims waiver ' +
                    wid + ' but the stage entry carries no parseable date' +
                    " to test the waiver's expiry against")
-    elif _parse_date(row['expires']) < entry_date:
+    elif 'expiry' in problems:
         out.append("stage '" + stage + "' attestation " + rule + ' claims waiver ' +
                    wid + ', which expired ' + row['expires'] +
                    ", before the stage entry's date " + str(entry.get('date')) +
@@ -1320,26 +1418,53 @@ def _na_register_errors(stage, rule, item, entry, record_path=None):
                 " is 'na' without naming an exceptions register row" +
                 " ('register': <row id>) — from 2026-11-24 a bare "
                 'reason no longer suffices (docs/STAGE_RULES.md)']
-    by_id, errors = _load_register()
+    # v2.11 Batch 17 (B17-2a): applicability is judged by the
+    # one authority, _applicable_rows — the 'na' check gains
+    # the record-path and stage scoping it previously skipped
+    # (red-team Opus F1/F2: one cross-record row excused any
+    # stage's 'na'). This consumer renders its own messages.
+    row, problems, errors = _applicable_rows(
+        wid, rule, record_path, stage, _applicability_date(entry))
     if errors:
         return ["stage '" + stage + "' attestation " + rule +
                 " is 'na' on register row " + wid +
                 ' but the exceptions register is defective: ' +
                 '; '.join(errors)]
-    row = by_id.get(wid)
     if row is None:
         return ["stage '" + stage + "' attestation " + rule +
                 " is 'na' on register row " + wid +
                 ', which has no row in the exceptions register']
     out = []
-    if row.get('rule') != rule:
+    if 'rule' in problems:
         out.append("stage '" + stage + "' attestation " + rule +
                    " is 'na' on register row " + wid +
                    ', which covers rule ' + str(row.get('rule')) +
                    ', not ' + rule)
-    entry_date = _applicability_date(entry)
-    expires = _parse_date(row.get('expires'))
-    if entry_date is None or expires is None or expires < entry_date:
+    if 'no_record_path' in problems:
+        out.append("stage '" + stage + "' attestation " + rule +
+                   " is 'na' on register row " + wid +
+                   ' but the check was invoked without the '
+                   "record's path, so the row's record and stage "
+                   'scoping cannot be established — an \'na\' '
+                   'claim without a record path fails closed '
+                   '(v2.11 Batch 17, B17-2)')
+    else:
+        relpath = _record_relpath(record_path)
+        row_path, row_stage = _row_path_stage(row.get('path'))
+        if 'stage' in problems:
+            out.append("stage '" + stage + "' attestation " + rule +
+                       " is 'na' on register row " + wid +
+                       ', which is scoped to the ' +
+                       str(row_stage) + ' stage only, not ' + stage +
+                       ' (v2.11 Batch 17, B17-2)')
+        if 'path' in problems:
+            out.append("stage '" + stage + "' attestation " + rule +
+                       " is 'na' on register row " + wid +
+                       ', whose register row names ' + row_path +
+                       ', not this record (' + str(relpath) +
+                       ') — a register row excuses only the '
+                       'record it names (v2.11 Batch 17, B17-2)')
+    if 'no_date' in problems or 'expiry' in problems:
         out.append("stage '" + stage + "' attestation " + rule +
                    " is 'na' on register row " + wid +
                    ', which is expired or untestable on the '
@@ -2397,21 +2522,32 @@ def _d6_trust_errors(entry, base, preflight,
                         'harvest-7 N1; v2.11, Class A1: era from '
                         'content, not the deleted version '
                         'self-stamp)'))
-    if isinstance(receipt, dict):
-        # v2.9 (item 11; audit-3 #2): the record's layers
-        # verdicts and the receipt's exit_status used to be
-        # WRITE-ONLY fields — still_preflight records both,
-        # and the seal read neither, so a record claiming
-        # layers FAIL sealed exactly like one claiming PASS.
-        # On the receipt path: a missing layers section or a
-        # non-complete exit_status is BLOCKED (the writer
-        # always emits both); a layer verdict other than PASS
-        # is a FAIL.
+    # v2.9 (item 11; audit-3 #2): the record's layers
+    # verdicts and the receipt's exit_status used to be
+    # WRITE-ONLY fields — still_preflight records both, and
+    # the seal read neither, so a record claiming layers FAIL
+    # sealed exactly like one claiming PASS. A missing layers
+    # section is BLOCKED (the writer always emits one); a
+    # layer verdict other than PASS is a FAIL.
+    #
+    # v2.11 Batch 17 (B17-2b; red-team DuckA-F2, executed):
+    # the layers read used to sit INSIDE the receipt branch,
+    # so stripping the receipt silenced every stored layer
+    # FAIL — the one remaining blocked kind (receipt_stripped)
+    # was then excused by a loud override and the record
+    # sealed over a stored FAIL. The layers read now runs on
+    # the receipt-era path whether or not the receipt
+    # survived: stored layer verdicts are re-derived facts
+    # about the record, not receipt content. (The
+    # receipt_stripped excusal itself stays as the Batch 15
+    # B3 / Batch 16 S4d H6 boundary — see the batch-17
+    # ledger note under B17-2.)
+    if _is_receipt_era(preflight):
         layers = preflight.get('layers')
         if not isinstance(layers, dict):
             blocked.append(('layers', P + ' is BLOCKED: the '
-                            'bound preflight record carries a '
-                            'receipt but no layers section — the '
+                            'bound preflight record carries '
+                            'no layers section — the '
                             'writer always emits one (v2.9, '
                             'harvest-7 audit-3 #2)'))
         else:
@@ -2430,6 +2566,7 @@ def _d6_trust_errors(entry, base, preflight,
                                  'PASS — layer verdicts are read '
                                  'at seal time (v2.9, harvest-7 '
                                  'audit-3 #2)')
+    if isinstance(receipt, dict):
         if receipt.get('exit_status') != 'complete':
             blocked.append(('exit_status', P + ' is BLOCKED: '
                             'the preflight receipt exit_status '

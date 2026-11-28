@@ -75,12 +75,18 @@ class Batch7CFixture(unittest.TestCase):
         # one plus one BACKFILL row, in this test's tmp dir.
         reg = json.loads((ROOT / 'docs/exceptions-register.json')
                          .read_text(encoding='utf-8'))
+        # v2.11 Batch 17 migration (B17-2): register rows are
+        # record-scoped for the backfill check now too — the
+        # row names this fixture record by its true
+        # register-relative path.
+        reg_path = self.dir / 'exceptions-register.json'
+        record_rel = self.state.resolve().relative_to(
+            reg_path.resolve().parents[1]).as_posix()
         reg['exceptions'].append({
             'id': 'W-BF', 'rule': 'BACKFILL', 'owner': 'Nikita',
             'reason': 'fixture backfill row (Batch 15 migration)',
-            'path': 'fixture backfill record',
+            'path': record_rel,
             'expires': '2999-01-01'})
-        reg_path = self.dir / 'exceptions-register.json'
         reg_path.write_text(json.dumps(reg), encoding='utf-8')
         self._old_register_env = os.environ.get(E.REGISTER_ENV)
         os.environ[E.REGISTER_ENV] = str(reg_path)

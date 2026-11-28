@@ -56,13 +56,87 @@ coordinator two-stage acceptance per segment.
       match, stage match, expiry — `expires` REQUIRED, stage REQUIRED;
       a row missing either is inert (closes Opus F1 sub-items and the
       _na_register_errors path/stage gap).
+      LANDED with one reading recorded (Segment A build,
+      2026-11-28): the loader enforces stage whenever the row
+      NAMES one — the register format's stage-scoping suffix,
+      in the format contract since v2.6 ("and this stage,
+      where the row is stage-scoped"). The literal
+      stage-REQUIRED reading was NOT adopted, on this
+      evidence: duplicate row ids are a register error, so
+      one id names exactly one row; and the Batch 15
+      CE-B15-B1 migration built the production backfill
+      mechanism on ONE stage-less row serving a whole chain
+      (a backfill is a chain-level event — record_stage
+      names the same row at every stage). Making stage-less
+      rows inert would invert that mechanism and force a
+      register-format redesign (per-stage row ids), beyond
+      the verified findings. The executed Opus F1
+      construction (cross-episode + cross-rule + eternal)
+      refuses under rule + path + expiry + stage-when-named
+      (suite B17-A2-1..4). Re-decision, if wanted, belongs
+      to شورا with this evidence. `expires` REQUIRED stands
+      as designed (structural in _load_register: no expiry,
+      no waiver).
 - [ ] receipt_stripped / exit_status excuse path DELETED: a stripped
       or failed preflight record blocks until preflight is re-run.
-- [ ] Layer verdicts read as a positive expected-PASS set (INV-1).
-- [ ] Fixtures: real register rows written through the register's own
+      STOPPED with evidence (Segment A build, 2026-11-28):
+      the deletion contradicts Batch 16's C3(ii) decision
+      recorded at the NON_EXCUSABLE set in episode_state.py —
+      "Staleness keys (stale_tool, stale_config, dirty_tree,
+      exit_status, receipt_stripped) stay excusable — they
+      are the override's legitimate domain (a named human
+      accepting a named staleness), and the Batch 15 B3
+      boundary stands" — and two standing controls encode
+      it (test_v211_batch15.py B3 control;
+      test_v211_batch16.py S4d). The Batch 17 design pass
+      did not cite C3(ii). The executed DuckA-F2
+      construction is closed by the layers re-derivation
+      below alone — the verify record's own primary fix
+      shape. Re-decision belongs to شورا with this
+      evidence.
+- [x] Layer verdicts read as a positive expected-PASS set (INV-1).
+      LANDED as the receipt-era read: the layers verdicts
+      (the D6_GATE_MANIFEST receipt_layers set, each
+      required to read PASS) are now read on the
+      receipt-era path whether or not the receipt survived
+      — the read moved out of the receipt branch in
+      _d6_trust_errors, so stripping the receipt no longer
+      silences a stored layer FAIL (suite B17-A2-5; the
+      Batch 15 B3 / Batch 16 S4d control still seals,
+      B17-A2-5b).
+- [x] Fixtures: real register rows written through the register's own
       writer — mismatched rule/path/stage, expired, no-expires,
       stage-less (the suite's first register-row fixtures; Opus F2);
       DuckA-F2 stripped shapes.
+      Fixture migrations landed with the loader (assertions
+      unchanged): test_episode_state.py base W-BF row and
+      NaRestriction rows name their fixture record by its
+      true register-relative path, and the Backfills /
+      NaRestriction helpers plus two direct verify calls
+      pass record_path as production callers do;
+      test_v211_batch2.py / test_v211_batch7c.py W-BF rows
+      name the fixture record's true path.
+- [x] Hark addendum (S-medium): overrides.json is bound
+      into the seal — record_stage stamps every
+      scene_sample entry with `overrides_sha256` (the
+      packet overrides file's hash at seal time, or None
+      when absent), and the D6 excusal honors the file
+      only while it still hashes to the stamp: a row
+      appended after the seal is inert and the BLOCKED
+      item it named resurfaces (suite B17-H5/5b, the
+      overrides-seal fixture Hark's suite note asked
+      for). Entries sealed before the binding carry no
+      stamp and keep the old behavior.
+- [x] Hark addendum (S-F6, receipt leg): the H9 spec
+      pair must AGREE — a receipt carrying exactly one
+      of (spec_sha256, the deliverable_spec.py tool
+      hash) was stripped of the other and is BLOCKED
+      (stale_spec); both present are value-checked as
+      before, both absent is the pre-H9 shape (suite
+      B17-H2/2b/2c/2d). Deleting BOTH fields remains
+      indistinguishable from a pre-H9 receipt — the
+      standing DuckA-F7 adjudication (present-only by
+      design), not reopened.
 - Exit: every mismatched/expired/incomplete row is inert; a correctly
   scoped live row applies.
 
