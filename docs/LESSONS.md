@@ -443,3 +443,7 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L437 (toolchain): fix2_pinning's RT-01 mutation case errored with FileNotFoundError for number_normalizer.py under /tmp instead of exercising the mutated word_sync_audit — the wiring assumed the consumer always lives beside the shared module.
 - L438 (toolchain): The shared normalizer's first 's rule misread 'what's written' as 'what has written', which would have made gemini_qc diff a correct narration against a phantom reading.
 - L439 (toolchain): Batch 3's red-run receipt overwrote Batch 1's fixtures-red.txt on the batch-3 branch — Batch 1's red evidence would have been lost at merge time had the diff not been checked.
+- L440 (toolchain): Synthetic pages that the projection measurer handled trivially came back refused ('9 substantial columns') or as a single line: components spanned the whole text block vertically.
+- L441 (toolchain): fix2 B-F6 'heavy speckle does not widen block to full page' failed under the component measurer (block pulled to the speckle field's edges, lines=70 including speckle rows).
+- L442 (toolchain): Design-stage failure (caught before landing): a gutter test calibrated on bar-page fixtures would have misclassified real scanned pages — the fixtures and the corpus disagree about what a 'component gap' means.
+- L443 (toolchain): Re-measuring shipped passage regions with the current measurer marks every one partial — surprising until the 2.10 measurer is run on the same regions and agrees.
