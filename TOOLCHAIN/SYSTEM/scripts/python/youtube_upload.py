@@ -1038,6 +1038,156 @@ def cmd_auth_exchange(args):
     return 0
 
 
+def _final_package_doc(state_path):
+    """The sealed final_package record's package document
+    (JSON), loaded from the state record's bound artifact
+    path. Seal verification is verify_state_record's job —
+    callers run it first; this only locates and parses."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import episode_state as state_mod
+    record = state_mod.load(Path(state_path))
+    stages = record.get("stages", {})
+    artifact_rel = stages.get("final_package", {}).get(
+        "artifact", "")
+    artifact_path = Path(state_path).parent / artifact_rel
+    if not artifact_path.is_file():
+        raise UploadError(
+            f"refusing: the final-package record is missing: "
+            f"{artifact_path}")
+    try:
+        return json.loads(
+            artifact_path.read_text(encoding="utf-8"))
+    except ValueError as exc:
+        raise UploadError(
+            f"refusing: the final-package record is not "
+            f"JSON: {exc}") from exc
+
+
+def _bound_caption_sha(package):
+    """The caption hash the sealed final_package record
+    binds, under any of the spellings the record
+    generations use (E1: captions.file_sha256; E3/E4:
+    upload.captions.sha256). None when the record binds
+    no caption hash at all."""
+    for keys in (("captions", "file_sha256"),
+                 ("captions", "sha256"),
+                 ("upload", "captions", "sha256"),
+                 ("publication", "captions", "file_sha256"),
+                 ("publication", "captions", "sha256")):
+        node = package
+        for k in keys:
+            node = node.get(k) if isinstance(node, dict) \
+                else None
+        if isinstance(node, str) and node.strip():
+            return node
+    return None
+
+
+def _load_alignment(path):
+    """The sealed narration alignment: {"narration": str,
+    "word_times": [[start_ms, end_ms], ...]} — one pair
+    per narration word, the voice stage's timing record
+    validate_srt checks cue spans against."""
+    try:
+        doc = json.loads(Path(path).read_text(
+            encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise UploadError(
+            f"refusing: the narration alignment cannot "
+            f"be read: {exc}") from exc
+    narration = doc.get("narration") \
+        if isinstance(doc, dict) else None
+    word_times = doc.get("word_times") \
+        if isinstance(doc, dict) else None
+    if not (isinstance(narration, str)
+            and narration.strip()):
+        raise UploadError(
+            "refusing: the narration alignment carries "
+            "no narration text")
+    if not (isinstance(word_times, list)
+            and word_times
+            and all(isinstance(p, (list, tuple))
+                    and len(p) == 2
+                    and all(isinstance(v, (int, float))
+                            for v in p)
+                    for p in word_times)):
+        raise UploadError(
+            "refusing: the narration alignment's "
+            "word_times must be a non-empty list of "
+            "[start_ms, end_ms] pairs")
+    return narration, [(int(p[0]), int(p[1]))
+                       for p in word_times]
+
+
+def _validate_srt():
+    """publication_step.validate_srt, loaded from the
+    repo's scripts/ (its one home) — the publish path
+    enforces the SAME caption validation Gate 5 built
+    with, never a copy (v2.11 Batch 16, Class U)."""
+    import importlib.util
+    root = Path(__file__).resolve().parents[4]
+    path = root / "scripts" / "publication_step.py"
+    if not path.is_file():
+        raise UploadError(
+            f"refusing: publication_step.py not found "
+            f"at {path} — caption validation has no "
+            f"home; failing closed")
+    spec = importlib.util.spec_from_file_location(
+        "publication_step_for_upload", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.validate_srt
+
+
+def verify_caption_binding(state_path, video_path,
+                           captions_path, alignment_path):
+    """Class U (v2.11 Batch 16): captions may ride an
+    upload ONLY when (1) the episode's sealed
+    final_package record verifies against this video
+    (verify_state_record), (2) the caption file's
+    SHA-256 equals the hash bound in that sealed
+    record, and (3) the SRT passes validate_srt at the
+    ratified ±100 ms construction bound against the
+    sealed narration alignment (word_times). Before
+    this, cmd_upload attached ANY --captions file: no
+    validation, no hash binding — verify_captions only
+    compared YouTube's served track against the same
+    local file (storage integrity, not correctness)."""
+    report = verify_state_record(state_path, video_path)
+    package = _final_package_doc(state_path)
+    bound = _bound_caption_sha(package)
+    if bound is None:
+        raise UploadError(
+            "refusing: the sealed final_package record "
+            "binds no caption hash (captions.file_sha256 "
+            "/ upload.captions.sha256) — captions that "
+            "the seal does not bind cannot be uploaded "
+            "as the episode's captions")
+    cap_sha = _sha256_file(captions_path)
+    if cap_sha != bound:
+        raise UploadError(
+            "refusing: the caption file's SHA-256 does "
+            "not match the hash bound in the sealed "
+            "final_package record — the captions being "
+            "uploaded are not the sealed captions")
+    narration, word_times = _load_alignment(alignment_path)
+    validate_srt = _validate_srt()
+    notes = []
+    try:
+        validate_srt(Path(captions_path).read_bytes(),
+                     narration, notes,
+                     word_times=word_times)
+    except ValueError as exc:
+        raise UploadError(
+            f"refusing: the captions fail validate_srt "
+            f"against the sealed narration alignment: "
+            f"{exc}") from exc
+    return {"captions_sha256": cap_sha,
+            "alignment_sha256": _sha256_file(alignment_path),
+            "final_package_sha256":
+                report["final_package_sha256"]}
+
+
 def cmd_upload(args):
     """The viewing upload (owner delivery rule, 2026-11-25): the full
     video goes to YouTube PRIVATE for the owner's viewing BEFORE any
@@ -1053,6 +1203,27 @@ def cmd_upload(args):
     token = access_token(client, args.token)
     verify_channel(token)
     print(f"channel verified: Time And Ledger ({EXPECTED_CHANNEL_ID})")
+    caption_binding = None
+    if args.captions:
+        # Class U: the caption checks run BEFORE any
+        # upload traffic — a video whose captions the
+        # seal refuses is not uploaded at all.
+        if not getattr(args, "state", None) \
+                or not getattr(args, "alignment", None):
+            raise UploadError(
+                "refusing: --captions requires --state "
+                "(the episode's sealed state record) and "
+                "--alignment (the sealed narration "
+                "alignment) — captions are uploaded only "
+                "as the sealed final_package record binds "
+                "them (v2.11 Batch 16, Class U)")
+        caption_binding = verify_caption_binding(
+            args.state, args.video, args.captions,
+            args.alignment)
+        print("captions verified against the sealed "
+              "final_package record (hash bound) and "
+              "validate_srt at the ±100 ms construction "
+              "bound (narration alignment).")
     video_id = resumable_upload(token, body, args.video)
     print(f"video id: {video_id}")
     print(f"Studio: https://studio.youtube.com/video/{video_id}/edit")
@@ -1080,6 +1251,16 @@ def cmd_upload(args):
         "video_sha256": _sha256_file(args.video),
         "privacyStatus": PRIVACY_STATUS,
     }
+    if caption_binding is not None:
+        # Class U: the upload record binds the captions
+        # it attached — set-visibility re-verifies this
+        # hash before any visibility change.
+        record["captions_sha256"] = \
+            caption_binding["captions_sha256"]
+        record["captions_alignment_sha256"] = \
+            caption_binding["alignment_sha256"]
+        record["final_package_sha256"] = \
+            caption_binding["final_package_sha256"]
     print("UPLOAD_RECORD " + json.dumps(record, ensure_ascii=False))
     if args.record_out:
         out = Path(args.record_out)
@@ -1107,6 +1288,42 @@ def cmd_set_visibility(args):
     print(f"approval verified: the sealed final_package record "
           f"(sha256 {report['final_package_sha256']}) binds this "
           f"file (SHA-256 matches the sealed full_render entry)")
+    if getattr(args, "captions", None):
+        # Class U: a visibility change re-verifies the
+        # captions — the file's hash must equal BOTH
+        # the upload record's captions_sha256 and the
+        # hash bound in the sealed final_package record
+        # (re-derived here, not trusted from the record).
+        if not getattr(args, "upload_record", None):
+            raise UploadError(
+                "refusing: --captions at set-visibility "
+                "requires --upload-record (the upload "
+                "record carrying captions_sha256)")
+        try:
+            up_rec = json.loads(Path(
+                args.upload_record).read_text(
+                    encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            raise UploadError(
+                f"refusing: the upload record cannot be "
+                f"read: {exc}") from exc
+        cap_sha = _sha256_file(args.captions)
+        if up_rec.get("captions_sha256") != cap_sha:
+            raise UploadError(
+                "refusing: the caption file's SHA-256 "
+                "does not match the upload record's "
+                "captions_sha256 — the captions on the "
+                "video are not the ones being verified")
+        bound = _bound_caption_sha(
+            _final_package_doc(args.state))
+        if bound is None or bound != cap_sha:
+            raise UploadError(
+                "refusing: the caption file's SHA-256 "
+                "does not match the hash bound in the "
+                "sealed final_package record")
+        print("captions re-verified: hash matches the "
+              "upload record and the sealed "
+              "final_package record.")
     print(f"voice repair generations on record: "
           f"{report['repair_requests']} (visibility, item J)")
     if args.publish_at:
@@ -1180,6 +1397,11 @@ def main(argv=None):
     p.add_argument("--package", required=True)
     p.add_argument("--video", required=True)
     p.add_argument("--captions")
+    p.add_argument("--state", help="the episode's episode-state.json — required with "
+                                    "--captions: captions upload only as the sealed "
+                                    "final_package record binds them (Batch 16, Class U)")
+    p.add_argument("--alignment", help="the sealed narration alignment JSON "
+                                       "({narration, word_times}) — required with --captions")
     p.add_argument("--thumbnail")
     p.add_argument("--title", type=int)
     p.add_argument("--category-id", default=DEFAULT_CATEGORY_ID)
@@ -1195,6 +1417,10 @@ def main(argv=None):
     p.add_argument("--video-id", required=True, help="the uploaded video's YouTube id")
     p.add_argument("--video", required=True, help="the uploaded file; its SHA-256 must equal the "
                                                   "state record's sealed full_render entry")
+    p.add_argument("--captions", help="the captions file attached at upload; with "
+                                      "--upload-record its hash is re-verified against the "
+                                      "upload record and the sealed record (Batch 16, Class U)")
+    p.add_argument("--upload-record", help="the youtube_upload_record JSON written at upload")
     p.add_argument("--state", required=True, help="the episode's episode-state.json — the Gate-5 "
                                                   "approval record; its final_package stage must "
                                                   "verify against the seal")
