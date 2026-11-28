@@ -496,3 +496,9 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L490 (library-render): Contract constants (codec/profile/colour/floors) were duplicated across render_chunks, final_gates and check_render with no shared source and no binding between an evidence record and the contract in force when it was written.
 - L491 (verification): A post-mortem declared the sweep clean except for five named movers while the sweep was still running; two further movers (a whole CE class) sat unread in its tail.
 - L492 (library-render): The unshifted control for the sync-offset plant reported 'no measurable window' instead of offset ~0, and separately failed the loudness leg, masking the sync verdict the fixture existed to prove.
+- L493 (final_gates): A final whose audio is wrong for 38% of its length passes the sync gate because the three probed windows are honest.
+- L494 (final_gates): A counter-phase dithered strobe passes the flash gate with zero measured transitions while the identical full-field waveform fails.
+- L495 (episode_state): A governed entry forged with an old version stamp and stripped content is verified under pre-receipt rules and never re-derived.
+- L496 (control_plan): A defect that escaped, was fixed under a renamed task, and re-passed counts as two clean first passes; the escape is invisible to the roll-up.
+- L497 (check_render): Either no lines are derived on a dark page (light type invisible) or all lines merge into one page-sized block (light page in a dark surround), and band containment is judged against garbage.
+- L498 (verification): Twelve historical suites go red in the acceptance sweep of a fix round; each red line is either an intended change or a genuine regression, and only the round's design record can tell which.
