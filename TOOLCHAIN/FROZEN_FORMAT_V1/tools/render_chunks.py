@@ -136,8 +136,11 @@ def _evidence_spec(spec):
     path = Path(spec).expanduser() if spec \
         else DEFAULT_SPEC_PATH
     try:
-        doc = deliverable_spec.load_spec(path)
+        # Batch 16 (Class R adjacency): the spec bytes
+        # are read ONCE — the validated document and
+        # the bound hash are the same bytes.
         raw = path.read_bytes()
+        doc = deliverable_spec.load_spec_bytes(raw)
     except (OSError, ValueError) as exc:
         raise SystemExit(
             f"deliverable spec {path} cannot be loaded: "
@@ -191,7 +194,14 @@ def run(cmd, cwd=None):
 # recorded and printed, never hidden, but never block the segments.
 OUTCOME_VOCABULARY = ("PASS", "FAIL", "ADJUDICATED",
                       "NOT_APPLICABLE", "BLOCKED", "ERROR",
-                      "INCOMPLETE")
+                      "INCOMPLETE",
+                      # Batch 16 (Class A, D2): a gate
+                      # that deliberately did not run
+                      # (subset join) records NOT_RUN —
+                      # never a PASS, never blocking the
+                      # mechanics invocation, and never
+                      # sealable (the seal requires PASS).
+                      "NOT_RUN")
 BLOCKING_OUTCOMES = {"FAIL", "BLOCKED", "ERROR", "INCOMPLETE"}
 _OUTCOME_ALIASES = {"OK": "PASS", "PASSED": "PASS", "FAILED": "FAIL",
                     "NA": "NOT_APPLICABLE", "N/A": "NOT_APPLICABLE",
@@ -504,6 +514,53 @@ def packet_hashes_normalised(dest):
     return [h for _pt, h in sorted(zip(pts, hashes))]
 
 
+def parameter_sets(dest):
+    """The set of SPS/PPS NAL payload digests a file's
+    video stream carries (Annex-B dump, NAL types 7
+    and 8), or None on failure. Batch 16 (Class A,
+    verify-c): the join's keyframe proof hashes
+    packets with the parameter sets STRIPPED
+    (packet_hashes_normalised), so the sets themselves
+    were the one thing no proof bound — swapping the
+    SPS (different dimensions/profile in the sets,
+    payload untouched) passed every leg. The sets are
+    bound here as order-free SETS per file: the muxer
+    may re-home and repeat them, it may not change
+    their content."""
+    try:
+        r = subprocess.run(
+            ["ffmpeg", "-v", "error", "-i", str(dest),
+             "-map", "0:v", "-c", "copy", "-bsf:v",
+             "h264_mp4toannexb", "-f", "h264", "-"],
+            capture_output=True)
+        if r.returncode != 0 or not r.stdout:
+            return None
+        data = r.stdout
+    except OSError:
+        return None
+    out = set()
+    i = 0
+    n = len(data)
+    while i < n:
+        if data[i:i + 4] == b"\x00\x00\x00\x01":
+            start, hdr = i + 4, 4
+        elif data[i:i + 3] == b"\x00\x00\x01":
+            start, hdr = i + 3, 3
+        else:
+            i += 1
+            continue
+        j = start
+        while j < n and not (
+                data[j:j + 4] == b"\x00\x00\x00\x01"
+                or data[j:j + 3] == b"\x00\x00\x01"):
+            j += 1
+        nal = data[start:j]
+        if nal and (nal[0] & 0x1F) in (7, 8):
+            out.add(hashlib.sha256(nal).hexdigest())
+        i = j if j > i else i + hdr
+    return out
+
+
 def packet_layout(dest):
     """(size, is_keyframe) for every video packet of dest, in
     presentation order (sorted by pts), or None when ffprobe
@@ -648,7 +705,10 @@ CHUNK_EVIDENCE_FORMATS = (CHUNK_EVIDENCE_FORMAT,
 # inherits the renderer's defaults. Encoder libx264 via
 # Remotion's h264 codec; rate control VBR — target
 # 8,000 kbps, maxrate 25M inside H.264 High@L4.0's
-# 25,000 kbps MaxBR, VBV buffer 25M; pixel format
+# 25,000 kbps MaxBR, VBV buffer 31250k — the spec's
+# video_bufsize_max_kbit pin (Batch 16, Q6: the buffer
+# is 1.25x the maxrate, the HRD pair the SPS leg binds
+# when an encode signals it); pixel format
 # yuv420p; colour space bt709 (the pinned trio the
 # chunk contract asserts); the x264 preset is Remotion's
 # own default, NAMED so the behaviour is written in the
@@ -656,7 +716,7 @@ CHUNK_EVIDENCE_FORMATS = (CHUNK_EVIDENCE_FORMAT,
 ENCODE_CODEC = "h264"
 ENCODE_VIDEO_BITRATE = "8M"
 ENCODE_MAX_RATE = "25M"
-ENCODE_BUFFER_SIZE = "25M"
+ENCODE_BUFFER_SIZE = "31250k"
 ENCODE_PIXEL_FORMAT = "yuv420p"
 ENCODE_COLOR_SPACE = "bt709"
 ENCODE_X264_PRESET = "medium"
@@ -831,11 +891,37 @@ def load_chunk_evidence(chunk_path, item, spec=None):
         return None, (f"chunk evidence for {chunk_path.name} is "
                       f"not a chunk-evidence record — "
                       f"the join refuses")
+    if record.get("format") == CHUNK_EVIDENCE_FORMAT:
+        # Batch 16 (Class A, verify-a A4 / Hark H1): a
+        # chunk-evidence/1 record is READABLE for audit
+        # and nothing else. It binds no input hash and
+        # (by the old generation rule) skipped the input
+        # comparison entirely, so a /2 record relabelled
+        # /1 joined unverified. The join accepts /2
+        # only; the downgrade has no path.
+        return None, (f"chunk evidence for {chunk_path.name} "
+                      f"is a chunk-evidence/1 record — that "
+                      f"generation binds no inputs and is "
+                      f"refused at join (readable for audit "
+                      f"only) (v2.11 Batch 16, Class A, A4)")
     if record.get("record_sha256") != record_self_hash(record):
         return None, (f"chunk evidence for {chunk_path.name} "
                       f"fails its record_sha256 self-hash — the "
                       f"record was altered after the chunk job "
                       f"wrote it; the join refuses")
+    if record.get("format") == CHUNK_EVIDENCE_FORMAT_V2 \
+            and record.get("spec_sha256") is None:
+        # Batch 16 (Class A, H1 sibling): a /2 record
+        # whose spec_sha256 was STRIPPED used to skip
+        # the comparison below (the check ran only when
+        # the field was present). A /2 writer always
+        # emits the field; its absence is a downgrade,
+        # refused like the /1 relabel.
+        return None, (f"chunk evidence for {chunk_path.name} "
+                      f"is a /2 record carrying no "
+                      f"spec_sha256 — the spec binding was "
+                      f"stripped; the join refuses (v2.11 "
+                      f"Batch 16, Class A)")
     if record.get("spec_sha256") is not None:
         current_spec = _current_spec_sha256(spec)
         if current_spec is None \
@@ -851,6 +937,14 @@ def load_chunk_evidence(chunk_path, item, spec=None):
                           f"was asserted against values the "
                           f"join does not hold; the join "
                           f"refuses")
+    # (Batch 16, Class A, E5: the mixed-resolution
+    # join is refused in verify_joined_segment — the
+    # chunk evidence dims must agree with EACH OTHER
+    # and with the segment's declared dims, and the
+    # joined file's decoded dims must agree with both.
+    # Uniform-but-off-spec dims remain final_gates'
+    # jurisdiction: its media leg asserts the spec's
+    # width/height on the deliverable itself.)
     if (record.get("segment"), record.get("start"),
             record.get("end"), record.get("frames")) != \
             (item["segment"], item["start"], item["end"],
@@ -1020,8 +1114,17 @@ def enumerate_inputs(project):
 
     try:
         carved = {"limits.json", "limits.mjs", "fonts.json"}
+        # Batch 16 (Class A, B4 remainder): the templates
+        # walk covers ALL of src/ — including NESTED
+        # data.json files, which a template may read and
+        # which the per-segment data category does not
+        # bind (it binds only the top-level data.json's
+        # envelope). Only the top-level src/data.json
+        # itself stays carved out of this category: the
+        # data category binds it.
+        top_data = src / "data.json"
         template_files = walk(
-            src, lambda p: p.name != "data.json"
+            src, lambda p: p != top_data
             and not (p.parent == frozen and p.name in carved))
         font_files = walk(
             project / "node_modules" / "@fontsource",
@@ -1058,9 +1161,28 @@ def enumerate_inputs(project):
                                      project / "tsconfig.json",
                                      project / "pnpm-lock.yaml")
                          if p.is_file()]
+        # Batch 16 (Class A, B4 remainder + Hark H13):
+        # the WHOLE node_modules tree is content-hashed,
+        # not only @remotion — react and every other
+        # package execute in every render, and a
+        # lockfile hash proves what was REQUESTED, not
+        # what is installed. The .env* files at the
+        # project root join too: the render reads them.
         encoder_files += walk(
-            project / "node_modules" / "@remotion",
-            lambda p: True)
+            project / "node_modules", lambda p: True)
+        encoder_files += [p for p in
+                          sorted(project.glob(".env*"))
+                          if p.is_file()]
+        encoder_map = _hash_file_set(project, encoder_files)
+        # The REMOTION_* environment steers the render
+        # (endpoints, concurrency, feature flags) and is
+        # not a file: its fingerprint joins the encoder
+        # category as a named pseudo-entry.
+        env_fp = _canonical_sha(
+            {k: v for k, v in sorted(os.environ.items())
+             if k.startswith("REMOTION_")})
+        encoder_map["<env:REMOTION_*>"] = env_fp
+        encoder_map = dict(sorted(encoder_map.items()))
         return {
             "templates": _category(
                 _hash_file_set(project, template_files)),
@@ -1069,8 +1191,7 @@ def enumerate_inputs(project):
                 _hash_file_set(project, limit_files)),
             "assets": _category(
                 _hash_file_set(project, asset_files)),
-            "encoder": _category(
-                _hash_file_set(project, encoder_files)),
+            "encoder": _category(encoder_map),
         }
     except OSError as exc:
         raise SystemExit(
@@ -1157,8 +1278,34 @@ def clean_compare(project, out, segments, chunk_frames,
                   f"compare state unreadable: {exc}")
             record_gate_outcomes(record_path, entries)
             return 1
-    count = int(state.get("comparisons_since_change") or 0)
-    code_changed = state.get("cache_code_sha256") != cache_code
+    # Batch 16 (Class A, verify-c C7): the schedule's
+    # quota counts FULL-SET comparisons only. A subset
+    # run (--segments) keeps its own per-subset state
+    # and never advances the full schedule — three
+    # subset comparisons used to discharge the quota
+    # while the full set was never compared once.
+    try:
+        _all_ids = sorted(
+            s["id"] for s in json.loads(
+                (Path(project) / "src" / "data.json")
+                .read_text())["segments"])
+    except (OSError, ValueError, KeyError):
+        _all_ids = sorted(s["id"] for s in segments)
+    _run_ids = sorted(s["id"] for s in segments)
+    is_full_set = _run_ids == _all_ids
+    subset_key = None
+    sub = None
+    if not is_full_set:
+        subset_key = ",".join(_run_ids)
+        sub = state.setdefault("subsets", {}).setdefault(
+            subset_key,
+            {"cache_code_sha256": None,
+             "comparisons_since_change": 0,
+             "inputs_sha256": None})
+    count = int((sub if sub is not None else state)
+                .get("comparisons_since_change") or 0)
+    code_changed = (sub if sub is not None else state) \
+        .get("cache_code_sha256") != cache_code
     # v2.11 Batch 15 (Hark H3): the schedule re-arms on
     # ANY input-category change, not only on driver
     # bytes — the comparison exists to catch a cache
@@ -1175,7 +1322,8 @@ def clean_compare(project, out, segments, chunk_frames,
     _data_p = Path(project) / "src" / "data.json"
     inputs_now["data"] = sha256_file(_data_p) \
         if _data_p.is_file() else None
-    recorded_inputs = state.get("inputs_sha256")
+    recorded_inputs = (sub if sub is not None else state) \
+        .get("inputs_sha256")
     inputs_changed = recorded_inputs is not None \
         and recorded_inputs != inputs_now
     due = bool(force) or code_changed or inputs_changed \
@@ -1275,18 +1423,25 @@ def clean_compare(project, out, segments, chunk_frames,
         print("clean comparison: MISMATCH — cache bug; "
               "publish blocked")
         return 1
-    state["cache_code_sha256"] = cache_code
+    # The counters advance on the state this run
+    # belongs to: the full schedule for a full-set
+    # comparison, the subset's own record otherwise
+    # (Batch 16, C7). A subset MATCH never discharges
+    # the full quota.
+    target = sub if sub is not None else state
+    target["cache_code_sha256"] = cache_code
     # a comparison under a CHANGED code or input set is
     # comparison 1 of the new set's schedule, not a
     # continuation of the old count (Batch 15, H3).
-    state["comparisons_since_change"] = \
+    target["comparisons_since_change"] = \
         1 if (code_changed or inputs_changed) else count + 1
-    state["inputs_sha256"] = inputs_now
+    target["inputs_sha256"] = inputs_now
     state["history"].append({
         "at": stamp, "result": "MATCH",
         "detail": f"comparison "
-                  f"{state['comparisons_since_change']} under "
-                  f"cache code {cache_code[:12]}…",
+                  f"{target['comparisons_since_change']} "
+                  f"({'full set' if is_full_set else 'subset ' + str(subset_key)}) "
+                  f"under cache code {cache_code[:12]}…",
         "frame_digests": digests})
     state_path.parent.mkdir(parents=True, exist_ok=True)
     state_path.write_bytes(
@@ -1507,6 +1662,38 @@ def verify_joined_segment(seg, parts, files, evidence, dest, fps):
               f"{len(bounds)} seam(s) frame-exact; packet "
               f"timeline gapless over {seg['frames']} frames")
 
+    # --- parameter sets (Batch 16, Class A) -----------
+    # The stripped-hash keyframe proof absorbs the
+    # parameter sets' re-homing; the sets' CONTENT is
+    # bound here: the joined file's SPS/PPS set must
+    # equal the union of the chunks' sets.
+    joined_ps = parameter_sets(dest)
+    chunk_ps = set()
+    ps_ok = joined_ps is not None
+    if ps_ok:
+        for f in files:
+            one = parameter_sets(f)
+            if one is None:
+                ps_ok = False
+                break
+            chunk_ps |= one
+    if not ps_ok:
+        entry("parameter-sets", "FAIL",
+              "parameter-set extraction failed on the "
+              "joined file or a chunk — the proof fails "
+              "closed")
+    elif joined_ps != chunk_ps:
+        entry("parameter-sets", "FAIL",
+              "the joined file's SPS/PPS set differs "
+              "from the chunks' union — the parameter "
+              "sets were substituted, not re-homed "
+              "(v2.11 Batch 16, Class A)")
+    else:
+        entry("parameter-sets", "PASS",
+              f"{len(joined_ps)} parameter set(s) "
+              "identical between the chunks and the "
+              "joined file")
+
     # --- container ------------------------------------------
     stream = probe_stream(dest)
     rec0 = evidence[0][0]["probe"]
@@ -1521,14 +1708,27 @@ def verify_joined_segment(seg, parts, files, evidence, dest, fps):
             len(actual_hashes) == seg["frames"]
         dims_ok = (stream.get("width"), stream.get("height")) == \
             (seg["w"], seg["h"])
-        if mism or not count_ok or not dims_ok:
+        # Batch 16 (Class A, verify-e E5): EVERY chunk's
+        # evidence dims must agree with the segment's
+        # declared dims — the mixed-resolution join
+        # (each chunk valid under its own evidence, the
+        # segment silently the first chunk's size)
+        # passed because only the joined stream was
+        # ever compared.
+        ev_dims_bad = [i for i, (rec, _hs) in enumerate(
+            evidence)
+            if (rec["probe"].get("width"),
+                rec["probe"].get("height")) !=
+            (seg["w"], seg["h"])]
+        if mism or not count_ok or not dims_ok or ev_dims_bad:
             entry("container", "FAIL",
                   f"joined container disagrees with the chunk "
                   f"evidence (fields {mism}; packet count "
                   f"{None if actual_hashes is None else len(actual_hashes)}"
                   f" vs {seg['frames']} frames; dims "
                   f"{stream.get('width')}x{stream.get('height')} "
-                  f"vs {seg['w']}x{seg['h']})")
+                  f"vs {seg['w']}x{seg['h']}; chunk evidence "
+                  f"dims disagreeing at {ev_dims_bad})")
         else:
             entry("container", "PASS",
                   "container, counts and duration agree with "
@@ -2187,8 +2387,15 @@ def main() -> int:
     # not a plan) that carries a shotlist may only run on data a
     # still-preflight bound. The mechanics modes stay usable for
     # repairs and for the library's own fake-remotion tests.
-    if args.shotlist and not (args.chunk or args.join_only
-                              or args.plan):
+    # Batch 16 (Class A, verify-c C9): --join-only is NO
+    # LONGER exempt — the §H checks below (shotlist /
+    # manifest / data.json binding + the record self-hash)
+    # are exactly the checks a join must not skip, since
+    # the join is where bound evidence becomes a
+    # deliverable. --chunk and --plan stay exempt (a
+    # single chunk render and a plan print are mechanics,
+    # and the chunk path binds its own inputs).
+    if args.shotlist and not (args.chunk or args.plan):
         import hashlib
         if not args.preflight_record:
             raise SystemExit(
@@ -2244,6 +2451,26 @@ def main() -> int:
                     "renders unpreflighted data); re-run "
                     "tools/still_preflight.py and render "
                     "again")
+        elif isinstance(record.get("receipt"), dict):
+            # Batch 16 (Class A, verify-a A5): a GOVERNED
+            # (receipt-carrying) record whose data_sha256
+            # is absent or null binds NOTHING about the
+            # data the render consumes — the check above
+            # silently skipped. The receipt-era writer
+            # always emits the field (possibly null when
+            # no data file was passed to the preflight —
+            # and a render that consumes a data.json the
+            # preflight never saw is exactly the unbound
+            # case). Legacy records without a receipt
+            # keep the tolerant path.
+            raise SystemExit(
+                "preflight record is a governed "
+                "(receipt-carrying) record but binds no "
+                "data_sha256 — the data.json this render "
+                "consumes is unbound; re-run tools/"
+                "still_preflight.py with the data file "
+                "and render again (v2.11 Batch 16, "
+                "Class A, A5)")
         # Self-hash (R6-F12): verified when the record carries
         # one, tolerated when it does not (pre-build records).
         if "record_sha256" in record and \
@@ -2700,16 +2927,26 @@ def main() -> int:
                     (Path(args.project) / "src" / "data.json")
                     .read_text())
                 _pkg_ids, _pkg_res = _pri._data_envelope(_data)
-                # v2.11 Batch 15 (H12): the plan envelope
-                # comes from the samples RECORD's bound
-                # plan ids (the manifest-anchored plan
-                # the packager sealed), not from whatever
-                # shotlist file the join was handed; the
-                # legacy derivation stands only for a
-                # record that carries no id lists.
-                _plan_ids = sr.get("plan_shot_ids") or \
-                    [s["shot_id"] for s in
-                     json.loads(sl_bytes)["shots"]]
+                # v2.11 Batch 15 (H12) + Batch 16
+                # (Class A): the plan envelope is
+                # DERIVED from the shotlist this record
+                # binds by hash (verified just above) —
+                # the record's plan_shot_ids are a
+                # cross-check, never the source: a
+                # padded list used to shrink the
+                # envelope until a full package derived
+                # SAMPLES. A record whose list disagrees
+                # with its own bound shotlist is an
+                # ERROR, not a plan.
+                _sl_ids = [s["shot_id"] for s in
+                           json.loads(sl_bytes)["shots"]]
+                if sr.get("plan_shot_ids") is not None \
+                        and sr["plan_shot_ids"] != _sl_ids:
+                    raise ValueError(
+                        "the samples record's plan ids "
+                        "disagree with the shotlist it "
+                        "binds by hash")
+                _plan_ids = _sl_ids
                 _kind = _pri.derive_package_kind(
                     _pkg_ids, _pkg_res, _plan_ids)
                 if _kind != "SAMPLES":
@@ -2770,11 +3007,19 @@ def main() -> int:
         outcomes_path = out / "check_render-outcomes.json"
         clear_stale(outcomes_path)
         t0 = time.perf_counter()
-        r = run([sys.executable, str(checker),
-                 "--shotlist", args.shotlist,
-                 "--manifest", args.manifest,
-                 "--segments", str(segfile),
-                 "--outcomes-out", str(outcomes_path)])
+        cr_cmd = [sys.executable, str(checker),
+                  "--shotlist", args.shotlist,
+                  "--manifest", args.manifest,
+                  "--segments", str(segfile),
+                  "--outcomes-out", str(outcomes_path)]
+        if args.spec:
+            # Batch 16 (Class A, C2): --spec reaches
+            # the checker too — it used to stop at this
+            # driver, so check_render judged against
+            # its default spec while the chunks and
+            # the deliverable gate bound another.
+            cr_cmd += ["--spec", args.spec]
+        r = run(cr_cmd)
         outcomes_unreadable = None
         try:
             entries = load_outcomes_file(outcomes_path)
@@ -2786,10 +3031,13 @@ def main() -> int:
             # An older checker rejects --outcomes-out outright
             # (argparse usage error): re-run without it and fall
             # back to its exit code, the pre-outcomes contract.
-            r = run([sys.executable, str(checker),
-                     "--shotlist", args.shotlist,
-                     "--manifest", args.manifest,
-                     "--segments", str(segfile)])
+            fb_cmd = [sys.executable, str(checker),
+                      "--shotlist", args.shotlist,
+                      "--manifest", args.manifest,
+                      "--segments", str(segfile)]
+            if args.spec:
+                fb_cmd += ["--spec", args.spec]
+            r = run(fb_cmd)
             try:
                 entries = load_outcomes_file(outcomes_path)
             except OutcomesUnreadable as exc:
@@ -2802,6 +3050,31 @@ def main() -> int:
         print(r.stdout[-1500:])
         if r.returncode != 0:
             print(r.stderr[-1500:])
+        if args.spec:
+            # Batch 16 (Class A, C2): the checker must
+            # have judged against the spec this
+            # invocation bound — its printed spec hash
+            # is compared, and a mismatch (or silence)
+            # is an ERROR entry of its own.
+            _cr_out = r.stdout or ""
+            _sp = _cr_out.find("spec_sha256=")
+            _cr_spec = (_cr_out[_sp + 12:_sp + 76]
+                        if _sp >= 0 else None)
+            _bound = sha256_file(Path(args.spec)
+                                 .expanduser())
+            if _cr_spec != _bound:
+                entries = list(entries or []) + [{
+                    "gate": "check_render",
+                    "check_id": "check_render:spec",
+                    "section": "", "outcome": "ERROR",
+                    "detail": f"check_render judged "
+                              f"against spec "
+                              f"{(_cr_spec or 'none')[:12]}… "
+                              f"but this invocation bound "
+                              f"{_bound[:12]}… (--spec was "
+                              f"not honoured) (v2.11 "
+                              f"Batch 16, Class A, C2)"}]
+                fails += 1
         if outcomes_unreadable is not None:
             # v2.11 (Class M1, F-46): the outcomes file exists
             # but could not be read — the gate's evidence is
@@ -2851,7 +3124,7 @@ def main() -> int:
         record_gate_outcomes(record_path, entries)
         print(f"check_render: {secs}s, segments preserved at "
               f"{segfile} regardless of gate lines")
-    if args.audio_master and (out / "final.mp4").exists():
+    if args.audio_master:
         # v2.11 Batch 15 (item A; Hark C1 + R-B13-1): the
         # deliverable gate runs on out/final.mp4 after
         # assembly — ALWAYS, not only for a lone segment —
@@ -2860,47 +3133,152 @@ def main() -> int:
         # the joined file itself. The verdict is recorded
         # bound to final.mp4's SHA-256; a FAIL fails the
         # invocation.
+        #
+        # Batch 16 (Class A, verify-d D2 + verify-c C2):
+        # the plan is DERIVED from data.json's FULL
+        # segment list — never from the joined subset
+        # and never from the caller. --plan-frames may
+        # only CONFIRM the derived total; a mismatch is
+        # an ERROR entry, not a shorter plan the gate
+        # then blesses. A --segments SUBSET join's
+        # final.mp4 is not the episode deliverable: the
+        # gate does not run on it and the entry records
+        # NOT_RUN with the reason, so no seal can ever
+        # read a subset run as a deliverable verdict.
+        # --spec is forwarded to the gate (it used to
+        # stop at this driver, so the gate judged
+        # against its default spec while the chunks
+        # bound another), and the gate's printed spec /
+        # file hashes are cross-checked against the
+        # bound spec and the file on disk.
         final_path = out / "final.mp4"
-        total_frames = sum(s["frames"] for s in segments)
-        plan_frames = args.plan_frames or total_frames
-        t0 = time.perf_counter()
-        r = run([sys.executable, str(TOOLS / "final_gates.py"),
-                 str(final_path),
-                 "--plan-frames", str(plan_frames),
-                 "--audio-master",
-                 str(Path(args.audio_master).expanduser())])
-        secs = round(time.perf_counter() - t0, 3)
-        now_phase(record_path, {"name": "gates:final_gates",
-                                "seconds": secs,
-                                "outer": True,
-                                "exit": r.returncode})
-        print(r.stdout[-1500:])
-        if r.returncode != 0:
-            print(r.stderr[-1500:])
+        full_total = sum(s["frames"]
+                         for s in data["segments"])
+        all_ids = [s["id"] for s in data["segments"]]
+        subset = [s["id"] for s in segments] != all_ids
+        fg_entry = {"gate": "final_gates",
+                    "check_id": "final_gates:final",
+                    "section": ""}
+        if args.plan_frames is not None \
+                and args.plan_frames != full_total:
+            fg_entry.update(
+                outcome="ERROR",
+                detail=f"--plan-frames {args.plan_frames} "
+                       f"does not confirm the plan derived "
+                       f"from data.json's full segment list "
+                       f"({full_total} frames) — the "
+                       f"caller-supplied plan is refused; "
+                       f"the gate did not run (v2.11 "
+                       f"Batch 16, Class A, D2)")
             fails += 1
-        fg_outcome = {0: "PASS", 1: "FAIL"}.get(r.returncode,
-                                                "ERROR")
-        if fg_outcome == "ERROR":
+            report_outcomes([fg_entry])
+            record_gate_outcomes(record_path, [fg_entry])
+        elif subset:
+            fg_entry.update(
+                outcome="NOT_RUN",
+                detail="subset join (--segments "
+                       + ",".join(s["id"] for s in segments)
+                       + ") — its final.mp4 is not the "
+                       "episode deliverable, so the "
+                       "deliverable gate did not run on "
+                       "it and no verdict is recorded "
+                       "(v2.11 Batch 16, Class A, D2)")
+            report_outcomes([fg_entry])
+            record_gate_outcomes(record_path, [fg_entry])
+        elif not final_path.exists():
+            # Assembly was attempted (an audio master was
+            # bound) but produced no deliverable — the
+            # bake refusal above is the usual cause. The
+            # gate entry still records, as an ERROR, so
+            # the run record never goes silent about the
+            # deliverable gate (Batch 16 run18 finding:
+            # guarding this block on final.mp4's
+            # existence erased the entry entirely).
+            fg_entry.update(
+                outcome="ERROR",
+                detail="assembly produced no final.mp4 "
+                       "(see the assembly entries above) "
+                       "— the deliverable gate did not "
+                       "run (v2.11 Batch 16, Class A, D2)")
             fails += 1
-        _fg_out = r.stdout or ""
-        _hpos = _fg_out.find("spec_sha256=")
-        fg_spec = (_fg_out[_hpos + 12:_hpos + 76]
-                   if _hpos >= 0 else None)
-        fg_detail = (f"final.mp4 sha256="
-                     f"{sha256_file(final_path)}; "
-                     f"exit code {r.returncode}")
-        if fg_spec:
-            fg_detail += f"; spec_sha256={fg_spec}"
+            report_outcomes([fg_entry])
+            record_gate_outcomes(record_path, [fg_entry])
         else:
-            fg_detail += ("; spec_sha256 NOT REPORTED by "
-                          "the gate run")
-        fg_entries = [{"gate": "final_gates",
-                       "check_id": "final_gates:final",
-                       "section": "", "outcome": fg_outcome,
-                       "detail": fg_detail}]
-        report_outcomes(fg_entries)
-        record_gate_outcomes(record_path, fg_entries)
-        print(f"final_gates: exit {r.returncode}, {secs}s")
+            t0 = time.perf_counter()
+            fg_cmd = [sys.executable,
+                      str(TOOLS / "final_gates.py"),
+                      str(final_path),
+                      "--plan-frames", str(full_total),
+                      "--audio-master",
+                      str(Path(args.audio_master)
+                          .expanduser())]
+            if args.spec:
+                fg_cmd += ["--spec", args.spec]
+            r = run(fg_cmd)
+            secs = round(time.perf_counter() - t0, 3)
+            now_phase(record_path, {
+                "name": "gates:final_gates",
+                "seconds": secs, "outer": True,
+                "exit": r.returncode})
+            print(r.stdout[-1500:])
+            if r.returncode != 0:
+                print(r.stderr[-1500:])
+                fails += 1
+            fg_outcome = {0: "PASS", 1: "FAIL"}.get(
+                r.returncode, "ERROR")
+            if fg_outcome == "ERROR":
+                fails += 1
+            _fg_out = r.stdout or ""
+
+            def _printed(key):
+                pos = _fg_out.find(key + "=")
+                if pos < 0:
+                    return None
+                return _fg_out[pos + len(key) + 1:
+                               pos + len(key) + 65].strip()
+
+            fg_spec = _printed("spec_sha256")
+            fg_file = _printed("file_sha256")
+            own_hash = sha256_file(final_path)
+            problems = []
+            if fg_file is None:
+                problems.append("the gate did not print "
+                                "the file hash it judged")
+            elif fg_file != own_hash:
+                problems.append(
+                    f"the gate judged file {fg_file[:12]}… "
+                    f"but final.mp4 on disk hashes "
+                    f"{own_hash[:12]}…")
+            if args.spec:
+                bound_spec = sha256_file(
+                    Path(args.spec).expanduser())
+                if fg_spec != bound_spec:
+                    problems.append(
+                        f"the gate judged against spec "
+                        f"{(fg_spec or 'none')[:12]}… but "
+                        f"this invocation bound "
+                        f"{bound_spec[:12]}… (--spec was "
+                        f"not honoured)")
+            if problems and fg_outcome == "PASS":
+                fg_outcome = "ERROR"
+                fails += 1
+            fg_detail = (f"final.mp4 sha256={own_hash}; "
+                         f"exit code {r.returncode}")
+            if fg_spec:
+                fg_detail += f"; spec_sha256={fg_spec}"
+            else:
+                fg_detail += ("; spec_sha256 NOT REPORTED "
+                              "by the gate run")
+            if problems:
+                fg_detail += "; " + "; ".join(problems)
+            fg_entry.update(
+                outcome=fg_outcome, detail=fg_detail,
+                file_sha256=own_hash,
+                spec_sha256=fg_spec)
+            report_outcomes([fg_entry])
+            record_gate_outcomes(record_path, [fg_entry])
+            print(f"final_gates: exit {r.returncode}, "
+                  f"{secs}s")
     # --- invocation attribution (v2.11, W1) -------------------
     # The record states the invocation's wall and how much of
     # it the phases cover. The E10 join spent ~46% of its wall

@@ -751,6 +751,17 @@ def main() -> int:
     spec_sha = hashlib.sha256(
         Path(args.spec).read_bytes()).hexdigest()
     print(f"spec_sha256={spec_sha}")
+    # Batch 16 (Class A): the run also names the exact
+    # FILE it judged, by the hash the gate computes
+    # itself — the caller (render_chunks) records the
+    # structured pair and the seal binds the verdict
+    # to this hash, never to a hash typed elsewhere.
+    try:
+        file_sha = hashlib.sha256(
+            Path(f).read_bytes()).hexdigest()
+    except OSError:
+        file_sha = "unreadable"
+    print(f"file_sha256={file_sha}")
     check_ids = list(CHECK_IDS)
     if args.audio_master:
         check_ids.append("sync_offset")
