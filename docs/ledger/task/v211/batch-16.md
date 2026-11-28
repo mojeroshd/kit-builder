@@ -38,12 +38,30 @@ deviation here.
 | # | Run | Commit | Result |
 |---|---|---|---|
 | 0.1 | Baseline sweep (run_suites.sh baseline) at the untouched tree | 7d907f9 | PARTIAL — lines through test_v211_batch14 rc=0 are the true baseline; later lines tainted (PM-B16-1) and superseded by 0.1b |
-| 0.1b | Baseline-rest (batch15, batch15_h, batch2–9, youtube_upload, negative suites, py313 set) on the PRISTINE worktree kit-wt-v211-b16base | 7d907f9 | RUNNING |
+| 0.1b | Baseline-rest (batch15, batch15_h, batch2–9, youtube_upload, negative suites, py313 set) on the PRISTINE worktree kit-wt-v211-b16base | 7d907f9 | DONE — all rc=0 under the correct interpreters. The two rc=1 lines in the first (plain-python3) pass (batch6, fix3_face_negative_tests) are interpreter artifacts: both suites need cv2 and their py313 lines read rc=0 (PM-B16-3) |
 | 0.2 | Corpus grid PRE (corpus_replay on a fresh copy of 7d907f9) | 7d907f9 | PENDING |
 | P.1 | test_v211_batch16 section P (30 fixtures) | working tree (Class P edits) | ALL PASS |
 | F.1 | test_v211_batch16 section F (13 fixtures) + exhibit re-runs (inv 21 FAIL / redphase 39 FAIL / patch PASS — pinned counts preserved) | 6312ee0 | ALL PASS |
 | T.1 | test_v211_batch16 sections P+F+T (64 fixtures) | working tree (Class T edits) | ALL PASS (run b16-run11) |
-| T.2 | Hark addendum fixture B16-T9 (600 s, 230 s substituted between the old windows) + honest 600 s control | working tree | RUNNING (run b16-run13) |
+| T.2 | Hark addendum fixture B16-T9 (600 s, 230 s substituted between the old windows) + honest 600 s control | working tree | ALL PASS (run b16-run13; T9/T9c inside the 66) |
+| F.2 | Dither addendum fixtures B16-F8 set (60 px + 12 px, 5 Hz and Hark's 3 Hz; full-field 3 Hz boundary control) | f6ffdda | ALL PASS (run b16-run15; 72 fixtures total) |
+| S.1 | Full suite run b16-run16 | working tree (S/A edits landing concurrently) | rc=1, PROVISIONAL (edits landed mid-run): S1 set PASS; S2/S2v/S2c failed on two root causes fixed in code the same night (planted-seal check ran after load(); S2c lacked attestations) |
+| S.2 | Full suite run b16-run17 (settled tree, buffered) | working tree | DIED SILENTLY mid-section-A (PM-B16-4). Before dying: P/F/T ALL PASS, section S ALL PASS (24 fixtures incl. the S2/S2c fixes). Section A: A1 PASS; A1c/A1v/A1w/A2 FAIL — root cause is a FIXTURE defect (PM-B16-5), fixed |
+| S.3 | Full suite run b16-run18 (unbuffered, setsid) | working tree | rc=1 by CRASH at A6v's assert (traceback in log — the unbuffered log did its job). P/F/T/S ALL PASS (110 fixtures). Section A: A1 FAIL + A6 FAIL + crash — two fixture defects and ONE code defect (below) |
+| S.4 | Full suite run b16-run19 | working tree | PENDING |
+
+Run18's code defect (Class A, fixed in the round): the
+final_gates block in render_chunks.main was guarded on
+`(out / "final.mp4").exists()`. When assembly's bake
+refuses (Class T), no final.mp4 exists and the block was
+skipped ENTIRELY — a subset join recorded no NOT_RUN and
+a full join recorded nothing about its deliverable gate.
+The guard is now `args.audio_master` alone, with an
+explicit ERROR entry ("assembly produced no final.mp4")
+between the subset branch and the gate run. The seal
+was never at risk (it requires an explicit PASS entry);
+the defect was silence in the run record, which is what
+the NOT_RUN design exists to prevent.
 
 ### Addendum (2026-11-27 ~18:36 EST, Hark re-attack of the 7d907f9 pack)
 
@@ -69,6 +87,53 @@ loader accepting media as list/string/null and extra
 keys) is already closed by Class P's schema loader
 (§6, fixtures B16-P5/P8) — it attacked the pre-Batch-16
 tree.
+
+### PM-B16-3 — the baseline-rest sweep died silently once (2026-11-27)
+
+The first baseline-rest sweep stopped mid-batch5: the log
+ends mid-test with no rc line and no live process (VM
+churn). It was resumed by a second script
+(run_baseline_rest2.sh, batch5→batch9 + youtube_upload +
+negative suites + the py313 set) which completed: the
+summary's last line reads "SWEEP baseline-rest DONE".
+Lesson recorded for this round's own runs: a launch
+receipt is not liveness — verify by process + log growth.
+
+### PM-B16-4 — run17 died silently mid-section-A (2026-11-28)
+
+Run b16-run17 (full batch16 suite, `python3 -B`, stdout
+block-buffered into the run log) stopped after fixture
+A2c: the log holds every line through A2c, no traceback,
+no rc, and the process is gone. The killer is not proven
+(the VM showed ~0.6 GB free at the next check; the run
+was also a tracked child of an exec session). The retry
+removes both suspects: `python3 -u` (unbuffered — the log
+then IS the exact resume point) under `setsid` (detached
+from the exec session's process group). No code or
+fixture conclusion is drawn from run17 beyond the lines
+it printed.
+
+### PM-B16-5 — section A's gate fixtures were under-built (2026-11-28)
+
+A1c/A1v/A1w/A2 failed with EMPTY final_gates entries.
+Root cause chain, each step verified by a standalone
+reproduction of the A1c harness run: (1) the fixture's
+manifest was `{"shots": []}` — check_render crashed with
+KeyError('env') and render_chunks aborted before the
+gate; (2) with env/title added, the probe leg failed —
+the harness's segments carry shots SegA-S1/SegB-S1 the
+manifest and shotlist never named; (3) with the shots
+named, section D failed — a DocPage shot without a band
+needs the declared `props.band_none` (document-as-
+evidence); (4) with band_none declared, assembly's bake
+refused — the shared 3.03 s fixture master cannot cover
+the harness's 6 s two-segment plan (the Class T bake
+tolerance working as designed; the master is now built
+with timeline_s=6.0). Batch 15 never drove a full
+render_chunks run through the gated path, so no earlier
+fixture had paid this contract; the fix is entirely in
+the Batch 16 fixture (gate_args + the 6 s master), not
+in any tool.
 
 ### PM-B16-2 — the ctts re-time: three measured failures before the mechanism landed
 
@@ -972,3 +1037,215 @@ variant + honest bound upload passes.
 Q5/Q6/E6: exemption-branch search fixture;
 bufsize/HRD fixture on a real encode; XMP-only
 unit fixture.
+
+## 5. Implementation log (as built; deviations from §2 named)
+
+Commits on task/v211-build: Class P 5bf004f; Class F
+6312ee0; Class T 2ac5954; Class F addendum f6ffdda;
+Class S 821effb; Classes A+T (assembly binding)
+6208af5; Class G 1440a5f; Class R 38fda0a; Class U
+407e361; suite + ledger (this section's commit).
+
+### S (as built)
+- The planted-seal check runs TWICE: inside
+  record_stage on the complete-seal shape, and on
+  the RAW entry BEFORE load() — run16 showed the
+  in-load order masked the plant behind load()'s
+  generic "altered since it was sealed" (a planted
+  file's chain digest is invalid by construction).
+  The pre-load check is what names the plant.
+  Verified against the shipped corpus first: every
+  shipped entry (E1, E3–E10, LAB) carries all four
+  complete-seal fields, so the requirement cannot
+  condemn an honest legacy entry.
+- Hark's cross-check ("a governed entry cannot
+  have been written by a pre-2.7 writer") landed in
+  workable form: his literal form would condemn
+  E9's honest governed entry, which is bound to a
+  genuine v2.2 preflight record. The check that
+  fits is the full-characteristic-shape test on the
+  pre-receipt record itself (19 keys, the exact
+  v2.2 layer set, tool name, and NO receipt-era
+  content). A full-shape forgery with a recomputed
+  self-hash remains the named unkeyed-hash residual
+  (the seal core is unkeyed by design; keying is a
+  programme decision, not this batch's).
+- Q6's disposition is recorded with Class T below;
+  the A3/C10/D1 binding applies from
+  FINAL_GATES_FROM = release_date('2.11') =
+  2026-11-28 OR on era content, whichever first —
+  a backdated seal cannot shed it (fixture S5v).
+
+### A (as built; one design change from §2)
+- E5 (dims) CHANGED during implementation: spec-
+  dims assertions at evidence write/load were built
+  then REVERTED — they would have broken the
+  batch13/batch15_h toy-dims fixtures (320×180 /
+  320×240 chunks under the shipped 1920×1080 spec;
+  a CE-B16-A1 collision the §3 list did not foresee).
+  What landed instead, in verify_joined_segment:
+  every chunk's evidence probe dims must equal ITS
+  SEGMENT's declared (w, h) — the mixed-resolution
+  join dies there — while uniform-but-off-spec dims
+  remain final_gates' jurisdiction (its media leg
+  asserts the spec's width/height on the
+  deliverable itself).
+- The run18 fg-guard fix is recorded in §0 (the
+  block now keys on args.audio_master, with an
+  explicit assembly-ERROR entry).
+
+### G (as built; one deviation from OQ-12's wording)
+- classify_detections deviates from OQ-12's
+  literal "UNION" wording, per the synthesis
+  direction (which governs): seed-anchored
+  extension — a detection extends the measured box
+  only when its centre lies inside the seed box
+  expanded 25%, and membership is judged against
+  the SEED, never another member. Rationale: the
+  re-check proved the transitive union dilutes the
+  denominator (a 20% plate read 0.1333 and passed);
+  the H10 same-face pair still unions (its centre
+  is inside the expanded seed), so the ratified
+  behaviour for genuine multi-detections of one
+  face is preserved. If the owner wants the
+  literal UNION restored, this is the paragraph to
+  overrule — the fixtures (G1/G1v/G1c) pin the
+  current semantics either way.
+- Section D's containment replaces the PM-B15-11
+  adjudication ("spoken = whatever the band
+  touches", blind in both directions): the spoken
+  set is derived from the record (the band
+  element's own `lines`, mapped through the
+  renderer's camera formula). Records without
+  lines/zoom keep the legacy touched-set semantics
+  as a fallback, named as such in the code.
+- The honest-work constants: credit bottom gap is
+  judged against the layout's own
+  global.credit_bottom_frac (44.3 px at 1080p,
+  tolerance 0.6) instead of the general text
+  margin (56.2 px) — every honest credited shot
+  false-failed before. Pan/pull-out landings are
+  judged by the layout's own move rules
+  (fitsSafeAt halves for pans, containsAt for
+  pull-out, end z ≈ 1 for pull-out).
+
+### R (as built; D-B16-R1 + Q3/Q4 as implemented)
+- D-B16-R1 (design decision, Hark item 3): lineage
+  is recorded by the DISPATCH RUNNER at dispatch
+  time — the runner resolves --supersedes-task-id
+  against the records beside the record path
+  (an unmatched link refuses), continues the
+  superseded task's attempt numbering, and derives
+  the cause against ITS last verdict. The roll-up
+  treats the declared link as authoritative for
+  population identity. Artifact-hash inference is
+  kept ONLY as the escape-attribution backstop
+  (extended groups); it never merges populations
+  (Batch 15's B15-D3 stands: two tasks sharing the
+  default artifact stay two tasks).
+- Q3 as implemented: FAILURE_OUTCOMES = FAIL,
+  INCOMPLETE, ERROR, BLOCKED. After a failure, the
+  only honest declared cause is "defect" (accepted,
+  not derived); an undeclared rerun derives
+  "defect" (recorded with rerun_cause_derived);
+  any other declared cause REFUSES at dispatch and
+  is a roll-up CONTRADICTION (exit 1) in records
+  the runner did not write. After a non-failure, a
+  declared cause from the closed vocabulary is
+  REQUIRED; "defect" there is the escape
+  declaration. Vocabulary additions from Duck's
+  ruling: "input_changed", "spec_change".
+- Q4 as implemented: CONTROL-PLAN.md's Metrics
+  section carries the two labelled scope lines
+  (lineage population; build population) with
+  run_rollup.py named as the enforcing check, and
+  the missing-lineage behaviour is defined in the
+  sheet: unattributed escapes are counted and
+  named, never silently zero. The exact scope-line
+  wording is this ledger's + the sheet's own; the
+  re-check reports carried Duck's ruling in
+  substance, not a verbatim line to copy.
+- Run18 finding (fixed in the round): the escape
+  walk's elif let a PASS+defect record neither
+  charge the pass it escaped nor become the next
+  chargeable pass — PASS->defect(PASS) chains
+  counted zero. The walk is now two independent
+  steps per record (fixtures R5/R6 pin it).
+
+### T (as built; Q6 disposition)
+- Q6: plain x264 encodes signal NO HRD parameters
+  (measured); with nal-hrd=vbr they signal exactly
+  the pinned values (25,000,000 bit/s, CPB
+  31,250,000 bits). The gate leg therefore asserts
+  WHEN signalled and records absence otherwise.
+  Remotion's render CLI exposes no x264-params
+  pass-through, so the library's own encodes stay
+  unsignalled — named residual R-B16-Q6 (§7):
+  the bufsize pin binds every encode the library
+  makes through render_chunks (ENCODE_BUFFER_SIZE)
+  and the spec, but an external encoder's buffer
+  model is only checked when it signals one.
+
+### U (as built; seams named)
+- The alignment record carries the narration text
+  ({"narration", "word_times"}) because E10's
+  text_lock artifact is a draft document with
+  headers and [S1] markers, not a clean narration
+  — the upload tool must not parse the packet.
+  validate_srt is loaded from its one home
+  (scripts/publication_step.py).
+- Fixture seams, named: section U monkeypatches
+  verify_state_record (the seal is episode_state's
+  own tested surface; Class U's subject is the
+  caption binding ON TOP of it) and the network
+  functions. U4 drives cmd_set_visibility
+  end-to-end under those seams.
+- E10's shipped final-package record binds NO
+  caption hash (its publication.captions is
+  prose) — under Class U that shape refuses
+  captions at upload. Intended: the rule is
+  forward-looking; shipped episodes are not
+  re-opened.
+
+### Q (as built)
+- Q5's fixture pins every exemption-shaped line
+  in the four gate sources against a verbatim
+  allowlist (flash_check's are the WCAG guideline's
+  own "exempt flash" separation term; episode_
+  state's are era-applicability prose and the
+  _narration_verdict era label — each reviewed
+  before pinning). Any NEW exemption-shaped line
+  fails the suite until it is named here.
+- E6: no XMP handling existed anywhere in the
+  tools before this batch; _read_image now applies
+  EXIF (the authority bake_grade/still_preflight
+  already used) with an XMP tiff:Orientation
+  fallback.
+
+## 6. Verification runs
+
+See §0 (the matrix is the run record; it is
+updated as runs complete, including the
+acceptance sweep, the corpus grids, the
+fresh-copy run, the end-to-end CLI runs and the
+E9/E10 flash re-runs).
+
+## 7. Residuals
+
+- R-B16-Q6: an external encoder's HRD buffer
+  model is asserted only when the stream signals
+  one (plain x264 signals none; Remotion's CLI
+  cannot be made to signal one). The bufsize pin
+  binds the spec and every encode render_chunks
+  makes. Closing this fully needs an encoder-side
+  change outside this batch's scope.
+- R-B16-S1: a full-characteristic-shape forgery
+  of a pre-receipt record with a recomputed
+  self-hash is indistinguishable from the genuine
+  article — the seal core is unkeyed by design.
+  Keying the seal is a programme decision.
+- R-B16-G1: classify_detections' seed-anchored
+  extension deviates from OQ-12's literal UNION
+  wording (§5, Class G). Recorded for the owner's
+  ratification at merge; the synthesis direction
+  governs until then.

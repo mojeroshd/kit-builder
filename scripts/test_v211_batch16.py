@@ -154,6 +154,793 @@ def checks_of(stdout):
 # ================================================================
 # P — spec schema validation + fallback deletion
 # ================================================================
+def section_s(td):
+    """Class S — seal trust: the seal believes machine
+    records and complete prior seals, never claims a
+    record makes about itself."""
+    import copy
+    import test_trust_model as tm
+    E = load_module("episode_state_b16s",
+                    SYSTEM_PY / "episode_state.py")
+    os.environ[E.TEST_SENTINEL_ENV] = "1"
+    sha = tm.sha
+
+    def d6(pkt, record, entry=None):
+        raw = (json.dumps(record, indent=1) + "\n").encode()
+        (pkt / "preflight.json").write_bytes(raw)
+        ent = entry or tm.governed_entry(
+            "preflight.json", sha(raw))
+        return E._d6_trust_errors(ent, pkt, record)
+
+    # ---- S-A2 (verify-a A2 + Hark "2.6"): a bare
+    # version stamp is not era evidence.
+    pkt = td / "s-a2"; pkt.mkdir()
+    sl, mf = tm.tiny_inputs()
+    sl_raw = (json.dumps(sl, indent=1) + "\n").encode()
+    mf_raw = (json.dumps(mf, indent=1) + "\n").encode()
+    (pkt / "shotlist.json").write_bytes(sl_raw)
+    (pkt / "manifest.json").write_bytes(mf_raw)
+    gates = {g: {} for g in
+             E.D6_GATE_MANIFEST["required_window_gates"]}
+    attack = tm.seal({
+        "tool": "still_preflight.py", "version": "2.2",
+        "shotlist_sha256": sha(sl_raw),
+        "manifest_sha256": sha(mf_raw),
+        "layers": {n: "PASS" for n in (
+            "geometry", "layout", "stills_pack",
+            "validator", "window_gates", "word_sync")},
+        "window_gates": gates})
+    expect("B16-S1 the literal A2 record (stamp 2.2, "
+           "stripped content) is NOT pre-receipt "
+           "evidenced", not E._pre_receipt_evidenced(
+               attack))
+    blocked, fails, _ = d6(pkt, attack)
+    expect("B16-S1b the governed-entry era floor "
+           "fires on the A2 record",
+           any("proves no era" in f for f in fails),
+           str(fails))
+    hark26 = tm.seal(dict(attack, version="2.6"))
+    expect("B16-S1v Hark's forged version 2.6 shape "
+           "is NOT pre-receipt evidenced",
+           not E._pre_receipt_evidenced(hark26))
+    blocked, fails, _ = d6(pkt, hark26)
+    expect("B16-S1v2 the era floor fires on the 2.6 "
+           "shape too",
+           any("proves no era" in f for f in fails),
+           str(fails))
+    # The genuine v2.2 shape (E9's bound record,
+    # measured): the full 19-key inventory.
+    genuine = tm.seal({
+        "tool": "still_preflight.py", "version": "2.2",
+        "created": "2026-11-25T00:00:00+00:00",
+        "shotlist_sha256": sha(sl_raw),
+        "manifest_sha256": sha(mf_raw),
+        "adjudications_sha256": "a" * 64,
+        "asr_words_sha256": "b" * 64,
+        "asset_mix": {}, "cues_sha256": "c" * 64,
+        "fps": 30, "pack_dir": "pack", "pack_sha256":
+        "d" * 64, "pool_sha256": "e" * 64, "probes": {},
+        "stills": [], "stills_dir": "stills",
+        "layers": {n: "PASS" for n in (
+            "geometry", "layout", "stills_pack",
+            "validator", "window_gates", "word_sync")},
+        "window_gates": gates})
+    expect("B16-S1c E9's genuine v2.2 shape IS "
+           "pre-receipt evidenced",
+           E._pre_receipt_evidenced(genuine))
+    blocked, fails, _ = d6(pkt, genuine)
+    expect("B16-S1d the genuine record draws no era "
+           "floor and no block at binding level",
+           fails == [] and blocked == [],
+           str((blocked, fails)))
+    almost = copy.deepcopy(genuine)
+    del almost["probes"]
+    tm.seal(almost)
+    expect("B16-S1e the full shape minus ONE "
+           "characteristic key (probes) is NOT "
+           "evidenced", not E._pre_receipt_evidenced(
+               almost))
+    contra = copy.deepcopy(genuine)
+    contra["narration_sha256"] = "f" * 64
+    tm.seal(contra)
+    expect("B16-S1f the full shape PLUS receipt-era "
+           "content (narration_sha256) contradicts "
+           "the pre-receipt claim",
+           not E._pre_receipt_evidenced(contra))
+
+    # ---- S-A1: a planted first seal is refused, a
+    # complete prior seal is preserved.
+    def fresh_state(pkt, stages):
+        pkt.mkdir(parents=True, exist_ok=True)
+        (pkt / "plan.md").write_bytes(b"plan-bytes")
+        state = {"schema": E.SCHEMA, "episode": pkt.name,
+                 "stages": stages,
+                 "stage_rules": E.RULES_MARKER}
+        p = pkt / "episode-state.json"
+        p.write_text(json.dumps(state), encoding="utf-8")
+        return p
+
+    p1 = fresh_state(td / "s-a1", {"topic": {
+        "sealed_on": "2020-01-01", "checks": []}})
+    try:
+        E.record_stage(p1, "topic", "plan.md", "test")
+        refused = ""
+    except ValueError as exc:
+        refused = str(exc)
+    expect("B16-S2 record_stage REFUSES to record "
+           "over a planted bare sealed_on",
+           "planted" in refused, refused)
+    p2 = fresh_state(td / "s-a1v", {"topic": {
+        "sealed_on": "2020-01-01", "artifact": "plan.md",
+        "sha256": "a" * 64, "recorded_by": "test"}})
+    try:
+        E.record_stage(p2, "topic", "plan.md", "test")
+        refused2 = ""
+    except ValueError as exc:
+        refused2 = str(exc)
+    expect("B16-S2v a planted seal missing only "
+           "prev_digest is refused too",
+           "planted" in refused2, refused2)
+    pkt3 = td / "s-a1c"; pkt3.mkdir()
+    (pkt3 / "plan.md").write_bytes(b"plan-bytes")
+    state3 = pkt3 / "episode-state.json"
+    _att = [{"rule": r, "status": "done"}
+            for r in E.ATTESTATION_RULES["topic"]]
+    E.record_stage(state3, "topic", "plan.md", "test",
+                   attestations=_att)
+    first = json.loads(state3.read_text())[
+        "stages"]["topic"]["sealed_on"]
+    E.record_stage(state3, "topic", "plan.md", "test",
+                   attestations=_att)
+    second = json.loads(state3.read_text())[
+        "stages"]["topic"]["sealed_on"]
+    expect("B16-S2c a complete prior seal's first "
+           "seal is preserved on re-record",
+           first == second and bool(first),
+           f"{first} vs {second}")
+
+    # ---- S-D3: the backfill check reaches the
+    # date-only cutoff-day shape.
+    expect("B16-S3 a date-only seal at the cutoff "
+           "claiming a 2019 declared date draws the "
+           "backfill error",
+           E._backfill_errors("topic", {
+               "date": "2019-01-01",
+               "sealed_on": "2026-11-24"}) != [])
+    expect("B16-S3v variant: declared 2020-06-15, "
+           "same seal shape",
+           E._backfill_errors("topic", {
+               "date": "2020-06-15",
+               "sealed_on": "2026-11-24"}) != [])
+    expect("B16-S3c E7/E8's honest shape (declared "
+           "== seal day) stays clean",
+           E._backfill_errors("full_render", {
+               "date": "2026-11-24",
+               "sealed_on": "2026-11-24"}) == [])
+    expect("B16-S3d a genuinely pre-cutoff legacy "
+           "seal stays untouched",
+           E._backfill_errors("topic", {
+               "date": "2019-01-01",
+               "sealed_on": "2026-11-20"}) == [])
+
+    # ---- S-C3ii: overrides cannot excuse missing
+    # substance.
+    pkt = td / "s-c3"; pkt.mkdir()
+    rec = tm.build_current_record(pkt)
+    del rec["layers"]
+    rec["window_gates"] = dict(rec["window_gates"])
+    rec["window_gates"].pop("text_hold", None)
+    rec["shotlist_sha256"] = "0" * 64
+    tm.seal(rec)
+    raw = (json.dumps(rec, indent=1) + "\n").encode()
+    (pkt / "preflight.json").write_bytes(raw)
+    (pkt / "overrides.json").write_text(json.dumps({
+        "overrides": [{
+            "gate": "D6", "preflight_sha256": sha(raw),
+            "excuses": ["inputs", "gate_sections",
+                        "layers", "receipt_stripped"],
+            "by": "test", "date": "2026-11-27",
+            "reason": "fixture"}]}), encoding="utf-8")
+    ent = tm.governed_entry("preflight.json", sha(raw))
+    blocked, fails, _ = E._d6_trust_errors(ent, pkt, rec)
+    joined = " | ".join(blocked)
+    expect("B16-S4 overrides naming inputs / "
+           "gate_sections / layers do NOT excuse "
+           "them (non-excusable substance)",
+           "not in the packet" in joined
+           and "window_gates.text_hold" in joined
+           and "no layers section" in joined,
+           joined)
+    pkt = td / "s-c3c"; pkt.mkdir()
+    rec = tm.build_current_record(pkt, stale_tool=True)
+    raw = (json.dumps(rec, indent=1) + "\n").encode()
+    (pkt / "preflight.json").write_bytes(raw)
+    (pkt / "overrides.json").write_text(json.dumps({
+        "overrides": [{
+            "gate": "D6", "preflight_sha256": sha(raw),
+            "excuses": ["stale_tool"], "by": "test",
+            "date": "2026-11-27", "reason": "fixture"}]}),
+        encoding="utf-8")
+    ent = tm.governed_entry("preflight.json", sha(raw))
+    blocked, fails, _ = E._d6_trust_errors(ent, pkt, rec)
+    expect("B16-S4c a staleness key (stale_tool) "
+           "stays excusable", blocked == [],
+           str(blocked))
+    # The Batch 15 B3 boundary: excusing
+    # receipt_stripped never touches re-derived FAILs.
+    pkt = td / "s-b3"; pkt.mkdir()
+    rec = tm.build_current_record(pkt)
+    mf_path = pkt / "manifest.json"
+    manifest = json.loads(mf_path.read_text())
+    manifest["shots"][0]["elements"][0]["holdTo"] = 60
+    manifest["shots"][0]["elements"][0]["frames"]["to"] = 60
+    mf_raw = (json.dumps(manifest, indent=1) + "\n").encode()
+    mf_path.write_bytes(mf_raw)
+    rec["manifest_sha256"] = sha(mf_raw)
+    del rec["receipt"]
+    tm.seal(rec)
+    raw = (json.dumps(rec, indent=1) + "\n").encode()
+    (pkt / "preflight.json").write_bytes(raw)
+    (pkt / "overrides.json").write_text(json.dumps({
+        "overrides": [{
+            "gate": "D6", "preflight_sha256": sha(raw),
+            "excuses": ["receipt_stripped"], "by": "test",
+            "date": "2026-11-27", "reason": "fixture"}]}),
+        encoding="utf-8")
+    ent = tm.governed_entry("preflight.json", sha(raw))
+    blocked, fails, _ = E._d6_trust_errors(ent, pkt, rec)
+    expect("B16-S4d B3 boundary: receipt_stripped "
+           "excused, the re-derived FAIL stands",
+           fails != [] and not any(
+               "receipt was stripped" in b
+               for b in blocked), str((blocked, fails)))
+
+    # ---- S-A3/C10/D1: the final_gates verdict binds
+    # from the machine run record only.
+    want = sha(b"film")
+
+    def fg_packet(name, doc, run_doc=None):
+        pkt = td / name; pkt.mkdir()
+        (pkt / "full-render-record.json").write_text(
+            json.dumps(doc), encoding="utf-8")
+        if run_doc is not None:
+            raw = (json.dumps(run_doc, indent=1)
+                   + "\n").encode()
+            (pkt / "run-record.json").write_bytes(raw)
+            doc["run_record"] = {
+                "artifact": "run-record.json",
+                "sha256": sha(raw)}
+            (pkt / "full-render-record.json").write_text(
+                json.dumps(doc), encoding="utf-8")
+        return pkt
+
+    def fg_entry(sealed):
+        return {"artifact": "full-render-record.json",
+                "sealed_on": sealed, "date": sealed[:10]}
+
+    doc = {"deliverable": {"sha256": want},
+           "final_gates": {"verdict": "PASS",
+                           "file_sha256": want}}
+    pkt = fg_packet("s-a3", dict(doc))
+    expect("B16-S5 a TYPED final_gates PASS in the "
+           "record binds nothing (A3)",
+           E._final_gates_binding_errors(
+               fg_entry("2026-11-29T00:00:00+00:00"),
+               pkt) != [])
+    pkt = fg_packet("s-d1", dict(doc))
+    expect("B16-S5v the same record with a BACKDATED "
+           "seal still binds (era content, D1)",
+           E._final_gates_binding_errors(
+               fg_entry("2026-11-20T00:00:00+00:00"),
+               pkt) != [])
+    run_fail = {"gate_outcomes": [{
+        "gate": "final_gates",
+        "check_id": "final_gates:final",
+        "outcome": "FAIL", "file_sha256": want,
+        "spec_sha256": "s" * 64}]}
+    pkt = fg_packet("s-c10", {"deliverable":
+                              {"sha256": want}}, run_fail)
+    expect("B16-S5w a run-record FAIL outcome does "
+           "not seal (C10)",
+           E._final_gates_binding_errors(
+               fg_entry("2026-11-29T00:00:00+00:00"),
+               pkt) != [])
+    run_other = {"gate_outcomes": [{
+        "gate": "final_gates",
+        "check_id": "final_gates:final",
+        "outcome": "PASS", "file_sha256": sha(b"other"),
+        "spec_sha256": "s" * 64}]}
+    pkt = fg_packet("s-c10v", {"deliverable":
+                               {"sha256": want}},
+                    run_other)
+    expect("B16-S5x a run-record PASS for a DIFFERENT "
+           "file hash does not seal",
+           E._final_gates_binding_errors(
+               fg_entry("2026-11-29T00:00:00+00:00"),
+               pkt) != [])
+    run_nospec = {"gate_outcomes": [{
+        "gate": "final_gates",
+        "check_id": "final_gates:final",
+        "outcome": "PASS", "file_sha256": want}]}
+    pkt = fg_packet("s-c10w", {"deliverable":
+                               {"sha256": want}},
+                    run_nospec)
+    expect("B16-S5y a run-record PASS with no spec "
+           "binding does not seal",
+           E._final_gates_binding_errors(
+               fg_entry("2026-11-29T00:00:00+00:00"),
+               pkt) != [])
+    run_ok = {"gate_outcomes": [{
+        "gate": "final_gates",
+        "check_id": "final_gates:final",
+        "outcome": "PASS", "file_sha256": want,
+        "spec_sha256": "s" * 64}]}
+    pkt = fg_packet("s-ok", {"deliverable":
+                             {"sha256": want}}, run_ok)
+    expect("B16-S5z the honest machine-bound PASS "
+           "seals clean",
+           E._final_gates_binding_errors(
+               fg_entry("2026-11-29T00:00:00+00:00"),
+               pkt) == [])
+    pkt = fg_packet("s-e10", {
+        "format_library": "Frozen Format v2.10 "
+                          "(kit main 3303ae5)",
+        "deliverable": {"sha256": want}})
+    expect("B16-S5e E10's shape (v2.10 record, "
+           "2026-11-26 seal, no era content) is "
+           "untouched",
+           E._final_gates_binding_errors(
+               fg_entry("2026-11-26T12:00:00+00:00"),
+               pkt) == [])
+
+    # ---- S-H9: the receipt's spec binding compares
+    # only when present.
+    pkt = td / "s-h9"; pkt.mkdir()
+    rec = tm.build_current_record(pkt)
+    rec["receipt"] = dict(rec["receipt"],
+                          spec_sha256="0" * 64)
+    tm.seal(rec)
+    blocked, fails, _ = d6(pkt, rec)
+    expect("B16-S6 a receipt binding a stale spec "
+           "hash is BLOCKED (stale_spec)",
+           any("deliverable spec changed" in b
+               for b in blocked), str(blocked))
+    pkt = td / "s-h9c"; pkt.mkdir()
+    rec = tm.build_current_record(pkt)
+    rec["receipt"] = dict(
+        rec["receipt"],
+        spec_sha256=sha(SPEC_PATH.read_bytes()))
+    rec["receipt"]["tools"] = dict(
+        rec["receipt"]["tools"],
+        **{"deliverable_spec.py": sha(
+            (TOOLS / "deliverable_spec.py").read_bytes())})
+    tm.seal(rec)
+    blocked, fails, _ = d6(pkt, rec)
+    expect("B16-S6c a receipt binding the CURRENT "
+           "spec + loader hashes is clean",
+           blocked == [] and fails == [],
+           str((blocked, fails)))
+    pkt = td / "s-h9v"; pkt.mkdir()
+    rec = tm.build_current_record(pkt)
+    rec["receipt"]["tools"] = dict(
+        rec["receipt"]["tools"],
+        **{"deliverable_spec.py": "0" * 64})
+    tm.seal(rec)
+    blocked, fails, _ = d6(pkt, rec)
+    expect("B16-S6v a receipt whose loader hash is "
+           "stale is BLOCKED (present-only comparison)",
+           any("deliverable_spec.py" in b
+               for b in blocked), str(blocked))
+
+
+def section_a(td):
+    """Class A — assembly binding: the plan, the spec
+    and the verdicts are derived or machine-bound,
+    never caller-supplied."""
+    import test_v211_batch11 as t11
+    import test_v211_batch12 as t12
+    import test_v211_batch15 as t15
+    rc = load_module("render_chunks_b16a",
+                     TOOLS / "render_chunks.py")
+    sha = t15.sha
+
+    def gate_args(h, td_, record_extra=None):
+        shots_m, shots_s = [], []
+        for seg in ("SegA", "SegB"):
+            shots_m.append({
+                "shot_id": f"{seg}-S1",
+                "template": "DocPage",
+                "elements": [{
+                    "id": f"{seg}-S1:doc", "kind": "doc",
+                    "bbox": {"x": 0, "y": 0, "w": 320,
+                             "h": 240},
+                    "frames": {"from": 0, "to": 89},
+                    "zoom": {"z": 1.5, "cx": 160,
+                             "cy": 120, "land_s": 1.0}}]})
+            shots_s.append({
+                "shot_id": f"{seg}-S1",
+                "template": "DocPage", "duration_s": 3.0,
+                "asset_id": "A1",
+                "asset": {"file": "page.jpg"},
+                "props": {"band_none": True}})
+        shotlist = td_ / "shotlist.json"
+        shotlist.write_text(json.dumps(
+            {"shots": shots_s}))
+        manifest = td_ / "manifest.json"
+        manifest.write_text(json.dumps(
+            {"env": {"width": 320, "height": 240,
+                     "fps": 30},
+             "title": {"text": "T", "width": 10},
+             "shots": shots_m}))
+        record = {"shotlist_sha256": sha(shotlist.read_bytes()),
+                  "manifest_sha256": sha(manifest.read_bytes()),
+                  "data_sha256": sha(
+                      (h.project / "src" / "data.json")
+                      .read_bytes())}
+        if record_extra:
+            record.update(record_extra)
+        rec_p = td_ / "preflight-record.json"
+        rec_p.write_text(json.dumps(record))
+        return ["--shotlist", str(shotlist),
+                "--manifest", str(manifest),
+                "--preflight-record", str(rec_p)]
+
+    def fg_entries(h):
+        rec = json.loads((h.out / "run-record.json")
+                         .read_text())
+        return [g for g in rec.get("gate_outcomes", [])
+                if g.get("check_id") == "final_gates:final"]
+
+    # ---- A-D2: derived plan + subset NOT_RUN.
+    h = t12.Harness(td, "a-d2")
+    master = td / "a-master.m4a"
+    t15.make_master_m4a(master, timeline_s=6.0)
+    r = h.full_run("--audio-master", str(master),
+                   "--segments", "SegA",
+                   *gate_args(h, td))
+    ents = fg_entries(h)
+    expect("B16-A1 a subset join records the "
+           "deliverable gate NOT_RUN (not a verdict)",
+           len(ents) == 1
+           and ents[0].get("outcome") == "NOT_RUN",
+           str(ents))
+    h2 = t12.Harness(td, "a-d2f")
+    r = h2.full_run("--audio-master", str(master),
+                    *gate_args(h2, td))
+    ents = fg_entries(h2)
+    total = sum(s["frames"] for s in json.loads(
+        (h2.project / "src" / "data.json")
+        .read_text())["segments"])
+    expect("B16-A1c a full join's gate entry carries "
+           "the STRUCTURED file/spec hashes (the seal "
+           "binds these fields, not prose)",
+           len(ents) == 1
+           and ents[0].get("file_sha256") == sha(
+               (h2.out / "final.mp4").read_bytes())
+           and isinstance(ents[0].get("spec_sha256"),
+                          str),
+           str(ents))
+    h3 = t12.Harness(td, "a-d2v")
+    r = h3.full_run("--audio-master", str(master),
+                    "--plan-frames", str(total - 30),
+                    *gate_args(h3, td))
+    ents = fg_entries(h3)
+    expect("B16-A1v --plan-frames that does not "
+           "CONFIRM the derived plan is an ERROR "
+           "(the gate does not run on a caller plan)",
+           len(ents) == 1
+           and ents[0].get("outcome") == "ERROR"
+           and "does not confirm" in ents[0].get(
+               "detail", ""), str(ents))
+    h4 = t12.Harness(td, "a-d2c")
+    r = h4.full_run("--audio-master", str(master),
+                    "--plan-frames", str(total),
+                    *gate_args(h4, td))
+    ents = fg_entries(h4)
+    expect("B16-A1w --plan-frames confirming the "
+           "derived plan runs the gate (entry is the "
+           "gate's own verdict, not the plan ERROR)",
+           len(ents) == 1
+           and "does not confirm" not in ents[0].get(
+               "detail", ""), str(ents))
+
+    # ---- A-C2: --spec reaches both gates.
+    toy = td / "a-toy-spec.json"
+    doc = json.loads(SPEC_PATH.read_text())
+    doc["media"]["video_bitrate_floor_kbps"] = 7000
+    toy.write_text(json.dumps(doc, indent=1) + "\n")
+    h5 = t12.Harness(td, "a-c2")
+    r = h5.full_run("--audio-master", str(master),
+                    "--spec", str(toy),
+                    *gate_args(h5, td))
+    ents = fg_entries(h5)
+    expect("B16-A2 final_gates judged against the "
+           "FORWARDED spec (its entry binds the toy "
+           "spec's hash)",
+           len(ents) == 1
+           and ents[0].get("spec_sha256") == sha(
+               toy.read_bytes()), str(ents))
+    rec = json.loads((h5.out / "run-record.json")
+                     .read_text())
+    spec_errs = [g for g in rec.get("gate_outcomes", [])
+                 if g.get("check_id") == "check_render:spec"]
+    expect("B16-A2c check_render judged against the "
+           "forwarded spec too (no spec ERROR entry)",
+           spec_errs == [], str(spec_errs))
+
+    # ---- A-A4/A5: evidence generations + the
+    # governed data binding.
+    ev_dir = td / "a-ev"; ev_dir.mkdir()
+    chunk = ev_dir / "SegA-000000-000044.mp4"
+    t12.make_chunk_file(chunk, 0)
+    item = {"segment": "SegA", "start": 0, "end": 44,
+            "frames": 45}
+    inputs_sha = {k: "a" * 64 for k in
+                  rc.INPUT_CATEGORIES}
+    ih = rc._canonical_sha(inputs_sha)
+    rc.write_chunk_evidence(chunk, item, (320, 240), 30,
+                            45, inputs_sha256=inputs_sha,
+                            input_hash=ih)
+    item2 = dict(item, input_hash=ih)
+    loaded, refusal = rc.load_chunk_evidence(chunk,
+                                             item2)
+    expect("B16-A3 an honest /2 record loads",
+           refusal is None, str(refusal))
+    ev_p = Path(str(chunk) + ".evidence.json")
+    rec = json.loads(ev_p.read_text())
+    rec["format"] = rc.CHUNK_EVIDENCE_FORMAT
+    rec["record_sha256"] = rc.record_self_hash(rec)
+    ev_p.write_text(json.dumps(rec, indent=1) + "\n")
+    loaded, refusal = rc.load_chunk_evidence(chunk,
+                                             item2)
+    expect("B16-A3v a /2 record relabelled /1 is "
+           "REFUSED at join (audit-readable only)",
+           refusal is not None and "/1" in refusal,
+           str(refusal))
+    rec["format"] = rc.CHUNK_EVIDENCE_FORMAT_V2
+    del rec["spec_sha256"]
+    rec["record_sha256"] = rc.record_self_hash(rec)
+    ev_p.write_text(json.dumps(rec, indent=1) + "\n")
+    loaded, refusal = rc.load_chunk_evidence(chunk,
+                                             item2)
+    expect("B16-A3w a /2 record with spec_sha256 "
+           "stripped is REFUSED",
+           refusal is not None
+           and "spec_sha256" in refusal, str(refusal))
+    # A5: a governed (receipt-carrying) preflight
+    # record with no data_sha256 refuses the render.
+    h6 = t12.Harness(td, "a-a5")
+    r = h6.full_run("--audio-master", str(master),
+                    *gate_args(h6, td, {
+                        "receipt": {"run_id": "x"},
+                        "data_sha256": None}))
+    expect("B16-A4 a governed preflight record "
+           "binding no data_sha256 REFUSES the "
+           "assembly (unbound data)",
+           r.returncode != 0 and "data_sha256" in (
+               r.stdout + r.stderr),
+           (r.stdout + r.stderr)[-300:])
+
+    # ---- A-C9: --join-only runs the §H bindings.
+    proj = t11.make_project(td / "a-c9")
+    src = t11.make_chunks_src(td / "a-c9")
+    out = td / "a-c9" / "out"
+    t11.chunk_jobs(td / "a-c9", proj, src, out)
+    shotlist = td / "a-c9-shotlist.json"
+    shotlist.write_text(json.dumps({"shots": []}))
+    bad_rec = td / "a-c9-record.json"
+    bad_rec.write_text(json.dumps({
+        "shotlist_sha256": sha(shotlist.read_bytes()),
+        "data_sha256": "0" * 64}))
+    r = t11.join_run(proj, out, "--shotlist",
+                     str(shotlist),
+                     "--preflight-record", str(bad_rec))
+    expect("B16-A5 a --join-only invocation with a "
+           "preflight record whose data binding fails "
+           "REFUSES (no join-only exemption)",
+           r.returncode != 0, (r.stdout + r.stderr)[-300:])
+
+    # ---- A-paramsets + A-E5: the join proof's new
+    # legs, driven on the honest join directly. Its
+    # OWN project + join: the a-c9 join above was
+    # REFUSED by design, so no joined segment exists
+    # there to verify against.
+    proj = t11.make_project(td / "a-a6")
+    src = t11.make_chunks_src(td / "a-a6")
+    out = td / "a-a6" / "out"
+    t11.chunk_jobs(td / "a-a6", proj, src, out)
+    r = t11.join_run(proj, out)
+    assert r.returncode == 0, (r.stdout + r.stderr)[-300:]
+    data = json.loads((proj / "src" / "data.json")
+                      .read_text())
+    plan = rc.plan_chunks(data["segments"],
+                          t11.CHUNK_FRAMES)
+    categories = rc.enumerate_inputs(proj)
+    for seg in data["segments"]:
+        s_in = rc.chunk_inputs(categories, data,
+                               seg["id"])
+        for c in plan:
+            if c["segment"] == seg["id"]:
+                c["inputs_sha256"], c["input_hash"] = s_in
+    seg = data["segments"][0]
+    parts = [c for c in plan if c["segment"] == seg["id"]]
+    files = [out / "chunks" / rc.chunk_name(
+        c["segment"], c["start"], c["end"]) for c in parts]
+    evidence = []
+    for it, f in zip(parts, files):
+        loaded, refusal = rc.load_chunk_evidence(f, it)
+        assert refusal is None, refusal
+        evidence.append(loaded)
+    dest = out / f"{seg['id']}.mp4"
+    entries = rc.verify_joined_segment(seg, parts, files,
+                                       evidence, dest, 30)
+    by_check = {e["check_id"].split(":", 1)[1]:
+                e["outcome"] for e in entries}
+    expect("B16-A6 the honest join's parameter-set "
+           "proof PASSes",
+           by_check.get("parameter-sets") == "PASS",
+           str(by_check))
+    # SPS substitution on the joined file only: the
+    # h264_metadata bsf rewrites the SPS (payload
+    # untouched, stripped-hash proof unaffected).
+    swapped = td / "a-swapped.mp4"
+    r = run(["ffmpeg", "-y", "-v", "error", "-i",
+             str(dest), "-c", "copy", "-bsf:v",
+             "h264_metadata=video_format=3", str(swapped)])
+    assert r.returncode == 0, r.stderr[-300:]
+    entries2 = rc.verify_joined_segment(
+        seg, parts, files, evidence, swapped, 30)
+    by_check2 = {e["check_id"].split(":", 1)[1]:
+                 e["outcome"] for e in entries2}
+    expect("B16-A6v an SPS-substituted joined file "
+           "FAILs the parameter-set proof (while the "
+           "stripped-hash packet identity still "
+           "passes)",
+           by_check2.get("parameter-sets") == "FAIL"
+           and by_check2.get("packet-identity") == "PASS",
+           str(by_check2))
+    # E5: chunk 2's evidence honestly probes a
+    # different size than the segment declares.
+    ev2 = list(evidence)
+    rec_b = dict(ev2[1][0])
+    rec_b["probe"] = dict(rec_b["probe"], width=176,
+                          height=144)
+    ev2[1] = (rec_b, ev2[1][1])
+    entries3 = rc.verify_joined_segment(
+        seg, parts, files, ev2, dest, 30)
+    by_check3 = {e["check_id"].split(":", 1)[1]:
+                 e["outcome"] for e in entries3}
+    expect("B16-A7 a chunk whose evidence probes "
+           "off-segment dims FAILs the join's "
+           "container proof (mixed-resolution join)",
+           by_check3.get("container") == "FAIL",
+           str(by_check3))
+
+    # ---- A-C7: clean-compare quota counts full
+    # sets only.
+    h7 = t12.Harness(td, "a-c7")
+    r = h7.full_run()
+    assert r.returncode == 0, (r.stdout + r.stderr)[-300:]
+    state_p = td / "a-c7-state.json"
+    segs = json.loads((h7.project / "src" / "data.json")
+                      .read_text())["segments"]
+    # clean_compare shells out to the driver for the
+    # clean build — it needs the harness's fake-
+    # Remotion environment in the process env.
+    _saved_env = {k: os.environ.get(k)
+                  for k in ("FAKE_CHUNKS_DIR", "FAKE_LOG")}
+    os.environ.update({k: v for k, v in h7.env.items()
+                       if k in _saved_env})
+    try:
+        crc = rc.clean_compare(
+            h7.project, h7.out, segs[:1], 45,
+            "SegA", h7.out / "run-record.json",
+            state_p, True)
+        assert crc == 0, f"subset compare rc={crc}"
+        st = json.loads(state_p.read_text())
+        expect("B16-A8 a subset clean comparison does "
+               "NOT advance the full-set quota",
+               st.get("comparisons_since_change", 0) == 0
+               and st.get("subsets", {}).get(
+                   "SegA", {}).get(
+                       "comparisons_since_change") == 1,
+               json.dumps(st)[:300])
+        crc = rc.clean_compare(
+            h7.project, h7.out, segs, 45,
+            None, h7.out / "run-record.json",
+            state_p, True)
+        assert crc == 0, f"full compare rc={crc}"
+    finally:
+        for k, v in _saved_env.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+    st = json.loads(state_p.read_text())
+    expect("B16-A8c a full-set clean comparison "
+           "advances the full quota",
+           st.get("comparisons_since_change") == 1,
+           json.dumps(st)[:300])
+
+    # ---- A-enumerate: the whole input surface.
+    proj2 = t12.make_project(td / "a-enum")
+    (proj2 / "node_modules" / "react").mkdir(
+        parents=True)
+    (proj2 / "node_modules" / "react" / "index.js") \
+        .write_text("export {};\n")
+    (proj2 / ".env.local").write_text("X=1\n")
+    (proj2 / "src" / "nested").mkdir()
+    (proj2 / "src" / "nested" / "data.json").write_text(
+        "{}\n")
+    cats = rc.enumerate_inputs(proj2)
+    enc_files = cats["encoder"]["files"]
+    tpl_files = cats["templates"]["files"]
+    expect("B16-A9 enumerate binds the WHOLE "
+           "node_modules tree, .env* files and "
+           "nested data.json files",
+           "node_modules/react/index.js" in enc_files
+           and ".env.local" in enc_files
+           and "src/nested/data.json" in tpl_files,
+           str(sorted(enc_files))[:200])
+    before = cats["encoder"]["sha256"]
+    (proj2 / "node_modules" / "react" / "index.js") \
+        .write_text("export {x};\n")
+    after = rc.enumerate_inputs(proj2)["encoder"]["sha256"]
+    expect("B16-A9v a react content change moves "
+           "the encoder category hash",
+           before != after)
+    os.environ["REMOTION_B16_PROBE"] = "1"
+    try:
+        env_hash = rc.enumerate_inputs(
+            proj2)["encoder"]["sha256"]
+    finally:
+        del os.environ["REMOTION_B16_PROBE"]
+    expect("B16-A9w a REMOTION_* env change moves "
+           "the encoder category hash",
+           env_hash != after)
+
+    # ---- A-samples: the plan is derived from the
+    # bound shotlist, never read from the record.
+    pri = load_module("package_render_inputs_b16a",
+                      TOOLS / "package_render_inputs.py")
+    tree = td / "a-samples"
+    (tree / "project" / "src").mkdir(parents=True)
+    (tree / "gates").mkdir()
+    plan_shots = [{"shot_id": f"S{i}"} for i in range(4)]
+    (tree / "gates" / "shotlist.json").write_text(
+        json.dumps({"shots": plan_shots}))
+    seg_full = {"id": "SegA", "w": 1920, "h": 1080,
+                "shots": [{"shot": {"shot_id": f"S{i}"}}
+                          for i in range(4)]}
+    (tree / "project" / "src" / "data.json").write_text(
+        json.dumps({"segments": [seg_full]}))
+    sl_sha = sha((tree / "gates" / "shotlist.json")
+                 .read_bytes())
+    (tree / "gates" / "samples-record.json").write_text(
+        json.dumps({
+            "kind": "samples-package",
+            "shotlist_sha256": sl_sha,
+            "plan_shot_ids": [f"S{i}" for i in range(4)]
+            + ["PADDED"]}))
+    expect("B16-A10 a FULL package whose samples "
+           "record carries a PADDED plan is refused "
+           "(the plan derives from the bound shotlist)",
+           pri.verify_inputs(tree) == 1)
+    seg_part = {"id": "SegA", "w": 1920, "h": 1080,
+                "shots": [{"shot": {"shot_id": "S0"}},
+                          {"shot": {"shot_id": "S1"}}]}
+    (tree / "project" / "src" / "data.json").write_text(
+        json.dumps({"segments": [seg_part]}))
+    (tree / "gates" / "samples-record.json").write_text(
+        json.dumps({
+            "kind": "samples-package",
+            "shotlist_sha256": sl_sha,
+            "plan_shot_ids": [f"S{i}" for i in range(4)]}))
+    expect("B16-A10c an honest samples package "
+           "verifies (proper subset, honest plan)",
+           pri.verify_inputs(tree) == 0)
+
+
 def section_p(td):
     import deliverable_spec
     ok, _ = spec_loads(SPEC_PATH)
@@ -1178,12 +1965,1171 @@ def _stts_file(td, name, entry_idx):
     return dest
 
 
+def section_r(td):
+    import test_v211_batch15 as t15
+    rc_mod = t15.load_module("render_chunks_b16r",
+                             TOOLS / "render_chunks.py")
+    ROLLUP = TOOLS / "run_rollup.py"
+    RUNNER = TOOLS / "dispatch_runner.py"
+
+    def rollup(d, out_name="rep.json"):
+        out = d / out_name
+        r = run([sys.executable, str(ROLLUP), str(d),
+                 "--out", str(out)])
+        rep = {}
+        if out.exists():
+            rep = json.loads(out.read_text())
+        return r, rep
+
+    def put(d, name, rec):
+        (d / name).write_text(json.dumps(rec))
+
+    def tasks_of(rep):
+        return sum(s["tasks"]
+                   for s in rep.get("stages", {}).values())
+
+    def escapes_of(rep):
+        return sum(e["escaped_defects"]
+                   for e in rep.get("episodes",
+                                    {}).values())
+
+    base = td / "r"
+    base.mkdir()
+
+    # ---- R1: canonical identity — every spelling
+    # shape is ONE task (verify-a A8 + report #4:
+    # ZWSP, Cyrillic, //, ./, .., NFD, case).
+    spellings = [
+        "e16/voice", "E16/Voice", "e16/voice ",
+        "e16//voice", "e16/./voice", "e16/x/../voice",
+        "e16/vo\u200bice", "e16/voi\u0441e",
+        "e16/caf\u00e9", "e16/cafe\u0301",
+    ]
+    # pairs: (attempt-1 spelling, attempt-2 spelling)
+    # — each pair must roll up as ONE task.
+    pair_shapes = [(spellings[0], spellings[i])
+                   for i in range(1, 8)]
+    pair_shapes.append((spellings[8], spellings[9]))
+    for i, (s1, s2) in enumerate(pair_shapes):
+        d = base / f"r1-{i}"
+        d.mkdir()
+        put(d, "a.json", t15._d_record(
+            rc_mod, s1, 1, "PASS", hour=8))
+        put(d, "b.json", t15._d_record(
+            rc_mod, s2, 2, "PASS", hour=9,
+            cause="operator"))
+        r, rep = rollup(d)
+        expect(f"B16-R1 spelling pair {i} "
+               f"({s1!r} / {s2!r}) is ONE task",
+               r.returncode == 0 and tasks_of(rep) == 1,
+               f"rc={r.returncode} {r.stdout[-160:]}")
+
+    # ---- R2: a finished INCOMPLETE record makes
+    # the population INCOMPLETE (verify-a A6).
+    d = base / "r2"; d.mkdir()
+    put(d, "a.json", t15._d_record(
+        rc_mod, "e16/render", 1, "INCOMPLETE", hour=8))
+    r, rep = rollup(d)
+    expect("B16-R2 a lone INCOMPLETE attempt-1 -> "
+           "roll-up INCOMPLETE (exit 3), no metrics",
+           r.returncode == 3, f"rc={r.returncode}")
+    d = base / "r2v"; d.mkdir()
+    put(d, "a.json", t15._d_record(
+        rc_mod, "e16/render", 1, "PASS", hour=8))
+    put(d, "b.json", t15._d_record(
+        rc_mod, "e16/render", 2, "INCOMPLETE", hour=9,
+        cause="defect"))
+    r, rep = rollup(d)
+    expect("B16-R2v an INCOMPLETE attempt-2 -> "
+           "INCOMPLETE too",
+           r.returncode == 3, f"rc={r.returncode}")
+
+    # ---- R3: attempt gaps are INCOMPLETE (A7).
+    d = base / "r3"; d.mkdir()
+    put(d, "a.json", t15._d_record(
+        rc_mod, "e16/render", 1, "PASS", hour=8))
+    put(d, "c.json", t15._d_record(
+        rc_mod, "e16/render", 3, "PASS", hour=10,
+        cause="defect"))
+    r, rep = rollup(d)
+    expect("B16-R3 attempts {1,3} -> INCOMPLETE "
+           "(exit 3)",
+           r.returncode == 3, f"rc={r.returncode}")
+
+    # ---- R4: Q3 hybrid — a declared non-defect
+    # cause after a FAILURE contradicts the verdict.
+    d = base / "r4"; d.mkdir()
+    put(d, "a.json", t15._d_record(
+        rc_mod, "e16/render", 1, "FAIL", hour=8))
+    put(d, "b.json", t15._d_record(
+        rc_mod, "e16/render", 2, "PASS", hour=9,
+        cause="superseded"))
+    r, rep = rollup(d)
+    expect("B16-R4 'superseded' declared after a "
+           "FAIL is a contradiction (exit 1)",
+           r.returncode == 1
+           and "contradiction" in r.stdout.lower(),
+           f"rc={r.returncode} {r.stdout[-160:]}")
+    d = base / "r4v"; d.mkdir()
+    put(d, "a.json", t15._d_record(
+        rc_mod, "e16/render", 1, "FAIL", hour=8))
+    put(d, "b.json", t15._d_record(
+        rc_mod, "e16/render", 2, "PASS", hour=9,
+        cause="defect"))
+    r, rep = rollup(d)
+    expect("B16-R4v 'defect' after a FAIL is the "
+           "honest repair: exit 0, no escape",
+           r.returncode == 0 and escapes_of(rep) == 0,
+           f"rc={r.returncode} {r.stdout[-160:]}")
+
+    # ---- R5: escapes count PER PASS EPOCH (one
+    # escape no longer hides a second).
+    d = base / "r5"; d.mkdir()
+    put(d, "a.json", t15._d_record(
+        rc_mod, "e16/render", 1, "PASS", hour=8))
+    put(d, "b.json", t15._d_record(
+        rc_mod, "e16/render", 2, "FAIL", hour=9,
+        cause="defect"))
+    put(d, "c.json", t15._d_record(
+        rc_mod, "e16/render", 3, "PASS", hour=10,
+        cause="defect"))
+    put(d, "e.json", t15._d_record(
+        rc_mod, "e16/render", 4, "PASS", hour=11,
+        cause="defect"))
+    r, rep = rollup(d)
+    expect("B16-R5 PASS->defect, PASS->defect counts "
+           "TWO escapes for one task",
+           r.returncode == 0 and escapes_of(rep) == 2
+           and tasks_of(rep) == 1,
+           f"rc={r.returncode} {r.stdout[-200:]}")
+
+    # ---- R6: runner-declared lineage (Hark item 3 /
+    # D-B16-R1): a renamed defect rerun whose fix
+    # CHANGED the bytes still attributes — the link
+    # is the runner's, not the bytes'.
+    d = base / "r6"; d.mkdir()
+    old = t15._d_record(rc_mod, "e16/old-name", 1,
+                        "PASS", hour=8,
+                        artifact="1" * 64)
+    new1 = t15._d_record(rc_mod, "e16/new-name", 2,
+                         "PASS", hour=9,
+                         cause="defect",
+                         artifact="2" * 64)
+    new1["lineage"] = {
+        "supersedes_task_id": "e16/old-name",
+        "supersedes_run_id": old["run_id"]}
+    new1["record_sha256"] = rc_mod.record_self_hash(new1)
+    put(d, "a.json", old)
+    put(d, "b.json", new1)
+    r, rep = rollup(d)
+    expect("B16-R6 the renamed, byte-changed defect "
+           "rerun attributes via the runner's link: "
+           "ONE task, ONE escape",
+           r.returncode == 0 and tasks_of(rep) == 1
+           and escapes_of(rep) == 1,
+           f"rc={r.returncode} {r.stdout[-200:]}")
+    # variant: the same records WITHOUT the link and
+    # with different bytes — no grouping, and the
+    # defect record (a lone attempt-2) makes the
+    # population INCOMPLETE rather than an escape.
+    d = base / "r6v"; d.mkdir()
+    new1v = dict(new1)
+    del new1v["lineage"]
+    new1v["record_sha256"] = \
+        rc_mod.record_self_hash(new1v)
+    put(d, "a.json", old)
+    put(d, "b.json", new1v)
+    r, rep = rollup(d)
+    expect("B16-R6v without the link the renamed "
+           "record does NOT silently merge "
+           "(INCOMPLETE population, exit 3)",
+           r.returncode == 3, f"rc={r.returncode}")
+
+    # ---- R7: build ids never merge.
+    d = base / "r7"; d.mkdir()
+    b1 = t15._d_record(rc_mod, "e16/old-name", 1,
+                       "PASS", hour=8, artifact="1" * 64)
+    b1["build_id"] = "build-one"
+    b1["record_sha256"] = rc_mod.record_self_hash(b1)
+    b2 = t15._d_record(rc_mod, "e16/new-name", 2,
+                       "PASS", hour=9, cause="defect",
+                       artifact="2" * 64)
+    b2["build_id"] = "build-two"
+    b2["lineage"] = {
+        "supersedes_task_id": "e16/old-name",
+        "supersedes_run_id": b1["run_id"]}
+    b2["record_sha256"] = rc_mod.record_self_hash(b2)
+    put(d, "a.json", b1)
+    put(d, "b.json", b2)
+    r, rep = rollup(d)
+    expect("B16-R7 a lineage link across DIFFERENT "
+           "build ids is NOT merged and is reported",
+           r.returncode == 3
+           and "NOT MERGED" in r.stdout,
+           f"rc={r.returncode} {r.stdout[-200:]}")
+
+    # ---- R8: the runner itself — derivation,
+    # lineage writing, no invented causes.
+    rd = base / "r8"; rd.mkdir()
+    artifact = rd / "art.bin"
+    artifact.write_bytes(b"v1")
+    steps = rd / "steps.json"
+    steps.write_text(json.dumps([{
+        "name": "ok",
+        "command": [sys.executable, "-c", "pass"],
+        "timeout_s": 10}]))
+
+    def dispatch(name, *extra):
+        rec = rd / name
+        r = run([sys.executable, str(RUNNER),
+                 "--artifact", str(artifact),
+                 "--steps", str(steps),
+                 "--record", str(rec),
+                 "--task-id", "e16/job"] + list(extra))
+        got = {}
+        if rec.exists():
+            got = json.loads(rec.read_text())
+        return r, got
+
+    r, rec1 = dispatch("one.json")
+    expect("B16-R8 first dispatch: attempt 1, no "
+           "cause, build_id written",
+           r.returncode == 0
+           and rec1.get("attempt") == 1
+           and rec1.get("rerun_cause") is None
+           and bool(rec1.get("build_id")),
+           f"rc={r.returncode} {rec1}")
+    # make the step fail on the second run by
+    # pointing the artifact at a failing registry
+    steps.write_text(json.dumps([{
+        "name": "bad",
+        "command": [sys.executable, "-c",
+                    "raise SystemExit(1)"],
+        "timeout_s": 10}]))
+    r, rec2 = dispatch("two.json")
+    expect("B16-R8 rerun after PASS without a "
+           "declared cause REFUSES (no invented "
+           "cause)",
+           r.returncode != 0 and not rec2,
+           f"rc={r.returncode}")
+    r, rec2 = dispatch("two.json", "--rerun-cause",
+                       "operator")
+    expect("B16-R8 rerun after PASS with a declared "
+           "cause runs (attempt 2, cause kept)",
+           r.returncode != 0  # the step itself fails
+           and rec2.get("attempt") == 2
+           and rec2.get("rerun_cause") == "operator",
+           f"rc={r.returncode} {rec2.get('rerun_cause')}")
+    # rec2's outcome is FAIL (step failed). A third
+    # dispatch with no declared cause must DERIVE
+    # defect (marked derived); a declared
+    # 'superseded' must refuse.
+    steps.write_text(json.dumps([{
+        "name": "ok",
+        "command": [sys.executable, "-c", "pass"],
+        "timeout_s": 10}]))
+    r, rec3 = dispatch("three.json", "--rerun-cause",
+                       "superseded")
+    expect("B16-R8 declared 'superseded' after a "
+           "FAIL refuses (Q3 contradiction at write)",
+           r.returncode != 0 and not rec3,
+           f"rc={r.returncode}")
+    r, rec3 = dispatch("three.json")
+    expect("B16-R8 rerun after FAIL derives cause "
+           "'defect', marked derived",
+           r.returncode == 0
+           and rec3.get("attempt") == 3
+           and rec3.get("rerun_cause") == "defect"
+           and rec3.get("rerun_cause_derived") is True,
+           f"rc={r.returncode} {rec3}")
+    # lineage: a renamed dispatch superseding e16/job
+    # (dispatch() passes --task-id e16/job first;
+    # argparse takes the LAST --task-id). The renamed
+    # run follows a PASS, so without a declared cause
+    # it must refuse even with the lineage link.
+    r, rec4 = dispatch("four.json", "--task-id",
+                       "e16/job-renamed",
+                       "--supersedes-task-id", "e16/job")
+    expect("B16-R8 a renamed dispatch after a PASS "
+           "still needs a declared cause (the link "
+           "does not invent one)",
+           r.returncode != 0 and not rec4,
+           f"rc={r.returncode} {rec4}")
+    r, rec4 = dispatch(
+        "four.json", "--task-id", "e16/job-renamed",
+        "--supersedes-task-id", "e16/job",
+        "--rerun-cause", "defect")
+    expect("B16-R8v the renamed defect rerun "
+           "writes lineage + attempt 4 + cause "
+           "defect",
+           r.returncode == 0
+           and rec4.get("attempt") == 4
+           and rec4.get("rerun_cause") == "defect"
+           and (rec4.get("lineage") or {}).get(
+               "supersedes_task_id") == "e16/job",
+           f"rc={r.returncode} {rec4}")
+
+
+def section_u(td):
+    import importlib.util as iu
+    import test_v211_batch15 as t15
+    spec = iu.spec_from_file_location(
+        "youtube_upload_b16u",
+        SYSTEM_PY / "youtube_upload.py")
+    up = iu.module_from_spec(spec)
+    spec.loader.exec_module(up)
+    E = t15.load_module("episode_state_b16u",
+                        SYSTEM_PY / "episode_state.py")
+
+    d = td / "u"
+    d.mkdir()
+    video = d / "video.mp4"
+    video.write_bytes(b"video-bytes")
+    video_sha = sha(video.read_bytes())
+    narration = "Alpha bravo charlie. Delta echo foxtrot."
+    # word_times (ms): two cues, each word 300 ms.
+    words = narration.split()
+    wt = []
+    t0 = 0
+    for i, w in enumerate(words):
+        wt.append([t0, t0 + 300])
+        t0 += 300
+    srt = ("1\n00:00:00,000 --> 00:00:00,900\n"
+           "Alpha bravo charlie.\n\n"
+           "2\n00:00:00,900 --> 00:00:01,800\n"
+           "Delta echo foxtrot.\n")
+    srt_path = d / "captions.srt"
+    srt_path.write_text(srt)
+    srt_sha = sha(srt.encode())
+    align = d / "alignment.json"
+    align.write_text(json.dumps(
+        {"narration": narration, "word_times": wt}))
+    package = d / "final-package-record.json"
+    package.write_text(json.dumps({
+        "qc_status": "QC complete",
+        "gemini_qc_video_pass": {
+            "attempts": ["fixture pass"],
+            "budget_accounting": "fixture"},
+        "deliverable": {"sha256": video_sha},
+        "captions": {"file_sha256": srt_sha}}))
+    state = {"schema": E.SCHEMA, "episode": "u-fixture",
+             "stages": {
+                 "full_render": {"sha256": video_sha},
+                 "final_package": {
+                     "artifact":
+                         "final-package-record.json",
+                     "sha256": "0" * 64}}}
+    state["state_sha256"] = E._seal(state)
+    state_path = d / "episode-state.json"
+    state_path.write_text(json.dumps(state))
+
+    # The seal verification itself is episode_state's
+    # tested surface; here it is seamed so the Class
+    # U logic (binding + validation) runs for real.
+    up.verify_state_record = lambda s, v: {
+        "final_package_sha256": "f" * 64,
+        "video_sha256": video_sha,
+        "repair_requests": None}
+
+    out = up.verify_caption_binding(
+        state_path, video, srt_path, align)
+    expect("B16-U1 honest captions verify: hash "
+           "bound in the sealed record + validate_srt "
+           "at the ±100 ms bound",
+           out["captions_sha256"] == srt_sha,
+           str(out))
+    # variant: one cue shifted 500 ms (past the
+    # construction bound) — the hash is recomputed
+    # and rebound, so ONLY validate_srt can refuse.
+    srt2 = srt.replace("00:00:00,900 --> 00:00:01,800",
+                       "00:00:01,400 --> 00:00:02,300")
+    srt2_path = d / "captions-shifted.srt"
+    srt2_path.write_text(srt2)
+    package.write_text(json.dumps({
+        "qc_status": "QC complete",
+        "gemini_qc_video_pass": {
+            "attempts": ["fixture pass"],
+            "budget_accounting": "fixture"},
+        "deliverable": {"sha256": video_sha},
+        "captions": {"file_sha256": sha(
+            srt2.encode())}}))
+    try:
+        up.verify_caption_binding(
+            state_path, video, srt2_path, align)
+        refused = ""
+    except up.UploadError as exc:
+        refused = str(exc)
+    expect("B16-U1v a cue 500 ms off the alignment "
+           "is refused by validate_srt (the ±100 ms "
+           "construction bound)",
+           "validate_srt" in refused, refused)
+    # literal attack: an arbitrary SRT whose hash is
+    # NOT the sealed one.
+    package.write_text(json.dumps({
+        "qc_status": "QC complete",
+        "gemini_qc_video_pass": {
+            "attempts": ["fixture pass"],
+            "budget_accounting": "fixture"},
+        "deliverable": {"sha256": video_sha},
+        "captions": {"file_sha256": srt_sha}}))
+    try:
+        up.verify_caption_binding(
+            state_path, video, srt2_path, align)
+        refused = ""
+    except up.UploadError as exc:
+        refused = str(exc)
+    expect("B16-U2 an SRT whose hash differs from "
+           "the sealed record's bound hash is refused",
+           "does not match" in refused, refused)
+    # variant: the sealed record binds NO caption
+    # hash at all.
+    package.write_text(json.dumps({
+        "qc_status": "QC complete",
+        "gemini_qc_video_pass": {
+            "attempts": ["fixture pass"],
+            "budget_accounting": "fixture"},
+        "deliverable": {"sha256": video_sha}}))
+    try:
+        up.verify_caption_binding(
+            state_path, video, srt_path, align)
+        refused = ""
+    except up.UploadError as exc:
+        refused = str(exc)
+    expect("B16-U2v a sealed record binding no "
+           "caption hash refuses captions outright",
+           "binds no caption hash" in refused, refused)
+    package.write_text(json.dumps({
+        "qc_status": "QC complete",
+        "gemini_qc_video_pass": {
+            "attempts": ["fixture pass"],
+            "budget_accounting": "fixture"},
+        "deliverable": {"sha256": video_sha},
+        "captions": {"file_sha256": srt_sha}}))
+
+    # ---- cmd_upload end-to-end (network seamed):
+    # captions without --state/--alignment refuse
+    # BEFORE any upload traffic.
+    calls = []
+    up.access_token = lambda c, t: "tok"
+    up.verify_channel = lambda tok: None
+    up.load_client = lambda c: {}
+    up.resumable_upload = lambda tok, body, v: \
+        calls.append("upload") or "VID1"
+    up.insert_captions = lambda tok, vid, s: \
+        calls.append("captions")
+    up.verify_captions = lambda tok, vid, s: 2
+    up.parse_publication_package = lambda text, t: {
+        "title": "T", "description": "D", "tags": []}
+    import types as _types
+    args = _types.SimpleNamespace(
+        package=str(d / "pkg.md"), title=None,
+        category_id="27", client="c", token="t",
+        video=str(video), captions=str(srt_path),
+        thumbnail=None, state=None, alignment=None,
+        record_out=None)
+    (d / "pkg.md").write_text("pkg")
+    try:
+        up.cmd_upload(args)
+        refused = ""
+    except up.UploadError as exc:
+        refused = str(exc)
+    expect("B16-U3 cmd_upload --captions without "
+           "--state/--alignment refuses before any "
+           "upload traffic",
+           "requires --state" in refused
+           and calls == [],
+           f"{refused} calls={calls}")
+    args.state = str(state_path)
+    args.alignment = str(align)
+    args.record_out = str(d / "upload-record.json")
+    rc = up.cmd_upload(args)
+    rec = json.loads(
+        (d / "upload-record.json").read_text())
+    expect("B16-U3c honest cmd_upload attaches "
+           "verified captions and the record binds "
+           "captions_sha256",
+           rc == 0 and calls == ["upload", "captions"]
+           and rec.get("captions_sha256") == srt_sha,
+           f"rc={rc} calls={calls} rec={rec}")
+    # set-visibility re-verification, end-to-end
+    # (network seamed): a swapped caption file
+    # refuses BEFORE the visibility call; the honest
+    # file passes the leg and reaches it.
+    bad = d / "swapped.srt"
+    bad.write_text(srt2)
+    vis_calls = []
+    up.update_video_status = lambda tok, vid, **kw: \
+        vis_calls.append(vid) or {
+            "status": {"privacyStatus": "public"}}
+    import types as _t2
+    vargs = _t2.SimpleNamespace(
+        state=str(state_path), video=str(video),
+        video_id="VID1", captions=str(bad),
+        upload_record=str(d / "upload-record.json"),
+        client="c", token="t", publish_at=None,
+        record_out=None)
+    try:
+        up.cmd_set_visibility(vargs)
+        refused = ""
+    except up.UploadError as exc:
+        refused = str(exc)
+    expect("B16-U4 set-visibility refuses a swapped "
+           "caption file (hash != upload record / "
+           "sealed bound) before the visibility call",
+           "does not match" in refused
+           and vis_calls == [],
+           f"{refused} calls={vis_calls}")
+    vargs.captions = str(srt_path)
+    rc = up.cmd_set_visibility(vargs)
+    expect("B16-U4c set-visibility with the honest "
+           "captions passes the leg and publishes",
+           rc == 0 and vis_calls == ["VID1"],
+           f"rc={rc} calls={vis_calls}")
+
+
+def section_g(td):
+    import test_v211_batch15 as t15
+    import test_v211_batch15_h as t15h
+    fo = t15.load_module("face_overlap_b16g",
+                         TOOLS / "face_overlap.py")
+
+    def det(x, y, w, h, score):
+        return {"x": x, "y": y, "w": w, "h": h,
+                "score": score,
+                "landmarks": [(x + w * 0.3, y + h * 0.35),
+                              (x + w * 0.7, y + h * 0.35)]}
+
+    # ---- G1: seed-anchored clustering (verify-b
+    # B3 + report #4 N5/N6). The scored face is
+    # 400x400 @ 0.94; a tall face+torso detection
+    # (IoU 0.44 with the seed, centre OUTSIDE the
+    # expanded seed) must not stretch the measured
+    # box.
+    seed = det(100, 100, 400, 400, 0.94)
+    forehead = det(100, 100, 400, 920, 0.60)
+    out = fo.classify_detections([seed, forehead])
+    faces = out["faces"]
+    expect("B16-G1 a detection whose centre sits "
+           "outside the seed's expanded box cannot "
+           "stretch the measured face (no chaining, "
+           "no union dilution)",
+           len(faces) == 1
+           and faces[0]["y"] == 100
+           and faces[0]["h"] == 400,
+           str([(f["y"], f["h"]) for f in faces]))
+    if faces:
+        vis = {"x": faces[0]["x"], "y": faces[0]["y"],
+               "w": faces[0]["w"], "h": faces[0]["h"]}
+        cov = fo.union_coverage(vis, [(100, 420, 400, 80)])
+        expect("B16-G1 the 20% plate reads 0.20 of "
+               "the true box (not 0.1333 of a dilated "
+               "union)",
+               abs(cov - 0.20) < 1e-9, f"cov={cov}")
+    # variant: a THREE-detection chain, each link
+    # IoU >= 0.3 with the next — the far link still
+    # cannot stretch the seed.
+    a = det(0, 0, 200, 200, 0.95)
+    b = det(100, 0, 200, 200, 0.90)
+    c = det(200, 0, 200, 200, 0.85)
+    out = fo.classify_detections([a, b, c])
+    widths = sorted(f["w"] for f in out["faces"])
+    expect("B16-G1v a chain of overlapping "
+           "detections does not chain-merge into one "
+           "wide face: b joins a (its centre is in "
+           "a's expanded box) but c, reachable only "
+           "THROUGH b, stays its own face — the "
+           "400 px transitive union never forms",
+           len(out["faces"]) == 2
+           and widths == [200, 300],
+           str([(f["x"], f["w"]) for f in out["faces"]]))
+    # control: the H10 pair still unions (centre
+    # inside the expanded seed).
+    out = fo.classify_detections(
+        [det(100, 100, 400, 400, 0.60),
+         det(100, 100, 400, 200, 0.90)])
+    expect("B16-G1c the H10 truncated+full pair "
+           "still derives the full 400x400 (the rule "
+           "extends only same-face detections)",
+           len(out["faces"]) == 1
+           and out["faces"][0]["h"] == 400,
+           str([(f["h"],) for f in out["faces"]]))
+
+    # ---- G2: the view clip follows the camera
+    # (verify-e E1). A DocPage panning left: at the
+    # landed state only an 80 px sliver of the face
+    # is inside the moved view + frame; an occluder
+    # covering exactly that sliver is a violation
+    # the static clip could not see (it clipped the
+    # moved face against the UNMOVED view and found
+    # nothing visible at all).
+    doc_el = {"bbox": {"x": 460, "y": 140, "w": 1000,
+                       "h": 800},
+              "crop": {"x0": 0.0, "y0": 0.0,
+                       "x1": 1.0, "y1": 1.0},
+              "cam": {"move": "pan-h",
+                      "from": {"z": 1.0, "cx": 960,
+                               "cy": 540},
+                      "to": {"z": 1.0, "cx": 360,
+                             "cy": 540},
+                      "land_s": 10.0}}
+    chain = fo.doc_chain(1000, 800, doc_el, 1920, 1080)
+    face = {"x": 20, "y": 300, "w": 200, "h": 200,
+            "score": 0.9, "source": "detector",
+            "landmarks": [(80, 370), (160, 370)]}
+    carrier = {"bbox": dict(doc_el["bbox"])}
+
+    def evaluate(occluders):
+        return fo._evaluate_face(
+            face, 0, carrier, chain, {},
+            lambda ci, fr: occluders, 24.0,
+            1920, 1080, 300, 10.0, 30)
+
+    rec = evaluate([(0, 440, 80, 200)])
+    rules = [v["rule"] for v in rec["violations"]]
+    expect("B16-G2 an occluder over the face's "
+           "camera-moved visible sliver is an area "
+           "violation (the static view clip reported "
+           "nothing visible)",
+           "area" in rules, str(rec["violations"]))
+    # variant: the occluder sits at the face's
+    # PRE-PAN position but exists only once the pan
+    # has carried the face away from it.
+    rec = fo._evaluate_face(
+        face, 0, carrier, chain, {},
+        lambda ci, fr: [(480, 440, 200, 200)]
+        if fr >= 150 else [],
+        24.0, 1920, 1080, 300, 10.0, 30)
+    rules = [v["rule"] for v in rec["violations"]]
+    expect("B16-G2v an occluder over the face's "
+           "PRE-PAN position (where the face no "
+           "longer is) is no violation",
+           "area" not in rules, str(rec["violations"]))
+
+    # ---- G4: one two-sided ink definition.
+    import numpy as np
+    from PIL import Image
+    oracle = t15.load_module("pixel_oracle_b16g",
+                             TOOLS / "pixel_oracle.py")
+    dark_page = np.full((200, 400, 3), 25, np.uint8)
+    dark_page[50:70, 40:360] = 225
+    dark_page[100:120, 40:360] = 225
+    mask = oracle.ink_mask(Image.fromarray(dark_page))
+    expect("B16-G4 light ink on a dark page IS ink "
+           "(the dark-only rule found none and every "
+           "downstream judgement went vacuous)",
+           int(mask.sum()) > 1000
+           and bool(mask[60, 100])
+           and not bool(mask[10, 10]),
+           f"ink px={int(mask.sum())}")
+    light_page = np.full((200, 400, 3), 235, np.uint8)
+    light_page[50:70, 40:360] = 30
+    mask2 = oracle.ink_mask(Image.fromarray(light_page))
+    expect("B16-G4c dark ink on a light page still "
+           "reads as ink (control)",
+           bool(mask2[60, 100])
+           and not bool(mask2[10, 10]), "")
+    mtb = t15.load_module("measure_text_block_b16g",
+                          TOOLS / "measure_text_block.py")
+    # Glyph-like strokes, not full-width bars (a
+    # near-full-width run is furniture by design and
+    # is stripped as such, on any page tone).
+    glyph_page = np.full((200, 400, 3), 25, np.uint8)
+    for gy in (50, 100):
+        for gx in range(40, 340, 60):
+            glyph_page[gy:gy + 10, gx:gx + 34] = 225
+    im = Image.fromarray(glyph_page).convert("L")
+    measured, _strip, _fur, _w, _h = mtb._extract_ink(im)
+    expect("B16-G4v measure_text_block extracts "
+           "light-on-dark ink too (one definition)",
+           len(measured) > 1000,
+           f"measured={len(measured)}")
+
+    # ---- G5: Section D on real renders (the
+    # b15h_7 harness shape, extended).
+    def d_case(name, lines, band, band_lines,
+               draw=(0.0, 2.0), painted=None,
+               page=(232, 228, 218), ink=(30, 30, 30),
+               extra_bands=()):
+        frames_dir = td / f"g5-{name}-frames"
+        frames_dir.mkdir()
+        for i in range(120):
+            img = np.zeros((1080, 1920, 3), np.uint8)
+            img[:] = page
+            for (x, y, w, h) in lines:
+                img[y:y + h, x:x + w] = ink
+            if i <= 89:
+                frac = painted(i) if painted else (
+                    min(1.0, i / 60.0) if i > 0 else 0.0)
+                bw = int(band[2] * frac)
+                if bw > 0:
+                    img[band[1]:band[1] + band[3],
+                        band[0]:band[0] + bw] = \
+                        (212, 175, 55)
+            Image.fromarray(img).save(
+                frames_dir / f"f{i:03d}.png")
+        video = td / f"g5-{name}.mp4"
+        t15.ff(["-framerate", "30", "-i",
+                str(frames_dir / "f%03d.png"),
+                "-c:v", "libx264", "-profile:v", "high",
+                "-pix_fmt", "yuv420p", "-crf", "10",
+                "-vf", "setparams=color_primaries=bt709"
+                ":color_trc=bt709:colorspace=bt709",
+                "-video_track_timescale", "15360",
+                str(video)])
+        band_el = {"id": "D1:band", "kind": "band",
+                   "bbox": {"x": band[0], "y": band[1],
+                            "w": band[2], "h": band[3]},
+                   "frames": {"from": 0, "to": 89},
+                   "draw": {"from": draw[0],
+                            "to": draw[1]},
+                   "lines": [{"x": a, "y": b, "w": c,
+                              "h": dd}
+                             for (a, b, c, dd)
+                             in band_lines]}
+        manifest = {
+            "env": {"width": 1920, "height": 1080,
+                    "fps": 30},
+            "title": {"text": "T", "width": 10},
+            "shots": [{"shot_id": "D1",
+                       "template": "DocPage",
+                       "elements": [
+                           {"id": "D1:doc", "kind": "doc",
+                            "bbox": {"x": 0, "y": 0,
+                                     "w": 1920,
+                                     "h": 1080},
+                            "frames": {"from": 0,
+                                       "to": 119},
+                            "zoom": {"z": 1.0,
+                                     "cx": 960,
+                                     "cy": 540,
+                                     "land_s": 2.0}},
+                           band_el] + list(extra_bands)}]}
+        shotlist = [{"shot_id": "D1",
+                     "template": "DocPage",
+                     "duration_s": 4.0,
+                     "asset_id": "A1",
+                     "asset": {"file": "page.jpg"},
+                     "props": {}}]
+        segments = [{"video": str(video), "fps": 30,
+                     "shots": [{"shot_id": "D1",
+                                "start_frame": 0}]}]
+        return t15h._cr_run(td, f"g5-{name}", manifest,
+                            shotlist, segments)
+
+    def d_outcome(outcomes):
+        return t15h._section(outcomes, "D").get(
+            "outcome")
+
+    L2 = [(400, 400, 700, 40), (400, 460, 700, 40)]
+    r, oc = d_case("ok", L2, (392, 392, 716, 116), L2)
+    expect("B16-G5 control: band containing the "
+           "record's spoken lines passes section D",
+           d_outcome(oc) != "FAIL",
+           f"D={t15h._section(oc, 'D')}")
+    r, oc = d_case("half", L2, (392, 392, 716, 58), L2)
+    expect("B16-G5 a band covering only ONE of the "
+           "two spoken lines FAILs containment (the "
+           "touched-set rule could not see it)",
+           d_outcome(oc) == "FAIL",
+           f"D={t15h._section(oc, 'D')}")
+    L3 = L2 + [(400, 520, 700, 40)]
+    r, oc = d_case("stray", L3, (392, 392, 716, 176),
+                   L2)
+    expect("B16-G5v a band painting an UNSPOKEN "
+           "third line FAILs (the record, not the "
+           "band, defines the spoken set)",
+           d_outcome(oc) == "FAIL",
+           f"D={t15h._section(oc, 'D')}")
+    # draw-on dead zone: draw window 0.8 s, band
+    # painted whole from frame 0.
+    r, oc = d_case("pop", L2, (392, 392, 716, 116),
+                   L2, draw=(0.0, 0.8),
+                   painted=lambda i: 1.0)
+    expect("B16-G5w a band popping in whole inside "
+           "a 0.8 s draw window FAILs the draw-on "
+           "proof (the [0.589, 1.0) s dead zone is "
+           "closed)",
+           d_outcome(oc) == "FAIL",
+           f"D={t15h._section(oc, 'D')}")
+    r, oc = d_case("draw08", L2, (392, 392, 716, 116),
+                   L2, draw=(0.0, 0.8),
+                   painted=lambda i: min(1.0, i / 24.0))
+    expect("B16-G5x a band honestly drawing on over "
+           "0.8 s passes the draw-on proof",
+           d_outcome(oc) != "FAIL",
+           f"D={t15h._section(oc, 'D')}")
+    # two bands: the second is never painted — the
+    # first-band-only pick passed this.
+    band2 = {"id": "D1:band2", "kind": "band",
+             "bbox": {"x": 392, "y": 600, "w": 716,
+                      "h": 58},
+             "frames": {"from": 0, "to": 89},
+             "draw": {"from": 0.0, "to": 2.0},
+             "lines": [{"x": 400, "y": 608, "w": 700,
+                        "h": 40}]}
+    L4 = L2 + [(400, 608, 700, 40)]
+    r, oc = d_case("twoband", L4, (392, 392, 716, 116),
+                   L2, extra_bands=(band2,))
+    expect("B16-G5y a SECOND band element that is "
+           "never painted FAILs section D (every "
+           "band is proven, not only the first)",
+           d_outcome(oc) == "FAIL",
+           f"D={t15h._section(oc, 'D')}")
+    # light-ink page, end to end.
+    r, oc = d_case("lightink", L2, (392, 392, 716, 116),
+                   L2, page=(25, 25, 25),
+                   ink=(225, 225, 225))
+    expect("B16-G5z light ink on a dark page: the "
+           "containment proof MEASURES the lines and "
+           "passes honest work (before the two-sided "
+           "definition it reported ink unmeasurable)",
+           d_outcome(oc) != "FAIL",
+           f"D={t15h._section(oc, 'D')}")
+
+    # ---- G6: honest-work constants (report #4).
+    def manifest_run(name, elements, template="DocPage",
+                     props=None):
+        manifest = {
+            "env": {"width": 1920, "height": 1080,
+                    "fps": 30},
+            "title": {"text": "T", "width": 10},
+            "shots": [{"shot_id": "M1",
+                       "template": template,
+                       "elements": elements}]}
+        shotlist = [{"shot_id": "M1",
+                     "template": template,
+                     "duration_s": 4.0,
+                     "asset_id": "A1",
+                     "asset": {"file": "page.jpg"},
+                     "props": props or {}}]
+        return t15h._cr_run(td, f"g6-{name}", manifest,
+                            shotlist)
+
+    def fail_lines(outcomes):
+        return [f["line"] for f in
+                outcomes.get("failures", [])]
+
+    # credit at the layout's own 44 px bottom gap.
+    credit_el = {"id": "M1:credit", "kind": "credit",
+                 "text": "Source: fixture",
+                 "bbox": {"x": 64, "y": 1080 - 44 - 36,
+                          "w": 400, "h": 36},
+                 "frames": {"from": 0, "to": 119},
+                 "fontSize": 26,
+                 "rule": {"padX": 18, "padY": 9}}
+    r, oc = manifest_run(
+        "credit44",
+        [{"id": "M1:doc", "kind": "doc",
+          "bbox": {"x": 200, "y": 60, "w": 1500,
+                   "h": 900},
+          "frames": {"from": 0, "to": 119},
+          "zoom": {"z": 1.5, "cx": 950, "cy": 510,
+                   "land_s": 2.0}},
+         credit_el], props={})
+    expect("B16-G6 a credit at the layout's own "
+           "44 px bottom gap does NOT draw the "
+           "bottom-gap failure (checker 56 px vs "
+           "layout 44 px reconciled)",
+           not any("bottom gap" in ln
+                   for ln in fail_lines(oc)),
+           str(fail_lines(oc)))
+    # variant: a NON-credit text at a 44 px gap
+    # still fails the general margin.
+    r, oc = manifest_run(
+        "text44",
+        [{"id": "M1:t", "kind": "text",
+          "text": "Caption",
+          "bbox": {"x": 200, "y": 1080 - 44 - 40,
+                   "w": 600, "h": 40},
+          "frames": {"from": 0, "to": 119},
+          "fontSize": 40}],
+        template="QuoteCard")
+    expect("B16-G6v a non-credit text at a 44 px "
+           "bottom gap still FAILs the general "
+           "bottom margin",
+           any("bottom gap" in ln
+               for ln in fail_lines(oc)),
+           str(fail_lines(oc)))
+    # pull-out: cam ends at z=1 by construction.
+    doc_pull = {"id": "M1:doc", "kind": "doc",
+                "bbox": {"x": 200, "y": 60, "w": 1500,
+                         "h": 900},
+                "frames": {"from": 0, "to": 119},
+                "cam": {"move": "pull-out",
+                        "from": {"z": 1.8, "cx": 950,
+                                 "cy": 510},
+                        "to": {"z": 1.0, "cx": 950,
+                               "cy": 510},
+                        "land_s": 2.0},
+                "zoom": {"z": 1.8, "cx": 950,
+                         "cy": 510, "land_s": 2.0}}
+    band_pull = {"id": "M1:band", "kind": "band",
+                 "bbox": {"x": 400, "y": 400, "w": 700,
+                          "h": 50},
+                 "frames": {"from": 0, "to": 119},
+                 "draw": {"from": 0.0, "to": 2.0}}
+    r, oc = manifest_run("pullout",
+                         [doc_pull, band_pull])
+    expect("B16-G6w an honest pull-out (end z = 1) "
+           "draws no visible-zoom failure",
+           not any("visible-zoom" in ln
+                   for ln in fail_lines(oc)),
+           str(fail_lines(oc)))
+    # variant: a PUSH-IN ending at z=1 still fails.
+    doc_push = dict(doc_pull)
+    doc_push["cam"] = {"move": "push-in",
+                       "from": {"z": 1.0, "cx": 950,
+                                "cy": 510},
+                       "to": {"z": 1.0, "cx": 950,
+                              "cy": 510},
+                       "land_s": 2.0}
+    doc_push["zoom"] = {"z": 1.0, "cx": 950,
+                        "cy": 510, "land_s": 2.0}
+    r, oc = manifest_run("pushflat",
+                         [doc_push, band_pull])
+    expect("B16-G6x a push-in ending at z = 1 "
+           "still FAILs the visible-zoom rule",
+           any("visible-zoom" in ln
+               for ln in fail_lines(oc)),
+           str(fail_lines(oc)))
+
+
+def section_q(td):
+    import test_v211_batch15 as t15
+    # ---- Q5: no exemption-shaped branch exists in
+    # the gate sources beyond the pinned allowlist.
+    import re
+    gate_files = [
+        TOOLS / "check_render.py",
+        TOOLS / "final_gates.py",
+        TOOLS / "flash_check.py",
+        SYSTEM_PY / "episode_state.py",
+    ]
+    pattern = re.compile(
+        r"grandfather|exempt|whitelist|allowlist_"
+        r"exempt|skip_if_shipped|legacy_exempt",
+        re.IGNORECASE)
+    # The pinned allowlist: grandfathering in
+    # episode_state is ERA APPLICABILITY (which rules
+    # a stage is judged under — Batch 15's sealed-era
+    # machinery), never a deliverable-value exemption;
+    # each allowed line names its context.
+    allowed = {
+        # flash_check's "exempt" is the WCAG
+        # guideline's own term for an isolated flash
+        # (separation rule), not a deliverable
+        # exemption — each line pinned verbatim.
+        "flash_check.py": (
+            "a flash is EXEMPT only when it stands",
+            "The separation exemption",
+            "a flash is exempt only when it stands",
+            "non-exempt flashes within",
+        ),
+        "episode_state.py": (
+            "grandfathered entries are checked",
+            "grandfathered: their entries are checked",
+            "are grandfathered under",
+            "is grandfathered",
+            "grandfathered ones",
+            "documented grandfathered",
+            "Grandfathering: entries first sealed "
+            "before the governance",
+            "the non-exemptible",
+            "D12-na grandfather pattern",
+            "Pre-cutoff entries are grandfathered",
+            "grandfathered entries keep the practice "
+            "of their declared",
+            "Grandfathered entries are untouched",
+            "grandfathers a DATE-ONLY first seal",
+            "grandfathering was never meant to cover",
+            "Grandfathered entries return [] here",
+            "'exempt' (pre-receipt era",
+            "return 'exempt'",
+            "Pre-receipt records are exempt by",
+            "are grandfathered and always",
+            "grandfathering covers records created "
+            "before LEGACY_CUTOFF",
+            "exemption — a markerless record whose "
+            "own entry",
+            "Grandfathered entries keep D6 in the "
+            "attestation set",
+        ),
+    }
+    offenders = []
+    for f in gate_files:
+        for i, line in enumerate(
+                f.read_text().split("\n"), 1):
+            if pattern.search(line):
+                ok = any(a in line for a in
+                         allowed.get(f.name, ()))
+                if not ok:
+                    offenders.append(
+                        f"{f.name}:{i}: {line.strip()}")
+    expect("B16-Q5 no exemption-shaped branch in "
+           "the gate sources beyond the pinned "
+           "allowlist (grandfathering is a human "
+           "disposition, not a code path)",
+           not offenders, "; ".join(offenders[:4]))
+    spec_text = (ROOT / "docs" /
+                 "DELIVERABLE-SPEC.md").read_text()
+    expect("B16-Q5c DELIVERABLE-SPEC states the "
+           "no-code-path rule in words",
+           "NO code" in spec_text
+           and "human disposition" in spec_text.lower(),
+           "")
+    # ---- Q6: the encode pins agree across spec,
+    # producer and sheet.
+    spec = json.loads(SPEC_PATH.read_text())
+    rc_mod = t15.load_module("render_chunks_b16q",
+                             TOOLS / "render_chunks.py")
+    expect("B16-Q6 spec pins maxrate 25000 / "
+           "bufsize 31250 and the producer's encode "
+           "constants match them",
+           spec["media"]["video_maxrate_kbps"]
+           == 25000
+           and spec["media"]["video_bufsize_max_kbit"]
+           == 31250
+           and rc_mod.ENCODE_MAX_RATE == "25M"
+           and rc_mod.ENCODE_BUFFER_SIZE == "31250k",
+           f"{spec['media']} "
+           f"{rc_mod.ENCODE_MAX_RATE}/"
+           f"{rc_mod.ENCODE_BUFFER_SIZE}")
+    # ---- E6 + G3 under the py3.13 driver (cv2 /
+    # YuNet live there).
+    drv = td / "q_driver.py"
+    drv.write_text(r'''
+import json
+import struct
+import sys
+from pathlib import Path
+
+sys.path.insert(0, "TOOLS_DIR")
+import face_overlap as fo
+from PIL import Image
+
+out = {}
+td = Path("TD_DIR")
+
+# E6: XMP-only orientation. A 200x100 image, left
+# half red / right half blue; an injected XMP
+# packet declares Orientation=6 (display = stored
+# rotated 90 CW). _read_image must return the
+# DISPLAYED image: 100x200, top half red, bottom
+# half blue (the stored LEFT half becomes the top
+# under orientation 6).
+img = Image.new("RGB", (200, 100), (255, 0, 0))
+for x in range(100, 200):
+    for y in range(100):
+        img.putpixel((x, y), (0, 0, 255))
+plain = td / "plain.jpg"
+img.save(plain, quality=95)
+raw = plain.read_bytes()
+xmp = (b"http://ns.adobe.com/xap/1.0/\x00"
+       b"<x:xmpmeta xmlns:x=\"adobe:ns:meta/\">"
+       b"<rdf:RDF xmlns:rdf=\"http://www.w3.org/"
+       b"1999/02/22-rdf-syntax-ns#\">"
+       b"<rdf:Description xmlns:tiff=\"http://ns."
+       b"adobe.com/tiff/1.0/\" tiff:Orientation="
+       b"\"6\"/></rdf:RDF></x:xmpmeta>")
+seg = b"\xff\xe1" + struct.pack(">H", len(xmp) + 2) \
+    + xmp
+xmp_path = td / "xmp.jpg"
+xmp_path.write_bytes(raw[:2] + seg + raw[2:])
+arr = fo._read_image(xmp_path)
+out["xmp_shape"] = list(arr.shape)
+# BGR: blue = (255, 0, 0), red = (0, 0, 255)
+# BGR channel order: red = (0, 0, 255), blue =
+# (255, 0, 0).
+out["xmp_top_red"] = bool(arr[10, 50][2] > 200)
+out["xmp_bottom_blue"] = bool(arr[190, 50][0] > 200)
+arr0 = fo._read_image(plain)
+out["plain_shape"] = list(arr0.shape)
+
+# EXIF variant: same orientation via EXIF.
+exif_img = img.copy()
+ex = exif_img.getexif()
+ex[274] = 6
+exif_path = td / "exif.jpg"
+exif_img.save(exif_path, quality=95, exif=ex)
+arr2 = fo._read_image(exif_path)
+out["exif_shape"] = list(arr2.shape)
+
+# G3: redetection uses the enumeration scales.
+# The detector is stubbed: it finds a face ONLY
+# on a 2x-upscaled input (width >= 2x the native
+# region) — native-scale redetection (the old
+# code) reports not_found.
+native = Image.new("RGB", (120, 120), (10, 10, 10))
+nat_path = td / "nat.png"
+native.save(nat_path)
+orig = fo._detect_on_image
+def stub(image, threshold):
+    h, w = image.shape[:2]
+    if w >= 200:
+        return [{"x": 20.0, "y": 20.0, "w": 40.0,
+                 "h": 40.0, "score": 0.9,
+                 "landmarks": [(30.0, 34.0),
+                               (50.0, 34.0),
+                               (40.0, 44.0),
+                               (32.0, 52.0),
+                               (48.0, 52.0)]}]
+    return []
+fo._detect_on_image = stub
+try:
+    out["region"] = fo.redetection_outcome_region(
+        nat_path, {"x": 0, "y": 0, "w": 120, "h": 120})
+    out["full"] = fo.redetection_outcome(
+        nat_path, {"x": 8, "y": 8, "w": 24, "h": 24})
+finally:
+    fo._detect_on_image = orig
+print(json.dumps(out))
+'''.replace("TOOLS_DIR", str(TOOLS)).replace(
+        "TD_DIR", str(td / "qdrv")))
+    (td / "qdrv").mkdir()
+    env = dict(os.environ,
+               PYTHONPATH=str(KITDEPS))
+    r = subprocess.run([str(PY13), str(drv)],
+                       capture_output=True, text=True,
+                       env=env)
+    try:
+        out = json.loads(r.stdout.strip().split("\n")[-1])
+    except Exception:
+        out = {}
+    expect("B16-Q1 XMP-only orientation is applied "
+           "before detection (one transpose "
+           "authority): the read image is the "
+           "DISPLAYED image",
+           out.get("xmp_shape") == [200, 100, 3]
+           and out.get("xmp_top_red")
+           and out.get("xmp_bottom_blue"),
+           f"{out} {r.stderr[-200:]}")
+    expect("B16-Q1v EXIF orientation reads the "
+           "same way (variant), and an unmarked "
+           "image is untouched (control)",
+           out.get("exif_shape") == [200, 100, 3]
+           and out.get("plain_shape") == [100, 200, 3],
+           str(out))
+    expect("B16-G3 redetection is computed at the "
+           "enumeration scales: a face visible only "
+           "at 2x is 'found' in region and full "
+           "forms (native-only reported not_found)",
+           out.get("region") == "found"
+           and out.get("full") == "found",
+           str(out))
+
+
 def main():
     td = Path(tempfile.mkdtemp(prefix="b16-"))
     print(f"scratch: {td}")
     section_p(td)
     section_f(td)
     section_t(td)
+    section_s(td)
+    section_a(td)
+    section_r(td)
+    section_u(td)
+    section_g(td)
+    section_q(td)
     print()
     if FAILURES:
         print(f"BATCH16: {len(FAILURES)} FAILURE(S): "

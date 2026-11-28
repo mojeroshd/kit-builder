@@ -38,6 +38,14 @@ were delivered under the values of their day (E10's
 master, for example, averages 6.87 Mbps against the
 8,000 kbps floor below) and are NOT re-opened; every
 value here binds forward from Batch 13.
+Grandfathering is a HUMAN disposition, recorded in
+prose in the episode's own record — there is NO code
+path for it (شورا Q5, Batch 16): no gate reads a
+grandfathering flag, list or date to exempt a
+deliverable from a value in this sheet, and the
+Batch 16 suite greps the gate sources for
+exemption-shaped branches against a pinned allowlist
+so the absence stays proven, not merely asserted.
 
 **Batch 14 amendments (2026-11-27, red-team fix batch):**
 the flash row's region form (values unchanged); the
@@ -74,7 +82,7 @@ mutation fixtures in the Batch 15 suite.
 | Video resolution / rate | 1920×1080, 30 fps, progressive | media check (ffprobe) |
 | Frame count | Decoded frame count == planned frame count, exact | `final_gates.py` frame_count (`--plan-frames`) |
 | Video codec | H.264, High profile, Level 4.0, yuv420p, BT.709 tagged (primaries/transfer/matrix) | media check; the encode is PINNED in the library (`render_chunks.py` render_command: libx264 via Remotion `--codec h264`, `--pixel-format yuv420p`, `--color-space bt709`, `--x264-preset medium`) |
-| Rate control | VBR: target 8,000 kbps, maxrate 25,000 kbps (inside High@L4.0 MaxBR), VBV 25M. Gate floor: whole-file AVERAGE video bitrate ≥ 8,000 kbps, probe-verified | pin in `render_chunks.py`; floor in media check |
+| Rate control | VBR: target 8,000 kbps, maxrate 25,000 kbps (inside High@L4.0 MaxBR), VBV ≤ 31,250 kbit (the L4.0 CPB cap; = 1.25× maxrate — Batch 16, شورا Q6: maxrate alone does not bound the buffer model). Gate floor: whole-file AVERAGE video bitrate ≥ 8,000 kbps, probe-verified. HRD: the pins are NAL-level values; when an encode SIGNALS HRD parameters in its SPS, the media check asserts the signalled bit_rate/CPB against these pins — plain x264 encodes signal none, and Remotion's render CLI exposes no x264-params pass-through, so production encodes currently signal none (named residual R-B16-Q6 in the Batch 16 ledger) | pins in `render_chunks.py` (`ENCODE_MAX_RATE`/`ENCODE_BUFFER_SIZE`) + machine spec (`media.video_maxrate_kbps`/`video_bufsize_max_kbit`); floor + HRD leg in media check |
 | GOP structure | **Deliberate non-value** (OQ-11 item 1): not specified, not gated; recorded so the absence is a decision, not an oversight | — |
 | Duration (absolute) | **Dormant** (OQ-11 item 3): duration is a derived display (frames ÷ fps). IF a duration check is ever built, its tolerance is ±1 frame (±33 ms) — written here so a future builder does not invent one | — |
 | A/V parity | \|audio − video duration\| ≤ 50 ms | `final_gates.py` av_parity. Basis, measured 2026-11-27 (Batch 13 debt (c)(1)): the shipped pipeline's constant mux shortfall is −0.333 ms (−16 samples @48 kHz) on E9 and E10; E8 measures −6.667 ms (−320 samples), same sign and family, 7.5× inside the bound — the value stands |
