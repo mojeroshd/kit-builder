@@ -478,3 +478,7 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L472 (library-render): A stream-copy identity model built on a decode-ordered comparison predicted packet splits that do not exist and missed the actual per-chunk head-packet rewrite; the first GREEN run failed packet-identity on one segment and not the other (the segments whose chunks happened to align).
 - L473 (library-render): A 2.3-hour join whose record explains barely half its wall, and a join that re-decodes finished segments to re-prove what the chunk jobs had already proven minutes earlier.
 - L474 (library-render): A planted in-chunk timeline glitch could not be evidenced by the driver's own evidence writer (contract refusal), and honest chunks with an unreduced rate spelling were refused at the chunk job.
+- L475 (build): A baseline sweep must finish before the first edit, or run on a pristine checkout — never overlap the build on the same tree
+- L476 (render): Cache validity is recomputed from the inputs at check time, never read from the cache's own record
+- L477 (render): A failed clean-vs-incremental comparison must not advance its own schedule
+- L478 (build): A suite that compares files across checkouts makes sweep results depend on environment state outside the tree
