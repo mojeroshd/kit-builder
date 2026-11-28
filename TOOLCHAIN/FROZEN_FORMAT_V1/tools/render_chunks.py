@@ -1960,13 +1960,35 @@ def _retime_video_start_zero(path):
                   "version 1)")
 
 
-def _decode_audio_pcm(src, dest_wav):
-    """Decode src's audio to 48 kHz mono s16 WAV honouring
-    its edit list (the presented timeline). Returns the
-    sample count, or None on failure."""
-    r = run(["ffmpeg", "-y", "-v", "error", "-i", str(src),
-             "-map", "0:a", "-ac", "1", "-ar", "48000",
-             "-c:a", "pcm_s16le", str(dest_wav)])
+def _decode_audio_pcm(src, dest_wav, presented=False):
+    """Decode src's audio to 48 kHz mono s16 WAV. Returns
+    the sample count, or None on failure.
+
+    presented=True decodes the CONTAINER timeline
+    (Batch 17, B17-9 / Hark T-3): container timing —
+    a stts gap, an empty edit's dwell — becomes real
+    silence at its presented position instead of
+    being stripped or dropped by the plain decode,
+    so content keeps the position the file's own
+    clock declares and the caller's length check
+    judges the presented length. The compensation
+    threshold is pinned at 1 ms, as in
+    final_gates' presentation decode: the 0.1 s
+    default would squeeze a 50–100 ms gap out of
+    existence. WAV sources carry no container
+    timing and decode identically either way."""
+    cmd = ["ffmpeg", "-y", "-v", "error", "-i", str(src),
+           "-map", "0:a", "-ac", "1", "-ar", "48000"]
+    if presented:
+        # -copyts: without it the CLI normalises
+        # the output by the stream start_time and
+        # a head dwell (empty edit) never becomes
+        # samples — see final_gates._decode_pcm.
+        cmd += ["-copyts", "-af",
+                "aresample=async=1:"
+                "min_hard_comp=0.001:first_pts=0"]
+    cmd += ["-c:a", "pcm_s16le", str(dest_wav)]
+    r = run(cmd)
     if r.returncode != 0 or not Path(dest_wav).exists():
         return None
     import wave
@@ -2021,9 +2043,42 @@ def bake_master_audio(audio_master, want_samples, work):
     Returns (adts_path, detail) or (None, detail)."""
     work = Path(work)
     pcm = work / ".bake-master.wav"
-    n = _decode_audio_pcm(audio_master, pcm)
+    n = _decode_audio_pcm(audio_master, pcm,
+                          presented=True)
     if n is None:
         return None, "the audio master does not decode"
+    # Batch 17 (B17-9 / T-3): the length check below
+    # cannot see a mid-file timestamp gap — measured
+    # on this ffmpeg, a 1.0 s stts gap leaves the
+    # PRESENTED total within a few hundred samples
+    # of honest (the plain decode drops about the
+    # gap's worth of samples instead), while every
+    # sound after the gap sits a full gap late on
+    # the presented timeline. The master's two
+    # timelines must AGREE: decode plainly as well
+    # and refuse a master whose container clock and
+    # whose samples tell different stories, exactly
+    # as the sync leg refuses it. An honest master's
+    # residue (AAC priming) is a frame or two, far
+    # inside the same tolerance the length check
+    # uses.
+    plain_wav = work / ".bake-master-plain.wav"
+    n_plain = _decode_audio_pcm(audio_master,
+                                plain_wav)
+    if n_plain is None:
+        return None, "the audio master does not decode"
+    if abs(n_plain - n) > BAKE_TOLERANCE_SAMPLES:
+        return None, (
+            f"the audio master's two timelines "
+            f"disagree: {n_plain} samples plain vs "
+            f"{n} presented — its container clock "
+            f"declares timing its samples do not "
+            f"carry (a timestamp gap or edit), "
+            f"beyond the bake tolerance "
+            f"({BAKE_TOLERANCE_SAMPLES / 48000.0:.2f}s"
+            "), refusing to bake a master whose "
+            "sounds would sit at positions the plan "
+            "never declared")
     import wave
     with wave.open(str(pcm), "rb") as w:
         frames = w.readframes(w.getnframes())

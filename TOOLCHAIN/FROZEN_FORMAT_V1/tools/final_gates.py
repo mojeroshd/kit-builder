@@ -220,12 +220,38 @@ def _decode_pcm(path, presentation=False):
     construction (first frame declared 125 ms
     longer; every later sound 125 ms late on the
     container clock, invisible to sample comparison).
+
+    Batch 17 (B17-9): the presentation decode pins
+    min_hard_comp=0.001 — aresample's default 0.1 s
+    threshold SOFT-compensates (time-squeezes) any
+    timestamp gap under 100 ms instead of presenting
+    it as the silence a player hears, so a 50–100 ms
+    gap was invisible on the very timeline this
+    decode exists to read (Hark T, executed: 75 ms
+    hidden, 110 ms caught). With the threshold at
+    1 ms, gaps present as silence; honest files,
+    whose timestamps are sample-exact, are
+    unaffected.
     """
     import numpy as np
     cmd = ["ffmpeg", "-v", "error", "-i", str(path),
            "-map", "0:a:0", "-ac", "1", "-ar", "48000"]
     if presentation:
-        cmd += ["-af", "aresample=async=1:first_pts=0"]
+        # -copyts keeps the container's absolute
+        # timestamps: without it the ffmpeg CLI
+        # normalises the output timeline by the
+        # stream's start_time, which erases a head
+        # dwell (an empty edit's declared silence
+        # before the first sound) instead of
+        # presenting it — measured on the T-3
+        # fixture: start_time 0.5 s, first packet
+        # pts 0.4787 s, and the dwell present in
+        # the decode ONLY with -copyts (984512
+        # samples vs 960512 without; honest files
+        # are byte-identical either way).
+        cmd += ["-copyts", "-af",
+                "aresample=async=1:"
+                "min_hard_comp=0.001:first_pts=0"]
     cmd += ["-f", "s16le", "-"]
     r = subprocess.run(cmd, capture_output=True)
     if r.returncode != 0 or not r.stdout:
@@ -234,203 +260,357 @@ def _decode_pcm(path, presentation=False):
         .astype(np.float32)
 
 
-def _measure_window_lags(a, b, sr, search, bound_s):
-    """The Batch 15 estimator (local-energy-normalised
-    correlation, near-peak nearest-zero tie-break —
-    PM-B15-2/PM-B15-7) over a FULL TILING of windows
-    (v2.11 Batch 16, re-check C1): 5 s windows, hop
-    5 s, covering the whole shorter file — the Batch
-    15 form sampled three windows (5%, 50%, 90%) and
-    silently skipped any it could not measure, so a
-    shift confined to an unsampled or unmeasurable
-    stretch passed. Here every window is accounted:
-    a window silent in BOTH files is consistent
-    silence (skipped, and counted); a window active
-    on one side and silent on the other FAILS (audio
-    where the master has none, or master audio the
-    final dropped); a window active on both sides
-    that yields no trustworthy alignment FAILS
-    closed. Returns (lags, fails, n_skipped_silent)
-    with lags as (window_start_s, lag_samples)."""
+# ---- Batch 17 (B17-9) sync engine ----
+# Design v2 Q3 synthesis + the Hark T-2/T-3 legs.
+# The verdict is taken on the PRESENTED timelines
+# (what a player plays): the master is decoded on
+# both timelines too, and each file's two timelines
+# must agree in length within one frame — a master
+# whose container clock declares a gap or an empty
+# edit its samples do not carry (T-3) is refused
+# here, at the gate, instead of passing by sample
+# counting. Windows of 2.5 s tile the presented
+# timeline; each speech-active window yields a lag
+# (the Batch 15/16 normalised-correlation estimator,
+# near-peak nearest-zero tie-break), a peak, a
+# 250 ms envelope correlation (the speech-shape
+# witness a waveform peak cannot be: substituted
+# speech correlates in peaks far better than in
+# envelopes) and an energy ratio judged RELATIVE
+# to the file's own median ratio (a uniform
+# loudness difference is not a sync defect; a
+# window whose energy leaves the file's own band
+# is). Gross defects — audio where the other side
+# is silent, an unmeasurable active window — fail
+# on sight, as they did before. Shape failures
+# (lag / peak / envelope / ratio) go through the
+# Q3 aggregate: the check FAILs when more than
+# 0.5% of speech-active windows fail, or when two
+# or more CONSECUTIVE windows fail (>= 5 s of
+# continuous wrongness); an isolated sub-threshold
+# failure is reported in the detail, not failed —
+# estimator noise at that scale is a warning, not
+# a verdict.
+SYNC_WIN_S = 2.5
+SYNC_PEAK_FLOOR = 0.8
+SYNC_ENV_FLOOR = 0.85
+SYNC_GRAIN = 12000          # 250 ms at 48 kHz
+SYNC_RATIO_BAND = (0.5, 2.0)
+SYNC_FAIL_FRAC = 0.005
+SYNC_CONSEC = 2
+SYNC_ACTIVE_RMS = 30.0
+
+
+def _sync_envelope(x):
     import numpy as np
-    shorter = min(len(a), len(b))
-    win_nominal = 5 * sr
-    starts = list(range(0, shorter, win_nominal))
+    n = len(x) // SYNC_GRAIN
+    if n == 0:
+        return np.zeros(0)
+    seg = x[:n * SYNC_GRAIN].reshape(n, SYNC_GRAIN)
+    return np.sqrt((seg ** 2).mean(axis=1))
+
+
+def _sync_windows(x, y, sr, search, tol_samples):
+    """Tile y (the reference) with windows and
+    measure x against it. The REFERENCE provides
+    the window; the CANDIDATE provides the search
+    region — a candidate delayed at the file head
+    holds the reference's first window a lag later
+    in its own timeline, which this geometry can
+    measure, while the swapped geometry cannot
+    (the window's content would sit before the
+    candidate's start). Returns (records,
+    hard_fails): each record is a dict for one
+    window — silent (consistent both sides),
+    active with lag/peak/env/ratio measurements,
+    or shape-failed with reasons. hard_fails are
+    fail-on-sight lines (activity mismatch,
+    unmeasurable active window)."""
+    import numpy as np
+    win_nominal = int(SYNC_WIN_S * sr)
     spans = []
+    starts = list(range(0, len(y), win_nominal))
     for s in starts:
-        spans.append((s, min(s + win_nominal, shorter)))
+        spans.append((s, min(s + win_nominal, len(y))))
     if len(spans) >= 2 and spans[-1][1] - spans[-1][0] \
             < sr // 2:
-        # a < 0.5 s tail window cannot carry a
-        # measurement; fold it into the previous
-        # window so the tiling still covers it.
         spans[-2] = (spans[-2][0], spans[-1][1])
         spans.pop()
-    bound = bound_s * sr
-    lags = []
-    fails = []
-    skipped_silent = 0
+    records = []
+    hard = []
     for (w0, w1) in spans:
-        aseg = a[w0:w1]
-        b_nom = b[w0:min(w1, len(b))]
-        rms_a = float(np.sqrt((aseg ** 2).mean())) \
-            if len(aseg) else 0.0
-        rms_b = float(np.sqrt((b_nom ** 2).mean())) \
-            if len(b_nom) else 0.0
-        if rms_a < 30.0 and rms_b < 30.0:
-            skipped_silent += 1
+        rec = {"w0": w0 / sr, "active": False,
+               "shape_fail": []}
+        records.append(rec)
+        yseg = y[w0:w1]
+        win = w1 - w0
+        xnom = np.zeros(win)
+        avail = min(win, max(0, len(x) - w0))
+        if avail > 0:
+            xnom[:avail] = x[w0:w0 + avail]
+        rms_x = float(np.sqrt((xnom ** 2).mean()))
+        rms_y = float(np.sqrt((yseg ** 2).mean())) \
+            if len(yseg) else 0.0
+        if rms_x < SYNC_ACTIVE_RMS \
+                and rms_y < SYNC_ACTIVE_RMS:
             continue
-        if rms_b < 30.0:
-            fails.append(
+        rec["active"] = True
+        if rms_y < SYNC_ACTIVE_RMS:
+            hard.append(
                 f"sync_offset: window at {w0 / sr:.1f}s "
                 "has audio in the final file where the "
                 "audio master is silent")
+            rec["shape_fail"].append("extra-audio")
             continue
-        if rms_a < 30.0:
-            fails.append(
+        if rms_x < SYNC_ACTIVE_RMS:
+            hard.append(
                 f"sync_offset: window at {w0 / sr:.1f}s "
                 "is silent in the final file where the "
                 "audio master has audio (dropped or "
                 "muted audio)")
+            rec["shape_fail"].append("missing-audio")
             continue
-        win = len(aseg)
-        if shorter > search and win > shorter - search:
-            # PM-B15-7 geometry: cap so ±search of
-            # context exists (short files only).
-            win = shorter - search
-            aseg = a[w0:w0 + win]
         b_lo = max(0, w0 - search)
-        b_hi = min(len(b), w0 + win + search)
-        bseg = b[b_lo:b_hi]
-        if len(bseg) <= len(aseg):
-            fails.append(
+        b_hi = min(len(x), w1 + search)
+        bseg = x[b_lo:b_hi]
+        if len(bseg) <= win:
+            hard.append(
                 f"sync_offset: window at {w0 / sr:.1f}s "
                 "cannot be measured (no search "
                 "neighbourhood); failing closed")
+            rec["shape_fail"].append("unmeasurable")
             continue
-        n = 1 << int(np.ceil(np.log2(
-            len(aseg) + len(bseg))))
+        n = 1 << int(np.ceil(np.log2(win + len(bseg))))
         corr = np.fft.irfft(
             np.fft.rfft(bseg, n)
-            * np.conj(np.fft.rfft(aseg, n)), n)
-        valid = corr[:len(bseg) - len(aseg) + 1]
-        cs = np.concatenate(
-            [[0.0], np.cumsum(bseg ** 2)])
+            * np.conj(np.fft.rfft(yseg, n)), n)
+        valid = corr[:len(bseg) - win + 1]
+        cs = np.concatenate([[0.0], np.cumsum(bseg ** 2)])
         starts_idx = np.arange(len(valid))
-        energy = cs[starts_idx + len(aseg)] \
-            - cs[starts_idx]
-        ea = float((aseg ** 2).sum())
+        energy = cs[starts_idx + win] - cs[starts_idx]
+        ea = float((yseg ** 2).sum())
         if ea <= 0:
-            fails.append(
+            hard.append(
                 f"sync_offset: window at {w0 / sr:.1f}s "
                 "carries no energy; failing closed")
+            rec["shape_fail"].append("unmeasurable")
             continue
         norm = valid / np.sqrt(
             np.maximum(energy, 1e-9) * ea)
         peak = float(norm.max())
-        if peak < 0.5:
-            fails.append(
-                f"sync_offset: window at {w0 / sr:.1f}s "
-                "yields no trustworthy alignment "
-                f"(peak {peak:.2f}); failing closed")
-            continue
         near = np.flatnonzero(norm >= peak - 0.002)
         k = int(min(near, key=lambda i: abs(
             (b_lo + int(i)) - w0)))
-        lags.append((w0 / sr, (b_lo + k) - w0))
-    return lags, fails, skipped_silent
+        lag = (b_lo + k) - w0
+        rec["lag"] = lag
+        rec["peak"] = peak
+        # the candidate segment the reference window
+        # aligns to, zero-padded past the candidate's
+        # end
+        x_al = np.zeros(win)
+        src0 = w0 + lag
+        lo = max(0, src0)
+        hi = min(len(x), src0 + win)
+        if hi > lo:
+            x_al[lo - src0:lo - src0 + (hi - lo)] = \
+                x[lo:hi]
+        rms_xa = float(np.sqrt((x_al ** 2).mean()))
+        rec["ratio"] = (rms_xa / rms_y) \
+            if rms_y > 0 else float("inf")
+        env_x = _sync_envelope(x_al)
+        env_y = _sync_envelope(yseg)
+        if len(env_x) >= 3 and len(env_y) >= 3:
+            sx = float(env_x.std())
+            sy = float(env_y.std())
+            if sx < 1e-9 or sy < 1e-9:
+                env = 1.0 if (sx < 1e-9) == (sy < 1e-9) \
+                    else 0.0
+            else:
+                env = float(np.corrcoef(env_x, env_y)[0, 1])
+        else:
+            env = 1.0
+        rec["env"] = env
+        if abs(lag) > tol_samples:
+            rec["shape_fail"].append(
+                f"lag {lag / sr:+.4f}s beyond one "
+                "frame")
+        if peak < SYNC_PEAK_FLOOR:
+            rec["shape_fail"].append(
+                f"peak {peak:.2f} below "
+                f"{SYNC_PEAK_FLOOR}")
+        if env < SYNC_ENV_FLOOR:
+            rec["shape_fail"].append(
+                f"envelope {env:.2f} below "
+                f"{SYNC_ENV_FLOOR}")
+    # energy ratios judged against the file's own
+    # median (windows that yielded a finite ratio)
+    ratios = sorted(r["ratio"] for r in records
+                    if r.get("ratio") is not None
+                    and np.isfinite(r["ratio"]))
+    if ratios:
+        med = ratios[len(ratios) // 2]
+        if med > 0:
+            lo_b = med * SYNC_RATIO_BAND[0]
+            hi_b = med * SYNC_RATIO_BAND[1]
+            for r in records:
+                rt = r.get("ratio")
+                if rt is not None and not (
+                        lo_b <= rt <= hi_b):
+                    r["shape_fail"].append(
+                        f"energy ratio {rt:.2f} outside "
+                        f"[{lo_b:.2f}, {hi_b:.2f}] "
+                        "(file median "
+                        f"{med:.2f})")
+    return records, hard
+
+
+def _sync_aggregate(records, hard, sr):
+    """The Q3 aggregate over shape failures.
+    Returns (fails, n_active, n_shape_failed,
+    tolerated_notes)."""
+    fails = list(hard)
+    active = [r for r in records if r["active"]]
+    shape_failed = [r for r in active
+                    if r["shape_fail"]
+                    and not any(s in r["shape_fail"]
+                                for s in ("extra-audio",
+                                          "missing-audio",
+                                          "unmeasurable"))]
+    notes = []
+    if not active:
+        fails.append(
+            "sync_offset: no measurable audio window "
+            "in the final file or the master; failing "
+            "closed")
+        return fails, 0, 0, notes
+    if shape_failed:
+        # longest run of consecutive failing windows
+        # in tiling order (active windows only)
+        failed_ids = {id(r) for r in shape_failed}
+        run = best = 0
+        for r in active:
+            run = run + 1 if id(r) in failed_ids else 0
+            best = max(best, run)
+        frac = len(shape_failed) / len(active)
+        first = shape_failed[0]
+        summary = (
+            f"{len(shape_failed)} of {len(active)} "
+            f"speech-active windows fail the shape "
+            f"measurement (first at {first['w0']:.1f}s: "
+            + "; ".join(first["shape_fail"]) + ")")
+        if frac > SYNC_FAIL_FRAC or best >= SYNC_CONSEC:
+            fails.append(
+                "sync_offset: " + summary
+                + " — beyond the aggregate bound "
+                f"(> {SYNC_FAIL_FRAC:.1%} of windows "
+                f"or >= {SYNC_CONSEC} consecutive)")
+        else:
+            notes.append("tolerated isolated window: "
+                         + summary)
+    return fails, len(active), len(shape_failed), notes
+
+
+def _video_frame_seconds(path):
+    """The final file's video frame duration from
+    its stream's frame rate, or None. avg_frame_rate
+    is the authority; some muxes report it as 0/0
+    while r_frame_rate carries the rate — fall back
+    to it rather than losing the one-frame
+    tolerance."""
+    for field in ("avg_frame_rate", "r_frame_rate"):
+        r = run(["ffprobe", "-v", "error",
+                 "-select_streams", "v:0",
+                 "-show_entries", f"stream={field}",
+                 "-of", "csv=p=0", path])
+        if r.returncode != 0:
+            continue
+        txt = (r.stdout or "").strip()
+        try:
+            num, _, den = txt.partition("/")
+            fps = float(num) / float(den or 1)
+        except (TypeError, ValueError):
+            continue
+        if fps > 0:
+            return 1.0 / fps
+    return None
 
 
 def sync_offset_check(final_path, master_path, bound_s):
-    """The post-join sync-OFFSET proof: cross-correlate
-    the final file's audio against the audio master it
-    was assembled from and measure the timeline
-    PLACEMENT offset. av_parity compares only
-    durations — an assembly that shifted the audio by
-    the head-trim amount passes parity while every
-    word lands 125 ms late; this leg measures the
-    placement itself, against the spec's av_parity
-    bound. Returns (fails, detail).
+    """The post-join sync-OFFSET proof: measure the
+    final file's audio against the audio master it
+    was assembled from on the PRESENTED timelines —
+    what a player plays — and refuse any placement,
+    shape or timeline disagreement beyond ONE FRAME
+    (design v2 Q3: the tolerance is the smaller of
+    the caller's bound and one frame of the final
+    file's own video). av_parity compares only
+    durations; this leg measures the placement and
+    the content itself. Returns (fails, detail).
 
-    Batch 16 form (re-check C1 + E2): the windows
-    TILE the file (see _measure_window_lags — no
-    sampled thirds, no silent skips), and the final
-    is measured on BOTH its timelines: the plain
-    decoded samples and the presentation decode
-    (container timestamps honoured). The two must
-    agree window by window — a stts construction
-    that leaves the sample sequence untouched but
-    moves every sound on the container clock is
-    invisible to either decode alone and is exactly
-    the disagreement between them."""
+    Batch 17 form: both files are decoded on BOTH
+    timelines. Each file's two timelines must agree
+    in length within one frame (a master carrying a
+    stts gap or an empty edit its samples do not —
+    Hark T-3 — is refused here), the presented
+    durations must bind within one frame (a longer
+    final whose extra tail no window tiles — T-4 —
+    is refused), and the window verdict runs on the
+    presented decodes under the Q3 aggregate (see
+    _sync_windows / _sync_aggregate)."""
     import numpy as np
     sr = 48000
     a = _decode_pcm(final_path)
     ap = _decode_pcm(final_path, presentation=True)
     b = _decode_pcm(master_path)
-    if a is None or ap is None or b is None:
+    bp = _decode_pcm(master_path, presentation=True)
+    if a is None or ap is None or b is None \
+            or bp is None:
         return (["sync_offset: audio unmeasurable on "
                  "the final file or the audio master; "
                  "failing closed"], "")
-    a = a.astype(np.float64)
-    ap = ap.astype(np.float64)
-    b = b.astype(np.float64)
-    search = 1 * sr
-    lags, fails, skipped = _measure_window_lags(
-        a, b, sr, search, bound_s)
-    plags, pfails, _ = _measure_window_lags(
-        ap, b, sr, search, bound_s)
-    fails = list(fails) + list(pfails)
-    if not lags and not fails:
-        return (["sync_offset: no measurable audio "
-                 "window in the final file or the "
-                 "master; failing closed"], "")
-    bound = bound_s * sr
-    detail_parts = []
-    for label, ll in (("decoded", lags),
-                      ("presentation", plags)):
-        if ll:
-            detail_parts.append(
-                f"{label} window offsets "
-                + ", ".join(f"{x / sr:+.4f}s"
-                            for _, x in ll))
-    detail = ("sync_offset: " + "; ".join(detail_parts)
-              + f" (bound {bound_s:.3f}s; "
-              f"{skipped} silent window(s) consistent "
-              "with the master)")
-    for label, ll in (("decoded", lags),
-                      ("presentation", plags)):
-        if not ll:
-            continue
-        worst = max(abs(x) for _, x in ll)
-        spread = max(x for _, x in ll) \
-            - min(x for _, x in ll)
-        if worst > bound:
+    frame_s = _video_frame_seconds(final_path)
+    tol_s = min(bound_s, frame_s) \
+        if frame_s else bound_s
+    tol = tol_s * sr
+    fails = []
+    for label, x, y in (
+            ("final file", a, ap),
+            ("audio master", b, bp)):
+        d = abs(len(x) - len(y))
+        if d > tol:
             fails.append(
-                f"sync_offset: the final file's audio "
-                f"({label} timeline) sits "
-                f"{worst / sr:.4f}s off the audio "
-                f"master's timeline (bound "
-                f"{bound_s:.3f}s) — the assembly "
-                "misplaced the audio (e.g. the head "
-                "trim applied twice or not at all)")
-        if spread > bound:
-            fails.append(
-                f"sync_offset: {label} window offsets "
-                f"disagree by {spread / sr:.4f}s — the "
-                "audio is not one rigid timeline "
-                "against the master")
-    pmap = {w: x for w, x in plags}
-    for w, x in lags:
-        if w in pmap and abs(pmap[w] - x) > bound:
-            fails.append(
-                f"sync_offset: window at {w:.1f}s sits "
-                f"at {x / sr:+.4f}s in the decoded "
-                f"samples but {pmap[w] / sr:+.4f}s on "
-                "the container timeline — the file "
-                "carries timing (stts / edit list) "
-                "the samples do not, and a player "
-                "honouring it plays the audio late")
+                f"sync_offset: the {label}'s two "
+                f"timelines disagree in length by "
+                f"{d / sr:.4f}s (plain decode "
+                f"{len(x)} samples, presentation "
+                f"decode {len(y)}) — the file "
+                "carries container timing (a stts "
+                "gap or an empty edit) its samples "
+                "do not; failing closed")
+    dd = abs(len(ap) - len(bp))
+    if dd > tol:
+        fails.append(
+            f"sync_offset: the presented durations "
+            f"differ by {dd / sr:.4f}s (final "
+            f"{len(ap) / sr:.3f}s, master "
+            f"{len(bp) / sr:.3f}s) — beyond one "
+            "frame, the timelines do not bind")
+    records, hard = _sync_windows(
+        ap.astype(np.float64), bp.astype(np.float64),
+        sr, 1 * sr, tol)
+    wfails, n_active, n_shape, notes = \
+        _sync_aggregate(records, hard, sr)
+    fails.extend(wfails)
+    lags = [r["lag"] for r in records if "lag" in r]
+    worst = (max(abs(x) for x in lags) / sr) \
+        if lags else 0.0
+    detail = (
+        f"sync_offset: {n_active} speech-active "
+        f"windows over the presented timelines; "
+        f"worst window lag {worst:+.4f}s; tolerance "
+        f"one frame ({tol_s:.4f}s; spec bound "
+        f"{bound_s:.3f}s)"
+        + (("; " + "; ".join(notes)) if notes else ""))
     return fails, detail
 
 
@@ -653,6 +833,51 @@ def media_check(f, mspec, parity_max):
                     f"parity bound {parity_max:.3f}s — "
                     "the video and audio timelines do "
                     "not start together")
+    # Batch 17 (B17-9, Hark T-2): the VIDEO TIMELINE
+    # leg. The B1 leg above compares two start_time
+    # SCALARS; nothing read the per-frame timestamps,
+    # so stts surgery that moved every frame after
+    # the first by +125 ms (start, duration, count
+    # and rate all unchanged) passed every gate while
+    # the picture played an eighth of a second off
+    # its own grid. Here every video packet's
+    # timestamp must sit on the constant grid the
+    # first and last stamps define (exact rational
+    # period, so 30000/1001 rounding cannot drift
+    # over a long file); a frame off its grid point
+    # by more than a quarter period fails, naming
+    # the frame and its displacement. A uniform
+    # whole-stream shift keeps the grid and stays
+    # the B1/parity legs' business, inside the
+    # format's own tolerance.
+    import flash_check as _fc
+    vpts = _fc._frame_pts_us(f)
+    if vpts is None or len(vpts) < 2:
+        fails.append(
+            "media: the video frame timestamps "
+            "cannot be probed; failing closed")
+    else:
+        from fractions import Fraction
+        n = len(vpts)
+        period = Fraction(vpts[-1] - vpts[0], n - 1)
+        worst_i, worst_dev = -1, Fraction(0)
+        for i, t in enumerate(vpts):
+            dev = abs(Fraction(t - vpts[0])
+                      - i * period)
+            if dev > worst_dev:
+                worst_i, worst_dev = i, dev
+        meas["video_grid_max_deviation_ms"] = round(
+            float(worst_dev) / 1000.0, 3)
+        if worst_dev > period / 4:
+            fails.append(
+                f"media: video frame {worst_i} sits "
+                f"{float(worst_dev) / 1000.0:.1f} ms "
+                "off the constant frame grid the "
+                "file's own first and last timestamps "
+                "define — the video timeline was "
+                "re-timed after assembly (stts "
+                "surgery) or frames were dropped or "
+                "duplicated")
     # Batch 16 (شورا Q6): the HRD leg. When the SPS
     # VUI signals HRD parameters, the signalled VCL
     # bit rate and CPB size must sit inside the
