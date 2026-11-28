@@ -473,3 +473,5 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L467 (toolchain/library (CSV emission, K1)): A spelling scan cannot guard a value: enforce at the one construction and assert on output bytes
 - L468 (scenes/cues (Class J promotion)): A missing alignment is INCOMPLETE, never a guessed span: the cue fallback class is deleted, not patched
 - L469 (toolchain/library (chart sweep, K2b)): An uncommitted suite is not evidence, and a skip is a governed record or it blocks
+- L470 (publication (Gate 5, item 43)): Approval belongs on the act that can do the harm — a gate on the wrong act manufactures its own bypass
+- L471 (publication (Gate 5, item 43)): A call that must never produce an effect carries no parameter for it — absence, not a default, is the construction
