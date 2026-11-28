@@ -625,13 +625,21 @@ def media_check(f, mspec, parity_max):
     """Returns (fails, measurements dict)."""
     fails = []
     meas = {}
+    # The side-data fields ride their own show_entries
+    # section: listing side_data_list among the stream
+    # fields makes ffprobe emit EMPTY side-data objects
+    # ([{}] — the subfields are filtered out), which
+    # silently disarmed the rotation leg below until
+    # the B17C-7.10c fixture caught it against a real
+    # display matrix.
     probe = run(["ffprobe", "-v", "error", "-show_entries",
                  "stream=codec_type,codec_name,profile,level,"
                  "pix_fmt,width,height,avg_frame_rate,"
                  "sample_aspect_ratio,side_data_list,"
                  "color_primaries,color_transfer,color_space,"
                  "field_order,start_time,"
-                 "sample_rate,channels,bit_rate,duration",
+                 "sample_rate,channels,bit_rate,duration"
+                 ":stream_side_data=side_data_type,rotation",
                  "-of", "json", f])
     pdata = _probe_json(probe, fails, "media probe")
     streams = (pdata or {}).get("streams") or []
