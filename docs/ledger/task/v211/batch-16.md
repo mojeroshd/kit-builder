@@ -48,7 +48,21 @@ deviation here.
 | S.1 | Full suite run b16-run16 | working tree (S/A edits landing concurrently) | rc=1, PROVISIONAL (edits landed mid-run): S1 set PASS; S2/S2v/S2c failed on two root causes fixed in code the same night (planted-seal check ran after load(); S2c lacked attestations) |
 | S.2 | Full suite run b16-run17 (settled tree, buffered) | working tree | DIED SILENTLY mid-section-A (PM-B16-4). Before dying: P/F/T ALL PASS, section S ALL PASS (24 fixtures incl. the S2/S2c fixes). Section A: A1 PASS; A1c/A1v/A1w/A2 FAIL — root cause is a FIXTURE defect (PM-B16-5), fixed |
 | S.3 | Full suite run b16-run18 (unbuffered, setsid) | working tree | rc=1 by CRASH at A6v's assert (traceback in log — the unbuffered log did its job). P/F/T/S ALL PASS (110 fixtures). Section A: A1 FAIL + A6 FAIL + crash — two fixture defects and ONE code defect (below) |
-| S.4 | Full suite run b16-run19 | working tree | PENDING |
+| S.4 | Full suite run b16-run19 | c8bb2d8 | DIED at 28 PASS lines — the runtime service restarted mid-run (PM-B16-6); superseded by S.5 |
+| S.5 | Full suite run b16-run19b (committed tree) | c8bb2d8 | **179 PASS, ALL PASS** |
+| S.6 | Fresh-copy run b16-run20 (corpus-tree-post, a different path; includes the S5f corpus fix + the final trigger condition) | c865d9a tree | **180 PASS, ALL PASS** |
+| C.1 | Corpus grid PRE (packets E1, E3–E10, LAB from batch15's corpus-tree-pre) | 7d907f9 + packets | DONE (row 0.2's PENDING resolved here and below) |
+| C.2 | Corpus grid POST, first pass | c8bb2d8 tree | ONE diff: E8 full_render/final_package — E8's shipped v2.3-era doc carries `final_gates` as a PROSE STRING and the era-content trigger misread it as era content (fixed in c865d9a: a `final_gates` key counts only when it is a structured dict; fixture B16-S5f pins E8's exact shape) |
+| C.3 | Corpus grid POST, second pass | c865d9a tree | **ZERO diffs PRE vs POST** |
+| A.1 | Acceptance sweep (run_suites.sh acceptance, all suites 0–16 + negatives + py313 set) | c8bb2d8 tree (see the timing note in §5 addendum) | DONE — every rc mover adjudicated in the §3 addenda / §5 addendum; zero unexplained diffs |
+| A.2 | Post-adjudication re-runs on the final tree: render_pipeline_negative_tests; test_v211_batch7; test_v211_batch15_h; test_v211_batch16 | final tree | render_pipeline **PASS** (closed by the §H scoping, §5 addendum); batch7: D2 PASS, D1 stands as the recorded deviation (§5 addendum); batch15_h: only the two CE-B16-P1 H8 plant failures; batch16 run21 (b16-run21-final.log): **180 PASS, ALL PASS** |
+| E.1 | E2E final_gates on E10's REAL master (562.43 s, plan 16873) + shipped spec | final tree | RAN END TO END: sync_offset PASS (113 tiled windows, both decodes, worst |offset| 0.0003 s), frame_count/parity/silence/black/loudness PASS; media FAIL on E10's known shipped non-conformances (no faststart, elst present, sRGB transfer tags, 6869 kbps < 8000 floor — grandfathered, shipped); **flash FAIL — verdict CHANGED from Batch 14 (see §6)** |
+| E.2 | E2E flash_check on E9's REAL master (571 s) | final tree | **FLASH FAIL — verdict CHANGED from Batch 14 (see §6)**: 62 flashes counted; non-exempt cluster of 4 within 0.233 s at ≈69.4–69.7 s |
+| E.3 | E2E youtube_upload CLI refusal (real entry point, E10's real master, --captions without --state/--alignment) | final tree | Refuses rc=2 with the Class U message BEFORE any network call |
+| E.4 | E2E deliverable_spec: the shipped spec (src/deliverable-spec.json) loads under the Class P closed schema | final tree | OK (version 1) |
+| E.5 | E2E render_chunks / dispatch_runner | — | The suites' real-CLI drives (section A runs, R8) — the Batch 15 precedent |
+| E.6 | E2E check_render on E10's real manifest + segments file | final tree | RAN on the real files: shipped spec loads (hash printed); pixel sections BLOCK by design on the segment videos (/home/boxes/e10run/out/Seg{A,B,C}.mp4 — box-resident, absent here); with the manifest substituted for the box-resident shotlist, the Class G landing leg stops on the shotlist-only field `duration_s` (CHECK ERROR, exit 1, fail-closed — the manifest is not the shotlist; the checker's proper real-shape drives are the suites' CLI runs) |
+| E.7 | E2E episode_state | — | The corpus grid (C.1–C.3) is the real-shape run |
 
 Run18's code defect (Class A, fixed in the round): the
 final_gates block in render_chunks.main was guarded on
@@ -988,6 +1002,89 @@ spot-checked against the tree while writing this section.
 - CE-B16-U1: test_youtube_upload fixtures gain
   the caption binding; uploads without captions
   are unchanged.
+
+### §3 addenda — acceptance-sweep adjudications (as run)
+
+Every rc mover in the A.1 sweep, mapped to its CE
+or closed as a defect of this round:
+
+- test_episode_state (1 failure + 4 errors),
+  test_trust_model, test_v211_batch10 (B10-2 FAIL;
+  B10-4/5/6 ERROR at record_stage: "the bound
+  preflight record proves no era in either
+  direction"), and the v27 consolidated suite
+  (52/55 → 51/55: the same meta-case, now ALSO
+  catching a trust-model mix by re-derivation —
+  the new failure is the fix working) —
+  **CE-B16-S1**. The old fixtures' bare
+  version-stamp era evidence is exactly the shape
+  Class S refuses.
+- test_v211_batch13: B13-2/B13-5 fail on the
+  media start-offset leg (|0.0667 − 0| > 0.050 —
+  **CE-B16-T1**, the B1 shape named in §2) and on
+  per-pixel flash counting over the fixtures'
+  random-noise bases (**CE-B16-F1**: a full-field
+  random-noise surface IS a strobing surface
+  under the guideline legs; film grain sits far
+  below the swing thresholds). B13-6 pins the
+  literal "--buffer-size 25M"; Q6 renamed the pin
+  to 31250k by design. B13-7's "valid set" carries
+  rerun_cause 'operator' after a FAIL —
+  **CE-B16-R1** (Q3 contradiction by design); its
+  yield/rate/report failures cascade from exit 1.
+- test_v211_batch14: B14-B2 — the population
+  {INCOMPLETE, PASS/defect, PASS/defect} now
+  exits 3 (the C5 hole's own shape; the escape
+  count itself still derives 1 under the new
+  walk) — **CE-B16-R1**. B14-D0 = B13-2's two
+  lines. B14-A11: the counter-phase master now
+  fails the media leg too (start offset), not
+  flash only — same B1 explanation.
+- test_v211_batch15: B15-A1 (assembled final
+  fails final_gates: flashes + start shape),
+  B15-A2 (control pair condemned by the
+  start-offset leg) — **CE-B16-T1**. B15-A3
+  control: the seal's reported error is the
+  cold_review hash — the Class T ctts surgery
+  rewrites the assembled file's bytes, so the
+  fixture's pre-computed cold-review hash (taken
+  over the pre-surgery assembly) no longer
+  matches; in production the cold review runs on
+  the assembled file after assembly and binds the
+  post-surgery bytes — **CE-B16-T1 addendum**
+  (hashes over an assembled final are taken after
+  assembly, never before). B15-D2 — **CE-B16-R1**
+  (auto-"superseded" derivation deleted; the
+  runner refuses, rc=2).
+- test_v211_batch15_h: only B15H-H8 (×2) — the
+  loosened-spec mutation plants (faststart=false,
+  flash.max_flashes_in_window=1000) are REFUSED
+  AT LOAD (range ceiling 100) — **CE-B16-P1**, the
+  fix working as designed.
+- test_v211_batch12 B12-3 (font-file change:
+  others_same=False) — NOT pre-registered;
+  recorded here post-hoc under **CE-B16-A1**:
+  the fixture's fonts live under
+  node_modules/@fontsource, and the encoder
+  category now binds the whole node_modules tree
+  (§2 design), so a font change moves fonts AND
+  encoder. Invalidation over-fires (8 → 12
+  renders) — the safe direction.
+- render_pipeline_negative_tests — NOT
+  pre-registered; closed as a defect of this
+  round by scoping the fix (§5 addendum), suite
+  green again. Not adjudicated away.
+- test_v211_batch7 D1/D2 — §5 addendum.
+- Unchanged-but-checked: test_youtube_upload
+  rc=1 with errors=22, identical to baseline (the
+  pre-existing record_stage fixture errors);
+  text_scan_negative_tests and
+  v27_negative_tests rc=1 at baseline and after
+  (v27's composition change is the CE-B16-S1
+  line above); the plain-python3 rc=1 lines
+  (batch6, fix3_face, asset_mix, preflight,
+  window_gates) are the baseline's interpreter
+  artifacts — every py313 line is rc=0.
 - CE-B16-NONE: everything else — any other mover
   is a defect until adjudicated here.
 
@@ -1222,13 +1319,132 @@ Class S 821effb; Classes A+T (assembly binding)
   already used) with an XMP tiff:Orientation
   fallback.
 
+### Post-suite fixes and adjudications (after run S.5)
+
+**PM-B16-6 (run deaths).** Run19 died at 28 PASS
+lines when the runtime service restarted; the
+first E9 flash attempt and the first two E10
+final_gates E2E attempts died the same way, and
+one batch16 re-run was starved into its timeout
+by three concurrent CPU-heavy jobs. Standing
+mitigation, applied throughout: suites and E2Es
+run ONE at a time, unbuffered, under setsid, with
+liveness judged by process + log growth, never
+by launch receipt. Run19b (S.5) is the committed
+tree's green run.
+
+**The ink definition (Class G, three measured
+steps).** (1) Two-sided against the FRAME median:
+Batch 7's D2 replica (light paper, 40% of frame,
+on a near-black surround) derived one page-sized
+"line" — the surround was the median, so the
+whole paper read as ink. (2) Two-sided against a
+LOCAL background (24× box blur): inside dense
+text the glyphs drag the blur — measured inter-
+row paper coverage 0.78–0.93 — and all rows
+merged into one page-sized line again. (3) As
+shipped: two-sided against the median OF THE
+PAGE REGION — check_render crops to the doc
+bbox before masking; slicing crops to the page's
+columns and the band's rows. D2 PASSes; both
+polarities derive lines (G4/G4c/G5z). The lesson
+is recorded in lessons-pending-batch16.json.
+
+**Batch 7 D1 (adjudicated deviation, not a
+failure of substance).** test_d1_no_analytic_
+reconstruction greps check_render for
+band_rect_at / band_zoom_rect and asserts the
+Section D block contains no "zoom". Batch 16's
+Section D reads the camera record ONLY to map
+the record's own spoken-line rects (intent data)
+through the renderer's zoom formula; the BAND is
+still measured by the oracle (measure_band) —
+the phantom-rect defect D1 was written against
+(band geometry reconstructed from the camera
+instead of measured) does not recur. The
+re-check synthesis postdates D1 and overturns
+the PM-B15-11 touched-set semantics D1 encodes;
+the deviation is recorded here and in §7
+(R-B16-G2) rather than contorting the design to
+satisfy the grep. The landing helper formerly
+named _band_rect_at was renamed _rect_at_state
+(it maps record rects at a camera state; it is
+not in Section D).
+
+**§H scoping (render_pipeline_negative_tests).**
+The C9 fix first removed the join-only exemption
+from the §H binding block wholesale; the
+negative suite's join cases then refused
+wholesale too. Scoped as shipped: the bindings
+run whenever a record is supplied in binding
+shape (any of shotlist_sha256 / data_sha256
+present) and a record is demanded whenever the
+invocation can produce a deliverable (full
+render, or a join carrying an audio master). A
+record-less join-only invocation without an
+audio master stays mechanics; a join whose
+record carries NO binding keys is carrying the
+determinism spot-check's probes record, whose
+integrity the spot-check path judges itself.
+The A5 hole (binding-shaped record, wrong data
+binding, join proceeds) stays closed; the
+negative suite is green again.
+
+**youtube_upload CLI order.** The Class U
+caption block first ran after verify_channel
+(one read-only API call). It now runs before any
+network call at all — the refusal is free and
+the E.3 run shows no channel line before the
+FAIL.
+
+**Acceptance-sweep timing note.** The A.1 sweep
+ran against the worktree while the ink fix (§5
+addendum, step 3) landed mid-sweep; every suite
+that reads the touched code was re-run on the
+final tree (A.2) and those are the verdicts of
+record.
+
 ## 6. Verification runs
 
-See §0 (the matrix is the run record; it is
-updated as runs complete, including the
-acceptance sweep, the corpus grids, the
-fresh-copy run, the end-to-end CLI runs and the
-E9/E10 flash re-runs).
+See §0 for the run matrix. The headline results:
+
+- **Batch 16 suite: 180 PASS, ALL PASS** on the
+  committed tree (S.5: 179 at c8bb2d8; S.6: 180
+  in a fresh copy at a different path, including
+  B16-S5f).
+- **Corpus grid: ZERO diffs** PRE vs POST over
+  E1, E3–E10, LAB (C.3), after the one diff C.2
+  found was fixed by class (era trigger counts a
+  `final_gates` key only as a structured dict).
+- **Acceptance sweep: every mover adjudicated**
+  (§3 addenda); the two unregistered movers were
+  closed by scoping this round's fixes, not by
+  editing the old suites.
+- **E9/E10 flash verdicts (CE-B16-F1 — reported,
+  not adjudicated):** under Batch 14's checker
+  both masters PASSed (16 and 20 flashes). Under
+  the Batch 16 checker: **E10 FAILs** — 130
+  flashes counted, with one non-exempt cluster
+  (4 flashes within 0.467 s at ≈52.5–53.0 s,
+  edges 52.5 / 52.833 / 52.9 / 52.967). **E9
+  FAILs too** — 62 flashes counted (Batch 14:
+  16, PASS), with a non-exempt cluster of 4
+  within 0.233 s at ≈69.4–69.7 s (edges 69.433 /
+  69.5 / 69.567 / 69.667 — three consecutive
+  67 ms gaps, a ~7-frame rapid sequence). Both
+  episodes are shipped and grandfathered;
+  nothing re-opens. The verdict change is the
+  per-pixel accounting seeing events the
+  tile-mean decode averaged away — the same
+  mechanism as the dither fixtures, on real
+  masters.
+- **Operational cost, recorded:** the flash leg
+  on a 562 s master took 967 s on this VM
+  (final_gates timing line, E.1) — the 960×540
+  pinned decode is roughly an order of magnitude
+  slower than the old 160×90 sampling. That is
+  the honest price of the safety gate's
+  resolution; noted for production planning.
 
 ## 7. Residuals
 
@@ -1249,3 +1465,19 @@ E9/E10 flash re-runs).
   wording (§5, Class G). Recorded for the owner's
   ratification at merge; the synthesis direction
   governs until then.
+- R-B16-G2: Batch 7's D1 grep assertions
+  (no "zoom" in Section D) stand unmet by design
+  (§5 addendum): Section D maps the record's own
+  spoken-line rects through the camera record
+  while the band itself is oracle-measured. For
+  the owner's ratification at merge alongside
+  R-B16-G1.
+- R-B16-F1: the E9/E10 masters' flash FAILs
+  under the new checker (§6) are shipped-episode
+  verdicts; per the standing rule they do not
+  re-open E9/E10. If a future episode's master
+  produces the same cluster shape, the E10
+  cluster at ≈52.9 s (two edges 67 ms apart) and
+  the E9 cluster at ≈69.5 s (three consecutive
+  67 ms gaps) are the references for judging
+  whether it is a real strobe or a cut artefact.
