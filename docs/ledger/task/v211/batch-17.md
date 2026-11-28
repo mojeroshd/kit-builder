@@ -879,6 +879,46 @@ result if it lands after Segment C opens.]
   "e15/render") keep their slashes — the charset binds
   creation only; canonicalisation still unifies them
   at read.
+  (11) batch16 section_u migrates to the B17-3 publish
+  shape: its alignment fixture (the self-declared
+  {narration, word_times} JSON — the U-2 forgery
+  shape) is re-minted as a REAL narration-alignment/1
+  artifact by the real tool, bound in the fixture
+  state's voice checks and chained to a text_lock
+  narration artifact; its video becomes a real file
+  (verify_caption_binding probes its duration for
+  validate_srt's duration bound — the pre-fix call
+  never passed one); its set-visibility namespace
+  gains --alignment (caption verification at
+  set-visibility is unconditional once captions are
+  bound, and --upload-record is always required).
+  The section's verify_state_record seam stands (the
+  seal layer is episode_state's own tested surface);
+  the caption binding, the sealed-alignment load and
+  the set-visibility ordering run for real.
+  (12) B17-4 removes the av_parity and loudness spec
+  groups and reduces flash to its decode key (the
+  verdict values become code constants in
+  final_gates / flash_check, at the shipped values).
+  Suite fixtures that read or mutate those groups
+  migrate to assert the CODE constants and to mutate
+  surviving keys: batch13's shipped-value assertions
+  (loudness band, true peak, av_parity bound — the
+  settled values, now read from final_gates'
+  constants) and its loudness/av_parity mutation
+  plants (re-pointed at surviving spec keys where
+  the plant's subject is load refusal; the
+  value-changed-spec subject is unaffected);
+  batch17_a's spec-mutation fixture (loudness key →
+  a surviving key; its subject is the in-force hash
+  compare, not the group); batch17_b's parity read
+  (spec av_parity → the final_gates constant; its
+  flash fixture already passes the spec's flash
+  group, which keeps its decode key); batch15's
+  loudness NaN plant (re-pointed at a surviving
+  group). Each migrated assertion keeps its subject;
+  only the value's ADDRESS moves, from the spec
+  document to the code constant the design pins.
 - B17-7 interpretations recorded: (a) the chunk contract's audio
   leg is final_gates' media leg — chunk files are video-only by
   construction (audio enters at assembly from the master), so the
@@ -955,25 +995,101 @@ result if it lands after Segment C opens.]
   bitrate ceiling (spec media.video_bitrate_ceiling_kbps =
   16000, 2x the pinned average — Hark's 46.8 Mbps shape refuses;
   R-B16-Q6 discharged for external encodes without HRD).
+  POST-COMMIT FIX (2026-11-28, caught by B17C-7.10c): the
+  media probe requested side_data_list inside the stream=
+  field list — ffprobe answers that form with EMPTY
+  side-data objects ([{}]), so the rotation leg read no
+  rotation and could never fire (the fixture's rotated
+  file failed only on an unrelated parity entry). The
+  probe now requests the stream_side_data section
+  explicitly; a real display matrix refuses by name and
+  the fixture passes. Same class as Segment B's preflight
+  wiring defect: a leg that exists but is fed nothing.
 
 ### B17-8 Roll-up + runner
-- [ ] Populations keyed by (task, build); contradiction detection
+- [x] Populations keyed by (task, build); contradiction detection
       keyed on EVIDENCE (episode key; artifact hashes under two ids).
-- [ ] Closed task manifest per run: an undeclared task id refuses.
-- [ ] Escape walk clears _last_pass on FAIL; ADJUDICATED /
+- [x] Closed task manifest per run: an undeclared task id refuses.
+- [x] Escape walk clears _last_pass on FAIL; ADJUDICATED /
       NOT_APPLICABLE predecessors named with evidence; R-3 dead metric
       made reachable or removed (disposition recorded here).
-- [ ] --attempt flag DELETED; attempts assigned by atomic O_EXCL
+- [x] --attempt flag DELETED; attempts assigned by atomic O_EXCL
       claim; quota try/finally + stale-reservation reconciliation at
       next start; sibling discovery by rglob.
-- [ ] task_id charset at creation: ^[a-z0-9][a-z0-9._-]{0,63}$ (TR39
+- [x] task_id charset at creation: ^[a-z0-9][a-z0-9._-]{0,63}$ (TR39
       table and homoglyph list deleted).
-- [ ] validate() uniform strictness: bools rejected in every numeric
+- [x] validate() uniform strictness: bools rejected in every numeric
       field; non-finite rejected everywhere; negative durations/counts
       rejected.
-- [ ] Fixtures: R-1 (3 variants), R-2 escape walk, Sol-5/Gemini rename,
+- [x] Fixtures: R-1 (3 variants), R-2 escape walk, Sol-5/Gemini rename,
       R-4 runner shapes, R-5 confusable/type shapes.
 - Exit: all shapes refuse or attribute correctly.
+  BUILD RESULTS (2026-11-28): suite section B17C-8 in
+  scripts/test_v211_batch17_c.py (21 checks; sections 7+8 run
+  50/50 in runtime/b17c/c78b.log + the 7.11 race re-verified
+  standalone after its parser fix). Landed: collect_records
+  (ONE recursive collector shared by roll-up and runner,
+  R-4(A)); the run manifest (run-manifest.json, self-sealed;
+  declare_task_in_manifest at dispatch; the roll-up refuses
+  undeclared task ids in a manifested directory — legacy
+  unmanifested directories stay readable); populations keyed
+  (task, build_id) with lineage union over ACCUMULATED
+  component build sets (the bridge case refuses the second
+  union and reports it, R-1(C)); the artifact-hash backstop
+  no longer unions — shared attempt-1 hashes across unmerged
+  populations are reported as lineage_suspects, never charged
+  (R-2(B)); the escape walk runs over DECLARED groups in
+  (attempt, started_at) order, clears the chargeable pass on
+  FAIL/ERROR and on ADJUDICATED/NOT_APPLICABLE, and a defect
+  with no chargeable pass but an adjudicated predecessor is
+  an UNATTRIBUTED escape naming it (R-3's metric reachable
+  via the adjudicated path, kept). Q3 scope refinement
+  (recorded here, Hark R): the derived 'defect' cause is
+  authoritative only after a VERDICT failure (FAIL/ERROR);
+  after BLOCKED/INCOMPLETE the declared causes
+  (superseded/timeout/environment/…) stay declarable — the
+  runner mirrors the same DERIVED_PREV set. Hark's
+  "superseded/timeout can't be declared after the failure
+  they describe" is therefore HELD BY DESIGN for verdict
+  failures (the Batch 16 شورا Q3 hybrid: the derived label
+  is what makes the escape metric honest; it lives in
+  detail/phases, not as a ban on the words) and CLOSED for
+  non-verdict predecessors by the scope refinement.
+  canonical_task_id rewritten: NFKC → backslash→"/" →
+  casefold → homoglyph map keyed on CASEFOLDED forms
+  (Cyrillic + Greek ο/ρ/χ) → Cf/Mn strip → blank fillers
+  (U+115F/U+1160/U+2800/U+3164) DELETED (folding them to
+  spaces still split "ta\u3164sk" into "ta sk" — caught
+  by B17C-8.2) → path clean; idempotent on the read path
+  (15 spellings verified convergent + idempotent).
+  validate() type-strict (schema_version/attempt
+  `type() is int`; wall_s and join uninstrumented_s finite
+  non-negative numbers, never str/bool). INCOMPLETE +
+  record_complete is terminal; INCOMPLETE without it is
+  an unfinished population (rc 3) — one timeout no longer
+  poisons the roll-up for good. Runner: --attempt deleted
+  (argparse refuses); attempt derived from the sibling
+  set and claimed by O_EXCL claim files carrying
+  {run_id, reap_after} (live claim → re-derive and retry;
+  stale claim → takeover); the REAPER at startup closes
+  stale INCOMPLETE records (ERROR + record_complete,
+  reap-naming detail) and releases their pending
+  reservations; the step loop releases its reservation
+  in a finally; an artifact deleted mid-run is the
+  BLOCKED path (superseded detail; B17-10 asserts the
+  outcome name). record_self_hash raises on NaN leaves.
+  TWO defects the fixtures caught in this build's own
+  code, fixed in-group: the report's lineage_groups was
+  keyed by population TUPLES and crashed the --out write
+  (TypeError, rc 1) on any multi-population lineage —
+  now a list of {root_task, build_id, tasks}; and the
+  U+3164 fold above. B17-7 addendum caught by B17C-7.10c
+  after this section's run: final_gates' media probe
+  listed side_data_list among the stream= fields, which
+  makes ffprobe emit EMPTY side-data objects ([{}]) —
+  the rotation leg could never fire; the probe now
+  carries the stream_side_data section explicitly and
+  the fixture passes (recorded under B17-7).
 
 ### B17-3 Publish path
 - [ ] verify_state_record uses the shared deliverable-hash resolver

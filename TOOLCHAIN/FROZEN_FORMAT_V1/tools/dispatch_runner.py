@@ -74,19 +74,37 @@ import hashlib
 import json
 import math
 import os
+import re
 import signal
 import subprocess
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check_runner
 import quota_guard
 from render_chunks import record_self_hash, sha256_file
-from run_rollup import (FAILURE_OUTCOMES, RERUN_CAUSES,
-                        canonical_task_id)
+from run_rollup import (RERUN_CAUSES, canonical_task_id,
+                        collect_records,
+                        declare_task_in_manifest)
+
+# v2.11 Batch 17 (B17-8): the rerun cause is DERIVED
+# ("defect") only after a VERDICT failure — an
+# attempt that judged the artifact and failed it.
+# BLOCKED (quota) and INCOMPLETE (timeout / kill)
+# never judged it, so a rerun after one declares
+# its cause. Mirrors run_rollup's DERIVED_PREV.
+DERIVED_PREV = ("FAIL", "ERROR")
+
+# Task ids are CREATED here, so creation is where
+# the charset is enforced (B17-8): a canonical id
+# outside ^[a-z0-9][a-z0-9._-]{0,63}$ is refused —
+# the homoglyph/confusable machinery exists only
+# on the roll-up's READ path, for legacy records.
+TASK_ID_CHARSET = re.compile(
+    r"^[a-z0-9][a-z0-9._-]{0,63}$")
 
 EXIT_BLOCKED = 2
 BLOCKED = "BLOCKED"  # render_chunks.OUTCOME_VOCABULARY
@@ -203,11 +221,13 @@ def main() -> int:
                     help="ask the quota guard for the "
                     "Actions pool by name (boxes stay the "
                     "default route)")
-    ap.add_argument("--attempt", type=int, default=None,
-                    help="default: derived — 1 when no prior "
-                         "record for the task exists beside "
-                         "the record path, else max + 1 "
-                         "(v2.11 Batch 15, H21)")
+    # v2.11 Batch 17 (B17-8): --attempt is DELETED.
+    # The attempt is always derived from the sibling
+    # records (H21) and claimed atomically (O_EXCL
+    # claim file) — a caller-chosen attempt number
+    # let `--attempt 3` land over an existing
+    # attempt 1 and mint a population with a hole
+    # (R-4(B)).
     ap.add_argument("--rerun-cause",
                     help="required when --attempt > 1; one "
                     "of the W4 vocabulary: "
@@ -230,27 +250,29 @@ def main() -> int:
     steps, refusal = load_steps(args.steps)
     if refusal is not None:
         return _refuse(refusal)
-    if args.attempt is not None and args.attempt < 1:
-        return _refuse("--attempt must be >= 1")
     if args.rerun_cause is not None \
             and args.rerun_cause not in RERUN_CAUSES:
         return _refuse("--rerun-cause "
                        f"{args.rerun_cause!r} not in the "
                        "W4 vocabulary ("
                        + "/".join(RERUN_CAUSES) + ")")
-    # Task identity (Batch 15, D; Batch 16, Class R):
-    # the id is stored CANONICAL — the one normalisation
-    # (run_rollup.canonical_task_id) applied at write
-    # time here and at read time in the roll-up, so
-    # case/whitespace/Unicode/path spellings of one
-    # task are one task everywhere. An id that
-    # canonicalises to nothing is refused.
+    # Task identity (Batch 15, D; Batch 16, Class R;
+    # Batch 17, B17-8): the id is stored CANONICAL,
+    # and creation enforces the charset — an id that
+    # canonicalises to nothing, or to anything
+    # outside ^[a-z0-9][a-z0-9._-]{0,63}$, is refused
+    # here, at the one place ids are born. (The
+    # default id "<stem>:<artifact>" contains ":" and
+    # uppercase, so it refuses too: pass --task-id.)
     task_id = canonical_task_id(
         args.task_id
         or f"{Path(args.steps).stem}:{Path(args.artifact).name}")
-    if not task_id:
-        return _refuse("--task-id must be non-empty "
-                       "after canonicalisation")
+    if not TASK_ID_CHARSET.match(task_id or ""):
+        return _refuse(
+            f"task id {task_id!r} is outside the "
+            "creation charset ^[a-z0-9][a-z0-9._-]"
+            "{0,63}$ — pass --task-id in that charset "
+            "(v2.11 Batch 17, B17-8)")
     if any(s.get("estimate_minutes") is not None
            for s in steps) and not args.quota_store:
         return _refuse(
@@ -280,21 +302,81 @@ def main() -> int:
     # vocabulary; a declared "defect" there is the
     # escaped-defect declaration itself and is accepted
     # as such (the roll-up counts it, by name).
-    siblings = []
-    all_records = []
+    # v2.11 Batch 17 (B17-8, R-4(A)): the sibling scan
+    # is the roll-up's own collector — RECURSIVE, one
+    # discovery rule for writer and reader (the
+    # runner's non-recursive glob used to miss nested
+    # records the roll-up counted, and derive attempts
+    # against a smaller population than the one being
+    # judged).
     rec_dir = Path(args.record).expanduser().parent
-    if rec_dir.is_dir():
-        for f in sorted(rec_dir.glob("*.json")):
-            try:
-                other = json.loads(f.read_text())
-            except (OSError, ValueError):
-                continue
-            if isinstance(other, dict) \
-                    and other.get("schema") == "tal-run-record":
-                all_records.append(other)
+    _collected, _rejected = collect_records([rec_dir]) \
+        if rec_dir.is_dir() else ([], [])
+    all_records = [rec for _, rec in _collected]
+    siblings = [rec for rec in all_records
                 if canonical_task_id(
-                        other.get("task_id", "")) == task_id:
-                    siblings.append(other)
+                    rec.get("task_id", "")) == task_id]
+    # Stale-reservation reconciliation (B17-8, R-4):
+    # a started record whose reap_after has passed
+    # belongs to a runner that died mid-loop. Reap it
+    # HERE, at the next start: release the reservation
+    # it names (when this run has the store), rewrite
+    # it as a finished ERROR (record_complete) naming
+    # the reap — the population stops being poisoned
+    # and the quota stops leaking.
+    _now = datetime.now(timezone.utc)
+    for _f, _rec in _collected:
+        if _rec.get("outcome") != "INCOMPLETE" \
+                or _rec.get("record_complete"):
+            continue
+        _reap_raw = _rec.get("reap_after")
+        if not _reap_raw:
+            continue
+        try:
+            _reap_at = datetime.fromisoformat(
+                str(_reap_raw).replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if _now <= _reap_at:
+            continue
+        _pend = _rec.get("pending_reservation")
+        if store is not None \
+                and isinstance(_pend, dict) \
+                and _pend.get("pool") \
+                and _pend.get("estimate_minutes") \
+                is not None:
+            store.release(_pend["pool"],
+                          _pend["estimate_minutes"])
+        _rec = dict(_rec)
+        _rec["outcome"] = "ERROR"
+        _rec["record_complete"] = True
+        _rec["finished_at"] = _stamp(_now)
+        try:
+            _rec["wall_s"] = round(
+                (_now - datetime.fromisoformat(
+                    str(_rec["started_at"]).replace(
+                        "Z", "+00:00"))).total_seconds(),
+                3)
+        except (ValueError, KeyError):
+            pass
+        _rec["detail"] = (
+            str(_rec.get("detail") or "")
+            + " [reaped at the next dispatch start: "
+              "the runner that wrote this started "
+              "record never finished; its pending "
+              "reservation was released and the record "
+              "closed as ERROR (v2.11 Batch 17, "
+              "B17-8)]")
+        _rec["record_sha256"] = record_self_hash(_rec)
+        Path(_f).write_bytes(_canonical(_rec))
+        # the reaped record is this run's derivation
+        # evidence too — refresh the in-memory copies.
+        all_records = [_rec if r.get("run_id")
+                       == _rec.get("run_id") else r
+                       for r in all_records]
+        siblings = [rec for rec in all_records
+                    if canonical_task_id(
+                        rec.get("task_id", "")) == task_id]
     max_attempt = max((int(s.get("attempt") or 0)
                        for s in siblings), default=0)
     latest = max(siblings,
@@ -346,7 +428,7 @@ def main() -> int:
         """("ok", cause, derived) or ("refuse", msg)."""
         declared = args.rerun_cause
         if latest is not None \
-                and latest.get("outcome") in FAILURE_OUTCOMES:
+                and latest.get("outcome") in DERIVED_PREV:
             if declared is None:
                 return ("ok", "defect", True)
             if declared == "defect":
@@ -355,11 +437,11 @@ def main() -> int:
                     "the previous attempt "
                     f"{latest.get('attempt')} finished "
                     f"{latest.get('outcome')} — after a "
-                    "failure the rerun cause is the "
-                    "derived 'defect'; the declared "
+                    "verdict failure the rerun cause is "
+                    "the derived 'defect'; the declared "
                     f"{declared!r} contradicts the "
                     "verdict it follows (Q3 hybrid, "
-                    "v2.11 Batch 16)")
+                    "v2.11 Batch 16; B17-8 scope)")
         if declared is None:
             return ("refuse",
                     "prior records for this task exist "
@@ -371,40 +453,18 @@ def main() -> int:
                     "Batch 16, Class R)")
         return ("ok", declared, False)
 
+    # The attempt is ALWAYS derived (B17-8: the
+    # --attempt flag is deleted) and then CLAIMED
+    # atomically below, once the run_id exists.
     cause_derived = False
-    if args.attempt is None:
-        if not siblings:
-            attempt, cause = 1, None
-        else:
-            attempt = max_attempt + 1
-            _c = _cause_for_rerun()
-            if _c[0] == "refuse":
-                return _refuse(_c[1])
-            _, cause, cause_derived = _c
+    if not siblings:
+        attempt, cause = 1, None
     else:
-        attempt = args.attempt
-        if siblings and attempt <= max_attempt:
-            return _refuse(
-                f"--attempt {attempt} but prior records "
-                f"for this task already reach attempt "
-                f"{max_attempt} — a duplicate attempt "
-                "number is a contradiction, not a rerun "
-                "(v2.11 Batch 15, H21)")
-        if attempt > 1:
-            if siblings:
-                _c = _cause_for_rerun()
-                if _c[0] == "refuse":
-                    return _refuse(_c[1])
-                _, cause, cause_derived = _c
-            elif args.rerun_cause is None:
-                return _refuse(
-                    "attempt > 1 requires --rerun-cause "
-                    "from the W4 vocabulary ("
-                    + "/".join(RERUN_CAUSES) + ")")
-            else:
-                cause = args.rerun_cause
-        else:
-            cause = None
+        attempt = max_attempt + 1
+        _c = _cause_for_rerun()
+        if _c[0] == "refuse":
+            return _refuse(_c[1])
+        _, cause, cause_derived = _c
     # Build identity (Batch 16, Class R): the tree
     # hash of the toolchain that produced the record,
     # written into EVERY record — the roll-up never
@@ -424,13 +484,97 @@ def main() -> int:
         build_id = "file:" + sha256_file(
             Path(__file__).resolve())
     started = datetime.now(timezone.utc)
+    # The attempt CLAIM (B17-8): the derived attempt
+    # is claimed atomically — an O_EXCL claim file per
+    # (task, attempt) in the record directory. Two
+    # racing runners deriving the same attempt collide
+    # on the claim; the loser re-derives against the
+    # winner's started record (or refuses when its
+    # reap_after has not passed and no new derivation
+    # is possible). A claim whose reap_after passed
+    # belongs to a dead runner and is taken over.
+    reap_after = started + timedelta(
+        seconds=sum(int(s["timeout_s"]) for s in steps)
+        + 60)
+    rec_path = Path(args.record).expanduser()
+    rec_path.parent.mkdir(parents=True, exist_ok=True)
+    run_id = hashlib.sha256(_canonical({
+        "task_id": task_id,
+        "artifact_sha256": bound,
+        "started_at": _stamp(started)})).hexdigest()
+    claim_path = None
+    for _try in range(5):
+        claim_path = rec_dir / (
+            f".claim-{task_id}-{attempt}.claim")
+        try:
+            _fd = os.open(
+                claim_path,
+                os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        except FileExistsError:
+            _stale = False
+            try:
+                _cdoc = json.loads(
+                    claim_path.read_text())
+                _stale = datetime.now(timezone.utc) \
+                    > datetime.fromisoformat(
+                        str(_cdoc["reap_after"]).replace(
+                            "Z", "+00:00"))
+            except Exception:
+                _stale = False
+            if _stale:
+                claim_path.unlink(missing_ok=True)
+                continue
+            # live claim: re-derive against the
+            # freshest sibling set and try the next
+            # attempt number.
+            _collected, _ = collect_records([rec_dir])
+            siblings = [
+                rec for _, rec in _collected
+                if canonical_task_id(
+                    rec.get("task_id", "")) == task_id]
+            max_attempt = max(
+                (int(s.get("attempt") or 0)
+                 for s in siblings), default=0)
+            latest = max(
+                siblings,
+                key=lambda s: int(s.get("attempt") or 0),
+                default=None)
+            if not siblings:
+                attempt = max(attempt + 1, 2)
+                if args.rerun_cause is None:
+                    return _refuse(
+                        "a concurrent dispatch holds "
+                        f"the claim for {task_id} "
+                        f"attempt {attempt - 1} and no "
+                        "records exist yet — a rerun "
+                        "must declare --rerun-cause "
+                        "(B17-8 claim collision)")
+                cause = args.rerun_cause
+                cause_derived = False
+            else:
+                attempt = max_attempt + 1
+                _c = _cause_for_rerun()
+                if _c[0] == "refuse":
+                    return _refuse(_c[1])
+                _, cause, cause_derived = _c
+            continue
+        with os.fdopen(_fd, "w") as _fh:
+            _fh.write(json.dumps(
+                {"run_id": run_id,
+                 "reap_after": _stamp(reap_after)}))
+        break
+    else:
+        return _refuse(
+            f"could not claim an attempt for task "
+            f"{task_id} after 5 tries — concurrent "
+            f"dispatches are contending for it (B17-8)")
     # H20: the started record — written BEFORE the step
     # loop, with the run's final run_id, outcome
     # INCOMPLETE; the outcome write at the end replaces
     # it. A runner killed mid-loop leaves this record,
-    # and the roll-up counts the task.
-    rec_path = Path(args.record).expanduser()
-    rec_path.parent.mkdir(parents=True, exist_ok=True)
+    # and the roll-up counts the task. B17-8: it also
+    # carries reap_after + pending_reservation, so the
+    # next start can reap it and release its quota.
     started_record = {
         "schema": "tal-run-record",
         "schema_version": 1,
@@ -449,6 +593,8 @@ def main() -> int:
         "finished_at": _stamp(started),
         "wall_s": 0,
         "outcome": check_runner.INCOMPLETE,
+        "reap_after": _stamp(reap_after),
+        "pending_reservation": None,
         "detail": "started — the outcome has not been "
                   "recorded yet (a kill mid-loop leaves "
                   "this record; v2.11 Batch 15, H20)",
@@ -456,97 +602,137 @@ def main() -> int:
         "host": {"route": "local", "box": None,
                  "workflow_run": None},
     }
-    started_record["run_id"] = hashlib.sha256(_canonical({
-        "task_id": task_id,
-        "artifact_sha256": bound,
-        "started_at": started_record["started_at"]})
-    ).hexdigest()
+    started_record["run_id"] = run_id
     started_record["record_sha256"] = \
         record_self_hash(started_record)
     rec_path.write_bytes(_canonical(started_record))
+    # Closed task manifest (B17-8): declare this task
+    # in the record directory's manifest — the
+    # roll-up refuses undeclared task ids.
+    _problem = declare_task_in_manifest(rec_dir,
+                                        task_id)
+    if _problem is not None:
+        rec_path.unlink(missing_ok=True)
+        claim_path.unlink(missing_ok=True)
+        return _refuse(_problem)
     phases = []
     job_outcome = check_runner.PASS
     exit_code = 0
     route_used = "local"
     detail = ""
-    for step in steps:
-        name = step["name"]
-        est = step.get("estimate_minutes")
-        phase = {"name": name, "ran": False,
-                 "discarded": False, "pool": None,
-                 "timeout_s": step["timeout_s"],
-                 "estimate_minutes": est}
-        pool = None
-        if est is not None:
-            pool = store.decide_route(
-                est, allow_actions=args.allow_actions)
-            if pool is None or not store.reserve(pool, est):
-                phase["outcome"] = BLOCKED
+    # Quota safety (B17-8, R-4(C)): the live
+    # reservation is tracked outside the loop; the
+    # try/finally around the loop releases it on ANY
+    # exit path the per-step handling did not reach
+    # (a step that deletes the artifact used to crash
+    # the hash check after reserve and leak the
+    # reservation for good). The started record's
+    # pending_reservation mirrors it on disk, so a
+    # killed runner's reservation is reapable.
+    _reserved = [None]
+
+    def _set_pending(value):
+        started_record["pending_reservation"] = value
+        started_record["record_sha256"] = \
+            record_self_hash(started_record)
+        rec_path.write_bytes(_canonical(started_record))
+
+    try:
+        for step in steps:
+            name = step["name"]
+            est = step.get("estimate_minutes")
+            phase = {"name": name, "ran": False,
+                     "discarded": False, "pool": None,
+                     "timeout_s": step["timeout_s"],
+                     "estimate_minutes": est}
+            pool = None
+            if est is not None:
+                pool = store.decide_route(
+                    est, allow_actions=args.allow_actions)
+                if pool is None or not store.reserve(pool, est):
+                    phase["outcome"] = BLOCKED
+                    phase["detail"] = (
+                        f"no pool can carry the {est}-minute "
+                        f"estimate (boxes are the default route; "
+                        f"Actions "
+                        f"{'requested' if args.allow_actions else 'not requested'}"
+                        f") — the dispatch is refused by the "
+                        f"quota guard and the step does not run")
+                    phases.append(phase)
+                    job_outcome = BLOCKED
+                    exit_code = EXIT_BLOCKED
+                    detail = phase["detail"]
+                    break
+                phase["pool"] = pool
+                route_used = pool
+                _reserved[0] = (pool, est)
+                _set_pending({"pool": pool,
+                              "estimate_minutes": est})
+            phase["started_at"] = _stamp(
+                datetime.now(timezone.utc))
+            rc, timed_out, wall = run_step(step["command"],
+                                           step["timeout_s"])
+            phase["finished_at"] = _stamp(
+                datetime.now(timezone.utc))
+            phase["wall_s"] = wall
+            phase["ran"] = True
+            phase["exit"] = rc
+            # The pre-commit hash check: the step's result is
+            # committed only if the artifact is still the
+            # artifact the job was bound to. A step that
+            # DELETES its artifact is the superseded case
+            # (B17-8, R-4(C)): the missing file used to
+            # raise here — after the quota reserve, before
+            # its release — and leak the reservation.
+            try:
+                superseded = sha256_file(artifact) != bound
+            except OSError:
+                superseded = True
+            if pool is not None:
+                if timed_out or superseded or rc != 0:
+                    store.release(pool, est)
+                else:
+                    store.commit(pool, est,
+                                 max(1, math.ceil(wall / 60)))
+                _reserved[0] = None
+                _set_pending(None)
+            if timed_out:
+                phase["outcome"] = check_runner.INCOMPLETE
                 phase["detail"] = (
-                    f"no pool can carry the {est}-minute "
-                    f"estimate (boxes are the default route; "
-                    f"Actions "
-                    f"{'requested' if args.allow_actions else 'not requested'}"
-                    f") — the dispatch is refused by the "
-                    f"quota guard and the step does not run")
+                    f"step overran its {step['timeout_s']}s "
+                    f"timeout and was killed with its whole "
+                    f"process group; no result is committed")
+                phases.append(phase)
+                job_outcome = check_runner.INCOMPLETE
+                exit_code = check_runner.EXIT_INCOMPLETE
+                detail = phase["detail"]
+                break
+            phase["outcome"] = check_runner.PASS if rc == 0 \
+                else check_runner.FAIL
+            if superseded:
+                phase["discarded"] = True
+                phase["detail"] = (
+                    "the artifact's SHA-256 moved during this "
+                    "step — the artifact was superseded "
+                    "mid-run; this result is DISCARDED, never "
+                    "committed (pre-commit hash check), and "
+                    "later steps do not run")
                 phases.append(phase)
                 job_outcome = BLOCKED
                 exit_code = EXIT_BLOCKED
                 detail = phase["detail"]
                 break
-            phase["pool"] = pool
-            route_used = pool
-        phase["started_at"] = _stamp(
-            datetime.now(timezone.utc))
-        rc, timed_out, wall = run_step(step["command"],
-                                       step["timeout_s"])
-        phase["finished_at"] = _stamp(
-            datetime.now(timezone.utc))
-        phase["wall_s"] = wall
-        phase["ran"] = True
-        phase["exit"] = rc
-        # The pre-commit hash check: the step's result is
-        # committed only if the artifact is still the
-        # artifact the job was bound to.
-        superseded = sha256_file(artifact) != bound
-        if pool is not None:
-            if timed_out or superseded or rc != 0:
-                store.release(pool, est)
-            else:
-                store.commit(pool, est,
-                             max(1, math.ceil(wall / 60)))
-        if timed_out:
-            phase["outcome"] = check_runner.INCOMPLETE
-            phase["detail"] = (
-                f"step overran its {step['timeout_s']}s "
-                f"timeout and was killed with its whole "
-                f"process group; no result is committed")
             phases.append(phase)
-            job_outcome = check_runner.INCOMPLETE
-            exit_code = check_runner.EXIT_INCOMPLETE
-            detail = phase["detail"]
-            break
-        phase["outcome"] = check_runner.PASS if rc == 0 \
-            else check_runner.FAIL
-        if superseded:
-            phase["discarded"] = True
-            phase["detail"] = (
-                "the artifact's SHA-256 moved during this "
-                "step — the artifact was superseded "
-                "mid-run; this result is DISCARDED, never "
-                "committed (pre-commit hash check), and "
-                "later steps do not run")
-            phases.append(phase)
-            job_outcome = BLOCKED
-            exit_code = EXIT_BLOCKED
-            detail = phase["detail"]
-            break
-        phases.append(phase)
-        if rc != 0:
-            job_outcome = check_runner.FAIL
-            exit_code = check_runner.EXIT_FAIL
-            detail = f"step {name} exited {rc}"
-            break
+            if rc != 0:
+                job_outcome = check_runner.FAIL
+                exit_code = check_runner.EXIT_FAIL
+                detail = f"step {name} exited {rc}"
+                break
+    finally:
+        if _reserved[0] is not None and store is not None:
+            store.release(_reserved[0][0],
+                          _reserved[0][1])
+            _reserved[0] = None
     finished = datetime.now(timezone.utc)
     record = {
         "schema": "tal-run-record",
@@ -569,15 +755,14 @@ def main() -> int:
         "outcome": job_outcome,
         "detail": detail,
         "phases": phases,
+        "record_complete": True,
         "host": {"route": route_used, "box": None,
                  "workflow_run": None},
     }
-    record["run_id"] = hashlib.sha256(_canonical({
-        "task_id": record["task_id"],
-        "artifact_sha256": bound,
-        "started_at": record["started_at"]})).hexdigest()
+    record["run_id"] = run_id
     record["record_sha256"] = record_self_hash(record)
     rec_path.write_bytes(_canonical(record))
+    claim_path.unlink(missing_ok=True)
     print(f"dispatch_runner: {job_outcome} — "
           f"{len(phases)} step(s) recorded at {rec_path}")
     return exit_code
