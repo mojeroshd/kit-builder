@@ -1510,7 +1510,8 @@ def _noise_master(td, name, seconds=20, seed=7):
     return _wav(td, name, s.astype("int16")), s
 
 
-def _av_file(td, name, audio_wav, seconds=20):
+def _av_file(td, name, audio_wav, seconds=20,
+             codec="aac"):
     dest = td / name
     if dest.exists():
         return dest
@@ -1519,7 +1520,7 @@ def _av_file(td, name, audio_wav, seconds=20):
              f"color=c=blue:s=320x240:r=30:d={seconds}",
              "-i", str(audio_wav), "-map", "0:v",
              "-map", "1:a", "-c:v", "libx264",
-             "-pix_fmt", "yuv420p", "-c:a", "aac",
+             "-pix_fmt", "yuv420p", "-c:a", codec,
              "-ar", "48000", "-ac", "1", str(dest)])
     assert r.returncode == 0, r.stderr[-500:]
     return dest
@@ -1624,8 +1625,21 @@ def section_t(td):
     # ---- T4 (C1): tiled sync windows.
     master_wav, master = _noise_master(td, "t-master"
                                        ".wav")
-    honest = _av_file(td, "t-sync-honest.mp4",
-                      master_wav)
+    # Batch 17 migration (coordinator acceptance,
+    # 2026-11-28): the honest control is LOSSLESS.
+    # The Batch 17 sync floors (peak 0.8 / envelope
+    # 0.85) are calibrated on real production audio —
+    # measured 44/44 windows PASS on real AAC-encoded
+    # narration — but AAC decorrelates WHITE NOISE to
+    # a ~0.64 correlation peak by codec physics, so a
+    # noise master through AAC fails the shape floors
+    # without any defect in the pair. The control's
+    # question is "no false fire on an honest pair";
+    # the lossy calibration is pinned where it
+    # belongs, in test_v211_batch17_b.py B17-B9-14
+    # (speech-like master through the AAC encode).
+    honest = _av_file(td, "t-sync-honest-pcm.mp4",
+                      master_wav, codec="pcm_s16le")
     ch, _ = _fg_checks(honest, 600, master=master_wav)
     expect("B16-T4c honest assembly PASSes "
            "sync_offset", ch.get("sync_offset") == "PASS",
@@ -1812,7 +1826,14 @@ def section_t(td):
            "(230 s replaced between the old "
            "windows) FAILs the tiled sync check",
            len(fails9) > 0, str(fails9[:2]))
-    big_honest = td / "t-big-honest.mp4"
+    # Batch 17 migration (same note as T4c): the
+    # honest 600 s control is LOSSLESS — a white-
+    # noise master through AAC decorrelates to
+    # ~0.64 peak by codec physics and trips the
+    # Batch 17 shape floors with no defect in the
+    # pair; the attack above stays AAC and FAILs
+    # on shape regardless of codec.
+    big_honest = td / "t-big-honest-pcm.mp4"
     if not big_honest.exists():
         r = run(["ffmpeg", "-y", "-v", "error",
                  "-f", "lavfi", "-i",
@@ -1821,7 +1842,7 @@ def section_t(td):
                  "-map", "0:v", "-map", "1:a",
                  "-c:v", "libx264", "-preset",
                  "ultrafast", "-pix_fmt", "yuv420p",
-                 "-c:a", "aac", "-ar", "48000",
+                 "-c:a", "pcm_s16le", "-ar", "48000",
                  "-ac", "1", str(big_honest)])
         assert r.returncode == 0, r.stderr[-500:]
     fails9c, _ = fg.sync_offset_check(
@@ -2563,17 +2584,32 @@ def section_g(td):
     forehead = det(100, 100, 400, 920, 0.60)
     out = fo.classify_detections([seed, forehead])
     faces = out["faces"]
+    # Batch 17 migration (B17-6a, coordinator
+    # acceptance 2026-11-28): the Batch 16 form
+    # asserted the outside detection is DROPPED
+    # (one face). Hark's G-1 proved the drop is a
+    # hole — the dropped detection's eyes were
+    # never judged and a plate over both passed.
+    # The Batch 17 rule: no absorption and no
+    # silent drop — the detection stands as its
+    # OWN judged face, and the seed's measured
+    # face is still not stretched (no union
+    # dilution: the 400 face below is intact).
     expect("B16-G1 a detection whose centre sits "
-           "outside the seed's expanded box cannot "
-           "stretch the measured face (no chaining, "
-           "no union dilution)",
-           len(faces) == 1
-           and faces[0]["y"] == 100
-           and faces[0]["h"] == 400,
+           "outside the seed's expanded box does "
+           "not stretch the measured face — it is "
+           "judged as its own face (Batch 17: no "
+           "silent drop)",
+           len(faces) == 2
+           and any(f["y"] == 100 and f["h"] == 400
+                   for f in faces)
+           and any(f["h"] == 920 for f in faces),
            str([(f["y"], f["h"]) for f in faces]))
-    if faces:
-        vis = {"x": faces[0]["x"], "y": faces[0]["y"],
-               "w": faces[0]["w"], "h": faces[0]["h"]}
+    seed_face = next(
+        (f for f in faces if f["h"] == 400), None)
+    if seed_face is not None:
+        vis = {"x": seed_face["x"], "y": seed_face["y"],
+               "w": seed_face["w"], "h": seed_face["h"]}
         cov = fo.union_coverage(vis, [(100, 420, 400, 80)])
         expect("B16-G1 the 20% plate reads 0.20 of "
                "the true box (not 0.1333 of a dilated "
@@ -2978,6 +3014,13 @@ def section_q(td):
             "The separation exemption",
             "a flash is exempt only when it stands",
             "non-exempt flashes within",
+            # Batch 17 (B17-5 rewrite): the same
+            # WCAG separation-exemption term in the
+            # rewritten docstring's timing paragraph
+            # — a guideline rule, not an exemption
+            # of any deliverable.
+            "TIMING IS EXACT: the separation "
+            "exemption",
         ),
         "episode_state.py": (
             "grandfathered entries are checked",

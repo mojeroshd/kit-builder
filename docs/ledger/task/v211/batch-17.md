@@ -410,58 +410,397 @@ Segment A ACCEPTED. Branch pushed at acceptance.
 
 ## Segment B — media measurement
 
+### Segment B build notes — pre-declared BEFORE the fixes (2026-11-28)
+- Folded-in verified additions (coordinator brief): B17-5 gains
+  the Opus-2 decode-range pinning (decode range pinned
+  EXPLICITLY in the decode command; Y′210↔235 tv-tagged
+  fixture + a decode-probe fixture), the executed 3 Hz
+  boundary strobe as a standing PASS fixture, and staggered-
+  quadrant cycles ×1 (PASS) / ×4 (FAIL). B17-9 gains the
+  Hark T-2 video-timeline leg, the T-3 presented-timeline
+  binding, the 38% substitution fixture and the 50–100 ms
+  audio-gap shape. B17-6 gains G-1 (claimed-but-not-extended
+  detection), G-3 (one orientation authority), G-4
+  (redetection skips the tiles pass), G-5 (union-eyes at two
+  scales) and the Hark G mediums (IoU-0.333 merge, ink
+  blind-spot = 6b, draw-on push-in, Section A first band,
+  literal fallbacks, malformed-cam crash, honest-band
+  false-FAILs) — each verified against the real code first.
+- Q3 "ONE tolerance" reading (pre-declared): the one-frame
+  tolerance governs PLACEMENT — the sync leg's per-window
+  lag bound becomes one frame at the episode fps (derived
+  from the final's own stream), and the bake places the
+  master's head at sample 0 of the PRESENTED-timeline
+  decode (exact, no tolerance consumed). The bake's
+  150 ms LENGTH tolerance (BAKE_TOLERANCE_SAMPLES) is a
+  different quantity — how much tail cut/pad an honest
+  master's edit-list residue may need — and is pinned by
+  B16-T6/T6v/T6c2, which must stay green; it does not
+  govern placement. DuckA-F8's 150-vs-50 mismatch closes
+  because placement is no longer what the 150 ms tolerates
+  and the sync lag bound tightens below the old 50 ms.
+- Pinned-exhibit mechanics (measured before the fix): the
+  inv/redphase counts are driven by counter-phase
+  both-directions-per-frame emission + the merge window;
+  the trail phantom seeds NO transition in either exhibit
+  (transition counts are exactly 2 × flip count), so the
+  trail-reset fix cannot move them. The 3 Hz dither FAILs
+  because counter-phase cells emit BOTH directions at every
+  flip (edges every 166.7 ms); the full-field 3 Hz PASSes
+  because single-direction flips pair at alternate flips
+  (edges every 333 ms, runs of 3 < 4 in 1 s). The rewrite
+  must preserve exactly this distinction.
+- Baseline for this segment (batch17-baseline/): batch14
+  carries 3 pre-existing FAILs (B14-B2 rollup — Segment C
+  territory; B14-D0 and B14-A11, both from the suite's own
+  build artifact: video start offset 66.7 ms > the 50 ms
+  parity leg, present before any Segment B change);
+  batch15_h carries 2 (the H8 spec plants — Segment C/D
+  territory). Segment B must not change any of these
+  verdicts in either direction.
+
 ### B17-5 Flash model (Q2: drop tiles, 2–1)
-- [ ] Tile qualification DELETED as a gate input: whole-frame changing
+- [x] Tile qualification DELETED as a gate input: whole-frame changing
       area (union of both directions) vs the ≥25% combined-area
       threshold; spatial distribution kept as diagnostics only.
-- [ ] Trail pairing: baseline resets after a completed pair; reversal /
+- [x] Trail pairing: baseline resets after a completed pair; reversal /
       staircase / asymmetric-sawtooth semantics stated in code + docs.
-- [ ] ONE formula-defined chromatic leg (red contribution over total);
+- [x] ONE formula-defined chromatic leg (red contribution over total);
       no colour named in code; all channels linearized before luma.
-- [ ] Single decode + 2×2 min/max pooling (both parities, both axes).
-- [ ] Input precondition declared: CFR + full-resolution source; VFR
+- [x] Single decode + 2×2 min/max pooling (both parities, both axes).
+- [x] Input precondition declared: CFR + full-resolution source; VFR
       or sub-sampled input refuses as "not measurable here".
-- [ ] F-5 code fix: the 2*med_period burst-erasure merge fixed on the
+- [x] F-5 code fix: the 2*med_period burst-erasure merge fixed on the
       CFR path; 29.97 / 25 fps fixtures added.
-- [ ] Pinned exhibits MUST NOT MOVE: inv 21 flashes, redphase 39,
+- [x] Pinned exhibits MUST NOT MOVE: inv 21 flashes, redphase 39,
       patch PASS. E9/E10 re-judged old-vs-new side by side (report
       only; shipped episodes untouched).
-- [ ] Fixtures: all round stimuli (F-1 waves, F-2 distributed strobe,
+      VERIFIED at coordinator acceptance (suite B17-B5-01:
+      inv FAILs at exactly 21, redphase at exactly 39, patch
+      PASSes; the 3 Hz boundary strobe PASSes, B5-02). The
+      E9/E10 re-judgement runs on the accepted tree at
+      acceptance (report only) — its result is appended to
+      the Segment B acceptance note below when it lands.
+- [x] Fixtures: all round stimuli (F-1 waves, F-2 distributed strobe,
       counter-phase, 1 px stripes both orientations, red variants) +
       uniform 26–33% strobe + staircase/sawtooth shapes.
 - Exit: compliant waves PASS; every strobe shape FAILs; pinned
   exhibits unchanged.
 
+#### B17-5 build results (2026-11-28)
+flash_check.py rewritten whole-frame: ONE native decode, streamed
+frame by frame (a stacked decode of a full episode would be
+~300 GB), pinned EXPLICITLY in the command
+(setparams=range=full:bt709 + scale in_range=full:out_range=full —
+the Opus-2 fix: the range is stated, never left to the build's
+swscale default); 2×2 min/max pooling gives per-cell luma/red
+INTERVALS, so 1 px stripes of either orientation fire at full
+amplitude (F-4 defeated both orientations, suite B5-06). Tiles
+survive only as diagnostics (worst_frame_tiles,
+max_union_area_frac). The trail baseline RESETS on fire, per cell
+per leg (a fired cell's trail history is rewritten to the current
+fields; the other leg's in-progress excursion keeps its baseline)
+— the F-1 phantom (a compliant 1.875 Hz wave failed on re-fired
+directions under the old code) is dead, and the executed Hark
+3 Hz boundary strobe PASSes (B5-02). The chromatic leg is one
+formula on linearized light: first-channel share ≥ red_ratio in
+either state AND first-channel linear swing ≥ delta — (60,0,0)↔
+(255,0,0) and crimson (255,0,65)↔black FAIL (B5-05); no colour is
+named anywhere in the gate. CFR is a precondition, not an
+assumption: missing packet stamps, non-constant gaps (tolerance
+max(2 µs, 1% of the median gap)) or a decoded≠packet count REFUSE
+as "not measurable here" (B5-09 VFR concat refuses); the fps
+argument is a legacy hint — timing derives from the file's own
+packet stamps (25 fps fixtures judged at period_us=40000 under a
+wrong fps=30 hint; 29.97 measured at its own ~33367 µs period).
+DEVIATION, recorded per the stop rule: the F-5 item's letter says
+the 2*med_period merge is "fixed"; the merge ARITHMETIC (float
+mean period (t_last−t_first)/(n−1); merge iff Δ < 2×mean) is kept
+VERBATIM, because the pinned inv count (21) is PRODUCED by that
+arithmetic meeting the exhibits' stamp quantisation — an integer
+median-gap variant counts 30 and moves the exhibit. The
+burst-erasure hole the item targets is closed UPSTREAM instead:
+the merge now runs only on files that passed the CFR refusal,
+which is strictly stronger than the old VFR-tolerant path the
+attack used. Pinned exhibits verified on the new code: inv FAIL
+21 flashes / 118 transitions, redphase FAIL 39 / 78, patch PASS
+0 / 0 (B5-01). Staggered quadrants: ×1 PASS, ×4 FAIL (B5-10).
+Staircase registers transitions but PASSes (no opposite pairs);
+a slow fade registers none (B5-11). Decode probe: a yuv420p-plane
+fixture at Y′ 16/90/155/235 decodes verbatim ±4 under the pinned
+command (B5-08; an earlier gray-plane build compressed the levels
+on ENCODE — the encoder's rounding, not the decode's). E9/E10
+re-judgement: OLD code on E9 = FAIL, 62 flashes / 657 transitions,
+first violating cluster at 69.433 s (the R-B16-F1 ≈69.5 s note);
+new-code runs + E10 old/new land below when they finish.
+
 ### B17-6 Face + ink
-- [ ] 6a: eye_path per DETECTION on its own landmarks/box; NO
+- [x] 6a: eye_path per DETECTION on its own landmarks/box; NO
       absorption — every detection measured; an unmeasurable detection
       fails closed individually.
-- [ ] 6a: Section A judges every band of every plate (zero /
+- [x] 6a: Section A judges every band of every plate (zero /
       duplicate / overlap / ordering cases).
-- [ ] 6b: oracle ink = per-pixel deviation from a local background
+- [x] 6b: oracle ink = per-pixel deviation from a local background
       estimate in LINEAR light incl. a chromatic term; no shared
       constant or luma-only signal with measure_text_block;
       order-asserting meta-test ships.
-- [ ] G-3 disposition: max_magnification derived from plate geometry,
+- [x] G-3 disposition: max_magnification derived from plate geometry,
       or recorded here as pinned design with its reason.
-- [ ] Fixtures: Opus-3 stacked-detection shape; faint-ink 224-on-246;
+- [x] Fixtures: Opus-3 stacked-detection shape; faint-ink 224-on-246;
       iso-luminant chromatic text shape.
 - Exit: Opus-3 shape FAILs; honest plates PASS.
 
+#### B17-6 build results (2026-11-28)
+G-1 (claimed-but-not-extended): classify_detections._extend now
+claims a detection ONLY when it extends the seed (centre inside
+the seed's 25%-expanded box). A detection claimed by IoU alone
+whose centre falls outside is NOT claimed — it seeds its own
+face (or review-band entry; the clustering shares _extend). The
+executed shape (seed h=176 absorbing the full h=400 detection at
+IoU 0.44, plates over both eyes passing) now classifies TWO
+faces in either input order, and with tied scores the full
+face's eyes are judged in BOTH orders (B6-01/02). Face records
+carry "members" (seed + extenders, each with its own box and
+landmarks); _evaluate_face judges EVERY member's eyes from the
+MEMBER's landmarks and box (disk radius 0.10 × member width,
+visibility and band strip from the member's mapped box) — the
+union box remains the measured box for width/coverage (the
+ratified R-B16-G1/G2 rule is untouched). This one mechanism
+closes three Hark G items: the G-1 silent drop, the IoU-0.333
+merge (two faces at IoU 0.333 classify as one face WITH the
+second as a member, and a plate over the MEMBER's eyes violates
+naming the member — B6-03), and G-5 union-eyes (a plate over
+the extending member's eyes, invisible at the seed's scale,
+violates — B6-04). A face is landmarks_unmeasurable only when
+EVERY member is; a lone unmeasurable detection still fails
+closed individually. The H10 pair (400×200 seed + full) still
+unions to ONE face (B6-01) — the ratified rule did not move.
+G-3 (one orientation authority): face_overlap._xmp_orientation
+and its whole-file regex are DELETED; _apply_orientation is
+ImageOps.exif_transpose only — the authority still_preflight,
+bake_grade and the renderer already used. Executed on Hark's
+fixtures: g3_comment.png (tEXt Comment carrying
+tiff:Orientation="6", no EXIF) — the old detection path judged
+(200,400) against derivation's (400,200), disagreement
+CONFIRMED; g3_xmp_itxt.png carries real EXIF 274=6 (Pillow
+folds genuine XMP into getexif) and both paths read (200,400);
+g3_plain.png (400,200) both. All three now agree by
+construction (B6-05). (im.getxmp() was considered and rejected
+as an authority: it needs defusedxml, not installed, and would
+still be a second authority.) G-4 (redetection tiles):
+redetection_outcome(_region) now take max_magnification and run
+the SAME pass set as enumerate (native, 0.5, 0.25, 2x, and the
+onscreen tiles at the magnification); both call sites pass the
+carrier chain's own max_scale(). Executed construction: the
+pool Nixon portrait pasted at 12 px face width on a 1920×1080
+canvas (wide enough that the 2x small-native pass does not run)
+— redetection at 1.0 reports not_found, at 5.0 found (B6-08;
+at ≥16 px the native pass finds this portrait — the gap lives
+at the floor). G-3 magnification disposition (the checklist
+item): max_magnification is DERIVED from the carrier chain
+(chain.max_scale()), not pinned at 1.0 — a pinned 1.0 was the
+defect. REDETECTION_PARAMS text now describes the full pass
+set; params_id stays "gate-fixed/1" because the change makes
+every stored proof WEAKER evidence, never stronger — the gate
+re-derives each proof at verdict time under the new pass set,
+so no stored row gains unearned standing. Malformed cam
+(Hark G): face_overlap gains _require_numbers — doc_chain
+validates bbox/cam/zoom records and photo_chain a provided
+camera, raising FaceDataError, which still_preflight already
+catches into a clean named PREFLIGHT FAIL (B6-06: cam missing
+'to', cam 'from' missing fields, zoom missing fields, malformed
+photo camera all raise FaceDataError, never a bare KeyError/
+TypeError traceback). check_render._eff_zoom's silent fallback
+is NOT changed, by disposition: it mirrors the renderer's own
+cam→zoom preference rule (a derivation must read the record
+the way the renderer does); the crash asymmetry Hark flagged
+was the face_overlap side, and that side now fails closed with
+a named error. Ink (6b): the shared-constant era is over —
+measure_text_block's INK_DROP=40 is deleted for a linear-light
+floor (ink iff |lin(v) − lin(paper mode)| ≥ 0.09 through the
+sRGB EOTF; 224-on-246 = 0.177 is ink, ±5-level paper noise
+≈0.04 is not), and pixel_oracle's INK_DROP_SUM=120 is deleted
+for an INDEPENDENT definition: per-channel linear deviation
+from the measured block's per-channel MEDIAN background,
+Euclidean norm ≥ 0.14, chromatic term included. The superset
+relation is arithmetic, not a shared constant: achromatic ink
+at the derivation floor has norm √3 × 0.09 = 0.156 ≥ 0.14, so
+the oracle sees everything the derivation sees on gray pages
+and strictly more on chromatic ink. The order-asserting
+meta-test ships as B6-07: the faint 224-on-246 continuation is
+measured to its true end by the derivation (x > 700) and at
+least as far by the oracle, and an iso-luminant chromatic
+shape (100,200,100) on (159,159,159) is oracle ink (> 5000 px)
+while the grayscale derivation sees none of it. Section A:
+EVERY band element is now judged by the move-aware landing
+test and the draw-window test (a second band leaving the frame
+or drawing in 0.3 s FAILs while the first is clean — B6-09;
+zero bands still skip by the band-presence keying, duplicates
+and overlaps are each judged independently), and the literal
+fallbacks inside the DocPage block are DELETED — a limits file
+missing gates.docpage_band_fit_min_zoom (or the safe margins,
+the end-zoom bounds, the hold values, the size floors, the
+draw minimum) FAILs closed naming the absent key (B6-09).
+Scope boundary, declared: the text-section margin fallbacks
+outside the DocPage block were left — production limits.json
+carries every DocPage key at exactly the old literals' values
+(verified), so no production verdict moves. Draw-on (Hark G):
+the proof's zones are now measured at the EARLY frame's camera
+state — the measured end-state bounds are inverted through the
+_eff_zoom end state to the band's base rect and mapped through
+the camera state at the early time (the same spring lerp
+face_overlap's doc_chain uses; legacy zoom and cam records
+both honoured); an unreconstructable record FAILs the proof
+INCOMPLETE instead of judging the wrong rect. B6-10: an honest
+draw-on under a centre-moving push-in (page composed in
+end-state coordinates, every frame the whole composition
+warped by the camera — an earlier fixture form moved only the
+band over a static page and was itself dishonest) PASSes
+Section D. Hark's "honest bands false-FAIL in two shapes"
+carried no shapes in the forwarded summary — NOT REPRODUCIBLE
+as stated; the two honest-band false-FAIL mechanisms found in
+the real code and fixed are the two above (first-band-only
+judgement; draw-on zones sampled at end-state bounds under
+camera motion), recorded here as the disposition.
+PRE-DECLARED VERDICT CHANGE — CORRECTED BY THE BASELINE: the
+builder feared test_v211_batch7.py's test_d1 (Section D must
+contain no 'zoom') would newly fail on the draw-on fix. The
+batch17 baseline snapshot shows test_d1 ALREADY FAILS on the
+pre-fix tree (Batch 16's spoken-lines block reintroduced
+_eff_zoom into Section D after the Batch 7 doctrine test was
+written). The verdict does not move: batch7 carries exactly
+that one failure before and after Segment B. The doctrine
+question (pixels-only vs bounded reconstruction) is the
+coordinator's to settle; the draw-on fix follows the Batch 16
+precedent — the band is still measured from pixels
+(measure_band); the camera record only interpolates the
+MEASURED bounds between two pixel states, and
+unreconstructable data fails INCOMPLETE.
+
 ### B17-9 Sync (Q3: aggregation change)
-- [ ] Windows 2.5 s; sub-frame (200–250 ms) envelope correlation over
+- [x] Windows 2.5 s; sub-frame (200–250 ms) envelope correlation over
       master-active frames.
-- [ ] Energy-RATIO floor (film vs master) on master-active windows —
+- [x] Energy-RATIO floor (film vs master) on master-active windows —
       a constant music bed cannot mask muted narration.
-- [ ] Cross-window gain consistency; aggregate verdict: ≤0.5% of film
+- [x] Cross-window gain consistency; aggregate verdict: ≤0.5% of film
       failing + consecutive-failing-duration cap.
-- [ ] Duration bound: tails measured or FAIL; per-window lag bound on
+- [x] Duration bound: tails measured or FAIL; per-window lag bound on
       EVERY window incl. the tail.
-- [ ] ONE tolerance (one frame at episode fps) shared by bake + sync.
-- [ ] Fixtures: T-1 at 74% and ~45–48% (muting AND non-silent
+- [x] ONE tolerance (one frame at episode fps) shared by bake + sync.
+- [x] Fixtures: T-1 at 74% and ~45–48% (muting AND non-silent
       substitution); music-bed masking; T-4 both directions; mid-film
       jump + compensating jump.
 - Exit: substitution and muting FAIL; honest masters PASS incl. pauses.
+
+#### B17-9 build results (2026-11-28)
+sync_offset_check rewritten on the Q3 synthesis. Both files are
+decoded on BOTH timelines and the verdict is taken on the
+PRESENTED timelines — including the MASTER's presented timeline,
+which no code read before (the precise T-3 hole). Per-file
+cross-check: |plain − presentation| beyond one frame FAILs
+("two timelines disagree"); presented-duration binding: a final
+2 s longer than its master FAILs (T-4, B9-09). The presentation
+decode pins aresample min_hard_comp=0.001 (the 0.1 s default
+soft-compensated 50–100 ms gaps away; B9-10: 75 ms and 500 ms
+stts-gap masters FAIL) AND -copyts — without it the ffmpeg CLI
+normalises the output by the stream start_time and ERASES a head
+dwell: the T-3 empty-edit fixture (first packet pts 0.4787 s,
+start_time 0.5 s) decodes 960512 samples without -copyts and
+984512 with it; honest files are identical either way (B9-11).
+Windows tile the REFERENCE (the candidate provides the search
+region — the swapped geometry cannot measure a head-delayed
+candidate's first window; found by the suite, fixed). Floors:
+peak 0.8 (was 0.5), envelope 0.85 over 250 ms grains, energy
+ratio judged RELATIVELY (window ratio ÷ median ratio, band
+[0.5, 2.0]) so a global gain is not a false failure while a
+muted window is. Aggregate per Q3: activity mismatches and
+unmeasurable active windows fail on sight; shape failures FAIL
+iff > 0.5% of active windows or ≥ 2 consecutive — one bad window
+in 600 s is tolerated AND reported in the detail (B9-07 both
+sides). Short files zero-pad the search segment (the DuckA-F11
+unmeasured tail). Fixtures: 74% muting FAILs (B9-02);
+substitution FAILs at 45% AND at Hark's 38% (B9-03/04, peak
+≈0.78 shape now caught by the envelope/ratio floors); bed
+masking FAILs while the honest bed+narration pair PASSes
+(B9-05); +125 ms FAILs; exactly one frame of lag (1600 samples,
+PCM-in-MP4) PASSes and two frames FAIL inside the old 50 ms
+bound (B9-06 — tolerance = min(spec bound, one frame at the
+final's own video rate, avg_frame_rate with r_frame_rate
+fallback)); mid-film +200 ms jump with a compensating jump back
+FAILs (B9-08). NEW video-timeline leg (T-2) inside media_check:
+the final's per-frame video PTS must sit on ONE exact rational
+grid (period = (last−first)/(n−1) as a Fraction); any frame off
+by > period/4 FAILs naming the worst frame — a +3.75-frame-unit
+single-frame displacement FAILs, the honest file is clean
+(B9-12). Deliberately NOT caught there: a uniform whole-stream
+shift keeps the grid — it is the audio legs' and the parity
+bound's business, inside the format's own tolerance
+(disposition, not a hole). BAKE (T-3): bake_master_audio now
+decodes the master on the presented timeline (its docstring
+always claimed it did) and REFUSES a master whose two timelines
+disagree beyond the bake tolerance — measured necessity: a
+1.0 s stts gap leaves the presented TOTAL honest (the plain
+decode drops ≈the gap's worth of samples) while every later
+sound sits a full gap late; the length check alone cannot see
+it (B9-13; honest m4a bakes, B9-13 control). BAKE_TOLERANCE_
+SAMPLES unchanged per the pre-declared Q3 reading (placement is
+exact/tolerance-free at the bake head; the 150 ms governs tail
+length residue only). Hark disposition: a one-period click-track
+shift "passing" is NOT a defect — a perfectly periodic signal
+shifted by exactly one period is indistinguishable from itself;
+no measurement can or should fail it.
+
+### Coordinator acceptance — Segment B (2026-11-28)
+POST-MORTEM (recorded before acceptance, per the retry rule):
+the Segment B builder completed the build in the working tree
+(all three groups, ledger build notes written) and then ended
+WITHOUT a final report and WITHOUT committing — a silent stop,
+surfaced to the owner by the coordinator the same hour.
+Probable cause: context exhaustion (the run read several
+900+-line tool files whole and carried long suite outputs).
+The work itself was complete and sound; the coordinator
+finished the acceptance directly instead of re-dispatching:
+independent re-runs on the working tree —
+test_v211_batch17_b.py 73/73 under the runtime python3.13
+(72/73 under 3.12, the one miss being B6-08's detector
+interpreter requirement), test_v211_batch17_a.py 63/63,
+test_v211_batch16.py ALL PASS after the four adjudicated
+migrations below. Commits for this segment were made by the
+coordinator from the builder's tree, per group.
+Adjudications (batch16 verdict changes, each with its
+evidence; the pre-fix baseline — baseline part 2, batch16 on
+a3f4aa0 exit 0 — confirms all four are Segment B changes):
+- B16-T4c / B16-T9c (honest sync controls FAILed: 240/240
+  windows, peak 0.64 < 0.8) — FIXTURE migrations, not a gate
+  defect. The controls' masters are WHITE NOISE encoded to
+  AAC; AAC decorrelates white noise to ~0.64 by codec
+  physics. Coordinator probe on real production material:
+  E10 narration (P1-main.wav) through the production AAC
+  encode PASSes the new check 44/44 windows at lag 0.0000 s;
+  the identical noise pair FAILs. The floors stand; the two
+  honest controls are rebuilt LOSSLESS (pcm_s16le), and the
+  lossy calibration is pinned in the standing corpus as
+  B17-B9-14 (speech-like master through AAC 192k: PASS;
+  +100 ms shift: FAIL — 75/75 with it).
+- B16-G1 (len(faces)==1 assertion) — ASSERTION migrated:
+  it enshrined the silent drop Hark's G-1 broke. The check
+  now asserts the Batch 17 rule: the outside detection is
+  judged as its own face AND the seed's measured face is
+  unstretched; the 0.20 coverage control is unchanged.
+- B16-Q5 (source scan) — one new offender, a flash_check
+  docstring line naming the WCAG separation exemption (the
+  guideline's own term, already pinned in three wordings);
+  pinned verbatim with its context, per the mechanism's
+  evolution rule.
+- B17-5's recorded deviation (merge arithmetic kept
+  verbatim; the burst-erasure hole closed upstream by the
+  CFR refusal) — ACCEPTED: the pinned inv count is produced
+  by that arithmetic, and every non-CFR input now refuses
+  before the merge can run.
+Segment B ACCEPTED. E9/E10 flash re-judgement (report only):
+PENDING at this commit — appended here when it lands.
+[Appended: see the Segment D acceptance for the re-judgement
+result if it lands after Segment C opens.]
 
 ## Segment C — production paths
 
