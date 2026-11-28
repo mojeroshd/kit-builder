@@ -458,3 +458,7 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L452 (library-checks): A fail-closed placement that never fails: every planted unplaceable configuration builds, and the must-refuse fixture cannot be satisfied by any data the hunt can find.
 - L453 (library-checks): A chart that is legal at 1080p overlaps at 540p (or refuses at 540p while placing at 1080p), with no data change — the defect appears only when both resolutions are exercised.
 - L454 (library-checks): A fail-closed net refuses output that its own placement pass constructed as legal, on a gap that measures exactly at the clearance convention.
+- L455 (library-checks): A text_lock entry with no parseable date and no quotes_plan bound recorded no error from the X7 machine half, while dated in-era twins recorded INCOMPLETE.
+- L456 (library-checks): Deleting quote discovery turned Batch 2's record/transition fabricated-quote refusals into clean records, although the M2 property (one check set, three paths) was not itself being changed.
+- L457 (library-checks): The one shipped packet that binds a quotes_plan (E10) carries a permanent INCOMPLETE component for that binding, and any new text lock binding the now-required plan would refuse to seal on the evidence layer.
+- L458 (library-checks): Row 7's 'required unconditionally / at ANY attestation date' admitted three implementations whose effects ranged from zero reds to 29 suite reds plus four retro-failed sealed episodes.
