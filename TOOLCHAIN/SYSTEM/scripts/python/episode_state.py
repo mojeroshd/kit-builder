@@ -3273,12 +3273,16 @@ def _final_gates_binding_errors(entry, base):
       record binds NOTHING by itself.
     * Applicability is the seal date on/after
       FINAL_GATES_FROM OR the record's own era
-      content (a final_gates section, a run_record
-      binding, or a format_library naming v2.11+):
-      a backdated seal cannot shed a binding its own
-      content claims. Earlier entries with no era
-      content (E10's shape, sealed 2026-11-26,
-      format_library v2.10) are untouched."""
+      content (a STRUCTURED final_gates section, a
+      run_record binding, or a format_library
+      naming v2.11+): a backdated seal cannot shed
+      a binding its own content claims. Earlier
+      entries with no era content (E10's shape,
+      sealed 2026-11-26, format_library v2.10) are
+      untouched, and so is a PROSE final_gates
+      string — the v2.3-era record form (E8's
+      shipped doc), from before any run record
+      existed to bind."""
     if not isinstance(entry, dict) or base is None:
         return []
     sealed = entry.get('sealed_on')
@@ -3308,7 +3312,17 @@ def _final_gates_binding_errors(entry, base):
                     'verdict can bind to it (v2.11 '
                     'Batch 15, item A)']
         return []
-    era_content = ('final_gates' in doc
+    # Era content means content of the era that HAS
+    # the machine run record: a run_record key, a
+    # format_library naming v2.11+, or a STRUCTURED
+    # final_gates section (the Batch 13-15 typed
+    # form). A final_gates PROSE STRING is the
+    # v2.3-era record form (E8's shipped doc carries
+    # one) — that era had no run record to bind, and
+    # its records are judged under their own era's
+    # practice like every pre-machine record.
+    era_content = (isinstance(doc.get('final_gates'),
+                              dict)
                    or 'run_record' in doc)
     if not era_content:
         lib = doc.get('format_library')

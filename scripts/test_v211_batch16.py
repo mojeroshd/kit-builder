@@ -492,6 +492,19 @@ def section_s(td):
            E._final_gates_binding_errors(
                fg_entry("2026-11-26T12:00:00+00:00"),
                pkt) == [])
+    pkt = fg_packet("s-e8", {
+        "format_library": "Frozen Format v2.3 "
+                          "(kit main 5650a8a)",
+        "final_gates": "PASS — file=runtime/e8/full"
+                       ".mp4 frames=18503/18503",
+        "deliverable": {"sha256": want}})
+    expect("B16-S5f E8's shape (v2.3 record, "
+           "2026-11-24 seal, final_gates as a PROSE "
+           "string — that era's record form, before "
+           "any run record existed) is untouched: "
+           "only a STRUCTURED section is era content",
+           E._final_gates_binding_errors(
+               fg_entry("2026-11-24"), pkt) == [])
 
     # ---- S-H9: the receipt's spec binding compares
     # only when present.
