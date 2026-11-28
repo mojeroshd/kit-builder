@@ -45,6 +45,20 @@ import deliverable_spec  # noqa: E402
 CHECK_IDS = ("frame_count", "av_parity", "silence", "black",
              "loudness", "media", "flash")
 
+# v2.11 Batch 17 (B17-4): the A/V parity bound and the
+# loudness band are CODE CONSTANTS at the settled
+# values — they left the spec because an in-range spec
+# value could widen them until the legs were inert
+# (av_parity.max_abs_s loaded up to 10.0 s; the
+# loudness ceilings up to 0.0). The parity bound is
+# also the ONE tolerance the sync leg and the bake
+# share (Segment B): ±50 ms, one frame class at the
+# deliverable's rates.
+AV_PARITY_MAX_ABS_S = 0.05
+LOUDNESS_MIN_LUFS = -15.5
+LOUDNESS_MAX_LUFS = -14.5
+TRUE_PEAK_MAX_DBTP = -1.0
+
 
 def run(cmd):
     return subprocess.run(cmd, capture_output=True, text=True)
@@ -1095,8 +1109,7 @@ def main() -> int:
         # box size must refuse here, not pass unseen
         # behind the probe's early return.
         _mf, _ = media_check(
-            f, spec["media"],
-            float(spec["av_parity"]["max_abs_s"]))
+            f, spec["media"], AV_PARITY_MAX_ABS_S)
         checks["media"].extend(_mf)
         print(f"file={f} frames=?/{args.plan_frames}")
         print("checks: " + " ".join(
@@ -1128,7 +1141,7 @@ def main() -> int:
         adur = 0.0
     else:
         adur = float(astream[0]["duration"])
-    parity_max = float(spec["av_parity"]["max_abs_s"])
+    parity_max = AV_PARITY_MAX_ABS_S
     if abs(adur - vdur) > parity_max:
         checks["av_parity"].append(
             f"audio/video duration parity "
@@ -1209,16 +1222,13 @@ def main() -> int:
                 f"loudnorm: non-finite measurement "
                 f"(LUFS={lufs}, TP={tp}); failing closed")
         else:
-            lo = float(spec["loudness"]
-                       ["integrated_min_lufs"])
-            hi = float(spec["loudness"]
-                       ["integrated_max_lufs"])
+            lo = LOUDNESS_MIN_LUFS
+            hi = LOUDNESS_MAX_LUFS
             if not (lo <= lufs <= hi):
                 checks["loudness"].append(
                     f"integrated loudness {lufs} LUFS "
                     f"outside {lo}..{hi}")
-            tp_max = float(spec["loudness"]
-                           ["true_peak_max_dbtp"])
+            tp_max = TRUE_PEAK_MAX_DBTP
             if tp > tp_max:
                 checks["loudness"].append(
                     f"true peak {tp} dBTP above {tp_max}")

@@ -1160,20 +1160,206 @@ result if it lands after Segment C opens.]
   builder↔validator end-to-end. batch16 section_u
   migrated per pre-declaration (11).
 
+### Segment C regression adjudications (clean full run, 2026-11-28)
+
+The first clean full regression on the Segment C tree (one
+suite at a time, TMPDIR set; logs runtime/b17c/reg-*.log)
+was diffed NAME BY NAME against the a3f4aa0 baseline logs
+(runtime/v211-triage/batch17-baseline/). Corrections and
+migrations, each landed in the suite named:
+
+- BASELINE RE-GROUNDING: the baseline batch13 FAIL set is
+  TEN (B13-2 conforming + 30 ms parity, B13-5 x3 PASS
+  cases, B13-6 buffer-size pin, B13-7 x4), not B13-7 alone
+  as the build summary had it; the current tree's batch13
+  FAIL set is IDENTICAL to baseline — no Segment C action.
+  batch15's baseline carries the section-A harness crash
+  line ("B15-A section completed without harness error"),
+  so its A-section FAIL lines are not name-comparable
+  one-to-one; each is adjudicated on its current evidence.
+- (13) batch11 harness: the Q4 env fingerprint made the
+  suite's own decomposed flow impossible (chunk jobs ran
+  WITH TAL_RENDER_FAKE_CHUNKS_DIR, joins WITHOUT — no
+  chunk could carry, every join re-rendered stale files
+  and refused). The suite now sets the env once for the
+  whole run, as a production shell carries it; the two
+  assembly invocations (B11-3, B11-5) and the in-process
+  sabotage argv bind the section-C gate trio (the _c
+  construction) and a 320x240 fixture spec (the B17-7
+  spec-dims leg binds assembly to the spec's dims; the
+  fixture's subject is assembly mechanics at toy size).
+  B11-4 migrated per pre-declared (2) to re-render
+  semantics: dropped evidence re-mints, altered bytes
+  are re-rendered to the honest bytes — the property
+  (unverified bytes never join) asserted on the bytes.
+  Result: batch11 ALL PASS.
+- (14) batch16 section_t: the two direct assemble_final
+  calls bind gate_trio_bound=True (the CLI binds the
+  fact after verifying the trio documents — that
+  binding is section_a's and the _c suite's subject;
+  section_t's subject is the assembly's timelines).
+- (15) dispatch_runner: the DEFAULT task id
+  ("<steps stem>:<artifact name>") contained ":" —
+  outside the B17-8 creation charset, so every default
+  dispatch (the Batch 12 pattern) refused at
+  registration. The default is now CONSTRUCTED
+  in-charset ("<stem>-<artifact name>", canonicalised
+  and sanitised); an EXPLICIT out-of-charset --task-id
+  still refuses. _c 8.12b migrated to assert the
+  constructed default. batch12 is back to its baseline
+  set (B12-3 only).
+- (16) batch14 D2: the B17-4 migration's mutation
+  (bitrate floor 20000) refuses at LOAD under the new
+  cross-field rule (ceiling must sit inside
+  [floor, maxrate]) before any hash prints; the
+  mutation moves to media.width 160 (loadable, its own
+  hash printed, the run FAILs) — the subject (the
+  printed hash + the bind) is unchanged.
+- (17) batch15, pre-declared item (9) EXECUTED: A1's
+  master is the lossless WAV of make_master_m4a's
+  calibrated timeline PCM (the production shape; an
+  AAC master double-encodes through the bake and
+  decorrelates — the B16-T4c/T9c physics the
+  coordinator accepted at Segment B), and A2's sync
+  is judged against the lossless timeline source
+  (presented timelines must agree; the AAC master's
+  priming shape disagrees with the video's by
+  construction). The shared carriers
+  (encode_noise_video, _a_chunk_file) now use
+  amplitude-limited noise (128 +/- 12) at the pinned
+  encode: full-range noise measures ~200 Mbps (over
+  the B17-7 measured-average ceiling) and strobes
+  under the whole-frame flash check, so no consumer
+  could present a conforming file; every consumer's
+  subject is an audio/other leg. C1's first join runs
+  under the chunk jobs' env (the (13) lesson).
+- (19) batch14 A9 (grain): the fixture's base was
+  per-pixel white noise; under the B17-5 whole-frame
+  checker that texture IS a near-full-frame rapid
+  change (31 flashes counted, ~98% of tiles) — the
+  checker is right about it. Scene-shaped grain
+  (smooth gradient base, the SAME sigma-6 noise)
+  PASSes (standalone proof runtime/b17c/a9-repro*.py).
+  The fixture base is now scene-shaped; the subject
+  (grain must not false-fire) is unchanged.
+- (20) THE SYNTHETIC-MASTER START-OFFSET FAMILY —
+  adjudicated, STOPPED for the coordinator (not a
+  Segment C regression): the shared rawvideo encode
+  recipes (batch13 encode_master, batch14
+  encode_master_1080, batch15 encode_noise_video)
+  produce files whose VIDEO stream starts at
+  0.066667 s (the libx264 B-frame delay, exposed
+  because the recipes suppress the edit list) against
+  audio at 0.000000 — the media start-offset leg
+  (B16-T1, bound 0.050 s) refuses every such file,
+  and the B17-9 presented-timeline sync leg refuses
+  the same disagreement. Measured directly
+  (runtime/b17c/g2-repro2.py: stream starts
+  video 0.066667 / audio 0.000000 on the recipe's own
+  product). This one root accounts for B13-2 x2,
+  B13-5's three PASS cases, B14-D0, B14-A11 (media
+  FAIL beside the flash FAIL), B15-G2's audio-bitrate
+  plant (the loosened run's only remaining media
+  failure is the offset; the bitrate leg itself
+  flips correctly) and B15-A2's unshifted control.
+  All but A2 fail IDENTICALLY at the a3f4aa0
+  baseline; A2 has no baseline verdict (the baseline
+  section A crashed at A1 before reaching it). The
+  fix (make the recipes present from zero — e.g.
+  -bf 0 — and re-verify every consumer) touches
+  three suites' shared recipes and several currently
+  passing plants; it is a Segment D scope decision,
+  recorded here with the evidence, NOT taken inside
+  Segment C. B14-B2 and B15-A3 and B15H-H8-faststart
+  also fail with details materially identical to
+  baseline (B2: rc=3 {} in both runs) — pre-existing,
+  unchanged, no Segment C action.
+- (21) B15-E2 (off-view occluder) — adjudicated,
+  STOPPED for the coordinator as a SEGMENT B
+  interaction: E2 PASSED at baseline (Batch 16 face
+  code) and now returns landmark-eye FAIL. The
+  fixture (PM-B15-3 geometry): derived box 204x293,
+  eyes at screen y ~985, view bottom 990, the plate
+  at y 1040..1120 covers only the OFF-VIEW part of
+  the derived box. Under B17-6's per-detection eye
+  measurement the plate intersects the derived eye
+  disk's off-view portion and a violation fires;
+  the H16 rule E2 pins measures violations on the
+  VISIBLE part. Whether the eye disk's off-view
+  portion should count is a face-gate semantics
+  question inside Segment B's accepted rewrite —
+  no face code or fixture changed here; the
+  coordinator adjudicates.
+- (22) batch16 section_q: B16-Q5's source scan
+  flagged ONE line — the B17-4 comment in
+  flash_check.py narrating the P-1 mechanism with
+  the word "exempting". Reworded to state the
+  mechanism ("so every flash stood alone and the
+  window count could never fire"); the remaining
+  matches in the file are exactly Q5's pinned
+  phrases. No allowlist growth.
+- (18) batch15_h: H1's preflight record is sealed
+  with record_sha256 (A-3 — it carried data_sha256
+  and no self-hash, so the binding refused by name);
+  H3's join + in-process enumeration run under the
+  chunk jobs' env; H11 migrated to the B17-8 suspects
+  semantics (the renamed rerun is REPORTED in
+  lineage_suspects with both task ids, no escape
+  charged across unmerged populations; the
+  different-artifact control raises no suspect); the
+  H8 probe_rules plant moves in-range ([200.0, 255.0]
+  — [500.0, None] refuses at load under B17-4's
+  finite bounds).
+
 ### B17-4 Spec schema
-- [ ] Safety/compliance constants LEAVE the spec (photosensitivity,
+- [x] Safety/compliance constants LEAVE the spec (photosensitivity,
       av_parity, loudness ceiling, render_checks disables) → code-owned
       constants.
-- [ ] Schema fails closed: any remaining numeric key without a range
+- [x] Schema fails closed: any remaining numeric key without a range
       or derived_from is a load error (meta-test walks the schema).
-- [ ] min_separation derived from episode fps in exact frame rationals.
-- [ ] Cross-field feasibility invariants: combined values cannot make
+- [x] min_separation derived from episode fps in exact frame rationals.
+- [x] Cross-field feasibility invariants: combined values cannot make
       a gate mathematically unable to fail.
-- [ ] One authoritative loader hands every consumer the validated
+- [x] One authoritative loader hands every consumer the validated
       object (INV-2).
-- [ ] Fixtures: schema-generated boundary tests + one fixture per
+- [x] Fixtures: schema-generated boundary tests + one fixture per
       executed exploit (P-1, Opus-7, Sol-7, DuckB-1/2/3).
 - Exit: every poison spec refuses at load.
+  BUILD RESULTS (2026-11-28): suite section B17C-4 (all
+  pass, incl. the schema meta-test walking ds._GROUPS).
+  deliverable_spec drops the av_parity + loudness groups;
+  the flash group keeps ONLY decode. Finite ranges now
+  cover every media key (level (1,62), width/height
+  (16,16384), fps (1.0,120.0), bitrate floor (1,25000),
+  sample rate (8000,192000), channels (1,8), audio floor
+  (1,2000)) and ALL 19 RENDER_CHECK_KEYS; probe_rules
+  bounds are finite (std (0.000001,255], mean [0,255]);
+  cross-field adds ceiling in [floor, maxrate] and
+  bufsize >= maxrate. The constants live at their
+  shipped values in code: flash_check (LUMA_DELTA 25.5,
+  DARK_MEAN_MAX 204.0, AREA_FRAC 0.25, RED_RATIO 0.8,
+  MAX_FLASHES_IN_WINDOW 3, WINDOW_S 1.0,
+  SEPARATION_GUIDELINE_US 334000) and final_gates
+  (AV_PARITY_MAX_ABS_S 0.05, loudness band
+  -15.5..-14.5, TRUE_PEAK_MAX_DBTP -1.0). The flash
+  separation is DERIVED from the measured CFR period
+  (sep_frames = ceil(334000 / period_us); sep_us =
+  sep_frames x period_us) — verdict-identical on the
+  pinned exhibits (batch17_b 75/75: inv 21, redphase
+  39, patch PASS, 3 Hz boundary PASS). New spec
+  sha256 19d1b3cef23cba0597ec86dc843d540c84014d3f88921
+  6df4b4d5dfa0f134a83; docs/DELIVERABLE-SPEC.md carries
+  the amendment note (a spec carrying the removed
+  groups refuses at load). Suite migrations per
+  pre-declaration (12): batch13 B13-1/B13-2, batch14
+  B14-D2 (mutation key moved again at (16) above),
+  batch15 G1/G2, batch15_h H8, batch16 P1/P1v/P7,
+  batch17_a, batch17_b — each keeps its subject; only
+  the value's address moved. The B17-8 dispatch_runner
+  default-id fix and the full Segment C regression
+  adjudications (13)-(22) are recorded above; the _c
+  suite (scripts/test_v211_batch17_c.py) lands with
+  this commit.
 
 ## Segment D — suite, docs, acceptance
 

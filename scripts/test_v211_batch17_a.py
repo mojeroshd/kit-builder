@@ -512,7 +512,11 @@ def b17_11():
                     / "src" / "deliverable-spec.json")
         shipped_spec = spec_src.read_bytes()
         custom = json.loads(shipped_spec)
-        custom["loudness"]["true_peak_max_dbtp"] = -1.5
+        # B17-4 migration: the mutation moves a
+        # surviving spec key (the loudness group left
+        # the spec; the subject is the spec HASH the
+        # preflight stamps, not the group).
+        custom["media"]["width"] = 160
         custom_raw = json.dumps(custom).encode()
         (pkt / "custom-spec.json").write_bytes(custom_raw)
         tools = ROOT / "TOOLCHAIN" / "FROZEN_FORMAT_V1" / "tools"

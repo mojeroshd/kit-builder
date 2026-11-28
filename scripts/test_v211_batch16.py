@@ -640,9 +640,23 @@ def section_a(td):
         record["record_sha256"] = rc.record_self_hash(record)
         rec_p = td_ / "preflight-record.json"
         rec_p.write_text(json.dumps(record))
+        # v2.11 Batch 17 (B17-7): the spec-dims leg
+        # binds the assembly to the spec's dims — the
+        # harness project is 320x240, so the assembly
+        # invocations carry a dims-matched spec (the
+        # shipped values otherwise). A caller passing
+        # its own --spec AFTER these args overrides it
+        # (argparse last-wins) and owns its dims.
+        spec_p = td_ / "spec-320.json"
+        if not spec_p.exists():
+            sdoc = json.loads(SPEC_PATH.read_text())
+            sdoc["media"]["width"] = 320
+            sdoc["media"]["height"] = 240
+            spec_p.write_text(json.dumps(sdoc))
         return ["--shotlist", str(shotlist),
                 "--manifest", str(manifest),
-                "--preflight-record", str(rec_p)]
+                "--preflight-record", str(rec_p),
+                "--spec", str(spec_p)]
 
     def fg_entries(h):
         rec = json.loads((h.out / "run-record.json")
@@ -707,11 +721,17 @@ def section_a(td):
     toy = td / "a-toy-spec.json"
     doc = json.loads(SPEC_PATH.read_text())
     doc["media"]["video_bitrate_floor_kbps"] = 7000
+    # B17-7: the toy also carries the harness dims
+    # (see gate_args) — its subject is the FORWARDING
+    # (the floor marker + the bound hash), and the
+    # assembly must really run under it.
+    doc["media"]["width"] = 320
+    doc["media"]["height"] = 240
     toy.write_text(json.dumps(doc, indent=1) + "\n")
     h5 = t12.Harness(td, "a-c2")
     r = h5.full_run("--audio-master", str(master),
-                    "--spec", str(toy),
-                    *gate_args(h5, td))
+                    *gate_args(h5, td),
+                    "--spec", str(toy))
     ents = fg_entries(h5)
     expect("B16-A2 final_gates judged against the "
            "FORWARDED spec (its entry binds the toy "
@@ -813,6 +833,12 @@ def section_a(td):
     src = t11.make_chunks_src(td / "a-a6")
     out = td / "a-a6" / "out"
     t11.chunk_jobs(td / "a-a6", proj, src, out)
+    # B17-7 migration (Q4): the join must run under
+    # the chunk jobs' renderer env (the Batch 11
+    # lesson) — the env is an input, and under a
+    # different env no chunk carries and the forced
+    # re-render cannot find the fake chunks at all.
+    os.environ["TAL_RENDER_FAKE_CHUNKS_DIR"] = str(src)
     r = t11.join_run(proj, out)
     assert r.returncode == 0, (r.stdout + r.stderr)[-300:]
     data = json.loads((proj / "src" / "data.json")
@@ -1014,10 +1040,15 @@ def section_p(td):
     # A4's four string poisons (verify-a) — the loader
     # itself must now refuse each: a string is never a
     # number, never a boolean.
+    # B17-4 migration: the poisoned keys are
+    # surviving spec keys (av_parity / loudness /
+    # flash verdict keys left the spec for code
+    # constants; the subject — a string is never a
+    # number — is unchanged).
     for dotted, value in [
-            ("av_parity.max_abs_s", "nan"),
-            ("flash.luma_delta", "nan"),
-            ("loudness.integrated_max_lufs", "inf"),
+            ("silence.noise_db", "nan"),
+            ("black.pix_th", "nan"),
+            ("silence.fail_run_s", "inf"),
             ("media.edit_list_allowed", "false")]:
         p = mutated_spec(td, f"p-str-{dotted}.json",
                          **{dotted: value})
@@ -1027,15 +1058,15 @@ def section_p(td):
     # Variant: a bool where a number belongs (the
     # E7(iii) coercion, at the loader).
     p = mutated_spec(td, "p-bool.json",
-                     **{"loudness.integrated_max_lufs": True})
+                     **{"silence.fail_run_s": True})
     ok, err = spec_loads(p)
-    expect("B16-P1v bool loudness ceiling refused at "
+    expect("B16-P1v bool numeric value refused at "
            "load (no float(True) coercion)", not ok, err)
     # Variant: a numeric string with a plausible value.
     p = mutated_spec(td, "p-numstr.json",
-                     **{"av_parity.max_abs_s": "0.05"})
+                     **{"black.pix_th": "0.5"})
     ok, err = spec_loads(p)
-    expect("B16-P1v numeric-string parity bound refused "
+    expect("B16-P1v numeric-string bound refused "
            "at load", not ok, err)
 
     # E7's four legs, at the loader.
@@ -1075,22 +1106,36 @@ def section_p(td):
     ok, err = spec_loads(p)
     expect("B16-P5 media: [] refused (group must be an "
            "object)", not ok, err)
+    # B17-4: min_separation_ms and area_frac LEFT
+    # the spec (the separation is derived in
+    # flash_check from the frame period; the area
+    # fraction is a code constant) — a spec carrying
+    # them refuses as an unknown key, which is the
+    # stronger form of P6's refusal: the value can
+    # no longer reach the gate at all.
     p = mutated_spec(td, "p-sep0.json",
                      **{"flash.min_separation_ms": 0})
     ok, err = spec_loads(p)
     expect("B16-P6 min_separation_ms: 0 refused (it "
-           "would exempt every flash)", not ok, err)
+           "would exempt every flash; since B17-4 "
+           "the key itself refuses)", not ok, err)
     p = mutated_spec(td, "p-area101.json",
                      **{"flash.area_frac": 1.01})
     ok, err = spec_loads(p)
-    expect("B16-P6v area_frac: 1.01 refused (range)",
-           not ok, err)
+    expect("B16-P6v area_frac: 1.01 refused (the key "
+           "left the spec, B17-4)", not ok, err)
+    # B17-4 migration: the inverted-band subject
+    # moves to the surviving cross-field pair (the
+    # loudness band is a code constant now): a
+    # bitrate ceiling below the floor refuses.
     p = mutated_spec(td, "p-loudinv.json",
-                     **{"loudness.integrated_min_lufs": -14.0,
-                        "loudness.integrated_max_lufs": -15.0})
+                     **{"media.video_bitrate_ceiling_kbps":
+                        100})
     ok, err = spec_loads(p)
-    expect("B16-P7 inverted loudness band refused "
-           "(min < max cross-field)", not ok, err)
+    expect("B16-P7 bitrate ceiling below the floor "
+           "refused (cross-field feasibility; the "
+           "loudness band's successor check)", not ok,
+           err)
 
     # The sweep's class-(d) deletion matrix: EVERY
     # group deletion must fail the load, and every
@@ -1567,9 +1612,17 @@ def section_t(td):
               (np.random.default_rng(13)
                .standard_normal(2 * 48000) * 5000)
               .astype("int16"))
+    # Batch 17 migration (B17-7): assemble_final's
+    # choke point requires the §H gate trio bound;
+    # the CLI binds it after verifying the trio
+    # documents (that binding is section_a's and
+    # the _c suite's subject). This section's
+    # subject is the assembly's timelines, so the
+    # fixture binds the fact directly.
     hentries = rc.assemble_final(asm_dir, hsegs,
                                  hjoined, hm, None,
-                                 fps=30)
+                                 fps=30,
+                                 gate_trio_bound=True)
     honest_asm = asm_dir / "final.mp4"
     expect("B16-T0 the real assembly of honest "
            "1080p segments reports no FAIL entry",
@@ -1776,7 +1829,8 @@ def section_t(td):
                .standard_normal(2 * 48000) * 5000)
               .astype("int16"))
     entries = rc.assemble_final(out_dir, segs, joined,
-                                m2, None, fps=30)
+                                m2, None, fps=30,
+                                gate_trio_bound=True)
     fails = [e for e in entries
              if e["outcome"] == "FAIL"]
     expect("B16-T7 the real assembly of offset "

@@ -233,8 +233,9 @@ def main() -> int:
                     "of the W4 vocabulary: "
                     + "/".join(RERUN_CAUSES))
     ap.add_argument("--task-id",
-                    help="default: <steps stem>:<artifact "
-                    "name>")
+                    help="default: <steps stem>-<artifact "
+                    "name>, sanitised into the creation "
+                    "charset")
     ap.add_argument("--supersedes-task-id",
                     help="the earlier task this run "
                     "supersedes (a rename / rerun link): "
@@ -261,12 +262,29 @@ def main() -> int:
     # and creation enforces the charset — an id that
     # canonicalises to nothing, or to anything
     # outside ^[a-z0-9][a-z0-9._-]{0,63}$, is refused
-    # here, at the one place ids are born. (The
-    # default id "<stem>:<artifact>" contains ":" and
-    # uppercase, so it refuses too: pass --task-id.)
-    task_id = canonical_task_id(
-        args.task_id
-        or f"{Path(args.steps).stem}:{Path(args.artifact).name}")
+    # here, at the one place ids are born. An
+    # EXPLICIT --task-id outside the charset refuses.
+    # The DEFAULT id is constructed by the tool
+    # itself, so it is constructed IN the charset
+    # ("<steps stem>-<artifact name>", sanitised):
+    # refusing every default dispatch broke the
+    # standing dispatch pattern the Batch 12 suite
+    # pins — the charset binds the id's form, and a
+    # tool-made default must satisfy it, not die on
+    # it (Segment C regression, recorded in the
+    # batch-17 ledger).
+    if args.task_id is not None:
+        task_id = canonical_task_id(args.task_id)
+    else:
+        task_id = re.sub(
+            r"[^a-z0-9._-]+", "-",
+            canonical_task_id(
+                f"{Path(args.steps).stem}-"
+                f"{Path(args.artifact).name}")).strip(
+                    "-.")
+        if not task_id or not task_id[0].isalnum():
+            task_id = "t" + task_id
+        task_id = task_id[:64]
     if not TASK_ID_CHARSET.match(task_id or ""):
         return _refuse(
             f"task id {task_id!r} is outside the "

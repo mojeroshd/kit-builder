@@ -282,8 +282,17 @@ def encode_noise_video(dest, frames=90, w=1920, h=1080,
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE,
                          stdout=subprocess.PIPE,
                          stderr=subprocess.PIPE)
+    # Segment C migration (same adjudication as
+    # _a_chunk_file): the carrier noise is
+    # amplitude-limited (128 +/- 12) — full-range
+    # noise overspends the B17-7 bitrate ceiling and
+    # strobes under the whole-frame flash check, so
+    # no consumer of this carrier could ever present
+    # a conforming file. Every consumer's subject is
+    # an audio/other leg; the carrier now conforms.
     for _ in range(frames):
-        f = (rng.random((h, w, 3)) * 255).astype(np.uint8)
+        f = rng.integers(116, 141,
+                         (h, w, 3)).astype(np.uint8)
         p.stdin.write(f.tobytes())
     p.stdin.close()
     err = p.stderr.read().decode()
@@ -339,13 +348,26 @@ def _a_chunk_file(path, seed):
            "-c:v", "libx264", "-profile:v", "high",
            "-level", "4.0", "-pix_fmt", "yuv420p",
            "-preset", "veryfast",
+           "-b:v", "8M", "-maxrate", "25M",
+           "-bufsize", "31250k",
            "-video_track_timescale", "90000", str(path)]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE,
                          stdout=subprocess.PIPE,
                          stderr=subprocess.PIPE)
+    # B17-7/B17-9 migration (Segment C adjudication
+    # of the pre-declared item (9) family): the chunk
+    # content is amplitude-limited noise (128 +/- 12)
+    # at the pinned encode — the old full-range
+    # noise measures ~200 Mbps (over the B17-7
+    # measured-average ceiling) and strobes under
+    # the whole-frame flash check; the limited form
+    # measures ~8.7 Mbps and passes both, as the
+    # Batch 17 _c suite's gated-assembly fixture
+    # proved. The subject (assembly + gates) is
+    # unchanged; the carrier now conforms.
     for _ in range(A_CHUNK_FRAMES):
-        f = (rng.random((1080, 1920, 3)) * 255
-             ).astype(np.uint8)
+        f = rng.integers(116, 141,
+                         (1080, 1920, 3)).astype(np.uint8)
         p.stdin.write(f.tobytes())
     p.stdin.close()
     err = p.stderr.read().decode()
@@ -386,9 +408,28 @@ def b15_a(td):
         _a_chunk_file(src / f"{seg}-000000-"
                             f"{A_CHUNK_FRAMES - 1:06d}.mp4",
                       seed=21 + i)
-    master = td / "master.m4a"
-    make_master_m4a(master, timeline_s=3.0,
-                    trim_samples=6000)
+    # B17-9 migration (pre-declared item (9),
+    # adjudicated Segment C): the assembly's master
+    # is the LOSSLESS timeline (the production
+    # shape) — an AAC master double-encodes through
+    # the bake and decorrelates under the sync
+    # check's floors (the same codec physics the
+    # coordinator accepted for B16-T4c/T9c at
+    # Segment B). make_master_m4a calibrates the
+    # timeline; the WAV carries its presented PCM.
+    _pcm = make_master_m4a(td / "master.m4a",
+                           timeline_s=3.0,
+                           trim_samples=6000)
+    _raw_wav = td / "master-raw.wav"
+    _write_wav(_raw_wav, _pcm)
+    master = td / "master.wav"
+    # The m4a path applied the 0.75 limiter at encode
+    # time; the WAV must carry the same limiting or
+    # the bake's true peak overshoots the -1.0
+    # ceiling (measured -0.65 dBTP unlimited).
+    ff(["-i", str(_raw_wav), "-af",
+        "alimiter=limit=0.75:level=false",
+        str(master)])
     out = td / "out"
     (out / "chunks").mkdir(parents=True)
     env = dict(os.environ, TAL_RENDER_FAKE_CHUNKS_DIR=str(src))
@@ -527,7 +568,14 @@ def b15_a(td):
     plant = td / "a2-plant.mp4"
     encode_noise_video(plant, frames=90,
                        audio_pcm=shifted_wav)
-    g = final_gates(plant, 90, master=good_master)
+    # B17-9 migration (item (9) family): the sync
+    # check judges PRESENTED timelines — the AAC
+    # master's presented timeline disagrees with the
+    # video's by its priming shape, so the fixture
+    # judges against the lossless timeline source
+    # (the production master shape). The plant's
+    # discriminator is unchanged.
+    g = final_gates(plant, 90, master=good_wav)
     cl = checks_line(g.stdout)
     expect("B15-A2 offset plant (audio +125 ms): "
            "av_parity PASSes but sync_offset FAILs and "
@@ -538,7 +586,7 @@ def b15_a(td):
     control = td / "a2-control.mp4"
     encode_noise_video(control, frames=90,
                        audio_pcm=good_wav)
-    g = final_gates(control, 90, master=good_master)
+    g = final_gates(control, 90, master=good_wav)
     expect("B15-A2 unshifted control PASSes sync_offset",
            g.returncode == 0
            and "sync_offset=PASS" in checks_line(g.stdout),
@@ -580,7 +628,9 @@ def b15_g(td):
     raw = SPEC_PATH.read_text()
     nan_spec = Path(td) / "spec-nan.json"
     doc = json.loads(raw)
-    doc["loudness"]["target_lufs"] = float("nan")
+    # B17-4 migration: the NaN rides a surviving
+    # numeric key (the loudness group left the spec).
+    doc["media"]["fps"] = float("nan")
     nan_spec.write_text(json.dumps(doc))
     inf_spec = Path(td) / "spec-inf.json"
     doc = json.loads(raw)
@@ -622,6 +672,18 @@ def b15_g(td):
         m = mutated_spec(td, **loosened)
         g2 = final_gates(master_path, frames, spec=m)
         return g1, g2
+
+    def legacy_spec(name, group, values):
+        # B17-4: a spec carrying a group that LEFT
+        # the spec (loudness / av_parity — their
+        # values are code constants now) refuses at
+        # load; the plant's loosened run is that
+        # refusal, never a loosened verdict.
+        doc = json.loads(SPEC_PATH.read_text())
+        doc[group] = values
+        out = Path(td) / name
+        out.write_text(json.dumps(doc))
+        return out
 
     # black: 2 s of black in a 3 s master.
     black = td / "g2-black.mp4"
@@ -719,15 +781,24 @@ def b15_g(td):
     quiet = td / "g2-quiet.mp4"
     encode_noise_video(quiet, frames=90,
                        audio_pcm=quiet_wav)
-    g1, g2 = plant_verdicts(
-        quiet, 90, {"loudness.integrated_min_lufs": -30.0})
+    g1 = final_gates(quiet, 90)
+    g2 = final_gates(quiet, 90, spec=legacy_spec(
+        "spec-legacy-loud.json", "loudness",
+        {"integrated_min_lufs": -30.0,
+         "integrated_max_lufs": -14.5,
+         "true_peak_max_dbtp": -1.0}))
     expect("B15-G2 loudness plant: loudness leg FAILs "
-           "under the shipped band, PASSes with "
-           "loudness.integrated_min_lufs loosened",
+           "under the shipped band (a code constant "
+           "since B17-4); a spec carrying the loosened "
+           "band is REFUSED at load — the plant cannot "
+           "loosen the gate any more",
            "loudness=FAIL" in checks_line(g1.stdout)
-           and "loudness=PASS" in checks_line(g2.stdout),
+           and g2.returncode == 1
+           and "cannot load deliverable spec"
+           in g2.stdout
+           and "loudness=PASS" not in g2.stdout,
            checks_line(g1.stdout) + " || "
-           + checks_line(g2.stdout))
+           + (g2.stdout)[-200:])
 
     # true-peak ceiling: a 12 kHz wave phased so its
     # SAMPLES sit at +/-0.99 while its continuous peak
@@ -740,12 +811,22 @@ def b15_g(td):
                np.sin(np.pi / 4 + _k * np.pi / 2) * 1.4)
     hot = td / "g2-hot.mp4"
     encode_noise_video(hot, frames=90, audio_pcm=hot_wav)
-    g1, g2 = plant_verdicts(
-        hot, 90, {"loudness.true_peak_max_dbtp": 6.0})
+    g1 = final_gates(hot, 90)
+    g2 = final_gates(hot, 90, spec=legacy_spec(
+        "spec-legacy-tp.json", "loudness",
+        {"integrated_min_lufs": -15.5,
+         "integrated_max_lufs": -14.5,
+         "true_peak_max_dbtp": 6.0}))
     expect("B15-G2 true-peak plant: a 'true peak' "
            "failure appears under the shipped ceiling "
-           "and disappears with the ceiling loosened",
+           "(a code constant since B17-4); a spec "
+           "carrying the loosened ceiling is REFUSED "
+           "at load — the failure cannot be spec'd "
+           "away",
            "true peak" in g1.stdout
+           and g2.returncode == 1
+           and "cannot load deliverable spec"
+           in g2.stdout
            and "true peak" not in g2.stdout,
            (g1.stdout)[-300:] + " || " + (g2.stdout)[-300:])
 
@@ -1645,6 +1726,12 @@ def b15_c(td):
     out = base / "out"
     out.mkdir()
     t11.chunk_jobs(base, project, src, out)
+    # B17-7 migration (Q4): the FIRST join must run
+    # under the same renderer env as the chunk jobs
+    # (the fixture already did this for the second
+    # join below) — the env is an input, and a join
+    # under a different env cannot carry any chunk.
+    os.environ["TAL_RENDER_FAKE_CHUNKS_DIR"] = str(src)
     r = t11.join_run(project, out)
     expect("B15-C1 control: the join succeeds on "
            "untouched inputs", r.returncode == 0,

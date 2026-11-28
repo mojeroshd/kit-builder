@@ -198,6 +198,27 @@ LUMA_W = np.array([0.299, 0.587, 0.114])
 DUST_FRAC = 1.0 / (GRID_R * GRID_C)
 PINNED_DECODE = "bt1886_limited"
 
+# The verdict constants (v2.11 Batch 17, B17-4) —
+# photosensitivity safety values, code-owned at the
+# values the spec carried when they left it (the
+# spec's flash group keeps only the decode class):
+# a luma swing of LUMA_DELTA (linearised) over at
+# least AREA_FRAC of the frame (or the saturated-red
+# leg at RED_RATIO) is a flash; more than
+# MAX_FLASHES_IN_WINDOW flashes inside WINDOW_S —
+# flashes separated by at least the derived
+# separation — fail the file.
+LUMA_DELTA = 25.5
+DARK_MEAN_MAX = 204.0
+AREA_FRAC = 0.25
+RED_RATIO = 0.8
+MAX_FLASHES_IN_WINDOW = 3
+WINDOW_S = 1.0
+# The separation guideline: 334 ms (the
+# 3-per-second bound), derived into whole frames
+# from the measured period at check time.
+SEPARATION_GUIDELINE_US = 334_000
+
 
 def load_flash_spec(spec_path):
     import sys
@@ -431,15 +452,21 @@ def check_flash(path, fspec, fps=30.0):
                        f"{PINNED_DECODE!r}; the decode "
                        "is a property of the format, "
                        "failing closed"), {}
-    delta = float(fspec["luma_delta"])
-    dark_max = float(fspec["dark_mean_max"])
-    area_frac = float(fspec["area_frac"])
-    red_line = float(fspec["red_ratio"])
-    max_in_window = int(fspec["max_flashes_in_window"])
-    sep_us = int(round(float(
-        fspec["min_separation_ms"]) * 1000.0))
-    window_us = int(round(float(fspec["window_s"])
-                          * 1_000_000.0))
+    # v2.11 Batch 17 (B17-4): the verdict values are
+    # CODE CONSTANTS at the shipped values — they
+    # left the spec because a spec that could retune
+    # them could disarm this safety gate in-range
+    # (P-1: min_separation_ms 0.0004 loaded and the
+    # separation rounded to 0, so every flash stood
+    # alone and the window count could never fire).
+    # The spec's flash group now carries only the
+    # decode class.
+    delta = LUMA_DELTA
+    dark_max = DARK_MEAN_MAX
+    area_frac = AREA_FRAC
+    red_line = RED_RATIO
+    max_in_window = MAX_FLASHES_IN_WINDOW
+    window_us = int(round(WINDOW_S * 1_000_000.0))
 
     # ---- input precondition (CFR, timestamps
     # present): refuse what cannot be measured.
@@ -456,11 +483,21 @@ def check_flash(path, fspec, fps=30.0):
                        "rate (VFR); the file is not "
                        "measurable here, failing "
                        "closed"), {}
+    # The separation is DERIVED from the measured
+    # period (B17-4): the 334 ms guideline (the
+    # 3-per-second photosensitivity bound) in whole
+    # frames — sep_frames = ceil(334000 / period),
+    # sep_us = sep_frames x period. A spec-carried
+    # millisecond value could round the separation
+    # to zero frames (P-1); a frame count cannot.
+    sep_frames = -(-SEPARATION_GUIDELINE_US
+                   // period_us)
+    sep_us = sep_frames * period_us
     # trailing-baseline window: the separation
-    # window in frames, from the measured period
-    # (a frame COUNT only — every timing verdict
-    # below uses the integer microsecond stamps).
-    trail_n = max(1, int(round(sep_us / period_us)))
+    # window in frames (a frame COUNT only — every
+    # timing verdict below uses the integer
+    # microsecond stamps).
+    trail_n = max(1, sep_frames)
     width, height = _probe_stream(path)
     if not width or not height:
         return False, ("flash: video stream "

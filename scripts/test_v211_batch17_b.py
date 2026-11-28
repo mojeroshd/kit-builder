@@ -996,7 +996,9 @@ def section_sync(td):
     spec = json.loads((SRC / "deliverable-spec.json")
                       .read_text())
     mspec = spec["media"]
-    parity = float(spec["av_parity"]["max_abs_s"])
+    # B17-4 migration: the parity bound is a code
+    # constant in final_gates now (it left the spec).
+    parity = fg.AV_PARITY_MAX_ABS_S
 
     def grid_fail_lines(p):
         fl, _meas = fg.media_check(str(p), mspec,

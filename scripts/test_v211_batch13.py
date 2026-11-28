@@ -257,11 +257,19 @@ def b13_1():
                str(SPEC_PATH))
         return
     spec = json.loads(SPEC_PATH.read_text())
+    # B17-4 migration: the loudness band and the
+    # parity bound are code constants in final_gates
+    # now (they left the spec); the ratified VALUES
+    # are asserted at their new address.
+    fg13 = load_module("final_gates_b13_1",
+                       TOOLS / "final_gates.py")
     expect("B13-1 spec carries the ratified values",
-           spec["loudness"]["integrated_min_lufs"] == -15.5
-           and spec["loudness"]["integrated_max_lufs"] == -14.5
-           and spec["loudness"]["true_peak_max_dbtp"] == -1.0
-           and spec["av_parity"]["max_abs_s"] == 0.05
+           fg13.LOUDNESS_MIN_LUFS == -15.5
+           and fg13.LOUDNESS_MAX_LUFS == -14.5
+           and fg13.TRUE_PEAK_MAX_DBTP == -1.0
+           and fg13.AV_PARITY_MAX_ABS_S == 0.05
+           and "loudness" not in spec
+           and "av_parity" not in spec
            and spec["music"]["ratio_tolerance_db"] == 1.0
            and spec["media"]["video_bitrate_floor_kbps"] == 8000)
 
@@ -289,15 +297,41 @@ def b13_2(td):
                ("frame_count", "av_parity", "silence", "black",
                 "loudness", "media", "flash")),
            r.stdout[-300:])
-    m = mutated_spec(td, **{"loudness.integrated_min_lufs": -14.2})
+    # B17-4 migration: the loudness band and the
+    # parity bound are code constants — a spec
+    # carrying those groups refuses at load, so the
+    # old "retune the bound via spec" mutations are
+    # now load refusals (the gate cannot be retuned
+    # by a spec at all).
+    def legacy_spec(name, group, values):
+        doc = json.loads(SPEC_PATH.read_text())
+        doc[group] = values
+        out = Path(td) / name
+        out.write_text(json.dumps(doc))
+        return out
+
+    m = legacy_spec("spec-legacy-band.json", "loudness",
+                    {"integrated_min_lufs": -14.2,
+                     "integrated_max_lufs": -14.5,
+                     "true_peak_max_dbtp": -1.0})
     r = final_gates(master, 90, spec=m)
-    expect("B13-2 mutation: narrowed loudness band FAILs",
-           r.returncode == 1 and "loudness" in r.stdout,
+    expect("B13-2 mutation: a spec carrying the "
+           "loudness group is REFUSED at load (the "
+           "band is a code constant since B17-4)",
+           r.returncode == 1
+           and "cannot load deliverable spec" in r.stdout
+           and "loudness" in r.stdout,
            r.stdout[-300:])
-    m = mutated_spec(td, **{"loudness.true_peak_max_dbtp": -6.0})
+    m = legacy_spec("spec-legacy-tp.json", "loudness",
+                    {"integrated_min_lufs": -15.5,
+                     "integrated_max_lufs": -14.5,
+                     "true_peak_max_dbtp": -6.0})
     r = final_gates(master, 90, spec=m)
-    expect("B13-2 mutation: lowered TP ceiling FAILs",
-           r.returncode == 1 and "loudness" in r.stdout,
+    expect("B13-2 mutation: a spec carrying a lowered "
+           "TP ceiling is REFUSED at load",
+           r.returncode == 1
+           and "cannot load deliverable spec" in r.stdout
+           and "loudness" in r.stdout,
            r.stdout[-300:])
     m = mutated_spec(td, **{"media.video_bitrate_floor_kbps":
                              20000})
@@ -305,18 +339,23 @@ def b13_2(td):
     expect("B13-2 mutation: raised bitrate floor FAILs media",
            r.returncode == 1 and "media" in r.stdout,
            r.stdout[-300:])
-    # parity probe: audio 30 ms short — PASS at 50 ms, FAIL
-    # when the spec is tightened to 10 ms.
+    # parity probe: audio 30 ms short — PASSes at the
+    # (code-constant) 50 ms bound; a spec cannot
+    # tighten it to 10 ms any more.
     short = Path(td) / "short.mp4"
     encode_master(short, "noise", seconds=3.0, gain_db=gain,
                   audio_s=2.97)
     r = final_gates(short, 90)
     expect("B13-2 30 ms parity PASSes at the 50 ms bound",
            r.returncode == 0, r.stdout[-300:])
-    m = mutated_spec(td, **{"av_parity.max_abs_s": 0.01})
+    m = legacy_spec("spec-legacy-parity.json", "av_parity",
+                    {"max_abs_s": 0.01})
     r = final_gates(short, 90, spec=m)
-    expect("B13-2 mutation: 10 ms parity bound FAILs the "
-           "30 ms master", r.returncode == 1
+    expect("B13-2 mutation: a spec carrying a 10 ms "
+           "parity bound is REFUSED at load (the bound "
+           "is a code constant since B17-4)",
+           r.returncode == 1
+           and "cannot load deliverable spec" in r.stdout
            and "av_parity" in r.stdout, r.stdout[-300:])
     return gain
 

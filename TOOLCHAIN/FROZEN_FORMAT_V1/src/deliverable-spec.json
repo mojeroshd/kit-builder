@@ -1,7 +1,4 @@
 {
-  "av_parity": {
-    "max_abs_s": 0.05
-  },
   "black": {
     "detect_min_s": 0.9,
     "fail_event_s": 1.0,
@@ -16,19 +13,7 @@
     "max_offset_s": 0.5
   },
   "flash": {
-    "area_frac": 0.25,
-    "dark_mean_max": 204,
-    "decode": "bt1886_limited",
-    "luma_delta": 25.5,
-    "max_flashes_in_window": 3,
-    "min_separation_ms": 334,
-    "red_ratio": 0.8,
-    "window_s": 1.0
-  },
-  "loudness": {
-    "integrated_max_lufs": -14.5,
-    "integrated_min_lufs": -15.5,
-    "true_peak_max_dbtp": -1.0
+    "decode": "bt1886_limited"
   },
   "media": {
     "audio_bitrate_floor_kbps": 192,

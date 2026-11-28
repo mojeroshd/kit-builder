@@ -161,8 +161,27 @@ def flash_clips(td):
     # grain: a fixed textured scene + small per-frame
     # noise (the batch-13 §3.3 grain shape, at clip
     # scale).
+    # Segment C adjudication (B17-5 interaction): the
+    # base is a SCENE-shaped texture (smooth gradient
+    # field). The original per-pixel white-noise base
+    # is, under the whole-frame checker, genuinely a
+    # near-full-frame rapid change on ~98% of tiles —
+    # the checker is right about it, and it is not
+    # what "grain on a scene" means. Verified
+    # standalone (runtime/b17c/a9-repro*.py): the
+    # white-noise base FAILs with 31 flashes counted;
+    # this scene base with the SAME sigma-6 grain
+    # PASSes. The subject — grain must not false-fire
+    # the flash gate — is unchanged.
     rng = np.random.default_rng(11)
-    base = (rng.random((FH, FW, 3)) * 255).astype(np.uint8)
+    yy, xx = np.mgrid[0:FH, 0:FW]
+    base1 = (90 + 60 * np.sin(xx / 300.0)
+             + 40 * np.cos(yy / 200.0)
+             + 30 * np.sin((xx + yy) / 90.0))
+    base1 = np.clip(base1, 0, 255).astype(np.uint8)
+    base = np.stack([base1, (base1 * 0.92).astype(np.uint8),
+                     (base1 * 0.85).astype(np.uint8)],
+                    axis=-1)
     frames = []
     for i in range(FN):
         nz = rng.normal(0, 6, (FH, FW, 3))
@@ -313,8 +332,16 @@ def b14_a11_d(td):
     expect("B14-D2 final_gates prints the shipped spec's "
            "sha256", f"spec_sha256={h}" in r.stdout,
            r.stdout[:300])
-    m = mutated_spec(td, **{"loudness.true_peak_max_dbtp":
-                             -6.0})
+    # B17-4 migration: the override mutation moves a
+    # surviving key (the loudness group left the spec;
+    # the subject is the printed hash + the bind).
+    # The bitrate floor cannot carry it any more: a
+    # floor above the shipped ceiling refuses at
+    # LOAD under the B17-4 cross-field rule (ceiling
+    # must sit inside [floor, maxrate]), before any
+    # hash prints. The dims key keeps the shape:
+    # loadable, its own hash printed, the run FAILs.
+    m = mutated_spec(td, **{"media.width": 160})
     mh = hashlib.sha256(m.read_bytes()).hexdigest()
     r2 = final_gates(master, 90, spec=m)
     expect("B14-D2 a --spec override is loud (its own "
