@@ -372,6 +372,42 @@ section b17_hark, unless named otherwise.)
   header naming a claim column, is never X5 corpus
   wherever it sits (suite B17-H6/6b).
 
+### Coordinator acceptance — Segment A (2026-11-28)
+Two-stage acceptance (spec compliance, then quality) by the
+coordinator on the committed tree (fee8af4 / 38057b4 / b75a126):
+independent re-runs — test_v211_batch17_a.py 63/63 PASS;
+test_v211_batch16.py 180 PASS / 0 FAIL (re-run after the first
+acceptance attempt died on a full /tmp: three leaked b16-*
+suite tempdirs, 511 MB of the 512 MB tmpfs; suites now run
+with TMPDIR on the roomy disk). Builder-cited regression sets
+(batch13 / batch15 / batch15_h / trust_model / episode_state)
+match the baseline snapshot's recorded failure sets.
+Adjudications on the builder's stops and deviations:
+- B17-2 receipt_stripped / exit_status deletion — STOP
+  ACCEPTED. The executed DuckA-F2 construction is closed by
+  the layers re-derivation (B17-A2-5/5b); the deletion would
+  contradict Batch 16's recorded C3(ii) decision and two
+  standing controls, and the Batch 17 design pass did not
+  cite C3(ii). The item stays unticked above with its
+  evidence; re-decision belongs to شورا, not this build.
+- B17-2 stage-when-named reading — ACCEPTED (expires
+  REQUIRED stands; the one stage-less row is the toolchain's
+  own CE-B15-B1 chain row; the executed cross-stage shape
+  refuses).
+- B17-11 episode-id allowlist not adopted — ACCEPTED
+  (timestamp leg equivalent on every record_stage-
+  constructible case; the episode string is self-declared
+  metadata, the class this group exists to kill).
+- S-F5 / S-r7v (Hark) — dispositioned as the grandfathering
+  boundary: a hand-written markerless date-only pre-cutoff
+  packet is indistinguishable from the shipped E1–E8
+  packets and keeps legacy treatment; no NEW episode can
+  acquire the shape through the record tool (it stamps
+  current dates and markers; full-timestamp pre-cutoff
+  first seals are governed under B17-11(b)). Pinned design,
+  not a fix target.
+Segment A ACCEPTED. Branch pushed at acceptance.
+
 ## Segment B — media measurement
 
 ### B17-5 Flash model (Q2: drop tiles, 2–1)
