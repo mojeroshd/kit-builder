@@ -482,3 +482,8 @@ Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 - L476 (render): Cache validity is recomputed from the inputs at check time, never read from the cache's own record
 - L477 (render): A failed clean-vs-incremental comparison must not advance its own schedule
 - L478 (build): A suite that compares files across checkouts makes sweep results depend on environment state outside the tree
+- L479 (build): A synthetic master's measured properties are calibrated, never assumed from its encode recipe
+- L480 (build): A migration is verified by running every consumer end-to-end, not by the presence of the new read in the diff
+- L481 (review): A comment or ledger line claiming a fix is not the fix — probe the artifact
+- L482 (build): When values move house, the consumers include test harnesses and staging copies — grep the whole tree for the old home
+- L483 (process): Close-out state lives on disk as it is produced — an interrupted run is recoverable only from its receipts
