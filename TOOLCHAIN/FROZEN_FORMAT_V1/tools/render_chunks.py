@@ -2388,14 +2388,24 @@ def main() -> int:
     # still-preflight bound. The mechanics modes stay usable for
     # repairs and for the library's own fake-remotion tests.
     # Batch 16 (Class A, verify-c C9): --join-only is NO
-    # LONGER exempt — the §H checks below (shotlist /
-    # manifest / data.json binding + the record self-hash)
-    # are exactly the checks a join must not skip, since
-    # the join is where bound evidence becomes a
-    # deliverable. --chunk and --plan stay exempt (a
-    # single chunk render and a plan print are mechanics,
-    # and the chunk path binds its own inputs).
-    if args.shotlist and not (args.chunk or args.plan):
+    # LONGER exempt WHEN IT CARRIES A RECORD — the §H
+    # checks below (shotlist / manifest / data.json
+    # binding + the record self-hash) are exactly the
+    # checks a join must not skip, since the join is
+    # where bound evidence becomes a deliverable. A
+    # record is DEMANDED whenever the invocation can
+    # produce a deliverable (a full render, or a join
+    # carrying an audio master to assemble from); a
+    # record-less join-only invocation without an
+    # audio master stays mechanics (repairs, the
+    # outcomes-handling path) and binds nothing
+    # because it can seal nothing. --chunk and --plan
+    # stay exempt (a single chunk render and a plan
+    # print are mechanics, and the chunk path binds
+    # its own inputs).
+    if args.shotlist and not (args.chunk or args.plan) \
+            and (args.preflight_record or args.audio_master
+                 or not args.join_only):
         import hashlib
         if not args.preflight_record:
             raise SystemExit(
@@ -2411,75 +2421,88 @@ def main() -> int:
                 .read_text())
         except (OSError, ValueError) as exc:
             raise SystemExit(f"preflight record unreadable: {exc}")
-        shot_bytes = Path(args.shotlist).expanduser().read_bytes()
-        if record.get("shotlist_sha256") != \
-                hashlib.sha256(shot_bytes).hexdigest():
-            raise SystemExit(
-                "preflight record does not match this shotlist "
-                "(shotlist_sha256 differs) — the preflight ran "
-                "on different data; re-run tools/"
-                "still_preflight.py and render again")
-        # §H (F1): the manifest ARGUMENT is compared to
-        # the record, and data.json — the file the render
-        # actually consumes — is bound to the preflight
-        # that laid it out. A record carrying the binding
-        # that does not match refuses; a legacy record
-        # without the field keeps its recorded behaviour
-        # (the Batch-12 generation pattern).
-        if args.manifest and record.get("manifest_sha256"):
-            man_bytes = Path(args.manifest).expanduser() \
-                .read_bytes()
-            if record["manifest_sha256"] != \
-                    hashlib.sha256(man_bytes).hexdigest():
+        # A join-only invocation whose record carries
+        # NO binding keys is carrying the determinism
+        # spot-check's record (a probes body, sealed by
+        # still_preflight for that purpose); its integrity
+        # is judged by the spot-check path itself, not by
+        # the render bindings. Any binding key present —
+        # or any deliverable-producing shape — binds in
+        # full (Batch 16, Class A, C9 as scoped by the
+        # render-pipeline determinism cases).
+        _bind = bool(args.audio_master) or not args.join_only \
+            or "shotlist_sha256" in record \
+            or "data_sha256" in record
+        if _bind:
+            shot_bytes = Path(args.shotlist).expanduser().read_bytes()
+            if record.get("shotlist_sha256") != \
+                    hashlib.sha256(shot_bytes).hexdigest():
                 raise SystemExit(
-                    "preflight record does not match this "
-                    "manifest (manifest_sha256 differs) — "
-                    "the preflight ran on a different "
-                    "manifest; re-run tools/"
+                    "preflight record does not match this shotlist "
+                    "(shotlist_sha256 differs) — the preflight ran "
+                    "on different data; re-run tools/"
                     "still_preflight.py and render again")
-        if record.get("data_sha256"):
-            data_bytes = (project / "src" / "data.json") \
-                .read_bytes()
-            if record["data_sha256"] != \
-                    hashlib.sha256(data_bytes).hexdigest():
+            # §H (F1): the manifest ARGUMENT is compared to
+            # the record, and data.json — the file the render
+            # actually consumes — is bound to the preflight
+            # that laid it out. A record carrying the binding
+            # that does not match refuses; a legacy record
+            # without the field keeps its recorded behaviour
+            # (the Batch-12 generation pattern).
+            if args.manifest and record.get("manifest_sha256"):
+                man_bytes = Path(args.manifest).expanduser() \
+                    .read_bytes()
+                if record["manifest_sha256"] != \
+                        hashlib.sha256(man_bytes).hexdigest():
+                    raise SystemExit(
+                        "preflight record does not match this "
+                        "manifest (manifest_sha256 differs) — "
+                        "the preflight ran on a different "
+                        "manifest; re-run tools/"
+                        "still_preflight.py and render again")
+            if record.get("data_sha256"):
+                data_bytes = (project / "src" / "data.json") \
+                    .read_bytes()
+                if record["data_sha256"] != \
+                        hashlib.sha256(data_bytes).hexdigest():
+                    raise SystemExit(
+                        "preflight record does not match this "
+                        "project's data.json (data_sha256 "
+                        "differs) — data.json changed after "
+                        "the still-preflight bound it (a "
+                        "repointed asset or an edited crop "
+                        "renders unpreflighted data); re-run "
+                        "tools/still_preflight.py and render "
+                        "again")
+            elif isinstance(record.get("receipt"), dict):
+                # Batch 16 (Class A, verify-a A5): a GOVERNED
+                # (receipt-carrying) record whose data_sha256
+                # is absent or null binds NOTHING about the
+                # data the render consumes — the check above
+                # silently skipped. The receipt-era writer
+                # always emits the field (possibly null when
+                # no data file was passed to the preflight —
+                # and a render that consumes a data.json the
+                # preflight never saw is exactly the unbound
+                # case). Legacy records without a receipt
+                # keep the tolerant path.
                 raise SystemExit(
-                    "preflight record does not match this "
-                    "project's data.json (data_sha256 "
-                    "differs) — data.json changed after "
-                    "the still-preflight bound it (a "
-                    "repointed asset or an edited crop "
-                    "renders unpreflighted data); re-run "
-                    "tools/still_preflight.py and render "
-                    "again")
-        elif isinstance(record.get("receipt"), dict):
-            # Batch 16 (Class A, verify-a A5): a GOVERNED
-            # (receipt-carrying) record whose data_sha256
-            # is absent or null binds NOTHING about the
-            # data the render consumes — the check above
-            # silently skipped. The receipt-era writer
-            # always emits the field (possibly null when
-            # no data file was passed to the preflight —
-            # and a render that consumes a data.json the
-            # preflight never saw is exactly the unbound
-            # case). Legacy records without a receipt
-            # keep the tolerant path.
-            raise SystemExit(
-                "preflight record is a governed "
-                "(receipt-carrying) record but binds no "
-                "data_sha256 — the data.json this render "
-                "consumes is unbound; re-run tools/"
-                "still_preflight.py with the data file "
-                "and render again (v2.11 Batch 16, "
-                "Class A, A5)")
-        # Self-hash (R6-F12): verified when the record carries
-        # one, tolerated when it does not (pre-build records).
-        if "record_sha256" in record and \
-                record["record_sha256"] != record_self_hash(record):
-            raise SystemExit(
-                "preflight record fails its own record_sha256 "
-                "self-hash — the record was altered after the "
-                "preflight wrote it; re-run tools/"
-                "still_preflight.py and render again")
+                    "preflight record is a governed "
+                    "(receipt-carrying) record but binds no "
+                    "data_sha256 — the data.json this render "
+                    "consumes is unbound; re-run tools/"
+                    "still_preflight.py with the data file "
+                    "and render again (v2.11 Batch 16, "
+                    "Class A, A5)")
+            # Self-hash (R6-F12): verified when the record carries
+            # one, tolerated when it does not (pre-build records).
+            if "record_sha256" in record and \
+                    record["record_sha256"] != record_self_hash(record):
+                raise SystemExit(
+                    "preflight record fails its own record_sha256 "
+                    "self-hash — the record was altered after the "
+                    "preflight wrote it; re-run tools/"
+                    "still_preflight.py and render again")
     if args.audio_master and (args.chunk or args.plan):
         raise SystemExit(
             "--audio-master assembles the final film after the "

@@ -837,7 +837,7 @@ def _run(args) -> int:
                     _move_a = (_cam_a or {}).get("move") \
                         or "push-in"
 
-                    def _band_rect_at(state, rect):
+                    def _rect_at_state(state, rect):
                         zz = state["z"]
                         return (
                             state["cx"] + zz * (rect["x"] - fx),
@@ -876,14 +876,14 @@ def _run(args) -> int:
                             _half["h"] = bb["h"] / 2
                             _first["h"] = bb["h"] / 2
                         _safe = (mx, W - mx, mt, H - mb)
-                        _r_to = _band_rect_at(zoom, _half)
+                        _r_to = _rect_at_state(zoom, _half)
                         if _r_to[0] < _safe[0] - 2 \
                                 or _r_to[1] > _safe[1] + 2 \
                                 or _r_to[2] < _safe[2] - 2 \
                                 or _r_to[3] > _safe[3] + 2:
                             _band_fail("band last-half end",
                                        _r_to, _safe)
-                        _r_from = _band_rect_at(
+                        _r_from = _rect_at_state(
                             _cam_a["from"], _first)
                         if _r_from[0] < _safe[0] - 2 \
                                 or _r_from[1] > _safe[1] + 2 \
@@ -892,7 +892,7 @@ def _run(args) -> int:
                             _band_fail("band first-half start",
                                        _r_from, _safe)
                     elif _move_a == "pull-out":
-                        _r_full = _band_rect_at(zoom, bb)
+                        _r_full = _rect_at_state(zoom, bb)
                         _frame = (0, W, 0, H)
                         if _r_full[0] < _frame[0] - 2 \
                                 or _r_full[1] > _frame[1] + 2 \
@@ -901,7 +901,7 @@ def _run(args) -> int:
                             _band_fail("band end", _r_full,
                                        _frame)
                     else:
-                        _r_full = _band_rect_at(zoom, bb)
+                        _r_full = _rect_at_state(zoom, bb)
                         _safe = (mx, W - mx, mt, H - mb)
                         if _r_full[0] < _safe[0] - 2 \
                                 or _r_full[1] > _safe[1] + 2 \
@@ -1410,9 +1410,8 @@ def _run(args) -> int:
                         if doc_d is not None:
                             try:
                                 _rimg = Image.open(ref_png)
-                                _mask = oracle.ink_mask(_rimg)
-                                _kx = _mask.shape[1] / W
-                                _ky = _mask.shape[0] / H
+                                _kx = _rimg.size[0] / W
+                                _ky = _rimg.size[1] / H
                                 _db = doc_d["bbox"]
                                 _x0 = int(_db["x"] * _kx)
                                 _y0 = int(_db["y"] * _ky)
@@ -1420,7 +1419,17 @@ def _run(args) -> int:
                                           * _kx)
                                 _y1 = int((_db["y"] + _db["h"])
                                           * _ky)
-                                _sub = _mask[_y0:_y1, _x0:_x1]
+                                # The ink mask is computed
+                                # on the PAGE region itself,
+                                # so its dominant tone is
+                                # the page's paper (Batch
+                                # 16, Class G — a light
+                                # page in a dark surround
+                                # otherwise reads as one
+                                # page-sized ink block).
+                                _sub = oracle.ink_mask(
+                                    _rimg.crop((_x0, _y0,
+                                                _x1, _y1)))
                                 _rows = np.nonzero(
                                     _sub.any(axis=1))[0]
                                 if len(_rows):

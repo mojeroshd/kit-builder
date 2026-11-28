@@ -1199,15 +1199,12 @@ def cmd_upload(args):
     live in cmd_set_visibility."""
     metadata = parse_publication_package(Path(args.package).read_text(encoding="utf-8"), args.title)
     body = build_video_body(metadata, args.category_id)
-    client = load_client(args.client)
-    token = access_token(client, args.token)
-    verify_channel(token)
-    print(f"channel verified: Time And Ledger ({EXPECTED_CHANNEL_ID})")
     caption_binding = None
     if args.captions:
         # Class U: the caption checks run BEFORE any
-        # upload traffic — a video whose captions the
-        # seal refuses is not uploaded at all.
+        # network or upload traffic at all — a video
+        # whose captions the seal refuses is not
+        # uploaded, and the refusal costs no API call.
         if not getattr(args, "state", None) \
                 or not getattr(args, "alignment", None):
             raise UploadError(
@@ -1224,6 +1221,10 @@ def cmd_upload(args):
               "final_package record (hash bound) and "
               "validate_srt at the ±100 ms construction "
               "bound (narration alignment).")
+    client = load_client(args.client)
+    token = access_token(client, args.token)
+    verify_channel(token)
+    print(f"channel verified: Time And Ledger ({EXPECTED_CHANNEL_ID})")
     video_id = resumable_upload(token, body, args.video)
     print(f"video id: {video_id}")
     print(f"Studio: https://studio.youtube.com/video/{video_id}/edit")

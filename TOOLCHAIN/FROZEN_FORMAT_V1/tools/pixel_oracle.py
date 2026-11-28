@@ -193,15 +193,26 @@ INK_DROP_SUM = 120  # 3 channels x INK_DROP's 40 levels
 def ink_mask(img):
     """Glyph ink, page-relative and TWO-SIDED (v2.11
     Batch 16, Class G — the Xingchi light-ink shape):
-    ink is a pixel deviating from the page's own
-    background (the median channel-sum) by more than
-    the shared drop, in EITHER direction. The old
-    absolute dark-only rule (sum < 300) found NO ink
-    on a dark page with light type — the derivation
-    reported no lines and every downstream judgement
-    (band containment included) went vacuous. The
-    drop matches measure_text_block's INK_DROP so
-    derivation and containment share ONE ink
+    ink is a pixel deviating from the given image's
+    dominant tone (the median channel-sum) by more
+    than the shared drop, in EITHER direction. The
+    old absolute dark-only rule (sum < 300) found
+    NO ink on a dark page with light type — the
+    derivation reported no lines and every
+    downstream judgement (band containment
+    included) went vacuous. PAGE-RELATIVE is the
+    caller's framing: callers pass the page region
+    (check_render crops to the doc bbox; slicing
+    crops to the page's columns and the band's
+    rows), so the dominant tone is the PAGE's, and
+    a light page in a dark surround reads by its
+    own paper, not by the surround. (A local-mean
+    background was tried and rejected in this
+    batch: dense glyph fields drag the blur, and
+    the paper between rows read as ink — the Batch
+    7 D2 replica merged into one page-sized line.)
+    The drop matches measure_text_block's INK_DROP
+    so derivation and containment share ONE ink
     definition."""
     arr = _arr(img)
     sums = arr.sum(axis=2)
@@ -222,8 +233,24 @@ def slicing(img_without, bounds, x_range=None):
     surround itself as ink straddling every boundary.
     When given, the test is confined to the page's
     columns."""
-    ink = ink_mask(img_without)
     x, y, w, h = _rect(bounds)
+    if x_range is not None:
+        # The mask is computed on the page's own
+        # region (its columns, the band's rows), so
+        # the ink definition's dominant tone is the
+        # page's paper — a light page in a dark
+        # surround no longer reads as one ink block
+        # (Batch 16, Class G).
+        arr = _arr(img_without)
+        cx0 = max(0, int(x_range[0]))
+        cx1 = min(arr.shape[1], int(x_range[1]))
+        ry0 = max(0, y - 2)
+        ry1 = min(arr.shape[0], y + h + 2)
+        ink = ink_mask(arr[ry0:ry1, cx0:cx1])
+        ink = np.pad(ink, ((ry0, arr.shape[0] - ry1),
+                           (cx0, arr.shape[1] - cx1)))
+    else:
+        ink = ink_mask(img_without)
     x1 = min(ink.shape[1], x + w)
     if x_range is not None:
         x = max(x, int(x_range[0]))

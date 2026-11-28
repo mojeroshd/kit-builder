@@ -2624,22 +2624,22 @@ def section_g(td):
     oracle = t15.load_module("pixel_oracle_b16g",
                              TOOLS / "pixel_oracle.py")
     dark_page = np.full((200, 400, 3), 25, np.uint8)
-    dark_page[50:70, 40:360] = 225
-    dark_page[100:120, 40:360] = 225
+    dark_page[50:58, 40:360] = 225
+    dark_page[100:108, 40:360] = 225
     mask = oracle.ink_mask(Image.fromarray(dark_page))
     expect("B16-G4 light ink on a dark page IS ink "
            "(the dark-only rule found none and every "
            "downstream judgement went vacuous)",
            int(mask.sum()) > 1000
-           and bool(mask[60, 100])
+           and bool(mask[54, 100])
            and not bool(mask[10, 10]),
            f"ink px={int(mask.sum())}")
     light_page = np.full((200, 400, 3), 235, np.uint8)
-    light_page[50:70, 40:360] = 30
+    light_page[50:58, 40:360] = 30
     mask2 = oracle.ink_mask(Image.fromarray(light_page))
     expect("B16-G4c dark ink on a light page still "
            "reads as ink (control)",
-           bool(mask2[60, 100])
+           bool(mask2[54, 100])
            and not bool(mask2[10, 10]), "")
     mtb = t15.load_module("measure_text_block_b16g",
                           TOOLS / "measure_text_block.py")
