@@ -796,7 +796,35 @@ def _run(args) -> int:
             if zoom:
                 db = doc_el["bbox"]
                 gates = limits.get("gates") or {}
-                band_el_a = next((e for e in els if e["kind"] == "band"), None)
+
+                def _req(group, key):
+                    # Batch 17 (B17-6): fail-closed limits
+                    # resolution. The docpage/band rules
+                    # below used to read their values with
+                    # literal fallbacks (gates.get(key,
+                    # 1.5)) — a limits file that lost a
+                    # key silently re-judged every shot by
+                    # a number buried in this code. The
+                    # checker carries NO fallback now: an
+                    # absent value is an F line naming the
+                    # key, and the judgement that needed
+                    # it does not run. Production limits
+                    # carry every key (verified against
+                    # this file's old literals in the
+                    # Batch 17 ledger), so no production
+                    # verdict moves.
+                    v = (limits.get(group) or {}).get(key)
+                    if v is None:
+                        F(f"{sid}: limits {group}.{key} is "
+                          f"absent — the rule it feeds "
+                          f"cannot be judged (fail closed, "
+                          f"no literal fallback)")
+                    return v
+
+                band_els_a = [e for e in els
+                              if e["kind"] == "band"]
+                band_el_a = band_els_a[0] \
+                    if band_els_a else None
                 if band_el_a is None:
                     # LAYOUT TEST (iteration -04): for a BAND-LESS
                     # DocPage the push-in's landing is the document's
@@ -832,13 +860,14 @@ def _run(args) -> int:
                     # containsAt), not the safe margins. Judging
                     # every move by the push-in rule false-failed
                     # honest pans and pull-outs.
-                    bb = band_el_a["bbox"]
                     fx = db["x"] + db["w"] / 2
                     fy = db["y"] + db["h"] / 2
-                    glob_a = limits.get("global") or {}
-                    mx = glob_a["safe_margin_x_frac"] * W
-                    mt = glob_a["safe_margin_top_frac"] * H
-                    mb = glob_a["safe_margin_bottom_frac"] * H
+                    _smx = _req("global", "safe_margin_x_frac")
+                    _smt = _req("global", "safe_margin_top_frac")
+                    _smb = _req("global", "safe_margin_bottom_frac")
+                    _band_ok = None not in (_smx, _smt, _smb)
+                    if _band_ok:
+                        mx, mt, mb = _smx * W, _smt * H, _smb * H
                     _cam_a = doc_el.get("cam") \
                         if isinstance(doc_el.get("cam"), dict) \
                         else None
@@ -867,66 +896,74 @@ def _run(args) -> int:
                             f"{bounds[3]:.0f}) "
                             f"(band-in-frame rule, format v2.0)")
 
-                    if _move_a in ("pan-h", "pan-v") \
-                            and _cam_a is not None \
-                            and isinstance(
-                                _cam_a.get("from"), dict):
-                        _axis = "x" if _move_a == "pan-h" \
-                            else "y"
-                        _half = dict(bb)
-                        _first = dict(bb)
-                        if _axis == "x":
-                            _half["x"] = bb["x"] + bb["w"] / 2
-                            _half["w"] = bb["w"] / 2
-                            _first["w"] = bb["w"] / 2
-                        else:
-                            _half["y"] = bb["y"] + bb["h"] / 2
-                            _half["h"] = bb["h"] / 2
-                            _first["h"] = bb["h"] / 2
-                        _safe = (mx, W - mx, mt, H - mb)
-                        _r_to = _rect_at_state(zoom, _half)
-                        if _r_to[0] < _safe[0] - 2 \
-                                or _r_to[1] > _safe[1] + 2 \
-                                or _r_to[2] < _safe[2] - 2 \
-                                or _r_to[3] > _safe[3] + 2:
-                            _band_fail("band last-half end",
-                                       _r_to, _safe)
-                        _r_from = _rect_at_state(
-                            _cam_a["from"], _first)
-                        if _r_from[0] < _safe[0] - 2 \
-                                or _r_from[1] > _safe[1] + 2 \
-                                or _r_from[2] < _safe[2] - 2 \
-                                or _r_from[3] > _safe[3] + 2:
-                            _band_fail("band first-half start",
-                                       _r_from, _safe)
-                    elif _move_a == "pull-out":
-                        _r_full = _rect_at_state(zoom, bb)
-                        _frame = (0, W, 0, H)
-                        if _r_full[0] < _frame[0] - 2 \
-                                or _r_full[1] > _frame[1] + 2 \
-                                or _r_full[2] < _frame[2] - 2 \
-                                or _r_full[3] > _frame[3] + 2:
-                            _band_fail("band end", _r_full,
-                                       _frame)
-                    else:
-                        _r_full = _rect_at_state(zoom, bb)
-                        _safe = (mx, W - mx, mt, H - mb)
-                        if _r_full[0] < _safe[0] - 2 \
-                                or _r_full[1] > _safe[1] + 2 \
-                                or _r_full[2] < _safe[2] - 2 \
-                                or _r_full[3] > _safe[3] + 2:
-                            _band_fail("band end", _r_full,
-                                       _safe)
+                    # Batch 17 (B17-6): EVERY band is judged,
+                    # not only the first — a second band
+                    # leaving the frame passed when the
+                    # first was clean (Hark G medium).
+                    for _band_el in band_els_a:
+                        bb = _band_el["bbox"]
+                        if _band_ok and _move_a in ("pan-h", "pan-v") \
+                                and _cam_a is not None \
+                                and isinstance(
+                                    _cam_a.get("from"), dict):
+                            _axis = "x" if _move_a == "pan-h" \
+                                else "y"
+                            _half = dict(bb)
+                            _first = dict(bb)
+                            if _axis == "x":
+                                _half["x"] = bb["x"] + bb["w"] / 2
+                                _half["w"] = bb["w"] / 2
+                                _first["w"] = bb["w"] / 2
+                            else:
+                                _half["y"] = bb["y"] + bb["h"] / 2
+                                _half["h"] = bb["h"] / 2
+                                _first["h"] = bb["h"] / 2
+                            _safe = (mx, W - mx, mt, H - mb)
+                            _r_to = _rect_at_state(zoom, _half)
+                            if _r_to[0] < _safe[0] - 2 \
+                                    or _r_to[1] > _safe[1] + 2 \
+                                    or _r_to[2] < _safe[2] - 2 \
+                                    or _r_to[3] > _safe[3] + 2:
+                                _band_fail("band last-half end",
+                                           _r_to, _safe)
+                            _r_from = _rect_at_state(
+                                _cam_a["from"], _first)
+                            if _r_from[0] < _safe[0] - 2 \
+                                    or _r_from[1] > _safe[1] + 2 \
+                                    or _r_from[2] < _safe[2] - 2 \
+                                    or _r_from[3] > _safe[3] + 2:
+                                _band_fail("band first-half start",
+                                           _r_from, _safe)
+                        elif _band_ok and _move_a == "pull-out":
+                            _r_full = _rect_at_state(zoom, bb)
+                            _frame = (0, W, 0, H)
+                            if _r_full[0] < _frame[0] - 2 \
+                                    or _r_full[1] > _frame[1] + 2 \
+                                    or _r_full[2] < _frame[2] - 2 \
+                                    or _r_full[3] > _frame[3] + 2:
+                                _band_fail("band end", _r_full,
+                                           _frame)
+                        elif _band_ok:
+                            _r_full = _rect_at_state(zoom, bb)
+                            _safe = (mx, W - mx, mt, H - mb)
+                            if _r_full[0] < _safe[0] - 2 \
+                                    or _r_full[1] > _safe[1] + 2 \
+                                    or _r_full[2] < _safe[2] - 2 \
+                                    or _r_full[3] > _safe[3] + 2:
+                                _band_fail("band end", _r_full,
+                                           _safe)
                 # LAYOUT TEST (iteration -05): the end zoom must sit
                 # inside the visible band — the -04 samples shipped
                 # z = 1.00–1.10 and the pages read as static. Format
                 # v2.0: a BANDED shot whose band cannot fit at 1.5
                 # may land lower, but never below
                 # gates.docpage_band_fit_min_zoom.
-                zmin = gates.get("docpage_min_end_zoom", 1.5)
+                zmin = _req("gates", "docpage_min_end_zoom")
                 if band_el_a is not None:
-                    zmin = gates.get("docpage_band_fit_min_zoom", 1.15)
-                zmax = gates.get("docpage_max_end_zoom", 2.0)
+                    zmin = _req("gates",
+                                "docpage_band_fit_min_zoom")
+                zmax = _req("gates", "docpage_max_end_zoom")
+                _z_ok = zmin is not None and zmax is not None
                 # Batch 16 (Class G, report #4): the end-zoom
                 # range is the PUSH-IN's rule. The layout's
                 # other moves have their own end states
@@ -943,12 +980,12 @@ def _run(args) -> int:
                     or "push-in"
                 _from_z = ((_cam_z or {}).get("from") or {}) \
                     .get("z")
-                if _move_z == "pull-out":
+                if _z_ok and _move_z == "pull-out":
                     if abs(zoom["z"] - 1.0) > 0.011:
                         F(f"{sid}: pull-out end zoom "
                           f"{zoom['z']} is not the full "
                           f"view (z = 1) (visible-zoom rule)")
-                elif _move_z in ("pan-h", "pan-v"):
+                elif _z_ok and _move_z in ("pan-h", "pan-v"):
                     if not (zmin - 0.011 <= zoom["z"]
                             <= zmax + 0.011):
                         F(f"{sid}: pan end zoom {zoom['z']} "
@@ -961,7 +998,7 @@ def _run(args) -> int:
                           f"({_from_z} -> {zoom['z']}) — a "
                           f"pan holds a constant z "
                           f"(visible-zoom rule)")
-                elif _move_z == "pan-zoom":
+                elif _z_ok and _move_z == "pan-zoom":
                     if not (zmin - 0.011 <= zoom["z"]
                             <= zmax + 0.011):
                         F(f"{sid}: pan-zoom end zoom "
@@ -974,7 +1011,7 @@ def _run(args) -> int:
                           f"{abs(zoom['z'] - _from_z):.2f} "
                           f"below the 0.25 minimum "
                           f"(visible-zoom rule)")
-                elif not (zmin - 0.011 <= zoom["z"] <= zmax + 0.011):
+                elif _z_ok and not (zmin - 0.011 <= zoom["z"] <= zmax + 0.011):
                     F(f"{sid}: doc end zoom {zoom['z']} outside [{zmin}, {zmax}] (visible-zoom rule)")
                 # LAND + HOLD + SIZE FLOORS (iteration -06): the
                 # layout records the landing time as zoom.land_s; the
@@ -983,33 +1020,46 @@ def _run(args) -> int:
                 # must start readable and land big (either dimension
                 # may satisfy a floor).
                 if shot["template"] == "DocPage":
-                    glob = limits.get("global") or {}
                     cap_t = ((shot.get("props") or {}).get("caption") or {}).get("text", "")
                     cap_words = sum(1 for t in cap_t.split() if any(c.isalnum() for c in t))
-                    need = max(glob.get("min_hold_s", 1.2),
-                               cap_words / glob.get("hold_words_per_second", 2.5) if cap_t else 0)
+                    _mh = _req("global", "min_hold_s")
+                    _hw = _req("global", "hold_words_per_second")
                     land = zoom.get("land_s")
                     if land is None:
                         F(f"{sid}: DocPage zoom carries no land_s — the push-in would "
                                      f"run the whole shot and leave no reading hold (iteration -06)")
-                    elif shot["duration_s"] - land < need - 0.011:
-                        F(f"{sid}: DocPage final state holds "
-                                     f"{shot['duration_s'] - land:.2f}s < required {need:.2f}s (land-and-hold, iteration -06)")
+                    elif _mh is not None and _hw is not None:
+                        need = max(_mh,
+                                   cap_words / _hw if cap_t else 0)
+                        if shot["duration_s"] - land < need - 0.011:
+                            F(f"{sid}: DocPage final state holds "
+                                         f"{shot['duration_s'] - land:.2f}s < required {need:.2f}s (land-and-hold, iteration -06)")
                     sw, sh_ = db["w"] / W * 100, db["h"] / H * 100
                     ew, eh = sw * zoom["z"], sh_ * zoom["z"]
-                    if (sw < gates.get("docpage_min_start_width_frac", 0.55) * 100
-                            and sh_ < gates.get("docpage_min_start_height_frac", 0.70) * 100):
+                    _swf = _req("gates", "docpage_min_start_width_frac")
+                    _shf = _req("gates", "docpage_min_start_height_frac")
+                    _ewf = _req("gates", "docpage_min_end_width_frac")
+                    _ehf = _req("gates", "docpage_min_end_height_frac")
+                    if None not in (_swf, _shf) and (
+                            sw < _swf * 100
+                            and sh_ < _shf * 100):
                         F(f"{sid}: DocPage starts too small ({sw:.1f}%W / {sh_:.1f}%H) (iteration -06)")
-                    if (ew < gates.get("docpage_min_end_width_frac", 0.85) * 100
-                            and eh < gates.get("docpage_min_end_height_frac", 0.85) * 100):
+                    if None not in (_ewf, _ehf) and (
+                            ew < _ewf * 100
+                            and eh < _ehf * 100):
                         F(f"{sid}: DocPage end state too small ({ew:.1f}%W / {eh:.1f}%H) (iteration -06)")
-                    band_el = next((e for e in els if e["kind"] == "band"), None)
-                    if band_el is not None:
+                    # Batch 17 (B17-6): the draw-window rule
+                    # judges EVERY band, as the landing test
+                    # above now does — the first-band-only
+                    # form let a later band snap on whole.
+                    _draw_min = _req("gates",
+                                     "docpage_band_min_draw_s")
+                    for band_el in band_els_a:
                         draw = band_el.get("draw")
                         if not draw:
                             F(f"{sid}: DocPage band carries no draw window — the highlight "
                                          f"would appear as a complete rectangle (iteration -06)")
-                        elif draw["to"] - draw["from"] < gates.get("docpage_band_min_draw_s", 0.6) - 0.011:
+                        elif _draw_min is not None and draw["to"] - draw["from"] < _draw_min - 0.011:
                             F(f"{sid}: DocPage band draw window "
                                          f"{draw['to'] - draw['from']:.2f}s below the minimum (iteration -06)")
         # statement token integrity (iteration -03 mirror of the
@@ -1302,6 +1352,96 @@ def _run(args) -> int:
             u = min(1.0, max(0.0, u))
             raw = 1.0 - (1.0 + 6.0 * u) * math.exp(-6.0 * u)
             return raw / (1.0 - 7.0 * math.exp(-6.0))
+
+        def _draw_early_bounds(doc_el, bounds_px, kx, ky,
+                               t_s, duration_s):
+            """The band's bounds at an EARLY frame, from
+            its measured end-state bounds (Batch 17,
+            B17-6): invert the measured bounds through
+            the END camera state (the landed state the
+            containment proof assumes) to the band's
+            base rect, then map that rect through the
+            camera state at t_s, reconstructed with the
+            renderer's spring — the same reconstruction
+            face_overlap.doc_chain performs (cam record:
+            from->to over land_s; legacy zoom: 1->z with
+            the centre travelling doc-centre->(cx, cy)).
+            Returns pixel bounds, or None when the
+            camera record cannot be reconstructed (the
+            proof is then INCOMPLETE, never judged on
+            the end-state rect). With no camera record
+            at all, the renderer's <= 1.05 drift is
+            inside the zones' own slack (drawn factor
+            0.85, undrawn offset +0.18) and the measured
+            bounds stand."""
+            if doc_el is None:
+                return bounds_px
+            db = doc_el.get("bbox") or {}
+            if not all(isinstance(db.get(k), (int, float))
+                       for k in ("x", "y", "w", "h")):
+                return None
+            fx = db["x"] + db["w"] / 2
+            fy = db["y"] + db["h"] / 2
+            cam = doc_el.get("cam") \
+                if isinstance(doc_el.get("cam"), dict) \
+                else None
+            zoom_rec = doc_el.get("zoom") \
+                if isinstance(doc_el.get("zoom"), dict) \
+                else None
+            zend = _eff_zoom(doc_el)
+            if zend is None:
+                if cam is None and zoom_rec is None:
+                    return bounds_px
+                return None
+            if not all(isinstance(zend.get(k), (int, float))
+                       for k in ("z", "cx", "cy")) \
+                    or zend["z"] == 0:
+                return None
+            bx, by, bw, bh = bounds_px
+            gx0 = fx + (bx / kx - zend["cx"]) / zend["z"]
+            gx1 = fx + ((bx + bw) / kx
+                        - zend["cx"]) / zend["z"]
+            gy0 = fy + (by / ky - zend["cy"]) / zend["z"]
+            gy1 = fy + ((by + bh) / ky
+                        - zend["cy"]) / zend["z"]
+            if cam is not None:
+                fr, to = cam.get("from"), cam.get("to")
+                if not (isinstance(fr, dict)
+                        and isinstance(to, dict)) \
+                        or not all(
+                        isinstance(fr.get(k), (int, float))
+                        and isinstance(to.get(k),
+                                       (int, float))
+                        for k in ("z", "cx", "cy")):
+                    return None
+                win = cam.get("land_s") \
+                    or zend.get("land_s") or duration_s
+                p = spring_progress(t_s / win) \
+                    if win else 1.0
+                zs = fr["z"] + (to["z"] - fr["z"]) * p
+                cxs = fr["cx"] + (to["cx"] - fr["cx"]) * p
+                cys = fr["cy"] + (to["cy"] - fr["cy"]) * p
+            elif zoom_rec is not None:
+                if not all(isinstance(zoom_rec.get(k),
+                                       (int, float))
+                           for k in ("z", "cx", "cy")):
+                    return None
+                win = zoom_rec.get("land_s") or duration_s
+                p = spring_progress(t_s / win) \
+                    if win else 1.0
+                zs = 1.0 + (zoom_rec["z"] - 1.0) * p
+                cxs = fx + (zoom_rec["cx"] - fx) * p
+                cys = fy + (zoom_rec["cy"] - fy) * p
+            else:
+                return None
+            ex0 = cxs + zs * (gx0 - fx)
+            ex1 = cxs + zs * (gx1 - fx)
+            ey0 = cys + zs * (gy0 - fy)
+            ey1 = cys + zs * (gy1 - fy)
+            return (int(round(min(ex0, ex1) * kx)),
+                    int(round(min(ey0, ey1) * ky)),
+                    int(round(abs(ex1 - ex0) * kx)),
+                    int(round(abs(ey1 - ey0) * ky)))
 
         segments = json.loads(Path(args.segments).read_text())
         gates = limits.get("gates") or {}
@@ -1616,6 +1756,26 @@ def _run(args) -> int:
                                 continue
                             eimg = Image.open(early_png)
                             dp = spring_progress(0.3)
+                            # Batch 17 (B17-6): the zones are
+                            # the band's bounds AT THE EARLY
+                            # FRAME — the measured bounds
+                            # above live at the end camera
+                            # state, and sampling them on the
+                            # early frame judges pixels the
+                            # band only reaches later (a
+                            # push-in that moves its centre
+                            # fooled the proof — Hark G
+                            # medium). Unreconstructable
+                            # camera data makes the proof
+                            # INCOMPLETE, never approximated.
+                            _eb = _draw_early_bounds(
+                                doc_d, (bx, by, bw, bh),
+                                _kx, _ky, early_local / fps,
+                                srec["duration_s"])
+                            if _eb is None:
+                                F(f"highlight proof {sid}: the band's position at the draw frame cannot be reconstructed from the camera record — draw-on proof INCOMPLETE (oracle)")
+                                continue
+                            bx, by, bw, bh = _eb
                             drawn = (bx, by, max(2, int(bw * dp * 0.85)), bh)
                             ux = bx + int(bw * min(0.92, dp + 0.18))
                             undrawn = (ux, by, max(2, bx + bw - ux), bh)

@@ -187,37 +187,59 @@ def measure_band(img_with, img_without, spec_path=None):
                 spec_path)}
 
 
-INK_DROP_SUM = 120  # 3 channels x INK_DROP's 40 levels
+INK_LINEAR_NORM = 0.14  # Euclidean norm of the
+# per-channel LINEAR-light deviation from the page's
+# median background (Batch 17, B17-6b)
 
 
 def ink_mask(img):
     """Glyph ink, page-relative and TWO-SIDED (v2.11
     Batch 16, Class G — the Xingchi light-ink shape):
     ink is a pixel deviating from the given image's
-    dominant tone (the median channel-sum) by more
-    than the shared drop, in EITHER direction. The
-    old absolute dark-only rule (sum < 300) found
-    NO ink on a dark page with light type — the
-    derivation reported no lines and every
-    downstream judgement (band containment
-    included) went vacuous. PAGE-RELATIVE is the
-    caller's framing: callers pass the page region
-    (check_render crops to the doc bbox; slicing
-    crops to the page's columns and the band's
-    rows), so the dominant tone is the PAGE's, and
-    a light page in a dark surround reads by its
-    own paper, not by the surround. (A local-mean
-    background was tried and rejected in this
-    batch: dense glyph fields drag the blur, and
-    the paper between rows read as ink — the Batch
-    7 D2 replica merged into one page-sized line.)
-    The drop matches measure_text_block's INK_DROP
-    so derivation and containment share ONE ink
-    definition."""
-    arr = _arr(img)
-    sums = arr.sum(axis=2)
-    bg = int(np.median(sums))
-    return np.abs(sums - bg) > INK_DROP_SUM
+    dominant tone by more than the drop, in EITHER
+    direction. The old absolute dark-only rule
+    (sum < 300) found NO ink on a dark page with
+    light type — the derivation reported no lines
+    and every downstream judgement (band
+    containment included) went vacuous. PAGE-
+    RELATIVE is the caller's framing: callers pass
+    the page region (check_render crops to the doc
+    bbox; slicing crops to the page's columns and
+    the band's rows), so the dominant tone is the
+    PAGE's, and a light page in a dark surround
+    reads by its own paper, not by the surround.
+    (A local-mean background was tried and rejected
+    in this batch: dense glyph fields drag the
+    blur, and the paper between rows read as ink —
+    the Batch 7 D2 replica merged into one
+    page-sized line.)
+
+    Batch 17 (B17-6b): the definition is now this
+    module's OWN — per-channel sRGB-linear
+    deviation from the per-channel median
+    background, Euclidean norm >= INK_LINEAR_NORM.
+    It deliberately does NOT share
+    measure_text_block's definition: the two
+    measurers previously shared one gamma-domain
+    rule, so the derivation's blind spot (faint
+    ink at bright paper: 224 on 246) was also the
+    containment check's blind spot, and the band
+    'contained' a passage neither of them could
+    see. The constants keep the one implication
+    the gates rely on: for ACHROMATIC ink the
+    derivation fires at linear deviation 0.09,
+    whose norm here is sqrt(3) x 0.09 = 0.156 >=
+    0.14 — oracle ink is a superset of derivation
+    ink on gray pages, and strictly wider on
+    chromatic ink a grayscale derivation cannot
+    see at all."""
+    arr = _arr(img).astype(np.float64) / 255.0
+    lin = np.where(arr <= 0.04045, arr / 12.92,
+                   ((arr + 0.055) / 1.055) ** 2.4)
+    bg = np.median(lin.reshape(-1, lin.shape[2]),
+                   axis=0)
+    dev = np.sqrt(((lin - bg) ** 2).sum(axis=2))
+    return dev >= INK_LINEAR_NORM
 
 
 def slicing(img_without, bounds, x_range=None):
