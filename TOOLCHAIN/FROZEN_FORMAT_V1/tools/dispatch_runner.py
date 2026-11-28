@@ -85,11 +85,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check_runner
 import quota_guard
 from render_chunks import record_self_hash, sha256_file
+from run_rollup import (FAILURE_OUTCOMES, RERUN_CAUSES,
+                        canonical_task_id)
 
 EXIT_BLOCKED = 2
 BLOCKED = "BLOCKED"  # render_chunks.OUTCOME_VOCABULARY
-RERUN_CAUSES = ("defect", "superseded", "timeout", "crash",
-                "environment", "operator")
 
 
 def _stamp(dt):
@@ -215,6 +215,13 @@ def main() -> int:
     ap.add_argument("--task-id",
                     help="default: <steps stem>:<artifact "
                     "name>")
+    ap.add_argument("--supersedes-task-id",
+                    help="the earlier task this run "
+                    "supersedes (a rename / rerun link): "
+                    "recorded as the record's lineage at "
+                    "dispatch time and treated as "
+                    "authoritative by the roll-up "
+                    "(v2.11 Batch 16, Class R, D-B16-R1)")
     args = ap.parse_args()
 
     artifact = Path(args.artifact).expanduser()
@@ -225,20 +232,25 @@ def main() -> int:
         return _refuse(refusal)
     if args.attempt is not None and args.attempt < 1:
         return _refuse("--attempt must be >= 1")
-    if args.attempt is not None and args.attempt > 1 \
+    if args.rerun_cause is not None \
             and args.rerun_cause not in RERUN_CAUSES:
-        return _refuse("attempt > 1 requires --rerun-cause "
-                       "from the W4 vocabulary ("
+        return _refuse("--rerun-cause "
+                       f"{args.rerun_cause!r} not in the "
+                       "W4 vocabulary ("
                        + "/".join(RERUN_CAUSES) + ")")
-    # Task identity (Batch 15, D): a task_id that is empty
-    # or carries padding is refused at validation — the
-    # roll-up normalises identity for grouping, and a
-    # padded id would split one task into two spellings.
-    task_id = args.task_id \
-        or f"{Path(args.steps).stem}:{Path(args.artifact).name}"
-    if not task_id.strip() or task_id != task_id.strip():
-        return _refuse("--task-id must be non-empty and "
-                       "carry no leading/trailing whitespace")
+    # Task identity (Batch 15, D; Batch 16, Class R):
+    # the id is stored CANONICAL — the one normalisation
+    # (run_rollup.canonical_task_id) applied at write
+    # time here and at read time in the roll-up, so
+    # case/whitespace/Unicode/path spellings of one
+    # task are one task everywhere. An id that
+    # canonicalises to nothing is refused.
+    task_id = canonical_task_id(
+        args.task_id
+        or f"{Path(args.steps).stem}:{Path(args.artifact).name}")
+    if not task_id:
+        return _refuse("--task-id must be non-empty "
+                       "after canonicalisation")
     if any(s.get("estimate_minutes") is not None
            for s in steps) and not args.quota_store:
         return _refuse(
@@ -253,13 +265,23 @@ def main() -> int:
     # H21: derive the attempt from the sibling records
     # beside the record path — a rerun that omits the
     # attempt NEVER silently mints a second attempt-1.
-    # The cause derives only from evidence (the artifact
-    # moved -> "superseded"); anything else refuses and
-    # names the missing declaration.
-    def _norm(tid):
-        return " ".join(str(tid).split()).casefold()
-
+    #
+    # Batch 16 (Class R, شورا Q3 hybrid): the runner
+    # NEVER invents a cause from artifact bytes — the
+    # Batch 15 inference (artifact moved -> "superseded")
+    # auto-labelled a plain rerun after REPAIR
+    # "superseded" and hid the defect from the escape
+    # metric (report #4). The hybrid rule: when the
+    # previous attempt FAILED, the cause is DERIVED —
+    # "defect", authoritative, recorded as derived; a
+    # declared cause contradicting the failed verdict
+    # refuses. When the previous attempt did not fail,
+    # the cause must be DECLARED from the closed
+    # vocabulary; a declared "defect" there is the
+    # escaped-defect declaration itself and is accepted
+    # as such (the roll-up counts it, by name).
     siblings = []
+    all_records = []
     rec_dir = Path(args.record).expanduser().parent
     if rec_dir.is_dir():
         for f in sorted(rec_dir.glob("*.json")):
@@ -268,38 +290,99 @@ def main() -> int:
             except (OSError, ValueError):
                 continue
             if isinstance(other, dict) \
-                    and other.get("schema") == "tal-run-record" \
-                    and _norm(other.get("task_id", "")) \
-                    == _norm(task_id):
-                siblings.append(other)
+                    and other.get("schema") == "tal-run-record":
+                all_records.append(other)
+                if canonical_task_id(
+                        other.get("task_id", "")) == task_id:
+                    siblings.append(other)
     max_attempt = max((int(s.get("attempt") or 0)
                        for s in siblings), default=0)
+    latest = max(siblings,
+                 key=lambda s: int(s.get("attempt") or 0),
+                 default=None)
+    # Lineage (Batch 16, D-B16-R1): a declared
+    # supersedes link is resolved NOW, at dispatch
+    # time, against the records beside the record
+    # path — the runner is the actor who knows. A
+    # link naming no existing record refuses (a
+    # lineage to nothing is a fabrication). When the
+    # new task_id has no records of its own, the
+    # superseded task's records are the derivation
+    # base: the continuation carries the lineage's
+    # attempt numbering and its cause is derived
+    # against the superseded task's last verdict —
+    # a renamed defect rerun is attempt n+1 with the
+    # derived/declared cause, never a fresh
+    # attempt-1 that launders the escape.
+    lineage = None
+    if args.supersedes_task_id:
+        _target = canonical_task_id(
+            args.supersedes_task_id)
+        _cands = [r for r in all_records
+                  if canonical_task_id(
+                      r.get("task_id", "")) == _target]
+        if not _cands:
+            return _refuse(
+                "--supersedes-task-id "
+                f"{args.supersedes_task_id!r} names no "
+                "record beside the record path — a "
+                "lineage link is written only against a "
+                "real prior run (v2.11 Batch 16, "
+                "D-B16-R1)")
+        _prev = max(_cands,
+                    key=lambda s: int(s.get("attempt")
+                                      or 0))
+        lineage = {
+            "supersedes_task_id": _target,
+            "supersedes_run_id": _prev.get("run_id")}
+        if not siblings:
+            siblings = _cands
+            max_attempt = max(
+                (int(s.get("attempt") or 0)
+                 for s in siblings), default=0)
+            latest = _prev
+
+    def _cause_for_rerun():
+        """("ok", cause, derived) or ("refuse", msg)."""
+        declared = args.rerun_cause
+        if latest is not None \
+                and latest.get("outcome") in FAILURE_OUTCOMES:
+            if declared is None:
+                return ("ok", "defect", True)
+            if declared == "defect":
+                return ("ok", "defect", False)
+            return ("refuse",
+                    "the previous attempt "
+                    f"{latest.get('attempt')} finished "
+                    f"{latest.get('outcome')} — after a "
+                    "failure the rerun cause is the "
+                    "derived 'defect'; the declared "
+                    f"{declared!r} contradicts the "
+                    "verdict it follows (Q3 hybrid, "
+                    "v2.11 Batch 16)")
+        if declared is None:
+            return ("refuse",
+                    "prior records for this task exist "
+                    f"(max attempt {max_attempt}) — a "
+                    "rerun must declare --rerun-cause "
+                    "from the W4 vocabulary ("
+                    + "/".join(RERUN_CAUSES) + "); the "
+                    "runner never invents one (v2.11 "
+                    "Batch 16, Class R)")
+        return ("ok", declared, False)
+
+    cause_derived = False
     if args.attempt is None:
         if not siblings:
             attempt, cause = 1, None
         else:
             attempt = max_attempt + 1
-            cause = args.rerun_cause
-            if cause is None:
-                latest = max(siblings,
-                             key=lambda s: int(
-                                 s.get("attempt") or 0))
-                if latest.get("artifact_sha256") != bound:
-                    cause = "superseded"
-                else:
-                    return _refuse(
-                        "prior records for this task exist "
-                        f"(max attempt {max_attempt}) and "
-                        "the artifact is unchanged — a rerun "
-                        "must declare --rerun-cause from the "
-                        "W4 vocabulary ("
-                        + "/".join(RERUN_CAUSES) + "); the "
-                        "runner never mints a second "
-                        "attempt-1 by silence (v2.11 "
-                        "Batch 15, H21)")
+            _c = _cause_for_rerun()
+            if _c[0] == "refuse":
+                return _refuse(_c[1])
+            _, cause, cause_derived = _c
     else:
         attempt = args.attempt
-        cause = args.rerun_cause if attempt > 1 else None
         if siblings and attempt <= max_attempt:
             return _refuse(
                 f"--attempt {attempt} but prior records "
@@ -307,6 +390,39 @@ def main() -> int:
                 f"{max_attempt} — a duplicate attempt "
                 "number is a contradiction, not a rerun "
                 "(v2.11 Batch 15, H21)")
+        if attempt > 1:
+            if siblings:
+                _c = _cause_for_rerun()
+                if _c[0] == "refuse":
+                    return _refuse(_c[1])
+                _, cause, cause_derived = _c
+            elif args.rerun_cause is None:
+                return _refuse(
+                    "attempt > 1 requires --rerun-cause "
+                    "from the W4 vocabulary ("
+                    + "/".join(RERUN_CAUSES) + ")")
+            else:
+                cause = args.rerun_cause
+        else:
+            cause = None
+    # Build identity (Batch 16, Class R): the tree
+    # hash of the toolchain that produced the record,
+    # written into EVERY record — the roll-up never
+    # merges lineages across builds.
+    try:
+        _git = subprocess.run(
+            ["git", "-C", str(Path(__file__).resolve()
+                              .parent),
+             "rev-parse", "HEAD^{tree}"],
+            capture_output=True, text=True, timeout=10)
+        build_id = _git.stdout.strip() \
+            if _git.returncode == 0 and _git.stdout.strip() \
+            else None
+    except Exception:
+        build_id = None
+    if not build_id:
+        build_id = "file:" + sha256_file(
+            Path(__file__).resolve())
     started = datetime.now(timezone.utc)
     # H20: the started record — written BEFORE the step
     # loop, with the run's final run_id, outcome
@@ -325,6 +441,9 @@ def main() -> int:
             "steps_file": sha256_file(args.steps)},
         "attempt": attempt,
         "rerun_cause": cause,
+        "rerun_cause_derived": cause_derived,
+        "lineage": lineage,
+        "build_id": build_id,
         "ready_at": _stamp(started),
         "started_at": _stamp(started),
         "finished_at": _stamp(started),
@@ -439,6 +558,9 @@ def main() -> int:
             "steps_file": sha256_file(args.steps)},
         "attempt": attempt,
         "rerun_cause": cause,
+        "rerun_cause_derived": cause_derived,
+        "lineage": lineage,
+        "build_id": build_id,
         "ready_at": _stamp(started),
         "started_at": _stamp(started),
         "finished_at": _stamp(finished),

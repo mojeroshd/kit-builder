@@ -70,6 +70,7 @@ import argparse
 import hashlib
 import json
 import sys
+import unicodedata
 from datetime import datetime
 from pathlib import Path
 
@@ -85,7 +86,17 @@ REQUIRED = ("schema", "schema_version", "run_id",
 KINDS = ("batch", "stage", "chunk", "join", "check",
          "dispatch")
 RERUN_CAUSES = ("defect", "superseded", "timeout",
-                "crash", "environment", "operator")
+                "crash", "environment", "operator",
+                "input_changed", "spec_change")
+# Batch 16 (Class R, شورا Q3 hybrid): the causes a
+# rerun may DECLARE when the previous attempt did not
+# fail — "defect" is not declarable there by choice
+# alone: after a failure the cause is DERIVED
+# ("defect", authoritative); after a PASS a declared
+# "defect" is the escaped-defect signal itself and is
+# counted, never silently relabelled.
+FAILURE_OUTCOMES = ("FAIL", "INCOMPLETE", "ERROR",
+                    "BLOCKED")
 OUTCOMES = ("PASS", "FAIL", "ADJUDICATED",
             "NOT_APPLICABLE", "BLOCKED", "ERROR",
             "INCOMPLETE")
@@ -178,27 +189,77 @@ def validate(rec):
     return reasons
 
 
+_HOMOGLYPHS = {
+    "а": "a", "А": "a", "е": "e", "Е": "e",
+    "о": "o", "О": "o", "р": "p", "Р": "p",
+    "с": "c", "С": "c", "х": "x", "Х": "x",
+    "у": "y", "і": "i", "І": "i", "ј": "j",
+    "Ј": "j", "ѕ": "s", "ԁ": "d", "һ": "h",
+    "В": "b", "К": "k", "М": "m", "Н": "h",
+    "Т": "t",
+}
+
+
+def canonical_task_id(task_id):
+    """THE canonical task identity (v2.11 Batch 16,
+    Class R — verify-a A8, report #4): NFKC-normalised,
+    Unicode format characters (category Cf — zero-width
+    spaces, joiners, BOM) stripped, casefolded,
+    whitespace collapsed, and the "/" path lexically
+    cleaned (empty and "." components dropped, ".."
+    pops the previous component). Written by the
+    dispatch runner at record time and applied again
+    here at read time, so ZWSP/Cyrillic-lookalike/NFD
+    spellings, "a//b", "a/./b" and "a/x/../b" are ONE
+    task in every population, contradiction and
+    metric. The literal id is kept for display."""
+    s = unicodedata.normalize("NFKC", str(task_id))
+    s = "".join(ch for ch in s
+                if unicodedata.category(ch) != "Cf")
+    # Cyrillic homoglyphs (UTS #39's Latin-lookalike
+    # subset): a task spelled with Cyrillic а/е/о/р/с
+    # is the same task, not a population of its own.
+    s = "".join(_HOMOGLYPHS.get(ch, ch) for ch in s)
+    s = s.casefold()
+    parts = []
+    for comp in s.split("/"):
+        comp = " ".join(comp.split())
+        if comp in ("", "."):
+            continue
+        if comp == "..":
+            if parts:
+                parts.pop()
+            continue
+        parts.append(comp)
+    return "/".join(parts)
+
+
 def _norm_task(task_id):
-    """Task identity for grouping (Batch 15, D): case
-    and whitespace variants of a task_id are ONE task —
-    they must not split the population or dodge a
-    contradiction. The literal id is kept for display."""
-    return " ".join(str(task_id).split()).casefold()
+    """Task identity for grouping = the canonical id
+    (Batch 16; Batch 15's case/whitespace rule is the
+    subset of it that did not need Unicode or path
+    cleaning)."""
+    return canonical_task_id(task_id)
 
 
 def stage_of(rec):
     # §H (F7.3): an episode/stage-shaped task_id files
     # under its stage regardless of the record's kind —
     # relabelling the kind must not move a task off its
-    # stage line.
-    if "/" in rec["task_id"]:
-        return rec["task_id"].rsplit("/", 1)[1]
+    # stage line. Batch 16: the split runs on the
+    # CANONICAL id — grouping by the literal spelling
+    # filed case/lookalike variants on different lines
+    # (the Opus minor).
+    tid = canonical_task_id(rec["task_id"])
+    if "/" in tid:
+        return tid.rsplit("/", 1)[1]
     return rec["kind"]
 
 
 def episode_of(rec):
-    if "/" in rec["task_id"]:
-        return rec["task_id"].split("/", 1)[0]
+    tid = canonical_task_id(rec["task_id"])
+    if "/" in tid:
+        return tid.split("/", 1)[0]
     return rec["kind"]
 
 
@@ -277,6 +338,33 @@ def main():
                                     rec["outcome"],
                                     rec["run_id"])
         records.append((f, rec))
+    # Q3 hybrid contradictions (Batch 16, Class R): a
+    # rerun whose previous attempt FAILED carries the
+    # DERIVED cause "defect", authoritatively — a
+    # record declaring any other cause after a failure
+    # contradicts the verdict it follows (the H21
+    # shape: a repair rerun auto-labelled "superseded"
+    # hid the defect from the escape metric).
+    _by_task = {}
+    for _, _rec in records:
+        _by_task.setdefault(_norm_task(_rec["task_id"]),
+                            []).append(_rec)
+    for _tid, _recs in sorted(_by_task.items()):
+        _ordered = sorted(_recs,
+                          key=lambda r: r["attempt"])
+        for _prev, _cur in zip(_ordered, _ordered[1:]):
+            if _cur["attempt"] != _prev["attempt"] + 1:
+                continue
+            if _prev["outcome"] in FAILURE_OUTCOMES \
+                    and _cur.get("rerun_cause") != "defect":
+                contradictions.append(
+                    f"task {_tid} attempt "
+                    f"{_cur['attempt']}: rerun_cause "
+                    f"{_cur.get('rerun_cause')!r} follows "
+                    f"a {_prev['outcome']} attempt — "
+                    f"after a failure the cause is the "
+                    f"derived 'defect', not a declared "
+                    f"label (Q3 hybrid, Batch 16)")
     if rejected or contradictions:
         for r in rejected:
             print(f"roll-up REJECTED {r['file']}: "
@@ -287,108 +375,224 @@ def main():
               f"rejection(s), {len(contradictions)} "
               f"contradiction(s)")
         return 1
-    # population completeness (Batch 14): a task
-    # with records but no attempt-1 record is a
-    # partial population — INCOMPLETE, no metrics.
+    # population completeness (Batch 14, extended
+    # Batch 16): a task with records but no attempt-1
+    # record is a partial population — INCOMPLETE, no
+    # metrics. Batch 16 (verify-a A6/A7): attempt
+    # numbers must be CONTIGUOUS from 1 (a {1,3}
+    # population exited 0 with metrics), and a FINISHED
+    # record carrying outcome INCOMPLETE (a started
+    # record the runner never replaced — a killed run)
+    # makes the population INCOMPLETE too: a lone
+    # INCOMPLETE attempt-1 exited 0 with metrics.
     _all_tasks = {}
     for _, rec in records:
         _all_tasks.setdefault(_norm_task(rec["task_id"]),
                               []).append(rec)
-    incomplete = [(tid, len(recs))
-                  for tid, recs in sorted(
-                      _all_tasks.items())
-                  if not any(r["attempt"] == 1
-                             for r in recs)]
+    incomplete = []
+    for tid, recs in sorted(_all_tasks.items()):
+        for r in recs:
+            if r["outcome"] == "INCOMPLETE":
+                incomplete.append(
+                    (tid, f"attempt {r['attempt']} "
+                          f"(run {r['run_id'][:12]}…) "
+                          f"finished INCOMPLETE — the "
+                          f"population contains an "
+                          f"unfinished run"))
+    tasks = _all_tasks
+    # Lineage (Batch 16, Class R + Hark addendum item
+    # 3; design decision D-B16-R1 in the batch ledger):
+    # tasks are grouped into LINEAGES — a renamed
+    # rerun is the same task. The AUTHORITATIVE link
+    # is the one the DISPATCH RUNNER wrote at dispatch
+    # time (record.lineage.supersedes_task_id): the
+    # actor who knows a rerun supersedes an earlier
+    # task declares it, because byte inference can
+    # never see a byte-changing rename. The Batch 15
+    # artifact-hash link stays as the BACKSTOP for
+    # records the runner did not write. Guards (the
+    # synthesis's "never silently merges"): null/empty
+    # artifact hashes never group; two tasks whose
+    # records carry DIFFERENT build ids are separate
+    # populations and are never merged — the mismatch
+    # is surfaced in the report, not smoothed over.
+    def _builds(tid):
+        return {r.get("build_id")
+                for r in tasks[tid] if r.get("build_id")}
+
+    _mismatches = []
+
+    def _make_union(parent):
+        def _find(x):
+            while parent[x] != x:
+                parent[x] = parent[parent[x]]
+                x = parent[x]
+            return x
+
+        def _union(a, b, why):
+            ba, bb = _builds(a), _builds(b)
+            if ba and bb and ba.isdisjoint(bb):
+                _mismatches.append(
+                    {"tasks": [a, b], "via": why,
+                     "build_ids": sorted(ba | bb)})
+                return
+            ra, rb = _find(a), _find(b)
+            if ra != rb:
+                parent[rb] = ra
+
+        return _find, _union
+
+    # Declared lineage groups (population identity):
+    # canonical task + runner-declared links ONLY.
+    _parent = {tid: tid for tid in tasks}
+    _find, _union = _make_union(_parent)
+    for _tid, _recs in tasks.items():
+        for _r in _recs:
+            _lin = _r.get("lineage")
+            if isinstance(_lin, dict) \
+                    and _lin.get("supersedes_task_id"):
+                _target = _norm_task(
+                    _lin["supersedes_task_id"])
+                if _target in tasks and _target != _tid:
+                    _union(_tid, _target,
+                           "runner-declared lineage")
+    _groups = {}
+    for _tid in tasks:
+        _groups.setdefault(_find(_tid), []).append(_tid)
+    # Extended groups (escape attribution ONLY): the
+    # declared groups plus the artifact-hash backstop.
+    # The backstop never merges populations — two
+    # unrelated tasks that happen to share an artifact
+    # stay two tasks for yield; it only lets a defect
+    # record see the PASS it escaped from (Batch 15's
+    # additive rule, kept).
+    _xparent = dict(_parent)
+    _xfind, _xunion = _make_union(_xparent)
+    _first_art = {}
+    for _tid, _recs in tasks.items():
+        _f = next((r for r in _recs
+                   if r["attempt"] == 1), None)
+        if _f is not None and _f.get("artifact_sha256"):
+            _first_art[_tid] = _f["artifact_sha256"]
+    _by_art = {}
+    for _tid, _art in _first_art.items():
+        _by_art.setdefault(_art, []).append(_tid)
+    for _art, _members in sorted(_by_art.items()):
+        for _other in _members[1:]:
+            _xunion(_members[0], _other,
+                    "attempt-1 artifact hash (backstop)")
+    _xgroups = {}
+    for _tid in tasks:
+        _xgroups.setdefault(_xfind(_tid), []).append(_tid)
+    for _mm in _mismatches:
+        print(f"roll-up LINEAGE NOT MERGED: tasks "
+              f"{_mm['tasks']} link via {_mm['via']} "
+              f"but carry different build ids "
+              f"{_mm['build_ids']} — separate "
+              f"populations (Batch 16, Class R)")
+    # Group completeness (Batch 16, A6/A7): within a
+    # declared group the attempt numbers are exactly
+    # 1..n — a {1,3} population, or a lone attempt-2
+    # with no attempt-1 anywhere in its lineage, is
+    # INCOMPLETE and computes no metrics. (Per-task
+    # before Batch 16; a runner-renamed continuation
+    # legitimately carries its numbering across the
+    # rename, so the unit is the group.)
+    for _root, _members in sorted(_groups.items()):
+        _attempts = sorted(
+            r["attempt"] for _tid in _members
+            for r in tasks[_tid])
+        if _attempts != list(range(1, len(_attempts)
+                                   + 1)):
+            incomplete.append(
+                ("/".join(sorted(_members)),
+                 f"attempts {_attempts} are not "
+                 f"contiguous from 1 across the "
+                 f"lineage"))
     if incomplete:
-        for tid, n in incomplete:
-            print(f"roll-up INCOMPLETE: task {tid} "
-                  f"has {n} record(s) but no "
-                  f"attempt-1 record")
+        for tid, why in incomplete:
+            print(f"roll-up INCOMPLETE: task {tid}: "
+                  f"{why}")
         print("roll-up: INCOMPLETE — partial "
               "population; no metrics computed")
         return 3
-    # metrics (definitions in the module docstring)
-    tasks = {}
-    for _, rec in records:
-        tasks.setdefault(_norm_task(rec["task_id"]),
-                         []).append(rec)
+    # metrics (definitions in the module docstring;
+    # Batch 16: yield per DECLARED lineage group — a
+    # renamed rerun's continuation mints no new task;
+    # escapes counted PER DEFECT RECORD — one escape
+    # no longer hides a second).
     stages = {}
     episodes = {}
-    for task_id, recs in tasks.items():
-        first = next((r for r in recs
-                      if r["attempt"] == 1), None)
-        if first is None:
-            continue
+    _unattributed = []
+
+    def _episode_bucket(rec):
+        return episodes.setdefault(
+            episode_of(rec),
+            {"tasks": 0, "escaped_defects": 0,
+             "unattributed_escapes": 0})
+
+    for _root, _members in sorted(_groups.items()):
+        _recs = [r for _tid in _members
+                 for r in tasks[_tid]]
+        _firsts = [r for r in _recs if r["attempt"] == 1]
+        _first = min(_firsts,
+                     key=lambda r: r["started_at"])
         st = stages.setdefault(
-            stage_of(first),
+            stage_of(_first),
             {"tasks": 0, "first_pass_tasks": 0,
              "total_attempts": 0})
         st["tasks"] += 1
-        st["total_attempts"] += len(recs)
-        if first["outcome"] == "PASS":
+        st["total_attempts"] += len(_recs)
+        if _first["outcome"] == "PASS":
             st["first_pass_tasks"] += 1
-        ep = episodes.setdefault(
-            episode_of(first),
-            {"tasks": 0, "escaped_defects": 0})
-        ep["tasks"] += 1
-        ordered = sorted(recs,
-                         key=lambda r: r["attempt"])
-        if any(r["outcome"] == "PASS" and any(
-                s["attempt"] > r["attempt"]
-                and s.get("rerun_cause") == "defect"
-                for s in ordered)
-                for r in ordered):
-            ep["escaped_defects"] += 1
-    # Lineage escapes (§H-2, report-3 F9b): a defect
-    # rerun RENAMED to a fresh task_id used to escape
-    # attribution — escapes counted within one task_id
-    # string, and the renamed task's fabricated
-    # attempt-1 hid the original task's escape. The
-    # mechanical link is artifact_sha256 (a REQUIRED
-    # field for every record kind). This block is
-    # ADDITIVE: the within-task rule above is untouched;
-    # a lineage (tasks sharing an attempt-1 artifact)
-    # with a PASS in one task and a defect-cause record
-    # bound to the lineage artifact in ANOTHER task —
-    # and no within-task escape already counted for any
-    # member — adds exactly one escape, under the
-    # episode of the PASS-holding task.
-    _own_escaped = set()
-    for _tid, _recs in tasks.items():
-        _ordered = sorted(_recs, key=lambda r: r["attempt"])
-        if any(r["outcome"] == "PASS" and any(
-                s["attempt"] > r["attempt"]
-                and s.get("rerun_cause") == "defect"
-                for s in _ordered) for r in _ordered):
-            _own_escaped.add(_tid)
-    _lineage_of = {}
-    for _tid, _recs in tasks.items():
-        _f = next((r for r in _recs if r["attempt"] == 1),
-                  None)
-        if _f is not None:
-            _lineage_of[_tid] = _f["artifact_sha256"]
-    _by_art = {}
-    for _tid, _art in _lineage_of.items():
-        _by_art.setdefault(_art, []).append(_tid)
-    for _art, _members in _by_art.items():
-        if len(_members) < 2:
-            continue
-        if any(m in _own_escaped for m in _members):
-            continue
-        _passes = [(t2, r) for t2 in _members
-                   for r in tasks[t2]
-                   if r["outcome"] == "PASS"]
-        _defects = [(t2, r) for t2 in _members
-                    for r in tasks[t2]
-                    if r.get("rerun_cause") == "defect"
-                    and r["artifact_sha256"] == _art]
-        if any(dt != pt for (pt, _pr) in _passes
-               for (dt, _dr) in _defects):
-            _anchor = _passes[0][0]
-            _first = next(r for r in tasks[_anchor]
-                          if r["attempt"] == 1)
-            episodes[episode_of(_first)][
-                "escaped_defects"] += 1
+        _episode_bucket(_first)["tasks"] += 1
+    # escapes: scan each EXTENDED group in time order;
+    # a defect record with a PASS anywhere before it
+    # in its extended group is an escape, attributed
+    # to the episode of the PASS it escaped (Batch 15
+    # rule); a defect record nothing precedes is
+    # unattributed (Q4); one following only failures
+    # is a repair and counts nothing.
+    for _xroot, _members in sorted(_xgroups.items()):
+        _recs = [r for _tid in _members
+                 for r in tasks[_tid]]
+        _ordered = sorted(
+            _recs, key=lambda r: (r["started_at"],
+                                  r["attempt"]))
+        _last_pass = None
+        _seen_prior = False
+        for _r in _ordered:
+            # Two independent steps per record (Batch 16
+            # run18 finding): a defect-cause record
+            # CHARGES the latest still-uncharged PASS
+            # before it — including when the defect
+            # record itself PASSes (it is the testimony
+            # that the earlier pass escaped a defect) —
+            # and a PASSing record then becomes the new
+            # chargeable pass. The old elif form let a
+            # PASS+defect record do neither, so a chain
+            # PASS->defect(PASS)->defect(PASS) counted
+            # zero escapes.
+            if _r.get("rerun_cause") == "defect":
+                if _last_pass is not None:
+                    _episode_bucket(
+                        _last_pass)["escaped_defects"] += 1
+                    _last_pass = None
+                elif not _seen_prior:
+                    _ep = _episode_bucket(_r)
+                    _ep["unattributed_escapes"] += 1
+                    _unattributed.append({
+                        "task": _r["task_id"],
+                        "attempt": _r["attempt"],
+                        "run_id": _r["run_id"],
+                        "episode": episode_of(_r)})
+            if _r["outcome"] == "PASS":
+                _last_pass = _r
+            _seen_prior = True
+    _lineage_groups = {
+        _root: sorted(_members)
+        for _root, _members in sorted(_groups.items())
+        if len(_members) > 1}
     for st in stages.values():
         st["first_pass_yield"] = (
             st["first_pass_tasks"] / st["tasks"]
@@ -404,9 +608,18 @@ def main():
             for f, rec in records],
         "stages": stages,
         "episodes": episodes,
+        "lineage_groups": _lineage_groups,
+        "lineage_build_mismatches": _mismatches,
+        "unattributed_escapes": _unattributed,
         "validation": {"ok": True, "rejected": [],
                        "contradictions": []},
     }
+    for _u in _unattributed:
+        print(f"roll-up UNATTRIBUTED ESCAPE: task "
+              f"{_u['task']} attempt {_u['attempt']} "
+              f"(run {_u['run_id'][:12]}…) — a defect "
+              f"record no PASS precedes in its lineage; "
+              f"counted, not hidden (Q4)")
     if args.out:
         Path(args.out).write_text(
             json.dumps(report, indent=1) + "\n")
@@ -418,8 +631,11 @@ def main():
               f"({st['first_pass_tasks']}/{st['tasks']} "
               f"tasks, {st['total_attempts']} attempts)")
     for name, ep in sorted(episodes.items()):
+        _rate = ep["escaped_defect_rate"]
+        _rate_s = f"{_rate:.3f}" if _rate is not None \
+            else "n/a"
         print(f"  episode {name}: escaped-defect rate "
-              f"{ep['escaped_defect_rate']:.3f} "
+              f"{_rate_s} "
               f"({ep['escaped_defects']}/{ep['tasks']})")
     return 0
 

@@ -104,7 +104,10 @@ Stages: topic · comparison · text_lock · voice · scene_sample
 First-pass yield per stage and escaped-defect rate per
 episode, computed by the W4 roll-up
 (`tools/run_rollup.py`, Batch 13) over tal-run-record v1
-files, with the E-6 definitions: a task is one task_id;
+files, with the E-6 definitions: a task is one task_id
+(Batch 16: one CANONICAL task identity — Unicode- and
+path-normalised — grouped into lineages per the scope
+lines below);
 first-pass yield counts TASKS whose attempt-1 outcome is
 PASS over tasks with an attempt-1 record (reruns are
 attempts of their task, reported beside the yield); an
@@ -112,7 +115,8 @@ escaped defect is a task carrying a PASS at ANY attempt
 followed by a later attempt with `rerun_cause =
 "defect"` (Batch 14 redefinition — the attempt-1-only
 form let a fail→pass→defect-rerun task escape the
-metric). A task with records but no attempt-1 record
+metric; Batch 16: escapes count PER DEFECT RECORD, so
+one escape no longer hides a second). A task with records but no attempt-1 record
 makes the population partial: the roll-up reports
 INCOMPLETE (exit 3) naming the task and computes no
 metrics (Batch 14). Contradictory records (same
@@ -128,7 +132,43 @@ metric. The cause is written mechanically by the Batch
 cause is a process violation the metric cannot see, and
 no roll-up code can close it — the defence is the
 runner's mechanical writing plus audit of the records
-themselves. Success
+themselves. Batch 16 (Class R, شورا Q3 hybrid) narrows
+the window: after a FAILED attempt the runner derives
+the cause ("defect", marked derived) and the roll-up
+flags any record declaring another cause after a
+failure as a contradiction — the remaining mislabel
+surface is the no-failure rerun, whose declared cause
+comes from the closed vocabulary.
+
+**Roll-up scope — HOUSE RULES (Batch 16, شورا Q4; these
+are house rules, not standard mappings):**
+
+- **Scope line 1 (lineage population).** First-pass
+  yield and escaped-defect metrics are computed per
+  LINEAGE, not per task_id spelling: a renamed rerun
+  is the same task when the dispatch runner recorded
+  the link at dispatch time (authoritative), or when
+  the attempt-1 artifact hash links the records (the
+  backstop for records the runner did not write).
+  Enforcing check: `tools/run_rollup.py` (lineage
+  grouping; canonical task identity).
+- **Scope line 2 (build population).** Records
+  carrying different build ids (the toolchain tree
+  hash the dispatch runner writes into every record)
+  are SEPARATE populations: a lineage link never
+  merges across builds, and the non-merge is reported,
+  not smoothed over. Enforcing check:
+  `tools/run_rollup.py` (lineage build guard).
+- **Missing lineage (defined behaviour).** A defect
+  record that no PASS precedes in its lineage and
+  that follows no failure either is an UNATTRIBUTED
+  escape: the roll-up counts it and names it in the
+  report — it is never silently zero and never merged
+  into a lineage by guesswork. A defect record
+  following a failure is an ordinary repair and
+  counts nothing.
+
+Success
 for the round = escapes fall and no "eliminated" class
 recurs — never queue size. Checker-share of audit
 findings above ~1/3 in two consecutive audits is the

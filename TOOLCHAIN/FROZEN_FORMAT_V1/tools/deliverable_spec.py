@@ -407,6 +407,19 @@ _TOP_LEVEL = frozenset(
     {"schema", "version", "comment"} | set(ALL_GROUPS))
 
 
+def load_spec_bytes(raw):
+    """Parse + validate a deliverable spec from BYTES
+    (Batch 16, Class R adjacency — the Opus minor):
+    callers that also hash the spec must validate the
+    exact bytes they hashed; reading the file twice
+    lets a change between the reads validate one spec
+    and bind another's hash."""
+    doc = json.loads(raw.decode("utf-8"),
+                     object_pairs_hook=_no_dup_keys,
+                     parse_constant=_bad_constant)
+    return _validate_doc(doc)
+
+
 def load_spec(path):
     """Parse + validate the deliverable spec at `path`.
 
@@ -416,6 +429,10 @@ def load_spec(path):
     doc = json.loads(Path(path).read_text(),
                      object_pairs_hook=_no_dup_keys,
                      parse_constant=_bad_constant)
+    return _validate_doc(doc)
+
+
+def _validate_doc(doc):
     if not isinstance(doc, dict) \
             or doc.get("schema") != "tal-deliverable-spec":
         raise ValueError("not a tal-deliverable-spec file")
