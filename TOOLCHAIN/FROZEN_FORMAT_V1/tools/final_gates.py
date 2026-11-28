@@ -28,6 +28,7 @@ Usage: python3 tools/final_gates.py <file.mp4> --plan-frames N
 import argparse
 import hashlib
 import json
+import os
 import re
 import struct
 import subprocess
@@ -72,7 +73,13 @@ def load_spec(path):
     are validated (no NaN/Infinity leaves, no duplicate
     keys), the core groups are present, and the media
     key set is hard-read (Batch 14, Hark H8 — a deleted
-    key fails the LOAD, never silently drops its leg)."""
+    key fails the LOAD, never silently drops its leg).
+    Batch 17 (INV-2): main() resolves through
+    deliverable_spec.resolve_spec — one read, the
+    validated document and the printed hash are the
+    same bytes (a FIFO serving a lax spec to the
+    loader and canonical bytes to the hash was the
+    pre-fix shape)."""
     return deliverable_spec.load_spec(path)
 
 
@@ -621,7 +628,7 @@ def media_check(f, mspec, parity_max):
     probe = run(["ffprobe", "-v", "error", "-show_entries",
                  "stream=codec_type,codec_name,profile,level,"
                  "pix_fmt,width,height,avg_frame_rate,"
-                 "sample_aspect_ratio,"
+                 "sample_aspect_ratio,side_data_list,"
                  "color_primaries,color_transfer,color_space,"
                  "field_order,start_time,"
                  "sample_rate,channels,bit_rate,duration",
@@ -677,6 +684,26 @@ def media_check(f, mspec, parity_max):
             fails.append(
                 f"media: sample_aspect_ratio {sar!r} — "
                 "the deliverable is square-pixel (1:1)")
+        # Batch 17 (B17-7): the DISPLAY/ROTATION matrix
+        # joins the stream contract. A rotation in the
+        # display matrix makes every player turn the
+        # picture sideways while codec, dims and rate
+        # all read conforming — the pre-fix probe never
+        # requested side data, so a rotated deliverable
+        # passed every leg (Hark, verified).
+        for _sd in vids[0].get("side_data_list") or []:
+            if isinstance(_sd, dict) \
+                    and "Display Matrix" in str(
+                        _sd.get("side_data_type", "")):
+                _rot = _sd.get("rotation")
+                meas["display_rotation"] = _rot
+                if _rot not in (None, 0):
+                    fails.append(
+                        f"media: display matrix carries "
+                        f"rotation {_rot!r} — the "
+                        "deliverable is stored upright "
+                        "with no rotation (v2.11 "
+                        "Batch 17, B17-7)")
     # container: ftyp first, faststart (moov before
     # mdat), no edit lists — computed FIRST, before any
     # stream-shape return below, so the box walk judges
@@ -773,6 +800,23 @@ def media_check(f, mspec, parity_max):
                 f"media: average video bitrate "
                 f"{avg:.0f} kbps below floor "
                 f"{mspec['video_bitrate_floor_kbps']} kbps")
+        # Batch 17 (B17-7): the measured-average CEILING.
+        # The floor alone let a 46.8 Mbps file pass —
+        # six times the pinned encode — and the Q6 HRD
+        # leg binds only files whose SPS carries VUI/HRD
+        # parameters, which external encodes omit. A
+        # whole-file measured average needs no HRD: the
+        # spec's ceiling (2x the pinned 8 Mbps average)
+        # bounds every encode, discharging the
+        # R-B16-Q6 reservation for external encodes.
+        if avg > float(mspec["video_bitrate_ceiling_kbps"]):
+            fails.append(
+                f"media: average video bitrate "
+                f"{avg:.0f} kbps above ceiling "
+                f"{mspec['video_bitrate_ceiling_kbps']} "
+                "kbps — the deliverable is the pinned "
+                "encode class, not an arbitrary-rate "
+                "file (v2.11 Batch 17, B17-7)")
     if as_ is None:
         fails.append("media: no audio stream")
     else:
@@ -962,7 +1006,11 @@ def main() -> int:
     args = ap.parse_args()
     f = args.file
     try:
-        spec = load_spec(args.spec)
+        # Batch 17 (INV-2): ONE ResolvedSpec per run —
+        # the document judged against and the printed
+        # hash come from the same single read.
+        spec, _spec_raw, spec_sha = \
+            deliverable_spec.resolve_spec(args.spec)
     except Exception as e:
         print(f"file={f} frames=?/{args.plan_frames}")
         print(f"spec: cannot load deliverable spec "
@@ -973,20 +1021,39 @@ def main() -> int:
     # Batch 14 (F-4.2): the run names the exact spec
     # it judged against, so any --spec override is
     # loud in the recorded gate output.
-    spec_sha = hashlib.sha256(
-        Path(args.spec).read_bytes()).hexdigest()
     print(f"spec_sha256={spec_sha}")
     # Batch 16 (Class A): the run also names the exact
     # FILE it judged, by the hash the gate computes
     # itself — the caller (render_chunks) records the
     # structured pair and the seal binds the verdict
     # to this hash, never to a hash typed elsewhere.
+    # Batch 17 (B17-7, Hark A-F2 — CONFIRMED by an
+    # executed race): the file was hashed ONCE here
+    # and then every leg REOPENED the path, so a file
+    # swapped mid-run collected PASS legs on bytes the
+    # printed hash never described. The legs now run
+    # on ONE immutable snapshot: the hashed bytes are
+    # copied to a private temp file and every leg
+    # judges the snapshot.
     try:
-        file_sha = hashlib.sha256(
-            Path(f).read_bytes()).hexdigest()
+        _raw = Path(f).read_bytes()
+        file_sha = hashlib.sha256(_raw).hexdigest()
     except OSError:
+        _raw = None
         file_sha = "unreadable"
     print(f"file_sha256={file_sha}")
+    if _raw is not None:
+        import atexit
+        import tempfile
+        _fd, _snap = tempfile.mkstemp(
+            prefix="final-gates-", suffix=".mp4")
+        with os.fdopen(_fd, "wb") as _fh:
+            _fh.write(_raw)
+        del _raw
+        atexit.register(
+            lambda: os.path.exists(_snap)
+            and os.unlink(_snap))
+        f = _snap
     check_ids = list(CHECK_IDS)
     if args.audio_master:
         check_ids.append("sync_offset")

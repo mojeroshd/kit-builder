@@ -757,8 +757,13 @@ def main() -> int:
     sys.path.insert(0, str(Path(__file__).resolve()
                            .parent))
     import deliverable_spec
-    spec_raw = Path(a.spec).read_bytes()
-    _spec_ws = deliverable_spec.load_spec_bytes(spec_raw)
+    # Batch 17 (INV-2): the executed spec and the
+    # stamped spec_sha256 come from the ONE resolver —
+    # a single read whose validated document and hash
+    # are the same bytes (Segment A's executed ==
+    # stamped fix, re-pointed to the shared authority).
+    _spec_ws, spec_raw, _spec_sha = \
+        deliverable_spec.resolve_spec(a.spec)
     gates_l = limits.get("gates") or {}
     asr_raw = Path(a.asr_words).read_bytes()
     asr_doc = json.loads(asr_raw)

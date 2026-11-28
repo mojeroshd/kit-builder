@@ -49,6 +49,7 @@
     "pix_fmt": "yuv420p",
     "profile": "High",
     "video_bitrate_floor_kbps": 8000,
+    "video_bitrate_ceiling_kbps": 16000,
     "video_bufsize_max_kbit": 31250,
     "video_maxrate_kbps": 25000,
     "width": 1920

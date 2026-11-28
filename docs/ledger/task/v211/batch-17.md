@@ -804,22 +804,157 @@ result if it lands after Segment C opens.]
 
 ## Segment C — production paths
 
+### Segment C build notes — pre-declared BEFORE the fixes (2026-11-28)
+
+- Baselines re-run on the Segment B tree before any Segment C edit:
+  batch11 ALL PASS; batch12 carries the SAME single B12-3 FAIL as
+  the recorded a3f4aa0 baseline (font-file invalidation — pre-existing,
+  not Segment C scope unless the A-4/Q4 rework moves it; any change
+  recorded below). Recorded-baseline FAILs in scope: batch14 B14-B2
+  (rollup escape walk — B17-8 territory), batch15 B15-D2 (stale
+  expectation, see B17-8 migrations), batch15_h B15H-H8 ×2 (spec
+  plants — B17-4 territory).
+- Pre-declared suite migrations (each lands in the same commit as
+  the code that forces it):
+  (1) t11.join_run and every `--join-only` call site (batch11,
+  batch15, batch16, render_pipeline_negative_tests) drop the flag —
+  the invocation becomes the one guarded path (render-or-carry,
+  then join). B15-A1's assembly fixture gains the gate trio
+  (its §H exemption was the deleted one).
+  (2) B15-C1's drift expectation migrates to B12-6 semantics: a
+  drifted input RE-RENDERS (rc 0) and the new evidence binds the
+  new input hash; the never-silently-join property is asserted on
+  the evidence, not on a refusal (the refusal shape was the
+  join-only mode's, and the mode is deleted). Design authority:
+  batch17-design-v2 B17-7(a) — join is an internal step of the
+  ONE guarded assembly command; within it a chunk is carried on
+  verified current evidence or rendered fresh under the current
+  inputs (the W2 rule), so every "join refuses on stale/tampered
+  evidence" expectation in batch15/16 + the negative tests
+  migrates the same way: the chunk joins only after fresh
+  verification, and where the fixture's renderer cannot produce
+  a valid chunk the invocation fails closed at the render path
+  instead. Each migrated expectation is named in the B17-7
+  build results below.
+  (3) batch16 gate_args preflight records gain record_sha256 via
+  the real record_self_hash (A-3 makes its absence a refusal in
+  the binding path).
+  (4) Harness env steering moves FAKE_* → TAL_RENDER_FAKE_*
+  (batch11/12/15/16 + render_pipeline_negative_tests): the
+  constructed renderer env (Q4) passes only the allowlist +
+  REMOTION_* + TAL_RENDER_* families to the fake remotion.
+  (5) Chunk-evidence fixtures hand-built in batch16 section_a
+  gain the B17-7b probe fields (level, sample_aspect_ratio,
+  parameter_sets_sha256) or are re-minted by the real writer;
+  a /2 record missing them refuses at join (INV-1).
+  (6) B15-D2's derived-'superseded' expectation is STALE under
+  the Batch 16 Q3 hybrid (accepted): omitting the cause after a
+  PASS refuses; the fixture migrates to the declared-cause form.
+  (7) batch15's `_a_chunk_file` fake chunk sources carried NO
+  signalled sample_aspect_ratio (ffprobe omits the field; the
+  evidence probe records None), so the B17-7 chunk contract
+  cannot be asserted from them — the fixture now signals SAR
+  (`setsar=1`), as the real encoder does. Found by B17C-7.4
+  (evidence: runtime/b17c/c74-dbg.log; the record carries
+  `sample_aspect_ratio: None`).
+  (8) The _c suite's gated-assembly fixture (B17C-7.4) uses a
+  LOSSLESS (WAV) master built from make_master_m4a's
+  calibrated timeline PCM: an AAC master double-encodes into
+  the final and its pink noise decorrelates under the
+  Segment B sync shape measurement (lag −0.93 s, peak 0.16 —
+  runtime/b17c/c74-dbg3.log), the same codec physics Segment
+  B's acceptance rebuilt the batch16 honest controls for.
+  Whether batch15's own A1/A2 assembly fixtures need the
+  same migration is decided by the CLEAN post-Segment-C
+  regression run, not by the contaminated mid-build run.
+  (9) RESERVED for the batch15 A1/A2 fixture verdict of
+  the clean regression run (see (8)).
+  (10) Dispatch task ids in the suites move INSIDE the
+  B17-8 creation charset (design B17-8(d), unanimous):
+  batch15's "e15/killed" / "e15/rerun" and batch16 R8's
+  "e16/job" / "e16/job-renamed" become hyphenated
+  ("e15-killed", "e16-job-renamed", …) at the runner
+  call sites and in the assertions on the stored id.
+  Hand-written READ-path records (batch15 D3's
+  "e15/render") keep their slashes — the charset binds
+  creation only; canonicalisation still unifies them
+  at read.
+- B17-7 interpretations recorded: (a) the chunk contract's audio
+  leg is final_gates' media leg — chunk files are video-only by
+  construction (audio enters at assembly from the master), so the
+  per-chunk tuple covers the video stream and the assembled
+  file's audio is bound there; (b) "no ad-hoc --spec in
+  production gate runs" lands as: the gates receive the
+  invocation's ONE resolved spec on EVERY run (named by hash,
+  cross-checked unconditionally) — a caller spec is honoured
+  only as that single bound spec, never as a second, quieter
+  one; the driver's --spec stays for library/test use; (c) chunk
+  level/SAR are recorded in evidence and bound by the join's
+  tuple equality + final_gates' spec assertion (the dims split),
+  not asserted against the spec at write time — a write-time
+  assert would refuse the library's own 320x240 harness chunks
+  (level 13) that the spec's level-40 leg judges only on the
+  1080p deliverable.
+- The Segment A handoff note "a bool record_sha256 crashes a
+  .replace() in episode_state" does NOT reproduce against the
+  tree: no consumer applies .replace to the field; every
+  comparing consumer (run_rollup.validate, render_chunks'
+  evidence/preflight checks, episode_state._preflight_self_hash_ok)
+  already fails closed on the type mismatch. No change; the
+  suite pins the bool shape as a refusal instead.
+
 ### B17-7 Assembly
-- [ ] --join-only DELETED as a public producer path; join is internal
+- [x] --join-only DELETED as a public producer path; join is internal
       to the one guarded assembly command.
-- [ ] Gate-trio precondition at the single artifact-EMISSION choke
+- [x] Gate-trio precondition at the single artifact-EMISSION choke
       point; missing inputs REFUSE (no derivation authority).
-- [ ] Chunk contract: FULL ordered stream-parameter equality (dims,
+- [x] Chunk contract: FULL ordered stream-parameter equality (dims,
       fps/timebase, pixel format, SAR, colour, x264 level + SPS/PPS
       parity, audio codec/rate/layout) across chunks and vs spec.
-- [ ] Governed records missing binding fields refuse (INV-1).
-- [ ] enumerate_inputs: no inode pruning; symlink targets resolved by
+      Landing note: the per-chunk tuple is asserted IDENTICAL across
+      chunks and against the joined file at the join proof; the
+      spec-side assert for level/SAR runs on the ASSEMBLED file in
+      final_gates' media leg (the write-time record is evidence, per
+      pre-declared interpretation (c) — the library's own test
+      chunks probe level 13, so a write-time assert against the
+      spec's level 40 would refuse honest fixtures); the audio leg
+      is final_gates' media leg (interpretation (a)).
+- [x] Governed records missing binding fields refuse (INV-1).
+- [x] enumerate_inputs: no inode pruning; symlink targets resolved by
       realpath, hashed by content; renderer env = constructed
       allowlist env (Q4), fingerprinted by hash of the constructed dict.
-- [ ] Production gate runs take NO ad-hoc --spec/--limits; ResolvedSpec
-      comes from the episode manifest (INV-2).
-- [ ] Fixtures: A-1..A-5 shapes + DuckA-F9/F10 shapes.
+      DEVIATION (recorded 2026-11-28): symlinked FILES are hashed by
+      content through the link; a symlinked DIRECTORY is pruned by
+      the walk and bound as a link entry naming its target (the
+      target string is the hashed value) — an in-tree target's
+      contents are hashed at their real paths (the pnpm layout);
+      an out-of-tree target's contents are not walked. The repoint
+      (the verified A-4 attack) moves the hash either way; the
+      suite pins both. Wording vs landing differ on out-of-tree
+      content hashing; accepted for Segment C with the boundary
+      named here.
+- [x] Production gate runs take NO ad-hoc --spec/--limits; ResolvedSpec
+      comes from the episode manifest (INV-2). Landing per
+      pre-declared interpretation (b): one ResolvedSpec
+      (deliverable_spec.resolve_spec — bytes + sha from ONE read)
+      now serves final_gates, episode_state's in-force compare and
+      still_preflight's executed==stamped read (the Segment A/B
+      re-pointing handoffs land here); the driver ALWAYS forwards
+      the resolved spec to check_render + final_gates and
+      cross-checks their printed hashes unconditionally, and
+      clean_compare forwards it to the clean build (A-5).
+- [x] Fixtures: A-1..A-5 shapes + DuckA-F9/F10 shapes.
 - Exit: every ungated/mixed shape refuses; honest assembly seals.
+  BUILD RESULTS (2026-11-28): suite section B17C-7 in
+  scripts/test_v211_batch17_c.py (the suite file lands with the
+  last Segment C group commit; sections verified per group in
+  runtime/b17c/). A-F2 lands in final_gates as the immutable
+  snapshot (one read; every leg judges the snapshot; the printed
+  hash is the snapshot's). The stream contract gains the
+  display-matrix rotation refusal and the measured-average
+  bitrate ceiling (spec media.video_bitrate_ceiling_kbps =
+  16000, 2x the pinned average — Hark's 46.8 Mbps shape refuses;
+  R-B16-Q6 discharged for external encodes without HRD).
 
 ### B17-8 Roll-up + runner
 - [ ] Populations keyed by (task, build); contradiction detection

@@ -92,7 +92,8 @@ Modes (the GitHub Actions workflow drives the same tool):
   --plan               print the chunk plan JSON, render nothing
   --chunk SEG:A-B      bundle + render exactly that frame range of
                        SEG to --chunk-out FILE (one matrix job)
-  --join-only          join the chunks already in --out, then gates
+  (no join-only mode: every invocation renders or
+   carries on verified evidence, then joins, then gates)
   --clean-compare      the W2 pre-publish comparison: if due on
                        its trimmed schedule, build clean into
                        --out/.clean-build and compare its frames
@@ -139,9 +140,11 @@ def _evidence_spec(spec):
     try:
         # Batch 16 (Class R adjacency): the spec bytes
         # are read ONCE — the validated document and
-        # the bound hash are the same bytes.
-        raw = path.read_bytes()
-        doc = deliverable_spec.load_spec_bytes(raw)
+        # the bound hash are the same bytes. Batch 17
+        # (INV-2): the read lives in the ONE resolver,
+        # deliverable_spec.resolve_spec.
+        doc, _raw, spec_sha256 = \
+            deliverable_spec.resolve_spec(path)
     except (OSError, ValueError) as exc:
         raise SystemExit(
             f"deliverable spec {path} cannot be loaded: "
@@ -153,7 +156,7 @@ def _evidence_spec(spec):
             f"deliverable spec {path} carries no media "
             f"group — the chunk media contract has no "
             f"home; failing closed")
-    return media, hashlib.sha256(raw).hexdigest()
+    return media, spec_sha256
 
 
 def _current_spec_sha256(spec):
@@ -199,8 +202,42 @@ def now_phase(record_path, phase):
     _write_run_record(record_path, record)
 
 
-def run(cmd, cwd=None):
-    return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+def run(cmd, cwd=None, env=None):
+    return subprocess.run(cmd, cwd=cwd, capture_output=True,
+                          text=True, env=env)
+
+
+# v2.11 Batch 17 (B17-7, شورا Q4): the renderer
+# subprocess environment is CONSTRUCTED from an
+# explicit allowlist — never inherited wholesale. The
+# same constructed dict is (a) passed to the remotion
+# bundle/render subprocesses and (b) fingerprinted into
+# the input hash, so the environment the evidence binds
+# is the environment the render actually ran under:
+# an ambient NODE_OPTIONS / TZ / LANG / FONTCONFIG
+# change steers the render, so it must steer the hash.
+_RENDERER_ENV_KEYS = ("PATH", "HOME", "TMPDIR", "LANG",
+                      "LC_ALL", "LC_CTYPE", "TZ",
+                      "NODE_OPTIONS", "FONTCONFIG_PATH",
+                      "FONTCONFIG_FILE")
+_RENDERER_ENV_PREFIXES = ("REMOTION_", "TAL_RENDER_")
+
+
+def renderer_env(source=None):
+    """The constructed renderer environment: the
+    allowlisted keys and the REMOTION_*/TAL_RENDER_*
+    families, taken from `source` (default os.environ).
+    Absent keys stay absent — the fingerprint records
+    exactly what the renderer will see."""
+    src = os.environ if source is None else source
+    out = {}
+    for k in _RENDERER_ENV_KEYS:
+        if k in src:
+            out[k] = str(src[k])
+    for k, v in src.items():
+        if k.startswith(_RENDERER_ENV_PREFIXES):
+            out[k] = str(v)
+    return dict(sorted(out.items()))
 
 
 # --- gate outcomes (post-E8 fix build; shora synthesis decision 2)
@@ -465,7 +502,8 @@ def probe_stream(dest):
     try:
         probe = run(["ffprobe", "-v", "error", "-select_streams",
                      "v:0", "-show_entries",
-                     "stream=codec_name,profile,width,height,pix_fmt,"
+                     "stream=codec_name,profile,level,width,height,"
+                     "sample_aspect_ratio,pix_fmt,"
                      "color_primaries,color_transfer,color_space,"
                      "avg_frame_rate,time_base",
                      "-of", "json", str(dest)])
@@ -824,11 +862,28 @@ def write_chunk_evidence(dest, item, dims, fps, decoded_frames,
         raise SystemExit(
             f"chunk {dest.name}: stream probe failed — no "
             f"evidence written, failing closed")
+    # v2.11 Batch 17 (B17-7b): the chunk contract gains
+    # the fields the join used to leave unbound — the
+    # codec LEVEL (a chunk at L3.1 joined a segment
+    # whose other chunks were L4.0 and nothing compared
+    # them), the sample aspect ratio, and the chunk's
+    # own parameter-set digest (DuckA-F9: the join's
+    # union comparison let a re-used PPS pass).
+    _psets = parameter_sets(dest)
+    if _psets is None:
+        raise SystemExit(
+            f"chunk {dest.name}: parameter-set extraction "
+            f"failed — no evidence written, failing closed")
     probe = {
         "decoded_frames": decoded_frames,
         "width": stream.get("width"), "height": stream.get("height"),
         "codec_name": stream.get("codec_name"),
         "profile": stream.get("profile"),
+        "level": stream.get("level"),
+        "sample_aspect_ratio": stream.get(
+            "sample_aspect_ratio"),
+        "parameter_sets_sha256": _canonical_sha(
+            sorted(_psets)),
         "pix_fmt": stream.get("pix_fmt"),
         "color_primaries": stream.get("color_primaries"),
         "color_transfer": stream.get("color_transfer"),
@@ -843,6 +898,15 @@ def write_chunk_evidence(dest, item, dims, fps, decoded_frames,
     if probe["profile"] != media["profile"]:
         problems.append(f"profile {probe['profile']} != "
                         f"{media['profile']}")
+    # Level and SAR are RECORDED here, not asserted
+    # against the spec: their binding is the join's
+    # contract-tuple equality (every chunk and the
+    # joined file share one level/SAR) plus
+    # final_gates' media leg, which asserts the spec's
+    # level and square pixels on the deliverable —
+    # the same split the dims already use (asserted
+    # against the segment here, against the spec at
+    # the gate).
     if probe["pix_fmt"] != media["pix_fmt"]:
         problems.append(f"pix_fmt {probe['pix_fmt']} != "
                         f"{media['pix_fmt']}")
@@ -967,6 +1031,30 @@ def load_chunk_evidence(chunk_path, item, spec=None):
                       f"spec_sha256 — the spec binding was "
                       f"stripped; the join refuses (v2.11 "
                       f"Batch 16, Class A)")
+    if record.get("format") == CHUNK_EVIDENCE_FORMAT_V2:
+        # v2.11 Batch 17 (B17-7b): the /2 writer now
+        # always emits the full chunk contract (level,
+        # sample_aspect_ratio, parameter_sets_sha256 in
+        # the probe). A /2 record missing any of them
+        # predates the contract or had it stripped —
+        # either way the join cannot assert the contract
+        # from it, and absence is never a pass (INV-1):
+        # refused like the spec strip above. The chunk
+        # re-renders under current evidence.
+        _probe = record.get("probe") or {}
+        _missing = [k for k in ("level",
+                                "sample_aspect_ratio",
+                                "parameter_sets_sha256")
+                    if _probe.get(k) is None]
+        if _missing:
+            return None, (f"chunk evidence for "
+                          f"{chunk_path.name} is a /2 "
+                          f"record whose probe lacks the "
+                          f"chunk-contract field(s) "
+                          f"{', '.join(_missing)} — the "
+                          f"contract cannot be asserted "
+                          f"from it; the join refuses "
+                          f"(v2.11 Batch 17, B17-7)")
     if record.get("spec_sha256") is not None:
         current_spec = _current_spec_sha256(spec)
         if current_spec is None \
@@ -1116,20 +1204,36 @@ def enumerate_inputs(project):
     frozen = src / "frozen"
 
     def walk(base, pred):
+        """(files, links): every file PATH under base
+        matching pred, plus link entries for pruned
+        symlinked directories.
+
+        v2.11 Batch 15 (Hark H2): the walk DESCENDS
+        into symlinked directories — the pnpm /
+        @fontsource layout links package dirs inside
+        the tree, and rglob does not follow them, so a
+        change inside a linked font/asset dir used to
+        hash as no change at all. Directory inodes are
+        visited once (a link cycle cannot loop the
+        enumeration).
+
+        v2.11 Batch 17 (B17-7, A-4): FILES are no
+        longer deduplicated by inode — a hardlink twin
+        made the input hash depend on walk order (the
+        twin's name was bound or not depending on which
+        path the walk reached first). Every path is
+        hashed by content under its own name. A pruned
+        directory reached through a SYMLINK records a
+        link entry (path -> target-string hash): the
+        first path's contents are hashed, and repointing
+        the second link — invisible to content hashing,
+        whose target was never descended — moves the
+        link entry instead of passing silently."""
         if not base.is_dir():
-            return []
-        # v2.11 Batch 15 (Hark H2): the walk DESCENDS
-        # into symlinked directories — the pnpm /
-        # @fontsource layout links package dirs inside
-        # the tree, and rglob does not follow them, so a
-        # change inside a linked font/asset dir used to
-        # hash as no change at all. Directory inodes are
-        # visited once (a link cycle cannot loop the
-        # enumeration, and a file reachable by two paths
-        # is hashed under the first).
+            return [], {}
         found = []
+        links = {}
         seen_dirs = set()
-        seen_files = set()
         for root, dirs, files in os.walk(
                 base, followlinks=True):
             root_p = Path(root)
@@ -1140,22 +1244,23 @@ def enumerate_inputs(project):
                 continue
             key = (st.st_dev, st.st_ino)
             if key in seen_dirs:
+                if root_p.is_symlink():
+                    try:
+                        rel = root_p.relative_to(
+                            project).as_posix()
+                    except ValueError:
+                        rel = str(root_p)
+                    links["<link>:" + rel] = \
+                        _canonical_sha(
+                            os.readlink(root_p))
                 dirs[:] = []
                 continue
             seen_dirs.add(key)
             for name in sorted(files):
                 p = root_p / name
-                try:
-                    fst = p.stat()
-                except OSError:
-                    continue
-                fkey = (fst.st_dev, fst.st_ino)
-                if fkey in seen_files:
-                    continue
                 if p.is_file() and pred(p):
-                    seen_files.add(fkey)
                     found.append(p)
-        return found
+        return found, links
 
     try:
         carved = {"limits.json", "limits.mjs", "fonts.json"}
@@ -1168,16 +1273,19 @@ def enumerate_inputs(project):
         # itself stays carved out of this category: the
         # data category binds it.
         top_data = src / "data.json"
-        template_files = walk(
+        template_files, template_links = walk(
             src, lambda p: p != top_data
             and not (p.parent == frozen and p.name in carved))
-        font_files = walk(
+        font_files, font_links = walk(
             project / "node_modules" / "@fontsource",
             lambda p: p.suffix.lower() in FONT_EXTS)
-        font_files += walk(
+        _pub_fonts, _pub_font_links = walk(
             project / "public",
             lambda p: p.suffix.lower() in FONT_EXTS)
+        font_files += _pub_fonts
+        font_links.update(_pub_font_links)
         fonts_map = _hash_file_set(project, font_files)
+        fonts_map.update(font_links)
         manifest = frozen / "fonts.json"
         if manifest.is_file():
             fonts_map["src/frozen/fonts.json"] = \
@@ -1186,7 +1294,7 @@ def enumerate_inputs(project):
         limit_files = [p for p in (frozen / "limits.json",
                                    frozen / "limits.mjs")
                        if p.is_file()]
-        asset_files = walk(
+        asset_files, asset_links = walk(
             project / "public",
             lambda p: p.suffix.lower() not in FONT_EXTS)
         # v2.11 Batch 15 (Hark H2): the encoder/config
@@ -1200,12 +1308,19 @@ def enumerate_inputs(project):
         # mechanism for everything else (installs come
         # from the lock), now scoped to non-@remotion
         # packages.
+        # v2.11 Batch 17 (B17-7, DuckA-F10): the
+        # Remotion config is named by GLOB — a project
+        # whose config is remotion.config.js/.mjs was
+        # invisible to the encoder category when only
+        # the .ts spelling was named.
         encoder_files = [p for p in (project / "package.json",
                                      project / "package-lock.json",
-                                     project / "remotion.config.ts",
                                      project / "tsconfig.json",
                                      project / "pnpm-lock.yaml")
                          if p.is_file()]
+        encoder_files += sorted(
+            p for p in project.glob("remotion.config.*")
+            if p.is_file())
         # Batch 16 (Class A, B4 remainder + Hark H13):
         # the WHOLE node_modules tree is content-hashed,
         # not only @remotion — react and every other
@@ -1213,29 +1328,35 @@ def enumerate_inputs(project):
         # lockfile hash proves what was REQUESTED, not
         # what is installed. The .env* files at the
         # project root join too: the render reads them.
-        encoder_files += walk(
+        _nm_files, encoder_links = walk(
             project / "node_modules", lambda p: True)
+        encoder_files += _nm_files
         encoder_files += [p for p in
                           sorted(project.glob(".env*"))
                           if p.is_file()]
         encoder_map = _hash_file_set(project, encoder_files)
-        # The REMOTION_* environment steers the render
-        # (endpoints, concurrency, feature flags) and is
-        # not a file: its fingerprint joins the encoder
-        # category as a named pseudo-entry.
-        env_fp = _canonical_sha(
-            {k: v for k, v in sorted(os.environ.items())
-             if k.startswith("REMOTION_")})
-        encoder_map["<env:REMOTION_*>"] = env_fp
+        encoder_map.update(encoder_links)
+        # v2.11 Batch 17 (B17-7, شورا Q4): the renderer
+        # environment is CONSTRUCTED (renderer_env) and
+        # the fingerprint binds the constructed dict —
+        # the same dict the bundle/render subprocesses
+        # receive — not the ambient REMOTION_* subset.
+        # NODE_OPTIONS / TZ / LANG / FONTCONFIG / HOME /
+        # PATH steer the render, so they steer the hash.
+        encoder_map["<env:renderer>"] = _canonical_sha(
+            renderer_env())
         encoder_map = dict(sorted(encoder_map.items()))
+        _template_map = _hash_file_set(
+            project, template_files)
+        _template_map.update(template_links)
+        _asset_map = _hash_file_set(project, asset_files)
+        _asset_map.update(asset_links)
         return {
-            "templates": _category(
-                _hash_file_set(project, template_files)),
+            "templates": _category(_template_map),
             "fonts": _category(fonts_map),
             "limits": _category(
                 _hash_file_set(project, limit_files)),
-            "assets": _category(
-                _hash_file_set(project, asset_files)),
+            "assets": _category(_asset_map),
             "encoder": _category(encoder_map),
         }
     except OSError as exc:
@@ -1288,7 +1409,8 @@ def record_build_graph(record_path, categories):
 
 
 def clean_compare(project, out, segments, chunk_frames,
-                  segments_arg, record_path, state_path, force):
+                  segments_arg, record_path, state_path, force,
+                  spec=None):
     """The W2 clean-vs-incremental comparison (Batch 12
     ledger §3.3). When DUE on the trimmed schedule, one
     clean full build (a subprocess full-mode run into
@@ -1405,6 +1527,13 @@ def clean_compare(project, out, segments, chunk_frames,
            "--record", str(scratch / "run-record.json")]
     if segments_arg:
         cmd += ["--segments", segments_arg]
+    # v2.11 Batch 17 (B17-7, A-5 limb 2): the caller's
+    # spec reaches the clean build too — the comparison
+    # used to drop --spec here, so the clean build
+    # judged its chunks against the default spec while
+    # the incremental build bound another.
+    if spec:
+        cmd += ["--spec", spec]
     r = run(cmd)
     if r.returncode != 0:
         print(r.stdout[-1500:])
@@ -1706,13 +1835,58 @@ def verify_joined_segment(seg, parts, files, evidence, dest, fps):
               f"{len(bounds)} seam(s) frame-exact; packet "
               f"timeline gapless over {seg['frames']} frames")
 
-    # --- parameter sets (Batch 16, Class A) -----------
+    # --- chunk contract (Batch 17, B17-7b) ------------
+    # The FULL contract tuple — codec, profile, LEVEL,
+    # pixel format, colour tags, dimensions, sample
+    # aspect ratio, rate, time base and the parameter-
+    # set digest, all from the chunks' verified
+    # evidence probes — must be IDENTICAL across every
+    # chunk of the segment (ordered equality, one
+    # tuple), and the joined file's own measured tuple
+    # must equal it. Batch 16 compared only a subset
+    # against the first chunk, so a chunk at a
+    # different level or with a re-used PPS joined
+    # silently (DuckA-F9).
+    _CONTRACT_KEYS = ("codec_name", "profile", "level",
+                      "pix_fmt", "color_primaries",
+                      "color_transfer", "color_space",
+                      "width", "height",
+                      "sample_aspect_ratio",
+                      "avg_frame_rate", "time_base",
+                      "parameter_sets_sha256")
+    _tuples = [tuple((ev.get("probe") or {}).get(k)
+                     for k in _CONTRACT_KEYS)
+               for ev, _ in evidence]
+    _contract_ok = bool(_tuples) and all(
+        t == _tuples[0] for t in _tuples)
+    if not _contract_ok:
+        entry("chunk-contract", "FAIL",
+              "the chunks' contract tuples (codec, "
+              "profile, level, pix_fmt, colour, dims, "
+              "sample aspect ratio, rate, time base, "
+              "parameter sets) are not identical across "
+              "the segment — a substituted or "
+              "re-parameterised chunk cannot join "
+              "(v2.11 Batch 17, B17-7)")
+    else:
+        entry("chunk-contract", "PASS",
+              "one contract tuple across "
+              f"{len(_tuples)} chunk(s): level "
+              f"{_tuples[0][2]}, SAR {_tuples[0][9]}, "
+              "parameter sets bound per chunk")
+
+    # --- parameter sets (Batch 16, Class A; Batch 17
+    # equality) ---------------------------------------
     # The stripped-hash keyframe proof absorbs the
     # parameter sets' re-homing; the sets' CONTENT is
-    # bound here: the joined file's SPS/PPS set must
-    # equal the union of the chunks' sets.
+    # bound here. Batch 16 compared the joined file
+    # against the UNION of the chunks' sets — a chunk
+    # re-using another chunk's PPS (its own lost)
+    # still satisfied the union. Batch 17: every
+    # chunk's measured set must EQUAL the first
+    # chunk's, and the joined file must equal it too.
     joined_ps = parameter_sets(dest)
-    chunk_ps = set()
+    chunk_ps = None
     ps_ok = joined_ps is not None
     if ps_ok:
         for f in files:
@@ -1720,18 +1894,23 @@ def verify_joined_segment(seg, parts, files, evidence, dest, fps):
             if one is None:
                 ps_ok = False
                 break
-            chunk_ps |= one
+            if chunk_ps is None:
+                chunk_ps = one
+            elif one != chunk_ps:
+                ps_ok = False
+                break
     if not ps_ok:
         entry("parameter-sets", "FAIL",
-              "parameter-set extraction failed on the "
-              "joined file or a chunk — the proof fails "
-              "closed")
+              "parameter-set extraction failed, or the "
+              "chunks' SPS/PPS sets are not all equal — "
+              "the proof fails closed (v2.11 Batch 17, "
+              "B17-7)")
     elif joined_ps != chunk_ps:
         entry("parameter-sets", "FAIL",
               "the joined file's SPS/PPS set differs "
-              "from the chunks' union — the parameter "
-              "sets were substituted, not re-homed "
-              "(v2.11 Batch 16, Class A)")
+              "from the chunks' common set — the "
+              "parameter sets were substituted, not "
+              "re-homed (v2.11 Batch 16, Class A)")
     else:
         entry("parameter-sets", "PASS",
               f"{len(joined_ps)} parameter set(s) "
@@ -1744,9 +1923,11 @@ def verify_joined_segment(seg, parts, files, evidence, dest, fps):
     if stream is None:
         entry("container", "FAIL", "joined stream probe failed")
     else:
-        mism = [k for k in ("codec_name", "profile", "pix_fmt",
+        mism = [k for k in ("codec_name", "profile", "level",
+                            "pix_fmt",
                             "color_primaries", "color_transfer",
-                            "color_space", "avg_frame_rate")
+                            "color_space", "avg_frame_rate",
+                            "sample_aspect_ratio")
                 if stream.get(k) != rec0.get(k)]
         count_ok = actual_hashes is not None and \
             len(actual_hashes) == seg["frames"]
@@ -2134,7 +2315,8 @@ def bake_master_audio(audio_master, want_samples, work):
 
 
 def assemble_final(out, segments, joined, audio_master,
-                   record_path, fps=30):
+                   record_path, fps=30, spec_dims=None,
+                   gate_trio_bound=False):
     """Assemble the final film from the joined segments (in
     data order) plus the audio master, and produce the
     OQ-11 ruling's container (v2.11 Batch 15, item A /
@@ -2162,6 +2344,57 @@ def assemble_final(out, segments, joined, audio_master,
                         "check_id": f"assembly:{check}",
                         "section": "", "outcome": outcome,
                         "detail": detail})
+
+    # v2.11 Batch 17 (B17-7a): the CHOKE POINT. Assembly
+    # is reachable only through a main() that bound the
+    # §H gate trio (shotlist + manifest + preflight
+    # record) for THIS invocation — the flag is set by
+    # the binding block, never by a CLI switch (the
+    # --join-only exemption that let a bare directory of
+    # chunks assemble into a final is deleted). Any
+    # other caller gets FAIL entries and no final.
+    if not gate_trio_bound:
+        entry("gate-trio", "FAIL",
+              "assembly refused: the §H gate trio "
+              "(shotlist + manifest + preflight record) "
+              "was not bound for this invocation — "
+              "assembly has no unbound path (v2.11 "
+              "Batch 17, B17-7)")
+        return entries
+    # v2.11 Batch 17 (B17-7a, A-2): ONE dims tuple
+    # across all joined segments, equal to the
+    # resolved spec's media dims when the caller
+    # supplies them. Batch 16's E5 refusal lived in
+    # verify_joined_segment (per segment); a
+    # mixed-resolution SET of segments still assembled
+    # into a final here, because nothing compared the
+    # segments to each other or to the spec.
+    _dims = []
+    for _s in segments:
+        _st = probe_stream(joined[_s["id"]])
+        if _st is None:
+            entry("segment-dims", "FAIL",
+                  f"joined segment {_s['id']} cannot be "
+                  f"probed — assembly refuses")
+            return entries
+        _dims.append((_st.get("width"),
+                      _st.get("height")))
+    if len(set(_dims)) != 1:
+        entry("segment-dims", "FAIL",
+              "the joined segments do not share one "
+              f"dimensions tuple: {_dims} — a "
+              "mixed-resolution assembly cannot become "
+              "the final (v2.11 Batch 17, B17-7)")
+        return entries
+    if spec_dims is not None \
+            and tuple(spec_dims) != _dims[0]:
+        entry("segment-dims", "FAIL",
+              f"the joined segments are {_dims[0][0]}x"
+              f"{_dims[0][1]} but the resolved spec's "
+              f"media dims are {spec_dims[0]}x"
+              f"{spec_dims[1]} — assembly refuses "
+              "(v2.11 Batch 17, B17-7)")
+        return entries
 
     t0 = time.perf_counter()
     seg_files = [joined[s["id"]] for s in segments]
@@ -2422,7 +2655,6 @@ def main() -> int:
     ap.add_argument("--plan", action="store_true", help="print the chunk plan JSON and exit")
     ap.add_argument("--chunk", help="SEG:START-END — render only this frame range")
     ap.add_argument("--chunk-out", help="output file for --chunk")
-    ap.add_argument("--join-only", action="store_true")
     ap.add_argument("--clean-compare", action="store_true",
                     help="W2 pre-publish comparison: when due "
                     "on its trimmed schedule, run one clean "
@@ -2467,7 +2699,12 @@ def main() -> int:
     # A segments-only run (no --audio-master) is a
     # mechanics vehicle and keeps its semantics; the
     # recorded mechanics modes are exempt as before.
-    if args.audio_master and not (args.chunk or args.join_only
+    # v2.11 Batch 17 (B17-7a): the --join-only exemption
+    # is DELETED with the flag itself — an assembly
+    # invocation carries the trio unconditionally,
+    # because a join that assembles a deliverable IS an
+    # assembly invocation whatever it calls itself.
+    if args.audio_master and not (args.chunk
                                    or args.plan
                                    or args.clean_compare):
         missing = [flag for flag, val in (
@@ -2480,31 +2717,27 @@ def main() -> int:
                 "an assembly invocation (--audio-master) "
                 "requires " + ", ".join(missing) + " — the "
                 "deliverable is never assembled ungated "
-                "(v2.11 Batch 15, §H F15)")
+                "(v2.11 Batch 15, §H F15; the join-only "
+                "exemption is deleted, v2.11 Batch 17, "
+                "B17-7)")
     # Still-preflight gate (stability build, 2026-11-24; shora
-    # #4 item 3): a FULL render (not a single chunk, not a join,
-    # not a plan) that carries a shotlist may only run on data a
-    # still-preflight bound. The mechanics modes stay usable for
-    # repairs and for the library's own fake-remotion tests.
-    # Batch 16 (Class A, verify-c C9): --join-only is NO
-    # LONGER exempt WHEN IT CARRIES A RECORD — the §H
-    # checks below (shotlist / manifest / data.json
-    # binding + the record self-hash) are exactly the
-    # checks a join must not skip, since the join is
-    # where bound evidence becomes a deliverable. A
-    # record is DEMANDED whenever the invocation can
-    # produce a deliverable (a full render, or a join
-    # carrying an audio master to assemble from); a
-    # record-less join-only invocation without an
-    # audio master stays mechanics (repairs, the
-    # outcomes-handling path) and binds nothing
-    # because it can seal nothing. --chunk and --plan
-    # stay exempt (a single chunk render and a plan
-    # print are mechanics, and the chunk path binds
+    # #4 item 3): a FULL render (not a single chunk, not a
+    # plan) that carries a shotlist may only run on data a
+    # still-preflight bound. The mechanics modes stay usable
+    # for repairs and for the library's own fake-remotion
+    # tests.
+    # Batch 16 (Class A, verify-c C9): a record-carrying
+    # invocation runs the §H checks below (shotlist /
+    # manifest / data.json binding + the record self-hash)
+    # — exactly the checks a join must not skip, since the
+    # join is where bound evidence becomes a deliverable.
+    # Batch 17 (B17-7a): --join-only is DELETED; there is
+    # no join mode to exempt. Every non-mechanics
+    # invocation with a shotlist runs this block. --chunk
+    # and --plan stay exempt (a single chunk render and a
+    # plan print are mechanics, and the chunk path binds
     # its own inputs).
-    if args.shotlist and not (args.chunk or args.plan) \
-            and (args.preflight_record or args.audio_master
-                 or not args.join_only):
+    if args.shotlist and not (args.chunk or args.plan):
         import hashlib
         if not args.preflight_record:
             raise SystemExit(
@@ -2520,19 +2753,49 @@ def main() -> int:
                 .read_text())
         except (OSError, ValueError) as exc:
             raise SystemExit(f"preflight record unreadable: {exc}")
-        # A join-only invocation whose record carries
-        # NO binding keys is carrying the determinism
+        # An invocation whose record carries NO binding
+        # keys and no receipt is carrying the determinism
         # spot-check's record (a probes body, sealed by
         # still_preflight for that purpose); its integrity
         # is judged by the spot-check path itself, not by
-        # the render bindings. Any binding key present —
-        # or any deliverable-producing shape — binds in
-        # full (Batch 16, Class A, C9 as scoped by the
-        # render-pipeline determinism cases).
-        _bind = bool(args.audio_master) or not args.join_only \
+        # the render bindings. Any binding key present, a
+        # receipt present, or any deliverable-producing
+        # shape (an audio master) binds in full (Batch 16,
+        # Class A, C9 as scoped by the render-pipeline
+        # determinism cases; Batch 17, B17-7: the mode
+        # keying is deleted with --join-only — the record
+        # SHAPE and the assembly shape decide).
+        _bind = bool(args.audio_master) \
             or "shotlist_sha256" in record \
-            or "data_sha256" in record
+            or "data_sha256" in record \
+            or "manifest_sha256" in record \
+            or isinstance(record.get("receipt"), dict)
         if _bind:
+            # v2.11 Batch 17 (B17-7a, A-3): a record
+            # presented as a preflight BINDING must carry
+            # data_sha256 AND record_sha256, both
+            # verifying. Deleting data_sha256 used to
+            # disable the data binding while the receipt
+            # and a recomputed self-hash still verified —
+            # the binding went silent, not loud. Absence
+            # refuses (INV-1).
+            if not record.get("data_sha256"):
+                raise SystemExit(
+                    "preflight record binds no data_sha256 "
+                    "— a record presented as a preflight "
+                    "binding must bind the data.json it "
+                    "laid out; re-run tools/"
+                    "still_preflight.py with the data file "
+                    "and render again (v2.11 Batch 17, "
+                    "B17-7)")
+            if "record_sha256" not in record:
+                raise SystemExit(
+                    "preflight record carries no "
+                    "record_sha256 — a record presented as "
+                    "a preflight binding must carry its "
+                    "self-hash; re-run tools/"
+                    "still_preflight.py and render again "
+                    "(v2.11 Batch 17, B17-7)")
             shot_bytes = Path(args.shotlist).expanduser().read_bytes()
             if record.get("shotlist_sha256") != \
                     hashlib.sha256(shot_bytes).hexdigest():
@@ -2594,7 +2857,11 @@ def main() -> int:
                     "and render again (v2.11 Batch 16, "
                     "Class A, A5)")
             # Self-hash (R6-F12): verified when the record carries
-            # one, tolerated when it does not (pre-build records).
+            # one. Batch 17 (B17-7, A-3): in the binding
+            # path presence is REQUIRED (refused above
+            # when absent) — the tolerance survives only
+            # outside this block, for pre-build records
+            # the spot-check path judges.
             if "record_sha256" in record and \
                     record["record_sha256"] != record_self_hash(record):
                 raise SystemExit(
@@ -2624,22 +2891,23 @@ def main() -> int:
             "--audio-master assembles the final film after the "
             "segment join; it does not apply to --chunk or "
             "--plan modes")
-    if args.clean_compare and (args.chunk or args.plan
-                               or args.join_only):
+    if args.clean_compare and (args.chunk or args.plan):
         raise SystemExit(
             "--clean-compare is a standalone pre-publish "
-            "mode; it does not combine with --chunk, --plan "
-            "or --join-only")
+            "mode; it does not combine with --chunk or "
+            "--plan")
     fps = data.get("fps", 30)
     plan = plan_chunks(segments, args.chunk_frames)
     # v2.11, W2 (Batch 12): enumerate the build graph once
     # per invocation and bind every plan item to its input
-    # hash. v2.11 Batch 15 (Hark H1): --join-only
-    # enumerates too — the join COMPARES each /2 chunk
-    # evidence record's bound input hash against the
-    # recomputation, so a join is a verification, not a
-    # concatenation. --clean-compare's clean build
-    # enumerates for itself in its subprocess.
+    # hash. v2.11 Batch 15 (Hark H1): the join COMPARES
+    # each /2 chunk evidence record's bound input hash
+    # against the recomputation, so a join is a
+    # verification, not a concatenation. Batch 17
+    # (B17-7): with --join-only deleted, EVERY invocation
+    # enumerates and the render-or-carry decision below
+    # is the only path to the join. --clean-compare's
+    # clean build enumerates for itself in its subprocess.
     categories = None
     if not args.clean_compare:
         categories = enumerate_inputs(project)
@@ -2662,7 +2930,8 @@ def main() -> int:
             out / "clean-compare-state.json"
         return clean_compare(project, out, segments,
                              args.chunk_frames, args.segments,
-                             record_path, state_path, args.force)
+                             record_path, state_path, args.force,
+                             spec=args.spec)
 
     cores = os.cpu_count() or 2
     jobs = args.jobs or max(1, cores // 2)
@@ -2686,7 +2955,8 @@ def main() -> int:
         t0 = time.perf_counter()
         bundle_dir = out / "bundle"
         r = run([str(remotion), "bundle", entry,
-                 "--out-dir", str(bundle_dir)], cwd=project)
+                 "--out-dir", str(bundle_dir)], cwd=project,
+                env=renderer_env())
         secs = round(time.perf_counter() - t0, 3)
         if r.returncode != 0:
             print(r.stdout[-2000:], r.stderr[-2000:])
@@ -2753,7 +3023,7 @@ def main() -> int:
         t0 = time.perf_counter()
         r = run(render_command(remotion, serve_url, item,
                                dest, concurrency),
-                cwd=project)
+                cwd=project, env=renderer_env())
         secs = round(time.perf_counter() - t0, 3)
         if r.returncode != 0:
             print(r.stdout[-2000:], r.stderr[-2000:])
@@ -2820,32 +3090,35 @@ def main() -> int:
         now_phase(record_path, phase)
         return 0
 
-    if not args.join_only:
-        record_build_graph(record_path, categories)
-        # Lazy bundle (W2): the bundle runs only when at
-        # least one chunk actually renders; a fully carried
-        # invocation bundles nothing.
-        needs_render = [it for it in plan
-                        if carry_ok(it, chunk_dest(it)) is None]
-        serve = bundle() if needs_render else None
-        if not needs_render:
-            print("all chunks carried forward on their "
-                  "evidence (inputs unchanged) — no bundle, "
-                  "no renders (v2.11, W2)")
-        t0 = time.perf_counter()
-        with ThreadPoolExecutor(max_workers=jobs) as pool:
-            phases = list(pool.map(lambda it: render_one(it, serve), plan))
-        wall = round(time.perf_counter() - t0, 3)
-        for phase in phases:
-            now_phase(record_path, phase)
-        now_phase(record_path, {"name": "render-wall", "seconds": wall,
-                                "outer": True, "chunks": len(phases)})
-        print(f"all chunks rendered: wall {wall}s")
-
-    if args.join_only:
-        # the join's run record carries the enumeration
-        # it verified the evidence against (Batch 15, H1).
-        record_build_graph(record_path, categories)
+    # v2.11 Batch 17 (B17-7a): the render-or-carry block
+    # is unconditional — with --join-only deleted there
+    # is no second path to the join. A chunk PRESENT at
+    # the invocation is carried only on verified current
+    # evidence (carry_ok: self-hash, plan binding, file
+    # hash, packet list, CURRENT input hash); anything
+    # else renders. The run record carries the
+    # enumeration the evidence was verified against
+    # (Batch 15, H1).
+    record_build_graph(record_path, categories)
+    # Lazy bundle (W2): the bundle runs only when at
+    # least one chunk actually renders; a fully carried
+    # invocation bundles nothing.
+    needs_render = [it for it in plan
+                    if carry_ok(it, chunk_dest(it)) is None]
+    serve = bundle() if needs_render else None
+    if not needs_render:
+        print("all chunks carried forward on their "
+              "evidence (inputs unchanged) — no bundle, "
+              "no renders (v2.11, W2)")
+    t0 = time.perf_counter()
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        phases = list(pool.map(lambda it: render_one(it, serve), plan))
+    wall = round(time.perf_counter() - t0, 3)
+    for phase in phases:
+        now_phase(record_path, phase)
+    now_phase(record_path, {"name": "render-wall", "seconds": wall,
+                            "outer": True, "chunks": len(phases)})
+    print(f"all chunks rendered: wall {wall}s")
 
     # Join each segment's chunks by stream copy. v2.11, W1:
     # the join first consumes every chunk's bound evidence
@@ -2949,8 +3222,19 @@ def main() -> int:
         if not master.exists():
             raise SystemExit(f"--audio-master {master} does not "
                              f"exist")
-        asm_entries = assemble_final(out, segments, joined,
-                                     master, record_path, fps)
+        # v2.11 Batch 17 (B17-7a): reaching assembly at
+        # all means the §H trio was presented and the
+        # binding block verified it (both refuse above);
+        # the choke point in assemble_final takes the
+        # fact from here, never from a CLI mode. The
+        # spec dims come from the resolved spec (INV-2:
+        # the same load the evidence binds).
+        _spec_media, _ = _evidence_spec(args.spec)
+        asm_entries = assemble_final(
+            out, segments, joined, master, record_path, fps,
+            spec_dims=(_spec_media["width"],
+                       _spec_media["height"]),
+            gate_trio_bound=True)
         record_gate_outcomes(record_path, asm_entries)
         fails += sum(1 for e in asm_entries
                      if e["outcome"] == "FAIL")
@@ -3151,13 +3435,18 @@ def main() -> int:
                   "--manifest", args.manifest,
                   "--segments", str(segfile),
                   "--outcomes-out", str(outcomes_path)]
-        if args.spec:
-            # Batch 16 (Class A, C2): --spec reaches
-            # the checker too — it used to stop at this
-            # driver, so check_render judged against
-            # its default spec while the chunks and
-            # the deliverable gate bound another.
-            cr_cmd += ["--spec", args.spec]
+        # Batch 16 (Class A, C2): --spec reaches the
+        # checker too — it used to stop at this driver,
+        # so check_render judged against its default
+        # spec while the chunks and the deliverable
+        # gate bound another. Batch 17 (B17-7, A-5
+        # limb 1): the resolved spec is forwarded
+        # UNCONDITIONALLY (the shipped default when
+        # --spec is absent — the same file the checker
+        # would default to, now named and cross-checked
+        # below on every run, not only on --spec runs).
+        cr_cmd += ["--spec", args.spec
+                   or str(DEFAULT_SPEC_PATH)]
         r = run(cr_cmd)
         outcomes_unreadable = None
         try:
@@ -3174,8 +3463,8 @@ def main() -> int:
                       "--shotlist", args.shotlist,
                       "--manifest", args.manifest,
                       "--segments", str(segfile)]
-            if args.spec:
-                fb_cmd += ["--spec", args.spec]
+            fb_cmd += ["--spec", args.spec
+                       or str(DEFAULT_SPEC_PATH)]
             r = run(fb_cmd)
             try:
                 entries = load_outcomes_file(outcomes_path)
@@ -3189,31 +3478,36 @@ def main() -> int:
         print(r.stdout[-1500:])
         if r.returncode != 0:
             print(r.stderr[-1500:])
-        if args.spec:
-            # Batch 16 (Class A, C2): the checker must
-            # have judged against the spec this
-            # invocation bound — its printed spec hash
-            # is compared, and a mismatch (or silence)
-            # is an ERROR entry of its own.
-            _cr_out = r.stdout or ""
-            _sp = _cr_out.find("spec_sha256=")
-            _cr_spec = (_cr_out[_sp + 12:_sp + 76]
-                        if _sp >= 0 else None)
-            _bound = sha256_file(Path(args.spec)
-                                 .expanduser())
-            if _cr_spec != _bound:
-                entries = list(entries or []) + [{
-                    "gate": "check_render",
-                    "check_id": "check_render:spec",
-                    "section": "", "outcome": "ERROR",
-                    "detail": f"check_render judged "
-                              f"against spec "
-                              f"{(_cr_spec or 'none')[:12]}… "
-                              f"but this invocation bound "
-                              f"{_bound[:12]}… (--spec was "
-                              f"not honoured) (v2.11 "
-                              f"Batch 16, Class A, C2)"}]
-                fails += 1
+        # Batch 16 (Class A, C2): the checker must
+        # have judged against the spec this
+        # invocation bound — its printed spec hash
+        # is compared, and a mismatch (or silence)
+        # is an ERROR entry of its own. Batch 17
+        # (B17-7, A-5 limb 1): UNCONDITIONAL — the
+        # cross-check used to run only when --spec
+        # was passed, so a default-spec run's
+        # checker could judge against anything (or
+        # print nothing) unobserved.
+        _cr_out = r.stdout or ""
+        _sp = _cr_out.find("spec_sha256=")
+        _cr_spec = (_cr_out[_sp + 12:_sp + 76]
+                    if _sp >= 0 else None)
+        _bound = sha256_file(
+            Path(args.spec).expanduser()
+            if args.spec else DEFAULT_SPEC_PATH)
+        if _cr_spec != _bound:
+            entries = list(entries or []) + [{
+                "gate": "check_render",
+                "check_id": "check_render:spec",
+                "section": "", "outcome": "ERROR",
+                "detail": f"check_render judged "
+                          f"against spec "
+                          f"{(_cr_spec or 'none')[:12]}… "
+                          f"but this invocation bound "
+                          f"{_bound[:12]}… (--spec was "
+                          f"not honoured) (v2.11 "
+                          f"Batch 16, Class A, C2)"}]
+            fails += 1
         if outcomes_unreadable is not None:
             # v2.11 (Class M1, F-46): the outcomes file exists
             # but could not be read — the gate's evidence is
@@ -3363,8 +3657,12 @@ def main() -> int:
                       "--audio-master",
                       str(Path(args.audio_master)
                           .expanduser())]
-            if args.spec:
-                fg_cmd += ["--spec", args.spec]
+            # Batch 17 (B17-7, A-5 limb 1): the resolved
+            # spec is forwarded UNCONDITIONALLY and the
+            # printed-hash cross-check below runs on
+            # every assembly, not only on --spec runs.
+            fg_cmd += ["--spec", args.spec
+                       or str(DEFAULT_SPEC_PATH)]
             r = run(fg_cmd)
             secs = round(time.perf_counter() - t0, 3)
             now_phase(record_path, {
@@ -3400,16 +3698,16 @@ def main() -> int:
                     f"the gate judged file {fg_file[:12]}… "
                     f"but final.mp4 on disk hashes "
                     f"{own_hash[:12]}…")
-            if args.spec:
-                bound_spec = sha256_file(
-                    Path(args.spec).expanduser())
-                if fg_spec != bound_spec:
-                    problems.append(
-                        f"the gate judged against spec "
-                        f"{(fg_spec or 'none')[:12]}… but "
-                        f"this invocation bound "
-                        f"{bound_spec[:12]}… (--spec was "
-                        f"not honoured)")
+            bound_spec = sha256_file(
+                Path(args.spec).expanduser()
+                if args.spec else DEFAULT_SPEC_PATH)
+            if fg_spec != bound_spec:
+                problems.append(
+                    f"the gate judged against spec "
+                    f"{(fg_spec or 'none')[:12]}… but "
+                    f"this invocation bound "
+                    f"{bound_spec[:12]}… (--spec was "
+                    f"not honoured)")
             if problems and fg_outcome == "PASS":
                 fg_outcome = "ERROR"
                 fails += 1

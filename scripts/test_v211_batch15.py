@@ -317,7 +317,7 @@ if [ "$1" = "render" ]; then
   seg="$3"; dest="$4"; frames=""
   for a in "$@"; do case "$a" in --frames=*) frames="${a#--frames=}";; esac; done
   start="${frames%-*}"; end="${frames#*-}"
-  src=$(printf '%s/%s-%06d-%06d.mp4' "$FAKE_CHUNKS_DIR" "$seg" "$start" "$end")
+  src=$(printf '%s/%s-%06d-%06d.mp4' "$TAL_RENDER_FAKE_CHUNKS_DIR" "$seg" "$start" "$end")
   cp "$src" "$dest"
   exit 0
 fi
@@ -334,7 +334,8 @@ def _a_chunk_file(path, seed):
            "-f", "rawvideo", "-pix_fmt", "rgb24",
            "-s", "1920x1080", "-r", "30", "-i", "-",
            "-vf", "setparams=color_primaries=bt709:"
-                  "color_trc=bt709:colorspace=bt709",
+                  "color_trc=bt709:colorspace=bt709"
+                  ",setsar=1",
            "-c:v", "libx264", "-profile:v", "high",
            "-level", "4.0", "-pix_fmt", "yuv420p",
            "-preset", "veryfast",
@@ -390,7 +391,7 @@ def b15_a(td):
                     trim_samples=6000)
     out = td / "out"
     (out / "chunks").mkdir(parents=True)
-    env = dict(os.environ, FAKE_CHUNKS_DIR=str(src))
+    env = dict(os.environ, TAL_RENDER_FAKE_CHUNKS_DIR=str(src))
     driver = TOOLS / "render_chunks.py"
     for seg in A_SEGMENTS:
         dest = out / "chunks" / (f"{seg}-000000-"
@@ -400,11 +401,52 @@ def b15_a(td):
                  f"{seg}:0-{A_CHUNK_FRAMES - 1}",
                  "--chunk-out", str(dest)], env=env)
         assert r.returncode == 0, (r.stdout + r.stderr)[-400:]
+    # v2.11 Batch 17 (B17-7, pre-declared migration 1):
+    # the §H gate trio is REQUIRED for assembly now —
+    # the join-only exemption this fixture used is the
+    # deleted one. The trio is minted for the fixture
+    # project; the checker is a stub honouring the
+    # current interface (outcomes file + printed spec
+    # hash) because check_render is not this fixture's
+    # subject — assembly + final_gates are.
+    shotlist = td / "shotlist.json"
+    shotlist.write_text(json.dumps({"shots": [
+        {"shot_id": f"{s}-S1"} for s in A_SEGMENTS]}))
+    manifest = td / "manifest.json"
+    manifest.write_text(json.dumps({"shots": [
+        {"shot_id": f"{s}-S1"} for s in A_SEGMENTS]}))
+    rc_mod = load_module("render_chunks_b15a",
+                         TOOLS / "render_chunks.py")
+    pf_rec = {"shotlist_sha256": sha(shotlist.read_bytes()),
+              "manifest_sha256": sha(manifest.read_bytes()),
+              "data_sha256": sha(
+                  (proj / "src" / "data.json").read_bytes())}
+    pf_rec["record_sha256"] = rc_mod.record_self_hash(pf_rec)
+    pf_path = td / "preflight-record.json"
+    pf_path.write_text(json.dumps(pf_rec))
+    stub = td / "stub_check_render.py"
+    stub.write_text(
+        "#!/usr/bin/env python3\n"
+        "import hashlib, json, sys\n"
+        "from pathlib import Path\n"
+        "a = sys.argv[1:]\n"
+        "if '--outcomes-out' in a:\n"
+        "    Path(a[a.index('--outcomes-out') + 1])"
+        ".write_text('[]')\n"
+        "if '--spec' in a:\n"
+        "    print('spec_sha256=' + hashlib.sha256(\n"
+        "        Path(a[a.index('--spec') + 1])"
+        ".read_bytes()).hexdigest())\n"
+        "sys.exit(0)\n")
     r = run([sys.executable, str(driver), "--project",
-             str(proj), "--out", str(out), "--join-only",
+             str(proj), "--out", str(out),
              "--chunk-frames", str(A_CHUNK_FRAMES),
              "--audio-master", str(master),
              "--plan-frames", "90",
+             "--shotlist", str(shotlist),
+             "--manifest", str(manifest),
+             "--preflight-record", str(pf_path),
+             "--check-render", str(stub),
              "--record", str(out / "run-record.json")],
             env=env)
     final = out / "final.mp4"
@@ -1584,7 +1626,16 @@ ROLLUP = TOOLS / "run_rollup.py"
 
 
 def b15_c(td):
-    # ---- C1 (H1): --join-only compares input hashes.
+    # ---- C1 (H1): the join compares input hashes.
+    # v2.11 Batch 17 (B17-7, pre-declared migration 2):
+    # --join-only is deleted; the invocation is the one
+    # guarded command. A chunk whose recomputed input
+    # hash differs from its evidence is NOT silently
+    # joined — it is re-rendered under the current
+    # inputs and the NEW evidence binds the new hash
+    # (B12-6 semantics). The property C1 exists for —
+    # a drifted input never joins on stale evidence —
+    # is asserted on the evidence itself.
     base = td / "c1"
     base.mkdir()
     project = t11.make_project(base)
@@ -1598,14 +1649,41 @@ def b15_c(td):
     expect("B15-C1 control: the join succeeds on "
            "untouched inputs", r.returncode == 0,
            (r.stdout + r.stderr)[-300:])
+    ev_before = json.loads(
+        Path(str(out / "chunks" / "SegA-000000-000044.mp4")
+             + ".evidence.json").read_text())
     (project / "src" / "chart.mjs").write_text(
         "export const chart = 2; // Hark's edit\n",
         encoding="utf-8")
-    r = t11.join_run(project, out)
-    expect("B15-C1 --join-only refuses when a chunk's "
-           "recomputed input hash differs from its "
-           "evidence (the chart.mjs edit)",
-           r.returncode != 0, (r.stdout + r.stderr)[-300:])
+    _old_env = os.environ.get(
+        "TAL_RENDER_FAKE_CHUNKS_DIR")
+    os.environ["TAL_RENDER_FAKE_CHUNKS_DIR"] = str(src)
+    try:
+        r = t11.join_run(project, out)
+    finally:
+        if _old_env is None:
+            os.environ.pop(
+                "TAL_RENDER_FAKE_CHUNKS_DIR", None)
+        else:
+            os.environ["TAL_RENDER_FAKE_CHUNKS_DIR"] = \
+                _old_env
+    ev_after = json.loads(
+        Path(str(out / "chunks" / "SegA-000000-000044.mp4")
+             + ".evidence.json").read_text())
+    expect("B15-C1 a chunk whose recomputed input hash "
+           "differs from its evidence is re-rendered, "
+           "never silently joined: the run succeeds and "
+           "the evidence now binds the EDITED inputs "
+           "(templates hash moved)",
+           r.returncode == 0
+           and ev_after.get("input_hash")
+           != ev_before.get("input_hash")
+           and ev_after.get("inputs_sha256", {}).get(
+               "templates")
+           != ev_before.get("inputs_sha256", {}).get(
+               "templates"),
+           f"rc={r.returncode} "
+           f"{(r.stdout + r.stderr)[-300:]}")
 
     # ---- C2 (H2 + gaps): enumeration completeness,
     # via the Batch-12 harness's evidence deltas.
@@ -1812,7 +1890,7 @@ def b15_d(td):
         [sys.executable, str(RUNNER), "--artifact",
          str(artifact), "--steps", str(steps),
          "--record", str(rec_path), "--task-id",
-         "e15/killed"], stdout=subprocess.PIPE,
+         "e15-killed"], stdout=subprocess.PIPE,
         stderr=subprocess.PIPE, text=True)
     import time as _time
     _time.sleep(3)
@@ -1828,7 +1906,7 @@ def b15_d(td):
            "record (started-record updated at outcome; "
            "a kill leaves the INCOMPLETE started "
            "record)",
-           rec.get("task_id") == "e15/killed"
+           rec.get("task_id") == "e15-killed"
            and rec.get("outcome") == "INCOMPLETE",
            f"rec={ {k: rec.get(k) for k in ('task_id', 'outcome', 'attempt')} }")
     r, rep = _rollup_report(rec_dir)
@@ -1836,7 +1914,7 @@ def b15_d(td):
     expect("B15-D1 the roll-up counts the killed task "
            "in the population",
            tasks == 1
-           or (rep == {} and "e15/killed" in r.stdout),
+           or (rep == {} and "e15-killed" in r.stdout),
            f"rc={r.returncode} tasks={tasks} "
            f"{r.stdout[-200:]}")
 
@@ -1856,7 +1934,7 @@ def b15_d(td):
     r = run([sys.executable, str(RUNNER), "--artifact",
              str(artifact), "--steps", str(steps),
              "--record", str(rec1), "--task-id",
-             "e15/rerun"])
+             "e15-rerun"])
     expect("B15-D2 control: the first run records "
            "attempt 1", r.returncode == 0
            and rec1.exists(), (r.stdout + r.stderr)[-200:])
@@ -1864,7 +1942,7 @@ def b15_d(td):
     r = run([sys.executable, str(RUNNER), "--artifact",
              str(artifact), "--steps", str(steps),
              "--record", str(rec2), "--task-id",
-             "e15/rerun"])
+             "e15-rerun"])
     expect("B15-D2 a rerun omitting attempt + cause "
            "with the artifact UNCHANGED is refused "
            "(no record minted)",
@@ -1872,14 +1950,19 @@ def b15_d(td):
            f"rc={r.returncode} exists={rec2.exists()} "
            f"{(r.stdout + r.stderr)[-200:]}")
     artifact.write_bytes(b"artifact-v2")
+    # B17-8 migration (ledger pre-declaration 6): the
+    # Batch 15 auto-derived 'superseded' expectation
+    # is stale under the Batch 16 Q3 hybrid — after a
+    # PASS the cause is DECLARED, never inferred from
+    # artifact bytes.
     r = run([sys.executable, str(RUNNER), "--artifact",
              str(artifact), "--steps", str(steps),
              "--record", str(rec2), "--task-id",
-             "e15/rerun"])
+             "e15-rerun", "--rerun-cause", "superseded"])
     rec2d = json.loads(rec2.read_text()) \
         if rec2.exists() else {}
-    expect("B15-D2 a rerun omitting attempt + cause "
-           "with the artifact CHANGED derives attempt "
+    expect("B15-D2 a rerun with the artifact CHANGED "
+           "and the cause declared runs attempt "
            "2 with cause 'superseded'",
            r.returncode == 0
            and rec2d.get("attempt") == 2

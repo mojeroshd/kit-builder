@@ -633,6 +633,11 @@ def section_a(td):
                       .read_bytes())}
         if record_extra:
             record.update(record_extra)
+        # v2.11 Batch 17 (B17-7, A-3; pre-declared
+        # migration 3): a record presented as a preflight
+        # binding must carry its self-hash — computed by
+        # the real record_self_hash, as the writer does.
+        record["record_sha256"] = rc.record_self_hash(record)
         rec_p = td_ / "preflight-record.json"
         rec_p.write_text(json.dumps(record))
         return ["--shotlist", str(shotlist),
@@ -783,15 +788,20 @@ def section_a(td):
     shotlist = td / "a-c9-shotlist.json"
     shotlist.write_text(json.dumps({"shots": []}))
     bad_rec = td / "a-c9-record.json"
-    bad_rec.write_text(json.dumps({
-        "shotlist_sha256": sha(shotlist.read_bytes()),
-        "data_sha256": "0" * 64}))
+    _bad = {"shotlist_sha256": sha(shotlist.read_bytes()),
+            "data_sha256": "0" * 64}
+    # Batch 17 (A-3): the record carries its self-hash
+    # (by the real function) so the DATA mismatch is
+    # the refusing leg, not the missing-hash refusal.
+    _bad["record_sha256"] = rc.record_self_hash(_bad)
+    bad_rec.write_text(json.dumps(_bad))
     r = t11.join_run(proj, out, "--shotlist",
                      str(shotlist),
                      "--preflight-record", str(bad_rec))
-    expect("B16-A5 a --join-only invocation with a "
+    expect("B16-A5 an invocation with a "
            "preflight record whose data binding fails "
-           "REFUSES (no join-only exemption)",
+           "REFUSES (no join-only exemption; the mode "
+           "itself is deleted, Batch 17 B17-7)",
            r.returncode != 0, (r.stdout + r.stderr)[-300:])
 
     # ---- A-paramsets + A-E5: the join proof's new
@@ -882,7 +892,7 @@ def section_a(td):
     # clean build — it needs the harness's fake-
     # Remotion environment in the process env.
     _saved_env = {k: os.environ.get(k)
-                  for k in ("FAKE_CHUNKS_DIR", "FAKE_LOG")}
+                  for k in ("TAL_RENDER_FAKE_CHUNKS_DIR", "TAL_RENDER_FAKE_LOG")}
     os.environ.update({k: v for k, v in h7.env.items()
                        if k in _saved_env})
     try:
@@ -2260,7 +2270,7 @@ def section_r(td):
                  "--artifact", str(artifact),
                  "--steps", str(steps),
                  "--record", str(rec),
-                 "--task-id", "e16/job"] + list(extra))
+                 "--task-id", "e16-job"] + list(extra))
         got = {}
         if rec.exists():
             got = json.loads(rec.read_text())
@@ -2323,16 +2333,16 @@ def section_r(td):
     # run follows a PASS, so without a declared cause
     # it must refuse even with the lineage link.
     r, rec4 = dispatch("four.json", "--task-id",
-                       "e16/job-renamed",
-                       "--supersedes-task-id", "e16/job")
+                       "e16-job-renamed",
+                       "--supersedes-task-id", "e16-job")
     expect("B16-R8 a renamed dispatch after a PASS "
            "still needs a declared cause (the link "
            "does not invent one)",
            r.returncode != 0 and not rec4,
            f"rc={r.returncode} {rec4}")
     r, rec4 = dispatch(
-        "four.json", "--task-id", "e16/job-renamed",
-        "--supersedes-task-id", "e16/job",
+        "four.json", "--task-id", "e16-job-renamed",
+        "--supersedes-task-id", "e16-job",
         "--rerun-cause", "defect")
     expect("B16-R8v the renamed defect rerun "
            "writes lineage + attempt 4 + cause "
@@ -2341,7 +2351,7 @@ def section_r(td):
            and rec4.get("attempt") == 4
            and rec4.get("rerun_cause") == "defect"
            and (rec4.get("lineage") or {}).get(
-               "supersedes_task_id") == "e16/job",
+               "supersedes_task_id") == "e16-job",
            f"rc={r.returncode} {rec4}")
 
 

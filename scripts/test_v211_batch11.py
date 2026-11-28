@@ -59,7 +59,7 @@ if [ "$1" = "render" ]; then
   seg="$3"; dest="$4"; frames=""
   for a in "$@"; do case "$a" in --frames=*) frames="${a#--frames=}";; esac; done
   start="${frames%-*}"; end="${frames#*-}"
-  src=$(printf '%s/%s-%06d-%06d.mp4' "$FAKE_CHUNKS_DIR" "$seg" "$start" "$end")
+  src=$(printf '%s/%s-%06d-%06d.mp4' "$TAL_RENDER_FAKE_CHUNKS_DIR" "$seg" "$start" "$end")
   cp "$src" "$dest"
   exit 0
 fi
@@ -183,7 +183,7 @@ def chunk_jobs(td, project, src, out):
     as the workflow's chunk jobs do. Returns the list
     of chunk files produced."""
     import os
-    env = dict(os.environ, FAKE_CHUNKS_DIR=str(src))
+    env = dict(os.environ, TAL_RENDER_FAKE_CHUNKS_DIR=str(src))
     files = []
     (out / "chunks").mkdir(parents=True, exist_ok=True)
     for seg in SEGMENTS:
@@ -203,7 +203,7 @@ def chunk_jobs(td, project, src, out):
 
 def join_run(project, out, *extra):
     return run([str(DRIVER), "--project", str(project), "--out", str(out),
-                "--join-only", "--chunk-frames", str(CHUNK_FRAMES),
+                "--chunk-frames", str(CHUNK_FRAMES),
                 "--record", str(out / "run-record.json"),
                 *extra])
 
@@ -268,7 +268,7 @@ def main() -> int:
         # B11-1b: full mode (bundle + chunks + join in one invocation)
         out_full = td / "out-full"
         import os
-        env = dict(os.environ, FAKE_CHUNKS_DIR=str(src))
+        env = dict(os.environ, TAL_RENDER_FAKE_CHUNKS_DIR=str(src))
         rf = run([str(DRIVER), "--project", str(project),
                   "--out", str(out_full),
                   "--chunk-frames", str(CHUNK_FRAMES),
@@ -504,7 +504,7 @@ def main() -> int:
             # join plans 0-899 ranges and refuses on missing
             # chunk files before the assembly ever runs.
             sys.argv = ["render_chunks.py", "--project", str(project),
-                        "--out", str(out3b), "--join-only",
+                        "--out", str(out3b),
                         "--chunk-frames", str(CHUNK_FRAMES),
                         "--record", str(out3b / "run-record.json"),
                         "--audio-master", str(master)]

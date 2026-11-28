@@ -1772,21 +1772,43 @@ def _seal_key():
     return _SEAL_KEY
 
 
+_DELIVERABLE_SPEC = None
+
+
+def _deliverable_spec():
+    """The shared spec loader module, loaded lazily
+    through the frozen-tools path pattern (as
+    _seal_key) and cached."""
+    global _DELIVERABLE_SPEC
+    if _DELIVERABLE_SPEC is None:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            'deliverable_spec',
+            _frozen_tools_dir() / 'deliverable_spec.py')
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        _DELIVERABLE_SPEC = mod
+    return _DELIVERABLE_SPEC
+
+
 def _in_force_spec_sha256():
     """The SHA-256 of the deliverable spec IN FORCE: the
     shipped src/deliverable-spec.json of this frozen
     format (v2.11 Batch 17, B17-1c). The run record's
     final_gates entry must name exactly this hash — a
     spec edited after the gate ran, or a gate run
-    against another spec, does not bind. (Segment C's
-    ResolvedSpec becomes the authority when it lands;
-    this helper is the one place to re-point.)"""
+    against another spec, does not bind. Batch 17
+    Segment C (INV-2): re-pointed to the ONE
+    ResolvedSpec — deliverable_spec.resolve_spec reads
+    and validates the shipped bytes once; the hash
+    returned is that read's. An unreadable or invalid
+    in-force spec yields None (no hash can bind)."""
     try:
-        raw = (_frozen_src_dir()
-               / 'deliverable-spec.json').read_bytes()
-    except OSError:
+        _doc, _raw, sha = _deliverable_spec().resolve_spec(
+            _frozen_src_dir() / 'deliverable-spec.json')
+    except (OSError, ValueError):
         return None
-    return _digest(raw)
+    return sha
 
 
 # The run record's outcome vocabulary — the format

@@ -60,6 +60,7 @@ spec that passes here can still be incomplete for a
 particular consumer, which keeps failing closed on its
 own reads exactly as before.
 """
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -77,6 +78,7 @@ MEDIA_KEYS = ("codec", "profile", "level", "pix_fmt",
               "color_primaries", "color_transfer",
               "color_space", "fps",
               "video_bitrate_floor_kbps",
+              "video_bitrate_ceiling_kbps",
               "video_maxrate_kbps",
               "video_bufsize_max_kbit",
               "audio_codec",
@@ -256,6 +258,10 @@ _GROUPS = [
         "color_space": ("str", None, None),
         "fps": ("num", 0.000001, 1000.0),
         "video_bitrate_floor_kbps": ("int", 1, None),
+        # Batch 17 (B17-7): the measured-average ceiling
+        # (final_gates' media leg) — bounded by the
+        # level's VCL cap like the maxrate beside it.
+        "video_bitrate_ceiling_kbps": ("int", 1, 25000),
         # Q6 (re-check شورا): High@L4.0 caps the VCL at
         # 25 Mbit/s and the CPB at 31.25 Mbit — the
         # bufsize range ceiling IS the level's CPB cap,
@@ -430,6 +436,30 @@ def load_spec(path):
                      object_pairs_hook=_no_dup_keys,
                      parse_constant=_bad_constant)
     return _validate_doc(doc)
+
+
+DEFAULT_SPEC_PATH = Path(__file__).resolve().parent.parent \
+    / "src" / "deliverable-spec.json"
+
+
+def resolve_spec(path=None):
+    """THE ResolvedSpec (v2.11 Batch 17, INV-2 — one
+    authority per quantity): read the spec's bytes
+    ONCE and return (document, raw_bytes, sha256) —
+    the validated document and the bound hash are the
+    same bytes by construction. Every consumer that
+    both judges against the spec and names its hash
+    resolves through here: render_chunks' evidence,
+    final_gates, the seal's in-force comparison and
+    still_preflight's stamp. Before this, final_gates
+    read the file twice (a FIFO could serve a lax spec
+    to the loader and the canonical bytes to the hash)
+    and each consumer kept its own read."""
+    p = Path(path).expanduser() if path \
+        else DEFAULT_SPEC_PATH
+    raw = p.read_bytes()
+    doc = load_spec_bytes(raw)
+    return doc, raw, hashlib.sha256(raw).hexdigest()
 
 
 def _validate_doc(doc):
