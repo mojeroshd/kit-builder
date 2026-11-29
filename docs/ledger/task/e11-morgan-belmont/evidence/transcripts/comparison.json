@@ -1,0 +1,78 @@
+{
+  "competitors": [
+    {
+      "channel": "Narrated by 'Mortimer' (AI host; channel name not exposed on the fetched watch page)",
+      "covers": "Six entries — 1861 Hall carbine, 1895 (one chapter, 3:05–5:48), 1896 bid, 1907, 1912, Pujo examination. 1895 contract numbers accurate at description level (~$65.1M gold for $62.3M face 4% 30-year at 104.49); covers the 1896 sequel (Morgan bid 110.6877 for all $100M, awarded ~$33M).",
+      "input_file": "comparison/t1-mortimer-description.txt",
+      "input_sha256": "f414ac789e1450ef2fcc0c8c6779adf21df25427329d6056302eb308bdda7885",
+      "length": "~13 min (chapters end 12:24 plus closing; exact duration not exposed)",
+      "limitations": "Judged from the preserved full description, chapter map and source list; transcript not retrieved, so spoken-line errors beyond the description cannot be assessed.",
+      "opening_angle": "The February 5, 1896 sealed-bid opening (4,640 bids for a $100M loan), then: 'What did America pay for in that first rescue: the gold, the speed, or the confidence only Morgan could deliver?'",
+      "opening_promise": "An audit of J. P. Morgan's rescues 'like a set of books': what each delivered (credit) and what it cost (debit).",
+      "quote": "That is an estimate, not the syndicate's accounts.",
+      "title": "J.P. Morgan Saved the U.S. Treasury. What Did He Charge?",
+      "transcript_status": "NOT_RETRIEVED (bot-check refusal; mirror HTTP 429)",
+      "video_id": "BpOSnKmH1oM",
+      "wrong_or_misses": "Profit figure is the Commercial & Financial Chronicle's Sept 28, 1895 newspaper estimate ($4.83M gross / $4.34M net), contradicted as a net figure by the syndicate's own books (booked American-syndicate profit 4.925% = $1,534,516.72 + 1¾% interest, settled 1895-09-20). No subscriber ledger, no managers' shares (Morgan $131,932.13; Belmont $135,628.34), no ¾% managers' commission, no London prospectus price (£227 per $1,000 ≈ 110.5) behind its 'public offering 12 days later at 112¼'. The crisis machine (endless chain, two failed 1894 issues, substitution clause) cannot fit its 2¾-minute 1895 chapter."
+    },
+    {
+      "channel": "History & Commerce (@historyandcommerce)",
+      "covers": "August Belmont's 1837 arrival as the Rothschilds' hired agent; Junius Morgan's London bank; 1895 as one movement ('rescued the U.S. gold reserve together as equals'); the 1915 purchasing-agency contract and $500M loan; the dollar's reserve status. Only competitor giving Belmont real presence.",
+      "input_file": "comparison/t2-history-and-commerce-description.txt",
+      "input_sha256": "fbd0b79ac13229aaed4aea638a0f046fd678a2419fa93049d1780c74d7c6c88d",
+      "length": "Long-form (five dated movements, 1837–1915; exact duration not exposed on the fetched watch page)",
+      "limitations": "Judged from the preserved full description; transcript not retrieved, so spoken-line errors beyond the description cannot be assessed.",
+      "opening_angle": "The November 2, 1907 locked-library night, then the 78-year arc of the Rothschilds losing the American seat (1837–1915).",
+      "opening_promise": "Why financial power moved from London to New York: Belmont's 1837 arrival, the Morgan bridge, 1895 as the houses' equal partnership, 1915 as the takeover.",
+      "quote": "In 1895 the two houses rescued the U.S. gold reserve together as equals.",
+      "title": "How J.P. Morgan Took the Rothschilds' Crown",
+      "transcript_status": "NOT_RETRIEVED (bot-check refusal)",
+      "video_id": "saq67QAj5AA",
+      "wrong_or_misses": "Blurs August Belmont Sr. (the 1837 agent) with August Belmont Jr. (the son who signed the 1895 contract) — never separated. 'The reserve fell under $45 million' is loose (Feb 8, 1895: $41,340,181). 'Morgan told Cleveland the United States was hours from running out of gold' is dramatised, not in the verified documentary record. The syndicate 'split with N.M. Rothschild and Sons' omits J. S. Morgan & Co. as London co-manager and the two-account structure (American participations $31,157,700). No profit figure at all — the price of the rescue is never audited."
+    },
+    {
+      "channel": "Not exposed on the fetched watch page",
+      "covers": "Five acts — banker, 1895 (Act II, 03:57–07:21), U.S. Steel 1901, panic of 1907, Money Trust trial — plus a legend-check segment (Titanic, Jekyll Island) and the road to the Federal Reserve Act. Careful craft: rumours marked, staged archive film disclosed as mood.",
+      "input_file": "comparison/t3-central-bank-description.txt",
+      "input_sha256": "c79026a32c339db543bc2c1c66b37b8cc4f8d8777b3750418bb30a8bf6fab3e8",
+      "length": "~22–23 min (last chapter begins 21:38)",
+      "limitations": "Judged from the preserved full description, chapter map and key-source list; transcript not retrieved, so spoken-line errors beyond the description cannot be assessed.",
+      "opening_angle": "The 1907 locked-library night: 'the key sits in one old man's pocket'.",
+      "opening_promise": "A documents-based film: twice (1895, 1907) one private banker did a central bank's job — then Congress asked whether one man should hold that power.",
+      "quote": "Twice, in 1895 and in 1907, a single private banker did the job that a central bank does today.",
+      "title": "J.P. Morgan: The Man Who Was America's Central Bank",
+      "transcript_status": "NOT_RETRIEVED (bot-check refusal)",
+      "video_id": "zB0wKRhwaT8",
+      "wrong_or_misses": "No factual error found in its description; the misses are scope. Key sources are strong on 1907/steel/Pujo but thin on 1895 (Cleveland's Dec 20, 1895 message listed; House Report 53-1824, the Treasury AR tables and the syndicate books are not). ~3.4 minutes for 1895: no booked profit, no subscriber ledger, no substitution clause, no December relapse of the reserve. The price question is not its subject."
+    }
+  ],
+  "considered_not_selected": [
+    {
+      "reason": "Repeats the '$9 million left' error and the '22 minutes' legend.",
+      "title": "J.P. Morgan: The Man Who Owned America",
+      "video_id": "x1_a20ZDBlU"
+    },
+    {
+      "reason": "1895 is one short segment ('The Gold Deal', 5:29–7:06) in a general Morgan video; less substantial than the three selected.",
+      "title": "The Banker Who Bailed Out America With $62 Million in Gold",
+      "video_id": "KJsRRAR36Sg"
+    },
+    {
+      "video_id": "acerrzi4lmo",
+      "title": "J.P.Morgan Locked 120 BANKERS, ONE NIGHT TO SAVE AMERICA",
+      "reason": "~8-minute popular biography; 1895 gets ~80 seconds (\"Saving Washington\", 3:32–4:53), sources Wikipedia + Chernow. Superseded in the final three by zB0wKRhwaT8, the more substantial documents-based 1895 treatment."
+    }
+  ],
+  "episode": "E11",
+  "retrieved": "2026-11-29",
+  "schema": "ledger.youtube-comparison.v1 (packet adaptation: no transcripts retrieved — see transcript_status; preserved inputs are the full public descriptions, bound by SHA-256)",
+  "subject": "The 1895 Morgan–Belmont gold syndicate / Cleveland gold crisis",
+  "synthesis": {
+    "treatment_difference": "Every competitor treats 1895 as one chapter in a Morgan story; ours is the whole episode, and the only treatment that opens the syndicate's own ledger. (1) The booked number, not the newspaper estimate: the strongest competitor still leans on the Chronicle's 1895 estimate ($4.34M net) and concedes it is 'not the syndicate's accounts' — we have the accounts (participations $31,157,700; profit 4.925% = $1,534,516.72; interest 1¾% = $545,259.75; closed September 20, 1895; managers' shares and their ¾% commission; London prospectus £227 per $1,000). (2) The machine at full length: endless chain, two failed 1894 issues, substitution clause and Cleveland's $16,174,770 counterfactual, the separate $16.1M exchange operation, and the reserve's relapse to $79,333,966 by December — the rescue bought months, not a cure. (3) The right Belmont: Belmont Jr., the contract's signer, distinct from his father, with a cleared portrait of the son. (4) Honest edges: Europe clause as written with Carlisle's performance caveat; Cleveland's reserve argument attributed; the 112¼ / $4.83M / $4.34M figures only as what the press reckoned in 1895, never as the syndicate's profit."
+  },
+  "transcript_retrieval": {
+    "fallback_applied": "E10 precedent (lab F-COMP-1): comparison built on each video's full public description, chapter map and source list, agent-fetched from the YouTube watch page 2026-11-29 and preserved verbatim in comparison/. The K25 owner-supply fallback (owner fetches via DownSub, files labelled owner_supplied) remains open to the parent before Text Lock.",
+    "result": "FAILED for all three videos: YouTube refused caption download with 'Sign in to confirm you're not a bot' (default and alternate clients); the transcript mirror returned HTTP 429 (hard stop, not repeated); no indexed mirror transcript found. No cookies used.",
+    "route": "agent_fetched (K25): yt-dlp 2026.11.23 default clients; yt-dlp alternate clients (tv, web_safari); transcript mirror; web search for indexed transcripts"
+  }
+}

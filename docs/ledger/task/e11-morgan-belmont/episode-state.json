@@ -1,0 +1,56 @@
+{
+  "episode": "e11-morgan-belmont",
+  "schema": "timeledger.episode-state.v1",
+  "stage_rules": "stage-rules.v1",
+  "stages": {
+    "comparison": {
+      "artifact": "comparison.md",
+      "attestations": [
+        {
+          "rule": "M1",
+          "status": "done"
+        },
+        {
+          "rule": "M2",
+          "status": "done"
+        },
+        {
+          "rule": "M3",
+          "status": "done"
+        }
+      ],
+      "date": "2026-11-29",
+      "prev_digest": "2107cb9bd118c61da46a54d3a917de303ea6ad5f9d77ba1943896805007a0208",
+      "recorded_by": "Agent (E11 Gate 1 build)",
+      "sealed_on": "2026-11-29T06:27:30+00:00",
+      "sha256": "2e5eae023513aa0a1e3dda421545a20eb7b96bbb05b328822f8875fef085facb"
+    },
+    "topic": {
+      "artifact": "research-brief.md",
+      "attestations": [
+        {
+          "rule": "T1",
+          "status": "done"
+        },
+        {
+          "rule": "T2",
+          "status": "done"
+        },
+        {
+          "rule": "T3",
+          "status": "done"
+        },
+        {
+          "rule": "T4",
+          "status": "done"
+        }
+      ],
+      "date": "2026-11-29",
+      "prev_digest": null,
+      "recorded_by": "Agent (E11 Gate 1 build)",
+      "sealed_on": "2026-11-29T06:27:30+00:00",
+      "sha256": "5bc347b4b88ac3098712044ce51d60df5caccc2763947acec735779a613a6d8e"
+    }
+  },
+  "state_sha256": "c1447740fd1a63c2cfaf1f4052d65591086455af241800d67a8c49ded227d129"
+}
