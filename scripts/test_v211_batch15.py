@@ -258,27 +258,33 @@ def encode_noise_video(dest, frames=90, w=1920, h=1080,
     """The Batch 14 conforming-video recipe (noise frames,
     setparams colour trio, faststart, edit list
     suppressed), optionally with an audio track encoded
-    from a PCM WAV path."""
+    from a PCM WAV path. Batch 17 (FIX-20): with audio
+    the recipe is TWO-PASS (video-only encode at -bf 0,
+    audio-only encode, -c copy remux) — no single-pass
+    shape satisfies the start-offset, T-2 grid, parity
+    and flash frame-binding legs at once; see
+    test_v211_batch13.encode_master. The audio pass
+    measures the WAV + 0.0213 s (AAC priming in the
+    track duration), so callers plant WAVs short by
+    that constant where durations must agree."""
     rng = np.random.default_rng(seed)
+    vid = dest if audio_pcm is None else Path(
+        str(dest) + ".vid.mp4")
     cmd = ["ffmpeg", "-v", "error", "-y",
            "-f", "rawvideo", "-pix_fmt", "rgb24",
            "-s", f"{w}x{h}", "-r", "30", "-i", "-"]
-    if audio_pcm is not None:
-        cmd += ["-i", str(audio_pcm)]
     cmd += ["-vf", "setparams=color_primaries=bt709:"
                    "color_trc=bt709:colorspace=bt709",
             "-c:v", "libx264", "-profile:v", "high",
             "-level", "4.0", "-pix_fmt", "yuv420p",
+            "-bf", "0",
             "-b:v", "8M", "-maxrate", "25M",
             "-bufsize", "25M", "-preset", "veryfast",
             "-video_track_timescale", "90000"]
-    if audio_pcm is not None:
-        cmd += ["-c:a", "aac", "-profile:a", "aac_low",
-                "-b:a", "256k", "-ar", "48000", "-ac", "1"]
-        if gain_af:
-            cmd += ["-af", gain_af]
-    cmd += ["-movflags", "+faststart", "-use_editlist", "0",
-            str(dest)]
+    if audio_pcm is None:
+        cmd += ["-movflags", "+faststart",
+                "-use_editlist", "0"]
+    cmd += [str(vid)]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE,
                          stdout=subprocess.PIPE,
                          stderr=subprocess.PIPE)
@@ -299,6 +305,30 @@ def encode_noise_video(dest, frames=90, w=1920, h=1080,
     p.wait()
     if p.returncode != 0:
         raise RuntimeError(f"encode failed: {err[-400:]}")
+    if audio_pcm is None:
+        return dest
+    aud = Path(str(dest) + ".aud.m4a")
+    acmd = ["ffmpeg", "-v", "error", "-y",
+            "-i", str(audio_pcm),
+            "-c:a", "aac", "-profile:a", "aac_low",
+            "-b:a", "256k", "-ar", "48000", "-ac", "1"]
+    if gain_af:
+        acmd += ["-af", gain_af]
+    acmd += ["-use_editlist", "0", str(aud)]
+    r = subprocess.run(acmd, capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError(
+            f"audio encode failed: {r.stderr[-400:]}")
+    r = subprocess.run(
+        ["ffmpeg", "-v", "error", "-y",
+         "-i", str(vid), "-i", str(aud),
+         "-map", "0:v", "-map", "1:a", "-c", "copy",
+         "-movflags", "+faststart", "-use_editlist", "0",
+         str(dest)], capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError(f"remux failed: {r.stderr[-400:]}")
+    vid.unlink(missing_ok=True)
+    aud.unlink(missing_ok=True)
     return dest
 
 
@@ -531,13 +561,14 @@ def b15_a(td):
     # ---- A2 (H7): the offset plant. av_parity compares
     # durations only, so a 125 ms placement error sails
     # through it; the offset proof must catch it. (The
-    # WAV is 2.9333 s for a 3.0 s film: PM-B13-3's
-    # measured +0.0667 s recipe constant for the
-    # elst-suppressed AAC encode, so durations agree and
-    # parity is not the discriminator.)
+    # WAV is 2.9787 s for a 3.0 s film: PM-B13-3's
+    # measured recipe constant for the elst-suppressed
+    # AAC encode — +0.0213 s under the Batch 17 FIX-20
+    # two-pass encode_noise_video — so durations agree
+    # and parity is not the discriminator.)
     sr = 48000
     rng = np.random.default_rng(5)
-    n2 = int(2.9333 * sr)
+    n2 = int(2.9787 * sr)
     # PM-B15-7: the timeline is calibrated to the spec's
     # loudness band (probe-encode method, as
     # make_master_m4a) — uncalibrated pink x0.4 measures
@@ -749,9 +780,17 @@ def b15_g(td):
     # under-spend far below the 64k setting and defeat
     # the loosened-floor control).
     lowbr = td / "g2-lowbr.mp4"
+    # Batch 17 (FIX-20 family): the m4a encode carries
+    # -use_editlist 0 so its first packet sits at 0 —
+    # without it the packet starts at -0.0213 (AAC
+    # priming behind an edit list) and the remux below
+    # stretches the second video packet by that amount
+    # to compensate, tripping the frame-grid leg
+    # instead of this plant's own audio-bitrate leg.
     ff(["-i", str(wav3), "-vn", "-c:a", "aac",
         "-profile:a", "aac_low", "-b:a", "64k", "-ar",
-        "48000", "-ac", "1", str(td / "g2-lowbr.m4a")])
+        "48000", "-ac", "1", "-use_editlist", "0",
+        str(td / "g2-lowbr.m4a")])
     vid_only = td / "g2-vid.mp4"
     encode_noise_video(vid_only, frames=90)
     ff(["-i", str(vid_only), "-i",

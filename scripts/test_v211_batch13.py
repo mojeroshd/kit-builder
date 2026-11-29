@@ -61,6 +61,7 @@ def synth_frames(kind, seconds=3.0, w=1920, h=1080, seed=7):
     rng = np.random.default_rng(seed)
     n = int(seconds * FPS)
     noise = (rng.random((h, w)) * 255).astype(np.uint8)
+    base = None  # scene-texture base (slowflash/areastrobe)
     for i in range(n):
         t = i / FPS
         if kind == "noise":            # high-entropy picture
@@ -88,14 +89,43 @@ def synth_frames(kind, seconds=3.0, w=1920, h=1080, seed=7):
                 f = np.repeat(
                     np.clip(g, 0, 255).astype(np.uint8)[:, :, None],
                     3, axis=2)
-        elif kind == "slowflash":      # pulses every 400 ms
-            f = (rng.random((h, w, 3)) * 255).astype(np.uint8)
-            if i % 12 == 0 and i > 0:
-                f[:] = 245
-        elif kind == "areastrobe":     # 6 Hz strobe, left 20%
-            f = (rng.random((h, w, 3)) * 255).astype(np.uint8)
-            v = 245 if (i % 5) < 2 else 8
-            f[:, : w // 5] = v
+        elif kind in ("slowflash", "areastrobe"):
+            # Batch 17 (FIX-20 follow-on): the base is
+            # the SCENE-shaped texture + sigma-6 grain
+            # construction batch14's section 3.3
+            # settled on (Segment C adjudication,
+            # B17-5 interaction): under the whole-frame
+            # changing-area checker a per-frame
+            # white-noise base is genuinely a
+            # near-full-frame rapid change — the
+            # checker is right about it, and it masked
+            # both plants' subjects (the pulses'
+            # separation; the strip's 20% area). The
+            # pre-FIX-20 files never reached content
+            # judgement at all: the flash leg refused
+            # them on frame binding (92 decoded vs 90
+            # packets). Subjects unchanged: slowflash
+            # pulses every 400 ms; areastrobe a 6 Hz
+            # strobe over the left 20%.
+            if base is None:
+                yy, xx = np.mgrid[0:h, 0:w]
+                b1 = (90 + 60 * np.sin(xx / 300.0)
+                      + 40 * np.cos(yy / 200.0)
+                      + 30 * np.sin((xx + yy) / 90.0))
+                b1 = np.clip(b1, 0, 255).astype(np.uint8)
+                base = np.stack(
+                    [b1, (b1 * 0.92).astype(np.uint8),
+                     (b1 * 0.85).astype(np.uint8)], axis=-1)
+            nz = np.random.default_rng(11 + i).normal(
+                0, 6, (h, w, 3))
+            f = np.clip(base.astype(float) + nz, 0,
+                        255).astype(np.uint8)
+            if kind == "slowflash":
+                if i % 12 == 0 and i > 0:
+                    f[:] = 245
+            else:
+                v = 245 if (i % 5) < 2 else 8
+                f[:, : w // 5] = v
         else:
             raise ValueError(kind)
         yield f
@@ -115,13 +145,29 @@ def encode_master(dest, kind, seconds=3.0, gain_db=-23.0,
     muxer's AAC-priming edit list is suppressed
     unless editlist=True (the B13-4 plant).
     PM-B13-3: three measured recipe constants —
-    (1) this lavfi->AAC->mp4 recipe's audio track
-    duration measures exactly +0.0667 s over the
-    generated length at every length (the native
-    encoder's priming/delay lands in the track
-    duration with the elst suppressed), so the
-    noise is generated short by that constant and
-    the MEASURED duration is the planted audio_s;
+    (1) the audio pass's track duration measures
+    exactly +0.0213 s over the generated length
+    (the native AAC encoder's priming lands in
+    the track duration with the elst suppressed),
+    so the noise is generated short by that
+    constant and the MEASURED duration is the
+    planted audio_s. Batch 17 (FIX-20): the
+    recipe is TWO-PASS (video-only encode, audio-
+    only encode, -c copy remux) because no
+    single-pass shape satisfies every leg: the
+    original one-pass shape (default B-frames,
+    elst suppressed) started the video 0.0667 s
+    after the audio (media start-offset leg);
+    -bf 0 in one pass lets the muxer stretch the
+    first video packet by the priming amount
+    (T-2 grid leg) and inflates the video
+    duration; -bf 1 starts the video 0.0333 s in
+    and the flash leg's frame binding counts a
+    duplicated first frame (91 decoded vs 90
+    packets). Two-pass at -bf 0 measures clean on
+    all of them: starts 0/0, durations exact,
+    grid deviation ~0, 90 packets = 90 frames
+    (runtime/b17d/scratch/fix20-*.py);
     (2) pink noise under a 192k setting spends
     only ~189 kbps, so the setting is 256k
     (measured spend ~215 kbps) — the gate
@@ -131,29 +177,19 @@ def encode_master(dest, kind, seconds=3.0, gain_db=-23.0,
     per encode; one run-2 encode landed
     -0.96 dBTP, over the -1.0 ceiling)."""
     frames = synth_frames(kind, seconds)
+    vid = Path(str(dest) + ".vid.mp4")
     cmd = ["ffmpeg", "-v", "error", "-y",
            "-f", "rawvideo", "-pix_fmt", "rgb24",
            "-s", "1920x1080", "-r", str(FPS), "-i", "-",
-           "-f", "lavfi", "-i",
-           f"anoisesrc=color=pink:sample_rate=48000:"
-           f"duration={audio_s - 0.0667}",
-           "-af", f"volume={gain_db}dB,"
-                  f"alimiter=limit=0.75:level=false",
            "-vf", f"setparams=color_primaries=bt709:"
                   f"color_trc={trc}:colorspace=bt709",
            "-c:v", "libx264", "-profile:v", "high",
            "-level", "4.0", "-pix_fmt", "yuv420p",
+           "-bf", "0",
            "-b:v", bitrate, "-maxrate", maxrate,
            "-bufsize", "25M", "-preset", "veryfast",
-           "-c:a", "aac", "-profile:a", "aac_low",
-           "-b:a", "256k", "-ar", "48000",
-           "-ac", "2" if stereo else "1",
-           "-video_track_timescale", "90000"]
-    if faststart:
-        cmd += ["-movflags", "+faststart"]
-    if not editlist:
-        cmd += ["-use_editlist", "0"]
-    cmd += [str(dest)]
+           "-video_track_timescale", "90000",
+           str(vid)]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE,
                          stdout=subprocess.PIPE,
                          stderr=subprocess.PIPE)
@@ -164,6 +200,37 @@ def encode_master(dest, kind, seconds=3.0, gain_db=-23.0,
     p.wait()
     if p.returncode != 0:
         raise RuntimeError(f"encode failed: {err[-400:]}")
+    aud = Path(str(dest) + ".aud.m4a")
+    cmd = ["ffmpeg", "-v", "error", "-y",
+           "-f", "lavfi", "-i",
+           f"anoisesrc=color=pink:sample_rate=48000:"
+           f"duration={audio_s - 0.0213}",
+           "-af", f"volume={gain_db}dB,"
+                  f"alimiter=limit=0.75:level=false",
+           "-c:a", "aac", "-profile:a", "aac_low",
+           "-b:a", "256k", "-ar", "48000",
+           "-ac", "2" if stereo else "1"]
+    if not editlist:
+        cmd += ["-use_editlist", "0"]
+    cmd += [str(aud)]
+    r = run(cmd)
+    if r.returncode != 0:
+        raise RuntimeError(
+            f"audio encode failed: {r.stderr[-400:]}")
+    cmd = ["ffmpeg", "-v", "error", "-y",
+           "-i", str(vid), "-i", str(aud),
+           "-map", "0:v", "-map", "1:a", "-c", "copy"]
+    if faststart:
+        cmd += ["-movflags", "+faststart"]
+    if not editlist:
+        cmd += ["-use_editlist", "0"]
+    cmd += [str(dest)]
+    r = run(cmd)
+    if r.returncode != 0:
+        raise RuntimeError(
+            f"remux failed: {r.stderr[-400:]}")
+    vid.unlink(missing_ok=True)
+    aud.unlink(missing_ok=True)
     return dest
 
 
