@@ -7,6 +7,11 @@ disagrees with the ledger.
 
 ## Number re-check (every spoken figure vs the ledger)
 
+This pass covers the pre-fix draft. The lines changed by the شورا
+fix pass (F-1..F-12) were re-proofed separately — see the fix-pass
+section at the end of this file, which supersedes this section
+for every changed figure.
+
 All spoken money figures were extracted and compared to
 `claim-ledger.csv`:
 
@@ -77,11 +82,13 @@ All spoken money figures were extracted and compared to
 
 - The Question promises the book settlement; The Ledger pays it
   off from C29. ✓
-- The Break ends on an unpaid-bill bridge ("one document, still
-  open on the syndicate's desk") — no closure wording; The Echo
-  carries closure. ✓
-- The hook's profit figure (4.925% / $1,534,516.72) appears in The
-  Exhibit. ✓
+- The Break ends on an unpaid-bill bridge ("the syndicate's own
+  book, not yet opened" — wording per شورا fix F-9) — no closure
+  wording; The Echo carries closure. ✓
+- The Exhibit hook is "Closed." plus the press's
+  more-than-four-million figure; the booked figure and rate are
+  withheld to The Ledger (شورا fix F-1), where The Question's
+  promise is paid. ✓
 - No term is first defined in The Ledger: "endless chain" is
   defined in The Machine; reserve and redemption in The Rules;
   participations are introduced with their amount and scope in
@@ -90,3 +97,68 @@ All spoken money figures were extracted and compared to
 - Story-craft review sheet (X1) is still owed by an independent
   reviewer before text lock; this proofing pass is the writer's
   own pass and does not substitute for it.
+
+## Fix pass (شورا F-1..F-12) — proofing of changed lines, 2026-11-29
+
+**Outcome: PASS.** Every changed line was re-checked against
+`claim-ledger.csv`; no fact, figure value, or claim binding
+changed. All roundings introduced are declared in
+`narration-claims.md`.
+
+- F-1 (Exhibit): the booked figure and the 4.925% rate no longer
+  appear in The Exhibit (mechanical scan confirms); the press
+  figure remains framed as the press's own (C30, W-2); the
+  replacement line is a promise, not an assertion.
+- F-2 (Echo): the verdict line now reads "booked four point nine
+  two five percent on the money they put in" — the rate's base is
+  the participations (C29), not the issue.
+- F-3 (Ledger cents rule): within The Ledger, cents survive in
+  speech only on the payoff figure, $1,534,516.72 (the F-11 unit
+  phrase "cents on the dollar" is a unit, not a figure). The
+  interest, both managers' lines, the post-contract deposit, and
+  Cleveland's two saving figures are declared roundings; exact
+  digits remain on the Ledger card, which is unchanged.
+- F-4 (scope sentence): traced to C29 notes (London account not
+  in this volume, profit unknown), C30, and gate1-verification
+  W-2 (the $4.83M gross was the hypothetical spread if every bond
+  had resold at 112¼). The closing phrase "smaller than the
+  country believed, and entirely kept" is verbatim.
+- F-5 (commission precision): the closing now reads "their profit
+  on what they put in sits in their own book, to the cent",
+  followed by "The commission on top of it was never written
+  down" — no contradiction with the unknown commission total.
+- F-6 (interest anchor): "on the same money" — the 1¾% is on the
+  participations (1.75% × $31,157,700 = $545,259.75 ✓, C29).
+- F-7 (whose money): "It was the members' own money, subscribed
+  firm by firm" — C29/C02. The Break's W-4 caveat is untouched.
+- F-8 (label): one appositive at the first use of "the managers"
+  — "Morgan and Belmont, the two firms".
+- F-9 (Break bridge): now "the syndicate's own book, not yet
+  opened"; "the younger Belmont, not his father" untouched.
+- F-10 (Machine): order is now July 1, 1894 snapshot (C12) →
+  December 1894 (C16) → January 1895 (C17) → January 28 (C18);
+  no backward jump. All five figures are declared roundings to
+  the nearest hundred-thousand; the $172M remains attributed to
+  Cleveland's statement to Congress.
+- F-11 (bond-price unit): "a hundred and twelve cents on the
+  dollar" at the first spoken bond price (C25); the 104.4946 and
+  111.166 spoken forms later are unchanged.
+- F-12 (Warning): the disclaimer is one clause — "not proven
+  heard and shrugged off by anyone in power"; the
+  documented-not-proven-ignored limit is retained (brief §5).
+- Flex trims: F-4 and F-7 added lines to The Ledger; to keep the
+  section inside its 20±5 share, connective wording was trimmed
+  and two further figures were declared-rounded (the calculated
+  interest to the nearest thousand — exact $2,492,616 remains on
+  the card; the December 1895 reserve to the nearest million —
+  exact $79,333,966 remains in the trace and on the card). No
+  fact changed.
+- Word counts recomputed (spoken words, card excluded): Exhibit
+  67, Question 87, Rules 178, Machine 296, Warning 147, Break
+  280, Ledger 407, Echo 178 — total 1,640. All eight sections
+  inside the ±5 flex (The Ledger, 24.8% against 20±5, is the
+  tightest).
+- Mechanical scans of the spoken prose: digits appear only in
+  dates; the removed phrasings ("charged it", "Both numbers
+  cannot be true", "still open on the syndicate's desk") are
+  absent; 112¼ is still unused; C28 is still unused.
