@@ -6,8 +6,8 @@
   {
    "shot_id": "E11_01",
    "start": 0.0,
-   "end": 9.533333333333333,
-   "duration_s": 9.533,
+   "end": 9.54,
+   "duration_s": 9.54,
    "narration": {
     "cue_id": "E11_001"
    },
@@ -31,9 +31,9 @@
   },
   {
    "shot_id": "E11_02",
-   "start": 9.533333333333333,
+   "start": 9.54,
    "end": 12.2,
-   "duration_s": 2.667,
+   "duration_s": 2.66,
    "narration": {
     "cue_id": "E11_001"
    },
@@ -45,7 +45,7 @@
       0.8,
       1.3
      ],
-     "out": 2.667
+     "out": 2.66
     },
     "focal": {
      "x": 0.42,
@@ -69,8 +69,8 @@
   {
    "shot_id": "E11_03",
    "start": 12.2,
-   "end": 20.366666666666667,
-   "duration_s": 8.167,
+   "end": 20.36,
+   "duration_s": 8.16,
    "narration": {
     "cue_id": "E11_002"
    },
@@ -173,7 +173,7 @@
       }
      ],
      "zone": "center",
-     "out": 8.167
+     "out": 8.16
     },
     "focal": {
      "x": 0.5,
@@ -189,9 +189,9 @@
   },
   {
    "shot_id": "E11_04",
-   "start": 20.366666666666667,
-   "end": 28.133333333333333,
-   "duration_s": 7.767,
+   "start": 20.36,
+   "end": 28.12,
+   "duration_s": 7.76,
    "narration": {
     "cue_ids": [
      "E11_003",
@@ -209,91 +209,91 @@
       },
       {
        "text": "the",
-       "at": 0.113
+       "at": 0.12
       },
       {
        "text": "book",
-       "at": 0.233
+       "at": 0.24
       },
       {
        "text": "itself",
-       "at": 0.333
+       "at": 0.34
       },
       {
        "text": "records",
-       "at": 0.633
+       "at": 0.64
       },
       {
        "text": "is",
-       "at": 1.013
+       "at": 1.02
       },
       {
        "text": "another",
-       "at": 1.233
+       "at": 1.24
       },
       {
        "text": "story.",
-       "at": 1.673
+       "at": 1.68
       },
       {
        "text": "This",
-       "at": 2.853
+       "at": 2.86
       },
       {
        "text": "is",
-       "at": 3.073
+       "at": 3.08
       },
       {
        "text": "the",
-       "at": 3.313
+       "at": 3.32
       },
       {
        "text": "story",
-       "at": 3.453
+       "at": 3.46
       },
       {
        "text": "of",
-       "at": 3.793
+       "at": 3.8
       },
       {
        "text": "that",
-       "at": 4.013
+       "at": 4.02
       },
       {
        "text": "rescue,",
-       "at": 4.213
+       "at": 4.22
       },
       {
        "text": "and",
-       "at": 4.613
+       "at": 4.62
       },
       {
        "text": "of",
-       "at": 5.333
+       "at": 5.34
       },
       {
        "text": "the",
-       "at": 5.453
+       "at": 5.46
       },
       {
        "text": "book",
-       "at": 5.573
+       "at": 5.58
       },
       {
        "text": "that",
-       "at": 5.793
+       "at": 5.8
       },
       {
        "text": "settles",
-       "at": 6.093
+       "at": 6.1
       },
       {
        "text": "it.",
-       "at": 6.393
+       "at": 6.4
       }
      ],
      "zone": "center",
-     "out": 7.767
+     "out": 7.76
     },
     "focal": {
      "x": 0.5,
@@ -309,9 +309,9 @@
   },
   {
    "shot_id": "E11_05",
-   "start": 28.133333333333333,
-   "end": 38.333333333333336,
-   "duration_s": 10.2,
+   "start": 28.12,
+   "end": 38.34,
+   "duration_s": 10.22,
    "narration": {
     "cue_ids": [
      "E11_005",
@@ -324,10 +324,10 @@
     "caption": {
      "text": "TREASURY REPORT \u00b7 THE GOLD STATEMENT",
      "reveal": [
-      6.85,
-      7.65
+      6.87,
+      7.67
      ],
-     "out": 10.2
+     "out": 10.22
     },
     "focus": {
      "x0": 0.25,
@@ -346,9 +346,9 @@
   },
   {
    "shot_id": "E11_06",
-   "start": 38.333333333333336,
-   "end": 42.666666666666664,
-   "duration_s": 4.333,
+   "start": 38.34,
+   "end": 42.68,
+   "duration_s": 4.34,
    "narration": {
     "cue_id": "E11_007"
    },
@@ -359,63 +359,63 @@
      "words": [
       {
        "text": "So",
-       "at": 0.007
+       "at": 0.0
       },
       {
        "text": "the",
-       "at": 0.127
+       "at": 0.12
       },
       {
        "text": "government",
-       "at": 0.267
+       "at": 0.26
       },
       {
        "text": "turned",
-       "at": 0.507
+       "at": 0.5
       },
       {
        "text": "to",
-       "at": 0.807
+       "at": 0.8
       },
       {
        "text": "two",
-       "at": 0.927
+       "at": 0.92
       },
       {
        "text": "private",
-       "at": 1.067
+       "at": 1.06
       },
       {
        "text": "banking",
-       "at": 1.487
+       "at": 1.48
       },
       {
        "text": "houses",
-       "at": 1.847
+       "at": 1.84
       },
       {
        "text": "to",
-       "at": 2.107
+       "at": 2.1
       },
       {
        "text": "bring",
-       "at": 2.627
+       "at": 2.62
       },
       {
        "text": "the",
-       "at": 2.807
+       "at": 2.8
       },
       {
        "text": "gold",
-       "at": 2.947
+       "at": 2.94
       },
       {
        "text": "back.",
-       "at": 3.107
+       "at": 3.1
       }
      ],
      "zone": "center",
-     "out": 4.333
+     "out": 4.34
     },
     "focal": {
      "x": 0.5,
@@ -430,9 +430,9 @@
   },
   {
    "shot_id": "E11_07",
-   "start": 42.666666666666664,
-   "end": 48.766666666666666,
-   "duration_s": 6.1,
+   "start": 42.68,
+   "end": 48.76,
+   "duration_s": 6.08,
    "narration": {
     "cue_ids": [
      "E11_008",
@@ -447,15 +447,15 @@
      "groups": [
       {
        "text": "Whose money rescued the Treasury?",
-       "at": 0.013
+       "at": 0.0
       },
       {
        "text": "What did the rescuers actually take?",
-       "at": 1.653
+       "at": 1.64
       },
       {
        "text": "And who was left paying for it?",
-       "at": 3.873
+       "at": 3.86
       }
      ],
      "zone": "center",
@@ -463,7 +463,7 @@
       0.05,
       0.9
      ],
-     "out": 6.1
+     "out": 6.08
     },
     "focal": {
      "x": 0.5,
@@ -479,9 +479,9 @@
   },
   {
    "shot_id": "E11_08",
-   "start": 48.766666666666666,
-   "end": 54.13333333333333,
-   "duration_s": 5.367,
+   "start": 48.76,
+   "end": 54.12,
+   "duration_s": 5.36,
    "narration": {
     "cue_id": "E11_011"
    },
@@ -496,75 +496,75 @@
       },
       {
        "text": "the",
-       "at": 0.113
+       "at": 0.12
       },
       {
        "text": "end,",
-       "at": 0.253
+       "at": 0.26
       },
       {
        "text": "we",
-       "at": 0.553
+       "at": 0.56
       },
       {
        "text": "will",
-       "at": 0.673
+       "at": 0.68
       },
       {
        "text": "settle",
-       "at": 0.813
+       "at": 0.82
       },
       {
        "text": "the",
-       "at": 1.033
+       "at": 1.04
       },
       {
        "text": "account",
-       "at": 1.193
+       "at": 1.2
       },
       {
        "text": "from",
-       "at": 1.453
+       "at": 1.46
       },
       {
        "text": "the",
-       "at": 1.653
+       "at": 1.66
       },
       {
        "text": "syndicate's",
-       "at": 1.873
+       "at": 1.88
       },
       {
        "text": "own",
-       "at": 2.213
+       "at": 2.22
       },
       {
        "text": "book",
-       "at": 2.513
+       "at": 2.52
       },
       {
        "text": "\u2014",
-       "at": 2.513
+       "at": 2.52
       },
       {
        "text": "not",
-       "at": 2.773
+       "at": 2.78
       },
       {
        "text": "from",
-       "at": 3.333
+       "at": 3.34
       },
       {
        "text": "the",
-       "at": 3.493
+       "at": 3.5
       },
       {
        "text": "newspapers.",
-       "at": 3.633
+       "at": 3.64
       }
      ],
      "zone": "center",
-     "out": 5.367
+     "out": 5.36
     },
     "focal": {
      "x": 0.5,
@@ -581,9 +581,9 @@
   },
   {
    "shot_id": "E11_09",
-   "start": 54.13333333333333,
-   "end": 60.733333333333334,
-   "duration_s": 6.6,
+   "start": 54.12,
+   "end": 60.74,
+   "duration_s": 6.62,
    "narration": {
     "cue_ids": [
      "E11_012",
@@ -601,87 +601,87 @@
       },
       {
        "text": "with",
-       "at": 0.127
+       "at": 0.14
       },
       {
        "text": "the",
-       "at": 0.287
+       "at": 0.3
       },
       {
        "text": "promise",
-       "at": 0.387
+       "at": 0.4
       },
       {
        "text": "printed",
-       "at": 0.767
+       "at": 0.78
       },
       {
        "text": "on",
-       "at": 1.187
+       "at": 1.2
       },
       {
        "text": "the",
-       "at": 1.407
+       "at": 1.42
       },
       {
        "text": "money",
-       "at": 1.527
+       "at": 1.54
       },
       {
        "text": "itself.",
-       "at": 1.707
+       "at": 1.72
       },
       {
        "text": "America's",
-       "at": 2.887
+       "at": 2.9
       },
       {
        "text": "paper",
-       "at": 3.407
+       "at": 3.42
       },
       {
        "text": "dollars",
-       "at": 3.567
+       "at": 3.58
       },
       {
        "text": "were",
-       "at": 3.847
+       "at": 3.86
       },
       {
        "text": "not",
-       "at": 4.107
+       "at": 4.12
       },
       {
        "text": "the",
-       "at": 4.287
+       "at": 4.3
       },
       {
        "text": "money;",
-       "at": 4.467
+       "at": 4.48
       },
       {
        "text": "they",
-       "at": 5.087
+       "at": 5.1
       },
       {
        "text": "were",
-       "at": 5.187
+       "at": 5.2
       },
       {
        "text": "claims",
-       "at": 5.307
+       "at": 5.32
       },
       {
        "text": "on",
-       "at": 5.627
+       "at": 5.64
       },
       {
        "text": "it.",
-       "at": 5.807
+       "at": 5.82
       }
      ],
      "zone": "center",
-     "out": 6.6
+     "out": 6.62
     },
     "focal": {
      "x": 0.77,
@@ -696,8 +696,8 @@
   },
   {
    "shot_id": "E11_10",
-   "start": 60.733333333333334,
-   "end": 68.43333333333334,
+   "start": 60.74,
+   "end": 68.44,
    "duration_s": 7.7,
    "narration": {
     "cue_id": "E11_014"
@@ -709,103 +709,103 @@
      "words": [
       {
        "text": "Present",
-       "at": 0.007
+       "at": 0.0
       },
       {
        "text": "a",
-       "at": 0.247
+       "at": 0.24
       },
       {
        "text": "note",
-       "at": 0.427
+       "at": 0.42
       },
       {
        "text": "at",
-       "at": 0.547
+       "at": 0.54
       },
       {
        "text": "the",
-       "at": 0.707
+       "at": 0.7
       },
       {
        "text": "Treasury,",
-       "at": 0.807
+       "at": 0.8
       },
       {
        "text": "and",
-       "at": 1.107
+       "at": 1.1
       },
       {
        "text": "it",
-       "at": 1.487
+       "at": 1.48
       },
       {
        "text": "paid",
-       "at": 1.587
+       "at": 1.58
       },
       {
        "text": "out",
-       "at": 1.807
+       "at": 1.8
       },
       {
        "text": "coin",
-       "at": 1.967
+       "at": 1.96
       },
       {
        "text": "\u2014",
-       "at": 1.967
+       "at": 1.96
       },
       {
        "text": "by",
-       "at": 2.287
+       "at": 2.28
       },
       {
        "text": "policy,",
-       "at": 2.907
+       "at": 2.9
       },
       {
        "text": "gold",
-       "at": 3.387
+       "at": 3.38
       },
       {
        "text": "\u2014",
-       "at": 3.387
+       "at": 3.38
       },
       {
        "text": "to",
-       "at": 3.807
+       "at": 3.8
       },
       {
        "text": "keep",
-       "at": 4.507
+       "at": 4.5
       },
       {
        "text": "paper",
-       "at": 4.647
+       "at": 4.64
       },
       {
        "text": "and",
-       "at": 5.087
+       "at": 5.08
       },
       {
        "text": "gold",
-       "at": 5.267
+       "at": 5.26
       },
       {
        "text": "worth",
-       "at": 5.547
+       "at": 5.54
       },
       {
        "text": "exactly",
-       "at": 5.827
+       "at": 5.82
       },
       {
        "text": "the",
-       "at": 6.307
+       "at": 6.3
       },
       {
        "text": "same.",
-       "at": 6.547
+       "at": 6.54
       }
      ],
      "zone": "center",
@@ -824,9 +824,9 @@
   },
   {
    "shot_id": "E11_11",
-   "start": 68.43333333333334,
-   "end": 75.26666666666667,
-   "duration_s": 6.833,
+   "start": 68.44,
+   "end": 75.28,
+   "duration_s": 6.84,
    "narration": {
     "cue_id": "E11_015"
    },
@@ -837,23 +837,23 @@
      "count": true,
      "anchors": [
       {
-       "at": 2.037,
+       "at": 2.03,
        "value": 0
       },
       {
-       "at": 3.427,
+       "at": 3.42,
        "value": 100000000
       }
      ],
-     "out": 6.833
+     "out": 6.84
     },
     "label": {
      "text": "IN GOLD \u2014 THE RESERVE",
      "reveal": [
-      2.037,
-      2.737
+      2.03,
+      2.7299999999999995
      ],
-     "out": 6.833
+     "out": 6.84
     },
     "kicker": "BEHIND EVERY PAPER DOLLAR",
     "focal": {
@@ -870,9 +870,9 @@
   },
   {
    "shot_id": "E11_12",
-   "start": 75.26666666666667,
-   "end": 83.73333333333333,
-   "duration_s": 8.467,
+   "start": 75.28,
+   "end": 83.733,
+   "duration_s": 8.453,
    "narration": {
     "cue_id": "E11_016"
    },
@@ -884,7 +884,7 @@
       0.35,
       1.0499999999999998
      ],
-     "out": 8.467,
+     "out": 8.453,
      "subline": "PRESIDENT OF THE UNITED STATES"
     },
     "focal": {
@@ -900,9 +900,9 @@
   },
   {
    "shot_id": "E11_13",
-   "start": 83.73333333333333,
-   "end": 93.76666666666667,
-   "duration_s": 10.033,
+   "start": 83.733,
+   "end": 93.753,
+   "duration_s": 10.02,
    "narration": {
     "cue_ids": [
      "E11_017",
@@ -920,43 +920,43 @@
       },
       {
        "text": "in",
-       "at": 0.239
+       "at": 0.24
       },
       {
        "text": "1890,",
-       "at": 0.459
+       "at": 0.46
       },
       {
        "text": "Congress",
-       "at": 1.379
+       "at": 1.38
       },
       {
        "text": "added",
-       "at": 1.679
+       "at": 1.68
       },
       {
        "text": "new",
-       "at": 1.919
+       "at": 1.92
       },
       {
        "text": "claims",
-       "at": 2.159
+       "at": 2.16
       },
       {
        "text": "on",
-       "at": 2.479
+       "at": 2.48
       },
       {
        "text": "the",
-       "at": 2.659
+       "at": 2.66
       },
       {
        "text": "same",
-       "at": 2.779
+       "at": 2.78
       },
       {
        "text": "pile.",
-       "at": 2.959
+       "at": 2.96
       },
       {
        "text": "Under",
@@ -964,83 +964,83 @@
       },
       {
        "text": "the",
-       "at": 4.199
+       "at": 4.2
       },
       {
        "text": "Sherman",
-       "at": 4.339
+       "at": 4.34
       },
       {
        "text": "Silver",
-       "at": 4.659
+       "at": 4.66
       },
       {
        "text": "Purchase",
-       "at": 4.979
+       "at": 4.98
       },
       {
        "text": "Act,",
-       "at": 5.339
+       "at": 5.34
       },
       {
        "text": "the",
-       "at": 5.899
+       "at": 5.9
       },
       {
        "text": "Treasury",
-       "at": 5.979
+       "at": 5.98
       },
       {
        "text": "bought",
-       "at": 6.259
+       "at": 6.26
       },
       {
        "text": "silver",
-       "at": 6.639
+       "at": 6.64
       },
       {
        "text": "and",
-       "at": 6.939
+       "at": 6.94
       },
       {
        "text": "paid",
-       "at": 7.279
+       "at": 7.28
       },
       {
        "text": "for",
-       "at": 7.499
+       "at": 7.5
       },
       {
        "text": "it",
-       "at": 7.679
+       "at": 7.68
       },
       {
        "text": "with",
-       "at": 7.779
+       "at": 7.78
       },
       {
        "text": "a",
-       "at": 7.939
+       "at": 7.94
       },
       {
        "text": "new",
-       "at": 8.019
+       "at": 8.02
       },
       {
        "text": "issue",
-       "at": 8.299
+       "at": 8.3
       },
       {
        "text": "of",
-       "at": 8.599
+       "at": 8.6
       },
       {
        "text": "notes.",
-       "at": 8.759
+       "at": 8.76
       }
      ],
      "zone": "center",
-     "out": 10.033
+     "out": 10.02
     },
     "focal": {
      "x": 0.5,
@@ -1055,9 +1055,9 @@
   },
   {
    "shot_id": "E11_14",
-   "start": 93.76666666666667,
-   "end": 104.73333333333333,
-   "duration_s": 10.967,
+   "start": 93.753,
+   "end": 104.733,
+   "duration_s": 10.98,
    "narration": {
     "cue_id": "E11_019"
    },
@@ -1067,10 +1067,10 @@
     "caption": {
      "text": "TREASURY REPORT \u00b7 NOTES REDEEMED IN GOLD",
      "reveal": [
-      7.217,
-      8.017
+      7.23,
+      8.03
      ],
-     "out": 10.967
+     "out": 10.98
     },
     "focus": {
      "x0": 0.1,
@@ -1089,8 +1089,8 @@
   },
   {
    "shot_id": "E11_15",
-   "start": 104.73333333333333,
-   "end": 112.83333333333333,
+   "start": 104.733,
+   "end": 112.833,
    "duration_s": 8.1,
    "narration": {
     "cue_ids": [
@@ -1109,55 +1109,55 @@
       },
       {
        "text": "the",
-       "at": 0.139
+       "at": 0.14
       },
       {
        "text": "rule",
-       "at": 0.259
+       "at": 0.26
       },
       {
        "text": "that",
-       "at": 0.419
+       "at": 0.42
       },
       {
        "text": "made",
-       "at": 0.599
+       "at": 0.6
       },
       {
        "text": "the",
-       "at": 0.759
+       "at": 0.76
       },
       {
        "text": "pile",
-       "at": 0.879
+       "at": 0.88
       },
       {
        "text": "mortal:",
-       "at": 1.059
+       "at": 1.06
       },
       {
        "text": "a",
-       "at": 2.079
+       "at": 2.08
       },
       {
        "text": "redeemed",
-       "at": 2.119
+       "at": 2.12
       },
       {
        "text": "note",
-       "at": 2.519
+       "at": 2.52
       },
       {
        "text": "was",
-       "at": 2.859
+       "at": 2.86
       },
       {
        "text": "not",
-       "at": 3.099
+       "at": 3.1
       },
       {
        "text": "destroyed.",
-       "at": 3.339
+       "at": 3.34
       },
       {
        "text": "It",
@@ -1165,35 +1165,35 @@
       },
       {
        "text": "went",
-       "at": 4.459
+       "at": 4.46
       },
       {
        "text": "back",
-       "at": 4.579
+       "at": 4.58
       },
       {
        "text": "into",
-       "at": 4.819
+       "at": 4.82
       },
       {
        "text": "circulation,",
-       "at": 4.959
+       "at": 4.96
       },
       {
        "text": "to",
-       "at": 5.479
+       "at": 5.48
       },
       {
        "text": "be",
-       "at": 5.879
+       "at": 5.88
       },
       {
        "text": "presented",
-       "at": 5.979
+       "at": 5.98
       },
       {
        "text": "again.",
-       "at": 6.379
+       "at": 6.38
       }
      ],
      "zone": "center",
@@ -1212,9 +1212,9 @@
   },
   {
    "shot_id": "E11_16",
-   "start": 112.83333333333333,
-   "end": 117.26666666666667,
-   "duration_s": 4.433,
+   "start": 112.833,
+   "end": 117.273,
+   "duration_s": 4.44,
    "narration": {
     "cue_ids": [
      "E11_022",
@@ -1232,11 +1232,11 @@
       },
       {
        "text": "one",
-       "at": 0.259
+       "at": 0.26
       },
       {
        "text": "note.",
-       "at": 0.479
+       "at": 0.48
       },
       {
        "text": "A",
@@ -1244,51 +1244,51 @@
       },
       {
        "text": "holder",
-       "at": 1.459
+       "at": 1.46
       },
       {
        "text": "presents",
-       "at": 1.639
+       "at": 1.64
       },
       {
        "text": "it",
-       "at": 1.999
+       "at": 2.0
       },
       {
        "text": "at",
-       "at": 2.139
+       "at": 2.14
       },
       {
        "text": "the",
-       "at": 2.199
+       "at": 2.2
       },
       {
        "text": "Treasury",
-       "at": 2.319
+       "at": 2.32
       },
       {
        "text": "and",
-       "at": 2.559
+       "at": 2.56
       },
       {
        "text": "walks",
-       "at": 2.859
+       "at": 2.86
       },
       {
        "text": "out",
-       "at": 3.119
+       "at": 3.12
       },
       {
        "text": "with",
-       "at": 3.259
+       "at": 3.26
       },
       {
        "text": "gold.",
-       "at": 3.399
+       "at": 3.4
       }
      ],
      "zone": "center",
-     "out": 4.433
+     "out": 4.44
     },
     "focal": {
      "x": 0.5,
@@ -1303,9 +1303,9 @@
   },
   {
    "shot_id": "E11_17",
-   "start": 117.26666666666667,
-   "end": 127.1,
-   "duration_s": 9.833,
+   "start": 117.273,
+   "end": 127.113,
+   "duration_s": 9.84,
    "narration": {
     "cue_ids": [
      "E11_024",
@@ -1319,99 +1319,99 @@
      "words": [
       {
        "text": "The",
-       "at": 0.006
+       "at": 0.0
       },
       {
        "text": "gold",
-       "at": 0.106
+       "at": 0.1
       },
       {
        "text": "is",
-       "at": 0.266
+       "at": 0.26
       },
       {
        "text": "hoarded,",
-       "at": 0.386
+       "at": 0.38
       },
       {
        "text": "or",
-       "at": 0.726
+       "at": 0.72
       },
       {
        "text": "shipped",
-       "at": 1.146
+       "at": 1.14
       },
       {
        "text": "abroad.",
-       "at": 1.406
+       "at": 1.4
       },
       {
        "text": "The",
-       "at": 2.506
+       "at": 2.5
       },
       {
        "text": "note",
-       "at": 2.626
+       "at": 2.62
       },
       {
        "text": "itself",
-       "at": 2.846
+       "at": 2.84
       },
       {
        "text": "is",
-       "at": 3.386
+       "at": 3.38
       },
       {
        "text": "not",
-       "at": 3.706
+       "at": 3.7
       },
       {
        "text": "canceled;",
-       "at": 3.946
+       "at": 3.94
       },
       {
        "text": "it",
-       "at": 4.986
+       "at": 4.98
       },
       {
        "text": "returns",
-       "at": 5.106
+       "at": 5.1
       },
       {
        "text": "to",
-       "at": 5.526
+       "at": 5.52
       },
       {
        "text": "circulation,",
-       "at": 5.706
+       "at": 5.7
       },
       {
        "text": "and",
-       "at": 6.126
+       "at": 6.12
       },
       {
        "text": "in",
-       "at": 6.906
+       "at": 6.9
       },
       {
        "text": "time",
-       "at": 7.106
+       "at": 7.1
       },
       {
        "text": "is",
-       "at": 7.766
+       "at": 7.76
       },
       {
        "text": "presented",
-       "at": 7.926
+       "at": 7.92
       },
       {
        "text": "again.",
-       "at": 8.286
+       "at": 8.28
       }
      ],
      "zone": "center",
-     "out": 9.833
+     "out": 9.84
     },
     "focal": {
      "x": 0.5,
@@ -1426,9 +1426,9 @@
   },
   {
    "shot_id": "E11_18",
-   "start": 127.1,
-   "end": 130.76666666666668,
-   "duration_s": 3.667,
+   "start": 127.113,
+   "end": 130.753,
+   "duration_s": 3.64,
    "narration": {
     "cue_id": "E11_026"
    },
@@ -1439,39 +1439,39 @@
      "words": [
       {
        "text": "The",
-       "at": 0.063
+       "at": 0.05
       },
       {
        "text": "cycle",
-       "at": 0.063
+       "at": 0.05
       },
       {
        "text": "had",
-       "at": 0.393
+       "at": 0.38
       },
       {
        "text": "a",
-       "at": 0.753
+       "at": 0.74
       },
       {
        "text": "name:",
-       "at": 0.933
+       "at": 0.92
       },
       {
        "text": "the",
-       "at": 1.793
+       "at": 1.78
       },
       {
        "text": "endless",
-       "at": 1.913
+       "at": 1.9
       },
       {
        "text": "chain.",
-       "at": 2.273
+       "at": 2.26
       }
      ],
      "zone": "center",
-     "out": 3.667
+     "out": 3.64
     },
     "focal": {
      "x": 0.5,
@@ -1487,9 +1487,9 @@
   },
   {
    "shot_id": "E11_19",
-   "start": 130.76666666666668,
-   "end": 135.9,
-   "duration_s": 5.133,
+   "start": 130.753,
+   "end": 135.913,
+   "duration_s": 5.16,
    "narration": {
     "cue_id": "E11_027"
    },
@@ -1504,67 +1504,67 @@
       },
       {
        "text": "bond",
-       "at": 0.226
+       "at": 0.24
       },
       {
        "text": "sale",
-       "at": 0.506
+       "at": 0.52
       },
       {
        "text": "could",
-       "at": 0.706
+       "at": 0.72
       },
       {
        "text": "refill",
-       "at": 0.926
+       "at": 0.94
       },
       {
        "text": "the",
-       "at": 1.226
+       "at": 1.24
       },
       {
        "text": "pile,",
-       "at": 1.406
+       "at": 1.42
       },
       {
        "text": "but",
-       "at": 1.666
+       "at": 1.68
       },
       {
        "text": "it",
-       "at": 2.306
+       "at": 2.32
       },
       {
        "text": "retired",
-       "at": 2.406
+       "at": 2.42
       },
       {
        "text": "none",
-       "at": 2.806
+       "at": 2.82
       },
       {
        "text": "of",
-       "at": 3.126
+       "at": 3.14
       },
       {
        "text": "the",
-       "at": 3.266
+       "at": 3.28
       },
       {
        "text": "claims",
-       "at": 3.366
+       "at": 3.38
       },
       {
        "text": "on",
-       "at": 3.686
+       "at": 3.7
       },
       {
        "text": "it.",
-       "at": 3.886
+       "at": 3.9
       }
      ],
      "zone": "center",
-     "out": 5.133
+     "out": 5.16
     },
     "focal": {
      "x": 0.5,
@@ -1580,9 +1580,9 @@
   },
   {
    "shot_id": "E11_20",
-   "start": 135.9,
-   "end": 145.73333333333332,
-   "duration_s": 9.833,
+   "start": 135.913,
+   "end": 145.733,
+   "duration_s": 9.82,
    "narration": {
     "cue_id": "E11_028"
    },
@@ -1603,9 +1603,9 @@
      ],
      "reveal": [
       0.4,
-      7.375
+      7.365
      ],
-     "out": 9.833
+     "out": 9.82
     },
     "source": "U.S. TREASURY ANNUAL REPORTS",
     "title": {
@@ -1614,7 +1614,7 @@
       0.25,
       0.95
      ],
-     "out": 9.833
+     "out": 9.82
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
@@ -1625,9 +1625,9 @@
   },
   {
    "shot_id": "E11_21",
-   "start": 145.73333333333332,
-   "end": 159.3,
-   "duration_s": 13.567,
+   "start": 145.733,
+   "end": 159.286,
+   "duration_s": 13.553,
    "narration": {
     "cue_ids": [
      "E11_029",
@@ -1651,9 +1651,9 @@
      ],
      "reveal": [
       0.4,
-      9.497
+      9.487
      ],
-     "out": 13.567
+     "out": 13.553
     },
     "source": "U.S. TREASURY ANNUAL REPORTS",
     "title": {
@@ -1662,7 +1662,7 @@
       0.25,
       0.95
      ],
-     "out": 13.567
+     "out": 13.553
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
@@ -1673,9 +1673,9 @@
   },
   {
    "shot_id": "E11_22",
-   "start": 159.3,
-   "end": 164.63333333333333,
-   "duration_s": 5.333,
+   "start": 159.286,
+   "end": 164.646,
+   "duration_s": 5.36,
    "narration": {
     "cue_id": "E11_031"
    },
@@ -1686,23 +1686,23 @@
      "count": true,
      "anchors": [
       {
-       "at": 1.126,
+       "at": 1.14,
        "value": 0
       },
       {
-       "at": 3.666,
+       "at": 3.68,
        "value": 31900000
       }
      ],
-     "out": 5.333
+     "out": 5.36
     },
     "label": {
      "text": "WITHDRAWN IN DECEMBER 1894",
      "reveal": [
-      1.126,
-      1.8259999999999998
+      1.14,
+      1.8399999999999999
      ],
-     "out": 5.333
+     "out": 5.36
     },
     "focal": {
      "x": 0.5,
@@ -1718,9 +1718,9 @@
   },
   {
    "shot_id": "E11_23",
-   "start": 164.63333333333333,
-   "end": 170.06666666666666,
-   "duration_s": 5.433,
+   "start": 164.646,
+   "end": 170.066,
+   "duration_s": 5.42,
    "narration": {
     "cue_id": "E11_032"
    },
@@ -1731,23 +1731,23 @@
      "count": true,
      "anchors": [
       {
-       "at": 1.337,
+       "at": 1.325,
        "value": 0
       },
       {
-       "at": 3.572,
+       "at": 3.56,
        "value": 45100000
       }
      ],
-     "out": 5.433
+     "out": 5.42
     },
     "label": {
      "text": "WITHDRAWN IN JANUARY 1895",
      "reveal": [
-      1.337,
-      2.037
+      1.325,
+      2.025
      ],
-     "out": 5.433
+     "out": 5.42
     },
     "focal": {
      "x": 0.5,
@@ -1762,9 +1762,9 @@
   },
   {
    "shot_id": "E11_24",
-   "start": 170.06666666666666,
-   "end": 178.5,
-   "duration_s": 8.433,
+   "start": 170.066,
+   "end": 178.506,
+   "duration_s": 8.44,
    "narration": {
     "cue_id": "E11_033"
    },
@@ -1775,103 +1775,103 @@
      "words": [
       {
        "text": "On",
-       "at": 0.049
+       "at": 0.05
       },
       {
        "text": "January",
-       "at": 0.079
+       "at": 0.08
       },
       {
        "text": "28,",
-       "at": 0.419
+       "at": 0.42
       },
       {
        "text": "Cleveland",
-       "at": 1.319
+       "at": 1.32
       },
       {
        "text": "told",
-       "at": 1.659
+       "at": 1.66
       },
       {
        "text": "Congress",
-       "at": 1.979
+       "at": 1.98
       },
       {
        "text": "that",
-       "at": 2.319
+       "at": 2.32
       },
       {
        "text": "more",
-       "at": 2.559
+       "at": 2.56
       },
       {
        "text": "than",
-       "at": 2.739
+       "at": 2.74
       },
       {
        "text": "one",
-       "at": 3.429
+       "at": 3.43
       },
       {
        "text": "hundred",
-       "at": 3.429
+       "at": 3.43
       },
       {
        "text": "seventy-two",
-       "at": 4.029
+       "at": 4.03
       },
       {
        "text": "million",
-       "at": 4.119
+       "at": 4.12
       },
       {
        "text": "dollars",
-       "at": 4.409
+       "at": 4.41
       },
       {
        "text": "in",
-       "at": 4.499
+       "at": 4.5
       },
       {
        "text": "gold",
-       "at": 4.939
+       "at": 4.94
       },
       {
        "text": "had",
-       "at": 5.219
+       "at": 5.22
       },
       {
        "text": "been",
-       "at": 5.419
+       "at": 5.42
       },
       {
        "text": "drawn",
-       "at": 5.539
+       "at": 5.54
       },
       {
        "text": "out",
-       "at": 5.759
+       "at": 5.76
       },
       {
        "text": "over",
-       "at": 5.999
+       "at": 6.0
       },
       {
        "text": "the",
-       "at": 6.259
+       "at": 6.26
       },
       {
        "text": "preceding",
-       "at": 6.359
+       "at": 6.36
       },
       {
        "text": "year.",
-       "at": 6.699
+       "at": 6.7
       }
      ],
      "zone": "center",
-     "out": 8.433
+     "out": 8.44
     },
     "focal": {
      "x": 0.5,
@@ -1886,9 +1886,9 @@
   },
   {
    "shot_id": "E11_25",
-   "start": 178.5,
-   "end": 184.8,
-   "duration_s": 6.3,
+   "start": 178.506,
+   "end": 184.786,
+   "duration_s": 6.28,
    "narration": {
     "cue_id": "E11_034"
    },
@@ -1899,95 +1899,95 @@
      "words": [
       {
        "text": "That",
-       "at": 0.006
+       "at": 0.0
       },
       {
        "text": "day",
-       "at": 0.106
+       "at": 0.1
       },
       {
        "text": "he",
-       "at": 0.386
+       "at": 0.38
       },
       {
        "text": "asked",
-       "at": 0.466
+       "at": 0.46
       },
       {
        "text": "Congress",
-       "at": 0.746
+       "at": 0.74
       },
       {
        "text": "for",
-       "at": 1.086
+       "at": 1.08
       },
       {
        "text": "authority",
-       "at": 1.266
+       "at": 1.26
       },
       {
        "text": "to",
-       "at": 1.586
+       "at": 1.58
       },
       {
        "text": "sell",
-       "at": 1.766
+       "at": 1.76
       },
       {
        "text": "bonds",
-       "at": 1.966
+       "at": 1.96
       },
       {
        "text": "payable",
-       "at": 2.426
+       "at": 2.42
       },
       {
        "text": "in",
-       "at": 2.806
+       "at": 2.8
       },
       {
        "text": "gold,",
-       "at": 2.906
+       "at": 2.9
       },
       {
        "text": "and",
-       "at": 3.186
+       "at": 3.18
       },
       {
        "text": "to",
-       "at": 3.706
+       "at": 3.7
       },
       {
        "text": "retire",
-       "at": 3.906
+       "at": 3.9
       },
       {
        "text": "the",
-       "at": 4.226
+       "at": 4.22
       },
       {
        "text": "notes",
-       "at": 4.366
+       "at": 4.36
       },
       {
        "text": "that",
-       "at": 4.546
+       "at": 4.54
       },
       {
        "text": "kept",
-       "at": 4.706
+       "at": 4.7
       },
       {
        "text": "coming",
-       "at": 4.946
+       "at": 4.94
       },
       {
        "text": "back.",
-       "at": 5.166
+       "at": 5.16
       }
      ],
      "zone": "center",
-     "out": 6.3
+     "out": 6.28
     },
     "focal": {
      "x": 0.52,
@@ -2002,9 +2002,9 @@
   },
   {
    "shot_id": "E11_26",
-   "start": 184.8,
-   "end": 196.8,
-   "duration_s": 12.0,
+   "start": 184.786,
+   "end": 196.806,
+   "duration_s": 12.02,
    "narration": {
     "cue_ids": [
      "E11_035",
@@ -2022,139 +2022,139 @@
       },
       {
        "text": "would",
-       "at": 0.306
+       "at": 0.32
       },
       {
        "text": "not",
-       "at": 0.546
+       "at": 0.56
       },
       {
        "text": "give",
-       "at": 0.726
+       "at": 0.74
       },
       {
        "text": "it.",
-       "at": 0.906
+       "at": 0.92
       },
       {
        "text": "Note",
-       "at": 2.106
+       "at": 2.12
       },
       {
        "text": "what",
-       "at": 2.286
+       "at": 2.3
       },
       {
        "text": "the",
-       "at": 2.586
+       "at": 2.6
       },
       {
        "text": "chain",
-       "at": 2.766
+       "at": 2.78
       },
       {
        "text": "did",
-       "at": 3.066
+       "at": 3.08
       },
       {
        "text": "to",
-       "at": 3.366
+       "at": 3.38
       },
       {
        "text": "every",
-       "at": 3.526
+       "at": 3.54
       },
       {
        "text": "rescue:",
-       "at": 3.806
+       "at": 3.82
       },
       {
        "text": "gold",
-       "at": 5.326
+       "at": 5.34
       },
       {
        "text": "a",
-       "at": 5.606
+       "at": 5.62
       },
       {
        "text": "bond",
-       "at": 5.846
+       "at": 5.86
       },
       {
        "text": "sale",
-       "at": 6.146
+       "at": 6.16
       },
       {
        "text": "brought",
-       "at": 6.346
+       "at": 6.36
       },
       {
        "text": "in",
-       "at": 6.586
+       "at": 6.6
       },
       {
        "text": "on",
-       "at": 6.786
+       "at": 6.8
       },
       {
        "text": "Monday",
-       "at": 6.906
+       "at": 6.92
       },
       {
        "text": "could",
-       "at": 7.206
+       "at": 7.22
       },
       {
        "text": "be",
-       "at": 7.666
+       "at": 7.68
       },
       {
        "text": "claimed",
-       "at": 7.806
+       "at": 7.82
       },
       {
        "text": "again",
-       "at": 8.086
+       "at": 8.1
       },
       {
        "text": "by",
-       "at": 8.566
+       "at": 8.58
       },
       {
        "text": "Friday,",
-       "at": 8.686
+       "at": 8.7
       },
       {
        "text": "the",
-       "at": 9.646
+       "at": 9.66
       },
       {
        "text": "same",
-       "at": 9.826
+       "at": 9.84
       },
       {
        "text": "notes",
-       "at": 10.026
+       "at": 10.04
       },
       {
        "text": "back",
-       "at": 10.326
+       "at": 10.34
       },
       {
        "text": "at",
-       "at": 10.706
+       "at": 10.72
       },
       {
        "text": "the",
-       "at": 10.806
+       "at": 10.82
       },
       {
        "text": "window.",
-       "at": 10.886
+       "at": 10.9
       }
      ],
      "zone": "center",
-     "out": 12.0
+     "out": 12.02
     },
     "focal": {
      "x": 0.5,
@@ -2170,9 +2170,9 @@
   },
   {
    "shot_id": "E11_27",
-   "start": 196.8,
-   "end": 203.8,
-   "duration_s": 7.0,
+   "start": 196.806,
+   "end": 203.786,
+   "duration_s": 6.98,
    "narration": {
     "cue_id": "E11_037"
    },
@@ -2183,95 +2183,95 @@
      "words": [
       {
        "text": "Fear",
-       "at": 0.006
+       "at": 0.0
       },
       {
        "text": "did",
-       "at": 0.266
+       "at": 0.26
       },
       {
        "text": "the",
-       "at": 0.486
+       "at": 0.48
       },
       {
        "text": "rest:",
-       "at": 0.626
+       "at": 0.62
       },
       {
        "text": "any",
-       "at": 1.546
+       "at": 1.54
       },
       {
        "text": "holder",
-       "at": 1.746
+       "at": 1.74
       },
       {
        "text": "who",
-       "at": 2.006
+       "at": 2.0
       },
       {
        "text": "doubted",
-       "at": 2.146
+       "at": 2.14
       },
       {
        "text": "the",
-       "at": 2.566
+       "at": 2.56
       },
       {
        "text": "government",
-       "at": 2.586
+       "at": 2.58
       },
       {
        "text": "could",
-       "at": 2.886
+       "at": 2.88
       },
       {
        "text": "keep",
-       "at": 3.146
+       "at": 3.14
       },
       {
        "text": "paying",
-       "at": 3.386
+       "at": 3.38
       },
       {
        "text": "gold",
-       "at": 3.686
+       "at": 3.68
       },
       {
        "text": "had",
-       "at": 4.026
+       "at": 4.02
       },
       {
        "text": "every",
-       "at": 4.386
+       "at": 4.38
       },
       {
        "text": "reason",
-       "at": 4.726
+       "at": 4.72
       },
       {
        "text": "to",
-       "at": 5.026
+       "at": 5.02
       },
       {
        "text": "take",
-       "at": 5.186
+       "at": 5.18
       },
       {
        "text": "his",
-       "at": 5.386
+       "at": 5.38
       },
       {
        "text": "gold",
-       "at": 5.486
+       "at": 5.48
       },
       {
        "text": "now.",
-       "at": 5.686
+       "at": 5.68
       }
      ],
      "zone": "center",
-     "out": 7.0
+     "out": 6.98
     },
     "focal": {
      "x": 0.5,
@@ -2287,9 +2287,9 @@
   },
   {
    "shot_id": "E11_28",
-   "start": 203.8,
-   "end": 216.13333333333333,
-   "duration_s": 12.333,
+   "start": 203.786,
+   "end": 216.126,
+   "duration_s": 12.34,
    "narration": {
     "cue_ids": [
      "E11_038",
@@ -2307,163 +2307,163 @@
       },
       {
        "text": "the",
-       "at": 0.206
+       "at": 0.22
       },
       {
        "text": "Treasury",
-       "at": 0.446
+       "at": 0.46
       },
       {
        "text": "needed",
-       "at": 0.746
+       "at": 0.76
       },
       {
        "text": "the",
-       "at": 1.046
+       "at": 1.06
       },
       {
        "text": "chain",
-       "at": 1.206
+       "at": 1.22
       },
       {
        "text": "to",
-       "at": 1.366
+       "at": 1.38
       },
       {
        "text": "stop",
-       "at": 1.526
+       "at": 1.54
       },
       {
        "text": "\u2014",
-       "at": 1.526
+       "at": 1.54
       },
       {
        "text": "and",
-       "at": 1.826
+       "at": 1.84
       },
       {
        "text": "it",
-       "at": 2.386
+       "at": 2.4
       },
       {
        "text": "was",
-       "at": 2.486
+       "at": 2.5
       },
       {
        "text": "the",
-       "at": 2.566
+       "at": 2.58
       },
       {
        "text": "one",
-       "at": 2.726
+       "at": 2.74
       },
       {
        "text": "party",
-       "at": 2.866
+       "at": 2.88
       },
       {
        "text": "that",
-       "at": 3.206
+       "at": 3.22
       },
       {
        "text": "could",
-       "at": 3.406
+       "at": 3.42
       },
       {
        "text": "not",
-       "at": 3.586
+       "at": 3.6
       },
       {
        "text": "stop",
-       "at": 3.746
+       "at": 3.76
       },
       {
        "text": "it",
-       "at": 4.026
+       "at": 4.04
       },
       {
        "text": "alone.",
-       "at": 4.186
+       "at": 4.2
       },
       {
        "text": "Three",
-       "at": 5.426
+       "at": 5.44
       },
       {
        "text": "years",
-       "at": 5.586
+       "at": 5.6
       },
       {
        "text": "earlier,",
-       "at": 5.806
+       "at": 5.82
       },
       {
        "text": "a",
-       "at": 6.166
+       "at": 6.18
       },
       {
        "text": "senator",
-       "at": 6.646
+       "at": 6.66
       },
       {
        "text": "had",
-       "at": 6.786
+       "at": 6.8
       },
       {
        "text": "already",
-       "at": 6.986
+       "at": 7.0
       },
       {
        "text": "explained,",
-       "at": 7.346
+       "at": 7.36
       },
       {
        "text": "on",
-       "at": 7.946
+       "at": 7.96
       },
       {
        "text": "the",
-       "at": 8.506
+       "at": 8.52
       },
       {
        "text": "record,",
-       "at": 8.646
+       "at": 8.66
       },
       {
        "text": "why",
-       "at": 8.966
+       "at": 8.98
       },
       {
        "text": "this",
-       "at": 9.026
+       "at": 9.04
       },
       {
        "text": "machine",
-       "at": 9.726
+       "at": 9.74
       },
       {
        "text": "would",
-       "at": 10.166
+       "at": 10.18
       },
       {
        "text": "run",
-       "at": 10.446
+       "at": 10.46
       },
       {
        "text": "the",
-       "at": 10.686
+       "at": 10.7
       },
       {
        "text": "pile",
-       "at": 10.826
+       "at": 10.84
       },
       {
        "text": "dry.",
-       "at": 11.066
+       "at": 11.08
       }
      ],
      "zone": "center",
-     "out": 12.333
+     "out": 12.34
     },
     "focal": {
      "x": 0.5,
@@ -2479,9 +2479,9 @@
   },
   {
    "shot_id": "E11_29",
-   "start": 216.13333333333333,
-   "end": 222.83333333333334,
-   "duration_s": 6.7,
+   "start": 216.126,
+   "end": 222.8456,
+   "duration_s": 6.72,
    "narration": {
     "cue_id": "E11_040"
    },
@@ -2493,7 +2493,7 @@
       0.35,
       1.0499999999999998
      ],
-     "out": 6.7,
+     "out": 6.72,
      "subline": "SENATOR FROM NEVADA"
     },
     "focal": {
@@ -2509,9 +2509,9 @@
   },
   {
    "shot_id": "E11_30",
-   "start": 222.83333333333334,
-   "end": 229.4,
-   "duration_s": 6.567,
+   "start": 222.8456,
+   "end": 229.398,
+   "duration_s": 6.552,
    "narration": {
     "cue_id": "E11_040"
    },
@@ -2535,9 +2535,9 @@
   },
   {
    "shot_id": "E11_31",
-   "start": 229.4,
-   "end": 231.36666666666667,
-   "duration_s": 1.967,
+   "start": 229.398,
+   "end": 231.358,
+   "duration_s": 1.96,
    "narration": {
     "cue_id": "E11_041"
    },
@@ -2557,9 +2557,9 @@
   },
   {
    "shot_id": "E11_32",
-   "start": 231.36666666666667,
-   "end": 243.76666666666668,
-   "duration_s": 12.4,
+   "start": 231.358,
+   "end": 243.778,
+   "duration_s": 12.42,
    "narration": {
     "cue_id": "E11_042"
    },
@@ -2574,131 +2574,131 @@
       },
       {
        "text": "August",
-       "at": 0.532
+       "at": 0.54
       },
       {
        "text": "1893,",
-       "at": 0.892
+       "at": 0.9
       },
       {
        "text": "after",
-       "at": 1.912
+       "at": 1.92
       },
       {
        "text": "the",
-       "at": 2.232
+       "at": 2.24
       },
       {
        "text": "panic",
-       "at": 2.332
+       "at": 2.34
       },
       {
        "text": "had",
-       "at": 2.612
+       "at": 2.62
       },
       {
        "text": "begun,",
-       "at": 2.772
+       "at": 2.78
       },
       {
        "text": "Representative",
-       "at": 4.112
+       "at": 4.12
       },
       {
        "text": "Charles",
-       "at": 4.172
+       "at": 4.18
       },
       {
        "text": "W.",
-       "at": 4.572
+       "at": 4.58
       },
       {
        "text": "Stone",
-       "at": 4.812
+       "at": 4.82
       },
       {
        "text": "of",
-       "at": 5.132
+       "at": 5.14
       },
       {
        "text": "Pennsylvania",
-       "at": 5.252
+       "at": 5.26
       },
       {
        "text": "read",
-       "at": 5.812
+       "at": 5.82
       },
       {
        "text": "Stewart's",
-       "at": 6.192
+       "at": 6.2
       },
       {
        "text": "words",
-       "at": 6.532
+       "at": 6.54
       },
       {
        "text": "into",
-       "at": 6.832
+       "at": 6.84
       },
       {
        "text": "a",
-       "at": 7.052
+       "at": 7.06
       },
       {
        "text": "House",
-       "at": 7.192
+       "at": 7.2
       },
       {
        "text": "speech:",
-       "at": 7.352
+       "at": 7.36
       },
       {
        "text": "the",
-       "at": 7.912
+       "at": 7.92
       },
       {
        "text": "warning,",
-       "at": 8.492
+       "at": 8.5
       },
       {
        "text": "reprinted,",
-       "at": 8.832
+       "at": 8.84
       },
       {
        "text": "while",
-       "at": 9.752
+       "at": 9.76
       },
       {
        "text": "the",
-       "at": 10.092
+       "at": 10.1
       },
       {
        "text": "reserve",
-       "at": 10.212
+       "at": 10.22
       },
       {
        "text": "it",
-       "at": 10.452
+       "at": 10.46
       },
       {
        "text": "described",
-       "at": 10.532
+       "at": 10.54
       },
       {
        "text": "was",
-       "at": 11.012
+       "at": 11.02
       },
       {
        "text": "already",
-       "at": 11.272
+       "at": 11.28
       },
       {
        "text": "bleeding.",
-       "at": 11.632
+       "at": 11.64
       }
      ],
      "zone": "center",
-     "out": 12.4
+     "out": 12.42
     },
     "focal": {
      "x": 0.5,
@@ -2714,9 +2714,9 @@
   },
   {
    "shot_id": "E11_33",
-   "start": 243.76666666666668,
-   "end": 254.53333333333333,
-   "duration_s": 10.767,
+   "start": 243.778,
+   "end": 254.518,
+   "duration_s": 10.74,
    "narration": {
     "cue_ids": [
      "E11_043",
@@ -2730,107 +2730,107 @@
      "words": [
       {
        "text": "Let",
-       "at": 0.012
+       "at": 0.0
       },
       {
        "text": "the",
-       "at": 0.512
+       "at": 0.5
       },
       {
        "text": "record",
-       "at": 0.732
+       "at": 0.72
       },
       {
        "text": "be",
-       "at": 1.072
+       "at": 1.06
       },
       {
        "text": "precise:",
-       "at": 1.572
+       "at": 1.56
       },
       {
        "text": "the",
-       "at": 3.332
+       "at": 3.32
       },
       {
        "text": "warning",
-       "at": 3.372
+       "at": 3.36
       },
       {
        "text": "was",
-       "at": 3.612
+       "at": 3.6
       },
       {
        "text": "spoken,",
-       "at": 3.852
+       "at": 3.84
       },
       {
        "text": "in",
-       "at": 4.232
+       "at": 4.22
       },
       {
        "text": "time,",
-       "at": 4.672
+       "at": 4.66
       },
       {
        "text": "and",
-       "at": 5.072
+       "at": 5.06
       },
       {
        "text": "in",
-       "at": 5.392
+       "at": 5.38
       },
       {
        "text": "print.",
-       "at": 5.592
+       "at": 5.58
       },
       {
        "text": "No",
-       "at": 6.712
+       "at": 6.7
       },
       {
        "text": "record",
-       "at": 6.852
+       "at": 6.84
       },
       {
        "text": "proves",
-       "at": 7.172
+       "at": 7.16
       },
       {
        "text": "that",
-       "at": 7.472
+       "at": 7.46
       },
       {
        "text": "anyone",
-       "at": 7.672
+       "at": 7.66
       },
       {
        "text": "in",
-       "at": 8.032
+       "at": 8.02
       },
       {
        "text": "power",
-       "at": 8.272
+       "at": 8.26
       },
       {
        "text": "heard",
-       "at": 8.552
+       "at": 8.54
       },
       {
        "text": "it",
-       "at": 8.892
+       "at": 8.88
       },
       {
        "text": "and",
-       "at": 9.092
+       "at": 9.08
       },
       {
        "text": "shrugged.",
-       "at": 9.312
+       "at": 9.3
       }
      ],
      "zone": "center",
-     "out": 10.767
+     "out": 10.74
     },
     "focal": {
      "x": 0.5,
@@ -2846,9 +2846,9 @@
   },
   {
    "shot_id": "E11_34",
-   "start": 254.53333333333333,
-   "end": 265.6666666666667,
-   "duration_s": 11.133,
+   "start": 254.518,
+   "end": 265.678,
+   "duration_s": 11.16,
    "narration": {
     "cue_ids": [
      "E11_045",
@@ -2867,107 +2867,107 @@
       },
       {
        "text": "Stewart's",
-       "at": 0.185
+       "at": 0.2
       },
       {
        "text": "remedy",
-       "at": 0.525
+       "at": 0.54
       },
       {
        "text": "was",
-       "at": 0.765
+       "at": 0.78
       },
       {
        "text": "the",
-       "at": 1.005
+       "at": 1.02
       },
       {
        "text": "opposite",
-       "at": 1.145
+       "at": 1.16
       },
       {
        "text": "of",
-       "at": 1.605
+       "at": 1.62
       },
       {
        "text": "Cleveland's:",
-       "at": 1.845
+       "at": 1.86
       },
       {
        "text": "more",
-       "at": 2.825
+       "at": 2.84
       },
       {
        "text": "silver,",
-       "at": 3.025
+       "at": 3.04
       },
       {
        "text": "not",
-       "at": 3.845
+       "at": 3.86
       },
       {
        "text": "defended",
-       "at": 4.025
+       "at": 4.04
       },
       {
        "text": "gold.",
-       "at": 4.385
+       "at": 4.4
       },
       {
        "text": "The",
-       "at": 5.645
+       "at": 5.66
       },
       {
        "text": "silver",
-       "at": 5.805
+       "at": 5.82
       },
       {
        "text": "purchases",
-       "at": 6.025
+       "at": 6.04
       },
       {
        "text": "were",
-       "at": 6.385
+       "at": 6.4
       },
       {
        "text": "stopped",
-       "at": 6.625
+       "at": 6.64
       },
       {
        "text": "in",
-       "at": 6.965
+       "at": 6.98
       },
       {
        "text": "1893.",
-       "at": 7.105
+       "at": 7.12
       },
       {
        "text": "The",
-       "at": 8.485
+       "at": 8.5
       },
       {
        "text": "notes",
-       "at": 8.585
+       "at": 8.6
       },
       {
        "text": "already",
-       "at": 8.785
+       "at": 8.8
       },
       {
        "text": "issued",
-       "at": 9.085
+       "at": 9.1
       },
       {
        "text": "were",
-       "at": 9.525
+       "at": 9.54
       },
       {
        "text": "not.",
-       "at": 9.825
+       "at": 9.84
       }
      ],
      "zone": "center",
-     "out": 11.133
+     "out": 11.16
     },
     "focal": {
      "x": 0.5,
@@ -2982,9 +2982,9 @@
   },
   {
    "shot_id": "E11_35",
-   "start": 265.6666666666667,
-   "end": 270.6,
-   "duration_s": 4.933,
+   "start": 265.678,
+   "end": 270.598,
+   "duration_s": 4.92,
    "narration": {
     "cue_id": "E11_048"
    },
@@ -2995,63 +2995,63 @@
      "words": [
       {
        "text": "Every",
-       "at": 0.012
+       "at": 0.0
       },
       {
        "text": "one",
-       "at": 0.272
+       "at": 0.26
       },
       {
        "text": "of",
-       "at": 0.352
+       "at": 0.34
       },
       {
        "text": "them",
-       "at": 0.492
+       "at": 0.48
       },
       {
        "text": "remained",
-       "at": 0.632
+       "at": 0.62
       },
       {
        "text": "a",
-       "at": 0.972
+       "at": 0.96
       },
       {
        "text": "claim",
-       "at": 1.212
+       "at": 1.2
       },
       {
        "text": "on",
-       "at": 1.412
+       "at": 1.4
       },
       {
        "text": "the",
-       "at": 1.712
+       "at": 1.7
       },
       {
        "text": "same",
-       "at": 1.832
+       "at": 1.82
       },
       {
        "text": "shrinking",
-       "at": 2.172
+       "at": 2.16
       },
       {
        "text": "pile",
-       "at": 2.612
+       "at": 2.6
       },
       {
        "text": "of",
-       "at": 3.012
+       "at": 3.0
       },
       {
        "text": "gold.",
-       "at": 3.232
+       "at": 3.22
       }
      ],
      "zone": "center",
-     "out": 4.933
+     "out": 4.92
     },
     "focal": {
      "x": 0.5,
@@ -3067,9 +3067,9 @@
   },
   {
    "shot_id": "E11_36",
-   "start": 270.6,
-   "end": 280.6666666666667,
-   "duration_s": 10.067,
+   "start": 270.598,
+   "end": 280.658,
+   "duration_s": 10.06,
    "narration": {
     "cue_ids": [
      "E11_049",
@@ -3087,11 +3087,11 @@
        "value": 41340101
       },
       {
-       "at": 3.858,
+       "at": 3.86,
        "value": 41340181
       }
      ],
-     "out": 10.067
+     "out": 10.06
     },
     "label": {
      "text": "THE GOLD RESERVE \u00b7 FEBRUARY 8, 1895",
@@ -3099,7 +3099,7 @@
       0.0,
       0.7
      ],
-     "out": 10.067
+     "out": 10.06
     },
     "focal": {
      "x": 0.5,
@@ -3115,9 +3115,9 @@
   },
   {
    "shot_id": "E11_37",
-   "start": 280.6666666666667,
-   "end": 287.93333333333334,
-   "duration_s": 7.267,
+   "start": 280.658,
+   "end": 287.9384,
+   "duration_s": 7.28,
    "narration": {
     "cue_id": "E11_051"
    },
@@ -3127,10 +3127,10 @@
     "caption": {
      "text": "THE CONTRACT \u00b7 FEBRUARY 8, 1895",
      "reveal": [
-      3.917,
-      4.717
+      3.93,
+      4.73
      ],
-     "out": 7.267
+     "out": 7.28
     },
     "focus": {
      "x0": 0.1,
@@ -3149,9 +3149,9 @@
   },
   {
    "shot_id": "E11_38",
-   "start": 287.93333333333334,
-   "end": 293.3666666666667,
-   "duration_s": 5.433,
+   "start": 287.9384,
+   "end": 293.3584,
+   "duration_s": 5.42,
    "narration": {
     "cue_id": "E11_051"
    },
@@ -3163,7 +3163,7 @@
       0.35,
       1.0499999999999998
      ],
-     "out": 5.433,
+     "out": 5.42,
      "subline": "FOR N. M. ROTHSCHILD & SONS \u00b7 LONDON"
     },
     "focal": {
@@ -3179,9 +3179,9 @@
   },
   {
    "shot_id": "E11_39",
-   "start": 293.3666666666667,
-   "end": 297.7,
-   "duration_s": 4.333,
+   "start": 293.3584,
+   "end": 297.698,
+   "duration_s": 4.34,
    "narration": {
     "cue_id": "E11_051"
    },
@@ -3193,7 +3193,7 @@
       0.35,
       1.0499999999999998
      ],
-     "out": 4.333,
+     "out": 4.34,
      "subline": "FOR J. S. MORGAN & CO. \u00b7 LONDON"
     },
     "focal": {
@@ -3209,9 +3209,9 @@
   },
   {
    "shot_id": "E11_40",
-   "start": 297.7,
-   "end": 304.2,
-   "duration_s": 6.5,
+   "start": 297.698,
+   "end": 304.211,
+   "duration_s": 6.513,
    "narration": {
     "cue_id": "E11_052"
    },
@@ -3222,23 +3222,23 @@
      "count": true,
      "anchors": [
       {
-       "at": 0.871,
+       "at": 0.873,
        "value": 3.4
       },
       {
-       "at": 3.271,
+       "at": 3.273,
        "value": 3.5
       }
      ],
-     "out": 6.5
+     "out": 6.513
     },
     "label": {
      "text": "STANDARD GOLD COIN",
      "reveal": [
-      0.871,
-      1.571
+      0.873,
+      1.573
      ],
-     "out": 6.5
+     "out": 6.513
     },
     "kicker": "THE TERMS",
     "focal": {
@@ -3255,9 +3255,9 @@
   },
   {
    "shot_id": "E11_41",
-   "start": 304.2,
-   "end": 311.6333333333333,
-   "duration_s": 7.433,
+   "start": 304.211,
+   "end": 311.631,
+   "duration_s": 7.42,
    "narration": {
     "cue_id": "E11_053"
    },
@@ -3281,8 +3281,8 @@
   },
   {
    "shot_id": "E11_42",
-   "start": 311.6333333333333,
-   "end": 319.1333333333333,
+   "start": 311.631,
+   "end": 319.131,
    "duration_s": 7.5,
    "narration": {
     "cue_id": "E11_054"
@@ -3315,9 +3315,9 @@
   },
   {
    "shot_id": "E11_43",
-   "start": 319.1333333333333,
-   "end": 328.46666666666664,
-   "duration_s": 9.333,
+   "start": 319.131,
+   "end": 328.471,
+   "duration_s": 9.34,
    "narration": {
     "cue_ids": [
      "E11_055",
@@ -3335,115 +3335,115 @@
       },
       {
        "text": "was",
-       "at": 0.278
+       "at": 0.28
       },
       {
        "text": "given",
-       "at": 0.458
+       "at": 0.46
       },
       {
        "text": "ten",
-       "at": 0.698
+       "at": 0.7
       },
       {
        "text": "days",
-       "at": 0.938
+       "at": 0.94
       },
       {
        "text": "to",
-       "at": 1.158
+       "at": 1.16
       },
       {
        "text": "substitute",
-       "at": 1.378
+       "at": 1.38
       },
       {
        "text": "bonds",
-       "at": 1.898
+       "at": 1.9
       },
       {
        "text": "payable",
-       "at": 2.198
+       "at": 2.2
       },
       {
        "text": "specifically",
-       "at": 2.518
+       "at": 2.52
       },
       {
        "text": "in",
-       "at": 3.138
+       "at": 3.14
       },
       {
        "text": "gold,",
-       "at": 3.378
+       "at": 3.38
       },
       {
        "text": "at",
-       "at": 3.658
+       "at": 3.66
       },
       {
        "text": "three",
-       "at": 3.958
+       "at": 3.96
       },
       {
        "text": "percent,",
-       "at": 3.958
+       "at": 3.96
       },
       {
        "text": "which",
-       "at": 4.538
+       "at": 4.54
       },
       {
        "text": "the",
-       "at": 5.258
+       "at": 5.26
       },
       {
        "text": "syndicate",
-       "at": 5.438
+       "at": 5.44
       },
       {
        "text": "would",
-       "at": 5.778
+       "at": 5.78
       },
       {
        "text": "take",
-       "at": 6.098
+       "at": 6.1
       },
       {
        "text": "at",
-       "at": 6.298
+       "at": 6.3
       },
       {
        "text": "par.",
-       "at": 6.458
+       "at": 6.46
       },
       {
        "text": "Congress",
-       "at": 7.338
+       "at": 7.34
       },
       {
        "text": "let",
-       "at": 7.618
+       "at": 7.62
       },
       {
        "text": "the",
-       "at": 7.818
+       "at": 7.82
       },
       {
        "text": "ten",
-       "at": 7.958
+       "at": 7.96
       },
       {
        "text": "days",
-       "at": 8.098
+       "at": 8.1
       },
       {
        "text": "pass.",
-       "at": 8.258
+       "at": 8.26
       }
      ],
      "zone": "center",
-     "out": 9.333
+     "out": 9.34
     },
     "focal": {
      "x": 0.5,
@@ -3459,9 +3459,9 @@
   },
   {
    "shot_id": "E11_44",
-   "start": 328.46666666666664,
-   "end": 336.8,
-   "duration_s": 8.333,
+   "start": 328.471,
+   "end": 336.811,
+   "duration_s": 8.34,
    "narration": {
     "cue_id": "E11_057"
    },
@@ -3472,23 +3472,23 @@
      "count": true,
      "anchors": [
       {
-       "at": 1.545,
-       "value": 42315400
+       "at": 1.54,
+       "value": 62310001
       },
       {
-       "at": 4.365,
+       "at": 4.36,
        "value": 62315400
       }
      ],
-     "out": 8.333
+     "out": 8.34
     },
     "label": {
      "text": "PAID IN FOUR PERCENT BONDS",
      "reveal": [
-      1.545,
-      2.245
+      1.54,
+      2.24
      ],
-     "out": 8.333
+     "out": 8.34
     },
     "focal": {
      "x": 0.5,
@@ -3504,9 +3504,9 @@
   },
   {
    "shot_id": "E11_45",
-   "start": 336.8,
-   "end": 345.5,
-   "duration_s": 8.7,
+   "start": 336.811,
+   "end": 345.491,
+   "duration_s": 8.68,
    "narration": {
     "cue_id": "E11_058"
    },
@@ -3517,23 +3517,23 @@
      "count": true,
      "anchors": [
       {
-       "at": 0.991,
-       "value": 65115444
+       "at": 0.98,
+       "value": 65116001
       },
       {
-       "at": 5.841,
+       "at": 5.83,
        "value": 65116244
       }
      ],
-     "out": 8.7
+     "out": 8.68
     },
     "label": {
      "text": "OF GOLD CAME IN \u00b7 AND 62 CENTS",
      "reveal": [
-      0.991,
-      1.6909999999999998
+      0.98,
+      1.68
      ],
-     "out": 8.7
+     "out": 8.68
     },
     "kicker": "COIN AND BULLION",
     "focal": {
@@ -3550,9 +3550,9 @@
   },
   {
    "shot_id": "E11_46",
-   "start": 345.5,
-   "end": 355.73333333333335,
-   "duration_s": 10.233,
+   "start": 345.491,
+   "end": 355.731,
+   "duration_s": 10.24,
    "narration": {
     "cue_ids": [
      "E11_059",
@@ -3570,127 +3570,127 @@
       },
       {
        "text": "gold",
-       "at": 0.131
+       "at": 0.14
       },
       {
        "text": "ran",
-       "at": 0.311
+       "at": 0.32
       },
       {
        "text": "two",
-       "at": 1.161
+       "at": 1.17
       },
       {
        "text": "million,",
-       "at": 1.161
+       "at": 1.17
       },
       {
        "text": "eight",
-       "at": 1.161
+       "at": 1.17
       },
       {
        "text": "hundred",
-       "at": 1.161
+       "at": 1.17
       },
       {
        "text": "thousand",
-       "at": 1.161
+       "at": 1.17
       },
       {
        "text": "dollars",
-       "at": 1.921
+       "at": 1.93
       },
       {
        "text": "past",
-       "at": 2.011
+       "at": 2.02
       },
       {
        "text": "the",
-       "at": 2.711
+       "at": 2.72
       },
       {
        "text": "bonds'",
-       "at": 2.891
+       "at": 2.9
       },
       {
        "text": "face",
-       "at": 3.211
+       "at": 3.22
       },
       {
        "text": "\u2014",
-       "at": 3.211
+       "at": 3.22
       },
       {
        "text": "a",
-       "at": 3.991
+       "at": 4.0
       },
       {
        "text": "premium",
-       "at": 4.091
+       "at": 4.1
       },
       {
        "text": "the",
-       "at": 4.451
+       "at": 4.46
       },
       {
        "text": "syndicate",
-       "at": 4.791
+       "at": 4.8
       },
       {
        "text": "paid",
-       "at": 4.991
+       "at": 5.0
       },
       {
        "text": "the",
-       "at": 5.291
+       "at": 5.3
       },
       {
        "text": "Treasury",
-       "at": 5.451
+       "at": 5.46
       },
       {
        "text": "for",
-       "at": 5.711
+       "at": 5.72
       },
       {
        "text": "them.",
-       "at": 5.991
+       "at": 6.0
       },
       {
        "text": "The",
-       "at": 7.231
+       "at": 7.24
       },
       {
        "text": "last",
-       "at": 7.271
+       "at": 7.28
       },
       {
        "text": "contract",
-       "at": 7.651
+       "at": 7.66
       },
       {
        "text": "deposit",
-       "at": 8.251
+       "at": 8.26
       },
       {
        "text": "landed",
-       "at": 8.711
+       "at": 8.72
       },
       {
        "text": "on",
-       "at": 9.071
+       "at": 9.08
       },
       {
        "text": "June",
-       "at": 9.251
+       "at": 9.26
       },
       {
        "text": "24.",
-       "at": 9.611
+       "at": 9.62
       }
      ],
      "zone": "center",
-     "out": 10.233
+     "out": 10.24
     },
     "focal": {
      "x": 0.5,
@@ -3706,9 +3706,9 @@
   },
   {
    "shot_id": "E11_47",
-   "start": 355.73333333333335,
-   "end": 371.26666666666665,
-   "duration_s": 15.533,
+   "start": 355.731,
+   "end": 371.251,
+   "duration_s": 15.52,
    "narration": {
     "cue_ids": [
      "E11_061",
@@ -3723,23 +3723,23 @@
      "count": true,
      "anchors": [
       {
-       "at": 3.928,
+       "at": 3.93,
        "value": 107571150
       },
       {
-       "at": 7.638,
+       "at": 7.64,
        "value": 107571230
       }
      ],
-     "out": 15.533
+     "out": 15.52
     },
     "label": {
      "text": "THE RESERVE RESTORED",
      "reveal": [
-      3.928,
-      4.628
+      3.93,
+      4.63
      ],
-     "out": 15.533
+     "out": 15.52
     },
     "focal": {
      "x": 0.5,
@@ -3755,9 +3755,9 @@
   },
   {
    "shot_id": "E11_48",
-   "start": 371.26666666666665,
-   "end": 375.1,
-   "duration_s": 3.833,
+   "start": 371.251,
+   "end": 375.088,
+   "duration_s": 3.837,
    "narration": {
     "cue_id": "E11_064"
    },
@@ -3781,8 +3781,8 @@
   },
   {
    "shot_id": "E11_49",
-   "start": 375.1,
-   "end": 384.3,
+   "start": 375.088,
+   "end": 384.288,
    "duration_s": 9.2,
    "narration": {
     "cue_ids": [
@@ -3798,10 +3798,10 @@
      "anchors": [
       {
        "at": 0.0,
-       "value": 31117700
+       "value": 31150001
       },
       {
-       "at": 2.788,
+       "at": 2.8,
        "value": 31157700
       }
      ],
@@ -3830,9 +3830,9 @@
   },
   {
    "shot_id": "E11_50",
-   "start": 384.3,
-   "end": 390.93333333333334,
-   "duration_s": 6.633,
+   "start": 384.288,
+   "end": 390.948,
+   "duration_s": 6.66,
    "narration": {
     "cue_id": "E11_067"
    },
@@ -3847,75 +3847,75 @@
       },
       {
        "text": "was",
-       "at": 0.608
+       "at": 0.62
       },
       {
        "text": "the",
-       "at": 0.828
+       "at": 0.84
       },
       {
        "text": "members'",
-       "at": 1.028
+       "at": 1.04
       },
       {
        "text": "own",
-       "at": 1.528
+       "at": 1.54
       },
       {
        "text": "money,",
-       "at": 1.668
+       "at": 1.68
       },
       {
        "text": "subscribed",
-       "at": 2.268
+       "at": 2.28
       },
       {
        "text": "firm",
-       "at": 2.668
+       "at": 2.68
       },
       {
        "text": "by",
-       "at": 3.028
+       "at": 3.04
       },
       {
        "text": "firm",
-       "at": 3.188
+       "at": 3.2
       },
       {
        "text": "\u2014",
-       "at": 3.188
+       "at": 3.2
       },
       {
        "text": "and",
-       "at": 4.048
+       "at": 4.06
       },
       {
        "text": "paid",
-       "at": 4.228
+       "at": 4.24
       },
       {
        "text": "back",
-       "at": 4.548
+       "at": 4.56
       },
       {
        "text": "as",
-       "at": 4.888
+       "at": 4.9
       },
       {
        "text": "the",
-       "at": 5.108
+       "at": 5.12
       },
       {
        "text": "bonds",
-       "at": 5.228
+       "at": 5.24
       },
       {
        "text": "sold.",
-       "at": 5.488
+       "at": 5.5
       }
      ],
      "zone": "center",
-     "out": 6.633
+     "out": 6.66
     },
     "focal": {
      "x": 0.5,
@@ -3931,9 +3931,9 @@
   },
   {
    "shot_id": "E11_51",
-   "start": 390.93333333333334,
-   "end": 402.93333333333334,
-   "duration_s": 12.0,
+   "start": 390.948,
+   "end": 402.928,
+   "duration_s": 11.98,
    "narration": {
     "cue_id": "E11_068"
    },
@@ -3944,23 +3944,23 @@
      "count": true,
      "anchors": [
       {
-       "at": 0.015,
+       "at": 0.0,
        "value": 1534504
       },
       {
-       "at": 4.075,
+       "at": 4.06,
        "value": 1534516
       }
      ],
-     "out": 12.0
+     "out": 11.98
     },
     "label": {
      "text": "THE BOOKED PROFIT \u00b7 AND 72 CENTS",
      "reveal": [
-      0.015,
-      0.715
+      0.0,
+      0.7
      ],
-     "out": 12.0
+     "out": 11.98
     },
     "kicker": "4.925 PERCENT \u00b7 SEPTEMBER 20, 1895",
     "focal": {
@@ -3977,9 +3977,9 @@
   },
   {
    "shot_id": "E11_52",
-   "start": 402.93333333333334,
-   "end": 409.43333333333334,
-   "duration_s": 6.5,
+   "start": 402.928,
+   "end": 409.448,
+   "duration_s": 6.52,
    "narration": {
     "cue_id": "E11_069"
    },
@@ -3994,11 +3994,11 @@
        "value": 545259.11
       },
       {
-       "at": 3.895,
+       "at": 3.9,
        "value": 545259.75
       }
      ],
-     "out": 6.5
+     "out": 6.52
     },
     "label": {
      "text": "IN INTEREST",
@@ -4006,7 +4006,7 @@
       0.0,
       0.7
      ],
-     "out": 6.5
+     "out": 6.52
     },
     "kicker": "ONE AND THREE-QUARTER PERCENT",
     "focal": {
@@ -4023,8 +4023,8 @@
   },
   {
    "shot_id": "E11_53",
-   "start": 409.43333333333334,
-   "end": 418.6333333333333,
+   "start": 409.448,
+   "end": 418.648,
    "duration_s": 9.2,
    "narration": {
     "cue_id": "E11_070"
@@ -4036,103 +4036,103 @@
      "words": [
       {
        "text": "The",
-       "at": 0.015
+       "at": 0.0
       },
       {
        "text": "book's",
-       "at": 0.595
+       "at": 0.58
       },
       {
        "text": "managers",
-       "at": 0.795
+       "at": 0.78
       },
       {
        "text": "\u2014",
-       "at": 0.795
+       "at": 0.78
       },
       {
        "text": "Morgan",
-       "at": 1.555
+       "at": 1.54
       },
       {
        "text": "and",
-       "at": 1.895
+       "at": 1.88
       },
       {
        "text": "Belmont:",
-       "at": 2.135
+       "at": 2.12
       },
       {
        "text": "Morgan's",
-       "at": 3.095
+       "at": 3.08
       },
       {
        "text": "firm",
-       "at": 3.555
+       "at": 3.54
       },
       {
        "text": "took",
-       "at": 3.935
+       "at": 3.92
       },
       {
        "text": "about",
-       "at": 4.155
+       "at": 4.14
       },
       {
        "text": "one",
-       "at": 4.995
+       "at": 4.98
       },
       {
        "text": "hundred",
-       "at": 4.995
+       "at": 4.98
       },
       {
        "text": "thirty-two",
-       "at": 5.045
+       "at": 5.03
       },
       {
        "text": "thousand",
-       "at": 5.045
+       "at": 5.03
       },
       {
        "text": "dollars",
-       "at": 5.745
+       "at": 5.73
       },
       {
        "text": "of",
-       "at": 5.835
+       "at": 5.82
       },
       {
        "text": "the",
-       "at": 6.215
+       "at": 6.2
       },
       {
        "text": "profit;",
-       "at": 6.315
+       "at": 6.3
       },
       {
        "text": "Belmont's,",
-       "at": 7.095
+       "at": 7.08
       },
       {
        "text": "about",
-       "at": 7.575
+       "at": 7.56
       },
       {
        "text": "one",
-       "at": 8.395
+       "at": 8.38
       },
       {
        "text": "hundred",
-       "at": 8.395
+       "at": 8.38
       },
       {
        "text": "thirty-six",
-       "at": 8.445
+       "at": 8.43
       },
       {
        "text": "thousand.",
-       "at": 8.445
+       "at": 8.43
       }
      ],
      "zone": "center",
@@ -4152,8 +4152,8 @@
   },
   {
    "shot_id": "E11_54",
-   "start": 418.6333333333333,
-   "end": 426.3333333333333,
+   "start": 418.648,
+   "end": 426.348,
    "duration_s": 7.7,
    "narration": {
     "cue_id": "E11_071"
@@ -4165,75 +4165,75 @@
      "words": [
       {
        "text": "The",
-       "at": 0.015
+       "at": 0.0
       },
       {
        "text": "managers",
-       "at": 0.715
+       "at": 0.7
       },
       {
        "text": "drew",
-       "at": 1.135
+       "at": 1.12
       },
       {
        "text": "a",
-       "at": 1.375
+       "at": 1.36
       },
       {
        "text": "three-quarter-percent",
-       "at": 1.635
+       "at": 1.62
       },
       {
        "text": "commission",
-       "at": 2.515
+       "at": 2.5
       },
       {
        "text": "on",
-       "at": 2.915
+       "at": 2.9
       },
       {
        "text": "the",
-       "at": 3.195
+       "at": 3.18
       },
       {
        "text": "bonds",
-       "at": 3.315
+       "at": 3.3
       },
       {
        "text": "sold;",
-       "at": 3.575
+       "at": 3.56
       },
       {
        "text": "the",
-       "at": 4.435
+       "at": 4.42
       },
       {
        "text": "account",
-       "at": 4.535
+       "at": 4.52
       },
       {
        "text": "strikes",
-       "at": 4.815
+       "at": 4.8
       },
       {
        "text": "no",
-       "at": 5.255
+       "at": 5.24
       },
       {
        "text": "total",
-       "at": 5.495
+       "at": 5.48
       },
       {
        "text": "for",
-       "at": 5.775
+       "at": 5.76
       },
       {
        "text": "it:",
-       "at": 5.995
+       "at": 5.98
       },
       {
        "text": "unknown.",
-       "at": 6.775
+       "at": 6.76
       }
      ],
      "zone": "center",
@@ -4253,9 +4253,9 @@
   },
   {
    "shot_id": "E11_55",
-   "start": 426.3333333333333,
-   "end": 438.5,
-   "duration_s": 12.167,
+   "start": 426.348,
+   "end": 438.488,
+   "duration_s": 12.14,
    "narration": {
     "cue_id": "E11_072"
    },
@@ -4266,23 +4266,23 @@
      "count": true,
      "anchors": [
       {
-       "at": 4.375,
+       "at": 4.36,
        "value": 0
       },
       {
-       "at": 5.635,
+       "at": 5.62,
        "value": 4830000
       }
      ],
-     "out": 12.167
+     "out": 12.14
     },
     "label": {
      "text": "THE CHRONICLE'S RECKONING \u2014 GROSS",
      "reveal": [
-      4.375,
-      5.075
+      4.36,
+      5.0600000000000005
      ],
-     "out": 12.167
+     "out": 12.14
     },
     "kicker": "A NEWSPAPER'S HYPOTHETICAL ARITHMETIC",
     "focal": {
@@ -4299,9 +4299,9 @@
   },
   {
    "shot_id": "E11_56",
-   "start": 438.5,
-   "end": 448.7,
-   "duration_s": 10.2,
+   "start": 438.488,
+   "end": 448.706,
+   "duration_s": 10.218,
    "narration": {
     "cue_id": "E11_073"
    },
@@ -4322,9 +4322,9 @@
      ],
      "reveal": [
       0.4,
-      7.14
+      7.153
      ],
-     "out": 10.2
+     "out": 10.218
     },
     "source": "THE SYNDICATE'S BOOK \u00b7 MARKET REPORTS",
     "title": {
@@ -4333,7 +4333,7 @@
       0.25,
       0.95
      ],
-     "out": 10.2
+     "out": 10.218
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
@@ -4344,8 +4344,8 @@
   },
   {
    "shot_id": "E11_57",
-   "start": 448.7,
-   "end": 459.8,
+   "start": 448.706,
+   "end": 459.806,
    "duration_s": 11.1,
    "narration": {
     "cue_ids": [
@@ -4360,11 +4360,11 @@
      "count": true,
      "anchors": [
       {
-       "at": 7.706,
-       "value": 1492616
+       "at": 7.7,
+       "value": 2492601
       },
       {
-       "at": 9.436,
+       "at": 9.43,
        "value": 2492616
       }
      ],
@@ -4373,8 +4373,8 @@
     "label": {
      "text": "OF INTEREST A YEAR",
      "reveal": [
-      7.706,
-      8.406
+      7.7,
+      8.4
      ],
      "out": 11.1
     },
@@ -4393,9 +4393,9 @@
   },
   {
    "shot_id": "E11_58",
-   "start": 459.8,
-   "end": 471.53333333333336,
-   "duration_s": 11.733,
+   "start": 459.806,
+   "end": 471.546,
+   "duration_s": 11.74,
    "narration": {
     "cue_id": "E11_076"
    },
@@ -4406,131 +4406,131 @@
      "words": [
       {
        "text": "Cleveland",
-       "at": 0.006
+       "at": 0.0
       },
       {
        "text": "reckoned",
-       "at": 1.006
+       "at": 1.0
       },
       {
        "text": "the",
-       "at": 1.406
+       "at": 1.4
       },
       {
        "text": "gold",
-       "at": 1.566
+       "at": 1.56
       },
       {
        "text": "bonds",
-       "at": 1.866
+       "at": 1.86
       },
       {
        "text": "Congress",
-       "at": 2.186
+       "at": 2.18
       },
       {
        "text": "refused",
-       "at": 2.626
+       "at": 2.62
       },
       {
        "text": "would",
-       "at": 3.186
+       "at": 3.18
       },
       {
        "text": "have",
-       "at": 3.606
+       "at": 3.6
       },
       {
        "text": "saved",
-       "at": 3.706
+       "at": 3.7
       },
       {
        "text": "about",
-       "at": 3.946
+       "at": 3.94
       },
       {
        "text": "five",
-       "at": 4.246
+       "at": 4.24
       },
       {
        "text": "hundred",
-       "at": 4.246
+       "at": 4.24
       },
       {
        "text": "thirty-nine",
-       "at": 4.296
+       "at": 4.29
       },
       {
        "text": "thousand",
-       "at": 4.296
+       "at": 4.29
       },
       {
        "text": "dollars",
-       "at": 5.616
+       "at": 5.61
       },
       {
        "text": "a",
-       "at": 5.706
+       "at": 5.7
       },
       {
        "text": "year",
-       "at": 6.226
+       "at": 6.22
       },
       {
        "text": "\u2014",
-       "at": 6.226
+       "at": 6.22
       },
       {
        "text": "about",
-       "at": 7.146
+       "at": 7.14
       },
       {
        "text": "sixteen",
-       "at": 8.376
+       "at": 8.37
       },
       {
        "text": "million,",
-       "at": 8.376
+       "at": 8.37
       },
       {
        "text": "one",
-       "at": 8.376
+       "at": 8.37
       },
       {
        "text": "hundred",
-       "at": 8.376
+       "at": 8.37
       },
       {
        "text": "seventy-five",
-       "at": 8.426
+       "at": 8.42
       },
       {
        "text": "thousand",
-       "at": 8.426
+       "at": 8.42
       },
       {
        "text": "dollars",
-       "at": 9.516
+       "at": 9.51
       },
       {
        "text": "over",
-       "at": 9.606
+       "at": 9.6
       },
       {
        "text": "the",
-       "at": 10.466
+       "at": 10.46
       },
       {
        "text": "bonds'",
-       "at": 10.666
+       "at": 10.66
       },
       {
        "text": "life.",
-       "at": 10.966
+       "at": 10.96
       }
      ],
      "zone": "center",
-     "out": 11.733
+     "out": 11.74
     },
     "focal": {
      "x": 0.5,
@@ -4546,9 +4546,9 @@
   },
   {
    "shot_id": "E11_59",
-   "start": 471.53333333333336,
-   "end": 481.1333333333333,
-   "duration_s": 9.6,
+   "start": 471.546,
+   "end": 481.126,
+   "duration_s": 9.58,
    "narration": {
     "cue_ids": [
      "E11_077",
@@ -4562,115 +4562,115 @@
      "words": [
       {
        "text": "Who",
-       "at": 0.013
+       "at": 0.0
       },
       {
        "text": "bore",
-       "at": 0.732
+       "at": 0.72
       },
       {
        "text": "the",
-       "at": 0.932
+       "at": 0.92
       },
       {
        "text": "cost?",
-       "at": 1.092
+       "at": 1.08
       },
       {
        "text": "The",
-       "at": 1.963
+       "at": 1.95
       },
       {
        "text": "public",
-       "at": 1.963
+       "at": 1.95
       },
       {
        "text": "\u2014",
-       "at": 1.963
+       "at": 1.95
       },
       {
        "text": "in",
-       "at": 2.832
+       "at": 2.82
       },
       {
        "text": "thirty",
-       "at": 2.972
+       "at": 2.96
       },
       {
        "text": "years",
-       "at": 3.312
+       "at": 3.3
       },
       {
        "text": "of",
-       "at": 3.632
+       "at": 3.62
       },
       {
        "text": "interest,",
-       "at": 3.772
+       "at": 3.76
       },
       {
        "text": "and",
-       "at": 4.292
+       "at": 4.28
       },
       {
        "text": "in",
-       "at": 4.672
+       "at": 4.66
       },
       {
        "text": "what",
-       "at": 4.832
+       "at": 4.82
       },
       {
        "text": "the",
-       "at": 4.932
+       "at": 4.92
       },
       {
        "text": "money",
-       "at": 5.092
+       "at": 5.08
       },
       {
        "text": "did",
-       "at": 5.332
+       "at": 5.32
       },
       {
        "text": "not",
-       "at": 5.572
+       "at": 5.56
       },
       {
        "text": "buy:",
-       "at": 5.812
+       "at": 5.8
       },
       {
        "text": "no",
-       "at": 6.692
+       "at": 6.68
       },
       {
        "text": "claim",
-       "at": 6.912
+       "at": 6.9
       },
       {
        "text": "on",
-       "at": 7.312
+       "at": 7.3
       },
       {
        "text": "the",
-       "at": 7.552
+       "at": 7.54
       },
       {
        "text": "reserve",
-       "at": 7.712
+       "at": 7.7
       },
       {
        "text": "was",
-       "at": 7.892
+       "at": 7.88
       },
       {
        "text": "retired.",
-       "at": 8.132
+       "at": 8.12
       }
      ],
      "zone": "center",
-     "out": 9.6
+     "out": 9.58
     },
     "focal": {
      "x": 0.5,
@@ -4685,9 +4685,9 @@
   },
   {
    "shot_id": "E11_60",
-   "start": 481.1333333333333,
-   "end": 490.1666666666667,
-   "duration_s": 9.033,
+   "start": 481.126,
+   "end": 490.166,
+   "duration_s": 9.04,
    "narration": {
     "cue_id": "E11_079"
    },
@@ -4698,23 +4698,23 @@
      "count": true,
      "anchors": [
       {
-       "at": 4.712,
+       "at": 4.72,
        "value": 0
       },
       {
-       "at": 6.172,
+       "at": 6.18,
        "value": 16127000
       }
      ],
-     "out": 9.033
+     "out": 9.04
     },
     "label": {
      "text": "MORE GOLD DEPOSITED",
      "reveal": [
-      4.712,
-      5.412
+      4.72,
+      5.42
      ],
-     "out": 9.033
+     "out": 9.04
     },
     "kicker": "THROUGH SEPTEMBER 11",
     "focal": {
@@ -4731,8 +4731,8 @@
   },
   {
    "shot_id": "E11_61",
-   "start": 490.1666666666667,
-   "end": 496.06666666666666,
+   "start": 490.166,
+   "end": 496.066,
    "duration_s": 5.9,
    "narration": {
     "cue_id": "E11_080"
@@ -4744,67 +4744,67 @@
      "words": [
       {
        "text": "By",
-       "at": 0.049
+       "at": 0.05
       },
       {
        "text": "December,",
-       "at": 0.059
+       "at": 0.06
       },
       {
        "text": "the",
-       "at": 0.919
+       "at": 0.92
       },
       {
        "text": "reserve",
-       "at": 0.999
+       "at": 1.0
       },
       {
        "text": "had",
-       "at": 1.199
+       "at": 1.2
       },
       {
        "text": "slid",
-       "at": 1.479
+       "at": 1.48
       },
       {
        "text": "to",
-       "at": 1.759
+       "at": 1.76
       },
       {
        "text": "about",
-       "at": 1.959
+       "at": 1.96
       },
       {
        "text": "seventy-nine",
-       "at": 2.369
+       "at": 2.37
       },
       {
        "text": "million",
-       "at": 2.779
+       "at": 2.78
       },
       {
        "text": "dollars",
-       "at": 3.849
+       "at": 3.85
       },
       {
        "text": "\u2014",
-       "at": 3.849
+       "at": 3.85
       },
       {
        "text": "the",
-       "at": 3.939
+       "at": 3.94
       },
       {
        "text": "chain",
-       "at": 4.279
+       "at": 4.28
       },
       {
        "text": "still",
-       "at": 4.679
+       "at": 4.68
       },
       {
        "text": "turning.",
-       "at": 4.839
+       "at": 4.84
       }
      ],
      "zone": "center",
@@ -4824,9 +4824,9 @@
   },
   {
    "shot_id": "E11_62",
-   "start": 496.06666666666666,
-   "end": 501.6,
-   "duration_s": 5.533,
+   "start": 496.066,
+   "end": 501.5856,
+   "duration_s": 5.52,
    "narration": {
     "cue_id": "E11_081"
    },
@@ -4841,67 +4841,67 @@
       },
       {
        "text": "account",
-       "at": 0.159
+       "at": 0.16
       },
       {
        "text": "that",
-       "at": 0.459
+       "at": 0.46
       },
       {
        "text": "survives",
-       "at": 0.659
+       "at": 0.66
       },
       {
        "text": "is",
-       "at": 1.119
+       "at": 1.12
       },
       {
        "text": "the",
-       "at": 1.359
+       "at": 1.36
       },
       {
        "text": "American",
-       "at": 1.499
+       "at": 1.5
       },
       {
        "text": "syndicate's",
-       "at": 1.899
+       "at": 1.9
       },
       {
        "text": "alone:",
-       "at": 2.539
+       "at": 2.54
       },
       {
        "text": "London's",
-       "at": 3.419
+       "at": 3.42
       },
       {
        "text": "profit",
-       "at": 3.839
+       "at": 3.84
       },
       {
        "text": "is",
-       "at": 4.099
+       "at": 4.1
       },
       {
        "text": "not",
-       "at": 4.339
+       "at": 4.34
       },
       {
        "text": "in",
-       "at": 4.559
+       "at": 4.56
       },
       {
        "text": "it",
-       "at": 4.739
+       "at": 4.74
       },
       {
        "text": "\u2014",
-       "at": 4.739
+       "at": 4.74
       }
      ],
      "zone": "center",
-     "out": 5.533
+     "out": 5.52
     },
     "focal": {
      "x": 0.5,
@@ -4917,9 +4917,9 @@
   },
   {
    "shot_id": "E11_63",
-   "start": 501.6,
-   "end": 510.23333333333335,
-   "duration_s": 8.633,
+   "start": 501.5856,
+   "end": 510.246,
+   "duration_s": 8.66,
    "narration": {
     "cue_id": "E11_081"
    },
@@ -4938,99 +4938,99 @@
       },
       {
        "text": "and",
-       "at": 0.526
+       "at": 0.54
       },
       {
        "text": "the",
-       "at": 0.886
+       "at": 0.9
       },
       {
        "text": "press's",
-       "at": 1.046
+       "at": 1.06
       },
       {
        "text": "four",
-       "at": 1.316
+       "at": 1.33
       },
       {
        "text": "million",
-       "at": 1.586
+       "at": 1.6
       },
       {
        "text": "was",
-       "at": 1.926
+       "at": 1.94
       },
       {
        "text": "newspaper",
-       "at": 2.286
+       "at": 2.3
       },
       {
        "text": "arithmetic",
-       "at": 2.886
+       "at": 2.9
       },
       {
        "text": "on",
-       "at": 3.326
+       "at": 3.34
       },
       {
        "text": "the",
-       "at": 3.646
+       "at": 3.66
       },
       {
        "text": "whole",
-       "at": 3.806
+       "at": 3.82
       },
       {
        "text": "issue",
-       "at": 3.966
+       "at": 3.98
       },
       {
        "text": "at",
-       "at": 4.286
+       "at": 4.3
       },
       {
        "text": "the",
-       "at": 4.426
+       "at": 4.44
       },
       {
        "text": "early",
-       "at": 4.546
+       "at": 4.56
       },
       {
        "text": "resale",
-       "at": 4.906
+       "at": 4.92
       },
       {
        "text": "price,",
-       "at": 5.026
+       "at": 5.04
       },
       {
        "text": "a",
-       "at": 6.086
+       "at": 6.1
       },
       {
        "text": "hypothetical,",
-       "at": 6.306
+       "at": 6.32
       },
       {
        "text": "never",
-       "at": 7.306
+       "at": 7.32
       },
       {
        "text": "a",
-       "at": 7.532
+       "at": 7.547
       },
       {
        "text": "booked",
-       "at": 7.759
+       "at": 7.773
       },
       {
        "text": "profit.",
-       "at": 7.986
+       "at": 8.0
       }
      ],
      "zone": "center",
-     "out": 8.633
+     "out": 8.66
     },
     "focal": {
      "x": 0.5,
@@ -5046,9 +5046,9 @@
   },
   {
    "shot_id": "E11_64",
-   "start": 510.23333333333335,
-   "end": 521.2333333333333,
-   "duration_s": 11.0,
+   "start": 510.246,
+   "end": 521.243,
+   "duration_s": 10.997,
    "narration": {
     "cue_ids": [
      "E11_082",
@@ -5062,135 +5062,135 @@
      "words": [
       {
        "text": "And",
-       "at": 0.013
+       "at": 0.0
       },
       {
        "text": "who",
-       "at": 0.472
+       "at": 0.46
       },
       {
        "text": "walked",
-       "at": 0.632
+       "at": 0.62
       },
       {
        "text": "away",
-       "at": 0.912
+       "at": 0.9
       },
       {
        "text": "clean?",
-       "at": 1.092
+       "at": 1.08
       },
       {
        "text": "On",
-       "at": 1.953
+       "at": 1.94
       },
       {
        "text": "this",
-       "at": 2.152
+       "at": 2.14
       },
       {
        "text": "record,",
-       "at": 2.312
+       "at": 2.3
       },
       {
        "text": "the",
-       "at": 3.072
+       "at": 3.06
       },
       {
        "text": "rescuers:",
-       "at": 3.172
+       "at": 3.16
       },
       {
        "text": "what",
-       "at": 4.112
+       "at": 4.1
       },
       {
        "text": "the",
-       "at": 4.252
+       "at": 4.24
       },
       {
        "text": "American",
-       "at": 4.392
+       "at": 4.38
       },
       {
        "text": "book",
-       "at": 4.832
+       "at": 4.82
       },
       {
        "text": "records",
-       "at": 5.012
+       "at": 5.0
       },
       {
        "text": "as",
-       "at": 5.492
+       "at": 5.48
       },
       {
        "text": "their",
-       "at": 5.712
+       "at": 5.7
       },
       {
        "text": "profit",
-       "at": 5.852
+       "at": 5.84
       },
       {
        "text": "sits",
-       "at": 6.212
+       "at": 6.2
       },
       {
        "text": "there",
-       "at": 6.532
+       "at": 6.52
       },
       {
        "text": "to",
-       "at": 6.752
+       "at": 6.74
       },
       {
        "text": "the",
-       "at": 6.952
+       "at": 6.94
       },
       {
        "text": "cent",
-       "at": 7.112
+       "at": 7.1
       },
       {
        "text": "\u2014",
-       "at": 7.112
+       "at": 7.1
       },
       {
        "text": "smaller",
-       "at": 7.932
+       "at": 7.92
       },
       {
        "text": "than",
-       "at": 8.132
+       "at": 8.12
       },
       {
        "text": "the",
-       "at": 8.349
+       "at": 8.337
       },
       {
        "text": "country",
-       "at": 8.469
+       "at": 8.457
       },
       {
        "text": "believed,",
-       "at": 8.629
+       "at": 8.617
       },
       {
        "text": "and",
-       "at": 9.149
+       "at": 9.137
       },
       {
        "text": "entirely",
-       "at": 9.589
+       "at": 9.577
       },
       {
        "text": "kept.",
-       "at": 10.029
+       "at": 10.017
       }
      ],
      "zone": "center",
-     "out": 11.0
+     "out": 10.997
     },
     "focal": {
      "x": 0.5,
@@ -5205,9 +5205,9 @@
   },
   {
    "shot_id": "E11_65",
-   "start": 521.2333333333333,
-   "end": 523.1333333333333,
-   "duration_s": 1.9,
+   "start": 521.243,
+   "end": 523.123,
+   "duration_s": 1.88,
    "narration": {
     "cue_id": "E11_084"
    },
@@ -5227,9 +5227,9 @@
   },
   {
    "shot_id": "E11_66",
-   "start": 523.1333333333333,
-   "end": 537.7,
-   "duration_s": 14.567,
+   "start": 523.123,
+   "end": 537.703,
+   "duration_s": 14.58,
    "narration": {
     "cue_ids": [
      "E11_085",
@@ -5243,151 +5243,151 @@
      "words": [
       {
        "text": "The",
-       "at": 1.469
+       "at": 1.48
       },
       {
        "text": "verdict",
-       "at": 1.649
+       "at": 1.66
       },
       {
        "text": "the",
-       "at": 1.769
+       "at": 1.78
       },
       {
        "text": "evidence",
-       "at": 1.889
+       "at": 1.9
       },
       {
        "text": "supports:",
-       "at": 2.009
+       "at": 2.02
       },
       {
        "text": "the",
-       "at": 3.049
+       "at": 3.06
       },
       {
        "text": "contract",
-       "at": 3.149
+       "at": 3.16
       },
       {
        "text": "worked,",
-       "at": 3.549
+       "at": 3.56
       },
       {
        "text": "and",
-       "at": 4.089
+       "at": 4.1
       },
       {
        "text": "it",
-       "at": 4.529
+       "at": 4.54
       },
       {
        "text": "did",
-       "at": 4.649
+       "at": 4.66
       },
       {
        "text": "not",
-       "at": 4.789
+       "at": 4.8
       },
       {
        "text": "cure.",
-       "at": 4.969
+       "at": 4.98
       },
       {
        "text": "The",
-       "at": 5.85
+       "at": 5.86
       },
       {
        "text": "gold",
-       "at": 6.309
+       "at": 6.32
       },
       {
        "text": "came;",
-       "at": 6.509
+       "at": 6.52
       },
       {
        "text": "the",
-       "at": 7.329
+       "at": 7.34
       },
       {
        "text": "reserve",
-       "at": 7.529
+       "at": 7.54
       },
       {
        "text": "recovered;",
-       "at": 7.829
+       "at": 7.84
       },
       {
        "text": "the",
-       "at": 8.909
+       "at": 8.92
       },
       {
        "text": "endless",
-       "at": 9.029
+       "at": 9.04
       },
       {
        "text": "chain",
-       "at": 9.329
+       "at": 9.34
       },
       {
        "text": "was",
-       "at": 9.629
+       "at": 9.64
       },
       {
        "text": "left",
-       "at": 9.829
+       "at": 9.84
       },
       {
        "text": "exactly",
-       "at": 10.049
+       "at": 10.06
       },
       {
        "text": "as",
-       "at": 10.609
+       "at": 10.62
       },
       {
        "text": "it",
-       "at": 10.889
+       "at": 10.9
       },
       {
        "text": "was,",
-       "at": 11.009
+       "at": 11.02
       },
       {
        "text": "and",
-       "at": 11.349
+       "at": 11.36
       },
       {
        "text": "by",
-       "at": 11.949
+       "at": 11.96
       },
       {
        "text": "December",
-       "at": 12.049
+       "at": 12.06
       },
       {
        "text": "the",
-       "at": 12.469
+       "at": 12.48
       },
       {
        "text": "pile",
-       "at": 12.669
+       "at": 12.68
       },
       {
        "text": "was",
-       "at": 12.949
+       "at": 12.96
       },
       {
        "text": "leaking",
-       "at": 13.189
+       "at": 13.2
       },
       {
        "text": "again.",
-       "at": 13.409
+       "at": 13.42
       }
      ],
      "zone": "center",
-     "out": 14.567
+     "out": 14.58
     },
     "focal": {
      "x": 0.5,
@@ -5402,9 +5402,9 @@
   },
   {
    "shot_id": "E11_67",
-   "start": 537.7,
-   "end": 547.6666666666666,
-   "duration_s": 9.967,
+   "start": 537.703,
+   "end": 547.683,
+   "duration_s": 9.98,
    "narration": {
     "cue_id": "E11_087"
    },
@@ -5415,23 +5415,23 @@
      "count": true,
      "anchors": [
       {
-       "at": 3.603,
+       "at": 3.6,
        "value": 0
       },
       {
-       "at": 5.723,
+       "at": 5.72,
        "value": 100000000
       }
      ],
-     "out": 9.967
+     "out": 9.98
     },
     "label": {
      "text": "OFFERED TO THE PUBLIC",
      "reveal": [
-      3.603,
-      4.303
+      3.6,
+      4.3
      ],
-     "out": 9.967
+     "out": 9.98
     },
     "kicker": "JANUARY 1896 \u00b7 NO SYNDICATE",
     "focal": {
@@ -5448,9 +5448,9 @@
   },
   {
    "shot_id": "E11_68",
-   "start": 547.6666666666666,
-   "end": 557.9,
-   "duration_s": 10.233,
+   "start": 547.683,
+   "end": 557.903,
+   "duration_s": 10.22,
    "narration": {
     "cue_id": "E11_088"
    },
@@ -5461,115 +5461,115 @@
      "words": [
       {
        "text": "The",
-       "at": 0.016
+       "at": 0.0
       },
       {
        "text": "argument",
-       "at": 0.116
+       "at": 0.1
       },
       {
        "text": "ran",
-       "at": 0.456
+       "at": 0.44
       },
       {
        "text": "on:",
-       "at": 0.716
+       "at": 0.7
       },
       {
        "text": "that",
-       "at": 1.616
+       "at": 1.6
       },
       {
        "text": "summer's",
-       "at": 1.756
+       "at": 1.74
       },
       {
        "text": "Democratic",
-       "at": 2.096
+       "at": 2.08
       },
       {
        "text": "platform",
-       "at": 2.596
+       "at": 2.58
       },
       {
        "text": "condemned",
-       "at": 3.056
+       "at": 3.04
       },
       {
        "text": "bond",
-       "at": 3.556
+       "at": 3.54
       },
       {
        "text": "dealings",
-       "at": 3.876
+       "at": 3.86
       },
       {
        "text": "with",
-       "at": 4.236
+       "at": 4.22
       },
       {
        "text": "banking",
-       "at": 4.456
+       "at": 4.44
       },
       {
        "text": "syndicates,",
-       "at": 4.756
+       "at": 4.74
       },
       {
        "text": "and",
-       "at": 5.756
+       "at": 5.74
       },
       {
        "text": "William",
-       "at": 5.876
+       "at": 5.86
       },
       {
        "text": "Jennings",
-       "at": 6.216
+       "at": 6.2
       },
       {
        "text": "Bryan",
-       "at": 6.536
+       "at": 6.52
       },
       {
        "text": "demanded",
-       "at": 6.876
+       "at": 6.86
       },
       {
        "text": "free",
-       "at": 7.336
+       "at": 7.32
       },
       {
        "text": "coinage",
-       "at": 7.676
+       "at": 7.66
       },
       {
        "text": "of",
-       "at": 8.056
+       "at": 8.04
       },
       {
        "text": "silver",
-       "at": 8.196
+       "at": 8.18
       },
       {
        "text": "at",
-       "at": 8.456
+       "at": 8.44
       },
       {
        "text": "sixteen",
-       "at": 8.716
+       "at": 8.7
       },
       {
        "text": "to",
-       "at": 9.096
+       "at": 9.08
       },
       {
        "text": "one.",
-       "at": 9.276
+       "at": 9.26
       }
      ],
      "zone": "center",
-     "out": 10.233
+     "out": 10.22
     },
     "focal": {
      "x": 0.5,
@@ -5584,9 +5584,9 @@
   },
   {
    "shot_id": "E11_69",
-   "start": 557.9,
-   "end": 562.0666666666667,
-   "duration_s": 4.167,
+   "start": 557.903,
+   "end": 562.083,
+   "duration_s": 4.18,
    "narration": {
     "cue_id": "E11_089"
    },
@@ -5598,7 +5598,7 @@
       0.35,
       1.0499999999999998
      ],
-     "out": 4.167,
+     "out": 4.18,
      "subline": "THE CROSS OF GOLD \u00b7 JULY 9, 1896"
     },
     "focal": {
@@ -5614,8 +5614,8 @@
   },
   {
    "shot_id": "E11_70",
-   "start": 562.0666666666667,
-   "end": 564.6666666666666,
+   "start": 562.083,
+   "end": 564.683,
    "duration_s": 2.6,
    "narration": {
     "cue_id": "E11_090"
@@ -5627,31 +5627,31 @@
      "words": [
       {
        "text": "In",
-       "at": 0.016
+       "at": 0.0
       },
       {
        "text": "November,",
-       "at": 0.116
+       "at": 0.1
       },
       {
        "text": "he",
-       "at": 0.716
+       "at": 0.7
       },
       {
        "text": "lost",
-       "at": 0.836
+       "at": 0.82
       },
       {
        "text": "to",
-       "at": 1.096
+       "at": 1.08
       },
       {
        "text": "William",
-       "at": 1.216
+       "at": 1.2
       },
       {
        "text": "McKinley.",
-       "at": 1.516
+       "at": 1.5
       }
      ],
      "zone": "center",
@@ -5670,9 +5670,9 @@
   },
   {
    "shot_id": "E11_71",
-   "start": 564.6666666666666,
-   "end": 572.8,
-   "duration_s": 8.133,
+   "start": 564.683,
+   "end": 572.803,
+   "duration_s": 8.12,
    "narration": {
     "cue_id": "E11_091"
    },
@@ -5683,79 +5683,79 @@
      "words": [
       {
        "text": "The",
-       "at": 0.016
+       "at": 0.0
       },
       {
        "text": "legend",
-       "at": 0.136
+       "at": 0.12
       },
       {
        "text": "of",
-       "at": 0.436
+       "at": 0.42
       },
       {
        "text": "1895",
-       "at": 0.636
+       "at": 0.62
       },
       {
        "text": "\u2014",
-       "at": 0.636
+       "at": 0.62
       },
       {
        "text": "the",
-       "at": 2.136
+       "at": 2.12
       },
       {
        "text": "press's",
-       "at": 2.236
+       "at": 2.22
       },
       {
        "text": "four-million-dollar",
-       "at": 2.566
+       "at": 2.55
       },
       {
        "text": "profit",
-       "at": 3.256
+       "at": 3.24
       },
       {
        "text": "figure,",
-       "at": 3.756
+       "at": 3.74
       },
       {
        "text": "a",
-       "at": 4.616
+       "at": 4.6
       },
       {
        "text": "newspaper's",
-       "at": 4.696
+       "at": 4.68
       },
       {
        "text": "hypothetical",
-       "at": 5.276
+       "at": 5.26
       },
       {
        "text": "\u2014",
-       "at": 5.276
+       "at": 5.26
       },
       {
        "text": "did",
-       "at": 6.396
+       "at": 6.38
       },
       {
        "text": "its",
-       "at": 6.476
+       "at": 6.46
       },
       {
        "text": "political",
-       "at": 6.676
+       "at": 6.66
       },
       {
        "text": "work.",
-       "at": 7.096
+       "at": 7.08
       }
      ],
      "zone": "center",
-     "out": 8.133
+     "out": 8.12
     },
     "focal": {
      "x": 0.5,
@@ -5771,9 +5771,9 @@
   },
   {
    "shot_id": "E11_72",
-   "start": 572.8,
-   "end": 578.9333333333333,
-   "duration_s": 6.133,
+   "start": 572.803,
+   "end": 578.9428,
+   "duration_s": 6.14,
    "narration": {
     "cue_id": "E11_092"
    },
@@ -5784,71 +5784,71 @@
      "words": [
       {
        "text": "The",
-       "at": 0.003
+       "at": 0.0
       },
       {
        "text": "book",
-       "at": 0.143
+       "at": 0.14
       },
       {
        "text": "tells",
-       "at": 0.323
+       "at": 0.32
       },
       {
        "text": "a",
-       "at": 0.743
+       "at": 0.74
       },
       {
        "text": "smaller,",
-       "at": 0.943
+       "at": 0.94
       },
       {
        "text": "colder",
-       "at": 2.183
+       "at": 2.18
       },
       {
        "text": "story:",
-       "at": 2.203
+       "at": 2.2
       },
       {
        "text": "a",
-       "at": 3.343
+       "at": 3.34
       },
       {
        "text": "government",
-       "at": 3.423
+       "at": 3.42
       },
       {
        "text": "that",
-       "at": 3.783
+       "at": 3.78
       },
       {
        "text": "could",
-       "at": 4.083
+       "at": 4.08
       },
       {
        "text": "not",
-       "at": 4.263
+       "at": 4.26
       },
       {
        "text": "defend",
-       "at": 4.463
+       "at": 4.46
       },
       {
        "text": "its",
-       "at": 4.823
+       "at": 4.82
       },
       {
        "text": "own",
-       "at": 5.043
+       "at": 5.04
       },
       {
        "text": "money,",
-       "at": 5.183
+       "at": 5.18
       }
      ],
      "zone": "center",
-     "out": 6.133
+     "out": 6.14
     },
     "focal": {
      "x": 0.5,
@@ -5864,9 +5864,9 @@
   },
   {
    "shot_id": "E11_73",
-   "start": 578.9333333333333,
-   "end": 588.6666666666666,
-   "duration_s": 9.733,
+   "start": 578.9428,
+   "end": 588.663,
+   "duration_s": 9.72,
    "narration": {
     "cue_id": "E11_092"
    },
@@ -5877,103 +5877,103 @@
      "words": [
       {
        "text": "two",
-       "at": 0.009
+       "at": 0.0
       },
       {
        "text": "firms",
-       "at": 0.149
+       "at": 0.14
       },
       {
        "text": "whose",
-       "at": 0.609
+       "at": 0.6
       },
       {
        "text": "book",
-       "at": 1.029
+       "at": 1.02
       },
       {
        "text": "records",
-       "at": 1.369
+       "at": 1.36
       },
       {
        "text": "four",
-       "at": 1.789
+       "at": 1.78
       },
       {
        "text": "point",
-       "at": 1.789
+       "at": 1.78
       },
       {
        "text": "nine",
-       "at": 1.789
+       "at": 1.78
       },
       {
        "text": "two",
-       "at": 1.789
+       "at": 1.78
       },
       {
        "text": "five",
-       "at": 1.789
+       "at": 1.78
       },
       {
        "text": "percent",
-       "at": 1.789
+       "at": 1.78
       },
       {
        "text": "on",
-       "at": 3.809
+       "at": 3.8
       },
       {
        "text": "the",
-       "at": 4.289
+       "at": 4.28
       },
       {
        "text": "money",
-       "at": 4.429
+       "at": 4.42
       },
       {
        "text": "subscribed,",
-       "at": 4.729
+       "at": 4.72
       },
       {
        "text": "and",
-       "at": 6.069
+       "at": 6.06
       },
       {
        "text": "a",
-       "at": 6.269
+       "at": 6.26
       },
       {
        "text": "bill",
-       "at": 6.649
+       "at": 6.64
       },
       {
        "text": "the",
-       "at": 6.669
+       "at": 6.66
       },
       {
        "text": "public",
-       "at": 6.849
+       "at": 6.84
       },
       {
        "text": "paid",
-       "at": 7.229
+       "at": 7.22
       },
       {
        "text": "for",
-       "at": 7.509
+       "at": 7.5
       },
       {
        "text": "thirty",
-       "at": 7.769
+       "at": 7.76
       },
       {
        "text": "years.",
-       "at": 8.169
+       "at": 8.16
       }
      ],
      "zone": "center",
-     "out": 9.733
+     "out": 9.72
     },
     "focal": {
      "x": 0.5,
@@ -5989,9 +5989,9 @@
   },
   {
    "shot_id": "E11_74",
-   "start": 588.6666666666666,
-   "end": 592.3666666666667,
-   "duration_s": 3.7,
+   "start": 588.663,
+   "end": 592.36,
+   "duration_s": 3.697,
    "narration": {
     "cue_ids": [
      "E11_093",
@@ -6009,35 +6009,35 @@
       },
       {
        "text": "account",
-       "at": 0.176
+       "at": 0.18
       },
       {
        "text": "is",
-       "at": 0.436
+       "at": 0.44
       },
       {
        "text": "closed.",
-       "at": 0.536
+       "at": 0.54
       },
       {
        "text": "The",
-       "at": 1.696
+       "at": 1.7
       },
       {
        "text": "chain",
-       "at": 1.856
+       "at": 1.86
       },
       {
        "text": "was",
-       "at": 2.276
+       "at": 2.28
       },
       {
        "text": "not.",
-       "at": 2.876
+       "at": 2.88
       }
      ],
      "zone": "center",
-     "out": 3.7
+     "out": 3.697
     },
     "focal": {
      "x": 0.5,
@@ -6053,8 +6053,8 @@
   },
   {
    "shot_id": "E11_75",
-   "start": 592.3666666666667,
-   "end": 598.8666666666667,
+   "start": 592.36,
+   "end": 598.86,
    "duration_s": 6.5,
    "narration": {
     "cue_ids": []
