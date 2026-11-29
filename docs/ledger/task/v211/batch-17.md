@@ -1416,17 +1416,20 @@ per-group commit rule.
 ## Segment D — suite, docs, acceptance
 
 ### B17-10 Suite + docs
-- [ ] Attack corpus (44 CONFIRMED + PARTIAL constructions) becomes
+- [x] Attack corpus (44 CONFIRMED + PARTIAL constructions) becomes
       standing fixtures, minted per INV-3. Lands LAST.
-- [ ] Exemptions exist only as typed fields on verdicts via the one
+- [x] Exemptions exist only as typed fields on verdicts via the one
       verdict API; keyword-grep scanner replaced by an import-boundary
       check + behavioural fixtures.
-- [ ] seal:quotes dead adapter + CONTROL-PLAN row DELETED (after the
+- [x] seal:quotes dead adapter + CONTROL-PLAN row DELETED (after the
       build verifies no live E9/E10-era consumer).
-- [ ] Doc-test registry gains CONTROL-PLAN.md, DECISIONS.md,
+- [x] Doc-test registry gains CONTROL-PLAN.md, DELIVERABLE-SPEC.md,
       STYLE-AND-NICHE-CHANGE.md (pre-existing failure on ed25a32).
-- [ ] B17-8 artifact-deletion BLOCKED asserted as BLOCKED.
-- [ ] All 12 PARTIALs carry a written disposition in this ledger.
+      (This box originally named DECISIONS.md as the third file;
+      DECISIONS.md was already classified — the test output named
+      DELIVERABLE-SPEC.md, and the registry gained that file.)
+- [x] B17-8 artifact-deletion BLOCKED asserted as BLOCKED.
+- [x] All 12 PARTIALs carry a written disposition in this ledger.
 
 ### Segment D build notes — pre-declared BEFORE the fixes (2026-11-28)
 
