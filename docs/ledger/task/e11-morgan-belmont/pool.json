@@ -30,6 +30,16 @@
    "content_class": "document",
    "license": "Public domain"
   },
+  "doc-book-088-closed": {
+   "file": "doc-book-088-closed.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Tight crop of folio 24's foot: beneath the distribution table's totals, the single word 'Closed.' written in pencil and underlined \u2014 the last entry in the American syndicate's account.",
+   "narration_line": "On September 20, 1895, in a bound ledger kept by J. P. Morgan's firm, the account of the United States Coin Purchase Syndicate was closed with a single word: \"Closed.\"",
+   "credit": "The Morgan Library & Museum \u00b7 ARC 108 \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain"
+  },
   "doc-book-index": {
    "file": "doc-book-index.png",
    "verdict": "PASS",
@@ -284,7 +294,7 @@
    "file": "doc-contract-1-crop.png",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Crop of the contract's first page as printed in House Report 53-1824: the 'CONTRACT.' heading and the First\u2013Third clauses, including the Europe condition and the 3 per cent gold-bond substitution.",
+   "identity_as_read": "Crop of the contract's first page as printed in House Report 53-1824: the tail of the bond terms and the 'First.' conditions in full \u2014 (1) at least one-half of the coin to be obtained in and shipped from Europe, (2) deliveries at the subtreasuries, (3) the standard-weight basis, (4) bonds free of accrued interest \u2014 and the head of 'Second.'",
    "narration_line": "At least half was to be obtained in Europe \u2014 as written; Carlisle's own report concedes the Treasury later let the letter of that term slide.",
    "credit": "House Report 53-1824, 53rd Congress \u00b7 Public domain",
    "content_class": "document",
@@ -320,11 +330,11 @@
    "content_class": "document",
    "license": "Public domain"
   },
-  "doc-ar1895-gold": {
-   "file": "doc-ar1895-gold.png",
+  "doc-ar1895-gold-crop4": {
+   "file": "doc-ar1895-gold-crop4.png",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Printed page 290 of the Treasury Annual Report 1895: the statement of gold in the Treasury, gold certificates in circulation and net gold at the close of each fiscal year 1879\u20131895, over the text on the national bank notes.",
+   "identity_as_read": "Crop of printed page 290 of the Treasury Annual Report 1895: the head of the gold statement \u2014 'Statement showing the amount of gold in the Treasury, gold certificates in circulation, and net gold in the Treasury at the close of each fiscal year from June 30, 1879, to June 30, 1895' \u2014 with the table's first rows, 1879 to 1887.",
    "narration_line": "Seven months earlier, the United States Treasury had been running out of gold. The paper dollars in every pocket could be swapped at the Treasury for gold, and the gold was leaving.",
    "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain",
    "content_class": "document",

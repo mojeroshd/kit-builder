@@ -47,13 +47,9 @@
      ],
      "out": 2.667
     },
-    "attribution": {
-     "text": "THE SYNDICATE'S OWN BOOK",
-     "reveal": [
-      0.25,
-      0.85
-     ],
-     "out": 2.667
+    "focal": {
+     "x": 0.42,
+     "y": 0.6
     },
     "fidelity_adjudications": [
      {
@@ -61,8 +57,14 @@
       "shown": "Closed",
       "locked": "closed"
      }
-    ]
-   }
+    ],
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-book-088-closed",
+   "asset": {
+    "file": "doc-book-088-closed.png"
+   },
+   "credit": "The Morgan Library & Museum \u00b7 ARC 108 \u00b7 Public domain"
   },
   {
    "shot_id": "E11_03",
@@ -328,17 +330,17 @@
      "out": 10.2
     },
     "focus": {
-     "x0": 0.1,
-     "y0": 0.1,
-     "x1": 0.9,
-     "y1": 0.9
+     "x0": 0.25,
+     "y0": 0.25,
+     "x1": 0.75,
+     "y1": 0.75
     },
-    "docAspect": 0.6238,
+    "docAspect": 2.0353,
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
-   "asset_id": "doc-ar1895-gold",
+   "asset_id": "doc-ar1895-gold-crop4",
    "asset": {
-    "file": "doc-ar1895-gold.png"
+    "file": "doc-ar1895-gold-crop4.png"
    },
    "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain"
   },
@@ -2517,10 +2519,10 @@
    "props": {
     "camera_move": "pan-zoom",
     "focus": {
-     "x0": 0.1,
-     "y0": 0.1,
-     "x1": 0.9,
-     "y1": 0.9
+     "x0": 0.1667,
+     "y0": 0.1667,
+     "x1": 0.8334,
+     "y1": 0.8334
     },
     "docAspect": 2.6705,
     "band_none": "the spoken passage is carried by this framed page region itself; the frozen line measurer merges this letterpress scan's rows, so no derived band can be grounded (lab F-MEASURE-1 precedent)"
@@ -3082,7 +3084,7 @@
      "anchors": [
       {
        "at": 0.0,
-       "value": 0
+       "value": 41340101
       },
       {
        "at": 3.858,
@@ -3221,7 +3223,7 @@
      "anchors": [
       {
        "at": 0.871,
-       "value": 0
+       "value": 3.4
       },
       {
        "at": 3.271,
@@ -3268,7 +3270,7 @@
      "x1": 0.7941,
      "y1": 0.7941
     },
-    "docAspect": 1.3687,
+    "docAspect": 2.1306,
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
    "asset_id": "doc-contract-1-crop",
@@ -3297,10 +3299,10 @@
      "out": 7.5
     },
     "focus": {
-     "x0": 0.1,
-     "y0": 0.1,
-     "x1": 0.9,
-     "y1": 0.9
+     "x0": 0.1667,
+     "y0": 0.1667,
+     "x1": 0.8334,
+     "y1": 0.8334
     },
     "docAspect": 2.9223,
     "band_none": "the spoken passage is carried by this framed page region itself; the frozen line measurer merges this letterpress scan's rows, so no derived band can be grounded (lab F-MEASURE-1 precedent)"
@@ -3471,7 +3473,7 @@
      "anchors": [
       {
        "at": 1.545,
-       "value": 0
+       "value": 42315400
       },
       {
        "at": 4.365,
@@ -3516,7 +3518,7 @@
      "anchors": [
       {
        "at": 0.991,
-       "value": 0
+       "value": 65115444
       },
       {
        "at": 5.841,
@@ -3722,7 +3724,7 @@
      "anchors": [
       {
        "at": 3.928,
-       "value": 0
+       "value": 107571150
       },
       {
        "at": 7.638,
@@ -3796,7 +3798,7 @@
      "anchors": [
       {
        "at": 0.0,
-       "value": 0
+       "value": 31117700
       },
       {
        "at": 2.788,
@@ -3943,7 +3945,7 @@
      "anchors": [
       {
        "at": 0.015,
-       "value": 0
+       "value": 1534504
       },
       {
        "at": 4.075,
@@ -3989,7 +3991,7 @@
      "anchors": [
       {
        "at": 0.0,
-       "value": 0
+       "value": 545259.11
       },
       {
        "at": 3.895,
@@ -4359,7 +4361,7 @@
      "anchors": [
       {
        "at": 7.706,
-       "value": 0
+       "value": 1492616
       },
       {
        "at": 9.436,
