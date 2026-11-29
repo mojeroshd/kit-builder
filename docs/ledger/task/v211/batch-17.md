@@ -1762,9 +1762,19 @@ coordinator's steps.
       it does not gate the merge or the freeze.
 - [x] Lessons appended; DECISIONS entry for Q1 keying (closes
       R-B16-S1) + Q2/Q3/Q4 outcomes.
-- [ ] Merge to main; library FREEZES — gated on the Hark intake
+- [x] Merge to main; library FREEZES — gated on the Hark intake
       checkpoint (Hark report arrived + folded in, or the owner states
       he is not sending it). Then E11 opens.
+
+MERGED + FROZEN (coordinator, 2026-11-29): merge commit
+0b83fb3 on main (origin/main pushed and verified). The
+v2.11 library is FROZEN at this merge. From here, library
+changes are only for defects that escape into a shipped
+episode and are viewer-visible, fixed by removing a
+freedom — never a new hardening round (owner line
+2026-11-28; شورا freeze rule 2026-11-26). Episode 11 opens
+next. The E9/E10 flash re-judgement appendix lands in the
+Segment B acceptance note when its run completes.
 
 ### Segment D + Batch 17 acceptance (coordinator, 2026-11-29)
 
