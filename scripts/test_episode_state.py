@@ -2284,6 +2284,42 @@ class A4ProofWiring(EpisodeStateFixture):
                             date='2026-11-24')
         self.assertEqual(E._proof_errors(self.dir, entry), [])
 
+    def _record_with_allowlist(self, allowlist_text):
+        """A governed text_lock recording whose evidence binds
+        a proof_allowlist file with the given content."""
+        self.record_all()
+        (self.dir / 'proof-allowlist.txt').write_text(
+            allowlist_text, encoding='utf-8')
+        ev = self.evidence_kit()
+        ev['proof_allowlist'] = 'proof-allowlist.txt'
+        return E.record_stage(self.state, 'text_lock',
+                              'lock.json', 'test', '2026-11-19',
+                              attestations=attest('text_lock'),
+                              evidence=ev,
+                              backfill_register='W-BF')
+
+    def test_bound_allowlist_records_clean(self):
+        # Post-freeze repair, 2026-11-29 (E11, the first v2.11
+        # text lock): _proof_errors reads the allowlist from
+        # the evidence role 'proof_allowlist', but the role had
+        # no EVIDENCE_ROLE_SCHEMAS entry, so F-18 marked every
+        # governed lock that bound it INCOMPLETE while omitting
+        # it failed the A4 proof — the seal path was
+        # unsatisfiable. Registered as 'word-list', an honest
+        # word list now records and verifies clean.
+        self._record_with_allowlist("syndicate's\n"
+                                    'participations\n')
+        E.verify_stage(self.state, 'text_lock')
+
+    def test_prose_allowlist_fails_content_check(self):
+        # The registered schema has teeth: a prose file bound
+        # under the allowlist role fails its content check
+        # (R5-#14), it does not merely record INCOMPLETE.
+        with self.assertRaises(Exception) as ctx:
+            self._record_with_allowlist(
+                'this is a prose file, not a word list\n')
+        self.assertIn('word list', str(ctx.exception))
+
 
 class QuotePlanWiring(EpisodeStateFixture):
     """v2.10 (lab F-QUOTE-1): X7 + its mechanical half. A

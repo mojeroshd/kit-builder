@@ -4144,6 +4144,18 @@ EVIDENCE_ROLE_SCHEMAS = {
     # production use — without one, every honest plan
     # binding recorded the F-18 INCOMPLETE.
     'quotes_plan': 'json-quote-plan',
+    # The A4 proof's episode allowlist (JSON list or one
+    # word per line). The role has been in production use
+    # since v2.9 — _proof_errors reads it from the evidence
+    # binding, and DECISIONS (item D1) models the quotes
+    # plan on "the proof_allowlist pattern" — but the
+    # Class C registration missed it, so under F-18 every
+    # governed text_lock that bound its required allowlist
+    # recorded INCOMPLETE while every one that omitted it
+    # failed the A4 proof: the seal path was unsatisfiable.
+    # Registered 2026-11-29 (post-freeze repair, E11 — the
+    # first v2.11 text lock; see the batch-17 ledger note).
+    'proof_allowlist': 'word-list',
 }
 
 
@@ -4173,7 +4185,29 @@ def _evidence_content_errors(name, path):
             'could not be read at ' + str(path) + ', so its '
             'content could not be checked (v2.11, Class M1, '
             'F-19)')]
-    if kind == 'json-quote-plan':
+    if kind == 'word-list':
+        words = None
+        try:
+            parsed = json.loads(text)
+            if isinstance(parsed, list) and parsed and all(
+                    isinstance(x, str) and x.strip()
+                    for x in parsed):
+                words = parsed
+        except ValueError:
+            words = None
+        if words is None:
+            lines = [ln.strip() for ln in text.splitlines()
+                     if ln.strip()]
+            if lines and all(not re.search(r'\s', ln)
+                             for ln in lines):
+                words = lines
+        if words is None:
+            return ["stage 'text_lock' evidence file '" + name +
+                    "' is bound as a proof allowlist but is not a "
+                    'word list (a JSON list of words, or one word '
+                    'per line) — a file bound under a role must '
+                    "carry that role's content (R5-#14)"]
+    elif kind == 'json-quote-plan':
         try:
             plan = json.loads(text)
         except ValueError:

@@ -1801,3 +1801,46 @@ guard is right; the invocation was wrong; -B passes.
 Hark intake checkpoint: satisfied — Hark's final red-team
 report arrived 2026-11-28, was verified locally and folded
 into this batch's scope. Merge + freeze follow this note.
+
+---
+
+## Post-freeze repair (2026-11-29) — proof_allowlist schema registration
+
+Found by Episode 11's text lock — the first governed text lock
+sealed under v2.11. The A4 proof reads the episode allowlist from
+the evidence role `proof_allowlist` (`_proof_errors`), and
+DECISIONS item D1 models the quotes plan on "the proof_allowlist
+pattern" — but the v2.11 Class C registration of
+EVIDENCE_ROLE_SCHEMAS never registered the role. Under F-18,
+every governed text lock that bound its required allowlist
+recorded INCOMPLETE, and every one that omitted it failed the A4
+proof (41 unknown-word violations on E11's honest text:
+possessives, names, terms). The seal path was unsatisfiable; no
+standing test had ever run the full seal path with the allowlist
+bound (A4ProofWiring exercised `_proof_errors` in isolation).
+
+Repair (minimal, removes no freedom, weakens no check):
+`proof_allowlist` registered as schema `word-list` in
+EVIDENCE_ROLE_SCHEMAS, with a content validator (JSON list of
+non-empty strings, or one whitespace-free token per line) — a
+prose file bound under the role now FAILS its content check
+instead of merely recording INCOMPLETE. Standing tests added in
+scripts/test_episode_state.py (A4ProofWiring:
+test_bound_allowlist_records_clean,
+test_prose_allowlist_fails_content_check). Suite result on the
+episode branch: 156 tests, the same 5 pre-existing failures as
+the pristine tree (154 tests; AuditFixes triage receipt,
+ColdReviewGate ×2, StillsReviewGate, D6Machine preflight —
+unrelated areas, present before the repair).
+
+Disposition under the freeze: this is not a hardening round and
+not a viewer-visible escape; it is the frozen gate failing
+closed on its first real use, the F-VOICE-1 family ("the
+documented CLI path could not seal a stage at all") that
+Batches 16/17 themselves repaired for voice. Recorded here and
+reported to the owner at the E11 text-lock milestone. Known
+residual of the same class: the pre-v2.11 E10 entry also binds
+`duration_plan` and `narration_map`, likewise unregistered —
+they bind no E11 stage (the evidence-schema check runs at
+text_lock only) and are registered only if a real stage needs
+them.
