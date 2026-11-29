@@ -246,7 +246,7 @@ figure — corrected in the red-team fix pass, 2026-11-29.)
   red-team pass: "what the American book records as their profit
   sits there to the cent — smaller than the country believed, and
   entirely kept", followed by "The commission on top of it was
-  never totalled", so the to-the-cent line cannot be read
+  never totaled", so the to-the-cent line cannot be read
   against the unknown commission.
 
 ### The Ledger card (screen text, digit forms)

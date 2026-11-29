@@ -25,6 +25,65 @@
       "sealed_on": "2026-11-29T06:27:30+00:00",
       "sha256": "f7ccfaad8c3116468163581ec8f8189c7030091776faac2cb3c78210b43fe693"
     },
+    "text_lock": {
+      "artifact": "narration.md",
+      "attestations": [
+        {
+          "rule": "X1",
+          "status": "done"
+        },
+        {
+          "rule": "X2",
+          "status": "done"
+        },
+        {
+          "rule": "X3",
+          "status": "done"
+        },
+        {
+          "rule": "X4",
+          "status": "done"
+        },
+        {
+          "rule": "X5",
+          "status": "done"
+        },
+        {
+          "rule": "X6",
+          "status": "done"
+        },
+        {
+          "rule": "X7",
+          "status": "done"
+        }
+      ],
+      "date": "2026-11-29",
+      "evidence": {
+        "files": {
+          "claim_ledger": {
+            "artifact": "claim-ledger.csv",
+            "sha256": "9350fe80ad3886e6fb1e4a9acef853676c63888e2d8c78cfd6c2e125131d30ab"
+          },
+          "independent_review": {
+            "artifact": "x1-review.md",
+            "sha256": "ff1f19578ec80593a9a62ff1c38d3709ef9f711f5169e603a1f85d5cdaea1436"
+          },
+          "proof_allowlist": {
+            "artifact": "proof-allowlist.txt",
+            "sha256": "7bed18539926d2f047c57765bafe814d8da0f40ddc318214c7e1db71dfcc03fc"
+          },
+          "quotes_plan": {
+            "artifact": "quotes-plan.json",
+            "sha256": "7cb2b952d103e04f7cde1cef9ae70472ddf94da9913ff45e1c19eaf19d6d976e"
+          }
+        },
+        "reviewer": "Independent reviewer X1 — shora-round story-craft review (x1-review.md, LOCK WITH FIXES, all fixes applied and re-reviewed) and pre-lock red-team re-check of the seven-voice fix pass (x1-review-redteam.md, LOCK-READY), 2026-11-29"
+      },
+      "prev_digest": "55d7ae3255da3a5496d5ef82eb99b47f3c94e9c98b964e7d060d537a7ab3410a",
+      "recorded_by": "Agent (E11 text lock) — shora decision under owner delegation; X1 re-check LOCK-READY",
+      "sealed_on": "2026-11-29T10:13:32+00:00",
+      "sha256": "f069436543579f2c2b565edc7646a5a9f8212da076b9f79050fc8ad08c1f064a"
+    },
     "topic": {
       "artifact": "research-brief.md",
       "attestations": [
@@ -52,5 +111,5 @@
       "sha256": "5bc347b4b88ac3098712044ce51d60df5caccc2763947acec735779a613a6d8e"
     }
   },
-  "state_sha256": "5e937d99b83e9beaa9562125bf7acdf2bf345c0bbfde73a2af14d0c6506ce73b"
+  "state_sha256": "279cf0a97c0394822a5244caa220061fa0c01f7918140ff0bfb2f5abd113a97b"
 }
