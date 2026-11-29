@@ -109,7 +109,54 @@
       "recorded_by": "Agent (E11 Gate 1 build)",
       "sealed_on": "2026-11-29T06:27:30+00:00",
       "sha256": "5bc347b4b88ac3098712044ce51d60df5caccc2763947acec735779a613a6d8e"
+    },
+    "voice": {
+      "artifact": "voice.md",
+      "attestations": [
+        {
+          "rule": "V2",
+          "status": "done"
+        },
+        {
+          "rule": "V3",
+          "status": "done"
+        },
+        {
+          "rule": "V4",
+          "status": "done"
+        },
+        {
+          "rule": "V5",
+          "status": "done"
+        },
+        {
+          "rule": "V6",
+          "status": "done"
+        },
+        {
+          "rule": "V7",
+          "status": "done"
+        }
+      ],
+      "checks": {
+        "narration_alignment": {
+          "artifact": "narration-alignment.json",
+          "sha256": "f9041297826e517404831712fdd5b05ad8cb6f3cacb607c0ab06d48e27b357aa"
+        },
+        "repair_log": "voice.md",
+        "repair_requests": 1,
+        "synthesis_requests": 1,
+        "tts_journal": {
+          "artifact": "tts-journal.jsonl",
+          "sha256": "7655d6924c7e7e44746d76f01677b1af58ba335b508d6b9a15cccb53e151e11a"
+        }
+      },
+      "date": "2026-11-29",
+      "prev_digest": "c24929cf8ea31e47224c3a8e85cef757f379d8c45536a83c3575d8c12d0214cd",
+      "recorded_by": "Agent (E11 voice) — single-take rule; take r1 accepted after one proven-defect whole-take repair; shora phonetic adjudication 2026-11-29",
+      "sealed_on": "2026-11-29T10:35:34+00:00",
+      "sha256": "bfa70a538887621ab45011550e1f95868564ae39a2d2bcde7869acc656747715"
     }
   },
-  "state_sha256": "279cf0a97c0394822a5244caa220061fa0c01f7918140ff0bfb2f5abd113a97b"
+  "state_sha256": "0044de5fec626b0cb02ccbace7a285ac67f8a184904f25a4932e98b758e2ed17"
 }
