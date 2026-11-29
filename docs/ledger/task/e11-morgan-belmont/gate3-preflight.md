@@ -287,3 +287,25 @@ cannot accommodate the full 9,587-character take, Gate 3 stops for
 a coordinator/owner decision instead of splitting silently.
 Nothing else blocks: route, voice, style, keys, alignment,
 duration plan and quotes plan are all settled or staged.
+
+## Coordinator addendum — documented provider limits (verified 2026-11-29)
+
+Source: Google's Firebase AI Logic TTS guide for the Gemini API (covers
+`gemini-3.8-flash-tts`; page last updated 2026-11-18), "Limitations and
+requirements": **maximum input 8,192 tokens; maximum output 16,384 tokens
+per request.** Token-based, not character-based — the character caps quoted
+by third-party resellers are their own wrappers, not the Gemini API.
+
+Applied to this episode:
+- Input: the delivery copy is 9,587 chars ≈ ~2,400 tokens — far under the
+  8,192-token input cap. No input-side risk.
+- Output: at the model's 25 audio tokens/second, the 16,384-token output
+  cap is ≈ 655 seconds of audio per request. The X4 window is
+  579.5–656.8 s, but the channel voice's proven pace on sealed masters
+  (E1 164 wpm, E7 165.1, E8 167.8) predicts ≈ 590–605 s ≈ 14,750–15,125
+  output tokens — inside the cap with roughly 8–10% headroom.
+- Edge condition, recorded in advance: a take slower than ~150 wpm would
+  reach the output cap and return truncated. A truncated take is a
+  provider-limit defect, not an acoustic one: it does NOT authorize a
+  silent split. It escalates as the single-take-vs-limit decision exactly
+  as the pre-flight's fail-closed rule states.
