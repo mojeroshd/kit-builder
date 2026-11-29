@@ -159,7 +159,7 @@ speech only on the payoff figure, $1,534,516.72 (شورا fix F-3).
   Pays The Question's first promise.
 - Account closed September 20, 1895: profit 4.925% =
   $1,534,516.72 — **C29** (spoken exact; the only spoken figure
-  in the episode carrying cents, per شورا fix F-3). Interest
+  in The Ledger carrying cents, per شورا fix F-3). Interest
   1¾% = $545,259.75 — **C29** (declared rounding; spoken base
   per fix F-6: "on the same money" — the 1¾% is on the
   participations).
